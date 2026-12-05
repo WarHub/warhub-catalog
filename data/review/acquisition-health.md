@@ -1,5 +1,71 @@
 # Acquisition health (combined)
 
+_Run 2026-12-05 -- combined per-group reports, group order A1-G._
+
+---
+
+## Group A1
+
+## Acquisition health
+
+| source | status | full sweep | observations | marked missed | stats |
+|---|---|---|---|---|---|
+| mfr-warlord-store | rate-limited |  |  |  | HTTP 429: failed to fetch /products.json (status=429) |
+
+---
+
+## Group A2
+
+## Acquisition health
+
+| source | status | full sweep | observations | marked missed | stats |
+|---|---|---|---|---|---|
+| mfr-steamforged | ok | False | 245 | 0 | barcodes_found=127, detail_fetch_errors=1, details_fetched=247, enumeration_capped=0, enumeration_capped_by_400=0, excluded_keys=2, excluded_retracted=0, fetched_pages=4, out_of_scope_vendor=0, products_seen=586, skipped_unknown_vendor=339, unmapped_hints=488 |
+| mfr-warmachine | ok | False | 664 | 0 | barcodes_found=501, detail_fetch_errors=110, details_fetched=664, enumeration_capped=0, enumeration_capped_by_400=0, fetched_pages=4, out_of_scope_vendor=0, products_seen=681, skipped_unknown_vendor=17, unmapped_hints=1217 |
+| mfr-wyrd-store | ok | False | 771 | 0 | barcodes_found=584, detail_fetch_errors=0, details_fetched=771, enumeration_capped=0, enumeration_capped_by_400=0, fetched_pages=5, out_of_scope_vendor=0, products_seen=799, skipped_unknown_vendor=28, unmapped_hints=1523 |
+
+## Unmapped hints
+
+- mfr-steamforged: 488
+- mfr-warmachine: 1217
+- mfr-wyrd-store: 1523
+
+---
+
+## Group B
+
+## Acquisition health
+
+| source | status | full sweep | observations | marked missed | stats |
+|---|---|---|---|---|---|
+| mfr-corvus-belli | ok | True | 260 | 44 | fetched_pages=24, products_seen=260, reported_total=260, skipped_missing_identifier=0, skipped_missing_name=0, skipped_unknown_vendor=0, unmapped_hints=0 |
+| mfr-gw-algolia | ok | True | 2897 | 276 | cross_slice_duplicates=196, fetched_pages=34, malformed_object_id=0, missing_game_system_facets=0, products_seen=2897, reported_nbhits=2897, skipped_missing_name=0, skipped_unknown_vendor=0, slices_over_pagination_cap=0, unmapped_hints=2471 |
+| mfr-manticgames | ok | False | 2911 | 0 | detail_fetch_errors=264, details_fetched=302, excluded_keys=1, excluded_retracted=0, fetched_pages=31, gtins_found=15, products_seen=2912, reported_total=2912, skipped_unknown_vendor=0, unmapped_hints=4458 |
+| mfr-para-bellum | ok | True | 427 | 15 | detail_fetch_errors=0, details_fetched=0, fetched_pages=6, gtins_found=0, products_seen=427, reported_total=427, skipped_unknown_vendor=0, unmapped_hints=84 |
+
+## Unmapped hints
+
+- mfr-gw-algolia: 2471
+- mfr-manticgames: 4458
+- mfr-para-bellum: 84
+
+---
+
+## Group C
+
+## Acquisition health
+
+| source | status | full sweep | observations | marked missed | stats |
+|---|---|---|---|---|---|
+| ret-goblingaming | rate-limited |  |  |  | HTTP 403: failed to fetch /products.json (status=403) |
+| ret-tistaminis | rate-limited |  |  |  | HTTP 429: failed to fetch /products.json (status=429) |
+
+---
+
+## Group D
+
+# Acquisition health (combined)
+
 _Run 2026-11-27 -- combined per-group reports, group order A1-G._
 
 ---
@@ -70,3 +136,45 @@ _Run 2026-11-27 -- combined per-group reports, group order A1-G._
 |---|---|---|---|---|---|
 | ret-gamenerdz | ok | False | 707 | 0 | breadcrumbs_found=707, ean_source_bcdata=705, ean_source_jsonld=0, ean_source_microdata=0, eans_found=705, extraction_failed=7, fetch_errors=8, fetched_sitemaps=34, pages_fetched=1000, sitemap_urls_filtered=5148, sitemap_urls_total=268818, skipped_unknown_manufacturer=278 |
 | ret-radaddel | rate-limited |  |  |  | HTTP 429: failed to fetch /products.json (status=429) |
+
+---
+
+## Group E
+
+## Acquisition health
+
+| source | status | full sweep | observations | marked missed | stats |
+|---|---|---|---|---|---|
+| arc-goblingaming | ok | False | 23 | 0 | cdx_pages_fetched=9, codes_found=0, eans_found=23, extraction_failed=473, fetch_errors=2, skipped_unknown_manufacturer=2, snapshots_fetched=500, urls_indexed=1435 |
+| arc-gw-webstore | ok | False | 292 | 0 | cdx_pages_fetched=0, codes_found=292, eans_found=0, extraction_failed=208, fetch_errors=0, skipped_unknown_manufacturer=0, snapshots_fetched=500, urls_indexed=7572 |
+
+---
+
+## Group F
+
+## Acquisition health
+
+| source | status | full sweep | observations | marked missed | stats |
+|---|---|---|---|---|---|
+| bdb-goupc | ok | False | 4 | 0 | corroborated=4, fetch_errors=20, mismatched_title=26, misses=0, queried=50, robots_crawl_delay_applied=10.0 |
+
+---
+
+## Acquisition health
+
+| source | status | full sweep | observations | marked missed | stats |
+|---|---|---|---|---|---|
+| bdb-upcitemdb | ok | False | 0 | 0 | corroborated=0, fetch_errors=50, mismatched_title=15, misses=15, queried=80 |
+
+---
+
+
+---
+
+## Group G
+
+## Acquisition health
+
+| source | status | full sweep | observations | marked missed | stats |
+|---|---|---|---|---|---|
+| mfr-gw-trade | CONTRACT VIOLATION |  |  |  | field=ean, rate=0.9981984686983937, required=1.0, source=mfr-gw-trade, type=field-fill-rate |
