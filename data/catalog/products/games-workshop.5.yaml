@@ -464,9 +464,9 @@ products:
     categoryBasis: code
     packaging: set
     status: current
-    availability: in_stock
+    availability: out_of_stock
     firstSeen: '2026-07-13'
-    priceCad: 38.25
+    priceCad: 39.95
     url: https://tistaminis.com/products/age-of-sigmar-skaven-paint-set
     imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/files/https___trade.games-workshop.com_assets_2024_07_99170206001_SKAPaintSet1.jpg?v=1760364396
     evidence:
@@ -535,7 +535,7 @@ products:
     status: current
     availability: in_stock
     firstSeen: '2026-07-13'
-    priceCad: 38.25
+    priceCad: 39.95
     url: https://tistaminis.com/products/age-of-sigmar-stormcast-paint-set
     imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/files/https___trade.games-workshop.com_assets_2024_07_170218003_INTAoSStormcastPaintSet1.jpg?v=1760364383
     evidence:
@@ -597,7 +597,7 @@ products:
     status: current
     availability: out_of_stock
     firstSeen: '2026-07-13'
-    priceEur: 28.7
+    priceEur: 30.4
     url: https://www.radaddel.de/warhammer-40.000-paints-tools-set
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/126289-warhammer-40_000-paints-tools-set-54170199001-1.webp?v=1781208222
     evidence:
@@ -620,11 +620,15 @@ products:
     categoryBasis: code
     packaging: set
     status: current
+    availability: in_stock
     firstSeen: '2026-07-13'
+    priceEur: 24.6
     url: https://www.radaddel.de/aos-paint-set-skaven
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/aos-paint-set-skaven-games-workshop-radaddel.webp?v=1790039193
     evidence:
       - mfr-gw-trade:54170206001
       - ret-radaddel:/aos-paint-set-skaven
+      - ret-radaddel:aos-paint-set-skaven
   - id: games-workshop/54170206002
     name: AOS SKAVEN + PAINT SET GER/FRE/ITA/DUT
     manufacturer: games-workshop
@@ -768,11 +772,15 @@ products:
     categoryBasis: code
     packaging: set
     status: current
+    availability: out_of_stock
     firstSeen: '2026-07-13'
+    priceEur: 28.7
     url: https://www.radaddel.de/aos-paints-tools-set
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/aos-paints-tools-set-games-workshop-radaddel.webp?v=1790039186
     evidence:
       - mfr-gw-trade:54170299003
       - ret-radaddel:/aos-paints-tools-set
+      - ret-radaddel:aos-paints-tools-set
   - id: games-workshop/54170299004
     name: AOS PAINTS+TOOLS GER/FR/ITA/DUT/CZE/SLV
     manufacturer: games-workshop
