@@ -17,6 +17,22 @@ products:
     evidence:
       - arc-gw-webstore:/en-GB/Chaos-Black-Spray-UK
       - arc-gw-webstore:/en-GB/Chaos-Black-Spray-UK;jsessionid=D68F5F3AA02FFF7AE3E9820EE6F4DE21
+  - id: games-workshop/99209999041
+    name: Corax White Spray
+    manufacturer: games-workshop
+    productCode: '99209999041'
+    sku: '99209999041'
+    gameSystemsBasis: not-applicable
+    settingsBasis: not-applicable
+    category: paint
+    categoryBasis: code
+    roleBasis: unknown
+    status: discontinued
+    firstSeen: '2026-12-05'
+    priceGbp: 10.0
+    url: http://www.games-workshop.com:80/en-GB/Corax-White-Spray-Global
+    evidence:
+      - arc-gw-webstore:/en-GB/Corax-White-Spray-Global
   - id: games-workshop/99209999042
     name: Chaos Black Spray
     manufacturer: games-workshop
@@ -645,6 +661,25 @@ products:
       - ret-goblingaming:plastic-glue
       - ret-radaddel:/citadel-plastic-glue
       - ret-radaddel:citadel-plastic-glue
+  - id: games-workshop/99220101002
+    name: Citadel I.D. Tag - Dark Angels
+    manufacturer: games-workshop
+    productCode: '99220101002'
+    sku: '99220101002'
+    gameSystems:
+      - warhammer-40k
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
+    category: game-accessory
+    categoryBasis: code
+    status: discontinued
+    firstSeen: '2026-12-05'
+    priceGbp: 4.0
+    url: http://www.games-workshop.com:80/en-GB/Dark-Angel-Tag
+    evidence:
+      - arc-gw-webstore:/en-GB/Dark-Angel-Tag
   - id: games-workshop/99220101005
     name: Citadel I.D. Tag - Blood Angels
     manufacturer: games-workshop
@@ -665,6 +700,26 @@ products:
     evidence:
       - arc-gw-webstore:/en-GB/Blood-Angel-Tag
       - arc-gw-webstore:/en-GB/Blood-Angels-Tag
+  - id: games-workshop/99220101006
+    name: 'Codex: Deathwatch (Enhanced)'
+    manufacturer: games-workshop
+    productCode: '99220101006'
+    sku: '99220101006'
+    gameSystems:
+      - warhammer-40k
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
+    category: game-accessory
+    categoryBasis: code
+    status: discontinued
+    firstSeen: '2026-12-05'
+    priceGbp: 29.99
+    url: https://www.games-workshop.com/en-GB/Codex-Deathwatch-IPAD-2016
+    evidence:
+      - arc-gw-webstore:/en-GB/Codex-Deathwatch-IPAD-2016
+      - arc-gw-webstore:/en-GB/Codex-Deathwatch-Tablet-2016
   - id: games-workshop/99220101018
     name: IRON HANDS DICE SET
     manufacturer: games-workshop
@@ -859,7 +914,7 @@ products:
     category: game-accessory
     categoryBasis: mapped
     status: current
-    availability: in_stock
+    availability: out_of_stock
     firstSeen: '2026-07-13'
     priceCad: 33.15
     url: https://www.gamenerdz.com/warhammer-40k-raven-guard-dice-set
@@ -927,7 +982,7 @@ products:
     availability: in_stock
     firstSeen: '2026-07-13'
     priceGbp: 17.55
-    priceEur: 16.4
+    priceEur: 21.35
     priceCad: 33.15
     url: https://www.gamenerdz.com/warhammer-40k-white-scars-dice-set
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/99220101031_SpaceMarineWhiteScarsDice2.jpg?v=1760115074
@@ -1060,7 +1115,7 @@ products:
     availability: in_stock
     firstSeen: '2026-07-13'
     priceGbp: 17.55
-    priceEur: 17.5
+    priceEur: 17.8
     priceCad: 33.15
     url: https://www.gamenerdz.com/warhammer-40k-iron-hands-dice-set
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/99220101038_SpaceMarineIronHandsDice02.jpg?v=1760115094
@@ -1123,11 +1178,16 @@ products:
       - warhammer-40k
     settingsBasis: derived
     category: game-accessory
-    categoryBasis: code
-    status: discontinued
+    categoryBasis: mapped
+    status: current
+    availability: out_of_stock
     firstSeen: '2026-07-23'
+    priceEur: 29.0
+    url: https://radaddel.de/products/chaos-knights-dice
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/chaos-knights-dice-games-workshop-radaddel.webp?v=1791422526
     evidence:
       - mfr-gw-trade:99220102009
+      - ret-radaddel:chaos-knights-dice
   - id: games-workshop/99220102015
     name: 'WARHAMMER 40000: THOUSAND SONS DICE SET'
     manufacturer: games-workshop
@@ -1288,14 +1348,18 @@ products:
       - warhammer-40k
     settingsBasis: derived
     category: game-accessory
-    categoryBasis: code
+    categoryBasis: mapped
     status: current
+    availability: out_of_stock
     firstSeen: '2026-07-13'
+    priceEur: 23.7
     url: https://www.gamenerdz.com/warhammer-40k-chaos-space-marines-iron-warriors-dice-set-16ct
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/chaos-space-marines-iron-warriors-dice-games-workshop-radaddel.webp?v=1791422433
     evidence:
       - mfr-gw-trade:99220102023
       - ret-gamenerdz:/warhammer-40k-chaos-space-marines-iron-warriors-dice-set-16ct
       - ret-radaddel:/chaos-space-marines-iron-warriors-dice
+      - ret-radaddel:chaos-space-marines-iron-warriors-dice
   - id: games-workshop/99220102024
     name: 'WARHAMMER 40000: CHAOS S/MARINES DICE'
     manufacturer: games-workshop
@@ -1359,12 +1423,14 @@ products:
     status: current
     availability: in_stock
     firstSeen: '2026-07-13'
+    priceEur: 19.2
     priceCad: 32.3
     url: https://www.gamenerdz.com/warhammer-40k-chaos-knights-dice-set-dngw
-    imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/files/https___trade.games-workshop.com_assets_2025_06_99220102026_ChaosKnightsDice2.jpg?v=1760452096
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/chaos-knights-dice-set-games-workshop-radaddel.webp?v=1791423138
     evidence:
       - mfr-gw-trade:99220102026
       - ret-gamenerdz:/warhammer-40k-chaos-knights-dice-set-dngw
+      - ret-radaddel:chaos-knights-dice-set
       - ret-tistaminis:warhammer-40000-chaos-knights-dice-pre-order
   - id: games-workshop/99220102027
     name: 'WARHAMMER 40000: DEATH GUARD DICE SET'
@@ -2211,6 +2277,7 @@ products:
     availability: in_stock
     firstSeen: '2026-07-13'
     priceGbp: 17.55
+    priceEur: 20.5
     priceCad: 33.15
     url: https://www.gamenerdz.com/warhammer-40k-drukhari-dice-set
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/99220112005_DrukhariDice2.jpg?v=1758905173
@@ -2219,6 +2286,7 @@ products:
       - ret-gamenerdz:/warhammer-40k-drukhari-dice-set
       - ret-goblingaming:warhammer-40000-drukhari-dice
       - ret-radaddel:/drukhari-dice-set
+      - ret-radaddel:drukhari-dice-set
       - ret-tistaminis:warhammer-40000-drukhari-dice-pre-order
   - id: games-workshop/99220113001
     name: 'WARHAMMER 40000: T''AU EMPIRE DICE'
@@ -3254,7 +3322,7 @@ products:
     status: current
     availability: in_stock
     firstSeen: '2026-07-13'
-    priceEur: 15.7
+    priceEur: 18.2
     priceCad: 32.3
     url: https://www.gamenerdz.com/warhammer-age-of-sigmar-slaves-to-darkness-dice-set-4th-edition
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/130515-slaves-to-darkness-dice-set-99220201030-1.webp?v=1781216411
@@ -3279,18 +3347,20 @@ products:
       - age-of-sigmar
     settingsBasis: derived
     category: game-accessory
-    categoryBasis: code
+    categoryBasis: mapped
     status: current
-    availability: in_stock
+    availability: out_of_stock
     firstSeen: '2026-07-13'
+    priceEur: 21.6
     priceCad: 33.15
     url: https://www.gamenerdz.com/warhammer-age-of-sigmar-blades-of-khorne-dice-set-4th-edition
-    imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/files/https___trade.games-workshop.com_assets_2025_07_99220201031_BOKDice02.jpg?v=1760472201
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/blades-of-khorne-dice-set-games-workshop-radaddel.webp?v=1791423348
     evidence:
       - arc-tistaminis:/products/age-of-sigmar-blades-of-khorne-dice-pre-order
       - mfr-gw-trade:99220201031
       - ret-gamenerdz:/warhammer-age-of-sigmar-blades-of-khorne-dice-set-4th-edition
       - ret-radaddel:/blades-of-khorne-dice-set
+      - ret-radaddel:blades-of-khorne-dice-set
       - ret-tistaminis:age-of-sigmar-blades-of-khorne-dice-pre-order
   - id: games-workshop/99220201032
     name: 'AGE OF SIGMAR: MAGGOTKIN OF NURGLE DICE'
@@ -3311,7 +3381,7 @@ products:
     status: current
     availability: out_of_stock
     firstSeen: '2026-07-13'
-    priceEur: 20.1
+    priceEur: 25.0
     url: https://www.radaddel.de/maggotkin-of-nurgle-dice-set
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/133631-maggotkin-of-nurgle-dice-set-99220201032-1.webp?v=1781229352
     evidence:
@@ -3365,7 +3435,7 @@ products:
     availability: out_of_stock
     firstSeen: '2026-07-13'
     priceGbp: 17.55
-    priceEur: 21.25
+    priceEur: 20.8
     priceCad: 33.15
     url: https://www.goblingaming.co.uk/products/age-of-sigmar-hedonites-of-slaanesh-dice
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/https___trade.games-workshop.com_assets_2026_06_99220201034_HedonitesOfSlaaneshDice2.jpg?v=1781876593
@@ -3395,8 +3465,8 @@ products:
     availability: in_stock
     firstSeen: '2026-07-13'
     priceGbp: 17.55
-    priceEur: 20.5
-    priceCad: 33.15
+    priceEur: 23.7
+    priceCad: 34.85
     url: https://www.gamenerdz.com/warhammer-age-of-sigmar-cities-of-sigmar-dice-set-16ct
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/99220202003_CoSDICE2.jpg?v=1778867293
     evidence:
@@ -3464,8 +3534,8 @@ products:
     availability: in_stock
     firstSeen: '2026-07-13'
     priceGbp: 17.55
-    priceEur: 20.5
-    priceCad: 33.15
+    priceEur: 20.8
+    priceCad: 34.85
     url: https://www.gamenerdz.com/warhammer-age-of-sigmar-sylvaneth-dice-set-16ct
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/https___trade.games-workshop.com_assets_2026_03_99220204005_SylvanethDice2.jpg?v=1774630429
     evidence:
@@ -3554,6 +3624,7 @@ products:
     availability: in_stock
     firstSeen: '2026-07-13'
     priceGbp: 15.6
+    priceEur: 20.5
     priceCad: 33.15
     url: https://www.gamenerdz.com/warhammer-age-of-sigmar-kharadron-overlords-dice-set-4th-edition
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/99220205006_KharadronOverlordsDice2.jpg?v=1752856858
@@ -3562,6 +3633,7 @@ products:
       - ret-gamenerdz:/warhammer-age-of-sigmar-kharadron-overlords-dice-set-4th-edition
       - ret-goblingaming:age-of-sigmar-kharadron-overlords-dice
       - ret-radaddel:/kharadron-overlords-dice-set
+      - ret-radaddel:kharadron-overlords-dice-set
       - ret-tistaminis:age-of-sigmar-kharadron-overlords-dice-pre-order
   - id: games-workshop/99220206003
     name: 'WARCRY: SKAVEN CARD PACK'
@@ -3808,17 +3880,19 @@ products:
       - age-of-sigmar
     settingsBasis: derived
     category: game-accessory
-    categoryBasis: code
+    categoryBasis: mapped
     status: current
-    availability: in_stock
+    availability: out_of_stock
     firstSeen: '2026-07-13'
+    priceEur: 25.0
     priceCad: 33.15
     url: https://www.gamenerdz.com/warhammer-age-of-sigmar-flesh-eater-courts-dice-set-4th-edition
-    imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/files/https___trade.games-workshop.com_assets_2025_08_99220207018_FlesheaterCourtsDice2_805494d5-8c3a-47b4-ab09-eca1e6f964cc.jpg?v=1760476811
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/flesh-eater-courts-dice-set-games-workshop-radaddel.webp?v=1791422942
     evidence:
       - mfr-gw-trade:99220207018
       - ret-gamenerdz:/warhammer-age-of-sigmar-flesh-eater-courts-dice-set-4th-edition
       - ret-radaddel:/flesh-eater-courts-dice-set
+      - ret-radaddel:flesh-eater-courts-dice-set
       - ret-tistaminis:age-of-sigmar-flesh-eater-courts-dice-pre-order
   - id: games-workshop/99220207019
     name: 'AGE OF SIGMAR: OSSIARCH BONEREAPERS DICE'
@@ -3840,8 +3914,8 @@ products:
     availability: in_stock
     firstSeen: '2026-07-13'
     priceGbp: 15.6
-    priceEur: 17.5
-    priceCad: 33.15
+    priceEur: 18.95
+    priceCad: 34.85
     url: https://www.gamenerdz.com/warhammer-age-of-sigmar-ossiarch-bonereapers-dice-set
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/https___trade.games-workshop.com_assets_2026_02_99220207019_OssiarchBonereapersDice02.jpg?v=1771591014
     evidence:
@@ -3891,6 +3965,22 @@ products:
     evidence:
       - mfr-gw-trade:99220208003
       - ret-gamenerdz:/warhammer-age-of-sigmar-warcry-hunters-of-huanchin-dice-set
+  - id: games-workshop/99220208004
+    name: 'Seraphon: Dice Set'
+    manufacturer: games-workshop
+    sku: '137914'
+    gameSystemsBasis: unknown
+    settingsBasis: unknown
+    category: game-accessory
+    categoryBasis: mapped
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-06'
+    priceEur: 20.9
+    url: https://radaddel.de/products/seraphon-dice-set
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/seraphon-dice-set-games-workshop-radaddel.webp?v=1795828465
+    evidence:
+      - ret-radaddel:seraphon-dice-set
   - id: games-workshop/99220209006
     name: 'AGE OF SIGMAR: ORRUK WARCLANS DICE'
     manufacturer: games-workshop
@@ -4040,8 +4130,8 @@ products:
     status: current
     availability: out_of_stock
     firstSeen: '2026-07-13'
-    priceEur: 21.7
-    priceCad: 33.15
+    priceEur: 23.0
+    priceCad: 34.85
     url: https://www.gamenerdz.com/warhammer-age-of-sigmar-lumineth-realm-lords-dice-set-4th-edition
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/134124-lumineth-realm-lords-dice-set-99220210003-1.webp?v=1781230261
     evidence:
@@ -4114,7 +4204,8 @@ products:
     availability: in_stock
     firstSeen: '2026-07-13'
     priceGbp: 17.55
-    priceCad: 33.15
+    priceEur: 20.8
+    priceCad: 34.85
     url: https://www.gamenerdz.com/warhammer-age-of-sigmar-daughters-of-khaine-dice-set-16ct
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/https___trade.games-workshop.com_assets_2026_03_99220212005_DaughtersofKhaineDice2.jpg?v=1774630815
     evidence:
@@ -4122,6 +4213,7 @@ products:
       - ret-gamenerdz:/warhammer-age-of-sigmar-daughters-of-khaine-dice-set-16ct
       - ret-goblingaming:daughters-of-khaine-dice
       - ret-radaddel:/daughters-of-khaine-dice-set
+      - ret-radaddel:daughters-of-khaine-dice-set
       - ret-tistaminis:age-of-sigmar-daughters-of-khaine-dice-pre-order
   - id: games-workshop/99220213002
     name: 'WARCRY: OGOR MAWTRIBES CARDS'
@@ -4184,7 +4276,6 @@ products:
     availability: in_stock
     firstSeen: '2026-07-13'
     priceGbp: 16.58
-    priceEur: 20.5
     priceCad: 33.15
     url: https://www.gamenerdz.com/limit-one-please-warhammer-age-of-sigmar-ogor-mawtribes-dice-set-16ct-preorder
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/https___trade.games-workshop.com_assets_2026_08_99220213005_OgorMawtribesDice02.jpg?v=1786720595
@@ -4193,7 +4284,6 @@ products:
       - ret-gamenerdz:/limit-one-please-warhammer-age-of-sigmar-ogor-mawtribes-dice-set-16ct-preorder
       - ret-gamenerdz:/warhammer-age-of-sigmar-ogor-mawtribes-dice-set-16ct
       - ret-goblingaming:age-of-sigmar-ogor-mawtribes-dice
-      - ret-radaddel:ogor-mawtribes-dice-set
       - ret-tistaminis:age-of-sigmar-ogor-mawtribes-dice-pre-order
   - id: games-workshop/99220216002
     name: 'WARCRY: BEASTS OF CHAOS CARD PACK'
@@ -4358,7 +4448,7 @@ products:
     availability: out_of_stock
     firstSeen: '2026-07-13'
     priceGbp: 17.55
-    priceEur: 20.1
+    priceEur: 20.5
     priceCad: 33.15
     url: https://www.gamenerdz.com/warhammer-age-of-sigmar-idoneth-deepkin-dice-4th-edition
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/https___trade.games-workshop.com_assets_2025_07_99220219004_IDDice02.jpg?v=1751619144
@@ -4407,6 +4497,25 @@ products:
     firstSeen: '2026-07-23'
     evidence:
       - mfr-gw-trade:99220299045
+  - id: games-workshop/99220299046
+    name: Combat Gauge
+    manufacturer: games-workshop
+    productCode: '99220299046'
+    sku: '99220299046'
+    gameSystems:
+      - age-of-sigmar
+    gameSystemsBasis: code
+    settings:
+      - age-of-sigmar
+    settingsBasis: derived
+    category: game-accessory
+    categoryBasis: code
+    status: discontinued
+    firstSeen: '2026-12-05'
+    priceGbp: 20.0
+    url: http://www.games-workshop.com:80/en-GB/Combat-Gauge
+    evidence:
+      - arc-gw-webstore:/en-GB/Combat-Gauge
   - id: games-workshop/99220299048
     name: Warhammer Age Of Sigmar Rangefinder
     manufacturer: games-workshop
@@ -4669,6 +4778,7 @@ products:
     availability: in_stock
     firstSeen: '2026-07-13'
     priceGbp: 15.2
+    priceEur: 19.7
     url: https://www.gamenerdz.com/warhammer-age-of-sigmar-grand-alliance-order-dice-4th-edition-preorder
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/https___trade.games-workshop.com_assets_2024_07_TR-80-20-99220299090-GrandAllianceOrderDice.jpg?v=1720171687
     evidence:
@@ -4677,6 +4787,7 @@ products:
       - ret-gamenerdz:/warhammer-age-of-sigmar-grand-alliance-order-dice-4th-edition-preorder
       - ret-goblingaming:grand-alliance-order-dice
       - ret-radaddel:/age-of-sigmar-grand-alliance-order-dice
+      - ret-radaddel:age-of-sigmar-grand-alliance-order-dice
   - id: games-workshop/99220299091
     name: 'AGE OF SIGMAR: REALMSCAPE OBJECTIVE SET'
     manufacturer: games-workshop
@@ -4900,7 +5011,7 @@ products:
     status: current
     availability: in_stock
     firstSeen: '2026-07-13'
-    priceEur: 12.0
+    priceEur: 16.4
     url: https://www.gamenerdz.com/warhammer-age-of-sigmar-grand-alliance-chaos-dice-4th-edition-preorder
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/129439-age-of-sigmar-grand-alliance-chaos-dice-99220299106-1.webp?v=1781214091
     evidence:
@@ -4956,7 +5067,7 @@ products:
     availability: in_stock
     firstSeen: '2026-07-13'
     priceGbp: 17.1
-    priceEur: 12.0
+    priceEur: 16.4
     url: https://www.gamenerdz.com/warhammer-age-of-sigmar-grand-alliance-destruction-dice-4th-edition-preorder
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/https___trade.games-workshop.com_assets_2024_07_TR-80-23-99220299108-GrandAllianceDestructionDice.jpg?v=1720171369
     evidence:
@@ -5686,7 +5797,7 @@ products:
     status: current
     availability: in_stock
     firstSeen: '2026-07-13'
-    priceEur: 14.75
+    priceEur: 11.85
     url: https://www.radaddel.de/wh-underworlds-grand-alliance-death-dice
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/122520-wh-underworlds-grand-alliance-death-dice-99220799019-1.webp?v=1781198943
     evidence:
@@ -6202,7 +6313,7 @@ products:
     status: current
     availability: in_stock
     firstSeen: '2026-07-13'
-    priceEur: 28.8
+    priceEur: 30.1
     url: https://www.radaddel.de/blood-bowl-chaos-dwarf-team-pitch-dugouts
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/129888-blood-bowl-chaos-dwarf-team-pitch-dugouts-99220911001-1.webp?v=1781215121
     evidence:
@@ -6325,7 +6436,7 @@ products:
     availability: in_stock
     firstSeen: '2026-07-13'
     priceGbp: 28.8
-    priceEur: 29.5
+    priceEur: 33.15
     priceCad: 59.5
     url: https://www.goblingaming.co.uk/products/blood-bowl-tomb-kings-team-pitch-dugouts
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/99220917002_BloodBowlSeason3TombKingsPitchBox.jpg?v=1761932183
@@ -6700,9 +6811,9 @@ products:
     category: game-accessory
     categoryBasis: code
     status: current
-    availability: in_stock
+    availability: out_of_stock
     firstSeen: '2026-07-13'
-    priceEur: 27.8
+    priceEur: 29.05
     url: https://www.radaddel.de/blood-bowl-gnome-pitch-dugouts
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/128555-blood-bowl-gnome-pitch-dugouts-99220999032-1.webp?v=1781211848
     evidence:
@@ -6730,7 +6841,7 @@ products:
     firstSeen: '2026-08-21'
     priceGbp: 30.6
     priceEur: 36.9
-    priceCad: 59.5
+    priceCad: 61.2
     url: https://www.goblingaming.co.uk/products/blood-bowl-sevens-pitch-2026
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/99220999033_BloodBowlSevensPitch04.jpg?v=1786117833
     evidence:
@@ -6929,7 +7040,7 @@ products:
     status: current
     availability: in_stock
     firstSeen: '2026-07-13'
-    priceEur: 12.9
+    priceEur: 11.95
     url: https://www.radaddel.de/dol-amroth-dice-set
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/132036-dol-amroth-dice-set-99221499033-1.webp?v=1781219704
     evidence:
@@ -6954,7 +7065,7 @@ products:
     status: current
     availability: in_stock
     firstSeen: '2026-07-13'
-    priceEur: 12.7
+    priceEur: 14.9
     priceCad: 22.1
     url: https://www.radaddel.de/middle-earth-hill-tribesmen-dice-set
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/132853-middle-earth-hill-tribesmen-dice-set-99221499035-1.webp?v=1781221722
@@ -7669,7 +7780,7 @@ products:
     category: game-accessory
     categoryBasis: code
     status: current
-    availability: in_stock
+    availability: out_of_stock
     firstSeen: '2026-07-13'
     priceCad: 45.05
     url: https://tistaminis.com/products/the-old-world-tomb-kings-of-khemri-dice
@@ -7677,6 +7788,22 @@ products:
     evidence:
       - mfr-gw-trade:99222717001
       - ret-tistaminis:the-old-world-tomb-kings-of-khemri-dice
+  - id: games-workshop/99222717002
+    name: 'Tomb Kings of Khemri: Dice Set'
+    manufacturer: games-workshop
+    sku: '137407'
+    gameSystemsBasis: unknown
+    settingsBasis: unknown
+    category: game-accessory
+    categoryBasis: mapped
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-06'
+    priceEur: 29.9
+    url: https://radaddel.de/products/tomb-kings-of-khemri-dice-set
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/tomb-kings-of-khemri-dice-set-games-workshop-radaddel.webp?v=1792804089
+    evidence:
+      - ret-radaddel:tomb-kings-of-khemri-dice-set
   - id: games-workshop/99222720001
     name: 'THE OLD WORLD: GRAND CATHAY DICE'
     manufacturer: games-workshop
@@ -7721,8 +7848,8 @@ products:
     availability: in_stock
     firstSeen: '2026-07-13'
     priceGbp: 24.3
-    priceEur: 28.3
-    priceCad: 45.9
+    priceEur: 28.8
+    priceCad: 47.6
     url: https://www.gamenerdz.com/warhammer-the-old-world-modular-movement-trays
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/TR-05-10-99222799001-WarhammerTheOldWorldModularMovementTrays.jpg?v=1704461153
     evidence:
@@ -7750,7 +7877,7 @@ products:
     status: current
     availability: in_stock
     firstSeen: '2026-07-13'
-    priceCad: 45.05
+    priceCad: 48.45
     url: https://www.gamenerdz.com/warhammer-the-old-world-dice-set
     imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/files/https___trade.games-workshop.com_assets_2024_01_TR-05-54-99222799002-WHTOWTheOldWorldDiceSet.jpg?v=1760301511
     evidence:
@@ -7865,8 +7992,8 @@ products:
     availability: in_stock
     firstSeen: '2026-07-13'
     priceGbp: 24.75
-    priceEur: 28.7
-    priceCad: 46.75
+    priceEur: 29.2
+    priceCad: 48.45
     url: https://www.gamenerdz.com/warhammer-the-horus-heresy-age-of-darkness-dice-set-20
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/https___trade.games-workshop.com_assets_2025_07_99223099039_HorusHeresyAgeofDarknessDice3.jpg?v=1754037247
     evidence:
@@ -8661,6 +8788,22 @@ products:
       - arc-gw-webstore:/en-GB/170mm-Oval-Base
       - mfr-gw-trade:99229999136
       - ret-goblingaming:170mm-oval-base
+  - id: games-workshop/99229999139
+    name: Citadel I.D. Tag - Crusade Badge
+    manufacturer: games-workshop
+    productCode: '99229999139'
+    sku: '99229999139'
+    gameSystemsBasis: not-applicable
+    settingsBasis: not-applicable
+    category: hobby-auxiliary
+    categoryBasis: code
+    roleBasis: unknown
+    status: discontinued
+    firstSeen: '2026-12-05'
+    priceGbp: 4.0
+    url: http://www.games-workshop.com:80/en-GB/Crusade-Badge-Tag
+    evidence:
+      - arc-gw-webstore:/en-GB/Crusade-Badge-Tag
   - id: games-workshop/99229999140
     name: CITADEL 32MM ROUND BASE SET (100-PACK)
     manufacturer: games-workshop
@@ -8871,12 +9014,16 @@ products:
     categoryBasis: code
     roleBasis: unknown
     status: current
+    availability: in_stock
     firstSeen: '2026-07-13'
+    priceEur: 10.6
     url: https://www.gamenerdz.com/citadel-colour-mordian-corpsegrass-tufts
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/citadel-colour-tufts-mordian-corpsegrass-games-workshop-radaddel.webp?v=1791422077
     evidence:
       - mfr-gw-trade:99229999176
       - ret-gamenerdz:/citadel-colour-mordian-corpsegrass-tufts
       - ret-radaddel:/citadel-colour-tufts-mordian-corpsegrass
+      - ret-radaddel:citadel-colour-tufts-mordian-corpsegrass
   - id: games-workshop/99229999177
     name: 'CITADEL COLOUR TUFTS: VERDIA VELDT'
     manufacturer: games-workshop
@@ -9698,6 +9845,7 @@ products:
     evidence:
       - arc-gw-webstore:/en-GB/Cadians-Paint-Drop
       - arc-gw-webstore:/en-GB/Citadel-Palette-Pad
+      - arc-gw-webstore:/en-GB/Daemonettes-Paint-Drop
   - id: games-workshop/99239999080
     name: Citadel Project Box
     manufacturer: games-workshop
@@ -10001,7 +10149,7 @@ products:
     availability: in_stock
     firstSeen: '2026-07-13'
     priceGbp: 18.45
-    priceEur: 21.3
+    priceEur: 21.6
     url: https://www.gamenerdz.com/citadel-tools-knife
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/products/99239999117_ModellingKnifeStock.jpg?v=1665765702
     evidence:
@@ -10029,7 +10177,7 @@ products:
     availability: in_stock
     firstSeen: '2026-07-13'
     priceGbp: 13.51
-    priceEur: 16.0
+    priceEur: 16.4
     url: https://www.gamenerdz.com/citadel-colour-spray-stick
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/products/https___trade.games-workshop.com_assets_2021_10_99239999118_CitadelSprayStickStock.jpg?v=1635541751
     evidence:
@@ -10084,6 +10232,7 @@ products:
     availability: in_stock
     firstSeen: '2026-07-13'
     priceGbp: 15.3
+    priceEur: 19.7
     url: https://www.gamenerdz.com/citadel-colour-assembly-stand
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/products/https___trade.games-workshop.com_assets_2021_10_99239999120_AssemblyStandStock.jpg?v=1635955210
     evidence:
@@ -10091,6 +10240,7 @@ products:
       - ret-gamenerdz:/citadel-colour-assembly-stand
       - ret-goblingaming:colour-assembly-stand-citadel
       - ret-radaddel:/citadel-colour-assembly-stand-2021
+      - ret-radaddel:citadel-colour-assembly-stand-2021
   - id: games-workshop/99239999121
     name: CITADEL COLOUR SUB-ASSEMBLY HOLDER
     manufacturer: games-workshop
@@ -10160,7 +10310,7 @@ products:
     availability: in_stock
     firstSeen: '2026-07-13'
     priceGbp: 19.35
-    priceEur: 22.6
+    priceEur: 22.8
     url: https://www.gamenerdz.com/citadel-tools-drill
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/products/99239999123_Drill.jpg?v=1665765691
     evidence:
@@ -10189,7 +10339,7 @@ products:
     firstSeen: '2026-07-13'
     priceGbp: 34.2
     priceEur: 41.0
-    priceCad: 62.9
+    priceCad: 64.6
     url: https://www.gamenerdz.com/citadel-stormvault-skirmish-case
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/TR-60-37-99239999124-StormvaultSkirmishCase.jpg?v=1697212540
     evidence:
@@ -10217,7 +10367,7 @@ products:
     firstSeen: '2026-07-13'
     priceGbp: 62.55
     priceEur: 73.7
-    priceCad: 114.75
+    priceCad: 119.0
     url: https://www.gamenerdz.com/warhammer-stormvault-combat-case
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/https___trade.games-workshop.com_assets_2024_10_99239999126_StormvaultCombatCase4.jpg?v=1728659783
     evidence:
@@ -10244,7 +10394,7 @@ products:
     availability: in_stock
     firstSeen: '2026-07-13'
     priceGbp: 3.6
-    priceCad: 6.8
+    priceCad: 7.05
     url: https://www.gamenerdz.com/warhammer-colour-painting-handle
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/https___trade.games-workshop.com_assets_2026_03_99239999127_WarhammerColourPaintingHandleMKIII3.jpg?v=1774029075
     evidence:
@@ -10271,7 +10421,7 @@ products:
     firstSeen: '2026-07-13'
     priceGbp: 8.1
     priceEur: 10.8
-    priceCad: 15.3
+    priceCad: 15.55
     url: https://www.gamenerdz.com/warhammer-servo-skull-palette
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/https___trade.games-workshop.com_assets_2024_10_99239999128_WarhammerServoSkullPalette2.jpg?v=1728659722
     evidence:
@@ -10348,8 +10498,8 @@ products:
     availability: in_stock
     firstSeen: '2026-07-13'
     priceGbp: 11.25
-    priceEur: 11.9
-    priceCad: 20.4
+    priceEur: 12.0
+    priceCad: 21.25
     url: https://www.gamenerdz.com/warhammer-colour-tool-set
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/https___trade.games-workshop.com_assets_2026_03_99239999141_WarhammerColourToolSet4.jpg?v=1774029056
     evidence:

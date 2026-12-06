@@ -178,6 +178,7 @@ products:
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 28.0
+    priceEur: 29.05
     url: https://store.warlordgames.com/products/english-army-1415-1429
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/EnglishArmy_cover.jpg?v=1575566094
     description: |-
@@ -197,6 +198,7 @@ products:
     evidence:
       - legacy-catalog:warlord-games/bolt-action/general/english-army-1415-1429
       - mfr-warlord-store:english-army-1415-1429
+      - ret-radaddel:english-army-1415-1429
   - id: perry-miniatures/AO50
     name: Agincourt French Infantry
     manufacturer: perry-miniatures
@@ -301,7 +303,7 @@ products:
     categoryBasis: mapped
     packaging: single
     status: current
-    availability: out_of_stock
+    availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 28.0
     url: https://store.warlordgames.com/products/american-war-of-independence-continental-infantry-1776-1783
@@ -366,6 +368,7 @@ products:
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 28.0
+    priceEur: 29.05
     url: https://store.warlordgames.com/products/napoleonic-british-light-dragoons-1808-1815
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/Lt_Dragoon_box_cover.jpg?v=1575566183
     description: |-
@@ -381,6 +384,7 @@ products:
     evidence:
       - legacy-catalog:warlord-games/bolt-action/british/napoleonic-british-light-dragoons-1808-1815
       - mfr-warlord-store:napoleonic-british-light-dragoons-1808-1815
+      - ret-radaddel:napoleonic-british-light-dragoons-1808-1815
   - id: perry-miniatures/BH90-BRIG
     name: Napoleonic British Light Dragoons 1808-1815 Brigade (2 boxes)
     manufacturer: perry-miniatures
@@ -559,6 +563,620 @@ products:
     evidence:
       - legacy-catalog:warlord-games/black-powder/french/franco-prussian-war-french-infantry-firing-line
       - mfr-warlord-store:franco-prussian-war-french-infantry-firing-line
+  - id: perry-miniatures/PM-ACW001
+    name: American Civil War Infantry
+    manufacturer: perry-miniatures
+    sku: '111487'
+    gameSystemsBasis: setting
+    settings:
+      - horse-and-musket
+    settingsBasis: code
+    categoryBasis: unknown
+    status: current
+    availability: out_of_stock
+    firstSeen: '2026-12-06'
+    priceEur: 29.45
+    url: https://radaddel.de/products/american-civil-war-infantry
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/111487-american-civil-war-infantry-pm-acw001-1.webp?v=1781189261
+    evidence:
+      - ret-radaddel:american-civil-war-infantry
+  - id: perry-miniatures/PM-ACW002
+    name: American Civil War Cavalry
+    manufacturer: perry-miniatures
+    sku: '111488'
+    gameSystemsBasis: setting
+    settings:
+      - horse-and-musket
+    settingsBasis: code
+    categoryBasis: unknown
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-06'
+    priceEur: 29.45
+    url: https://radaddel.de/products/american-civil-war-cavalry
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/111488-american-civil-war-cavalry-pm-acw002-1.webp?v=1781189265
+    evidence:
+      - ret-radaddel:american-civil-war-cavalry
+  - id: perry-miniatures/PM-ACW070
+    name: American Civil War Zouaves
+    manufacturer: perry-miniatures
+    sku: '111489'
+    gameSystemsBasis: setting
+    settings:
+      - horse-and-musket
+    settingsBasis: code
+    categoryBasis: unknown
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-06'
+    priceEur: 25.6
+    url: https://radaddel.de/products/american-civil-war-zouaves
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/111489-american-civil-war-zouaves-pm-acw070-1.webp?v=1781189269
+    evidence:
+      - ret-radaddel:american-civil-war-zouaves
+  - id: perry-miniatures/PM-ACW080
+    name: American Civil War Confederate Infantry
+    manufacturer: perry-miniatures
+    sku: '111481'
+    gameSystemsBasis: setting
+    settings:
+      - horse-and-musket
+    settingsBasis: code
+    categoryBasis: unknown
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-06'
+    priceEur: 29.45
+    url: https://radaddel.de/products/american-civil-war-confederate-infantry
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/111481-american-civil-war-confederate-infantry-pm-acw080-1.webp?v=1781189253
+    evidence:
+      - ret-radaddel:american-civil-war-confederate-infantry
+  - id: perry-miniatures/PM-ACW090
+    name: American Civil War Artillery
+    manufacturer: perry-miniatures
+    sku: '112596'
+    gameSystemsBasis: setting
+    settings:
+      - horse-and-musket
+    settingsBasis: code
+    categoryBasis: unknown
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-06'
+    priceEur: 29.45
+    url: https://radaddel.de/products/american-civil-war-artillery
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/112596-american-civil-war-artillery-pm-acw090-1.webp?v=1781189779
+    evidence:
+      - ret-radaddel:american-civil-war-artillery
+  - id: perry-miniatures/PM-ACW115
+    name: American Civil War Union Infantry 1861-65
+    manufacturer: perry-miniatures
+    sku: '116444'
+    gameSystemsBasis: setting
+    settings:
+      - horse-and-musket
+    settingsBasis: code
+    categoryBasis: unknown
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-06'
+    priceEur: 29.45
+    url: https://radaddel.de/products/american-civil-war-union-infantry-1861-65
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/116444-american-civil-war-union-infantry-1861-65-pm-acw115-1.webp?v=1781191684
+    evidence:
+      - ret-radaddel:american-civil-war-union-infantry-1861-65
+  - id: perry-miniatures/PM-ACW120
+    name: American Civil War Union Infantry in sack coats Skirmishing 1861-65
+    manufacturer: perry-miniatures
+    sku: '116538'
+    gameSystemsBasis: setting
+    settings:
+      - horse-and-musket
+    settingsBasis: code
+    categoryBasis: unknown
+    status: current
+    availability: out_of_stock
+    firstSeen: '2026-12-06'
+    priceEur: 29.45
+    url: https://radaddel.de/products/american-civil-war-union-infantry-in-sack-coats-skirmishing-1861-65
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/116538-american-civil-war-union-infantry-in-sack-coats-skirmishing-1861-65-pm-acw120-1.webp?v=1781191727
+    evidence:
+      - ret-radaddel:american-civil-war-union-infantry-in-sack-coats-skirmishing-1861-65
+  - id: perry-miniatures/PM-AN100
+    name: Napoleonic Austrian Hussars 1805-15
+    manufacturer: perry-miniatures
+    sku: '122881'
+    gameSystemsBasis: setting
+    settings:
+      - horse-and-musket
+    settingsBasis: code
+    categoryBasis: unknown
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-06'
+    priceEur: 29.45
+    url: https://radaddel.de/products/napoleonic-austrian-hussars-1805-15
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/122881-napoleonic-austrian-hussars-1805-15-pm-an100-1.webp?v=1781199577
+    evidence:
+      - ret-radaddel:napoleonic-austrian-hussars-1805-15
+  - id: perry-miniatures/PM-AN80
+    name: Napoleonic Austrian 'German' Cavalry 1798-1815
+    manufacturer: perry-miniatures
+    sku: '121788'
+    gameSystemsBasis: setting
+    settings:
+      - horse-and-musket
+    settingsBasis: code
+    categoryBasis: unknown
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-06'
+    priceEur: 29.45
+    url: https://radaddel.de/products/napoleonic-austrian-german-cavalry-1798-1815
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/121788-napoleonic-austrian-german-cavalry-1798-1815-pm-an80-1.webp?v=1781197748
+    evidence:
+      - ret-radaddel:napoleonic-austrian-german-cavalry-1798-1815
+  - id: perry-miniatures/PM-AO50
+    name: Agincourt French Infantry 1415-1429
+    manufacturer: perry-miniatures
+    sku: '115483'
+    gameSystemsBasis: unknown
+    settingsBasis: unknown
+    categoryBasis: unknown
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-06'
+    priceEur: 29.45
+    url: https://radaddel.de/products/agincourt-french-infantry-1415-1429
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/115483-agincourt-french-infantry-1415-1429-pm-ao50-1.webp?v=1781191167
+    evidence:
+      - ret-radaddel:agincourt-french-infantry-1415-1429
+  - id: perry-miniatures/PM-AO60
+    name: Agincourt Foot Knights 1415-1429
+    manufacturer: perry-miniatures
+    sku: '115451'
+    gameSystemsBasis: unknown
+    settingsBasis: unknown
+    categoryBasis: unknown
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-06'
+    priceEur: 29.45
+    url: https://radaddel.de/products/agincourt-foot-knights-1415-1429
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/115451-agincourt-foot-knights-1415-1429-pm-ao60-1.webp?v=1781191160
+    evidence:
+      - ret-radaddel:agincourt-foot-knights-1415-1429
+  - id: perry-miniatures/PM-AO70
+    name: Agincourt Mounted Knights 1415-1429
+    manufacturer: perry-miniatures
+    sku: '119194'
+    gameSystemsBasis: unknown
+    settingsBasis: unknown
+    categoryBasis: unknown
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-06'
+    priceEur: 29.45
+    url: https://radaddel.de/products/agincourt-mounted-knights-1415-1429
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/119194-agincourt-mounted-knights-1415-1429-pm-ao70-1.webp?v=1781193508
+    evidence:
+      - ret-radaddel:agincourt-mounted-knights-1415-1429
+  - id: perry-miniatures/PM-AW250
+    name: American War of Independence Continental Infantry 1776-1783
+    manufacturer: perry-miniatures
+    sku: '112915'
+    gameSystemsBasis: setting
+    settings:
+      - horse-and-musket
+    settingsBasis: code
+    categoryBasis: unknown
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-06'
+    priceEur: 29.45
+    url: https://radaddel.de/products/american-war-of-independence-continental-infantry-1776-1783
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/112915-american-war-of-independence-continental-infantry-1776-1783-pm-aw250-1.webp?v=1781189899
+    evidence:
+      - ret-radaddel:american-war-of-independence-continental-infantry-1776-1783
+  - id: perry-miniatures/PM-BH001
+    name: Napoleonic British Line Infantry
+    manufacturer: perry-miniatures
+    sku: '111493'
+    gameSystemsBasis: setting
+    settings:
+      - horse-and-musket
+    settingsBasis: code
+    categoryBasis: unknown
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-06'
+    priceEur: 29.45
+    url: https://radaddel.de/products/napoleonic-british-line-infantry
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/111493-napoleonic-british-line-infantry-pm-bh001-1.webp?v=1781189307
+    evidence:
+      - ret-radaddel:napoleonic-british-line-infantry
+  - id: perry-miniatures/PM-BH080
+    name: Napoleonic British Hussars
+    manufacturer: perry-miniatures
+    sku: '111494'
+    gameSystemsBasis: setting
+    settings:
+      - horse-and-musket
+    settingsBasis: code
+    categoryBasis: unknown
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-06'
+    priceEur: 29.05
+    url: https://radaddel.de/products/napoleonic-british-hussars
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/111494-napoleonic-british-hussars-pm-bh080-1.webp?v=1781189315
+    evidence:
+      - ret-radaddel:napoleonic-british-hussars
+  - id: perry-miniatures/PM-FN100
+    name: Napoleonic French Line Infantry 1812-1815
+    manufacturer: perry-miniatures
+    sku: '111497'
+    gameSystemsBasis: setting
+    settings:
+      - horse-and-musket
+    settingsBasis: code
+    categoryBasis: unknown
+    status: current
+    availability: out_of_stock
+    firstSeen: '2026-12-06'
+    priceEur: 29.45
+    url: https://radaddel.de/products/napoleonic-french-line-infantry-1812-1815
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/111497-napoleonic-french-line-infantry-1812-1815-pm-fn100-1.webp?v=1781189341
+    evidence:
+      - ret-radaddel:napoleonic-french-line-infantry-1812-1815
+  - id: perry-miniatures/PM-FN120
+    name: Napoleonic French Heavy Cavalry 1812-1815
+    manufacturer: perry-miniatures
+    sku: '111498'
+    gameSystemsBasis: setting
+    settings:
+      - horse-and-musket
+    settingsBasis: code
+    categoryBasis: unknown
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-06'
+    priceEur: 29.05
+    url: https://radaddel.de/products/napoleonic-french-heavy-cavalry-1812-1815
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/111498-napoleonic-french-heavy-cavalry-1812-1815-pm-fn120-1.webp?v=1781189347
+    evidence:
+      - ret-radaddel:napoleonic-french-heavy-cavalry-1812-1815
+  - id: perry-miniatures/PM-FN140
+    name: Napolenic French Hussars 1792-1815
+    manufacturer: perry-miniatures
+    sku: '111500'
+    gameSystemsBasis: setting
+    settings:
+      - horse-and-musket
+    settingsBasis: code
+    categoryBasis: unknown
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-06'
+    priceEur: 27.7
+    url: https://radaddel.de/products/napolenic-french-hussars-1792-1815
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/111500-napolenic-french-hussars-1792-1815-pm-fn140-1.webp?v=1781189362
+    evidence:
+      - ret-radaddel:napolenic-french-hussars-1792-1815
+  - id: perry-miniatures/PM-FN230
+    name: French Line Chasseurs a Cheval 1808-15
+    manufacturer: perry-miniatures
+    sku: '122221'
+    gameSystemsBasis: unknown
+    settingsBasis: unknown
+    categoryBasis: unknown
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-06'
+    priceEur: 29.45
+    url: https://radaddel.de/products/french-line-chasseurs-a-cheval-1808-15
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/122221-french-line-chasseurs-a-cheval-1808-15-pm-fn230-1.webp?v=1781198437
+    evidence:
+      - ret-radaddel:french-line-chasseurs-a-cheval-1808-15
+  - id: perry-miniatures/PM-FN250
+    name: French Napoleonic Infantry Battalion 1807-14
+    manufacturer: perry-miniatures
+    sku: '121076'
+    gameSystemsBasis: setting
+    settings:
+      - horse-and-musket
+    settingsBasis: code
+    categoryBasis: unknown
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-06'
+    priceEur: 29.45
+    url: https://radaddel.de/products/french-napoleonic-infantry-battalion-1807-14
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/121076-french-napoleonic-infantry-battalion-1807-14-pm-fn250-1.webp?v=1787250705
+    evidence:
+      - ret-radaddel:french-napoleonic-infantry-battalion-1807-14
+  - id: perry-miniatures/PM-FN260
+    name: Elite Companies French Infantry 1807-14
+    manufacturer: perry-miniatures
+    sku: '121077'
+    gameSystemsBasis: unknown
+    settingsBasis: unknown
+    categoryBasis: unknown
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-06'
+    priceEur: 29.45
+    url: https://radaddel.de/products/elite-companies-french-infantry-1807-14
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/121077-elite-companies-french-infantry-1807-14-pm-fn260-1.webp?v=1787250706
+    evidence:
+      - ret-radaddel:elite-companies-french-infantry-1807-14
+  - id: perry-miniatures/PM-GWW01
+    name: Afrikakorps, German Infantry 1941-43
+    manufacturer: perry-miniatures
+    sku: '112006'
+    gameSystemsBasis: unknown
+    settingsBasis: unknown
+    categoryBasis: unknown
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-06'
+    priceEur: 29.45
+    url: https://radaddel.de/products/afrikakorps-german-infantry-1941-43
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/112006-afrikakorps-german-infantry-1941-43-pm-gww01-1.webp?v=1781189546
+    evidence:
+      - ret-radaddel:afrikakorps-german-infantry-1941-43
+  - id: perry-miniatures/PM-PN01
+    name: Napoleonic Prussian Line Infantry 1813-1815
+    manufacturer: perry-miniatures
+    sku: '111496'
+    gameSystemsBasis: setting
+    settings:
+      - horse-and-musket
+    settingsBasis: code
+    categoryBasis: unknown
+    status: current
+    availability: out_of_stock
+    firstSeen: '2026-12-06'
+    priceEur: 29.45
+    url: https://radaddel.de/products/napoleonic-prussian-line-infantry-1813-1815
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/111496-napoleonic-prussian-line-infantry-1813-1815-pm-pn01-1.webp?v=1781189335
+    evidence:
+      - ret-radaddel:napoleonic-prussian-line-infantry-1813-1815
+  - id: perry-miniatures/PM-RN20
+    name: Russian Napoleonic Infantry 1809-14
+    manufacturer: perry-miniatures
+    sku: '122222'
+    gameSystemsBasis: setting
+    settings:
+      - horse-and-musket
+    settingsBasis: code
+    categoryBasis: unknown
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-06'
+    priceEur: 29.45
+    url: https://radaddel.de/products/russian-napoleonic-infantry-1809-14
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/122222-russian-napoleonic-infantry-1809-14-pm-rn20-1.webp?v=1781198439
+    evidence:
+      - ret-radaddel:russian-napoleonic-infantry-1809-14
+  - id: perry-miniatures/PM-RPB1
+    name: North American Farmhouse 1750-1900
+    manufacturer: perry-miniatures
+    sku: '111502'
+    gameSystemsBasis: unknown
+    settingsBasis: unknown
+    categoryBasis: unknown
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-06'
+    priceEur: 19.9
+    url: https://radaddel.de/products/north-american-farmhouse-1750-1900
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/111502-north-american-farmhouse-1750-1900-pm-rpb1-1.webp?v=1781189374
+    evidence:
+      - ret-radaddel:north-american-farmhouse-1750-1900
+  - id: perry-miniatures/PM-RPB2
+    name: North American Store 1800-1900
+    manufacturer: perry-miniatures
+    sku: '111503'
+    gameSystemsBasis: unknown
+    settingsBasis: unknown
+    categoryBasis: unknown
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-06'
+    priceEur: 21.2
+    url: https://radaddel.de/products/north-american-store-1800-1900
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/111503-north-american-store-1800-1900-pm-rpb2-1.webp?v=1781189379
+    evidence:
+      - ret-radaddel:north-american-store-1800-1900
+  - id: perry-miniatures/PM-SA30
+    name: Mahdist Ansar
+    manufacturer: perry-miniatures
+    sku: '112415'
+    gameSystemsBasis: unknown
+    settingsBasis: unknown
+    categoryBasis: unknown
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-06'
+    priceEur: 25.6
+    url: https://radaddel.de/products/mahdist-ansar
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/112415-mahdist-ansar-pm-sa30-1.webp?v=1781189704
+    evidence:
+      - ret-radaddel:mahdist-ansar
+  - id: perry-miniatures/PM-US01
+    name: US Infantry 1942-45
+    manufacturer: perry-miniatures
+    sku: '119706'
+    gameSystemsBasis: unknown
+    settingsBasis: unknown
+    categoryBasis: unknown
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-06'
+    priceEur: 29.45
+    url: https://radaddel.de/products/us-infantry-1942-45
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/119706-us-infantry-1942-45-pm-us01-1.webp?v=1781195207
+    evidence:
+      - ret-radaddel:us-infantry-1942-45
+  - id: perry-miniatures/PM-VLW01
+    name: British Infantry (Afghanistan and Sudan) 1877-1885
+    manufacturer: perry-miniatures
+    sku: '115727'
+    gameSystemsBasis: unknown
+    settingsBasis: unknown
+    categoryBasis: unknown
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-06'
+    priceEur: 29.45
+    url: https://radaddel.de/products/british-infantry-afghanistan-and-sudan-1877-1885
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/115727-british-infantry-afghanistan-and-sudan-1877-1885-pm-vlw01-1.webp?v=1781191286
+    evidence:
+      - ret-radaddel:british-infantry-afghanistan-and-sudan-1877-1885
+  - id: perry-miniatures/PM-VLW20
+    name: British Zulu War Infantry
+    manufacturer: perry-miniatures
+    sku: '117005'
+    gameSystemsBasis: unknown
+    settingsBasis: unknown
+    categoryBasis: unknown
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-06'
+    priceEur: 29.45
+    url: https://radaddel.de/products/british-zulu-war-infantry
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/117005-british-zulu-war-infantry-pm-vlw20-1.webp?v=1781192065
+    evidence:
+      - ret-radaddel:british-zulu-war-infantry
+  - id: perry-miniatures/PM-VLW41
+    name: Zulus
+    manufacturer: perry-miniatures
+    sku: '122223'
+    gameSystemsBasis: unknown
+    settingsBasis: unknown
+    categoryBasis: unknown
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-06'
+    priceEur: 29.45
+    url: https://radaddel.de/products/zulus
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/122223-zulus-pm-vlw41-1.webp?v=1781198442
+    evidence:
+      - ret-radaddel:zulus
+  - id: perry-miniatures/PM-VLW80
+    name: Afghan Tribesmen
+    manufacturer: perry-miniatures
+    sku: '122224'
+    gameSystemsBasis: unknown
+    settingsBasis: unknown
+    categoryBasis: unknown
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-06'
+    priceEur: 29.45
+    url: https://radaddel.de/products/afghan-tribesmen
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/122224-afghan-tribesmen-pm-vlw80-1.webp?v=1781198444
+    evidence:
+      - ret-radaddel:afghan-tribesmen
+  - id: perry-miniatures/PM-WG-RPB3
+    name: Medieval Cottage 1300-1700
+    manufacturer: perry-miniatures
+    sku: '111501'
+    gameSystemsBasis: unknown
+    settingsBasis: unknown
+    categoryBasis: unknown
+    status: current
+    availability: out_of_stock
+    firstSeen: '2026-12-06'
+    priceEur: 21.96
+    url: https://radaddel.de/products/medieval-cottage-1300-1700
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/111501-medieval-cottage-1300-1700-pm-wg-rpb3-1.webp?v=1781189370
+    evidence:
+      - ret-radaddel:medieval-cottage-1300-1700
+  - id: perry-miniatures/PM-WR40
+    name: Mounted Men at Arms
+    manufacturer: perry-miniatures
+    sku: '111492'
+    gameSystemsBasis: unknown
+    settingsBasis: unknown
+    categoryBasis: unknown
+    status: current
+    availability: out_of_stock
+    firstSeen: '2026-12-06'
+    priceEur: 29.45
+    url: https://radaddel.de/products/mounted-men-at-arms
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/111492-mounted-men-at-arms-pm-wr40-1.webp?v=1781189300
+    evidence:
+      - ret-radaddel:mounted-men-at-arms
+  - id: perry-miniatures/PM-WR50
+    name: Foot Knights 1450-1500
+    manufacturer: perry-miniatures
+    sku: '113483'
+    gameSystemsBasis: unknown
+    settingsBasis: unknown
+    categoryBasis: unknown
+    status: current
+    availability: out_of_stock
+    firstSeen: '2026-12-06'
+    priceEur: 29.45
+    url: https://radaddel.de/products/foot-knights-1450-1500
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/113483-foot-knights-1450-1500-pm-wr50-1.webp?v=1781190235
+    evidence:
+      - ret-radaddel:foot-knights-1450-1500
+  - id: perry-miniatures/PM-WR60
+    name: 'Wars of the Roses: Light Cavalry (1450-1500)'
+    manufacturer: perry-miniatures
+    sku: '114403'
+    gameSystemsBasis: unknown
+    settingsBasis: unknown
+    categoryBasis: unknown
+    status: current
+    availability: out_of_stock
+    firstSeen: '2026-12-06'
+    priceEur: 29.45
+    url: https://radaddel.de/products/wars-of-the-roses-light-cavalry-1450-1500
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/114403-wars-of-the-roses-light-cavalry-1450-1500-pm-wr60-1.webp?v=1781190631
+    evidence:
+      - ret-radaddel:wars-of-the-roses-light-cavalry-1450-1500
+  - id: perry-miniatures/PMDOW1
+    name: Perry Miniatures Napoleonic Duchy of Warsaw Infantry Battalion 1807-14 New
+    manufacturer: perry-miniatures
+    productCode: PMDOW1
+    sku: PMDOW1
+    gameSystemsBasis: setting
+    settings:
+      - horse-and-musket
+    settingsBasis: code
+    category: miniatures
+    categoryBasis: code
+    status: current
+    availability: out_of_stock
+    firstSeen: '2026-12-06'
+    priceCad: 42.0
+    url: https://tistaminis.com/products/perry-miniatures-napoleonic-duchy-of-warsaw-infantry-battalion-1807-14
+    imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/files/PMDOW1-1.jpg?v=1760328014
+    evidence:
+      - ret-tistaminis:perry-miniatures-napoleonic-duchy-of-warsaw-infantry-battalion-1807-14
+  - id: perry-miniatures/PMDOW2
+    name: Perry Miniatures Napoleonic Duchy of Warsaw Infantry, Elite Companies 1807-14 New
+    manufacturer: perry-miniatures
+    productCode: PMDOW2
+    sku: PMDOW2
+    gameSystemsBasis: setting
+    settings:
+      - horse-and-musket
+    settingsBasis: code
+    category: miniatures
+    categoryBasis: code
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-06'
+    priceCad: 42.0
+    url: https://tistaminis.com/products/perry-miniatures-napoleonic-duchy-of-warsaw-infantry-elite-companies-1807-14
+    imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/files/PMDOW2-1.jpg?v=1760328020
+    evidence:
+      - ret-tistaminis:perry-miniatures-napoleonic-duchy-of-warsaw-infantry-elite-companies-1807-14
   - id: perry-miniatures/PN1
     name: 'Napoleonic Wars: Prussian Line Infantry 1813-1815'
     manufacturer: perry-miniatures
@@ -672,6 +1290,7 @@ products:
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 28.0
+    priceCad: 42.0
     url: https://store.warlordgames.com/products/russian-napoleonic-uhlans-1812-14
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/files/1-600x396.jpg?v=1738771523
     description: |-
@@ -685,6 +1304,7 @@ products:
     evidence:
       - legacy-catalog:warlord-games/black-powder/general/russian-napoleonic-uhlans-1812-14
       - mfr-warlord-store:russian-napoleonic-uhlans-1812-14
+      - ret-tistaminis:perry-miniatures-russian-napoleonic-uhlans-1812-1814
   - id: perry-miniatures/RPB-3
     name: Medieval Cottage (1300-1700) plastic boxed set
     manufacturer: perry-miniatures
@@ -831,6 +1451,63 @@ products:
     evidence:
       - legacy-catalog:warlord-games/bolt-action/general/mahdist-revolt-mahdist-ansar-1884-plastic-boxed-set
       - mfr-warlord-store:mahdist-revolt-plastic-mahdist-ansar-1884
+  - id: perry-miniatures/SPA70
+    name: Perry Miniatures Spanish Napoleonic Infantry (1) 1808-11
+    manufacturer: perry-miniatures
+    productCode: SPA70
+    sku: SPA70
+    gameSystemsBasis: setting
+    settings:
+      - horse-and-musket
+    settingsBasis: code
+    category: miniatures
+    categoryBasis: code
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-06'
+    priceCad: 42.0
+    url: https://tistaminis.com/products/perry-miniatures-spanish-napoleonic-infantry-1-1808-11
+    imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/files/spa70.1.jpg?v=1760455722
+    evidence:
+      - ret-tistaminis:perry-miniatures-spanish-napoleonic-infantry-1-1808-11
+  - id: perry-miniatures/SPA80
+    name: Perry Miniatures Spanish Napoleonic Infantry (2) Firing Line 1808-11
+    manufacturer: perry-miniatures
+    productCode: SPA80
+    sku: SPA80
+    gameSystemsBasis: setting
+    settings:
+      - horse-and-musket
+    settingsBasis: code
+    category: miniatures
+    categoryBasis: code
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-06'
+    priceCad: 42.0
+    url: https://tistaminis.com/products/perry-miniatures-spanish-napoleonic-infantry-2-firing-line-1808-11
+    imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/files/SPA80.1.jpg?v=1760455728
+    evidence:
+      - ret-tistaminis:perry-miniatures-spanish-napoleonic-infantry-2-firing-line-1808-11
+  - id: perry-miniatures/SPA90
+    name: Perry Miniatures Spanish Napoleonic Guerrillas 1808-14
+    manufacturer: perry-miniatures
+    productCode: SPA90
+    sku: SPA90
+    gameSystemsBasis: setting
+    settings:
+      - horse-and-musket
+    settingsBasis: code
+    category: miniatures
+    categoryBasis: code
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-06'
+    priceCad: 50.0
+    url: https://tistaminis.com/products/perry-miniatures-spanish-napoleonic-guerrillas-1808-14
+    imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/files/SPA90.jpg?v=1775683161
+    evidence:
+      - ret-tistaminis:perry-miniatures-spanish-napoleonic-guerrillas-1808-14
   - id: perry-miniatures/VLW1
     name: British Infantry (Afghanistan and Sudan) 1877-1885
     manufacturer: perry-miniatures
@@ -1003,3 +1680,84 @@ products:
     evidence:
       - legacy-catalog:warlord-games/bolt-action/general/wars-of-the-roses-light-cavalry-1450-1500-plastic-boxed-set
       - mfr-warlord-store:wars-of-the-roses-light-cavalry-1450-1500-plastic-boxed-set
+  - id: perry-miniatures/desert-rats-1940-1943
+    name: Desert Rats 1940-1943
+    manufacturer: perry-miniatures
+    sku: '111479'
+    ean: '9780201379624'
+    eanConfidence: provisional
+    gameSystemsBasis: unknown
+    settingsBasis: unknown
+    categoryBasis: unknown
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-06'
+    priceEur: 26.1
+    url: https://radaddel.de/products/desert-rats-1940-1943
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/111479-desert-rats-1940-1943-pm-ww01-1.webp?v=1781189245
+    evidence:
+      - ret-radaddel:desert-rats-1940-1943
+  - id: perry-miniatures/mercenaries-european-infantry
+    name: Mercenaries' European Infantry
+    manufacturer: perry-miniatures
+    sku: '111491'
+    gameSystemsBasis: unknown
+    settingsBasis: unknown
+    categoryBasis: unknown
+    status: current
+    availability: out_of_stock
+    firstSeen: '2026-12-06'
+    priceEur: 32.5
+    url: https://radaddel.de/products/mercenaries-european-infantry
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/111491-mercenaries-european-infantry-pm-wr20-1.webp?v=1781189285
+    evidence:
+      - ret-radaddel:mercenaries-european-infantry
+  - id: perry-miniatures/napoleonic-austrian-infantry
+    name: Napoleonic Austrian Infantry
+    manufacturer: perry-miniatures
+    sku: '111495'
+    gameSystemsBasis: setting
+    settings:
+      - horse-and-musket
+    settingsBasis: code
+    categoryBasis: unknown
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-06'
+    priceEur: 29.45
+    url: https://radaddel.de/products/napoleonic-austrian-infantry
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/111495-napoleonic-austrian-infantry-pm-an40-1.webp?v=1781189326
+    evidence:
+      - ret-radaddel:napoleonic-austrian-infantry
+  - id: perry-miniatures/napoleonic-french-dragoons-1812-1815
+    name: Napoleonic French Dragoons 1812-1815
+    manufacturer: perry-miniatures
+    sku: '111499'
+    gameSystemsBasis: setting
+    settings:
+      - horse-and-musket
+    settingsBasis: code
+    categoryBasis: unknown
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-06'
+    priceEur: 29.45
+    url: https://radaddel.de/products/napoleonic-french-dragoons-1812-1815
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/111499-napoleonic-french-dragoons-1812-1815-pm-fn130-1.webp?v=1781189355
+    evidence:
+      - ret-radaddel:napoleonic-french-dragoons-1812-1815
+  - id: perry-miniatures/war-of-the-roses-infantry
+    name: War Of The Roses Infantry
+    manufacturer: perry-miniatures
+    sku: '111490'
+    gameSystemsBasis: unknown
+    settingsBasis: unknown
+    categoryBasis: unknown
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-06'
+    priceEur: 29.45
+    url: https://radaddel.de/products/war-of-the-roses-infantry
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/111490-war-of-the-roses-infantry-pm-wr01-1.webp?v=1781189276
+    evidence:
+      - ret-radaddel:war-of-the-roses-infantry
