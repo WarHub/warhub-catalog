@@ -113,7 +113,7 @@ public class SampleModeTests
             Assert.True(File.Exists(Path.Combine(outputDir, "manifest.yaml")));
 
             // Verify YAML structure
-            string vallejoYaml = await File.ReadAllTextAsync(Path.Combine(outputDir, "brands", "vallejo.yaml"));
+            string vallejoYaml = await File.ReadAllTextAsync(Path.Combine(outputDir, "brands", "vallejo.yaml"), TestContext.Current.CancellationToken);
             BrandCatalog? parsed = YamlDeserializer.Deserialize<BrandCatalog>(vallejoYaml);
             Assert.NotNull(parsed);
             Assert.Equal("Vallejo", parsed.Brand);

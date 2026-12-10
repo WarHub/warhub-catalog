@@ -32,8 +32,8 @@ public class BrandArchiveWriterTests
         string dir = NewTempDir();
         try
         {
-            await BrandArchiveWriter.WriteAsync(archive, dir, default);
-            string yaml = await File.ReadAllTextAsync(Path.Combine(dir, "brands", "citadel-colour.yaml"));
+            await BrandArchiveWriter.WriteAsync(archive, dir, TestContext.Current.CancellationToken);
+            string yaml = await File.ReadAllTextAsync(Path.Combine(dir, "brands", "citadel-colour.yaml"), TestContext.Current.CancellationToken);
             Assert.Contains("ean: '5011921027330'", yaml);
             Assert.Contains("productCode: '0605'", yaml);
         }
@@ -55,10 +55,10 @@ public class BrandArchiveWriterTests
         string dir = NewTempDir();
         try
         {
-            await BrandArchiveWriter.WriteAsync(archive, dir, default);
+            await BrandArchiveWriter.WriteAsync(archive, dir, TestContext.Current.CancellationToken);
             string filePath = Path.Combine(dir, "brands", "citadel-colour.yaml");
 
-            IReadOnlyList<PaintRecord> loaded = await BrandArchiveWriter.LoadAsync(filePath, default);
+            IReadOnlyList<PaintRecord> loaded = await BrandArchiveWriter.LoadAsync(filePath, TestContext.Current.CancellationToken);
 
             Assert.Equal(2, loaded.Count);
             Assert.Contains(loaded, p => p.Name == "Abaddon Black" && p.Ean == "5011921027330");
@@ -91,13 +91,13 @@ public class BrandArchiveWriterTests
         string dir = NewTempDir();
         try
         {
-            await BrandArchiveWriter.WriteAsync(archive, dir, default);
+            await BrandArchiveWriter.WriteAsync(archive, dir, TestContext.Current.CancellationToken);
             string filePath = Path.Combine(dir, "brands", "citadel-colour.yaml");
-            string yaml = (await File.ReadAllTextAsync(filePath)).Replace("\r\n", "\n");
+            string yaml = (await File.ReadAllTextAsync(filePath, TestContext.Current.CancellationToken)).Replace("\r\n", "\n");
             Assert.Contains("  colourless: true\n  role: varnish\n  firstSeen:", yaml);
             Assert.Contains("  availability: unknown\n  role: colour\n  firstSeen:", yaml);
 
-            IReadOnlyList<PaintRecord> loaded = await BrandArchiveWriter.LoadAsync(filePath, default);
+            IReadOnlyList<PaintRecord> loaded = await BrandArchiveWriter.LoadAsync(filePath, TestContext.Current.CancellationToken);
 
             Assert.Equal("colour", loaded.Single(p => p.Name == "Abaddon Black").Role);
             PaintRecord varnish = loaded.Single(p => p.Name == "'Ardcoat");
@@ -135,9 +135,9 @@ public class BrandArchiveWriterTests
         string dir = NewTempDir();
         try
         {
-            await BrandArchiveWriter.WriteAsync(archive, dir, default);
+            await BrandArchiveWriter.WriteAsync(archive, dir, TestContext.Current.CancellationToken);
             IReadOnlyList<PaintRecord> loaded =
-                await BrandArchiveWriter.LoadAsync(Path.Combine(dir, "brands", "citadel-colour.yaml"), default);
+                await BrandArchiveWriter.LoadAsync(Path.Combine(dir, "brands", "citadel-colour.yaml"), TestContext.Current.CancellationToken);
 
             PaintRecord back = loaded.Single(p => p.Name == "Hexwraith Flame");
             Assert.Equal(["5011921175291", "5011921175383"], back.AdditionalEans);
@@ -184,13 +184,13 @@ public class BrandArchiveWriterTests
         string dir = NewTempDir();
         try
         {
-            await BrandArchiveWriter.WriteAsync(archive, dir, default);
+            await BrandArchiveWriter.WriteAsync(archive, dir, TestContext.Current.CancellationToken);
             string filePath = Path.Combine(dir, "brands", "green-stuff-world.yaml");
-            string yaml = await File.ReadAllTextAsync(filePath);
+            string yaml = await File.ReadAllTextAsync(filePath, TestContext.Current.CancellationToken);
 
             Assert.Contains("weightG: 250", yaml);
 
-            IReadOnlyList<PaintRecord> loaded = await BrandArchiveWriter.LoadAsync(filePath, default);
+            IReadOnlyList<PaintRecord> loaded = await BrandArchiveWriter.LoadAsync(filePath, TestContext.Current.CancellationToken);
 
             PaintRecord back = loaded.Single(p => p.Name.StartsWith("Foam Primer"));
             Assert.Equal(250, back.Details.WeightG);
@@ -214,7 +214,7 @@ public class BrandArchiveWriterTests
         try
         {
             string filePath = Path.Combine(dir, "brands", "does-not-exist.yaml");
-            IReadOnlyList<PaintRecord> loaded = await BrandArchiveWriter.LoadAsync(filePath, default);
+            IReadOnlyList<PaintRecord> loaded = await BrandArchiveWriter.LoadAsync(filePath, TestContext.Current.CancellationToken);
             Assert.Empty(loaded);
         }
         finally
@@ -244,10 +244,10 @@ public class BrandArchiveWriterTests
         string dir = NewTempDir();
         try
         {
-            await BrandArchiveWriter.WriteAsync(archive, dir, default);
+            await BrandArchiveWriter.WriteAsync(archive, dir, TestContext.Current.CancellationToken);
             string filePath = Path.Combine(dir, "brands", "citadel-colour.yaml");
 
-            IReadOnlyList<PaintRecord> loaded = await BrandArchiveWriter.LoadAsync(filePath, default);
+            IReadOnlyList<PaintRecord> loaded = await BrandArchiveWriter.LoadAsync(filePath, TestContext.Current.CancellationToken);
 
             Assert.Equal(2, loaded.Count);
             Assert.Equal("Abaddon Black", loaded[0].Name);

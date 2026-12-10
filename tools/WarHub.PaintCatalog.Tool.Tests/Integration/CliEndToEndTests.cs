@@ -43,7 +43,7 @@ public class CliEndToEndTests
 
         try
         {
-            await File.WriteAllTextAsync(Path.Combine(srcDir, "Vallejo.md"), VallejoSample);
+            await File.WriteAllTextAsync(Path.Combine(srcDir, "Vallejo.md"), VallejoSample, TestContext.Current.CancellationToken);
 
             string barcodesPath = Path.Combine(root, "barcodes.yaml");
             await File.WriteAllTextAsync(barcodesPath, """
@@ -54,14 +54,14 @@ public class CliEndToEndTests
                   "Flat Red|Model Color":
                     ean: "8429551709576"
                     volumeMl: 33
-                """);
+                """, TestContext.Current.CancellationToken);
 
             string overridesPath = Path.Combine(root, "overrides.yaml");
             await File.WriteAllTextAsync(overridesPath, """
                 vallejo:
                   "Flat Red|Model Color":
                     volumeMl: 44
-                """);
+                """, TestContext.Current.CancellationToken);
 
             int exit = await PaintCatalogApp.RunAsync([
                 "--source", srcDir, "--output", outDir,
@@ -69,7 +69,7 @@ public class CliEndToEndTests
 
             Assert.Equal(0, exit);
 
-            string brandYaml = await File.ReadAllTextAsync(Path.Combine(outDir, "brands", "vallejo.yaml"));
+            string brandYaml = await File.ReadAllTextAsync(Path.Combine(outDir, "brands", "vallejo.yaml"), TestContext.Current.CancellationToken);
             Assert.Equal(33, VolumeOf(brandYaml, "Black"));
             Assert.Equal(44, VolumeOf(brandYaml, "Flat Red"));
             Assert.Equal(18, VolumeOf(brandYaml, "Sand Yellow"));
@@ -108,7 +108,7 @@ public class CliEndToEndTests
 
         try
         {
-            await File.WriteAllTextAsync(Path.Combine(srcDir, "Vallejo.md"), VallejoSample);
+            await File.WriteAllTextAsync(Path.Combine(srcDir, "Vallejo.md"), VallejoSample, TestContext.Current.CancellationToken);
 
             int exit = await PaintCatalogApp.RunAsync(["--source", srcDir, "--output", outDir]);
 
@@ -116,14 +116,14 @@ public class CliEndToEndTests
 
             string brandFile = Path.Combine(outDir, "brands", "vallejo.yaml");
             Assert.True(File.Exists(brandFile), $"Expected brand archive at {brandFile}");
-            string brandYaml = await File.ReadAllTextAsync(brandFile);
+            string brandYaml = await File.ReadAllTextAsync(brandFile, TestContext.Current.CancellationToken);
             Assert.Contains("category: paint", brandYaml);
             Assert.Contains("details:", brandYaml);
             Assert.Contains("name: Black", brandYaml);
 
             string ledgerFile = Path.Combine(outDir, "_liveness.yaml");
             Assert.True(File.Exists(ledgerFile), $"Expected liveness ledger at {ledgerFile}");
-            string ledgerYaml = await File.ReadAllTextAsync(ledgerFile);
+            string ledgerYaml = await File.ReadAllTextAsync(ledgerFile, TestContext.Current.CancellationToken);
             Assert.Contains("vallejo/", ledgerYaml);
         }
         finally
@@ -152,7 +152,7 @@ public class CliEndToEndTests
 
         try
         {
-            await File.WriteAllTextAsync(Path.Combine(srcDir, "Vallejo.md"), VallejoSample);
+            await File.WriteAllTextAsync(Path.Combine(srcDir, "Vallejo.md"), VallejoSample, TestContext.Current.CancellationToken);
 
             int exit = await PaintCatalogApp.RunAsync(
                 ["--source", srcDir, "--output", outDir, "--liveness", ledgerFile]);
@@ -163,7 +163,7 @@ public class CliEndToEndTests
             // Written where the flag points, directory and all -- the committed layout relies on
             // that for a fresh checkout, and for any run whose state/ dir does not exist yet.
             Assert.True(File.Exists(ledgerFile), $"Expected liveness ledger at {ledgerFile}");
-            Assert.Contains("vallejo/", await File.ReadAllTextAsync(ledgerFile));
+            Assert.Contains("vallejo/", await File.ReadAllTextAsync(ledgerFile, TestContext.Current.CancellationToken));
 
             // ...and NOT at the default, which in this repository is the path under the trigger.
             Assert.False(
@@ -200,7 +200,7 @@ public class CliEndToEndTests
 
         try
         {
-            await File.WriteAllTextAsync(Path.Combine(srcDir, "Vallejo.md"), VallejoWithVarnish);
+            await File.WriteAllTextAsync(Path.Combine(srcDir, "Vallejo.md"), VallejoWithVarnish, TestContext.Current.CancellationToken);
 
             // Forward direction: `Gloss Varnish` classifies as varnish and carries no flag.
             int exit = await PaintCatalogApp.RunAsync(["--source", srcDir, "--output", outDir]);
@@ -217,7 +217,7 @@ public class CliEndToEndTests
                     colourless: true
                   "Flat Red|Model Color":
                     colourless: true
-                """);
+                """, TestContext.Current.CancellationToken);
             exit = await PaintCatalogApp.RunAsync(["--source", srcDir, "--output", outDir, "--overrides", overridesPath]);
             Assert.Equal(1, exit);
             Assert.False(File.Exists(Path.Combine(outDir, "brands", "vallejo.yaml")));
@@ -243,7 +243,7 @@ public class CliEndToEndTests
 
         try
         {
-            await File.WriteAllTextAsync(Path.Combine(srcDir, "Vallejo.md"), VallejoWithVarnish);
+            await File.WriteAllTextAsync(Path.Combine(srcDir, "Vallejo.md"), VallejoWithVarnish, TestContext.Current.CancellationToken);
             string overridesPath = Path.Combine(root, "overrides.yaml");
             await File.WriteAllTextAsync(overridesPath, """
                 vallejo:
@@ -251,12 +251,12 @@ public class CliEndToEndTests
                     colourless: true
                   "Sand Yellow|Model Color":
                     role: pigment
-                """);
+                """, TestContext.Current.CancellationToken);
 
             int exit = await PaintCatalogApp.RunAsync(["--source", srcDir, "--output", outDir, "--overrides", overridesPath]);
 
             Assert.Equal(0, exit);
-            string brandYaml = await File.ReadAllTextAsync(Path.Combine(outDir, "brands", "vallejo.yaml"));
+            string brandYaml = await File.ReadAllTextAsync(Path.Combine(outDir, "brands", "vallejo.yaml"), TestContext.Current.CancellationToken);
             Assert.Equal("colour", FieldOf(brandYaml, "Black", "role"));
             Assert.Equal("colour", FieldOf(brandYaml, "Flat Red", "role"));
             Assert.Equal("pigment", FieldOf(brandYaml, "Sand Yellow", "role"));   // the override outranks the classifier
@@ -332,21 +332,21 @@ public class CliEndToEndTests
 
         try
         {
-            await File.WriteAllTextAsync(Path.Combine(srcDir, "Vallejo.md"), VallejoSample);
+            await File.WriteAllTextAsync(Path.Combine(srcDir, "Vallejo.md"), VallejoSample, TestContext.Current.CancellationToken);
 
             // The archived `Clear` is a varnish by name and carries no flag: the run must refuse,
             // and refuse for BOTH brands -- Vallejo's clean file must not be written either.
-            await File.WriteAllTextAsync(tamiyaFile, TamiyaArchive(clearIsFlagged: false));
+            await File.WriteAllTextAsync(tamiyaFile, TamiyaArchive(clearIsFlagged: false), TestContext.Current.CancellationToken);
             int exit = await PaintCatalogApp.RunAsync(["--source", srcDir, "--output", outDir]);
             Assert.Equal(1, exit);
             Assert.False(File.Exists(Path.Combine(outDir, "brands", "vallejo.yaml")));
-            Assert.DoesNotContain("role:", await File.ReadAllTextAsync(tamiyaFile));
+            Assert.DoesNotContain("role:", await File.ReadAllTextAsync(tamiyaFile, TestContext.Current.CancellationToken));
 
             // Flagged, the run passes and the archive-only file is stamped in place.
-            await File.WriteAllTextAsync(tamiyaFile, TamiyaArchive(clearIsFlagged: true));
+            await File.WriteAllTextAsync(tamiyaFile, TamiyaArchive(clearIsFlagged: true), TestContext.Current.CancellationToken);
             exit = await PaintCatalogApp.RunAsync(["--source", srcDir, "--output", outDir]);
             Assert.Equal(0, exit);
-            string tamiyaYaml = await File.ReadAllTextAsync(tamiyaFile);
+            string tamiyaYaml = await File.ReadAllTextAsync(tamiyaFile, TestContext.Current.CancellationToken);
             Assert.Equal("varnish", FieldOf(tamiyaYaml, "Clear", "role"));
             Assert.Equal("colour", FieldOf(tamiyaYaml, "Flat red", "role"));
             Assert.Equal("X-22", FieldOf(tamiyaYaml, "Clear", "productCode"));   // nothing else touched
@@ -355,13 +355,13 @@ public class CliEndToEndTests
             // A second run finds nothing to backfill and leaves the file byte-identical.
             exit = await PaintCatalogApp.RunAsync(["--source", srcDir, "--output", outDir]);
             Assert.Equal(0, exit);
-            Assert.Equal(tamiyaYaml, await File.ReadAllTextAsync(tamiyaFile));
+            Assert.Equal(tamiyaYaml, await File.ReadAllTextAsync(tamiyaFile, TestContext.Current.CancellationToken));
 
             // ...but a --brand run never touches a brand it was not asked for.
-            await File.WriteAllTextAsync(tamiyaFile, TamiyaArchive(clearIsFlagged: false));
+            await File.WriteAllTextAsync(tamiyaFile, TamiyaArchive(clearIsFlagged: false), TestContext.Current.CancellationToken);
             exit = await PaintCatalogApp.RunAsync(["--source", srcDir, "--output", outDir, "--brand", "Vallejo"]);
             Assert.Equal(0, exit);
-            Assert.DoesNotContain("role:", await File.ReadAllTextAsync(tamiyaFile));
+            Assert.DoesNotContain("role:", await File.ReadAllTextAsync(tamiyaFile, TestContext.Current.CancellationToken));
         }
         finally
         {
@@ -388,8 +388,8 @@ public class CliEndToEndTests
 
         try
         {
-            await File.WriteAllTextAsync(Path.Combine(srcDir, "Vallejo.md"), VallejoSample);
-            await File.WriteAllTextAsync(tamiyaFile, TamiyaArchive(clearIsFlagged: false));
+            await File.WriteAllTextAsync(Path.Combine(srcDir, "Vallejo.md"), VallejoSample, TestContext.Current.CancellationToken);
+            await File.WriteAllTextAsync(tamiyaFile, TamiyaArchive(clearIsFlagged: false), TestContext.Current.CancellationToken);
             string overridesPath = Path.Combine(root, "overrides.yaml");
             await File.WriteAllTextAsync(overridesPath, """
                 tamiya:
@@ -397,12 +397,12 @@ public class CliEndToEndTests
                     colourless: true
                   "Flat red|Acrylics Mini Flat":
                     role: primer
-                """);
+                """, TestContext.Current.CancellationToken);
 
             int exit = await PaintCatalogApp.RunAsync(["--source", srcDir, "--output", outDir, "--overrides", overridesPath]);
 
             Assert.Equal(0, exit);
-            string tamiyaYaml = await File.ReadAllTextAsync(tamiyaFile);
+            string tamiyaYaml = await File.ReadAllTextAsync(tamiyaFile, TestContext.Current.CancellationToken);
             Assert.Equal("true", FieldOf(tamiyaYaml, "Clear", "colourless"));
             Assert.Equal("varnish", FieldOf(tamiyaYaml, "Clear", "role"));
             Assert.Equal("", FieldOf(tamiyaYaml, "Clear", "hex"));            // the stand-in cleared in place
@@ -434,27 +434,27 @@ public class CliEndToEndTests
 
         try
         {
-            await File.WriteAllTextAsync(Path.Combine(srcDir, "Vallejo.md"), VallejoWithVarnish);
+            await File.WriteAllTextAsync(Path.Combine(srcDir, "Vallejo.md"), VallejoWithVarnish, TestContext.Current.CancellationToken);
             await File.WriteAllTextAsync(overridesPath, """
                 vallejo:
                   "Gloss Varnish|Auxiliaries":
                     colourless: true
-                """);
+                """, TestContext.Current.CancellationToken);
             Assert.Equal(0, await PaintCatalogApp.RunAsync(["--source", srcDir, "--output", outDir, "--overrides", overridesPath]));
             string brandFile = Path.Combine(outDir, "brands", "vallejo.yaml");
-            string firstSeen = FieldOf(await File.ReadAllTextAsync(brandFile), "Gloss Varnish", "firstSeen")!;
+            string firstSeen = FieldOf(await File.ReadAllTextAsync(brandFile, TestContext.Current.CancellationToken), "Gloss Varnish", "firstSeen")!;
 
             // The source drops the varnish; the maintainer reclassifies it meanwhile.
-            await File.WriteAllTextAsync(Path.Combine(srcDir, "Vallejo.md"), VallejoSample);
+            await File.WriteAllTextAsync(Path.Combine(srcDir, "Vallejo.md"), VallejoSample, TestContext.Current.CancellationToken);
             await File.WriteAllTextAsync(overridesPath, """
                 vallejo:
                   "Gloss Varnish|Auxiliaries":
                     colourless: true
                     role: cleaner
-                """);
+                """, TestContext.Current.CancellationToken);
             Assert.Equal(0, await PaintCatalogApp.RunAsync(["--source", srcDir, "--output", outDir, "--overrides", overridesPath]));
 
-            string brandYaml = await File.ReadAllTextAsync(brandFile);
+            string brandYaml = await File.ReadAllTextAsync(brandFile, TestContext.Current.CancellationToken);
             Assert.Equal("cleaner", FieldOf(brandYaml, "Gloss Varnish", "role"));
             Assert.Equal("true", FieldOf(brandYaml, "Gloss Varnish", "colourless"));
             Assert.Equal(firstSeen, FieldOf(brandYaml, "Gloss Varnish", "firstSeen"));   // append-only: history kept
