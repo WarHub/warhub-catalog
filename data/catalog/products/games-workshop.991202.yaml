@@ -1520,7 +1520,7 @@ products:
     categoryBasis: mapped
     packaging: single
     status: current
-    availability: in_stock
+    availability: out_of_stock
     firstSeen: '2026-07-07'
     priceGbp: 35.5
     priceEur: 39.4
@@ -2060,7 +2060,7 @@ products:
     categoryBasis: mapped
     packaging: single
     status: current
-    availability: out_of_stock
+    availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 25.0
     priceEur: 26.6
@@ -3357,7 +3357,7 @@ products:
     categoryBasis: mapped
     packaging: single
     status: current
-    availability: out_of_stock
+    availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 39.5
     priceEur: 46.9
@@ -3467,7 +3467,7 @@ products:
     categoryBasis: mapped
     packaging: single
     status: current
-    availability: in_stock
+    availability: out_of_stock
     firstSeen: '2026-07-07'
     priceGbp: 25.0
     priceEur: 26.6
@@ -4615,6 +4615,29 @@ products:
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99070201019_TzeentchMagister01.jpg
     evidence:
       - mfr-gw-algolia:prod3430127-99120201230
+  - id: games-workshop/99120201234
+    name: Tzaangor Shaman
+    manufacturer: games-workshop
+    productCode: '99120201234'
+    sku: '99120201234'
+    gameSystems:
+      - age-of-sigmar
+      - warhammer-40k
+    gameSystemsBasis: mapped
+    settings:
+      - age-of-sigmar
+      - warhammer-40k
+    settingsBasis: derived
+    category: miniatures
+    categoryBasis: mapped
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-10'
+    priceGbp: 26.0
+    url: https://www.warhammer.com/en-GB/shop/Tzaangor-Shaman
+    imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99070201021_TzaangorShamen01.jpg
+    evidence:
+      - mfr-gw-algolia:prod3430128-99120201234
   - id: games-workshop/99120201236
     name: Argent Shards
     manufacturer: games-workshop
@@ -6976,7 +6999,7 @@ products:
     categoryBasis: mapped
     packaging: single
     status: current
-    availability: in_stock
+    availability: out_of_stock
     firstSeen: '2026-07-07'
     priceGbp: 37.0
     url: https://www.warhammer.com/en-GB/shop/sylvaneth-lady-of-vines-2022
@@ -9656,7 +9679,7 @@ products:
     categoryBasis: mapped
     packaging: single
     status: current
-    availability: in_stock
+    availability: out_of_stock
     firstSeen: '2026-07-07'
     priceGbp: 42.5
     priceEur: 48.3
@@ -10711,7 +10734,7 @@ products:
     category: miniatures
     categoryBasis: mapped
     status: current
-    availability: in_stock
+    availability: out_of_stock
     firstSeen: '2026-07-13'
     priceGbp: 34.0
     priceEur: 35.6
@@ -13235,7 +13258,7 @@ products:
     categoryBasis: mapped
     packaging: single
     status: current
-    availability: in_stock
+    availability: out_of_stock
     firstSeen: '2026-07-07'
     priceGbp: 29.5
     priceEur: 30.3
@@ -13762,7 +13785,7 @@ products:
     categoryBasis: mapped
     packaging: single
     status: current
-    availability: in_stock
+    availability: out_of_stock
     firstSeen: '2026-07-07'
     priceGbp: 41.5
     priceEur: 42.2
@@ -14437,7 +14460,7 @@ products:
     categoryBasis: mapped
     packaging: single
     status: current
-    availability: out_of_stock
+    availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 27.0
     priceEur: 27.9
@@ -15299,7 +15322,7 @@ products:
     categoryBasis: mapped
     packaging: single
     status: current
-    availability: out_of_stock
+    availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 13.5
     url: https://www.warhammer.com/en-GB/shop/Deathrattle-Wight-King-2018
@@ -16110,7 +16133,7 @@ products:
     categoryBasis: mapped
     packaging: single
     status: current
-    availability: in_stock
+    availability: out_of_stock
     firstSeen: '2026-07-07'
     priceGbp: 37.0
     url: https://www.warhammer.com/en-GB/shop/Nighthaunt-Bladegheist-Revenants-2018
@@ -16391,7 +16414,7 @@ products:
     categoryBasis: mapped
     packaging: single
     status: current
-    availability: in_stock
+    availability: out_of_stock
     firstSeen: '2026-07-07'
     priceGbp: 41.5
     priceEur: 48.3
@@ -18761,7 +18784,7 @@ products:
     categoryBasis: mapped
     packaging: single
     status: current
-    availability: in_stock
+    availability: out_of_stock
     firstSeen: '2026-07-07'
     priceGbp: 41.0
     priceEur: 42.0
@@ -18976,7 +18999,7 @@ products:
       - arc-wargameportal:/products/boingrot-bounderz
       - mfr-gw-trade:99120209100
   - id: games-workshop/99120209101
-    name: GLOOMSPITE GITZ DANKHOLD TROGGOTH
+    name: Dankhold Troggboss
     manufacturer: games-workshop
     productCode: '99120209101'
     sku: '99120209101'
@@ -18987,16 +19010,20 @@ products:
     supersededBy: games-workshop/99120209153
     gameSystems:
       - age-of-sigmar
-    faction: grand-alliance-destruction
-    gameSystemsBasis: mapped
+    gameSystemsBasis: stated
     settings:
       - age-of-sigmar
     settingsBasis: derived
     category: miniatures
-    categoryBasis: code
+    categoryBasis: mapped
     status: current
+    availability: out_of_stock
     firstSeen: '2026-07-23'
+    priceGbp: 49.5
+    url: https://www.warhammer.com/en-GB/shop/Gloomspite-Gitz-Dankhold-Troggboss-2019
+    imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120209153_GloomspiteGitzDANKHOLDTROGGOTHCharacterREPACKAGED2.jpg
     evidence:
+      - mfr-gw-algolia:prod4120144-99120209101
       - mfr-gw-trade:99120209101
   - id: games-workshop/99120209103
     name: 'G/GITZ: LOONBOSS ON GIANT CAVE SQUIG'
@@ -20194,7 +20221,7 @@ products:
     categoryBasis: mapped
     packaging: single
     status: current
-    availability: in_stock
+    availability: out_of_stock
     firstSeen: '2026-07-07'
     priceGbp: 41.5
     priceEur: 42.2
@@ -20316,7 +20343,7 @@ products:
     categoryBasis: mapped
     packaging: single
     status: current
-    availability: in_stock
+    availability: out_of_stock
     firstSeen: '2026-07-07'
     priceGbp: 51.0
     url: https://www.warhammer.com/en-GB/shop/Gloomspite-Gitz-Dankhold-Troggboss-2019
@@ -20393,7 +20420,7 @@ products:
     categoryBasis: mapped
     packaging: single
     status: current
-    availability: in_stock
+    availability: out_of_stock
     firstSeen: '2026-07-07'
     priceGbp: 67.0
     priceEur: 68.8
@@ -23646,7 +23673,7 @@ products:
     categoryBasis: mapped
     packaging: single
     status: current
-    availability: in_stock
+    availability: out_of_stock
     firstSeen: '2026-07-07'
     priceGbp: 30.0
     priceEur: 30.3
@@ -24179,7 +24206,7 @@ products:
     category: miniatures
     categoryBasis: mapped
     status: current
-    availability: out_of_stock
+    availability: in_stock
     firstSeen: '2026-08-21'
     priceGbp: 37.5
     priceEur: 40.1
@@ -25628,7 +25655,7 @@ products:
     categoryBasis: mapped
     packaging: single
     status: current
-    availability: out_of_stock
+    availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 37.0
     url: https://www.warhammer.com/en-GB/shop/stormcast-eternals-praetors-2021
@@ -26397,7 +26424,7 @@ products:
     categoryBasis: mapped
     packaging: single
     status: current
-    availability: out_of_stock
+    availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 77.5
     priceEur: 79.4
@@ -26439,7 +26466,7 @@ products:
     categoryBasis: mapped
     packaging: single
     status: current
-    availability: in_stock
+    availability: out_of_stock
     firstSeen: '2026-07-07'
     priceGbp: 30.0
     priceEur: 30.3
