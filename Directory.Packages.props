@@ -17,7 +17,10 @@
     <!-- Tests -->
     <PackageVersion Include="coverlet.collector" Version="10.1.1" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.11.1" />
-    <PackageVersion Include="xunit" Version="2.9.3" />
+    <!-- xunit.v3.mtp-off rather than xunit.v3: `dotnet test` runs these projects through VSTest
+         (Microsoft.NET.Test.Sdk + xunit.runner.visualstudio), and the default xunit.v3 package turns
+         on Microsoft.Testing.Platform, which the .NET 10 SDK refuses to run through VSTest. -->
+    <PackageVersion Include="xunit.v3.mtp-off" Version="4.0.4" />
     <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.2" />
   </ItemGroup>
 </Project>
