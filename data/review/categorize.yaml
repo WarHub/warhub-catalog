@@ -1,40 +1,40 @@
 summary:
-  products: 28750
-  undecided: 1572
+  products: 28988
+  undecided: 1585
   byBasis:
-    code: 7905
-    lexicon: 554
-    mapped: 17649
+    code: 8128
+    lexicon: 555
+    mapped: 17650
     override: 14
     paint-barcode: 15
     stated: 1041
-    unknown: 1572
-  decidedThisRun: 26123
+    unknown: 1585
+  decidedThisRun: 26348
   gameSystemsByBasis:
-    classified: 1058
-    code: 4724
-    mapped: 2840
-    not-applicable: 8104
+    classified: 1057
+    code: 4948
+    mapped: 2842
+    not-applicable: 8105
     override: 101
-    setting: 983
+    setting: 990
     stated: 9326
-    unknown: 1614
+    unknown: 1619
   settingsByBasis:
-    code: 872
-    derived: 18045
+    code: 881
+    derived: 18268
     mapped: 11
-    not-applicable: 8175
+    not-applicable: 8176
     override: 3
-    unknown: 1644
+    unknown: 1649
   rolesByBasis:
     code: 101
     lexicon: 184
     mapped: 1081
-    none: 21588
+    none: 21823
     override: 2
     paint-archive: 1958
     stated: 16
-    unknown: 3820
+    unknown: 3823
 conflicts:
   - entity: games-workshop/60010399003
     type: category-disagreement
@@ -475,13 +475,13 @@ unmapped:
     - value: vendor=Warmachine
       wouldDecide: 2
   mfr-wyrd-store:
-    - value: tags=bogos-gift
-      wouldDecide: 3
     - value: productType=Board & Card Games
       wouldDecide: 2
     - value: tags=NOPE
       wouldDecide: 2
     - value: tags=WRLD
+      wouldDecide: 2
+    - value: tags=bogos-gift
       wouldDecide: 2
     - value: vendor=Wyrd Miniatures
       wouldDecide: 2
@@ -510,8 +510,6 @@ unmapped:
     - value: tags=wholesale
       wouldDecide: 1
     - value: tags=wholesale-only
-      wouldDecide: 1
-    - value: vendor=WYRD - PROMO
       wouldDecide: 1
     - value: vendor=Wyrd
       wouldDecide: 1

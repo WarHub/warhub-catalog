@@ -2132,7 +2132,9 @@ products:
     productCode: WYR11618
     sku: WYR11618
     ean: '0813856019665'
-    eanConfidence: confirmed
+    eanConfidence: conflicted
+    additionalEans:
+      - '0813856019818'
     gameSystems:
       - malifaux
     faction: general
@@ -2159,6 +2161,7 @@ products:
       - legacy-catalog:wyrd-games/malifaux/general/vagrantsong-game-of-life-and-death-poker-deck
       - mfr-wyrd-store:game-of-life-and-death
       - mfr-wyrd-store:game-of-life-and-death-sca_clone_freegift
+      - mfr-wyrd-store:random-waldo-keychain-promotional-gift-sca_clone_freegift
   - id: wyrd-games/WYR11624
     name: 'Vagrantsong: BOO! Bandana'
     manufacturer: wyrd-games
@@ -3450,6 +3453,8 @@ products:
     manufacturer: wyrd-games
     productCode: WYR2048
     sku: WYR2048
+    ean: '0813856012826'
+    eanConfidence: confirmed
     gameSystems:
       - malifaux
     faction: general
@@ -15870,7 +15875,7 @@ products:
     categoryBasis: mapped
     packaging: single
     status: current
-    availability: in_stock
+    availability: out_of_stock
     firstSeen: '2026-07-07'
     priceUsd: 42.0
     url: https://giveusyourmoneypleasethankyou-wyrd.com/products/jorogumo-1
@@ -27334,7 +27339,7 @@ products:
     category: miniatures
     categoryBasis: mapped
     status: current
-    availability: out_of_stock
+    availability: in_stock
     firstSeen: '2026-11-25'
     priceUsd: 7.5
     url: https://giveusyourmoneypleasethankyou-wyrd.com/products/wyr6015
@@ -27355,7 +27360,7 @@ products:
     category: miniatures
     categoryBasis: mapped
     status: current
-    availability: out_of_stock
+    availability: in_stock
     firstSeen: '2026-11-25'
     priceUsd: 7.5
     url: https://giveusyourmoneypleasethankyou-wyrd.com/products/wyr6019
@@ -29220,20 +29225,6 @@ products:
     url: https://giveusyourmoneypleasethankyou-wyrd.com/products/random-holiday-waldo-wholesale-gift-sca_clone_freegift
     evidence:
       - mfr-wyrd-store:random-holiday-waldo-wholesale-gift-sca_clone_freegift
-  - id: wyrd-games/random-waldo-keychain-promotional-gift-100-off
-    name: » Random Waldo Keychain (Promotional Gift) (100% off)
-    manufacturer: wyrd-games
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
-    categoryBasis: unknown
-    status: current
-    availability: in_stock
-    firstSeen: '2026-11-25'
-    priceUsd: 0.0
-    url: https://giveusyourmoneypleasethankyou-wyrd.com/products/random-waldo-keychain-promotional-gift-sca_clone_freegift
-    imageUrl: https://cdn.shopify.com/s/files/1/0825/4481/files/WYR90601_CursedKeychain_Rhukus.jpg?v=1690814884
-    evidence:
-      - mfr-wyrd-store:random-waldo-keychain-promotional-gift-sca_clone_freegift
   - id: wyrd-games/reduce-reuse-recycle-t-shirt
     name: Reduce Reuse Recycle T-Shirt
     manufacturer: wyrd-games
