@@ -299,7 +299,10 @@ products:
     categoryBasis: code
     status: discontinued
     firstSeen: '2026-07-23'
+    priceGbp: 2.0
+    url: http://www.games-workshop.com:80/en-GB/Data-Cards-Space-Wolves-eBook?
     evidence:
+      - arc-gw-webstore:/en-GB/Data-Cards-Space-Wolves-eBook
       - mfr-gw-trade:99120101079
   - id: games-workshop/99120101083
     name: SPACE MARINE VENERABLE DREADNOUGHT
@@ -577,6 +580,7 @@ products:
       This kit comes supplied unpainted and requires assembly – we recommend using Citadel Plastic Glue and Citadel Paints.
     evidence:
       - arc-gw-webstore:/en-GB/Dark-Angels-Land-Speeder-Vengeance
+      - arc-gw-webstore:/en-GB/Dark-Angels-Ravenwing-Darkshroud
       - legacy-catalog:games-workshop/warhammer-40k/space-marines/land-speeder-vengeance
       - legacy-catalog:games-workshop/warhammer-40k/space-marines/ravenwing-darkshroud
       - mfr-gw-algolia:prod2210127-99120101098
@@ -602,6 +606,27 @@ products:
     url: http://www.games-workshop.com:80/en-GB/Dark-Angels-Battleforce
     evidence:
       - arc-gw-webstore:/en-GB/Dark-Angels-Battleforce
+  - id: games-workshop/99120101114
+    name: 'Dataslate: Strike Force Ultra (Interactive iBooks Edition)'
+    manufacturer: games-workshop
+    productCode: '99120101114'
+    sku: '99120101114'
+    gameSystems:
+      - warhammer-40k
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
+    category: miniatures
+    categoryBasis: code
+    packaging: digital
+    status: discontinued
+    firstSeen: '2026-12-12'
+    priceGbp: 3.0
+    url: http://www.games-workshop.com:80/en-GB/Dataslate-Strike-Force-Ultra-Interactive-iBooks-Edition
+    evidence:
+      - arc-gw-webstore:/en-GB/Dataslate-Strike-Force-Ultra-Interactive-iBooks-Edition
+      - arc-gw-webstore:/en-GB/Dataslate-Strike-Force-Ultra-eBook-Edition
   - id: games-workshop/99120101116
     name: Bjorn the Fell-Handed
     manufacturer: games-workshop
@@ -683,7 +708,12 @@ products:
     categoryBasis: code
     status: discontinued
     firstSeen: '2026-07-23'
+    priceGbp: 20.0
+    url: http://www.games-workshop.com:80/en-GB/Death-Company
     evidence:
+      - arc-gw-webstore:/en-GB/Death-Company
+      - arc-gw-webstore:/en-GB/Death-Company;jsessionid=1B97539129F28BDC1B94639367ABACCF
+      - arc-gw-webstore:/en-GB/Death-Company;jsessionid=8D80C2BB7979B9859631CE8243CECA7C
       - mfr-gw-trade:99120101120
   - id: games-workshop/99120101121
     name: BLOOD ANGELS SANGUINARY GUARD
@@ -788,6 +818,7 @@ products:
     url: http://www.games-workshop.com:80/en-GB/Codex-Space-Marines-2015-ebook
     evidence:
       - arc-gw-webstore:/en-GB/Codex-Space-Marines-2015-ebook
+      - arc-gw-webstore:/en-GB/Devastator-Squad-2015
   - id: games-workshop/99120101128
     name: Aurora Chapter Transfers
     manufacturer: games-workshop
@@ -6919,7 +6950,7 @@ products:
     categoryBasis: mapped
     packaging: single
     status: current
-    availability: in_stock
+    availability: out_of_stock
     firstSeen: '2026-07-07'
     priceGbp: 51.0
     priceEur: 52.4
@@ -9854,6 +9885,7 @@ products:
       - arc-gw-webstore:/en-GB/Crimson-Slaughter-DV
       - arc-gw-webstore:/en-GB/Crimson-Slaughter-DV;jsessionid=C3EF144046D7C7387279CFC501B7A65C
       - arc-gw-webstore:/en-GB/Crimson-Slaughter-DV;jsessionid=E1532B1FC9899F98335B97245E7970F1
+      - arc-gw-webstore:/en-GB/Dataslate-Kranon-s-Helguard-eBook
   - id: games-workshop/99120102055
     name: Chaos Space Marines
     manufacturer: games-workshop
@@ -15504,6 +15536,26 @@ products:
       - mfr-gw-algolia:prod2580174-99120103031
       - mfr-gw-trade:99120103031
       - ret-goblingaming:orks-big-mek-with-shokk-attack-gun
+  - id: games-workshop/99120103032
+    name: Deff Dread Mob
+    manufacturer: games-workshop
+    productCode: '99120103032'
+    sku: '99120103032'
+    gameSystems:
+      - warhammer-40k
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
+    category: miniatures
+    categoryBasis: code
+    status: discontinued
+    firstSeen: '2026-12-12'
+    priceGbp: 55.0
+    url: http://www.games-workshop.com:80/en-GB/Deff-Dread-Mob
+    evidence:
+      - arc-gw-webstore:/en-GB/Deff-Dread-Mob
+      - arc-gw-webstore:/en-GB/Deff-Dread-Mob;jsessionid=1A45B4CD1B9344D208E5A1F95D43A11D
   - id: games-workshop/99120103033
     name: ORK FLASH GITZ
     manufacturer: games-workshop
@@ -16031,7 +16083,7 @@ products:
     categoryBasis: mapped
     packaging: single
     status: current
-    availability: in_stock
+    availability: out_of_stock
     firstSeen: '2026-07-07'
     priceGbp: 39.5
     priceEur: 41.0
@@ -18028,6 +18080,64 @@ products:
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120103145_DaRedGobboSquigmobile2.jpg
     evidence:
       - mfr-gw-algolia:P-264606-99120103145
+  - id: games-workshop/99120104002
+    name: Eldar Jetbike
+    manufacturer: games-workshop
+    productCode: '99120104002'
+    sku: '99120104002'
+    gameSystems:
+      - warhammer-40k
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
+    category: miniatures
+    categoryBasis: code
+    status: discontinued
+    firstSeen: '2026-12-12'
+    priceGbp: 8.0
+    url: http://www.games-workshop.com:80/en-GB/Eldar-Jetbike
+    evidence:
+      - arc-gw-webstore:/en-GB/Eldar-Jetbike
+  - id: games-workshop/99120104012
+    name: War Walker
+    manufacturer: games-workshop
+    productCode: '99120104012'
+    sku: '99120104012'
+    gameSystems:
+      - warhammer-40k
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
+    category: miniatures
+    categoryBasis: code
+    status: discontinued
+    firstSeen: '2026-12-12'
+    priceGbp: 18.0
+    url: http://www.games-workshop.com:80/en-GB/Eldar-War-Walker
+    evidence:
+      - arc-gw-webstore:/en-GB/Eldar-War-Walker
+  - id: games-workshop/99120104013
+    name: Wraithlord
+    manufacturer: games-workshop
+    productCode: '99120104013'
+    sku: '99120104013'
+    gameSystems:
+      - warhammer-40k
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
+    category: miniatures
+    categoryBasis: code
+    status: discontinued
+    firstSeen: '2026-12-12'
+    priceGbp: 28.0
+    url: http://www.games-workshop.com:80/en-GB/Eldar-Wraithlord
+    evidence:
+      - arc-gw-webstore:/en-GB/Eldar-Wraithlord
+      - arc-gw-webstore:/en-GB/Eldar-Wraithlord;jsessionid=F5FD07AFDA522AC6F22AE839088A2505
   - id: games-workshop/99120104015
     name: ELDAR VYPER JET BIKE
     manufacturer: games-workshop
@@ -18045,7 +18155,10 @@ products:
     categoryBasis: code
     status: discontinued
     firstSeen: '2026-07-23'
+    priceGbp: 18.0
+    url: http://www.games-workshop.com:80/en-GB/Eldar-Vyper-Jetbike
     evidence:
+      - arc-gw-webstore:/en-GB/Eldar-Vyper-Jetbike
       - mfr-gw-trade:99120104015
   - id: games-workshop/99120104018
     name: Black Guardians
@@ -18066,6 +18179,64 @@ products:
     url: https://www.games-workshop.com/en-GB/Black-Guardians
     evidence:
       - arc-gw-webstore:/en-GB/Black-Guardians
+      - arc-gw-webstore:/en-GB/Eldar-Guardian-Squad
+  - id: games-workshop/99120104023
+    name: Wave Serpent
+    manufacturer: games-workshop
+    productCode: '99120104023'
+    sku: '99120104023'
+    gameSystems:
+      - warhammer-40k
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
+    category: miniatures
+    categoryBasis: code
+    status: discontinued
+    firstSeen: '2026-12-12'
+    priceGbp: 28.0
+    url: http://www.games-workshop.com:80/en-GB/Eldar-Wave-Serpent
+    evidence:
+      - arc-gw-webstore:/en-GB/Eldar-Wave-Serpent
+  - id: games-workshop/99120104024
+    name: Falcon
+    manufacturer: games-workshop
+    productCode: '99120104024'
+    sku: '99120104024'
+    gameSystems:
+      - warhammer-40k
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
+    category: miniatures
+    categoryBasis: code
+    status: discontinued
+    firstSeen: '2026-12-12'
+    priceGbp: 31.0
+    url: http://www.games-workshop.com:80/en-GB/Eldar-Falcon
+    evidence:
+      - arc-gw-webstore:/en-GB/Eldar-Falcon
+  - id: games-workshop/99120104025
+    name: Eldar Guardians
+    manufacturer: games-workshop
+    productCode: '99120104025'
+    sku: '99120104025'
+    gameSystems:
+      - warhammer-40k
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
+    category: miniatures
+    categoryBasis: code
+    status: discontinued
+    firstSeen: '2026-12-12'
+    priceGbp: 6.0
+    url: http://www.games-workshop.com:80/en-GB/Eldar-Guardians
+    evidence:
+      - arc-gw-webstore:/en-GB/Eldar-Guardians
   - id: games-workshop/99120104028
     name: Support Weapon
     manufacturer: games-workshop
@@ -18097,6 +18268,8 @@ products:
 
       This kit comprises 41 plastic components, and 1x Citadel 25mm Round Bases. These miniatures require assembly and are supplied unpainted – we recommend using Citadel Plastic Glue and Citadel Colour paints.
     evidence:
+      - arc-gw-webstore:/en-GB/Eldar-Support-Weapon
+      - arc-gw-webstore:/en-GB/Eldar-Support-Weapon;jsessionid=F5FD07AFDA522AC6F22AE839088A2505
       - legacy-catalog:games-workshop/warhammer-40k/aeldari/support-weapon
       - mfr-gw-algolia:prod770020a-99120104028
       - mfr-gw-trade:99120104028
@@ -18135,6 +18308,8 @@ products:
 
       This miniature requires assembly and is supplied unpainted – we recommend using Citadel Plastic Glue and Citadel Colour Paints.
     evidence:
+      - arc-gw-webstore:/en-GB/Eldar-Fire-Prism
+      - arc-gw-webstore:/en-GB/Eldar-Night-Spinner
       - legacy-catalog:games-workshop/warhammer-40k/aeldari/fire-prism
       - legacy-catalog:games-workshop/warhammer-40k/aeldari/night-spinner
       - mfr-gw-algolia:prod2180123-99120104029
@@ -18161,6 +18336,107 @@ products:
     evidence:
       - arc-gw-webstore:/en-GB/Codex-Craftworlds-Farseer
       - arc-gw-webstore:/en-GB/Codex-Craftworlds-iBook
+      - arc-gw-webstore:/en-GB/Eldar-Wraithknight
+      - arc-gw-webstore:/en-GB/Eldar-Wraithknight;jsessionid=4582DBC9177815928F788290FC21A27E
+      - arc-gw-webstore:/en-GB/Eldar-Wraithknight;jsessionid=4B5B39FA2F900B84263DB3E40EB4405E
+      - arc-gw-webstore:/en-GB/Eldar-Wraithknight;jsessionid=F5FD07AFDA522AC6F22AE839088A2505
+  - id: games-workshop/99120104031
+    name: Wraithblades
+    manufacturer: games-workshop
+    productCode: '99120104031'
+    sku: '99120104031'
+    gameSystems:
+      - warhammer-40k
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
+    category: miniatures
+    categoryBasis: code
+    status: discontinued
+    firstSeen: '2026-12-12'
+    priceGbp: 30.0
+    url: http://www.games-workshop.com:80/en-GB/Eldar-Wraithblades
+    evidence:
+      - arc-gw-webstore:/en-GB/Eldar-Wraithblades
+      - arc-gw-webstore:/en-GB/Eldar-Wraithguard
+  - id: games-workshop/99120104032
+    name: Crimson Hunter
+    manufacturer: games-workshop
+    productCode: '99120104032'
+    sku: '99120104032'
+    gameSystems:
+      - warhammer-40k
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
+    category: miniatures
+    categoryBasis: code
+    status: discontinued
+    firstSeen: '2026-12-12'
+    priceGbp: 40.0
+    url: http://www.games-workshop.com:80/en-GB/Eldar-Crimson-Hunter
+    evidence:
+      - arc-gw-webstore:/en-GB/Eldar-Crimson-Hunter
+      - arc-gw-webstore:/en-GB/Eldar-Hemlock-Wraithfighter
+  - id: games-workshop/99120104033
+    name: Dire Avengers
+    manufacturer: games-workshop
+    productCode: '99120104033'
+    sku: '99120104033'
+    gameSystems:
+      - warhammer-40k
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
+    category: miniatures
+    categoryBasis: code
+    status: discontinued
+    firstSeen: '2026-12-12'
+    priceGbp: 20.0
+    url: http://www.games-workshop.com:80/en-GB/Eldar-Dire-Avengers
+    evidence:
+      - arc-gw-webstore:/en-GB/Eldar-Dire-Avengers
+  - id: games-workshop/99120104034
+    name: Eldar Battleforce
+    manufacturer: games-workshop
+    productCode: '99120104034'
+    sku: '99120104034'
+    gameSystems:
+      - warhammer-40k
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
+    category: miniatures
+    categoryBasis: code
+    status: discontinued
+    firstSeen: '2026-12-12'
+    priceGbp: 70.0
+    url: http://www.games-workshop.com:80/en-GB/Eldar-Battleforce
+    evidence:
+      - arc-gw-webstore:/en-GB/Eldar-Battleforce
+  - id: games-workshop/99120104035
+    name: Windrider Jetbike Squad
+    manufacturer: games-workshop
+    productCode: '99120104035'
+    sku: '99120104035'
+    gameSystems:
+      - warhammer-40k
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
+    category: miniatures
+    categoryBasis: code
+    status: discontinued
+    firstSeen: '2026-12-12'
+    priceGbp: 20.0
+    url: http://www.games-workshop.com:80/en-GB/Eldar-Windrider-Jetbike-Squad
+    evidence:
+      - arc-gw-webstore:/en-GB/Eldar-Windrider-Jetbike-Squad
   - id: games-workshop/99120104038
     name: Black Guardian Windriders
     manufacturer: games-workshop
@@ -18180,6 +18456,25 @@ products:
     url: https://www.games-workshop.com/en-GB/Black-Guardian-Windriders
     evidence:
       - arc-gw-webstore:/en-GB/Black-Guardian-Windriders
+  - id: games-workshop/99120104042
+    name: Eldar Dire Avenger Skyblade
+    manufacturer: games-workshop
+    productCode: '99120104042'
+    sku: '99120104042'
+    gameSystems:
+      - warhammer-40k
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
+    category: miniatures
+    categoryBasis: code
+    status: discontinued
+    firstSeen: '2026-12-12'
+    priceGbp: 32.5
+    url: https://www.games-workshop.com/en-GB/Eldar-Dire-Avenger-Skyblade
+    evidence:
+      - arc-gw-webstore:/en-GB/Eldar-Dire-Avenger-Skyblade
   - id: games-workshop/99120104044
     name: CRAFTWORLDS DIRE AVENGERS
     manufacturer: games-workshop
@@ -18298,7 +18593,10 @@ products:
     categoryBasis: code
     status: discontinued
     firstSeen: '2026-07-23'
+    priceGbp: 28.0
+    url: https://www.games-workshop.com/en-GB/Eldar-Wave-Serpent-2017
     evidence:
+      - arc-gw-webstore:/en-GB/Eldar-Wave-Serpent-2017
       - mfr-gw-trade:99120104051
   - id: games-workshop/99120104052
     name: CRAFTWORLDS WINDRIDERS
@@ -26554,7 +26852,7 @@ products:
     categoryBasis: mapped
     packaging: single
     status: current
-    availability: out_of_stock
+    availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 39.5
     url: https://www.warhammer.com/en-GB/shop/Adepta-Sororitas-Arco-Flagellants-2020
@@ -29153,6 +29451,139 @@ products:
     evidence:
       - arc-goblingaming:/products/deathwatch-corvus-blackstar
       - mfr-gw-trade:99120109002
+  - id: games-workshop/99120109004
+    name: Deathwatch Transport
+    manufacturer: games-workshop
+    productCode: '99120109004'
+    sku: '99120109004'
+    gameSystems:
+      - warhammer-40k
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
+    category: miniatures
+    categoryBasis: code
+    status: discontinued
+    firstSeen: '2026-12-12'
+    priceGbp: 25.0
+    url: https://www.games-workshop.com/en-GB/Deathwatch-Transport
+    evidence:
+      - arc-gw-webstore:/en-GB/Deathwatch-Transport
+  - id: games-workshop/99120109005
+    name: Deathwatch Venerable Dreadnought
+    manufacturer: games-workshop
+    productCode: '99120109005'
+    sku: '99120109005'
+    gameSystems:
+      - warhammer-40k
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
+    category: miniatures
+    categoryBasis: code
+    status: discontinued
+    firstSeen: '2026-12-12'
+    priceGbp: 30.0
+    url: https://www.games-workshop.com/en-GB/Deathwatch-Venerable-Dreadnought
+    evidence:
+      - arc-gw-webstore:/en-GB/Deathwatch-Venerable-Dreadnought
+  - id: games-workshop/99120109006
+    name: Deathwatch Vanguard Veterans
+    manufacturer: games-workshop
+    productCode: '99120109006'
+    sku: '99120109006'
+    gameSystems:
+      - warhammer-40k
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
+    category: miniatures
+    categoryBasis: code
+    status: discontinued
+    firstSeen: '2026-12-12'
+    priceGbp: 28.0
+    url: https://www.games-workshop.com/en-GB/Deathwatch-Vanguard-Veterans
+    evidence:
+      - arc-gw-webstore:/en-GB/Deathwatch-Vanguard-Veterans
+  - id: games-workshop/99120109007
+    name: Deathwatch Watch Captain
+    manufacturer: games-workshop
+    productCode: '99120109007'
+    sku: '99120109007'
+    gameSystems:
+      - warhammer-40k
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
+    category: miniatures
+    categoryBasis: code
+    status: discontinued
+    firstSeen: '2026-12-12'
+    priceGbp: 15.0
+    url: https://www.games-workshop.com/en-GB/Deathwatch-Watch-Captain
+    evidence:
+      - arc-gw-webstore:/en-GB/Deathwatch-Watch-Captain
+  - id: games-workshop/99120109008
+    name: Deathwatch Terminators
+    manufacturer: games-workshop
+    productCode: '99120109008'
+    sku: '99120109008'
+    gameSystems:
+      - warhammer-40k
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
+    category: miniatures
+    categoryBasis: code
+    status: discontinued
+    firstSeen: '2026-12-12'
+    priceGbp: 30.0
+    url: https://www.games-workshop.com/en-GB/Deathwatch-Terminators
+    evidence:
+      - arc-gw-webstore:/en-GB/Deathwatch-Terminators
+  - id: games-workshop/99120109009
+    name: Deathwatch Bikers
+    manufacturer: games-workshop
+    productCode: '99120109009'
+    sku: '99120109009'
+    gameSystems:
+      - warhammer-40k
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
+    category: miniatures
+    categoryBasis: code
+    status: discontinued
+    firstSeen: '2026-12-12'
+    priceGbp: 35.0
+    url: https://www.games-workshop.com/en-GB/Deathwatch-Bikers
+    evidence:
+      - arc-gw-webstore:/en-GB/Deathwatch-Bikers
+  - id: games-workshop/99120109010
+    name: Deathwatch Land Raider
+    manufacturer: games-workshop
+    productCode: '99120109010'
+    sku: '99120109010'
+    gameSystems:
+      - warhammer-40k
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
+    category: miniatures
+    categoryBasis: code
+    status: discontinued
+    firstSeen: '2026-12-12'
+    priceGbp: 48.0
+    url: https://www.games-workshop.com/en-GB/Deathwatch-Land-Raider
+    evidence:
+      - arc-gw-webstore:/en-GB/Deathwatch-Land-Raider
   - id: games-workshop/99120109013
     name: START COLLECTING! DEATHWATCH
     manufacturer: games-workshop

@@ -1,5 +1,16 @@
 conflicts:
   - type: ean-mismatch
+    entity: wyrd-games/WYR11618
+    chosen: '0813856019665'
+    assertions:
+      - ean: '0813856019665'
+        sources:
+          - legacy-catalog
+          - mfr-wyrd-store
+      - ean: '0813856019818'
+        sources:
+          - mfr-wyrd-store
+  - type: ean-mismatch
     entity: steamforged-games/SFIK-KDR210
     chosen: '5060453699959'
     assertions:
