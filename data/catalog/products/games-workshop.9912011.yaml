@@ -872,7 +872,7 @@ products:
     categoryBasis: mapped
     packaging: single
     status: current
-    availability: out_of_stock
+    availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 41.5
     priceEur: 42.2
@@ -1948,6 +1948,25 @@ products:
     firstSeen: '2026-07-23'
     evidence:
       - mfr-gw-trade:99120111008
+  - id: games-workshop/99120112007
+    name: Kabalite Warriors
+    manufacturer: games-workshop
+    productCode: '99120112007'
+    sku: '99120112007'
+    gameSystems:
+      - warhammer-40k
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
+    category: miniatures
+    categoryBasis: code
+    status: discontinued
+    firstSeen: '2026-12-12'
+    priceGbp: 18.0
+    url: http://www.games-workshop.com:80/en-GB/Dark-Eldar-Kabalite-Warriors
+    evidence:
+      - arc-gw-webstore:/en-GB/Dark-Eldar-Kabalite-Warriors
   - id: games-workshop/99120112008
     name: DRUKHARI WYCHES
     manufacturer: games-workshop
@@ -1966,7 +1985,11 @@ products:
     categoryBasis: code
     status: discontinued
     firstSeen: '2026-07-30'
+    priceGbp: 18.0
+    url: http://www.games-workshop.com:80/en-GB/Dark-Eldar-Wyches
     evidence:
+      - arc-gw-webstore:/en-GB/Dark-Eldar-Wyches
+      - arc-gw-webstore:/en-GB/Dark-Eldar-Wyches;jsessionid=F7BF24027916CF0FA58561A04E5B5A41
       - mfr-gw-trade:99120112008
   - id: games-workshop/99120112009
     name: Hellions
@@ -1996,6 +2019,7 @@ products:
 
       This box set contains five multi-part plastic Drukhari Hellions. This 83-piece set includes: three variations of skyboard, 10 different heads, five different bodies \(three male and two female\). Also included are weapon options including Hellglaives and an agoniser. Models supplied with small flying bases.
     evidence:
+      - arc-gw-webstore:/en-GB/Dark-Eldar-Hellions
       - legacy-catalog:games-workshop/warhammer-40k/drukhari/hellions
       - mfr-gw-algolia:prod900153a-99120112009
       - mfr-gw-trade:99120112009
@@ -2032,6 +2056,7 @@ products:
 
       This kit comprises 68 plastic components, and 3x Citadel Small Flying Bases. These miniatures require assembly and are supplied unpainted – we recommend using Citadel Plastic Glue and Citadel Colour paints.
     evidence:
+      - arc-gw-webstore:/en-GB/Dark-Eldar-Reavers
       - legacy-catalog:games-workshop/warhammer-40k/aeldari/reavers
       - mfr-gw-algolia:prod900154a-99120112010
       - mfr-gw-trade:99120112010
@@ -2064,10 +2089,68 @@ products:
 
       This box set contains one multi-part Drukhari Ravager. This 157-piece set includes: darklances, disintegrator cannons, a selection of aethersail configurations and prow designs that allow you to create a whole armada of distinctive Ravagers. Model supplied with a large flying base.
     evidence:
+      - arc-gw-webstore:/en-GB/Dark-Eldar-Ravager
       - legacy-catalog:games-workshop/warhammer-40k/drukhari/ravager
       - mfr-gw-algolia:prod900155a-99120112011
       - mfr-gw-trade:99120112011
       - ret-goblingaming:dark-eldar-ravager
+  - id: games-workshop/99120112012
+    name: Raider
+    manufacturer: games-workshop
+    productCode: '99120112012'
+    sku: '99120112012'
+    gameSystems:
+      - warhammer-40k
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
+    category: miniatures
+    categoryBasis: code
+    status: discontinued
+    firstSeen: '2026-12-12'
+    priceGbp: 22.0
+    url: http://www.games-workshop.com:80/en-GB/Dark-Eldar-Raider
+    evidence:
+      - arc-gw-webstore:/en-GB/Dark-Eldar-Raider
+  - id: games-workshop/99120112013
+    name: Venom
+    manufacturer: games-workshop
+    productCode: '99120112013'
+    sku: '99120112013'
+    gameSystems:
+      - warhammer-40k
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
+    category: miniatures
+    categoryBasis: code
+    status: discontinued
+    firstSeen: '2026-12-12'
+    priceGbp: 18.0
+    url: http://www.games-workshop.com:80/en-GB/Dark-Eldar-Venom
+    evidence:
+      - arc-gw-webstore:/en-GB/Dark-Eldar-Venom
+  - id: games-workshop/99120112014
+    name: Scourges
+    manufacturer: games-workshop
+    productCode: '99120112014'
+    sku: '99120112014'
+    gameSystems:
+      - warhammer-40k
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
+    category: miniatures
+    categoryBasis: code
+    status: discontinued
+    firstSeen: '2026-12-12'
+    priceGbp: 15.0
+    url: http://www.games-workshop.com:80/en-GB/Dark-Eldar-Scourges
+    evidence:
+      - arc-gw-webstore:/en-GB/Dark-Eldar-Scourges
   - id: games-workshop/99120112015
     name: Razorwing Jetfighter
     manufacturer: games-workshop
@@ -2086,7 +2169,7 @@ products:
     categoryBasis: mapped
     packaging: single
     status: current
-    availability: in_stock
+    availability: out_of_stock
     firstSeen: '2026-07-07'
     priceGbp: 40.0
     url: https://www.warhammer.com/en-GB/shop/Dark-Eldar-Razorwing-Jetfighter
@@ -2096,10 +2179,31 @@ products:
 
       This multi-part plastic kit contains one Drukhari Razorwing Jetfighter in 58 components. There are enough parts to equip it with either monoscythe missiles or necrotoxin missiles and a clear plastic canopy, giving you the option to paint the pilot and still be able to see him once the kit is fully assembled. This set is supplied with a clear plastic flying stand and a large oval base. This miniature is supplied unpainted and requires assembly - we recommend using Citadel Plastic Glue and Citadel Paints.
     evidence:
+      - arc-gw-webstore:/en-GB/Dark-Eldar-Razorwing-Jetfighter
       - legacy-catalog:games-workshop/warhammer-40k/drukhari/razorwing-jetfighter
       - mfr-gw-algolia:prod1230010a-99120112015
       - mfr-gw-trade:99120112015
       - ret-goblingaming:dark-eldar-razorwing-jetfighter
+  - id: games-workshop/99120112016
+    name: Cronos Parasite Engine
+    manufacturer: games-workshop
+    productCode: '99120112016'
+    sku: '99120112016'
+    gameSystems:
+      - warhammer-40k
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
+    category: miniatures
+    categoryBasis: code
+    status: discontinued
+    firstSeen: '2026-12-12'
+    priceGbp: 28.0
+    url: http://www.games-workshop.com:80/en-GB/Dark-Eldar-Cronos-Parasite-Engine
+    evidence:
+      - arc-gw-webstore:/en-GB/Dark-Eldar-Cronos-Parasite-Engine
+      - arc-gw-webstore:/en-GB/Dark-Eldar-Talos-Pain-Engine
   - id: games-workshop/99120112019
     name: 'Codex: Dark Eldar (Enhanced) (iPad)'
     manufacturer: games-workshop
@@ -2153,6 +2257,25 @@ products:
       - mfr-gw-algolia:prod2680172-99120112020
       - mfr-gw-trade:99120112020
       - ret-goblingaming:dark-eldar-voidraven-bomber-92488279
+  - id: games-workshop/99120112025
+    name: Dark Eldar Kabalite Skysplinter
+    manufacturer: games-workshop
+    productCode: '99120112025'
+    sku: '99120112025'
+    gameSystems:
+      - warhammer-40k
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
+    category: miniatures
+    categoryBasis: code
+    status: discontinued
+    firstSeen: '2026-12-12'
+    priceGbp: 32.5
+    url: https://www.games-workshop.com/en-GB/Dark-Eldar-Kabalite-Skysplinter
+    evidence:
+      - arc-gw-webstore:/en-GB/Dark-Eldar-Kabalite-Skysplinter
   - id: games-workshop/99120112026
     name: DRUKHARI KABALITE WARRIORS
     manufacturer: games-workshop
@@ -3131,7 +3254,7 @@ products:
     categoryBasis: mapped
     packaging: single
     status: current
-    availability: in_stock
+    availability: out_of_stock
     firstSeen: '2026-07-07'
     priceGbp: 57.0
     url: https://www.warhammer.com/en-GB/shop/Tau-Empire-Razorshark-Strike-Fighter
