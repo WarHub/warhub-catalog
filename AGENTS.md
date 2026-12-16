@@ -39,6 +39,12 @@ documentation:
   explains why.
 - A workflow that pushes or opens a PR uses `.github/actions/bot-token`. A push made with
   `GITHUB_TOKEN` starts no workflow runs, so a PR opened that way never gets its required checks.
+- A `uses:` line names an action by its full release tag, and `.github/workflows/actions.lock`
+  pins the commit behind it. After changing one, in a workflow or in `.github/actions/bot-token`,
+  run `gh actions-lock` (`gh extension install github/gh-actions-lock`) and commit the lockfile.
+  Never edit it by hand, and `gh actions-lock --verify` must exit 0. Workflows call the local
+  action as `$/.github/actions/bot-token`, not `./`, because the lockfile can only cover the
+  actions it uses in that form.
 - The Python suite is `uv run pytest -q`, run from `tools/acquisition` (addopts deselects `live`).
   It takes about 12–14 min in CI and ~27 min locally on Windows, so run it in the background. It
   regenerates `data/catalog/set-contents/` in place: run `git status -- data` afterwards, and

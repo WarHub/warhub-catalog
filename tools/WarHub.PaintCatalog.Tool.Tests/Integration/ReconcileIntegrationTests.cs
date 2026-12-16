@@ -282,13 +282,13 @@ public class ReconcileIntegrationTests
                 dir, "citadel-colour",
                 [P("Abaddon Black"), P("Mephiston Red", code: "0606", hex: "#7d1719")],
                 ledger, "2026-07-07");
-            await LedgerStore.SaveAsync(Path.Combine(dir, "_liveness.yaml"), ledger);
+            await LedgerStore.SaveAsync(Path.Combine(dir, "_liveness.yaml"), ledger, TestContext.Current.CancellationToken);
 
             Assert.True(File.Exists(Path.Combine(dir, "brands", "citadel-colour.yaml")));
             Assert.True(File.Exists(Path.Combine(dir, "_liveness.yaml")));
 
             IReadOnlyList<PaintRecord> loaded =
-                await BrandArchiveWriter.LoadAsync(Path.Combine(dir, "brands", "citadel-colour.yaml"));
+                await BrandArchiveWriter.LoadAsync(Path.Combine(dir, "brands", "citadel-colour.yaml"), TestContext.Current.CancellationToken);
             Assert.Equal(2, loaded.Count);
             Assert.All(loaded, p => Assert.Equal("2026-07-07", p.FirstSeen));
         }
@@ -305,12 +305,12 @@ public class ReconcileIntegrationTests
 
             var ledger = new LivenessLedger();
             ledger = await RunOneBrandAsync(dir, "citadel-colour", paints, ledger, "2026-07-07");
-            string first = await File.ReadAllTextAsync(Path.Combine(dir, "brands", "citadel-colour.yaml"));
+            string first = await File.ReadAllTextAsync(Path.Combine(dir, "brands", "citadel-colour.yaml"), TestContext.Current.CancellationToken);
 
             // A second, later run against the exact same fresh input must reproduce the same
             // file byte-for-byte (write-once FirstSeen, deterministic ordering, no spurious churn).
             ledger = await RunOneBrandAsync(dir, "citadel-colour", paints, ledger, "2026-07-08");
-            string second = await File.ReadAllTextAsync(Path.Combine(dir, "brands", "citadel-colour.yaml"));
+            string second = await File.ReadAllTextAsync(Path.Combine(dir, "brands", "citadel-colour.yaml"), TestContext.Current.CancellationToken);
 
             Assert.Equal(first, second);
         }
@@ -330,7 +330,7 @@ public class ReconcileIntegrationTests
                 ledger, "2026-07-07");
 
             IReadOnlyList<PaintRecord> archived =
-                await BrandArchiveWriter.LoadAsync(Path.Combine(dir, "brands", "citadel-colour.yaml"));
+                await BrandArchiveWriter.LoadAsync(Path.Combine(dir, "brands", "citadel-colour.yaml"), TestContext.Current.CancellationToken);
             Assert.Equal(2, archived.Count);
 
             // Simulate a second run where the fresh source only reports one of the two paints
@@ -338,7 +338,7 @@ public class ReconcileIntegrationTests
             // Append-only reconciliation must keep the absent record, not drop it.
             ledger = await RunOneBrandAsync(dir, "citadel-colour", [P("Abaddon Black")], ledger, "2026-07-08");
             IReadOnlyList<PaintRecord> afterPartial =
-                await BrandArchiveWriter.LoadAsync(Path.Combine(dir, "brands", "citadel-colour.yaml"));
+                await BrandArchiveWriter.LoadAsync(Path.Combine(dir, "brands", "citadel-colour.yaml"), TestContext.Current.CancellationToken);
 
             Assert.Equal(2, afterPartial.Count);
             Assert.Contains(afterPartial, p => p.Name == "Mephiston Red");
@@ -363,7 +363,7 @@ public class ReconcileIntegrationTests
             ledger = await RunOneBrandAsync(dir, "citadel-colour", onlyOne, ledger, "2026-07-04");
 
             IReadOnlyList<PaintRecord> flaggedState =
-                await BrandArchiveWriter.LoadAsync(Path.Combine(dir, "brands", "citadel-colour.yaml"));
+                await BrandArchiveWriter.LoadAsync(Path.Combine(dir, "brands", "citadel-colour.yaml"), TestContext.Current.CancellationToken);
             PaintRecord mephiston = Assert.Single(flaggedState, p => p.Name == "Mephiston Red");
             Assert.Equal("suspected-discontinued", mephiston.Status);
             Assert.Equal("unknown", mephiston.Availability);
@@ -371,7 +371,7 @@ public class ReconcileIntegrationTests
             // It reappears in the source: reactivate back to current.
             ledger = await RunOneBrandAsync(dir, "citadel-colour", both, ledger, "2026-07-05");
             IReadOnlyList<PaintRecord> reactivatedState =
-                await BrandArchiveWriter.LoadAsync(Path.Combine(dir, "brands", "citadel-colour.yaml"));
+                await BrandArchiveWriter.LoadAsync(Path.Combine(dir, "brands", "citadel-colour.yaml"), TestContext.Current.CancellationToken);
             PaintRecord mephistonAgain = Assert.Single(reactivatedState, p => p.Name == "Mephiston Red");
             Assert.Equal("current", mephistonAgain.Status);
         }

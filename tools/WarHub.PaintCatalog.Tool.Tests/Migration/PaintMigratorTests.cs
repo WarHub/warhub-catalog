@@ -74,16 +74,16 @@ public class PaintMigratorTests
         {
             SeedBrandFile(dir, LegacyBrandYaml);
 
-            int result = await PaintMigrator.MigrateAsync(dir, "2026-07-06", default);
+            int result = await PaintMigrator.MigrateAsync(dir, "2026-07-06", TestContext.Current.CancellationToken);
 
             Assert.Equal(0, result);
             string filePath = Path.Combine(dir, "brands", "test-brand.yaml");
-            string yaml = await File.ReadAllTextAsync(filePath);
+            string yaml = await File.ReadAllTextAsync(filePath, TestContext.Current.CancellationToken);
 
             Assert.DoesNotContain("generatedAt", yaml);
             Assert.DoesNotContain("paintCount", yaml);
 
-            IReadOnlyList<PaintRecord> loaded = await BrandArchiveWriter.LoadAsync(filePath, default);
+            IReadOnlyList<PaintRecord> loaded = await BrandArchiveWriter.LoadAsync(filePath, TestContext.Current.CancellationToken);
             PaintRecord record = Assert.Single(loaded);
             Assert.Equal("paint", record.Category);
             Assert.Equal("discontinued", record.Status);
@@ -105,16 +105,16 @@ public class PaintMigratorTests
         {
             SeedBrandFile(dir, LegacyBrandYaml);
 
-            await PaintMigrator.MigrateAsync(dir, "2026-07-06", default);
+            await PaintMigrator.MigrateAsync(dir, "2026-07-06", TestContext.Current.CancellationToken);
             string filePath = Path.Combine(dir, "brands", "test-brand.yaml");
             string livenessPath = Path.Combine(dir, "_liveness.yaml");
-            byte[] firstBytes = await File.ReadAllBytesAsync(filePath);
-            byte[] firstLiveness = await File.ReadAllBytesAsync(livenessPath);
+            byte[] firstBytes = await File.ReadAllBytesAsync(filePath, TestContext.Current.CancellationToken);
+            byte[] firstLiveness = await File.ReadAllBytesAsync(livenessPath, TestContext.Current.CancellationToken);
 
             // Different migrationDate on the second run must NOT change anything already stamped.
-            await PaintMigrator.MigrateAsync(dir, "2099-01-01", default);
-            byte[] secondBytes = await File.ReadAllBytesAsync(filePath);
-            byte[] secondLiveness = await File.ReadAllBytesAsync(livenessPath);
+            await PaintMigrator.MigrateAsync(dir, "2099-01-01", TestContext.Current.CancellationToken);
+            byte[] secondBytes = await File.ReadAllBytesAsync(filePath, TestContext.Current.CancellationToken);
+            byte[] secondLiveness = await File.ReadAllBytesAsync(livenessPath, TestContext.Current.CancellationToken);
 
             Assert.Equal(firstBytes, secondBytes);
             Assert.Equal(firstLiveness, secondLiveness);
@@ -138,11 +138,11 @@ public class PaintMigratorTests
             var preseededLedger = new LivenessLedger();
             preseededLedger.Records[ledgerKey] = new LedgerRecord { LastSeen = "2020-01-01", MissStreak = 5 };
             string livenessPath = Path.Combine(dir, "_liveness.yaml");
-            await LedgerStore.SaveAsync(livenessPath, preseededLedger, default);
+            await LedgerStore.SaveAsync(livenessPath, preseededLedger, TestContext.Current.CancellationToken);
 
-            await PaintMigrator.MigrateAsync(dir, "2026-07-06", default);
+            await PaintMigrator.MigrateAsync(dir, "2026-07-06", TestContext.Current.CancellationToken);
 
-            LivenessLedger ledger = await LedgerStore.LoadAsync(livenessPath, default);
+            LivenessLedger ledger = await LedgerStore.LoadAsync(livenessPath, TestContext.Current.CancellationToken);
             Assert.True(ledger.Records.TryGetValue(ledgerKey, out LedgerRecord? record));
             Assert.Equal(5, record!.MissStreak);
             Assert.Equal("2020-01-01", record.LastSeen);
@@ -161,10 +161,10 @@ public class PaintMigratorTests
         {
             SeedBrandFile(dir, AlreadyMigratedBrandYaml);
 
-            await PaintMigrator.MigrateAsync(dir, "2026-07-06", default);
+            await PaintMigrator.MigrateAsync(dir, "2026-07-06", TestContext.Current.CancellationToken);
 
             string filePath = Path.Combine(dir, "brands", "test-brand.yaml");
-            IReadOnlyList<PaintRecord> loaded = await BrandArchiveWriter.LoadAsync(filePath, default);
+            IReadOnlyList<PaintRecord> loaded = await BrandArchiveWriter.LoadAsync(filePath, TestContext.Current.CancellationToken);
             PaintRecord record = Assert.Single(loaded);
 
             Assert.Equal("2020-01-01", record.FirstSeen);

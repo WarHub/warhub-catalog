@@ -20,10 +20,9 @@ on:
       - '!data/paints/README.md'
   workflow_dispatch:
 
+# Read-only by default; the one job below asks for the writes it performs.
 permissions:
-  contents: write   # create releases + tags
-  pages: write      # deploy Pages
-  id-token: write   # Pages OIDC
+  contents: read
 
 concurrency:
   group: catalog-publish
@@ -34,24 +33,31 @@ jobs:
     runs-on: ubuntu-latest
     # 20 was sized for bundle + release only; the data-integrity gate below adds ~10 min.
     timeout-minutes: 45
+    permissions:
+      contents: write   # create releases + tags
+      pages: write      # deploy Pages
+      id-token: write   # Pages OIDC
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0   # need tags for same-day version suffixing
+          # Nothing below pushes with git: the release (and its tag) is created through the API
+          # by `gh release create`, which takes its token from the step's own env.
+          persist-credentials: false
 
-      # global.json, not a floating '10.x' + quality:preview. global.json pins 10.0.201 with
-      # rollForward: latestFeature, which does NOT cross feature bands -- so the moment the latest
-      # 10.x preview is a 10.0.3xx, a floating install lands an SDK global.json rejects and every
-      # `dotnet` invocation below fails with "compatible SDK not found". ci.yml has always resolved
-      # the SDK from the pin; this makes the publish path agree with the path that gates merges.
-      - uses: actions/setup-dotnet@v6
+      # global.json, not a floating '10.x' + quality:preview. global.json pins an SDK version with
+      # rollForward: latestFeature, and a floating install can land an SDK that pin rejects, at
+      # which point every `dotnet` invocation below fails with "compatible SDK not found". ci.yml
+      # has always resolved the SDK from the pin; this makes the publish path agree with the path
+      # that gates merges.
+      - uses: actions/setup-dotnet@v6.1.0
         with:
           global-json-file: global.json
 
-      - uses: astral-sh/setup-uv@v7
+      - uses: astral-sh/setup-uv@v10.4.2
 
       # THE RELEASE IS IMMUTABLE AND THE PUBLISHED IDS ARE A CONSUMER CONTRACT (docs/OBJECTIVES.md),
       # so it is gated on the data actually passing its own tests. Until this step existed, nothing
@@ -134,10 +140,10 @@ jobs:
             "catalog-${{ steps.ver.outputs.version }}.tar.gz"
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v5
+        uses: actions/upload-pages-artifact@v5.0.0
         with:
           path: dist
 
       - name: Deploy to Pages
         id: deploy
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@v5.0.1

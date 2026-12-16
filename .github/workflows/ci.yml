@@ -32,14 +32,10 @@ on:
   pull_request:
   workflow_dispatch:
 
+# Read-only by default. The one job that needs more than the repository's contents asks for it
+# itself (`changes`, below); the gate job needs no token at all.
 permissions:
   contents: read
-  # The `changes` job below asks the API for the pull request's file list. On a PUBLIC repository
-  # `contents: read` happens to be enough, which is why this was not noticed; on a private one the
-  # call 404s, the job fails, and because the gate reports its dependencies faithfully BOTH required
-  # checks then fail -- every pull request blocked, from a repository visibility change that has
-  # nothing to do with CI. One line, so the gate does not depend on the repo staying public.
-  pull-requests: read
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -55,6 +51,14 @@ jobs:
     name: Detect relevant changes
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    # This job asks the API for the pull request's file list. On a PUBLIC repository any token
+    # can read that, which is why this was not noticed; on a private one the call 404s, the job
+    # fails, and because the gate reports its dependencies faithfully BOTH required checks then
+    # fail -- every pull request blocked, from a repository visibility change that has nothing to
+    # do with CI. One line, so the gate does not depend on the repo staying public. It is the
+    # job's whole grant: there is no checkout here, so it needs no `contents`.
+    permissions:
+      pull-requests: read
     outputs:
       relevant: ${{ steps.check.outputs.relevant }}
     steps:
@@ -86,9 +90,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-dotnet@v6
+      - uses: actions/setup-dotnet@v6.1.0
         with:
           global-json-file: global.json
 
@@ -105,7 +111,7 @@ jobs:
 
       - name: Upload test results
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: test-results
           path: test-results/
@@ -124,8 +130,10 @@ jobs:
       run:
         working-directory: tools/acquisition
     steps:
-      - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v7
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v10.4.2
       - run: uv sync --locked
       - run: uv run pytest -v
 
