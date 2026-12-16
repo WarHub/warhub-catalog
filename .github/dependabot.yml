@@ -1,6 +1,6 @@
-# One entry per ecosystem in this repository, each arriving as a single grouped pull request a
-# week. Version updates wait 5 days after a release (`cooldown`); security updates are not held
-# back by it.
+# One entry per ecosystem in this repository. Minor and patch updates arrive as a single grouped
+# pull request a week; each new major version gets its own. Version updates wait 5 days after a
+# release (`cooldown`); security updates are not held back by it.
 version: 2
 updates:
   # Workflows and the local composite action. Dependabot also updates the matching entry in
@@ -16,6 +16,7 @@ updates:
     groups:
       actions:
         patterns: ["*"]
+        update-types: ["minor", "patch"]
 
   # Directory.Packages.props (central package management for everything under tools/).
   - package-ecosystem: nuget
@@ -27,6 +28,7 @@ updates:
     groups:
       dotnet:
         patterns: ["*"]
+        update-types: ["minor", "patch"]
 
   # The SDK pin in global.json.
   - package-ecosystem: dotnet-sdk
@@ -38,6 +40,7 @@ updates:
     groups:
       dotnet-sdk:
         patterns: ["*"]
+        update-types: ["minor", "patch"]
 
   # tools/acquisition: pyproject.toml + uv.lock.
   - package-ecosystem: uv
@@ -49,3 +52,4 @@ updates:
     groups:
       python:
         patterns: ["*"]
+        update-types: ["minor", "patch"]
