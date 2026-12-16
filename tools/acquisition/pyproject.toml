@@ -4,7 +4,11 @@ version = "0.1.0"
 description = "WarHub catalog data acquisition and resolution pipeline"
 requires-python = ">=3.12"
 dependencies = [
-    "anthropic>=0.40",
+    # Held below 1.0. anthropic 1.x removed `temperature=` from `messages.create()` (passing it is
+    # a TypeError) and classify/_llm_common.py passes `temperature=0`; the tests fake the client,
+    # so they would stay green while `classify --llm` / `--propose-joins` broke. Lift this bound
+    # together with that call.
+    "anthropic>=0.40,<1",
     "httpx>=0.27",
     # OOXML workbook reader for the gw-trade-sheets strategy (GW's trade site publishes its
     # barcode registers as .xlsx). Base dependency rather than an extra: unlike playwright, this

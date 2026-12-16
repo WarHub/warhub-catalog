@@ -32,9 +32,9 @@ on:
   schedule:
     - cron: '0 4 * * 0'   # weekly, Sunday 04:00 UTC
 
+# Read-only by default; the one job below asks for the writes it performs.
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 # The weekly cron and a manual dispatch can otherwise overlap, and two concurrent runs both
 # force-reset `catalog/paint-update` (peter-evans/create-pull-request rebuilds its branch from the
@@ -49,17 +49,28 @@ jobs:
   update:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    # The branch push, the pull request and the direct push are all made with the warhub-bot app
+    # token, which carries its own permissions. These two grants are for the fallback only:
+    # .github/actions/bot-token hands back GITHUB_TOKEN when the app is not configured, and the
+    # run is meant to still open its PR then.
+    permissions:
+      contents: write
+      pull-requests: write
     steps:
-      - uses: actions/checkout@v7
+      # No persisted credentials: create-pull-request configures its own from the `token` input,
+      # and "Direct push" pushes over an explicit token URL.
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
 
       # global.json, not a floating '10.x' + quality:preview -- see catalog-publish.yml for the
       # same change and why: the pin is rollForward: latestFeature, which does not cross feature
       # bands, so a floating preview install eventually lands an SDK global.json rejects.
-      - uses: actions/setup-dotnet@v6
+      - uses: actions/setup-dotnet@v6.1.0
         with:
           global-json-file: global.json
 
-      - uses: astral-sh/setup-uv@v7
+      - uses: astral-sh/setup-uv@v10.4.2
 
       - name: Build and test tool
         run: |
@@ -231,14 +242,14 @@ jobs:
       # the PR below actually run its checks instead of parking them at `action_required`.
       - name: Mint warhub-bot token
         id: bot
-        uses: ./.github/actions/bot-token
+        uses: $/.github/actions/bot-token
         with:
           client-id: ${{ vars.WARHUB_BOT_APP_CLIENT_ID }}
           private-key: ${{ secrets.WARHUB_BOT_APP_PRIVATE_KEY }}
 
       - name: Create or update sticky PR
         if: github.event.inputs.direct-push != 'true'
-        uses: peter-evans/create-pull-request@v8
+        uses: peter-evans/create-pull-request@v8.1.3
         with:
           token: ${{ steps.bot.outputs.token }}
           add-paths: |
