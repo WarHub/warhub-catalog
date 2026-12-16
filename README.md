@@ -266,7 +266,7 @@ or the next run. `paint-catalog-update.yml`'s PR is always merged by hand.
 
 ## Build locally
 
-Prerequisites: [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
+Prerequisites: [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0).
 
 ```bash
 dotnet test WarHub.Catalog.slnx           # tools + publisher tests
