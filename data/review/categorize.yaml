@@ -1,40 +1,40 @@
 summary:
-  products: 28988
-  undecided: 1585
+  products: 30533
+  undecided: 2369
   byBasis:
-    code: 8128
-    lexicon: 555
-    mapped: 17650
+    code: 8130
+    lexicon: 847
+    mapped: 18117
     override: 14
     paint-barcode: 15
     stated: 1041
-    unknown: 1585
-  decidedThisRun: 26348
+    unknown: 2369
+  decidedThisRun: 27109
   gameSystemsByBasis:
-    classified: 1058
-    code: 4948
-    mapped: 2841
-    not-applicable: 8105
+    classified: 1055
+    code: 4955
+    mapped: 3008
+    not-applicable: 8630
     override: 101
-    setting: 990
-    stated: 9326
-    unknown: 1619
+    setting: 1014
+    stated: 9414
+    unknown: 2356
   settingsByBasis:
-    code: 881
-    derived: 18268
+    code: 905
+    derived: 18527
     mapped: 11
-    not-applicable: 8176
+    not-applicable: 8701
     override: 3
-    unknown: 1649
+    unknown: 2386
   rolesByBasis:
     code: 101
-    lexicon: 184
-    mapped: 1081
-    none: 21823
+    lexicon: 189
+    mapped: 1080
+    none: 22865
     override: 2
     paint-archive: 1958
     stated: 16
-    unknown: 3823
+    unknown: 4322
 conflicts:
   - entity: games-workshop/60010399003
     type: category-disagreement
@@ -388,47 +388,53 @@ unmapped:
       wouldDecide: 1
   mfr-warlord-store:
     - value: tags=eu
-      wouldDecide: 199
+      wouldDecide: 210
     - value: tags=us
-      wouldDecide: 199
+      wouldDecide: 210
+    - value: tags=sale-nm26-4for3
+      wouldDecide: 141
     - value: vendor=Warlord Games
-      wouldDecide: 125
+      wouldDecide: 135
+    - value: tags=sale-birthday19
+      wouldDecide: 121
     - value: tags=under-10
-      wouldDecide: 103
+      wouldDecide: 111
     - value: tags=over-10
-      wouldDecide: 92
+      wouldDecide: 94
     - value: tags=mdf
       wouldDecide: 77
+    - value: tags=bolt-action
+      wouldDecide: 66
+    - value: productType=Bolt Action
+      wouldDecide: 64
     - value: tags=gaming-equipment
       wouldDecide: 64
     - value: tags=deal
       wouldDecide: 60
-    - value: tags=bolt-action
-      wouldDecide: 57
-    - value: productType=Bolt Action
-      wouldDecide: 56
+    - value: tags=loose-item
+      wouldDecide: 58
     - value: tags=gaming-markers
       wouldDecide: 54
-    - value: tags=loose-item
-      wouldDecide: 49
     - value: tags=warlord-games-skytrex
       wouldDecide: 49
     - value: vendor=Skytrex
       wouldDecide: 47
     - value: tags=accessory
       wouldDecide: 46
+    - value: tags=sale-gaids26
+      wouldDecide: 46
+    - value: tags=plastic
+      wouldDecide: 38
     - value: tags=bolt-action-armoury
       wouldDecide: 36
+    - value: tags=terrain
+      wouldDecide: 33
     - value: tags=EPIC
       wouldDecide: 32
     - value: tags=Epic-Battles
       wouldDecide: 32
-    - value: tags=terrain
-      wouldDecide: 32
     - value: tags=new-year-new-army
       wouldDecide: 30
-    - value: tags=plastic
-      wouldDecide: 29
     - value: tags=black-powder
       wouldDecide: 28
     - value: productType=Blood Red Skies
@@ -439,8 +445,10 @@ unmapped:
       wouldDecide: 27
     - value: tags=0122
       wouldDecide: 26
+    - value: tags=sale-brs26
+      wouldDecide: 25
     - value: tags=british
-      wouldDecide: 20
+      wouldDecide: 23
     - value: tags=direct
       wouldDecide: 20
     - value: tags=terrain-building
@@ -449,24 +457,16 @@ unmapped:
       wouldDecide: 19
     - value: tags=black-seas
       wouldDecide: 19
+    - value: tags=sale-bs26
+      wouldDecide: 19
     - value: tags=trade-web
       wouldDecide: 18
+    - value: tags=german
+      wouldDecide: 17
     - value: tags=warlord-games
       wouldDecide: 17
     - value: tags=perfect-present
       wouldDecide: 16
-    - value: productType=Accessory
-      wouldDecide: 15
-    - value: tags=0125
-      wouldDecide: 15
-    - value: tags=german
-      wouldDecide: 14
-    - value: vendor=Sarissa
-      wouldDecide: 14
-    - value: tags=extras
-      wouldDecide: 13
-    - value: productType=Epic Pike & Shotte
-      wouldDecide: 12
   mfr-warmachine:
     - value: productType=Wargame
       wouldDecide: 2
@@ -519,15 +519,15 @@ unmapped:
       wouldDecide: 1
   ret-gamenerdz:
     - value: breadcrumbs=Home
-      wouldDecide: 221
+      wouldDecide: 222
     - value: breadcrumbs=Miniatures
-      wouldDecide: 200
+      wouldDecide: 201
     - value: breadcrumbs=Games Workshop
-      wouldDecide: 96
+      wouldDecide: 97
     - value: breadcrumbs=Infinity
       wouldDecide: 52
     - value: breadcrumbs=Warhammer 40K
-      wouldDecide: 43
+      wouldDecide: 44
     - value: breadcrumbs=Warhammer Age of Sigmar
       wouldDecide: 26
     - value: breadcrumbs=Terrain & Accessories
@@ -599,86 +599,86 @@ unmapped:
     - value: 'breadcrumbs=Infinity ITS Book Season 9: Treason'
       wouldDecide: 1
   ret-radaddel:
-    - value: tags=Warlord Games
-      wouldDecide: 63
-    - value: vendor=Warlord Games
-      wouldDecide: 63
     - value: tags=Games Workshop
-      wouldDecide: 52
+      wouldDecide: 308
     - value: vendor=Games Workshop
-      wouldDecide: 52
-    - value: tags=Atomic Mass Games
-      wouldDecide: 45
-    - value: vendor=Atomic Mass Games
-      wouldDecide: 45
+      wouldDecide: 308
+    - value: tags=Gamers Grass
+      wouldDecide: 273
+    - value: vendor=Gamers Grass
+      wouldDecide: 273
     - value: tags=Neuheiten Games Workshop
-      wouldDecide: 29
+      wouldDecide: 103
+    - value: tags=Corvus Belli
+      wouldDecide: 98
+    - value: vendor=Corvus Belli
+      wouldDecide: 98
+    - value: tags=Middle-Earth - Good
+      wouldDecide: 88
+    - value: tags=Warlord Games
+      wouldDecide: 69
+    - value: vendor=Warlord Games
+      wouldDecide: 69
+    - value: tags=Playmats.eu
+      wouldDecide: 67
+    - value: vendor=Playmats.eu
+      wouldDecide: 67
+    - value: tags=Atomic Mass Games
+      wouldDecide: 53
+    - value: vendor=Atomic Mass Games
+      wouldDecide: 53
+    - value: tags=Middle-Earth - Evil
+      wouldDecide: 51
+    - value: tags=Perry Miniatures
+      wouldDecide: 41
+    - value: vendor=Perry Miniatures
+      wouldDecide: 41
+    - value: tags=Perry Miniatures Figuren
+      wouldDecide: 38
+    - value: tags=2D Gelände
+      wouldDecide: 35
+    - value: tags=Playmats Gelände
+      wouldDecide: 35
+    - value: tags=Spielplatten & Spielmatten
+      wouldDecide: 32
+    - value: tags=Historische Gelände
+      wouldDecide: 31
+    - value: tags=Micro Art Studio
+      wouldDecide: 31
+    - value: vendor=Micro Art Studio
+      wouldDecide: 31
+    - value: tags=18.-19.JAHRHUNDERT*
+      wouldDecide: 25
     - value: tags=AK-Interactive
-      wouldDecide: 24
+      wouldDecide: 25
     - value: vendor=AK-Interactive
-      wouldDecide: 24
+      wouldDecide: 25
     - value: tags=ABTEILUNG 502*
       wouldDecide: 23
+    - value: tags=Micro Art Studio Terrain
+      wouldDecide: 22
+    - value: tags=FLOWERS AND SHRUBS*
+      wouldDecide: 21
+    - value: tags=PLAYMATS 2D GELÄNDE*
+      wouldDecide: 21
+    - value: tags=Renedra
+      wouldDecide: 20
+    - value: vendor=Renedra
+      wouldDecide: 20
+    - value: tags=The Army Painter
+      wouldDecide: 18
+    - value: vendor=The Army Painter
+      wouldDecide: 18
     - value: tags=BA Würfel
       wouldDecide: 17
-    - value: tags=The Army Painter
+    - value: tags=Basing & Pigments
+      wouldDecide: 17
+    - value: tags=Galaktische Republik SWL
       wouldDecide: 17
     - value: tags=WÜRFEL
       wouldDecide: 17
-    - value: vendor=The Army Painter
+    - value: tags=Yu Jing
       wouldDecide: 17
-    - value: tags=Galaktische Republik SWL
-      wouldDecide: 15
-    - value: tags=Warpaints Fanatic Effects
-      wouldDecide: 14
-    - value: tags=Decals & Gelände
-      wouldDecide: 12
-    - value: tags=Star Wars Shatterpoint
-      wouldDecide: 12
-    - value: tags=Grundspiel und Zubehör SWL
-      wouldDecide: 11
-    - value: tags=40k Grundboxen und Regelbücher
-      wouldDecide: 9
-    - value: tags=Rebellenallianz SWL
-      wouldDecide: 9
-    - value: tags=Orks
-      wouldDecide: 8
-    - value: tags=Separatisten SWL
-      wouldDecide: 8
-    - value: tags=40K Zubehör
-      wouldDecide: 7
-    - value: tags=Mantic Games
-      wouldDecide: 7
-    - value: tags=Starter & Zubehör Konflikt 47
-      wouldDecide: 7
-    - value: tags=Summer Sale
-      wouldDecide: 7
-    - value: vendor=Mantic Games
-      wouldDecide: 7
-    - value: tags=AoS Grundboxen und Regelbücher
-      wouldDecide: 6
-    - value: tags=Citadel Farbsets
-      wouldDecide: 5
-    - value: tags=DECALS & GELÄNDE*
-      wouldDecide: 5
-    - value: tags=Space Marines
-      wouldDecide: 5
-    - value: tags=ToW Bücher & Zubehör
-      wouldDecide: 5
-    - value: tags=Boxen Pike & Shotte
-      wouldDecide: 4
-    - value: tags=Ogor Mawtribes
-      wouldDecide: 4
-    - value: tags=BA Deutschland
-      wouldDecide: 3
-    - value: tags=BA Starter Bolt Action
-      wouldDecide: 3
-    - value: tags=Geschwader
-      wouldDecide: 3
-    - value: tags=KoW Regeln & Zubehör
-      wouldDecide: 3
-    - value: tags=Middle-Earth - Good
-      wouldDecide: 3
   ret-tistaminis:
     - value: vendor=GW-OOP
       wouldDecide: 24
