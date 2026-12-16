@@ -1242,7 +1242,7 @@ products:
     role: applicator
     roleBasis: mapped
     status: current
-    availability: in_stock
+    availability: out_of_stock
     firstSeen: '2026-07-13'
     priceGbp: 2.25
     url: https://www.manticgames.com/painting-modeling/army-painter/brushes/army-painter-hobby-brush-precise-detail/
@@ -1318,7 +1318,7 @@ products:
     role: applicator
     roleBasis: mapped
     status: current
-    availability: in_stock
+    availability: out_of_stock
     firstSeen: '2026-07-13'
     priceGbp: 3.5
     url: https://www.manticgames.com/painting-modeling/army-painter/brushes/army-painter-wargamer-brush-detail/
@@ -1337,7 +1337,7 @@ products:
     role: applicator
     roleBasis: mapped
     status: current
-    availability: in_stock
+    availability: out_of_stock
     firstSeen: '2026-07-13'
     priceGbp: 3.75
     url: https://www.manticgames.com/painting-modeling/army-painter/brushes/army-painter-wargamer-brush-character/
@@ -1375,7 +1375,7 @@ products:
     role: applicator
     roleBasis: mapped
     status: current
-    availability: in_stock
+    availability: out_of_stock
     firstSeen: '2026-07-13'
     priceGbp: 3.75
     url: https://www.manticgames.com/painting-modeling/army-painter/brushes/army-painter-wargamer-brush-monster/
@@ -1394,7 +1394,7 @@ products:
     role: applicator
     roleBasis: mapped
     status: current
-    availability: in_stock
+    availability: out_of_stock
     firstSeen: '2026-07-13'
     priceGbp: 3.75
     url: https://www.manticgames.com/painting-modeling/army-painter/brushes/army-painter-wargamer-brush-small-drybrush/
@@ -1952,6 +1952,27 @@ products:
     imageUrl: https://www.manticgames.com/wp-content/uploads/2019/05/CP3027_AegisSuitSatinVarish_1280x1280.png
     evidence:
       - mfr-manticgames:1754
+  - id: mantic-games/DGKWM101
+    name: Kings of War ARROGANCE (Digital Edition)
+    manufacturer: mantic-games
+    productCode: DGKWM101
+    sku: DGKWM101
+    gameSystems:
+      - kings-of-war
+    gameSystemsBasis: mapped
+    settings:
+      - pannithor
+    settingsBasis: derived
+    category: book
+    categoryBasis: mapped
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-16'
+    priceGbp: 25.0
+    url: https://www.manticgames.com/kings-of-war/books/arrogance-digital/
+    imageUrl: https://www.manticgames.com/wp-content/uploads/2026/12/kings-of-war-arrogance-digital-webp.webp
+    evidence:
+      - mfr-manticgames:567213
   - id: mantic-games/GL2012
     name: Army Painter Plastic Glue
     manufacturer: mantic-games
@@ -2025,7 +2046,7 @@ products:
     firstSeen: '2026-11-04'
     priceGbp: 175.0
     url: https://www.manticgames.com/board-games/assassins-creed-animus-collectors-edition/
-    imageUrl: https://www.manticgames.com/wp-content/uploads/2026/10/assassins-creed-animus-the-board-game-collectors-edition-product-shot-contents-spread-full-size-square-crop.webp
+    imageUrl: https://www.manticgames.com/wp-content/uploads/2026/10/ac-animus-ce-with-dized-logo.webp
     evidence:
       - mfr-manticgames:560685
   - id: mantic-games/KSDS101
@@ -3131,7 +3152,7 @@ products:
     firstSeen: '2026-11-04'
     priceGbp: 40.0
     url: https://www.manticgames.com/board-games/assassins-creed-animus/
-    imageUrl: https://www.manticgames.com/wp-content/uploads/2026/10/assassins-creed-animus-the-board-game-product-shot-box-contents-game-setup-full-size-square-crop.webp
+    imageUrl: https://www.manticgames.com/wp-content/uploads/2026/10/ac-animus-std-edition-with-dized-logo.webp
     evidence:
       - mfr-manticgames:560684
   - id: mantic-games/MGAR504
@@ -4761,7 +4782,7 @@ products:
     status: current
     availability: out_of_stock
     firstSeen: '2026-07-07'
-    priceGbp: 178.5
+    priceGbp: 115.5
     priceUsd: 115.0
     url: https://www.manticgames.com/armada/expansions/seas-of-dread-new-releases-bundle/
     imageUrl: https://www.manticgames.com/wp-content/uploads/2023/04/offer.webp
@@ -11704,6 +11725,29 @@ products:
     imageUrl: https://www.manticgames.com/wp-content/uploads/2026/11/assassins-creed-animus-rulebook-webp-image.webp
     evidence:
       - mfr-manticgames:562692
+  - id: mantic-games/MGDG279
+    name: 'Warpath Universe: Command Protocols (Digital Edition)'
+    manufacturer: mantic-games
+    productCode: MGDG279
+    sku: MGDG279
+    gameSystems:
+      - deadzone
+      - firefight
+    gameSystemsBasis: mapped
+    settings:
+      - warpath-universe
+    settingsBasis: derived
+    category: book
+    categoryBasis: mapped
+    packaging: digital
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-16'
+    priceGbp: 25.0
+    url: https://www.manticgames.com/warpath-universe/rules/command-protocols-digital/
+    imageUrl: https://www.manticgames.com/wp-content/uploads/2026/12/warpath-universe-digital-edition-command-protocols-image.webp
+    evidence:
+      - mfr-manticgames:567515
   - id: mantic-games/MGDS01
     name: The Dwarf King’s Quest Boxed Game
     manufacturer: mantic-games
@@ -19312,7 +19356,7 @@ products:
       - legacy-catalog:mantic-games/firefight/general/firefight-getting-started-free-rules-printed-copy
       - mfr-manticgames:484279
   - id: mantic-games/MGFFM110
-    name: 'Warpath Universe: Command Protocols – Rulebook & Expansion'
+    name: 'Warpath Universe: Command Protocols (Softback Edition)'
     manufacturer: mantic-games
     productCode: MGFFM110
     sku: MGFFM110
@@ -20385,7 +20429,7 @@ products:
     firstSeen: '2026-07-07'
     priceGbp: 60.0
     priceUsd: 60.0
-    priceEur: 35.0
+    priceEur: 49.0
     priceCad: 75.0
     url: https://www.manticgames.com/halo-flashpoint/recon-edition/
     imageUrl: https://www.manticgames.com/wp-content/uploads/2025/01/halo-flashpoint-recon-edition.webp
@@ -21446,7 +21490,7 @@ products:
     category: game-accessory
     categoryBasis: mapped
     status: current
-    availability: in_stock
+    availability: out_of_stock
     firstSeen: '2026-07-13'
     priceGbp: 10.0
     priceCad: 22.0
@@ -21720,7 +21764,7 @@ products:
     firstSeen: '2026-07-07'
     priceGbp: 25.0
     priceUsd: 25.0
-    priceEur: 17.9
+    priceEur: 18.95
     priceCad: 40.0
     url: https://www.manticgames.com/halo-flashpoint/unsc-plastic-scenery-set/
     imageUrl: https://www.manticgames.com/wp-content/uploads/2025/01/halo-flashpoint-unsc-scenery-set-colour-isolated.webp
@@ -22025,7 +22069,7 @@ products:
     settingsBasis: derived
     categoryBasis: unknown
     status: current
-    availability: in_stock
+    availability: out_of_stock
     firstSeen: '2026-10-12'
     priceGbp: 18.0
     url: https://www.manticgames.com/halo-flashpoint/unsc/sergeant-major-johnson/
@@ -30653,7 +30697,7 @@ products:
     evidence:
       - mfr-manticgames:546541
   - id: mantic-games/MGKWM145
-    name: Kings of War ARROGANCE (Hardback + Free PDF)
+    name: Kings of War ARROGANCE (Hardback Edition)
     manufacturer: mantic-games
     productCode: MGKWM145
     sku: MGKWM145
@@ -30746,7 +30790,7 @@ products:
     firstSeen: '2026-07-07'
     priceGbp: 75.0
     priceUsd: 75.0
-    priceEur: 40.2
+    priceEur: 63.15
     url: https://www.manticgames.com/kings-of-war/forces-of-nature/forces-of-nature-army/
     imageUrl: https://www.manticgames.com/wp-content/uploads/2019/03/Forces-of-Nature-Army-Isolated.png
     description: |-
@@ -45673,7 +45717,7 @@ products:
     availability: out_of_stock
     firstSeen: '2026-07-13'
     priceGbp: 36.0
-    priceEur: 35.5
+    priceEur: 25.6
     url: https://www.goblingaming.co.uk/products/mantic-games-the-walking-dead-all-out-war-diorama-exclusive-the-governers-trophy-room
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/trophy-room.webp?v=1708422394
     evidence:
@@ -64039,10 +64083,10 @@ products:
     gameSystemsBasis: not-applicable
     settingsBasis: not-applicable
     category: paint
-    categoryBasis: mapped
+    categoryBasis: code
     roleBasis: unknown
     status: current
-    availability: in_stock
+    availability: out_of_stock
     firstSeen: '2026-07-13'
     priceGbp: 2.55
     url: https://www.manticgames.com/vallejo/vallejo-extra-opaque-heavy-blackgreen/
@@ -64114,7 +64158,7 @@ products:
     categoryBasis: mapped
     roleBasis: unknown
     status: current
-    availability: in_stock
+    availability: out_of_stock
     firstSeen: '2026-07-13'
     priceGbp: 2.55
     url: https://www.manticgames.com/vallejo/vallejo-extra-opaque-heavy-goldbrown/
@@ -67641,7 +67685,7 @@ products:
     status: current
     availability: in_stock
     firstSeen: '2026-12-07'
-    priceGbp: 254.99
+    priceGbp: 168.55
     url: https://www.manticgames.com/kings-of-war/northern-alliance/arrogance-new-army-bundle/
     imageUrl: https://www.manticgames.com/wp-content/uploads/2026/11/northern-alliance-arrogance-bundle-v2.webp
     evidence:
@@ -67662,7 +67706,7 @@ products:
     status: current
     availability: in_stock
     firstSeen: '2026-12-07'
-    priceGbp: 254.99
+    priceGbp: 168.55
     url: https://www.manticgames.com/kings-of-war/ogres/arrogance-new-army-bundle/
     imageUrl: https://www.manticgames.com/wp-content/uploads/2026/11/ogres-arrogance-bundle-v2.webp
     evidence:
@@ -67769,21 +67813,16 @@ products:
     evidence:
       - legacy-catalog:mantic-games/deadzone/general/asterian-pulse-bombard-upgrade-pack
       - mfr-manticgames:1981
-  - id: mantic-games/asterians-d8-faction-dice-set-blue
-    name: Asterians D8 Faction Dice Set – Blue
+  - id: mantic-games/asterians-d8-faction-dice-set-blue-discontinued
+    name: Asterians D8 Faction Dice Set – Blue (DISCONTINUED)
     manufacturer: mantic-games
     sku: '8880010403'
-    gameSystems:
-      - deadzone
-      - firefight
-    gameSystemsBasis: mapped
-    settings:
-      - warpath-universe
-    settingsBasis: derived
+    gameSystemsBasis: unknown
+    settingsBasis: unknown
     category: game-accessory
     categoryBasis: lexicon
     status: current
-    availability: in_stock
+    availability: out_of_stock
     firstSeen: '2026-07-13'
     priceGbp: 15.0
     url: https://www.manticgames.com/epic-warpath/asterians/faction-dice-set-blue/
@@ -74039,21 +74078,16 @@ products:
     imageUrl: https://www.manticgames.com/wp-content/uploads/2021/07/20210705_094555.jpg
     evidence:
       - mfr-manticgames:356099
-  - id: mantic-games/gcps-d8-faction-dice-set-olive-green
-    name: GCPS D8 Faction Dice Set – Olive Green
+  - id: mantic-games/gcps-d8-faction-dice-set-olive-green-discontinued
+    name: GCPS D8 Faction Dice Set – Olive Green (DISCONTINUED)
     manufacturer: mantic-games
     sku: '8880010406'
-    gameSystems:
-      - deadzone
-      - firefight
-    gameSystemsBasis: mapped
-    settings:
-      - warpath-universe
-    settingsBasis: derived
+    gameSystemsBasis: unknown
+    settingsBasis: unknown
     category: game-accessory
     categoryBasis: lexicon
     status: current
-    availability: in_stock
+    availability: out_of_stock
     firstSeen: '2026-07-13'
     priceGbp: 15.0
     url: https://www.manticgames.com/epic-warpath/gcps/d8-faction-dice-set-olive-green/
@@ -74644,7 +74678,7 @@ products:
     categoryBasis: unknown
     packaging: bundle
     status: current
-    availability: in_stock
+    availability: out_of_stock
     firstSeen: '2026-10-12'
     priceGbp: 158.91
     url: https://www.manticgames.com/halo-flashpoint/covenant/battle-bundle/
@@ -74660,7 +74694,7 @@ products:
     categoryBasis: unknown
     packaging: bundle
     status: current
-    availability: in_stock
+    availability: out_of_stock
     firstSeen: '2026-10-12'
     priceGbp: 137.21
     url: https://www.manticgames.com/halo-flashpoint/covenant/essentials-bundle/
@@ -76583,21 +76617,16 @@ products:
     imageUrl: https://www.manticgames.com/wp-content/uploads/2020/05/caratid.jpg
     evidence:
       - mfr-manticgames:248562
-  - id: mantic-games/nameless-d8-faction-dice-set-pink
-    name: Nameless D8 Faction Dice Set – Pink
+  - id: mantic-games/nameless-d8-faction-dice-set-pink-discontinued
+    name: Nameless D8 Faction Dice Set – Pink (DISCONTINUED)
     manufacturer: mantic-games
     sku: '8880010408'
-    gameSystems:
-      - deadzone
-      - firefight
-    gameSystemsBasis: mapped
-    settings:
-      - warpath-universe
-    settingsBasis: derived
+    gameSystemsBasis: unknown
+    settingsBasis: unknown
     category: game-accessory
     categoryBasis: lexicon
     status: current
-    availability: in_stock
+    availability: out_of_stock
     firstSeen: '2026-07-13'
     priceGbp: 15.0
     url: https://www.manticgames.com/epic-warpath/nameless/d8-faction-dice-set-pink/
@@ -78787,7 +78816,7 @@ products:
     status: current
     availability: out_of_stock
     firstSeen: '2026-09-30'
-    priceGbp: 225.02
+    priceGbp: 173.36
     url: https://www.manticgames.com/tabletop-advent-calendars/all-in-bundle-2026/
     imageUrl: https://www.manticgames.com/wp-content/uploads/2026/08/advent-calendars-all-in-bundle-2026-v2.webp
     evidence:
@@ -80147,7 +80176,7 @@ products:
     status: current
     availability: in_stock
     firstSeen: '2026-07-13'
-    priceEur: 45.0
+    priceEur: 36.0
     url: https://www.radaddel.de/worms-das-brettspiel-deutsch
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/129508-worms-das-brettspiel-deutsch-mgwo101-deu-1.webp?v=1781214251
     evidence:
