@@ -427,17 +427,16 @@ rejectEans:
   # copy-paste and only its two wrong rows are rejected; the one it gets right stays.
   'ret-tistaminis:mantic-armada-seas-of-dread-book': ['5060924982320']
   'ret-tistaminis:mantic-armada-scenery-pack-fantasy-terrain': ['5060924982320']
-  # ARMIES OF THE UNITED STATES, and this one is NOT a typo -- it is a barcode two products share
-  # by the maker's own choice, so the entry says which record keeps it and why.
-  # 9781472863874 is the ISBN of the BOOK (openlibrary.org: "Bolt Action: Armies of the United
-  # States, Third Edition", Warlord Games / Peter Dennis, Bloomsbury, 2025, 112pp), and Warlord
-  # sells a book+figure bundle under 4099300010 carrying that same ISBN -- verified on their store
-  # today. The two ARE different products: Warlord's own catalogue proves 401013001 is the book's
-  # code, because its eBook edition is sku `401013001_eBook`. `ret-goblingaming` gives the plain
-  # book its own Warlord barcode, 5060917994545. So the split follows the maker's own assignment:
-  # the ISBN stays on the record Warlord puts it on, and the book takes the barcode a retailer
-  # scanned off it. Nothing is lost either way -- the ISBN is still published, on 4099300010.
-  'ret-tistaminis:bolt-action-american-armies-of-the-united-states-2025': ['9781472863874']
+  # ARMIES OF THE UNITED STATES. 9781472863874 is the ISBN of the BOOK (openlibrary.org: "Bolt
+  # Action: Armies of the United States, Third Edition", Warlord Games / Peter Dennis, Bloomsbury,
+  # 2025, 112pp), and Warlord sells a book+figure bundle under 4099300010 carrying that same ISBN;
+  # `bundles` below keeps it on the book (401013001, the code of Warlord's own `401013001_eBook`).
+  # `ret-goblingaming` hangs 5060917994545 on the plain book, and Warlord's own store gives that
+  # barcode to 403411002, the Soldier of Fortune 22 figure (Carton de Wiart), in the same block as
+  # its Soldier of Fortune 20 (5060917994552) -- the INVASION AMERIKA shape below, a figure's
+  # barcode on a book. Believed, it joins the book's retailer rows to the figure and the book's
+  # record disappears. The book keeps the ISBN, which `ret-tistaminis` and `ret-radaddel` assert.
+  'ret-goblingaming:armies-of-the-united-states-book-bolt-action': ['5060917994545']
   # INVASION AMERIKA is a rulebook. `ret-goblingaming` gave it the Ghost Attack Infantry's barcode,
   # which Warlord's own store and `ret-tistaminis` both assign to 452011205; tistaminis gives the
   # book 9781915319258, an ISBN in Warlord's own 978-1-915319 publisher range.
@@ -1980,10 +1979,6 @@ reassignCodes:
 # can produce structure by itself.
 preferEans:
   # --- THREE TWO-BARCODE PRODUCTS A HUMAN LOOKED AT (2026-09-02) ------------------------------
-  # Armies of the United States (Third Edition): goblingaming gives Warlord's GTIN 5060917994545,
-  # tistaminis and radaddel the Osprey ISBN 9781472863874 that Warlord's own bundle page quotes
-  # for the book. Both are the same edition; the ISBN is the book's registry identity.
-  warlord-games/401013001: '9781472863874'
   # Two discontinued Kings of War kits with a barcode per generation: gamenerdz's 2nd-edition
   # listings carry the 2015 block (...660394 Dwarf Stone Priest, ...660400, ...660417 Elf War
   # Chariots), the frozen import the later web-exclusive re-release block (...668406 MGWEB831,
