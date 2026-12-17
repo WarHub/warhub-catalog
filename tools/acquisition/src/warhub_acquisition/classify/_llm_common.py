@@ -183,11 +183,25 @@ def call_batch(
     items: list[dict],
     max_tokens: int = DEFAULT_MAX_TOKENS,
 ) -> object:
+    """One Messages request for one batch.
+
+    NO SAMPLING PARAMETERS. This call sent `temperature=0` until the move to anthropic 2.x, whose
+    API version (2026-10-21) rejects `temperature`, `top_p` and `top_k` with a 400 on every model,
+    `extra_body` included. The model now samples at the API's defaults, so asking the same
+    batch twice can bring back different answers -- a different gameSystem, a flipped
+    same-product verdict, a confidence on the other side of ACCEPT_THRESHOLD. No committed
+    decision ever depended on `temperature=0`: every wave in this repository's history went
+    through scripts/classify_local.py, which never passed it on -- it hands the `claude` CLI only
+    the model, the system prompt and the batch.
+
+    What keeps an answered question from being asked again is the input-hash cache, not the
+    sampler: an item whose hash is cached is never sent. Each caller's docstring says when its
+    hash changes and what a re-asked item does to the files it writes.
+    """
     user_content = json.dumps(items, sort_keys=True, separators=(",", ":"))
     return client.messages.create(
         model=model,
         max_tokens=max_tokens,
-        temperature=0,
         system=system_prompt,
         messages=[{"role": "user", "content": user_content}],
     )

@@ -36,6 +36,12 @@ it. So a pair is re-queried when a new source starts observing either side, or a
 with the prompt byte-identical to last time. The model is recorded and NOT hashed, so `--model`
 alone re-queries nothing.
 
+A RE-QUERIED PAIR CAN FLIP. The call samples at the API's default temperature
+(`_llm_common.call_batch`), so a byte-identical prompt can come back with the other verdict, or a
+confidence on the other side of ACCEPT_THRESHOLD -- and `join-proposals.yaml`, rebuilt from the
+latest answer per pair, shows the flip as an ordinary diff. A correction appended under the old
+hash (below) does not follow a pair that re-keys: its new hash is asked afresh.
+
 IT GROWS WITHOUT BOUND, BY DESIGN, and re-keyed pairs leave dead lines behind exactly as the
 classification cache does. Measured 2026-08-31 it is small -- 80 lines / 20 KB for 71 candidate
 pairs -- because the candidate set is small, not because anything prunes it.
@@ -55,7 +61,7 @@ PRUNING IS NOT SAFE HERE, and this is where it differs from `classification-cach
      re-judgement of pairs first answered on 2026-07-13, each turning `same-product` (0.8-0.85,
      and therefore `acceptedCandidate: true`, i.e. offered to a human to paste into
      `matches.yaml`) into `different-product` at 1.0. Truncating loses all nine and the next run
-     re-buys the model's original wrong answer to a byte-identical prompt.
+     sends the byte-identical prompt again, where it can buy back the original wrong answer.
 
 If it must be pruned anyway: drop only hashes that `compute_input_hash` over today's
 `generate_candidates` output does not reproduce, and do it immediately before a run whose budget

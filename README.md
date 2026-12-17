@@ -237,6 +237,11 @@ carries no meaning.
    `data/catalog/matches.yaml`, and promoting a proposed join stays a manual step.
    The SDK path is still there (`warhub-data classify --llm` / `--propose-joins`, which want
    `ANTHROPIC_API_KEY`); nothing in this repository has ever run a classification wave that way.
+   **Neither path gives repeatable answers.** The driver never passes a `temperature` to the CLI,
+   and the SDK path sends none: API version 2026-10-21, which `anthropic` 2.x uses, rejects it.
+   The same item asked twice can come back with a different answer. What stops an answered item
+   being asked again is the input-hash cache, and an accepted classification leaves the queue at
+   the next `resolve`.
    `warhub-data classify --propose-supersessions` is the lineage counterpart and needs **no** LLM
    and no key: the manufacturer's own re-coding register asserts that two product codes are the
    same product, so nothing needs adjudicating. It classifies each asserted edge by whether it is

@@ -17,6 +17,14 @@ reads the old model's verdicts straight out of the cache. Deliberate (a wave is 
 inputs, not on which model happened to answer), and the thing to know before assuming a model
 change re-decides the queue: to actually re-ask, the queue item has to change.
 
+A RE-ASKED ITEM CAN COME BACK DIFFERENT, AND AN ACCEPTED ONE IS NEVER RE-ASKED. The call samples
+at the API's default temperature (`_llm_common.call_batch`), so the same item asked twice need not
+get the same answer. Only `gameSystemsBasis: unknown` products are queued (queue.py), and an
+accepted decision makes its product `classified` at the next `resolve`, so it leaves the queue
+for good. What a later wave re-asks is what the cache cannot answer: `unknown` and below-threshold
+items, and only once their item has re-keyed. A new accepted answer is merged into products.yaml;
+an `unknown` or low-confidence one writes nothing there, so a re-ask cannot take a decision away.
+
 IT GROWS WITHOUT BOUND, BY DESIGN. `append_cache_lines` only ever appends, and a re-keyed item
 leaves its old line behind forever -- `load_cache` dicts by `inputHash`, so an orphaned hash is
 simply never looked up again.
@@ -51,7 +59,8 @@ ACCEPTED decision (confidence >= ACCEPT_THRESHOLD) is also materialized into
 never removes from -- and the cache-hit branch below re-materializes accepted decisions on every
 run, so a truncated cache cannot un-publish anything. What truncation normally costs is the
 negative record, which lives nowhere else: 2,373 `unknown` rows and 74 classified-but-below-
-threshold rows, 2,447 items that would otherwise be re-asked to be told the same thing. Those rows
+threshold rows, 2,447 items that would otherwise be re-asked, with no promise of the same answer
+(the call samples -- see `_llm_common.call_batch`). Those rows
 are unreachable too, so they are already going to be re-asked; keeping them saves no budget and
 buys 1.7 MB of nothing. Selective pruning (dropping only hashes absent from the current queue) is
 normally the cheaper form and needs no new machinery -- but note what it does HERE: applied today
