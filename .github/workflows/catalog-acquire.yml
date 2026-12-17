@@ -474,6 +474,15 @@ jobs:
           pattern: acquire-data-*
           path: artifacts
 
+      # ONE MATCH IS UNPACKED DIFFERENTLY. With a single matching artifact the action extracts it into
+      # `artifacts` itself; only two or more get a directory each. Every step below globs
+      # `artifacts/acquire-data-*/`, so a dispatch for one source (or sources of one group) harvested,
+      # merged nothing, and went green: run 49953946813 lost a full mfr-gw-trade harvest that way
+      # ("Harvested this run: (none)"). Give a lone artifact its directory, and fail on any other
+      # entry, because a layout these globs miss is a harvest silently dropped.
+      - name: Give a lone artifact its own directory
+        run: bash .github/scripts/normalize-acquire-artifacts.sh artifacts
+
       # Disjoint by source (each matrix group only ever staged its own sources), so this is a
       # plain copy -- no merge logic needed.
       - name: Merge evidence directories
