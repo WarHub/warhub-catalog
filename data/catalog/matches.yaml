@@ -238,6 +238,14 @@ reassignManufacturer:
 
 # `{observation key: [barcodes to disbelieve]}` -- see Matches.rejectEans in resolve/join.py.
 rejectEans:
+  # THE MATT VARNISH WITH THE SATIN VARNISH'S BARCODE (2026-12-17). When Warlord's store moved its
+  # Army Painter sprays to the maker's barcodes, it put 5713799302716 on Anti-shine Matt Varnish
+  # (CP3003). That is CP3027's, Aegis Suit Satin Varnish: mfr-armypainter and three retailers have it
+  # there, and the same four have 5713799300316 on CP3003. Army Painter's number carries the code,
+  # 57137993 | 003 | 16 for CP3003 and 57137993 | 027 | 16 for CP3027. Believed, it joined the two
+  # varnishes into one record and CP3003 stopped existing.
+  'mfr-warlord-store:anti-shine-matt-varnish-spray': ['5713799302716']
+  #
   # --- WHAT THE `multi-code-entity` REPORT FOUND (2026-09-02) ---------------------------------
   # resolve/join.py started reporting records that hold two of the maker's own codes; 56 rows,
   # every one read against the ledger and the web the same day. Thirty are one cause -- Warlord's
