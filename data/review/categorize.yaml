@@ -1,41 +1,53 @@
 summary:
-  products: 30533
-  undecided: 2369
+  products: 30414
+  undecided: 2300
   byBasis:
-    code: 8130
-    lexicon: 847
-    mapped: 18117
+    code: 8193
+    lexicon: 827
+    mapped: 18014
     override: 14
-    paint-barcode: 15
+    paint-barcode: 25
     stated: 1041
-    unknown: 2369
-  decidedThisRun: 27109
+    unknown: 2300
+  decidedThisRun: 27059
   gameSystemsByBasis:
-    classified: 1055
+    classified: 1053
     code: 4955
-    mapped: 3008
-    not-applicable: 8630
+    mapped: 3019
+    not-applicable: 8537
     override: 101
-    setting: 1014
+    setting: 1019
     stated: 9414
-    unknown: 2356
+    unknown: 2316
   settingsByBasis:
-    code: 905
-    derived: 18527
+    code: 910
+    derived: 18536
     mapped: 11
-    not-applicable: 8701
+    not-applicable: 8608
     override: 3
-    unknown: 2386
+    unknown: 2346
   rolesByBasis:
-    code: 101
-    lexicon: 189
-    mapped: 1080
-    none: 22865
+    code: 113
+    lexicon: 167
+    mapped: 1075
+    none: 22843
     override: 2
-    paint-archive: 1958
+    paint-archive: 1974
     stated: 16
-    unknown: 4322
+    unknown: 4224
 conflicts:
+  - entity: army-painter/awakened-ancient-alloy-combat-se7ens
+    type: category-disagreement
+    detail: 'retailer: ret-goblingaming=paint; ret-radaddel=paint-set -- a tie, left to the code and name rungs'
+  - entity: army-painter/black-relic-armour-combat-se7ens
+    type: category-disagreement
+    detail: 'retailer: ret-goblingaming=paint; ret-radaddel=paint-set -- a tie, left to the code and name rungs'
+  - entity: army-painter/field-gear-green-combat-se7ens
+    type: category-disagreement
+    detail: 'retailer: ret-goblingaming=paint; ret-radaddel=paint-set -- a tie, left to the code and name rungs'
+  - entity: army-painter/purple-xenos-flesh-combat-se7ens
+    type: category-disagreement
+    detail: 'retailer: ret-goblingaming=paint; ret-radaddel=paint-set -- a tie, left to the code and name rungs'
   - entity: games-workshop/60010399003
     type: category-disagreement
     detail: 'retailer: ret-gamenerdz=board-game; ret-goblingaming=miniatures -- a tie, left to the code and name rungs'
@@ -519,35 +531,31 @@ unmapped:
       wouldDecide: 1
   ret-gamenerdz:
     - value: breadcrumbs=Home
-      wouldDecide: 222
+      wouldDecide: 171
     - value: breadcrumbs=Miniatures
-      wouldDecide: 201
-    - value: breadcrumbs=Games Workshop
-      wouldDecide: 97
+      wouldDecide: 143
     - value: breadcrumbs=Infinity
       wouldDecide: 52
-    - value: breadcrumbs=Warhammer 40K
-      wouldDecide: 44
+    - value: breadcrumbs=Games Workshop
+      wouldDecide: 39
+    - value: breadcrumbs=Supplies
+      wouldDecide: 23
     - value: breadcrumbs=Warhammer Age of Sigmar
-      wouldDecide: 26
+      wouldDecide: 20
+    - value: breadcrumbs=Paint and Crafting
+      wouldDecide: 16
     - value: breadcrumbs=Terrain & Accessories
       wouldDecide: 15
     - value: breadcrumbs=Malifaux
       wouldDecide: 14
-    - value: breadcrumbs=Supplies
+    - value: breadcrumbs=Warhammer 40K
       wouldDecide: 14
-    - value: breadcrumbs=Horus Heresy
-      wouldDecide: 12
-    - value: breadcrumbs=The Old World
-      wouldDecide: 12
     - value: breadcrumbs=More Miniatures
-      wouldDecide: 11
-    - value: breadcrumbs=Paint and Crafting
       wouldDecide: 11
     - value: breadcrumbs=Warcrow
       wouldDecide: 10
-    - value: breadcrumbs=Preorders
-      wouldDecide: 7
+    - value: breadcrumbs=Citadel Accessories & Supplies
+      wouldDecide: 6
     - value: breadcrumbs=Kings of War
       wouldDecide: 6
     - value: breadcrumbs=Panoceania
@@ -556,13 +564,15 @@ unmapped:
       wouldDecide: 6
     - value: 'breadcrumbs=Walking Dead: All Out War'
       wouldDecide: 6
+    - value: breadcrumbs=Preorders
+      wouldDecide: 5
     - value: breadcrumbs=Halo Flashpoint
       wouldDecide: 4
     - value: breadcrumbs=Nomads
       wouldDecide: 3
+    - value: breadcrumbs=The Old World
+      wouldDecide: 3
     - value: breadcrumbs=Aleph
-      wouldDecide: 2
-    - value: breadcrumbs=Citadel Accessories & Supplies
       wouldDecide: 2
     - value: breadcrumbs=Combined Army
       wouldDecide: 2
@@ -580,55 +590,68 @@ unmapped:
       wouldDecide: 1
     - value: breadcrumbs=Card Sleeves
       wouldDecide: 1
-    - value: 'breadcrumbs=Dungeon Saga: Counter Upgrade Set'
+    - value: 'breadcrumbs=Citadel Brush: Synthetic - Glaze'
       wouldDecide: 1
-    - value: 'breadcrumbs=Dungeon Saga: Halls of Dolgarth Tile Pack'
+    - value: 'breadcrumbs=Citadel Brush: Synthetic Large Base'
       wouldDecide: 1
-    - value: 'breadcrumbs=Guild Ball: (Brewer''s Guild) Token Set (Clearance)'
+    - value: 'breadcrumbs=Citadel Brush: Synthetic Large Dry'
       wouldDecide: 1
-    - value: 'breadcrumbs=Guild Ball: (Mortician''s Guild) Token Set (Clearance)'
+    - value: 'breadcrumbs=Citadel Brush: Synthetic Large Shade'
       wouldDecide: 1
-    - value: 'breadcrumbs=Halo: Flashpoint - Banished Sangheili Mercenaries'
+    - value: 'breadcrumbs=Citadel Brush: Synthetic Medium Dry'
       wouldDecide: 1
-    - value: 'breadcrumbs=Halo: Flashpoint - Force Organizer Pack'
+    - value: 'breadcrumbs=Citadel Brush: Synthetic Medium Layer'
       wouldDecide: 1
-    - value: 'breadcrumbs=Halo: Flashpoint - Judgement Expansion (Covenant Faction Set) (PREORDER)'
+    - value: 'breadcrumbs=Citadel Brush: Synthetic Medium Shade'
       wouldDecide: 1
-    - value: 'breadcrumbs=Halo: Flashpoint - Sergeant Major Johnson (PREORDER)'
+    - value: 'breadcrumbs=Citadel Brush: Synthetic Small Dry'
       wouldDecide: 1
-    - value: 'breadcrumbs=Infinity ITS Book Season 9: Treason'
+    - value: 'breadcrumbs=Citadel Brush: Synthetic Small Layer'
       wouldDecide: 1
+    - value: 'breadcrumbs=Citadel Brush: Synthetic X-Large Base'
+      wouldDecide: 1
+  ret-goblingaming:
+    - value: productType=Paints
+      wouldDecide: 4
+    - value: tags=New Releases
+      wouldDecide: 4
+    - value: tags=Paint & Hobby
+      wouldDecide: 4
+    - value: tags=Paints
+      wouldDecide: 4
+    - value: vendor=The Army Painter
+      wouldDecide: 4
   ret-radaddel:
-    - value: tags=Games Workshop
-      wouldDecide: 308
-    - value: vendor=Games Workshop
-      wouldDecide: 308
     - value: tags=Gamers Grass
       wouldDecide: 273
     - value: vendor=Gamers Grass
       wouldDecide: 273
-    - value: tags=Neuheiten Games Workshop
-      wouldDecide: 103
+    - value: tags=Games Workshop
+      wouldDecide: 240
+    - value: vendor=Games Workshop
+      wouldDecide: 240
     - value: tags=Corvus Belli
-      wouldDecide: 98
+      wouldDecide: 102
     - value: vendor=Corvus Belli
-      wouldDecide: 98
-    - value: tags=Middle-Earth - Good
-      wouldDecide: 88
+      wouldDecide: 102
     - value: tags=Warlord Games
-      wouldDecide: 69
+      wouldDecide: 70
     - value: vendor=Warlord Games
-      wouldDecide: 69
+      wouldDecide: 70
     - value: tags=Playmats.eu
       wouldDecide: 67
     - value: vendor=Playmats.eu
       wouldDecide: 67
+    - value: tags=Neuheiten Games Workshop
+      wouldDecide: 65
+    - value: tags=Middle-Earth - Good
+      wouldDecide: 62
     - value: tags=Atomic Mass Games
       wouldDecide: 53
     - value: vendor=Atomic Mass Games
       wouldDecide: 53
     - value: tags=Middle-Earth - Evil
-      wouldDecide: 51
+      wouldDecide: 42
     - value: tags=Perry Miniatures
       wouldDecide: 41
     - value: vendor=Perry Miniatures
@@ -680,86 +703,86 @@ unmapped:
     - value: tags=Yu Jing
       wouldDecide: 17
   ret-tistaminis:
-    - value: vendor=GW-OOP
-      wouldDecide: 24
+    - value: vendor=Gamers Grass
+      wouldDecide: 117
+    - value: tags=Gamers Grass Bases
+      wouldDecide: 57
+    - value: tags=Gamers Grass
+      wouldDecide: 54
     - value: vendor=GW-LOCAL
-      wouldDecide: 18
+      wouldDecide: 45
+    - value: tags=Bases
+      wouldDecide: 30
+    - value: vendor=GW-OOP
+      wouldDecide: 26
     - value: tags=Amazon
-      wouldDecide: 15
-    - value: tags=Orks
+      wouldDecide: 19
+    - value: tags=Dwarves
+      wouldDecide: 12
+    - value: tags=GW Accessories
+      wouldDecide: 12
+    - value: tags=Basing Materials
       wouldDecide: 11
-    - value: tags=warhammer preorder
-      wouldDecide: 10
     - value: tags=Gamesworkshop
-      wouldDecide: 9
+      wouldDecide: 11
+    - value: tags=Khazalite Holds
+      wouldDecide: 11
+    - value: vendor=GW-WEB
+      wouldDecide: 10
     - value: vendor=Green Stuff World
       wouldDecide: 9
-    - value: tags=GW Accessories
+    - value: vendor=Mantic
+      wouldDecide: 9
+    - value: tags=Circle Bases
       wouldDecide: 8
+    - value: tags=Orks
+      wouldDecide: 8
+    - value: tags=Battleforce
+      wouldDecide: 7
+    - value: tags=Gamers Grass Tufts
+      wouldDecide: 7
     - value: tags=Green Stuff World
       wouldDecide: 7
-    - value: vendor=Mantic
+    - value: tags=Reaper Miniatures
       wouldDecide: 7
-    - value: vendor=GW-WEB
+    - value: vendor=Reaper Miniatures
+      wouldDecide: 7
+    - value: tags=Necromunda
       wouldDecide: 6
+    - value: tags=Old World
+      wouldDecide: 6
+    - value: vendor=Warlord Games
+      wouldDecide: 6
+    - value: tags=Space Marines
+      wouldDecide: 5
+    - value: productType=Crafts:Art Supplies:Painting Supplies:Artists Brushes
+      wouldDecide: 4
     - value: productType=Tabletop Games & Accessories
+      wouldDecide: 4
+    - value: productType=Toys & Hobbies:Games:Miniatures, War Games:Terrain & Scenery
+      wouldDecide: 4
+    - value: productType=Toys & Hobbies:Games:Miniatures, War Games:Warhammer:Warhammer 40K:40K Miniatures
       wouldDecide: 4
     - value: tags=40k Terrain
       wouldDecide: 4
-    - value: tags=Space Marines
+    - value: tags=Not Sorted
       wouldDecide: 4
-    - value: productType=Toys & Hobbies:Games:Miniatures, War Games:Warhammer:Warhammer 40K:40K Miniatures
-      wouldDecide: 3
+    - value: tags=Warhammer Lord of the Rings
+      wouldDecide: 4
     - value: tags=Bolt Action
       wouldDecide: 3
-    - value: tags=Horus Heresy
+    - value: tags=Evil
+      wouldDecide: 3
+    - value: tags=Kill Team
+      wouldDecide: 3
+    - value: tags=Orcs and Goblins
+      wouldDecide: 3
+    - value: tags=Tomb Kings
+      wouldDecide: 3
+    - value: tags=Wargames Illustrated
       wouldDecide: 3
     - value: tags=Warhammer
       wouldDecide: 3
-    - value: tags=Warhammer Lord of the Rings
-      wouldDecide: 3
-    - value: vendor=Warlord Games
-      wouldDecide: 3
-    - value: productType=Collectible Figures
-      wouldDecide: 2
-    - value: productType=Paints & Hobby Supplies
-      wouldDecide: 2
-    - value: tags=Action Figure
-      wouldDecide: 2
-    - value: tags=Blood Bowl
-      wouldDecide: 2
-    - value: tags=Bloodbowl
-      wouldDecide: 2
-    - value: tags=Evil
-      wouldDecide: 2
-    - value: tags=HH Vehicle
-      wouldDecide: 2
-    - value: tags=Kings of War
-      wouldDecide: 2
-    - value: tags=Necromunda
-      wouldDecide: 2
-    - value: tags=Nightstalkers
-      wouldDecide: 2
-    - value: tags=No Sale
-      wouldDecide: 2
-    - value: tags=Old World
-      wouldDecide: 2
-    - value: tags=Orcs and Goblins
-      wouldDecide: 2
-    - value: tags=Sale
-      wouldDecide: 2
-    - value: productType=Books & Rulebooks
-      wouldDecide: 1
-    - value: productType=Miniatures - Metal
-      wouldDecide: 1
-    - value: productType=Toys & Hobbies:Action Figures & Accessories:Action Figures
-      wouldDecide: 1
-    - value: productType=Toys & Hobbies:Action Figures:Military & Adventure
-      wouldDecide: 1
-    - value: productType=Toys & Hobbies:Games:Miniatures, War Games:Lord of the Rings
-      wouldDecide: 1
-    - value: tags=AOS
-      wouldDecide: 1
   seed-curated:
     - value: productType=starter_set
       wouldDecide: 1
