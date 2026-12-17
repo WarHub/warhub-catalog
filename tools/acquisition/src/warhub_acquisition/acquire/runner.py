@@ -122,10 +122,16 @@ def _check_contract(descriptor: SourceDescriptor, result: StrategyResult, cursor
     # Field fill rates apply to whatever was fetched this run, full sweep or not: a partial,
     # budgeted run is still expected to extract its fields correctly (structured-data drift
     # must be loud even when the run itself is intentionally incomplete).
-    if result.observations:
+    #
+    # Records a strategy DERIVED (`hints["lineageDerived"]`: a retired code known only because its
+    # successor's row names it) are left out: no page or row of their own was parsed, so a field one
+    # lacks says nothing about extraction. Counting them failed every weekly mfr-gw-trade run once
+    # GW's register gained retired codes with no old barcode, because that source requires 1.0.
+    observed = [o for o in result.observations if not o.hints.get("lineageDerived")]
+    if observed:
         for field_name, min_rate in sorted(contract.requiredFieldRates.items()):
-            filled = sum(1 for observation in result.observations if getattr(observation, field_name, None))
-            rate = filled / len(result.observations)
+            filled = sum(1 for observation in observed if getattr(observation, field_name, None))
+            rate = filled / len(observed)
             if rate < min_rate:
                 raise SourceContractError(
                     f"{descriptor.id}: field {field_name!r} fill rate {rate:.2f} below required {min_rate}",

@@ -244,6 +244,42 @@ def test_required_field_rate_violation_applies_regardless_of_full_sweep(
     assert not (paths.evidence_products / "toy-src" / "observations.jsonl").exists()
 
 
+def test_field_rate_is_measured_over_observed_records_not_derived_ones(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A retired code minted from its successor's row may have no barcode; that is not drift."""
+    paths = DataPaths(tmp_path)
+    derived = obs("toy-src:old", hints={"lineageDerived": True}, archived=True)
+    result = StrategyResult(
+        observations=[obs("toy-src:a", ean="123"), derived], full_sweep=True, stats={"fetched": 2}, cursor={}
+    )
+    register("toy-src", result, monkeypatch)
+
+    health = run_source(descriptor(requiredFieldRates={"ean": 1.0}), paths, context(tmp_path))
+
+    assert health.observation_count == 2
+    assert (paths.evidence_products / "toy-src" / "observations.jsonl").exists()
+
+
+def test_derived_records_do_not_hide_an_observed_record_missing_the_field(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    paths = DataPaths(tmp_path)
+    derived = [obs(f"toy-src:old{i}", ean="456", hints={"lineageDerived": True}, archived=True) for i in range(9)]
+    result = StrategyResult(
+        observations=[obs("toy-src:a", ean="123"), obs("toy-src:b"), *derived],
+        full_sweep=True,
+        stats={"fetched": 11},
+        cursor={},
+    )
+    register("toy-src", result, monkeypatch)
+
+    with pytest.raises(SourceContractError) as excinfo:
+        run_source(descriptor(requiredFieldRates={"ean": 0.9}), paths, context(tmp_path))
+
+    assert excinfo.value.details["rate"] == 0.5
+
+
 def test_empty_fetched_set_skips_field_rate_check(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     paths = DataPaths(tmp_path)
     result = StrategyResult(observations=[], full_sweep=False, stats={"fetched": 0}, cursor={})

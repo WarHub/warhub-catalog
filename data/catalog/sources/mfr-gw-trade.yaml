@@ -55,9 +55,11 @@ contract:
   minCount: 4000
   maxDropPct: 30
   requiredFieldRates:
-    # Every emitted observation is gated on BOTH a product code and a GS1-prefix-valid barcode --
-    # rows missing either are skipped before emission, never emitted with a null. These are
-    # therefore 1.0 by construction, and a drop below it means the sheet schema changed.
+    # Every observation read from a row is gated on BOTH a product code and a GS1-prefix-valid
+    # barcode -- rows missing either are skipped before emission, never emitted with a null. These
+    # are therefore 1.0 by construction, and a drop below it means the sheet schema changed. The
+    # records minted for retired codes (`lineageDerived`) may lack a barcode, because the register
+    # does not always give the old one; the runner leaves them out of these rates.
     name: 1.0
     sku: 1.0
     ean: 1.0
