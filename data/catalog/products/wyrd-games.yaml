@@ -3483,8 +3483,10 @@ products:
     manufacturer: wyrd-games
     productCode: WYR2049
     sku: WYR2049
-    ean: '0813856013274'
-    eanConfidence: provisional
+    ean: '0812152034051'
+    eanConfidence: confirmed
+    additionalEans:
+      - '0813856013274'
     gameSystems:
       - malifaux
     faction: general
@@ -3508,6 +3510,8 @@ products:
     evidence:
       - legacy-catalog:wyrd-games/malifaux/general/malifaux-classics-crooligans-3-pack
       - mfr-wyrd-store:malifaux-classics-crooligans-3-pack
+      - mfr-wyrd-store:malifaux-fourth-edition-limited-edition-miss-tique-alternative-carlos-vasquez
+      - mfr-wyrd-store:malifaux-fourth-edition-limited-edition-miss-tique-alternative-carlos-vasquez-sca_clone_freegift
       - ret-gamenerdz:/malifaux-resurrectionists-crooligans
   - id: wyrd-games/WYR2050
     name: 'Malifaux Classics: Rogue Necromancy'
@@ -5908,30 +5912,6 @@ products:
     imageUrl: https://cdn.shopify.com/s/files/1/0825/4481/products/2021_NGPW-Event_Graphic_BahHumRug.png?v=1637606787
     evidence:
       - mfr-wyrd-store:limited-edition-bah-hum-rug-waldo-2021-copy
-  - id: wyrd-games/WYR21530
-    name: 'Malifaux Fourth Edition: Limited Edition - Miss Tique - Alternative Carlos Vasquez'
-    manufacturer: wyrd-games
-    productCode: WYR21530
-    sku: WYR21530
-    ean: '0812152034051'
-    eanConfidence: confirmed
-    gameSystems:
-      - malifaux
-    gameSystemsBasis: mapped
-    settings:
-      - malifaux
-    settingsBasis: derived
-    category: miniatures
-    categoryBasis: code
-    status: current
-    availability: out_of_stock
-    firstSeen: '2026-11-25'
-    priceUsd: 25.0
-    url: https://giveusyourmoneypleasethankyou-wyrd.com/products/malifaux-fourth-edition-limited-edition-miss-tique-alternative-carlos-vasquez
-    imageUrl: https://cdn.shopify.com/s/files/1/0825/4481/products/Webstore_GenCon2022_MissModel_Graphic.png?v=1659027604
-    evidence:
-      - mfr-wyrd-store:malifaux-fourth-edition-limited-edition-miss-tique-alternative-carlos-vasquez
-      - mfr-wyrd-store:malifaux-fourth-edition-limited-edition-miss-tique-alternative-carlos-vasquez-sca_clone_freegift
   - id: wyrd-games/WYR21531
     name: 'Malifaux Fourth Edition: Limited Edition - Snow Much Mayhem Waldo 2022'
     manufacturer: wyrd-games
@@ -7265,7 +7245,7 @@ products:
     productCode: WYR23035
     sku: WYR23035
     ean: '0812152034211'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     gameSystems:
       - malifaux
     gameSystemsBasis: classified
@@ -7274,10 +7254,14 @@ products:
     settingsBasis: derived
     categoryBasis: unknown
     status: current
+    availability: in_stock
     firstSeen: '2026-07-13'
+    priceCad: 24.0
     url: https://www.gamenerdz.com/malifaux-3e-gaining-grounds-season-three
+    imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/products/57_037f0c4e-7b80-441d-b9eb-aa026f62f047.png?v=1760188058
     evidence:
       - ret-gamenerdz:/malifaux-3e-gaining-grounds-season-three
+      - ret-tistaminis:malifaux-gaining-grounds-season-three
   - id: wyrd-games/WYR23036
     name: Classic Fate Deck
     manufacturer: wyrd-games
@@ -8660,6 +8644,7 @@ products:
     firstSeen: '2026-07-07'
     priceGbp: 28.74
     priceUsd: 57.5
+    priceCad: 59.99
     url: https://giveusyourmoneypleasethankyou-wyrd.com/products/von-schtook-core-box
     imageUrl: https://cdn.shopify.com/s/files/1/0825/4481/products/WYR23201-VonSchtook_CoreBox_FRONT.png?v=1602517135
     description: |-
@@ -8680,6 +8665,7 @@ products:
       - mfr-wyrd-store:von-schtook-core-box
       - ret-gamenerdz:/malifaux-3e-von-schtook-core-box
       - ret-goblingaming:resurrectionists-von-schtook-core-box
+      - ret-tistaminis:malifaux-resurrectionist-von-schtook-core-box-new
   - id: wyrd-games/WYR23202
     name: McMourning Core Box
     manufacturer: wyrd-games
@@ -10900,7 +10886,7 @@ products:
     productCode: WYR23327
     sku: WYR23327
     ean: '0812152034174'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     gameSystems:
       - malifaux
     gameSystemsBasis: classified
@@ -10910,10 +10896,14 @@ products:
     category: miniatures
     categoryBasis: code
     status: current
+    availability: out_of_stock
     firstSeen: '2026-07-13'
+    priceCad: 52.0
     url: https://www.gamenerdz.com/malifaux-3e-ravencroft-core-box
+    imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/products/57_c58bea4d-c2f3-4877-a6dd-e528fa017119.jpg?v=1760188060
     evidence:
       - ret-gamenerdz:/malifaux-3e-ravencroft-core-box
+      - ret-tistaminis:malifaux-arcanists-ravencroft-core-box
   - id: wyrd-games/WYR23328
     name: Invisible Ink
     manufacturer: wyrd-games
@@ -11019,6 +11009,7 @@ products:
     availability: in_stock
     firstSeen: '2026-07-07'
     priceUsd: 35.0
+    priceCad: 40.0
     url: https://giveusyourmoneypleasethankyou-wyrd.com/products/untold-tales
     imageUrl: https://cdn.shopify.com/s/files/1/0825/4481/products/WYR23330-UntoldTales_FRONT.png?v=1659022456
     description: |-
@@ -11037,6 +11028,7 @@ products:
       - legacy-catalog:wyrd-games/malifaux/arcanists/untold-tales
       - mfr-wyrd-store:untold-tales
       - ret-gamenerdz:/malifaux-3e-untold-tales
+      - ret-tistaminis:malifaux-untold-tales
   - id: wyrd-games/WYR23331
     name: She of Two Skins
     manufacturer: wyrd-games
@@ -18557,6 +18549,7 @@ products:
     availability: in_stock
     firstSeen: '2026-07-07'
     priceUsd: 55.0
+    priceCad: 59.99
     url: https://giveusyourmoneypleasethankyou-wyrd.com/products/scrapyard
     imageUrl: https://cdn.shopify.com/s/files/1/0825/4481/products/WYR23916-Scrapyard_FRONT.png?v=1669071470
     description: |-
@@ -18575,6 +18568,7 @@ products:
       - legacy-catalog:wyrd-games/malifaux/arcanists/scrapyard
       - mfr-wyrd-store:scrapyard
       - ret-gamenerdz:/malifaux-3e-scrapyard
+      - ret-tistaminis:malifaux-scrapyard
   - id: wyrd-games/WYR23917
     name: Hats Off
     manufacturer: wyrd-games
@@ -19039,6 +19033,7 @@ products:
     availability: in_stock
     firstSeen: '2026-07-07'
     priceUsd: 45.0
+    priceCad: 49.99
     url: https://giveusyourmoneypleasethankyou-wyrd.com/products/survival-of-the-fittest
     imageUrl: https://cdn.shopify.com/s/files/1/0825/4481/products/WYR23927-SurvivaloftheFittest_FRONT.png?v=1669071324
     description: |-
@@ -19057,6 +19052,7 @@ products:
       - legacy-catalog:wyrd-games/malifaux/arcanists/survival-of-the-fittest
       - mfr-wyrd-store:survival-of-the-fittest
       - ret-gamenerdz:/malifaux-3e-survival-of-the-fittest
+      - ret-tistaminis:malifaux-survival-of-the-fittest
   - id: wyrd-games/WYR23928
     name: Best Kept Secrets
     manufacturer: wyrd-games
@@ -20120,12 +20116,14 @@ products:
     firstSeen: '2026-07-13'
     priceGbp: 23.55
     priceUsd: 31.5
+    priceCad: 38.0
     url: https://giveusyourmoneypleasethankyou-wyrd.com/products/malifaux-fourth-edition-pale-rider
     imageUrl: https://cdn.shopify.com/s/files/1/0825/4481/files/WYR24111_Pale-Rider_Front_54a30590-e45a-45c6-842d-cd8ed3b4c424.png?v=1782502182
     evidence:
       - mfr-wyrd-store:malifaux-fourth-edition-pale-rider
       - ret-gamenerdz:/malifaux-4e-pale-rider-preorder
       - ret-goblingaming:pale-rider-4th-edition-malifaux
+      - ret-tistaminis:malifaux-guild-pale-rider-versatile-horseman
   - id: wyrd-games/WYR24113
     name: Brutal Fate - 4th Edition - Malifaux
     manufacturer: wyrd-games
@@ -20191,11 +20189,13 @@ products:
     availability: in_stock
     firstSeen: '2026-09-30'
     priceUsd: 62.5
+    priceCad: 65.0
     url: https://giveusyourmoneypleasethankyou-wyrd.com/products/malifaux-fourth-edition-harold-tull-artillerist
     imageUrl: https://cdn.shopify.com/s/files/1/0825/4481/files/WYR24116_Tull-Artillerist_Front.png?v=1784484780
     evidence:
       - mfr-wyrd-store:malifaux-fourth-edition-harold-tull-artillerist
       - ret-gamenerdz:/malifaux-4e-harrold-tull-artillerist-preorder
+      - ret-tistaminis:malifaux-guild-harold-tull-artillerist
   - id: wyrd-games/WYR24201
     name: 'Malifaux Fourth Edition: Seamus, The Last Breath'
     manufacturer: wyrd-games
@@ -20520,11 +20520,13 @@ products:
     availability: in_stock
     firstSeen: '2026-09-30'
     priceUsd: 62.5
+    priceCad: 65.0
     url: https://giveusyourmoneypleasethankyou-wyrd.com/products/malifaux-fourth-edition-molly-squidpiddge-harbinger-of-havoc
     imageUrl: https://cdn.shopify.com/s/files/1/0825/4481/files/WYR24209_Molly-Harbinger-of-Havoc_Front.png?v=1784484808
     evidence:
       - mfr-wyrd-store:malifaux-fourth-edition-molly-squidpiddge-harbinger-of-havoc
       - ret-gamenerdz:/malifaux-4e-molly-harbinger-of-havoc-preorder
+      - ret-tistaminis:malifaux-resurrectionists-molly-squidpiddge-harbinger-of-havoc
   - id: wyrd-games/WYR24211
     name: 'Malifaux Fourth Edition: Dead Rider'
     manufacturer: wyrd-games
@@ -20546,12 +20548,14 @@ products:
     firstSeen: '2026-07-13'
     priceGbp: 23.55
     priceUsd: 31.5
+    priceCad: 37.0
     url: https://giveusyourmoneypleasethankyou-wyrd.com/products/malifaux-fourth-edition-dead-rider
     imageUrl: https://cdn.shopify.com/s/files/1/0825/4481/files/WYR24211_Rider_Front_8d67d988-998e-4669-b350-abf810915f7c.png?v=1782502176
     evidence:
       - mfr-wyrd-store:malifaux-fourth-edition-dead-rider
       - ret-gamenerdz:/malifaux-4e-dead-rider-preorder
       - ret-goblingaming:dead-rider-4th-edition-malifaux
+      - ret-tistaminis:malifaux-resurrectionists-dead-rider-versatile-horseman
   - id: wyrd-games/WYR24213
     name: 'Malifaux Fourth Edition: Carrion Fate'
     manufacturer: wyrd-games
@@ -21095,6 +21099,7 @@ products:
     firstSeen: '2026-07-13'
     priceGbp: 13.81
     priceUsd: 18.5
+    priceCad: 25.0
     url: https://giveusyourmoneypleasethankyou-wyrd.com/products/malifaux-fourth-edition-teddy
     imageUrl: https://cdn.shopify.com/s/files/1/0825/4481/files/WYR24412_Teddy_Front.png?v=1782499869
     evidence:
@@ -21102,6 +21107,7 @@ products:
       - ret-gamenerdz:/malifaux-4e-teddy
       - ret-gamenerdz:/malifaux-4e-teddy-preorder
       - ret-goblingaming:teddy-4th-edition-malifaux
+      - ret-tistaminis:malifaux-nightmare-teddy
   - id: wyrd-games/WYR24413
     name: Mysterious Fate - 4th Edition - Malifaux
     manufacturer: wyrd-games
@@ -21148,6 +21154,7 @@ products:
     imageUrl: https://cdn.shopify.com/s/files/1/0825/4481/files/WYR24414_Malisaurus-Rex_Front_a6e97b8d-ac56-4dbc-bbe8-33338e42a686.png?v=1782501306
     evidence:
       - mfr-wyrd-store:malisaurus-rex-1
+      - ret-gamenerdz:/malifaux-4e-malisaurus-rex
       - ret-gamenerdz:/malifaux-4e-malisaurus-rex-preorder
       - ret-goblingaming:malisaurus-rex-4th-edition-malifaux
   - id: wyrd-games/WYR24416
@@ -21194,11 +21201,13 @@ products:
     availability: in_stock
     firstSeen: '2026-09-30'
     priceUsd: 65.0
+    priceCad: 65.0
     url: https://giveusyourmoneypleasethankyou-wyrd.com/products/malifaux-fourth-edition-kastore-fervent
     imageUrl: https://cdn.shopify.com/s/files/1/0825/4481/files/WYR24417_Kastore-Fervent_Front.png?v=1784484939
     evidence:
       - mfr-wyrd-store:malifaux-fourth-edition-kastore-fervent
       - ret-gamenerdz:/malifaux-4e-kasore-fervent-preorder
+      - ret-tistaminis:malifaux-neverborn-kastore-fervent
   - id: wyrd-games/WYR24418
     name: 'Malifaux Fourth Edition: Euripides, Hierophant'
     manufacturer: wyrd-games
@@ -21707,10 +21716,12 @@ products:
     availability: in_stock
     firstSeen: '2026-11-15'
     priceUsd: 60.0
+    priceCad: 65.0
     url: https://giveusyourmoneypleasethankyou-wyrd.com/products/malifaux-fourth-edition-som-er-teeth-jones-loot-monger
     imageUrl: https://cdn.shopify.com/s/files/1/0825/4481/files/WYR24616_Somer-Loot-Monger_Front.png?v=1784485087
     evidence:
       - mfr-wyrd-store:malifaux-fourth-edition-som-er-teeth-jones-loot-monger
+      - ret-tistaminis:malifaux-bayou-som-er-teeth-jones-loot-monger
   - id: wyrd-games/WYR24701
     name: Asami Tanaka, Shintaku - 4th Edition - Malifaux
     manufacturer: wyrd-games
@@ -21828,11 +21839,13 @@ products:
     availability: in_stock
     firstSeen: '2026-09-30'
     priceUsd: 60.0
+    priceCad: 65.0
     url: https://giveusyourmoneypleasethankyou-wyrd.com/products/malifaux-fourth-edition-linh-ly-bibliothecary
     imageUrl: https://cdn.shopify.com/s/files/1/0825/4481/files/WYR24706_Linh-Ly-Bibliothecary_Front.png?v=1784485163
     evidence:
       - mfr-wyrd-store:malifaux-fourth-edition-linh-ly-bibliothecary
       - ret-gamenerdz:/malifaux-4e-linh-ly-bibliothecary-preorder
+      - ret-tistaminis:malifaux-ten-thunders-linh-ly-bibliothecary
   - id: wyrd-games/WYR24707
     name: 'Malifaux Fourth Edition: Linh Ly, Storyteller'
     manufacturer: wyrd-games
@@ -21923,11 +21936,13 @@ products:
     availability: in_stock
     firstSeen: '2026-09-30'
     priceUsd: 67.5
+    priceCad: 70.0
     url: https://giveusyourmoneypleasethankyou-wyrd.com/products/malifaux-fourth-edition-lucas-mccabe-tomb-delver
     imageUrl: https://cdn.shopify.com/s/files/1/0825/4481/files/WYR24802_Lucas-McCabe-Tomb-Delver_Front.png?v=1784485122
     evidence:
       - mfr-wyrd-store:malifaux-fourth-edition-lucas-mccabe-tomb-delver
       - ret-gamenerdz:/malifaux-4e-lucas-mccabe-tomb-delver-preorder
+      - ret-tistaminis:malifaux-explorers-society-lucas-mccabe-tomb-delver
   - id: wyrd-games/WYR24803
     name: 'Malifaux Fourth Edition: Anya Lycarayen, The Resolute'
     manufacturer: wyrd-games
@@ -22071,11 +22086,13 @@ products:
     availability: in_stock
     firstSeen: '2026-09-30'
     priceUsd: 60.0
+    priceCad: 65.0
     url: https://giveusyourmoneypleasethankyou-wyrd.com/products/malifaux-fourth-edition-maxine-agassiz-the-renowned
     imageUrl: https://cdn.shopify.com/s/files/1/0825/4481/files/WYR24809_Maxine-Agassiz-The-Renowned_Front.png?v=1784485151
     evidence:
       - mfr-wyrd-store:malifaux-fourth-edition-maxine-agassiz-the-renowned
       - ret-gamenerdz:/malifaux-4e-maxine-agassiz-the-renowned-preorder
+      - ret-tistaminis:malifaux-explorers-society-maxine-agassiz-the-renowned
   - id: wyrd-games/WYR24810
     name: 'Malifaux Fourth Edition: Maxine Agassiz, Monomaniacal'
     manufacturer: wyrd-games
@@ -22149,11 +22166,13 @@ products:
     firstSeen: '2026-07-13'
     priceGbp: 32.13
     priceUsd: 42.5
+    priceCad: 47.0
     url: https://giveusyourmoneypleasethankyou-wyrd.com/products/malifaux-fourth-edition-intrepid-fate
     imageUrl: https://cdn.shopify.com/s/files/1/0825/4481/files/WYR24813_Intrepid-Fate_Front.png?v=1776895022
     evidence:
       - mfr-wyrd-store:malifaux-fourth-edition-intrepid-fate
       - ret-goblingaming:intrepid-fate-4th-edition-malifaux
+      - ret-tistaminis:malifaux-explorers-society-intrepid-fate-versatile
   - id: wyrd-games/WYR24901
     name: Malifaux Fourth Edition - Two Player Starter
     manufacturer: wyrd-games
