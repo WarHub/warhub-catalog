@@ -80,6 +80,10 @@ class Region:
 # --- template geometry (measured 2026-12-20, see the module docstring) ----------------------------
 TEMPLATE_SIZE = (1840, 1900)
 TEMPLATE_ASPECT = TEMPLATE_SIZE[0] / TEMPLATE_SIZE[1]
+# Largest raster a caller should decode as a tile: 4x GW's served resolution each way (55.9 M px).
+# A bigger header is not this template, and decoding it would allocate hundreds of MB. Pillow's own
+# decompression-bomb warning starts at 89.5 M px and its error at 179 M px.
+MAX_TILE_PIXELS = 16 * TEMPLATE_SIZE[0] * TEMPLATE_SIZE[1]
 ASPECT_TOLERANCE = 0.02
 NOMINAL_TILE = Region(0.032, 0.031, 0.968, 0.968)  # outline-inclusive tile box, image fractions
 TILE_TOLERANCE = 0.012  # +-22 px at 1840 wide; a template change moves the box further than that

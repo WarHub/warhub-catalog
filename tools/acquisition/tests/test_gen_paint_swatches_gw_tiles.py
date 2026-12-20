@@ -12,7 +12,9 @@ Needs the `swatch` extra (Pillow draws and decodes the tiles); skips without it.
 import hashlib
 import importlib.util
 import io
+import struct
 import sys
+import zlib
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -24,7 +26,7 @@ from PIL import Image, ImageDraw  # noqa: E402
 
 from warhub_acquisition.acquire.client import FetchError  # noqa: E402
 from warhub_acquisition.swatch.colour import rgb_to_hex  # noqa: E402
-from warhub_acquisition.swatch.gw_tile import NOMINAL_TILE, PROFILE_POSITIONS  # noqa: E402
+from warhub_acquisition.swatch.gw_tile import MAX_TILE_PIXELS, NOMINAL_TILE, PROFILE_POSITIONS, GwTilesSpec  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 SCRIPT = REPO_ROOT / "tools/acquisition/scripts/gen_paint_swatches.py"
@@ -75,6 +77,16 @@ def _jpeg(im) -> bytes:
     buf = io.BytesIO()
     im.save(buf, "JPEG", quality=95, subsampling=0)
     return buf.getvalue()
+
+
+def _png_header(width: int, height: int) -> bytes:
+    """A PNG that declares `width` x `height` but carries almost no pixel data: Pillow reads the
+    size from the header alone, which is all a decompression bomb needs."""
+    def chunk(kind: bytes, data: bytes) -> bytes:
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data) & 0xFFFFFFFF)
+
+    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0))
+            + chunk(b"IDAT", zlib.compress(b"\x00" * 64)) + chunk(b"IEND", b""))
 
 
 def _svg(hex_value: str) -> bytes:
@@ -372,6 +384,45 @@ def test_a_failed_or_refused_fetch_keeps_the_committed_measurement(world: World)
     unusable = "\n".join(world.report()["unusable"])
     assert "gw:21-01/base/12ml: tile unavailable" in unusable
     assert "gw:21-02/base/12ml: tile refused -- unrecognised content" in unusable
+
+
+@pytest.mark.parametrize(
+    ("payload", "expected"),
+    [
+        # Past Pillow's error threshold (179 M px): DecompressionBombError, which is not an OSError.
+        (_png_header(20000, 20000), "unreadable png (DecompressionBombError: "),
+        # Between Pillow's warning (89.5 M px) and error thresholds: the warning is promoted.
+        (_png_header(9500, 9500), "unreadable png (DecompressionBombWarning: "),
+        # Below Pillow's thresholds but one pixel row past ours: refused from the header, undecoded.
+        (_png_header(7360, MAX_TILE_PIXELS // 7360 + 1), "png too large for a tile (7360x7601 > 55936000 pixels)"),
+        # A normal-sized header whose pixel data is cut off: the decoder's own OSError.
+        (_png_header(1840, 1900), "unreadable png (OSError: "),
+    ],
+    ids=["bomb-error", "bomb-warning", "over-the-cap", "truncated"],
+)
+def test_an_undecodable_raster_is_a_refusal_not_a_crash(world: World, payload: bytes, expected: str) -> None:
+    spec = GwTilesSpec(chart_id="gw-tiles", roster="r.yaml", layouts={"Base": "flat"})
+    result = world.module._measure_payload(payload, "flat", spec)
+    assert isinstance(result, str) and result.startswith(expected), result
+
+
+def test_a_decompression_bomb_among_the_tiles_does_not_stop_the_run(world: World) -> None:
+    world.run()
+    before = world.entries()
+    bomb = next(r for r in world.releases if r["releaseKey"] == "gw:21-02/base/12ml")
+    bomb["imageUrl"] = "https://tiles.test/base-2-v2.png"
+    world.payloads[bomb["imageUrl"]] = _png_header(20000, 20000)
+    good = next(r for r in world.releases if r["releaseKey"] == "gw:21-11/base/12ml")
+    good["imageUrl"] = "https://tiles.test/base-11-v2.png"
+    world.payloads[good["imageUrl"]] = _png(_tile(fill=(201, 181, 61)))
+    world.write_roster()
+    world.run()  # aborted with DecompressionBombError before 2026-12-20, writing nothing
+    after = world.entries()
+    assert after["release:gw:21-02/base/12ml"] == before["release:gw:21-02/base/12ml"]  # committed measurement kept
+    assert after["release:gw:21-11/base/12ml"]["sample"] == "#C9B53D"  # the good tile of the same run is written
+    assert after["release:gw:21-11/base/12ml"]["imageUrl"] == "https://tiles.test/base-11-v2.png"
+    unusable = "\n".join(world.report()["unusable"])
+    assert "gw:21-02/base/12ml: tile refused -- unreadable png (DecompressionBombError: " in unusable
 
 
 def test_a_failing_gate_withholds_every_new_hex(tmp_path: Path) -> None:

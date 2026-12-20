@@ -42,6 +42,7 @@ import hashlib
 import io
 import re
 import sys
+import warnings
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable
@@ -57,6 +58,7 @@ from warhub_acquisition.swatch.grid_image import CellSample, GridSpec, extract_g
 from warhub_acquisition.swatch.gw_tile import (  # noqa: E402
     FLAT_MAX_SPREAD,
     GRADIENT_LAYOUTS,
+    MAX_TILE_PIXELS,
     CalibrationGate,
     GradientStop,
     GwTilesSpec,
@@ -533,11 +535,21 @@ def _measure_payload(payload: bytes, layout: str, spec: GwTilesSpec):
         return f"set layout is svg but the tile is a {kind} raster"
     from PIL import Image
 
+    # The bytes come from the network, so ANY decoder failure is a refusal, never a crash: one bad
+    # tile must not abort the run, which would write no swatch file and no report and skip every
+    # later brand. Pillow raises DecompressionBombError (not an OSError) past 179 M px and only
+    # warns from 89.5 M px; the warning is promoted to an error here, and a header bigger than
+    # MAX_TILE_PIXELS is refused before a single pixel is decoded.
     try:
-        image = Image.open(io.BytesIO(payload))
-        image.load()
-    except OSError as exc:
-        return f"unreadable {kind} ({exc})"
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", Image.DecompressionBombWarning)
+            image = Image.open(io.BytesIO(payload))
+            width, height = image.size
+            if width * height > MAX_TILE_PIXELS:
+                return f"{kind} too large for a tile ({width}x{height} > {MAX_TILE_PIXELS} pixels)"
+            image.load()
+    except Exception as exc:  # noqa: BLE001 -- see above
+        return f"unreadable {kind} ({type(exc).__name__}: {exc})"
     measurement, reason = measure_tile(image, layout, max_spread=spec.max_spread)
     if measurement is None:
         return reason
