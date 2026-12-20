@@ -519,10 +519,10 @@ p3:
 #   vertical: Shade Nuln Oil is best at position 0.32, dE00 4.40 against #9E9A98.
 #   Five stops reproduce the 49-point profiles within dE00 0.85 / 1.12 / 1.43 (Blood Angels Red,
 #   Baal Red, Nuln Oil).
-# Four flat pairs are below minN, so no set passes on these alone: the first full run decides.
-# No metallic, Air, Technical or texture tile has been measured yet. A flat core spreading more
-# than `maxSpread` (default 6, see gw_tile.FLAT_MAX_SPREAD) is refused and listed as unusable in the
-# report; raise it per chart only after looking at the contact sheet.
+# Those four flat pairs alone are below minN; a full run calibrates on every release that holds a
+# reference hex. A flat core spreading more than `maxSpread` (default 6, see gw_tile.FLAT_MAX_SPREAD)
+# is refused and listed as unusable in the report -- metallic, texture and crackle tiles are -- so
+# raise it per chart only after looking at the contact sheet.
 # To reproduce: run the generator for the brand once its roster exists. Every run writes these
 # numbers, per release, into the calibration report, and each entry's sourceSha256 pins the bytes of
 # the tile it measured, so a later run can tell a re-encoded tile from the same one.
