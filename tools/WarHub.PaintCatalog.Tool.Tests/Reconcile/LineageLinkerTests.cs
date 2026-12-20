@@ -1,0 +1,187 @@
+using WarHub.PaintCatalog.Tool.Models;
+using WarHub.PaintCatalog.Tool.Reconcile;
+using WarHub.PaintCatalog.Tool.Roster;
+
+namespace WarHub.PaintCatalog.Tool.Tests.Reconcile;
+
+public class LineageLinkerTests
+{
+    private static PaintRecord Rec(string id, string name, string set, string? key = null,
+        string? supersededBy = null, List<string>? supersedes = null) => new()
+    {
+        Id = id,
+        Name = name,
+        Category = "paint",
+        Status = "current",
+        Availability = "unknown",
+        ReleaseKey = key,
+        SupersededBy = supersededBy,
+        Supersedes = supersedes,
+        Details = new PaintDetails { Set = set, R = 0, G = 0, B = 0, Hex = "" },
+    };
+
+    private static BrandArchive Archive(string slug, params PaintRecord[] paints) =>
+        new() { Brand = slug, BrandSlug = slug, Paints = [.. paints] };
+
+    private static RosterLink To(string slug, string key, string reason = "relabel") =>
+        new() { BrandSlug = slug, ReleaseKey = key, Reason = reason };
+
+    private static RosterRelease Rel(string key, RosterLink? supersededBy = null, params RosterLink[] supersedes) => new()
+    {
+        ReleaseKey = key,
+        Name = key,
+        NameSource = "storefront",
+        Set = "Base",
+        Status = "current",
+        StatusBasis = "gw-storefront",
+        SupersededBy = supersededBy,
+        Supersedes = supersedes.Length == 0 ? null : [.. supersedes],
+    };
+
+    private static Dictionary<string, PaintRoster> Rosters(params (string Slug, RosterRelease[] Releases)[] rosters) =>
+        rosters.ToDictionary(r => r.Slug, r => new PaintRoster { Brand = r.Slug, BrandSlug = r.Slug, Releases = [.. r.Releases] });
+
+    private static readonly Func<string, IReadOnlyDictionary<string, string>> NoOverrides = _ => new Dictionary<string, string>();
+
+    private static PaintRecord Paint(LineageLinkResult result, string id) =>
+        result.Archives.SelectMany(a => a.Paints).Single(p => p.Id == id);
+
+    /// <summary>
+    /// Only the successor's roster states the relabel; the linker writes both directions, by id,
+    /// across the two brands.
+    /// </summary>
+    [Fact]
+    public void Link_ARosterLink_IsWrittenAsIdsBothWays_AcrossBrands()
+    {
+        LineageLinkResult result = LineageLinker.Link(
+            [
+                Archive("citadel-colour", Rec("citadel-colour/abaddon-black", "Abaddon Black", "Base", key: "k-black")),
+                Archive("warhammer-colour", Rec("warhammer-colour/abaddon-black", "Abaddon Black", "Base", key: "k-black")),
+            ],
+            [],
+            Rosters(("warhammer-colour", [Rel("k-black", null, To("citadel-colour", "k-black"))])),
+            NoOverrides);
+
+        Assert.Empty(result.Violations);
+        Assert.Equal("warhammer-colour/abaddon-black", Paint(result, "citadel-colour/abaddon-black").SupersededBy);
+        Assert.Equal(["citadel-colour/abaddon-black"], Paint(result, "warhammer-colour/abaddon-black").Supersedes);
+        Assert.Null(Paint(result, "warhammer-colour/abaddon-black").SupersededBy);
+    }
+
+    /// <summary>
+    /// The 24 ml Nuln Oil is a release today's roster no longer lists (its record is carried,
+    /// unseen); the fresh 18 ml release names it in its <c>supersedes</c>. The pair is linked both
+    /// ways all the same, because the link is decided over the whole archive.
+    /// </summary>
+    [Fact]
+    public void Link_AnUnseenPredecessorAndAFreshSuccessor_AreLinkedBothWays()
+    {
+        LineageLinkResult result = LineageLinker.Link(
+            [Archive("citadel-colour",
+                Rec("citadel-colour/nuln-oil", "Nuln Oil", "Shade", key: "k-24"),
+                Rec("citadel-colour/nuln-oil-18ml", "Nuln Oil", "Shade", key: "k-18"))],
+            [],
+            Rosters(("citadel-colour", [Rel("k-18", null, To("citadel-colour", "k-24", "resize"))])),
+            NoOverrides);
+
+        Assert.Empty(result.Violations);
+        Assert.Equal("citadel-colour/nuln-oil-18ml", Paint(result, "citadel-colour/nuln-oil").SupersededBy);
+        Assert.Equal(["citadel-colour/nuln-oil"], Paint(result, "citadel-colour/nuln-oil-18ml").Supersedes);
+    }
+
+    /// <summary>
+    /// A brand without a roster keeps the links it stores (an id, or the transitional
+    /// <c>{Name}|{Set}</c> an older run wrote, rewritten as an id), and the back-link is derived
+    /// whatever the successor stored; a stale back-link is dropped.
+    /// </summary>
+    [Fact]
+    public void Link_AStoredLinkIsKept_AsAnId_AndTheBackLinkIsDerived()
+    {
+        LineageLinkResult result = LineageLinker.Link(
+            [Archive("citadel-colour",
+                Rec("citadel-colour/hexwraith-flame-technical", "Hexwraith Flame", "Technical", supersededBy: "Hexwraith Flame|Contrast"),
+                Rec("citadel-colour/hexwraith-flame-contrast", "Hexwraith Flame", "Contrast"),
+                Rec("citadel-colour/stale", "Stale", "Base", supersedes: ["citadel-colour/hexwraith-flame-technical"]))],
+            [], Rosters(), NoOverrides);
+
+        Assert.Empty(result.Violations);
+        Assert.Equal("citadel-colour/hexwraith-flame-contrast", Paint(result, "citadel-colour/hexwraith-flame-technical").SupersededBy);
+        Assert.Equal(["citadel-colour/hexwraith-flame-technical"], Paint(result, "citadel-colour/hexwraith-flame-contrast").Supersedes);
+        Assert.Null(Paint(result, "citadel-colour/stale").Supersedes);
+    }
+
+    /// <summary>A maintainer's overrides.yaml <c>supersededBy</c> wins over the roster, and the run says so.</summary>
+    [Fact]
+    public void Link_AnOverrideSupersededBy_WinsOverTheRoster_AndIsNoted()
+    {
+        LineageLinkResult result = LineageLinker.Link(
+            [Archive("citadel-colour",
+                Rec("citadel-colour/a", "A", "Base", key: "k-a"),
+                Rec("citadel-colour/b", "B", "Base", key: "k-b"),
+                Rec("citadel-colour/c", "C", "Base", key: "k-c"))],
+            [],
+            Rosters(("citadel-colour", [Rel("k-a", To("citadel-colour", "k-b", "range")), Rel("k-b"), Rel("k-c")])),
+            slug => new Dictionary<string, string> { ["A|Base"] = "C|Base" });
+
+        Assert.Empty(result.Violations);
+        Assert.Equal("citadel-colour/c", Paint(result, "citadel-colour/a").SupersededBy);
+        Assert.Null(Paint(result, "citadel-colour/b").Supersedes);
+        Assert.Equal("citadel-colour: 'A' [Base] overrides.yaml supersededBy 'C|Base' wins over the roster's citadel-colour/b", Assert.Single(result.Notes));
+    }
+
+    [Fact]
+    public void Link_TwoRosterSuccessorsForOneRelease_IsAViolation()
+    {
+        LineageLinkResult result = LineageLinker.Link(
+            [Archive("citadel-colour",
+                Rec("citadel-colour/a", "A", "Base", key: "k-a"),
+                Rec("citadel-colour/b", "B", "Base", key: "k-b"),
+                Rec("citadel-colour/c", "C", "Base", key: "k-c"))],
+            [],
+            Rosters(("citadel-colour", [Rel("k-a", To("citadel-colour", "k-b")), Rel("k-b"), Rel("k-c", null, To("citadel-colour", "k-a"))])),
+            NoOverrides);
+
+        Assert.Contains("roster link from citadel-colour 'k-a': the rosters name 2 successors (citadel-colour 'k-b', citadel-colour 'k-c')", result.Violations);
+    }
+
+    /// <summary>A roster link, or a stored value, that names nothing the archive holds fails the run.</summary>
+    [Fact]
+    public void Link_ADanglingTarget_IsAViolation()
+    {
+        LineageLinkResult result = LineageLinker.Link(
+            [Archive("citadel-colour",
+                Rec("citadel-colour/a", "A", "Base", key: "k-a"),
+                Rec("citadel-colour/b", "B", "Base", supersededBy: "citadel-colour/gone"))],
+            [],
+            Rosters(("citadel-colour", [Rel("k-a", To("warhammer-colour", "k-unheld"))])),
+            NoOverrides);
+
+        Assert.Contains("roster link from citadel-colour 'k-a': its successor warhammer-colour 'k-unheld' is held by no record", result.Violations);
+        Assert.Contains("citadel-colour: 'B' [Base]: lineage id 'citadel-colour/gone' names no paint", result.Violations);
+    }
+
+    /// <summary>
+    /// A --brand run's other brands are read, not written: their records keep what they store, and
+    /// a roster link one of them would have to take stops the run instead of writing half a pair.
+    /// </summary>
+    [Fact]
+    public void Link_AReadOnlyBrand_KeepsItsLinks_AndARosterThatContradictsIt_IsAViolation()
+    {
+        BrandArchive citadel = Archive("citadel-colour", Rec("citadel-colour/abaddon-black", "Abaddon Black", "Base", key: "k-black"));
+        BrandArchive warhammer = Archive("warhammer-colour", Rec("warhammer-colour/abaddon-black", "Abaddon Black", "Base", key: "k-black"));
+
+        LineageLinkResult result = LineageLinker.Link([warhammer], [citadel],
+            Rosters(("warhammer-colour", [Rel("k-black", null, To("citadel-colour", "k-black"))])), NoOverrides);
+
+        Assert.Equal("warhammer-colour", Assert.Single(result.Archives).BrandSlug);
+        Assert.Contains("citadel-colour: 'Abaddon Black' [Base]: the roster says superseded by warhammer-colour/abaddon-black, "
+            + "but this run does not write citadel-colour; run every roster brand together", result.Violations);
+
+        // Once the read-only record stores the link, the run agrees with it and writes the back-link.
+        BrandArchive linked = citadel with { Paints = [citadel.Paints[0] with { SupersededBy = "warhammer-colour/abaddon-black" }] };
+        result = LineageLinker.Link([warhammer], [linked],
+            Rosters(("warhammer-colour", [Rel("k-black", null, To("citadel-colour", "k-black"))])), NoOverrides);
+        Assert.Empty(result.Violations);
+        Assert.Equal(["citadel-colour/abaddon-black"], Paint(result, "warhammer-colour/abaddon-black").Supersedes);
+    }
+}

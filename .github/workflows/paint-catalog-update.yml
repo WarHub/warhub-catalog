@@ -126,7 +126,10 @@ jobs:
             --output data/paints
             --overrides data/paints/overrides.yaml
             --equivalences
-            --barcodes data/paints/barcodes/citadel-colour.yaml
+            # The GW brands (Citadel Colour, Warhammer Colour) are built from their rosters,
+            # generated from committed GW evidence by gen_gw_paint_roster.py, and from nothing
+            # else: their Arcturus file is skipped.
+            --rosters data/paints/rosters
             --harvest data/paints/harvest
             # Swatch files are generated ON DEMAND by gen_paint_swatches.py (network + human
             # contact-sheet review) and consumed committed-only here, like the harvest files.

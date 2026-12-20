@@ -238,4 +238,26 @@ public class EquivalenceFinderTests
         Assert.Equal("Model Color", vallejoEntry.Source.Set);
         Assert.Equal("#000000", vallejoEntry.Source.Hex);
     }
+
+    /// <summary>
+    /// Two records of one lineage are the same paint under two labels (Citadel Colour and its
+    /// Warhammer Colour relabel), so they are never offered as each other's equivalent; they still
+    /// match every other brand.
+    /// </summary>
+    [Fact]
+    public void FindEquivalences_SkipsAPairThatSharesALineage()
+    {
+        BrandCatalog citadel = MakeCatalog("Citadel Colour", "citadel-colour", ("Baal Red", 156, 27, 33));
+        BrandCatalog warhammer = MakeCatalog("Warhammer Colour", "warhammer-colour", ("Baal Red", 156, 27, 33));
+        BrandCatalog other = MakeCatalog("Other", "other", ("Crimson", 156, 27, 33));
+        citadel.Paints[0] = citadel.Paints[0] with { Lineage = "gw:29-67" };
+        warhammer.Paints[0] = warhammer.Paints[0] with { Lineage = "gw:29-67" };
+
+        EquivalencesFile result = new EquivalenceFinder().FindEquivalences([citadel, warhammer, other]);
+
+        PaintEquivalenceEntry fromCitadel = result.Equivalences.Single(e => e.Source.BrandSlug == "citadel-colour");
+        Assert.Equal(["other"], fromCitadel.Matches.Select(m => m.Paint.BrandSlug));
+        PaintEquivalenceEntry fromOther = result.Equivalences.Single(e => e.Source.BrandSlug == "other");
+        Assert.Equal(["citadel-colour", "warhammer-colour"], fromOther.Matches.Select(m => m.Paint.BrandSlug).Order(StringComparer.Ordinal));
+    }
 }

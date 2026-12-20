@@ -13,6 +13,10 @@
 #                  GENERATED from observed manufacturer listings and rewritten by the generator.
 #   aliases:       <brand-slug> -> {new identity key: old identity key} (reconciler renames)
 #   retract:       <brand-slug> -> [identity key] (drop from the archive)
+#   adopt:         <brand-slug> -> {"{Name}|{Set}" or stored id: release key}. For a brand built
+#                  from a roster (data/paints/rosters/): ties an archived record to the roster
+#                  release it is when no barcode, code or name can. Key it by id when two records
+#                  share a name and set.
 #
 # Minted paints are appended before the enrichment chain, so volume/container/type/finish/barcodes
 # come from the same tables a native paint uses. They are born colour-less (hex "", r/g/b 0) like
@@ -1831,6 +1835,28 @@ citadel-colour:
 # 31 pots minted here are untouched by both: they are 17 ml, the brand-wide rule still says 17, and
 # no `Dipping Inks` row was added precisely because that set is 36 evidenced 17s beside 33
 # evidenced 60s.
+  # --- Technical pot sizes the VolumeTable cannot express (2026-12-20) ---
+  # Citadel Technical ships at 12, 18 and 24 ml, and the table's per-set constant is 24. GW's own
+  # SIZE column gave these eight their size through the barcode bridge until it retired on
+  # 2026-12-20; each is asserted here from its row in
+  # data/evidence/products/mfr-gw-trade/observations.jsonl (`hints.volumeMl`, matched by the
+  # record's own ean). A brand built from its roster takes the roster's size instead.
+  Blood For The Blood God|Technical:
+    volumeMl: 12   # 99189956060, SSC 27-05, ean 5011921192861: "T: BLOOD FOR THE BLOOD GOD (12ML) 6-PACK"
+  Nihilakh Oxide|Technical:
+    volumeMl: 12   # 99189956061, SSC 27-06, ean 5011921192878: "NIHILAKH OXIDE 12ML (6-PACK)"
+  Nurgles Rot|Technical:
+    volumeMl: 12   # 99189956062, SSC 27-09, ean 5011921192885: "NURGLES ROT 12ML (6-PACK)"
+  Typhus Corrosion|Technical:
+    volumeMl: 12   # 99189956063, SSC 27-10, ean 5011921192892: SIZE 12 (the description states none)
+  Spiritstone Red|Technical:
+    volumeMl: 12   # 99189956064, SSC 27-12, ean 5011921192908: "TECHNICAL: SPIRITSTONE RED (12ML) 6-PACK"
+  Soulstone Blue|Technical:
+    volumeMl: 12   # 99189956065, SSC 27-13, ean 5011921192915: "TECHNICAL: SOULSTONE BLUE (12ML) 6-PACK"
+  Waystone Green|Technical:
+    volumeMl: 12   # 99189956066, SSC 27-14, ean 5011921192922: "TECHNICAL: WAYSTONE GREEN (12ML) 6-PACK"
+  Tesseract Glow|Technical:
+    volumeMl: 18   # 99189956083, SSC 27-35, ean 5011921193097: "TECHNICAL: TESSERACT GLOW (18ML) 6-PACK"
   # --- colourless utility products (2026-08-13) ---
   "'Ardcoat|Technical":
     colourless: true   # cleared #F9F9F9

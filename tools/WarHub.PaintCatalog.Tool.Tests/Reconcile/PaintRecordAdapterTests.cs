@@ -153,16 +153,22 @@ public class PaintRecordAdapterTests
         Assert.Equal(existing.Details with { VolumeMl = kept.Details.VolumeMl }, kept.Details);
         Assert.Equal(("gw-trade", "2026-01-01"), (kept.StatusBasis, kept.StatusDate));
 
-        // Fresh evidence wins; the release key, like the id, is kept once set.
+        // Fresh evidence wins and silence keeps (the classic merge, a fresh record with no release
+        // key); the release key, like the id, is kept once set.
         PaintRecord fresher = _a.Merge(existing, R() with
         {
-            ReleaseKey = "gw:other", Lineage = "gw:21-26", Skus = [new PaintSku { Code = "99189950289" }],
+            Lineage = "gw:21-26", Skus = [new PaintSku { Code = "99189950289" }],
             Details = R().Details with { ColourFamily = "Grey", Tone = 2 },
         });
         Assert.Equal("gw:21-25/base/12ml", fresher.ReleaseKey);
         Assert.Equal("gw:21-26", fresher.Lineage);
         Assert.Equal("99189950289", Assert.Single(fresher.Skus!).Code);
         Assert.Equal(("Grey", 2, "Night"), (fresher.Details.ColourFamily, fresher.Details.Tone, fresher.Details.ColourGroup));
+
+        // A fresh ROSTER record (it carries a release key) is authoritative instead, silence
+        // included: MergeRelease, below. The stored key is still the one kept.
+        PaintRecord released = _a.Merge(existing, R() with { ReleaseKey = "gw:other", Lineage = "gw:21-26" });
+        Assert.Equal(("gw:21-25/base/12ml", "gw:21-26", null), (released.ReleaseKey, released.Lineage, released.Details.ColourGroup));
 
         // The basis and date describe the status that was kept: the sticky discontinuation brings
         // its own, a fresh `current` (which does not win) leaves the archived pair.
@@ -187,6 +193,114 @@ public class PaintRecordAdapterTests
 
         PaintRecord renamed = _a.ApplyRename(charted, R(name: "Blacker", hex: "#010101"));
         Assert.Equal(("#010101", null), (renamed.Details.Hex, renamed.Details.HexBasis));
+    }
+
+    private static PaintRecord Released(string name, string key = "gw:21-25/base/12ml") => R(name: name, code: "99189950232", hex: "") with
+    {
+        ReleaseKey = key,
+        Status = "discontinued",
+        StatusBasis = "superseded",
+        StatusDate = "2026-03-06",
+        Lineage = "gw:21-25",
+        Introduced = "2019-06-01",
+        Ean = "5011921026814",
+        Skus = [new PaintSku { Code = "99189950232", Ean = "5011921026814", Introduced = "2019-06-01", Withdrawn = "2026-03-06" }],
+    };
+
+    /// <summary>
+    /// A roster record is the release a key names, so its identity is the key -- whatever its
+    /// name, code or colour -- and the file keeps it where its composite key puts it.
+    /// </summary>
+    [Fact]
+    public void IdentityKey_OfARosterRecord_IsItsReleaseKey_AndTheFileOrderIgnoresIt()
+    {
+        PaintRecord record = Released("Abaddon Black");
+        Assert.Equal("release:gw:21-25/base/12ml", _a.IdentityKey(record));
+        Assert.Equal(_a.IdentityKey(record), _a.IdentityKey(record with { Name = "Abaddon Black Renamed", Details = record.Details with { Hex = "#010101" } }));
+        Assert.StartsWith(PaintRecordAdapter.CompositeKey(record) + "\u0001", PaintRecordAdapter.FileOrderKey(record));
+        Assert.Equal("base|abaddon black|99189950232|", PaintRecordAdapter.CompositeKey(record));
+    }
+
+    /// <summary>
+    /// MergeRelease (spec #252 section 3): the roster is authoritative for what it states, in both
+    /// directions -- the barcodes SHRINK when one moves to another release -- and the archive keeps
+    /// what the roster cannot state: the id, the first sighting, a colour, a price.
+    /// </summary>
+    [Fact]
+    public void MergeRelease_TheRosterIsAuthoritative_AndTheArchiveKeepsWhatItCannotState()
+    {
+        PaintRecord existing = R(name: "Abaddon Black", code: null, hex: "#231F20", ean: "5011921026814", vol: 12) with
+        {
+            Id = "citadel-colour/abaddon-black",
+            ReleaseKey = "gw:21-25/base/12ml",
+            AdditionalEans = ["5011921187720", "5011921196371"],
+            PriceGbp = 9.99m,
+            ImageUrl = "https://example.invalid/old.png",
+            Details = R().Details with { Hex = "#231F20", R = 35, G = 31, B = 32, HexBasis = null, ColourFamily = "Black", ColourGroup = "Old", Tone = 3 },
+        };
+        PaintRecord fresh = Released("Abaddon Black") with { FirstSeen = null, Details = Released("x").Details with { VolumeMl = 12, Container = "pot", Hex = "" } };
+
+        PaintRecord merged = new PaintRecordAdapter(new Dictionary<string, string> { ["gw:21-25/base/12ml"] = NameSources.Storefront })
+            .Merge(existing, fresh);
+
+        Assert.Equal(("citadel-colour/abaddon-black", "2026-01-01"), (merged.Id, merged.FirstSeen));
+        Assert.Equal(("discontinued", "superseded", "2026-03-06"), (merged.Status, merged.StatusBasis, merged.StatusDate));
+        Assert.Equal(("gw:21-25", "2019-06-01", "99189950232"), (merged.Lineage, merged.Introduced, merged.ProductCode));
+        // The two regional barcodes moved to the relabel's release: the roster no longer lists them.
+        Assert.Equal(("5011921026814", null), (merged.Ean, merged.AdditionalEans));
+        Assert.Equal("2026-03-06", Assert.Single(merged.Skus!).Withdrawn);
+        // No colour in fresh: the archived one stays, with its (unknown) basis.
+        Assert.Equal(("#231F20", 35, null), (merged.Details.Hex, merged.Details.R, merged.Details.HexBasis));
+        // Colour family, group and tone are the roster's, silence included.
+        Assert.Equal((null, null, null), (merged.Details.ColourFamily, merged.Details.ColourGroup, merged.Details.Tone));
+        Assert.Equal((9.99m, "https://example.invalid/old.png"), (merged.PriceGbp, merged.ImageUrl));
+        Assert.Equal("Abaddon Black", merged.Name);
+        Assert.Null(merged.FormerNames);
+
+        // A colour the run does state wins, with its basis; a colourless release clears it.
+        PaintRecord tiled = fresh with { Details = fresh.Details with { Hex = "#1A1A1A", R = 26, G = 26, B = 26, HexBasis = "gw-tile" } };
+        Assert.Equal(("#1A1A1A", 26, "gw-tile"), (_a.Merge(existing, tiled).Details.Hex, _a.Merge(existing, tiled).Details.R, _a.Merge(existing, tiled).Details.HexBasis));
+        PaintRecord cleared = _a.Merge(existing with { Details = existing.Details with { Gradient = Gradient } }, fresh with { Colourless = true });
+        Assert.Equal(("", 0, null, true, null), (cleared.Details.Hex, cleared.Details.R, cleared.Details.HexBasis, cleared.Colourless, cleared.Details.Gradient));
+
+        // The pot size is the roster's, silence included; the container is kept when fresh names none.
+        PaintRecord unsized = _a.Merge(existing, fresh with { Details = fresh.Details with { VolumeMl = null, Container = null } });
+        Assert.Equal((null, "pot"), (unsized.Details.VolumeMl, unsized.Details.Container));
+    }
+
+    private static readonly PaintGradient Gradient = new()
+    {
+        Axis = "vertical",
+        Stops = [new GradientStop { Pos = 0, Hex = "#111111" }, new GradientStop { Pos = 1, Hex = "#EEEEEE" }],
+    };
+
+    /// <summary>
+    /// The name: GW's storefront spelling (or an overrides.yaml rename) replaces the archived name
+    /// when it differs beyond case and spacing, and the old name becomes a former name; a name the
+    /// roster derived from a trade description never replaces one. Former names are kept once each.
+    /// </summary>
+    [Theory]
+    [InlineData(NameSources.Storefront, "Abaddon Black", "Abbadon Black")]
+    [InlineData(NameSources.Override, "Abaddon Black", "Abbadon Black")]
+    [InlineData(NameSources.Trade, "Abbadon Black", null)]
+    public void MergeRelease_TheNameFollowsWhereTheRosterGotIt(string source, string expectedName, string? expectedFormer)
+    {
+        PaintRecord existing = Released("Abbadon Black") with { FormerNames = ["Abaddon  black"] };
+        var adapter = new PaintRecordAdapter(new Dictionary<string, string> { ["gw:21-25/base/12ml"] = source });
+
+        PaintRecord merged = adapter.Merge(existing, Released("Abaddon Black") with { FormerNames = ["Chaos Black Base", "abbadon black"] });
+
+        Assert.Equal(expectedName, merged.Name);
+        // Renamed: the archived spelling is the former name, the current name never is one (its
+        // stored "Abaddon  black" twin included), and the roster's lower-case echo adds nothing.
+        // Kept: the stored former name stays, and the roster's echo of the current name is dropped.
+        List<string> former = expectedFormer is null
+            ? ["Abaddon  black", "Chaos Black Base"]
+            : [expectedFormer, "Chaos Black Base"];
+        Assert.Equal(former, merged.FormerNames);
+
+        // A difference of case and spacing only keeps the archived spelling.
+        Assert.Equal("Abbadon Black", adapter.Merge(existing, Released("abbadon  BLACK")).Name);
     }
 
     [Fact]

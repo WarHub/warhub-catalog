@@ -12,9 +12,14 @@ namespace WarHub.PaintCatalog.Tool.Enrichment;
 ///
 /// Entries are keyed "{Name}|{Set}|{ProductCode}" — the code is REQUIRED in the key because
 /// variant ranges (e.g. True Metallic Metal) reuse one colour name across several coded
-/// variants whose chart colours differ. Only an EMPTY Hex is ever filled (R/G/B recomputed
-/// alongside); existing colours — Arcturus data or manual overrides — always win, and
-/// OverrideApplier still runs later so a human override trumps a sampled chart colour too.
+/// variants whose chart colours differ — except a record a roster built, which is keyed
+/// "release:{ReleaseKey}" (the gw-tiles chart reads the roster, not the archive's names). Only an
+/// EMPTY Hex is ever filled (R/G/B recomputed alongside); existing colours — Arcturus data or
+/// manual overrides — always win, and OverrideApplier still runs later so a human override trumps
+/// a sampled chart colour too. Each fill records its basis (<see cref="HexBases"/>): the entry's
+/// own <c>method</c> when it is <c>gw-tile</c> or <c>svg-fill</c>, <c>chart</c> for every other
+/// chart kind. A gradient (a Contrast or Shade tile) fills a record that has none. A colourless
+/// record takes neither.
 /// </summary>
 public static class SwatchApplier
 {
@@ -30,7 +35,26 @@ public static class SwatchApplier
         public string? Method { get; set; }
         public string? Chart { get; set; }
         public string? Confidence { get; set; }
+        /// <summary>The measured profile of a gradient tile, in the archive's shape.</summary>
+        public SwatchGradient? Gradient { get; set; }
     }
+
+    public sealed class SwatchGradient
+    {
+        public string? Axis { get; set; }
+        public List<SwatchStop>? Stops { get; set; }
+    }
+
+    public sealed class SwatchStop
+    {
+        public double? Pos { get; set; }
+        public string? Hex { get; set; }
+    }
+
+    /// <summary>The key a paint's entry is filed under.</summary>
+    public static string KeyOf(Paint p) => string.IsNullOrWhiteSpace(p.ReleaseKey)
+        ? $"{p.Name}|{p.Set}|{p.ProductCode}"
+        : $"release:{p.ReleaseKey}";
 
     public static IReadOnlyDictionary<string, IReadOnlyDictionary<string, SwatchEntry>> Load(
         string? swatchesDir)
@@ -77,15 +101,55 @@ public static class SwatchApplier
 
         return paints.Select(p =>
         {
-            if (!string.IsNullOrEmpty(p.Hex))
-                return p;
-            if (!entries.TryGetValue($"{p.Name}|{p.Set}|{p.ProductCode}", out SwatchEntry? entry))
-                return p;
-            if (!TryParseHex(entry.Hex, out int r, out int g, out int b))
+            if (p.Colourless == true || !entries.TryGetValue(KeyOf(p), out SwatchEntry? entry) || entry is null)
                 return p;
 
-            return p with { Hex = entry.Hex!.ToUpperInvariant(), R = r, G = g, B = b };
+            Paint filled = p;
+            if (string.IsNullOrEmpty(p.Hex) && TryParseHex(entry.Hex, out int r, out int g, out int b))
+            {
+                filled = filled with
+                {
+                    Hex = entry.Hex!.Trim().ToUpperInvariant(),
+                    R = r,
+                    G = g,
+                    B = b,
+                    HexBasis = BasisOf(entry.Method),
+                };
+            }
+            if (p.Gradient is null && ToGradient(entry.Gradient) is { } gradient)
+                filled = filled with { Gradient = gradient };
+            return filled;
         }).ToList();
+    }
+
+    /// <summary>The basis a fill from an entry of this method records.</summary>
+    public static string BasisOf(string? method) => method?.Trim() switch
+    {
+        HexBases.GwTile => HexBases.GwTile,
+        HexBases.SvgFill => HexBases.SvgFill,
+        _ => HexBases.Chart,
+    };
+
+    /// <summary>
+    /// The entry's gradient in the archive's shape -- the axis, and at least two stops in
+    /// increasing position within 0..1, positions rounded to 3 places and colours spelled
+    /// <c>#RRGGBB</c> -- or null for anything else, which fills nothing (the publisher would refuse
+    /// it).
+    /// </summary>
+    internal static PaintGradient? ToGradient(SwatchGradient? gradient)
+    {
+        if (gradient?.Axis?.Trim() is not ("horizontal" or "vertical") || gradient.Stops is not { Count: >= 2 })
+            return null;
+        var stops = new List<GradientStop>(gradient.Stops.Count);
+        double previous = 0;
+        foreach (SwatchStop? stop in gradient.Stops)
+        {
+            if (stop?.Pos is not { } pos || pos < previous || pos > 1 || !TryParseHex(stop.Hex, out _, out _, out _))
+                return null;
+            stops.Add(new GradientStop { Pos = Math.Round(pos, 3), Hex = "#" + stop.Hex!.Trim().TrimStart('#').ToUpperInvariant() });
+            previous = pos;
+        }
+        return new PaintGradient { Axis = gradient.Axis.Trim(), Stops = stops };
     }
 
     internal static bool TryParseHex(string? hex, out int r, out int g, out int b)

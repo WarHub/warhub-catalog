@@ -9,8 +9,11 @@ namespace WarHub.PaintCatalog.Tool.Output;
 /// <summary>Writes/loads per-brand archival YAML files with the shared deterministic serializer.</summary>
 public static class BrandArchiveWriter
 {
-    private static readonly PaintRecordAdapter Adapter = new();
-
+    /// <summary>
+    /// Writes the brand file, records ordered by <see cref="PaintRecordAdapter.FileOrderKey"/>
+    /// (the composite key, whichever identity a record has), so a record keeps its place when a
+    /// roster adopts it.
+    /// </summary>
     public static async Task WriteAsync(BrandArchive archive, string outputDir, CancellationToken ct = default)
     {
         string brandsDir = Path.Combine(outputDir, "brands");
@@ -19,7 +22,7 @@ public static class BrandArchiveWriter
         var sorted = archive with
         {
             Paints = archive.Paints
-                .OrderBy(p => Adapter.IdentityKey(p), StringComparer.Ordinal)
+                .OrderBy(PaintRecordAdapter.FileOrderKey, StringComparer.Ordinal)
                 .ToList(),
         };
 

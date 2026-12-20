@@ -11,7 +11,8 @@ namespace WarHub.PaintCatalog.Tool.Enrichment;
 ///
 /// The file has brand-slug keys at the ROOT carrying per-paint field overrides
 /// (<c>{brand-slug}</c> → <c>{Name}|{Set}</c> → fields), plus reserved top-level sections:
-/// <c>additions</c> (this class), and <c>aliases</c>/<c>retract</c> (see PaintOverrideAliases).
+/// <c>additions</c> and <c>adopt</c> (this class), and <c>aliases</c>/<c>retract</c> (see
+/// PaintOverrideAliases).
 ///
 /// Each section is read INDEPENDENTLY: the document is parsed once into an untyped tree and only
 /// the requested node is bound to a typed shape. That matters because the sections have different
@@ -22,7 +23,7 @@ public static class OverrideApplier
 {
     /// <summary>Top-level keys that are sections, not brand slugs.</summary>
     internal static readonly IReadOnlySet<string> ReservedSections =
-        new HashSet<string>(StringComparer.Ordinal) { "additions", "aliases", "retract" };
+        new HashSet<string>(StringComparer.Ordinal) { "additions", "adopt", "aliases", "retract" };
 
     private static readonly IDeserializer YamlDeserializer = new DeserializerBuilder()
         .WithNamingConvention(CamelCaseNamingConvention.Instance)
@@ -93,23 +94,25 @@ public static class OverrideApplier
             {
                 // Name/Set move the record's IDENTITY, so they land here rather than in the
                 // reconciler -- see PaintOverride.Name. Every enrichment keyed on `{Name}|{Set}`
-                // has ALREADY run by this point (BarcodeEnricher :245, ApplyEnrichment :249,
-                // SwatchApplier :253 in PaintCatalogApp), which is deliberate and is the half of
-                // the contract a renaming block has to honour: those files must key the paint by
-                // the name the BASE emits, never the corrected one.
+                // has ALREADY run by this point (HarvestApplier.ApplyEnrichment and SwatchApplier
+                // in PaintCatalogApp), which is deliberate and is the half of the contract a
+                // renaming block has to honour: those files must key the paint by the name the
+                // BASE emits, never the corrected one.
                 Name = over.Name ?? p.Name,
                 Set = over.Set ?? p.Set,
                 ProductCode = over.ProductCode ?? p.ProductCode,
                 // COLOURLESS CLEARS THE COLOUR, and does it here rather than at the call sites.
                 // The assertion and its consequence cannot be separated: a varnish that keeps a
                 // #FFFFFF stand-in is still a node in the equivalence graph no matter what the
-                // flag says. Doing it in this step also undoes any fill SwatchApplier made at
-                // PaintCatalogApp.cs:253, which runs BEFORE this one and cannot see the override.
+                // flag says. Doing it in this step also undoes any fill SwatchApplier made in
+                // PaintCatalogApp, which runs BEFORE this one and cannot see the override.
                 // An explicit `hex:` in the same block would be contradictory, so it loses.
                 Hex = colourless ? "" : newHex,
                 // A hand-set hex says where it came from; a cleared one has no basis left. Any
                 // other hex keeps the basis the step that set it recorded (SwatchApplier).
                 HexBasis = colourless ? null : over.Hex is not null ? HexBases.Override : p.HexBasis,
+                // A gradient is a colour too, so it goes with the hex.
+                Gradient = colourless ? null : p.Gradient,
                 R = colourless ? 0 : newR,
                 G = colourless ? 0 : newG,
                 B = colourless ? 0 : newB,
@@ -170,9 +173,46 @@ public static class OverrideApplier
             return records;
 
         List<Paint> working = records.Select(PaintRecordMapper.ToPaint).ToList();
-        IReadOnlyList<Paint> applied = LinkSupersessions(Apply(working, brandSlug, overridesPath));
-        return applied.Select(PaintRecordMapper.ToRecord).ToList();
+        return Apply(working, brandSlug, overridesPath).Select(PaintRecordMapper.ToRecord).ToList();
     }
+
+    /// <summary>
+    /// The brand's <c>adopt:</c> entries -- <c>"{Name}|{Set}"</c> or the stored id of an archived
+    /// record -> the roster release key it is -- for RosterAdoption's escape hatch. Empty when there
+    /// are none.
+    /// </summary>
+    public static IReadOnlyDictionary<string, string> Adoptions(string? overridesPath, string brandSlug)
+    {
+        var adopt = Bind<Dictionary<string, Dictionary<string, string>>>(LoadRoot(overridesPath), "adopt");
+        return adopt?.GetValueOrDefault(brandSlug) is { } entries
+            ? new Dictionary<string, string>(entries, StringComparer.Ordinal)
+            : new Dictionary<string, string>(StringComparer.Ordinal);
+    }
+
+    /// <summary>
+    /// The brand's declared successors: <c>"{Name}|{Set}"</c> -> the <c>supersededBy</c> its field
+    /// override names (the same-brand <c>{Name}|{Set}</c> of the successor, or an id). The
+    /// LineageLinker gives these precedence over a roster's links and a stored value.
+    /// </summary>
+    public static IReadOnlyDictionary<string, string> DeclaredSuccessors(string? overridesPath, string brandSlug)
+    {
+        var declared = new Dictionary<string, string>(StringComparer.Ordinal);
+        if (ReservedSections.Contains(brandSlug))
+            return declared;
+        Dictionary<string, PaintOverride>? brandOverrides =
+            Bind<Dictionary<string, PaintOverride>>(LoadRoot(overridesPath), brandSlug);
+        foreach ((string key, PaintOverride? over) in brandOverrides ?? [])
+        {
+            if (Blank(over?.SupersededBy) is { } successor)
+                declared[key] = successor.Trim();
+        }
+        return declared;
+    }
+
+    /// <summary>How many <c>additions:</c> entries the brand has (a roster brand mints none).</summary>
+    public static int AdditionCount(string? overridesPath, string brandSlug) =>
+        Bind<Dictionary<string, List<PaintAddition>>>(LoadRoot(overridesPath), "additions")
+            ?.GetValueOrDefault(brandSlug)?.Count ?? 0;
 
     /// <summary>
     /// Appends MINTED paints from the overrides file's <c>additions</c> section — records a
@@ -238,42 +278,6 @@ public static class OverrideApplier
         }
 
         return result;
-    }
-
-    /// <summary>
-    /// Materializes the REVERSE of every <c>supersededBy</c> declaration: the replacement paint's
-    /// <c>supersedes</c> list. Only one direction is ever declared -- the same discipline the
-    /// product side gets from a single <c>matches.supersessions</c> map -- but the two directions
-    /// agree only over the list this is given. It runs after the field overrides on the records a
-    /// source produced this run, and separately on the archived records no source produced
-    /// (ApplyToArchived), never over the whole finished brand. So when a superseded predecessor's
-    /// upstream row disappears, the predecessor keeps its <c>supersededBy</c> and its fresh
-    /// successor loses the back-link; <see cref="Reconcile.LineageInvariant"/> refuses to write
-    /// that. A declaration whose target is not in the list is left on the record as declared and
-    /// produces no reverse link, and the same invariant refuses a link that names no paint.
-    /// </summary>
-    public static IReadOnlyList<Paint> LinkSupersessions(IReadOnlyList<Paint> paints)
-    {
-        var predecessors = new Dictionary<string, SortedSet<string>>(StringComparer.OrdinalIgnoreCase);
-        foreach (Paint p in paints)
-        {
-            string? target = Blank(p.SupersededBy);
-            string self = $"{p.Name}|{p.Set}";
-            if (target is null || string.Equals(target, self, StringComparison.OrdinalIgnoreCase))
-                continue;
-            if (!predecessors.TryGetValue(target, out SortedSet<string>? set))
-                predecessors[target] = set = new SortedSet<string>(StringComparer.Ordinal);
-            set.Add(self);
-        }
-
-        if (predecessors.Count == 0)
-            return paints;
-
-        return paints
-            .Select(p => predecessors.TryGetValue($"{p.Name}|{p.Set}", out SortedSet<string>? found)
-                ? p with { Supersedes = found.ToList() }
-                : p)
-            .ToList();
     }
 
     internal static bool TryParseHex(string hex, out int r, out int g, out int b)
@@ -420,8 +424,9 @@ public record PaintOverride
     public decimal? PriceEur { get; init; }
     public decimal? PriceCad { get; init; }
     /// <summary>
-    /// <c>{Name}|{Set}</c> of the paint that replaced this one. The ONE declared lineage direction;
-    /// the reverse (`supersedes`) is derived by <see cref="OverrideApplier.LinkSupersessions"/>.
+    /// <c>{Name}|{Set}</c> of the paint that replaced this one (same brand), or its id (any brand).
+    /// The ONE declared lineage direction, and it wins over a roster's link; LineageLinker resolves
+    /// it to an id and derives the reverse (`supersedes`).
     /// </summary>
     public string? SupersededBy { get; init; }
 }

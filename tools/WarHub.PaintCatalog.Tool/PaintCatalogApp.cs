@@ -10,6 +10,7 @@ using WarHub.PaintCatalog.Tool.Models;
 using WarHub.PaintCatalog.Tool.Output;
 using WarHub.PaintCatalog.Tool.Parsing;
 using WarHub.PaintCatalog.Tool.Reconcile;
+using WarHub.PaintCatalog.Tool.Roster;
 using WarHub.PaintCatalog.Tool.Scraping;
 
 namespace WarHub.PaintCatalog.Tool;
@@ -20,6 +21,24 @@ namespace WarHub.PaintCatalog.Tool;
 /// </summary>
 internal static class PaintCatalogApp
 {
+    /// <summary>The archive's <c>source</c> for a brand built from its roster.</summary>
+    internal const string RosterSource = "Games Workshop trade and storefront evidence (data/paints/rosters)";
+
+    /// <summary>
+    /// The archive's <c>license</c> for a brand built from its roster: facts read from GW's public
+    /// files, which is what <c>Scraped</c> already says for the Scalemates brands.
+    /// </summary>
+    internal const string RosterLicense = "Scraped";
+
+    /// <summary>
+    /// One brand's final working paints, waiting for the finalization pass, plus whether its source
+    /// succeeded and, for a brand built from a roster, the roster and where each fresh name came
+    /// from (release key -> <see cref="NameSources"/>).
+    /// </summary>
+    private sealed record PendingBrand(
+        string Brand, string BrandSlug, string Source, string License, List<Paint> Paints, bool Succeeded,
+        PaintRoster? Roster = null, IReadOnlyDictionary<string, string>? NameSources = null);
+
     public static async Task<int> RunAsync(string[] args)
     {
         Option<DirectoryInfo?> sourceOption = new("--source")
@@ -38,9 +57,10 @@ internal static class PaintCatalogApp
             Description = "Path to overrides.yaml file"
         };
 
-        Option<FileInfo?> barcodesOption = new("--barcodes")
+        Option<DirectoryInfo?> rostersOption = new("--rosters")
         {
-            Description = "Path to a generated manufacturer bridge file ({brand}/{Name}|{Set} -> ean/volumeMl)"
+            Description = "Directory of manufacturer paint rosters (data/paints/rosters): a brand with a "
+                + "<slug>.yaml there is built from it instead of its Arcturus file"
         };
 
         Option<DirectoryInfo?> harvestOption = new("--harvest")
@@ -96,7 +116,7 @@ internal static class PaintCatalogApp
             sourceOption,
             outputOption,
             overridesOption,
-            barcodesOption,
+            rostersOption,
             harvestOption,
             swatchesOption,
             livenessOption,
@@ -112,7 +132,7 @@ internal static class PaintCatalogApp
             DirectoryInfo? source = parseResult.GetValue(sourceOption);
             DirectoryInfo output = parseResult.GetValue(outputOption)!;
             FileInfo? overrides = parseResult.GetValue(overridesOption);
-            FileInfo? barcodes = parseResult.GetValue(barcodesOption);
+            DirectoryInfo? rostersDir = parseResult.GetValue(rostersOption);
             DirectoryInfo? harvest = parseResult.GetValue(harvestOption);
             DirectoryInfo? swatchesDir = parseResult.GetValue(swatchesOption);
             FileInfo? livenessFile = parseResult.GetValue(livenessOption);
@@ -146,7 +166,21 @@ internal static class PaintCatalogApp
 
             string outputDir = output.FullName;
             string? overridesPath = overrides?.FullName;
-            string? barcodesPath = barcodes?.FullName;
+
+            // A roster that breaks its contract stops the run before anything is read or written:
+            // building records from half a row is guessing.
+            IReadOnlyDictionary<string, PaintRoster> rosters;
+            try
+            {
+                rosters = RosterLoader.Load(rostersDir?.FullName);
+            }
+            catch (InvalidDataException ex)
+            {
+                Console.Error.WriteLine($"Error: {ex.Message}");
+                return 1;
+            }
+            if (verbose && rosters.Count > 0)
+                Console.WriteLine($"Rosters loaded for {rosters.Count} brand(s): {string.Join(", ", rosters.Keys)}.");
             IReadOnlyDictionary<string, HarvestApplier.BrandHarvest> harvestData =
                 HarvestApplier.Load(harvest?.FullName);
             if (verbose && harvestData.Count > 0)
@@ -162,8 +196,7 @@ internal static class PaintCatalogApp
             // Every brand's final flat Paints (post all enrichment, including Shopify) plus whether its
             // source succeeded this run. A single finalization pass below maps -> loads -> reconciles ->
             // ledgers -> writes each brand exactly once, after both phases below have contributed to it.
-            var pendingBrands = new Dictionary<string, (string Brand, string BrandSlug, string Source, string License, List<Paint> Paints, bool Succeeded)>(
-                StringComparer.OrdinalIgnoreCase);
+            var pendingBrands = new Dictionary<string, PendingBrand>(StringComparer.OrdinalIgnoreCase);
 
             string today = DateTime.UtcNow.ToString("yyyy-MM-dd");
             string ledgerPath = livenessFile?.FullName ?? Path.Combine(outputDir, "_liveness.yaml");
@@ -200,6 +233,17 @@ internal static class PaintCatalogApp
                     !brandInfo.DisplayName.Equals(brandFilter, StringComparison.OrdinalIgnoreCase))
                 {
                     if (verbose) Console.WriteLine($"  Skipping {fileName} (brand filter: {brandFilter})");
+                    continue;
+                }
+
+                // A brand with a roster is built from it, and from nothing else. It is built HERE,
+                // in its Arcturus file's place, so the brand order every later pass reads (the
+                // equivalences break deltaE ties by it, the manifest lists by it) does not depend
+                // on what a brand was built from.
+                if (rosters.TryGetValue(brandInfo.Slug, out PaintRoster? brandRoster))
+                {
+                    if (verbose) Console.WriteLine($"  Skipping {fileName} ({brandInfo.Slug} is built from its roster)");
+                    ProduceRosterBrand(brandInfo.Slug, brandRoster);
                     continue;
                 }
 
@@ -252,13 +296,6 @@ internal static class PaintCatalogApp
                     }).ToList();
                 }
 
-                // Apply the manufacturer's own assertions from the generated bridge file: EAN fills
-                // a blank slot, VolumeMl OVERWRITES the VolumeTable guess set just above (GW's SIZE
-                // column beats a per-set constant). Must run after VolumeEnricher and before
-                // OverrideApplier -- that ordering IS the precedence rule, so do not reorder these
-                // three without reading BarcodeEnricher's remarks.
-                paints = BarcodeEnricher.Apply(paints, brandInfo.Slug, barcodesPath);
-
                 // Fill blank Ean/ImageUrl from the committed manufacturer harvest (exact
                 // {Name}|{Set} lookups resolved at generation time; overrides below still win).
                 paints = HarvestApplier.ApplyEnrichment(paints, brandInfo.Slug, harvestData);
@@ -267,11 +304,8 @@ internal static class PaintCatalogApp
                 // {Name}|{Set}|{ProductCode} lookups; overrides below still win).
                 paints = SwatchApplier.Apply(paints, brandInfo.Slug, swatchData);
 
-                // Apply overrides
+                // Apply overrides. Lineage is linked later, across every brand (LineageLinker).
                 paints = OverrideApplier.Apply(paints, brandInfo.Slug, overridesPath);
-
-                // Derive the reverse of every declared supersession, once both sides exist.
-                paints = OverrideApplier.LinkSupersessions(paints);
 
                 bool hasProductCodes = paints.Any(p => p.ProductCode is not null);
 
@@ -284,7 +318,7 @@ internal static class PaintCatalogApp
                 };
 
                 allCatalogs.Add(catalog);
-                pendingBrands[brandInfo.Slug] = (
+                pendingBrands[brandInfo.Slug] = new PendingBrand(
                     catalog.Brand, catalog.BrandSlug, catalog.Source, catalog.License,
                     paints.ToList(), Succeeded: paints.Count > 0);
 
@@ -296,6 +330,92 @@ internal static class PaintCatalogApp
                 });
 
                 if (verbose) Console.WriteLine($" {paints.Count} paints");
+            }
+
+            // A roster brand whose Arcturus file is absent (warhammer-colour has none) is built
+            // after the Arcturus brands, in slug order.
+            foreach ((string rosterSlug, PaintRoster roster) in rosters.OrderBy(r => r.Key, StringComparer.Ordinal))
+            {
+                if (!pendingBrands.ContainsKey(rosterSlug))
+                    ProduceRosterBrand(rosterSlug, roster);
+            }
+
+            // ROSTER BRANDS. The roster is the manufacturer's own evidence (spec #252: GW evidence
+            // decides status), so a brand with one takes its fresh records from it and from nothing
+            // else: no Arcturus file (skipped above), no VolumeEnricher (the roster's pot size is
+            // authoritative; the VolumeTable gives only the container), no Vallejo EAN, no harvest.
+            // The classifiers, the swatch extraction and the field overrides apply as they do to any
+            // brand. `additions:` do not: a minted record would be a twin of the release the roster
+            // already has, so they are reported instead.
+            void ProduceRosterBrand(string rosterSlug, PaintRoster roster)
+            {
+                BrandInfo rosterBrand = BrandRegistry.GetBySlug(rosterSlug)!;
+                if (!string.IsNullOrEmpty(brandFilter) &&
+                    !rosterBrand.DisplayName.Equals(brandFilter, StringComparison.OrdinalIgnoreCase))
+                {
+                    if (verbose) Console.WriteLine($"  Skipping the {rosterSlug} roster (brand filter: {brandFilter})");
+                    return;
+                }
+
+                IEnumerable<RosterRelease> releases = sample > 0 ? roster.Releases.Take(sample) : roster.Releases;
+                List<Paint> rosterPaints = releases
+                    .Select(r => RosterPaints.ToPaint(r, rosterSlug))
+                    .Select(p => PaintTypeClassifier.Enrich(p, rosterSlug))
+                    .Select(p => FinishClassifier.Enrich(p, rosterSlug))
+                    .Select(p => RoleClassifier.Enrich(p, rosterSlug))
+                    .ToList();
+                rosterPaints = [.. SwatchApplier.Apply(rosterPaints, rosterSlug, swatchData)];
+                List<Paint> overridden = [.. OverrideApplier.Apply(rosterPaints, rosterSlug, overridesPath)];
+
+                var nameSources = new Dictionary<string, string>(StringComparer.Ordinal);
+                Dictionary<string, RosterRelease> byKey = roster.Releases.ToDictionary(r => r.ReleaseKey, StringComparer.Ordinal);
+                for (int i = 0; i < overridden.Count; i++)
+                {
+                    Paint before = rosterPaints[i];
+                    Paint after = overridden[i];
+                    nameSources[after.ReleaseKey!] = after.Name != before.Name
+                        ? NameSources.Override
+                        : byKey[after.ReleaseKey!].NameSource;
+
+                    // AN OVERRIDE THAT DISAGREES WITH THE ROSTER ABOUT STATUS is reported every run:
+                    // the override wins (its record's basis becomes `override`), but GW's evidence
+                    // said otherwise, and someone should look at why.
+                    if (PaintRecordMapper.CountsAsDiscontinued(after.Status) != after.IsDiscontinued)
+                    {
+                        Console.WriteLine($"  Override disagrees with the {rosterSlug} roster: '{after.Name}' [{after.Set}] "
+                            + $"({after.ReleaseKey}) is {after.Status} ({after.StatusBasis}) by GW evidence; overrides.yaml makes it "
+                            + $"{(after.IsDiscontinued ? "discontinued" : "current")} (basis override)");
+                    }
+                }
+
+                int additions = OverrideApplier.AdditionCount(overridesPath, rosterSlug);
+                if (additions > 0)
+                {
+                    Console.WriteLine($"  {rosterSlug}: {additions} overrides.yaml addition(s) not minted: the brand's "
+                        + "records come from its roster (correct the evidence, or `adopt:` an archived record)");
+                }
+
+                var rosterCatalog = new BrandCatalog
+                {
+                    Brand = rosterBrand.DisplayName,
+                    BrandSlug = rosterSlug,
+                    Source = RosterSource,
+                    License = RosterLicense,
+                    PaintCount = overridden.Count,
+                    Paints = overridden,
+                };
+                allCatalogs.Add(rosterCatalog);
+                pendingBrands[rosterSlug] = new PendingBrand(
+                    rosterBrand.DisplayName, rosterSlug, RosterSource, RosterLicense, overridden,
+                    Succeeded: overridden.Count > 0, Roster: roster, NameSources: nameSources);
+                brandSummaries.Add(new BrandSummary
+                {
+                    Name = rosterBrand.DisplayName,
+                    Slug = rosterSlug,
+                    HasProductCodes = overridden.Any(p => p.ProductCode is not null),
+                });
+
+                if (verbose) Console.WriteLine($"  {rosterSlug}: {overridden.Count} releases from its roster");
             }
 
             // Phase 2: Scrape additional brands from web sources
@@ -363,9 +483,8 @@ internal static class PaintCatalogApp
                         .Select(p => RoleClassifier.Enrich(p, slug))
                         .ToList();
 
-                    // Apply overrides, then derive the reverse of every declared supersession.
+                    // Apply overrides. Lineage is linked later, across every brand (LineageLinker).
                     scrapedPaints = OverrideApplier.Apply(scrapedPaints, slug, overridesPath);
-                    scrapedPaints = OverrideApplier.LinkSupersessions(scrapedPaints);
 
                     bool hasProductCodes = scrapedPaints.Any(p => p.ProductCode is not null);
 
@@ -380,7 +499,7 @@ internal static class PaintCatalogApp
                     };
 
                     allCatalogs.Add(catalog);
-                    pendingBrands[slug] = (
+                    pendingBrands[slug] = new PendingBrand(
                         catalog.Brand, catalog.BrandSlug, catalog.Source, catalog.License,
                         scrapedPaints.ToList(), Succeeded: true);
 
@@ -456,12 +575,8 @@ internal static class PaintCatalogApp
 
                     // Carry the enrichment into the pending write: the brand's file is written exactly
                     // once, in the finalization pass below, after all enrichment for it is complete.
-                    if (pendingBrands.TryGetValue(storeSlug, out var pendingEntry))
-                    {
-                        pendingBrands[storeSlug] = (
-                            pendingEntry.Brand, pendingEntry.BrandSlug, pendingEntry.Source, pendingEntry.License,
-                            enrichedPaints, pendingEntry.Succeeded);
-                    }
+                    if (pendingBrands.TryGetValue(storeSlug, out PendingBrand? pendingEntry))
+                        pendingBrands[storeSlug] = pendingEntry with { Paints = enrichedPaints };
 
                     if (verbose) Console.WriteLine($" enriched {enriched}/{matchingCatalog.PaintCount} paints");
                 }
@@ -473,9 +588,11 @@ internal static class PaintCatalogApp
             // reactivation transitions, and write the brand file exactly once.
             if (verbose) Console.WriteLine("\n--- Finalizing brands (reconcile + ledger + write) ---");
 
-            var adapter = new PaintRecordAdapter();
-            var reconciler = new CatalogReconciler<PaintRecord>(adapter);
             int totalPaints = 0;
+
+            // Each roster brand's records AS LOADED, for the barcode conservation check below.
+            var loadedRosterRecords = new Dictionary<string, IReadOnlyList<PaintRecord>>(StringComparer.Ordinal);
+            var producedRosters = new Dictionary<string, PaintRoster>(StringComparer.Ordinal);
 
             // Every brand is finalized in memory first and written only once ALL of them have
             // passed the role, id and lineage invariants (see RoleInvariant, IdInvariant,
@@ -514,6 +631,35 @@ internal static class PaintCatalogApp
                 // carries an id; on an archive that never stored one it writes exactly the ids the
                 // publisher has been publishing.
                 List<PaintRecord> existing = PaintIdAssigner.AssignMissing(brandSlug, loaded?.Paints ?? [], loaded?.RetiredIds);
+
+                // A roster brand's records merge by release (PaintRecordAdapter); every other
+                // brand keeps the composite identity.
+                var adapter = new PaintRecordAdapter(pending.NameSources);
+                var reconciler = new CatalogReconciler<PaintRecord>(adapter);
+                if (pending.Roster is { } roster)
+                {
+                    // FIRST CONTACT: archived records without a release key are matched to the
+                    // roster's releases before reconciliation (RosterAdoption), so they merge.
+                    AdoptionResult adoption = RosterAdoption.Adopt(
+                        brandSlug, existing, roster, OverrideApplier.Adoptions(overridesPath, brandSlug));
+                    existing = adoption.Records;
+                    violations.AddRange(adoption.Violations);
+                    loadedRosterRecords[brandSlug] = loaded?.Paints ?? [];
+                    producedRosters[brandSlug] = roster;
+                    int adoptedNow = adoption.Adopted.Values.Sum();
+                    if (adoptedNow > 0 || verbose)
+                    {
+                        Console.WriteLine($"  {brandSlug}: adopted {adoptedNow} archived record(s) into roster releases ("
+                            + string.Join(", ", adoption.Adopted.Select(t => $"{t.Key}: {t.Value}")) + ")");
+                    }
+                }
+                else if (existing.Count(r => !string.IsNullOrWhiteSpace(r.ReleaseKey)) is > 0 and int keyed)
+                {
+                    // A roster-built archive rebuilt from anything else would mint every one of its
+                    // records a second time: the fresh records have no release key to match.
+                    violations.Add($"{brandSlug}: {keyed} archived record(s) carry a release key, so the brand is built "
+                        + "from a roster, and this run has none for it; pass --rosters");
+                }
 
                 (IReadOnlyDictionary<string, string> aliases, ISet<string> retracted) =
                     PaintOverrideAliases.Load(overridesPath, brandSlug);
@@ -555,7 +701,18 @@ internal static class PaintCatalogApp
                 };
 
                 List<PaintRecord> finalRecords;
-                if (authoritativeRun)
+                if (authoritativeRun && pending.Roster is not null)
+                {
+                    // ROSTER BRANDS ARE OUTSIDE THE LIVENESS LEDGER: their status is the roster's,
+                    // decided from GW evidence with a basis and a date, so nothing here may flag or
+                    // reactivate them, and the entries an earlier run left are taken out whole
+                    // (PruneOrphans would keep them: it prunes only what a healthy run did not see).
+                    IReadOnlyList<string> removed = LedgerMaintenance.RemoveSource(ledger, brandSlug);
+                    if (removed.Count > 0)
+                        Console.WriteLine($"  {brandSlug}: {removed.Count} liveness ledger record(s) removed (status comes from its roster)");
+                    finalRecords = reconciled.Records.ToList();
+                }
+                else if (authoritativeRun)
                 {
                     var seenLedgerKeys = reconciled.SeenKeys
                         .Select(k => $"{brandSlug}/{k}").ToHashSet(StringComparer.Ordinal);
@@ -725,15 +882,33 @@ internal static class PaintCatalogApp
             var heldSlugs = archives.Concat(unwritten).Select(a => a.BrandSlug).ToHashSet(StringComparer.Ordinal);
             archives = [.. archives.Select(a => WithLifecycle(a, heldSlugs))];
 
-            // LINEAGE IS CHECKED ACROSS EVERY BRAND THE ARCHIVE WILL HOLD, because a link may name a
-            // paint of another brand.
-            if (idsValid)
-                violations.AddRange(LineageInvariant.Violations([.. archives, .. unwritten]));
+            // A RELABELLED POT IS THE SAME PAINT: the two records of a relabel pair share their
+            // colour (RelabelColours).
+            (archives, int relabelFills) = RelabelColours.Share(archives, unwritten);
+            if (verbose && relabelFills > 0)
+                Console.WriteLine($"Relabel pairs: {relabelFills} record(s) took colour from their partner.");
 
-            // THE ROLE, ID AND LINEAGE INVARIANTS FAIL THE RUN, before a single file is written.
+            // LINEAGE IS LINKED, THEN CHECKED, ACROSS EVERY BRAND THE ARCHIVE WILL HOLD, because a
+            // link may name a paint of another brand. Lineage is stated in ids, so both wait for
+            // every id to pass.
+            if (idsValid)
+            {
+                LineageLinkResult linked = LineageLinker.Link(
+                    archives, unwritten, producedRosters, slug => OverrideApplier.DeclaredSuccessors(overridesPath, slug));
+                archives = linked.Archives;
+                violations.AddRange(linked.Violations);
+                foreach (string note in linked.Notes)
+                    Console.WriteLine($"  {note}");
+                violations.AddRange(LineageInvariant.Violations([.. archives, .. unwritten]));
+            }
+
+            // A BARCODE MAY MOVE BETWEEN RECORDS, NEVER LEAVE THE ARCHIVE (BarcodeConservation).
+            violations.AddRange(BarcodeConservation.Violations(loadedRosterRecords, [.. archives, .. unwritten]));
+
+            // THE INVARIANTS FAIL THE RUN, before a single file is written.
             if (violations.Count > 0)
             {
-                Console.Error.WriteLine($"Error: {violations.Count} violation(s) of the role, id or lineage invariant; nothing was written.");
+                Console.Error.WriteLine($"Error: {violations.Count} violation(s) of the role, id, lineage, adoption or barcode invariant; nothing was written.");
                 foreach (string violation in violations)
                     Console.Error.WriteLine($"  {violation}");
                 return 1;
@@ -770,6 +945,21 @@ internal static class PaintCatalogApp
             // Generate equivalences if requested
             if (generateEquivalences)
             {
+                // The equivalence pass reads the archive exactly as written (relabel colours and
+                // linked lineage included), brand by brand in the order the run met them.
+                Dictionary<string, BrandArchive> written = archives.ToDictionary(a => a.BrandSlug, StringComparer.Ordinal);
+                for (int i = 0; i < allCatalogs.Count; i++)
+                {
+                    if (written.TryGetValue(allCatalogs[i].BrandSlug, out BrandArchive? final))
+                    {
+                        allCatalogs[i] = allCatalogs[i] with
+                        {
+                            PaintCount = final.Paints.Count,
+                            Paints = final.Paints.Select(PaintRecordMapper.ToPaint).ToList(),
+                        };
+                    }
+                }
+
                 if (verbose) Console.WriteLine("Computing paint equivalences (CIEDE2000 Delta E)...");
 
                 var sw = System.Diagnostics.Stopwatch.StartNew();

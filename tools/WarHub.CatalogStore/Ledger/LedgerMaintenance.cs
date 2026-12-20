@@ -43,4 +43,23 @@ public static class LedgerMaintenance
 
         return removed;
     }
+
+    /// <summary>
+    /// Takes one source out of the ledger whole: its <c>Sources</c> entry and every record keyed
+    /// <c>{source}/...</c>. For a source whose records' status no longer comes from liveness at
+    /// all (a paint brand built from a manufacturer roster), which <see cref="PruneOrphans"/> cannot
+    /// do: that only prunes records a healthy run of the source did not see. Returns the removed
+    /// record keys, ordinal-sorted. Mutates <paramref name="ledger"/> in place, like PruneOrphans.
+    /// </summary>
+    public static IReadOnlyList<string> RemoveSource(LivenessLedger ledger, string source)
+    {
+        string prefix = source + "/";
+        List<string> removed = [.. ledger.Records.Keys
+            .Where(key => key.StartsWith(prefix, StringComparison.Ordinal))
+            .Order(StringComparer.Ordinal)];
+        foreach (string key in removed)
+            ledger.Records.Remove(key);
+        ledger.Sources.Remove(source);
+        return removed;
+    }
 }
