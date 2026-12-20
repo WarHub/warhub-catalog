@@ -4,13 +4,19 @@ The three hazards under test are the ones measured in
 `docs/research/2026-07-22-gw-trade-barcode-retrieval.md` SS4.2 -- each would silently corrupt data
 rather than fail loudly, which is why they get dedicated tests:
 
-1. GW's 12-digit INTERNAL codes parse as valid UPC-A and would be stored as retail barcodes.
+1. GW's 12-digit INTERNAL codes parse as valid UPC-A and would be stored as retail barcodes. (A
+   12-digit value with GW's own GS1 prefix is a barcode whose check digit was dropped, and gets
+   it back -- addendum A.)
 2. 14-digit `Barcode (6-Pack)` values are GTIN-14 case codes, not retail barcodes.
 3. The media API degrades to an empty-assets HTTP 200 under load instead of returning 429, which
    makes a paginator silently under-report and still pass its contract.
+
+Every price in these fixtures is fake: retail prices are repeated digits (4.44, 111.11) and the
+dealer prices sitting beside them are 9xx.99, so a dealer price showing up anywhere is unmistakable.
 """
 import collections
 import datetime as dt
+import json
 
 import pytest
 
@@ -18,15 +24,23 @@ from warhub_acquisition.acquire.client import FetchError
 from warhub_acquisition.acquire.strategies.gw_trade_sheets import (
     _clean_ean,
     _fetch_page,
-    _volume_ml,
-    _is_discontinued,
     _merge,
     _read_sheet,
     _release_date_is_future,
     _select_workbooks,
-    _sheet_role,
+    _volume_ml,
 )
 from warhub_acquisition.models.observation import Observation
+
+
+def _check(body: str) -> str:
+    """A GS1 check digit, computed here independently of the module under test."""
+    total = sum(int(d) * (3 if i % 2 == 0 else 1) for i, d in enumerate(reversed(body)))
+    return str((10 - total % 10) % 10)
+
+
+def _ean(body12: str) -> str:
+    return body12 + _check(body12)
 
 
 def _obs(**kwargs):
@@ -137,7 +151,7 @@ def test_empty_assets_at_genuine_end_is_not_an_error():
 
 def test_future_release_date_is_dropped():
     """Policy, not data quality: GW's Trade Terms name product release dates and unreleased product
-    info as Confidential Information, so not-yet-released rows never enter the catalog."""
+    info as Confidential Information, so a not-yet-released row is not published until it ships."""
     row = {"Release Date": dt.datetime(2026, 8, 8)}
     assert _release_date_is_future(row, "2026-07-22") is True
 
@@ -213,60 +227,42 @@ def test_rows_finds_china_header_under_multi_cell_banner():
 # --- workbook selection ------------------------------------------------------------------------
 
 
-EXCLUDE = ["(?i)price", "价格", "(?i)planogram", "(?i)packaging"]
-
-
-def test_select_workbooks_takes_every_spreadsheet_a_title_pattern_does_not_exclude():
-    """Selection is by EXCLUSION now. The allow-list it replaced missed `Insert_Delete_25.09.2026`
-    (no longer `InsertDelete`), the Tone Pro workbook (no pattern named it) and every
-    Chinese-titled re-upload -- each skipped without a sound. A non-spreadsheet is not listed."""
+def test_every_listed_spreadsheet_is_selected_and_nothing_else():
+    """No title or file name decides what is fetched: the price lists, the planograms and the
+    packaging list are downloaded like every other spreadsheet, and judged by their sheets. The
+    file-name allow-list this replaced missed `Insert_Delete_25.09.2026` (no longer
+    `InsertDelete`), the Tone Pro workbook and every Chinese-titled re-upload, each without a
+    sound. A legacy `.xls` is selected too (its bytes decide it is a format openpyxl does not
+    read); a PDF is not a spreadsheet and is not listed."""
     assets = {
         "https://x/assets/2025/04/Individual Barcodes April 2025__1.xlsx": {
             "file_name": "Individual Barcodes April 2025__1.xlsx"
         },
-        "https://x/assets/2026/05/InsertDelete18.05.2026.xlsx": {
-            "file_name": "InsertDelete18.05.2026.xlsx"
-        },
+        "https://x/assets/2026/05/InsertDelete18.05.2026.xlsx": {"file_name": "InsertDelete18.05.2026.xlsx"},
         "https://x/assets/2026/06/P20 Planogram.xlsx": {"file_name": "P20 Planogram.xlsx"},
+        "https://x/assets/2026/06/Codes UK.xls": {"file_name": "Codes UK.xls"},
         "https://x/assets/2026/06/Trade Terms.pdf": {"file_name": "Trade Terms.pdf"},
         "https://x/assets/2026/06/独立条形码 2025年4月_1.xlsx": {"file_name": "独立条形码 2025年4月_1.xlsx"},
-        "https://x/assets/2026/08/中国价格调整 - 2026年9月__1.xlsx": {"file_name": "中国价格调整 - 2026年9月__1.xlsx"},
-        "https://x/assets/2026/09/Warhammer Tone Pro Codes and Barcodes (individual, RoW).xlsx": {
-            "file_name": "Warhammer Tone Pro Codes and Barcodes (individual, RoW).xlsx"
-        },
+        "https://x/assets/2026/08/中国价格调整 - 2026年9月__1.xlsx": {"file_name": "中国价格调整 - 2026年9月__1.xlsx",
+                                                                  "title": "中国价格调整 - 2026年9月"},
         "https://x/assets/2026/10/Insert_Delete_25.09.2026.xlsx": {"file_name": "Insert_Delete_25.09.2026.xlsx"},
         "https://x/assets/2026/10/WARHAMMER TONE PRO PRICES UK.xlsx": {"file_name": "WARHAMMER TONE PRO PRICES UK.xlsx"},
     }
-    selected, inventory = _select_workbooks(assets, EXCLUDE)
+    selected, inventory = _select_workbooks(assets)
 
     assert [a["file_name"] for _u, a in selected] == [
         "Individual Barcodes April 2025__1.xlsx",
         "InsertDelete18.05.2026.xlsx",
+        "Codes UK.xls",
+        "P20 Planogram.xlsx",
         "独立条形码 2025年4月_1.xlsx",
-        "Warhammer Tone Pro Codes and Barcodes (individual, RoW).xlsx",
+        "中国价格调整 - 2026年9月__1.xlsx",
         "Insert_Delete_25.09.2026.xlsx",
+        "WARHAMMER TONE PRO PRICES UK.xlsx",
     ]  # file_url order: the upload month decides which workbook a first-wins merge keeps
-    excluded = {e["fileName"]: e["reason"] for e in inventory.values() if e.get("status") == "excluded"}
-    assert excluded == {
-        "P20 Planogram.xlsx": "title matches (?i)planogram",
-        "中国价格调整 - 2026年9月__1.xlsx": "title matches 价格",
-        "WARHAMMER TONE PRO PRICES UK.xlsx": "title matches (?i)price",
-    }
-    assert "https://x/assets/2026/06/Trade Terms.pdf" not in inventory
-    assert list(inventory) == sorted(inventory)
-
-
-def test_title_exclusion_reads_the_asset_title_and_ignores_case():
-    """A file name can hide what the listing's title says, and `PRICES` must not slip past a
-    pattern written in lower case: an exclusion names a kind of file, however GW spells it."""
-    assets = {
-        "https://x/assets/2026/10/export_1.xlsx": {"file_name": "export_1.xlsx", "title": "ANZ Price Changes"},
-        "https://x/assets/2026/10/PRICES.xlsx": {"file_name": "PRICES.xlsx"},
-    }
-    selected, inventory = _select_workbooks(assets, ["price"])
-
-    assert selected == []
-    assert inventory["https://x/assets/2026/10/export_1.xlsx"]["title"] == "ANZ Price Changes"
+    assert list(inventory) == [url for url, _a in selected]
+    assert all("status" not in entry for entry in inventory.values())  # decided by the run, not the listing
+    assert inventory["https://x/assets/2026/08/中国价格调整 - 2026年9月__1.xlsx"]["title"] == "中国价格调整 - 2026年9月"
 
 
 # --- cross-workbook merge ----------------------------------------------------------------------
@@ -282,27 +278,150 @@ def test_merge_keeps_price_from_the_workbook_that_has_one():
     assert _merge(unpriced, priced).priceGbp == 25.0
 
 
-def test_insertions_row_does_not_revive_a_deleted_product():
-    """The trap: `Insertions` means "entered the range on date X", NOT "currently sold".
-
-    1,683 codes (measured 2026-07-22) appear in BOTH Insertions and Deletions -- added, later
-    withdrawn, genuinely discontinued. An earlier version of this strategy treated any
-    non-archived sighting as evidence of currency and silently revived all of them, halving the
-    discontinued count from 2,658 to 1,216.
-    """
-    assert _is_discontinued({"withdrawn", "historical"}) is True
+# --- withdrawal: the register's dates decide `archived` -----------------------------------------
 
 
-def test_current_range_listing_does_revive_a_deleted_product():
-    """Presence in a CURRENT range sheet (Trade Direct Range, paint sheets) legitimately overrides
-    a stale Deletions row -- that is a genuine re-introduction."""
-    assert _is_discontinued({"withdrawn", "current"}) is False
+def _withdrawn(events, undated=()):
+    from warhub_acquisition.acquire.strategies.gw_trade_sheets import _withdrawals
+
+    return _withdrawals(events, set(undated))
 
 
-def test_never_deleted_is_not_discontinued():
-    assert _is_discontinued({"historical"}) is False
-    assert _is_discontinued({"current"}) is False
-    assert _is_discontinued(set()) is False
+def test_a_code_is_withdrawn_when_its_latest_stop_is_later_than_its_latest_start():
+    """1,683 codes (measured 2026-07-22) appear in BOTH Insertions and Deletions: added, later
+    withdrawn, genuinely discontinued. An Insertions row says when a code entered the range, not
+    that it is still sold, so only the dates decide: a deletion after the last insertion withdraws
+    the code, an insertion after the last deletion brings it back."""
+    events = [
+        {"event": "insert", "unitCode": "A", "date": "2021-01-04"},
+        {"event": "delete", "unitCode": "A", "date": "2023-05-01"},   # added, then withdrawn
+        {"event": "delete", "unitCode": "B", "date": "2021-11-01"},
+        {"event": "insert", "unitCode": "B", "date": "2021-11-08"},   # withdrawn, then re-inserted
+        {"event": "insert", "unitCode": "C", "date": "2024-02-05"},
+        {"event": "delete", "unitCode": "C", "date": "2024-02-05"},   # same day: not LATER than the start
+        {"event": "delete", "unitCode": "D", "date": "2020-09-28"},   # deleted, never inserted in the register
+    ]
+    assert _withdrawn(events) == {"A": "2023-05-01", "D": "2020-09-28"}
+
+
+def test_a_code_change_withdraws_its_old_side_and_starts_its_new_side():
+    """A recode moves a product off one code and onto another. Before 2026-12-20 only a Deletions
+    row withdrew anything, so 62 codes recoded away came out live (measured over the 41 listed
+    spreadsheets). A half row on its own says the same for its one side."""
+    events = [
+        {"event": "insert", "unitCode": "OLD", "date": "2021-05-10"},
+        {"event": "recode", "unitCode": "NEW", "oldUnitCode": "OLD", "date": "2026-05-22"},
+        {"event": "insert", "unitCode": "GONE", "date": "2020-01-06"},
+        {"event": "recode-from", "unitCode": "GONE", "date": "2026-03-09"},
+        {"event": "delete", "unitCode": "BACK", "date": "2025-01-06"},
+        {"event": "recode-to", "unitCode": "BACK", "date": "2026-03-09"},
+    ]
+    assert _withdrawn(events) == {"OLD": "2026-05-22", "GONE": "2026-03-09"}
+
+
+def test_an_undated_deletion_withdraws_only_a_code_nothing_started():
+    """Older extracts carry undated Deletions rows. Such a row is a stop before every dated start."""
+    events = [{"event": "insert", "unitCode": "STARTED", "date": "2022-01-03"}]
+    assert _withdrawn(events, undated={"STARTED", "NEVER"}) == {"NEVER": ""}
+
+
+def test_pack_lines_count_for_their_unit_code():
+    """Every paint row in every register is a pack line (`…06` + a case GTIN): it is what the
+    register says about the unit code."""
+    events = [
+        {"event": "insert", "unitCode": "P", "packSuffix": "06", "date": "2019-06-03"},
+        {"event": "delete", "unitCode": "P", "packSuffix": "06", "date": "2022-06-13"},
+    ]
+    assert _withdrawn(events) == {"P": "2022-06-13"}
+
+
+@pytest.mark.parametrize(
+    "workbook,expected",
+    [
+        ("China Order Form - 中国订单表格 - 03.08.2026.xlsx", "2026-08-03"),
+        ("China Order Form - 中国订单表格 - 17.08.2026__1.xlsx", "2026-08-17"),
+        ("Trade Direct Range - Sterling.xlsx", "9999-12-31"),
+        ("WH Colour Codes and Barcodes__1.xlsx", "9999-12-31"),
+        ("Order Form 31.02.2026.xlsx", "9999-12-31"),  # not a date
+    ],
+)
+def test_a_listing_is_dated_by_the_date_its_file_name_names(workbook, expected):
+    from warhub_acquisition.acquire.strategies.gw_trade_sheets import _listing_date
+
+    assert _listing_date(workbook) == expected
+
+
+def test_a_listing_keeps_a_code_current_only_over_a_withdrawal_no_later_than_itself():
+    """A range listing says GW sells the code -- as of the listing. An undated one (the Trade
+    Direct Range) is taken as current; a dated one (a weekly China Order Form) does not outlive a
+    withdrawal made after it: 52 of the 102 withdrawn codes an order form listed were withdrawn 4
+    to 42 days after the newest form that names them (2026-12-20)."""
+    from warhub_acquisition.acquire.strategies.gw_trade_sheets import _is_archived
+
+    withdrawals = {"RELISTED": "2026-07-01", "STALE": "2026-08-14", "RANGE": "2026-08-14", "UNLISTED": "2026-01-05"}
+    listed = {"RELISTED": "2026-08-03", "STALE": "2026-08-03", "RANGE": "9999-12-31", "CURRENT": "2026-08-03"}
+    assert {code: _is_archived(code, withdrawals, listed) for code in
+            ("RELISTED", "STALE", "RANGE", "UNLISTED", "CURRENT", "NEVER-SEEN")} == {
+        "RELISTED": False, "STALE": True, "RANGE": False, "UNLISTED": True, "CURRENT": False, "NEVER-SEEN": False}
+
+
+def _replay(tmp_path, rows, run_date="2026-12-20"):
+    from warhub_acquisition.acquire.strategies.gw_trade_sheets import _write_snapshot, gw_trade_sheets_strategy
+    from warhub_acquisition.models.descriptor import SourceDescriptor
+
+    path = tmp_path / "snapshot" / "sheets.jsonl"
+    _write_snapshot(path, rows)
+    descriptor = SourceDescriptor(id="mfr-gw-trade", kind="manufacturer", strategy="gw-trade-sheets",
+                                  scope={"manufacturer": "Games Workshop"})
+    context = _gw_context(snapshot_dir=path.parent, from_snapshot=True, run_date=run_date)
+    result = gw_trade_sheets_strategy(descriptor, None, {}, context)
+    return {o.key: o for o in result.observations}, result
+
+
+def test_a_unit_barcode_list_does_not_keep_a_code_the_register_recoded_away(tmp_path):
+    """THE 2026-12-20 BLOCKER. `独立条形码 2025年4月_1` (the April 2025 unit-barcode list) has no
+    register title, so the title rule called it a current listing and kept 203 withdrawn codes
+    live -- among them the 12 synthetic brushes 99199999066-070 and 073-079, recoded in 2026. The
+    list still gives the retired code its barcode, on an archived record."""
+    brush_new = _ean("501192127999")
+    by_key, _result = _replay(tmp_path, [
+        ("独立条形码 2025年4月_1.xlsx", "Brushes", "unit-barcodes", {
+            "Range": "Brushes", "PRODUCT NAME": "SYNTHETIC BASE BRUSH (SMALL)", "Unit Code": "99199999066",
+            "Barcode (Single)": "5011921104680"}),
+        ("Insert_Delete_25.09.2026.xlsx", "Insertions", "register-insert", {
+            "Product Code": "99199999066", "Description": "SYNTHETIC BASE BRUSH (SMALL)", "SS Code": "63-04",
+            "Barcode": "5011921104680", "Date": "2021-05-10"}),
+        ("Insert_Delete_25.09.2026.xlsx", "Code Changes", "code-changes", {
+            "New Product Code": "99199999166", "Old Product Code": "99199999066",
+            "Description": "WARHAMMER PRO: BASE BRUSH (SMALL)", "New SS Code": "63-04", "Old SS Code": "63-04",
+            "New Barcode": brush_new, "Old Barcode": "5011921104680", "Date": "2026-05-22"}),
+    ])
+
+    retired = by_key["mfr-gw-trade:99199999066"]
+    assert (retired.archived, retired.ean) == (True, "5011921104680")
+    assert by_key["mfr-gw-trade:99199999166"].archived is False
+
+
+def test_an_order_form_listing_decides_against_the_register_by_date(tmp_path):
+    form = "China Order Form - 中国订单表格 - 03.08.2026.xlsx"
+    by_key, result = _replay(tmp_path, [
+        (form, "03.08.2026", "china-order-form", {
+            "Product Code": "99120202075", "Short Code": "86-50", "Description (ENG)": "CITIES OF SIGMAR: MALLUS",
+            "Category (ENG)": "AOS - Order - Cities of Sigmar", "Barcode": "5011921252848"}),
+        (form, "03.08.2026", "china-order-form", {
+            "Product Code": "99120204035", "Short Code": "92-12", "Description (ENG)": "SYLVANETH: DRYADS",
+            "Category (ENG)": "AOS - Order - Sylvaneth", "Barcode": "5011921179398"}),
+        ("Insert_Delete_25.09.2026.xlsx", "Deletions", "register-delete", {
+            "Product Code": "99120202075", "Description": "CITIES OF SIGMAR: MALLUS", "Barcode": "5011921252848",
+            "Date": "2026-07-01"}),   # withdrawn before the form: listed again, so current
+        ("Insert_Delete_25.09.2026.xlsx", "Deletions", "register-delete", {
+            "Product Code": "99120204035", "Description": "SYLVANETH: DRYADS", "Barcode": "5011921179398",
+            "Date": "2026-08-14"}),   # withdrawn after the form: the form is stale
+    ])
+
+    assert by_key["mfr-gw-trade:99120202075"].archived is False
+    assert by_key["mfr-gw-trade:99120204035"].archived is True
+    assert (result.stats["discontinued"], result.stats["withdrawn_relisted"]) == (1, 1)
 
 
 def test_unknown_vendor_name_fails_loudly():
@@ -319,32 +438,23 @@ def test_unknown_vendor_name_fails_loudly():
         kind="manufacturer",
         strategy="gw-trade-sheets",
         baseUrl="https://trade.games-workshop.com",
-        scope={"manufacturer": "Not A Real Vendor", "excludeTitlePatterns": EXCLUDE},
+        scope={"manufacturer": "Not A Real Vendor"},
     )
     context = AcquireContext(taxonomy=Taxonomy(manufacturers={}), mappings={}, run_date="2026-07-22")
     with pytest.raises(ValueError, match="not a known vendor name"):
         gw_trade_sheets_strategy(descriptor, _FakeClient({}), {}, context)
 
 
-@pytest.mark.parametrize(
-    "title,role",
-    [
-        ("Deletions", "withdrawn"),
-        ("deletions", "withdrawn"),
-        ("Insertions", "historical"),
-        ("Code Changes", "historical"),
-        ("Sheet1", "current"),
-        ("Paints", "current"),
-        ("Brushes", "current"),
-    ],
-)
-def test_sheet_roles(title, role):
-    assert _sheet_role(title) == role
-
-
 def test_merge_unions_hints():
-    merged = _merge(_obs(hints={"sscCode": "70-863"}), _obs(hints={"tradeCategory": "BS:A"}))
-    assert merged.hints == {"sscCode": "70-863", "tradeCategory": "BS:A"}
+    merged = _merge(_obs(hints={"sscCode": "70-863"}), _obs(hints={"tradeModule": "BS:A"}))
+    assert merged.hints == {"sscCode": "70-863", "tradeModule": "BS:A"}
+
+
+def test_merge_folds_a_dict_hint_key_by_key_and_the_earlier_value_wins():
+    """`rrp` collects one retail price per currency from several price lists; a later list fills
+    a currency the earlier ones lacked and never replaces one they gave."""
+    merged = _merge(_obs(hints={"rrp": {"CNY": 155.55, "AUD": 7.77}}), _obs(hints={"rrp": {"AUD": 9.99, "NZD": 8.88}}))
+    assert merged.hints == {"rrp": {"AUD": 7.77, "CNY": 155.55, "NZD": 8.88}}
 
 
 # --- re-coding lineage (Code Changes sheet) ---------------------------------------------------
@@ -397,11 +507,82 @@ def test_row_hints_are_verbatim_and_carry_no_category_stamp():
     from warhub_acquisition.acquire.strategies.gw_trade_sheets import _row_hints
 
     hints = _row_hints(
-        {"SSC": "27-19", "Range": "BS:A", "SIZE": "18ml"}, "Paint", "C:NIGHTHAUNT GLOOM 18ML ROW X6"
+        {"SSC": "27-19", "Range": "BS:A", "SIZE": "18ml", "Type": "ROW"}, "Paint", "C:NIGHTHAUNT GLOOM 18ML ROW X6",
+        "rebrand-map",
     )
-    assert hints == {"sscCode": "27-19", "tradeCategory": "BS:A", "sheets": ["Paint"], "volumeMl": 18}
-    assert "category" not in _row_hints({"Trade range": "Paint - WH Colour - Base"}, "Sheet1", "X")
-    assert "sheets" not in _row_hints({"Trade range": "Spray - Colour"}, "  ", "X")
+    assert hints == {"sscCode": "27-19", "tradeModule": "BS:A", "tradeType": "ROW", "sheets": ["Paint"],
+                     "volumeMl": 18}
+    assert "category" not in _row_hints({"Category (ENG)": "Paint - WH Colour - Base"}, "Sheet1", "X", "trade-range")
+    assert "sheets" not in _row_hints({"Category (ENG)": "Spray - Colour"}, "  ", "X", "trade-range")
+
+
+@pytest.mark.parametrize("column", ["Module", "Trade range"])
+def test_a_shelf_module_column_is_a_module_never_a_category(column):
+    """`Module` (25.09.2026) and `Trade range` (earlier registers; 18.05's Code Changes spells it
+    `Trade Range`) hold shelf-fixture codes: 2,063 of the 2,114 Deletions rows' and all 1,546
+    Insertions rows' values in the committed extract were BS:A / E:P210-style codes (2026-12-20)."""
+    from warhub_acquisition.acquire.strategies.gw_trade_sheets import _row_hints
+
+    hints = _row_hints({column: "E:P210"}, "Insertions", "L: TROLLSLAYER ORANGE 12ML ROW X6", "register-insert")
+    assert hints["tradeModule"] == "E:P210"
+    assert "tradeCategory" not in hints
+
+
+def test_a_unit_barcode_lists_range_is_its_category():
+    """On the unit-barcode list `Range` IS a range (`Paint - WH Colour - Layer`); on the rebrand
+    map it is a fixture code. The sheet's kind decides which."""
+    from warhub_acquisition.acquire.strategies.gw_trade_sheets import _row_hints
+
+    assert _row_hints({"Range": "Paints"}, "Paints", "X", "unit-barcodes")["tradeCategory"] == "Paints"
+    assert "tradeCategory" not in _row_hints({"Range": "E:P360"}, "Paint", "X", "rebrand-map")
+
+
+@pytest.mark.parametrize(
+    "race,category",
+    [
+        ("AOS - Destruction - Ogor Mawtribes", "AOS - Destruction - Ogor Mawtribes"),
+        ("Necromunda - Goliath", "Necromunda - Goliath"),  # the China Order Form has 98 two-part values
+        ("  40K -  Generic ", "40K - Generic"),
+        ("Hobby", None),
+        ("AOS - ", None),
+        ("", None),
+    ],
+)
+def test_race_is_a_category_when_it_has_the_china_order_forms_shape(race, category):
+    from warhub_acquisition.acquire.strategies.gw_trade_sheets import _row_hints
+
+    hints = _row_hints({"Race": race, "System": "Age Of Sigmar"}, "Export", "X", "price-changes-anz")
+    assert hints.get("tradeCategory") == category
+    assert hints["tradeSystem"] == "Age Of Sigmar"
+
+
+def test_a_category_column_outranks_race():
+    from warhub_acquisition.acquire.strategies.gw_trade_sheets import _row_hints
+
+    hints = _row_hints({"Category (ENG)": "AOS - Order - Sylvaneth", "Race": "AOS - Order - Stormcast"}, "S", "X",
+                       "price-changes-anz")
+    assert hints["tradeCategory"] == "AOS - Order - Sylvaneth"
+
+
+@pytest.mark.parametrize(
+    "unit,pack,gtin,expected",
+    [
+        ("99189961266", "9918996126606", "99189961266060", {"packCode": "9918996126606", "caseGtin": "99189961266060"}),
+        ("99189961266", 9918996126606.0, None, {"packCode": "9918996126606"}),  # a float cell
+        ("99189961266", "9918996126606", "99189961266061", {"packCode": "9918996126606"}),  # check digit fails
+        # GW's paint workbooks hyphenate a barcode before its check digit, as on their unit barcodes
+        ("99189961266", "9918996126606", "9918996126606-0", {"packCode": "9918996126606", "caseGtin": "99189961266060"}),
+        ("99189961266", None, "99189961266060", {"packCode": "9918996126606", "caseGtin": "99189961266060"}),
+        ("99189961266", "9918995130106", "99189951301061", {}),  # another unit's pack
+        ("99189961266", "99189961266", None, {}),  # not a pack code
+    ],
+)
+def test_a_pack_column_becomes_pack_hints_on_its_unit_only(unit, pack, gtin, expected):
+    """`caseGtin` only when it is the pack code plus a valid GS1 check digit (spec 1.4) -- the
+    anatomy of 337 of 337 pack rows in GW's China price file."""
+    from warhub_acquisition.acquire.strategies.gw_trade_sheets import _pack_hints
+
+    assert _pack_hints(unit, pack, gtin) == expected
 
 
 def test_merge_unions_list_hints():
@@ -409,7 +590,7 @@ def test_merge_unions_list_hints():
     both tabs; scalar hints keep the first value as before."""
     merged = _merge(
         _obs(hints={"sheets": ["Sheet1"], "tradeCategory": "Paint - WH Colour - Base"}),
-        _obs(hints={"sheets": ["Paint", "Sheet1"], "tradeCategory": "BS:A"}),
+        _obs(hints={"sheets": ["Paint", "Sheet1"], "tradeCategory": "Paints"}),
     )
     assert merged.hints == {"sheets": ["Sheet1", "Paint"], "tradeCategory": "Paint - WH Colour - Base"}
 
@@ -497,8 +678,8 @@ def test_predecessor_is_absent_on_sheets_without_old_columns():
 
 
 def test_future_dated_code_change_keeps_the_pair_but_drops_the_date():
-    """Dates are ingestable EXCEPT forward-looking ones -- the same policy gate that excludes
-    unreleased products. The renumbering itself is still a fact; only the date is withheld."""
+    """Dates are ingestable EXCEPT forward-looking ones -- the same policy gate that holds back
+    unreleased products. The renumbering itself is still a fact; only the date is not published."""
     from warhub_acquisition.acquire.strategies.gw_trade_sheets import _predecessor
 
     code, barcode, changed, _ = _predecessor(
@@ -520,29 +701,21 @@ def test_change_date_lands_on_the_supersedes_entry():
     ]
 
 
-def test_select_workbooks_excludes_legacy_xls():
-    """openpyxl cannot read BIFF .xls; excluding it at selection makes that a deliberate choice
-    rather than a parse failure counted against the run -- and the inventory still names it."""
-    assets = {"https://x/a/Codes UK.xls": {"file_name": "Codes UK.xls"}}
-    selected, inventory = _select_workbooks(assets, EXCLUDE)
-
-    assert selected == []
-    assert inventory["https://x/a/Codes UK.xls"]["status"] == "excluded"
-    assert "xls" in inventory["https://x/a/Codes UK.xls"]["reason"]
-
-
 # --- phase 6: the committed normalized extract -------------------------------------------------
 
 
-def test_extract_keeps_only_consumed_columns_and_never_wholesale_pricing():
-    """The snapshot is a NORMALIZED EXTRACT, not a copy of the workbook. GW's wholesale
-    `Trade Price`/`Cost` columns sit next to the retail data we publish and must never reach git."""
+def test_extract_keeps_only_consumed_columns_and_never_a_dealer_price():
+    """The snapshot is a NORMALIZED EXTRACT, not a copy of the workbook. GW's wholesale `Trade
+    Price` / `Cost` and the price lists' dealer columns sit next to the retail data we publish and
+    are not published, in evidence or in git."""
     from warhub_acquisition.acquire.strategies.gw_trade_sheets import _extract
 
     row = {
         "Product Code": "99120204035", "Description": "SYLVANETH: DRYADS",
         "Barcode (Single)": "5011921179398", "UKR": 30.0, "Category (ENG)": "AOS - Sylvaneth",
         "Trade Price": 15.0, "Cost": 9.5, "Qty Per Case": 6, "": None, "Blank Column": "",
+        "OZD(GST EXCLUSIVE)": 911.99, "NEW OZD(GST EXCLUSIVE)": 922.99, "Current CNB": 955.99, "New CNB": 966.99,
+        "Price Pack Without Discount GBD": 988.99, "AU Wholesale GST EXCLUSIVE (pack price)": 922.99,
     }
     assert _extract(row) == {
         "Product Code": "99120204035",
@@ -551,6 +724,18 @@ def test_extract_keeps_only_consumed_columns_and_never_wholesale_pricing():
         "UKR": 30.0,
         "Category (ENG)": "AOS - Sylvaneth",
     }
+
+
+def test_extract_stores_identifier_cells_as_digit_strings():
+    """GW's 25.09.2026 register writes codes and barcodes as floats; the extract must not."""
+    from warhub_acquisition.acquire.strategies.gw_trade_sheets import _extract
+
+    row = {"Product Code": 99120202075.0, "Barcode": 5011921252848.0, "Pack SKU": 9918996126606,
+           "SS Code": "86-50", "Qty in Pack": 6}
+    assert _extract(row, "register-insert") == {"Product Code": "99120202075", "Barcode": "5011921252848",
+                                                "Pack SKU": "9918996126606", "SS Code": "86-50"}
+    # a pack quantity is read on the price lists only; elsewhere `Qty` may be an order quantity
+    assert _extract(row, "price-changes-anz")["Qty in Pack"] == 6
 
 
 def test_extracted_dates_round_trip_through_the_same_date_reader():
@@ -585,21 +770,30 @@ def test_snapshot_round_trip_preserves_row_order(tmp_path):
     assert stats["workbooks"] == 2
 
 
-def test_a_snapshot_line_written_before_kinds_existed_takes_its_kind_from_the_title(tmp_path):
-    """The committed extract predates the `kind` field. Its register lines must still replay as
-    register rows -- the register sidecar is rebuilt from them -- and every other line still
-    replays, with no kind, exactly as it always did."""
+def test_a_snapshot_line_written_before_kinds_existed_takes_its_kind_from_its_sheet(tmp_path):
+    """The committed extract predates the `kind` field. A register line takes its kind from its
+    title; any other line from the columns its sheet's rows hold together, exactly as a live
+    header would decide it. A sheet that matches no kind today replays as no kind, and the run
+    skips it -- a live run would not read it either."""
     from warhub_acquisition.acquire.strategies.gw_trade_sheets import _snapshot_rows
 
     path = tmp_path / "sheets.jsonl"
     path.write_text(
         '{"row":{"Product Code":"1"},"sheet":"Deletions","workbook":"InsertDelete18.05.2026.xlsx"}\n'
         '{"row":{"New Product Code":"2"},"sheet":"Code Changes","workbook":"InsertDelete18.05.2026.xlsx"}\n'
-        '{"row":{"Unit Code":"3"},"sheet":"Paints","workbook":"Individual Barcodes April 2025__1.xlsx"}\n',
+        '{"row":{"Unit Code":"3"},"sheet":"Paints","workbook":"Individual Barcodes April 2025__1.xlsx"}\n'
+        '{"row":{"Barcode (Single)":"5011921252848","Unit Code":"4"},"sheet":"Paints",'
+        '"workbook":"Individual Barcodes April 2025__1.xlsx"}\n'
+        '{"row":{"Product Name":"X","Individual Code":"5","Barcode":"5011921252848"},"sheet":"Hobby",'
+        '"workbook":"WH Colour Codes and Barcodes__1.xlsx"}\n'
+        '{"row":{"Unit Code":"6"},"sheet":"Stock","workbook":"Stock.xlsx"}\n',
         encoding="utf-8",
     )
-    kinds = [kind for _wb, _sheet, kind, _row in _snapshot_rows(path, collections.defaultdict(int))]
-    assert kinds == ["register-delete", "code-changes", None]
+    replayed = list(_snapshot_rows(path, collections.defaultdict(int)))
+    assert [kind for _wb, _sheet, kind, _row in replayed] == [
+        "register-delete", "code-changes", "unit-barcodes", "unit-barcodes", "rebrand-hobby", None]
+    # column names are read as a live header's are: the Hobby tab's `Product Name` is `PRODUCT NAME`
+    assert replayed[4][3] == {"PRODUCT NAME": "X", "Individual Code": "5", "Barcode": "5011921252848"}
 
 
 def test_missing_snapshot_says_how_to_create_one(tmp_path):
@@ -632,7 +826,7 @@ def test_replay_from_snapshot_rebuilds_observations_and_lineage_with_no_network(
         slug="games-workshop", name="Games Workshop", codePattern=r"\d{11}")})
     descriptor = SourceDescriptor(
         id="mfr-gw-trade", kind="manufacturer", strategy="gw-trade-sheets",
-        scope={"manufacturer": "Games Workshop", "excludeTitlePatterns": EXCLUDE},
+        scope={"manufacturer": "Games Workshop"},
     )
     context = AcquireContext(
         taxonomy=taxonomy, mappings={}, run_date="2026-07-30",
@@ -649,7 +843,8 @@ def test_replay_from_snapshot_rebuilds_observations_and_lineage_with_no_network(
     ]
     # the retired code's own row still lands, still carrying its own barcode
     assert by_key["mfr-gw-trade:99120204012"].ean == "5011921062164"
-    assert by_key["mfr-gw-trade:99120204012"].archived is True  # Deletions-only -> withdrawn
+    assert by_key["mfr-gw-trade:99120204012"].archived is True  # recoded away on 2024-06-03
+    assert by_key["mfr-gw-trade:99120204035"].archived is False
     assert result.stats["workbooks"] == 1
     # a replay must never rewrite the file it just read
     assert "snapshot_rows" not in result.stats
@@ -810,13 +1005,13 @@ def test_old_ssc_column_is_kept_in_the_extract_before_anything_reads_it():
 # --- number cells that arrive as floats (the 25.09.2026 register) -------------------------------
 
 
-def _xlsx(sheets, scientific=()):
+def _xlsx(sheets, scientific=(), hidden=()):
     """A real .xlsx payload, written by openpyxl and read back through it.
 
     Integers listed in `scientific` are stored the way GW's 25.09.2026 register stores its number
     cells, `<v>5.011921270095E12</v>`. openpyxl reads that form back as a float, but never writes
     it (an integral float goes out as `<v>5011921270095</v>` and comes back an int), so the sheet
-    XML is rewritten after the save.
+    XML is rewritten after the save. Sheets named in `hidden` are saved hidden, as T150's are.
     """
     import io
     import zipfile
@@ -827,6 +1022,8 @@ def _xlsx(sheets, scientific=()):
     book.remove(book.active)
     for title, rows in sheets.items():
         sheet = book.create_sheet(title)
+        if title in hidden:
+            sheet.sheet_state = "hidden"
         for row in rows:
             sheet.append(list(row))
     buffer = io.BytesIO()
@@ -882,7 +1079,7 @@ def test_a_scientific_notation_number_cell_comes_back_a_float_and_still_parses()
 
 # --- sheet kinds: every header GW has used, verbatim --------------------------------------------
 
-# (sheet title, header as `_read_sheet` returns it, kind). The register, Tone Pro and Chinese
+# (sheet title, header as GW writes it, kind). The register, Tone Pro, Chinese and price-list
 # headers are copied from the workbooks themselves (probe 2026-12-20; 18.05's from its snapshot
 # rows and `_predecessor`'s docstring); Trade Direct Range and the China Order Form, which the
 # listing no longer serves or whose layout varies by week, from the column sets in
@@ -908,15 +1105,28 @@ _REAL_HEADERS = [
     ("Sheet1", ["Product Code", "Description", "Barcode", "Release Date", "Weight", "UKR"], "trade-range"),
     ("20.07.2026", ["Release Date (China)", "Product Code", "Short Code", "Description (ENG)", "Category (ENG)",
                     "Barcode", "RRP", "Trade Price", "Qty in Pack", "Release Date (Global)"], "china-order-form"),
+    ("Export", ["Release Date (Last 4 Weeks)", "Module", "System", "Race", "SS Code", "Product Code", "Order",
+                "Qty in Pack", "Barcode", "OZD(GST EXCLUSIVE)", "OLD OZ MRP", "NEW OZD(GST EXCLUSIVE)", "NEW OZ MRP",
+                "OLD NZD(GST EXCLUSIVE)", "OLD NZ MRP", "NEW NZD(GST EXCLUSIVE)", "NEW NZ MRP"], "price-changes-anz"),
+    ("Sheet1", ["SS Code", "Product Code", "Description", "Barcode", "Qty", "Current CNR", "Current CNB", "New CNR",
+                "New CNB"], "price-changes-china"),
+    ("Sheet1", ["Product Code", "Description", "Pots per Pack", "Global Release Date", "SS Code",
+                "Price Pack Without Discount GBD", "New UK RRP 1 Pot"], "price-list-tone-pro"),
+    ("Sheet1", ["Product Code", "Description", "Pots per Pack", "Global Release Date", "SS Code",
+                "Price Pack Without Discount CHD", "New CHR RRP 1 Pot"], "price-list-tone-pro"),
+    ("Sheet1", ["Prodduct Code(single)", "Barcode(single)", "Description", "Pots per Pack", "Global Release Date",
+                "SS Code", "MRP AUD (single pot)", "AU Wholesale GST EXCLUSIVE (pack price)", "NZD MRP (single pot)",
+                "NZ Wholesale GST EXCLUSIVE (pack price)"], "price-list-tone-pro-anz"),
 ]
 
 
 @pytest.mark.parametrize("title,header,kind", _REAL_HEADERS)
 def test_every_real_header_has_exactly_one_kind(title, header, kind):
     """First match wins in `_SHEET_KINDS`, so an overlap would hide behind the order. Each real
-    header must match ONE signature on its own."""
+    header must match ONE signature on its own, read as `_read_sheet` reads it."""
     from warhub_acquisition.acquire.strategies.gw_trade_sheets import _SHEET_KINDS, _sheet_kind
 
+    header, _rows = _read_sheet(_FakeSheet(title, [tuple(header)]))
     matching = [
         name for name, signature, needs_title in _SHEET_KINDS
         if signature <= set(header) and (needs_title is None or title.strip().lower() == needs_title)
@@ -925,7 +1135,19 @@ def test_every_real_header_has_exactly_one_kind(title, header, kind):
     assert _sheet_kind(header, title) == kind
 
 
-def test_a_register_header_under_any_other_title_is_unrecognized():
+def test_a_header_is_read_whatever_its_spacing_case_and_gws_spelling():
+    """`Prodduct Code(single)` is GW's own spelling in the Tone Pro ANZ price list; 18.05's Code
+    Changes sheet writes `Trade Range` where the rest write `Trade range`."""
+    from warhub_acquisition.acquire.strategies.gw_trade_sheets import _canonical_column
+
+    assert _canonical_column("Prodduct Code(single)") == "Product Code (single)"
+    assert _canonical_column("Barcode(single)") == "Barcode (Single)"
+    assert _canonical_column("Trade Range") == "Trade range"
+    assert _canonical_column(" product   code ") == "Product Code"
+    assert _canonical_column("Metal\n(kg)") == "Metal (kg)"  # not a column this module reads: kept as written
+
+
+def test_a_register_header_under_any_other_title_is_unrecognised():
     """Insertions and Deletions share one header; reading a register-shaped sheet of unknown
     title as a current listing would revive every product it withdrew."""
     from warhub_acquisition.acquire.strategies.gw_trade_sheets import _sheet_kind
@@ -933,7 +1155,7 @@ def test_a_register_header_under_any_other_title_is_unrecognized():
     assert _sheet_kind(["Product Code", "Description", "SS Code", "Barcode", "Module", "Date"], "Sheet1") is None
 
 
-def test_a_header_with_a_known_token_but_no_known_signature_is_unrecognized():
+def test_a_header_with_a_known_token_but_no_known_signature_is_unrecognised():
     from warhub_acquisition.acquire.strategies.gw_trade_sheets import _sheet_kind
 
     assert _sheet_kind(["Product Code", "Description", "Qty"], "Stock") is None
@@ -941,6 +1163,81 @@ def test_a_header_with_a_known_token_but_no_known_signature_is_unrecognized():
     header, rows = _read_sheet(_FakeSheet("Sheet1", [("ProductCode", "Description"), ("99120202075", "MALLUS")]))
     assert (header, rows) == (None, [])
     assert _sheet_kind(header, "Sheet1") is None
+
+
+# --- 12-digit barcodes, retail prices and the effective month -------------------------------------
+
+
+@pytest.mark.parametrize(
+    "raw,expected",
+    [
+        ("501192125284", ("5011921252848", True)),    # GW's ANZ export drops the check digit
+        (501192125284, ("5011921252848", True)),
+        ("978183609294", ("9781836092940", True)),    # a Black Library ISBN-13 without its check digit
+        ("608899990183", (None, False)),               # GW's internal code + check digit: still refused
+        ("400638133393", (None, False)),               # another company's prefix: not GW's to rebuild
+        ("5011921252848", ("5011921252848", False)),
+        ("99189953017069", (None, False)),             # a case GTIN is not a retail barcode
+    ],
+)
+def test_a_twelve_digit_barcode_with_gws_prefix_gets_its_check_digit_back(raw, expected):
+    from warhub_acquisition.acquire.strategies.gw_trade_sheets import _row_barcode
+
+    assert _row_barcode(raw) == expected
+
+
+@pytest.mark.parametrize(
+    "workbook,month",
+    [
+        ("ANZ Price Changes September 2026.xlsx", dt.date(2026, 9, 1)),
+        ("anz price changes september 2026.xlsx", dt.date(2026, 9, 1)),
+        ("中国价格调整 - 2026年9月__1.xlsx", dt.date(2026, 9, 1)),
+        ("WARHAMMER TONE PRO PRICES UK.xlsx", None),
+        ("中国价格调整 - 2026年13月.xlsx", None),
+    ],
+)
+def test_a_price_change_files_month_is_read_from_its_name(workbook, month):
+    from warhub_acquisition.acquire.strategies.gw_trade_sheets import _effective_month
+
+    assert _effective_month(workbook) == month
+
+
+_ANZ_ROW = {"OZD(GST EXCLUSIVE)": 911.99, "OLD OZ MRP": 111.11, "NEW OZD(GST EXCLUSIVE)": 922.99, "NEW OZ MRP": 122.22,
+            "OLD NZD(GST EXCLUSIVE)": 933.99, "OLD NZ MRP": 133.33, "NEW NZD(GST EXCLUSIVE)": 944.99, "NEW NZ MRP": 144.44}
+
+
+@pytest.mark.parametrize(
+    "workbook,run_date,rrp",
+    [
+        ("ANZ Price Changes September 2026.xlsx", "2026-08-31", {"AUD": 111.11, "NZD": 133.33}),  # before the month
+        ("ANZ Price Changes September 2026.xlsx", "2026-09-01", {"AUD": 122.22, "NZD": 144.44}),  # from its first day
+        ("ANZ Price Changes.xlsx", "2027-01-01", {"AUD": 111.11, "NZD": 133.33}),  # no month: old prices only
+    ],
+)
+def test_new_prices_apply_from_the_month_the_file_names(workbook, run_date, rrp):
+    from warhub_acquisition.acquire.strategies.gw_trade_sheets import _row_prices
+
+    assert _row_prices(_ANZ_ROW, "price-changes-anz", workbook, run_date) == (None, None, rrp)
+
+
+def test_only_retail_columns_fill_a_price():
+    """UK RRP fills priceGbp, EU RRP priceEur, any other currency's retail price the `rrp` hint;
+    the China Order Form's `RRP` is yuan. No dealer column fills anything."""
+    from warhub_acquisition.acquire.strategies.gw_trade_sheets import _row_prices
+
+    assert _row_prices({"New UK RRP 1 Pot": 4.44, "Price Pack Without Discount GBD": 988.99}, "price-list-tone-pro",
+                       "WARHAMMER TONE PRO PRICES UK.xlsx", "2026-12-20") == (4.44, None, {})
+    assert _row_prices({"New EU RRP 1 Pot": 5.55, "Price Pack Without Discount EUD": 999.99}, "price-list-tone-pro",
+                       "WARHAMMER TONE PRO PRICES EU.xlsx", "2026-12-20") == (None, 5.55, {})
+    assert _row_prices({"RRP": 166.0, "Trade Price": 977.99}, "china-order-form", "China Order Form.xlsx",
+                       "2026-12-20") == (None, None, {"CNY": 166.0})
+    assert _row_prices({"UKR": 30.0, "Trade Price": 977.99}, "trade-range", "Trade Direct Range.xlsx",
+                       "2026-12-20") == (30.0, None, {})
+    assert _row_prices({"Current CNR": 155.55, "Current CNB": 955.99, "New CNR": 166.66, "New CNB": 966.99},
+                       "price-changes-china", "中国价格调整 - 2026年9月__1.xlsx", "2026-12-20") == (None, None, {"CNY": 166.66})
+    # `UKR` is the Trade Direct Range's; a price list never takes a price from a column it does not name
+    assert _row_prices({"UKR": 30.0}, "price-changes-anz", "ANZ Price Changes September 2026.xlsx",
+                       "2026-12-20") == (None, None, {})
 
 
 # --- a live run end to end, against a fake trade site --------------------------------------------
@@ -952,15 +1249,64 @@ _CODE_CHANGES_HEADER = ("New Product Code", "Old Product Code", "Description", "
 _TONE_PRO_HEADER = ("SKU", "Pack SKU", "SSC", "Product Description", "Individual Barcode", "Pack Barcode")
 _REBRAND_HEADER = ("Original SKU", "Original Pack SKU", "New SKU", "New Pack SKU", "SSC", "Product Description",
                    "New Individual barcode", "New pack barcode", "Type", "Range")
+_TRADE_RANGE_HEADER = ("Product Code", "Description", "Barcode", "Release Date", "UKR", "Trade Price")
+# The price lists' layouts (addendum A, measured 2026-12-20), with fake prices.
+_ANZ_HEADER = ("Release Date (Last 4 Weeks)", "Module", "System", "Race", "SS Code", "Product Code", "Order",
+               "Qty in Pack", "Barcode", "OZD(GST EXCLUSIVE)", "OLD OZ MRP", "NEW OZD(GST EXCLUSIVE)", "NEW OZ MRP",
+               "OLD NZD(GST EXCLUSIVE)", "OLD NZ MRP", "NEW NZD(GST EXCLUSIVE)", "NEW NZ MRP")
+_CHINA_PRICE_HEADER = ("SS Code", "Product Code", "Description", "Barcode", "Qty", "Current CNR", "Current CNB",
+                       "New CNR", "New CNB")
+_TONE_PRO_ANZ_HEADER = ("Prodduct Code(single)", "Barcode(single)", "Description", "Pots per Pack",
+                        "Global Release Date", "SS Code", "MRP AUD (single pot)", "AU Wholesale GST EXCLUSIVE (pack price)",
+                        "NZD MRP (single pot)", "NZ Wholesale GST EXCLUSIVE (pack price)")
+_DEALER_PRICES = {911.99, 922.99, 933.99, 944.99, 955.99, 966.99, 977.99, 988.99, 999.99}
+_DEALER_COLUMNS = ("OZD(GST EXCLUSIVE)", "NEW OZD(GST EXCLUSIVE)", "OLD NZD(GST EXCLUSIVE)", "NEW NZD(GST EXCLUSIVE)",
+                   "Current CNB", "New CNB", "Price Pack Without Discount", "Wholesale", "Trade Price")
+# A Black Library book only the ANZ price list names, with its ISBN missing the check digit.
+_BOOK_CODE, _BOOK_ISBN12 = "60100181001", "978183609294"
+_BAAL_RED_EAN = _ean("501192129902")
 
 
-def _asset(path, title):
-    return {"title": title, "file_name": path.rsplit("/", 1)[-1], "file_url": f"{_SITE}/assets/{path}",
-            "date": f"{path[:4]}-{path[5:7]}-01 09:00:00"}
+def _tone_pro_prices(region, dealer, price):
+    return _xlsx({"Sheet1": [
+        ("Product Code", "Description", "Pots per Pack", "Global Release Date", "SS Code",
+         f"Price Pack Without Discount {dealer}", f"New {region} RRP 1 Pot"),
+        ("9918996126606", "TN: BLACKSTONE VOID 1 12ML ROW X6", 6, dt.datetime(2026, 10, 24), "20-121", 988.99, price),
+    ]})
+
+
+def _planogram_workbooks():
+    """The three planograms and the packaging list. T150's and the packaging list's header strings
+    are copied from the probe cache (278815.json, 279807.json; no data values). The probe did not
+    fetch the P20 and Hobby Supplies planograms, so their fixtures are shaped like T150's."""
+    t150 = _xlsx({
+        "Tone 150 Paints": [(), ("", "Carmine Blades 1", "Carmine Blades 2", "Carmine Blades 3", "Carmine Blades 4",
+                                 "Carmine Blades 5", "Bloodtoof Red 1", "Bloodtoof Red 2", "Bloodtoof Red 3",
+                                 "Bloodtoof Red 4", "Bloodtoof Red 5")],
+        "Retail": [("CURRENT PRODUCT CODE", "NEW ROW PRODUCT CODE", "NEW J/U/C PRODUCT CODE", "PRODUCT NAME",
+                    "Paint Type"), ("99189950208", "99189960000", "99189960001", "BASE: FAKE RED", "Base")],
+        "Changes to Current Trade P210": [("Trade P210", "", "", "", "", "", "", "NEW KEY ORDER:", "CONTRAST", "BASE",
+                                           "SHADE", "LAYER", "DRY", "TECHNICAL", "AIR")],
+        "Current Trade P360": [("Trade P360", "", "", "", "", "", "", "NEW KEY ORDER:", "CONTRAST", "BASE", "SHADE",
+                                "LAYER", "DRY", "TECHNICAL", "AIR")],
+    }, hidden={"Retail", "Changes to Current Trade P210", "Current Trade P360"})
+    packaging = _xlsx({"Sheet1": [
+        ("ProductCode", "Description", "Paper, paperboard, and cardboard (kg)", "Plastic (kg)", "Metal\n(kg)", None,
+         "Link to Product Safety Certification"),
+        ("99120202075", "CITIES OF SIGMAR: MALLUS", 0.111, 0.0, 0.0, None, "https://example.invalid/certificate"),
+    ]})
+    p20 = _xlsx({"P20": [("Bay 1", "Bay 2", "Bay 3"), ("Abaddon Black", "Mephiston Red", "Retributor Armour")]})
+    hobby = _xlsx({"Racks": [("Rack A", "Rack B"), ("Citadel Brushes", "Citadel Tools")]})
+    return {
+        "2026/06/Hobby Supplies Planogram - all Racks.xlsx": ("Hobby Supplies Planogram - all Ranges", hobby),
+        "2026/06/P20 Planogram.xlsx": ("P20 Planogram", p20),
+        "2026/09/Product packaging 10_26__1.xlsx": ("Product packaging 10_26", packaging),
+        "2026/09/T150 Planogram.xlsx": ("T150 Planogram", t150),
+    }
 
 
 def _site():
-    """`(listing, payload by url)`: real titles and real rows, a few of each kind."""
+    """`(listing, payload by url)`: real titles and real layouts, a few rows of each kind."""
     register = _xlsx(
         {
             "Insertions": [
@@ -994,29 +1340,90 @@ def _site():
     rebrand = _xlsx({"Paint": [_REBRAND_HEADER, (99189951208, 9918995120806, 99189951301, 9918995130106, "22-03",
                                                  "L: TROLLSLAYER ORANGE 12ML ROW X6", "501192119710-1",
                                                  "9918995130106-1", "Layer", "E:P210")]})
-    price_list = _xlsx({"Sheet1": [("Product Code", "Description", "Barcode", "Trade Price"),
-                                   ("99189961266", "TN: BLACKSTONE VOID 1 12ML ROW", "5011921275878", 2.5)]})
+    anz = _xlsx({"Export": [
+        ("Note: Recommended Retail prices (RRPs) are not binding.",), (), ("Prices in AUD and NZD.",),
+        _ANZ_HEADER,
+        (None, "E:B200a", "Age Of Sigmar", "AOS - Order - Cities of Sigmar", "86-50", "99120202075",
+         "CITIES OF SIGMAR: MALLUS", 1, "501192125284", 911.99, 111.11, 922.99, 122.22, 933.99, 133.33, 944.99, 144.44),
+        (dt.datetime(2026, 8, 1), None, "Black Library", "Black Library - Novels", "BL-01", _BOOK_CODE,
+         "WARHAMMER: A FAKE NOVEL (HB)", 1, _BOOK_ISBN12, 911.99, 111.11, 922.99, 122.22, 933.99, 133.33, 944.99,
+         144.44),
+        # dated after the run: not published, in evidence or in the snapshot
+        (dt.datetime(2027, 1, 15), None, "Black Library", "Black Library - Novels", "BL-02", "60100181002",
+         "WARHAMMER: AN UNRELEASED NOVEL (HB)", 1, "978183609295", 911.99, 111.11, 922.99, 122.22, 933.99, 133.33,
+         944.99, 144.44),
+    ]})
+    china_prices = _xlsx({"Sheet1": [
+        ("RRP 仅供参考 / RRPs are not binding",),
+        _CHINA_PRICE_HEADER,
+        ("20-121", "99189961266", "TN: BLACKSTONE VOID 1 12ML ROW", "5011921275878", 1, 155.55, 955.99, 166.66, 966.99),
+        ("20-121", "9918996126606", "TN: BLACKSTONE VOID 1 12ML ROW X6", "99189961266060", 6, 177.77, 977.99, 188.88,
+         988.99),
+        # a pack whose unit no row observes: it mints nothing
+        ("20-999", "9918996999906", "TN: FAKE PACK 12ML ROW X6", "9918996999906" + _check("9918996999906"), 6, 177.77,
+         977.99, 188.88, 988.99),
+    ]})
+    tone_pro_anz = _xlsx({"Sheet1": [
+        _TONE_PRO_ANZ_HEADER,
+        ("99189961266", "5011921275878", "TONE PRO BLACKSTONE VOID 1", 6, dt.datetime(2026, 10, 24), "20-121", 7.77,
+         922.99, 8.88, 933.99),
+    ]})
+    trade_range = _xlsx({
+        "Sheet1": [_TRADE_RANGE_HEADER, ("99100099001", "TEST: TRADE RANGE ITEM", _ean("501192129900"),
+                                         dt.datetime(2026, 5, 1), 30.0, 977.99)],
+        # a sheet holding a header token and a barcode column, of no known kind
+        "Extra": [("PRODUCT NAME", "Barcode"), ("TEST: UNREAD ITEM", _ean("501192129901"))],
+    })
     stock_report = _xlsx({"Sheet1": [("ProductCode", "Description", "Qty"), ("99120202075", "MALLUS", 3)]})
+    broken = _zip({"[Content_Types].xml": b"<Types/>", "xl/workbook.xml": b"this is not a workbook"})
+    # a unit-barcode reference list naming BAAL RED, whose six-pack the register deletes on 2026-09-04
+    unit_barcodes = _xlsx({"Paints": [
+        ("Range", "PRODUCT NAME", "SIZE", "SSC", "Pack Code", "Barcode (6-Pack)", "Unit Code", "Barcode (Single)"),
+        ("Paint - WH Colour - Base", "C:BAAL RED 18ML", "18ml", "29-08", "9918996005806", "99189960058062",
+         "99189960058", _BAAL_RED_EAN),
+    ]})
 
     files = {
         "2024/03/Range Update.xls": ("Range Update", b"\xd0\xcf\x11\xe0 not a zip"),
+        "2025/04/Individual Barcodes April 2025__1.xlsx": ("Individual Barcodes April 2025", unit_barcodes),
         "2026/05/WH Colour Codes and Barcodes__1.xlsx": (
             "Warhammer Colour Codes and Barcodes (pack and individual)", rebrand),
         "2026/06/战锤颜料货号及条码 （整盒及单瓶）.xlsx": ("战锤颜料货号及条码 （整盒及单瓶）", rebrand),
         "2026/07/Trade Terms.pdf": ("Trade Terms", b"%PDF-1.7"),
-        "2026/08/中国价格调整 - 2026年9月__1.xlsx": ("中国价格调整 - 2026年9月", price_list),
-        "2026/09/Product packaging 10_26__1.xlsx": ("Product packaging 10_26", price_list),
-        "2026/09/T150 Planogram.xlsx": ("T150 Planogram", price_list),
+        "2026/07/Trade Direct Range.xlsx": ("Trade Direct Range", trade_range),
+        "2026/08/ANZ Price Changes September 2026.xlsx": ("ANZ Price Changes September 2026", anz),
+        "2026/08/中国价格调整 - 2026年9月__1.xlsx": ("中国价格调整 - 2026年9月", china_prices),
         "2026/09/Warhammer Tone Pro Codes and Barcodes (individual, RoW).xlsx": (
             "Warhammer Tone Pro Codes and Barcodes (individual, RoW)", tone_pro),
         "2026/10/Insert_Delete_25.09.2026.xlsx": ("Insert_Delete_25.09.2026", register),
-        "2026/10/WARHAMMER TONE PRO PRICES UK.xlsx": ("WARHAMMER TONE PRO PRICES UK", price_list),
+        "2026/10/WARHAMMER TONE PRO PRICES ANZ.xlsx": ("WARHAMMER TONE PRO PRICES ANZ", tone_pro_anz),
+        "2026/10/WARHAMMER TONE PRO PRICES CH.xlsx": ("WARHAMMER TONE PRO PRICES CH", _tone_pro_prices("CHR", "CHD", 6.66)),
+        "2026/10/WARHAMMER TONE PRO PRICES EU.xlsx": ("WARHAMMER TONE PRO PRICES EU", _tone_pro_prices("EU", "EUD", 5.55)),
+        "2026/10/WARHAMMER TONE PRO PRICES UK.xlsx": ("WARHAMMER TONE PRO PRICES UK", _tone_pro_prices("UK", "GBD", 4.44)),
+        "2026/11/Broken.xlsx": ("Broken", broken),
         "2026/11/Stock Report.xlsx": ("Stock Report", stock_report),
         "2026/12/China Order Form - 21.12.2026.xlsx": ("China Order Form - 21.12.2026", None),  # will 404
+        **_planogram_workbooks(),
     }
     listing = [_asset(path, title) for path, (title, _payload) in files.items()]
     payloads = {f"{_SITE}/assets/{path}": payload for path, (_t, payload) in files.items() if payload is not None}
     return listing, payloads
+
+
+def _zip(members):
+    import io
+    import zipfile
+
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w") as archive:
+        for name, data in members.items():
+            archive.writestr(name, data)
+    return buffer.getvalue()
+
+
+def _asset(path, title):
+    return {"title": title, "file_name": path.rsplit("/", 1)[-1], "file_url": f"{_SITE}/assets/{path}",
+            "date": f"{path[:4]}-{path[5:7]}-01 09:00:00"}
 
 
 class _TradeSite:
@@ -1044,23 +1451,23 @@ class _TradeSite:
         return types.SimpleNamespace(content=self.payloads[url])
 
 
-def _gw_context(**kwargs):
+def _gw_context(run_date="2026-12-20", **kwargs):
     from warhub_acquisition.acquire.runner import AcquireContext
     from warhub_acquisition.taxonomy import Manufacturer, Taxonomy
 
     taxonomy = Taxonomy({"games-workshop": Manufacturer(
         slug="games-workshop", name="Games Workshop", codePattern=r"\d{11}")})
-    return AcquireContext(taxonomy=taxonomy, mappings={}, run_date="2026-12-20", **kwargs)
+    return AcquireContext(taxonomy=taxonomy, mappings={}, run_date=run_date, **kwargs)
 
 
-def _live_run(tmp_path, budget=None):
+def _live_run(tmp_path, budget=None, site=None):
     from warhub_acquisition.acquire.strategies.gw_trade_sheets import gw_trade_sheets_strategy
     from warhub_acquisition.models.descriptor import SourceDescriptor
 
-    site = _TradeSite(*_site())
+    site = site or _TradeSite(*_site())
     descriptor = SourceDescriptor(
         id="mfr-gw-trade", kind="manufacturer", strategy="gw-trade-sheets", baseUrl=_SITE,
-        scope={"manufacturer": "Games Workshop", "countries": [220], "excludeTitlePatterns": EXCLUDE},
+        scope={"manufacturer": "Games Workshop", "countries": [220]},
     )
     context = _gw_context(snapshot_dir=tmp_path / "snapshot", budget=budget)
     return gw_trade_sheets_strategy(descriptor, site, {}, context), site
@@ -1070,66 +1477,118 @@ def _inventory(result):
     return {e["fileName"]: e for e in result.sidecars["inventory.yaml"].rows}
 
 
-def test_an_excluded_title_is_never_requested(tmp_path):
-    """Exclusion is decided from the listing alone: the price lists, the planogram and the
-    packaging workbook are not downloaded -- not downloaded and then dropped -- and neither is a
-    format openpyxl cannot read, nor anything that is not a spreadsheet."""
+def _snapshot_lines(tmp_path):
+    text = (tmp_path / "snapshot" / "sheets.jsonl").read_text(encoding="utf-8")
+    return [json.loads(line) for line in text.splitlines()]
+
+
+def test_every_listed_spreadsheet_is_fetched_and_judged_by_its_sheets(tmp_path):
+    """Every spreadsheet the listing names is downloaded, in file_url order -- the price lists,
+    planograms and packaging list included -- and nothing that is not a spreadsheet is."""
     result, site = _live_run(tmp_path)
+    listing, _payloads = _site()
 
-    assert [url.rsplit("/", 1)[-1] for url in site.downloads] == [
-        "WH Colour Codes and Barcodes__1.xlsx",
-        "战锤颜料货号及条码 （整盒及单瓶）.xlsx",
-        "Warhammer Tone Pro Codes and Barcodes (individual, RoW).xlsx",
-        "Insert_Delete_25.09.2026.xlsx",
-        "Stock Report.xlsx",
-        "China Order Form - 21.12.2026.xlsx",
-    ]
-    excluded = {name: e["reason"] for name, e in _inventory(result).items() if e["status"] == "excluded"}
-    assert excluded == {
-        "Range Update.xls": "xls is not a format openpyxl reads",
-        "中国价格调整 - 2026年9月__1.xlsx": "title matches 价格",
-        "Product packaging 10_26__1.xlsx": "title matches (?i)packaging",
-        "T150 Planogram.xlsx": "title matches (?i)planogram",
-        "WARHAMMER TONE PRO PRICES UK.xlsx": "title matches (?i)price",
-    }
-    assert not {e["fileUrl"] for e in _inventory(result).values() if e["status"] == "excluded"} & set(site.downloads)
+    assert site.downloads == sorted(a["file_url"] for a in listing if not a["file_url"].endswith(".pdf"))
+    assert [e["fileUrl"] for e in result.sidecars["inventory.yaml"].rows] == site.downloads
 
 
-def test_the_inventory_names_every_spreadsheet_and_what_became_of_it(tmp_path):
+def test_the_inventory_names_every_spreadsheet_its_sheets_and_what_became_of_it(tmp_path):
     result, _site_ = _live_run(tmp_path)
     inventory = _inventory(result)
 
     assert {name: e["status"] for name, e in inventory.items()} == {
-        "Range Update.xls": "excluded",
+        "Range Update.xls": "unrecognised",
+        "Individual Barcodes April 2025__1.xlsx": "parsed",
         "WH Colour Codes and Barcodes__1.xlsx": "parsed",
+        "Hobby Supplies Planogram - all Racks.xlsx": "unrecognised",
+        "P20 Planogram.xlsx": "unrecognised",
         "战锤颜料货号及条码 （整盒及单瓶）.xlsx": "duplicate",
-        "中国价格调整 - 2026年9月__1.xlsx": "excluded",
-        "Product packaging 10_26__1.xlsx": "excluded",
-        "T150 Planogram.xlsx": "excluded",
+        "Trade Direct Range.xlsx": "parsed",
+        "ANZ Price Changes September 2026.xlsx": "parsed",
+        "中国价格调整 - 2026年9月__1.xlsx": "parsed",
+        "Product packaging 10_26__1.xlsx": "unrecognised",
+        "T150 Planogram.xlsx": "unrecognised",
         "Warhammer Tone Pro Codes and Barcodes (individual, RoW).xlsx": "parsed",
         "Insert_Delete_25.09.2026.xlsx": "parsed",
-        "WARHAMMER TONE PRO PRICES UK.xlsx": "excluded",
-        "Stock Report.xlsx": "parsed",
+        "WARHAMMER TONE PRO PRICES ANZ.xlsx": "parsed",
+        "WARHAMMER TONE PRO PRICES CH.xlsx": "parsed",
+        "WARHAMMER TONE PRO PRICES EU.xlsx": "parsed",
+        "WARHAMMER TONE PRO PRICES UK.xlsx": "parsed",
+        "Broken.xlsx": "error",
+        "Stock Report.xlsx": "unrecognised",
         "China Order Form - 21.12.2026.xlsx": "error",
     }
     # a byte-identical re-upload is parsed once and named against the file it repeats
     assert inventory["战锤颜料货号及条码 （整盒及单瓶）.xlsx"]["reason"] == (
         "same bytes as WH Colour Codes and Barcodes__1.xlsx")
     assert inventory["Insert_Delete_25.09.2026.xlsx"]["sheets"] == {
-        "Insertions": "register-insert", "Deletions": "register-delete", "Code Changes": "code-changes"}
-    assert inventory["Warhammer Tone Pro Codes and Barcodes (individual, RoW).xlsx"]["sheets"] == {
-        "Paint": "tone-pro", "Hobby": "tone-pro"}
-    assert inventory["Stock Report.xlsx"]["sheets"] == {"Sheet1": "unrecognized"}
+        "Insertions": {"kind": "register-insert", "state": "visible"},
+        "Deletions": {"kind": "register-delete", "state": "visible"},
+        "Code Changes": {"kind": "code-changes", "state": "visible"}}
+    assert inventory["ANZ Price Changes September 2026.xlsx"]["sheets"] == {
+        "Export": {"kind": "price-changes-anz", "state": "visible"}}
+    # an unrecognised sheet lists its header, strings only, so a person can see what it holds
+    assert inventory["Trade Direct Range.xlsx"]["sheets"]["Extra"] == {
+        "kind": "unrecognised", "state": "visible", "header": ["PRODUCT NAME", "Barcode"]}
+    assert inventory["Stock Report.xlsx"]["sheets"] == {
+        "Sheet1": {"kind": "unrecognised", "state": "visible", "header": ["ProductCode", "Description", "Qty"]}}
+    assert inventory["Stock Report.xlsx"]["reason"] == "no sheet has a known layout"
+    assert inventory["Range Update.xls"]["reason"].startswith("a legacy binary (OLE2) workbook")
+    assert "sheets" not in inventory["Range Update.xls"]
+    assert inventory["Broken.xlsx"]["reason"].startswith("unreadable workbook: ")
     assert inventory["China Order Form - 21.12.2026.xlsx"]["reason"].startswith("download failed: FetchError")
     assert inventory["WH Colour Codes and Barcodes__1.xlsx"]["title"] == (
         "Warhammer Colour Codes and Barcodes (pack and individual)")
+    # a pack row whose unit nothing observes is a count in the notes, never a code
+    assert inventory["中国价格调整 - 2026年9月__1.xlsx"]["notes"] == [
+        "1 pack rows name a unit code no other row observes; a pack row alone mints no observation"]
     stats = result.stats
-    assert (stats["spreadsheets_seen"], stats["spreadsheets_excluded"], stats["spreadsheets_duplicate"],
-            stats["spreadsheets_unrecognized"], stats["sheets_unrecognized"], stats["parse_errors"],
-            stats["workbooks"]) == (11, 5, 1, 1, 1, 1, 4)
+    assert (stats["spreadsheets_seen"], stats["spreadsheets_duplicate"], stats["spreadsheets_unrecognised"],
+            stats["spreadsheets_deferred"], stats["spreadsheets_error"], stats["sheets_unrecognised"],
+            stats["parse_errors"], stats["workbooks"]) == (20, 1, 6, 0, 2, 9, 2, 16)
 
 
-def test_the_tripwire_refuses_an_error_and_a_parsed_file_nothing_reads(tmp_path):
+def test_the_planograms_and_the_packaging_list_are_unrecognised_and_pass_the_tripwire(tmp_path):
+    """Addendum A: every listed spreadsheet is read and judged by its sheets. The planograms and
+    the packaging list hold no layout this module reads -- shelf grids, packaging weights, and
+    T150's hidden `Retail` sheet of undated codes -- so each is listed, sheet by
+    sheet with its state and header, and none holds back the run."""
+    from warhub_acquisition.acquire.strategies.gw_trade_sheets import inventory_problems
+
+    listing = [_asset(path, title) for path, (title, _payload) in _planogram_workbooks().items()]
+    payloads = {f"{_SITE}/assets/{path}": payload for path, (_t, payload) in _planogram_workbooks().items()}
+    result, _site_ = _live_run(tmp_path, site=_TradeSite(listing, payloads))
+    entries = result.sidecars["inventory.yaml"].rows
+
+    assert [(e["fileName"], e["status"]) for e in entries] == [
+        ("Hobby Supplies Planogram - all Racks.xlsx", "unrecognised"),
+        ("P20 Planogram.xlsx", "unrecognised"),
+        ("Product packaging 10_26__1.xlsx", "unrecognised"),
+        ("T150 Planogram.xlsx", "unrecognised"),
+    ]
+    t150 = next(e for e in entries if e["fileName"] == "T150 Planogram.xlsx")["sheets"]
+    assert {title: (sheet["kind"], sheet["state"]) for title, sheet in t150.items()} == {
+        "Tone 150 Paints": ("unrecognised", "visible"),
+        "Retail": ("unrecognised", "hidden"),
+        "Changes to Current Trade P210": ("unrecognised", "hidden"),
+        "Current Trade P360": ("unrecognised", "hidden"),
+    }
+    assert t150["Retail"]["header"] == [
+        "CURRENT PRODUCT CODE", "NEW ROW PRODUCT CODE", "NEW J/U/C PRODUCT CODE", "PRODUCT NAME", "Paint Type"]
+    assert t150["Tone 150 Paints"]["header"][:2] == ["Carmine Blades 1", "Carmine Blades 2"]
+    packaging = next(e for e in entries if e["fileName"] == "Product packaging 10_26__1.xlsx")["sheets"]["Sheet1"]
+    assert packaging["header"] == ["ProductCode", "Description", "Paper, paperboard, and cardboard (kg)",
+                                   "Plastic (kg)", "Metal (kg)", "Link to Product Safety Certification"]
+    assert inventory_problems(entries) == []
+    assert result.observations == []
+    assert not (tmp_path / "snapshot" / "sheets.jsonl").read_text(encoding="utf-8")
+
+
+def test_the_tripwire_refuses_unread_barcodes_and_an_unreadable_workbook_only(tmp_path):
+    """Narrow on purpose (spec 1.2): an unrecognised sheet whose header names a barcode column, a
+    workbook that downloaded but could not be parsed, a parsed file with no recognised sheet, and
+    a malformed entry. A failed download is reported and retried by the next run; a planogram, a
+    packaging list or a stock report is listed and passes."""
     from warhub_acquisition.acquire.strategies.gw_trade_sheets import inventory_problems
 
     result, _site_ = _live_run(tmp_path)
@@ -1137,27 +1596,127 @@ def test_the_tripwire_refuses_an_error_and_a_parsed_file_nothing_reads(tmp_path)
     problems = inventory_problems(entries)
 
     assert len(problems) == 2
-    assert problems[0].startswith("Stock Report.xlsx: parsed, but no sheet has a known kind")
-    assert problems[1].startswith("China Order Form - 21.12.2026.xlsx: error (download failed: FetchError")
-    clean = [e for e in entries if e["fileName"] not in ("Stock Report.xlsx", "China Order Form - 21.12.2026.xlsx")]
+    assert problems[0] == "Trade Direct Range.xlsx: sheet 'Extra' has barcode columns nothing reads (Barcode)"
+    assert problems[1].startswith("Broken.xlsx: unreadable workbook: ")
+    clean = [e for e in entries if e["fileName"] not in ("Trade Direct Range.xlsx", "Broken.xlsx")]
     assert inventory_problems(clean) == []
-    assert inventory_problems([{"fileName": "a.xlsx", "status": "skipped"}]) == [
-        "a.xlsx: status 'skipped' is not one of parsed, excluded, duplicate, error"]
+
+    sheet = {"kind": "unrecognised", "state": "visible"}
+    for header in (["条形码"], ["Unit EAN"], ["GTIN-14"], ["Barcodes"], ["产品条码"]):
+        assert inventory_problems([{"fileName": "a.xlsx", "fileUrl": "u", "date": "d", "status": "parsed",
+                                    "sheets": {"S": {**sheet, "header": header}, "R": {"kind": "trade-range",
+                                                                                       "state": "visible"}}}])
+    assert inventory_problems([{"fileName": "a.xlsx", "fileUrl": "u", "date": "d", "status": "skipped"}]) == [
+        "a.xlsx: status 'skipped' is not one of parsed, unrecognised, duplicate, deferred, error"]
+    assert inventory_problems([{"fileName": "a.xlsx", "status": "parsed"}]) == [
+        "a.xlsx: malformed entry, missing fileUrl, date", "a.xlsx: parsed, but no sheet has a known kind"]
+    assert inventory_problems([{"fileName": "a.xlsx", "fileUrl": "u", "date": "d", "status": "parsed",
+                                "sheets": {"S": {"kind": "trade-range", "state": "shown"}}}]) == [
+        "a.xlsx: malformed sheet 'S': {'kind': 'trade-range', 'state': 'shown'}",
+        "a.xlsx: parsed, but no sheet has a known kind"]
+
+
+def test_an_unknown_sheet_beside_a_known_one_adds_nothing_but_its_inventory_line(tmp_path):
+    """The Trade Direct Range fixture carries a second sheet with a header token (`PRODUCT NAME`)
+    and a barcode column but no known layout: its row reaches no observation and no snapshot line."""
+    result, _site_ = _live_run(tmp_path)
+
+    assert not any(o.name == "TEST: UNREAD ITEM" for o in result.observations)
+    assert not any(line["sheet"] == "Extra" for line in _snapshot_lines(tmp_path))
+    assert any(o.name == "TEST: TRADE RANGE ITEM" for o in result.observations)
+    assert _inventory(result)["Trade Direct Range.xlsx"]["sheets"]["Extra"]["kind"] == "unrecognised"
+
+
+def test_the_price_lists_parse(tmp_path):
+    """The four layouts of addendum A: the ANZ and China price-change files, Tone Pro's UK/CH/EU
+    lists keyed by the pack SKU, and Tone Pro's ANZ list with its `Prodduct Code(single)`."""
+    result, _site_ = _live_run(tmp_path)
+    by_key = {o.key: o for o in result.observations}
+
+    # ANZ: retail AUD/NZD from the NEW columns (September 2026 has begun), the category from Race,
+    # the barcode's dropped check digit rebuilt -- and agreeing with the register's own barcode
+    mallus = by_key["mfr-gw-trade:99120202075"]
+    assert mallus.ean == "5011921252848"
+    assert mallus.hints["rrp"] == {"AUD": 122.22, "NZD": 144.44}
+    assert (mallus.hints["tradeCategory"], mallus.hints["tradeSystem"], mallus.hints["tradeModule"]) == (
+        "AOS - Order - Cities of Sigmar", "Age Of Sigmar", "E:B200a")
+    assert "eanCheckDigit" not in mallus.hints  # its barcode is the register's
+    assert (result.stats["ean_check_digit_rebuilt"], result.stats["ean_rebuilt_agrees"],
+            result.stats["ean_rebuilt_differs"]) == (2, 1, 0)
+    # a product only the price list names is observed, with its ISBN rebuilt and marked
+    book = by_key[f"mfr-gw-trade:{_BOOK_CODE}"]
+    assert (book.ean, book.name, book.archived) == ("9781836092940", "WARHAMMER: A FAKE NOVEL (HB)", False)
+    assert book.hints["eanCheckDigit"] == "rebuilt"
+    assert book.hints["releaseDate"] == "2026-08-01"
+    assert book.hints["tradeCategory"] == "Black Library - Novels"
+    assert "mfr-gw-trade:60100181002" not in by_key  # dated 2027-01-15: not yet published
+    # Tone Pro: CNY from the China file, AUD/NZD from its ANZ list, CHF from its CH list, GBP and EUR
+    # fields from the UK and EU lists; the pack rows add the pack anatomy and the release date
+    paint = by_key["mfr-gw-trade:99189961266"]
+    assert (paint.priceGbp, paint.priceEur) == (4.44, 5.55)
+    assert paint.hints["rrp"] == {"AUD": 7.77, "CHF": 6.66, "CNY": 166.66, "NZD": 8.88}
+    assert (paint.hints["packCode"], paint.hints["caseGtin"], paint.hints["packQuantity"]) == (
+        "9918996126606", "99189961266060", 6)
+    assert paint.hints["releaseDate"] == "2026-10-24"
+    assert (result.stats["price_unit_rows"], result.stats["price_pack_rows"],
+            result.stats["price_pack_rows_without_unit"]) == (4, 5, 1)
+    # a pack row mints no observation of its own, and neither does an orphan pack
+    assert not any(o.sku and len(o.sku) == 13 for o in result.observations)
+    assert "mfr-gw-trade:99189969999" not in by_key
+
+
+def test_a_price_list_only_fills_what_other_workbooks_left_empty(tmp_path):
+    """Precedence: the Tone Pro codes workbook names the paint `TN: BLACKSTONE VOID 1 12ML ROW`;
+    the ANZ list's `TONE PRO BLACKSTONE VOID 1` never replaces it, nor any barcode, SSC or date."""
+    result, _site_ = _live_run(tmp_path)
+    paint = {o.key: o for o in result.observations}["mfr-gw-trade:99189961266"]
+
+    assert (paint.name, paint.ean, paint.hints["sscCode"]) == (
+        "TN: BLACKSTONE VOID 1 12ML ROW", "5011921275878", "20-121")
+    assert paint.hints["sheets"][0] == "Paint"
+
+
+def test_no_dealer_price_is_published(tmp_path):
+    """The catalog publishes retail prices only: no observation field, no hint and no snapshot
+    column carries a value from a dealer or trade column, and no such column reaches the snapshot."""
+    result, _site_ = _live_run(tmp_path)
+
+    def numbers(value):
+        if isinstance(value, dict):
+            for item in value.values():
+                yield from numbers(item)
+        elif isinstance(value, list):
+            for item in value:
+                yield from numbers(item)
+        elif isinstance(value, (int, float)) and not isinstance(value, bool):
+            yield float(value)
+
+    published = [n for o in result.observations for n in numbers(o.model_dump(mode="json"))]
+    assert published and not set(published) & _DEALER_PRICES
+    lines = _snapshot_lines(tmp_path)
+    assert not {n for line in lines for n in numbers(line["row"])} & _DEALER_PRICES
+    assert not [column for line in lines for column in line["row"] if any(d in column for d in _DEALER_COLUMNS)]
+    assert {line["kind"] for line in lines} >= {
+        "price-changes-anz", "price-changes-china", "price-list-tone-pro", "price-list-tone-pro-anz"}
 
 
 def test_tone_pro_rows_become_observations(tmp_path):
     """The Tone Pro workbook (uploaded 2026-09-18) holds none of the older header tokens, so the
-    allow-list never read it: 152 Paint and 21 Hobby rows (probe 2026-12-20). Its Pack SKU / Pack
-    Barcode columns are the six-pack, never read as a product code or a barcode."""
+    old file-name allow-list did not select it: 152 Paint and 21 Hobby rows (probe 2026-12-20). Its
+    Pack SKU / Pack Barcode columns are the six-pack: never a product code or a retail barcode, kept
+    as the unit's `packCode` / `caseGtin` (the barcode hyphenated before its check digit, as GW
+    writes it)."""
     result, _site_ = _live_run(tmp_path)
     by_key = {o.key: o for o in result.observations}
 
     paint = by_key["mfr-gw-trade:99189961266"]
     assert (paint.sku, paint.ean, paint.name) == ("99189961266", "5011921275878", "TN: BLACKSTONE VOID 1 12ML ROW")
-    assert paint.hints == {"sscCode": "20-121", "sheets": ["Paint"], "volumeMl": 12}
+    assert {k: paint.hints[k] for k in ("sscCode", "volumeMl", "packCode", "caseGtin")} == {
+        "sscCode": "20-121", "volumeMl": 12, "packCode": "9918996126606", "caseGtin": "99189961266060"}
     hobby = by_key["mfr-gw-trade:99199999108"]
     assert (hobby.ean, hobby.name) == ("5011921259441", "WARHAMMER PRO: TONE DRYBRUSH (X-SMALL)")
-    assert hobby.hints == {"sscCode": "63-32", "sheets": ["Hobby"]}
+    assert hobby.hints == {"sscCode": "63-32", "sheets": ["Hobby"], "packCode": "9919999910803",
+                           "caseGtin": "99199999108034"}
     assert not any(o.sku in ("9918996126606", "9919999910803") for o in result.observations)
 
 
@@ -1167,7 +1726,8 @@ def test_float_register_rows_and_the_module_column_reach_the_observations(tmp_pa
 
     mallus = by_key["mfr-gw-trade:99120202075"]
     assert mallus.ean == "5011921252848"  # a float cell, refused before 2026-12
-    assert mallus.hints == {"sscCode": "86-50", "tradeCategory": "E:B200a", "sheets": ["Insertions"]}
+    assert {k: mallus.hints[k] for k in ("sscCode", "tradeModule")} == {"sscCode": "86-50", "tradeModule": "E:B200a"}
+    assert mallus.hints["sheets"] == ["Insertions", "Export"]
     dryads = by_key["mfr-gw-trade:99120204035"]
     assert dryads.ean == "5011921179398"
     assert dryads.hints["supersedes"] == [
@@ -1192,55 +1752,62 @@ def test_the_register_sidecar_holds_every_dated_register_row_pack_rows_included(
     by_unit = {e["unitCode"]: e for e in sidecar.rows}
     assert by_unit["99189960229"]["caseGtin"] == "99189960229066"  # read from a float cell
     assert by_unit["99120204035"]["oldEan"] == "5011921062164"
-    assert all(e["workbooks"] == ["Insert_Delete_25.09.2026.xlsx"] for e in sidecar.rows)
+    assert all(e["workbook"] == "Insert_Delete_25.09.2026.xlsx" for e in sidecar.rows)
     assert result.stats["register_identity_dropped"] == 1
+    assert (result.stats["register_events_insert"], result.stats["register_events_delete"],
+            result.stats["register_events_recode"]) == (2, 1, 2)
 
 
-def test_the_register_changes_no_observation(tmp_path, monkeypatch):
-    """The sidecar is built last, from inputs the observations are finished with. Taking it away
-    must leave every observation exactly as it was."""
-    from warhub_acquisition.acquire.strategies import gw_trade_sheets
+def test_archived_follows_the_register_and_the_listings(tmp_path):
+    """The register's events decide `archived` as well as filling the sidecar. The register
+    deletes BAAL RED's six-pack, so the unit the April 2025 list names is withdrawn -- a pack line
+    counts for its unit, and a unit-barcode list is no listing -- and keeps the list's barcode.
+    The retired codes behind DRYADS and TROLLSLAYER ORANGE are minted archived, as ever; every
+    other code stays current."""
+    result, _site_ = _live_run(tmp_path)
+    archived = {o.sku: o for o in result.observations if o.archived}
 
-    with_register, _site_ = _live_run(tmp_path / "with")
-    monkeypatch.setattr(gw_trade_sheets, "_register_events", lambda *_args: [])
-    without_register, _site_ = _live_run(tmp_path / "without")
-
-    def dump(result):
-        return sorted((o.model_dump(mode="json") for o in result.observations), key=lambda o: o["key"])
-
-    assert with_register.sidecars["register.jsonl"].rows
-    assert not without_register.sidecars["register.jsonl"].rows
-    assert dump(with_register) == dump(without_register)
+    assert set(archived) == {"99189960058", "99120204012", "99189951208"}
+    baal = archived["99189960058"]
+    assert (baal.ean, baal.hints["packCode"], baal.hints["caseGtin"]) == (
+        _BAAL_RED_EAN, "9918996005806", "99189960058062")
+    assert baal.hints["tradeCategory"] == "Paint - WH Colour - Base"
+    assert archived["99120204012"].hints["lineageDerived"] and archived["99189951208"].hints["lineageDerived"]
+    assert result.stats["discontinued"] == 1  # decided before the retired codes are minted
+    assert result.stats["withdrawn_relisted"] == 0
 
 
 def test_the_live_snapshot_carries_each_sheet_kind(tmp_path):
-    import json
-
     _live_run(tmp_path)
-    text = (tmp_path / "snapshot" / "sheets.jsonl").read_text(encoding="utf-8")
-    lines = [json.loads(line) for line in text.splitlines()]
+    lines = _snapshot_lines(tmp_path)
 
     assert {line["kind"] for line in lines} == {
-        "rebrand-map", "tone-pro", "register-insert", "register-delete", "code-changes"}
+        "unit-barcodes", "rebrand-map", "tone-pro", "register-insert", "register-delete", "code-changes",
+        "trade-range", "price-changes-anz", "price-changes-china", "price-list-tone-pro", "price-list-tone-pro-anz"}
     assert not any("Trade Price" in line["row"] for line in lines)
+    # identifier cells are digit strings, never floats (the register writes them in scientific notation)
+    register = [line["row"] for line in lines if line["kind"] == "register-insert"]
+    assert register[0]["Product Code"] == "99120202075" and register[0]["Barcode"] == "5011921252848"
 
 
-def test_a_budgeted_run_names_the_workbooks_it_did_not_reach(tmp_path):
+def test_a_budgeted_run_defers_the_spreadsheets_it_did_not_reach(tmp_path):
     result, site = _live_run(tmp_path, budget=2)
 
     assert len(site.downloads) == 2
-    reasons = {name: e.get("reason") for name, e in _inventory(result).items()}
-    assert reasons["Warhammer Tone Pro Codes and Barcodes (individual, RoW).xlsx"] == "beyond --budget 2"
-    assert reasons["Insert_Delete_25.09.2026.xlsx"] == "beyond --budget 2"
+    inventory = _inventory(result)
+    deferred = {name for name, e in inventory.items() if e["status"] == "deferred"}
+    assert len(deferred) == len(inventory) - 2
+    assert {e["reason"] for name, e in inventory.items() if name in deferred} == {"beyond --budget 2"}
+    assert result.stats["spreadsheets_deferred"] == len(deferred)
 
 
-def test_file_patterns_are_retired_and_exclusions_are_required():
+def test_title_and_file_patterns_are_retired():
     from warhub_acquisition.acquire.strategies.gw_trade_sheets import gw_trade_sheets_strategy
     from warhub_acquisition.models.descriptor import SourceDescriptor
 
     for scope, message in (
-        ({"filePatterns": ["InsertDelete"], "excludeTitlePatterns": EXCLUDE}, "filePatterns is retired"),
-        ({}, "excludeTitlePatterns is required"),
+        ({"filePatterns": ["InsertDelete"]}, "filePatterns is retired"),
+        ({"excludeTitlePatterns": ["(?i)price"]}, "excludeTitlePatterns is retired"),
     ):
         descriptor = SourceDescriptor(id="mfr-gw-trade", kind="manufacturer", strategy="gw-trade-sheets",
                                       scope={"manufacturer": "Games Workshop", **scope})
@@ -1271,13 +1838,14 @@ def test_insertions_and_deletions_become_events_for_unit_and_pack_rows_alike():
     ])
 
     assert events == [
-        {"event": "insert", "date": "2026-09-18", "workbooks": [_REG], "description": "CITIES OF SIGMAR: MALLUS",
+        {"event": "insert", "date": "2026-09-18", "workbook": _REG, "description": "CITIES OF SIGMAR: MALLUS",
          "module": "E:B200a", "unitCode": "99120202075", "ean": "5011921252848", "ssc": "86-50"},
-        {"event": "delete", "date": "2026-09-04", "workbooks": [_REG], "description": "C:BAAL RED 18ML ROW X6",
+        {"event": "delete", "date": "2026-09-04", "workbook": _REG, "description": "C:BAAL RED 18ML ROW X6",
          "module": "BS:A", "unitCode": "99189960058", "packCode": "9918996005806", "packSuffix": "06",
          "caseGtin": "99189960058062", "ssc": "29-08"},
     ]
     assert stats["register_rows"] == stats["register_events"] == 2
+    assert (stats["register_events_insert"], stats["register_events_delete"]) == (1, 1)
 
 
 @pytest.mark.parametrize(
@@ -1305,28 +1873,32 @@ def test_a_code_change_carries_both_sides_of_the_renumbering():
         "New Barcode": 99189951301061, "Old Barcode": 99189951208063, "Module": "E:P210", "Date": "2026-03-09"})])
 
     assert events == [{
-        "event": "recode", "date": "2026-03-09", "workbooks": [_REG],
+        "event": "recode", "date": "2026-03-09", "workbook": _REG,
         "description": "L: TROLLSLAYER ORANGE 12ML ROW X6", "module": "E:P210",
         "unitCode": "99189951301", "packCode": "9918995130106", "packSuffix": "06", "caseGtin": "99189951301061",
         "oldUnitCode": "99189951208", "oldPackCode": "9918995120806", "oldCaseGtin": "99189951208063",
         "ssc": "22-03", "oldSsc": "22-03"}]
 
 
+def _fulgurite_halves(new_workbook=_REG, old_workbook=_REG):
+    return [
+        (new_workbook, "Code Changes", "code-changes", {
+            "New Product Code": 9918995137006, "Description": "L: FULGURITE COPPER 12ML ROW X6",
+            "New SS Code": "22-74", "New Barcode": 99189951370067, "Module": "E:P210", "Date": "2026-07-03"}),
+        (old_workbook, "Code Changes", "code-changes", {
+            "Old Product Code": 9918995127706, "Description": "LAYER: FULGURITE COPPER (12ML) (6-PACK)",
+            "Old SS Code": "22-74", "Old Barcode": 99189951277069, "Module": "E:P210", "Date": "2026-07-03"}),
+    ]
+
+
 def test_half_rows_pair_on_their_date_and_ss_code():
     """GW split Fulgurite Copper 277 -> 370 (2026-07-03) across two lines of the 25.09.2026
     register: one with a blank old code, one with a blank new code. Each half carries its own
     side's SS Code, which is what pairs them."""
-    events, stats = _events([
-        (_REG, "Code Changes", "code-changes", {
-            "New Product Code": 9918995137006, "Description": "L: FULGURITE COPPER 12ML ROW X6",
-            "New SS Code": "22-74", "New Barcode": 99189951370067, "Module": "E:P210", "Date": "2026-07-03"}),
-        (_REG, "Code Changes", "code-changes", {
-            "Old Product Code": 9918995127706, "Description": "LAYER: FULGURITE COPPER (12ML) (6-PACK)",
-            "Old SS Code": "22-74", "Old Barcode": 99189951277069, "Module": "E:P210", "Date": "2026-07-03"}),
-    ])
+    events, stats = _events(_fulgurite_halves())
 
     assert events == [{
-        "event": "recode", "date": "2026-07-03", "workbooks": [_REG],
+        "event": "recode", "date": "2026-07-03", "workbook": _REG,
         "description": "L: FULGURITE COPPER 12ML ROW X6", "module": "E:P210",
         "unitCode": "99189951370", "packCode": "9918995137006", "packSuffix": "06", "caseGtin": "99189951370067",
         "ssc": "22-74", "oldUnitCode": "99189951277", "oldPackCode": "9918995127706",
@@ -1334,7 +1906,44 @@ def test_half_rows_pair_on_their_date_and_ss_code():
     assert stats["register_half_rows_paired"] == 2
 
 
-def test_half_rows_that_do_not_pair_one_to_one_are_dropped_not_guessed():
+def test_a_pair_split_across_two_registers_names_the_earlier_upload():
+    """The 18.05 register carries only the new half; 25.09 carries the old half. The pair is
+    one fact, first stated by the earlier upload."""
+    rows = _fulgurite_halves(new_workbook=_REG, old_workbook="InsertDelete18.05.2026.xlsx")
+    events, _stats = _events([rows[1], rows[0]])  # captured in upload order: 18.05 first
+
+    assert [(e["event"], e["workbook"]) for e in events] == [("recode", "InsertDelete18.05.2026.xlsx")]
+
+
+def test_two_pairs_on_one_date_pair_by_their_ss_codes_and_a_stray_half_stays_alone():
+    """Pairing is per `(date, SS Code)`: two re-codes split on the same day pair by their SS
+    Codes, and a half whose SS Code no other half shares is kept as what it says."""
+    events, stats = _events([
+        *_fulgurite_halves(),
+        (_REG, "Code Changes", "code-changes", {
+            "New Product Code": "9918995137106", "New SS Code": "22-75", "Date": "2026-07-03",
+            "Description": "L: FAKE BRONZE 12ML ROW X6"}),
+        (_REG, "Code Changes", "code-changes", {
+            "Old Product Code": "9918995127806", "Old SS Code": "22-75", "Date": "2026-07-03",
+            "Description": "LAYER: FAKE BRONZE (12ML) (6-PACK)"}),
+        (_REG, "Code Changes", "code-changes", {
+            "Old Product Code": "9918995127906", "Old SS Code": "22-76", "Date": "2026-07-03",
+            "Description": "LAYER: FAKE SILVER (12ML) (6-PACK)"}),
+    ])
+
+    assert [(e["event"], e["unitCode"], e.get("oldUnitCode"), e["ssc"]) for e in events] == [
+        ("recode-from", "99189951279", None, "22-76"),
+        ("recode", "99189951370", "99189951277", "22-74"),
+        ("recode", "99189951371", "99189951278", "22-75"),
+    ]
+    assert (stats["register_half_rows_paired"], stats["register_half_rows_unpaired"]) == (4, 1)
+    assert (stats["register_events_recode"], stats["register_events_recode_from"]) == (2, 1)
+
+
+def test_half_rows_that_do_not_pair_one_to_one_are_kept_as_what_they_say_not_guessed():
+    """A half that cannot be paired one to one is still a fact about its own side: a new half is a
+    `recode-to` (that code starts), an old half a `recode-from` (that code stops). Which of two
+    candidates was the real partner is never guessed."""
     events, stats = _events([
         # two new halves and one old half under one (date, SS Code): which pair is real is a guess
         (_REG, "Code Changes", "code-changes", {
@@ -1352,8 +1961,19 @@ def test_half_rows_that_do_not_pair_one_to_one_are_dropped_not_guessed():
             "Description": "B: WARPLOCK BRONZE 12ML ROW X6"}),
     ])
 
-    assert events == []
+    assert events == [
+        {"event": "recode-to", "date": "2026-07-03", "workbook": _REG,
+         "description": "WARHAMMER 40000: EINSTEIGERSET (DEU)", "unitCode": "04010199079", "ssc": "40-04"},
+        {"event": "recode-from", "date": "2026-07-03", "workbook": _REG,
+         "description": "WARHAMMER 40000: INTRODUCTORY SET (ENG)", "unitCode": "60010199059", "ssc": "40-04"},
+        {"event": "recode-to", "date": "2026-07-03", "workbook": _REG,
+         "description": "WARHAMMER 40000: INTRODUCTORY SET (ENG)", "unitCode": "60010199079", "ssc": "40-04"},
+        {"event": "recode-to", "date": "2026-03-09", "workbook": "InsertDelete18.05.2026.xlsx",
+         "description": "B: WARPLOCK BRONZE 12ML ROW X6", "unitCode": "99189950294", "packCode": "9918995029406",
+         "packSuffix": "06", "ssc": "21-31"},
+    ]
     assert stats["register_half_rows_unpaired"] == 4
+    assert (stats["register_events_recode_to"], stats["register_events_recode_from"]) == (3, 1)
 
 
 def test_an_identity_code_change_is_a_restatement_not_an_event():
@@ -1368,10 +1988,15 @@ def test_an_identity_code_change_is_a_restatement_not_an_event():
         (_REG, "Code Changes", "code-changes", {
             "New Product Code": 99070103006.0, "Old Product Code": "99070103006", "Description": "ORKS: PAINBOSS",
             "Date": "2026-08-14"}),
+        # the same restatement split into two halves is no event either
+        (_REG, "Code Changes", "code-changes", {"New Product Code": "99070103007", "New SS Code": "50-50",
+                                                 "Date": "2026-08-14"}),
+        (_REG, "Code Changes", "code-changes", {"Old Product Code": "99070103007", "Old SS Code": "50-50",
+                                                 "Date": "2026-08-14"}),
     ])
 
     assert events == []
-    assert stats["register_identity_dropped"] == 2
+    assert stats["register_identity_dropped"] == 3
 
 
 def test_register_rows_dated_after_the_run_or_undated_are_dropped():
@@ -1385,10 +2010,11 @@ def test_register_rows_dated_after_the_run_or_undated_are_dropped():
     assert (stats["register_future_dropped"], stats["register_undated"]) == (1, 1)
 
 
-def test_one_fact_restated_by_every_register_generation_is_one_event_naming_them_all():
+def test_one_fact_restated_by_every_register_generation_is_one_event_naming_the_first_register():
     """Each register restates the whole history. 18.05 calls the module column `Trade range` and
     writes dates as text; 25.09 calls it `Module` and writes numbers as floats. The first-captured
-    (oldest upload) values win."""
+    (oldest upload) values win, `workbook` included: it names the first register that stated the
+    fact (spec 1.1)."""
     events, _stats = _events([
         ("InsertDelete18.05.2026.xlsx", "Deletions", "register-delete", {
             "Product Code": "9918995301706", "Description": "SHADE: NULN OIL (24ML) (6-PACK)", "SS Code": "24-14",
@@ -1399,7 +2025,7 @@ def test_one_fact_restated_by_every_register_generation_is_one_event_naming_them
     ])
 
     assert len(events) == 1
-    assert events[0]["workbooks"] == ["InsertDelete18.05.2026.xlsx", _REG]
+    assert events[0]["workbook"] == "InsertDelete18.05.2026.xlsx"
     assert (events[0]["description"], events[0]["module"], events[0]["date"]) == (
         "SHADE: NULN OIL (24ML) (6-PACK)", "BS:F", "2022-06-13")
 
