@@ -45,8 +45,9 @@ A record is fetched once and fetched again only when its listing changes (see Re
 3. **`buildId` rotates and cannot be read from any page**, because of (1). It IS recoverable:
    a `_next/data` request carrying a deliberately invalid buildId 404s with Next.js's own error
    page, and THAT page embeds the current `buildId`. `_discover_build_id` does exactly that, once
-   per run that has details to fetch, via the client's `allow_statuses` opt-out. A wrong buildId
-   404s every detail fetch, so it is never pinned in the descriptor.
+   per run that has details to fetch and once more at the run's first 404 (see Refresh), via the
+   client's `allow_statuses` opt-out. A wrong buildId 404s every detail fetch, so it is never
+   pinned in the descriptor.
 
 ## What an observation says
 
@@ -109,6 +110,22 @@ the new and retry slugs and under the same budget. While a re-coded listing wait
 refresh, its cached detail is kept in the cursor but not emitted: a record fetched for another
 product code could state another pot size.
 
+A refresh that fails -- a 404, a server error, a record that no longer parses -- keeps the cached
+detail: it is the only copy of GW's `productLaunchDate` and of the sizes only `features[]` states
+(the 400ml spray cans), and evidence keeps a hint only while a run emits it. The failure counts
+`refreshMisses` against the listing it was tried for; after REFRESH_MISS_CAP of them the slug is
+not refetched, and keeps its record, until that listing changes again. Other fetch errors (a
+throttle, a network fault) change nothing and the slug stays queued.
+
+The first 404 of a run probes the buildId again. A deploy between the run's probe and its fetches
+404s every remaining detail, a stale index entry only its own, so if the buildId moved the fetch
+is retried once and the rest of the run uses the new id. If that probe fails, the run cannot tell
+the two apart: it stops fetching and leaves the rest of the queue as it was.
+
+A slug given up on (a 404, or DETAIL_MISS_CAP parse misses) records the listing it failed for,
+and is queued again, as a fresh start, when that listing changes: a re-code or a new tile is
+exactly when a missing detail may have appeared.
+
 `version` alone is NOT a refresh trigger unless the descriptor sets `scope.detailRefresh:
 version`. It moves far more often than a listing changes: Tone Pro launched 2026-10-24 and its
 150 hits already sat at versions 597-8,093 on 2026-12-19 (median across all 477: 18,781), roughly
@@ -134,20 +151,24 @@ A run that is not a full sweep says nothing about the slugs it did not see, so i
 cached details (and pending entries) forward untouched; only a full sweep prunes a slug that has
 left the roster.
 
-Cursor schema. It holds only what `_next/data` said plus the listing each record was fetched for;
-`volumeSource` is derived at emission, not stored, so changing the precedence never requires a
-re-fetch:
+Cursor schema. It holds only what `_next/data` said, the listing each record was fetched (or
+last tried) for, and the miss counts; `volumeSource` is derived at emission, not stored, so
+changing the precedence never requires a re-fetch:
 
     {
       "buildId": "<last discovered>",                 # honesty/debug only, never reused as input
       "details": {"<slug>": {"volumeMl": ..., "launchDate": ..., "lastChanceToBuy": ...,
                              "pimKey": ...,           # keys present only when GW stated them
-                             "listing": {"pimKey": ..., "imageFile": ..., "version": ...}}
-                  | {"detailMisses": <n>}},           # unparseable, or the detail route 404s
+                             "listing": {"pimKey": ..., "imageFile": ..., "version": ...},
+                             "refreshMisses": <n>,    # only after a failed refresh, with the
+                             "refreshListing": {...}} #   listing that refresh was tried for
+                  | {"detailMisses": <n>,             # never parsed: unparseable, or a 404
+                     "listing": {...}}},              #   the listing it last failed for
       "pending_details": ["<slug>", ...]              # new slugs not yet fetched, and retries
     }
 
-A record cached before `listing` existed is compared by its own `pimKey`.
+A record cached before `listing` existed is compared by its own `pimKey`; a miss record without
+one stays as it is.
 """
 from __future__ import annotations
 
@@ -190,6 +211,12 @@ ROSTER_HITS_PER_PAGE = PAGINATION_CAP
 # Same rationale as mr_hobby.DETAIL_MISS_CAP: markup drift on one product must not keep its slug
 # queued forever. Fetch ERRORS deliberately don't count -- they stay queued and retry.
 DETAIL_MISS_CAP = 3
+
+# Failed refreshes (a 404, a server error, a parse miss) of a cached detail, per listing, before
+# the slug stops being refetched. Three weekly runs: a deploy race or a stale index entry gets the
+# same chances a parse miss does, and a dead route stops costing a 420 KB fetch a week. The cached
+# record is kept either way.
+REFRESH_MISS_CAP = 3
 
 # `scope.detailRefresh`: what makes a cached detail stale. `code` (the default): the listing's
 # product code or tile changed. `version`: any change to the hit's version counter as well.
@@ -367,9 +394,19 @@ def _detail_refresh_by_version(descriptor: SourceDescriptor) -> bool:
 
 
 def _listing_snapshot(entry: dict) -> dict:
-    """The roster's view of a listing, recorded with the detail fetched for it."""
+    """The roster's view of a listing, recorded with the detail fetched (or tried) for it."""
     snapshot = {"pimKey": entry["pimKey"], "imageFile": entry["imageFile"], "version": entry["version"]}
     return {key: value for key, value in snapshot.items() if value is not None}
+
+
+def _listing_changed(snapshot: object, entry: dict, by_version: bool) -> bool:
+    """True when the roster's listing differs from a recorded snapshot: another product code,
+    another tile, or (only when `by_version`) another version. No snapshot: nothing to compare."""
+    if not isinstance(snapshot, dict):
+        return False
+    if snapshot.get("pimKey") != entry["pimKey"] or snapshot.get("imageFile") != entry["imageFile"]:
+        return True
+    return by_version and snapshot.get("version") != entry["version"]
 
 
 def _fetched_for_code(recorded: dict) -> str | None:
@@ -384,17 +421,27 @@ def _fetched_for_code(recorded: dict) -> str | None:
 
 
 def _detail_is_stale(recorded: dict, entry: dict, by_version: bool) -> bool:
-    """True when the listing changed since its detail was fetched: another product code, another
-    tile, or (only when `by_version`) another version."""
-    code = _fetched_for_code(recorded)
-    if code is not None and code != entry["pimKey"]:
-        return True
+    """True when the listing changed since its detail was fetched."""
     listing = recorded.get("listing")
-    if not isinstance(listing, dict):
-        return False  # cached before listings were recorded: its code is all there is to compare
-    if listing.get("imageFile") != entry["imageFile"]:
-        return True
-    return by_version and listing.get("version") != entry["version"]
+    if isinstance(listing, dict):
+        return _listing_changed(listing, entry, by_version)
+    # Cached before listings were recorded: its own code is all there is to compare.
+    code = _fetched_for_code(recorded)
+    return code is not None and code != entry["pimKey"]
+
+
+def _is_parsed(recorded: object) -> bool:
+    """A cached detail GW's record yielded fields for, as opposed to a miss record."""
+    return isinstance(recorded, dict) and not recorded.get("detailMisses")
+
+
+def _refresh_misses(recorded: dict, entry: dict, by_version: bool) -> int:
+    """Failed refreshes of a cached detail for the listing the roster shows now: they start again
+    from 0 once the listing moves on from the one they were tried for."""
+    misses = int(recorded.get("refreshMisses") or 0)
+    if misses and _listing_changed(recorded.get("refreshListing"), entry, by_version):
+        return 0
+    return misses
 
 
 def _discover_build_id(client: PoliteClient, base_url: str) -> str:
@@ -411,6 +458,16 @@ def _discover_build_id(client: PoliteClient, base_url: str) -> str:
     if match is None:
         raise FetchError(url, response.status_code)
     return match.group(1)
+
+
+def _fetch_detail(
+    client: PoliteClient, base_url: str, build_id: str, slug: str
+) -> tuple[object, FetchError | None]:
+    """One `_next/data` product record: (payload, None), or (None, the error)."""
+    try:
+        return client.get_json(f"{base_url}/_next/data/{build_id}/en-GB/shop/{slug}.json"), None
+    except FetchError as error:
+        return None, error
 
 
 def _parse_detail(payload: object) -> dict:
@@ -536,8 +593,12 @@ def gw_webstore_paints_strategy(
         "detail_not_found": 0,
         "detail_parse_misses": 0,
         "build_id_discovery_failed": 0,
+        "build_id_reprobes": 0,
+        "build_id_changed": 0,
         "stale_details": 0,
         "stale_details_withheld": 0,
+        "refresh_misses": 0,
+        "refresh_given_up": 0,
         "absent_details_kept": 0,
         "pim_key_disagreements": 0,
         "volume_from_features": 0,
@@ -609,8 +670,9 @@ def gw_webstore_paints_strategy(
         and stats.get("reported_nbhits") == stats["products_seen"]
     )
 
-    # --- Detail queue: new slugs, then parse-miss retries below the give-up cap, then listings
-    # that changed since their detail was fetched. One budget covers all three. ---
+    # --- Detail queue: new slugs, then retries below the give-up cap, then listings that changed
+    # since their record was written (a cached detail to refresh, or a miss record to start
+    # again). One budget covers all three. ---
     new_candidates: list[str] = []
     retry_candidates: list[str] = []
     stale_candidates: list[str] = []
@@ -618,12 +680,19 @@ def gw_webstore_paints_strategy(
         recorded = old_details.get(slug)
         if recorded is None:
             (retry_candidates if slug in old_pending else new_candidates).append(slug)
-        elif recorded.get("detailMisses", 0):
-            if recorded["detailMisses"] < DETAIL_MISS_CAP:
+        elif not _is_parsed(recorded):
+            if _listing_changed(recorded.get("listing"), entry, by_version):
+                # The 404 or the markup it failed on belonged to another listing: a fresh start,
+                # even for a slug that was given up.
+                stale_candidates.append(slug)
+            elif recorded["detailMisses"] < DETAIL_MISS_CAP:
                 retry_candidates.append(slug)
-            # else: given up (a 404, or DETAIL_MISS_CAP parse misses) -- never re-queued
+            # else: given up (a 404, or DETAIL_MISS_CAP parse misses) until its listing changes
         elif _detail_is_stale(recorded, entry, by_version):
-            stale_candidates.append(slug)
+            if _refresh_misses(recorded, entry, by_version) < REFRESH_MISS_CAP:
+                stale_candidates.append(slug)
+            else:
+                stats["refresh_given_up"] += 1  # kept and still emitted; refetched on the next change
     stats["stale_details"] = len(stale_candidates)
 
     detail_queue = sorted(new_candidates) + sorted(retry_candidates) + sorted(stale_candidates)
@@ -631,8 +700,8 @@ def gw_webstore_paints_strategy(
     to_fetch = detail_queue if budget is None else detail_queue[: max(budget, 0)]
 
     # Every cached record is carried forward, and a fetch below only ever replaces one: parsed
-    # data must never be dropped because the budget did not reach its slug or a partial roster did
-    # not show it. Only a full sweep prunes the slugs GW no longer lists.
+    # data must never be dropped because the budget did not reach its slug, a fetch failed, or a
+    # partial roster did not show it. Only a full sweep prunes the slugs GW no longer lists.
     new_details: dict[str, dict] = {
         slug: record for slug, record in old_details.items() if not full_sweep or slug in entries
     }
@@ -650,30 +719,68 @@ def gw_webstore_paints_strategy(
             to_fetch = []
 
     refreshed: set[str] = set()
+    reprobed = False
     for slug in to_fetch:
+        entry = entries[slug]
+        recorded = old_details.get(slug)
         stats["details_fetched"] += 1
-        url = f"{base_url}/_next/data/{build_id}/en-GB/shop/{slug}.json"
-        try:
-            payload = client.get_json(url)
-        except FetchError as error:
-            if error.status == 404:
-                # A roster slug whose detail route 404s is a definitive absence (a stale index
-                # entry), not a transient fault: give up NOW so it is never queued again. The
-                # roster hit still observes the product.
-                stats["detail_not_found"] += 1
-                new_details[slug] = {"detailMisses": DETAIL_MISS_CAP}
+        payload, error = _fetch_detail(client, base_url, build_id, slug)
+        if error is not None and error.status == 404 and not reprobed:
+            # The first 404 of the run: a deploy since the probe 404s every remaining detail, a
+            # stale index entry only this one. Ask again, and retry once if the buildId moved.
+            reprobed = True
+            stats["build_id_reprobes"] = 1
+            try:
+                fresh_build_id = _discover_build_id(client, base_url)
+            except FetchError:
+                # No way to tell the two apart: this slug and the rest keep their records and
+                # their place in the queue.
+                stats["build_id_discovery_failed"] = 1
+                break
+            if fresh_build_id != build_id:
+                stats["build_id_changed"] = 1
+                build_id = fresh_build_id
+                payload, error = _fetch_detail(client, base_url, build_id, slug)
+
+        if error is None:
+            parsed = _parse_detail(payload)
+            if parsed:
+                new_details[slug] = {**parsed, "listing": _listing_snapshot(entry)}
                 refreshed.add(slug)
                 continue
+            stats["detail_parse_misses"] += 1
+        elif error.status == 404:
+            stats["detail_not_found"] += 1
+        else:
             stats["detail_fetch_errors"] += 1
-            continue  # keeps its record and stays queued; transient errors never count as misses
-        parsed = _parse_detail(payload)
-        if parsed:
-            new_details[slug] = {**parsed, "listing": _listing_snapshot(entries[slug])}
+            server_error = error.status is not None and error.status >= 500
+            if not (server_error and _is_parsed(recorded)):
+                # A throttle or a network fault says nothing about the slug, and neither does a
+                # server error on a slug with no detail yet: its record stands and it stays
+                # queued. Transient fetch errors never count against the miss cap.
+                continue
+
+        snapshot = _listing_snapshot(entry)
+        if _is_parsed(recorded):
+            # A failed refresh keeps what GW said last time; the miss is counted against the
+            # listing it was tried for.
+            stats["refresh_misses"] += 1
+            new_details[slug] = {
+                **recorded,
+                "refreshMisses": _refresh_misses(recorded, entry, by_version) + 1,
+                "refreshListing": snapshot,
+            }
+        elif error is not None:
+            # Only a 404 gets here for a slug with no detail, and the run's first 404 re-checked
+            # the buildId: a definitive absence (a stale index entry), not a transient fault. Give
+            # up now, until the listing changes. The roster hit still observes the product.
+            new_details[slug] = {"detailMisses": DETAIL_MISS_CAP, "listing": snapshot}
             refreshed.add(slug)
         else:
-            stats["detail_parse_misses"] += 1
-            misses = old_details.get(slug, {}).get("detailMisses", 0)
-            new_details[slug] = {"detailMisses": misses + 1}
+            misses = 0
+            if recorded is not None and not _listing_changed(recorded.get("listing"), entry, by_version):
+                misses = int(recorded.get("detailMisses") or 0)
+            new_details[slug] = {"detailMisses": misses + 1, "listing": snapshot}
 
     observations: list[Observation] = []
     for slug in sorted(entries):

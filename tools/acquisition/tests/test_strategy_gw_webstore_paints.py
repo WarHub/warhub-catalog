@@ -10,10 +10,11 @@ import pytest
 
 from warhub_acquisition.acquire.client import PoliteClient
 from warhub_acquisition.acquire.cursor import CursorStore
-from warhub_acquisition.acquire.runner import STRATEGIES, AcquireContext
+from warhub_acquisition.acquire.runner import STRATEGIES, AcquireContext, run_source
 from warhub_acquisition.acquire.strategies.algolia import ALGOLIA_HEADERS, INDEX_NAME, MULTI_QUERY_URL
 from warhub_acquisition.acquire.strategies.gw_webstore_paints import (
     DETAIL_MISS_CAP,
+    REFRESH_MISS_CAP,
     ROSTER_FACETS,
     _discover_build_id,
     _image_codes,
@@ -25,7 +26,9 @@ from warhub_acquisition.acquire.strategies.gw_webstore_paints import (
     _volume_from_image,
     gw_webstore_paints_strategy,
 )
+from warhub_acquisition.evidence.store import EvidenceStore
 from warhub_acquisition.models.descriptor import SourceDescriptor
+from warhub_acquisition.resolve.resolver import DataPaths
 from warhub_acquisition.taxonomy import Manufacturer, Taxonomy
 
 FIXTURES = Path(__file__).parent / "fixtures" / "gw_webstore_paints"
@@ -130,15 +133,30 @@ def transport(
     detail_500: set[str] | None = None,
     build_id_broken: bool = False,
     drift_details: bool = False,
+    probe_build_ids: list[str | None] | None = None,
 ) -> httpx.MockTransport:
     """Algolia multi-query POST -> the roster fixture; `_next/data` GET -> a captured detail.
 
     `roster` replaces the POST's answer; `details` adds or replaces served payloads;
     `detail_404`/`detail_500` force those statuses; `build_id_broken` serves a 404 body with no
     buildId in it (the shape-drift case); `drift_details` serves a product payload with no
-    attributes for every slug (the parse-miss case).
+    attributes for every slug (the parse-miss case). `probe_build_ids` simulates a deploy: the
+    successive buildId probes answer these ids in turn (None: a body with no buildId; the last
+    entry repeats), and a detail fetched with any id but BUILD_ID, the live one, 404s the way
+    Next.js answers a retired build.
     """
     served = {**CAPTURED_DETAILS, **(details or {})}
+    probes_answered: list[str | None] = []
+
+    def probe_body() -> str:
+        live = (FIXTURES / "build-id-404.html").read_text(encoding="utf-8")
+        if probe_build_ids is None:
+            return "<html><head></head><body>404</body></html>" if build_id_broken else live
+        answer = probe_build_ids[min(len(probes_answered), len(probe_build_ids) - 1)]
+        probes_answered.append(answer)
+        if answer is None:
+            return "<html><head></head><body>404</body></html>"
+        return live.replace(BUILD_ID, answer)
 
     def handler(request: httpx.Request) -> httpx.Response:
         if calls is not None:
@@ -156,10 +174,9 @@ def transport(
                 # The deliberate bad-buildId probe: Next.js's own 404 page, which embeds the
                 # live buildId. Any OTHER buildId here would mean the strategy pinned one.
                 assert build_id == "0", f"probe must use the invalid sentinel, got {build_id!r}"
-                body = "<html><head></head><body>404</body></html>" if build_id_broken else (
-                    (FIXTURES / "build-id-404.html").read_text(encoding="utf-8")
-                )
-                return httpx.Response(404, text=body)
+                return httpx.Response(404, text=probe_body())
+            if probe_build_ids is not None and build_id != BUILD_ID:
+                return httpx.Response(404, text="retired build")
             assert build_id == BUILD_ID, f"detail fetched with stale buildId {build_id!r}"
             if detail_404 is not None and slug in detail_404:
                 return httpx.Response(404, text="not found")
@@ -566,13 +583,55 @@ def test_build_id_is_discovered_from_the_404_body_of_an_invalid_build_id() -> No
 
 def test_build_id_probe_is_one_request_and_details_use_what_it_returned() -> None:
     calls: list[str] = []
-    run(calls=calls)
+    result = run(budget=2, calls=calls)  # the first two slugs in queue order, both captured
     probes = [c for c in calls if "/_next/data/0/" in c]
     assert len(probes) == 1, probes
     # The transport asserts every detail carries BUILD_ID, so reaching here proves the discovered
     # id was threaded through rather than a pinned constant.
-    assert len(detail_calls(calls)) == ROSTER_SIZE
+    assert len(detail_calls(calls)) == 2
     assert all(f"/_next/data/{BUILD_ID}/" in c for c in detail_calls(calls))
+    assert result.stats["build_id_reprobes"] == 0  # no 404, nothing to re-check
+
+
+def test_the_first_404_of_a_run_rechecks_the_build_id_once_and_an_unchanged_id_is_not_retried() -> None:
+    # The four fixture slugs with no captured detail all 404. Only the first asks for the buildId
+    # again; it has not moved, so the 404 stands and nothing is fetched twice.
+    calls: list[str] = []
+    result = run(calls=calls)
+    assert len([c for c in calls if "/_next/data/0/" in c]) == 2  # up front, then at the first 404
+    assert (result.stats["build_id_reprobes"], result.stats["build_id_changed"]) == (1, 0)
+    assert len(detail_calls(calls)) == ROSTER_SIZE
+    assert result.stats["detail_not_found"] == 4
+
+
+def test_a_deploy_between_the_probe_and_the_fetches_is_caught_by_the_first_404() -> None:
+    # GW deploys after the run's probe: the id it returned is retired and every detail fetched
+    # with it 404s. Before the re-check, that gave up on every slug in the queue.
+    calls: list[str] = []
+    result = run(calls=calls, probe_build_ids=["RetiredBuild0", BUILD_ID])
+    assert (result.stats["build_id_reprobes"], result.stats["build_id_changed"]) == (1, 1)
+    assert result.cursor["buildId"] == BUILD_ID
+    fetched = detail_calls(calls)
+    assert "/_next/data/RetiredBuild0/" in fetched[0]
+    assert fetched[1] == fetched[0].replace("RetiredBuild0", BUILD_ID)  # the one retry
+    assert all(f"/_next/data/{BUILD_ID}/" in c for c in fetched[1:])
+    details = result.cursor["details"]
+    parsed = {slug for slug, record in details.items() if "detailMisses" not in record}
+    assert parsed == set(CAPTURED_DETAILS)
+    assert result.stats["detail_not_found"] == 4  # only the slugs GW really has no record for
+
+
+def test_a_failed_recheck_stops_fetching_and_leaves_the_queue_as_it_was() -> None:
+    # The re-check cannot read a buildId, so a deploy and a dead route look the same: nothing is
+    # given up, and every slug waits for the next run.
+    result = run(probe_build_ids=["RetiredBuild0", None])
+    assert result.stats["build_id_discovery_failed"] == 1
+    assert result.stats["details_fetched"] == 1
+    assert result.stats["detail_not_found"] == 0
+    assert result.cursor["details"] == {}
+    assert len(result.cursor["pending_details"]) == ROSTER_SIZE
+    assert len(result.observations) == ROSTER_SIZE
+    assert result.full_sweep is True
 
 
 def test_unreadable_build_id_degrades_to_roster_only_instead_of_failing() -> None:
@@ -640,6 +699,19 @@ def test_the_cursor_survives_its_yaml_round_trip_without_triggering_a_refresh(tm
     reloaded = store.load("mfr-gw-webstore-paints")
     assert reloaded["details"] == with_details().cursor["details"]
     assert run(cursor=reloaded).stats["details_fetched"] == 0
+
+
+def test_miss_bookkeeping_survives_the_cursor_yaml_round_trip(tmp_path: Path) -> None:
+    # The listing a refresh failed for, read back with another type, would look like a new listing
+    # every run: the count would restart at 1 and the cap would never be reached.
+    store = CursorStore(tmp_path)
+    store.save("mfr-gw-webstore-paints", run(cursor=retiled_air_cursor(), detail_404={AIR}).cursor)
+    reloaded = store.load("mfr-gw-webstore-paints")
+    assert reloaded["details"][AIR]["refreshMisses"] == 1
+    assert run(cursor=reloaded, detail_404={AIR}).cursor["details"][AIR]["refreshMisses"] == 2
+    # ...and the four give-ups still recognise their listings: only Air's refresh is queued.
+    landed = run(cursor=reloaded)
+    assert (landed.stats["stale_details"], landed.stats["details_fetched"]) == (1, 1)
 
 
 def test_a_recoded_listing_is_refetched_once_and_then_agrees() -> None:
@@ -779,14 +851,161 @@ def test_an_unknown_detail_refresh_mode_is_refused() -> None:
         run(budget=0, scope={"detailRefresh": "always"})
 
 
-def test_detail_404_gives_up_immediately_and_is_never_queued_again() -> None:
+AIR = "Air-Abaddon-Black-2019"
+AIR_TILE = "99189958220_56189958220_AIR_ABADDON_BLACK_24ML.jpg"
+
+
+def retiled_air_cursor() -> dict:
+    """The cursor after every captured detail was parsed, with Air: Abaddon Black's record
+    fetched for an older tile -- so this run's roster makes it stale and queues its refresh."""
+    cursor = copy.deepcopy(with_details().cursor)
+    cursor["details"][AIR]["listing"]["imageFile"] = "99189958145_airAbaddonBlack.jpg"
+    return cursor
+
+
+@pytest.mark.parametrize(
+    "failure",
+    [{"detail_404": {AIR}}, {"detail_500": {AIR}}, {"drift_details": True}],
+    ids=["not-found", "server-error", "parse-miss"],
+)
+def test_a_failed_refresh_keeps_the_cached_detail_and_counts_the_miss(failure: dict) -> None:
+    cursor = retiled_air_cursor()
+    cached = cursor["details"][AIR]
+    result = run(cursor=cursor, **failure)
+    assert result.stats["details_fetched"] == 1
+    assert result.stats["refresh_misses"] == 1
+    # GW's launch date and the spec-line size exist nowhere but this record: it is kept whole,
+    # with the miss counted against the tile the refresh was tried for.
+    assert result.cursor["details"][AIR] == {
+        **cached,
+        "refreshMisses": 1,
+        "refreshListing": {"pimKey": AIR_ABADDON, "imageFile": AIR_TILE, "version": 14424},
+    }
+    air = observation(result, AIR_ABADDON)
+    assert air.hints["launchDate"] == "2019-06-15"
+    assert (air.hints["volumeMl"], air.hints["volumeSource"]) == (24, "features")
+
+
+def test_a_throttled_refresh_changes_nothing_and_is_tried_again() -> None:
+    cursor = retiled_air_cursor()
+
+    def throttled(request: httpx.Request) -> httpx.Response:
+        if request.url.path.endswith(f"/{AIR}.json"):
+            return httpx.Response(429, text="slow down")
+        return transport().handle_request(request)
+
+    client = PoliteClient(BASE, transport=httpx.MockTransport(throttled), sleep=lambda s: None)
+    result = gw_webstore_paints_strategy(descriptor(), client, copy.deepcopy(cursor), context())
+    assert result.stats["detail_fetch_errors"] == 1
+    assert result.stats["refresh_misses"] == 0
+    assert result.cursor["details"][AIR] == cursor["details"][AIR]
+    assert run(cursor=result.cursor).stats["stale_details"] == 1  # still queued
+
+
+def test_failed_refreshes_stop_at_the_cap_and_the_record_stays_in_evidence() -> None:
+    cursor = retiled_air_cursor()
+    for expected in range(1, REFRESH_MISS_CAP + 1):
+        cursor = run(cursor=cursor, detail_404={AIR}).cursor
+        assert cursor["details"][AIR]["refreshMisses"] == expected
+
+    calls: list[str] = []
+    capped = run(cursor=cursor, detail_404={AIR}, calls=calls)
+    assert detail_calls(calls) == []  # no more 420 KB fetches for a dead route
+    assert (capped.stats["stale_details"], capped.stats["refresh_given_up"]) == (0, 1)
+    assert observation(capped, AIR_ABADDON).hints["launchDate"] == "2019-06-15"
+
+    # Another change of the listing is another reason to look: the count starts again, and a
+    # refresh that lands replaces the record and its miss bookkeeping.
+    roster = roster_payload()
+    hit = next(h for h in roster["results"][1]["hits"] if h["slug"] == AIR)
+    hit["images"] = [f"/app/resources/catalog/product/920x950/{AIR_TILE.replace('.jpg', '_v3.jpg')}"]
+    calls = []
+    refreshed = run(cursor=capped.cursor, roster=roster, calls=calls)
+    assert [c.rsplit("/", 1)[-1] for c in detail_calls(calls)] == [f"{AIR}.json"]
+    recorded = refreshed.cursor["details"][AIR]
+    assert "refreshMisses" not in recorded and "refreshListing" not in recorded
+    assert recorded["listing"]["imageFile"] == AIR_TILE.replace(".jpg", "_v3.jpg")
+
+
+def test_a_failed_refresh_never_erases_evidence_through_run_source(tmp_path: Path) -> None:
+    # End to end, as the reviewer reproduced it on 2026-12-20: before this, run 2 wrote
+    # {"detailMisses": 3} over the parsed record and the evidence lost its launch date for good.
+    def serving_robots(**kwargs: object) -> httpx.MockTransport:
+        inner = transport(**kwargs)
+
+        def handler(request: httpx.Request) -> httpx.Response:
+            if request.url.path == "/robots.txt":
+                return httpx.Response(200, text="User-agent: *\nAllow: /\n")
+            return inner.handle_request(request)
+
+        return httpx.MockTransport(handler)
+
+    def evidence() -> dict:
+        record = EvidenceStore(paths.evidence_products).load("mfr-gw-webstore-paints")
+        hints = record[f"mfr-gw-webstore-paints:{AIR_ABADDON}"].hints
+        return {key: hints.get(key) for key in ("launchDate", "volumeMl", "volumeSource")}
+
+    paths = DataPaths(tmp_path)
+    run_source(descriptor(), paths, context(), transport=serving_robots(), sleep=lambda s: None)
+    expected = {"launchDate": "2019-06-15", "volumeMl": 24, "volumeSource": "features"}
+    assert evidence() == expected
+
+    roster = roster_payload()
+    hit = next(h for h in roster["results"][1]["hits"] if h["slug"] == AIR)
+    hit["images"] = [f"/app/resources/catalog/product/920x950/{AIR_TILE.replace('.jpg', '_v2.jpg')}"]
+    health = run_source(
+        descriptor(), paths, context(budget=5),
+        transport=serving_robots(roster=roster, detail_404={AIR}), sleep=lambda s: None,
+    )
+    assert (health.stats["stale_details"], health.stats["refresh_misses"]) == (1, 1)
+    assert evidence() == expected
+    cursor = CursorStore(paths.evidence_products).load("mfr-gw-webstore-paints")
+    assert cursor["details"][AIR]["refreshMisses"] == 1
+
+
+DAWNSTONE_LISTING = {"pimKey": DAWNSTONE, "imageFile": "99189952031_dryDawnstone.svg", "version": 15492}
+
+
+def test_detail_404_gives_up_immediately_and_is_not_queued_again_while_the_listing_stands() -> None:
     result = run(detail_404={"Dry-Dawnstone-2019"})
-    assert result.cursor["details"]["Dry-Dawnstone-2019"] == {"detailMisses": DETAIL_MISS_CAP}
+    # The give-up records the listing it failed for, so a later change of that listing can be seen.
+    assert result.cursor["details"]["Dry-Dawnstone-2019"] == {
+        "detailMisses": DETAIL_MISS_CAP,
+        "listing": DAWNSTONE_LISTING,
+    }
     # The four listings with no captured detail answer 404 too.
     assert result.stats["detail_not_found"] == 5
     assert not result.cursor["pending_details"]
     assert len(result.observations) == ROSTER_SIZE  # still observed from the roster
     assert run(cursor=result.cursor).stats["details_fetched"] == 0
+
+
+def test_a_given_up_slug_is_queued_again_when_its_listing_changes() -> None:
+    given_up = run(detail_404={"Dry-Dawnstone-2019"}).cursor
+    roster = roster_payload()
+    hit = next(h for h in roster["results"][1]["hits"] if h["slug"] == "Dry-Dawnstone-2019")
+    hit["images"] = ["/app/resources/catalog/product/920x950/99189952063_dryDawnstone_v2.jpg"]
+    calls: list[str] = []
+    result = run(cursor=given_up, roster=roster, calls=calls)
+    # A new tile is exactly when a missing detail may have appeared: fetched again, and found.
+    assert [c.rsplit("/", 1)[-1] for c in detail_calls(calls)] == ["Dry-Dawnstone-2019.json"]
+    assert result.stats["stale_details"] == 1
+    recorded = result.cursor["details"]["Dry-Dawnstone-2019"]
+    assert "detailMisses" not in recorded
+    assert recorded["listing"]["imageFile"] == "99189952063_dryDawnstone_v2.jpg"
+
+
+def test_a_given_up_slug_that_fails_again_records_the_new_listing() -> None:
+    given_up = run(detail_404={"Dry-Dawnstone-2019"}).cursor
+    roster = roster_payload()
+    hit = next(h for h in roster["results"][1]["hits"] if h["slug"] == "Dry-Dawnstone-2019")
+    hit["images"] = ["/app/resources/catalog/product/920x950/99189952063_dryDawnstone_v2.jpg"]
+    again = run(cursor=given_up, roster=roster, detail_404={"Dry-Dawnstone-2019"})
+    assert again.cursor["details"]["Dry-Dawnstone-2019"] == {
+        "detailMisses": DETAIL_MISS_CAP,
+        "listing": {**DAWNSTONE_LISTING, "imageFile": "99189952063_dryDawnstone_v2.jpg"},
+    }
+    assert run(cursor=again.cursor, roster=roster).stats["details_fetched"] == 0
 
 
 def test_a_transient_detail_error_keeps_the_slug_queued() -> None:
@@ -802,17 +1021,29 @@ def test_a_transient_detail_error_keeps_the_slug_queued() -> None:
 def test_parse_misses_retry_up_to_the_cap_then_stop() -> None:
     result = run(drift_details=True)
     assert result.stats["detail_parse_misses"] == ROSTER_SIZE
-    assert all(d == {"detailMisses": 1} for d in result.cursor["details"].values())
+    assert all(d["detailMisses"] == 1 and d["listing"] for d in result.cursor["details"].values())
 
     for expected in (2, 3):
         result = run(cursor=result.cursor, drift_details=True)
-        assert all(d == {"detailMisses": expected} for d in result.cursor["details"].values())
+        assert all(d["detailMisses"] == expected for d in result.cursor["details"].values())
 
     # At the cap the slugs are no longer re-queued.
     capped = run(cursor=result.cursor, drift_details=True)
     assert capped.stats["details_fetched"] == 0
     assert capped.full_sweep is True
     assert len(capped.observations) == ROSTER_SIZE
+
+
+def test_parse_misses_count_again_from_one_when_the_listing_changes() -> None:
+    result = run(drift_details=True)
+    result = run(cursor=result.cursor, drift_details=True)
+    roster = roster_payload()
+    hit = next(h for h in roster["results"][1]["hits"] if h["slug"] == "Dry-Dawnstone-2019")
+    hit["images"] = ["/app/resources/catalog/product/920x950/99189952063_dryDawnstone_v2.jpg"]
+    result = run(cursor=result.cursor, roster=roster, drift_details=True)
+    misses = {slug: d["detailMisses"] for slug, d in result.cursor["details"].items()}
+    assert misses.pop("Dry-Dawnstone-2019") == 1  # the markup it failed on belonged to another tile
+    assert set(misses.values()) == {3}
 
 
 def test_index_and_product_record_agree_on_the_product_code() -> None:
