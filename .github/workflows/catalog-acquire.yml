@@ -1173,7 +1173,7 @@ jobs:
           # holds the data; this makes the event itself visible in the one place a maintainer is
           # certain to look before merging.
           if [ "${{ needs.acquire.result }}" = "cancelled" ]; then
-            echo "::error::At least one acquire group was CANCELLED (timeout, runner loss, or a manual/concurrency cancel). Its sources uploaded no evidence and were carried over from catalog/acquisition -- see 'Sources carried over' in the PR body. This run harvested nothing for them."
+            echo "::error::At least one acquire group was CANCELLED (timeout, runner loss, or a manual/concurrency cancel). Its sources uploaded no evidence, so this run harvested nothing for them: each keeps the unmerged copy catalog/acquisition held, where the branch alone had changed it, and main's copy otherwise -- see 'Sources carried over' in the PR body."
             crashed=1
           fi
 
