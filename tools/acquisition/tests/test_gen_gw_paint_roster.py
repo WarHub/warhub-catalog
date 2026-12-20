@@ -272,6 +272,29 @@ def test_brand_follows_the_code_map_the_tone_pro_workbook_and_the_2026_label() -
     }
 
 
+def test_a_code_map_row_with_an_original_sku_and_no_type_is_a_relabel_not_tone_pro() -> None:
+    """The 2026-12-17 evidence carried no `Type`: a `Paint`-sheet row that names its Original SKU is
+    still a new SKU of the Warhammer Colour code map, and keeps the range it states."""
+    result = run(
+        trade_rows=[
+            trade("99100000951", "SHADE: TEST KROAK (18ML) (6-PACK)", "24-51", volumeMl=18),
+            trade("99100000952", "Shade: Test Kroak (18Ml) (6 Pack)", "24-51", sheets=["Paint"], supersedes=[{"productCode": "99100000951"}], volumeMl=18),
+        ]
+    )
+    wh = release(result, WARHAMMER, "gw:24-51/shade/18ml")
+    assert [(s.code, s.set, s.region) for s in wh.skus] == [("99100000952", "Shade", None)]
+    assert wh.supersedes == [(release(result, CITADEL, "gw:24-51/shade/18ml"), "relabel")]
+
+
+def test_a_tone_pro_label_on_a_description_makes_the_code_tone_pro_whatever_else_is_stated() -> None:
+    result = run(
+        trade_rows=[trade("99100000961", "TN: TEST SKIN 3 12ML ROW", "27-61", volumeMl=12)],
+        storefront=[listing("99100000961", "Technical: Test Skin 3", "Technical")],
+    )
+    (only,) = result.releases
+    assert (only.brand, only.key) == (WARHAMMER, "gw:27-61/tone-pro/12ml")
+
+
 def test_a_bracketed_regional_edition_is_citadel_and_reported_as_what_a_bare_token_would_misfile() -> None:
     """The 2020-2022 regional sprays: `(UK/ROW)`, and White Scar's `(6-PACK) (ROW)`."""
     result = run(
@@ -424,6 +447,20 @@ def test_sku_dates_come_from_the_register() -> None:
     assert skus["99100002003"] == {"code": "99100002003", "introduced": "2024-02-05"}
 
 
+def test_a_code_withdrawn_twice_is_withdrawn_on_the_later_date() -> None:
+    """The later withdrawal counts: GW re-coded 80209999087 away on 2021-09-20 and again on 2022-07-04."""
+    result = run(
+        register=[
+            event("insert", "2019-06-15", "80200002051", "TEST BLUE SPRAY (ROE) (6-PK)", ssc="62-51"),
+            event("delete", "2021-09-20", "80200002051", "TEST BLUE SPRAY (ROE) (6-PK)", ssc="62-51"),
+            event("recode-from", "2022-07-04", "80200002051", "TEST BLUE SPRAY (ROE) (6-PK)", ssc="62-51"),
+        ]
+    )
+    (only,) = result.releases
+    assert only.skus[0].withdrawn == "2022-07-04"
+    assert (only.status, only.status_basis, only.status_date) == ("discontinued", "gw-register", "2022-07-04")
+
+
 def test_a_code_re_inserted_after_its_deletion_is_not_withdrawn() -> None:
     """Munitorum Varnish 99209999093: deleted 2022-11-21, inserted again 2023-10-02."""
     result = run(
@@ -482,6 +519,17 @@ def test_the_storefront_launch_date_dates_only_the_first_release_of_a_lineage() 
     )
     assert release(result, CITADEL, "gw:28-15/air/24ml").introduced == "2019-06-15"
     assert release(result, WARHAMMER, "gw:28-15/air/24ml").introduced is None
+
+
+def test_a_launch_date_later_than_the_releases_first_evidence_dates_nothing() -> None:
+    """A release GW's register already shows on 2017-05-01 did not launch on 2019-06-15."""
+    result = run(
+        trade_rows=[trade("99100002592", "AIR: TEST RED (24ML) (6-PACK)", "28-59", volumeMl=24)],
+        register=[event("delete", "2017-05-01", "99100002591", "AIR: TEST RED (24ML) (6-PACK)", ssc="28-59")],
+        storefront=[listing("99100002592", "Air: Test Red", "Air", launchDate="2019-06-15")],
+    )
+    assert release(result, CITADEL, "gw:28-59/air/24ml").introduced is None
+    assert lines(result, "introduced_from_launch_date") == []
 
 
 # --- status --------------------------------------------------------------------------------------
@@ -593,6 +641,58 @@ def test_status_rule_3_a_code_map_code_with_a_register_start_was_on_sale() -> No
     assert (r.status, r.status_basis) == ("suspected-discontinued", "absent-from-gw-storefront")
 
 
+@pytest.mark.parametrize(
+    "on_sale",
+    [
+        pytest.param({"hints": {"releaseDate": "2026-09-25"}}, id="price-list-release-date"),
+        pytest.param({"hints": {"sheets": ["Paint", "09.11.2026"]}}, id="china-order-form"),
+        pytest.param({"listing": 5}, id="storefront-row-five-sweeps-ago"),
+    ],
+)
+def test_status_rule_3_a_code_map_code_gw_shows_on_sale_is_not_upcoming(on_sale: dict) -> None:
+    """On sale: a register start, a GW price list's release date, a dated China Order Form (537 paint
+    codes are on one in the 41-file trade evidence, 2026-12-20), or any storefront row."""
+    row = code_map("99100003451", "C: TEST YELLOW 18ML ROW X6", "29-45", "ROW", volumeMl=18)
+    row["hints"].update(on_sale.get("hints", {}))
+    storefront = [ELSEWHERE]
+    if "listing" in on_sale:
+        storefront.append(listing("99100003451", "Contrast: Test Yellow", "Contrast", miss=on_sale["listing"], last_seen="2026-11-14"))
+    result = run(trade_rows=[row, ELSEWHERE_TRADE], storefront=storefront)
+    r = release(result, WARHAMMER, "gw:29-45/contrast/18ml")
+    assert (r.status, r.status_basis) == ("suspected-discontinued", "absent-from-gw-storefront")
+
+
+def test_status_rule_3_one_sku_on_sale_puts_its_release_on_sale() -> None:
+    """Rule 3 needs NO SKU of the release on sale: a JUC code GW never sold does not make a release
+    whose ROW code it re-coded onto upcoming."""
+    result = run(
+        trade_rows=[
+            code_map("99100003461", "L: TEST FUR 12ML ROW X6", "22-46", "ROW", volumeMl=12),
+            code_map("56100003461", "L: TEST FUR 12ML JUC X6", "22-46", "JUC", volumeMl=12),
+            ELSEWHERE_TRADE,
+        ],
+        register=[event("recode", "2026-03-09", "99100003461", "L: TEST FUR 12ML ROW X6", ssc="22-46", old="99100003460")],
+        storefront=[ELSEWHERE],
+    )
+    r = release(result, WARHAMMER, "gw:22-46/layer/12ml")
+    assert (r.status, r.status_basis) == ("suspected-discontinued", "absent-from-gw-storefront")
+
+
+def test_status_rule_3_one_code_map_sku_is_enough_when_nothing_is_on_sale() -> None:
+    """A release whose ROW code GW's code map assigned and whose JUC code only a unit-barcode list
+    names, neither ever on sale, is upcoming."""
+    result = run(
+        trade_rows=[
+            code_map("99100003471", "C: TEST GLOOM 18ML ROW X6", "29-47", "ROW", volumeMl=18),
+            trade("56100003471", "C: TEST GLOOM 18ML JUC X6", "29-47", sheets=["Paints"], volumeMl=18),
+            ELSEWHERE_TRADE,
+        ],
+        storefront=[ELSEWHERE],
+    )
+    r = release(result, WARHAMMER, "gw:29-47/contrast/18ml")
+    assert (r.status, r.status_basis) == ("upcoming", "gw-code-map")
+
+
 def test_status_rule_4_a_release_the_storefront_does_not_list_is_suspected_discontinued() -> None:
     result = run(
         trade_rows=[
@@ -606,6 +706,23 @@ def test_status_rule_4_a_release_the_storefront_does_not_list_is_suspected_disco
     assert (never.status, never.status_basis, never.status_date) == ("suspected-discontinued", "absent-from-gw-storefront", "2026-12-05")
     gone = release(result, CITADEL, "gw:28-36/air/24ml")
     assert (gone.status, gone.status_basis, gone.status_date) == ("suspected-discontinued", "absent-from-gw-storefront", "2026-11-28")
+
+
+def test_status_rule_4_dates_a_release_by_the_latest_sighting_of_any_of_its_rows() -> None:
+    result = run(
+        trade_rows=[
+            trade("99100003551", "AIR: TEST CASTE (24ML) (6-PACK)", "28-55", volumeMl=24),
+            trade("99100003552", "AIR: TEST CASTE (24ML) (6-PACK)", "28-55", volumeMl=24),
+            ELSEWHERE_TRADE,
+        ],
+        storefront=[
+            ELSEWHERE,
+            listing("99100003551", "Air: Test Caste", "Air", miss=4, last_seen="2026-11-28"),
+            listing("99100003552", "Air: Test Caste", "Air", miss=9, last_seen="2026-10-03"),
+        ],
+    )
+    r = release(result, CITADEL, "gw:28-55/air/24ml")
+    assert (r.status, r.status_date) == ("suspected-discontinued", "2026-11-28")
 
 
 def test_status_rule_5_without_storefront_evidence_a_release_is_current_on_trade_evidence() -> None:
@@ -794,6 +911,17 @@ def test_unlisted_the_product_code_is_the_newest_row_or_unsplit_sku() -> None:
     assert (only.product_code, only.ean, only.additional_eans) == ("99100004502", "0000000004502", ["0000000004501", "0000000004503"])
 
 
+def test_unlisted_the_newest_sku_is_the_one_with_the_latest_event_even_with_the_lower_code() -> None:
+    result = run(
+        register=[
+            event("insert", "2019-06-15", "99100004552", "BASE: TEST STONE (12ML) (6-PACK)", ssc="21-55", ean="0000000004552"),
+            event("insert", "2023-01-09", "99100004551", "BASE: TEST STONE (12ML) (6-PACK)", ssc="21-55", ean="0000000004551"),
+        ]
+    )
+    (only,) = result.releases
+    assert (only.product_code, only.ean, only.additional_eans) == ("99100004551", "0000000004551", ["0000000004552"])
+
+
 def test_with_no_row_or_unsplit_sku_the_product_code_is_the_lowest_code() -> None:
     result = run(
         trade_rows=[
@@ -925,6 +1053,20 @@ def test_a_lineage_whose_storefront_rows_carry_no_colour_family_is_colourless() 
         assert row.get("colourless") is True and "colourFamily" not in row
     unseen = rendered_release(result, CITADEL, "gw:27-52/technical/24ml")
     assert "colourless" not in unseen and "colourFamily" not in unseen
+
+
+def test_a_lineage_with_one_coloured_storefront_row_is_not_colourless() -> None:
+    trade_rows, _storefront = red_relabel()
+    result = run(
+        trade_rows=trade_rows,
+        storefront=[
+            listing(RED_ROW, "Layer: Test Red", "Layer", family="Red"),
+            listing(RED, "Layer: Test Red", "Layer", family=None, miss=9, last_seen="2026-10-03"),
+        ],
+    )
+    for brand in (CITADEL, WARHAMMER):
+        row = rendered_release(result, brand, "gw:22-01/layer/12ml")
+        assert (row.get("colourFamily"), "colourless" in row) == ("Red", False)
 
 
 def test_tone_pro_group_and_tone_come_from_the_storefront() -> None:

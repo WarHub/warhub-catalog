@@ -163,7 +163,9 @@ _SSC_SHAPE_RE = re.compile(r"^\d{2}-\d{2,3}$")
 # rebrand-map rows carry both and the 152 Tone Pro workbook rows neither (`Sku.rebrand_new`).
 CODE_MAP_SHEET = "Paint"
 # A trade list that says what GW SELLS: the weekly China Order Form, whose sheets are named by their
-# date. (No paint unit row carries one on 2026-12-20: the order forms list paints by pack code.)
+# date. Measured 2026-12-20 on the trade evidence read from all 41 listed files: 537 paint unit codes
+# carry one, among them the ROW codes of four Warhammer Colour releases (Nighthaunt Gloom, Mordant
+# Earth, Ironjawz Yellow, Imperial Fist) that no register start, price list or storefront row shows.
 _CURRENT_LIST_SHEET_RE = re.compile(r"^\d{2}\.\d{2}\.\d{4}$")
 
 # Storefront rows still listed this many sweeps after they were last seen keep a release current: a
