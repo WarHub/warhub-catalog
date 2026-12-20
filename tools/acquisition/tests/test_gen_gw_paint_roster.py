@@ -1,5 +1,5 @@
 # tools/acquisition/tests/test_gen_gw_paint_roster.py
-"""scripts/gen_gw_paint_roster.py: the GW paint roster, one rule of issue #252's spec at a time.
+"""scripts/gen_gw_paint_roster.py: the GW paint roster, one rule of spec #252 at a time.
 
 Every test builds a few rows of SYNTHETIC evidence -- trade observations, register events and
 storefront rows shaped like the committed ones -- and asks the generator what it makes of them. The
@@ -177,7 +177,8 @@ def test_only_codes_with_a_paint_ssc_prefix_are_paints() -> None:
 
 def test_a_suffixed_ssc_is_its_colours_and_the_code_joins_that_release() -> None:
     """GW's register gives Retributor Armour spray's 6-pack 99209999044 (deleted 2020-11-30) the
-    SSC 62-25-99: a code-only variant of 62-25's spray (decision 0.3), not a lineage of its own."""
+    SSC 62-25-99: a code-only variant of 62-25's spray (spec #252 decision 0.3), not a lineage of
+    its own."""
     result = run(
         trade_rows=[trade("99200005501", "TEST ARMOUR SPRAY (UK/ROW) (6-PK)", "62-55", volumeMl=400)],
         register=[event("delete", "2020-11-30", "99200005500", "TEST ARMOUR SPRAY (6-PACK)", ssc="62-55-99")],
@@ -377,7 +378,8 @@ def test_volume_comes_from_the_trade_hint_the_description_or_the_storefront() ->
 
 
 def test_a_storefront_row_whose_own_statements_disagree_gives_no_volume() -> None:
-    """volumeClaims (spec 1.5): GW's spec line, description and tile state different pot sizes."""
+    """volumeClaims (spec #252 section 1.5): GW's spec line, description and tile state different
+    pot sizes."""
     result = run(
         trade_rows=[trade("99100001301", "TEST FOUR", "28-13")],
         storefront=[listing("99100001301", "Air: Test Four", "Air", volumeClaims={"features": 24, "description": 12})],
@@ -678,7 +680,8 @@ def test_status_rule_2_every_trade_row_archived_is_discontinued_on_trade_evidenc
 
 
 def test_status_rule_2_reads_withdrawn_and_archived_separately() -> None:
-    """Spec rule 2: every SKU withdrawn, OR every SKU's trade row archived -- not a mix."""
+    """Spec #252 section 1.6, status rule 2: every SKU withdrawn, OR every SKU's trade row archived
+    -- not a mix."""
     result = run(
         trade_rows=[trade("99100003002", "BASE: TEST MIX (12ML) (6-PACK)", "21-30", volumeMl=12, archived=True), ELSEWHERE_TRADE],
         register=[event("delete", "2022-06-13", "99100003001", "BASE: TEST MIX (12ML) (6-PACK)", ssc="21-30")],

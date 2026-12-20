@@ -662,7 +662,8 @@ def _listing(obs: dict, links: _Links, report: Report) -> Listing | None:
 
 def _lineage_ssc(ssc: str) -> str:
     """The SSC a paint's lineage takes: a suffixed SSC (`62-25-99`) is its colour's (`62-25`), so a
-    code-only variant stays on its colour's release (decision 0.3) instead of starting a lineage."""
+    code-only variant stays on its colour's release (spec #252 decision 0.3) instead of starting a
+    lineage."""
     suffixed = _SSC_SUFFIXED_RE.match(ssc)
     return suffixed.group(1) if suffixed else ssc
 
@@ -1014,9 +1015,9 @@ def _link_ranges(groups: dict[tuple[str, str, str], list[Release]], lineage_leve
     range, an unknown date, an overlap -- links nothing and is reported.
 
     GW moved Hexwraith Flame and Nighthaunt Gloom from Technical (24 ml) to Contrast (18 ml) with a
-    deletion on 2022-06-13 and an insertion on 2022-07-04, not a code change (decision 0.3's range
-    change). The older range needs no introduction of its own (those two have none: their codes
-    predate the register); ranges are ordered by when the evidence first shows them."""
+    deletion on 2022-06-13 and an insertion on 2022-07-04, not a code change (the range change of
+    spec #252 decision 0.3). The older range needs no introduction of its own (those two have none:
+    their codes predate the register); ranges are ordered by when the evidence first shows them."""
     by_lineage: dict[tuple[str, str], list[list[Release]]] = {}
     members_of: dict[tuple[str, str], list[Release]] = {}
     for (brand, lineage, _set_name), members in sorted(groups.items()):
@@ -1051,7 +1052,7 @@ def _link_ranges(groups: dict[tuple[str, str, str], list[Release]], lineage_leve
 
 
 def _status(release: Release, storefront_present: bool, first_seen: str | None) -> None:
-    """Spec 1.6's status rules, first that applies (module docstring)."""
+    """Spec #252 section 1.6's status rules, first that applies (module docstring)."""
     listings = release.listings
     if any(listing.miss == 0 for listing in listings):
         release.status, release.status_basis = "current", "gw-storefront"
