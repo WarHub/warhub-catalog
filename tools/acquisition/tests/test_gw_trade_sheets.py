@@ -6,7 +6,7 @@ rather than fail loudly, which is why they get dedicated tests:
 
 1. GW's 12-digit INTERNAL codes parse as valid UPC-A and would be stored as retail barcodes. (A
    12-digit value with GW's own GS1 prefix is a barcode whose check digit was dropped, and gets
-   it back -- addendum A.)
+   it back -- spec #252 addendum A.)
 2. 14-digit `Barcode (6-Pack)` values are GTIN-14 case codes, not retail barcodes.
 3. The media API degrades to an empty-assets HTTP 200 under load instead of returning 429, which
    makes a paginator silently under-report and still pass its contract.
@@ -948,8 +948,8 @@ def test_a_category_column_outranks_race():
     ],
 )
 def test_a_pack_column_becomes_pack_hints_on_its_unit_only(unit, pack, gtin, expected):
-    """`caseGtin` only when it is the pack code plus a valid GS1 check digit (spec 1.4) -- the
-    anatomy of 337 of 337 pack rows in GW's China price file."""
+    """`caseGtin` only when it is the pack code plus a valid GS1 check digit (spec #252 section
+    1.4) -- the anatomy of 337 of 337 pack rows in GW's China price file."""
     from warhub_acquisition.acquire.strategies.gw_trade_sheets import _pack_hints
 
     assert _pack_hints(unit, pack, gtin) == expected
@@ -1656,7 +1656,7 @@ _TONE_PRO_HEADER = ("SKU", "Pack SKU", "SSC", "Product Description", "Individual
 _REBRAND_HEADER = ("Original SKU", "Original Pack SKU", "New SKU", "New Pack SKU", "SSC", "Product Description",
                    "New Individual barcode", "New pack barcode", "Type", "Range")
 _TRADE_RANGE_HEADER = ("Product Code", "Description", "Barcode", "Release Date", "UKR", "Trade Price")
-# The price lists' layouts (addendum A, measured 2026-12-20), with fake prices.
+# The price lists' layouts (spec #252 addendum A, measured 2026-12-20), with fake prices.
 _ANZ_HEADER = ("Release Date (Last 4 Weeks)", "Module", "System", "Race", "SS Code", "Product Code", "Order",
                "Qty in Pack", "Barcode", "OZD(GST EXCLUSIVE)", "OLD OZ MRP", "NEW OZD(GST EXCLUSIVE)", "NEW OZ MRP",
                "OLD NZD(GST EXCLUSIVE)", "OLD NZ MRP", "NEW NZD(GST EXCLUSIVE)", "NEW NZ MRP")
@@ -1955,10 +1955,10 @@ def test_the_inventory_names_every_spreadsheet_its_sheets_and_what_became_of_it(
 
 
 def test_the_planograms_and_the_packaging_list_are_unrecognised_and_pass_the_tripwire(tmp_path):
-    """Addendum A: every listed spreadsheet is read and judged by its sheets. The planograms and
-    the packaging list hold no layout this module reads -- shelf grids, packaging weights, and
-    T150's hidden `Retail` sheet of undated codes -- so each is listed, sheet by
-    sheet with its state and header, and none holds back the run."""
+    """Spec #252 addendum A: every listed spreadsheet is read and judged by its sheets. The
+    planograms and the packaging list hold no layout this module reads -- shelf grids, packaging
+    weights, and T150's hidden `Retail` sheet of undated codes -- so each is listed, sheet by sheet
+    with its state and header, and none holds back the run."""
     from warhub_acquisition.acquire.strategies.gw_trade_sheets import inventory_problems
 
     listing = [_asset(path, title) for path, (title, _payload) in _planogram_workbooks().items()]
@@ -1991,10 +1991,10 @@ def test_the_planograms_and_the_packaging_list_are_unrecognised_and_pass_the_tri
 
 
 def test_the_tripwire_refuses_unread_barcodes_and_an_unreadable_workbook_only(tmp_path):
-    """Narrow on purpose (spec 1.2): an unrecognised sheet whose header names a barcode column, a
-    workbook that downloaded but could not be parsed, a parsed file with no recognised sheet, and
-    a malformed entry. A failed download is reported and retried by the next run; a planogram, a
-    packaging list or a stock report is listed and passes."""
+    """Narrow on purpose (spec #252 section 1.2): an unrecognised sheet whose header names a
+    barcode column, a workbook that downloaded but could not be parsed, a parsed file with no
+    recognised sheet, and a malformed entry. A failed download is reported and retried by the next
+    run; a planogram, a packaging list or a stock report is listed and passes."""
     from warhub_acquisition.acquire.strategies.gw_trade_sheets import inventory_problems
 
     result, _site_ = _live_run(tmp_path)
@@ -2034,8 +2034,9 @@ def test_an_unknown_sheet_beside_a_known_one_adds_nothing_but_its_inventory_line
 
 
 def test_the_price_lists_parse(tmp_path):
-    """The four layouts of addendum A: the ANZ and China price-change files, Tone Pro's UK/CH/EU
-    lists keyed by the pack SKU, and Tone Pro's ANZ list with its `Prodduct Code(single)`."""
+    """The four layouts of spec #252 addendum A: the ANZ and China price-change files, Tone Pro's
+    UK/CH/EU lists keyed by the pack SKU, and Tone Pro's ANZ list with its
+    `Prodduct Code(single)`."""
     result, _site_ = _live_run(tmp_path)
     by_key = {o.key: o for o in result.observations}
 
@@ -2461,7 +2462,7 @@ def test_one_fact_restated_by_every_register_generation_is_one_event_naming_the_
     """Each register restates the whole history. 18.05 calls the module column `Trade range` and
     writes dates as text; 25.09 calls it `Module` and writes numbers as floats. The first-captured
     (oldest upload) values win, `workbook` included: it names the first register that stated the
-    fact (spec 1.1)."""
+    fact (spec #252 section 1.1)."""
     events, _stats = _events([
         ("InsertDelete18.05.2026.xlsx", "Deletions", "register-delete", {
             "Product Code": "9918995301706", "Description": "SHADE: NULN OIL (24ML) (6-PACK)", "SS Code": "24-14",

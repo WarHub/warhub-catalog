@@ -184,8 +184,8 @@ _DOC_TYPE = 118
 # downloaded, and what it holds is decided from its bytes (`_unreadable_format`, `_sheet_kind`).
 _SPREADSHEET_SUFFIXES = (".xlsx", ".xlsm", ".xls", ".xlsb", ".ods", ".csv")
 
-# What became of each listed spreadsheet (spec 1.2). `unrecognised`: no sheet has a known layout,
-# including a format openpyxl cannot open; `deferred`: beyond `--budget` this run.
+# What became of each listed spreadsheet (spec #252 section 1.2). `unrecognised`: no sheet has a
+# known layout, including a format openpyxl cannot open; `deferred`: beyond `--budget` this run.
 INVENTORY_STATUSES: tuple[str, ...] = ("parsed", "unrecognised", "duplicate", "deferred", "error")
 SHEET_STATES: tuple[str, ...] = ("visible", "hidden", "veryHidden")
 UNRECOGNISED = "unrecognised"
@@ -393,11 +393,11 @@ _SHEET_KINDS: tuple[tuple[str, frozenset[str], str | None], ...] = (
     ("trade-range", frozenset({"Product Code", "Barcode", "Release Date"}), None),
     ("china-order-form", frozenset({"Product Code", "Short Code", "Category (ENG)", "Barcode"}), None),
     ("tone-pro", frozenset({"SKU", "Individual Barcode", "Product Description", "SSC"}), None),
-    # The price-list family (addendum A, measured 2026-12-20). `ANZ Price Changes September 2026`
-    # (sheet `Export`, 1,800 rows under three note rows); `中国价格调整 - 2026年9月` (1,428 unit rows
-    # with an EAN-13 and 337 pack rows with a GTIN-14); `WARHAMMER TONE PRO PRICES UK / CH / EU`
-    # (152 rows each, keyed by the 13-digit pack SKU); `WARHAMMER TONE PRO PRICES ANZ` (152 unit
-    # rows with their barcodes).
+    # The price-list family (spec #252 addendum A), measured 2026-12-20:
+    # `ANZ Price Changes September 2026` (sheet `Export`, 1,800 rows under three note rows);
+    # `中国价格调整 - 2026年9月` (1,428 unit rows with an EAN-13 and 337 pack rows with a GTIN-14);
+    # `WARHAMMER TONE PRO PRICES UK / CH / EU` (152 rows each, keyed by the 13-digit pack SKU);
+    # `WARHAMMER TONE PRO PRICES ANZ` (152 unit rows with their barcodes).
     ("price-changes-anz", frozenset({"Product Code", "Order", "Barcode", "Race"}), None),
     ("price-changes-china", frozenset({"Product Code", "Barcode", "Current CNR", "New CNR"}), None),
     ("price-list-tone-pro", frozenset({"Product Code", "Description", "Pots per Pack", "Global Release Date"}), None),
@@ -574,9 +574,9 @@ _KIND_ONLY_COLUMNS: dict[str, frozenset[str]] = {
     "Pots per Pack": _PRICE_KINDS,
 }
 
-# The pack suffixes a 13-digit code may carry to stand for its unit (addendum A): 9,477 of the
-# order forms' 9,487 pack rows and all 337 of the China price file's (2026-12-20). The other ten, a
-# tote bag's 20-pack (`…20`), fall outside the two suffixes the addendum maps and add nothing.
+# The pack suffixes a 13-digit code may carry to stand for its unit (spec #252 addendum A): 9,477
+# of the order forms' 9,487 pack rows and all 337 of the China price file's (2026-12-20). The
+# other ten, a tote bag's 20-pack (`…20`), fall outside these two suffixes and add nothing.
 _PACK_ROW_SUFFIXES: tuple[str, ...] = ("03", "06")
 
 
@@ -974,8 +974,8 @@ def _row_hints(row: dict, sheet_title: str, name: str, kind: str | None = None) 
 # digit -- 337 of 337 pack rows in GW's China price file (2026-12-20), and the anatomy the register
 # keeps (`_register_side`).
 _PACK_CODE_COLUMNS = ("Pack SKU", "Pack Code", "New Pack SKU")
-# How many units a price list's pack holds. Read on the price lists only, where the addendum
-# measured them; elsewhere a `Qty` column may be an order quantity.
+# How many units a price list's pack holds. Read on the price lists only, where spec #252's
+# addendum A measured them; elsewhere a `Qty` column may be an order quantity.
 _QUANTITY_COLUMNS = ("Qty in Pack", "Qty", "Pots per Pack")
 _CASE_GTIN_COLUMNS = ("Pack Barcode", "Barcode (6-Pack)", "New pack barcode")
 
@@ -1499,11 +1499,11 @@ def _withdrawals(events: list[dict], undated_deletions: set[str]) -> dict[str, s
     run. A Deletions row with no date (older extracts only) is a stop before every dated start
     (date ""), so it withdraws only a code that nothing ever started.
 
-    This is the rule the paint roster applies (spec 1.6). Until 2026-12-20 the decision was made
-    per sheet title, and every sheet but Insertions, Deletions and Code Changes counted as a
-    current listing -- including the April 2025 unit-barcode list, so 203 codes the register had
-    withdrawn came out live; and a code change's old side withdrew nothing, so 62 more did
-    (measured over the 41 listed spreadsheets).
+    This is the rule the paint roster applies (spec #252 section 1.6). Until 2026-12-20 the
+    decision was made per sheet title, and every sheet but Insertions, Deletions and Code Changes
+    counted as a current listing -- including the April 2025 unit-barcode list, so 203 codes the
+    register had withdrawn came out live; and a code change's old side withdrew nothing, so 62
+    more did (measured over the 41 listed spreadsheets).
     """
     starts: dict[str, str] = {}
     stops: dict[str, str] = {}
