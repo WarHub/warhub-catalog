@@ -138,11 +138,12 @@ new prices; the new ones apply from the month its file name names (`September 20
 so prices are decided once every row is read (`_decide_prices`): per currency, the newest
 workbook in force wins -- GW restates every yuan RRP on each weekly China Order Form -- a
 workbook dated after the run gives none, and a price list fills only a currency no other
-workbook prices. A 13-digit pack code (`…06`, `…03`) adds `packCode` / `caseGtin` /
-`packQuantity` hints to its unit's observation and mints none. GW's ANZ export drops the EAN
-check digit (`501192125284` for `5011921252848`): a 12-digit barcode with an accepted GS1 prefix
-gets its check digit back (`_row_barcode`), and an observation whose barcode is a rebuilt one
-carries the hint `eanCheckDigit: rebuilt`.
+workbook prices. A 13-digit pack code (`…06`, `…03`) on a price list or a listing adds
+`packCode` / `caseGtin` / `packQuantity` hints to its unit's observation and mints none
+(`_PACK_ROW_KINDS`). GW's ANZ export drops the EAN check digit (`501192125284` for
+`5011921252848`): a 12-digit barcode with an accepted GS1 prefix gets its check digit back
+(`_row_barcode`), and an observation whose barcode is a rebuilt one carries the hint
+`eanCheckDigit: rebuilt`.
 
 `full_sweep` is always False: this is a budgeted slice of workbooks, not a population census of
 GW's range, and must never drive miss-streak/liveness decisions for products it does not list.
@@ -405,10 +406,11 @@ KNOWN_KINDS: frozenset[str] = frozenset(kind for kind, _signature, _title in _SH
 # The kinds that list what GW sells: the Trade Direct Range, the weekly China Order Form and the
 # Warhammer Colour rebrand map's new SKUs. A code one of them lists stays current over a register
 # withdrawal dated BEFORE the listing (`_listing_date`, `_is_archived`); the rebrand map names no
-# date, so it keeps no withdrawn code current. Everything else -- the register itself, a
-# unit-barcode reference list (Individual Barcodes April 2025, re-uploaded on 2026-06-10 as
-# 独立条形码 2025年4月_1), a price list, the rebrand file's Hobby tab, the Tone Pro codes -- attests
-# a code and its barcode, not that GW still sells it.
+# date, so it keeps no withdrawn code current. A listing's pack row lists its unit, as a register
+# pack row withdraws it: the order forms list paints only as six-packs. Everything else -- the
+# register itself, a unit-barcode reference list (Individual Barcodes April 2025, re-uploaded on
+# 2026-06-10 as 独立条形码 2025年4月_1), a price list, the rebrand file's Hobby tab, the Tone Pro
+# codes -- attests a code and its barcode, not that GW still sells it.
 _LISTING_KINDS: frozenset[str] = frozenset({"trade-range", "china-order-form", "rebrand-map"})
 
 # The price lists. Their rows are applied after every other workbook's and only fill what is
@@ -417,6 +419,13 @@ _LISTING_KINDS: frozenset[str] = frozenset({"trade-range", "china-order-form", "
 _PRICE_KINDS: frozenset[str] = frozenset(
     {"price-changes-anz", "price-changes-china", "price-list-tone-pro", "price-list-tone-pro-anz"}
 )
+
+# The kinds whose 13-digit codes are pack rows of a unit (`_PACK_ROW_SUFFIXES`): the price lists,
+# and the listings -- the China Order Forms list every paint as a six-pack (`9918995133606`, case
+# GTIN `99189951336063`), 9,487 pack rows over 23 forms for 602 units (2026-12-20). A pack row adds
+# `packCode` / `caseGtin` to its unit's observation, lists its unit if its kind lists, and mints
+# nothing.
+_PACK_ROW_KINDS: frozenset[str] = _PRICE_KINDS | _LISTING_KINDS
 
 # Kinds whose `Range` column holds shelf-fixture codes (BS:A, E:P210: 604 of 604 rows of the
 # Warhammer Colour rebrand file, 2026-12-20) rather than a range: read as `tradeModule`. On the
@@ -504,12 +513,14 @@ _IDENTIFIER_COLUMNS: frozenset[str] = frozenset(
 
 
 def _column_key(text: str) -> str:
-    """What identifies a column: case, spacing, a missing space before `(` and GW's doubled letter
-    in `Prodduct` (the Tone Pro ANZ price list, 2026-10) do not."""
+    """What identifies a column: case, spacing, a missing space before `(`, GW's doubled letter in
+    `Prodduct` (the Tone Pro ANZ price list, 2026-10) and its clipped `Product Cod` (the China
+    Order Forms of 21.09.2026, both uploads, 1,851 rows each) do not."""
     key = " ".join(text.split()).lower()
     key = re.sub(r"\s*\(\s*", " (", key)
     key = re.sub(r"\s*\)", ")", key)
     key = re.sub(r"\bprod+uct\b", "product", key)
+    key = re.sub(r"\bproduct cod\b", "product code", key)
     return key.strip()
 
 
@@ -559,8 +570,10 @@ _KIND_ONLY_COLUMNS: dict[str, frozenset[str]] = {
     "Pots per Pack": _PRICE_KINDS,
 }
 
-# The pack suffixes a price list's 13-digit code may carry to stand for its unit (addendum A).
-_PRICE_PACK_SUFFIXES: tuple[str, ...] = ("03", "06")
+# The pack suffixes a 13-digit code may carry to stand for its unit (addendum A): 9,477 of the
+# order forms' 9,487 pack rows and all 337 of the China price file's (2026-12-20). The other ten, a
+# tote bag's 20-pack (`…20`), fall outside the two suffixes the addendum maps and add nothing.
+_PACK_ROW_SUFFIXES: tuple[str, ...] = ("03", "06")
 
 
 # Excel's error values, which openpyxl hands back as the text of the cached result: a lookup
@@ -965,6 +978,22 @@ def _pack_hints(unit_code: str, pack_code: object, case_gtin: object) -> dict[st
     return hints
 
 
+def _clipped_pack(code: str | None, row: dict) -> str | None:
+    """The pack code of a pack row whose code GW clipped to its 11-digit unit code, read from the
+    row's case GTIN -- which must be that unit's pack code plus a valid GS1 check digit -- or None.
+
+    Both China Order Forms named 21.09.2026 (the ones headed `Product Cod`) write each six-pack's
+    `9918995133606` as `99189951336` beside its case GTIN `99189951336063`: 353 rows each, which
+    the next upload of the same week writes in full (2026-12-20).
+    """
+    if code is None or len(code) != _CODE_DIGITS:
+        return None
+    gtin = _digits(_first(row, "Barcode"), hyphens=True)
+    if gtin is not None and len(gtin) == 14 and gtin.startswith(code) and _gtin_check_ok(gtin):
+        return gtin[:13]
+    return None
+
+
 def _cell_text(value: object) -> str:
     """A cell as text, reading an integral float as the integer it is.
 
@@ -1242,10 +1271,13 @@ _RETAIL_PRICES: dict[str, tuple[tuple[str, str, str | None], ...]] = {
 # The regional Trade Direct Range's `UKR`: median(sheet / catalog priceGbp) = 1.000 over 822
 # products, i.e. the UK retail price.
 _UK_RETAIL = ("priceGbp", "UKR", None)
-# A pack row's price is the unit's only where the column says it is one pot's (Tone Pro's
-# `… RRP 1 Pot`). GW's China price file prices its pack rows without saying per what, so they add
-# pack hints and no price.
-_UNIT_PRICED_PACK_KINDS: frozenset[str] = frozenset({"price-list-tone-pro"})
+# The kinds whose pack rows state ONE pot's retail price, so a pack row's price is its unit's.
+# Tone Pro's lists say so (`… RRP 1 Pot`). GW's China files say it by their numbers (measured
+# 2026-12-20): the price file's `New CNR` equals the newest order form's `RRP` on 336 of the 337
+# pack rows the two share (the other equals its `Current CNR`), and a 12 ml Base six-pack row reads
+# 36 yuan where the ANZ file prices the same paints at AUD 6.60 a pot (`Qty in Pack` 6) -- a
+# six-pack would be six times that.
+_UNIT_PRICED_PACK_KINDS: frozenset[str] = frozenset({"price-list-tone-pro", "price-changes-china", "china-order-form"})
 
 _MONTHS: dict[str, int] = {
     name: number
@@ -1345,8 +1377,8 @@ def _decide_prices(
 
     Decided once every row is read, like `archived`, because a price is a dated fact and a
     first-wins merge kept the OLDEST: GW's weekly China Order Forms restate every yuan RRP, and the
-    first one read (03.08.2026) predates the September 2026 price change. Of the 1,642 products the
-    forms price, 1,389 have a newest RRP in force other than that first form's (measured over the
+    first one read (03.08.2026) predates the September 2026 price change. Of the 2,209 products the
+    forms price, 1,741 have a newest RRP in force other than that first form's (measured over the
     41 listed spreadsheets, 2026-12-20).
     """
     for key, held in claims.items():
@@ -1912,12 +1944,13 @@ def gw_trade_sheets_strategy(
         "ean_check_digit_rebuilt": 0,
         "ean_rebuilt_agrees": 0,
         "ean_rebuilt_differs": 0,
-        # The price lists (see _PRICE_KINDS): unit rows, pack rows folded onto their unit, and pack
-        # rows whose unit no row observes (listed as a count in the inventory's notes).
+        # The price lists' unit rows (see _PRICE_KINDS); pack rows of the price lists and order
+        # forms folded onto their unit (see _PACK_ROW_KINDS), pack rows whose unit no row observes
+        # (listed as a count in the inventory's notes) and pack rows with another suffix.
         "price_unit_rows": 0,
-        "price_pack_rows": 0,
-        "price_pack_rows_without_unit": 0,
-        "price_pack_rows_other_suffix": 0,
+        "pack_rows": 0,
+        "pack_rows_without_unit": 0,
+        "pack_rows_other_suffix": 0,
         # Re-coding lineage captured from `Code Changes` rows (see _attach_lineage).
         "lineage_links": 0,
         "lineage_with_barcode": 0,
@@ -2028,50 +2061,28 @@ def gw_trade_sheets_strategy(
     # Collected here and resolved AFTER every workbook is parsed, because the placeholder filter
     # below can only be applied once all occurrences of an old barcode have been counted.
     lineage: list[tuple[str, str, object, str | None, str | None]] = []
-    # Price-list pack rows whose unit no row observes, per workbook (the inventory's notes).
+    # Pack rows whose unit no row observes, per workbook (the inventory's notes).
     orphan_packs: dict[str, int] = {}
     # Every retail price a row states, by observation key and target (`_decide_prices`).
     price_claims: dict[str, dict[str, tuple[tuple[int, str], float]]] = {}
+
+    def note_listing(kind: str, workbook_name: str, sheet_title: str, code: str) -> None:
+        if kind not in _LISTING_KINDS:
+            return
+        dated = _listing_date(workbook_name, sheet_title)
+        if dated <= run_date:
+            # A listing dated after the run is not in force yet, as its prices are not
+            # (`_price_rank`): it keeps nothing current until its week begins.
+            listed[code] = max(listed.get(code, _UNDATED), dated)
 
     def claim_prices(kind: str, workbook_name: str, sheet_title: str, row: dict, key: str) -> None:
         rank = _price_rank(kind, workbook_name, sheet_title, run_date)
         if rank is not None:
             _claim_prices(price_claims, key, rank, _row_prices(row, kind, workbook_name, run_date))
 
-    # The price lists rank below every other workbook: their rows come last and only fill.
-    ordered = [item for item in captured if item[2] not in _PRICE_KINDS]
-    ordered += [item for item in captured if item[2] in _PRICE_KINDS]
-    for workbook_name, sheet_title, kind, row in ordered:
-        if kind is None:
-            stats["skipped_no_kind"] += 1
-            continue
-        code = _first(row, *_CODE_COLUMNS)
-        name = _row_name(row, kind)
-        if code is None or name is None:
-            continue
-
+    def add_unit(workbook_name: str, sheet_title: str, kind: str, row: dict, code: object, name: object) -> None:
         if kind in _PRICE_KINDS:
-            pack = _digits(code)
-            if pack is not None and len(pack) == 13:
-                if pack[_CODE_DIGITS:] not in _PRICE_PACK_SUFFIXES:
-                    stats["price_pack_rows_other_suffix"] += 1
-                    continue
-                stats["price_pack_rows"] += 1
-                key = f"{descriptor.id}:{pack[:_CODE_DIGITS]}"
-                existing = observations.get(key)
-                if existing is None:
-                    # A pack row alone mints no unit: its unit code is attested by nothing else here.
-                    stats["price_pack_rows_without_unit"] += 1
-                    orphan_packs[workbook_name] = orphan_packs.get(workbook_name, 0) + 1
-                    continue
-                hints = _row_hints(row, sheet_title, str(name), kind)
-                hints.update(_pack_hints(pack[:_CODE_DIGITS], pack, _first(row, "Barcode", *_CASE_GTIN_COLUMNS)))
-                observations[key] = _merge(existing, existing.model_copy(update={"hints": hints}))
-                if kind in _UNIT_PRICED_PACK_KINDS:
-                    claim_prices(kind, workbook_name, sheet_title, row, key)
-                continue
             stats["price_unit_rows"] += 1
-
         raw_barcode = _first(row, *_BARCODE_COLUMNS)
         ean, rebuilt = _row_barcode(raw_barcode)
         if ean is None:
@@ -2079,7 +2090,7 @@ def gw_trade_sheets_strategy(
                 stats["skipped_no_ean"] += 1
             else:
                 stats["skipped_bad_prefix"] += 1
-            continue
+            return
 
         sku = _code(code, known)
         key = f"{descriptor.id}:{sku}"
@@ -2118,15 +2129,65 @@ def gw_trade_sheets_strategy(
         )
         observations[key] = fresh if existing is None else _merge(existing, fresh)
         claim_prices(kind, workbook_name, sheet_title, row, key)
-        if kind in _LISTING_KINDS:
-            dated = _listing_date(workbook_name, sheet_title)
-            if dated <= run_date:
-                # A listing dated after the run is not in force yet, as its prices are not
-                # (`_price_rank`): it keeps nothing current until its week begins.
-                listed[sku] = max(listed.get(sku, _UNDATED), dated)
+        note_listing(kind, workbook_name, sheet_title, sku)
         if kind == "register-delete" and _as_date(_first(row, "Date", "Change Date", "Effective Date")) is None:
             undated_deletions.add(sku)
         stats["emitted"] += 1
+
+    def add_pack(workbook_name: str, sheet_title: str, kind: str, row: dict, pack: str, name: object) -> bool:
+        """Fold a pack row onto its unit's observation; False when no row observes the unit."""
+        unit = pack[:_CODE_DIGITS]
+        key = f"{descriptor.id}:{unit}"
+        existing = observations.get(key)
+        if existing is None:
+            return False
+        hints = _row_hints(row, sheet_title, str(name), kind)
+        hints.update(_pack_hints(unit, pack, _first(row, "Barcode", *_CASE_GTIN_COLUMNS)))
+        observations[key] = _merge(existing, existing.model_copy(update={"hints": hints}))
+        if kind in _UNIT_PRICED_PACK_KINDS:
+            claim_prices(kind, workbook_name, sheet_title, row, key)
+        note_listing(kind, workbook_name, sheet_title, unit)
+        return True
+
+    unit_rows: list[tuple[str, str, str, dict, object, object]] = []
+    pack_rows: list[tuple[str, str, str, dict, str, object]] = []
+    for workbook_name, sheet_title, kind, row in captured:
+        if kind is None:
+            stats["skipped_no_kind"] += 1
+            continue
+        code = _first(row, *_CODE_COLUMNS)
+        name = _row_name(row, kind)
+        if code is None or name is None:
+            continue
+        digits = _digits(code) if kind in _PACK_ROW_KINDS else None
+        pack = digits if digits is not None and len(digits) == 13 else _clipped_pack(digits, row)
+        if pack is not None:
+            if pack[_CODE_DIGITS:] not in _PACK_ROW_SUFFIXES:
+                stats["pack_rows_other_suffix"] += 1
+                continue
+            stats["pack_rows"] += 1
+            pack_rows.append((workbook_name, sheet_title, kind, row, pack, name))
+        else:
+            unit_rows.append((workbook_name, sheet_title, kind, row, code, name))
+
+    # The price lists rank below every other workbook, so their rows come last and only fill
+    # (`_merge` is first-wins). A pack row mints nothing, so it folds once its unit is observed: an
+    # order form's pack row right after the unit rows of every other workbook, or, when only a price
+    # list observes its unit, after the price lists' unit rows. Nothing depends on the order the
+    # workbooks are read in.
+    def by_tier(rows: list, price_lists: bool) -> list:
+        return [item for item in rows if (item[2] in _PRICE_KINDS) is price_lists]
+
+    for item in by_tier(unit_rows, False):
+        add_unit(*item)
+    waiting = [item for item in by_tier(pack_rows, False) if not add_pack(*item)]
+    for item in by_tier(unit_rows, True):
+        add_unit(*item)
+    for item in waiting + by_tier(pack_rows, True):
+        if not add_pack(*item):
+            # A pack row alone mints no unit: its unit code is attested by nothing else here.
+            stats["pack_rows_without_unit"] += 1
+            orphan_packs[item[0]] = orphan_packs.get(item[0], 0) + 1
     _decide_prices(observations, price_claims)
 
     # Refresh the committed extract only on a live run -- a `--from-snapshot` parse must never

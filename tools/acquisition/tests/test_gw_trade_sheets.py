@@ -443,7 +443,7 @@ def _form_row(code, barcode, rrp, name="LAYER: BESTIGOR FLESH (12ML) (6-PACK)"):
 
 def test_the_newest_price_in_force_wins_whatever_order_the_workbooks_are_read_in(tmp_path):
     """GW restates every yuan RRP on each weekly China Order Form. A first-wins merge kept the
-    first form read, 03.08.2026, and its pre-September prices: 1,389 of the 1,642 products the
+    first form read, 03.08.2026, and its pre-September prices: 1,741 of the 2,209 products the
     forms price have a newer RRP in force (2026-12-20). A form dated after the run (21.12.2026,
     uploaded 2026-12-18) prices nothing yet; the China price file fills only a product no form
     prices. The Trade Direct Range's UKR is dated by its file name the same way."""
@@ -478,6 +478,49 @@ def test_the_newest_price_in_force_wins_whatever_order_the_workbooks_are_read_in
         assert by_key[f"mfr-gw-trade:{only_priced_by_the_file}"].hints["rrp"] == {"CNY": 155.55}
 
 
+def test_an_order_forms_pack_row_lists_and_prices_its_unit_and_mints_nothing(tmp_path):
+    """The order forms list every paint as a six-pack (`9918995133606`, case GTIN `…063`) and price
+    it per pot (36 yuan for a 12 ml pot GW prices at AUD 6.60). A pack row lists its unit as the
+    register's pack rows withdraw it: Bestigor Flesh, recoded away on 2026-09-21, is on the form
+    GW titled 28.09.2026 (in a file still named 21.09.2026), so it is current; a form dated the day
+    of the withdrawal does not override it."""
+    relisted, stale, orphan = "99189951336", "99189951243", "99189959999"
+    stale_ean = _ean("501192118831")
+    by_key, result = _replay(tmp_path, [
+        ("独立条形码 2025年4月_1.xlsx", "Paints", "unit-barcodes", {
+            "Range": "Paint - WH Colour - Layer", "PRODUCT NAME": "L: BESTIGOR FLESH", "Unit Code": relisted,
+            "Barcode (Single)": "5011921197453"}),
+        ("独立条形码 2025年4月_1.xlsx", "Paints", "unit-barcodes", {
+            "Range": "Paint - WH Colour - Layer", "PRODUCT NAME": "L: NOT BESTIGOR", "Unit Code": stale,
+            "Barcode (Single)": stale_ean}),
+        ("Insert_Delete_25.09.2026.xlsx", "Deletions", "register-delete", {
+            "Product Code": relisted + "06", "Description": "LAYER: BESTIGOR FLESH (12ML) (6-PACK)",
+            "SS Code": "22-38", "Barcode": "99189951336063", "Date": "2026-09-21"}),
+        ("Insert_Delete_25.09.2026.xlsx", "Deletions", "register-delete", {
+            "Product Code": stale + "06", "Description": "LAYER: NOT BESTIGOR (12ML) (6-PACK)",
+            "SS Code": "22-39", "Barcode": "99189951243064", "Date": "2026-09-21"}),
+        (_FORM.format("21.09.2026"), "28.09.2026", "china-order-form",
+         _form_row(relisted + "06", "99189951336063", 35.35)),
+        (_FORM.format("21.09.2026"), "21.09.2026", "china-order-form",
+         _form_row(stale + "06", "99189951243064", 35.35, "LAYER: NOT BESTIGOR (12ML) (6-PACK)")),
+        (_FORM.format("21.09.2026"), "28.09.2026", "china-order-form",
+         _form_row(orphan + "06", _ean("9918995999906"), 35.35, "LAYER: NOBODY (12ML) (6-PACK)")),
+        (_FORM.format("21.09.2026"), "28.09.2026", "china-order-form",
+         _form_row(relisted + "20", "99189951336209", 35.35)),   # not a pack of the unit
+    ])
+
+    paint = by_key[f"mfr-gw-trade:{relisted}"]
+    assert (paint.archived, paint.ean, paint.name) == (False, "5011921197453", "L: BESTIGOR FLESH")
+    assert (paint.hints["packCode"], paint.hints["caseGtin"]) == ("9918995133606", "99189951336063")
+    assert paint.hints["rrp"] == {"CNY": 35.35}
+    assert (paint.hints["tradeCategory"], paint.hints["tradeModule"]) == ("Paint - WH Colour - Layer", "E:P360")
+    assert by_key[f"mfr-gw-trade:{stale}"].archived is True
+    assert f"mfr-gw-trade:{orphan}" not in by_key
+    assert not any(len(str(o.sku)) == 13 for o in by_key.values())
+    assert (result.stats["pack_rows"], result.stats["pack_rows_without_unit"],
+            result.stats["pack_rows_other_suffix"]) == (3, 1, 1)
+
+
 def test_a_form_dated_after_the_run_neither_lists_nor_prices_yet(tmp_path):
     """The China Order Form of 21.12.2026 was uploaded on 2026-12-18 for the week that starts on
     the 21st. On a 2026-12-20 run it is not in force: it keeps no withdrawn code current (it alone
@@ -497,6 +540,43 @@ def test_a_form_dated_after_the_run_neither_lists_nor_prices_yet(tmp_path):
     on_the_21st, _result = _replay(tmp_path, rows, run_date="2026-12-21")
     assert (on_the_21st[f"mfr-gw-trade:{unit}"].archived, on_the_21st[f"mfr-gw-trade:{unit}"].hints["rrp"]) == (
         False, {"CNY": 133.33})
+
+
+@pytest.mark.parametrize(
+    "code,barcode,pack",
+    [
+        ("99189951336", "99189951336063", "9918995133606"),   # clipped: the case GTIN restores it
+        ("99189951336", "99189951243064", None),              # another unit's case GTIN
+        ("99189951336", "99189951336064", None),              # a bad check digit
+        ("99120202075", "5011921252848", None),               # a unit row with its own barcode
+        ("9918995133606", "99189951336063", None),            # not clipped: read as it stands
+    ],
+)
+def test_a_pack_code_clipped_to_its_unit_is_read_back_from_its_case_gtin(code, barcode, pack):
+    from warhub_acquisition.acquire.strategies.gw_trade_sheets import _clipped_pack
+
+    assert _clipped_pack(code, {"Product Code": code, "Barcode": barcode}) == pack
+
+
+def test_the_clipped_order_forms_pack_rows_list_and_price_their_unit(tmp_path):
+    """The form GW titled 21.09.2026, headed `Product Cod`, writes the Bestigor Flesh six-pack as
+    `99189951336` beside its case GTIN. It is that pack row, and lists its unit on the 21st."""
+    unit = "99189951336"
+    by_key, result = _replay(tmp_path, [
+        ("独立条形码 2025年4月_1.xlsx", "Paints", "unit-barcodes", {
+            "Range": "Paint - WH Colour - Layer", "PRODUCT NAME": "L: BESTIGOR FLESH", "Unit Code": unit,
+            "Barcode (Single)": "5011921197453"}),
+        ("Insert_Delete_25.09.2026.xlsx", "Deletions", "register-delete", {
+            "Product Code": unit + "06", "Description": "LAYER: BESTIGOR FLESH (12ML) (6-PACK)",
+            "SS Code": "22-38", "Barcode": "99189951336063", "Date": "2026-09-18"}),
+        (_FORM.format("21.09.2026"), "21.09.2026", "china-order-form", _form_row(unit, "99189951336063", 35.35)),
+    ])
+
+    paint = by_key[f"mfr-gw-trade:{unit}"]
+    assert (paint.archived, paint.ean, paint.hints["packCode"], paint.hints["caseGtin"]) == (
+        False, "5011921197453", "9918995133606", "99189951336063")
+    assert paint.hints["rrp"] == {"CNY": 35.35}
+    assert result.stats["pack_rows"] == 1
 
 
 def test_an_undated_listing_keeps_no_withdrawn_code_current(tmp_path):
@@ -1214,6 +1294,14 @@ _REAL_HEADERS = [
     ("Sheet1", ["Product Code", "Description", "Barcode", "Release Date", "Weight", "UKR"], "trade-range"),
     ("20.07.2026", ["Release Date (China)", "Product Code", "Short Code", "Description (ENG)", "Category (ENG)",
                     "Barcode", "RRP", "Trade Price", "Qty in Pack", "Release Date (Global)"], "china-order-form"),
+    # the order forms of 2026-08 to 2026-12 as GW wrote them; the two uploads named 21.09.2026 clip
+    # `Product Code` to `Product Cod`
+    ("28.09.2026", ["Release Date (China)", "Product Code", "Module", "Order", "Trade Price", "Short Code",
+                    "Description (CHN)", "RRP", "TOTAL", "Description (ENG)", "Category (ENG)", "Category (CHN)",
+                    "RSL", "Qty in Pack", "Barcode", "Commodity Code", "Release Date (Global)", ""], "china-order-form"),
+    ("21.09.2026", ["Release Date (China)", "Product Cod", "Module", "Order", "Trade Price", "Short Code",
+                    "Description (CHN)", "RRP", "TOTAL", "Description (ENG)", "Category (ENG)", "Category (CHN)",
+                    "RSL", "Qty in Pack", "Barcode", "Commodity Code", "Release Date (Global)", ""], "china-order-form"),
     ("Export", ["Release Date (Last 4 Weeks)", "Module", "System", "Race", "SS Code", "Product Code", "Order",
                 "Qty in Pack", "Barcode", "OZD(GST EXCLUSIVE)", "OLD OZ MRP", "NEW OZD(GST EXCLUSIVE)", "NEW OZ MRP",
                 "OLD NZD(GST EXCLUSIVE)", "OLD NZ MRP", "NEW NZD(GST EXCLUSIVE)", "NEW NZ MRP"], "price-changes-anz"),
@@ -1245,11 +1333,14 @@ def test_every_real_header_has_exactly_one_kind(title, header, kind):
 
 
 def test_a_header_is_read_whatever_its_spacing_case_and_gws_spelling():
-    """`Prodduct Code(single)` is GW's own spelling in the Tone Pro ANZ price list; 18.05's Code
-    Changes sheet writes `Trade Range` where the rest write `Trade range`."""
+    """`Prodduct Code(single)` is GW's own spelling in the Tone Pro ANZ price list, and `Product Cod`
+    its clipped one in both China Order Forms named 21.09.2026 (1,851 rows each, unread before
+    2026-12-20); 18.05's Code Changes sheet writes `Trade Range` where the rest write `Trade range`."""
     from warhub_acquisition.acquire.strategies.gw_trade_sheets import _canonical_column
 
     assert _canonical_column("Prodduct Code(single)") == "Product Code (single)"
+    assert _canonical_column("Product Cod") == "Product Code"
+    assert _canonical_column("Product Codes") == "Product Codes"  # not a column this module reads
     assert _canonical_column("Barcode(single)") == "Barcode (Single)"
     assert _canonical_column("Trade Range") == "Trade range"
     assert _canonical_column(" product   code ") == "Product Code"
@@ -1767,8 +1858,8 @@ def test_the_price_lists_parse(tmp_path):
     assert (paint.hints["packCode"], paint.hints["caseGtin"], paint.hints["packQuantity"]) == (
         "9918996126606", "99189961266060", 6)
     assert paint.hints["releaseDate"] == "2026-10-24"
-    assert (result.stats["price_unit_rows"], result.stats["price_pack_rows"],
-            result.stats["price_pack_rows_without_unit"]) == (4, 5, 1)
+    assert (result.stats["price_unit_rows"], result.stats["pack_rows"],
+            result.stats["pack_rows_without_unit"]) == (4, 5, 1)
     # a pack row mints no observation of its own, and neither does an orphan pack
     assert not any(o.sku and len(o.sku) == 13 for o in result.observations)
     assert "mfr-gw-trade:99189969999" not in by_key
