@@ -17,8 +17,14 @@ namespace WarHub.PaintCatalog.Tool.Reconcile;
 /// </summary>
 public static class PaintIdAssigner
 {
+    /// <summary>
+    /// What the id rule reads from a record. Every identity field the rule qualifies by is passed,
+    /// the release key included: it is the last qualifier, and the only one that tells apart two
+    /// releases of a colour that agree on name, set, code and hex. Leave it out and minting stops
+    /// at hex and refuses the run for exactly the records it was added for.
+    /// </summary>
     public static PaintIdSubject Subject(PaintRecord r) =>
-        new(r.Id, r.Name, r.Details.Set, r.ProductCode, r.Details.Hex);
+        new(r.Id, r.Name, r.Details.Set, r.ProductCode, r.Details.Hex, r.ReleaseKey);
 
     /// <summary>
     /// The records with an id on every one: stored ids untouched, missing ones minted. Order is
