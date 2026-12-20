@@ -114,8 +114,10 @@ jobs:
       # full pass is ~16 min of pacing, but a tile that never answers costs ~6 min (three attempts
       # at the client's 120 s timeout), and a host that fails slowly would otherwise run the job
       # into its own 60-minute limit, which cancels it before the tool runs or the PR is opened. A
-      # stopped run is reported like a crash, and the brand it stopped in keeps its committed file.
-      # Python's output is unbuffered so that a stopped run still logs the brands it finished.
+      # stopped run is reported like a crash, but none of its output is kept: the SIGTERM can land
+      # in the middle of a file write, so both swatch directories go back to HEAD and the tool runs
+      # on the committed swatch files. Python's output is unbuffered so that the log still shows how
+      # far a stopped run got.
       - name: Refresh GW tile swatches
         id: swatches
         working-directory: tools/acquisition
@@ -129,7 +131,16 @@ jobs:
           echo "exit_code=$code" >> "$GITHUB_OUTPUT"
           cat ../../_swatches.txt
           if [ "$code" = "124" ] || [ "$code" = "137" ]; then
-            echo "::warning::gen_paint_swatches.py was stopped at its 25-minute limit (exit $code), so the GW tile swatches were refreshed in part or not at all, and the paint tool runs on the swatch files as committed or as far as the script got. See this step's log."
+            # Back to HEAD: the tracked files (when the directory has any), then the files the
+            # stopped run created. A git failure here fails the step rather than let the tool
+            # read a file the stop may have cut short.
+            for dir in data/paints/swatches data/review/swatches; do
+              if git -C ../.. ls-files --error-unmatch -- "$dir" > /dev/null 2>&1; then
+                git -C ../.. checkout HEAD -- "$dir"
+              fi
+              git -C ../.. clean -fdq -- "$dir"
+            done
+            echo "::warning::gen_paint_swatches.py was stopped at its 25-minute limit (exit $code). A stop can cut a file write short, so its output was discarded, and the paint tool runs on the swatch files as committed. See this step's log."
           elif [ "$code" != "0" ]; then
             echo "::warning::gen_paint_swatches.py exited $code, so the GW tile swatches were not refreshed (or only in part), and the paint tool runs on the swatch files as committed or as far as the script got. See this step's log."
           fi
@@ -253,15 +264,7 @@ jobs:
                 echo "- (no summary line; see the step's log)"
               fi
             elif [ "$swatch_exit" = "124" ] || [ "$swatch_exit" = "137" ]; then
-              echo ":warning: \`gen_paint_swatches.py\` was stopped at its 25-minute limit: the GW tile swatches were refreshed in part or not at all, and the paint tool ran on the swatch files as committed or as far as the script got."
-              echo
-              if [ -n "$summary" ]; then
-                echo "The brands it finished:"
-                echo
-                printf '%s\n' "$summary" | sed 's/^/- /'
-              else
-                echo "It finished no brand."
-              fi
+              echo ":warning: \`gen_paint_swatches.py\` was stopped at its 25-minute limit. A stop can cut a file write short, so its output was discarded: the paint tool ran on the swatch files as committed, and this PR changes none of them. The \"Refresh GW tile swatches\" step's log shows how far it got."
             else
               echo ":warning: \`gen_paint_swatches.py\` exited $swatch_exit: the GW tile swatches were not refreshed (or only in part), and the paint tool ran on the swatch files as committed or as far as the script got. The \"Refresh GW tile swatches\" step's log has the error."
             fi
