@@ -497,6 +497,63 @@ def test_a_code_withdrawn_twice_is_withdrawn_on_the_later_date() -> None:
     assert (only.status, only.status_basis, only.status_date) == ("discontinued", "gw-register", "2022-07-04")
 
 
+def test_a_code_deleted_and_inserted_on_one_day_is_not_withdrawn() -> None:
+    """The latest withdrawal must be LATER than the latest start; and a code whose first recorded
+    start comes no earlier than a withdrawal was live before it, so it has no introduced date."""
+    result = run(
+        register=[
+            event("insert", "2019-06-15", "99100002061", "LAYER: TEST SAME DAY (12ML) (6-PACK)", ssc="22-61"),
+            event("delete", "2023-10-02", "99100002061", "LAYER: TEST SAME DAY (12ML) (6-PACK)", ssc="22-61"),
+            event("insert", "2023-10-02", "99100002061", "LAYER: TEST SAME DAY (12ML) (6-PACK)", ssc="22-61"),
+            event("delete", "2023-10-02", "99100002062", "LAYER: TEST RESTATED (12ML) (6-PACK)", ssc="22-62"),
+            event("insert", "2023-10-02", "99100002062", "LAYER: TEST RESTATED (12ML) (6-PACK)", ssc="22-62"),
+        ]
+    )
+    for key, introduced in (("gw:22-61/layer/12ml", "2019-06-15"), ("gw:22-62/layer/12ml", None)):
+        r = release(result, CITADEL, key)
+        assert (r.skus[0].withdrawn, r.status, r.status_basis) == (None, "current", "gw-trade")
+        assert (r.skus[0].introduced, r.introduced) == (introduced, introduced)
+
+
+def test_a_code_withdrawn_before_its_first_recorded_start_has_no_introduced_date() -> None:
+    """GW withdrew ten R/O Europe spray codes in 2021-2022 and inserted them again on 2026-09-04
+    (80209999077: deleted 2021-12-13, re-coded away 2022-04-04, inserted 2026-09-04)."""
+    result = run(
+        trade_rows=[trade("80200002071", "TEST BLACK SPRAY (R/O EUROPE) (6-PACK)", "62-71", ean="0000000002071", volumeMl=400)],
+        register=[
+            event("delete", "2021-12-13", "80200002071", "TEST BLACK SPRAY (R/O EUROPE) (6-PACK)", ssc="62-71"),
+            event("recode", "2022-04-04", "99200002072", "TEST BLACK SPRAY (R/O EUROPE) (6-PACK)", ssc="62-71", old="80200002071"),
+            event("insert", "2026-09-04", "80200002071", "TEST BLACK SPRAY (R/O EUROPE) (6-PACK)", ssc="62-71"),
+        ],
+    )
+    skus = {s["code"]: s for s in rendered_release(result, CITADEL, "gw:62-71/spray/400ml")["skus"]}
+    assert skus["80200002071"] == {"code": "80200002071", "ean": "0000000002071", "region": "ROE"}
+    assert skus["99200002072"] == {"code": "99200002072", "introduced": "2022-04-04"}
+    assert lines(result, "sku_introduced_withheld_pre_register") == [
+        "citadel-colour gw:62-71/spray/400ml 80200002071: starts 2026-09-04, withdrawn 2021-12-13"
+    ]
+    assert release(result, CITADEL, "gw:62-71/spray/400ml").introduced is None
+
+
+def test_a_price_list_release_date_dates_a_code_only_when_no_withdrawal_precedes_it() -> None:
+    """With no register start, GW's own release date is the code's start: an introduction when the
+    register withdraws the code later, and not one when it withdrew the code before."""
+    result = run(
+        trade_rows=[
+            trade("99100002081", "AIR: TEST EARLY (24ML) (6-PACK)", "28-81", volumeMl=24, releaseDate="2019-06-15"),
+            trade("99100002082", "AIR: TEST LATE (24ML) (6-PACK)", "28-82", volumeMl=24, releaseDate="2026-10-24"),
+        ],
+        register=[
+            event("delete", "2022-06-13", "99100002081", "AIR: TEST EARLY (24ML) (6-PACK)", ssc="28-81"),
+            event("delete", "2022-06-13", "99100002082", "AIR: TEST LATE (24ML) (6-PACK)", ssc="28-82"),
+        ],
+    )
+    early = release(result, CITADEL, "gw:28-81/air/24ml")
+    assert (early.skus[0].introduced, early.introduced, early.skus[0].withdrawn) == ("2019-06-15", "2019-06-15", "2022-06-13")
+    late = release(result, CITADEL, "gw:28-82/air/24ml")
+    assert (late.skus[0].introduced, late.introduced) == (None, None)
+
+
 def test_a_code_re_inserted_after_its_deletion_is_not_withdrawn() -> None:
     """Munitorum Varnish 99209999093: deleted 2022-11-21, inserted again 2023-10-02."""
     result = run(

@@ -351,10 +351,19 @@ class Sku:
         return str(value) if value else None
 
     @property
-    def introduced(self) -> str | None:
+    def first_start(self) -> str | None:
+        """The code's earliest recorded start: a register start, else a GW price list's release date."""
         if self.starts:
             return min(self.starts)
         return self.release_date
+
+    @property
+    def introduced(self) -> str | None:
+        """The code's first start, unless GW withdrew the code no later than that (`pre_register`):
+        then the code was live before it, and when it began is unknown. GW withdrew ten R/O Europe
+        spray codes in 2021-2022 and inserted them again on 2026-09-04 (80209999077: deleted
+        2021-12-13, re-coded away 2022-04-04, inserted 2026-09-04); that is not when they began."""
+        return None if self.pre_register else self.first_start
 
     @property
     def latest_start(self) -> str:
@@ -375,9 +384,10 @@ class Sku:
 
     @property
     def pre_register(self) -> bool:
-        """Withdrawn no later than its first recorded start: the code was live before the register
-        says anything about it, so no start date of its release is that release's introduction."""
-        return bool(self.stops) and min(self.stops) <= (min(self.starts) if self.starts else "9999-12-31")
+        """Withdrawn no later than its first recorded start (or with no start at all): the code was
+        live before the evidence says it began, so neither its own first start nor any start date
+        of its release is an introduction."""
+        return bool(self.stops) and min(self.stops) <= (self.first_start or "9999-12-31")
 
     @property
     def on_sale(self) -> bool:
@@ -846,12 +856,19 @@ def _dates(release: Release, report: Report) -> None:
     register says anything about it (`Sku.pre_register`): then the earliest recorded start is a
     code change -- GW re-coded nearly every paint from 2022-04-04 to 2022-06-20 (Lupercal Green
     99189950127 -> 99189950250 on 2022-04-04) -- and not the release's introduction, which stays
-    unknown rather than wrong.
+    unknown rather than wrong. The same SKU's own `introduced` is withheld when it has a first start
+    to withhold (`Sku.introduced`); both are reported.
 
     Withdrawn means either every SKU withdrawn on the register, or every SKU's trade observation
     `archived`: the two are read separately, as status rule 2 states them.
     """
-    starts = [entry.introduced for entry in release.skus if entry.introduced]
+    starts = [entry.first_start for entry in release.skus if entry.first_start]
+    for entry in release.skus:
+        if entry.pre_register and entry.first_start:
+            report.note(
+                "sku_introduced_withheld_pre_register",
+                f"{release.brand} {release.key} {entry.code}: starts {entry.first_start}, withdrawn {min(entry.stops)}",
+            )
     if any(entry.pre_register for entry in release.skus):
         if starts:
             report.note("introduced_withheld_pre_register", f"{release.brand} {release.key}: {min(starts)}")
