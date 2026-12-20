@@ -332,6 +332,88 @@ def test_fills_are_sticky_and_never_calibrate_themselves(world: World) -> None:
     assert "hex" not in world.entries()["release:gw:21-50/base/12ml"]
 
 
+def _new_base(hex_value: str, basis: str | None = None) -> dict:
+    details = {"set": "Base", "hex": hex_value}
+    if basis:
+        details["hexBasis"] = basis
+    return {"name": "New Base", "releaseKey": "gw:21-50/base/12ml", "details": details}
+
+
+@pytest.mark.parametrize("basis", ["gw-tile", "svg-fill"])
+def test_a_hex_based_on_our_own_method_is_our_fill_whatever_its_value(world: World, basis: str) -> None:
+    world.run()
+    filled = world.entries()["release:gw:21-50/base/12ml"]["hex"]
+    # The archive says the paint tool filled this hex from our entry; its value no longer matches the
+    # entry's (the value comparison alone would take it for a genuine reference).
+    world.write_archive(BRAND, [_new_base("#0BC71F", basis)])
+    world.run()
+    base = world.report()["sets"]["Base"]
+    assert base["n"] == 12  # not a 13th reference
+    assert world.entries()["release:gw:21-50/base/12ml"]["hex"] == filled  # and it does not block the sticky hex
+    row = _row(world, "Base", "gw:21-50/base/12ml")
+    assert row["referenceFrom"] == f"archive, hexBasis {basis} (own fill: not a reference)"
+    assert row["hex"].startswith("kept")
+
+
+@pytest.mark.parametrize("basis", ["chart", "override"])
+def test_a_chart_or_override_hex_is_a_reference_even_at_our_value(world: World, basis: str) -> None:
+    world.run()
+    filled = world.entries()["release:gw:21-50/base/12ml"]["hex"]
+    # The same value as our fill, but a chart or an override set it: a reference (the value
+    # comparison alone would take it for our own fill and keep emitting ours over it).
+    world.write_archive(BRAND, [_new_base(filled, basis)])
+    world.run()
+    assert world.report()["sets"]["Base"]["n"] == 13
+    assert "hex" not in world.entries()["release:gw:21-50/base/12ml"]
+    row = _row(world, "Base", "gw:21-50/base/12ml")
+    assert row["referenceFrom"] == f"archive, hexBasis {basis}"
+    assert row["hex"] == "not filled: reference hex present (archive)"
+
+
+def test_an_own_fill_whose_entry_lost_its_hex_is_not_laundered_into_a_reference(world: World) -> None:
+    world.run()
+    filled = world.entries()["release:gw:21-50/base/12ml"]["hex"]
+    committed = yaml.safe_load(world.out.read_text(encoding="utf-8"))
+    del committed[BRAND]["release:gw:21-50/base/12ml"]["hex"]  # pruned by hand
+    world.out.write_text(yaml.safe_dump(committed), encoding="utf-8", newline="\n")
+    world.write_archive(BRAND, [_new_base(filled, "gw-tile")])
+    world.run()
+    assert world.report()["sets"]["Base"]["n"] == 12
+    assert "hex" not in world.entries()["release:gw:21-50/base/12ml"]
+    assert _row(world, "Base", "gw:21-50/base/12ml")["hex"] == "not filled: the archive already holds our earlier fill (archive)"
+    # Without hexBasis only the value comparison is left, and with no entry carrying the fill it
+    # cannot see the hex as ours: this is the fallback's limit, and why the archive records a basis.
+    world.write_archive(BRAND, [_new_base(filled)])
+    world.run()
+    assert world.report()["sets"]["Base"]["n"] == 13
+
+
+def test_a_partners_genuine_colour_outranks_our_fill_on_the_own_record(world: World) -> None:
+    world.citadel[4]["details"].pop("hex")
+    world.write_archive("citadel-colour", world.citadel)
+    world.run()
+    filled = world.entries()["release:gw:21-05/base/12ml"]["hex"]
+    assert world.report()["sets"]["Base"]["n"] == 11
+    # The paint tool applies the fill to the Warhammer record; later the Citadel partner gains a
+    # colour of its own. The own record (ours) is found first, but the partner's colour decides.
+    world.write_archive(BRAND, [{"name": "Base 5", "releaseKey": "gw:21-05/base/12ml",
+                                 "details": {"set": "Base", "hex": filled, "hexBasis": "gw-tile"}}])
+    world.citadel[4]["details"]["hex"] = "#123456"
+    world.write_archive("citadel-colour", world.citadel)
+    world.run()
+    assert "hex" not in world.entries()["release:gw:21-05/base/12ml"]
+    row = _row(world, "Base", "gw:21-05/base/12ml")
+    assert row["referenceFrom"] == "relabel:citadel-colour" and row["reference"] == "#123456"
+    assert row["hex"] == "not filled: reference hex present (relabel:citadel-colour)"
+    assert world.report()["sets"]["Base"]["n"] == 12  # the partner's colour is a reference
+
+
+def test_an_unknown_hex_basis_stops_the_run(world: World) -> None:
+    world.write_archive(BRAND, [_new_base("#0BC71F", "estimated")])
+    with pytest.raises(SystemExit, match="hexBasis 'estimated'"):
+        world.run()
+
+
 def test_a_relabel_partners_own_colour_is_never_overwritten(world: World) -> None:
     # A Citadel record without a hex: its Warhammer relabel is filled from its own tile...
     world.citadel[4]["details"].pop("hex")

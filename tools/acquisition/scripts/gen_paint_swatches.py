@@ -91,6 +91,12 @@ BRANDS_DIR = REPO / "data/paints/brands"
 OUT_DIR = REPO / "data/paints/swatches"
 REVIEW_DIR = REPO / "data/review/swatches"
 RELEASE_PREFIX = "release:"
+# The paint archive's `details.hexBasis` (issue #252): where a record's hex came from, when the
+# paint tool knows. Its SwatchApplier records the swatch entry's `method` on every hex it fills --
+# this generator's own `gw-tile` / `svg-fill`, or `chart` for every other chart kind -- and an
+# override that sets a hex records `override`. Any other hex has no basis (unknown, never guessed).
+OWN_FILL_BASES = frozenset({"gw-tile", "svg-fill"})
+REFERENCE_BASES = frozenset({"chart", "override"})
 
 
 def load_specs(path: Path | None = None) -> dict[str, tuple[dict, list]]:
@@ -432,6 +438,25 @@ class Reference:
     hex: str | None  # the reference colour: the release's own record, else a relabel partner's
     source: str  # "archive" | "relabel:<brandSlug>" | "none"
     self_filled: bool = False  # `hex` is a fill this generator emitted: never a calibration reference
+    basis: str | None = None  # the record's details.hexBasis, when it has one
+
+
+def _hex_basis(details: dict, brand: str, release_key: str) -> str | None:
+    """A record's `details.hexBasis`, or None when it has none. A value outside the vocabulary stops
+    the run: whether an unknown basis is this generator's own fill or a reference cannot be guessed,
+    and either guess is harmful (a reference treated as ours could be overwritten by a sticky hex;
+    a fill of ours treated as a reference would let the calibration confirm itself)."""
+    value = details.get("hexBasis")
+    basis = "" if value is None else str(value).strip()
+    if not basis:
+        return None
+    if basis not in OWN_FILL_BASES | REFERENCE_BASES:
+        raise SystemExit(
+            f"{BRANDS_DIR / (brand + '.yaml')}: release {release_key} has hexBasis {basis!r}; gen_paint_swatches.py "
+            f"knows {sorted(OWN_FILL_BASES)} (its own fills) and {sorted(REFERENCE_BASES)} (references). "
+            "Place the new basis in OWN_FILL_BASES or REFERENCE_BASES."
+        )
+    return basis
 
 
 class _GwContext:
@@ -465,20 +490,33 @@ class _GwContext:
         return self._fills[slug]
 
     def reference(self, slug: str, release_key: str, release: dict) -> Reference:
-        """The record holding this releaseKey in the brand's archive, else a relabel partner's
-        record (spec #252 section 5); none otherwise. A reference equal to a fill this generator
-        emitted for the release or its relabel partner is flagged `self_filled`: once the paint
-        tool has applied a tile fill, the archive holds it, and counting it as a reference would
-        let the calibration confirm itself."""
+        """The colour this release is judged against: the hex of the record holding its releaseKey
+        in the brand's archive, else of a relabel partner's record (issue #252); none otherwise.
+
+        A hex this generator put there is flagged `self_filled`. Once the paint tool has applied a
+        tile fill the archive holds it, and counting it as a reference would let the calibration
+        confirm itself. The record's `details.hexBasis` decides when present: `gw-tile` /
+        `svg-fill` are ours, `chart` / `override` are references whatever their value. Without one
+        (an archive written before hexBasis existed), a hex equal to one of this generator's
+        committed fills for the release or its relabel partner counts as ours.
+
+        A genuine reference on any candidate outranks a fill of ours on an earlier one: the
+        release's own record may hold our old fill while its relabel partner has since gained a
+        colour of its own."""
         partners = _relabel_partners(release)
         ours = {h for h in [self.fills(slug).get(release_key)] + [self.fills(b).get(k) for b, k in partners] if h}
         candidates = [((slug, release_key), "archive")] + [((b, k), f"relabel:{b}") for b, k in partners]
+        own_fill: Reference | None = None
         for (brand, key), source in candidates:
-            record = self.archive(brand).get(key)
-            hex_value = _hex_or_none(((record or {}).get("details") or {}).get("hex"))
-            if hex_value:
-                return Reference(hex=hex_value, source=source, self_filled=hex_value in ours)
-        return Reference(hex=None, source="none")
+            details = (self.archive(brand).get(key) or {}).get("details") or {}
+            hex_value = _hex_or_none(details.get("hex"))
+            if not hex_value:
+                continue
+            basis = _hex_basis(details, brand, key)
+            if not (basis in OWN_FILL_BASES if basis else hex_value in ours):
+                return Reference(hex=hex_value, source=source, basis=basis)
+            own_fill = own_fill or Reference(hex=hex_value, source=source, self_filled=True, basis=basis)
+        return own_fill or Reference(hex=None, source="none")
 
 
 @dataclass
@@ -616,12 +654,15 @@ def _run_gw_tiles(slug, spec: GwTilesSpec, client, committed, ctx: _GwContext, u
     colour at the set's calibrated `position`) and `gradient` (gradient layouts). `hex` -- the only
     field the paint tool fills from -- is emitted when the set's calibration passes AND neither
     the release's own archive record nor its relabel partner holds a hex (the paint tool shares a
-    relabelled pot's colour itself, and a fresh roster hex would overwrite an archive one).
+    relabelled pot's colour itself, and a fresh roster hex would overwrite an archive one). A hex
+    this generator filled earlier does not count (`_GwContext.reference`).
 
     A hex once emitted is STICKY while the release stays in the roster and no genuine reference
-    appears: the paint tool then holds it in the archive, and the entry keeps saying where it came
-    from -- which is also what lets `_GwContext.reference` tell it from a genuine reference and
-    exclude it from later calibrations. A re-measured tile does not move a sticky hex.
+    appears: the paint tool then holds it in the archive with `hexBasis: gw-tile | svg-fill`,
+    which is how `_GwContext.reference` tells it from a genuine reference and excludes it from
+    later calibrations. A re-measured tile does not move a sticky hex, and neither does a run
+    that finds our earlier fill in the archive without its entry's hex (pruned by hand, or filled
+    for the relabel partner): it is left as it is.
 
     FETCHING. A tile is downloaded only when the committed entry does not already record a
     measurement of the same imageUrl under the same layout (or with --refetch). A failed fetch or a
@@ -712,10 +753,14 @@ def _run_gw_tiles(slug, spec: GwTilesSpec, client, committed, ctx: _GwContext, u
         if sticky and (not ref.hex or ref.self_filled):
             hex_out, fate = sticky, "kept (emitted by an earlier run)"
             kept_by_set[t.set_name] = kept_by_set.get(t.set_name, 0) + 1
-        elif ref.hex:
-            # A genuine reference (an override, a relabel partner's own colour) outranks even a
-            # fill this generator made earlier: emitting ours would overwrite it at merge time.
+        elif ref.hex and not ref.self_filled:
+            # A genuine reference (an override, a chart, a relabel partner's own colour) outranks
+            # even a fill this generator made earlier: emitting ours would overwrite it at merge time.
             hex_out, fate = None, f"not filled: reference hex present ({ref.source})"
+        elif ref.hex:
+            # Our earlier fill is in the archive but no entry of ours carries it any more: the
+            # archive keeps it, unmoved by this run's measurement (as a sticky hex would be).
+            hex_out, fate = None, f"not filled: the archive already holds our earlier fill ({ref.source})"
         elif not _fits_layout(t):
             # A committed measurement carried over (fetch failed, --offline, no image now) that was
             # taken under a layout the set no longer has: the set's calibration says nothing about it.
@@ -750,7 +795,11 @@ def _run_gw_tiles(slug, spec: GwTilesSpec, client, committed, ctx: _GwContext, u
             row["sample"] = sample
         if ref.hex:
             row["reference"] = ref.hex
-            row["referenceFrom"] = ref.source + (" (own fill: not a reference)" if ref.self_filled else "")
+            row["referenceFrom"] = (
+                ref.source
+                + (f", hexBasis {ref.basis}" if ref.basis else "")
+                + (" (own fill: not a reference)" if ref.self_filled else "")
+            )
         if de is not None:
             row["dE00"] = round(de, 2)
         row["hex"] = fate
@@ -1061,7 +1110,8 @@ def main(argv: list[str] | None = None, *, client_factory: Callable[[dict], obje
                 + (
                     "# GW storefront tiles (gw-tiles) are keyed release:<releaseKey> from the brand's roster and\n"
                     "# record every tile's measurement; `hex` appears only where the set's calibration passes\n"
-                    "# (data/review/swatches/<brand>-<chart>-calibration.yaml) and the archive holds no hex.\n"
+                    "# (data/review/swatches/<brand>-<chart>-calibration.yaml) and the archive holds no hex\n"
+                    "# other than an earlier fill of this generator (details.hexBasis gw-tile / svg-fill).\n"
                     if any(k.startswith(RELEASE_PREFIX) for k in applied)
                     else ""
                 )
