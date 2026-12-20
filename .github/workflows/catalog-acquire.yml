@@ -410,7 +410,9 @@ jobs:
       # Stage exactly this group's evidence dirs (cursor.yaml + observations.jsonl live together
       # under data/evidence/products/<source>/) plus its own health file, under a group-distinct
       # name -- disjoint by source, so a plain copy on download in the integrate job is safe. Runs
-      # even if the acquire step above failed (exit 4): partial results must not be lost.
+      # even if the acquire step above failed (exit 4): partial results must not be lost. A source
+      # that failed is staged too, as main's copy unchanged, and the integrate job's carry-over step
+      # reads it as one that saved nothing.
       - name: Stage artifact payload
         if: always() && steps.plan.outputs.ran == 'true'
         env:
@@ -453,8 +455,12 @@ jobs:
       # data for up to two hours, and none of that needs a write token sitting in .git/config.
       # The two steps that talk to the remote name their token themselves -- the carry-over
       # fetch below, and create-pull-request, which configures its own from the `token` input.
+      #
+      # FULL HISTORY (fetch-depth: 0), for the carry-over step: it compares catalog/acquisition
+      # with main at their merge-base, and a depth-1 checkout holds no commit but main's tip.
       - uses: actions/checkout@v7.0.1
         with:
+          fetch-depth: 0
           persist-credentials: false
 
       - uses: astral-sh/setup-uv@v10.4.2
@@ -498,7 +504,7 @@ jobs:
             done
           done
 
-      # A SOURCE THAT REPORTED NOTHING THIS RUN MUST NOT LOSE GROUND. This job checks out `main`,
+      # A SOURCE THIS RUN SAVED NOTHING FOR MUST NOT LOSE GROUND. This job checks out `main`,
       # and `peter-evans/create-pull-request` rebuilds catalog/acquisition from that checkout every
       # run -- so a source with no artifact does not merely stand still, it is REVERTED to whatever
       # main holds, and the previous run's unmerged harvest for it disappears with the force-push.
@@ -512,72 +518,138 @@ jobs:
       # only as a dangling commit that `git gc` would have collected. It had to be recovered by
       # hand from the reflog (PR #151).
       #
-      # SO: for every source the branch knows about that produced no artifact this run, take the
-      # BRANCH's copy rather than main's. A source that did report keeps its artifact untouched --
-      # that file is this run's own work and is strictly newer. A source neither side has is left
-      # alone. On a nightly the weekly-only groups (E, F, G) legitimately land here, which is why
+      # A SOURCE THAT RAN AND FAILED IS IN THE SAME POSITION, though its group uploaded an artifact.
+      # "Stage artifact payload" copies the directory of every source the group ran, and run_source
+      # writes nothing unless the source's contract passes, so after a contract violation, an error
+      # or a rate-limit (exit 3, which keeps the job green) that copy is main's, unchanged. A run
+      # that saved always rewrites cursor.yaml's last_run_date, so its directory differs from main's
+      # unless main's copy is from the same day and identical. So a source counts as harvested only
+      # when the merge above left its directory different from main's; any other source, with an
+      # artifact or without one, is one this run saved nothing for.
+      #
+      # SO THE BRANCH'S COPY IS TAKEN WHEN, AND ONLY WHEN, IT HOLDS WORK MAIN DOES NOT. For each
+      # source the branch has that this run saved nothing for, against the merge-base B of main
+      # (this checkout) and the branch:
+      #   - the branch changed it since B and main did not: restored from the branch, "carried";
+      #   - main changed it since B (a hand harvest, an evidence fix, a source retired): main's copy
+      #     stands, and when the branch changed it too the source is reported as "kept from main".
+      #     Taking the branch's copy would revert that merge, and a fully green run merges itself;
+      #   - neither changed it: nothing to do;
+      #   - absent on the branch: main's copy stands.
+      # A harvested source keeps this run's copy: the newest observation of it, made on main's copy,
+      # so it supersedes whatever the branch held for it.
+      # On a nightly the weekly-only groups (E, F, G) are the expected "carried" sources, which is why
       # this reports rather than fails; the failure call is made in the final gate, from
       # needs.acquire.result, where a CANCELLED group can be told apart from a skipped one.
       #
-      # ONE PATH PER `git checkout`, deliberately: `git checkout <ref> -- a b` is all-or-nothing,
-      # so a single source missing from the branch would silently restore NONE of the others.
-      # `|| true` on the fetch keeps the first run after a merge working -- delete-branch: true
-      # removes catalog/acquisition when the PR lands, so its absence is the normal steady state,
-      # not an error.
+      # THE UNIT IS A SOURCE'S WHOLE DIRECTORY, compared by its tree id and restored with
+      # `checkout --no-overlay`: observations.jsonl, cursor.yaml and the sidecars beside them
+      # (mfr-gw-trade's register.jsonl and inventory.yaml) always come from one side together, and a
+      # file the branch no longer has goes too. ONE PATH PER `git checkout`, deliberately: `git
+      # checkout <ref> -- a b` is all-or-nothing, so one missing path would restore none of them.
       #
-      # THE FETCH NAMES ITS TOKEN, because the checkout persists none. An anonymous fetch would do
-      # while this repository is public, but on a private one it would fail, read as "no branch"
-      # below, and silently skip the very carry-over this step exists for.
-      - name: Carry over evidence for sources that reported nothing this run
+      # AN ABSENT BRANCH IS NORMAL, A FAILED LOOKUP IS NOT. delete-branch: true removes
+      # catalog/acquisition when the PR lands, so `ls-remote` exiting 2 (no such ref) means there
+      # is nothing to carry. Any other failure, after three tries, stops the job before it pushes:
+      # read as "no branch", it would drop every unmerged harvest the branch holds, and the
+      # force-push would make that final. THE FETCHES NAME THEIR TOKEN, because the checkout
+      # persists none: an anonymous fetch would do while this repository is public, and fail on a
+      # private one.
+      - name: Carry over evidence for sources this run saved nothing for
         id: carryover
         env:
           READ_TOKEN: ${{ github.token }}
         run: |
           shopt -s nullglob
+          # Harvested = the merge above changed the source's directory. One with an artifact and an
+          # unchanged directory ran and saved nothing, and is treated like one with no artifact. A
+          # failing `git status` stops the step rather than reading as "unchanged".
           harvested=""
+          unsaved=""
           for src_dir in artifacts/acquire-data-*/evidence/*/; do
-            harvested="$harvested $(basename "$src_dir")"
+            src="$(basename "$src_dir")"
+            changed="$(git status --porcelain -- "data/evidence/products/$src")"
+            if [ -n "$changed" ]; then
+              harvested="$harvested $src"
+            else
+              unsaved="$unsaved $src"
+            fi
           done
           echo "Harvested this run:${harvested:- (none)}"
+          if [ -n "$unsaved" ]; then
+            echo "Ran but saved nothing (the directory is main's copy):$unsaved"
+          fi
+          : > _carryover.txt
+          : > _carryover_kept.txt
 
-          if ! git fetch --no-tags --depth=1 "https://x-access-token:${READ_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" catalog/acquisition 2>/dev/null; then
-            echo "No catalog/acquisition branch to carry over from (normal right after a merge)."
+          remote="https://x-access-token:${READ_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          branch="refs/heads/catalog/acquisition"
+          found=""
+          for attempt in 1 2 3; do
+            rc=0
+            git ls-remote --exit-code --heads "$remote" "$branch" > /dev/null || rc=$?
+            if [ "$rc" = 2 ]; then
+              found=no
+              break
+            fi
+            if [ "$rc" = 0 ] && git fetch --no-tags --quiet "$remote" "$branch"; then
+              found=yes
+              break
+            fi
+            if [ "$attempt" != 3 ]; then
+              sleep 20
+            fi
+          done
+          if [ "$found" = no ]; then
+            echo "No catalog/acquisition branch to carry over from (normal right after its PR merged)."
             echo "carried=" >> "$GITHUB_OUTPUT"
-            : > _carryover.txt
             exit 0
           fi
+          if [ "$found" != yes ]; then
+            echo "::error::Could not read catalog/acquisition after 3 attempts. Stopping before the push: carrying nothing over would drop every unmerged harvest the branch holds."
+            exit 1
+          fi
+          tip="$(git rev-parse FETCH_HEAD)"
+          if ! base="$(git merge-base HEAD "$tip")"; then
+            echo "::error::catalog/acquisition ($tip) shares no history with this checkout, so its own changes cannot be told from main's. Stopping before the push."
+            exit 1
+          fi
+          echo "catalog/acquisition is at $tip; its merge-base with this checkout is $base."
 
-          # REPORT ONLY WHAT WAS ACTUALLY RESCUED. Every source that did not run this cycle is
-          # taken from the branch, but for most of them the branch's copy IS main's copy and the
-          # checkout is a no-op -- legacy-catalog and seed-curated never run at all, and the
-          # weekly-only groups sit unchanged six nights in seven. Listing those would put a dozen
-          # or more names in the PR body every single night and train a reader to skip the section.
-          # Diffing against HEAD (this job checked out main) narrows it to the sources whose state
-          # came from an unmerged previous run -- which is exactly the set that would have been
-          # reverted, and is empty on a healthy night.
-          #
-          # MEASURED on the first live run (2026-08-25, run 32840153264): 12 sources harvested,
-          # the other 19 reported nothing, and the rescued set was correctly EMPTY. That run is
-          # also what caught the wording below -- the empty case used to read "every source the
-          # branch knows about reported evidence this run", which 19 sources had just disproved.
+          # A source directory's tree id at a revision, or "-" where the revision has none.
+          tree_id() { git rev-parse --verify --quiet "$1:data/evidence/products/$2" || echo -; }
           carried=""
-          for src in $(git ls-tree --name-only FETCH_HEAD data/evidence/products/ | sed 's|.*/||'); do
+          kept=""
+          for src in $(git ls-tree --name-only "$tip" data/evidence/products/ | sed 's|.*/||'); do
             case " $harvested " in
               *" $src "*) continue ;;
             esac
-            git checkout FETCH_HEAD -- "data/evidence/products/$src"
-            if ! git diff --quiet HEAD -- "data/evidence/products/$src"; then
-              carried="$carried $src"
+            at_base="$(tree_id "$base" "$src")"
+            on_branch="$(tree_id "$tip" "$src")"
+            on_main="$(tree_id HEAD "$src")"
+            # Unchanged on the branch, or changed into exactly main's copy: nothing to carry.
+            if [ "$on_branch" = "$at_base" ] || [ "$on_branch" = "$on_main" ]; then
+              continue
             fi
+            # Changed on main too: main's copy stands.
+            if [ "$on_main" != "$at_base" ]; then
+              kept="$kept $src"
+              continue
+            fi
+            git checkout --no-overlay "$tip" -- "data/evidence/products/$src"
+            carried="$carried $src"
           done
 
           carried="${carried# }"
+          kept="${kept# }"
           echo "carried=$carried" >> "$GITHUB_OUTPUT"
           if [ -n "$carried" ]; then
             printf '%s\n' $carried > _carryover.txt
-            echo "::warning::No evidence artifact this run for:$carried. Their files were carried over from catalog/acquisition instead of reverting to main. Expected for the weekly-only groups (E, F, G) on a nightly run; anything else means a group did not complete."
-          else
-            : > _carryover.txt
+            echo "::warning::This run saved no evidence for: $carried. catalog/acquisition held changes to them that main does not have, so their files were carried over from it instead of reverting to main. Expected for the weekly-only groups (E, F, G) on a nightly run; any other source failed or was rate-limited, or its group did not complete."
+          fi
+          if [ -n "$kept" ]; then
+            printf '%s\n' $kept > _carryover_kept.txt
+            echo "::warning::Kept from main: $kept. catalog/acquisition changed them, but so has main since the branch was built, so main's copy stands and the branch's unmerged changes to them are not in this PR."
           fi
 
       # KNOWN GAP: `acquire` overwrites data/review/acquisition-health.md with only its own run's
@@ -854,13 +926,19 @@ jobs:
             echo "### Sources carried over"
             echo
             if [ -s _carryover.txt ]; then
-              echo "These sources uploaded no evidence artifact this run, so their files were taken from the previous run's \`catalog/acquisition\` rather than reverting to \`main\`:"
+              echo "This run saved no evidence for these sources, and the previous run's \`catalog/acquisition\` held changes to them that \`main\` does not have, so their files were taken from the branch rather than reverting to \`main\`:"
               echo
               sed 's/^/- `/; s/$/`/' _carryover.txt
               echo
-              echo "On a nightly run the weekly-only groups (E: \`arc-*\`, F: \`bdb-*\`, G: \`mfr-gw-trade\`) belong here. Any other source means its acquire group did not complete -- check the Acquire jobs."
+              echo "On a nightly run the weekly-only groups (E: \`arc-*\`, F: \`bdb-*\`, G: \`mfr-gw-trade\`) belong here. Any other source failed or was rate-limited, or its acquire group did not complete -- check the Acquire jobs and \`data/review/acquisition-health.md\`."
             else
-              echo "None -- no source needed rescuing. Sources that did not run this cycle (the weekly-only groups on a nightly, plus the static imports) held the same evidence on \`main\` as on the branch, so carrying them over changed nothing."
+              echo "None -- the branch held no unmerged change to a source this run saved nothing for (the weekly-only groups on a nightly, the static imports, and any source that failed)."
+            fi
+            if [ -s _carryover_kept.txt ]; then
+              echo
+              echo "Kept from \`main\`: the branch had changed these too, but so has \`main\` since the branch was built, so \`main\`'s copy stands and the branch's unmerged changes to them are not in this PR. Their next harvest starts from \`main\`'s copy:"
+              echo
+              sed 's/^/- `/; s/$/`/' _carryover_kept.txt
             fi
             echo
             echo "### Data-integrity tests"
@@ -1010,7 +1088,8 @@ jobs:
           fi
 
           # A CANCELLED ACQUIRE GROUP IS AN INCIDENT, not a quiet gap. Exit 4 (a genuine source
-          # failure) already paints its own Acquire job red and still uploads its artifact, so
+          # failure) already paints its own Acquire job red, and the carryover step reads the
+          # failed source's unchanged copy in its artifact as a source that saved nothing, so
           # nothing is lost there and this job has no need to repeat the alarm. A CANCELLED job
           # uploads nothing at all -- and until the carryover step above existed, that silently
           # reverted its sources to main's copy while every check stayed green. The carryover now
