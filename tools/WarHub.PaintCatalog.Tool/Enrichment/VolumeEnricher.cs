@@ -22,9 +22,9 @@ public static class VolumeEnricher
     /// <summary>
     /// Returns a new Paint with the net-contents triple folded in from the brand/set lookup.
     /// </summary>
-    public static Paint Enrich(Paint paint, string brandDisplayName)
+    public static Paint Enrich(Paint paint, string brandSlug)
     {
-        var lookup = VolumeTable.Lookup(brandDisplayName, paint.Set);
+        var lookup = VolumeTable.Lookup(brandSlug, paint.Set);
         if (lookup is null)
             return paint;
 

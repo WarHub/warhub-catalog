@@ -724,6 +724,43 @@ public class CliEndToEndTests
     }
 
     /// <summary>
+    /// Citadel Colour's lifecycle comes from the registry (former, renamed 2026-03-06, succeeded
+    /// by warhammer-colour), but only once the archive holds its successor: the publisher refuses
+    /// a successor brand it cannot load, so a run without a Warhammer Colour archive keeps the
+    /// Citadel envelope as loaded.
+    /// </summary>
+    [Fact]
+    public async Task RunAsync_CitadelTakesItsRegistryLifecycle_OnlyOnceItsSuccessorIsHeld()
+    {
+        string root = Path.Combine(Path.GetTempPath(), $"paint-cli-lifecycle-{Guid.NewGuid():N}");
+        string srcDir = Path.Combine(root, "src");
+        string outDir = Path.Combine(root, "out");
+        Directory.CreateDirectory(srcDir);
+        Directory.CreateDirectory(Path.Combine(outDir, "brands"));
+        string[] run = ["--source", srcDir, "--output", outDir];
+
+        try
+        {
+            await File.WriteAllTextAsync(Path.Combine(srcDir, "Citadel_Colour.md"), CitadelSample, TestContext.Current.CancellationToken);
+            Assert.Equal(0, await PaintCatalogApp.RunAsync(run));
+            BrandArchive alone = await Archive(outDir, "citadel-colour");
+            Assert.Equal((null, null, null), (alone.Status, alone.RenamedOn, alone.SucceededBy));
+
+            await File.WriteAllTextAsync(Path.Combine(outDir, "brands", "warhammer-colour.yaml"),
+                WarhammerArchive(listsItsPredecessor: false), TestContext.Current.CancellationToken);
+            Assert.Equal(0, await PaintCatalogApp.RunAsync(run));
+            BrandArchive succeeded = await Archive(outDir, "citadel-colour");
+            Assert.Equal(("former", "2026-03-06", "warhammer-colour"), (succeeded.Status, succeeded.RenamedOn, succeeded.SucceededBy));
+            Assert.Null((await Archive(outDir, "warhammer-colour")).Status);
+        }
+        finally
+        {
+            if (Directory.Exists(root))
+                Directory.Delete(root, recursive: true);
+        }
+    }
+
+    /// <summary>
     /// The strict loader through the CLI: an archive key the model does not know stops the run
     /// before anything is written, instead of being erased by the rewrite.
     /// </summary>

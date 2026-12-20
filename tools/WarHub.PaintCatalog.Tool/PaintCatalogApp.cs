@@ -234,17 +234,17 @@ internal static class PaintCatalogApp
                 }
 
                 // Enrich with volume/packaging
-                paints = paints.Select(p => VolumeEnricher.Enrich(p, brandInfo.DisplayName)).ToList();
+                paints = paints.Select(p => VolumeEnricher.Enrich(p, brandInfo.Slug)).ToList();
 
                 // Enrich with paint type, finish and role
                 paints = paints
-                    .Select(p => PaintTypeClassifier.Enrich(p, brandInfo.DisplayName))
-                    .Select(p => FinishClassifier.Enrich(p, brandInfo.DisplayName))
-                    .Select(p => RoleClassifier.Enrich(p, brandInfo.DisplayName))
+                    .Select(p => PaintTypeClassifier.Enrich(p, brandInfo.Slug))
+                    .Select(p => FinishClassifier.Enrich(p, brandInfo.Slug))
+                    .Select(p => RoleClassifier.Enrich(p, brandInfo.Slug))
                     .ToList();
 
                 // Enrich with Vallejo EAN
-                if (brandInfo.DisplayName == "Vallejo")
+                if (brandInfo.Slug == "vallejo")
                 {
                     paints = paints.Select(p => p with
                     {
@@ -358,9 +358,9 @@ internal static class PaintCatalogApp
 
                     // Enrich with type, finish and role
                     scrapedPaints = scrapedPaints
-                        .Select(p => PaintTypeClassifier.Enrich(p, scrapedBrand.DisplayName))
-                        .Select(p => FinishClassifier.Enrich(p, scrapedBrand.DisplayName))
-                        .Select(p => RoleClassifier.Enrich(p, scrapedBrand.DisplayName))
+                        .Select(p => PaintTypeClassifier.Enrich(p, slug))
+                        .Select(p => FinishClassifier.Enrich(p, slug))
+                        .Select(p => RoleClassifier.Enrich(p, slug))
                         .ToList();
 
                     // Apply overrides, then derive the reverse of every declared supersession.
@@ -551,7 +551,7 @@ internal static class PaintCatalogApp
                 // moves the key, and the ledger must see the key that is actually written.
                 reconciled = reconciled with
                 {
-                    Records = FinishUnseen(reconciled, adapter, pending.Brand, brandSlug, overridesPath),
+                    Records = FinishUnseen(reconciled, adapter, brandSlug, overridesPath),
                 };
 
                 List<PaintRecord> finalRecords;
@@ -691,7 +691,7 @@ internal static class PaintCatalogApp
                     // Seeded as loaded, like a produced brand. Nothing is inserted or retracted on
                     // this path, so there is nothing to mint or retire afterwards.
                     List<PaintRecord> seeded = PaintIdAssigner.AssignMissing(slug, archived.Paints, archived.RetiredIds);
-                    List<PaintRecord> records = FinishArchived(seeded, archived.Brand, slug, overridesPath);
+                    List<PaintRecord> records = FinishArchived(seeded, slug, overridesPath);
                     violations.AddRange(RoleInvariant.Violations(slug, records));
                     IReadOnlyList<string> idViolations = IdInvariant.Violations(slug, records, archived.RetiredIds);
                     violations.AddRange(idViolations);
@@ -711,18 +711,24 @@ internal static class PaintCatalogApp
                 }
             }
 
+            // A full run holds every brand file in `archives` by now. A --brand run holds only its
+            // own, so the other brand files are read as they are on disk, seeded as loaded the way a
+            // full run would seed them, and used to resolve links and lifecycles only: this run
+            // writes none of them.
+            List<BrandArchive> unwritten = string.IsNullOrEmpty(brandFilter)
+                ? []
+                : await LoadUnwrittenBrandsAsync(outputDir, archives, cancellationToken);
+
+            // THE BRAND'S OWN LIFECYCLE (former, renamed on, succeeded by) is the registry's, but
+            // only once its successor is a brand the archive holds: the publisher refuses a
+            // successor it cannot load, so before then the archive keeps what it had.
+            var heldSlugs = archives.Concat(unwritten).Select(a => a.BrandSlug).ToHashSet(StringComparer.Ordinal);
+            archives = [.. archives.Select(a => WithLifecycle(a, heldSlugs))];
+
             // LINEAGE IS CHECKED ACROSS EVERY BRAND THE ARCHIVE WILL HOLD, because a link may name a
-            // paint of another brand. A full run holds every brand file in `archives` by now. A
-            // --brand run holds only its own, so the other brand files are read as they are on
-            // disk, seeded as loaded the way a full run would seed them, and used to resolve links
-            // only: this run writes none of them.
+            // paint of another brand.
             if (idsValid)
-            {
-                List<BrandArchive> lineageScope = [.. archives];
-                if (!string.IsNullOrEmpty(brandFilter))
-                    lineageScope.AddRange(await LoadUnwrittenBrandsAsync(outputDir, archives, cancellationToken));
-                violations.AddRange(LineageInvariant.Violations(lineageScope));
-            }
+                violations.AddRange(LineageInvariant.Violations([.. archives, .. unwritten]));
 
             // THE ROLE, ID AND LINEAGE INVARIANTS FAIL THE RUN, before a single file is written.
             if (violations.Count > 0)
@@ -792,10 +798,10 @@ internal static class PaintCatalogApp
     /// re-applied right after.
     /// </summary>
     private static List<PaintRecord> FinishArchived(
-        IReadOnlyList<PaintRecord> records, string brandDisplayName, string brandSlug, string? overridesPath)
+        IReadOnlyList<PaintRecord> records, string brandSlug, string? overridesPath)
     {
         List<PaintRecord> classified = records
-            .Select(r => r with { Role = RoleClassifier.Classify(brandDisplayName, r.Details.Set, r.Name, r.ProductCode) })
+            .Select(r => r with { Role = RoleClassifier.Classify(brandSlug, r.Details.Set, r.Name, r.ProductCode) })
             .ToList();
         return OverrideApplier.ApplyToArchived(classified, brandSlug, overridesPath).ToList();
     }
@@ -808,7 +814,7 @@ internal static class PaintCatalogApp
     /// </summary>
     private static List<PaintRecord> FinishUnseen(
         ReconcileResult<PaintRecord> reconciled, PaintRecordAdapter adapter,
-        string brandDisplayName, string brandSlug, string? overridesPath)
+        string brandSlug, string? overridesPath)
     {
         List<PaintRecord> unseen = reconciled.Records
             .Where(r => !reconciled.SeenKeys.Contains(adapter.IdentityKey(r)))
@@ -816,12 +822,27 @@ internal static class PaintCatalogApp
         if (unseen.Count == 0)
             return reconciled.Records.ToList();
 
-        List<PaintRecord> finished = FinishArchived(unseen, brandDisplayName, brandSlug, overridesPath);
+        List<PaintRecord> finished = FinishArchived(unseen, brandSlug, overridesPath);
         var result = new List<PaintRecord>(reconciled.Records.Count);
         int next = 0;
         foreach (PaintRecord r in reconciled.Records)
             result.Add(reconciled.SeenKeys.Contains(adapter.IdentityKey(r)) ? r : finished[next++]);
         return result;
+    }
+
+    /// <summary>
+    /// <paramref name="archive"/> with the lifecycle <see cref="BrandRegistry"/> states for its
+    /// brand, when the registry states one and the successor is in <paramref name="heldSlugs"/>
+    /// (a brand this run writes, or on a --brand run one it reads); otherwise unchanged, so a
+    /// lifecycle no registry entry states (or one whose successor is not held yet) is carried as
+    /// loaded.
+    /// </summary>
+    internal static BrandArchive WithLifecycle(BrandArchive archive, IReadOnlySet<string> heldSlugs)
+    {
+        BrandInfo? brand = BrandRegistry.GetBySlug(archive.BrandSlug);
+        if (brand?.Status is null || brand.SucceededBy is null || !heldSlugs.Contains(brand.SucceededBy))
+            return archive;
+        return archive with { Status = brand.Status, RenamedOn = brand.RenamedOn, SucceededBy = brand.SucceededBy };
     }
 
     /// <summary>

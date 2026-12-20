@@ -24,7 +24,7 @@ public class FinishClassifierTests
     {
         Paint paint = MakePaint(set, name);
 
-        Paint enriched = FinishClassifier.Enrich(paint, "Citadel Colour");
+        Paint enriched = FinishClassifier.Enrich(paint, "citadel-colour");
 
         Assert.Equal(expectedFinish, enriched.Finish);
     }
@@ -36,7 +36,7 @@ public class FinishClassifierTests
     {
         Paint paint = MakePaint(set);
 
-        Paint enriched = FinishClassifier.Enrich(paint, "Vallejo");
+        Paint enriched = FinishClassifier.Enrich(paint, "vallejo");
 
         Assert.Equal("Metallic", enriched.Finish);
     }
@@ -51,7 +51,7 @@ public class FinishClassifierTests
     {
         Paint paint = MakePaint("Base", name);
 
-        Paint enriched = FinishClassifier.Enrich(paint, "Citadel Colour");
+        Paint enriched = FinishClassifier.Enrich(paint, "citadel-colour");
 
         Assert.Equal(expectedFinish, enriched.Finish);
     }
@@ -68,7 +68,7 @@ public class FinishClassifierTests
     {
         Paint paint = MakePaint("Standard", name);
 
-        Paint enriched = FinishClassifier.Enrich(paint, "Army Painter");
+        Paint enriched = FinishClassifier.Enrich(paint, "army-painter");
 
         Assert.Equal(expectedFinish, enriched.Finish);
     }
@@ -80,7 +80,7 @@ public class FinishClassifierTests
     {
         Paint paint = MakePaint(set);
 
-        Paint enriched = FinishClassifier.Enrich(paint, "Turbo Dork");
+        Paint enriched = FinishClassifier.Enrich(paint, "turbo-dork");
 
         Assert.Equal(expectedFinish, enriched.Finish);
     }
@@ -90,7 +90,7 @@ public class FinishClassifierTests
     {
         Paint paint = MakePaint("Technical", "'Ardcoat");
 
-        Paint enriched = FinishClassifier.Enrich(paint, "Citadel Colour");
+        Paint enriched = FinishClassifier.Enrich(paint, "citadel-colour");
 
         Assert.Equal("Gloss", enriched.Finish);
     }
@@ -100,7 +100,7 @@ public class FinishClassifierTests
     {
         Paint paint = MakePaint("Warpaints", "Ultramarine Blue");
 
-        Paint enriched = FinishClassifier.Enrich(paint, "Army Painter");
+        Paint enriched = FinishClassifier.Enrich(paint, "army-painter");
 
         Assert.Equal("Matte", enriched.Finish);
     }
@@ -110,7 +110,7 @@ public class FinishClassifierTests
     {
         Paint paint = MakePaint("Metal Color (discontinued)");
 
-        Paint enriched = FinishClassifier.Enrich(paint, "Vallejo");
+        Paint enriched = FinishClassifier.Enrich(paint, "vallejo");
 
         Assert.Equal("Metallic", enriched.Finish);
     }
@@ -131,7 +131,7 @@ public class FinishClassifierTests
             VolumeMl = 18
         };
 
-        Paint enriched = FinishClassifier.Enrich(paint, "Vallejo");
+        Paint enriched = FinishClassifier.Enrich(paint, "vallejo");
 
         Assert.Equal("Test Paint", enriched.Name);
         Assert.Equal("70.950", enriched.ProductCode);
@@ -147,7 +147,7 @@ public class FinishClassifierTests
     {
         Paint paint = MakePaint(set);
 
-        Paint enriched = FinishClassifier.Enrich(paint, "Green Stuff World");
+        Paint enriched = FinishClassifier.Enrich(paint, "green-stuff-world");
 
         Assert.Equal(expectedFinish, enriched.Finish);
     }
