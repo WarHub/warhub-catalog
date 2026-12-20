@@ -57,7 +57,7 @@ internal static class Publisher
 
         // Needs both catalogs for the same reason the barcode index does, but joins on a different
         // key: a boxed set's contents are stated as the manufacturer's own codes, resolved upstream
-        // to paint identities, and only nameable as paint IDS once PaintBuilder has minted them.
+        // to paint identities, and named here by the paint IDS PaintBuilder has just read.
         const string setContentsPath = "set-contents.json";
         writer.Write(setContentsPath, "set-contents", "set-contents", null, setContents.Total,
             setContents.ToDocument(o.Prov, setContentsPath));

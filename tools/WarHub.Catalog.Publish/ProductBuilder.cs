@@ -1,3 +1,5 @@
+using WarHub.CatalogStore;
+
 namespace WarHub.Catalog.Publish;
 
 /// <summary>

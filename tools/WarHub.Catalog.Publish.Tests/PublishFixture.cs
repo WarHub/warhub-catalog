@@ -153,6 +153,7 @@ public sealed class PublishFixture : IDisposable
             license: MIT
             paints:
             - name: Abaddon Black
+              id: citadel/abaddon-black
               category: paint
               status: current
               availability: unknown
@@ -171,6 +172,7 @@ public sealed class PublishFixture : IDisposable
                 type: Base
                 finish: Matte
             - name: Weathering Powder Rust
+              id: citadel/weathering-powder-rust
               category: paint
               status: current
               availability: unknown
@@ -186,6 +188,7 @@ public sealed class PublishFixture : IDisposable
                 weightG: 35
                 container: jar
             - name: Mephiston Red
+              id: citadel/mephiston-red
               category: paint
               status: discontinued
               availability: out_of_stock
@@ -202,6 +205,7 @@ public sealed class PublishFixture : IDisposable
                 volumeMl: 12
                 container: pot
             - name: Hexwraith Flame
+              id: citadel/hexwraith-flame-technical
               category: paint
               status: discontinued
               availability: out_of_stock
@@ -217,6 +221,7 @@ public sealed class PublishFixture : IDisposable
                 volumeMl: 24
                 container: pot
             - name: Hexwraith Flame
+              id: citadel/hexwraith-flame-contrast
               category: paint
               status: current
               availability: unknown
@@ -234,6 +239,7 @@ public sealed class PublishFixture : IDisposable
                 volumeMl: 18
                 container: pot
             - name: Ghost Ash
+              id: citadel/ghost-ash
               category: paint
               status: discontinued
               availability: out_of_stock
@@ -258,6 +264,7 @@ public sealed class PublishFixture : IDisposable
             license: MIT
             paints:
             - name: Black
+              id: vallejo/black
               category: paint
               status: current
               availability: unknown
@@ -279,6 +286,7 @@ public sealed class PublishFixture : IDisposable
                 volumeMl: 17
                 container: dropper
             - name: Old Copper
+              id: vallejo/old-copper
               category: paint
               status: current
               availability: unknown

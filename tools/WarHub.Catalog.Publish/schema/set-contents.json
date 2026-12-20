@@ -56,7 +56,7 @@
       "properties": {
         "paintId": {
           "type": "string",
-          "description": "The paint record in paints.json, brand-slug/paint-slug. This is the link, and it is attached here at publish time because it cannot be derived from the other fields: an id gains a content-derived qualifying suffix when its name collides inside its brand, which is a property of the whole brand file rather than of this row. The paint's brand and product code are deliberately not repeated on this record -- follow the id."
+          "description": "The paint record in paints.json, brand-slug/paint-slug. This is the link, and it is attached here at publish time because it cannot be derived from the other fields: the upstream relation names each paint by its identity (name, range, product code), and only the publisher holds both catalogs to turn that into the paint's stored id. The paint's brand and product code are deliberately not repeated on this record -- follow the id."
         },
         "ref": {
           "type": "string",

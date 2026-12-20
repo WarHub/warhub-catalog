@@ -76,6 +76,18 @@ public class PaintRecordMapperTests
     }
 
     [Fact]
+    public void Id_SurvivesBothDirections()
+    {
+        // OverrideApplier.ApplyToArchived round-trips every unseen and archive-only record through
+        // the working shape on every run; an id that fell off either hop would be re-minted --
+        // possibly as a different value -- on the next run.
+        PaintRecord r = PaintRecordMapper.ToRecord(P() with { Id = "citadel-colour/retributor-armour" });
+        Assert.Equal("citadel-colour/retributor-armour", r.Id);
+        Assert.Equal("citadel-colour/retributor-armour", PaintRecordMapper.ToPaint(r).Id);
+        Assert.Null(PaintRecordMapper.ToRecord(P()).Id);   // no source produces one
+    }
+
+    [Fact]
     public void ToRecord_EmptyLineageAndPrice_StayNull_SoTheKeysAreOmitted()
     {
         PaintRecord r = PaintRecordMapper.ToRecord(P() with { Supersedes = [] });

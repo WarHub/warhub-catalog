@@ -22,13 +22,25 @@ public class PaintRecordSchemaTests
         // `Role` sits right after `Colourless` because the two are one fact stated twice (a
         // varnish, medium or cleaner has no colour) and RoleInvariant holds them together; a
         // reader of the YAML meets the flag and its reason on adjacent lines.
+        //
+        // `Id` sits right after `Name` so `- name:` stays each record's first YAML line: the
+        // CLI tests' record scanners (and a human reading a diff) find a record by that line.
         string[] expected =
         [
-            "Name", "Category", "Status", "Availability", "SoldSeparately", "Colourless", "Role", "FirstSeen",
+            "Name", "Id", "Category", "Status", "Availability", "SoldSeparately", "Colourless", "Role", "FirstSeen",
             "ProductCode", "Ean", "AdditionalEans", "ImageUrl", "PriceGbp", "PriceUsd", "PriceEur",
             "PriceCad", "Supersedes", "SupersededBy", "Details",
         ];
         string[] actual = typeof(PaintRecord).GetProperties().Select(p => p.Name).ToArray();
+        Assert.Equal(expected, actual);
+    }
+
+    [Fact]
+    public void BrandArchive_FieldOrder()
+    {
+        // `retiredIds` precedes `paints` so a brand's id history reads before its records.
+        string[] expected = ["Brand", "BrandSlug", "Source", "License", "RetiredIds", "Paints"];
+        string[] actual = typeof(BrandArchive).GetProperties().Select(p => p.Name).ToArray();
         Assert.Equal(expected, actual);
     }
 

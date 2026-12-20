@@ -1,9 +1,11 @@
+using WarHub.CatalogStore;
+
 namespace WarHub.Catalog.Publish;
 
 /// <summary>
 /// Turns per-brand paint YAML + the cross-brand equivalences file into consolidated +
-/// per-brand JSON. Assigns each paint a stable <c>brand-slug/paint-slug</c> id and folds
-/// the (bidirectional) Delta-E equivalents into each paint.
+/// per-brand JSON. Publishes each paint under the <c>brand-slug/paint-slug</c> id the paint tool
+/// stored on it, and folds the (bidirectional) Delta-E equivalents into each paint.
 /// </summary>
 internal static class PaintBuilder
 {
@@ -12,8 +14,8 @@ internal static class PaintBuilder
     // Hex is part of the key because it is part of a paint's IDENTITY upstream
     // (PaintRecordAdapter.IdentityKey = set|name|productCode|hex). Without it, two records that
     // share brand|name|set|code but are DIFFERENT COLOURS -- a reformulation, or a colour
-    // correction -- collided here and the second was silently dropped at step 1 below, never
-    // published (measured: 2 real paints, Kommando Khaki and Vallejo Viking Grey).
+    // correction -- would be one key, and the equivalences file names its paints by this key
+    // (measured: 2 real pairs, Kommando Khaki and Vallejo Viking Grey).
     // This needs NO regeneration of equivalences.yaml: every ref in that file already carries a
     // hex, it was just parsed and discarded (see EquivRef.Hex). Both sides normalize identically
     // via NormalizeHex so '#9B8C7B' and '#9b8c7b' are the same key.
@@ -39,142 +41,94 @@ internal static class PaintBuilder
         CatalogWriter writer) => Write(Assemble(brands, equivalences), prov, writer);
 
     /// <summary>
-    /// Runs steps 1-4 (flatten, assign ids, fold equivalences, materialize) and stops before
-    /// serialization, so the cross-catalog link pass can stamp <c>productIds</c> on. The id
-    /// assignment in step 2 is what the product side links AGAINST, so it has to have happened
+    /// Runs steps 1-4 (flatten, check ids, fold equivalences, materialize) and stops before
+    /// serialization, so the cross-catalog link pass can stamp <c>productIds</c> on. The ids
+    /// checked in step 2 are what the product side links AGAINST, so they have to be in hand
     /// before any link can be computed.
     /// </summary>
     public static PaintAssembly Assemble(IReadOnlyList<BrandFile> brands, EquivFile? equivalences)
     {
-        // 1. Flatten, de-duplicating exact natural-key repeats.
+        // 1. Flatten. A natural-key repeat is REFUSED: it used to be dropped silently, which
+        // cost nothing while ids were recomputed every build, but with stored ids the dropped
+        // record's id would vanish from the catalog. The paint tool cannot write one (its identity
+        // key is a normalized form of the same fields), so a repeat means a hand-edited archive.
         var seen = new HashSet<string>(StringComparer.Ordinal);
         var entries = new List<Entry>();
         foreach (BrandFile brand in brands)
         {
             foreach (PaintYaml p in brand.Paints)
             {
-                if (seen.Add(NaturalKey(brand.BrandSlug, p.Name, p.Details.Set, p.ProductCode, p.Details.Hex)))
+                if (!seen.Add(NaturalKey(brand.BrandSlug, p.Name, p.Details.Set, p.ProductCode, p.Details.Hex)))
                 {
-                    entries.Add(new Entry(brand.BrandSlug, brand.Brand, p));
+                    throw new InvalidOperationException(
+                        $"{Describe(brand.BrandSlug, p)} appears twice (same name, set, product code and hex)");
                 }
+                entries.Add(new Entry(brand.BrandSlug, brand.Brand, p));
             }
         }
 
-        // 2. Assign ids: brand-slug/paint-slug, QUALIFIED BY CONTENT when the name collides.
-        //
-        // The suffix used to be positional -- sort the colliding group by (set, code, hex) and
-        // append -2, -3 by index. That made an id a statement about the group's membership rather
-        // than about the paint: inserting one paint renumbered its siblings, and 1,541 records
-        // (18%) carried such a suffix. Minting the two Contrast reformulations made the failure
-        // concrete -- "Contrast" sorts before "Technical", so `citadel-colour/hexwraith-flame`
-        // silently STOPPED meaning the Technical pot and started meaning the Contrast one.
-        //
-        // The suffix is now derived from the paint's own identity (set, then product code, then
-        // hex -- the same fields as the natural key), so an id depends on nothing but the paint it
-        // names. When a name collides, EVERY member is qualified and none keeps the bare id: a
-        // consumer holding the old bare id gets a clean 404 instead of silently the wrong colour.
-        // Uncollided names -- the large majority -- are untouched.
+        // 2. Ids are STORED, published verbatim, and never computed here. The paint tool seeds
+        // them, mints one for each record it inserts and checks them before writing (see
+        // WarHub.CatalogStore.PaintIds for the rule). Until 2026-12 this step recomputed every id
+        // from the whole brand file on every build, so an id was a statement about the brand's
+        // membership as much as about the paint: adding a second release of a bare-named paint
+        // re-qualified the published bare id so that nobody kept it, and renaming a range moved
+        // every id qualified by it. Minting here as a fallback would bring that back -- an id that
+        // exists in no archive can be handed to a different paint by the next build -- so a record
+        // without a valid id fails the build instead, as does an id that is malformed, filed under
+        // another brand's prefix, or held by two records.
         var idByNaturalKey = new Dictionary<string, string>(StringComparer.Ordinal);
         var recordById = new Dictionary<string, PaintRecord>(StringComparer.Ordinal);
         var equivById = new Dictionary<string, Dictionary<string, (double DeltaE, string? Tier)>>(StringComparer.Ordinal);
         // `{brand}|{name}|{set}` -> id, with null marking an ambiguous key (see LineageKey).
         var idByLineageKey = new Dictionary<string, string?>(StringComparer.OrdinalIgnoreCase);
 
-        static string Natural(Entry e) =>
-            NaturalKey(e.BrandSlug, e.Paint.Name, e.Paint.Details.Set, e.Paint.ProductCode, e.Paint.Details.Hex);
-
-        foreach (IGrouping<string, Entry> group in entries
-            .GroupBy(e => $"{e.BrandSlug}/{Slug.Make(e.Paint.Name)}", StringComparer.Ordinal)
-            .OrderBy(g => g.Key, StringComparer.Ordinal))
+        foreach (Entry e in entries)
         {
-            var ordered = group
-                .OrderBy(e => e.Paint.Details.Set, StringComparer.Ordinal)
-                .ThenBy(e => e.Paint.ProductCode ?? "", StringComparer.Ordinal)
-                .ThenBy(e => e.Paint.Details.Hex, StringComparer.Ordinal)
-                .ToList();
-
-            // Qualify only when the bare name is contested, and only as far as it takes to be
-            // unique: set, then + product code, then + hex. Those are exactly the natural key's
-            // fields, so a fully-qualified id cannot collide -- two records that reached here with
-            // the same set, code AND hex would already have been folded by the natural key above.
-            var qualified = new Dictionary<string, string>(StringComparer.Ordinal);
-            if (ordered.Count > 1)
+            if (PaintIds.Problem(e.Paint.Id, e.BrandSlug) is { } problem)
             {
-                foreach (Entry e in ordered)
-                {
-                    qualified[Natural(e)] = $"{group.Key}-{Slug.Make(e.Paint.Details.Set)}";
-                }
-                for (int level = 0; level < 2; level++)
-                {
-                    var clashing = qualified.GroupBy(kv => kv.Value, StringComparer.Ordinal)
-                        .Where(g => g.Count() > 1)
-                        .SelectMany(g => g.Select(kv => kv.Key))
-                        .ToHashSet(StringComparer.Ordinal);
-                    if (clashing.Count == 0)
-                    {
-                        break;
-                    }
-                    foreach (Entry e in ordered.Where(x => clashing.Contains(Natural(x))))
-                    {
-                        string extra = level == 0
-                            ? Slug.Make(e.Paint.ProductCode ?? "")
-                            : (NormalizeHex(e.Paint.Details.Hex) ?? "").TrimStart('#').ToLowerInvariant();
-                        if (extra.Length > 0)
-                        {
-                            qualified[Natural(e)] = $"{qualified[Natural(e)]}-{extra}";
-                        }
-                    }
-                }
+                throw new InvalidOperationException($"{Describe(e.BrandSlug, e.Paint)}: {problem}");
             }
-
-            for (int i = 0; i < ordered.Count; i++)
+            string id = e.Paint.Id!;
+            // A duplicate id here would SILENTLY DROP a paint via the dictionary write below.
+            if (recordById.ContainsKey(id))
             {
-                Entry e = ordered[i];
-                string naturalKey = Natural(e);
-                string id = qualified.TryGetValue(naturalKey, out string? q) ? q : group.Key;
-                // A duplicate id here SILENTLY DROPS a paint via the dictionary write below.
-                // That is not hypothetical: the previous positional scheme lost 4 records
-                // this way, because a name legitimately ending in a digit could collide with
-                // another name's `-2`. Fail the build instead.
-                if (recordById.ContainsKey(id))
-                {
-                    throw new InvalidOperationException(
-                        $"duplicate paint id '{id}' -- two paints would publish under one id");
-                }
-                idByNaturalKey[NaturalKey(e.BrandSlug, e.Paint.Name, e.Paint.Details.Set, e.Paint.ProductCode, e.Paint.Details.Hex)] = id;
-                string lineageKey = LineageKey(e.BrandSlug, e.Paint.Name, e.Paint.Details.Set);
-                idByLineageKey[lineageKey] = idByLineageKey.ContainsKey(lineageKey) ? null : id;
-                equivById[id] = new Dictionary<string, (double, string?)>(StringComparer.Ordinal);
-                recordById[id] = new PaintRecord(
-                    Id: id,
-                    Brand: e.Brand,
-                    Category: e.Paint.Category,
-                    Role: Trimmed(e.Paint.Role),
-                    Range: string.IsNullOrWhiteSpace(e.Paint.Details.Set) ? null : e.Paint.Details.Set,
-                    Name: e.Paint.Name,
-                    Hex: NormalizeHex(e.Paint.Details.Hex),
-                    Type: e.Paint.Details.Type,
-                    Finish: e.Paint.Details.Finish,
-                    VolumeMl: e.Paint.Details.VolumeMl,
-                    WeightG: e.Paint.Details.WeightG,
-                    Container: e.Paint.Details.Container,
-                    ProductCode: e.Paint.ProductCode,
-                    Ean: e.Paint.Ean,
-                    AdditionalEans: e.Paint.AdditionalEans is { Count: > 0 } extra ? extra : null,
-                    ImageUrl: Trimmed(e.Paint.ImageUrl),
-                    PriceGbp: e.Paint.PriceGbp,
-                    PriceUsd: e.Paint.PriceUsd,
-                    PriceEur: e.Paint.PriceEur,
-                    PriceCad: e.Paint.PriceCad,
-                    Status: e.Paint.Status,
-                    Availability: e.Paint.Availability,
-                    SoldSeparately: e.Paint.SoldSeparately,
-                    Colourless: e.Paint.Colourless,
-                    // Still the upstream `{Name}|{Set}` keys here; rewritten to ids in step 4.
-                    Supersedes: e.Paint.Supersedes is { Count: > 0 } prior ? prior : null,
-                    SupersededBy: Trimmed(e.Paint.SupersededBy),
-                    Equivalents: []); // filled below
+                throw new InvalidOperationException(
+                    $"duplicate paint id '{id}' -- two paints would publish under one id");
             }
+            idByNaturalKey[NaturalKey(e.BrandSlug, e.Paint.Name, e.Paint.Details.Set, e.Paint.ProductCode, e.Paint.Details.Hex)] = id;
+            string lineageKey = LineageKey(e.BrandSlug, e.Paint.Name, e.Paint.Details.Set);
+            idByLineageKey[lineageKey] = idByLineageKey.ContainsKey(lineageKey) ? null : id;
+            equivById[id] = new Dictionary<string, (double, string?)>(StringComparer.Ordinal);
+            recordById[id] = new PaintRecord(
+                Id: id,
+                Brand: e.Brand,
+                Category: e.Paint.Category,
+                Role: Trimmed(e.Paint.Role),
+                Range: string.IsNullOrWhiteSpace(e.Paint.Details.Set) ? null : e.Paint.Details.Set,
+                Name: e.Paint.Name,
+                Hex: NormalizeHex(e.Paint.Details.Hex),
+                Type: e.Paint.Details.Type,
+                Finish: e.Paint.Details.Finish,
+                VolumeMl: e.Paint.Details.VolumeMl,
+                WeightG: e.Paint.Details.WeightG,
+                Container: e.Paint.Details.Container,
+                ProductCode: e.Paint.ProductCode,
+                Ean: e.Paint.Ean,
+                AdditionalEans: e.Paint.AdditionalEans is { Count: > 0 } extra ? extra : null,
+                ImageUrl: Trimmed(e.Paint.ImageUrl),
+                PriceGbp: e.Paint.PriceGbp,
+                PriceUsd: e.Paint.PriceUsd,
+                PriceEur: e.Paint.PriceEur,
+                PriceCad: e.Paint.PriceCad,
+                Status: e.Paint.Status,
+                Availability: e.Paint.Availability,
+                SoldSeparately: e.Paint.SoldSeparately,
+                Colourless: e.Paint.Colourless,
+                // Still the upstream `{Name}|{Set}` keys here; rewritten to ids in step 4.
+                Supersedes: e.Paint.Supersedes is { Count: > 0 } prior ? prior : null,
+                SupersededBy: Trimmed(e.Paint.SupersededBy),
+                Equivalents: []); // filled below
         }
 
         // 3. Fold equivalences in, bidirectionally (keep the smallest Delta-E per pair).
@@ -305,6 +259,11 @@ internal static class PaintBuilder
 
     private static string? Trimmed(string? value) =>
         string.IsNullOrWhiteSpace(value) ? null : value.Trim();
+
+    /// <summary>Names one archive record in an error: brand file, name and set.</summary>
+    private static string Describe(string brandSlug, PaintYaml p) =>
+        $"paints/brands/{brandSlug}.yaml: '{p.Name}' [{p.Details.Set}]"
+        + (string.IsNullOrEmpty(p.ProductCode) ? "" : $" {p.ProductCode}");
 
     private static bool TryResolve(Dictionary<string, string> map, EquivRef refr, out string id) =>
         map.TryGetValue(NaturalKey(refr.BrandSlug, refr.Name, refr.Set, refr.ProductCode, refr.Hex), out id!);

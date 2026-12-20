@@ -1,4 +1,6 @@
 using WarHub.PaintCatalog.Tool;
+using WarHub.PaintCatalog.Tool.Models;
+using WarHub.PaintCatalog.Tool.Output;
 
 namespace WarHub.PaintCatalog.Tool.Tests.Integration;
 
@@ -459,6 +461,171 @@ public class CliEndToEndTests
             Assert.Equal("true", FieldOf(brandYaml, "Gloss Varnish", "colourless"));
             Assert.Equal(firstSeen, FieldOf(brandYaml, "Gloss Varnish", "firstSeen"));   // append-only: history kept
             Assert.Equal("colour", FieldOf(brandYaml, "Black", "role"));                   // the live records are untouched
+        }
+        finally
+        {
+            if (Directory.Exists(root))
+                Directory.Delete(root, recursive: true);
+        }
+    }
+
+    private const string VallejoWithGameColorBlack = VallejoSample + """
+
+        |Black|72.051|Game Color|0|0|0|![#000000](https://placehold.co/15x15/000000/000000.png) `#000000`|
+        """;
+
+    private static async Task<BrandArchive> Archive(string outDir, string slug) =>
+        (await BrandArchiveWriter.LoadArchiveAsync(
+            Path.Combine(outDir, "brands", $"{slug}.yaml"), TestContext.Current.CancellationToken))!;
+
+    /// <summary>
+    /// Stored ids through the real CLI. Run 1 seeds one on every record -- the publisher's rule,
+    /// so a uniquely named paint gets the bare id. Run 2's source adds a second "Black": the stored
+    /// record keeps `vallejo/black` (recomputed ids would have re-qualified it so that nobody kept
+    /// it) and only the newcomer is qualified. Run 3 changes nothing, byte for byte.
+    /// </summary>
+    [Fact]
+    public async Task RunAsync_SeedsIds_KeepsThemAcrossRuns_AndQualifiesOnlyTheNewcomer()
+    {
+        string root = Path.Combine(Path.GetTempPath(), $"paint-cli-ids-{Guid.NewGuid():N}");
+        string srcDir = Path.Combine(root, "src");
+        string outDir = Path.Combine(root, "out");
+        Directory.CreateDirectory(srcDir);
+
+        try
+        {
+            await File.WriteAllTextAsync(Path.Combine(srcDir, "Vallejo.md"), VallejoSample, TestContext.Current.CancellationToken);
+            Assert.Equal(0, await PaintCatalogApp.RunAsync(["--source", srcDir, "--output", outDir]));
+            Assert.Equal(
+                ["vallejo/black", "vallejo/flat-red", "vallejo/sand-yellow"],
+                (await Archive(outDir, "vallejo")).Paints.Select(p => p.Id!).Order(StringComparer.Ordinal));
+
+            await File.WriteAllTextAsync(Path.Combine(srcDir, "Vallejo.md"), VallejoWithGameColorBlack, TestContext.Current.CancellationToken);
+            Assert.Equal(0, await PaintCatalogApp.RunAsync(["--source", srcDir, "--output", outDir]));
+            BrandArchive second = await Archive(outDir, "vallejo");
+            Assert.Equal("vallejo/black", second.Paints.Single(p => p.Name == "Black" && p.Details.Set == "Model Color").Id);
+            Assert.Equal("vallejo/black-game-color", second.Paints.Single(p => p.Name == "Black" && p.Details.Set == "Game Color").Id);
+            Assert.Null(second.RetiredIds);
+
+            string brandFile = Path.Combine(outDir, "brands", "vallejo.yaml");
+            string before = await File.ReadAllTextAsync(brandFile, TestContext.Current.CancellationToken);
+            Assert.Equal(0, await PaintCatalogApp.RunAsync(["--source", srcDir, "--output", outDir]));
+            Assert.Equal(before, await File.ReadAllTextAsync(brandFile, TestContext.Current.CancellationToken));
+        }
+        finally
+        {
+            if (Directory.Exists(root))
+                Directory.Delete(root, recursive: true);
+        }
+    }
+
+    /// <summary>
+    /// A retracted record takes its id into `retiredIds`, and a later paint of the same name --
+    /// alone in its name group now, so the rule would hand it the bare id -- is qualified instead:
+    /// a published id that 404s must never come back naming a different colour.
+    /// </summary>
+    [Fact]
+    public async Task RunAsync_ARetractedRecord_RetiresItsId_AndNoNewcomerInheritsIt()
+    {
+        string root = Path.Combine(Path.GetTempPath(), $"paint-cli-ids-retire-{Guid.NewGuid():N}");
+        string srcDir = Path.Combine(root, "src");
+        string outDir = Path.Combine(root, "out");
+        string overridesPath = Path.Combine(root, "overrides.yaml");
+        Directory.CreateDirectory(srcDir);
+
+        try
+        {
+            await File.WriteAllTextAsync(Path.Combine(srcDir, "Vallejo.md"), VallejoSample, TestContext.Current.CancellationToken);
+            Assert.Equal(0, await PaintCatalogApp.RunAsync(["--source", srcDir, "--output", outDir]));
+            Assert.Equal("vallejo/flat-red", (await Archive(outDir, "vallejo")).Paints.Single(p => p.Name == "Flat Red").Id);
+
+            // The Model Color pot is retracted; the source now also lists a Game Color one.
+            await File.WriteAllTextAsync(Path.Combine(srcDir, "Vallejo.md"), VallejoSample + """
+
+                |Flat Red|72.010|Game Color|180|30|20|![#B41E14](https://placehold.co/15x15/B41E14/B41E14.png) `#B41E14`|
+                """, TestContext.Current.CancellationToken);
+            await File.WriteAllTextAsync(overridesPath, """
+                retract:
+                  vallejo:
+                    - "model color|flat red|70.957|#b41e14"
+                """, TestContext.Current.CancellationToken);
+            Assert.Equal(0, await PaintCatalogApp.RunAsync(["--source", srcDir, "--output", outDir, "--overrides", overridesPath]));
+
+            BrandArchive archive = await Archive(outDir, "vallejo");
+            Assert.Equal(["vallejo/flat-red"], archive.RetiredIds);
+            Assert.Equal("vallejo/flat-red-game-color", archive.Paints.Single(p => p.Name == "Flat Red").Id);
+        }
+        finally
+        {
+            if (Directory.Exists(root))
+                Directory.Delete(root, recursive: true);
+        }
+    }
+
+    /// <summary>
+    /// The id invariant fails the run and writes nothing, exactly as the role invariant does --
+    /// here through an archive-only brand whose file was edited by hand to give two records one
+    /// id. Corrected, the same file passes, keeps both stored ids and is otherwise left alone.
+    /// </summary>
+    [Fact]
+    public async Task RunAsync_IdInvariant_FailsTheRunAndWritesNothing()
+    {
+        string root = Path.Combine(Path.GetTempPath(), $"paint-cli-ids-invariant-{Guid.NewGuid():N}");
+        string srcDir = Path.Combine(root, "src");
+        string outDir = Path.Combine(root, "out");
+        string tamiyaFile = Path.Combine(outDir, "brands", "tamiya.yaml");
+        Directory.CreateDirectory(srcDir);
+        Directory.CreateDirectory(Path.Combine(outDir, "brands"));
+
+        try
+        {
+            await File.WriteAllTextAsync(Path.Combine(srcDir, "Vallejo.md"), VallejoSample, TestContext.Current.CancellationToken);
+            string withIds(string secondId) => TamiyaArchive(clearIsFlagged: true)
+                .Replace("- name: Clear\n", "- name: Clear\n  id: tamiya/clear\n")
+                .Replace("- name: Flat red\n", $"- name: Flat red\n  id: {secondId}\n");
+
+            string broken = withIds("tamiya/clear");
+            await File.WriteAllTextAsync(tamiyaFile, broken, TestContext.Current.CancellationToken);
+            Assert.Equal(1, await PaintCatalogApp.RunAsync(["--source", srcDir, "--output", outDir]));
+            Assert.False(File.Exists(Path.Combine(outDir, "brands", "vallejo.yaml")), "the brand file was written despite the violation");
+            Assert.False(File.Exists(Path.Combine(outDir, "_liveness.yaml")), "the ledger was written despite the violation");
+            Assert.Equal(broken, await File.ReadAllTextAsync(tamiyaFile, TestContext.Current.CancellationToken));
+
+            await File.WriteAllTextAsync(tamiyaFile, withIds("tamiya/flat-red-kept"), TestContext.Current.CancellationToken);
+            Assert.Equal(0, await PaintCatalogApp.RunAsync(["--source", srcDir, "--output", outDir]));
+            BrandArchive tamiya = await Archive(outDir, "tamiya");
+            Assert.Equal("tamiya/clear", tamiya.Paints.Single(p => p.Name == "Clear").Id);
+            Assert.Equal("tamiya/flat-red-kept", tamiya.Paints.Single(p => p.Name == "Flat red").Id);
+        }
+        finally
+        {
+            if (Directory.Exists(root))
+                Directory.Delete(root, recursive: true);
+        }
+    }
+
+    /// <summary>
+    /// A brand no source produced this run is seeded too: ids belong to the archive, not to
+    /// whichever sources happened to run.
+    /// </summary>
+    [Fact]
+    public async Task RunAsync_ArchiveOnlyBrands_AreSeededWithIds()
+    {
+        string root = Path.Combine(Path.GetTempPath(), $"paint-cli-ids-archive-{Guid.NewGuid():N}");
+        string srcDir = Path.Combine(root, "src");
+        string outDir = Path.Combine(root, "out");
+        Directory.CreateDirectory(srcDir);
+        Directory.CreateDirectory(Path.Combine(outDir, "brands"));
+
+        try
+        {
+            await File.WriteAllTextAsync(Path.Combine(srcDir, "Vallejo.md"), VallejoSample, TestContext.Current.CancellationToken);
+            await File.WriteAllTextAsync(Path.Combine(outDir, "brands", "tamiya.yaml"), TamiyaArchive(clearIsFlagged: true), TestContext.Current.CancellationToken);
+
+            Assert.Equal(0, await PaintCatalogApp.RunAsync(["--source", srcDir, "--output", outDir]));
+
+            Assert.Equal(["tamiya/clear", "tamiya/flat-red"],
+                (await Archive(outDir, "tamiya")).Paints.Select(p => p.Id!).Order(StringComparer.Ordinal));
         }
         finally
         {

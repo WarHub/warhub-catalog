@@ -5,10 +5,10 @@ namespace WarHub.Catalog.Publish;
 ///
 /// THE JOIN IS DONE TWICE, ON PURPOSE, AND THIS IS THE SECOND HALF. Upstream,
 /// gen_set_contents.py resolves every <c>contentSkus</c> ref against the paint archive and writes
-/// what it found to data/catalog/set-contents/ -- but it can only name a paint by its IDENTITY
-/// ({Name}|{Set} plus productCode), never by its id, because ids do not exist until publish time.
-/// This type closes that last hop: it turns each identity into the id PaintBuilder just minted.
-/// It is the only component that can, because it is the only one holding both catalogs at once.
+/// what it found to data/catalog/set-contents/ -- naming each paint by its IDENTITY
+/// ({Name}|{Set} plus productCode), not by its id. This type closes that last hop: it turns each
+/// identity into the paint's stored id, as PaintBuilder read it for this build, holding both
+/// catalogs at once.
 ///
 /// THE LOOKUP KEY IS BUILT WITHOUT PARSING. A member's <c>paint</c> field already IS the
 /// "{Name}|{Set}" pair, so the key is `{brand}|{paint}|{productCode}` by concatenation rather than

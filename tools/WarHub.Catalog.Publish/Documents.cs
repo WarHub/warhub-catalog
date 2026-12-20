@@ -111,7 +111,8 @@ internal sealed record PaintEquivalent(
     [property: JsonPropertyOrder(2)] double DeltaE,
     [property: JsonPropertyOrder(3)] string? Tier);
 
-/// <summary>A single paint. <c>id</c> is the stable global key (<c>brand-slug/paint-slug</c>).</summary>
+/// <summary>A single paint. <c>id</c> is the stable global key (<c>brand-slug/paint-slug</c>), stored
+/// in the paint archive and published verbatim.</summary>
 internal sealed record PaintRecord(
     [property: JsonPropertyOrder(1)] string Id,
     [property: JsonPropertyOrder(2)] string Brand,
@@ -298,9 +299,9 @@ internal sealed record SetRecord
 /// records they contain. Keyed by product id so a consumer holding a product does one lookup.
 ///
 /// This is the document that can only be built HERE. The upstream generator resolves each ref to
-/// a paint's identity ({Name}|{Set} plus productCode) but cannot name it, because paint ids are
-/// minted at publish time -- so a consumer given only the upstream file would have to rebuild the
-/// id-minting rules to use it. The publisher is the one component holding both sides at once.
+/// a paint's identity ({Name}|{Set} plus productCode), not to its id, so a consumer given only the
+/// upstream file would have to join it against the paint archive to use it. The publisher is the
+/// one component holding both sides at once, and turns each identity into the stored id.
 /// </summary>
 internal sealed class SetContentsDocument
 {
