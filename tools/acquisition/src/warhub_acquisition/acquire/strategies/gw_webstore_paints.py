@@ -78,6 +78,12 @@ detail has been fetched. Otherwise the size comes from the hit's own `descriptio
 is supplied in a 12ml pot."), then from GW's CDN tile name (`..._TECHNICAL_NIHILAKH_OXIDE_12ML.jpg`).
 All three are GW's own statements about its own product; `hints.volumeSource` records which spoke.
 
+The order only names the source; it never settles a conflict. When two of the statements give
+different sizes (a resize GW wrote into the description but not the tile, say), the row gets NO
+`volumeMl`: `hints.volumeClaims` lists every statement (`{features?, description?, image?}`, in
+ml) and `stats.volume_sources_disagree` counts the row, so the conflict is recorded, not decided.
+No row disagreed on 2026-12-19 (the three details captured that day included).
+
 Measured over all 477 hits (2026-12-19), with no detail fetched: the description states a size
 on 310, the tile on 287; where both speak they agree 155/155; together they cover 442 (92.7%).
 The 35 left are the 23 Dry paints, the 11 sprays and Contrast: Magmadroth Flame (its tile is
@@ -470,6 +476,17 @@ def _fetch_detail(
         return None, error
 
 
+def _volume_claims(detail: dict, hit: dict, image_path: object) -> dict[str, float | int]:
+    """Every size GW states for one paint, in precedence order: the detail's spec line, the hit's
+    description, the tile name."""
+    claims = {
+        "features": detail.get("volumeMl"),
+        "description": _volume_from_description(hit.get("description")),
+        "image": _volume_from_image(image_path),
+    }
+    return {source: volume for source, volume in claims.items() if volume is not None}
+
+
 def _parse_detail(payload: object) -> dict:
     """Pull the fields Algolia does not carry out of one `_next/data` product record.
 
@@ -605,6 +622,7 @@ def gw_webstore_paints_strategy(
         "volume_from_description": 0,
         "volume_from_image": 0,
         "volume_missing": 0,
+        "volume_sources_disagree": 0,
         "lines_missing": 0,
         "colour_family_missing": 0,
         "tone_pro_names": 0,
@@ -822,21 +840,19 @@ def gw_webstore_paints_strategy(
             hints["toneGroup"], hints["tone"] = tone
             stats["tone_pro_names"] += 1
 
-        # features[] wins: it is GW's spec block, and it is the only place a spray states 400ml.
-        volume = detail.get("volumeMl")
-        volume_source = "features"
-        if volume is None:
-            volume = _volume_from_description(hit.get("description"))
-            volume_source = "description"
-        if volume is None:
-            volume = _volume_from_image(entry["imagePath"])
-            volume_source = "image"
-        if volume is None:
-            stats["volume_missing"] += 1
-        else:
+        # features[] names the source when it speaks: it is GW's spec block, and it is the only
+        # place a spray states 400ml. Two GW statements of different sizes settle nothing.
+        claims = _volume_claims(detail, hit, entry["imagePath"])
+        if len(set(claims.values())) > 1:
+            hints["volumeClaims"] = claims
+            stats["volume_sources_disagree"] += 1
+        elif claims:
+            volume_source, volume = next(iter(claims.items()))
             hints["volumeMl"] = volume
             hints["volumeSource"] = volume_source
             stats[f"volume_from_{volume_source}"] += 1
+        else:
+            stats["volume_missing"] += 1
 
         codes = _image_codes(entry["imagePath"])
         if codes is not None:

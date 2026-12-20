@@ -568,9 +568,49 @@ def test_volume_source_counts_are_reported() -> None:
     assert stats["volume_from_description"] == 4  # Kroak, Lahmian, Void 5, Blending (no capture)
     assert stats["volume_from_image"] == 1        # Pink Horror
     assert stats["volume_missing"] == 1           # Dawnstone (Dry)
+    assert stats["volume_sources_disagree"] == 0  # every statement agrees with the others on its row
     stats = roster_only().stats
     assert (stats["volume_from_features"], stats["volume_from_description"]) == (0, 7)
     assert (stats["volume_from_image"], stats["volume_missing"]) == (3, 2)
+    assert stats["volume_sources_disagree"] == 0
+    # Every observation lands in exactly one of the five.
+    volume_stats = ("features", "description", "image")
+    for result in (with_details(), roster_only()):
+        counted = sum(result.stats[f"volume_from_{s}"] for s in volume_stats)
+        counted += result.stats["volume_missing"] + result.stats["volume_sources_disagree"]
+        assert counted == ROSTER_SIZE
+
+
+def resized_abaddon_roster() -> dict:
+    """Base: Abaddon Black's description restated as a 24ml pot; its tile still says 12ML."""
+    roster = roster_payload()
+    hit = next(h for h in roster["results"][1]["hits"] if h["slug"] == "Base-Abaddon-Black-2019")
+    hit["description"] = hit["description"].replace("supplied in a 12ml pot", "supplied in a 24ml pot")
+    return roster
+
+
+def test_disagreeing_size_statements_emit_no_volume_and_list_every_claim() -> None:
+    result = run(budget=0, roster=resized_abaddon_roster())
+    abaddon = observation(result, ABADDON)
+    # Precedence names a source when the statements agree; it never picks a winner when they do
+    # not. The conflict is recorded instead.
+    assert "volumeMl" not in abaddon.hints and "volumeSource" not in abaddon.hints
+    assert abaddon.hints["volumeClaims"] == {"description": 24, "image": 12}
+    assert result.stats["volume_sources_disagree"] == 1
+    assert result.stats["volume_from_description"] == roster_only().stats["volume_from_description"] - 1
+
+
+def test_a_spec_line_that_disagrees_is_listed_with_the_rest() -> None:
+    result = run(roster=resized_abaddon_roster())  # the detail's features say "Pot size: 12ml"
+    claims = observation(result, ABADDON).hints["volumeClaims"]
+    assert claims == {"features": 12, "description": 24, "image": 12}
+    assert result.stats["volume_sources_disagree"] == 1
+
+
+def test_agreeing_statements_name_the_first_source_that_spoke() -> None:
+    abaddon = observation(with_details(), ABADDON)  # features 12, description 12, tile 12
+    assert (abaddon.hints["volumeMl"], abaddon.hints["volumeSource"]) == (12, "features")
+    assert "volumeClaims" not in abaddon.hints
 
 
 # --- details: buildId, budget, cursor ----------------------------------------------------------
