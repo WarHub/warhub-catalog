@@ -362,6 +362,20 @@ def test_a_census_larger_than_the_roster_is_never_a_full_sweep() -> None:
     assert result.full_sweep is False
 
 
+def test_a_hit_that_cannot_be_attributed_is_never_a_full_sweep() -> None:
+    # The census still matches the hits returned, but one of them lost its product code. Counting
+    # that run as complete would raise the missStreak of the paint the hit really is, and three
+    # weeks of a parser fault would read as GW delisting it.
+    roster = roster_payload()
+    hit = next(h for h in roster["results"][1]["hits"] if h["slug"] == "Layer-Pink-Horror-2019")
+    hit["sku"] = "prod4210346-PINKHORROR"
+    result = run(budget=0, roster=roster)
+    assert result.stats["reported_nbhits"] == result.stats["products_seen"] == ROSTER_SIZE
+    assert result.stats["skipped_no_product_code"] == 1
+    assert len(result.observations) == ROSTER_SIZE - 1
+    assert result.full_sweep is False
+
+
 def test_a_malformed_roster_answer_observes_nothing() -> None:
     roster = roster_payload()
     roster["results"] = roster["results"][:1]
@@ -661,6 +675,59 @@ def test_stale_slugs_queue_after_new_ones_under_the_same_budget() -> None:
     result = run(budget=1, cursor=cursor, calls=calls)
     assert [c.rsplit("/", 1)[-1] for c in detail_calls(calls)] == ["Layer-Pink-Horror-2019.json"]
     assert result.stats["stale_details"] == 1
+
+
+SPRAY_SLUG = "Chaos-Black-Spray-UK-ROW-2020"
+
+
+def roster_without_the_spray(census: int) -> dict:
+    """The roster with the spray missing from the returned page; `census` is GW's count."""
+    roster = roster_payload()
+    roster["results"][1]["hits"] = [h for h in roster["results"][1]["hits"] if h["slug"] != SPRAY_SLUG]
+    roster["results"][1]["nbHits"] = ROSTER_SIZE - 1
+    roster["results"][0]["nbHits"] = census
+    return roster
+
+
+def test_a_partial_roster_keeps_the_cached_details_of_slugs_it_did_not_show() -> None:
+    # GW's census says 12, the page returned 11: the run knows it is incomplete, so the absence of
+    # the spray says nothing, and its 400ml -- stated only in features[] -- must survive it.
+    first = with_details()
+    short = run(budget=0, cursor=first.cursor, roster=roster_without_the_spray(census=ROSTER_SIZE))
+    assert short.full_sweep is False
+    assert short.cursor["details"][SPRAY_SLUG] == first.cursor["details"][SPRAY_SLUG]
+    assert short.stats["absent_details_kept"] == 1
+    back = run(budget=0, cursor=short.cursor)
+    spray = observation(back, SPRAY)
+    assert (spray.hints["volumeMl"], spray.hints["volumeSource"]) == (400, "features")
+    assert back.stats["details_fetched"] == 0
+
+
+def test_a_partial_roster_keeps_the_pending_entries_of_slugs_it_did_not_show() -> None:
+    pending = roster_only().cursor["pending_details"]
+    short = run(budget=0, cursor=roster_only().cursor, roster=roster_without_the_spray(census=ROSTER_SIZE))
+    assert short.cursor["pending_details"] == pending
+
+
+def test_a_full_sweep_prunes_the_slugs_gw_no_longer_lists() -> None:
+    # Census and page agree on 11: GW delisted the spray. Its evidence decays through missStreak;
+    # its cached detail and pending entry go.
+    delisted = roster_without_the_spray(census=ROSTER_SIZE - 1)
+    swept = run(budget=0, cursor=with_details().cursor, roster=delisted)
+    assert swept.full_sweep is True
+    assert SPRAY_SLUG not in swept.cursor["details"]
+    assert swept.stats["absent_details_kept"] == 0
+    pending = run(budget=0, cursor=roster_only().cursor, roster=delisted)
+    assert SPRAY_SLUG not in pending.cursor["pending_details"]
+
+
+def test_a_run_that_observes_nothing_keeps_every_cached_detail() -> None:
+    first = with_details()
+    malformed = roster_payload()
+    malformed["results"] = malformed["results"][:1]
+    result = run(budget=0, cursor=first.cursor, roster=malformed)
+    assert result.cursor["details"] == first.cursor["details"]
+    assert result.stats["absent_details_kept"] == ROSTER_SIZE
 
 
 def test_a_recoded_listing_the_budget_did_not_reach_keeps_its_cache_but_is_not_emitted() -> None:

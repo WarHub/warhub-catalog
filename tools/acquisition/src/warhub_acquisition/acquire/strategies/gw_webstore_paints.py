@@ -118,11 +118,21 @@ version`. It moves far more often than a listing changes: Tone Pro launched 2026
 ## Liveness
 
 Presence in the roster is the liveness signal. `full_sweep` is True when the roster was
-enumerated completely: the census counted as many paints as the roster returned and Algolia did
-not cap the page. The detail queue plays no part, so a budgeted run is still a full sweep, a
-paint GW delists decays through the normal miss-streak path (`missStreak` counts the weekly runs
-it has been absent), and the runner's `maxDropPct` guards every complete run. It is False when
-nothing was observed, so an unattributable run can never decay the whole source.
+enumerated completely: the census counted as many paints as the roster returned, Algolia did
+not cap the page, and every hit carried the product code, name and slug an observation needs.
+The detail queue plays no part, so a budgeted run is still a full sweep, a paint GW delists
+decays through the normal miss-streak path (`missStreak` counts the weekly runs it has been
+absent), and the runner's `maxDropPct` guards every complete run. It is False when nothing was
+observed, so an unattributable run can never decay the whole source.
+
+The third condition is deliberately stricter than issue #252's spec (section 1.5), which asks
+only that the census match the hits seen. A hit skipped for want of a code still counts as seen
+there, so a run that skipped one would be a full sweep that raises the `missStreak` of the paint
+that hit really is, and three weeks of a parser fault would read as GW delisting it.
+
+A run that is not a full sweep says nothing about the slugs it did not see, so it carries their
+cached details (and pending entries) forward untouched; only a full sweep prunes a slug that has
+left the roster.
 
 Cursor schema. It holds only what `_next/data` said plus the listing each record was fetched for;
 `volumeSource` is derived at emission, not stored, so changing the precedence never requires a
@@ -528,6 +538,7 @@ def gw_webstore_paints_strategy(
         "build_id_discovery_failed": 0,
         "stale_details": 0,
         "stale_details_withheld": 0,
+        "absent_details_kept": 0,
         "pim_key_disagreements": 0,
         "volume_from_features": 0,
         "volume_from_description": 0,
@@ -589,6 +600,15 @@ def gw_webstore_paints_strategy(
         stats["skipped_unknown_vendor"] = len(entries)
         entries = {}
 
+    # The roster alone decides this, before any detail is fetched (see Liveness): complete, not
+    # capped, and every hit attributable -- the last a deliberate tightening of the census check.
+    full_sweep = (
+        bool(entries)
+        and not enumeration_capped
+        and stats["skipped_no_product_code"] == 0
+        and stats.get("reported_nbhits") == stats["products_seen"]
+    )
+
     # --- Detail queue: new slugs, then parse-miss retries below the give-up cap, then listings
     # that changed since their detail was fetched. One budget covers all three. ---
     new_candidates: list[str] = []
@@ -609,15 +629,14 @@ def gw_webstore_paints_strategy(
     detail_queue = sorted(new_candidates) + sorted(retry_candidates) + sorted(stale_candidates)
     budget = context.budget
     to_fetch = detail_queue if budget is None else detail_queue[: max(budget, 0)]
-    to_fetch_set = set(to_fetch)
 
-    # Carry forward every cached detail this run isn't fetching -- parsed data must never be
-    # dropped just because the budget didn't reach its slug.
+    # Every cached record is carried forward, and a fetch below only ever replaces one: parsed
+    # data must never be dropped because the budget did not reach its slug or a partial roster did
+    # not show it. Only a full sweep prunes the slugs GW no longer lists.
     new_details: dict[str, dict] = {
-        slug: old_details[slug]
-        for slug in entries
-        if slug in old_details and slug not in to_fetch_set
+        slug: record for slug, record in old_details.items() if not full_sweep or slug in entries
     }
+    stats["absent_details_kept"] = sum(1 for slug in new_details if slug not in entries)
 
     build_id: str | None = None
     if to_fetch:
@@ -629,7 +648,6 @@ def gw_webstore_paints_strategy(
             # the run degrades rather than fails, and the queue stays pending for next run.
             stats["build_id_discovery_failed"] = 1
             to_fetch = []
-            new_details = {slug: old_details[slug] for slug in entries if slug in old_details}
 
     refreshed: set[str] = set()
     for slug in to_fetch:
@@ -647,9 +665,7 @@ def gw_webstore_paints_strategy(
                 refreshed.add(slug)
                 continue
             stats["detail_fetch_errors"] += 1
-            if slug in old_details:
-                new_details[slug] = old_details[slug]
-            continue  # stays queued; transient fetch errors never count against the miss cap
+            continue  # keeps its record and stays queued; transient errors never count as misses
         parsed = _parse_detail(payload)
         if parsed:
             new_details[slug] = {**parsed, "listing": _listing_snapshot(entries[slug])}
@@ -768,13 +784,12 @@ def gw_webstore_paints_strategy(
         )
 
     # Bookkeeping only: new slugs not fetched yet, and retries. Stale slugs need no entry -- their
-    # cached record keeps them stale until a refresh lands.
-    pending_details = sorted(set(new_candidates + retry_candidates) - refreshed)
-    full_sweep = (
-        bool(entries)
-        and not enumeration_capped
-        and stats.get("reported_nbhits") == stats["products_seen"]
-    )
+    # cached record keeps them stale until a refresh lands. Like the details, the entries of slugs
+    # a partial roster did not show are kept.
+    pending = set(new_candidates + retry_candidates) - refreshed
+    if not full_sweep:
+        pending |= old_pending - set(entries)
+    pending_details = sorted(pending)
 
     new_cursor: dict = {"details": new_details, "pending_details": pending_details}
     if build_id is not None:
