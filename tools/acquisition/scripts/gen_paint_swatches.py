@@ -236,8 +236,10 @@ def load_catalog(slug: str) -> dict[str, dict]:
 
 def make_client(brand_cfg: dict) -> PoliteClient:
     # `rps` per brand, default 0.2 (one request every 5 s) as before. The GW brands set 0.5, the
-    # 2 s spacing their storefront source (mfr-gw-webstore-paints) already uses on the same host:
-    # a full tile pass is ~330 images, ~11 min at 0.5 against ~28 min at 0.2.
+    # 2 s spacing their storefront source (mfr-gw-webstore-paints) already uses on the same host.
+    # The first full tile pass, on 2026-12-20, fetched 470 images (citadel-colour 34,
+    # warhammer-colour 436): about 16 min at 0.5 against 39 min at 0.2. A later pass fetches a tile
+    # only when its committed entry has no measurement of that imageUrl under the set's layout.
     return PoliteClient(
         None,
         rps=float(brand_cfg.get("rps", 0.2)),
