@@ -1598,6 +1598,18 @@ retract:
     - 'Artist Range|Prusian Blue||#06293D'    # -> Prussian Blue, SART-30 (azul-prusiano)
     - 'Artist Range|Yellow Ocre||#A0702E'     # -> Yellow Ochre,  SART-20 (ocre-amarillo)
     - 'Artist Range|Yellow Oxide||#4B3527'    # -> Oxide Yellow,  SART-56 (yellow-oxide)
+adopt:
+  citadel-colour:
+    # --- GW's trade register cuts a description short (2022-06-13 withdrawals) -------------------
+    # A release GW sells no more is named from its register description, and the register's
+    # description field cuts long names: data/snapshots/mfr-gw-trade/sheets.jsonl has SS 28-62 as
+    # 'AIR: SIGISMUND YELLOW CL (24ML) (6-PACK)' (code 99189958112) and SS 24-28 as
+    # 'SHADE: CRYPTEK ARMOURSHADE (18ML) (6-PK)' (code 99189953038), both withdrawn 2022-06-13.
+    # Each is the only release of its lineage, in the archived record's set and pot size, and the
+    # archived records carry no barcode or code to adopt them by, so the twin refusal stops the run
+    # until these say which record each release is.
+    Sigismund Yellow Clear|Air: gw:28-62/air/24ml
+    Cryptek Armourshade Gloss|Shade: gw:24-28/shade/18ml
 
 # Hand-maintained paint overrides: `{brand-slug}` -> `{Name}|{Set}` -> fields.
 # Applied AFTER the VolumeTable and, for a brand built from a roster (data/paints/rosters/), after
