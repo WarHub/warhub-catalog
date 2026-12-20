@@ -126,21 +126,28 @@ public class PaintRecordMapperTests
     {
         Paint archived = PaintRecordMapper.ToPaint(PaintRecordMapper.ToRecord(P()) with
         {
-            Status = "suspected-discontinued", Availability = "unknown", StatusBasis = "gw-storefront",
+            Status = "suspected-discontinued", Availability = "unknown",
+            StatusBasis = "absent-from-gw-storefront", StatusDate = "2026-11-29",
         });
         Assert.True(archived.IsDiscontinued);
 
-        // Untouched: the archived status and availability come back as they were.
+        // Untouched: the archived status, its basis and date, and availability come back as they were.
         PaintRecord kept = PaintRecordMapper.ToRecord(archived);
         Assert.Equal(("suspected-discontinued", "unknown"), (kept.Status, kept.Availability));
+        Assert.Equal(("absent-from-gw-storefront", "2026-11-29"), (kept.StatusBasis, kept.StatusDate));
 
-        // An override cleared the flag: the flag wins, exactly as on the fresh path.
+        // An override cleared the flag: the flag wins, exactly as on the fresh path, and the
+        // storefront no longer decides the status -- the override does.
         PaintRecord flipped = PaintRecordMapper.ToRecord(archived with { IsDiscontinued = false });
         Assert.Equal(("current", "unknown"), (flipped.Status, flipped.Availability));
+        Assert.Equal("override", flipped.StatusBasis);
+        Assert.Null(flipped.StatusDate);
 
-        // And the other way round.
-        PaintRecord ended = PaintRecordMapper.ToRecord(archived with { Status = "current", IsDiscontinued = true });
+        // And the other way round, on a record no roster decides: it gains no basis.
+        PaintRecord ended = PaintRecordMapper.ToRecord(
+            archived with { Status = "current", StatusBasis = null, StatusDate = null, IsDiscontinued = true });
         Assert.Equal(("discontinued", "out_of_stock"), (ended.Status, ended.Availability));
+        Assert.Null(ended.StatusBasis);
     }
 
     private static string Yaml(object value) => WarHub.CatalogStore.CatalogSerializer.CreateSerializer().Serialize(value);

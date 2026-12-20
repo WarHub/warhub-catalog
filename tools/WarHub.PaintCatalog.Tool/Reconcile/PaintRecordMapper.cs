@@ -70,20 +70,24 @@ public static class PaintRecordMapper
     /// from <see cref="Paint.IsDiscontinued"/> (<c>discontinued</c>/<c>out_of_stock</c> or
     /// <c>current</c>/<c>unknown</c>). An archived paint carries both, and they are kept while the
     /// flag still agrees with the status; when it does not, an override flipped the flag, and the
-    /// flag wins exactly as it does on the fresh path. <c>firstSeen</c> is carried; the reconciler
-    /// stamps it on an insert, so a fresh paint's null stays null.
+    /// flag wins exactly as it does on the fresh path. The status's basis and date describe the
+    /// status they came with, so a flip replaces them too: a record that had a basis (a roster
+    /// record) gets <c>override</c> and loses the date, and one that had none keeps none.
+    /// <c>firstSeen</c> is carried; the reconciler stamps it on an insert, so a fresh paint's null
+    /// stays null.
     /// </summary>
     public static PaintRecord ToRecord(Paint p)
     {
         bool carried = p.Status is not null && CountsAsDiscontinued(p.Status) == p.IsDiscontinued;
+        bool flipped = p.Status is not null && !carried;
         return new PaintRecord
         {
             Name = p.Name,
             Id = p.Id,
             Category = p.Category,
             Status = carried ? p.Status! : p.IsDiscontinued ? "discontinued" : "current",
-            StatusBasis = p.StatusBasis,
-            StatusDate = p.StatusDate,
+            StatusBasis = flipped && p.StatusBasis is not null ? "override" : p.StatusBasis,
+            StatusDate = flipped ? null : p.StatusDate,
             Availability = carried && p.Availability is not null
                 ? p.Availability
                 : p.IsDiscontinued ? "out_of_stock" : "unknown",

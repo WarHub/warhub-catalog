@@ -150,7 +150,8 @@ public static class OverrideApplier
     /// drift: each record is mapped to the working shape, overridden, and mapped back. That round
     /// trip is lossless (PaintRecordMapper); <c>status</c> and <c>availability</c> come back as
     /// archived unless the override itself changed the discontinuation, in which case the
-    /// override's reading of it wins, exactly as it does on the fresh path. An override that
+    /// override's reading of it wins, exactly as it does on the fresh path, and a record whose
+    /// status had a basis gets the basis <c>override</c>. An override that
     /// clears a stand-in hex or corrects a name moves the record's identity key IN PLACE here;
     /// there is no fresh twin to stitch to, so no alias is needed, and the next run in which a
     /// source produces the brand matches the corrected key directly.
