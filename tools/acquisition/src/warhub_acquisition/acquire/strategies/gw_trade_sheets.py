@@ -1287,7 +1287,10 @@ _MONTHS: dict[str, int] = {
         start=1,
     )
 }
-_ENGLISH_MONTH_RE = re.compile(r"\b(" + "|".join(_MONTHS) + r")\s+(\d{4})\b", re.IGNORECASE)
+# Bounded by "no letter before, no digit after" rather than `\b`: GW suffixes a re-upload `__1`
+# (`中国价格调整 - 2026年9月__1`, `WH Colour Codes and Barcodes__1`), and `_` is a word character,
+# so `\b` read no month in `ANZ Price Changes September 2026__1`.
+_ENGLISH_MONTH_RE = re.compile(r"(?<![a-z])(" + "|".join(_MONTHS) + r")[\s_-]+(\d{4})(?!\d)", re.IGNORECASE)
 _CHINESE_MONTH_RE = re.compile(r"(\d{4})\s*年\s*(\d{1,2})\s*月")
 
 

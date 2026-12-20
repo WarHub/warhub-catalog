@@ -1391,6 +1391,10 @@ def test_a_twelve_digit_barcode_with_gws_prefix_gets_its_check_digit_back(raw, e
     [
         ("ANZ Price Changes September 2026.xlsx", dt.date(2026, 9, 1)),
         ("anz price changes september 2026.xlsx", dt.date(2026, 9, 1)),
+        ("ANZ Price Changes September 2026__1.xlsx", dt.date(2026, 9, 1)),   # GW's re-upload suffix
+        ("ANZ_Price_Changes_September_2026.xlsx", dt.date(2026, 9, 1)),
+        ("ANZ Price Changes September 20261.xlsx", None),
+        ("ANZ Price Changes Septembers 2026.xlsx", None),
         ("中国价格调整 - 2026年9月__1.xlsx", dt.date(2026, 9, 1)),
         ("WARHAMMER TONE PRO PRICES UK.xlsx", None),
         ("中国价格调整 - 2026年13月.xlsx", None),
