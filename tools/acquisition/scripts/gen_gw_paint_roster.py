@@ -29,7 +29,8 @@ Run by hand from the repo root, or after carry-over in catalog-acquire's integra
 
 **SKU universe.** Every 11-digit unit code whose GW short code (SSC) has a paint prefix
 (`PAINT_SSC_PREFIXES`) in a trade observation, a register event, a trade `supersedes` entry, or a
-storefront row (whose SSC comes from the trade evidence of the same code).
+storefront row (whose SSC comes from the trade evidence of the same code). A suffixed SSC
+(`62-25-99`) is its colour's (`62-25`): the code is a variant of that colour, not a lineage.
 
 **Set.** Tone Pro when the SSC prefix says so, the code is a row of the Tone Pro codes workbook, the
 trade description carries Tone Pro's `TN:` label, or the storefront files it under Tone Pro.
@@ -154,6 +155,11 @@ _TRADE_TYPE_REGIONS: frozenset[str] = frozenset({"ROW", "JUC"})
 _VOLUME_RE = re.compile(r"(\d{1,4})\s*ML\b", re.I)
 _CODE_RE = re.compile(r"^\d{11}$")
 _SSC_SHAPE_RE = re.compile(r"^\d{2}-\d{2,3}$")
+# A paint SSC with a numeric suffix names its colour's SSC: GW's register gives Retributor Armour
+# spray's 6-pack 99209999044 (deleted 2020-11-30) the SSC `62-25-99`, while its sibling codes keep the
+# colour's own (99209999045 Mephiston Red `62-15`). It is the only paint SSC of that shape in the
+# 2020-2026 data; other product families carry such suffixes often (`01-01-60`, `102-10-60`).
+_SSC_SUFFIXED_RE = re.compile(r"^(\d{2}-\d{2,3})-\d+$")
 
 # Both GW code maps -- the Warhammer Colour code map (`New SKU | Original SKU | Type | SSC ...`) and
 # the Tone Pro codes workbook (`SKU | SSC | Product Description ...`) -- name their paint sheet
@@ -640,21 +646,32 @@ def _listing(obs: dict, links: _Links, report: Report) -> Listing | None:
     )
 
 
+def _lineage_ssc(ssc: str) -> str:
+    """The SSC a paint's lineage takes: a suffixed SSC (`62-25-99`) is its colour's (`62-25`), so a
+    code-only variant stays on its colour's release (decision 0.3) instead of starting a lineage."""
+    suffixed = _SSC_SUFFIXED_RE.match(ssc)
+    return suffixed.group(1) if suffixed else ssc
+
+
 def _paint_universe(skus: dict[str, Sku], report: Report) -> list[Sku]:
-    """The SKUs with exactly one paint SSC. A storefront code with none is reported: the roster
-    cannot place a paint it has no GW short code for."""
+    """The SKUs with exactly one paint SSC, read as `_lineage_ssc` does. A storefront code with
+    none is reported: the roster cannot place a paint it has no GW short code for."""
     universe = []
     for code in sorted(skus):
         entry = skus[code]
-        paint = sorted(s for s in entry.sscs if s.split("-")[0] in PAINT_SSC_PREFIXES)
-        if not paint:
+        stated = sorted(s for s in entry.sscs if s.split("-")[0] in PAINT_SSC_PREFIXES)
+        if not stated:
             if entry.listings:
                 report.note("storefront_codes_without_a_paint_ssc", f"{code} {entry.listings[0].name}")
             continue
+        paint = sorted({_lineage_ssc(s) for s in stated})
         if len(paint) > 1:
             report.note("ssc_conflicts", f"{code}: {', '.join(paint)}")
             continue
-        if len(paint) != len(entry.sscs):
+        for ssc in stated:
+            if ssc != paint[0]:
+                report.note("ssc_suffix_dropped", f"{code}: {ssc} -> {paint[0]}")
+        if len(stated) != len(entry.sscs):
             report.count("codes_with_a_non_paint_ssc_too")
         if not _SSC_SHAPE_RE.match(paint[0]):
             # Kept as GW wrote it (the lineage is the SSC); reported so a person can judge it.

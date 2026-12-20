@@ -175,6 +175,40 @@ def test_only_codes_with_a_paint_ssc_prefix_are_paints() -> None:
     assert keys(result) == [(CITADEL, "gw:21-02/base/12ml"), (CITADEL, "gw:29-70/contrast/18ml")]
 
 
+def test_a_suffixed_ssc_is_its_colours_and_the_code_joins_that_release() -> None:
+    """GW's register gives Retributor Armour spray's 6-pack 99209999044 (deleted 2020-11-30) the
+    SSC 62-25-99: a code-only variant of 62-25's spray (decision 0.3), not a lineage of its own."""
+    result = run(
+        trade_rows=[trade("99200005501", "TEST ARMOUR SPRAY (UK/ROW) (6-PK)", "62-55", volumeMl=400)],
+        register=[event("delete", "2020-11-30", "99200005500", "TEST ARMOUR SPRAY (6-PACK)", ssc="62-55-99")],
+    )
+    (only,) = result.releases
+    assert (only.key, only.lineage, [s.code for s in only.skus]) == ("gw:62-55/spray/400ml", "gw:62-55", ["99200005500", "99200005501"])
+    assert lines(result, "ssc_suffix_dropped") == ["99200005500: 62-55-99 -> 62-55"]
+    assert lines(result, "ssc_unusual_shape") == []
+
+
+def test_a_code_stated_with_its_colours_ssc_and_a_suffixed_one_is_placed_but_two_colours_are_refused() -> None:
+    result = run(
+        trade_rows=[
+            trade("99200005601", "TEST GOLD SPRAY (6-PACK)", "62-56", volumeMl=400),
+            trade("99200005602", "TEST SILVER SPRAY (6-PACK)", "62-57", volumeMl=400),
+        ],
+        register=[
+            event("delete", "2020-11-30", "99200005601", "TEST GOLD SPRAY (6-PACK)", ssc="62-56-99"),
+            event("delete", "2020-11-30", "99200005602", "TEST SILVER SPRAY (6-PACK)", ssc="62-58"),
+        ],
+    )
+    assert keys(result) == [(CITADEL, "gw:62-56/spray/400ml")]
+    assert lines(result, "ssc_conflicts") == ["99200005602: 62-57, 62-58"]
+
+
+def test_an_ssc_of_any_other_shape_is_kept_as_gw_wrote_it_and_reported() -> None:
+    result = run(trade_rows=[trade("99200005701", "TEST BRONZE SPRAY (6-PACK)", "62-5A", volumeMl=400)])
+    assert keys(result) == [(CITADEL, "gw:62-5A/spray/400ml")]
+    assert lines(result, "ssc_unusual_shape") == ["99200005701: 62-5A"]
+
+
 @pytest.mark.parametrize(
     ("prefix", "expected"),
     [("20", "Tone Pro"), ("21", "Base"), ("22", "Layer"), ("23", "Dry"), ("24", "Shade"), ("27", "Technical"), ("28", "Air"), ("29", "Contrast"), ("62", "Spray")],
