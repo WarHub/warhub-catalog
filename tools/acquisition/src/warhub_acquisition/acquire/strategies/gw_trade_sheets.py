@@ -1,10 +1,10 @@
 """GW trade-site spreadsheet strategy: manufacturer-authoritative EANs from trade.games-workshop.com.
 
 Registered as `STRATEGIES["gw-trade-sheets"]`. Enumerates the PUBLIC media library on Games
-Workshop's retailer-network site, downloads the barcode-bearing workbooks, and emits one
-Observation per product row. See `docs/research/2026-07-22-gw-trade-barcode-retrieval.md` for the
-live probe this is built from (endpoint mechanics, full file inventory, measured yield, and the
-terms assessment).
+Workshop's retailer-network site, downloads every spreadsheet whose title is not excluded, routes
+each sheet by its header to a known kind, and emits one Observation per product row. See
+`docs/research/2026-07-22-gw-trade-barcode-retrieval.md` for the live probe this is built from
+(endpoint mechanics, full file inventory, measured yield, and the terms assessment).
 
 **Why this source exists at all.** Every prior probe concluded GW publishes no EANs on its own web
 properties (`docs/research/2026-07-12-source-probe-manufacturers.md`) and that its trade order
@@ -45,6 +45,30 @@ THROTTLE, not as end-of-results, and gives up loudly (FetchError) rather than qu
 single most important behaviour in this module -- without it the source under-reports and its
 contract still passes.
 
+## Selection: by sheet signature, never by file name
+
+Workbooks used to be chosen by file-name patterns, and GW's names drift: the register became
+`Insert_Delete_25.09.2026.xlsx`, the Tone Pro barcodes arrived under a title no pattern named, and
+the China slice re-uploads English files under Chinese titles. Each was skipped without a sound,
+because the contract counts observations and the older files kept the count above its floor.
+
+So every `.xlsx`/`.xlsm` in the listing is downloaded unless its file name or title matches
+`scope.excludeTitlePatterns`. That decision is made from the listing alone, BEFORE any request,
+so a price file is not downloaded (`_select_workbooks`). Byte-identical payloads are parsed once
+(sha256), and each sheet is routed by its header to a known kind (`_SHEET_KINDS`). A sheet of no
+known kind yields nothing and is counted. Every live run overwrites an `inventory.yaml` sidecar
+naming each spreadsheet and what became of it, and tests/test_repo_data.py fails on an `error`
+entry or on a parsed spreadsheet with no recognized sheet, so a new file shape withholds
+auto-merge instead of vanishing.
+
+## The register sidecar
+
+Every dated row of every InsertDelete register -- insertions, deletions and code changes, for
+every product, INCLUDING the pack-code / case-GTIN rows that `_clean_ean` keeps out of
+observations -- is also folded into `register.jsonl`, an append-only union beside the evidence
+(`_register_events`). It is the only place GW's lifecycle DATES survive. Resolve never reads it,
+and every Observation is built exactly as if it did not exist.
+
 ## Rows -> Observations
 
 `key = f"{descriptor.id}:{product_code}"`, `sku` = GW's 11-digit product code (the join key the
@@ -57,7 +81,7 @@ carry no vendor column, same situation as `mfr-gw-algolia`/`arc-gw-webstore`, re
 products: `resolve/attributes.py` derives `status="discontinued"` for an entity with no
 non-archived member. It also means a Deletions row can never flip a fresh entity to `current`.
 
-Three data hazards, each measured and gated (research doc SS4.2):
+Four data hazards, each measured and gated (research doc SS4.2; the fourth, probe 2026-12-20):
 
 - **`_GS1_PREFIXES` allowlist is mandatory, not defensive.** ~85 rows carry 12-digit GW-INTERNAL
   codes (11-digit product code + check digit, e.g. `608899990183` for code `60889999018`).
@@ -70,6 +94,10 @@ Three data hazards, each measured and gated (research doc SS4.2):
   Confidential Information to expressly include "product release dates" and unreleased product
   info; excluding not-yet-released rows keeps that class of data out of the catalog entirely. This
   is a deliberate policy gate, not a data-quality one -- see the research doc SS6.
+- **Number cells can arrive as floats.** The 25.09.2026 register stores most codes and barcodes
+  in scientific notation (`5.011921270095E12`). openpyxl returns a float, `str()` of which is
+  `5011921270095.0`: a barcode read as 14 digits and a code gained `.0`, so the rows were lost.
+  `_cell_text` reads an integral float as the integer it is.
 
 Prices: only RRP columns are read. Measured against 822 overlapping catalog products, the regional
 `UKR` column has median(sheet/catalog priceGbp) = 1.000, i.e. it IS the retail price. The separate
@@ -81,6 +109,7 @@ GW's range, and must never drive miss-streak/liveness decisions for products it 
 from __future__ import annotations
 
 import datetime as _dt
+import hashlib
 import io
 import json
 import re
@@ -88,7 +117,7 @@ from pathlib import Path
 from typing import Iterator
 
 from warhub_acquisition.acquire.client import FetchError, PoliteClient
-from warhub_acquisition.acquire.runner import STRATEGIES, AcquireContext, StrategyResult
+from warhub_acquisition.acquire.runner import STRATEGIES, AcquireContext, Sidecar, StrategyResult
 from warhub_acquisition.ean import canonical_ean
 from warhub_acquisition.models.descriptor import SourceDescriptor
 from warhub_acquisition.models.observation import Observation
@@ -106,6 +135,17 @@ _NONCE_RE = re.compile(r"gwAssetData\s*=\s*\{\s*\"nonce\"\s*:\s*\"([0-9a-f]+)\""
 _DOC_TYPE = 118
 
 _SPREADSHEET_SUFFIXES = (".xlsx", ".xlsm")
+# Spreadsheets openpyxl cannot read. Listed in the inventory as `excluded`, never downloaded.
+_UNREADABLE_SPREADSHEET_SUFFIXES = (".xls", ".xlsb", ".ods", ".csv")
+
+INVENTORY_STATUSES: tuple[str, ...] = ("parsed", "excluded", "duplicate", "error")
+
+_INVENTORY_HEADER = (
+    "Written by `warhub-data acquire` (gw_trade_sheets.py) on every live run: every spreadsheet in\n"
+    "GW's trade media listing and what the run did with it. Generated, never hand-edited.\n"
+    "tests/test_repo_data.py fails on an `error` entry, and on a `parsed` spreadsheet none of\n"
+    "whose sheets has a known kind."
+)
 
 
 def _scrape_nonce(client: PoliteClient, base_url: str, resources_path: str) -> str:
@@ -206,23 +246,58 @@ def _enumerate_assets(
     return found
 
 
-def _select_workbooks(assets: dict[str, dict], patterns: list[str]) -> list[tuple[str, dict]]:
-    """Assets whose file name matches a configured pattern and is a readable workbook.
+def _asset_name(url: str, asset: dict) -> str:
+    return str(asset.get("file_name") or url.rsplit("/", 1)[-1])
 
-    Patterns are matched case-insensitively against the file name. Legacy `.xls` (BIFF) is
-    deliberately NOT selected: openpyxl cannot read it, the only such file on the site is a
-    price-change list with no unique barcodes, and silently skipping it inside the parser would
-    look like a parse failure rather than a deliberate exclusion.
+
+def _inventory_entry(url: str, asset: dict) -> dict:
+    """The listing's facts about one spreadsheet; the run adds `status` (+ `reason`, `sheets`)."""
+    name = _asset_name(url, asset)
+    entry: dict[str, object] = {"fileName": name}
+    title = str(asset.get("title") or "").strip()
+    if title and title != name.rsplit(".", 1)[0]:
+        entry["title"] = title
+    entry["fileUrl"] = url
+    uploaded = str(asset.get("date") or "")[:10]
+    if uploaded:
+        entry["date"] = uploaded
+    return entry
+
+
+def _select_workbooks(
+    assets: dict[str, dict], exclude: list[str]
+) -> tuple[list[tuple[str, dict]], dict[str, dict]]:
+    """`(workbooks to download, inventory entry per spreadsheet)`, both in `file_url` order.
+
+    Decided from the LISTING ALONE, before any request: a spreadsheet whose file name or title
+    matches an `exclude` pattern (case-insensitively), a price file among them, is not
+    downloaded. Every other `.xlsx`/`.xlsm` is selected -- what it holds is decided by
+    its sheet headers after download (`_sheet_kind`), not by its name.
+
+    URL order is load-bearing: it is `/assets/YYYY/MM/` upload order, and `_merge` is first-wins,
+    so it fixes which workbook's scalars a product keeps. Legacy `.xls` (BIFF) and the other
+    formats openpyxl cannot read are listed as `excluded`, so a deliberate refusal never reads as
+    a parse failure.
     """
-    compiled = [re.compile(p, re.IGNORECASE) for p in patterns]
-    out: list[tuple[str, dict]] = []
+    compiled = [(pattern, re.compile(pattern, re.IGNORECASE)) for pattern in exclude]
+    selected: list[tuple[str, dict]] = []
+    inventory: dict[str, dict] = {}
     for url, asset in sorted(assets.items()):
-        name = str(asset.get("file_name") or url.rsplit("/", 1)[-1])
-        if not name.lower().endswith(_SPREADSHEET_SUFFIXES):
+        name = _asset_name(url, asset)
+        lowered = name.lower()
+        if not lowered.endswith(_SPREADSHEET_SUFFIXES + _UNREADABLE_SPREADSHEET_SUFFIXES):
             continue
-        if any(rx.search(name) for rx in compiled):
-            out.append((url, asset))
-    return out
+        entry = inventory[url] = _inventory_entry(url, asset)
+        if lowered.endswith(_UNREADABLE_SPREADSHEET_SUFFIXES):
+            entry.update(status="excluded", reason=f"{name.rsplit('.', 1)[-1]} is not a format openpyxl reads")
+            continue
+        title = str(asset.get("title") or "")
+        hit = next((p for p, rx in compiled if rx.search(name) or rx.search(title)), None)
+        if hit is not None:
+            entry.update(status="excluded", reason=f"title matches {hit}")
+            continue
+        selected.append((url, asset))
+    return selected, inventory
 
 
 # A row is the header iff it contains one of these exact cell values. Detecting the header by a
@@ -241,8 +316,54 @@ _HEADER_TOKENS: frozenset[str] = frozenset(
         "PRODUCT NAME",
         "Unit Code",
         "Individual Code",
+        # The Tone Pro workbook (2026-09): `SKU | Pack SKU | SSC | Product Description |
+        # Individual Barcode | Pack Barcode`, which holds none of the tokens above.
+        "SKU",
+        "Individual Barcode",
     }
 )
+
+
+# What each sheet IS, decided by its header -- the set of column names it must contain -- and,
+# for the register, by its title too: Insertions and Deletions share one header (checked on every
+# generation from 30.03 to 25.09.2026), so only the title tells an entry from a withdrawal, and
+# `_sheet_role` reads the same title. The first matching kind wins; no real header matches two
+# (tests/test_gw_trade_sheets.py pins each one). A sheet matching none yields no rows: it is
+# counted in `sheets_unrecognized` and named in the inventory, so a new shape is seen, not guessed
+# at. A register-shaped sheet under any other title is deliberately unrecognized, because reading
+# it as a current listing would revive every product it withdrew.
+_SHEET_KINDS: tuple[tuple[str, frozenset[str], str | None], ...] = (
+    ("register-insert", frozenset({"Product Code", "SS Code", "Barcode", "Date"}), "insertions"),
+    ("register-delete", frozenset({"Product Code", "SS Code", "Barcode", "Date"}), "deletions"),
+    ("code-changes", frozenset({"New Product Code", "Old Product Code", "New Barcode", "Date"}), None),
+    ("unit-barcodes", frozenset({"Unit Code", "Barcode (Single)"}), None),
+    ("rebrand-map", frozenset({"New SKU", "Original SKU", "New Individual barcode"}), None),
+    ("rebrand-hobby", frozenset({"Individual Code", "Barcode"}), None),
+    ("trade-range", frozenset({"Product Code", "Barcode", "Release Date"}), None),
+    ("china-order-form", frozenset({"Product Code", "Short Code", "Category (ENG)", "Barcode"}), None),
+    ("tone-pro", frozenset({"SKU", "Individual Barcode", "Product Description", "SSC"}), None),
+)
+
+# A snapshot line written before 2026-12 carries no kind. Its title is all that is left -- the
+# extract keeps only non-empty consumed columns, so the header cannot be rebuilt -- and only the
+# register's kinds matter to anything that reads the kind back (`_register_events`).
+_LEGACY_TITLE_KINDS: dict[str, str] = {
+    "insertions": "register-insert",
+    "deletions": "register-delete",
+    "code changes": "code-changes",
+}
+
+
+def _sheet_kind(header: list[str] | None, title: str) -> str | None:
+    """The known kind of a sheet with this header and title, or None (see `_SHEET_KINDS`)."""
+    if header is None:
+        return None
+    columns = set(header)
+    lowered = title.strip().lower()
+    for kind, signature, required_title in _SHEET_KINDS:
+        if signature <= columns and (required_title is None or lowered == required_title):
+            return kind
+    return None
 
 
 # Every column this module reads, and the ONLY columns the committed snapshot may carry. The
@@ -253,12 +374,19 @@ _HEADER_TOKENS: frozenset[str] = frozenset(
 _CONSUMED_COLUMNS: frozenset[str] = frozenset(
     {
         # identity
-        "Product Code", "New Product Code", "Unit Code", "Individual Code", "New SKU",
+        "Product Code", "New Product Code", "Unit Code", "Individual Code", "New SKU", "SKU",
         "Description", "Description (ENG)", "PRODUCT NAME", "Product Description", "Product Name",
-        "Barcode (Single)", "New Individual barcode", "Barcode", "New Barcode",
+        "Barcode (Single)", "New Individual barcode", "Barcode", "New Barcode", "Individual Barcode",
+        # the Tone Pro workbook's pack level: Pack SKU is the unit SKU + "06" and Pack Barcode its
+        # 14-digit case GTIN. Never read as a product code or barcode; kept like the register's
+        # case rows, as facts about the unit.
+        "Pack SKU", "Pack Barcode",
         # attributes / classification
         "SS Code", "SSC", "New SS Code", "Short Code",
-        "Category (ENG)", "Range", "Trade range",
+        # `Module` is the 25.09.2026 register's name for the column 18.05 called `Trade range`
+        # (BS:A, E:P210: fixture modules), and `Trade Range` the 18.05 Code Changes spelling of it,
+        # which only the register sidecar reads.
+        "Category (ENG)", "Range", "Trade range", "Module", "Trade Range",
         "SIZE", "UKR",
         # release-date policy gate
         "Release Date (Global)", "Release Date", "Release Date (China)",
@@ -297,30 +425,79 @@ def _extract(row: dict) -> dict:
     }
 
 
-def _live_rows(client, workbooks, stats: dict[str, int], load_workbook) -> Iterator[tuple[str, str, dict]]:
-    """`(workbook name, sheet title, row)` from the network, one workbook at a time."""
+def _error_reason(what: str, exc: Exception) -> str:
+    detail = " ".join(str(exc).split())
+    return f"{what}: {type(exc).__name__}" + (f": {detail[:200]}" if detail else "")
+
+
+def _read_workbook(load_workbook, payload: bytes) -> list[tuple[str, list[str] | None, list[dict]]]:
+    """`(sheet title, header, rows)` for every worksheet, read in full before anything is yielded,
+    so a workbook that fails halfway contributes nothing rather than half its rows."""
+    book = load_workbook(io.BytesIO(payload), data_only=True, read_only=True)
+    try:
+        return [(sheet.title, *_read_sheet(sheet)) for sheet in book.worksheets]
+    finally:
+        book.close()
+
+
+def _live_rows(
+    client, workbooks, stats: dict[str, int], load_workbook, inventory: dict[str, dict]
+) -> Iterator[tuple[str, str, str, dict]]:
+    """`(workbook name, sheet title, sheet kind, row)` from the network, one workbook at a time.
+
+    Records each workbook's fate on its `inventory` entry. A download or read failure is an
+    `error` and the run goes on without it -- one bad workbook must not cost the rest -- but it
+    is no longer silent: the inventory names it and the repo-data tripwire fails on it. A payload
+    byte-identical to one already parsed (the China slice's Chinese-titled copies of English files)
+    is a `duplicate`, never parsed twice. Only sheets of a known kind yield rows.
+    """
+    first_by_digest: dict[str, str] = {}
     for url, asset in workbooks:
+        name = _asset_name(url, asset)
+        entry = inventory.setdefault(url, _inventory_entry(url, asset))
         try:
             payload = client.get_response(url).content
-            book = load_workbook(io.BytesIO(payload), data_only=True, read_only=True)
-        except (FetchError, Exception):  # noqa: BLE001 - a bad workbook must not fail the run
+        except Exception as exc:  # noqa: BLE001 - a bad download must not fail the run
             stats["parse_errors"] += 1
+            entry.update(status="error", reason=_error_reason("download failed", exc))
+            continue
+        digest = hashlib.sha256(payload).hexdigest()
+        if digest in first_by_digest:
+            stats["spreadsheets_duplicate"] += 1
+            entry.update(status="duplicate", reason=f"same bytes as {first_by_digest[digest]}")
+            continue
+        first_by_digest[digest] = name
+        try:
+            sheets = _read_workbook(load_workbook, payload)
+        except Exception as exc:  # noqa: BLE001 - a bad workbook must not fail the run
+            stats["parse_errors"] += 1
+            entry.update(status="error", reason=_error_reason("unreadable workbook", exc))
             continue
         stats["workbooks"] += 1
-        name = str(asset.get("file_name") or url.rsplit("/", 1)[-1])
-        try:
-            for sheet in book.worksheets:
-                for row in _rows(sheet):
-                    yield name, sheet.title, row
-        finally:
-            book.close()
+        kinds: dict[str, str] = {}
+        rows: list[tuple[str, str, str, dict]] = []
+        for title, header, sheet_rows in sheets:
+            kind = _sheet_kind(header, title)
+            kinds[title] = kind or "unrecognized"
+            if kind is None:
+                stats["sheets_unrecognized"] += 1
+                continue
+            rows.extend((name, title, kind, row) for row in sheet_rows)
+        if not any(kind != "unrecognized" for kind in kinds.values()):
+            stats["spreadsheets_unrecognized"] += 1
+        entry["status"] = "parsed"
+        if kinds:
+            entry["sheets"] = kinds
+        yield from rows
 
 
-def _snapshot_rows(path: Path, stats: dict[str, int]) -> Iterator[tuple[str, str, dict]]:
-    """The same triples, replayed from the committed extract in their original order.
+def _snapshot_rows(path: Path, stats: dict[str, int]) -> Iterator[tuple[str, str, str | None, dict]]:
+    """The same 4-tuples, replayed from the committed extract in their original order.
 
     Order matters: `_merge` resolves a product code seen in several workbooks by first-wins/richest
-    -wins rules, so replaying out of order would not reproduce the live result.
+    -wins rules, so replaying out of order would not reproduce the live result. A line written
+    before the extract carried a `kind` gets one from its sheet title (`_LEGACY_TITLE_KINDS`), or
+    None -- which nothing but the register reads.
     """
     if not path.exists():
         raise FileNotFoundError(
@@ -334,30 +511,31 @@ def _snapshot_rows(path: Path, stats: dict[str, int]) -> Iterator[tuple[str, str
                 continue
             payload = json.loads(line)
             books.add(payload["workbook"])
-            yield payload["workbook"], payload["sheet"], payload["row"]
+            kind = payload.get("kind") or _LEGACY_TITLE_KINDS.get(payload["sheet"].strip().lower())
+            yield payload["workbook"], payload["sheet"], kind, payload["row"]
     stats["workbooks"] = len(books)
 
 
-def _write_snapshot(path: Path, rows: list[tuple[str, str, dict]]) -> None:
+def _write_snapshot(path: Path, rows: list[tuple[str, str, str | None, dict]]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8", newline="\n") as handle:
-        for workbook, sheet, row in rows:
-            handle.write(
-                json.dumps(
-                    {"workbook": workbook, "sheet": sheet, "row": row},
-                    sort_keys=True, separators=(",", ":"), ensure_ascii=False,
-                )
-                + "\n"
-            )
+        for workbook, sheet, kind, row in rows:
+            line = {"workbook": workbook, "sheet": sheet, "row": row}
+            if kind is not None:
+                line["kind"] = kind
+            handle.write(json.dumps(line, sort_keys=True, separators=(",", ":"), ensure_ascii=False) + "\n")
 
 
-def _rows(sheet) -> Iterator[dict]:
-    """Header-keyed rows, locating the header by a known column token.
+def _read_sheet(sheet) -> tuple[list[str] | None, list[dict]]:
+    """`(header, header-keyed rows)`, locating the header by a known column token.
 
     See `_HEADER_TOKENS`: the header is the first row containing one of them, so banner/label rows
-    above it (which vary per sheet family) are skipped regardless of how many cells they fill.
+    above it (which vary per sheet family) are skipped regardless of how many cells they fill. The
+    header comes back too, because it is what decides the sheet's kind (`_sheet_kind`). A sheet with
+    no token anywhere returns `(None, [])`.
     """
     header: list[str] | None = None
+    rows: list[dict] = []
     for raw in sheet.iter_rows(values_only=True):
         cells = ["" if c is None else str(c).strip() for c in raw]
         if header is None:
@@ -366,7 +544,8 @@ def _rows(sheet) -> Iterator[dict]:
             continue
         if not any(cells):
             continue
-        yield dict(zip(header, raw))
+        rows.append(dict(zip(header, raw)))
+    return header, rows
 
 
 def _volume_ml(size: object, name: str) -> int | None:
@@ -404,7 +583,7 @@ def _row_hints(row: dict, sheet_title: str, name: str) -> dict[str, object]:
     ssc = _first(row, "SS Code", "SSC", "New SS Code", "Short Code")
     if ssc is not None:
         hints["sscCode"] = str(ssc).strip()
-    category = _first(row, "Category (ENG)", "Range", "Trade range")
+    category = _first(row, "Category (ENG)", "Range", "Trade range", "Module")
     if category is not None:
         hints["tradeCategory"] = str(category).strip()
     if sheet_title and sheet_title.strip():
@@ -413,6 +592,18 @@ def _row_hints(row: dict, sheet_title: str, name: str) -> dict[str, object]:
     if volume is not None:
         hints["volumeMl"] = volume
     return hints
+
+
+def _cell_text(value: object) -> str:
+    """A cell as text, reading an integral float as the integer it is.
+
+    GW's 25.09.2026 register writes its number cells in scientific notation
+    (`<v>5.011921270095E12</v>`), which openpyxl hands back as a float, and `str()` of a float
+    appends `.0`. Every reader that turns a code or barcode cell into text goes through here.
+    """
+    if isinstance(value, float) and value.is_integer():
+        return str(int(value))
+    return str(value)
 
 
 def _code(value: object, known: frozenset[str] = frozenset()) -> str:
@@ -433,8 +624,11 @@ def _code(value: object, known: frozenset[str] = frozenset()) -> str:
     Padding that one produced `06024999960` -- a code that has never existed -- and moved a real
     product's barcode onto it, which is exactly what `report --ean-guard` flagged. When a short code
     looks truncated it is left alone, failing the taxonomy pattern as it always did.
+
+    A float cell is read through `_cell_text`: `99189960058.0` is code `99189960058`, not a
+    malformed one (probe 2026-12-20: 306 such codes in the 25.09.2026 register).
     """
-    text = re.sub(r"\s+", "", str(value))
+    text = re.sub(r"\s+", "", _cell_text(value))
     if not text.isdigit() or len(text) >= _CODE_DIGITS:
         return text
     if any(f"{text}{digit}" in known for digit in "0123456789"):
@@ -449,10 +643,16 @@ def _first(row: dict, *names: str):
     return None
 
 
+# Where a row's own product code and unit barcode live, most specific spelling first. The Tone Pro
+# spellings come LAST, so a sheet carrying an older spelling beside them reads exactly as before.
+_CODE_COLUMNS = ("Product Code", "New Product Code", "Unit Code", "Individual Code", "New SKU", "SKU")
+_BARCODE_COLUMNS = ("Barcode (Single)", "New Individual barcode", "Barcode", "New Barcode", "Individual Barcode")
+
+
 def _row_code(row: dict) -> str | None:
     """The row's own product code as raw text, for the pre-pass that builds `known` (see _code)."""
-    value = _first(row, "Product Code", "New Product Code", "Unit Code", "Individual Code", "New SKU")
-    return None if value is None else re.sub(r"\s+", "", str(value))
+    value = _first(row, *_CODE_COLUMNS)
+    return None if value is None else re.sub(r"\s+", "", _cell_text(value))
 
 
 def _predecessor(
@@ -504,11 +704,12 @@ def _clean_ean(raw) -> str | None:
     """Canonical EAN-13, gated on GW's GS1 prefixes.
 
     The prefix gate is what stops GW's 12-digit internal codes -- which `canonical_ean` happily
-    zero-pads into a valid-looking EAN-13 -- from being stored as retail barcodes.
+    zero-pads into a valid-looking EAN-13 -- from being stored as retail barcodes. A float cell is
+    read through `_cell_text`, or `5011921270095.0` would count 14 digits and be refused.
     """
     if raw is None:
         return None
-    text = str(raw).strip()
+    text = _cell_text(raw).strip()
     if not text:
         return None
     digits = re.sub(r"[^0-9]", "", text)
@@ -770,6 +971,259 @@ def _attach_lineage(
         stats["lineage_with_barcode"] += sum(1 for e in entries.values() if "ean" in e)
 
 
+# --- the register sidecar ----------------------------------------------------------------------
+
+_REGISTER_EVENT_OF_KIND: dict[str, str] = {
+    "register-insert": "insert",
+    "register-delete": "delete",
+    "code-changes": "recode",
+}
+
+# One register.jsonl row per (event, unit code, pack size, date, predecessor): each register
+# generation restates the whole history, so this is what folds the restatements into one fact.
+REGISTER_KEY: tuple[str, ...] = ("event", "unitCode", "packSuffix", "date", "oldUnitCode")
+REGISTER_SORT: tuple[str, ...] = ("unitCode", "date", "event", "oldUnitCode", "packSuffix")
+
+# The old side of a code change, renamed; `packSuffix` is the new side's alone (the dedupe key).
+_OLD_SIDE_FIELDS: dict[str, str] = {
+    "unitCode": "oldUnitCode",
+    "packCode": "oldPackCode",
+    "caseGtin": "oldCaseGtin",
+    "ean": "oldEan",
+}
+
+
+def _blank(value: object) -> bool:
+    return value is None or not _cell_text(value).strip()
+
+
+def _cell_str(value: object) -> str | None:
+    text = None if value is None else _cell_text(value).strip()
+    return text or None
+
+
+def _gtin_check_ok(digits: str) -> bool:
+    """GS1 mod-10: the last digit checks the rest, weights 3,1,3,... from the right."""
+    body = digits[:-1]
+    total = sum(int(d) * (3 if i % 2 == 0 else 1) for i, d in enumerate(reversed(body)))
+    return (10 - total % 10) % 10 == int(digits[-1])
+
+
+def _register_side(
+    code: object, barcode: object, known: frozenset[str], stats: dict[str, int]
+) -> dict[str, str] | None:
+    """One side of a register row as `{unitCode, packCode?, packSuffix?, caseGtin? | ean?}`.
+
+    A 13-digit code is a PACK code: the 11-digit unit code plus a 2-digit pack suffix (`06` for a
+    six-pack; `03`, `10` and others for brushes and glue). Every paint row in every register is one,
+    with a 14-digit case GTIN for a barcode -- which is why `_clean_ean` keeps them out of
+    observations, and why they are kept here, where the unit code is what they are about. A 10- or
+    11-digit code is a unit code, padded exactly as `_code` pads an observation's. Anything else is
+    not a code (None). A case GTIN is kept only when its check digit holds AND it is the pack code
+    plus that digit; a 13-digit barcode only through `_clean_ean`'s prefix gate.
+    """
+    text = re.sub(r"\s+", "", _cell_text(code))
+    if not text.isdigit():
+        return None
+    if len(text) == 13:
+        side = {"unitCode": text[:11], "packCode": text, "packSuffix": text[11:]}
+    elif len(text) in (10, _CODE_DIGITS):
+        side = {"unitCode": _code(text, known)}
+    else:
+        return None
+    if not _blank(barcode):
+        digits = re.sub(r"[^0-9]", "", _cell_text(barcode))
+        if len(digits) == 14:
+            if digits[:13] == side.get("packCode") and _gtin_check_ok(digits):
+                side["caseGtin"] = digits
+            else:
+                stats["register_case_gtin_rejected"] += 1
+        else:
+            ean = _clean_ean(barcode)
+            if ean is None:
+                stats["register_barcode_rejected"] += 1
+            else:
+                side["ean"] = ean
+    return side
+
+
+def _fold_event(existing: dict, fresh: dict) -> dict:
+    """Two rows for one register fact: the first-captured values win, `workbooks` is unioned."""
+    merged = {**fresh, **existing}
+    merged["workbooks"] = sorted(set(existing["workbooks"]) | set(fresh["workbooks"]))
+    return merged
+
+
+def _register_events(
+    captured: list[tuple[str, str, str | None, dict]],
+    known: frozenset[str],
+    run_date: str,
+    stats: dict[str, int],
+) -> list[dict]:
+    """Every dated register row as a lifecycle event, for the `register.jsonl` sidecar.
+
+    PURE: it reads `captured` and `known` and touches nothing else, so observations, roles,
+    lineage and `known` come out exactly as they would without it. Rows come from the three
+    register kinds -- `insert` and `delete` from Insertions/Deletions, `recode` from Code Changes
+    -- for EVERY product, the pack-code / case-GTIN rows included (see `_register_side`).
+
+    - Dates are read day-first by `_as_date`; a row with no date, or a date after the run date
+      (the same policy gate as an unreleased product), is dropped and counted.
+    - A code change whose old and new codes are the same code is a restatement, not an event.
+      The 25.09.2026 register holds 73,788 of them, not one with a different SS Code or barcode
+      on its two sides (measured 2026-12-20).
+    - A HALF-ROW -- old code blank, or new code blank -- is GW splitting one re-code across two
+      lines (Fulgurite Copper 277 -> 370 on 2026-07-03). Halves are paired when their `(date, SS
+      Code)` holds exactly one new half and one old half; any other half is dropped and counted,
+      because guessing its other side would invent a lineage. Measured 2026-12-20 over the four
+      registers: 2 pairs, and 83 distinct halves dropped (2 of them paint, both new-only).
+    - Rows for one `REGISTER_KEY` fold into one event: first-captured values win (captured order is
+      upload order, oldest first) and `workbooks` lists every register generation that states it.
+    """
+    try:
+        today: _dt.date | None = _dt.date.fromisoformat(run_date)
+    except (TypeError, ValueError):
+        today = None
+    events: dict[tuple, dict] = {}
+    halves: dict[tuple, dict] = {}
+
+    def add(store: dict[tuple, dict], key: tuple, event: dict) -> None:
+        store[key] = _fold_event(store[key], event) if key in store else event
+
+    for workbook, _sheet, kind, row in captured:
+        event_type = _REGISTER_EVENT_OF_KIND.get(kind or "")
+        if event_type is None:
+            continue
+        stats["register_rows"] += 1
+        changed = _as_date(_first(row, "Date", "Change Date", "Effective Date"))
+        if changed is None:
+            stats["register_undated"] += 1
+            continue
+        if today is not None and changed > today:
+            stats["register_future_dropped"] += 1
+            continue
+        base: dict[str, object] = {"event": event_type, "date": changed.isoformat(), "workbooks": [workbook]}
+        description = _cell_str(_first(row, "Description"))
+        if description:
+            base["description"] = description
+        module = _cell_str(_first(row, "Module", "Trade range", "Trade Range"))
+        if module:
+            base["module"] = module
+
+        if event_type != "recode":
+            if _blank(_first(row, "Product Code")):
+                stats["register_no_code"] += 1
+                continue
+            side = _register_side(_first(row, "Product Code"), _first(row, "Barcode"), known, stats)
+            if side is None:
+                stats["register_bad_code"] += 1
+                continue
+            event = {**base, **side}
+            ssc = _cell_str(_first(row, "SS Code"))
+            if ssc:
+                event["ssc"] = ssc
+            add(events, tuple(event.get(f) for f in REGISTER_KEY), event)
+            continue
+
+        new_code = _first(row, "New Product Code")
+        old_code = _first(row, "Old Product Code", "Old Code", "Previous Product Code")
+        new_ssc = _cell_str(_first(row, "New SS Code"))
+        old_ssc = _cell_str(_first(row, "Old SS Code", "Old SSC Code", "Old SSC"))
+        if _blank(new_code) and _blank(old_code):
+            stats["register_no_code"] += 1
+            continue
+        if _blank(new_code) or _blank(old_code):
+            is_new = not _blank(new_code)
+            side = (
+                _register_side(new_code, _first(row, "New Barcode"), known, stats)
+                if is_new
+                else _register_side(old_code, _first(row, "Old Barcode"), known, stats)
+            )
+            if side is None:
+                stats["register_bad_code"] += 1
+                continue
+            ssc = (new_ssc or old_ssc) if is_new else (old_ssc or new_ssc)
+            half = {**base, "side": "new" if is_new else "old", "pairSsc": ssc, **side}
+            if is_new and new_ssc:
+                half["ssc"] = new_ssc
+            if not is_new and old_ssc:
+                half["oldSsc"] = old_ssc
+            add(halves, (half["side"], side["unitCode"], side.get("packCode"), half["date"], ssc), half)
+            continue
+        new_side = _register_side(new_code, _first(row, "New Barcode"), known, stats)
+        old_side = _register_side(old_code, _first(row, "Old Barcode"), known, stats)
+        if new_side is None or old_side is None:
+            stats["register_bad_code"] += 1
+            continue
+        if (new_side["unitCode"], new_side.get("packCode")) == (old_side["unitCode"], old_side.get("packCode")):
+            stats["register_identity_dropped"] += 1
+            continue
+        event = {**base, **new_side, **{_OLD_SIDE_FIELDS[k]: v for k, v in old_side.items() if k in _OLD_SIDE_FIELDS}}
+        if new_ssc:
+            event["ssc"] = new_ssc
+        if old_ssc:
+            event["oldSsc"] = old_ssc
+        add(events, tuple(event.get(f) for f in REGISTER_KEY), event)
+
+    groups: dict[tuple, list[dict]] = {}
+    for half in halves.values():
+        groups.setdefault((half["date"], half["pairSsc"]), []).append(half)
+    for (_date, ssc), group in sorted(groups.items(), key=lambda item: (item[0][0], item[0][1] or "")):
+        news = [h for h in group if h["side"] == "new"]
+        olds = [h for h in group if h["side"] == "old"]
+        if ssc is None or len(news) != 1 or len(olds) != 1:
+            stats["register_half_rows_unpaired"] += len(group)
+            continue
+        new_half, old_half = news[0], olds[0]
+        if (new_half["unitCode"], new_half.get("packCode")) == (old_half["unitCode"], old_half.get("packCode")):
+            stats["register_identity_dropped"] += 1
+            continue
+        event = {k: v for k, v in new_half.items() if k not in ("side", "pairSsc")}
+        for key, renamed in _OLD_SIDE_FIELDS.items():
+            if key in old_half:
+                event[renamed] = old_half[key]
+        if "oldSsc" in old_half:
+            event["oldSsc"] = old_half["oldSsc"]
+        for key in ("description", "module"):
+            if key not in event and key in old_half:
+                event[key] = old_half[key]
+        event["workbooks"] = sorted(set(new_half["workbooks"]) | set(old_half["workbooks"]))
+        stats["register_half_rows_paired"] += 2
+        add(events, tuple(event.get(f) for f in REGISTER_KEY), event)
+
+    stats["register_events"] = len(events)
+
+    def order(event: dict) -> tuple:
+        return tuple("" if event.get(f) is None else str(event[f]) for f in REGISTER_SORT)
+
+    return sorted(events.values(), key=order)
+
+
+# --- the inventory sidecar ---------------------------------------------------------------------
+
+
+def inventory_problems(entries: list[dict] | None) -> list[str]:
+    """What the repo-data tripwire refuses in a committed `inventory.yaml`, one line per problem.
+
+    An `error` (a spreadsheet that could not be fetched or read), a `parsed` spreadsheet none of
+    whose sheets has a known kind (a new GW file shape nothing reads), and a status outside
+    `INVENTORY_STATUSES`. Each would otherwise drop a whole file of evidence without a sound.
+    """
+    problems: list[str] = []
+    for entry in entries or []:
+        name = entry.get("fileName") or entry.get("fileUrl") or "?"
+        status = entry.get("status")
+        if status not in INVENTORY_STATUSES:
+            problems.append(f"{name}: status {status!r} is not one of {', '.join(INVENTORY_STATUSES)}")
+        elif status == "error":
+            problems.append(f"{name}: error ({entry.get('reason') or 'no reason recorded'})")
+        elif status == "parsed" and not any(
+            kind != "unrecognized" for kind in (entry.get("sheets") or {}).values()
+        ):
+            problems.append(f"{name}: parsed, but no sheet has a known kind ({entry.get('sheets') or {}})")
+    return problems
+
+
 def gw_trade_sheets_strategy(
     descriptor: SourceDescriptor,
     client: PoliteClient,
@@ -802,6 +1256,25 @@ def gw_trade_sheets_strategy(
         "lineage_records_with_barcode": 0,
         "lineage_records_ambiguous": 0,
         "lineage_records_malformed": 0,
+        # What the listing held and what became of it (see _select_workbooks / _live_rows). All
+        # zero on a replay, which reads no listing.
+        "spreadsheets_seen": 0,
+        "spreadsheets_excluded": 0,
+        "spreadsheets_duplicate": 0,
+        "spreadsheets_unrecognized": 0,
+        "sheets_unrecognized": 0,
+        # The register sidecar (see _register_events).
+        "register_rows": 0,
+        "register_events": 0,
+        "register_undated": 0,
+        "register_future_dropped": 0,
+        "register_no_code": 0,
+        "register_bad_code": 0,
+        "register_identity_dropped": 0,
+        "register_half_rows_paired": 0,
+        "register_half_rows_unpaired": 0,
+        "register_case_gtin_rejected": 0,
+        "register_barcode_rejected": 0,
     }
 
     base_url = descriptor.baseUrl or "https://trade.games-workshop.com"
@@ -820,9 +1293,19 @@ def gw_trade_sheets_strategy(
         )
     resources_path = str(scope.get("resourcesPath") or "/resources/")
     countries = [int(c) for c in (scope.get("countries") or [220])]  # type: ignore[union-attr]
-    patterns = [str(p) for p in (scope.get("filePatterns") or [])]  # type: ignore[union-attr]
-    if not patterns:
-        raise ValueError(f"{descriptor.id}: scope.filePatterns is required")
+    if scope.get("filePatterns") is not None:
+        raise ValueError(
+            f"{descriptor.id}: scope.filePatterns is retired -- workbooks are chosen by sheet "
+            "signature now; list the titles not to download in scope.excludeTitlePatterns"
+        )
+    exclude = [str(p) for p in (scope.get("excludeTitlePatterns") or [])]  # type: ignore[union-attr]
+    if not exclude:
+        # Required rather than defaulted: with no exclusions every spreadsheet in the listing is
+        # downloaded, price files included, and this strategy cannot yet keep their dealer prices
+        # out of what is published.
+        raise ValueError(f"{descriptor.id}: scope.excludeTitlePatterns is required")
+    for pattern in exclude:
+        re.compile(pattern)  # a bad pattern fails here, before the first request
 
     # Durability (phase 6): the workbooks are a LIVE third-party surface -- they rotate, get
     # re-uploaded under new names, and the `Code Changes` register is cumulative only for as long
@@ -831,26 +1314,28 @@ def gw_trade_sheets_strategy(
     # extract with no network at all. Re-deriving lineage must not depend on a 35-minute scrape of
     # someone else's site staying available.
     snapshot_path = (context.snapshot_dir / "sheets.jsonl") if context.snapshot_dir else None
+    inventory: dict[str, dict] = {}
     if context.from_snapshot:
         if snapshot_path is None:
             raise ValueError(f"{descriptor.id}: --from-snapshot needs a data root to read from")
         source_rows = _snapshot_rows(snapshot_path, stats)
-        workbooks = []
     else:
         nonce = _scrape_nonce(client, base_url, resources_path)
         assets = _enumerate_assets(client, base_url, nonce, countries)
-        workbooks = _select_workbooks(assets, patterns)
+        workbooks, inventory = _select_workbooks(assets, exclude)
         if context.budget is not None:
+            for url, _asset in workbooks[context.budget:]:
+                inventory[url].update(status="excluded", reason=f"beyond --budget {context.budget}")
             workbooks = workbooks[: context.budget]
-        source_rows = _live_rows(client, workbooks, stats, openpyxl.load_workbook)
+        source_rows = _live_rows(client, workbooks, stats, openpyxl.load_workbook, inventory)
     # PRE-PASS. The release-date policy gate runs here rather than in the main loop so the snapshot
     # and the `known` code set are built from exactly the same rows on a live run and on a replay
     # -- otherwise a future-dated row would contribute a code live but not offline, and the two
     # would stop agreeing. `known` is what stops _code inventing a product code (see its docstring).
     run_date = context.run_date
-    captured: list[tuple[str, str, dict]] = []
+    captured: list[tuple[str, str, str | None, dict]] = []
     known_codes: set[str] = set()
-    for workbook_name, sheet_title, row in source_rows:
+    for workbook_name, sheet_title, kind, row in source_rows:
         stats["rows"] += 1
         if _release_date_is_future(row, run_date):
             # Dropped BEFORE capture: GW's Trade Terms make unreleased product information
@@ -858,7 +1343,7 @@ def gw_trade_sheets_strategy(
             # published. The next live run picks the product up once it ships.
             stats["skipped_unreleased"] += 1
             continue
-        captured.append((workbook_name, sheet_title, _extract(row)))
+        captured.append((workbook_name, sheet_title, kind, _extract(row)))
         raw_code = _row_code(row)
         if raw_code is not None and raw_code.isdigit() and len(raw_code) == _CODE_DIGITS:
             known_codes.add(raw_code)
@@ -872,19 +1357,17 @@ def gw_trade_sheets_strategy(
     # Collected here and resolved AFTER every workbook is parsed, because the placeholder filter
     # below can only be applied once all occurrences of an old barcode have been counted -- the
     # same deferred-decision shape as `roles`/_is_discontinued.
-    lineage: list[tuple[str, str, object]] = []
+    lineage: list[tuple[str, str, object, str | None, str | None]] = []
 
-    for _workbook_name, sheet_title, row in captured:
+    for _workbook_name, sheet_title, _kind, row in captured:
         role = _sheet_role(sheet_title)
-        code = _first(row, "Product Code", "New Product Code", "Unit Code",
-                      "Individual Code", "New SKU")
+        code = _first(row, *_CODE_COLUMNS)
         name = _first(row, "Description", "Description (ENG)", "PRODUCT NAME",
                       "Product Description", "Product Name")
         if code is None or name is None:
             continue
 
-        raw_barcode = _first(row, "Barcode (Single)", "New Individual barcode",
-                             "Barcode", "New Barcode")
+        raw_barcode = _first(row, *_BARCODE_COLUMNS)
         ean = _clean_ean(raw_barcode)
         if ean is None:
             if raw_barcode is None:
@@ -938,12 +1421,29 @@ def gw_trade_sheets_strategy(
     # minted record sets its own `archived=True` and must not be overwritten by that pass.
     _mint_lineage_records(observations, stats)
 
+    # The sidecars come LAST, from inputs the observations are already finished with: neither can
+    # change a single observation. The runner writes them only once the contract has passed.
+    sidecars = {
+        "register.jsonl": Sidecar(
+            rows=_register_events(captured, known, run_date, stats),
+            mode="union-jsonl",
+            key=REGISTER_KEY,
+            sort=REGISTER_SORT,
+        )
+    }
+    if not context.from_snapshot:
+        entries = list(inventory.values())  # file_url order, as _select_workbooks built it
+        stats["spreadsheets_seen"] = len(entries)
+        stats["spreadsheets_excluded"] = sum(1 for e in entries if e.get("status") == "excluded")
+        sidecars["inventory.yaml"] = Sidecar(rows=entries, mode="replace-yaml", header=_INVENTORY_HEADER)
+
     return StrategyResult(
         observations=list(observations.values()),
         # Never a population census: a budgeted slice of workbooks must not drive liveness.
         full_sweep=False,
         stats=stats,
         cursor=cursor,
+        sidecars=sidecars,
     )
 
 

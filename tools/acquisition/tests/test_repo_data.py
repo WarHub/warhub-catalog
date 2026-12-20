@@ -1793,3 +1793,85 @@ def test_every_preferred_ean_is_one_the_entity_actually_asserts_and_is_published
             f"{by_id[entity].get('ean')!r} -- the entry is not taking effect"
         )
 
+
+
+def test_the_gw_trade_inventory_names_no_failed_or_unread_spreadsheet() -> None:
+    """THE TRIPWIRE FOR GW's FILE DRIFT. Every live mfr-gw-trade run rewrites inventory.yaml with
+    each spreadsheet in the trade listing and what became of it. A workbook that could not be
+    fetched or read (`error`), or one that was parsed but holds no sheet of a known kind (a new
+    GW layout), would otherwise cost a whole file of evidence without a sound -- the source's
+    contract counts observations, and the older files keep that count above its floor. Failing
+    here withholds the nightly PR's auto-merge until someone looks.
+    """
+    from warhub_acquisition.acquire.strategies.gw_trade_sheets import inventory_problems
+
+    paths = _require_repo_data()
+    path = paths.evidence_products / "mfr-gw-trade" / "inventory.yaml"
+    if not path.exists():
+        pytest.skip("no GW trade inventory yet (the first live mfr-gw-trade run writes it)")
+    problems = inventory_problems(read_yaml(path))
+    assert not problems, (
+        "the GW trade inventory names spreadsheets nothing read:\n  " + "\n  ".join(problems)
+        + "\nA new sheet layout needs a kind in gw_trade_sheets._SHEET_KINDS, a file not to download a"
+        " pattern in mfr-gw-trade.yaml's excludeTitlePatterns, and a failed download a re-run."
+    )
+
+
+# The 20 distinct spreadsheet titles in GW's trade listing, read from its media API across all
+# four country slices on 2026-12-19/20 (41 spreadsheets: these plus 21 more weekly China Order
+# Forms). (file name, title) as the listing gives them.
+_GW_TRADE_LISTING_2026_12 = [
+    ("InsertDelete30.03.2026.xlsx", "InsertDelete30.03.2026"),
+    ("InsertDelete27.04.2026.xlsx", "InsertDelete27.04.2026"),
+    ("InsertDelete18.05.2026.xlsx", "InsertDelete18.05.2026"),
+    ("WH Colour Codes and Barcodes__1.xlsx", "Warhammer Colour Codes and Barcodes (pack and individual)"),
+    ("Hobby Supplies Planogram - all Racks.xlsx", "Hobby Supplies Planogram - all Ranges"),
+    ("P20 Planogram.xlsx", "P20 Planogram"),
+    ("战锤颜料货号及条码 （整盒及单瓶）.xlsx", "战锤颜料货号及条码 （整盒及单瓶）"),
+    ("独立条形码 2025年4月_1.xlsx", "独立条形码 2025年4月_1"),
+    ("China Order Form - 中国订单表格 - 21.09.2026.xlsx", "China Order Form - 中国订单表格 - 21.09.2026"),
+    ("ANZ Price Changes September 2026.xlsx", "ANZ Price Changes September 2026"),
+    ("中国价格调整 - 2026年9月__1.xlsx", "中国价格调整 - 2026年9月"),
+    ("Product packaging 10_26__1.xlsx", "Product packaging 10_26"),
+    ("T150 Planogram.xlsx", "T150 Planogram"),
+    ("Warhammer Tone Pro Codes and Barcodes (individual, RoW).xlsx", "Warhammer Tone Pro Codes and Barcodes (individual, RoW)"),
+    ("Insert_Delete_25.09.2026.xlsx", "Insert_Delete_25.09.2026"),
+    ("WARHAMMER TONE PRO PRICES ANZ.xlsx", "WARHAMMER TONE PRO PRICES ANZ"),
+    ("WARHAMMER TONE PRO PRICES CH.xlsx", "WARHAMMER TONE PRO PRICES CH"),
+    ("WARHAMMER TONE PRO PRICES EU.xlsx", "WARHAMMER TONE PRO PRICES EU"),
+    ("WARHAMMER TONE PRO PRICES UK.xlsx", "WARHAMMER TONE PRO PRICES UK"),
+    ("China Order Form - 中国订单表格 - 20.10.2026 (1).xlsx", "China Order Form - 中国订单表格 - 20.10.2026 (1)"),
+]
+
+
+def test_the_gw_trade_exclusions_refuse_exactly_the_price_planogram_and_packaging_files() -> None:
+    """mfr-gw-trade downloads every spreadsheet its excludeTitlePatterns do not match, so the
+    patterns decide which files are not downloaded: GW's price files, with their dealer columns,
+    among them. Checked against the listing's real titles: every price, planogram and packaging
+    file matched, and nothing that carries barcodes -- including the Chinese-titled re-uploads
+    and the Tone Pro codes, which the file-name allow-list before 2026-12 never named."""
+    from warhub_acquisition.acquire.strategies.gw_trade_sheets import _select_workbooks
+
+    paths = _require_repo_data()
+    descriptor = load_descriptors(paths.sources)["mfr-gw-trade"]
+    assets = {
+        f"https://trade.games-workshop.com/assets/{name}": {"file_name": name, "title": title}
+        for name, title in _GW_TRADE_LISTING_2026_12
+    }
+    selected, inventory = _select_workbooks(assets, list(descriptor.scope["excludeTitlePatterns"]))
+
+    excluded = sorted(e["fileName"] for e in inventory.values() if e.get("status") == "excluded")
+    assert excluded == sorted([
+        "Hobby Supplies Planogram - all Racks.xlsx",
+        "P20 Planogram.xlsx",
+        "ANZ Price Changes September 2026.xlsx",
+        "中国价格调整 - 2026年9月__1.xlsx",
+        "Product packaging 10_26__1.xlsx",
+        "T150 Planogram.xlsx",
+        "WARHAMMER TONE PRO PRICES ANZ.xlsx",
+        "WARHAMMER TONE PRO PRICES CH.xlsx",
+        "WARHAMMER TONE PRO PRICES EU.xlsx",
+        "WARHAMMER TONE PRO PRICES UK.xlsx",
+    ])
+    assert len(selected) == len(_GW_TRADE_LISTING_2026_12) - len(excluded)
+    assert "filePatterns" not in descriptor.scope
