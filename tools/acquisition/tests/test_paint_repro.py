@@ -14,9 +14,10 @@ evidence -- are gated by reproduction: data/catalog/set-contents has had this te
 relation itself landed in c272aa2
 (test_set_contents.py::test_the_committed_relation_is_reproducible_from_committed_inputs), and this
 is the harvest's. (gen_paint_store_barcodes.py -> data/paints/stores and gen_paint_swatches.py ->
-data/paints/swatches fetch through PoliteClient and are run on demand against a live storefront,
-so they cannot be gated this way and are not. The Citadel barcode bridge this module also gated
-until 2026-12-20 is retired: the GW brands are built from their rosters.)
+data/paints/swatches fetch through PoliteClient -- by hand, except the GW tiles, which
+paint-catalog-update.yml refreshes weekly -- so they cannot be gated this way and are not. The
+Citadel barcode bridge this module also gated until 2026-12-20 is retired: the GW brands are
+built from their rosters.)
 
 The harvest files were byte-identical to a regeneration when this landed (2026-08-11), so the test
 landed green -- it exists to keep it that way.

@@ -1,9 +1,9 @@
 """Generate data/paints/stores/<brand>.yaml — retailer barcode snapshots for a paint brand.
 
 WHY a separate script. `gen_paint_harvest.py` is deterministic and reads only committed files;
-it must stay that way. This is the on-demand NETWORK half, exactly like `gen_paint_swatches.py`:
-run it by hand when a brand needs a barcode snapshot, review the diff, commit the result. The
-harvest bridge then consumes the committed file offline.
+it must stay that way. This is the on-demand NETWORK half, like `gen_paint_swatches.py` for a
+chart source: run it by hand when a brand needs a barcode snapshot, review the diff, commit the
+result. The harvest bridge then consumes the committed file offline.
 
 WHY retailers at all. Some manufacturers publish no barcode anywhere. Mr Hobby (GSI Creos) is
 the extreme case: mr-hobby.com is series-level only -- one page covers all of "Mr.COLOR

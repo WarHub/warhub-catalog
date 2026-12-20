@@ -26,10 +26,13 @@ Outputs, all committed / reviewable:
 - stdout: cross-check summary (chart colour vs existing catalog hex — REPORTED, never
   applied) and unmatched chart codes.
 
-On-demand, like the harvests: run after adding/refreshing a chart config, review the contact
-sheets, commit. Requires the `swatch` extra:
-`uv run --extra swatch python tools/acquisition/scripts/gen_paint_swatches.py [brand ...]
-[--config PATH] [--refetch] [--offline]`
+Run it by hand for a chart source: after adding or refreshing a chart config, review the contact
+sheets and commit. The GW tiles are also refreshed every week by paint-catalog-update.yml's
+"Refresh GW tile swatches" step, which fetches only a tile not yet measured at its current image
+URL and layout, and its PR carries the result. Requires the `swatch` extra; from
+tools/acquisition:
+`uv run --extra swatch python scripts/gen_paint_swatches.py [brand ...] [--config PATH]
+[--refetch] [--offline]`
 - `--refetch` re-downloads GW tiles whose committed entry already records the same imageUrl
   (normally skipped);
 - `--offline` fetches nothing: gw-tiles re-projects the committed measurements against the current
