@@ -557,11 +557,21 @@ _KIND_ONLY_COLUMNS: dict[str, frozenset[str]] = {
 _PRICE_PACK_SUFFIXES: tuple[str, ...] = ("03", "06")
 
 
+# Excel's error values, which openpyxl hands back as the text of the cached result: a lookup
+# formula that found nothing. 13 rows of the China Order Form of 03.08.2026 hold `#N/A` in
+# `Category (ENG)` (2026-12-20); seven observations took it as their `tradeCategory`. An error
+# says nothing about the row.
+_EXCEL_ERRORS: frozenset[str] = frozenset({"#N/A", "#REF!", "#VALUE!", "#DIV/0!", "#NAME?", "#NULL!", "#NUM!"})
+
+
 def _extract(row: dict, kind: str | None = None) -> dict:
-    """The consumed, non-empty cells of a row; identifier cells as digit strings."""
+    """The consumed, non-empty cells of a row; identifier cells as digit strings. An Excel error
+    value is an empty cell."""
     extracted: dict[str, object] = {}
     for name, value in row.items():
         if name not in _CONSUMED_COLUMNS or value in (None, ""):
+            continue
+        if isinstance(value, str) and value.strip() in _EXCEL_ERRORS:
             continue
         if name in _KIND_ONLY_COLUMNS and kind not in _KIND_ONLY_COLUMNS[name]:
             continue

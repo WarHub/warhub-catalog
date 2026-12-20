@@ -726,6 +726,17 @@ def test_extract_keeps_only_consumed_columns_and_never_a_dealer_price():
     }
 
 
+def test_an_excel_error_value_is_an_empty_cell():
+    """13 rows of the China Order Form of 03.08.2026 hold `#N/A` in `Category (ENG)`, a lookup
+    formula's cached error (2026-12-20); seven observations took it as their `tradeCategory`."""
+    from warhub_acquisition.acquire.strategies.gw_trade_sheets import _extract, _row_hints
+
+    row = {"Product Code": "99120204035", "Category (ENG)": "#N/A", "Short Code": " #REF! ", "Module": "E:B200a"}
+    assert _extract(row, "china-order-form") == {"Product Code": "99120204035", "Module": "E:B200a"}
+    assert _row_hints(_extract(row, "china-order-form"), "07.12.2026", "DRYADS", "china-order-form") == {
+        "tradeModule": "E:B200a", "sheets": ["07.12.2026"]}
+
+
 def test_extract_stores_identifier_cells_as_digit_strings():
     """GW's 25.09.2026 register writes codes and barcodes as floats; the extract must not."""
     from warhub_acquisition.acquire.strategies.gw_trade_sheets import _extract
