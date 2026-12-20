@@ -447,19 +447,21 @@ def test_region_comes_from_the_label_the_code_prefix_or_the_bracket_and_is_omitt
     assert rendered_release(result, CITADEL, "gw:21-19/base/12ml")["skus"] == [{"code": "99100001803"}]
 
 
-def test_a_code_change_description_speaks_for_the_new_code_only_when_nothing_else_does() -> None:
-    """GW's Code Changes rows carry one description, sometimes of the OLD side: the 2022 recode of
-    the R/O Europe Chaos Black onto 99209999090 reads `CHAOS BLACK SPRAY (R/O EUROPE)`."""
+def test_a_code_change_description_never_gives_the_new_code_a_region() -> None:
+    """GW's Code Changes rows carry one description, and for a regional code change it is of the OLD
+    side: Retributor Armour's R/O Europe 80209999082 onto 99209999071 (2021-09-20) reads
+    `RETRIBUTOR ARMOUR SPRAY (ROE) (6-PK)`, and every such `99...` code with a row of its own says
+    `(UK/ROW)`, `(ROW)` or `(GLOBAL)` there. A code nothing of its own places has no region."""
     result = run(
         trade_rows=[trade("99200001902", "TEST BLACK SPRAY PAINT (UK/ROW) (6-PK)", "62-19", volumeMl=400)],
         register=[
             event("recode", "2022-04-04", "99200001902", "TEST BLACK SPRAY (R/O EUROPE)", ssc="62-19", old="80200001901"),
-            event("recode", "2022-04-04", "99200001903", "TEST BLACK SPRAY (R/O EUROPE)", ssc="62-19", old="80200001904"),
+            event("recode", "2022-04-04", "99200001903", "TEST BLACK SPRAY (ROE) (6-PK)", ssc="62-19", old="80200001904"),
         ],
     )
     regions = {s.code: s.region for r in result.releases for s in r.skus}
-    assert regions["99200001902"] == "ROW"  # its own trade row
-    assert regions["99200001903"] == "ROE"  # nothing but the code change speaks for it
+    assert regions == {"80200001901": "ROE", "80200001904": "ROE", "99200001902": "ROW", "99200001903": None}
+    assert lines(result, "region_conflicts") == []
 
 
 # --- dates ---------------------------------------------------------------------------------------

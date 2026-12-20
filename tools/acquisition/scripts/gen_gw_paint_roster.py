@@ -48,6 +48,9 @@ of it carries the 2026 label's region (`_LABEL_REGION_RE`); otherwise `citadel-c
 `(brand, ssc, set)`; it is refused when that group has several. When no SKU of the group states a
 volume, the group is one release whose key has no volume segment (`gw:<ssc>/<slug(set)>`).
 
+**Region** (`_region`): the code prefix (`56` JUC, `80` ROE), GW's `Type` on a code-map row, or the
+code's own descriptions (the 2026 label, a bracketed regional edition); never a code change's.
+
 **Listed SKU** (`_listing`): a storefront row lists its pimKey, or the code pair its tile shows
 when GW's evidence links that pair to the pimKey.
 
@@ -299,7 +302,8 @@ class Sku:
     # (date or "", text): the code's own rows -- its trade observation and its one-sided register rows.
     texts: list[tuple[str, str]] = field(default_factory=list)
     # (date, text) of code changes ONTO this code. GW's Code Changes sheet has one Description for
-    # both sides, and which side it describes varies, so these speak only where nothing else does.
+    # both sides, and which side it describes varies: these help state the code's range, size, label
+    # and name (after its own rows, `_trade_texts`), and never its region (`_region`).
     recode_texts: list[tuple[str, str]] = field(default_factory=list)
     starts: list[str] = field(default_factory=list)
     stops: list[str] = field(default_factory=list)
@@ -762,28 +766,32 @@ def _derive(entry: Sku, report: Report) -> None:
 
 
 def _region(entry: Sku, report: Report) -> str | None:
-    """ROW / JUC / ROE, or None for a single-region (pre-2026, unsplit) code."""
+    """ROW / JUC / ROE from the code's prefix, GW's `Type`, or the code's OWN descriptions; None for
+    a single-region (pre-2026, unsplit) code, and for a code nothing of its own places.
+
+    A code change's description never places the new code: a region is exactly what the two sides
+    of a regional code change differ in, and GW describes either side. All 19 code changes of a
+    European `80...` spray onto a `99...` code (2020-12-28 to 2022-10-17) describe the `80...` side
+    (`(ROE)`, `(R/O EUROPE)`, `(N/EUROPE)`, `(N/EUROP)`), and each of the 18 of those `99...` codes
+    with a row of its own says `(UK/ROW)`, `(ROW)` or `(GLOBAL)` there."""
     by_prefix = CODE_PREFIX_REGIONS.get(entry.code[:2])
     if by_prefix:
         return by_prefix
     trade_type = str(entry.hints.get("tradeType") or "").upper()
     if entry.rebrand_new and trade_type in _TRADE_TYPE_REGIONS:
         return trade_type
-    for texts in ([t for _d, t in entry.texts], [t for _d, t in entry.recode_texts]):
-        stated = set()
-        for text in texts:
-            label = _LABEL_REGION_RE.search(text)
-            if label:
-                stated.add(label.group(1).upper())
-            for pattern, region in _BRACKET_REGIONS:
-                if pattern.search(text):
-                    stated.add(region)
-        if len(stated) > 1:
-            report.note("region_conflicts", f"{entry.code}: {sorted(stated)}")
-            return None
-        if stated:
-            return next(iter(stated))
-    return None
+    stated = set()
+    for _date, text in entry.texts:
+        label = _LABEL_REGION_RE.search(text)
+        if label:
+            stated.add(label.group(1).upper())
+        for pattern, region in _BRACKET_REGIONS:
+            if pattern.search(text):
+                stated.add(region)
+    if len(stated) > 1:
+        report.note("region_conflicts", f"{entry.code}: {sorted(stated)}")
+        return None
+    return next(iter(stated), None)
 
 
 def _group(universe: list[Sku], report: Report) -> list[Release]:
