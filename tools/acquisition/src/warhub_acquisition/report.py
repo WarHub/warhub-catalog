@@ -220,14 +220,14 @@ def _check_paints(
     ungated would leave the gate vacuous, which is the gap this closes. No `eanConfidence` is
     invented on paints.
 
-    Matching is deliberately identity-free at the record level. Paint records have NO `id` in the
-    source at all -- ids are minted at publish time and are content-derived, so they legitimately
-    change between commits -- and `name` is not unique within a brand. Keying on either would
-    manufacture false alarms. The coarsest identity a paint barcode genuinely has in the source is
-    its BRAND (the file it lives in), so:
+    Matching is deliberately identity-free at the record level: the question is whether a barcode
+    is still held, not by which record. A record may be renamed, re-set or re-coded, `name` is not
+    unique within a brand, and the stored `id` every record carries is the paint tool's to check
+    (`Reconcile/IdInvariant.cs`), not this guard's. The coarsest identity a paint barcode genuinely
+    has in the source is its BRAND (the file it lives in), so:
 
       * no finding -- the barcode is still held in the SAME role under one of the SAME brands.
-        A record renamed, re-set, re-coded or re-slugged under it is invisible here, by design.
+        A record renamed, re-set or re-coded under it is invisible here, by design.
       * ``moved`` -- the barcode survives somewhere in the paint catalog but changed role
         (a primary demoted into `additionalEans`, or an additional promoted) or changed brand.
         Reported with the holders named; NOT a regression.

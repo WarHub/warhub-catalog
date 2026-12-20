@@ -14,9 +14,10 @@ are visible in a diff.
 
 IDENTITY, and why each side is named the way it is:
 
-- The SET is keyed by `CanonicalProduct.id` (`reaper/09901`). It is stable and committed. Paint
-  ids are minted at publish time and so cannot appear on either side of this file.
-- A MEMBER is named by `paint` ("{Name}|{Set}", the C# paint catalog's own lookup key) PLUS
+- The SET is keyed by `CanonicalProduct.id` (`reaper/09901`). It is stable and committed.
+- A MEMBER names its paint by identity, below, and not by the id stored on the paint record:
+  the publisher (tools/WarHub.Catalog.Publish/SetContents.cs) turns that identity into the id.
+  That identity is `paint` ("{Name}|{Set}", the C# paint catalog's own lookup key) PLUS
   `productCode`. Both are required because {Name}|{Set} is NOT unique — paint identity is
   set|name|productCode|hex — and `productCode` is the exact tie-break HarvestApplier
   .ApplyEnrichment performs (`r.ProductCode == entry.Sku`, ordinal case-insensitive). Measured
@@ -162,8 +163,8 @@ HEADER = """\
 #
 # A member names a paint by `paint` ({Name}|{Set}) PLUS `productCode`: {Name}|{Set} is not
 # unique (paint identity is set|name|productCode|hex) and `productCode` is the exact tie-break
-# HarvestApplier.ApplyEnrichment does. Paint ids are minted at publish time and cannot be used
-# here. `ref` is the source's own code VERBATIM, before normalisation -- the audit link back to
+# HarvestApplier.ApplyEnrichment does; the publisher turns that identity into the paint's stored
+# id. `ref` is the source's own code VERBATIM, before normalisation -- the audit link back to
 # the product record. `name` on a set is a REVIEW LABEL off the product record; never join on
 # it. `brand` is the paint archive that was searched, and it is NOT derivable from this file's
 # name: data/catalog/products/ is keyed by manufacturer and data/paints/brands/ by brand, and
