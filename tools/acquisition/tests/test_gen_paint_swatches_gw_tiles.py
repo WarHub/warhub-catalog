@@ -89,11 +89,12 @@ def _png_header(width: int, height: int) -> bytes:
             + chunk(b"IDAT", zlib.compress(b"\x00" * 64)) + chunk(b"IEND", b""))
 
 
-def _svg(hex_value: str) -> bytes:
+def _svg(hex_value: str, clip: str = "pot") -> bytes:
+    """GW's Dry/Spray tile template: Dry paints through the `pot` clip path, Spray through `spray`."""
     return (
         '<svg viewBox="-1 0 52 62" xmlns="http://www.w3.org/2000/svg"><defs>'
         '<clipPath id="pot"><path d="M0 0H50V62H0z"/></clipPath><clipPath id="spray"><path d="M5 0H43V60H5z"/></clipPath>'
-        f'</defs><g fill="" clip-path="url(#pot)"><rect height="100%" width="100%" fill="{hex_value}"/></g>'
+        f'</defs><g fill="" clip-path="url(#{clip})"><rect height="100%" width="100%" fill="{hex_value}"/></g>'
         '<g fill="#292929"><path d="M0 0h3v3H0z"/></g></svg>'
     ).encode()
 
@@ -109,6 +110,8 @@ def _contrast(dark, light):
 # --- the world ------------------------------------------------------------------------------------
 
 BASE_REFS = [(40 + 15 * i, 80 + 10 * i, 170 - 10 * i) for i in range(12)]
+# The committed config's groups (data/paints/swatch-sources.yaml): every flat set on Base + Layer.
+FLAT_GROUPS = {s: ["Base", "Layer"] for s in ("Base", "Layer", "Air", "Technical", "Tone Pro")}
 CONTRAST = [((150, 10, 12), (210, 130, 130)), ((20, 60, 140), (150, 190, 230)), ((30, 110, 40), (160, 210, 170))]
 
 
@@ -140,9 +143,9 @@ class World:
         self.config = tmp_path / "swatch-sources.yaml"
         self.config.write_text(yaml.safe_dump({BRAND: {"rps": 0, "charts": [{
             "id": "gw-tiles", "type": "gw-tiles", "roster": str(self.roster_path),
-            "layouts": {"Base": "flat", "Layer": "flat", "Tone Pro": "flat", "Technical": "flat",
+            "layouts": {"Base": "flat", "Layer": "flat", "Air": "flat", "Tone Pro": "flat", "Technical": "flat",
                         "Contrast": "horizontal", "Shade": "vertical", "Dry": "svg", "Spray": "svg"},
-            "calibrateWith": {"Tone Pro": ["Base", "Layer"]},
+            "calibrateWith": FLAT_GROUPS,
             "gate": {"median": 2.5, "p90": 5.0, "minN": 10},
         }]}}), encoding="utf-8", newline="\n")
 
@@ -272,6 +275,9 @@ def test_first_run_measures_calibrates_and_fills_only_where_allowed(world: World
     assert sets["Base"]["passed"] is True and sets["Base"]["n"] == 12 and sets["Base"]["hexFilled"] == 1
     assert sets["Base"]["median"] <= 2.5
     assert sets["Tone Pro"]["calibratedOn"] == ["Base", "Layer"] and sets["Tone Pro"]["passed"] is True
+    assert sets["Tone Pro"]["own"] == {"n": 0}  # it borrows the flat fit and has no reference of its own
+    assert sets["Base"]["calibratedOn"] == ["Base", "Layer"] and sets["Base"]["own"]["n"] == 12
+    assert "own" not in sets["Contrast"]  # calibrates on itself
     assert sets["Contrast"]["passed"] is False and sets["Contrast"]["reason"] == "n=3 < 10"
     assert sets["Contrast"]["position"] == contrast["position"]
     assert len(sets["Contrast"]["curve"]) == len(PROFILE_POSITIONS)
@@ -423,6 +429,46 @@ def test_a_decompression_bomb_among_the_tiles_does_not_stop_the_run(world: World
     assert after["release:gw:21-11/base/12ml"]["imageUrl"] == "https://tiles.test/base-11-v2.png"
     unusable = "\n".join(world.report()["unusable"])
     assert "gw:21-02/base/12ml: tile refused -- unreadable png (DecompressionBombError: " in unusable
+
+
+def test_dry_and_spray_calibrate_as_one_svg_group(world: World) -> None:
+    # Six Dry and five Spray releases hold reference hexes; neither range alone reaches minN 10.
+    for i in range(2, 7):
+        key, url, fill = f"gw:23-{i:02d}/dry/12ml", f"https://tiles.test/dry-{i}.svg", f"#{40 * i:02X}{200 - 20 * i:02X}50"
+        world.payloads[url] = _svg(fill)
+        world.releases.append(_release(key, f"Dry {i}", "Dry", url=url, code=f"991899520{i:02d}"))
+        world.citadel.append({"name": f"Dry {i}", "releaseKey": key, "details": {"set": "Dry", "hex": fill}})
+    for i in range(1, 6):
+        key, url, fill = f"gw:62-{i:02d}/spray/400ml", f"https://tiles.test/spray-{i}.svg", f"#{30 * i:02X}20{250 - 30 * i:02X}"
+        world.payloads[url] = _svg(fill, clip="spray")
+        world.releases.append(_release(key, f"Spray {i}", "Spray", url=url, code=f"991899991{i:02d}"))
+        world.citadel.append({"name": f"Spray {i}", "releaseKey": key, "details": {"set": "Spray", "hex": fill}})
+    world.payloads["https://tiles.test/spray-new.svg"] = _svg("#3A5F0B", clip="spray")
+    world.releases.append(_release("gw:62-50/spray/400ml", "New Spray", "Spray", url="https://tiles.test/spray-new.svg",
+                                   code="99189999150", partner=False))
+    world.write_roster()
+    world.write_archive("citadel-colour", world.citadel)
+    world.run()
+    sets = world.report()["sets"]
+    for set_name, own in (("Dry", 6), ("Spray", 5)):
+        block = sets[set_name]
+        assert block["calibratedOn"] == ["Dry", "Spray"] and block["n"] == 11 and block["passed"] is True, set_name
+        assert block["own"] == {"n": own, "median": 0.0, "p90": 0.0, "max": 0.0}
+    entries = world.entries()
+    assert entries["release:gw:23-50/dry/12ml"]["hex"] == "#888888"  # n=6 alone would refuse it
+    assert entries["release:gw:62-50/spray/400ml"]["hex"] == "#3A5F0B"  # n=5 alone would refuse it
+    assert "hex" not in entries["release:gw:62-01/spray/400ml"]  # its partner holds the colour
+
+
+def test_the_committed_config_groups_the_gw_sets_this_way() -> None:
+    specs = _load("gen_paint_swatches_gw_committed_config").load_specs()
+    for slug in ("citadel-colour", "warhammer-colour"):
+        (spec,) = [c for c in specs[slug][1] if isinstance(c, GwTilesSpec)]
+        for set_name in ("Base", "Layer", "Air", "Technical", "Tone Pro"):
+            assert spec.calibration_sets(set_name) == ("Base", "Layer"), (slug, set_name)
+        for set_name in ("Dry", "Spray"):
+            assert spec.calibration_sets(set_name) == ("Dry", "Spray"), (slug, set_name)
+        assert spec.calibration_sets("Contrast") == ("Contrast",) and spec.calibration_sets("Shade") == ("Shade",)
 
 
 def test_a_failing_gate_withholds_every_new_hex(tmp_path: Path) -> None:

@@ -493,12 +493,17 @@ p3:
 # and takes reference hexes from the two GW archives: the record holding the releaseKey, else its
 # relabel partner's. `layouts` says how each roster set's tile is drawn -- swatch/gw_tile.py for the
 # raster renders, swatch/svg_fill.py for the Dry/Spray SVGs -- and a set with no layout is not read.
-# A set fills `hex` only when its calibration passes `gate` (median and p90 dE00 over the releases
-# that already hold a reference hex, at least minN of them) and the release has no reference hex of
-# its own; `calibrateWith` lends a set without references another set's calibration (Tone Pro has no
-# archive hexes and is drawn from the same flat template as Base and Layer). Every tile is still
-# measured and recorded (`sample`, `gradient`), and data/review/swatches/<brand>-gw-tiles-
-# calibration.yaml holds the numbers each run decided on.
+# A set fills `hex` only when its calibration group passes `gate` (median and p90 dE00 over the
+# releases that already hold a reference hex, at least minN of them) and the release has no reference
+# hex of its own. `calibrateWith` names a set's group, and every FLAT set calibrates against
+# Base/Layer: one fit, shared by all five, over the two big opaque ranges drawn from the same flat
+# template. Tone Pro has no archive hexes, and Air and Technical (texture and effect paints) are held
+# to the same method check instead of passing or failing on their own ranges' agreement; the report
+# still shows each borrowing set's own agreement, as `own`, beside its group's numbers. The svg sets
+# need no line: the generator always calibrates every svg set (Dry + Spray) as ONE group, because
+# svg-fill reads GW's declared fill exactly (gw_tile.GwTilesSpec). Every tile is still measured and
+# recorded (`sample`, `gradient`), and data/review/swatches/<brand>-gw-tiles-calibration.yaml holds
+# the numbers each run decided on.
 #
 # MEASURED 2026-12-20 on the tiles saved from warhammer.com/app/resources/catalog/product/920x950/
 # on 2026-12-19 (all served at 1840x1900; the tile outline sits at image fractions (0.032, 0.031,
@@ -540,6 +545,10 @@ citadel-colour:
         Dry: svg
         Spray: svg
       calibrateWith:
+        Base: [Base, Layer]
+        Layer: [Base, Layer]
+        Air: [Base, Layer]
+        Technical: [Base, Layer]
         Tone Pro: [Base, Layer]
       gate: { median: 2.5, p90: 5.0, minN: 10 }
 warhammer-colour:
@@ -559,5 +568,9 @@ warhammer-colour:
         Dry: svg
         Spray: svg
       calibrateWith:
+        Base: [Base, Layer]
+        Layer: [Base, Layer]
+        Air: [Base, Layer]
+        Technical: [Base, Layer]
         Tone Pro: [Base, Layer]
       gate: { median: 2.5, p90: 5.0, minN: 10 }

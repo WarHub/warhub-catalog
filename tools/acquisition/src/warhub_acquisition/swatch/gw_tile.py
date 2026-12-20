@@ -39,8 +39,9 @@ then the smaller position). The position is evaluated on the five stored stops, 
 profile, so a calibration can be re-run from the committed swatch file alone, offline, and gives
 the same answer whether or not a tile was re-downloaded this run. A set may emit hexes only when its
 calibration passes the gate (`CalibrationGate`: median <= 2.5, p90 <= 5.0, n >= 10 by default; p90
-5.0 is the paint tool's `close` equivalence tier) -- gen_paint_swatches.py decides which sets'
-pairs calibrate which (flat Tone Pro has no reference hexes and is gated on Base/Layer).
+5.0 is the paint tool's `close` equivalence tier). Which sets' pairs calibrate which is
+`GwTilesSpec.calibration_sets`: the svg sets always calibrate together, and the config's
+`calibrateWith` groups the rest (at GW every flat set calibrates on Base + Layer).
 
 Statistics: median is the ordinary median (mean of the middle two for even n); p90 is the
 nearest-rank 90th percentile (the ceil(0.9 n)-th smallest error).
@@ -475,7 +476,13 @@ class GwTilesSpec:
     `layouts` maps a roster `set` to its tile layout; a set absent from it is not sampled.
     `calibrate_with` maps a set to the sets whose (tile, reference) pairs gate it -- by default a
     set calibrates on its own releases. Every set in one calibration group must share the gradient
-    axis (a position on a horizontal tile means nothing on a vertical one)."""
+    axis (a position on a horizontal tile means nothing on a vertical one).
+
+    SVG sets are grouped by rule, not by config: every `svg` set calibrates on ALL the svg sets
+    (Dry + Spray at GW). svg-fill reads GW's declared fill exactly -- Hexos Palesun's tile is its
+    archive hex, dE00 0.00 -- so how well those fills agree with the archive is a property of the
+    method, not of one range (issue #252), and neither range alone has to reach minN.
+    `calibrate_with` may therefore not name an svg set, on either side."""
 
     chart_id: str
     roster: str  # repo-relative path of the brand's roster file
@@ -488,25 +495,39 @@ class GwTilesSpec:
         for set_name, layout in self.layouts.items():
             if layout not in LAYOUTS:
                 raise ValueError(f"{self.chart_id}: set {set_name!r} has unknown layout {layout!r}")
+        svg = set(self.svg_sets)
         for set_name, group in self.calibrate_with.items():
             if set_name not in self.layouts:
                 raise ValueError(f"{self.chart_id}: calibrateWith names set {set_name!r}, which has no layout")
             missing = [s for s in group if s not in self.layouts]
             if missing or not group:
                 raise ValueError(f"{self.chart_id}: {set_name!r} calibrates with sets without a layout: {missing}")
+            regrouped = sorted(svg & {set_name, *group})
+            if regrouped:
+                raise ValueError(
+                    f"{self.chart_id}: calibrateWith of {set_name!r} names svg sets {regrouped}; every svg set "
+                    "calibrates on all the svg sets, by rule"
+                )
             kinds = {_calibration_kind(self.layouts[s]) for s in (set_name, *group)}
             if len(kinds) > 1:
                 raise ValueError(f"{self.chart_id}: {set_name!r} mixes layouts in its calibration group {list(group)}")
+
+    @property
+    def svg_sets(self) -> tuple[str, ...]:
+        return tuple(sorted(s for s, layout in self.layouts.items() if layout == "svg"))
 
     def layout_for(self, set_name: str | None) -> str | None:
         return self.layouts.get(set_name or "")
 
     def calibration_sets(self, set_name: str) -> tuple[str, ...]:
+        if self.layouts.get(set_name) == "svg":
+            return self.svg_sets
         return tuple(self.calibrate_with.get(set_name) or (set_name,))
 
 
 def _calibration_kind(layout: str) -> str:
-    """Flat and SVG tiles both yield one colour and calibrate alike; each gradient axis is its own."""
+    """The calibration arithmetic a layout needs: one colour per tile ("point": flat and svg alike,
+    though svg sets only ever calibrate among themselves) or a position along one gradient axis."""
     return layout if layout in GRADIENT_LAYOUTS else "point"
 
 

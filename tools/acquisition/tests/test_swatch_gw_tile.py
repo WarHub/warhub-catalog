@@ -352,7 +352,6 @@ def test_gw_tiles_spec_validates_its_layouts_and_groups() -> None:
     assert spec.calibration_sets("Tone Pro") == ("Base", "Layer")
     assert spec.calibration_sets("Contrast") == ("Contrast",)
     assert spec.layout_for("Spray") is None and spec.layout_for(None) is None
-    GwTilesSpec(chart_id="t", roster="r.yaml", layouts=layouts, calibrate_with={"Dry": ("Base",)})  # flat+svg mix
     for bad in (
         {"layouts": {"Base": "diagonal"}},
         {"layouts": layouts, "calibrate_with": {"Contrast": ("Base",)}},  # gradient vs flat
@@ -360,9 +359,23 @@ def test_gw_tiles_spec_validates_its_layouts_and_groups() -> None:
         {"layouts": layouts, "calibrate_with": {"Tone Pro": ("Glaze",)}},  # no layout
         {"layouts": layouts, "calibrate_with": {"Glaze": ("Base",)}},
         {"layouts": layouts, "calibrate_with": {"Tone Pro": ()}},
+        {"layouts": layouts, "calibrate_with": {"Dry": ("Base",)}},  # an svg set borrowing a flat fit
+        {"layouts": layouts, "calibrate_with": {"Tone Pro": ("Dry",)}},  # a flat set borrowing the svg fit
     ):
         with pytest.raises(ValueError):
             GwTilesSpec(chart_id="t", roster="r.yaml", **bad)
+
+
+def test_every_svg_set_calibrates_on_all_the_svg_sets_by_rule() -> None:
+    layouts = {"Base": "flat", "Dry": "svg", "Spray": "svg", "Texture": "svg", "Contrast": "horizontal"}
+    spec = GwTilesSpec(chart_id="t", roster="r.yaml", layouts=layouts)
+    assert spec.svg_sets == ("Dry", "Spray", "Texture")
+    for set_name in ("Dry", "Spray", "Texture"):
+        assert spec.calibration_sets(set_name) == ("Dry", "Spray", "Texture")
+    assert spec.calibration_sets("Base") == ("Base",)
+    # The rule is not configurable: even the same grouping spelled out in calibrateWith is refused.
+    with pytest.raises(ValueError, match="svg sets"):
+        GwTilesSpec(chart_id="t", roster="r.yaml", layouts=layouts, calibrate_with={"Dry": ("Dry", "Spray", "Texture")})
 
 
 def test_the_flat_ceiling_default() -> None:
