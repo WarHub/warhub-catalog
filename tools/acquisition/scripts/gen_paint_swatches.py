@@ -884,9 +884,10 @@ def _run_gw_tiles(slug, spec: GwTilesSpec, client, committed, ctx: _GwContext, u
 
 
 def tile_sheet(rows, gate: CalibrationGate, out_path: Path) -> None:
-    """One row per measured tile, worst calibration distance first: the tile (fetched this run;
-    otherwise its measurement), the measured gradient or colour, the sample and the reference
-    side by side, and the numbers. A red frame marks a row beyond the gate's p90."""
+    """One row per measured tile, worst calibration distance first: the tile (fetched this run: the
+    raster, or for an SVG tile the fill it declares, marked "svg"; carried from the committed file:
+    "cached"), the measured gradient or colour, the sample and the reference side by side, and the
+    numbers. A red frame marks a row beyond the gate's p90."""
     from PIL import Image, ImageDraw
 
     row_h, pad, thumb_w, strip_w, block_w, text_w = 64, 6, 52, 150, 52, 420
@@ -901,6 +902,12 @@ def tile_sheet(rows, gate: CalibrationGate, out_path: Path) -> None:
             thumb = tile.image.convert("RGB")
             thumb.thumbnail((thumb_w, h))
             sheet.paste(thumb, (x, y))
+        elif tile.fetched and tile.method == "svg-fill" and tile.raw:
+            # An SVG tile read this run has no raster: what it shows is the fill it declares.
+            fill = hex_to_rgb(tile.raw)
+            draw.rectangle((x, y, x + thumb_w - 1, y + h - 1), fill=fill, outline=(200, 200, 200))
+            ink = (0, 0, 0) if 0.299 * fill[0] + 0.587 * fill[1] + 0.114 * fill[2] > 140 else (255, 255, 255)
+            draw.text((x + 4, y + h - 16), "svg", fill=ink)
         else:
             draw.rectangle((x, y, x + thumb_w - 1, y + h - 1), outline=(200, 200, 200))
             draw.text((x + 4, y + h // 2 - 6), "cached", fill=(150, 150, 150))

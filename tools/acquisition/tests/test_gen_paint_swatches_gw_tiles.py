@@ -646,6 +646,32 @@ def test_offline_reprojects_committed_measurements_without_a_client(world: World
     assert "gw:21-70/base/12ml: not fetched (--offline) https://tiles.test/newer.png" in world.report()["unusable"]
 
 
+def _thumb_pixel(sheet: Path, row: int) -> tuple[int, int, int]:
+    """The colour near the top of a contact-sheet row's tile thumbnail (tile_sheet's geometry: rows
+    64 px high from y=6, the thumbnail 52 px wide from x=6), clear of its label."""
+    with Image.open(sheet) as image:
+        return image.convert("RGB").getpixel((6 + 26, 6 + 64 * row + 10))
+
+
+def _near(a, b, tolerance: int = 12) -> bool:
+    return all(abs(x - y) <= tolerance for x, y in zip(a, b))
+
+
+def test_the_contact_sheet_shows_a_fetched_svg_tile_by_its_fill(world: World) -> None:
+    world.run()
+    sheet = world.tmp / "review" / f"{BRAND}-gw-tiles-dry.jpg"
+    # Both Dry tiles were fetched on this run (rows: Hexos Palesun dE00 0.00, then New Dry without a
+    # reference). Before 2026-12-20 both read "cached", like tiles carried from the committed file.
+    assert _near(_thumb_pixel(sheet, 0), (0xFF, 0xF5, 0x5A))
+    assert _near(_thumb_pixel(sheet, 1), (0x88, 0x88, 0x88))
+    next(r for r in world.releases if r["releaseKey"] == "gw:23-50/dry/12ml")["imageUrl"] = "https://tiles.test/dry-new-v2.svg"
+    world.payloads["https://tiles.test/dry-new-v2.svg"] = _svg("#777777")
+    world.write_roster()
+    assert world.run().calls == ["https://tiles.test/dry-new-v2.svg"]
+    assert _near(_thumb_pixel(sheet, 0), (255, 255, 255))  # Hexos Palesun is carried: "cached" on white
+    assert _near(_thumb_pixel(sheet, 1), (0x77, 0x77, 0x77))
+
+
 def test_a_missing_roster_leaves_the_committed_file_alone(world: World) -> None:
     world.run()
     before = world.out.read_bytes()
