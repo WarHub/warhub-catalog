@@ -3,7 +3,7 @@
 Every Citadel / Warhammer Colour product on warhammer.com leads with a TILE: a rounded square of
 the paint's colour with a 1-px dark outline, a pot outline drawn in the bottom-right corner, and on
 Tone Pro tiles a tone numeral inside the pot plus a "16+" mark bottom-left. Measured 2026-12-20 on
-the nine tiles the research saved (Base x4, Layer, Contrast x2, Shade, Tone Pro; all 1840x1900
+the eight tiles the research saved (Base x3, Layer, Contrast x2, Shade, Tone Pro; all 1840x1900
 although GW's URL path says 920x950): the tile, outline included, spans x 59..1781 and y 58..1839,
 i.e. image fractions (0.032, 0.031, 0.968, 0.968) on every one of them, inside a pure-white
 margin. The earlier quarter-resolution estimate (0.030, 0.029, 0.967, 0.966) agrees within its
