@@ -1145,7 +1145,7 @@ products:
     eanConfidence: confirmed
     gameSystems:
       - warhammer-40k
-    gameSystemsBasis: mapped
+    gameSystemsBasis: classified
     settings:
       - warhammer-40k
     settingsBasis: derived
@@ -1198,6 +1198,32 @@ products:
       - ret-radaddel:/detail/index/sArticle/24424
       - ret-radaddel:warhammer-40-000-starter-set-englisch-1
       - ret-tistaminis:warhammer-40000-starter-set
+  - id: games-workshop/60010199083
+    name: 'KILL TEAM: ARMAGEDDON (ENGLISH)'
+    manufacturer: games-workshop
+    productCode: '60010199083'
+    sku: '60010199083'
+    ean: '5011921271788'
+    eanConfidence: confirmed
+    gameSystems:
+      - kill-team
+    faction: kill-team
+    gameSystemsBasis: mapped
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
+    category: miniatures
+    categoryBasis: code
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-16'
+    priceEur: 152.0
+    url: https://www.gamenerdz.com/warhammer-40k-kill-team-armageddon-preorder
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/kill-team-armageddon-englisch-games-workshop-radaddel.webp?v=1796433751
+    evidence:
+      - mfr-gw-trade:60010199083
+      - ret-gamenerdz:/warhammer-40k-kill-team-armageddon-preorder
+      - ret-radaddel:kill-team-armageddon-englisch
   - id: games-workshop/60010199084
     name: 'KILL TEAM: EXODITE (ENGLISH)'
     manufacturer: games-workshop
@@ -1442,15 +1468,16 @@ products:
     evidence:
       - mfr-gw-trade:60010211001
   - id: games-workshop/60010213001
-    name: 'Warhammer Age of Sigmar: Ogor Mawtribes Army Set'
+    name: OGOR MAWTRIBES ARMY SET (ENGLISH)
     manufacturer: games-workshop
     productCode: '60010213001'
-    sku: GWS95-22
+    sku: '60010213001'
     ean: '5011921266685'
     eanConfidence: confirmed
     gameSystems:
       - age-of-sigmar
-    gameSystemsBasis: code
+    faction: grand-alliance-destruction
+    gameSystemsBasis: mapped
     settings:
       - age-of-sigmar
     settingsBasis: derived
@@ -1464,6 +1491,7 @@ products:
     url: https://www.gamenerdz.com/warhammer-age-of-sigmar-ogor-mawtribes-army-set
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/https___trade.games-workshop.com_assets_2026_07_60010213001_engOgorMawtribes01.jpg?v=1784279612
     evidence:
+      - mfr-gw-trade:60010213001
       - ret-gamenerdz:/warhammer-age-of-sigmar-ogor-mawtribes-army-set
       - ret-goblingaming:ogor-mawtribes-army-set
       - ret-tistaminis:ogor-mawtribes-army-set-pre-order
@@ -1623,7 +1651,7 @@ products:
     settingsBasis: derived
     category: miniatures
     categoryBasis: code
-    status: discontinued
+    status: current
     firstSeen: '2026-07-23'
     evidence:
       - mfr-gw-trade:60010299025
@@ -2813,7 +2841,7 @@ products:
     gameSystems:
       - warhammer-underworlds
     faction: warhammer-underworlds
-    gameSystemsBasis: code
+    gameSystemsBasis: mapped
     settings:
       - age-of-sigmar
     settingsBasis: derived
@@ -2845,7 +2873,7 @@ products:
     gameSystems:
       - warhammer-underworlds
     faction: warhammer-underworlds
-    gameSystemsBasis: code
+    gameSystemsBasis: mapped
     settings:
       - age-of-sigmar
     settingsBasis: derived
@@ -2936,7 +2964,7 @@ products:
     settingsBasis: derived
     category: miniatures
     categoryBasis: code
-    status: current
+    status: discontinued
     firstSeen: '2026-07-23'
     evidence:
       - mfr-gw-trade:60010999005
@@ -3080,7 +3108,7 @@ products:
     eanConfidence: confirmed
     gameSystems:
       - middle-earth
-    gameSystemsBasis: code
+    gameSystemsBasis: mapped
     settings:
       - middle-earth
     settingsBasis: derived
@@ -4872,7 +4900,7 @@ products:
     gameSystems:
       - warhammer-40k
     faction: space-marines
-    gameSystemsBasis: classified
+    gameSystemsBasis: mapped
     settings:
       - warhammer-40k
     settingsBasis: derived
@@ -4905,7 +4933,7 @@ products:
     gameSystems:
       - warhammer-40k
     faction: space-marines
-    gameSystemsBasis: classified
+    gameSystemsBasis: mapped
     settings:
       - warhammer-40k
     settingsBasis: derived
@@ -4936,7 +4964,7 @@ products:
     gameSystems:
       - warhammer-40k
     faction: space-marines
-    gameSystemsBasis: classified
+    gameSystemsBasis: mapped
     settings:
       - warhammer-40k
     settingsBasis: derived
@@ -4967,7 +4995,7 @@ products:
     gameSystems:
       - warhammer-40k
     faction: space-marines
-    gameSystemsBasis: classified
+    gameSystemsBasis: mapped
     settings:
       - warhammer-40k
     settingsBasis: derived
@@ -4998,7 +5026,7 @@ products:
     gameSystems:
       - warhammer-40k
     faction: space-marines
-    gameSystemsBasis: classified
+    gameSystemsBasis: mapped
     settings:
       - warhammer-40k
     settingsBasis: derived
@@ -5407,8 +5435,8 @@ products:
     eanConfidence: confirmed
     gameSystems:
       - warhammer-40k
-    faction: chaos
-    gameSystemsBasis: classified
+    faction: armies-of-chaos
+    gameSystemsBasis: mapped
     settings:
       - warhammer-40k
     settingsBasis: derived
@@ -5437,8 +5465,8 @@ products:
     eanConfidence: confirmed
     gameSystems:
       - warhammer-40k
-    faction: chaos
-    gameSystemsBasis: classified
+    faction: armies-of-chaos
+    gameSystemsBasis: mapped
     settings:
       - warhammer-40k
     settingsBasis: derived
@@ -5468,8 +5496,8 @@ products:
     eanConfidence: confirmed
     gameSystems:
       - warhammer-40k
-    faction: chaos
-    gameSystemsBasis: classified
+    faction: armies-of-chaos
+    gameSystemsBasis: mapped
     settings:
       - warhammer-40k
     settingsBasis: derived
@@ -5499,8 +5527,8 @@ products:
     eanConfidence: confirmed
     gameSystems:
       - warhammer-40k
-    faction: chaos
-    gameSystemsBasis: classified
+    faction: armies-of-chaos
+    gameSystemsBasis: mapped
     settings:
       - warhammer-40k
     settingsBasis: derived
@@ -5530,8 +5558,8 @@ products:
     eanConfidence: confirmed
     gameSystems:
       - warhammer-40k
-    faction: chaos
-    gameSystemsBasis: classified
+    faction: armies-of-chaos
+    gameSystemsBasis: mapped
     settings:
       - warhammer-40k
     settingsBasis: derived
@@ -5561,8 +5589,8 @@ products:
     eanConfidence: confirmed
     gameSystems:
       - warhammer-40k
-    faction: chaos
-    gameSystemsBasis: classified
+    faction: armies-of-chaos
+    gameSystemsBasis: mapped
     settings:
       - warhammer-40k
     settingsBasis: derived
@@ -5796,7 +5824,7 @@ products:
     gameSystems:
       - warhammer-40k
     faction: aeldari
-    gameSystemsBasis: classified
+    gameSystemsBasis: mapped
     settings:
       - warhammer-40k
     settingsBasis: derived
@@ -5961,7 +5989,7 @@ products:
     gameSystems:
       - warhammer-40k
     faction: armies-of-the-imperium
-    gameSystemsBasis: classified
+    gameSystemsBasis: mapped
     settings:
       - warhammer-40k
     settingsBasis: derived
@@ -6090,7 +6118,7 @@ products:
     gameSystems:
       - warhammer-40k
     faction: tyranids
-    gameSystemsBasis: classified
+    gameSystemsBasis: mapped
     settings:
       - warhammer-40k
     settingsBasis: derived
@@ -6178,7 +6206,7 @@ products:
     gameSystems:
       - warhammer-40k
     faction: space-marines
-    gameSystemsBasis: classified
+    gameSystemsBasis: mapped
     settings:
       - warhammer-40k
     settingsBasis: derived
@@ -6405,7 +6433,7 @@ products:
     gameSystems:
       - warhammer-40k
     faction: armies-of-the-imperium
-    gameSystemsBasis: classified
+    gameSystemsBasis: mapped
     settings:
       - warhammer-40k
     settingsBasis: derived
@@ -6438,7 +6466,7 @@ products:
     gameSystems:
       - warhammer-40k
     faction: armies-of-the-imperium
-    gameSystemsBasis: classified
+    gameSystemsBasis: mapped
     settings:
       - warhammer-40k
     settingsBasis: derived
@@ -6470,7 +6498,7 @@ products:
     gameSystems:
       - warhammer-40k
     faction: armies-of-the-imperium
-    gameSystemsBasis: classified
+    gameSystemsBasis: mapped
     settings:
       - warhammer-40k
     settingsBasis: derived
@@ -6501,7 +6529,7 @@ products:
     gameSystems:
       - warhammer-40k
     faction: armies-of-the-imperium
-    gameSystemsBasis: classified
+    gameSystemsBasis: mapped
     settings:
       - warhammer-40k
     settingsBasis: derived
@@ -6647,7 +6675,7 @@ products:
     gameSystems:
       - warhammer-40k
     faction: necrons
-    gameSystemsBasis: classified
+    gameSystemsBasis: mapped
     settings:
       - warhammer-40k
     settingsBasis: derived
@@ -6797,7 +6825,7 @@ products:
     gameSystems:
       - warhammer-40k
     faction: drukhari
-    gameSystemsBasis: classified
+    gameSystemsBasis: mapped
     settings:
       - warhammer-40k
     settingsBasis: derived
@@ -6969,7 +6997,7 @@ products:
     gameSystems:
       - warhammer-40k
     faction: tau-empire
-    gameSystemsBasis: classified
+    gameSystemsBasis: mapped
     settings:
       - warhammer-40k
     settingsBasis: derived
@@ -7139,7 +7167,8 @@ products:
     eanConfidence: confirmed
     gameSystems:
       - warhammer-40k
-    gameSystemsBasis: classified
+    faction: armies-of-the-imperium
+    gameSystemsBasis: mapped
     settings:
       - warhammer-40k
     settingsBasis: derived
@@ -7234,7 +7263,7 @@ products:
     gameSystems:
       - warhammer-40k
     faction: genestealer-cults
-    gameSystemsBasis: classified
+    gameSystemsBasis: mapped
     settings:
       - warhammer-40k
     settingsBasis: derived
@@ -7284,7 +7313,7 @@ products:
     gameSystems:
       - warhammer-40k
     faction: leagues-of-votann
-    gameSystemsBasis: classified
+    gameSystemsBasis: mapped
     settings:
       - warhammer-40k
     settingsBasis: derived
@@ -7818,7 +7847,7 @@ products:
     gameSystems:
       - age-of-sigmar
     faction: grand-alliance-chaos
-    gameSystemsBasis: classified
+    gameSystemsBasis: mapped
     settings:
       - age-of-sigmar
     settingsBasis: derived
@@ -7851,7 +7880,7 @@ products:
     gameSystems:
       - age-of-sigmar
     faction: grand-alliance-chaos
-    gameSystemsBasis: classified
+    gameSystemsBasis: mapped
     settings:
       - age-of-sigmar
     settingsBasis: derived
@@ -7883,7 +7912,7 @@ products:
     gameSystems:
       - age-of-sigmar
     faction: grand-alliance-chaos
-    gameSystemsBasis: classified
+    gameSystemsBasis: mapped
     settings:
       - age-of-sigmar
     settingsBasis: derived
@@ -7906,16 +7935,16 @@ products:
       - ret-radaddel:maggotkin-of-nurgle-battletome-englisch
       - ret-tistaminis:battletome-maggotkin-of-nurgle-pre-order-1
   - id: games-workshop/60030201033
-    name: 'Warhammer Age of Sigmar: Disciples of Tzeentch - Chaos Battletome (4th Edition)'
+    name: 'Battletome: Disciples Of Tzeentch Eng'
     manufacturer: games-workshop
     productCode: '60030201033'
-    sku: GWS83-45-4E
+    sku: '60030201033'
     ean: '9781804577110'
     eanConfidence: confirmed
     gameSystems:
       - age-of-sigmar
     faction: grand-alliance-chaos
-    gameSystemsBasis: classified
+    gameSystemsBasis: mapped
     settings:
       - age-of-sigmar
     settingsBasis: derived
@@ -7930,13 +7959,14 @@ products:
     url: https://www.gamenerdz.com/warhammer-age-of-sigmar-disciples-of-tzeentch-chaos-battletome-4th-edition
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/60030201033_ENGDoTHBBattletome1.jpg?v=1770396643
     evidence:
+      - mfr-gw-trade:60030201033
       - ret-gamenerdz:/warhammer-age-of-sigmar-disciples-of-tzeentch-chaos-battletome-4th-edition
       - ret-goblingaming:battletome-disciples-of-tzeentch
       - ret-radaddel:/disciples-of-tzeentch-battletome-englisch
       - ret-radaddel:disciples-of-tzeentch-battletome-englisch
       - ret-tistaminis:battletome-disciples-of-tzeentch-pre-order
   - id: games-workshop/60030201034
-    name: 'Battletome: Hedonites of Slaanesh'
+    name: 'BATTLETOME: HEDONITES OF SLAANESH (ENG)'
     manufacturer: games-workshop
     productCode: '60030201034'
     sku: '60030201034'
@@ -7945,7 +7975,7 @@ products:
     gameSystems:
       - age-of-sigmar
     faction: grand-alliance-chaos
-    gameSystemsBasis: classified
+    gameSystemsBasis: mapped
     settings:
       - age-of-sigmar
     settingsBasis: derived
@@ -7960,6 +7990,7 @@ products:
     url: https://www.goblingaming.co.uk/products/battletome-hedonites-of-slaanesh
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/https___trade.games-workshop.com_assets_2026_06_60030201034_ENGHedonitesOfSlaaneshBattletome01.jpg?v=1781876766
     evidence:
+      - mfr-gw-trade:60030201034
       - ret-goblingaming:battletome-hedonites-of-slaanesh
       - ret-radaddel:/hedonites-of-slaanesh-battletome-englisch
       - ret-radaddel:hedonites-of-slaanesh-battletome-englisch
@@ -7995,7 +8026,7 @@ products:
     gameSystems:
       - age-of-sigmar
     faction: grand-alliance-order
-    gameSystemsBasis: classified
+    gameSystemsBasis: mapped
     settings:
       - age-of-sigmar
     settingsBasis: derived
@@ -8108,7 +8139,7 @@ products:
     gameSystems:
       - age-of-sigmar
     faction: grand-alliance-order
-    gameSystemsBasis: classified
+    gameSystemsBasis: mapped
     settings:
       - age-of-sigmar
     settingsBasis: derived
@@ -8249,7 +8280,7 @@ products:
     gameSystems:
       - age-of-sigmar
     faction: grand-alliance-order
-    gameSystemsBasis: classified
+    gameSystemsBasis: mapped
     settings:
       - age-of-sigmar
     settingsBasis: derived
@@ -8337,8 +8368,8 @@ products:
     eanConfidence: confirmed
     gameSystems:
       - age-of-sigmar
-    faction: skaven
-    gameSystemsBasis: classified
+    faction: grand-alliance-chaos
+    gameSystemsBasis: mapped
     settings:
       - age-of-sigmar
     settingsBasis: derived
@@ -8580,7 +8611,8 @@ products:
     eanConfidence: confirmed
     gameSystems:
       - age-of-sigmar
-    gameSystemsBasis: classified
+    faction: grand-alliance-death
+    gameSystemsBasis: mapped
     settings:
       - age-of-sigmar
     settingsBasis: derived
@@ -8611,7 +8643,8 @@ products:
     eanConfidence: confirmed
     gameSystems:
       - age-of-sigmar
-    gameSystemsBasis: classified
+    faction: grand-alliance-death
+    gameSystemsBasis: mapped
     settings:
       - age-of-sigmar
     settingsBasis: derived
@@ -8641,7 +8674,8 @@ products:
     eanConfidence: confirmed
     gameSystems:
       - age-of-sigmar
-    gameSystemsBasis: classified
+    faction: grand-alliance-death
+    gameSystemsBasis: mapped
     settings:
       - age-of-sigmar
     settingsBasis: derived
@@ -8672,7 +8706,8 @@ products:
     eanConfidence: confirmed
     gameSystems:
       - age-of-sigmar
-    gameSystemsBasis: classified
+    faction: grand-alliance-death
+    gameSystemsBasis: mapped
     settings:
       - age-of-sigmar
     settingsBasis: derived
@@ -8947,7 +8982,8 @@ products:
     eanConfidence: confirmed
     gameSystems:
       - age-of-sigmar
-    gameSystemsBasis: classified
+    faction: grand-alliance-destruction
+    gameSystemsBasis: mapped
     settings:
       - age-of-sigmar
     settingsBasis: derived
@@ -9044,15 +9080,16 @@ products:
       - ret-radaddel:/lumineth-realm-lords-battletome-2.-edition-englisch
       - ret-radaddel:lumineth-realm-lords-battletome-2-edition-englisch
   - id: games-workshop/60030210012
-    name: 'Warhammer Age of Sigmar: Lumineth Realm-Lords - Order Battletome (4th Edition)'
+    name: 'Battletome: Lumineth Realmlords (Eng)'
     manufacturer: games-workshop
     productCode: '60030210012'
-    sku: GWS87-04-4E
+    sku: '60030210012'
     ean: '9781804577035'
     eanConfidence: confirmed
     gameSystems:
       - age-of-sigmar
-    gameSystemsBasis: classified
+    faction: grand-alliance-order
+    gameSystemsBasis: mapped
     settings:
       - age-of-sigmar
     settingsBasis: derived
@@ -9067,6 +9104,7 @@ products:
     url: https://www.gamenerdz.com/warhammer-age-of-sigmar-lumineth-realm-lords-order-battletome-4th-edition
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/60030210012_engLuminethRealmlordsBattletome01.jpg?v=1770396595
     evidence:
+      - mfr-gw-trade:60030210012
       - ret-gamenerdz:/warhammer-age-of-sigmar-lumineth-realm-lords-order-battletome-4th-edition
       - ret-goblingaming:battletome-lumineth-realmlords
       - ret-radaddel:/lumineth-realm-lords-battletome-englisch
@@ -9170,7 +9208,8 @@ products:
     eanConfidence: confirmed
     gameSystems:
       - age-of-sigmar
-    gameSystemsBasis: classified
+    faction: grand-alliance-order
+    gameSystemsBasis: mapped
     settings:
       - age-of-sigmar
     settingsBasis: derived
@@ -9422,8 +9461,8 @@ products:
     eanConfidence: confirmed
     gameSystems:
       - age-of-sigmar
-    faction: stormcast-eternals
-    gameSystemsBasis: classified
+    faction: grand-alliance-order
+    gameSystemsBasis: mapped
     settings:
       - age-of-sigmar
     settingsBasis: derived
@@ -9495,7 +9534,8 @@ products:
     eanConfidence: confirmed
     gameSystems:
       - age-of-sigmar
-    gameSystemsBasis: classified
+    faction: grand-alliance-order
+    gameSystemsBasis: mapped
     settings:
       - age-of-sigmar
     settingsBasis: derived

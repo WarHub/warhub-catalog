@@ -309,7 +309,7 @@ products:
     eanConfidence: confirmed
     gameSystems:
       - kill-team
-    faction: kill-team
+    faction: space-marines
     gameSystemsBasis: override
     settings:
       - warhammer-40k
@@ -1281,7 +1281,8 @@ products:
     eanConfidence: confirmed
     gameSystems:
       - kill-team
-    gameSystemsBasis: code
+    faction: aeldari
+    gameSystemsBasis: mapped
     settings:
       - warhammer-40k
     settingsBasis: derived
@@ -1349,7 +1350,8 @@ products:
     eanConfidence: confirmed
     gameSystems:
       - kill-team
-    gameSystemsBasis: code
+    faction: armies-of-the-imperium
+    gameSystemsBasis: mapped
     settings:
       - warhammer-40k
     settingsBasis: derived
@@ -1404,7 +1406,8 @@ products:
     eanConfidence: confirmed
     gameSystems:
       - kill-team
-    gameSystemsBasis: code
+    faction: armies-of-the-imperium
+    gameSystemsBasis: mapped
     settings:
       - warhammer-40k
     settingsBasis: derived
@@ -1966,7 +1969,8 @@ products:
     eanConfidence: confirmed
     gameSystems:
       - kill-team
-    gameSystemsBasis: code
+    faction: armies-of-the-imperium
+    gameSystemsBasis: mapped
     settings:
       - warhammer-40k
     settingsBasis: derived
@@ -2123,7 +2127,8 @@ products:
     eanConfidence: confirmed
     gameSystems:
       - kill-team
-    gameSystemsBasis: code
+    faction: necrons
+    gameSystemsBasis: mapped
     settings:
       - warhammer-40k
     settingsBasis: derived
@@ -2287,7 +2292,7 @@ products:
     eanConfidence: confirmed
     gameSystems:
       - kill-team
-    faction: kill-team
+    faction: drukhari
     gameSystemsBasis: override
     settings:
       - warhammer-40k
@@ -2381,7 +2386,7 @@ products:
     eanConfidence: confirmed
     gameSystems:
       - kill-team
-    faction: kill-team
+    faction: tau-empire
     gameSystemsBasis: override
     settings:
       - warhammer-40k
@@ -2686,8 +2691,8 @@ products:
     eanConfidence: confirmed
     gameSystems:
       - kill-team
-    faction: kill-team
-    gameSystemsBasis: code
+    faction: genestealer-cults
+    gameSystemsBasis: mapped
     settings:
       - warhammer-40k
     settingsBasis: derived
@@ -2763,7 +2768,7 @@ products:
     eanConfidence: confirmed
     gameSystems:
       - kill-team
-    faction: kill-team
+    faction: leagues-of-votann
     gameSystemsBasis: override
     settings:
       - warhammer-40k
@@ -2794,7 +2799,7 @@ products:
     eanConfidence: confirmed
     gameSystems:
       - kill-team
-    faction: kill-team
+    faction: leagues-of-votann
     gameSystemsBasis: override
     settings:
       - warhammer-40k
@@ -3491,8 +3496,8 @@ products:
     eanConfidence: confirmed
     gameSystems:
       - age-of-sigmar
-    faction: armies-of-chaos
-    gameSystemsBasis: classified
+    faction: grand-alliance-chaos
+    gameSystemsBasis: mapped
     settings:
       - age-of-sigmar
     settingsBasis: derived
@@ -3544,15 +3549,16 @@ products:
       - ret-radaddel:blades-of-khorne-warscroll-cards-englisch
       - ret-tistaminis:warscroll-cards-blades-of-khorne-pre-order
   - id: games-workshop/60050201014
-    name: 'Warhammer Age of Sigmar: Disciples of Tzeentch - Warscroll Cards (4th Edition)'
+    name: 'Warscroll Cards: Disciples  Tzeentch Eng'
     manufacturer: games-workshop
     productCode: '60050201014'
-    sku: GWS83-46
+    sku: '60050201014'
     ean: '5011921269877'
     eanConfidence: confirmed
     gameSystems:
       - age-of-sigmar
-    gameSystemsBasis: classified
+    faction: grand-alliance-chaos
+    gameSystemsBasis: mapped
     settings:
       - age-of-sigmar
     settingsBasis: derived
@@ -3567,6 +3573,7 @@ products:
     url: https://www.gamenerdz.com/warhammer-age-of-sigmar-disciples-of-tzeentch-warscroll-cards-4th-edition
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/60050201014_ENGDisciplesofTzeentchWarscrolls4.jpg?v=1770396640
     evidence:
+      - mfr-gw-trade:60050201014
       - ret-gamenerdz:/warhammer-age-of-sigmar-disciples-of-tzeentch-warscroll-cards-4th-edition
       - ret-goblingaming:warscroll-cards-disciples-of-tzeentch
       - ret-radaddel:/detail/index/sArticle/23400
@@ -3602,7 +3609,7 @@ products:
       - ret-radaddel:maggotkin-of-nurgle-warscrolls-englisch
       - ret-tistaminis:warscrolls-maggotkin-of-nurgle-pre-order
   - id: games-workshop/60050201016
-    name: 'Warscroll Cards: Hedonites of Slaanesh'
+    name: 'W/S CARDS: HEDONITES OF SLAANESH (ENG)'
     manufacturer: games-workshop
     productCode: '60050201016'
     sku: '60050201016'
@@ -3610,7 +3617,8 @@ products:
     eanConfidence: confirmed
     gameSystems:
       - age-of-sigmar
-    gameSystemsBasis: classified
+    faction: grand-alliance-chaos
+    gameSystemsBasis: mapped
     settings:
       - age-of-sigmar
     settingsBasis: derived
@@ -3625,6 +3633,7 @@ products:
     url: https://www.goblingaming.co.uk/products/warscroll-cards-hedonites-of-slaanesh
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/https___trade.games-workshop.com_assets_2026_06_60050201016_ENGHedonitesOfSlaaneshWarscrollCards01.jpg?v=1781876876
     evidence:
+      - mfr-gw-trade:60050201016
       - ret-goblingaming:warscroll-cards-hedonites-of-slaanesh
       - ret-radaddel:/hedonites-of-slaanesh-warscroll-cards-englisch
       - ret-radaddel:hedonites-of-slaanesh-warscroll-cards-englisch
@@ -3638,7 +3647,8 @@ products:
     eanConfidence: confirmed
     gameSystems:
       - age-of-sigmar
-    gameSystemsBasis: classified
+    faction: grand-alliance-order
+    gameSystemsBasis: mapped
     settings:
       - age-of-sigmar
     settingsBasis: derived
@@ -3850,7 +3860,8 @@ products:
     eanConfidence: confirmed
     gameSystems:
       - age-of-sigmar
-    gameSystemsBasis: classified
+    faction: grand-alliance-order
+    gameSystemsBasis: mapped
     settings:
       - age-of-sigmar
     settingsBasis: derived
@@ -4261,7 +4272,8 @@ products:
     eanConfidence: confirmed
     gameSystems:
       - age-of-sigmar
-    gameSystemsBasis: classified
+    faction: grand-alliance-order
+    gameSystemsBasis: mapped
     settings:
       - age-of-sigmar
     settingsBasis: derived
@@ -4524,15 +4536,16 @@ products:
       - ret-radaddel:lumineth-realm-lords-faction-packenglisch
       - ret-tistaminis:faction-pack-lumineth-realm-lords
   - id: games-workshop/60050210005
-    name: 'Warhammer Age of Sigmar: Lumineth Realm-Lords - Warscroll Cards (4th Edition)'
+    name: 'Warscroll Cards: Lumineth Realmlords Eng'
     manufacturer: games-workshop
     productCode: '60050210005'
-    sku: GWS87-03-4E
+    sku: '60050210005'
     ean: '5011921254002'
     eanConfidence: confirmed
     gameSystems:
       - age-of-sigmar
-    gameSystemsBasis: classified
+    faction: grand-alliance-order
+    gameSystemsBasis: mapped
     settings:
       - age-of-sigmar
     settingsBasis: derived
@@ -4547,6 +4560,7 @@ products:
     url: https://www.gamenerdz.com/warhammer-age-of-sigmar-lumineth-realm-lords-warscroll-cards-4th-edition
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/60050210005_engLuminethRealmlordsWarscrollCards03.jpg?v=1770396592
     evidence:
+      - mfr-gw-trade:60050210005
       - ret-gamenerdz:/warhammer-age-of-sigmar-lumineth-realm-lords-warscroll-cards-4th-edition
       - ret-goblingaming:warscroll-cards-lumineth-realmlords
       - ret-radaddel:/lumineth-realm-lords-warscroll-cards-englisch
@@ -4610,7 +4624,8 @@ products:
     eanConfidence: confirmed
     gameSystems:
       - age-of-sigmar
-    gameSystemsBasis: classified
+    faction: grand-alliance-order
+    gameSystemsBasis: mapped
     settings:
       - age-of-sigmar
     settingsBasis: derived
@@ -4892,7 +4907,8 @@ products:
     eanConfidence: confirmed
     gameSystems:
       - age-of-sigmar
-    gameSystemsBasis: classified
+    faction: grand-alliance-destruction
+    gameSystemsBasis: mapped
     settings:
       - age-of-sigmar
     settingsBasis: derived
@@ -4995,7 +5011,7 @@ products:
     settingsBasis: derived
     category: game-accessory
     categoryBasis: code
-    status: discontinued
+    status: current
     firstSeen: '2026-07-23'
     evidence:
       - mfr-gw-trade:60050599003
@@ -5798,7 +5814,7 @@ products:
     gameSystems:
       - warhammer-underworlds
     faction: warhammer-underworlds
-    gameSystemsBasis: code
+    gameSystemsBasis: mapped
     settings:
       - age-of-sigmar
     settingsBasis: derived
@@ -5829,7 +5845,7 @@ products:
     gameSystems:
       - warhammer-underworlds
     faction: warhammer-underworlds
-    gameSystemsBasis: code
+    gameSystemsBasis: mapped
     settings:
       - age-of-sigmar
     settingsBasis: derived
@@ -5860,7 +5876,7 @@ products:
     gameSystems:
       - warhammer-underworlds
     faction: warhammer-underworlds
-    gameSystemsBasis: code
+    gameSystemsBasis: mapped
     settings:
       - age-of-sigmar
     settingsBasis: derived
@@ -5891,7 +5907,7 @@ products:
     gameSystems:
       - warhammer-underworlds
     faction: warhammer-underworlds
-    gameSystemsBasis: code
+    gameSystemsBasis: mapped
     settings:
       - age-of-sigmar
     settingsBasis: derived
@@ -5942,7 +5958,7 @@ products:
     gameSystems:
       - warhammer-underworlds
     faction: warhammer-underworlds
-    gameSystemsBasis: code
+    gameSystemsBasis: mapped
     settings:
       - age-of-sigmar
     settingsBasis: derived
@@ -5973,7 +5989,7 @@ products:
     gameSystems:
       - warhammer-underworlds
     faction: warhammer-underworlds
-    gameSystemsBasis: code
+    gameSystemsBasis: mapped
     settings:
       - age-of-sigmar
     settingsBasis: derived
