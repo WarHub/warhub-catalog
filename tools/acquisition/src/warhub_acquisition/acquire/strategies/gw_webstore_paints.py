@@ -1,63 +1,36 @@
-"""GW webstore paint strategy: Citadel pot sizes, ranges and product codes from GW itself.
+"""GW storefront paint strategy: what Games Workshop sells as paint today, in GW's own words.
 
-Registered as `STRATEGIES["gw-webstore-paints"]`. Games Workshop's own storefront is the only
-place the MANUFACTURER states, for the brand that dominates this catalog, a paint's pot size,
-its range, its colour family and -- the reason this source is worth having at all -- GW's own
-product code for it.
-
-**Why this exists.** `data/paints/barcodes/citadel-colour.yaml` is built by
-`scripts/gen_paint_barcodes.py`, which has to reach the paint catalog from `mfr-gw-trade` by
-scrubbing a trade description ("BASE: ABADDON BLACK (12ML) (6-PACK)") into a name and matching it
-against the catalog's own names -- because the paint catalog carries no product code. This source
-publishes GW's retail name, GW's range, GW's pot size and GW's 11-digit product code as ONE
-record, so that reach can be made on GW's own fields instead of on a scrubbed string.
-
-Sizing the prize honestly, because it is smaller than it looks: of the 297 catalog paints that
-bridge reaches today, only 6 need its 0.86-cutoff `difflib` fallback at all -- the other 291 are
-exact name matches. The fuzzy match is not the weak link it appears to be, and the section below
-measures what this source does and does not fix.
+Registered as `STRATEGIES["gw-webstore-paints"]`. warhammer.com is the only place the
+MANUFACTURER states, for the brand that dominates this catalog, which paints are on sale now,
+their retail names, their range, their colour family, their pot size and the Tone Pro group and
+tone of each pot. GW's trade workbooks (`mfr-gw-trade`) carry the codes, barcodes and dated
+register events; this source carries the shop window. `scripts/gen_gw_paint_roster.py` reads
+both to write the GW paint rosters (`data/paints/rosters/`): it takes names, colour families,
+Tone Pro group/tone, volumes and tiles from here, and reads `missStreak` as "is GW still
+listing it". The source runs weekly in catalog-acquire.yml, in a group of its own with a detail
+budget.
 
 ## Two phases, deliberately asymmetric in cost
 
-**Roster (Algolia).** GW's storefront search index carries `productType:paint` as a first-class
-facet -- 331 paints in 8 `paintType` ranges (live 2026-08-01). The whole population costs four
-requests. Reuses `mfr-gw-algolia`'s public search-only credentials and index (same app, same
-index, different facet) rather than duplicating the key.
+**Roster (Algolia, one request).** GW's storefront search index carries `productType:paint` as
+a first-class facet: 477 paints in 9 `paintType` ranges on 2026-12-19 (Tone Pro 152, Layer 92,
+Contrast 58, Base 57, Air 45, Dry 23, Technical 22, Shade 19, Spray 11). One POST to Algolia's
+multiple-queries endpoint asks two questions under the same filter: a census (`hitsPerPage=0`,
+nbHits plus the counts of four facets) and the roster itself (all hits as one page of 1000,
+the most plain pagination can return). Reuses `mfr-gw-algolia`'s public search-only credentials
+and index rather than duplicating the key.
 
-Every hit carries `sku`/`objectID` shaped `prod<internal id>-<11-digit GW product code>` -- the
-trailing segment IS the `pimKey` GW's own product record reports, verified equal on the
-`_next/data` record for all 331. This is the join key, and it is 331/331.
+Every hit carries `sku`/`objectID` shaped `<listing>-<11-digit GW product code>`: `prod<n>-` on
+the older listings, `Paint-<n>-` on the 152 Tone Pro and Tech Pro ones. The trailing code IS the
+`pimKey` GW's own product record reports, and it is this source's `sku`. The part before it is
+the LISTING, which survives a re-code: Kroak Green was `prod4960241-99189953041` on 2026-08-01
+and is `prod4960241-99189953062` on 2026-12-19, same slug. It is emitted as `hints.listingKey`.
 
-**How far that join actually reaches, measured 2026-08-01 -- read this before assuming it
-replaces the name match.** Only 191/331 (57.7%) of these codes appear in `mfr-gw-trade` at all,
-and the failure is not random, it is per-range:
-
-    Contrast 61/61   Air 45/45   Dry 23/23   Technical 21/21   Spray 12/12   Shade 16/19
-    Base      8/57 (14.0%)       Layer 5/93 (5.4%)
-
-GW's trade register and GW's storefront disagree about the product code for Base and Layer
-specifically (e.g. Base: Averland Sunset is `99189950265` here and `99189950208` there, and every
-trade paint row is a `(6-PACK)` trade unit). So this source does NOT let the barcode bridge drop
-its name match; on the six ranges above it can, on Base/Layer it cannot. What it does supply for
-Base/Layer is GW's CURRENT code for paints the trade register only knows under an older one --
-which is new information, not a redundant copy.
-
-Net effect on `data/paints/barcodes/citadel-colour.yaml` if bridged today: +3 paints
-(Mechanicus Standard Grey in Air and Spray, Mortarion Green Clear in Air -- all three present in
-the trade evidence but missed by the name scrub), against 297 the existing bridge already
-reaches. A real gain, a small one. No bridge is wired up in this commit for exactly that reason.
-
-**Detail (`_next/data`, budgeted).** The per-product record adds two things Algolia does not
-carry: GW's explicit `"Pot size: 12ml"` / `"Can size: 400ml"` spec line, and `productLaunchDate`.
-It costs ~370KB per product (the response embeds the whole site nav), so it is a budgeted,
-cursor-cached queue -- a parsed slug is never re-fetched, exactly like `mr_hobby`.
-
-Measured over all 331 paints (full live sweep, 2026-08-01), this phase is worth much less than it
-looks and the honest accounting is: `productLaunchDate` 331/331, but a features[] size only
-159/331, which is a mere +2 volumes over what the image filenames already give (296/331 -> union
-298/331). Its real value is therefore launch dates plus CORROBORATION -- on the 157 paints where
-both speak they agree 157/157, zero conflicts, which is what licenses the image fallback below.
-Run it with a budget; a full detail sweep moves ~120MB for those two extra volumes.
+**Detail (`_next/data`, budgeted).** The per-product record adds what Algolia does not carry:
+GW's features list (`"Pot size: 12ml"`, `"Can size: 400ml"`, the Tone Pro `"... in a 12ml
+pot"`) and `productLaunchDate`. It costs 417-456 KB per product (measured on three records,
+2026-12-19: the response embeds the whole site nav), so it is a budgeted, cursor-cached queue.
+A record is fetched once and fetched again only when its listing changes (see Refresh).
 
 ## The access mechanics, each of which independently makes this look impossible
 
@@ -68,67 +41,119 @@ Run it with a budget; a full detail sweep moves ~120MB for those two extra volum
 2. **The JSON route is NOT walled.** `GET /_next/data/<buildId>/en-GB/shop/<slug>.json` returns
    200 with the full commercetools record to plain httpx with *no* headers at all -- no UA, no
    cookie, no session. `robots.txt` is `Allow: /` with only `/*/cart` and `/*?search*`
-   disallowed, so both this and the Algolia index are permitted (the advertised sitemap.xml
-   404s).
+   disallowed, so both this and the Algolia index are permitted.
 3. **`buildId` rotates and cannot be read from any page**, because of (1). It IS recoverable:
    a `_next/data` request carrying a deliberately invalid buildId 404s with Next.js's own error
    page, and THAT page embeds the current `buildId`. `_discover_build_id` does exactly that, once
-   per run, via the client's `allow_statuses` opt-out. A wrong buildId 404s every detail fetch,
-   so it is never pinned in the descriptor.
+   per run that has details to fetch, via the client's `allow_statuses` opt-out. A wrong buildId
+   404s every detail fetch, so it is never pinned in the descriptor.
 
-## Sizes: two GW assertions, features first
+## What an observation says
 
-`features[]` is authoritative when present, and is the only place a spray can states 400ml. When
-it is silent the size is taken from GW's own CDN image filename
-(`..._TECHNICAL_NIHILAKH_OXIDE_12ML.jpg`) -- still GW's own assertion about its own product, not
-an inference, but a weaker one, so `hints.volumeSource` records which of the two spoke.
+`key` is `mfr-gw-webstore-paints:<pimKey>`, `sku` the pimKey, `name` GW's storefront name with
+whitespace collapsed (GW ships "Shade:  Kroak Green"), plus `url`, `imageUrl` (the first tile),
+`priceGbp` and `availability` (through `mfr-gw-algolia`'s own reader: two sources over one index
+must not disagree about "in stock"). No barcode: the index has none. Hints:
 
-Measured over all 331 (2026-08-01): features 159, image 296, union 298 (90.0%), and where both
-speak they agree 157/157 with ZERO conflicts. The 33 that state no size anywhere are the 23 Dry
-paints and 10 of the 12 sprays -- their tiles are SVG placeholders with no size in the filename
-and their spec block omits the line. They are emitted with NO volume. Every Dry paint is in fact
-a 12ml pot and every spray a 400ml can, but this source will not say so: that is catalog
-knowledge, not something GW asserts here, and inventing it is exactly what the pipeline forbids.
+- `category: paint`; `line` = GW's first `paintType`; `lines` = every `paintType`, sorted, on
+  every row GW gives one (all 477 on 2026-12-19). The two Tech Pro mediums are
+  `[Technical, Tone Pro]`, which is how a reader finds them in the Tone Pro line.
+- `colourFamily` = `paintColourRange`, verbatim. Absent on 7 of 477 (2026-12-19): the four
+  media, Ardcoat, Stormshield and Air Caste Thinner -- the colourless items. It is per pot:
+  Tone Pro: Blackstone Void 1 is Black and Blackstone Void 5 is White.
+- `toneGroup` and `tone` (1-5) for names shaped `Tone Pro: <group> <tone>`: 150 of 150 Tone Pro
+  pots parse into 30 groups x 5 tones (2026-12-19).
+- `volumeMl` and `volumeSource`, see Sizes.
+- `imageCodes: {row, juc}` from a tile name that starts with a `99...`/`56...` code pair, see Codes.
+- `listingKey`, see above.
+- `launchDate` (detail), `lastChanceToBuy` (detail, else the hit), `availableWhileStocksLast`
+  and `statusCode`, emitted verbatim and never interpreted. On 2026-12-19 GW flagged 0 of 477
+  paints `lastChanceToBuy`, so that flag is a tripwire for future retirements, not a backfill.
 
-The leading number in an image filename is NOT the product code and must never be read as one --
-`Technical: Nihilakh Oxide` is pimKey `99189956061` behind `99189956122_..._12ML.jpg`.
+## Sizes: three GW assertions, the spec line first
 
-## Lifecycle
+`features[]` is GW's spec block and the only place a spray can states 400ml, so it wins when the
+detail has been fetched. Otherwise the size comes from the hit's own `description` ("This paint
+is supplied in a 12ml pot."), then from GW's CDN tile name (`..._TECHNICAL_NIHILAKH_OXIDE_12ML.jpg`).
+All three are GW's own statements about its own product; `hints.volumeSource` records which spoke.
 
-Emitted verbatim, never interpreted: `hints.lastChanceToBuy` (GW's own end-of-life flag),
-`hints.availableWhileStocksLast`, `hints.statusCode`, plus `availability` via `mfr-gw-algolia`'s
-own reader, since these are hits from the same index and the two sources must not disagree about
-what "in stock" means. Note that on 2026-08-01 GW flagged 0/331 paints `lastChanceToBuy`, so this
-field is a live tripwire for future retirements, not a backfill of past ones.
+Measured over all 477 hits (2026-12-19), with no detail fetched: the description states a size
+on 310, the tile on 287; where both speak they agree 155/155; together they cover 442 (92.7%).
+The 35 left are the 23 Dry paints, the 11 sprays and Contrast: Magmadroth Flame (its tile is
+`..._18MLa.jpg`, which the tile reader refuses on purpose). They are emitted with NO volume
+unless the detail's features state one. Every Dry paint is in fact a 12ml pot and every spray a
+400ml can, but this source will not say so: that is catalog knowledge, not something GW asserts
+here, and inventing it is exactly what the pipeline forbids.
 
-Presence in the roster is itself the liveness signal -- `full_sweep` is True when enumeration
-completed and the detail queue drained, so a paint GW has delisted decays through the normal
-miss-streak path. It is False when nothing was observed, so an unattributable run can never decay
-the whole source.
+## Codes: the sku is the pimKey; a tile code pair is a hint, never the sku
 
-Cursor schema (mirrors `mr_hobby`; a fetched detail is never re-fetched -- one-off snapshot
-model, a fresh-eyes re-harvest means deleting the cursor). It holds only what `_next/data` said;
-`volumeSource` is derived at emission, not stored, so changing the features-vs-image precedence
-never requires a re-fetch:
+289 of 477 tile names (2026-12-19) start with two codes, `99<9 digits>_56<9 digits>_`, whose last
+nine digits agree: the Warhammer Colour ROW and JUC codes of the 2026 relabel (Contrast: Baal
+Red's tile `99189960259_56189960259_...` names the trade rows "C:BAAL RED 18ML ROW X6" and "...JUC
+X6"). The ROW code equals the pimKey on 234 of them and differs on 55 (Air 45, Technical 6,
+Base 2, Contrast 2): `Technical: Nihilakh Oxide` is pimKey `99189956061` behind
+`99189956122_56189956122_...`. So the pair is emitted as `hints.imageCodes` and never as `sku`.
+
+A tile name with ONE code is never read as one. On 2026-12-19 those are the 150 Tone Pro and 2
+Tech Pro tiles (which show the pimKey itself, so add nothing), and 36 that show some other code:
+the 34 Dry and Spray SVG placeholders and two Technical Crackle swatches. Those codes are old ones
+(Etherium Blue's `99189952005` and Chaos Black's `99209999042` are "Old Product Code" rows of GW's
+code-change sheet), and one spray's (`60249999620_Spray_...svg`) collides with a White Dwarf
+issue's code.
+
+## Refresh: a cached detail is fetched again when its listing changes
+
+Each parsed detail records the listing it was fetched for: the roster's pimKey, the tile's file
+name and the hit's `version`. A slug whose current pimKey or tile differs is queued again, after
+the new and retry slugs and under the same budget. While a re-coded listing waits for that
+refresh, its cached detail is kept in the cursor but not emitted: a record fetched for another
+product code could state another pot size.
+
+`version` alone is NOT a refresh trigger unless the descriptor sets `scope.detailRefresh:
+version`. It moves far more often than a listing changes: Tone Pro launched 2026-10-24 and its
+150 hits already sat at versions 597-8,093 on 2026-12-19 (median across all 477: 18,781), roughly
+10-150 bumps a day, so triggering on it would re-fetch nearly every detail every week -- about
+200 MB.
+
+## Liveness
+
+Presence in the roster is the liveness signal. `full_sweep` is True when the roster was
+enumerated completely: the census counted as many paints as the roster returned and Algolia did
+not cap the page. The detail queue plays no part, so a budgeted run is still a full sweep, a
+paint GW delists decays through the normal miss-streak path (`missStreak` counts the weekly runs
+it has been absent), and the runner's `maxDropPct` guards every complete run. It is False when
+nothing was observed, so an unattributable run can never decay the whole source.
+
+Cursor schema. It holds only what `_next/data` said plus the listing each record was fetched for;
+`volumeSource` is derived at emission, not stored, so changing the precedence never requires a
+re-fetch:
 
     {
       "buildId": "<last discovered>",                 # honesty/debug only, never reused as input
       "details": {"<slug>": {"volumeMl": ..., "launchDate": ..., "lastChanceToBuy": ...,
-                             "pimKey": ...}           # keys present only when GW stated them
+                             "pimKey": ...,           # keys present only when GW stated them
+                             "listing": {"pimKey": ..., "imageFile": ..., "version": ...}}
                   | {"detailMisses": <n>}},           # unparseable, or the detail route 404s
-      "pending_details": ["<slug>", ...]
+      "pending_details": ["<slug>", ...]              # new slugs not yet fetched, and retries
     }
+
+A record cached before `listing` existed is compared by its own `pimKey`.
 """
 from __future__ import annotations
 
+import html
+import json
 import re
+from collections import Counter
+from urllib.parse import urlencode
 
 from warhub_acquisition.acquire.client import FetchError, PoliteClient
 from warhub_acquisition.acquire.runner import STRATEGIES, AcquireContext, StrategyResult
 from warhub_acquisition.acquire.strategies.algolia import (
     ALGOLIA_HEADERS,
-    HITS_PER_PAGE,
-    SEARCH_URL,
+    INDEX_NAME,
+    MULTI_QUERY_URL,
+    PAGINATION_CAP,
     SITE_BASE,
     _availability,
 )
@@ -138,16 +163,27 @@ from warhub_acquisition.models.observation import Observation
 EXTRACTOR = "gw-webstore-paints@1"
 
 # The storefront index's own product-type facet. `productType:paint` is GW's classification, not
-# ours -- it is what the site's /plp?paintType=... pages filter on.
+# ours -- it is what the site's /plp?paintType=... pages filter on. GW's paint SETS are
+# `productType:boxedSet` and never match it.
 PAINT_FILTER = "productType:paint"
-PAINT_TYPE_FACET = "paintType"
 
-# Same rationale as mr_hobby.DETAIL_MISS_CAP: markup drift on one product must not pin the source
-# below full_sweep forever. Fetch ERRORS deliberately don't count -- they stay queued and retry.
+# The census facets: GW's own counts per range, colour family, status code and stock flag, checked
+# against the hits the roster query returns (stats.facet_mismatches). Named, never "*": that
+# also returns one facet value per sku and per category page (477 and 510 values on 2026-12-19).
+ROSTER_FACETS = ("paintType", "paintColourRange", "statusCode", "isInStock")
+
+# One page of the most Algolia returns to plain pagination. A paint population larger than this
+# cannot be enumerated by this query at all, and is reported as capped rather than truncated
+# silently.
+ROSTER_HITS_PER_PAGE = PAGINATION_CAP
+
+# Same rationale as mr_hobby.DETAIL_MISS_CAP: markup drift on one product must not keep its slug
+# queued forever. Fetch ERRORS deliberately don't count -- they stay queued and retry.
 DETAIL_MISS_CAP = 3
 
-# Defensive ceiling, only reachable if Algolia's paging metadata drifts. The live range is 4 pages.
-MAX_ROSTER_PAGES = 30
+# `scope.detailRefresh`: what makes a cached detail stale. `code` (the default): the listing's
+# product code or tile changed. `version`: any change to the hit's version counter as well.
+DETAIL_REFRESH_MODES = ("code", "version")
 
 # A buildId that cannot be a real one, so the 404 it provokes is deterministic rather than a race
 # against a real deploy. Next.js build ids are opaque tokens; "0" has never been issued as one.
@@ -160,14 +196,30 @@ _BUILD_ID_RE = re.compile(r'"buildId"\s*:\s*"([A-Za-z0-9_-]+)"')
 # skipped row in stats rather than a bogus code.
 _PIM_KEY_RE = re.compile(r"-(\d{11})$")
 
-# GW writes "Pot size: 12ml" for pots and "Can size: 400ml" for sprays. Both are the same
-# assertion about volume; nothing else in features[] is a volume.
-_FEATURE_SIZE_RE = re.compile(r"\b(?:pot|can|bottle|tub)\s*size\s*:\s*(\d+(?:\.\d+)?)\s*ml\b", re.I)
+# How GW states a size in prose: "This paint is supplied in a 12ml pot." (descriptions) and
+# "Warhammer paint designed for advanced performance in a 12ml pot" (Tone Pro features).
+_IN_A_POT = r"\bin\s+an?\s+(\d+(?:\.\d+)?)\s*ml\s+(?:pot|can|bottle|tub)\b"
+
+# GW's spec lines: "Pot size: 12ml" for pots, "Can size: 400ml" for sprays, or the prose form above.
+# Nothing else in features[] is a volume.
+_FEATURE_SIZE_RE = re.compile(
+    r"\b(?:pot|can|bottle|tub)\s*size\s*:\s*(\d+(?:\.\d+)?)\s*ml\b|" + _IN_A_POT, re.I
+)
+_DESCRIPTION_SIZE_RE = re.compile(_IN_A_POT, re.I)
 
 # The size GW encodes into its own CDN filename. Delimiter is `_` or `-`; the trailing guard is
 # what makes `..._12ML_ALT.jpg` and `...-12ml-Pink-Horror-v2.jpg` both parse while refusing to
-# read a digit run that merely happens to precede the letters "ml" inside a word.
+# read a digit run that merely happens to precede the letters "ml" inside a word (`_18MLa.jpg`).
 _IMAGE_SIZE_RE = re.compile(r"[_-](\d+(?:\.\d+)?)\s*ml(?![a-z0-9])", re.I)
+
+# A tile name that opens with a Warhammer Colour ROW/JUC code pair. Both codes must share their
+# last nine digits; the caller checks that, since a regex backreference cannot skip the prefix.
+_IMAGE_CODE_PAIR_RE = re.compile(r"^(99\d{9})_(56\d{9})_")
+
+# GW names every Tone Pro pot `Tone Pro: <group> <tone>`, tone 1 (darkest) to 5 (lightest).
+_TONE_PRO_NAME_RE = re.compile(r"^Tone Pro:\s+(?P<group>.+?)\s+(?P<tone>[1-5])$")
+
+_TAG_RE = re.compile(r"<[^>]+>")
 
 # Path to the commercetools record inside the Next.js page payload.
 _PRODUCT_PATH = ("pageProps", "context", "productInformation", "inStore", "product")
@@ -190,9 +242,15 @@ def _localised(value: object) -> object:
 
 def _clean_name(raw: object) -> str | None:
     """Collapse internal whitespace -- GW ships at least one double-spaced name
-    ("Shade:  Kroak Green"), which would otherwise not match the paint catalog."""
+    ("Shade:  Kroak Green"), which would otherwise not match anything else GW publishes."""
     text = re.sub(r"\s+", " ", str(raw or "")).strip()
     return text or None
+
+
+def _plain_text(raw: object) -> str:
+    """Markup-free, entity-decoded, whitespace-collapsed text (descriptions are HTML)."""
+    text = html.unescape(_TAG_RE.sub(" ", str(raw or "")))
+    return re.sub(r"\s+", " ", text).strip()
 
 
 def _as_number(raw: str) -> float | int:
@@ -205,20 +263,52 @@ def _pim_key(sku: object) -> str | None:
     return match.group(1) if match else None
 
 
+def _listing_key(sku: str, pim_key: str) -> str | None:
+    """`prod4960241-99189953062` -> `prod4960241`: the listing, without the code GW re-codes."""
+    suffix = f"-{pim_key}"
+    key = sku[: -len(suffix)] if sku.endswith(suffix) else ""
+    return key or None
+
+
+def _basename(image_path: object) -> str:
+    """The file name only: directory segments carry render sizes (`/920x950/`), never data."""
+    return str(image_path or "").rsplit("/", 1)[-1]
+
+
 def _volume_from_image(image_path: object) -> float | int | None:
-    """GW's own CDN filename. Read from the BASENAME only: the directory segments carry image
+    """GW's own CDN filename, read from the BASENAME only: the directory segments carry image
     dimensions (`/920x950/`) that must never be mistaken for a volume."""
-    basename = str(image_path or "").rsplit("/", 1)[-1]
-    match = _IMAGE_SIZE_RE.search(basename)
+    match = _IMAGE_SIZE_RE.search(_basename(image_path))
     return _as_number(match.group(1)) if match else None
 
 
 def _volume_from_features(features: object) -> float | int | None:
     for feature in features if isinstance(features, list) else []:
-        match = _FEATURE_SIZE_RE.search(str(_localised(feature) or ""))
+        match = _FEATURE_SIZE_RE.search(_plain_text(_localised(feature)))
         if match is not None:
-            return _as_number(match.group(1))
+            return _as_number(match.group(1) or match.group(2))
     return None
+
+
+def _volume_from_description(description: object) -> float | int | None:
+    match = _DESCRIPTION_SIZE_RE.search(_plain_text(description))
+    return _as_number(match.group(1)) if match else None
+
+
+def _image_codes(image_path: object) -> dict[str, str] | None:
+    """`{row, juc}` from a tile name opening with a ROW/JUC pair of the same code, else None.
+
+    Never a code from a tile name holding ONE code: those show old, superseded or colliding
+    codes (see the module docstring)."""
+    match = _IMAGE_CODE_PAIR_RE.match(_basename(image_path))
+    if match is None or match.group(1)[2:] != match.group(2)[2:]:
+        return None
+    return {"row": match.group(1), "juc": match.group(2)}
+
+
+def _tone_pro(name: str) -> tuple[str, int] | None:
+    match = _TONE_PRO_NAME_RE.match(name)
+    return (match.group("group"), int(match.group("tone"))) if match else None
 
 
 def _flag(value: object) -> bool | None:
@@ -228,6 +318,73 @@ def _flag(value: object) -> bool | None:
         return value
     text = str(value or "").strip().lower()
     return True if text == "true" else False if text == "false" else None
+
+
+def _facet_value(value: object) -> str:
+    """A hit attribute as Algolia spells it in a facet: booleans become "true"/"false"."""
+    if isinstance(value, bool):
+        return "true" if value else "false"
+    return str(value)
+
+
+def _facet_mismatches(facets: dict[str, dict[str, int]], hits: list[dict]) -> int:
+    """(facet, value) pairs whose census count differs from the count over the enumerated hits.
+
+    Both answers come from one request under one filter, so any disagreement means the roster
+    query did not return what the index holds, or a census attribute was renamed."""
+    mismatches = 0
+    for facet in ROSTER_FACETS:
+        counted: Counter[str] = Counter()
+        for hit in hits:
+            raw = hit.get(facet)
+            values = raw if isinstance(raw, list) else [raw]
+            counted.update(_facet_value(value) for value in values if value not in (None, ""))
+        census = facets.get(facet, {})
+        mismatches += sum(
+            1 for value in set(census) | set(counted) if census.get(value, 0) != counted[value]
+        )
+    return mismatches
+
+
+def _detail_refresh_by_version(descriptor: SourceDescriptor) -> bool:
+    mode = str(descriptor.scope.get("detailRefresh") or "code")
+    if mode not in DETAIL_REFRESH_MODES:
+        raise ValueError(
+            f"{descriptor.id}: scope.detailRefresh must be one of {list(DETAIL_REFRESH_MODES)}, "
+            f"got {mode!r}"
+        )
+    return mode == "version"
+
+
+def _listing_snapshot(entry: dict) -> dict:
+    """The roster's view of a listing, recorded with the detail fetched for it."""
+    snapshot = {"pimKey": entry["pimKey"], "imageFile": entry["imageFile"], "version": entry["version"]}
+    return {key: value for key, value in snapshot.items() if value is not None}
+
+
+def _fetched_for_code(recorded: dict) -> str | None:
+    """The product code the roster listed when this detail was fetched (a record cached before
+    listings were recorded answers with its own pimKey)."""
+    listing = recorded.get("listing")
+    if isinstance(listing, dict):
+        code = listing.get("pimKey")
+    else:
+        code = recorded.get("pimKey")
+    return str(code) if code else None
+
+
+def _detail_is_stale(recorded: dict, entry: dict, by_version: bool) -> bool:
+    """True when the listing changed since its detail was fetched: another product code, another
+    tile, or (only when `by_version`) another version."""
+    code = _fetched_for_code(recorded)
+    if code is not None and code != entry["pimKey"]:
+        return True
+    listing = recorded.get("listing")
+    if not isinstance(listing, dict):
+        return False  # cached before listings were recorded: its code is all there is to compare
+    if listing.get("imageFile") != entry["imageFile"]:
+        return True
+    return by_version and listing.get("version") != entry["version"]
 
 
 def _discover_build_id(client: PoliteClient, base_url: str) -> str:
@@ -284,46 +441,64 @@ def _parse_detail(payload: object) -> dict:
     return fields
 
 
-def _fetch_roster(client: PoliteClient, stats: dict) -> tuple[list[dict], bool]:
-    """Every `productType:paint` hit in GW's storefront index, plus a truncation flag."""
+def _roster_request() -> dict:
+    """The multi-query body: a census of the paint population, then the whole roster."""
+    common = {"query": "", "filters": PAINT_FILTER, "analytics": "false", "clickAnalytics": "false"}
+    census = {
+        **common,
+        "hitsPerPage": 0,
+        "facets": json.dumps(list(ROSTER_FACETS), separators=(",", ":")),
+        "maxValuesPerFacet": 1000,
+    }
+    roster = {**common, "hitsPerPage": ROSTER_HITS_PER_PAGE, "page": 0, "attributesToHighlight": "[]"}
+    return {
+        "requests": [
+            {"indexName": INDEX_NAME, "params": urlencode(census)},
+            {"indexName": INDEX_NAME, "params": urlencode(roster)},
+        ],
+        "strategy": "none",
+    }
+
+
+def _fetch_roster(
+    client: PoliteClient, stats: dict
+) -> tuple[list[dict], dict[str, dict[str, int]], bool]:
+    """Every `productType:paint` hit in GW's storefront index (sorted by objectID), the census
+    facets, and whether Algolia capped the roster page."""
+    payload = client.post_json(MULTI_QUERY_URL, _roster_request(), headers=ALGOLIA_HEADERS)
+    stats["fetched_pages"] += 1
+    results = payload.get("results") if isinstance(payload, dict) else None
+    if not (isinstance(results, list) and len(results) == 2 and all(isinstance(r, dict) for r in results)):
+        # The response shape broke. Observe nothing: minCount then fails the run loudly, which
+        # never decays existing evidence (run_source checks the contract before any write).
+        stats["roster_malformed"] = 1
+        return [], {}, False
+    census, roster = results
+
+    # GW's own population count, the honesty baseline products_seen is measured against.
+    reported = census.get("nbHits")
+    if isinstance(reported, int):
+        stats["reported_nbhits"] = reported
+    raw_facets = census.get("facets")
+    facets = {
+        str(name): {str(value): count for value, count in values.items() if isinstance(count, int)}
+        for name, values in (raw_facets.items() if isinstance(raw_facets, dict) else [])
+        if isinstance(values, dict)
+    }
+
+    raw_hits = roster.get("hits")
+    raw_hits = raw_hits if isinstance(raw_hits, list) else []
     hits_by_id: dict[str, dict] = {}
-    page = 0
+    for hit in raw_hits:
+        if isinstance(hit, dict) and hit.get("objectID"):
+            hits_by_id.setdefault(str(hit["objectID"]), hit)
     capped = False
-    while True:
-        payload = client.post_json(
-            SEARCH_URL,
-            {
-                "query": "",
-                "hitsPerPage": HITS_PER_PAGE,
-                "page": page,
-                "filters": PAINT_FILTER,
-                "facets": [PAINT_TYPE_FACET],
-            },
-            headers=ALGOLIA_HEADERS,
-        )
-        stats["fetched_pages"] += 1
-        if not isinstance(payload, dict):
-            break
-        if page == 0:
-            # GW's own population count, the honesty baseline products_seen is measured against.
-            reported = payload.get("nbHits")
-            if isinstance(reported, int):
-                stats["reported_nbhits"] = reported
-        hits = payload.get("hits") or []
-        if not hits:
-            break
-        for hit in hits:
-            if isinstance(hit, dict) and hit.get("objectID"):
-                hits_by_id.setdefault(str(hit["objectID"]), hit)
-        page += 1
-        pages = payload.get("nbPages")
-        if isinstance(pages, int) and page >= pages:
-            break
-        if page >= MAX_ROSTER_PAGES:
-            capped = True
-            stats["enumeration_capped"] = 1
-            break
-    return list(hits_by_id.values()), capped
+    listed = roster.get("nbHits")
+    if isinstance(listed, int) and listed > len(raw_hits):
+        # More paints than one page can return: Algolia's pagination cap, not a short catalog.
+        capped = True
+        stats["enumeration_capped"] = 1
+    return [hits_by_id[object_id] for object_id in sorted(hits_by_id)], facets, capped
 
 
 def gw_webstore_paints_strategy(
@@ -333,25 +508,37 @@ def gw_webstore_paints_strategy(
     context: AcquireContext,
 ) -> StrategyResult:
     base_url = (descriptor.baseUrl or SITE_BASE).rstrip("/")
+    by_version = _detail_refresh_by_version(descriptor)
     old_details: dict[str, dict] = dict(cursor.get("details") or {})
     old_pending: set[str] = set(cursor.get("pending_details") or [])
 
     stats = {
         "fetched_pages": 0,
         "products_seen": 0,
+        "roster_malformed": 0,
+        "enumeration_capped": 0,
+        "facet_mismatches": 0,
         "skipped_unknown_vendor": 0,
         "skipped_no_product_code": 0,
+        "duplicate_listings": 0,
         "details_fetched": 0,
         "detail_fetch_errors": 0,
         "detail_not_found": 0,
         "detail_parse_misses": 0,
         "build_id_discovery_failed": 0,
+        "stale_details": 0,
+        "stale_details_withheld": 0,
         "pim_key_disagreements": 0,
         "volume_from_features": 0,
+        "volume_from_description": 0,
         "volume_from_image": 0,
         "volume_missing": 0,
+        "lines_missing": 0,
+        "colour_family_missing": 0,
+        "tone_pro_names": 0,
+        "image_code_pairs": 0,
+        "image_codes_differ_from_sku": 0,
         "last_chance_to_buy": 0,
-        "enumeration_capped": 0,
     }
 
     manufacturer_name = str(descriptor.scope.get("manufacturer") or "")
@@ -359,21 +546,41 @@ def gw_webstore_paints_strategy(
         context.taxonomy.manufacturer_for_vendor(manufacturer_name) if manufacturer_name else None
     )
 
-    hits, enumeration_capped = _fetch_roster(client, stats)
+    hits, facets, enumeration_capped = _fetch_roster(client, stats)
     stats["products_seen"] = len(hits)
+    if hits or facets:
+        stats["facet_mismatches"] = _facet_mismatches(facets, hits)
 
     entries: dict[str, dict] = {}
+    claimed_codes: set[str] = set()
     for hit in hits:
-        pim_key = _pim_key(hit.get("sku") or hit.get("objectID"))
+        sku = str(hit.get("sku") or hit.get("objectID") or "")
+        pim_key = _pim_key(sku)
         name = _clean_name(hit.get("name"))
         slug = str(hit.get("slug") or "").strip()
         if pim_key is None or name is None or not slug:
-            # No product code means no join key, which is this source's entire reason to exist --
-            # emitting a code-less paint would add a name-matched row of exactly the kind this
-            # source exists to replace.
+            # No product code means no join key. Emitting a code-less paint would leave the roster
+            # to match it by name, which is what GW's own code exists to avoid.
             stats["skipped_no_product_code"] += 1
             continue
-        entries.setdefault(slug, {"hit": hit, "pimKey": pim_key, "name": name, "slug": slug})
+        if slug in entries or pim_key in claimed_codes:
+            # One observation per product code and one detail per slug: a second listing of either
+            # would overwrite the first in evidence, so it is counted instead.
+            stats["duplicate_listings"] += 1
+            continue
+        claimed_codes.add(pim_key)
+        images = hit.get("images")
+        image_path = images[0] if isinstance(images, list) and images and images[0] else None
+        entries[slug] = {
+            "hit": hit,
+            "sku": sku,
+            "pimKey": pim_key,
+            "name": name,
+            "slug": slug,
+            "imagePath": image_path,
+            "imageFile": _basename(image_path) or None,
+            "version": hit.get("version"),
+        }
 
     if manufacturer is None:
         # Same posture as mr_hobby/wp_rest_paints: an unattributable pinned vendor observes
@@ -382,18 +589,24 @@ def gw_webstore_paints_strategy(
         stats["skipped_unknown_vendor"] = len(entries)
         entries = {}
 
-    # --- Detail queue: new slugs first, then parse-miss retries below the give-up cap. ---
+    # --- Detail queue: new slugs, then parse-miss retries below the give-up cap, then listings
+    # that changed since their detail was fetched. One budget covers all three. ---
     new_candidates: list[str] = []
     retry_candidates: list[str] = []
-    for slug in entries:
+    stale_candidates: list[str] = []
+    for slug, entry in entries.items():
         recorded = old_details.get(slug)
         if recorded is None:
             (retry_candidates if slug in old_pending else new_candidates).append(slug)
-        elif recorded.get("detailMisses", 0) and recorded.get("detailMisses", 0) < DETAIL_MISS_CAP:
-            retry_candidates.append(slug)
-        # else: parsed data known; never re-fetched (no staleness signal exists -- see docstring).
+        elif recorded.get("detailMisses", 0):
+            if recorded["detailMisses"] < DETAIL_MISS_CAP:
+                retry_candidates.append(slug)
+            # else: given up (a 404, or DETAIL_MISS_CAP parse misses) -- never re-queued
+        elif _detail_is_stale(recorded, entry, by_version):
+            stale_candidates.append(slug)
+    stats["stale_details"] = len(stale_candidates)
 
-    detail_queue = sorted(new_candidates) + sorted(retry_candidates)
+    detail_queue = sorted(new_candidates) + sorted(retry_candidates) + sorted(stale_candidates)
     budget = context.budget
     to_fetch = detail_queue if budget is None else detail_queue[: max(budget, 0)]
     to_fetch_set = set(to_fetch)
@@ -412,14 +625,11 @@ def gw_webstore_paints_strategy(
             build_id = _discover_build_id(client, base_url)
         except FetchError:
             # Detail data is an enrichment, not the point of the source: without a buildId every
-            # roster observation is still emitted (with the image-derived size), the run degrades
-            # rather than fails, and the queue stays pending for next run.
+            # roster observation is still emitted (with the description- or image-derived size),
+            # the run degrades rather than fails, and the queue stays pending for next run.
             stats["build_id_discovery_failed"] = 1
             to_fetch = []
-            to_fetch_set = set()
-            new_details = {
-                slug: old_details[slug] for slug in entries if slug in old_details
-            }
+            new_details = {slug: old_details[slug] for slug in entries if slug in old_details}
 
     refreshed: set[str] = set()
     for slug in to_fetch:
@@ -430,8 +640,8 @@ def gw_webstore_paints_strategy(
         except FetchError as error:
             if error.status == 404:
                 # A roster slug whose detail route 404s is a definitive absence (a stale index
-                # entry), not a transient fault: give up NOW so it can't pin full_sweep forever.
-                # The roster hit still observes the product.
+                # entry), not a transient fault: give up NOW so it is never queued again. The
+                # roster hit still observes the product.
                 stats["detail_not_found"] += 1
                 new_details[slug] = {"detailMisses": DETAIL_MISS_CAP}
                 refreshed.add(slug)
@@ -439,10 +649,10 @@ def gw_webstore_paints_strategy(
             stats["detail_fetch_errors"] += 1
             if slug in old_details:
                 new_details[slug] = old_details[slug]
-            continue  # stays pending; transient fetch errors never count against the miss cap
+            continue  # stays queued; transient fetch errors never count against the miss cap
         parsed = _parse_detail(payload)
         if parsed:
-            new_details[slug] = parsed
+            new_details[slug] = {**parsed, "listing": _listing_snapshot(entries[slug])}
             refreshed.add(slug)
         else:
             stats["detail_parse_misses"] += 1
@@ -453,38 +663,67 @@ def gw_webstore_paints_strategy(
     for slug in sorted(entries):
         entry = entries[slug]
         hit = entry["hit"]
-        detail = new_details.get(slug, {})
-        image_path = (hit.get("images") or [None])[0]
+        detail = new_details.get(slug) or {}
+        if detail.get("detailMisses"):
+            detail = {}
+        elif detail and _fetched_for_code(detail) not in (None, entry["pimKey"]):
+            # Fetched for another product code and not refreshed yet: it may describe another
+            # pot, so it waits in the cursor for its refresh instead of reaching evidence.
+            stats["stale_details_withheld"] += 1
+            detail = {}
 
         # Integrity guard, not a fallback: the search index and the product record are two GW
-        # systems, and the whole source rests on their product codes being the same number. They
-        # agreed 331/331 on 2026-08-01. If that ever stops being true the roster code is still
-        # what is emitted (it is the one the roster is keyed by) and the disagreement surfaces in
-        # health rather than silently picking a winner.
+        # systems, and the source rests on their product codes being the same number. They agreed
+        # 331/331 on 2026-08-01. If that ever stops being true the roster code is still what is
+        # emitted (it is the one the roster is keyed by) and the disagreement surfaces in health
+        # rather than silently picking a winner.
         if detail.get("pimKey") and str(detail["pimKey"]) != entry["pimKey"]:
             stats["pim_key_disagreements"] += 1
 
         hints: dict[str, object] = {"category": "paint"}
-        paint_types = [str(value) for value in (hit.get("paintType") or []) if value]
+        raw_types = hit.get("paintType")
+        paint_types = [
+            str(value) for value in (raw_types if isinstance(raw_types, list) else [raw_types]) if value
+        ]
         if paint_types:
             hints["line"] = paint_types[0]
-            if len(paint_types) > 1:
-                hints["lines"] = sorted(paint_types)
+            hints["lines"] = sorted(set(paint_types))
+        else:
+            stats["lines_missing"] += 1
         if hit.get("paintColourRange"):
-            hints["colourRange"] = str(hit["paintColourRange"])
+            hints["colourFamily"] = str(hit["paintColourRange"])
+        else:
+            stats["colour_family_missing"] += 1
+        tone = _tone_pro(entry["name"])
+        if tone is not None:
+            hints["toneGroup"], hints["tone"] = tone
+            stats["tone_pro_names"] += 1
 
         # features[] wins: it is GW's spec block, and it is the only place a spray states 400ml.
         volume = detail.get("volumeMl")
         volume_source = "features"
         if volume is None:
-            volume = _volume_from_image(image_path)
+            volume = _volume_from_description(hit.get("description"))
+            volume_source = "description"
+        if volume is None:
+            volume = _volume_from_image(entry["imagePath"])
             volume_source = "image"
         if volume is None:
             stats["volume_missing"] += 1
         else:
             hints["volumeMl"] = volume
             hints["volumeSource"] = volume_source
-            stats["volume_from_features" if volume_source == "features" else "volume_from_image"] += 1
+            stats[f"volume_from_{volume_source}"] += 1
+
+        codes = _image_codes(entry["imagePath"])
+        if codes is not None:
+            hints["imageCodes"] = codes
+            stats["image_code_pairs"] += 1
+            if codes["row"] != entry["pimKey"]:
+                stats["image_codes_differ_from_sku"] += 1
+        listing_key = _listing_key(entry["sku"], entry["pimKey"])
+        if listing_key:
+            hints["listingKey"] = listing_key
 
         if detail.get("launchDate"):
             hints["launchDate"] = detail["launchDate"]
@@ -503,6 +742,10 @@ def gw_webstore_paints_strategy(
             hints["statusCode"] = str(hit["statusCode"])
 
         price = hit.get("price")
+        image_path = entry["imagePath"]
+        image_url = None
+        if isinstance(image_path, str):
+            image_url = image_path if image_path.startswith("http") else f"{base_url}{image_path}"
         observations.append(
             Observation(
                 key=f"{descriptor.id}:{entry['pimKey']}",
@@ -510,8 +753,12 @@ def gw_webstore_paints_strategy(
                 manufacturer=manufacturer,
                 name=entry["name"],
                 sku=entry["pimKey"],
-                priceGbp=float(price) if isinstance(price, (int, float)) else None,
-                imageUrl=f"{base_url}{image_path}" if image_path else None,
+                priceGbp=(
+                    float(price)
+                    if isinstance(price, (int, float)) and not isinstance(price, bool)
+                    else None
+                ),
+                imageUrl=image_url,
                 availability=_availability(hit),
                 hints=hints,
                 firstSeen=context.run_date,
@@ -520,8 +767,14 @@ def gw_webstore_paints_strategy(
             )
         )
 
-    pending_details = sorted(set(detail_queue) - refreshed)
-    full_sweep = not pending_details and not enumeration_capped and bool(entries)
+    # Bookkeeping only: new slugs not fetched yet, and retries. Stale slugs need no entry -- their
+    # cached record keeps them stale until a refresh lands.
+    pending_details = sorted(set(new_candidates + retry_candidates) - refreshed)
+    full_sweep = (
+        bool(entries)
+        and not enumeration_capped
+        and stats.get("reported_nbhits") == stats["products_seen"]
+    )
 
     new_cursor: dict = {"details": new_details, "pending_details": pending_details}
     if build_id is not None:
