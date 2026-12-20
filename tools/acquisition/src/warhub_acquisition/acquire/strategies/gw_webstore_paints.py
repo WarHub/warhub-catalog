@@ -147,10 +147,10 @@ decays through the normal miss-streak path (`missStreak` counts the weekly runs 
 absent), and the runner's `maxDropPct` guards every complete run. It is False when nothing was
 observed, so an unattributable run can never decay the whole source.
 
-The third condition is deliberately stricter than issue #252's spec (section 1.5), which asks
-only that the census match the hits seen. A hit skipped for want of a code still counts as seen
-there, so a run that skipped one would be a full sweep that raises the `missStreak` of the paint
-that hit really is, and three weeks of a parser fault would read as GW delisting it.
+The third condition tightens the census rule of spec #252 section 1.5, which the spec lists among
+its 2026-12-20 review fixes. Under the census rule alone a hit skipped for want of a code still
+counts as seen, so a run that skipped one would be a full sweep that raises the `missStreak` of
+the paint that hit really is, and three weeks of a parser fault would read as GW delisting it.
 
 A run that is not a full sweep says nothing about the slugs it did not see, so it carries their
 cached details (and pending entries) forward untouched; only a full sweep prunes a slug that has
