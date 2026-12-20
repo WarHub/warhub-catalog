@@ -698,6 +698,79 @@ def test_the_clipped_order_forms_pack_rows_list_and_price_their_unit(tmp_path):
     assert result.stats["pack_rows"] == 1
 
 
+def test_a_three_pack_row_folds_onto_its_unit_lists_and_prices_it_as_a_six_pack_row_does(tmp_path):
+    """REVIEW (2026-12-20): only six-packs were under test. GW sells brushes and the tape measure
+    in threes (`…03`): with `03` dropped, 16 observations lost their yuan RRP and 5 their whole
+    `rrp` hint over the 41 listed spreadsheets, among them the Tone drybrushes and the tape
+    measure, priced by nothing else. A three-pack row on an order form lists and prices its unit;
+    one on the China price file prices a unit no form prices, and states the pack's quantity."""
+    brush, brush_ean, brush_pack = "99199999097", _ean("501192199097"), "9919999909703"
+    tape, tape_pack = "99239999035", "9923999903503"
+    by_key, result = _replay(tmp_path, [
+        ("独立条形码 2025年4月_1.xlsx", "Brushes", "unit-barcodes", {
+            "Range": "Brushes", "PRODUCT NAME": "WARHAMMER COLOUR: SHADE BRUSH (MEDIUM)", "Unit Code": brush,
+            "Barcode (Single)": brush_ean}),
+        ("Insert_Delete_25.09.2026.xlsx", "Deletions", "register-delete", {
+            "Product Code": brush_pack, "Description": "SHADE BRUSH (MEDIUM) (3-PACK)", "SS Code": "63-15",
+            "Barcode": brush_pack + _check(brush_pack), "Date": "2026-08-01"}),
+        ("Insert_Delete_25.09.2026.xlsx", "Insertions", "register-insert", {
+            "Product Code": tape, "Description": "CITADEL TAPE MEASURE", "SS Code": "66-28",
+            "Barcode": _ean("501192199035"), "Date": "2025-01-06"}),
+        (_FORM.format("07.09.2026"), "07.09.2026", "china-order-form", {
+            "Product Code": brush_pack, "Short Code": "63-15", "Description (ENG)": "SHADE BRUSH (MEDIUM) X3",
+            "Module": "E:H", "Category (ENG)": "Hobby - Brushes", "Barcode": brush_pack + _check(brush_pack),
+            "RRP": 62.62}),
+        ("中国价格调整 - 2026年9月__1.xlsx", "Sheet1", "price-changes-china", {
+            "SS Code": "63-15", "Product Code": brush_pack, "Description": "SHADE BRUSH (MEDIUM) X3",
+            "Barcode": brush_pack + _check(brush_pack), "Qty": 3, "Current CNR": 50.50, "New CNR": 55.55}),
+        ("中国价格调整 - 2026年9月__1.xlsx", "Sheet1", "price-changes-china", {
+            "SS Code": "66-28", "Product Code": tape_pack, "Description": "CITADEL TAPE MEASURE X3",
+            "Barcode": tape_pack + _check(tape_pack), "Qty": 3, "Current CNR": 70.70, "New CNR": 78.78}),
+    ])
+
+    listed = by_key[f"mfr-gw-trade:{brush}"]
+    assert (listed.archived, listed.ean) == (False, brush_ean)   # the form lists it after the withdrawal
+    assert (listed.hints["packCode"], listed.hints["caseGtin"]) == (brush_pack, brush_pack + _check(brush_pack))
+    assert (listed.hints["rrp"], listed.hints["packQuantity"]) == ({"CNY": 62.62}, 3)   # the form outranks the file
+    tape_measure = by_key[f"mfr-gw-trade:{tape}"]
+    assert (tape_measure.hints["packCode"], tape_measure.hints["caseGtin"]) == (
+        tape_pack, tape_pack + _check(tape_pack))
+    assert (tape_measure.hints["rrp"], tape_measure.hints["packQuantity"]) == ({"CNY": 78.78}, 3)
+    assert not any(len(str(o.sku)) == 13 for o in by_key.values())
+    assert (result.stats["pack_rows"], result.stats["pack_rows_other_suffix"]) == (3, 0)
+
+
+def test_a_pack_row_prices_its_unit_only_where_gw_prices_one_pot_on_it(tmp_path):
+    """`_UNIT_PRICED_PACK_KINDS`: Tone Pro's lists (`… RRP 1 Pot`) and GW's China files price a pack
+    row per pot. Any other kind's pack row states the PACK's price, so it folds its pack anatomy
+    onto the unit -- and a listing's lists it -- but prices nothing: here a Trade Direct Range
+    six-pack row's `UKR` and an ANZ six-pack row's AUD / NZD."""
+    unit, pack = "99120202075", "9912020207506"
+    by_key, result = _replay(tmp_path, [
+        ("Insert_Delete_25.09.2026.xlsx", "Insertions", "register-insert", {
+            "Product Code": unit, "Description": "CITIES OF SIGMAR: MALLUS", "SS Code": "86-50",
+            "Barcode": "5011921252848", "Date": "2026-01-05"}),
+        ("Insert_Delete_25.09.2026.xlsx", "Deletions", "register-delete", {
+            "Product Code": unit, "Description": "CITIES OF SIGMAR: MALLUS", "SS Code": "86-50",
+            "Barcode": "5011921252848", "Date": "2026-04-01"}),
+        ("2026_06 Trade Direct Range - Sterling.xlsx", "Sheet1", "trade-range", {
+            "Product Code": pack, "Description": "CITIES OF SIGMAR: MALLUS (6-PACK)", "Barcode": pack + _check(pack),
+            "Release Date": "2026-01-05", "UKR": 666.66}),
+        ("ANZ Price Changes September 2026.xlsx", "Export", "price-changes-anz", {
+            "Module": "E:B200a", "System": "Age Of Sigmar", "Race": "AOS - Order - Cities of Sigmar",
+            "SS Code": "86-50", "Product Code": pack, "Order": "CITIES OF SIGMAR: MALLUS X6", "Qty in Pack": 6,
+            "Barcode": pack + _check(pack), "OLD OZ MRP": 711.11, "NEW OZ MRP": 722.22, "OLD NZ MRP": 733.33,
+            "NEW NZ MRP": 744.44}, "2026-08-14 07:44:00"),
+    ])
+
+    mallus = by_key[f"mfr-gw-trade:{unit}"]
+    assert (mallus.hints["packCode"], mallus.hints["caseGtin"], mallus.hints["packQuantity"]) == (
+        pack, pack + _check(pack), 6)
+    assert mallus.archived is False   # the range lists its six-pack after the withdrawal
+    assert (mallus.priceGbp, mallus.hints.get("rrp")) == (None, None)
+    assert result.stats["pack_rows"] == 2
+
+
 def test_an_undated_listing_keeps_no_withdrawn_code_current(tmp_path):
     """The Warhammer Colour rebrand map names no date. Read as dated 9999-12-31 it kept
     99189951336 current although the register recoded Bestigor Flesh back off it on 2026-09-21
