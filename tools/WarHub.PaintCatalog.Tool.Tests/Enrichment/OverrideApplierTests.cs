@@ -171,6 +171,44 @@ public class OverrideApplierTests
     }
 
     /// <summary>
+    /// A hand-set hex records its basis as `override` -- including over a chart fill, whose basis
+    /// it replaces -- so the swatch generator reads it as a reference. An override that leaves the
+    /// hex alone leaves the basis alone, and `colourless` clears the basis with the colour.
+    /// </summary>
+    [Fact]
+    public void Apply_HexBasis_OverrideRecordsItsOwn_ColourlessClearsIt_OtherwiseUntouched()
+    {
+        string path = WriteTempOverrides("""
+            citadel-colour:
+              "Mephiston Red|Base":
+                hex: "#AA1100"
+              "Abaddon Black|Base":
+                productCode: "21-25"
+              "Lahmian Medium|Technical":
+                colourless: true
+            """);
+        IReadOnlyList<Paint> paints =
+        [
+            SamplePaints[0] with { HexBasis = HexBases.Chart },
+            SamplePaints[1] with { HexBasis = HexBases.Chart },
+            new Paint { Name = "Lahmian Medium", Set = "Technical", R = 1, G = 2, B = 3, Hex = "#010203", HexBasis = HexBases.GwTile },
+        ];
+
+        try
+        {
+            IReadOnlyList<Paint> result = OverrideApplier.Apply(paints, "citadel-colour", path);
+
+            Assert.Equal(("#AA1100", "override"), (result[0].Hex, result[0].HexBasis));
+            Assert.Equal("chart", result[1].HexBasis);
+            Assert.Equal(("", null), (result[2].Hex, result[2].HexBasis));
+        }
+        finally
+        {
+            File.Delete(path);
+        }
+    }
+
+    /// <summary>
     /// `colourless: true` is an assertion with a CONSEQUENCE, and the consequence is the whole
     /// point: a varnish that keeps its #FFFFFF stand-in is still a node in the equivalence graph
     /// no matter what the flag says. That is what published a clear brush-on sealer as a deltaE 0

@@ -47,6 +47,12 @@ public record Paint
     public required int G { get; init; }
     public required int B { get; init; }
     public required string Hex { get; init; }
+    /// <summary>
+    /// See PaintRecord's Details.HexBasis -- where <see cref="Hex"/> came from, when the tool knows
+    /// (<see cref="HexBases"/>). Written by the step that sets the hex (SwatchApplier, an override,
+    /// relabel colour sharing) and null wherever the hex came with the source row.
+    /// </summary>
+    public string? HexBasis { get; init; }
     public int? VolumeMl { get; init; }
     /// <summary>
     /// NET CONTENTS in grams, for a product sold by mass rather than by volume. Sibling of

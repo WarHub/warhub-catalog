@@ -94,6 +94,10 @@ public sealed class PaintRecordAdapter : ICatalogRecordAdapter<PaintRecord>
             Role = Pick(fresh.Role, existing.Role),
             Details = existing.Details with
             {
+                // The hex itself is part of the identity key, so both sides hold the same one;
+                // a basis this run's fill states wins, and a run that states none (the upstream
+                // row now carries the very hex a chart once filled) keeps the one recorded.
+                HexBasis = Pick(fresh.Details.HexBasis, existing.Details.HexBasis),
                 Gradient = fresh.Details.Gradient ?? existing.Details.Gradient,
                 ColourFamily = Pick(fresh.Details.ColourFamily, existing.Details.ColourFamily),
                 ColourGroup = Pick(fresh.Details.ColourGroup, existing.Details.ColourGroup),
@@ -131,6 +135,8 @@ public sealed class PaintRecordAdapter : ICatalogRecordAdapter<PaintRecord>
             {
                 Set = fresh.Details.Set,
                 Hex = fresh.Details.Hex,
+                // The basis describes the hex it came with, so it moves with it -- null included.
+                HexBasis = fresh.Details.HexBasis,
                 R = fresh.Details.R,
                 G = fresh.Details.G,
                 B = fresh.Details.B,

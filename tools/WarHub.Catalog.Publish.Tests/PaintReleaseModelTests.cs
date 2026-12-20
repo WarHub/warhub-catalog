@@ -212,6 +212,43 @@ public sealed class PaintReleaseModelTests
         Assert.Contains(expected, Refused(Brand("warhammer-colour", paint)).Message);
     }
 
+    // ---- hexBasis -------------------------------------------------------------------------
+
+    /// <summary>
+    /// The basis of a hex publishes beside it, validates against the schema enum, and is omitted
+    /// where the record has no hex (a basis of no colour describes nothing) or none was recorded.
+    /// </summary>
+    [Fact]
+    public void A_hex_basis_publishes_beside_its_hex_and_only_with_one()
+    {
+        PaintYaml tile = Paint("warhammer-colour/baal-red", "Baal Red", "Contrast");
+        tile.Details.HexBasis = "gw-tile";
+        PaintYaml hexless = Paint("warhammer-colour/nuln-oil", "Nuln Oil", "Shade");
+        hexless.Details.Hex = "";
+        hexless.Details.HexBasis = "chart";
+        PaintYaml unknown = Paint("warhammer-colour/abaddon-black", "Abaddon Black", "Base");
+
+        (JsonElement paints, _) = Publish(Brand("warhammer-colour", tile, hexless, unknown));
+        Dictionary<string, JsonElement> byId = paints.GetProperty("paints").EnumerateArray()
+            .ToDictionary(p => p.GetProperty("id").GetString()!);
+
+        Assert.Equal("gw-tile", byId["warhammer-colour/baal-red"].GetProperty("hexBasis").GetString());
+        string[] keys = [.. byId["warhammer-colour/baal-red"].EnumerateObject().Select(p => p.Name)];
+        Assert.Equal(Array.IndexOf(keys, "hex") + 1, Array.IndexOf(keys, "hexBasis"));
+        Assert.False(byId["warhammer-colour/nuln-oil"].TryGetProperty("hexBasis", out _));
+        Assert.False(byId["warhammer-colour/abaddon-black"].TryGetProperty("hexBasis", out _));
+    }
+
+    [Fact]
+    public void A_hex_basis_outside_the_vocabulary_fails_the_build()
+    {
+        PaintYaml paint = Paint("warhammer-colour/baal-red", "Baal Red", "Contrast");
+        paint.Details.HexBasis = "guess";
+
+        Assert.Contains("hexBasis 'guess' is not one of chart, gw-tile, override, svg-fill",
+            Refused(Brand("warhammer-colour", paint)).Message);
+    }
+
     [Fact]
     public void A_status_outside_the_four_values_fails_schema_validation()
     {

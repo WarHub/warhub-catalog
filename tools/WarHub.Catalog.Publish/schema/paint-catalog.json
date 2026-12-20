@@ -52,6 +52,10 @@
           "minItems": 1
         },
         "hex": { "type": "string", "pattern": "^#[0-9a-f]{6}$" },
+        "hexBasis": {
+          "enum": ["gw-tile", "svg-fill", "chart", "override"],
+          "description": "Where `hex` came from, when the catalog recorded it: `gw-tile` (sampled from the manufacturer's storefront tile), `svg-fill` (the fill a vector storefront tile declares), `chart` (another swatch chart the catalog read) or `override` (set by hand after research). Absent when unknown -- a hex taken from the upstream paint list states no basis -- and whenever `hex` is absent."
+        },
         "gradient": {
           "$ref": "#/$defs/gradient",
           "description": "The swatch as a gradient, when the manufacturer shows the colour as one (a Contrast or Shade tile). `hex`, when present, stays the single representative colour that equivalents are computed from."

@@ -65,11 +65,11 @@ public class PaintRecordSchemaTests
     {
         // `WeightG` sits immediately after `VolumeMl` because the two are the same fact measured
         // two ways and the archive YAML should read that way; `container` follows both, as the
-        // vessel the contents are in. The colour facts (gradient, family, tone group and tone)
-        // follow the hex they describe. Property order here IS the on-disk key order.
+        // vessel the contents are in. The colour facts (the hex's basis, gradient, family, tone
+        // group and tone) follow the hex they describe. Property order here IS the on-disk key order.
         string[] expected =
         [
-            "Set", "R", "G", "B", "Hex", "Gradient", "ColourFamily", "ColourGroup", "Tone",
+            "Set", "R", "G", "B", "Hex", "HexBasis", "Gradient", "ColourFamily", "ColourGroup", "Tone",
             "VolumeMl", "WeightG", "Container", "Type", "Finish",
         ];
         string[] actual = typeof(PaintDetails).GetProperties().Select(p => p.Name).ToArray();
@@ -92,7 +92,7 @@ public class PaintRecordSchemaTests
     {
         string[] recordFields =
             ["StatusBasis", "StatusDate", "Introduced", "ReleaseKey", "Lineage", "FormerNames", "Skus"];
-        string[] detailFields = ["Gradient", "ColourFamily", "ColourGroup", "Tone"];
+        string[] detailFields = ["HexBasis", "Gradient", "ColourFamily", "ColourGroup", "Tone"];
         string[] brandFields = ["Status", "RenamedOn", "SucceededBy", "RetiredIds"];
 
         var nullability = new System.Reflection.NullabilityInfoContext();

@@ -172,6 +172,23 @@ public class PaintRecordAdapterTests
         Assert.Equal(("current", "gw-trade"), (stayed.Status, stayed.StatusBasis));
     }
 
+    /// <summary>
+    /// The basis travels with the hex it describes: a merge (same hex, by identity) takes a basis
+    /// this run states and keeps the recorded one when the run states none; a rename that lands
+    /// fresh's hex lands fresh's basis with it, null included.
+    /// </summary>
+    [Fact]
+    public void Merge_And_ApplyRename_CarryTheHexBasisWithTheHex()
+    {
+        PaintRecord charted = R() with { Details = R().Details with { HexBasis = "chart" } };
+
+        Assert.Equal("chart", _a.Merge(charted, R()).Details.HexBasis);
+        Assert.Equal("override", _a.Merge(charted, R() with { Details = R().Details with { HexBasis = "override" } }).Details.HexBasis);
+
+        PaintRecord renamed = _a.ApplyRename(charted, R(name: "Blacker", hex: "#010101"));
+        Assert.Equal(("#010101", null), (renamed.Details.Hex, renamed.Details.HexBasis));
+    }
+
     [Fact]
     public void Merge_KeepsLastKnownPrice_WhenFreshQuotesNone()
     {

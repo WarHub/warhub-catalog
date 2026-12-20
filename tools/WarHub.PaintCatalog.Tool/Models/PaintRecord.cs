@@ -205,6 +205,16 @@ public record PaintDetails
     public required int B { get; init; }
     public required string Hex { get; init; }
     /// <summary>
+    /// WHERE <see cref="Hex"/> CAME FROM, when the tool knows: <c>gw-tile</c> or <c>svg-fill</c>
+    /// (measured from the manufacturer's storefront tile by gen_paint_swatches.py: our own fill),
+    /// <c>chart</c> (any other swatch chart the generator read), or <c>override</c> (a hand-set hex
+    /// in overrides.yaml). Null when nothing recorded it -- unknown, never guessed: an upstream
+    /// Arcturus hex states no basis. The swatch generator reads it to tell its own earlier fills
+    /// from the reference hexes it calibrates against, so the closed vocabulary is shared with
+    /// gen_paint_swatches.py (<see cref="HexBases"/>).
+    /// </summary>
+    public string? HexBasis { get; init; }
+    /// <summary>
     /// The colour as a gradient, for a paint the manufacturer shows as one (a Contrast or Shade
     /// tile): stops along one axis of the swatch. <see cref="Hex"/> stays the single
     /// representative colour that equivalence matching reads.
@@ -244,6 +254,25 @@ public record PaintDetails
     public string? Container { get; init; }
     public string? Type { get; init; }
     public string? Finish { get; init; }
+}
+
+/// <summary>
+/// The closed vocabulary of <see cref="PaintDetails.HexBasis"/>. gen_paint_swatches.py stops on any
+/// other value, so a new basis is added there (OWN_FILL_BASES or REFERENCE_BASES) in the same change.
+/// </summary>
+public static class HexBases
+{
+    /// <summary>A flat or calibrated gradient sample of a GW storefront tile (our own fill).</summary>
+    public const string GwTile = "gw-tile";
+    /// <summary>The declared fill of a GW SVG tile (our own fill).</summary>
+    public const string SvgFill = "svg-fill";
+    /// <summary>Any other swatch chart the generator read (a reference).</summary>
+    public const string Chart = "chart";
+    /// <summary>A hex set by hand in overrides.yaml (a reference).</summary>
+    public const string Override = "override";
+
+    public static readonly IReadOnlySet<string> All =
+        new HashSet<string>(StringComparer.Ordinal) { GwTile, SvgFill, Chart, Override };
 }
 
 /// <summary>One trade code a release is sold under. See <see cref="PaintRecord.Skus"/>.</summary>

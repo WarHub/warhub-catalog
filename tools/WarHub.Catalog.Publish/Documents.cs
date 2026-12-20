@@ -195,6 +195,10 @@ internal sealed record PaintRecord(
     //
     // Earlier spellings of `name` for this same release: a name-only rename is not a new record.
     [property: JsonPropertyOrder(5)] IReadOnlyList<string>? FormerNames = null,
+    // Where `hex` came from, when the paint tool recorded it: `gw-tile` / `svg-fill` (measured
+    // from the manufacturer's storefront tile), `chart` (another swatch chart) or `override` (set
+    // by hand). Absent when unknown -- an upstream hex states no basis -- and whenever `hex` is.
+    [property: JsonPropertyOrder(6)] string? HexBasis = null,
     // The colour as the manufacturer's swatch shows it when that is a gradient (a Contrast or
     // Shade tile). `hex` stays the single representative colour equivalents are computed from.
     [property: JsonPropertyOrder(6)] PaintGradient? Gradient = null,

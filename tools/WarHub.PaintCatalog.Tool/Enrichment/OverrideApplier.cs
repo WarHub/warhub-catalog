@@ -107,6 +107,9 @@ public static class OverrideApplier
                 // PaintCatalogApp.cs:253, which runs BEFORE this one and cannot see the override.
                 // An explicit `hex:` in the same block would be contradictory, so it loses.
                 Hex = colourless ? "" : newHex,
+                // A hand-set hex says where it came from; a cleared one has no basis left. Any
+                // other hex keeps the basis the step that set it recorded (SwatchApplier).
+                HexBasis = colourless ? null : over.Hex is not null ? HexBases.Override : p.HexBasis,
                 R = colourless ? 0 : newR,
                 G = colourless ? 0 : newG,
                 B = colourless ? 0 : newB,
