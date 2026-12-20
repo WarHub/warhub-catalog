@@ -520,6 +520,52 @@ public class CliEndToEndTests
     }
 
     /// <summary>
+    /// A PRODUCED brand's archive is seeded AS LOADED, before reconcile. The archive here has no
+    /// `id` on any record: every archive had that shape before ids were stored, and a stale bot
+    /// paint PR or a hand-added record brings it back. In the same run the source adds a second
+    /// "Black". Seeded as loaded, the archived Model Color pot gets `vallejo/black`, the id the
+    /// publisher has always published for it, and only the newcomer is qualified. Seeded after
+    /// reconcile, the newcomer would already share the name, and the published bare id would be
+    /// re-qualified to `vallejo/black-model-color` so that nobody kept it.
+    /// </summary>
+    [Fact]
+    public async Task RunAsync_AnIdlessArchive_IsSeededAsLoaded_SoANewcomerCannotRequalifyAPublishedId()
+    {
+        string root = Path.Combine(Path.GetTempPath(), $"paint-cli-ids-seed-{Guid.NewGuid():N}");
+        string srcDir = Path.Combine(root, "src");
+        string outDir = Path.Combine(root, "out");
+        string brandFile = Path.Combine(outDir, "brands", "vallejo.yaml");
+        Directory.CreateDirectory(srcDir);
+
+        try
+        {
+            await File.WriteAllTextAsync(Path.Combine(srcDir, "Vallejo.md"), VallejoSample, TestContext.Current.CancellationToken);
+            Assert.Equal(0, await PaintCatalogApp.RunAsync(["--source", srcDir, "--output", outDir]));
+
+            // The same archive as it was before ids were stored: every `id:` line removed.
+            string[] lines = await File.ReadAllLinesAsync(brandFile, TestContext.Current.CancellationToken);
+            await File.WriteAllTextAsync(brandFile,
+                string.Join('\n', lines.Where(l => !l.StartsWith("  id: ", StringComparison.Ordinal))) + "\n",
+                TestContext.Current.CancellationToken);
+            Assert.All((await Archive(outDir, "vallejo")).Paints, p => Assert.Null(p.Id));
+
+            await File.WriteAllTextAsync(Path.Combine(srcDir, "Vallejo.md"), VallejoWithGameColorBlack, TestContext.Current.CancellationToken);
+            Assert.Equal(0, await PaintCatalogApp.RunAsync(["--source", srcDir, "--output", outDir]));
+
+            BrandArchive archive = await Archive(outDir, "vallejo");
+            Assert.Equal("vallejo/black", archive.Paints.Single(p => p.Name == "Black" && p.Details.Set == "Model Color").Id);
+            Assert.Equal("vallejo/black-game-color", archive.Paints.Single(p => p.Name == "Black" && p.Details.Set == "Game Color").Id);
+            Assert.Equal("vallejo/flat-red", archive.Paints.Single(p => p.Name == "Flat Red").Id);
+            Assert.Null(archive.RetiredIds);
+        }
+        finally
+        {
+            if (Directory.Exists(root))
+                Directory.Delete(root, recursive: true);
+        }
+    }
+
+    /// <summary>
     /// A retracted record takes its id into `retiredIds`, and a later paint of the same name --
     /// alone in its name group now, so the rule would hand it the bare id -- is qualified instead:
     /// a published id that 404s must never come back naming a different colour.
