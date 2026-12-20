@@ -91,6 +91,21 @@ public sealed class PaintIdsTests
     }
 
     [Fact]
+    public void An_accented_name_seeds_the_id_production_published()
+    {
+        // Both ids are in release v2026.12.17.2, built under InvariantGlobalization, where the
+        // accented letter was never decomposed. A rule that strips the accent instead would reseed
+        // them as `olivgrun-base` and `ral-6007-grun` (40 published ids would move in all).
+        IReadOnlyList<string> ids = PaintIds.Seed("ak-interactive",
+        [
+            Paint("Olivgrün Base", "AFV", "#5F7537", "AK172"),
+            Paint("Ral 6007 Grün", "AFV (3rd Gen)", "#2A2D1C", "AK11308"),
+        ]);
+
+        Assert.Equal(["ak-interactive/olivgr-n-base", "ak-interactive/ral-6007-gr-n"], ids);
+    }
+
+    [Fact]
     public void Seed_ignores_whatever_is_stored()
     {
         Assert.Equal(["citadel-colour/mephiston-red"],
