@@ -559,36 +559,65 @@ def test_an_unreadable_union_sidecar_fails_the_source_before_anything_is_written
     assert sorted(p.name for p in source_dir.iterdir()) == ["register.jsonl"]  # nothing else, no temp file
 
 
+# The order a run writes a source's files in: observations, the sidecars by name, the cursor.
+_WRITE_ORDER = ["observations.jsonl", "inventory.yaml", "register.jsonl", "cursor.yaml"]
+
+
+@pytest.mark.parametrize("refused", _WRITE_ORDER)
 def test_a_source_writes_each_file_whole_through_a_temporary_beside_it(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, refused: str
 ) -> None:
-    """Observations, sidecars and the cursor are each written to a temporary file and moved into
-    place, so a write that fails leaves the previous file whole, never a truncated one."""
+    """Observations, the sidecars and the cursor are each written to a temporary file and moved
+    into place, so a write that fails leaves that file whole -- the previous version, never a
+    truncated one -- with no temporary beside it, and the run stops before the files after it.
+    Each file's move is refused in turn, the moves before it let through (review, 2026-12-20: only
+    the first move, the observations', was under test)."""
+    import os
+
     import warhub_acquisition.yamlio as yamlio
 
+    def result_of_run(run: int) -> StrategyResult:
+        return StrategyResult(
+            observations=[obs(f"toy-src:{key}") for key in "ab"[: run + 1]],
+            full_sweep=False,
+            stats={},
+            cursor={"page": run},
+            sidecars={
+                "register.jsonl": register_sidecar(
+                    [{"event": "insert", "unitCode": str(code), "date": "2026-07-01"} for code in range(run + 1)]),
+                "inventory.yaml": Sidecar(rows=[{"fileName": f"run{run}.xlsx", "status": "parsed"}],
+                                          mode="replace-yaml"),
+            },
+        )
+
     paths = DataPaths(tmp_path)
-    result = StrategyResult(observations=[obs("toy-src:a")], full_sweep=False, stats={}, cursor={},
-                            sidecars={"register.jsonl": register_sidecar(
-                                [{"event": "insert", "unitCode": "1", "date": "2026-07-01"}])})
-    register("toy-src", result, monkeypatch)
-    run_source(descriptor(minCount=1), paths, context(tmp_path))
     source_dir = paths.evidence_products / "toy-src"
+    register("toy-src", result_of_run(0), monkeypatch)
+    run_source(descriptor(minCount=1), paths, context(tmp_path))
     before = {p.name: p.read_bytes() for p in source_dir.iterdir()}
-    assert sorted(before) == ["cursor.yaml", "observations.jsonl", "register.jsonl"]
+    assert sorted(before) == sorted(_WRITE_ORDER)
 
     moved: list[str] = []
+    replace = os.replace
 
-    def refuse(src, dst):
-        moved.append(Path(src).name)
-        raise PermissionError(13, "in use", str(dst))
+    def refuse_one(src, dst):
+        moved.append(Path(dst).name)
+        if Path(dst).name == refused:
+            raise PermissionError(13, "in use", str(dst))
+        replace(src, dst)
 
-    monkeypatch.setattr(yamlio.os, "replace", refuse)
-    result.observations = [obs("toy-src:a"), obs("toy-src:b")]
+    monkeypatch.setattr(yamlio.os, "replace", refuse_one)
+    register("toy-src", result_of_run(1), monkeypatch)
     with pytest.raises(PermissionError):
         run_source(descriptor(minCount=1), paths, context(tmp_path))
 
-    assert moved == [".observations.jsonl.tmp"]
-    assert {p.name: p.read_bytes() for p in source_dir.iterdir()} == before  # whole, and no temporary left
+    at = _WRITE_ORDER.index(refused)
+    assert moved == _WRITE_ORDER[: at + 1]
+    after = {p.name: p.read_bytes() for p in source_dir.iterdir()}
+    assert sorted(after) == sorted(_WRITE_ORDER)  # no temporary left beside them
+    assert after[refused] == before[refused]  # the refused file is whole, as it was
+    assert [name for name in _WRITE_ORDER[:at] if after[name] == before[name]] == []  # the moves before it landed
+    assert [name for name in _WRITE_ORDER[at + 1:] if after[name] != before[name]] == []  # nothing after it was written
 
 
 def test_an_unwritable_sidecar_is_refused_before_any_evidence_is_written(
