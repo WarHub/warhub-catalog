@@ -902,6 +902,80 @@ def test_a_register_code_change_across_ranges_is_a_range_link_and_one_within_a_r
     }
 
 
+def test_a_range_change_made_by_a_deletion_and_an_insertion_is_a_range_link() -> None:
+    """Hexwraith Flame: GW deleted the Technical 24 ml 99189956026 on 2022-06-13 and inserted the
+    Contrast 18 ml 99189960060 on 2022-07-04, with no code change between them."""
+    result = run(
+        register=[
+            event("delete", "2022-06-13", "99100003951", "TECHNICAL: TEST FLAME (24ML) (6-PACK)", ssc="27-95"),
+            event("insert", "2022-07-04", "99100003952", "CONTRAST: TEST FLAME (18ML) (6-PACK)", ssc="27-95"),
+        ]
+    )
+    old = release(result, CITADEL, "gw:27-95/technical/24ml")
+    new = release(result, CITADEL, "gw:27-95/contrast/18ml")
+    assert old.superseded_by == (new, "range") and new.supersedes == [(old, "range")]
+    assert (old.status, old.status_basis, old.status_date) == ("discontinued", "superseded", "2022-06-13")
+    assert lines(result, "range_order_ambiguous") == []
+
+
+@pytest.mark.parametrize(
+    ("register", "expected"),
+    [
+        pytest.param(
+            [
+                event("insert", "2019-06-15", "99100003961", "TECHNICAL: TEST GLOOM (24ML) (6-PACK)", ssc="27-96"),
+                event("delete", "2023-01-09", "99100003961", "TECHNICAL: TEST GLOOM (24ML) (6-PACK)", ssc="27-96"),
+                event("insert", "2022-07-04", "99100003962", "CONTRAST: TEST GLOOM (18ML) (6-PACK)", ssc="27-96"),
+            ],
+            "citadel-colour gw:27-96: gw:27-96/contrast/18ml (2022-07-04 to not withdrawn), "
+            "gw:27-96/technical/24ml (2019-06-15 to 2023-01-09)",
+            id="the-ranges-overlap",
+        ),
+        pytest.param(
+            [
+                event("delete", "2022-06-13", "99100003961", "TECHNICAL: TEST GLOOM (24ML) (6-PACK)", ssc="27-96"),
+                event("delete", "2024-01-08", "99100003962", "CONTRAST: TEST GLOOM (18ML) (6-PACK)", ssc="27-96"),
+            ],
+            "citadel-colour gw:27-96: gw:27-96/contrast/18ml (? to 2024-01-08), gw:27-96/technical/24ml (? to 2022-06-13)",
+            id="the-newer-range-has-no-known-start",
+        ),
+        pytest.param(
+            [
+                event("insert", "2019-06-15", "99100003961", "TECHNICAL: TEST GLOOM (24ML) (6-PACK)", ssc="27-96"),
+                event("insert", "2019-06-15", "99100003963", "TECHNICAL: TEST GLOOM (12ML) (6-PACK)", ssc="27-96"),
+                event("delete", "2022-06-13", "99100003961", "TECHNICAL: TEST GLOOM (24ML) (6-PACK)", ssc="27-96"),
+                event("delete", "2022-06-13", "99100003963", "TECHNICAL: TEST GLOOM (12ML) (6-PACK)", ssc="27-96"),
+                event("insert", "2022-07-04", "99100003962", "CONTRAST: TEST GLOOM (18ML) (6-PACK)", ssc="27-96"),
+            ],
+            "citadel-colour gw:27-96: gw:27-96/contrast/18ml (2022-07-04 to not withdrawn), "
+            "gw:27-96/technical/12ml (2019-06-15 to 2022-06-13), gw:27-96/technical/24ml (2019-06-15 to 2022-06-13)",
+            id="the-older-range-has-two-sizes-in-no-order",
+        ),
+    ],
+)
+def test_ranges_the_register_does_not_order_are_not_linked_and_are_reported(register, expected) -> None:
+    result = run(register=register)
+    assert all(r.superseded_by is None for r in result.releases)
+    assert lines(result, "range_order_ambiguous") == [expected]
+
+
+def test_a_range_follows_a_chain_of_sizes_from_its_last_size() -> None:
+    result = run(
+        register=[
+            event("insert", "2019-06-15", "99100003971", "TECHNICAL: TEST SHADE (24ML) (6-PACK)", ssc="27-97"),
+            event("delete", "2020-11-30", "99100003971", "TECHNICAL: TEST SHADE (24ML) (6-PACK)", ssc="27-97"),
+            event("insert", "2020-11-30", "99100003972", "TECHNICAL: TEST SHADE (12ML) (6-PACK)", ssc="27-97"),
+            event("delete", "2022-06-13", "99100003972", "TECHNICAL: TEST SHADE (12ML) (6-PACK)", ssc="27-97"),
+            event("insert", "2022-07-04", "99100003973", "CONTRAST: TEST SHADE (18ML) (6-PACK)", ssc="27-97"),
+        ]
+    )
+    links = {(r.key, r.superseded_by[0].key, r.superseded_by[1]) for r in result.releases if r.superseded_by}
+    assert links == {
+        ("gw:27-97/technical/24ml", "gw:27-97/technical/12ml", "resize"),
+        ("gw:27-97/technical/12ml", "gw:27-97/contrast/18ml", "range"),
+    }
+
+
 def test_releases_of_one_range_and_lineage_are_linked_by_their_dates_when_unambiguous() -> None:
     result = run(
         register=[

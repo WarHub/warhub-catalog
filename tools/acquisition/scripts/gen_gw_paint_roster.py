@@ -921,9 +921,10 @@ def _reason(old: Release, new: Release) -> str:
 def _supersession(releases: list[Release], rel_of: dict[str, Release], recodes: list[tuple[str, str]], report: Report) -> None:
     """Link releases older -> newer: (a) where GW re-coded a SKU of one onto a SKU of another (a
     register code change, a trade `supersedes` entry); (b) within one (brand, lineage, set), between
-    releases of different volume whose dates order them unambiguously. A release has at most one
-    `supersededBy`: (a) wins over (b), two (a) successors are a conflict (reported, neither kept),
-    and a cycle is dropped."""
+    releases of different volume whose dates order them unambiguously, and then across the ranges
+    of one (brand, lineage) when the register shows one range ending before the next began
+    (`_link_ranges`). A release has at most one `supersededBy`: (a) wins over (b), two (a)
+    successors are a conflict (reported, neither kept), and a cycle is dropped."""
     pairs = set(recodes)
     for release in releases:
         for entry in release.skus:
@@ -955,6 +956,7 @@ def _supersession(releases: list[Release], rel_of: dict[str, Release], recodes: 
             continue
         for older, newer in zip(ordered, ordered[1:]):
             lineage_level[id(older)] = newer
+    _link_ranges(groups, lineage_level, report)
 
     by_id = {id(r): r for r in releases}
     for rid, release in sorted(by_id.items(), key=lambda kv: (kv[1].brand, kv[1].key)):
@@ -1002,6 +1004,50 @@ def _supersession(releases: list[Release], rel_of: dict[str, Release], recodes: 
             report.count(f"supersession.{reason}")
     for release in releases:
         release.supersedes.sort(key=lambda pair: (pair[0].brand, pair[0].key))
+
+
+def _link_ranges(groups: dict[tuple[str, str, str], list[Release]], lineage_level: dict[int, Release], report: Report) -> None:
+    """Rule (b) across ranges: within one (brand, lineage), the releases of one range (one release,
+    or a chain rule (b) linked) follow those of another when the older range's last release was
+    withdrawn on the register no later than the newer range's first was introduced. Each range's
+    last release is then linked to the next range's first (`range`). Anything else -- an unchained
+    range, an unknown date, an overlap -- links nothing and is reported.
+
+    GW moved Hexwraith Flame and Nighthaunt Gloom from Technical (24 ml) to Contrast (18 ml) with a
+    deletion on 2022-06-13 and an insertion on 2022-07-04, not a code change (decision 0.3's range
+    change). The older range needs no introduction of its own (those two have none: their codes
+    predate the register); ranges are ordered by when the evidence first shows them."""
+    by_lineage: dict[tuple[str, str], list[list[Release]]] = {}
+    members_of: dict[tuple[str, str], list[Release]] = {}
+    for (brand, lineage, _set_name), members in sorted(groups.items()):
+        ordered = sorted(members, key=lambda r: (r.start_key or "", r.key))
+        chained = all(id(r) in lineage_level for r in ordered[:-1])
+        by_lineage.setdefault((brand, lineage), []).append(ordered if chained else [])
+        members_of.setdefault((brand, lineage), []).extend(members)
+    for (brand, lineage), ranges in sorted(by_lineage.items()):
+        if len(ranges) < 2:
+            continue
+        known = all(chain and chain[0].start_key for chain in ranges)
+        if known:
+            ranges.sort(key=lambda chain: (str(chain[0].start_key), chain[0].key))
+        if known and all(
+            older[-1].discontinued_by == "gw-register"
+            and older[-1].withdrawal is not None
+            and newer[0].introduced is not None
+            and older[-1].withdrawal <= newer[0].introduced
+            for older, newer in zip(ranges, ranges[1:])
+        ):
+            for older, newer in zip(ranges, ranges[1:]):
+                lineage_level[id(older[-1])] = newer[0]
+            continue
+        report.note(
+            "range_order_ambiguous",
+            f"{brand} {lineage}: "
+            + ", ".join(
+                f"{r.key} ({r.introduced or '?'} to {r.withdrawal or 'not withdrawn'})"
+                for r in sorted(members_of[(brand, lineage)], key=lambda r: r.key)
+            ),
+        )
 
 
 def _status(release: Release, storefront_present: bool, first_seen: str | None) -> None:
