@@ -336,33 +336,42 @@ def test_pack_lines_count_for_their_unit_code():
 
 
 @pytest.mark.parametrize(
-    "workbook,expected",
+    "workbook,sheet,expected",
     [
-        ("China Order Form - 中国订单表格 - 03.08.2026.xlsx", "2026-08-03"),
-        ("China Order Form - 中国订单表格 - 17.08.2026__1.xlsx", "2026-08-17"),
-        ("Trade Direct Range - Sterling.xlsx", "9999-12-31"),
-        ("WH Colour Codes and Barcodes__1.xlsx", "9999-12-31"),
-        ("Order Form 31.02.2026.xlsx", "9999-12-31"),  # not a date
+        ("China Order Form - 中国订单表格 - 03.08.2026.xlsx", "03.08.2026", "2026-08-03"),
+        ("China Order Form - 中国订单表格 - 17.08.2026__1.xlsx", "", "2026-08-17"),
+        # the sheet names the week; these uploads kept an older file name (2026-09-21, 2026-10-20)
+        ("China Order Form - 中国订单表格 - 21.09.2026.xlsx", "28.09.2026", "2026-09-28"),
+        ("China Order Form - 中国订单表格 - 20.10.2026 (1).xlsx", "19.10.2026", "2026-10-19"),
+        ("2026_05_20 Trade Direct Range Sterlingv2__2.xlsx", "Sheet1", "2026-05-20"),
+        ("2026_06 Trade Direct Range - Australia.xlsx", "Sheet1", "2026-06-01"),
+        ("Trade Direct Range - Sterling.xlsx", "Sheet1", ""),
+        ("WH Colour Codes and Barcodes__1.xlsx", "Paint", ""),
+        ("Order Form 31.02.2026.xlsx", "", ""),  # not a date
     ],
 )
-def test_a_listing_is_dated_by_the_date_its_file_name_names(workbook, expected):
+def test_a_listing_is_dated_by_its_sheet_title_else_its_file_name(workbook, sheet, expected):
     from warhub_acquisition.acquire.strategies.gw_trade_sheets import _listing_date
 
-    assert _listing_date(workbook) == expected
+    assert _listing_date(workbook, sheet) == expected
 
 
-def test_a_listing_keeps_a_code_current_only_over_a_withdrawal_no_later_than_itself():
-    """A range listing says GW sells the code -- as of the listing. An undated one (the Trade
-    Direct Range) is taken as current; a dated one (a weekly China Order Form) does not outlive a
-    withdrawal made after it: 52 of the 102 withdrawn codes an order form listed were withdrawn 4
-    to 42 days after the newest form that names them (2026-12-20)."""
+def test_a_listing_keeps_a_withdrawn_code_current_only_when_dated_after_the_withdrawal():
+    """A range listing says GW sells the code -- as of the listing's date. One dated after the
+    withdrawal overrides it; one dated the same day or earlier was drawn up before it (an order
+    form is uploaded days before the Monday it names); an undated one (the rebrand map) shows
+    nothing about when it was made, so it overrides nothing. Until 2026-12-20 an undated listing
+    counted as dated 9999-12-31 and kept 99189951336, recoded away on 2026-09-21, current."""
     from warhub_acquisition.acquire.strategies.gw_trade_sheets import _is_archived
 
-    withdrawals = {"RELISTED": "2026-07-01", "STALE": "2026-08-14", "RANGE": "2026-08-14", "UNLISTED": "2026-01-05"}
-    listed = {"RELISTED": "2026-08-03", "STALE": "2026-08-03", "RANGE": "9999-12-31", "CURRENT": "2026-08-03"}
+    withdrawals = {"RELISTED": "2026-07-01", "STALE": "2026-08-14", "SAME-DAY": "2026-09-21",
+                   "UNDATED": "2026-09-21", "UNLISTED": "2026-01-05", "UNDATED-STOP": ""}
+    listed = {"RELISTED": "2026-08-03", "STALE": "2026-08-03", "SAME-DAY": "2026-09-21", "UNDATED": "",
+              "CURRENT": "2026-08-03", "UNDATED-STOP": "2026-08-03"}
     assert {code: _is_archived(code, withdrawals, listed) for code in
-            ("RELISTED", "STALE", "RANGE", "UNLISTED", "CURRENT", "NEVER-SEEN")} == {
-        "RELISTED": False, "STALE": True, "RANGE": False, "UNLISTED": True, "CURRENT": False, "NEVER-SEEN": False}
+            ("RELISTED", "STALE", "SAME-DAY", "UNDATED", "UNLISTED", "UNDATED-STOP", "CURRENT", "NEVER-SEEN")} == {
+        "RELISTED": False, "STALE": True, "SAME-DAY": True, "UNDATED": True, "UNLISTED": True,
+        "UNDATED-STOP": False, "CURRENT": False, "NEVER-SEEN": False}
 
 
 def _replay(tmp_path, rows, run_date="2026-12-20"):
@@ -422,6 +431,95 @@ def test_an_order_form_listing_decides_against_the_register_by_date(tmp_path):
     assert by_key["mfr-gw-trade:99120202075"].archived is False
     assert by_key["mfr-gw-trade:99120204035"].archived is True
     assert (result.stats["discontinued"], result.stats["withdrawn_relisted"]) == (1, 1)
+
+
+_FORM = "China Order Form - 中国订单表格 - {}.xlsx"
+
+
+def _form_row(code, barcode, rrp, name="LAYER: BESTIGOR FLESH (12ML) (6-PACK)"):
+    return {"Product Code": code, "Short Code": "22-38", "Description (ENG)": name, "Module": "E:P360",
+            "Category (ENG)": "Paint - WH Colour - Layer", "Barcode": barcode, "RRP": rrp}
+
+
+def test_the_newest_price_in_force_wins_whatever_order_the_workbooks_are_read_in(tmp_path):
+    """GW restates every yuan RRP on each weekly China Order Form. A first-wins merge kept the
+    first form read, 03.08.2026, and its pre-September prices: 1,389 of the 1,642 products the
+    forms price have a newer RRP in force (2026-12-20). A form dated after the run (21.12.2026,
+    uploaded 2026-12-18) prices nothing yet; the China price file fills only a product no form
+    prices. The Trade Direct Range's UKR is dated by its file name the same way."""
+    unit, unit_ean = "99120202075", "5011921252848"
+    only_priced_by_the_file, its_ean = "99120204035", "5011921179398"
+    forms = [
+        (_FORM.format("03.08.2026"), "03.08.2026", "china-order-form", _form_row(unit, unit_ean, 111.11, "MALLUS")),
+        (_FORM.format("07.09.2026"), "07.09.2026", "china-order-form", _form_row(unit, unit_ean, 122.22, "MALLUS")),
+        (_FORM.format("21.12.2026"), "21.12.2026", "china-order-form", _form_row(unit, unit_ean, 133.33, "MALLUS")),
+    ]
+    price_file = [
+        ("中国价格调整 - 2026年9月__1.xlsx", "Sheet1", "price-changes-china", {
+            "SS Code": "86-50", "Product Code": unit, "Description": "MALLUS", "Barcode": unit_ean, "Qty": 1,
+            "Current CNR": 144.44, "New CNR": 155.55}),
+        ("中国价格调整 - 2026年9月__1.xlsx", "Sheet1", "price-changes-china", {
+            "SS Code": "92-12", "Product Code": only_priced_by_the_file, "Description": "DRYADS",
+            "Barcode": its_ean, "Qty": 1, "Current CNR": 144.44, "New CNR": 155.55}),
+    ]
+    ranges = [
+        ("2026_06 Trade Direct Range - Sterling.xlsx", "Sheet1", "trade-range", {
+            "Product Code": unit, "Description": "MALLUS", "Barcode": unit_ean, "Release Date": "2026-05-30",
+            "UKR": 22.22}),
+        ("2026_05_20 Trade Direct Range Sterlingv2__2.xlsx", "Sheet1", "trade-range", {
+            "Product Code": unit, "Description": "MALLUS", "Barcode": unit_ean, "Release Date": "2026-05-30",
+            "UKR": 11.11}),
+    ]
+    for rows in (forms + price_file + ranges, [*reversed(forms), *price_file, *reversed(ranges)]):
+        by_key, _result = _replay(tmp_path, rows)
+        priced = by_key[f"mfr-gw-trade:{unit}"]
+        assert priced.hints["rrp"] == {"CNY": 122.22}
+        assert priced.priceGbp == 22.22
+        assert by_key[f"mfr-gw-trade:{only_priced_by_the_file}"].hints["rrp"] == {"CNY": 155.55}
+
+
+def test_a_form_dated_after_the_run_neither_lists_nor_prices_yet(tmp_path):
+    """The China Order Form of 21.12.2026 was uploaded on 2026-12-18 for the week that starts on
+    the 21st. On a 2026-12-20 run it is not in force: it keeps no withdrawn code current (it alone
+    would have kept 99189951336 current) and its prices wait for their week."""
+    unit, unit_ean = "99120202075", "5011921252848"
+    rows = [
+        ("Insert_Delete_25.09.2026.xlsx", "Insertions", "register-insert", {
+            "Product Code": unit, "Description": "MALLUS", "Barcode": unit_ean, "Date": "2026-01-05"}),
+        ("Insert_Delete_25.09.2026.xlsx", "Deletions", "register-delete", {
+            "Product Code": unit, "Description": "MALLUS", "Barcode": unit_ean, "Date": "2026-12-01"}),
+        (_FORM.format("30.11.2026"), "30.11.2026", "china-order-form", _form_row(unit, unit_ean, 122.22, "MALLUS")),
+        (_FORM.format("21.12.2026"), "21.12.2026", "china-order-form", _form_row(unit, unit_ean, 133.33, "MALLUS")),
+    ]
+    on_the_20th, _result = _replay(tmp_path, rows)
+    assert (on_the_20th[f"mfr-gw-trade:{unit}"].archived, on_the_20th[f"mfr-gw-trade:{unit}"].hints["rrp"]) == (
+        True, {"CNY": 122.22})
+    on_the_21st, _result = _replay(tmp_path, rows, run_date="2026-12-21")
+    assert (on_the_21st[f"mfr-gw-trade:{unit}"].archived, on_the_21st[f"mfr-gw-trade:{unit}"].hints["rrp"]) == (
+        False, {"CNY": 133.33})
+
+
+def test_an_undated_listing_keeps_no_withdrawn_code_current(tmp_path):
+    """The Warhammer Colour rebrand map names no date. Read as dated 9999-12-31 it kept
+    99189951336 current although the register recoded Bestigor Flesh back off it on 2026-09-21
+    (the 25.09.2026 register, 2026-12-20)."""
+    def recode(new, old, date):
+        return ("Insert_Delete_25.09.2026.xlsx", "Code Changes", "code-changes", {
+            "New Product Code": new + "06", "Old Product Code": old + "06",
+            "Description": "LAYER: BESTIGOR FLESH (12ML) (6-PACK)", "New SS Code": "22-38", "Old SS Code": "22-38",
+            "New Barcode": new + "06" + _check(new + "06"), "Old Barcode": old + "06" + _check(old + "06"),
+            "Date": date})
+
+    by_key, _result = _replay(tmp_path, [
+        ("WH Colour Codes and Barcodes__1.xlsx", "Paint", "rebrand-map", {
+            "Original SKU": "99189951243", "New SKU": "99189951336", "SSC": "22-38",
+            "Product Description": "L: Bestigor Flesh 12Ml Row X6", "New Individual barcode": "501192119745-3",
+            "Range": "E:P360", "Type": "ROW"}),
+        recode("99189951336", "99189951243", "2026-09-04"),
+        recode("99189951243", "99189951336", "2026-09-21"),
+    ])
+
+    assert by_key["mfr-gw-trade:99189951336"].archived is True
 
 
 def test_unknown_vendor_name_fails_loudly():

@@ -98,9 +98,10 @@ non-archived member. A code is withdrawn when its latest dated withdrawal in the
 Deletions row, or the old side of a code change) is later than its latest dated start (an
 Insertions row, or the new side of a code change) -- the rule the paint roster applies too. Only a
 sheet that lists what GW sells (`_LISTING_KINDS`: the Trade Direct Range, the China Order Form,
-the rebrand map's new SKUs) keeps a withdrawn code current, and a dated one (an order form) only
-over a withdrawal no later than its own date. A unit-barcode reference list, a price list and the register's
-own Insertions attest a code and its barcode, never current sale.
+the rebrand map's new SKUs) keeps a withdrawn code current, and only when it is dated after the
+withdrawal (`_is_archived`); the rebrand map names no date, so it keeps none. A unit-barcode
+reference list, a price list and the register's own Insertions attest a code and its barcode,
+never current sale.
 
 Four data hazards, each measured and gated (research doc SS4.2; the fourth, probe 2026-12-20):
 
@@ -133,11 +134,15 @@ The price lists (`_PRICE_KINDS`, four layouts, measured 2026-12-20) rank below e
 workbook: their rows are applied last and only fill what is absent, so a price list never
 replaces a name, barcode, SSC or date another workbook gives. A price-change file holds old and
 new prices; the new ones apply from the month its file name names (`September 2026`,
-`2026年9月`), and when no month can be read only the old ones are used. A 13-digit pack code
-(`…06`, `…03`) adds `packCode` / `caseGtin` / `packQuantity` hints to its unit's observation and
-mints none. GW's ANZ export drops the EAN check digit (`501192125284` for `5011921252848`): a
-12-digit barcode with an accepted GS1 prefix gets its check digit back (`_row_barcode`), and an
-observation whose barcode is a rebuilt one carries the hint `eanCheckDigit: rebuilt`.
+`2026年9月`), and when no month can be read only the old ones are used. A price is a dated fact,
+so prices are decided once every row is read (`_decide_prices`): per currency, the newest
+workbook in force wins -- GW restates every yuan RRP on each weekly China Order Form -- a
+workbook dated after the run gives none, and a price list fills only a currency no other
+workbook prices. A 13-digit pack code (`…06`, `…03`) adds `packCode` / `caseGtin` /
+`packQuantity` hints to its unit's observation and mints none. GW's ANZ export drops the EAN
+check digit (`501192125284` for `5011921252848`): a 12-digit barcode with an accepted GS1 prefix
+gets its check digit back (`_row_barcode`), and an observation whose barcode is a rebuilt one
+carries the hint `eanCheckDigit: rebuilt`.
 
 `full_sweep` is always False: this is a budgeted slice of workbooks, not a population census of
 GW's range, and must never drive miss-streak/liveness decisions for products it does not list.
@@ -398,16 +403,17 @@ _SHEET_KINDS: tuple[tuple[str, frozenset[str], str | None], ...] = (
 KNOWN_KINDS: frozenset[str] = frozenset(kind for kind, _signature, _title in _SHEET_KINDS)
 
 # The kinds that list what GW sells: the Trade Direct Range, the weekly China Order Form and the
-# Warhammer Colour rebrand map's new SKUs. A code on one of them stays current over a register
-# withdrawal dated no later than the listing (`_listing_date`, `_withdrawals`). Everything else --
-# the register itself, a unit-barcode reference list (Individual Barcodes April 2025, re-uploaded
-# on 2026-06-10 as 独立条形码 2025年4月_1), a price list, the rebrand file's Hobby tab, the Tone Pro
-# codes -- attests a code and its barcode, not that GW still sells it. (Adding the Hobby tab and the
-# Tone Pro codes would keep no further code current, measured 2026-12-20.)
+# Warhammer Colour rebrand map's new SKUs. A code one of them lists stays current over a register
+# withdrawal dated BEFORE the listing (`_listing_date`, `_is_archived`); the rebrand map names no
+# date, so it keeps no withdrawn code current. Everything else -- the register itself, a
+# unit-barcode reference list (Individual Barcodes April 2025, re-uploaded on 2026-06-10 as
+# 独立条形码 2025年4月_1), a price list, the rebrand file's Hobby tab, the Tone Pro codes -- attests
+# a code and its barcode, not that GW still sells it.
 _LISTING_KINDS: frozenset[str] = frozenset({"trade-range", "china-order-form", "rebrand-map"})
 
 # The price lists. Their rows are applied after every other workbook's and only fill what is
-# absent (`_merge` is first-wins), so a price list never replaces a name, barcode, SSC or date.
+# absent (`_merge` is first-wins), so a price list never replaces a name, barcode, SSC or date;
+# their prices rank below every other workbook's too (`_price_rank`).
 _PRICE_KINDS: frozenset[str] = frozenset(
     {"price-changes-anz", "price-changes-china", "price-list-tone-pro", "price-list-tone-pro-anz"}
 )
@@ -1182,6 +1188,44 @@ def _price(row: dict, *names: str) -> float | None:
     return price if price > 0 else None
 
 
+# The date of a sheet whose title and file name name none (the rebrand map). It sorts before every
+# date: such a listing keeps no withdrawn code current, and such a price ranks below every dated one.
+_UNDATED = ""
+# `China Order Form - … - 03.08.2026.xlsx` (day first, like every GW date), and the Trade Direct
+# Range's `2026_05_20 Trade Direct Range Sterlingv2__2.xlsx` / `2026_06 Trade Direct Range -
+# Australia.xlsx` (a month alone is its first day).
+_DMY_DATE_RE = re.compile(r"(?<!\d)(\d{2})\.(\d{2})\.(\d{4})(?!\d)")
+_YMD_DATE_RE = re.compile(r"(?<!\d)(\d{4})_(\d{2})(?:_(\d{2}))?(?![\d_])")
+
+
+def _date_named_by(text: str) -> str:
+    """The ISO date a file or sheet name names, or `_UNDATED`."""
+    match = _DMY_DATE_RE.search(text)
+    parts = (match.group(3), match.group(2), match.group(1)) if match else None
+    if parts is None:
+        match = _YMD_DATE_RE.search(text)
+        parts = (match.group(1), match.group(2), match.group(3) or "01") if match else None
+    if parts is not None:
+        try:
+            return _dt.date(*(int(part) for part in parts)).isoformat()
+        except ValueError:
+            pass
+    return _UNDATED
+
+
+def _listing_date(workbook: str, sheet: str = "") -> str:
+    """The date a sheet lists what GW sells and prices it from: the date its title names, else the
+    date its file name names, else `_UNDATED`.
+
+    The sheet comes first because the weekly China Order Form titles its one sheet with the Monday
+    of the week it is for, and its file name can lag: an upload named `… - 21.09.2026.xlsx` and one
+    named `… - 21.09.2026__1.xlsx` hold the sheet `28.09.2026`, and `… - 20.10.2026 (1).xlsx` holds
+    `19.10.2026` (the 41 listed spreadsheets, 2026-12-20).
+    """
+    dated = _date_named_by(sheet)
+    return dated if dated != _UNDATED else _date_named_by(workbook)
+
+
 # Which retail column fills which field, per sheet kind, as (target, current column, new column).
 # A target `rrp.<CUR>` is a key of the `rrp` hint; `priceGbp` / `priceEur` are Observation fields.
 # A price-change file's new column applies from the month its file name names (`_effective_month`).
@@ -1258,6 +1302,65 @@ def _row_prices(
     return fields.get("priceGbp"), fields.get("priceEur"), rrp
 
 
+# A price's rank: (tier, the date it is in force from). The price lists are tier 0 and rank below
+# every other workbook; their prices only fill what no other workbook prices, the first list
+# winning. Any other workbook's price -- the order forms' yuan `RRP`, the Trade Direct Range's
+# `UKR` -- is tier 1, in force from the date its sheet or file name names (`_listing_date`;
+# undated sorts first). Equal ranks keep the first-read price.
+_PRICE_LIST_RANK: tuple[int, str] = (0, _UNDATED)
+
+
+def _price_rank(kind: str | None, workbook: str, sheet: str, run_date: str) -> tuple[int, str] | None:
+    """The rank of a row's prices (`_decide_prices`), or None when they are not in force yet: a
+    workbook dated after the run states prices GW has not brought in, which are not published --
+    the China Order Form of 21.12.2026, uploaded on 2026-12-18, prices the week that starts on the
+    21st."""
+    if kind in _PRICE_KINDS:
+        return _PRICE_LIST_RANK
+    dated = _listing_date(workbook, sheet)
+    if dated != _UNDATED and dated > run_date:
+        return None
+    return (1, dated)
+
+
+def _claim_prices(
+    claims: dict[str, dict[str, tuple[tuple[int, str], float]]],
+    key: str,
+    rank: tuple[int, str],
+    prices: tuple[float | None, float | None, dict[str, float]],
+) -> None:
+    """Note a row's retail prices against its observation's key, keeping per target the best-ranked."""
+    price_gbp, price_eur, rrp = prices
+    held = claims.setdefault(key, {})
+    targets = {"priceGbp": price_gbp, "priceEur": price_eur, **{f"rrp.{cur}": value for cur, value in rrp.items()}}
+    for target, value in targets.items():
+        if value is not None and (target not in held or rank > held[target][0]):
+            held[target] = (rank, value)
+
+
+def _decide_prices(
+    observations: dict[str, Observation], claims: dict[str, dict[str, tuple[tuple[int, str], float]]]
+) -> None:
+    """Set each observation's `priceGbp` / `priceEur` and `rrp` hint from its best-ranked claims.
+
+    Decided once every row is read, like `archived`, because a price is a dated fact and a
+    first-wins merge kept the OLDEST: GW's weekly China Order Forms restate every yuan RRP, and the
+    first one read (03.08.2026) predates the September 2026 price change. Of the 1,642 products the
+    forms price, 1,389 have a newest RRP in force other than that first form's (measured over the
+    41 listed spreadsheets, 2026-12-20).
+    """
+    for key, held in claims.items():
+        observation = observations.get(key)
+        if observation is None:
+            continue
+        rrp = {target[4:]: value for target, (_rank, value) in held.items() if target.startswith("rrp.")}
+        for field in ("priceGbp", "priceEur"):
+            if field in held:
+                setattr(observation, field, held[field][1])
+        if rrp:
+            observation.hints["rrp"] = dict(sorted(rrp.items()))
+
+
 def _merge(existing: Observation, fresh: Observation) -> Observation:
     """Fold a second row for the same product code into the observation already built for it.
 
@@ -1296,23 +1399,6 @@ def _merge(existing: Observation, fresh: Observation) -> Observation:
 # it) and that STOP one (it left the range, or a code change moved the product off it).
 _START_EVENTS = ("insert", "recode-to")
 _STOP_EVENTS = ("delete", "recode-from")
-# The listing date of a listing whose file name names none (the Trade Direct Range, the rebrand
-# map): it keeps a code current over any withdrawal.
-_UNDATED_LISTING = "9999-12-31"
-_LISTING_DATE_RE = re.compile(r"(?<!\d)(\d{2})\.(\d{2})\.(\d{4})(?!\d)")
-
-
-def _listing_date(workbook: str) -> str:
-    """The date a listing's file name names (`China Order Form - … - 03.08.2026.xlsx` is
-    2026-08-03, day first like every GW date), else `_UNDATED_LISTING`."""
-    match = _LISTING_DATE_RE.search(workbook)
-    if match:
-        day, month, year = (int(part) for part in match.groups())
-        try:
-            return _dt.date(year, month, day).isoformat()
-        except ValueError:
-            pass
-    return _UNDATED_LISTING
 
 
 def _withdrawals(events: list[dict], undated_deletions: set[str]) -> dict[str, str]:
@@ -1355,10 +1441,16 @@ def _withdrawals(events: list[dict], undated_deletions: set[str]) -> dict[str, s
 
 
 def _is_archived(code: str, withdrawals: dict[str, str], listed: dict[str, str]) -> bool:
-    """Withdrawn by the register, and not listed by a listing dated on or after the withdrawal."""
+    """Withdrawn by the register, and not listed again by a listing dated AFTER the withdrawal.
+
+    A listing dated the day of the withdrawal does not override it: GW uploads each weekly China
+    Order Form days before the Monday it is dated (03.08.2026 on 2026-07-31, 21.12.2026 on
+    2026-12-18), so a form dated that day was drawn up before the withdrawal. An undated listing
+    overrides nothing, since nothing shows it was made after the withdrawal.
+    """
     if code not in withdrawals:
         return False
-    return code not in listed or withdrawals[code] > listed[code]
+    return listed.get(code, _UNDATED) <= withdrawals[code]
 
 
 def _mint_lineage_records(observations: dict[str, Observation], stats: dict[str, int]) -> None:
@@ -1930,7 +2022,7 @@ def gw_trade_sheets_strategy(
     undated_deletions: set[str] = set()
 
     observations: dict[str, Observation] = {}
-    # The newest listing date of each code a listing kind names (`_listing_date`).
+    # The newest date each code was listed on (`_LISTING_KINDS`, `_listing_date`).
     listed: dict[str, str] = {}
     # (surviving observation key, old product code, raw old barcode) from `Code Changes` rows.
     # Collected here and resolved AFTER every workbook is parsed, because the placeholder filter
@@ -1938,6 +2030,13 @@ def gw_trade_sheets_strategy(
     lineage: list[tuple[str, str, object, str | None, str | None]] = []
     # Price-list pack rows whose unit no row observes, per workbook (the inventory's notes).
     orphan_packs: dict[str, int] = {}
+    # Every retail price a row states, by observation key and target (`_decide_prices`).
+    price_claims: dict[str, dict[str, tuple[tuple[int, str], float]]] = {}
+
+    def claim_prices(kind: str, workbook_name: str, sheet_title: str, row: dict, key: str) -> None:
+        rank = _price_rank(kind, workbook_name, sheet_title, run_date)
+        if rank is not None:
+            _claim_prices(price_claims, key, rank, _row_prices(row, kind, workbook_name, run_date))
 
     # The price lists rank below every other workbook: their rows come last and only fill.
     ordered = [item for item in captured if item[2] not in _PRICE_KINDS]
@@ -1967,14 +2066,9 @@ def gw_trade_sheets_strategy(
                     continue
                 hints = _row_hints(row, sheet_title, str(name), kind)
                 hints.update(_pack_hints(pack[:_CODE_DIGITS], pack, _first(row, "Barcode", *_CASE_GTIN_COLUMNS)))
-                price_gbp = price_eur = None
+                observations[key] = _merge(existing, existing.model_copy(update={"hints": hints}))
                 if kind in _UNIT_PRICED_PACK_KINDS:
-                    price_gbp, price_eur, rrp = _row_prices(row, kind, workbook_name, run_date)
-                    if rrp:
-                        hints["rrp"] = rrp
-                fresh = existing.model_copy(update={"priceGbp": price_gbp, "priceEur": price_eur, "hints": hints,
-                                                    "ean": None})
-                observations[key] = _merge(existing, fresh)
+                    claim_prices(kind, workbook_name, sheet_title, row, key)
                 continue
             stats["price_unit_rows"] += 1
 
@@ -2001,9 +2095,6 @@ def gw_trade_sheets_strategy(
                 stats["ean_rebuilt_agrees"] += 1
             else:
                 stats["ean_rebuilt_differs"] += 1
-        price_gbp, price_eur, rrp = _row_prices(row, kind, workbook_name, run_date)
-        if rrp:
-            hints["rrp"] = rrp
 
         # Re-coding lineage: this row says "old code -> this code". Recorded against
         # the SURVIVING key and resolved after the whole harvest (see below). A row
@@ -2018,8 +2109,6 @@ def gw_trade_sheets_strategy(
             name=str(name).strip(),
             sku=sku,
             ean=ean,
-            priceGbp=price_gbp,
-            priceEur=price_eur,
             hints=hints,
             firstSeen=run_date,
             lastSeen=run_date,
@@ -2028,11 +2117,17 @@ def gw_trade_sheets_strategy(
             extractor="gw-trade-sheets",
         )
         observations[key] = fresh if existing is None else _merge(existing, fresh)
+        claim_prices(kind, workbook_name, sheet_title, row, key)
         if kind in _LISTING_KINDS:
-            listed[sku] = max(listed.get(sku, ""), _listing_date(workbook_name))
+            dated = _listing_date(workbook_name, sheet_title)
+            if dated <= run_date:
+                # A listing dated after the run is not in force yet, as its prices are not
+                # (`_price_rank`): it keeps nothing current until its week begins.
+                listed[sku] = max(listed.get(sku, _UNDATED), dated)
         if kind == "register-delete" and _as_date(_first(row, "Date", "Change Date", "Effective Date")) is None:
             undated_deletions.add(sku)
         stats["emitted"] += 1
+    _decide_prices(observations, price_claims)
 
     # Refresh the committed extract only on a live run -- a `--from-snapshot` parse must never
     # rewrite the file it just read (a budgeted or partly-failed replay would truncate it).
@@ -2044,7 +2139,7 @@ def gw_trade_sheets_strategy(
     for observation in observations.values():
         observation.archived = _is_archived(str(observation.sku), withdrawals, listed)
     stats["discontinued"] = sum(1 for o in observations.values() if o.archived)
-    # Withdrawn by the register but listed again on or after the withdrawal: kept current.
+    # Withdrawn by the register but listed again after the withdrawal: kept current.
     stats["withdrawn_relisted"] = sum(1 for o in observations.values() if o.sku in withdrawals and not o.archived)
 
     _attach_lineage(lineage, observations, stats)
