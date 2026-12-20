@@ -214,11 +214,12 @@ def _check_paints(
     *inferred* by the resolver from competing observations and carries an `eanConfidence` grade,
     so a provisional one is a guess a better source may legitimately correct. Paint records carry
     no such field and no such grade: a paint barcode is transcribed from a brand/trade register,
-    every one is attested, and nothing in the paint pipeline replaces one pot's barcode with a
-    different one -- a reformulation mints a NEW record and the old barcode stays on the old one.
-    So there is no defensible "provisional" tier to demote paints into; treating them all as
-    ungated would leave the gate vacuous, which is the gap this closes. No `eanConfidence` is
-    invented on paints.
+    every one is attested, and nothing in the paint pipeline guesses one. A reformulation mints a
+    NEW record, and a barcode moves to another record only on the evidence: a GW roster gives it
+    to the release GW now sells it under, and the paint tool refuses a run that would drop one
+    from the archive (`Reconcile/BarcodeConservation.cs`). So there is no defensible "provisional"
+    tier to demote paints into; treating them all as ungated would leave the gate vacuous, which is
+    the gap this closes. No `eanConfidence` is invented on paints.
 
     Matching is deliberately identity-free at the record level: the question is whether a barcode
     is still held, not by which record. A record may be renamed, re-set or re-coded, `name` is not

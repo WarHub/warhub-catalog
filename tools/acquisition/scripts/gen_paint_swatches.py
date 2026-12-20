@@ -6,7 +6,7 @@ cache), samples swatch colours — anchored to the vector code labels for PDFs (
 swatch/pdf_chart.py) or to configured grid geometry for raster chart images (`type:
 grid-image`, see swatch/grid_image.py) — and projects them onto the paint catalog's
 identities — code-matched, once, here, so the C# SwatchApplier only ever does exact
-"{Name}|{Set}" lookups (same architecture as the barcode and harvest bridges).
+"{Name}|{Set}" lookups (same architecture as the harvest bridge).
 
 Outputs, all committed / reviewable:
 - data/paints/swatches/<brand>.yaml — entries ONLY for catalog paints whose hex is empty
