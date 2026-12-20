@@ -389,35 +389,29 @@ public record PaintOverride
     /// Writing it is a statement that this product is measured by mass, so
     /// <see cref="NetContents.Merge"/> drops <see cref="VolumeMl"/> and <see cref="Packaging"/>
     /// rather than leaving the record claiming both (see that class for why the coalesce every
-    /// other field here uses cannot do the job). Like <see cref="AdditionalEans"/> and the prices,
-    /// this is ALSO the read shape of the generated barcode bridge, so the property must exist
-    /// here or a `weightG` in that file is silently dropped by IgnoreUnmatchedProperties.
+    /// other field here uses cannot do the job).
     /// </summary>
     public int? WeightG { get; init; }
     public string? Packaging { get; init; }
     /// <summary>See PaintRecord.SoldSeparately. `false` states set-exclusivity; null is unstated.</summary>
     public bool? SoldSeparately { get; init; }
     public string? Ean { get; init; }
-    /// <summary>
-    /// Extra barcodes for this paint. Also the read shape for the generated barcodes file
-    /// (BarcodeEnricher deserializes into this type), which is why the property must exist here or
-    /// `additionalEans` is silently discarded by IgnoreUnmatchedProperties at parse time.
-    /// </summary>
+    /// <summary>Extra barcodes for this paint (see PaintRecord.AdditionalEans).</summary>
     public List<string>? AdditionalEans { get; init; }
 
     /// <summary>
     /// Marks a paint the manufacturer no longer sells, which drives `status: discontinued` and
     /// `availability: out_of_stock` via PaintRecordMapper. It exists as an override because
-    /// discontinuation is an ABSENCE -- the upstream source simply stops listing a paint, and the
-    /// manufacturer bridge is built from trade rows that by definition no longer contain it, so
-    /// neither can assert it. A researched, cited decision recorded as data is the honest shape.
+    /// discontinuation is an ABSENCE -- the upstream source simply stops listing a paint, so it
+    /// cannot assert it. A researched, cited decision recorded as data is the honest shape. A brand
+    /// built from a roster is the exception: GW's evidence states its status, and an override that
+    /// flips one is reported every run (PaintCatalogApp).
     /// </summary>
     public bool? IsDiscontinued { get; init; }
     /// <summary>
-    /// Manufacturer list price. Like <see cref="AdditionalEans"/> these are ALSO the read shape for
-    /// the generated manufacturer bridge file, so the bridge can carry trade prices. Availability
-    /// deliberately does not travel with them: trade evidence carries no stock signal, and one
-    /// paint identity spans several retail SKUs whose stock differs.
+    /// Manufacturer list price. Availability deliberately does not travel with it: price evidence
+    /// carries no stock signal, and one paint identity spans several retail SKUs whose stock
+    /// differs.
     /// </summary>
     public decimal? PriceGbp { get; init; }
     public decimal? PriceUsd { get; init; }

@@ -1594,8 +1594,8 @@ retract:
     - 'Artist Range|Yellow Oxide||#4B3527'    # -> Oxide Yellow,  SART-56 (yellow-oxide)
 
 # Hand-maintained paint overrides: `{brand-slug}` -> `{Name}|{Set}` -> fields.
-# Applied AFTER the manufacturer bridge (data/paints/barcodes/*.yaml), so an entry here beats both
-# the bridge and the VolumeTable. Keep every entry cited -- these are asserted facts.
+# Applied AFTER the VolumeTable and, for a brand built from a roster (data/paints/rosters/), after
+# the roster, so an entry here beats both. Keep every entry cited -- these are asserted facts.
 #
 # --- Discontinued Citadel paints (researched 2026-07-31 against GW's own storefront) -------------
 # Discontinuation is an ABSENCE: the upstream source stops listing a paint and the trade sheets no
@@ -1610,7 +1610,8 @@ retract:
 #
 # NOT included, deliberately: Mechanicus Standard Grey and Mortarion Green Clear. They look culled
 # from the trade data but are LIVE on GW's storefront with lastChanceToBuy:false -- merely out of
-# stock. They were the two paints the bridge could not name-match, which is why they looked absent.
+# stock. They were the two paints the barcode bridge of the time could not name-match, which is why
+# they looked absent.
 army-painter:
   # Brainmatter Beige is stamped WP1405, which is Basilisk Brown's code. Two paints, one code, and
   # the source states no other. The correct code is WP1406, and that rests on three independent
@@ -2039,13 +2040,10 @@ green-stuff-world:
   # `OverrideApplier.Apply`'s ordinal lookup turns a mistyped key into (OverrideApplier.cs:52-55).
   #
   # WHY A HAND ASSERTION AND NOT THE DURABLE MECHANISM. fe4a2dd's limitation applies here too: an
-  # override has exactly one asserter and no regeneration re-confirms it. The generated manufacturer
-  # bridge would be the durable home -- except `--barcodes` is a single FileInfo
-  # (PaintCatalogApp.cs:41-44), not a directory like `--harvest`, and
-  # .github/workflows/paint-catalog-update.yml:81 hardcodes the citadel-colour path, so a
-  # green-stuff-world.yaml beside it would be read by NOTHING; and `BarcodeEnricher.Apply`'s
-  # projection (BarcodeEnricher.cs:96-118) writes Ean/AdditionalEans/VolumeMl and four prices but
-  # never Packaging, so it could not have carried the container half of this repair regardless.
+  # override has exactly one asserter and no regeneration re-confirms it. No generated input was a
+  # durable home: the manufacturer barcode bridge of the time read Citadel's file alone and could
+  # not write Packaging (it is retired since 2026-12-20, its GW facts now in the GW rosters), so
+  # it could not have carried the container half of this repair regardless.
   # The cost is paid HERE and only here, and it is bought back by
   # tools/acquisition/tests/test_paint_volume_gsw.py, which re-derives all 15 from the evidence on
   # every CI run -- so unlike the `volumeMl: 60` block above these are single-authored but not
@@ -2663,7 +2661,8 @@ scale75:
   # products then claim one catalog identity, which is `add_enrich`'s Mode B, and both are refused.
   # The refusal is correct and it came too late: `data/paints/brands/scale75.yaml` already had
   # SW-40's photo (`4254.jpg`) and its EUR 2.25 on the Artist Range paint, and neither
-  # `ApplyEnrichment` nor `BarcodeEnricher` can take a wrong value back out -- they only blank-fill.
+  # `ApplyEnrichment` (nor, then, the barcode bridge) could take a wrong value back out -- both only
+  # blank-filled.
   #
   # `bridge_scale75`'s docstring defers this, on the grounds that settling it would force SW-40 to
   # "MINT `Titanium Grey|Warfront  Range` ... i.e. assert a new paint on the strength of one store

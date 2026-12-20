@@ -580,9 +580,9 @@ public class OverrideApplierTests
     [Fact]
     public void Override_can_retire_a_paint_the_source_still_lists()
     {
-        // Discontinuation is an ABSENCE -- the upstream source just stops listing a paint and the
-        // manufacturer bridge is built from trade rows that no longer contain it -- so nothing in
-        // the pipeline can assert it. A researched decision recorded here is the only route.
+        // Discontinuation is an ABSENCE -- the upstream source just stops listing a paint -- so
+        // nothing in an Arcturus-built brand can assert it. A researched decision recorded here is
+        // the only route.
         string path = WriteTempOverrides("citadel-colour:\n  Mephiston Red|Base:\n    isDiscontinued: true\n");
 
         IReadOnlyList<Paint> result = OverrideApplier.Apply(SamplePaints, "citadel-colour", path);

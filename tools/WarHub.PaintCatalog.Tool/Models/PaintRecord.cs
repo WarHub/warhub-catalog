@@ -169,7 +169,7 @@ public record PaintRecord
     public List<PaintSku>? Skus { get; init; }
     public string? ImageUrl { get; init; }
     /// <summary>
-    /// Manufacturer list price per currency, from the trade bridge or a hand override. Note that
+    /// Manufacturer list price per currency, from a harvest bridge or a hand override. Note that
     /// <see cref="Availability"/> deliberately does NOT come from the same evidence: trade sheets
     /// carry no stock signal, and one paint identity spans several retail SKUs with different stock.
     /// </summary>

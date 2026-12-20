@@ -28,17 +28,17 @@ public static class VolumeTable
         // map exactly onto the post-2019 SSC block 28-01..28-80.
         //
         // A PRE-2019 12 ml pot is therefore a different product with its own code and barcode, and
-        // must NOT inherit this constant -- give it the manufacturer bridge or an override. That is
+        // must NOT inherit this constant -- give it a roster release or an override. That is
         // also why this stays a per-(brand, set) constant rather than becoming a claim about the
         // range for all time.
         //
-        // This is a TABLE fix rather than 33 bridge entries because the bridge reads RESOLVED
-        // observations, which only hold live SKUs: 31 of the 33 stragglers were culled from GW's
-        // register on 2022-06-13 and can never be reached by it. The 2022 event is a re-code plus a
-        // cull, NOT a repack -- every one of the 30 Air rows in the `Code Changes` register carries
-        // the same `(24ML)` description on both sides with its SSC preserved, while both the
-        // product code and the barcode change. So the generations are distinct products of
-        // identical volume, and the pre-2022 pots were 24 ml too.
+        // This is a TABLE fix rather than 33 entries in the barcode bridge of the time because that
+        // bridge read RESOLVED observations, which only hold live SKUs: 31 of the 33 stragglers
+        // were culled from GW's register on 2022-06-13 and can never be reached by it. The 2022
+        // event is a re-code plus a cull, NOT a repack -- every one of the 30 Air rows in the
+        // `Code Changes` register carries the same `(24ML)` description on both sides with its
+        // SSC preserved, while both the product code and the barcode change. So the generations
+        // are distinct products of identical volume, and the pre-2022 pots were 24 ml too.
         new("citadel-colour", ["Air"], 24, "pot"),
         new("citadel-colour", ["Shade", "Contrast"], 18, "pot"),
         new("citadel-colour", ["Technical"], 24, "pot"),

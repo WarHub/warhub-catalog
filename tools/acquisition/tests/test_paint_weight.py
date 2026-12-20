@@ -4,7 +4,8 @@
 WHAT WAS ACTUALLY BROKEN. `volumeMl` was the only net-contents field either catalog had, and
 nothing in the write path could decline to fill it: `VolumeRule` took a non-nullable `int VolumeMl`
 and a non-nullable `string Packaging`, `VolumeEnricher` wrote both unconditionally, and all three
-merges downstream (`BarcodeEnricher`, `OverrideApplier.Apply`, `PaintRecordAdapter.Merge`) were
+merges downstream (the Citadel barcode bridge, since retired, `OverrideApplier.Apply` and
+`PaintRecordAdapter.Merge`) were
 `incoming ?? current` coalesces that can replace a value but never withdraw one. So the pipeline
 was structurally incapable of saying "this is not measured in millilitres", and the two Green Stuff
 World foam-primer tubs published `volumeMl: 17, container: dropper` -- a figure and a vessel both

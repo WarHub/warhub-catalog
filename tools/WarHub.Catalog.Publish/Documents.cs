@@ -144,7 +144,7 @@ internal sealed record PaintRecord(
     [property: JsonPropertyOrder(9)] int? WeightG,
     [property: JsonPropertyOrder(10)] string? Container,
     // ean/productCode are the manufacturer's retail identifiers, optional (only some brands supply
-    // them -- currently GW/Citadel via the trade-barcode bridge, and Vallejo via computed EAN).
+    // them -- currently the GW brands via their rosters, and Vallejo via computed EAN).
     [property: JsonPropertyOrder(11)] string? ProductCode,
     [property: JsonPropertyOrder(12)] string? Ean,
     // Further barcodes the same paint is sold under (today: concurrent regional trade variants),

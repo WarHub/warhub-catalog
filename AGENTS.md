@@ -82,13 +82,15 @@ maintainer.
 catalog tool" step of paint-catalog-update.yml, with the step's two prerequisites:
 
 - a clone of `Arcturus5404/miniature-paints`, passed as `--source <clone>/paints`;
-- `gen_paint_barcodes.py`, then `gen_paint_harvest.py`, run first, because the tool reads their
-  output. Run these scripts, and `gen_set_contents.py` below, from the repo root as
+- `gen_paint_harvest.py`, run first, because the tool reads its output. Run it, and
+  `gen_set_contents.py` below, from the repo root as
   `uv run --with pyyaml python tools/acquisition/scripts/<name>`.
 
 Then:
 
-- `--barcodes` takes a file. Given a directory, it silently enriches nothing.
+- `--rosters` takes the directory. A brand with a roster file is built from it alone, and its
+  Arcturus file is skipped. Once a brand's archive carries release keys, a run that would build it
+  from anything else fails.
 - `--brand` matches the display name in `Configuration/BrandRegistry.cs`, not the slug. It also
   rewrites `data/paints/manifest.yaml` from that one brand, so restore the manifest from git
   afterwards.
@@ -112,7 +114,7 @@ Generated files are never hand-edited. Change the input and re-run the writer.
 | `data/catalog/classifications/products.yaml` | `scripts/classify_local.py` (README, pipeline step 3) |
 | `data/review/**` | the stage that reports into it |
 | `data/paints/brands/`, `equivalences.yaml`, `manifest.yaml`; `data/state/paint-liveness.yaml` | the paint tool |
-| `data/paints/barcodes/`, `harvest/`, `swatches/`, `stores/` | the `gen_paint_*.py` script named in each file's header. A harvest file carries its own prior output forward, so deleting an entry is how one is retired |
+| `data/paints/harvest/`, `swatches/`, `stores/` | the `gen_paint_*.py` script named in each file's header. A harvest file carries its own prior output forward, so deleting an entry is how one is retired |
 
 Hand-authored files hold the decisions: `data/catalog/matches.yaml`, `overrides.yaml`,
 `set-refs.yaml`, `retained-eans.yaml` and `withdrawn-eans.yaml`; everything under

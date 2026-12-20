@@ -23,7 +23,7 @@ manifest.yaml              # generation metadata: tool version, source repo, las
 overrides.yaml             # manual corrections (edit this for fixes)
 equivalences.yaml          # cross-brand colour matches (CIEDE2000)
 brands/<slug>.yaml         # one archive per brand -- the source of truth for that brand
-barcodes/<slug>.yaml       # generated manufacturer bridge ({Name}|{Set} -> ean/volumeMl)
+rosters/<slug>.yaml        # generated GW roster, one row per release (builds the GW brands)
 harvest/<slug>.yaml        # generated manufacturer harvest extract (blank-fill only)
 stores/<slug>.yaml         # committed retailer barcode snapshot (see below)
 swatches/<slug>.yaml       # generated chart-swatch extraction (fills an empty hex)
@@ -108,10 +108,12 @@ equivalences:
 
 ## Source & Enrichment
 
-- **Primary source:** [Arcturus5404/miniature-paints](https://github.com/Arcturus5404/miniature-paints) (MIT License)
+- **Primary source:** [Arcturus5404/miniature-paints](https://github.com/Arcturus5404/miniature-paints) (MIT License),
+  except for the GW brands (Citadel Colour, Warhammer Colour): each is built from its
+  `rosters/<slug>.yaml`, generated from committed GW evidence, and its Arcturus file is skipped.
 - **Volume & Packaging:** a per-`(brand, set)` table is the DEFAULT, not the last word — e.g.
-  Citadel Base = 12 ml pot (`Configuration/VolumeTable.cs`). A manufacturer's own stated size
-  overwrites it through the generated bridge, and `overrides.yaml` wins over both.
+  Citadel Base = 12 ml pot (`Configuration/VolumeTable.cs`). A brand built from a roster takes
+  the pot size the roster states instead, and `overrides.yaml` wins over both.
 - **Vallejo EAN:** computed from the product code where it matches `XX.XXX` — `8429551` + the
   five code digits with the dot removed + an EAN-13 check digit (`Enrichment/EanComputer.cs`).
   A code in any other shape gets no computed barcode.

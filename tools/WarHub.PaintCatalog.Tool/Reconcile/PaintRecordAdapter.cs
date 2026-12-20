@@ -191,7 +191,7 @@ public sealed class PaintRecordAdapter(IReadOnlyDictionary<string, string>? name
                 Pick(fresh.Ean, existing.Ean), existing.AdditionalEans, fresh.AdditionalEans, [existing.Ean])
                 is { Count: > 0 } merged ? [.. merged] : null,
             ImageUrl = Pick(fresh.ImageUrl, existing.ImageUrl),
-            // Price is EVIDENCE (trade bridge / hand override), so it behaves like Ean and ImageUrl:
+            // Price is EVIDENCE (a harvest bridge / hand override), so it behaves like Ean and ImageUrl:
             // a fresh figure wins, a run that simply carries no price keeps the last known one rather
             // than blanking a record because this run's bridge did not quote it.
             PriceGbp = fresh.PriceGbp ?? existing.PriceGbp,

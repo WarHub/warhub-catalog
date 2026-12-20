@@ -80,19 +80,11 @@ jobs:
       - name: Clone source data
         run: git clone --depth 1 https://github.com/Arcturus5404/miniature-paints.git /tmp/miniature-paints
 
-      # Refresh data/paints/barcodes/citadel-colour.yaml from the committed GW trade evidence BEFORE
-      # the tool runs -- the tool consumes it via --barcodes below. This closes the loop that was
-      # previously manual: the fuzzy trade->paint match is regenerated each run, so new/rebranded
-      # Citadel barcodes flow in without a hand-run. Deterministic and idempotent (no diff when the
-      # trade evidence is unchanged); skips cleanly if the trade evidence hasn't been harvested yet.
-      - name: Regenerate Citadel paint barcodes from GW trade evidence
-        run: uv run --with pyyaml python tools/acquisition/scripts/gen_paint_barcodes.py
-
       # Refresh data/paints/harvest/*.yaml from the committed manufacturer paint evidence
-      # (mfr-vallejo, mfr-armypainter, ...). Same pattern as the barcode bridge above: reads
-      # only committed files (no network -- paint sources are one-off snapshot harvests run on
-      # demand via catalog-acquire's workflow_dispatch), deterministic, skips brands cleanly
-      # when their evidence is absent. The tool consumes the files via --harvest below.
+      # (mfr-vallejo, mfr-armypainter, ...). Reads only committed files (no network -- paint
+      # sources are one-off snapshot harvests run on demand via catalog-acquire's
+      # workflow_dispatch), deterministic, skips brands cleanly when their evidence is absent.
+      # The tool consumes the files via --harvest below.
       - name: Regenerate manufacturer paint harvest files
         run: uv run --with pyyaml python tools/acquisition/scripts/gen_paint_harvest.py
 

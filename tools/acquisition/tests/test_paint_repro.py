@@ -1,27 +1,27 @@
 # tools/acquisition/tests/test_paint_repro.py
-"""The two paint generators whose OUTPUT is committed, checked against their committed INPUTS.
+"""The paint harvest generator, whose OUTPUT is committed, checked against its committed INPUTS.
 
-WHAT BREAKS WITHOUT THIS: data/paints/harvest/*.yaml and data/paints/barcodes/citadel-colour.yaml
-are read by the C# tool as fact -- `--harvest` fills blank ean/imageUrl/price on paint records and
-`--barcodes` supplies both barcodes and GW's own `volumeMl`. Nothing downstream re-derives them, so
-a file that has drifted from the evidence it claims to project publishes a barcode, a photo or a
-pot size that no committed source states any more, and it does it silently: PyYAML round-trips its
-own output, the C# does an exact lookup, and paint-catalog-update.yml regenerates both files at the
-top of the run without ever comparing them to what was committed. The drift is only visible as a
-surprise diff on a PR nobody expected to touch data/paints.
+WHAT BREAKS WITHOUT THIS: data/paints/harvest/*.yaml is read by the C# tool as fact -- `--harvest`
+fills blank ean/imageUrl/price on paint records. Nothing downstream re-derives it, so a file that
+has drifted from the evidence it claims to project publishes a barcode, a photo or a price that no
+committed source states any more, and it does it silently: PyYAML round-trips its own output, the
+C# does an exact lookup, and paint-catalog-update.yml regenerates the files at the top of the run
+without ever comparing them to what was committed. The drift is only visible as a surprise diff on
+a PR nobody expected to touch data/paints.
 
-Five scripts under tools/acquisition/scripts/ write committed data. THREE of them are offline and
-deterministic -- they read only committed evidence -- and until now exactly one was gated:
-data/catalog/set-contents has had this test since the relation itself landed in c272aa2
-(test_set_contents.py::test_the_committed_relation_is_reproducible_from_committed_inputs). These
-are the other two. (The remaining pair, gen_paint_store_barcodes.py -> data/paints/stores and
-gen_paint_swatches.py -> data/paints/swatches, fetch through PoliteClient and are run on demand
-against a live storefront, so they cannot be gated this way and are not.)
+The offline, deterministic generators of committed paint data -- they read only committed
+evidence -- are gated by reproduction: data/catalog/set-contents has had this test since the
+relation itself landed in c272aa2
+(test_set_contents.py::test_the_committed_relation_is_reproducible_from_committed_inputs), and this
+is the harvest's. (gen_paint_store_barcodes.py -> data/paints/stores and gen_paint_swatches.py ->
+data/paints/swatches fetch through PoliteClient and are run on demand against a live storefront,
+so they cannot be gated this way and are not. The Citadel barcode bridge this module also gated
+until 2026-12-20 is retired: the GW brands are built from their rosters.)
 
-Both files are byte-identical to a regeneration today (2026-08-11), so these tests land green --
-they exist to keep it that way.
+The harvest files were byte-identical to a regeneration when this landed (2026-08-11), so the test
+landed green -- it exists to keep it that way.
 
-IN-PROCESS, NOT SUBPROCESS, and that is not a style preference. Both scripts take their output path
+IN-PROCESS, NOT SUBPROCESS, and that is not a style preference. The script takes its output path
 from a module constant with no CLI override, so the subprocess shape test_set_contents.py uses
 would write into the WORKING TREE -- a failing reproducibility gate would leave the tree dirty,
 which is the opposite of what a gate should do (and on a generator whose additions are ratcheted
@@ -43,9 +43,7 @@ import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 HARVEST_SCRIPT = REPO_ROOT / "tools/acquisition/scripts/gen_paint_harvest.py"
-BARCODE_SCRIPT = REPO_ROOT / "tools/acquisition/scripts/gen_paint_barcodes.py"
 HARVEST_DIR = REPO_ROOT / "data/paints/harvest"
-BARCODE_FILE = REPO_ROOT / "data/paints/barcodes/citadel-colour.yaml"
 
 
 def _load(script: Path, module_name: str):
@@ -94,7 +92,7 @@ def test_the_committed_harvest_is_reproducible_from_committed_evidence(tmp_path:
     fresh = tmp_path / "harvest"
     shutil.copytree(HARVEST_DIR, fresh)
     # Assigned rather than monkeypatched: this module object belongs to this test alone (unique
-    # sys.modules name), so there is nothing to leak into. Same shape as test_gen_paint_barcodes.
+    # sys.modules name), so there is nothing to leak into.
     harvest.OUT_DIR = fresh
     harvest.main()
 
@@ -110,46 +108,4 @@ def test_the_committed_harvest_is_reproducible_from_committed_evidence(tmp_path:
     assert not stale, (
         f"committed harvest files are not reproducible from committed evidence: {stale}. "
         "Regenerate with `uv run --with pyyaml python tools/acquisition/scripts/gen_paint_harvest.py`."
-    )
-
-
-def test_the_committed_citadel_barcodes_are_reproducible_from_the_gw_trade_evidence(
-    tmp_path: Path,
-) -> None:
-    """The Citadel barcode bridge is a FUZZY match frozen at generation time, so it must be re-run.
-
-    `resolve_key` falls back to difflib at a 0.86 cutoff within a set, and the C# BarcodeEnricher
-    only ever does an exact `{Name}|{Set}` lookup against the result -- the match itself is never
-    re-checked downstream. Rename a Citadel paint, retract one, or land another GW trade workbook,
-    and the committed file keeps asserting the join the OLD catalog produced: a barcode and a
-    `volumeMl` (which OVERRIDES the tool's per-set VolumeTable) sitting on an identity the archive
-    no longer spells that way, or missing from one it now does.
-
-    OFFLINE, verified rather than assumed: the script reads exactly two paths, both committed --
-    data/evidence/products/mfr-gw-trade/observations.jsonl and data/paints/brands/citadel-colour.yaml
-    -- and imports only difflib/json/re/sys/pathlib/yaml plus `norm` from the package. No network,
-    no clock, no environment. Its workflow step (paint-catalog-update.yml, "Regenerate Citadel
-    paint barcodes from GW trade evidence") runs it before the C# tool with no arguments at all.
-
-    Measured 2026-08-11: byte-identical, 302 entries from 312 range-stated matches plus 526
-    rebrand rows joined on SSC, 0.8 s.
-    """
-    if not BARCODE_FILE.exists():
-        pytest.skip("data/paints/barcodes/citadel-colour.yaml not present")
-
-    barcodes = _load(BARCODE_SCRIPT, "gen_paint_barcodes_repro")
-    if not barcodes.EVIDENCE.exists():
-        # main() itself skips here and leaves the committed file alone (fresh clone, or a run
-        # before the first mfr-gw-trade acquisition), so there is nothing to compare.
-        pytest.skip("no committed mfr-gw-trade evidence")
-
-    fresh = tmp_path / "citadel-colour.yaml"
-    barcodes.OUT = fresh
-    barcodes.main()
-
-    assert fresh.exists(), "the bridge wrote nothing despite the trade evidence being present"
-    assert fresh.read_bytes() == BARCODE_FILE.read_bytes(), (
-        "data/paints/barcodes/citadel-colour.yaml is not reproducible from the committed GW trade "
-        "evidence and the committed Citadel archive. Regenerate with `uv run --with pyyaml python "
-        "tools/acquisition/scripts/gen_paint_barcodes.py`."
     )
