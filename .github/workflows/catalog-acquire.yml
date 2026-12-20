@@ -35,6 +35,11 @@ name: Nightly Acquisition
 #             the budget caps only the `_next/data` detail queue, whose records are 417-456 KB
 #             each. The arithmetic is at the group's matrix entry.
 #
+# The integrate job turns the two GW sources (G and H) into data/paints/rosters/ with
+# gen_gw_paint_roster.py, after the evidence merge and carry-over, so the sticky PR carries the
+# rosters beside the evidence they were generated from. That is the only part of data/paints this
+# workflow writes: the brand files are paint-catalog-update.yml's, which reads the rosters.
+#
 # GitHub-runner IPs are heavily throttled by Shopify/Cloudflare (observed first real nightly run,
 # 29229516710): the pre-split group A and group C both hit the 120-minute timeout; group B took
 # ~90 min. Splitting A into A1/A2 and lowering C's budget reduces load, but the underlying reality
@@ -680,6 +685,26 @@ jobs:
             echo "::warning::Kept from main: $kept. catalog/acquisition changed them, but so has main since the branch was built, so main's copy stands and the branch's unmerged changes to them are not in this PR."
           fi
 
+      # THE GW PAINT ROSTERS, REGENERATED FROM THE EVIDENCE THIS TREE NOW HOLDS. After the merge
+      # and the carry-over, so a GW source this run saved nothing for (both are weekly-only, and a
+      # weekly run of either can fail) contributes the copy the PR will carry; before the snapshot
+      # below, so the data-integrity tests judge the result (tests/test_gen_gw_paint_roster.py
+      # fails unless the committed rosters are exactly what the committed evidence generates).
+      # `add-paths: data` commits data/paints/rosters/ beside that evidence. Nothing in this job
+      # reads the rosters: paint-catalog-update.yml builds the GW brands from them.
+      #
+      # Captured, not failed here, like resolve and categorize: the gate at the end fails the job
+      # on any non-zero exit (1 = no mfr-gw-trade evidence, so nothing was written; anything else
+      # a crash) after the PR carries the output. The report feeds the PR body's roster section.
+      - name: Regenerate the GW paint rosters
+        id: rosters
+        run: |
+          set +e
+          uv run --with pyyaml python tools/acquisition/scripts/gen_gw_paint_roster.py --report _gw_roster_report.json > _gw_roster.txt 2>&1
+          echo "exit_code=$?" >> "$GITHUB_OUTPUT"
+          set -e
+          cat _gw_roster.txt
+
       # KNOWN GAP: `acquire` overwrites data/review/acquisition-health.md with only its own run's
       # rows, and each matrix job runs a disjoint source set. Since matrix jobs can't share a
       # single working tree, the combined health state is regenerated here by concatenating each
@@ -774,9 +799,10 @@ jobs:
           # a run with only non-fatal findings must still surface them, not render "clean".
           # "Paint-EAN" is listed too because the guard covers BOTH catalogs: omitting it made a
           # paint finding invisible here, since the job would fail on the exit code with an empty
-          # findings section in the PR body. It is near-vacuous in THIS workflow (the product
-          # pipeline does not write data/paints, so paints are identical to HEAD and nothing fires)
-          # -- the real paint enforcement point is paint-catalog-update.yml, which does write them.
+          # findings section in the PR body. It is near-vacuous in THIS workflow (of data/paints it
+          # writes only the rosters, never the brand files the guard compares, so those are
+          # identical to HEAD and nothing fires) -- the real paint enforcement point is
+          # paint-catalog-update.yml, which writes them.
           awk '/^## (Confirmed-EAN|Provisional-EAN|Product-code|Paint-EAN)/{flag=1} flag' ../../_report_guard.txt > ../../_guard_section.txt || true
           cat ../../_guard_section.txt
 
@@ -951,6 +977,20 @@ jobs:
               echo "No confirmed-EAN changes detected."
             fi
             echo
+            echo "### GW paint rosters"
+            echo
+            if [ "${{ steps.rosters.outputs.exit_code }}" = "0" ] && [ -s _gw_roster_report.json ]; then
+              echo "\`gen_gw_paint_roster.py\` regenerated \`data/paints/rosters/\` from this tree's GW evidence (\`mfr-gw-trade\`, \`mfr-gw-webstore-paints\`). Releases by status:"
+              echo
+              jq -r -f .github/scripts/gw-roster-summary.jq _gw_roster_report.json || echo "(The report could not be rendered; the job log has the generator's output.)"
+            else
+              echo ":rotating_light: \`gen_gw_paint_roster.py\` exited ${{ steps.rosters.outputs.exit_code }}, so \`data/paints/rosters/\` was not regenerated from this run's evidence, and this run fails. The end of its output:"
+              echo
+              echo '```'
+              tail -n 30 _gw_roster.txt
+              echo '```'
+            fi
+            echo
             echo "### Sources carried over"
             echo
             if [ -s _carryover.txt ]; then
@@ -1061,7 +1101,7 @@ jobs:
       #      but never actually read anywhere. Now any unexpected exit code fails the job loudly.
       #   2. the confirmed-EAN guard's own exit-5 "hits found" case, unchanged in substance from
       #      before, just folded into this single combined check.
-      - name: Fail job on unexpected resolve/categorize/report/guard exit codes or failing data tests
+      - name: Fail job on unexpected resolve/categorize/report/guard/roster exit codes or failing data tests
         run: |
           resolve_exit="${{ steps.resolve.outputs.exit_code }}"
           categorize_exit="${{ steps.categorize.outputs.exit_code }}"
@@ -1069,8 +1109,17 @@ jobs:
           guard_exit="${{ steps.guard.outputs.exit_code }}"
           datatests_exit="${{ steps.datatests.outputs.exit_code }}"
           datadrift="${{ steps.datadrift.outputs.drift }}"
+          rosters_exit="${{ steps.rosters.outputs.exit_code }}"
 
           crashed=0
+
+          # {0} only. Exit 1 = no mfr-gw-trade evidence, so nothing was written and the committed
+          # rosters no longer follow the evidence beside them; anything else is a crash, possibly
+          # mid-write. Either way this run must not merge itself.
+          if [ "$rosters_exit" != "0" ]; then
+            echo "::error::gen_gw_paint_roster.py exited $rosters_exit (expected 0) -- data/paints/rosters/ was not regenerated from this run's evidence. See the sticky PR body / job log."
+            crashed=1
+          fi
 
           # The data-integrity net. Adjudicated HERE rather than by letting the pytest step fail
           # on its own, for the reason the whole step block exists: the sticky PR must be

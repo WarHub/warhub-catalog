@@ -36,7 +36,8 @@ name: Data CI
 # ONE RULE FOR WHAT MAY BE ASSERTED, and it is load-bearing now that both pipelines' tests run on
 # both pipelines' PRs: a test must never require the PRODUCT catalog and the PAINT catalog to
 # agree. Neither PR can fix such a failure -- paint-catalog-update.yml never runs `resolve`, so
-# product data is frozen on its PRs, and catalog-acquire.yml never writes data/paints. A test of
+# product data is frozen on its PRs, and catalog-acquire.yml writes no paint record (of data/paints
+# it writes only data/paints/rosters/, an input the paint tool reads). A test of
 # that shape is red on one side with no available correction. PR #143 was exactly that and was
 # closed unmerged. Cross-catalog invariants belong in a stage that owns both inputs, not in a
 # PR-triggered test.
