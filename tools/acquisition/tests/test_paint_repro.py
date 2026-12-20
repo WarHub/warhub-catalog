@@ -64,9 +64,9 @@ def test_the_committed_harvest_is_reproducible_from_committed_evidence(tmp_path:
     """The nine harvest files must still be what the committed evidence projects onto the catalog.
 
     They are a JOIN of two things that move independently: manufacturer observations under
-    data/evidence/products/mfr-* (written by catalog-acquire, on demand -- paint sources are
-    one-off snapshot harvests) and data/paints/brands/*.yaml (written by paint-catalog-update,
-    weekly). Either side can move without the harvest being regenerated, and then the file asserts
+    data/evidence/products/mfr-* (mostly one-off snapshot harvests run by hand; mfr-warmachine is
+    harvested nightly by catalog-acquire) and data/paints/brands/*.yaml (written by
+    paint-catalog-update, weekly). Either side can move without the harvest being regenerated, and then the file asserts
     an enrichment neither side supports -- a barcode or a price filed under a `{Name}|{Set}`
     identity that has since been renamed, retracted or re-coded.
 

@@ -88,11 +88,12 @@ jobs:
         run: git clone --depth 1 https://github.com/Arcturus5404/miniature-paints.git /tmp/miniature-paints
 
       # Refresh data/paints/harvest/*.yaml from the committed manufacturer paint evidence
-      # (mfr-vallejo, mfr-armypainter, ...). Reads only committed files, no network: those paint
+      # (mfr-vallejo, mfr-armypainter, ...). Reads only committed files, no network. Most of those
       # sources are one-off snapshot harvests, run by hand (`warhub-data acquire --source <id>
-      # --budget N`) and landed in a pull request, and no workflow runs them. (GW's paint evidence
-      # is the exception: catalog-acquire.yml harvests it weekly and commits the rosters made from
-      # it, which the tool reads via --rosters.) Deterministic; skips brands cleanly when their
+      # --budget N`) and landed in a pull request; mfr-warmachine, whose P3 singles it also reads,
+      # is a product source catalog-acquire.yml harvests nightly. (GW's paint evidence takes
+      # another path: catalog-acquire.yml harvests it weekly and commits the rosters made from it,
+      # which the tool reads via --rosters.) Deterministic; skips brands cleanly when their
       # evidence is absent. The tool consumes the files via --harvest below.
       - name: Regenerate manufacturer paint harvest files
         run: uv run --with pyyaml python tools/acquisition/scripts/gen_paint_harvest.py
