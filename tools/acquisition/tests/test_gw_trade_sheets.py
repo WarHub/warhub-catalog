@@ -478,6 +478,125 @@ def test_the_newest_price_in_force_wins_whatever_order_the_workbooks_are_read_in
         assert by_key[f"mfr-gw-trade:{only_priced_by_the_file}"].hints["rrp"] == {"CNY": 155.55}
 
 
+def _anz_price_row(workbook, uploaded, old, new):
+    """A row of an ANZ price-change file, as `(workbook, sheet, kind, row, upload time)`."""
+    return (workbook, "Export", "price-changes-anz", {
+        "Module": "E:B200a", "System": "Age Of Sigmar", "Race": "AOS - Order - Cities of Sigmar", "SS Code": "86-50",
+        "Product Code": "99120202075", "Order": "CITIES OF SIGMAR: MALLUS", "Qty in Pack": 1, "Barcode": "501192125284",
+        "OLD OZ MRP": old, "NEW OZ MRP": new, "OLD NZ MRP": old, "NEW NZ MRP": new}, uploaded)
+
+
+@pytest.mark.parametrize(
+    "run_date,price",
+    [
+        ("2027-04-01", 133.33),   # March 2027's new prices are in force
+        ("2027-02-20", 125.55),   # before March: its old prices, stated on 2027-02-12, are the newest
+        ("2026-12-20", 122.22),   # GW had not uploaded March 2027's file yet: September's new prices
+    ],
+)
+def test_a_later_price_change_file_outranks_an_earlier_one_whatever_order_they_are_read_in(
+    tmp_path, run_date, price
+):
+    """REGRESSION (review, 2026-12-20). Every price list ranked alike, so the first one read
+    decided. A live run reads files in upload order and GW leaves old files listed, so once GW
+    posts a second ANZ price-change file the OLDEST would have kept deciding rrp.AUD / rrp.NZD for
+    every product both price. A price list is dated by the month its new prices apply from, else
+    by the day GW uploaded it."""
+    insert = ("Insert_Delete_25.09.2026.xlsx", "Insertions", "register-insert", {
+        "Product Code": "99120202075", "Description": "MALLUS", "Barcode": "5011921252848", "Date": "2026-01-05"})
+    september = _anz_price_row("ANZ Price Changes September 2026.xlsx", "2026-08-14 07:44:00", 111.11, 122.22)
+    march = _anz_price_row("ANZ Price Changes March 2027.xlsx", "2027-02-12 07:44:00", 125.55, 133.33)
+
+    for rows in ([insert, september, march], [insert, march, september]):
+        by_key, _result = _replay(tmp_path, rows, run_date=run_date)
+        assert by_key["mfr-gw-trade:99120202075"].hints["rrp"] == {"AUD": price, "NZD": price}
+
+
+@pytest.mark.parametrize(
+    "run_date,price",
+    [
+        ("2026-12-20", 122.22),   # September's new prices, in force from 2026-09-01, are the newer
+        ("2026-08-25", 144.44),   # before September: the list GW uploaded on 2026-08-20 is the newer
+    ],
+)
+def test_a_change_files_new_prices_date_from_its_month_not_its_upload(tmp_path, run_date, price):
+    """September 2026's file was uploaded on 2026-08-14, before a list that names no month
+    (2026-08-20, whose old prices are the ones in force). Once September begins, its new prices are
+    the newest statement, though its file is the older upload."""
+    september = _anz_price_row("ANZ Price Changes September 2026.xlsx", "2026-08-14 07:44:00", 111.11, 122.22)
+    undated = _anz_price_row("ANZ Price List.xlsx", "2026-08-20 09:00:00", 144.44, 155.55)
+
+    for rows in ([september, undated], [undated, september]):
+        by_key, _result = _replay(tmp_path, rows, run_date=run_date)
+        assert by_key["mfr-gw-trade:99120202075"].hints["rrp"] == {"AUD": price, "NZD": price}
+
+
+def test_of_two_price_lists_in_force_from_one_date_the_later_upload_wins(tmp_path):
+    """GW re-issues a file to correct it (`… 21.09.2026__1.xlsx`, `… 26.10.2026 (1).xlsx`). Two
+    price-change files for one month are in force from the same day, so the later upload decides."""
+    september = _anz_price_row("ANZ Price Changes September 2026.xlsx", "2026-08-14 07:44:00", 111.11, 122.22)
+    corrected = _anz_price_row("ANZ Price Changes September 2026__1.xlsx", "2026-08-21 10:00:00", 111.11, 128.88)
+
+    for rows in ([september, corrected], [corrected, september]):
+        by_key, _result = _replay(tmp_path, rows)
+        assert by_key["mfr-gw-trade:99120202075"].hints["rrp"] == {"AUD": 128.88, "NZD": 128.88}
+
+
+def test_on_one_price_list_a_units_own_row_outranks_its_pack_row(tmp_path):
+    """A unit row and its own pack row on one price list rank alike (`_price_rank`). The unit row's
+    price stands, wherever the sheet puts it: a price list's unit rows are read before its pack rows."""
+    unit, pack = "99199999097", "9919999909703"
+    workbook, uploaded = "中国价格调整 - 2026年9月__1.xlsx", "2026-08-14 09:03:51"
+    unit_row = (workbook, "Sheet1", "price-changes-china", {
+        "SS Code": "63-15", "Product Code": unit, "Description": "SHADE BRUSH (MEDIUM)",
+        "Barcode": _ean("501192199097"), "Qty": 1, "Current CNR": 20.20, "New CNR": 22.22}, uploaded)
+    pack_row = (workbook, "Sheet1", "price-changes-china", {
+        "SS Code": "63-15", "Product Code": pack, "Description": "SHADE BRUSH (MEDIUM) X3",
+        "Barcode": pack + _check(pack), "Qty": 3, "Current CNR": 50.50, "New CNR": 55.55}, uploaded)
+
+    for rows in ([unit_row, pack_row], [pack_row, unit_row]):
+        by_key, _result = _replay(tmp_path, rows)
+        brush = by_key[f"mfr-gw-trade:{unit}"]
+        assert (brush.hints["rrp"], brush.hints["packCode"], brush.hints["packQuantity"]) == ({"CNY": 22.22}, pack, 3)
+
+
+def _tone_pro_codes_row():
+    return ("Warhammer Tone Pro Codes and Barcodes (individual, RoW).xlsx", "Paint", "tone-pro", {
+        "SKU": "99189961266", "Pack SKU": "9918996126606", "SSC": "20-121",
+        "Product Description": "TN: BLACKSTONE VOID 1 12ML ROW", "Individual Barcode": "501192127587-8",
+        "Pack Barcode": "9918996126606-0"}, "2026-09-18 14:40:24")
+
+
+def _tone_pro_uk_price_row(workbook, uploaded, price):
+    return (workbook, "Sheet1", "price-list-tone-pro", {
+        "Product Code": "9918996126606", "Description": "TN: BLACKSTONE VOID 1 12ML ROW X6", "Pots per Pack": 6,
+        "Global Release Date": "2026-10-24", "SS Code": "20-121", "New UK RRP 1 Pot": price}, uploaded)
+
+
+def test_a_re_issued_price_list_replaces_the_one_before_it_even_under_the_same_name(tmp_path):
+    """A list whose name names no date (Tone Pro's) is dated by the day GW uploaded it. A re-issue
+    can reuse the file name, so the extract keeps each price-list row's upload time and the
+    published priceGbp is the re-issue's, whichever list is read first."""
+    first = _tone_pro_uk_price_row("WARHAMMER TONE PRO PRICES UK.xlsx", "2026-10-02 10:50:45", 4.44)
+    reissue = _tone_pro_uk_price_row("WARHAMMER TONE PRO PRICES UK.xlsx", "2026-12-07 09:00:00", 5.55)
+
+    for rows in ([_tone_pro_codes_row(), first, reissue], [_tone_pro_codes_row(), reissue, first]):
+        by_key, _result = _replay(tmp_path, rows)
+        assert by_key["mfr-gw-trade:99189961266"].priceGbp == 5.55
+
+
+def test_a_price_list_dated_after_the_run_prices_nothing_yet(tmp_path):
+    """A price list whose name names a date after the run states prices GW has not brought in,
+    which are not published, as an order form dated after the run states none (`_price_rank`)."""
+    rows = [
+        _tone_pro_codes_row(),
+        _tone_pro_uk_price_row("WARHAMMER TONE PRO PRICES UK.xlsx", "2026-10-02 10:50:45", 4.44),
+        _tone_pro_uk_price_row("WARHAMMER TONE PRO PRICES UK 01.03.2027.xlsx", "2027-02-12 09:00:00", 5.55),
+    ]
+    assert _replay(tmp_path, rows, run_date="2027-02-28")[0]["mfr-gw-trade:99189961266"].priceGbp == 4.44
+    assert _replay(tmp_path, rows, run_date="2027-03-01")[0]["mfr-gw-trade:99189961266"].priceGbp == 5.55
+
+
 def test_an_order_forms_pack_row_lists_and_prices_its_unit_and_mints_nothing(tmp_path):
     """The order forms list every paint as a six-pack (`9918995133606`, case GTIN `…063`) and price
     it per pot (36 yuan for a 12 ml pot GW prices at AUD 6.60). A pack row lists its unit as the
@@ -946,17 +1065,27 @@ def _snapshot(tmp_path, rows):
 def test_snapshot_round_trip_preserves_row_order(tmp_path):
     """Order is load-bearing: `_merge` resolves a code seen in several workbooks by first-wins
     rules, so a replay that reorders rows would not reproduce the live result. The sheet KIND
-    travels with each line, because the extract keeps too few columns to re-derive it."""
+    travels with each line, because the extract keeps too few columns to re-derive it, and so does
+    a price list's upload time, which ranks its prices (`_price_rank`); no other line keeps one."""
     from warhub_acquisition.acquire.strategies.gw_trade_sheets import _snapshot_rows
 
     rows = [
-        ("InsertDelete.xlsx", "Deletions", "register-delete", {"Product Code": "1", "Description": "A"}),
-        ("InsertDelete.xlsx", "Insertions", "register-insert", {"Product Code": "2", "Description": "B"}),
-        ("China Order Form.xlsx", "20.07.2026", "china-order-form", {"Product Code": "3", "Description": "C"}),
+        ("InsertDelete.xlsx", "Deletions", "register-delete", {"Product Code": "1", "Description": "A"},
+         "2026-05-15 07:56:23"),
+        ("InsertDelete.xlsx", "Insertions", "register-insert", {"Product Code": "2", "Description": "B"},
+         "2026-05-15 07:56:23"),
+        ("China Order Form.xlsx", "20.07.2026", "china-order-form", {"Product Code": "3", "Description": "C"},
+         "2026-07-17 06:33:43"),
+        ("WARHAMMER TONE PRO PRICES UK.xlsx", "Sheet1", "price-list-tone-pro", {"Product Code": "4"},
+         "2026-10-02 10:50:45"),
     ]
     stats = collections.defaultdict(int)
-    assert list(_snapshot_rows(_snapshot(tmp_path, rows), stats)) == rows
-    assert stats["workbooks"] == 2
+    path = _snapshot(tmp_path, rows)
+    assert list(_snapshot_rows(path, stats)) == [(*row[:4], row[4] if row[2] == "price-list-tone-pro" else "")
+                                                 for row in rows]
+    assert stats["workbooks"] == 3
+    assert [json.loads(line).get("uploaded") for line in path.read_text(encoding="utf-8").splitlines()] == [
+        None, None, None, "2026-10-02 10:50:45"]
 
 
 def test_a_snapshot_line_written_before_kinds_existed_takes_its_kind_from_its_sheet(tmp_path):
@@ -979,7 +1108,7 @@ def test_a_snapshot_line_written_before_kinds_existed_takes_its_kind_from_its_sh
         encoding="utf-8",
     )
     replayed = list(_snapshot_rows(path, collections.defaultdict(int)))
-    assert [kind for _wb, _sheet, kind, _row in replayed] == [
+    assert [kind for _wb, _sheet, kind, _row, _uploaded in replayed] == [
         "register-delete", "code-changes", "unit-barcodes", "unit-barcodes", "rebrand-hobby", None]
     # column names are read as a live header's are: the Hobby tab's `Product Name` is `PRODUCT NAME`
     assert replayed[4][3] == {"PRODUCT NAME": "X", "Individual Code": "5", "Barcode": "5011921252848"}
@@ -1878,6 +2007,47 @@ def test_a_price_list_only_fills_what_other_workbooks_left_empty(tmp_path):
     assert (paint.name, paint.ean, paint.hints["sscCode"]) == (
         "TN: BLACKSTONE VOID 1 12ML ROW", "5011921275878", "20-121")
     assert paint.hints["sheets"][0] == "Paint"
+
+
+@pytest.mark.parametrize(
+    "original_uploaded,reupload_uploaded,price",
+    [
+        ("2026-12-01 09:00:00", "2026-12-03 15:00:00", 5.55),   # the re-upload is the later list
+        ("2026-12-03 15:00:00", "2026-12-01 09:00:00", 4.44),
+    ],
+)
+def test_a_price_lists_upload_time_comes_from_the_listing_not_its_place_in_url_order(
+    tmp_path, original_uploaded, reupload_uploaded, price
+):
+    """GW's URLs sort by month and then by name, so a re-upload named `… (1).xlsx` is read BEFORE
+    the file it replaces (the China Order Form `26.10.2026 (1)`, uploaded three days after
+    `26.10.2026`). The listing's upload time ranks the two lists, on the live run and on a replay
+    of the snapshot that run wrote."""
+    from warhub_acquisition.acquire.strategies.gw_trade_sheets import gw_trade_sheets_strategy
+    from warhub_acquisition.models.descriptor import SourceDescriptor
+
+    codes = _xlsx({"Paint": [_TONE_PRO_HEADER, ("99189961266", "9918996126606", "20-121",
+                                                "TN: BLACKSTONE VOID 1 12ML ROW", "501192127587-8",
+                                                "9918996126606-0")]})
+    files = [
+        ("2026/09/Warhammer Tone Pro Codes and Barcodes (individual, RoW).xlsx", "2026-09-18 14:40:24", codes),
+        ("2026/12/WARHAMMER TONE PRO PRICES UK.xlsx", original_uploaded, _tone_pro_prices("UK", "GBD", 4.44)),
+        ("2026/12/WARHAMMER TONE PRO PRICES UK (1).xlsx", reupload_uploaded, _tone_pro_prices("UK", "GBD", 5.55)),
+    ]
+    listing = [{**_asset(path, path.rsplit("/", 1)[-1][: -len(".xlsx")]), "date": uploaded}
+               for path, uploaded, _payload in files]
+    site = _TradeSite(listing, {f"{_SITE}/assets/{path}": payload for path, _uploaded, payload in files})
+
+    live, _site_ = _live_run(tmp_path, site=site)
+    descriptor = SourceDescriptor(id="mfr-gw-trade", kind="manufacturer", strategy="gw-trade-sheets",
+                                  scope={"manufacturer": "Games Workshop"})
+    replay = gw_trade_sheets_strategy(
+        descriptor, None, {}, _gw_context(snapshot_dir=tmp_path / "snapshot", from_snapshot=True))
+
+    assert [url.rsplit("/", 1)[-1] for url in site.downloads][1:] == [
+        "WARHAMMER TONE PRO PRICES UK (1).xlsx", "WARHAMMER TONE PRO PRICES UK.xlsx"]
+    for result in (live, replay):
+        assert {o.key: o for o in result.observations}["mfr-gw-trade:99189961266"].priceGbp == price
 
 
 def test_no_dealer_price_is_published(tmp_path):

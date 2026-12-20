@@ -138,9 +138,12 @@ new prices; the new ones apply from the month its file name names (`September 20
 so prices are decided once every row is read (`_decide_prices`): per currency, the newest
 workbook in force wins -- GW restates every yuan RRP on each weekly China Order Form -- a
 workbook dated after the run gives none, and a price list fills only a currency no other
-workbook prices. A 13-digit pack code (`…06`, `…03`) on a price list or a listing adds
-`packCode` / `caseGtin` / `packQuantity` hints to its unit's observation and mints none
-(`_PACK_ROW_KINDS`). GW's ANZ export drops the EAN check digit (`501192125284` for
+workbook prices. Among the price lists the newest in force wins as well, whatever order they are
+read in: a list is dated by the month its new prices apply from, else by a date its sheet or file
+name names, else by the day GW uploaded it (`_price_rank`), so a later price-change file or a
+re-issued list replaces the one before it. A 13-digit pack code (`…06`, `…03`) on a price list or
+a listing adds `packCode` / `caseGtin` / `packQuantity` hints to its unit's observation and mints
+none (`_PACK_ROW_KINDS`). GW's ANZ export drops the EAN check digit (`501192125284` for
 `5011921252848`): a 12-digit barcode with an accepted GS1 prefix gets its check digit back
 (`_row_barcode`), and an observation whose barcode is a rebuilt one carries the hint
 `eanCheckDigit: rebuilt`.
@@ -415,7 +418,8 @@ _LISTING_KINDS: frozenset[str] = frozenset({"trade-range", "china-order-form", "
 
 # The price lists. Their rows are applied after every other workbook's and only fill what is
 # absent (`_merge` is first-wins), so a price list never replaces a name, barcode, SSC or date;
-# their prices rank below every other workbook's too (`_price_rank`).
+# their prices rank below every other workbook's too, and among themselves by the date each is in
+# force from (`_price_rank`).
 _PRICE_KINDS: frozenset[str] = frozenset(
     {"price-changes-anz", "price-changes-china", "price-list-tone-pro", "price-list-tone-pro-anz"}
 )
@@ -668,10 +672,17 @@ def _describe_sheet(sheet: _Sheet, kind: str | None) -> dict[str, object]:
     return described
 
 
+def _uploaded(asset: dict) -> str:
+    """When GW uploaded a listed file, as its media listing states it (`2026-10-02 10:50:45`), or
+    "" when the listing gives no time."""
+    return " ".join(str(asset.get("date") or "").split())
+
+
 def _live_rows(
     client, workbooks, stats: dict[str, int], load_workbook, inventory: dict[str, dict]
-) -> Iterator[tuple[str, str, str, dict]]:
-    """`(workbook name, sheet title, sheet kind, row)` from the network, one workbook at a time.
+) -> Iterator[tuple[str, str, str, dict, str]]:
+    """`(workbook name, sheet title, sheet kind, row, upload time)` from the network, one workbook
+    at a time. The upload time ranks a price list's prices (`_price_rank`).
 
     Records each workbook's fate on its `inventory` entry: `parsed` (some sheet has a known
     kind), `unrecognised` (none has, or the bytes are a format openpyxl does not read),
@@ -683,6 +694,7 @@ def _live_rows(
     first_by_digest: dict[str, str] = {}
     for url, asset in workbooks:
         name = _asset_name(url, asset)
+        uploaded = _uploaded(asset)
         entry = inventory.setdefault(url, _inventory_entry(url, asset))
         try:
             payload = client.get_response(url).content
@@ -707,14 +719,14 @@ def _live_rows(
             continue
         stats["workbooks"] += 1
         described: dict[str, dict] = {}
-        rows: list[tuple[str, str, str, dict]] = []
+        rows: list[tuple[str, str, str, dict, str]] = []
         for sheet in sheets:
             kind = _sheet_kind(sheet.header, sheet.title)
             described[sheet.title] = _describe_sheet(sheet, kind)
             if kind is None:
                 stats["sheets_unrecognised"] += 1
                 continue
-            rows.extend((name, sheet.title, kind, row) for row in sheet.rows)
+            rows.extend((name, sheet.title, kind, row, uploaded) for row in sheet.rows)
         if any(line["kind"] != UNRECOGNISED for line in described.values()):
             entry["status"] = "parsed"
         else:
@@ -724,14 +736,15 @@ def _live_rows(
         yield from rows
 
 
-def _snapshot_rows(path: Path, stats: dict[str, int]) -> Iterator[tuple[str, str, str | None, dict]]:
-    """The same 4-tuples, replayed from the committed extract in their original order.
+def _snapshot_rows(path: Path, stats: dict[str, int]) -> Iterator[tuple[str, str, str | None, dict, str]]:
+    """The same 5-tuples, replayed from the committed extract in their original order.
 
     Order matters: `_merge` resolves a product code seen in several workbooks by first-wins rules,
     so replaying out of order would not reproduce the live result. A line written before the
     extract carried a `kind` gets the register's kind from its sheet title, or any other kind from
     the union of its sheet's columns (`_LEGACY_TITLE_KINDS`). Column names are read through
-    `_canonical_column`, as a live header is.
+    `_canonical_column`, as a live header is. A line with no `uploaded` (any line not of a price
+    list, and every line written before 2026-12-20) replays with an upload time of "".
     """
     if not path.exists():
         raise FileNotFoundError(
@@ -760,17 +773,26 @@ def _snapshot_rows(path: Path, stats: dict[str, int]) -> Iterator[tuple[str, str
             books.add(payload["workbook"])
             kind = payload.get("kind") or legacy.get((payload["workbook"], payload["sheet"]))
             row = {_canonical_column(name): value for name, value in payload["row"].items()}
-            yield payload["workbook"], payload["sheet"], kind, row
+            yield payload["workbook"], payload["sheet"], kind, row, str(payload.get("uploaded") or "")
     stats["workbooks"] = len(books)
 
 
-def _write_snapshot(path: Path, rows: list[tuple[str, str, str | None, dict]]) -> None:
+def _write_snapshot(path: Path, rows: list[tuple]) -> None:
+    """Write `(workbook, sheet, kind, row[, upload time])` rows as the extract, one JSON line each.
+
+    A price list's line keeps its workbook's upload time (`uploaded`), which ranks its prices
+    (`_price_rank`): a replay must rank them as the live run did, and a re-issued list can reuse
+    its file name, so the name alone cannot. No other kind's rank reads it, so no other line
+    carries it.
+    """
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8", newline="\n") as handle:
-        for workbook, sheet, kind, row in rows:
+        for workbook, sheet, kind, row, *upload in rows:
             line = {"workbook": workbook, "sheet": sheet, "row": row}
             if kind is not None:
                 line["kind"] = kind
+            if kind in _PRICE_KINDS and upload and upload[0]:
+                line["uploaded"] = upload[0]
             handle.write(json.dumps(line, sort_keys=True, separators=(",", ":"), ensure_ascii=False) + "\n")
 
 
@@ -1307,6 +1329,17 @@ def _effective_month(workbook: str) -> _dt.date | None:
     return None
 
 
+def _new_prices_month(workbook: str, run_date: str) -> str | None:
+    """The month a price-change file's NEW prices apply from (its first day, ISO), when that month
+    has begun by the run date; else None, and the file's old / current prices are in force."""
+    effective = _effective_month(workbook)
+    try:
+        today = _dt.date.fromisoformat(run_date)
+    except (TypeError, ValueError):
+        return None
+    return effective.isoformat() if effective is not None and today >= effective else None
+
+
 def _row_prices(
     row: dict, kind: str | None, workbook: str, run_date: str
 ) -> tuple[float | None, float | None, dict[str, float]]:
@@ -1318,12 +1351,7 @@ def _row_prices(
     columns = _RETAIL_PRICES.get(kind or "", ())
     if kind not in _PRICE_KINDS:
         columns = (_UK_RETAIL, *columns)
-    effective = _effective_month(workbook)
-    try:
-        today: _dt.date | None = _dt.date.fromisoformat(run_date)
-    except (TypeError, ValueError):
-        today = None
-    use_new = effective is not None and today is not None and today >= effective
+    use_new = _new_prices_month(workbook, run_date) is not None
     fields: dict[str, float] = {}
     rrp: dict[str, float] = {}
     for target, current, new in columns:
@@ -1337,34 +1365,59 @@ def _row_prices(
     return fields.get("priceGbp"), fields.get("priceEur"), rrp
 
 
-# A price's rank: (tier, the date it is in force from). The price lists are tier 0 and rank below
-# every other workbook; their prices only fill what no other workbook prices, the first list
-# winning. Any other workbook's price -- the order forms' yuan `RRP`, the Trade Direct Range's
-# `UKR` -- is tier 1, in force from the date its sheet or file name names (`_listing_date`;
-# undated sorts first). Equal ranks keep the first-read price.
-_PRICE_LIST_RANK: tuple[int, str] = (0, _UNDATED)
+# A price's rank: (tier, the date it is in force from, upload time); the highest rank wins.
+#
+# Tier 1 is every workbook that is not a price list -- the order forms' yuan `RRP`, the Trade
+# Direct Range's `UKR` -- in force from the date its sheet or file name names (`_listing_date`;
+# undated sorts first). Tier 0 is the price lists, below every tier-1 workbook: a price list only
+# fills a price no other workbook gives. Among the price lists, as among the order forms, the
+# newest in force wins: a price-change file's new prices are in force from the month it names;
+# any other list's prices -- a change file's old ones before its month -- from the date its sheet
+# or file name names, else from the day GW uploaded it, its statement of the prices in force that
+# day. Equal dates go to the later upload.
+#
+# The upload time is the media listing's, not the file's place in `file_url` order: GW's URLs sort
+# by month and then by name, so a re-upload made in the same month sorts BEFORE its original when
+# it is named `… (1).xlsx` (the China Order Form `26.10.2026 (1)`, uploaded 2026-10-26, three days
+# after `26.10.2026`). The extract keeps it beside each price-list row (`_write_snapshot`), since a
+# re-issued list can reuse its file name. Tier 1 never reads it: equal tier-1 ranks keep the
+# first-read price, in `file_url` order, and no two order forms of one date price a product
+# differently (0 over the 23 forms, 2026-12-20).
+_PriceRank = tuple[int, str, str]
 
 
-def _price_rank(kind: str | None, workbook: str, sheet: str, run_date: str) -> tuple[int, str] | None:
+def _upload_day(uploaded: str) -> str:
+    """The ISO day of a listing's upload time, or `_UNDATED`."""
+    try:
+        return _dt.date.fromisoformat(uploaded[:10]).isoformat()
+    except ValueError:
+        return _UNDATED
+
+
+def _price_rank(kind: str | None, workbook: str, sheet: str, uploaded: str, run_date: str) -> _PriceRank | None:
     """The rank of a row's prices (`_decide_prices`), or None when they are not in force yet: a
     workbook dated after the run states prices GW has not brought in, which are not published --
     the China Order Form of 21.12.2026, uploaded on 2026-12-18, prices the week that starts on the
     21st."""
     if kind in _PRICE_KINDS:
-        return _PRICE_LIST_RANK
+        in_force = _new_prices_month(workbook, run_date) or _listing_date(workbook, sheet) or _upload_day(uploaded)
+        if in_force > run_date:
+            return None
+        return (0, in_force, uploaded)
     dated = _listing_date(workbook, sheet)
     if dated != _UNDATED and dated > run_date:
         return None
-    return (1, dated)
+    return (1, dated, "")
 
 
 def _claim_prices(
-    claims: dict[str, dict[str, tuple[tuple[int, str], float]]],
+    claims: dict[str, dict[str, tuple[_PriceRank, float]]],
     key: str,
-    rank: tuple[int, str],
+    rank: _PriceRank,
     prices: tuple[float | None, float | None, dict[str, float]],
 ) -> None:
-    """Note a row's retail prices against its observation's key, keeping per target the best-ranked."""
+    """Note a row's retail prices against its observation's key, keeping per target the best-ranked;
+    of two equal ranks, the first read."""
     price_gbp, price_eur, rrp = prices
     held = claims.setdefault(key, {})
     targets = {"priceGbp": price_gbp, "priceEur": price_eur, **{f"rrp.{cur}": value for cur, value in rrp.items()}}
@@ -1374,7 +1427,7 @@ def _claim_prices(
 
 
 def _decide_prices(
-    observations: dict[str, Observation], claims: dict[str, dict[str, tuple[tuple[int, str], float]]]
+    observations: dict[str, Observation], claims: dict[str, dict[str, tuple[_PriceRank, float]]]
 ) -> None:
     """Set each observation's `priceGbp` / `priceEur` and `rrp` hint from its best-ranked claims.
 
@@ -1700,17 +1753,18 @@ def _event_key(event: dict) -> tuple:
 
 
 def _register_events(
-    captured: list[tuple[str, str, str | None, dict]],
+    captured: list[tuple],
     known: frozenset[str],
     run_date: str,
     stats: dict[str, int],
 ) -> list[dict]:
     """Every dated register row as a lifecycle event, for the `register.jsonl` sidecar.
 
-    PURE: it reads `captured` and `known` and touches nothing else. Rows come from the three
-    register kinds -- `insert` and `delete` from Insertions/Deletions, `recode` from Code Changes
-    -- for EVERY product, the pack-code / case-GTIN rows included (see `_register_side`). The same
-    events decide which observations are withdrawn (`_withdrawals`).
+    PURE: it reads `captured` -- `(workbook, sheet, kind, row[, upload time])` rows -- and `known`
+    and touches nothing else. Rows come from the three register kinds -- `insert` and `delete`
+    from Insertions/Deletions, `recode` from Code Changes -- for EVERY product, the pack-code /
+    case-GTIN rows included (see `_register_side`). The same events decide which observations are
+    withdrawn (`_withdrawals`).
 
     - Dates are read day-first by `_as_date`; a row with no date, or a date after the run date
       (the same policy gate as an unreleased product), is dropped and counted.
@@ -1738,7 +1792,7 @@ def _register_events(
     def add(store: dict[tuple, dict], key: tuple, event: dict) -> None:
         store[key] = _fold_event(store[key], event) if key in store else event
 
-    for workbook, _sheet, kind, row in captured:
+    for workbook, _sheet, kind, row, *_upload in captured:
         upload_rank.setdefault(workbook, len(upload_rank))
         event_type = _REGISTER_EVENT_OF_KIND.get(kind or "")
         if event_type is None:
@@ -2037,16 +2091,16 @@ def gw_trade_sheets_strategy(
     # -- otherwise a future-dated row would contribute a code live but not offline, and the two
     # would stop agreeing. `known` is what stops _code inventing a product code (see its docstring).
     run_date = context.run_date
-    captured: list[tuple[str, str, str | None, dict]] = []
+    captured: list[tuple[str, str, str | None, dict, str]] = []
     known_codes: set[str] = set()
-    for workbook_name, sheet_title, kind, row in source_rows:
+    for workbook_name, sheet_title, kind, row, uploaded in source_rows:
         stats["rows"] += 1
         if _release_date_is_future(row, run_date):
             # Not captured: a row dated after the run is not published, in evidence or in the
             # snapshot. The next live run picks the product up once it ships.
             stats["skipped_unreleased"] += 1
             continue
-        captured.append((workbook_name, sheet_title, kind, _extract(row, kind)))
+        captured.append((workbook_name, sheet_title, kind, _extract(row, kind), uploaded))
         raw_code = _row_code(row)
         if raw_code is not None and raw_code.isdigit() and len(raw_code) == _CODE_DIGITS:
             known_codes.add(raw_code)
@@ -2067,7 +2121,7 @@ def gw_trade_sheets_strategy(
     # Pack rows whose unit no row observes, per workbook (the inventory's notes).
     orphan_packs: dict[str, int] = {}
     # Every retail price a row states, by observation key and target (`_decide_prices`).
-    price_claims: dict[str, dict[str, tuple[tuple[int, str], float]]] = {}
+    price_claims: dict[str, dict[str, tuple[_PriceRank, float]]] = {}
 
     def note_listing(kind: str, workbook_name: str, sheet_title: str, code: str) -> None:
         if kind not in _LISTING_KINDS:
@@ -2078,12 +2132,14 @@ def gw_trade_sheets_strategy(
             # (`_price_rank`): it keeps nothing current until its week begins.
             listed[code] = max(listed.get(code, _UNDATED), dated)
 
-    def claim_prices(kind: str, workbook_name: str, sheet_title: str, row: dict, key: str) -> None:
-        rank = _price_rank(kind, workbook_name, sheet_title, run_date)
+    def claim_prices(kind: str, workbook_name: str, sheet_title: str, row: dict, key: str, uploaded: str) -> None:
+        rank = _price_rank(kind, workbook_name, sheet_title, uploaded, run_date)
         if rank is not None:
             _claim_prices(price_claims, key, rank, _row_prices(row, kind, workbook_name, run_date))
 
-    def add_unit(workbook_name: str, sheet_title: str, kind: str, row: dict, code: object, name: object) -> None:
+    def add_unit(
+        workbook_name: str, sheet_title: str, kind: str, row: dict, code: object, name: object, uploaded: str
+    ) -> None:
         if kind in _PRICE_KINDS:
             stats["price_unit_rows"] += 1
         raw_barcode = _first(row, *_BARCODE_COLUMNS)
@@ -2131,13 +2187,15 @@ def gw_trade_sheets_strategy(
             extractor="gw-trade-sheets",
         )
         observations[key] = fresh if existing is None else _merge(existing, fresh)
-        claim_prices(kind, workbook_name, sheet_title, row, key)
+        claim_prices(kind, workbook_name, sheet_title, row, key, uploaded)
         note_listing(kind, workbook_name, sheet_title, sku)
         if kind == "register-delete" and _as_date(_first(row, "Date", "Change Date", "Effective Date")) is None:
             undated_deletions.add(sku)
         stats["emitted"] += 1
 
-    def add_pack(workbook_name: str, sheet_title: str, kind: str, row: dict, pack: str, name: object) -> bool:
+    def add_pack(
+        workbook_name: str, sheet_title: str, kind: str, row: dict, pack: str, name: object, uploaded: str
+    ) -> bool:
         """Fold a pack row onto its unit's observation; False when no row observes the unit."""
         unit = pack[:_CODE_DIGITS]
         key = f"{descriptor.id}:{unit}"
@@ -2148,13 +2206,13 @@ def gw_trade_sheets_strategy(
         hints.update(_pack_hints(unit, pack, _first(row, "Barcode", *_CASE_GTIN_COLUMNS)))
         observations[key] = _merge(existing, existing.model_copy(update={"hints": hints}))
         if kind in _UNIT_PRICED_PACK_KINDS:
-            claim_prices(kind, workbook_name, sheet_title, row, key)
+            claim_prices(kind, workbook_name, sheet_title, row, key, uploaded)
         note_listing(kind, workbook_name, sheet_title, unit)
         return True
 
-    unit_rows: list[tuple[str, str, str, dict, object, object]] = []
-    pack_rows: list[tuple[str, str, str, dict, str, object]] = []
-    for workbook_name, sheet_title, kind, row in captured:
+    unit_rows: list[tuple[str, str, str, dict, object, object, str]] = []
+    pack_rows: list[tuple[str, str, str, dict, str, object, str]] = []
+    for workbook_name, sheet_title, kind, row, uploaded in captured:
         if kind is None:
             stats["skipped_no_kind"] += 1
             continue
@@ -2169,15 +2227,18 @@ def gw_trade_sheets_strategy(
                 stats["pack_rows_other_suffix"] += 1
                 continue
             stats["pack_rows"] += 1
-            pack_rows.append((workbook_name, sheet_title, kind, row, pack, name))
+            pack_rows.append((workbook_name, sheet_title, kind, row, pack, name, uploaded))
         else:
-            unit_rows.append((workbook_name, sheet_title, kind, row, code, name))
+            unit_rows.append((workbook_name, sheet_title, kind, row, code, name, uploaded))
 
-    # The price lists rank below every other workbook, so their rows come last and only fill
-    # (`_merge` is first-wins). A pack row mints nothing, so it folds once its unit is observed: an
-    # order form's pack row right after the unit rows of every other workbook, or, when only a price
-    # list observes its unit, after the price lists' unit rows. Nothing depends on the order the
-    # workbooks are read in.
+    # The price lists rank below every other workbook, so their rows come last and only fill:
+    # `_merge` is first-wins, so within a tier the workbook first in `file_url` order keeps a
+    # product's name and other scalars. A pack row mints nothing, so it folds once its unit is
+    # observed: an order form's pack row right after the unit rows of every other workbook, or,
+    # when only a price list observes its unit, after the price lists' unit rows. Prices and
+    # `archived` do not follow this order: both are decided from dates once every row is read
+    # (`_decide_prices`, `_is_archived`). The order breaks only a tie of equal price ranks, such as a
+    # unit row and its own pack row on one price list, where the unit row's price stands.
     def by_tier(rows: list, price_lists: bool) -> list:
         return [item for item in rows if (item[2] in _PRICE_KINDS) is price_lists]
 
