@@ -20,6 +20,10 @@
 #                  share a name and set. A release folded into another leaves its record nothing to
 #                  be: retract it by its release identity (`retract:` 'release:<key>') instead.
 #
+# On a brand built from a roster, a `{Name}|{Set}` key also names a record by a name it has had
+# (formerNames), because GW's spelling replaces the archive's; two keys naming one record fail the
+# run, and a key naming no record is reported.
+#
 # Minted paints are appended before the enrichment chain, so volume/container/type/finish/barcodes
 # come from the same tables a native paint uses. They are born colour-less (hex "", r/g/b 0) like
 # harvest additions; a swatch-extraction pass or an explicit `hex:` override fills the colour later.

@@ -32,12 +32,13 @@ internal static class PaintCatalogApp
 
     /// <summary>
     /// One brand's final working paints, waiting for the finalization pass, plus whether its source
-    /// succeeded and, for a brand built from a roster, the roster and where each fresh name came
-    /// from (release key -> <see cref="NameSources"/>).
+    /// succeeded and, for a brand built from a roster, the roster. A roster brand's paints are not
+    /// final yet: its field overrides apply in the finalization pass, after adoption, because they
+    /// name a record by any name it has had (<see cref="ApplyRosterOverrides"/>).
     /// </summary>
     private sealed record PendingBrand(
         string Brand, string BrandSlug, string Source, string License, List<Paint> Paints, bool Succeeded,
-        PaintRoster? Roster = null, IReadOnlyDictionary<string, string>? NameSources = null);
+        PaintRoster? Roster = null);
 
     public static async Task<int> RunAsync(string[] args)
     {
@@ -344,9 +345,10 @@ internal static class PaintCatalogApp
             // decides status), so a brand with one takes its fresh records from it and from nothing
             // else: no Arcturus file (skipped above), no VolumeEnricher (the roster's pot size is
             // authoritative; the VolumeTable gives only the container), no Vallejo EAN, no harvest.
-            // The classifiers, the swatch extraction and the field overrides apply as they do to any
-            // brand. `additions:` do not: a minted record would be a twin of the release the roster
-            // already has, so they are reported instead.
+            // The classifiers and the swatch extraction apply as they do to any brand, and the field
+            // overrides in the finalization pass (ApplyRosterOverrides). `additions:` do not: a
+            // minted record would be a twin of the release the roster already has, so they are
+            // reported instead.
             void ProduceRosterBrand(string rosterSlug, PaintRoster roster)
             {
                 BrandInfo rosterBrand = BrandRegistry.GetBySlug(rosterSlug)!;
@@ -364,29 +366,7 @@ internal static class PaintCatalogApp
                     .Select(p => FinishClassifier.Enrich(p, rosterSlug))
                     .Select(p => RoleClassifier.Enrich(p, rosterSlug))
                     .ToList();
-                rosterPaints = [.. SwatchApplier.Apply(rosterPaints, rosterSlug, swatchData)];
-                List<Paint> overridden = [.. OverrideApplier.Apply(rosterPaints, rosterSlug, overridesPath)];
-
-                var nameSources = new Dictionary<string, string>(StringComparer.Ordinal);
-                Dictionary<string, RosterRelease> byKey = roster.Releases.ToDictionary(r => r.ReleaseKey, StringComparer.Ordinal);
-                for (int i = 0; i < overridden.Count; i++)
-                {
-                    Paint before = rosterPaints[i];
-                    Paint after = overridden[i];
-                    nameSources[after.ReleaseKey!] = after.Name != before.Name
-                        ? NameSources.Override
-                        : byKey[after.ReleaseKey!].NameSource;
-
-                    // AN OVERRIDE THAT DISAGREES WITH THE ROSTER ABOUT STATUS is reported every run:
-                    // the override wins (its record's basis becomes `override`), but GW's evidence
-                    // said otherwise, and someone should look at why.
-                    if (PaintRecordMapper.CountsAsDiscontinued(after.Status) != after.IsDiscontinued)
-                    {
-                        Console.WriteLine($"  Override disagrees with the {rosterSlug} roster: '{after.Name}' [{after.Set}] "
-                            + $"({after.ReleaseKey}) is {after.Status} ({after.StatusBasis}) by GW evidence; overrides.yaml makes it "
-                            + $"{(after.IsDiscontinued ? "discontinued" : "current")} (basis override)");
-                    }
-                }
+                List<Paint> swatched = [.. SwatchApplier.Apply(rosterPaints, rosterSlug, swatchData)];
 
                 int additions = OverrideApplier.AdditionCount(overridesPath, rosterSlug);
                 if (additions > 0)
@@ -401,21 +381,21 @@ internal static class PaintCatalogApp
                     BrandSlug = rosterSlug,
                     Source = RosterSource,
                     License = RosterLicense,
-                    PaintCount = overridden.Count,
-                    Paints = overridden,
+                    PaintCount = swatched.Count,
+                    Paints = swatched,
                 };
                 allCatalogs.Add(rosterCatalog);
                 pendingBrands[rosterSlug] = new PendingBrand(
-                    rosterBrand.DisplayName, rosterSlug, RosterSource, RosterLicense, overridden,
-                    Succeeded: overridden.Count > 0, Roster: roster, NameSources: nameSources);
+                    rosterBrand.DisplayName, rosterSlug, RosterSource, RosterLicense, swatched,
+                    Succeeded: swatched.Count > 0, Roster: roster);
                 brandSummaries.Add(new BrandSummary
                 {
                     Name = rosterBrand.DisplayName,
                     Slug = rosterSlug,
-                    HasProductCodes = overridden.Any(p => p.ProductCode is not null),
+                    HasProductCodes = swatched.Any(p => p.ProductCode is not null),
                 });
 
-                if (verbose) Console.WriteLine($"  {rosterSlug}: {overridden.Count} releases from its roster");
+                if (verbose) Console.WriteLine($"  {rosterSlug}: {swatched.Count} releases from its roster");
             }
 
             // Phase 2: Scrape additional brands from web sources
@@ -622,7 +602,6 @@ internal static class PaintCatalogApp
 
             foreach (var (brandSlug, pending) in pendingBrands.OrderBy(kvp => kvp.Key, StringComparer.Ordinal))
             {
-                List<PaintRecord> fresh = pending.Paints.Select(PaintRecordMapper.ToRecord).ToList();
                 string brandFilePath = Path.Combine(outputDir, "brands", $"{brandSlug}.yaml");
                 BrandArchive? loaded = await BrandArchiveWriter.LoadArchiveAsync(brandFilePath, cancellationToken);
 
@@ -635,10 +614,9 @@ internal static class PaintCatalogApp
                 (IReadOnlyDictionary<string, string> aliases, ISet<string> retracted) =
                     PaintOverrideAliases.Load(overridesPath, brandSlug);
 
-                // A roster brand's records merge by release (PaintRecordAdapter); every other
-                // brand keeps the composite identity.
-                var adapter = new PaintRecordAdapter(pending.NameSources);
-                var reconciler = new CatalogReconciler<PaintRecord>(adapter);
+                List<Paint> freshPaints = pending.Paints;
+                IReadOnlyDictionary<string, string>? nameSources = null;
+                RosterOverrideKeys? rosterKeys = null;
                 if (pending.Roster is { } roster)
                 {
                     // FIRST CONTACT: archived records without a release key, or with one the
@@ -661,6 +639,12 @@ internal static class PaintCatalogApp
                         Console.WriteLine($"  {brandSlug}: {rekey.Record} re-keyed from '{rekey.From}', which the roster "
                             + $"no longer carries, to '{rekey.To}' ({rekey.Tier})");
                     }
+
+                    // The field overrides, now that each release's archived record is known: a key
+                    // names a release by its fresh name, or by any name its record has had.
+                    rosterKeys = new RosterOverrideKeys(OverrideKeys.OwnedByAnother(pending.Paints, existing));
+                    (freshPaints, nameSources) = ApplyRosterOverrides(
+                        brandSlug, pending.Paints, existing, roster, overridesPath, rosterKeys, violations);
                 }
                 else if (existing.Count(r => !string.IsNullOrWhiteSpace(r.ReleaseKey)) is > 0 and int keyed)
                 {
@@ -669,6 +653,13 @@ internal static class PaintCatalogApp
                     violations.Add($"{brandSlug}: {keyed} archived record(s) carry a release key, so the brand is built "
                         + "from a roster, and this run has none for it; pass --rosters");
                 }
+
+                List<PaintRecord> fresh = freshPaints.Select(PaintRecordMapper.ToRecord).ToList();
+
+                // A roster brand's records merge by release (PaintRecordAdapter); every other
+                // brand keeps the composite identity.
+                var adapter = new PaintRecordAdapter(nameSources);
+                var reconciler = new CatalogReconciler<PaintRecord>(adapter);
 
                 // Auto-alias every hex-carrying fresh identity to its empty-hex twin key.
                 // Harvest additions are born colour-less (hex is part of the identity key);
@@ -701,10 +692,33 @@ internal static class PaintCatalogApp
                 // a role from the classifier and the field overrides. Done BEFORE the ledger
                 // reads their identity keys, because an override that clears a stand-in hex
                 // moves the key, and the ledger must see the key that is actually written.
+                Func<IReadOnlyList<PaintRecord>, List<PaintRecord>>? applyOverrides = null;
+                if (rosterKeys is not null)
+                {
+                    applyOverrides = unseen =>
+                    {
+                        (List<PaintRecord> finished, RosterOverrides applied) = OverrideApplier.ApplyToArchivedByAnyName(
+                            unseen, brandSlug, overridesPath, rosterKeys.NamesAnother);
+                        rosterKeys.Matched.UnionWith(applied.Matched);
+                        violations.AddRange(applied.Violations);
+                        return finished;
+                    };
+                }
                 reconciled = reconciled with
                 {
-                    Records = FinishUnseen(reconciled, adapter, brandSlug, overridesPath),
+                    Records = FinishUnseen(reconciled, adapter, brandSlug, overridesPath, applyOverrides),
                 };
+
+                if (rosterKeys is not null)
+                {
+                    // A KEY THAT NAMES NO RECORD applies to nothing, and nothing else would say so.
+                    foreach (string key in OverrideApplier.Keys(overridesPath, brandSlug)
+                        .Where(k => !rosterKeys.Matched.Contains(k)).Order(StringComparer.Ordinal))
+                    {
+                        Console.WriteLine($"  {brandSlug}: overrides.yaml key '{key}' names no record of the brand, "
+                            + "by its name or a name it has had, so it applies to nothing");
+                    }
+                }
 
                 List<PaintRecord> finalRecords;
                 if (authoritativeRun && pending.Roster is not null)
@@ -994,23 +1008,26 @@ internal static class PaintCatalogApp
     /// re-applied right after.
     /// </summary>
     private static List<PaintRecord> FinishArchived(
-        IReadOnlyList<PaintRecord> records, string brandSlug, string? overridesPath)
+        IReadOnlyList<PaintRecord> records, string brandSlug, string? overridesPath,
+        Func<IReadOnlyList<PaintRecord>, List<PaintRecord>>? applyOverrides = null)
     {
         List<PaintRecord> classified = records
             .Select(r => r with { Role = RoleClassifier.Classify(brandSlug, r.Details.Set, r.Name, r.ProductCode) })
             .ToList();
-        return OverrideApplier.ApplyToArchived(classified, brandSlug, overridesPath).ToList();
+        return applyOverrides?.Invoke(classified) ?? OverrideApplier.ApplyToArchived(classified, brandSlug, overridesPath).ToList();
     }
 
     /// <summary>
     /// <see cref="FinishArchived"/> for the records of a produced brand that the reconciler
     /// carried forward without a fresh match -- everything whose identity key is not in
     /// <see cref="ReconcileResult{T}.SeenKeys"/> -- leaving the matched records, which already
-    /// passed the fresh path, exactly as reconciled. Order is preserved.
+    /// passed the fresh path, exactly as reconciled. Order is preserved. A roster brand passes its
+    /// own override pass (<paramref name="applyOverrides"/>), which names a record by any name it
+    /// has had.
     /// </summary>
     private static List<PaintRecord> FinishUnseen(
         ReconcileResult<PaintRecord> reconciled, PaintRecordAdapter adapter,
-        string brandSlug, string? overridesPath)
+        string brandSlug, string? overridesPath, Func<IReadOnlyList<PaintRecord>, List<PaintRecord>>? applyOverrides = null)
     {
         List<PaintRecord> unseen = reconciled.Records
             .Where(r => !reconciled.SeenKeys.Contains(adapter.IdentityKey(r)))
@@ -1018,12 +1035,80 @@ internal static class PaintCatalogApp
         if (unseen.Count == 0)
             return reconciled.Records.ToList();
 
-        List<PaintRecord> finished = FinishArchived(unseen, brandSlug, overridesPath);
+        List<PaintRecord> finished = FinishArchived(unseen, brandSlug, overridesPath, applyOverrides);
         var result = new List<PaintRecord>(reconciled.Records.Count);
         int next = 0;
         foreach (PaintRecord r in reconciled.Records)
             result.Add(reconciled.SeenKeys.Contains(adapter.IdentityKey(r)) ? r : finished[next++]);
         return result;
+    }
+
+    /// <summary>
+    /// One roster brand's override keys across its two passes (its fresh records, then the archived
+    /// records no release matched): which key is another record's own name and set, and every key
+    /// that named a record, for the report of the keys that named none.
+    /// </summary>
+    internal sealed class RosterOverrideKeys(Func<Paint, string, bool> namesAnother)
+    {
+        public Func<Paint, string, bool> NamesAnother { get; } = namesAnother;
+        public HashSet<string> Matched { get; } = new(StringComparer.Ordinal);
+    }
+
+    /// <summary>
+    /// A roster brand's field overrides, applied to its fresh records once adoption has tied each
+    /// release to its archived record. A key names a release by its fresh name and set, by a former
+    /// name the roster gives it, or by the archived record's name or one of its former names (with
+    /// either record's set), as <see cref="OverrideKeys"/> compares them: GW's spelling replaces
+    /// the archive's, and adoption moves a record's set, so a key written for the record keeps
+    /// naming it. Returns the paints and where each fresh name came from, for MergeRelease: the
+    /// roster's nameSource, or <c>override</c> when an override renamed it.
+    ///
+    /// AN OVERRIDE THAT DISAGREES WITH THE ROSTER ABOUT STATUS is reported every run: the override
+    /// wins (its record's basis becomes <c>override</c>), but GW's evidence said otherwise, and
+    /// someone should look at why.
+    /// </summary>
+    internal static (List<Paint> Paints, IReadOnlyDictionary<string, string> NameSources) ApplyRosterOverrides(
+        string brandSlug, IReadOnlyList<Paint> paints, IReadOnlyList<PaintRecord> archived, PaintRoster roster,
+        string? overridesPath, RosterOverrideKeys keys, List<string> violations)
+    {
+        Dictionary<string, PaintRecord> holders = archived
+            .Where(r => !string.IsNullOrWhiteSpace(r.ReleaseKey))
+            .GroupBy(r => r.ReleaseKey!, StringComparer.Ordinal)
+            .ToDictionary(g => g.Key, g => g.First(), StringComparer.Ordinal);
+        IEnumerable<(string Name, string Set)> AlsoKnownAs(Paint p)
+        {
+            foreach (string former in p.FormerNames ?? [])
+                yield return (former, p.Set);
+            if (p.ReleaseKey is null || !holders.TryGetValue(p.ReleaseKey, out PaintRecord? held))
+                yield break;
+            foreach (string name in (held.FormerNames ?? []).Prepend(held.Name))
+            {
+                yield return (name, held.Details.Set);
+                yield return (name, p.Set);
+            }
+        }
+
+        RosterOverrides applied = OverrideApplier.ApplyByAnyName(paints, brandSlug, overridesPath, AlsoKnownAs, keys.NamesAnother);
+        keys.Matched.UnionWith(applied.Matched);
+        violations.AddRange(applied.Violations);
+
+        Dictionary<string, RosterRelease> byKey = roster.Releases.ToDictionary(r => r.ReleaseKey, StringComparer.Ordinal);
+        var nameSources = new Dictionary<string, string>(StringComparer.Ordinal);
+        for (int i = 0; i < applied.Paints.Count; i++)
+        {
+            Paint before = paints[i];
+            Paint after = applied.Paints[i];
+            nameSources[after.ReleaseKey!] = after.Name != before.Name
+                ? NameSources.Override
+                : byKey[after.ReleaseKey!].NameSource;
+            if (PaintRecordMapper.CountsAsDiscontinued(after.Status) != after.IsDiscontinued)
+            {
+                Console.WriteLine($"  Override disagrees with the {brandSlug} roster: '{after.Name}' [{after.Set}] "
+                    + $"({after.ReleaseKey}) is {after.Status} ({after.StatusBasis}) by GW evidence; overrides.yaml makes it "
+                    + $"{(after.IsDiscontinued ? "discontinued" : "current")} (basis override)");
+            }
+        }
+        return (applied.Paints, nameSources);
     }
 
     /// <summary>

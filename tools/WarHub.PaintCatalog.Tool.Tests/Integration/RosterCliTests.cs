@@ -466,6 +466,65 @@ public class RosterCliTests
         }
     }
 
+    /// <summary>
+    /// A field override written for the archived spelling keeps applying once GW's storefront
+    /// spelling replaces it (the old one kept as a former name), on the first run and every run
+    /// after; a key that names no record of the brand is reported, because it applies to nothing.
+    /// </summary>
+    [Fact]
+    public async Task RunAsync_AnOverrideKeyedByTheArchivedName_KeepsApplying_AndADeadKeyIsReported()
+    {
+        GwRosterFixture.Layout layout = GwRosterFixture.Create(VallejoSample);
+        try
+        {
+            await File.WriteAllTextAsync(layout.OverridesPath, GwRosterFixture.Overrides
+                + "\n  \"Troll Slayer Orange|Layer\":\n    hex: '#F06415'\n  \"Nonexistent Paint|Base\":\n    volumeMl: 12\n", Ct);
+
+            (int exit, string stdout, string stderr) = await Run(layout.Args());
+
+            Assert.True(exit == 0, stderr);
+            PaintRecord trollslayer = ByRelease(await Archive(layout, "citadel-colour"), "gw:22-04/layer/12ml");
+            Assert.Equal(("Trollslayer Orange", "#F06415", "override"), (trollslayer.Name, trollslayer.Details.Hex, trollslayer.Details.HexBasis));
+            Assert.Contains("citadel-colour: overrides.yaml key 'Nonexistent Paint|Base' names no record of the brand, by its name or a name "
+                + "it has had, so it applies to nothing", stdout);
+            Assert.DoesNotContain("key 'Troll Slayer Orange|Layer' names no record", stdout);
+            Assert.DoesNotContain("key 'Mephiston Red|Base' names no record", stdout);
+            string citadelYaml = await File.ReadAllTextAsync(layout.BrandFile("citadel-colour"), Ct);
+
+            (exit, _, stderr) = await Run(layout.Args());
+
+            Assert.True(exit == 0, stderr);
+            Assert.Equal(citadelYaml, await File.ReadAllTextAsync(layout.BrandFile("citadel-colour"), Ct));
+        }
+        finally
+        {
+            Directory.Delete(layout.Root, recursive: true);
+        }
+    }
+
+    /// <summary>Two keys naming one roster record (its GW spelling and its archived one) are a mistake in the file: the run is refused.</summary>
+    [Fact]
+    public async Task RunAsync_TwoOverrideKeysNamingOneRosterRecord_AreRefused()
+    {
+        GwRosterFixture.Layout layout = GwRosterFixture.Create(VallejoSample);
+        try
+        {
+            await File.WriteAllTextAsync(layout.OverridesPath, GwRosterFixture.Overrides
+                + "\n  \"Troll Slayer Orange|Layer\":\n    hex: '#F06415'\n  \"Trollslayer Orange|Layer\":\n    hex: '#F06416'\n", Ct);
+
+            (int exit, _, string stderr) = await Run(layout.Args());
+
+            Assert.Equal(1, exit);
+            Assert.Contains("citadel-colour: overrides.yaml names 'Trollslayer Orange' [Layer] (gw:22-04/layer/12ml) by 2 keys "
+                + "('Trollslayer Orange|Layer', 'Troll Slayer Orange|Layer'); keep one", stderr);
+            Assert.Equal(GwRosterFixture.CitadelArchive, await File.ReadAllTextAsync(layout.BrandFile("citadel-colour"), Ct));
+        }
+        finally
+        {
+            Directory.Delete(layout.Root, recursive: true);
+        }
+    }
+
     /// <summary>A roster that breaks its contract stops the run before anything is read or written.</summary>
     [Fact]
     public async Task RunAsync_AMalformedRoster_FailsBeforeAnythingIsWritten()

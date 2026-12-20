@@ -184,4 +184,42 @@ public class LineageLinkerTests
         Assert.Empty(result.Violations);
         Assert.Equal(["citadel-colour/abaddon-black"], Paint(result, "warhammer-colour/abaddon-black").Supersedes);
     }
+
+    /// <summary>
+    /// On a roster brand an overrides.yaml <c>supersededBy</c> keeps naming its record after GW's
+    /// spelling replaced the archived name (kept as a former name); on any other brand the key is
+    /// the record's exact name and set, as it always was.
+    /// </summary>
+    [Fact]
+    public void Link_AnOverrideKeyedByAFormerName_StillNamesARosterRecord()
+    {
+        PaintRecord renamed = Rec("citadel-colour/nurgles-rot", "Nurgle's Rot", "Technical", key: "k-rot") with { FormerNames = ["Nurgles Rot"] };
+        PaintRecord successor = Rec("citadel-colour/nurgles-rot-contrast", "Nurgle's Rot", "Contrast", key: "k-rot-2");
+        Func<string, IReadOnlyDictionary<string, string>> declared = _ => new Dictionary<string, string> { ["Nurgles Rot|Technical"] = "citadel-colour/nurgles-rot-contrast" };
+
+        LineageLinkResult result = LineageLinker.Link([Archive("citadel-colour", renamed, successor)], [],
+            Rosters(("citadel-colour", [Rel("k-rot"), Rel("k-rot-2")])), declared);
+
+        Assert.Empty(result.Violations);
+        Assert.Equal("citadel-colour/nurgles-rot-contrast", Paint(result, "citadel-colour/nurgles-rot").SupersededBy);
+
+        LineageLinkResult unrostered = LineageLinker.Link([Archive("citadel-colour", renamed, successor)], [], Rosters(), declared);
+        Assert.Null(Paint(unrostered, "citadel-colour/nurgles-rot").SupersededBy);
+    }
+
+    /// <summary>Two keys naming one roster record are a mistake in the file: neither applies.</summary>
+    [Fact]
+    public void Link_TwoOverrideKeysNamingOneRosterRecord_IsAViolation()
+    {
+        PaintRecord renamed = Rec("citadel-colour/nurgles-rot", "Nurgle's Rot", "Technical", key: "k-rot") with { FormerNames = ["Nurgles Rot"] };
+        PaintRecord successor = Rec("citadel-colour/b", "B", "Base", key: "k-b");
+
+        LineageLinkResult result = LineageLinker.Link([Archive("citadel-colour", renamed, successor)], [],
+            Rosters(("citadel-colour", [Rel("k-rot"), Rel("k-b")])),
+            _ => new Dictionary<string, string> { ["Nurgles Rot|Technical"] = "B|Base", ["Nurgle's Rot|Technical"] = "B|Base" });
+
+        Assert.Contains("citadel-colour: overrides.yaml names 'Nurgle's Rot' [Technical] (citadel-colour/nurgles-rot) by 2 supersededBy "
+            + "keys ('Nurgle's Rot|Technical', 'Nurgles Rot|Technical'); keep one", result.Violations);
+        Assert.Null(Paint(result, "citadel-colour/nurgles-rot").SupersededBy);
+    }
 }

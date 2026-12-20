@@ -1,4 +1,5 @@
 using WarHub.CatalogStore;
+using WarHub.PaintCatalog.Tool.Enrichment;
 using WarHub.PaintCatalog.Tool.Models;
 using WarHub.PaintCatalog.Tool.Roster;
 
@@ -18,7 +19,9 @@ public sealed record LineageLinkResult(
 /// A record's successor, first that applies:
 /// <list type="number">
 /// <item>its overrides.yaml <c>supersededBy</c> (a same-brand <c>{Name}|{Set}</c> or an id): a
-/// maintainer's decision wins;</item>
+/// maintainer's decision wins. The entry's key names the record by its name and set; on a brand
+/// built from a roster, also by a former name, as <see cref="OverrideKeys"/> compares them, because
+/// GW's spelling replaces the archive's;</item>
 /// <item>its roster's link: the release's own <c>supersededBy</c>, or another release's
 /// <c>supersedes</c> naming it (brand slug + release key, resolved to the record holding that
 /// key; two different successors are a conflict);</item>
@@ -115,6 +118,21 @@ public static class LineageLinker
             IReadOnlyDictionary<string, string> declared = writable
                 ? declaredSuccessors(archive.BrandSlug)
                 : new Dictionary<string, string>();
+            var declaredKeys = new OverrideKeys(declared.Keys);
+            string? Declared(PaintRecord r)
+            {
+                if (!rosters.ContainsKey(archive.BrandSlug))
+                    return declared.GetValueOrDefault($"{r.Name}|{r.Details.Set}");
+                IReadOnlyList<string> keys = declaredKeys.Find(
+                    r.Name, r.Details.Set, (r.FormerNames ?? []).Select(f => (f, r.Details.Set)),
+                    key => archive.Paints.Any(o => o.Id != r.Id && OverrideKeys.Key(o.Name, o.Details.Set) == key));
+                if (keys.Count > 1)
+                {
+                    violations.Add($"{archive.BrandSlug}: overrides.yaml names '{r.Name}' [{r.Details.Set}] ({r.Id}) by {keys.Count} "
+                        + $"supersededBy keys ({string.Join(", ", keys.Select(k => $"'{k}'"))}); keep one");
+                }
+                return keys.Count == 1 ? declared[keys[0]] : null;
+            }
             for (int i = 0; i < archive.Paints.Count; i++)
             {
                 PaintRecord r = archive.Paints[i];
@@ -125,7 +143,7 @@ public static class LineageLinker
                 string? forward;
                 if (!writable)
                     forward = r.SupersededBy;
-                else if (declared.TryGetValue($"{r.Name}|{r.Details.Set}", out string? decided))
+                else if (Declared(r) is { } decided)
                 {
                     forward = decided;
                     if (rosterId is not null)

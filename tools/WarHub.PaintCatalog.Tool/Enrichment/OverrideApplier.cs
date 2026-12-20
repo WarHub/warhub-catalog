@@ -43,105 +43,170 @@ public static class OverrideApplier
     /// </summary>
     public static IReadOnlyList<Paint> Apply(IReadOnlyList<Paint> paints, string brandSlug, string? overridesPath)
     {
-        if (ReservedSections.Contains(brandSlug))
-            return paints;
-
-        Dictionary<string, PaintOverride>? brandOverrides =
-            Bind<Dictionary<string, PaintOverride>>(LoadRoot(overridesPath), brandSlug);
+        Dictionary<string, PaintOverride>? brandOverrides = Section(overridesPath, brandSlug);
         if (brandOverrides is null)
             return paints;
 
         return paints.Select(p =>
         {
             string key = $"{p.Name}|{p.Set}";
-            if (!brandOverrides.TryGetValue(key, out PaintOverride? over) || over is null)
-                return p;
-
-            bool colourless = (over.Colourless ?? p.Colourless) == true;
-            // A role outside the closed vocabulary is a typo in a hand-edited file, and a typo
-            // that silently published would be worse than a run that stopped: fail loudly here.
-            if (over.Role is not null && !RoleClassifier.Vocabulary.Contains(over.Role))
-            {
-                throw new InvalidOperationException(
-                    $"overrides.yaml {brandSlug} '{key}': role '{over.Role}' is not in the vocabulary "
-                    + $"({string.Join(", ", RoleClassifier.Roles)})");
-            }
-            string newHex = over.Hex ?? p.Hex;
-            int newR = p.R;
-            int newG = p.G;
-            int newB = p.B;
-
-            // When hex is overridden, recompute RGB to keep them in sync
-            if (over.Hex is not null && TryParseHex(over.Hex, out int r, out int g, out int b))
-            {
-                newR = r;
-                newG = g;
-                newB = b;
-            }
-
-            // The one path that can say "this is sold by WEIGHT, not by volume". It has to be a
-            // fold and not a coalesce: `over.VolumeMl ?? p.VolumeMl` cannot express a clear (an
-            // absent key and an explicit `volumeMl: null` are the same thing to YamlDotNet on an
-            // `int?`), and VolumeEnricher has already written the table's guess into `p` by the
-            // time this runs, so a weight assertion sitting beside it would publish `weightG: 250`
-            // next to a still-wrong `volumeMl: 17`. See NetContents for the rule and for why the
-            // container travels with it.
-            NetContents.Claim contents = NetContents.Merge(
-                new NetContents.Claim(over.VolumeMl, over.WeightG, over.Packaging),
-                new NetContents.Claim(p.VolumeMl, p.WeightG, p.Packaging));
-
-            return p with
-            {
-                // Name/Set move the record's IDENTITY, so they land here rather than in the
-                // reconciler -- see PaintOverride.Name. Every enrichment keyed on `{Name}|{Set}`
-                // has ALREADY run by this point (HarvestApplier.ApplyEnrichment and SwatchApplier
-                // in PaintCatalogApp), which is deliberate and is the half of the contract a
-                // renaming block has to honour: those files must key the paint by the name the
-                // BASE emits, never the corrected one.
-                Name = over.Name ?? p.Name,
-                Set = over.Set ?? p.Set,
-                ProductCode = over.ProductCode ?? p.ProductCode,
-                // COLOURLESS CLEARS THE COLOUR, and does it here rather than at the call sites.
-                // The assertion and its consequence cannot be separated: a varnish that keeps a
-                // #FFFFFF stand-in is still a node in the equivalence graph no matter what the
-                // flag says. Doing it in this step also undoes any fill SwatchApplier made in
-                // PaintCatalogApp, which runs BEFORE this one and cannot see the override.
-                // An explicit `hex:` in the same block would be contradictory, so it loses.
-                Hex = colourless ? "" : newHex,
-                // A hand-set hex says where it came from; a cleared one has no basis left. Any
-                // other hex keeps the basis the step that set it recorded (SwatchApplier).
-                HexBasis = colourless ? null : over.Hex is not null ? HexBases.Override : p.HexBasis,
-                // A gradient is a colour too, so it goes with the hex.
-                Gradient = colourless ? null : p.Gradient,
-                R = colourless ? 0 : newR,
-                G = colourless ? 0 : newG,
-                B = colourless ? 0 : newB,
-                Colourless = over.Colourless ?? p.Colourless,
-                // The classifier has already run (PaintCatalogApp enrichment chain), so this is
-                // the per-record last word over it. RoleInvariant checks the pair afterwards.
-                Role = over.Role ?? p.Role,
-                VolumeMl = contents.VolumeMl,
-                WeightG = contents.WeightG,
-                Packaging = contents.Container,
-                Ean = over.Ean ?? p.Ean,
-                // Non-destructive: an override that supplies a NEW primary keeps the barcode it
-                // displaced (plus any the override itself lists) instead of dropping it.
-                AdditionalEans = BarcodeSet.Union(over.Ean ?? p.Ean, p.AdditionalEans, over.AdditionalEans, [p.Ean]),
-                // Authoritative in BOTH directions, like every other field here: `bool?` makes an
-                // explicit `false` distinguishable from an absent key, so writing one is a
-                // deliberate statement that the source is wrong, not an accident.
-                IsDiscontinued = over.IsDiscontinued ?? p.IsDiscontinued,
-                // Same bool? discipline as IsDiscontinued above, and for the same reason: an
-                // explicit `false` ("a source says this is set-exclusive") must stay
-                // distinguishable from an absent key ("nobody said").
-                SoldSeparately = over.SoldSeparately ?? p.SoldSeparately,
-                PriceGbp = over.PriceGbp ?? p.PriceGbp,
-                PriceUsd = over.PriceUsd ?? p.PriceUsd,
-                PriceEur = over.PriceEur ?? p.PriceEur,
-                PriceCad = over.PriceCad ?? p.PriceCad,
-                SupersededBy = Blank(over.SupersededBy) ?? p.SupersededBy,
-            };
+            return brandOverrides.TryGetValue(key, out PaintOverride? over) && over is not null
+                ? ApplyOne(p, brandSlug, key, over)
+                : p;
         }).ToList();
+    }
+
+    /// <summary>
+    /// The field overrides for a brand built from a roster, whose records change spelling: GW's
+    /// storefront name replaces the archived (Arcturus) one, which is kept as a former name, and
+    /// adoption moves a record to its release's set. A key written against an earlier spelling has
+    /// to keep naming its record, or the correction silently stops applying, as
+    /// <c>Nurgles Rot|Technical</c>, <c>'Ardcoat|Technical</c> and <c>Stormshield|Technical</c> did
+    /// once GW's spelling took over. So each paint answers to the keys <see cref="OverrideKeys"/>
+    /// finds for it, by its own name and set and every other one <paramref name="alsoKnownAs"/>
+    /// gives it, short of a key <paramref name="namesAnother"/> gives to another record. Two keys
+    /// naming one paint are a mistake in the file: neither applies, and a violation says so.
+    /// <see cref="RosterOverrides.Matched"/> holds every key that named a paint, so the caller can
+    /// report the keys that named none.
+    /// </summary>
+    public static RosterOverrides ApplyByAnyName(
+        IReadOnlyList<Paint> paints, string brandSlug, string? overridesPath,
+        Func<Paint, IEnumerable<(string Name, string Set)>> alsoKnownAs, Func<Paint, string, bool>? namesAnother = null)
+    {
+        Dictionary<string, PaintOverride>? brandOverrides = Section(overridesPath, brandSlug);
+        if (brandOverrides is null)
+            return new RosterOverrides([.. paints], new HashSet<string>(StringComparer.Ordinal), []);
+
+        var keys = new OverrideKeys(brandOverrides.Keys);
+        var matched = new HashSet<string>(StringComparer.Ordinal);
+        var violations = new List<string>();
+        var result = new List<Paint>(paints.Count);
+        foreach (Paint p in paints)
+        {
+            IReadOnlyList<string> found = keys.Find(p.Name, p.Set, alsoKnownAs(p), key => namesAnother?.Invoke(p, key) == true);
+            matched.UnionWith(found);
+            if (found.Count > 1)
+            {
+                violations.Add($"{brandSlug}: overrides.yaml names '{p.Name}' [{p.Set}]"
+                    + (string.IsNullOrWhiteSpace(p.ReleaseKey) ? "" : $" ({p.ReleaseKey})")
+                    + $" by {found.Count} keys ({string.Join(", ", found.Select(k => $"'{k}'"))}); keep one");
+            }
+            result.Add(found.Count == 1 && brandOverrides[found[0]] is { } over ? ApplyOne(p, brandSlug, found[0], over) : p);
+        }
+        return new RosterOverrides(result, matched, violations);
+    }
+
+    /// <summary>
+    /// <see cref="ApplyByAnyName"/> for the archived records of a roster brand that no fresh record
+    /// matched this run, each known also by its former names: the counterpart of
+    /// <see cref="ApplyToArchived"/>, through the same lossless round trip.
+    /// </summary>
+    public static (List<PaintRecord> Records, RosterOverrides Applied) ApplyToArchivedByAnyName(
+        IReadOnlyList<PaintRecord> records, string brandSlug, string? overridesPath, Func<Paint, string, bool>? namesAnother = null)
+    {
+        RosterOverrides applied = ApplyByAnyName(
+            [.. records.Select(PaintRecordMapper.ToPaint)], brandSlug, overridesPath,
+            p => (p.FormerNames ?? []).Select(f => (f, p.Set)), namesAnother);
+        return ([.. applied.Paints.Select(PaintRecordMapper.ToRecord)], applied);
+    }
+
+    /// <summary>Every <c>{Name}|{Set}</c> key of the brand's field-override section; empty when it has none.</summary>
+    public static IReadOnlyCollection<string> Keys(string? overridesPath, string brandSlug) =>
+        Section(overridesPath, brandSlug)?.Keys.ToList() ?? [];
+
+    /// <summary>The brand's field-override section, or null (none, a reserved name, or a section that does not bind).</summary>
+    private static Dictionary<string, PaintOverride>? Section(string? overridesPath, string brandSlug) =>
+        ReservedSections.Contains(brandSlug)
+            ? null
+            : Bind<Dictionary<string, PaintOverride>>(LoadRoot(overridesPath), brandSlug);
+
+    /// <summary>One override entry, keyed <paramref name="key"/>, applied to one paint.</summary>
+    private static Paint ApplyOne(Paint p, string brandSlug, string key, PaintOverride over)
+    {
+        bool colourless = (over.Colourless ?? p.Colourless) == true;
+        // A role outside the closed vocabulary is a typo in a hand-edited file, and a typo
+        // that silently published would be worse than a run that stopped: fail loudly here.
+        if (over.Role is not null && !RoleClassifier.Vocabulary.Contains(over.Role))
+        {
+            throw new InvalidOperationException(
+                $"overrides.yaml {brandSlug} '{key}': role '{over.Role}' is not in the vocabulary "
+                + $"({string.Join(", ", RoleClassifier.Roles)})");
+        }
+        string newHex = over.Hex ?? p.Hex;
+        int newR = p.R;
+        int newG = p.G;
+        int newB = p.B;
+
+        // When hex is overridden, recompute RGB to keep them in sync
+        if (over.Hex is not null && TryParseHex(over.Hex, out int r, out int g, out int b))
+        {
+            newR = r;
+            newG = g;
+            newB = b;
+        }
+
+        // The one path that can say "this is sold by WEIGHT, not by volume". It has to be a
+        // fold and not a coalesce: `over.VolumeMl ?? p.VolumeMl` cannot express a clear (an
+        // absent key and an explicit `volumeMl: null` are the same thing to YamlDotNet on an
+        // `int?`), and VolumeEnricher has already written the table's guess into `p` by the
+        // time this runs, so a weight assertion sitting beside it would publish `weightG: 250`
+        // next to a still-wrong `volumeMl: 17`. See NetContents for the rule and for why the
+        // container travels with it.
+        NetContents.Claim contents = NetContents.Merge(
+            new NetContents.Claim(over.VolumeMl, over.WeightG, over.Packaging),
+            new NetContents.Claim(p.VolumeMl, p.WeightG, p.Packaging));
+
+        return p with
+        {
+            // Name/Set move the record's IDENTITY, so they land here rather than in the
+            // reconciler -- see PaintOverride.Name. Every enrichment keyed on `{Name}|{Set}`
+            // has ALREADY run by this point (HarvestApplier.ApplyEnrichment and SwatchApplier
+            // in PaintCatalogApp), which is deliberate and is the half of the contract a
+            // renaming block has to honour: those files must key the paint by the name the
+            // BASE emits, never the corrected one.
+            Name = over.Name ?? p.Name,
+            Set = over.Set ?? p.Set,
+            ProductCode = over.ProductCode ?? p.ProductCode,
+            // COLOURLESS CLEARS THE COLOUR, and does it here rather than at the call sites.
+            // The assertion and its consequence cannot be separated: a varnish that keeps a
+            // #FFFFFF stand-in is still a node in the equivalence graph no matter what the
+            // flag says. Doing it in this step also undoes any fill SwatchApplier made in
+            // PaintCatalogApp, which runs BEFORE this one and cannot see the override.
+            // An explicit `hex:` in the same block would be contradictory, so it loses.
+            Hex = colourless ? "" : newHex,
+            // A hand-set hex says where it came from; a cleared one has no basis left. Any
+            // other hex keeps the basis the step that set it recorded (SwatchApplier).
+            HexBasis = colourless ? null : over.Hex is not null ? HexBases.Override : p.HexBasis,
+            // A gradient is a colour too, so it goes with the hex.
+            Gradient = colourless ? null : p.Gradient,
+            R = colourless ? 0 : newR,
+            G = colourless ? 0 : newG,
+            B = colourless ? 0 : newB,
+            Colourless = over.Colourless ?? p.Colourless,
+            // The classifier has already run (PaintCatalogApp enrichment chain), so this is
+            // the per-record last word over it. RoleInvariant checks the pair afterwards.
+            Role = over.Role ?? p.Role,
+            VolumeMl = contents.VolumeMl,
+            WeightG = contents.WeightG,
+            Packaging = contents.Container,
+            Ean = over.Ean ?? p.Ean,
+            // Non-destructive: an override that supplies a NEW primary keeps the barcode it
+            // displaced (plus any the override itself lists) instead of dropping it.
+            AdditionalEans = BarcodeSet.Union(over.Ean ?? p.Ean, p.AdditionalEans, over.AdditionalEans, [p.Ean]),
+            // Authoritative in BOTH directions, like every other field here: `bool?` makes an
+            // explicit `false` distinguishable from an absent key, so writing one is a
+            // deliberate statement that the source is wrong, not an accident.
+            IsDiscontinued = over.IsDiscontinued ?? p.IsDiscontinued,
+            // Same bool? discipline as IsDiscontinued above, and for the same reason: an
+            // explicit `false` ("a source says this is set-exclusive") must stay
+            // distinguishable from an absent key ("nobody said").
+            SoldSeparately = over.SoldSeparately ?? p.SoldSeparately,
+            PriceGbp = over.PriceGbp ?? p.PriceGbp,
+            PriceUsd = over.PriceUsd ?? p.PriceUsd,
+            PriceEur = over.PriceEur ?? p.PriceEur,
+            PriceCad = over.PriceCad ?? p.PriceCad,
+            SupersededBy = Blank(over.SupersededBy) ?? p.SupersededBy,
+        };
     }
 
     /// <summary>
@@ -333,6 +398,12 @@ public static class OverrideApplier
 
     private static string? Blank(string? value) => string.IsNullOrWhiteSpace(value) ? null : value;
 }
+
+/// <summary>
+/// What <see cref="OverrideApplier.ApplyByAnyName"/> did: the paints, every key that named one of
+/// them, and every paint two keys named (neither applied).
+/// </summary>
+public sealed record RosterOverrides(List<Paint> Paints, IReadOnlySet<string> Matched, IReadOnlyList<string> Violations);
 
 /// <summary>
 /// Override entry for a single paint. Null fields are not overridden.
