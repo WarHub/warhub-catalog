@@ -239,11 +239,15 @@ public static class OverrideApplier
 
     /// <summary>
     /// Materializes the REVERSE of every <c>supersededBy</c> declaration: the replacement paint's
-    /// <c>supersedes</c> list. Only one direction is ever declared, so the two cannot drift apart —
-    /// the same discipline the product side gets from a single <c>matches.supersessions</c> map.
-    /// Runs after the field overrides, over one brand's finished list. A declaration whose target
-    /// is not in this brand is left on the record as declared but produces no reverse link (and the
-    /// publisher will not publish an unresolvable one).
+    /// <c>supersedes</c> list. Only one direction is ever declared -- the same discipline the
+    /// product side gets from a single <c>matches.supersessions</c> map -- but the two directions
+    /// agree only over the list this is given. It runs after the field overrides on the records a
+    /// source produced this run, and separately on the archived records no source produced
+    /// (ApplyToArchived), never over the whole finished brand. So when a superseded predecessor's
+    /// upstream row disappears, the predecessor keeps its <c>supersededBy</c> and its fresh
+    /// successor loses the back-link; <see cref="Reconcile.LineageInvariant"/> refuses to write
+    /// that. A declaration whose target is not in the list is left on the record as declared and
+    /// produces no reverse link, and the same invariant refuses a link that names no paint.
     /// </summary>
     public static IReadOnlyList<Paint> LinkSupersessions(IReadOnlyList<Paint> paints)
     {

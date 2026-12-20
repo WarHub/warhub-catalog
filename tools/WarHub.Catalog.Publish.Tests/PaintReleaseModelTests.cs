@@ -132,6 +132,30 @@ public sealed class PaintReleaseModelTests
         Assert.Contains("supersedes 'citadel-colour/mephiston-red', whose supersededBy is 'absent', not 'warhammer-colour/mephiston-red'", ex.Message);
     }
 
+    [Fact]
+    public void Every_broken_pair_is_reported_in_one_refusal()
+    {
+        // Until 2026-12-20 the build stopped at the first broken pair, so a maintainer fixed one,
+        // re-ran and met the next. The rule the paint tool shares (PaintLineage) reports them all.
+        PaintYaml mephiston = Paint("citadel-colour/mephiston-red", "Mephiston Red", "Base");
+        PaintYaml mephistonRelabel = Paint("warhammer-colour/mephiston-red", "Mephiston Red", "Base");
+        mephistonRelabel.Supersedes = ["citadel-colour/mephiston-red"];
+        PaintYaml khorne = Paint("citadel-colour/khorne-red", "Khorne Red", "Base");
+        khorne.SupersededBy = "warhammer-colour/khorne-red";
+        PaintYaml khorneRelabel = Paint("warhammer-colour/khorne-red", "Khorne Red", "Base");
+
+        InvalidOperationException ex = Refused(
+            Brand("citadel-colour", mephiston, khorne), Brand("warhammer-colour", mephistonRelabel, khorneRelabel));
+
+        Assert.Equal(
+        [
+            "paints/brands/citadel-colour.yaml: 'Khorne Red' [Base]: superseded by 'warhammer-colour/khorne-red', "
+                + "which does not list 'citadel-colour/khorne-red' in its supersedes",
+            "paints/brands/warhammer-colour.yaml: 'Mephiston Red' [Base]: supersedes 'citadel-colour/mephiston-red', "
+                + "whose supersededBy is 'absent', not 'warhammer-colour/mephiston-red'",
+        ], ex.Message.Split(Environment.NewLine));
+    }
+
     // ---- skus and gradients ---------------------------------------------------------------
 
     [Fact]

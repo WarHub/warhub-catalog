@@ -755,6 +755,209 @@ public class CliEndToEndTests
         }
     }
 
+    // Citadel's Arcturus shape (no code column). The two Hexwraith Flame rows are the releases the
+    // committed overrides.yaml links: the Technical pot, superseded by its Contrast reformulation.
+    private const string CitadelSample = """
+        # Citadel Colour
+
+        |Name|Set|R|G|B|Hex|
+        |---|---|---|---|---|---|
+        |Abaddon Black|Base|0|0|0|![#000000](https://placehold.co/15x15/000000/000000.png) `#000000`|
+        """;
+
+    private const string HexwraithTechnicalRow =
+        "\n|Hexwraith Flame|Technical|41|162|54|![#29A236](https://placehold.co/15x15/29A236/29A236.png) `#29A236`|";
+
+    private const string HexwraithContrastRow =
+        "\n|Hexwraith Flame|Contrast|42|163|55|![#2AA337](https://placehold.co/15x15/2AA337/2AA337.png) `#2AA337`|";
+
+    /// <summary>
+    /// THE LINEAGE INVARIANT FAILS THE RUN AND WRITES NOTHING. The paint tool does not yet keep the
+    /// two lineage directions in agreement on its own: LinkSupersessions links the records a source
+    /// produced in the run. Run 1 has both Hexwraith Flame rows, so the pair is linked both ways.
+    /// Run 2's upstream file has lost the Technical row: the unseen Technical pot keeps its
+    /// supersededBy, and the fresh Contrast pot would lose its supersedes. Until 2026-12-20 that run
+    /// wrote the one-sided pair and exited 0, and only the publish after the merge refused it. The
+    /// lineage linker of a later layer is meant to link over the whole finished brand, which turns
+    /// run 2 into a success with both directions kept; this test then changes with it.
+    /// </summary>
+    [Fact]
+    public async Task RunAsync_APredecessorWhoseUpstreamRowIsGone_FailsTheLineageInvariant_AndWritesNothing()
+    {
+        string root = Path.Combine(Path.GetTempPath(), $"paint-cli-lineage-{Guid.NewGuid():N}");
+        string srcDir = Path.Combine(root, "src");
+        string outDir = Path.Combine(root, "out");
+        string overridesPath = Path.Combine(root, "overrides.yaml");
+        string brandFile = Path.Combine(outDir, "brands", "citadel-colour.yaml");
+        string ledgerFile = Path.Combine(outDir, "_liveness.yaml");
+        Directory.CreateDirectory(srcDir);
+
+        try
+        {
+            await File.WriteAllTextAsync(overridesPath, """
+                citadel-colour:
+                  "Hexwraith Flame|Technical":
+                    supersededBy: Hexwraith Flame|Contrast
+                """, TestContext.Current.CancellationToken);
+            string[] run = ["--source", srcDir, "--output", outDir, "--overrides", overridesPath];
+
+            await File.WriteAllTextAsync(Path.Combine(srcDir, "Citadel_Colour.md"),
+                CitadelSample + HexwraithTechnicalRow + HexwraithContrastRow, TestContext.Current.CancellationToken);
+            Assert.Equal(0, await PaintCatalogApp.RunAsync(run));
+            BrandArchive linked = await Archive(outDir, "citadel-colour");
+            Assert.Equal("Hexwraith Flame|Contrast", linked.Paints.Single(p => p.Details.Set == "Technical").SupersededBy);
+            Assert.Equal(["Hexwraith Flame|Technical"], linked.Paints.Single(p => p.Details.Set == "Contrast").Supersedes);
+
+            string brandBefore = await File.ReadAllTextAsync(brandFile, TestContext.Current.CancellationToken);
+            string ledgerBefore = await File.ReadAllTextAsync(ledgerFile, TestContext.Current.CancellationToken);
+            await File.WriteAllTextAsync(Path.Combine(srcDir, "Citadel_Colour.md"),
+                CitadelSample + HexwraithContrastRow, TestContext.Current.CancellationToken);
+
+            Assert.Equal(1, await PaintCatalogApp.RunAsync(run));
+            Assert.Equal(brandBefore, await File.ReadAllTextAsync(brandFile, TestContext.Current.CancellationToken));
+            Assert.Equal(ledgerBefore, await File.ReadAllTextAsync(ledgerFile, TestContext.Current.CancellationToken));
+        }
+        finally
+        {
+            if (Directory.Exists(root))
+                Directory.Delete(root, recursive: true);
+        }
+    }
+
+    private const string CitadelArchiveWithACrossBrandSuccessor = """
+        brand: Citadel Colour
+        brandSlug: citadel-colour
+        source: Arcturus5404/miniature-paints
+        license: MIT
+        paints:
+        - name: Abaddon Black
+          id: citadel-colour/abaddon-black
+          category: paint
+          status: current
+          availability: unknown
+          firstSeen: '2026-07-10'
+          details:
+            set: Base
+            r: 0
+            g: 0
+            b: 0
+            hex: '#000000'
+        - name: Hexwraith Flame
+          id: citadel-colour/hexwraith-flame-contrast
+          category: paint
+          status: current
+          availability: unknown
+          firstSeen: '2026-07-10'
+          supersededBy: warhammer-colour/hexwraith-flame
+          details:
+            set: Contrast
+            r: 42
+            g: 163
+            b: 55
+            hex: '#2AA337'
+
+        """;
+
+    private static string WarhammerArchive(bool listsItsPredecessor) => $"""
+        brand: Warhammer Colour
+        brandSlug: warhammer-colour
+        source: Arcturus5404/miniature-paints
+        license: MIT
+        paints:
+        - name: Hexwraith Flame
+          id: warhammer-colour/hexwraith-flame
+          category: paint
+          status: current
+          availability: unknown
+          role: colour
+          firstSeen: '2026-12-20'
+        {(listsItsPredecessor ? "  supersedes:\n  - citadel-colour/hexwraith-flame-contrast\n" : "")}  details:
+            set: Contrast
+            r: 42
+            g: 163
+            b: 55
+            hex: '#2AA337'
+
+        """;
+
+    /// <summary>
+    /// A --brand run checks lineage against every brand file, not only the one it writes: a link
+    /// may name a paint of another brand, and the publish reads them all. Here the Citadel Contrast
+    /// pot (not in this run's source, so carried forward as archived) is superseded by a Warhammer
+    /// Colour record, and the run only writes Citadel Colour. With the Warhammer file listing the
+    /// pot back, the run passes and leaves that file alone. Without the back-link it fails and
+    /// writes nothing.
+    /// </summary>
+    [Fact]
+    public async Task RunAsync_ABrandFilteredRun_ChecksLineageAgainstTheBrandsItDoesNotWrite()
+    {
+        string root = Path.Combine(Path.GetTempPath(), $"paint-cli-lineage-brand-{Guid.NewGuid():N}");
+        string srcDir = Path.Combine(root, "src");
+        string outDir = Path.Combine(root, "out");
+        string citadelFile = Path.Combine(outDir, "brands", "citadel-colour.yaml");
+        string warhammerFile = Path.Combine(outDir, "brands", "warhammer-colour.yaml");
+        Directory.CreateDirectory(srcDir);
+        Directory.CreateDirectory(Path.Combine(outDir, "brands"));
+        string[] run = ["--source", srcDir, "--output", outDir, "--brand", "Citadel Colour"];
+
+        try
+        {
+            await File.WriteAllTextAsync(Path.Combine(srcDir, "Citadel_Colour.md"), CitadelSample, TestContext.Current.CancellationToken);
+            await File.WriteAllTextAsync(citadelFile, CitadelArchiveWithACrossBrandSuccessor, TestContext.Current.CancellationToken);
+            await File.WriteAllTextAsync(warhammerFile, WarhammerArchive(listsItsPredecessor: true), TestContext.Current.CancellationToken);
+
+            Assert.Equal(0, await PaintCatalogApp.RunAsync(run));
+            Assert.Equal("warhammer-colour/hexwraith-flame",
+                (await Archive(outDir, "citadel-colour")).Paints.Single(p => p.Name == "Hexwraith Flame").SupersededBy);
+            Assert.Equal(WarhammerArchive(listsItsPredecessor: true),
+                await File.ReadAllTextAsync(warhammerFile, TestContext.Current.CancellationToken));
+
+            string citadelBefore = await File.ReadAllTextAsync(citadelFile, TestContext.Current.CancellationToken);
+            await File.WriteAllTextAsync(warhammerFile, WarhammerArchive(listsItsPredecessor: false), TestContext.Current.CancellationToken);
+
+            Assert.Equal(1, await PaintCatalogApp.RunAsync(run));
+            Assert.Equal(citadelBefore, await File.ReadAllTextAsync(citadelFile, TestContext.Current.CancellationToken));
+        }
+        finally
+        {
+            if (Directory.Exists(root))
+                Directory.Delete(root, recursive: true);
+        }
+    }
+
+    /// <summary>
+    /// The cost of reading the brand files a --brand run does not write: one the strict loader
+    /// refuses now fails that run too, before anything is written, as it already failed a full
+    /// run. Its lineage could not be checked otherwise, and the publish reads it all the same.
+    /// </summary>
+    [Fact]
+    public async Task RunAsync_ABrandFilteredRun_FailsOnABrandFileItCannotRead_AndWritesNothing()
+    {
+        string root = Path.Combine(Path.GetTempPath(), $"paint-cli-lineage-unreadable-{Guid.NewGuid():N}");
+        string srcDir = Path.Combine(root, "src");
+        string outDir = Path.Combine(root, "out");
+        string tamiyaFile = Path.Combine(outDir, "brands", "tamiya.yaml");
+        Directory.CreateDirectory(srcDir);
+        Directory.CreateDirectory(Path.Combine(outDir, "brands"));
+
+        try
+        {
+            await File.WriteAllTextAsync(Path.Combine(srcDir, "Citadel_Colour.md"), CitadelSample, TestContext.Current.CancellationToken);
+            string tamiya = TamiyaArchive(clearIsFlagged: true).Replace("- name: Clear\n", "- name: Clear\n  shade: glossy\n");
+            await File.WriteAllTextAsync(tamiyaFile, tamiya, TestContext.Current.CancellationToken);
+
+            Assert.NotEqual(0, await PaintCatalogApp.RunAsync(["--source", srcDir, "--output", outDir, "--brand", "Citadel Colour"]));
+
+            Assert.False(File.Exists(Path.Combine(outDir, "brands", "citadel-colour.yaml")), "a brand file was written despite the failed load");
+            Assert.Equal(tamiya, await File.ReadAllTextAsync(tamiyaFile, TestContext.Current.CancellationToken));
+        }
+        finally
+        {
+            if (Directory.Exists(root))
+                Directory.Delete(root, recursive: true);
+        }
+    }
+
     /// <summary>The value of a top-level or details key of the named paint in a written brand archive.</summary>
     private static string? FieldOf(string brandYaml, string paintName, string key)
     {

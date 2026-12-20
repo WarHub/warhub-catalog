@@ -478,10 +478,13 @@ internal static class PaintCatalogApp
             int totalPaints = 0;
 
             // Every brand is finalized in memory first and written only once ALL of them have
-            // passed the role and id invariants (see RoleInvariant, IdInvariant): a run that fails
-            // on the ninth brand must not leave the first eight rewritten behind it.
+            // passed the role, id and lineage invariants (see RoleInvariant, IdInvariant,
+            // LineageInvariant): a run that fails on the ninth brand must not leave the first eight
+            // rewritten behind it.
             var violations = new List<string>();
             var archives = new List<BrandArchive>();
+            // Lineage is stated in ids, so it is checked only if every id passed (see below).
+            bool idsValid = true;
 
             // A "full" run additionally requires no --brand filter — a filtered run only
             // touches one brand's source, so orphan GC under it would wrongly conclude that
@@ -609,7 +612,9 @@ internal static class PaintCatalogApp
                 finalRecords = PaintIdAssigner.AssignMissing(brandSlug, finalRecords, retiredIds);
 
                 violations.AddRange(RoleInvariant.Violations(brandSlug, finalRecords));
-                violations.AddRange(IdInvariant.Violations(brandSlug, finalRecords, retiredIds));
+                IReadOnlyList<string> idViolations = IdInvariant.Violations(brandSlug, finalRecords, retiredIds);
+                violations.AddRange(idViolations);
+                idsValid &= idViolations.Count == 0;
 
                 var archive = new BrandArchive
                 {
@@ -688,7 +693,9 @@ internal static class PaintCatalogApp
                     List<PaintRecord> seeded = PaintIdAssigner.AssignMissing(slug, archived.Paints, archived.RetiredIds);
                     List<PaintRecord> records = FinishArchived(seeded, archived.Brand, slug, overridesPath);
                     violations.AddRange(RoleInvariant.Violations(slug, records));
-                    violations.AddRange(IdInvariant.Violations(slug, records, archived.RetiredIds));
+                    IReadOnlyList<string> idViolations = IdInvariant.Violations(slug, records, archived.RetiredIds);
+                    violations.AddRange(idViolations);
+                    idsValid &= idViolations.Count == 0;
                     archives.Add(archived with { Paints = records });
 
                     allCatalogs.Add(new BrandCatalog
@@ -704,10 +711,23 @@ internal static class PaintCatalogApp
                 }
             }
 
-            // THE ROLE AND ID INVARIANTS FAIL THE RUN, before a single file is written.
+            // LINEAGE IS CHECKED ACROSS EVERY BRAND THE ARCHIVE WILL HOLD, because a link may name a
+            // paint of another brand. A full run holds every brand file in `archives` by now. A
+            // --brand run holds only its own, so the other brand files are read as they are on
+            // disk, seeded as loaded the way a full run would seed them, and used to resolve links
+            // only: this run writes none of them.
+            if (idsValid)
+            {
+                List<BrandArchive> lineageScope = [.. archives];
+                if (!string.IsNullOrEmpty(brandFilter))
+                    lineageScope.AddRange(await LoadUnwrittenBrandsAsync(outputDir, archives, cancellationToken));
+                violations.AddRange(LineageInvariant.Violations(lineageScope));
+            }
+
+            // THE ROLE, ID AND LINEAGE INVARIANTS FAIL THE RUN, before a single file is written.
             if (violations.Count > 0)
             {
-                Console.Error.WriteLine($"Error: {violations.Count} violation(s) of the role or id invariant; nothing was written.");
+                Console.Error.WriteLine($"Error: {violations.Count} violation(s) of the role, id or lineage invariant; nothing was written.");
                 foreach (string violation in violations)
                     Console.Error.WriteLine($"  {violation}");
                 return 1;
@@ -802,5 +822,32 @@ internal static class PaintCatalogApp
         foreach (PaintRecord r in reconciled.Records)
             result.Add(reconciled.SeenKeys.Contains(adapter.IdentityKey(r)) ? r : finished[next++]);
         return result;
+    }
+
+    /// <summary>
+    /// Every brand file under <paramref name="outputDir"/> that <paramref name="written"/> does not
+    /// hold, loaded and seeded as loaded, in memory only. A --brand run passes them to
+    /// <see cref="LineageInvariant"/> so that a link into a brand it did not produce still resolves;
+    /// they are never written.
+    /// </summary>
+    private static async Task<List<BrandArchive>> LoadUnwrittenBrandsAsync(
+        string outputDir, IReadOnlyCollection<BrandArchive> written, CancellationToken cancellationToken)
+    {
+        var writtenSlugs = written.Select(a => a.BrandSlug).ToHashSet(StringComparer.Ordinal);
+        string brandsDir = Path.Combine(outputDir, "brands");
+        var others = new List<BrandArchive>();
+        if (!Directory.Exists(brandsDir))
+            return others;
+
+        foreach (string file in Directory.GetFiles(brandsDir, "*.yaml").OrderBy(f => f, StringComparer.Ordinal))
+        {
+            string slug = Path.GetFileNameWithoutExtension(file);
+            if (writtenSlugs.Contains(slug))
+                continue;
+            BrandArchive? archived = await BrandArchiveWriter.LoadArchiveAsync(file, cancellationToken);
+            if (archived is not null)
+                others.Add(archived with { Paints = PaintIdAssigner.AssignMissing(slug, archived.Paints, archived.RetiredIds) });
+        }
+        return others;
     }
 }

@@ -107,8 +107,9 @@ public record Paint
 
     /// <summary>
     /// The paints this one replaced. DERIVED from the declarations above by
-    /// <see cref="Enrichment.OverrideApplier.LinkSupersessions"/> — never hand-written, so the
-    /// two directions cannot drift apart.
+    /// <see cref="Enrichment.OverrideApplier.LinkSupersessions"/>, never hand-written. The two
+    /// directions agree only over the list that pass linked, which is not always the whole brand,
+    /// so <see cref="Reconcile.LineageInvariant"/> checks them before anything is written.
     /// </summary>
     public List<string>? Supersedes { get; init; }
 }

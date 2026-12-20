@@ -30,14 +30,6 @@ internal static partial class PaintBuilder
     private static string NaturalKey(string brandSlug, string name, string set, string? code, string? hex) =>
         $"{brandSlug}|{name}|{set}|{code ?? ""}|{NormalizeHex(hex ?? "") ?? ""}";
 
-    // The TRANSITIONAL lineage form, `{Name}|{Set}` -- the cross-reference key the paint tool uses
-    // everywhere (overrides, the barcode bridge, harvest enrichment), and still writes for an
-    // overrides.yaml supersession until lineage is stored as ids. It is NOT the natural key: it
-    // omits code and hex, so it can be ambiguous (variant ranges legitimately ship one colour name
-    // under several codes). An ambiguous key maps to null below, and a link through one fails.
-    private static string LineageKey(string brandSlug, string name, string set) =>
-        $"{brandSlug}|{name}|{set}";
-
     /// <summary>
     /// Assemble + write in one step, with no cross-catalog links. Kept for callers that publish
     /// paints on their own; <see cref="Publisher"/> uses the two phases separately so the barcode
@@ -50,8 +42,8 @@ internal static partial class PaintBuilder
         CatalogWriter writer) => Write(Assemble(brands, equivalences), prov, writer);
 
     /// <summary>
-    /// Runs steps 0-5 (check the brands, flatten, check ids, fold equivalences, materialize,
-    /// check that lineage agrees) and stops before serialization, so the cross-catalog link pass
+    /// Runs steps 0-5 (check the brands, flatten, check ids, fold equivalences, resolve and check
+    /// lineage, materialize) and stops before serialization, so the cross-catalog link pass
     /// can stamp <c>productIds</c> on. The ids
     /// checked in step 2 are what the product side links AGAINST, so they have to be in hand
     /// before any link can be computed.
@@ -92,10 +84,9 @@ internal static partial class PaintBuilder
         // another brand's prefix, or held by two records.
         var idByNaturalKey = new Dictionary<string, string>(StringComparer.Ordinal);
         var recordById = new Dictionary<string, PaintRecord>(StringComparer.Ordinal);
-        var describeById = new Dictionary<string, string>(StringComparer.Ordinal);
         var equivById = new Dictionary<string, Dictionary<string, (double DeltaE, string? Tier)>>(StringComparer.Ordinal);
-        // `{brand}|{name}|{set}` -> id, with null marking an ambiguous key (see LineageKey).
-        var idByLineageKey = new Dictionary<string, string?>(StringComparer.OrdinalIgnoreCase);
+        // Each record's lineage exactly as archived, for step 4; in the order records are met.
+        var lineageSubjects = new List<PaintLineageSubject>(entries.Count);
 
         foreach (Entry e in entries)
         {
@@ -111,8 +102,9 @@ internal static partial class PaintBuilder
                     $"duplicate paint id '{id}' -- two paints would publish under one id");
             }
             idByNaturalKey[NaturalKey(e.BrandSlug, e.Paint.Name, e.Paint.Details.Set, e.Paint.ProductCode, e.Paint.Details.Hex)] = id;
-            string lineageKey = LineageKey(e.BrandSlug, e.Paint.Name, e.Paint.Details.Set);
-            idByLineageKey[lineageKey] = idByLineageKey.ContainsKey(lineageKey) ? null : id;
+            lineageSubjects.Add(new PaintLineageSubject(
+                e.BrandSlug, id, e.Paint.Name, e.Paint.Details.Set,
+                e.Paint.Supersedes, e.Paint.SupersededBy, Describe(e.BrandSlug, e.Paint)));
             equivById[id] = new Dictionary<string, (double, string?)>(StringComparer.Ordinal);
             recordById[id] = new PaintRecord(
                 Id: id,
@@ -140,7 +132,7 @@ internal static partial class PaintBuilder
                 SoldSeparately: e.Paint.SoldSeparately,
                 Colourless: e.Paint.Colourless,
                 // Still the archive's values here (ids, or transitional `{Name}|{Set}` keys);
-                // resolved, checked and rewritten to ids in step 4.
+                // resolved and checked in step 4, rewritten to ids in step 5.
                 Supersedes: e.Paint.Supersedes is { Count: > 0 } prior ? prior : null,
                 SupersededBy: Trimmed(e.Paint.SupersededBy),
                 Equivalents: [], // filled below
@@ -154,7 +146,6 @@ internal static partial class PaintBuilder
                 StatusDate: Trimmed(e.Paint.StatusDate),
                 Introduced: Trimmed(e.Paint.Introduced),
                 Lineage: Trimmed(e.Paint.Lineage));
-            describeById[id] = Describe(e.BrandSlug, e.Paint);
         }
 
         // 3. Fold equivalences in, bidirectionally (keep the smallest Delta-E per pair).
@@ -180,55 +171,41 @@ internal static partial class PaintBuilder
             }
         }
 
-        // 4. Materialize records with sorted equivalents and resolved lineage. Every link must
-        // name exactly one paint, of any brand -- a Citadel Colour pot is superseded by its Warhammer
-        // Colour relabel -- and a link that names nothing, several paints or the record itself
-        // FAILS THE BUILD: consumers dereference these ids, and dropping a link silently (what this
-        // step did until 2026-12) hid the fault it reported.
-        foreach ((string id, PaintRecord record) in recordById.ToList())
+        // 4. Lineage, resolved to ids across ALL brands and checked (WarHub.CatalogStore.PaintLineage).
+        // Every link must name exactly one other paint, of any brand -- a Citadel Colour pot is
+        // superseded by its Warhammer Colour relabel -- and the two directions must agree: A
+        // supersededBy B exactly when B supersedes A. A link that names nothing, several paints or
+        // the record itself, and a pair whose halves disagree, FAIL THE BUILD: consumers dereference
+        // these ids, dropping a link silently (what this step did until 2026-12) hid the fault, and
+        // publishing either half of a disagreeing pair would be a guess.
+        //
+        // Agreement is not guaranteed by the one overrides.yaml declaration a pair comes from. It
+        // holds only once lineage is linked over the whole finished brand, and the paint tool links
+        // only the records a source produced in that run: a full, clean run whose predecessor lost
+        // its upstream row leaves that predecessor's supersededBy without the successor's back-link
+        // (measured 2026-12-20). The tool refuses to write such an archive, by checking this same
+        // rule beside its role and id invariants (LineageInvariant), so a failure here means the
+        // archive was edited by hand or written by a tool without that check.
+        PaintLineageResult lineage = PaintLineage.Resolve(lineageSubjects);
+        if (lineage.Problems.Count > 0)
+            throw new InvalidOperationException(string.Join(Environment.NewLine, lineage.Problems));
+
+        // 5. Materialize records with sorted equivalents and the lineage as ids.
+        for (int i = 0; i < lineageSubjects.Count; i++)
         {
+            string id = lineageSubjects[i].Id;
             var eq = equivById[id]
                 .Select(kv => new PaintEquivalent(kv.Key, kv.Value.DeltaE, kv.Value.Tier))
                 .OrderBy(x => x.DeltaE)
                 .ThenBy(x => x.Id, StringComparer.Ordinal)
                 .ToList();
 
-            var supersedes = record.Supersedes?
-                .Select(value => ResolveLink(value, id, describeById[id], recordById, idByLineageKey))
-                .Distinct(StringComparer.Ordinal)
-                .OrderBy(x => x, StringComparer.Ordinal)
-                .ToList();
-
-            recordById[id] = record with
+            recordById[id] = recordById[id] with
             {
                 Equivalents = eq,
-                Supersedes = supersedes is { Count: > 0 } ? supersedes : null,
-                SupersededBy = record.SupersededBy is { } by
-                    ? ResolveLink(by, id, describeById[id], recordById, idByLineageKey)
-                    : null,
+                Supersedes = lineage.Links[i].Supersedes,
+                SupersededBy = lineage.Links[i].SupersededBy,
             };
-        }
-
-        // 5. Both directions must agree: A supersededBy B exactly when B supersedes A. The paint
-        // tool writes both from one declaration, so a disagreement is an archive that was edited
-        // or half-regenerated, and publishing either half would be a guess.
-        foreach (PaintRecord record in recordById.Values)
-        {
-            if (record.SupersededBy is { } successor
-                && recordById[successor].Supersedes?.Contains(record.Id, StringComparer.Ordinal) != true)
-            {
-                throw new InvalidOperationException(
-                    $"{describeById[record.Id]}: superseded by '{successor}', which does not list '{record.Id}' in its supersedes");
-            }
-            foreach (string predecessor in record.Supersedes ?? [])
-            {
-                if (!string.Equals(recordById[predecessor].SupersededBy, record.Id, StringComparison.Ordinal))
-                {
-                    throw new InvalidOperationException(
-                        $"{describeById[record.Id]}: supersedes '{predecessor}', whose supersededBy is "
-                        + $"'{recordById[predecessor].SupersededBy ?? "absent"}', not '{record.Id}'");
-                }
-            }
         }
 
         return new PaintAssembly(recordById, brandRecords);
@@ -297,39 +274,6 @@ internal static partial class PaintBuilder
             });
 
         return total;
-    }
-
-    /// <summary>
-    /// Turns one archived lineage value into the paint id it names, or fails the build. The value
-    /// is a paint id of any brand -- the archive's contract -- or, TRANSITIONALLY, the same-brand
-    /// <c>{Name}|{Set}</c> key the paint tool still writes for an overrides.yaml declaration until
-    /// its lineage linker stores ids (the committed citadel-colour archive holds four, 2026-12-20).
-    /// An id contains no '|', so the two forms cannot be confused.
-    /// </summary>
-    private static string ResolveLink(
-        string value, string selfId, string where,
-        Dictionary<string, PaintRecord> recordById, Dictionary<string, string?> idByLineageKey)
-    {
-        string v = value.Trim();
-        string resolved;
-        if (v.Contains('|'))
-        {
-            string brandSlug = selfId[..selfId.IndexOf('/')];
-            if (!idByLineageKey.TryGetValue($"{brandSlug}|{v}", out string? id))
-                throw new InvalidOperationException($"{where}: lineage '{v}' names no paint in '{brandSlug}'");
-            resolved = id ?? throw new InvalidOperationException(
-                $"{where}: lineage '{v}' names more than one paint in '{brandSlug}'; name it by id");
-        }
-        else
-        {
-            resolved = recordById.ContainsKey(v)
-                ? v
-                : throw new InvalidOperationException($"{where}: lineage id '{v}' names no paint");
-        }
-
-        return resolved != selfId
-            ? resolved
-            : throw new InvalidOperationException($"{where}: lineage '{v}' names the record itself");
     }
 
     /// <summary>
