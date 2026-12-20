@@ -431,8 +431,10 @@ def test_a_decompression_bomb_among_the_tiles_does_not_stop_the_run(world: World
     assert "gw:21-02/base/12ml: tile refused -- unreadable png (DecompressionBombError: " in unusable
 
 
-def test_dry_and_spray_calibrate_as_one_svg_group(world: World) -> None:
-    # Six Dry and five Spray releases hold reference hexes; neither range alone reaches minN 10.
+def _add_svg_references(world: World) -> None:
+    """Five more Dry relabels (six with Hexos Palesun) and five Spray relabels, each tile's fill
+    exactly its partner's archive hex, plus a new Spray without one: neither range alone reaches
+    minN 10, together they hold 11 references."""
     for i in range(2, 7):
         key, url, fill = f"gw:23-{i:02d}/dry/12ml", f"https://tiles.test/dry-{i}.svg", f"#{40 * i:02X}{200 - 20 * i:02X}50"
         world.payloads[url] = _svg(fill)
@@ -448,6 +450,10 @@ def test_dry_and_spray_calibrate_as_one_svg_group(world: World) -> None:
                                    code="99189999150", partner=False))
     world.write_roster()
     world.write_archive("citadel-colour", world.citadel)
+
+
+def test_dry_and_spray_calibrate_as_one_svg_group(world: World) -> None:
+    _add_svg_references(world)
     world.run()
     sets = world.report()["sets"]
     for set_name, own in (("Dry", 6), ("Spray", 5)):
@@ -458,6 +464,66 @@ def test_dry_and_spray_calibrate_as_one_svg_group(world: World) -> None:
     assert entries["release:gw:23-50/dry/12ml"]["hex"] == "#888888"  # n=6 alone would refuse it
     assert entries["release:gw:62-50/spray/400ml"]["hex"] == "#3A5F0B"  # n=5 alone would refuse it
     assert "hex" not in entries["release:gw:62-01/spray/400ml"]  # its partner holds the colour
+
+
+def _set_layouts(world: World, calibrate_with: dict, **layouts: str) -> None:
+    config = yaml.safe_load(world.config.read_text(encoding="utf-8"))
+    chart = config[BRAND]["charts"][0]
+    chart["layouts"].update(layouts)
+    chart["calibrateWith"] = calibrate_with
+    world.config.write_text(yaml.safe_dump(config), encoding="utf-8", newline="\n")
+
+
+def _row(world: World, set_name: str, release_key: str) -> dict:
+    return next(r for r in world.report()["sets"][set_name]["rows"] if r["releaseKey"] == release_key)
+
+
+def test_a_measurement_under_another_layout_neither_calibrates_nor_fills(tmp_path: Path) -> None:
+    world = World(tmp_path, base_shift=(30, -25, 20))  # Base fails its gate: New Base carries no sticky hex
+    world.run()
+    _set_layouts(world, {}, Base="horizontal")  # GW redraws Base as a gradient; no fetch reaches it
+    world.module.main([BRAND, "--config", str(world.config), "--offline"])
+    assert "hex" not in world.entries()["release:gw:21-50/base/12ml"]
+    assert world.entries()["release:gw:21-50/base/12ml"]["layout"] == "flat"  # the measurement is still recorded
+    assert _row(world, "Base", "gw:21-50/base/12ml")["hex"] == "not filled: measured as flat, set layout is horizontal"
+    base = world.report()["sets"]["Base"]
+    assert base["n"] == 0 and "position" not in base  # twelve flat samples calibrate no horizontal position
+    assert "gw:21-50/base/12ml: not fetched (--offline) https://tiles.test/base-new.png" in world.report()["unusable"]
+
+
+def test_a_raster_sample_is_never_filled_under_the_svg_group(world: World) -> None:
+    # A release whose tile was a raster while its set was configured flat, then the set became svg
+    # and the tile could not be fetched again: the svg group passes, but it vouches for svg fills,
+    # not for this sample. (Before 2026-12-20 the guard compared only gradient vs not, and filled it.)
+    _add_svg_references(world)
+    world.payloads["https://tiles.test/dry-raster.png"] = _png(_tile(fill=(120, 90, 40)))
+    world.releases.append(_release("gw:23-60/dry/12ml", "Raster Dry", "Dry", url="https://tiles.test/dry-raster.png",
+                                   code="99189952060", partner=False))
+    world.write_roster()
+    _set_layouts(world, FLAT_GROUPS, Dry="flat")
+    world.run()
+    assert world.entries()["release:gw:23-60/dry/12ml"]["layout"] == "flat"
+    _set_layouts(world, FLAT_GROUPS, Dry="svg")
+    world.module.main([BRAND, "--config", str(world.config), "--offline"])
+    dry = world.report()["sets"]["Dry"]
+    assert dry["calibratedOn"] == ["Dry", "Spray"] and dry["n"] == 11 and dry["passed"] is True
+    assert world.entries()["release:gw:23-50/dry/12ml"]["hex"] == "#888888"  # an svg fill of the same set is filled
+    assert "hex" not in world.entries()["release:gw:23-60/dry/12ml"]
+    assert _row(world, "Dry", "gw:23-60/dry/12ml")["hex"] == "not filled: measured as flat, set layout is svg"
+
+
+def test_stops_from_the_other_gradient_axis_give_no_sample(world: World) -> None:
+    module = world.module
+    stops = (module.GradientStop(0.02, "#200000"), module.GradientStop(0.98, "#E0C0C0"))
+    tile = module._Tile(key="release:k", release_key="k", set_name="Shade", name="n", layout="vertical", code="c",
+                        image_url="u", sha256=None, method="gw-tile", measured="horizontal", raw=None, stops=stops,
+                        fetched=False)
+    fit = module.PositionFit(position=0.5, stats=module.Stats(12, 1.0, 2.0, 3.0))
+    assert not module._fits_layout(tile)
+    assert module._sample(tile, fit) == (None, None)
+    tile.measured = "vertical"
+    assert module._fits_layout(tile)
+    assert module._sample(tile, fit) == ("#806060", 0.5)
 
 
 def test_the_committed_config_groups_the_gw_sets_this_way() -> None:

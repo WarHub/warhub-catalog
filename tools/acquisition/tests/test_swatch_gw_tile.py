@@ -303,6 +303,12 @@ def test_judge_names_the_first_failed_condition() -> None:
     assert judge(Stats(12, 2.5, 5.0, 9.0), gate) is None  # the bar is inclusive
 
 
+def test_judge_needs_at_least_min_n_references() -> None:
+    gate = CalibrationGate(median=2.5, p90=5.0, min_n=10)
+    assert judge(Stats(9, 0.0, 0.0, 0.0), gate) == "n=9 < 10"  # perfect agreement does not make up for n
+    assert judge(Stats(10, 0.0, 0.0, 0.0), gate) is None
+
+
 def test_calibrate_flat_measures_every_pair() -> None:
     stats = calibrate_flat([((142, 2, 15), (150, 12, 9)), ((0, 0, 0), (0, 0, 0))])
     assert stats.n == 2 and stats.max == pytest.approx(delta_e_rgb((142, 2, 15), (150, 12, 9)))

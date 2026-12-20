@@ -521,8 +521,19 @@ def _tile_from_entry(key: str, rk: str, release: dict, layout: str, entry: dict)
 
 
 def _reusable(tile: _Tile | None, layout: str) -> bool:
-    # An SVG fill is exact whatever the set's layout; a raster measurement only under its own.
+    # Whether re-downloading could change the measurement: an SVG fill is the same fill whatever the
+    # set's layout, a raster measurement is reusable only under its own layout.
     return tile is not None and (tile.method == "svg-fill" or tile.measured == layout)
+
+
+def _fits_layout(tile: _Tile) -> bool:
+    """Whether the set's calibration can judge this measurement: only one taken under the set's
+    current layout. A measurement carried over from an older layout (a failed fetch, --offline, a
+    release with no image now) is recorded but neither calibrates nor fills. A flat sample says
+    nothing about a gradient set's position, a horizontal profile nothing about a vertical one, a
+    raster sample was not read by the svg-fill method an svg group vouches for, and an svg fill in a
+    flat set waits until the config says its set is svg."""
+    return tile.measured == tile.layout
 
 
 def _measure_payload(payload: bytes, layout: str, spec: GwTilesSpec):
@@ -577,8 +588,8 @@ def _own_stats(pairs: list[tuple[_Tile, tuple[int, int, int]]], fit: PositionFit
 
 def _sample(tile: _Tile, fit: PositionFit) -> tuple[str | None, float | None]:
     if tile.stops:
-        if fit.position is None:
-            return None, None
+        if fit.position is None or not _fits_layout(tile):
+            return None, None  # a position on another axis (or none) says nothing about these stops
         return rgb_to_hex(interpolate(tile.stops, fit.position)), fit.position
     return tile.raw, None
 
@@ -678,7 +689,8 @@ def _run_gw_tiles(slug, spec: GwTilesSpec, client, committed, ctx: _GwContext, u
     for t in tiles:
         by_set.setdefault(t.set_name, []).append(t)
         ref = refs[t.key]
-        if ref.hex and not ref.self_filled and (bool(t.stops) if t.layout in GRADIENT_LAYOUTS else bool(t.raw)):
+        measured = bool(t.stops) if t.layout in GRADIENT_LAYOUTS else bool(t.raw)
+        if ref.hex and not ref.self_filled and _fits_layout(t) and measured:
             own_pairs.setdefault(t.set_name, []).append((t, hex_to_rgb(ref.hex)))
     fits: dict[tuple[str, ...], PositionFit] = {}
     for set_name in sorted(by_set):
@@ -697,7 +709,6 @@ def _run_gw_tiles(slug, spec: GwTilesSpec, client, committed, ctx: _GwContext, u
         sample, position = _sample(t, fit)
         ref = refs[t.key]
         sticky = _hex_or_none(committed.get(t.key, {}).get("hex"))
-        gradient_set = calibration_kind(spec.layouts[group[0]]) in GRADIENT_LAYOUTS
         if sticky and (not ref.hex or ref.self_filled):
             hex_out, fate = sticky, "kept (emitted by an earlier run)"
             kept_by_set[t.set_name] = kept_by_set.get(t.set_name, 0) + 1
@@ -705,9 +716,9 @@ def _run_gw_tiles(slug, spec: GwTilesSpec, client, committed, ctx: _GwContext, u
             # A genuine reference (an override, a relabel partner's own colour) outranks even a
             # fill this generator made earlier: emitting ours would overwrite it at merge time.
             hex_out, fate = None, f"not filled: reference hex present ({ref.source})"
-        elif bool(t.stops) != gradient_set:
-            # A committed measurement carried over (fetch failed or no image now) that was taken
-            # under a layout the set no longer has: the set's calibration says nothing about it.
+        elif not _fits_layout(t):
+            # A committed measurement carried over (fetch failed, --offline, no image now) that was
+            # taken under a layout the set no longer has: the set's calibration says nothing about it.
             hex_out, fate = None, f"not filled: measured as {t.measured}, set layout is {t.layout}"
         elif sample is None:
             hex_out, fate = None, "not filled: no calibrated position"
