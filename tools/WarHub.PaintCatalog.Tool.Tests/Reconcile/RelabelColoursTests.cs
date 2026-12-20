@@ -113,4 +113,27 @@ public class RelabelColoursTests
         Assert.Equal(1, filled);
         Assert.Equal("#9C1B21", Assert.Single(Assert.Single(archives).Paints).Details.Hex);
     }
+
+    /// <summary>
+    /// A colour either side has is never overwritten, even when the two disagree: each keeps its
+    /// own hex, R/G/B, basis, gradient and family, and nothing is counted as filled.
+    /// </summary>
+    [Fact]
+    public void Share_TwoSidesThatBothHaveAColour_KeepTheirOwn()
+    {
+        var otherTile = new PaintGradient { Axis = "horizontal", Stops = [new GradientStop { Pos = 0, Hex = "#000000" }, new GradientStop { Pos = 1, Hex = "#FFFFFF" }] };
+        (List<BrandArchive> archives, int filled) = RelabelColours.Share(
+        [
+            Archive("citadel-colour", Rec("citadel-colour/baal-red", hex: "#9C1B21", rgb: 156, gradient: Tile, family: "Crimson")),
+            Archive("warhammer-colour", Rec("warhammer-colour/baal-red", hex: "#A01C22", rgb: 160, basis: "gw-tile", gradient: otherTile, family: "Red")),
+        ], []);
+
+        Assert.Equal(0, filled);
+        PaintDetails citadel = archives[0].Paints[0].Details;
+        PaintDetails warhammer = archives[1].Paints[0].Details;
+        Assert.Equal(("#9C1B21", 156, null, "Crimson"), (citadel.Hex, citadel.R, citadel.HexBasis, citadel.ColourFamily));
+        Assert.Same(Tile, citadel.Gradient);
+        Assert.Equal(("#A01C22", 160, "gw-tile", "Red"), (warhammer.Hex, warhammer.R, warhammer.HexBasis, warhammer.ColourFamily));
+        Assert.Same(otherTile, warhammer.Gradient);
+    }
 }

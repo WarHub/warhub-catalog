@@ -608,6 +608,69 @@ public class RosterCliTests
         }
     }
 
+    /// <summary>
+    /// A roster that stops listing a record's primary barcode, with no other release taking it,
+    /// would drop a published barcode from the archive: MergeRelease takes the roster's barcodes
+    /// (they may shrink), and barcode conservation refuses the run.
+    /// </summary>
+    [Fact]
+    public async Task RunAsync_ARosterThatDropsAPrimaryBarcode_IsRefused()
+    {
+        string withoutEan = GwRosterFixture.CitadelRoster
+            .Replace("  productCode: '99189950025'\n  ean: '5011921026814'\n", "  productCode: '99189950025'\n")
+            .Replace("{code: '99189950025', ean: '5011921026814', ", "{code: '99189950025', ");
+        Assert.DoesNotContain("5011921026814", withoutEan);
+        GwRosterFixture.Layout layout = GwRosterFixture.Create(VallejoSample);
+        try
+        {
+            Assert.Equal(0, (await Run(layout.Args())).Exit);
+            string citadelYaml = await File.ReadAllTextAsync(layout.BrandFile("citadel-colour"), Ct);
+            await WriteRoster(layout, "citadel-colour", withoutEan);
+
+            (int exit, _, string stderr) = await Run(layout.Args());
+
+            Assert.Equal(1, exit);
+            Assert.Contains("citadel-colour: barcode 5011921026814, held by 'Abaddon Black' [Base] (citadel-colour/abaddon-black) when the run "
+                + "loaded it, is held by no record after it", stderr);
+            Assert.Equal(citadelYaml, await File.ReadAllTextAsync(layout.BrandFile("citadel-colour"), Ct));
+        }
+        finally
+        {
+            Directory.Delete(layout.Root, recursive: true);
+        }
+    }
+
+    /// <summary>
+    /// A --brand run of Citadel Colour whose record loses a barcode that the Warhammer Colour file
+    /// (read, not written, by this run) holds: the barcode moved, it did not leave the archive, so
+    /// the run goes on and leaves the Warhammer file as it was.
+    /// </summary>
+    [Fact]
+    public async Task RunAsync_ABrandFilteredRun_CountsTheBarcodesItsReadOnlyBrandsHold()
+    {
+        GwRosterFixture.Layout layout = GwRosterFixture.Create(VallejoSample);
+        try
+        {
+            Assert.Equal(0, (await Run(layout.Args())).Exit);
+            BrandArchive citadel = await Archive(layout, "citadel-colour");
+            int black = citadel.Paints.FindIndex(p => p.Id == "citadel-colour/abaddon-black");
+            citadel.Paints[black] = citadel.Paints[black] with { AdditionalEans = ["5011921100011"] };
+            await BrandArchiveWriter.WriteAsync(citadel, layout.Output, Ct);
+            string warhammerYaml = await File.ReadAllTextAsync(layout.BrandFile("warhammer-colour"), Ct);
+
+            (int exit, _, string stderr) = await Run(layout.Args("--brand", "Citadel Colour"));
+
+            Assert.True(exit == 0, stderr);
+            Assert.Null(ByRelease(await Archive(layout, "citadel-colour"), "gw:21-25/base/12ml").AdditionalEans);
+            Assert.Equal("5011921100011", ByRelease(await Archive(layout, "warhammer-colour"), "gw:21-25/base/12ml").Ean);
+            Assert.Equal(warhammerYaml, await File.ReadAllTextAsync(layout.BrandFile("warhammer-colour"), Ct));
+        }
+        finally
+        {
+            Directory.Delete(layout.Root, recursive: true);
+        }
+    }
+
     /// <summary>A roster that breaks its contract stops the run before anything is read or written.</summary>
     [Fact]
     public async Task RunAsync_AMalformedRoster_FailsBeforeAnythingIsWritten()

@@ -222,6 +222,25 @@ public class RosterAdoptionTests
         => Assert.Equal(expected, RosterAdoption.NameAndSet(name, set));
 
     /// <summary>
+    /// Evidence that fits two releases adopts into neither, even when no other record claims
+    /// either of them: a barcode two releases carry cannot say which pot the record is.
+    /// </summary>
+    [Fact]
+    public void Adopt_ARecordWhoseEvidenceFitsTwoReleases_IsAdoptedIntoNeither()
+    {
+        PaintRecord[] archive = [Rec("Leadbelcher", "Base", ean: "5011921000002")];
+        PaintRoster roster = Roster(
+            Rel("k-a", "Iron Warriors", "Base", ean: "5011921000002"),
+            Rel("k-b", "Runefang Steel", "Base", extra: ["5011921000002"]));
+
+        AdoptionResult result = RosterAdoption.Adopt("citadel-colour", archive, roster, NoAdoptions);
+
+        Assert.Empty(result.Violations);
+        Assert.Null(Assert.Single(result.Records).ReleaseKey);
+        Assert.Equal(0, result.Adopted.Values.Sum());
+    }
+
+    /// <summary>
     /// GW's trade register cuts descriptions short ('AIR: SIGISMUND YELLOW CL (24ML)'), and the
     /// roster takes a trade name from it. A release nothing adopted whose name begins an unadopted
     /// record's name in the same set (or is begun by it) is that paint until an `adopt:` entry or

@@ -186,6 +186,27 @@ public class LineageLinkerTests
     }
 
     /// <summary>
+    /// The roster's link outranks the value a record stored on an earlier run: GW's evidence moved
+    /// the successor, and the stored id is only what the last run decided.
+    /// </summary>
+    [Fact]
+    public void Link_ARosterLink_WinsOverADifferentStoredValue()
+    {
+        LineageLinkResult result = LineageLinker.Link(
+            [Archive("citadel-colour",
+                Rec("citadel-colour/a", "A", "Base", key: "k-a", supersededBy: "citadel-colour/c"),
+                Rec("citadel-colour/b", "B", "Base", key: "k-b"),
+                Rec("citadel-colour/c", "C", "Base", key: "k-c"))],
+            [],
+            Rosters(("citadel-colour", [Rel("k-a", To("citadel-colour", "k-b", "range")), Rel("k-b"), Rel("k-c")])),
+            NoOverrides);
+
+        Assert.Empty(result.Violations);
+        Assert.Equal("citadel-colour/b", Paint(result, "citadel-colour/a").SupersededBy);
+        Assert.Null(Paint(result, "citadel-colour/c").Supersedes);
+    }
+
+    /// <summary>
     /// On a roster brand an overrides.yaml <c>supersededBy</c> keeps naming its record after GW's
     /// spelling replaced the archived name (kept as a former name); on any other brand the key is
     /// the record's exact name and set, as it always was.

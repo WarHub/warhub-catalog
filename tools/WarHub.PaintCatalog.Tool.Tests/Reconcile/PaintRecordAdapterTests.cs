@@ -268,6 +268,32 @@ public class PaintRecordAdapterTests
         Assert.Equal((null, "pot"), (unsized.Details.VolumeMl, unsized.Details.Container));
     }
 
+    /// <summary>
+    /// What the roster stops stating leaves the record: a primary barcode it no longer lists (the
+    /// run's barcode conservation check makes sure another record holds it), a lineage, an
+    /// introduction date and SKUs it dropped, and the set the archive had (here the
+    /// "(discontinued)" set adoption moved it out of).
+    /// </summary>
+    [Fact]
+    public void MergeRelease_WhatTheRosterNoLongerStates_LeavesTheRecord()
+    {
+        PaintRecord existing = Released("Nuln Oil") with { Details = Released("Nuln Oil").Details with { Set = "Shade (discontinued)" } };
+        PaintRecord fresh = Released("Nuln Oil") with
+        {
+            Ean = null,
+            Lineage = null,
+            Introduced = null,
+            Skus = null,
+            Details = Released("Nuln Oil").Details with { Set = "Shade" },
+        };
+
+        PaintRecord merged = _a.Merge(existing, fresh);
+
+        Assert.Equal((null, null, null, null), (merged.Ean, merged.Lineage, merged.Introduced, merged.Skus));
+        Assert.Null(merged.AdditionalEans);
+        Assert.Equal("Shade", merged.Details.Set);
+    }
+
     private static readonly PaintGradient Gradient = new()
     {
         Axis = "vertical",
