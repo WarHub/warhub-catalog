@@ -1,7 +1,10 @@
 name: Paint Catalog Update
 
-# Regenerates the paint source data under data/paints/ (incl. cross-brand Delta-E
-# equivalences) from Arcturus5404/miniature-paints, then opens a sticky PR.
+# Regenerates the paint catalog under data/paints/ (brand files, cross-brand Delta-E
+# equivalences, manifest) and opens a sticky PR. Every brand but the two GW ones is built from
+# Arcturus5404/miniature-paints plus the committed harvest and swatch files; the GW brands
+# (Citadel Colour, Warhammer Colour) are built from data/paints/rosters/, which catalog-acquire.yml
+# generates from GW's evidence, plus their storefront tile colours, refreshed here.
 # Merging that PR triggers catalog-publish.yml.
 
 on:
@@ -48,7 +51,11 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # The GW tile step fetches only tiles whose image changed, a handful a week, but a pass with no
+    # committed measurements fetches every listed tile at 2 s apiece: 477 tiles (2026-12-19) are
+    # 16 min of pacing alone, on top of the build, the tests and the tool run. That step stops
+    # itself at 25 minutes, so the other steps keep the 30 the whole job had before it existed.
+    timeout-minutes: 60
     # The branch push, the pull request and the direct push are all made with the warhub-bot app
     # token, which carries its own permissions. These two grants are for the fallback only:
     # .github/actions/bot-token hands back GITHUB_TOKEN when the app is not configured, and the
@@ -81,12 +88,51 @@ jobs:
         run: git clone --depth 1 https://github.com/Arcturus5404/miniature-paints.git /tmp/miniature-paints
 
       # Refresh data/paints/harvest/*.yaml from the committed manufacturer paint evidence
-      # (mfr-vallejo, mfr-armypainter, ...). Reads only committed files (no network -- paint
-      # sources are one-off snapshot harvests run on demand via catalog-acquire's
-      # workflow_dispatch), deterministic, skips brands cleanly when their evidence is absent.
-      # The tool consumes the files via --harvest below.
+      # (mfr-vallejo, mfr-armypainter, ...). Reads only committed files, no network: those paint
+      # sources are one-off snapshot harvests, run by hand (`warhub-data acquire --source <id>
+      # --budget N`) and landed in a pull request, and no workflow runs them. (GW's paint evidence
+      # is the exception: catalog-acquire.yml harvests it weekly and commits the rosters made from
+      # it, which the tool reads via --rosters.) Deterministic; skips brands cleanly when their
+      # evidence is absent. The tool consumes the files via --harvest below.
       - name: Regenerate manufacturer paint harvest files
         run: uv run --with pyyaml python tools/acquisition/scripts/gen_paint_harvest.py
+
+      # THE GW TILE COLOURS, REFRESHED BEFORE THE TOOL READS THEM. gen_paint_swatches.py measures
+      # each roster release's storefront tile into data/paints/swatches/<brand>.yaml (the tool's
+      # --swatches input; a hex only where the set's calibration passes) and writes the
+      # calibration report and contact sheets to data/review/swatches/, which the PR carries too.
+      # Incremental, never --refetch: a tile is fetched only when its roster imageUrl is not the
+      # one its committed entry measured, and a failed fetch or a refused tile keeps the committed
+      # measurement. A brand with no roster is skipped and its swatch file left as it is.
+      #
+      # NON-FATAL, NEVER SILENT, BOUNDED. A non-zero exit (a crash: the script returns 0 whatever
+      # it fetched) becomes a warning and a line in the PR body, and the tool still runs, on the
+      # swatch files as committed or as far as the script got (it writes each brand's file once,
+      # at the end of that brand). The tile colours are one input among several, and a stale one
+      # is corrected next week; a missing catalog run is not. That is also why `timeout` stops the
+      # script at 25 minutes (exit 124, or 137 if it is still running a minute after SIGTERM): a
+      # full pass is ~16 min of pacing, but a tile that never answers costs ~6 min (three attempts
+      # at the client's 120 s timeout), and a host that fails slowly would otherwise run the job
+      # into its own 60-minute limit, which cancels it before the tool runs or the PR is opened. A
+      # stopped run is reported like a crash, and the brand it stopped in keeps its committed file.
+      # Python's output is unbuffered so that a stopped run still logs the brands it finished.
+      - name: Refresh GW tile swatches
+        id: swatches
+        working-directory: tools/acquisition
+        env:
+          PYTHONUNBUFFERED: '1'
+        run: |
+          set +e
+          timeout --kill-after=1m 25m uv run --locked --extra swatch python scripts/gen_paint_swatches.py warhammer-colour citadel-colour > ../../_swatches.txt 2>&1
+          code=$?
+          set -e
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          cat ../../_swatches.txt
+          if [ "$code" = "124" ] || [ "$code" = "137" ]; then
+            echo "::warning::gen_paint_swatches.py was stopped at its 25-minute limit (exit $code), so the GW tile swatches were refreshed in part or not at all, and the paint tool runs on the swatch files as committed or as far as the script got. See this step's log."
+          elif [ "$code" != "0" ]; then
+            echo "::warning::gen_paint_swatches.py exited $code, so the GW tile swatches were not refreshed (or only in part), and the paint tool runs on the swatch files as committed or as far as the script got. See this step's log."
+          fi
 
       # DISPATCH INPUTS ARRIVE THROUGH env:, NEVER INLINE, and the argument list is an array
       # rather than a string fed to `eval`. GitHub substitutes ${{ }} textually before bash parses
@@ -123,8 +169,9 @@ jobs:
             # else: their Arcturus file is skipped.
             --rosters data/paints/rosters
             --harvest data/paints/harvest
-            # Swatch files are generated ON DEMAND by gen_paint_swatches.py (network + human
-            # contact-sheet review) and consumed committed-only here, like the harvest files.
+            # The GW brands' swatch files come from the step above. Every other brand's are
+            # written by hand runs of gen_paint_swatches.py (a chart fetch plus a person reviewing
+            # the contact sheet) and only read here, like the harvest files.
             --swatches data/paints/swatches
             # OUTSIDE data/paints/** ON PURPOSE. The ledger is per-run operational state, not
             # catalog data, and catalog-publish.yml triggers on data/paints/** -- so while it
@@ -143,10 +190,10 @@ jobs:
 
       # THE paint-side enforcement point for the barcode regression gate. This workflow is the only
       # one that writes data/paints/brands/*.yaml, so it is the only place the paint half of
-      # `--ean-guard` can ever fire: catalog-acquire.yml runs the same guard, but its checkout
-      # leaves data/paints identical to HEAD, so the paint comparison there is vacuous by
-      # construction. Without this step the gate landed in c4f026b protected nothing in CI -- it
-      # only ever ran where paint data does not change.
+      # `--ean-guard` can ever fire: catalog-acquire.yml runs the same guard, but of data/paints it
+      # writes only the rosters, so the brand files there are identical to HEAD and the paint
+      # comparison is vacuous by construction. Without this step the gate landed in #82 (468d046)
+      # protected nothing in CI -- it only ever ran where paint data does not change.
       #
       # Runs BEFORE the PR is opened but does NOT fail the job here: a lost barcode must reach a
       # human WITH the findings attached, so the PR is created first and the job is failed at the
@@ -191,14 +238,41 @@ jobs:
               echo
               echo "Every barcode HEAD attests is still held by a paint record."
             fi
+            echo
+            echo "### GW tile swatches"
+            echo
+            swatch_exit="${{ steps.swatches.outputs.exit_code }}"
+            # Captured first: this step runs under `bash -e` without pipefail, where a pipeline
+            # returns its last command's status, so `grep ... | sed ... || echo` never echoes.
+            # The script prints these lines as it finishes each brand.
+            summary="$(grep -E '^(citadel-colour|warhammer-colour)(/gw-tiles)?: ' _swatches.txt || true)"
+            if [ "$swatch_exit" = "0" ]; then
+              if [ -n "$summary" ]; then
+                printf '%s\n' "$summary" | sed 's/^/- /'
+              else
+                echo "- (no summary line; see the step's log)"
+              fi
+            elif [ "$swatch_exit" = "124" ] || [ "$swatch_exit" = "137" ]; then
+              echo ":warning: \`gen_paint_swatches.py\` was stopped at its 25-minute limit: the GW tile swatches were refreshed in part or not at all, and the paint tool ran on the swatch files as committed or as far as the script got."
+              echo
+              if [ -n "$summary" ]; then
+                echo "The brands it finished:"
+                echo
+                printf '%s\n' "$summary" | sed 's/^/- /'
+              else
+                echo "It finished no brand."
+              fi
+            else
+              echo ":warning: \`gen_paint_swatches.py\` exited $swatch_exit: the GW tile swatches were not refreshed (or only in part), and the paint tool ran on the swatch files as committed or as far as the script got. The \"Refresh GW tile swatches\" step's log has the error."
+            fi
           } > pr-body.md
 
       - name: Summary
         run: |
-          git add -A data/paints data/state/paint-liveness.yaml
+          git add -A data/paints data/state/paint-liveness.yaml data/review/swatches
           echo "### 🎨 Paint Catalog Update" >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
-          git diff --cached --stat -- data/paints data/state/paint-liveness.yaml | tail -30 >> "$GITHUB_STEP_SUMMARY" || true
+          git diff --cached --stat -- data/paints data/state/paint-liveness.yaml data/review/swatches | tail -30 >> "$GITHUB_STEP_SUMMARY" || true
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           git reset -q HEAD
           # The guard findings go to the run summary as well as the PR body. In direct-push mode
@@ -232,8 +306,8 @@ jobs:
           fi
 
       # Minted here, immediately before the two steps that write to the repository, because an
-      # installation token expires 60 minutes after it is issued and this job allows 30 minutes for
-      # the tool run alone. See .github/actions/bot-token for why the app identity is what makes
+      # installation token expires 60 minutes after it is issued and this job allows 60 minutes for
+      # the steps before it. See .github/actions/bot-token for why the app identity is what makes
       # the PR below actually run its checks instead of parking them at `action_required`.
       - name: Mint warhub-bot token
         id: bot
@@ -250,6 +324,7 @@ jobs:
           add-paths: |
             data/paints
             data/state/paint-liveness.yaml
+            data/review/swatches
           branch: catalog/paint-update
           base: main
           title: 'Update paint catalog data'
@@ -269,7 +344,7 @@ jobs:
           email="${COMMITTER##*<}"; email="${email%>}"
           git config user.name "$name"
           git config user.email "$email"
-          git add -A data/paints data/state/paint-liveness.yaml
+          git add -A data/paints data/state/paint-liveness.yaml data/review/swatches
           git diff --cached --quiet || git commit -m "Update paint catalog data"
           # Pushed over an explicit token URL rather than the credentials actions/checkout
           # persisted, which are GITHUB_TOKEN: a push made with GITHUB_TOKEN cannot start a
