@@ -10,7 +10,14 @@ import pytest
 
 from warhub_acquisition.acquire.client import PoliteClient
 from warhub_acquisition.acquire.cursor import CursorStore
-from warhub_acquisition.acquire.runner import STRATEGIES, AcquireContext, run_source
+from warhub_acquisition.acquire.runner import (
+    STRATEGIES,
+    AcquireContext,
+    SourceContractError,
+    StrategyResult,
+    _check_contract,
+    run_source,
+)
 from warhub_acquisition.acquire.strategies.algolia import ALGOLIA_HEADERS, INDEX_NAME, MULTI_QUERY_URL
 from warhub_acquisition.acquire.strategies.gw_webstore_paints import (
     DETAIL_MISS_CAP,
@@ -27,11 +34,12 @@ from warhub_acquisition.acquire.strategies.gw_webstore_paints import (
     gw_webstore_paints_strategy,
 )
 from warhub_acquisition.evidence.store import EvidenceStore
-from warhub_acquisition.models.descriptor import SourceDescriptor
+from warhub_acquisition.models.descriptor import SourceDescriptor, load_descriptors
 from warhub_acquisition.resolve.resolver import DataPaths
 from warhub_acquisition.taxonomy import Manufacturer, Taxonomy
 
 FIXTURES = Path(__file__).parent / "fixtures" / "gw_webstore_paints"
+REPO_DATA = Path(__file__).resolve().parents[3] / "data"
 
 BASE = "https://www.warhammer.com"
 # The buildId embedded in the captured 404 fixture; the strategy must discover it, never pin it.
@@ -436,6 +444,44 @@ def test_observation_carries_range_colour_price_image_and_url() -> None:
     # Same reader as mfr-gw-algolia -- two sources over one index must not disagree on the word.
     assert nihilakh.availability == "in_stock"
     assert observation(roster_only(), AIR_ABADDON).availability == "out_of_stock"
+
+
+def test_a_listing_without_a_tile_is_observed_and_counted() -> None:
+    assert roster_only().stats["image_missing"] == 0
+    roster = roster_payload()
+    hit = next(h for h in roster["results"][1]["hits"] if h["slug"] == "Base-Abaddon-Black-2019")
+    hit["images"] = []
+    result = run(budget=0, roster=roster)
+    assert result.stats["image_missing"] == 1
+    abaddon = observation(result, ABADDON)
+    assert abaddon.imageUrl is None
+    assert "imageCodes" not in abaddon.hints
+    assert (abaddon.hints["volumeMl"], abaddon.hints["volumeSource"]) == (12, "description")
+
+
+def test_the_descriptor_tolerates_a_few_tileless_listings_but_not_a_shape_change() -> None:
+    # requiredFieldRates.imageUrl 0.98: on the 477 paints of 2026-12-19, nine listings without a
+    # tile still pass, ten fail the run. A single GW listing with no image must not cost the week's
+    # liveness, names and new paints; a CDN or index change that drops tiles wholesale must.
+    if not REPO_DATA.exists():
+        pytest.skip("no repo data directory found (package built/tested outside the monorepo)")
+    committed = load_descriptors(DataPaths(REPO_DATA).sources)["mfr-gw-webstore-paints"]
+    assert committed.contract.requiredFieldRates == {"name": 1.0, "sku": 1.0, "imageUrl": 0.98}
+    template = observation(roster_only(), ABADDON)
+
+    def population(without_tile: int) -> StrategyResult:
+        observations = [
+            template.model_copy(update={
+                "key": f"mfr-gw-webstore-paints:{n:011d}",
+                "imageUrl": None if n < without_tile else template.imageUrl,
+            })
+            for n in range(477)
+        ]
+        return StrategyResult(observations=observations, full_sweep=True, stats={}, cursor={})
+
+    _check_contract(committed, population(9), {})
+    with pytest.raises(SourceContractError, match="imageUrl"):
+        _check_contract(committed, population(10), {})
 
 
 def test_lines_are_on_every_row_and_line_keeps_gws_first_value() -> None:

@@ -51,14 +51,18 @@ contract:
   maxDropPct: 30
   requiredFieldRates:
     # Both are gated before emission -- a hit with no parseable 11-digit product code or no name
-    # is counted in stats.skipped_no_product_code and never emitted with a null. These are
-    # therefore 1.0 by construction, and a drop below it means the index schema changed.
+    # is counted in stats.skipped_no_product_code, never emitted with a null, and makes the run a
+    # partial sweep. These are therefore 1.0 by construction, and a drop below it means the index
+    # schema changed.
     name: 1.0
     sku: 1.0
-    # Every one of the 477 hits carried a tile on 2026-12-19. The roster takes its release image,
-    # the gw-tiles swatch chart its colour, and `hints.imageCodes` its code pair from it, so a
-    # missing tile is a shape change, not a gap to tolerate.
-    imageUrl: 1.0
+    # Every one of the 477 hits carried a tile on 2026-12-19; the roster takes its release image,
+    # the gw-tiles swatch chart its colour and `hints.imageCodes` its code pair from it. Unlike
+    # name and sku, a tile is not gated: a hit without one is still observed (imageUrl null,
+    # stats.image_missing), because one GW listing missing its picture must not fail the week's
+    # run and cost every paint's liveness. 0.98 lets 9 of 477 through and fails at 10, which a CDN
+    # or index change that drops tiles wholesale would far exceed.
+    imageUrl: 0.98
 # NO crossoverToProducts, deliberately: nothing here is a boxed set. The productType:paint facet
 # holds single pots only -- none of the 477 names carries a set word on 2026-12-19 -- and GW files
 # its paint sets as `productType: boxedSet` (the 8 hits of its "Paint Sets" collection that day),

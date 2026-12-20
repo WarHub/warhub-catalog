@@ -623,6 +623,7 @@ def gw_webstore_paints_strategy(
         "volume_from_image": 0,
         "volume_missing": 0,
         "volume_sources_disagree": 0,
+        "image_missing": 0,
         "lines_missing": 0,
         "colour_family_missing": 0,
         "tone_pro_names": 0,
@@ -885,6 +886,8 @@ def gw_webstore_paints_strategy(
         image_url = None
         if isinstance(image_path, str):
             image_url = image_path if image_path.startswith("http") else f"{base_url}{image_path}"
+        else:
+            stats["image_missing"] += 1  # still observed; the contract's imageUrl rate bounds these
         observations.append(
             Observation(
                 key=f"{descriptor.id}:{entry['pimKey']}",

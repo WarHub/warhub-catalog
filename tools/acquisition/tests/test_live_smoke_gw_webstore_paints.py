@@ -59,7 +59,9 @@ def test_live_gw_webstore_paints_budgeted_acquire_yields_coded_paints(tmp_path: 
     # Every paint carries GW's own 11-digit product code: the roster's join to the trade sheets.
     assert all(o.sku and o.sku.isdigit() and len(o.sku) == 11 for o in observations)
     assert all(o.hints.get("category") == "paint" for o in observations)
-    assert all(o.imageUrl and o.hints.get("listingKey") for o in observations)
+    assert all(o.hints.get("listingKey") for o in observations)
+    # A tile on all but a handful: the descriptor's imageUrl rate (0.98; 477 of 477 on 2026-12-19).
+    assert len([o for o in observations if o.imageUrl]) >= 0.98 * len(observations)
 
     # Ranges come from GW's own paintType facet, listed on every row. Base/Layer/Contrast are its
     # largest and have existed for the whole life of the line; Tone Pro is its newest (2026-10-24).
