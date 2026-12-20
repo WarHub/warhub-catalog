@@ -336,6 +336,136 @@ public class RosterCliTests
         }
     }
 
+    private static CancellationToken Ct => TestContext.Current.CancellationToken;
+
+    private static Task WriteRoster(GwRosterFixture.Layout layout, string slug, string roster) =>
+        File.WriteAllTextAsync(Path.Combine(layout.Rosters, $"{slug}.yaml"), roster, Ct);
+
+    /// <summary>
+    /// The generator re-keys a release when its pot size becomes attested. The record holding the
+    /// old key is tied to the new one by its product code and keeps its id, instead of staying
+    /// behind with its last status while the release is inserted beside it as a second record.
+    /// </summary>
+    [Fact]
+    public async Task RunAsync_ARosterThatReKeysARelease_KeepsOneRecordForIt()
+    {
+        string unsized = GwRosterFixture.CitadelRoster.Replace("releaseKey: gw:27-08/technical/24ml", "releaseKey: gw:27-08/technical");
+        Assert.NotEqual(GwRosterFixture.CitadelRoster, unsized);
+        GwRosterFixture.Layout layout = GwRosterFixture.Create(VallejoSample);
+        try
+        {
+            await WriteRoster(layout, "citadel-colour", unsized);
+            Assert.Equal(0, (await Run(layout.Args())).Exit);
+            Assert.Equal("citadel-colour/lahmian-medium", ByRelease(await Archive(layout, "citadel-colour"), "gw:27-08/technical").Id);
+
+            await WriteRoster(layout, "citadel-colour", GwRosterFixture.CitadelRoster);
+            (int exit, string stdout, string stderr) = await Run(layout.Args());
+
+            Assert.True(exit == 0, stderr);
+            Assert.Contains("citadel-colour: 'Lahmian Medium' [Technical] (citadel-colour/lahmian-medium) re-keyed from 'gw:27-08/technical', "
+                + "which the roster no longer carries, to 'gw:27-08/technical/24ml' (2)", stdout);
+            BrandArchive citadel = await Archive(layout, "citadel-colour");
+            PaintRecord lahmian = Assert.Single(citadel.Paints, p => p.Name == "Lahmian Medium");
+            Assert.Equal(("citadel-colour/lahmian-medium", "gw:27-08/technical/24ml"), (lahmian.Id, lahmian.ReleaseKey));
+            Assert.Equal(8, citadel.Paints.Count);
+        }
+        finally
+        {
+            Directory.Delete(layout.Root, recursive: true);
+        }
+    }
+
+    /// <summary>
+    /// A release folded into another: the 24 ml Nuln Oil's code and barcode become a SKU of the
+    /// 18 ml release. Nothing can tie the record holding the old key to a release, so the run is
+    /// refused, naming the record, the key and the 18 ml record its evidence fits, and writes
+    /// nothing; once overrides.yaml retracts
+    /// the record (by its release identity), its barcode lives on in the release it was folded
+    /// into and its id is retired.
+    /// </summary>
+    [Fact]
+    public async Task RunAsync_ARosterThatFoldsAReleaseIntoAnother_IsRefused_UntilTheRecordIsRetracted()
+    {
+        string folded = GwRosterFixture.CitadelRoster.Replace(
+            "  ean: '5011921400029'\n  skus:\n  - {code: '99189953012', ean: '5011921400029', introduced: '2022-06-11', withdrawn: '2026-03-06'}\n"
+                + "  supersedes:\n  - {brandSlug: citadel-colour, releaseKey: gw:24-12/shade/24ml, reason: resize}\n",
+            "  ean: '5011921400029'\n  additionalEans: ['5011921400012']\n  skus:\n"
+                + "  - {code: '99189953012', ean: '5011921400029', introduced: '2022-06-11', withdrawn: '2026-03-06'}\n"
+                + "  - {code: '99189953112', ean: '5011921400012', withdrawn: '2022-06-11'}\n");
+        int start = folded.IndexOf("- releaseKey: gw:24-12/shade/24ml\n", StringComparison.Ordinal);
+        int end = folded.IndexOf("- releaseKey: gw:27-08/technical/24ml\n", StringComparison.Ordinal);
+        folded = folded[..start] + folded[end..];
+        Assert.DoesNotContain("gw:24-12/shade/24ml", folded);
+        GwRosterFixture.Layout layout = GwRosterFixture.Create(VallejoSample);
+        try
+        {
+            Assert.Equal(0, (await Run(layout.Args())).Exit);
+            string citadelYaml = await File.ReadAllTextAsync(layout.BrandFile("citadel-colour"), Ct);
+            string nuln18Id = ByRelease(await Archive(layout, "citadel-colour"), "gw:24-12/shade/18ml").Id!;
+            await WriteRoster(layout, "citadel-colour", folded);
+
+            (int exit, _, string stderr) = await Run(layout.Args());
+
+            Assert.Equal(1, exit);
+            Assert.Contains("citadel-colour: 'Nuln Oil' [Shade] (citadel-colour/nuln-oil) holds release 'gw:24-12/shade/24ml', which the roster "
+                + "no longer carries, and no barcode, code or name ties it to a release no other record holds (its barcode, code or name fits "
+                + $"'gw:24-12/shade/18ml', which 'Nuln Oil' [Shade] ({nuln18Id}) holds); re-key it with overrides.yaml `adopt:` (by its id), "
+                + "retract it (`retract:` 'release:gw:24-12/shade/24ml') if its release was folded into another, or correct the evidence", stderr);
+            Assert.Equal(citadelYaml, await File.ReadAllTextAsync(layout.BrandFile("citadel-colour"), Ct));
+
+            await File.WriteAllTextAsync(layout.OverridesPath,
+                GwRosterFixture.Overrides + "\nretract:\n  citadel-colour:\n  - 'release:gw:24-12/shade/24ml'\n", Ct);
+            (exit, _, stderr) = await Run(layout.Args());
+
+            Assert.True(exit == 0, stderr);
+            BrandArchive citadel = await Archive(layout, "citadel-colour");
+            Assert.DoesNotContain(citadel.Paints, p => p.Id == "citadel-colour/nuln-oil");
+            Assert.Contains("citadel-colour/nuln-oil", citadel.RetiredIds!);
+            PaintRecord nuln18 = ByRelease(citadel, "gw:24-12/shade/18ml");
+            Assert.Equal(["5011921400012"], nuln18.AdditionalEans);
+            Assert.Null(nuln18.Supersedes);
+        }
+        finally
+        {
+            Directory.Delete(layout.Root, recursive: true);
+        }
+    }
+
+    /// <summary>
+    /// An `adopt:` entry names its record by the name and set it had when the entry was written.
+    /// Adoption then gives the record its release's set (Layer, out of "Layer (discontinued)") and
+    /// GW's storefront spelling; the entry has done its work, and every later run says so instead
+    /// of failing on an entry that "names no archived record".
+    /// </summary>
+    [Fact]
+    public async Task RunAsync_AnAdoptEntryStaysDone_AfterAdoptionMovedTheRecordsSet()
+    {
+        string discontinuedSet = GwRosterFixture.CitadelArchive.Replace("  details:\n    set: Layer\n", "  details:\n    set: Layer (discontinued)\n");
+        Assert.NotEqual(GwRosterFixture.CitadelArchive, discontinuedSet);
+        GwRosterFixture.Layout layout = GwRosterFixture.Create(VallejoSample);
+        try
+        {
+            await File.WriteAllTextAsync(layout.BrandFile("citadel-colour"), discontinuedSet, Ct);
+            await File.WriteAllTextAsync(layout.OverridesPath, GwRosterFixture.Overrides.Replace(
+                "\"Troll Slayer Orange|Layer\":", "\"Troll Slayer Orange|Layer (discontinued)\":"), Ct);
+            (int exit, string stdout, string stderr) = await Run(layout.Args());
+            Assert.True(exit == 0, stderr);
+            Assert.Contains("adopt: 1)", stdout);
+            PaintRecord trollslayer = ByRelease(await Archive(layout, "citadel-colour"), "gw:22-04/layer/12ml");
+            Assert.Equal(("Trollslayer Orange", "Layer", "citadel-colour/troll-slayer-orange"), (trollslayer.Name, trollslayer.Details.Set, trollslayer.Id));
+            string citadelYaml = await File.ReadAllTextAsync(layout.BrandFile("citadel-colour"), Ct);
+
+            (exit, _, stderr) = await Run(layout.Args());
+
+            Assert.True(exit == 0, stderr);
+            Assert.Equal(citadelYaml, await File.ReadAllTextAsync(layout.BrandFile("citadel-colour"), Ct));
+        }
+        finally
+        {
+            Directory.Delete(layout.Root, recursive: true);
+        }
+    }
+
     /// <summary>A roster that breaks its contract stops the run before anything is read or written.</summary>
     [Fact]
     public async Task RunAsync_AMalformedRoster_FailsBeforeAnythingIsWritten()

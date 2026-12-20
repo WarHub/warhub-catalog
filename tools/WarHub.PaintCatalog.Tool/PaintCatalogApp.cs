@@ -632,16 +632,20 @@ internal static class PaintCatalogApp
                 // publisher has been publishing.
                 List<PaintRecord> existing = PaintIdAssigner.AssignMissing(brandSlug, loaded?.Paints ?? [], loaded?.RetiredIds);
 
+                (IReadOnlyDictionary<string, string> aliases, ISet<string> retracted) =
+                    PaintOverrideAliases.Load(overridesPath, brandSlug);
+
                 // A roster brand's records merge by release (PaintRecordAdapter); every other
                 // brand keeps the composite identity.
                 var adapter = new PaintRecordAdapter(pending.NameSources);
                 var reconciler = new CatalogReconciler<PaintRecord>(adapter);
                 if (pending.Roster is { } roster)
                 {
-                    // FIRST CONTACT: archived records without a release key are matched to the
-                    // roster's releases before reconciliation (RosterAdoption), so they merge.
+                    // FIRST CONTACT: archived records without a release key, or with one the
+                    // roster no longer carries, are matched to the roster's releases before
+                    // reconciliation (RosterAdoption), so they merge.
                     AdoptionResult adoption = RosterAdoption.Adopt(
-                        brandSlug, existing, roster, OverrideApplier.Adoptions(overridesPath, brandSlug));
+                        brandSlug, existing, roster, OverrideApplier.Adoptions(overridesPath, brandSlug), retracted);
                     existing = adoption.Records;
                     violations.AddRange(adoption.Violations);
                     loadedRosterRecords[brandSlug] = loaded?.Paints ?? [];
@@ -652,6 +656,11 @@ internal static class PaintCatalogApp
                         Console.WriteLine($"  {brandSlug}: adopted {adoptedNow} archived record(s) into roster releases ("
                             + string.Join(", ", adoption.Adopted.Select(t => $"{t.Key}: {t.Value}")) + ")");
                     }
+                    foreach (Rekey rekey in adoption.Rekeyed)
+                    {
+                        Console.WriteLine($"  {brandSlug}: {rekey.Record} re-keyed from '{rekey.From}', which the roster "
+                            + $"no longer carries, to '{rekey.To}' ({rekey.Tier})");
+                    }
                 }
                 else if (existing.Count(r => !string.IsNullOrWhiteSpace(r.ReleaseKey)) is > 0 and int keyed)
                 {
@@ -660,9 +669,6 @@ internal static class PaintCatalogApp
                     violations.Add($"{brandSlug}: {keyed} archived record(s) carry a release key, so the brand is built "
                         + "from a roster, and this run has none for it; pass --rosters");
                 }
-
-                (IReadOnlyDictionary<string, string> aliases, ISet<string> retracted) =
-                    PaintOverrideAliases.Load(overridesPath, brandSlug);
 
                 // Auto-alias every hex-carrying fresh identity to its empty-hex twin key.
                 // Harvest additions are born colour-less (hex is part of the identity key);

@@ -15,8 +15,10 @@
 #   retract:       <brand-slug> -> [identity key] (drop from the archive)
 #   adopt:         <brand-slug> -> {"{Name}|{Set}" or stored id: release key}. For a brand built
 #                  from a roster (data/paints/rosters/): ties an archived record to the roster
-#                  release it is when no barcode, code or name can. Key it by id when two records
-#                  share a name and set.
+#                  release it is when no barcode, code or name can, whether the record holds no
+#                  release key or one the roster no longer carries. Key it by id when two records
+#                  share a name and set. A release folded into another leaves its record nothing to
+#                  be: retract it by its release identity (`retract:` 'release:<key>') instead.
 #
 # Minted paints are appended before the enrichment chain, so volume/container/type/finish/barcodes
 # come from the same tables a native paint uses. They are born colour-less (hex "", r/g/b 0) like

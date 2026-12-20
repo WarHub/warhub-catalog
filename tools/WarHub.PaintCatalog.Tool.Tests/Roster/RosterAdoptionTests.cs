@@ -1,4 +1,5 @@
 using WarHub.PaintCatalog.Tool.Models;
+using WarHub.PaintCatalog.Tool.Reconcile;
 using WarHub.PaintCatalog.Tool.Roster;
 
 namespace WarHub.PaintCatalog.Tool.Tests.Roster;
@@ -219,4 +220,271 @@ public class RosterAdoptionTests
     [InlineData("Nuln Oil", "Shade (Discontinued)", "nuln oil|shade")]
     public void NameAndSet_NormalizesBoth_AndDropsTheDiscontinuedSuffix(string name, string set, string expected)
         => Assert.Equal(expected, RosterAdoption.NameAndSet(name, set));
+
+    /// <summary>
+    /// GW's trade register cuts descriptions short ('AIR: SIGISMUND YELLOW CL (24ML)'), and the
+    /// roster takes a trade name from it. A release nothing adopted whose name begins an unadopted
+    /// record's name in the same set (or is begun by it) is that paint until an `adopt:` entry or
+    /// corrected evidence says otherwise: inserting it would publish the paint twice.
+    /// </summary>
+    [Theory]
+    [InlineData("Sigismund Yellow Cl", "Air", "Sigismund Yellow Clear", "Air")]
+    [InlineData("Cryptek Armourshade", "Shade", "Cryptek Armourshade Gloss", "Shade")]
+    [InlineData("Kommando Khaki Foundation", "Foundation", "Kommando Khaki", "Foundation (discontinued)")]
+    public void Adopt_RefusesAnOpenReleaseWhoseNameBeginsAnUnadoptedRecordsName(
+        string releaseName, string releaseSet, string archivedName, string archivedSet)
+    {
+        PaintRecord[] archive = [Rec(archivedName, archivedSet)];
+        RosterRelease cut = Rel("k-cut", releaseName, releaseSet, code: "99189958112");
+        cut.NameSource = "trade";
+        PaintRoster roster = Roster(cut);
+
+        AdoptionResult result = RosterAdoption.Adopt("citadel-colour", archive, roster, NoAdoptions);
+
+        Assert.Equal($"citadel-colour: release 'k-cut' '{releaseName}' [{releaseSet}] matched no archived record, but "
+            + $"'{archivedName}' [{archivedSet}] ({archive[0].Id}) has no release key and the same set, and one of the two names "
+            + "begins the other (GW's register cuts trade names short); adopt it with overrides.yaml `adopt:` "
+            + "(by its id when another record shares its name and set) or correct the evidence",
+            Assert.Single(result.Violations));
+
+        // The `adopt:` entry the refusal asks for settles it.
+        AdoptionResult adopted = RosterAdoption.Adopt("citadel-colour", archive, roster,
+            new Dictionary<string, string> { [$"{archivedName}|{archivedSet}"] = "k-cut" });
+        Assert.Empty(adopted.Violations);
+        Assert.Equal("k-cut", Assert.Single(adopted.Records).ReleaseKey);
+    }
+
+    /// <summary>
+    /// A name that is merely alike is no twin: neither name begins the other, so the release is a
+    /// new record (an `adopt:` entry ties the two when they are one paint), and a twin in another
+    /// set is no twin either.
+    /// </summary>
+    [Theory]
+    [InlineData("Trollslayer Orange", "Layer")]
+    [InlineData("Sigismund Yellow Cl", "Layer")]
+    public void Adopt_ANameThatNeitherBeginsNorIsBegun_OrAnotherSet_IsNoTwin(string releaseName, string releaseSet)
+    {
+        PaintRecord[] archive = [Rec("Troll Slayer Orange", "Layer"), Rec("Sigismund Yellow Clear", "Air")];
+
+        AdoptionResult result = RosterAdoption.Adopt("citadel-colour", archive,
+            Roster(Rel("k-new", releaseName, releaseSet)), NoAdoptions);
+
+        Assert.Empty(result.Violations);
+        Assert.All(result.Records, r => Assert.Null(r.ReleaseKey));
+    }
+
+    /// <summary>
+    /// The generator re-keys a release when its pot size becomes attested. The record holding the
+    /// old key goes back through the tiers, its code ties it to the new key, and the run reports
+    /// the re-key; it is not counted as a first-contact adoption, and no second record is made.
+    /// </summary>
+    [Fact]
+    public void Adopt_ARecordWhoseKeyTheRosterNoLongerCarries_IsReKeyedByEvidence()
+    {
+        PaintRecord[] archive =
+        [
+            Rec("Hellion Green", "Dry", code: "99189952007", key: "gw:23-07/dry"),
+            Rec("Abaddon Black", "Base", ean: "5011921026814", key: "gw:21-25/base/12ml"),
+        ];
+        PaintRoster roster = Roster(
+            Rel("gw:23-07/dry/12ml", "Hellion Green", "Dry", code: "99189952007"),
+            Rel("gw:21-25/base/12ml", "Abaddon Black", "Base", ean: "5011921026814"));
+
+        AdoptionResult result = RosterAdoption.Adopt("citadel-colour", archive, roster, NoAdoptions);
+
+        Assert.Empty(result.Violations);
+        Assert.Equal(["gw:23-07/dry/12ml", "gw:21-25/base/12ml"], result.Records.Select(r => r.ReleaseKey));
+        Assert.Equal(new Rekey("'Hellion Green' [Dry] (citadel-colour/hellion-green)", "gw:23-07/dry", "gw:23-07/dry/12ml", "2"),
+            Assert.Single(result.Rekeyed));
+        Assert.Equal(0, result.Adopted.Values.Sum());
+    }
+
+    /// <summary>
+    /// A release folded into another: its code is now a SKU of a release another record holds, so
+    /// no tier can tie the record holding the old key to anything. The run is refused, naming the
+    /// record, the key and the held release its evidence fits, until overrides.yaml retracts it
+    /// (the fold) or re-keys it by id.
+    /// </summary>
+    [Fact]
+    public void Adopt_ARecordWhoseReleaseWasFoldedIntoAnother_IsRefused_UntilRetractedOrReKeyed()
+    {
+        PaintRecord[] archive =
+        [
+            Rec("Retributor Armour", "Spray", code: "99209999044", key: "gw:62-25-99/spray", id: "citadel-colour/retributor-armour-spray-99209999044"),
+            Rec("Retributor Armour", "Spray", code: "99209999025", key: "gw:62-25/spray/400ml", id: "citadel-colour/retributor-armour-spray"),
+        ];
+        PaintRoster roster = Roster(
+            Rel("gw:62-25/spray/400ml", "Retributor Armour", "Spray", code: "99209999025", skus: [("99209999025", null), ("99209999044", null)]));
+
+        AdoptionResult result = RosterAdoption.Adopt("citadel-colour", archive, roster, NoAdoptions);
+
+        Assert.Equal("citadel-colour: 'Retributor Armour' [Spray] (citadel-colour/retributor-armour-spray-99209999044) holds release "
+            + "'gw:62-25-99/spray', which the roster no longer carries, and no barcode, code or name ties it to a release no other "
+            + "record holds (its barcode, code or name fits 'gw:62-25/spray/400ml', which 'Retributor Armour' [Spray] "
+            + "(citadel-colour/retributor-armour-spray) holds); re-key it with overrides.yaml `adopt:` (by its id), retract it "
+            + "(`retract:` 'release:gw:62-25-99/spray') if its release was folded into another, or correct the evidence",
+            Assert.Single(result.Violations));
+        Assert.Equal("gw:62-25-99/spray", result.Records[0].ReleaseKey);
+
+        // The fold, settled: overrides.yaml retracts the record by the identity it holds.
+        AdoptionResult retracted = RosterAdoption.Adopt("citadel-colour", archive, roster, NoAdoptions,
+            new HashSet<string>(StringComparer.Ordinal) { "release:gw:62-25-99/spray" });
+        Assert.Empty(retracted.Violations);
+
+        // Or re-keyed by id, onto a release no record holds.
+        PaintRoster split = Roster(
+            Rel("gw:62-25/spray/400ml", "Retributor Armour", "Spray", code: "99209999025"),
+            Rel("gw:62-25/spray/200ml", "Retributor Armour", "Spray"));
+        AdoptionResult rekeyed = RosterAdoption.Adopt("citadel-colour", archive, split,
+            new Dictionary<string, string> { ["citadel-colour/retributor-armour-spray-99209999044"] = "gw:62-25/spray/200ml" });
+        Assert.Empty(rekeyed.Violations);
+        Assert.Equal("gw:62-25/spray/200ml", rekeyed.Records[0].ReleaseKey);
+        Assert.Equal(("gw:62-25-99/spray", "adopt"), (Assert.Single(rekeyed.Rekeyed).From, rekeyed.Rekeyed[0].Tier));
+    }
+
+    /// <summary>
+    /// A record whose release left the roster with nothing in its place -- no release, held or
+    /// open, shares its barcode, code or name -- is refused without naming any release.
+    /// </summary>
+    [Fact]
+    public void Adopt_AStaleRecordThatNoReleaseFits_IsRefused_NamingNoRelease()
+    {
+        PaintRecord[] archive =
+        [
+            Rec("Hellion Green", "Dry", ean: "5011921999990", code: "99189952007", key: "gw:23-07/dry"),
+            Rec("Abaddon Black", "Base", ean: "5011921026814", key: "gw:21-25/base/12ml"),
+        ];
+
+        AdoptionResult result = RosterAdoption.Adopt("citadel-colour", archive,
+            Roster(Rel("gw:21-25/base/12ml", "Abaddon Black", "Base", ean: "5011921026814")), NoAdoptions);
+
+        Assert.Equal("citadel-colour: 'Hellion Green' [Dry] (citadel-colour/hellion-green) holds release 'gw:23-07/dry', which the "
+            + "roster no longer carries, and no barcode, code or name ties it to a release no other record holds; re-key it with "
+            + "overrides.yaml `adopt:` (by its id), retract it (`retract:` 'release:gw:23-07/dry') if its release was folded into "
+            + "another, or correct the evidence", Assert.Single(result.Violations));
+    }
+
+    /// <summary>
+    /// A held release the stale record's evidence fits is named whichever test it passes: a
+    /// barcode, the product code, or the name and set.
+    /// </summary>
+    [Theory]
+    [InlineData("barcode")]
+    [InlineData("additional barcode")]
+    [InlineData("code")]
+    [InlineData("name")]
+    public void Adopt_AStaleRecordWhoseEvidenceFitsAHeldRelease_NamesIt(string fit)
+    {
+        PaintRecord stale = fit switch
+        {
+            "barcode" => Rec("Old Spray", "Spray", ean: "5011921000111", key: "gw:62-99/spray"),
+            "additional barcode" => Rec("Old Spray", "Spray", extra: ["5011921000111"], key: "gw:62-99/spray"),
+            "code" => Rec("Old Spray", "Spray", code: "99209999044", key: "gw:62-99/spray"),
+            _ => Rec("Retributor Armour", "Spray", key: "gw:62-99/spray", id: "citadel-colour/retributor-armour-old"),
+        };
+        PaintRecord[] archive = [stale, Rec("Retributor Armour", "Spray", code: "99209999100", key: "gw:62-25/spray/400ml")];
+        PaintRoster roster = Roster(Rel("gw:62-25/spray/400ml", "Retributor Armour", "Spray", code: "99209999100",
+            ean: "5011921175390", extra: ["5011921000111"], skus: [("99209999100", null), ("99209999044", null)]));
+
+        AdoptionResult result = RosterAdoption.Adopt("citadel-colour", archive, roster, NoAdoptions);
+
+        Assert.Contains("(its barcode, code or name fits 'gw:62-25/spray/400ml', which 'Retributor Armour' [Spray] "
+            + "(citadel-colour/retributor-armour) holds)", Assert.Single(result.Violations));
+    }
+
+    /// <summary>
+    /// A stale record is a twin like any other: when its name fits two releases under new keys and
+    /// no evidence tells which it is, either would otherwise be inserted beside it.
+    /// </summary>
+    [Fact]
+    public void Adopt_AStaleRecordBesideOpenReleasesOfItsName_IsATwin()
+    {
+        PaintRecord[] archive = [Rec("Hellion Green", "Dry", key: "gw:23-07/dry")];
+
+        AdoptionResult result = RosterAdoption.Adopt("citadel-colour", archive,
+            Roster(Rel("gw:23-07/dry/12ml", "Hellion Green", "Dry"), Rel("gw:23-07/dry/18ml", "Hellion Green", "Dry")), NoAdoptions);
+
+        Assert.Equal(3, result.Violations.Count);
+        Assert.StartsWith("citadel-colour: release 'gw:23-07/dry/12ml' 'Hellion Green' [Dry] matched no archived record, but "
+            + "'Hellion Green' [Dry] (citadel-colour/hellion-green) holds release 'gw:23-07/dry', which the roster no longer carries, "
+            + "and the same name and set", result.Violations[0]);
+        Assert.StartsWith("citadel-colour: release 'gw:23-07/dry/18ml'", result.Violations[1]);
+        Assert.StartsWith("citadel-colour: 'Hellion Green' [Dry] (citadel-colour/hellion-green) holds release 'gw:23-07/dry'", result.Violations[2]);
+        Assert.Equal("gw:23-07/dry", Assert.Single(result.Records).ReleaseKey);
+    }
+
+    /// <summary>
+    /// An `adopt:` entry names its record by the name and set it had when the entry was written.
+    /// Adoption then moves the record to the release's set (here past its "(discontinued)" suffix)
+    /// and may give it GW's storefront spelling; the entry has still done its work on every later
+    /// run, instead of naming no record and stopping the run.
+    /// </summary>
+    [Theory]
+    [InlineData("Commando Khaki", null)]
+    [InlineData("Kommando Khaki", "Commando Khaki")]
+    public void Adopt_AnEntryStaysDone_AfterAdoptionMovedTheRecordsSetOrName(string nameAfter, string? formerName)
+    {
+        PaintRecord[] archive = [Rec("Commando Khaki", "Foundation (discontinued)"), Rec("Abaddon Black", "Base", ean: "E1")];
+        PaintRoster roster = Roster(Rel("gw:99-01/foundation/12ml", "Kommando Khaki", "Foundation"), Rel("k-black", "Abaddon Black", "Base", ean: "E1"));
+        var adopt = new Dictionary<string, string> { ["Commando Khaki|Foundation (discontinued)"] = "gw:99-01/foundation/12ml" };
+
+        AdoptionResult first = RosterAdoption.Adopt("citadel-colour", archive, roster, adopt);
+        Assert.Empty(first.Violations);
+        Assert.Equal(1, first.Adopted[RosterAdoption.ByOverride]);
+
+        PaintRecord merged = first.Records[0] with
+        {
+            Name = nameAfter,
+            FormerNames = formerName is null ? null : [formerName],
+            Details = first.Records[0].Details with { Set = "Foundation" },
+        };
+        AdoptionResult next = RosterAdoption.Adopt("citadel-colour", [merged, first.Records[1]], roster, adopt);
+
+        Assert.Empty(next.Violations);
+        Assert.Equal(0, next.Adopted.Values.Sum());
+    }
+
+    /// <summary>
+    /// The entry is done only when the record it names holds the release: an unadopted record it
+    /// still names, beside a release another record of that name holds, is the conflict it was.
+    /// </summary>
+    [Fact]
+    public void Adopt_AnEntryIsNotDone_WhileItStillNamesAnUnadoptedRecord()
+    {
+        PaintRecord[] archive =
+        [
+            Rec("Nuln Oil", "Shade (discontinued)"),
+            Rec("Nuln Oil", "Shade", key: "k-nuln", id: "citadel-colour/nuln-oil-shade"),
+        ];
+
+        AdoptionResult result = RosterAdoption.Adopt("citadel-colour", archive, Roster(Rel("k-nuln", "Nuln Oil", "Shade")),
+            new Dictionary<string, string> { ["Nuln Oil|Shade (discontinued)"] = "k-nuln" });
+
+        Assert.Equal("citadel-colour: overrides.yaml adopt 'Nuln Oil|Shade (discontinued)' -> 'k-nuln': the release is already held by "
+            + "'Nuln Oil' [Shade] (citadel-colour/nuln-oil-shade)", Assert.Single(result.Violations));
+    }
+
+    /// <summary>
+    /// A record overrides.yaml retracts (by the identity it has as loaded) is leaving the archive:
+    /// no tier adopts it, it is nobody's twin, and an `adopt:` entry naming it is a contradiction.
+    /// </summary>
+    [Fact]
+    public void Adopt_ARetractedRecord_IsNeitherAdoptedNorATwin()
+    {
+        PaintRecord[] archive = [Rec("Abaddon Black", "Base", ean: "E1"), Rec("Mephiston Red", "Base")];
+        PaintRoster roster = Roster(Rel("k-black", "Abaddon Black", "Base", ean: "E1"), Rel("k-red", "Mephiston Red", "Base"));
+        var retracted = new HashSet<string>(StringComparer.Ordinal)
+        {
+            PaintRecordAdapter.CompositeKey(archive[0]), PaintRecordAdapter.CompositeKey(archive[1]),
+        };
+
+        AdoptionResult result = RosterAdoption.Adopt("citadel-colour", archive, roster, NoAdoptions, retracted);
+        Assert.Empty(result.Violations);
+        Assert.All(result.Records, r => Assert.Null(r.ReleaseKey));
+
+        AdoptionResult named = RosterAdoption.Adopt("citadel-colour", archive, roster,
+            new Dictionary<string, string> { ["Mephiston Red|Base"] = "k-red" }, retracted);
+        Assert.Equal("citadel-colour: overrides.yaml adopt 'Mephiston Red|Base' -> 'k-red': overrides.yaml retracts the record it names",
+            Assert.Single(named.Violations));
+    }
 }
