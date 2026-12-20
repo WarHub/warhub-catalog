@@ -117,7 +117,10 @@ equivalences:
   they tie it to a release no other record holds. A release no evidence ties to a record, beside
   an untied record of its set whose name equals, begins or is begun by the release's (GW's trade
   register cuts names short), and a record whose stale key nothing replaces, stop the run until
-  `overrides.yaml` decides (`adopt:`, or `retract:` for a folded release).
+  `overrides.yaml` decides (`adopt:`, or `retract:` for a folded release). A record no release
+  covers is listed on every run, and when the roster carries storefront evidence a current one
+  is published as `suspected-discontinued`, basis `absent-from-gw-storefront`
+  (`Roster/UncoveredRecords.cs`).
 - **Volume & Packaging:** a per-`(brand, set)` table is the DEFAULT, not the last word — e.g.
   Citadel Base = 12 ml pot (`Configuration/VolumeTable.cs`). A brand built from a roster takes
   the pot size the roster states instead, and `overrides.yaml` wins over both.

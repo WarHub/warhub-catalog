@@ -709,7 +709,7 @@ internal static class PaintCatalogApp
                     Records = FinishUnseen(reconciled, adapter, brandSlug, overridesPath, applyOverrides),
                 };
 
-                if (rosterKeys is not null)
+                if (pending.Roster is { } coveringRoster && rosterKeys is not null)
                 {
                     // A KEY THAT NAMES NO RECORD applies to nothing, and nothing else would say so.
                     foreach (string key in OverrideApplier.Keys(overridesPath, brandSlug)
@@ -717,6 +717,29 @@ internal static class PaintCatalogApp
                     {
                         Console.WriteLine($"  {brandSlug}: overrides.yaml key '{key}' names no record of the brand, "
                             + "by its name or a name it has had, so it applies to nothing");
+                    }
+
+                    // RECORDS NO RELEASE COVERS take their status from the roster's storefront
+                    // evidence (UncoveredRecords), and are reported every run.
+                    UncoveredResult uncovered = UncoveredRecords.Apply(
+                        brandSlug, reconciled.Records, coveringRoster,
+                        OverrideApplier.DiscontinuationKeys(overridesPath, brandSlug), rosterKeys.NamesAnother);
+                    reconciled = reconciled with { Records = uncovered.Records };
+                    foreach (string change in uncovered.Changes)
+                        Console.WriteLine($"  {change}");
+                    if (uncovered.Uncovered.Count > 0)
+                    {
+                        Console.WriteLine($"  {brandSlug}: {uncovered.Uncovered.Count} record(s) are covered by no roster release, so "
+                            + "GW evidence states none of their statuses ("
+                            + string.Join(", ", uncovered.Uncovered.GroupBy(r => r.Status
+                                    + (string.IsNullOrWhiteSpace(r.StatusBasis) ? "" : $", {r.StatusBasis}"))
+                                .OrderBy(g => g.Key, StringComparer.Ordinal).Select(g => $"{g.Key}: {g.Count()}"))
+                            + ")" + (verbose ? ":" : "; --verbose lists them"));
+                        if (verbose)
+                        {
+                            foreach (PaintRecord r in uncovered.Uncovered)
+                                Console.WriteLine($"    {r.Id} '{r.Name}' [{r.Details.Set}] {r.Status}");
+                        }
                     }
                 }
 

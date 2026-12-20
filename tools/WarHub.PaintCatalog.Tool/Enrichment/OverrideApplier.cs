@@ -114,6 +114,13 @@ public static class OverrideApplier
     public static IReadOnlyCollection<string> Keys(string? overridesPath, string brandSlug) =>
         Section(overridesPath, brandSlug)?.Keys.ToList() ?? [];
 
+    /// <summary>
+    /// The keys of the brand's field overrides that state a discontinuation (<c>isDiscontinued</c>,
+    /// either way): a status a maintainer decided is the last word, which no rule may replace.
+    /// </summary>
+    public static OverrideKeys DiscontinuationKeys(string? overridesPath, string brandSlug) =>
+        new((Section(overridesPath, brandSlug) ?? []).Where(o => o.Value?.IsDiscontinued is not null).Select(o => o.Key));
+
     /// <summary>The brand's field-override section, or null (none, a reserved name, or a section that does not bind).</summary>
     private static Dictionary<string, PaintOverride>? Section(string? overridesPath, string brandSlug) =>
         ReservedSections.Contains(brandSlug)

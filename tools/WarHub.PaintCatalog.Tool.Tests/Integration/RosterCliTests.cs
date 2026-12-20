@@ -467,6 +467,89 @@ public class RosterCliTests
     }
 
     /// <summary>
+    /// Records no release covers. The roster carries storefront evidence, and lists them under no
+    /// release, so a current one becomes suspected-discontinued (absent from GW's storefront); a
+    /// discontinued one, and one whose status overrides.yaml states, keep theirs. Their overrides
+    /// name them by any name they have had, and count as keys that named a record. Every run reports
+    /// them, and lists them with --verbose; the second run changes nothing.
+    /// </summary>
+    [Fact]
+    public async Task RunAsync_RecordsNoReleaseCovers_TakeTheStorefrontsSilence_AndAreReported()
+    {
+        string glazes = GwRosterFixture.CitadelArchive + """
+            - name: Guilliman Blue
+              id: citadel-colour/guilliman-blue
+              category: paint
+              status: current
+              availability: unknown
+              role: colour
+              firstSeen: '2026-07-10'
+              details:
+                set: Glaze
+                r: 20
+                g: 60
+                b: 160
+                hex: '#143CA0'
+            - name: Waywatcher Green
+              id: citadel-colour/waywatcher-green
+              category: paint
+              status: current
+              availability: unknown
+              role: colour
+              firstSeen: '2026-07-10'
+              formerNames:
+              - Waywatcher Glaze
+              details:
+                set: Glaze
+                r: 60
+                g: 160
+                b: 40
+                hex: '#3CA028'
+
+            """;
+        GwRosterFixture.Layout layout = GwRosterFixture.Create(VallejoSample);
+        try
+        {
+            await File.WriteAllTextAsync(layout.BrandFile("citadel-colour"), glazes, Ct);
+            await File.WriteAllTextAsync(layout.OverridesPath,
+                GwRosterFixture.Overrides + "\n  \"Guilliman Blue|Glaze\":\n    isDiscontinued: false\n"
+                + "  \"Waywatcher Glaze|Glaze\":\n    volumeMl: 12\n", Ct);
+
+            (int exit, string stdout, string stderr) = await Run(layout.Args());
+
+            Assert.True(exit == 0, stderr);
+            BrandArchive citadel = await Archive(layout, "citadel-colour");
+            PaintRecord waywatcher = citadel.Paints.Single(p => p.Id == "citadel-colour/waywatcher-green");
+            Assert.Equal(("suspected-discontinued", "absent-from-gw-storefront", null, "unknown"),
+                (waywatcher.Status, waywatcher.StatusBasis, waywatcher.StatusDate, waywatcher.Availability));
+            Assert.Equal(12, waywatcher.Details.VolumeMl);
+            Assert.DoesNotContain("key 'Waywatcher Glaze|Glaze' names no record", stdout);
+            Assert.DoesNotContain("key 'Guilliman Blue|Glaze' names no record", stdout);
+            PaintRecord guilliman = citadel.Paints.Single(p => p.Id == "citadel-colour/guilliman-blue");
+            Assert.Equal(("current", null), (guilliman.Status, guilliman.StatusBasis));
+            Assert.Equal(("discontinued", null), (citadel.Paints.Single(p => p.Id == "citadel-colour/old-foundation").Status,
+                citadel.Paints.Single(p => p.Id == "citadel-colour/old-foundation").StatusBasis));
+            Assert.Contains("citadel-colour: 'Waywatcher Green' [Glaze] (citadel-colour/waywatcher-green) is covered by no roster release and "
+                + "listed by none of the storefront evidence the roster carries: current -> suspected-discontinued (absent-from-gw-storefront)", stdout);
+            Assert.Contains("citadel-colour: 3 record(s) are covered by no roster release, so GW evidence states none of their statuses "
+                + "(current: 1, discontinued: 1, suspected-discontinued, absent-from-gw-storefront: 1); --verbose lists them", stdout);
+            string citadelYaml = await File.ReadAllTextAsync(layout.BrandFile("citadel-colour"), Ct);
+
+            (exit, stdout, stderr) = await Run(layout.Args("--verbose"));
+
+            Assert.True(exit == 0, stderr);
+            Assert.Equal(citadelYaml, await File.ReadAllTextAsync(layout.BrandFile("citadel-colour"), Ct));
+            Assert.DoesNotContain("is covered by no roster release and listed by", stdout);
+            Assert.Contains("    citadel-colour/waywatcher-green 'Waywatcher Green' [Glaze] suspected-discontinued", stdout);
+            Assert.Contains("    citadel-colour/old-foundation 'Old Foundation' [Foundation (discontinued)] discontinued", stdout);
+        }
+        finally
+        {
+            Directory.Delete(layout.Root, recursive: true);
+        }
+    }
+
+    /// <summary>
     /// A field override written for the archived spelling keeps applying once GW's storefront
     /// spelling replaces it (the old one kept as a former name), on the first run and every run
     /// after; a key that names no record of the brand is reported, because it applies to nothing.
