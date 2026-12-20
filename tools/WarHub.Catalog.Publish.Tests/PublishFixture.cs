@@ -16,6 +16,13 @@ namespace WarHub.Catalog.Publish.Tests;
 /// The boxed-set relation is arranged to exercise all three contents claims and both refusal
 /// paths: alpha is `stated` with a quantity, a statedName resolution and one upstream refusal,
 /// beta is `description` with a refusal, gamma is `sku` with the single member that shape has.
+///
+/// The paint brands exercise the release model: `citadel` is a FORMER brand succeeded by
+/// `warhammer`, and citadel/mephiston-red is superseded across that boundary by its relabel
+/// warhammer/mephiston-red (stored as ids, sharing a lineage). The Hexwraith Flame pair inside
+/// citadel still uses the transitional same-brand `{Name}|{Set}` form. The warhammer records
+/// carry every release field between them, and none carries a barcode, so the barcode seam
+/// above is unchanged.
 /// </summary>
 public sealed class PublishFixture : IDisposable
 {
@@ -149,6 +156,9 @@ public sealed class PublishFixture : IDisposable
         WriteFile(Path.Combine(paints, "brands", "citadel.yaml"), """
             brand: Citadel
             brandSlug: citadel
+            status: former
+            renamedOn: '2026-03-06'
+            succeededBy: warhammer
             source: Arcturus5404/miniature-paints
             license: MIT
             paints:
@@ -194,8 +204,10 @@ public sealed class PublishFixture : IDisposable
               availability: out_of_stock
               role: colour
               firstSeen: '2026-07-07'
+              lineage: gw:21-03
               productCode: C2
               ean: '5011921142378'
+              supersededBy: warhammer/mephiston-red
               details:
                 set: Base
                 r: 154
@@ -246,7 +258,6 @@ public sealed class PublishFixture : IDisposable
               role: texture
               firstSeen: '2026-07-07'
               productCode: C3
-              supersededBy: Nothing At All|Contrast
               details:
                 set: Technical
                 r: 1
@@ -254,6 +265,92 @@ public sealed class PublishFixture : IDisposable
                 b: 3
                 hex: '#010203'
                 volumeMl: 24
+                container: pot
+            """);
+
+        WriteFile(Path.Combine(paints, "brands", "warhammer.yaml"), """
+            brand: Warhammer
+            brandSlug: warhammer
+            source: Games Workshop
+            license: proprietary
+            paints:
+            - name: Mephiston Red
+              id: warhammer/mephiston-red
+              category: paint
+              status: current
+              statusBasis: gw-storefront
+              availability: unknown
+              role: colour
+              firstSeen: '2026-12-20'
+              introduced: '2026-03-06'
+              releaseKey: gw:21-03/base/12ml
+              lineage: gw:21-03
+              formerNames:
+              - Mephiston Red (2026)
+              productCode: '99189950003'
+              skus:
+              - code: '56189950003'
+                region: JUC
+              - code: '99189950003'
+                region: ROW
+                introduced: '2026-03-06'
+              supersedes:
+              - citadel/mephiston-red
+              details:
+                set: Base
+                r: 154
+                g: 17
+                b: 21
+                hex: '#9A1115'
+                colourFamily: Red
+                volumeMl: 12
+                container: pot
+            - name: Baal Red
+              id: warhammer/baal-red
+              category: paint
+              status: suspected-discontinued
+              statusBasis: absent-from-gw-storefront
+              statusDate: '2026-11-29'
+              availability: unknown
+              role: colour
+              firstSeen: '2026-12-20'
+              productCode: '99189960259'
+              details:
+                set: Contrast
+                r: 140
+                g: 20
+                b: 30
+                hex: '#8C141E'
+                gradient:
+                  axis: vertical
+                  stops:
+                  - pos: 0
+                    hex: '#E0303C'
+                  - pos: 0.5
+                    hex: '#8c141e'
+                  - pos: 1
+                    hex: '#3A0508'
+                colourFamily: Red
+                volumeMl: 18
+                container: pot
+            - name: Blackstone Void 1
+              id: warhammer/blackstone-void-1
+              category: paint
+              status: upcoming
+              statusBasis: gw-code-map
+              availability: unknown
+              role: colour
+              firstSeen: '2026-12-20'
+              productCode: '99189961266'
+              details:
+                set: Tone Pro
+                r: 0
+                g: 0
+                b: 0
+                hex: ''
+                colourGroup: Blackstone Void
+                tone: 1
+                volumeMl: 12
                 container: pot
             """);
 

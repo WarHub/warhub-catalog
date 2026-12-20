@@ -6,9 +6,9 @@ using Microsoft.Data.Sqlite;
 namespace WarHub.Catalog.Publish;
 
 /// <summary>
-/// Writes <c>dist/catalog.sqlite</c>: the published products, paints and barcode links as SQL
-/// tables, for a consumer (or a session) that wants to ask a question of the whole catalog without
-/// loading 20 MB of JSON and joining it by hand.
+/// Writes <c>dist/catalog.sqlite</c>: the published products, paints, paint brands and barcode
+/// links as SQL tables, for a consumer (or a session) that wants to ask a question of the whole
+/// catalog without loading 20 MB of JSON and joining it by hand.
 ///
 /// DERIVED OUTPUT ONLY. It is built from the same in-memory records the JSON documents were
 /// serialized from, after the link pass, and nothing in this repository reads it back -- the YAML
@@ -28,12 +28,14 @@ internal static class QueryDatabase
 {
     public const string ProductsTable = "products";
     public const string PaintsTable = "paints";
+    public const string BrandsTable = "brands";
     public const string BarcodesTable = "barcodes";
 
     public static void Write(
         string path,
         IEnumerable<ProductRecord> products,
         IEnumerable<PaintRecord> paints,
+        IEnumerable<BrandRecord> brands,
         BarcodeIndex barcodes,
         Provenance prov)
     {
@@ -72,6 +74,10 @@ internal static class QueryDatabase
             products.OrderBy(p => p.Id, StringComparer.Ordinal));
         WriteRecords(connection, transaction, PaintsTable,
             paints.OrderBy(p => p.Id, StringComparer.Ordinal));
+        // One row per paint brand with its lifecycle, keyed like paints.json's `brands`: a paint's
+        // brand key is the first segment of its id (`paints.brand` holds the display label).
+        WriteRecords(connection, transaction, BrandsTable,
+            brands.OrderBy(b => b.Key, StringComparer.Ordinal), primaryKey: "key");
 
         // barcodes.json keyed by barcode, one row per record carrying it: the index is a map to a
         // LIST, and a barcode two records share is exactly the case a consumer queries it for.
@@ -99,11 +105,12 @@ internal static class QueryDatabase
     }
 
     private static void WriteRecords<T>(
-        SqliteConnection connection, SqliteTransaction transaction, string table, IEnumerable<T> records)
+        SqliteConnection connection, SqliteTransaction transaction, string table, IEnumerable<T> records,
+        string primaryKey = "id")
     {
         IReadOnlyList<JsonPropertyInfo> columns = Columns<T>();
         string definitions = string.Join(",\n  ", columns.Select(c =>
-            $"\"{c.Name}\" {SqlType(c.PropertyType)}{(c.Name == "id" ? " PRIMARY KEY" : "")}"));
+            $"\"{c.Name}\" {SqlType(c.PropertyType)}{(c.Name == primaryKey ? " PRIMARY KEY" : "")}"));
         Execute(connection, transaction, $"CREATE TABLE {table} (\n  {definitions}\n)");
 
         using SqliteCommand insert = Prepare(connection, transaction, table, [.. columns.Select(c => c.Name)]);

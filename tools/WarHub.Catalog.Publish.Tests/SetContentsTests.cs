@@ -16,7 +16,7 @@ public sealed class SetContentsTests(PublishFixture fx) : IClassFixture<PublishF
     public void Set_contents_carries_the_same_self_describing_envelope_as_every_other_document()
     {
         JsonElement doc = Doc;
-        Assert.Equal("1.1", doc.GetProperty("schemaVersion").GetString());
+        Assert.Equal("1.2", doc.GetProperty("schemaVersion").GetString());
         Assert.Equal("set-contents", doc.GetProperty("kind").GetString());
         Assert.Equal("2026.7.4", doc.GetProperty("version").GetString());
         Assert.Equal("2026-07-04T00:00:00Z", doc.GetProperty("generatedAt").GetString());

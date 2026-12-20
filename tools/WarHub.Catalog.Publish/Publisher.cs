@@ -65,7 +65,7 @@ internal static class Publisher
         // The same records once more, as SQL tables. After the link pass, so its rows carry the
         // paintIds/productIds the JSON does; derived output, read back by nothing here.
         writer.WriteFile("catalog.sqlite", "sqlite", path => QueryDatabase.Write(
-            path, productAssembly.Records, paintAssembly.Records, barcodes, o.Prov));
+            path, productAssembly.Records, paintAssembly.Records, paintAssembly.Brands, barcodes, o.Prov));
 
         writer.CopySchemas(o.SchemaDir);
 
