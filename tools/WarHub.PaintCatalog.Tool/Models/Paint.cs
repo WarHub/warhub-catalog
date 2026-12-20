@@ -112,10 +112,10 @@ public record Paint
     public string? SupersededBy { get; init; }
 
     /// <summary>
-    /// The paints this one replaced. DERIVED from the declarations above by
-    /// <see cref="Enrichment.OverrideApplier.LinkSupersessions"/>, never hand-written. The two
-    /// directions agree only over the list that pass linked, which is not always the whole brand,
-    /// so <see cref="Reconcile.LineageInvariant"/> checks them before anything is written.
+    /// The paints this one replaced. DERIVED from the forward links by
+    /// <see cref="Reconcile.LineageLinker"/> once every brand is final, never hand-written, and
+    /// checked with the other direction by <see cref="Reconcile.LineageInvariant"/> before anything
+    /// is written.
     /// </summary>
     public List<string>? Supersedes { get; init; }
 }

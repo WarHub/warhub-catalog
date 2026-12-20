@@ -186,10 +186,11 @@ public record PaintRecord
     /// and would hide exactly the archival record this keeps reachable.
     ///
     /// The values are paint IDS (<c>brand-slug/paint-slug</c>), possibly of another brand -- a
-    /// Citadel Colour pot is superseded by its Warhammer Colour relabel. Until a linker writes ids,
-    /// OverrideApplier.LinkSupersessions still writes the same-brand <c>{Name}|{Set}</c> key of an
-    /// overrides.yaml declaration, and the publisher accepts that form as a transitional input,
-    /// resolving it within the brand.
+    /// Citadel Colour pot is superseded by its Warhammer Colour relabel.
+    /// <see cref="Reconcile.LineageLinker"/> writes them. A same-brand <c>{Name}|{Set}</c> key -- an
+    /// overrides.yaml declaration, or a value an older run stored -- is only an input it resolves to
+    /// an id; the publisher still accepts that form as a transitional input, resolving it within the
+    /// brand.
     /// </summary>
     public List<string>? Supersedes { get; init; }
     public string? SupersededBy { get; init; }

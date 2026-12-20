@@ -11,11 +11,10 @@ namespace WarHub.PaintCatalog.Tool.Reconcile;
 /// two directions agree. The publisher refuses the same faults with the same code, so a broken pair
 /// now fails the paint PR's own run instead of the publish after it merges.
 ///
-/// The check is needed because the tool does not yet guarantee agreement:
-/// <see cref="Enrichment.OverrideApplier.LinkSupersessions"/> links the records a source produced in
-/// this run, so when a superseded predecessor's upstream row disappears, the predecessor keeps its
-/// supersededBy while its fresh successor loses the back-link. Agreement holds only once lineage is
-/// linked over the whole finished brand.
+/// <see cref="LineageLinker"/> links lineage over every finished brand at once, so the two
+/// directions agree by construction on what it writes. The check stays because it is the
+/// publisher's own rule applied to everything a run hands on, the archives of a --brand run's other
+/// brands included, so a pair the publish would refuse fails the run that made it.
 ///
 /// Lineage is stated in ids, so a run checks it only once every id has passed
 /// <see cref="IdInvariant"/>. A record whose id is unusable here anyway (missing, malformed, or
