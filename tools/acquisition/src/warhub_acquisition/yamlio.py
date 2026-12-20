@@ -1,4 +1,5 @@
 """Deterministic YAML serialization: stable order, safe quoting, literal blocks."""
+import os
 import re
 import time
 from pathlib import Path
@@ -82,6 +83,27 @@ def write_yaml(path: Path, data: object) -> None:
             return
         except OSError as exc:
             if attempt == 3 or getattr(exc, "errno", None) != 22:
+                raise
+            time.sleep(1.5)
+
+
+def write_text_atomic(path: Path, text: str) -> None:
+    """Write `text` (UTF-8, LF) to `path` through a temporary file beside it and `os.replace`, so
+    the file on disk is always the old version or the new one, never a half-written one.
+
+    Retried on Errno 22 like `write_yaml`. The temporary name starts with a dot and ends `.tmp`; a
+    run killed between the two steps can leave one behind, which the next write replaces.
+    """
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(f".{path.name}.tmp")
+    for attempt in range(4):
+        try:
+            temporary.write_text(text, encoding="utf-8", newline="\n")
+            os.replace(temporary, path)
+            return
+        except OSError as exc:
+            if attempt == 3 or getattr(exc, "errno", None) != 22:
+                temporary.unlink(missing_ok=True)
                 raise
             time.sleep(1.5)
 

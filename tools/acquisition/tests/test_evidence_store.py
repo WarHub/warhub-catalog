@@ -83,12 +83,13 @@ def register_sidecar(rows: list[dict]) -> Sidecar:
 def test_a_union_sidecar_folds_rows_on_their_key_and_never_drops_one(tmp_path: Path) -> None:
     store = EvidenceStore(tmp_path)
     first = register_sidecar([
-        {"event": "insert", "unitCode": "2", "date": "2026-01-02", "workbooks": ["a.xlsx"], "description": "OLD NAME"},
-        {"event": "delete", "unitCode": "1", "date": "2026-01-01", "workbooks": ["a.xlsx"]},
+        {"event": "insert", "unitCode": "2", "date": "2026-01-02", "workbook": "a.xlsx", "description": "OLD NAME",
+         "notes": ["seen in a"]},
+        {"event": "delete", "unitCode": "1", "date": "2026-01-01", "workbook": "a.xlsx"},
     ])
     second = register_sidecar([
-        {"event": "insert", "unitCode": "2", "date": "2026-01-02", "workbooks": ["b.xlsx"], "description": "NEW NAME",
-         "ssc": "22-03"},
+        {"event": "insert", "unitCode": "2", "date": "2026-01-02", "workbook": "b.xlsx", "description": "NEW NAME",
+         "ssc": "22-03", "notes": ["seen in b"]},
     ])
 
     assert store.write_sidecar("src", "register.jsonl", first) == {"added": 2, "total": 2}
@@ -97,25 +98,25 @@ def test_a_union_sidecar_folds_rows_on_their_key_and_never_drops_one(tmp_path: P
     rows = [json.loads(line) for line in (tmp_path / "src" / "register.jsonl").read_text(encoding="utf-8").splitlines()]
     assert rows == [
         # not restated by the second run, and kept: the file is append-only
-        {"date": "2026-01-01", "event": "delete", "unitCode": "1", "workbooks": ["a.xlsx"]},
-        # first-written scalar kept, missing field filled, list unioned
-        {"date": "2026-01-02", "description": "OLD NAME", "event": "insert", "ssc": "22-03", "unitCode": "2",
-         "workbooks": ["a.xlsx", "b.xlsx"]},
+        {"date": "2026-01-01", "event": "delete", "unitCode": "1", "workbook": "a.xlsx"},
+        # first-written scalars kept (the first workbook to state the fact), missing field filled, list unioned
+        {"date": "2026-01-02", "description": "OLD NAME", "event": "insert", "notes": ["seen in a", "seen in b"],
+         "ssc": "22-03", "unitCode": "2", "workbook": "a.xlsx"},
     ]
 
 
 def test_a_union_sidecar_is_sorted_null_free_and_lf_only(tmp_path: Path) -> None:
     store = EvidenceStore(tmp_path)
     store.write_sidecar("src", "register.jsonl", register_sidecar([
-        {"event": "recode", "unitCode": "9", "date": "2026-03-09", "oldUnitCode": "8", "workbooks": ["a"]},
-        {"event": "insert", "unitCode": "10", "date": "2026-01-01", "oldUnitCode": None, "workbooks": ["a"]},
+        {"event": "recode", "unitCode": "9", "date": "2026-03-09", "oldUnitCode": "8", "workbook": "a"},
+        {"event": "insert", "unitCode": "10", "date": "2026-01-01", "oldUnitCode": None, "workbook": "a"},
     ]))
 
     raw = (tmp_path / "src" / "register.jsonl").read_bytes()
     assert b"\r\n" not in raw and raw.endswith(b"\n")
     assert raw.decode("utf-8").splitlines() == [
-        '{"date":"2026-01-01","event":"insert","unitCode":"10","workbooks":["a"]}',
-        '{"date":"2026-03-09","event":"recode","oldUnitCode":"8","unitCode":"9","workbooks":["a"]}',
+        '{"date":"2026-01-01","event":"insert","unitCode":"10","workbook":"a"}',
+        '{"date":"2026-03-09","event":"recode","oldUnitCode":"8","unitCode":"9","workbook":"a"}',
     ]  # sorted as text by `sort`; a null is never written
 
 
@@ -128,6 +129,40 @@ def test_a_union_sidecar_with_no_rows_creates_no_file_and_keeps_an_existing_one(
     before = (tmp_path / "src" / "register.jsonl").read_bytes()
     assert store.write_sidecar("src", "register.jsonl", register_sidecar([])) == {"added": 0, "total": 1}
     assert (tmp_path / "src" / "register.jsonl").read_bytes() == before
+
+
+@pytest.mark.parametrize(
+    "existing,line,message",
+    [
+        ('\ufeff{"date":"d","event":"insert","unitCode":"1"}\n', 1, "not a JSON line"),  # an editor's BOM
+        ('{"date":"d","event":"insert","unitCode":"1"}\n<<<<<<< HEAD\n', 2, "not a JSON line"),
+        ('["insert","1"]\n', 1, "not a JSON object"),
+    ],
+)
+def test_a_union_sidecar_line_the_store_cannot_read_is_refused_by_line_and_left_alone(
+    tmp_path: Path, existing: str, line: int, message: str
+) -> None:
+    store = EvidenceStore(tmp_path)
+    path = tmp_path / "src" / "register.jsonl"
+    path.parent.mkdir()
+    path.write_text(existing, encoding="utf-8")
+
+    with pytest.raises(ValueError, match=rf"register\.jsonl:{line}: {message}"):
+        store.prepare_sidecar("src", "register.jsonl", register_sidecar([{"event": "insert", "unitCode": "2",
+                                                                          "date": "d"}]))
+    assert path.read_text(encoding="utf-8") == existing
+
+
+def test_preparing_a_sidecar_writes_nothing_and_committing_writes_the_fold(tmp_path: Path) -> None:
+    store = EvidenceStore(tmp_path)
+    prepared = store.prepare_sidecar("src", "register.jsonl", register_sidecar([{"event": "insert", "unitCode": "1",
+                                                                                 "date": "d"}]))
+    assert not (tmp_path / "src").exists()
+
+    assert store.commit_sidecar(prepared) == {"added": 1, "total": 1}
+    assert (tmp_path / "src" / "register.jsonl").read_text(encoding="utf-8") == (
+        '{"date":"d","event":"insert","unitCode":"1"}\n')
+    assert sorted(p.name for p in (tmp_path / "src").iterdir()) == ["register.jsonl"]  # no temporary left
 
 
 def test_a_replace_sidecar_overwrites_its_file_below_a_comment_header(tmp_path: Path) -> None:

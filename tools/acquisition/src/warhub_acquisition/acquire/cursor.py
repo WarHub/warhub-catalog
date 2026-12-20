@@ -1,7 +1,7 @@
 """Per-source cursor: strategy-owned progress state (pages, queues, sweep bookkeeping)."""
 from pathlib import Path
 
-from warhub_acquisition.yamlio import read_yaml, write_yaml
+from warhub_acquisition.yamlio import dump_yaml, read_yaml, write_text_atomic
 
 
 class CursorStore:
@@ -19,7 +19,7 @@ class CursorStore:
         return data if isinstance(data, dict) else {}
 
     def save(self, source_id: str, cursor: dict) -> None:
-        write_yaml(self._path(source_id), _sort_keys_recursive(cursor))
+        write_text_atomic(self._path(source_id), dump_yaml(_sort_keys_recursive(cursor)))
 
 
 def _sort_keys_recursive(value: object) -> object:

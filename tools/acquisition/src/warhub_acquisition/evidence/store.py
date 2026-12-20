@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from warhub_acquisition.models.observation import Observation
-from warhub_acquisition.yamlio import dump_yaml
+from warhub_acquisition.yamlio import dump_yaml, write_text_atomic
 
 SIDECAR_MODES: tuple[str, ...] = ("union-jsonl", "replace-yaml")
 
@@ -72,6 +72,15 @@ def _fold(existing: dict, fresh: dict) -> dict:
             except TypeError:  # unhashable or unorderable items: keep order, append the unseen
                 merged[field_name] = [*merged[field_name], *(v for v in value if v not in merged[field_name])]
     return merged
+
+
+@dataclass
+class PreparedSidecar:
+    """A sidecar folded with the file already on disk, ready to write (`EvidenceStore.commit_sidecar`)."""
+
+    path: Path
+    text: str | None  # None: leave the file as it is
+    counts: dict[str, int]
 
 
 class EvidenceStore:
@@ -145,35 +154,41 @@ class EvidenceStore:
             )
             for key in sorted(observations)
         ]
-        path = self._path(source_id)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+        write_text_atomic(self._path(source_id), "\n".join(lines) + "\n")
 
-    def write_sidecar(self, source_id: str, name: str, sidecar: Sidecar) -> dict[str, int]:
-        """Write one sidecar under `<root>/<source_id>/<name>`; returns counts for the health line.
+    def prepare_sidecar(self, source_id: str, name: str, sidecar: Sidecar) -> PreparedSidecar:
+        """Fold one sidecar with the file already under `<root>/<source_id>/<name>`, writing nothing.
 
-        `union-jsonl` reports `added` (rows new to the file) and `total`; a run with no fresh rows
-        leaves an existing file untouched and creates no empty one. `replace-yaml` reports `rows`.
+        This is the step that can fail on what is ALREADY on disk -- a union file with a line that
+        is not a JSON object (a UTF-8 BOM, a merge-conflict marker) -- so the runner prepares every
+        sidecar before it writes anything, and a bad file fails the source with nothing written.
+
+        `union-jsonl` counts `added` (rows new to the file) and `total`; a run with no fresh rows
+        leaves an existing file untouched and creates no empty one. `replace-yaml` counts `rows`.
         """
         validate_sidecar(name, sidecar)
         path = self.root / source_id / name
-        path.parent.mkdir(parents=True, exist_ok=True)
         if sidecar.mode == "replace-yaml":
             text = dump_yaml(sidecar.rows)
             if sidecar.header:
                 text = "".join(f"# {line}".rstrip() + "\n" for line in sidecar.header.splitlines()) + text
-            path.write_text(text, encoding="utf-8", newline="\n")
-            return {"rows": len(sidecar.rows)}
+            return PreparedSidecar(path, text, {"rows": len(sidecar.rows)})
 
         rows: dict[tuple, dict] = {}
         if path.exists():
-            for line in path.read_text(encoding="utf-8").splitlines():
-                if line.strip():
+            for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
+                if not line.strip():
+                    continue
+                try:
                     row = json.loads(line)
-                    key = tuple(row.get(field_name) for field_name in sidecar.key)
-                    rows[key] = _fold(rows[key], row) if key in rows else row
+                except json.JSONDecodeError as exc:
+                    raise ValueError(f"{path}:{number}: not a JSON line ({exc.msg}); fix the file, then re-run") from exc
+                if not isinstance(row, dict):
+                    raise ValueError(f"{path}:{number}: not a JSON object; fix the file, then re-run")
+                key = tuple(row.get(field_name) for field_name in sidecar.key)
+                rows[key] = _fold(rows[key], row) if key in rows else row
         if not sidecar.rows:
-            return {"added": 0, "total": len(rows)}
+            return PreparedSidecar(path, None, {"added": 0, "total": len(rows)})
         added = 0
         for fresh in sidecar.rows:
             fresh = _without_nulls(fresh)
@@ -191,8 +206,17 @@ class EvidenceStore:
             )
 
         lines = [_sidecar_line(row) for row in sorted(rows.values(), key=order)]
-        path.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
-        return {"added": added, "total": len(rows)}
+        return PreparedSidecar(path, "\n".join(lines) + "\n", {"added": added, "total": len(rows)})
+
+    def commit_sidecar(self, prepared: PreparedSidecar) -> dict[str, int]:
+        """Write a prepared sidecar (atomically); returns its counts for the health line."""
+        if prepared.text is not None:
+            write_text_atomic(prepared.path, prepared.text)
+        return prepared.counts
+
+    def write_sidecar(self, source_id: str, name: str, sidecar: Sidecar) -> dict[str, int]:
+        """`prepare_sidecar` then `commit_sidecar`, for one sidecar on its own."""
+        return self.commit_sidecar(self.prepare_sidecar(source_id, name, sidecar))
 
     def load_all(self) -> dict[str, dict[str, Observation]]:
         if self.root.exists():

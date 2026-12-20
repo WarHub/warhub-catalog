@@ -267,6 +267,11 @@ def run_source(
         validate_sidecar(name, sidecar)
 
     store = EvidenceStore(paths.evidence_products)
+    # Every sidecar is folded with the file already on disk BEFORE anything is written: an
+    # existing file the store cannot read (a UTF-8 BOM, a conflict marker) must fail the source
+    # here, not after observations.jsonl has been rewritten and the rest left half-applied.
+    prepared = {name: store.prepare_sidecar(descriptor.id, name, result.sidecars[name])
+                for name in sorted(result.sidecars)}
     # An exclusion RETRACTS as well as prevents. Filtering the fresh list alone would leave a
     # previously-harvested copy sitting in observations.jsonl forever -- `save` rewrites whatever
     # `load` holds, and `mark_missed` only ever increments missStreak, so nothing else in this
@@ -286,9 +291,10 @@ def run_source(
     if result.full_sweep:
         marked_missed = store.mark_missed(descriptor.id, seen_keys)
 
+    # Observations, then sidecars, then the cursor: each file is replaced whole (`write_text_atomic`).
     store.save(descriptor.id)
-    for name in sorted(result.sidecars):
-        written = store.write_sidecar(descriptor.id, name, result.sidecars[name])
+    for name in sorted(prepared):
+        written = store.commit_sidecar(prepared[name])
         stem = name.rsplit(".", 1)[0]
         for counter, value in written.items():
             result.stats[f"sidecar_{stem}_{counter}"] = value

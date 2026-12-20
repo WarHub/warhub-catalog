@@ -456,7 +456,7 @@ def test_sidecars_are_written_beside_the_evidence_once_the_contract_passes(
         stats={"fetched": 1},
         cursor={},
         sidecars={
-            "register.jsonl": register_sidecar([{"event": "insert", "unitCode": "1", "date": "2026-07-01", "workbooks": ["a"]}]),
+            "register.jsonl": register_sidecar([{"event": "insert", "unitCode": "1", "date": "2026-07-01", "workbook": "a"}]),
             "inventory.yaml": Sidecar(rows=[{"fileName": "a.xlsx", "status": "parsed"}], mode="replace-yaml",
                                       header="generated"),
         },
@@ -468,7 +468,7 @@ def test_sidecars_are_written_beside_the_evidence_once_the_contract_passes(
 
     source_dir = paths.evidence_products / "toy-src"
     assert (source_dir / "register.jsonl").read_text(encoding="utf-8") == (
-        '{"date":"2026-07-01","event":"insert","unitCode":"1","workbooks":["a"]}\n')
+        '{"date":"2026-07-01","event":"insert","unitCode":"1","workbook":"a"}\n')
     assert (source_dir / "inventory.yaml").read_text(encoding="utf-8") == "# generated\n- fileName: a.xlsx\n  status: parsed\n"
     assert (health.stats["sidecar_register_added"], health.stats["sidecar_register_total"],
             health.stats["sidecar_inventory_rows"]) == (1, 1, 1)
@@ -482,14 +482,14 @@ def test_a_failed_contract_writes_no_sidecar_and_leaves_an_existing_one_alone(
     paths = DataPaths(tmp_path)
     existing = paths.evidence_products / "toy-src" / "register.jsonl"
     existing.parent.mkdir(parents=True)
-    existing.write_text('{"date":"2026-01-01","event":"delete","unitCode":"0","workbooks":["old"]}\n', encoding="utf-8")
+    existing.write_text('{"date":"2026-01-01","event":"delete","unitCode":"0","workbook":"old"}\n', encoding="utf-8")
     result = StrategyResult(
         observations=[obs("toy-src:a")],
         full_sweep=False,
         stats={"fetched": 1},
         cursor={},
         sidecars={
-            "register.jsonl": register_sidecar([{"event": "insert", "unitCode": "1", "date": "2026-07-01", "workbooks": ["a"]}]),
+            "register.jsonl": register_sidecar([{"event": "insert", "unitCode": "1", "date": "2026-07-01", "workbook": "a"}]),
             "inventory.yaml": Sidecar(rows=[{"fileName": "a.xlsx", "status": "parsed"}], mode="replace-yaml"),
         },
     )
@@ -498,20 +498,21 @@ def test_a_failed_contract_writes_no_sidecar_and_leaves_an_existing_one_alone(
     with pytest.raises(SourceContractError):
         run_source(descriptor(minCount=100), paths, context(tmp_path))
 
-    assert existing.read_text(encoding="utf-8") == '{"date":"2026-01-01","event":"delete","unitCode":"0","workbooks":["old"]}\n'
+    assert existing.read_text(encoding="utf-8") == '{"date":"2026-01-01","event":"delete","unitCode":"0","workbook":"old"}\n'
     assert not (paths.evidence_products / "toy-src" / "inventory.yaml").exists()
     assert not (paths.evidence_products / "toy-src" / "observations.jsonl").exists()
 
 
 def test_a_union_sidecar_accumulates_across_runs(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """A register generation that stops restating an old row must not erase it: the second run
-    adds what is new, unions `workbooks` on what it restates, and keeps the rest."""
+    adds what is new, keeps the first-written values of what it restates -- `workbook` names the
+    first register that stated the fact -- and keeps the rest."""
     paths = DataPaths(tmp_path)
     for rows in (
-        [{"event": "delete", "unitCode": "1", "date": "2022-06-13", "workbooks": ["18.05"]},
-         {"event": "insert", "unitCode": "2", "date": "2026-03-09", "workbooks": ["18.05"]}],
-        [{"event": "insert", "unitCode": "2", "date": "2026-03-09", "workbooks": ["25.09"]},
-         {"event": "insert", "unitCode": "3", "date": "2026-09-25", "workbooks": ["25.09"]}],
+        [{"event": "delete", "unitCode": "1", "date": "2022-06-13", "workbook": "18.05"},
+         {"event": "insert", "unitCode": "2", "date": "2026-03-09", "workbook": "18.05"}],
+        [{"event": "insert", "unitCode": "2", "date": "2026-03-09", "workbook": "25.09"},
+         {"event": "insert", "unitCode": "3", "date": "2026-09-25", "workbook": "25.09"}],
     ):
         result = StrategyResult(observations=[obs("toy-src:a")], full_sweep=False, stats={}, cursor={},
                                 sidecars={"register.jsonl": register_sidecar(rows)})
@@ -520,11 +521,74 @@ def test_a_union_sidecar_accumulates_across_runs(tmp_path: Path, monkeypatch: py
 
     lines = (paths.evidence_products / "toy-src" / "register.jsonl").read_text(encoding="utf-8").splitlines()
     assert lines == [
-        '{"date":"2022-06-13","event":"delete","unitCode":"1","workbooks":["18.05"]}',
-        '{"date":"2026-03-09","event":"insert","unitCode":"2","workbooks":["18.05","25.09"]}',
-        '{"date":"2026-09-25","event":"insert","unitCode":"3","workbooks":["25.09"]}',
+        '{"date":"2022-06-13","event":"delete","unitCode":"1","workbook":"18.05"}',
+        '{"date":"2026-03-09","event":"insert","unitCode":"2","workbook":"18.05"}',
+        '{"date":"2026-09-25","event":"insert","unitCode":"3","workbook":"25.09"}',
     ]
     assert (health.stats["sidecar_register_added"], health.stats["sidecar_register_total"]) == (1, 3)
+
+
+def test_an_unreadable_union_sidecar_fails_the_source_before_anything_is_written(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """REGRESSION (review, 2026-12-20). The existing union file was parsed only after
+    `store.save` had rewritten observations.jsonl, so a file the store cannot read -- here one an
+    editor saved with a UTF-8 BOM -- failed the source half-applied: new evidence, no sidecar, the
+    old cursor. Every existing sidecar is now read and folded before anything is written."""
+    paths = DataPaths(tmp_path)
+    source_dir = paths.evidence_products / "toy-src"
+    source_dir.mkdir(parents=True)
+    bad = '\ufeff{"date":"2026-01-01","event":"delete","unitCode":"0","workbook":"old"}\n'
+    (source_dir / "register.jsonl").write_text(bad, encoding="utf-8")
+    result = StrategyResult(
+        observations=[obs("toy-src:a")],
+        full_sweep=False,
+        stats={},
+        cursor={"page": 2},
+        sidecars={
+            "inventory.yaml": Sidecar(rows=[{"fileName": "a.xlsx", "status": "parsed"}], mode="replace-yaml"),
+            "register.jsonl": register_sidecar([{"event": "insert", "unitCode": "1", "date": "2026-07-01"}]),
+        },
+    )
+    register("toy-src", result, monkeypatch)
+
+    with pytest.raises(ValueError, match=r"register\.jsonl:1: not a JSON line"):
+        run_source(descriptor(minCount=1), paths, context(tmp_path))
+
+    assert (source_dir / "register.jsonl").read_text(encoding="utf-8") == bad
+    assert sorted(p.name for p in source_dir.iterdir()) == ["register.jsonl"]  # nothing else, no temp file
+
+
+def test_a_source_writes_each_file_whole_through_a_temporary_beside_it(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Observations, sidecars and the cursor are each written to a temporary file and moved into
+    place, so a write that fails leaves the previous file whole, never a truncated one."""
+    import warhub_acquisition.yamlio as yamlio
+
+    paths = DataPaths(tmp_path)
+    result = StrategyResult(observations=[obs("toy-src:a")], full_sweep=False, stats={}, cursor={},
+                            sidecars={"register.jsonl": register_sidecar(
+                                [{"event": "insert", "unitCode": "1", "date": "2026-07-01"}])})
+    register("toy-src", result, monkeypatch)
+    run_source(descriptor(minCount=1), paths, context(tmp_path))
+    source_dir = paths.evidence_products / "toy-src"
+    before = {p.name: p.read_bytes() for p in source_dir.iterdir()}
+    assert sorted(before) == ["cursor.yaml", "observations.jsonl", "register.jsonl"]
+
+    moved: list[str] = []
+
+    def refuse(src, dst):
+        moved.append(Path(src).name)
+        raise PermissionError(13, "in use", str(dst))
+
+    monkeypatch.setattr(yamlio.os, "replace", refuse)
+    result.observations = [obs("toy-src:a"), obs("toy-src:b")]
+    with pytest.raises(PermissionError):
+        run_source(descriptor(minCount=1), paths, context(tmp_path))
+
+    assert moved == [".observations.jsonl.tmp"]
+    assert {p.name: p.read_bytes() for p in source_dir.iterdir()} == before  # whole, and no temporary left
 
 
 def test_an_unwritable_sidecar_is_refused_before_any_evidence_is_written(
