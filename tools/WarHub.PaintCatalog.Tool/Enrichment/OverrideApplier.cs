@@ -148,10 +148,9 @@ public static class OverrideApplier
     ///
     /// Routed through <see cref="Apply"/> itself rather than re-implemented, so the two cannot
     /// drift: each record is mapped to the working shape, overridden, and mapped back. That round
-    /// trip is lossless except for the three fields the working shape has no home for --
-    /// <c>firstSeen</c>, <c>status</c> and <c>availability</c> -- which are carried over from the
-    /// archived record, unless the override itself changed the discontinuation, in which case
-    /// the mapper's reading of it wins, exactly as it does on the fresh path. An override that
+    /// trip is lossless (PaintRecordMapper); <c>status</c> and <c>availability</c> come back as
+    /// archived unless the override itself changed the discontinuation, in which case the
+    /// override's reading of it wins, exactly as it does on the fresh path. An override that
     /// clears a stand-in hex or corrects a name moves the record's identity key IN PLACE here;
     /// there is no fresh twin to stitch to, so no alias is needed, and the next run in which a
     /// source produces the brand matches the corrected key directly.
@@ -168,22 +167,7 @@ public static class OverrideApplier
 
         List<Paint> working = records.Select(PaintRecordMapper.ToPaint).ToList();
         IReadOnlyList<Paint> applied = LinkSupersessions(Apply(working, brandSlug, overridesPath));
-
-        var result = new List<PaintRecord>(records.Count);
-        for (int i = 0; i < records.Count; i++)
-        {
-            PaintRecord archived = records[i];
-            PaintRecord mapped = PaintRecordMapper.ToRecord(applied[i]);
-            bool discontinuationChanged = applied[i].IsDiscontinued != working[i].IsDiscontinued;
-            result.Add(mapped with
-            {
-                FirstSeen = archived.FirstSeen,
-                Status = discontinuationChanged ? mapped.Status : archived.Status,
-                Availability = discontinuationChanged ? mapped.Availability : archived.Availability,
-            });
-        }
-
-        return result;
+        return applied.Select(PaintRecordMapper.ToRecord).ToList();
     }
 
     /// <summary>

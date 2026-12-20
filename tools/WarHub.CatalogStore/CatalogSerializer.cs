@@ -22,4 +22,15 @@ public static class CatalogSerializer
             .WithNamingConvention(CamelCaseNamingConvention.Instance)
             .IgnoreUnmatchedProperties()
             .Build();
+
+    /// <summary>
+    /// For a file whose every key the model must own -- one the same tool reads AND rewrites, like
+    /// a paint brand archive: an unknown key throws (YamlException) instead of being dropped. A
+    /// lenient load of such a file is silent erasure, because the dropped key is gone from the
+    /// next write.
+    /// </summary>
+    public static IDeserializer CreateStrictDeserializer() =>
+        new DeserializerBuilder()
+            .WithNamingConvention(CamelCaseNamingConvention.Instance)
+            .Build();
 }

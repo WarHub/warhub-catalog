@@ -615,6 +615,11 @@ internal static class PaintCatalogApp
                 {
                     Brand = pending.Brand,
                     BrandSlug = brandSlug,
+                    // No source states a brand's own lifecycle, so it is carried from the archive
+                    // as loaded (the archive-only pass below keeps the whole envelope anyway).
+                    Status = loaded?.Status,
+                    RenamedOn = loaded?.RenamedOn,
+                    SucceededBy = loaded?.SucceededBy,
                     Source = pending.Source,
                     License = pending.License,
                     RetiredIds = retiredIds,
@@ -753,26 +758,6 @@ internal static class PaintCatalogApp
 
             return 0;
         });
-
-        Option<DirectoryInfo> migrateDataOption = new("--data")
-        {
-            Description = "Path to data/paints",
-            Required = true
-        };
-
-        Command migrateCommand = new("migrate", "One-time idempotent migration of data/paints to the new schema")
-        {
-            migrateDataOption,
-        };
-
-        migrateCommand.SetAction(async (parseResult, cancellationToken) =>
-        {
-            DirectoryInfo dir = parseResult.GetValue(migrateDataOption)!;
-            string date = DateTime.UtcNow.ToString("yyyy-MM-dd");
-            return await WarHub.PaintCatalog.Tool.Migration.PaintMigrator.MigrateAsync(dir.FullName, date, cancellationToken);
-        });
-
-        rootCommand.Add(migrateCommand);
 
         return await rootCommand.Parse(args).InvokeAsync();
     }

@@ -2,6 +2,7 @@ using WarHub.CatalogStore;
 using WarHub.CatalogStore.Reconcile;
 using WarHub.PaintCatalog.Tool.Models;
 using WarHub.PaintCatalog.Tool.Reconcile;
+using YamlDotNet.Core;
 
 namespace WarHub.PaintCatalog.Tool.Output;
 
@@ -33,12 +34,26 @@ public static class BrandArchiveWriter
     /// The whole envelope, brand display name included -- what a run needs to classify the
     /// records of a brand it did not produce (PaintCatalogApp's archive-only pass). Null when
     /// the file is absent.
+    ///
+    /// STRICT: a key the model has no property for throws, naming the file. This tool rewrites
+    /// every file it loads, so a key it silently skipped here would be erased by the next write --
+    /// the trap every new archive field fell into before the loader refused it.
     /// </summary>
+    /// <exception cref="InvalidDataException">The file holds a key the archive model does not know.</exception>
     public static async Task<BrandArchive?> LoadArchiveAsync(string filePath, CancellationToken ct = default)
     {
         if (!File.Exists(filePath))
             return null;
         string yaml = await File.ReadAllTextAsync(filePath, ct);
-        return CatalogSerializer.CreateDeserializer().Deserialize<BrandArchive>(yaml);
+        try
+        {
+            return CatalogSerializer.CreateStrictDeserializer().Deserialize<BrandArchive>(yaml);
+        }
+        catch (YamlException ex)
+        {
+            throw new InvalidDataException(
+                $"{filePath}: {ex.Message} -- the archive model has no home for this key, and "
+                + "loading past it would erase it on the next write.", ex);
+        }
     }
 }

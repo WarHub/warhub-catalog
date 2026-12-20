@@ -2,36 +2,51 @@ using WarHub.PaintCatalog.Tool.Models;
 
 namespace WarHub.PaintCatalog.Tool.Reconcile;
 
-/// <summary>Builds the archival <see cref="PaintRecord"/> from the flat working <see cref="Paint"/>.</summary>
+/// <summary>
+/// Converts between the archival <see cref="PaintRecord"/> and the flat working <see cref="Paint"/>.
+///
+/// LOSSLESS IN BOTH DIRECTIONS, for every field (PaintRecordMapperTests checks it by reflection,
+/// so a field added to one shape and not the other fails a test instead of being erased).
+/// OverrideApplier.ApplyToArchived maps every unseen and archive-only record to the working shape
+/// and back on every run; the equivalence pass reads the archive through <see cref="ToPaint"/>.
+///
+/// The working shape keeps one field of its own: <see cref="Paint.IsDiscontinued"/>, the only
+/// status a source or an override states. <see cref="ToPaint"/> derives it from the record's
+/// status, and <see cref="ToRecord"/> keeps the carried status while the two agree; see there.
+/// </summary>
 public static class PaintRecordMapper
 {
-    /// <summary>
-    /// The reverse: the flat working shape from an archival record. Added 2026-08-07 so the
-    /// equivalence pass can run on what was actually ARCHIVED rather than on the pre-reconciliation
-    /// working list -- `retract:` removes records only from the reconciler's output, so an
-    /// equivalence file built from the working list names paints the archive no longer contains.
-    /// Re-measured 2026-08-11 across that retraction, joining (brandSlug, name, set, productCode):
-    /// 204 dangling sources and 933 dangling match rows. The 405 and 1,855 this quoted before are
-    /// the same join read through the unquoted `productCode` scalars 3539f4e fixed, inflated by
-    /// exactly the 201 false sources YamlCatalogWriter.cs names; a second full run reproduced them
-    /// because the bias is systematic, not because they were real. Both are 0 at 8,461 records.
-    ///
-    /// Lossy ON PURPOSE, and only in fields equivalence does not read: `Status`/`Availability`
-    /// collapse back into <see cref="Paint.IsDiscontinued"/>, and `FirstSeen` has no home on the
-    /// working shape. CIEDE2000 matching reads brand, name, set, code and hex, all of which survive.
-    /// </summary>
+    /// <summary>The statuses <see cref="Paint.IsDiscontinued"/> reads as "not on sale".</summary>
+    public static bool CountsAsDiscontinued(string? status) =>
+        status is "discontinued" or "suspected-discontinued";
+
     public static Paint ToPaint(PaintRecord r) => new()
     {
         Name = r.Name,
         Id = r.Id,
+        Category = r.Category,
+        Status = r.Status,
+        StatusBasis = r.StatusBasis,
+        StatusDate = r.StatusDate,
+        Availability = r.Availability,
+        FirstSeen = r.FirstSeen,
+        Introduced = r.Introduced,
+        ReleaseKey = r.ReleaseKey,
+        Lineage = r.Lineage,
+        FormerNames = Copy(r.FormerNames),
+        Skus = Copy(r.Skus),
         Set = r.Details.Set,
         R = r.Details.R,
         G = r.Details.G,
         B = r.Details.B,
         Hex = r.Details.Hex,
+        Gradient = r.Details.Gradient,
+        ColourFamily = r.Details.ColourFamily,
+        ColourGroup = r.Details.ColourGroup,
+        Tone = r.Details.Tone,
         ProductCode = r.ProductCode,
         Ean = r.Ean,
-        AdditionalEans = r.AdditionalEans is { Count: > 0 } extra ? [.. extra] : null,
+        AdditionalEans = Copy(r.AdditionalEans),
         ImageUrl = r.ImageUrl,
         PriceGbp = r.PriceGbp,
         PriceUsd = r.PriceUsd,
@@ -42,47 +57,76 @@ public static class PaintRecordMapper
         Packaging = r.Details.Container,
         Type = r.Details.Type,
         Finish = r.Details.Finish,
-        Supersedes = r.Supersedes ?? [],
+        Supersedes = Copy(r.Supersedes),
         SupersededBy = r.SupersededBy,
         SoldSeparately = r.SoldSeparately,
         Colourless = r.Colourless,
         Role = r.Role,
-        IsDiscontinued = r.Status is "discontinued" or "suspected-discontinued",
+        IsDiscontinued = CountsAsDiscontinued(r.Status),
     };
 
-    public static PaintRecord ToRecord(Paint p) => new()
+    /// <summary>
+    /// The archival record. Status and availability: a fresh paint carries none, so both derive
+    /// from <see cref="Paint.IsDiscontinued"/> (<c>discontinued</c>/<c>out_of_stock</c> or
+    /// <c>current</c>/<c>unknown</c>). An archived paint carries both, and they are kept while the
+    /// flag still agrees with the status; when it does not, an override flipped the flag, and the
+    /// flag wins exactly as it does on the fresh path. <c>firstSeen</c> is carried; the reconciler
+    /// stamps it on an insert, so a fresh paint's null stays null.
+    /// </summary>
+    public static PaintRecord ToRecord(Paint p)
     {
-        Name = p.Name,
-        Id = p.Id,
-        Category = "paint",
-        Status = p.IsDiscontinued ? "discontinued" : "current",
-        Availability = p.IsDiscontinued ? "out_of_stock" : "unknown",
-        FirstSeen = null, // reconciler stamps write-once firstSeen
-        ProductCode = p.ProductCode,
-        Ean = p.Ean,
-        AdditionalEans = p.AdditionalEans is { Count: > 0 } extra ? [.. extra] : null,
-        ImageUrl = p.ImageUrl,
-        PriceGbp = p.PriceGbp,
-        PriceUsd = p.PriceUsd,
-        PriceEur = p.PriceEur,
-        PriceCad = p.PriceCad,
-        Supersedes = p.Supersedes is { Count: > 0 } predecessors ? predecessors : null,
-        SupersededBy = p.SupersededBy,
-        SoldSeparately = p.SoldSeparately,
-        Colourless = p.Colourless,
-        Role = p.Role,
-        Details = new PaintDetails
+        bool carried = p.Status is not null && CountsAsDiscontinued(p.Status) == p.IsDiscontinued;
+        return new PaintRecord
         {
-            Set = p.Set,
-            R = p.R,
-            G = p.G,
-            B = p.B,
-            Hex = p.Hex,
-            VolumeMl = p.VolumeMl,
-            WeightG = p.WeightG,
-            Container = p.Packaging,
-            Type = p.Type,
-            Finish = p.Finish,
-        },
-    };
+            Name = p.Name,
+            Id = p.Id,
+            Category = p.Category,
+            Status = carried ? p.Status! : p.IsDiscontinued ? "discontinued" : "current",
+            StatusBasis = p.StatusBasis,
+            StatusDate = p.StatusDate,
+            Availability = carried && p.Availability is not null
+                ? p.Availability
+                : p.IsDiscontinued ? "out_of_stock" : "unknown",
+            SoldSeparately = p.SoldSeparately,
+            Colourless = p.Colourless,
+            Role = p.Role,
+            FirstSeen = p.FirstSeen,
+            Introduced = p.Introduced,
+            ReleaseKey = p.ReleaseKey,
+            Lineage = p.Lineage,
+            FormerNames = Copy(p.FormerNames),
+            ProductCode = p.ProductCode,
+            Ean = p.Ean,
+            AdditionalEans = Copy(p.AdditionalEans),
+            Skus = Copy(p.Skus),
+            ImageUrl = p.ImageUrl,
+            PriceGbp = p.PriceGbp,
+            PriceUsd = p.PriceUsd,
+            PriceEur = p.PriceEur,
+            PriceCad = p.PriceCad,
+            Supersedes = Copy(p.Supersedes),
+            SupersededBy = p.SupersededBy,
+            Details = new PaintDetails
+            {
+                Set = p.Set,
+                R = p.R,
+                G = p.G,
+                B = p.B,
+                Hex = p.Hex,
+                Gradient = p.Gradient,
+                ColourFamily = p.ColourFamily,
+                ColourGroup = p.ColourGroup,
+                Tone = p.Tone,
+                VolumeMl = p.VolumeMl,
+                WeightG = p.WeightG,
+                Container = p.Packaging,
+                Type = p.Type,
+                Finish = p.Finish,
+            },
+        };
+    }
+
+    // Lists are copied so the two shapes never share one, and an empty list becomes null: the
+    // archive's rule is "never empty", so the key is omitted rather than written as [].
+    private static List<T>? Copy<T>(List<T>? list) => list is { Count: > 0 } ? [.. list] : null;
 }

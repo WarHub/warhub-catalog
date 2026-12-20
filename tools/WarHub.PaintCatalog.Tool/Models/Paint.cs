@@ -12,6 +12,35 @@ public record Paint
     /// stored id intact.
     /// </summary>
     public string? Id { get; init; }
+
+    // ---- ARCHIVAL FIELDS. Every PaintRecord field has a home here, so the record -> working shape
+    // -> record round trip that OverrideApplier.ApplyToArchived runs on every unseen and
+    // archive-only record, every run, loses nothing (PaintRecordMapperTests proves it by
+    // reflection). A field missing from this shape was silently erased from those records. The
+    // classic sources produce none of these; each is documented on PaintRecord.
+
+    /// <summary>Constant "paint" for this catalog.</summary>
+    public string Category { get; init; } = "paint";
+    /// <summary>
+    /// The archived lifecycle value; null on a fresh paint, whose status a source states only
+    /// through <see cref="IsDiscontinued"/>. See PaintRecordMapper.ToRecord for how they combine.
+    /// </summary>
+    public string? Status { get; init; }
+    public string? StatusBasis { get; init; }
+    public string? StatusDate { get; init; }
+    /// <summary>The archived availability; null on a fresh paint (see <see cref="Status"/>).</summary>
+    public string? Availability { get; init; }
+    /// <summary>Stamped by the reconciler on insert; never set by a source.</summary>
+    public string? FirstSeen { get; init; }
+    public string? Introduced { get; init; }
+    public string? ReleaseKey { get; init; }
+    public string? Lineage { get; init; }
+    public List<string>? FormerNames { get; init; }
+    public List<PaintSku>? Skus { get; init; }
+    public PaintGradient? Gradient { get; init; }
+    public string? ColourFamily { get; init; }
+    public string? ColourGroup { get; init; }
+    public int? Tone { get; init; }
     public string? ProductCode { get; init; }
     public required string Set { get; init; }
     public required int R { get; init; }
@@ -70,14 +99,15 @@ public record Paint
     public decimal? PriceCad { get; init; }
 
     /// <summary>
-    /// The <c>{Name}|{Set}</c> identity of the paint that REPLACED this one (a reformulation into
-    /// another range). Maintainer-declared in overrides.yaml; the single declared direction.
+    /// The paint that REPLACED this one (see PaintRecord.SupersededBy): an id once one is stored,
+    /// and on the way from overrides.yaml the same-brand <c>{Name}|{Set}</c> key a maintainer
+    /// declared there; the single declared direction.
     /// </summary>
     public string? SupersededBy { get; init; }
 
     /// <summary>
-    /// The <c>{Name}|{Set}</c> identities this paint replaced. DERIVED from the declarations above
-    /// by <see cref="Enrichment.OverrideApplier.LinkSupersessions"/> — never hand-written, so the
+    /// The paints this one replaced. DERIVED from the declarations above by
+    /// <see cref="Enrichment.OverrideApplier.LinkSupersessions"/> — never hand-written, so the
     /// two directions cannot drift apart.
     /// </summary>
     public List<string>? Supersedes { get; init; }

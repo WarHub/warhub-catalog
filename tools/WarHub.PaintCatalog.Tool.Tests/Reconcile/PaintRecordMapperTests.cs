@@ -87,6 +87,102 @@ public class PaintRecordMapperTests
         Assert.Null(PaintRecordMapper.ToRecord(P()).Id);   // no source produces one
     }
 
+    /// <summary>
+    /// THE MAPPER IS LOSSLESS, BY REFLECTION: every property of the record (and of its details,
+    /// SKUs and gradient) is given a value, mapped to the working shape and back, and must come
+    /// back identical. A field added to PaintRecord and not to Paint and the mapper fails here --
+    /// it used to be erased silently from every unseen and archive-only record, every run
+    /// (OverrideApplier.ApplyToArchived).
+    /// </summary>
+    [Fact]
+    public void RecordToPaintToRecord_IsLossless_ForEveryField()
+    {
+        var record = (PaintRecord)Populate(typeof(PaintRecord), "r");
+        AssertEveryPropertySet(record);
+
+        Assert.Equal(Yaml(record), Yaml(PaintRecordMapper.ToRecord(PaintRecordMapper.ToPaint(record))));
+
+        // ...whatever the status: the flag the working shape derives always agrees on the way back.
+        foreach (string status in new[] { "current", "upcoming", "suspected-discontinued", "discontinued" })
+        {
+            PaintRecord r = record with { Status = status };
+            Assert.Equal(Yaml(r), Yaml(PaintRecordMapper.ToRecord(PaintRecordMapper.ToPaint(r))));
+        }
+    }
+
+    [Fact]
+    public void PaintToRecordToPaint_IsLossless_ForEveryField()
+    {
+        // A status the flag agrees with: the one combination a working paint can carry both of
+        // without one overruling the other (see the next test).
+        var paint = (Paint)Populate(typeof(Paint), "p") with { Status = "discontinued", IsDiscontinued = true };
+        AssertEveryPropertySet(paint);
+
+        Assert.Equal(Yaml(paint), Yaml(PaintRecordMapper.ToPaint(PaintRecordMapper.ToRecord(paint))));
+    }
+
+    [Fact]
+    public void ToRecord_KeepsTheCarriedStatus_UnlessTheFlagWasFlipped()
+    {
+        Paint archived = PaintRecordMapper.ToPaint(PaintRecordMapper.ToRecord(P()) with
+        {
+            Status = "suspected-discontinued", Availability = "unknown", StatusBasis = "gw-storefront",
+        });
+        Assert.True(archived.IsDiscontinued);
+
+        // Untouched: the archived status and availability come back as they were.
+        PaintRecord kept = PaintRecordMapper.ToRecord(archived);
+        Assert.Equal(("suspected-discontinued", "unknown"), (kept.Status, kept.Availability));
+
+        // An override cleared the flag: the flag wins, exactly as on the fresh path.
+        PaintRecord flipped = PaintRecordMapper.ToRecord(archived with { IsDiscontinued = false });
+        Assert.Equal(("current", "unknown"), (flipped.Status, flipped.Availability));
+
+        // And the other way round.
+        PaintRecord ended = PaintRecordMapper.ToRecord(archived with { Status = "current", IsDiscontinued = true });
+        Assert.Equal(("discontinued", "out_of_stock"), (ended.Status, ended.Availability));
+    }
+
+    private static string Yaml(object value) => WarHub.CatalogStore.CatalogSerializer.CreateSerializer().Serialize(value);
+
+    private static object Populate(Type type, string path)
+    {
+        object instance = Activator.CreateInstance(type)!;
+        foreach (System.Reflection.PropertyInfo property in type.GetProperties())
+            property.SetValue(instance, Sample(property.PropertyType, $"{path}.{property.Name}"));
+        return instance;
+    }
+
+    private static object Sample(Type type, string path)
+    {
+        Type t = Nullable.GetUnderlyingType(type) ?? type;
+        int n = path.Sum(c => c) % 900 + 100;
+        if (t == typeof(string)) return path;
+        if (t == typeof(int)) return n;
+        if (t == typeof(double)) return n / 1000.0;
+        if (t == typeof(decimal)) return n / 100m;
+        if (t == typeof(bool)) return true;
+        if (t.IsGenericType && t.GetGenericTypeDefinition() == typeof(List<>))
+        {
+            var list = (System.Collections.IList)Activator.CreateInstance(t)!;
+            list.Add(Sample(t.GetGenericArguments()[0], path + "[0]"));
+            list.Add(Sample(t.GetGenericArguments()[0], path + "[1]"));
+            return list;
+        }
+        return Populate(t, path);
+    }
+
+    private static void AssertEveryPropertySet(object value)
+    {
+        foreach (System.Reflection.PropertyInfo property in value.GetType().GetProperties())
+        {
+            object? v = property.GetValue(value);
+            Assert.True(v is not null, $"{value.GetType().Name}.{property.Name} was not populated");
+            if (v is PaintDetails or PaintGradient)
+                AssertEveryPropertySet(v);
+        }
+    }
+
     [Fact]
     public void ToRecord_EmptyLineageAndPrice_StayNull_SoTheKeysAreOmitted()
     {

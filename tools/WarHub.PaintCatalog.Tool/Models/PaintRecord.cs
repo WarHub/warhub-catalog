@@ -22,8 +22,23 @@ public record PaintRecord
     public string? Id { get; init; }
     /// <summary>Constant "paint" for this catalog.</summary>
     public required string Category { get; init; }
-    /// <summary>Archival lifecycle: current | suspected-discontinued | discontinued | delisted.</summary>
+    /// <summary>
+    /// Archival lifecycle: <c>current | upcoming | suspected-discontinued | discontinued</c>. The
+    /// publisher refuses any other value.
+    /// </summary>
     public required string Status { get; init; }
+    /// <summary>
+    /// WHAT DECIDED <see cref="Status"/>, for a brand whose status comes from manufacturer
+    /// evidence (a GW roster): <c>gw-storefront | gw-register | gw-trade | gw-code-map |
+    /// superseded | absent-from-gw-storefront | override</c>. Null on every other brand, whose
+    /// status is the liveness ledger's and has no single basis to name.
+    /// </summary>
+    public string? StatusBasis { get; init; }
+    /// <summary>
+    /// <c>YYYY-MM-DD</c>: when the evidence behind <see cref="Status"/> took effect (the withdrawal,
+    /// the last storefront sighting). Omitted when unknown; null wherever StatusBasis is.
+    /// </summary>
+    public string? StatusDate { get; init; }
     /// <summary>Volatile purchasability: in_stock | out_of_stock | pre_order | limited | unknown.</summary>
     public required string Availability { get; init; }
     /// <summary>
@@ -103,6 +118,29 @@ public record PaintRecord
 
     /// <summary>Write-once, immutable.</summary>
     public string? FirstSeen { get; init; }
+    /// <summary>
+    /// <c>YYYY-MM-DD</c> the manufacturer put this release on sale, from its own evidence (the
+    /// earliest trade-register insert of any of its SKUs). Not <see cref="FirstSeen"/>, which is
+    /// when this archive first saw the record; omitted when no evidence dates it.
+    /// </summary>
+    public string? Introduced { get; init; }
+    /// <summary>
+    /// The roster's key for ONE RELEASE of a colour (a brand label, range and pot size), e.g.
+    /// <c>gw:29-67/contrast/18ml</c>. Archive-only: it ties the record to its roster row and is
+    /// never published.
+    /// </summary>
+    public string? ReleaseKey { get; init; }
+    /// <summary>
+    /// The manufacturer's identity of the COLOUR across its releases, e.g. GW's SSC <c>gw:29-67</c>:
+    /// every release of Baal Red, under either brand label and in any pot size, shares it. Published,
+    /// so a consumer can tell that two records are one paint.
+    /// </summary>
+    public string? Lineage { get; init; }
+    /// <summary>
+    /// Earlier spellings of <see cref="Name"/> for this same release (a name-only rename is not a
+    /// new release). Null, never empty, while there are none.
+    /// </summary>
+    public List<string>? FormerNames { get; init; }
     public string? ProductCode { get; init; }
     public string? Ean { get; init; }
     /// <summary>
@@ -121,6 +159,14 @@ public record PaintRecord
     /// added to this archival record must be round-trip tested, not just written.
     /// </summary>
     public List<string>? AdditionalEans { get; init; }
+    /// <summary>
+    /// The trade codes this release has been sold under -- regional variants and re-codes of the
+    /// SAME pot, which is why they are history on one record rather than records of their own.
+    /// Sorted by code; null, never empty, when the brand has no SKU evidence. Every SKU barcode is
+    /// also in <see cref="Ean"/> or <see cref="AdditionalEans"/>, the two fields barcode lookups
+    /// read.
+    /// </summary>
+    public List<PaintSku>? Skus { get; init; }
     public string? ImageUrl { get; init; }
     /// <summary>
     /// Manufacturer list price per currency, from the trade bridge or a hand override. Note that
@@ -132,13 +178,18 @@ public record PaintRecord
     public decimal? PriceEur { get; init; }
     public decimal? PriceCad { get; init; }
     /// <summary>
-    /// Archival lineage between two paint identities for the same colour (a reformulation moved
-    /// into another range). BOTH records are kept: the retired one keeps its own set/volume/code
-    /// and points forward with <see cref="SupersededBy"/>, the replacement lists its predecessors
-    /// in <see cref="Supersedes"/>. Stored as the <c>{Name}|{Set}</c> cross-reference key used
-    /// everywhere else in this tool; the publisher resolves it to a published id. Mirrors
-    /// ProductRecord: the relation is deliberately NOT encoded in <see cref="Status"/>, which every
-    /// consumer filters on and would hide exactly the archival record this keeps reachable.
+    /// Archival lineage between two releases of the same colour (a reformulation moved into another
+    /// range, a pot resize, a relabel under a new brand). BOTH records are kept: the retired one
+    /// keeps its own set/volume/code and points forward with <see cref="SupersededBy"/>, the
+    /// replacement lists its predecessors in <see cref="Supersedes"/>. Mirrors ProductRecord: the
+    /// relation is deliberately NOT encoded in <see cref="Status"/>, which every consumer filters on
+    /// and would hide exactly the archival record this keeps reachable.
+    ///
+    /// The values are paint IDS (<c>brand-slug/paint-slug</c>), possibly of another brand -- a
+    /// Citadel Colour pot is superseded by its Warhammer Colour relabel. Until a linker writes ids,
+    /// OverrideApplier.LinkSupersessions still writes the same-brand <c>{Name}|{Set}</c> key of an
+    /// overrides.yaml declaration, and the publisher accepts that form as a transitional input,
+    /// resolving it within the brand.
     /// </summary>
     public List<string>? Supersedes { get; init; }
     public string? SupersededBy { get; init; }
@@ -153,6 +204,21 @@ public record PaintDetails
     public required int G { get; init; }
     public required int B { get; init; }
     public required string Hex { get; init; }
+    /// <summary>
+    /// The colour as a gradient, for a paint the manufacturer shows as one (a Contrast or Shade
+    /// tile): stops along one axis of the swatch. <see cref="Hex"/> stays the single
+    /// representative colour that equivalence matching reads.
+    /// </summary>
+    public PaintGradient? Gradient { get; init; }
+    /// <summary>The manufacturer's colour family for the paint (GW's <c>Red</c>, <c>Blue</c>, ...).</summary>
+    public string? ColourFamily { get; init; }
+    /// <summary>
+    /// The manufacturer's named group of graded tones this paint belongs to (a Tone Pro colour
+    /// group); <see cref="Tone"/> places it within the group.
+    /// </summary>
+    public string? ColourGroup { get; init; }
+    /// <summary>Position within <see cref="ColourGroup"/>: 1 is the darkest (Tone Pro runs 1-5).</summary>
+    public int? Tone { get; init; }
     public int? VolumeMl { get; init; }
     /// <summary>
     /// NET CONTENTS in grams, for the products sold by mass rather than by volume -- not the
@@ -180,11 +246,58 @@ public record PaintDetails
     public string? Finish { get; init; }
 }
 
+/// <summary>One trade code a release is sold under. See <see cref="PaintRecord.Skus"/>.</summary>
+public record PaintSku
+{
+    public required string Code { get; init; }
+    public string? Ean { get; init; }
+    /// <summary>
+    /// The trade region of a regionally split code (<c>ROW</c>, <c>JUC</c>, <c>ROE</c>); omitted for
+    /// a code sold everywhere.
+    /// </summary>
+    public string? Region { get; init; }
+    /// <summary><c>YYYY-MM-DD</c> the code first went on sale, from the manufacturer's register.</summary>
+    public string? Introduced { get; init; }
+    /// <summary><c>YYYY-MM-DD</c> the code was withdrawn or re-coded away.</summary>
+    public string? Withdrawn { get; init; }
+}
+
+/// <summary>A colour gradient along one axis of a swatch. See <see cref="PaintDetails.Gradient"/>.</summary>
+public record PaintGradient
+{
+    /// <summary><c>horizontal | vertical</c>.</summary>
+    public required string Axis { get; init; }
+    /// <summary>At least two, in increasing <see cref="GradientStop.Pos"/>.</summary>
+    public required List<GradientStop> Stops { get; init; }
+}
+
+/// <summary>One stop of a <see cref="PaintGradient"/>.</summary>
+public record GradientStop
+{
+    /// <summary>Position along the axis, 0 to 1, rounded to 3 decimal places by whoever measures it.</summary>
+    public required double Pos { get; init; }
+    /// <summary><c>#rrggbb</c>.</summary>
+    public required string Hex { get; init; }
+}
+
 /// <summary>Per-brand archival file envelope. No derived counts (recomputed at publish).</summary>
 public record BrandArchive
 {
     public required string Brand { get; init; }
     public required string BrandSlug { get; init; }
+    /// <summary>
+    /// <c>former</c> for a brand label the manufacturer has retired, null for a current one. A
+    /// former brand keeps its records and their ids: they are the archive of what was sold under
+    /// that label.
+    /// </summary>
+    public string? Status { get; init; }
+    /// <summary><c>YYYY-MM-DD</c> the label was retired. Set exactly when <see cref="Status"/> is <c>former</c>.</summary>
+    public string? RenamedOn { get; init; }
+    /// <summary>
+    /// The slug of the brand that replaced this one. Set exactly when <see cref="Status"/> is
+    /// <c>former</c>; the successor's predecessors are derived from it, never stored.
+    /// </summary>
+    public string? SucceededBy { get; init; }
     public string Source { get; init; } = "Arcturus5404/miniature-paints";
     public string License { get; init; } = "MIT";
     /// <summary>

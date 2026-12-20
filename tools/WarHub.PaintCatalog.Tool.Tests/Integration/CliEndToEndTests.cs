@@ -680,6 +680,81 @@ public class CliEndToEndTests
         }
     }
 
+    /// <summary>
+    /// A brand's own lifecycle (former, renamed on, succeeded by) survives a run, both for a brand
+    /// a source produced -- whose envelope the run rebuilds -- and for an archive-only brand. No
+    /// source states it, so a run that dropped it would erase it for good.
+    /// </summary>
+    [Fact]
+    public async Task RunAsync_KeepsTheBrandLifecycle_OnProducedAndArchiveOnlyBrands()
+    {
+        string root = Path.Combine(Path.GetTempPath(), $"paint-cli-brand-{Guid.NewGuid():N}");
+        string srcDir = Path.Combine(root, "src");
+        string outDir = Path.Combine(root, "out");
+        Directory.CreateDirectory(srcDir);
+        Directory.CreateDirectory(Path.Combine(outDir, "brands"));
+        const string Lifecycle = "status: former\nrenamedOn: '2026-03-06'\nsucceededBy: warhammer-colour\n";
+
+        try
+        {
+            await File.WriteAllTextAsync(Path.Combine(srcDir, "Vallejo.md"), VallejoSample, TestContext.Current.CancellationToken);
+            Assert.Equal(0, await PaintCatalogApp.RunAsync(["--source", srcDir, "--output", outDir]));
+
+            string vallejoFile = Path.Combine(outDir, "brands", "vallejo.yaml");
+            string vallejo = (await File.ReadAllTextAsync(vallejoFile, TestContext.Current.CancellationToken)).Replace("\r\n", "\n");
+            await File.WriteAllTextAsync(vallejoFile, vallejo.Replace("brandSlug: vallejo\n", "brandSlug: vallejo\n" + Lifecycle), TestContext.Current.CancellationToken);
+            await File.WriteAllTextAsync(Path.Combine(outDir, "brands", "tamiya.yaml"),
+                TamiyaArchive(clearIsFlagged: true).Replace("brandSlug: tamiya\n", "brandSlug: tamiya\n" + Lifecycle), TestContext.Current.CancellationToken);
+
+            Assert.Equal(0, await PaintCatalogApp.RunAsync(["--source", srcDir, "--output", outDir]));
+
+            foreach (string slug in new[] { "vallejo", "tamiya" })
+            {
+                BrandArchive archive = await Archive(outDir, slug);
+                Assert.Equal(("former", "2026-03-06", "warhammer-colour"), (archive.Status, archive.RenamedOn, archive.SucceededBy));
+            }
+            Assert.Contains("brandSlug: vallejo\n" + Lifecycle,
+                (await File.ReadAllTextAsync(vallejoFile, TestContext.Current.CancellationToken)).Replace("\r\n", "\n"));
+        }
+        finally
+        {
+            if (Directory.Exists(root))
+                Directory.Delete(root, recursive: true);
+        }
+    }
+
+    /// <summary>
+    /// The strict loader through the CLI: an archive key the model does not know stops the run
+    /// before anything is written, instead of being erased by the rewrite.
+    /// </summary>
+    [Fact]
+    public async Task RunAsync_AnUnknownArchiveKey_FailsTheRunAndWritesNothing()
+    {
+        string root = Path.Combine(Path.GetTempPath(), $"paint-cli-strict-{Guid.NewGuid():N}");
+        string srcDir = Path.Combine(root, "src");
+        string outDir = Path.Combine(root, "out");
+        string tamiyaFile = Path.Combine(outDir, "brands", "tamiya.yaml");
+        Directory.CreateDirectory(srcDir);
+        Directory.CreateDirectory(Path.Combine(outDir, "brands"));
+
+        try
+        {
+            await File.WriteAllTextAsync(Path.Combine(srcDir, "Vallejo.md"), VallejoSample, TestContext.Current.CancellationToken);
+            string tamiya = TamiyaArchive(clearIsFlagged: true).Replace("- name: Clear\n", "- name: Clear\n  shade: glossy\n");
+            await File.WriteAllTextAsync(tamiyaFile, tamiya, TestContext.Current.CancellationToken);
+
+            Assert.NotEqual(0, await PaintCatalogApp.RunAsync(["--source", srcDir, "--output", outDir]));
+
+            Assert.False(File.Exists(Path.Combine(outDir, "brands", "vallejo.yaml")), "a brand file was written despite the failed load");
+            Assert.Equal(tamiya, await File.ReadAllTextAsync(tamiyaFile, TestContext.Current.CancellationToken));
+        }
+        finally
+        {
+            if (Directory.Exists(root))
+                Directory.Delete(root, recursive: true);
+        }
+    }
+
     /// <summary>The value of a top-level or details key of the named paint in a written brand archive.</summary>
     private static string? FieldOf(string brandYaml, string paintName, string key)
     {
