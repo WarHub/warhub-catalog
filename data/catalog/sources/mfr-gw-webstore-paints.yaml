@@ -25,8 +25,8 @@ politeness:
   # 2s spacing. Two different hosts are touched and the slower one sets the pace: the roster is
   # ONE Algolia POST (a facet census and every paint hit, mfr-gw-algolia's index and key), but
   # each _next/data detail pulls 417-456 KB off GW's own edge (three records measured
-  # 2026-12-19). Run weekly by catalog-acquire.yml in a group of its own with a detail budget;
-  # by hand, ALWAYS pass --budget: an unbudgeted first run fetches all 477 details, about 200 MB.
+  # 2026-12-19). It runs weekly, in a catalog-acquire.yml group of its own; by hand, ALWAYS pass
+  # --budget: an unbudgeted first run fetches all 477 details, about 200 MB.
   # The roster is never budgeted: even --budget 0 observes the whole population, and is a full
   # sweep, because liveness comes from the roster alone. Details add launch dates, spray can
   # sizes and the spec-line pot sizes; each is fetched once and again only when its listing

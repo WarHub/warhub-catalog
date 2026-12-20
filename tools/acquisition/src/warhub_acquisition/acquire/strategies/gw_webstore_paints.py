@@ -7,8 +7,7 @@ tone of each pot. GW's trade workbooks (`mfr-gw-trade`) carry the codes, barcode
 register events; this source carries the shop window. `scripts/gen_gw_paint_roster.py` reads
 both to write the GW paint rosters (`data/paints/rosters/`): it takes names, colour families,
 Tone Pro group/tone, volumes and tiles from here, and reads `missStreak` as "is GW still
-listing it". The source runs weekly in catalog-acquire.yml, in a group of its own with a detail
-budget.
+listing it". It runs weekly, in a catalog-acquire.yml group of its own.
 
 ## Two phases, deliberately asymmetric in cost
 
