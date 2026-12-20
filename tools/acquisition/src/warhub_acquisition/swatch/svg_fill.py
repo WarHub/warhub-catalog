@@ -17,19 +17,30 @@ one it uses, and it ships an empty `linearGradient` that nothing references. Onl
 element clipped by `url(#pot)` or `url(#spray)` count, and each shape's fill is resolved the way a
 renderer would: its own `fill` (attribute or inline `style`), else the nearest ancestor's. An empty
 attribute (`fill=""` on the group above) is invalid SVG and therefore inherits, as browsers do.
+Content that is never painted where it stands -- inside `<defs>`, `<symbol>`, `<clipPath>`,
+`<mask>`, `<pattern>`, `<marker>`, a gradient or a `<filter>` -- is not part of the tile: a clip
+group or a shape inside one is skipped.
 
-REFUSAL, NOT GUESSING. The extractor returns a reason instead of a colour when:
+REFUSAL, NOT GUESSING. svg-fill readings are taken as exact, so anything that would make the tile
+show a colour other than the declared fill is refused rather than read. The extractor returns a
+reason instead of a colour when:
 - the payload is over 64 KB (a tile is ~3 KB; a large file is not this template);
 - it is not UTF-8, or declares a DOCTYPE or ENTITY (no external entities, no entity expansion --
   defusedxml is not a dependency, so these are refused before the parser sees them);
-- the root is not `<svg>`, or the document styles fills through a `<style>` sheet (class-based
-  fills cannot be resolved without a CSS engine);
+- the root is not `<svg>`, or the document carries a `<style>` sheet (selector-based styles --
+  fills, `display`, filters -- cannot be resolved without a CSS engine);
 - a pot shape's fill is a `url(#...)` paint server (gradient/pattern), `currentColor`, a named
   colour, has alpha, or is translucent through `opacity` / `fill-opacity`;
 - a pot shape has no explicit fill anywhere up its ancestry (a renderer would paint the default
   black; that is a template defect, not a black paint);
-- the pot group embeds a raster `<image>`;
+- the pot shape or any ancestor is hidden (`display: none`, `visibility: hidden | collapse`) or
+  drawn through a `filter`, a `mask` or a `mix-blend-mode` other than `normal` (the tile would
+  not show the declared fill: hidden, recoloured, masked or blended);
+- the pot group embeds a raster `<image>`, `<foreignObject>` content, or a `<use>` (a renderer
+  paints the referenced element with that element's own fill, not the one the `<use>` inherits);
 - there is no pot fill at all, or more than one DISTINCT one (ambiguous).
+Measured 2026-12-20 on GW's real Dry tile (`s01`, 3,231 bytes): none of these constructs occurs in
+it, and it still reads #FFF55A.
 
 `sniff()` decides whether a downloaded tile is a raster or an SVG from its bytes, never from the URL:
 GW's file names lie about case and type (`99189961278_CarmineBlades3.Jpg`).
@@ -49,10 +60,24 @@ SVG_NS = "http://www.w3.org/2000/svg"
 _CLIP_URL = re.compile(r"""^url\(\s*['"]?#([^'")\s]+)['"]?\s*\)$""")
 _HEX = re.compile(r"^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$")
 _RGB_FN = re.compile(r"^rgb\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*\)$", re.IGNORECASE)
-# Elements that paint with `fill`. A <g> paints nothing itself; <image> is refused separately.
-_SHAPES = frozenset(
-    {"rect", "path", "circle", "ellipse", "polygon", "polyline", "line", "use", "text", "tspan"}
+# Elements that paint with `fill`. A <g> paints nothing itself; the elements in _REFUSED_IN_POT
+# are refused before this set is consulted.
+_SHAPES = frozenset({"rect", "path", "circle", "ellipse", "polygon", "polyline", "line", "text", "tspan"})
+# Containers whose content is never painted where it stands (definitions, paint servers, clip and
+# mask sources, metadata). <use> could draw a <defs>/<symbol> member, but a pot group may not
+# contain a <use> at all.
+_NOT_RENDERED = frozenset(
+    {
+        "defs", "symbol", "clipPath", "mask", "pattern", "marker", "linearGradient",
+        "radialGradient", "filter", "style", "script", "title", "desc", "metadata",
+    }
 )
+# Elements that paint something other than their own declared fill.
+_REFUSED_IN_POT = {
+    "image": "pot group embeds a raster <image>",
+    "foreignObject": "pot group embeds <foreignObject> content",
+    "use": "pot group draws through <use> (a renderer paints the referenced element with its own fill)",
+}
 _PROLOG = re.compile(r"^(?:\s+|<\?xml[^>]*\?>|<!--.*?-->|<!doctype\s+svg[^>]*>)*", re.IGNORECASE | re.DOTALL)
 
 
@@ -132,6 +157,27 @@ def _translucent(value: str | None) -> bool:
     return number < 1.0
 
 
+def _altered(node: ET.Element) -> str | None:
+    """Why the tile would not show `node`'s declared fill, judged on this one element (the caller
+    walks the shape and every ancestor): translucent, hidden, or drawn through an effect."""
+    if _translucent(_property(node, "opacity")) or _translucent(_property(node, "fill-opacity")):
+        return "pot fill is translucent (opacity/fill-opacity below 1)"
+    display = (_property(node, "display") or "").lower()
+    if display == "none":
+        return "pot shape is not displayed (display: none)"
+    visibility = (_property(node, "visibility") or "").lower()
+    if visibility in ("hidden", "collapse"):
+        return f"pot shape is invisible (visibility: {visibility})"
+    for name in ("filter", "mask"):
+        value = _property(node, name)
+        if value and value.lower() != "none":
+            return f"pot shape is drawn through a {name} ({value}), not as its declared fill"
+    blend = _property(node, "mix-blend-mode")
+    if blend and blend.lower() != "normal":
+        return f"pot shape is blended (mix-blend-mode: {blend}), not painted as its declared fill"
+    return None
+
+
 def svg_fill(
     data: bytes, *, clip_ids: tuple[str, ...] = CLIP_IDS, max_bytes: int = MAX_BYTES
 ) -> tuple[SvgFill | None, str | None]:
@@ -156,11 +202,15 @@ def svg_fill(
     if _local(root.tag) != "svg" or root.tag not in ("svg", f"{{{SVG_NS}}}svg"):
         return None, f"root element is {root.tag!r}, not <svg>"
     for element in root.iter():
-        if _local(element.tag) == "style" and "fill" in (element.text or "").lower():
-            return None, "svg styles fills through a <style> sheet"
+        if _local(element.tag) == "style" and (element.text or "").strip():
+            return None, "svg carries a <style> sheet (selector-based styles cannot be resolved)"
 
     parents = {child: parent for parent in root.iter() for child in parent}
     wanted = set(clip_ids)
+    unrendered: set[int] = set()
+    for element in root.iter():
+        if _local(element.tag) in _NOT_RENDERED:
+            unrendered.update(id(inner) for inner in element.iter())
 
     def clip_of(element: ET.Element) -> str | None:
         value = _property(element, "clip-path")
@@ -172,23 +222,26 @@ def svg_fill(
     fills: dict[str, list[str]] = {}  # hex -> clip ids it was painted through, one per shape
     seen: set[int] = set()
     for group in root.iter():
+        if id(group) in unrendered:
+            continue  # a definition, painted only through <use>
         clip = clip_of(group)
         if clip is None:
             continue
         for element in group.iter():
-            if id(element) in seen:
-                continue  # a clip group nested inside another: count each shape once
+            if id(element) in seen or id(element) in unrendered:
+                continue  # counted already (nested clip groups), or never painted where it stands
             name = _local(element.tag)
-            if name == "image":
-                return None, "pot group embeds a raster <image>"
+            if name in _REFUSED_IN_POT:
+                return None, _REFUSED_IN_POT[name]
             if name not in _SHAPES:
                 continue
             seen.add(id(element))
             fill = None
             node: ET.Element | None = element
             while node is not None:
-                if _translucent(_property(node, "opacity")) or _translucent(_property(node, "fill-opacity")):
-                    return None, "pot fill is translucent (opacity/fill-opacity below 1)"
+                reason = _altered(node)
+                if reason:
+                    return None, reason
                 if fill is None:
                     fill = _property(node, "fill")
                 node = parents.get(node)

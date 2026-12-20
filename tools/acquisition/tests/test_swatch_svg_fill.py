@@ -169,6 +169,96 @@ def test_css_styled_fills_refused() -> None:
     assert fill is None and "<style>" in reason
 
 
+def test_a_style_sheet_without_fills_is_refused_too() -> None:
+    # A sheet can hide or recolour the pot without naming `fill`; it cannot be resolved without CSS.
+    body = '<style>.x { display: none }</style><g clip-path="url(#pot)"><rect class="x" width="100%" height="100%" fill="#FF0000"/></g>'
+    fill, reason = svg_fill(tile(body))
+    assert fill is None and "<style>" in reason
+
+
+# --- constructs that make the tile show something other than the declared fill (review, 2026-12-20).
+# Each returned a colour before: the <use> cases the fill the <use> inherits (#00FF00) where a browser
+# paints the referenced element's own (#FF0000), the others the declared #FF0000 of a pot that is
+# hidden, recoloured, masked or blended.
+
+USE_DEFS = '<defs><rect id="paint" width="100%" height="100%" fill="#FF0000"/></defs>'
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        USE_DEFS + '<g clip-path="url(#pot)" fill="#00FF00"><use href="#paint"/></g>',
+        '<defs><symbol id="s"><path d="M0 0H50V62H0z" fill="#FF0000"/></symbol></defs>'
+        '<g clip-path="url(#pot)" fill="#00FF00"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#s"/></g>',
+        USE_DEFS + '<use href="#paint" clip-path="url(#pot)" fill="#00FF00"/>',  # the <use> is the clip group
+    ],
+    ids=["href", "xlink-symbol", "use-is-the-clip-group"],
+)
+def test_use_inside_a_pot_group_is_refused(body: str) -> None:
+    fill, reason = svg_fill(tile(body))
+    assert fill is None and "<use>" in reason
+
+
+@pytest.mark.parametrize(
+    ("group_attrs", "shape_attrs", "expected"),
+    [
+        ("", 'display="none"', "display: none"),
+        ('style="display: none"', "", "display: none"),
+        ("", 'visibility="hidden"', "visibility: hidden"),
+        ('style="visibility: collapse"', "", "visibility: collapse"),
+        ('filter="url(#f)"', "", "filter"),
+        ("", 'style="filter: hue-rotate(180deg)"', "filter"),
+        ('mask="url(#m)"', "", "mask"),
+        ("", 'style="mix-blend-mode: multiply"', "mix-blend-mode"),
+    ],
+)
+def test_a_hidden_or_altered_pot_is_refused(group_attrs: str, shape_attrs: str, expected: str) -> None:
+    body = (
+        '<defs><filter id="f"><feColorMatrix type="hueRotate" values="180"/></filter>'
+        '<mask id="m"><rect width="100%" height="100%" fill="#000"/></mask></defs>'
+        f'<g clip-path="url(#pot)" {group_attrs}><rect width="100%" height="100%" fill="#FF0000" {shape_attrs}/></g>'
+    )
+    fill, reason = svg_fill(tile(body))
+    assert fill is None and expected in reason
+
+
+def test_display_none_on_the_root_hides_the_pot() -> None:
+    data = tile(POT).replace(b'class="record-detail__icon"', b'class="record-detail__icon" display="none"', 1)
+    fill, reason = svg_fill(data)
+    assert fill is None and "display: none" in reason
+
+
+def test_neutral_values_of_those_properties_are_read() -> None:
+    body = (
+        '<g clip-path="url(#pot)" display="inline" filter="none" mask="none" style="mix-blend-mode: normal">'
+        '<rect width="100%" height="100%" fill="#FFF55A" visibility="visible"/></g>'
+    )
+    fill, reason = svg_fill(tile(body))
+    assert reason is None and fill.hex == "#FFF55A"
+
+
+def test_a_pot_group_kept_in_defs_is_not_painted() -> None:
+    body = '<defs><g id="pot-art" clip-path="url(#pot)"><rect width="100%" height="100%" fill="#FF0000"/></g></defs>'
+    fill, reason = svg_fill(tile(body))
+    assert fill is None and reason == "no pot fill"
+
+
+def test_definitions_inside_a_pot_group_are_skipped() -> None:
+    # Neither the defs' rect nor the <use> beside it in defs is painted where it stands.
+    body = (
+        '<g clip-path="url(#pot)"><defs><rect id="spare" width="10" height="10" fill="#FF0000"/><use href="#spare"/></defs>'
+        '<rect width="100%" height="100%" fill="#FFF55A"/></g>'
+    )
+    fill, reason = svg_fill(tile(body))
+    assert reason is None and (fill.hex, fill.shapes) == ("#FFF55A", 1)
+
+
+def test_foreign_object_in_the_pot_refused() -> None:
+    body = '<g clip-path="url(#pot)"><foreignObject width="50" height="62"><div xmlns="http://www.w3.org/1999/xhtml"/></foreignObject></g>'
+    fill, reason = svg_fill(tile(body))
+    assert fill is None and "<foreignObject>" in reason
+
+
 @pytest.mark.parametrize(
     "prefix",
     [
