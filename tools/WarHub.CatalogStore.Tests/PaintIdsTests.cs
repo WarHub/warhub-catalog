@@ -233,4 +233,20 @@ public sealed class PaintIdsTests
     {
         Assert.Null(PaintIds.Problem("citadel-colour/abaddon-black-base", "citadel-colour"));
     }
+
+    [Theory]
+    [InlineData("citadel-colour/abaddon-black\n", @"'citadel-colour/abaddon-black\n'")]
+    [InlineData("citadel-colour/abaddon-black\r\n", @"'citadel-colour/abaddon-black\r\n'")]
+    [InlineData("citadel-colour/abaddon-black\n\n", @"'citadel-colour/abaddon-black\n\n'")]
+    public void A_trailing_newline_breaks_the_grammar(string id, string shown)
+    {
+        // In .NET, `$` also matches just before a final "\n", so a check run on the published
+        // pattern itself accepted the first of these: the archive's `id: >` block scalar, say. It
+        // then published verbatim, did not count as taken for the visually identical bare id, and
+        // an ECMA-262 schema validator, where `$` is the end of the input, rejected paints.json.
+        // The message escapes the newline, so it is visible.
+        string? problem = PaintIds.Problem(id, "citadel-colour");
+
+        Assert.Contains($"id {shown} does not match", problem);
+    }
 }

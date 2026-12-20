@@ -40,6 +40,17 @@ public class IdInvariantTests
     }
 
     [Fact]
+    public void AnIdWithATrailingNewlineIsAViolation()
+    {
+        // What a hand-written `id: >` block scalar loads as. .NET's `$` matches before a final
+        // newline, so a check run on the published pattern string let this through.
+        string violation = Assert.Single(IdInvariant.Violations("citadel-colour",
+            [R("Abaddon Black", "citadel-colour/abaddon-black\n")]));
+
+        Assert.Contains("does not match", violation);
+    }
+
+    [Fact]
     public void AnIdHeldTwiceOrRetiredIsAViolation()
     {
         IReadOnlyList<string> violations = IdInvariant.Violations("citadel-colour",

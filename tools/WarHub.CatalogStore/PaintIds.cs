@@ -36,7 +36,13 @@ public static partial class PaintIds
     /// <summary>The published grammar (paint-catalog.json <c>$defs/paint/properties/id</c>).</summary>
     public const string Pattern = "^[a-z0-9-]+/[a-z0-9-]+$";
 
-    [GeneratedRegex(Pattern)]
+    // Pattern with its end anchored by \z, which is what the check runs. In .NET, `$` also matches
+    // just before a final "\n", so Pattern itself would accept "citadel-colour/foo\n": an id that
+    // passes every check here and in the schema (JsonSchema.Net matches with the same semantics),
+    // publishes verbatim, does not count as taken for the visually identical bare id, and is
+    // rejected by an ECMA-262 validator, where `$` means the end of the input. The published
+    // pattern string stays as it is, because under ECMA-262 the two are the same grammar.
+    [GeneratedRegex(@"^[a-z0-9-]+/[a-z0-9-]+\z")]
     private static partial Regex Grammar();
 
     // The qualifiers in the order they are applied. Each returns "" when it has nothing to add.
@@ -55,20 +61,28 @@ public static partial class PaintIds
 
     /// <summary>
     /// What is wrong with a stored id for a record of <paramref name="brandSlug"/>, or null when
-    /// nothing is: it must be present, match <see cref="Pattern"/>, and be prefixed by the brand's
-    /// own slug -- the prefix is what partitions the catalog, and a record filed under another
-    /// brand's prefix would publish into the wrong file.
+    /// nothing is: it must be present, match <see cref="Pattern"/> up to the very end of the string
+    /// (no trailing newline), and be prefixed by the brand's own slug -- the prefix is what
+    /// partitions the catalog, and a record filed under another brand's prefix would publish into
+    /// the wrong file.
     /// </summary>
     public static string? Problem(string? id, string brandSlug)
     {
         if (IsMissing(id))
             return "no stored id";
         if (!Grammar().IsMatch(id!))
-            return $"id '{id}' does not match {Pattern}";
+            return $"id '{Escaped(id!)}' does not match {Pattern}";
         if (!id!.StartsWith(brandSlug + "/", StringComparison.Ordinal))
             return $"id '{id}' is not prefixed by its brand slug '{brandSlug}/'";
         return null;
     }
+
+    // A refused id is quoted with its line breaks and tabs escaped, so the message shows the
+    // character that broke the grammar instead of a line that seems to end early.
+    private static string Escaped(string id) => id
+        .Replace("\r", @"\r", StringComparison.Ordinal)
+        .Replace("\n", @"\n", StringComparison.Ordinal)
+        .Replace("\t", @"\t", StringComparison.Ordinal);
 
     /// <summary>
     /// The publisher's former rule over a whole brand, every stored id ignored: what the ids would

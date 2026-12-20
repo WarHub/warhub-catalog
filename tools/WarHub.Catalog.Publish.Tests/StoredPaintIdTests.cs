@@ -57,6 +57,9 @@ public sealed class StoredPaintIdTests
     [Theory]
     [InlineData(null, "no stored id")]
     [InlineData("citadel-colour/Abaddon_Black", "does not match")]
+    // `$` in .NET also matches before a final "\n", and JsonSchema.Net matches the schema pattern
+    // the same way, so this id used to pass both checks and publish verbatim.
+    [InlineData("citadel-colour/abaddon-black\n", "does not match")]
     [InlineData("vallejo/abaddon-black", "is not prefixed by its brand slug 'citadel-colour/'")]
     public void A_record_without_a_valid_stored_id_fails_the_build(string? id, string expected)
     {
