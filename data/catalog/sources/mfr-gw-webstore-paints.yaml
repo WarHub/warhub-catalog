@@ -1,12 +1,10 @@
 id: mfr-gw-webstore-paints
 kind: manufacturer
-# Feeds the PAINT catalog, not the product one. Without this the resolver would publish all 331
-# Citadel paints a SECOND time as products -- the exact duplication the `catalog` flag was added to
-# stop (9 sources, 4,839 records). No harvest/barcode bridge consumes it YET: measured against the
-# existing gen_paint_barcodes.py coverage it would add only 3 catalog paints today, so it is
-# recorded as a known no-bridge source rather than pretending otherwise. Its value is the data the
-# trade sheets do NOT have -- GW's CURRENT single-pot codes for Base and Layer (trade knows those
-# ranges only under 6-pack trade units), pot sizes and launch dates.
+# GW's own storefront, read for the paints it sells today: names, ranges (`lines`), Tone Pro group
+# and tone, colour family, pot size, tile and its ROW/JUC code pair, and liveness (`missStreak`).
+# It feeds the PAINT catalog through tools/acquisition/scripts/gen_gw_paint_roster.py, which joins
+# it to mfr-gw-trade's codes, barcodes and register to write data/paints/rosters/. `catalog: paints`
+# keeps the product resolver from publishing every paint a second time as a product.
 catalog: paints
 strategy: gw-webstore-paints
 baseUrl: https://www.warhammer.com
@@ -17,38 +15,55 @@ scope:
   # Must be the vendor NAME string, not the taxonomy slug -- manufacturer_for_vendor looks up
   # name/vendorNames, not slugs.
   manufacturer: Games Workshop
+  # What makes a cached _next/data detail stale and fetches it again. `code`: the listing's
+  # product code or tile file changed (a re-code, a relabel, a new tile). `version` adds every
+  # change of the hit's version counter, which moves 10-150 times a day on the Tone Pro hits
+  # (versions 597-8,093 eight weeks after their 2026-10-24 launch, measured 2026-12-19): nearly
+  # every detail every week, about 200 MB. Keep `code` unless that is what is wanted.
+  detailRefresh: code
 politeness:
   # 2s spacing. Two different hosts are touched and the slower one sets the pace: the roster is
-  # four cheap POSTs to Algolia (mfr-gw-algolia runs the same index at this rps), but each
-  # _next/data detail fetch pulls ~370KB off GW's own edge and measured ~1.3s wall-clock even
-  # unthrottled. ALWAYS run this with --budget: like the other paint sources this is a one-off
-  # snapshot, not a scheduled crawl (it is deliberately absent from catalog-acquire.yml's matrix,
-  # same as mfr-mr-hobby / mfr-vallejo), and an unbudgeted detail sweep of all 331 paints moves
-  # ~120MB to add 2 pot sizes and the launch dates. The roster is never budgeted, so even
-  # --budget 0 still observes the full population.
+  # ONE Algolia POST (a facet census and every paint hit, mfr-gw-algolia's index and key), but
+  # each _next/data detail pulls 417-456 KB off GW's own edge (three records measured
+  # 2026-12-19). It runs weekly, in a catalog-acquire.yml group of its own; by hand, ALWAYS pass
+  # --budget: an unbudgeted first run fetches all 477 details, about 200 MB.
+  # The roster is never budgeted: even --budget 0 observes the whole population, and is a full
+  # sweep, because liveness comes from the roster alone. Details add launch dates, spray can
+  # sizes and the spec-line pot sizes; each is fetched once and again only when its listing
+  # changes (scope.detailRefresh).
   rps: 0.5
-  # 370KB payloads off a host that is slow under load; 30s (the client default) is tight.
+  # 420KB payloads off a host that is slow under load; 30s (the client default) is tight.
   timeoutSeconds: 60
   # NO ignoreRobots, deliberately, unlike mfr-gw-algolia. www.warhammer.com/robots.txt is
   # `Allow: /` (plus an explicit `Allow: /app/resources/catalog/product/*`) and disallows only
   # `/*/cart` and `/*?search*` -- neither the `_next/data` JSON routes nor the Algolia query URL
   # matches a disallow rule, so the per-request robots check in PoliteClient passes on its own
   # merits and must stay switched on. Site SEARCH is disallowed, which is why the roster comes
-  # from the productType facet rather than a search query. Verified live 2026-08-01; the
-  # robots-advertised sitemap.xml 404s.
+  # from the productType facet rather than a search query. Same rules on 2026-12-19.
 contract:
-  # Evidence-based floor from the full live sweep, 2026-08-01: the productType:paint facet
-  # reports nbHits 331 (Layer 93, Contrast 61, Base 57, Air 45, Dry 23, Technical 21, Shade 19,
-  # Spray 12). Floored at floor(0.85 * 331) = 281 per the same "honest floor" policy
+  # Evidence-based floor from the live roster of 2026-12-19: the productType:paint facet reports
+  # nbHits 477 (Tone Pro 152, Layer 92, Contrast 58, Base 57, Air 45, Dry 23, Technical 22,
+  # Shade 19, Spray 11). Floored at floor(0.85 * 477) = 405 per the same "honest floor" policy
   # mfr-gw-algolia.yaml records, leaving room for GW retiring a range without failing the run.
-  minCount: 281
+  minCount: 405
+  # Every complete roster run is a full sweep, budgeted or not, so the runner holds each run's
+  # count against the last good one.
   maxDropPct: 30
   requiredFieldRates:
     # Both are gated before emission -- a hit with no parseable 11-digit product code or no name
-    # is counted in stats.skipped_no_product_code and never emitted with a null. These are
-    # therefore 1.0 by construction, and a drop below it means the index schema changed.
+    # is counted in stats.skipped_no_product_code, never emitted with a null, and makes the run a
+    # partial sweep. These are therefore 1.0 by construction, and a drop below it means the index
+    # schema changed.
     name: 1.0
     sku: 1.0
-# NO crossoverToProducts, deliberately: data/evidence/products/mfr-gw-webstore-paints/ does not
-# exist (verified 2026-08-05). Ten descriptors declare `catalog: paints`; only nine have
-# committed evidence, so there is nothing here to measure a predicate against yet.
+    # Every one of the 477 hits carried a tile on 2026-12-19; the roster takes its release image,
+    # the gw-tiles swatch chart its colour and `hints.imageCodes` its code pair from it. Unlike
+    # name and sku, a tile is not gated: a hit without one is still observed (imageUrl null,
+    # stats.image_missing), because one GW listing missing its picture must not fail the week's
+    # run and cost every paint's liveness. 0.98 lets 9 of 477 through and fails at 10, which a CDN
+    # or index change that drops tiles wholesale would far exceed.
+    imageUrl: 0.98
+# NO crossoverToProducts, deliberately: nothing here is a boxed set. The productType:paint facet
+# holds single pots only -- none of the 477 names carries a set word on 2026-12-19 -- and GW files
+# its paint sets as `productType: boxedSet` (the 8 hits of its "Paint Sets" collection that day),
+# which this source never queries.

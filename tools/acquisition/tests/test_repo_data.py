@@ -353,7 +353,7 @@ SOURCES_WITHOUT_A_CROSSOVER_BLOCK = [
     "mfr-turbodork",  # 4 title hits, all junk: a display rack + three "_R" retailer trade packs
     "mfr-mr-hobby",  # SERIES-level evidence: `sku` is a range string ("C1~C189"), not an identity
     "mfr-vallejo",  # 0 of 1,194 titles match, and scope.urlInclude never fetched a sets endpoint
-    "mfr-gw-webstore-paints",  # no committed evidence directory at all
+    "mfr-gw-webstore-paints",  # single pots only: GW files its paint sets as productType:boxedSet
 ]
 
 

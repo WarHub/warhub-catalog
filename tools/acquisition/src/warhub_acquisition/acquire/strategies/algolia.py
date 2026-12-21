@@ -76,6 +76,10 @@ HITS_PER_PAGE = 100
 FILTER = "productType:miniatureKit"
 
 SEARCH_URL = f"https://{APP_ID.lower()}-dsn.algolia.net/1/indexes/{INDEX_NAME}/query"
+# Algolia's multiple-queries endpoint: several queries, each naming its index, in ONE POST, answered
+# as `{"results": [...]}` in request order. gw_webstore_paints sends its facet census and its whole
+# paint roster this way.
+MULTI_QUERY_URL = f"https://{APP_ID.lower()}-dsn.algolia.net/1/indexes/*/queries"
 ALGOLIA_HEADERS = {
     "x-algolia-application-id": APP_ID,
     "x-algolia-api-key": SEARCH_KEY,
@@ -85,7 +89,9 @@ ALGOLIA_HEADERS = {
 GAME_SYSTEM_FACET = "GameSystemsRoot.lvl0"
 
 # Algolia's default paginationLimitedTo: plain pagination cannot see past this many results per
-# query. Used only for the slices_over_pagination_cap honesty stat -- never for loop control.
+# query. Here it is used only for the slices_over_pagination_cap honesty stat -- never for loop
+# control. It is also the largest `hitsPerPage` Algolia accepts, which is why gw_webstore_paints
+# asks for its whole roster as one page of this size.
 PAGINATION_CAP = 1000
 
 # Ported from AlgoliaProductSource.MapToRawProduct: `$"https://www.warhammer.com{hit.Images[0]}"`
