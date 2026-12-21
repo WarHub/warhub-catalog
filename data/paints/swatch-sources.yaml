@@ -487,3 +487,90 @@ p3:
       pages: [0, 1]
       set: Privateer Press Formula P3
       sample: { dx: -11.03, dy: -1.33, width: 8.7, height: 8.7, inset: 0.25 }
+# --- Games Workshop: storefront tiles, one per release of the brand's ROSTER ----------------------
+# `type: gw-tiles` (issue #252) keys entries `release:<releaseKey>` from
+# data/paints/rosters/<brand>.yaml (generated from GW evidence; it supplies each release's imageUrl)
+# and takes reference hexes from the two GW archives: the record holding the releaseKey, else its
+# relabel partner's. `layouts` says how each roster set's tile is drawn -- swatch/gw_tile.py for the
+# raster renders, swatch/svg_fill.py for the Dry/Spray SVGs -- and a set with no layout is not read.
+# A set fills `hex` only when its calibration group passes `gate` (median and p90 dE00 over the
+# releases that already hold a reference hex, at least minN of them) and the release has no reference
+# hex of its own. `calibrateWith` names a set's group, and every FLAT set calibrates against
+# Base/Layer: one fit, shared by all five, over the two big opaque ranges drawn from the same flat
+# template. Tone Pro has no archive hexes, and Air and Technical (texture and effect paints) are held
+# to the same method check instead of passing or failing on their own ranges' agreement; the report
+# still shows each borrowing set's own agreement, as `own`, beside its group's numbers. The svg sets
+# need no line: the generator always calibrates every svg set (Dry + Spray) as ONE group, because
+# svg-fill reads GW's declared fill exactly (gw_tile.GwTilesSpec). Every tile is still measured and
+# recorded (`sample`, `gradient`), and data/review/swatches/<brand>-gw-tiles-calibration.yaml holds
+# the numbers each run decided on.
+#
+# MEASURED 2026-12-20 on the tiles saved from warhammer.com/app/resources/catalog/product/920x950/
+# on 2026-12-19 (all served at 1840x1900; the tile outline sits at image fractions (0.032, 0.031,
+# 0.968, 0.968) on all eight), against data/paints/brands/citadel-colour.yaml:
+#   flat core (spread 0.0-0.25): Abaddon Black #000000 vs #000000 dE00 0.00, Mephiston Red #8E020F
+#     vs #960C09 3.03, Macragge Blue #1F3D7B vs #0F3D7C 1.78, Ushabti Bone #A9A075 vs #ABA173 0.87
+#     -- n=4, median 1.33, max 3.03; Tone Pro Carmine Blades 3 #75111B vs GW's Tone Pro chart
+#     #72051C 2.36 (no archive hex exists);
+#   svg: Dry Hexos Palesun #FFF55A, exactly the archive hex (0.00);
+#   horizontal: Contrast Blood Angels Red is best at position 0.34, dE00 5.00 against #860B0E -- the
+#     archive hex is darker than any point on the tile (the dark end reads 5.17), so expect Contrast
+#     to stay gradient-only;
+#   vertical: Shade Nuln Oil is best at position 0.32, dE00 4.40 against #9E9A98.
+#   Five stops reproduce the 49-point profiles within dE00 0.85 / 1.12 / 1.43 (Blood Angels Red,
+#   Baal Red, Nuln Oil).
+# Four flat pairs are below minN, so no set passes on these alone: the first full run decides.
+# No metallic, Air, Technical or texture tile has been measured yet. A flat core spreading more
+# than `maxSpread` (default 6, see gw_tile.FLAT_MAX_SPREAD) is refused and listed as unusable in the
+# report; raise it per chart only after looking at the contact sheet.
+# To reproduce: run the generator for the brand once its roster exists. Every run writes these
+# numbers, per release, into the calibration report, and each entry's sourceSha256 pins the bytes of
+# the tile it measured, so a later run can tell a re-encoded tile from the same one.
+# 0.5 rps is mfr-gw-webstore-paints' own spacing; GW serves these images to the bot UA, and its
+# robots.txt allows /app/resources/catalog/product/*.
+citadel-colour:
+  rps: 0.5
+  charts:
+    - id: gw-tiles
+      type: gw-tiles
+      roster: data/paints/rosters/citadel-colour.yaml
+      layouts:
+        Base: flat
+        Layer: flat
+        Air: flat
+        Technical: flat
+        Tone Pro: flat
+        Contrast: horizontal
+        Shade: vertical
+        Dry: svg
+        Spray: svg
+      calibrateWith:
+        Base: [Base, Layer]
+        Layer: [Base, Layer]
+        Air: [Base, Layer]
+        Technical: [Base, Layer]
+        Tone Pro: [Base, Layer]
+      gate: { median: 2.5, p90: 5.0, minN: 10 }
+warhammer-colour:
+  rps: 0.5
+  charts:
+    - id: gw-tiles
+      type: gw-tiles
+      roster: data/paints/rosters/warhammer-colour.yaml
+      layouts:
+        Base: flat
+        Layer: flat
+        Air: flat
+        Technical: flat
+        Tone Pro: flat
+        Contrast: horizontal
+        Shade: vertical
+        Dry: svg
+        Spray: svg
+      calibrateWith:
+        Base: [Base, Layer]
+        Layer: [Base, Layer]
+        Air: [Base, Layer]
+        Technical: [Base, Layer]
+        Tone Pro: [Base, Layer]
+      gate: { median: 2.5, p90: 5.0, minN: 10 }
