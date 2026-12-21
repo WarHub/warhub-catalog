@@ -1793,3 +1793,39 @@ def test_every_preferred_ean_is_one_the_entity_actually_asserts_and_is_published
             f"{by_id[entity].get('ean')!r} -- the entry is not taking effect"
         )
 
+
+
+def test_the_gw_trade_inventory_names_no_unread_barcodes_or_unreadable_spreadsheet() -> None:
+    """THE TRIPWIRE FOR GW's FILE DRIFT. Every live mfr-gw-trade run downloads every spreadsheet in
+    the trade listing and rewrites inventory.yaml with each one, its sheets, and what became of
+    it. This fails only on what needs a person (`inventory_problems`): an unrecognised sheet whose
+    header names a barcode column -- barcodes nothing reads, which would otherwise cost a whole file
+    of evidence without a sound, since the source's contract counts observations and the older
+    files keep that count above its floor -- a workbook that downloaded but could not be parsed, a
+    parsed file with no recognised sheet, or a malformed entry. A planogram or a packaging list is
+    listed and passes; a failed download is retried by the next run. Failing here withholds the
+    nightly PR's auto-merge until someone looks.
+    """
+    from warhub_acquisition.acquire.strategies.gw_trade_sheets import inventory_problems
+
+    paths = _require_repo_data()
+    path = paths.evidence_products / "mfr-gw-trade" / "inventory.yaml"
+    if not path.exists():
+        pytest.skip("no GW trade inventory yet (the first live mfr-gw-trade run writes it)")
+    problems = inventory_problems(read_yaml(path))
+    assert not problems, (
+        "the GW trade inventory names spreadsheets that need a look:\n  " + "\n  ".join(problems)
+        + "\nA sheet holding barcodes nothing reads needs a kind in gw_trade_sheets._SHEET_KINDS; a workbook"
+        " that could not be parsed needs its bytes looked at."
+    )
+
+
+def test_the_gw_trade_descriptor_chooses_no_file_by_name() -> None:
+    """mfr-gw-trade downloads every spreadsheet GW lists and judges each by its sheets; what is
+    published from them is the module's policy (gw_trade_sheets.py, "What is published from GW's
+    files"). A title or file-name list in the descriptor would decide what is fetched, which is
+    what the retired `filePatterns` and `excludeTitlePatterns` did."""
+    paths = _require_repo_data()
+    scope = load_descriptors(paths.sources)["mfr-gw-trade"].scope
+    assert "filePatterns" not in scope
+    assert "excludeTitlePatterns" not in scope

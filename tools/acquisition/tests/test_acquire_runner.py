@@ -14,7 +14,7 @@ from warhub_acquisition.acquire.runner import (
     load_mappings,
     run_source,
 )
-from warhub_acquisition.evidence.store import EvidenceStore
+from warhub_acquisition.evidence.store import EvidenceStore, Sidecar
 from warhub_acquisition.models.descriptor import Contract, SourceDescriptor
 from warhub_acquisition.models.observation import Observation
 from warhub_acquisition.resolve.resolver import DataPaths
@@ -438,3 +438,204 @@ def test_exclude_keys_is_scoped_to_its_own_source(
     run_source(desc, paths, context(tmp_path))
 
     assert set(EvidenceStore(paths.evidence_products).load("other-src")) == {"other-src:test-product"}
+
+
+# --- sidecars: written beside the evidence, and only once the contract has passed ---------------
+
+
+def register_sidecar(rows: list[dict]) -> Sidecar:
+    return Sidecar(rows=rows, mode="union-jsonl", key=("event", "unitCode", "date"), sort=("unitCode", "date"))
+
+
+def test_sidecars_are_written_beside_the_evidence_once_the_contract_passes(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    result = StrategyResult(
+        observations=[obs("toy-src:a")],
+        full_sweep=False,
+        stats={"fetched": 1},
+        cursor={},
+        sidecars={
+            "register.jsonl": register_sidecar([{"event": "insert", "unitCode": "1", "date": "2026-07-01", "workbook": "a"}]),
+            "inventory.yaml": Sidecar(rows=[{"fileName": "a.xlsx", "status": "parsed"}], mode="replace-yaml",
+                                      header="generated"),
+        },
+    )
+    register("toy-src", result, monkeypatch)
+    paths = DataPaths(tmp_path)
+
+    health = run_source(descriptor(minCount=1), paths, context(tmp_path))
+
+    source_dir = paths.evidence_products / "toy-src"
+    assert (source_dir / "register.jsonl").read_text(encoding="utf-8") == (
+        '{"date":"2026-07-01","event":"insert","unitCode":"1","workbook":"a"}\n')
+    assert (source_dir / "inventory.yaml").read_text(encoding="utf-8") == "# generated\n- fileName: a.xlsx\n  status: parsed\n"
+    assert (health.stats["sidecar_register_added"], health.stats["sidecar_register_total"],
+            health.stats["sidecar_inventory_rows"]) == (1, 1, 1)
+    # and nothing that reads the ledger sees them
+    assert list(EvidenceStore(paths.evidence_products).load_all()["toy-src"]) == ["toy-src:a"]
+
+
+def test_a_failed_contract_writes_no_sidecar_and_leaves_an_existing_one_alone(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    paths = DataPaths(tmp_path)
+    existing = paths.evidence_products / "toy-src" / "register.jsonl"
+    existing.parent.mkdir(parents=True)
+    existing.write_text('{"date":"2026-01-01","event":"delete","unitCode":"0","workbook":"old"}\n', encoding="utf-8")
+    result = StrategyResult(
+        observations=[obs("toy-src:a")],
+        full_sweep=False,
+        stats={"fetched": 1},
+        cursor={},
+        sidecars={
+            "register.jsonl": register_sidecar([{"event": "insert", "unitCode": "1", "date": "2026-07-01", "workbook": "a"}]),
+            "inventory.yaml": Sidecar(rows=[{"fileName": "a.xlsx", "status": "parsed"}], mode="replace-yaml"),
+        },
+    )
+    register("toy-src", result, monkeypatch)
+
+    with pytest.raises(SourceContractError):
+        run_source(descriptor(minCount=100), paths, context(tmp_path))
+
+    assert existing.read_text(encoding="utf-8") == '{"date":"2026-01-01","event":"delete","unitCode":"0","workbook":"old"}\n'
+    assert not (paths.evidence_products / "toy-src" / "inventory.yaml").exists()
+    assert not (paths.evidence_products / "toy-src" / "observations.jsonl").exists()
+
+
+def test_a_union_sidecar_accumulates_across_runs(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A register generation that stops restating an old row must not erase it: the second run
+    adds what is new, keeps the first-written values of what it restates -- `workbook` names the
+    first register that stated the fact -- and keeps the rest."""
+    paths = DataPaths(tmp_path)
+    for rows in (
+        [{"event": "delete", "unitCode": "1", "date": "2022-06-13", "workbook": "18.05"},
+         {"event": "insert", "unitCode": "2", "date": "2026-03-09", "workbook": "18.05"}],
+        [{"event": "insert", "unitCode": "2", "date": "2026-03-09", "workbook": "25.09"},
+         {"event": "insert", "unitCode": "3", "date": "2026-09-25", "workbook": "25.09"}],
+    ):
+        result = StrategyResult(observations=[obs("toy-src:a")], full_sweep=False, stats={}, cursor={},
+                                sidecars={"register.jsonl": register_sidecar(rows)})
+        register("toy-src", result, monkeypatch)
+        health = run_source(descriptor(minCount=1), paths, context(tmp_path))
+
+    lines = (paths.evidence_products / "toy-src" / "register.jsonl").read_text(encoding="utf-8").splitlines()
+    assert lines == [
+        '{"date":"2022-06-13","event":"delete","unitCode":"1","workbook":"18.05"}',
+        '{"date":"2026-03-09","event":"insert","unitCode":"2","workbook":"18.05"}',
+        '{"date":"2026-09-25","event":"insert","unitCode":"3","workbook":"25.09"}',
+    ]
+    assert (health.stats["sidecar_register_added"], health.stats["sidecar_register_total"]) == (1, 3)
+
+
+def test_an_unreadable_union_sidecar_fails_the_source_before_anything_is_written(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """REGRESSION (review, 2026-12-20). The existing union file was parsed only after
+    `store.save` had rewritten observations.jsonl, so a file the store cannot read -- here one an
+    editor saved with a UTF-8 BOM -- failed the source half-applied: new evidence, no sidecar, the
+    old cursor. Every existing sidecar is now read and folded before anything is written."""
+    paths = DataPaths(tmp_path)
+    source_dir = paths.evidence_products / "toy-src"
+    source_dir.mkdir(parents=True)
+    bad = '\ufeff{"date":"2026-01-01","event":"delete","unitCode":"0","workbook":"old"}\n'
+    (source_dir / "register.jsonl").write_text(bad, encoding="utf-8")
+    result = StrategyResult(
+        observations=[obs("toy-src:a")],
+        full_sweep=False,
+        stats={},
+        cursor={"page": 2},
+        sidecars={
+            "inventory.yaml": Sidecar(rows=[{"fileName": "a.xlsx", "status": "parsed"}], mode="replace-yaml"),
+            "register.jsonl": register_sidecar([{"event": "insert", "unitCode": "1", "date": "2026-07-01"}]),
+        },
+    )
+    register("toy-src", result, monkeypatch)
+
+    with pytest.raises(ValueError, match=r"register\.jsonl:1: not a JSON line"):
+        run_source(descriptor(minCount=1), paths, context(tmp_path))
+
+    assert (source_dir / "register.jsonl").read_text(encoding="utf-8") == bad
+    assert sorted(p.name for p in source_dir.iterdir()) == ["register.jsonl"]  # nothing else, no temp file
+
+
+# The order a run writes a source's files in: observations, the sidecars by name, the cursor.
+_WRITE_ORDER = ["observations.jsonl", "inventory.yaml", "register.jsonl", "cursor.yaml"]
+
+
+@pytest.mark.parametrize("refused", _WRITE_ORDER)
+def test_a_source_writes_each_file_whole_through_a_temporary_beside_it(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, refused: str
+) -> None:
+    """Observations, the sidecars and the cursor are each written to a temporary file and moved
+    into place, so a write that fails leaves that file whole -- the previous version, never a
+    truncated one -- with no temporary beside it, and the run stops before the files after it.
+    Each file's move is refused in turn, the moves before it let through (review, 2026-12-20: only
+    the first move, the observations', was under test)."""
+    import os
+
+    import warhub_acquisition.yamlio as yamlio
+
+    def result_of_run(run: int) -> StrategyResult:
+        return StrategyResult(
+            observations=[obs(f"toy-src:{key}") for key in "ab"[: run + 1]],
+            full_sweep=False,
+            stats={},
+            cursor={"page": run},
+            sidecars={
+                "register.jsonl": register_sidecar(
+                    [{"event": "insert", "unitCode": str(code), "date": "2026-07-01"} for code in range(run + 1)]),
+                "inventory.yaml": Sidecar(rows=[{"fileName": f"run{run}.xlsx", "status": "parsed"}],
+                                          mode="replace-yaml"),
+            },
+        )
+
+    paths = DataPaths(tmp_path)
+    source_dir = paths.evidence_products / "toy-src"
+    register("toy-src", result_of_run(0), monkeypatch)
+    run_source(descriptor(minCount=1), paths, context(tmp_path))
+    before = {p.name: p.read_bytes() for p in source_dir.iterdir()}
+    assert sorted(before) == sorted(_WRITE_ORDER)
+
+    moved: list[str] = []
+    replace = os.replace
+
+    def refuse_one(src, dst):
+        moved.append(Path(dst).name)
+        if Path(dst).name == refused:
+            raise PermissionError(13, "in use", str(dst))
+        replace(src, dst)
+
+    monkeypatch.setattr(yamlio.os, "replace", refuse_one)
+    register("toy-src", result_of_run(1), monkeypatch)
+    with pytest.raises(PermissionError):
+        run_source(descriptor(minCount=1), paths, context(tmp_path))
+
+    at = _WRITE_ORDER.index(refused)
+    assert moved == _WRITE_ORDER[: at + 1]
+    after = {p.name: p.read_bytes() for p in source_dir.iterdir()}
+    assert sorted(after) == sorted(_WRITE_ORDER)  # no temporary left beside them
+    assert after[refused] == before[refused]  # the refused file is whole, as it was
+    assert [name for name in _WRITE_ORDER[:at] if after[name] == before[name]] == []  # the moves before it landed
+    assert [name for name in _WRITE_ORDER[at + 1:] if after[name] != before[name]] == []  # nothing after it was written
+
+
+def test_an_unwritable_sidecar_is_refused_before_any_evidence_is_written(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    result = StrategyResult(
+        observations=[obs("toy-src:a")],
+        full_sweep=False,
+        stats={},
+        cursor={},
+        sidecars={"../escape.jsonl": register_sidecar([{"event": "insert", "unitCode": "1", "date": "d"}])},
+    )
+    register("toy-src", result, monkeypatch)
+    paths = DataPaths(tmp_path)
+
+    with pytest.raises(ValueError, match="plain file name"):
+        run_source(descriptor(minCount=1), paths, context(tmp_path))
+
+    assert not (paths.evidence_products / "toy-src" / "observations.jsonl").exists()
+    assert not (paths.evidence_products / "toy-src" / "cursor.yaml").exists()
+    assert not (paths.evidence_products / "escape.jsonl").exists()

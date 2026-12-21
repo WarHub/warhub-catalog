@@ -599,6 +599,26 @@ def test_the_worklist_counts_only_products_that_are_still_undecided(tmp_path: Pa
     assert review["deadClauses"] == []
 
 
+def test_identifiers_dates_and_retail_prices_never_rank_as_unmapped_taxonomy() -> None:
+    """GW's trade sheets (2026-12-20) add a pack code, a case GTIN, a pack quantity, a release
+    date, a rebuilt-check-digit mark and retail prices per currency (`rrp`, which `flatten_hints`
+    turns into `rrp.AUD`): facts about a product, not shelves it was filed on. The trade sheets'
+    own taxonomy -- system and shelf module -- stays visible."""
+    from warhub_acquisition.categorize.stage import Outcome, _count_unmapped
+
+    member = Observation(
+        key="mfr-gw-trade:99189961266", name="TN: BLACKSTONE VOID 1 12ML ROW", manufacturer="games-workshop",
+        firstSeen="2026-12-20", lastSeen="2026-12-20", extractor="gw-trade-sheets",
+        hints={"packCode": "9918996126606", "caseGtin": "99189961266060", "packQuantity": 6,
+               "releaseDate": "2026-10-24", "eanCheckDigit": "rebuilt", "rrp": {"AUD": 7.77, "NZD": 8.88},
+               "tradeSystem": "Warhammer Colour", "tradeModule": "E:P210"},
+    )
+    outcome = Outcome()
+    _count_unmapped(outcome, [member])
+
+    assert set(outcome.unmapped["mfr-gw-trade"]) == {"tradeSystem=Warhammer Colour", "tradeModule=E:P210"}
+
+
 def test_the_summary_survives_a_second_run(tmp_path: Path) -> None:
     """Running twice is a no-op the second time -- the first left nothing replaceable -- so a
     report phrased as "decided N this run" would read 0 for a perfectly healthy catalog. The

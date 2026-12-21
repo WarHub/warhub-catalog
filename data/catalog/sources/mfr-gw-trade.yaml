@@ -17,27 +17,22 @@ scope:
   # country NAME returns total_items:0 with HTTP 200, which is what made a previous probe conclude
   # the endpoint was behind a login (docs/research/2026-07-22-gw-trade-barcode-retrieval.md SS1).
   countries: [220, 156, 157, 164]
-  # Only the barcode-bearing families. Anchored on the stable part of each name: WordPress appends
-  # unpredictable dedup suffixes (`__1`, `__2`, `(1)`), so these must never be exact-matched.
+  # Every spreadsheet in the listing is downloaded and judged by its sheet headers
+  # (`_SHEET_KINDS` in gw_trade_sheets.py), never by its name or title: GW's names drift
+  # (`InsertDelete` became `Insert_Delete_`, the China slice re-uploads English files under
+  # Chinese titles), and the old allow-list missed each change without a sound. The run's
+  # inventory.yaml sidecar lists every spreadsheet, each sheet's kind and state, and the header of
+  # every sheet nothing reads (the planograms, the packaging list).
   #
-  # China Order Form (weekly): the richest file -- barcode + SS Code + a 202-entry
-  # `Category (ENG)` taxonomy (game system + faction, e.g. "40K - Imperium - Astra Militarum"),
-  # captured as the `tradeCategory` hint. It brings ~522 product codes absent from InsertDelete
-  # (China-specific SKUs). NOTE its `RRP` column is in CHINESE YUAN, not GBP -- the strategy only
-  # ever reads a `UKR` column for priceGbp, which the China form does not have, so no CNY price can
-  # leak in. Future-dated rows (the "Releases For Next/This Week" section) are dropped on the
-  # `Release Date (Global)` column like every other sheet. Eight weekly copies match this pattern;
-  # the per-code merge folds them into one observation each.
+  # What is published from those files is decided in gw_trade_sheets.py (module docstring): retail
+  # prices only -- UK RRP to priceGbp, EU RRP to priceEur, AUD / NZD / CHF / CNY retail (the China
+  # Order Form's `RRP` included) to the `rrp` hint -- and no dealer or wholesale price in any field,
+  # hint or snapshot column; rows dated after the run wait for a later run; and an undated code no
+  # other GW source attests (the T150 planogram's hidden `Retail` sheet, the packaging list) is not
+  # published until a dated GW row or the storefront attests it.
   #
-  # Deliberately EXCLUDED and why:
-  #   - Planogram / POS files          -- zero barcode columns (verified 2026-07-22)
-  #   - US/CA Price Adjustment files   -- zero barcode columns
-  filePatterns:
-    - 'InsertDelete'
-    - 'Individual Barcodes'
-    - 'WH Colour Codes and Barcodes'
-    - 'Trade Direct Range'
-    - 'China Order Form'
+  # The China Order Form (weekly) is still the richest file -- barcode + SS Code + a 202-entry
+  # `Category (ENG)` taxonomy captured as the `tradeCategory` hint.
 politeness:
   # 8s between requests. GW's edge 429s under sustained load AND -- the reason this is so low --
   # degrades the media API to an empty-assets HTTP 200 rather than a 429, which silently truncates

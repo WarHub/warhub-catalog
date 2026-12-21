@@ -80,6 +80,10 @@ NON_TAXONOMY_HINTS = frozenset({
     # measurements and identifiers
     "volumeMl", "weightG", "grams", "ml", "reference", "sscCode", "legacyProductCode",
     "supersedes", "retiredOn", "lineageDerived", "eanSource", "modified", "archiveTimestamp",
+    # GW's trade sheets (2026-12-20): the pack beside a unit, its release date, a barcode whose
+    # check digit was rebuilt, and retail prices per currency (`rrp`, flattened to `rrp.AUD`, so a
+    # flattened key is judged by its root)
+    "packCode", "caseGtin", "packQuantity", "releaseDate", "eanCheckDigit", "rrp",
 })
 
 
@@ -655,7 +659,7 @@ def _count_unmapped(outcome: Outcome, members: Sequence[Observation]) -> None:
     for member in members:
         bucket = outcome.unmapped.setdefault(member.source_id, Counter())
         for key, value in flatten_hints(member.hints).items():
-            if value is None or key in NON_TAXONOMY_HINTS:
+            if value is None or key in NON_TAXONOMY_HINTS or key.split(".", 1)[0] in NON_TAXONOMY_HINTS:
                 continue
             for item in value if isinstance(value, (list, tuple, set)) else [value]:
                 text = str(item)
