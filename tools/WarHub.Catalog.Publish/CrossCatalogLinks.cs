@@ -19,13 +19,12 @@ namespace WarHub.Catalog.Publish;
 /// Both are derived from the ids of THIS build, and the link is EMITTED rather than left for a
 /// consumer to reconstruct. That was once a statement about weak ids -- paint ids carried
 /// POSITIONAL <c>-N</c> suffixes that moved whenever the data moved, so a link was only
-/// trustworthy within one release. It is no longer: PaintBuilder step 2 derives a colliding id's
-/// suffix from the paint's own identity, so an id depends on nothing but the paint it names.
+/// trustworthy within one release. It is no longer: paint ids are STORED in the archive and
+/// published verbatim (see PaintBuilder step 2), so an id never moves once written.
 ///
-/// The link is still emitted, for a reason that outlives that fix: a consumer cannot compute it.
-/// Whether a name collides -- and therefore whether an id is bare or qualified -- is a property of
-/// the whole brand file, which no single record exposes. Same for the boxed-set relation, which
-/// leans on exactly this (see <see cref="SetContents"/>).
+/// The link is still emitted, because a consumer holding one record cannot compute it: it is a
+/// join across both whole catalogs on a key neither side owns. Same for the boxed-set relation
+/// (see <see cref="SetContents"/>).
 ///
 /// Matching is on the canonical barcode string exactly as published. No normalization is
 /// invented here that the rest of the pipeline does not already do -- if two records disagree

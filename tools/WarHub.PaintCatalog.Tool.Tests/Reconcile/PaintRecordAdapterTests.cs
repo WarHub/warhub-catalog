@@ -112,6 +112,22 @@ public class PaintRecordAdapterTests
     }
 
     [Fact]
+    public void Merge_And_ApplyRename_KeepTheStoredId()
+    {
+        // The point of storing an id: a match keeps it, and so does a rename that moves the
+        // record onto fresh's identity -- a consumer's id survives a renamed or re-coloured paint.
+        PaintRecord existing = R(hex: "") with { Id = "citadel-colour/black" };
+        PaintRecord fresh = R(name: "Abaddon Black", hex: "#000000");
+
+        Assert.Equal("citadel-colour/black", _a.Merge(existing, fresh).Id);
+        Assert.Equal("citadel-colour/black", _a.ApplyRename(existing, fresh).Id);
+        // ...even against a fresh record that somehow carries another one.
+        Assert.Equal("citadel-colour/black", _a.Merge(existing, fresh with { Id = "citadel-colour/other" }).Id);
+        // An archive record that has none yet takes nothing but what fresh offers.
+        Assert.Null(_a.Merge(R(), fresh).Id);
+    }
+
+    [Fact]
     public void Merge_KeepsLastKnownPrice_WhenFreshQuotesNone()
     {
         // Price is evidence: a run whose bridge simply did not quote a figure must not blank the

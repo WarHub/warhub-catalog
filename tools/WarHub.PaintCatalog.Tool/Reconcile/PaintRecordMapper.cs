@@ -23,6 +23,7 @@ public static class PaintRecordMapper
     public static Paint ToPaint(PaintRecord r) => new()
     {
         Name = r.Name,
+        Id = r.Id,
         Set = r.Details.Set,
         R = r.Details.R,
         G = r.Details.G,
@@ -52,6 +53,7 @@ public static class PaintRecordMapper
     public static PaintRecord ToRecord(Paint p) => new()
     {
         Name = p.Name,
+        Id = p.Id,
         Category = "paint",
         Status = p.IsDiscontinued ? "discontinued" : "current",
         Availability = p.IsDiscontinued ? "out_of_stock" : "unknown",

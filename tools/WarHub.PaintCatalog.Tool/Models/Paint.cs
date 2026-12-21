@@ -6,6 +6,12 @@ namespace WarHub.PaintCatalog.Tool.Models;
 public record Paint
 {
     public required string Name { get; init; }
+    /// <summary>
+    /// See PaintRecord.Id. No source produces one: it rides on this shape only so an archived
+    /// record survives the working-shape round trip (OverrideApplier.ApplyToArchived) with its
+    /// stored id intact.
+    /// </summary>
+    public string? Id { get; init; }
     public string? ProductCode { get; init; }
     public required string Set { get; init; }
     public required int R { get; init; }

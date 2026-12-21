@@ -478,8 +478,8 @@ internal static class PaintCatalogApp
             int totalPaints = 0;
 
             // Every brand is finalized in memory first and written only once ALL of them have
-            // passed the role invariant (see RoleInvariant): a run that fails on the ninth brand
-            // must not leave the first eight rewritten behind it.
+            // passed the role and id invariants (see RoleInvariant, IdInvariant): a run that fails
+            // on the ninth brand must not leave the first eight rewritten behind it.
             var violations = new List<string>();
             var archives = new List<BrandArchive>();
 
@@ -504,7 +504,13 @@ internal static class PaintCatalogApp
             {
                 List<PaintRecord> fresh = pending.Paints.Select(PaintRecordMapper.ToRecord).ToList();
                 string brandFilePath = Path.Combine(outputDir, "brands", $"{brandSlug}.yaml");
-                IReadOnlyList<PaintRecord> existing = await BrandArchiveWriter.LoadAsync(brandFilePath, cancellationToken);
+                BrandArchive? loaded = await BrandArchiveWriter.LoadArchiveAsync(brandFilePath, cancellationToken);
+
+                // SEED THE STORED IDS ON THE ARCHIVE AS LOADED, before this run's fresh records can
+                // change which names collide (see PaintIdAssigner). A no-op once every record
+                // carries an id; on an archive that never stored one it writes exactly the ids the
+                // publisher has been publishing.
+                List<PaintRecord> existing = PaintIdAssigner.AssignMissing(brandSlug, loaded?.Paints ?? [], loaded?.RetiredIds);
 
                 (IReadOnlyDictionary<string, string> aliases, ISet<string> retracted) =
                     PaintOverrideAliases.Load(overridesPath, brandSlug);
@@ -597,7 +603,13 @@ internal static class PaintCatalogApp
                     finalRecords = reconciled.Records.ToList();
                 }
 
+                // Ids that left with their records are retired BEFORE anything is minted, so a
+                // record inserted this run can never be handed the id of one retracted this run.
+                List<string>? retiredIds = PaintIdAssigner.Retire(loaded?.RetiredIds, existing, finalRecords);
+                finalRecords = PaintIdAssigner.AssignMissing(brandSlug, finalRecords, retiredIds);
+
                 violations.AddRange(RoleInvariant.Violations(brandSlug, finalRecords));
+                violations.AddRange(IdInvariant.Violations(brandSlug, finalRecords, retiredIds));
 
                 var archive = new BrandArchive
                 {
@@ -605,6 +617,7 @@ internal static class PaintCatalogApp
                     BrandSlug = brandSlug,
                     Source = pending.Source,
                     License = pending.License,
+                    RetiredIds = retiredIds,
                     Paints = finalRecords,
                 };
 
@@ -665,8 +678,12 @@ internal static class PaintCatalogApp
                     if (archived is null)
                         continue;
 
-                    List<PaintRecord> records = FinishArchived(archived.Paints, archived.Brand, slug, overridesPath);
+                    // Seeded as loaded, like a produced brand. Nothing is inserted or retracted on
+                    // this path, so there is nothing to mint or retire afterwards.
+                    List<PaintRecord> seeded = PaintIdAssigner.AssignMissing(slug, archived.Paints, archived.RetiredIds);
+                    List<PaintRecord> records = FinishArchived(seeded, archived.Brand, slug, overridesPath);
                     violations.AddRange(RoleInvariant.Violations(slug, records));
+                    violations.AddRange(IdInvariant.Violations(slug, records, archived.RetiredIds));
                     archives.Add(archived with { Paints = records });
 
                     allCatalogs.Add(new BrandCatalog
@@ -682,10 +699,10 @@ internal static class PaintCatalogApp
                 }
             }
 
-            // THE ROLE INVARIANT FAILS THE RUN, before a single file is written.
+            // THE ROLE AND ID INVARIANTS FAIL THE RUN, before a single file is written.
             if (violations.Count > 0)
             {
-                Console.Error.WriteLine($"Error: {violations.Count} record(s) break the role invariant; nothing was written.");
+                Console.Error.WriteLine($"Error: {violations.Count} violation(s) of the role or id invariant; nothing was written.");
                 foreach (string violation in violations)
                     Console.Error.WriteLine($"  {violation}");
                 return 1;

@@ -110,6 +110,43 @@ public class BrandArchiveWriterTests
         }
     }
 
+    /// <summary>
+    /// The stored id is written right after `name`, so `- name:` stays each record's first line,
+    /// and comes back through LoadArchiveAsync with the brand's retired ids -- a list, so it gets
+    /// the round trip the IReadOnlyList trap below demands of every list property.
+    /// </summary>
+    [Fact]
+    public async Task WriteThenLoad_RoundTripsTheIdAfterTheName_AndTheRetiredIds()
+    {
+        var archive = new BrandArchive
+        {
+            Brand = "Citadel",
+            BrandSlug = "citadel-colour",
+            RetiredIds = ["citadel-colour/ghost-ash", "citadel-colour/old-pot"],
+            Paints = [R("Abaddon Black") with { Id = "citadel-colour/abaddon-black" }],
+        };
+        string dir = NewTempDir();
+        try
+        {
+            await BrandArchiveWriter.WriteAsync(archive, dir, TestContext.Current.CancellationToken);
+            string filePath = Path.Combine(dir, "brands", "citadel-colour.yaml");
+            string yaml = (await File.ReadAllTextAsync(filePath, TestContext.Current.CancellationToken)).Replace("\r\n", "\n");
+            Assert.Contains(
+                "license: MIT\nretiredIds:\n- citadel-colour/ghost-ash\n- citadel-colour/old-pot\npaints:\n"
+                + "- name: Abaddon Black\n  id: citadel-colour/abaddon-black\n  category: paint\n", yaml);
+
+            BrandArchive? loaded = await BrandArchiveWriter.LoadArchiveAsync(filePath, TestContext.Current.CancellationToken);
+
+            Assert.NotNull(loaded);
+            Assert.Equal(["citadel-colour/ghost-ash", "citadel-colour/old-pot"], loaded.RetiredIds);
+            Assert.Equal("citadel-colour/abaddon-black", Assert.Single(loaded.Paints).Id);
+        }
+        finally
+        {
+            Directory.Delete(dir, recursive: true);
+        }
+    }
+
     [Fact]
     public async Task WriteThenLoad_RoundTripsListFields()
     {

@@ -479,10 +479,9 @@ def test_paint_ean_moving_to_another_brand_is_moved_not_fatal(tmp_path: Path, ca
 
 
 def test_paint_identity_change_alone_is_not_a_finding(tmp_path: Path, capsys) -> None:
-    """A published paint id is CONTENT-DERIVED (brand + name, escalating to set/productCode/hex),
-    so it legitimately changes between commits -- see `publish(paints): make ids depend on the
-    paint, not on its neighbours`. The guard is keyed on barcodes, never on the record's identity:
-    rewrite every id-input on the record and, with the barcodes untouched, nothing fires.
+    """The guard is keyed on barcodes, never on the record's identity: rewrite the record's name,
+    set, productCode and hex and, with the barcodes untouched, nothing fires. A record's stored
+    `id` is the paint tool's to check (Reconcile/IdInvariant.cs); this guard reads none.
     """
     repo_root = tmp_path / "repo"
     paths = _init_repo(repo_root)
@@ -495,7 +494,7 @@ def test_paint_identity_change_alone_is_not_a_finding(tmp_path: Path, capsys) ->
     )
     _commit(repo_root, "seed paints")
 
-    # name, set, productCode and hex all rewritten -> a different published id, same barcodes.
+    # name, set, productCode and hex all rewritten, the barcodes untouched.
     _write_brand(
         paths,
         "citadel-colour",

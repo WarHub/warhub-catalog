@@ -15,6 +15,10 @@ internal sealed class BrandFile
 internal sealed class PaintYaml
 {
     public string Name { get; set; } = "";
+    /// <summary>The paint's id, stored by the paint tool and published verbatim. PaintBuilder
+    /// refuses a record without one rather than inventing it: an id minted here would exist in no
+    /// archive, so the next publish could hand it to a different paint.</summary>
+    public string? Id { get; set; }
     public string Category { get; set; } = "";
     public string Status { get; set; } = "";
     public string Availability { get; set; } = "";

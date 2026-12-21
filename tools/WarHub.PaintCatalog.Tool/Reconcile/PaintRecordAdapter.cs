@@ -32,6 +32,10 @@ public sealed class PaintRecordAdapter : ICatalogRecordAdapter<PaintRecord>
         return existing with
         {
             // Name, FirstSeen, Category, and the identity components (Set/Hex/ProductCode) are immutable.
+            // So is the stored id, and it survives ApplyRename too, which is the point of storing
+            // it: a renamed or re-coloured paint keeps the id consumers already hold. No source
+            // produces an id, so fresh can only offer one where the archive has none.
+            Id = string.IsNullOrWhiteSpace(existing.Id) ? fresh.Id : existing.Id,
             Status = fresh.Status is "discontinued" or "delisted" ? fresh.Status : existing.Status,
             Availability = Pick(fresh.Availability, existing.Availability) ?? "unknown",
             Ean = Pick(fresh.Ean, existing.Ean),

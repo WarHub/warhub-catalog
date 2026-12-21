@@ -9,6 +9,17 @@ namespace WarHub.PaintCatalog.Tool.Models;
 public record PaintRecord
 {
     public required string Name { get; init; }
+    /// <summary>
+    /// THE PUBLISHED ID, STORED: <c>brand-slug/paint-slug</c>, published verbatim and never
+    /// recomputed. Seeded from the publisher's former rule on the archive as loaded (so the first
+    /// run reproduced every published id), minted by the same rule for a record the reconciler
+    /// inserts, carried through every merge and rename, and checked by
+    /// <see cref="Reconcile.IdInvariant"/> before anything is written. See
+    /// <see cref="WarHub.CatalogStore.PaintIds"/>. Null only on a record that has not been through
+    /// a run yet; it sits right after <see cref="Name"/> so <c>- name:</c> stays each record's
+    /// first YAML line.
+    /// </summary>
+    public string? Id { get; init; }
     /// <summary>Constant "paint" for this catalog.</summary>
     public required string Category { get; init; }
     /// <summary>Archival lifecycle: current | suspected-discontinued | discontinued | delisted.</summary>
@@ -176,5 +187,12 @@ public record BrandArchive
     public required string BrandSlug { get; init; }
     public string Source { get; init; } = "Arcturus5404/miniature-paints";
     public string License { get; init; } = "MIT";
+    /// <summary>
+    /// Ids of records that LEFT this archive (a <c>retract:</c>, two records folded into one),
+    /// sorted and distinct, never pruned. A published id that now 404s must never come back
+    /// naming a different paint, so the minting rule counts every id here as taken. Null (the key
+    /// omitted) while nothing has left.
+    /// </summary>
+    public List<string>? RetiredIds { get; init; }
     public required List<PaintRecord> Paints { get; init; }
 }

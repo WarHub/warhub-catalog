@@ -7,8 +7,8 @@
 #
 # A member names a paint by `paint` ({Name}|{Set}) PLUS `productCode`: {Name}|{Set} is not
 # unique (paint identity is set|name|productCode|hex) and `productCode` is the exact tie-break
-# HarvestApplier.ApplyEnrichment does. Paint ids are minted at publish time and cannot be used
-# here. `ref` is the source's own code VERBATIM, before normalisation -- the audit link back to
+# HarvestApplier.ApplyEnrichment does; the publisher turns that identity into the paint's stored
+# id. `ref` is the source's own code VERBATIM, before normalisation -- the audit link back to
 # the product record. `name` on a set is a REVIEW LABEL off the product record; never join on
 # it. `brand` is the paint archive that was searched, and it is NOT derivable from this file's
 # name: data/catalog/products/ is keyed by manufacturer and data/paints/brands/ by brand, and

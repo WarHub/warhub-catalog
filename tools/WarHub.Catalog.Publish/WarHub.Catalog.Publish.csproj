@@ -19,6 +19,11 @@
     <PackageReference Include="YamlDotNet" />
   </ItemGroup>
 
+  <!-- The paint id grammar and Slug, shared with the paint tool that stores the ids. -->
+  <ItemGroup>
+    <ProjectReference Include="..\WarHub.CatalogStore\WarHub.CatalogStore.csproj" />
+  </ItemGroup>
+
   <!-- Published JSON Schemas: authored here, copied into dist/schema, and used to validate output. -->
   <ItemGroup>
     <Content Include="schema\*.json">
