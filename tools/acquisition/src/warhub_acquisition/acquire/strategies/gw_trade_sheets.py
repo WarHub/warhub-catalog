@@ -518,8 +518,8 @@ _IDENTIFIER_COLUMNS: frozenset[str] = frozenset(
 
 def _column_key(text: str) -> str:
     """What identifies a column: case, spacing, a missing space before `(`, GW's doubled letter in
-    `Prodduct` (the Tone Pro ANZ price list, 2026-10) and its clipped `Product Cod` (the China
-    Order Forms of 21.09.2026, both uploads, 1,851 rows each) do not."""
+    `Prodduct` (the Tone Pro ANZ price list, 2026-10) and its clipped `Product Cod` (two of the
+    three China Order Forms named 21.09.2026, 1,851 rows each) do not."""
     key = " ".join(text.split()).lower()
     key = re.sub(r"\s*\(\s*", " (", key)
     key = re.sub(r"\s*\)", ")", key)
@@ -1004,9 +1004,10 @@ def _clipped_pack(code: str | None, row: dict) -> str | None:
     """The pack code of a pack row whose code GW clipped to its 11-digit unit code, read from the
     row's case GTIN -- which must be that unit's pack code plus a valid GS1 check digit -- or None.
 
-    Both China Order Forms named 21.09.2026 (the ones headed `Product Cod`) write each six-pack's
-    `9918995133606` as `99189951336` beside its case GTIN `99189951336063`: 353 rows each, which
-    the next upload of the same week writes in full (2026-12-20).
+    Two of the three China Order Forms named 21.09.2026, the two headed `Product Cod`, write each
+    pack code as its unit code (`99189958131` for the six-pack `9918995813106`) beside its case
+    GTIN (`99189958131067`): 353 rows each, 336 six-packs and 17 three-packs. The third,
+    `… - 21.09.2026__1.xlsx`, writes the codes in full (2026-12-20).
     """
     if code is None or len(code) != _CODE_DIGITS:
         return None
@@ -1295,10 +1296,10 @@ _RETAIL_PRICES: dict[str, tuple[tuple[str, str, str | None], ...]] = {
 _UK_RETAIL = ("priceGbp", "UKR", None)
 # The kinds whose pack rows state ONE pot's retail price, so a pack row's price is its unit's.
 # Tone Pro's lists say so (`… RRP 1 Pot`). GW's China files say it by their numbers (measured
-# 2026-12-20): the price file's `New CNR` equals the newest order form's `RRP` on 336 of the 337
-# pack rows the two share (the other equals its `Current CNR`), and a 12 ml Base six-pack row reads
-# 36 yuan where the ANZ file prices the same paints at AUD 6.60 a pot (`Qty in Pack` 6) -- a
-# six-pack would be six times that.
+# 2026-12-20): on 336 of the price file's 337 pack rows, `New CNR` equals the `RRP` of the newest
+# order form in force that lists the same pack (the other equals its `Current CNR`), and a 12 ml
+# Base six-pack row reads 36 yuan where the ANZ file prices the same paints at AUD 6.60 a pot
+# (`Qty in Pack` 6) -- a six-pack would be six times that.
 _UNIT_PRICED_PACK_KINDS: frozenset[str] = frozenset({"price-list-tone-pro", "price-changes-china", "china-order-form"})
 
 _MONTHS: dict[str, int] = {

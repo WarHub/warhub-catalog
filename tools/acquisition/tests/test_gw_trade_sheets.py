@@ -600,9 +600,10 @@ def test_a_price_list_dated_after_the_run_prices_nothing_yet(tmp_path):
 def test_an_order_forms_pack_row_lists_and_prices_its_unit_and_mints_nothing(tmp_path):
     """The order forms list every paint as a six-pack (`9918995133606`, case GTIN `…063`) and price
     it per pot (36 yuan for a 12 ml pot GW prices at AUD 6.60). A pack row lists its unit as the
-    register's pack rows withdraw it: Bestigor Flesh, recoded away on 2026-09-21, is on the form
-    GW titled 28.09.2026 (in a file still named 21.09.2026), so it is current; a form dated the day
-    of the withdrawal does not override it."""
+    register's pack rows withdraw it: a code withdrawn on 2026-09-21 that a form GW titled
+    28.09.2026 lists (in a file still named 21.09.2026) stays current, and a form dated the day of
+    the withdrawal does not override it. The rows are made up: GW recoded Bestigor Flesh off
+    99189951336 on 2026-09-21, and no form dated between then and the run lists that code."""
     relisted, stale, orphan = "99189951336", "99189951243", "99189959999"
     stale_ean = _ean("501192118831")
     by_key, result = _replay(tmp_path, [
@@ -678,8 +679,9 @@ def test_a_pack_code_clipped_to_its_unit_is_read_back_from_its_case_gtin(code, b
 
 
 def test_the_clipped_order_forms_pack_rows_list_and_price_their_unit(tmp_path):
-    """The form GW titled 21.09.2026, headed `Product Cod`, writes the Bestigor Flesh six-pack as
-    `99189951336` beside its case GTIN. It is that pack row, and lists its unit on the 21st."""
+    """The two forms headed `Product Cod` write each pack code as its unit code beside its case GTIN
+    (`99189958131` beside `99189958131067` on both). A made-up row in that layout, Bestigor Flesh's
+    six-pack on the form GW titled 21.09.2026, is that pack row, and lists its unit on the 21st."""
     unit = "99189951336"
     by_key, result = _replay(tmp_path, [
         ("独立条形码 2025年4月_1.xlsx", "Paints", "unit-barcodes", {
@@ -742,9 +744,9 @@ def test_a_three_pack_row_folds_onto_its_unit_lists_and_prices_it_as_a_six_pack_
 
 def test_a_pack_row_prices_its_unit_only_where_gw_prices_one_pot_on_it(tmp_path):
     """`_UNIT_PRICED_PACK_KINDS`: Tone Pro's lists (`… RRP 1 Pot`) and GW's China files price a pack
-    row per pot. Any other kind's pack row states the PACK's price, so it folds its pack anatomy
-    onto the unit -- and a listing's lists it -- but prices nothing: here a Trade Direct Range
-    six-pack row's `UKR` and an ANZ six-pack row's AUD / NZD."""
+    row per pot. Nothing shows that another kind's pack row does, so it folds its pack anatomy onto
+    the unit -- and a listing's lists it -- but prices nothing: here a made-up Trade Direct Range
+    six-pack row's `UKR` and ANZ six-pack row's AUD / NZD (no file held either on 2026-12-20)."""
     unit, pack = "99120202075", "9912020207506"
     by_key, result = _replay(tmp_path, [
         ("Insert_Delete_25.09.2026.xlsx", "Insertions", "register-insert", {
@@ -1496,8 +1498,8 @@ _REAL_HEADERS = [
     ("Sheet1", ["Product Code", "Description", "Barcode", "Release Date", "Weight", "UKR"], "trade-range"),
     ("20.07.2026", ["Release Date (China)", "Product Code", "Short Code", "Description (ENG)", "Category (ENG)",
                     "Barcode", "RRP", "Trade Price", "Qty in Pack", "Release Date (Global)"], "china-order-form"),
-    # the order forms of 2026-08 to 2026-12 as GW wrote them; the two uploads named 21.09.2026 clip
-    # `Product Code` to `Product Cod`
+    # the order forms of 2026-08 to 2026-12 as GW wrote them; two of the three uploads named
+    # 21.09.2026 clip `Product Code` to `Product Cod`
     ("28.09.2026", ["Release Date (China)", "Product Code", "Module", "Order", "Trade Price", "Short Code",
                     "Description (CHN)", "RRP", "TOTAL", "Description (ENG)", "Category (ENG)", "Category (CHN)",
                     "RSL", "Qty in Pack", "Barcode", "Commodity Code", "Release Date (Global)", ""], "china-order-form"),
@@ -1536,8 +1538,9 @@ def test_every_real_header_has_exactly_one_kind(title, header, kind):
 
 def test_a_header_is_read_whatever_its_spacing_case_and_gws_spelling():
     """`Prodduct Code(single)` is GW's own spelling in the Tone Pro ANZ price list, and `Product Cod`
-    its clipped one in both China Order Forms named 21.09.2026 (1,851 rows each, unread before
-    2026-12-20); 18.05's Code Changes sheet writes `Trade Range` where the rest write `Trade range`."""
+    its clipped one in two of the three China Order Forms named 21.09.2026 (1,851 rows each, unread
+    before 2026-12-20); 18.05's Code Changes sheet writes `Trade Range` where the rest write
+    `Trade range`."""
     from warhub_acquisition.acquire.strategies.gw_trade_sheets import _canonical_column
 
     assert _canonical_column("Prodduct Code(single)") == "Product Code (single)"
