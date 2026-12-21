@@ -287,6 +287,69 @@ public class RosterCliTests
     }
 
     /// <summary>
+    /// The same refusal for a roster brand with no Arcturus file. Warhammer Colour is produced only
+    /// from its roster, so a full run without that roster never produces it, and carrying its
+    /// archive as it stands would freeze every status unseen: the run fails and writes nothing.
+    /// </summary>
+    [Fact]
+    public async Task RunAsync_ARosterBrandWithNoArcturusFileWithoutItsRoster_FailsAndWritesNothing()
+    {
+        GwRosterFixture.Layout layout = GwRosterFixture.Create(VallejoSample);
+        try
+        {
+            Assert.Equal(0, (await Run(layout.Args())).Exit);
+            string citadelYaml = await File.ReadAllTextAsync(layout.BrandFile("citadel-colour"), TestContext.Current.CancellationToken);
+            string warhammerYaml = await File.ReadAllTextAsync(layout.BrandFile("warhammer-colour"), TestContext.Current.CancellationToken);
+            int keyed = (await Archive(layout, "warhammer-colour")).Paints.Count(p => !string.IsNullOrWhiteSpace(p.ReleaseKey));
+            Assert.True(keyed > 0);
+            File.Delete(Path.Combine(layout.Rosters, "warhammer-colour.yaml"));
+
+            (int exit, _, string stderr) = await Run(layout.Args());
+
+            Assert.Equal(1, exit);
+            Assert.Contains($"warhammer-colour: {keyed} archived record(s) carry a release key, so the brand is built from a roster, and this run has none for it; pass --rosters", stderr);
+            Assert.Equal(citadelYaml, await File.ReadAllTextAsync(layout.BrandFile("citadel-colour"), TestContext.Current.CancellationToken));
+            Assert.Equal(warhammerYaml, await File.ReadAllTextAsync(layout.BrandFile("warhammer-colour"), TestContext.Current.CancellationToken));
+        }
+        finally
+        {
+            Directory.Delete(layout.Root, recursive: true);
+        }
+    }
+
+    /// <summary>
+    /// The same refusal for a roster brand whose Arcturus file the run does not parse: with
+    /// Citadel_Colour.md gone from --source and no Citadel roster, nothing produces citadel-colour,
+    /// so its archive reaches the archive-only pass, which refuses it as it does Warhammer Colour's.
+    /// </summary>
+    [Fact]
+    public async Task RunAsync_ARosterBrandWhoseArcturusFileTheRunLacksWithoutItsRoster_FailsAndWritesNothing()
+    {
+        GwRosterFixture.Layout layout = GwRosterFixture.Create(VallejoSample);
+        try
+        {
+            Assert.Equal(0, (await Run(layout.Args())).Exit);
+            string citadelYaml = await File.ReadAllTextAsync(layout.BrandFile("citadel-colour"), TestContext.Current.CancellationToken);
+            string warhammerYaml = await File.ReadAllTextAsync(layout.BrandFile("warhammer-colour"), TestContext.Current.CancellationToken);
+            int keyed = (await Archive(layout, "citadel-colour")).Paints.Count(p => !string.IsNullOrWhiteSpace(p.ReleaseKey));
+            Assert.True(keyed > 0);
+            File.Delete(Path.Combine(layout.Source, "Citadel_Colour.md"));
+            File.Delete(Path.Combine(layout.Rosters, "citadel-colour.yaml"));
+
+            (int exit, _, string stderr) = await Run(layout.Args());
+
+            Assert.Equal(1, exit);
+            Assert.Contains($"citadel-colour: {keyed} archived record(s) carry a release key, so the brand is built from a roster, and this run has none for it; pass --rosters", stderr);
+            Assert.Equal(citadelYaml, await File.ReadAllTextAsync(layout.BrandFile("citadel-colour"), TestContext.Current.CancellationToken));
+            Assert.Equal(warhammerYaml, await File.ReadAllTextAsync(layout.BrandFile("warhammer-colour"), TestContext.Current.CancellationToken));
+        }
+        finally
+        {
+            Directory.Delete(layout.Root, recursive: true);
+        }
+    }
+
+    /// <summary>
     /// The twin refusal through the CLI: without its `adopt:` entry, Trollslayer Orange matches no
     /// archived record (GW's spelling differs), and nothing ties it to Troll Slayer Orange -- but
     /// a roster release whose name and set equal an unadopted record's would be one paint twice,

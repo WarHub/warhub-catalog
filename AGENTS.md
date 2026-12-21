@@ -90,7 +90,8 @@ Then:
 
 - `--rosters` takes the directory. A brand with a roster file is built from it alone, and its
   Arcturus file is skipped. Once a brand's archive carries release keys, a run that would build it
-  from anything else fails.
+  from anything else fails, and so does any run without `--brand` that has no roster for it,
+  Warhammer Colour (which has no Arcturus file) included.
 - `--brand` matches the display name in `Configuration/BrandRegistry.cs`, not the slug. It also
   rewrites `data/paints/manifest.yaml` from that one brand, so restore the manifest from git
   afterwards.

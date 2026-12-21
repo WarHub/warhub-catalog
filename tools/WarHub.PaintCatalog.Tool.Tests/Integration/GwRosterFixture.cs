@@ -3,8 +3,9 @@ namespace WarHub.PaintCatalog.Tool.Tests.Integration;
 /// <summary>
 /// A miniature of the 2026 GW relabel, in the formats the real run reads: a Citadel Colour archive
 /// as it stood before rosters (stored ids and barcodes, no release keys), the two rosters of spec
-/// #252 section 1.6, a gw-tiles swatch file, overrides and a liveness ledger. The values are
-/// invented (codes and barcodes included); only their shapes are GW's.
+/// #252 section 1.6, a gw-tiles swatch file, overrides and a liveness ledger. The records are
+/// invented, though several of their codes and barcodes are GW's own, not always on the paint GW
+/// gives them; the tests rely only on the fixture agreeing with itself.
 ///
 /// What it holds, and which test leans on it:
 /// <list type="bullet">

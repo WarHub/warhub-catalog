@@ -650,8 +650,7 @@ internal static class PaintCatalogApp
                 {
                     // A roster-built archive rebuilt from anything else would mint every one of its
                     // records a second time: the fresh records have no release key to match.
-                    violations.Add($"{brandSlug}: {keyed} archived record(s) carry a release key, so the brand is built "
-                        + "from a roster, and this run has none for it; pass --rosters");
+                    violations.Add(NoRosterViolation(brandSlug, keyed));
                 }
 
                 List<PaintRecord> fresh = freshPaints.Select(PaintRecordMapper.ToRecord).ToList();
@@ -888,6 +887,15 @@ internal static class PaintCatalogApp
                     if (archived is null)
                         continue;
 
+                    // A roster-built archive is built from its roster and from nothing else. A brand
+                    // whose Arcturus file the run parsed is refused in the finalization pass when
+                    // the run has no roster for it. One no source produced lands here, where
+                    // carrying it would freeze its statuses unseen: warhammer-colour, which has no
+                    // Arcturus file, and citadel-colour on a run that parsed none for it (a --scrape
+                    // run with no --source, or a --source without Citadel_Colour.md).
+                    if (archived.Paints.Count(r => !string.IsNullOrWhiteSpace(r.ReleaseKey)) is > 0 and int keyed)
+                        violations.Add(NoRosterViolation(slug, keyed));
+
                     // Seeded as loaded, like a produced brand. Nothing is inserted or retracted on
                     // this path, so there is nothing to mint or retire afterwards.
                     List<PaintRecord> seeded = PaintIdAssigner.AssignMissing(slug, archived.Paints, archived.RetiredIds);
@@ -1039,6 +1047,14 @@ internal static class PaintCatalogApp
             .ToList();
         return applyOverrides?.Invoke(classified) ?? OverrideApplier.ApplyToArchived(classified, brandSlug, overridesPath).ToList();
     }
+
+    /// <summary>
+    /// The refusal for an archive whose records carry release keys -- one a roster built -- when
+    /// the run has no roster for its brand.
+    /// </summary>
+    private static string NoRosterViolation(string brandSlug, int keyed) =>
+        $"{brandSlug}: {keyed} archived record(s) carry a release key, so the brand is built from a roster, "
+        + "and this run has none for it; pass --rosters";
 
     /// <summary>
     /// <see cref="FinishArchived"/> for the records of a produced brand that the reconciler
