@@ -14,9 +14,10 @@ evidence -- are gated by reproduction: data/catalog/set-contents has had this te
 relation itself landed in c272aa2
 (test_set_contents.py::test_the_committed_relation_is_reproducible_from_committed_inputs), and this
 is the harvest's. (gen_paint_store_barcodes.py -> data/paints/stores and gen_paint_swatches.py ->
-data/paints/swatches fetch through PoliteClient and are run on demand against a live storefront,
-so they cannot be gated this way and are not. The Citadel barcode bridge this module also gated
-until 2026-12-20 is retired: the GW brands are built from their rosters.)
+data/paints/swatches fetch through PoliteClient -- by hand, except the GW tiles, which
+paint-catalog-update.yml refreshes weekly -- so they cannot be gated this way and are not. The
+Citadel barcode bridge this module also gated until 2026-12-20 is retired: the GW brands are
+built from their rosters.)
 
 The harvest files were byte-identical to a regeneration when this landed (2026-08-11), so the test
 landed green -- it exists to keep it that way.
@@ -63,9 +64,9 @@ def test_the_committed_harvest_is_reproducible_from_committed_evidence(tmp_path:
     """The nine harvest files must still be what the committed evidence projects onto the catalog.
 
     They are a JOIN of two things that move independently: manufacturer observations under
-    data/evidence/products/mfr-* (written by catalog-acquire, on demand -- paint sources are
-    one-off snapshot harvests) and data/paints/brands/*.yaml (written by paint-catalog-update,
-    weekly). Either side can move without the harvest being regenerated, and then the file asserts
+    data/evidence/products/mfr-* (mostly one-off snapshot harvests run by hand; mfr-warmachine is
+    harvested nightly by catalog-acquire) and data/paints/brands/*.yaml (written by
+    paint-catalog-update, weekly). Either side can move without the harvest being regenerated, and then the file asserts
     an enrichment neither side supports -- a barcode or a price filed under a `{Name}|{Set}`
     identity that has since been renamed, retracted or re-coded.
 

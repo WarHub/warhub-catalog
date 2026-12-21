@@ -11,7 +11,7 @@ and none of the mechanisms below exists to silence it.
 Before applying an entry, predict what it changes (conflict rows, ids, barcodes). Afterwards,
 check that exactly that happened.
 
-**Run afterwards** uses three sequences:
+**Run afterwards** uses these sequences:
 
 - **R**, from `tools/acquisition`: `uv run warhub-data resolve --data ../../data`, then
   `uv run warhub-data categorize --data ../../data`, then
@@ -22,6 +22,11 @@ check that exactly that happened.
 - **S**, from the repo root: `uv run --with pyyaml python tools/acquisition/scripts/gen_set_contents.py`.
 - **T**: `uv run pytest -q` from `tools/acquisition`. `tests/test_repo_data.py` holds the
   tripwires that fail on an entry that names nothing or no longer takes effect.
+- **P**: regenerate the paint catalog as [AGENTS.md](../AGENTS.md) "Regenerating the paint
+  catalog" says (the paint tool with `--rosters data/paints/rosters`), then S, then R's last
+  command, the guard.
+- **G**, from the repo root: `uv run --with pyyaml python tools/acquisition/scripts/gen_gw_paint_roster.py`,
+  then P. For a change to GW's evidence: the rosters are generated from it and never edited.
 
 ## `data/catalog/matches.yaml`
 
@@ -53,3 +58,21 @@ as each **File** cell says.
 
 Paint records are corrected in `data/paints/overrides.yaml`, whose header is the reference, and
 the paint catalog is regenerated as [AGENTS.md](../AGENTS.md) describes.
+
+## The GW paint brands
+
+`citadel-colour` and `warhammer-colour` are built from `data/paints/rosters/`, which
+`gen_gw_paint_roster.py` generates from GW's evidence, one record per release
+([data/paints/README.md](../data/paints/README.md)). A wrong fact is corrected in that evidence
+(run G) or decided in `data/paints/overrides.yaml` (run P); a roster is never edited. Code paths
+below are under `tools/WarHub.PaintCatalog.Tool/`.
+
+| Symptom | Evidence bar | Effect | File | Run afterwards |
+|---|---|---|---|---|
+| The paint tool stops: a release no evidence tied to a record sits beside an untied archived record of the same set whose name equals, begins or is begun by the release's (GW's trade register cuts descriptions short). Publishing both would publish one paint twice. | The two are one pot by GW's own evidence: a code or barcode GW gives the release, stated for the record's name. If they are different paints, the evidence is what needs correcting. | The record takes the release's key and becomes that release; later runs match it by key alone. | `adopt:` `{brand: {"Name\|Set" or stored id: release key}}`. Key it by the stored id when two records share a name and set. Authority: `Roster/RosterAdoption.cs`, the file header | P, T |
+| The paint tool stops on a record whose release key the roster no longer carries, and no barcode, code or name ties it to the key that replaced it. The generator re-keys a release when its pot size becomes attested, or it moves set or brand. | GW's evidence shows which release the record now is. | `adopt:` names the new key and the record keeps its id. A release folded into another leaves its record nothing to be: `retract:` removes it by its release identity, and every barcode it held must survive on another record, or the run refuses. | `adopt:` as above, or `retract:` `{brand: ['release:<old key>']}`. Authority: `Roster/RosterAdoption.cs`, `Reconcile/PaintRecordAdapter.cs`, `Reconcile/BarcodeConservation.cs` | P, T |
+| An override on a GW brand applies to nothing. The run log says `overrides.yaml key '<key>' names no record of the brand, by its name or a name it has had`, or the run fails on two keys naming one record. | The key was written for a record that has since been renamed (GW's storefront spelling replaces the archive's, kept in `formerNames`), retracted or re-set. | A `{Name}\|{Set}` key on a roster brand names a record by its current name or any former one, normalized and without the set's `(discontinued)` suffix, unless it is another record's own exact key. Re-key or delete a key the log names; two keys for one record must become one. | the brand's section. Authority: `Enrichment/OverrideKeys.cs`, `OverrideApplier.ApplyByAnyName` and `ApplyToArchivedByAnyName` in `Enrichment/OverrideApplier.cs`, the key report in `PaintCatalogApp.cs` | P, T |
+| Every run lists archived records that no release covers, and when the roster carries storefront evidence a `current` or `upcoming` one is published `suspected-discontinued` with basis `absent-from-gw-storefront`. | GW's evidence lists no release for it (a range like Foundation). If the record is one of the roster's releases under another name, that is the first row. | Nothing, when the report is right: the record keeps its id, barcodes and history. A status a maintainer states (next row) is never replaced. | none, or `adopt:` / `isDiscontinued`. Authority: `Roster/UncoveredRecords.cs` | P |
+| GW's evidence gives a release the wrong status: GW sells it and its storefront index does not list it, or the reverse. | GW's own statement (a product page, an announcement) that its trade sheets and storefront index do not carry. A guess about GW's intent does not qualify. | Sets `current` or `discontinued` with `statusBasis: override` and no `statusDate`. Every run logs `Override disagrees with the <brand> roster` while the evidence says otherwise. | `isDiscontinued: true \| false` under the record's `{Name}\|{Set}`. Authority: `Reconcile/PaintRecordMapper.cs`, `PaintCatalogApp.cs` | P, T |
+| The run refuses to write an archive: a record whose role is `varnish`, `medium` or `cleaner` is not `colourless`, or a `colourless` record has role `colour`. A roster marks a release `colourless` only when its storefront rows name no colour family, so a non-colour release GW's storefront does not list takes no `colourless` from its roster. | The product deposits no colour, and GW's own description says what it is; or the classifier read a colour as a medium. | `colourless: true` takes the record out of the colour-equivalence graph; `role:` corrects a role the classifier got wrong. | `colourless:` and `role:` under the record's `{Name}\|{Set}`. Authority: `Enrichment/RoleInvariant.cs`, `Enrichment/RoleClassifier.cs` | P, T |
+| Any other published field of a GW record is wrong (a name, a hex, a pot size). | GW's evidence states it wrongly, or a maintainer has researched the value. Evidence the generator misreads is fixed in the generator or the evidence, not here. | The field takes the value. A hex set here carries `hexBasis: override`, and the tile measurements treat it as a reference. | the field under the record's `{Name}\|{Set}`. Authority: `Enrichment/OverrideApplier.cs` | P, T |

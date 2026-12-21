@@ -23,7 +23,7 @@ manifest.yaml              # generation metadata: tool version, source repo, las
 overrides.yaml             # manual corrections (edit this for fixes)
 equivalences.yaml          # cross-brand colour matches (CIEDE2000)
 brands/<slug>.yaml         # one archive per brand -- the source of truth for that brand
-rosters/<slug>.yaml        # generated GW roster, one row per release (builds the GW brands)
+rosters/<slug>.yaml        # generated GW roster, one row per release (see "The GW brands")
 harvest/<slug>.yaml        # generated manufacturer harvest extract (blank-fill only)
 stores/<slug>.yaml         # committed retailer barcode snapshot (see below)
 swatches/<slug>.yaml       # generated chart-swatch extraction (fills an empty hex)
@@ -31,10 +31,9 @@ store-sources.yaml         # which retailers may be snapshotted, and for which b
 swatch-sources.yaml        # which charts the swatch extraction reads
 ```
 
-`brands/` is the roster: one file per brand, and the archive no record is ever removed from.
+`brands/` is the catalog: one archive per brand, which a run never removes a record from.
 `manifest.yaml` lists only the brands the last run produced, which need not be all of them, so
-where the two disagree `brands/` is the catalog -- it and `equivalences.yaml` are all the
-publisher reads.
+where the two disagree `brands/` wins -- it and `equivalences.yaml` are all the publisher reads.
 
 ## YAML Schema
 
@@ -47,8 +46,9 @@ source: Arcturus5404/miniature-paints
 license: MIT
 paints:
   - name: Black
+    id: vallejo/black-model-color   # stored; published verbatim, never changed, never reused
     category: paint
-    status: current          # current | suspected-discontinued | discontinued | delisted
+    status: current          # current | upcoming | suspected-discontinued | discontinued
     availability: unknown
     role: colour             # what it is for -- see below
     firstSeen: '2026-07-10'
@@ -66,11 +66,15 @@ paints:
       container: dropper     # dropper | jar | pot | tin | spray
 ```
 
-A record is never dropped. A paint that stops appearing in three consecutive full runs becomes
-`status: suspected-discontinued` (the liveness ledger counts the misses), and reverts to `current`
-if it comes back; either way it keeps its `firstSeen` and its barcode. `colourless: true` marks a
-medium or varnish: a record with no colour to match on, as opposed to one whose colour is merely
-unknown, which is what an empty hex means (`Models/PaintRecord.cs`).
+A record leaves its archive only by an `overrides.yaml` `retract:`, or when two records fold into
+one, and its id then joins the brand file's `retiredIds`. Every record's `id` is assigned once
+(`Reconcile/PaintIdAssigner.cs`) and checked on every run: present, of its own brand, held by one
+record, and never a retired one (`Reconcile/IdInvariant.cs`). On a brand without a roster, a paint
+that stops appearing in three consecutive full runs becomes `status: suspected-discontinued` (the
+liveness ledger counts the misses), and reverts to `current` if it comes back; either way it keeps
+its `firstSeen` and its barcode. A GW brand's status comes from GW's evidence instead (below).
+`colourless: true` marks a medium or varnish: a record with no colour to match on, as opposed to one
+whose colour is merely unknown, which is what an empty hex means (`Models/PaintRecord.cs`).
 
 `role` says what the product is FOR -- `colour`, `primer`, `varnish`, `medium`, `cleaner`,
 `texture`, `pigment`, or the hobby-hardware values a chart should never list (`applicator`,
@@ -106,21 +110,85 @@ equivalences:
         tier: close
 ```
 
+## The GW brands
+
+Games Workshop's paints are two brands (`Configuration/BrandRegistry.cs`). `citadel-colour` is a
+former brand: GW renamed the label Warhammer Colour on 2026-03-06, and `warhammer-colour` succeeded
+it. The publisher carries that as the brand's `status`, `renamedOn` and `succeededBy`. The Citadel
+records stay published under their own ids, and the relabelled pots are records of
+`warhammer-colour`. Tone Pro is a set of `warhammer-colour`: its records carry `colourGroup`, the
+named group of graded tones, and `tone`, the paint's place in it (1 is the darkest).
+
+**Built from rosters, not from Arcturus.** Each GW brand is built from `rosters/<slug>.yaml` alone,
+and its Arcturus file is skipped (`Roster/PaintRoster.cs`). `gen_gw_paint_roster.py` writes the
+rosters from GW's own evidence and nothing else: the trade sheets (`mfr-gw-trade`, with the
+`register.jsonl` of dated inserts, deletions and code changes beside its observations) and the
+storefront's paint index (`mfr-gw-webstore-paints`). catalog-acquire.yml regenerates them after
+every harvest and commits them beside that evidence, and paint-catalog-update.yml builds the brand
+files from them. A roster is generated: never edit one.
+
+**One record per release.** A release is one colour under one brand label, in one range and one pot
+size. A record holds its release's `releaseKey` (`gw:<ssc>/<set slug>/<volume>ml`, without the
+volume when GW states none; archive-only, never published), and `lineage` names the colour across
+its releases (`gw:<ssc>`, GW's short code; published). A relabel, a resize or a move to another
+range is a new release, and the two records are linked, never merged: the older one's `supersededBy`
+names the newer one's id, and the newer one lists it in `supersedes`, across brands when a Citadel
+pot is superseded by its Warhammer Colour relabel. The roster states each link's reason, `relabel`,
+`resize` or `range`; `Reconcile/LineageLinker.cs` resolves the links to ids, and a relabel pair
+shares a colour either record lacks (`Reconcile/RelabelColours.cs`). A re-code or a regional code of
+the same pot is not a new release: it is an entry of the record's `skus` (code, barcode, region,
+introduced, withdrawn), and every SKU barcode is also the record's `ean` or one of its
+`additionalEans`. A barcode can move to the release GW now sells it under, but it never leaves the
+archive (`Reconcile/BarcodeConservation.cs`).
+
+**GW's evidence decides the status**, not the liveness ledger, and `statusBasis` names the evidence.
+The roster applies the first rule that holds (`_status` in `gen_gw_paint_roster.py`):
+
+| status | statusBasis | when |
+|---|---|---|
+| `current` | `gw-storefront` | GW's storefront listed the release on its latest sweep |
+| `discontinued` | `superseded` | every SKU is withdrawn on GW's register or archived in its trade sheets, and a later release supersedes it |
+| `discontinued` | `gw-register` | every SKU is withdrawn on GW's trade register, and nothing supersedes it |
+| `discontinued` | `gw-trade` | every SKU's trade row is archived, and nothing supersedes it |
+| `current` | `gw-storefront` | the storefront missed it on its last one or two sweeps only |
+| `upcoming` | `gw-code-map` | no SKU has been on sale, and one is a new code of GW's Warhammer Colour code map or a row of its Tone Pro codes workbook |
+| `suspected-discontinued` | `absent-from-gw-storefront` | GW's storefront was swept and does not list it |
+| `current` | `gw-trade` | there is no storefront evidence, and nothing above applies |
+| `current` or `discontinued` | `override` | `overrides.yaml` states the status (`isDiscontinued`) against GW's evidence; the paint tool applies it after the roster |
+
+`statusDate` dates that evidence (the withdrawal, the last storefront sighting), and `introduced`
+the release's first sale. An archived record no release covers (a range GW's evidence never lists)
+is reported on every run, and when the roster carries storefront evidence a `current` or
+`upcoming` one becomes `suspected-discontinued`, basis `absent-from-gw-storefront`
+(`Roster/UncoveredRecords.cs`).
+
+**Colour.** `hexBasis` says where a record's hex came from: `gw-tile` (sampled from GW's storefront
+tile), `svg-fill` (the fill a vector tile declares), `chart` (another swatch chart) or `override`
+(set by hand). It is absent when there is no hex, and when a hex was recorded without a basis (an
+Arcturus hex states none). The tiles are measured into `swatches/<slug>.yaml` by
+`gen_paint_swatches.py` (`type: gw-tiles` in `swatch-sources.yaml`), which paint-catalog-update.yml
+runs before the tool. A tile fills a hex only for a record that has none (nor its relabel partner),
+and only where its set's calibration passes: the set's measurements must agree with the hexes the
+archive holds from elsewhere, never with fills of its own. A Contrast or Shade tile also gives a
+`gradient` (`Enrichment/SwatchApplier.cs`).
+
+**Adoption.** An archived record is tied to its release by barcode, code, or name and set
+(`Roster/RosterAdoption.cs`), and keeps the release's key after that. A record whose key the
+roster no longer carries goes through the same tests again, and is re-keyed (reported) when they
+tie it to a release no other record holds. Two cases stop the run until `overrides.yaml` decides:
+a release no evidence ties to a record, beside an untied record of its set whose name equals,
+begins or is begun by the release's (GW's trade register cuts names short); and a record whose
+stale key nothing replaces (`adopt:`, or `retract:` for a folded release).
+
+**Correcting a GW paint.** Fix what the roster reads, the GW evidence (a fresh harvest replaces
+it), or decide in `overrides.yaml`: field overrides keyed `{Name}|{Set}`, which on a GW brand also
+match a name the record has had, plus `adopt:` and `retract:`.
+[docs/adjudication.md](../../docs/adjudication.md) lists each case and the code behind it.
+
 ## Source & Enrichment
 
 - **Primary source:** [Arcturus5404/miniature-paints](https://github.com/Arcturus5404/miniature-paints) (MIT License),
-  except for the GW brands (Citadel Colour, Warhammer Colour): each is built from its
-  `rosters/<slug>.yaml`, generated from committed GW evidence, and its Arcturus file is skipped.
-  An archived record is tied to its release by barcode, code, or name and set
-  (`Roster/RosterAdoption.cs`), and keeps the release's key after that. A record whose key the
-  roster no longer carries goes through the same tests again, and is re-keyed (reported) when
-  they tie it to a release no other record holds. A release no evidence ties to a record, beside
-  an untied record of its set whose name equals, begins or is begun by the release's (GW's trade
-  register cuts names short), and a record whose stale key nothing replaces, stop the run until
-  `overrides.yaml` decides (`adopt:`, or `retract:` for a folded release). A record no release
-  covers is listed on every run, and when the roster carries storefront evidence a current one
-  is published as `suspected-discontinued`, basis `absent-from-gw-storefront`
-  (`Roster/UncoveredRecords.cs`).
+  except for the GW brands, built from their rosters (above).
 - **Volume & Packaging:** a per-`(brand, set)` table is the DEFAULT, not the last word — e.g.
   Citadel Base = 12 ml pot (`Configuration/VolumeTable.cs`). A brand built from a roster takes
   the pot size the roster states instead, and `overrides.yaml` wins over both.
@@ -140,4 +208,6 @@ equivalences:
 
 Data is regenerated weekly by
 [`paint-catalog-update.yml`](https://github.com/WarHub/warhub-catalog/actions/workflows/paint-catalog-update.yml),
-which opens a sticky PR. Merging that PR is what mints a release.
+which opens a sticky PR. Merging that PR is what mints a release. `rosters/` changes in
+catalog-acquire.yml's PR instead, beside the GW evidence it was generated from, and mints no
+release of its own: it reaches consumers through the brand files the next paint run builds.

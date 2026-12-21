@@ -26,11 +26,13 @@ dependencies = [
 # explains the lazy-import seam). `uv sync --extra browser` + `playwright install chromium` to use
 # the live path.
 browser = ["playwright>=1.40"]
-# Only needed by the swatch subsystem (swatch/pdf_chart.py + scripts/gen_paint_swatches.py):
-# pdfplumber parses chart PDFs and renders pages via its pypdfium2 backend, Pillow does the
-# pixel sampling and contact sheets. An extra (not base deps) because swatch generation is an
-# on-demand, human-reviewed step -- the acquire pipeline and test suite must not require a PDF
-# stack. `uv sync --extra swatch` (or `uv run --extra swatch ...`) to use.
+# Only needed by the swatch subsystem (swatch/ + scripts/gen_paint_swatches.py): pdfplumber
+# parses chart PDFs and renders pages via its pypdfium2 backend, Pillow decodes the chart images
+# and GW tiles, samples their pixels and draws the contact sheets. An extra (not base deps)
+# because only swatch generation needs it -- hand runs for the chart sources and
+# paint-catalog-update.yml's weekly GW tile step -- and the acquire pipeline and the test suite
+# must not require a PDF stack (the swatch tests skip without it; ci.yml installs it).
+# `uv sync --extra swatch` (or `uv run --extra swatch ...`) to use.
 swatch = ["pdfplumber>=0.11", "Pillow>=10"]
 
 [project.scripts]

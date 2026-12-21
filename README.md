@@ -93,16 +93,23 @@ Every document carries a self-describing envelope plus its payload:
   relation is deliberately not encoded in `status` — a retired record's status is still whatever
   the evidence says, so existing `status` filters keep working unchanged. `counts.products`
   includes those archival records; `counts.currentProducts` is the subset nothing supersedes.
-- **Paint**: `{ id, brand, range?, name, hex, type?, finish?, equivalents: [{ id, deltaE, tier? }] }`
-  — `id` is the stable global key (`brand-slug/paint-slug`); `equivalents` reference other
-  paints' ids and are stored **bidirectionally**. Colour equivalence is precomputed here, so
-  clients need no colour math.
+- **Paint**: `{ id, brand, range?, name, hex?, type?, finish?, status?, statusBasis?, lineage?, supersedes?, supersededBy?, skus?, ean?, additionalEans?, equivalents: [{ id, deltaE, tier? }] }`
+  — `id` is the stable global key (`brand-slug/paint-slug`). It is stored in the paint archive
+  and published verbatim: it never changes and is never reused, so a renamed, re-coded or
+  re-coloured paint keeps it. `equivalents` reference other paints' ids and are stored
+  **bidirectionally**. Colour equivalence is precomputed here, so clients need no colour math.
+  A brand built from its manufacturer's own evidence (the two Games Workshop brands) publishes
+  one record per **release**, a colour under one label, range and pot size: `lineage` names the
+  colour across its releases, `supersedes` / `supersededBy` link a relabel, a resize or a move to
+  another range (both records stay published, as with products), `skus` lists the trade codes the
+  release was sold under, and `statusBasis` names the evidence that decided `status`. The schema
+  lists every field.
 
 - **Set contents**: `{ <productId>: { name, contentSkusFrom, members: [{ paintId, ref, quantity?, resolvedBy?, statedName? }], unresolved?: [{ ref, reason }] } }`
   — keyed by product id, so a consumer holding a product does one lookup. `paintId` is attached
-  by the publisher because it cannot be derived from the upstream data: a paint id gains a
-  content-derived qualifying suffix when its name collides inside its brand, which is a property
-  of the whole brand file. `ref` is the manufacturer's own code, verbatim, and may differ from the
+  by the publisher, the one stage that holds both catalogs: the upstream relation names each paint
+  by its identity (name, range, product code), and the publisher turns that into the paint's
+  stored id. `ref` is the manufacturer's own code, verbatim, and may differ from the
   resolved paint's `productCode`. A code that names no paint appears under `unresolved` with the
   reason rather than being dropped, so a partly-resolved box is never mistaken for a smaller one.
 
@@ -125,9 +132,11 @@ data/
   evidence/                      # source of truth: per-source observations (evidence ledger)
   catalog/                       # source of truth: resolved canonical catalog (products/, taxonomy/)
   paints/                        # source of truth: brands/*.yaml, equivalences.yaml, overrides.yaml
+                                 #   (rosters/: the GW paint rosters, generated from GW evidence)
 .github/workflows/
   catalog-acquire.yml            # nightly + weekly deep-sweep: harvest live sources -> evidence -> resolve -> categorize -> sticky PR
-  paint-catalog-update.yml       # weekly: regenerate paint data + equivalences (PR)
+                                 #   (every run also regenerates the GW paint rosters)
+  paint-catalog-update.yml       # weekly: GW tile colours, then regenerate paint data + equivalences (PR)
   catalog-publish.yml            # on catalog/paint data change: bundle -> Release + Pages
 ```
 
@@ -164,8 +173,14 @@ carries no meaning.
    Machine snapshots of goblingaming/gw-webstore — one shared host, budgeted and paced
    accordingly) and **barcode-db corroboration** (`bdb-*` sources, e.g. upcitemdb/Go-UPC —
    always small, explicit per-source budgets, since upcitemdb's trial tier is quota-limited to
-   ~100 requests/day). It also temporarily raises the slower retailer sources' budgets on the
-   weekly run to converge their backlog faster. Live-source strategies are covered by
+   ~100 requests/day). It runs GW's two paint sources as well, the trade sheets (`mfr-gw-trade`)
+   and the storefront's paint index (`mfr-gw-webstore-paints`, whose per-product details are
+   budgeted), and the integrate job turns their evidence into the GW paint rosters
+   (`data/paints/rosters/`, by `scripts/gen_gw_paint_roster.py`), which the sticky PR carries
+   beside that evidence. A source the run saved nothing for (a weekly one on a nightly, or one
+   that failed) keeps the unmerged evidence the branch holds for it, unless `main` has changed that
+   source since the branch was built. The weekly run also raises the slower retailer sources'
+   budgets to converge their backlog faster. Live-source strategies are covered by
    `pytest -m live` smoke tests under `tools/acquisition/tests/` (opt-in real-network checks,
    excluded from the default test run — see `test_live_smoke.py` / `test_live_smoke_woo.py`).
    A source whose data is a **point-in-time document** rather than a live listing also commits a
@@ -174,9 +189,10 @@ carries no meaning.
    under new names, and its `Code Changes` register is cumulative only for as long as GW keeps
    restating old rows — so the product-code lineage the catalog's archival records depend on must
    not be re-derivable *only* by re-scraping someone else's site. The extract is column-filtered to
-   exactly what the parser reads (never the raw workbook, so wholesale `Trade Price`/`Cost` columns
-   stay out of git) and future-dated rows are dropped before it is written, since GW's Trade Terms
-   make unreleased product information confidential.
+   exactly what the parser reads (never the raw workbook, so the wholesale `Trade Price`/`Cost`
+   columns are not published), and rows dated after the run are dropped before it is written:
+   unreleased product information is not published (docs/OBJECTIVES.md 6), and the next run takes
+   such a row once its date has passed.
 2. **`categorize`** runs immediately after every `resolve`, in the same job, and decides what a
    product IS. `resolve` sets `category` from a source's own claim where one exists and leaves it
    ABSENT otherwise (`categoryBasis: unknown`) -- it guesses nothing; `categorize` then fills the
@@ -253,9 +269,25 @@ carries no meaning.
    `data/catalog` for products and `data/paints` for paints — to build the `dist/` JSON tree,
    then publishes it as a versioned Release **and** to GitHub Pages. The publish trigger only
    watches `data/catalog/**` and `data/paints/**`, so evidence-only churn never mints a release.
-   Two things sit outside it on purpose: `data/paints/README.md`, because prose for maintainers
-   reaches no consumer, and the paint liveness ledger at `data/state/paint-liveness.yaml`,
-   because per-run operational state would otherwise cut a Release every week on its own.
+   Three things sit outside it on purpose: `data/paints/README.md`, because prose for maintainers
+   reaches no consumer; `data/paints/rosters/`, because a roster is an input of the paint tool and
+   reaches consumers only through the brand files built from it; and the paint liveness ledger at
+   `data/state/paint-liveness.yaml`, because per-run operational state would otherwise cut a
+   Release every week on its own.
+
+**The paint catalog** has a weekly workflow of its own, `paint-catalog-update.yml`, which runs
+`tools/WarHub.PaintCatalog.Tool` over its inputs and opens a sticky PR (`catalog/paint-update`)
+that the maintainer merges. Most brands come from
+[Arcturus5404/miniature-paints](https://github.com/Arcturus5404/miniature-paints), filled in from
+committed manufacturer harvests (`data/paints/harvest/`) and swatch charts
+(`data/paints/swatches/`). The two Games Workshop brands come from GW's own evidence instead:
+`citadel-colour`, the former label, and `warhammer-colour`, which succeeded it and holds the
+relabelled pots and Tone Pro. The path is trade and storefront evidence (the weekly acquisition
+sweep), then a roster per brand (`data/paints/rosters/`, committed by the acquisition PR), then the
+paint tool (`--rosters`), which builds one record per release with GW's evidence deciding its
+status. Before the tool runs, the workflow refreshes the GW tile colours from GW's storefront
+(`scripts/gen_paint_swatches.py`). `data/paints/README.md` describes the records, and
+[docs/adjudication.md](docs/adjudication.md) how to correct one.
 
 `catalog-acquire.yml` uses a **sticky PR** (one persistent branch, updated in place rather than
 opened fresh every run): cursor progress from a given run only actually lands in `data/` — and so
@@ -292,7 +324,8 @@ python -m http.server 8080 --directory dist
 Product data is scraped from manufacturer and retailer sites and resolved through the evidence
 ledger (`data/evidence/` → `data/catalog/`). Paint data derives from
 [Arcturus5404/miniature-paints](https://github.com/Arcturus5404/miniature-paints) (MIT) plus
-public swatch sources. For source-data terms see `data/paints/LICENSE` (paints) and
+public swatch sources, except the two Games Workshop brands, which are built from GW's own trade
+sheets and storefront. For source-data terms see `data/paints/LICENSE` (paints) and
 `data/evidence/products/legacy-catalog/LICENSE` (the legacy product catalog that seeded the
 evidence ledger) — both MIT, matching this repo's [LICENSE](LICENSE); tooling is under this
 repo's [LICENSE](LICENSE).
