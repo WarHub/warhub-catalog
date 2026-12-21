@@ -1,40 +1,40 @@
 summary:
-  products: 30727
-  undecided: 2242
+  products: 30617
+  undecided: 2204
   byBasis:
-    code: 8419
-    lexicon: 812
-    mapped: 18174
+    code: 8413
+    lexicon: 811
+    mapped: 18109
     override: 14
     paint-barcode: 25
     stated: 1041
-    unknown: 2242
-  decidedThisRun: 27430
+    unknown: 2204
+  decidedThisRun: 27358
   gameSystemsByBasis:
     classified: 990
-    code: 5081
-    mapped: 3100
-    not-applicable: 8720
+    code: 5079
+    mapped: 3073
+    not-applicable: 8652
     override: 101
     setting: 1136
-    stated: 9414
-    unknown: 2185
+    stated: 9418
+    unknown: 2168
   settingsByBasis:
     code: 1027
-    derived: 18680
+    derived: 18655
     mapped: 11
-    not-applicable: 8791
+    not-applicable: 8723
     override: 3
-    unknown: 2215
+    unknown: 2198
   rolesByBasis:
     code: 115
-    lexicon: 169
+    lexicon: 163
     mapped: 1282
-    none: 22989
+    none: 22953
     override: 2
-    paint-archive: 1797
+    paint-archive: 2000
     stated: 16
-    unknown: 4357
+    unknown: 4086
 conflicts:
   - entity: army-painter/awakened-ancient-alloy-combat-se7ens
     type: category-disagreement
@@ -350,10 +350,10 @@ unmapped:
       wouldDecide: 11
     - value: categories=start-here
       wouldDecide: 7
+    - value: categories=new-releases
+      wouldDecide: 5
     - value: categories=new-upcoming
       wouldDecide: 5
-    - value: categories=new-releases
-      wouldDecide: 4
     - value: categories=2000pt-armies
       wouldDecide: 3
     - value: categories=the-last-argument-of-kings
@@ -369,8 +369,6 @@ unmapped:
     - value: categories=hundred-kingdoms
       wouldDecide: 1
     - value: categories=para-bellum-gift-cards
-      wouldDecide: 1
-    - value: categories=pre-orders
       wouldDecide: 1
     - value: categories=wadrhun
       wouldDecide: 1
@@ -628,9 +626,9 @@ unmapped:
     - value: vendor=Gamers Grass
       wouldDecide: 273
     - value: tags=Games Workshop
-      wouldDecide: 195
+      wouldDecide: 162
     - value: vendor=Games Workshop
-      wouldDecide: 195
+      wouldDecide: 162
     - value: tags=Corvus Belli
       wouldDecide: 102
     - value: vendor=Corvus Belli
@@ -643,26 +641,26 @@ unmapped:
       wouldDecide: 67
     - value: vendor=Playmats.eu
       wouldDecide: 67
-    - value: tags=Middle-Earth - Good
-      wouldDecide: 62
     - value: tags=Atomic Mass Games
       wouldDecide: 53
     - value: vendor=Atomic Mass Games
       wouldDecide: 53
-    - value: tags=Middle-Earth - Evil
-      wouldDecide: 42
-    - value: tags=Neuheiten Games Workshop
-      wouldDecide: 42
+    - value: tags=Middle-Earth - Good
+      wouldDecide: 45
     - value: tags=Perry Miniatures
       wouldDecide: 41
     - value: vendor=Perry Miniatures
       wouldDecide: 41
+    - value: tags=Neuheiten Games Workshop
+      wouldDecide: 38
     - value: tags=Perry Miniatures Figuren
       wouldDecide: 38
     - value: tags=2D Gelände
       wouldDecide: 35
     - value: tags=Playmats Gelände
       wouldDecide: 35
+    - value: tags=Middle-Earth - Evil
+      wouldDecide: 33
     - value: tags=Spielplatten & Spielmatten
       wouldDecide: 32
     - value: tags=Historische Gelände
@@ -689,19 +687,19 @@ unmapped:
       wouldDecide: 20
     - value: vendor=Renedra
       wouldDecide: 20
-    - value: tags=The Army Painter
-      wouldDecide: 18
-    - value: vendor=The Army Painter
-      wouldDecide: 18
     - value: tags=BA Würfel
       wouldDecide: 17
     - value: tags=Basing & Pigments
       wouldDecide: 17
     - value: tags=Galaktische Republik SWL
       wouldDecide: 17
+    - value: tags=The Army Painter
+      wouldDecide: 17
     - value: tags=WÜRFEL
       wouldDecide: 17
     - value: tags=Yu Jing
+      wouldDecide: 17
+    - value: vendor=The Army Painter
       wouldDecide: 17
   ret-tistaminis:
     - value: vendor=Gamers Grass
@@ -711,7 +709,7 @@ unmapped:
     - value: tags=Gamers Grass
       wouldDecide: 54
     - value: vendor=GW-LOCAL
-      wouldDecide: 41
+      wouldDecide: 37
     - value: tags=Bases
       wouldDecide: 30
     - value: vendor=GW-OOP
@@ -733,8 +731,6 @@ unmapped:
     - value: vendor=Mantic
       wouldDecide: 9
     - value: tags=Circle Bases
-      wouldDecide: 8
-    - value: tags=Orks
       wouldDecide: 8
     - value: tags=Battleforce
       wouldDecide: 7
@@ -765,6 +761,8 @@ unmapped:
     - value: tags=40k Terrain
       wouldDecide: 4
     - value: tags=Not Sorted
+      wouldDecide: 4
+    - value: tags=Orks
       wouldDecide: 4
     - value: tags=Warhammer Lord of the Rings
       wouldDecide: 4
