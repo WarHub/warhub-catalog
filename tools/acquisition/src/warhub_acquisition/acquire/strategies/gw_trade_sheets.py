@@ -68,8 +68,12 @@ prices are GW's commercial terms with its retailers, so no field takes a value f
 dealer column (`Trade Price`, `Cost`, `CNB`, `…D(GST EXCLUSIVE)`, `… Wholesale …`, `Price Pack
 Without Discount …`), and the snapshot extract keeps only the columns this module reads, so they
 stay out of git too. Rows dated after the run describe products or prices GW has not released,
-so they are dropped whole (`_release_date_is_future`). And an undated code no other GW source
-attests is not published: T150 Planogram's hidden `Retail` sheet and `Product packaging` list
+so they are dropped whole: a row whose release date is after the run (`_release_date_is_future`),
+every row of a listing or price list dated after it (`_dated_after_run`), such as the China Order
+Form of a week that has not begun, and a register row dated after it
+(`_register_row_dated_after_run`). A price-change file read before the month its new prices apply
+from keeps only its current prices, in evidence and in the snapshot. And an undated code no other
+GW source attests is not published: T150 Planogram's hidden `Retail` sheet and `Product packaging` list
 undated codes that no barcode, register row or storefront attests (probe 2026-12-20); those
 sheets have no kind, so nothing from them is published until a dated GW row or the storefront
 attests a code. The policy is the 2026-07-22 decision (docs/research/2026-07-22-gw-trade-barcode-
@@ -116,7 +120,11 @@ Four data hazards, each measured and gated (research doc SS4.2; the fourth, prob
 - **Future-dated rows are dropped** (`_release_date_is_future`). GW's Trade Terms define
   Confidential Information to expressly include "product release dates" and unreleased product
   info; a row dated after the run is not published, and the next run takes it once the product
-  ships. This is a deliberate policy gate, not a data-quality one -- see the research doc SS6.
+  ships. A listing or price list dated after the run is dropped whole the same way
+  (`_dated_after_run`): an order form uploaded ahead of its week is that week's offer, and the
+  first run in its week takes it. So is a register row dated after the run
+  (`_register_row_dated_after_run`), and a price-change file read before its month keeps only its
+  current prices. This is a deliberate policy gate, not a data-quality one -- see the research doc SS6.
 - **Number cells can arrive as floats.** The 25.09.2026 register stores most codes and barcodes
   in scientific notation (`5.011921270095E12`). openpyxl returns a float, `str()` of which is
   `5011921270095.0`: a barcode read as 14 digits and a code gained `.0`, so the rows were lost.
@@ -1107,7 +1115,8 @@ def _predecessor(
 
     `Date` is the day the renumbering took effect -- a genuine archival fact, and the only date in
     this data that is not a forward-looking release date. A future-dated one is not published, on
-    the same policy gate as an unreleased product.
+    the same policy gate as an unreleased product: a run's pre-pass captures no register row dated
+    after the run (`_register_row_dated_after_run`), and this drops such a date as well.
     """
     old_code = _first(row, "Old Product Code", "Old Code", "Previous Product Code", "Old SKU",
                       "Original SKU")
@@ -1409,6 +1418,37 @@ def _price_rank(kind: str | None, workbook: str, sheet: str, uploaded: str, run_
     if dated != _UNDATED and dated > run_date:
         return None
     return (1, dated, "")
+
+
+def _dated_after_run(kind: str | None, workbook: str, sheet: str, uploaded: str, run_date: str) -> bool:
+    """A listing or price list not in force on the run date, as `_price_rank` dates it: the China
+    Order Form of a week that has not begun, or a price list dated after the run. Its rows are GW's
+    offer for a date still to come, so the pre-pass captures none of them (module docstring, "What
+    is published from GW's files").
+
+    A price-change file read before the month it names is in force from its upload for its old
+    prices, so it is not one of these; the pre-pass keeps only its new prices out until that month
+    (`_new_prices_month`)."""
+    if kind not in _LISTING_KINDS and kind not in _PRICE_KINDS:
+        return False
+    return _price_rank(kind, workbook, sheet, uploaded, run_date) is None
+
+
+def _register_row_dated_after_run(kind: str | None, row: dict, run_date: str) -> bool:
+    """A register row -- an insertion, a deletion or a code change -- dated after the run.
+
+    Each row carries the day it takes effect, and GW has uploaded registers before the Monday they
+    are named for: three of the four listed on 2026-12-20 went up the Friday before, holding 39, 10
+    and 9 rows dated that Monday. `_register_events` leaves such a row out of the sidecar; the
+    pre-pass keeps it out of the observations and the snapshot too."""
+    if kind not in _REGISTER_EVENT_OF_KIND:
+        return False
+    changed = _as_date(_first(row, "Date", "Change Date", "Effective Date"))
+    try:
+        today = _dt.date.fromisoformat(run_date)
+    except (TypeError, ValueError):
+        return False
+    return changed is not None and changed > today
 
 
 def _claim_prices(
@@ -1768,7 +1808,8 @@ def _register_events(
     withdrawn (`_withdrawals`).
 
     - Dates are read day-first by `_as_date`; a row with no date, or a date after the run date
-      (the same policy gate as an unreleased product), is dropped and counted.
+      (the same policy gate as an unreleased product), is dropped and counted. A run's pre-pass
+      has already left out a row dated after the run (`_register_row_dated_after_run`).
     - A code change whose old and new codes are the same code is a restatement, not an event.
       The 25.09.2026 register holds 73,788 of them, not one with a different SS Code or barcode
       on its two sides (measured 2026-12-20).
@@ -1994,6 +2035,8 @@ def gw_trade_sheets_strategy(
         "skipped_no_ean": 0,
         "skipped_bad_prefix": 0,
         "skipped_unreleased": 0,
+        # Rows of a listing or price list dated after the run (`_dated_after_run`).
+        "skipped_dated_after_run": 0,
         # Snapshot lines whose sheet has no kind today: a live run would not read that sheet.
         "skipped_no_kind": 0,
         "parse_errors": 0,
@@ -2032,6 +2075,7 @@ def gw_trade_sheets_strategy(
         "register_events": 0,
         **{_event_stat(event): 0 for event in REGISTER_EVENTS},
         "register_undated": 0,
+        # Register rows dated after the run: the pre-pass captures none of them.
         "register_future_dropped": 0,
         "register_no_code": 0,
         "register_bad_code": 0,
@@ -2087,10 +2131,11 @@ def gw_trade_sheets_strategy(
                 inventory[url].update(status="deferred", reason=f"beyond --budget {context.budget}")
             workbooks = workbooks[: context.budget]
         source_rows = _live_rows(client, workbooks, stats, openpyxl.load_workbook, inventory)
-    # PRE-PASS. The release-date policy gate runs here rather than in the main loop so the snapshot
+    # PRE-PASS. The after-run policy gates run here rather than in the main loop so the snapshot
     # and the `known` code set are built from exactly the same rows on a live run and on a replay
-    # -- otherwise a future-dated row would contribute a code live but not offline, and the two
-    # would stop agreeing. `known` is what stops _code inventing a product code (see its docstring).
+    # -- otherwise a row dated after the run would contribute a code live but not offline, and the
+    # two would stop agreeing. `known` is what stops _code inventing a product code (see its
+    # docstring).
     run_date = context.run_date
     captured: list[tuple[str, str, str | None, dict, str]] = []
     known_codes: set[str] = set()
@@ -2101,7 +2146,26 @@ def gw_trade_sheets_strategy(
             # snapshot. The next live run picks the product up once it ships.
             stats["skipped_unreleased"] += 1
             continue
-        captured.append((workbook_name, sheet_title, kind, _extract(row, kind), uploaded))
+        if _dated_after_run(kind, workbook_name, sheet_title, uploaded, run_date):
+            # Not captured either, whatever the row says: nothing from a workbook dated after the
+            # run is published, in evidence or in the snapshot, before its date. The first run on
+            # or after that date takes it.
+            stats["skipped_dated_after_run"] += 1
+            continue
+        if _register_row_dated_after_run(kind, row, run_date):
+            # Not captured: a register row dated after the run says what changes on a day that has
+            # not come. The first run on or after that day takes it.
+            stats["register_future_dropped"] += 1
+            continue
+        extracted = _extract(row, kind)
+        if kind in _PRICE_KINDS and _new_prices_month(workbook_name, run_date) is None:
+            # A price-change file read before the month its new prices apply from: its current
+            # prices are in force, and its new ones are dated after the run, so neither the
+            # observations nor the snapshot take them. The first run in that month reads them.
+            for _target, _current, new in _RETAIL_PRICES.get(kind, ()):
+                if new is not None:
+                    extracted.pop(new, None)
+        captured.append((workbook_name, sheet_title, kind, extracted, uploaded))
         raw_code = _row_code(row)
         if raw_code is not None and raw_code.isdigit() and len(raw_code) == _CODE_DIGITS:
             known_codes.add(raw_code)
@@ -2125,13 +2189,10 @@ def gw_trade_sheets_strategy(
     price_claims: dict[str, dict[str, tuple[_PriceRank, float]]] = {}
 
     def note_listing(kind: str, workbook_name: str, sheet_title: str, code: str) -> None:
-        if kind not in _LISTING_KINDS:
-            return
-        dated = _listing_date(workbook_name, sheet_title)
-        if dated <= run_date:
-            # A listing dated after the run is not in force yet, as its prices are not
-            # (`_price_rank`): it keeps nothing current until its week begins.
-            listed[code] = max(listed.get(code, _UNDATED), dated)
+        # No listing dated after the run gets here: the pre-pass captures none of its rows
+        # (`_dated_after_run`), so it keeps nothing current until its week begins.
+        if kind in _LISTING_KINDS:
+            listed[code] = max(listed.get(code, _UNDATED), _listing_date(workbook_name, sheet_title))
 
     def claim_prices(kind: str, workbook_name: str, sheet_title: str, row: dict, key: str, uploaded: str) -> None:
         rank = _price_rank(kind, workbook_name, sheet_title, uploaded, run_date)

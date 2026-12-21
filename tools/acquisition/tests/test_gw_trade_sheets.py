@@ -641,25 +641,35 @@ def test_an_order_forms_pack_row_lists_and_prices_its_unit_and_mints_nothing(tmp
             result.stats["pack_rows_other_suffix"]) == (3, 1, 1)
 
 
-def test_a_form_dated_after_the_run_neither_lists_nor_prices_yet(tmp_path):
+def test_nothing_from_a_form_dated_after_the_run_is_published_before_its_week(tmp_path):
     """The China Order Form of 21.12.2026 was uploaded on 2026-12-18 for the week that starts on
-    the 21st. On a 2026-12-20 run it is not in force: it keeps no withdrawn code current (it alone
-    would have kept 99189951336 current) and its prices wait for their week."""
+    the 21st. On a 2026-12-20 run the pre-pass captures none of its rows (`_dated_after_run`): it
+    keeps no withdrawn code current, prices nothing, and adds nothing else -- not its sheet to
+    `sheets`, not a category no other workbook gives. On the 21st it is in force."""
     unit, unit_ean = "99120202075", "5011921252848"
+    other, other_ean = "99120204035", "5011921179398"
     rows = [
         ("Insert_Delete_25.09.2026.xlsx", "Insertions", "register-insert", {
             "Product Code": unit, "Description": "MALLUS", "Barcode": unit_ean, "Date": "2026-01-05"}),
+        ("Insert_Delete_25.09.2026.xlsx", "Insertions", "register-insert", {
+            "Product Code": other, "Description": "DRYADS", "Barcode": other_ean, "Date": "2026-01-05"}),
         ("Insert_Delete_25.09.2026.xlsx", "Deletions", "register-delete", {
             "Product Code": unit, "Description": "MALLUS", "Barcode": unit_ean, "Date": "2026-12-01"}),
         (_FORM.format("30.11.2026"), "30.11.2026", "china-order-form", _form_row(unit, unit_ean, 122.22, "MALLUS")),
         (_FORM.format("21.12.2026"), "21.12.2026", "china-order-form", _form_row(unit, unit_ean, 133.33, "MALLUS")),
+        (_FORM.format("21.12.2026"), "21.12.2026", "china-order-form", _form_row(other, other_ean, 144.44, "DRYADS")),
     ]
-    on_the_20th, _result = _replay(tmp_path, rows)
-    assert (on_the_20th[f"mfr-gw-trade:{unit}"].archived, on_the_20th[f"mfr-gw-trade:{unit}"].hints["rrp"]) == (
-        True, {"CNY": 122.22})
-    on_the_21st, _result = _replay(tmp_path, rows, run_date="2026-12-21")
-    assert (on_the_21st[f"mfr-gw-trade:{unit}"].archived, on_the_21st[f"mfr-gw-trade:{unit}"].hints["rrp"]) == (
-        False, {"CNY": 133.33})
+    on_the_20th, result = _replay(tmp_path, rows)
+    mallus, dryads = on_the_20th[f"mfr-gw-trade:{unit}"], on_the_20th[f"mfr-gw-trade:{other}"]
+    assert (mallus.archived, mallus.hints["rrp"]) == (True, {"CNY": 122.22})
+    assert "21.12.2026" not in mallus.hints["sheets"] + dryads.hints["sheets"]
+    assert ("rrp" in dryads.hints, "tradeCategory" in dryads.hints) == (False, False)
+    assert result.stats["skipped_dated_after_run"] == 2
+    on_the_21st, result = _replay(tmp_path, rows, run_date="2026-12-21")
+    mallus, dryads = on_the_21st[f"mfr-gw-trade:{unit}"], on_the_21st[f"mfr-gw-trade:{other}"]
+    assert (mallus.archived, mallus.hints["rrp"]) == (False, {"CNY": 133.33})
+    assert (dryads.hints["rrp"], dryads.hints["tradeCategory"]) == ({"CNY": 144.44}, "Paint - WH Colour - Layer")
+    assert result.stats["skipped_dated_after_run"] == 0
 
 
 @pytest.mark.parametrize(
@@ -1051,7 +1061,9 @@ def test_predecessor_is_absent_on_sheets_without_old_columns():
 
 def test_future_dated_code_change_keeps_the_pair_but_drops_the_date():
     """Dates are ingestable EXCEPT forward-looking ones -- the same policy gate that holds back
-    unreleased products. The renumbering itself is still a fact; only the date is not published."""
+    unreleased products. On its own `_predecessor` keeps the pair and drops a future date; a run
+    captures no register row dated after it in the first place
+    (test_a_register_row_dated_after_the_run_is_not_captured_before_its_day)."""
     from warhub_acquisition.acquire.strategies.gw_trade_sheets import _predecessor
 
     code, barcode, changed, _ = _predecessor(
@@ -1869,7 +1881,7 @@ def _gw_context(run_date="2026-12-20", **kwargs):
     return AcquireContext(taxonomy=taxonomy, mappings={}, run_date=run_date, **kwargs)
 
 
-def _live_run(tmp_path, budget=None, site=None):
+def _live_run(tmp_path, budget=None, site=None, run_date="2026-12-20"):
     from warhub_acquisition.acquire.strategies.gw_trade_sheets import gw_trade_sheets_strategy
     from warhub_acquisition.models.descriptor import SourceDescriptor
 
@@ -1878,7 +1890,7 @@ def _live_run(tmp_path, budget=None, site=None):
         id="mfr-gw-trade", kind="manufacturer", strategy="gw-trade-sheets", baseUrl=_SITE,
         scope={"manufacturer": "Games Workshop", "countries": [220]},
     )
-    context = _gw_context(snapshot_dir=tmp_path / "snapshot", budget=budget)
+    context = _gw_context(snapshot_dir=tmp_path / "snapshot", budget=budget, run_date=run_date)
     return gw_trade_sheets_strategy(descriptor, site, {}, context), site
 
 
@@ -1890,6 +1902,104 @@ def _snapshot_lines(tmp_path):
     text = (tmp_path / "snapshot" / "sheets.jsonl").read_text(encoding="utf-8")
     return [json.loads(line) for line in text.splitlines()]
 
+
+
+def test_a_register_row_dated_after_the_run_is_not_captured_before_its_day(tmp_path):
+    """GW has uploaded registers on the Friday before the Monday they are named for. A run in
+    between captures no row dated after it: an insertion mints no observation, a deletion withdraws
+    nothing, a code change adds neither its new code nor a supersession, and none of them reaches
+    the snapshot, whose replay gives the run's own observations. The first run on or after a row's
+    day takes it. The rows are made up: MALLUS's code and barcode are released ones, of two different
+    products, and the other two codes and their barcodes are in no GW file."""
+    from warhub_acquisition.acquire.strategies.gw_trade_sheets import gw_trade_sheets_strategy
+    from warhub_acquisition.models.descriptor import SourceDescriptor
+
+    hero, hero_ean = "99100099002", _ean("501192129903")
+    recoded, recoded_ean = "99100099003", _ean("501192129904")
+    register = _xlsx({
+        "Insertions": [
+            _REGISTER_HEADER,
+            (99120202075, "CITIES OF SIGMAR: MALLUS", "86-50", 5011921252848, "E:B200a", dt.datetime(2026, 9, 18)),
+            (hero, "CITIES OF SIGMAR: A MADE-UP HERO", "86-51", hero_ean, "E:B200a", dt.datetime(2026, 12, 21)),
+        ],
+        # dated as GW's day-first text, which most register rows are
+        "Deletions": [_REGISTER_HEADER, ("99120202075", "CITIES OF SIGMAR: MALLUS", "86-50", "5011921252848",
+                                         "E:B200a", "22/12/2026")],
+        "Code Changes": [
+            _CODE_CHANGES_HEADER,
+            (recoded, "99120202075", "CITIES OF SIGMAR: MALLUS", "86-50", "86-50", recoded_ean, "5011921252848",
+             "E:B200a", dt.datetime(2026, 12, 21)),
+        ],
+    })
+    path = "2026/12/InsertDelete21.12.2026.xlsx"
+    site = _TradeSite([_asset(path, "Insert Delete 21.12.2026")], {f"{_SITE}/assets/{path}": register})
+
+    result, _site_ = _live_run(tmp_path, site=site)
+    observed = {o.key: o for o in result.observations}
+    assert set(observed) == {"mfr-gw-trade:99120202075"}
+    assert observed["mfr-gw-trade:99120202075"].archived is False
+    assert (result.stats["register_future_dropped"], result.stats["lineage_links"]) == (3, 0)
+    assert not [line for line in _snapshot_lines(tmp_path)
+                if "2026-12-21" in json.dumps(line) or "22/12/2026" in json.dumps(line)]
+    assert [line["sheet"] for line in _snapshot_lines(tmp_path)] == ["Insertions"]  # MALLUS's row alone
+    descriptor = SourceDescriptor(id="mfr-gw-trade", kind="manufacturer", strategy="gw-trade-sheets",
+                                  scope={"manufacturer": "Games Workshop"})
+    replay = gw_trade_sheets_strategy(descriptor, None, {}, _gw_context(
+        run_date="2026-12-20", snapshot_dir=tmp_path / "snapshot", from_snapshot=True))
+    assert ({o.key: o.model_dump() for o in replay.observations}
+            == {o.key: o.model_dump() for o in result.observations})
+    assert replay.sidecars["register.jsonl"].rows == result.sidecars["register.jsonl"].rows
+
+    result, _site_ = _live_run(tmp_path, site=site, run_date="2026-12-21")
+    observed = {o.key: o for o in result.observations}
+    assert {f"mfr-gw-trade:{hero}", f"mfr-gw-trade:{recoded}"} <= set(observed)
+    assert [(s["productCode"], s["changedOn"]) for s in observed[f"mfr-gw-trade:{recoded}"].hints["supersedes"]] == [
+        ("99120202075", "2026-12-21")]
+    assert result.stats["register_future_dropped"] == 1  # the deletion, dated the 22nd
+
+    result, _site_ = _live_run(tmp_path, site=site, run_date="2026-12-22")
+    assert ("delete", "99120202075", "2026-12-22") in [
+        (e["event"], e["unitCode"], e["date"]) for e in result.sidecars["register.jsonl"].rows]
+    assert result.stats["register_future_dropped"] == 0
+
+
+@pytest.mark.parametrize("kind", ["register-insert", "register-delete", "code-changes"])
+@pytest.mark.parametrize("date", [dt.datetime(2026, 12, 21), dt.date(2026, 12, 21), "2026-12-21", "21/12/2026"])
+def test_every_register_kind_and_date_form_is_held_back_until_its_day(kind, date):
+    """GW writes a register date as a date cell or as text, ISO or day-first, and a replayed
+    snapshot holds every date as text: the gate reads each form, on all three register kinds, and
+    no other kind."""
+    from warhub_acquisition.acquire.strategies.gw_trade_sheets import _register_row_dated_after_run
+
+    assert _register_row_dated_after_run(kind, {"Date": date}, "2026-12-20") is True
+    assert _register_row_dated_after_run(kind, {"Date": date}, "2026-12-21") is False
+    assert _register_row_dated_after_run("china-order-form", {"Date": date}, "2026-12-20") is False
+
+
+def test_a_price_change_files_new_prices_are_not_captured_before_their_month(tmp_path):
+    """A price-change file GW lists before the month its name names: its current prices are in
+    force, and its new ones are dated after the run, so the snapshot keeps none of them. In that
+    month the same file's new prices are in force. Fake prices."""
+    name = "中国价格调整 - 2027年1月.xlsx"
+    china = _xlsx({"Sheet1": [
+        ("RRP 仅供参考 / RRPs are not binding",),
+        _CHINA_PRICE_HEADER,
+        ("20-121", "99189961266", "TN: BLACKSTONE VOID 1 12ML ROW", "5011921275878", 1, 155.55, 955.99, 166.66, 966.99),
+    ]})
+    path = f"2026/12/{name}"
+    site = _TradeSite([_asset(path, name.removesuffix(".xlsx"))], {f"{_SITE}/assets/{path}": china})
+
+    result, _site_ = _live_run(tmp_path, site=site)
+    unit = {o.key: o for o in result.observations}["mfr-gw-trade:99189961266"]
+    assert unit.hints["rrp"] == {"CNY": 155.55}
+    lines = [line for line in _snapshot_lines(tmp_path) if line["kind"] == "price-changes-china"]
+    assert [(line["row"].get("Current CNR"), "New CNR" in line["row"]) for line in lines] == [(155.55, False)]
+
+    result, _site_ = _live_run(tmp_path, site=site, run_date="2027-01-04")
+    unit = {o.key: o for o in result.observations}["mfr-gw-trade:99189961266"]
+    assert unit.hints["rrp"] == {"CNY": 166.66}
+    lines = [line for line in _snapshot_lines(tmp_path) if line["kind"] == "price-changes-china"]
+    assert [line["row"].get("New CNR") for line in lines] == [166.66]
 
 def test_every_listed_spreadsheet_is_fetched_and_judged_by_its_sheets(tmp_path):
     """Every spreadsheet the listing names is downloaded, in file_url order -- the price lists,
