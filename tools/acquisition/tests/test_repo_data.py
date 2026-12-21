@@ -28,6 +28,7 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 REPO_DATA = REPO_ROOT / "data"
 PAINT_HARVEST_BRIDGE = REPO_ROOT / "tools/acquisition/scripts/gen_paint_harvest.py"
 SET_CONTENTS_GENERATOR = REPO_ROOT / "tools/acquisition/scripts/gen_set_contents.py"
+GW_ROSTER_GENERATOR = REPO_ROOT / "tools/acquisition/scripts/gen_gw_paint_roster.py"
 
 
 @functools.lru_cache(maxsize=1)
@@ -84,6 +85,20 @@ def _codes_across_every_archive() -> dict[str, list[str]]:
             if code:
                 codes.setdefault(code, []).append(f"{path.stem}/{record['name']}")
     return codes
+
+
+@functools.lru_cache(maxsize=1)
+def _gw_roster_sources() -> frozenset[str]:
+    """The evidence gen_gw_paint_roster.py turns into data/paints/rosters/ (its EVIDENCE_SOURCES),
+    read off the script itself so this test and the generator cannot disagree. Same importlib
+    pattern, with its own sys.modules name, as `_set_contents_generator` above."""
+    if not GW_ROSTER_GENERATOR.exists():
+        return frozenset()
+    spec = importlib.util.spec_from_file_location("gen_gw_paint_roster_for_repo_data", GW_ROSTER_GENERATOR)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    return frozenset(module.EVIDENCE_SOURCES)
 
 
 def _require_repo_data() -> DataPaths:
@@ -233,11 +248,13 @@ def test_every_published_product_is_reachable_from_the_evidence_it_was_built_fro
 def test_every_paint_source_reaches_the_paint_catalog() -> None:
     """A harvested paint source that no bridge reads is evidence nobody consumes.
 
-    Paint sources are deliberately excluded from the product catalog, so `gen_paint_harvest.py`
-    is their ONLY route into anything published: if no bridge calls `paint_rows` for a source id,
-    its committed observations reach neither catalog and the harvest was wasted politeness. This
-    is a contract, not a report -- a new paint source must land with its bridge (or, if the
-    bridge genuinely cannot be written yet, the evidence should not be committed).
+    Paint sources are deliberately excluded from the product catalog, so they reach anything
+    published by one of two routes: a `gen_paint_harvest.py` bridge that calls `paint_rows` for the
+    source id, or -- for GW's own evidence -- `gen_gw_paint_roster.py`, which declares the sources
+    it reads in `EVIDENCE_SOURCES` and writes data/paints/rosters/ from them. A source on neither
+    route reaches no catalog and the harvest was wasted politeness. This is a contract, not a
+    report -- a new paint source must land with its reader (or, if the reader genuinely cannot be
+    written yet, the evidence should not be committed).
 
     Looks for `paint_rows`, not `read_observations`: on 2026-08-05 the crossover gate moved into
     that reader, so a bridge reading the raw JSONL is a bridge with no set gate (see
@@ -285,12 +302,13 @@ def test_every_paint_source_reaches_the_paint_catalog() -> None:
                 f"{source_dir.name} is paint-majority evidence but is not `catalog: paints`, so "
                 "the product resolver would publish its paints as products too."
             )
-            if f'paint_rows("{source_dir.name}"' not in bridged:
+            if f'paint_rows("{source_dir.name}"' not in bridged and source_dir.name not in _gw_roster_sources():
                 unbridged.append(source_dir.name)
 
     assert not unbridged, (
-        f"paint sources with no bridge in {PAINT_HARVEST_BRIDGE.name}: {unbridged} -- their "
-        "observations reach neither the product catalog nor data/paints/"
+        f"paint sources with no bridge in {PAINT_HARVEST_BRIDGE.name} and not read by "
+        f"{GW_ROSTER_GENERATOR.name}: {unbridged} -- their observations reach neither the product "
+        "catalog nor data/paints/"
     )
 
 
