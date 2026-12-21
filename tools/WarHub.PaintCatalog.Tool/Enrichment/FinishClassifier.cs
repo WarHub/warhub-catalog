@@ -11,9 +11,9 @@ public static partial class FinishClassifier
     /// <summary>
     /// Returns a new Paint with the Finish field populated.
     /// </summary>
-    public static Paint Enrich(Paint paint, string brandDisplayName)
+    public static Paint Enrich(Paint paint, string brandSlug)
     {
-        string? finish = Classify(brandDisplayName, paint.Set, paint.Name);
+        string? finish = Classify(brandSlug, paint.Set, paint.Name);
         if (finish is null)
             return paint;
 
@@ -24,7 +24,7 @@ public static partial class FinishClassifier
     /// Classifies a paint's finish based on brand, set name, and paint name.
     /// Returns null if no classification can be made.
     /// </summary>
-    internal static string? Classify(string brandDisplayName, string set, string name)
+    internal static string? Classify(string brandSlug, string set, string name)
     {
         string cleanSet = StripDiscontinued(set);
 
@@ -37,7 +37,7 @@ public static partial class FinishClassifier
             return "Metallic";
 
         // 3. Brand-specific set → finish mapping
-        string? brandFinish = ClassifyByBrand(brandDisplayName, cleanSet, name);
+        string? brandFinish = ClassifyByBrand(brandSlug, cleanSet, name);
         if (brandFinish is not null)
             return brandFinish;
 
@@ -83,21 +83,22 @@ public static partial class FinishClassifier
         return combined.Contains("satin");
     }
 
-    private static string? ClassifyByBrand(string brandDisplayName, string set, string name)
+    private static string? ClassifyByBrand(string brandSlug, string set, string name)
     {
-        return brandDisplayName switch
+        return brandSlug switch
         {
-            "Citadel Colour" => ClassifyCitadelFinish(set, name),
-            "Turbo Dork" => ClassifyTurboDorkFinish(set),
-            "Green Stuff World" => ClassifyGswFinish(set),
+            "citadel-colour" or "warhammer-colour" => ClassifyCitadelFinish(set, name),
+            "turbo-dork" => ClassifyTurboDorkFinish(set),
+            "green-stuff-world" => ClassifyGswFinish(set),
             _ => null
         };
     }
 
     private static string? ClassifyCitadelFinish(string set, string name)
     {
-        // Citadel Shade/Contrast/Technical can have special finishes
-        if (set is "Shade" or "Contrast" or "Glaze")
+        // Citadel Shade/Contrast/Technical can have special finishes. Tone Pro dries matte too;
+        // this runs after the metallic checks, so a metallic tone still reads Metallic.
+        if (set is "Shade" or "Contrast" or "Glaze" or "Tone Pro")
             return "Matte"; // shades/contrasts dry matte
 
         return null; // fall through to general detection

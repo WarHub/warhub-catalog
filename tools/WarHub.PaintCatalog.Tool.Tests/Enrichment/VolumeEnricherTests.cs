@@ -16,16 +16,16 @@ public class VolumeEnricherTests
     };
 
     [Theory]
-    [InlineData("Citadel Colour", "Base", 12, "pot")]
-    [InlineData("Citadel Colour", "Layer", 12, "pot")]
-    [InlineData("Citadel Colour", "Shade", 18, "pot")]
-    [InlineData("Citadel Colour", "Contrast", 18, "pot")]
-    [InlineData("Citadel Colour", "Technical", 24, "pot")]
-    [InlineData("Citadel Colour", "Spray", 400, "spray")]
-    [InlineData("Citadel Colour", "Dry", 12, "pot")]
+    [InlineData("citadel-colour", "Base", 12, "pot")]
+    [InlineData("citadel-colour", "Layer", 12, "pot")]
+    [InlineData("citadel-colour", "Shade", 18, "pot")]
+    [InlineData("citadel-colour", "Contrast", 18, "pot")]
+    [InlineData("citadel-colour", "Technical", 24, "pot")]
+    [InlineData("citadel-colour", "Spray", 400, "spray")]
+    [InlineData("citadel-colour", "Dry", 12, "pot")]
     // 24, not 12: measured 926/926 `AIR: … (24ML)` rows across every committed trade
     // workbook, zero at 12. See the rule comment in VolumeTable.
-    [InlineData("Citadel Colour", "Air", 24, "pot")]
+    [InlineData("citadel-colour", "Air", 24, "pot")]
     public void Enrich_Citadel_CorrectVolume(string brand, string set, int expectedVolume, string expectedPackaging)
     {
         Paint paint = MakePaint(set);
@@ -37,12 +37,12 @@ public class VolumeEnricherTests
     }
 
     [Theory]
-    [InlineData("Vallejo", "Model Color", 18, "dropper")]
-    [InlineData("Vallejo", "Game Color", 18, "dropper")]
-    [InlineData("Vallejo", "Model Air", 17, "dropper")]
-    [InlineData("Vallejo", "Mecha Color", 17, "dropper")]
-    [InlineData("Vallejo", "Metal Color", 32, "dropper")]
-    [InlineData("Vallejo", "Xpress Color", 18, "dropper")]
+    [InlineData("vallejo", "Model Color", 18, "dropper")]
+    [InlineData("vallejo", "Game Color", 18, "dropper")]
+    [InlineData("vallejo", "Model Air", 17, "dropper")]
+    [InlineData("vallejo", "Mecha Color", 17, "dropper")]
+    [InlineData("vallejo", "Metal Color", 32, "dropper")]
+    [InlineData("vallejo", "Xpress Color", 18, "dropper")]
     public void Enrich_Vallejo_CorrectVolume(string brand, string set, int expectedVolume, string expectedPackaging)
     {
         Paint paint = MakePaint(set);
@@ -70,7 +70,7 @@ public class VolumeEnricherTests
         // matching the brand and the brand-wide rule has a null set list, which matches every set,
         // so a set-specific row placed BELOW it is unreachable and every assertion here comes back
         // 17/dropper. That failure looks exactly like the repair never happening.
-        Paint enriched = VolumeEnricher.Enrich(MakePaint(set), "Green Stuff World");
+        Paint enriched = VolumeEnricher.Enrich(MakePaint(set), "green-stuff-world");
 
         Assert.Equal(expectedVolume, enriched.VolumeMl);
         Assert.Equal(expectedPackaging, enriched.Packaging);
@@ -88,7 +88,7 @@ public class VolumeEnricherTests
     [InlineData("Blackest Black")]
     public void Enrich_GreenStuffWorld_UnlistedSetsStillGetTheBrandWideDefault(string set)
     {
-        Paint enriched = VolumeEnricher.Enrich(MakePaint(set), "Green Stuff World");
+        Paint enriched = VolumeEnricher.Enrich(MakePaint(set), "green-stuff-world");
 
         Assert.Equal(17, enriched.VolumeMl);
         Assert.Equal("dropper", enriched.Packaging);
@@ -104,7 +104,7 @@ public class VolumeEnricherTests
         // brand-wide row has a null set list and so matches everything, and `Lookup` returns on
         // the FIRST match. A row for this set placed below it can never fire, and the failure
         // reads as 17/dropper -- indistinguishable from the repair never having been made.
-        Paint enriched = VolumeEnricher.Enrich(MakePaint("Xtreme Metal"), "AK Interactive");
+        Paint enriched = VolumeEnricher.Enrich(MakePaint("Xtreme Metal"), "ak-interactive");
 
         Assert.Equal(30, enriched.VolumeMl);
         Assert.Equal("dropper", enriched.Packaging);
@@ -121,7 +121,7 @@ public class VolumeEnricherTests
     [InlineData("Standard (3rd Gen)")]
     public void Enrich_AkInteractive_UnlistedSetsStillGetTheBrandWideDefault(string set)
     {
-        Paint enriched = VolumeEnricher.Enrich(MakePaint(set), "AK Interactive");
+        Paint enriched = VolumeEnricher.Enrich(MakePaint(set), "ak-interactive");
 
         Assert.Equal(17, enriched.VolumeMl);
         Assert.Equal("dropper", enriched.Packaging);
@@ -132,7 +132,7 @@ public class VolumeEnricherTests
     {
         Paint paint = MakePaint("Warpaints");
 
-        Paint enriched = VolumeEnricher.Enrich(paint, "Army Painter");
+        Paint enriched = VolumeEnricher.Enrich(paint, "army-painter");
 
         Assert.Equal(18, enriched.VolumeMl);
         Assert.Equal("dropper", enriched.Packaging);
@@ -143,7 +143,7 @@ public class VolumeEnricherTests
     {
         Paint paint = MakePaint("Pro Acryl");
 
-        Paint enriched = VolumeEnricher.Enrich(paint, "Monument (Pro Acryl)");
+        Paint enriched = VolumeEnricher.Enrich(paint, "monument-pro-acryl");
 
         Assert.Equal(22, enriched.VolumeMl);
         Assert.Equal("dropper", enriched.Packaging);
@@ -165,16 +165,16 @@ public class VolumeEnricherTests
     {
         Paint paint = MakePaint("Foundation (discontinued)");
 
-        Paint enriched = VolumeEnricher.Enrich(paint, "Citadel Colour");
+        Paint enriched = VolumeEnricher.Enrich(paint, "citadel-colour");
 
         // VolumeTable should handle stripping "(discontinued)" suffix
         Assert.NotNull(enriched.VolumeMl);
     }
 
     [Theory]
-    [InlineData("Citadel Colour", "Base")]
-    [InlineData("Green Stuff World", "Primer")]
-    [InlineData("Vallejo", "Pigment FX")]
+    [InlineData("citadel-colour", "Base")]
+    [InlineData("green-stuff-world", "Primer")]
+    [InlineData("vallejo", "Pigment FX")]
     [InlineData("Unknown Brand", "Unknown Set")]
     public void Enrich_NoRuleInTheTableStatesAMass(string brand, string set)
     {
@@ -214,7 +214,7 @@ public class VolumeEnricherTests
             IsDiscontinued = true
         };
 
-        Paint enriched = VolumeEnricher.Enrich(paint, "Vallejo");
+        Paint enriched = VolumeEnricher.Enrich(paint, "vallejo");
 
         Assert.Equal("Test Paint", enriched.Name);
         Assert.Equal("70.950", enriched.ProductCode);

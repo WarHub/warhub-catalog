@@ -137,6 +137,7 @@ internal static partial class PaintBuilder
                 SupersededBy: Trimmed(e.Paint.SupersededBy),
                 Equivalents: [], // filled below
                 FormerNames: e.Paint.FormerNames is { Count: > 0 } former ? former : null,
+                HexBasis: HexBasis(e),
                 Gradient: Gradient(e),
                 ColourFamily: Trimmed(e.Paint.Details.ColourFamily),
                 ColourGroup: Trimmed(e.Paint.Details.ColourGroup),
@@ -400,6 +401,22 @@ internal static partial class PaintBuilder
         }
         return new PaintGradient(g.Axis, stops);
     }
+
+    /// <summary>The basis of the record's hex, refusing a value outside the vocabulary the schema
+    /// declares; absent whenever the hex is, because a basis of no colour describes nothing.</summary>
+    private static string? HexBasis(Entry e)
+    {
+        string? basis = Trimmed(e.Paint.Details.HexBasis);
+        if (basis is null || NormalizeHex(e.Paint.Details.Hex) is null)
+            return null;
+        return HexBases.Contains(basis)
+            ? basis
+            : throw new InvalidOperationException(
+                $"{Describe(e.BrandSlug, e.Paint)}: hexBasis '{basis}' is not one of {string.Join(", ", HexBases.Order(StringComparer.Ordinal))}");
+    }
+
+    private static readonly HashSet<string> HexBases =
+        new(StringComparer.Ordinal) { "gw-tile", "svg-fill", "chart", "override" };
 
     private static string? Trimmed(string? value) =>
         string.IsNullOrWhiteSpace(value) ? null : value.Trim();

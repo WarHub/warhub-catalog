@@ -3,8 +3,8 @@
 CanonicalProduct.contentSkus holds the manufacturer's own RAW product codes for what a boxed set
 contains. Resolving them needs the PAINT catalog, which the product resolver deliberately never
 loads (see models/catalog.py:56-78), so the join happens ONCE, here, and the committed YAML is
-the audit trail — same architecture as gen_paint_barcodes.py and gen_paint_harvest.py, and the
-same posture: reads only committed files, no network, deterministic, byte-identical on re-run.
+the audit trail — same architecture as gen_paint_harvest.py, and the same posture: reads only
+committed files, no network, deterministic, byte-identical on re-run.
 
 WHY THE JOIN CANNOT BE DEFERRED TO A PUBLISHER. It is fuzzy in exactly one place — Reaper's site
 zero-pads product codes (`09412`) and the paint archive does not (`9412`) — and it is refusable
@@ -606,8 +606,8 @@ def main() -> None:
         if not any(c.paints for c in catalogs):
             # The paint archive is written by a different pipeline (the C# tool). On a fresh
             # clone, or if this ever runs before that tool, resolving would refuse every ref and
-            # commit a file claiming the whole brand is missing. Skip instead -- same posture as
-            # gen_paint_barcodes.py's absent-evidence skip.
+            # commit a file claiming the whole brand is missing. Skip instead -- the posture every
+            # generator here takes on absent input.
             print(f"SKIP {manufacturer}: paint archive data/paints/brands/{brand}.yaml is empty "
                   f"or absent; leaving any existing set-contents file untouched.")
             written.add(manufacturer)

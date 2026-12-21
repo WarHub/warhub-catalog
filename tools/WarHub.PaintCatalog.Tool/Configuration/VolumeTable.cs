@@ -1,14 +1,15 @@
 namespace WarHub.PaintCatalog.Tool.Configuration;
 
 /// <summary>
-/// Deterministic volume and packaging lookup from (brand, set).
+/// Deterministic volume and packaging lookup from (brand slug, set). The Citadel Colour rules
+/// apply to Warhammer Colour too (<see cref="BrandRegistry.IsGw"/>): one range, two labels.
 /// </summary>
 public static class VolumeTable
 {
     private static readonly List<VolumeRule> Rules =
     [
-        // Citadel Colour
-        new("Citadel Colour", ["Base", "Layer", "Dry", "Glaze", "Edge", "Foundation"], 12, "pot"),
+        // Citadel Colour, and its successor label Warhammer Colour (see Lookup)
+        new("citadel-colour", ["Base", "Layer", "Dry", "Glaze", "Edge", "Foundation"], 12, "pot"),
         // Air ships at 24 ml, not 12. It was lumped in with Base/Layer above from this repo's first
         // commit, which made all 78 Air paints 12 ml -- a value with no support anywhere in the
         // data. Measured 2026-07-31 over the committed trade extract: of 926 rows across all 20
@@ -27,32 +28,32 @@ public static class VolumeTable
         // map exactly onto the post-2019 SSC block 28-01..28-80.
         //
         // A PRE-2019 12 ml pot is therefore a different product with its own code and barcode, and
-        // must NOT inherit this constant -- give it the manufacturer bridge or an override. That is
+        // must NOT inherit this constant -- give it a roster release or an override. That is
         // also why this stays a per-(brand, set) constant rather than becoming a claim about the
         // range for all time.
         //
-        // This is a TABLE fix rather than 33 bridge entries because the bridge reads RESOLVED
-        // observations, which only hold live SKUs: 31 of the 33 stragglers were culled from GW's
-        // register on 2022-06-13 and can never be reached by it. The 2022 event is a re-code plus a
-        // cull, NOT a repack -- every one of the 30 Air rows in the `Code Changes` register carries
-        // the same `(24ML)` description on both sides with its SSC preserved, while both the
-        // product code and the barcode change. So the generations are distinct products of
-        // identical volume, and the pre-2022 pots were 24 ml too.
-        new("Citadel Colour", ["Air"], 24, "pot"),
-        new("Citadel Colour", ["Shade", "Contrast"], 18, "pot"),
-        new("Citadel Colour", ["Technical"], 24, "pot"),
-        new("Citadel Colour", ["Spray"], 400, "spray"),
+        // This is a TABLE fix rather than 33 entries in the barcode bridge of the time because that
+        // bridge read RESOLVED observations, which only hold live SKUs: 31 of the 33 stragglers
+        // were culled from GW's register on 2022-06-13 and can never be reached by it. The 2022
+        // event is a re-code plus a cull, NOT a repack -- every one of the 30 Air rows in the
+        // `Code Changes` register carries the same `(24ML)` description on both sides with its
+        // SSC preserved, while both the product code and the barcode change. So the generations
+        // are distinct products of identical volume, and the pre-2022 pots were 24 ml too.
+        new("citadel-colour", ["Air"], 24, "pot"),
+        new("citadel-colour", ["Shade", "Contrast"], 18, "pot"),
+        new("citadel-colour", ["Technical"], 24, "pot"),
+        new("citadel-colour", ["Spray"], 400, "spray"),
 
         // Vallejo — various ranges
-        new("Vallejo", ["Model Color", "Game Color", "Game Color Special FX", "Xpress Color"], 18, "dropper"),
-        new("Vallejo", ["Model Air", "Game Air", "Mecha Color", "Surface Primer", "Panzer Aces", "Nocturna Models"], 17, "dropper"),
-        new("Vallejo", ["Metal Color"], 32, "dropper"),
-        new("Vallejo", ["True Metallic Metal"], 18, "dropper"),
-        new("Vallejo", ["Pigment FX"], 30, "jar"),
+        new("vallejo", ["Model Color", "Game Color", "Game Color Special FX", "Xpress Color"], 18, "dropper"),
+        new("vallejo", ["Model Air", "Game Air", "Mecha Color", "Surface Primer", "Panzer Aces", "Nocturna Models"], 17, "dropper"),
+        new("vallejo", ["Metal Color"], 32, "dropper"),
+        new("vallejo", ["True Metallic Metal"], 18, "dropper"),
+        new("vallejo", ["Pigment FX"], 30, "jar"),
         // AK promoted ranges (2026-07-24): Quick Gen bottles are 18 ml ("79 COLORS + 1 MEDIUM
         // 18ML" full-range listing); Color Punch ships in the standard 3rd-gen 17 ml dropper.
-        new("AK Interactive", ["Quick Gen"], 18, "dropper"),
-        new("AK Interactive", ["Color Punch (3rd Gen)"], 17, "dropper"),
+        new("ak-interactive", ["Quick Gen"], 18, "dropper"),
+        new("ak-interactive", ["Color Punch (3rd Gen)"], 17, "dropper"),
         // Xtreme Metal, promoted 2026-08-09 with no rule, so all 23 records took the brand-wide
         // 17 ml below while their own committed NAME said 30 -- `Xtreme Metal Aluminium 30ml`
         // published as `volumeMl: 17`. Measured 2026-08-11: 23 of 23 names state a volume, all 23
@@ -61,41 +62,41 @@ public static class VolumeTable
         // same pair the Green Stuff World rows below were justified on.
         // `dropper` restates what all 23 already carry, so it asserts nothing new; writing null
         // would CLEAR the container on 23 records, a different change than the one intended.
-        new("AK Interactive", ["Xtreme Metal"], 30, "dropper"),
+        new("ak-interactive", ["Xtreme Metal"], 30, "dropper"),
         // NO ROW FOR "Weathering Effects", the other set promoted the same day, and the absence is
         // deliberate. Its 78 records state a volume nowhere: 0 of 78 names carry an ml token, and
         // the mfr-ak-interactive observations expose only {category, categorySlugs, description}
         // -- there is no `ml` hint for the bridge to read, unlike mfr-greenstuffworld. A constant
         // here would be the speculative row the VolumeRule docstring forbids; those records keep
         // the brand-wide default until a source states otherwise, per the Dipping Inks precedent.
-        new("Vallejo", ["Liquid Gold"], 35, "dropper"),
-        new("Vallejo", ["Premium Airbrush Color"], 60, "dropper"),
-        new("Vallejo", ["Hobby Paint"], 18, "dropper"),
-        new("Vallejo", ["Arte Deco"], 60, "dropper"),
+        new("vallejo", ["Liquid Gold"], 35, "dropper"),
+        new("vallejo", ["Premium Airbrush Color"], 60, "dropper"),
+        new("vallejo", ["Hobby Paint"], 18, "dropper"),
+        new("vallejo", ["Arte Deco"], 60, "dropper"),
 
         // Army Painter
-        new("Army Painter", ["Warpaints", "Warpaints Fanatic", "Speedpaint", "Washes"], 18, "dropper"),
+        new("army-painter", ["Warpaints", "Warpaints Fanatic", "Speedpaint", "Washes"], 18, "dropper"),
 
         // AK Interactive
-        new("AK Interactive", null, 17, "dropper"),
+        new("ak-interactive", null, 17, "dropper"),
 
         // AK Real Color
-        new("AK Real Color", null, 10, "jar"),
+        new("ak-real-color", null, 10, "jar"),
 
         // Scale75
-        new("Scale75", null, 17, "dropper"),
+        new("scale75", null, 17, "dropper"),
 
         // Monument (Pro Acryl)
-        new("Monument (Pro Acryl)", null, 22, "dropper"),
+        new("monument-pro-acryl", null, 22, "dropper"),
 
         // Kimera Kolors
-        new("Kimera Kolors", null, 30, "dropper"),
+        new("kimera-kolors", null, 30, "dropper"),
 
         // Turbo Dork
-        new("Turbo Dork", null, 20, "dropper"),
+        new("turbo-dork", null, 20, "dropper"),
 
         // Reaper
-        new("Reaper", null, 15, "dropper"),
+        new("reaper", null, 15, "dropper"),
 
         // P3
         // The RELAUNCHED range is 18 ml too, but it is not a pot: Steamforged ships it in a
@@ -108,20 +109,20 @@ public static class VolumeTable
         //
         // Ordered before the brand-wide rule because `Lookup` is first-match-wins and a
         // set-filtered rule that sits after an unfiltered one for the same brand is unreachable.
-        new("P3 (Privateer Press)", ["P3 Paints"], 18, "dropper"),
-        new("P3 (Privateer Press)", null, 18, "pot"),
+        new("p3", ["P3 Paints"], 18, "dropper"),
+        new("p3", null, 18, "pot"),
 
         // Tamiya
-        new("Tamiya", null, 10, "jar"),
+        new("tamiya", null, 10, "jar"),
 
         // Humbrol
-        new("Humbrol", null, 14, "tin"),
+        new("humbrol", null, 14, "tin"),
 
         // Coat D'Armes
-        new("Coat D'Armes", null, 18, "dropper"),
+        new("coat-darmes", null, 18, "dropper"),
 
         // Foundry
-        new("Foundry", null, 20, "pot"),
+        new("foundry", null, 20, "pot"),
 
         // Green Stuff World
         // Five ranges GSW does not sell in the 17 ml dropper the brand-wide rule below assumes.
@@ -174,36 +175,37 @@ public static class VolumeTable
         // wrong rather than confidently wrong. The figures quoted here before were 5399/1449/924/
         // 115/12: they describe the state BEFORE the spray row at :151 existed and were already
         // stale when this comment was written.
-        new("Green Stuff World", ["Spray Primer", "Chameleon Spray", "Chrome Spray"], 400, "spray"),
-        new("Green Stuff World", ["Flexible"], 240, "dropper"),
-        new("Green Stuff World", ["Dry Brush"], 30, "dropper"),
-        new("Green Stuff World", null, 17, "dropper"),
+        new("green-stuff-world", ["Spray Primer", "Chameleon Spray", "Chrome Spray"], 400, "spray"),
+        new("green-stuff-world", ["Flexible"], 240, "dropper"),
+        new("green-stuff-world", ["Dry Brush"], 30, "dropper"),
+        new("green-stuff-world", null, 17, "dropper"),
 
         // Mr Hobby
-        new("Mr Hobby", null, 10, "jar"),
+        new("mr-hobby", null, 10, "jar"),
 
         // Warcolours
-        new("Warcolours", null, 15, "dropper"),
+        new("warcolours", null, 15, "dropper"),
 
         // Mission Models
-        new("Mission Models", null, 30, "dropper"),
+        new("mission-models", null, 30, "dropper"),
 
         // Two Thin Coats
-        new("Two Thin Coats", null, 15, "dropper"),
+        new("two-thin-coats", null, 15, "dropper"),
 
         // AMMO by Mig Jimenez
-        new("AMMO by Mig Jimenez", null, 17, "dropper"),
+        new("ammo-mig", null, 17, "dropper"),
     ];
 
     /// <summary>
     /// Looks up the net-contents claim for a brand/set combination.
     /// Returns null if no match found; a match may still abstain on any individual field.
     /// </summary>
-    public static (int? VolumeMl, string? Packaging, int? WeightG)? Lookup(string brandDisplayName, string set)
+    public static (int? VolumeMl, string? Packaging, int? WeightG)? Lookup(string brandSlug, string set)
     {
+        string ruleSlug = BrandRegistry.IsGw(brandSlug) ? BrandRegistry.CitadelColour : brandSlug;
         foreach (VolumeRule rule in Rules)
         {
-            if (!string.Equals(rule.BrandDisplayName, brandDisplayName, StringComparison.OrdinalIgnoreCase))
+            if (!string.Equals(rule.BrandSlug, ruleSlug, StringComparison.Ordinal))
                 continue;
 
             // If rule has specific sets, match against them
@@ -252,7 +254,7 @@ public static class VolumeTable
     /// dropper/jar/pot/tin/spray vocabulary, none of which describes a tub.
     /// </summary>
     private record VolumeRule(
-        string BrandDisplayName,
+        string BrandSlug,
         IReadOnlyList<string>? Sets,
         int? VolumeMl,
         string? Packaging,

@@ -7,10 +7,10 @@ namespace WarHub.PaintCatalog.Tool.Enrichment;
 /// Enriches paints with deterministic net-contents data (volume / weight / container).
 ///
 /// <see cref="VolumeTable"/> is a per-(brand, set) CONSTANT — a floor, not the truth. It writes
-/// whatever it states, so it must run before any evidence-backed source: <see cref="BarcodeEnricher"/>
-/// overwrites <c>VolumeMl</c> with the manufacturer's own figure where one exists, and
-/// <see cref="OverrideApplier"/> beats both. Sets whose real pot size varies per paint (Citadel
-/// Technical ships at 12, 18 and 24 ml) cannot be expressed here at all and rely on that.
+/// whatever it states, so it must run before any evidence-backed source: <see cref="OverrideApplier"/>
+/// beats it, and a brand built from a roster never runs it (the roster states the manufacturer's
+/// own pot size). Sets whose real pot size varies per paint (Citadel Technical ships at 12, 18 and
+/// 24 ml) cannot be expressed here at all and rely on that.
 ///
 /// Since 2026-08-06 a rule may ABSTAIN on any individual field, so the write is no longer
 /// unconditional per field — see <see cref="NetContents"/>. On today's table (38 rules, every one
@@ -22,9 +22,9 @@ public static class VolumeEnricher
     /// <summary>
     /// Returns a new Paint with the net-contents triple folded in from the brand/set lookup.
     /// </summary>
-    public static Paint Enrich(Paint paint, string brandDisplayName)
+    public static Paint Enrich(Paint paint, string brandSlug)
     {
-        var lookup = VolumeTable.Lookup(brandDisplayName, paint.Set);
+        var lookup = VolumeTable.Lookup(brandSlug, paint.Set);
         if (lookup is null)
             return paint;
 

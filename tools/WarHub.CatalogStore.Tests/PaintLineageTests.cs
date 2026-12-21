@@ -121,5 +121,59 @@ public sealed class PaintLineageTests
         // Both callers refuse a duplicate id first; reaching here with one is a caller's bug.
         Assert.Throws<ArgumentException>(() => PaintLineage.Resolve(
             [P("c/ghost-ash", "Ghost Ash", "Technical"), P("c/ghost-ash", "Ghost Ash", "Layer")]));
+        Assert.Throws<ArgumentException>(() => PaintLineage.Link(
+            [P("c/ghost-ash", "Ghost Ash", "Technical"), P("c/ghost-ash", "Ghost Ash", "Layer")]));
+    }
+
+    /// <summary>
+    /// Link reads only the forward direction and derives the other, across brands: the case
+    /// <see cref="A_predecessor_whose_successor_lost_the_back_link_is_a_problem"/> refuses is the
+    /// case Link repairs, and the stale back-link a record still carries is dropped.
+    /// </summary>
+    [Fact]
+    public void Link_derives_every_supersedes_from_the_forward_links_and_ignores_the_stored_ones()
+    {
+        PaintLineageSubject[] subjects =
+        [
+            P("citadel-colour/hexwraith-flame-technical", "Hexwraith Flame", "Technical", supersededBy: "Hexwraith Flame|Contrast"),
+            // Lost its back-link, and still lists a predecessor whose supersededBy points elsewhere.
+            P("citadel-colour/hexwraith-flame-contrast", "Hexwraith Flame", "Contrast", "warhammer-colour/hexwraith-flame", "citadel-colour/khorne-red"),
+            P("warhammer-colour/hexwraith-flame", "Hexwraith Flame", "Contrast"),
+            P("citadel-colour/khorne-red", "Khorne Red", "Base", supersededBy: "warhammer-colour/hexwraith-flame"),
+        ];
+
+        PaintLineageResult linked = PaintLineage.Link(subjects);
+
+        Assert.Empty(linked.Problems);
+        Assert.Equal(new PaintLineageLinks(null, "citadel-colour/hexwraith-flame-contrast"), linked.Links[0]);
+        Assert.Equal(["citadel-colour/hexwraith-flame-technical"], linked.Links[1].Supersedes);
+        Assert.Equal("warhammer-colour/hexwraith-flame", linked.Links[1].SupersededBy);
+        Assert.Equal(["citadel-colour/hexwraith-flame-contrast", "citadel-colour/khorne-red"], linked.Links[2].Supersedes);
+        Assert.Null(linked.Links[2].SupersededBy);
+
+        // What Link writes, Resolve accepts.
+        PaintLineageSubject[] written = [.. subjects.Select((s, i) => s with
+        {
+            Supersedes = linked.Links[i].Supersedes,
+            SupersededBy = linked.Links[i].SupersededBy,
+        })];
+        Assert.Empty(PaintLineage.Resolve(written).Problems);
+    }
+
+    [Theory]
+    [InlineData("w/nothing", "lineage id 'w/nothing' names no paint")]
+    [InlineData("Twin|Layer", "lineage 'Twin|Layer' names more than one paint in 'c'; name it by id")]
+    [InlineData("c/ghost-ash", "lineage 'c/ghost-ash' names the record itself")]
+    public void Link_refuses_a_forward_value_that_names_no_other_single_paint(string successor, string expected)
+    {
+        PaintLineageResult linked = PaintLineage.Link(
+        [
+            P("c/ghost-ash", "Ghost Ash", "Technical", supersededBy: successor),
+            P("c/twin-a1", "Twin", "Layer"),
+            P("c/twin-b2", "Twin", "Layer"),
+        ]);
+
+        Assert.Equal([$"c/ghost-ash 'Ghost Ash' [Technical]: {expected}"], linked.Problems);
+        Assert.All(linked.Links, l => Assert.Equal(new PaintLineageLinks(null, null), l));
     }
 }

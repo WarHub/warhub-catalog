@@ -30,7 +30,8 @@ import yaml
 def norm(s: str | None) -> str:
     """Lowercase alphanumerics only -- the repo's name-join normalizer.
 
-    Was the identical five-line body in gen_paint_harvest.py:194 AND gen_paint_barcodes.py:111.
+    Was the identical five-line body in gen_paint_harvest.py:194 AND the Citadel barcode bridge
+    (retired 2026-12-20).
     """
     return re.sub(r"[^a-z0-9]", "", (s or "").lower())
 

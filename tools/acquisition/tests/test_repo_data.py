@@ -263,8 +263,8 @@ def test_every_paint_source_reaches_the_paint_catalog() -> None:
 
     "Paint source" = most of its observations are paint-kind. The ratio matters: mfr-gw-trade
     (346 paints in a 6,914-row trade workbook) and legacy-catalog are product sources that
-    happen to carry some paints, and they reach the paint catalog by a different bridge
-    (gen_paint_barcodes.py); mfr-reaper is a paint source whose paint-set pages are not.
+    happen to carry some paints (mfr-gw-trade reaches the paint catalog through the GW paint
+    rosters); mfr-reaper is a paint source whose paint-set pages are not.
 
     IF mfr-warmachine EVER TRIPS THE RATIO, `catalog: paints` IS THE WRONG FIX. It is a
     manufacturer STOREFRONT that a bridge reads under a documented role exception (see

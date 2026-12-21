@@ -13,13 +13,13 @@ namespace WarHub.PaintCatalog.Tool.Enrichment;
 ///
 /// - `additions`: NEW paints proposed by catalog-role sources (manufacturer catalog sites,
 ///   never storefronts). Appended BEFORE the enrichment chain so VolumeEnricher, the
-///   type/finish classifiers, EanComputer and BarcodeEnricher treat them like native paints.
+///   type/finish classifiers and EanComputer treat them like native paints.
 ///   Additions carry no colour (manufacturers don't publish hex): Hex is empty and R/G/B zero
 ///   until an override or a later swatch-extraction pass fills them — empty-hex paints are
 ///   excluded from equivalence matching (they would otherwise read as pure black).
 /// - `enrich`: exact "{Name}|{Set}" identities matched at generation time (fuzzy logic lives
-///   in Python, once). Fills ONLY a blank Ean/ImageUrl — same identity discipline as
-///   BarcodeEnricher: ProductCode and Hex are part of the identity key and are never touched,
+///   in Python, once). Fills ONLY a blank Ean/ImageUrl: ProductCode and Hex are part of the
+///   identity key and are never touched,
 ///   even though the harvest file records the store SKU for audit.
 /// </summary>
 public static class HarvestApplier
@@ -72,7 +72,7 @@ public static class HarvestApplier
 
     /// <summary>
     /// Loads every {brand-slug}.yaml in the harvest directory. Missing directory → empty
-    /// (the harvest is an optional, separately-generated input, exactly like --barcodes).
+    /// (the harvest is an optional, separately-generated input, like the rosters).
     /// </summary>
     public static IReadOnlyDictionary<string, BrandHarvest> Load(string? harvestDir)
     {

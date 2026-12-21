@@ -1,33 +1,53 @@
 namespace WarHub.PaintCatalog.Tool.Configuration;
 
 /// <summary>
-/// Registry of miniature paint brands with metadata for filtering and mapping.
+/// Registry of miniature paint brands, keyed by brand SLUG -- the key every archive file, every
+/// paint id and every override section already uses. A brand's Arcturus file is one of its
+/// possible sources, not its identity: Warhammer Colour has none and is built from its GW roster
+/// alone (PaintCatalogApp's <c>--rosters</c>).
 /// </summary>
 public static class BrandRegistry
 {
-    private static readonly Dictionary<string, BrandInfo> Brands = new(StringComparer.OrdinalIgnoreCase)
+    /// <summary>The GW brand GW renamed Citadel Colour to on 2026-03-06.</summary>
+    public const string WarhammerColour = "warhammer-colour";
+
+    /// <summary>GW's former label, kept as its own brand so every published Citadel id stays.</summary>
+    public const string CitadelColour = "citadel-colour";
+
+    private static readonly Dictionary<string, BrandInfo> Brands = new BrandInfo[]
     {
-        ["AK"] = new("AK Interactive", "ak-interactive", "AK.md"),
-        ["AKRC"] = new("AK Real Color", "ak-real-color", "AKRC.md"),
-        ["Army_Painter"] = new("Army Painter", "army-painter", "Army_Painter.md"),
-        ["Citadel_Colour"] = new("Citadel Colour", "citadel-colour", "Citadel_Colour.md"),
-        ["CoatDArmes"] = new("Coat D'Armes", "coat-darmes", "CoatDArmes.md"),
-        ["Foundry"] = new("Foundry", "foundry", "Foundry.md"),
-        ["GreenStuffWorld"] = new("Green Stuff World", "green-stuff-world", "GreenStuffWorld.md"),
-        ["Humbrol"] = new("Humbrol", "humbrol", "Humbrol.md"),
-        ["KimeraKolors"] = new("Kimera Kolors", "kimera-kolors", "KimeraKolors.md"),
-        ["Mig"] = new("AMMO by Mig Jimenez", "ammo-mig", "Mig.md"),
-        ["MissionModels"] = new("Mission Models", "mission-models", "MissionModels.md"),
-        ["Monument"] = new("Monument (Pro Acryl)", "monument-pro-acryl", "Monument.md"),
-        ["MrHobby"] = new("Mr Hobby", "mr-hobby", "MrHobby.md"),
-        ["P3"] = new("P3 (Privateer Press)", "p3", "P3.md"),
-        ["Reaper"] = new("Reaper", "reaper", "Reaper.md"),
-        ["Scale75"] = new("Scale75", "scale75", "Scale75.md"),
-        ["Tamiya"] = new("Tamiya", "tamiya", "Tamiya.md"),
-        ["TurboDork"] = new("Turbo Dork", "turbo-dork", "TurboDork.md"),
-        ["Vallejo"] = new("Vallejo", "vallejo", "Vallejo.md"),
-        ["Warcolours"] = new("Warcolours", "warcolours", "Warcolours.md"),
-    };
+        new("AK Interactive", "ak-interactive", "AK.md"),
+        new("AK Real Color", "ak-real-color", "AKRC.md"),
+        new("Army Painter", "army-painter", "Army_Painter.md"),
+        // A FORMER brand: GW relabelled its paints Warhammer Colour on 2026-03-06. The records keep
+        // this slug and their ids -- they are the archive of what was sold under the old label --
+        // and the relabelled pots are records of the successor, linked to these by lineage.
+        new("Citadel Colour", CitadelColour, "Citadel_Colour.md",
+            Status: "former", RenamedOn: "2026-03-06", SucceededBy: WarhammerColour),
+        new("Coat D'Armes", "coat-darmes", "CoatDArmes.md"),
+        new("Foundry", "foundry", "Foundry.md"),
+        new("Green Stuff World", "green-stuff-world", "GreenStuffWorld.md"),
+        new("Humbrol", "humbrol", "Humbrol.md"),
+        new("Kimera Kolors", "kimera-kolors", "KimeraKolors.md"),
+        new("AMMO by Mig Jimenez", "ammo-mig", "Mig.md"),
+        new("Mission Models", "mission-models", "MissionModels.md"),
+        new("Monument (Pro Acryl)", "monument-pro-acryl", "Monument.md"),
+        new("Mr Hobby", "mr-hobby", "MrHobby.md"),
+        new("P3 (Privateer Press)", "p3", "P3.md"),
+        new("Reaper", "reaper", "Reaper.md"),
+        new("Scale75", "scale75", "Scale75.md"),
+        new("Tamiya", "tamiya", "Tamiya.md"),
+        new("Turbo Dork", "turbo-dork", "TurboDork.md"),
+        new("Vallejo", "vallejo", "Vallejo.md"),
+        new("Warcolours", "warcolours", "Warcolours.md"),
+        // No Arcturus file: every record comes from its GW roster (data/paints/rosters).
+        new("Warhammer Colour", WarhammerColour, ArcturusFile: null),
+    }.ToDictionary(b => b.Slug, StringComparer.Ordinal);
+
+    // Arcturus file stem -> brand, for the files that have one.
+    private static readonly Dictionary<string, BrandInfo> ByArcturusStem = Brands.Values
+        .Where(b => b.ArcturusFile is not null)
+        .ToDictionary(b => Path.GetFileNameWithoutExtension(b.ArcturusFile!), StringComparer.OrdinalIgnoreCase);
 
     // Craft/art brands to exclude
     private static readonly HashSet<string> ExcludedFileNames = new(StringComparer.OrdinalIgnoreCase)
@@ -38,24 +58,26 @@ public static class BrandRegistry
         "RAL.md", "Revell.md", "TomColor.md"
     };
 
-    /// <summary>
-    /// Gets all registered miniature paint brands.
-    /// </summary>
-    public static IReadOnlyList<BrandInfo> AllBrands => Brands.Values.ToList();
+    /// <summary>Every registered brand, ordered by slug.</summary>
+    public static IReadOnlyList<BrandInfo> AllBrands =>
+        [.. Brands.Values.OrderBy(b => b.Slug, StringComparer.Ordinal)];
 
-    /// <summary>
-    /// Gets all registered miniature paint brands as a dictionary.
-    /// </summary>
+    /// <summary>Every registered brand keyed by slug.</summary>
     public static IReadOnlyDictionary<string, BrandInfo> GetAll() => Brands;
 
+    /// <summary>The brand with this slug, or null.</summary>
+    public static BrandInfo? GetBySlug(string slug) => Brands.GetValueOrDefault(slug);
+
+    /// <summary>The brand whose Arcturus file this is (a file name without path), or null.</summary>
+    public static BrandInfo? GetByFileName(string fileName) =>
+        ByArcturusStem.GetValueOrDefault(Path.GetFileNameWithoutExtension(fileName));
+
     /// <summary>
-    /// Tries to get brand info from a file name (without path).
+    /// The brand a <c>--brand</c> filter names: its display name, as the workflow input and
+    /// AGENTS.md document it. Case-insensitive.
     /// </summary>
-    public static BrandInfo? GetByFileName(string fileName)
-    {
-        string key = Path.GetFileNameWithoutExtension(fileName);
-        return Brands.GetValueOrDefault(key);
-    }
+    public static BrandInfo? GetByDisplayName(string displayName) =>
+        Brands.Values.FirstOrDefault(b => b.DisplayName.Equals(displayName, StringComparison.OrdinalIgnoreCase));
 
     /// <summary>
     /// Returns true if the file should be excluded (craft/art brand).
@@ -64,13 +86,28 @@ public static class BrandRegistry
         ExcludedFileNames.Contains(Path.GetFileName(fileName));
 
     /// <summary>
-    /// Returns true if the file is a known miniature paint brand.
+    /// Returns true if the file is the Arcturus file of a registered brand.
     /// </summary>
-    public static bool IsMiniatureBrand(string fileName)
-    {
-        string key = Path.GetFileNameWithoutExtension(fileName);
-        return Brands.ContainsKey(key);
-    }
+    public static bool IsMiniatureBrand(string fileName) => GetByFileName(fileName) is not null;
+
+    /// <summary>
+    /// True for the two GW brands. GW sells one range under both labels, so every brand-keyed rule
+    /// written for Citadel Colour (VolumeTable, the type, finish and role classifiers) applies to
+    /// Warhammer Colour as well.
+    /// </summary>
+    public static bool IsGw(string slug) => slug is CitadelColour or WarhammerColour;
 }
 
-public record BrandInfo(string DisplayName, string Slug, string FileName);
+/// <summary>
+/// One paint brand. <paramref name="ArcturusFile"/> is its file in Arcturus5404/miniature-paints,
+/// null for a brand built from other sources only. The last three state the brand's own lifecycle
+/// and are set together or not at all: <paramref name="Status"/> <c>former</c> for a label the
+/// manufacturer retired, the date it did so, and the slug of the brand that replaced it.
+/// </summary>
+public record BrandInfo(
+    string DisplayName,
+    string Slug,
+    string? ArcturusFile,
+    string? Status = null,
+    string? RenamedOn = null,
+    string? SucceededBy = null);

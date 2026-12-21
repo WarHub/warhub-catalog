@@ -136,19 +136,20 @@ def test_missing_name_does_not_raise() -> None:
 
 # --- T9: import hygiene ----------------------------------------------------------------------
 #
-# Both tests below guard the SAME property of the same workflow line, which is why they live
-# together in a file otherwise about crossover.py: paint-catalog-update.yml runs two scripts as
-# `uv run --with pyyaml python ...`, and between them they reach resolve/crossover.py and
-# paints/catalog.py through sys.path bootstraps. A third-party import in either -- or in any
-# package __init__ on the way -- breaks that line at import time.
+# Both tests below guard the SAME property of the same workflow step, which is why they live
+# together in a file otherwise about crossover.py: paint-catalog-update.yml's "Regenerate
+# manufacturer paint harvest files" step runs gen_paint_harvest.py as
+# `uv run --with pyyaml python ...`, and the script reaches resolve/crossover.py and
+# paints/catalog.py through a sys.path bootstrap. A third-party import in either -- or in any
+# package __init__ on the way -- breaks that step at import time.
 
 
 def test_crossover_imports_no_third_party_module() -> None:
-    """Guards the pure-pyyaml property of .github/workflows/paint-catalog-update.yml:75.
+    """Guards the pure-pyyaml property of paint-catalog-update.yml's harvest step.
 
     gen_paint_harvest.py runs as `uv run --with pyyaml python ...` and imports this module via a
     sys.path bootstrap. If anything here (or in the packages it traverses) grew a pydantic or
-    yaml import, that workflow line would start failing at import time -- in CI, on a paint
+    yaml import, that workflow step would start failing at import time -- in CI, on a paint
     harvest, far from whoever added the import. Asserted on the SOURCE rather than on
     sys.modules, because pytest has already imported the whole package by now.
     """
@@ -183,16 +184,16 @@ def test_paints_catalog_imports_no_third_party_module() -> None:
     asserts on a different module. So the claim was true of the sibling and false of itself, and
     the property it names was enforced by nothing.
 
-    It is not a hypothetical property. BOTH scripts driven by
-    .github/workflows/paint-catalog-update.yml import this module through a sys.path bootstrap --
-    gen_paint_harvest.py for the brand index and gen_set_contents.py for `paints_for_ref` -- and
-    both run as `uv run --with pyyaml python ...` with no pydantic in the environment. A pydantic
-    import added here would fail at import time, in CI, on a paint harvest, far from whoever added
-    it. The docstring even warns against reaching for `warhub_acquisition.yamlio` for the libyaml
-    speed-up; this is what makes that warning enforceable rather than advisory.
+    It is not a hypothetical property. Two scripts import this module through a sys.path
+    bootstrap, and both run as `uv run --with pyyaml python ...` with no pydantic in the
+    environment: gen_paint_harvest.py, for the brand index, in paint-catalog-update.yml's harvest
+    step, and gen_set_contents.py, for `paints_for_ref`, run by hand after a paint run (AGENTS.md).
+    A pydantic import added here would fail at import time, in CI, on a paint harvest, far from
+    whoever added it. The docstring even warns against reaching for `warhub_acquisition.yamlio`
+    for the libyaml speed-up; this is what makes that warning enforceable rather than advisory.
 
     `yaml` is in the allowed set here where crossover.py allows only {re, typing}: this module
-    PARSES the brand archives, which is the whole reason the workflow line says `--with pyyaml`.
+    PARSES the brand archives, which is the whole reason the workflow step says `--with pyyaml`.
     Asserted on the SOURCE rather than sys.modules, for the reason given above.
     """
     import warhub_acquisition
@@ -215,5 +216,6 @@ def test_paints_catalog_imports_no_third_party_module() -> None:
     imported = top_level_imports(Path(paints_catalog.__file__))
     assert imported == {"__future__", "re", "pathlib", "yaml"}, (
         f"paints/catalog.py imports {sorted(imported)} -- anything beyond the stdlib and yaml "
-        "breaks the `uv run --with pyyaml python ...` steps in paint-catalog-update.yml"
+        "breaks `uv run --with pyyaml python ...`: paint-catalog-update.yml's harvest step, and "
+        "gen_set_contents.py"
     )

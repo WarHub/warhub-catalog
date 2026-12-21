@@ -53,13 +53,13 @@ public class SampleModeTests
 
             // Enrich Vallejo: volume + EAN
             vallejoPaints = vallejoPaints
-                .Select(p => VolumeEnricher.Enrich(p, "Vallejo"))
+                .Select(p => VolumeEnricher.Enrich(p, "vallejo"))
                 .Select(p => p with { Ean = EanComputer.ComputeVallejoEan(p.ProductCode) ?? p.Ean })
                 .ToList();
 
             // Enrich Citadel: volume only
             citadelPaints = citadelPaints
-                .Select(p => VolumeEnricher.Enrich(p, "Citadel Colour"))
+                .Select(p => VolumeEnricher.Enrich(p, "citadel-colour"))
                 .ToList();
 
             // Verify enrichment

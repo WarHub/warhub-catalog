@@ -169,7 +169,7 @@ public record PaintRecord
     public List<PaintSku>? Skus { get; init; }
     public string? ImageUrl { get; init; }
     /// <summary>
-    /// Manufacturer list price per currency, from the trade bridge or a hand override. Note that
+    /// Manufacturer list price per currency, from a harvest bridge or a hand override. Note that
     /// <see cref="Availability"/> deliberately does NOT come from the same evidence: trade sheets
     /// carry no stock signal, and one paint identity spans several retail SKUs with different stock.
     /// </summary>
@@ -186,10 +186,11 @@ public record PaintRecord
     /// and would hide exactly the archival record this keeps reachable.
     ///
     /// The values are paint IDS (<c>brand-slug/paint-slug</c>), possibly of another brand -- a
-    /// Citadel Colour pot is superseded by its Warhammer Colour relabel. Until a linker writes ids,
-    /// OverrideApplier.LinkSupersessions still writes the same-brand <c>{Name}|{Set}</c> key of an
-    /// overrides.yaml declaration, and the publisher accepts that form as a transitional input,
-    /// resolving it within the brand.
+    /// Citadel Colour pot is superseded by its Warhammer Colour relabel.
+    /// <see cref="Reconcile.LineageLinker"/> writes them. A same-brand <c>{Name}|{Set}</c> key -- an
+    /// overrides.yaml declaration, or a value an older run stored -- is only an input it resolves to
+    /// an id; the publisher still accepts that form as a transitional input, resolving it within the
+    /// brand.
     /// </summary>
     public List<string>? Supersedes { get; init; }
     public string? SupersededBy { get; init; }
@@ -204,6 +205,16 @@ public record PaintDetails
     public required int G { get; init; }
     public required int B { get; init; }
     public required string Hex { get; init; }
+    /// <summary>
+    /// WHERE <see cref="Hex"/> CAME FROM, when the tool knows: <c>gw-tile</c> or <c>svg-fill</c>
+    /// (measured from the manufacturer's storefront tile by gen_paint_swatches.py: our own fill),
+    /// <c>chart</c> (any other swatch chart the generator read), or <c>override</c> (a hand-set hex
+    /// in overrides.yaml). Null when nothing recorded it -- unknown, never guessed: an upstream
+    /// Arcturus hex states no basis. The swatch generator reads it to tell its own earlier fills
+    /// from the reference hexes it calibrates against, so the closed vocabulary is shared with
+    /// gen_paint_swatches.py (<see cref="HexBases"/>).
+    /// </summary>
+    public string? HexBasis { get; init; }
     /// <summary>
     /// The colour as a gradient, for a paint the manufacturer shows as one (a Contrast or Shade
     /// tile): stops along one axis of the swatch. <see cref="Hex"/> stays the single
@@ -244,6 +255,25 @@ public record PaintDetails
     public string? Container { get; init; }
     public string? Type { get; init; }
     public string? Finish { get; init; }
+}
+
+/// <summary>
+/// The closed vocabulary of <see cref="PaintDetails.HexBasis"/>. gen_paint_swatches.py stops on any
+/// other value, so a new basis is added there (OWN_FILL_BASES or REFERENCE_BASES) in the same change.
+/// </summary>
+public static class HexBases
+{
+    /// <summary>A flat or calibrated gradient sample of a GW storefront tile (our own fill).</summary>
+    public const string GwTile = "gw-tile";
+    /// <summary>The declared fill of a GW SVG tile (our own fill).</summary>
+    public const string SvgFill = "svg-fill";
+    /// <summary>Any other swatch chart the generator read (a reference).</summary>
+    public const string Chart = "chart";
+    /// <summary>A hex set by hand in overrides.yaml (a reference).</summary>
+    public const string Override = "override";
+
+    public static readonly IReadOnlySet<string> All =
+        new HashSet<string>(StringComparer.Ordinal) { GwTile, SvgFill, Chart, Override };
 }
 
 /// <summary>One trade code a release is sold under. See <see cref="PaintRecord.Skus"/>.</summary>

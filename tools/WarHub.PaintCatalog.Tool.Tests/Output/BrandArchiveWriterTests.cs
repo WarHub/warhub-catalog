@@ -418,4 +418,37 @@ public class BrandArchiveWriterTests
             Directory.Delete(dir, recursive: true);
         }
     }
+
+    /// <summary>
+    /// The file order ignores the release key (adopting a record into a roster release does not
+    /// move it in the file), and two records that agree on everything else are ordered by it.
+    /// </summary>
+    [Fact]
+    public async Task Write_OrdersByTheCompositeKey_ThenTheReleaseKey()
+    {
+        var archive = new BrandArchive
+        {
+            Brand = "Citadel Colour",
+            BrandSlug = "citadel-colour",
+            Paints =
+            [
+                R("Nuln Oil", set: "Shade", code: null, hex: "", ean: null) with { ReleaseKey = "gw:24-12/shade/24ml", Id = "citadel-colour/nuln-oil" },
+                R("Zandri Dust", set: "Base", code: "0602", ean: "5011921027332") with { ReleaseKey = "gw:00-00/base/12ml" },
+                R("Nuln Oil", set: "Shade", code: null, hex: "", ean: null) with { ReleaseKey = "gw:24-12/shade/18ml", Id = "citadel-colour/nuln-oil-18ml" },
+                R("Abaddon Black", set: "Base", code: "0605", ean: "5011921027330") with { ReleaseKey = "gw:99-99/base/12ml" },
+            ],
+        };
+        string dir = NewTempDir();
+        try
+        {
+            await BrandArchiveWriter.WriteAsync(archive, dir, TestContext.Current.CancellationToken);
+            IReadOnlyList<PaintRecord> loaded = await BrandArchiveWriter.LoadAsync(Path.Combine(dir, "brands", "citadel-colour.yaml"), TestContext.Current.CancellationToken);
+
+            Assert.Equal(["gw:99-99/base/12ml", "gw:00-00/base/12ml", "gw:24-12/shade/18ml", "gw:24-12/shade/24ml"], loaded.Select(p => p.ReleaseKey));
+        }
+        finally
+        {
+            Directory.Delete(dir, recursive: true);
+        }
+    }
 }

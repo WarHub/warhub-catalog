@@ -56,6 +56,28 @@ public class LedgerMaintenanceTests
         Assert.Equal(3, ledger.Records.Count);
     }
 
+    /// <summary>
+    /// A source whose status no longer comes from liveness leaves the ledger whole -- its source
+    /// entry and every record under it, seen or not -- while a source whose name merely shares its
+    /// prefix keeps everything.
+    /// </summary>
+    [Fact]
+    public void RemoveSource_TakesTheSourceEntryAndEveryRecordUnderIt()
+    {
+        LivenessLedger ledger = LedgerWith(
+            "citadel-colour/base|abaddon black||#231f20", "citadel-colour/air|caliban green||",
+            "citadel-colour-x/base|a||", "vallejo/model color|white|70.951|#ffffff");
+        ledger.Sources["citadel-colour"] = new LedgerSource { LastRun = "2026-12-13", ProductCount = 454 };
+        ledger.Sources["vallejo"] = new LedgerSource { LastRun = "2026-12-13", ProductCount = 1 };
+
+        IReadOnlyList<string> removed = LedgerMaintenance.RemoveSource(ledger, "citadel-colour");
+
+        Assert.Equal(["citadel-colour/air|caliban green||", "citadel-colour/base|abaddon black||#231f20"], removed);
+        Assert.Equal(["citadel-colour-x/base|a||", "vallejo/model color|white|70.951|#ffffff"], ledger.Records.Keys.Order(StringComparer.Ordinal));
+        Assert.Equal(["vallejo"], ledger.Sources.Keys);
+        Assert.Empty(LedgerMaintenance.RemoveSource(ledger, "citadel-colour"));
+    }
+
     [Fact]
     public void PruneOrphans_KeyWithNoSlash_IsGuardedAndUntouched()
     {

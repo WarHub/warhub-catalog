@@ -2,8 +2,8 @@
 
 Projects the committed paint-source evidence (data/evidence/products/mfr-*/observations.jsonl,
 produced by the shopify-paints / wp-rest-paints / woo-paints acquire strategies) onto the paint
-catalog's own identities, ONCE, here — so the C# HarvestApplier only ever does exact lookups
-(same architecture as gen_paint_barcodes.py). The committed YAML is the audit trail: it shows
+catalog's own identities, ONCE, here — so the C# HarvestApplier only ever does exact lookups.
+The committed YAML is the audit trail: it shows
 exactly which store/catalog product matched which paint.
 
 Per-source ROLES (owner decision, 2026-07-23 — see
@@ -1122,8 +1122,8 @@ def bridge_scale75() -> BrandHarvest:
     AND THE DAMAGE IT LEFT, now repaired: the Artist Range record carried `.../4254.jpg` and
     priceEur 2.25 -- the WARFRONT bottle's photo and price -- because SW-40 arrives first and won
     the old first-wins merge before this refusal existed. Withholding the entry stopped the wrong
-    value being re-asserted but could never take it back out, since `ApplyEnrichment` and
-    `BarcodeEnricher` only blank-fill. Clearing the contest is what fixed it: SART-60's entry now
+    value being re-asserted but could never take it back out, since `ApplyEnrichment` only
+    blank-fills. Clearing the contest is what fixed it: SART-60's entry now
     supplies a NON-BLANK fresh imageUrl and price, and `PaintRecordAdapter.Merge` prefers fresh
     over stored for both (:46-53), so the record moved to its own `.../6139.jpg` and EUR 3.72.
     That leaves monument's Blue, Orange and Shadow Flesh on the archive-pass list, not this one."""
@@ -1425,7 +1425,7 @@ def bridge_gsw() -> BrandHarvest:
         # committed `Dipping Inks` records (41 before 2277fb1 retracted the 2 boxed sets; the
         # brand is 381 records, not 400): 33 carry a 60 ml row's ean/EUR 3.7375/image, 5 carry a
         # 17 ml row's, 1 has none. Withholding an entry never un-writes a populated field
-        # (`HarvestApplier.ApplyEnrichment` and `BarcodeEnricher` blank-fill), so all 33 stay
+        # (`HarvestApplier.ApplyEnrichment` blank-fills), so all 33 stay
         # exactly as they are, and this bridge cannot repair one of them.
         #
         # THAT ARCHIVE PASS HAS NOW LANDED FOR 31 OF THE 33, BY HAND, in data/paints/overrides.yaml
@@ -1448,8 +1448,8 @@ def bridge_gsw() -> BrandHarvest:
         # volume-table change, not a bridge one, and that is where it went: three per-set rows above
         # the brand-wide one in VolumeTable.cs cover 64 of the 79 plus all 18 containers, and the
         # 15 in the three mixed-volume sets are per-record `volumeMl` assertions in overrides.yaml.
-        # Nothing here moved, and nothing here should: the bridge was never the right home, since
-        # `--barcodes` is a single hardcoded FileInfo and BarcodeEnricher cannot write Packaging.
+        # Nothing here moved, and nothing here should: it was a volume-table fault, and the table
+        # is where it was fixed.
         # Worse in kind and NOT a volume question at all: `Orange`, `Yellow` and `White` in
         # `Fluor Metallic` hold a Transparent Acrylic Ink's / Intensity Ink OSL's barcode, from a
         # different range entirely, and in all three contests the row first-wins discarded was
@@ -1918,8 +1918,8 @@ def bridge_p3() -> BrandHarvest:
 
     Nor does minting re-open the double-publish that invariant guards. That guard is about a
     BOXED SET reaching both catalogs; an individual paint legitimately appears in both, and
-    already does by this exact route -- gen_paint_barcodes.py reads mfr-gw-trade's product
-    evidence (also a source with no `catalog:` key) to barcode the paint catalog's GW records.
+    already does by this exact route -- the GW paint rosters read mfr-gw-trade's product
+    evidence (also a source with no `catalog:` key) to build the paint catalog's GW records.
     What must not happen is a case of six, or a starter set, becoming a paint. That is what
     `P3_SINGLE_SKU` refuses, and the refusal is the same shape the product side already draws:
     the case's own sku is the single's minus `-S`.
@@ -2030,8 +2030,8 @@ def main() -> None:
             #
             # This comment used to end "this was the last generator of committed data still using
             # it", and that was simply WRONG -- audited 2026-08-11, three more were still on
-            # safe_dump: gen_paint_barcodes.py, gen_paint_store_barcodes.py and
-            # gen_paint_swatches.py. All three are migrated now, which is why the claim is not
+            # safe_dump: the Citadel barcode bridge (retired 2026-12-20), gen_paint_store_barcodes.py
+            # and gen_paint_swatches.py. All three were migrated, which is why the claim is not
             # restated in the present tense either: the standing guarantee lives in
             # tests/test_repo_data.py::test_no_committed_yaml_string_changes_type_between_readers,
             # which scans the committed data instead of trusting a prose count that goes stale the

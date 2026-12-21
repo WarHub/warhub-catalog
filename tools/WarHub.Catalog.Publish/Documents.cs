@@ -144,7 +144,7 @@ internal sealed record PaintRecord(
     [property: JsonPropertyOrder(9)] int? WeightG,
     [property: JsonPropertyOrder(10)] string? Container,
     // ean/productCode are the manufacturer's retail identifiers, optional (only some brands supply
-    // them -- currently GW/Citadel via the trade-barcode bridge, and Vallejo via computed EAN).
+    // them -- currently the GW brands via their rosters, and Vallejo via computed EAN).
     [property: JsonPropertyOrder(11)] string? ProductCode,
     [property: JsonPropertyOrder(12)] string? Ean,
     // Further barcodes the same paint is sold under (today: concurrent regional trade variants),
@@ -195,6 +195,10 @@ internal sealed record PaintRecord(
     //
     // Earlier spellings of `name` for this same release: a name-only rename is not a new record.
     [property: JsonPropertyOrder(5)] IReadOnlyList<string>? FormerNames = null,
+    // Where `hex` came from, when the paint tool recorded it: `gw-tile` / `svg-fill` (measured
+    // from the manufacturer's storefront tile), `chart` (another swatch chart) or `override` (set
+    // by hand). Absent when unknown -- an upstream hex states no basis -- and whenever `hex` is.
+    [property: JsonPropertyOrder(6)] string? HexBasis = null,
     // The colour as the manufacturer's swatch shows it when that is a gradient (a Contrast or
     // Shade tile). `hex` stays the single representative colour equivalents are computed from.
     [property: JsonPropertyOrder(6)] PaintGradient? Gradient = null,

@@ -31,7 +31,7 @@ public class PaintTypeClassifierTests
     {
         Paint paint = MakePaint(set);
 
-        Paint enriched = PaintTypeClassifier.Enrich(paint, "Citadel Colour");
+        Paint enriched = PaintTypeClassifier.Enrich(paint, "citadel-colour");
 
         Assert.Equal(expectedType, enriched.Type);
     }
@@ -50,7 +50,7 @@ public class PaintTypeClassifierTests
     {
         Paint paint = MakePaint(set);
 
-        Paint enriched = PaintTypeClassifier.Enrich(paint, "Vallejo");
+        Paint enriched = PaintTypeClassifier.Enrich(paint, "vallejo");
 
         Assert.Equal(expectedType, enriched.Type);
     }
@@ -64,7 +64,7 @@ public class PaintTypeClassifierTests
     {
         Paint paint = MakePaint(set);
 
-        Paint enriched = PaintTypeClassifier.Enrich(paint, "Army Painter");
+        Paint enriched = PaintTypeClassifier.Enrich(paint, "army-painter");
 
         Assert.Equal(expectedType, enriched.Type);
     }
@@ -74,7 +74,7 @@ public class PaintTypeClassifierTests
     {
         Paint paint = MakePaint("Turboshift");
 
-        Paint enriched = PaintTypeClassifier.Enrich(paint, "Turbo Dork");
+        Paint enriched = PaintTypeClassifier.Enrich(paint, "turbo-dork");
 
         Assert.Equal("Colorshift", enriched.Type);
     }
@@ -87,7 +87,7 @@ public class PaintTypeClassifierTests
     {
         Paint paint = MakePaint("Acrylic", name);
 
-        Paint enriched = PaintTypeClassifier.Enrich(paint, "Two Thin Coats");
+        Paint enriched = PaintTypeClassifier.Enrich(paint, "two-thin-coats");
 
         Assert.Equal(expectedType, enriched.Type);
     }
@@ -97,7 +97,7 @@ public class PaintTypeClassifierTests
     {
         Paint paint = MakePaint("Foundation (discontinued)");
 
-        Paint enriched = PaintTypeClassifier.Enrich(paint, "Citadel Colour");
+        Paint enriched = PaintTypeClassifier.Enrich(paint, "citadel-colour");
 
         Assert.Equal("Base", enriched.Type);
     }
@@ -119,7 +119,7 @@ public class PaintTypeClassifierTests
             Packaging = "dropper"
         };
 
-        Paint enriched = PaintTypeClassifier.Enrich(paint, "Vallejo");
+        Paint enriched = PaintTypeClassifier.Enrich(paint, "vallejo");
 
         Assert.Equal("Test Paint", enriched.Name);
         Assert.Equal("70.950", enriched.ProductCode);
@@ -130,17 +130,17 @@ public class PaintTypeClassifierTests
     }
 
     [Theory]
-    [InlineData("AK Interactive", "Standard")]
-    [InlineData("AK Real Color", "Standard")]
-    [InlineData("Scale75", "Standard")]
-    [InlineData("Monument (Pro Acryl)", "Standard")]
-    [InlineData("Kimera Kolors", "Standard")]
-    [InlineData("Reaper", "Standard")]
-    [InlineData("P3 (Privateer Press)", "Standard")]
-    [InlineData("Tamiya", "Standard")]
-    [InlineData("Humbrol", "Standard")]
-    [InlineData("Foundry", "Standard")]
-    [InlineData("Mission Models", "Standard")]
+    [InlineData("ak-interactive", "Standard")]
+    [InlineData("ak-real-color", "Standard")]
+    [InlineData("scale75", "Standard")]
+    [InlineData("monument-pro-acryl", "Standard")]
+    [InlineData("kimera-kolors", "Standard")]
+    [InlineData("reaper", "Standard")]
+    [InlineData("p3", "Standard")]
+    [InlineData("tamiya", "Standard")]
+    [InlineData("humbrol", "Standard")]
+    [InlineData("foundry", "Standard")]
+    [InlineData("mission-models", "Standard")]
     public void Classify_GenericSet_DefaultsToStandard(string brand, string expectedType)
     {
         Paint paint = MakePaint("Some Set");
@@ -155,7 +155,7 @@ public class PaintTypeClassifierTests
     {
         Paint paint = MakePaint("Metallic Paints");
 
-        Paint enriched = PaintTypeClassifier.Enrich(paint, "Green Stuff World");
+        Paint enriched = PaintTypeClassifier.Enrich(paint, "green-stuff-world");
 
         Assert.Equal("Metallic", enriched.Type);
     }
@@ -165,7 +165,7 @@ public class PaintTypeClassifierTests
     {
         Paint paint = MakePaint("Panel Washes");
 
-        Paint enriched = PaintTypeClassifier.Enrich(paint, "AMMO by Mig Jimenez");
+        Paint enriched = PaintTypeClassifier.Enrich(paint, "ammo-mig");
 
         Assert.Equal("Wash", enriched.Type);
     }

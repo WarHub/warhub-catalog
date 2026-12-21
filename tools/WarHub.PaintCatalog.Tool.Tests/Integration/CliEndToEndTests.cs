@@ -27,35 +27,53 @@ public class CliEndToEndTests
 
     /// <summary>
     /// The volume precedence chain, asserted through the REAL CLI rather than against the enrichers
-    /// in isolation — because the precedence is not a rule any one enricher states, it is the order
-    /// PaintCatalogApp calls them in (VolumeEnricher → BarcodeEnricher → OverrideApplier). A
-    /// reordering that broke it would leave every unit test green.
+    /// in isolation -- because the precedence is not a rule any one enricher states, it is the order
+    /// PaintCatalogApp calls them in. A reordering that broke it would leave every unit test green.
     ///
-    /// Black:       table 18 → bridge 33            → 33 (manufacturer beats the hardcoded table)
-    /// Flat Red:    table 18 → bridge 33 → over 44  → 44 (a hand override beats the manufacturer)
-    /// Sand Yellow: table 18, no bridge entry       → 18 (absent volume changes nothing)
+    /// An Arcturus brand takes the hardcoded table, and a hand override beats it:
+    /// Black: table 18 -> 18; Flat Red: table 18 -> override 44 -> 44.
+    /// A roster brand takes the pot size GW states, never the table (spec #252 section 3), and a
+    /// hand override still beats it:
+    /// Blood For The Blood God: table 24, roster 12 -> 12; Typhus Corrosion: roster 12 -> override 13 -> 13;
+    /// a release whose roster states no size has none, whatever the table says.
     /// </summary>
     [Fact]
-    public async Task RunAsync_VolumePrecedence_TableThenManufacturerThenOverride()
+    public async Task RunAsync_VolumePrecedence_TableOrRosterThenOverride()
     {
         string root = Path.Combine(Path.GetTempPath(), $"paint-cli-vol-{Guid.NewGuid():N}");
         string srcDir = Path.Combine(root, "src");
         string outDir = Path.Combine(root, "out");
+        string rosterDir = Path.Combine(root, "rosters");
         Directory.CreateDirectory(srcDir);
+        Directory.CreateDirectory(rosterDir);
 
         try
         {
             await File.WriteAllTextAsync(Path.Combine(srcDir, "Vallejo.md"), VallejoSample, TestContext.Current.CancellationToken);
-
-            string barcodesPath = Path.Combine(root, "barcodes.yaml");
-            await File.WriteAllTextAsync(barcodesPath, """
-                vallejo:
-                  "Black|Model Color":
-                    ean: "8429551709507"
-                    volumeMl: 33
-                  "Flat Red|Model Color":
-                    ean: "8429551709576"
-                    volumeMl: 33
+            await File.WriteAllTextAsync(Path.Combine(rosterDir, "warhammer-colour.yaml"), """
+                brand: Warhammer Colour
+                brandSlug: warhammer-colour
+                releases:
+                - releaseKey: gw:27-05/technical/12ml
+                  name: Blood For The Blood God
+                  nameSource: storefront
+                  set: Technical
+                  volumeMl: 12
+                  status: current
+                  statusBasis: gw-storefront
+                - releaseKey: gw:27-10/technical/12ml
+                  name: Typhus Corrosion
+                  nameSource: storefront
+                  set: Technical
+                  volumeMl: 12
+                  status: current
+                  statusBasis: gw-storefront
+                - releaseKey: gw:27-99/technical
+                  name: Unsized Technical
+                  nameSource: trade
+                  set: Technical
+                  status: upcoming
+                  statusBasis: gw-code-map
                 """, TestContext.Current.CancellationToken);
 
             string overridesPath = Path.Combine(root, "overrides.yaml");
@@ -63,18 +81,25 @@ public class CliEndToEndTests
                 vallejo:
                   "Flat Red|Model Color":
                     volumeMl: 44
+                warhammer-colour:
+                  "Typhus Corrosion|Technical":
+                    volumeMl: 13
                 """, TestContext.Current.CancellationToken);
 
             int exit = await PaintCatalogApp.RunAsync([
-                "--source", srcDir, "--output", outDir,
-                "--barcodes", barcodesPath, "--overrides", overridesPath]);
+                "--source", srcDir, "--output", outDir, "--rosters", rosterDir, "--overrides", overridesPath]);
 
             Assert.Equal(0, exit);
 
-            string brandYaml = await File.ReadAllTextAsync(Path.Combine(outDir, "brands", "vallejo.yaml"), TestContext.Current.CancellationToken);
-            Assert.Equal(33, VolumeOf(brandYaml, "Black"));
-            Assert.Equal(44, VolumeOf(brandYaml, "Flat Red"));
-            Assert.Equal(18, VolumeOf(brandYaml, "Sand Yellow"));
+            string vallejo = await File.ReadAllTextAsync(Path.Combine(outDir, "brands", "vallejo.yaml"), TestContext.Current.CancellationToken);
+            Assert.Equal(18, VolumeOf(vallejo, "Black"));
+            Assert.Equal(44, VolumeOf(vallejo, "Flat Red"));
+
+            BrandArchive warhammer = await Archive(outDir, "warhammer-colour");
+            Assert.Equal(12, warhammer.Paints.Single(p => p.Name == "Blood For The Blood God").Details.VolumeMl);
+            Assert.Equal(13, warhammer.Paints.Single(p => p.Name == "Typhus Corrosion").Details.VolumeMl);
+            PaintRecord unsized = warhammer.Paints.Single(p => p.Name == "Unsized Technical");
+            Assert.Equal((null, "pot"), (unsized.Details.VolumeMl, unsized.Details.Container));
         }
         finally
         {
@@ -724,6 +749,43 @@ public class CliEndToEndTests
     }
 
     /// <summary>
+    /// Citadel Colour's lifecycle comes from the registry (former, renamed 2026-03-06, succeeded
+    /// by warhammer-colour), but only once the archive holds its successor: the publisher refuses
+    /// a successor brand it cannot load, so a run without a Warhammer Colour archive keeps the
+    /// Citadel envelope as loaded.
+    /// </summary>
+    [Fact]
+    public async Task RunAsync_CitadelTakesItsRegistryLifecycle_OnlyOnceItsSuccessorIsHeld()
+    {
+        string root = Path.Combine(Path.GetTempPath(), $"paint-cli-lifecycle-{Guid.NewGuid():N}");
+        string srcDir = Path.Combine(root, "src");
+        string outDir = Path.Combine(root, "out");
+        Directory.CreateDirectory(srcDir);
+        Directory.CreateDirectory(Path.Combine(outDir, "brands"));
+        string[] run = ["--source", srcDir, "--output", outDir];
+
+        try
+        {
+            await File.WriteAllTextAsync(Path.Combine(srcDir, "Citadel_Colour.md"), CitadelSample, TestContext.Current.CancellationToken);
+            Assert.Equal(0, await PaintCatalogApp.RunAsync(run));
+            BrandArchive alone = await Archive(outDir, "citadel-colour");
+            Assert.Equal((null, null, null), (alone.Status, alone.RenamedOn, alone.SucceededBy));
+
+            await File.WriteAllTextAsync(Path.Combine(outDir, "brands", "warhammer-colour.yaml"),
+                WarhammerArchive(listsItsPredecessor: false), TestContext.Current.CancellationToken);
+            Assert.Equal(0, await PaintCatalogApp.RunAsync(run));
+            BrandArchive succeeded = await Archive(outDir, "citadel-colour");
+            Assert.Equal(("former", "2026-03-06", "warhammer-colour"), (succeeded.Status, succeeded.RenamedOn, succeeded.SucceededBy));
+            Assert.Null((await Archive(outDir, "warhammer-colour")).Status);
+        }
+        finally
+        {
+            if (Directory.Exists(root))
+                Directory.Delete(root, recursive: true);
+        }
+    }
+
+    /// <summary>
     /// The strict loader through the CLI: an archive key the model does not know stops the run
     /// before anything is written, instead of being erased by the rewrite.
     /// </summary>
@@ -772,24 +834,22 @@ public class CliEndToEndTests
         "\n|Hexwraith Flame|Contrast|42|163|55|![#2AA337](https://placehold.co/15x15/2AA337/2AA337.png) `#2AA337`|";
 
     /// <summary>
-    /// THE LINEAGE INVARIANT FAILS THE RUN AND WRITES NOTHING. The paint tool does not yet keep the
-    /// two lineage directions in agreement on its own: LinkSupersessions links the records a source
-    /// produced in the run. Run 1 has both Hexwraith Flame rows, so the pair is linked both ways.
-    /// Run 2's upstream file has lost the Technical row: the unseen Technical pot keeps its
-    /// supersededBy, and the fresh Contrast pot would lose its supersedes. Until 2026-12-20 that run
-    /// wrote the one-sided pair and exited 0, and only the publish after the merge refused it. The
-    /// lineage linker of a later layer is meant to link over the whole finished brand, which turns
-    /// run 2 into a success with both directions kept; this test then changes with it.
+    /// LINEAGE IS LINKED OVER THE WHOLE FINISHED ARCHIVE (LineageLinker), so a record no source
+    /// listed this run keeps both directions. Run 1 has both Hexwraith Flame rows, and the override
+    /// links the pair, by id, both ways. Run 2's upstream file has lost the Technical row: the
+    /// unseen Technical pot keeps its successor, and the fresh Contrast pot keeps its predecessor,
+    /// because the back-link is derived from the forward one over every record the run writes.
+    /// Until 2026-12-20 the tool linked only the records a source produced in the run: run 2 failed
+    /// the lineage invariant, and before that check existed it wrote the one-sided pair.
     /// </summary>
     [Fact]
-    public async Task RunAsync_APredecessorWhoseUpstreamRowIsGone_FailsTheLineageInvariant_AndWritesNothing()
+    public async Task RunAsync_APredecessorWhoseUpstreamRowIsGone_KeepsBothDirections()
     {
         string root = Path.Combine(Path.GetTempPath(), $"paint-cli-lineage-{Guid.NewGuid():N}");
         string srcDir = Path.Combine(root, "src");
         string outDir = Path.Combine(root, "out");
         string overridesPath = Path.Combine(root, "overrides.yaml");
         string brandFile = Path.Combine(outDir, "brands", "citadel-colour.yaml");
-        string ledgerFile = Path.Combine(outDir, "_liveness.yaml");
         Directory.CreateDirectory(srcDir);
 
         try
@@ -805,17 +865,18 @@ public class CliEndToEndTests
                 CitadelSample + HexwraithTechnicalRow + HexwraithContrastRow, TestContext.Current.CancellationToken);
             Assert.Equal(0, await PaintCatalogApp.RunAsync(run));
             BrandArchive linked = await Archive(outDir, "citadel-colour");
-            Assert.Equal("Hexwraith Flame|Contrast", linked.Paints.Single(p => p.Details.Set == "Technical").SupersededBy);
-            Assert.Equal(["Hexwraith Flame|Technical"], linked.Paints.Single(p => p.Details.Set == "Contrast").Supersedes);
-
+            PaintRecord technical = linked.Paints.Single(p => p.Details.Set == "Technical");
+            PaintRecord contrast = linked.Paints.Single(p => p.Details.Set == "Contrast");
+            Assert.Equal(contrast.Id, technical.SupersededBy);
+            Assert.Equal([technical.Id!], contrast.Supersedes);
             string brandBefore = await File.ReadAllTextAsync(brandFile, TestContext.Current.CancellationToken);
-            string ledgerBefore = await File.ReadAllTextAsync(ledgerFile, TestContext.Current.CancellationToken);
+
             await File.WriteAllTextAsync(Path.Combine(srcDir, "Citadel_Colour.md"),
                 CitadelSample + HexwraithContrastRow, TestContext.Current.CancellationToken);
 
-            Assert.Equal(1, await PaintCatalogApp.RunAsync(run));
+            // The unseen pot is carried as it was, link included, and so is its partner's back-link.
+            Assert.Equal(0, await PaintCatalogApp.RunAsync(run));
             Assert.Equal(brandBefore, await File.ReadAllTextAsync(brandFile, TestContext.Current.CancellationToken));
-            Assert.Equal(ledgerBefore, await File.ReadAllTextAsync(ledgerFile, TestContext.Current.CancellationToken));
         }
         finally
         {

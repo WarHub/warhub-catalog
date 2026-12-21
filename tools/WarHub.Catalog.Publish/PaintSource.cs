@@ -77,6 +77,9 @@ internal sealed class PaintDetailsYaml
     public int G { get; set; }
     public int B { get; set; }
     public string Hex { get; set; } = "";
+    /// <summary>Where <see cref="Hex"/> came from when the paint tool knows (gw-tile | svg-fill |
+    /// chart | override); PaintBuilder publishes it beside the hex it describes.</summary>
+    public string? HexBasis { get; set; }
     public PaintGradientYaml? Gradient { get; set; }
     public string? ColourFamily { get; set; }
     public string? ColourGroup { get; set; }

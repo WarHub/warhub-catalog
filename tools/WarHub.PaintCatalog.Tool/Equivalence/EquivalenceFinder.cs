@@ -79,6 +79,16 @@ public class EquivalenceFinder
                 // Only cross-brand matches
                 if (allPaints[j].BrandSlug == sourceBrandSlug) continue;
 
+                // Two releases of ONE colour (a Citadel pot and its Warhammer Colour relabel share
+                // a lineage) are not substitutes for each other: they are the same paint, and the
+                // shared lineage already says so. Listing them would fill every relabelled
+                // record's top match with its own predecessor at deltaE 0.
+                if (sourcePaint.Lineage is { Length: > 0 } lineage
+                    && string.Equals(lineage, allPaints[j].Paint.Lineage, StringComparison.Ordinal))
+                {
+                    continue;
+                }
+
                 double deltaE = DeltaE.Ciede2000(sourceLab, labValues[j]);
                 if (deltaE <= _substituteThreshold)
                 {

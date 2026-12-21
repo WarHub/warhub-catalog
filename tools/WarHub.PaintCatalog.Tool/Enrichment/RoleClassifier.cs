@@ -76,8 +76,8 @@ public static partial class RoleClassifier
         new HashSet<string>(StringComparer.Ordinal) { Varnish, Medium, Cleaner };
 
     /// <summary>Returns a new Paint with <see cref="Paint.Role"/> populated. Never null.</summary>
-    public static Paint Enrich(Paint paint, string brandDisplayName) =>
-        paint with { Role = Classify(brandDisplayName, paint.Set, paint.Name, paint.ProductCode) };
+    public static Paint Enrich(Paint paint, string brandSlug) =>
+        paint with { Role = Classify(brandSlug, paint.Set, paint.Name, paint.ProductCode) };
 
     /// <summary>
     /// Classifies by brand-and-range first, then by name, then `colour`. Always returns a value
@@ -88,31 +88,31 @@ public static partial class RoleClassifier
     /// because most brands' codes say nothing about kind; see <see cref="ClassifyVallejo"/> for
     /// why a name cannot do that job there.
     /// </summary>
-    public static string Classify(string brandDisplayName, string set, string name, string? productCode = null)
+    public static string Classify(string brandSlug, string set, string name, string? productCode = null)
     {
         string cleanSet = Whitespace().Replace(StripDiscontinued(set), " ").Trim();
         string cleanName = name.Trim();
-        return ClassifyByBrand(brandDisplayName, cleanSet, cleanName, productCode?.Trim() ?? "")
+        return ClassifyByBrand(brandSlug, cleanSet, cleanName, productCode?.Trim() ?? "")
             ?? ClassifyByName(cleanName);
     }
 
-    private static string? ClassifyByBrand(string brandDisplayName, string set, string name, string productCode) => brandDisplayName switch
+    private static string? ClassifyByBrand(string brandSlug, string set, string name, string productCode) => brandSlug switch
     {
-        "AK Interactive" => ClassifyAkInteractive(set, name),
-        "AK Real Color" => ClassifyAkRealColor(name),
-        "AMMO by Mig Jimenez" => ClassifyAmmo(set, name),
-        "Army Painter" => ClassifyArmyPainter(set, name),
-        "Citadel Colour" => ClassifyCitadel(set, name),
-        "Coat D'Armes" => set == "Brushscape Range" ? Texture : null,
-        "Green Stuff World" => ClassifyGreenStuffWorld(set),
-        "Kimera Kolors" => Colour,
-        "Mission Models" => set == "Mission Models Primer" ? Primer : null,
-        "Monument (Pro Acryl)" => set == "Monument Pro Acrylic Primer" ? Primer : null,
-        "Mr Hobby" => set == "Primary Color Pigments" ? Colour : null,
-        "Reaper" => set == "Master Series Paints Core Colors Primer" ? Primer : null,
-        "Scale75" => ClassifyScale75(set, name),
-        "Vallejo" => ClassifyVallejo(set, name, productCode),
-        "Warcolours" => set == "Paints for undercoating" ? Primer : Colour,
+        "ak-interactive" => ClassifyAkInteractive(set, name),
+        "ak-real-color" => ClassifyAkRealColor(name),
+        "ammo-mig" => ClassifyAmmo(set, name),
+        "army-painter" => ClassifyArmyPainter(set, name),
+        "citadel-colour" or "warhammer-colour" => ClassifyCitadel(set, name),
+        "coat-darmes" => set == "Brushscape Range" ? Texture : null,
+        "green-stuff-world" => ClassifyGreenStuffWorld(set),
+        "kimera-kolors" => Colour,
+        "mission-models" => set == "Mission Models Primer" ? Primer : null,
+        "monument-pro-acryl" => set == "Monument Pro Acrylic Primer" ? Primer : null,
+        "mr-hobby" => set == "Primary Color Pigments" ? Colour : null,
+        "reaper" => set == "Master Series Paints Core Colors Primer" ? Primer : null,
+        "scale75" => ClassifyScale75(set, name),
+        "vallejo" => ClassifyVallejo(set, name, productCode),
+        "warcolours" => set == "Paints for undercoating" ? Primer : Colour,
         _ => null,
     };
 
@@ -173,6 +173,9 @@ public static partial class RoleClassifier
         "Technical" => CitadelTexture().IsMatch(name) ? Texture : null,
         "Spray" => VarnishName().IsMatch(name) ? Varnish : Primer,
         "Foundation Primer" => Primer,
+        // Tone Pro is a colour range whose only non-colours are the two Tech Pro mediums,
+        // `Blending Medium` and `Shading Medium` (colourless: the roster states that).
+        "Tone Pro" => MediumName().IsMatch(name) ? Medium : Colour,
         _ => null,
     };
 
@@ -299,7 +302,7 @@ public static partial class RoleClassifier
     /// Vallejo's `Wet Effects`. Measured 2026-09-02: 73 records, 70 flagged colourless.
     /// </summary>
     [GeneratedRegex(
-        @"\b(mixing|glaze|gloss|matt|matte|satin|crackle|metal|metallic|wash|contrast|lahmian|speedpaint|transparent|textile|pearl|gel|cell|retarder|thinner|fluid|chipping|airbrush|acrylic|pouring|flow|blending|xpress|clear|pigment|drying|water|effects?|ink|oil|iridescent|glazing|shade|thinning|thickening|extender) medium\b" +
+        @"\b(mixing|glaze|gloss|matt|matte|satin|crackle|metal|metallic|wash|contrast|lahmian|speedpaint|transparent|textile|pearl|gel|cell|retarder|thinner|fluid|chipping|airbrush|acrylic|pouring|flow|blending|xpress|clear|pigment|drying|water|effects?|ink|oil|iridescent|glazing|shade|shading|thinning|thickening|extender) medium\b" +
         @"|^medium (wet|xpress)$|^medium$" +
         @"|\bthinner\b|\breducer\b|\bretarder\b|\bflow (improver|aid)\b|\bstabili[sz]er\b|\badditive\b" +
         @"|^(flat|matt|matte|clear|gloss) base( rough| smooth)?$|\bbinder\b|\bliquid mask\b|\bmasking (fluid|sol|liquid)\b" +

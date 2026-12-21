@@ -171,6 +171,44 @@ public class OverrideApplierTests
     }
 
     /// <summary>
+    /// A hand-set hex records its basis as `override` -- including over a chart fill, whose basis
+    /// it replaces -- so the swatch generator reads it as a reference. An override that leaves the
+    /// hex alone leaves the basis alone, and `colourless` clears the basis with the colour.
+    /// </summary>
+    [Fact]
+    public void Apply_HexBasis_OverrideRecordsItsOwn_ColourlessClearsIt_OtherwiseUntouched()
+    {
+        string path = WriteTempOverrides("""
+            citadel-colour:
+              "Mephiston Red|Base":
+                hex: "#AA1100"
+              "Abaddon Black|Base":
+                productCode: "21-25"
+              "Lahmian Medium|Technical":
+                colourless: true
+            """);
+        IReadOnlyList<Paint> paints =
+        [
+            SamplePaints[0] with { HexBasis = HexBases.Chart },
+            SamplePaints[1] with { HexBasis = HexBases.Chart },
+            new Paint { Name = "Lahmian Medium", Set = "Technical", R = 1, G = 2, B = 3, Hex = "#010203", HexBasis = HexBases.GwTile },
+        ];
+
+        try
+        {
+            IReadOnlyList<Paint> result = OverrideApplier.Apply(paints, "citadel-colour", path);
+
+            Assert.Equal(("#AA1100", "override"), (result[0].Hex, result[0].HexBasis));
+            Assert.Equal("chart", result[1].HexBasis);
+            Assert.Equal(("", null), (result[2].Hex, result[2].HexBasis));
+        }
+        finally
+        {
+            File.Delete(path);
+        }
+    }
+
+    /// <summary>
     /// `colourless: true` is an assertion with a CONSEQUENCE, and the consequence is the whole
     /// point: a varnish that keeps its #FFFFFF stand-in is still a node in the equivalence graph
     /// no matter what the flag says. That is what published a clear brush-on sealer as a deltaE 0
@@ -464,42 +502,72 @@ public class OverrideApplierTests
         finally { File.Delete(path); }
     }
 
+    /// <summary>
+    /// The sections LineageLinker and RosterAdoption read: a brand's declared successors (the one
+    /// declared lineage direction; the linker derives the reverse, see LineageLinkerTests), its
+    /// `adopt:` entries, and how many `additions:` a roster brand leaves unminted. `adopt` is a
+    /// section, not a brand, so field overrides are never read from it.
+    /// </summary>
     [Fact]
-    public void LinkSupersessions_DerivesTheReverseDirection()
+    public void DeclaredSuccessors_Adoptions_And_AdditionCount_ReadTheirOwnSections()
     {
-        var paints = new List<Paint>
+        string path = WriteTempOverrides("""
+            additions:
+              citadel-colour:
+                - name: Hexwraith Flame
+                  set: Contrast
+            adopt:
+              citadel-colour:
+                "Abaddon Black|Base": "gw:21-25/base/12ml"
+            citadel-colour:
+              "Hexwraith Flame|Technical":
+                supersededBy: " Hexwraith Flame|Contrast "
+                isDiscontinued: true
+              "Mephiston Red|Base":
+                isDiscontinued: true
+            """);
+
+        try
         {
-            new() { Name = "Hexwraith Flame", Set = "Technical", R = 41, G = 162, B = 54, Hex = "#29A236",
-                    SupersededBy = "Hexwraith Flame|Contrast" },
-            new() { Name = "Hexwraith Flame", Set = "Contrast", R = 0, G = 0, B = 0, Hex = "" },
-        };
+            Assert.Equal(new Dictionary<string, string> { ["Hexwraith Flame|Technical"] = "Hexwraith Flame|Contrast" },
+                OverrideApplier.DeclaredSuccessors(path, "citadel-colour"));
+            Assert.Empty(OverrideApplier.DeclaredSuccessors(path, "vallejo"));
+            Assert.Empty(OverrideApplier.DeclaredSuccessors(path, "adopt"));
 
-        IReadOnlyList<Paint> result = OverrideApplier.LinkSupersessions(paints);
+            Assert.Equal(new Dictionary<string, string> { ["Abaddon Black|Base"] = "gw:21-25/base/12ml" },
+                OverrideApplier.Adoptions(path, "citadel-colour"));
+            Assert.Empty(OverrideApplier.Adoptions(path, "warhammer-colour"));
+            Assert.Empty(OverrideApplier.Adoptions(null, "citadel-colour"));
 
-        Paint technical = result.Single(p => p.Set == "Technical");
-        Paint contrast = result.Single(p => p.Set == "Contrast");
-        Assert.Equal("Hexwraith Flame|Contrast", technical.SupersededBy);
-        Assert.Equal(["Hexwraith Flame|Technical"], contrast.Supersedes);
-        Assert.Null(technical.Supersedes);
-        Assert.Null(contrast.SupersededBy);
+            Assert.Equal(1, OverrideApplier.AdditionCount(path, "citadel-colour"));
+            Assert.Equal(0, OverrideApplier.AdditionCount(path, "warhammer-colour"));
+
+            // The adopt section is not a brand: nothing in it applies as a field override.
+            Assert.Same(SamplePaints, OverrideApplier.Apply(SamplePaints, "adopt", path));
+        }
+        finally { File.Delete(path); }
     }
 
+    /// <summary>A gradient is a colour too: `colourless: true` clears it with the hex.</summary>
     [Fact]
-    public void LinkSupersessions_IgnoresDanglingAndSelfReferences()
+    public void Apply_Colourless_ClearsTheGradientWithTheHex()
     {
-        var paints = new List<Paint>
+        string path = WriteTempOverrides("citadel-colour:\n  Mephiston Red|Base:\n    colourless: true\n");
+        try
         {
-            new() { Name = "Ghost", Set = "Technical", R = 0, G = 0, B = 0, Hex = "#000000",
-                    SupersededBy = "Nothing|Here" },
-            new() { Name = "Loop", Set = "Base", R = 0, G = 0, B = 0, Hex = "#000000",
-                    SupersededBy = "Loop|Base" },
-        };
+            var gradient = new PaintGradient
+            {
+                Axis = "vertical",
+                Stops = [new GradientStop { Pos = 0, Hex = "#000000" }, new GradientStop { Pos = 1, Hex = "#FFFFFF" }],
+            };
+            List<Paint> paints = [.. SamplePaints.Select(p => p with { Gradient = gradient })];
 
-        IReadOnlyList<Paint> result = OverrideApplier.LinkSupersessions(paints);
+            List<Paint> result = [.. OverrideApplier.Apply(paints, "citadel-colour", path)];
 
-        // The declaration is preserved as written; only the derived reverse link is withheld.
-        Assert.Equal("Nothing|Here", result[0].SupersededBy);
-        Assert.All(result, p => Assert.Null(p.Supersedes));
+            Assert.Null(result.Single(p => p.Name == "Mephiston Red").Gradient);
+            Assert.All(result.Where(p => p.Name != "Mephiston Red"), p => Assert.Same(gradient, p.Gradient));
+        }
+        finally { File.Delete(path); }
     }
 
     private static string WriteTempOverrides(string yaml)
@@ -512,9 +580,9 @@ public class OverrideApplierTests
     [Fact]
     public void Override_can_retire_a_paint_the_source_still_lists()
     {
-        // Discontinuation is an ABSENCE -- the upstream source just stops listing a paint and the
-        // manufacturer bridge is built from trade rows that no longer contain it -- so nothing in
-        // the pipeline can assert it. A researched decision recorded here is the only route.
+        // Discontinuation is an ABSENCE -- the upstream source just stops listing a paint -- so
+        // nothing in an Arcturus-built brand can assert it. A researched decision recorded here is
+        // the only route.
         string path = WriteTempOverrides("citadel-colour:\n  Mephiston Red|Base:\n    isDiscontinued: true\n");
 
         IReadOnlyList<Paint> result = OverrideApplier.Apply(SamplePaints, "citadel-colour", path);

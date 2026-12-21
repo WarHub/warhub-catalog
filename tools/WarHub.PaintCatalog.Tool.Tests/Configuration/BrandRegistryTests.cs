@@ -99,4 +99,51 @@ public class BrandRegistryTests
         var slugs = brands.Select(b => b.Slug).ToList();
         Assert.Equal(slugs.Count, slugs.Distinct().Count());
     }
+
+    /// <summary>
+    /// The two GW brands of spec #252: Citadel Colour is the former label, renamed on 2026-03-06
+    /// and succeeded by Warhammer Colour, which has no Arcturus file at all.
+    /// </summary>
+    [Fact]
+    public void TheGwBrands_CitadelIsFormer_AndWarhammerHasNoArcturusFile()
+    {
+        BrandInfo citadel = BrandRegistry.GetBySlug("citadel-colour")!;
+        Assert.Equal(("former", "2026-03-06", "warhammer-colour"), (citadel.Status, citadel.RenamedOn, citadel.SucceededBy));
+        Assert.Equal("Citadel_Colour.md", citadel.ArcturusFile);
+
+        BrandInfo warhammer = BrandRegistry.GetBySlug("warhammer-colour")!;
+        Assert.Equal("Warhammer Colour", warhammer.DisplayName);
+        Assert.Null(warhammer.ArcturusFile);
+        Assert.Equal((null, null, null), (warhammer.Status, warhammer.RenamedOn, warhammer.SucceededBy));
+        Assert.Same(warhammer, BrandRegistry.GetByDisplayName("warhammer colour"));
+
+        Assert.True(BrandRegistry.IsGw("citadel-colour"));
+        Assert.True(BrandRegistry.IsGw("warhammer-colour"));
+        Assert.False(BrandRegistry.IsGw("vallejo"));
+    }
+
+    /// <summary>Every brand states its lifecycle whole or not at all, and a successor is a registered brand.</summary>
+    [Fact]
+    public void EveryLifecycle_IsWhole_AndNamesARegisteredSuccessor()
+    {
+        foreach (BrandInfo brand in BrandRegistry.AllBrands)
+        {
+            if (brand.Status is null)
+            {
+                Assert.Equal((null, null), (brand.RenamedOn, brand.SucceededBy));
+                continue;
+            }
+            Assert.Equal("former", brand.Status);
+            Assert.Matches(@"^\d{4}-\d{2}-\d{2}$", brand.RenamedOn!);
+            Assert.NotNull(BrandRegistry.GetBySlug(brand.SucceededBy!));
+            Assert.NotEqual(brand.Slug, brand.SucceededBy);
+        }
+    }
+
+    [Fact]
+    public void AllBrands_AreKeyedBySlug()
+    {
+        foreach ((string key, BrandInfo brand) in BrandRegistry.GetAll())
+            Assert.Equal(key, brand.Slug);
+    }
 }

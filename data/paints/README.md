@@ -23,7 +23,7 @@ manifest.yaml              # generation metadata: tool version, source repo, las
 overrides.yaml             # manual corrections (edit this for fixes)
 equivalences.yaml          # cross-brand colour matches (CIEDE2000)
 brands/<slug>.yaml         # one archive per brand -- the source of truth for that brand
-barcodes/<slug>.yaml       # generated manufacturer bridge ({Name}|{Set} -> ean/volumeMl)
+rosters/<slug>.yaml        # generated GW roster, one row per release (builds the GW brands)
 harvest/<slug>.yaml        # generated manufacturer harvest extract (blank-fill only)
 stores/<slug>.yaml         # committed retailer barcode snapshot (see below)
 swatches/<slug>.yaml       # generated chart-swatch extraction (fills an empty hex)
@@ -108,10 +108,22 @@ equivalences:
 
 ## Source & Enrichment
 
-- **Primary source:** [Arcturus5404/miniature-paints](https://github.com/Arcturus5404/miniature-paints) (MIT License)
+- **Primary source:** [Arcturus5404/miniature-paints](https://github.com/Arcturus5404/miniature-paints) (MIT License),
+  except for the GW brands (Citadel Colour, Warhammer Colour): each is built from its
+  `rosters/<slug>.yaml`, generated from committed GW evidence, and its Arcturus file is skipped.
+  An archived record is tied to its release by barcode, code, or name and set
+  (`Roster/RosterAdoption.cs`), and keeps the release's key after that. A record whose key the
+  roster no longer carries goes through the same tests again, and is re-keyed (reported) when
+  they tie it to a release no other record holds. A release no evidence ties to a record, beside
+  an untied record of its set whose name equals, begins or is begun by the release's (GW's trade
+  register cuts names short), and a record whose stale key nothing replaces, stop the run until
+  `overrides.yaml` decides (`adopt:`, or `retract:` for a folded release). A record no release
+  covers is listed on every run, and when the roster carries storefront evidence a current one
+  is published as `suspected-discontinued`, basis `absent-from-gw-storefront`
+  (`Roster/UncoveredRecords.cs`).
 - **Volume & Packaging:** a per-`(brand, set)` table is the DEFAULT, not the last word — e.g.
-  Citadel Base = 12 ml pot (`Configuration/VolumeTable.cs`). A manufacturer's own stated size
-  overwrites it through the generated bridge, and `overrides.yaml` wins over both.
+  Citadel Base = 12 ml pot (`Configuration/VolumeTable.cs`). A brand built from a roster takes
+  the pot size the roster states instead, and `overrides.yaml` wins over both.
 - **Vallejo EAN:** computed from the product code where it matches `XX.XXX` — `8429551` + the
   five code digits with the dot removed + an EAN-13 check digit (`Enrichment/EanComputer.cs`).
   A code in any other shape gets no computed barcode.

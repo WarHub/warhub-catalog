@@ -12,9 +12,9 @@ public static class PaintTypeClassifier
     /// <summary>
     /// Returns a new Paint with the Type field populated based on brand and set.
     /// </summary>
-    public static Paint Enrich(Paint paint, string brandDisplayName)
+    public static Paint Enrich(Paint paint, string brandSlug)
     {
-        string? type = Classify(brandDisplayName, paint.Set, paint.Name);
+        string? type = Classify(brandSlug, paint.Set, paint.Name);
         if (type is null)
             return paint;
 
@@ -25,34 +25,34 @@ public static class PaintTypeClassifier
     /// Classifies a paint into a type based on brand, set, and name.
     /// Returns null if no classification can be made.
     /// </summary>
-    internal static string? Classify(string brandDisplayName, string set, string name)
+    internal static string? Classify(string brandSlug, string set, string name)
     {
         string cleanSet = StripDiscontinued(set);
 
         // Brand-specific classification first
-        string? result = brandDisplayName switch
+        string? result = brandSlug switch
         {
-            "Citadel Colour" => ClassifyCitadel(cleanSet),
-            "Vallejo" => ClassifyVallejo(cleanSet),
-            "Army Painter" => ClassifyArmyPainter(cleanSet),
-            "AK Interactive" => ClassifyAkInteractive(cleanSet),
-            "AK Real Color" => ClassifyAkRealColor(cleanSet),
-            "Scale75" => ClassifyScale75(cleanSet),
-            "Monument (Pro Acryl)" => ClassifyMonument(cleanSet),
-            "Kimera Kolors" => ClassifyKimeraKolors(cleanSet),
-            "Turbo Dork" => ClassifyTurboDork(cleanSet, name),
-            "Reaper" => ClassifyReaper(cleanSet),
-            "P3 (Privateer Press)" => ClassifyP3(cleanSet),
-            "Tamiya" => ClassifyTamiya(cleanSet),
-            "Humbrol" => ClassifyHumbrol(cleanSet),
-            "Coat D'Armes" => ClassifyCoatDArmes(cleanSet),
-            "Foundry" => ClassifyFoundry(cleanSet),
-            "Green Stuff World" => ClassifyGreenStuffWorld(cleanSet, name),
-            "Mr Hobby" => ClassifyMrHobby(cleanSet),
-            "Warcolours" => ClassifyWarcolours(cleanSet),
-            "Mission Models" => ClassifyMissionModels(cleanSet),
-            "AMMO by Mig Jimenez" => ClassifyAmmo(cleanSet),
-            "Two Thin Coats" => ClassifyTwoThinCoats(cleanSet, name),
+            "citadel-colour" or "warhammer-colour" => ClassifyCitadel(cleanSet),
+            "vallejo" => ClassifyVallejo(cleanSet),
+            "army-painter" => ClassifyArmyPainter(cleanSet),
+            "ak-interactive" => ClassifyAkInteractive(cleanSet),
+            "ak-real-color" => ClassifyAkRealColor(cleanSet),
+            "scale75" => ClassifyScale75(cleanSet),
+            "monument-pro-acryl" => ClassifyMonument(cleanSet),
+            "kimera-kolors" => ClassifyKimeraKolors(cleanSet),
+            "turbo-dork" => ClassifyTurboDork(cleanSet, name),
+            "reaper" => ClassifyReaper(cleanSet),
+            "p3" => ClassifyP3(cleanSet),
+            "tamiya" => ClassifyTamiya(cleanSet),
+            "humbrol" => ClassifyHumbrol(cleanSet),
+            "coat-darmes" => ClassifyCoatDArmes(cleanSet),
+            "foundry" => ClassifyFoundry(cleanSet),
+            "green-stuff-world" => ClassifyGreenStuffWorld(cleanSet, name),
+            "mr-hobby" => ClassifyMrHobby(cleanSet),
+            "warcolours" => ClassifyWarcolours(cleanSet),
+            "mission-models" => ClassifyMissionModels(cleanSet),
+            "ammo-mig" => ClassifyAmmo(cleanSet),
+            "two-thin-coats" => ClassifyTwoThinCoats(cleanSet, name),
             _ => null
         };
 
@@ -73,6 +73,9 @@ public static class PaintTypeClassifier
         "Spray" => "Spray",
         "Glaze" => "Glaze",
         "Foundation" => "Base",
+        // Tone Pro (Warhammer Colour, 2026): 30 colour groups of five graded tones plus the two
+        // Tech Pro mediums. Not a Base/Layer split -- every pot is the same kind of paint.
+        "Tone Pro" => "Standard",
         _ => "Standard"
     };
 

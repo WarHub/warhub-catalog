@@ -3,8 +3,8 @@ namespace WarHub.PaintCatalog.Tool.Models;
 /// <summary>
 /// How much of the product is in the pot, and what the pot is: <c>volumeMl</c> OR <c>weightG</c>,
 /// plus the <c>container</c> that was asserted alongside. One rule, stated once, because FIVE write
-/// sites merge this triple (<see cref="Enrichment.VolumeEnricher"/>,
-/// <see cref="Enrichment.BarcodeEnricher"/>, <see cref="Enrichment.OverrideApplier"/>,
+/// sites merged this triple (<see cref="Enrichment.VolumeEnricher"/>,
+/// the Citadel barcode bridge, since retired, <see cref="Enrichment.OverrideApplier"/>,
 /// <see cref="Reconcile.PaintRecordAdapter"/>, and the Scalemates scraped-brand default in
 /// PaintCatalogApp -- that fifth one was missed on the first pass and found in review)
 /// and before this they each open-coded a bare
@@ -19,8 +19,8 @@ namespace WarHub.PaintCatalog.Tool.Models;
 /// any stored mass. The alternative -- an explicit `clearVolumeMl: true` flag, or a sentinel -- was
 /// rejected because YamlDotNet cannot distinguish an absent key from an explicit `volumeMl: null`
 /// on an `int?`, so "clear" would have needed its own vocabulary in overrides.yaml AND in the
-/// generated bridge that shares <see cref="Enrichment.PaintOverride"/> as its read shape. Stating
-/// a mass IS the clear, and it carries its own evidence.
+/// generated barcode bridge that then shared <see cref="Enrichment.PaintOverride"/> as its read
+/// shape. Stating a mass IS the clear, and it carries its own evidence.
 ///
 /// WHY THE CONTAINER TRAVELS WITH IT. `container` is not net contents, but on today's data it is
 /// wrong for exactly the same reason and from exactly the same line: VolumeTable's rule writes the
@@ -44,8 +44,7 @@ namespace WarHub.PaintCatalog.Tool.Models;
 /// <c>weightG</c> IS IN NO IDENTITY KEY, verified 2026-08-06: PaintRecordAdapter.IdentityKey is
 /// set|name|productCode|hex (:10-14) and PaintBuilder's NaturalKey is
 /// brandSlug|name|set|code|hex (:20-21). That is exactly why a SIBLING field is safe here where
-/// repurposing <c>volumeMl</c> into a unit-plus-amount pair would not be -- and it is the same
-/// property BarcodeEnricher.cs:32-36 already relies on to justify overwriting a volume.
+/// repurposing <c>volumeMl</c> into a unit-plus-amount pair would not be.
 /// </summary>
 public static class NetContents
 {

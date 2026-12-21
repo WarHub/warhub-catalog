@@ -19,7 +19,7 @@ public class LineageInvariantTests
     [Fact]
     public void TheCommittedTransitionalPairHasNoViolations()
     {
-        // The shape OverrideApplier.LinkSupersessions writes when both records are fresh.
+        // The transitional shape an older run stored: same-brand {Name}|{Set} keys both ways.
         Assert.Empty(LineageInvariant.Violations(
         [
             Brand("citadel-colour",

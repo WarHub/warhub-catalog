@@ -3,8 +3,8 @@ using WarHub.PaintCatalog.Tool.Models;
 namespace WarHub.PaintCatalog.Tool.Tests.Models;
 
 /// <summary>
-/// The one net-contents merge rule, shared by all four write sites (VolumeEnricher,
-/// BarcodeEnricher, OverrideApplier, PaintRecordAdapter). Two things are being pinned: that a
+/// The one net-contents merge rule, shared by its write sites (VolumeEnricher, OverrideApplier,
+/// PaintRecordAdapter's classic merge). Two things are being pinned: that a
 /// weight assertion actually CLEARS the volume it displaces, and -- much more importantly -- that
 /// on data carrying no weight at all the rule is byte-identical to the `incoming ?? current` /
 /// `Pick` coalesces it replaced. The second is what makes the change safe for the 8,545 of 8,547
