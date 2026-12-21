@@ -135,29 +135,6 @@ additions:
       set: Standard (3rd Gen)
       productCode: AK11388
 
-  citadel-colour:
-    # Games Workshop reformulated the Hexwraith Flame and Nighthaunt Gloom Technical paints with
-    # Contrast chemistry and relaunched them IN the Contrast range on 2022-07-16 -- 18 ml, under a
-    # new 991899600xx product-code block. GW's trade announcement of that wave: "We've also improved
-    # the existing Hexwraith Flame and Nighthaunt Gloom Technical paints to benefit from the
-    # ground-breaking science behind Contrast." (GW store slugs: contrast-hexwraith-flame-18ml-2022,
-    # contrast-nighthaunt-gloom-18ml-2022.)
-    #
-    # These are TWO PRODUCTS, not a re-key of the Technical pots: new range, new volume, new
-    # formula, new code block -- and `set` is part of the paint identity key (set|name|productCode|
-    # hex), so each is a genuinely new identity. The Technical records stay, and point forward.
-    #
-    # Neither Arcturus5404/miniature-paints nor any harvested manufacturer source carries them,
-    # which is why they are minted here rather than harvested. NO hex is asserted: the Technical
-    # hex describes the OLD formula, so copying it across would be fabrication.
-    - name: Hexwraith Flame
-      set: Contrast
-      productCode: '99189960060'
-      source: Games Workshop trade announcement, 2022-07-16 Contrast wave
-    - name: Nighthaunt Gloom
-      set: Contrast
-      productCode: '99189960061'
-      source: Games Workshop trade announcement, 2022-07-16 Contrast wave
   # --- Green Stuff World dipping inks: the MISSING 17 ml pot of 31 colours (2026-08-06) --------
   # greenstuffworld.com sells these 31 colours in two pots -- 17 ml at EUR 2.125 and 60 ml at
   # EUR 3.7375, separate skus with separate gtin13s -- and the paint catalog has ONE record per
@@ -815,23 +792,6 @@ aliases:
     # measured on the first attempt: +94 records, every varnish in the archive twice.
     Humbrol Acrylics - Gloss|Gloss Varnish|35|: Humbrol Acrylics - Gloss|Gloss Varnish|35|#FFFFFF
     Humbrol Acrylics - Gloss|Satin Varnish|135|: Humbrol Acrylics - Gloss|Satin Varnish|135|#FFFFFF
-  citadel-colour:
-    # Paired with the `colourless: true` assertions in this brand's section below. Clearing a
-    # stand-in hex MOVES the identity (`set|name|productCode|hex`), so without these the
-    # reconciler mints a hexless twin and leaves the coloured record standing beside it --
-    # measured on the first attempt: +94 records, every varnish in the archive twice.
-    Air|Air Caste Thinner||: Air|Air Caste Thinner||#F9F9F9
-    Spray|Munitorum Varnish||: Spray|Munitorum Varnish||#FAFAFA
-    # Authored WITHOUT the apostrophe, exactly like the p3 `'Jack Bone` entry above and for the
-    # same reason: alias keys normalize as one string while identity keys normalize per
-    # component, and only the per-component pass strips a leading quote. Written verbatim this
-    # names nothing, the run mints a hexless twin, and the two `'Ardcoat` records then hold one
-    # barcode between them -- which is how the archive noticed (two guard tests, one about
-    # aliases and one about duplicated GTINs, failed on the same record).
-    Technical|Ardcoat||: Technical|Ardcoat||#F9F9F9
-    Technical|Contrast Medium||: Technical|Contrast Medium||#F9F9F9
-    Technical|Lahmian Medium||: Technical|Lahmian Medium||#F9F9F9
-    Technical|Stormshield||: Technical|Stormshield||#F9F9F9
   ammo-mig:
     # Paired with the `colourless: true` assertions in this brand's section below. Clearing a
     # stand-in hex MOVES the identity (`set|name|productCode|hex`), so without these the
@@ -1614,22 +1574,6 @@ adopt:
 # Hand-maintained paint overrides: `{brand-slug}` -> `{Name}|{Set}` -> fields.
 # Applied AFTER the VolumeTable and, for a brand built from a roster (data/paints/rosters/), after
 # the roster, so an entry here beats both. Keep every entry cited -- these are asserted facts.
-#
-# --- Discontinued Citadel paints (researched 2026-07-31 against GW's own storefront) -------------
-# Discontinuation is an ABSENCE: the upstream source stops listing a paint and the trade sheets no
-# longer carry a row for it, so nothing in the pipeline can assert it. It has to be recorded here.
-#
-# The 31 Air colours below were culled on 2022-06-13, when GW deleted 44 Air SKUs from its trade
-# register, reissued 13 under new codes and dropped these for good. Confirmed independently against
-# the live storefront: GW's Air range enumerates as "Showing 45 of 45" and none of these is in it,
-# and each per-colour slug 404s while controls (Air-Thallax-Gold-2019, Air-Typhon-Ash-2019) return
-# 200 with `Pot size: 24ml`. The XV-88 slug trap was checked both ways (Air-XV-88 and Air-XV88).
-# 31 culled + 13 reissued + the 2 still-current below = the 44 the register deleted, exactly.
-#
-# NOT included, deliberately: Mechanicus Standard Grey and Mortarion Green Clear. They look culled
-# from the trade data but are LIVE on GW's storefront with lastChanceToBuy:false -- merely out of
-# stock. They were the two paints the barcode bridge of the time could not name-match, which is why
-# they looked absent.
 army-painter:
   # Brainmatter Beige is stamped WP1405, which is Basilisk Brown's code. Two paints, one code, and
   # the source states no other. The correct code is WP1406, and that rests on three independent
@@ -1695,93 +1639,29 @@ army-painter:
   Wash Medium|Warpaints Fanatic Wash:
     colourless: true   # cleared #B1B3B4
 citadel-colour:
-  # Only the forward direction is declared; `supersedes` on the Contrast records is derived from
-  # these, so the two directions cannot drift. Deliberately NOT expressed as a status change: the
-  Balor Brown|Air:
-    isDiscontinued: true
-  Caledor Sky|Air:
-    isDiscontinued: true
-  Calgar Blue|Air:
-    isDiscontinued: true
-  Castellax Bronze|Air:
-    isDiscontinued: true
-  Chemos Purple|Air:
-    isDiscontinued: true
-  Death Korps Drab|Air:
-    isDiscontinued: true
-  Deathclaw Brown|Air:
-    isDiscontinued: true
-  Deathshroud Clear|Air:
-    isDiscontinued: true
-  Dryad Bark|Air:
-    isDiscontinued: true
-  Gal Vorbak Red|Air:
-    isDiscontinued: true
-  Genestealer Purple|Air:
-    isDiscontinued: true
-  Iron Hands Steel|Air:
-    isDiscontinued: true
-  Ironbreaker|Air:
-    isDiscontinued: true
-  Kakophoni Purple|Air:
-    isDiscontinued: true
-  Karak Stone|Air:
-    isDiscontinued: true
-  Lupercal Green|Air:
-    isDiscontinued: true
-  Nocturne Green|Air:
-    isDiscontinued: true
-  Pyroclast Orange Clear|Air:
-    isDiscontinued: true
-  Relictor Gold|Air:
-    isDiscontinued: true
-  Sigismund Yellow Clear|Air:
-    isDiscontinued: true
-  Sons of Horus Green|Air:
-    isDiscontinued: true
-  Steel Legion Drab|Air:
-    isDiscontinued: true
-  Straken Green|Air:
-    isDiscontinued: true
-  Sybarite Green|Air:
-    isDiscontinued: true
-  Tau Light Ochre|Air:
-    isDiscontinued: true
-  Terminatus Stone|Air:
-    isDiscontinued: true
-  Tuskgor Fur|Air:
-    isDiscontinued: true
-  Vulkan Green|Air:
-    isDiscontinued: true
-  Warboss Green|Air:
-    isDiscontinued: true
-  Word Bearers Red|Air:
-    isDiscontinued: true
-  XV-88|Air:
-    isDiscontinued: true
-  # DELIBERATELY NOT RETIRED, so the asymmetry is visible rather than an oversight:
-  # Armageddon Dunes, Astrogranite Debris and Stirland Battlemire are absent from GW's current
-  # 21-item Technical range, but that is only HALF the evidence the 31 Air colours above were
-  # retired on. Those also had a per-colour slug returning 404 while known-live controls returned
-  # 200 -- a probe nobody has run for these three. Absence from an enumerated range alone has a
-  # benign explanation (temporarily out of stock, like Mechanicus Standard Grey and Mortarion Green
-  # Clear, which looked culled in the trade data and are demonstrably live). Retiring them on
-  # weaker evidence than their neighbours would make `status` mean two different things.
-  # Reformulated into Contrast at 18 ml on 2022-07-16 (GW trade article: "improved ... to
-  # benefit from the ground-breaking science behind Contrast"), with new product codes
-  # 99189960060/99189960061. The Technical 24 ml versions are gone, not concurrent: absent
-  # from GW's 21-item Technical range and Technical-Hexwraith-Flame-24ml-2018 404s in the
-  # Wayback CDX. New colour, new code, new volume -- two products, not a re-key, so the
-  # Contrast entries are an ADDITION the paint catalog still lacks (tracked separately).
-  Hexwraith Flame|Technical:
-    # Reformulated into Contrast on 2022-07-16; the Technical pot is BOTH
-    # discontinued and superseded, and both facts belong on the record.
-    supersededBy: Hexwraith Flame|Contrast
-    isDiscontinued: true
-  Nighthaunt Gloom|Technical:
-    supersededBy: Nighthaunt Gloom|Contrast
-    isDiscontinued: true
-
+  # citadel-colour is built from its roster, data/paints/rosters/citadel-colour.yaml, which
+  # gen_gw_paint_roster.py generates from GW's own evidence: status, statusBasis and statusDate,
+  # supersedes/supersededBy, pot size and set all come from there. An entry in this section applies
+  # on top of the roster and is kept only for what GW's evidence cannot state; a status, a size or a
+  # successor belongs in the evidence, not here. Keys match a record's current name or any of its
+  # formerNames (OverrideApplier.ApplyByAnyName).
+  # --- colourless utility products (2026-08-13) ---
+  Ardcoat Gloss Varnish|Technical:
+    colourless: true   # cleared #F9F9F9
+  Air Caste Thinner|Air:
+    colourless: true   # cleared #F9F9F9
+  # The airbrush cleaner (gw:28-54/air/250ml, 99189999405, discontinued 2020-09-28) has no
+  # storefront row to show it carries no colour, so the roster cannot say so.
+  Cleaner|Air:
+    colourless: true
+  Contrast Medium|Technical:
+    colourless: true   # cleared #F9F9F9
+  Lahmian Medium|Technical:
+    colourless: true   # cleared #F9F9F9
+  Munitorum Varnish|Spray:
+    colourless: true   # cleared #FAFAFA
+  Stormshield Satin Varnish|Technical:
+    colourless: true   # cleared #F9F9F9
 # --- Green Stuff World dipping inks: WHICH POT the bare record is (decided 2026-08-06) ----------
 # 31 `volumeMl: 60` assertions and 31 `priceEur` assertions, one pair per colour. They are the
 # second half of the `additions:` block at the top of this file; neither half is correct alone.
@@ -1854,41 +1734,6 @@ citadel-colour:
 # 31 pots minted here are untouched by both: they are 17 ml, the brand-wide rule still says 17, and
 # no `Dipping Inks` row was added precisely because that set is 36 evidenced 17s beside 33
 # evidenced 60s.
-  # --- Technical pot sizes the VolumeTable cannot express (2026-12-20) ---
-  # Citadel Technical ships at 12, 18 and 24 ml, and the table's per-set constant is 24. GW's own
-  # SIZE column gave these eight their size through the barcode bridge until it retired on
-  # 2026-12-20; each is asserted here from its row in
-  # data/evidence/products/mfr-gw-trade/observations.jsonl (`hints.volumeMl`, matched by the
-  # record's own ean). A brand built from its roster takes the roster's size instead.
-  Blood For The Blood God|Technical:
-    volumeMl: 12   # 99189956060, SSC 27-05, ean 5011921192861: "T: BLOOD FOR THE BLOOD GOD (12ML) 6-PACK"
-  Nihilakh Oxide|Technical:
-    volumeMl: 12   # 99189956061, SSC 27-06, ean 5011921192878: "NIHILAKH OXIDE 12ML (6-PACK)"
-  Nurgles Rot|Technical:
-    volumeMl: 12   # 99189956062, SSC 27-09, ean 5011921192885: "NURGLES ROT 12ML (6-PACK)"
-  Typhus Corrosion|Technical:
-    volumeMl: 12   # 99189956063, SSC 27-10, ean 5011921192892: SIZE 12 (the description states none)
-  Spiritstone Red|Technical:
-    volumeMl: 12   # 99189956064, SSC 27-12, ean 5011921192908: "TECHNICAL: SPIRITSTONE RED (12ML) 6-PACK"
-  Soulstone Blue|Technical:
-    volumeMl: 12   # 99189956065, SSC 27-13, ean 5011921192915: "TECHNICAL: SOULSTONE BLUE (12ML) 6-PACK"
-  Waystone Green|Technical:
-    volumeMl: 12   # 99189956066, SSC 27-14, ean 5011921192922: "TECHNICAL: WAYSTONE GREEN (12ML) 6-PACK"
-  Tesseract Glow|Technical:
-    volumeMl: 18   # 99189956083, SSC 27-35, ean 5011921193097: "TECHNICAL: TESSERACT GLOW (18ML) 6-PACK"
-  # --- colourless utility products (2026-08-13) ---
-  "'Ardcoat|Technical":
-    colourless: true   # cleared #F9F9F9
-  Air Caste Thinner|Air:
-    colourless: true   # cleared #F9F9F9
-  Contrast Medium|Technical:
-    colourless: true   # cleared #F9F9F9
-  Lahmian Medium|Technical:
-    colourless: true   # cleared #F9F9F9
-  Munitorum Varnish|Spray:
-    colourless: true   # cleared #FAFAFA
-  Stormshield|Technical:
-    colourless: true   # cleared #F9F9F9
 green-stuff-world:
   # The bare Arcturus record IS the 60 ml pot: on all 31, its ean, priceEur and imageUrl
   # are the 60 ml sku's, and VolumeTable.cs:101's brand-wide 17 is the one field that
