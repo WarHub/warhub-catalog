@@ -17,10 +17,27 @@ public class LineageInvariantTests
         new() { Brand = slug, BrandSlug = slug, Paints = [.. paints] };
 
     [Fact]
-    public void TheCommittedTransitionalPairHasNoViolations()
+    public void ASameBrandPairStoredAsIds_HasNoViolations()
     {
-        // The transitional shape an older run stored: same-brand {Name}|{Set} keys both ways.
         Assert.Empty(LineageInvariant.Violations(
+        [
+            Brand("citadel-colour",
+                R("Hexwraith Flame", "Technical", "citadel-colour/hexwraith-flame-technical", supersededBy: "citadel-colour/hexwraith-flame-contrast"),
+                R("Hexwraith Flame", "Contrast", "citadel-colour/hexwraith-flame-contrast", supersedes: ["citadel-colour/hexwraith-flame-technical"])),
+        ]));
+    }
+
+    [Fact]
+    public void APairStoredByNameAndSet_IsAViolationBothWays()
+    {
+        // The {Name}|{Set} an overrides.yaml declaration may use, which LineageLinker resolves; an
+        // archive holds ids only.
+        Assert.Equal(
+        [
+            "citadel-colour: 'Hexwraith Flame' [Technical]: lineage id 'Hexwraith Flame|Contrast' names no paint",
+            "citadel-colour: 'Hexwraith Flame' [Contrast]: lineage id 'Hexwraith Flame|Technical' names no paint",
+        ],
+        LineageInvariant.Violations(
         [
             Brand("citadel-colour",
                 R("Hexwraith Flame", "Technical", "citadel-colour/hexwraith-flame-technical", supersededBy: "Hexwraith Flame|Contrast"),
@@ -36,7 +53,7 @@ public class LineageInvariantTests
         string violation = Assert.Single(LineageInvariant.Violations(
         [
             Brand("citadel-colour",
-                R("Hexwraith Flame", "Technical", "citadel-colour/hexwraith-flame-technical", supersededBy: "Hexwraith Flame|Contrast"),
+                R("Hexwraith Flame", "Technical", "citadel-colour/hexwraith-flame-technical", supersededBy: "citadel-colour/hexwraith-flame-contrast"),
                 R("Hexwraith Flame", "Contrast", "citadel-colour/hexwraith-flame-contrast")),
         ]));
 

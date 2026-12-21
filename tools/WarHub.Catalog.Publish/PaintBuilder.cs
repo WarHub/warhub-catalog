@@ -103,8 +103,7 @@ internal static partial class PaintBuilder
             }
             idByNaturalKey[NaturalKey(e.BrandSlug, e.Paint.Name, e.Paint.Details.Set, e.Paint.ProductCode, e.Paint.Details.Hex)] = id;
             lineageSubjects.Add(new PaintLineageSubject(
-                e.BrandSlug, id, e.Paint.Name, e.Paint.Details.Set,
-                e.Paint.Supersedes, e.Paint.SupersededBy, Describe(e.BrandSlug, e.Paint)));
+                id, e.Paint.Supersedes, e.Paint.SupersededBy, Describe(e.BrandSlug, e.Paint)));
             equivById[id] = new Dictionary<string, (double, string?)>(StringComparer.Ordinal);
             recordById[id] = new PaintRecord(
                 Id: id,
@@ -131,8 +130,8 @@ internal static partial class PaintBuilder
                 Availability: e.Paint.Availability,
                 SoldSeparately: e.Paint.SoldSeparately,
                 Colourless: e.Paint.Colourless,
-                // Still the archive's values here (ids, or transitional `{Name}|{Set}` keys);
-                // resolved and checked in step 4, rewritten to ids in step 5.
+                // The archive's ids as they stand; checked in step 4, which also puts them in the
+                // published order, and set from its result in step 5.
                 Supersedes: e.Paint.Supersedes is { Count: > 0 } prior ? prior : null,
                 SupersededBy: Trimmed(e.Paint.SupersededBy),
                 Equivalents: [], // filled below
@@ -172,26 +171,22 @@ internal static partial class PaintBuilder
             }
         }
 
-        // 4. Lineage, resolved to ids across ALL brands and checked (WarHub.CatalogStore.PaintLineage).
-        // Every link must name exactly one other paint, of any brand -- a Citadel Colour pot is
-        // superseded by its Warhammer Colour relabel -- and the two directions must agree: A
-        // supersededBy B exactly when B supersedes A. A link that names nothing, several paints or
-        // the record itself, and a pair whose halves disagree, FAIL THE BUILD: consumers dereference
-        // these ids, dropping a link silently (what this step did until 2026-12) hid the fault, and
-        // publishing either half of a disagreeing pair would be a guess.
+        // 4. Lineage, checked across ALL brands (WarHub.CatalogStore.PaintLineage). Every link must
+        // be the id of another paint, of any brand -- a Citadel Colour pot is superseded by its
+        // Warhammer Colour relabel -- and the two directions must agree: A supersededBy B exactly
+        // when B supersedes A. A link that is no paint's id or the record's own, and a pair whose
+        // halves disagree, FAIL THE BUILD: consumers dereference these ids, dropping a link silently
+        // (what this step did until 2026-12) hid the fault, and publishing either half of a
+        // disagreeing pair would be a guess.
         //
-        // Agreement is not guaranteed by the one overrides.yaml declaration a pair comes from. It
-        // holds only once lineage is linked over the whole finished brand, and the paint tool links
-        // only the records a source produced in that run: a full, clean run whose predecessor lost
-        // its upstream row leaves that predecessor's supersededBy without the successor's back-link
-        // (measured 2026-12-20). The tool refuses to write such an archive, by checking this same
-        // rule beside its role and id invariants (LineageInvariant), so a failure here means the
-        // archive was edited by hand or written by a tool without that check.
+        // The paint tool links lineage over every finished brand (LineageLinker), storing ids both
+        // ways, and refuses to write an archive that breaks this same rule (LineageInvariant), so a
+        // failure here means the archive was edited by hand or written by a tool without that check.
         PaintLineageResult lineage = PaintLineage.Resolve(lineageSubjects);
         if (lineage.Problems.Count > 0)
             throw new InvalidOperationException(string.Join(Environment.NewLine, lineage.Problems));
 
-        // 5. Materialize records with sorted equivalents and the lineage as ids.
+        // 5. Materialize records with sorted equivalents and the checked lineage.
         for (int i = 0; i < lineageSubjects.Count; i++)
         {
             string id = lineageSubjects[i].Id;

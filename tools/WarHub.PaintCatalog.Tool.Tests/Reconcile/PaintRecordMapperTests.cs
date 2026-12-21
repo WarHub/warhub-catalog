@@ -46,8 +46,8 @@ public class PaintRecordMapperTests
         Paint p = P() with
         {
             PriceGbp = 3.30m, PriceUsd = 5.60m, PriceEur = 4.40m, PriceCad = 7.25m,
-            SupersededBy = "Retributor Armour|Contrast",
-            Supersedes = ["Shining Gold|Base"],
+            SupersededBy = "citadel-colour/retributor-armour-contrast",
+            Supersedes = ["citadel-colour/shining-gold"],
         };
         PaintRecord r = PaintRecordMapper.ToRecord(p);
 
@@ -55,8 +55,8 @@ public class PaintRecordMapperTests
         Assert.Equal(5.60m, r.PriceUsd);
         Assert.Equal(4.40m, r.PriceEur);
         Assert.Equal(7.25m, r.PriceCad);
-        Assert.Equal("Retributor Armour|Contrast", r.SupersededBy);
-        Assert.Equal(["Shining Gold|Base"], r.Supersedes);
+        Assert.Equal("citadel-colour/retributor-armour-contrast", r.SupersededBy);
+        Assert.Equal(["citadel-colour/shining-gold"], r.Supersedes);
     }
 
     [Fact]

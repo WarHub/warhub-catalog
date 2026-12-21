@@ -105,14 +105,15 @@ public record Paint
     public decimal? PriceCad { get; init; }
 
     /// <summary>
-    /// The paint that REPLACED this one (see PaintRecord.SupersededBy): an id once one is stored,
-    /// and on the way from overrides.yaml the same-brand <c>{Name}|{Set}</c> key a maintainer
-    /// declared there; the single declared direction.
+    /// The paint that REPLACED this one, the single declared direction: a paint id in every archive
+    /// (see PaintRecord.SupersededBy). An overrides.yaml declaration may name the successor by its
+    /// same-brand <c>{Name}|{Set}</c> instead, which stands here only until
+    /// <see cref="Reconcile.LineageLinker"/> resolves it to the id, before anything is written.
     /// </summary>
     public string? SupersededBy { get; init; }
 
     /// <summary>
-    /// The paints this one replaced. DERIVED from the forward links by
+    /// The paints this one replaced, by id. DERIVED from the forward links by
     /// <see cref="Reconcile.LineageLinker"/> once every brand is final, never hand-written, and
     /// checked with the other direction by <see cref="Reconcile.LineageInvariant"/> before anything
     /// is written.
