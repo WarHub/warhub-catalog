@@ -1,0 +1,452 @@
+# Written by `warhub-data acquire` (gw_trade_sheets.py) on every live run: every spreadsheet in
+# GW's trade media listing, what the run did with it, and each sheet's kind and state (an
+# unrecognised sheet also lists its header). Generated, never hand-edited. tests/test_repo_data.py
+# fails on an unrecognised sheet with a barcode column, a workbook that could not be parsed, a
+# parsed workbook with no recognised sheet, and a malformed entry.
+- fileName: InsertDelete30.03.2026.xlsx
+  fileUrl: https://trade.games-workshop.com/assets/2026/03/InsertDelete30.03.2026.xlsx
+  date: '2026-03-27'
+  status: parsed
+  sheets:
+    Insertions:
+      kind: register-insert
+      state: visible
+    Deletions:
+      kind: register-delete
+      state: visible
+    Code Changes:
+      kind: code-changes
+      state: visible
+- fileName: InsertDelete27.04.2026.xlsx
+  fileUrl: https://trade.games-workshop.com/assets/2026/04/InsertDelete27.04.2026.xlsx
+  date: '2026-04-24'
+  status: parsed
+  sheets:
+    Insertions:
+      kind: register-insert
+      state: visible
+    Deletions:
+      kind: register-delete
+      state: visible
+    Code Changes:
+      kind: code-changes
+      state: visible
+- fileName: InsertDelete18.05.2026.xlsx
+  fileUrl: https://trade.games-workshop.com/assets/2026/05/InsertDelete18.05.2026.xlsx
+  date: '2026-05-15'
+  status: parsed
+  sheets:
+    Insertions:
+      kind: register-insert
+      state: visible
+    Deletions:
+      kind: register-delete
+      state: visible
+    Code Changes:
+      kind: code-changes
+      state: visible
+- fileName: WH Colour Codes and Barcodes__1.xlsx
+  title: Warhammer Colour Codes and Barcodes (pack and individual)
+  fileUrl: https://trade.games-workshop.com/assets/2026/05/WH Colour Codes and Barcodes__1.xlsx
+  date: '2026-05-18'
+  status: parsed
+  sheets:
+    Paint:
+      kind: rebrand-map
+      state: visible
+    Hobby:
+      kind: rebrand-hobby
+      state: visible
+    Brushes:
+      kind: rebrand-map
+      state: visible
+- fileName: Hobby Supplies Planogram - all Racks.xlsx
+  title: Hobby Supplies Planogram - all Ranges
+  fileUrl: https://trade.games-workshop.com/assets/2026/06/Hobby Supplies Planogram - all Racks.xlsx
+  date: '2026-06-12'
+  status: unrecognised
+  reason: no sheet has a known layout
+  sheets:
+    Trade Racks:
+      kind: unrecognised
+      state: visible
+      header:
+        - P20
+        - P150
+        - P210
+        - P360
+- fileName: P20 Planogram.xlsx
+  fileUrl: https://trade.games-workshop.com/assets/2026/06/P20 Planogram.xlsx
+  date: '2026-06-12'
+  status: unrecognised
+  reason: no sheet has a known layout
+  sheets:
+    Sheet1:
+      kind: unrecognised
+      state: visible
+      header:
+        - 'NEW KEY ORDER:'
+        - CONTRAST
+        - BASE
+        - SHADE
+        - LAYER
+        - DRY
+        - TECHNICAL
+        - AIR
+        - New
+- fileName: 战锤颜料货号及条码 （整盒及单瓶）.xlsx
+  fileUrl: https://trade.games-workshop.com/assets/2026/06/战锤颜料货号及条码 （整盒及单瓶）.xlsx
+  date: '2026-06-10'
+  status: duplicate
+  reason: same bytes as WH Colour Codes and Barcodes__1.xlsx
+- fileName: 独立条形码 2025年4月_1.xlsx
+  fileUrl: https://trade.games-workshop.com/assets/2026/06/独立条形码 2025年4月_1.xlsx
+  date: '2026-06-10'
+  status: parsed
+  sheets:
+    Paints:
+      kind: unit-barcodes
+      state: visible
+    Sprays:
+      kind: unit-barcodes
+      state: visible
+    Brushes:
+      kind: unit-barcodes
+      state: visible
+    Other Products:
+      kind: unit-barcodes
+      state: visible
+- fileName: China Order Form - 中国订单表格                                                     - 03.08.2026.xlsx
+  fileUrl: https://trade.games-workshop.com/assets/2026/07/China Order Form - 中国订单表格                                                     - 03.08.2026.xlsx
+  date: '2026-07-31'
+  status: parsed
+  sheets:
+    03.08.2026:
+      kind: china-order-form
+      state: visible
+- fileName: ANZ Price Changes September 2026.xlsx
+  fileUrl: https://trade.games-workshop.com/assets/2026/08/ANZ Price Changes September 2026.xlsx
+  date: '2026-08-14'
+  status: parsed
+  sheets:
+    Export:
+      kind: price-changes-anz
+      state: visible
+- fileName: China Order Form - 中国订单表格                                                            - 31.08.2026.xlsx
+  fileUrl: https://trade.games-workshop.com/assets/2026/08/China Order Form - 中国订单表格                                                            - 31.08.2026.xlsx
+  date: '2026-08-28'
+  status: parsed
+  sheets:
+    31.08.2026:
+      kind: china-order-form
+      state: visible
+- fileName: China Order Form - 中国订单表格                                                           - 24.08.2026.xlsx
+  fileUrl: https://trade.games-workshop.com/assets/2026/08/China Order Form - 中国订单表格                                                           - 24.08.2026.xlsx
+  date: '2026-08-21'
+  status: parsed
+  sheets:
+    24.08.2026:
+      kind: china-order-form
+      state: visible
+- fileName: China Order Form - 中国订单表格                                                          - 17.08.2026__1.xlsx
+  title: China Order Form - 中国订单表格                                                          - 17.08.2026
+  fileUrl: https://trade.games-workshop.com/assets/2026/08/China Order Form - 中国订单表格                                                          - 17.08.2026__1.xlsx
+  date: '2026-08-14'
+  status: parsed
+  sheets:
+    17.08.2026:
+      kind: china-order-form
+      state: visible
+- fileName: China Order Form - 中国订单表格                                                      - 10.08.2026.xlsx
+  fileUrl: https://trade.games-workshop.com/assets/2026/08/China Order Form - 中国订单表格                                                      - 10.08.2026.xlsx
+  date: '2026-08-07'
+  status: parsed
+  sheets:
+    10.08.2026:
+      kind: china-order-form
+      state: visible
+- fileName: 中国价格调整 - 2026年9月__1.xlsx
+  title: 中国价格调整 - 2026年9月
+  fileUrl: https://trade.games-workshop.com/assets/2026/08/中国价格调整 - 2026年9月__1.xlsx
+  date: '2026-08-14'
+  status: parsed
+  sheets:
+    Sheet1:
+      kind: price-changes-china
+      state: visible
+- fileName: China Order Form - 中国订单表格                                                                - 28.09.2026.xlsx
+  fileUrl: https://trade.games-workshop.com/assets/2026/09/China Order Form - 中国订单表格                                                                - 28.09.2026.xlsx
+  date: '2026-09-24'
+  status: parsed
+  sheets:
+    28.09.2026:
+      kind: china-order-form
+      state: visible
+- fileName: China Order Form - 中国订单表格                                                               - 21.09.2026.xlsx
+  fileUrl: https://trade.games-workshop.com/assets/2026/09/China Order Form - 中国订单表格                                                               - 21.09.2026.xlsx
+  date: '2026-09-20'
+  status: parsed
+  sheets:
+    21.09.2026:
+      kind: china-order-form
+      state: visible
+- fileName: China Order Form - 中国订单表格                                                               - 21.09.2026__1.xlsx
+  title: China Order Form - 中国订单表格                                                               - 21.09.2026
+  fileUrl: https://trade.games-workshop.com/assets/2026/09/China Order Form - 中国订单表格                                                               - 21.09.2026__1.xlsx
+  date: '2026-09-22'
+  status: parsed
+  sheets:
+    28.09.2026:
+      kind: china-order-form
+      state: visible
+- fileName: China Order Form - 中国订单表格                                                              - 14.09.2026.xlsx
+  fileUrl: https://trade.games-workshop.com/assets/2026/09/China Order Form - 中国订单表格                                                              - 14.09.2026.xlsx
+  date: '2026-09-10'
+  status: parsed
+  sheets:
+    14.09.2026:
+      kind: china-order-form
+      state: visible
+- fileName: China Order Form - 中国订单表格                                                             - 07.09.2026.xlsx
+  fileUrl: https://trade.games-workshop.com/assets/2026/09/China Order Form - 中国订单表格                                                             - 07.09.2026.xlsx
+  date: '2026-09-04'
+  status: parsed
+  sheets:
+    07.09.2026:
+      kind: china-order-form
+      state: visible
+- fileName: China Order Form - 中国订单表格 - 21.09.2026.xlsx
+  fileUrl: https://trade.games-workshop.com/assets/2026/09/China Order Form - 中国订单表格 - 21.09.2026.xlsx
+  date: '2026-09-21'
+  status: parsed
+  sheets:
+    28.09.2026:
+      kind: china-order-form
+      state: visible
+- fileName: Product packaging 10_26__1.xlsx
+  title: Product packaging 10_26
+  fileUrl: https://trade.games-workshop.com/assets/2026/09/Product packaging 10_26__1.xlsx
+  date: '2026-09-16'
+  status: unrecognised
+  reason: no sheet has a known layout
+  sheets:
+    Sheet1:
+      kind: unrecognised
+      state: visible
+      header:
+        - ProductCode
+        - Description
+        - Paper, paperboard, and cardboard (kg)
+        - Plastic (kg)
+        - Metal (kg)
+        - Link to Product Safety Certification
+- fileName: T150 Planogram.xlsx
+  fileUrl: https://trade.games-workshop.com/assets/2026/09/T150 Planogram.xlsx
+  date: '2026-09-18'
+  status: unrecognised
+  reason: no sheet has a known layout
+  sheets:
+    Tone 150 Paints:
+      kind: unrecognised
+      state: visible
+      header:
+        - Carmine Blades 1
+        - Carmine Blades 2
+        - Carmine Blades 3
+        - Carmine Blades 4
+        - Carmine Blades 5
+        - Bloodtoof Red 1
+        - Bloodtoof Red 2
+        - Bloodtoof Red 3
+        - Bloodtoof Red 4
+        - Bloodtoof Red 5
+    Retail:
+      kind: unrecognised
+      state: hidden
+      header:
+        - CURRENT PRODUCT CODE
+        - NEW ROW PRODUCT CODE
+        - NEW J/U/C PRODUCT CODE
+        - PRODUCT NAME
+        - Paint Type
+    Changes to Current Trade P210:
+      kind: unrecognised
+      state: hidden
+      header:
+        - Trade P210
+        - 'NEW KEY ORDER:'
+        - CONTRAST
+        - BASE
+        - SHADE
+        - LAYER
+        - DRY
+        - TECHNICAL
+        - AIR
+    Current Trade P360:
+      kind: unrecognised
+      state: hidden
+      header:
+        - Trade P360
+        - 'NEW KEY ORDER:'
+        - CONTRAST
+        - BASE
+        - SHADE
+        - LAYER
+        - DRY
+        - TECHNICAL
+        - AIR
+- fileName: Warhammer Tone Pro Codes and Barcodes (individual, RoW).xlsx
+  fileUrl: https://trade.games-workshop.com/assets/2026/09/Warhammer Tone Pro Codes and Barcodes (individual, RoW).xlsx
+  date: '2026-09-18'
+  status: parsed
+  sheets:
+    Paint:
+      kind: tone-pro
+      state: visible
+    Hobby:
+      kind: tone-pro
+      state: visible
+- fileName: China Order Form - 中国订单表格                                                                       - 02.11.2026.xlsx
+  fileUrl: https://trade.games-workshop.com/assets/2026/10/China Order Form - 中国订单表格                                                                       - 02.11.2026.xlsx
+  date: '2026-10-29'
+  status: parsed
+  sheets:
+    02.11.2026:
+      kind: china-order-form
+      state: visible
+- fileName: China Order Form - 中国订单表格                                                                      - 26.10.2026 (1).xlsx
+  fileUrl: https://trade.games-workshop.com/assets/2026/10/China Order Form - 中国订单表格                                                                      - 26.10.2026 (1).xlsx
+  date: '2026-10-26'
+  status: parsed
+  sheets:
+    26.10.2026:
+      kind: china-order-form
+      state: visible
+- fileName: China Order Form - 中国订单表格                                                                      - 26.10.2026.xlsx
+  fileUrl: https://trade.games-workshop.com/assets/2026/10/China Order Form - 中国订单表格                                                                      - 26.10.2026.xlsx
+  date: '2026-10-23'
+  status: parsed
+  sheets:
+    26.10.2026:
+      kind: china-order-form
+      state: visible
+- fileName: China Order Form - 中国订单表格                                                                    - 19.10.2026.xlsx
+  fileUrl: https://trade.games-workshop.com/assets/2026/10/China Order Form - 中国订单表格                                                                    - 19.10.2026.xlsx
+  date: '2026-10-16'
+  status: parsed
+  sheets:
+    19.10.2026:
+      kind: china-order-form
+      state: visible
+- fileName: China Order Form - 中国订单表格                                                                   - 12.10.2026.xlsx
+  fileUrl: https://trade.games-workshop.com/assets/2026/10/China Order Form - 中国订单表格                                                                   - 12.10.2026.xlsx
+  date: '2026-10-10'
+  status: parsed
+  sheets:
+    12.10.2026:
+      kind: china-order-form
+      state: visible
+- fileName: China Order Form - 中国订单表格 - 20.10.2026 (1).xlsx
+  fileUrl: https://trade.games-workshop.com/assets/2026/10/China Order Form - 中国订单表格 - 20.10.2026 (1).xlsx
+  date: '2026-10-20'
+  status: parsed
+  sheets:
+    19.10.2026:
+      kind: china-order-form
+      state: visible
+- fileName: Insert_Delete_25.09.2026.xlsx
+  fileUrl: https://trade.games-workshop.com/assets/2026/10/Insert_Delete_25.09.2026.xlsx
+  date: '2026-10-02'
+  status: parsed
+  sheets:
+    Insertions:
+      kind: register-insert
+      state: visible
+    Deletions:
+      kind: register-delete
+      state: visible
+    Code Changes:
+      kind: code-changes
+      state: visible
+- fileName: WARHAMMER TONE PRO PRICES ANZ.xlsx
+  fileUrl: https://trade.games-workshop.com/assets/2026/10/WARHAMMER TONE PRO PRICES ANZ.xlsx
+  date: '2026-10-06'
+  status: parsed
+  sheets:
+    Sheet1:
+      kind: price-list-tone-pro-anz
+      state: visible
+- fileName: WARHAMMER TONE PRO PRICES CH.xlsx
+  fileUrl: https://trade.games-workshop.com/assets/2026/10/WARHAMMER TONE PRO PRICES CH.xlsx
+  date: '2026-10-02'
+  status: parsed
+  sheets:
+    Sheet1:
+      kind: price-list-tone-pro
+      state: visible
+- fileName: WARHAMMER TONE PRO PRICES EU.xlsx
+  fileUrl: https://trade.games-workshop.com/assets/2026/10/WARHAMMER TONE PRO PRICES EU.xlsx
+  date: '2026-10-02'
+  status: parsed
+  sheets:
+    Sheet1:
+      kind: price-list-tone-pro
+      state: visible
+- fileName: WARHAMMER TONE PRO PRICES UK.xlsx
+  fileUrl: https://trade.games-workshop.com/assets/2026/10/WARHAMMER TONE PRO PRICES UK.xlsx
+  date: '2026-10-02'
+  status: parsed
+  sheets:
+    Sheet1:
+      kind: price-list-tone-pro
+      state: visible
+- fileName: China Order Form - 中国订单表格                                                                       - 30.11.2026.xlsx
+  fileUrl: https://trade.games-workshop.com/assets/2026/11/China Order Form - 中国订单表格                                                                       - 30.11.2026.xlsx
+  date: '2026-11-27'
+  status: parsed
+  sheets:
+    30.11.2026:
+      kind: china-order-form
+      state: visible
+- fileName: China Order Form - 中国订单表格                                                                      - 23.11.2026__1.xlsx
+  title: China Order Form - 中国订单表格                                                                      - 23.11.2026
+  fileUrl: https://trade.games-workshop.com/assets/2026/11/China Order Form - 中国订单表格                                                                      - 23.11.2026__1.xlsx
+  date: '2026-11-23'
+  status: parsed
+  sheets:
+    23.11.2026:
+      kind: china-order-form
+      state: visible
+- fileName: China Order Form - 中国订单表格                                                                     - 16.11.2026__1.xlsx
+  title: China Order Form - 中国订单表格                                                                     - 16.11.2026
+  fileUrl: https://trade.games-workshop.com/assets/2026/11/China Order Form - 中国订单表格                                                                     - 16.11.2026__1.xlsx
+  date: '2026-11-13'
+  status: parsed
+  sheets:
+    16.11.2026:
+      kind: china-order-form
+      state: visible
+- fileName: China Order Form - 中国订单表格                                                                    - 09.11.2026.xlsx
+  fileUrl: https://trade.games-workshop.com/assets/2026/11/China Order Form - 中国订单表格                                                                    - 09.11.2026.xlsx
+  date: '2026-11-06'
+  status: parsed
+  sheets:
+    09.11.2026:
+      kind: china-order-form
+      state: visible
+- fileName: China Order Form - 中国订单表格                                                                         - 21.12.2026.xlsx
+  fileUrl: https://trade.games-workshop.com/assets/2026/12/China Order Form - 中国订单表格                                                                         - 21.12.2026.xlsx
+  date: '2026-12-18'
+  status: parsed
+  sheets:
+    21.12.2026:
+      kind: china-order-form
+      state: visible
+- fileName: China Order Form - 中国订单表格                                                                        - 07.12.2026.xlsx
+  fileUrl: https://trade.games-workshop.com/assets/2026/12/China Order Form - 中国订单表格                                                                        - 07.12.2026.xlsx
+  date: '2026-12-04'
+  status: parsed
+  sheets:
+    07.12.2026:
+      kind: china-order-form
+      state: visible

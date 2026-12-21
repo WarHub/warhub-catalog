@@ -28,16 +28,16 @@ products:
       - ret-gamenerdz:/warhammer-40k-space-marines-infernus-marines-paints
       - ret-goblingaming:warhammer-40000-infernus-space-marines-paints-set
   - id: games-workshop/52170101002
-    name: Warhammer 40000 Space Marines Intercessors + Paints
+    name: S/M INTERC +PAINTS ENG/SPA/PORT/LATV/ROM
     manufacturer: games-workshop
     productCode: '52170101002'
     sku: '52170101002'
     ean: '5011921260300'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     gameSystems:
       - warhammer-40k
     faction: space-marines
-    gameSystemsBasis: classified
+    gameSystemsBasis: mapped
     settings:
       - warhammer-40k
     settingsBasis: derived
@@ -51,18 +51,19 @@ products:
     url: https://www.goblingaming.co.uk/products/warhammer-40000-space-marines-intercessors-paints
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/BSF-5217010100260-11SpaceMarinesIntercessorsPlusPaints-ENGSPSPORTLATVROM.jpg?v=1783699987
     evidence:
+      - mfr-gw-trade:52170101002
       - ret-goblingaming:warhammer-40000-space-marines-intercessors-paints
   - id: games-workshop/52170103001
-    name: Warhammer 40000 Orks + Paints
+    name: ORKS + PAINTS ENG/SPA/PORT/LATV/ROM
     manufacturer: games-workshop
     productCode: '52170103001'
     sku: '52170103001'
     ean: '5011921268535'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     gameSystems:
       - warhammer-40k
     faction: orks
-    gameSystemsBasis: classified
+    gameSystemsBasis: mapped
     settings:
       - warhammer-40k
     settingsBasis: derived
@@ -76,6 +77,7 @@ products:
     url: https://www.goblingaming.co.uk/products/warhammer-40000-orks-paints
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/EB200a-5217010300160-05OrksPlusPaints-ENGSPAPORTLATVROM.jpg?v=1783699969
     evidence:
+      - mfr-gw-trade:52170103001
       - ret-goblingaming:warhammer-40000-orks-paints
   - id: games-workshop/52170106001
     name: TYRANID PAINT SET+ ENG/SPA/PORT/LATV/ROM
@@ -133,15 +135,15 @@ products:
       - ret-gamenerdz:/warhammer-40k-paints-tools-set-2023
       - ret-goblingaming:warhammer-40000-paints-tools-eng-10th-edition
   - id: games-workshop/52170199002
-    name: Warhammer 40000 Paints + Tools
+    name: 40K PAINTS + TOOLS ENG/SPA/PORT/LATV/ROM
     manufacturer: games-workshop
     productCode: '52170199002'
     sku: '52170199002'
     ean: '5011921260232'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     gameSystems:
       - warhammer-40k
-    gameSystemsBasis: classified
+    gameSystemsBasis: mapped
     settings:
       - warhammer-40k
     settingsBasis: derived
@@ -155,6 +157,7 @@ products:
     url: https://www.goblingaming.co.uk/products/warhammer-40000-paints-tools
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/BSF-5217019900260-12Warhammer40000PaintsPlusTools-ENGSPAPORTLATVROM.jpg?v=1783699973
     evidence:
+      - mfr-gw-trade:52170199002
       - ret-goblingaming:warhammer-40000-paints-tools
   - id: games-workshop/52170206001
     name: AOS SKAVEN + PAINT SET ENG/SPA/PORT/LAT
@@ -191,8 +194,8 @@ products:
       - games-workshop/52170206001
     gameSystems:
       - age-of-sigmar
-    faction: skaven
-    gameSystemsBasis: classified
+    faction: grand-alliance-chaos
+    gameSystemsBasis: mapped
     settings:
       - age-of-sigmar
     settingsBasis: derived
@@ -338,7 +341,8 @@ products:
     supersededBy: games-workshop/52170218003
     gameSystems:
       - age-of-sigmar
-    gameSystemsBasis: code
+    faction: grand-alliance-order
+    gameSystemsBasis: mapped
     settings:
       - age-of-sigmar
     settingsBasis: derived
@@ -413,7 +417,7 @@ products:
     category: paint-set
     categoryBasis: code
     packaging: set
-    status: current
+    status: discontinued
     firstSeen: '2026-07-13'
     url: https://wargameportal.com/products/age-of-sigmar-paints-and-tools
     evidence:
@@ -430,7 +434,7 @@ products:
       - games-workshop/52170299003
     gameSystems:
       - age-of-sigmar
-    gameSystemsBasis: classified
+    gameSystemsBasis: mapped
     settings:
       - age-of-sigmar
     settingsBasis: derived
@@ -446,6 +450,31 @@ products:
     evidence:
       - mfr-gw-trade:52170299004
       - ret-goblingaming:age-of-sigmar-paints-tools
+  - id: games-workshop/53170106001
+    name: TYRANID PAINT SET + CANADA/POLAND/SCANDA
+    manufacturer: games-workshop
+    productCode: '53170106001'
+    sku: '53170106001'
+    ean: '5011921196982'
+    eanConfidence: confirmed
+    gameSystems:
+      - warhammer-40k
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
+    category: paint-set
+    categoryBasis: code
+    packaging: set
+    status: current
+    availability: in_stock
+    firstSeen: '2026-07-13'
+    priceCad: 38.25
+    url: https://tistaminis.com/products/warhammer-tyranids-paints-set
+    imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/files/https___trade.games-workshop.com_assets_2023_07_52170106001_TYRPaintSet07.jpg?v=1760249652
+    evidence:
+      - mfr-gw-trade:53170106001
+      - ret-tistaminis:warhammer-tyranids-paints-set
   - id: games-workshop/53170206001
     name: AOS SKAVEN + PAINT SET (CAN/POL/SCANDA)
     manufacturer: games-workshop
@@ -585,6 +614,106 @@ products:
     evidence:
       - arc-tistaminis:/products/age-of-sigmar-paints-tools
       - mfr-gw-trade:53170299003
+  - id: games-workshop/54170101001
+    name: S/M INTERC +PAINTS GER/FRE/ITA/DUT/CZ/SL
+    manufacturer: games-workshop
+    productCode: '54170101001'
+    sku: '54170101001'
+    ean: '5011921196890'
+    eanConfidence: confirmed
+    gameSystems:
+      - warhammer-40k
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
+    category: paint-set
+    categoryBasis: code
+    packaging: set
+    status: current
+    firstSeen: '2026-07-13'
+    url: https://www.radaddel.de/space-marines-infernus-marines-paint-set
+    evidence:
+      - mfr-gw-trade:54170101001
+      - ret-radaddel:/space-marines-infernus-marines-paint-set
+  - id: games-workshop/54170101002
+    name: S/M INTERC +PAINTS GER/FRE/ITA/DUT/CZ/SL
+    manufacturer: games-workshop
+    productCode: '54170101002'
+    sku: '54170101002'
+    ean: '5011921260324'
+    eanConfidence: confirmed
+    gameSystems:
+      - warhammer-40k
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
+    category: paint-set
+    categoryBasis: code
+    packaging: set
+    status: current
+    availability: in_stock
+    firstSeen: '2026-07-13'
+    priceEur: 25.0
+    url: https://www.radaddel.de/detail/index/sArticle/24429
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/135805-warhammer-40_000-intercessors-paints-set-54170101002-1.webp?v=1785550431
+    evidence:
+      - mfr-gw-trade:54170101002
+      - ret-radaddel:/detail/index/sArticle/24429
+      - ret-radaddel:warhammer-40-000-intercessors-paints-set
+  - id: games-workshop/54170103001
+    name: ORKS + PAINTS GER/FRE/ITA/DUT/CZ/SL
+    manufacturer: games-workshop
+    productCode: '54170103001'
+    sku: '54170103001'
+    ean: '5011921268559'
+    eanConfidence: confirmed
+    gameSystems:
+      - warhammer-40k
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
+    category: paint-set
+    categoryBasis: code
+    packaging: set
+    status: current
+    availability: in_stock
+    firstSeen: '2026-07-13'
+    priceEur: 25.0
+    url: https://www.radaddel.de/detail/index/sArticle/24426
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/135802-warhammer-40_000-ork-boyz-paints-set-54170103001-1.webp?v=1785550453
+    evidence:
+      - mfr-gw-trade:54170103001
+      - ret-radaddel:/detail/index/sArticle/24426
+      - ret-radaddel:warhammer-40-000-ork-boyz-paints-set
+  - id: games-workshop/54170106001
+    name: TYRANID PAINT SET+ GER/FRE/ITA/DUT/CZ/SV
+    manufacturer: games-workshop
+    productCode: '54170106001'
+    sku: '54170106001'
+    ean: '5011921196999'
+    eanConfidence: confirmed
+    gameSystems:
+      - warhammer-40k
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
+    category: paint-set
+    categoryBasis: code
+    packaging: set
+    status: current
+    availability: out_of_stock
+    firstSeen: '2026-07-13'
+    priceEur: 24.6
+    url: https://www.radaddel.de/tyranids-termagants-and-ripper-swarm-paints
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/126290-tyranids-termagants-and-ripper-swarm-paints-54170106001-1.webp?v=1781226277
+    evidence:
+      - mfr-gw-trade:54170106001
+      - ret-radaddel:/tyranids-termagants-and-ripper-swarm-paints
+      - ret-radaddel:tyranids-termagants-and-ripper-swarm-paints
   - id: games-workshop/54170199001
     name: 'Warhammer 40.000: Paints + Tools Set'
     manufacturer: games-workshop
@@ -603,6 +732,32 @@ products:
     evidence:
       - ret-radaddel:/warhammer-40.000-paints-tools-set
       - ret-radaddel:warhammer-40-000-paints-tools-set
+  - id: games-workshop/54170199002
+    name: 40K PAINTS+TOOLS GER/FRE/ITA/DUT/CZ/SLV
+    manufacturer: games-workshop
+    productCode: '54170199002'
+    sku: '54170199002'
+    ean: '5011921260256'
+    eanConfidence: confirmed
+    gameSystems:
+      - warhammer-40k
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
+    category: paint-set
+    categoryBasis: code
+    packaging: set
+    status: current
+    availability: in_stock
+    firstSeen: '2026-07-13'
+    priceEur: 29.2
+    url: https://www.radaddel.de/detail/index/sArticle/24425
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/135801-warhammer-40_000-paints-tools-set-54170199002-1.webp?v=1785550460
+    evidence:
+      - mfr-gw-trade:54170199002
+      - ret-radaddel:/detail/index/sArticle/24425
+      - ret-radaddel:warhammer-40-000-paints-tools-set-1
   - id: games-workshop/54170206001
     name: AOS SKAVEN + PAINT SET GER/FRE/ITA/DUT
     manufacturer: games-workshop

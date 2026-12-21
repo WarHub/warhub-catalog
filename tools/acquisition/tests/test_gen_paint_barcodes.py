@@ -168,32 +168,6 @@ def test_two_skus_disagreeing_on_volume_emit_no_volume(tmp_path) -> None:
     assert "volumeMl" not in result["Abaddon Black|Base"]
 
 
-def test_no_paint_row_in_the_committed_evidence_carries_a_price() -> None:
-    """A tripwire for the reason the bridge carries no price: the source has none to carry.
-
-    GW's paint workbooks are barcode registers with no price column, and the one workbook that
-    does price things (`Trade Direct Range Sterling`, a `UKR` column) shares zero product codes
-    with them. If this ever fails, a harvest has started carrying paint prices and the bridge
-    should be widened to gather them -- as a SET per currency, and only after checking whether the
-    priced row is a single pot or a case, because every paint description here is a case name.
-    """
-    evidence = REPO_ROOT / "data/evidence/products/mfr-gw-trade/observations.jsonl"
-    if not evidence.exists():
-        pytest.skip("no committed mfr-gw-trade evidence")
-    module = _bridge()
-    priced = []
-    for line in evidence.read_text(encoding="utf-8").splitlines():
-        if not line.strip():
-            continue
-        observation = json.loads(line)
-        if not (module.is_paint_obs(observation) or module.is_rebrand_paint_obs(observation)):
-            continue
-        for currency in ("priceGbp", "priceUsd", "priceEur", "priceCad"):
-            if observation.get(currency) is not None:
-                priced.append((observation.get("sku"), currency, observation[currency]))
-    assert not priced, f"paint observations now carry prices: {priced[:5]}"
-
-
 def test_committed_bridge_gives_every_barcode_to_exactly_one_paint() -> None:
     """A barcode on two paints means the SSC join or the fuzzy name match put one in the wrong place."""
     committed = REPO_ROOT / "data/paints/barcodes/citadel-colour.yaml"

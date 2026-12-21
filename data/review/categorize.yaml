@@ -1,40 +1,40 @@
 summary:
-  products: 30414
-  undecided: 2300
+  products: 30727
+  undecided: 2242
   byBasis:
-    code: 8193
-    lexicon: 827
-    mapped: 18014
+    code: 8419
+    lexicon: 812
+    mapped: 18174
     override: 14
     paint-barcode: 25
     stated: 1041
-    unknown: 2300
-  decidedThisRun: 27059
+    unknown: 2242
+  decidedThisRun: 27430
   gameSystemsByBasis:
-    classified: 1053
-    code: 4955
-    mapped: 3019
-    not-applicable: 8537
+    classified: 990
+    code: 5081
+    mapped: 3100
+    not-applicable: 8720
     override: 101
-    setting: 1019
+    setting: 1136
     stated: 9414
-    unknown: 2316
+    unknown: 2185
   settingsByBasis:
-    code: 910
-    derived: 18536
+    code: 1027
+    derived: 18680
     mapped: 11
-    not-applicable: 8608
+    not-applicable: 8791
     override: 3
-    unknown: 2346
+    unknown: 2215
   rolesByBasis:
-    code: 113
-    lexicon: 167
-    mapped: 1075
-    none: 22843
+    code: 115
+    lexicon: 169
+    mapped: 1282
+    none: 22989
     override: 2
-    paint-archive: 1974
+    paint-archive: 1797
     stated: 16
-    unknown: 4224
+    unknown: 4357
 conflicts:
   - entity: army-painter/awakened-ancient-alloy-combat-se7ens
     type: category-disagreement
@@ -238,6 +238,7 @@ deadClauses:
   - games-workshop code~^\d{2}70\d{2}81\d{3}$
   - games-workshop code~^\d{4}1481\d{3}$
   - mfr-gw-algolia hierarchy.lvl1~Other Games > Aeronautica Imperialis
+  - mfr-gw-trade sheets~Brushes
   - mfr-manticgames categories~game-color
   - mfr-manticgames categories~tokens-gems
   - mfr-warmachine vendor=Epic Encounters
@@ -531,36 +532,32 @@ unmapped:
       wouldDecide: 1
   ret-gamenerdz:
     - value: breadcrumbs=Home
-      wouldDecide: 171
+      wouldDecide: 153
     - value: breadcrumbs=Miniatures
-      wouldDecide: 143
+      wouldDecide: 142
     - value: breadcrumbs=Infinity
       wouldDecide: 52
     - value: breadcrumbs=Games Workshop
-      wouldDecide: 39
-    - value: breadcrumbs=Supplies
-      wouldDecide: 23
+      wouldDecide: 38
     - value: breadcrumbs=Warhammer Age of Sigmar
       wouldDecide: 20
-    - value: breadcrumbs=Paint and Crafting
-      wouldDecide: 16
     - value: breadcrumbs=Terrain & Accessories
       wouldDecide: 15
     - value: breadcrumbs=Malifaux
       wouldDecide: 14
     - value: breadcrumbs=Warhammer 40K
-      wouldDecide: 14
+      wouldDecide: 13
     - value: breadcrumbs=More Miniatures
       wouldDecide: 11
     - value: breadcrumbs=Warcrow
       wouldDecide: 10
-    - value: breadcrumbs=Citadel Accessories & Supplies
-      wouldDecide: 6
     - value: breadcrumbs=Kings of War
       wouldDecide: 6
     - value: breadcrumbs=Panoceania
       wouldDecide: 6
     - value: breadcrumbs=Star Wars Legion
+      wouldDecide: 6
+    - value: breadcrumbs=Supplies
       wouldDecide: 6
     - value: 'breadcrumbs=Walking Dead: All Out War'
       wouldDecide: 6
@@ -570,9 +567,13 @@ unmapped:
       wouldDecide: 4
     - value: breadcrumbs=Nomads
       wouldDecide: 3
+    - value: breadcrumbs=Paint and Crafting
+      wouldDecide: 3
     - value: breadcrumbs=The Old World
       wouldDecide: 3
     - value: breadcrumbs=Aleph
+      wouldDecide: 2
+    - value: breadcrumbs=Citadel Accessories & Supplies
       wouldDecide: 2
     - value: breadcrumbs=Combined Army
       wouldDecide: 2
@@ -590,25 +591,25 @@ unmapped:
       wouldDecide: 1
     - value: breadcrumbs=Card Sleeves
       wouldDecide: 1
-    - value: 'breadcrumbs=Citadel Brush: Synthetic - Glaze'
+    - value: 'breadcrumbs=Dungeon Saga: Counter Upgrade Set'
       wouldDecide: 1
-    - value: 'breadcrumbs=Citadel Brush: Synthetic Large Base'
+    - value: 'breadcrumbs=Dungeon Saga: Halls of Dolgarth Tile Pack'
       wouldDecide: 1
-    - value: 'breadcrumbs=Citadel Brush: Synthetic Large Dry'
+    - value: 'breadcrumbs=Guild Ball: (Brewer''s Guild) Token Set (Clearance)'
       wouldDecide: 1
-    - value: 'breadcrumbs=Citadel Brush: Synthetic Large Shade'
+    - value: 'breadcrumbs=Guild Ball: (Mortician''s Guild) Token Set (Clearance)'
       wouldDecide: 1
-    - value: 'breadcrumbs=Citadel Brush: Synthetic Medium Dry'
+    - value: 'breadcrumbs=Halo: Flashpoint - Banished Sangheili Mercenaries'
       wouldDecide: 1
-    - value: 'breadcrumbs=Citadel Brush: Synthetic Medium Layer'
+    - value: 'breadcrumbs=Halo: Flashpoint - Force Organizer Pack'
       wouldDecide: 1
-    - value: 'breadcrumbs=Citadel Brush: Synthetic Medium Shade'
+    - value: 'breadcrumbs=Halo: Flashpoint - Judgement Expansion (Covenant Faction Set) (PREORDER)'
       wouldDecide: 1
-    - value: 'breadcrumbs=Citadel Brush: Synthetic Small Dry'
+    - value: 'breadcrumbs=Halo: Flashpoint - Sergeant Major Johnson (PREORDER)'
       wouldDecide: 1
-    - value: 'breadcrumbs=Citadel Brush: Synthetic Small Layer'
+    - value: 'breadcrumbs=Infinity ITS Book Season 9: Treason'
       wouldDecide: 1
-    - value: 'breadcrumbs=Citadel Brush: Synthetic X-Large Base'
+    - value: 'breadcrumbs=Infinity: ''Decontaminated'' Tokens (6)'
       wouldDecide: 1
   ret-goblingaming:
     - value: productType=Paints
@@ -627,9 +628,9 @@ unmapped:
     - value: vendor=Gamers Grass
       wouldDecide: 273
     - value: tags=Games Workshop
-      wouldDecide: 240
+      wouldDecide: 195
     - value: vendor=Games Workshop
-      wouldDecide: 240
+      wouldDecide: 195
     - value: tags=Corvus Belli
       wouldDecide: 102
     - value: vendor=Corvus Belli
@@ -642,8 +643,6 @@ unmapped:
       wouldDecide: 67
     - value: vendor=Playmats.eu
       wouldDecide: 67
-    - value: tags=Neuheiten Games Workshop
-      wouldDecide: 65
     - value: tags=Middle-Earth - Good
       wouldDecide: 62
     - value: tags=Atomic Mass Games
@@ -651,6 +650,8 @@ unmapped:
     - value: vendor=Atomic Mass Games
       wouldDecide: 53
     - value: tags=Middle-Earth - Evil
+      wouldDecide: 42
+    - value: tags=Neuheiten Games Workshop
       wouldDecide: 42
     - value: tags=Perry Miniatures
       wouldDecide: 41
@@ -710,7 +711,7 @@ unmapped:
     - value: tags=Gamers Grass
       wouldDecide: 54
     - value: vendor=GW-LOCAL
-      wouldDecide: 45
+      wouldDecide: 41
     - value: tags=Bases
       wouldDecide: 30
     - value: vendor=GW-OOP
@@ -718,8 +719,6 @@ unmapped:
     - value: tags=Amazon
       wouldDecide: 19
     - value: tags=Dwarves
-      wouldDecide: 12
-    - value: tags=GW Accessories
       wouldDecide: 12
     - value: tags=Basing Materials
       wouldDecide: 11
@@ -739,6 +738,8 @@ unmapped:
       wouldDecide: 8
     - value: tags=Battleforce
       wouldDecide: 7
+    - value: tags=GW Accessories
+      wouldDecide: 7
     - value: tags=Gamers Grass Tufts
       wouldDecide: 7
     - value: tags=Green Stuff World
@@ -755,8 +756,6 @@ unmapped:
       wouldDecide: 6
     - value: tags=Space Marines
       wouldDecide: 5
-    - value: productType=Crafts:Art Supplies:Painting Supplies:Artists Brushes
-      wouldDecide: 4
     - value: productType=Tabletop Games & Accessories
       wouldDecide: 4
     - value: productType=Toys & Hobbies:Games:Miniatures, War Games:Terrain & Scenery
@@ -782,6 +781,8 @@ unmapped:
     - value: tags=Wargames Illustrated
       wouldDecide: 3
     - value: tags=Warhammer
+      wouldDecide: 3
+    - value: tags=orruk warclans
       wouldDecide: 3
   seed-curated:
     - value: productType=starter_set
