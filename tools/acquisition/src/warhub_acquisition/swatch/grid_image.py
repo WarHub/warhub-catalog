@@ -127,11 +127,11 @@ def extract_grid(image, spec: GridSpec) -> list[Swatch]:
         # cell always has contrast. A near-uniform cell is unprinted whitespace (grid
         # overshoot past the chart's last cell), not a colour -- e.g. reading the AK
         # briefcase as its marketed "236 colours" when only 235 are printed.
-        cell_pixels = list(image.crop(cell_box).getdata())
+        cell_pixels = list(image.crop(cell_box).get_flattened_data())
         if _channel_spread(cell_pixels) < 4.0:
             continue
 
-        pixels = list(image.crop(sample_box).getdata())
+        pixels = list(image.crop(sample_box).get_flattened_data())
         rgb = _median_rgb(pixels)
         spread = _channel_spread(pixels)
         swatches.append(
