@@ -37,6 +37,24 @@ public class PaintIdAssignerTests
     }
 
     [Fact]
+    public void TwoReleasesThatDifferOnlyByReleaseKey_AreQualifiedByIt()
+    {
+        // Two roster releases of one colour that agree on name, set, code and (still unknown) hex.
+        // The release key is the rule's last qualifier and the only field that tells them apart.
+        // Without it in the subject, minting stopped at hex and refused the run: "cannot mint a
+        // unique id ... still taken after every qualifier".
+        PaintRecord pot24 = R("Nuln Oil", "Shade", hex: "") with { ProductCode = "24-14", ReleaseKey = "gw:24-14/shade/24ml" };
+        PaintRecord pot18 = pot24 with { ReleaseKey = "gw:24-14/shade/18ml" };
+
+        List<PaintRecord> minted = PaintIdAssigner.AssignMissing("warhammer-colour", [pot24, pot18], null);
+
+        Assert.Equal(
+            ["warhammer-colour/nuln-oil-shade-24-14-gw-24-14-shade-24ml", "warhammer-colour/nuln-oil-shade-24-14-gw-24-14-shade-18ml"],
+            minted.Select(r => r.Id));
+        Assert.Equal("gw:24-14/shade/24ml", PaintIdAssigner.Subject(pot24).ReleaseKey);
+    }
+
+    [Fact]
     public void Retire_KeepsWhatWasRetired_AndAddsEveryIdThatLeft()
     {
         PaintRecord kept = R("Mephiston Red", id: "c/mephiston-red");

@@ -128,6 +128,51 @@ public class PaintRecordAdapterTests
     }
 
     [Fact]
+    public void Merge_ReleaseFields_FreshEvidenceWins_SilenceKeeps_AndTheBasisTravelsWithTheStatus()
+    {
+        PaintRecord existing = R() with
+        {
+            ReleaseKey = "gw:21-25/base/12ml", Lineage = "gw:21-25", Introduced = "2019-01-01",
+            FormerNames = ["Abbadon Black"], Skus = [new PaintSku { Code = "99189950232" }],
+            StatusBasis = "gw-trade", StatusDate = "2026-01-01",
+        };
+        existing = existing with
+        {
+            Details = existing.Details with
+            {
+                ColourFamily = "Black", ColourGroup = "Night", Tone = 1,
+                Gradient = new PaintGradient { Axis = "vertical", Stops = [new() { Pos = 0, Hex = "#000000" }, new() { Pos = 1, Hex = "#111111" }] },
+            },
+        };
+
+        // A fresh record that states none of them (every classic source) keeps them all.
+        PaintRecord kept = _a.Merge(existing, R());
+        Assert.Equal((existing.ReleaseKey, existing.Lineage, existing.Introduced), (kept.ReleaseKey, kept.Lineage, kept.Introduced));
+        Assert.Same(existing.FormerNames, kept.FormerNames);
+        Assert.Same(existing.Skus, kept.Skus);
+        Assert.Equal(existing.Details with { VolumeMl = kept.Details.VolumeMl }, kept.Details);
+        Assert.Equal(("gw-trade", "2026-01-01"), (kept.StatusBasis, kept.StatusDate));
+
+        // Fresh evidence wins; the release key, like the id, is kept once set.
+        PaintRecord fresher = _a.Merge(existing, R() with
+        {
+            ReleaseKey = "gw:other", Lineage = "gw:21-26", Skus = [new PaintSku { Code = "99189950289" }],
+            Details = R().Details with { ColourFamily = "Grey", Tone = 2 },
+        });
+        Assert.Equal("gw:21-25/base/12ml", fresher.ReleaseKey);
+        Assert.Equal("gw:21-26", fresher.Lineage);
+        Assert.Equal("99189950289", Assert.Single(fresher.Skus!).Code);
+        Assert.Equal(("Grey", 2, "Night"), (fresher.Details.ColourFamily, fresher.Details.Tone, fresher.Details.ColourGroup));
+
+        // The basis and date describe the status that was kept: the sticky discontinuation brings
+        // its own, a fresh `current` (which does not win) leaves the archived pair.
+        PaintRecord ended = _a.Merge(existing, R(status: "discontinued") with { StatusBasis = "override", StatusDate = "2026-12-01" });
+        Assert.Equal(("discontinued", "override", "2026-12-01"), (ended.Status, ended.StatusBasis, ended.StatusDate));
+        PaintRecord stayed = _a.Merge(existing, R() with { StatusBasis = "gw-storefront" });
+        Assert.Equal(("current", "gw-trade"), (stayed.Status, stayed.StatusBasis));
+    }
+
+    [Fact]
     public void Merge_KeepsLastKnownPrice_WhenFreshQuotesNone()
     {
         // Price is evidence: a run whose bridge simply did not quote a figure must not blank the

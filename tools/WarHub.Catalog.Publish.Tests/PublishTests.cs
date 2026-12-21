@@ -12,7 +12,7 @@ public sealed class PublishTests(PublishFixture fx) : IClassFixture<PublishFixtu
     public void Publishes_expected_counts()
     {
         Assert.Equal(3, fx.Result.Products);
-        Assert.Equal(8, fx.Result.Paints);  // 7 + the weight-sold Weathering Powder
+        Assert.Equal(11, fx.Result.Paints);  // citadel 6 + vallejo 2 + warhammer 3
     }
 
     [Fact]
@@ -80,15 +80,25 @@ public sealed class PublishTests(PublishFixture fx) : IClassFixture<PublishFixtu
     }
 
     [Fact]
-    public void Paint_lineage_that_resolves_to_nothing_is_not_published()
+    public void Paint_lineage_crosses_brands_as_ids()
     {
-        // An unresolvable upstream key must yield NO property rather than a dangling id: the
-        // published values are paint ids and consumers dereference them.
+        // A relabel under a successor brand is a supersession across brands: the Citadel pot is
+        // kept, under its own id, and points at the Warhammer record that replaced it. Both
+        // records carry the manufacturer's lineage, which is what says they are one colour.
         var paints = Doc("paints.json").GetProperty("paints").EnumerateArray().ToList();
-        JsonElement ghost = paints.Single(p => p.GetProperty("name").GetString() == "Ghost Ash");
+        JsonElement old = paints.Single(p => p.GetProperty("id").GetString() == "citadel/mephiston-red");
+        JsonElement relabel = paints.Single(p => p.GetProperty("id").GetString() == "warhammer/mephiston-red");
 
-        Assert.False(ghost.TryGetProperty("supersededBy", out _));
-        Assert.False(ghost.TryGetProperty("supersedes", out _));
+        Assert.Equal("warhammer/mephiston-red", old.GetProperty("supersededBy").GetString());
+        Assert.Equal(["citadel/mephiston-red"],
+            relabel.GetProperty("supersedes").EnumerateArray().Select(e => e.GetString()));
+        Assert.Equal("gw:21-03", old.GetProperty("lineage").GetString());
+        Assert.Equal("gw:21-03", relabel.GetProperty("lineage").GetString());
+
+        // The retired record keeps its own status, barcode and code: a pot bought under the old
+        // label still scans to it.
+        Assert.Equal("discontinued", old.GetProperty("status").GetString());
+        Assert.Equal("5011921142378", old.GetProperty("ean").GetString());
     }
 
     [Fact]
@@ -253,8 +263,8 @@ public sealed class PublishTests(PublishFixture fx) : IClassFixture<PublishFixtu
 
         JsonElement xIndex = Doc("paints/index.json");
         int xSum = xIndex.GetProperty("partitions").EnumerateArray().Sum(e => e.GetProperty("records").GetInt32());
-        Assert.Equal(8, xIndex.GetProperty("total").GetInt32());
-        Assert.Equal(8, xSum);
+        Assert.Equal(11, xIndex.GetProperty("total").GetInt32());
+        Assert.Equal(11, xSum);
     }
 
     [Fact]
@@ -359,6 +369,151 @@ public sealed class PublishTests(PublishFixture fx) : IClassFixture<PublishFixtu
         Assert.Equal("Test System", doc.GetProperty("partition").GetProperty("label").GetString());
         Assert.Equal("https://warhub.github.io/warhub-catalog/products/by-system/test-system.json",
             doc.GetProperty("source").GetProperty("pageUrl").GetString());
+    }
+
+    [Fact]
+    public void Paint_release_fields_are_published_beside_the_facts_they_qualify()
+    {
+        var paints = Doc("paints.json").GetProperty("paints").EnumerateArray().ToList();
+        JsonElement relabel = paints.Single(p => p.GetProperty("id").GetString() == "warhammer/mephiston-red");
+
+        Assert.Equal("gw-storefront", relabel.GetProperty("statusBasis").GetString());
+        Assert.Equal("2026-03-06", relabel.GetProperty("introduced").GetString());
+        Assert.Equal(["Mephiston Red (2026)"], relabel.GetProperty("formerNames").EnumerateArray().Select(e => e.GetString()));
+        Assert.Equal("Red", relabel.GetProperty("colourFamily").GetString());
+        JsonElement[] skus = [.. relabel.GetProperty("skus").EnumerateArray()];
+        Assert.Equal(["56189950003", "99189950003"], skus.Select(s => s.GetProperty("code").GetString()));
+        Assert.Equal("JUC", skus[0].GetProperty("region").GetString());
+        Assert.False(skus[0].TryGetProperty("introduced", out _));
+        Assert.Equal("2026-03-06", skus[1].GetProperty("introduced").GetString());
+
+        // The archive's own key for the release is never published.
+        Assert.False(relabel.TryGetProperty("releaseKey", out _));
+
+        // Each field sits beside the fact it qualifies.
+        string[] keys = [.. relabel.EnumerateObject().Select(p => p.Name)];
+        Assert.Equal(
+            ["id", "brand", "category", "role", "range", "name", "formerNames", "hex", "colourFamily", "volumeMl",
+             "container", "productCode", "skus", "status", "statusBasis", "introduced", "availability",
+             "supersedes", "lineage", "equivalents"],
+            keys);
+
+        JsonElement baal = paints.Single(p => p.GetProperty("id").GetString() == "warhammer/baal-red");
+        Assert.Equal("suspected-discontinued", baal.GetProperty("status").GetString());
+        Assert.Equal("absent-from-gw-storefront", baal.GetProperty("statusBasis").GetString());
+        Assert.Equal("2026-11-29", baal.GetProperty("statusDate").GetString());
+        JsonElement gradient = baal.GetProperty("gradient");
+        Assert.Equal("vertical", gradient.GetProperty("axis").GetString());
+        Assert.Equal([0, 0.5, 1], gradient.GetProperty("stops").EnumerateArray().Select(s => s.GetProperty("pos").GetDouble()));
+        // Stop colours are normalized like `hex`.
+        Assert.Equal(["#e0303c", "#8c141e", "#3a0508"],
+            gradient.GetProperty("stops").EnumerateArray().Select(s => s.GetProperty("hex").GetString()));
+
+        JsonElement tone = paints.Single(p => p.GetProperty("id").GetString() == "warhammer/blackstone-void-1");
+        Assert.Equal("upcoming", tone.GetProperty("status").GetString());
+        Assert.Equal("Blackstone Void", tone.GetProperty("colourGroup").GetString());
+        Assert.Equal(1, tone.GetProperty("tone").GetInt32());
+    }
+
+    [Fact]
+    public void Release_fields_are_absent_from_a_record_that_has_none()
+    {
+        // Every one of them is optional, and a brand outside the GW roster states none: a
+        // consumer of the 1.1 shape sees exactly what it saw before.
+        JsonElement black = Doc("paints.json").GetProperty("paints").EnumerateArray()
+            .Single(p => p.GetProperty("id").GetString() == "vallejo/black");
+        foreach (string key in new[] { "formerNames", "gradient", "colourFamily", "colourGroup", "tone", "skus",
+                     "statusBasis", "statusDate", "introduced", "lineage", "releaseKey" })
+        {
+            Assert.False(black.TryGetProperty(key, out _), $"vallejo/black publishes '{key}'");
+        }
+        Assert.DoesNotContain("\"skus\":[]", fx.ReadDist("paints.json"), StringComparison.Ordinal);
+        Assert.DoesNotContain("\"formerNames\":[]", fx.ReadDist("paints.json"), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Brands_are_published_with_their_lifecycle_and_derived_predecessors()
+    {
+        JsonElement doc = Doc("paints.json");
+        JsonElement[] brands = [.. doc.GetProperty("brands").EnumerateArray()];
+
+        Assert.Equal(["citadel", "vallejo", "warhammer"], brands.Select(b => b.GetProperty("key").GetString()));
+        Assert.Equal(3, doc.GetProperty("counts").GetProperty("brands").GetInt32());
+
+        JsonElement citadel = brands[0];
+        Assert.Equal("Citadel", citadel.GetProperty("label").GetString());
+        Assert.Equal("former", citadel.GetProperty("status").GetString());
+        Assert.Equal("2026-03-06", citadel.GetProperty("renamedOn").GetString());
+        Assert.Equal("warhammer", citadel.GetProperty("succeededBy").GetString());
+        Assert.False(citadel.TryGetProperty("predecessors", out _));
+
+        // A current brand states only its status; predecessors are DERIVED from the former
+        // brand's succeededBy, never stored.
+        JsonElement vallejo = brands[1];
+        Assert.Equal(["key", "label", "status"], vallejo.EnumerateObject().Select(p => p.Name));
+        Assert.Equal("current", vallejo.GetProperty("status").GetString());
+        JsonElement warhammer = brands[2];
+        Assert.Equal("current", warhammer.GetProperty("status").GetString());
+        Assert.Equal(["citadel"], warhammer.GetProperty("predecessors").EnumerateArray().Select(e => e.GetString()));
+
+        // Only the consolidated document lists every brand; it carries no single `brand`.
+        Assert.False(doc.TryGetProperty("brand", out _));
+    }
+
+    [Fact]
+    public void Each_brand_partition_carries_its_brand_and_the_index_its_lifecycle()
+    {
+        JsonElement partition = Doc("paints/by-brand/citadel.json");
+        Assert.Equal("citadel", partition.GetProperty("partition").GetProperty("key").GetString());
+        JsonElement brand = partition.GetProperty("brand");
+        Assert.Equal("former", brand.GetProperty("status").GetString());
+        Assert.Equal("warhammer", brand.GetProperty("succeededBy").GetString());
+        Assert.False(partition.TryGetProperty("brands", out _));
+        Assert.All(partition.GetProperty("paints").EnumerateArray(),
+            p => Assert.StartsWith("citadel/", p.GetProperty("id").GetString(), StringComparison.Ordinal));
+
+        Dictionary<string, JsonElement> index = Doc("paints/index.json").GetProperty("partitions").EnumerateArray()
+            .ToDictionary(e => e.GetProperty("key").GetString()!);
+        Assert.Equal(["citadel", "vallejo", "warhammer"], index.Keys);
+        Assert.Equal("former", index["citadel"].GetProperty("status").GetString());
+        Assert.Equal("2026-03-06", index["citadel"].GetProperty("renamedOn").GetString());
+        Assert.Equal("warhammer", index["citadel"].GetProperty("succeededBy").GetString());
+        Assert.Equal("current", index["vallejo"].GetProperty("status").GetString());
+        Assert.False(index["vallejo"].TryGetProperty("succeededBy", out _));
+        Assert.Equal(["citadel"], index["warhammer"].GetProperty("predecessors").EnumerateArray().Select(e => e.GetString()));
+        Assert.Equal(3, index["warhammer"].GetProperty("records").GetInt32());
+
+        // A product index carries no brand lifecycle.
+        Assert.All(Doc("products/index.json").GetProperty("partitions").EnumerateArray(),
+            e => Assert.False(e.TryGetProperty("status", out _)));
+    }
+
+    [Fact]
+    public void Query_database_holds_the_brands_and_the_release_fields()
+    {
+        using var db = OpenQueryDatabase();
+        Assert.Equal(3, Count(db, "SELECT count(*) FROM brands"));
+        Assert.Equal(1, Count(db, "SELECT count(*) FROM brands WHERE key = 'citadel' AND status = 'former' AND succeededBy = 'warhammer' AND renamedOn = '2026-03-06'"));
+        Assert.Equal(1, Count(db, "SELECT count(*) FROM brands b, json_each(b.predecessors) j WHERE b.key = 'warhammer' AND j.value = 'citadel'"));
+        Assert.Equal(1, Count(db, "SELECT count(*) FROM brands WHERE key = 'vallejo' AND predecessors IS NULL AND succeededBy IS NULL"));
+        // A paint's brand key is its id's first segment, which joins the brands table.
+        Assert.Equal(6, Count(db, "SELECT count(*) FROM paints p JOIN brands b ON b.key = substr(p.id, 1, instr(p.id, '/') - 1) WHERE b.status = 'former'"));
+
+        using var cmd = db.CreateCommand();
+        cmd.CommandText = """
+            SELECT json_extract(s.value, '$.code'), json_extract(s.value, '$.region')
+            FROM paints p, json_each(p.skus) s
+            WHERE p.id = 'warhammer/mephiston-red'
+            ORDER BY 1
+            """;
+        using var reader = cmd.ExecuteReader();
+        var skus = new List<string>();
+        while (reader.Read())
+            skus.Add($"{reader.GetString(0)} {reader.GetString(1)}");
+        Assert.Equal(["56189950003 JUC", "99189950003 ROW"], skus);
+
+        Assert.Equal(1, Count(db, "SELECT count(*) FROM paints WHERE lineage = 'gw:21-03' AND id = 'citadel/mephiston-red'"));
+        Assert.Equal(1, Count(db, "SELECT count(*) FROM paints WHERE tone = 1 AND colourGroup = 'Blackstone Void'"));
     }
 
     [Fact]

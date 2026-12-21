@@ -172,12 +172,14 @@ internal sealed record PaintRecord(
     // far commoner one just above -- a colour this catalog has not harvested yet -- and 323 of
     // the 391 hexless records are the latter. Absent whenever nobody stated it.
     [property: JsonPropertyOrder(20)] bool? Colourless,
-    // Archival lineage between two paint identities for the same colour -- a reformulation that
-    // moved the paint into another range keeps BOTH records: the retired one points forward with
-    // `supersededBy`, the replacement lists its predecessors in `supersedes`. Values are paint ids,
-    // so an old pot still resolves and says what replaced it. As on ProductRecord the relation is
-    // deliberately NOT encoded in `status` -- a consumer filtering on status keeps working, and a
-    // retired paint's status stays whatever the evidence says it is.
+    // Archival lineage between two releases of the same colour -- a reformulation into another
+    // range, a pot resize, or a relabel under a successor brand (Citadel Colour -> Warhammer
+    // Colour) keeps BOTH records: the retired one points forward with `supersededBy`, the
+    // replacement lists its predecessors in `supersedes`. Values are paint ids, possibly of another
+    // brand, and the two directions always agree, so an old pot still resolves and says what
+    // replaced it. As on ProductRecord the relation is deliberately NOT encoded in `status` -- a
+    // consumer filtering on status keeps working, and a retired paint's status stays whatever the
+    // evidence says it is.
     [property: JsonPropertyOrder(20)] IReadOnlyList<string>? Supersedes,
     [property: JsonPropertyOrder(21)] string? SupersededBy,
     [property: JsonPropertyOrder(22)] IReadOnlyList<PaintEquivalent> Equivalents,
@@ -185,7 +187,64 @@ internal sealed record PaintRecord(
     // because one colour is sold as many SKUs (pot, spray, contrast, a paint-set component),
     // so a paint routinely resolves to several products. Mirrors ProductRecord.PaintIds;
     // null -> omitted. Defaulted so the link pass can fill it via `with` after assembly.
-    [property: JsonPropertyOrder(23)] IReadOnlyList<string>? ProductIds = null);
+    [property: JsonPropertyOrder(23)] IReadOnlyList<string>? ProductIds = null,
+    // ---- The release model (#252), every field optional and absent unless the manufacturer's
+    // evidence states it -- today only a GW roster brand's records carry any. Declared last so
+    // positional callers keep compiling; JsonPropertyOrder places each beside the fact it
+    // qualifies (ties keep declaration order).
+    //
+    // Earlier spellings of `name` for this same release: a name-only rename is not a new record.
+    [property: JsonPropertyOrder(5)] IReadOnlyList<string>? FormerNames = null,
+    // The colour as the manufacturer's swatch shows it when that is a gradient (a Contrast or
+    // Shade tile). `hex` stays the single representative colour equivalents are computed from.
+    [property: JsonPropertyOrder(6)] PaintGradient? Gradient = null,
+    [property: JsonPropertyOrder(6)] string? ColourFamily = null,
+    // A named group of graded tones (a Tone Pro colour group) and this paint's place in it,
+    // 1 being the darkest.
+    [property: JsonPropertyOrder(6)] string? ColourGroup = null,
+    [property: JsonPropertyOrder(6)] int? Tone = null,
+    // The trade codes this release has been sold under: regional variants and re-codes of the
+    // same pot. Every SKU barcode is also in `ean`/`additionalEans`, which barcode lookups read.
+    [property: JsonPropertyOrder(12)] IReadOnlyList<PaintSku>? Skus = null,
+    // What decided `status`, and when that took effect; then when the release went on sale.
+    [property: JsonPropertyOrder(18)] string? StatusBasis = null,
+    [property: JsonPropertyOrder(18)] string? StatusDate = null,
+    [property: JsonPropertyOrder(18)] string? Introduced = null,
+    // The manufacturer's identity of the COLOUR across releases (GW's SSC, `gw:29-67`): records
+    // sharing it are one paint sold under several labels, codes or pot sizes.
+    [property: JsonPropertyOrder(21)] string? Lineage = null);
+
+/// <summary>One trade code a paint release is sold under.</summary>
+internal sealed record PaintSku(
+    [property: JsonPropertyOrder(1)] string Code,
+    [property: JsonPropertyOrder(2)] string? Ean = null,
+    [property: JsonPropertyOrder(3)] string? Region = null,
+    [property: JsonPropertyOrder(4)] string? Introduced = null,
+    [property: JsonPropertyOrder(5)] string? Withdrawn = null);
+
+/// <summary>A colour gradient along one axis of a swatch: at least two stops, in order.</summary>
+internal sealed record PaintGradient(
+    [property: JsonPropertyOrder(1)] string Axis,
+    [property: JsonPropertyOrder(2)] IReadOnlyList<GradientStop> Stops);
+
+internal sealed record GradientStop(
+    [property: JsonPropertyOrder(1)] double Pos,
+    [property: JsonPropertyOrder(2)] string Hex);
+
+/// <summary>
+/// A paint brand: the partition key every one of its paint ids starts with, its display label,
+/// and its lifecycle. A <c>former</c> brand is a label the manufacturer retired (Citadel Colour,
+/// renamed Warhammer Colour on 2026-03-06): its records stay published under their own ids, and
+/// <c>succeededBy</c> names the brand that replaced it. <c>predecessors</c> is derived from every
+/// other brand's <c>succeededBy</c>, never stored.
+/// </summary>
+internal sealed record BrandRecord(
+    [property: JsonPropertyOrder(1)] string Key,
+    [property: JsonPropertyOrder(2)] string Label,
+    [property: JsonPropertyOrder(3)] string Status,
+    [property: JsonPropertyOrder(4)] string? RenamedOn = null,
+    [property: JsonPropertyOrder(5)] string? SucceededBy = null,
+    [property: JsonPropertyOrder(6)] IReadOnlyList<string>? Predecessors = null);
 
 // ---- Envelope-bearing documents ------------------------------------------------
 
@@ -210,8 +269,14 @@ internal sealed class PaintCatalogDocument
     [JsonPropertyOrder(3)] public required string GeneratedAt { get; init; }
     [JsonPropertyOrder(4)] public string? GitCommit { get; init; }
     [JsonPropertyOrder(5)] public Partition? Partition { get; init; }
+    // A partition document's own brand, with its lifecycle. Absent on the consolidated document,
+    // which carries every brand in `brands` instead.
+    [JsonPropertyOrder(5)] public BrandRecord? Brand { get; init; }
     [JsonPropertyOrder(6)] public required IReadOnlyDictionary<string, int> Counts { get; init; }
     [JsonPropertyOrder(7)] public required SourceRef Source { get; init; }
+    // Every brand, ordered by key: on the consolidated document only, which is a release asset --
+    // the partitions and the index are not, so a consumer pinned to a release reads brands here.
+    [JsonPropertyOrder(7)] public IReadOnlyList<BrandRecord>? Brands { get; init; }
     [JsonPropertyOrder(8)] public required IReadOnlyList<PaintRecord> Paints { get; init; }
 }
 
@@ -324,7 +389,12 @@ internal sealed record SettingEntry(
     [property: JsonPropertyOrder(1)] string Key,
     [property: JsonPropertyOrder(2)] string Label);
 
-internal sealed record IndexEntry(string Key, string Label, int Records, string File, string? Setting = null);
+// On a paint index, each brand partition also carries the brand's lifecycle, flat, the way a
+// product partition carries its `setting`: `status` always, the rest when the brand has them.
+internal sealed record IndexEntry(
+    string Key, string Label, int Records, string File, string? Setting = null,
+    string? Status = null, string? RenamedOn = null, string? SucceededBy = null,
+    IReadOnlyList<string>? Predecessors = null);
 
 internal sealed class IndexDocument
 {
@@ -357,5 +427,6 @@ internal sealed class ManifestDocument
 
 internal static class SchemaInfo
 {
-    public const string SchemaVersion = "1.1";
+    // 1.2 (2026-12): stored paint ids, the paint release fields, brand lifecycle records.
+    public const string SchemaVersion = "1.2";
 }

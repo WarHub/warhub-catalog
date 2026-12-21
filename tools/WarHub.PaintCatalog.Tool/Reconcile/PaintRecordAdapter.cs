@@ -29,14 +29,26 @@ public sealed class PaintRecordAdapter : ICatalogRecordAdapter<PaintRecord>
             new NetContents.Claim(fresh.Details.VolumeMl, fresh.Details.WeightG, fresh.Details.Container),
             new NetContents.Claim(existing.Details.VolumeMl, existing.Details.WeightG, existing.Details.Container));
 
+        bool freshStatusWins = fresh.Status is "discontinued" or "delisted";
         return existing with
         {
             // Name, FirstSeen, Category, and the identity components (Set/Hex/ProductCode) are immutable.
             // So is the stored id, and it survives ApplyRename too, which is the point of storing
             // it: a renamed or re-coloured paint keeps the id consumers already hold. No source
-            // produces an id, so fresh can only offer one where the archive has none.
+            // produces an id, so fresh can only offer one where the archive has none. The release
+            // key ties the record to its roster row and is kept the same way.
             Id = string.IsNullOrWhiteSpace(existing.Id) ? fresh.Id : existing.Id,
-            Status = fresh.Status is "discontinued" or "delisted" ? fresh.Status : existing.Status,
+            ReleaseKey = Pick(existing.ReleaseKey, fresh.ReleaseKey),
+            Status = freshStatusWins ? fresh.Status : existing.Status,
+            // The basis and date describe whichever status was kept, so they travel with it.
+            StatusBasis = freshStatusWins ? fresh.StatusBasis : existing.StatusBasis,
+            StatusDate = freshStatusWins ? fresh.StatusDate : existing.StatusDate,
+            // Manufacturer evidence, kept like a price: a fresh value wins, a run whose source says
+            // nothing keeps the last known one. No classic source states any of these.
+            Introduced = Pick(fresh.Introduced, existing.Introduced),
+            Lineage = Pick(fresh.Lineage, existing.Lineage),
+            FormerNames = fresh.FormerNames ?? existing.FormerNames,
+            Skus = fresh.Skus ?? existing.Skus,
             Availability = Pick(fresh.Availability, existing.Availability) ?? "unknown",
             Ean = Pick(fresh.Ean, existing.Ean),
             // Non-destructive re-barcoding. EAN is not part of the identity key (set|name|productCode|
@@ -82,6 +94,10 @@ public sealed class PaintRecordAdapter : ICatalogRecordAdapter<PaintRecord>
             Role = Pick(fresh.Role, existing.Role),
             Details = existing.Details with
             {
+                Gradient = fresh.Details.Gradient ?? existing.Details.Gradient,
+                ColourFamily = Pick(fresh.Details.ColourFamily, existing.Details.ColourFamily),
+                ColourGroup = Pick(fresh.Details.ColourGroup, existing.Details.ColourGroup),
+                Tone = fresh.Details.Tone ?? existing.Details.Tone,
                 VolumeMl = contents.VolumeMl,
                 WeightG = contents.WeightG,
                 Container = contents.Container,

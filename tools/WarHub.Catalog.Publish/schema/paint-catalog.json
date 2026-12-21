@@ -12,8 +12,18 @@
     "generatedAt": { "type": "string" },
     "gitCommit": { "type": "string" },
     "partition": { "$ref": "#/$defs/partition" },
+    "brand": {
+      "$ref": "#/$defs/brand",
+      "description": "On a partition document: the brand it holds, with its lifecycle. Absent on the consolidated document, which lists every brand in `brands`."
+    },
     "counts": { "type": "object", "additionalProperties": { "type": "integer" } },
     "source": { "$ref": "#/$defs/source" },
+    "brands": {
+      "type": "array",
+      "description": "On the consolidated document: every brand, ordered by key. A paint's brand is the one whose key prefixes its id.",
+      "items": { "$ref": "#/$defs/brand" },
+      "minItems": 1
+    },
     "paints": { "type": "array", "items": { "$ref": "#/$defs/paint" } }
   },
   "$defs": {
@@ -35,7 +45,30 @@
         },
         "range": { "type": "string" },
         "name": { "type": "string" },
+        "formerNames": {
+          "type": "array",
+          "description": "Earlier names this same release was sold under. A name-only rename keeps the record and its id; the old spelling is listed here so a search by it still finds the paint.",
+          "items": { "type": "string" },
+          "minItems": 1
+        },
         "hex": { "type": "string", "pattern": "^#[0-9a-f]{6}$" },
+        "gradient": {
+          "$ref": "#/$defs/gradient",
+          "description": "The swatch as a gradient, when the manufacturer shows the colour as one (a Contrast or Shade tile). `hex`, when present, stays the single representative colour that equivalents are computed from."
+        },
+        "colourFamily": {
+          "type": "string",
+          "description": "The manufacturer's own colour family for the paint (GW's storefront colour range, e.g. `Red`). Absent when the manufacturer states none."
+        },
+        "colourGroup": {
+          "type": "string",
+          "description": "A named group of graded tones the paint belongs to (a Tone Pro colour group); `tone` places the paint within it."
+        },
+        "tone": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The paint's place in its `colourGroup`, 1 being the darkest."
+        },
         "type": { "type": "string" },
         "finish": { "type": "string" },
         "volumeMl": { "type": "integer" },
@@ -47,6 +80,12 @@
         "productCode": { "type": "string" },
         "ean": { "type": "string" },
         "additionalEans": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "skus": {
+          "type": "array",
+          "description": "The trade codes this release has been sold under -- regional variants and re-codes of the same pot -- ordered by code. Every SKU barcode is also `ean` or one of `additionalEans`, which is what barcode lookups read.",
+          "items": { "$ref": "#/$defs/sku" },
+          "minItems": 1
+        },
         "productIds": {
           "type": "array",
           "description": "Product records sharing a barcode with this paint -- the retail SKUs this colour ships as. Plural: one colour is many SKUs. Omitted when there is none. See barcode-index.json.",
@@ -58,7 +97,24 @@
         "priceUsd": { "type": "number" },
         "priceEur": { "type": "number" },
         "priceCad": { "type": "number" },
-        "status": { "type": "string" },
+        "status": {
+          "enum": ["current", "upcoming", "suspected-discontinued", "discontinued"],
+          "description": "`current`: on sale. `upcoming`: announced under a code nobody sells yet. `suspected-discontinued`: absent from the manufacturer's own store but never stated withdrawn. `discontinued`: withdrawn. A superseded release keeps the status its evidence gives; the link lives in `supersededBy`."
+        },
+        "statusBasis": {
+          "enum": ["gw-storefront", "gw-register", "gw-trade", "gw-code-map", "superseded", "absent-from-gw-storefront", "override"],
+          "description": "The evidence that decided `status`. Only a brand built from the manufacturer's own evidence carries it (the GW roster brands); absent elsewhere."
+        },
+        "statusDate": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "When the evidence behind `status` was observed or took effect, e.g. the last storefront sighting of a suspected-discontinued paint."
+        },
+        "introduced": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "When the release first went on sale, from the manufacturer's evidence. Absent when unknown."
+        },
         "availability": { "type": "string" },
         "soldSeparately": {
           "type": "boolean",
@@ -68,9 +124,69 @@
           "type": "boolean",
           "description": "`true` when the product HAS no colour -- a mixing medium, thinner, varnish, sealer, flow improver, retarder or cleaner. It exists because an absent `hex` already means something else: for 323 of the 391 hexless records it means the colour has not been harvested yet, and the next chart pass fills exactly those. Without this key a consumer cannot distinguish the two, and the catalog itself could not either -- 94 of these products used to carry a stand-in (48 of them exactly #FFFFFF), which put clear varnishes into the colour-equivalence graph as real colours. ABSENT whenever nobody stated it; nothing writes `false`."
         },
-        "supersedes": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
-        "supersededBy": { "type": "string" },
+        "lineage": {
+          "type": "string",
+          "description": "The manufacturer's identity of the colour across its releases (GW's SSC, e.g. `gw:29-67`). Paints sharing a lineage are one colour sold under several labels, codes or pot sizes."
+        },
+        "supersedes": {
+          "type": "array",
+          "description": "Ids of the earlier releases this paint replaced, of any brand (a relabel under a successor brand crosses brands), ordered. Each of them names this paint in its `supersededBy`.",
+          "items": { "type": "string", "pattern": "^[a-z0-9-]+/[a-z0-9-]+$" },
+          "minItems": 1
+        },
+        "supersededBy": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+/[a-z0-9-]+$",
+          "description": "The id of the release that replaced this one, of any brand; that paint lists this one in its `supersedes`. The record stays published: an old pot still resolves and says what replaced it."
+        },
         "equivalents": { "type": "array", "items": { "$ref": "#/$defs/equivalent" } }
+      }
+    },
+    "sku": {
+      "type": "object",
+      "required": ["code"],
+      "properties": {
+        "code": { "type": "string" },
+        "ean": { "type": "string" },
+        "region": { "type": "string", "description": "The market the code is sold in when the manufacturer splits one (GW: `ROW`, `JUC`, `ROE`). Absent on a code sold everywhere." },
+        "introduced": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "withdrawn": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+      }
+    },
+    "gradient": {
+      "type": "object",
+      "required": ["axis", "stops"],
+      "properties": {
+        "axis": { "enum": ["horizontal", "vertical"] },
+        "stops": { "type": "array", "items": { "$ref": "#/$defs/gradientStop" }, "minItems": 2 }
+      }
+    },
+    "gradientStop": {
+      "type": "object",
+      "required": ["pos", "hex"],
+      "properties": {
+        "pos": { "type": "number", "minimum": 0, "maximum": 1, "description": "Position along the axis, 0 to 1, in order." },
+        "hex": { "type": "string", "pattern": "^#[0-9a-f]{6}$" }
+      }
+    },
+    "brand": {
+      "type": "object",
+      "required": ["key", "label", "status"],
+      "properties": {
+        "key": { "type": "string", "pattern": "^[a-z0-9-]+$", "description": "The brand slug: the partition key, and the prefix of every one of its paint ids." },
+        "label": { "type": "string" },
+        "status": {
+          "enum": ["current", "former"],
+          "description": "`former`: a label the manufacturer retired (Citadel Colour became Warhammer Colour). Its paints stay published under their own ids; `succeededBy` names the brand that replaced it."
+        },
+        "renamedOn": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "succeededBy": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "predecessors": {
+          "type": "array",
+          "description": "Keys of the former brands this one succeeded, derived from their `succeededBy`.",
+          "items": { "type": "string" },
+          "minItems": 1
+        }
       }
     },
     "equivalent": {

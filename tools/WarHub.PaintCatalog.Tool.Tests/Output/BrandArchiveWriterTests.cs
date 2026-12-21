@@ -147,6 +147,129 @@ public class BrandArchiveWriterTests
         }
     }
 
+    /// <summary>
+    /// Every #252 release field, written and read back -- not just written, for the reason the
+    /// AdditionalEans docstring gives -- including the nested SKU list and gradient, and the
+    /// brand's own lifecycle on the envelope. A code that looks like a number stays a string.
+    /// </summary>
+    [Fact]
+    public async Task WriteThenLoad_RoundTripsTheReleaseFields_AndTheBrandLifecycle()
+    {
+        PaintRecord baal = R("Baal Red", set: "Contrast", code: "99189960259", hex: "#8a1a1a", ean: "5011921262489") with
+        {
+            Id = "warhammer-colour/baal-red",
+            Status = "suspected-discontinued",
+            StatusBasis = "absent-from-gw-storefront",
+            StatusDate = "2026-11-02",
+            Introduced = "2026-09-25",
+            ReleaseKey = "gw:29-67/contrast/18ml",
+            Lineage = "gw:29-67",
+            FormerNames = ["Baal Red Wash"],
+            AdditionalEans = ["5011921263196"],
+            Skus =
+            [
+                new PaintSku { Code = "56189960259", Ean = "5011921263196", Region = "JUC" },
+                new PaintSku { Code = "99189960259", Ean = "5011921262489", Region = "ROW", Introduced = "2026-09-25", Withdrawn = "2026-12-01" },
+            ],
+        };
+        baal = baal with
+        {
+            Details = baal.Details with
+            {
+                Gradient = new PaintGradient
+                {
+                    Axis = "vertical",
+                    Stops = [new GradientStop { Pos = 0, Hex = "#c0392b" }, new GradientStop { Pos = 0.125, Hex = "#8a1a1a" }, new GradientStop { Pos = 1, Hex = "#3d0a0a" }],
+                },
+                ColourFamily = "Red",
+                ColourGroup = "Doombull Brown",
+                Tone = 3,
+            },
+        };
+        var archive = new BrandArchive
+        {
+            Brand = "Citadel Colour",
+            BrandSlug = "citadel-colour",
+            Status = "former",
+            RenamedOn = "2026-03-06",
+            SucceededBy = "warhammer-colour",
+            Paints = [baal],
+        };
+        string dir = NewTempDir();
+        try
+        {
+            await BrandArchiveWriter.WriteAsync(archive, dir, TestContext.Current.CancellationToken);
+            string filePath = Path.Combine(dir, "brands", "citadel-colour.yaml");
+            string yaml = (await File.ReadAllTextAsync(filePath, TestContext.Current.CancellationToken)).Replace("\r\n", "\n");
+            Assert.Contains("brandSlug: citadel-colour\nstatus: former\nrenamedOn: '2026-03-06'\nsucceededBy: warhammer-colour\n", yaml);
+            Assert.Contains("- code: '56189960259'\n", yaml);
+
+            BrandArchive loaded = (await BrandArchiveWriter.LoadArchiveAsync(filePath, TestContext.Current.CancellationToken))!;
+            Assert.Equal(("former", "2026-03-06", "warhammer-colour"), (loaded.Status, loaded.RenamedOn, loaded.SucceededBy));
+            PaintRecord back = Assert.Single(loaded.Paints);
+            Assert.Equal(
+                (baal.Status, baal.StatusBasis, baal.StatusDate, baal.Introduced, baal.ReleaseKey, baal.Lineage),
+                (back.Status, back.StatusBasis, back.StatusDate, back.Introduced, back.ReleaseKey, back.Lineage));
+            Assert.Equal(baal.FormerNames, back.FormerNames);
+            Assert.Equal(baal.Skus, back.Skus);
+            Assert.Equal(baal.Details.Gradient.Axis, back.Details.Gradient!.Axis);
+            Assert.Equal(baal.Details.Gradient.Stops, back.Details.Gradient.Stops);
+            Assert.Equal((baal.Details.ColourFamily, baal.Details.ColourGroup, baal.Details.Tone),
+                (back.Details.ColourFamily, back.Details.ColourGroup, back.Details.Tone));
+
+            // A second write of what was loaded is byte-identical: nothing was dropped on the way in.
+            string again = NewTempDir();
+            try
+            {
+                await BrandArchiveWriter.WriteAsync(loaded, again, TestContext.Current.CancellationToken);
+                Assert.Equal(
+                    await File.ReadAllTextAsync(filePath, TestContext.Current.CancellationToken),
+                    await File.ReadAllTextAsync(Path.Combine(again, "brands", "citadel-colour.yaml"), TestContext.Current.CancellationToken));
+            }
+            finally
+            {
+                Directory.Delete(again, recursive: true);
+            }
+        }
+        finally
+        {
+            Directory.Delete(dir, recursive: true);
+        }
+    }
+
+    /// <summary>
+    /// STRICT LOADING. A key the model has no property for used to be dropped on load and so
+    /// erased by the next write (IgnoreUnmatchedProperties); now the load refuses, naming the file
+    /// and the key, wherever the key sits -- on a record, in its details, or on the envelope.
+    /// </summary>
+    [Theory]
+    [InlineData("- name: Abaddon Black\n", "  shade: dark\n", "shade")]
+    [InlineData("    set: Base\n", "    sheen: low\n", "sheen")]
+    [InlineData("brandSlug: citadel-colour\n", "motto: none\n", "motto")]
+    public async Task Load_AnUnknownKey_Throws_NamingTheFileAndTheKey(string anchor, string extra, string key)
+    {
+        string dir = NewTempDir();
+        try
+        {
+            await BrandArchiveWriter.WriteAsync(
+                new BrandArchive { Brand = "Citadel", BrandSlug = "citadel-colour", Paints = [R("Abaddon Black")] },
+                dir, TestContext.Current.CancellationToken);
+            string filePath = Path.Combine(dir, "brands", "citadel-colour.yaml");
+            string yaml = (await File.ReadAllTextAsync(filePath, TestContext.Current.CancellationToken)).Replace("\r\n", "\n");
+            Assert.Contains(anchor, yaml);
+            await File.WriteAllTextAsync(filePath, yaml.Replace(anchor, anchor + extra), TestContext.Current.CancellationToken);
+
+            InvalidDataException ex = await Assert.ThrowsAsync<InvalidDataException>(
+                () => BrandArchiveWriter.LoadArchiveAsync(filePath, TestContext.Current.CancellationToken));
+            Assert.Contains("citadel-colour.yaml", ex.Message);
+            Assert.Contains($"'{key}'", ex.Message);
+        }
+        finally
+        {
+            Directory.Delete(dir, recursive: true);
+        }
+    }
+
     [Fact]
     public async Task WriteThenLoad_RoundTripsListFields()
     {

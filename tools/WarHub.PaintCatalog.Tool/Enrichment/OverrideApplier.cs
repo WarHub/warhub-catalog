@@ -148,10 +148,10 @@ public static class OverrideApplier
     ///
     /// Routed through <see cref="Apply"/> itself rather than re-implemented, so the two cannot
     /// drift: each record is mapped to the working shape, overridden, and mapped back. That round
-    /// trip is lossless except for the three fields the working shape has no home for --
-    /// <c>firstSeen</c>, <c>status</c> and <c>availability</c> -- which are carried over from the
-    /// archived record, unless the override itself changed the discontinuation, in which case
-    /// the mapper's reading of it wins, exactly as it does on the fresh path. An override that
+    /// trip is lossless (PaintRecordMapper); <c>status</c> and <c>availability</c> come back as
+    /// archived unless the override itself changed the discontinuation, in which case the
+    /// override's reading of it wins, exactly as it does on the fresh path, and a record whose
+    /// status had a basis gets the basis <c>override</c>. An override that
     /// clears a stand-in hex or corrects a name moves the record's identity key IN PLACE here;
     /// there is no fresh twin to stitch to, so no alias is needed, and the next run in which a
     /// source produces the brand matches the corrected key directly.
@@ -168,22 +168,7 @@ public static class OverrideApplier
 
         List<Paint> working = records.Select(PaintRecordMapper.ToPaint).ToList();
         IReadOnlyList<Paint> applied = LinkSupersessions(Apply(working, brandSlug, overridesPath));
-
-        var result = new List<PaintRecord>(records.Count);
-        for (int i = 0; i < records.Count; i++)
-        {
-            PaintRecord archived = records[i];
-            PaintRecord mapped = PaintRecordMapper.ToRecord(applied[i]);
-            bool discontinuationChanged = applied[i].IsDiscontinued != working[i].IsDiscontinued;
-            result.Add(mapped with
-            {
-                FirstSeen = archived.FirstSeen,
-                Status = discontinuationChanged ? mapped.Status : archived.Status,
-                Availability = discontinuationChanged ? mapped.Availability : archived.Availability,
-            });
-        }
-
-        return result;
+        return applied.Select(PaintRecordMapper.ToRecord).ToList();
     }
 
     /// <summary>
@@ -254,11 +239,15 @@ public static class OverrideApplier
 
     /// <summary>
     /// Materializes the REVERSE of every <c>supersededBy</c> declaration: the replacement paint's
-    /// <c>supersedes</c> list. Only one direction is ever declared, so the two cannot drift apart —
-    /// the same discipline the product side gets from a single <c>matches.supersessions</c> map.
-    /// Runs after the field overrides, over one brand's finished list. A declaration whose target
-    /// is not in this brand is left on the record as declared but produces no reverse link (and the
-    /// publisher will not publish an unresolvable one).
+    /// <c>supersedes</c> list. Only one direction is ever declared -- the same discipline the
+    /// product side gets from a single <c>matches.supersessions</c> map -- but the two directions
+    /// agree only over the list this is given. It runs after the field overrides on the records a
+    /// source produced this run, and separately on the archived records no source produced
+    /// (ApplyToArchived), never over the whole finished brand. So when a superseded predecessor's
+    /// upstream row disappears, the predecessor keeps its <c>supersededBy</c> and its fresh
+    /// successor loses the back-link; <see cref="Reconcile.LineageInvariant"/> refuses to write
+    /// that. A declaration whose target is not in the list is left on the record as declared and
+    /// produces no reverse link, and the same invariant refuses a link that names no paint.
     /// </summary>
     public static IReadOnlyList<Paint> LinkSupersessions(IReadOnlyList<Paint> paints)
     {
