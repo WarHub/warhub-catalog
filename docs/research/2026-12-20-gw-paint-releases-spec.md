@@ -3,13 +3,14 @@
 Date: 2026-12-20, written against `main` at `9180c0b` (2026-12-17), before the code. This is the
 design the issue #252 stack implements: the maintainer's decisions (section 0), the files GW's
 evidence is kept in and the rosters built from it (section 1), the paint archive model (2), the GW
-brands in the paint tool (3), the publisher (4), colour (5), and CI and docs (6). Code comments cite
-it as "spec #252 section N" and "decision 0.N".
+brands in the paint tool (3), the publisher (4), colour (5), CI and docs (6), and GW's price lists
+(addendum A). Code comments cite it as "spec #252 section N", "spec #252 decision 0.N" and
+"spec #252 addendum A".
 
 It records what was decided and specified on that date. Where the code departs from it, measurement
 said so: the code states the rule it follows, and the commit that made the change says why. The main
-departures are listed in section 7. The current rules are stated in data/paints/README.md,
-docs/adjudication.md and docs/OBJECTIVES.md.
+departures are listed in section 7, and the price lists' in A.5. The current rules are stated in
+data/paints/README.md, docs/adjudication.md and docs/OBJECTIVES.md.
 
 ## 0. What the maintainer decided
 
@@ -39,8 +40,8 @@ docs/adjudication.md and docs/OBJECTIVES.md.
    use. What is not published: wholesale/dealer prices, rows dated after the run (unreleased
    products or prices), and undated codes no other GW source attests. Say it as a publication policy
    ("not published", "takes no value from"), never as a ban ("never read/download/request"); no list
-   of titles or names decides what may be fetched. Price lists are read for retail prices only
-   (section 1.4).
+   of titles or names decides what may be fetched. From a price list the catalog takes retail
+   prices, and no field takes a value from a dealer or trade column (section 1.4, addendum A).
 
 ## 1. Data contracts
 
@@ -103,18 +104,19 @@ downloaded (no list of titles or names decides that; `scope.filePatterns` and
 `scope.excludeTitlePatterns` are both retired); byte-identical payloads (sha256) are skipped as
 `duplicate`; each sheet is routed by its header to a known kind (register insert/delete, code
 changes, unit barcodes, rebrand map, rebrand hobby, trade range, China order form, **tone pro**:
-`{SKU, Individual Barcode}` + `Product Description`, `SSC`, and the four **price-list** layouts,
-read for retail prices only, with the 12-digit EAN check-digit rebuild and the rule for the month a
-price change takes effect, both stated in `gw_trade_sheets.py`). Excel float cells
-(`5.011921270095E12`) are read as integers in `_clean_ean` and `_code`. New columns: `Module` (was
-`Trade range`), `Old SS Code` (was `Old SSC Code`). `Module` / `Trade range` / `Trade Range` are
-shelf-fixture codes (BS:F, E:P210, ...): they go to the hint `tradeModule`, never `tradeCategory`,
-which comes only from category columns (China Order Form `Category (ENG)`, price-list `Race`). Pack
-columns (`Pack SKU`, `Pack Barcode`, `Pack Code`, `Barcode (6-Pack)`, `New Pack SKU`, `New pack
-barcode`) become hints `packCode` / `caseGtin` on the unit's observation (`caseGtin` only when it
-equals packCode + a valid GS1 check digit); `Type` becomes `tradeType`. The snapshot extract stores
-identifier cells (codes, barcodes) as digit strings, never floats. Tone Pro workbook rows become
-ordinary observations (the Hobby sheet's brushes/tools too):
+`{SKU, Individual Barcode}` + `Product Description`, `SSC`, and the four **price-list** layouts of
+addendum A, from which the catalog takes retail prices, with the 12-digit EAN check-digit rebuild
+and the rule for the month a price change takes effect, both stated in `gw_trade_sheets.py`). Excel
+float cells (`5.011921270095E12`) are read as integers in `_clean_ean` and `_code`. New columns:
+`Module` (was `Trade range`), `Old SS Code` (was `Old SSC Code`). `Module` / `Trade range` / `Trade
+Range` and the rebrand file's `Range` are shelf-fixture codes (BS:F, E:P210, ...): they go to the
+hint `tradeModule`, never `tradeCategory`, which comes only from category columns (China Order Form
+`Category (ENG)`, the unit-barcode list's `Range`, price-list `Race`). Pack columns (`Pack SKU`,
+`Pack Barcode`, `Pack Code`, `Barcode (6-Pack)`, `New Pack SKU`, `New pack barcode`) become hints
+`packCode` / `caseGtin` on the unit's observation (`caseGtin` only when it equals packCode + a valid
+GS1 check digit); `Type` becomes `tradeType`. The snapshot extract stores identifier cells (codes,
+barcodes) as digit strings, never floats. Tone Pro workbook rows become ordinary observations (the
+Hobby sheet's brushes/tools too):
 
 ```json
 {"key":"mfr-gw-trade:99189961266","sku":"99189961266","ean":"5011921275878","name":"TN: BLACKSTONE VOID 1 12ML ROW","hints":{"sheets":["Paint"],"sscCode":"20-121","volumeMl":12}}
@@ -430,3 +432,213 @@ the commit that made the change gives the measurement.
   flat core spreading more than `maxSpread` is refused. On 2026-12-20 the Contrast and Shade tiles
   failed their calibration, so those releases publish a gradient but no tile hex, and Tone Pro took
   150 hexes from its tiles.
+
+## Addendum A: GW price lists (2026-12-20)
+
+Written for the GW trade strategy (`gw_trade_sheets.py`) the day the maintainer decided that GW's
+price lists are downloaded and read like every other file GW lists. Decision 0.7 and sections 1.2
+and 1.4 state its effect; this addendum keeps the four layouts and their mapping. Code comments cite
+it as "spec #252 addendum A". Section A.5 lists where the code departs from it.
+
+### A.0 Policy (maintainer, 2026-12-20)
+
+Download and read every public file GW lists, and use everything in it the catalog can use. Three
+things are not published (decision 0.7): wholesale (dealer) prices, which are GW's commercial terms
+with its retailers; rows dated after the run, which describe products or prices GW has not
+released; and an undated code no other GW source attests. The first two are the 2026-07-22 decision
+(docs/research/2026-07-22-gw-trade-barcode-retrieval.md section 6; docs/OBJECTIVES.md, objective
+6), and the policy governs what is published, not what is read.
+
+Wording, in code, comments, docs and test names: a publication policy ("not published", "takes no
+value from"), never a ban ("banned", "must never be read", "never downloaded", "never requested").
+No list of titles or file names decides whether a file may be fetched. The maintainer asked for
+this explicitly, so that nothing implies a public GW file is off limits.
+
+### A.1 Selection and inventory
+
+- `scope.filePatterns` and `scope.excludeTitlePatterns` are retired (the strategy refuses either),
+  with anything else that matched file names or titles to decide whether to download. Every listed
+  spreadsheet is downloaded (a byte-identical payload is still skipped by sha256) and judged by its
+  sheets' header rows.
+- Inventory statuses and the tripwire are section 1.2's (`parsed | unrecognised | duplicate |
+  deferred | error`; the tripwire fails only on an unrecognised sheet with a barcode column, a
+  parse error, a parsed file with no recognised sheet, or a malformed entry). A `parsed` or
+  `unrecognised` entry lists each sheet's name, state (visible / hidden / veryHidden) and the
+  layout it was read as, and for a sheet with no known layout its detected header cells, so a
+  person can see what the file holds and decide whether it deserves a parser. A spreadsheet
+  openpyxl cannot open (a legacy `.xls`, `.xlsb`, `.ods`, a CSV) is `unrecognised`, with a reason
+  and no sheets. Every listed spreadsheet has an entry; a listed file that is not a spreadsheet (a
+  PDF, an image) is neither downloaded nor entered.
+- Of the 41 spreadsheets listed on 2026-12-20, the six price lists are `parsed` (A.2), and the P20,
+  Hobby Supplies and T150 planograms and `Product packaging 10_26` are `unrecognised`. Unit tests
+  pin that with header strings only, GW's own for the price lists, T150 and the packaging list.
+  The probe behind this addendum did not fetch the P20 and Hobby Supplies planograms, so their
+  fixtures are shaped like T150's.
+- Where the families are registered, a comment says that T150's hidden `Retail` sheet and Product
+  packaging carry undated codes that no other GW source attests yet. A parser for them would
+  publish such a code only once a dated GW row or the storefront attests it. That is a statement
+  about publication, not a reason to skip the files.
+
+### A.2 The price-list family: four layouts, measured 2026-12-20
+
+The six files were downloaded on 2026-12-20 with the bot user agent and read as untrusted input.
+
+1. **ANZ price changes** (`ANZ Price Changes September 2026.xlsx`, sheet `Export`, 1,800 rows).
+   Three note rows, then the header: `Release Date (Last 4 Weeks) | Module | System | Race | SS
+   Code | Product Code | Order | Qty in Pack | Barcode | OZD(GST EXCLUSIVE) | OLD OZ MRP | NEW
+   OZD(GST EXCLUSIVE) | NEW OZ MRP | OLD NZD(GST EXCLUSIVE) | OLD NZ MRP | NEW NZD(GST EXCLUSIVE) |
+   NEW NZ MRP`. `Order` is the product name. The `…D(GST EXCLUSIVE)` columns are dealer prices, as
+   the note rows say.
+2. **China price adjustment** (`中国价格调整 - 2026年9月`, sheet `Sheet1`, 1,765 rows). One note
+   row, then `SS Code | Product Code | Description | Barcode | Qty | Current CNR | Current CNB |
+   New CNR | New CNB`. CNR is retail (the note row calls RRPs non-binding) and CNB the trade price.
+   It has 1,428 unit rows with an EAN-13 and 337 pack rows: a 13-digit pack code with a GTIN-14,
+   where the GTIN-14 is the pack code plus a GS1 check digit on 337 of 337. Those pack rows are the
+   Warhammer Colour line (blocks 9950/51/52/53/56/58/60/99, descriptions such as `B: MEPHISTON RED
+   12ML ROW X6`) plus water pots and handles.
+3. **Tone Pro prices UK / CH / EU** (152 rows each): `Product Code | Description | Pots per Pack |
+   Global Release Date | SS Code | Price Pack Without Discount {GBD|CHD|EUD} | New {UK|CHR|EU} RRP
+   1 Pot`. `Product Code` is the 13-digit pack SKU, the unit code plus `06`. All 152 equal a `Pack
+   SKU` in the Tone Pro codes workbook, and all 152 unit prefixes equal its `SKU`. `Price Pack
+   Without Discount …D` is the dealer pack price.
+4. **Tone Pro prices ANZ** (152 rows): `Prodduct Code(single) | Barcode(single) | Description |
+   Pots per Pack | Global Release Date | SS Code | MRP AUD (single pot) | AU Wholesale GST EXCLUSIVE
+   (pack price) | NZD MRP (single pot) | NZ Wholesale GST EXCLUSIVE (pack price)`. `Prodduct` is
+   GW's own spelling, so it is matched tolerantly. All 152 (code, barcode) pairs equal the codes
+   workbook's.
+
+Mapping:
+
+- **Identity.** The 11-digit unit code. A 13-digit pack code maps to its unit as `code[:11]` when
+  the suffix is `03` or `06`. A pack row adds `packCode`, `caseGtin` and pack-quantity hints to its
+  unit's observation, the anatomy the register uses. A pack row alone does not mint a unit
+  observation, and the inventory notes record that case.
+- **Precedence.** A price list ranks below every other workbook for any field they share: it never
+  replaces a name, barcode, SSC or date another workbook gives, and fills only what is absent.
+  `Order` / `Description` supply the name.
+- **Attributes.** `SS Code` goes to the ssc hint. `Race` (e.g. "AOS - Destruction - Ogor
+  Mawtribes"; 193 values) goes to `tradeCategory` when it has the China Order Form's `<system> -
+  <group> - <faction>` shape, with `System` kept as its own hint. `Module`, `Qty in Pack` / `Qty` /
+  `Pots per Pack` become hints.
+- **Dates.** `Release Date (Last 4 Weeks)` and `Global Release Date` pass through the existing
+  future-date gate, so a row dated after the run is dropped whole. Tone Pro's 2026-10-24 passes; a
+  run between the uploads (2026-10-02, ANZ 2026-10-06) and launch day would have dropped its rows.
+- **Retail prices.** UK RRP goes to `priceGbp`, EU RRP to `priceEur`, and AUD / NZD / CHF / CNY
+  retail to the hint `rrp: {AUD, NZD, CHF, CNY}`, the China Order Form's CNY `RRP` included.
+  Evidence keeps them; publishing more currency fields is a later model change. Price-change files
+  hold old and new prices: the new ones apply from the month the title names (`September 2026`,
+  `2026年9月`), the old ones before it, and if no month can be read, only the old ones are taken.
+- **Dealer and trade columns** (`…D(GST EXCLUSIVE)`, `CNB`, `Price Pack Without Discount …D`, `…
+  Wholesale …`, and the existing `Trade Price` / `Cost`). They are GW's commercial terms with its
+  retailers (A.0), so no field takes a value from them. The committed snapshot carries only the
+  columns the parser consumes, so they stay out of git.
+- **12-digit barcodes.** The ANZ export drops the EAN check digit (`501192126668` stands for
+  `5011921266685`). A 12-digit value that starts with an accepted GS1 prefix (5011921, 978, 979) is
+  given its check digit before `_clean_ean`, which refuses a value that is not 13 digits, and is
+  marked with the hint `eanCheckDigit: rebuilt`. On 2026-12-20 all 1,800 rebuilt values were
+  barcodes data/catalog/products already published, and every product code that the catalog or
+  the committed mfr-gw-trade evidence gave a barcode (1,799 and 1,782 codes) had the rebuilt one.
+  A GW-internal 12-digit code (the product code plus a check digit) starts with no accepted prefix
+  and is still refused.
+
+What this adds, measured on 2026-12-20:
+
+- no barcode data/catalog/products did not already publish at `9180c0b`. Five products (four
+  books and warscroll cards, and 99199999091 Texture Spreader) have a barcode in no other workbook
+  GW lists, so the ANZ export is their only GW source for it;
+- a second GW document behind the other 1,795 ANZ code-barcode pairs, each equal to another
+  workbook's;
+- Tone Pro's release date (2026-10-24) on all 152 SKUs, where the codes workbook has none;
+- retail prices in GBP, EUR and CHF (the Tone Pro lists, 152 products) and in AUD and NZD (the two
+  ANZ lists, 1,952 products);
+- the pack quantity of 508 products, which the catalog reads only from price lists (A.5);
+- an SSC on 4,173 rows, the only SSC that day's workbooks give for 4 products, all in the ANZ
+  export;
+- the System taxonomy (`tradeSystem`) of all 1,800 of its products;
+- the only `tradeCategory` (from `Race`) of 123 products, the only `tradeModule` of 26 and the only
+  release date of 2, counting the five above.
+
+The China price file adds only pack quantities that day, besides its tab name `Sheet1` in the
+`sheets` hint of its 1,765 products. The order forms in force price all 1,765 of its products in
+yuan, and its prices rank below theirs (A.5). Its 337 pack rows (315 paints, 18 brushes, a water
+pot, two painting handles and a tape measure) restate the pack code and case GTIN that an order
+form's pack row gives the same unit, and are the only source of a pack quantity for 4 products.
+
+### A.3 Tests
+
+- One fixture per layout, built synthetically, with obviously fake numbers in every price column
+  (retail prices repeat a digit, dealer prices are 9xx.99) and no price copied from the files. The
+  codes, barcodes and names beside them mix real GW identifiers of released products (Tone Pro's
+  Blackstone Void 1) with made-up ones.
+- Dealer prices are not published: no observation field, hint key or snapshot column carries a
+  dealer or trade column.
+- The 12-digit rebuild, including the refusal of a non-GS1 12-digit code.
+- A pack row's hints on its unit, and a pack row with no unit observation.
+- The effective-month rule, with and without a readable month.
+- Precedence: a price list fills gaps and overrides nothing.
+- Inventory: price lists `parsed`, planograms and packaging `unrecognised`.
+
+### A.4 Wording
+
+The sentences that stated the policy as a ban were rephrased as publication policy: the module
+docstring of `gw_trade_sheets.py`, `_price`'s comment on `Trade Price` and `Cost`, the comments in
+`mfr-gw-trade.yaml`, and any test or comment that said files were excluded, never requested or
+banned. README.md and docs/OBJECTIVES.md (objective 6) state it as publication policy too. Earlier
+dated research documents are records and stay as written.
+
+### A.5 As built: where the code departs (2026-12-20)
+
+As in section 7, each departure was measured on that day's GW evidence, and the code states the
+rule it now follows.
+
+- **Prices (A.2, precedence).** Prices are decided by date once every row is read
+  (`_decide_prices`), not first-wins. For each currency the best `_price_rank` wins: a workbook that
+  is not a price list outranks every price list, and within each tier the newest workbook in force
+  wins. A workbook is in force from the date its sheet or file name gives (`_listing_date`), a price
+  list from its new prices' month, else that date, else its upload day, with a later upload breaking
+  a tie, so the extract keeps `uploaded` on each price-list line. A listing or price list dated
+  after the run gives nothing at all: the pre-pass captures none of its rows (`_dated_after_run`),
+  and of a change file read before its month it captures only the current prices. The weekly China
+  Order Forms restate every yuan RRP, and for 1,741 of the 2,209 products they price, the newest
+  form's RRP differs from the first form's. No two price lists price one product in one currency
+  (6,125 prices), so their ranking moves nothing yet.
+- **A unit only a price list observes (A.2, precedence).** A pack row mints nothing, so it folds
+  once its unit is observed. When only a price list's unit row observes a unit, an order form's
+  pack row for it folds after that row, and the price list's hints come first. That is one product:
+  99199999091 Texture Spreader, which the ANZ export names and the order forms list only as a
+  three-pack. Prices and `archived` do not depend on this order.
+- **Pack rows (A.2, identity).** The `03` / `06` rule applies to every listing (the trade range, the
+  China Order Forms, the rebrand map) as well as every price list (`_PACK_ROW_KINDS`). The order
+  forms carry 9,487 pack rows over 23 forms for 602 units, 9,477 of them (601 units) with the suffix
+  `03` or `06`. Two of the three forms named 21.09.2026, the two headed `Product Cod`, clip each
+  pack code to its unit (706 rows, 353 each), and `_clipped_pack` reads it back from the case GTIN
+  beside it. A row with another suffix adds nothing (the other ten, a tote bag's `…20`).
+- **What a pack row adds (A.2, identity).** On a listing it lists its unit, as a register pack row
+  withdraws one, and it fills its row's other hints too. It prices its unit only where GW states one
+  pot's price (`_UNIT_PRICED_PACK_KINDS`: Tone Pro UK / CH / EU, the China price file, the order
+  forms): on 336 of the price file's 337 pack rows, `New CNR` equals the `RRP` of the newest order
+  form in force that lists the same pack. A pack row of another kind prices nothing, since nothing
+  shows its price is one pot's. On 2026-12-20 there was none: the ANZ file lists each six-pack paint
+  by its unit code at one pot's price (`Qty in Pack` 6), so those rows price their units as unit
+  rows, and no Trade Direct Range was listed.
+  `test_a_pack_row_prices_its_unit_only_where_gw_prices_one_pot_on_it` holds the rule.
+- **Pack quantity (A.2, attributes).** `Qty in Pack`, `Qty` and `Pots per Pack` become
+  `packQuantity` only on a price list and only above 1: a quantity of 1 is the unit itself (1,448
+  of the ANZ file's 1,800 rows, every China unit row). On an order form `Qty` may be an order
+  quantity, so the other kinds drop these columns. 508 observations carry the hint.
+- **Race (A.2, attributes).** Any `Race` value of two or more non-empty parts joined by ` - `
+  becomes `tradeCategory` (`Necromunda - Goliath`): the China Order Form's own `Category (ENG)` has
+  103 three-part and 98 two-part values, and 190 of `Race`'s 193 values are its categories
+  verbatim. A category column on the same row outranks `Race`.
+- **Effective month (A.2, retail prices).** A price-change file's month is read from its file
+  name, not the listing's title: the snapshot keeps the file name and not the title, so a replay
+  decides as the live run did. The month is read through GW's re-upload suffix (`_1`, `__1`),
+  which 8 of the 41 listed spreadsheets carry, `中国价格调整 - 2026年9月__1` among them.
+- **`eanCheckDigit: rebuilt` (A.2, 12-digit barcodes).** The hint marks only an observation whose
+  barcode is the rebuilt one. Where another workbook gives the code a barcode, that barcode stands
+  and the rebuilt value is only compared with it: 1,795 of the 1,800 agreed and none differed, so
+  5 observations carry the hint.
+- **What a price list attests (A.2, what this adds).** A code, not that GW sells it: no price-list
+  kind is in `_LISTING_KINDS`. The roster reads a sale date from a price list only through its
+  release date (section 7, Status), and the China price file states none, so its 337 pack rows
+  date nothing.
