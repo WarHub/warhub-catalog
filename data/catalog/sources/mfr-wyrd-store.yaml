@@ -7,10 +7,18 @@ scope:
 politeness:
   rps: 0.5
 contract:
-  # Coincides with the evidence-based ~85% floor: live probe 2026-07-13 counted 707 products
-  # store-wide, all attributable to wyrd-games after the taxonomy vendorNames fix
-  # (0.85 * 707 = 601) -- the brief's original value already matches the evidence, kept as-is.
-  minCount: 600
+  # Evidence-based floor (~85% of observed): live enumeration 2026-12-21 counted 617 products, all
+  # attributed (599 Wyrd Games, 18 Plast Craft Games): 0.85 * 617 = 524.
+  #
+  # 600 UNTIL THEN, which was 85% of the 707 products listed on 2026-07-13. The STORE shrank, not
+  # our reading of it: 247 of the 248 products in the evidence but not in that listing answer 404
+  # on their own page. (`maxine-core-box` answers, but the store leaves it out of the listing at
+  # any page size.) The count was 618 by 2026-08-22, so 600 had been 97% of the store, not 85%, and
+  # a few ordinary delistings were enough to fail it.
+  #
+  # DO NOT RE-MEASURE THIS DURING WYRD'S BLACK FRIDAY SALE. It lists limited editions and
+  # free-gift entries that leave with it: 624 products on 2026-11-20, 771 on 12-07, 633 on 12-10.
+  minCount: 525
   maxDropPct: 30
   requiredFieldRates:
     name: 1.0
