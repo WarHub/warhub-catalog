@@ -55,8 +55,10 @@ code's own descriptions (the 2026 label, a bracketed regional edition); never a 
 when GW's evidence links that pair to the pimKey.
 
 **Status** (first rule that applies; `_status`): listed on the latest storefront sweep -> current
-(gw-storefront); every SKU withdrawn on the register, or every SKU's trade row archived ->
-discontinued (superseded | gw-register | gw-trade); listed within the storefront grace period
+(gw-storefront); every SKU withdrawn on the register, or a register that ends with a withdrawal and
+no trade row left -> discontinued (superseded | gw-register); every SKU's trade row archived, or a
+range that is on GW's order forms without the release (`_left_off_the_forms`) -> discontinued
+(superseded | gw-trade); listed within the storefront grace period
 (missStreak 1-2) -> current (gw-storefront); a code-map SKU that was never on sale -> upcoming
 (gw-code-map); storefront evidence exists and the release is not listed -> suspected-discontinued
 (absent-from-gw-storefront); otherwise current (gw-trade).
@@ -599,6 +601,7 @@ def build(evidence: Evidence) -> Build:
         _dates(release, report)
     _supersession(releases, rel_of, recodes, report)
     _launch_dates(releases, report)
+    _left_off_the_forms(releases, report)
     storefront_present = bool(listings)
     first_seen = min((listing.first_seen for listing in listings if listing.first_seen), default=None)
     for release in releases:
@@ -861,7 +864,10 @@ def _dates(release: Release, report: Report) -> None:
     to withhold (`Sku.introduced`); both are reported.
 
     Withdrawn means either every SKU withdrawn on the register, or every SKU's trade observation
-    `archived`: the two are read separately, as status rule 2 states them.
+    `archived`: the two are read separately, as status rule 2 states them. The register misses some
+    code changes, so it is also enough that its last word on the release is a withdrawal and GW's
+    trade sheets hold none of its codes: Corax White spray, 99209999089 deleted on 2022-06-20, its
+    earlier codes 99209999064 and 80209999064 never.
     """
     starts = [entry.first_start for entry in release.skus if entry.first_start]
     for entry in release.skus:
@@ -880,6 +886,35 @@ def _dates(release: Release, report: Report) -> None:
         release.withdrawal = max(str(entry.withdrawn) for entry in release.skus)
     elif release.skus and all(entry.trade is not None and entry.archived for entry in release.skus):
         release.discontinued_by = "gw-trade"
+    elif release.skus and all(entry.trade is None for entry in release.skus):
+        last = max(release.skus, key=lambda entry: (entry.evidence_dates or [""])[-1])
+        if last.withdrawn and all(entry.withdrawn or entry.latest_start < last.withdrawn for entry in release.skus):
+            release.discontinued_by = "gw-register"
+            release.withdrawal = last.withdrawn
+
+
+def _left_off_the_forms(releases: list[Release], report: Report) -> None:
+    """The releases GW stopped offering without saying so, read off its weekly order forms.
+
+    A form lists what GW sells, a range at a time. When every release of a range that GW's
+    storefront lists or that has a successor is on the forms, a release of the range that is on none,
+    is not listed and has no successor is one GW no longer sells. Measured 2026-12-23: 45 of
+    Citadel's 47 Air paints were on the forms and all 45 were relabelled; Tallarn Sand and Valdor
+    Gold were neither. 23 of its 24 Dry paints were on the forms and listed; Sigmarite was neither.
+    A range that is not on the forms whole (sprays never are) says nothing about its releases."""
+    ranges: dict[tuple[str, str], list[Release]] = {}
+    for release in releases:
+        if release.discontinued_by is None:
+            ranges.setdefault((release.brand, release.set), []).append(release)
+    for members in ranges.values():
+        offered = {id(r) for r in members if any(_CURRENT_LIST_SHEET_RE.match(s) for e in r.skus for s in e.sheets)}
+        sold = [r for r in members if r.listings or r.superseded_by is not None]
+        if not sold or any(id(r) not in offered for r in sold):
+            continue
+        for release in members:
+            if id(release) not in offered and not any(e.rebrand_new or e.tone_pro_workbook for e in release.skus):
+                release.discontinued_by = "gw-trade"
+                report.note("left_off_the_order_forms", f"{release.brand} {release.key}")
 
 
 def _launch_dates(releases: list[Release], report: Report) -> None:
@@ -930,6 +965,13 @@ def _supersession(releases: list[Release], rel_of: dict[str, Release], recodes: 
     for release in releases:
         for entry in release.skus:
             pairs.update((old, entry.code) for old in entry.predecessors)
+    # A relabel runs one way. GW gave Bestigor Flesh its Warhammer Colour code on 2026-09-04 and went
+    # back to selling the Citadel one on 2026-09-18; the Citadel label did not come after the new one.
+    for old_code, new_code in sorted(pairs):
+        old, new = rel_of.get(old_code), rel_of.get(new_code)
+        if old is not None and new is not None and (old.brand, new.brand) == (WARHAMMER, CITADEL):
+            pairs.discard((old_code, new_code))
+            report.note("recode_back_to_the_old_label", f"{old.key}: {old_code}->{new_code}")
     code_level: dict[int, dict[tuple[str, str], Release]] = {}
     evidence: dict[tuple[int, int], list[str]] = {}  # (old release, new release) -> the code pairs
     for old_code, new_code in sorted(pairs):

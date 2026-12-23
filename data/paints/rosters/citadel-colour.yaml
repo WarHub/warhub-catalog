@@ -2121,6 +2121,10 @@ releases:
       - code: '99189951243'
         ean: '5011921186501'
         introduced: '2022-06-27'
+    supersededBy:
+      brandSlug: warhammer-colour
+      releaseKey: gw:22-38/layer/12ml
+      reason: relabel
   - releaseKey: gw:22-39/layer/12ml
     lineage: gw:22-39
     name: Ungor Flesh
@@ -3807,9 +3811,8 @@ releases:
     nameSource: trade
     set: Dry
     volumeMl: 12
-    status: suspected-discontinued
-    statusBasis: absent-from-gw-storefront
-    statusDate: '2026-12-20'
+    status: discontinued
+    statusBasis: gw-trade
     productCode: '99189952064'
     ean: '5011921192489'
     skus:
@@ -5822,9 +5825,8 @@ releases:
     nameSource: trade
     set: Air
     volumeMl: 24
-    status: suspected-discontinued
-    statusBasis: absent-from-gw-storefront
-    statusDate: '2026-12-20'
+    status: discontinued
+    statusBasis: gw-trade
     productCode: '99189958165'
     ean: '5011921183166'
     skus:
@@ -6497,9 +6499,8 @@ releases:
     nameSource: trade
     set: Air
     volumeMl: 24
-    status: suspected-discontinued
-    statusBasis: absent-from-gw-storefront
-    statusDate: '2026-12-20'
+    status: discontinued
+    statusBasis: gw-trade
     productCode: '99189958205'
     ean: '5011921183784'
     skus:
@@ -7862,9 +7863,9 @@ releases:
     name: Corax White
     nameSource: trade
     set: Spray
-    status: suspected-discontinued
-    statusBasis: absent-from-gw-storefront
-    statusDate: '2026-12-20'
+    status: discontinued
+    statusBasis: gw-register
+    statusDate: '2022-06-20'
     productCode: '99209999089'
     skus:
       - code: '80209999064'

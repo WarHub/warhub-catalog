@@ -691,6 +691,47 @@ def test_status_rule_2_reads_withdrawn_and_archived_separately() -> None:
     assert (only.status, only.status_basis) == ("suspected-discontinued", "absent-from-gw-storefront")
 
 
+def test_a_register_that_ends_with_a_withdrawal_is_enough_when_no_trade_row_is_left() -> None:
+    """Corax White spray: its last code deleted on 2022-06-20, the two before it never."""
+    register = [
+        event("insert", "2020-12-21", "99100003011", "TEST WHITE SPRAY (GLOBAL) (6-PACK)", ssc="62-91"),
+        event("delete", "2022-06-20", "99100003012", "TEST WHITE SPRAY PAINT (UK/ROW) (6-PK)", ssc="62-91"),
+    ]
+    gone = release(run(register=register, trade_rows=[ELSEWHERE_TRADE], storefront=[ELSEWHERE]), CITADEL, "gw:62-91/spray")
+    assert (gone.status, gone.status_basis, gone.status_date) == ("discontinued", "gw-register", "2022-06-20")
+
+    returned = [*register, event("insert", "2026-09-04", "99100003013", "TEST WHITE SPRAY PAINT (UK/ROW) (6-PK)", ssc="62-91")]
+    back = release(run(register=returned, trade_rows=[ELSEWHERE_TRADE], storefront=[ELSEWHERE]), CITADEL, "gw:62-91/spray")
+    assert back.status == "suspected-discontinued"
+
+
+def forms_range(*, second_sold_on_forms: bool = True):
+    """A Dry range on GW's order forms: two paints its storefront lists, one it does not."""
+    form = ["Paints", "30.11.2026", "07.12.2026"]
+    return run(
+        trade_rows=[
+            trade("99100003021", "DRY: TEST ONE (6-PACK)", "23-91", volumeMl=12, sheets=form),
+            trade("99100003022", "DRY: TEST TWO (6-PACK)", "23-92", volumeMl=12, sheets=form if second_sold_on_forms else ["Paints"]),
+            trade("99100003023", "DRY: TEST GONE (6-PACK)", "23-93", volumeMl=12, sheets=["Paints"]),
+        ],
+        storefront=[listing("99100003021", "Dry: Test One", "Dry"), listing("99100003022", "Dry: Test Two", "Dry")],
+    )
+
+
+def test_a_paint_left_off_the_order_forms_its_range_is_on_is_discontinued() -> None:
+    result = forms_range()
+    gone = release(result, CITADEL, "gw:23-93/dry/12ml")
+    assert (gone.status, gone.status_basis, gone.status_date) == ("discontinued", "gw-trade", None)
+    assert release(result, CITADEL, "gw:23-91/dry/12ml").status == "current"
+    assert lines(result, "left_off_the_order_forms") == ["citadel-colour gw:23-93/dry/12ml"]
+
+
+def test_order_forms_without_the_whole_range_say_nothing_about_a_missing_paint() -> None:
+    result = forms_range(second_sold_on_forms=False)
+    assert release(result, CITADEL, "gw:23-93/dry/12ml").status == "suspected-discontinued"
+    assert lines(result, "left_off_the_order_forms") == []
+
+
 @pytest.mark.parametrize("miss", [1, 2])
 def test_a_code_missing_from_one_or_two_sweeps_is_still_current(miss: int) -> None:
     result = run(
@@ -1036,7 +1077,7 @@ def test_a_re_code_wins_over_a_date_order_link_and_the_disagreement_is_reported(
     ]
 
 
-def test_a_code_change_and_its_reversal_link_nothing_and_are_reported() -> None:
+def test_going_back_to_the_old_label_does_not_undo_the_relabel() -> None:
     """Bestigor Flesh: 99189951243 -> 99189951336 on 2026-09-04, back again on 2026-09-18."""
     result = run(
         trade_rows=[code_map("99100004402", "L: TEST BEAST 12ML ROW X6", "22-44", "ROW", supersedes=["99100004401"], volumeMl=12)],
@@ -1046,10 +1087,25 @@ def test_a_code_change_and_its_reversal_link_nothing_and_are_reported() -> None:
             event("recode", "2026-09-18", "99100004401", "LAYER: TEST BEAST (12ML) (6-PACK)", ssc="22-44", old="99100004402"),
         ],
     )
+    old = release(result, CITADEL, "gw:22-44/layer/12ml")
+    new = release(result, WARHAMMER, "gw:22-44/layer/12ml")
+    assert old.superseded_by == (new, "relabel") and new.superseded_by is None
+    assert lines(result, "supersession_cycles") == []
+    assert lines(result, "recode_back_to_the_old_label") == ["gw:22-44/layer/12ml: 99100004402->99100004401"]
+
+
+def test_a_code_change_and_its_reversal_under_one_label_link_nothing_and_are_reported() -> None:
+    result = run(
+        register=[
+            event("insert", "2019-06-15", "99100004411", "SHADE: TEST LOOP (24ML) (6-PACK)", ssc="24-45"),
+            event("recode", "2022-06-13", "99100004412", "SHADE: TEST LOOP (18ML) (6-PACK)", ssc="24-45", old="99100004411"),
+            event("recode", "2022-07-13", "99100004411", "SHADE: TEST LOOP (24ML) (6-PACK)", ssc="24-45", old="99100004412"),
+        ],
+    )
     assert all(r.superseded_by is None and not r.supersedes for r in result.releases)
     assert lines(result, "supersession_cycles") == [
-        "citadel-colour gw:22-44/layer/12ml -> warhammer-colour gw:22-44/layer/12ml (99100004401->99100004402); "
-        "warhammer-colour gw:22-44/layer/12ml -> citadel-colour gw:22-44/layer/12ml (99100004402->99100004401): "
+        "citadel-colour gw:24-45/shade/18ml -> citadel-colour gw:24-45/shade/24ml (99100004412->99100004411); "
+        "citadel-colour gw:24-45/shade/24ml -> citadel-colour gw:24-45/shade/18ml (99100004411->99100004412): "
         "neither link kept"
     ]
 
