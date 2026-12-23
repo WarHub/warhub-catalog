@@ -130,6 +130,7 @@ Generated files are never hand-edited. Change the input and re-run the writer.
 | path | writer |
 |---|---|
 | `data/evidence/**`, `data/snapshots/**` | `warhub-data acquire` |
+| `data/state/source-health.yaml`, `data/review/acquisition-health.md` | `warhub-data acquire`; `merge-health` folds the groups of a workflow run into one |
 | `data/catalog/products/*.yaml` | `warhub-data resolve`, then `categorize` |
 | `data/catalog/set-contents/*.yaml` | `scripts/gen_set_contents.py` |
 | `data/catalog/classifications/products.yaml` | `scripts/classify_local.py` (README, pipeline step 3) |

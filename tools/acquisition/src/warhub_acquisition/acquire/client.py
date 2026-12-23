@@ -3,6 +3,7 @@ import hashlib
 import json
 import os
 import time
+from collections.abc import Mapping
 from pathlib import Path
 from typing import TYPE_CHECKING, Callable
 
@@ -72,12 +73,12 @@ def _looks_like_edge_rate_block(response: httpx.Response) -> bool:
     return "cf-ray" in response.headers
 
 
-def _is_bot_challenge(response: httpx.Response) -> bool:
+def is_bot_challenge(headers: Mapping[str, str]) -> bool:
     """True when Cloudflare answered with a challenge page (`cf-mitigated: challenge`, its
     documented marker for one) instead of passing the request on. That is a site deciding not to
     serve automated clients, not a site asking them to slow down: no wait and no later run gets
     through it, and this bot does not try to look like something else."""
-    return response.headers.get("cf-mitigated", "").strip().lower() == "challenge"
+    return headers.get("cf-mitigated", "").strip().lower() == "challenge"
 
 
 class FetchError(Exception):
@@ -90,18 +91,30 @@ class FetchError(Exception):
     `_looks_like_edge_rate_block`); every other status defaults to a real error.
 
     `blocked` marks the one kind of `rate_limited` that no retry will clear: a challenge page (see
-    `_is_bot_challenge`). Such a source does not fail the run either, but it is reported as blocked,
+    `is_bot_challenge`). Such a source does not fail the run either, but it is reported as blocked,
     because "retries next run" would be untrue.
+
+    `out_of_time` marks a request that was never sent, because the run's time was up (see
+    `PoliteClient`'s `deadline`).
     """
 
     def __init__(
-        self, url: str, status: int | None, *, rate_limited: bool | None = None, blocked: bool = False
+        self, url: str, status: int | None, *, rate_limited: bool | None = None, blocked: bool = False,
+        out_of_time: bool = False,
     ) -> None:
         self.url = url
         self.status = status
         self.blocked = blocked
+        self.out_of_time = out_of_time
         self.rate_limited = (status == 429 or blocked) if rate_limited is None else rate_limited
-        super().__init__(f"failed to fetch {url} (status={status})")
+        super().__init__(f"no time left to fetch {url}" if out_of_time else f"failed to fetch {url} (status={status})")
+
+    @property
+    def ends_queue(self) -> bool:
+        """Whether the rest of a detail queue would fare no better this run, so that a strategy leaves
+        it for the next one: the site has asked for longer waits than the client may take, or the
+        run's time is up. Any other failure is one page's own."""
+        return self.status == 429 or self.out_of_time
 
 
 class RobotsDisallowedError(Exception):
@@ -139,6 +152,7 @@ class PoliteClient:
         timeout: float = 30.0,
         robots: "RobotsPolicy | None" = None,
         robots_user_agent: str | None = None,
+        deadline: float | None = None,
     ) -> None:
         # Explicit timeout, default 30s -- httpx's own default is 5s, which real slow-but-healthy
         # endpoints blow through: Wayback CDX data pages are 200KB+ and took 3-7s+ in live
@@ -150,6 +164,11 @@ class PoliteClient:
         self._sleep = sleep
         self._last_request_at: float | None = None
         self._throttle_waited = 0.0  # seconds spent honouring 429s; see _MAX_THROTTLE_WAIT_SECONDS
+        # The `time.monotonic()` after which no request is sent: each raises a `FetchError` marked
+        # `out_of_time` instead. A strategy's detail queue then ends the way its budget ends it, and
+        # what the run has read is saved, where a cancelled job loses the source's whole night.
+        self._deadline = deadline
+        self.unsent = 0  # requests refused because the deadline had passed
         self._user_agent = user_agent
         # Robots rules are always evaluated under the canonical bot token, even when the
         # PRESENTED UA is a browser profile (politeness.uaProfile: browser): matching our own
@@ -300,6 +319,10 @@ class PoliteClient:
                     {"type": "robots-disallowed", "url": full_url, "userAgent": token, "rule": rule},
                 )
 
+        if self._deadline is not None and time.monotonic() >= self._deadline:
+            self.unsent += 1
+            raise FetchError(url, None, out_of_time=True)
+
         last_status: int | None = None
         for attempt in range(_MAX_ATTEMPTS):
             self._pace()
@@ -348,7 +371,7 @@ class PoliteClient:
                 # Exception: a Cloudflare-style 403 is an edge rate/anti-bot block, not an origin
                 # decision, so flag it rate_limited (-> degraded, retry next run) -- but only when
                 # the response actually carries an edge signature, so a genuine 403 still fails.
-                blocked = _is_bot_challenge(response)
+                blocked = is_bot_challenge(response.headers)
                 rate_limited = blocked or (
                     response.status_code == 403 and _looks_like_edge_rate_block(response)
                 )

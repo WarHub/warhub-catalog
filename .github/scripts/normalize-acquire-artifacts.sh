@@ -3,7 +3,7 @@
 #
 # actions/download-artifact extracts a pattern's only match straight into its `path`, and gives each
 # match a directory of its own only when there are two or more. This moves a lone artifact's files
-# (evidence/, health-<group>.md) into <dir>/acquire-data-<group>/, so later steps see one layout.
+# (evidence/, health-<group>.yaml) into <dir>/acquire-data-<group>/, so later steps see one layout.
 # Anything else directly under <dir> is an error: the steps that follow would skip it without a word.
 set -euo pipefail
 shopt -s nullglob dotglob
@@ -25,7 +25,7 @@ for entry in "${loose[@]}"; do
   name="$(basename "$entry")"
   case "$name" in
     evidence) ;;
-    health-*.md) group="${name#health-}"; group="${group%.md}" ;;
+    health-*.yaml) group="${name#health-}"; group="${group%.yaml}" ;;
     *)
       echo "::error::Unexpected '$name' in $dir: not an acquire-data-* directory, nor part of a single artifact. Its contents would be dropped."
       exit 1

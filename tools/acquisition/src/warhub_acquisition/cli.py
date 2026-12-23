@@ -3,19 +3,22 @@ import argparse
 import datetime
 import os
 import sys
+import time
+from dataclasses import replace
 from pathlib import Path
 
 from warhub_acquisition.classify.llm import DEFAULT_BUDGET, DEFAULT_MODEL
 from warhub_acquisition.report import build_report, check_ean_guard, render_ean_guard_section
 from warhub_acquisition.resolve.resolver import DataPaths, resolve_catalog
-from warhub_acquisition.yamlio import read_yaml, write_yaml
+from warhub_acquisition.yamlio import read_yaml, write_text_atomic, write_yaml
 
 
 # Exit codes for the `acquire` verb (documented in .github/workflows/catalog-acquire.yml's header
 # and enforced by its "Run acquire" step):
 #   0                  -- every selected source succeeded.
-#   EXIT_DEGRADED (3)  -- the ONLY failures were upstream rate-limits (HTTP 429 / Cloudflare 403) or
-#                         anti-bot challenge pages; successful sources committed, the others kept
+#   EXIT_DEGRADED (3)  -- the ONLY failures were upstream rate-limits (HTTP 429 / Cloudflare 403),
+#                         anti-bot challenge pages, or --time-limit running out before a source's
+#                         listing was read; successful sources committed, the others kept
 #                         their evidence and cursors. The workflow treats this as
 #                         success-with-annotation, not a red job -- a throttled night is a DEGRADED
 #                         run, not a broken one.
@@ -29,22 +32,15 @@ EXIT_SOURCE_FAILURE = 4
 
 def _run_acquire(args: argparse.Namespace, paths: DataPaths) -> int:
     import warhub_acquisition.acquire.strategies  # noqa: F401  (import registers STRATEGIES entries)
-    from warhub_acquisition.acquire.client import FetchError
     from warhub_acquisition.acquire.health import (
-        SourceError,
-        SourceFailure,
-        SourceRateLimited,
+        DEGRADED,
+        OK,
         build_health_report,
-        describe_last_read,
+        load_health,
+        record,
+        save_health,
     )
-    from warhub_acquisition.acquire.runner import (
-        STRATEGIES,
-        AcquireContext,
-        SourceContractError,
-        load_mappings,
-        run_source,
-    )
-    from warhub_acquisition.evidence.store import EvidenceStore
+    from warhub_acquisition.acquire.runner import STRATEGIES, AcquireContext, load_mappings
     from warhub_acquisition.models.descriptor import load_descriptors
     from warhub_acquisition.taxonomy import Taxonomy
 
@@ -66,10 +62,8 @@ def _run_acquire(args: argparse.Namespace, paths: DataPaths) -> int:
         if unregistered:
             print(f"error: source(s) with no registered strategy: {', '.join(unregistered)}", file=sys.stderr)
             return 1
-        skipped: list[str] = []
     else:
         source_ids = sorted(sid for sid, descriptor in descriptors.items() if descriptor.strategy in STRATEGIES)
-        skipped = sorted(sid for sid, descriptor in descriptors.items() if descriptor.strategy not in STRATEGIES)
 
     taxonomy = Taxonomy.load(paths.taxonomy)
     mappings = load_mappings(paths.mappings)
@@ -81,60 +75,100 @@ def _run_acquire(args: argparse.Namespace, paths: DataPaths) -> int:
         from_snapshot=getattr(args, "from_snapshot", False),
     )
 
-    healths = []
-    failures = []
-    errors = []
-    rate_limited = []
+    # What runs before a source's evidence is saved cannot be kept, so a run that will be cut off at a
+    # fixed time has to stop by itself before it. The time left is shared out evenly among the
+    # sources still to run, so a slow one cannot starve those after it, and what one leaves is theirs.
+    ends_at = None if args.time_limit is None else time.monotonic() + args.time_limit * 60
+    fresh: dict[str, dict] = {}
     try:
-        for source_id in source_ids:
-            try:
-                health = run_source(descriptors[source_id], paths, context)
-            except SourceContractError as exc:
-                failures.append(SourceFailure(source_id=source_id, details=exc.details))
-                print(f"CONTRACT VIOLATION {source_id}: {exc.details}")
-                continue
-            except Exception as exc:
-                # Per-source isolation: a source blowing up mid-run must not abort the whole
-                # acquire command -- later sources still run, and already-collected results still
-                # get flushed to the health report below. Rate-limits are split off here into their
-                # OWN bucket: an upstream throttle (429 / Cloudflare 403, flagged on the FetchError
-                # by PoliteClient) is an expected, transient, environment-driven degradation, not a
-                # code/data fault, so it must NOT fail the run the way a genuine error does. The
-                # source made no progress this run but its cursor is intact and it converges later.
-                if isinstance(exc, FetchError) and exc.rate_limited:
-                    last_read = max(
-                        (o.lastSeen for o in EvidenceStore(paths.evidence_products).load(source_id).values()),
-                        default=None,
-                    )
-                    rate_limited.append(
-                        SourceRateLimited(
-                            source_id=source_id, status=exc.status, message=str(exc),
-                            blocked=exc.blocked, last_read=last_read,
-                        )
-                    )
-                    verdict = "BLOCKED" if exc.blocked else "RATE LIMITED"
-                    print(f"{verdict} {source_id}: {exc}; {describe_last_read(last_read, args.run_date)}")
-                    continue
-                errors.append(SourceError(source_id=source_id, exc_type=type(exc).__name__, message=str(exc)))
-                print(f"SOURCE ERROR {source_id}: {type(exc).__name__}: {exc}")
-                continue
-            healths.append(health)
-            stats = " ".join(f"{k}={v}" for k, v in sorted(health.stats.items()))
-            print(f"{source_id}: ok {stats}".rstrip())
+        for position, source_id in enumerate(source_ids):
+            if ends_at is not None:
+                left = max(ends_at - time.monotonic(), 0.0)
+                context = replace(context, deadline=time.monotonic() + left / (len(source_ids) - position))
+            outcome = _acquire_one(descriptors[source_id], paths, context)
+            fresh[source_id] = outcome.entry(args.run_date)
     finally:
-        # Always write the health report once the loop has run, even if every source failed --
-        # successful sources' results must never be silently lost because a later source raised.
-        report_text = build_health_report(healths, failures, errors, rate_limited, skipped, args.run_date)
-        report_path = paths.root / "review" / "acquisition-health.md"
-        report_path.parent.mkdir(parents=True, exist_ok=True)
-        report_path.write_text(report_text, encoding="utf-8", newline="\n")
+        # Written once the loop has run, even if a source raised something nobody expected: what the
+        # sources before it did must not be lost.
+        entries = record(
+            {sid: entry for sid, entry in load_health(paths.source_health).items() if sid in descriptors}, fresh
+        )
+        save_health(paths.source_health, entries)
+        write_text_atomic(paths.health_report, build_health_report(entries))
 
-    # A genuine failure always wins over a rate-limit; a run whose only failures are rate-limits is
-    # DEGRADED (not broken) so the workflow can treat it as success-with-annotation.
-    if failures or errors:
+    # A genuine failure always wins over a source that merely could not be read; a run whose only
+    # failures are of that kind is DEGRADED, so the workflow can treat it as success-with-annotation.
+    statuses = {entry["status"] for entry in fresh.values()}
+    if statuses - DEGRADED - {OK}:
         return EXIT_SOURCE_FAILURE
-    if rate_limited:
+    if statuses & DEGRADED:
         return EXIT_DEGRADED
+    return 0
+
+
+def _acquire_one(descriptor, paths: DataPaths, context) -> "SourceOutcome":
+    """Runs one source and says how it ended. A source that fails must not stop the ones after it, so
+    nothing it raises gets out of here."""
+    from warhub_acquisition.acquire.client import FetchError
+    from warhub_acquisition.acquire.health import (
+        BLOCKED,
+        CONTRACT_VIOLATION,
+        ERROR,
+        OK,
+        OUT_OF_TIME,
+        RATE_LIMITED,
+        SourceOutcome,
+        describe_last_read,
+    )
+    from warhub_acquisition.acquire.runner import SourceContractError, run_source
+    from warhub_acquisition.evidence.store import EvidenceStore
+
+    source_id = descriptor.id
+    try:
+        health = run_source(descriptor, paths, context)
+    except SourceContractError as exc:
+        status, detail = CONTRACT_VIOLATION, ", ".join(f"{k}={v}" for k, v in sorted(exc.details.items()))
+        print(f"CONTRACT VIOLATION {source_id}: {exc.details}")
+    except Exception as exc:
+        # An upstream refusal (a 429, or a 403 the client recognised as the site's edge) and a run that
+        # ran out of time are not faults in the code or the data: the source made no progress, its
+        # cursor is intact, and a later run carries on from it.
+        if isinstance(exc, FetchError) and (exc.rate_limited or exc.out_of_time):
+            status = OUT_OF_TIME if exc.out_of_time else BLOCKED if exc.blocked else RATE_LIMITED
+            detail = str(exc) if exc.status is None else f"HTTP {exc.status}: {exc}"
+        else:
+            status, detail = ERROR, f"{type(exc).__name__}: {exc}"
+    else:
+        stats = " ".join(f"{k}={v}" for k, v in sorted(health.stats.items()))
+        print(f"{source_id}: ok {stats}".rstrip())
+        return SourceOutcome(
+            OK, last_read=context.run_date, observations=health.observation_count,
+            full_sweep=health.full_sweep, marked_missed=health.marked_missed, stats=health.stats,
+        )
+
+    last_read = max((o.lastSeen for o in EvidenceStore(paths.evidence_products).load(source_id).values()), default=None)
+    if status == ERROR:
+        print(f"SOURCE ERROR {source_id}: {detail}")
+    elif status != CONTRACT_VIOLATION:
+        said = {RATE_LIMITED: "RATE LIMITED", BLOCKED: "BLOCKED", OUT_OF_TIME: "OUT OF TIME"}[status]
+        print(f"{said} {source_id}: {detail}; {describe_last_read(last_read, context.run_date)}")
+    return SourceOutcome(status, detail=detail, last_read=last_read)
+
+
+def _run_merge_health(args: argparse.Namespace, paths: DataPaths) -> int:
+    from warhub_acquisition.acquire.health import build_health_report, load_health, merge, save_health
+    from warhub_acquisition.models.descriptor import load_descriptors
+
+    known = load_descriptors(paths.sources)
+    entries = merge(
+        load_health(paths.source_health),
+        load_health(args.branch) if args.branch else {},
+        [load_health(path) for path in args.group],
+    )
+    entries = {sid: entry for sid, entry in entries.items() if sid in known}
+    save_health(paths.source_health, entries)
+    write_text_atomic(paths.health_report, build_health_report(entries))
+    print(f"{len(args.group)} group(s) merged; {len(entries)} sources on file")
     return 0
 
 
@@ -297,6 +331,19 @@ def main(argv: list[str] | None = None) -> int:
     # No network, no politeness delay -- the point is that lineage stays re-derivable when the
     # live source rotates its files or goes away.
     acquire.add_argument("--from-snapshot", action="store_true")
+    acquire.add_argument(
+        "--time-limit", type=float, default=None, metavar="MINUTES",
+        help="stop asking for pages after this long, and save what was read; the rest waits for the next run",
+    )
+
+    merge_health = subparsers.add_parser(
+        "merge-health",
+        description="Folds the health files of runs that each acquired some of the sources into "
+        "data/state/source-health.yaml, and redraws data/review/acquisition-health.md.",
+    )
+    merge_health.add_argument("--data", type=Path, default=Path("data"))
+    merge_health.add_argument("--branch", type=Path, default=None, help="the unmerged pull request's copy")
+    merge_health.add_argument("group", type=Path, nargs="*", help="each run's copy of the file")
 
     classify = subparsers.add_parser(
         "classify",
@@ -372,6 +419,9 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "acquire":
         return _run_acquire(args, paths)
+
+    if args.command == "merge-health":
+        return _run_merge_health(args, paths)
 
     if args.command == "classify":
         return _run_classify(args, paths)

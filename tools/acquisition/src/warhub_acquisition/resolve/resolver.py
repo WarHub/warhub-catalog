@@ -46,6 +46,15 @@ class DataPaths:
         return self.root / "snapshots"
 
     @property
+    def source_health(self) -> Path:
+        """How each source's latest acquisition ended (acquire/health.py)."""
+        return self.root / "state" / "source-health.yaml"
+
+    @property
+    def health_report(self) -> Path:
+        return self.root / "review" / "acquisition-health.md"
+
+    @property
     def mappings(self) -> Path:
         return self.root / "catalog" / "mappings"
 
