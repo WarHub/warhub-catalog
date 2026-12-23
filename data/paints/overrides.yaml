@@ -589,6 +589,7 @@ aliases:
     # duplicate the correction exists to remove. The old key is safe to name here because the
     # override rewrites the code BEFORE reconciliation, so nothing else claims it this run.
     Warpaints|Brainmatter Beige|WP1406|#F1F2E2: Warpaints|Brainmatter Beige|WP1405|#F1F2E2
+    Warpaints Primer|Uniform Grey|CP3010|#545D62: Warpaints Primer|Uniform Grey|WP1118P|#545D62
     # Names corrected 2026-12-23 (see the brand section).
     'Warpaints Air|Bright Gold|AW1144P|#B48024': 'Warpaints Air|Metallics: Bright Gold|AW1144P|'
     'Speedpaint Set|Malignant Green||#B2B886': 'Speedpaint Set|Malignent Green||#B2B886'
@@ -2072,13 +2073,14 @@ army-painter:
   Brainmatter Beige|Warpaints:
     productCode: WP1406
 
-  # Two brush-on primers in 18 ml droppers, filed with the 400 ml cans.
+  # A brush-on primer in an 18 ml dropper, filed with the 400 ml cans.
   Brush-On Primer|Warpaints Primer:
     volumeMl: 18
     packaging: dropper
+  # Upstream gives the can the code of the Warpaints bottle, WP1118 (`WP1118P` in the maker's shop).
+  # The maker and five shops sell the Colour Primer `Uniform Grey` as CP3010, on this barcode.
   Uniform Grey|Warpaints Primer:
-    volumeMl: 18
-    packaging: dropper
+    productCode: CP3010
 
   # --- colourless utility products (2026-08-13) ---
   Aegis Suit Satin Varnish, 100 ml|Warpaints Air:

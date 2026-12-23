@@ -571,6 +571,31 @@ def test_a_paint_set_is_a_set(tmp_path: Path, before: str | None, after: str) ->
     assert _catalog(paths)["games-workshop/BRUSH1"]["packaging"] == after
 
 
+def test_the_stage_sizes_what_is_sold_by_measure(tmp_path: Path) -> None:
+    """After the category, because that says whether a size in the title is the product's own."""
+    paths = _seed(tmp_path)
+    write_yaml(
+        paths.paints / "brands" / "citadel.yaml",
+        {"paints": [{"name": "A Pot", "ean": "5011921194506", "details": {"volumeMl": 12}}]},
+    )
+    ledger = paths.evidence_products / "ret-shop" / "observations.jsonl"
+    text = ledger.read_text(encoding="utf-8")
+    for name, sized in (("Big Brush", "Brush Soap (60g)"), ("Mystery Thing", "Messerschmitt Bf 109 g"),
+                        ("A Pot", "A Pot 17ml")):
+        text = text.replace(json.dumps(name), json.dumps(sized))
+    ledger.write_text(text, encoding="utf-8", newline="\n")
+    resolve_catalog(paths)
+
+    outcome = categorize(paths)
+    after = _catalog(paths)
+    sizes = {i: (r.get("volumeMl"), r.get("weightG")) for i, r in after.items()}
+    assert sizes["games-workshop/BRUSH1"] == (None, 60)
+    assert sizes["games-workshop/POT1"] == (12, None)  # the paint's word, not the shop's title
+    assert sizes["games-workshop/MYST1"] == (None, None)  # nothing says it is a supply
+    assert dict(outcome.sized) == {"title": 1, "paint-archive": 1}
+    assert not categorize(paths).sized
+
+
 def test_a_dry_run_writes_nothing(tmp_path: Path) -> None:
     paths = _seed(tmp_path)
     before = {p: p.read_bytes() for p in sorted(paths.catalog_products.glob("*.yaml"))}

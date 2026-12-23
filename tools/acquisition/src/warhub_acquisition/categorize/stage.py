@@ -36,6 +36,7 @@ from .decide import game_axis_vetoed, Conflict, _clause_hit, _product_hit, _sign
 from .lexicon import load_lexicon
 from .paints import load_paint_barcodes, load_paint_roles
 from .rules import AXES as _AXES, SourceRules, load_category_rules
+from .sizes import MEASURED_CATEGORIES, MEASURED_PACKAGING, Size, decide_size, load_paint_sizes
 
 #: The one basis this stage is allowed to replace: the record has no category at all. `stated` is
 #: a source's claim about one product and outranks any table; anything an override set is a
@@ -128,6 +129,8 @@ class Outcome:
     role_basis: Counter = field(default_factory=Counter)
     role_decided: int = 0
     by_role_basis: Counter = field(default_factory=Counter)
+    #: `{where the size came from: products}`, for the sizes this run wrote (sizes.py).
+    sized: Counter = field(default_factory=Counter)
 
 
 def _barcodes(record: CanonicalProduct) -> list[str]:
@@ -194,6 +197,7 @@ def categorize(paths: DataPaths, apply: bool = True) -> Outcome:
     vocabulary = load_vocabulary(paths.taxonomy)
     paint_barcodes = load_paint_barcodes(paths.paints)
     paint_roles = load_paint_roles(paths.paints)
+    paint_sizes = load_paint_sizes(paths.paints)
     lexicon = load_lexicon(paths.taxonomy)
     joined = joined_evidence(paths)
 
@@ -332,6 +336,8 @@ def categorize(paths: DataPaths, apply: bool = True) -> Outcome:
             # THE ROLE, after the category and the packaging because both are what make the
             # question applicable -- see _apply_role.
             if _apply_role(record, decision, outcome, set_like):
+                touched = True
+            if _apply_size(record, members, paint_sizes, outcome):
                 touched = True
 
             vetoed_guess = record.gameSystemsBasis == "classified" and game_axis_vetoed(
@@ -616,6 +622,25 @@ def _apply_role(
     outcome.role_basis[basis or "none"] += 1
     _report_crossing(record, role, basis, outcome)
     return changed
+
+
+def _apply_size(
+    record: CanonicalProduct, members: Sequence[Observation], paint_sizes: Mapping[str, Size], outcome: "Outcome"
+) -> bool:
+    """Fill the net contents of a paint or a supply no source sized. sizes.py has the rules."""
+    if record.volumeMl is not None or record.weightG is not None:
+        return False
+    if record.category not in MEASURED_CATEGORIES or record.packaging not in MEASURED_PACKAGING:
+        return False
+    titles = [member.name for member in members]
+    size, origin, disagree = decide_size(_barcodes(record), titles, paint_sizes)
+    if disagree:
+        outcome.conflicts.append(Conflict(record.id, "size-disagreement", " | ".join(sorted(set(titles)))))
+    if origin is None:
+        return False
+    record.volumeMl, record.weightG = size
+    outcome.sized[origin] += 1
+    return True
 
 
 def _report_crossing(record: CanonicalProduct, role: str | None, basis: str | None, outcome: "Outcome") -> None:
