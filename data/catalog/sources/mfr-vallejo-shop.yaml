@@ -1,0 +1,93 @@
+id: mfr-vallejo-shop
+kind: manufacturer
+# Feeds the PAINT catalog: gen_paint_harvest.py projects these observations onto
+# data/paints/. Without this the product resolver publishes every paint a second time.
+catalog: paints
+strategy: shopify-paints
+# Vallejo's own shop since late 2026. The old site, which mfr-vallejo read, redirects here.
+baseUrl: https://vallejocolors.com
+scope:
+  # The default language is Spanish.
+  pathPrefix: /en
+  currency: eur
+  vendors: [Vallejo Colors]
+  sizes: true
+  # No variant carries a barcode.
+  skipDetails: true
+  # A range is known only by its collection. The shelves missing here (auxiliaries, books, stencils)
+  # list nothing in the feed, so the whole shop is read after them.
+  collections:
+    - model-color
+    - model-air
+    - game-color
+    - game-air
+    - xpress-color
+    - mecha-color
+    - metal-color
+    - liquid-metal
+    - true-metallic-metal
+    - squidmar-color
+    - premium-color
+    - hobby-paint
+    - primers
+    - weathering-fx
+    - pigment-fx
+    - wash-fx
+    - diorama-fx
+    - wizkids
+    - eccentric-colors
+    - afv
+    - air-war
+    - sets-game-color
+    - true-metallic-metal-sets
+    - hobby-scenery
+    - hobby-brushes
+    - hobby-tools
+    - paint-stands
+    - airbrushes
+    - packs
+    - fine-arts
+    - textile-color
+  storeWide: true
+politeness:
+  rps: 0.5
+budget:
+  pagesPerRun: 60
+contract:
+  minCount: 1950
+  maxDropPct: 30
+  requiredFieldRates:
+    name: 1.0
+    sku: 0.9
+crossoverToProducts:
+  reason: >
+    The shop sells boxes, books, brushes, airbrushes, racks and tufts beside its paints. A box says
+    SET or CASE in its title, or stands on a shelf that holds nothing else; the maker's number tells
+    the rest: 75xxx are books, 90xxx airbrushes and their parts, B brushes, T tools, SC tufts, and
+    260xx are bottles, pipettes and racks. The order matters: a brush set says SET, so the numbers
+    come first. What `noneOf` keeps out reaches neither catalog: the shop's own bundles, which are
+    several products at one price without a code, and the boxes of its artists' acrylics.
+    Re-derive with `crossover.matches` over data/evidence/products/mfr-vallejo-shop/observations.jsonl.
+  category: paint-set
+  anyOf:
+    - codeMatches: '^75\d{3}$'
+      category: book
+    - codeMatches: '^9000\d$'
+      category: hobby-auxiliary
+      role: applicator
+    - codeMatches: '^(90\d{3}|T\d{5}|260[01]\d|B9\d{4})$'
+      category: hobby-auxiliary
+      role: tool
+    # The shop sells its brushes only in sets of three. A set has no role (categories.yaml).
+    - codeMatches: '^B\d{5}$'
+      category: hobby-auxiliary
+    - codeMatches: '^SC\d{3}$'
+      category: hobby-auxiliary
+      role: basing
+    - hintContainsAny: {collections: [afv, air-war, wizkids, eccentric-colors, sets-game-color]}
+    # The eight Game Color Inks and Squidmar's 30 Essentials: neither the word nor a shelf.
+    - codeMatches: '^(72296|743\d\d)$'
+    - nameMatches: '\b(SETS?|CASE|MALET[IÍ]N)\b'
+  noneOf:
+    - hintContainsAny: {collections: [packs]}
+    - codeMatches: '^2[12]\d{3}$'

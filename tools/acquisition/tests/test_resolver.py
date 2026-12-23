@@ -573,7 +573,7 @@ def test_paint_source_observations_never_publish_as_products(tmp_path: Path) -> 
     )
     write_yaml(paths.sources / "mfr-gw.yaml", {"id": "mfr-gw", "kind": "manufacturer", "strategy": "algolia"})
     write_yaml(paths.sources / "mfr-vallejo.yaml",
-               {"id": "mfr-vallejo", "kind": "manufacturer", "catalog": "paints", "strategy": "wp-rest-paints"})
+               {"id": "mfr-vallejo", "kind": "manufacturer", "catalog": "paints", "strategy": "none"})
 
     def line(payload: dict) -> str:
         return json.dumps(payload, sort_keys=True, separators=(",", ":"))

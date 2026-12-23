@@ -68,15 +68,14 @@ DETAIL_MISS_CAP); missing individual fields on an otherwise-parsed page are just
 descriptor's requiredFieldRates make systemic drift loud).
 
 **Manufacturer is pinned** via `scope.manufacturer` through the taxonomy (same mechanism as
-wp_rest_paints/mr_hobby) -- this is the manufacturer's own store, and the on-page brand
-microdata is deliberately ignored (attribution must not depend on a theme block). An
-unresolvable pinned vendor observes nothing and lets minCount fail the run loudly.
+mr_hobby) -- this is the manufacturer's own store, and the on-page brand microdata is
+deliberately ignored (attribution must not depend on a theme block). An unresolvable pinned
+vendor observes nothing and lets minCount fail the run loudly.
 
 **full_sweep** is True exactly when the detail queue is drained (nothing pending) -- unlike
 sitemap_sd.py's hard-coded False: absence from the MANUFACTURER'S OWN sitemap is a genuine
-discontinuation signal, the same claim wp_rest_paints makes, so mark_missed may fire once
-every enumerated id has been fetched (or capped out). Budget-starved runs leave ids pending
-and therefore never claim a sweep.
+discontinuation signal, so mark_missed may fire once every enumerated id has been fetched (or
+capped out). Budget-starved runs leave ids pending and therefore never claim a sweep.
 """
 import re
 from urllib.parse import urlsplit
@@ -233,7 +232,7 @@ def sitemap_sd_paints_strategy(
     stats["products_enumerated"] = len(products)
 
     if manufacturer is None:
-        # Same posture as wp_rest_paints/mr_hobby: an unattributable pinned vendor observes
+        # Same posture as mr_hobby: an unattributable pinned vendor observes
         # nothing (and fetches nothing) -- the descriptor's minCount then fails the run loudly
         # rather than emitting manufacturer-less evidence.
         stats["skipped_unknown_vendor"] = len(products)

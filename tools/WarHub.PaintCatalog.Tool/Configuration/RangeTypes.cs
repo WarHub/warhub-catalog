@@ -131,7 +131,7 @@ public static partial class RangeTypes
         ("two-thin-coats", "Standard", ["Acrylic"]),
 
         ("vallejo", "Standard", ["Arte Deco", "Arte Deco Colores Fluoresecents", "Auxiliaries", "Game Color", "Mecha Color",
-            "Model Color", "Nocturna Models", "Panzer Aces"]),
+            "Model Color", "Nocturna Models", "Panzer Aces", "Squidmar Color"]),
         ("vallejo", "Air", ["Game Air", "Model Air", "Premium Airbrush Color"]),
         ("vallejo", "Contrast", ["Xpress Color", "Xpress Color Intense"]),
         ("vallejo", "Metallic", ["Liquid Gold", "Metal Color", "True Metallic Metal"]),

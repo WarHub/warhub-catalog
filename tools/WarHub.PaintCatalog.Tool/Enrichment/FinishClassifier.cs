@@ -24,12 +24,14 @@ public static partial class FinishClassifier
     /// <summary>
     /// The ranges whose maker states the sheen where the paints' names do not: AK gives the colours of
     /// Dual Exo "a satin finish" (its Scenery colours are matte), and Army Painter's Quickshade Dip is
-    /// a tinted varnish that "will leave your miniatures very shiny".
+    /// a tinted varnish that "will leave your miniatures very shiny". What is not a metallic in
+    /// Vallejo's True Metallic Metal is its Shade, a "satin-finish Shade wash without metallic effect".
     /// </summary>
     private static readonly Dictionary<(string Brand, string Range), string> RangeSheen = new()
     {
         [("ak-interactive", "Dual Exo")] = "Satin",
         [("army-painter", "Quickshade Dip")] = "Gloss",
+        [("vallejo", "True Metallic Metal")] = "Satin",
     };
 
     private static readonly HashSet<string> SheenVaries = new(StringComparer.Ordinal) { "humbrol", "mr-hobby", "tamiya" };

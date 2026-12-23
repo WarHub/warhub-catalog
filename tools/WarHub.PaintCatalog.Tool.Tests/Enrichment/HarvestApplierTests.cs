@@ -119,6 +119,25 @@ public class HarvestApplierTests
     }
 
     [Fact]
+    public void AJarSoldByItsWeight_HasNoVolume()
+    {
+        var harvests = new Dictionary<string, HarvestApplier.BrandHarvest>
+        {
+            ["vallejo"] = new()
+            {
+                Enrich = new() { ["Dead White|Game Color"] = new() { WeightG = 145, Container = "jar" } },
+                Additions = [new() { Name = "Black Lava", Set = "Diorama FX", ProductCode = "26.214", WeightG = 290, Container = "jar" }],
+            },
+        };
+
+        Paint enriched = HarvestApplier.ApplyEnrichment([SamplePaints[0] with { VolumeMl = 18, Packaging = "dropper" }], "vallejo", harvests).Single();
+        Assert.Equal((null, 145, "jar"), (enriched.VolumeMl, enriched.WeightG, enriched.Packaging));
+
+        Paint added = HarvestApplier.AppendAdditions([], "vallejo", harvests).Single();
+        Assert.Equal((null, 290, "jar"), (added.VolumeMl, added.WeightG, added.Packaging));
+    }
+
+    [Fact]
     public void AppendAdditions_KeepsSameNameVariantsWithDistinctCodes()
     {
         // Variant ranges reuse one colour name across coded variants (TMM ships each colour

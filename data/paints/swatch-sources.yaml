@@ -126,47 +126,36 @@ army-painter:
       regions:
         - { x0: 0.35, y0: 0.72, x1: 0.42, y1: 0.79 }
 vallejo:
-  uaProfile: browser # same WAF as mfr-vallejo (bot UAs 403'd)
+  # The PDF charts this read (CC298, CC329, CC331, CC336, CC339) went away with Vallejo's former
+  # site; the colours they gave stay in data/paints/swatches/vallejo.yaml.
   charts:
-    - id: cc339-true-metallic-metal
-      url: https://acrylicosvallejo.com/wp-content/uploads/2026/06/CC339-True_Metallic_Metal.pdf
-      codePattern: '77\.\d{3}'
-      pages: [0] # page 1 repeats every code in mixing-combination tables
+    # Its shop pictures each paint beside a flat corner of its colour, the metallics' a gradient.
+    # Against the colours already published, the corner is within 7 (of 441) for nearly all of Model
+    # Color, Model Air, Mecha Color and Hobby Paint. Game Color, Game Air and Premium print it darker
+    # than the paint in the bottle beside it, so there it fills nothing and replaces nothing.
+    - id: squidmar-corner
+      type: item-image
+      useCatalogImages: true
+      set: Squidmar Color
+      # Every product of the range is a paint, so a near-white corner is a near-white paint.
+      rejectBackdrop: false
+      region: { x0: 0.03, y0: 0.22, x1: 0.30, y1: 0.42 }
+    - id: metallic-metal-corner
+      type: item-image
+      useCatalogImages: true
       set: True Metallic Metal
-      # Chip grid: brushed-metallic photo strips directly above each code, ~44pt column pitch.
-      sample: { dx: 0, dy: -36, width: 44, height: 30 }
-    - id: cc331-diorama-fx
-      url: https://acrylicosvallejo.com/wp-content/uploads/2024/11/CC331-R00-Diorama-FX-NewIC.pdf
-      codePattern: '26\.\d{3}'
-      # Page 1 ONLY: page 0 mixes card styles and the configured offset lands on descriptive
-      # text for the Water-FX codes (contact-sheet review 2026-07-24) -- transparent gels that
-      # arguably should not carry a flat hex anyway. Unfilled codes can return later via a
-      # chip-grid chart (Catalogo) config.
-      pages: [1]
-      set: Diorama FX
-      # Product cards: texture-photo panel right of the jar shot, anchored to the "Ref." code.
-      sample: { dx: 304, dy: -6, width: 78, height: 78 }
-    - id: cc336-pigment-fx
-      url: https://acrylicosvallejo.com/wp-content/uploads/2025/03/CC336-R00-Pigment-FX-NewIC.pdf
-      codePattern: '73\.\d{3}'
-      # Page 1 ONLY -- same contact-sheet finding as cc331 (page 0 is boxed set panels/text).
-      pages: [1]
-      set: Pigment FX
-      # Same NewIC card family as CC331.
-      sample: { dx: 304, dy: -6, width: 78, height: 78 }
-    - id: cc329-model-color
-      url: https://acrylicosvallejo.com/wp-content/uploads/2024/03/CC329-R00-Model-Color-NewIC.pdf
-      codePattern: '70\.\d{3}'
-      pages: [0, 1]
-      set: Model Color
-      # Chip grid (calibrate on first run).
-      sample: { dx: 0, dy: -36, width: 44, height: 30 }
-    - id: cc298-game-air
-      url: https://acrylicosvallejo.com/wp-content/uploads/2025/09/CC298-Game_Air.pdf
-      codePattern: '76\.\d{3}'
-      pages: [0, 1]
-      set: Game Air
-      sample: { dx: 0, dy: -36, width: 44, height: 30 }
+      rejectBackdrop: false # Sterling Silver's corner is nearly white
+      region: { x0: 0.03, y0: 0.22, x1: 0.30, y1: 0.42 }
+    - id: primer-corner
+      type: item-image
+      useCatalogImages: true
+      set: Surface Primer
+      region: { x0: 0.03, y0: 0.22, x1: 0.30, y1: 0.42 }
+    - id: weathering-corner
+      type: item-image
+      useCatalogImages: true
+      set: Weathering FX
+      region: { x0: 0.03, y0: 0.22, x1: 0.30, y1: 0.42 }
 # --- Store product-image calibrations (agent-calibrated 2026-07-24; monument withheld:
 # render shading darkens all samples ~15%% -- hue-correct but below the accuracy bar,
 # see docs/research design doc wave notes). Per-set verdicts + unusable-form reasons

@@ -33,7 +33,7 @@ renders of the internal color DB, not parseable data. Observations therefore car
 hints.hex; hex enrichment stays with overrides/paintpad (see the design doc).
 
 scope keys:
-- manufacturer: pinned vendor name, resolved via taxonomy (same mechanism as wp_rest_paints).
+- manufacturer: pinned vendor name, resolved via taxonomy (same mechanism as mr_hobby).
 - linePages: ORDERED list of {path, line, kind} -- kind "single" (individual paints) or "set"
   (triads / paint sets / learn-to-paint kits). Skus recur across pages (triads are also listed
   on the core-colors page, Bones Ultra-Coverage sets on the bones page, ...) and the FIRST

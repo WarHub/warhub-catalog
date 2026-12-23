@@ -28,12 +28,19 @@ pending_details) -- specialized for paint catalogs:
   range's attribution. A nonexistent handle 404s and fails the run loudly -- exactly what a
   descriptor typo should do. scope.maxEnumerationPages, when combined with collections,
   bounds each collection's walk individually (same platform cap either way).
+- scope.storeWide: true walks /products.json after the collections and adds what none of them
+  listed, without a hints.collections. For a store whose collections do not cover it.
 - scope.skipDetails: true skips the per-handle /products/{handle}.js barcode queue entirely:
   no detail fetches, no updated_at/detailMisses/pending_details bookkeeping (the cursor stays
   empty), and full_sweep is simply "enumeration wasn't capped". For stores whose variant
   barcodes are unpopulated store-wide (scale75.com, verified 2026-07-24: sampled .js details
   all carry barcode null), the detail sweep would spend hundreds of requests per run to learn
   nothing -- and would KEEP spending them until every handle exhausts DETAIL_MISS_CAP.
+- scope.pathPrefix: a path put before every listing and product URL ("/en"), for a store whose
+  default language is not English. The prefix is not part of baseUrl, because robots.txt is read at
+  baseUrl and only the host root serves it.
+- scope.sizes: true records in hints.sizes every size the title and the description print, in order
+  and as written ("18 ml", "8 x 18 ml"). The description itself is not kept.
 - Observations keep the store title verbatim as `name`; paint-relevant raw signals ride along
   in hints for the downstream bridge (scripts/gen_paint_harvest.py) to parse into
   range/paint-name/volume per brand: hints.productType, hints.grams (first variant),
@@ -43,6 +50,9 @@ pending_details) -- specialized for paint catalogs:
 Range/single classification deliberately does NOT happen here: evidence stays faithful to the
 store, and re-tuning brand parsing must never require a re-fetch.
 """
+import html
+import re
+
 from warhub_acquisition.acquire.client import FetchError, PoliteClient
 from warhub_acquisition.acquire.runner import STRATEGIES, AcquireContext, StrategyResult
 from warhub_acquisition.acquire.strategies.shopify import (
@@ -69,6 +79,19 @@ def _first_variant(product: dict) -> dict:
 def _grams(product: dict) -> int | None:
     grams = _first_variant(product).get("grams")
     return grams if isinstance(grams, int) and grams > 0 else None
+
+
+_MARKUP = re.compile(r"<[^>]+>")
+_SIZE = re.compile(r"\b(?:\d{1,3}\s?x\s?)?\d{1,4}\s?(?:ml|g)\b", re.IGNORECASE)
+
+
+def _sizes(product: dict) -> list[str]:
+    """Every distinct size the product's own words print, "18ml" and "18 ML" being one."""
+    said: dict[str, None] = {}
+    for text in (product.get("title"), product.get("body_html")):
+        for found in _SIZE.findall(html.unescape(_MARKUP.sub(" ", str(text or "")))):
+            said.setdefault(re.sub(r"\s*(x|ml|g)$", r" \1", re.sub(r"\s?x\s?", " x ", found.lower())))
+    return list(said)
 
 
 def _build_observation(
@@ -99,13 +122,15 @@ def _build_observation(
         hints["grams"] = grams
     if collections:
         hints["collections"] = sorted(collections)
+    if descriptor.scope.get("sizes") and (sizes := _sizes(product)):
+        hints["sizes"] = sizes
     tags = product.get("tags") or []
     if tags:
         hints["tags"] = sorted(str(t) for t in tags)
 
     return Observation(
         key=f"{descriptor.id}:{handle}",
-        url=f"{descriptor.baseUrl}/products/{handle}",
+        url=f"{descriptor.baseUrl}{descriptor.scope.get('pathPrefix', '')}/products/{handle}",
         manufacturer=manufacturer,
         name=product["title"],
         sku=first_variant.get("sku") or None,
@@ -177,6 +202,8 @@ def shopify_paints_strategy(
     if isinstance(scoped_max_pages, int):
         max_pages = min(max_pages, scoped_max_pages)
 
+    prefix = descriptor.scope.get("pathPrefix", "")
+
     # --- Enumerate: always full, cheap pages -- until an empty page or the platform cap. ---
     # Two modes (see module docstring): store-wide /products.json (the default), or -- when
     # scope.collections is present -- each scoped /collections/{handle}/products.json in
@@ -189,7 +216,7 @@ def shopify_paints_strategy(
         stats["collections_enumerated"] = 0
         for collection in scope_collections:
             listed, capped = _paginate_products(
-                client, f"/collections/{collection}/products.json", stats, max_pages
+                client, f"{prefix}/collections/{collection}/products.json", stats, max_pages
             )
             stats["collections_enumerated"] += 1
             enumeration_capped = enumeration_capped or capped
@@ -197,8 +224,13 @@ def shopify_paints_strategy(
                 handle = product["handle"]
                 products.setdefault(handle, product)
                 collections_by_handle.setdefault(handle, set()).add(collection)
+        if descriptor.scope.get("storeWide"):
+            listed, capped = _paginate_products(client, f"{prefix}/products.json", stats, max_pages)
+            enumeration_capped = enumeration_capped or capped
+            for product in listed:
+                products.setdefault(product["handle"], product)
     else:
-        listed, enumeration_capped = _paginate_products(client, "/products.json", stats, max_pages)
+        listed, enumeration_capped = _paginate_products(client, f"{prefix}/products.json", stats, max_pages)
         for product in listed:
             products[product["handle"]] = product
 
@@ -278,7 +310,7 @@ def shopify_paints_strategy(
             product = products[handle]
             stats["details_fetched"] += 1
             try:
-                detail = client.get_json(f"/products/{handle}.js")
+                detail = client.get_json(f"{prefix}/products/{handle}.js")
             except FetchError:
                 stats["detail_fetch_errors"] += 1
                 if handle in old_updated_at:

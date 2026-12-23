@@ -399,12 +399,14 @@ manufacturers:
     # `\d{5}` cannot swallow a shop's house number here: `ret-radaddel` numbers its Vallejo listings
     # 6 digits (1,084 of 1,084 measured), so they stay uncoded, which is correct -- they are
     # radaddel's numbers, not Vallejo's.
-    codePattern: '\d{2}\.\d{3}|\d{5}'
+    #
+    # `B06006`, `T11001` and `SC403` are its brushes, tools and tufts (its own shop, 2026-12-23).
+    codePattern: '\d{2}\.\d{3}|\d{5}|[BT]\d{5}|SC\d{3}'
     codeStrip: [VAL]
     # GS1 prefix verified by the paint tool's EanComputer (computed Vallejo EANs are
     # 8429551 + code digits + check digit).
     gs1Prefixes: ['8429551']
-    vendorNames: [Vallejo, Acrylicos Vallejo, AV]
+    vendorNames: [Vallejo, Acrylicos Vallejo, Vallejo Colors, AV]
   - slug: ak-interactive
     name: AK Interactive
     # WIDENED 2026-08-26 BY PREFIX, and that distinction is the whole point. The old pattern
