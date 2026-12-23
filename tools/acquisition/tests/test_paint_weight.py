@@ -79,7 +79,9 @@ TABLE_DEFAULT_CONTAINER = "dropper"
 # The whole weight-sold population, measured 2026-08-06. Listed so a change in it is a test
 # failure with a name attached rather than a silent drift in a count. AK's plastic glue (AK12027)
 # joined 2026-12-16, when ret-radaddel dropped `(Preorder)` from its title: a glue's grams are net
-# contents, the same reading as GW's `(15g)` plastic glue.
+# contents, the same reading as GW's `(15g)` plastic glue. The Colour Forge's sand left on 2026-12-23,
+# when its own shop, whose title gives no weight, took over from Mantic's (`400g`); its tin of brush
+# soap joined.
 WEIGHT_SOLD_PAINTS = {
     "Foam Primer and Coat - Black 250gr|Primer": 250,
     "Foam Primer and Coat - Grey 250gr|Primer": 250,
@@ -87,7 +89,7 @@ WEIGHT_SOLD_PAINTS = {
 WEIGHT_SOLD_PRODUCTS = {
     "games-workshop/80219999043": 15,
     "games-workshop/99219999043": 15,
-    "colour-forge/46366": 400,
+    "colour-forge/64274": 60,
     "ak-interactive/AK12027": 30,
 }
 

@@ -11,10 +11,11 @@ Per-source ROLES (docs/research/2026-07-23-paint-manufacturer-harvest-design.md,
 - A MAKER'S OWN SHOP OR SITE may propose new paints (`additions`) in the ranges its bridge names,
   and fills blanks on the ones the catalog has (`enrich`). A bridge names a range when the maker
   gives each of its paints a code and a name. A brand upstream does not list is built from these
-  alone (Two Thin Coats).
+  alone (Two Thin Coats, The Colour Forge).
 - A MAKER'S PRINTED COLOUR LIST does the same where its site names no colours (Mr Hobby) or lacks a
   range (Two Thin Coats' Dark Arts). It is read by hand into data/paints/lists/<brand>.yaml.
-- A RETAILER never proposes one. mr-hobby's supplies barcodes only.
+- A RETAILER never proposes one, and supplies barcodes only. The exception is a can The Colour Forge
+  has dropped: Mantic still lists it, under the maker's own number.
 - EVERYTHING ELSE IS REPORTED. A row that becomes neither lands in `candidates` with the reason
   (ignored by C#). `unreported` finds a row that left in silence, and the tests hold it at none:
   182 Army Painter rows, 63 of them paints, went missing for months because one `continue` said
@@ -53,6 +54,7 @@ import html
 import json
 import re
 import sys
+from collections.abc import Callable
 from functools import lru_cache
 from pathlib import Path
 from typing import NamedTuple
@@ -237,6 +239,7 @@ TAP_SET_BY_SKU = {
 SOURCE_PRICE_FIELD = {
     "mfr-ak-interactive": "priceEur",
     "mfr-armypainter": "priceUsd",
+    "mfr-colour-forge": "priceGbp",
     "mfr-greenstuffworld": "priceEur",
     "mfr-monument": "priceUsd",
     "mfr-reaper": "priceUsd",
@@ -492,7 +495,7 @@ def read_observations(source_id: str) -> list[dict]:
     return rows
 
 
-def paint_rows(source_id: str, out: "BrandHarvest") -> list[dict]:
+def paint_rows(source_id: str, out: "BrandHarvest", among: Callable[[dict], object] | None = None) -> list[dict]:
     """Every observation of `source_id` EXCEPT the ones its own descriptor sends to products.
 
     The invariant at the top of this file is universal, so the gate has to be. Until 2026-08-05
@@ -530,10 +533,15 @@ def paint_rows(source_id: str, out: "BrandHarvest") -> list[dict]:
     still says what left and why. Measured delta of moving the gate here, 2026-08-05: `enrich`
     and `additions` byte-identical for all nine brands; candidates army-painter 73 -> 119 and
     monument-pro-acryl 1 -> 22, which is 67 rows that used to leave in silence.
+
+    `among` picks the brand's rows out of a shop that sells other makers' goods. The rest are not the
+    brand's to use or to report.
     """
     crossover_rule(source_id)  # fail loud on a bad id BEFORE an empty read makes it look fine
     rows = []
     for observation in read_observations(source_id):
+        if among and not among(observation):
+            continue
         if is_set(observation, source_id):
             out.candidates.append(
                 {"name": observation.get("name"),
@@ -2090,6 +2098,56 @@ def bridge_tamiya() -> BrandHarvest:
     return out
 
 
+# --- The Colour Forge -----------------------------------------------------------------------
+
+COLOUR_FORGE_CAN = re.compile(r"^Colour Forge Spray: (?P<series>Signature Series \u2013 )?(?P<name>.+?) \(500ml\)$")
+# Mantic resells the range under the maker's own numbers, and still lists the cans the maker has dropped.
+COLOUR_FORGE_CAN_AT_MANTIC = re.compile(r"^Colour Forge (?P<series>)(?P<name>.+?) Spray 500ml\b")
+# The maker writes "a metallic finish" of these; of every other can "a matt finish" or "a Satin finish".
+COLOUR_FORGE_METALLICS = {"Gauntlet Gold", "Siege Armour", "Steelforge Silver"}
+
+
+def bridge_colourforge() -> BrandHarvest:
+    """The maker's shop is the whole brand, and states no barcode: two shops that sell the cans do."""
+    out = BrandHarvest(Catalog("colour-forge", BRANDS_DIR))
+    barcodes: dict[str, str] = {}
+    trade_numbers: dict[str, str] = {}
+    for row in read_store_barcodes("colour-forge"):
+        # One shop's sku is the maker's article number. The other's is the maker's trade number, so its
+        # row is found by the name.
+        found = re.search(r": (.+?) \(500ml\)$", str(row["name"]))
+        key = str(row["sku"]) if str(row["sku"]).isdigit() else found and found.group(1)
+        if key and barcode_ok(row["ean"]):
+            barcodes.setdefault(key, str(row["ean"]))
+        if key and str(row["sku"]).startswith("TCF-SPR-"):
+            trade_numbers[key] = str(row["sku"])
+
+    listed = paint_rows("mfr-colour-forge", out)
+    numbers = {str(o.get("sku")) for o in listed}
+    dropped = paint_rows("mfr-manticgames", out, among=lambda o: (
+        COLOUR_FORGE_CAN_AT_MANTIC.match(str(o["name"])) and str(o.get("sku")) not in numbers))
+    for o in [*listed, *dropped]:
+        source = str(o["key"]).partition(":")[0]
+        can = COLOUR_FORGE_CAN.match(str(o["name"])) or COLOUR_FORGE_CAN_AT_MANTIC.match(str(o["name"]))
+        if can is None:
+            out.refuse(o, source, "not a can of paint")
+            continue
+        code, name = str(o["sku"]), can["name"]
+        out.additions.append({
+            "name": name,
+            "set": "Signature Series" if can["series"] else "Spray",
+            "productCode": code,
+            **({"ean": ean} if (ean := barcodes.get(code) or barcodes.get(name)) else {}),
+            **({"itemNumber": trade_numbers[name]} if name in trade_numbers else {}),
+            "metallic": name in COLOUR_FORGE_METALLICS,
+            "imageUrl": o.get("imageUrl"),
+            "sourceUrl": o.get("url"),
+            "source": source,
+            **observed_price(o, source),
+        })
+    return out
+
+
 # --- Two Thin Coats ------------------------------------------------------------------------
 
 # What a category of the maker's guide says about the kind of paint. Shadow, Midtone, Highlight and
@@ -2281,6 +2339,7 @@ BRIDGES = {
     "mr-hobby": bridge_mrhobby,
     "tamiya": bridge_tamiya,
     "two-thin-coats": bridge_twothincoats,
+    "colour-forge": bridge_colourforge,
     "p3": bridge_p3,
 }
 

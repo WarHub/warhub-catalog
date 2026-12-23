@@ -213,6 +213,9 @@ public static class VolumeTable
         // Mission Models
         new("mission-models", null, 30, "dropper"),
 
+        // The Colour Forge, whose every can says 500 ml
+        new("colour-forge", null, 500, "spray"),
+
         // Two Thin Coats
         new("two-thin-coats", null, 15, "dropper"),
 

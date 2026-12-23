@@ -67,6 +67,8 @@ public static partial class RangeTypes
         ("coat-darmes", "Technical", ["Brushscape Range"]),
         ("coat-darmes", "Wash", ["Fantasy Range - Ink Wash"]),
 
+        ("colour-forge", "Spray", ["Signature Series", "Spray"]),
+
         ("foundry", "Standard", ["Foundry Paint System"]),
 
         ("green-stuff-world", "Standard", ["Acrylic Colors", "Blackest Black", "Flexible", "Fluorescent"]),

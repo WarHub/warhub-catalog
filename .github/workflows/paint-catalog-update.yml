@@ -3,9 +3,9 @@ name: Paint Catalog Update
 # Regenerates the paint catalog under data/paints/ (brand files, cross-brand Delta-E
 # equivalences, manifest) and opens a sticky PR. A brand is built from
 # Arcturus5404/miniature-paints plus the committed harvest and swatch files, or from those files
-# alone when upstream does not list it (Two Thin Coats); the GW brands (Citadel Colour, Warhammer
-# Colour) are built from data/paints/rosters/, which catalog-acquire.yml generates from GW's
-# evidence, plus their storefront tile colours, refreshed here.
+# alone when upstream does not list it (Two Thin Coats, The Colour Forge); the GW brands (Citadel
+# Colour, Warhammer Colour) are built from data/paints/rosters/, which catalog-acquire.yml generates
+# from GW's evidence, plus their storefront tile colours, refreshed here.
 # Merging that PR triggers catalog-publish.yml.
 
 on:

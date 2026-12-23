@@ -25,6 +25,8 @@ public static class BrandRegistry
         // and the relabelled pots are records of the successor, linked to these by lineage.
         new("Citadel Colour", CitadelColour, "Citadel_Colour.md",
             Status: "former", RenamedOn: "2026-03-06", SucceededBy: WarhammerColour),
+        // No Arcturus file: the maker's shop lists the whole range (data/paints/harvest).
+        new("The Colour Forge", "colour-forge", ArcturusFile: null),
         new("Coat D'Armes", "coat-darmes", "CoatDArmes.md"),
         new("Foundry", "foundry", "Foundry.md"),
         new("Green Stuff World", "green-stuff-world", "GreenStuffWorld.md"),

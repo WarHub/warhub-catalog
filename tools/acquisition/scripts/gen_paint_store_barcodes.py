@@ -35,6 +35,7 @@ the per-store provenance block (snapshot date, base url, scanned/matched counts)
 from __future__ import annotations
 
 import datetime as dt
+import re
 import sys
 from pathlib import Path
 
@@ -63,11 +64,13 @@ def scan_shopify(client: PoliteClient, store: dict) -> tuple[list[dict], int]:
     Two passes because Shopify only exposes `barcode` on the .js detail: the listing pass is
     cheap and decides which handles are worth a detail request (vendor + product_type filters),
     so the expensive pass runs over paints only. A store whose paints sit in collections of their own
-    names them (`collections`), and only those are listed.
+    names them (`collections`), and only those are listed. Where neither a type nor a collection tells
+    the paints from the rest of a maker's goods, their titles do (`titleMatches`).
     """
     base = store["baseUrl"].rstrip("/")
     vendors = {v.casefold() for v in (store.get("vendors") or [])}
     types = store.get("includeTypes")
+    title = re.compile(store.get("titleMatches") or "")
     paths = [f"/collections/{c}/products.json" for c in store.get("collections") or []] or ["/products.json"]
     listed: dict[str, dict] = {}
     scanned = 0
@@ -82,6 +85,8 @@ def scan_shopify(client: PoliteClient, store: dict) -> tuple[list[dict], int]:
                 if vendors and (product.get("vendor") or "").casefold() not in vendors:
                     continue
                 if types is not None and product.get("product_type") not in types:
+                    continue
+                if not title.search(product.get("title") or ""):
                     continue
                 listed.setdefault(product.get("handle"), product)
 

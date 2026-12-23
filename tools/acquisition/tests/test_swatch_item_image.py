@@ -22,8 +22,14 @@ def flat(color, size=(100, 100)):
 
 def test_template_url_pads_code() -> None:
     s = spec(url_template="https://x/{code}.jpg", code_pad=5)
-    assert template_url(s, "9412") == "https://x/09412.jpg"
-    assert template_url(s, "29182") == "https://x/29182.jpg"  # already 5 digits
+    assert template_url(s, "9412", "Red") == "https://x/09412.jpg"
+    assert template_url(s, "29182", "Red") == "https://x/29182.jpg"  # already 5 digits
+
+
+def test_template_url_can_name_the_paint() -> None:
+    s = spec(url_template="https://x/{name}.png", spellings={"Siege Armour": "seige-armour"})
+    assert template_url(s, "57579", "Dead Animal Bits") == "https://x/dead-animal-bits.png"
+    assert template_url(s, "57582", "Siege Armour") == "https://x/seige-armour.png"
 
 
 def test_flat_tile_samples_exact_colour() -> None:
