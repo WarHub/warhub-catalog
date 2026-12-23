@@ -160,6 +160,26 @@ public class HarvestApplierTests
     }
 
     [Fact]
+    public void AnAddedPaintItsMakerDropped_IsSuspected()
+    {
+        var harvests = new Dictionary<string, HarvestApplier.BrandHarvest>
+        {
+            ["reaper"] = new()
+            {
+                Additions =
+                [
+                    new() { Name = "Rose Gold", Set = "Core Colors", ProductCode = "9337", Status = "suspected-discontinued" },
+                    new() { Name = "Black Indigo", Set = "Core Colors", ProductCode = "9328" },
+                ],
+            },
+        };
+
+        Assert.Equal(
+            [("suspected-discontinued", true), (null, false)],
+            HarvestApplier.AppendAdditions([], "reaper", harvests).Select(p => (p.Status, p.IsDiscontinued)));
+    }
+
+    [Fact]
     public void AppendAdditions_KeepsSameNameVariantsWithDistinctCodes()
     {
         // Variant ranges reuse one colour name across coded variants (TMM ships each colour

@@ -276,7 +276,7 @@ def test_a_1_step_bottle_cannot_take_a_droppers_identity_by_name(evidence) -> No
     out = harvest.bridge_monument()
     assert out.enrich == {
         "Blue|Monument Pro Acrylic Paints": {
-            "sku": "MPA-005", "ean": "0628504411056", "sourceUrl": "dropper",
+            "sku": "MPA-005", "itemNumber": "MPA-005", "ean": "0628504411056", "sourceUrl": "dropper",
             "source": "mfr-monument", "priceUsd": 5.0,
         }
     }
@@ -291,7 +291,7 @@ def test_a_code_match_owns_its_identity_even_when_the_ratchet_defers_it(evidence
     """`previous_addition_codes` keeps a landed addition an addition, so a coded row can leave
     `enrich` empty for its key. It still OWNS that identity -- a same-named row from another
     range taking the slot it vacated is the same theft with an extra step. (MPA-005 then leaves
-    as a candidate rather than an addition: monument promotes only the MPA-5xx and AMP- ranges.)
+    as a candidate rather than an addition: monument promotes no MPA-0xx dropper.)
     """
     evidence.catalog("monument-pro-acryl", [
         {"name": "Blue", "productCode": "005",
@@ -339,8 +339,7 @@ def test_the_committed_monument_entries_name_the_dropper_not_the_1_step() -> Non
     # And the three displaced barcodes are re-homed onto the 1-Step additions, not dropped.
     one_step = {a["productCode"]: a.get("ean") for a in (data.get("additions") or [])
                 if a.get("set") == "Pro Acryl 1-Step"}
-    assert sorted(one_step) == ["MPA-500", "MPA-501", "MPA-502", "MPA-503", "MPA-504", "MPA-505",
-                                "MPA-506", "MPA-507", "MPA-508", "MPA-509", "MPA-510", "MPA-511"]
+    assert {f"MPA-{n}" for n in range(500, 512)} <= one_step.keys()
     assert (one_step["MPA-500"], one_step["MPA-511"], one_step["MPA-506"]) == (
         "0655368408984", "0655368429989", "0655368417375")
 

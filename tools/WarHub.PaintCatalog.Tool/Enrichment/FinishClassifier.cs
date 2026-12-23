@@ -102,7 +102,7 @@ public static partial class FinishClassifier
     private static partial Regex Suffix();
 
     /// <summary>Painted metal (`NMM Gold Base`), the coat under a chrome, titanium white and the other pigments called after a metal.</summary>
-    [GeneratedRegex(@"\bNMM\b|\bnon[- ]metallic\b|\bfor chrome\b|\btitanium (white|gr[ea]y)\b|\bzinc\b|\bred iron\b", RegexOptions.IgnoreCase)]
+    [GeneratedRegex(@"\bNMM\b|\bnon[- ]metallic\b|\bfor chrome\b|\btitanium (white|gr[ea]y)\b|\bunbleached titanium\b|\bzinc\b|\bred iron\b", RegexOptions.IgnoreCase)]
     private static partial Regex NotTheMetal();
 
     /// <summary>A metal that is not followed by a colour or by what it is made into, with at most one word between them.</summary>

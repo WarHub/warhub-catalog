@@ -53,6 +53,29 @@ def test_a_chart_without_codes_is_read_by_its_names() -> None:
     assert [s.rgb for s in extract_grid(build_grid(), spec)] == [FILLS[0], FILLS[2], FILLS[3]]
 
 
+def test_codes_that_do_not_run_in_sequence_are_listed() -> None:
+    spec = dataclasses.replace(SPEC, codes=("MPA-S42", "MPA-S49", "MPA-507"))
+    assert [(s.code, s.rgb) for s in extract_grid(build_grid(), spec)] == list(zip(spec.codes, FILLS))
+
+
+def test_a_cell_drawn_as_a_run_of_tones_gives_them_as_stops_and_its_middle_as_the_colour() -> None:
+    image = Image.new("RGB", (100, 40), "black")
+    for x in range(100):
+        ImageDraw.Draw(image).line((x, 0, x, 39), fill=(200 - x, 100, 50))
+    spec = GridSpec(chart_id="fixture", url="file://fixture", origin_x=0, origin_y=0, cell_w=100, cell_h=40,
+                    cols=1, rows=1, codes=("MPA-500",), sample=CellSample(x0=0.0, y0=0.25, x1=1.0, y1=0.75),
+                    gradient_stops=4)
+    (swatch,) = extract_grid(image, spec)
+    assert [pos for pos, _ in swatch.stops] == [0.125, 0.375, 0.625, 0.875]
+    assert [int(hex_[1:3], 16) for _, hex_ in swatch.stops] == [188, 163, 138, 113]
+    assert swatch.rgb == (150, 100, 50)
+    assert swatch.confidence == "high"
+
+
+def test_a_flat_cell_has_no_stops() -> None:
+    assert all(s.stops == () for s in extract_grid(build_grid(), SPEC))
+
+
 def build_grid(blank: frozenset[int] = frozenset()) -> Image.Image:
     """Draw the fixture chart; `blank` positions stay bare background (unprinted cell)."""
     im = Image.new("RGB", (ORIGIN_X + COLS * CELL_W + 8, ORIGIN_Y + ROWS * CELL_H + 6), "white")

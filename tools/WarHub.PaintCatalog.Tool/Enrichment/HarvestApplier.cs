@@ -109,6 +109,8 @@ public static class HarvestApplier
         public int? WeightG { get; set; }
         /// <inheritdoc cref="HarvestEntry.Container"/>
         public string? Container { get; set; }
+        /// <inheritdoc cref="HarvestEntry.Status"/>
+        public string? Status { get; set; }
     }
 
     public sealed class BrandHarvest
@@ -226,6 +228,8 @@ public static class HarvestApplier
                 WeightG = addition.WeightG,
                 Packaging = string.IsNullOrWhiteSpace(addition.Container) ? null : addition.Container,
                 SoldSeparately = addition.SoldSeparately,
+                Status = string.IsNullOrWhiteSpace(addition.Status) ? null : addition.Status,
+                IsDiscontinued = PaintRecordMapper.CountsAsDiscontinued(addition.Status),
             });
         }
 

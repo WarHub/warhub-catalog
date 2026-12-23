@@ -175,7 +175,8 @@ def load_specs(path: Path | None = None) -> dict[str, tuple[dict, list]]:
                         cols=int(grid["cols"]),
                         rows=int(grid["rows"]),
                         code_prefix=str(codes["prefix"]),
-                        code_start=int(codes["start"]),
+                        codes=tuple(f"{codes['prefix']}{c}" for c in codes.get("list") or ()),
+                        code_start=int(codes.get("start", 0)),
                         code_pad=int(codes.get("pad", 0)),
                         max_count=None if codes.get("maxCount") is None else int(codes["maxCount"]),
                         skip_cells=frozenset(int(i) for i in (chart if names else codes).get("skipCells") or ()),
@@ -187,6 +188,7 @@ def load_specs(path: Path | None = None) -> dict[str, tuple[dict, list]]:
                             y1=float(sample["y1"]),
                         ),
                         set_name=chart.get("set"),
+                        gradient_stops=int(chart.get("gradientStops", 0)),
                     )
                 )
                 continue
@@ -1148,6 +1150,8 @@ def main(argv: list[str] | None = None, *, client_factory: Callable[[dict], obje
                     f"{entry['key']}|{code}",
                     {
                         "hex": sw.hex,
+                        **({"gradient": {"axis": "horizontal", "stops": [{"pos": p, "hex": h} for p, h in sw.stops]}}
+                           if sw.stops else {}),
                         **({"code": code} if code else {}),
                         "method": method,
                         "chart": spec.chart_id,

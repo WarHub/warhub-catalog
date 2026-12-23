@@ -34,6 +34,8 @@ public class RoleClassifierTests
     [InlineData("army-painter", "GameMaster", "Terrain Sealer", "varnish")]
     [InlineData("monument-pro-acryl", "Pro Acryl Mediums", "Glaze & Wash Medium", "medium")]
     [InlineData("monument-pro-acryl", "Pro Acryl Mediums", "Matte Varnish", "varnish")]
+    [InlineData("monument-pro-acryl", "Pro Acryl Weathering Pigments", "Titanium White", "pigment")]
+    [InlineData("monument-pro-acryl", "Pro Acryl Expert Acrylics", "Titanium White", "colour")]
     [InlineData("monument-pro-acryl", "Pro Acryl Spray", "Matte Black Primer", "primer")]
     [InlineData("monument-pro-acryl", "Pro Acryl Spray", "Clear Matte Varnish", "varnish")]
     [InlineData("green-stuff-world", "Varnish", "Chrome Clear Coat 17 ml", "varnish")]

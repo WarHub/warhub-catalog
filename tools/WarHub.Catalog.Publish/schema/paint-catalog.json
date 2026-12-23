@@ -92,7 +92,7 @@
         "additionalEans": { "type": "array", "description": "Other barcodes the same pot has carried.", "items": { "type": "string" }, "minItems": 1 },
         "skus": {
           "type": "array",
-          "description": "The trade codes this release has been sold under -- regional variants and re-codes of the same pot -- ordered by code; or the maker's article number, where `productCode` is a colour number several paints share. Every SKU barcode is also `ean` or one of `additionalEans`, which is what barcode lookups read.",
+          "description": "The trade codes this release has been sold under -- regional variants and re-codes of the same pot -- ordered by code; or the maker's article number, where `productCode` is the shorter number on the bottle. Every SKU barcode is also `ean` or one of `additionalEans`, which is what barcode lookups read.",
           "items": { "$ref": "#/$defs/sku" },
           "minItems": 1
         },

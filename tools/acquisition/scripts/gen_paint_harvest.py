@@ -549,11 +549,17 @@ def paint_rows(source_id: str, out: "BrandHarvest", among: Callable[[dict], obje
 
     `among` picks the brand's rows out of a shop that sells other makers' goods. The rest are not the
     brand's to use or to report.
+
+    A page the shop has dropped (`missStreak`) still says what was sold there, unless the shop lists the
+    same code at another address: then the product was renamed, and the old page would be a second paint.
     """
     crossover_rule(source_id)  # fail loud on a bad id BEFORE an empty read makes it look fine
     rows = []
-    for observation in read_observations(source_id):
-        if among and not among(observation):
+    observations = [o for o in read_observations(source_id) if not among or among(o)]
+    listed = {str(o["sku"]) for o in observations if o.get("sku") and not o.get("missStreak")}
+    for observation in observations:
+        if observation.get("missStreak") and str(observation.get("sku")) in listed:
+            out.refuse(observation, source_id, "old page of a product the shop lists at another address")
             continue
         if is_set(observation, source_id):
             out.candidates.append(
@@ -772,6 +778,13 @@ class BrandHarvest:
         return out
 
     def to_yaml(self) -> dict:
+        # A paint the maker's shop has stopped listing. The shop does not say why, so it is a suspicion.
+        # The code belongs to the test, because Reaper puts a whole line on one page. Its site writes
+        # `09337` for the catalog's `9337`.
+        dropped = {(o.get("url"), str(o.get("sku")).lstrip("0")) for _, o in self.handed_out if o.get("missStreak")}
+        for entry in [*self.enrich.values(), *self.additions]:
+            if (entry.get("sourceUrl"), str(entry.get("sku") or entry.get("productCode")).lstrip("0")) in dropped:
+                entry.setdefault("status", "suspected-discontinued")
         out: dict[str, object] = {}
         if self.enrich:
             out["enrich"] = {k: self.enrich[k] for k in sorted(self.enrich)}
@@ -1281,31 +1294,28 @@ def bridge_armypainter() -> BrandHarvest:
 
 
 def monument_paint(observation: dict) -> dict | None:
-    """The new paint a row of Monument's shop is, or None for a dropper the catalog should know.
-
-    The shop prints no sizes. These are the shops' that stock them, read on 2026-12-23: the airbrush
-    primers and the mediums come in 120 ml bottles, the spray cans hold 500 ml, and the brush-on
-    primers come in the 22 ml dropper that `VolumeTable` gives the brand.
-    """
+    """The new paint a row of Monument's shop is, or None for a dropper the catalog should know."""
     title, sku = str(observation["name"]), str(observation.get("sku") or "")
     kind = (observation.get("hints") or {}).get("productType")
     if kind == "Primers":
-        name = MONUMENT_PRIME.sub("PRIME ", title)
-        size = {} if "Brush-On" in name else {"volumeMl": 120, "container": "bottle"}
-        return {"name": name, "set": "Monument Pro Acrylic Primer", **size}
+        return {"name": MONUMENT_PRIME.sub("PRIME ", title), "set": "Monument Pro Acrylic Primer"}
     if kind == "Paint Mediums":
         return {"name": MONUMENT_NAME.sub("", title) if "1-Step" not in title else "1-Step Special Sauce Medium",
-                "set": "Pro Acryl Mediums", "volumeMl": 120, "container": "bottle"}
+                "set": "Pro Acryl Mediums"}
     if kind == "Spray Paints":
-        return {"name": MONUMENT_SPRAY.sub("", title), "set": "Pro Acryl Spray", "volumeMl": 500, "container": "spray"}
+        return {"name": MONUMENT_SPRAY.sub("", title), "set": "Pro Acryl Spray"}
     paint = title.split(" - ", 1)[-1].strip()
     if sku.startswith("MPA-5") or "1-step" in title.lower():
         return {"name": paint, "set": "Pro Acryl 1-Step"}
-    if sku.startswith("AMP-"):
-        return {"name": paint, "set": "AMP Colors"}
-    if sku.startswith("MPA-S"):
-        return {"name": paint, "set": "Monument Pro Signature Series"}
+    for prefix, range_ in (("AMP-", "AMP Colors"), ("MPA-S", "Monument Pro Signature Series"),
+                           ("MEA-", "Pro Acryl Expert Acrylics"), ("MWP-", "Pro Acryl Weathering Pigments")):
+        if sku.startswith(prefix):
+            return {"name": paint, "set": range_}
     return None
+
+
+# What a range comes in where it is not the dropper of the rest.
+MONUMENT_CONTAINERS = {"Pro Acryl Spray": "spray", "Pro Acryl Expert Acrylics": "tube", "Pro Acryl Weathering Pigments": "bottle"}
 
 
 def bridge_monument() -> BrandHarvest:
@@ -1335,20 +1345,27 @@ def bridge_monument() -> BrandHarvest:
         sku = str(o.get("sku") or "")
         paint = monument_paint(o)
         evidence = {"ean": o.get("ean"), "imageUrl": o.get("imageUrl"),
+                    **stated_contents(o, MONUMENT_CONTAINERS.get((paint or {}).get("set", ""))),
                     "sourceUrl": o.get("url"), "source": "mfr-monument", **stated_kind(o, "mfr-monument")}
         key = code_key(o)
         if key is None and (o.get("hints") or {}).get("productType") == "Paint Singles":
             named = catalog.match_name(MONUMENT_NAME.sub("", o["name"]).strip())
             key = None if named in claimed_by_code else named
         if key is not None and sku not in prior_additions:
-            size = {k: v for k, v in (paint or {}).items() if k in ("volumeMl", "container")}
-            out.add_enrich(key, sku=sku, **evidence, **size,
-                           **pinned_price(catalog, key, sku, o, "mfr-monument"))
+            # The number on the bottle is the archive's code, so the shop's own goes beside it.
+            if sku:
+                evidence["itemNumber"] = sku
+            out.add_enrich(key, sku=sku, **evidence, **pinned_price(catalog, key, sku, o, "mfr-monument"))
         elif paint is not None:
             out.additions.append({**paint, "productCode": sku, **evidence, **observed_price(o, "mfr-monument")})
         else:
             out.refuse(o, "mfr-monument", "single outside promoted ranges (renamed?)")
     return out
+
+
+# Draconic Tonic's sku in the shop is its barcode with the front cut off. The code is TDK01 (TDK02 for a
+# metallic) and the last four digits of the barcode, on 363 of its 364 others (2026-12-23).
+TURBO_DORK_SKUS = {"5085781246_1": "TDK011246_1"}
 
 
 def bridge_turbodork() -> BrandHarvest:
@@ -1359,6 +1376,7 @@ def bridge_turbodork() -> BrandHarvest:
     out = BrandHarvest(catalog)
     for o in paint_rows("mfr-turbodork", out):
         sku = str(o.get("sku") or "")
+        sku = TURBO_DORK_SKUS.get(sku, sku)
         if (o.get("hints") or {}).get("productType") == "Retail":
             out.refuse(o, "mfr-turbodork", "a case, rack or display sold to shops")
             continue

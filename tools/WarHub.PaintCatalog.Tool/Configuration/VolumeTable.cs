@@ -108,7 +108,9 @@ public static class VolumeTable
         new("kimera-kolors", null, 30, "dropper"),
 
         // Turbo Dork
-        new("turbo-dork", null, 20, "dropper"),
+        // Every paint here is the bottle with a TDK code and an 850… barcode, which the shop's own
+        // pictures and the retailers call 22 ml (2026-12-23). The 20 ml one before it had other codes.
+        new("turbo-dork", null, 22, "dropper"),
 
         // Reaper
         new("reaper", null, 15, "dropper"),

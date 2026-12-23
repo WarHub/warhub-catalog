@@ -182,6 +182,7 @@ public static partial class RoleClassifier
         "Monument Pro Acrylic Primer" => Primer,
         "Pro Acryl Spray" => VarnishName().IsMatch(name) ? Varnish : Primer,
         "Pro Acryl Mediums" => VarnishName().IsMatch(name) ? Varnish : Medium,
+        "Pro Acryl Weathering Pigments" => Pigment,
         _ => null,
     };
 

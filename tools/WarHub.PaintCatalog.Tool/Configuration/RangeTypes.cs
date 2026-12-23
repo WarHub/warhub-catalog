@@ -95,11 +95,11 @@ public static partial class RangeTypes
         ("mission-models", "Standard", ["Mission Models"]),
         ("mission-models", "Primer", ["Mission Models Primer"]),
 
-        ("monument-pro-acryl", "Standard", ["AMP Colors", "Monument Pro Acrylic Paints", "Monument Pro Signature Series"]),
+        ("monument-pro-acryl", "Standard", ["AMP Colors", "Monument Pro Acrylic Paints", "Monument Pro Signature Series", "Pro Acryl Expert Acrylics"]),
         ("monument-pro-acryl", "Contrast", ["Pro Acryl 1-Step"]),
         ("monument-pro-acryl", "Primer", ["Monument Pro Acrylic Primer"]),
         ("monument-pro-acryl", "Spray", ["Pro Acryl Spray"]),
-        ("monument-pro-acryl", "Technical", ["Pro Acryl Mediums"]),
+        ("monument-pro-acryl", "Technical", ["Pro Acryl Mediums", "Pro Acryl Weathering Pigments"]),
         ("monument-pro-acryl", "Wash", ["Monument Pro Acrylic Wash"]),
 
         ("mr-hobby", "Standard", ["Acrysion", "Acrysion Classy'n Dressy", "Acrysion Sweets Color", "Aqueous 30 Minutes Sisters Color",
