@@ -1,0 +1,23 @@
+id: ret-sceneryworkshop
+kind: retailer
+strategy: lightspeed
+# A Dutch shop for paints, tools and scenery that states a barcode for nearly everything. Its listing
+# is data, so the whole shop is about forty requests and no product page is read.
+baseUrl: https://www.sceneryworkshop.nl
+scope:
+  listing: /en/collection/
+politeness:
+  # robots.txt asks for two seconds between requests.
+  rps: 0.5
+excludeKeys:
+  # "Surface Primer Skeleton Bone - 18ml - 70627 - Copy" with the number and barcode of 70.613: two
+  # bottles in one article.
+  - '60427352'
+contract:
+  # 85% of the 2,994 articles of tracked makers it listed on 2026-12-23, 99% of them with a barcode.
+  minCount: 2545
+  maxDropPct: 30
+  requiredFieldRates:
+    name: 1.0
+    sku: 0.99
+    ean: 0.9

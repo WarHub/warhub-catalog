@@ -40,6 +40,15 @@ joins:
   # Radaddel tags Army Painter's replacement tips for its paint markers SM8006. The maker's shop sells
   # them as PS6084, and SM8006 nowhere (2026-12-23).
   'ret-radaddel:speedpaint-marker-replacement-tips': army-painter/PS6084
+  # AK numbers its Abteilung 502 thinner AKABT113 on its own site; this shop leaves out the AK (2026-12-23).
+  'ret-sceneryworkshop:108920019': ak-interactive/AKABT113
+  # Four articles with an old barcode and a new one. Radaddel scans the old one and prints no number;
+  # Scenery Workshop prints the number and scans the new one. Same maker, same words on the label
+  # (2026-12-23).
+  'ret-radaddel:landing-gear-wash-30': ak-interactive/AK2029
+  'ret-radaddel:kerosine-leaks-and-stains-15': ak-interactive/AK2039
+  'ret-radaddel:army-painter-wargamer-brush-vehicle-terrain': army-painter/BR7011
+  'ret-radaddel:army-painter-wargamer-masterclass-brush': army-painter/BR7017
   # --- THE TWO ARCHIVE CAPTURES (2026-08-27) ---------------------------------------------------
   # wargameportal.com is an `archive` source, so its rows are point-in-time captures with no
   # barcode. Both captures are recent (archiveTimestamp 2025-05-21 and 2025-10-06) and the site is
@@ -2209,17 +2218,36 @@ preferEans:
   # --- WHAT THE MAKER PRINTS NOW (2026-12-23) ---------------------------------------------------
   # The Army Painter's first cans had a number from the block every shop may use for itself, with the
   # article number inside (`2530151111112` and `2540101130117` are CP3015 and CP3011); the cans that
-  # followed have one from its registered block, 5713799. Shops still list both. Its two dry brushes
-  # had the barcode of a German brush maker before.
+  # followed have one from its registered block, 5713799. Shops still list both. Its brushes had the
+  # barcode of a German brush maker before.
+  army-painter/CP3002: '5713799300217'
   army-painter/CP3004: '5713799300415'
+  army-painter/CP3010: '5713799301016'
   army-painter/CP3011: '5713799301115'
   army-painter/CP3013: '5713799301313'
   army-painter/CP3015: '5713799301511'
+  army-painter/CP3016: '5713799301610'
   army-painter/CP3018: '5713799301818'
+  army-painter/CP3020: '5713799302013'
   army-painter/CP3022: '5713799302211'
   army-painter/CP3027: '5713799302716'
+  army-painter/QS1001: '5713799100114'
+  army-painter/BR7001: '5713799700109'
+  army-painter/BR7002: '5713799700208'
+  army-painter/BR7003: '5713799700307'
+  army-painter/BR7008: '5713799700802'
   army-painter/BR7009: '5713799700901'
   army-painter/BR7010: '5713799701007'
+  army-painter/BR7011: '5713799701106'
+  army-painter/BR7015: '5713799701502'
+  army-painter/BR7016: '5713799701601'
+  army-painter/BR7017: '5713799701700'
+  # Vallejo's numbers are 8429551 and the article number. The other is on Goblin Gaming's listing alone,
+  # and its first digits are not Vallejo's.
+  vallejo/72377: '8429551723770'
+  # Two AK washes with a barcode per printing. The first is the one other shops still scan.
+  ak-interactive/AK2029: '8436535520294'
+  ak-interactive/AK2039: '8436535520393'
   # A book, whose ISBN is also its article number. The other is on Warlord's listing alone.
   dave-taylor-miniatures/9781950423200: '9781950423200'
   # --- THREE TWO-BARCODE PRODUCTS A HUMAN LOOKED AT (2026-09-02) ------------------------------
