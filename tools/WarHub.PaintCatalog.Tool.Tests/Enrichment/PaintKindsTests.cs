@@ -76,6 +76,20 @@ public class PaintKindsTests
         Assert.Equal([("Redrum", "Colorshift", "Metallic"), ("Bullion", "Metallic", "Metallic")], Kinds(archive, harvest));
     }
 
+    /// <summary>A medium, varnish or cleaner has no colour to look up. One that has a swatch keeps it: a varnish can be tinted.</summary>
+    [Fact]
+    public void AnAuxiliaryWithoutASwatch_SaysItIsColourless()
+    {
+        PaintRecord medium = Record("Glaze Medium", "Pro Acryl Mediums") with { Role = RoleClassifier.Medium };
+        PaintRecord bare = medium with { Details = medium.Details with { Hex = "" } };
+        PaintRecord unknown = Record("Panzergrey", "Spray");
+        unknown = unknown with { Details = unknown.Details with { Hex = "" } };
+
+        BrandArchive result = PaintKinds.Apply(Archive("monument-pro-acryl", bare, medium, unknown), new Dictionary<string, HarvestApplier.BrandHarvest>());
+
+        Assert.Equal([true, null, null], result.Paints.Select(p => p.Colourless));
+    }
+
     [Fact]
     public void ARangeTheTableDoesNotName_IsReportedOnce()
     {

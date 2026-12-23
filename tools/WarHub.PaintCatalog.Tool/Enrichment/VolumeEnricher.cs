@@ -4,24 +4,15 @@ using WarHub.PaintCatalog.Tool.Models;
 namespace WarHub.PaintCatalog.Tool.Enrichment;
 
 /// <summary>
-/// Enriches paints with deterministic net-contents data (volume / weight / container).
-///
-/// <see cref="VolumeTable"/> is a per-(brand, set) CONSTANT — a floor, not the truth. It writes
-/// whatever it states, so it must run before any evidence-backed source: <see cref="OverrideApplier"/>
-/// beats it, and a brand built from a roster never runs it (the roster states the manufacturer's
-/// own pot size). Sets whose real pot size varies per paint (Citadel Technical ships at 12, 18 and
-/// 24 ml) cannot be expressed here at all and rely on that.
-///
-/// Since 2026-08-06 a rule may ABSTAIN on any individual field, so the write is no longer
-/// unconditional per field — see <see cref="NetContents"/>. On today's table (38 rules, every one
-/// stating both a volume and a container, none stating a weight) that is a no-op: the fold reduces
-/// to the previous straight assignment for all 7,903 records the table reaches.
+/// Gives a paint the net contents its range has (<see cref="VolumeTable"/>), where the paint does not
+/// state its own. A range's size is a floor, not the truth: a range may hold a 100 ml varnish beside
+/// its 18 ml colours, so a size stated for the paint itself always wins, here (an addition of the
+/// harvest or of overrides.yaml) and after (<see cref="HarvestApplier.ApplyEnrichment"/>,
+/// <see cref="OverrideApplier"/>). A brand built from a roster never comes here: the roster states the
+/// maker's own pot size.
 /// </summary>
 public static class VolumeEnricher
 {
-    /// <summary>
-    /// Returns a new Paint with the net-contents triple folded in from the brand/set lookup.
-    /// </summary>
     public static Paint Enrich(Paint paint, string brandSlug)
     {
         var lookup = VolumeTable.Lookup(brandSlug, paint.Set);
@@ -29,8 +20,8 @@ public static class VolumeEnricher
             return paint;
 
         NetContents.Claim merged = NetContents.Merge(
-            new NetContents.Claim(lookup.Value.VolumeMl, lookup.Value.WeightG, lookup.Value.Packaging),
-            new NetContents.Claim(paint.VolumeMl, paint.WeightG, paint.Packaging));
+            new NetContents.Claim(paint.VolumeMl, paint.WeightG, paint.Packaging),
+            new NetContents.Claim(lookup.Value.VolumeMl, lookup.Value.WeightG, lookup.Value.Packaging));
 
         return paint with
         {

@@ -98,7 +98,7 @@ public static partial class RoleClassifier
 
     private static string? ClassifyByBrand(string brandSlug, string set, string name, string productCode) => brandSlug switch
     {
-        "ak-interactive" => ClassifyAkInteractive(set, name),
+        "ak-interactive" => ClassifyAkInteractive(set, name, productCode),
         "ak-real-color" => ClassifyAkRealColor(name),
         "ammo-mig" => ClassifyAmmo(set, name),
         "army-painter" => ClassifyArmyPainter(set, name),
@@ -107,7 +107,7 @@ public static partial class RoleClassifier
         "green-stuff-world" => ClassifyGreenStuffWorld(set),
         "kimera-kolors" => Colour,
         "mission-models" => set == "Mission Models Primer" ? Primer : null,
-        "monument-pro-acryl" => set == "Monument Pro Acrylic Primer" ? Primer : null,
+        "monument-pro-acryl" => ClassifyMonument(set, name),
         "mr-hobby" => set == "Primary Color Pigments" ? Colour : null,
         "reaper" => set == "Master Series Paints Core Colors Primer" ? Primer : null,
         "scale75" => ClassifyScale75(set, name),
@@ -123,9 +123,14 @@ public static partial class RoleClassifier
     // would say; only a medium name (Figures' `Glaze Medium -90-`) may leave one. Weathering
     // Effects (78 enamel washes, filters and streaking fluids) falls through to the name rules,
     // which catch exactly one: the `Oxidizing Agent`, a catalyst brushed over the Iron and Bronze
-    // Effect paints, colourless and a medium.
-    private static string? ClassifyAkInteractive(string set, string name) => set switch
+    // Effect paints, colourless and a medium. The spray cans say what they are, but for the seven
+    // Wargame cans (AK1052-AK1059), which carry a colour's name and which AK sells for "priming
+    // your miniatures": the undercoats Citadel and Army Painter sell as cans are primers too.
+    private static string? ClassifyAkInteractive(string set, string name, string productCode) => set switch
     {
+        "Abteilung 502 Pigments" => Pigment,
+        "Spray" => VarnishName().IsMatch(name) ? Varnish
+            : PrimerWord().IsMatch(name) || AkWargameSpray().IsMatch(productCode) ? Primer : Colour,
         "Auxiliary (3rd Gen)" => Medium,
         "Primer (3rd Gen)" => VarnishName().IsMatch(name) ? Varnish : Primer,
         "AFV" or "AFV (3rd Gen)" or "Figures" or "Figures (3rd Gen)" or "Air" or "Air (3rd Gen)" or "Naval" or "General"
@@ -148,17 +153,29 @@ public static partial class RoleClassifier
         _ => null,
     };
 
+    // `Pro Acryl Mediums` is Monument's shelf of varnishes and of what goes into a paint, `Pro Acryl
+    // Spray` three primers and a varnish.
+    private static string? ClassifyMonument(string set, string name) => set switch
+    {
+        "Monument Pro Acrylic Primer" => Primer,
+        "Pro Acryl Spray" => VarnishName().IsMatch(name) ? Varnish : Primer,
+        "Pro Acryl Mediums" => VarnishName().IsMatch(name) ? Varnish : Medium,
+        _ => null,
+    };
+
     // Varnishes and mediums sit in almost every Army Painter range (`Warpaints`, `Fanatic`,
     // `Air`, `Wash`, `Primer`, the boxed sets), so the name decides first. `Warpaints Primer` is
     // the Colour Primer spray range -- 29 coloured undercoats -- and its two `Brush-On Primer`
-    // twins live in `Warpaints Fanatic` and `Warpaints Fanatic Wash`. Everything else is a colour:
+    // twins live in `Warpaints Fanatic` and `Warpaints Fanatic Wash`; `GameMaster` is five cans of
+    // Terrain Primer and a sealer. Everything else is a colour:
     // `Fairy Dust`, `Cosmic Dust`, `Howling Sand`, the three `Pigment Toner`s and the whole
     // `D&D Nolzur's Marvelous Pigments` range (41 paints, not one pigment).
     private static string ClassifyArmyPainter(string set, string name)
     {
         if (VarnishName().IsMatch(name)) return Varnish;
         if (MediumName().IsMatch(name)) return Medium;
-        if (set is "Warpaints Primer" or "D&D Nolzur's Marvelous Pigments Primer") return Primer;
+        if (CleanerName().IsMatch(name)) return Cleaner;
+        if (set is "Warpaints Primer" or "D&D Nolzur's Marvelous Pigments Primer" or "GameMaster") return Primer;
         return PrimerWord().IsMatch(name) ? Primer : Colour;
     }
 
@@ -303,7 +320,7 @@ public static partial class RoleClassifier
     /// </summary>
     [GeneratedRegex(
         @"\b(mixing|glaze|gloss|matt|matte|satin|crackle|metal|metallic|wash|contrast|lahmian|speedpaint|transparent|textile|pearl|gel|cell|retarder|thinner|fluid|chipping|airbrush|acrylic|pouring|flow|blending|xpress|clear|pigment|drying|water|effects?|ink|oil|iridescent|glazing|shade|shading|thinning|thickening|extender) medium\b" +
-        @"|^medium (wet|xpress)$|^medium$" +
+        @"|^medium (wet|xpress)$|^medium$|^medium for\b" +
         @"|\bthinner\b|\breducer\b|\bretarder\b|\bflow (improver|aid)\b|\bstabili[sz]er\b|\badditive\b" +
         @"|^(flat|matt|matte|clear|gloss) base( rough| smooth)?$|\bbinder\b|\bliquid mask\b|\bmasking (fluid|sol|liquid)\b" +
         @"|\bdecal (fix|softener|setter|solution)\b|\bfixer\b|\bleveling\b|^oxidi[sz]ing agent$|^wet effects( fluid)?$",
@@ -356,6 +373,10 @@ public static partial class RoleClassifier
     /// <summary>Army Painter only, whose ranges are trusted not to name a colour `Primer`.</summary>
     [GeneratedRegex(@"\bprimer\b", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
     private static partial Regex PrimerWord();
+
+    /// <summary>AK's Wargame Sprays, all with the same text on AK's page. AK1055 is not on it.</summary>
+    [GeneratedRegex(@"^AK105[2-9]$", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
+    private static partial Regex AkWargameSpray();
 
     /// <summary>The six colours of AMMO's Red Primer modulation set, filed under `Primers`.</summary>
     [GeneratedRegex(@"^red primer\s+(base|dark base|light base|high\s*lights?|shadow|shine)\b", RegexOptions.IgnoreCase | RegexOptions.Compiled)]

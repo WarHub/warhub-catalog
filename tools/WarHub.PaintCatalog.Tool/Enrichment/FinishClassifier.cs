@@ -21,6 +21,17 @@ public static partial class FinishClassifier
     private static readonly HashSet<string> SeeThroughRangesWithMetallics = new(StringComparer.OrdinalIgnoreCase)
         { "Speedpaint Set", "Speedpaint Set 2.0", "Quick Gen" };
 
+    /// <summary>
+    /// The ranges whose maker states the sheen where the paints' names do not: AK gives the colours of
+    /// Dual Exo "a satin finish" (its Scenery colours are matte), and Army Painter's Quickshade Dip is
+    /// a tinted varnish that "will leave your miniatures very shiny".
+    /// </summary>
+    private static readonly Dictionary<(string Brand, string Range), string> RangeSheen = new()
+    {
+        [("ak-interactive", "Dual Exo")] = "Satin",
+        [("army-painter", "Quickshade Dip")] = "Gloss",
+    };
+
     private static readonly HashSet<string> SheenVaries = new(StringComparer.Ordinal) { "humbrol", "mr-hobby", "tamiya" };
 
     /// <param name="stated">What the maker says (the harvest): a metallic, not a metallic, or null when it says neither.</param>
@@ -44,6 +55,8 @@ public static partial class FinishClassifier
     {
         if (metallic)
             return "Metallic";
+        if (RangeSheen.TryGetValue((brandSlug, RangeTypes.Clean(range)), out string? sheen))
+            return sheen;
         string words = $"{range} {name}";
         if (Satin().IsMatch(words))
             return "Satin";
@@ -90,7 +103,7 @@ public static partial class FinishClassifier
     [GeneratedRegex(
         @"\b(gold|silver|bronze|copper|brass|steel|iron|chrome|tin|tinplate|platinum|pewter|(dur)?alumini?um|duralumin|titanium|gun ?metal|metal" +
         @"|mithr[ai]l|electrum|bullion|adamantine|chain ?mail|plate ?mail" +
-        @"|leadbelcher|ironbreaker|retributor armour|golden griffon|necron compound|screaming bell|canoptek alloy|sigmarite|golden armour|glittering loot|plate armour)\b" +
+        @"|leadbelcher|ironbreaker|retributor armour|golden griffon|necron compound|screaming bell|canoptek alloy|sigmarite|golden armou?r|auryn|glittering loot|plate armour)\b" +
         @"(?!(\s+\w+)?\s+(gr[ea]y|green|yellow|brown|red|blue|black|white|orange|drab|oxide|chromate|flesh|skin|hue|sand|ochre|earth|verdigris|wash(es)?|ink|primer|legion|tone)\b)",
         RegexOptions.IgnoreCase)]
     private static partial Regex Metal();

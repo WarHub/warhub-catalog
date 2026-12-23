@@ -110,21 +110,29 @@ public class VolumeEnricherTests
         Assert.Equal("dropper", enriched.Packaging);
     }
 
-    // And the new row must not widen AK's default. `Weathering Effects` is the set that would hurt:
-    // it was promoted the same day and deliberately has NO rule, because 0 of its 78 records state
-    // a volume in their name and the mfr-ak-interactive evidence carries no `ml` hint at all -- so
-    // any constant for it would be invented rather than measured.
     [Theory]
-    [InlineData("Weathering Effects")]
-    [InlineData("AFV")]
-    [InlineData("Figures (3rd Gen)")]
-    [InlineData("Standard (3rd Gen)")]
-    public void Enrich_AkInteractive_UnlistedSetsStillGetTheBrandWideDefault(string set)
+    [InlineData("Figures (3rd Gen)", 18, "dropper")]
+    [InlineData("Weathering Effects", 35, "jar")]
+    [InlineData("AFV", 17, "dropper")] // the range before the 3rd Gen, 17 ml
+    public void Enrich_AkInteractive_SizesByRange(string set, double volume, string container)
     {
         Paint enriched = VolumeEnricher.Enrich(MakePaint(set), "ak-interactive");
 
-        Assert.Equal(17, enriched.VolumeMl);
-        Assert.Equal("dropper", enriched.Packaging);
+        Assert.Equal(volume, (double)enriched.VolumeMl!);
+        Assert.Equal(container, enriched.Packaging);
+    }
+
+    // The table gives a range its usual size. A paint that states its own keeps it: AK sells the
+    // Quick Gen medium at 18 ml and at 60 ml.
+    [Fact]
+    public void Enrich_ThePaintsOwnSize_BeatsItsRanges()
+    {
+        Paint paint = MakePaint("Quick Gen") with { VolumeMl = 60, Packaging = "bottle" };
+
+        Paint enriched = VolumeEnricher.Enrich(paint, "ak-interactive");
+
+        Assert.Equal(60, (double)enriched.VolumeMl!);
+        Assert.Equal("bottle", enriched.Packaging);
     }
 
     [Fact]

@@ -800,7 +800,6 @@ internal static class PaintCatalogApp
                 List<string>? retiredIds = PaintIdAssigner.Retire(loaded?.RetiredIds, existing, finalRecords);
                 finalRecords = PaintIdAssigner.AssignMissing(brandSlug, finalRecords, retiredIds);
 
-                violations.AddRange(RoleInvariant.Violations(brandSlug, finalRecords));
                 IReadOnlyList<string> idViolations = IdInvariant.Violations(brandSlug, finalRecords, retiredIds);
                 violations.AddRange(idViolations);
                 idsValid &= idViolations.Count == 0;
@@ -890,7 +889,6 @@ internal static class PaintCatalogApp
                     // this path, so there is nothing to mint or retire afterwards.
                     List<PaintRecord> seeded = PaintIdAssigner.AssignMissing(slug, archived.Paints, archived.RetiredIds);
                     List<PaintRecord> records = FinishArchived(seeded, slug, overridesPath);
-                    violations.AddRange(RoleInvariant.Violations(slug, records));
                     IReadOnlyList<string> idViolations = IdInvariant.Violations(slug, records, archived.RetiredIds);
                     violations.AddRange(idViolations);
                     idsValid &= idViolations.Count == 0;
@@ -925,6 +923,7 @@ internal static class PaintCatalogApp
 
             // WHAT KIND OF PAINT EACH RECORD IS, read off the finished record (PaintKinds).
             archives = [.. archives.Select(a => PaintKinds.Apply(a, harvestData))];
+            violations.AddRange(archives.SelectMany(a => RoleInvariant.Violations(a.BrandSlug, a.Paints)));
             foreach (string note in archives.SelectMany(PaintKinds.UnnamedRanges))
                 Console.WriteLine($"  {note}");
 

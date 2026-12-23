@@ -1,41 +1,18 @@
 # tools/acquisition/tests/test_paint_harvest_contested.py
 """One catalog identity, two store products: `add_enrich` in scripts/gen_paint_harvest.py.
 
-`{Name}|{Set}` is the whole vocabulary a harvest entry has for saying which paint it means, so a
-store that ships two products under one catalog name has no way to file both. Before this change
-`add_enrich` merged them first-wins (`if v not in (None, "") and k not in entry`) and the second
-product's ean, image, price and sku vanished with no record anywhere -- the winner picked by row
-order in observations.jsonl. Baseline measured for THIS change (not supplied by the task brief,
-which quoted only green-stuff-world's 39 discarded rows): running HEAD's generator with HEAD's
-harvest files in place, so the `previous_addition_codes` ratchet sees what HEAD saw, gives 43
-keys claimed more than once and 48 discarded rows -- gsw 34/39, vallejo 4/4, monument 4/4,
-scale75 1/1, and 0/0 for the other five. Regenerate the tree first and monument reads 0/0,
-because its four rows have by then become prior additions; that trap is why the figure is
-written down with its method.
+`{Name}|{Set}` does not name one paint, and there are two ways it goes wrong:
 
-THOSE 43 KEYS ARE TWO DIFFERENT FAILURES and the rule treats them differently:
+- TWO PAINTS, ONE KEY. Vallejo's two Game Color blacks, Mr Hobby's two Light Blues. The product code
+  tells them apart, so each entry is filed under `{Name}|{Set}|{code}`, which is the spelling
+  `HarvestApplier.EntryFor` looks up first. A store product whose code singles out neither is
+  withheld.
+- TWO PRODUCTS, ONE PAINT. Green Stuff World's dipping inks in 17 ml and 60 ml. Either entry could put
+  one bottle's barcode, photo and price on a record that is the other, so both are withheld.
 
-- MODE B, one catalog paint and N store products (gsw 34, monument 4, scale75 1). The entry
-  would put one product's data on a different product's paint. Refused, mirroring
-  `HarvestApplier.ApplyEnrichment`, which meets the collision from the other side (one entry, N
-  paints) and declines: "guessing which of two paints a photo belongs to is worse than leaving
-  both blank" (HarvestApplier.cs:183).
-- MODE A, one catalog KEY over N catalog PAINTS, each store product naming its own by sku
-  (vallejo 4, all of vallejo's). The C# disambiguates an ambiguous key by `entry.Sku`, so the
-  one entry `enrich` can hold lands on the correct pot. First-wins is KEPT: refusing would cost
-  four correct imageUrls and prevent nothing, since mfr-vallejo quotes no ean and no price.
-
-Classes here follow that plus the two bridge-side halves:
-
-- DETECTION AND REFUSAL, in `add_enrich`, shared by every bridge including the five with no
-  contested key today -- and the Mode A / Mode B split, which needs the `Catalog`.
-- DISAMBIGUATION, where a bridge holds evidence that settles it: bridge_monument's code-first
-  two-pass. Refusal is the floor, not the goal -- monument's four keys are all settled, and three
-  of them flip to a different SKU, EAN, photo and price than first-wins chose.
-- ROUTING, where nothing settles it: bridge_gsw must send the refused rows to `candidates`
-  EXPLICITLY. Its `suffix_match` returning None falls through to the additions branch, so a
-  refusal expressed as "no match" would MINT a paint per refused row (73 of them) instead of
-  reporting a collision.
+Around that rule stand the two bridges that settle a collision themselves: bridge_monument matches by
+code before it matches by name, and bridge_gsw routes its refused rows to `candidates`, because there
+a missing match would fall through to the additions and mint a paint.
 
 Imported by path: the bridge scripts are not part of the installed package (they run standalone
 under `uv run --with pyyaml`), same as test_paint_harvest_gate.py.
@@ -192,25 +169,29 @@ def _catalog(tmp_path: Path, slug: str, paints: list[dict]):
 class TestTheTwoModes:
     """Same collision at the key, opposite verdicts, decided by the CATALOG."""
 
-    def test_mode_a_two_real_paints_each_named_by_its_own_sku_keeps_first_wins(
-        self, evidence, tmp_path: Path
-    ) -> None:
-        """Vallejo's four, in miniature. 72.051 and 72.094 are two DIFFERENT Game Color blacks
-        that happen to share a name, and each store row's sku is one of their product codes.
-        `HarvestApplier.ApplyEnrichment` routes an ambiguous key by `entry.Sku`, so the entry
-        that is carried lands on the correct pot -- one paint enriched, one not, nothing wrong
-        anywhere. Refusing would have cost a correct photo to prevent nothing.
-        """
-        catalog = _catalog(tmp_path, "vallejo", [
-            {"name": "Black", "productCode": "72.051", "details": {"set": "Game Color"}},
-            {"name": "Black", "productCode": "72.094", "details": {"set": "Game Color"}},
-        ])
-        out = harvest.BrandHarvest(catalog)
+    BLACKS = [
+        {"name": "Black", "productCode": "72.051", "details": {"set": "Game Color"}},
+        {"name": "Black", "productCode": "72.094", "details": {"set": "Game Color"}},
+    ]
+
+    def test_two_paints_under_one_name_each_get_the_entry_of_their_code(self, evidence, tmp_path: Path) -> None:
+        out = harvest.BrandHarvest(_catalog(tmp_path, "vallejo", self.BLACKS))
         assert out.add_enrich("Black|Game Color", sku="72.051", imageUrl="a") is True
         assert out.add_enrich("Black|Game Color", sku="72.094", imageUrl="b") is True
-        assert out.enrich == {"Black|Game Color": {"sku": "72.051", "imageUrl": "a"}}
+        assert out.enrich == {
+            "Black|Game Color|72.051": {"sku": "72.051", "imageUrl": "a"},
+            "Black|Game Color|72.094": {"sku": "72.094", "imageUrl": "b"},
+        }
         assert out.contested == {}
-        assert out.to_yaml().get("candidates") is None
+
+    def test_the_bridge_can_say_how_the_catalog_spells_the_code(self, evidence, tmp_path: Path) -> None:
+        """The shop prints `C20`, the catalog holds `20`."""
+        out = harvest.BrandHarvest(_catalog(tmp_path, "mr-hobby", [
+            {"name": "Light Blue", "productCode": "20", "details": {"set": "Mr Color"}},
+            {"name": "Light Blue", "productCode": "323", "details": {"set": "Mr Color"}},
+        ]))
+        assert out.add_enrich("Light Blue|Mr Color", code="20", sku="C20", ean="4973028535792") is True
+        assert out.enrich == {"Light Blue|Mr Color|20": {"sku": "C20", "ean": "4973028535792"}}
 
     def test_mode_b_one_paint_two_products_is_refused(self, evidence, tmp_path: Path) -> None:
         """scale75's Titanium Grey: ONE `Titanium Grey|Artist Range` record, carrying no
@@ -234,37 +215,24 @@ class TestTheTwoModes:
         assert out.enrich == {}
         assert list(out.contested) == ["Titanium Grey|Artist Range"]
 
-    def test_an_ambiguous_key_whose_skus_do_not_name_the_paints_is_still_refused(
-        self, evidence, tmp_path: Path
-    ) -> None:
-        """The trap in the middle. The key is ambiguous, so `Catalog.pins` says yes to a
-        non-blank sku -- but neither sku is either paint's productCode, so nothing routes and
-        both entries would land by name. `Catalog.owner`, not `pins`, is the test.
-        """
-        catalog = _catalog(tmp_path, "vallejo", [
-            {"name": "Black", "productCode": "72.051", "details": {"set": "Game Color"}},
-            {"name": "Black", "productCode": "72.094", "details": {"set": "Game Color"}},
-        ])
-        out = harvest.BrandHarvest(catalog)
-        assert out.add_enrich("Black|Game Color", sku="STORE-1") is True
-        assert out.add_enrich("Black|Game Color", sku="STORE-2") is False
-        assert out.enrich == {}
+    def test_a_code_that_singles_out_neither_paint_is_refused(self, evidence, tmp_path: Path) -> None:
+        """And the refusal costs the two paints that are told apart nothing."""
+        out = harvest.BrandHarvest(_catalog(tmp_path, "vallejo", self.BLACKS))
+        assert out.add_enrich("Black|Game Color", sku="72.999", sourceUrl="u", source="s") is False
+        assert out.add_enrich("Black|Game Color", sku="72.051", imageUrl="a") is True
+        assert list(out.enrich) == ["Black|Game Color|72.051"]
+        assert out.to_yaml()["candidates"] == [
+            {"name": "Black", "sku": "72.999", "url": "u", "source": "s",
+             "reason": "contested identity (Black|Game Color) -- several paints share it and this "
+                       "code singles out none of them"}]
 
-    def test_a_third_claim_can_turn_mode_a_into_mode_b(self, evidence, tmp_path: Path) -> None:
-        """Mode A is not a latch. Two rivals that route cleanly stay merged; a third product
-        that names neither paint makes the whole key unroutable, and the entry already filed
-        has to come back out."""
-        catalog = _catalog(tmp_path, "vallejo", [
-            {"name": "Black", "productCode": "72.051", "details": {"set": "Game Color"}},
-            {"name": "Black", "productCode": "72.094", "details": {"set": "Game Color"}},
-        ])
-        out = harvest.BrandHarvest(catalog)
-        out.add_enrich("Black|Game Color", sku="72.051", imageUrl="a")
-        out.add_enrich("Black|Game Color", sku="72.094", imageUrl="b")
-        assert out.enrich != {}
-        assert out.add_enrich("Black|Game Color", sku="72.999", imageUrl="c") is False
+    def test_two_products_under_one_paints_code_are_refused(self, evidence, tmp_path: Path) -> None:
+        """The second rule applies to a coded key as it does to a plain one."""
+        out = harvest.BrandHarvest(_catalog(tmp_path, "vallejo", self.BLACKS))
+        out.add_enrich("Black|Game Color", code="72.051", sku="72.051", imageUrl="17 ml")
+        assert out.add_enrich("Black|Game Color", code="72.051", sku="72.051-60", imageUrl="60 ml") is False
         assert out.enrich == {}
-        assert len(out.contested["Black|Game Color"]) == 3
+        assert list(out.contested) == ["Black|Game Color|72.051"]
 
     def test_with_no_catalog_every_rival_claim_is_refused(self) -> None:
         """The default a bare `BrandHarvest()` gets. Mode A is a claim ABOUT THE CATALOG, so
@@ -275,17 +243,11 @@ class TestTheTwoModes:
         assert out.add_enrich("Black|Game Color", sku="72.094") is False
         assert out.enrich == {}
 
-    def test_the_committed_vallejo_entries_are_not_withheld(self) -> None:
-        """The regression this mode split exists to prevent, on the committed file: all four of
-        vallejo's double-claimed keys keep an entry, and none is reported as contested."""
-        data = _committed("vallejo")
-        enrich = data.get("enrich") or {}
-        for key in ("Black|Game Color", "Green Grey|Model Color", "Grey|Mecha Color",
-                    "Red|Model Air"):
-            assert key in enrich, f"{key} withheld -- mode A regressed"
-            assert enrich[key].get("imageUrl"), f"{key} carries no imageUrl"
-        assert [c for c in (data.get("candidates") or [])
-                if str(c.get("reason", "")).startswith(CONTESTED)] == []
+    def test_the_committed_vallejo_paints_that_share_a_name_all_have_their_photo(self) -> None:
+        enrich = _committed("vallejo").get("enrich") or {}
+        for key in ("Black|Game Color|72.051", "Black|Game Color|72.094",
+                    "Green Grey|Model Color|70.886", "Green Grey|Model Color|70.971"):
+            assert enrich[key].get("imageUrl"), key
 
 
 # --- disambiguation: monument's code-first two-pass -------------------------------------------
@@ -457,28 +419,13 @@ def test_a_refused_gsw_row_is_never_also_published() -> None:
 
 
 def test_no_bridge_lets_a_contested_key_leave_in_silence() -> None:
-    """Whatever a bridge does about a collision, the file must still say it happened.
+    """Whatever a bridge does about a collision, the file must still say it happened: a key
+    `add_enrich` withheld is absent from `enrich` and present in the candidates.
 
-    Runs all nine bridges against the committed evidence: a key `add_enrich` withheld must be
-    absent from `enrich` AND present in the emitted candidates.
-
-    THE POPULATION IS ZERO AS OF 2026-08-14, and the loop above is therefore vacuous today. It was
-    ONE key -- scale75's `Titanium Grey|Artist Range`, the only Mode B collision no bridge resolved
-    for itself (monument settles its four by code, gsw routes its 31 by hand, and vallejo's four
-    are Mode A and are not withheld at all). It went away because the collision was never really a
-    routing problem: SW-40's own Warfront home was spelled `Titanium Gray`, so the in-set match
-    missed it and the brand-wide fallback delivered it to the Artist Range record instead. A
-    `name:` override in data/paints/overrides.yaml corrects the spelling, both skus then match
-    in-set, and the two claims land on two different keys. Nothing was minted and no bridge
-    changed -- see `bridge_scale75`'s docstring, which used to argue the contest was not settleable
-    and now records why that was wrong.
-
-    SO WHY KEEP IT. The census below is the tripwire: a new contested key trips it and forces a
-    human to look, which is exactly the moment the loop's two assertions stop being vacuous and
-    start doing their job. Zero is a real, defensible steady state rather than an absence of
-    coverage -- the MECHANISM is exercised synthetically by `TestContestedKeys` and
-    `test_mode_b_one_paint_two_products_is_refused` above, on a catalog those tests build
-    themselves, so nothing here depends on the committed data still containing a collision.
+    The census is a tripwire. One key is withheld today: Vallejo's Viking Grey 72.483 is recorded
+    twice under one code (two formulas, see PaintBuilder.cs), so its page cannot say which of the two
+    it shows. A new one is a finding. Look whether the loser's real home is in the catalog under a
+    spelling the join cannot see, as scale75's Titanium Grey was, or whether a paint is missing.
     """
     if not (REPO_ROOT / "data/evidence/products").exists():
         pytest.skip("no repo data directory found (package built/tested outside the monorepo)")
@@ -491,37 +438,19 @@ def test_no_bridge_lets_a_contested_key_leave_in_silence() -> None:
             withheld.append((slug, key))
             assert key not in (data.get("enrich") or {}), f"{slug}: {key} withheld yet emitted"
             assert any(key in reason for reason in reasons), f"{slug}: {key} vanished silently"
-    assert withheld == [], (
-        "a bridge now withholds a contested key that was not withheld before. The invariant above "
-        "still passed, so it is being REPORTED correctly and nothing is leaving in silence -- but "
-        "the population is deliberately zero (see this test's docstring), so a new one is a "
-        f"finding, not a fluctuation. Check whether the loser's real home already exists in the "
-        f"catalog under a spelling the join cannot see, as scale75's did. {withheld}"
-    )
+    assert withheld == [("vallejo", "Viking Grey|Xpress Color Intense")]
 
 
-    def test_a_mode_a_rival_cannot_blank_fill_the_winners_entry(
-        self, evidence, tmp_path: Path
-    ) -> None:
-        """Mode A carries ONE entry, so every field in it must come off ONE product.
+def test_every_row_a_bridge_is_given_is_accounted_for() -> None:
+    """A row that becomes neither an entry nor an addition is reported with its reason.
 
-        `HarvestApplier.ApplyEnrichment` routes the entry to whichever paint its own `sku` names.
-        If a rival -- a DIFFERENT store product -- could fill fields the winner left blank, the
-        published entry would carry one product's sku beside another's ean and price, and the C#
-        would land the pair on the paint the sku names. That is Mode B's corruption, narrowed to
-        blank fields.
-
-        Zero occurrences on today's data (all 8 vallejo Mode-A claims carry only an imageUrl), so
-        this pins the rule rather than a symptom.
-        """
-        catalog = _catalog(tmp_path, "vallejo", [
-            {"name": "Black", "productCode": "72.051", "details": {"set": "Game Color"}},
-            {"name": "Black", "productCode": "72.094", "details": {"set": "Game Color"}},
-        ])
-        out = harvest.BrandHarvest(catalog)
-        assert out.add_enrich("Black|Game Color", sku="72.051", imageUrl="first.jpg") is True
-        assert out.add_enrich("Black|Game Color", sku="72.094", imageUrl="second.jpg",
-                              ean="1234567890128", priceEur=9.99) is True
-        assert out.contested == {}
-        entry = out.enrich["Black|Game Color"]
-        assert entry == {"sku": "72.051", "imageUrl": "first.jpg"}, entry
+    Skipping one without a word is how 200 AK paints and all of Army Painter's Historical range
+    stayed out of the archive unnoticed. p3 is left out because its source is a store of products,
+    where the paints are the exception.
+    """
+    if not (REPO_ROOT / "data/evidence/products").exists():
+        pytest.skip("no repo data directory found (package built/tested outside the monorepo)")
+    silent = {slug: [(source, row.get("sku"), row.get("name")) for source, row in rows[:5]]
+              for slug, bridge in harvest.BRIDGES.items() if slug != "p3"
+              if (rows := bridge().unreported())}
+    assert silent == {}

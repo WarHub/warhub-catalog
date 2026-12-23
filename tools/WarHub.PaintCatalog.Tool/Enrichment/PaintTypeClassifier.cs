@@ -19,8 +19,8 @@ public static partial class PaintTypeClassifier
     {
         if (!string.IsNullOrWhiteSpace(stated))
             return stated;
-        if (range == "John Blanche Masterclass" && MasterclassTypes.TryGetValue(name, out string? listed))
-            return listed;
+        if (TypesByRange.TryGetValue(range, out Dictionary<string, string>? listed) && listed.TryGetValue(name, out string? kind))
+            return kind;
         string type = RangeTypes.Lookup(brandSlug, range) ?? RangeTypes.Guess(range);
         // GW's shelves are its own words for its paints. Foundation was four things, so there the
         // name does decide.
@@ -35,6 +35,9 @@ public static partial class PaintTypeClassifier
         if (role == RoleClassifier.Varnish)
             return "Varnish";
         if (role != RoleClassifier.Colour || metallic)
+            return type;
+        // An oil is titled with its pigment and what modellers use it for: `Burnt Umber/Brown Wash`.
+        if (range == "Abteilung 502 Oils")
             return type;
         // The gloss black under a chrome is sold with the metallics.
         if (type == "Metallic")
@@ -64,17 +67,29 @@ public static partial class PaintTypeClassifier
         : null;
 
     /// <summary>
-    /// Army Painter's four John Blanche sets mix kinds under one label, and the bottles' names do not
-    /// tell which is which (`Grimdark Shadow` is a wash, `Bloodmoon Red` a Speedpaint). The rest of
-    /// each set is plain colour, or a metallic by name. From the contents Miniature Market lists for
-    /// volumes 1 to 4 (TAPWP8079, TAPWP8080, TAPWP8109, TAPWP8110), read on 2026-12-23.
+    /// The paints of Army Painter's mixed ranges that are not plain colours. Their names do not tell:
+    /// `Grimdark Shadow` is a wash, `Bloodmoon Red` a Speedpaint, `Black Tone` the old Dark Tone wash.
+    /// The rest of each range is plain colour, or a metallic by name.
+    ///
+    /// Masterclass: the contents Miniature Market lists for John Blanche volumes 1 to 4 (TAPWP8079,
+    /// TAPWP8080, TAPWP8109, TAPWP8110). Historical: Tale of Painters' review of the sets, 14 colours,
+    /// four washes, a steel and a rust effect in each, and `Soft Tone`, the wash of that name in every
+    /// other range. Read on 2026-12-23.
     /// </summary>
-    private static readonly Dictionary<string, string> MasterclassTypes = new(StringComparer.OrdinalIgnoreCase)
+    private static readonly Dictionary<string, Dictionary<string, string>> TypesByRange = new(StringComparer.Ordinal)
     {
-        ["Warm Skin Shade"] = "Wash", ["Grimdark Shadow"] = "Wash", ["Bloodmoon Red"] = "Contrast",
-        ["Voodoo Shade"] = "Wash", ["Turnbull Turquoise"] = "Contrast", ["Grim Rust"] = "Technical",
-        ["Pine Hollow Shade"] = "Wash", ["Nightroot Shade"] = "Wash",
-        ["Grove Hollow Shade"] = "Wash", ["Vineroot Shade"] = "Wash",
+        ["John Blanche Masterclass"] = new(StringComparer.OrdinalIgnoreCase)
+        {
+            ["Warm Skin Shade"] = "Wash", ["Grimdark Shadow"] = "Wash", ["Bloodmoon Red"] = "Contrast",
+            ["Voodoo Shade"] = "Wash", ["Turnbull Turquoise"] = "Contrast", ["Grim Rust"] = "Technical",
+            ["Pine Hollow Shade"] = "Wash", ["Nightroot Shade"] = "Wash",
+            ["Grove Hollow Shade"] = "Wash", ["Vineroot Shade"] = "Wash",
+        },
+        ["Warpaints Historical"] = new(StringComparer.OrdinalIgnoreCase)
+        {
+            ["Black Tone"] = "Wash", ["Brown Tone"] = "Wash", ["Military Shade"] = "Wash",
+            ["Warm Skin Tone"] = "Wash", ["Soft Tone"] = "Wash", ["Rust"] = "Technical",
+        },
     };
 
     /// <summary>`Black Wash`, `Wash For Wood`, `Leather &amp; Metal Washes Shade`, and AK's enamel filters (`Neutral Grey Filter`), washes thinned further.</summary>

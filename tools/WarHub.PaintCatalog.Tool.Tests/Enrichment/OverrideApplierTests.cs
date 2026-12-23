@@ -704,6 +704,31 @@ public class OverrideApplierTests
     /// The vocabulary is closed, and the file is hand-edited: a misspelled role must stop the
     /// run rather than publish. Bind() would otherwise accept any string.
     /// </summary>
+    /// <summary>Monument's AdeptiCon paints reach the tool filed with its primers. Corrected to their own range they are colours.</summary>
+    [Fact]
+    public void Apply_ThatMovesAPaint_ReadsItsRoleAgain()
+    {
+        string path = Path.GetTempFileName();
+        File.WriteAllText(path, """
+            monument-pro-acryl:
+              Red Oxide|Monument Pro Acrylic Primer:
+                set: Monument Pro Signature Series
+              PRIME Black|Monument Pro Acrylic Primer:
+                ean: '655368004032'
+            """);
+        try
+        {
+            Paint[] paints = [.. new[] { "Red Oxide", "PRIME Black" }.Select(name => new Paint
+            {
+                Name = name, Set = "Monument Pro Acrylic Primer", R = 1, G = 1, B = 1, Hex = "#010101", Role = RoleClassifier.Primer,
+            })];
+
+            Assert.Equal([RoleClassifier.Colour, RoleClassifier.Primer],
+                OverrideApplier.Apply(paints, "monument-pro-acryl", path).Select(p => p.Role));
+        }
+        finally { File.Delete(path); }
+    }
+
     [Fact]
     public void Apply_RoleOutsideTheVocabulary_FailsTheRun()
     {

@@ -17,10 +17,11 @@ namespace WarHub.PaintCatalog.Tool.Enrichment;
 ///   Additions carry no colour (manufacturers don't publish hex): Hex is empty and R/G/B zero
 ///   until an override or a later swatch-extraction pass fills them — empty-hex paints are
 ///   excluded from equivalence matching (they would otherwise read as pure black).
-/// - `enrich`: exact "{Name}|{Set}" identities matched at generation time (fuzzy logic lives
-///   in Python, once). Fills ONLY a blank Ean/ImageUrl: ProductCode and Hex are part of the
-///   identity key and are never touched,
-///   even though the harvest file records the store SKU for audit.
+/// - `enrich`: exact identities matched at generation time (fuzzy logic lives in Python, once):
+///   "{Name}|{Set}", or "{Name}|{Set}|{Code}" where two paints share a name and a set. Fills a
+///   blank Ean, ImageUrl or price, and replaces a size with the one the maker states.
+///   ProductCode and Hex are part of the identity key and are never touched, even though the
+///   harvest file records the store SKU for audit.
 /// </summary>
 public static class HarvestApplier
 {
@@ -51,6 +52,10 @@ public static class HarvestApplier
         public string? Type { get; set; }
         /// <summary>Whether the maker says this is a metallic; absent when it says neither.</summary>
         public bool? Metallic { get; set; }
+        /// <summary>The net content the maker states for this paint. It beats <see cref="Configuration.VolumeTable"/>, which knows only the range.</summary>
+        public int? VolumeMl { get; set; }
+        /// <summary>What the paint comes in, where the range's container is not this one's.</summary>
+        public string? Container { get; set; }
     }
 
     public sealed class HarvestAddition
@@ -70,6 +75,10 @@ public static class HarvestApplier
         public string? Type { get; set; }
         /// <inheritdoc cref="HarvestEntry.Metallic"/>
         public bool? Metallic { get; set; }
+        /// <inheritdoc cref="HarvestEntry.VolumeMl"/>
+        public int? VolumeMl { get; set; }
+        /// <inheritdoc cref="HarvestEntry.Container"/>
+        public string? Container { get; set; }
     }
 
     public sealed class BrandHarvest
@@ -156,6 +165,8 @@ public static class HarvestApplier
                 PriceUsd = addition.PriceUsd,
                 PriceEur = addition.PriceEur,
                 PriceCad = addition.PriceCad,
+                VolumeMl = addition.VolumeMl,
+                Packaging = string.IsNullOrWhiteSpace(addition.Container) ? null : addition.Container,
             });
         }
 
@@ -178,9 +189,8 @@ public static class HarvestApplier
 
     /// <summary>
     /// The kinds the harvest states for <paramref name="records"/>: an addition's for the record
-    /// with its name, set and code, an enrich entry's for the one record its key names. A key two
-    /// records answer to is settled by the entry's sku, as in <see cref="ApplyEnrichment"/>, and left
-    /// alone when that does not settle it.
+    /// with its name, set and code, an enrich entry's for the one record it names
+    /// (<see cref="EntryFor"/>).
     /// </summary>
     public static StatedKinds StatedKindsOf(
         string brandSlug, IReadOnlyList<PaintRecord> records, IReadOnlyDictionary<string, BrandHarvest> harvests)
@@ -190,28 +200,48 @@ public static class HarvestApplier
             return stated;
 
         ILookup<string, PaintRecord> byKey = records.ToLookup(r => $"{r.Name}|{r.Details.Set}", StringComparer.OrdinalIgnoreCase);
-        foreach ((string key, HarvestEntry entry) in harvest.Enrich ?? [])
+        if (harvest.Enrich is { Count: > 0 } enrich)
         {
-            List<PaintRecord> named = [.. byKey[key]];
-            if (named.Count > 1)
-                named = [.. named.Where(r => IsCode(r, entry.Sku))];
-            if (named.Count == 1)
-                stated.Add(named[0], entry.Type, entry.Metallic);
+            foreach (PaintRecord record in records)
+            {
+                List<string?> codes = [.. byKey[$"{record.Name}|{record.Details.Set}"].Select(r => r.ProductCode)];
+                if (EntryFor(enrich, record.Name, record.Details.Set, record.ProductCode, codes) is { } entry)
+                    stated.Add(record, entry.Type, entry.Metallic);
+            }
         }
         foreach (HarvestAddition addition in harvest.Additions ?? [])
         {
-            foreach (PaintRecord record in byKey[$"{addition.Name}|{addition.Set}"].Where(r => IsCode(r, addition.ProductCode)))
+            foreach (PaintRecord record in byKey[$"{addition.Name}|{addition.Set}"].Where(r => SameCode(r.ProductCode, addition.ProductCode)))
                 stated.Add(record, addition.Type, addition.Metallic);
         }
         return stated;
-
-        static bool IsCode(PaintRecord record, string? code) =>
-            string.Equals(record.ProductCode ?? "", code ?? "", StringComparison.OrdinalIgnoreCase);
     }
 
     /// <summary>
-    /// Fills blank Ean/ImageUrl from harvest enrichment entries (exact "{Name}|{Set}" lookup).
-    /// Runs before OverrideApplier so a manual override still wins.
+    /// The entry that names this one paint, or null. A name and a set may belong to several paints
+    /// (Vallejo's two Game Color `Black`s, 72.051 and 72.094), so there the code decides: the one in
+    /// the key, or else the entry's sku. An entry that still names more than one paint is left out,
+    /// because it would put one bottle's barcode and photo on another.
+    /// </summary>
+    /// <param name="codes">The codes of every paint with this name and set, this one's included.</param>
+    private static HarvestEntry? EntryFor(
+        Dictionary<string, HarvestEntry> enrich, string name, string set, string? code, IReadOnlyCollection<string?> codes)
+    {
+        if (codes.Count > 1 && codes.Count(c => SameCode(c, code)) != 1)
+            return null;
+        if (!string.IsNullOrWhiteSpace(code) && enrich.TryGetValue($"{name}|{set}|{code}", out HarvestEntry? own))
+            return own;
+        return enrich.TryGetValue($"{name}|{set}", out HarvestEntry? entry)
+            && (codes.Count <= 1 || (!string.IsNullOrWhiteSpace(code) && SameCode(code, entry.Sku)))
+                ? entry : null;
+    }
+
+    private static bool SameCode(string? a, string? b) => string.Equals(a ?? "", b ?? "", StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// Fills blank Ean/ImageUrl/prices from the harvest's enrich entries, and takes the size the
+    /// maker states over the one the paint has. Runs before OverrideApplier so a manual override
+    /// still wins.
     /// </summary>
     public static IReadOnlyList<Paint> ApplyEnrichment(
         IReadOnlyList<Paint> paints,
@@ -224,49 +254,27 @@ public static class HarvestApplier
             return paints;
         }
 
-        // `{Name}|{Set}` is NOT unique -- paint identity is `set|name|productCode|hex`, so a brand
-        // can ship two paints differing only by code or colour. Applying a keyed entry to every
-        // match therefore copies ONE product's barcode and photo onto BOTH. Measured 2026-08-01:
-        // 71 ambiguous keys across 8 brands, 35 of them enriched today, every one putting a single
-        // store photo on two genuinely different Vallejo paints (e.g. Bloody Red|Game Air 72.710
-        // #CD3230 and 76.010 #D41C1C).
-        //
-        // The entry's own `sku` resolves it -- all 917 Vallejo enrich entries carry one, and it is
-        // the product code of the exact paint the generator matched. So an ambiguous key is
-        // disambiguated rather than dropped, and only when the sku picks out exactly one paint.
-        // Anything still ambiguous is skipped: guessing which of two paints a photo belongs to is
-        // worse than leaving both blank.
-        var ambiguous = paints.GroupBy(p => $"{p.Name}|{p.Set}", StringComparer.Ordinal)
-            .Where(g => g.Count() > 1)
-            .ToDictionary(g => g.Key, g => g.ToList(), StringComparer.Ordinal);
+        ILookup<string, string?> codes = paints.ToLookup(p => $"{p.Name}|{p.Set}", p => p.ProductCode, StringComparer.Ordinal);
 
         return paints.Select(p =>
         {
-            string key = $"{p.Name}|{p.Set}";
-            if (!enrich.TryGetValue(key, out HarvestEntry? entry))
+            if (EntryFor(enrich, p.Name, p.Set, p.ProductCode, [.. codes[$"{p.Name}|{p.Set}"]]) is not { } entry)
                 return p;
 
-            if (ambiguous.TryGetValue(key, out List<Paint>? rivals))
-            {
-                var owner = rivals
-                    .Where(r => !string.IsNullOrWhiteSpace(entry.Sku)
-                                && string.Equals(r.ProductCode, entry.Sku, StringComparison.OrdinalIgnoreCase))
-                    .ToList();
-                if (owner.Count != 1 || !ReferenceEquals(owner[0], p))
-                    return p;
-            }
-
+            NetContents.Claim size = NetContents.Merge(
+                new NetContents.Claim(entry.VolumeMl, null, entry.Container),
+                new NetContents.Claim(p.VolumeMl, p.WeightG, p.Packaging));
             return p with
             {
                 Ean = p.Ean ?? (string.IsNullOrWhiteSpace(entry.Ean) ? null : entry.Ean),
                 ImageUrl = p.ImageUrl ?? (string.IsNullOrWhiteSpace(entry.ImageUrl) ? null : entry.ImageUrl),
-                // Blank-fill, matching Ean: a hand override in overrides.yaml still wins. The
-                // ambiguous-key skip above already protects these for free -- it drops the whole
-                // entry, so a contested key never lands a price on the wrong paint either.
                 PriceGbp = p.PriceGbp ?? entry.PriceGbp,
                 PriceUsd = p.PriceUsd ?? entry.PriceUsd,
                 PriceEur = p.PriceEur ?? entry.PriceEur,
                 PriceCad = p.PriceCad ?? entry.PriceCad,
+                VolumeMl = size.VolumeMl,
+                WeightG = size.WeightG,
+                Packaging = size.Container,
             };
         }).ToList();
     }

@@ -50,10 +50,10 @@ public static class VolumeTable
         new("vallejo", ["Metal Color"], 32, "dropper"),
         new("vallejo", ["True Metallic Metal"], 18, "dropper"),
         new("vallejo", ["Pigment FX"], 30, "jar"),
-        // AK promoted ranges (2026-07-24): Quick Gen bottles are 18 ml ("79 COLORS + 1 MEDIUM
-        // 18ML" full-range listing); Color Punch ships in the standard 3rd-gen 17 ml dropper.
-        new("ak-interactive", ["Quick Gen"], 18, "dropper"),
-        new("ak-interactive", ["Color Punch (3rd Gen)"], 17, "dropper"),
+        // AK prints "18ml" on the page of every 3rd Gen colour it lists (482 of 482, 2026-12-23). The
+        // harvest carries that; these rows are for the paints its shop no longer lists.
+        new("ak-interactive", ["AFV (3rd Gen)", "Air (3rd Gen)", "Auxiliary (3rd Gen)", "Color Punch (3rd Gen)", "Figures (3rd Gen)",
+            "Ink (3rd Gen)", "Intense (3rd Gen)", "Metallic (3rd Gen)", "Pastel (3rd Gen)", "Primer (3rd Gen)", "Standard (3rd Gen)", "Quick Gen"], 18, "dropper"),
         // Xtreme Metal, promoted 2026-08-09 with no rule, so all 23 records took the brand-wide
         // 17 ml below while their own committed NAME said 30 -- `Xtreme Metal Aluminium 30ml`
         // published as `volumeMl: 17`. Measured 2026-08-11: 23 of 23 names state a volume, all 23
@@ -63,19 +63,19 @@ public static class VolumeTable
         // `dropper` restates what all 23 already carry, so it asserts nothing new; writing null
         // would CLEAR the container on 23 records, a different change than the one intended.
         new("ak-interactive", ["Xtreme Metal"], 30, "dropper"),
-        // NO ROW FOR "Weathering Effects", the other set promoted the same day, and the absence is
-        // deliberate. Its 78 records state a volume nowhere: 0 of 78 names carry an ml token, and
-        // the mfr-ak-interactive observations expose only {category, categorySlugs, description}
-        // -- there is no `ml` hint for the bridge to read, unlike mfr-greenstuffworld. A constant
-        // here would be the speculative row the VolumeRule docstring forbids; those records keep
-        // the brand-wide default until a source states otherwise, per the Dipping Inks precedent.
+        // The enamel washes, filters, streaks and deposits come in 35 ml jars. AK's page gives no
+        // size; the shops do (AK012, AK045, AK046 and the box AK064, "3x 35ml enamel", 2026-12-23).
+        // The panel liners state their own 30 ml, and the three acrylic effects are in overrides.yaml.
+        new("ak-interactive", ["Weathering Effects"], 35, "jar"),
         new("vallejo", ["Liquid Gold"], 35, "dropper"),
         new("vallejo", ["Premium Airbrush Color"], 60, "dropper"),
         new("vallejo", ["Hobby Paint"], 18, "dropper"),
         new("vallejo", ["Arte Deco"], 60, "dropper"),
 
         // Army Painter
-        new("army-painter", ["Warpaints", "Warpaints Fanatic", "Speedpaint", "Washes"], 18, "dropper"),
+        new("army-painter", ["Warpaints", "Warpaints Fanatic", "Warpaints Historical", "John Blanche Masterclass", "Speedpaint", "Washes"], 18, "dropper"),
+        new("army-painter", ["GameMaster"], 300, "spray"),
+        new("army-painter", ["Quickshade Dip"], 250, "tin"),
 
         // AK Interactive
         new("ak-interactive", null, 17, "dropper"),

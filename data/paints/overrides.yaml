@@ -778,6 +778,13 @@ aliases:
     # reconciler mints a hexless twin and leaves the coloured record standing beside it --
     # measured on the first attempt: +94 records, every varnish in the archive twice.
     Monument Pro Acrylic Paints|Metallic Medium|033|: Monument Pro Acrylic Paints|Metallic Medium|033|#D3D4CC
+    # Paired with the `set:` overrides in this brand's section below.
+    Monument Pro Signature Series|AdeptiCon Spray-Team Red Oxide|S37|#863531: Monument Pro Acrylic Primer|AdeptiCon Spray-Team Red Oxide|S37|#863531
+    Monument Pro Signature Series|AdeptiCon Spray-Team Orange Oxide|S38|#804C31: Monument Pro Acrylic Primer|AdeptiCon Spray-Team Orange Oxide|S38|#804C31
+    Monument Pro Signature Series|AdeptiCon Spray-Team Satin Black|S39|#131212: Monument Pro Acrylic Primer|AdeptiCon Spray-Team Satin Black|S39|#131212
+    Monument Pro Signature Series|AdeptiCon Spray-Team Drab Brown|S40|#4E3E28: Monument Pro Acrylic Primer|AdeptiCon Spray-Team Drab Brown|S40|#4E3E28
+    Monument Pro Signature Series|AdeptiCon Spray-Team Bright Shadow Flesh|S41|#F79B7D: Monument Pro Acrylic Primer|AdeptiCon Spray-Team Bright Shadow Flesh|S41|#F79B7D
+    Monument Pro Signature Series|AdeptiCon Spray-Team Magnesium|S42|#463D2F: Monument Pro Acrylic Primer|AdeptiCon Spray-Team Magnesium|S42|#463D2F
   mission-models:
     # Paired with the `colourless: true` assertions in this brand's section below. Clearing a
     # stand-in hex MOVES the identity (`set|name|productCode|hex`), so without these the
@@ -2376,6 +2383,20 @@ ak-interactive:
   Varnish Satin|Primer (3rd Gen):
     colourless: true   # cleared #F5F6F8
 
+  # The acrylic effects among the enamel jars come in droppers: 35 ml of the two metals, 18 ml of
+  # their catalyst (below), as the shops that sell them print (read on 2026-12-23).
+  Iron Effect|Weathering Effects:
+    volumeMl: 35
+    packaging: dropper
+  Bronze Effect|Weathering Effects:
+    volumeMl: 35
+    packaging: dropper
+
+  # AK's page titles the can "PANZERGREY DUNKEL GRAB COLOR SPRAY", a slip for Dunkelgrau, the
+  # German name of the same colour. Its text and the shops that sell it (AK1027) say Panzergrey.
+  Panzergrey Dunkel Grab|Spray:
+    name: Panzergrey
+
   # --- the role invariant (2026-09-02): a medium must say it has no colour ---------------------
   # AK11268 is the catalyst brushed over the Iron Effect and Bronze Effect paints (AK11266/7) to
   # oxidise them -- a clear liquid, diluted with water, that deposits nothing of its own. The
@@ -2383,6 +2404,8 @@ ak-interactive:
   # already, so no alias: the identity does not move.
   Oxidizing Agent|Weathering Effects:
     colourless: true
+    volumeMl: 18
+    packaging: dropper
 
 ak-real-color:
   # --- colourless utility products (2026-08-13) ---
@@ -2413,6 +2436,22 @@ mission-models:
     colourless: true   # cleared #FFFFFF
 
 monument-pro-acryl:
+  # --- the AdeptiCon set is paint, not primer (2026-12-23) ---
+  # Arcturus files S37-S42 with the PRIME primers, by the name of the "Spray-Team" they were made
+  # with. Monument sells them as Signature Series paint singles, S42 among its metallics, and the
+  # shops list the box (MPA-SET-ACON) as Signature Series set 7, "six 22ml bottles of paint".
+  AdeptiCon Spray-Team Red Oxide|Monument Pro Acrylic Primer:
+    set: Monument Pro Signature Series
+  AdeptiCon Spray-Team Orange Oxide|Monument Pro Acrylic Primer:
+    set: Monument Pro Signature Series
+  AdeptiCon Spray-Team Satin Black|Monument Pro Acrylic Primer:
+    set: Monument Pro Signature Series
+  AdeptiCon Spray-Team Drab Brown|Monument Pro Acrylic Primer:
+    set: Monument Pro Signature Series
+  AdeptiCon Spray-Team Bright Shadow Flesh|Monument Pro Acrylic Primer:
+    set: Monument Pro Signature Series
+  AdeptiCon Spray-Team Magnesium|Monument Pro Acrylic Primer:
+    set: Monument Pro Signature Series
   # --- colourless utility products (2026-08-13) ---
   Metallic Medium|Monument Pro Acrylic Paints:
     colourless: true   # cleared #D3D4CC
