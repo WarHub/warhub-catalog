@@ -159,6 +159,8 @@ Hand-authored files hold the decisions: `data/catalog/matches.yaml`, `overrides.
   before relying on one.
 - On Windows, write files with `newline="\n"`. `.gitattributes` normalises line endings on
   commit, but a CRLF working copy shows a whole-file diff.
-- The catalog has no external consumers yet. Rework a stage rather than add a special case, and
-  do not count changed output as a cost in itself. OBJECTIVES still binds: never drop evidence or
-  a published barcode.
+- Other projects read the published files, some of them daily: see
+  [docs/consumers.md](docs/consumers.md) before changing a published field, an id or
+  `schemaVersion`. Inside the pipeline there is nobody to stay compatible with, so rework a stage
+  rather than add a special case, and do not count changed output as a cost in itself. OBJECTIVES
+  still binds: never drop evidence or a published barcode.

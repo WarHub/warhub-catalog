@@ -26,11 +26,9 @@ says what replaced it. Re-home a barcode before retracting whatever held it. The
 contract: it is what a consumer stores and scans, and the guard refuses to let one vanish. A PAINT
 ID is one too: stored in the paint archive and published verbatim, it does not change when the
 paint is renamed, re-coded or re-coloured, and an id that leaves the catalog is never reused. A
-product id is not yet one — the catalog has no external consumers, and an id whose code half was
-a retailer's spelling of the maker's code is renamed to the maker's spelling rather than kept.
-When consumers exist, a product id rename needs an `aliases` entry and a publisher redirect, and
-this sentence changes.
-— `README.md`; `report --ean-guard`, which attests a confirmed primary `ean` or any
+product id is not one: it is built from the maker's code, and moves when a product filed under its
+name gets its code. The readers we know of store the code or the barcode.
+— `README.md`; `docs/consumers.md`; `report --ean-guard`, which attests a confirmed primary `ean` or any
 `additionalEans` entry; `tools/WarHub.CatalogStore/PaintIds.cs`, and `Reconcile/PaintIdAssigner.cs`
 and `Reconcile/IdInvariant.cs` in the paint tool, which assign and check stored paint ids;
 `matches.yaml` `aliases`, which records a product rename for the pointers inside the repository
@@ -62,6 +60,6 @@ policy, not as taste.
 
 **Open — not settled by anything in this repo:**
 
-- Who are the priority consumers?
+- Which of the readers in `docs/consumers.md` come first when they want different things?
 - What counts as good coverage, and for which catalog?
 - Which catalog leads when the two compete for effort?
