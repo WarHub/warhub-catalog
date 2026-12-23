@@ -1,0 +1,42 @@
+id: mfr-tamiya
+kind: manufacturer
+# Feeds the PAINT catalog: gen_paint_harvest.py projects these observations onto data/paints/.
+catalog: paints
+strategy: tamiya
+baseUrl: https://www.tamiya.com
+scope:
+  manufacturer: Tamiya
+  # The lists of /english/products/list.html that hold paint, read off the site's own menu on
+  # 2026-12-23. Left out: 504001 "Tamiya Color for Brushes & Airbrushes", which repeats the acrylic
+  # and enamel colours under one article for both sizes (`00X20`), and the lists of cement, tools and
+  # airbrushes. The whole of 5040 "Paints" and 5010 "Finishing Materials" was read once beside them and
+  # held no other paint.
+  categories:
+    - { id: 504005, label: Lacquer Paint }
+    - { id: 504009, label: Acrylic Paint }
+    - { id: 504010, label: Acrylic Paint Mini }
+    - { id: 504020, label: Enamel Paint }
+    - { id: 504030, label: Spray }
+    - { id: 504050, label: Aircraft }
+    - { id: 504060, label: Polycarbonate }
+    - { id: 504080, label: Paint Markers }
+    - { id: 504100, label: Painting & Finishing Limited Edition }
+    - { id: 7020, label: Decoration }
+    - { id: 501020, label: Crafting & Preparation }
+    - { id: 501060, label: Painting & Finishing }
+    - { id: 501070, label: Weathering & Accents }
+    - { id: 501080, label: Scenery }
+    - { id: 501900, label: Other }
+politeness:
+  # The site has no robots.txt (404) and serves the bot UA. 43 pages, so a minute and a half.
+  rps: 0.5
+contract:
+  # 663 items on 2026-12-23.
+  minCount: 560
+  maxDropPct: 30
+  requiredFieldRates:
+    name: 1.0
+    sku: 1.0
+    imageUrl: 0.95
+# No crossoverToProducts: the weathering palettes and paint markers are not sold as sets of paint,
+# and the harvest lists them among its candidates.

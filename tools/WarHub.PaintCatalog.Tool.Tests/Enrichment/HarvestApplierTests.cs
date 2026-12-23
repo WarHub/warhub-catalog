@@ -311,4 +311,43 @@ public class HarvestApplierTests
             HarvestApplier.FillCodes(paints, "brand", harvests).Select(p => p.ProductCode));
         Assert.Same(paints, HarvestApplier.FillCodes(paints, "other", harvests));
     }
+
+    [Fact]
+    public void An_article_number_is_a_sku_and_a_second_barcode_stays_beside_the_first()
+    {
+        string dir = WriteHarvestDir("""
+            tamiya:
+              enrich:
+                "Flat black|Acrylics Mini Flat":
+                  sku: XF-1
+                  itemNumber: "81701"
+                  ean: "4950344995684"
+                  additionalEans: ["4950344069507"]
+              additions:
+              - name: Flat black
+                set: Acrylics Flat
+                productCode: XF-1
+                itemNumber: "81301"
+                ean: "49376210"
+            """, "tamiya.yaml");
+        try
+        {
+            var harvests = HarvestApplier.Load(dir);
+            Paint[] archive = [new Paint { Name = "Flat black", Set = "Acrylics Mini Flat", ProductCode = "XF-1", R = 43, G = 43, B = 43, Hex = "#2B2B2B" }];
+            IReadOnlyList<Paint> result = HarvestApplier.AppendAdditions(
+                HarvestApplier.ApplyEnrichment(archive, "tamiya", harvests), "tamiya", harvests);
+
+            Paint mini = result.Single(p => p.Set == "Acrylics Mini Flat");
+            Assert.Equal("XF-1", mini.ProductCode);
+            Assert.Equal("81701", Assert.Single(mini.Skus!).Code);
+            Assert.Equal("4950344995684", mini.Ean);
+            Assert.Equal(["4950344069507"], mini.AdditionalEans);
+
+            Paint jar = result.Single(p => p.Set == "Acrylics Flat");
+            Assert.Equal("81301", Assert.Single(jar.Skus!).Code);
+            Assert.Equal("49376210", jar.Ean); // 8 digits, as printed
+            Assert.Null(jar.AdditionalEans);
+        }
+        finally { Directory.Delete(dir, recursive: true); }
+    }
 }

@@ -88,11 +88,11 @@
         },
         "container": { "type": "string" },
         "productCode": { "type": "string" },
-        "ean": { "type": "string" },
-        "additionalEans": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "ean": { "type": "string", "description": "The barcode as printed on the pot: EAN-13, UPC-A (12 digits) or EAN-8." },
+        "additionalEans": { "type": "array", "description": "Other barcodes the same pot has carried.", "items": { "type": "string" }, "minItems": 1 },
         "skus": {
           "type": "array",
-          "description": "The trade codes this release has been sold under -- regional variants and re-codes of the same pot -- ordered by code. Every SKU barcode is also `ean` or one of `additionalEans`, which is what barcode lookups read.",
+          "description": "The trade codes this release has been sold under -- regional variants and re-codes of the same pot -- ordered by code; or the maker's article number, where `productCode` is a colour number several paints share. Every SKU barcode is also `ean` or one of `additionalEans`, which is what barcode lookups read.",
           "items": { "$ref": "#/$defs/sku" },
           "minItems": 1
         },

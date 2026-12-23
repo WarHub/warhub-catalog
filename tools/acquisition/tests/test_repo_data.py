@@ -369,6 +369,7 @@ SOURCES_WITHOUT_A_CROSSOVER_BLOCK = [
     # Each records the measurement on its own descriptor; asserted here so a future block cannot
     # be added to one of them without someone deleting this line and reading why.
     "mfr-turbodork",  # 4 title hits, all junk: a display rack + three "_R" retailer trade packs
+    "mfr-tamiya",  # one row per jar or can; its weathering palettes and markers are not sets of paint
     "mfr-mr-hobby",  # SERIES-level evidence: `sku` is a range string ("C1~C189"), not an identity
     "mfr-vallejo",  # the closed site: its evidence holds no boxes, and mfr-vallejo-shop crosses them
     "mfr-gw-webstore-paints",  # single pots only: GW files its paint sets as productType:boxedSet
@@ -821,29 +822,34 @@ def test_every_name_or_set_override_lands_as_a_rename_and_not_as_a_split() -> No
         archive_path = REPO_DATA / "paints/brands" / f"{brand_slug}.yaml"
         if not archive_path.exists():
             continue
-        live = {
-            (_normalize(str((record.get("details") or {}).get("set") or "")),
-             _normalize(str(record.get("name") or "")))
-            for record in (read_yaml(archive_path) or {}).get("paints") or []
-        }
-        # (old set, old name) -> (new set, new name), as the brand's aliases state the move.
+        # Each record under (set, name) and under (set, name, code): a key may carry the code, and
+        # does where one name belongs to two paints.
+        live = set()
+        for record in (read_yaml(archive_path) or {}).get("paints") or []:
+            named = (_normalize(str((record.get("details") or {}).get("set") or "")), _normalize(str(record.get("name") or "")))
+            live |= {named, (*named, _normalize(str(record.get("productCode") or "")))}
+        # (old set, old name) -> (new set, new name), as the brand's aliases state the move, and the
+        # same with the codes.
         moves = set()
         for new_key, old_key in (aliases.get(brand_slug) or {}).items():
             new_parts = [_normalize(part) for part in str(new_key).split("|")]
             old_parts = [_normalize(part) for part in str(old_key).split("|")]
             if len(new_parts) == 4 and len(old_parts) == 4:
                 moves.add((old_parts[0], old_parts[1], new_parts[0], new_parts[1]))
+                moves.add((*old_parts[:3], *new_parts[:3]))
 
         for key, fields in entries.items():
             if not isinstance(fields, dict) or not ({"name", "set"} & set(fields)):
                 continue
-            # The override key is `{Name}|{Set}` and stays the spelling the BASE emits.
-            base_name, _, base_set = str(key).partition("|")
-            base = (_normalize(base_set), _normalize(base_name))
-            corrected = (
-                _normalize(str(fields.get("set", base_set))),
-                _normalize(str(fields.get("name", base_name))),
-            )
+            # The override key is `{Name}|{Set}` or `{Name}|{Set}|{ProductCode}` and stays the
+            # spelling the BASE emits.
+            base_name, base_set, *base_code = str(key).split("|")
+            base = tuple(map(_normalize, (base_set, base_name, *base_code)))
+            corrected = tuple(map(_normalize, (
+                str(fields.get("set", base_set)),
+                str(fields.get("name", base_name)),
+                *(str(fields.get("productCode", code)) for code in base_code),
+            )))
             if corrected == base:
                 continue  # only capitals or spacing change: the same identity, so nothing moves
             where = (brand_slug, str(key), "|".join(corrected))

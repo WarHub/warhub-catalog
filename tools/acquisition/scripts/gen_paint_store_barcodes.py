@@ -62,29 +62,31 @@ def scan_shopify(client: PoliteClient, store: dict) -> tuple[list[dict], int]:
 
     Two passes because Shopify only exposes `barcode` on the .js detail: the listing pass is
     cheap and decides which handles are worth a detail request (vendor + product_type filters),
-    so the expensive pass runs over paints only.
+    so the expensive pass runs over paints only. A store whose paints sit in collections of their own
+    names them (`collections`), and only those are listed.
     """
     base = store["baseUrl"].rstrip("/")
     vendors = {v.casefold() for v in (store.get("vendors") or [])}
     types = store.get("includeTypes")
-    listed: list[dict] = []
+    paths = [f"/collections/{c}/products.json" for c in store.get("collections") or []] or ["/products.json"]
+    listed: dict[str, dict] = {}
     scanned = 0
-    for page in range(1, MAX_PAGES + 1):
-        payload = client.get_json("/products.json", params={"limit": PAGE_LIMIT, "page": page})
-        products = (payload or {}).get("products") or []
-        if not products:
-            break
-        scanned += len(products)
-        for product in products:
-            if vendors and (product.get("vendor") or "").casefold() not in vendors:
-                continue
-            if types is not None and product.get("product_type") not in types:
-                continue
-            listed.append(product)
+    for path in paths:
+        for page in range(1, MAX_PAGES + 1):
+            payload = client.get_json(path, params={"limit": PAGE_LIMIT, "page": page})
+            products = (payload or {}).get("products") or []
+            if not products:
+                break
+            scanned += len(products)
+            for product in products:
+                if vendors and (product.get("vendor") or "").casefold() not in vendors:
+                    continue
+                if types is not None and product.get("product_type") not in types:
+                    continue
+                listed.setdefault(product.get("handle"), product)
 
     rows: list[dict] = []
-    for product in listed:
-        handle = product.get("handle")
+    for handle, product in listed.items():
         detail = client.get_json(f"/products/{handle}.js") or {}
         for variant in detail.get("variants") or []:
             sku = str(variant.get("sku") or "").strip()
@@ -116,7 +118,9 @@ def main() -> None:
         if brands and slug not in brands:
             continue
         stores_meta: dict[str, dict] = {}
-        seen: dict[str, dict] = {}  # sku -> row; first store in config order wins
+        # The first store to state a barcode for an article is its source. A second store may state
+        # another one: the maker gives an article a new barcode now and then, and both stay on sale.
+        seen: dict[tuple[str, str], dict] = {}
         for store in brand_cfg.get("stores") or []:
             # Two clients on purpose, same as acquire.runner: the first is a bare probe used
             # ONLY to fetch robots.txt (checking robots against the robots.txt fetch would be
@@ -136,8 +140,8 @@ def main() -> None:
             rows, scanned = SCANNERS[store.get("platform", "shopify")](client, store)
             added = 0
             for row in rows:
-                if row["sku"] not in seen:
-                    seen[row["sku"]] = row
+                if (row["sku"], row["ean"]) not in seen:
+                    seen[row["sku"], row["ean"]] = row
                     added += 1
             stores_meta[store["id"]] = {
                 "baseUrl": store["baseUrl"],
@@ -154,7 +158,7 @@ def main() -> None:
         data = {
             slug: {
                 "stores": stores_meta,
-                "items": [seen[sku] for sku in sorted(seen)],
+                "items": [seen[key] for key in sorted(seen)],
             }
         }
         content = (

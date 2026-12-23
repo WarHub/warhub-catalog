@@ -26,3 +26,21 @@ mr-hobby:
       # Vallejo, ... -- scope to the brand, then to paints, before spending detail requests.
       vendors: [Mr. Hobby]
       includeTypes: [Paint]
+
+tamiya:
+  # tamiya.com lists every paint by its item number and prints no barcode.
+  stores:
+    - id: aztoyhobby
+      platform: shopify
+      baseUrl: https://aztoyhobby.com
+      # At one request a second it began to answer 429 on 2026-12-23.
+      rps: 0.4
+      vendors: [Tamiya]
+      includeTypes: [Paint]
+    # Read for the 10 ml acrylics the first store does not stock.
+    - id: centralhobbies
+      platform: shopify
+      baseUrl: https://www.centralhobbies.com
+      rps: 0.4
+      collections: [tamiya-acrylic-bottle-paint, tamiya-panel-liner-and-accent-enamels, tamiya-primers, tamiya-spray-lacquer-paint]
+      vendors: [TAMIYA, TAMYIA]

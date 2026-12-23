@@ -109,6 +109,9 @@ public static partial class RoleClassifier
         "mission-models" => set == "Mission Models Primer" ? Primer : null,
         "monument-pro-acryl" => ClassifyMonument(set, name),
         "mr-hobby" => ClassifyMrHobby(set, name),
+        "tamiya" => set is "Primer" or "Primer Spray" ? Primer
+            : set == "Diorama Texture Paint" ? Texture
+            : name == "Chipping liquid" ? Medium : null,
         "reaper" => set == "Master Series Paints Core Colors Primer" ? Primer : null,
         "scale75" => ClassifyScale75(set, name),
         "vallejo" => ClassifyVallejo(set, name, productCode),

@@ -111,6 +111,9 @@ Every document carries a self-describing envelope plus its payload:
   settles into recesses has no single colour, so its `gradient` gives the colours GW's own tile
   runs through. GW draws some of them much paler than the pot, and the tile of a Shade shows the
   formula of 2022 while its `hex` comes from a chart of the one before. The schema lists every field.
+  Tamiya's `productCode` is a colour number that several of its paints share (XF-1 is a jar of 23 ml,
+  one of 10 ml and an enamel), so its `skus` holds the article number of each. A paint's `ean` is the
+  number printed on the pot: 13 digits, 12 on some American paints, 8 on the smallest jars.
 
 - **Set contents**: `{ <productId>: { name, contentSkusFrom, members: [{ paintId, ref, quantity?, resolvedBy?, statedName? }], unresolved?: [{ ref, reason }] } }`
   — keyed by product id, so a consumer holding a product does one lookup. `paintId` is attached
