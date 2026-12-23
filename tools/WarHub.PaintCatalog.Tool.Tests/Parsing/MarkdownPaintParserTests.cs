@@ -113,7 +113,7 @@ public class MarkdownPaintParserTests
             |French Green  2|AK4055|Warfront  Range|48|51|42|`#30332A`|
             """;
 
-        Paint paint = Assert.Single(MarkdownPaintParser.Parse(content));
+        var paint = Assert.Single(MarkdownPaintParser.Parse(content));
 
         Assert.Equal("French Green 2", paint.Name);
         Assert.Equal("Warfront Range", paint.Set);
