@@ -131,6 +131,10 @@ public class RosterCliTests
             Assert.Equal(("Red", "Black"), (citadelBaal.Details.ColourFamily, citadelBlack.Details.ColourFamily));
             Assert.Equal("#231F20", warhammerBlack.Details.Hex);
 
+            // A resized pot keeps its chart colour, and the relabel of the new size takes it from there.
+            Assert.All([nuln24, nuln18, nulnRelabel], r => Assert.Equal((nuln24.Details.Hex, null), (r.Details.Hex, r.Details.HexBasis)));
+            Assert.NotEqual("", nuln24.Details.Hex);
+
             // Tone Pro: groups and tones, a gw-tile hex by release key, the Tech Pro mediums.
             PaintRecord gnarlwood1 = ByRelease(warhammer, "gw:20-021/tone-pro/12ml");
             Assert.Equal(("Gnarlwood 1", "Tone Pro", "Gnarlwood", 1), (gnarlwood1.Name, gnarlwood1.Details.Set, gnarlwood1.Details.ColourGroup, gnarlwood1.Details.Tone));

@@ -1,7 +1,7 @@
 thresholds:
   close: 5
   substitute: 10
-totalEntries: 8446
+totalEntries: 8458
 equivalences:
 - source:
     brand: AK Interactive
@@ -118653,8 +118653,112 @@ equivalences:
 - source:
     brand: Citadel Colour
     brandSlug: citadel-colour
+    name: Carroburg Crimson
+    productCode: '99189953016'
+    set: Shade
+    hex: '#BE80A4'
+  matches:
+  - paint:
+      brand: Army Painter
+      brandSlug: army-painter
+      name: Fey Pink
+      set: Warpaints Air
+      hex: '#C384A6'
+    deltaE: 1.51
+    tier: close
+  - paint:
+      brand: Reaper
+      brandSlug: reaper
+      name: Braaaains Pink
+      productCode: '9281'
+      set: Master Series Paints Core Colors
+      hex: '#C881A3'
+    deltaE: 2.43
+    tier: close
+  - paint:
+      brand: Vallejo
+      brandSlug: vallejo
+      name: Squid Pink
+      productCode: '76.013'
+      set: Game Air
+      hex: '#C778A5'
+    deltaE: 3.14
+    tier: close
+  - paint:
+      brand: Green Stuff World
+      brandSlug: green-stuff-world
+      name: Violet 240ml
+      productCode: '5670'
+      set: Flexible
+      hex: '#C48CB0'
+    deltaE: 3.53
+    tier: close
+  - paint:
+      brand: Foundry
+      brandSlug: foundry
+      name: Wine Stain Red Light
+      productCode: 17C
+      set: Foundry Paint System
+      hex: '#BE7995'
+    deltaE: 3.84
+    tier: close
+- source:
+    brand: Citadel Colour
+    brandSlug: citadel-colour
     name: Nuln Oil
     productCode: '99189953048'
+    set: Shade
+    hex: '#9E9A98'
+  matches:
+  - paint:
+      brand: Scale75
+      brandSlug: scale75
+      name: Burnished Steel
+      productCode: SDP-106
+      set: Drop & Paint
+      hex: '#A2A09F'
+    deltaE: 2.05
+    tier: close
+  - paint:
+      brand: Warcolours
+      brandSlug: warcolours
+      name: Metallic Silver
+      set: Metallic paints
+      hex: '#979797'
+    deltaE: 2.45
+    tier: close
+  - paint:
+      brand: Reaper
+      brandSlug: reaper
+      name: Crusader Silver
+      productCode: '89550'
+      set: Master Series Paints Pathfinder
+      hex: '#9F9F9F'
+    deltaE: 2.52
+    tier: close
+  - paint:
+      brand: Warhammer Colour
+      brandSlug: warhammer-colour
+      name: Leadbelcher
+      productCode: '99189950292'
+      set: Base
+      hex: '#969696'
+    deltaE: 2.62
+    tier: close
+  - paint:
+      brand: Vallejo
+      brandSlug: vallejo
+      name: Silver
+      productCode: '77.724'
+      set: Metal Color
+      hex: '#A0A0A0'
+    deltaE: 2.7
+    tier: close
+- source:
+    brand: Citadel Colour
+    brandSlug: citadel-colour
+    name: Nuln Oil
+    productCode: '99189953017'
     set: Shade
     hex: '#9E9A98'
   matches:
@@ -118757,6 +118861,58 @@ equivalences:
 - source:
     brand: Citadel Colour
     brandSlug: citadel-colour
+    name: Agrax Earthshade
+    productCode: '99189953018'
+    set: Shade
+    hex: '#A99D8D'
+  matches:
+  - paint:
+      brand: Foundry
+      brandSlug: foundry
+      name: British Equipment Tan Light
+      productCode: 89C
+      set: Foundry Paint System
+      hex: '#AA9C87'
+    deltaE: 1.97
+    tier: close
+  - paint:
+      brand: Vallejo
+      brandSlug: vallejo
+      name: US Army Tank Crew Highlights
+      productCode: '70.322'
+      set: Panzer Aces
+      hex: '#A99A85'
+    deltaE: 2.2
+    tier: close
+  - paint:
+      brand: Warcolours
+      brandSlug: warcolours
+      name: Warm Grey 2
+      set: Layer paints
+      hex: '#AAA295'
+    deltaE: 2.39
+    tier: close
+  - paint:
+      brand: AK Interactive
+      brandSlug: ak-interactive
+      name: RAL 7027 Grau
+      productCode: AK701
+      set: AFV
+      hex: '#ACA08A'
+    deltaE: 2.65
+    tier: close
+  - paint:
+      brand: AK Real Color
+      brandSlug: ak-real-color
+      name: Libyan Army Desert Grey
+      productCode: RC103
+      set: Real Colors - AFV
+      hex: '#B4A796'
+    deltaE: 3.07
+    tier: close
+- source:
+    brand: Citadel Colour
+    brandSlug: citadel-colour
     name: Druchii Violet
     productCode: '99189953057'
     set: Shade
@@ -118808,8 +118964,112 @@ equivalences:
 - source:
     brand: Citadel Colour
     brandSlug: citadel-colour
+    name: Druchii Violet
+    productCode: '99189953019'
+    set: Shade
+    hex: '#8F6592'
+  matches:
+  - paint:
+      brand: Turbo Dork
+      brandSlug: turbo-dork
+      name: Dark Ritual
+      productCode: TDK015274_1
+      set: Turbo Dork
+      hex: '#836888'
+    deltaE: 4.57
+    tier: close
+  - paint:
+      brand: Two Thin Coats
+      brandSlug: two-thin-coats
+      name: Spectral Purple
+      set: Acrylic
+      hex: '#995B9C'
+    deltaE: 4.95
+    tier: close
+  - paint:
+      brand: Army Painter
+      brandSlug: army-painter
+      name: Coven Purple
+      set: Warpaints Air
+      hex: '#7B5A85'
+    deltaE: 5.58
+    tier: substitute
+  - paint:
+      brand: Vallejo
+      brandSlug: vallejo
+      name: Amethyst Purple
+      productCode: '77.128'
+      set: True Metallic Metal
+      hex: '#9560A6'
+    deltaE: 5.63
+    tier: substitute
+  - paint:
+      brand: AK Interactive
+      brandSlug: ak-interactive
+      name: Blue Violet
+      productCode: AK11070
+      set: Standard (3rd Gen)
+      hex: '#886DA4'
+    deltaE: 5.84
+    tier: substitute
+- source:
+    brand: Citadel Colour
+    brandSlug: citadel-colour
     name: Drakenhof Nightshade
     productCode: '99189953053'
+    set: Shade
+    hex: '#A1A5AF'
+  matches:
+  - paint:
+      brand: Mr Hobby
+      brandSlug: mr-hobby
+      name: IJN Hull Color/Maizuru
+      productCode: '603'
+      set: Mr Color
+      hex: '#A0A3AC'
+    deltaE: 0.79
+    tier: close
+  - paint:
+      brand: AMMO by Mig Jimenez
+      brandSlug: ammo-mig
+      name: Grey Shine
+      productCode: AMIG0911
+      set: Acrylics
+      hex: '#A2A5AC'
+    deltaE: 1.4
+    tier: close
+  - paint:
+      brand: Vallejo
+      brandSlug: vallejo
+      name: Silver
+      productCode: '28.021'
+      set: Hobby Paint
+      hex: '#A6AAB3'
+    deltaE: 1.53
+    tier: close
+  - paint:
+      brand: Mission Models
+      brandSlug: mission-models
+      name: High Low Visibility Grey FS (595)  FS 36373
+      productCode: MMP-117
+      set: Mission Models
+      hex: '#A2A9B3'
+    deltaE: 1.78
+    tier: close
+  - paint:
+      brand: Scale75
+      brandSlug: scale75
+      name: Steel
+      productCode: SDP-107
+      set: Drop & Paint
+      hex: '#A0A3A9'
+    deltaE: 2
+    tier: close
+- source:
+    brand: Citadel Colour
+    brandSlug: citadel-colour
+    name: Drakenhof Nightshade
+    productCode: '99189953020'
     set: Shade
     hex: '#A1A5AF'
   matches:
@@ -118914,6 +119174,59 @@ equivalences:
 - source:
     brand: Citadel Colour
     brandSlug: citadel-colour
+    name: Casandora Yellow
+    productCode: '99189953021'
+    set: Shade
+    hex: '#F5CC92'
+  matches:
+  - paint:
+      brand: Tamiya
+      brandSlug: tamiya
+      name: Flat flesh
+      productCode: LP-66
+      set: Lacquer Paint
+      hex: '#FACC8E'
+    deltaE: 1.36
+    tier: close
+  - paint:
+      brand: AK Interactive
+      brandSlug: ak-interactive
+      name: Usmc Sand Fs 33711
+      productCode: AK11871
+      set: Air (3rd Gen)
+      hex: '#F8D092'
+    deltaE: 1.37
+    tier: close
+  - paint:
+      brand: Foundry
+      brandSlug: foundry
+      name: Buff Leather Light
+      productCode: 7C
+      set: Foundry Paint System
+      hex: '#F6CD8D'
+    deltaE: 1.39
+    tier: close
+  - paint:
+      brand: Reaper
+      brandSlug: reaper
+      name: Golden Highlight
+      productCode: '9093'
+      set: Master Series Paints Core Colors
+      hex: '#F2CE9A'
+    deltaE: 1.66
+    tier: close
+  - paint:
+      brand: AK Real Color
+      brandSlug: ak-real-color
+      name: Elfenbein – Ivory RAL 1001 (interior Color)
+      productCode: RC046
+      set: Real Colors - AFV
+      hex: '#EBC691'
+    deltaE: 2.03
+    tier: close
+- source:
+    brand: Citadel Colour
+    brandSlug: citadel-colour
     name: Biel-Tan Green
     productCode: '99189953051'
     set: Shade
@@ -118964,8 +119277,110 @@ equivalences:
 - source:
     brand: Citadel Colour
     brandSlug: citadel-colour
+    name: Biel-Tan Green
+    productCode: '99189953022'
+    set: Shade
+    hex: '#7DA57A'
+  matches:
+  - paint:
+      brand: Coat D'Armes
+      brandSlug: coat-darmes
+      name: Super Wash Green
+      productCode: '170'
+      set: Fantasy Range
+      hex: '#81AB7B'
+    deltaE: 2.05
+    tier: close
+  - paint:
+      brand: Turbo Dork
+      brandSlug: turbo-dork
+      name: Gordian Knot
+      set: Turbo Dork
+      hex: '#7BAA78'
+    deltaE: 2.22
+    tier: close
+  - paint:
+      brand: Foundry
+      brandSlug: foundry
+      name: Russian Gun Apple Green Light
+      productCode: 110C
+      set: Foundry Paint System
+      hex: '#72A27A'
+    deltaE: 2.38
+    tier: close
+  - paint:
+      brand: Green Stuff World
+      brandSlug: green-stuff-world
+      name: Gorgon Dark Green
+      set: Intensity Ink
+      hex: '#6EA87F'
+    deltaE: 3.61
+    tier: close
+  - paint:
+      brand: Two Thin Coats
+      brandSlug: two-thin-coats
+      name: Orc Hide
+      set: Acrylic
+      hex: '#7B9B6A'
+    deltaE: 3.98
+    tier: close
+- source:
+    brand: Citadel Colour
+    brandSlug: citadel-colour
     name: Fuegan Orange
     productCode: '99189953059'
+    set: Shade
+    hex: '#BB7648'
+  matches:
+  - paint:
+      brand: AK Interactive
+      brandSlug: ak-interactive
+      name: Light Rust
+      productCode: AK706
+      set: General
+      hex: '#BE7845'
+    deltaE: 1.46
+    tier: close
+  - paint:
+      brand: Foundry
+      brandSlug: foundry
+      name: German Oak Leaf Orange Shade
+      productCode: 86A
+      set: Foundry Paint System
+      hex: '#BB7C51'
+    deltaE: 2.05
+    tier: close
+  - paint:
+      brand: Two Thin Coats
+      brandSlug: two-thin-coats
+      name: Dry Rust Brown
+      set: Acrylic
+      hex: '#BA7740'
+    deltaE: 2.61
+    tier: close
+  - paint:
+      brand: P3 (Privateer Press)
+      brandSlug: p3
+      name: Copper Penny
+      productCode: SFP3-N240-S
+      set: P3 Paints
+      hex: '#B0754C'
+    deltaE: 2.62
+    tier: close
+  - paint:
+      brand: Green Stuff World
+      brandSlug: green-stuff-world
+      name: Brown 240ml
+      productCode: '5672'
+      set: Flexible
+      hex: '#BC7E58'
+    deltaE: 3.17
+    tier: close
+- source:
+    brand: Citadel Colour
+    brandSlug: citadel-colour
+    name: Fuegan Orange
+    productCode: '99189953023'
     set: Shade
     hex: '#BB7648'
   matches:
@@ -119068,8 +119483,111 @@ equivalences:
 - source:
     brand: Citadel Colour
     brandSlug: citadel-colour
+    name: Athonian Camoshade
+    productCode: '99189953024'
+    set: Shade
+    hex: '#B6B788'
+  matches:
+  - paint:
+      brand: Army Painter
+      brandSlug: army-painter
+      name: Malignent Green
+      set: Speedpaint Set
+      hex: '#B2B886'
+    deltaE: 1.73
+    tier: close
+  - paint:
+      brand: Foundry
+      brandSlug: foundry
+      name: Soviet Helmet Green Light
+      productCode: 82C
+      set: Foundry Paint System
+      hex: '#B3B27C'
+    deltaE: 2.32
+    tier: close
+  - paint:
+      brand: Reaper
+      brandSlug: reaper
+      name: Moldy Skin
+      productCode: '9149'
+      set: Master Series Paints Core Colors
+      hex: '#B7B87F'
+    deltaE: 2.34
+    tier: close
+  - paint:
+      brand: AK Real Color
+      brandSlug: ak-real-color
+      name: Raf Sky / Fs 34424 – 10ml
+      productCode: RC290
+      set: Real Colors - Air
+      hex: '#B1BA8D'
+    deltaE: 2.75
+    tier: close
+  - paint:
+      brand: AMMO by Mig Jimenez
+      brandSlug: ammo-mig
+      name: Duck Egg Green (bs 216)
+      productCode: AMIG0244
+      set: Acrylics
+      hex: '#AFB985'
+    deltaE: 2.96
+    tier: close
+- source:
+    brand: Citadel Colour
+    brandSlug: citadel-colour
     name: Coelia Greenshade
     productCode: '99189953058'
+    set: Shade
+    hex: '#1B8F85'
+  matches:
+  - paint:
+      brand: Warhammer Colour
+      brandSlug: warhammer-colour
+      name: Temple Guard Blue
+      productCode: '99189951318'
+      set: Layer
+      hex: '#239489'
+    deltaE: 1.8
+    tier: close
+  - paint:
+      brand: Scale75
+      brandSlug: scale75
+      name: Turquoise Blue
+      set: Artist Range
+      hex: '#15998E'
+    deltaE: 3.36
+    tier: close
+  - paint:
+      brand: Vallejo
+      brandSlug: vallejo
+      name: Metallic Green
+      productCode: '69.068'
+      set: Mecha Color
+      hex: '#1B927F'
+    deltaE: 3.44
+    tier: close
+  - paint:
+      brand: AK Interactive
+      brandSlug: ak-interactive
+      name: Blue-green
+      productCode: AK11169
+      set: Standard (3rd Gen)
+      hex: '#358578'
+    deltaE: 4.22
+    tier: close
+  - paint:
+      brand: Army Painter
+      brandSlug: army-painter
+      name: Plasmatic Bolt
+      set: Speedpaint Set 2.0
+      hex: '#0A9B8C'
+    deltaE: 4.28
+    tier: close
+- source:
+    brand: Citadel Colour
+    brandSlug: citadel-colour
+    name: Coelia Greenshade
+    productCode: '99189953025'
     set: Shade
     hex: '#1B8F85'
   matches:
@@ -119171,8 +119689,111 @@ equivalences:
 - source:
     brand: Citadel Colour
     brandSlug: citadel-colour
+    name: Seraphim Sepia
+    productCode: '99189953026'
+    set: Shade
+    hex: '#AE8158'
+  matches:
+  - paint:
+      brand: P3 (Privateer Press)
+      brandSlug: p3
+      name: Lyossan Flesh
+      productCode: SFP3-N184-S
+      set: P3 Paints
+      hex: '#AD8259'
+    deltaE: 0.64
+    tier: close
+  - paint:
+      brand: Green Stuff World
+      brandSlug: green-stuff-world
+      name: Desert Earth
+      productCode: '2292'
+      set: Liquid Pigments
+      hex: '#B18055'
+    deltaE: 1.08
+    tier: close
+  - paint:
+      brand: Army Painter
+      brandSlug: army-painter
+      name: Amber Skin
+      set: Skin Tones Paint Set
+      hex: '#AC835D'
+    deltaE: 1.27
+    tier: close
+  - paint:
+      brand: Reaper
+      brandSlug: reaper
+      name: Ancient Bronze
+      productCode: '9049'
+      set: Master Series Paints Core Colors
+      hex: '#AE805C'
+    deltaE: 1.73
+    tier: close
+  - paint:
+      brand: Foundry
+      brandSlug: foundry
+      name: German Pea Pattern Tan
+      productCode: 88B
+      set: Foundry Paint System
+      hex: '#AC8460'
+    deltaE: 1.83
+    tier: close
+- source:
+    brand: Citadel Colour
+    brandSlug: citadel-colour
     name: Reikland Fleshshade
     productCode: '99189953049'
+    set: Shade
+    hex: '#BE9A80'
+  matches:
+  - paint:
+      brand: Monument (Pro Acryl)
+      brandSlug: monument-pro-acryl
+      name: Tan Flesh
+      productCode: '024'
+      set: Monument Pro Acrylic Paints
+      hex: '#C39F85'
+    deltaE: 1.49
+    tier: close
+  - paint:
+      brand: Army Painter
+      brandSlug: army-painter
+      name: Amber Skin
+      set: Warpaints Fanatic
+      hex: '#C4A083'
+    deltaE: 2.08
+    tier: close
+  - paint:
+      brand: Foundry
+      brandSlug: foundry
+      name: British Denison Tan Light
+      productCode: 99C
+      set: Foundry Paint System
+      hex: '#B3957C'
+    deltaE: 2.8
+    tier: close
+  - paint:
+      brand: Two Thin Coats
+      brandSlug: two-thin-coats
+      name: Elven Skin
+      set: Acrylic
+      hex: '#C39875'
+    deltaE: 3.03
+    tier: close
+  - paint:
+      brand: AK Real Color
+      brandSlug: ak-real-color
+      name: Tan Fs 20400 10ml
+      productCode: RC223
+      set: Real Colors - Air
+      hex: '#C69B78'
+    deltaE: 3.06
+    tier: close
+- source:
+    brand: Citadel Colour
+    brandSlug: citadel-colour
+    name: Reikland Fleshshade
+    productCode: '99189953027'
     set: Shade
     hex: '#BE9A80'
   matches:

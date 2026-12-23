@@ -102,8 +102,10 @@ Every document carries a self-describing envelope plus its payload:
   one record per **release**, a colour under one label, range and pot size: `lineage` names the
   colour across its releases, `supersedes` / `supersededBy` link a relabel, a resize or a move to
   another range (both records stay published, as with products), `skus` lists the trade codes the
-  release was sold under, and `statusBasis` names the evidence that decided `status`. The schema
-  lists every field.
+  release was sold under, and `statusBasis` names the evidence that decided `status`. A paint that
+  settles into recesses has no single colour, so its `gradient` gives the colours GW's own tile
+  runs through. GW draws some of them much paler than the pot, and the tile of a Shade shows the
+  formula of 2022 while its `hex` comes from a chart of the one before. The schema lists every field.
 
 - **Set contents**: `{ <productId>: { name, contentSkusFrom, members: [{ paintId, ref, quantity?, resolvedBy?, statedName? }], unresolved?: [{ ref, reason }] } }`
   — keyed by product id, so a consumer holding a product does one lookup. `paintId` is attached
