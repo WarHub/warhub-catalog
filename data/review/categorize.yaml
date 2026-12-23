@@ -1,40 +1,40 @@
 summary:
-  products: 30716
-  undecided: 2047
+  products: 29588
+  undecided: 1963
   byBasis:
-    code: 8465
-    lexicon: 797
-    mapped: 17860
+    code: 8343
+    lexicon: 761
+    mapped: 16988
     override: 12
-    paint-barcode: 30
+    paint-barcode: 16
     stated: 1505
-    unknown: 2047
-  decidedThisRun: 27152
+    unknown: 1963
+  decidedThisRun: 26108
   gameSystemsByBasis:
-    classified: 991
-    code: 5092
-    mapped: 3091
-    not-applicable: 8771
-    override: 101
-    setting: 1167
-    stated: 9421
-    unknown: 2082
+    classified: 983
+    code: 5119
+    mapped: 2984
+    not-applicable: 7767
+    override: 113
+    setting: 1177
+    stated: 9409
+    unknown: 2036
   settingsByBasis:
-    code: 1058
-    derived: 18690
+    code: 1068
+    derived: 18602
     mapped: 11
-    not-applicable: 8842
+    not-applicable: 7838
     override: 3
-    unknown: 2112
+    unknown: 2066
   rolesByBasis:
-    code: 115
-    lexicon: 151
-    mapped: 1237
-    none: 23075
+    code: 92
+    lexicon: 110
+    mapped: 1346
+    none: 22887
     override: 3
-    paint-archive: 2017
+    paint-archive: 2016
     stated: 118
-    unknown: 4000
+    unknown: 3016
 conflicts:
   - entity: games-workshop/60010399003
     type: category-disagreement
@@ -156,9 +156,6 @@ conflicts:
   - entity: games-workshop/99122710012
     type: category-disagreement
     detail: 'retailer: ret-gamenerdz=board-game; ret-goblingaming=miniatures -- a tie, left to the code and name rungs'
-  - entity: games-workshop/99123001007
-    type: gameSystem-disagreement
-    detail: catalog says warhammer-40k (stated); mfr-gw-algolia hierarchy.lvl1~The Horus Heresy > Force Organisation,The Horus Heresy > Unit Type,The Horus Heresy > Traitor Legiones Astartes,The Horus Heresy > Loyalist Legiones Astartes,The Horus Heresy > Vehicles,The Horus Heresy > Accessories,The Horus Heresy > Mechanicum,The Horus Heresy > Forces of The Emperor,The Horus Heresy > Legiones Astartes,The Horus Heresy > Armies of the Warmaster,The Horus Heresy > Start Here,The Horus Heresy > Rules & Army Books says horus-heresy
   - entity: games-workshop/99123001010
     type: category-disagreement
     detail: 'retailer: ret-gamenerdz=board-game; ret-goblingaming=miniatures -- a tie, left to the code and name rungs'
@@ -180,51 +177,13 @@ conflicts:
   - entity: mantic-games/KSWO105
     type: category-disagreement
     detail: 'manufacturer: mfr-manticgames=board-game; mfr-manticgames=game-accessory -- a tie, left to the code and name rungs'
-  - entity: vallejo/26201
-    type: category-disagreement
-    detail: 'retailer: ret-goblingaming=paint; ret-radaddel=hobby-auxiliary -- a tie, left to the code and name rungs'
-  - entity: vallejo/26203
-    type: category-disagreement
-    detail: 'retailer: ret-goblingaming=paint; ret-radaddel=hobby-auxiliary -- a tie, left to the code and name rungs'
-  - entity: vallejo/26204
-    type: category-disagreement
-    detail: 'retailer: ret-goblingaming=paint; ret-radaddel=hobby-auxiliary -- a tie, left to the code and name rungs'
-  - entity: vallejo/26211
-    type: category-disagreement
-    detail: 'retailer: ret-goblingaming=paint; ret-radaddel=hobby-auxiliary -- a tie, left to the code and name rungs'
-  - entity: vallejo/26212
-    type: category-disagreement
-    detail: 'retailer: ret-goblingaming=paint; ret-radaddel=hobby-auxiliary -- a tie, left to the code and name rungs'
-  - entity: vallejo/26214
-    type: category-disagreement
-    detail: 'retailer: ret-goblingaming=paint; ret-radaddel=hobby-auxiliary -- a tie, left to the code and name rungs'
-  - entity: vallejo/26215
-    type: category-disagreement
-    detail: 'retailer: ret-goblingaming=paint; ret-radaddel=hobby-auxiliary -- a tie, left to the code and name rungs'
-  - entity: vallejo/26217
-    type: category-disagreement
-    detail: 'retailer: ret-goblingaming=paint; ret-radaddel=hobby-auxiliary -- a tie, left to the code and name rungs'
-  - entity: vallejo/26218
-    type: category-disagreement
-    detail: 'retailer: ret-goblingaming=paint; ret-radaddel=hobby-auxiliary -- a tie, left to the code and name rungs'
-  - entity: vallejo/26219
-    type: category-disagreement
-    detail: 'retailer: ret-goblingaming=paint; ret-radaddel=hobby-auxiliary -- a tie, left to the code and name rungs'
-  - entity: vallejo/26230
-    type: category-disagreement
-    detail: 'retailer: ret-goblingaming=paint; ret-radaddel=hobby-auxiliary -- a tie, left to the code and name rungs'
-  - entity: vallejo/26809
-    type: category-disagreement
-    detail: 'retailer: ret-goblingaming=paint; ret-radaddel=hobby-auxiliary -- a tie, left to the code and name rungs'
-  - entity: vallejo/26811
-    type: category-disagreement
-    detail: 'retailer: ret-goblingaming=paint; ret-radaddel=hobby-auxiliary -- a tie, left to the code and name rungs'
-  - entity: vallejo/26812
-    type: category-disagreement
-    detail: 'retailer: ret-goblingaming=paint; ret-radaddel=hobby-auxiliary -- a tie, left to the code and name rungs'
 deadClauses:
   - games-workshop code~^\d{2}70\d{2}81\d{3}$
   - games-workshop code~^\d{4}1481\d{3}$
+  - mantic-games code~^BF\d
+  - mantic-games code~^VAL72\d
+  - mantic-games name~(?<!dry[ -])\bbrush(es)?\b(?![ -]on\b)
+  - mantic-games name~\b(glue|magnet)\b
   - mfr-gw-algolia hierarchy.lvl1~Other Games > Aeronautica Imperialis
   - mfr-gw-trade sheets~Brushes
   - mfr-manticgames categories~game-color
@@ -275,8 +234,6 @@ unmapped:
       wouldDecide: 8
     - value: categories=ogre-miniatures
       wouldDecide: 8
-    - value: categories=vallejo
-      wouldDecide: 8
     - value: categories=firefight-enforcers
       wouldDecide: 7
     - value: categories=firefight-forge-fathers
@@ -305,11 +262,19 @@ unmapped:
       wouldDecide: 6
     - value: categories=salamanders
       wouldDecide: 6
+    - value: categories=vallejo
+      wouldDecide: 6
+    - value: categories=accessories-army-painter
+      wouldDecide: 5
+    - value: categories=army-painter
+      wouldDecide: 5
     - value: categories=gcps
       wouldDecide: 5
     - value: categories=getting-started-kings-of-war
       wouldDecide: 5
     - value: categories=hellboy-rpg
+      wouldDecide: 5
+    - value: categories=painting-modelling
       wouldDecide: 5
     - value: categories=ratkin
       wouldDecide: 5
@@ -320,12 +285,6 @@ unmapped:
     - value: categories=enforcers
       wouldDecide: 4
     - value: categories=expansions-armada
-      wouldDecide: 4
-    - value: categories=getting-started-dreadball
-      wouldDecide: 4
-    - value: categories=halo-flashpoint-accessories-terrain
-      wouldDecide: 4
-    - value: categories=halo-flashpoint-latest-releases
       wouldDecide: 4
   mfr-para-bellum:
     - value: categories=conquest
@@ -518,15 +477,15 @@ unmapped:
       wouldDecide: 1
   ret-gamenerdz:
     - value: breadcrumbs=Home
-      wouldDecide: 155
+      wouldDecide: 154
     - value: breadcrumbs=Miniatures
-      wouldDecide: 145
+      wouldDecide: 144
     - value: breadcrumbs=Infinity
       wouldDecide: 52
     - value: breadcrumbs=Games Workshop
-      wouldDecide: 40
+      wouldDecide: 39
     - value: breadcrumbs=Warhammer Age of Sigmar
-      wouldDecide: 20
+      wouldDecide: 19
     - value: breadcrumbs=Terrain & Accessories
       wouldDecide: 15
     - value: breadcrumbs=Warhammer 40K
@@ -602,35 +561,31 @@ unmapped:
       wouldDecide: 273
     - value: vendor=Gamers Grass
       wouldDecide: 273
-    - value: tags=Games Workshop
-      wouldDecide: 156
-    - value: vendor=Games Workshop
-      wouldDecide: 156
     - value: tags=Playmats.eu
       wouldDecide: 67
     - value: vendor=Playmats.eu
       wouldDecide: 67
-    - value: tags=Warlord Games
-      wouldDecide: 60
-    - value: vendor=Warlord Games
-      wouldDecide: 60
+    - value: tags=Games Workshop
+      wouldDecide: 65
+    - value: vendor=Games Workshop
+      wouldDecide: 65
     - value: tags=Atomic Mass Games
       wouldDecide: 53
     - value: vendor=Atomic Mass Games
       wouldDecide: 53
-    - value: tags=Middle-Earth - Good
-      wouldDecide: 45
+    - value: tags=Warlord Games
+      wouldDecide: 46
+    - value: vendor=Warlord Games
+      wouldDecide: 46
     - value: tags=Corvus Belli
       wouldDecide: 37
     - value: vendor=Corvus Belli
       wouldDecide: 37
-    - value: tags=Neuheiten Games Workshop
-      wouldDecide: 36
     - value: tags=2D Gelände
       wouldDecide: 35
     - value: tags=Playmats Gelände
       wouldDecide: 35
-    - value: tags=Middle-Earth - Evil
+    - value: tags=Neuheiten Games Workshop
       wouldDecide: 33
     - value: tags=Spielplatten & Spielmatten
       wouldDecide: 32
@@ -678,9 +633,17 @@ unmapped:
       wouldDecide: 12
     - value: tags=Decals & Gelände
       wouldDecide: 12
+    - value: tags=Star Wars Shatterpoint
+      wouldDecide: 12
+    - value: tags=TOPPERS*
+      wouldDecide: 12
   ret-tistaminis:
     - value: vendor=Gamers Grass
       wouldDecide: 117
+    - value: vendor=Reaper Miniatures
+      wouldDecide: 71
+    - value: tags=Reaper Miniatures
+      wouldDecide: 69
     - value: tags=Gamers Grass Bases
       wouldDecide: 57
     - value: tags=Gamers Grass
@@ -716,10 +679,6 @@ unmapped:
     - value: tags=Gamers Grass Tufts
       wouldDecide: 7
     - value: tags=Green Stuff World
-      wouldDecide: 7
-    - value: tags=Reaper Miniatures
-      wouldDecide: 7
-    - value: vendor=Reaper Miniatures
       wouldDecide: 7
     - value: tags=Necromunda
       wouldDecide: 6

@@ -2,7 +2,7 @@
 from dataclasses import dataclass, replace
 from typing import Mapping, Sequence
 
-from warhub_acquisition.models.descriptor import KIND_PRIORITY
+from warhub_acquisition.models.descriptor import KIND_PRIORITY, kind_of
 from warhub_acquisition.models.observation import Observation
 from warhub_acquisition.resolve import crossover
 
@@ -177,7 +177,7 @@ def _ordered(members: Sequence[Observation], kinds: Mapping[str, str]) -> list[O
     a category derived here comes from the same source that would have supplied a stated one."""
     return sorted(
         members,
-        key=lambda m: (KIND_PRIORITY.get(kinds.get(m.source_id, "barcode-db"), 9), m.key),
+        key=lambda m: (KIND_PRIORITY.get(kind_of(m, kinds), 9), m.key),
     )
 
 
@@ -332,8 +332,8 @@ def decide(
     # differently is a real editorial split worth a look; a manufacturer and a retailer disagreeing
     # is what the kind ladder is FOR, and a split among retailers when a manufacturer's shelf
     # decided is a row nobody can act on -- 21 of the 53 rows then open were exactly that.
-    top_kind = kinds.get(hits[0][0].source_id, "barcode-db") if hits else None
-    top = [(m, c) for m, c in hits if kinds.get(m.source_id, "barcode-db") == top_kind]
+    top_kind = kind_of(hits[0][0], kinds) if hits else None
+    top = [(m, c) for m, c in hits if kind_of(m, kinds) == top_kind]
     votes: dict[str, set[str]] = {}
     for m, c in top:
         votes.setdefault(c.category, set()).add(m.source_id)
@@ -380,11 +380,12 @@ def decide(
     whys: list[str] = []
     claim_kind: int | None = None
     if system_claims:
-        winner = system_claims[0][0].source_id
+        first = system_claims[0][0]
+        winner = first.source_id
         won = [(m, c) for m, c in system_claims if m.source_id == winner]
         claimed |= {slug for _, c in won for slug in c.gameSystems}
         whys.append(f"{winner} {'; '.join(sorted({_signal(c) for _, c in won}))}")
-        claim_kind = KIND_PRIORITY.get(kinds.get(winner, "barcode-db"), 9)
+        claim_kind = KIND_PRIORITY.get(kind_of(first, kinds), 9)
         game_systems_basis = MAPPED
     # THE PRODUCT'S OWN NAME IS THE MAKER SPEAKING, and it is a claim beside the shelves, not a
     # fill behind them. `Kill Team: Imperial Navy Breachers` is a Kill Team product whatever
@@ -423,7 +424,7 @@ def decide(
     if claimed and stated and claim_kind is not None:
         weakest_stater = max(
             (
-                KIND_PRIORITY.get(kinds.get(m.source_id, "barcode-db"), 9)
+                KIND_PRIORITY.get(kind_of(m, kinds), 9)
                 for m in members
                 if _states_one_of(m, stated, default_hints)
             ),

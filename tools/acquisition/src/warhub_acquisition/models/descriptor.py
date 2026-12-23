@@ -1,9 +1,11 @@
 """Source descriptors: declarative definition of one data source."""
+from collections.abc import Mapping
 from pathlib import Path
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from warhub_acquisition.models.observation import Observation
 from warhub_acquisition.yamlio import read_yaml
 
 KIND_PRIORITY: dict[str, int] = {
@@ -13,6 +15,22 @@ KIND_PRIORITY: dict[str, int] = {
     "archive": 3,
     "barcode-db": 4,
 }
+
+
+class SourceKinds(dict[str, str]):
+    """Each source's kind, with the makers a maker's shop speaks for (`SourceDescriptor.makes`)."""
+
+    def __init__(self, descriptors: Mapping[str, "SourceDescriptor"]) -> None:
+        super().__init__((source_id, d.kind) for source_id, d in descriptors.items())
+        self.makes = {source_id: frozenset(d.makes) for source_id, d in descriptors.items() if d.makes}
+
+
+def kind_of(observation: Observation, kinds: Mapping[str, str]) -> str:
+    """Who is speaking in this row: its source's kind, or a retailer where a maker's shop lists what
+    somebody else made. A source nobody describes is only a list of barcodes."""
+    kind = kinds.get(observation.source_id, "barcode-db")
+    makes = getattr(kinds, "makes", {}).get(observation.source_id)
+    return "retailer" if makes and observation.manufacturer not in makes else kind
 
 
 class Contract(BaseModel):
@@ -277,6 +295,14 @@ class SourceDescriptor(BaseModel):
     # not a list anyone maintains, and because the correction is derivable -- the store says who
     # made it, on the very page the other row is quoting.
     manufacturerIsShelf: bool = False
+    # The makers this source speaks for, where a maker's shop also sells what others made. On every
+    # other maker's rows it is one more retailer: its name and its barcode for an AK paint do not
+    # outrank AK's (`kind_of`). Empty means everything it lists is its own.
+    makes: list[str] = Field(default_factory=list)
+    # A maker's shop that also sells other companies' goods, and says so nowhere but in the article
+    # number: `{regex over the whole sku: manufacturer slug}`, first match wins. Read when the evidence
+    # is resolved, so adding a line moves the rows already stored.
+    makerBySku: dict[str, str] = Field(default_factory=dict)
     # The hint under which this source publishes THE MANUFACTURER'S OWN ARTICLE NUMBER, for a
     # source whose `sku` is its own house number. Where the sku does not normalize to a product
     # code and exactly one value under this hint does, that value is the code.
@@ -308,6 +334,14 @@ class SourceDescriptor(BaseModel):
     # THE SKU STILL WINS WHERE IT NORMALIZES. This never overrides a source's own code, only
     # supplies one where the source had none.
     codeFromHint: str | None = None
+    # This shop names a listing's picture `<its own number>-<the listing's handle>-<the maker's
+    # code>-<n>`, so the picture's name states the code of that one listing. It is read before
+    # `codeFromHint`, because a tag list also holds shelves and words that are shaped like codes.
+    #
+    # Measured 2026-12-23 on ret-radaddel: the picture's code is among the tags on 4,131 rows and
+    # differs from them on 33. 27 of those tags are words (`FLIEGERASSE`), four belong to another
+    # product and two are numbers GW had given the box before. On 3,350 rows no tag gives a code.
+    codeFromImageName: bool = False
     # A carve-out from `catalog: paints` back into the product catalog -- see Crossover. Left None
     # by all product sources and by the paint sources that declare no carve-out; each records why
     # in a comment on its own descriptor.

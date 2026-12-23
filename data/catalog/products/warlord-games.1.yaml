@@ -123,6 +123,8 @@ products:
     manufacturer: warlord-games
     productCode: '101010002'
     sku: '101010002'
+    ean: '9781911281498'
+    eanConfidence: provisional
     gameSystems:
       - hail-caesar
     gameSystemsBasis: stated
@@ -135,11 +137,14 @@ products:
     availability: in_stock
     firstSeen: '2026-07-13'
     priceGbp: 25.0
+    priceEur: 26.95
     url: https://store.warlordgames.com/products/hail-caesar-age-of-bronze-supplement-copy
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/files/109910010_HailCaesar_AgeofBronzesupplement_RamessesIIspecialminiature01.jpg?v=1773919986
     evidence:
       - mfr-warlord-store:hail-caesar-age-of-bronze-supplement-copy
       - ret-goblingaming:warlord-games-hail-caesar-age-of-bronze-rulebook
+      - ret-radaddel:/age-of-bronze
+      - ret-radaddel:age-of-bronze
   - id: warlord-games/101010003
     name: Hail Caesar Army Lists - Biblical to Early Medieval supplement
     manufacturer: warlord-games
@@ -2038,6 +2043,30 @@ products:
       - legacy-catalog:warlord-games/hail-caesar/general/the-age-of-arthur-heroes-of-tintagel
       - mfr-warlord-store:the-age-of-arthur-heroes-of-tintagel
       - ret-tistaminis:hail-caesar-arthurian-the-age-of-arthur-heroes-of-tintagel
+  - id: warlord-games/103011001
+    name: Strength &amp; Honour von Warlord Games
+    manufacturer: warlord-games
+    productCode: '103011001'
+    sku: '127261'
+    ean: '5060917992459'
+    eanConfidence: provisional
+    gameSystems:
+      - hail-caesar
+    gameSystemsBasis: code
+    settings:
+      - ancient-and-medieval
+    settingsBasis: derived
+    category: miniatures
+    categoryBasis: code
+    status: current
+    availability: in_stock
+    firstSeen: '2026-07-13'
+    priceEur: 15.15
+    url: https://www.radaddel.de/strength-honour
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/127261-strength-honour-103011001-1.webp?v=1781209549
+    evidence:
+      - ret-radaddel:/strength-honour
+      - ret-radaddel:strength-honour
   - id: warlord-games/103011101
     name: Pompey the Great & Marcus Crassus
     manufacturer: warlord-games
@@ -7326,8 +7355,6 @@ products:
     manufacturer: warlord-games
     productCode: '109910010'
     sku: '109910010'
-    ean: '9781911281498'
-    eanConfidence: confirmed
     bundleOf: warlord-games/101010002
     gameSystems:
       - hail-caesar
@@ -7343,7 +7370,6 @@ products:
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 25.0
-    priceEur: 26.95
     url: https://store.warlordgames.com/products/hail-caesar-age-of-bronze-supplement
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/109910010_HailCaesar_AgeofBronzesupplement_RamessesIIspecialminiature01.jpg?v=1674135832
     description: |-
@@ -7355,8 +7381,6 @@ products:
     evidence:
       - legacy-catalog:warlord-games/hail-caesar/general/hail-caesar-age-of-bronze-supplement
       - mfr-warlord-store:hail-caesar-age-of-bronze-supplement
-      - ret-radaddel:/age-of-bronze
-      - ret-radaddel:age-of-bronze
   - id: warlord-games/109910020
     name: Hail Caesar Army Lists - Biblical to Early Medieval supplement
     manufacturer: warlord-games
@@ -10171,6 +10195,30 @@ products:
       *Models supplied unassembled and unpainted*
     evidence:
       - legacy-catalog:warlord-games/spqr/general/spqr-dacia-sarmatia-dacian-tribesmen-with-slings
+  - id: warlord-games/152214005
+    name: 'SPQR: Gaul Tribesmen with Javelins von Warlord Games'
+    manufacturer: warlord-games
+    productCode: '152214005'
+    sku: '120295'
+    ean: '5060572504509'
+    eanConfidence: provisional
+    gameSystems:
+      - spqr
+    gameSystemsBasis: code
+    settings:
+      - ancient-and-medieval
+    settingsBasis: derived
+    category: miniatures
+    categoryBasis: code
+    status: current
+    availability: in_stock
+    firstSeen: '2026-07-13'
+    priceEur: 17.8
+    url: https://www.radaddel.de/spqr-gaul-tribesmen-with-javelins
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/120295-spqr-gaul-tribesmen-with-javelins-152214005-1.webp?v=1781196043
+    evidence:
+      - ret-radaddel:/spqr-gaul-tribesmen-with-javelins
+      - ret-radaddel:spqr-gaul-tribesmen-with-javelins
   - id: warlord-games/152214009
     name: Germania Warriors
     manufacturer: warlord-games

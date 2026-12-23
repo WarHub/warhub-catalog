@@ -66,10 +66,20 @@ clauses:
   # THE AGENTS ON THE AK DEPARTMENT SHELF ARE PAINT (categories.yaml since 2026-09-02): thinners,
   # strippers, decal solutions, varnishes and cleaners sold inside AK's paint ranges, which the
   # department clause below would file as auxiliaries. Category only; the lexicon names the role.
-  # `Stainless Steel Paint Brush Cleaner` is a jar, and stays a tool.
+  # `Stainless Steel Paint Brush Cleaner` is a jar, and stays a tool. Two stand on the diorama shelf,
+  # whose clause below would name the role.
+  - category: paint
+    role: medium
+    nameMatches: '\b(GRAVEL AND SAND FIXER|NEUTRAL PROTECTION)\b'
+    note: AK118 and AK8042
   - category: paint
     nameMatches: '\b(THINNER|STRIPPER|SOFTENER|VARNISH|FLOW IMPROVER|RETARDER|FIXER|DECAL (FIX|SOFTENER))\b|(?<!PAINT BRUSH )(?<!GLUE )\bCLEANER\b'
     note: 14 radaddel-only AK products (second reader, 2026-09-03; AK118 Gravel and Sand Fixer added); no archive control, names read
+  # So are AK's texture pastes and water effects, five of them on the accessories shelf too.
+  - category: paint
+    role: texture
+    nameMatches: '^(TERRAINS|WATER GEL|SPLATTER EFFECTS|STILL WATER|PUDDLES|WATER FOAM|SNOW SPRINKLES|CORROSION TEXTURE|NEUTRAL TEXTURE)\b.*\dML\b|\bCRACKLE EFF|\bRESIN\b.*\bWATER\b|^(ANTI-SLIP|MOSS) TEXTURE\b|\bFOAM TEXTURIZER\b|\bPLASTER BASE\b'
+    note: 41 pots of AK's Diorama Series, names read 2026-12-23
   - category: hobby-auxiliary
     hintContainsAny:
       tags: ['AK Werkzeuge', 'AK-Zubehör', 'AK-ZUBEHÖR*', 'Army Painter Werkzeuge', 'WERKZEUGE AP*',
@@ -94,25 +104,25 @@ clauses:
     note: Farbset = colour set; every member name ends in "Set"
 
 
-  # BASING AND DIORAMA MATERIALS. AK's texture shelf is gravel, rocks, cork, lichen, resin water
-  # and ground pastes sold in 100/250 ml pots -- `Fine Gray Gravel 1-3 MM - 100ml`,
-  # `Terrains Asphalt - 250ml (Acryl)`. None is in the paint catalog. categories.yaml puts basing
-  # materials in `hobby-auxiliary` explicitly, and this clause corrects 53 products the lexicon's
-  # millilitre pattern currently calls `paint`.
-  #
-  # VALLEJO'S TEXTURE SHELF IS THE SAME OBJECT after all (corrected 2026-09-02). It used to be
-  # absent because the paint catalog carries its 12 products as `Diorama FX` records with colour
-  # names -- but the paint catalog carries Vallejo's whole colour chart, and categories.yaml is
-  # explicit that a texture paste, a water gel or a pumice is a basing material whoever lists it.
-  # All 20 rows carrying the tag are textures and water effects (`Transparent Water (colorless)`,
-  # `Still Water Clear` in the store's own titles), and goblingaming's `Basing Materials` shelf
-  # files the same bottles the same way.
+  # DIORAMA TEXTURES AND BASING MATERIALS. categories.yaml parts them: a paste, gel or water effect
+  # in a pot is `paint` with role `texture`, loose material is `hobby-auxiliary`. Every row on
+  # Vallejo's shelf is the first kind, and the paint archive has all 20 as textures. AK's shelves
+  # hold both, and its pots are named further up.
+  - category: paint
+    role: texture
+    hintContainsAny:
+      tags: ['Vallejo Texturen', 'VALLEJO TEXTUREN*']
+    note: archive agrees 20/20 (2026-12-23)
   - category: hobby-auxiliary
+    role: build
+    nameMatches: '\bALUMINIUM SHEET\b|\bFOAM \d+ ?MM\b'
+    note: 8 AK sheets to carve and cut
+  - category: hobby-auxiliary
+    role: basing
     hintContainsAny:
       tags: ['AK-Diorama Texturen', 'AK-DIORAMA SERIES*', 'AK-Diorama Vegetation',
-             'AK-Diorama Basing Bits', 'AK-DIORAMA BASING BITS*', 'AK-DIORAMA ZUBEHÖR*',
-             'Vallejo Texturen', 'VALLEJO TEXTUREN*']
-    note: basing and diorama materials, not colour
+             'AK-Diorama Basing Bits', 'AK-DIORAMA BASING BITS*', 'AK-DIORAMA ZUBEHÖR*']
+    note: rocks, flock, leaves and cork, not colour
 
   # --- BOOKS ------------------------------------------------------------------------------------
   # `Black Library Englisch` is the best-graded clause in this file: 109 of 110 against independent

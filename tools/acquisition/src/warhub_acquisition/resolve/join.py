@@ -1,12 +1,13 @@
 # tools/acquisition/src/warhub_acquisition/resolve/join.py
 """Deterministic entity resolution: group observations via union-find."""
+import re
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 
 from pydantic import BaseModel, ConfigDict, Field
 
 from warhub_acquisition.ean import canonical_ean
-from warhub_acquisition.models.descriptor import KIND_PRIORITY
+from warhub_acquisition.models.descriptor import KIND_PRIORITY, kind_of
 from warhub_acquisition.models.observation import Observation
 from warhub_acquisition.resolve.identity import entity_id, slugify
 from warhub_acquisition.resolve.releases import store_releases
@@ -202,7 +203,7 @@ class _UnionFind:
 
 
 def _priority(observation: Observation, kinds: dict[str, str]) -> tuple[int, str]:
-    return (KIND_PRIORITY.get(kinds.get(observation.source_id, "barcode-db"), 9), observation.key)
+    return (KIND_PRIORITY.get(kind_of(observation, kinds), 9), observation.key)
 
 
 def _code_pairs(
@@ -284,6 +285,54 @@ def _shelf_manufacturer_corrections(
     return corrections, reports
 
 
+def _image_code(observation: Observation, taxonomy: Taxonomy) -> str | None:
+    """The maker's code in the name of a listing's picture (SourceDescriptor.codeFromImageName).
+
+    `126363-metal-color-burnt-iron-77721-1.webp`: the shop's number, the listing's handle, the code,
+    a counter. The handle is what tells a code with a hyphen in it (`ak9600-02`) from the words before
+    it, so it is read off letter by letter, past the punctuation the shop's two spellings of it differ
+    in (`0-2-needle` and `0_2-needle`). A picture named after anything else says nothing."""
+    if not (observation.imageUrl and observation.url and observation.sku and observation.manufacturer):
+        return None
+    named = _PICTURE_NAME.search(observation.imageUrl)
+    if named is None or named["house"] != observation.sku:
+        return None
+    rest = named["rest"].lower()
+    for letter in observation.url.split("?")[0].rstrip("/").rsplit("/", 1)[-1].lower():
+        if letter.isalnum():
+            rest = rest.lstrip("-_")
+            if not rest.startswith(letter):
+                return None
+            rest = rest[1:]
+    if rest[:1] not in ("-", "_"):
+        return None
+    number = rest.lstrip("-_")
+    return taxonomy.normalize_code(observation.manufacturer, number) or taxonomy.pack_code(
+        observation.manufacturer, number
+    )
+
+
+_PICTURE_NAME = re.compile(r"/(?P<house>\d+)-(?P<rest>[^/?]+)-\d+\.[a-z]+(?:\?|$)", re.IGNORECASE)
+
+
+def _own_number(
+    observation: Observation, taxonomy: Taxonomy, code_from_image: Mapping[str, bool]
+) -> str | None:
+    """The one code a listing gives itself short of stating it: the product of the trade pack its
+    number names, or the code in its picture's name.
+
+    A shop may give the pack's number a second time as its barcode, with a check digit behind it
+    (`9919999910603` beside `99199999079037`). Where the two are different packs there is no telling
+    which one the listing is."""
+    if not observation.manufacturer:
+        return None
+    if code_from_image.get(observation.source_id):
+        return _image_code(observation, taxonomy)
+    code = taxonomy.pack_code(observation.manufacturer, observation.sku)
+    scanned = taxonomy.pack_code(observation.manufacturer, (observation.ean or "")[:-1])
+    return code if scanned in (None, code) else None
+
+
 def _hint_candidates(
     observation: Observation, taxonomy: Taxonomy, code_from_hint: Mapping[str, str]
 ) -> set[str]:
@@ -312,11 +361,13 @@ def _hint_codes(
     codes: Mapping[str, str | None],
     taxonomy: Taxonomy,
     code_from_hint: Mapping[str, str],
+    code_from_image: Mapping[str, bool],
     sku_is_listing_id: Mapping[str, bool],
     declared_codes: frozenset[tuple[str, str]],
 ) -> dict[str, str]:
-    """Observation key -> the code taken from its hint. `codes` is what each row states itself,
-    and a row that states a code never gets another.
+    """Observation key -> the code taken from its listing. `codes` is what each row states itself,
+    and a row that states a code never gets another. `_own_number` is asked before the tags, because it
+    is one number and not a list of words.
 
     A SHELF IS NOT A CODE. A shop also tags its shelves, and a permissive `codePattern` reads
     `FLIEGERASSE` ("flying aces", 18 listings), `USA-K47` (12) and `DEAKTIVIERT` ("disabled") as
@@ -336,18 +387,18 @@ def _hint_codes(
 
     BUT A BARCODE THAT NO ROW FILES UNDER ANY CODE SAYS NOTHING ABOUT WHICH PRODUCT IT IS, and
     there the tag is the only thing that does. It is taken when the barcode and the tag are on the
-    same row, no row gives the code another barcode, and no row with this barcode is tagged with
-    another code. Silencing the tag here too published the product twice where the maker lists it
-    without a barcode (`ak-interactive/AK712` beside `ak-interactive/acrylic-thinner`), and
-    without its product code everywhere else.
+    same row, no row or other listing gives the code another barcode, and no listing with this
+    barcode is tagged with another code. An `_own_number` may also be on another row of the listing,
+    when the listing has had that one barcode only: 34 listings on 2026-12-23, all read, all right.
+    Silencing the tag here too published the product twice where the maker lists it without a barcode
+    (`ak-interactive/AK712` beside `ak-interactive/acrylic-thinner`), and without its product code
+    everywhere else.
 
     THE ONE EXCEPTION TO THE FIRST BARCODE RULE is a barcode declared to belong to two products
     (`Matches.bundles`): a book and the web bundle that contains it scan the same, so the tag is
     the only thing that says which of the two the listing is, and it is taken when it names either
-    side of a declared pair.
+    side of a declared pair, unless that side is known to have another barcode.
     """
-    if not code_from_hint:
-        return {}
 
     def listing(observation: Observation) -> tuple[str, str]:
         if observation.sku and sku_is_listing_id.get(observation.source_id):
@@ -355,6 +406,8 @@ def _hint_codes(
         return (observation.source_id, observation.key)
 
     candidates: dict[str, set[str]] = {}
+    numbered: set[str] = set()
+    hinted: dict[str, str] = {}
     stated_codes: set[tuple[str, str]] = set()
     stated_eans: set[tuple[str, str]] = set()
     eans_of_code: dict[tuple[str, str], set[str]] = {}
@@ -371,6 +424,9 @@ def _hint_codes(
             if ean is not None:
                 stated_eans.add((observation.manufacturer, ean))
                 eans_of_code.setdefault((observation.manufacturer, code), set()).add(ean)
+        elif own := _own_number(observation, taxonomy, code_from_image):
+            candidates[observation.key] = {own}
+            numbered.add(observation.key)
         elif found := _hint_candidates(observation, taxonomy, code_from_hint):
             candidates[observation.key] = found
 
@@ -379,8 +435,8 @@ def _hint_codes(
         for code in candidates.get(observation.key, ()):
             listings_of_code.setdefault((observation.manufacturer, code), set()).add(listing(observation))
 
-    hinted: dict[str, str] = {}
     codes_of_ean: dict[tuple[str, str], set[str]] = {}
+    hinted_eans: dict[tuple[str, str], set[str]] = {}
     for observation in observations:
         named = {
             code
@@ -391,22 +447,26 @@ def _hint_codes(
         if len(named) != 1:
             continue
         code = hinted[observation.key] = next(iter(named))
-        if (ean := canonical_ean(observation.ean)) is not None:
+        for ean in listing_eans.get(listing(observation), ()):
             codes_of_ean.setdefault((observation.manufacturer, ean), set()).add(code)
+            hinted_eans.setdefault((observation.manufacturer, code), set()).add(ean)
 
     taken: dict[str, str] = {}
     for observation in observations:
         if (code := hinted.get(observation.key)) is None:
             continue
         coded = (observation.manufacturer, code)
-        if listing_eans.get(listing(observation)) and coded not in declared_codes:
-            ean = canonical_ean(observation.ean)
-            scanned = (observation.manufacturer, ean)
+        ean = canonical_ean(observation.ean)
+        eans = {ean} if ean else listing_eans.get(listing(observation), set())
+        bundled = coded in declared_codes and eans <= eans_of_code.get(coded, eans)
+        if eans and not bundled:
+            scanned = (observation.manufacturer, min(eans))
             if (
-                ean is None
+                (ean is None and (observation.key not in numbered or len(eans) > 1))
                 or scanned in stated_eans
                 or eans_of_code.get(coded)
                 or codes_of_ean[scanned] != {code}
+                or hinted_eans[coded] - listing_eans[listing(observation)]
             ):
                 continue
         taken[observation.key] = code
@@ -421,6 +481,7 @@ def join_observations(
     sku_is_listing_id: dict[str, bool] | None = None,
     manufacturer_is_shelf: dict[str, bool] | None = None,
     code_from_hint: dict[str, str] | None = None,
+    code_from_image: dict[str, bool] | None = None,
     id_outlives_code: dict[str, bool] | None = None,
 ) -> JoinResult:
     result = JoinResult()
@@ -483,7 +544,7 @@ def join_observations(
     for observation in ordered:
         if not observation.manufacturer:
             continue
-        if kinds.get(observation.source_id, "barcode-db") == "barcode-db":
+        if kind_of(observation, kinds) == "barcode-db":
             continue
         ean = canonical_ean(observation.ean)
         if ean is not None:
@@ -517,7 +578,7 @@ def join_observations(
     # AFTER the corrections above, because `rejectEans` takes barcodes away and a listing whose
     # only barcode was disbelieved has none.
     result.hint_codes = _hint_codes(
-        ordered, stated, taxonomy, code_from_hint, sku_is_listing_id, declared_codes
+        ordered, stated, taxonomy, code_from_hint, code_from_image or {}, sku_is_listing_id, declared_codes
     )
 
     attributed: list[Observation] = []
@@ -535,7 +596,7 @@ def join_observations(
             code = alias_codes[(observation.manufacturer, code)]
         ean = canonical_ean(observation.ean)
         forced = matches.joins.get(observation.key)
-        is_barcode_db = kinds.get(observation.source_id, "barcode-db") == "barcode-db"
+        is_barcode_db = kind_of(observation, kinds) == "barcode-db"
         if (
             is_barcode_db
             and not forced
@@ -643,7 +704,7 @@ def join_observations(
         for observation in attributed:
             code, ean = codes[observation.key], eans[observation.key]
             if code is not None and ean is not None:
-                by_maker = kinds.get(observation.source_id) == "manufacturer"
+                by_maker = kind_of(observation, kinds) == "manufacturer"
                 stated_eans[by_maker].setdefault((observation.manufacturer, code), set()).add(ean)
         releases = store_releases(
             attributed,
@@ -680,7 +741,7 @@ def join_observations(
     # under code C is C's own barcode. `(manufacturer, ean) -> (owning code, the other side)`.
     manufacturer_code_eans: dict[tuple[str, str], set[str]] = {}
     for observation in attributed:
-        if kinds.get(observation.source_id) != "manufacturer":
+        if kind_of(observation, kinds) != "manufacturer":
             continue
         code, ean = codes[observation.key], eans[observation.key]
         if code is not None and ean is not None:

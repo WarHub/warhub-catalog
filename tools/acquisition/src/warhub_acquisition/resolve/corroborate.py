@@ -24,7 +24,7 @@ produced, though the PRIMARY is still the least-stale (most live-corroborated) b
 from dataclasses import dataclass, field
 
 from warhub_acquisition.ean import canonical_ean
-from warhub_acquisition.models.descriptor import KIND_PRIORITY
+from warhub_acquisition.models.descriptor import KIND_PRIORITY, kind_of
 from warhub_acquisition.models.observation import Observation
 
 # A barcode is LIVE-corroborated when a scraped manufacturer/retailer source currently lists it
@@ -76,7 +76,7 @@ def resolve_ean(
         ean = canonical_ean(member.ean)
         if ean is None:
             continue
-        kind = kinds.get(member.source_id, "barcode-db")
+        kind = kind_of(member, kinds)
         assertions.setdefault(ean, {})[member.source_id] = kind
         asserted_by.setdefault(ean, set()).add(member.key)
         if member_codes is not None:
