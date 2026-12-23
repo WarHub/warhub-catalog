@@ -7,6 +7,8 @@ products:
     sku: '99120143001'
     ean: '5011921272495'
     eanConfidence: confirmed
+    supersedes:
+      - games-workshop/99070108010
     gameSystems:
       - warhammer-40k
     gameSystemsBasis: stated
@@ -31,6 +33,8 @@ products:
     sku: '99120143002'
     ean: '5011921272501'
     eanConfidence: confirmed
+    supersedes:
+      - games-workshop/99120108076
     gameSystems:
       - warhammer-40k
     gameSystemsBasis: stated
@@ -762,8 +766,7 @@ products:
     sku: '99120199094'
     ean: '5011921171453'
     eanConfidence: confirmed
-    supersedes:
-      - games-workshop/99120199098
+    supersededBy: games-workshop/99120199098
     gameSystemsBasis: setting
     settings:
       - warhammer-40k
@@ -783,8 +786,7 @@ products:
     sku: '99120199095'
     ean: '5011921171460'
     eanConfidence: confirmed
-    supersedes:
-      - games-workshop/99120199099
+    supersededBy: games-workshop/99120199099
     gameSystemsBasis: unknown
     settingsBasis: unknown
     category: terrain
@@ -833,7 +835,8 @@ products:
     sku: '99120199098'
     ean: '5011921177592'
     eanConfidence: confirmed
-    supersededBy: games-workshop/99120199094
+    supersedes:
+      - games-workshop/99120199094
     gameSystems:
       - warhammer-40k
     faction: terrain
@@ -874,7 +877,8 @@ products:
     sku: '99120199099'
     ean: '5011921177608'
     eanConfidence: confirmed
-    supersededBy: games-workshop/99120199095
+    supersedes:
+      - games-workshop/99120199095
     gameSystems:
       - warhammer-40k
     faction: terrain
@@ -1145,6 +1149,7 @@ products:
     sku: '99120199131'
     ean: '5011921248209'
     eanConfidence: confirmed
+    supersededBy: games-workshop/99120199154
     gameSystems:
       - warhammer-40k
     faction: terrain
@@ -1261,8 +1266,6 @@ products:
     sku: '99120199133'
     ean: '5011921232949'
     eanConfidence: confirmed
-    supersedes:
-      - games-workshop/60050799011
     gameSystems:
       - warhammer-40k
     gameSystemsBasis: mapped
@@ -1633,6 +1636,8 @@ products:
     sku: '99120199154'
     ean: '5011921269723'
     eanConfidence: confirmed
+    supersedes:
+      - games-workshop/99120199131
     gameSystems:
       - warhammer-40k
     gameSystemsBasis: stated

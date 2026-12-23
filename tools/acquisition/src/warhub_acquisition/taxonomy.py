@@ -34,6 +34,10 @@ class Manufacturer(BaseModel):
     # published TWICE, once under each, because the spellings never met.
     codeRewrite: list[CodeRewrite] = Field(default_factory=list)
     gs1Prefixes: list[str] = Field(default_factory=list)
+    # A regex matched at the start of a barcode: the part of the maker's GS1 block it took numbers
+    # from in turn, so that of two releases of one product the later one has the higher number.
+    # Absent where nobody has measured it. Read by resolve/releases.py.
+    barcodesRise: str | None = None
     vendorNames: list[str] = Field(default_factory=list)
 
 

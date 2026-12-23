@@ -9,6 +9,7 @@ from warhub_acquisition.ean import canonical_ean
 from warhub_acquisition.models.descriptor import KIND_PRIORITY
 from warhub_acquisition.models.observation import Observation
 from warhub_acquisition.resolve.identity import entity_id, slugify
+from warhub_acquisition.resolve.releases import store_releases
 from warhub_acquisition.taxonomy import Taxonomy
 
 
@@ -178,6 +179,9 @@ class JoinResult:
     # sku states none. The resolver counts it as that row's code, so a product only such a row
     # names publishes the code and not just an id spelled like one.
     hint_codes: dict[str, str] = field(default_factory=dict)
+    # `{retired entity id: surviving entity id}`: the links `matches.yaml` declares, their ids read
+    # through `aliases`, and the ones the maker's own store states (resolve/releases.py).
+    supersessions: dict[str, str] = field(default_factory=dict)
 
 
 class _UnionFind:
@@ -417,6 +421,7 @@ def join_observations(
     sku_is_listing_id: dict[str, bool] | None = None,
     manufacturer_is_shelf: dict[str, bool] | None = None,
     code_from_hint: dict[str, str] | None = None,
+    id_outlives_code: dict[str, bool] | None = None,
 ) -> JoinResult:
     result = JoinResult()
     sku_is_listing_id = sku_is_listing_id or {}
@@ -625,15 +630,42 @@ def join_observations(
             stripped.append(observation.model_copy(update={"ean": None}))
         attributed = stripped
 
-    # --- declared supersessions: the two sides must never end up in one group -------------------
+    # --- supersessions: the two sides must never end up in one group ----------------------------
+    # What replaced what: the links a person declared, and the ones the maker's own store states by
+    # keeping one page id across a change of code (resolve/releases.py). From here on they are the
+    # same thing, and the resolver publishes both.
+    result.supersessions = {
+        matches.aliases.get(retired, retired): matches.aliases.get(surviving, surviving)
+        for retired, surviving in matches.supersessions.items()
+    }
+    if id_outlives_code:
+        stated_eans: dict[bool, dict[tuple[str, str], set[str]]] = {True: {}, False: {}}
+        for observation in attributed:
+            code, ean = codes[observation.key], eans[observation.key]
+            if code is not None and ean is not None:
+                by_maker = kinds.get(observation.source_id) == "manufacturer"
+                stated_eans[by_maker].setdefault((observation.manufacturer, code), set()).add(ean)
+        releases = store_releases(
+            attributed,
+            id_outlives_code,
+            codes,
+            {**stated_eans[False], **stated_eans[True]},
+            {
+                slug: spec.barcodesRise
+                for slug, spec in taxonomy.manufacturers.items()
+                if spec.barcodesRise
+            },
+            result.supersessions,
+        )
+        result.supersessions.update(releases.links)
+        result.ambiguous.extend(releases.unordered)
+
     # A pair is expressed as entity ids; both sides of every pair in use today are
     # `manufacturer/<product code>`, so the pair reduces to two codes under one manufacturer (a
     # name-slug suffix simply never equals any observation's normalized code, and the pair is then
     # inert here -- nothing can bridge it by code anyway).
     barred_pairs: dict[str, list[tuple[str, str]]] = {}
-    for retired, surviving in sorted(matches.supersessions.items()):
-        retired = matches.aliases.get(retired, retired)
-        surviving = matches.aliases.get(surviving, surviving)
+    for retired, surviving in sorted(result.supersessions.items()):
         retired_manufacturer, _, retired_code = retired.partition("/")
         surviving_manufacturer, _, surviving_code = surviving.partition("/")
         if (
@@ -962,6 +994,13 @@ def join_observations(
         candidates = sorted(
             {r for m in members for r in slug_index.get((m.manufacturer, slugify(m.name)), [])}
         )
+        # Releases of one product share its name. A row last seen before the newer release appeared
+        # anywhere can only be the older one.
+        if len({lineage.find(provisional[c]) for c in candidates}) == 1:
+            until = max(m.lastSeen for m in members)
+            out_by_then = [c for c in candidates if min(m.firstSeen for m in groups[c]) <= until]
+            if len(out_by_then) == 1:
+                candidates = out_by_then
         if len(candidates) == 1:
             union(candidates[0], root)
         elif len(candidates) > 1:

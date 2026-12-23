@@ -97,14 +97,11 @@ from warhub_acquisition.classify._llm_common import (
     parse_response,
 )
 from warhub_acquisition.ean import canonical_ean
-from warhub_acquisition.evidence.store import EvidenceStore
-from warhub_acquisition.models.descriptor import load_descriptors
 from warhub_acquisition.resolve import layout
 from warhub_acquisition.resolve.corroborate import resolve_ean
 from warhub_acquisition.resolve.identity import slugify
-from warhub_acquisition.resolve.join import Matches, join_observations
-from warhub_acquisition.resolve.resolver import DataPaths
-from warhub_acquisition.taxonomy import Taxonomy
+from warhub_acquisition.resolve.join import Matches
+from warhub_acquisition.resolve.resolver import DataPaths, joined_evidence
 from warhub_acquisition.yamlio import dump_yaml, read_yaml
 
 DEFAULT_BUDGET = 500
@@ -142,6 +139,7 @@ class EntityContext:
     url: str | None
     legacyProductCode: str | None
     evidence: list[str] = field(default_factory=list)
+    supersededBy: str | None = None
 
     def to_context_dict(self) -> dict:
         return {
@@ -175,6 +173,7 @@ def _resolved_entity_contexts(paths: DataPaths) -> dict[str, EntityContext]:
             url=record.get("url"),
             legacyProductCode=None,  # resolved CanonicalProduct records drop raw hints
             evidence=sorted(record.get("evidence") or []),
+            supersededBy=record.get("supersededBy"),
         )
     return contexts
 
@@ -204,18 +203,7 @@ def _parked_entity_contexts(paths: DataPaths) -> dict[str, EntityContext]:
     if not parked_ids:
         return {}
 
-    taxonomy = Taxonomy.load(paths.taxonomy)
-    descriptors = load_descriptors(paths.sources)
-    kinds = {sid: descriptor.kind for sid, descriptor in descriptors.items()}
-    evidence = EvidenceStore(paths.evidence_products).load_all()
-    observations = [observation for source in evidence.values() for observation in source.values()]
-    joined = join_observations(
-        observations,
-        taxonomy,
-        kinds,
-        _load_matches(paths),
-        {sid: d.skuIsListingId for sid, d in descriptors.items()},
-    )
+    joined = joined_evidence(paths)
 
     contexts: dict[str, EntityContext] = {}
     for entity in parked_ids:
@@ -229,7 +217,7 @@ def _parked_entity_contexts(paths: DataPaths) -> dict[str, EntityContext]:
         legacy = next(
             (str(m.hints["legacyProductCode"]) for m in members if m.hints.get("legacyProductCode")), None
         )
-        ean_resolution = resolve_ean(entity, members, kinds)
+        ean_resolution = resolve_ean(entity, members, joined.kinds)
         contexts[entity] = EntityContext(
             entity=entity,
             manufacturer=anchor.manufacturer,
@@ -317,8 +305,9 @@ def generate_candidates(paths: DataPaths) -> list[dict]:
         for pair, rules in rule_pairs.items():
             merged.setdefault(pair, set()).update(rules)
 
-    # A pair already declared as lineage in matches.yaml `supersessions` is settled: the two sides
-    # are the same product under two product codes and are kept apart ON PURPOSE. Re-proposing it
+    # A pair that is lineage already is settled, whether matches.yaml `supersessions` declares it or
+    # the maker's store states it (resolve/releases.py, read here off the published records): the two
+    # sides are the same product under two product codes and are kept apart ON PURPOSE. Re-proposing it
     # as a JOIN would ask a reviewer to re-fold exactly what was deliberately split (and the union
     # barrier in resolve/join.py would refuse the fold anyway), so drop it from the artifact. The
     # name rule matches every such pair -- they share a product name by definition.
@@ -326,6 +315,8 @@ def generate_candidates(paths: DataPaths) -> list[dict]:
     declared = {
         _pair_key(matches.aliases.get(retired, retired), matches.aliases.get(surviving, surviving))
         for retired, surviving in matches.supersessions.items()
+    } | {
+        _pair_key(ctx.entity, ctx.supersededBy) for ctx in contexts.values() if ctx.supersededBy
     }
 
     candidates: list[dict] = []

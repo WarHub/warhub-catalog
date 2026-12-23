@@ -18,19 +18,187 @@
 # there is no entity to link. Those rows carry the retired barcode and change date so the loss is
 # at least visible and countable.
 summary:
-  ready: 0
+  ready: 12
   merged-with-survivor: 0
   conflicting: 1
   stale-register-row: 46
-  contradicts-declared: 3
-  retired-already-declared: 1
+  contradicts-declared: 13
+  retired-already-declared: 4
   unobserved-retired-code: 1
   regional-variant: 308
   same-code: 0
-  already-declared: 785
+  already-declared: 789
   surviving-entity-unresolved: 0
-readyToPromote: {}
+readyToPromote:
+  games-workshop/01249999657: games-workshop/01249999669
+  games-workshop/02010199084: games-workshop/04010199084
+  games-workshop/02030213008: games-workshop/03030213008
+  games-workshop/03010199084: games-workshop/02010199084
+  games-workshop/03050199060: games-workshop/60050199060
+  games-workshop/04249999657: games-workshop/04249999669
+  games-workshop/54170101001: games-workshop/54170101002
+  games-workshop/60050599022: games-workshop/60050599036
+  games-workshop/60050799011: games-workshop/99120199133
+  games-workshop/60249999622: games-workshop/60249999621
+  games-workshop/99070207016: games-workshop/99120207205
+  games-workshop/99229999177: games-workshop/99229999193
 proposals:
+  - bucket: ready
+    manufacturer: games-workshop
+    retiredCode: '01249999657'
+    retiredEan: '5011921263936'
+    retiredSsc: WD08-01
+    survivingSsc: WD08-01
+    retiredEntity: games-workshop/01249999657
+    survivingEntity: games-workshop/01249999669
+    survivingCode: '01249999669'
+    survivingName: WHITE DWARF 527 (AUG-26) (FRANCAIS)
+    survivingEan: '5011921264063'
+    changedOn: '2026-08-21'
+    assertedBy: mfr-gw-trade:01249999669
+  - bucket: ready
+    manufacturer: games-workshop
+    retiredCode: '02010199084'
+    retiredEan: '5011921272396'
+    retiredSsc: 103-17
+    survivingSsc: 103-17
+    retiredEntity: games-workshop/02010199084
+    survivingEntity: games-workshop/04010199084
+    survivingCode: '04010199084'
+    survivingName: 'KILL TEAM: EXODITEN (DEUTSCH)'
+    survivingEan: '5011921272419'
+    changedOn: '2026-08-28'
+    assertedBy: mfr-gw-trade:04010199084
+  - bucket: ready
+    manufacturer: games-workshop
+    retiredCode: '02030213008'
+    retiredEan: '9781804577370'
+    retiredSsc: 95-03
+    survivingSsc: 95-03
+    retiredEntity: games-workshop/02030213008
+    survivingEntity: games-workshop/03030213008
+    survivingCode: '03030213008'
+    survivingName: 'TOMO DE BATALLA: OGOR MAWTRIBES (ESP)'
+    survivingEan: '9781804577387'
+    changedOn: '2026-08-14'
+    assertedBy: mfr-gw-trade:03030213008
+  - bucket: ready
+    manufacturer: games-workshop
+    retiredCode: '03010199084'
+    retiredEan: '5011921272402'
+    retiredSsc: 103-17
+    survivingSsc: 103-17
+    retiredEntity: games-workshop/03010199084
+    survivingEntity: games-workshop/02010199084
+    survivingCode: '02010199084'
+    survivingName: 'KILL TEAM: ESODITI (ITALIANO)'
+    survivingEan: '5011921272396'
+    changedOn: '2026-08-21'
+    assertedBy: mfr-gw-trade:02010199084
+  - bucket: ready
+    manufacturer: games-workshop
+    retiredCode: '03050199060'
+    retiredEan: '5011921252701'
+    retiredSsc: 102-63
+    survivingSsc: 102-63
+    retiredEntity: games-workshop/03050199060
+    survivingEntity: games-workshop/60050199060
+    survivingCode: '60050199060'
+    survivingName: 'KILL TEAM: APPROVED OPS CARDS 2025 (ENG)'
+    survivingEan: '5011921252671'
+    changedOn: '2026-07-24'
+    assertedBy: mfr-gw-trade:60050199060
+  - bucket: ready
+    manufacturer: games-workshop
+    retiredCode: '04249999657'
+    retiredEan: '5011921264544'
+    retiredSsc: WD08-04
+    survivingSsc: WD08-04
+    retiredEntity: games-workshop/04249999657
+    survivingEntity: games-workshop/04249999669
+    survivingCode: '04249999669'
+    survivingName: WHITE DWARF 527 (AUG-26) (DEUTSCH)
+    survivingEan: '5011921264728'
+    changedOn: '2026-08-21'
+    assertedBy: mfr-gw-trade:04249999669
+  - bucket: ready
+    manufacturer: games-workshop
+    retiredCode: '54170101001'
+    retiredEan: '5011921196890'
+    retiredSsc: 60-11
+    survivingSsc: 60-11
+    retiredEntity: games-workshop/54170101001
+    survivingEntity: games-workshop/54170101002
+    survivingCode: '54170101002'
+    survivingName: S/M INTERC +PAINTS GER/FRE/ITA/DUT/CZ/SL
+    survivingEan: '5011921260324'
+    changedOn: '2026-07-03'
+    assertedBy: mfr-gw-trade:54170101002
+  - bucket: ready
+    manufacturer: games-workshop
+    retiredCode: '60050599022'
+    retiredEan: '5011921213658'
+    retiredSsc: 301-19
+    survivingSsc: 301-19
+    retiredEntity: games-workshop/60050599022
+    survivingEntity: games-workshop/60050599036
+    survivingCode: '60050599036'
+    survivingName: 'NECROMUNDA: CORE GANG TACTICS CARDS'
+    survivingEan: '5011921282074'
+    changedOn: '2026-07-24'
+    assertedBy: mfr-gw-trade:60050599036
+  - bucket: ready
+    manufacturer: games-workshop
+    retiredCode: '60050799011'
+    retiredEan: '5011921219179'
+    retiredSsc: 109-31
+    survivingSsc: 66-72
+    retiredEntity: games-workshop/60050799011
+    survivingEntity: games-workshop/99120199133
+    survivingCode: '99120199133'
+    survivingName: 'WARHAMMER 40000: VOID WAR BASES'
+    survivingEan: '5011921232949'
+    changedOn: '2024-09-02'
+    assertedBy: mfr-gw-trade:99120199133
+  - bucket: ready
+    manufacturer: games-workshop
+    retiredCode: '60249999622'
+    retiredEan: '5011921189342'
+    retiredSsc: WD08-60
+    survivingSsc: WD08-60
+    retiredEntity: games-workshop/60249999622
+    survivingEntity: games-workshop/60249999621
+    survivingCode: '60249999621'
+    survivingName: WHITE DWARF 479 (AUG-22) (ENGLISH)
+    survivingEan: '5011921189335'
+    changedOn: '2022-09-12'
+    assertedBy: mfr-gw-trade:60249999621
+  - bucket: ready
+    manufacturer: games-workshop
+    retiredCode: '99070207016'
+    retiredEan: '5011921145522'
+    retiredSsc: 94-35
+    survivingSsc: 94-35
+    retiredEntity: games-workshop/99070207016
+    survivingEntity: games-workshop/99120207205
+    survivingCode: '99120207205'
+    survivingName: Mortisan Ossifector
+    survivingEan: '5011921254620'
+    changedOn: '2026-05-29'
+    assertedBy: mfr-gw-trade:99120207205
+  - bucket: ready
+    manufacturer: games-workshop
+    retiredCode: '99229999177'
+    retiredEan: '5011921169634'
+    retiredSsc: 66-25
+    survivingSsc: 66-25
+    retiredEntity: games-workshop/99229999177
+    survivingEntity: games-workshop/99229999193
+    survivingCode: '99229999193'
+    survivingName: 'WARHAMMER COLOUR: VERDIA VELDT TUFTS'
+    survivingEan: '5011921248094'
+    changedOn: '2026-06-19'
+    assertedBy: mfr-gw-trade:99229999193
   - bucket: conflicting
     manufacturer: games-workshop
     retiredCode: '99120207141'
@@ -644,6 +812,19 @@ proposals:
     assertedBy: mfr-gw-trade:99120208045
   - bucket: contradicts-declared
     manufacturer: games-workshop
+    retiredCode: '99070117018'
+    retiredEan: '5011921171897'
+    retiredSsc: 51-59
+    survivingSsc: 51-59
+    retiredEntity: games-workshop/99070117018
+    survivingEntity: games-workshop/99070117009
+    survivingCode: '99070117009'
+    survivingName: GENESTEALER CULTS ABOMINANT
+    survivingEan: '5011921111046'
+    changedOn: '2021-11-08'
+    assertedBy: mfr-gw-trade:99070117009
+  - bucket: contradicts-declared
+    manufacturer: games-workshop
     retiredCode: '99120104091'
     retiredEan: '5011921194315'
     retiredSsc: 46-09
@@ -655,6 +836,32 @@ proposals:
     survivingEan: '5011921162727'
     changedOn: '2023-06-19'
     assertedBy: mfr-gw-trade:99120104067
+  - bucket: contradicts-declared
+    manufacturer: games-workshop
+    retiredCode: '99120199098'
+    retiredEan: '5011921177592'
+    retiredSsc: 64-55
+    survivingSsc: 64-55
+    retiredEntity: games-workshop/99120199098
+    survivingEntity: games-workshop/99120199094
+    survivingCode: '99120199094'
+    survivingName: B/Z FRONTERIS:STC HAB-BUNKER & STOCKADES
+    survivingEan: '5011921171453'
+    changedOn: '2024-01-15'
+    assertedBy: mfr-gw-trade:99120199094
+  - bucket: contradicts-declared
+    manufacturer: games-workshop
+    retiredCode: '99120199099'
+    retiredEan: '5011921177608'
+    retiredSsc: 64-56
+    survivingSsc: 64-56
+    retiredEntity: games-workshop/99120199099
+    survivingEntity: games-workshop/99120199095
+    survivingCode: '99120199095'
+    survivingName: 'B/Z FRONTERIS: VOX-ANTENNA/AUSPEX SHRINE'
+    survivingEan: '5011921171460'
+    changedOn: '2024-01-15'
+    assertedBy: mfr-gw-trade:99120199095
   - bucket: contradicts-declared
     manufacturer: games-workshop
     retiredCode: '99120204035'
@@ -681,6 +888,123 @@ proposals:
     survivingEan: '5011921157204'
     changedOn: '2021-09-13'
     assertedBy: mfr-gw-trade:99120209080
+  - bucket: contradicts-declared
+    manufacturer: games-workshop
+    retiredCode: '99120218073'
+    retiredEan: '5011921166022'
+    retiredSsc: 96-23
+    survivingSsc: 96-23
+    retiredEntity: games-workshop/99120218073
+    survivingEntity: games-workshop/99120218008
+    survivingCode: '99120218008'
+    survivingName: STORMCAST ETERNALS STARDRAKE
+    survivingEan: '5011921069729'
+    changedOn: '2021-08-09'
+    assertedBy: mfr-gw-trade:99120218008
+  - bucket: contradicts-declared
+    manufacturer: games-workshop
+    retiredCode: '99120901004'
+    retiredEan: '5011921146123'
+    retiredSsc: 200-47
+    survivingSsc: 200-47
+    retiredEntity: games-workshop/99120901004
+    survivingEntity: games-workshop/99120901001
+    survivingCode: '99120901001'
+    survivingName: 'BLOOD BOWL: CHAOS CHOSEN TEAM'
+    survivingEan: '5011921102921'
+    changedOn: '2020-11-16'
+    assertedBy: mfr-gw-trade:99120901001
+  - bucket: contradicts-declared
+    manufacturer: games-workshop
+    retiredCode: '99120901005'
+    retiredEan: '5011921146208'
+    retiredSsc: 200-57
+    survivingSsc: 200-57
+    retiredEntity: games-workshop/99120901005
+    survivingEntity: games-workshop/99120901002
+    survivingCode: '99120901002'
+    survivingName: 'BLOOD BOWL: NURGLE TEAM'
+    survivingEan: '5011921112586'
+    changedOn: '2020-11-16'
+    assertedBy: mfr-gw-trade:99120901002
+  - bucket: contradicts-declared
+    manufacturer: games-workshop
+    retiredCode: '99120905002'
+    retiredEan: '5011921154920'
+    retiredSsc: 200-17
+    survivingSsc: 200-17
+    retiredEntity: games-workshop/99120905002
+    survivingEntity: games-workshop/99120905001
+    survivingCode: '99120905001'
+    survivingName: 'BLOOD BOWL: DWARF TEAM'
+    survivingEan: '5011921081936'
+    changedOn: '2020-11-16'
+    assertedBy: mfr-gw-trade:99120905001
+  - bucket: contradicts-declared
+    manufacturer: games-workshop
+    retiredCode: '99120906002'
+    retiredEan: '5011921146239'
+    retiredSsc: 200-11
+    survivingSsc: 200-11
+    retiredEntity: games-workshop/99120906002
+    survivingEntity: games-workshop/99120906001
+    survivingCode: '99120906001'
+    survivingName: 'BLOOD BOWL: SKAVEN TEAM'
+    survivingEan: '5011921080472'
+    changedOn: '2020-11-16'
+    assertedBy: mfr-gw-trade:99120906001
+  - bucket: contradicts-declared
+    manufacturer: games-workshop
+    retiredCode: '99120908002'
+    retiredEan: '5011921146178'
+    retiredSsc: 200-74
+    survivingSsc: 200-74
+    retiredEntity: games-workshop/99120908002
+    survivingEntity: games-workshop/99120908001
+    survivingCode: '99120908001'
+    survivingName: 'BLOOD BOWL: LIZARDMEN TEAM'
+    survivingEan: '5011921126156'
+    changedOn: '2020-11-16'
+    assertedBy: mfr-gw-trade:99120908001
+  - bucket: contradicts-declared
+    manufacturer: games-workshop
+    retiredCode: '99120999011'
+    retiredEan: '5011921146154'
+    retiredSsc: 200-23
+    survivingSsc: 200-23
+    retiredEntity: games-workshop/99120999011
+    survivingEntity: games-workshop/99120999001
+    survivingCode: '99120999001'
+    survivingName: BLOOD BOWL OGRE
+    survivingEan: '5011921084838'
+    changedOn: '2020-11-16'
+    assertedBy: mfr-gw-trade:99120999001
+  - bucket: retired-already-declared
+    manufacturer: games-workshop
+    retiredCode: '99070201009'
+    retiredEan: '5011921063741'
+    retiredSsc: 83-32
+    survivingSsc: 83-32
+    retiredEntity: games-workshop/99070201009
+    survivingEntity: games-workshop/99070201028
+    survivingCode: '99070201028'
+    survivingName: 'MAGGOTKIN OF NURGLE: LORD OF PLAGUES'
+    survivingEan: '5011921170326'
+    changedOn: '2021-11-15'
+    assertedBy: mfr-gw-trade:99070201028
+  - bucket: retired-already-declared
+    manufacturer: games-workshop
+    retiredCode: '99070201024'
+    retiredEan: '5011921092529'
+    retiredSsc: 83-49
+    survivingSsc: 83-49
+    retiredEntity: games-workshop/99070201024
+    survivingEntity: games-workshop/99070201029
+    survivingCode: '99070201029'
+    survivingName: 'MAGGOTKIN OF NURGLE: LORD OF BLIGHTS'
+    survivingEan: '5011921170333'
+    changedOn: '2021-11-15'
+    assertedBy: mfr-gw-trade:99070201029
   - bucket: retired-already-declared
     manufacturer: games-workshop
     retiredCode: '99070207010'
@@ -690,10 +1014,23 @@ proposals:
     retiredEntity: games-workshop/99070207010
     survivingEntity: games-workshop/99070207021
     survivingCode: '99070207021'
-    survivingName: Mortisan Boneshaper
+    survivingName: OSSIARCH BONEREAPERS MORTISAN BONESHAPER
     survivingEan: '5011921204281'
     changedOn: '2023-03-20'
     assertedBy: mfr-gw-trade:99070207021
+  - bucket: retired-already-declared
+    manufacturer: games-workshop
+    retiredCode: '99120219004'
+    retiredEan: '5011921097487'
+    retiredSsc: 87-28
+    survivingSsc: 87-28
+    retiredEntity: games-workshop/99120219004
+    survivingEntity: games-workshop/99120219017
+    survivingCode: '99120219017'
+    survivingName: Akhelian King
+    survivingEan: '5011921173563'
+    changedOn: '2022-02-28'
+    assertedBy: mfr-gw-trade:99120219017
   - bucket: unobserved-retired-code
     manufacturer: games-workshop
     retiredCode: '9923999910404'
@@ -5025,32 +5362,6 @@ proposals:
     assertedBy: mfr-gw-trade:60040299160
   - bucket: already-declared
     manufacturer: games-workshop
-    retiredCode: '60050799011'
-    retiredEan: '5011921219179'
-    retiredSsc: 109-31
-    survivingSsc: 66-72
-    retiredEntity: games-workshop/60050799011
-    survivingEntity: games-workshop/99120199133
-    survivingCode: '99120199133'
-    survivingName: 'WARHAMMER 40000: VOID WAR BASES'
-    survivingEan: '5011921232949'
-    changedOn: '2024-09-02'
-    assertedBy: mfr-gw-trade:99120199133
-  - bucket: already-declared
-    manufacturer: games-workshop
-    retiredCode: '60249999622'
-    retiredEan: '5011921189342'
-    retiredSsc: WD08-60
-    survivingSsc: WD08-60
-    retiredEntity: games-workshop/60249999622
-    survivingEntity: games-workshop/60249999621
-    survivingCode: '60249999621'
-    survivingName: WHITE DWARF 479 (AUG-22) (ENGLISH)
-    survivingEan: '5011921189335'
-    changedOn: '2022-09-12'
-    assertedBy: mfr-gw-trade:60249999621
-  - bucket: already-declared
-    manufacturer: games-workshop
     retiredCode: '99070101002'
     retiredEan: '5011921048335'
     retiredSsc: 48-38
@@ -5337,6 +5648,97 @@ proposals:
     assertedBy: mfr-gw-trade:99070101056
   - bucket: already-declared
     manufacturer: games-workshop
+    retiredCode: '99070101048'
+    retiredEan: '5011921138951'
+    retiredSsc: 48-48
+    survivingSsc: 48-48
+    retiredEntity: games-workshop/99070101048
+    survivingEntity: games-workshop/99120101462
+    survivingCode: '99120101462'
+    survivingName: Captain in Gravis Armour with Master-crafted Heavy Bolt Rifle
+    survivingEan: '5011921255955'
+    changedOn: '2026-09-18'
+    assertedBy: mfr-gw-trade:99120101462
+  - bucket: already-declared
+    manufacturer: games-workshop
+    retiredCode: '99070101049'
+    retiredEan: '5011921140800'
+    retiredSsc: 55-09
+    survivingSsc: 55-09
+    retiredEntity: games-workshop/99070101049
+    survivingEntity: games-workshop/99120101463
+    survivingCode: '99120101463'
+    survivingName: Iron Hands Primaris Upgrades and Transfers
+    survivingEan: '5011921255962'
+    changedOn: '2026-09-25'
+    assertedBy: mfr-gw-trade:99120101463
+  - bucket: already-declared
+    manufacturer: games-workshop
+    retiredCode: '99070101051'
+    retiredEan: '5011921140855'
+    retiredSsc: 55-16
+    survivingSsc: 55-16
+    retiredEntity: games-workshop/99070101051
+    survivingEntity: games-workshop/99120101465
+    survivingCode: '99120101465'
+    survivingName: Salamanders Primaris Upgrades and Transfers
+    survivingEan: '5011921256037'
+    changedOn: '2026-08-14'
+    assertedBy: mfr-gw-trade:99120101465
+  - bucket: already-declared
+    manufacturer: games-workshop
+    retiredCode: '99070101055'
+    retiredEan: '5011921142095'
+    retiredSsc: 48-67
+    survivingSsc: 48-67
+    retiredEntity: games-workshop/99070101055
+    survivingEntity: games-workshop/99120101468
+    survivingCode: '99120101468'
+    survivingName: Librarian In Phobos Armour
+    survivingEan: '5011921256099'
+    changedOn: '2026-09-18'
+    assertedBy: mfr-gw-trade:99120101468
+  - bucket: already-declared
+    manufacturer: games-workshop
+    retiredCode: '99070101061'
+    retiredEan: '5011921145980'
+    retiredSsc: 48-61
+    survivingSsc: 48-61
+    retiredEntity: games-workshop/99070101061
+    survivingEntity: games-workshop/99120101472
+    survivingCode: '99120101472'
+    survivingName: Space Marine Captain
+    survivingEan: '5011921256181'
+    changedOn: '2026-08-28'
+    assertedBy: mfr-gw-trade:99120101472
+  - bucket: already-declared
+    manufacturer: games-workshop
+    retiredCode: '99070101062'
+    retiredEan: '5011921999156'
+    retiredSsc: 48-62
+    survivingSsc: 48-62
+    retiredEntity: games-workshop/99070101062
+    survivingEntity: games-workshop/99120101473
+    survivingCode: '99120101473'
+    survivingName: Chaplain
+    survivingEan: '5011921256198'
+    changedOn: '2026-09-18'
+    assertedBy: mfr-gw-trade:99120101473
+  - bucket: already-declared
+    manufacturer: games-workshop
+    retiredCode: '99070101079'
+    retiredEan: '5011921177943'
+    retiredSsc: 48-73
+    survivingSsc: 48-73
+    retiredEntity: games-workshop/99070101079
+    survivingEntity: games-workshop/99120101482
+    survivingCode: '99120101482'
+    survivingName: Space Marines Lieutenant
+    survivingEan: '5011921256372'
+    changedOn: '2026-09-18'
+    assertedBy: mfr-gw-trade:99120101482
+  - bucket: already-declared
+    manufacturer: games-workshop
     retiredCode: '99070102002'
     retiredEan: '5011921080755'
     retiredSsc: 43-46
@@ -5519,6 +5921,19 @@ proposals:
     assertedBy: mfr-gw-trade:99070107002
   - bucket: already-declared
     manufacturer: games-workshop
+    retiredCode: '99070107002'
+    retiredEan: '5011921153749'
+    retiredSsc: 57-11
+    survivingSsc: 57-11
+    retiredEntity: games-workshop/99070107002
+    survivingEntity: games-workshop/99120107024
+    survivingCode: '99120107024'
+    survivingName: Grand Master Voldus
+    survivingEan: '5011921255924'
+    changedOn: '2026-09-18'
+    assertedBy: mfr-gw-trade:99120107024
+  - bucket: already-declared
+    manufacturer: games-workshop
     retiredCode: '99070108006'
     retiredEan: '5011921126194'
     retiredSsc: 52-15
@@ -5530,6 +5945,58 @@ proposals:
     survivingEan: '5011921156696'
     changedOn: '2021-08-02'
     assertedBy: mfr-gw-trade:99070108009
+  - bucket: already-declared
+    manufacturer: games-workshop
+    retiredCode: '99070108007'
+    retiredEan: '5011921138913'
+    retiredSsc: 52-31
+    survivingSsc: 52-31
+    retiredEntity: games-workshop/99070108007
+    survivingEntity: games-workshop/99120108133
+    survivingCode: '99120108133'
+    survivingName: Palatine
+    survivingEan: '5011921256105'
+    changedOn: '2026-09-18'
+    assertedBy: mfr-gw-trade:99120108133
+  - bucket: already-declared
+    manufacturer: games-workshop
+    retiredCode: '99070108009'
+    retiredEan: '5011921156696'
+    retiredSsc: 52-15
+    survivingSsc: 52-15
+    retiredEntity: games-workshop/99070108009
+    survivingEntity: games-workshop/99120108135
+    survivingCode: '99120108135'
+    survivingName: Imagifier
+    survivingEan: '5011921256143'
+    changedOn: '2026-08-28'
+    assertedBy: mfr-gw-trade:99120108135
+  - bucket: already-declared
+    manufacturer: games-workshop
+    retiredCode: '99070108010'
+    retiredEan: '5011921163106'
+    retiredSsc: 01-17
+    survivingSsc: 01-17
+    retiredEntity: games-workshop/99070108010
+    survivingEntity: games-workshop/99120143001
+    survivingCode: '99120143001'
+    survivingName: Blade Champion
+    survivingEan: '5011921272495'
+    changedOn: '2026-08-28'
+    assertedBy: mfr-gw-trade:99120143001
+  - bucket: already-declared
+    manufacturer: games-workshop
+    retiredCode: '99070108012'
+    retiredEan: '5011921183616'
+    retiredSsc: 52-51
+    survivingSsc: 52-51
+    retiredEntity: games-workshop/99070108012
+    survivingEntity: games-workshop/99120108138
+    survivingCode: '99120108138'
+    survivingName: Ministorum Priest with Vindictor
+    survivingEan: '5011921256204'
+    changedOn: '2026-08-14'
+    assertedBy: mfr-gw-trade:99120108138
   - bucket: already-declared
     manufacturer: games-workshop
     retiredCode: '99070109001'
@@ -5634,6 +6101,32 @@ proposals:
     survivingEan: '5011921169900'
     changedOn: '2022-01-31'
     assertedBy: mfr-gw-trade:99070113006
+  - bucket: already-declared
+    manufacturer: games-workshop
+    retiredCode: '99070113005'
+    retiredEan: '5011921163069'
+    retiredSsc: 56-32
+    survivingSsc: 56-32
+    retiredEntity: games-workshop/99070113005
+    survivingEntity: games-workshop/99120113105
+    survivingCode: '99120113105'
+    survivingName: Darkstrider
+    survivingEan: '5011921255580'
+    changedOn: '2026-09-18'
+    assertedBy: mfr-gw-trade:99120113105
+  - bucket: already-declared
+    manufacturer: games-workshop
+    retiredCode: '99070113006'
+    retiredEan: '5011921169900'
+    retiredSsc: 56-16
+    survivingSsc: 56-16
+    retiredEntity: games-workshop/99070113006
+    survivingEntity: games-workshop/99120113106
+    survivingCode: '99120113106'
+    survivingName: Cadre Fireblade
+    survivingEan: '5011921255603'
+    changedOn: '2026-09-18'
+    assertedBy: mfr-gw-trade:99120113106
   - bucket: already-declared
     manufacturer: games-workshop
     retiredCode: '99070116001'
@@ -5753,32 +6246,6 @@ proposals:
     assertedBy: mfr-gw-trade:99070117019
   - bucket: already-declared
     manufacturer: games-workshop
-    retiredCode: '99070117018'
-    retiredEan: '5011921171897'
-    retiredSsc: 51-59
-    survivingSsc: 51-59
-    retiredEntity: games-workshop/99070117018
-    survivingEntity: games-workshop/99070117009
-    survivingCode: '99070117009'
-    survivingName: GENESTEALER CULTS ABOMINANT
-    survivingEan: '5011921111046'
-    changedOn: '2021-11-08'
-    assertedBy: mfr-gw-trade:99070117009
-  - bucket: already-declared
-    manufacturer: games-workshop
-    retiredCode: '99070201009'
-    retiredEan: '5011921063741'
-    retiredSsc: 83-32
-    survivingSsc: 83-32
-    retiredEntity: games-workshop/99070201009
-    survivingEntity: games-workshop/99120201221
-    survivingCode: '99070201028'
-    survivingName: Lord of Plagues
-    survivingEan: '5011921254798'
-    changedOn: '2021-11-15'
-    assertedBy: mfr-gw-trade:99070201028
-  - bucket: already-declared
-    manufacturer: games-workshop
     retiredCode: '99070201021'
     retiredEan: '5011921077380'
     retiredSsc: 83-76
@@ -5792,17 +6259,17 @@ proposals:
     assertedBy: mfr-gw-trade:99070201030
   - bucket: already-declared
     manufacturer: games-workshop
-    retiredCode: '99070201024'
-    retiredEan: '5011921092529'
-    retiredSsc: 83-49
-    survivingSsc: 83-49
-    retiredEntity: games-workshop/99070201024
-    survivingEntity: games-workshop/99120201222
-    survivingCode: '99070201029'
-    survivingName: Lord of Blights
-    survivingEan: '5011921254804'
-    changedOn: '2021-11-15'
-    assertedBy: mfr-gw-trade:99070201029
+    retiredCode: '99070201025'
+    retiredEan: '5011921128143'
+    retiredSsc: 83-88
+    survivingSsc: 83-88
+    retiredEntity: games-workshop/99070201025
+    survivingEntity: games-workshop/99120201218
+    survivingCode: '99120201218'
+    survivingName: Shardspeaker of Slaanesh
+    survivingEan: '5011921254767'
+    changedOn: '2026-09-18'
+    assertedBy: mfr-gw-trade:99120201218
   - bucket: already-declared
     manufacturer: games-workshop
     retiredCode: '99070206003'
@@ -6421,9 +6888,9 @@ proposals:
     retiredSsc: 48-09
     survivingSsc: 48-09
     retiredEntity: games-workshop/99120101212
-    survivingEntity: games-workshop/99120101190
+    survivingEntity: games-workshop/99120101314
     survivingCode: '99120101314'
-    survivingName: Intercessors
+    survivingName: SPACE MARINES ASSAULT SQUAD
     survivingEan: '5011921142439'
     changedOn: '2020-08-31'
     assertedBy: mfr-gw-trade:99120101314
@@ -6739,6 +7206,19 @@ proposals:
     survivingEan: '5011921152919'
     changedOn: '2020-11-30'
     assertedBy: mfr-gw-trade:99120101358
+  - bucket: already-declared
+    manufacturer: games-workshop
+    retiredCode: '99120101366'
+    retiredEan: '5011921162864'
+    retiredSsc: 55-46
+    survivingSsc: 55-46
+    retiredEntity: games-workshop/99120101366
+    survivingEntity: games-workshop/99120101485
+    survivingCode: '99120101485'
+    survivingName: Emperor's Champion
+    survivingEan: '5011921256457'
+    changedOn: '2026-09-18'
+    assertedBy: mfr-gw-trade:99120101485
   - bucket: already-declared
     manufacturer: games-workshop
     retiredCode: '99120102005'
@@ -7898,6 +8378,45 @@ proposals:
     assertedBy: mfr-gw-trade:99120108064
   - bucket: already-declared
     manufacturer: games-workshop
+    retiredCode: '99120108053'
+    retiredEan: '5011921156726'
+    retiredSsc: 52-18
+    survivingSsc: 52-18
+    retiredEntity: games-workshop/99120108053
+    survivingEntity: games-workshop/99120108144
+    survivingCode: '99120108144'
+    survivingName: Hospitaller
+    survivingEan: '5011921256426'
+    changedOn: '2026-08-28'
+    assertedBy: mfr-gw-trade:99120108144
+  - bucket: already-declared
+    manufacturer: games-workshop
+    retiredCode: '99120108065'
+    retiredEan: '5011921156849'
+    retiredSsc: 40-50
+    survivingSsc: 40-50
+    retiredEntity: games-workshop/99120108065
+    survivingEntity: games-workshop/99120108146
+    survivingCode: '99120108146'
+    survivingName: Daemonifuge – Ephrael Stern & Kyganil
+    survivingEan: '5011921256471'
+    changedOn: '2026-08-28'
+    assertedBy: mfr-gw-trade:99120108146
+  - bucket: already-declared
+    manufacturer: games-workshop
+    retiredCode: '99120108076'
+    retiredEan: '5011921172047'
+    retiredSsc: 01-10
+    survivingSsc: 01-10
+    retiredEntity: games-workshop/99120108076
+    survivingEntity: games-workshop/99120143002
+    survivingCode: '99120143002'
+    survivingName: Captain-General Trajann Valoris
+    survivingEan: '5011921272501'
+    changedOn: '2026-09-18'
+    assertedBy: mfr-gw-trade:99120143002
+  - bucket: already-declared
+    manufacturer: games-workshop
     retiredCode: '99120109001'
     retiredEan: '5011921074181'
     retiredSsc: 39-10
@@ -8652,32 +9171,6 @@ proposals:
     assertedBy: mfr-gw-trade:99120199100
   - bucket: already-declared
     manufacturer: games-workshop
-    retiredCode: '99120199098'
-    retiredEan: '5011921177592'
-    retiredSsc: 64-55
-    survivingSsc: 64-55
-    retiredEntity: games-workshop/99120199098
-    survivingEntity: games-workshop/99120199094
-    survivingCode: '99120199094'
-    survivingName: B/Z FRONTERIS:STC HAB-BUNKER & STOCKADES
-    survivingEan: '5011921171453'
-    changedOn: '2024-01-15'
-    assertedBy: mfr-gw-trade:99120199094
-  - bucket: already-declared
-    manufacturer: games-workshop
-    retiredCode: '99120199099'
-    retiredEan: '5011921177608'
-    retiredSsc: 64-56
-    survivingSsc: 64-56
-    retiredEntity: games-workshop/99120199099
-    survivingEntity: games-workshop/99120199095
-    survivingCode: '99120199095'
-    survivingName: 'B/Z FRONTERIS: VOX-ANTENNA/AUSPEX SHRINE'
-    survivingEan: '5011921171460'
-    changedOn: '2024-01-15'
-    assertedBy: mfr-gw-trade:99120199095
-  - bucket: already-declared
-    manufacturer: games-workshop
     retiredCode: '99120201036'
     retiredEan: '5011921063581'
     retiredSsc: 83-24
@@ -9309,7 +9802,7 @@ proposals:
     retiredEntity: games-workshop/99120207086
     survivingEntity: games-workshop/99120207138
     survivingCode: '99120207138'
-    survivingName: LAUKA VAI MOTHER OF NIGHTMARES
+    survivingName: Vengorian Lord
     survivingEan: '5011921196012'
     changedOn: '2023-03-20'
     assertedBy: mfr-gw-trade:99120207138
@@ -9699,7 +10192,7 @@ proposals:
     retiredEntity: games-workshop/99120209053
     survivingEntity: games-workshop/99120209101
     survivingCode: '99120209101'
-    survivingName: GLOOMSPITE GITZ DANKHOLD TROGGOTH
+    survivingName: Dankhold Troggboss
     survivingEan: '5011921170258'
     changedOn: '2023-01-09'
     assertedBy: mfr-gw-trade:99120209101
@@ -9764,7 +10257,7 @@ proposals:
     retiredEntity: games-workshop/99120209100
     survivingEntity: games-workshop/99120209152
     survivingCode: '99120209152'
-    survivingName: Squig Hoppers
+    survivingName: Boingrot Bounderz
     survivingEan: '5011921256891'
     changedOn: '2025-03-10'
     assertedBy: mfr-gw-trade:99120209152
@@ -10095,32 +10588,6 @@ proposals:
     assertedBy: mfr-gw-trade:99120218072
   - bucket: already-declared
     manufacturer: games-workshop
-    retiredCode: '99120218073'
-    retiredEan: '5011921166022'
-    retiredSsc: 96-23
-    survivingSsc: 96-23
-    retiredEntity: games-workshop/99120218073
-    survivingEntity: games-workshop/99120218008
-    survivingCode: '99120218008'
-    survivingName: STORMCAST ETERNALS STARDRAKE
-    survivingEan: '5011921069729'
-    changedOn: '2021-08-09'
-    assertedBy: mfr-gw-trade:99120218008
-  - bucket: already-declared
-    manufacturer: games-workshop
-    retiredCode: '99120219004'
-    retiredEan: '5011921097487'
-    retiredSsc: 87-28
-    survivingSsc: 87-28
-    retiredEntity: games-workshop/99120219004
-    survivingEntity: games-workshop/99120219028
-    survivingCode: '99120219017'
-    survivingName: Akhelian King
-    survivingEan: '5011921229499'
-    changedOn: '2022-02-28'
-    assertedBy: mfr-gw-trade:99120219017
-  - bucket: already-declared
-    manufacturer: games-workshop
     retiredCode: '99120219005'
     retiredEan: '5011921097494'
     retiredSsc: 87-32
@@ -10186,32 +10653,6 @@ proposals:
     assertedBy: mfr-gw-trade:99120219026
   - bucket: already-declared
     manufacturer: games-workshop
-    retiredCode: '99120901004'
-    retiredEan: '5011921146123'
-    retiredSsc: 200-47
-    survivingSsc: 200-47
-    retiredEntity: games-workshop/99120901004
-    survivingEntity: games-workshop/99120901001
-    survivingCode: '99120901001'
-    survivingName: 'BLOOD BOWL: CHAOS CHOSEN TEAM'
-    survivingEan: '5011921102921'
-    changedOn: '2020-11-16'
-    assertedBy: mfr-gw-trade:99120901001
-  - bucket: already-declared
-    manufacturer: games-workshop
-    retiredCode: '99120901005'
-    retiredEan: '5011921146208'
-    retiredSsc: 200-57
-    survivingSsc: 200-57
-    retiredEntity: games-workshop/99120901005
-    survivingEntity: games-workshop/99120901002
-    survivingCode: '99120901002'
-    survivingName: 'BLOOD BOWL: NURGLE TEAM'
-    survivingEan: '5011921112586'
-    changedOn: '2020-11-16'
-    assertedBy: mfr-gw-trade:99120901002
-  - bucket: already-declared
-    manufacturer: games-workshop
     retiredCode: '99120904001'
     retiredEan: '5011921125371'
     retiredSsc: 200-66
@@ -10225,32 +10666,6 @@ proposals:
     assertedBy: mfr-gw-trade:99120904002
   - bucket: already-declared
     manufacturer: games-workshop
-    retiredCode: '99120905002'
-    retiredEan: '5011921154920'
-    retiredSsc: 200-17
-    survivingSsc: 200-17
-    retiredEntity: games-workshop/99120905002
-    survivingEntity: games-workshop/99120905001
-    survivingCode: '99120905001'
-    survivingName: 'BLOOD BOWL: DWARF TEAM'
-    survivingEan: '5011921081936'
-    changedOn: '2020-11-16'
-    assertedBy: mfr-gw-trade:99120905001
-  - bucket: already-declared
-    manufacturer: games-workshop
-    retiredCode: '99120906002'
-    retiredEan: '5011921146239'
-    retiredSsc: 200-11
-    survivingSsc: 200-11
-    retiredEntity: games-workshop/99120906002
-    survivingEntity: games-workshop/99120906001
-    survivingCode: '99120906001'
-    survivingName: 'BLOOD BOWL: SKAVEN TEAM'
-    survivingEan: '5011921080472'
-    changedOn: '2020-11-16'
-    assertedBy: mfr-gw-trade:99120906001
-  - bucket: already-declared
-    manufacturer: games-workshop
     retiredCode: '99120907001'
     retiredEan: '5011921117031'
     retiredSsc: 200-62
@@ -10262,19 +10677,6 @@ proposals:
     survivingEan: '5011921146147'
     changedOn: '2021-04-26'
     assertedBy: mfr-gw-trade:99120907003
-  - bucket: already-declared
-    manufacturer: games-workshop
-    retiredCode: '99120908002'
-    retiredEan: '5011921146178'
-    retiredSsc: 200-74
-    survivingSsc: 200-74
-    retiredEntity: games-workshop/99120908002
-    survivingEntity: games-workshop/99120908001
-    survivingCode: '99120908001'
-    survivingName: 'BLOOD BOWL: LIZARDMEN TEAM'
-    survivingEan: '5011921126156'
-    changedOn: '2020-11-16'
-    assertedBy: mfr-gw-trade:99120908001
   - bucket: already-declared
     manufacturer: games-workshop
     retiredCode: '99120909002'
@@ -10366,19 +10768,6 @@ proposals:
     survivingEan: '5011921146161'
     changedOn: '2021-04-26'
     assertedBy: mfr-gw-trade:99120999012
-  - bucket: already-declared
-    manufacturer: games-workshop
-    retiredCode: '99120999011'
-    retiredEan: '5011921146154'
-    retiredSsc: 200-23
-    survivingSsc: 200-23
-    retiredEntity: games-workshop/99120999011
-    survivingEntity: games-workshop/99120999001
-    survivingCode: '99120999001'
-    survivingName: BLOOD BOWL OGRE
-    survivingEan: '5011921084838'
-    changedOn: '2020-11-16'
-    assertedBy: mfr-gw-trade:99120999001
   - bucket: already-declared
     manufacturer: games-workshop
     retiredCode: '99121499051'

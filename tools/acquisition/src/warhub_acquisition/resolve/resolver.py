@@ -16,7 +16,7 @@ from warhub_acquisition.resolve.attributes import (
     resolve_attributes,
 )
 from warhub_acquisition.resolve.corroborate import find_shared_eans, resolve_ean
-from warhub_acquisition.resolve.join import Matches, join_observations, listed_code
+from warhub_acquisition.resolve.join import JoinResult, Matches, join_observations, listed_code
 from warhub_acquisition.taxonomy import Settings, Taxonomy, load_labels
 from warhub_acquisition.vocabulary import load_vocabulary
 from warhub_acquisition.yamlio import dump_yaml, read_yaml, write_yaml
@@ -292,6 +292,25 @@ class JoinedEvidence:
     descriptors: dict[str, SourceDescriptor]
 
 
+def join_as_declared(
+    observations: list[Observation],
+    taxonomy: Taxonomy,
+    descriptors: dict[str, SourceDescriptor],
+    matches: Matches,
+) -> JoinResult:
+    """`join_observations` with every per-source setting read from the source's descriptor."""
+    return join_observations(
+        observations,
+        taxonomy,
+        {sid: d.kind for sid, d in descriptors.items()},
+        matches,
+        {sid: d.skuIsListingId for sid, d in descriptors.items()},
+        {sid: d.manufacturerIsShelf for sid, d in descriptors.items()},
+        {sid: d.codeFromHint for sid, d in descriptors.items() if d.codeFromHint},
+        {sid: d.idOutlivesCode for sid, d in descriptors.items()},
+    )
+
+
 def joined_evidence(paths: DataPaths) -> JoinedEvidence:
     """Re-run evidence + taxonomy + matches -> entity -> members, exactly as `resolve` does."""
     taxonomy = Taxonomy.load(paths.taxonomy)
@@ -300,12 +319,7 @@ def joined_evidence(paths: DataPaths) -> JoinedEvidence:
     evidence = EvidenceStore(paths.evidence_products).load_all()
     selected = select_product_observations(evidence, descriptors, taxonomy)
     matches: Matches = _load_optional(paths.matches, Matches, Matches())
-    sku_ids = {sid: d.skuIsListingId for sid, d in descriptors.items()}
-    shelves = {sid: d.manufacturerIsShelf for sid, d in descriptors.items()}
-    hint_codes = {sid: d.codeFromHint for sid, d in descriptors.items() if d.codeFromHint}
-    joined = join_observations(
-        selected.observations, taxonomy, kinds, matches, sku_ids, shelves, hint_codes
-    )
+    joined = join_as_declared(selected.observations, taxonomy, descriptors, matches)
     return JoinedEvidence(joined.entities, taxonomy, kinds, descriptors)
 
 
@@ -416,11 +430,7 @@ def resolve_catalog(paths: DataPaths) -> dict[str, list[CanonicalProduct]]:
         raise ValueError("no evidence loaded but catalog files exist; refusing to wipe the catalog")
 
     sku_ids = {sid: d.skuIsListingId for sid, d in descriptors.items()}
-    shelves = {sid: d.manufacturerIsShelf for sid, d in descriptors.items()}
-    hint_codes = {sid: d.codeFromHint for sid, d in descriptors.items() if d.codeFromHint}
-    joined = join_observations(
-        observations, taxonomy, kinds, matches, sku_ids, shelves, hint_codes
-    )
+    joined = join_as_declared(observations, taxonomy, descriptors, matches)
 
     conflicts: list[dict] = list(joined.ambiguous) + crossover_conflicts
     ean_resolutions = {}
@@ -432,13 +442,11 @@ def resolve_catalog(paths: DataPaths) -> dict[str, list[CanonicalProduct]]:
     # a repackaging and must keep its `conflicted` flag, so the bad data stays visible.
     key_to_entity = {m.key: eid for eid, ms in joined.entities.items() for m in ms}
     forced_keys = set(matches.joins)
-    # Declared lineage, alias-resolved on both sides and restricted to entities that actually
-    # resolved (join_observations reports the ones that did not as `unresolved-supersession`).
+    # Lineage, declared or stated by the maker's store, restricted to entities that actually
+    # resolved (join_observations reports a declared one that did not as `unresolved-supersession`).
     superseded_by: dict[str, str] = {}
     supersedes: dict[str, list[str]] = {}
-    for retired, surviving in sorted(matches.supersessions.items()):
-        retired = matches.aliases.get(retired, retired)
-        surviving = matches.aliases.get(surviving, surviving)
+    for retired, surviving in sorted(joined.supersessions.items()):
         if retired in joined.entities and surviving in joined.entities:
             superseded_by[retired] = surviving
             supersedes.setdefault(surviving, []).append(retired)

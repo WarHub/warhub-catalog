@@ -4,6 +4,10 @@ manufacturers:
     codePattern: '\d{11}'
     codeStrip: [GWS, GW-]
     gs1Prefixes: ['5011921']
+    # Of the 765 declared GW links with both barcodes here, 753 rise; the other 12
+    # are regional editions and paint sets (measured 2026-12-23).
+    # `50119219` is left out: GW went back to it. `5011921999170` replaced `5011921085293` in 2020.
+    barcodesRise: '5011921[0-8]'
     # GW-Local: tistaminis.com vendors its new GW stock this way (taxonomy matching is
     # casefolded, so one spelling also covers GW-LOCAL). Live-verified 2026-07-13.
     # GW-Web / GW-OOP: same store, same brand-format tagging convention, discovered on a

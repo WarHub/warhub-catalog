@@ -118,3 +118,14 @@ def test_crossover_rejects_unknown_keys() -> None:
              "strategy": "sitemap-sd-paints",
              "crossoverToProducts": {**VALID_CROSSOVER, "anyOf": [{"nameMatch": r"\bSET\b"}]}}
         )
+
+
+def test_only_a_makers_own_store_can_state_releases(tmp_path: Path) -> None:
+    import pytest
+
+    write_yaml(
+        tmp_path / "ret-shop.yaml",
+        {"id": "ret-shop", "kind": "retailer", "strategy": "shopify", "idOutlivesCode": True},
+    )
+    with pytest.raises(ValueError, match="idOutlivesCode"):
+        load_descriptors(tmp_path)

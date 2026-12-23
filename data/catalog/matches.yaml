@@ -954,6 +954,30 @@ supersessions:
   # -introductorio-esp) are also repackaging, but their surviving entity has no resolved product
   # code (name-slug id), so there is no stable id to link -- documented in the conflicts review doc
   # as needs-direction rather than declared here.
+  # --- Ten links the register writes backwards (corrected 2026-12-23). Its row says the first code
+  # here replaced the second, and three things say otherwise: GW's own store sells the second code
+  # and not the first, the second has the later barcode, and the change dates match the boxes the
+  # second code belongs to (for the five Blood Bowl teams and the Ogre, the edition of November
+  # 2020). `classify --propose-supersessions` lists the register's rows as `contradicts-declared`.
+  games-workshop/99070117009: games-workshop/99070117018
+  games-workshop/99120199094: games-workshop/99120199098
+  games-workshop/99120199095: games-workshop/99120199099
+  games-workshop/99120218008: games-workshop/99120218073
+  games-workshop/99120901001: games-workshop/99120901004
+  games-workshop/99120901002: games-workshop/99120901005
+  games-workshop/99120905001: games-workshop/99120905002
+  games-workshop/99120906001: games-workshop/99120906002
+  games-workshop/99120908001: games-workshop/99120908002
+  games-workshop/99120999001: games-workshop/99120999011
+  # --- Same product and same SS Code across the change, and no register row for it.
+  # Assault Squad (48-09), 2018 box to 2020 box. This link pointed at the Primaris Intercessors
+  # until 2026-12-23. Karanak and the Loonboss on Giant Cave Squig are re-codes a shop's restocked
+  # listing ran into: radaddel's listings of both carry the old barcode and then the new one.
+  games-workshop/99079915006: games-workshop/99129915081
+  games-workshop/99120209103: games-workshop/99120209154
+  # NOT LINKED, though the register has a row for each: White Dwarf 480 to 479 (60249999622,
+  # 60249999621: two issues of a magazine) and the Malevolent Masks card deck to the Void War Bases
+  # (60050799011, 99120199133: the register reused a line).
   # --- Bulk-promoted from data/review/supersession-proposals.yaml (2026-07-30): the `ready`
   # bucket of GW's own "Code Changes" register -- edges where BOTH sides already resolve to
   # their own distinct entity, so declaring the link adds lineage without inventing a record.
@@ -984,8 +1008,6 @@ supersessions:
   games-workshop/60040299086: games-workshop/60040299156
   games-workshop/60040299110: games-workshop/60040299124
   games-workshop/60040299136: games-workshop/60040299160
-  games-workshop/60050799011: games-workshop/99120199133
-  games-workshop/60249999622: games-workshop/60249999621
   games-workshop/99070101002: games-workshop/99070101052
   games-workshop/99070101008: games-workshop/99070101068
   games-workshop/99070101012: games-workshop/99070101064
@@ -1027,7 +1049,6 @@ supersessions:
   games-workshop/99070117007: games-workshop/99070117016
   games-workshop/99070117008: games-workshop/99070117017
   games-workshop/99070117010: games-workshop/99070117019
-  games-workshop/99070117018: games-workshop/99070117009
   games-workshop/99070201009: games-workshop/99120201221
   games-workshop/99070201021: games-workshop/99070201030
   games-workshop/99070201024: games-workshop/99120201222
@@ -1066,7 +1087,7 @@ supersessions:
   games-workshop/99120101191: games-workshop/99120101310
   games-workshop/99120101192: games-workshop/99120101311
   games-workshop/99120101193: games-workshop/99120101312
-  games-workshop/99120101212: games-workshop/99120101190
+  games-workshop/99120101212: games-workshop/99120101314
   games-workshop/99120101216: games-workshop/99120101316
   games-workshop/99120101218: games-workshop/99120101348
   games-workshop/99120101219: games-workshop/99120101349
@@ -1194,8 +1215,6 @@ supersessions:
   games-workshop/99120199038: games-workshop/99120199092
   games-workshop/99120199073: games-workshop/99120108065
   games-workshop/99120199096: games-workshop/99120199100
-  games-workshop/99120199098: games-workshop/99120199094
-  games-workshop/99120199099: games-workshop/99120199095
   games-workshop/99120201036: games-workshop/99120201155
   games-workshop/99120201040: games-workshop/99120201134
   games-workshop/99120201041: games-workshop/99120201135
@@ -1292,23 +1311,16 @@ supersessions:
   games-workshop/99120218039: games-workshop/99120218070
   games-workshop/99120218040: games-workshop/99120218071
   games-workshop/99120218048: games-workshop/99120218072
-  games-workshop/99120218073: games-workshop/99120218008
   games-workshop/99120219004: games-workshop/99120219028
   games-workshop/99120219005: games-workshop/99120219018
   games-workshop/99120219007: games-workshop/99120219019
   games-workshop/99120219008: games-workshop/99120219020
   games-workshop/99120219010: games-workshop/99120219021
   games-workshop/99120219016: games-workshop/99120219026
-  games-workshop/99120901004: games-workshop/99120901001
-  games-workshop/99120901005: games-workshop/99120901002
-  games-workshop/99120905002: games-workshop/99120905001
-  games-workshop/99120906002: games-workshop/99120906001
-  games-workshop/99120908002: games-workshop/99120908001
   games-workshop/99120909002: games-workshop/99120909007
   games-workshop/99120909004: games-workshop/99120909008
   games-workshop/99120999002: games-workshop/99120999013
   games-workshop/99120999003: games-workshop/99120999014
-  games-workshop/99120999011: games-workshop/99120999001
   games-workshop/99121499051: games-workshop/99121499058
   games-workshop/99121499052: games-workshop/99121499056
   games-workshop/99121499053: games-workshop/99121499057

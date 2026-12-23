@@ -2,6 +2,8 @@ id: mfr-gw-algolia
 kind: manufacturer
 strategy: algolia
 baseUrl: https://www.warhammer.com
+# Keys are `<store id>-<product code>`, and GW keeps the id when it repackages the product.
+idOutlivesCode: true
 scope:
   # Games Workshop's Algolia hit payload has no per-product vendor/brand field at all -- same
   # "this whole index IS the manufacturer's own catalog" situation as woo.py's Mantic/Para Bellum
