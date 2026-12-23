@@ -164,38 +164,41 @@ def test_a_misspelled_source_id_fails_loud(evidence) -> None:
 # --- the three bridges that declared a block and never asked it -------------------------------
 
 
-def test_armypainter_set_rows_do_not_pass_its_singles_shape_test(evidence) -> None:
-    """The one declaring-but-unwired bridge whose whitelist was NOT a substitute for the gate.
-
-    Measured 2026-08-05: `is_single` refuses 46 of the 49 crossed rows, but WP8017P, WP8042P and
-    WP8012P have `WP\\d{4}P` skus and 61-112 g dropper weights and pass it. They stayed out of
-    `enrich` only because `match_code` missed and their titles carry no ":" prefix -- a FAILED
-    JOIN, not a refusal -- while carrying real retail EANs the resolver publishes as products.
-    Give the catalog the code (`WP8017`, exactly what `sku.rstrip("PS")` looks up) and the old
-    bridge would have put a box's EAN and $34.12 onto a dropper. The control row below is the
-    same product with the set words removed: it still enriches, so this test fails only for
-    boxes."""
+def test_armypainter_set_rows_are_gated_whatever_their_code_looks_like(evidence) -> None:
+    """WP8017P is a box of eight droppers with the code of a single. Were the gate not asked, its
+    barcode and price would land on the paint the archive holds under WP8017. The control row is the
+    same product without the set words."""
     evidence.catalog("army-painter", [
-        {"name": "Ogre Skin", "productCode": "WP8017",
+        {"name": "Ogre Skin", "productCode": "WP3017",
          "details": {"set": "Warpaints Fanatic", "hex": "#6B7A4A"}},
-        {"name": "Ogre Hide", "productCode": "WP8019",
+        {"name": "Ogre Hide", "productCode": "WP3019",
          "details": {"set": "Warpaints Fanatic", "hex": "#6B7A4B"}},
     ])
     evidence("mfr-armypainter", [
-        {"name": "Kings of War Ogres Paint Set", "sku": "WP8017P", "ean": "5713799801707",
-         "url": "u", "priceUsd": 34.12, "hints": {"grams": 63}},
-        {"name": "Ogre Hide", "sku": "WP8019P", "ean": "5713799801905",
-         "url": "u", "priceUsd": 3.99, "hints": {"grams": 30}},
+        {"name": "Kings of War Ogres Paint Set", "sku": "WP3017P", "ean": "5713799801707",
+         "url": "box", "priceUsd": 34.12, "hints": {"grams": 63}},
+        {"name": "Ogre Hide", "sku": "WP3019P", "ean": "5713799801905",
+         "url": "single", "priceUsd": 3.99, "hints": {"grams": 30}},
     ])
     out = harvest.bridge_armypainter()
     assert out.enrich == {
         "Ogre Hide|Warpaints Fanatic": {
-            "ean": "5713799801905", "sku": "WP8019P", "sourceUrl": "u",
+            "ean": "5713799801905", "sku": "WP3019P", "sourceUrl": "single",
             "source": "mfr-armypainter", "priceUsd": 3.99,
         }
     }
     assert out.additions == []
     assert _reasons(out) == [CROSSED]
+
+
+def test_armypainter_boxes_are_the_8000s(evidence) -> None:
+    """A box whose title no predicate knows still has a box's code, and stays out of the paints."""
+    evidence("mfr-armypainter", [
+        {"name": "Combat Se7ens: Dwarven Forge", "sku": "WP8114P", "ean": "5713799811409", "url": "u", "hints": {}},
+    ])
+    out = harvest.bridge_armypainter()
+    assert (out.enrich, out.additions) == ({}, [])
+    assert [c["sku"] for c in out.candidates] == ["WP8114P"]
 
 
 def test_monument_set_rows_are_gated_even_when_the_producttype_lies(evidence) -> None:

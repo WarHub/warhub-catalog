@@ -29,6 +29,11 @@ public class PaintTypeClassifierTests
     [InlineData("army-painter", "Warpaints Primer", "Spray")]
     [InlineData("ak-interactive", "Quick Gen", "Contrast")]
     [InlineData("ak-interactive", "Ink (3rd Gen)", "Ink")]
+    [InlineData("ak-interactive", "Spray", "Spray")]
+    [InlineData("ak-interactive", "Dual Exo", "Standard")]
+    [InlineData("army-painter", "GameMaster", "Spray")]
+    [InlineData("army-painter", "Quickshade Dip", "Wash")]
+    [InlineData("monument-pro-acryl", "Pro Acryl Spray", "Spray")]
     [InlineData("green-stuff-world", "Dipping Inks", "Contrast")]
     [InlineData("green-stuff-world", "Chameleon Colorshift Metallic", "Colorshift")]
     [InlineData("scale75", "Instant Colors Range", "Contrast")]
@@ -106,6 +111,19 @@ public class PaintTypeClassifierTests
     [InlineData("Ivory White", "Standard")]
     public void TheMasterclassSets_FollowTheirContentsLists(string name, string expected) =>
         Assert.Equal(expected, Type("army-painter", "John Blanche Masterclass", name));
+
+    [Theory]
+    [InlineData("Black Tone", "Wash")]
+    [InlineData("Military Shade", "Wash")]
+    [InlineData("Rust", "Technical")]
+    [InlineData("Dark Feldgrau", "Standard")]
+    public void TheHistoricalSets_HoldFourWashesAndARust(string name, string expected) =>
+        Assert.Equal(expected, Type("army-painter", "Warpaints Historical", name));
+
+    /// <summary>`Burnt Umber/Brown Wash` is an oil titled with what it is used for.</summary>
+    [Fact]
+    public void AnOil_IsNotTheWashItIsNamedFor() =>
+        Assert.Equal("Standard", Type("ak-interactive", "Abteilung 502 Oils", "Burnt Umber/Brown Wash"));
 
     [Theory]
     [InlineData("Washes", "Wash")]

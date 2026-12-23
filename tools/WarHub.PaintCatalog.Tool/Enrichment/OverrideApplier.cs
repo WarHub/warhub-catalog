@@ -167,6 +167,14 @@ public static class OverrideApplier
         // suspicion standing; an override that states the discontinuation settles it.
         bool settled = over.IsDiscontinued == true && p.Status == "suspected-discontinued";
 
+        string name = over.Name ?? p.Name;
+        string set = over.Set ?? p.Set;
+        string? productCode = over.ProductCode ?? p.ProductCode;
+        // The classifier read the paint as the source files it. One the override moves is read
+        // again as what it is: a paint corrected out of a primer range is no primer.
+        bool moved = (name, set, productCode) != (p.Name, p.Set, p.ProductCode);
+        string? role = moved ? RoleClassifier.Classify(brandSlug, set, name, productCode) : p.Role;
+
         return p with
         {
             Status = settled ? "discontinued" : p.Status,
@@ -179,9 +187,9 @@ public static class OverrideApplier
             // in PaintCatalogApp), which is deliberate and is the half of the contract a
             // renaming block has to honour: those files must key the paint by the name the
             // BASE emits, never the corrected one.
-            Name = over.Name ?? p.Name,
-            Set = over.Set ?? p.Set,
-            ProductCode = over.ProductCode ?? p.ProductCode,
+            Name = name,
+            Set = set,
+            ProductCode = productCode,
             // COLOURLESS CLEARS THE COLOUR, and does it here rather than at the call sites.
             // The assertion and its consequence cannot be separated: a varnish that keeps a
             // #FFFFFF stand-in is still a node in the equivalence graph no matter what the
@@ -198,9 +206,8 @@ public static class OverrideApplier
             G = colourless ? 0 : newG,
             B = colourless ? 0 : newB,
             Colourless = over.Colourless ?? p.Colourless,
-            // The classifier has already run (PaintCatalogApp enrichment chain), so this is
-            // the per-record last word over it. RoleInvariant checks the pair afterwards.
-            Role = over.Role ?? p.Role,
+            // The per-record last word over the classifier. RoleInvariant checks the pair afterwards.
+            Role = over.Role ?? role,
             VolumeMl = contents.VolumeMl,
             WeightG = contents.WeightG,
             Packaging = contents.Container,

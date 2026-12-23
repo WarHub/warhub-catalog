@@ -9,6 +9,10 @@ namespace WarHub.PaintCatalog.Tool.Enrichment;
 /// saying: a record no source asserted this run follows the current rules like any other, and one
 /// that kept its archived name (`Cryptek Armourshade Gloss`, which GW's trade files call `Cryptek
 /// Armourshade`) is read by that name.
+///
+/// Sets <see cref="PaintRecord.Colourless"/> too, on a varnish, medium or cleaner without a colour.
+/// The role says the paint has none, so a new varnish from a maker's shop needs no declaration. One
+/// that does carry a colour is a contradiction and stays one: <see cref="RoleInvariant"/> refuses it.
 /// </summary>
 public static class PaintKinds
 {
@@ -32,8 +36,10 @@ public static class PaintKinds
         string role = record.Role ?? RoleClassifier.Classify(brandSlug, details.Set, record.Name, record.ProductCode);
         (string? type, bool? metallic) = stated.Of(record);
         bool isMetallic = FinishClassifier.IsMetallic(brandSlug, details.Set, record.Name, role, metallic, details.ColourFamily);
+        bool colourless = RoleClassifier.ColourlessRoles.Contains(role) && string.IsNullOrWhiteSpace(details.Hex);
         return record with
         {
+            Colourless = colourless ? true : record.Colourless,
             Details = details with
             {
                 Type = PaintTypeClassifier.Classify(brandSlug, details.Set, record.Name, role, type, isMetallic),

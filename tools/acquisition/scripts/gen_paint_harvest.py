@@ -6,18 +6,16 @@ catalog's own identities, ONCE, here — so the C# HarvestApplier only ever does
 The committed YAML is the audit trail: it shows
 exactly which store/catalog product matched which paint.
 
-Per-source ROLES (owner decision, 2026-07-23 — see
-docs/research/2026-07-23-paint-manufacturer-harvest-design.md):
+Per-source ROLES (docs/research/2026-07-23-paint-manufacturer-harvest-design.md, widened since):
 
-- catalog  (mfr-vallejo): may propose NEW paints (`additions`) and enrich existing ones.
-- metadata (mfr-armypainter, mfr-monument, mfr-turbodork, mfr-ak-interactive, mfr-mr-hobby):
-  storefronts are never catalog-providers — matched products only fill blanks on EXISTING
-  identities (`enrich`: ean/imageUrl); unmatched paint-like products land in `candidates`
-  (report-only, ignored by C#) for a human to review.
-- ONE DOCUMENTED EXCEPTION to "storefronts are never catalog-providers": `bridge_p3` mints
-  from warmachine.gg, which is a storefront. Maintainer-authorised 2026-08-13; the three
-  grounds and their limits are stated on the bridge, not here, so the exception cannot drift
-  away from the code it licenses.
+- A MAKER'S OWN SHOP OR SITE may propose new paints (`additions`) in the ranges its bridge names,
+  and fills blanks on the ones the catalog has (`enrich`). A bridge names a range when the maker
+  gives each of its paints a code and a name.
+- A RETAILER never proposes one. mr-hobby's supplies barcodes only.
+- EVERYTHING ELSE IS REPORTED. A row that becomes neither lands in `candidates` with the reason
+  (ignored by C#). `unreported` finds a row that left in silence, and the tests hold it at none:
+  182 Army Painter rows, 63 of them paints, went missing for months because one `continue` said
+  nothing.
 
 Most bridges read one evidence directory. mr-hobby reads TWO inputs because no single source
 holds the join: the manufacturer site knows the codes but publishes no barcode, so the bridge
@@ -28,9 +26,10 @@ Output shape per brand file:
 
     <brand-slug>:
       enrich:
-        "{Name}|{Set}": {ean?, imageUrl?, sku?, sourceUrl, source, price<Ccy>?}
+        "{Name}|{Set}": {ean?, imageUrl?, volumeMl?, sku?, sourceUrl, source, price<Ccy>?}
+        "{Name}|{Set}|{code}": the same, where two paints share a name and a set
       additions:
-        - {name, set, productCode?, imageUrl?, sourceUrl, source, price<Ccy>?}
+        - {name, set, productCode?, imageUrl?, volumeMl?, container?, sourceUrl, source, price<Ccy>?}
       candidates:
         - {name, sku?, url?, source, reason}
 
@@ -46,11 +45,13 @@ files and is deterministic; run it after any manual acquire run:
 """
 from __future__ import annotations
 
+import html
 import json
 import re
 import sys
 from functools import lru_cache
 from pathlib import Path
+from typing import NamedTuple
 
 import yaml
 
@@ -91,9 +92,15 @@ from warhub_acquisition.yamlio import dump_yaml  # noqa: E402
 # SM (Speedpaint Marker) deliberately excluded: markers share paint NAMES with the Speedpaint
 # range but are a different product form with their own EANs -- a marker EAN on a dropper
 # paint record would be a false barcode (caught in the 2026-07-23 harvest review).
-TAP_SINGLE_SKU = re.compile(r"^(WP|AW|CP|GM|QS|BF|ST)\d{4}[PS]?$")
-TAP_SINGLE_MAX_GRAMS = 130  # singles are 26-31 g droppers; sprays handled by sku prefix CP
+#
+# Its boxes are numbered in the 8000s (WP8082P `Historical: WWII American`, WP8118P `Combat Se7ens:
+# ...`) whatever their titles say, and its singles never are. The shipping weight does not tell
+# them apart: 21 Historical bottles are listed at 300 g, and a 100 ml primer weighs more than a box
+# of three droppers.
+TAP_SINGLE_SKU = re.compile(r"^(WP|AW|CP|GM|QS|BF|ST)(?!8)\d{4}[PS]?$")
 MONUMENT_NAME = re.compile(r"^PRO Acryl (?:1-Step )?(?:\d+ )?-? ?", re.IGNORECASE)
+MONUMENT_PRIME = re.compile(r"^PRO Acryl PRIME \d+ - ", re.IGNORECASE)
+MONUMENT_SPRAY = re.compile(r"^PRO Acryl Spray - ", re.IGNORECASE)
 
 # Vallejo product_cat slug -> catalog set name. Existing sets use the Arcturus spelling so
 # code-matched enrichment and additions key the same way; starred ones are NEW ranges absent
@@ -127,10 +134,24 @@ TAP_SET_BY_PREFIX = {
     "warpaints fanatic metallic": "Warpaints Fanatic",
     "warpaints air": "Warpaints Air",
     "warpaints air metallics": "Warpaints Air",
+    "warpaints air fluorescent": "Warpaints Air",
     "speedpaint": "Speedpaint Set 2.0",
     "colour primer": "Warpaints Primer",
     # Owner-approved promotion 2026-07-24: Masterclass singles join as their own set.
     "john blanche masterclass": "John Blanche Masterclass",
+    # The maker's own tag for these is WARPAINTS HISTORICAL.
+    "historical": "Warpaints Historical",
+    "quickshade dip": "Quickshade Dip",
+    "gamemaster": "GameMaster",
+    "gamemaster terrain primer": "GameMaster",
+}
+
+# The singles whose title carries no range.
+TAP_SET_BY_SKU = {
+    "WP2000P": "Speedpaint Set 2.0",  # Speedpaint Medium
+    "WP2090P": "Speedpaint Set 2.0",  # Speedpaint Medium 100 ml
+    "AW2001P": "Warpaints Air",  # Airbrush Medium, 100 ml
+    "AW2002P": "Warpaints Air",  # Airbrush Cleaner, 100 ml
 }
 
 
@@ -345,6 +366,37 @@ def stated_kind(observation: dict, source_id: str) -> dict:
     return {}
 
 
+_ML = re.compile(r"\b(\d{1,4})\s?ml\b", re.IGNORECASE)
+_TAG = re.compile(r"<[^>]+>")
+
+
+def stated_size(observation: dict) -> dict:
+    """`{"volumeMl": n}` when the maker's own words give this product one size, else `{}`.
+
+    Its size field first (Green Stuff World), then the title, then the description (AK Interactive
+    prints "It comes in 18ml bottles" on every 3rd Gen page). A text that names two sizes says
+    nothing here: it may be describing the set the paint also comes in.
+    """
+    hints = observation.get("hints") or {}
+    field = hints.get("ml")
+    if isinstance(field, int) and not isinstance(field, bool) and field > 0:
+        return {"volumeMl": field}
+    for text in (observation.get("name"), hints.get("description")):
+        said = {int(n) for n in _ML.findall(html.unescape(_TAG.sub(" ", str(text or ""))))}
+        if said:
+            return {"volumeMl": said.pop()} if len(said) == 1 and 0 not in said else {}
+    return {}
+
+
+def stated_contents(observation: dict, container: str | None = None, *, volume: int | None = None) -> dict:
+    """`stated_size` with what it comes in: `container` where the bridge knows it, or a bottle from
+    60 ml up, which no maker sells as a dropper. `volume` stands in where the page gives none."""
+    size = stated_size(observation) or ({"volumeMl": volume} if volume else {})
+    if container != "spray" and size.get("volumeMl", 0) >= 60:
+        container = "bottle"
+    return {**size, "container": container} if container else size
+
+
 def read_observations(source_id: str) -> list[dict]:
     path = EVIDENCE_DIR / source_id / "observations.jsonl"
     if not path.exists():
@@ -409,6 +461,7 @@ def paint_rows(source_id: str, out: "BrandHarvest") -> list[dict]:
             )
             continue
         rows.append(observation)
+        out.handed_out.append((source_id, observation))
     return rows
 
 
@@ -452,163 +505,96 @@ class BrandHarvest:
         self.enrich: dict[str, dict] = {}
         self.additions: list[dict] = []
         self.candidates: list[dict] = []
-        # The brand catalog this harvest enriches, when the bridge has one. `add_enrich` needs it
-        # to tell a key TWO paints answer to from a key ONE paint answers to; without it every
-        # rival claim is treated as the second, which is the safe direction. See add_enrich.
+        # The brand catalog this harvest enriches, when the bridge has one: `add_enrich` asks it
+        # whether two paints answer to a key.
         self.catalog = catalog
         # Every store product that has claimed an enrich key, in arrival order, and the subset of
         # keys whose claims disagree about which product they are. See add_enrich.
         self.claims: dict[str, list[dict]] = {}
         self.contested: dict[str, list[dict]] = {}
+        # Every row `paint_rows` gave the bridge. See `unreported`.
+        self.handed_out: list[tuple[str, dict]] = []
+        # The pages that only confirm paints the catalog holds, and so leave no entry of their own.
+        self.confirming: set[str | None] = set()
 
-    def routes_by_sku(self, key: str, claims: list[dict]) -> bool:
-        """Do these rival claims each name a DIFFERENT catalog paint under one `{Name}|{Set}`?
+    def refuse(self, observation: dict, source_id: str, reason: str) -> None:
+        """Report a row that becomes neither a paint nor evidence for one."""
+        self.candidates.append(
+            {"name": observation.get("name"), "sku": str(observation.get("sku") or "") or None,
+             "url": observation.get("url"), "source": source_id, "reason": reason})
 
-        The whole of the two-mode distinction in `add_enrich`. True only when the catalog is
-        known, every distinct sku among the claims resolves through `Catalog.owner` to exactly
-        one paint, and those paints are pairwise different records. Then the collision is in the
-        KEY, not in the evidence: the C# routes each entry by sku and each lands correctly.
+    def unreported(self) -> list[tuple[str, dict]]:
+        """The rows the bridge was given and says nothing about: a bug in the bridge, always.
+
+        A row is accounted for when an entry, an addition or a candidate names its page, or when the
+        bridge noted that it confirms what the catalog holds.
         """
-        if self.catalog is None:
-            return False
-        skus = {str(c.get("sku") or "") for c in claims}
-        owners = [self.catalog.owner(key, sku) for sku in skus]
-        if any(owner is None for owner in owners):
-            return False
-        return len({id(owner) for owner in owners}) == len(owners)
+        out = self.to_yaml()
+        told = self.confirming | {e.get("sourceUrl") for e in [*(out.get("enrich") or {}).values(), *(out.get("additions") or [])]}
+        told |= {c.get("url") for c in out.get("candidates") or []}
+        return [(source, o) for source, o in self.handed_out if o.get("url") not in told]
 
-    def add_enrich(self, key: str, **fields: object) -> bool:
-        """File ONE store product's evidence under ONE catalog identity. False = withheld.
+    def add_enrich(self, key: str, *, code: str | None = None, **fields: object) -> bool:
+        """File one store product's evidence under one catalog identity. False = withheld.
 
-        THIS USED TO BE A FIRST-WINS MERGE UNCONDITIONALLY, and that is the bug (2026-08-06).
-        The body was `if v not in (None, "") and k not in entry`, over a dict `setdefault` had
-        already created -- so when two DIFFERENT store products claimed the same `{Name}|{Set}`,
-        the second one's ean, imageUrl, price and sku all hit `k in entry` and vanished. Not
-        overwritten, not reported: gone, with the winner decided by observations.jsonl row
-        order. Measured here, on this branch, against HEAD's generator and HEAD's harvest files
-        (the ratchet reads them, so a regenerated tree undercounts monument): 43 keys were
-        claimed twice or more and 48 rows were discarded that way --
+        `{Name}|{Set}` is not unique, and what goes wrong depends on whose collision it is.
 
-            green-stuff-world  34 keys / 39 rows     ak-interactive  0 / 0
-            vallejo             4 /  4               army-painter    0 / 0
-            monument-pro-acryl  4 /  4               turbo-dork      0 / 0
-            scale75             1 /  1               reaper          0 / 0
-                                                     mr-hobby        0 / 0
+        TWO PAINTS, ONE KEY. Vallejo's `Black|Game Color` is 72.051 and 72.094, Mr Hobby's `Light
+        Blue|Mr Color` is C20 and C323. The product code tells them apart, so the entry is filed
+        under `{Name}|{Set}|{code}` and each paint gets its own. `code` is the catalog's own
+        spelling of it, for a source that spells it differently (`C20` for the catalog's `20`). A
+        product whose code singles out neither paint is withheld.
 
-        -- and the loss was not hypothetical: three monument-pro-acryl records (Blue, Orange,
-        Shadow Flesh) carry a 22 ml Pro Acryl 1-Step bottle's EAN, photo and $6.00 price today
-        because the 1-Step row sat earlier in the file than the dropper's own.
+        TWO PRODUCTS, ONE PAINT. Green Stuff World sells one dipping ink at 17 ml and at 60 ml under
+        one name. Filing either would put one bottle's barcode, photo and price on a record that may
+        be the other, so both are withheld, also when the first had already landed: keeping it made
+        the order of the rows decide (three of Monument's droppers carried a 1-Step bottle's
+        barcode that way). `sku` tells two products from one product seen twice, whose later rows
+        fill the first one's blanks.
 
-        BUT THOSE 43 KEYS ARE TWO DIFFERENT FAILURES, and only one of them is a corruption.
-
-        MODE B -- ONE catalog paint, N store products (gsw 34, monument 4, scale75 1). The entry
-        would put one product's barcode, photo and price onto a paint that is a different
-        product. REFUSED, by the C#'s own rule read from the other end:
-        `HarvestApplier.ApplyEnrichment` meets one entry against N paints and declines because
-        "guessing which of two paints a photo belongs to is worse than leaving both blank"
-        (HarvestApplier.cs:183). A rival claim marks the key contested, drops whatever the first
-        claim filed, and every later claim on it is withheld too.
-
-        MODE A -- ONE catalog KEY, N catalog PAINTS, each store product naming its own (vallejo
-        4, all of vallejo's). `Black|Game Color` is 72.051 AND 72.094; the store ships both and
-        each row's sku is the exact `productCode` of one of them. Nothing is at risk here,
-        because the C# does not route by key alone -- `ApplyEnrichment` disambiguates an
-        ambiguous key by `entry.Sku`, so the entry lands on the correct pot. `enrich` is a dict
-        keyed by identity, so only ONE of the two can be carried; that is a partial gain (one
-        paint enriched, one not), not a wrong value on a right paint. FIRST-WINS IS KEPT, and
-        refusing here would have cost 4 correct imageUrls to prevent nothing -- mfr-vallejo
-        quotes no ean and no price, so those entries carry a photo and a source URL and nothing
-        else. `routes_by_sku` above is the test, and it is `Catalog.owner`, i.e. the same lookup
-        the C# does, rather than a second differently-shaped guess.
-
-        The two modes are distinguished by the CATALOG, not by the store, which is why
-        `BrandHarvest` now takes one. With no catalog (a bare `BrandHarvest()` in a test) every
-        rival claim is Mode B: refusing is the safe default when nothing can vouch for routing.
-
-        `sku` is the rivalry test because it is the only thing an entry carries that names the
-        PRODUCT rather than the paint (and it is exactly what the C# disambiguates on). TWO
-        HONEST LIMITS OF THAT, both measured over all nine bridges on this branch --
-
-          * A repeat claim under the SAME non-blank sku still merges first-wins, so two rows of
-            one product that CONFLICT on a non-blank field lose the second silently. Not
-            reported, and not a property of this rule: it is a property of the data. Across
-            3,217 `add_enrich` calls there are ZERO repeat claims on any key under one sku (nor
-            any with both skus blank, which this rule would likewise read as one product). The
-            branch has never fired. mr-hobby, the one bridge that genuinely unions two sources
-            per identity, does it INSIDE a single call -- the manufacturer pass fills a
-            `confirmed` dict and the retailer pass reads it (see bridge_mrhobby) -- so it never
-            claims a key twice. The branch is kept because "the same product seen twice is not
-            two products" is the correct rule, not because anything needs it today; if a source
-            ever does file one identity from two rows, that silence is the thing to revisit.
-          * So "nothing leaves in silence" is a guarantee about RIVAL products only.
-
-        Detection lives here, in the one place all nine bridges pass through, because the
-        mechanism is shared even where the evidence is not: bridge_monument can settle its four
-        keys with a product code and does (see its two-pass join), bridge_gsw has no code to
-        settle anything with and routes its 34 to `candidates` itself. Whatever the bridge does
-        not resolve, this refuses and `contested_candidates` reports -- including for the five
-        brands that have no contested key today and nobody has had to look at.
+        Whatever is withheld is reported: `contested_candidates`.
         """
         sku = str(fields.get("sku") or "")
+        if self.catalog is not None and key in self.catalog.ambiguous:
+            owner = self.catalog.owner(key, code or sku)
+            if owner is None:
+                self.contested.setdefault(key, []).append(dict(fields))
+                return False
+            key = f"{key}|{owner['productCode']}"
         claims = self.claims.setdefault(key, [])
         rival = bool(claims) and sku not in {str(c.get("sku") or "") for c in claims}
         claims.append(dict(fields))
-        if rival and not self.routes_by_sku(key, claims):
-            self.contested[key] = list(claims)
-        if key in self.contested:
-            # Re-recorded on every later claim so the report names all of them, and popped
-            # rather than left: a key can be Mode A for two claims and become Mode B on a third.
+        if rival or key in self.contested:
+            # Every claim, so that the report names all of them.
             self.contested[key] = list(claims)
             self.enrich.pop(key, None)
             return False
         entry = self.enrich.setdefault(key, {})
-        # A RIVAL claim contributes NOTHING, not even to a blank field. Mode A means the catalog
-        # holds several paints under this key and each store sku names a different one -- but the
-        # harvest can still carry only ONE entry per key, and the C# routes that entry by its
-        # `sku`. So every field in it must come off the product that sku names. Blank-filling from
-        # a rival was the corruption this whole change exists to stop, merely narrowed to the
-        # fields the winner happened to leave empty: measured on a synthetic two-paint catalog,
-        # claim {72.051, imageUrl} then {72.094, imageUrl, ean, priceEur} produced an entry whose
-        # sku routes to 72.051 while its ean and price came off 72.094. Zero occurrences today
-        # (all 8 vallejo Mode-A claims carry imageUrl and nothing else), which is a property of
-        # the data, not of the rule -- hence the rule.
-        if rival:
-            return True
         for k, v in fields.items():
             if v not in (None, "") and k not in entry:
                 entry[k] = v
         return True
 
     def contested_candidates(self) -> list[dict]:
-        """One candidate per withheld claim -- the report half of the refusal above.
+        """One candidate per withheld claim. Derived, never stored, so asking twice says it once.
 
-        Refusing a row and losing a row are different things (the rule `paint_rows` already
-        works to), so a key nobody could settle still has to say so in the file. Pure and
-        idempotent: derived from `self.contested`, never appended to `self.candidates`, so a
-        bridge that resolves its own contests (gsw, monument) emits nothing here twice.
-
-        `name` is the CATALOG name off the key, not the store title -- this candidate is about
-        the identity, and the store row is already pinned by its own sku and sourceUrl. A bridge
-        that wants the store's own wording routes the row itself, before calling add_enrich.
-
-        WHAT A CANDIDATE DOES NOT CARRY, said plainly because the deferral downstream rests on
-        it: `{name, sku, url, source, reason}` and nothing else -- no ean, no price, no
-        imageUrl. A refused row's BARCODE therefore survives only in
-        data/evidence/products/<source>/observations.jsonl, and only a human following `url` or
-        `sku` back into that file can recover it. That is the shape of the loss the GSW refusal
-        below quantifies.
+        `name` is the catalog's name, not the store's title: the candidate is about the identity. It
+        carries no barcode, so what a refused row knew is found by its `sku` or `url` in the evidence.
         """
         out: list[dict] = []
         for key, claims in self.contested.items():
             skus = sorted({str(c.get("sku") or "") or "(none)" for c in claims})
+            shared = self.catalog is not None and key in self.catalog.ambiguous
+            reason = (f"contested identity ({key}) -- several paints share it and this code singles out none of them"
+                      if shared else
+                      f"contested identity ({key}) -- {len(skus)} store products claim it: {', '.join(skus)}")
             for claim in claims:
                 out.append(
                     {"name": key.split("|", 1)[0],
                      "sku": str(claim.get("sku") or "") or None,
                      "url": claim.get("sourceUrl"),
                      "source": claim.get("source"),
-                     "reason": f"contested identity ({key}) -- {len(skus)} store products claim "
-                               f"it: {', '.join(skus)}"}
+                     "reason": reason}
                 )
         return out
 
@@ -675,21 +661,6 @@ def bridge_vallejo() -> BrandHarvest:
             key = catalog.match_name(o["name"], set_name)
         is_prior_addition = code in prior_additions
         if key is not None and not is_prior_addition:
-            # VALLEJO IS `add_enrich`'s MODE A, AND ALL FOUR OF ITS DOUBLE-CLAIMED KEYS ARE.
-            # Not monument's failure and not gsw's: the CATALOG key is ambiguous -- two REAL,
-            # DIFFERENT paints share one `{Name}|{Set}` -- and each store row's sku is the exact
-            # productCode of one of them. Measured on this branch, all four and both claimants
-            # each: `Black|Game Color` {72.051, 72.094}, `Green Grey|Model Color` {70.886,
-            # 70.971}, `Grey|Mecha Color` {69.037, 70.641}, `Red|Model Air` {71.269, 71.102}.
-            # `Catalog.owner` resolves all eight skus to eight distinct records, so
-            # `routes_by_sku` is True and first-wins stands -- HarvestApplier disambiguates an
-            # ambiguous key by `entry.Sku`, so the entry that IS carried lands on its own pot.
-            # The cost is that `enrich` is one dict per key and can only carry one of the two:
-            # four paints keep a photo they would otherwise not have, four go without. A partial
-            # gain. Refusing both would have cost those four imageUrls and prevented nothing --
-            # mfr-vallejo quotes no ean and no price, so there is no wrong value to plant.
-            # Carrying BOTH means keying enrichment by product code, a schema change for another
-            # day; that is the only thing still missing here.
             out.add_enrich(key, imageUrl=o.get("imageUrl"), sku=code, **common)
         elif set_name is not None:
             # New-to-catalog singles AND prior additions (ratchet -- see
@@ -699,7 +670,7 @@ def bridge_vallejo() -> BrandHarvest:
                 {"name": o["name"], "set": set_name, "productCode": code,
                  "imageUrl": o.get("imageUrl"), **common}
             )
-        elif key is None:
+        else:
             out.candidates.append(
                 {"name": o["name"], "sku": code, "url": o.get("url"), "source": "mfr-vallejo",
                  "reason": f"no set mapping for categories: {','.join(slugs) or '(none)'}"}
@@ -742,10 +713,10 @@ AK_SET_BY_SUFFIX = {
 #    each of them -- the suffix would only repeat half the identity key inside the other half;
 #  - ACRYLIC WASH is the same thing one step further out: it routes to set `Acrylic Wash` by
 #    slug below, and all 18 of its additions land there;
-#  - EFECTO HIERRO / EFECTO BRONCE / AGENTE OXIDANTE (AK11266/7/8) are the SPANISH of the English
-#    words immediately before them ('IRON EFFECT – EFECTO HIERRO'), i.e. a translation AK prints
-#    in the title, not further product name. They are listed by their literal text because there
-#    are three of them and no rule distinguishes a gloss from a qualifier; a fourth needs a line.
+#  - EFECTO ESCARCHA / EFECTO HIERRO / EFECTO BRONCE / AGENTE OXIDANTE (AK11263/6/7/8) are the
+#    SPANISH of the English words immediately before them ('IRON EFFECT – EFECTO HIERRO'), i.e. a
+#    translation AK prints in the title, not further product name. They are listed by their literal
+#    text because no rule distinguishes a gloss from a qualifier; a fifth needs a line.
 #
 # `ak_split` itself is deliberately NOT changed. 124 rows reach it with `suffix is None` and the
 # set-resolution below reads that value (`AK_SET_BY_SUFFIX.get(suffix or "")`, the `INK` split,
@@ -753,6 +724,7 @@ AK_SET_BY_SUFFIX = {
 # sets -- and `set` is half the paint identity key. Only the NAME moved.
 AK_LABEL_SUFFIXES = frozenset(AK_SET_BY_SUFFIX) | {
     "ACRYLIC WASH",
+    "EFECTO ESCARCHA",
     "EFECTO HIERRO",
     "EFECTO BRONCE",
     "AGENTE OXIDANTE",
@@ -767,6 +739,66 @@ AK_LABEL_SUFFIXES = frozenset(AK_SET_BY_SUFFIX) | {
 # paints the boxed sets were asking for and nothing else. The gate still rejects everything
 # without a clean AK-number sku, which is what it was written to do.
 AK_SINGLE_SKU = re.compile(r"^AK\d{3,5}$")
+
+
+class AkFamily(NamedTuple):
+    """A range AK sells under article numbers or a title shape of its own."""
+
+    set: str
+    sku: re.Pattern[str]
+    shelf: frozenset[str]  # one of AK's category slugs the row must carry
+    label: re.Pattern[str]  # what the title says beside the paint's name
+    container: str | None = None  # None: the archive's own table knows
+
+
+# The ranges found missing on 2026-12-23: 157 paints AK lists with a code, a name and a range, and
+# the bridge reported as "set/bundle/guide" because their codes are not `AK` and digits. The shelf
+# keeps out what shares a code block: the brush gels among the oils (AKABT114, AKABT117), the boxes
+# among the dense acrylics.
+#
+# AK's page gives no size for the three Abteilung 502 and gouache ranges. All are 20 ml: the oils
+# (AKABT001) and the gouaches (AKG01) in tubes, the pigments (ABTP037) in jars, as the shops that
+# stock them print, read on 2026-12-23.
+AK_FAMILIES = (
+    AkFamily("Abteilung 502 Oils", re.compile(r"AKABT\d{3}"), frozenset({"b2b-oils-single"}),
+             re.compile(r"(?!)"), "tube"),
+    AkFamily("Abteilung 502 Pigments", re.compile(r"ABTPF?\d{3}"), frozenset({"abteilung502"}),
+             re.compile(r"\s+PIGMENT$", re.I), "jar"),
+    AkFamily("Artistic Dense Acrylic", re.compile(r"AKAD0\d{2}"), frozenset({"acrylic-dense-paint"}),
+             re.compile(r"\s+[–-]\s+ARTISTIC DENSE ACRYLIC COLOR$", re.I), "tube"),
+    AkFamily("AK Gouache", re.compile(r"AKG\d{2}"), frozenset({"ak-gouaches"}),
+             re.compile(r"\s+[–-]\s+AK GOUACHE$", re.I), "tube"),
+    # A box of Dual Exo carries no `NNA`/`NNB`, the pair and the half every bottle is numbered with.
+    AkFamily("Dual Exo Scenery", re.compile(r"AK15\d{2}"), frozenset({"b2b-dual-exo-single"}),
+             re.compile(r"^DUAL EXO SCENERY\s*[–-]\s*\d+[AB]\s*[–-]\s*|\s*60\s?ml\.?$", re.I)),
+    AkFamily("Dual Exo", re.compile(r"AK15\d{2}"), frozenset({"b2b-dual-exo-single"}),
+             re.compile(r"^DUAL EXO\s+\d+[AB]\s*[–-]\s*|\s*60\s?ml\.?$", re.I)),
+    AkFamily("Spray", re.compile(r"AK10\d{2}"), frozenset({"b2b-sprays"}),
+             re.compile(r"(\s+COLOR|\s+[–-]\s+QUICK GEN)?\s+SPRAY$", re.I), "spray"),
+    AkFamily("Quick Gen", re.compile(r"AK1708\d"), frozenset({"acrylics-basic-auxiliary"}),
+             re.compile(r"(?!)")),
+)
+
+
+def ak_family(sku: str, name: str, slugs: set[str]) -> tuple[AkFamily, str] | None:
+    """The family a row belongs to and the paint's own name, or None."""
+    for family in AK_FAMILIES:
+        if family.sku.fullmatch(sku) is None or not family.shelf & slugs:
+            continue
+        if family.set.startswith("Dual Exo") and not family.label.match(name):
+            continue
+        return family, ak_title(family.label.sub("", name).strip())
+    return None
+
+
+def ak_title(name: str) -> str:
+    """AK's title with every word capitalised: `Titanium White/Snow white`, `CHAR´S PINK`, `MEDIUM for
+    ARTISTIC DENSE ACRYLIC COLOR`. `NCC GREY` is the grey of a starship's registry number."""
+    def word(match: re.Match[str]) -> str:
+        text = match.group(0)
+        return text if text == "NCC" else text[0].upper() + (text[1:].lower() if text.isupper() else text[1:])
+
+    return re.sub(r"(?<![0-9A-Za-z'])[A-Za-z][A-Za-z']*", word, name.replace("´", "'"))
 
 
 def ak_prettify(name: str) -> str:
@@ -805,10 +837,12 @@ def ak_split(name: str) -> tuple[str, str | None]:
 
 
 def bridge_ak() -> BrandHarvest:
-    """CATALOG role for the store's paint singles since 2026-07-24 (owner-approved promotion):
-    the Trello-tracked gaps (Quick Gen range, 3rd-gen review) come exactly from here. Sets,
-    bundles, guides and everything without a clean AK-number SKU stay out; washes ride along
-    as their own set. Additions are born colour-less; chart swatches heal them later."""
+    """ak-interactive.com, AK's own shop: every single it lists with a code and a range.
+
+    `AK_FAMILIES` names the ranges with an article number or a title shape of their own; the rest
+    are told apart by the range AK prints after the name ("PURPLE – STANDARD") or by the shelf.
+    Additions are born without a colour; AK's charts supply it (swatch-sources.yaml).
+    """
     catalog = Catalog("ak-interactive", BRANDS_DIR)
     prior_additions = previous_addition_codes("ak-interactive")
     out = BrandHarvest(catalog)
@@ -817,12 +851,20 @@ def bridge_ak() -> BrandHarvest:
         key = catalog.match_code(sku)
         common = {"sourceUrl": o.get("url"), "source": "mfr-ak-interactive"}
         if key is not None and sku not in prior_additions:
-            out.add_enrich(key, imageUrl=o.get("imageUrl"), sku=sku, **common,
+            out.add_enrich(key, imageUrl=o.get("imageUrl"), sku=sku, **common, **stated_contents(o),
                            **pinned_price(catalog, key, sku, o, "mfr-ak-interactive"))
             continue
 
         slugs = set((o.get("hints") or {}).get("categorySlugs") or [])
         name_raw = o["name"]
+        found = ak_family(sku, name_raw, slugs)
+        if found is not None:
+            family, name = found
+            out.additions.append(
+                {"name": name, "set": family.set, "productCode": sku, "imageUrl": o.get("imageUrl"),
+                 **stated_contents(o, family.container, volume=20 if family.container in ("tube", "jar") else None),
+                 **common, **observed_price(o, "mfr-ak-interactive")})
+            continue
         # Sets no longer reach here at all: `paint_rows` removed all 285 of them (of 1,142)
         # before the loop, under their own reason. What is left is the SHAPE test -- bundles,
         # guides and anything without a clean AK-number sku -- which the descriptor's predicate
@@ -832,7 +874,7 @@ def bridge_ak() -> BrandHarvest:
             out.candidates.append(
                 {"name": name_raw, "sku": sku or None, "url": o.get("url"),
                  "source": "mfr-ak-interactive",
-                 "reason": "set/bundle/guide (not a promotable single)"}
+                 "reason": "not a single pot of paint (a guide, a book, a figure)"}
             )
             continue
 
@@ -864,8 +906,9 @@ def bridge_ak() -> BrandHarvest:
                 # do not carry -- and `set` is half the paint identity key, so an invented split is
                 # expensive to undo. A future source that states the sub-range can refine it.
                 set_name = "Weathering Effects"
-            elif "3rd-acrylics" in slugs and suffix is None:
-                # Un-suffixed 3rd-gen singles (effects etc.) join the dominant set.
+            elif "3rd-acrylics" in slugs and suffix in (None, "EFECTO ESCARCHA"):
+                # 3rd Gen singles without a range in the title, its effects among them, join the
+                # dominant set.
                 set_name = "Standard (3rd Gen)"
         if set_name is None:
             out.candidates.append(
@@ -881,37 +924,50 @@ def bridge_ak() -> BrandHarvest:
         out.additions.append(
             {"name": ak_prettify(base if suffix in AK_LABEL_SUFFIXES else name_raw),
              "set": set_name, "productCode": sku,
-             "imageUrl": o.get("imageUrl"), **common,
+             "imageUrl": o.get("imageUrl"), **stated_contents(o), **common,
              **observed_price(o, "mfr-ak-interactive")}
         )
     return out
 
 
 def tap_split(title: str) -> tuple[str | None, str]:
-    """'Warpaints Fanatic: Moldy Wine' -> ('warpaints fanatic', 'Moldy Wine')."""
-    if ":" in title:
-        prefix, _, name = title.partition(":")
-        return prefix.strip().lower(), name.strip()
+    """'Warpaints Fanatic: Moldy Wine' -> ('warpaints fanatic', 'Moldy Wine').
+
+    Three Speedpaints are titled with a comma ("Speedpaint, Brazen Copper"). Only a range's own name
+    may end at one: "Airbrush Medium, 100 ml" is a name.
+    """
+    for mark in (":", ","):
+        prefix, found, name = title.partition(mark)
+        if found and (mark == ":" or prefix.strip().lower() in TAP_SET_BY_PREFIX):
+            return prefix.strip().lower(), name.strip()
     return None, title.strip()
 
 
+def tap_refusal(sku: str, title: str) -> str:
+    """Why a row of the shop that is no pot of paint is not in the paint catalog."""
+    if sku.startswith("BNDL"):
+        return "shop bundle: several products at one price, with no barcode of its own"
+    if sku.startswith("SM"):
+        return "a marker, not a pot -- a product"
+    return "not a single pot of paint (a box of several, a brush, a tool)"
+
+
 def bridge_armypainter() -> BrandHarvest:
+    """thearmypainter.com, the maker's own shop.
+
+    A row is a paint when its code is a single's (TAP_SINGLE_SKU) and its title names a range the
+    catalog has a set for. One without a range still fills in the paint its code names.
+    """
     catalog = Catalog("army-painter", BRANDS_DIR)
     prior_additions = previous_addition_codes("army-painter")
     out = BrandHarvest(catalog)
     for o in paint_rows("mfr-armypainter", out):
-        hints = o.get("hints") or {}
         sku = str(o.get("sku") or "")
-        grams = hints.get("grams")
         prefix, paint_name = tap_split(o["name"])
-        is_single = (
-            TAP_SINGLE_SKU.fullmatch(sku) is not None
-            and isinstance(grams, int)
-            and grams <= (500 if sku.startswith("CP") else TAP_SINGLE_MAX_GRAMS)
-        )
-        if not is_single:
-            continue  # sets/bundles/markers: not even candidates, the store is metadata-only
-        set_hint = TAP_SET_BY_PREFIX.get(prefix or "")
+        if TAP_SINGLE_SKU.fullmatch(sku) is None or "triad" in o["name"].lower():
+            out.refuse(o, "mfr-armypainter", tap_refusal(sku, o["name"]))
+            continue
+        set_hint = TAP_SET_BY_PREFIX.get(prefix or "") or TAP_SET_BY_SKU.get(sku)
         # Code-match against ARCTURUS-shaped codes only (store SKUs carry a P/S packaging
         # suffix the base set doesn't). A VERBATIM store-SKU hit is deliberately not trusted:
         # the retired live-Shopify flow planted name-matched store SKUs into the archive
@@ -921,177 +977,114 @@ def bridge_armypainter() -> BrandHarvest:
         key = catalog.match_code(sku.rstrip("PS"))
         if key is None and set_hint is not None:
             key = catalog.match_name(paint_name, set_hint)
+        evidence = {"ean": o.get("ean"), "imageUrl": o.get("imageUrl"), **stated_contents(o),
+                    "sourceUrl": o.get("url"), "source": "mfr-armypainter",
+                    **stated_kind(o, "mfr-armypainter")}
         if key is not None and sku not in prior_additions:
-            out.add_enrich(key, ean=o.get("ean"), imageUrl=o.get("imageUrl"), sku=sku,
-                           sourceUrl=o.get("url"), source="mfr-armypainter",
-                           **pinned_price(catalog, key, sku, o, "mfr-armypainter"), **stated_kind(o, "mfr-armypainter"))
-        elif set_hint is not None and "triad" not in o["name"].lower():
-            # Owner-approved promotion 2026-07-24: unmatched singles under a recognized range
-            # prefix are NEW paints (Fanatic waves, Masterclass) -- born with their store EAN
-            # and image. Triads are 3-packs, never singles.
+            out.add_enrich(key, sku=sku, **evidence,
+                           **pinned_price(catalog, key, sku, o, "mfr-armypainter"))
+        elif set_hint is not None:
             out.additions.append(
-                {"name": paint_name, "set": set_hint, "productCode": sku,
-                 "ean": o.get("ean"), "imageUrl": o.get("imageUrl"),
-                 "sourceUrl": o.get("url"), "source": "mfr-armypainter",
-                 **observed_price(o, "mfr-armypainter"), **stated_kind(o, "mfr-armypainter")}
-            )
+                {"name": paint_name, "set": set_hint, "productCode": sku, **evidence,
+                 **observed_price(o, "mfr-armypainter")})
         else:
-            out.candidates.append(
-                {"name": o["name"], "sku": sku, "url": o.get("url"), "source": "mfr-armypainter",
-                 "reason": "single outside promoted ranges"}
-            )
+            out.refuse(o, "mfr-armypainter", "no range the catalog knows")
     return out
 
 
+def monument_paint(observation: dict) -> dict | None:
+    """The new paint a row of Monument's shop is, or None for a dropper the catalog should know.
+
+    The shop prints no sizes. These are the shops' that stock them, read on 2026-12-23: the airbrush
+    primers and the mediums come in 120 ml bottles, the spray cans hold 500 ml, and the brush-on
+    primers come in the 22 ml dropper that `VolumeTable` gives the brand.
+    """
+    title, sku = str(observation["name"]), str(observation.get("sku") or "")
+    kind = (observation.get("hints") or {}).get("productType")
+    if kind == "Primers":
+        name = MONUMENT_PRIME.sub("PRIME ", title)
+        size = {} if "Brush-On" in name else {"volumeMl": 120, "container": "bottle"}
+        return {"name": name, "set": "Monument Pro Acrylic Primer", **size}
+    if kind == "Paint Mediums":
+        return {"name": MONUMENT_NAME.sub("", title) if "1-Step" not in title else "1-Step Special Sauce Medium",
+                "set": "Pro Acryl Mediums", "volumeMl": 120, "container": "bottle"}
+    if kind == "Spray Paints":
+        return {"name": MONUMENT_SPRAY.sub("", title), "set": "Pro Acryl Spray", "volumeMl": 500, "container": "spray"}
+    paint = title.split(" - ", 1)[-1].strip()
+    if sku.startswith("MPA-5") or "1-step" in title.lower():
+        return {"name": paint, "set": "Pro Acryl 1-Step"}
+    if sku.startswith("AMP-"):
+        return {"name": paint, "set": "AMP Colors"}
+    if sku.startswith("MPA-S"):
+        return {"name": paint, "set": "Monument Pro Signature Series"}
+    return None
+
+
 def bridge_monument() -> BrandHarvest:
-    """METADATA-ONLY storefront, joined CODE-FIRST IN TWO PASSES since 2026-08-06.
+    """monumenthobbies.com, Monument's own shop, joined by code first and by name second.
 
-    monumenthobbies.com ships two ranges that share colour names: the 22 ml PRO Acryl 1-Step
-    bottles (MPA-5xx) and the original droppers (MPA-005 etc.). The catalog knows the droppers
-    by their bare code and the 1-Step range only under the codes a previous harvest minted
-    (MPA-501 ... MPA-510), so `match_code("500")` misses and the one-line join this replaced --
-    `match_code(code) or match_code(code.zfill(3)) or match_name(name)` -- dropped a 1-Step
-    bottle onto the dropper's identity by NAME. First-wins in `add_enrich` then decided the
-    winner by file order, and the 1-Step rows sit first: measured 2026-08-06, `Blue`, `Orange`
-    and `Shadow Flesh` each carry a 1-Step EAN, photo and $6.00 price in
-    data/paints/brands/monument-pro-acryl.yaml (:405-419, :1260-1274, :1393-1407) and only
-    `Warm Yellow` escaped, because MPA-072 happens to precede MPA-504.
-
-    So: a code match OWNS the identity it hits, and a name match may only take a key no code
-    match claimed. That is the other half of the HarvestApplier precedent add_enrich quotes --
-    disambiguate when a SKU can settle it, refuse when it cannot -- and here it settles all four
-    (measured 2026-08-06: contested 4 -> 0, three enrich entries flip to MPA-005/007/042, and
-    MPA-500/504/506/511 land as `Pro Acryl 1-Step` additions instead of vanishing, taking that
-    set from 8 records to 12).
-
-    Ownership is claimed regardless of the `previous_addition_codes` ratchet: a coded product
-    whose entry is deferred to `additions` still IS the paint under that key, so letting a
-    same-named row from another range take the identity it vacated would be the same theft.
-
-    THE ONE THING THIS FIX DOES NOT DO, AND IT MUST BE HANDLED BEFORE THE PAINT TOOL NEXT RUNS.
-    The repair moves three barcodes but cannot un-write the ones already stored, and the
-    archive's non-destructive re-barcoding will keep them:
-
-      655368408984  Blue          brands/monument-pro-acryl.yaml:411  -> addition MPA-500
-      655368429989  Orange        brands/monument-pro-acryl.yaml:1266 -> addition MPA-511
-      655368417375  Shadow Flesh  brands/monument-pro-acryl.yaml:1399 -> addition MPA-506
-
-    Each is a 1-Step bottle's real barcode sitting on a DROPPER record. This harvest now hands
-    the dropper its own (628504411056 / 628504411070 / 628504411421) and mints the 1-Step bottle
-    as its own addition carrying the barcode natively. When the paint tool runs,
-    `PaintRecordAdapter.Merge` gives the primary `ean` slot to fresh and unions the displaced
-    value into `additionalEans` (PaintRecordAdapter.cs:25 and :31-32, via
-    `BarcodeSet.Union(..., [existing.Ean])`) -- deliberately, because "a paint bought years ago
-    must stay resolvable by the barcode on the pot the owner actually has". The result is that
-    each of these three barcodes would be held by TWO records at once: primary on the 1-Step
-    addition, additional on the dropper.
-
-    THAT IS A CHANGE IN DEGREE, and the first draft of this paragraph called it a change in KIND
-    on a claim that is false. Measured 2026-08-06 over ALL 21 files in data/paints/brands (not
-    the nine bridged brands, which are 5,710 records / 2,993 barcodes -- the earlier text
-    miscited the scope in the one sentence whose job is quantification): 8,528 paint records,
-    3,825 distinct barcodes, and exactly ONE barcode held by more than one record --
-    8429551724838, on two `Viking Grey|Xpress Color Intense|72.483` records. Those were called
-    "one identity written twice". They are not: `PaintRecordAdapter.IdentityKey` is
-    set|name|productCode|HEX, and the two differ precisely there (`#374855` vs `#45515D`). So
-    cross-identity barcode sharing is already 1, and these three would make it 4.
-
-    The argument survives the correction and is worth keeping for the right reason: it is not the
-    COUNT that matters but the provenance. 655368408984 was never on any Blue dropper pot -- it
-    was written there by the name-match bug this docstring describes. The union barrier exists to
-    keep a barcode a pot GENUINELY carried resolvable; preserving one it never carried archives
-    the bug in the one shape nothing downstream reviews.
-
-    AND AN OVERRIDE CANNOT CLEAN IT UP AFTERWARDS, for two reasons that both have to be false
-    before one would work. `OverrideApplier.Apply` runs on the FRESH side, before the reconciler
-    (PaintCatalogApp.cs:256 vs :497), so it never sees the archived record that holds the wrong
-    barcode; and its own union is non-destructive in the same way -- OverrideApplier.cs:83 passes
-    `[p.Ean]` into `BarcodeSet.Union`, so even overriding `ean` in place would keep the displaced
-    value. The one intervention that works is to correct the stored `ean:` on those three records
-    in data/paints/brands/monument-pro-acryl.yaml BEFORE the tool runs: `Union` drops any value
-    equal to the primary, so once existing and fresh agree the barcode never enters the set at
-    all. That edit belongs to the archive correction pass (the same one the GSW dipping inks and
-    scale75's `Titanium Grey` need), and it is a PRECONDITION of running the paint tool on this
-    harvest, not a follow-up. Nothing in this change touches the archive, so no duplicate exists
-    on disk today -- this is a debt recorded at the moment it is incurred, not one discovered
-    later.
-
-    For whoever writes that pass: `volumeMl` will not find these records. All 75
-    `Monument Pro Acrylic Paints` records say 22, including `Warm Yellow`, which was never wrong
-    -- it is a brand-wide table default, not evidence. Three tells single out exactly these
-    three, and agree with each other: the `655368...` barcode prefix (3 records; the other 72
-    are `628504...`), `priceUsd` 6.0 (3; 71 are 5.0 and one is 6.25), and a
-    `MH-22-ml-1step-*` image filename (3).
+    Its ranges share colour names: the 1-Step `Blue` (MPA-500) and the dropper `Blue` (MPA-005). So a
+    code match owns the identity it hits, and a name match may only take one no code claims. The
+    claim stands also where the row goes to `additions` (previous_addition_codes): a coded paint is
+    that paint wherever its evidence is filed. The archive writes an airbrush primer's code `002P`
+    where the shop writes `MPAP-002`.
     """
     catalog = Catalog("monument-pro-acryl", BRANDS_DIR)
     prior_additions = previous_addition_codes("monument-pro-acryl")
     out = BrandHarvest(catalog)
-    rows = [o for o in paint_rows("mfr-monument", out)
-            if (o.get("hints") or {}).get("productType") == "Paint Singles"]
+    rows = paint_rows("mfr-monument", out)
 
     def code_key(observation: dict) -> str | None:
-        code = str(observation.get("sku") or "").removeprefix("MPA-")
+        sku = str(observation.get("sku") or "")
+        if sku.startswith("MPAP-"):
+            return catalog.match_code(sku.removeprefix("MPAP-") + "P")
+        code = sku.removeprefix("MPA-")
         return catalog.match_code(code) or catalog.match_code(code.zfill(3))
 
     claimed_by_code = {key for key in map(code_key, rows) if key is not None}
 
     for o in rows:
         sku = str(o.get("sku") or "")
-        name = MONUMENT_NAME.sub("", o["name"]).strip()
-        common = {"ean": o.get("ean"), "imageUrl": o.get("imageUrl"),
-                  "sourceUrl": o.get("url"), "source": "mfr-monument"}
+        paint = monument_paint(o)
+        evidence = {"ean": o.get("ean"), "imageUrl": o.get("imageUrl"),
+                    "sourceUrl": o.get("url"), "source": "mfr-monument", **stated_kind(o, "mfr-monument")}
         key = code_key(o)
-        if key is None:
-            named = catalog.match_name(name)
+        if key is None and (o.get("hints") or {}).get("productType") == "Paint Singles":
+            named = catalog.match_name(MONUMENT_NAME.sub("", o["name"]).strip())
             key = None if named in claimed_by_code else named
         if key is not None and sku not in prior_additions:
-            out.add_enrich(key, sku=sku, **common,
-                           **pinned_price(catalog, key, sku, o, "mfr-monument"), **stated_kind(o, "mfr-monument"))
-            continue
-        # Owner-approved promotion 2026-07-24: the two post-Arcturus ranges join as their own
-        # sets; anything else unmatched stays a candidate.
-        title = o["name"]
-        price = {**observed_price(o, "mfr-monument"), **stated_kind(o, "mfr-monument")}
-        if sku.startswith("MPA-5") or "1-step" in title.lower():
-            paint = title.split(" - ", 1)[-1].strip()
-            out.additions.append(
-                {"name": paint, "set": "Pro Acryl 1-Step", "productCode": sku, **common, **price})
-        elif sku.startswith("AMP-"):
-            paint = title.split(" - ", 1)[-1].strip()
-            out.additions.append(
-                {"name": paint, "set": "AMP Colors", "productCode": sku, **common, **price})
+            size = {k: v for k, v in (paint or {}).items() if k in ("volumeMl", "container")}
+            out.add_enrich(key, sku=sku, **evidence, **size,
+                           **pinned_price(catalog, key, sku, o, "mfr-monument"))
+        elif paint is not None:
+            out.additions.append({**paint, "productCode": sku, **evidence, **observed_price(o, "mfr-monument")})
         else:
-            out.candidates.append(
-                {"name": title, "sku": sku or None, "url": o.get("url"),
-                 "source": "mfr-monument", "reason": "single outside promoted ranges (renamed?)"}
-            )
+            out.refuse(o, "mfr-monument", "single outside promoted ranges (renamed?)")
     return out
 
 
 def bridge_turbodork() -> BrandHarvest:
+    """turbodork.com, Turbo Dork's own shop. It sells its paints to people and, as `Retail` rows, to
+    shops by the case; a case carries its bottle's barcode and names no paint of its own."""
     catalog = Catalog("turbo-dork", BRANDS_DIR)
     prior_additions = previous_addition_codes("turbo-dork")
     out = BrandHarvest(catalog)
-    paint_types = {"TurboShift", "Metallic", "ZeniShift", "Retail"}
     for o in paint_rows("mfr-turbodork", out):
-        hints = o.get("hints") or {}
-        if hints.get("productType") not in paint_types:
-            continue
         sku = str(o.get("sku") or "")
-        key = catalog.match_name(o["name"])
-        common = {"ean": o.get("ean"), "imageUrl": o.get("imageUrl"),
-                  "sourceUrl": o.get("url"), "source": "mfr-turbodork"}
+        if (o.get("hints") or {}).get("productType") == "Retail":
+            out.refuse(o, "mfr-turbodork", "a case, rack or display sold to shops")
+            continue
+        # The one product in two sizes, "Turbo Dork Thinning Medium - 22ml" and "- 120ml".
+        name = re.sub(r"\s+-\s+(\d+)\s?ml$", r" \1 ml", o["name"].removeprefix("Turbo Dork "))
+        key = catalog.match_name(name)
+        evidence = {"ean": o.get("ean"), "imageUrl": o.get("imageUrl"), **stated_contents(o),
+                    "sourceUrl": o.get("url"), "source": "mfr-turbodork", **stated_kind(o, "mfr-turbodork")}
         if key is not None and sku not in prior_additions:
-            out.add_enrich(key, sku=sku, **common,
-                           **pinned_price(catalog, key, sku, o, "mfr-turbodork"), **stated_kind(o, "mfr-turbodork"))
-        elif hints.get("productType") != "Retail":
-            # Owner-approved promotion 2026-07-24: the dedicated paint types
-            # (TurboShift/Metallic/ZeniShift) join the base's single flat set, born with
-            # their store EAN + image. Retail stays a legacy mixed bucket -- never promoted.
+            out.add_enrich(key, sku=sku, **evidence, **pinned_price(catalog, key, sku, o, "mfr-turbodork"))
+        else:
             out.additions.append(
-                {"name": o["name"], "set": "Turbo Dork", "productCode": sku or None, **common,
-                 **observed_price(o, "mfr-turbodork"), **stated_kind(o, "mfr-turbodork")}
-            )
+                {"name": name, "set": "Turbo Dork", "productCode": sku or None, **evidence,
+                 **observed_price(o, "mfr-turbodork")})
     return out
 
 
@@ -1652,11 +1645,9 @@ def bridge_reaper() -> BrandHarvest:
         # 2026-08-05. Reading through the gate is also what keeps it before the enrich/ratchet
         # branch, so a gated row can never oscillate back in (see bridge_gsw).
         if hints.get("category") != "paint":
-            # Unreachable today and kept as a floor, not as live logic: reapermini.com emits
-            # exactly two categories across all 576 observations (paint 462 -- 427 listed plus
-            # 35 named only inside sets -- and paint-set 114, measured 2026-08-08) and
-            # `paint_rows` already removed every paint-set. If the
-            # site ever adds a third kind, it must not be mistaken for a paint.
+            # The site has two kinds today, paints and the boxed sets `paint_rows` removed. A third
+            # must not be mistaken for a paint.
+            out.refuse(o, "mfr-reaper", f"not a paint ({hints.get('category')})")
             continue
         code = str(o.get("sku") or "").lstrip("0")
         line = str(hints.get("line") or "")
@@ -1799,7 +1790,7 @@ def bridge_mrhobby() -> BrandHarvest:
     out = BrandHarvest(catalog)
 
     # Pass 1 -- manufacturer: expand every series range onto catalog identities.
-    confirmed: dict[str, tuple[str, str | None]] = {}  # identity key -> (site code, series url)
+    confirmed: dict[str, tuple[str, str | None]] = {}  # catalog code -> (site code, series url)
     site_codes: set[str] = set()  # every code the manufacturer lists, in or out of the catalog
     for o in paint_rows("mfr-mr-hobby", out):
         codes = mrhobby_expand(o.get("sku"))
@@ -1809,19 +1800,25 @@ def bridge_mrhobby() -> BrandHarvest:
             out.candidates.append({**common, "reason": "product number is not a code range"})
             continue
         site_codes.update(mrhobby_canonical(code) for code in codes)
-        hits = 0
+        absent = []
         for code in codes:
             form = next((f for f in mrhobby_code_forms(code) if f in catalog.by_code), None)
             if form is None:
-                continue
-            hits += 1
-            confirmed.setdefault(catalog.by_code[form], (code, o.get("url")))
-        if hits == 0:
+                absent.append(code)
+            else:
+                confirmed.setdefault(form, (code, o.get("url")))
+        if not absent:
+            out.confirming.add(o.get("url"))
+        elif len(absent) == len(codes):
             plural = "" if len(codes) == 1 else "s"
             out.candidates.append(
                 {**common,
                  "reason": f"manufacturer range absent from catalog ({len(codes)} code{plural})"}
             )
+        else:
+            # The series table is a span ("C1~C189"), so a hole may be a number GSI never used.
+            out.candidates.append(
+                {**common, "reason": f"codes of a known range absent from catalog: {', '.join(absent)}"})
 
     # Pass 2 -- retailer: the barcode, onto identities the catalog already has.
     for item in read_store_barcodes("mr-hobby"):
@@ -1846,18 +1843,10 @@ def bridge_mrhobby() -> BrandHarvest:
         if not ean13_ok(ean) or not ean.startswith(MRHOBBY_GS1_PREFIX):
             out.candidates.append({**common, "reason": f"rejected barcode {ean or '(none)'}"})
             continue
-        key = catalog.by_code[form]
-        if key in catalog.ambiguous:
-            # Two paints answer to this "{Name}|{Set}" (Mr Color 20 and 323 are both "Light
-            # Blue"). The C# fills BOTH from one entry, so enriching would plant this barcode
-            # on a bottle it does not belong to. Report the collision instead.
-            out.candidates.append(
-                {**common, "reason": f"ambiguous catalog identity ({key}) -- barcode {ean}"}
-            )
-            continue
-        site_code, series_url = confirmed.get(key, (None, None))
+        site_code, series_url = confirmed.get(form, (None, None))
         out.add_enrich(
-            key,
+            catalog.by_code[form],
+            code=form,
             ean=ean,
             # Prefer the MANUFACTURER's own spelling and page when its ranges cover this code:
             # the store is the barcode's source, but the site is the authority on the identity.
@@ -1966,7 +1955,7 @@ def bridge_p3() -> BrandHarvest:
     for o in rows:
         sku = str(o.get("sku") or "")
         if not sku.startswith("SFP3-"):
-            continue  # the other 387 rows are miniatures, books and digital downloads
+            continue  # miniatures, books and downloads: this one is a product source, not a paint shop
         name = P3_TITLE.sub("", o["name"]).strip()
         common = {"sourceUrl": o.get("url"), "source": "mfr-warmachine"}
         if not P3_SINGLE_SKU.fullmatch(sku):
@@ -2040,11 +2029,10 @@ def main() -> None:
         content = (
             "# GENERATED by tools/acquisition/scripts/gen_paint_harvest.py -- do not hand-edit.\n"
             "# Projection of committed manufacturer evidence onto the paint catalog's identities.\n"
-            "# `enrich` keys are exact {Name}|{Set} identities (C# fills blank ean/imageUrl only);\n"
-            "# `additions` are new paints from catalog-role sources; `candidates` are report-only.\n"
-            "# `type` and `metallic` are the maker's own filing of the paint, absent where it files none.\n"
-            "# priceEur/priceUsd are the storefront's OWN quoted currency, never converted --\n"
-            "# inert until HarvestApplier reads them (it fills blank ean/imageUrl today).\n"
+            "# `enrich` keys are exact identities, {Name}|{Set}, or {Name}|{Set}|{code} where two paints\n"
+            "# share a name and a set. `additions` are new paints. `candidates` are report-only.\n"
+            "# `type`, `metallic` and `volumeMl` are the maker's own word on the paint, absent where it\n"
+            "# gives none. priceEur/priceUsd are in the shop's own currency, never converted.\n"
             # dump_yaml, NOT yaml.safe_dump, because `sku` is a zero-padded numeric string on
             # Reaper and stock PyYAML emits half of those unquoted. Its YAML 1.1 resolver quotes
             # '89556' (that reads as an int, so it must be protected) but leaves '09736' BARE --

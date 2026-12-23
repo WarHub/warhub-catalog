@@ -175,6 +175,56 @@ public class HarvestApplierTests
         Assert.Equal("https://example/76-010.jpg", result.Single(p => p.ProductCode == "76.010").ImageUrl);
     }
 
+    /// <summary>
+    /// The harvest files paints that share a name under their code. The barcode of a pair is worth
+    /// nothing unless each lands on its own paint, whatever the shop calls the code (`C20` for 20).
+    /// </summary>
+    [Fact]
+    public void Enrichment_keyed_by_code_reaches_each_of_the_paints_that_share_a_name()
+    {
+        IReadOnlyList<Paint> paints =
+        [
+            new Paint { Name = "Light Blue", Set = "Mr Color", ProductCode = "20", R = 0, G = 0, B = 0, Hex = "#000000" },
+            new Paint { Name = "Light Blue", Set = "Mr Color", ProductCode = "323", R = 0, G = 0, B = 0, Hex = "#000000" },
+        ];
+        var harvests = new Dictionary<string, HarvestApplier.BrandHarvest>
+        {
+            ["mr-hobby"] = new()
+            {
+                Enrich = new()
+                {
+                    ["Light Blue|Mr Color|20"] = new() { Ean = "4973028535792", Sku = "C20" },
+                    ["Light Blue|Mr Color|323"] = new() { Ean = "4973028717518", Sku = "C323" },
+                },
+            },
+        };
+
+        Assert.Equal(["4973028535792", "4973028717518"],
+            HarvestApplier.ApplyEnrichment(paints, "mr-hobby", harvests).Select(p => p.Ean));
+    }
+
+    /// <summary>A size the maker states travels with the paint, new or known, and beats the size of its range.</summary>
+    [Fact]
+    public void A_stated_size_is_carried_and_beats_the_ranges_own()
+    {
+        var harvests = new Dictionary<string, HarvestApplier.BrandHarvest>
+        {
+            ["ak-interactive"] = new()
+            {
+                Enrich = new() { ["Grey Primer|Primer (3rd Gen)"] = new() { VolumeMl = 100, Container = "bottle" } },
+                Additions = [new() { Name = "Medium", Set = "Quick Gen", ProductCode = "AK17081", VolumeMl = 60, Container = "bottle" }],
+            },
+        };
+        IReadOnlyList<Paint> known =
+            [new Paint { Name = "Grey Primer", Set = "Primer (3rd Gen)", R = 0, G = 0, B = 0, Hex = "#000000", VolumeMl = 18, Packaging = "dropper" }];
+
+        IReadOnlyList<Paint> result = HarvestApplier.ApplyEnrichment(
+            HarvestApplier.AppendAdditions(known, "ak-interactive", harvests), "ak-interactive", harvests);
+
+        Assert.Equal([("Grey Primer", 100m, "bottle"), ("Medium", 60m, "bottle")],
+            result.Select(p => (p.Name, (decimal)p.VolumeMl!, p.Packaging!)));
+    }
+
     [Fact]
     public void Enrichment_on_an_ambiguous_key_the_sku_cannot_resolve_is_skipped_entirely()
     {

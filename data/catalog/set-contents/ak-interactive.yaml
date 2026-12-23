@@ -142,8 +142,8 @@ ak-interactive:
   counts:
     sets: 212
     refs: 1223
-    members: 1212
-    unresolved: 11
+    members: 1213
+    unresolved: 10
     quantified: 0
   sets:
     ak-interactive/AK1063:
@@ -5901,9 +5901,10 @@ ak-interactive:
           brand: ak-interactive
           paint: Dark Steel|Quick Gen
           productCode: AK17067
-      unresolved:
         - ref: AK17080
-          reason: 'no paint in brand(s) ''ak-interactive'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Medium For Quick Gen Paints (18ml)|Quick Gen
+          productCode: AK17080
     ak-interactive/AK17526:
       name: PAINTING SKIN TONES >> MADE EASY << BY CALVIN TAN
       brand: ak-interactive

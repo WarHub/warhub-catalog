@@ -19,14 +19,16 @@ public static partial class RangeTypes
 {
     private static readonly Dictionary<(string Brand, string Range), string> Table = Build(
     [
-        ("ak-interactive", "Standard", ["AFV", "AFV (3rd Gen)", "Auxiliary (3rd Gen)", "Color Punch (3rd Gen)", "Figures",
-            "Figures (3rd Gen)", "General", "Intense (3rd Gen)", "Naval", "Pastel (3rd Gen)", "Standard (3rd Gen)"]),
+        ("ak-interactive", "Standard", ["Abteilung 502 Oils", "AFV", "AFV (3rd Gen)", "AK Gouache", "Artistic Dense Acrylic",
+            "Auxiliary (3rd Gen)", "Color Punch (3rd Gen)", "Dual Exo", "Dual Exo Scenery", "Figures", "Figures (3rd Gen)",
+            "General", "Intense (3rd Gen)", "Naval", "Pastel (3rd Gen)", "Standard (3rd Gen)"]),
         ("ak-interactive", "Air", ["Air", "Air (3rd Gen)"]),
         ("ak-interactive", "Contrast", ["Quick Gen"]),
         ("ak-interactive", "Ink", ["Ink (3rd Gen)", "Inks"]),
         ("ak-interactive", "Metallic", ["Metallic (3rd Gen)", "Xtreme Metal"]),
         ("ak-interactive", "Primer", ["Primer (3rd Gen)"]),
-        ("ak-interactive", "Technical", ["Weathering Effects"]),
+        ("ak-interactive", "Spray", ["Spray"]),
+        ("ak-interactive", "Technical", ["Abteilung 502 Pigments", "Weathering Effects"]),
         ("ak-interactive", "Wash", ["Acrylic Wash"]),
 
         ("ak-real-color", "Standard", ["Real Colors - AFV", "Real Colors - Standard"]),
@@ -37,14 +39,14 @@ public static partial class RangeTypes
         ("ammo-mig", "Wash", ["Washes"]),
 
         ("army-painter", "Standard", ["D&D Nolzur's Marvelous Pigments", "D&D Undead Set", "D&D Underdark Set",
-            "John Blanche Masterclass", "Skin Tones Paint Set", "Warpaints", "Warpaints Fanatic"]),
+            "John Blanche Masterclass", "Skin Tones Paint Set", "Warpaints", "Warpaints Fanatic", "Warpaints Historical"]),
         ("army-painter", "Air", ["Warpaints Air"]),
         ("army-painter", "Contrast", ["Speedpaint Set", "Speedpaint Set 2.0"]),
         ("army-painter", "Metallic", ["Metallic Colours Paint Set"]),
         ("army-painter", "Primer", ["D&D Nolzur's Marvelous Pigments Primer"]),
-        ("army-painter", "Spray", ["Warpaints Primer"]), // the Colour Primer cans
-        ("army-painter", "Wash", ["D&D Nolzur's Marvelous Pigments Wash", "Quickshade Washes Set", "Skin Tones Paint Set - Washes",
-            "Warpaints Fanatic Wash", "Warpaints Tone", "Warpaints Wash"]),
+        ("army-painter", "Spray", ["GameMaster", "Warpaints Primer"]), // Warpaints Primer: the Colour Primer cans
+        ("army-painter", "Wash", ["D&D Nolzur's Marvelous Pigments Wash", "Quickshade Dip", "Quickshade Washes Set",
+            "Skin Tones Paint Set - Washes", "Warpaints Fanatic Wash", "Warpaints Tone", "Warpaints Wash"]),
 
         ("citadel-colour", "Base", ["Base", "Foundation"]),
         ("citadel-colour", "Layer", ["Layer", "Edge"]),
@@ -92,6 +94,8 @@ public static partial class RangeTypes
         ("monument-pro-acryl", "Standard", ["AMP Colors", "Monument Pro Acrylic Paints", "Monument Pro Signature Series"]),
         ("monument-pro-acryl", "Contrast", ["Pro Acryl 1-Step"]),
         ("monument-pro-acryl", "Primer", ["Monument Pro Acrylic Primer"]),
+        ("monument-pro-acryl", "Spray", ["Pro Acryl Spray"]),
+        ("monument-pro-acryl", "Technical", ["Pro Acryl Mediums"]),
         ("monument-pro-acryl", "Wash", ["Monument Pro Acrylic Wash"]),
 
         ("mr-hobby", "Standard", ["Acrysion", "Aqueous Hobby Color", "Gundam Color for Builders", "Mr Color", "Mr Color Gundam Color",

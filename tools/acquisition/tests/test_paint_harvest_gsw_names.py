@@ -182,11 +182,17 @@ class TestNoRenameStrandsAnArchiveRecord:
 
         swatch_path = SWATCHES_DIR / f"{slug}.yaml"
         swatches = (_yaml(swatch_path).get(slug) or {}) if swatch_path.exists() else {}
+        overrides = _yaml(OVERRIDES)
         aliases = {_normalize(new): _normalize(old) for new, old in
-                   ((_yaml(OVERRIDES).get("aliases") or {}).get(slug) or {}).items()}
+                   ((overrides.get("aliases") or {}).get(slug) or {}).items()}
+        # A `name:` override renames the addition before it meets the archive.
+        renamed = {key: over["name"] for key, over in (overrides.get(slug) or {}).items()
+                   if isinstance(over, dict) and over.get("name")}
 
         stranded = []
         for addition in additions:
+            addition = {**addition, "name": renamed.get(f"{addition['name']}|{addition.get('set') or ''}",
+                                                        addition["name"])}
             code = str(addition.get("productCode") or "")
             owners = by_code.get(code)
             if not code or not owners:

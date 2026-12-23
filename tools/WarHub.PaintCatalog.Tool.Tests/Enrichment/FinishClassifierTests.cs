@@ -23,6 +23,8 @@ public class FinishClassifierTests
     [InlineData("Leadbelcher")]
     [InlineData("Ironbreaker")]
     [InlineData("Plate Armour")]
+    [InlineData("Golden Armor")]
+    [InlineData("Auryn")]
     public void ANameThatIsAMetal_IsAMetallic(string name) => Assert.True(FinishClassifier.SaysMetallic(name));
 
     [Theory]
@@ -83,6 +85,10 @@ public class FinishClassifierTests
     [InlineData("tamiya", "Acrylics Mini Gloss", "Semi gloss black", "Satin")]
     [InlineData("tamiya", "Acrylics Mini Flat", "Buff", "Matte")]
     [InlineData("army-painter", "Warpaints", "Ultramarine Blue", "Matte")]
+    // What the maker says of the whole range.
+    [InlineData("ak-interactive", "Dual Exo", "Tauro Red", "Satin")]
+    [InlineData("ak-interactive", "Dual Exo Scenery", "Mud Brown", "Matte")]
+    [InlineData("army-painter", "Quickshade Dip", "Strong Tone", "Gloss")]
     // These three makers sell one colour in several sheens, so where nothing states it, it is unknown.
     [InlineData("tamiya", "Lacquer Paint", "Buff", null)]
     [InlineData("mr-hobby", "Mr Color", "Aircraft Gray", null)]
