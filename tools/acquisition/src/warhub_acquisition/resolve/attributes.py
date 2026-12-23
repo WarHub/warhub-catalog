@@ -6,7 +6,7 @@ from warhub_acquisition.taxonomy import Settings
 from warhub_acquisition.models.descriptor import KIND_PRIORITY, kind_of
 from warhub_acquisition.models.observation import Observation
 from warhub_acquisition.resolve.corroborate import EanResolution
-from warhub_acquisition.resolve.listings import is_gift_copy, says_discontinued
+from warhub_acquisition.resolve.listings import is_gift_copy, page_is_gone, says_discontinued
 from warhub_acquisition.resolve.set_refs import (
     content_skus_from_case_sku,
     content_skus_from_description,
@@ -39,8 +39,8 @@ def _lifecycle(members: list[Observation], kinds: dict[str, str], miss_threshold
     A MAKER'S OWN WORD DECIDES. What its shop lists is `current`. What it says it withdrew is
     `discontinued`, whoever still has stock, the maker included: a shop's stock is `availability`.
     It says so in a dated register (an `archived` row: GW's, gw_trade_sheets.py) or in the title of
-    the listing ("Orc Army - DISCONTINUED", listings.py). What its shop has merely stopped listing is
-    `suspected-discontinued`.
+    the listing ("Orc Army - DISCONTINUED", listings.py). What its shop has merely stopped listing, or
+    keeps in its data after taking the page down, is `suspected-discontinued`.
 
     A RESELLER'S LISTING says a product is `current` only where the maker says nothing, and not when
     its title says the reseller has discontinued it. That is about the reseller's shelf.
@@ -61,7 +61,8 @@ def _lifecycle(members: list[Observation], kinds: dict[str, str], miss_threshold
 
     live = [member for member in members if not member.archived and kind[member.key] != "barcode-db"]
     shops = [member for member in live if kind[member.key] != "curated"]
-    listed = [m for m in shops if m.missStreak < miss_threshold and not says_discontinued(m)]
+    dropped = {m.key for m in shops if m.missStreak >= miss_threshold or page_is_gone(m)}
+    listed = [m for m in shops if m.key not in dropped and not says_discontinued(m)]
     if any(kind[member.key] == "manufacturer" for member in listed):
         return "current", False
     withdrawn = any(member.archived for member in maker) or any(says_discontinued(m) for m in [*maker, *curated])
@@ -71,7 +72,7 @@ def _lifecycle(members: list[Observation], kinds: dict[str, str], miss_threshold
         return str(curated_status or "current"), False
     if listed and not maker:
         return "current", False
-    return "suspected-discontinued", all(member.missStreak >= miss_threshold for member in shops)
+    return "suspected-discontinued", len(dropped) == len(shops)
 
 
 def resolve_attributes(

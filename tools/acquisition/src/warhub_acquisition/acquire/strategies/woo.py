@@ -15,36 +15,39 @@ task-8-report.md:
    mirroring shopify's per-product unknown-vendor skip semantics.
 2. **No staleness/"updated_at" bucket.** Woo's Store API product objects carry no modification
    timestamp field at all (confirmed absent from the live schema during fixture capture), so
-   unlike shopify's cursor (`{handle: {updatedAt, ean}}`), the cursor here is simply
-   `{"gtin": {"<id>": "<digits>"}, "pending_details": ["<id>", ...]}` -- once a product's gtin is
-   known there is no signal that would ever justify re-fetching it, so the detail queue is
-   strictly "new products first, then previously-queued-but-still-missing", never "stale."
+   unlike shopify's cursor (`{handle: {updatedAt, ean}}`) nothing here says when a page is worth
+   reading again. Time does instead: see the detail queue below.
 
 Cursor schema:
 
     {
       "gtin": {"<product id>": "<digits>"},
-      "pending_details": ["<product id>", ...],
-      "detailMisses": {"<product id>": <int>},
+      "detailMisses": {"<product id>": <int>},   # reads that found no gtin, while none is known
+      "gone": {"<product id>": "<where its page redirects, or 404 / 410>"},
     }
 
 `last_good_count` / `last_run_date` are added by `run_source`, never written here.
 
-Give-up mechanism (task 7): a detail fetch that SUCCEEDS but finds no gtin increments the
-product's `detailMisses`. At `detailMisses >= DETAIL_MISS_CAP` the id stops entering the
-missing-gtin queue bucket -- still enumerated/observed every run, just never re-fetched for a
-detail page again. Unlike shopify.py, Woo's Store API carries no modification timestamp (see
-above), so there is no staleness signal to reset the counter on: once capped, a Woo product's
-give-up is permanent until a gtin is found for it some other way (e.g. a join/backfill), which
-would clear the entry the same way a successful in-strategy fetch does. `FetchError` never
-touches `detailMisses` (transient). A capped-out id is absent from `pending_details` exactly like
-a gtin-carrying one, so it counts as "resolved" for `full_sweep` -- a source where every remaining
-detail-less product is capped can reach `full_sweep=True` (this is intended; see
-task-7-report.md).
+**Detail queue** (only when `scope.gtinFromJsonLd` is set). First the open products: no gtin known,
+page not gone, and read fewer than `DETAIL_MISS_CAP` times; those never read come before the others.
+Then the products whose turn it is: each product's page is read once every `REREAD_DAYS`, whatever
+is known about it, so that a gtin the store adds later and a page it takes down are both found. A gtin
+once found is kept when a later read finds none.
+
+Until 2026-12-23 a product that had reached the cap left `pending_details` and so counted as new on
+the next run, and one whose page redirects was never counted at all. mfr-manticgames read 2,672 pages
+that night and found no gtin on any.
+
+**A page that is gone.** A store can keep a withdrawn product in its Store API and take its page
+down: 258 of mfr-manticgames's products answered 301 on 2026-12-23, to the product that replaced them
+or to its shelf. The answer is kept as the hint `pageGone` until the page answers again, and
+resolve/attributes.py reads it as the store no longer listing the product. Any other failure says
+nothing about the product.
 """
 import html
 import json
 import re
+from datetime import date
 
 from warhub_acquisition.acquire.client import FetchError, PoliteClient
 from warhub_acquisition.acquire.runner import STRATEGIES, AcquireContext, StrategyResult
@@ -55,6 +58,7 @@ EXTRACTOR = "woo@1"
 PRODUCTS_PATH = "/wp-json/wc/store/products"
 PAGE_SIZE = 100
 DETAIL_MISS_CAP = 3
+REREAD_DAYS = 90
 
 _PRICE_FIELDS = {"gbp": "priceGbp", "usd": "priceUsd", "eur": "priceEur"}
 
@@ -186,6 +190,7 @@ def _build_candidate(
     manufacturer: str,
     mapping: dict,
     gtin: str | None,
+    gone: str | None,
     run_date: str,
 ) -> tuple[Observation, int]:
     price_kwargs: dict[str, object] = {}
@@ -194,6 +199,8 @@ def _build_candidate(
         price_kwargs[_price_field(descriptor.scope.get("currency", "gbp"))] = price
 
     hints, unmapped = _apply_hints(product.get("categories") or [], mapping)
+    if gone is not None:
+        hints["pageGone"] = gone
 
     observation = Observation(
         key=f"{descriptor.id}:{product['id']}",
@@ -234,6 +241,8 @@ def woo_strategy(
         "skipped_unknown_vendor": 0,
         "unmapped_hints": 0,
         "detail_fetch_errors": 0,
+        "details_throttled": 0,
+        "pages_gone": 0,
     }
 
     # --- Enumerate: always full, terminate ONLY on an empty page (mirrors shopify.py). Woo's
@@ -276,98 +285,73 @@ def woo_strategy(
     else:
         kept_ids = set(products)
 
-    # --- Detail queue / budget: missing-gtin-first, only when scope.gtinFromJsonLd is set. No
-    # staleness bucket exists -- see module docstring for why. ---
+    # --- Detail queue / budget: see module docstring. Whatever this run does not read keeps what an
+    # earlier one found. ---
     new_gtin_map: dict[str, str] = {}
     new_detail_misses: dict[str, int] = {}
-    pending_details: list[str] = []
+    new_gone: dict[str, str] = {}
 
     if gtin_enabled and kept_ids:
-        old_gtin: dict[str, str] = dict(cursor.get("gtin") or {})
-        old_pending: set[str] = {str(pid) for pid in (cursor.get("pending_details") or [])}
-        old_detail_misses: dict[str, int] = dict(cursor.get("detailMisses") or {})
+        new_gtin_map = {pid: gtin for pid, gtin in (cursor.get("gtin") or {}).items() if pid in kept_ids}
+        new_detail_misses = {pid: n for pid, n in (cursor.get("detailMisses") or {}).items() if pid in kept_ids}
+        new_gone = {pid: to for pid, to in (cursor.get("gone") or {}).items() if pid in kept_ids}
 
-        new_ids = sorted((pid for pid in kept_ids if pid not in old_gtin and pid not in old_pending), key=int)
-        # Given up: a previously-queued id whose miss count already hit the cap never re-enters
-        # the queue -- no staleness signal exists for Woo (see module docstring), so this is
-        # permanent until a gtin appears for the id some other way.
-        missing_ids = sorted(
-            (
-                pid
-                for pid in kept_ids
-                if pid not in old_gtin
-                and pid in old_pending
-                and old_detail_misses.get(pid, 0) < DETAIL_MISS_CAP
-            ),
-            key=int,
-        )
-        detail_queue = new_ids + missing_ids
+        today = date.fromisoformat(context.run_date).toordinal()
+        open_ids, turn_ids = [], []
+        for pid in sorted(kept_ids, key=int):
+            misses = new_detail_misses.get(pid, 0)
+            if pid not in new_gtin_map and pid not in new_gone and misses < DETAIL_MISS_CAP:
+                open_ids.append(pid)
+            elif (today - int(pid)) % REREAD_DAYS == 0:
+                turn_ids.append(pid)
+        detail_queue = sorted(open_ids, key=lambda pid: pid in new_detail_misses) + turn_ids
 
         budget = context.budget
         to_fetch = detail_queue if budget is None else detail_queue[: max(budget, 0)]
-        to_fetch_set = set(to_fetch)
-
-        new_gtin_map = {pid: old_gtin[pid] for pid in kept_ids if pid in old_gtin}
-        # Carry forward every kept id's give-up counter unless it's being (re)fetched this run --
-        # a capped id that fell out of the queue, or a queued-but-budget-skipped id, keeps its
-        # count untouched.
-        new_detail_misses = {
-            pid: old_detail_misses[pid]
-            for pid in kept_ids
-            if pid in old_detail_misses and pid not in to_fetch_set
-        }
-        refreshed: set[str] = set()
-        for pid in to_fetch:
-            product = products[pid]
-            permalink = product.get("permalink")
+        for position, pid in enumerate(to_fetch):
+            permalink = products[pid].get("permalink")
             if not permalink:
-                continue  # nothing to fetch; stays queued via pending_details below
+                continue  # nothing to fetch
             stats["details_fetched"] += 1
             try:
-                html = client.get_text(permalink)
-            except FetchError:
+                page_html = client.get_text(permalink)
+            except FetchError as error:
+                if error.location or error.status in (404, 410):
+                    stats["pages_gone"] += 1
+                    new_gone[pid] = error.location or str(error.status)
+                    continue
                 stats["detail_fetch_errors"] += 1
-                # Transient: preserve any prior miss count and leave the id queued for retry.
-                if pid in old_detail_misses:
-                    new_detail_misses[pid] = old_detail_misses[pid]
+                if error.ends_queue:
+                    # Not asked for, so not an error: exactly what the budget does to the queue's tail.
+                    stats["details_throttled"] = len(to_fetch) - position - 1
+                    break
                 continue
 
-            gtin = _extract_gtin(html)
+            new_gone.pop(pid, None)
+            gtin = _extract_gtin(page_html)
             if gtin:
                 stats["gtins_found"] += 1
                 new_gtin_map[pid] = gtin
-                refreshed.add(pid)
-                # give-up counter cleared: pid is simply absent from new_detail_misses.
-            else:
-                # Fetched successfully but no gtin -- increment the permanent-until-resolved
-                # give-up counter; not added to refreshed, so it re-queues below unless capped.
-                new_detail_misses[pid] = old_detail_misses.get(pid, 0) + 1
-
-        pending_details = sorted(set(detail_queue) - refreshed, key=int)
+                new_detail_misses.pop(pid, None)
+            elif pid not in new_gtin_map:
+                new_detail_misses[pid] = new_detail_misses.get(pid, 0) + 1
 
     observations: list[Observation] = []
     for pid in sorted(kept_ids, key=int):
         product = products[pid]
-        gtin = new_gtin_map.get(pid)
         observation, unmapped = _build_candidate(
-            descriptor, product, manufacturer, mapping, gtin, context.run_date
+            descriptor, product, manufacturer, mapping, new_gtin_map.get(pid), new_gone.get(pid), context.run_date
         )
         stats["unmapped_hints"] += unmapped
         observations.append(observation)
 
-    full_sweep = not pending_details
-
-    result_cursor = {
-        "gtin": new_gtin_map,
-        "pending_details": pending_details,
-        "detailMisses": new_detail_misses,
-    }
-
     return StrategyResult(
         observations=observations,
-        full_sweep=full_sweep,
+        # The enumeration above only ends on an empty page, so it is the whole listing, whatever is
+        # left in the detail queue (shopify.py).
+        full_sweep=manufacturer is not None,
         stats=stats,
-        cursor=result_cursor,
+        cursor={"gtin": new_gtin_map, "detailMisses": new_detail_misses, "gone": new_gone},
     )
 
 

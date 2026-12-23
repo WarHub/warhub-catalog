@@ -53,6 +53,11 @@ def says_discontinued(row: Observation) -> bool:
     return row.hints.get(_SAYS) == "discontinued"
 
 
+def page_is_gone(row: Observation) -> bool:
+    """The store still has the product in its API and has taken its page down (strategies/woo.py)."""
+    return "pageGone" in row.hints
+
+
 def _without_notes(row: Observation) -> Observation:
     name, notes = row.name.strip(), []
     while found := _NOTE_WITHIN.search(name) or _NOTE_AFTER.search(name) or _NOTE_BEFORE.search(name):

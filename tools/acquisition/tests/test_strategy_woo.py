@@ -73,10 +73,11 @@ def para_bellum_descriptor(**scope_overrides: object) -> SourceDescriptor:
     )
 
 
-def context(taxonomy: Taxonomy, budget: int | None = None, mappings: dict | None = None) -> AcquireContext:
-    return AcquireContext(
-        taxonomy=taxonomy, mappings=mappings or {}, run_date="2026-07-13", budget=budget
-    )
+def context(
+    taxonomy: Taxonomy, budget: int | None = None, mappings: dict | None = None, run_date: str = "2026-07-12"
+) -> AcquireContext:
+    """On the default date it is the turn of no product these tests use; on the next day it is 100's."""
+    return AcquireContext(taxonomy=taxonomy, mappings=mappings or {}, run_date=run_date, budget=budget)
 
 
 def mantic_fixture_transport(calls: list[str] | None = None) -> httpx.MockTransport:
@@ -157,11 +158,9 @@ def test_enumeration_and_detail_fetch_extracts_real_gtin_from_ldjson() -> None:
     assert undead.ean is None  # fetched successfully, but no gtin in that page's JSON-LD
     assert undead.availability == "out_of_stock"
 
-    # the undead-warband-booster detail fetch succeeded but found no gtin -- it re-queues for a
-    # future retry (matches shopify.py's "fetched but no barcode" re-queue semantics exactly).
-    assert result.full_sweep is False
-    assert result.cursor["pending_details"] == ["22395"]
-    assert result.cursor["gtin"] == {"546541": "9781911516675"}
+    # the undead-warband-booster detail fetch succeeded but found no gtin: counted, to be read again
+    assert result.full_sweep is True
+    assert result.cursor == {"gtin": {"546541": "9781911516675"}, "detailMisses": {"22395": 1}, "gone": {}}
 
     # 2 enumeration pages + 2 detail fetches (one per product, budget unspecified = full queue)
     assert len(calls) == 4
@@ -341,7 +340,7 @@ def two_known_products_page() -> list[dict]:
     ]
 
 
-def test_budget_zero_upserts_bulk_only_observations_and_queues_all_missing_gtin_details() -> None:
+def test_budget_zero_observes_the_whole_listing_and_reads_no_page() -> None:
     def handler(request: httpx.Request) -> httpx.Response:
         if request.url.params.get("page") == "1":
             return httpx.Response(200, json=two_known_products_page(), headers={"X-WP-Total": "2"})
@@ -353,8 +352,8 @@ def test_budget_zero_upserts_bulk_only_observations_and_queues_all_missing_gtin_
     assert len(result.observations) == 2
     assert all(observation.ean is None for observation in result.observations)
     assert result.stats["details_fetched"] == 0
-    assert result.cursor["pending_details"] == ["100", "200"]
-    assert result.full_sweep is False
+    assert result.cursor == {"gtin": {}, "detailMisses": {}, "gone": {}}
+    assert result.full_sweep is True  # every product was listed; the pages still owed say nothing about that
 
 
 def test_para_bellum_never_fetches_details_even_without_a_budget_cap() -> None:
@@ -365,7 +364,7 @@ def test_para_bellum_never_fetches_details_even_without_a_budget_cap() -> None:
     assert result.stats["details_fetched"] == 0
     assert result.stats["gtins_found"] == 0
     assert all(observation.ean is None for observation in result.observations)
-    assert result.cursor == {"gtin": {}, "pending_details": [], "detailMisses": {}}
+    assert result.cursor == {"gtin": {}, "detailMisses": {}, "gone": {}}
     assert result.full_sweep is True
 
     by_key = {observation.key: observation for observation in result.observations}
@@ -400,10 +399,10 @@ def test_unknown_manufacturer_scope_skips_everything() -> None:
     assert result.stats["products_seen"] == 2
     assert result.stats["skipped_unknown_vendor"] == 2
     assert result.stats["details_fetched"] == 0
-    assert result.full_sweep is True  # nothing kept means nothing pending either
+    assert result.full_sweep is False  # nothing was observed, so nothing may be marked as missed
 
 
-def test_detail_fetch_error_on_one_product_does_not_abort_sweep_and_stays_pending() -> None:
+def test_detail_fetch_error_on_one_product_does_not_abort_sweep_and_is_not_counted() -> None:
     def handler(request: httpx.Request) -> httpx.Response:
         if request.url.path == "/wp-json/wc/store/products":
             if request.url.params.get("page") == "1":
@@ -426,14 +425,12 @@ def test_detail_fetch_error_on_one_product_does_not_abort_sweep_and_stays_pendin
     assert by_key["mfr-manticgames:200"].ean is None
     assert result.stats["detail_fetch_errors"] == 1
     assert result.stats["gtins_found"] == 1
-    assert result.cursor["pending_details"] == ["200"]
-    assert result.full_sweep is False
+    assert result.cursor == {"gtin": {"100": "5000000000000"}, "detailMisses": {}, "gone": {}}
+    assert result.full_sweep is True
 
 
-def test_second_run_with_known_gtin_never_refetches_it() -> None:
-    """No staleness signal exists for Woo (see woo.py's module docstring): once a gtin is
-    recorded in the cursor, it is never re-fetched on a later run."""
-    cursor_with_known_gtin = {"gtin": {"100": "5000000000000"}, "pending_details": []}
+def test_second_run_with_known_gtin_does_not_refetch_it() -> None:
+    cursor_with_known_gtin = {"gtin": {"100": "5000000000000"}}
 
     def handler(request: httpx.Request) -> httpx.Response:
         if request.url.path == "/wp-json/wc/store/products":
@@ -529,8 +526,6 @@ def test_detail_fetch_success_with_no_gtin_increments_detail_misses() -> None:
     assert result.stats["gtins_found"] == 0
     assert result.observations[0].ean is None
     assert result.cursor["detailMisses"] == {"100": 1}
-    assert result.cursor["pending_details"] == ["100"]
-    assert result.full_sweep is False
 
 
 def test_fetch_error_does_not_increment_detail_misses() -> None:
@@ -548,12 +543,12 @@ def test_fetch_error_does_not_increment_detail_misses() -> None:
 
     assert result.stats["detail_fetch_errors"] == 1
     assert result.cursor["detailMisses"] == {"100": 2}  # unchanged, not incremented
-    assert result.cursor["pending_details"] == ["100"]
-    assert result.full_sweep is False
 
 
-def test_detail_misses_cap_excludes_id_from_queue_and_reaches_full_sweep() -> None:
-    capped_cursor = {"gtin": {}, "pending_details": ["100"], "detailMisses": {"100": 3}}
+def test_a_product_read_often_enough_is_not_read_again_as_new() -> None:
+    """The cursor an earlier version left: it dropped a capped id from `pending_details`, and then
+    took every id that was in neither list for a new one."""
+    capped_cursor = {"gtin": {}, "pending_details": [], "detailMisses": {"100": 3}}
 
     def handler(request: httpx.Request) -> httpx.Response:
         if request.url.path == "/wp-json/wc/store/products":
@@ -567,11 +562,73 @@ def test_detail_misses_cap_excludes_id_from_queue_and_reaches_full_sweep() -> No
 
     assert result.stats["details_fetched"] == 0
     assert result.observations[0].ean is None
-    assert result.cursor["detailMisses"] == {"100": 3}  # carried forward unchanged
-    # excluded from every queue bucket -> pending_details empties out -> counts as resolved,
-    # exactly like a gtin-carrying id, for the full_sweep calculation.
-    assert result.cursor["pending_details"] == []
-    assert result.full_sweep is True
+    assert result.cursor == {"gtin": {}, "detailMisses": {"100": 3}, "gone": {}}  # carried forward
+
+
+def read(cursor: dict, answers: dict[str, httpx.Response], run_date: str = "2026-07-12", budget: int | None = None):
+    """One run over Alpha (100) and Bravo (200), whose pages answer as told; any other page fails."""
+    asked: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/wp-json/wc/store/products":
+            return httpx.Response(200, json=two_known_products_page() if request.url.params["page"] == "1" else [])
+        asked.append(request.url.path)
+        return answers[request.url.path]
+
+    client = PoliteClient(MANTIC_BASE, transport=httpx.MockTransport(handler), sleep=lambda s: None)
+    result = woo_strategy(
+        mantic_descriptor(), client, cursor, context(mantic_taxonomy(), run_date=run_date, budget=budget)
+    )
+    return result, asked
+
+
+def test_every_page_is_read_again_when_its_turn_comes() -> None:
+    known = {"gtin": {"200": "5000000000000"}, "detailMisses": {"100": 3}, "gone": {}}
+    page = httpx.Response(200, text='<script type="application/ld+json">{"@type": "Product", "gtin": "5"}</script>')
+
+    result, asked = read(known, {"/alpha/": page}, run_date="2026-07-13")
+    assert asked == ["/alpha/"]
+    assert result.cursor == {"gtin": {"100": "5", "200": "5000000000000"}, "detailMisses": {}, "gone": {}}
+
+    # 200's turn. Its page has no gtin any more, and the one it had is kept.
+    result, asked = read(known, {"/bravo/": httpx.Response(200, text=NO_GTIN_HTML)}, run_date="2026-07-23")
+    assert asked == ["/bravo/"]
+    assert result.cursor == known
+
+
+def test_products_never_read_come_first() -> None:
+    result, asked = read(
+        {"detailMisses": {"100": 1}}, {"/bravo/": httpx.Response(200, text=NO_GTIN_HTML)}, budget=1
+    )
+    assert asked == ["/bravo/"]
+    assert result.cursor["detailMisses"] == {"100": 1, "200": 1}
+
+
+def test_a_page_that_redirects_is_gone_and_not_asked_for_again_until_its_turn() -> None:
+    shelf = "https://www.manticgames.com/shelf/"
+    result, _ = read(
+        {}, {"/alpha/": httpx.Response(301, headers={"Location": shelf}), "/bravo/": httpx.Response(404)}
+    )
+    assert result.stats["pages_gone"] == 2 and result.stats["detail_fetch_errors"] == 0
+    assert result.cursor["gone"] == {"100": shelf, "200": "404"}
+    assert {o.key: o.hints["pageGone"] for o in result.observations} == {
+        "mfr-manticgames:100": shelf, "mfr-manticgames:200": "404",
+    }
+
+    again, asked = read(result.cursor, {})
+    assert asked == [] and again.cursor == result.cursor
+
+    back, asked = read(result.cursor, {"/alpha/": httpx.Response(200, text=NO_GTIN_HTML)}, run_date="2026-07-13")
+    assert asked == ["/alpha/"]
+    assert back.cursor == {"gtin": {}, "detailMisses": {"100": 1}, "gone": {"200": "404"}}
+    assert "pageGone" not in back.observations[0].hints
+
+
+def test_a_throttled_store_ends_the_detail_queue() -> None:
+    result, asked = read({}, {"/alpha/": httpx.Response(429, headers={"Retry-After": "99999"})})
+    assert asked == ["/alpha/"]
+    assert (result.stats["detail_fetch_errors"], result.stats["details_throttled"]) == (1, 1)
+    assert result.cursor == {"gtin": {}, "detailMisses": {}, "gone": {}}
 
 
 def test_product_name_is_html_unescaped() -> None:
@@ -629,5 +686,3 @@ def test_gtin_success_clears_detail_misses_counter() -> None:
     assert result.stats["gtins_found"] == 1
     assert result.cursor["gtin"] == {"100": "5000000000000"}
     assert "100" not in result.cursor["detailMisses"]
-    assert result.cursor["pending_details"] == []
-    assert result.full_sweep is True

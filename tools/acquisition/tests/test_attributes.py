@@ -54,6 +54,7 @@ def test_lifecycle_suspected_when_all_live_sources_miss() -> None:
 
 
 SAID = {"listedAs": "discontinued"}
+GONE = {"pageGone": "https://shop.test/its-shelf/"}
 
 
 @pytest.mark.parametrize(("members", "status"), [
@@ -68,6 +69,10 @@ SAID = {"listedAs": "discontinued"}
     ([obs("legacy-catalog:a", hints={"status": "current", **SAID}), obs("mfr-gw:b")], "current"),
     # Gone from the maker's shop, and nobody has said why.
     ([obs("mfr-gw:a", missStreak=3), obs("ret-a:b")], "suspected-discontinued"),
+    # Its shop's data still has the product and its page is gone, which is the same thing.
+    ([obs("mfr-gw:a", hints=GONE), obs("ret-a:b")], "suspected-discontinued"),
+    ([obs("mfr-gw:a", hints=GONE), obs("mfr-gw:b")], "current"),
+    ([obs("mfr-gw:a", hints={**GONE, **SAID})], "discontinued"),
     # A reseller's word is about its own shelf.
     ([obs("ret-a:b", hints=SAID)], "suspected-discontinued"),
     ([obs("ret-a:b", hints=SAID), obs("ret-a:c")], "current"),
@@ -75,6 +80,11 @@ SAID = {"listedAs": "discontinued"}
 ])
 def test_the_makers_word_decides_the_status(members: list[Observation], status: str) -> None:
     assert resolve_attributes("e", members, KINDS, NO_EAN, None).status == status
+
+
+def test_a_product_whose_page_is_gone_is_not_in_stock() -> None:
+    product = resolve_attributes("e", [obs("mfr-gw:a", hints=GONE, availability="in_stock")], KINDS, NO_EAN, None)
+    assert product.availability == "unknown"
 
 
 def test_a_listing_that_says_discontinued_still_says_what_is_in_stock() -> None:

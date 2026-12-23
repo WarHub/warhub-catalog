@@ -160,12 +160,13 @@ def test_detail_fetch_finds_real_barcode_and_cursor_carries_it() -> None:
     assert result.stats["barcodes_found"] == 1
 
 
-def test_budget_zero_defers_all_details_and_blocks_full_sweep() -> None:
+def test_budget_zero_defers_all_details() -> None:
     result = run_tap(budget=0)
     assert result.stats["details_fetched"] == 0
     assert all(obs.ean is None for obs in result.observations)
     assert len(result.cursor["pending_details"]) == 3
-    assert result.full_sweep is False
+    assert result.full_sweep is True  # the listing was read to its end
+    assert result.listed >= {o.key for o in result.observations}
 
 
 def test_known_ean_carried_forward_without_refetch() -> None:
@@ -332,9 +333,8 @@ def test_collections_scope_still_runs_detail_queue_by_default() -> None:
     calls: list[str] = []
     result = run_scale75(calls=calls)
     assert result.stats["details_fetched"] == 3
-    # No barcode anywhere on this store -> everything re-queues, full sweep blocked
+    # No barcode anywhere on this store -> everything re-queues
     assert len(result.cursor["pending_details"]) == 3
-    assert result.full_sweep is False
 
 
 def test_skip_details_fetches_no_js_and_reaches_full_sweep_with_empty_cursor() -> None:

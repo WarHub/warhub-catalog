@@ -96,13 +96,17 @@ class FetchError(Exception):
 
     `out_of_time` marks a request that was never sent, because the run's time was up (see
     `PoliteClient`'s `deadline`).
+
+    `location` is where a 3xx answer sends the reader. The client follows no redirect, because where
+    a page now leads is for the strategy to judge.
     """
 
     def __init__(
         self, url: str, status: int | None, *, rate_limited: bool | None = None, blocked: bool = False,
-        out_of_time: bool = False,
+        out_of_time: bool = False, location: str | None = None,
     ) -> None:
         self.url = url
+        self.location = location
         self.status = status
         self.blocked = blocked
         self.out_of_time = out_of_time
@@ -375,7 +379,10 @@ class PoliteClient:
                 rate_limited = blocked or (
                     response.status_code == 403 and _looks_like_edge_rate_block(response)
                 )
-                raise FetchError(url, response.status_code, rate_limited=rate_limited, blocked=blocked)
+                raise FetchError(
+                    url, response.status_code, rate_limited=rate_limited, blocked=blocked,
+                    location=response.headers.get("Location"),
+                )
 
             if accept is not None and not accept(response):
                 # 2xx but the payload failed the caller's validation (e.g. get_json's

@@ -353,9 +353,9 @@ def shopify_paints_strategy(
             )
         )
 
-    # skipDetails leaves pending_details empty by construction, so full_sweep degenerates to
-    # "enumeration wasn't capped" -- exactly the population-completeness claim mark_missed needs.
-    full_sweep = not pending_details and not enumeration_capped
+    # Every product is observed from the listing, so only a listing cut short is not the whole
+    # population (shopify.py).
+    full_sweep = not enumeration_capped
 
     return StrategyResult(
         observations=observations,
@@ -365,6 +365,7 @@ def shopify_paints_strategy(
             "updated_at": new_updated_at,
             "pending_details": pending_details,
         },
+        listed=frozenset(f"{descriptor.id}:{handle}" for handle in products),
     )
 
 

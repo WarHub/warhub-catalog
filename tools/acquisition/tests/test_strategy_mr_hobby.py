@@ -197,7 +197,7 @@ def test_budget_zero_defers_details_but_observes_all_listings() -> None:
     assert result.stats["details_fetched"] == 0
     assert len(result.observations) == 5  # listings alone still observe the full population
     assert result.cursor["pending_details"] == ["1", "19", "22", "2828", "2947"]
-    assert result.full_sweep is False
+    assert result.full_sweep is True
     ggx = observation(result, "2947")
     assert ggx.name == "MR.COLOR GGX　18ml Ver."  # listing text fallback
     assert ggx.sku == "GGX"  # listing code fallback
@@ -221,10 +221,8 @@ def test_partial_budget_resumes_from_pending_queue() -> None:
     first = run(budget=2)
     assert first.stats["details_fetched"] == 2
     assert first.cursor["pending_details"] == ["22", "2828", "2947"]
-    assert first.full_sweep is False
     second = run(budget=None, cursor=first.cursor)
     assert second.stats["details_fetched"] == 3  # only the pending ids, never a refetch
-    assert second.full_sweep is True
     assert second.cursor["pending_details"] == []
 
 

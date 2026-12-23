@@ -37,9 +37,14 @@ class SourceContractError(Exception):
 @dataclass
 class StrategyResult:
     observations: list[Observation]
+    # Whether the source's whole listing was read this run, so that a product missing from it is one
+    # the source no longer lists. A detail page still owed does not make a listing partial.
     full_sweep: bool
     stats: dict[str, int]
     cursor: dict
+    # Keys the listing carries that the run made no observation of, such as a product whose vendor
+    # the source no longer takes. They are listed, so they are not missed.
+    listed: frozenset[str] = frozenset()
     # Extra evidence files, by file name, that `run_source` writes into the source's evidence
     # directory once the contract has passed (evidence/store.py::Sidecar). `load_all` reads only
     # observations.jsonl, so a sidecar can never change what resolve or categorize see.
@@ -88,13 +93,9 @@ def _check_contract(descriptor: SourceDescriptor, result: StrategyResult, cursor
     contract = descriptor.contract or Contract()
     actual = len(result.observations)
 
-    # minCount is checked on EVERY run, full sweep or not (final fix wave, item 3). Rationale: the
-    # runner previously gated this on full_sweep, but shopify.py/woo.py sources can never reach
-    # full_sweep at all (their barcode-less products re-queue into pending_details forever, so
-    # `full_sweep = not pending_details` never goes True once a store has any barcode-less
-    # product) -- their minCount floors were therefore permanently inert, and a partial
-    # enumeration collapse (the bulk /products.json or Store API page listing itself shrinking,
-    # e.g. from a broken store or a bad filter) would be silent. The assumption that makes this
+    # minCount is checked on EVERY run, full sweep or not: a store past Shopify's 25k-product cap
+    # never has a full sweep, and a partial enumeration collapse there (the bulk listing itself
+    # shrinking, e.g. from a broken store or a bad filter) would be silent. The assumption that makes this
     # safe: every current strategy's *enumeration* (the cheap bulk-listing pass) covers the full
     # product population on EVERY run, budgeted or not -- only per-item DETAIL fetches (barcodes,
     # gtins) are what the budget rations, and minCount is a floor on `len(result.observations)`
@@ -296,7 +297,7 @@ def run_source(
 
     marked_missed = 0
     if result.full_sweep:
-        marked_missed = store.mark_missed(descriptor.id, seen_keys)
+        marked_missed = store.mark_missed(descriptor.id, seen_keys | result.listed)
 
     # Observations, then sidecars, then the cursor: each file is replaced whole (`write_text_atomic`).
     store.save(descriptor.id)
