@@ -1565,6 +1565,11 @@ retract:
     - 'Artist Range|Prusian Blue||#06293D'    # -> Prussian Blue, SART-30 (azul-prusiano)
     - 'Artist Range|Yellow Ocre||#A0702E'     # -> Yellow Ochre,  SART-20 (ocre-amarillo)
     - 'Artist Range|Yellow Oxide||#4B3527'    # -> Oxide Yellow,  SART-56 (yellow-oxide)
+    # Two Soilworks boxes, not paints: SSE-053 "Fuel and Grease" holds Medium Wet and the Grease and
+    # Light Rust washes, "Dust in Summertime" holds the Pale Dust and Mid Ground washes and the Sand
+    # pigment. Without them the range is Scale75's ten oil washes, the medium and the thinner.
+    - 'Soil Works|Dust In Summertime||#727556'
+    - 'Soil Works|Fuel And Grease||#EEEAE9'
 adopt:
   citadel-colour:
     # --- GW's trade register cuts a description short (2022-06-13 withdrawals) -------------------
@@ -1610,6 +1615,14 @@ army-painter:
   Brainmatter Beige|Warpaints:
     productCode: WP1406
 
+  # Two brush-on primers in 18 ml droppers, filed with the 400 ml cans.
+  Brush-On Primer|Warpaints Primer:
+    volumeMl: 18
+    packaging: dropper
+  Uniform Grey|Warpaints Primer:
+    volumeMl: 18
+    packaging: dropper
+
   # --- colourless utility products (2026-08-13) ---
   Aegis Suit Satin Varnish, 100 ml|Warpaints Air:
     colourless: true
@@ -1652,6 +1665,24 @@ citadel-colour:
   # on top of the roster and is kept only for what GW's evidence cannot state; a status, a size or a
   # successor belongs in the evidence, not here. Keys match a record's current name or any of its
   # formerNames (OverrideApplier.ApplyByAnyName).
+  # --- sizes the register leaves out (2026-12-23) ---
+  # GW's description of these seven releases gives no size. Shops do: 12 ml for each of the Dry
+  # paints, as for the other 26, and 400 ml for the two cans.
+  Changeling Pink|Dry:
+    volumeMl: 12
+  Chronus Blue|Dry:
+    volumeMl: 12
+  Hellion Green|Dry:
+    volumeMl: 12
+  Kindleflame|Dry:
+    volumeMl: 12
+  Verminlord Hide|Dry:
+    volumeMl: 12
+  Corax White|Spray:
+    volumeMl: 400
+  Runelord Brass|Spray:
+    volumeMl: 400
+
   # --- colourless utility products (2026-08-13) ---
   Ardcoat Gloss Varnish|Technical:
     colourless: true   # cleared #F9F9F9
@@ -2417,6 +2448,26 @@ ak-real-color:
     colourless: true   # cleared #DCDCDC
 
 ammo-mig:
+  # The One Shot Primers come in 60 ml bottles; the Red Primer colours beside them are 17 ml.
+  One Shot Primer - Black|Primers:
+    volumeMl: 60
+    packaging: bottle
+  One Shot Primer - Brown Oxide|Primers:
+    volumeMl: 60
+    packaging: bottle
+  One Shot Primer - Green|Primers:
+    volumeMl: 60
+    packaging: bottle
+  One Shot Primer - Grey|Primers:
+    volumeMl: 60
+    packaging: bottle
+  One Shot Primer - Sand Flesh|Primers:
+    volumeMl: 60
+    packaging: bottle
+  One Shot Primer - White|Primers:
+    volumeMl: 60
+    packaging: bottle
+
   # --- colourless utility products (2026-08-13) ---
   Matt Varnish|Acrylics:
     colourless: true   # cleared #FEFEFE
@@ -2518,6 +2569,7 @@ scale75:
     colourless: true   # cleared #FFFFFF
   Odorless Thinner|Soil Works:
     colourless: true   # cleared #DFDFDF
+    volumeMl: 60
 
   # --- Artist Range: the colour of seven misspelled twins, moved onto the survivor (2026-08-14) ---
   #
@@ -2644,6 +2696,10 @@ tamiya:
     colourless: true   # cleared #E6E6CF
 
 vallejo:
+  # The gloss black primer for metallics is the one Surface Primer Vallejo sells at 32 ml.
+  Gloss Black|Surface Primer:
+    volumeMl: 32
+
   # --- colourless utility products (2026-08-13) ---
   Acrylic Gloss Spray Varnish|Auxiliaries:
     colourless: true
