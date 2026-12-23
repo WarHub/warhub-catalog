@@ -787,6 +787,19 @@ jobs:
           set -e
           cat ../../_categorize.txt
 
+      # GW's register of code changes comes in with the evidence, and this file says which of its rows
+      # `matches.yaml` could declare. Nothing refreshed it until 2026-12-23, and it went on
+      # proposing links already published.
+      - name: Refresh the release-link proposals
+        id: lineage
+        working-directory: tools/acquisition
+        run: |
+          set +e
+          uv run warhub-data classify --propose-supersessions --data ../../data > ../../_lineage.txt
+          echo "exit_code=$?" >> "$GITHUB_OUTPUT"
+          set -e
+          cat ../../_lineage.txt
+
       - name: Coverage report
         id: report
         working-directory: tools/acquisition
@@ -1120,6 +1133,7 @@ jobs:
         run: |
           resolve_exit="${{ steps.resolve.outputs.exit_code }}"
           categorize_exit="${{ steps.categorize.outputs.exit_code }}"
+          lineage_exit="${{ steps.lineage.outputs.exit_code }}"
           report_exit="${{ steps.report.outputs.exit_code }}"
           guard_exit="${{ steps.guard.outputs.exit_code }}"
           datatests_exit="${{ steps.datatests.outputs.exit_code }}"
@@ -1161,6 +1175,11 @@ jobs:
           # exactly the state that must not reach a PR body reading "clean".
           if [ "$categorize_exit" != "0" ] && [ "$categorize_exit" != "2" ]; then
             echo "::error::categorize exited $categorize_exit (expected 0 or 2) -- possible crash, possibly mid-write. See the sticky PR body / job log for details."
+            crashed=1
+          fi
+
+          if [ "$lineage_exit" != "0" ]; then
+            echo "::error::classify --propose-supersessions exited $lineage_exit (expected 0) -- data/review/supersession-proposals.yaml was not refreshed. See the job log."
             crashed=1
           fi
 

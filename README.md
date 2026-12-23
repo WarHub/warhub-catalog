@@ -265,7 +265,7 @@ carries no meaning.
    same product, so nothing needs adjudicating. It classifies each asserted edge by whether it is
    safe to declare and writes `data/review/supersession-proposals.yaml`, whose `readyToPromote`
    block pastes straight into `matches.yaml`'s `supersessions:`. Like the join proposer it never
-   edits `matches.yaml` itself.
+   edits `matches.yaml` itself. The nightly refreshes the file.
 4. Merging a data PR triggers **`catalog-publish.yml`**, which runs the publisher — reading
    `data/catalog` for products and `data/paints` for paints — to build the `dist/` JSON tree,
    then publishes it as a versioned Release **and** to GitHub Pages. The publish trigger only

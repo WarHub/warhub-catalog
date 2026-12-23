@@ -18,16 +18,16 @@
 # there is no entity to link. Those rows carry the retired barcode and change date so the loss is
 # at least visible and countable.
 summary:
-  ready: 12
+  ready: 9
   merged-with-survivor: 0
   conflicting: 1
   stale-register-row: 46
   contradicts-declared: 13
-  retired-already-declared: 4
+  retired-already-declared: 0
   unobserved-retired-code: 1
   regional-variant: 308
   same-code: 0
-  already-declared: 789
+  already-declared: 796
   surviving-entity-unresolved: 0
 readyToPromote:
   games-workshop/01249999657: games-workshop/01249999669
@@ -36,12 +36,9 @@ readyToPromote:
   games-workshop/03010199084: games-workshop/02010199084
   games-workshop/03050199060: games-workshop/60050199060
   games-workshop/04249999657: games-workshop/04249999669
-  games-workshop/54170101001: games-workshop/54170101002
   games-workshop/60050599022: games-workshop/60050599036
   games-workshop/60050799011: games-workshop/99120199133
   games-workshop/60249999622: games-workshop/60249999621
-  games-workshop/99070207016: games-workshop/99120207205
-  games-workshop/99229999177: games-workshop/99229999193
 proposals:
   - bucket: ready
     manufacturer: games-workshop
@@ -123,19 +120,6 @@ proposals:
     assertedBy: mfr-gw-trade:04249999669
   - bucket: ready
     manufacturer: games-workshop
-    retiredCode: '54170101001'
-    retiredEan: '5011921196890'
-    retiredSsc: 60-11
-    survivingSsc: 60-11
-    retiredEntity: games-workshop/54170101001
-    survivingEntity: games-workshop/54170101002
-    survivingCode: '54170101002'
-    survivingName: S/M INTERC +PAINTS GER/FRE/ITA/DUT/CZ/SL
-    survivingEan: '5011921260324'
-    changedOn: '2026-07-03'
-    assertedBy: mfr-gw-trade:54170101002
-  - bucket: ready
-    manufacturer: games-workshop
     retiredCode: '60050599022'
     retiredEan: '5011921213658'
     retiredSsc: 301-19
@@ -173,32 +157,6 @@ proposals:
     survivingEan: '5011921189335'
     changedOn: '2022-09-12'
     assertedBy: mfr-gw-trade:60249999621
-  - bucket: ready
-    manufacturer: games-workshop
-    retiredCode: '99070207016'
-    retiredEan: '5011921145522'
-    retiredSsc: 94-35
-    survivingSsc: 94-35
-    retiredEntity: games-workshop/99070207016
-    survivingEntity: games-workshop/99120207205
-    survivingCode: '99120207205'
-    survivingName: Mortisan Ossifector
-    survivingEan: '5011921254620'
-    changedOn: '2026-05-29'
-    assertedBy: mfr-gw-trade:99120207205
-  - bucket: ready
-    manufacturer: games-workshop
-    retiredCode: '99229999177'
-    retiredEan: '5011921169634'
-    retiredSsc: 66-25
-    survivingSsc: 66-25
-    retiredEntity: games-workshop/99229999177
-    survivingEntity: games-workshop/99229999193
-    survivingCode: '99229999193'
-    survivingName: 'WARHAMMER COLOUR: VERDIA VELDT TUFTS'
-    survivingEan: '5011921248094'
-    changedOn: '2026-06-19'
-    assertedBy: mfr-gw-trade:99229999193
   - bucket: conflicting
     manufacturer: games-workshop
     retiredCode: '99120207141'
@@ -979,58 +937,6 @@ proposals:
     survivingEan: '5011921084838'
     changedOn: '2020-11-16'
     assertedBy: mfr-gw-trade:99120999001
-  - bucket: retired-already-declared
-    manufacturer: games-workshop
-    retiredCode: '99070201009'
-    retiredEan: '5011921063741'
-    retiredSsc: 83-32
-    survivingSsc: 83-32
-    retiredEntity: games-workshop/99070201009
-    survivingEntity: games-workshop/99070201028
-    survivingCode: '99070201028'
-    survivingName: 'MAGGOTKIN OF NURGLE: LORD OF PLAGUES'
-    survivingEan: '5011921170326'
-    changedOn: '2021-11-15'
-    assertedBy: mfr-gw-trade:99070201028
-  - bucket: retired-already-declared
-    manufacturer: games-workshop
-    retiredCode: '99070201024'
-    retiredEan: '5011921092529'
-    retiredSsc: 83-49
-    survivingSsc: 83-49
-    retiredEntity: games-workshop/99070201024
-    survivingEntity: games-workshop/99070201029
-    survivingCode: '99070201029'
-    survivingName: 'MAGGOTKIN OF NURGLE: LORD OF BLIGHTS'
-    survivingEan: '5011921170333'
-    changedOn: '2021-11-15'
-    assertedBy: mfr-gw-trade:99070201029
-  - bucket: retired-already-declared
-    manufacturer: games-workshop
-    retiredCode: '99070207010'
-    retiredEan: '5011921126279'
-    retiredSsc: 94-22
-    survivingSsc: 94-22
-    retiredEntity: games-workshop/99070207010
-    survivingEntity: games-workshop/99070207021
-    survivingCode: '99070207021'
-    survivingName: OSSIARCH BONEREAPERS MORTISAN BONESHAPER
-    survivingEan: '5011921204281'
-    changedOn: '2023-03-20'
-    assertedBy: mfr-gw-trade:99070207021
-  - bucket: retired-already-declared
-    manufacturer: games-workshop
-    retiredCode: '99120219004'
-    retiredEan: '5011921097487'
-    retiredSsc: 87-28
-    survivingSsc: 87-28
-    retiredEntity: games-workshop/99120219004
-    survivingEntity: games-workshop/99120219017
-    survivingCode: '99120219017'
-    survivingName: Akhelian King
-    survivingEan: '5011921173563'
-    changedOn: '2022-02-28'
-    assertedBy: mfr-gw-trade:99120219017
   - bucket: unobserved-retired-code
     manufacturer: games-workshop
     retiredCode: '9923999910404'
@@ -5232,6 +5138,19 @@ proposals:
     assertedBy: mfr-gw-trade:52170299001
   - bucket: already-declared
     manufacturer: games-workshop
+    retiredCode: '54170101001'
+    retiredEan: '5011921196890'
+    retiredSsc: 60-11
+    survivingSsc: 60-11
+    retiredEntity: games-workshop/54170101001
+    survivingEntity: games-workshop/54170101002
+    survivingCode: '54170101002'
+    survivingName: S/M INTERC +PAINTS GER/FRE/ITA/DUT/CZ/SL
+    survivingEan: '5011921260324'
+    changedOn: '2026-07-03'
+    assertedBy: mfr-gw-trade:54170101002
+  - bucket: already-declared
+    manufacturer: games-workshop
     retiredCode: '60010299015'
     retiredEan: '5011921102853'
     retiredSsc: 80-19
@@ -6246,6 +6165,19 @@ proposals:
     assertedBy: mfr-gw-trade:99070117019
   - bucket: already-declared
     manufacturer: games-workshop
+    retiredCode: '99070201009'
+    retiredEan: '5011921063741'
+    retiredSsc: 83-32
+    survivingSsc: 83-32
+    retiredEntity: games-workshop/99070201009
+    survivingEntity: games-workshop/99070201028
+    survivingCode: '99070201028'
+    survivingName: 'MAGGOTKIN OF NURGLE: LORD OF PLAGUES'
+    survivingEan: '5011921170326'
+    changedOn: '2021-11-15'
+    assertedBy: mfr-gw-trade:99070201028
+  - bucket: already-declared
+    manufacturer: games-workshop
     retiredCode: '99070201021'
     retiredEan: '5011921077380'
     retiredSsc: 83-76
@@ -6257,6 +6189,19 @@ proposals:
     survivingEan: '5011921178612'
     changedOn: '2022-11-28'
     assertedBy: mfr-gw-trade:99070201030
+  - bucket: already-declared
+    manufacturer: games-workshop
+    retiredCode: '99070201024'
+    retiredEan: '5011921092529'
+    retiredSsc: 83-49
+    survivingSsc: 83-49
+    retiredEntity: games-workshop/99070201024
+    survivingEntity: games-workshop/99070201029
+    survivingCode: '99070201029'
+    survivingName: 'MAGGOTKIN OF NURGLE: LORD OF BLIGHTS'
+    survivingEan: '5011921170333'
+    changedOn: '2021-11-15'
+    assertedBy: mfr-gw-trade:99070201029
   - bucket: already-declared
     manufacturer: games-workshop
     retiredCode: '99070201025'
@@ -6337,6 +6282,19 @@ proposals:
     assertedBy: mfr-gw-trade:99070207024
   - bucket: already-declared
     manufacturer: games-workshop
+    retiredCode: '99070207010'
+    retiredEan: '5011921126279'
+    retiredSsc: 94-22
+    survivingSsc: 94-22
+    retiredEntity: games-workshop/99070207010
+    survivingEntity: games-workshop/99070207021
+    survivingCode: '99070207021'
+    survivingName: OSSIARCH BONEREAPERS MORTISAN BONESHAPER
+    survivingEan: '5011921204281'
+    changedOn: '2023-03-20'
+    assertedBy: mfr-gw-trade:99070207021
+  - bucket: already-declared
+    manufacturer: games-workshop
     retiredCode: '99070207014'
     retiredEan: '5011921138982'
     retiredSsc: 91-52
@@ -6348,6 +6306,19 @@ proposals:
     survivingEan: '5011921254613'
     changedOn: '2025-04-14'
     assertedBy: mfr-gw-trade:99120207204
+  - bucket: already-declared
+    manufacturer: games-workshop
+    retiredCode: '99070207016'
+    retiredEan: '5011921145522'
+    retiredSsc: 94-35
+    survivingSsc: 94-35
+    retiredEntity: games-workshop/99070207016
+    survivingEntity: games-workshop/99120207205
+    survivingCode: '99120207205'
+    survivingName: Mortisan Ossifector
+    survivingEan: '5011921254620'
+    changedOn: '2026-05-29'
+    assertedBy: mfr-gw-trade:99120207205
   - bucket: already-declared
     manufacturer: games-workshop
     retiredCode: '99070207019'
@@ -10586,6 +10557,19 @@ proposals:
     survivingEan: '5011921165407'
     changedOn: '2022-02-28'
     assertedBy: mfr-gw-trade:99120218072
+  - bucket: already-declared
+    manufacturer: games-workshop
+    retiredCode: '99120219004'
+    retiredEan: '5011921097487'
+    retiredSsc: 87-28
+    survivingSsc: 87-28
+    retiredEntity: games-workshop/99120219004
+    survivingEntity: games-workshop/99120219017
+    survivingCode: '99120219017'
+    survivingName: Akhelian King
+    survivingEan: '5011921173563'
+    changedOn: '2022-02-28'
+    assertedBy: mfr-gw-trade:99120219017
   - bucket: already-declared
     manufacturer: games-workshop
     retiredCode: '99120219005'
@@ -15214,6 +15198,19 @@ proposals:
     survivingEan: '5011921248070'
     changedOn: '2026-04-20'
     assertedBy: mfr-gw-trade:99229999192
+  - bucket: already-declared
+    manufacturer: games-workshop
+    retiredCode: '99229999177'
+    retiredEan: '5011921169634'
+    retiredSsc: 66-25
+    survivingSsc: 66-25
+    retiredEntity: games-workshop/99229999177
+    survivingEntity: games-workshop/99229999193
+    survivingCode: '99229999193'
+    survivingName: 'WARHAMMER COLOUR: VERDIA VELDT TUFTS'
+    survivingEan: '5011921248094'
+    changedOn: '2026-06-19'
+    assertedBy: mfr-gw-trade:99229999193
   - bucket: already-declared
     manufacturer: games-workshop
     retiredCode: '99239999069'
