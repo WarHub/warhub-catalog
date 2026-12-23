@@ -164,6 +164,11 @@ crossoverToProducts:
     - nameMatches: '\b(THINNER|BURNISHING|FLUID)\b'
       category: paint
       role: medium
+    # ULTRA GLOSS VARNISH: one two-part lacquer with its hardener, thinner and syringes, which AK
+    # shelves with the sets. By its number, because AK's other varnishes are pots and stay paints.
+    - codeMatches: '^AK9040$'
+      category: paint
+      role: varnish
     # Abteilung 502 is also AK's label for books and for resin figures (the last clause), and the
     # sweep of its shelf brings them along. AK files each under its own shelf.
     - hintContainsAny: {categorySlugs: [book]}
