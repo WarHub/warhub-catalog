@@ -260,4 +260,30 @@ public class EquivalenceFinderTests
         PaintEquivalenceEntry fromOther = result.Equivalences.Single(e => e.Source.BrandSlug == "other");
         Assert.Equal(["citadel-colour", "warhammer-colour"], fromOther.Matches.Select(m => m.Paint.BrandSlug).Order(StringComparer.Ordinal));
     }
+
+    /// <summary>
+    /// Four paints of one swatch colour that look nothing alike on a model: each is matched only
+    /// with its own kind, a clear tint counting as see-through in whatever range it is sold.
+    /// </summary>
+    [Fact]
+    public void FindEquivalences_MatchesOnlyPaintsOfOneKind()
+    {
+        static Paint Kind(string name, string type, string finish) =>
+            new() { Name = name, Set = "Any", Type = type, Finish = finish, R = 90, G = 60, B = 30, Hex = "#5A3C1E" };
+        static BrandCatalog Brand(string slug, params Paint[] paints) =>
+            new() { Brand = slug, BrandSlug = slug, PaintCount = paints.Length, Paints = [.. paints] };
+
+        EquivalencesFile result = new EquivalenceFinder().FindEquivalences(
+        [
+            Brand("one", Kind("Leather", "Standard", "Matte"), Kind("Old Bronze", "Standard", "Metallic"), Kind("Sepia", "Wash", "Matte")),
+            Brand("two", Kind("Hide", "Base", "Satin"), Kind("Dark Bronze", "Metallic", "Metallic"), Kind("Umber Clear", "Contrast", "Matte")),
+            Brand("three", Kind("Clear Brown", "Air", "Matte")),
+        ]);
+
+        Dictionary<string, string[]> matches = result.Equivalences.ToDictionary(
+            e => e.Source.Name, e => e.Matches.Select(m => m.Paint.Name).Order(StringComparer.Ordinal).ToArray());
+        Assert.Equal(["Hide"], matches["Leather"]);
+        Assert.Equal(["Dark Bronze"], matches["Old Bronze"]);
+        Assert.Equal(["Clear Brown", "Umber Clear"], matches["Sepia"]);
+    }
 }

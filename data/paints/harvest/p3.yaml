@@ -2,6 +2,7 @@
 # Projection of committed manufacturer evidence onto the paint catalog's identities.
 # `enrich` keys are exact {Name}|{Set} identities (C# fills blank ean/imageUrl only);
 # `additions` are new paints from catalog-role sources; `candidates` are report-only.
+# `type` and `metallic` are the maker's own filing of the paint, absent where it files none.
 # priceEur/priceUsd are the storefront's OWN quoted currency, never converted --
 # inert until HarvestApplier reads them (it fills blank ean/imageUrl today).
 p3:
@@ -111,6 +112,7 @@ p3:
       sourceUrl: https://warmachine.gg/products/p3-paints-blighted-gold
       source: mfr-warmachine
       priceUsd: 4.65
+      metallic: true
     Blindwater Green|P3 Paints:
       ean: '5061060701691'
       imageUrl: https://cdn.shopify.com/s/files/1/0609/0863/4169/files/P3-Product-2048x2048-BlindwaterGreen.png?v=1777554829
@@ -153,6 +155,7 @@ p3:
       sourceUrl: https://warmachine.gg/products/p3-paints-boiler-black
       source: mfr-warmachine
       priceUsd: 4.65
+      metallic: true
     Bootstrap Leather|P3 Paints:
       ean: '5061060701745'
       imageUrl: https://cdn.shopify.com/s/files/1/0609/0863/4169/files/P3-Product-2048x2048-BootstrapLeather_ffd246d4-66f1-4afe-ae20-397b7bc70fff.png?v=1777554826
@@ -167,6 +170,7 @@ p3:
       sourceUrl: https://warmachine.gg/products/p3-paints-brass-balls
       source: mfr-warmachine
       priceUsd: 4.65
+      metallic: true
     Broken Brick|P3 Paints:
       ean: '5061060701752'
       imageUrl: https://cdn.shopify.com/s/files/1/0609/0863/4169/files/P3-Product-2048x2048-BrokenBrick.png?v=1777554825
@@ -181,6 +185,7 @@ p3:
       sourceUrl: https://warmachine.gg/products/p3-paints-bronze-badge
       source: mfr-warmachine
       priceUsd: 4.65
+      metallic: true
     Carnal Pink|P3 Paints:
       ean: '5061060702582'
       imageUrl: https://cdn.shopify.com/s/files/1/0609/0863/4169/files/P3-Product-2048x2048-CarnalPink_7a7fe861-40c1-482e-8ae1-e7fce8c6dd53.png?v=1777554764
@@ -209,6 +214,7 @@ p3:
       sourceUrl: https://warmachine.gg/products/p3-paints-cold-steel
       source: mfr-warmachine
       priceUsd: 4.65
+      metallic: true
     Copper Penny|P3 Paints:
       ean: '5061060702605'
       imageUrl: https://cdn.shopify.com/s/files/1/0609/0863/4169/files/P3-Product-2048x2048-CopperPenny_e61eebfb-8df3-48d8-a074-41a2578f7a58.png?v=1777554763
@@ -216,6 +222,7 @@ p3:
       sourceUrl: https://warmachine.gg/products/p3-paints-copper-penny
       source: mfr-warmachine
       priceUsd: 4.65
+      metallic: true
     Copper Pipe|P3 Paints:
       ean: '5061060702476'
       imageUrl: https://cdn.shopify.com/s/files/1/0609/0863/4169/files/P3-Product-2048x2048-CopperPipe.png?v=1777554773
@@ -223,6 +230,7 @@ p3:
       sourceUrl: https://warmachine.gg/products/p3-paints-copper-pipe
       source: mfr-warmachine
       priceUsd: 4.65
+      metallic: true
     Cryx Green|P3 Paints:
       ean: '5061060701776'
       imageUrl: https://cdn.shopify.com/s/files/1/0609/0863/4169/files/P3-Product-2048x2048-CryxGreen_04b71a5d-e6ac-455e-880e-5eea5b7fd2ed.png?v=1777554824
@@ -251,6 +259,7 @@ p3:
       sourceUrl: https://warmachine.gg/products/p3-paints-deathless-metal
       source: mfr-warmachine
       priceUsd: 4.65
+      metallic: true
     Devout White|P3 Paints:
       ean: '5061060701806'
       imageUrl: https://cdn.shopify.com/s/files/1/0609/0863/4169/files/P3-Product-2048x2048-DevoutWhite.png?v=1777554822
@@ -300,6 +309,7 @@ p3:
       sourceUrl: https://warmachine.gg/products/p3-paints-galvanised-steel
       source: mfr-warmachine
       priceUsd: 4.65
+      metallic: true
     Gnarls Green|P3 Paints:
       ean: '5061060701868'
       imageUrl: https://cdn.shopify.com/s/files/1/0609/0863/4169/files/P3-Product-2048x2048-GnarlsGreen.png?v=1777554818
@@ -370,6 +380,7 @@ p3:
       sourceUrl: https://warmachine.gg/products/p3-paints-illuminated-gold
       source: mfr-warmachine
       priceUsd: 4.65
+      metallic: true
     Immortal Black|P3 Paints:
       ean: '5061060701967'
       imageUrl: https://cdn.shopify.com/s/files/1/0609/0863/4169/files/P3-Product-2048x2048-ImmortalBlack.png?v=1777554812
@@ -482,6 +493,7 @@ p3:
       sourceUrl: https://warmachine.gg/products/p3-paints-molten-bronze
       source: mfr-warmachine
       priceUsd: 4.65
+      metallic: true
     Morrow White|P3 Paints:
       ean: '5061060701554'
       imageUrl: https://cdn.shopify.com/s/files/1/0609/0863/4169/files/P3-Product-2048x2048-MorrowWhite_8cd63ec9-ebfc-464d-adb4-244845b47353.png?v=1777554838
@@ -531,6 +543,7 @@ p3:
       sourceUrl: https://warmachine.gg/products/p3-paints-orgoth-bronze
       source: mfr-warmachine
       priceUsd: 4.65
+      metallic: true
     Pig Iron|P3 Paints:
       ean: '5061060702513'
       imageUrl: https://cdn.shopify.com/s/files/1/0609/0863/4169/files/P3-Product-2048x2048-PigIron_fdf421dc-d22a-45ee-8ebc-76166fac42d6.png?v=1777554769
@@ -538,6 +551,7 @@ p3:
       sourceUrl: https://warmachine.gg/products/p3-paints-pig-iron
       source: mfr-warmachine
       priceUsd: 4.65
+      metallic: true
     Pyg Grey|P3 Paints:
       ean: '5061060702155'
       imageUrl: https://cdn.shopify.com/s/files/1/0609/0863/4169/files/P3-Product-2048x2048-PygGrey.png?v=1777554798
@@ -552,6 +566,7 @@ p3:
       sourceUrl: https://warmachine.gg/products/p3-paints-quick-silver
       source: mfr-warmachine
       priceUsd: 4.65
+      metallic: true
     Radiant Platinum|P3 Paints:
       ean: '5061060702612'
       imageUrl: https://cdn.shopify.com/s/files/1/0609/0863/4169/files/P3-Product-2048x2048-RadiantPlatinum.png?v=1777554763
@@ -559,6 +574,7 @@ p3:
       sourceUrl: https://warmachine.gg/products/p3-paints-radiant-platinum
       source: mfr-warmachine
       priceUsd: 4.65
+      metallic: true
     Retribution White|P3 Paints:
       ean: '5061060702599'
       imageUrl: https://cdn.shopify.com/s/files/1/0609/0863/4169/files/P3-Product-2048x2048-RetributionWhite.png?v=1777554764
@@ -566,6 +582,7 @@ p3:
       sourceUrl: https://warmachine.gg/products/p3-paints-retribution-white
       source: mfr-warmachine
       priceUsd: 4.1
+      metallic: true
     Rhok Hide|P3 Paints:
       ean: '5061060702162'
       imageUrl: https://cdn.shopify.com/s/files/1/0609/0863/4169/files/P3-Product-2048x2048-RhokHide.png?v=1777554797
@@ -580,6 +597,7 @@ p3:
       sourceUrl: https://warmachine.gg/products/p3-paints-rhulic-gold
       source: mfr-warmachine
       priceUsd: 4.65
+      metallic: true
     Riven Green|P3 Paints:
       ean: '5061060702179'
       imageUrl: https://cdn.shopify.com/s/files/1/0609/0863/4169/files/P3-Product-2048x2048-RivenGreen_5ce038a8-614d-4384-93b2-bfa98d274743.png?v=1777554797
@@ -664,6 +682,7 @@ p3:
       sourceUrl: https://warmachine.gg/products/p3-paints-solid-gold
       source: mfr-warmachine
       priceUsd: 4.65
+      metallic: true
     Spectral Steel|P3 Paints:
       ean: '5061060702643'
       imageUrl: https://cdn.shopify.com/s/files/1/0609/0863/4169/files/P3-Product-2048x2048-SpectralSteel.png?v=1777554761
@@ -671,6 +690,7 @@ p3:
       sourceUrl: https://warmachine.gg/products/p3-paints-spectral-steel
       source: mfr-warmachine
       priceUsd: 4.65
+      metallic: true
     Stormguard Blue|P3 Paints:
       ean: '5061060702285'
       imageUrl: https://cdn.shopify.com/s/files/1/0609/0863/4169/files/P3-Product-2048x2048-StormguardBlue.png?v=1777554789
@@ -882,6 +902,7 @@ p3:
       sourceUrl: https://warmachine.gg/products/p3-paints-blighted-gold
       source: mfr-warmachine
       priceUsd: 4.65
+      metallic: true
     - name: Blindwater Green
       set: P3 Paints
       productCode: SFP3-N149-S
@@ -924,6 +945,7 @@ p3:
       sourceUrl: https://warmachine.gg/products/p3-paints-boiler-black
       source: mfr-warmachine
       priceUsd: 4.65
+      metallic: true
     - name: Bootstrap Leather
       set: P3 Paints
       productCode: SFP3-N154-S
@@ -938,6 +960,7 @@ p3:
       sourceUrl: https://warmachine.gg/products/p3-paints-brass-balls
       source: mfr-warmachine
       priceUsd: 4.65
+      metallic: true
     - name: Broken Brick
       set: P3 Paints
       productCode: SFP3-N155-S
@@ -952,6 +975,7 @@ p3:
       sourceUrl: https://warmachine.gg/products/p3-paints-bronze-badge
       source: mfr-warmachine
       priceUsd: 4.65
+      metallic: true
     - name: Carnal Pink
       set: P3 Paints
       productCode: SFP3-N238-S
@@ -980,6 +1004,7 @@ p3:
       sourceUrl: https://warmachine.gg/products/p3-paints-cold-steel
       source: mfr-warmachine
       priceUsd: 4.65
+      metallic: true
     - name: Copper Penny
       set: P3 Paints
       productCode: SFP3-N240-S
@@ -987,6 +1012,7 @@ p3:
       sourceUrl: https://warmachine.gg/products/p3-paints-copper-penny
       source: mfr-warmachine
       priceUsd: 4.65
+      metallic: true
     - name: Copper Pipe
       set: P3 Paints
       productCode: SFP3-N227-S
@@ -994,6 +1020,7 @@ p3:
       sourceUrl: https://warmachine.gg/products/p3-paints-copper-pipe
       source: mfr-warmachine
       priceUsd: 4.65
+      metallic: true
     - name: Cryx Green
       set: P3 Paints
       productCode: SFP3-N157-S
@@ -1022,6 +1049,7 @@ p3:
       sourceUrl: https://warmachine.gg/products/p3-paints-deathless-metal
       source: mfr-warmachine
       priceUsd: 4.65
+      metallic: true
     - name: Devout White
       set: P3 Paints
       productCode: SFP3-N160-S
@@ -1071,6 +1099,7 @@ p3:
       sourceUrl: https://warmachine.gg/products/p3-paints-galvanised-steel
       source: mfr-warmachine
       priceUsd: 4.65
+      metallic: true
     - name: Gnarls Green
       set: P3 Paints
       productCode: SFP3-N166-S
@@ -1141,6 +1170,7 @@ p3:
       sourceUrl: https://warmachine.gg/products/p3-paints-illuminated-gold
       source: mfr-warmachine
       priceUsd: 4.65
+      metallic: true
     - name: Immortal Black
       set: P3 Paints
       productCode: SFP3-N176-S
@@ -1253,6 +1283,7 @@ p3:
       sourceUrl: https://warmachine.gg/products/p3-paints-molten-bronze
       source: mfr-warmachine
       priceUsd: 4.65
+      metallic: true
     - name: Morrow White
       set: P3 Paints
       productCode: SFP3-N135-S
@@ -1302,6 +1333,7 @@ p3:
       sourceUrl: https://warmachine.gg/products/p3-paints-orgoth-bronze
       source: mfr-warmachine
       priceUsd: 4.65
+      metallic: true
     - name: Pig Iron
       set: P3 Paints
       productCode: SFP3-N231-S
@@ -1309,6 +1341,7 @@ p3:
       sourceUrl: https://warmachine.gg/products/p3-paints-pig-iron
       source: mfr-warmachine
       priceUsd: 4.65
+      metallic: true
     - name: Pyg Grey
       set: P3 Paints
       productCode: SFP3-N195-S
@@ -1323,6 +1356,7 @@ p3:
       sourceUrl: https://warmachine.gg/products/p3-paints-quick-silver
       source: mfr-warmachine
       priceUsd: 4.65
+      metallic: true
     - name: Radiant Platinum
       set: P3 Paints
       productCode: SFP3-N241-S
@@ -1330,6 +1364,7 @@ p3:
       sourceUrl: https://warmachine.gg/products/p3-paints-radiant-platinum
       source: mfr-warmachine
       priceUsd: 4.65
+      metallic: true
     - name: Retribution White
       set: P3 Paints
       productCode: SFP3-N239-S
@@ -1337,6 +1372,7 @@ p3:
       sourceUrl: https://warmachine.gg/products/p3-paints-retribution-white
       source: mfr-warmachine
       priceUsd: 4.1
+      metallic: true
     - name: Rhok Hide
       set: P3 Paints
       productCode: SFP3-N196-S
@@ -1351,6 +1387,7 @@ p3:
       sourceUrl: https://warmachine.gg/products/p3-paints-rhulic-gold
       source: mfr-warmachine
       priceUsd: 4.65
+      metallic: true
     - name: Riven Green
       set: P3 Paints
       productCode: SFP3-N197-S
@@ -1435,6 +1472,7 @@ p3:
       sourceUrl: https://warmachine.gg/products/p3-paints-solid-gold
       source: mfr-warmachine
       priceUsd: 4.65
+      metallic: true
     - name: Spectral Steel
       set: P3 Paints
       productCode: SFP3-N244-S
@@ -1442,6 +1480,7 @@ p3:
       sourceUrl: https://warmachine.gg/products/p3-paints-spectral-steel
       source: mfr-warmachine
       priceUsd: 4.65
+      metallic: true
     - name: Stormguard Blue
       set: P3 Paints
       productCode: SFP3-N208-S

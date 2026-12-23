@@ -1,10 +1,16 @@
 using WarHub.PaintCatalog.Tool.ColorScience;
+using WarHub.PaintCatalog.Tool.Enrichment;
 using WarHub.PaintCatalog.Tool.Models;
 
 namespace WarHub.PaintCatalog.Tool.Equivalence;
 
 /// <summary>
-/// Finds cross-brand paint equivalences using CIEDE2000 Delta E color difference.
+/// Finds cross-brand paint equivalences using CIEDE2000 Delta E color difference, between paints of
+/// one kind: a metallic is only ever matched with a metallic, a paint that lets what is under it
+/// show (<see cref="PaintTypeClassifier.SeeThrough"/>, and a clear tint of any range) with another,
+/// and an opaque paint with an opaque paint. The colour of a flat swatch says nothing about how
+/// the other kinds look on a model: until 2026-12-23 a gold was offered as the closest match of a
+/// yellow-brown, and a wash as that of a base coat, in 14,405 matches of 42,239.
 /// </summary>
 public class EquivalenceFinder
 {
@@ -62,6 +68,7 @@ public class EquivalenceFinder
         var labValues = allPaints
             .Select(p => CieLab.FromRgb(p.Paint.R, p.Paint.G, p.Paint.B))
             .ToArray();
+        Kind[] kinds = [.. allPaints.Select(p => KindOf(p.BrandSlug, p.Paint))];
 
         var entries = new List<PaintEquivalenceEntry>();
 
@@ -76,8 +83,8 @@ public class EquivalenceFinder
             {
                 if (i == j) continue;
 
-                // Only cross-brand matches
-                if (allPaints[j].BrandSlug == sourceBrandSlug) continue;
+                // Only cross-brand matches, and only paints of the same kind
+                if (allPaints[j].BrandSlug == sourceBrandSlug || kinds[j] != kinds[i]) continue;
 
                 // Two releases of ONE colour (a Citadel pot and its Warhammer Colour relabel share
                 // a lineage) are not substitutes for each other: they are the same paint, and the
@@ -155,4 +162,11 @@ public class EquivalenceFinder
             Equivalences = entries
         };
     }
+
+    private enum Kind { Opaque, SeeThrough, Metallic }
+
+    private static Kind KindOf(string brandSlug, Paint paint) =>
+        paint.Finish == "Metallic" ? Kind.Metallic
+        : PaintTypeClassifier.SeeThrough.Contains(paint.Type ?? "") || PaintTypeClassifier.IsClearTint(brandSlug, paint.Name) ? Kind.SeeThrough
+        : Kind.Opaque;
 }

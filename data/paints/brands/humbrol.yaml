@@ -56,7 +56,7 @@ paints:
     volumeMl: 14
     container: tin
     type: Standard
-    finish: Gloss
+    finish: Satin
 - name: Dark Green
   id: humbrol/dark-green-humbrol-acrylics-gloss
   category: paint
@@ -182,7 +182,7 @@ paints:
     hex: ''
     volumeMl: 14
     container: tin
-    type: Standard
+    type: Varnish
     finish: Gloss
 - name: Ivory
   id: humbrol/ivory
@@ -327,8 +327,8 @@ paints:
     hex: ''
     volumeMl: 14
     container: tin
-    type: Standard
-    finish: Gloss
+    type: Varnish
+    finish: Satin
 - name: Service Brown
   id: humbrol/service-brown
   category: paint
@@ -1065,7 +1065,7 @@ paints:
     hex: '#575B5A'
     volumeMl: 14
     container: tin
-    type: Standard
+    type: Primer
     finish: Matte
 - name: RAF Blue
   id: humbrol/raf-blue
@@ -1263,7 +1263,7 @@ paints:
     hex: '#CAD1D7'
     volumeMl: 14
     container: tin
-    type: Standard
+    type: Metallic
     finish: Metallic
 - name: Antique Bronze
   id: humbrol/antique-bronze
@@ -1281,7 +1281,7 @@ paints:
     hex: '#A16742'
     volumeMl: 14
     container: tin
-    type: Standard
+    type: Metallic
     finish: Metallic
 - name: Brass Metallic
   id: humbrol/brass-metallic
@@ -1299,7 +1299,7 @@ paints:
     hex: '#E29207'
     volumeMl: 14
     container: tin
-    type: Standard
+    type: Metallic
     finish: Metallic
 - name: Bronze Metallic
   id: humbrol/bronze-metallic
@@ -1317,7 +1317,7 @@ paints:
     hex: '#B45815'
     volumeMl: 14
     container: tin
-    type: Standard
+    type: Metallic
     finish: Metallic
 - name: Chrome Silver
   id: humbrol/chrome-silver-humbrol-acrylics-metallics
@@ -1335,7 +1335,7 @@ paints:
     hex: '#E5E9EC'
     volumeMl: 14
     container: tin
-    type: Standard
+    type: Metallic
     finish: Metallic
 - name: Copper
   id: humbrol/copper
@@ -1353,7 +1353,7 @@ paints:
     hex: '#A44F18'
     volumeMl: 14
     container: tin
-    type: Standard
+    type: Metallic
     finish: Metallic
 - name: Gold
   id: humbrol/gold-humbrol-acrylics-metallics
@@ -1371,7 +1371,7 @@ paints:
     hex: '#E2AE00'
     volumeMl: 14
     container: tin
-    type: Standard
+    type: Metallic
     finish: Metallic
 - name: Gunmetal
   id: humbrol/gunmetal
@@ -1389,7 +1389,7 @@ paints:
     hex: '#2A2A2A'
     volumeMl: 14
     container: tin
-    type: Standard
+    type: Metallic
     finish: Metallic
 - name: Silver
   id: humbrol/silver-humbrol-acrylics-metallics
@@ -1407,7 +1407,7 @@ paints:
     hex: '#DADADA'
     volumeMl: 14
     container: tin
-    type: Standard
+    type: Metallic
     finish: Metallic
 - name: Black
   id: humbrol/black-humbrol-acrylics-satin
@@ -1479,7 +1479,7 @@ paints:
     hex: '#DAE9C2'
     volumeMl: 14
     container: tin
-    type: Standard
+    type: Spray
     finish: Matte
 - name: Olive Drab
   id: humbrol/olive-drab
@@ -1497,7 +1497,7 @@ paints:
     hex: '#4C4E26'
     volumeMl: 14
     container: tin
-    type: Standard
+    type: Spray
     finish: Matte
 - name: Dark Green
   id: humbrol/dark-green-humbrol-aerosol-sprays-satin
@@ -1515,7 +1515,7 @@ paints:
     hex: '#1C1D15'
     volumeMl: 14
     container: tin
-    type: Standard
+    type: Spray
     finish: Satin
 - name: Medium Sea Grey
   id: humbrol/medium-sea-grey
@@ -1533,7 +1533,7 @@ paints:
     hex: '#9BA2AA'
     volumeMl: 14
     container: tin
-    type: Standard
+    type: Spray
     finish: Satin
 - name: Aluminium
   id: humbrol/aluminium-humbrol-aerosol-sprays
@@ -1551,8 +1551,8 @@ paints:
     hex: '#BFC9D2'
     volumeMl: 14
     container: tin
-    type: Standard
-    finish: Matte
+    type: Spray
+    finish: Metallic
 - name: Black Gloss
   id: humbrol/black-gloss
   category: paint
@@ -1569,7 +1569,7 @@ paints:
     hex: '#000000'
     volumeMl: 14
     container: tin
-    type: Standard
+    type: Spray
     finish: Gloss
 - name: Black Matt
   id: humbrol/black-matt
@@ -1587,7 +1587,7 @@ paints:
     hex: '#212021'
     volumeMl: 14
     container: tin
-    type: Standard
+    type: Spray
     finish: Matte
 - name: Black Satin
   id: humbrol/black-satin
@@ -1605,7 +1605,7 @@ paints:
     hex: '#292526'
     volumeMl: 14
     container: tin
-    type: Standard
+    type: Spray
     finish: Satin
 - name: Brass
   id: humbrol/brass
@@ -1623,7 +1623,7 @@ paints:
     hex: '#DF9228'
     volumeMl: 14
     container: tin
-    type: Standard
+    type: Spray
     finish: Metallic
 - name: Brunswick Green
   id: humbrol/brunswick-green-humbrol-aerosol-sprays
@@ -1641,8 +1641,7 @@ paints:
     hex: '#123B1D'
     volumeMl: 14
     container: tin
-    type: Standard
-    finish: Matte
+    type: Spray
 - name: Chrome Silver
   id: humbrol/chrome-silver-humbrol-aerosol-sprays
   category: paint
@@ -1659,7 +1658,7 @@ paints:
     hex: '#E4EBF1'
     volumeMl: 14
     container: tin
-    type: Standard
+    type: Spray
     finish: Metallic
 - name: Dark Brown
   id: humbrol/dark-brown
@@ -1677,8 +1676,7 @@ paints:
     hex: '#ECDBCB'
     volumeMl: 14
     container: tin
-    type: Standard
-    finish: Matte
+    type: Spray
 - name: Dark Green
   id: humbrol/dark-green-humbrol-aerosol-sprays
   category: paint
@@ -1695,8 +1693,7 @@ paints:
     hex: '#1A6949'
     volumeMl: 14
     container: tin
-    type: Standard
-    finish: Matte
+    type: Spray
 - name: Desert Tan
   id: humbrol/desert-tan
   category: paint
@@ -1713,8 +1710,7 @@ paints:
     hex: '#B7A889'
     volumeMl: 14
     container: tin
-    type: Standard
-    finish: Matte
+    type: Spray
 - name: Desert Yellow
   id: humbrol/desert-yellow-humbrol-aerosol-sprays
   category: paint
@@ -1731,8 +1727,7 @@ paints:
     hex: '#BF9352'
     volumeMl: 14
     container: tin
-    type: Standard
-    finish: Matte
+    type: Spray
 - name: Gloss Purple
   id: humbrol/gloss-purple
   category: paint
@@ -1749,7 +1744,7 @@ paints:
     hex: '#483A5E'
     volumeMl: 14
     container: tin
-    type: Standard
+    type: Spray
     finish: Gloss
 - name: Gold
   id: humbrol/gold-humbrol-aerosol-sprays
@@ -1767,7 +1762,7 @@ paints:
     hex: '#E0AC25'
     volumeMl: 14
     container: tin
-    type: Standard
+    type: Spray
     finish: Metallic
 - name: Grass Green
   id: humbrol/grass-green-humbrol-aerosol-sprays
@@ -1785,8 +1780,7 @@ paints:
     hex: '#676F48'
     volumeMl: 14
     container: tin
-    type: Standard
-    finish: Matte
+    type: Spray
 - name: Grey
   id: humbrol/grey
   category: paint
@@ -1803,8 +1797,7 @@ paints:
     hex: '#999CA3'
     volumeMl: 14
     container: tin
-    type: Standard
-    finish: Matte
+    type: Spray
 - name: Gun Metal
   id: humbrol/gun-metal
   category: paint
@@ -1821,8 +1814,8 @@ paints:
     hex: '#2A2B1B'
     volumeMl: 14
     container: tin
-    type: Standard
-    finish: Matte
+    type: Spray
+    finish: Metallic
 - name: Italian Racing Red
   id: humbrol/italian-racing-red
   category: paint
@@ -1839,8 +1832,7 @@ paints:
     hex: '#C32025'
     volumeMl: 14
     container: tin
-    type: Standard
-    finish: Matte
+    type: Spray
 - name: Light Olive
   id: humbrol/light-olive
   category: paint
@@ -1857,8 +1849,7 @@ paints:
     hex: '#665C40'
     volumeMl: 14
     container: tin
-    type: Standard
-    finish: Matte
+    type: Spray
 - name: Lime Green
   id: humbrol/lime-green
   category: paint
@@ -1875,8 +1866,7 @@ paints:
     hex: '#C0D0A1'
     volumeMl: 14
     container: tin
-    type: Standard
-    finish: Matte
+    type: Spray
 - name: Midnight Blue
   id: humbrol/midnight-blue-humbrol-aerosol-sprays
   category: paint
@@ -1893,8 +1883,7 @@ paints:
     hex: '#1D3163'
     volumeMl: 14
     container: tin
-    type: Standard
-    finish: Matte
+    type: Spray
 - name: Orange
   id: humbrol/orange-humbrol-aerosol-sprays
   category: paint
@@ -1911,8 +1900,7 @@ paints:
     hex: '#E46E28'
     volumeMl: 14
     container: tin
-    type: Standard
-    finish: Matte
+    type: Spray
 - name: Primer
   id: humbrol/primer-humbrol-aerosol-sprays
   category: paint
@@ -1929,8 +1917,7 @@ paints:
     hex: '#525D57'
     volumeMl: 14
     container: tin
-    type: Standard
-    finish: Matte
+    type: Spray
 - name: Red
   id: humbrol/red-humbrol-aerosol-sprays
   category: paint
@@ -1947,8 +1934,7 @@ paints:
     hex: '#DE1D2E'
     volumeMl: 14
     container: tin
-    type: Standard
-    finish: Matte
+    type: Spray
 - name: Sand
   id: humbrol/sand-humbrol-aerosol-sprays
   category: paint
@@ -1965,8 +1951,7 @@ paints:
     hex: '#D19651'
     volumeMl: 14
     container: tin
-    type: Standard
-    finish: Matte
+    type: Spray
 - name: Sea Grey
   id: humbrol/sea-grey-humbrol-aerosol-sprays
   category: paint
@@ -1983,8 +1968,7 @@ paints:
     hex: '#505654'
     volumeMl: 14
     container: tin
-    type: Standard
-    finish: Matte
+    type: Spray
 - name: Silver
   id: humbrol/silver-humbrol-aerosol-sprays
   category: paint
@@ -2001,7 +1985,7 @@ paints:
     hex: '#D0D1D3'
     volumeMl: 14
     container: tin
-    type: Standard
+    type: Spray
     finish: Metallic
 - name: Tank Grey
   id: humbrol/tank-grey
@@ -2019,8 +2003,7 @@ paints:
     hex: '#24383F'
     volumeMl: 14
     container: tin
-    type: Standard
-    finish: Matte
+    type: Spray
 - name: White Gloss
   id: humbrol/white-gloss
   category: paint
@@ -2037,7 +2020,7 @@ paints:
     hex: '#F3EFEE'
     volumeMl: 14
     container: tin
-    type: Standard
+    type: Spray
     finish: Gloss
 - name: White Matt
   id: humbrol/white-matt
@@ -2055,7 +2038,7 @@ paints:
     hex: '#323232'
     volumeMl: 14
     container: tin
-    type: Standard
+    type: Spray
     finish: Matte
 - name: Yellow
   id: humbrol/yellow-humbrol-aerosol-sprays
@@ -2073,5 +2056,4 @@ paints:
     hex: '#FCDA06'
     volumeMl: 14
     container: tin
-    type: Standard
-    finish: Matte
+    type: Spray

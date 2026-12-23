@@ -21,8 +21,8 @@ public class GwBrandClassificationTests
     [InlineData("Tone Pro", "Standard")]
     public void Type_TheCitadelArmAppliesToBothGwSlugs(string set, string expected)
     {
-        Assert.Equal(expected, PaintTypeClassifier.Enrich(P(set, "Any"), "citadel-colour").Type);
-        Assert.Equal(expected, PaintTypeClassifier.Enrich(P(set, "Any"), "warhammer-colour").Type);
+        Assert.Equal(expected, PaintTypeClassifier.Classify("citadel-colour", set, "Any", RoleClassifier.Colour));
+        Assert.Equal(expected, PaintTypeClassifier.Classify("warhammer-colour", set, "Any", RoleClassifier.Colour));
     }
 
     [Theory]
@@ -34,7 +34,8 @@ public class GwBrandClassificationTests
     [InlineData("Tone Pro", "Retributor Gold 4", "Metallic")]
     public void Finish_ToneProIsMatte_UnlessAMetallicRuleSaysOtherwise(string set, string name, string expected)
     {
-        Assert.Equal(expected, FinishClassifier.Enrich(P(set, name), "warhammer-colour").Finish);
+        bool metallic = FinishClassifier.IsMetallic("warhammer-colour", set, name, RoleClassifier.Colour);
+        Assert.Equal(expected, FinishClassifier.Classify("warhammer-colour", set, name, metallic));
     }
 
     [Theory]
@@ -84,8 +85,8 @@ public class GwBrandClassificationTests
     public void Rules_AreKeyedBySlug_NotByDisplayName()
     {
         Assert.Null(VolumeTable.Lookup("Citadel Colour", "Base"));
-        // A display name reaches only the generic fallback, which reads a Shade range as a wash.
-        Assert.Equal("Wash", PaintTypeClassifier.Enrich(P("Shade", "Any"), "Citadel Colour").Type);
-        Assert.Equal("Shade", PaintTypeClassifier.Enrich(P("Shade", "Any"), "citadel-colour").Type);
+        // A display name reaches no row of the table, and the guess reads a Shade range as a wash.
+        Assert.Equal("Wash", PaintTypeClassifier.Classify("Citadel Colour", "Shade", "Any", RoleClassifier.Colour));
+        Assert.Equal("Shade", PaintTypeClassifier.Classify("citadel-colour", "Shade", "Any", RoleClassifier.Colour));
     }
 }

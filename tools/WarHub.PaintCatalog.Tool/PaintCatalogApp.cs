@@ -281,12 +281,8 @@ internal static class PaintCatalogApp
                 // Enrich with volume/packaging
                 paints = paints.Select(p => VolumeEnricher.Enrich(p, brandInfo.Slug)).ToList();
 
-                // Enrich with paint type, finish and role
-                paints = paints
-                    .Select(p => PaintTypeClassifier.Enrich(p, brandInfo.Slug))
-                    .Select(p => FinishClassifier.Enrich(p, brandInfo.Slug))
-                    .Select(p => RoleClassifier.Enrich(p, brandInfo.Slug))
-                    .ToList();
+                // Enrich with role. Type and finish are set on the finished archive (PaintKinds).
+                paints = paints.Select(p => RoleClassifier.Enrich(p, brandInfo.Slug)).ToList();
 
                 // Enrich with Vallejo EAN
                 if (brandInfo.Slug == "vallejo")
@@ -362,8 +358,6 @@ internal static class PaintCatalogApp
                 IEnumerable<RosterRelease> releases = sample > 0 ? roster.Releases.Take(sample) : roster.Releases;
                 List<Paint> rosterPaints = releases
                     .Select(r => RosterPaints.ToPaint(r, rosterSlug))
-                    .Select(p => PaintTypeClassifier.Enrich(p, rosterSlug))
-                    .Select(p => FinishClassifier.Enrich(p, rosterSlug))
                     .Select(p => RoleClassifier.Enrich(p, rosterSlug))
                     .ToList();
                 List<Paint> swatched = [.. SwatchApplier.Apply(rosterPaints, rosterSlug, swatchData)];
@@ -456,12 +450,8 @@ internal static class PaintCatalogApp
                         };
                     }).ToList();
 
-                    // Enrich with type, finish and role
-                    scrapedPaints = scrapedPaints
-                        .Select(p => PaintTypeClassifier.Enrich(p, slug))
-                        .Select(p => FinishClassifier.Enrich(p, slug))
-                        .Select(p => RoleClassifier.Enrich(p, slug))
-                        .ToList();
+                    // Enrich with role
+                    scrapedPaints = scrapedPaints.Select(p => RoleClassifier.Enrich(p, slug)).ToList();
 
                     // Apply overrides. Lineage is linked later, across every brand (LineageLinker).
                     scrapedPaints = OverrideApplier.Apply(scrapedPaints, slug, overridesPath);
@@ -932,6 +922,11 @@ internal static class PaintCatalogApp
             // successor it cannot load, so before then the archive keeps what it had.
             var heldSlugs = archives.Concat(unwritten).Select(a => a.BrandSlug).ToHashSet(StringComparer.Ordinal);
             archives = [.. archives.Select(a => WithLifecycle(a, heldSlugs))];
+
+            // WHAT KIND OF PAINT EACH RECORD IS, read off the finished record (PaintKinds).
+            archives = [.. archives.Select(a => PaintKinds.Apply(a, harvestData))];
+            foreach (string note in archives.SelectMany(PaintKinds.UnnamedRanges))
+                Console.WriteLine($"  {note}");
 
             // A RELABELLED POT IS THE SAME PAINT, and a resized one keeps its chart colour: such
             // records share it (RelabelColours).

@@ -1,188 +1,121 @@
+using WarHub.PaintCatalog.Tool.Configuration;
 using WarHub.PaintCatalog.Tool.Enrichment;
-using WarHub.PaintCatalog.Tool.Models;
 
 namespace WarHub.PaintCatalog.Tool.Tests.Enrichment;
 
 public class PaintTypeClassifierTests
 {
-    private static Paint MakePaint(string set, string name = "Test Paint") => new()
-    {
-        Name = name,
-        Set = set,
-        R = 100,
-        G = 100,
-        B = 100,
-        Hex = "#646464"
-    };
+    private static string Type(string brand, string range, string name = "Any", string role = RoleClassifier.Colour, string? stated = null, bool metallic = false) =>
+        PaintTypeClassifier.Classify(brand, range, name, role, stated, metallic);
 
     [Theory]
-    [InlineData("Base", "Base")]
-    [InlineData("Layer", "Layer")]
-    [InlineData("Shade", "Shade")]
-    [InlineData("Contrast", "Contrast")]
-    [InlineData("Dry", "Dry")]
-    [InlineData("Air", "Air")]
-    [InlineData("Technical", "Technical")]
-    [InlineData("Spray", "Spray")]
-    [InlineData("Glaze", "Glaze")]
-    [InlineData("Edge", "Layer")]
-    [InlineData("Foundation", "Base")]
-    public void Classify_Citadel_MapsSetToType(string set, string expectedType)
+    [InlineData("citadel-colour", "Base", "Base")]
+    [InlineData("citadel-colour", "Shade", "Shade")]
+    [InlineData("citadel-colour", "Edge", "Layer")]
+    [InlineData("citadel-colour", "Foundation (discontinued)", "Base")]
+    [InlineData("citadel-colour", "Foundation Wash (discontinued)", "Wash")]
+    [InlineData("warhammer-colour", "Contrast", "Contrast")]
+    [InlineData("warhammer-colour", "Tone Pro", "Standard")]
+    [InlineData("vallejo", "Model Color", "Standard")]
+    [InlineData("vallejo", "Model Air", "Air")]
+    [InlineData("vallejo", "Metal Color", "Metallic")]
+    [InlineData("vallejo", "Xpress Color Intense", "Contrast")]
+    [InlineData("vallejo", "Wash FX", "Wash")]
+    [InlineData("vallejo", "Weathering FX", "Technical")]
+    [InlineData("vallejo", "Hobby Paint", "Spray")]
+    [InlineData("army-painter", "Warpaints Fanatic", "Standard")]
+    [InlineData("army-painter", "Speedpaint Set 2.0", "Contrast")]
+    [InlineData("army-painter", "Quickshade Washes Set", "Wash")]
+    [InlineData("army-painter", "Warpaints Primer", "Spray")]
+    [InlineData("ak-interactive", "Quick Gen", "Contrast")]
+    [InlineData("ak-interactive", "Ink (3rd Gen)", "Ink")]
+    [InlineData("green-stuff-world", "Dipping Inks", "Contrast")]
+    [InlineData("green-stuff-world", "Chameleon Colorshift Metallic", "Colorshift")]
+    [InlineData("scale75", "Instant Colors Range", "Contrast")]
+    [InlineData("warcolours", "Transparent paints", "Transparent")]
+    [InlineData("warcolours", "Layer paints", "Standard")]
+    [InlineData("mr-hobby", "Mr Clear Color GX", "Transparent")]
+    public void ARangeHasItsType(string brand, string range, string expected) => 
+        Assert.Equal(expected, Type(brand, range, metallic: expected == "Metallic"));
+
+    /// <summary>Such as the gloss black AK sells under its Xtreme Metal paints.</summary>
+    [Fact]
+    public void AColourSoldWithTheMetallics_IsStandard() => Assert.Equal("Standard", Type("ak-interactive", "Xtreme Metal"));
+
+    [Theory]
+    [InlineData("two-thin-coats", "Acrylic", "Bone Wash", "Wash")]
+    [InlineData("two-thin-coats", "Acrylic", "Blue Glaze", "Glaze")]
+    [InlineData("two-thin-coats", "Acrylic", "Abyss Blue", "Standard")]
+    [InlineData("vallejo", "Model Color", "Smoke Ink", "Ink")]
+    [InlineData("vallejo", "Mecha Color", "Light Rust Wash", "Wash")]
+    [InlineData("ak-interactive", "Weathering Effects", "Neutral Grey Filter", "Wash")]
+    [InlineData("reaper", "Master Series Paints Core Colors", "Clear Red", "Transparent")]
+    [InlineData("reaper", "Master Series Paints Core Colors", "Tinted Red Gloss", "Transparent")]
+    [InlineData("citadel-colour", "Foundation (discontinued)", "Magenta Ink", "Ink")]
+    [InlineData("ammo-mig", "Acrylics", "Crystal Smoke", "Transparent")]
+    [InlineData("tamiya", "Acrylics Mini Gloss", "Smoke", "Transparent")]
+    [InlineData("scale75", "Warfront Range", "Smoke Gray", "Standard")]
+    [InlineData("ammo-mig", "Acrylics", "Washable Rust", "Standard")]
+    [InlineData("foundry", "Foundry Paint System", "Drab Shade", "Standard")]
+    [InlineData("coat-darmes", "Fantasy Range", "Deadly Nightshade", "Standard")]
+    public void AmongPlainColours_TheNameSaysWhichPaintIsNotOne(string brand, string range, string name, string expected) =>
+        Assert.Equal(expected, Type(brand, range, name));
+
+    /// <summary>
+    /// The linen of an aircraft, not a clear paint; and a GW shelf is GW's word for what is on it,
+    /// even where the paint is a clear tint (the equivalence finder reads the name for that).
+    /// </summary>
+    [Theory]
+    [InlineData("ak-interactive", "Air", "Clear Doped Linen", "Air", false)]
+    [InlineData("citadel-colour", "Air", "Angron Red Clear", "Air", true)]
+    [InlineData("citadel-colour", "Technical", "Soulstone Blue", "Technical", true)]
+    public void AShelfKeepsItsType(string brand, string range, string name, string expected, bool clear)
     {
-        Paint paint = MakePaint(set);
+        Assert.Equal(expected, Type(brand, range, name));
+        Assert.Equal(clear, PaintTypeClassifier.IsClearTint(brand, name));
+    }
 
-        Paint enriched = PaintTypeClassifier.Enrich(paint, "citadel-colour");
+    [Fact]
+    public void TheMakersOwnWordGoesFirst()
+    {
+        Assert.Equal("Metallic", Type("turbo-dork", "Turbo Dork", metallic: true));
+        Assert.Equal("Colorshift", Type("turbo-dork", "Turbo Dork", stated: "Colorshift", metallic: true));
+    }
 
-        Assert.Equal(expectedType, enriched.Type);
+    [Fact]
+    public void AMetallicsName_DescribesTheMetal()
+    {
+        Assert.Equal("Standard", Type("reaper", "Master Series Paints Core Colors", "Kraken Ink", metallic: true));
+        Assert.Equal("Ink", Type("reaper", "Master Series Paints Core Colors", "Black Ink"));
     }
 
     [Theory]
-    [InlineData("Model Color", "Standard")]
-    [InlineData("Game Color", "Standard")]
-    [InlineData("Model Air", "Air")]
-    [InlineData("Game Air", "Air")]
-    [InlineData("Metal Color", "Metallic")]
-    [InlineData("Liquid Gold", "Metallic")]
-    [InlineData("Xpress Color", "Contrast")]
-    [InlineData("Surface Primer", "Primer")]
-    [InlineData("Game Color Special FX", "Technical")]
-    public void Classify_Vallejo_MapsSetToType(string set, string expectedType)
-    {
-        Paint paint = MakePaint(set);
+    [InlineData("army-painter", "Warpaints Fanatic Wash", RoleClassifier.Primer, "Primer")]
+    [InlineData("ak-interactive", "Primer (3rd Gen)", RoleClassifier.Varnish, "Varnish")]
+    [InlineData("vallejo", "Premium Airbrush Color", RoleClassifier.Varnish, "Varnish")]
+    [InlineData("army-painter", "Warpaints Primer", RoleClassifier.Varnish, "Spray")]
+    [InlineData("warhammer-colour", "Technical", RoleClassifier.Varnish, "Technical")]
+    public void APrimerOrVarnishIsOneInAnyBottle_ButNotInACanOrOnAGwShelf(string brand, string range, string role, string expected) =>
+        Assert.Equal(expected, Type(brand, range, role: role));
 
-        Paint enriched = PaintTypeClassifier.Enrich(paint, "vallejo");
-
-        Assert.Equal(expectedType, enriched.Type);
-    }
+    /// <summary>The names in these sets do not tell their kinds apart; the sets' contents lists do.</summary>
+    [Theory]
+    [InlineData("Grimdark Shadow", "Wash")]
+    [InlineData("Bloodmoon Red", "Contrast")]
+    [InlineData("Grim Rust", "Technical")]
+    [InlineData("Ivory White", "Standard")]
+    public void TheMasterclassSets_FollowTheirContentsLists(string name, string expected) =>
+        Assert.Equal(expected, Type("army-painter", "John Blanche Masterclass", name));
 
     [Theory]
-    [InlineData("Warpaints", "Standard")]
-    [InlineData("Warpaints Fanatic", "Standard")]
-    [InlineData("Speedpaint", "Speedpaint")]
     [InlineData("Washes", "Wash")]
-    public void Classify_ArmyPainter_MapsSetToType(string set, string expectedType)
+    [InlineData("Airbrush Color", "Air")]
+    [InlineData("Matt Varnishes", "Varnish")]
+    [InlineData("Colour Primer Spray", "Spray")]
+    [InlineData("Heritage Colours", "Standard")]
+    public void ARangeTheTableDoesNotName_IsGuessedFromItsWords(string range, string expected)
     {
-        Paint paint = MakePaint(set);
-
-        Paint enriched = PaintTypeClassifier.Enrich(paint, "army-painter");
-
-        Assert.Equal(expectedType, enriched.Type);
-    }
-
-    [Fact]
-    public void Classify_TurboDork_Turboshift_IsColorshift()
-    {
-        Paint paint = MakePaint("Turboshift");
-
-        Paint enriched = PaintTypeClassifier.Enrich(paint, "turbo-dork");
-
-        Assert.Equal("Colorshift", enriched.Type);
-    }
-
-    [Theory]
-    [InlineData("Bone Wash", "Wash")]
-    [InlineData("Blue Glaze", "Glaze")]
-    [InlineData("Abyss Blue", "Standard")]
-    public void Classify_TwoThinCoats_DetectsFromName(string name, string expectedType)
-    {
-        Paint paint = MakePaint("Acrylic", name);
-
-        Paint enriched = PaintTypeClassifier.Enrich(paint, "two-thin-coats");
-
-        Assert.Equal(expectedType, enriched.Type);
-    }
-
-    [Fact]
-    public void Classify_DiscontinuedSet_StillClassifies()
-    {
-        Paint paint = MakePaint("Foundation (discontinued)");
-
-        Paint enriched = PaintTypeClassifier.Enrich(paint, "citadel-colour");
-
-        Assert.Equal("Base", enriched.Type);
-    }
-
-    [Fact]
-    public void Enrich_PreservesOtherFields()
-    {
-        Paint paint = new()
-        {
-            Name = "Test Paint",
-            ProductCode = "70.950",
-            Set = "Model Color",
-            R = 100,
-            G = 100,
-            B = 100,
-            Hex = "#646464",
-            IsDiscontinued = true,
-            VolumeMl = 18,
-            Packaging = "dropper"
-        };
-
-        Paint enriched = PaintTypeClassifier.Enrich(paint, "vallejo");
-
-        Assert.Equal("Test Paint", enriched.Name);
-        Assert.Equal("70.950", enriched.ProductCode);
-        Assert.Equal(18, enriched.VolumeMl);
-        Assert.Equal("dropper", enriched.Packaging);
-        Assert.True(enriched.IsDiscontinued);
-        Assert.Equal("Standard", enriched.Type);
-    }
-
-    [Theory]
-    [InlineData("ak-interactive", "Standard")]
-    [InlineData("ak-real-color", "Standard")]
-    [InlineData("scale75", "Standard")]
-    [InlineData("monument-pro-acryl", "Standard")]
-    [InlineData("kimera-kolors", "Standard")]
-    [InlineData("reaper", "Standard")]
-    [InlineData("p3", "Standard")]
-    [InlineData("tamiya", "Standard")]
-    [InlineData("humbrol", "Standard")]
-    [InlineData("foundry", "Standard")]
-    [InlineData("mission-models", "Standard")]
-    public void Classify_GenericSet_DefaultsToStandard(string brand, string expectedType)
-    {
-        Paint paint = MakePaint("Some Set");
-
-        Paint enriched = PaintTypeClassifier.Enrich(paint, brand);
-
-        Assert.Equal(expectedType, enriched.Type);
-    }
-
-    [Fact]
-    public void Classify_GreenStuffWorld_Metallic_IsMetallic()
-    {
-        Paint paint = MakePaint("Metallic Paints");
-
-        Paint enriched = PaintTypeClassifier.Enrich(paint, "green-stuff-world");
-
-        Assert.Equal("Metallic", enriched.Type);
-    }
-
-    [Fact]
-    public void Classify_Ammo_Wash_IsWash()
-    {
-        Paint paint = MakePaint("Panel Washes");
-
-        Paint enriched = PaintTypeClassifier.Enrich(paint, "ammo-mig");
-
-        Assert.Equal("Wash", enriched.Type);
-    }
-
-    [Fact]
-    public void Classify_GenericFallback_WashSet()
-    {
-        string? type = PaintTypeClassifier.Classify("Unknown Brand", "Washes", "Test");
-
-        Assert.Equal("Wash", type);
-    }
-
-    [Fact]
-    public void Classify_GenericFallback_AirSet()
-    {
-        string? type = PaintTypeClassifier.Classify("Unknown Brand", "Airbrush Color", "Test");
-
-        Assert.Equal("Air", type);
+        Assert.Null(RangeTypes.Lookup("unknown-brand", range));
+        Assert.Equal(expected, Type("unknown-brand", range));
     }
 }

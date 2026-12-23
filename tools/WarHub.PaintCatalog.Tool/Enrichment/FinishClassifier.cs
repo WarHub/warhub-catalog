@@ -1,140 +1,110 @@
 using System.Text.RegularExpressions;
-using WarHub.PaintCatalog.Tool.Models;
+using WarHub.PaintCatalog.Tool.Configuration;
 
 namespace WarHub.PaintCatalog.Tool.Enrichment;
 
 /// <summary>
-/// Derives paint finish (Matte, Metallic, Gloss, Satin) from set name and paint name patterns.
+/// How a paint dries: Metallic, Gloss, Satin or Matte. Whether it is a metallic comes from the maker
+/// where the maker says so (<see cref="IsMetallic"/>); only for the rest does its name decide. The
+/// sheen is stated by the range or the name. Without either it is Matte for a miniature paint, and
+/// unknown (null) for the scale-model makers, who sell one colour in several sheens.
 /// </summary>
 public static partial class FinishClassifier
 {
-    /// <summary>
-    /// Returns a new Paint with the Finish field populated.
-    /// </summary>
-    public static Paint Enrich(Paint paint, string brandSlug)
-    {
-        string? finish = Classify(brandSlug, paint.Set, paint.Name);
-        if (finish is null)
-            return paint;
+    /// <summary>GW's storefront files its metallics under the metal, every other paint under a colour.</summary>
+    private static readonly HashSet<string> MetalFamilies = new(StringComparer.OrdinalIgnoreCase) { "Gold", "Silver", "Brass", "Bronze", "Copper" };
 
-        return paint with { Finish = finish };
+    /// <summary>
+    /// The see-through ranges that include metallics. In the others a metal in the name is a colour:
+    /// Vallejo's Xpress Color `Starship Steel` is a blue-grey.
+    /// </summary>
+    private static readonly HashSet<string> SeeThroughRangesWithMetallics = new(StringComparer.OrdinalIgnoreCase)
+        { "Speedpaint Set", "Speedpaint Set 2.0", "Quick Gen" };
+
+    private static readonly HashSet<string> SheenVaries = new(StringComparer.Ordinal) { "humbrol", "mr-hobby", "tamiya" };
+
+    /// <param name="stated">What the maker says (the harvest): a metallic, not a metallic, or null when it says neither.</param>
+    /// <param name="colourFamily">GW's own colour family for the paint, or null.</param>
+    public static bool IsMetallic(string brandSlug, string range, string name, string role, bool? stated = null, string? colourFamily = null)
+    {
+        if (stated is { } said)
+            return said;
+        if (!string.IsNullOrWhiteSpace(colourFamily))
+            return MetalFamilies.Contains(colourFamily.Trim());
+        string type = RangeTypes.Lookup(brandSlug, range) ?? RangeTypes.Guess(range);
+        // A metallic range's varnish and base coat are not metallic themselves.
+        if (type is "Metallic" or "Colorshift")
+            return role == RoleClassifier.Colour && !BaseCoat().IsMatch(name);
+        if (PaintTypeClassifier.SeeThrough.Contains(type) && !SeeThroughRangesWithMetallics.Contains(RangeTypes.Clean(range)))
+            return false;
+        return SaysMetallic(name);
     }
 
-    /// <summary>
-    /// Classifies a paint's finish based on brand, set name, and paint name.
-    /// Returns null if no classification can be made.
-    /// </summary>
-    internal static string? Classify(string brandSlug, string set, string name)
+    public static string? Classify(string brandSlug, string range, string name, bool metallic)
     {
-        string cleanSet = StripDiscontinued(set);
-
-        // 1. Check set-level metallic indicators
-        if (IsMetallicSet(cleanSet))
+        if (metallic)
             return "Metallic";
-
-        // 2. Check name-level metallic indicators
-        if (IsMetallicName(name))
-            return "Metallic";
-
-        // 3. Brand-specific set → finish mapping
-        string? brandFinish = ClassifyByBrand(brandSlug, cleanSet, name);
-        if (brandFinish is not null)
-            return brandFinish;
-
-        // 4. Check for gloss indicators
-        if (IsGloss(cleanSet, name))
-            return "Gloss";
-
-        // 5. Check for satin indicators
-        if (IsSatin(cleanSet, name))
+        string words = $"{range} {name}";
+        if (Satin().IsMatch(words))
             return "Satin";
-
-        // 6. Default: most miniature paints are matte
-        return "Matte";
+        if (Gloss().IsMatch(words) || BaseCoat().IsMatch(name) || IsGemPaint(brandSlug, name))
+            return "Gloss";
+        if (Matt().IsMatch(words))
+            return "Matte";
+        return SheenVaries.Contains(brandSlug) ? null : "Matte";
     }
 
-    private static bool IsMetallicSet(string set)
-    {
-        string setLower = set.ToLowerInvariant();
-        return setLower.Contains("metal color") ||
-               setLower.Contains("metallic") ||
-               setLower.Contains("liquid gold") ||
-               setLower == "metal";
-    }
-
-    private static bool IsMetallicName(string name)
-    {
-        return MetallicNamePattern().IsMatch(name);
-    }
-
-    private static bool IsGloss(string set, string name)
-    {
-        string combined = $"{set} {name}".ToLowerInvariant();
-        return combined.Contains("gloss") ||
-               combined.Contains("'ardcoat") ||
-               combined.Contains("ardcoat") ||
-               combined.Contains("stormshield") ||
-               combined.Contains("varnish") && combined.Contains("gloss");
-    }
-
-    private static bool IsSatin(string set, string name)
-    {
-        string combined = $"{set} {name}".ToLowerInvariant();
-        return combined.Contains("satin");
-    }
-
-    private static string? ClassifyByBrand(string brandSlug, string set, string name)
-    {
-        return brandSlug switch
-        {
-            "citadel-colour" or "warhammer-colour" => ClassifyCitadelFinish(set, name),
-            "turbo-dork" => ClassifyTurboDorkFinish(set),
-            "green-stuff-world" => ClassifyGswFinish(set),
-            _ => null
-        };
-    }
-
-    private static string? ClassifyCitadelFinish(string set, string name)
-    {
-        // Citadel Shade/Contrast/Technical can have special finishes. Tone Pro dries matte too;
-        // this runs after the metallic checks, so a metallic tone still reads Metallic.
-        if (set is "Shade" or "Contrast" or "Glaze" or "Tone Pro")
-            return "Matte"; // shades/contrasts dry matte
-
-        return null; // fall through to general detection
-    }
-
-    private static string? ClassifyTurboDorkFinish(string set)
-    {
-        string setLower = set.ToLowerInvariant();
-        if (setLower.Contains("turboshift") || setLower.Contains("flourish") || setLower.Contains("colorshift"))
-            return "Metallic"; // color-shift paints have metallic finish
-
-        return null;
-    }
-
-    private static string? ClassifyGswFinish(string set)
-    {
-        string setLower = set.ToLowerInvariant();
-        if (setLower.Contains("chameleon") || setLower.Contains("colorshift"))
-            return "Metallic";
-
-        return null;
-    }
-
-    private static string StripDiscontinued(string set)
-    {
-        int idx = set.IndexOf("(discontinued)", StringComparison.OrdinalIgnoreCase);
-        return idx >= 0 ? set[..idx].Trim() : set;
-    }
+    /// <summary>GW's three gem paints: clear tints that dry glossy, for a gemstone painted over a bright metal.</summary>
+    internal static bool IsGemPaint(string brandSlug, string name) =>
+        BrandRegistry.IsGw(brandSlug) && (name is "Soulstone Blue" or "Spiritstone Red" or "Waystone Green");
 
     /// <summary>
-    /// Matches common metallic color keywords in paint names.
-    /// Excludes words that happen to contain these substrings (e.g., "Goldenbrown" should not match).
-    /// Uses word boundaries to match whole words only.
+    /// Whether a name calls the paint a metal. The metal has to be what the name names: `Old Gold` is
+    /// a metal, while `Bronze Green`, `Silver Grey`, `Steel Legion Drab`, `Red Iron Oxide` and `Copper
+    /// Brown` are colours called after one. Checked on 2026-12-23 against every paint whose maker
+    /// says which it is: it calls none of GW's or Reaper's colours metallic but four of Reaper's
+    /// (`Amber Gold`, `Chestnut Gold`, `Meadowlark Gold`, `Palomino Gold`), and what it misses is what
+    /// no name gives away (`Ruby Red`, `Sharkbite`), which is why the maker is asked first.
     /// </summary>
+    internal static bool SaysMetallic(string name)
+    {
+        if (StatesMetallic().IsMatch(name))
+            return true;
+        string bare = Suffix().Replace(name, "");
+        return !NotTheMetal().IsMatch(bare) && Metal().IsMatch(bare);
+    }
+
+    /// <summary>`Metallic Blue`, `Aluminum (Metallic)`; `Pearl Red`, `Iridescent Blue` and `Mica Blue`, whose flakes behave as a metallic's do.</summary>
+    [GeneratedRegex(@"(?<!non[- ])\bmetallics?\b|\biridescent\b|\bmica\b|\bpearl\s+(?!gr[ea]y\b|skin\b|pigment\b)|\bpearl$|\bmetal black\b|\bgun ?metal blue\b", RegexOptions.IgnoreCase)]
+    private static partial Regex StatesMetallic();
+
+    /// <summary>A pot size, a parenthesis or AK's figure number after the name itself.</summary>
+    [GeneratedRegex(@"([\s,]+\d+\s*(ml|gr?)\b\.?|\s*\([^)]*\)|\s*-\s*\d+\s*-)+$", RegexOptions.IgnoreCase)]
+    private static partial Regex Suffix();
+
+    /// <summary>Painted metal (`NMM Gold Base`), the coat under a chrome, titanium white and the other pigments called after a metal.</summary>
+    [GeneratedRegex(@"\bNMM\b|\bnon[- ]metallic\b|\bfor chrome\b|\btitanium (white|gr[ea]y)\b|\bzinc\b|\bred iron\b", RegexOptions.IgnoreCase)]
+    private static partial Regex NotTheMetal();
+
+    /// <summary>A metal that is not followed by a colour or by what it is made into, with at most one word between them.</summary>
     [GeneratedRegex(
-        @"\b(gold|silver|bronze|copper|brass|steel|iron|chrome|tin|platinum|pewter|leadbelcher|retributor|runelord|liberator|hashut|sycorax|auric|gehenna|golden griffon|fulgurite|bright silver|dark silver)\b",
-        RegexOptions.IgnoreCase | RegexOptions.Compiled)]
-    private static partial Regex MetallicNamePattern();
+        @"\b(gold|silver|bronze|copper|brass|steel|iron|chrome|tin|tinplate|platinum|pewter|(dur)?alumini?um|duralumin|titanium|gun ?metal|metal" +
+        @"|mithr[ai]l|electrum|bullion|adamantine|chain ?mail|plate ?mail" +
+        @"|leadbelcher|ironbreaker|retributor armour|golden griffon|necron compound|screaming bell|canoptek alloy|sigmarite|golden armour|glittering loot|plate armour)\b" +
+        @"(?!(\s+\w+)?\s+(gr[ea]y|green|yellow|brown|red|blue|black|white|orange|drab|oxide|chromate|flesh|skin|hue|sand|ochre|earth|verdigris|wash(es)?|ink|primer|legion|tone)\b)",
+        RegexOptions.IgnoreCase)]
+    private static partial Regex Metal();
+
+    /// <summary>The gloss black AK sells under its Xtreme Metal paints.</summary>
+    [GeneratedRegex(@"\bblack base\b", RegexOptions.IgnoreCase)]
+    private static partial Regex BaseCoat();
+
+    [GeneratedRegex(@"\bsatin\b|\bstormshield\b|\bsemi[- ]?gloss\b", RegexOptions.IgnoreCase)]
+    private static partial Regex Satin();
+
+    [GeneratedRegex(@"\bgloss(y)?\b|'?ardcoat\b", RegexOptions.IgnoreCase)]
+    private static partial Regex Gloss();
+
+    [GeneratedRegex(@"\bmatte?\b|\bflat\b", RegexOptions.IgnoreCase)]
+    private static partial Regex Matt();
 }

@@ -2,6 +2,7 @@
 # Projection of committed manufacturer evidence onto the paint catalog's identities.
 # `enrich` keys are exact {Name}|{Set} identities (C# fills blank ean/imageUrl only);
 # `additions` are new paints from catalog-role sources; `candidates` are report-only.
+# `type` and `metallic` are the maker's own filing of the paint, absent where it files none.
 # priceEur/priceUsd are the storefront's OWN quoted currency, never converted --
 # inert until HarvestApplier reads them (it fills blank ean/imageUrl today).
 army-painter:
@@ -244,6 +245,7 @@ army-painter:
       sourceUrl: https://thearmypainter.com/products/warpaints-air-warpaints-air-metallics-azure-magic-aw1486p
       source: mfr-armypainter
       priceUsd: 4.63
+      metallic: true
     Barbarian Flesh|Warpaints Air:
       ean: '5713799112681'
       imageUrl: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/AW1126P_0.jpg?v=1750957876
@@ -384,6 +386,7 @@ army-painter:
       sourceUrl: https://thearmypainter.com/products/warpaints-fanatic-warpaints-fanatic-metallic-bright-gold-wp3189p
       source: mfr-armypainter
       priceUsd: 5.13
+      metallic: true
     Bright Red|Speedpaint Set 2.0:
       ean: '5713799205802'
       imageUrl: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/WP2058P_0.jpg?v=1750957888
@@ -405,6 +408,7 @@ army-painter:
       sourceUrl: https://thearmypainter.com/products/speedpaint-speedpaint-broadsword-silver-wp2030p
       source: mfr-armypainter
       priceUsd: 5.93
+      metallic: true
     Broodmother Purple|Warpaints Air:
       ean: '5713799312883'
       imageUrl: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/AW3128P_0.jpg?v=1750957879
@@ -552,6 +556,7 @@ army-painter:
       sourceUrl: https://thearmypainter.com/products/warpaints-fanatic-warpaints-fanatic-metallic-cobalt-metal-wp3194p
       source: mfr-armypainter
       priceUsd: 5.13
+      metallic: true
     Command Khaki|Warpaints Fanatic:
       ean: '5713799307704'
       imageUrl: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/WP3077P_0.jpg?v=1750957904
@@ -664,6 +669,7 @@ army-painter:
       sourceUrl: https://thearmypainter.com/products/warpaints-fanatic-warpaints-fanatic-metallic-dark-emerald-wp3196p
       source: mfr-armypainter
       priceUsd: 5.13
+      metallic: true
     Dark Red Tone|Warpaints Fanatic Wash:
       ean: '5713799320505'
       imageUrl: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/WP3205P_0.jpg?v=1750957907
@@ -706,6 +712,7 @@ army-painter:
       sourceUrl: https://thearmypainter.com/products/warpaints-fanatic-warpaints-fanatic-metallic-death-metal-wp3195p
       source: mfr-armypainter
       priceUsd: 5.13
+      metallic: true
     Deep Azure|Warpaints Fanatic:
       ean: '5713799303706'
       imageUrl: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/WP3037P_0.jpg?v=1750957902
@@ -867,6 +874,7 @@ army-painter:
       sourceUrl: https://thearmypainter.com/products/warpaints-air-warpaints-air-metallics-elven-armor-aw1483p
       source: mfr-armypainter
       priceUsd: 4.63
+      metallic: true
     Elven Flesh|Warpaints Air:
       ean: '5713799142183'
       imageUrl: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/AW1421P_0.jpg?v=1750957876
@@ -916,6 +924,7 @@ army-painter:
       sourceUrl: https://thearmypainter.com/products/warpaints-air-warpaints-air-metallics-evil-chrome-aw1491p
       source: mfr-armypainter
       priceUsd: 4.63
+      metallic: true
     Evil Chrome|Warpaints Fanatic:
       ean: '5713799318502'
       imageUrl: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/WP3185P_0.jpg?v=1750957907
@@ -923,6 +932,7 @@ army-painter:
       sourceUrl: https://thearmypainter.com/products/warpaints-fanatic-warpaints-fanatic-metallic-evil-chrome-wp3185p
       source: mfr-armypainter
       priceUsd: 5.13
+      metallic: true
     Exile Green|Warpaints Air:
       ean: '5713799411289'
       imageUrl: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/AW4112P_0.jpg?v=1750957879
@@ -937,6 +947,7 @@ army-painter:
       sourceUrl: https://thearmypainter.com/products/warpaints-air-warpaints-air-metallics-fairy-dust-aw1489p
       source: mfr-armypainter
       priceUsd: 4.63
+      metallic: true
     Fairy Pink|Warpaints Air:
       ean: '5713799344785'
       imageUrl: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/AW3447P_0.jpg?v=1750957878
@@ -1077,6 +1088,7 @@ army-painter:
       sourceUrl: https://thearmypainter.com/products/warpaints-fanatic-warpaints-fanatic-metallic-gemstone-red-wp3198p
       source: mfr-armypainter
       priceUsd: 5.13
+      metallic: true
     Gemstone|Warpaints Air:
       ean: '5713799148789'
       imageUrl: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/AW1487P_0.jpg?v=1750957877
@@ -1084,6 +1096,7 @@ army-painter:
       sourceUrl: https://thearmypainter.com/products/warpaints-air-warpaints-air-metallics-gemstone-aw1487p
       source: mfr-armypainter
       priceUsd: 4.63
+      metallic: true
     Ghillie Dew|Speedpaint Set 2.0:
       ean: '5713799204201'
       imageUrl: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/WP2042P_0.jpg?v=1750957888
@@ -1105,6 +1118,7 @@ army-painter:
       sourceUrl: https://thearmypainter.com/products/warpaints-air-warpaints-air-metallics-glitter-green-aw1484p
       source: mfr-armypainter
       priceUsd: 4.63
+      metallic: true
     Glittering Green|Warpaints Fanatic:
       ean: '5713799319707'
       imageUrl: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/WP3197P_0.jpg?v=1750957907
@@ -1112,6 +1126,7 @@ army-painter:
       sourceUrl: https://thearmypainter.com/products/warpaints-fanatic-warpaints-fanatic-metallic-glittering-green-wp3197p
       source: mfr-armypainter
       priceUsd: 5.13
+      metallic: true
     Glittering Loot|Speedpaint Set 2.0:
       ean: '5713799207004'
       imageUrl: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/WP2070P_0.jpg?v=1750957899
@@ -1188,6 +1203,7 @@ army-painter:
       sourceUrl: https://thearmypainter.com/products/warpaints-air-warpaints-air-metallics-greedy-gold-aw1132p
       source: mfr-armypainter
       priceUsd: 4.63
+      metallic: true
     Greedy Gold|Warpaints Fanatic:
       ean: '5713799318809'
       imageUrl: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/WP3188P_0.jpg?v=1750957907
@@ -1195,6 +1211,7 @@ army-painter:
       sourceUrl: https://thearmypainter.com/products/warpaints-fanatic-warpaints-fanatic-metallic-greedy-gold-wp3188p
       source: mfr-armypainter
       priceUsd: 5.13
+      metallic: true
     Green Tone|Warpaints Fanatic Wash:
       ean: '5713799320802'
       imageUrl: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/WP3208P_0.jpg?v=1750957907
@@ -1265,6 +1282,7 @@ army-painter:
       sourceUrl: https://thearmypainter.com/products/warpaints-air-warpaints-air-metallics-gun-metal-aw1131p
       source: mfr-armypainter
       priceUsd: 4.63
+      metallic: true
     Gun Metal|Warpaints Fanatic:
       ean: '5713799319301'
       imageUrl: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/WP3193P_0.jpg?v=1750957907
@@ -1272,6 +1290,7 @@ army-painter:
       sourceUrl: https://thearmypainter.com/products/warpaints-fanatic-warpaints-fanatic-metallic-gun-metal-wp3193p
       source: mfr-armypainter
       priceUsd: 5.13
+      metallic: true
     Gun Metal|Warpaints Primer:
       ean: '5713799302518'
       imageUrl: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/CP3025S_0.jpg?v=1750957881
@@ -1349,6 +1368,7 @@ army-painter:
       sourceUrl: https://thearmypainter.com/products/speedpaint-speedpaint-hoplite-gold-wp2028p
       source: mfr-armypainter
       priceUsd: 5.93
+      metallic: true
     Howling Sand|Speedpaint Set 2.0:
       ean: '5713799207707'
       imageUrl: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/WP2077P_0.jpg?v=1750957900
@@ -1678,6 +1698,7 @@ army-painter:
       sourceUrl: https://thearmypainter.com/products/warpaints-fanatic-warpaints-fanatic-metallic-mithril-wp3190p
       source: mfr-armypainter
       priceUsd: 5.13
+      metallic: true
     Mocca Skin|Warpaints Fanatic:
       ean: '5713799315907'
       imageUrl: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/WP3159P_0.jpg?v=1750957906
@@ -1797,6 +1818,7 @@ army-painter:
       sourceUrl: https://thearmypainter.com/products/warpaints-air-warpaints-air-metallics-night-scales-aw1490p
       source: mfr-armypainter
       priceUsd: 4.63
+      metallic: true
     Night Sky|Warpaints Fanatic:
       ean: '5713799301306'
       imageUrl: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/WP3013P_0.jpg?v=1750957902
@@ -2063,6 +2085,7 @@ army-painter:
       sourceUrl: https://thearmypainter.com/products/warpaints-air-warpaints-air-metallics-plate-mail-metal-aw1130p
       source: mfr-armypainter
       priceUsd: 4.63
+      metallic: true
     Plate Mail Metal|Warpaints Fanatic:
       ean: '5713799319202'
       imageUrl: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/WP3192P_0.jpg?v=1750957907
@@ -2070,6 +2093,7 @@ army-painter:
       sourceUrl: https://thearmypainter.com/products/warpaints-fanatic-warpaints-fanatic-metallic-plate-mail-metal-wp3192p
       source: mfr-armypainter
       priceUsd: 5.13
+      metallic: true
     Plate Mail Metal|Warpaints Primer:
       ean: '5713799300811'
       imageUrl: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/CP3008S_0.jpg?v=1750957881
@@ -2217,6 +2241,7 @@ army-painter:
       sourceUrl: https://thearmypainter.com/products/warpaints-fanatic-warpaints-fanatic-metallic-red-copper-wp3182p
       source: mfr-armypainter
       priceUsd: 5.13
+      metallic: true
     Red Tone|Warpaints Fanatic Wash:
       ean: '5713799320604'
       imageUrl: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/WP3206P_0.jpg?v=1750957907
@@ -2259,6 +2284,7 @@ army-painter:
       sourceUrl: https://thearmypainter.com/products/warpaints-air-warpaints-air-metallics-rough-iron-aw1468p
       source: mfr-armypainter
       priceUsd: 4.63
+      metallic: true
     Rough Iron|Warpaints Fanatic:
       ean: '5713799318106'
       imageUrl: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/WP3181P_0.jpg?v=1750957906
@@ -2266,6 +2292,7 @@ army-painter:
       sourceUrl: https://thearmypainter.com/products/warpaints-fanatic-warpaints-fanatic-metallic-rough-iron-wp3181p
       source: mfr-armypainter
       priceUsd: 5.13
+      metallic: true
     Royal Blue|Warpaints Fanatic:
       ean: '5713799302709'
       imageUrl: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/WP3027P_0.jpg?v=1750957902
@@ -2280,6 +2307,7 @@ army-painter:
       sourceUrl: https://thearmypainter.com/products/warpaints-air-warpaints-air-metallics-royal-purple-aw1488p
       source: mfr-armypainter
       priceUsd: 4.63
+      metallic: true
     Royal Robes|Speedpaint Set 2.0:
       ean: '5713799205000'
       imageUrl: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/WP2050P_0.jpg?v=1750957888
@@ -2413,6 +2441,7 @@ army-painter:
       sourceUrl: https://thearmypainter.com/products/warpaints-air-warpaints-air-metallics-shining-silver-aw1129p
       source: mfr-armypainter
       priceUsd: 4.63
+      metallic: true
     Shining Silver|Warpaints Fanatic:
       ean: '5713799319103'
       imageUrl: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/WP3191P_0.jpg?v=1750957907
@@ -2420,6 +2449,7 @@ army-painter:
       sourceUrl: https://thearmypainter.com/products/warpaints-fanatic-warpaints-fanatic-metallic-shining-silver-wp3191p
       source: mfr-armypainter
       priceUsd: 5.13
+      metallic: true
     Skeleton Bone|Warpaints Air:
       ean: '5713799112582'
       imageUrl: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/AW1125P_0.jpg?v=1750956957
@@ -2504,6 +2534,7 @@ army-painter:
       sourceUrl: https://thearmypainter.com/products/warpaints-air-warpaints-air-metallics-tainted-gold-aw1482p
       source: mfr-armypainter
       priceUsd: 4.63
+      metallic: true
     Tainted Gold|Warpaints Fanatic:
       ean: '5713799318700'
       imageUrl: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/WP3187P_0.jpg?v=1750957907
@@ -2511,6 +2542,7 @@ army-painter:
       sourceUrl: https://thearmypainter.com/products/warpaints-fanatic-warpaints-fanatic-metallic-tainted-gold-wp3187p
       source: mfr-armypainter
       priceUsd: 5.13
+      metallic: true
     Talisman Purple|Warpaints Air:
       ean: '5713799445185'
       imageUrl: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/AW4451P_0.jpg?v=1750957880
@@ -2532,6 +2564,7 @@ army-painter:
       sourceUrl: https://thearmypainter.com/products/speedpaint-speedpaint-talos-bronze-wp2029p
       source: mfr-armypainter
       priceUsd: 5.93
+      metallic: true
     Temple Gate Teal|Warpaints Fanatic:
       ean: '5713799304406'
       imageUrl: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/WP3044P_0.jpg?v=1750957903
@@ -2637,6 +2670,7 @@ army-painter:
       sourceUrl: https://thearmypainter.com/products/warpaints-fanatic-warpaints-fanatic-metallic-true-brass-wp3186p
       source: mfr-armypainter
       priceUsd: 5.13
+      metallic: true
     True Copper|Warpaints Air:
       ean: '5713799146785'
       imageUrl: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/AW1467P_0.jpg?v=1750957877
@@ -2644,6 +2678,7 @@ army-painter:
       sourceUrl: https://thearmypainter.com/products/warpaints-air-warpaints-air-metallics-true-copper-aw1467p
       source: mfr-armypainter
       priceUsd: 4.63
+      metallic: true
     True Copper|Warpaints Fanatic:
       ean: '5713799318403'
       imageUrl: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/WP3184P_0.jpg?v=1750957907
@@ -2651,6 +2686,7 @@ army-painter:
       sourceUrl: https://thearmypainter.com/products/warpaints-fanatic-warpaints-fanatic-metallic-true-copper-wp3184p
       source: mfr-armypainter
       priceUsd: 5.13
+      metallic: true
     Tundra Taupe|Warpaints Fanatic:
       ean: '5713799307902'
       imageUrl: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/WP3079P_0.jpg?v=1750957904
@@ -2812,6 +2848,7 @@ army-painter:
       sourceUrl: https://thearmypainter.com/products/warpaints-air-warpaints-air-metallics-weapon-bronze-aw1133p
       source: mfr-armypainter
       priceUsd: 4.63
+      metallic: true
     Weapon Bronze|Warpaints Fanatic:
       ean: '5713799318304'
       imageUrl: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/WP3183P_0.jpg?v=1750957907
@@ -2819,6 +2856,7 @@ army-painter:
       sourceUrl: https://thearmypainter.com/products/warpaints-fanatic-warpaints-fanatic-metallic-weapon-bronze-wp3183p
       source: mfr-armypainter
       priceUsd: 5.13
+      metallic: true
     Weird Elixir|Warpaints Fanatic:
       ean: '5713799312401'
       imageUrl: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/WP3124P_0.jpg?v=1750957905
@@ -2945,6 +2983,7 @@ army-painter:
       sourceUrl: https://thearmypainter.com/products/warpaints-air-warpaints-air-metallics-zephyr-pink-aw1485p
       source: mfr-armypainter
       priceUsd: 4.63
+      metallic: true
     Zombie Flesh|Warpaints Air:
       ean: '5713799410886'
       imageUrl: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/AW4108P_0.jpg?v=1750957879
@@ -3097,6 +3136,7 @@ army-painter:
       sourceUrl: https://thearmypainter.com/products/masterclass-jb-heavy-metal-wp4019p
       source: mfr-armypainter
       priceUsd: 5.71
+      metallic: true
     - name: Iceborn
       set: John Blanche Masterclass
       productCode: WP4104P
@@ -3313,6 +3353,7 @@ army-painter:
       sourceUrl: https://thearmypainter.com/products/warpaints-air-warpaints-air-metallics-bright-gold-aw1144p
       source: mfr-armypainter
       priceUsd: 4.63
+      metallic: true
     - name: Bony Spikes
       set: Warpaints Fanatic
       productCode: WP3089P

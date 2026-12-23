@@ -1,154 +1,91 @@
 using WarHub.PaintCatalog.Tool.Enrichment;
-using WarHub.PaintCatalog.Tool.Models;
 
 namespace WarHub.PaintCatalog.Tool.Tests.Enrichment;
 
 public class FinishClassifierTests
 {
-    private static Paint MakePaint(string set, string name = "Test Paint") => new()
-    {
-        Name = name,
-        Set = set,
-        R = 100,
-        G = 100,
-        B = 100,
-        Hex = "#646464"
-    };
+    private static string? Finish(string brand, string range, string name, bool? stated = null, string? colourFamily = null, string role = RoleClassifier.Colour) =>
+        FinishClassifier.Classify(brand, range, name, FinishClassifier.IsMetallic(brand, range, name, role, stated, colourFamily));
 
     [Theory]
-    [InlineData("Base", "Test Paint", "Matte")]
-    [InlineData("Layer", "Test Paint", "Matte")]
-    [InlineData("Shade", "Test Paint", "Matte")]
-    [InlineData("Technical", "Test Paint", "Matte")]
-    public void Classify_Citadel_StandardSets_AreMatte(string set, string name, string expectedFinish)
+    [InlineData("Gold")]
+    [InlineData("Old Gold")]
+    [InlineData("Gun Metal")]
+    [InlineData("Shining Mithril")]
+    [InlineData("Aluminum (Metallic)")]
+    [InlineData("Duraluminum")]
+    [InlineData("Metallic Blue")]
+    [InlineData("Iridescent Cherry")]
+    [InlineData("Pearl Red")]
+    [InlineData("Tinplate 17ml")]
+    [InlineData("Gilt Metal -85-")]
+    [InlineData("Plate Mail Metal")]
+    [InlineData("Leadbelcher")]
+    [InlineData("Ironbreaker")]
+    [InlineData("Plate Armour")]
+    public void ANameThatIsAMetal_IsAMetallic(string name) => Assert.True(FinishClassifier.SaysMetallic(name));
+
+    [Theory]
+    [InlineData("Bronze Green")]
+    [InlineData("Bronze Flesh Tone")]
+    [InlineData("Silver Grey No.28")]
+    [InlineData("Gold Yellow (RLM 04 Gelb)")]
+    [InlineData("Steel Legion Drab")]
+    [InlineData("Red Iron Oxide")]
+    [InlineData("Heavy Titanium White")]
+    [InlineData("Copper Verdigris")]
+    [InlineData("NMM Gold Base")]
+    [InlineData("Gloss Black Base for Chrome")]
+    [InlineData("Ironclad Grey")]
+    [InlineData("Pearl Grey")]
+    [InlineData("Golden Yellow")]
+    public void AColourCalledAfterAMetal_IsNot(string name) => Assert.False(FinishClassifier.SaysMetallic(name));
+
+    /// <summary>
+    /// Reaper files `Ruby Red` with its metallics, and `Tarnished Copper`, of its "NMM Copper
+    /// Colors", with its ordinary paints. GW files its metallics under the metal.
+    /// </summary>
+    [Fact]
+    public void TheMakerDecides_BeforeTheNameDoes()
     {
-        Paint paint = MakePaint(set, name);
-
-        Paint enriched = FinishClassifier.Enrich(paint, "citadel-colour");
-
-        Assert.Equal(expectedFinish, enriched.Finish);
+        Assert.Equal("Metallic", Finish("reaper", "Master Series Paints Core Colors", "Ruby Red", stated: true));
+        Assert.Equal("Matte", Finish("reaper", "Master Series Paints Core Colors", "Tarnished Copper", stated: false));
+        Assert.Equal("Metallic", Finish("warhammer-colour", "Layer", "Skullcrusher", colourFamily: "Brass"));
+        Assert.Equal("Matte", Finish("warhammer-colour", "Base", "Silver Lining", colourFamily: "Grey"));
     }
 
     [Theory]
-    [InlineData("Metal Color", "Matte")]
-    [InlineData("Liquid Gold", "Matte")]
-    public void Classify_Vallejo_MetalSets_AreMetallic(string set, string _)
-    {
-        Paint paint = MakePaint(set);
-
-        Paint enriched = FinishClassifier.Enrich(paint, "vallejo");
-
-        Assert.Equal("Metallic", enriched.Finish);
-    }
-
-    [Theory]
-    [InlineData("Retributor Armour", "Metallic")]
-    [InlineData("Leadbelcher", "Metallic")]
-    [InlineData("Gehenna's Gold", "Metallic")]
-    [InlineData("Runelord Brass", "Metallic")]
-    [InlineData("Ironbreaker", "Matte")] // "iron" only matches as whole word, not "Ironbreaker"
-    public void Classify_Citadel_MetallicNames_DetectedFromName(string name, string expectedFinish)
-    {
-        Paint paint = MakePaint("Base", name);
-
-        Paint enriched = FinishClassifier.Enrich(paint, "citadel-colour");
-
-        Assert.Equal(expectedFinish, enriched.Finish);
-    }
-
-    [Theory]
-    [InlineData("Gold", "Metallic")]
-    [InlineData("Silver", "Metallic")]
-    [InlineData("Bronze", "Metallic")]
-    [InlineData("Copper", "Metallic")]
-    [InlineData("Brass", "Metallic")]
-    [InlineData("Steel", "Metallic")]
-    [InlineData("Chrome", "Metallic")]
-    public void Classify_MetallicKeywords_DetectedAcrossBrands(string name, string expectedFinish)
-    {
-        Paint paint = MakePaint("Standard", name);
-
-        Paint enriched = FinishClassifier.Enrich(paint, "army-painter");
-
-        Assert.Equal(expectedFinish, enriched.Finish);
-    }
-
-    [Theory]
-    [InlineData("Turboshift", "Metallic")]
-    [InlineData("Flourish", "Metallic")]
-    public void Classify_TurboDork_ColorshiftSets_AreMetallic(string set, string expectedFinish)
-    {
-        Paint paint = MakePaint(set);
-
-        Paint enriched = FinishClassifier.Enrich(paint, "turbo-dork");
-
-        Assert.Equal(expectedFinish, enriched.Finish);
-    }
+    [InlineData("vallejo", "Metal Color", "Exhaust Manifold", "Metallic")]
+    [InlineData("green-stuff-world", "Chameleon Colorshift Metallic", "Evil Forest", "Metallic")]
+    [InlineData("turbo-dork", "Turbo Dork", "Redrum", "Metallic")]
+    // A metal in a see-through range is a colour, except in the lines that do include metallics.
+    [InlineData("vallejo", "Xpress Color", "Starship Steel", "Matte")]
+    [InlineData("reaper", "Master Series Paints Core Colors Wash", "Steel Wash", "Matte")]
+    [InlineData("army-painter", "Speedpaint Set 2.0", "Aztec Gold", "Metallic")]
+    [InlineData("army-painter", "Speedpaint Set 2.0", "Glittering Loot", "Metallic")]
+    public void ARangeSaysWhetherItsMetalsAreMetallics(string brand, string range, string name, string expected) =>
+        Assert.Equal(expected, Finish(brand, range, name));
 
     [Fact]
-    public void Classify_GlossInName_DetectedAsGloss()
+    public void WhatIsSoldWithTheMetallics_IsNotAllMetallic()
     {
-        Paint paint = MakePaint("Technical", "'Ardcoat");
-
-        Paint enriched = FinishClassifier.Enrich(paint, "citadel-colour");
-
-        Assert.Equal("Gloss", enriched.Finish);
-    }
-
-    [Fact]
-    public void Classify_DefaultFinish_IsMatte()
-    {
-        Paint paint = MakePaint("Warpaints", "Ultramarine Blue");
-
-        Paint enriched = FinishClassifier.Enrich(paint, "army-painter");
-
-        Assert.Equal("Matte", enriched.Finish);
-    }
-
-    [Fact]
-    public void Classify_DiscontinuedSet_StillClassifies()
-    {
-        Paint paint = MakePaint("Metal Color (discontinued)");
-
-        Paint enriched = FinishClassifier.Enrich(paint, "vallejo");
-
-        Assert.Equal("Metallic", enriched.Finish);
-    }
-
-    [Fact]
-    public void Enrich_PreservesOtherFields()
-    {
-        Paint paint = new()
-        {
-            Name = "Test Paint",
-            ProductCode = "70.950",
-            Set = "Model Color",
-            R = 100,
-            G = 100,
-            B = 100,
-            Hex = "#646464",
-            Type = "Standard",
-            VolumeMl = 18
-        };
-
-        Paint enriched = FinishClassifier.Enrich(paint, "vallejo");
-
-        Assert.Equal("Test Paint", enriched.Name);
-        Assert.Equal("70.950", enriched.ProductCode);
-        Assert.Equal("Standard", enriched.Type);
-        Assert.Equal(18, enriched.VolumeMl);
-        Assert.Equal("Matte", enriched.Finish);
+        Assert.Equal("Gloss", Finish("vallejo", "Metal Color", "Gloss Metal Varnish", role: RoleClassifier.Varnish));
+        Assert.Equal("Gloss", Finish("ak-interactive", "Xtreme Metal", "Xtreme Metal Black Base 30ml"));
     }
 
     [Theory]
-    [InlineData("Metallic Paints", "Metallic")]
-    [InlineData("Chameleon Paints", "Metallic")]
-    public void Classify_GreenStuffWorld_SpecialSets(string set, string expectedFinish)
-    {
-        Paint paint = MakePaint(set);
-
-        Paint enriched = FinishClassifier.Enrich(paint, "green-stuff-world");
-
-        Assert.Equal(expectedFinish, enriched.Finish);
-    }
+    [InlineData("citadel-colour", "Technical", "Ardcoat Gloss Varnish", "Gloss")]
+    [InlineData("citadel-colour", "Technical", "Stormshield", "Satin")]
+    [InlineData("citadel-colour", "Technical", "Spiritstone Red", "Gloss")]
+    [InlineData("citadel-colour", "Shade", "Nuln Oil Gloss", "Gloss")]
+    [InlineData("citadel-colour", "Shade", "Nuln Oil", "Matte")]
+    [InlineData("vallejo", "Model Color", "Glossy Black", "Gloss")]
+    [InlineData("tamiya", "Acrylics Mini Gloss", "Semi gloss black", "Satin")]
+    [InlineData("tamiya", "Acrylics Mini Flat", "Buff", "Matte")]
+    [InlineData("army-painter", "Warpaints", "Ultramarine Blue", "Matte")]
+    // These three makers sell one colour in several sheens, so where nothing states it, it is unknown.
+    [InlineData("tamiya", "Lacquer Paint", "Buff", null)]
+    [InlineData("mr-hobby", "Mr Color", "Aircraft Gray", null)]
+    public void TheSheenIsWhatTheRangeOrNameStates(string brand, string range, string name, string? expected) =>
+        Assert.Equal(expected, Finish(brand, range, name));
 }

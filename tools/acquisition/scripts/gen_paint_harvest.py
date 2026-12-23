@@ -315,6 +315,36 @@ def observed_price(observation: dict, source_id: str) -> dict:
     return {field: float(value)}
 
 
+def stated_kind(observation: dict, source_id: str) -> dict:
+    """What the maker says kind of paint this is: `{"metallic": bool}`, a `type`, both or neither.
+
+    A name does not settle it. Reaper sells `Ruby Red`, `Sharkbite` and `Kraken Ink` as metallics,
+    and `Tarnished Copper`, one of its "NMM Copper Colors", as an ordinary paint for painting metal.
+    So the maker's own filing goes first (`Enrichment/PaintKinds.cs`), and the paint tool reads the
+    name only where this says nothing.
+
+    Reaper tags every paint it files with its colours, so a tagged paint without `metallic` is not
+    one: the only maker whose silence is an answer. The others are read for what they do say. Army
+    Painter leaves its Speedpaint golds untagged, and P3 and Monument tag most of their paints.
+    """
+    hints = observation.get("hints") or {}
+    tags = {str(t).lower() for t in hints.get("tags") or []}
+    if source_id == "mfr-reaper":
+        colours = {str(t).lower() for t in hints.get("colorTags") or []}
+        return {"metallic": "metallic" in colours} if colours else {}
+    if source_id == "mfr-turbodork":
+        kind = {"Metallic": "Metallic", "TurboShift": "Colorshift", "ZeniShift": "Colorshift"}.get(hints.get("productType"))
+        return {"type": kind, "metallic": True} if kind else {}
+    if source_id == "mfr-armypainter":
+        filed = "metallic" in str(observation.get("name") or "").lower() or any("metallic" in t for t in tags)
+        return {"metallic": True} if filed else {}
+    if source_id == "mfr-monument":
+        return {"metallic": True} if "metallics" in tags else {}
+    if source_id == "mfr-warmachine":
+        return {"metallic": True} if "p3-metallic" in tags else {}
+    return {}
+
+
 def read_observations(source_id: str) -> list[dict]:
     path = EVIDENCE_DIR / source_id / "observations.jsonl"
     if not path.exists():
@@ -894,7 +924,7 @@ def bridge_armypainter() -> BrandHarvest:
         if key is not None and sku not in prior_additions:
             out.add_enrich(key, ean=o.get("ean"), imageUrl=o.get("imageUrl"), sku=sku,
                            sourceUrl=o.get("url"), source="mfr-armypainter",
-                           **pinned_price(catalog, key, sku, o, "mfr-armypainter"))
+                           **pinned_price(catalog, key, sku, o, "mfr-armypainter"), **stated_kind(o, "mfr-armypainter"))
         elif set_hint is not None and "triad" not in o["name"].lower():
             # Owner-approved promotion 2026-07-24: unmatched singles under a recognized range
             # prefix are NEW paints (Fanatic waves, Masterclass) -- born with their store EAN
@@ -903,7 +933,7 @@ def bridge_armypainter() -> BrandHarvest:
                 {"name": paint_name, "set": set_hint, "productCode": sku,
                  "ean": o.get("ean"), "imageUrl": o.get("imageUrl"),
                  "sourceUrl": o.get("url"), "source": "mfr-armypainter",
-                 **observed_price(o, "mfr-armypainter")}
+                 **observed_price(o, "mfr-armypainter"), **stated_kind(o, "mfr-armypainter")}
             )
         else:
             out.candidates.append(
@@ -1016,12 +1046,12 @@ def bridge_monument() -> BrandHarvest:
             key = None if named in claimed_by_code else named
         if key is not None and sku not in prior_additions:
             out.add_enrich(key, sku=sku, **common,
-                           **pinned_price(catalog, key, sku, o, "mfr-monument"))
+                           **pinned_price(catalog, key, sku, o, "mfr-monument"), **stated_kind(o, "mfr-monument"))
             continue
         # Owner-approved promotion 2026-07-24: the two post-Arcturus ranges join as their own
         # sets; anything else unmatched stays a candidate.
         title = o["name"]
-        price = observed_price(o, "mfr-monument")
+        price = {**observed_price(o, "mfr-monument"), **stated_kind(o, "mfr-monument")}
         if sku.startswith("MPA-5") or "1-step" in title.lower():
             paint = title.split(" - ", 1)[-1].strip()
             out.additions.append(
@@ -1053,14 +1083,14 @@ def bridge_turbodork() -> BrandHarvest:
                   "sourceUrl": o.get("url"), "source": "mfr-turbodork"}
         if key is not None and sku not in prior_additions:
             out.add_enrich(key, sku=sku, **common,
-                           **pinned_price(catalog, key, sku, o, "mfr-turbodork"))
+                           **pinned_price(catalog, key, sku, o, "mfr-turbodork"), **stated_kind(o, "mfr-turbodork"))
         elif hints.get("productType") != "Retail":
             # Owner-approved promotion 2026-07-24: the dedicated paint types
             # (TurboShift/Metallic/ZeniShift) join the base's single flat set, born with
             # their store EAN + image. Retail stays a legacy mixed bucket -- never promoted.
             out.additions.append(
                 {"name": o["name"], "set": "Turbo Dork", "productCode": sku or None, **common,
-                 **observed_price(o, "mfr-turbodork")}
+                 **observed_price(o, "mfr-turbodork"), **stated_kind(o, "mfr-turbodork")}
             )
     return out
 
@@ -1635,11 +1665,11 @@ def bridge_reaper() -> BrandHarvest:
         key = catalog.match_code(code)
         if key is not None and code not in prior_additions:
             out.add_enrich(key, sku=code, **common,
-                           **pinned_price(catalog, key, code, o, "mfr-reaper"))
+                           **pinned_price(catalog, key, code, o, "mfr-reaper"), **stated_kind(o, "mfr-reaper"))
         elif set_name is not None:
             out.additions.append(
                 {"name": o["name"], "set": set_name, "productCode": code or None, **common,
-                 **observed_price(o, "mfr-reaper")}
+                 **observed_price(o, "mfr-reaper"), **stated_kind(o, "mfr-reaper")}
             )
         else:
             out.candidates.append(
@@ -1929,7 +1959,11 @@ def bridge_p3() -> BrandHarvest:
     """
     catalog = Catalog("p3", BRANDS_DIR)
     out = BrandHarvest(catalog)
-    for o in paint_rows("mfr-warmachine", out):
+    rows = paint_rows("mfr-warmachine", out)
+    # The store tags the trade case of six, never the single pot, and a case's sku is its pot's
+    # without the `-S`.
+    case_kinds = {str(o.get("sku") or ""): stated_kind(o, "mfr-warmachine") for o in rows}
+    for o in rows:
         sku = str(o.get("sku") or "")
         if not sku.startswith("SFP3-"):
             continue  # the other 387 rows are miniatures, books and digital downloads
@@ -1946,6 +1980,7 @@ def bridge_p3() -> BrandHarvest:
             continue
 
         price = observed_price(o, "mfr-warmachine")
+        kind = case_kinds.get(sku.removesuffix("-S"), {})
         # `productCode` is the SINGLE's full sku, `-S` INCLUDED. The suffix is Steamforged's,
         # not ours, and it is what names the one physical product this record is about: strip
         # it and the paint carries `SFP3-N173`, which is the trade case's own part number and
@@ -1953,7 +1988,7 @@ def bridge_p3() -> BrandHarvest:
         # and a later set-contents or barcode join with no way to tell them apart.
         out.additions.append(
             {"name": name, "set": P3_SET, "productCode": sku,
-             "imageUrl": o.get("imageUrl"), **common, **price}
+             "imageUrl": o.get("imageUrl"), **common, **price, **kind}
         )
         # AND an enrich entry on the identity the addition just minted. Not redundant: this is
         # the route the barcode takes (`additions` mint colour-less and barcode-less; the C#
@@ -1971,6 +2006,7 @@ def bridge_p3() -> BrandHarvest:
             sku=sku,
             **common,
             **pinned_price(catalog, key, sku, o, "mfr-warmachine"),
+            **kind,
         )
     return out
 
@@ -2006,6 +2042,7 @@ def main() -> None:
             "# Projection of committed manufacturer evidence onto the paint catalog's identities.\n"
             "# `enrich` keys are exact {Name}|{Set} identities (C# fills blank ean/imageUrl only);\n"
             "# `additions` are new paints from catalog-role sources; `candidates` are report-only.\n"
+            "# `type` and `metallic` are the maker's own filing of the paint, absent where it files none.\n"
             "# priceEur/priceUsd are the storefront's OWN quoted currency, never converted --\n"
             "# inert until HarvestApplier reads them (it fills blank ean/imageUrl today).\n"
             # dump_yaml, NOT yaml.safe_dump, because `sku` is a zero-padded numeric string on

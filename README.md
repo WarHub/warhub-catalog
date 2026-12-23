@@ -97,7 +97,12 @@ Every document carries a self-describing envelope plus its payload:
   — `id` is the stable global key (`brand-slug/paint-slug`). It is stored in the paint archive
   and published verbatim: it never changes and is never reused, so a renamed, re-coded or
   re-coloured paint keeps it. `equivalents` reference other paints' ids and are stored
-  **bidirectionally**. Colour equivalence is precomputed here, so clients need no colour math.
+  **bidirectionally**. Colour equivalence is precomputed here, so clients need no colour math. A
+  paint is matched only with its own kind: a metallic with metallics, a wash, ink or contrast paint
+  with others that let what is under them show, an opaque colour with opaque colours. What kind a
+  paint is (`type`, `finish`) comes from its maker's own filing first, then from its range
+  (`Configuration/RangeTypes.cs`) and its name. Both are derived on every run and get corrected, so
+  key on `id`, never on them.
   A brand built from its manufacturer's own evidence (the two Games Workshop brands) publishes
   one record per **release**, a colour under one label, range and pot size: `lineage` names the
   colour across its releases, `supersedes` / `supersededBy` link a relabel, a resize or a move to

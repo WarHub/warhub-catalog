@@ -2,6 +2,7 @@
 # Projection of committed manufacturer evidence onto the paint catalog's identities.
 # `enrich` keys are exact {Name}|{Set} identities (C# fills blank ean/imageUrl only);
 # `additions` are new paints from catalog-role sources; `candidates` are report-only.
+# `type` and `metallic` are the maker's own filing of the paint, absent where it files none.
 # priceEur/priceUsd are the storefront's OWN quoted currency, never converted --
 # inert until HarvestApplier reads them (it fills blank ean/imageUrl today).
 monument-pro-acryl:
@@ -27,6 +28,7 @@ monument-pro-acryl:
       sourceUrl: https://monumenthobbies.com/products/s42-adepticon-magnesium
       source: mfr-monument
       priceUsd: 5.0
+      metallic: true
     AdeptiCon Spray-Team Orange Oxide|Monument Pro Acrylic Primer:
       sku: MPA-S38
       ean: '655368232244'
@@ -146,6 +148,7 @@ monument-pro-acryl:
       sourceUrl: https://monumenthobbies.com/products/pro-acryl-bright-gold
       source: mfr-monument
       priceUsd: 5.0
+      metallic: true
     Bright Ivory|Monument Pro Acrylic Paints:
       sku: MPA-022
       ean: '628504411223'
@@ -195,6 +198,7 @@ monument-pro-acryl:
       sourceUrl: https://monumenthobbies.com/products/pro-acryl-bronze
       source: mfr-monument
       priceUsd: 5.0
+      metallic: true
     Brown Wash|Monument Pro Acrylic Wash:
       sku: MPA-201
       ean: '655368003066'
@@ -251,6 +255,7 @@ monument-pro-acryl:
       sourceUrl: https://monumenthobbies.com/products/pro-acryl-copper
       source: mfr-monument
       priceUsd: 5.0
+      metallic: true
     Dark Blue|Monument Pro Acrylic Paints:
       sku: MPA-034
       ean: '628504411346'
@@ -307,6 +312,7 @@ monument-pro-acryl:
       sourceUrl: https://monumenthobbies.com/products/pro-acryl-dark-silver
       source: mfr-monument
       priceUsd: 5.0
+      metallic: true
     Dark Umber|Monument Pro Acrylic Paints:
       sku: MPA-019
       ean: '628504411193'
@@ -489,6 +495,7 @@ monument-pro-acryl:
       sourceUrl: https://monumenthobbies.com/products/pro-acryl-light-bronze
       source: mfr-monument
       priceUsd: 5.0
+      metallic: true
     Light Umber|Monument Pro Acrylic Paints:
       sku: MPA-018
       ean: '628504411186'
@@ -531,6 +538,7 @@ monument-pro-acryl:
       sourceUrl: https://monumenthobbies.com/products/s24-matt-cexwish-dark-bronze
       source: mfr-monument
       priceUsd: 5.0
+      metallic: true
     Matt Cexwish Dark Crimson|Monument Pro Signature Series:
       sku: MPA-S19
       ean: '655368169588'
@@ -559,6 +567,7 @@ monument-pro-acryl:
       sourceUrl: https://monumenthobbies.com/products/pro-acryl-metallic-medium
       source: mfr-monument
       priceUsd: 6.25
+      metallic: true
     Neutral Grey|Monument Pro Acrylic Paints:
       sku: MPA-075
       ean: '628504411759'
@@ -664,6 +673,7 @@ monument-pro-acryl:
       sourceUrl: https://monumenthobbies.com/products/pro-acryl-rich-gold
       source: mfr-monument
       priceUsd: 5.0
+      metallic: true
     Rogue Hobbies Bismuth Yellow|Monument Pro Signature Series:
       sku: MPA-S36
       ean: '655368223952'
@@ -720,6 +730,7 @@ monument-pro-acryl:
       sourceUrl: https://monumenthobbies.com/products/pro-acryl-silver
       source: mfr-monument
       priceUsd: 5.0
+      metallic: true
     Sky Blue|Monument Pro Acrylic Paints:
       sku: MPA-012
       ean: '628504411124'
@@ -874,6 +885,7 @@ monument-pro-acryl:
       sourceUrl: https://monumenthobbies.com/products/pro-acryl-white-gold
       source: mfr-monument
       priceUsd: 5.0
+      metallic: true
     Yellow Green|Monument Pro Acrylic Paints:
       sku: MPA-065
       ean: '628504411650'
@@ -1033,6 +1045,7 @@ monument-pro-acryl:
       sourceUrl: https://monumenthobbies.com/products/amp-colors-010-steel
       source: mfr-monument
       priceUsd: 5.0
+      metallic: true
     - name: Blue
       set: Pro Acryl 1-Step
       productCode: MPA-500
