@@ -12,7 +12,8 @@ scope:
   # Live probe 2026-07-23: 389 products; product_type doubles as the range name for the
   # paint lines (TurboShift 33, Metallic 40, ZeniShift 7). "Retail" (275) is the legacy
   # mixed bucket that still contains paints -- kept in evidence, bridge classifies.
-  includeTypes: [TurboShift, Metallic, ZeniShift, Retail, Medium]
+  # Bundle and Accessories (2026-12-23) are the boxed sets and the tools.
+  includeTypes: [TurboShift, Metallic, ZeniShift, Retail, Medium, Bundle, Accessories]
 politeness:
   rps: 0.5
 budget:
@@ -25,9 +26,32 @@ contract:
   requiredFieldRates:
     name: 1.0
     sku: 0.9
-# NO crossoverToProducts, deliberately. Measured 2026-08-05 over all 357 observations: the set
-# word list produces 4 title hits and all 4 are junk, not boxed paint sets --
-# TDK044099 "Countertop Leg Adapter Set for 5 Trays" (a display rack; tags distributor:rack,
-# retail:rack) and three "_R" trade packs, TDK025885_R / TDK015892_R / TDK015939_R
-# "... Starter Set (1 Count for Retailers)", all four tagged pfs:hidden. Nothing here is a
-# product to cross, so declaring a block would only mislabel 4 rows as `paint-set`.
+# The shop's boxed sets, brushes, palettes and mixing tools are PRODUCTS. gen_paint_harvest.py refuses
+# exactly the same rows (one evaluator, resolve/crossover.py).
+crossoverToProducts:
+  reason: >
+    The maker's number says what a thing is: TDK051 a brush, TDK055 a tool, and a box of paints carries a
+    paint's TDK01 or TDK02 under the product type `Bundle`. Measured 2026-12-23: 9 boxes, 8 brushes, one
+    set of the 8, 4 palettes, the mixing sticks and a starter kit. `noneOf` keeps out the `Retail` rows,
+    which are the same goods sold to shops by the piece and the case, and the shop's own bundles, which
+    are several products at one price without a number.
+  category: paint-set
+  anyOf:
+    - codeMatches: '^TDK0510\d\d_1$'
+      category: hobby-auxiliary
+      role: applicator
+    # A brush set and a starter kit hold things of different roles, so neither has one (categories.yaml).
+    - codeMatches: '^TDK055(991_1|960)$'
+      category: hobby-auxiliary
+    - codeMatches: '^TDK055\d{3}$'
+      category: hobby-auxiliary
+      role: tool
+    # The shop's own listing prints no number for these (matches.yaml::reassignCodes has it).
+    - nameMatches: '^Turbo Dork Silicone Mixing Sticks$'
+      category: hobby-auxiliary
+      role: tool
+    - hintEquals: {productType: Bundle}
+  noneOf:
+    - hintEquals: {productType: Retail}
+    - hintEquals: {productType: Medium}  # numbered as a tool, and a paint
+    - nameMatches: '\bBundle$'

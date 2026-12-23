@@ -368,7 +368,6 @@ def test_repo_mappings_reference_only_known_taxonomy_slugs() -> None:
 SOURCES_WITHOUT_A_CROSSOVER_BLOCK = [
     # Each records the measurement on its own descriptor; asserted here so a future block cannot
     # be added to one of them without someone deleting this line and reading why.
-    "mfr-turbodork",  # 4 title hits, all junk: a display rack + three "_R" retailer trade packs
     "mfr-tamiya",  # one row per jar or can; its weathering palettes and markers are not sets of paint
     "mfr-trans-atlantis",  # the product guide lists single bottles only
     "mfr-mr-hobby",  # SERIES-level evidence: `sku` is a range string ("C1~C189"), not an identity
@@ -411,6 +410,10 @@ CROSSOVER_SOURCES_WITH_NO_NAME_CLAUSE = {
         "the title signal selects ZERO: scale75.com names its boxes 'BOREAL LIGHTS.COOL "
         "COLORS', 'CORE', 'PRIMARY', never 'set'. Its only nameMatches is the `\\bCASE\\b` VETO "
         "in noneOf (mfr-scale75.yaml:84), which is a per-source exclusion and out of scope here."
+    ),
+    "mfr-turbodork": (
+        "the maker's number and the shop's product type say what a row is; SET is also in the title of "
+        "a display rack and of the packs sold to shops (4 rows, 2026-08-05)"
     ),
 }
 
@@ -633,6 +636,7 @@ def test_no_crossed_set_also_reaches_the_paint_catalog() -> None:
         "mfr-monument": ("monument-pro-acryl", lambda sku: sku),
         "mfr-reaper": ("reaper", lambda sku: sku.lstrip("0")),  # site zero-pads, the base does not
         "mfr-scale75": ("scale75", lambda sku: sku),
+        "mfr-turbodork": ("turbo-dork", lambda sku: sku),
         "mfr-vallejo-shop": ("vallejo", lambda sku: f"{sku[:2]}.{sku[2:]}"),  # the shop drops the dot
     }
 

@@ -199,10 +199,11 @@ def test_turbo_dork_cases_are_no_paints_and_its_medium_is_two(evidence) -> None:
     evidence("mfr-turbodork",
              {"name": "Turbo Dork Thinning Medium - 22ml", "sku": "TDK1", "hints": {}},
              {"name": "Turbo Dork Thinning Medium - 120ml", "sku": "TDK2", "hints": {}},
-             {"name": "Redrum case of 6", "sku": "TDKR", "ean": "1", "hints": {"productType": "Retail"}})
+             {"name": "Redrum case of 6", "sku": "TDKR", "ean": "1", "hints": {"productType": "Retail"}},
+             {"name": "December Bundle", "sku": "TDKB", "hints": {"productType": "Bundle"}})
     out = harvest.bridge_turbodork()
     assert _added(out) == [
         ("TDK1", "Thinning Medium 22 ml", "Turbo Dork", 22, None),
         ("TDK2", "Thinning Medium 120 ml", "Turbo Dork", 120, "bottle"),
     ]
-    assert [c["sku"] for c in out.candidates] == ["TDKR"]
+    assert [c["sku"] for c in out.candidates] == ["TDKR", "TDKB"]

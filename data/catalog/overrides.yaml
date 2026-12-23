@@ -18,6 +18,19 @@
 # maintainer moving a product between systems is exactly the thing overrides.yaml is for.
 retract: []
 products:
+  # Turbo Dork's shop states no barcode for its two older starter sets, and turns two digits of the mixing
+  # sticks' around (850025885854 fails its own check digit). Millennium Games lists all three
+  # (shop.millenniumgames.com, 2026-12-23), and each ends in the last four digits of the maker's number,
+  # as every Turbo Dork barcode does.
+  turbo-dork/TDK015892:
+    ean: '0850052885892'
+    eanConfidence: confirmed
+  turbo-dork/TDK025885:
+    ean: '0850052885885'
+    eanConfidence: confirmed
+  turbo-dork/TDK055854:
+    ean: '0850052885854'
+    eanConfidence: confirmed
   # THE MAINTAINER'S DECISIONS OF 2026-09-02, on the rows the adjudication refused to decide.
   #   Aristeia! add-on packs are filed BY CONTENTS: a figure pack is miniatures (Gata's alternate
   #   sculpt, Legendary Bahadurs, Double Trouble), a card deck is a game accessory (CBARI38, above),

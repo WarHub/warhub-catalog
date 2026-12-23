@@ -713,6 +713,12 @@ def test_crossover_row_without_code_or_ean_is_refused_as_a_conflict(tmp_path: Pa
          "sku": "RANGE-GSW", "name": "Mystery Collection"}
     ]
 
+    # Somebody has found the number the shop leaves out.
+    paths.matches.write_text("reassignCodes: {'mfr-gsw:nameless-box': '12346'}\n", encoding="utf-8")
+    catalog = resolve_catalog(paths)
+    assert [p.id for p in catalog["green-stuff-world"]] == ["green-stuff-world/12345", "green-stuff-world/12346"]
+    assert read_yaml(paths.conflicts)["conflicts"] == []
+
 
 def test_a_refused_crossover_row_is_typed_by_its_own_clause_not_by_the_word_set(
     tmp_path: Path,

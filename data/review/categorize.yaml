@@ -1,5 +1,5 @@
 summary:
-  products: 29716
+  products: 29740
   undecided: 1912
   byBasis:
     code: 8338
@@ -7,14 +7,14 @@ summary:
     mapped: 17149
     override: 12
     paint-barcode: 47
-    stated: 1534
+    stated: 1558
     unknown: 1912
   decidedThisRun: 26258
   gameSystemsByBasis:
     classified: 989
     code: 5117
     mapped: 2988
-    not-applicable: 7875
+    not-applicable: 7899
     override: 113
     setting: 1177
     stated: 9409
@@ -23,18 +23,18 @@ summary:
     code: 1068
     derived: 18611
     mapped: 11
-    not-applicable: 7946
+    not-applicable: 7970
     override: 3
     unknown: 2077
   rolesByBasis:
     code: 92
     lexicon: 93
     mapped: 1452
-    none: 22935
+    none: 22944
     override: 3
     paint-archive: 2984
-    stated: 118
-    unknown: 2039
+    stated: 131
+    unknown: 2041
 conflicts:
   - entity: games-workshop/60010399003
     type: category-disagreement
@@ -194,6 +194,7 @@ deadClauses:
   - ret-goblingaming productType=Dice Accessories
   - ret-goblingaming productType=Model Bases
   - ret-radaddel tags~HALO FLASHPOINT
+  - turbo-dork code~^TDK0
   - warlord-games code~^11\d{7}$
   - warlord-games code~^21\d{7}$
 unmapped:

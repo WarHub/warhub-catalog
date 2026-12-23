@@ -213,6 +213,7 @@ def select_product_observations(
     evidence: Mapping[str, Mapping[str, Observation]],
     descriptors: Mapping[str, SourceDescriptor],
     taxonomy: Taxonomy,
+    matches: Matches,
 ) -> ProductObservations:
     """Which stored observations feed the product catalog, and under what category stamp.
 
@@ -272,7 +273,10 @@ def select_product_observations(
             # over the committed 90-row conflicts.yaml: retyping moves 0 of 90 rows, while adding a
             # sibling `category:` key -- which would sort FIRST, ahead of `key` -- moves 33 of 90
             # and buries a 3-row correction in a 33-row reshuffle.
-            has_code = taxonomy.normalize_code(observation.manufacturer, observation.sku) is not None
+            has_code = (
+                observation.key in matches.reassignCodes
+                or taxonomy.normalize_code(observation.manufacturer, observation.sku) is not None
+            )
             if not has_code and canonical_ean(observation.ean) is None:
                 crossover_conflicts.append(
                     {
@@ -344,8 +348,8 @@ def joined_evidence(paths: DataPaths) -> JoinedEvidence:
     descriptors = load_descriptors(paths.sources)
     kinds = SourceKinds(descriptors)
     evidence = EvidenceStore(paths.evidence_products).load_all()
-    selected = select_product_observations(evidence, descriptors, taxonomy)
     matches: Matches = _load_optional(paths.matches, Matches, Matches())
+    selected = select_product_observations(evidence, descriptors, taxonomy, matches)
     joined = join_as_declared(selected.observations, taxonomy, descriptors, matches)
     return JoinedEvidence(joined.entities, taxonomy, kinds, descriptors)
 
@@ -442,7 +446,7 @@ def resolve_catalog(paths: DataPaths) -> dict[str, list[CanonicalProduct]]:
     # Which stored observations feed THIS catalog (paint sources contribute only their boxed
     # sets, and only under a category stamp) -- shared with classify/queue.py, which must join an
     # identical set or derive entity ids this catalog does not have. See ProductObservations.
-    selected = select_product_observations(evidence, descriptors, taxonomy)
+    selected = select_product_observations(evidence, descriptors, taxonomy, matches)
     observations = selected.observations
     crossover_conflicts = selected.crossover_conflicts
 

@@ -568,7 +568,8 @@ manufacturers:
     vendorNames: [Monument Hobbies]
   - slug: turbo-dork
     name: Turbo Dork
-    codePattern: 'TDK\d+(_\d)?'
+    # The shop writes `_1` after the number for one piece, and `_3`, `_6` or `_R` for a pack sold to shops.
+    codePattern: '(?P<code>TDK\d{6})(_1)?'
     vendorNames: [Turbo Dork, TurboDork]
   - slug: mr-hobby
     name: Mr Hobby
