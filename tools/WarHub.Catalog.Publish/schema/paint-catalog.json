@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://warhub.github.io/warhub-catalog/schema/paint-catalog.json",
   "title": "WarHub Paint Catalog",
-  "description": "A consolidated or per-brand paint catalog document. Cross-brand Delta-E equivalents are embedded per paint.",
+  "description": "A consolidated or per-brand paint catalog document. Cross-brand Delta-E equivalents are embedded per paint, always between paints of one kind: metallic with metallic, see-through with see-through, opaque with opaque.",
   "type": "object",
   "required": ["schemaVersion", "kind", "version", "generatedAt", "counts", "source", "paints"],
   "properties": {
@@ -73,8 +73,14 @@
           "minimum": 1,
           "description": "The paint's place in its `colourGroup`, 1 being the darkest."
         },
-        "type": { "type": "string" },
-        "finish": { "type": "string" },
+        "type": {
+          "type": "string",
+          "description": "What kind of paint it is. An opaque colour is `Standard`, or the shelf Games Workshop files it on (`Base`, `Layer`, `Dry`, `Technical`); `Air` is thinned for an airbrush and `Spray` is an aerosol. `Metallic` and `Colorshift` are ranges of nothing else (a single metallic in a mixed range is told by `finish`). `Shade`, `Wash`, `Contrast`, `Glaze`, `Ink` and `Transparent` let what is under them show; `Contrast` covers every maker's one-coat paint (Speedpaint, Xpress Color, Quick Gen, Instant Colors, 1-Step). `Primer` and `Varnish` are bottles; a can of either is a `Spray`, told apart by `role`. Derived on every run, so it can be corrected: key on `id`, never on this."
+        },
+        "finish": {
+          "type": "string",
+          "description": "`Metallic`, or the sheen: `Gloss`, `Satin`, `Matte`. Metallic is the maker's own statement where it makes one, and read from the name elsewhere. Absent when nothing states the sheen of a maker that sells one colour in several (Humbrol, Mr Hobby, Tamiya)."
+        },
         "volumeMl": { "type": "integer" },
         "weightG": {
           "type": "integer",

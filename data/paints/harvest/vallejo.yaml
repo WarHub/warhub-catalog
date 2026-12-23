@@ -2,6 +2,7 @@
 # Projection of committed manufacturer evidence onto the paint catalog's identities.
 # `enrich` keys are exact {Name}|{Set} identities (C# fills blank ean/imageUrl only);
 # `additions` are new paints from catalog-role sources; `candidates` are report-only.
+# `type` and `metallic` are the maker's own filing of the paint, absent where it files none.
 # priceEur/priceUsd are the storefront's OWN quoted currency, never converted --
 # inert until HarvestApplier reads them (it fills blank ean/imageUrl today).
 vallejo:

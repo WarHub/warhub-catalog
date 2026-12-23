@@ -2,6 +2,7 @@
 # Projection of committed manufacturer evidence onto the paint catalog's identities.
 # `enrich` keys are exact {Name}|{Set} identities (C# fills blank ean/imageUrl only);
 # `additions` are new paints from catalog-role sources; `candidates` are report-only.
+# `type` and `metallic` are the maker's own filing of the paint, absent where it files none.
 # priceEur/priceUsd are the storefront's OWN quoted currency, never converted --
 # inert until HarvestApplier reads them (it fills blank ean/imageUrl today).
 turbo-dork:
@@ -13,6 +14,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/absinthe-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Metallic
+      metallic: true
     All That Glitters|Turbo Dork:
       sku: TDK025090_1
       ean: '850052885090'
@@ -20,6 +23,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/all-that-glitters-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Metallic
+      metallic: true
     Appleseed|Turbo Dork:
       sku: TDK025106_1
       ean: '850052885106'
@@ -27,6 +32,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/apple-seed-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Metallic
+      metallic: true
     Bees Knees|Turbo Dork:
       sku: TDK025113_1
       ean: '850052885113'
@@ -34,6 +41,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/bees-knees-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Metallic
+      metallic: true
     Black Ice|Turbo Dork:
       sku: TDK025120_1
       ean: '850052885120'
@@ -41,6 +50,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/black-ice-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Metallic
+      metallic: true
     Blue Steel|Turbo Dork:
       sku: TDK025151_1
       ean: '850052885151'
@@ -48,6 +59,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/blue-steel-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Metallic
+      metallic: true
     Box Wine|Turbo Dork:
       sku: TDK025168_1
       ean: '850052885168'
@@ -55,6 +68,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/box-wine-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Metallic
+      metallic: true
     Bullion|Turbo Dork:
       sku: TDK025182_1
       ean: '850052885182'
@@ -62,6 +77,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/bullion-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Metallic
+      metallic: true
     Cartridge Family|Turbo Dork:
       sku: TDK025144_1
       ean: '850052885144'
@@ -69,6 +86,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/cartridge-family-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Metallic
+      metallic: true
     Cool Ranch|Turbo Dork:
       sku: TDK025212_1
       ean: '850052885212'
@@ -76,6 +95,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/cool-ranch-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Metallic
+      metallic: true
     Curacao|Turbo Dork:
       sku: TDK025236_1
       ean: '850052885236'
@@ -83,6 +104,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/curacao-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Metallic
+      metallic: true
     Da Ba Dee|Turbo Dork:
       sku: TDK025250_1
       ean: '850052885250'
@@ -90,6 +113,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/da-ba-dee-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Metallic
+      metallic: true
     Death By|Turbo Dork:
       sku: TDK025281_1
       ean: '850052885281'
@@ -97,6 +122,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/death-by-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Metallic
+      metallic: true
     Dork|Turbo Dork:
       sku: TDK025298_1
       ean: '850052885298'
@@ -104,6 +131,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/dork-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Metallic
+      metallic: true
     Fahrenheit|Turbo Dork:
       sku: TDK025335_1
       ean: '850052885335'
@@ -111,6 +140,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/fahrenheit
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Metallic
+      metallic: true
     Gold Rush|Turbo Dork:
       sku: TDK025366_1
       ean: '850052885366'
@@ -118,6 +149,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/gold-rush-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Metallic
+      metallic: true
     Gordian Knot|Turbo Dork:
       sku: TDK025373_1
       ean: '850052885373'
@@ -125,6 +158,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/gordian-knot-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Metallic
+      metallic: true
     Hotline|Turbo Dork:
       sku: TDK025410_1
       ean: '850052885410'
@@ -132,6 +167,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/hotline-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Metallic
+      metallic: true
     Life On Mars|Turbo Dork:
       sku: TDK025465_1
       ean: '850052885465'
@@ -139,6 +176,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/life-on-mars-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Metallic
+      metallic: true
     Maguro|Turbo Dork:
       sku: TDK025489_1
       ean: '850052885489'
@@ -146,6 +185,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/maguro-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Metallic
+      metallic: true
     Malum Malus|Turbo Dork:
       sku: TDK025496_1
       ean: '850052885496'
@@ -153,6 +194,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/malum-malus-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Metallic
+      metallic: true
     Multipass|Turbo Dork:
       sku: TDK025540_1
       ean: '850052885540'
@@ -160,6 +203,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/multi-pass-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Metallic
+      metallic: true
     Orange You Glad|Turbo Dork:
       sku: TDK025557_1
       ean: '850052885557'
@@ -167,6 +212,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/orange-you-glad-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Metallic
+      metallic: true
     Pearly Gates|Turbo Dork:
       sku: TDK025571_1
       ean: '850052885571'
@@ -174,6 +221,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/pearly-gates-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Metallic
+      metallic: true
     People Eater|Turbo Dork:
       sku: TDK025588_1
       ean: '850052885588'
@@ -181,6 +230,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/people-eater-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Metallic
+      metallic: true
     Pucker|Turbo Dork:
       sku: TDK025601_1
       ean: '850052885601'
@@ -188,6 +239,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/pucker-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Metallic
+      metallic: true
     Purl Grey|Turbo Dork:
       sku: TDK025618_1
       ean: '850052885618'
@@ -195,6 +248,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/purl-grey-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Metallic
+      metallic: true
     Red Queen|Turbo Dork:
       sku: TDK025649_1
       ean: '850052885649'
@@ -202,6 +257,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/red-queen
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Metallic
+      metallic: true
     Redrum|Turbo Dork:
       sku: TDK025656_1
       ean: '850052885656'
@@ -209,6 +266,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/redrum-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Metallic
+      metallic: true
     Sakura|Turbo Dork:
       sku: TDK025670_1
       ean: '850052885670'
@@ -216,6 +275,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/sakura-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Metallic
+      metallic: true
     Silver Fox|Turbo Dork:
       sku: TDK025717_1
       ean: '850052885717'
@@ -223,6 +284,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/silver-fox-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Metallic
+      metallic: true
     Six Shooter|Turbo Dork:
       sku: TDK025724_1
       ean: '850052885724'
@@ -230,6 +293,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/six-shooter-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Metallic
+      metallic: true
     Sparkle Motion|Turbo Dork:
       sku: TDK025748_1
       ean: '850052885748'
@@ -237,6 +302,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/sparkle-motion-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Metallic
+      metallic: true
     Spicy Meatball|Turbo Dork:
       sku: TDK025755_1
       ean: '850052885755'
@@ -244,6 +311,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/spicy-meatball-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Metallic
+      metallic: true
     Summoning Sickness|Turbo Dork:
       sku: TDK025779_1
       ean: '850052885779'
@@ -251,6 +320,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/summoning-sickness-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Metallic
+      metallic: true
     Syringa|Turbo Dork:
       sku: TDK025786_1
       ean: '850052885786'
@@ -258,6 +329,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/syringa
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Metallic
+      metallic: true
     Taro|Turbo Dork:
       sku: TDK025793_1
       ean: '850052885793'
@@ -265,6 +338,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/taro-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Metallic
+      metallic: true
     Tin Star|Turbo Dork:
       sku: TDK025809_1
       ean: '850052885809'
@@ -272,6 +347,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/tin-star-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Metallic
+      metallic: true
     Turbo|Turbo Dork:
       sku: TDK025816_1
       ean: '850052885816'
@@ -279,6 +356,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/turbo-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Metallic
+      metallic: true
     Two Cents|Turbo Dork:
       sku: TDK025830_1
       ean: '850052885830'
@@ -286,6 +365,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/two-cents-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Metallic
+      metallic: true
   additions:
     - name: 3D Glasses
       set: Turbo Dork
@@ -295,6 +376,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/3d-glasses-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Colorshift
+      metallic: true
     - name: 4D Glasses
       set: Turbo Dork
       productCode: TDK015069_1
@@ -303,6 +386,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/4d-glasses-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Colorshift
+      metallic: true
     - name: Afterburner
       set: Turbo Dork
       productCode: TDK015083_1
@@ -311,6 +396,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/afterburner-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Colorshift
+      metallic: true
     - name: Blue Raspberry
       set: Turbo Dork
       productCode: TDK015137_1
@@ -319,6 +406,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/blue-raspberry-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Colorshift
+      metallic: true
     - name: Bubblegum Crisis
       set: Turbo Dork
       productCode: TDK015175_1
@@ -327,6 +416,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/bubblegum-crisis-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Colorshift
+      metallic: true
     - name: Cloud Nine
       set: Turbo Dork
       productCode: TDK015199_1
@@ -335,6 +426,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/cloud-nine-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Colorshift
+      metallic: true
     - name: Cold Open
       set: Turbo Dork
       productCode: TDK015205_1
@@ -343,6 +436,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/cold-open-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Colorshift
+      metallic: true
     - name: Crystal Cavern
       set: Turbo Dork
       productCode: TDK015229_1
@@ -351,6 +446,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/crystal-cavern-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Colorshift
+      metallic: true
     - name: Cyberia
       set: Turbo Dork
       productCode: TDK015243_1
@@ -359,6 +456,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/cyberia-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Colorshift
+      metallic: true
     - name: Dark Net
       set: Turbo Dork
       productCode: TDK015267_1
@@ -367,6 +466,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/dark-net-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Colorshift
+      metallic: true
     - name: Dark Ritual
       set: Turbo Dork
       productCode: TDK015274_1
@@ -375,6 +476,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/dark-ritual
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Colorshift
+      metallic: true
     - name: Dream On
       set: Turbo Dork
       productCode: TDK015304_1
@@ -383,6 +486,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/dream-on
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Colorshift
+      metallic: true
     - name: Electrum
       set: Turbo Dork
       productCode: TDK015311_1
@@ -391,6 +496,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/electrum-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Colorshift
+      metallic: true
     - name: Fae Wylds
       set: Turbo Dork
       productCode: TDK015328_1
@@ -399,6 +506,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/fae-wylds-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Colorshift
+      metallic: true
     - name: Forrest Flux
       set: Turbo Dork
       productCode: TDK015342_1
@@ -407,6 +516,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/forrest-flux-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Colorshift
+      metallic: true
     - name: Galaxia
       set: Turbo Dork
       productCode: TDK015359_1
@@ -415,6 +526,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/galaxia-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Colorshift
+      metallic: true
     - name: Grave Robber
       set: Turbo Dork
       productCode: TDK015380_1
@@ -423,6 +536,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/grave-robber-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Colorshift
+      metallic: true
     - name: Ground Is Lava
       set: Turbo Dork
       productCode: TDK015397_1
@@ -431,6 +546,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/ground-is-lava-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Colorshift
+      metallic: true
     - name: Hemogoblin
       set: Turbo Dork
       productCode: TDK015403_1
@@ -439,6 +556,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/hemogoblin-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Colorshift
+      metallic: true
     - name: Ice To Never
       set: Turbo Dork
       productCode: TDK015427_1
@@ -447,6 +566,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/ice-to-never-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Colorshift
+      metallic: true
     - name: Laserface
       set: Turbo Dork
       productCode: TDK015434_1
@@ -455,6 +576,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/laserface-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Colorshift
+      metallic: true
     - name: Let Them Eat Cake
       set: Turbo Dork
       productCode: TDK015441_1
@@ -463,6 +586,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/let-them-eat-cake-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Colorshift
+      metallic: true
     - name: Leviathan
       set: Turbo Dork
       productCode: TDK015458_1
@@ -471,6 +596,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/leviathan
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Colorshift
+      metallic: true
     - name: Lunar Eclipse
       set: Turbo Dork
       productCode: TDK015472_1
@@ -479,6 +606,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/lunar-eclipse-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Colorshift
+      metallic: true
     - name: Miami Sunset
       set: Turbo Dork
       productCode: TDK015502_1
@@ -487,6 +616,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/miami-sunset-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Colorshift
+      metallic: true
     - name: Midnight City
       set: Turbo Dork
       productCode: TDK015519_1
@@ -495,6 +626,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/midnight-city
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Colorshift
+      metallic: true
     - name: Molten Mantle
       set: Turbo Dork
       productCode: TDK015526_1
@@ -503,6 +636,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/molten-mantle-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Colorshift
+      metallic: true
     - name: Mother Lode
       set: Turbo Dork
       productCode: TDK015533_1
@@ -511,6 +646,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/mother-lode-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Colorshift
+      metallic: true
     - name: Peacock
       set: Turbo Dork
       productCode: TDK015564_1
@@ -519,6 +656,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/peacock
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Colorshift
+      metallic: true
     - name: Prism Power
       set: Turbo Dork
       productCode: TDK015595_1
@@ -527,6 +666,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/prism-power-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Colorshift
+      metallic: true
     - name: Radium
       set: Turbo Dork
       productCode: TDK015625_1
@@ -535,6 +676,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/radium-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Colorshift
+      metallic: true
     - name: Rainbow Roll
       set: Turbo Dork
       productCode: TDK015632_1
@@ -543,6 +686,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/rainbow-roll-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Colorshift
+      metallic: true
     - name: Romeo / Juliet
       set: Turbo Dork
       productCode: TDK015663_1
@@ -551,6 +696,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/romeo-juliet-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Colorshift
+      metallic: true
     - name: Scarab
       set: Turbo Dork
       productCode: TDK015687_1
@@ -559,6 +706,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/scarab-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Colorshift
+      metallic: true
     - name: Shell Shocked
       set: Turbo Dork
       productCode: TDK015694_1
@@ -567,6 +716,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/shell-shocked-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Colorshift
+      metallic: true
     - name: Shifting Sands
       set: Turbo Dork
       productCode: TDK015700_1
@@ -575,6 +726,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/shifting-sands-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Colorshift
+      metallic: true
     - name: Skyrat
       set: Turbo Dork
       productCode: TDK015731_1
@@ -583,6 +736,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/sky-rat-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Colorshift
+      metallic: true
     - name: Sugar Rush
       set: Turbo Dork
       productCode: TDK015762_1
@@ -591,6 +746,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/sugar-rush-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Colorshift
+      metallic: true
     - name: Twin Sons
       set: Turbo Dork
       productCode: TDK015823_1
@@ -599,6 +756,8 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/twin-sons-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Colorshift
+      metallic: true
     - name: Wavelength
       set: Turbo Dork
       productCode: TDK015847_1
@@ -607,3 +766,5 @@ turbo-dork:
       sourceUrl: https://turbodork.com/products/wave-length-1
       source: mfr-turbodork
       priceUsd: 7.0
+      type: Colorshift
+      metallic: true

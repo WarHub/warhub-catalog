@@ -1,0 +1,201 @@
+using System.Text.RegularExpressions;
+
+namespace WarHub.PaintCatalog.Tool.Configuration;
+
+/// <summary>
+/// What kind of paint each range of each brand is: the paint's <c>type</c>. The table names every
+/// range the archive holds, the plain ones included, so a range that is not in it is a new one, and
+/// a run says so (<see cref="PaintCatalogApp"/>) instead of filing it under a guess unseen.
+///
+/// The vocabulary: <c>Standard</c> (an opaque colour), GW's own shelves <c>Base</c>, <c>Layer</c>,
+/// <c>Dry</c>, <c>Technical</c>; <c>Air</c> (thinned for an airbrush); <c>Spray</c> (an aerosol,
+/// undercoats included: the role says primer); <c>Metallic</c>; <c>Colorshift</c>; <c>Primer</c>;
+/// <c>Varnish</c>; and the paints that let what is under them show: <c>Shade</c> (GW's word) and
+/// <c>Wash</c>, which settle into recesses; <c>Contrast</c>, the one-coat paints every maker names
+/// differently (Contrast, Speedpaint, Xpress Color, Quick Gen, Instant Colors, 1-Step, One-coat,
+/// Dipping Inks); <c>Glaze</c>; <c>Ink</c>; <c>Transparent</c>, a clear tint.
+/// </summary>
+public static partial class RangeTypes
+{
+    private static readonly Dictionary<(string Brand, string Range), string> Table = Build(
+    [
+        ("ak-interactive", "Standard", ["AFV", "AFV (3rd Gen)", "Auxiliary (3rd Gen)", "Color Punch (3rd Gen)", "Figures",
+            "Figures (3rd Gen)", "General", "Intense (3rd Gen)", "Naval", "Pastel (3rd Gen)", "Standard (3rd Gen)"]),
+        ("ak-interactive", "Air", ["Air", "Air (3rd Gen)"]),
+        ("ak-interactive", "Contrast", ["Quick Gen"]),
+        ("ak-interactive", "Ink", ["Ink (3rd Gen)", "Inks"]),
+        ("ak-interactive", "Metallic", ["Metallic (3rd Gen)", "Xtreme Metal"]),
+        ("ak-interactive", "Primer", ["Primer (3rd Gen)"]),
+        ("ak-interactive", "Technical", ["Weathering Effects"]),
+        ("ak-interactive", "Wash", ["Acrylic Wash"]),
+
+        ("ak-real-color", "Standard", ["Real Colors - AFV", "Real Colors - Standard"]),
+        ("ak-real-color", "Air", ["Real Colors - Air"]),
+
+        ("ammo-mig", "Standard", ["Acrylics"]),
+        ("ammo-mig", "Primer", ["Primers"]),
+        ("ammo-mig", "Wash", ["Washes"]),
+
+        ("army-painter", "Standard", ["D&D Nolzur's Marvelous Pigments", "D&D Undead Set", "D&D Underdark Set",
+            "John Blanche Masterclass", "Skin Tones Paint Set", "Warpaints", "Warpaints Fanatic"]),
+        ("army-painter", "Air", ["Warpaints Air"]),
+        ("army-painter", "Contrast", ["Speedpaint Set", "Speedpaint Set 2.0"]),
+        ("army-painter", "Metallic", ["Metallic Colours Paint Set"]),
+        ("army-painter", "Primer", ["D&D Nolzur's Marvelous Pigments Primer"]),
+        ("army-painter", "Spray", ["Warpaints Primer"]), // the Colour Primer cans
+        ("army-painter", "Wash", ["D&D Nolzur's Marvelous Pigments Wash", "Quickshade Washes Set", "Skin Tones Paint Set - Washes",
+            "Warpaints Fanatic Wash", "Warpaints Tone", "Warpaints Wash"]),
+
+        ("citadel-colour", "Base", ["Base", "Foundation"]),
+        ("citadel-colour", "Layer", ["Layer", "Edge"]),
+        ("citadel-colour", "Air", ["Air"]),
+        ("citadel-colour", "Contrast", ["Contrast"]),
+        ("citadel-colour", "Dry", ["Dry"]),
+        ("citadel-colour", "Glaze", ["Glaze"]),
+        ("citadel-colour", "Primer", ["Foundation Primer"]),
+        ("citadel-colour", "Shade", ["Shade"]),
+        ("citadel-colour", "Spray", ["Spray"]),
+        // Tone Pro (Warhammer Colour, 2026): 30 colour groups of five graded tones plus the two
+        // Tech Pro mediums. Not a Base/Layer split -- every pot is the same kind of paint.
+        ("citadel-colour", "Standard", ["Tone Pro"]),
+        ("citadel-colour", "Technical", ["Technical"]),
+        ("citadel-colour", "Wash", ["Foundation Wash"]),
+
+        ("coat-darmes", "Standard", ["Fantasy Range", "Military Range", "World War II Range"]),
+        ("coat-darmes", "Technical", ["Brushscape Range"]),
+        ("coat-darmes", "Wash", ["Fantasy Range - Ink Wash"]),
+
+        ("foundry", "Standard", ["Foundry Paint System"]),
+
+        ("green-stuff-world", "Standard", ["Acrylic Colors", "Blackest Black", "Flexible", "Fluorescent"]),
+        ("green-stuff-world", "Colorshift", ["Chameleon Colorshift Metallic", "Chameleon Spray"]),
+        ("green-stuff-world", "Contrast", ["Dipping Inks"]),
+        ("green-stuff-world", "Dry", ["Dry Brush"]),
+        ("green-stuff-world", "Ink", ["Acrylic Inks", "Intensity Ink"]),
+        ("green-stuff-world", "Metallic", ["Candy Ink Metallic", "Chrome", "Chrome Spray", "Metallic Colors"]),
+        ("green-stuff-world", "Primer", ["Gloss Surface", "Matt Surface", "Primer"]),
+        ("green-stuff-world", "Spray", ["Spray Primer"]),
+        ("green-stuff-world", "Technical", ["Effects", "Liquid Pigments"]),
+        ("green-stuff-world", "Varnish", ["Varnish"]),
+        ("green-stuff-world", "Wash", ["Wash Ink"]),
+
+        ("humbrol", "Standard", ["Humbrol Acrylics - Gloss", "Humbrol Acrylics - Matt", "Humbrol Acrylics - Satin"]),
+        ("humbrol", "Metallic", ["Humbrol Acrylics - Metallics"]),
+        ("humbrol", "Spray", ["Humbrol Aerosol Sprays", "Humbrol Aerosol Sprays - Matt", "Humbrol Aerosol Sprays - Satin"]),
+
+        ("kimera-kolors", "Standard", ["Kimera Kolors Danilo Cartacci Signature Set", "Kimera Kolors Expansion Set 1",
+            "Kimera Kolors Michal Pisarski Signature Set", "Kimera Kolors Pure Pigments"]),
+
+        ("mission-models", "Standard", ["Mission Models"]),
+        ("mission-models", "Primer", ["Mission Models Primer"]),
+
+        ("monument-pro-acryl", "Standard", ["AMP Colors", "Monument Pro Acrylic Paints", "Monument Pro Signature Series"]),
+        ("monument-pro-acryl", "Contrast", ["Pro Acryl 1-Step"]),
+        ("monument-pro-acryl", "Primer", ["Monument Pro Acrylic Primer"]),
+        ("monument-pro-acryl", "Wash", ["Monument Pro Acrylic Wash"]),
+
+        ("mr-hobby", "Standard", ["Acrysion", "Aqueous Hobby Color", "Gundam Color for Builders", "Mr Color", "Mr Color Gundam Color",
+            "Mr Color GX", "Mr Color Lascivus", "Mr Color Modulation Set", "Primary Color Pigments"]),
+        ("mr-hobby", "Metallic", ["Mr Color Super Metallic", "Mr Color Super Metallic 2", "Mr Crystal Color", "Mr Metal Color",
+            "Mr Metallic Color GX"]),
+        ("mr-hobby", "Spray", ["Gundam Color Spray", "Mr Color Spray"]),
+        ("mr-hobby", "Transparent", ["Mr Clear Color GX"]),
+
+        ("p3", "Standard", ["P3 Paints", "Privateer Press Formula P3"]),
+        ("p3", "Wash", ["Privateer Press Formula P3 Wash"]),
+
+        ("reaper", "Standard", ["Master Series Paints Bones", "Master Series Paints Core Colors", "Master Series Paints High Density",
+            "Master Series Paints Pathfinder"]),
+        ("reaper", "Primer", ["Master Series Paints Core Colors Primer"]),
+        ("reaper", "Wash", ["Master Series Paints Core Colors Wash"]),
+
+        ("scale75", "Standard", ["Artist Range", "Drop & Paint", "Fantasy & Games Range", "FX Range", "Scale Color Range",
+            "Scalecolor Floww", "Scalecolor Games", "Warfront Range"]),
+        ("scale75", "Contrast", ["Instant Colors Range"]),
+        ("scale75", "Ink", ["Inktensity Range"]),
+        ("scale75", "Metallic", ["Metal N Alchemy Range"]),
+        ("scale75", "Primer", ["Primers"]),
+        ("scale75", "Technical", ["Soil Works"]),
+
+        ("tamiya", "Standard", ["Acrylics Mini Flat", "Acrylics Mini Gloss", "Lacquer Paint"]),
+        ("tamiya", "Spray", ["Aircraft Spray", "Tamiya Spray"]),
+
+        // Every Turbo Dork colour is a metallic. The maker's own product type tells the ones that
+        // shift colour (the harvest carries it).
+        ("turbo-dork", "Metallic", ["Turbo Dork"]),
+
+        ("two-thin-coats", "Standard", ["Acrylic"]),
+
+        ("vallejo", "Standard", ["Arte Deco", "Arte Deco Colores Fluoresecents", "Auxiliaries", "Game Color", "Mecha Color",
+            "Model Color", "Nocturna Models", "Panzer Aces"]),
+        ("vallejo", "Air", ["Game Air", "Model Air", "Premium Airbrush Color"]),
+        ("vallejo", "Contrast", ["Xpress Color", "Xpress Color Intense"]),
+        ("vallejo", "Metallic", ["Liquid Gold", "Metal Color", "True Metallic Metal"]),
+        ("vallejo", "Primer", ["Surface Primer"]),
+        ("vallejo", "Spray", ["Hobby Paint"]),
+        ("vallejo", "Technical", ["Diorama FX", "Game Color Special FX", "Pigment FX", "Weathering FX"]),
+        ("vallejo", "Wash", ["Game Color Wash", "Wash FX"]),
+
+        ("warcolours", "Standard", ["Layer paints"]),
+        ("warcolours", "Contrast", ["One-coat paints"]),
+        ("warcolours", "Glaze", ["Glazing paints"]),
+        ("warcolours", "Ink", ["Inks for Shading and Glazing"]),
+        ("warcolours", "Metallic", ["Metallic paints"]),
+        ("warcolours", "Primer", ["Paints for undercoating"]),
+        ("warcolours", "Transparent", ["Transparent paints"]),
+    ]);
+
+    /// <summary>The range's type, or null for a range the table does not name. Warhammer Colour reads Citadel Colour's rows: one range, two labels.</summary>
+    public static string? Lookup(string brandSlug, string range) =>
+        Table.GetValueOrDefault((BrandRegistry.IsGw(brandSlug) ? "citadel-colour" : brandSlug, Clean(range).ToUpperInvariant()));
+
+    /// <summary>
+    /// The best guess from a range's own words, for a range the table does not name yet:
+    /// <c>Standard</c> when they say nothing.
+    /// </summary>
+    public static string Guess(string range)
+    {
+        string words = Clean(range);
+        foreach ((Regex pattern, string type) in Guesses)
+        {
+            if (pattern.IsMatch(words))
+                return type;
+        }
+        return "Standard";
+    }
+
+    /// <summary>A range name with single spaces and without the archive's "(discontinued)" mark.</summary>
+    public static string Clean(string range) =>
+        Spaces().Replace(range.Replace("(discontinued)", "", StringComparison.OrdinalIgnoreCase), " ").Trim();
+
+    private static readonly (Regex Pattern, string Type)[] Guesses =
+    [
+        (new(@"\b(sprays?|aerosols?)\b", RegexOptions.IgnoreCase), "Spray"),
+        (new(@"\b(primers?|undercoat(s|ing)?)\b", RegexOptions.IgnoreCase), "Primer"),
+        (new(@"\bvarnish(es)?\b", RegexOptions.IgnoreCase), "Varnish"),
+        (new(@"\b(contrast|speedpaints?|xpress|one-?coat|1-step|dipping)\b", RegexOptions.IgnoreCase), "Contrast"),
+        (new(@"\b(chameleon|colou?rshift|turboshift)\b", RegexOptions.IgnoreCase), "Colorshift"),
+        (new(@"\b(wash(es)?|quickshade|shades?)\b", RegexOptions.IgnoreCase), "Wash"),
+        (new(@"\b(metals?|metallics?|chrome)\b", RegexOptions.IgnoreCase), "Metallic"),
+        (new(@"\binks?\b", RegexOptions.IgnoreCase), "Ink"),
+        (new(@"\bglaz(e|es|ing)\b", RegexOptions.IgnoreCase), "Glaze"),
+        (new(@"\b(transparent|clear)\b", RegexOptions.IgnoreCase), "Transparent"),
+        (new(@"\bair(brush)?\b", RegexOptions.IgnoreCase), "Air"),
+        (new(@"\bdry\b", RegexOptions.IgnoreCase), "Dry"),
+        (new(@"\b(technical|textures?|effects?|fx|weathering|pigments)\b", RegexOptions.IgnoreCase), "Technical"),
+    ];
+
+    private static Dictionary<(string, string), string> Build((string Brand, string Type, string[] Ranges)[] rows)
+    {
+        var table = new Dictionary<(string, string), string>();
+        foreach ((string brand, string type, string[] ranges) in rows)
+        {
+            foreach (string range in ranges)
+                table.Add((brand, range.ToUpperInvariant()), type); // throws on a range listed twice
+        }
+        return table;
+    }
+
+    [GeneratedRegex(@"\s+")]
+    private static partial Regex Spaces();
+}

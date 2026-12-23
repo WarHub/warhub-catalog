@@ -1,278 +1,98 @@
-using WarHub.PaintCatalog.Tool.Models;
+using System.Text.RegularExpressions;
+using WarHub.PaintCatalog.Tool.Configuration;
 
 namespace WarHub.PaintCatalog.Tool.Enrichment;
 
 /// <summary>
-/// Derives paint type from (Brand, Set) classification.
-/// Paint type is the primary category (Base, Layer, Shade, etc.) that powers
-/// search, filtering, and recipe features in the UI.
+/// The kind of paint a colour is: its range's kind (<see cref="RangeTypes"/>), unless the paint's own
+/// name says it is a wash, an ink, a glaze or a clear tint on a shelf of plain colours.
 /// </summary>
-public static class PaintTypeClassifier
+public static partial class PaintTypeClassifier
 {
-    /// <summary>
-    /// Returns a new Paint with the Type field populated based on brand and set.
-    /// </summary>
-    public static Paint Enrich(Paint paint, string brandSlug)
-    {
-        string? type = Classify(brandSlug, paint.Set, paint.Name);
-        if (type is null)
-            return paint;
+    /// <summary>The types that let what is under them show. They are matched only with each other (<see cref="Equivalence.EquivalenceFinder"/>).</summary>
+    public static readonly IReadOnlySet<string> SeeThrough =
+        new HashSet<string>(StringComparer.Ordinal) { "Shade", "Wash", "Contrast", "Glaze", "Ink", "Transparent" };
 
-        return paint with { Type = type };
+    /// <param name="stated">The type the maker itself states for this paint (the harvest), or null.</param>
+    /// <param name="metallic">Whether the paint is a metallic: its name then describes the metal, so `Kraken Ink`, a metallic of Reaper's, is no ink.</param>
+    public static string Classify(string brandSlug, string range, string name, string role, string? stated = null, bool metallic = false)
+    {
+        if (!string.IsNullOrWhiteSpace(stated))
+            return stated;
+        if (range == "John Blanche Masterclass" && MasterclassTypes.TryGetValue(name, out string? listed))
+            return listed;
+        string type = RangeTypes.Lookup(brandSlug, range) ?? RangeTypes.Guess(range);
+        // GW's shelves are its own words for its paints. Foundation was four things, so there the
+        // name does decide.
+        if (BrandRegistry.IsGw(brandSlug) && RangeTypes.Clean(range) != "Foundation")
+            return type;
+        // A can is a can whatever it holds. In a bottle, a primer or varnish sold among the colours,
+        // the washes or the airbrush paints is still a primer or a varnish.
+        if (type == "Spray")
+            return type;
+        if (role == RoleClassifier.Primer)
+            return "Primer";
+        if (role == RoleClassifier.Varnish)
+            return "Varnish";
+        if (role != RoleClassifier.Colour || metallic)
+            return type;
+        // The gloss black under a chrome is sold with the metallics.
+        if (type == "Metallic")
+            return "Standard";
+        return type is "Standard" or "Technical" or "Base" ? TypeByName(brandSlug, name) ?? type : type;
     }
 
     /// <summary>
-    /// Classifies a paint into a type based on brand, set, and name.
-    /// Returns null if no classification can be made.
+    /// Whether the paint is a clear tint, in any range and by any maker's word for one: `Clear Red`,
+    /// `Transparent Blue`, GW's `Calth Blue Clear` and its three gem paints, AMMO's Crystal colours
+    /// (tinted glass), Reaper's tinted glosses, and the smoke of the scale-model makers. `Clear
+    /// Doped Linen` is the colour of an aircraft's linen.
     /// </summary>
-    internal static string? Classify(string brandSlug, string set, string name)
-    {
-        string cleanSet = StripDiscontinued(set);
-
-        // Brand-specific classification first
-        string? result = brandSlug switch
+    public static bool IsClearTint(string brandSlug, string name) =>
+        ClearTint().IsMatch(name) || brandSlug switch
         {
-            "citadel-colour" or "warhammer-colour" => ClassifyCitadel(cleanSet),
-            "vallejo" => ClassifyVallejo(cleanSet),
-            "army-painter" => ClassifyArmyPainter(cleanSet),
-            "ak-interactive" => ClassifyAkInteractive(cleanSet),
-            "ak-real-color" => ClassifyAkRealColor(cleanSet),
-            "scale75" => ClassifyScale75(cleanSet),
-            "monument-pro-acryl" => ClassifyMonument(cleanSet),
-            "kimera-kolors" => ClassifyKimeraKolors(cleanSet),
-            "turbo-dork" => ClassifyTurboDork(cleanSet, name),
-            "reaper" => ClassifyReaper(cleanSet),
-            "p3" => ClassifyP3(cleanSet),
-            "tamiya" => ClassifyTamiya(cleanSet),
-            "humbrol" => ClassifyHumbrol(cleanSet),
-            "coat-darmes" => ClassifyCoatDArmes(cleanSet),
-            "foundry" => ClassifyFoundry(cleanSet),
-            "green-stuff-world" => ClassifyGreenStuffWorld(cleanSet, name),
-            "mr-hobby" => ClassifyMrHobby(cleanSet),
-            "warcolours" => ClassifyWarcolours(cleanSet),
-            "mission-models" => ClassifyMissionModels(cleanSet),
-            "ammo-mig" => ClassifyAmmo(cleanSet),
-            "two-thin-coats" => ClassifyTwoThinCoats(cleanSet, name),
-            _ => null
+            "ammo-mig" => name.StartsWith("Crystal ", StringComparison.OrdinalIgnoreCase),
+            "mr-hobby" or "tamiya" => Smoke().IsMatch(name),
+            _ => FinishClassifier.IsGemPaint(brandSlug, name),
         };
 
-        // Fallback: try generic set name matching
-        return result ?? ClassifyGeneric(cleanSet, name);
-    }
-
-    private static string ClassifyCitadel(string set) => set switch
-    {
-        "Base" => "Base",
-        "Layer" => "Layer",
-        "Shade" => "Shade",
-        "Contrast" => "Contrast",
-        "Dry" => "Dry",
-        "Air" => "Air",
-        "Technical" => "Technical",
-        "Edge" => "Layer",
-        "Spray" => "Spray",
-        "Glaze" => "Glaze",
-        "Foundation" => "Base",
-        // Tone Pro (Warhammer Colour, 2026): 30 colour groups of five graded tones plus the two
-        // Tech Pro mediums. Not a Base/Layer split -- every pot is the same kind of paint.
-        "Tone Pro" => "Standard",
-        _ => "Standard"
-    };
-
-    private static string ClassifyVallejo(string set) => set switch
-    {
-        "Model Color" => "Standard",
-        "Game Color" => "Standard",
-        "Game Color Special FX" => "Technical",
-        "Model Air" => "Air",
-        "Game Air" => "Air",
-        "Mecha Color" => "Standard",
-        "Metal Color" => "Metallic",
-        "Liquid Gold" => "Metallic",
-        "Panzer Aces" => "Standard",
-        "Xpress Color" => "Contrast",
-        "Surface Primer" => "Primer",
-        "Premium Airbrush Color" => "Air",
-        "Hobby Paint" => "Standard",
-        "Nocturna Models" => "Standard",
-        "Arte Deco" => "Standard",
-        _ => "Standard"
-    };
-
-    private static string ClassifyArmyPainter(string set) => set switch
-    {
-        "Warpaints" => "Standard",
-        "Warpaints Fanatic" => "Standard",
-        "Speedpaint" => "Speedpaint",
-        "Washes" => "Wash",
-        _ => "Standard"
-    };
-
-    private static string ClassifyAkInteractive(string set)
-    {
-        if (set.Contains("Air", StringComparison.OrdinalIgnoreCase))
-            return "Air";
-        if (set.Contains("Primer", StringComparison.OrdinalIgnoreCase))
-            return "Primer";
-        if (set.Contains("Wash", StringComparison.OrdinalIgnoreCase))
-            return "Wash";
-        if (set.Contains("Metallic", StringComparison.OrdinalIgnoreCase))
-            return "Metallic";
-        return "Standard";
-    }
-
-    private static string ClassifyAkRealColor(string set)
-    {
-        if (set.Contains("Air", StringComparison.OrdinalIgnoreCase))
-            return "Air";
-        return "Standard";
-    }
-
-    private static string ClassifyScale75(string set)
-    {
-        if (set.Contains("Metal", StringComparison.OrdinalIgnoreCase))
-            return "Metallic";
-        if (set.Contains("Ink", StringComparison.OrdinalIgnoreCase))
-            return "Wash";
-        return "Standard";
-    }
-
-    private static string ClassifyMonument(string set)
-    {
-        if (set.Contains("Dark", StringComparison.OrdinalIgnoreCase) ||
-            set.Contains("Bold Titanium White", StringComparison.OrdinalIgnoreCase))
-            return "Standard";
-        return "Standard";
-    }
-
-    private static string ClassifyKimeraKolors(string set) => "Standard";
-
-    private static string ClassifyTurboDork(string set, string name)
-    {
-        if (set.Contains("Metallic", StringComparison.OrdinalIgnoreCase))
-            return "Metallic";
-        if (set.Contains("Turboshift", StringComparison.OrdinalIgnoreCase))
-            return "Colorshift";
-        if (set.Contains("Flourish", StringComparison.OrdinalIgnoreCase))
-            return "Colorshift";
-        if (set.Contains("Ground", StringComparison.OrdinalIgnoreCase))
-            return "Technical";
-        return "Standard";
-    }
-
-    private static string ClassifyReaper(string set) => "Standard";
-
-    private static string ClassifyP3(string set)
-    {
-        if (set.Contains("Wash", StringComparison.OrdinalIgnoreCase))
-            return "Wash";
-        if (set.Contains("Ink", StringComparison.OrdinalIgnoreCase))
-            return "Wash";
-        return "Standard";
-    }
-
-    private static string ClassifyTamiya(string set)
-    {
-        if (set.Contains("Spray", StringComparison.OrdinalIgnoreCase))
-            return "Spray";
-        return "Standard";
-    }
-
-    private static string ClassifyHumbrol(string set) => "Standard";
-
-    private static string ClassifyCoatDArmes(string set)
-    {
-        if (set.Contains("Wash", StringComparison.OrdinalIgnoreCase) ||
-            set.Contains("Ink", StringComparison.OrdinalIgnoreCase))
-            return "Wash";
-        return "Standard";
-    }
-
-    private static string ClassifyFoundry(string set) => "Standard";
-
-    private static string ClassifyGreenStuffWorld(string set, string name)
-    {
-        if (set.Contains("Metallic", StringComparison.OrdinalIgnoreCase))
-            return "Metallic";
-        if (set.Contains("Wash", StringComparison.OrdinalIgnoreCase) ||
-            set.Contains("Ink", StringComparison.OrdinalIgnoreCase))
-            return "Wash";
-        if (set.Contains("Colorshift", StringComparison.OrdinalIgnoreCase) ||
-            set.Contains("Chameleon", StringComparison.OrdinalIgnoreCase))
-            return "Colorshift";
-        return "Standard";
-    }
-
-    private static string ClassifyMrHobby(string set) => "Standard";
-
-    private static string ClassifyWarcolours(string set)
-    {
-        if (set.Contains("Metallic", StringComparison.OrdinalIgnoreCase))
-            return "Metallic";
-        return "Standard";
-    }
-
-    private static string ClassifyMissionModels(string set) => "Standard";
-
-    private static string ClassifyAmmo(string set)
-    {
-        if (set.Contains("Wash", StringComparison.OrdinalIgnoreCase))
-            return "Wash";
-        if (set.Contains("Metallic", StringComparison.OrdinalIgnoreCase))
-            return "Metallic";
-        if (set.Contains("Primer", StringComparison.OrdinalIgnoreCase))
-            return "Primer";
-        return "Standard";
-    }
-
-    private static string ClassifyTwoThinCoats(string set, string name)
-    {
-        if (name.Contains("Wash", StringComparison.OrdinalIgnoreCase))
-            return "Wash";
-        if (name.Contains("Glaze", StringComparison.OrdinalIgnoreCase))
-            return "Glaze";
-        if (set.Contains("Metallic", StringComparison.OrdinalIgnoreCase))
-            return "Metallic";
-        if (set.Contains("Varnish", StringComparison.OrdinalIgnoreCase))
-            return "Varnish";
-        if (set.Contains("Bright", StringComparison.OrdinalIgnoreCase))
-            return "Layer";
-        return "Standard";
-    }
+    private static string? TypeByName(string brandSlug, string name) =>
+        Wash().IsMatch(name) ? "Wash"
+        : Glaze().IsMatch(name) ? "Glaze"
+        : Ink().IsMatch(name) ? "Ink"
+        : IsClearTint(brandSlug, name) ? "Transparent"
+        : null;
 
     /// <summary>
-    /// Generic fallback classification based on common set/name patterns.
+    /// Army Painter's four John Blanche sets mix kinds under one label, and the bottles' names do not
+    /// tell which is which (`Grimdark Shadow` is a wash, `Bloodmoon Red` a Speedpaint). The rest of
+    /// each set is plain colour, or a metallic by name. From the contents Miniature Market lists for
+    /// volumes 1 to 4 (TAPWP8079, TAPWP8080, TAPWP8109, TAPWP8110), read on 2026-12-23.
     /// </summary>
-    private static string? ClassifyGeneric(string set, string name)
+    private static readonly Dictionary<string, string> MasterclassTypes = new(StringComparer.OrdinalIgnoreCase)
     {
-        string setLower = set.ToLowerInvariant();
-        string nameLower = name.ToLowerInvariant();
+        ["Warm Skin Shade"] = "Wash", ["Grimdark Shadow"] = "Wash", ["Bloodmoon Red"] = "Contrast",
+        ["Voodoo Shade"] = "Wash", ["Turnbull Turquoise"] = "Contrast", ["Grim Rust"] = "Technical",
+        ["Pine Hollow Shade"] = "Wash", ["Nightroot Shade"] = "Wash",
+        ["Grove Hollow Shade"] = "Wash", ["Vineroot Shade"] = "Wash",
+    };
 
-        if (setLower.Contains("wash") || setLower.Contains("shade"))
-            return "Wash";
-        if (setLower.Contains("contrast") || setLower.Contains("speed") || setLower.Contains("xpress"))
-            return "Contrast";
-        if (setLower.Contains("air"))
-            return "Air";
-        if (setLower.Contains("spray") || setLower.Contains("primer"))
-            return "Primer";
-        if (setLower.Contains("technical") || setLower.Contains("texture") || setLower.Contains("effect"))
-            return "Technical";
-        if (setLower.Contains("metallic") || setLower.Contains("metal color"))
-            return "Metallic";
-        if (setLower.Contains("ink"))
-            return "Wash";
-        if (setLower.Contains("glaze"))
-            return "Glaze";
-        if (setLower.Contains("dry"))
-            return "Dry";
+    /// <summary>`Black Wash`, `Wash For Wood`, `Leather &amp; Metal Washes Shade`, and AK's enamel filters (`Neutral Grey Filter`), washes thinned further.</summary>
+    [GeneratedRegex(@"\b(wash(es)?|filter)\b", RegexOptions.IgnoreCase)]
+    private static partial Regex Wash();
 
-        return null;
-    }
+    [GeneratedRegex(@"\bglaze$", RegexOptions.IgnoreCase)]
+    private static partial Regex Glaze();
 
-    private static string StripDiscontinued(string set)
-    {
-        int idx = set.IndexOf("(discontinued)", StringComparison.OrdinalIgnoreCase);
-        return idx >= 0 ? set[..idx].Trim() : set;
-    }
+    [GeneratedRegex(@"\bink$", RegexOptions.IgnoreCase)]
+    private static partial Regex Ink();
+
+    [GeneratedRegex(
+        @"^transparent\s|^(deep\s+)?clear\s+(pale\s+)?(black|blue|brown|gold|green|magenta|orange|pink|purple|red|silver|smoke|violet|yellow)$" +
+        @"|\b(blue|green|orange|purple|red|yellow)\s+clear$|^deathshroud clear$|^tinted\s+\w+\s+gloss$",
+        RegexOptions.IgnoreCase)]
+    private static partial Regex ClearTint();
+
+    [GeneratedRegex(@"^smoke(\s+(gr[ae]y|blue))?$", RegexOptions.IgnoreCase)]
+    private static partial Regex Smoke();
 }

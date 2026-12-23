@@ -47,6 +47,10 @@ public static class HarvestApplier
         public string? Sku { get; set; }
         public string? SourceUrl { get; set; }
         public string? Source { get; set; }
+        /// <summary>The kind of paint the maker's own shop files this one under, where it says so (<see cref="PaintKinds"/>).</summary>
+        public string? Type { get; set; }
+        /// <summary>Whether the maker says this is a metallic; absent when it says neither.</summary>
+        public bool? Metallic { get; set; }
     }
 
     public sealed class HarvestAddition
@@ -62,6 +66,10 @@ public static class HarvestApplier
         public decimal? PriceCad { get; set; }
         public string? SourceUrl { get; set; }
         public string? Source { get; set; }
+        /// <inheritdoc cref="HarvestEntry.Type"/>
+        public string? Type { get; set; }
+        /// <inheritdoc cref="HarvestEntry.Metallic"/>
+        public bool? Metallic { get; set; }
     }
 
     public sealed class BrandHarvest
@@ -152,6 +160,53 @@ public static class HarvestApplier
         }
 
         return result;
+    }
+
+    /// <summary>What a brand's harvest says its paints are, looked up by archived record.</summary>
+    public sealed class StatedKinds
+    {
+        private readonly Dictionary<PaintRecord, (string? Type, bool? Metallic)> _kinds = new(ReferenceEqualityComparer.Instance);
+
+        internal void Add(PaintRecord record, string? type, bool? metallic)
+        {
+            if (!string.IsNullOrWhiteSpace(type) || metallic is not null)
+                _kinds[record] = (type, metallic);
+        }
+
+        public (string? Type, bool? Metallic) Of(PaintRecord record) => _kinds.GetValueOrDefault(record);
+    }
+
+    /// <summary>
+    /// The kinds the harvest states for <paramref name="records"/>: an addition's for the record
+    /// with its name, set and code, an enrich entry's for the one record its key names. A key two
+    /// records answer to is settled by the entry's sku, as in <see cref="ApplyEnrichment"/>, and left
+    /// alone when that does not settle it.
+    /// </summary>
+    public static StatedKinds StatedKindsOf(
+        string brandSlug, IReadOnlyList<PaintRecord> records, IReadOnlyDictionary<string, BrandHarvest> harvests)
+    {
+        var stated = new StatedKinds();
+        if (!harvests.TryGetValue(brandSlug, out BrandHarvest? harvest))
+            return stated;
+
+        ILookup<string, PaintRecord> byKey = records.ToLookup(r => $"{r.Name}|{r.Details.Set}", StringComparer.OrdinalIgnoreCase);
+        foreach ((string key, HarvestEntry entry) in harvest.Enrich ?? [])
+        {
+            List<PaintRecord> named = [.. byKey[key]];
+            if (named.Count > 1)
+                named = [.. named.Where(r => IsCode(r, entry.Sku))];
+            if (named.Count == 1)
+                stated.Add(named[0], entry.Type, entry.Metallic);
+        }
+        foreach (HarvestAddition addition in harvest.Additions ?? [])
+        {
+            foreach (PaintRecord record in byKey[$"{addition.Name}|{addition.Set}"].Where(r => IsCode(r, addition.ProductCode)))
+                stated.Add(record, addition.Type, addition.Metallic);
+        }
+        return stated;
+
+        static bool IsCode(PaintRecord record, string? code) =>
+            string.Equals(record.ProductCode ?? "", code ?? "", StringComparison.OrdinalIgnoreCase);
     }
 
     /// <summary>
