@@ -160,13 +160,14 @@ carries no meaning.
    sticky PR (`catalog/acquisition`) with the combined health report, coverage table, and any
    confirmed-EAN guard findings. It supersedes the legacy `product-catalog-update.yml` /
    `product-catalog-enrich.yml` generation workflows. The health report carries a per-source
-   `status` (`ok` / `rate-limited` / `ERROR` / `CONTRACT VIOLATION`), so a throttled source is
-   distinguishable at a glance from a genuine failure: GitHub-runner IPs are routinely
-   rate-limited (HTTP 429, or a Cloudflare 403) by Shopify/Cloudflare, so a source whose only
-   failure is upstream rate-limiting is recorded as `rate-limited` and the run exits **degraded**
-   (a distinct exit code the workflow treats as success-with-annotation) rather than failing —
-   a throttled night keeps its cursor intact and converges next run, and no longer paints the
-   job red or hides real failures (which still fail the run loudly). Every nightly run does full
+   `status` (`ok` / `rate-limited` / `blocked` / `ERROR` / `CONTRACT VIOLATION`), so a throttled
+   source is distinguishable at a glance from a genuine failure. GitHub-runner IPs are routinely
+   rate-limited by Shopify/Cloudflare: the client waits as long as the site asks, within a limit,
+   and a source still refused after that is recorded as `rate-limited`. One that answers with an
+   anti-bot challenge page is recorded as `blocked`; no later run gets past that, and the bot does
+   not try to. Both rows say when the source was last read, and both make the run exit **degraded**
+   (a distinct exit code the workflow treats as success-with-annotation) rather than fail: the
+   source keeps its evidence and cursor, and real failures still fail the run loudly. Every nightly run does full
    (cheap) enumeration plus budgeted detail fetches with persistent per-source cursors, converging
    to full coverage across nights; the weekly sweep additionally runs two source kinds that are too
    slow/quota-limited for nightly cadence: **archive mining** (`arc-*` sources, e.g. Wayback

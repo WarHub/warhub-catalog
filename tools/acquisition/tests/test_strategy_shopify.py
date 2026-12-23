@@ -506,6 +506,39 @@ def test_detail_fetch_error_on_stale_refresh_preserves_previously_known_ean() ->
     assert result.full_sweep is False
 
 
+def test_a_throttled_store_ends_the_detail_queue_and_loses_no_ean() -> None:
+    """Once the client gives up on a 429, asking for the next product is asking the same store too
+    soon. The rest of the queue is left for the next run, exactly as the budget leaves its tail:
+    still pending, still observed, and every barcode already confirmed is kept."""
+    details: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/products.json":
+            page = two_known_products_page() if request.url.params.get("page") == "1" else {"products": []}
+            return httpx.Response(200, json=page)
+        details.append(request.url.path)
+        return httpx.Response(429, headers={"Retry-After": "3600"})
+
+    client = PoliteClient(
+        "https://store.warlordgames.com", transport=httpx.MockTransport(handler), sleep=lambda s: None
+    )
+    known = {
+        handle: {"updatedAt": "2020-01-01T00:00:00+00:00", "ean": ean}
+        for handle, ean in (("alpha", "5060917997751"), ("bravo", "5060572509764"))
+    }
+    result = shopify_strategy(descriptor(), client, {"updated_at": known}, context(warlord_taxonomy()))
+
+    assert len(details) == 1
+    assert result.stats["detail_fetch_errors"] == 1
+    assert result.stats["details_throttled"] == 1
+    assert {o.key.rsplit(":", 1)[1]: o.ean for o in result.observations} == {
+        "alpha": "5060917997751", "bravo": "5060572509764",
+    }
+    assert result.cursor["updated_at"] == known
+    assert result.cursor["pending_details"] == ["alpha", "bravo"]
+    assert result.full_sweep is False
+
+
 def _quiet_product(handle: str = "quiet", updated_at: str = "2026-07-01T00:00:00+00:00") -> dict:
     return {
         "id": 1,

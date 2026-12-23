@@ -1,5 +1,6 @@
 """Acquisition health report: per-source table + unmapped/skipped rollups (markdown)."""
 from dataclasses import dataclass
+from datetime import date
 
 from warhub_acquisition.acquire.runner import SourceHealth
 
@@ -42,11 +43,28 @@ class SourceRateLimited:
     reported as DEGRADED (a distinct exit code the workflow treats as success-with-annotation),
     not broken -- so a throttled night no longer paints the whole job red and hides real failures.
     Rendered with a `rate-limited` status so the sticky PR surfaces it at a glance.
+
+    `blocked` is the same tolerance for a different fact: the site answered with an anti-bot
+    challenge page, which no later run gets past. It is rendered as `blocked`, not `rate-limited`.
+
+    `last_read` is the newest `lastSeen` in the source's committed evidence. It is shown because one
+    unread night means nothing and a hundred of them mean the source has stopped: ret-goblingaming
+    was last read on 2026-08-25, and four months on its row still read like a first bad night.
     """
 
     source_id: str
     status: int | None
     message: str
+    blocked: bool = False
+    last_read: str | None = None
+
+
+def describe_last_read(last_read: str | None, run_date: str) -> str:
+    """`last read 2026-08-25, 119 days ago`, or `never read` for a source with no evidence."""
+    if not last_read:
+        return "never read"
+    days = (date.fromisoformat(run_date) - date.fromisoformat(last_read)).days
+    return f"last read {last_read}, {days} day{'' if days == 1 else 's'} ago"
 
 
 def build_health_report(
@@ -55,6 +73,7 @@ def build_health_report(
     errors: list[SourceError],
     rate_limited: list[SourceRateLimited],
     skipped: list[str],
+    run_date: str,
 ) -> str:
     lines = [
         "## Acquisition health",
@@ -84,9 +103,9 @@ def build_health_report(
         )
     for limited in rate_limited:
         detail = f"HTTP {limited.status}: {limited.message}" if limited.status is not None else limited.message
-        rows.append(
-            (limited.source_id, f"| {limited.source_id} | rate-limited |  |  |  | {detail} |")
-        )
+        detail += f"; {describe_last_read(limited.last_read, run_date)}"
+        status = "blocked" if limited.blocked else "rate-limited"
+        rows.append((limited.source_id, f"| {limited.source_id} | {status} |  |  |  | {detail} |"))
     for _, row in sorted(rows, key=lambda r: r[0]):
         lines.append(row)
 
