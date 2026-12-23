@@ -1,26 +1,24 @@
-"""Sitemap + structured-data PAINTS strategy (Green Stuff World): PrestaShop 1.7
-manufacturer-store harvest driven by the shop's own language sitemap.
+"""Sitemap + structured-data PAINTS strategy (Green Stuff World): a manufacturer-store harvest driven
+by the shop's own language sitemap.
 
 Registered as `STRATEGIES["sitemap-sd-paints"]`. Derived from sitemap_sd.py's enumeration (its
 sitemap fetch/parse helpers are imported, not duplicated) but this is a `mfr-*` paints source,
 not a retailer EAN-enricher, so almost every other posture flips (full-population claim,
 pinned manufacturer, rich per-page fields, mr_hobby-style detail-queue cursor):
 
-**Enumeration** (every run, cheap): `scope.sitemaps` lists explicit sitemap URLs --
-greenstuffworld.com publishes one single-`urlset` sitemap per shop language
-(`/1_en_0_sitemap.xml`: 2.8 MB, 3,929 locs of which 3,370 are product URLs, CDATA-wrapped;
-live-verified 2026-07-24). `sitemap_sd._enumerate_urls` handles it verbatim: stdlib
-ElementTree folds CDATA into `.text`, and `_parse_sitemap_locs` iterates depth-2 children
-only, so the `<image:image><image:loc>` blocks nested one level deeper are never mistaken for
+**Enumeration** (every run, cheap): `scope.sitemaps` lists explicit sitemap URLs. Since the shop was
+rebuilt (some time after 2026-07-24) it has one file per language for products and others for
+categories and the blog. `sitemap_sd._enumerate_urls` handles it verbatim: `_parse_sitemap_locs`
+iterates depth-2 children only, so the `<image:image><image:loc>` blocks one level deeper and the
+`<xhtml:link>` translations are never mistaken for
 page locs. A sitemap-level `FetchError` propagates (enumeration failures are fatal, only
 per-page detail fetches are error-tolerant -- same convention as every other strategy).
 `scope.urlInclude` (regex, `re.search`) narrows to the paint category slugs; surviving URLs
-must then parse as PrestaShop product URLs (`.../{category-slug}/{id}-{slug}.html`, the id
-being PrestaShop's `id_product` -- the stable local key). Filter-passing URLs without that
+must then parse as product URLs (`.../{category-slug}/{id}-{slug}.html`, the id being the shop's own
+number for the product -- the stable local key, which the rebuilt shop kept). Filter-passing URLs without that
 shape (e.g. the `/en/122-acrylic-paints` category landing page under a loose filter) count
 `skipped_non_product` and are never fetched. The category slug in the URL feeds
-`hints.categorySlug` (the sitemap is the only place it appears; product-page microdata has no
-category field).
+`hints.categorySlug`.
 
 **Budgeted detail fetches, cursor discipline** (same shape as mr_hobby.py / shopify_paints.py;
 a sitemap `<loc>` carries no product fields at all, so unlike those strategies an id with no
@@ -28,7 +26,8 @@ fetched detail yet contributes NO observation -- there is no bulk-listing tier t
 on):
 
     {"details": {"<id>": {"name": ..., "reference": ..., "mpn": ..., "ean": ...,
-                          "priceEur": ..., "imageUrl": ..., "availability": ...}  # parsed OK
+                          "priceEur": ..., "imageUrl": ..., "availability": ...,
+                          "ml": ...}                                  # parsed OK
                          | {"detailMisses": <n>}},                # page fetched, not parseable
      "pending_details": ["<id>", ...]}
 
@@ -40,36 +39,31 @@ staying pending, so a dead loc can never pin `full_sweep` False forever. Any oth
 `FetchError` keeps the id pending (transient; retried next run, never counted against the
 cap). Ids that drop out of the filtered sitemap are pruned from the cursor.
 
-**Extraction is Product-scoped microdata** (all shapes live-verified 2026-07-24 on
-greenstuffworld.com product pages; the site emits NO JSON-LD Product node): the page is sliced
-from its `itemtype="https://schema.org/Product"` match onward before any `itemprop` lookup,
-because the breadcrumb block ABOVE it carries its own `itemprop="name"` entries ("Home",
-"Paint", ...) that a whole-page first-match lookup would return instead of the product name.
-Within the slice:
+**A product page states** (read live on 2026-12-23), in its JSON-LD `Product` node:
 
-- name: the `<h1 ... itemprop="name">` product title (fallback: first `itemprop="name"`).
-- reference: `itemprop="sku"` -- GSW's internal reference, the EAN with an `ES` suffix
-  (`8435646505800ES`), NOT the printed paint number.
-- mpn: `<meta itemprop="mpn">` -- the TRUE paint number (`3220`). Observation.sku = mpn when
-  present, else the reference; the reference rides along in `hints.reference` when it differs.
-- ean: `itemprop="gtin13"` digits (GS1 prefixes 8435646/8436574).
-- priceEur: `itemprop="price"` content (the current selling price -- a pre-rounding decimal
-  like `2.592` when discounted), recorded ONLY when `itemprop="priceCurrency"` confirms EUR
-  (guards against a geo/currency-module drift silently landing non-euro numbers in priceEur).
-- availability: the `<link itemprop="availability" href="https://schema.org/InStock"/>` HREF
-  (a link/href shape extract.py's content/text helper cannot see), normalized to snake_case
-  (`in_stock` / `out_of_stock` / ...), matching the shopify strategies' vocabulary.
-- imageUrl: the `js-qv-product-cover` cover `<img src>`.
+- name, and gtin: the barcode.
+- sku: GSW's internal reference, the barcode with an `ES` suffix (`8435646505800ES`), NOT the printed
+  paint number.
+- offers.price: the current selling price, recorded ONLY when priceCurrency is EUR.
+- offers.availability: a schema.org URL, normalized to snake_case (`in_stock` / `out_of_stock` / ...),
+  matching the shopify strategies' vocabulary.
+- image: the pictures, the cover first.
 
-`hints`: category="paint", categorySlug from the URL, ml parsed off the NAME ("Dipping ink
-60 ml - PAPYRUS DIP" -> 60; volume appears nowhere else structured), reference as above. A
-fetched page with no Product block or no extractable name is a parse miss (counts toward
+And beside it, in the page's own text:
+
+- `Code: 3220`, the TRUE paint number. Observation.sku = that when present, else the reference; the
+  reference rides along in `hints.reference` when it differs.
+- `Content: 1x Acrylic Paint 17ml`, at the end of the description: how much is in one, for the titles
+  that do not say.
+
+`hints`: category="paint", categorySlug from the URL, ml from the name ("Dipping ink 60 ml - PAPYRUS
+DIP" -> 60) or else from the description, reference as above. A fetched page with no Product node
+or no name is a parse miss (counts toward
 DETAIL_MISS_CAP); missing individual fields on an otherwise-parsed page are just absent (the
 descriptor's requiredFieldRates make systemic drift loud).
 
 **Manufacturer is pinned** via `scope.manufacturer` through the taxonomy (same mechanism as
-mr_hobby) -- this is the manufacturer's own store, and the on-page brand microdata is
-deliberately ignored (attribution must not depend on a theme block). An unresolvable pinned
+mr_hobby) -- this is the manufacturer's own store. An unresolvable pinned
 vendor observes nothing and lets minCount fail the run loudly.
 
 **full_sweep** is True exactly when the detail queue is drained (nothing pending) -- unlike
@@ -77,106 +71,96 @@ sitemap_sd.py's hard-coded False: absence from the MANUFACTURER'S OWN sitemap is
 discontinuation signal, so mark_missed may fire once every enumerated id has been fetched (or
 capped out). Budget-starved runs leave ids pending and therefore never claim a sweep.
 """
+import html
 import re
 from urllib.parse import urlsplit
 
 from warhub_acquisition.acquire.client import FetchError, PoliteClient
-from warhub_acquisition.acquire.extract import (
-    _PRODUCT_ITEMTYPE_RE,
-    _clean,
-    _digits,
-    _microdata_value,
-)
+from warhub_acquisition.acquire.extract import _clean, _digits, product_node
 from warhub_acquisition.acquire.runner import STRATEGIES, AcquireContext, StrategyResult
 from warhub_acquisition.acquire.strategies.sitemap_sd import _enumerate_urls
 from warhub_acquisition.models.descriptor import SourceDescriptor
 from warhub_acquisition.models.observation import Observation
 
-EXTRACTOR = "sitemap-sd-paints@1"
+EXTRACTOR = "sitemap-sd-paints@2"
 
 # Same rationale as mr_hobby.py/shopify.py: after this many successful fetches that yielded no
 # parseable Product block, stop re-queuing the page (markup drift on one page must not pin the
 # source below full_sweep forever). Fetch ERRORS deliberately don't count -- they stay queued.
 DETAIL_MISS_CAP = 3
 
-# PrestaShop 1.7 friendly product URL: /{lang}/{category-slug}/{id_product}-{slug}.html.
+# Product URL: /{lang}/{category-slug}/{id_product}-{slug}.html.
 # Anchored on the last two path segments so any language prefix works.
 _PRODUCT_URL_RE = re.compile(r"/([^/]+)/(\d+)-[^/]+\.html$")
 
-_H1_NAME_RE = re.compile(r'<h1[^>]*itemprop="name"[^>]*>\s*(.*?)\s*</h1>', re.S)
-_COVER_IMG_RE = re.compile(r'<img[^>]*class="[^"]*js-qv-product-cover[^"]*"[^>]*\bsrc="([^"]+)"')
-# PrestaShop emits availability as <link itemprop="availability" href="https://schema.org/InStock"/>
-# -- an href value, which extract._microdata_value (content= / element-text shapes) cannot see.
-_AVAILABILITY_RE = re.compile(r'itemprop="availability"[^>]*\bhref="([^"]*)"')
+_CODE_RE = re.compile(r"<span[^>]*>\s*Code:\s*</span>\s*<span[^>]*>\s*([^<\s]+)")
+_DESCRIPTION_RE = re.compile(r'<div class="prose prose-product">(.*?)</div>', re.S)
+# "Content: 1x Acrylic Paint 17ml", "1 bottle of 30ml", "Contains 30ml": one of it, and how much. A set
+# ("Contents: 8x 17ml") says something else.
+_CONTENT_RE = re.compile(r"\b(?:Contents?|Contains)\b\s*:?\s*(?:1\s*x?\b)?[^\d.]{0,40}?(\d+(?:[.,]\d+)?)\s*ml\b", re.I)
 # Volume off the product NAME: "Dipping ink 60 ml - PAPYRUS DIP" / "Dipping ink 17 ml - ...".
 # Word-bounded so a name like "17ml" (no space) still parses but "html" never does.
 _ML_RE = re.compile(r"\b(\d+(?:[.,]\d+)?)\s*ml\b", re.I)
 
 
-def _availability(product_html: str) -> str | None:
+def _availability(url: object) -> str | None:
     """schema.org availability URL tail -> the shopify strategies' snake_case vocabulary
     (InStock -> in_stock, OutOfStock -> out_of_stock, PreOrder -> pre_order, ...)."""
-    match = _AVAILABILITY_RE.search(product_html)
-    if match is None:
-        return None
-    tail = match.group(1).rstrip("/").rsplit("/", 1)[-1].strip()
-    if not tail:
-        return None
-    return re.sub(r"(?<!^)(?=[A-Z])", "_", tail).lower()
+    tail = str(url or "").rstrip("/").rsplit("/", 1)[-1].strip()
+    return re.sub(r"(?<!^)(?=[A-Z])", "_", tail).lower() or None
+
+
+def _number(text: str) -> int | float:
+    value = float(text.replace(",", "."))
+    return int(value) if value.is_integer() else value
 
 
 def _ml(name: str) -> int | float | None:
     match = _ML_RE.search(name)
-    if match is None:
+    return _number(match.group(1)) if match else None
+
+
+def _content_ml(page_html: str) -> int | float | None:
+    """How much the description says is in one."""
+    description = _DESCRIPTION_RE.search(page_html)
+    if description is None:
         return None
-    value = float(match.group(1).replace(",", "."))
-    return int(value) if value.is_integer() else value
+    for paragraph in re.split(r"</?(?:p|li|div|br|h\d)\b[^>]*>", description.group(1)):
+        text = html.unescape(re.sub(r"<[^>]+>", "", paragraph))
+        if stated := _CONTENT_RE.search(text):
+            return _number(stated.group(1))
+    return None
 
 
 def _parse_product(page_html: str) -> dict:
-    """Parse a product page's Product-scoped microdata into cursor-cacheable fields.
+    """What a product page states, as cursor-cacheable fields.
 
-    Empty dict = parse miss (no Product itemtype block, or one with no extractable name) --
-    counted against DETAIL_MISS_CAP by the caller. Field keys appear only when found.
+    Empty dict = parse miss (no Product node, or one without a name) -- counted against
+    DETAIL_MISS_CAP by the caller. Field keys appear only when found.
     """
-    itemtype = _PRODUCT_ITEMTYPE_RE.search(page_html)
-    if itemtype is None:
+    node = product_node(page_html)
+    if node is None:
         return {}
-    # Everything BELOW the Product itemtype: the breadcrumb's own itemprop="name" entries
-    # ("Home", ...) sit above it and must never win a first-match lookup.
-    block = page_html[itemtype.start() :]
-
-    h1 = _H1_NAME_RE.search(block)
-    name = _clean(re.sub(r"<[^>]+>", " ", h1.group(1))) if h1 else _microdata_value(block, "name")
-    if not name:
-        return {}
-
-    fields: dict[str, object] = {"name": name}
-    reference = _microdata_value(block, "sku")
-    if reference is not None:
-        fields["reference"] = reference
-    mpn = _microdata_value(block, "mpn")
-    if mpn is not None:
-        fields["mpn"] = mpn
-    ean = _digits(_microdata_value(block, "gtin13"))
-    if ean is not None:
-        fields["ean"] = ean
-
-    raw_price = _microdata_value(block, "price")
-    currency = _microdata_value(block, "priceCurrency")
-    if raw_price is not None and currency == "EUR":
-        try:
-            fields["priceEur"] = float(raw_price)
-        except ValueError:
-            pass
-
-    availability = _availability(block)
-    if availability is not None:
-        fields["availability"] = availability
-    cover = _COVER_IMG_RE.search(block)
-    if cover is not None:
-        fields["imageUrl"] = cover.group(1)
-    return fields
+    offer = node.get("offers")
+    offer = offer[0] if isinstance(offer, list) and offer else offer
+    offer = offer if isinstance(offer, dict) else {}
+    images = node.get("image")
+    code = _CODE_RE.search(page_html)
+    try:
+        price = float(offer["price"]) if offer.get("priceCurrency") == "EUR" else None
+    except (KeyError, TypeError, ValueError):
+        price = None
+    fields = {
+        "name": _clean(node.get("name")),
+        "reference": _clean(node.get("sku")),
+        "mpn": html.unescape(code.group(1)) if code else None,
+        "ean": _digits(node.get("gtin13") or node.get("gtin")),
+        "priceEur": price,
+        "availability": _availability(offer.get("availability")),
+        "imageUrl": images[0] if isinstance(images, list) and images else images,
+        "ml": _content_ml(page_html),
+    }
+    return {key: value for key, value in fields.items() if value}
 
 
 def sitemap_sd_paints_strategy(
@@ -307,7 +291,7 @@ def sitemap_sd_paints_strategy(
             "category": "paint",
             "categorySlug": products[product_id]["categorySlug"],
         }
-        ml = _ml(str(name))
+        ml = _ml(str(name)) or detail.get("ml")
         if ml is not None:
             hints["ml"] = ml
             stats["ml_parsed"] += 1

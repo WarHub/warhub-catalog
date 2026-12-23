@@ -113,16 +113,17 @@ class TestTheVolumeIsAName:
         assert module.gsw_clean_name("Dipping ink 60 ml") == "60 ml"
 
     def test_no_set_and_name_collision_over_the_committed_evidence(self):
-        """The 32-collision regression, pinned on the real 477 observations."""
+        """The 32-collision regression, pinned on the real observations."""
         module = _load()
         groups = defaultdict(list)
         for observation in _observations():
             slug = (observation.get("hints") or {}).get("categorySlug") or ""
-            set_name = module.GSW_SET_BY_CATEGORY.get(slug)
-            if set_name is None:
+            line = module.gsw_range(observation)
+            set_name = line.name if line else module.GSW_SET_BY_CATEGORY.get(slug)
+            if set_name is None or module.is_set(observation, "mfr-greenstuffworld"):
                 continue
-            groups[(set_name, module.gsw_clean_name(observation["name"]))].append(
-                str(observation.get("sku") or ""))
+            name = module.gsw_label_name(observation, line) if line else module.gsw_clean_name(observation["name"])
+            groups[(set_name, name)].append(str(observation.get("sku") or ""))
         collisions = {key: skus for key, skus in groups.items() if len(skus) > 1}
         assert collisions == {}, f"{len(collisions)} cleaned-name collisions: {collisions}"
 
@@ -150,6 +151,34 @@ class TestAPrefixIsNeverEatenMidWord:
         assert module.gsw_clean_name("Acrylic Color WONKA VIOLET") == "Wonka Violet"
         assert module.gsw_clean_name("Dry brush paint - ALPHA TURQUOISE 30 ml") == \
             "Alpha Turquoise 30 ml"
+
+
+class TestTheNewerRanges:
+    @pytest.mark.parametrize("title, shelf, expected", [
+        ("Airbrush paint WARCRY GREEN", "airbrush-paint", ("Airbrush Paints", "Warcry Green")),
+        ("Fluorescent Airbrush Paint - YELLOW-ORANGE", "fluorescent-acrylic-paints", ("Airbrush Fluor", "Yellow-Orange")),
+        ("FLUOR Green Panel Liner 40ml", "panel-liner", ("Panel Liner", "Fluor Green")),
+        ("Water soluble patina MOSS 240ml", "water-soluble-patinas", ("Water Soluble Patina", "Moss 240 ml")),
+        ("Textured Paint - Martian - Fluor Red 30ml", "martian-earth-textures", ("Martian Textures", "Fluor Red")),
+        ("Earth Textures - LIGHT EARTH 30ml", "earth-textures", ("Ground Textures", "Light Earth")),
+        ("Earth Textures - LIGHT EARTH 250ml", "earth-textures", ("Ground Textures", "Light Earth 250 ml")),
+        ("Water effect Gel - Deep Blue 250ml", "water-gel", ("Splash Gel", "Water Effect Deep Blue 250 ml")),
+        ("Pigment FLUOR DARK RED", "fluor-pigment", ("Fluor Pigments", "Dark Red")),
+        ("Pigment BLACK STEEL", "weathering-powder-pigments", ("Black Steel Pigments", "Black Steel")),
+        ("Pigment Fixer 30ml", "pigment-fixer", ("Auxiliary", "Pigment Fixer")),
+        ("SPRAY GLOSS Varnish 400ml", "hobby-paint-spray", ("Spray Varnish", "Gloss Varnish")),
+        ("Black Goo 10ml", "effect-paints", ("Slime Effects", "Black Goo")),
+    ])
+    def test_range_and_name_are_the_labels(self, title, shelf, expected):
+        module = _load()
+        row = {"name": title, "hints": {"categorySlug": shelf}}
+        line = module.gsw_range(row)
+        assert (line.name, module.gsw_label_name(row, line)) == expected
+
+    def test_an_older_range_on_a_shared_shelf_is_none_of_them(self):
+        module = _load()
+        for title, shelf in (("Fluor Paint TURQUOISE", "fluorescent-acrylic-paints"), ("Ork Blood", "effect-paints")):
+            assert module.gsw_range({"name": title, "hints": {"categorySlug": shelf}}) is None
 
 
 class TestNoRenameStrandsAnArchiveRecord:

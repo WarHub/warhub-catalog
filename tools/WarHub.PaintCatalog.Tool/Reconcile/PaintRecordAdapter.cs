@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using WarHub.CatalogStore;
 using WarHub.CatalogStore.Reconcile;
 using WarHub.PaintCatalog.Tool.Models;
@@ -18,7 +19,7 @@ namespace WarHub.PaintCatalog.Tool.Reconcile;
 /// reconciled; it decides whether a fresh name may replace an archived one. Not archived, so it
 /// travels beside the records rather than on them. Null for a brand built without a roster.
 /// </param>
-public sealed class PaintRecordAdapter(IReadOnlyDictionary<string, string>? nameSources = null)
+public sealed partial class PaintRecordAdapter(IReadOnlyDictionary<string, string>? nameSources = null)
     : ICatalogRecordAdapter<PaintRecord>
 {
     private const string ReleasePrefix = "release:";
@@ -47,12 +48,18 @@ public sealed class PaintRecordAdapter(IReadOnlyDictionary<string, string>? name
     public string? Url(PaintRecord r) => null;
 
     /// <summary>
-    /// Whether an archived picture was on a site that no longer serves any. A picture is kept when a
-    /// run has none, so a dead link would otherwise stay for good. Vallejo's former site sends every
-    /// one of its pictures to its new shop, which answers 404 (2026-12-23).
+    /// Where an archived picture is now, or null when its site no longer serves any. A picture is kept
+    /// when a run has none, so a dead link would otherwise stay for good. Vallejo's former site sends
+    /// every one of its pictures to its new shop, which answers 404. Green Stuff World's shop answers
+    /// 404 too, and its image server has the picture under the same number (both 2026-12-23).
     /// </summary>
-    private static bool IsGone(string? imageUrl) =>
-        imageUrl?.StartsWith("https://acrylicosvallejo.com/", StringComparison.OrdinalIgnoreCase) == true;
+    private static string? Living(string? imageUrl) =>
+        imageUrl is null || imageUrl.StartsWith("https://acrylicosvallejo.com/", StringComparison.OrdinalIgnoreCase)
+            ? null
+            : FormerGreenStuffWorldPicture().Replace(imageUrl, "https://cdn.greenstuffworld.com/products/originals/$1.jpg");
+
+    [GeneratedRegex(@"^https://www\.greenstuffworld\.com/(\d+)-large_default/.+$", RegexOptions.IgnoreCase)]
+    private static partial Regex FormerGreenStuffWorldPicture();
 
     public PaintRecord Merge(PaintRecord existing, PaintRecord fresh) =>
         string.IsNullOrWhiteSpace(fresh.ReleaseKey) ? MergeClassic(existing, fresh) : MergeRelease(existing, fresh);
@@ -205,7 +212,7 @@ public sealed class PaintRecordAdapter(IReadOnlyDictionary<string, string>? name
             AdditionalEans = Enrichment.BarcodeSet.Union(
                 Pick(fresh.Ean, existing.Ean), existing.AdditionalEans, fresh.AdditionalEans, [existing.Ean])
                 is { Count: > 0 } merged ? [.. merged] : null,
-            ImageUrl = Pick(fresh.ImageUrl, IsGone(existing.ImageUrl) ? null : existing.ImageUrl),
+            ImageUrl = Pick(Living(fresh.ImageUrl), Living(existing.ImageUrl)),
             // Price is EVIDENCE (a harvest bridge / hand override), so it behaves like Ean and ImageUrl:
             // a fresh figure wins, a run that simply carries no price keeps the last known one rather
             // than blanking a record because this run's bridge did not quote it.

@@ -86,6 +86,11 @@ WEIGHT_SOLD_PAINTS = {
     "Foam Primer and Coat - Black 250gr|Primer": 250,
     "Foam Primer and Coat - Grey 250gr|Primer": 250,
 }
+# A mass the maker prints on the pot and not in the title: `Silver` pigment is sold by the 23 g, and
+# its page gives no size, where the other four metal pigments are 30 ml jars.
+WEIGHT_ON_THE_LABEL = {
+    "Silver|Pure Metal Pigments": 23,
+}
 WEIGHT_SOLD_PRODUCTS = {
     "games-workshop/80219999043": 15,
     "games-workshop/99219999043": 15,
@@ -288,14 +293,14 @@ class TestEveryAssertionIsDerivedFromTheRecordsOwnName:
             record = by_key.get(key)
             if record is None:
                 continue  # reported by the test above
-            stated = _mass_g(record["name"])
+            stated = WEIGHT_ON_THE_LABEL.get(key) or _mass_g(record["name"])
             if stated != asserted:
                 wrong.append((key, f"asserts {asserted} g", f"name states {stated}"))
         assert not wrong, f"weight assertions the record's own name does not support: {wrong}"
 
     def test_the_assertions_are_neither_short_nor_long_of_the_population(self):
         """Both directions, because under- and over-reach fail differently and both silently."""
-        assert set(_weight_overrides()) == set(WEIGHT_SOLD_PAINTS), (
+        assert set(_weight_overrides()) == set(WEIGHT_SOLD_PAINTS) | set(WEIGHT_ON_THE_LABEL), (
             "a record whose name states a mass with no `weightG:` keeps publishing an inherited "
             "millilitre figure forever, and a `weightG:` on a record whose name states no mass is "
             "an invented net content"
@@ -333,6 +338,7 @@ class TestTheArchiveIsInOneOfTheTwoLegitimateStates:
         strays = {(brand, _key(r)): details["weightG"] for brand, r in _paint_records()
                   if (details := r.get("details") or {}).get("weightG") is not None
                   and _key(r) not in WEIGHT_SOLD_PAINTS
+                  and WEIGHT_ON_THE_LABEL.get(_key(r)) != details["weightG"]
                   and stated.get((brand, r.get("productCode"))) != details["weightG"]}
         assert not strays, f"records carrying a mass no source states: {strays}"
 

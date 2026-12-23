@@ -1,21 +1,16 @@
-"""Sitemap-sd-paints strategy (Green Stuff World): sitemap filtering, Product-scoped microdata
-extraction (mpn-as-sku, gtin13, EUR price, ml-from-title), budget/cursor/give-up flow.
+"""Sitemap-sd-paints strategy (Green Stuff World): sitemap filtering, extraction from the page's JSON-LD
+and text (code-as-sku, barcode, EUR price, size), budget/cursor/give-up flow.
 
-Fixture provenance: every fixture under fixtures/sitemap_sd_paints/ is REAL markup captured
-live from greenstuffworld.com on 2026-07-24 and trimmed (regions joined with `<!-- trimmed -->`
-markers; values untouched) -- see the recon notes in
-docs/research/2026-07-23-paint-manufacturer-harvest-design.md (Wave 3):
+Every fixture under fixtures/sitemap_sd_paints/ is REAL markup captured live from greenstuffworld.com on
+2026-12-23 and trimmed (regions joined with `<!-- trimmed -->` markers; values untouched):
 
-- `gsw-sitemap-en.xml`: real head + six real `<url>` entries from `1_en_0_sitemap.xml`
-  (CDATA-wrapped locs, `<image:image><image:loc>` children), incl. the `/en/122-acrylic-paints`
-  category landing page and a non-paint rolling-pin product.
-- `gsw-product-1864.html`: Acrylic Color WONKA VIOLET (the known catalog-gap paint; mpn 3220,
-  gtin13 8435646505800, discounted price content 2.592) -- breadcrumb block kept so the
-  "first itemprop=name is 'Home'" trap stays live.
-- `gsw-product-2417.html`: Dipping ink 60 ml - PAPYRUS DIP (mpn 3481, gtin13 8435646508412;
-  the 60 ml and 17 ml papyrus variants are SEPARATE products on this store).
-- `gsw-category-122.html`: real category page -- no schema.org/Product itemtype anywhere (the
-  parse-miss / give-up-cap fixture).
+- `gsw-sitemap-en.xml`: real head + four real `<url>` entries from `1_en_products_0_sitemap.xml`, with
+  their `<image:image><image:loc>` and `<xhtml:link>` children.
+- `gsw-product-1864.html`: Acrylic Color WONKA VIOLET (code 3220). Only the description says 17ml.
+- `gsw-product-2417.html`: Dipping ink 60 ml - PAPYRUS DIP (code 3481; the 60 ml and 17 ml papyrus
+  variants are SEPARATE products on this store).
+- `gsw-product-869.html`: Pigment ANTHRACITE BLACK, "1 bottle of 30ml".
+- `gsw-category-122.html`: a category page -- no Product node (the parse-miss / give-up-cap fixture).
 """
 from pathlib import Path
 
@@ -64,10 +59,7 @@ def descriptor(**extra_scope: object) -> SourceDescriptor:
         baseUrl=BASE,
         scope={
             "manufacturer": "Green Stuff World",
-            "sitemaps": [f"{BASE}/1_en_0_sitemap.xml"],
-            # Deliberately LOOSER than the production descriptor's /\d+- anchored regex: this
-            # also matches the real /en/122-acrylic-paints category landing page, so the
-            # non-product-URL guard is exercised against a real sitemap entry.
+            "sitemaps": [f"{BASE}/1_en_products_0_sitemap.xml"],
             "urlInclude": r"(acrylic-paints|dipping-inks)",
             **extra_scope,
         },
@@ -80,18 +72,29 @@ def context(taxonomy: Taxonomy | None = None, budget: int | None = None) -> Acqu
     )
 
 
+def test_a_category_page_is_not_a_product() -> None:
+    """The shop's old sitemap listed both, and a loose filter may let one through."""
+    listing = load_fixture("gsw-sitemap-en.xml").replace(
+        "https://www.greenstuffworld.com/en/reusable-blue-stuff/2-blue-stuff-mold-4-bars.html</loc>",
+        "https://www.greenstuffworld.com/en/122-acrylic-paints</loc>")
+    result = run(sitemap=listing)
+    assert result.stats["skipped_non_product"] == 1
+    assert result.stats["products_enumerated"] == 2
+
+
 def transport(
     calls: list[str] | None = None,
     drift_details: bool = False,
     not_found: set[str] | None = None,
     wonka_html: str | None = None,
+    sitemap: str | None = None,
 ) -> httpx.MockTransport:
     def handler(request: httpx.Request) -> httpx.Response:
         if calls is not None:
             calls.append(str(request.url))
         path = request.url.path
-        if path == "/1_en_0_sitemap.xml":
-            return httpx.Response(200, text=load_fixture("gsw-sitemap-en.xml"))
+        if path == "/1_en_products_0_sitemap.xml":
+            return httpx.Response(200, text=sitemap or load_fixture("gsw-sitemap-en.xml"))
         if path in (WONKA_PATH, PAPYRUS_PATH):
             product_id = "1864" if path == WONKA_PATH else "2417"
             if not_found is not None and product_id in not_found:
@@ -114,10 +117,11 @@ def run(
     drift_details: bool = False,
     not_found: set[str] | None = None,
     wonka_html: str | None = None,
+    sitemap: str | None = None,
 ):
     client = PoliteClient(
         BASE,
-        transport=transport(calls, drift_details, not_found, wonka_html),
+        transport=transport(calls, drift_details, not_found, wonka_html, sitemap),
         sleep=lambda s: None,
     )
     return sitemap_sd_paints_strategy(descriptor(), client, cursor or {}, context(taxonomy, budget))
@@ -139,38 +143,35 @@ def test_sitemap_filtering_and_product_url_parse() -> None:
     result = run(calls=calls)
 
     assert result.stats["fetched_sitemaps"] == 1  # single urlset, no index nesting
-    # 6 real locs; the <image:loc> CDATA grandchildren must never be collected as page locs.
-    assert result.stats["sitemap_urls_total"] == 6
-    # urlInclude keeps 122-acrylic-paints (category), wonka, papyrus; /en/, /en/best-sales and
-    # the rolling-pin product are excluded before any fetch.
-    assert result.stats["sitemap_urls_filtered"] == 3
-    assert result.stats["skipped_non_product"] == 1  # the category landing page
+    # 4 real locs; the <image:loc> grandchildren must never be collected as page locs.
+    assert result.stats["sitemap_urls_total"] == 4
+    # urlInclude keeps wonka and papyrus; the mould and the rolling pin are excluded before any fetch.
+    assert result.stats["sitemap_urls_filtered"] == 2
     assert result.stats["products_enumerated"] == 2
     # Only the two product pages were fetched beyond the sitemap itself.
     assert {c for c in calls if "sitemap" not in c} == {f"{BASE}{WONKA_PATH}", f"{BASE}{PAPYRUS_PATH}"}
 
 
-# --- Product-scoped microdata extraction --------------------------------------------------------
+# --- Extraction ---------------------------------------------------------------------------------
 
 
 def test_wonka_violet_extraction_mpn_as_sku_and_reference_hint() -> None:
     result = run()
     wonka = observation(result, "1864")
-    # The breadcrumb's first itemprop="name" is "Home" -- the Product-scoped slice must win.
     assert wonka.name == "Acrylic Color WONKA VIOLET"
-    assert wonka.sku == "3220"  # meta itemprop=mpn: the true paint number
-    assert wonka.ean == "8435646505800"  # meta itemprop=gtin13
-    assert wonka.priceEur == 2.592  # discounted pre-rounding content value, EUR-confirmed
-    assert wonka.availability == "in_stock"  # <link itemprop=availability href=.../InStock>
-    assert wonka.imageUrl == f"{BASE}/29144-large_default/acrylic-color-wonka-violet.jpg"
+    assert wonka.sku == "3220"  # "Code:" on the page: the true paint number
+    assert wonka.ean == "8435646505800"
+    assert wonka.priceEur == 2.74
+    assert wonka.availability == "in_stock"
+    assert wonka.imageUrl == "https://cdn.greenstuffworld.com/products/originals/29144.jpg"
     assert wonka.manufacturer == "green-stuff-world"
     assert wonka.url == f"{BASE}{WONKA_PATH}"
-    assert wonka.extractor == "sitemap-sd-paints@1"
+    assert wonka.extractor == "sitemap-sd-paints@2"
     assert wonka.hints["category"] == "paint"
     assert wonka.hints["categorySlug"] == "acrylic-paints"
     # The EAN+'ES' store reference differs from the mpn-derived sku -> rides along in hints.
     assert wonka.hints["reference"] == "8435646505800ES"
-    assert "ml" not in wonka.hints  # no volume in this product name
+    assert wonka.hints["ml"] == 17  # from the description: the name has no volume
 
     assert result.stats["eans_found"] == 2
     assert result.stats["prices_found"] == 2
@@ -183,20 +184,18 @@ def test_papyrus_dip_extraction_parses_ml_from_title() -> None:
     assert papyrus.name == "Dipping ink 60 ml - PAPYRUS DIP"
     assert papyrus.sku == "3481"
     assert papyrus.ean == "8435646508412"
-    assert papyrus.priceEur == 3.7375
+    assert papyrus.priceEur == 3.74
     assert papyrus.hints["categorySlug"] == "dipping-inks"
     assert papyrus.hints["ml"] == 60
     assert papyrus.hints["reference"] == "8435646508412ES"
-    assert result.stats["ml_parsed"] == 1
+    assert result.stats["ml_parsed"] == 2
 
 
-def test_reference_becomes_sku_when_mpn_is_absent() -> None:
-    # Same real page minus its mpn meta -- the store reference is the sku fallback, and the
-    # then-redundant hints.reference disappears.
-    wonka_no_mpn = load_fixture("gsw-product-1864.html").replace(
-        '<meta itemprop="mpn" content="3220" />', ""
-    )
-    result = run(wonka_html=wonka_no_mpn)
+def test_reference_becomes_sku_when_the_code_is_absent() -> None:
+    # Same real page minus its code -- the store reference is the sku fallback, and the then-redundant
+    # hints.reference disappears.
+    wonka_no_code = load_fixture("gsw-product-1864.html").replace("<span>3220</span>", "")
+    result = run(wonka_html=wonka_no_code)
     wonka = observation(result, "1864")
     assert wonka.sku == "8435646505800ES"
     assert "reference" not in wonka.hints
@@ -206,8 +205,7 @@ def test_price_is_dropped_when_currency_is_not_eur() -> None:
     # Guard against a geo/currency-module drift: a non-EUR priceCurrency must never land in
     # priceEur.
     wonka_usd = load_fixture("gsw-product-1864.html").replace(
-        '<meta itemprop="priceCurrency" content="EUR">',
-        '<meta itemprop="priceCurrency" content="USD">',
+        '"priceCurrency":"EUR"', '"priceCurrency":"USD"',
     )
     result = run(wonka_html=wonka_usd)
     assert observation(result, "1864").priceEur is None
@@ -221,12 +219,14 @@ def test_parse_product_unit_availability_and_ml_helpers() -> None:
         "reference": "8435646505800ES",
         "mpn": "3220",
         "ean": "8435646505800",
-        "priceEur": 2.592,
+        "priceEur": 2.74,
         "availability": "in_stock",
-        "imageUrl": f"{BASE}/29144-large_default/acrylic-color-wonka-violet.jpg",
+        "imageUrl": "https://cdn.greenstuffworld.com/products/originals/29144.jpg",
+        "ml": 17,
     }
-    assert _parse_product(load_fixture("gsw-category-122.html")) == {}  # no Product itemtype
-    assert _availability('<link itemprop="availability" href="https://schema.org/OutOfStock"/>') == "out_of_stock"
+    assert _parse_product(load_fixture("gsw-product-869.html"))["ml"] == 30
+    assert _parse_product(load_fixture("gsw-category-122.html")) == {}  # no Product node
+    assert _availability("https://schema.org/OutOfStock") == "out_of_stock"
     assert _ml("Dipping ink 17 ml - Papyrus Dip") == 17
     assert _ml("Chameleon colorshift 52ml") == 52  # no space before the unit
     assert _ml("Acrylic Color FANG WHITE") is None
@@ -264,7 +264,7 @@ def test_cursor_carries_parsed_details_forward_without_refetch() -> None:
     wonka = observation(second, "1864")
     assert wonka.sku == "3220"
     assert wonka.ean == "8435646505800"
-    assert wonka.priceEur == 2.592
+    assert wonka.priceEur == 2.74
     assert wonka.hints["reference"] == "8435646505800ES"
     assert second.full_sweep is True
 
@@ -312,7 +312,7 @@ def test_404_detail_caps_immediately_and_never_blocks_full_sweep() -> None:
 
 def test_transient_fetch_error_stays_pending_and_blocks_full_sweep() -> None:
     def handler(request: httpx.Request) -> httpx.Response:
-        if request.url.path == "/1_en_0_sitemap.xml":
+        if request.url.path == "/1_en_products_0_sitemap.xml":
             return httpx.Response(200, text=load_fixture("gsw-sitemap-en.xml"))
         if request.url.path == WONKA_PATH:
             return httpx.Response(200, text=load_fixture("gsw-product-1864.html"))
@@ -324,6 +324,12 @@ def test_transient_fetch_error_stays_pending_and_blocks_full_sweep() -> None:
     assert result.cursor["pending_details"] == ["2417"]
     assert "2417" not in result.cursor["details"]  # errors never count against the miss cap
     assert result.full_sweep is False
+
+
+def test_a_sets_contents_are_not_the_size_of_one_paint() -> None:
+    page = load_fixture("gsw-product-1864.html")
+    several = page.replace("Content: 1x Acrylic Paint 17ml", "Contents: 8x 17ml")
+    assert several != page and "ml" not in _parse_product(several)
 
 
 def test_give_up_cap_stops_retrying_unparseable_pages() -> None:
@@ -346,9 +352,7 @@ def test_give_up_cap_stops_retrying_unparseable_pages() -> None:
 
 
 def test_unknown_pinned_vendor_fetches_nothing_and_observes_nothing() -> None:
-    # Taxonomy without green-stuff-world: the pinned scope.manufacturer cannot resolve. The
-    # fixture pages DO carry brand microdata ("Green Stuff World") -- it must be ignored
-    # (attribution is pinned via taxonomy, never read off a theme block), so nothing is
+    # Taxonomy without green-stuff-world: the pinned scope.manufacturer cannot resolve, so nothing is
     # fetched and nothing is observed; the descriptor's minCount then fails the run loudly.
     other = Taxonomy(
         {"vallejo": Manufacturer(slug="vallejo", name="Vallejo", vendorNames=["Vallejo"])}

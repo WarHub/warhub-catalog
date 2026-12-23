@@ -73,7 +73,8 @@ public static partial class RangeTypes
 
         ("foundry", "Standard", ["Foundry Paint System"]),
 
-        ("green-stuff-world", "Standard", ["Acrylic Colors", "Blackest Black", "Flexible", "Fluorescent"]),
+        ("green-stuff-world", "Standard", ["Acrylic Colors", "Blackest Black", "Flexible", "Fluorescent", "Opaque Colors"]),
+        ("green-stuff-world", "Air", ["Airbrush Fluor", "Airbrush Paints"]),
         ("green-stuff-world", "Colorshift", ["Chameleon Colorshift Metallic", "Chameleon Spray"]),
         ("green-stuff-world", "Contrast", ["Dipping Inks"]),
         ("green-stuff-world", "Dry", ["Dry Brush"]),
@@ -81,9 +82,11 @@ public static partial class RangeTypes
         ("green-stuff-world", "Metallic", ["Candy Ink Metallic", "Chrome", "Chrome Spray", "Metallic Colors"]),
         ("green-stuff-world", "Primer", ["Gloss Surface", "Matt Surface", "Primer"]),
         ("green-stuff-world", "Spray", ["Spray Primer"]),
-        ("green-stuff-world", "Technical", ["Effects", "Liquid Pigments"]),
-        ("green-stuff-world", "Varnish", ["Varnish"]),
-        ("green-stuff-world", "Wash", ["Wash Ink"]),
+        ("green-stuff-world", "Technical", ["Auxiliary", "Black Steel Pigments", "Crackle Paint", "Effects", "Fluor Pigments", "Glow Pigments",
+            "Ground Textures", "Liquid Pigments", "Martian Textures", "Mud Textures", "Natural Earth Pigments", "Pure Metal Pigments",
+            "Rust Textures", "Slime Effects", "Snow Textures", "Splash Gel", "Splash Mud Textures", "Water Soluble Patina"]),
+        ("green-stuff-world", "Varnish", ["Spray Varnish", "Varnish"]),
+        ("green-stuff-world", "Wash", ["Panel Liner", "Wash Ink"]),
 
         ("humbrol", "Standard", ["Humbrol Acrylics - Gloss", "Humbrol Acrylics - Matt", "Humbrol Acrylics - Satin"]),
         ("humbrol", "Metallic", ["Humbrol Acrylics - Metallics"]),
