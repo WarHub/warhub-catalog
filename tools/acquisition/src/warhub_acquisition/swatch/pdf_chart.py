@@ -114,7 +114,7 @@ def paper_color(image) -> tuple[int, int, int]:
     pixels: list[tuple[int, int, int]] = []
     for box in ((0, 0, m, m), (w - m, 0, w, m), (0, h - m, m, h), (w - m, h - m, w, h)):
         corner = image.crop(box).convert("RGB")
-        pixels.extend(corner.getdata())
+        pixels.extend(corner.get_flattened_data())
     return _median_rgb(pixels)
 
 
@@ -221,7 +221,7 @@ def sample_page(page, page_index: int, spec: ChartSpec, image=None,
         if box[2] - box[0] < 4 or box[3] - box[1] < 4:
             continue
 
-        pixels = list(image.crop(box).getdata())
+        pixels = list(image.crop(box).get_flattened_data())
         rgb = _median_rgb(pixels)
         # Paper guard: a sample indistinguishable from the page background is a label with
         # no chip at the configured offset (chartless mention), not a white paint.

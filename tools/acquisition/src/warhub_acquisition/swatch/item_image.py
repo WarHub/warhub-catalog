@@ -83,7 +83,7 @@ def sample_item(image, code: str, spec: ItemImageSpec) -> tuple[Swatch | None, s
             reasons.append("region too small")
             continue
 
-        pixels = list(rgb_image.crop(box).getdata())
+        pixels = list(rgb_image.crop(box).get_flattened_data())
         rgb = _median_rgb(pixels)
         if spec.reject_backdrop and _distance(rgb, _BACKDROP) < _BACKDROP_DISTANCE:
             reasons.append("backdrop-white")

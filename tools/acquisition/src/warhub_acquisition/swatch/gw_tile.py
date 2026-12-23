@@ -264,19 +264,12 @@ def _work_tile(image, box: tuple[int, int, int, int]):
     return tile.reduce(factor) if factor > 1 else tile
 
 
-def _pixels(image) -> list[Rgb]:
-    # `getdata` is deprecated from Pillow 13 (removed in 14); `get_flattened_data` (12.1+) is the
-    # replacement with the same per-pixel tuples. pyproject allows Pillow >= 10, so fall back.
-    flattened = getattr(image, "get_flattened_data", None)
-    return list(flattened() if flattened is not None else image.getdata())
-
-
 def _crop_pixels(tile, region: tuple[float, float, float, float]) -> list[Rgb]:
     w, h = tile.size
     x0, y0, x1, y1 = region
     box = (round(w * x0), round(h * y0), round(w * x1), round(h * y1))
     box = (box[0], box[1], max(box[2], box[0] + 1), max(box[3], box[1] + 1))
-    return _pixels(tile.crop(box))
+    return list(tile.crop(box).get_flattened_data())
 
 
 def measure_tile(
