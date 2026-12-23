@@ -114,16 +114,15 @@ joins:
   # store publishes exactly one Orlock Gang Tactics Cards page, so there is no second listing the
   # code could belong to.
   'ret-goblingaming:necromunda-orlock-gang-tactics-cards-old': games-workshop/60220599003
-  # THE SAME STORE ALREADY HAS THE OTHER CANDIDATE, ANCHORED BY A BARCODE. `ret-tistaminis:
-  # warhammer-40000-introductory-set` (no suffix) carries ean 5011921199280, which is
-  # 60010199059's own primary, so that page is not in question. This `-1` page is the store's
-  # second listing of the title -- different tags (Orks vs Tyranids), different availability,
-  # different image -- and the remaining candidate is 60010199079. A Shopify `-1` handle is NOT
-  # by itself evidence of a distinct product (a Warlord `-copy` page can be either -- see the note
-  # under `bundles` at the end of this file); what
-  # decides it here is that the first page is already spoken for by a barcode.
-  'ret-tistaminis:warhammer-40000-introductory-set-1': games-workshop/60010199079
-  # Same shape, within radaddel: article 129886 is live in this store's CURRENT generation and
+  # RADADDEL'S SECOND LISTING OF A NAME, TWICE (2026-12-23). Neither row has a barcode or a tagged
+  # code, and each has a twin that has one.
+  #   * Yadu Troops: the other listing is tagged 280899-1271, so this one is the older 280864. Its
+  #     article number, 137595, was entered between those of 280863 and 280868.
+  #   * Intercessor Squad: the other listing (117349) is tagged 99120101309, the 2020 box. This one
+  #     (136820) came with the shop's new arrivals of 2026-12-16, and 99120101496 is the new box.
+  'ret-radaddel:yadu-troops': corvus-belli/280864
+  'ret-radaddel:space-marines-intercessor-squad-1': games-workshop/99120101496
+  # Article 129886 is live in this store's CURRENT generation and
   # already resolves onto 99122701005, so article 136605 is a second, distinct article and the
   # remaining candidate is 99122701019.
   'ret-radaddel:warriors-of-chaos-chaos-knights-1': games-workshop/99122701019
@@ -256,6 +255,24 @@ reassignManufacturer:
 
 # `{observation key: [barcodes to disbelieve]}` -- see Matches.rejectEans in resolve/join.py.
 rejectEans:
+  # --- FIVE LISTINGS WITH ANOTHER PRODUCT'S BARCODE (2026-12-23) -------------------------------
+  # The plastic DM-40 Molot (452010803, listed 2026-12-18) was made from the page of the resin one
+  # (452410807, May 2026) and kept its barcode. 5060917998284 sits among Warlord's numbers for the
+  # summer of 2026, so it is the resin kit's.
+  'mfr-warlord-store:konflikt-47-soviet-bloc-dm-40-molot-medium-walker': ['5060917998284']
+  # The 2026 Old Umbrey battlegroup box is SFIK-KDR386. gamenerdz sells it as "(Revised)" with
+  # 5061060704463, in sequence with its neighbours (384 ...4432, 387 ...4449, 388 ...4487, 389
+  # ...4494). warmachine.gg still shows the 2024 box's number, which is SFIK-KDR210's.
+  'mfr-warmachine:warmachine-khador-old-umbrey-battlegroup-box': ['5060453699959']
+  # Wyrd's Crooligans reprint (WYR2049) carries Miss Tique's number. The Crooligans box is
+  # 813856013274, in one run with WYR2050 to WYR2052.
+  'mfr-wyrd-store:malifaux-classics-crooligans-3-pack': ['812152034051']
+  # Miss Feasance (WYR21331LE, delisted) carries the number before WYR21512's ...531, which is
+  # WYR21513's, Salty Seadevil.
+  'mfr-wyrd-store:miss-feasance': ['812152031524']
+  # The listing's own handle says it: `copy-of-limited-edition-draugr`. The number dates from 2015,
+  # when Miss Anne Thrope was a GenCon exclusive, and WYR21520 is Miss Anne Thrope.
+  'mfr-wyrd-store:copy-of-limited-edition-draugr': ['813856015957']
   # THE MATT VARNISH WITH THE SATIN VARNISH'S BARCODE (2026-12-17). When Warlord's store moved its
   # Army Painter sprays to the maker's barcodes, it put 5713799302716 on Anti-shine Matt Varnish
   # (CP3003). That is CP3027's, Aegis Suit Satin Varnish: mfr-armypainter and three retailers have it
@@ -910,6 +927,8 @@ aliases:
 # current one gains `supersedes`. Migrated out of `joins` (2026-07-30) -- every entry here used to
 # fold the retired code away entirely.
 supersessions:
+  # Old Umbrey battlegroup box, 2024 and 2026. See the barcode entry under `rejectEans`.
+  steamforged-games/SFIK-KDR210: steamforged-games/SFIK-KDR386
   # --- GW trade repackaging (verified same-product via evidence + adversarial check, 2026-07-23;
   # see docs/research/2026-07-23-gw-ean-conflicts.md for the rationale per item). The retired code's
   # trade row is archived, so each archival record resolves discontinued on the existing lifecycle
@@ -1790,6 +1809,17 @@ supersessions:
   # live state.
   games-workshop/99120104067: games-workshop/99120104091
 reassignCodes:
+  # --- WARLORD GAVE A DICE CODE TO NEW DICE (2026-12-23). goblingaming and tistaminis sell the Grey
+  # Rift Dice as 452600002, an early number for what Warlord sells as 452610002. Warlord's store now
+  # uses 452600002 for the Yellow and White gem dice (5061106610369, in one run with 452600001).
+  'ret-goblingaming:grey-rift-dice-konflikt-47': '452610002'
+  'ret-tistaminis:konflikt-47-rift-dice-grey': '452610002'
+  # Wyrd's promotion filed three products a second time under `<code>-GIFT`, "(Promotional Gift)" in
+  # the title. Same miniature, same pack. WYR21511-GIFT is not one of them: it gives away the
+  # original plastic Coryphée, and WYR21511 is the Nightmare Edition.
+  'mfr-wyrd-store:m4e-alternative-pale-rider-promotional-gift-sca_clone_freegift': 'WYR21538'
+  'mfr-wyrd-store:m4e-miss-tique-promotional-gift-sca_clone_freegift': 'WYR21530'
+  'mfr-wyrd-store:m4e-salty-seadevil-promotional-gift-sca_clone_freegift': 'WYR21513'
   # --- FOUR STALE OR MISTYPED CATALOGUE NUMBERS (2026-09-02, from the `multi-code-entity` report)
   # tistaminis' "Rotten Harvest It's Alive!" row has sku WYR21432 and It's Alive's barcode
   # 812152034464 (the import, gamenerdz, goblingaming and Wyrd's store agree); WYR21432 is Wyrd's
@@ -2080,6 +2110,9 @@ preferEans:
 # Age of Bronze's ISBN (9781911281498) is asserted only under the bundle's code and therefore stays
 # there: the declaration moves a barcode only where both sides carry it.
 bundles:
+  warlord-games/109914504: warlord-games/101014501
+  warlord-games/409915506: warlord-games/401015501
+  warlord-games/459910012: warlord-games/451010005
   warlord-games/109930002: warlord-games/101010004
   warlord-games/101010010: warlord-games/101010007
   warlord-games/109940001: warlord-games/101010008
@@ -2122,24 +2155,31 @@ bundles:
 #   302412408, Warlord's live store, the import, goblingaming, radaddel's tag and Wayland say
 #   302412504, one barcode 5060917990387 -- which immediately precedes 302412409's (...990394), so
 #   408 is the code the box was allocated under and 504 the maker's renumbering.
-# Konflikt '47 Rift Dice, Grey and Green: goblingaming and tistaminis say 4526000xx, Warlord's
-#   store and the import 4526100xx, barcodes identical per colour; the Red dice are 452610004
-#   everywhere, so the 4526000xx numbers are an earlier allocation of the same dice.
+# Konflikt '47 Rift Dice, Green: goblingaming and tistaminis say 452600003, Warlord's store and the
+#   import 452610003, one barcode; the Red dice are 452610004 everywhere, so the 4526000xx numbers
+#   are an earlier allocation of the same dice. The Grey dice were here too until Warlord gave
+#   452600002 to other dice; they are under `reassignCodes`.
 # Black Powder Epic Battles: Revolution!: goblingaming's 311513401 is the 2024 set, tistaminis'
 #   311513402 the 250th Anniversary edition Warlord sells today (`311513402K`), one barcode
 #   5060917994699 and, by Warlord's own page, the same contents.
-# Two Warmachine battlegroups: steamforged.com (now 404), the import, gamenerdz and every web
-#   retailer say SFIK-CGN209 / SFIK-KDR210, warmachine.gg (live) says 385 / 386, same barcode,
-#   same name; only 2 of 315 barcode-matched pairs across the two stores disagree, so this is not
-#   a range renumbering. The trade code printed on the box stays canonical.
+# Warmachine, a Cygnar battlegroup: steamforged.com (now 404), the import, gamenerdz and every web
+#   retailer say SFIK-CGN209, warmachine.gg and Asmodee Canada say SFIK-CGN385, one barcode, one
+#   name; only 2 of 315 barcode-matched pairs across the two stores disagree, so this is not a range
+#   renumbering. The trade code printed on the box stays canonical.
+# Unicorn Vomit & Pixie Farts: Wyrd's store had it as `WYR21307 LNE` and has it as WYR21507, one
+#   name, one barcode (813856019436).
+# Captain Zipp, Dread Pirate: Wyrd's store and Flipside say WYR24507, gamenerdz WYR24602, and
+#   goblingaming, tistaminis and Wayland WYR24508. One box: the barcode is one where it is given, and
+#   Wayland lists the same contents.
 # Ten Gauge Ten Gallons: Wyrd's own store SKU has a doubled 3 (WYR233639, copied by the import and
 #   tistaminis); every distributor writes WYR23639, Wyrd's five-digit scheme. The maker's spelling
 #   is kept as the alias rather than corrected away.
 codeAliases:
   warlord-games/302412408: warlord-games/302412504
-  warlord-games/452600002: warlord-games/452610002
   warlord-games/452600003: warlord-games/452610003
   warlord-games/311513401: warlord-games/311513402
   steamforged-games/SFIK-CGN385: steamforged-games/SFIK-CGN209
-  steamforged-games/SFIK-KDR386: steamforged-games/SFIK-KDR210
   wyrd-games/WYR233639: wyrd-games/WYR23639
+  wyrd-games/WYR21307LNE: wyrd-games/WYR21507
+  wyrd-games/WYR24602: wyrd-games/WYR24507
+  wyrd-games/WYR24508: wyrd-games/WYR24507

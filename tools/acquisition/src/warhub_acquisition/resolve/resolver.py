@@ -8,7 +8,7 @@ from warhub_acquisition.evidence.store import EvidenceStore
 from warhub_acquisition.models.catalog import CanonicalProduct, Overrides, RetainedEans
 from warhub_acquisition.models.descriptor import SourceDescriptor, load_descriptors
 from warhub_acquisition.models.observation import Observation
-from warhub_acquisition.resolve import crossover, layout
+from warhub_acquisition.resolve import crossover, layout, listings
 from warhub_acquisition.resolve.attributes import (
     apply_classification,
     apply_overrides,
@@ -212,7 +212,7 @@ def select_product_observations(
     for source_id, source in evidence.items():
         descriptor = descriptors[source_id]
         if descriptor.catalog == "products":
-            observations.extend(source.values())
+            observations.extend(listings.as_products(source, descriptor.kind))
             product_source_count += len(source)
             continue
         rule = descriptor.crossoverToProducts
