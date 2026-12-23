@@ -621,6 +621,7 @@ products:
     sku: '54170101001'
     ean: '5011921196890'
     eanConfidence: confirmed
+    supersededBy: games-workshop/54170101002
     gameSystems:
       - warhammer-40k
     gameSystemsBasis: code
@@ -643,6 +644,8 @@ products:
     sku: '54170101002'
     ean: '5011921260324'
     eanConfidence: confirmed
+    supersedes:
+      - games-workshop/54170101001
     gameSystems:
       - warhammer-40k
     gameSystemsBasis: code
