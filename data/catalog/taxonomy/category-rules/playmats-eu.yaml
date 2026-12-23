@@ -18,3 +18,15 @@ clauses:
     category: game-accessory
   - codeMatches: '^(A|C|GWM)\d{3}-R\d?$'
     category: game-accessory
+
+  # A game's name on a mat, a token or a set of flat terrain is the game it is printed for.
+  - nameMatches: '\bINFINITY\b'
+    gameSystems: [infinity]
+  - nameMatches: '\bSONG OF ICE AND FIRE\b'
+    gameSystems: [asoiaf]
+  - nameMatches: '\bOLD WORLD\b'
+    gameSystems: [the-old-world]
+  - nameMatches: '\b40K\b'
+    gameSystems: [warhammer-40k]
+  - nameMatches: '\bSHATTERPOINT\b'
+    gameSystems: [star-wars-shatterpoint]

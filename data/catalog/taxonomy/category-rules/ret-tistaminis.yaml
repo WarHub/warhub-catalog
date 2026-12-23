@@ -24,6 +24,16 @@ reason: >-
 
   Measured 2026-09-01 against products decided by evidence this store did not supply.
 
+noneOf:
+  # A game inside another game's shelf is told by its name (games-workshop.yaml), so the shelf says
+  # nothing about the game there: the shops file Kill Team, Warcry, Underworlds and Legions Imperialis
+  # under the army a box is painted for.
+  - nameMatches: '\bKILL[ -]?TEAM\b|\bKILLZONE\b|\bWARCRY\b|\bUNDERWORLDS\b|\bWHU\b|\bLEGIONS IMPERIALIS\b|\bTITANICUS\b|\bBLACKSTONE\b|\bWARHAMMER QUEST\b|\bWHQ\b|\bHORUS HERESY\b|\bBLOOD BOWL\b|\bNECROMUNDA\b|\bAGE OF SIGMAR\b|\bWARHAMMER 40'
+    blocks: [gameSystems]
+  - nameMatches: '\bTAPE MEASURE\b|^(TRY|EINBLICK IN) WARHAMMER\b|^CITADEL\b'
+    blocks: [gameSystems]
+    note: tools, plants for bases and introductions to the hobby, which stand on the shelves of two games
+
 clauses:
   - category: game-accessory
     nameMatches: '\bmovement trays?\b'
@@ -142,3 +152,41 @@ clauses:
   # 284/363 (51 bolt-action, 26 epic-hail-caesar), `Space Marines` 77 warhammer-40k against 15
   # horus-heresy, and `Kill Team` would contradict 54 independently-stated values rather than fill
   # a hole.
+
+  # WHICH GAME, from the tags that name one or an army of one. Graded 2026-12-23 against products
+  # whose game another rung had decided: 1,231 of 1,233 agree. Not here: `Titanicus` (Legions
+  # Imperialis stands on it), `Space Marines` (the Horus Heresy's too), `Malifaux` (two of its 109 are
+  # The Other Side's), and the army names two games share (`Dwarves`, `Orcs and Goblins`, `Wood
+  # Elves`).
+  - gameSystems: [bolt-action]
+    hintContainsAny:
+      tags: ['Bolt Action']
+  - gameSystems: [the-old-world]
+    hintContainsAny:
+      tags: ['Old World']
+  - gameSystems: [middle-earth]
+    hintContainsAny:
+      tags: ['Warhammer Lord of the Rings']
+  - gameSystems: [horus-heresy]
+    hintContainsAny:
+      tags: ['Horus Heresy']
+  - gameSystems: [necromunda]
+    hintContainsAny:
+      tags: ['Necromunda']
+  - gameSystems: [blood-bowl]
+    hintContainsAny:
+      tags: ['Blood Bowl']
+  - gameSystems: [warhammer-underworlds]
+    hintContainsAny:
+      tags: ['Shadespire']
+  - gameSystems: [warhammer-40k]
+    hintContainsAny:
+      tags: ['Orks', 'Chaos Space Marines', 'Tyranids', 'Necrons', 'Votann', 'Blood Angels',
+             'space wolves', 'Emperors Children', 'World Eaters', 'Tau', 'Dark Eldar',
+             'Astra Millitarum', '40k Terrain']
+  - gameSystems: [age-of-sigmar]
+    hintContainsAny:
+      tags: ['Khazalite Holds', 'cities of sigmar', 'Skaven', 'Stormcast Eternals',
+             'Slaves to Darkness', 'Ossiarch Bonereapers', 'orruk warclans', 'Flesh Eater Courts',
+             'OGOR MAWTRIBES', 'Soulblight Gravelords', 'Seraphon', 'gloomspite gitz', 'Hashut',
+             'Kharadron', 'Nighthaunt', 'Blades of Khorne', 'Dark Elves']

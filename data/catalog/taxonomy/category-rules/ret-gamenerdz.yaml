@@ -29,6 +29,17 @@ reason: >-
   apart. A clause predicting anything else does add an answer, and is worth keeping at a lower bar.
 
 noneOf:
+  # A game inside another game's shelf is told by its name (games-workshop.yaml), so the shelf says
+  # nothing about the game there: the shops file Kill Team, Warcry, Underworlds and Legions Imperialis
+  # under the army a box is painted for.
+  - nameMatches: '\bKILL[ -]?TEAM\b|\bKILLZONE\b|\bWARCRY\b|\bUNDERWORLDS\b|\bWHU\b|\bLEGIONS IMPERIALIS\b|\bTITANICUS\b|\bBLACKSTONE\b|\bWARHAMMER QUEST\b|\bWHQ\b|\bHORUS HERESY\b|\bBLOOD BOWL\b|\bNECROMUNDA\b|\bAGE OF SIGMAR\b|\bWARHAMMER 40'
+    blocks: [gameSystems]
+  - nameMatches: '\bTAPE MEASURE\b|^(TRY|EINBLICK IN) WARHAMMER\b|^CITADEL\b'
+    blocks: [gameSystems]
+    note: tools, plants for bases and introductions to the hobby, which stand on the shelves of two games
+  - nameMatches: '^ARISTEIA\b'
+    blocks: [gameSystems]
+    note: the store has no Aristeia shelf and files four of its boxes under Infinity
   # The `Boxed Games` crumb of Games Workshop holds army books, a rivals deck and boxes of Chaos Warriors
   # beside core sets, and GW's own code names the kind of every one of them (games-workshop.yaml). Its `(Hardcover)` titles
   # carry no code, and there the crumb is right.
@@ -82,3 +93,52 @@ clauses:
     note: a play surface, not modelled scenery -- categories.yaml `terrain` boundary
   - category: game-accessory
     hintContainsAny: {breadcrumbs: [Dice]}
+
+  # WHICH GAME: the store's departments are games. Graded 2026-12-23 against products whose game
+  # another rung had decided, with the vetoes above in force: 1,368 of 1,368 agree. Not here: `Star
+  # Wars Legion`, which holds two boxes of Marvel Crisis Protocol.
+  - gameSystems: [infinity]
+    hintContainsAny:
+      breadcrumbs: ['Infinity']
+  - gameSystems: [malifaux]
+    hintContainsAny:
+      breadcrumbs: ['Malifaux']
+  - gameSystems: [the-other-side]
+    hintContainsAny:
+      breadcrumbs: ['The Other Side']
+  - gameSystems: [kings-of-war]
+    hintContainsAny:
+      breadcrumbs: ['Kings of War']
+  - gameSystems: [halo-flashpoint]
+    hintContainsAny:
+      breadcrumbs: ['Halo Flashpoint']
+  - gameSystems: [warcrow]
+    hintContainsAny:
+      breadcrumbs: ['Warcrow']
+  - gameSystems: [warmachine]
+    hintContainsAny:
+      breadcrumbs: ['Warmachine']
+  - gameSystems: [godtear]
+    hintContainsAny:
+      breadcrumbs: ['Godtear']
+  - gameSystems: [walking-dead-all-out-war]
+    hintContainsAny:
+      breadcrumbs: ['Walking Dead: All Out War']
+  - gameSystems: [star-wars-shatterpoint]
+    hintContainsAny:
+      breadcrumbs: ['Star Wars Shatterpoint']
+  - gameSystems: [marvel-crisis-protocol]
+    hintContainsAny:
+      breadcrumbs: ['Marvel Crisis Protocol']
+  - gameSystems: [warhammer-40k]
+    hintContainsAny:
+      breadcrumbs: ['Warhammer 40K']
+  - gameSystems: [age-of-sigmar]
+    hintContainsAny:
+      breadcrumbs: ['Warhammer Age of Sigmar']
+  - gameSystems: [the-old-world]
+    hintContainsAny:
+      breadcrumbs: ['The Old World']
+  - gameSystems: [horus-heresy]
+    hintContainsAny:
+      breadcrumbs: ['Horus Heresy']

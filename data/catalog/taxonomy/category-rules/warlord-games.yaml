@@ -92,9 +92,8 @@ clauses:
   # Americas, which runs on the Warlords of Erehwon rules and grades as that game 43 of 43.
   #
   # NOT HERE: `31` splits Epic Black Powder 54 / Black Powder 37 (the same Epic boxes filed both
-  # ways) and decides nothing; `84`, `60`, `61`, `62` and `75` have no control at all -- `84` is
-  # Warlord-coded Italeri terrain, the others are Doctor Who, Sláine, ABC Warriors and Project Z,
-  # none of which this taxonomy has a word for.
+  # ways) and decides nothing; `84` is Warlord-coded Italeri terrain. `60`, `61`, `62` and `75` have
+  # no control, and every name in them was read: Doctor Who, Sláine, ABC Warriors and Project Z.
   # THE PRODUCT'S OWN NAME NAMES THE GAME, and it is a claim the stage unites with the store's
   # shelves rather than a fill behind them (categorize/decide.py). Graded 2026-09-02 against the
   # store's own `productType` game on every product whose name carries one of these: Bolt Action
@@ -142,38 +141,81 @@ clauses:
   - nameMatches: '\bJUDGE DREDD\b'
     gameSystems: [judge-dredd]
 
-  - codeMatches: '^10\d{7}$'
-    gameSystems: [hail-caesar]
-  - codeMatches: '^11\d{7}$'
-    gameSystems: [epic-hail-caesar]
-  - codeMatches: '^15\d{7}$'
-    gameSystems: [spqr]
-  - codeMatches: '^20\d{7}$'
-    gameSystems: [pike-and-shotte]
-  - codeMatches: '^21\d{7}$'
-    gameSystems: [epic-pike-and-shotte]
-  - codeMatches: '^30\d{7}$'
-    gameSystems: [black-powder]
-  - codeMatches: '^4[01]\d{7}$'
-    gameSystems: [bolt-action]
-  - codeMatches: '^45\d{7}$'
-    gameSystems: [konflikt-47]
-  - codeMatches: '^48\d{7}$'
-    gameSystems: [achtung-panzer, bolt-action]
-  - codeMatches: '^50\d{7}$'
+  - nameMatches: '\bEXTERMINATE\b|\bDOCTOR WHO\b'
+    gameSystems: [doctor-who]
+  - nameMatches: '\bSL[ÁA]INE\b'
+    gameSystems: [slaine]
+  - nameMatches: '\bABC WARRIORS\b'
+    gameSystems: [abc-warriors]
+  - nameMatches: '\bSTRONTIUM DOG\b'
+    gameSystems: [strontium-dog]
+  - nameMatches: '\bPROJECT Z\b'
+    gameSystems: [project-z]
+  # books of other makers' games that Warlord sold
+  - nameMatches: '\bFROSTGRAVE\b'
+    gameSystems: [frostgrave]
+  - nameMatches: '^STARGRAVE\b'
+    gameSystems: [stargrave]
+  - nameMatches: '\bANTARES\b'
     gameSystems: [gates-of-antares]
-  - codeMatches: '^6[45]\d{7}$'
+
+  # No `$`: a sprue has ten digits, and a loyalty figure adds `-LOYALTY` to its model's code.
+  - codeMatches: '^10\d{7}'
+    gameSystems: [hail-caesar]
+  - codeMatches: '^11\d{7}'
+    gameSystems: [epic-hail-caesar]
+  - codeMatches: '^15\d{7}'
+    gameSystems: [spqr]
+  - codeMatches: '^20\d{7}'
+    gameSystems: [pike-and-shotte]
+  - codeMatches: '^21\d{7}'
+    gameSystems: [epic-pike-and-shotte]
+  - codeMatches: '^30(?!30\d{6})\d{7}'
+    gameSystems: [black-powder]
+  - codeMatches: '^4[01]\d{7}'
+    gameSystems: [bolt-action]
+  - codeMatches: '^45\d{7}'
+    gameSystems: [konflikt-47]
+  - codeMatches: '^48\d{7}'
+    gameSystems: [achtung-panzer, bolt-action]
+  - codeMatches: '^50\d{7}'
+    gameSystems: [gates-of-antares]
+  - codeMatches: '^60\d{7}'
+    gameSystems: [doctor-who]
+  - codeMatches: '^61\d{7}'
+    gameSystems: [slaine]
+  - codeMatches: '^62\d{7}'
+    gameSystems: [abc-warriors]
+  - codeMatches: '^6[45]\d{7}'
     gameSystems: [judge-dredd]
-  - codeMatches: '^(69|72)\d{7}$'
+  - codeMatches: '^(69|72)\d{7}'
     gameSystems: [warlords-of-erehwon]
-  - codeMatches: '^74\d{7}$'
+  - codeMatches: '^74\d{7}'
     gameSystems: [victory-at-sea]
-  - codeMatches: '^77\d{7}$'
+  - codeMatches: '^75\d{7}'
+    gameSystems: [project-z]
+  - codeMatches: '^77\d{7}'
     gameSystems: [blood-red-skies]
-  - codeMatches: '^78\d{7}$'
+  - codeMatches: '^78\d{7}'
     gameSystems: [cruel-seas]
-  - codeMatches: '^79\d{7}$'
+  - codeMatches: '^79\d{7}'
     gameSystems: [black-seas]
+
+  # THE CODES BEFORE THE NINE DIGITS open with the range. Graded 2026-12-23 against the products of
+  # each whose game a source states or shelves: `WGB` Bolt Action 418 of 420, `WGP` Pike & Shotte 120
+  # of 121, `WGH` Hail Caesar 146 of 146, `WGA` Beyond the Gates of Antares 71 of 73, and Black
+  # Powder's four, `WG-BP`, `WGR` (the American War of Independence), `WG7` (the French Indian War)
+  # and `WGN` (Napoleon), without a miss. The dice stay out: Warlord sells one set for every game.
+  - codeMatches: '^WGB-(?!DICE|LIV)'
+    gameSystems: [bolt-action]
+  - codeMatches: '^WGP-'
+    gameSystems: [pike-and-shotte]
+  - codeMatches: '^WGH-'
+    gameSystems: [hail-caesar]
+  - codeMatches: '^WGA-'
+    gameSystems: [gates-of-antares]
+  - codeMatches: '^(WG-BP|WGR-|WG7-|WGN-)'
+    gameSystems: [black-powder]
 
   # WHAT THE CODES ABOVE LEAVE, read name by name on 2026-12-23. The store shelves these under a word that
   # says nothing of the kind (`Accessory`, `Bundle`, `Loyalty`, the game's own name), or no longer sells
@@ -260,3 +302,18 @@ clauses:
     note: Warlord's and its suppliers' older codes for a unit or a model
   - nameMatches: '\b(napoleonic wars: british line|leFH 18|destruction group|numidian skirmishers|chi-nu)\b'
     category: miniatures
+
+  # WHICH PERIOD, for the products that name a war and no game: Warlord's Anglo-Zulu barricades,
+  # Perry's and Helion's sets it resells, the laser-cut villages.
+  - nameMatches: '\b(american civil war|napoleonic|war of independence|french[ -]indian|FIW|waterloo|anglo[- ]zulu|zulu war|zulus?|rorke.?s drift|marlborough|comanche|seminole|crazy horse|american revolutionary war|chasseurs a cheval 1808|mahdist|afghan(istan)?\b.*(tribesmen|sudan))\b'
+    settings: [horse-and-musket]
+  - codeMatches: '^WG[IJ]-(?!ZED)'
+    settings: [horse-and-musket]
+    note: >-
+      the Plains and Seminole Indians and the Jacobite Rebellion
+  - nameMatches: '\b(normandy|pacific theatre|beachhead|eastern european|flak bunker|coastal defence bunker|panzernest|wwii|ww2|world war (ii|two)|german army grenadier 1944|afrikakorps|desert rats|(19[34]\d)-(19)?4\d|case blue)\b'
+    settings: [world-war-two]
+  - codeMatches: '^SLC00(0\d|1[0-3])$'
+    settings: [world-war-two]
+    note: >-
+      the Eastern European village

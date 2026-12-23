@@ -21,6 +21,10 @@ clauses:
   # the American War of Independence, the Franco-Prussian War.
   - nameMatches: '\b(american civil war|napoleonic|war of independence|franco-prussian|hussars|continental infantry)\b'
     settings: [horse-and-musket]
+  - nameMatches: '\b(american civil war|napoleonic|war of independence|french[ -]indian|FIW|waterloo|anglo[- ]zulu|zulu war|zulus?|rorke.?s drift|marlborough|comanche|seminole|crazy horse|american revolutionary war|chasseurs a cheval 1808|mahdist|afghan(istan)?\b.*(tribesmen|sudan))\b'
+    settings: [horse-and-musket]
+  - nameMatches: '\b(normandy|pacific theatre|beachhead|eastern european|flak bunker|coastal defence bunker|panzernest|wwii|ww2|world war (ii|two)|german army grenadier 1944|afrikakorps|desert rats|(19[34]\d)-(19)?4\d|case blue)\b'
+    settings: [world-war-two]
 
   - nameMatches: '\bbattle set\b'
     category: miniatures

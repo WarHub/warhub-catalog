@@ -59,3 +59,9 @@ clauses:
   # A range made for one game by name.
   - gameSystems: [infinity]
     nameMatches: '^Infinity Terrain\b'
+  - gameSystems: [warhammer-40k]
+    nameMatches: '\bWH40K\b|^Battleshock Markers\b'
+  - gameSystems: [horus-heresy]
+    nameMatches: '^Heresy (Reaction|Status)\b'
+  - gameSystems: [legions-imperialis]
+    nameMatches: '^Legions Imperialis\b'

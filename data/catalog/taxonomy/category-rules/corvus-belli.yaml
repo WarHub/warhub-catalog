@@ -110,6 +110,12 @@ clauses:
     gameSystems: [infinity]
   - codeMatches: '^(GGB|BAI|WHP)'
     gameSystems: [infinity]
+  - nameMatches: '^(?!.*\bARISTEIA\b).*\bINFINITY\b'
+    gameSystems: [infinity]
+  - nameMatches: '^(INFINITY )?ARISTEIA!'
+    gameSystems: [aristeia]
+    note: >-
+      a figure sold for Infinity says `Ex-Aristeia!` or puts the name later
 
   # What the blocks above leave, read name by name on 2026-12-23. The codes of the first three are a
   # store's own, so the names decide.

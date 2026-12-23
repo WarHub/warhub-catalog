@@ -40,6 +40,16 @@ reason: >-
   explicit that colour is the test and a colourless medium is `hobby-auxiliary`; that is the
   direction taken, out loud.
 
+noneOf:
+  # A game inside another game's shelf is told by its name (games-workshop.yaml), so the shelf says
+  # nothing about the game there: the shops file Kill Team, Warcry, Underworlds and Legions Imperialis
+  # under the army a box is painted for.
+  - nameMatches: '\bKILL[ -]?TEAM\b|\bKILLZONE\b|\bWARCRY\b|\bUNDERWORLDS\b|\bWHU\b|\bLEGIONS IMPERIALIS\b|\bTITANICUS\b|\bBLACKSTONE\b|\bWARHAMMER QUEST\b|\bWHQ\b|\bHORUS HERESY\b|\bBLOOD BOWL\b|\bNECROMUNDA\b|\bAGE OF SIGMAR\b|\bWARHAMMER 40'
+    blocks: [gameSystems]
+  - nameMatches: '\bTAPE MEASURE\b|^(TRY|EINBLICK IN) WARHAMMER\b|^CITADEL\b'
+    blocks: [gameSystems]
+    note: tools, plants for bases and introductions to the hobby, which stand on the shelves of two games
+
 clauses:
   # The one Necromunda gang whose weapon frame carries the tag of the game's accessories.
   - category: miniatures
@@ -324,3 +334,63 @@ clauses:
       tags: ['Middle-Earth - Good', 'Middle-Earth - Evil', 'Middle-Earth - Gelände',
              'Minas Tirith', 'Rohan', 'Mordor', 'Barad-Dur', 'Isengard', 'Moria', 'Khazad-Dum',
              'Erebor', 'Lothlorien', 'Angmar', 'Gundabad', 'Arnor', 'Harad']
+
+  # GAMES WORKSHOP, INFINITY AND THE WARLORD PERIODS, one shelf per army. Graded 2026-12-23 against
+  # products whose game another rung had decided: with the game shelves above, 2,587 of 2,588 agree.
+  # Left out: `Citadel Würfel` and `BA Würfel` (dice of every game), `HH Legio Custodes` and `Kill
+  # Team Zubehör` (kits of two games), and the American Civil War shelf, which the Epic and the 28 mm
+  # boxes share.
+  - gameSystems: [warhammer-40k]
+    hintContainsAny:
+      tags: ['40K Zubehör', '40k Grundboxen und Regelbücher', '40k Gelände', 'Space Marines',
+             'Chaos Space Marines', 'Orks', 'Aeldari / Eldar / Craftworlds', 'Astra Militarum',
+             'Necrons', 'Adepta Sororitas', 'Tau Empire', 'Tyranids', 'Leagues of Votann',
+             'Space Wolves', 'Adeptus Mechanicus', 'Genestealer Cult', 'Agents of the Imperium',
+             'Death Guard', 'Drukhari / Dark Eldar', 'Blood Angels', 'Dark Angels', 'World Eaters',
+             'Black Templars', 'Emperors Children', 'Imperial Knights', 'Chaos Knights',
+             'Thousand Sons', 'Grey Knights', 'Combat Patrol']
+  - gameSystems: [age-of-sigmar]
+    hintContainsAny:
+      tags: ['AoS Zubehör', 'AoS Grundboxen und Regelbücher', 'AoS Gebäude und Gelände',
+             'Stormcast Eternals', 'Skaven Clans', 'Cities of Sigmar', 'Maggotkin of Nurgle',
+             'Slaves to Darkness', 'Hedonites of Slaanesh', 'Nighthaunt', 'Orruk Warclans',
+             'Ogor Mawtribes', 'Seraphon', 'Ossiarch Bonereapers', 'Gloomspite Gitz',
+             'Soulblight Gravelords', 'Lumineth Realm-Lords', 'Blades of Khorne',
+             'Disciples of Tzeentch', 'Sylvaneth / Wanderers', 'Daughters of Khaine',
+             'Flesh-Eater Courts', 'Idoneth Deepkin', 'Kharadron Overlords', 'Khazalite Holds',
+             'Sons of Behemat', 'Helsmiths of Hashut', 'Fyreslayers / Dwarfs', 'Beasts of Chaos']
+  - gameSystems: [the-old-world]
+    hintContainsAny:
+      tags: ['ToW Bücher & Zubehör', 'Tomb Kings of Khemri', 'Warriors of Chaos', 'Empire of Man',
+             'Grand Cathay', 'High Elf Realms', 'Dwarfen Mountain Holds', 'Orc and Goblin Tribes',
+             'Kingdom of Bretonnia', 'Wood Elf Realms', 'Beastmen Brayherds']
+  - gameSystems: [horus-heresy]
+    hintContainsAny:
+      tags: ['HH Legiones Astartes', 'HH Grundboxen und Regelbücher', 'HH Solar Auxilia',
+             'HH Mechanicum']
+  - gameSystems: [necromunda]
+    hintContainsAny:
+      tags: ['Necromunda Boxen und Bücher', 'Necromunda Zubehör']
+  - gameSystems: [blood-bowl]
+    hintContainsAny:
+      tags: ['BB Teams & Spieler', 'BB Dice - Cards - Zubehör', 'BB Regeln und Grundboxen']
+  - gameSystems: [warhammer-underworlds]
+    hintContainsAny:
+      tags: ['WHU Boxen', 'WHU Dice und Zubehör']
+  - gameSystems: [middle-earth]
+    hintContainsAny:
+      tags: ['Middle-Earth - Bücher & Sets']
+  - gameSystems: [infinity]
+    hintContainsAny:
+      tags: ['PanOceania', 'Yu Jing', 'Nomads', 'Combined Army', 'Haqqislam', 'Ariadna', 'ALEPH',
+             'NA2', 'O-12', 'JSA', 'Infinity Starter & Bücher', 'Infinity Zubehör',
+             'Infinity Terrain']
+  - gameSystems: [black-powder]
+    hintContainsAny:
+      tags: ['French-Indian War', 'AMERICAN WAR OF INDEPENDENCE*']
+  - gameSystems: [bolt-action]
+    hintContainsAny:
+      tags: ['BA Deutschland', 'DEUTSCHLAND*', 'BA GB und Commonwealth', 'GB UND COMMONWEALTH*',
+             'BA USA', 'USA*', 'BA Sowjetunion', 'SOWJETUNION*', 'BA Japan',
+             'BA Sonstige Alliierte', 'SONSTIGE ALLIIERTE*', 'BA Sonstige Achsenmächte',
+             'SONSTIGE ACHSENMÄCHTE*', 'BA Regelwerke Bolt Action']

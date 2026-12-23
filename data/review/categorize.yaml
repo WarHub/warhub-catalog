@@ -11,21 +11,21 @@ summary:
     unknown: 28
   decidedThisRun: 28242
   gameSystemsByBasis:
-    classified: 980
-    code: 5127
-    mapped: 2988
-    not-applicable: 8587
-    override: 112
-    setting: 1179
-    stated: 9409
-    unknown: 1612
+    classified: 447
+    code: 5211
+    mapped: 4086
+    not-applicable: 8552
+    override: 145
+    setting: 1248
+    stated: 9349
+    unknown: 956
   settingsByBasis:
-    code: 1070
-    derived: 18611
+    code: 1134
+    derived: 19256
     mapped: 11
-    not-applicable: 8658
+    not-applicable: 8623
     override: 3
-    unknown: 1641
+    unknown: 967
   rolesByBasis:
     code: 1079
     lexicon: 29
@@ -137,6 +137,7 @@ deadClauses:
   - mantic-games name~(?<!dry[ -])\bbrush(es)?\b(?![ -]on\b)
   - mantic-games name~\b(glue|magnet)\b
   - mfr-gw-algolia hierarchy.lvl1~Other Games > Aeronautica Imperialis
+  - mfr-gw-algolia hierarchy.lvl1~Other Games > Warcry
   - mfr-gw-trade sheets~Brushes
   - mfr-manticgames categories~game-color
   - mfr-steamforged productType=Card Game
@@ -157,8 +158,10 @@ deadClauses:
   - tamiya name~\bTEXTURE PAINT\b
   - turbo-dork code~^TDK0
   - wargames-illustrated name~\bWargames Illustrated\b.*\b\d{3}$
-  - warlord-games code~^11\d{7}$
-  - warlord-games code~^21\d{7}$
+  - warlord-games code~^11\d{7}
+  - warlord-games code~^21\d{7}
+  - warlord-games code~^60\d{7}
+  - warlord-games code~^61\d{7}
 unmapped:
   legacy-catalog:
     - value: listedAs=discontinued

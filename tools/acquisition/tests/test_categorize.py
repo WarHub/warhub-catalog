@@ -1294,6 +1294,38 @@ def test_the_products_own_name_joins_a_shelf_claim_at_manufacturer_rank() -> Non
     assert silent.generic and silent.gameSystems == ()
 
 
+@pytest.mark.parametrize(("name", "code", "games"), [
+    # a code block GW shares between games: the name tells them apart
+    ("Warhammer Quest: Darkwater (English)", "60010799029", ("warhammer-quest",)),
+    ("Blackstone Fortress: Escalation (FRA)", "02220799015", ("blackstone-fortress",)),
+    ("Age of Sigmar: Forbidden Power (FRA)", "04120701002", ("age-of-sigmar",)),
+    ("Warhammer Underworlds: Embergard (ENG)", "60010799027", ("warhammer-underworlds",)),
+    ("The Horus Heresy: Burning of Prospero", "60010101002", ("horus-heresy",)),
+    ("Warcry: Crypt of Blood (English)", "60010299042", ("warcry",)),
+    ("Age of Sigmar: Warcry Core Book (ENG)", "60040299080", ("warcry",)),
+    # a daemon kit serves two games, a codex or a battletome one of them
+    ("Bloodcrushers of Khorne", "99129915007", ("age-of-sigmar", "warhammer-40k")),
+    ("Codex: Chaos Daemons (English)", "60030115003", ("warhammer-40k",)),
+    ("Blades of Khorne: Bloodletters", "99129915073", ("age-of-sigmar",)),
+    ("Warcry: Daemons of Khorne Cards", "99220201014", ("warcry",)),
+    ("Dexcessa the Talon of Slaanesh", "99129915059", ()),
+    # a name that holds another game's words
+    ("Kill Team Codex: Shadowvaults (ENG)", "60030199046", ("kill-team",)),
+    ("Old World Alliance Blood Bowl Team – The Middenheim Maulers", "99120999018", ("blood-bowl",)),
+    ("Eldar Flesh - Dry Paint - 12ml", "", ()),
+])
+def test_the_games_the_makers_own_table_reads_in_a_name(
+    name: str, code: str, games: tuple[str, ...],
+) -> None:
+    rules = load_category_rules(REPO_ROOT / "data/catalog/taxonomy/category-rules")
+    decision, _ = decide(
+        "e", [_observation("mfr-gw-trade:1", "mfr-gw-trade")], {"mfr-gw-trade": "manufacturer"},
+        {"games-workshop": rules["games-workshop"]}, [], frozenset(),
+        name=name, manufacturer="games-workshop", code=code,
+    )
+    assert (decision.gameSystems if decision else ()) == games
+
+
 def test_a_sources_declared_fill_is_not_a_statement_and_a_catch_all_is_refined_not_united() -> None:
     """legacy-catalog's `bolt-action` is its fill bucket (SourceDescriptor.defaultHints), so it
     joins no union and outranks nothing; and GW's `other-games` is a catch-all, so a specific

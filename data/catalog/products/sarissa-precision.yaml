@@ -2251,8 +2251,10 @@ products:
     productCode: H003
     sku: H003
     faction: general
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystemsBasis: setting
+    settings:
+      - horse-and-musket
+    settingsBasis: code
     category: terrain
     categoryBasis: mapped
     packaging: single
@@ -2275,8 +2277,10 @@ products:
     productCode: H004
     sku: H004
     faction: general
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystemsBasis: setting
+    settings:
+      - horse-and-musket
+    settingsBasis: code
     category: terrain
     categoryBasis: mapped
     packaging: single
@@ -2299,8 +2303,10 @@ products:
     productCode: H005
     sku: H005
     faction: general
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystemsBasis: setting
+    settings:
+      - horse-and-musket
+    settingsBasis: code
     category: terrain
     categoryBasis: mapped
     packaging: box
@@ -2323,8 +2329,10 @@ products:
     productCode: H006-REST
     sku: H006-REST
     faction: general
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystemsBasis: setting
+    settings:
+      - horse-and-musket
+    settingsBasis: code
     category: terrain
     categoryBasis: mapped
     packaging: box
@@ -2371,8 +2379,10 @@ products:
     productCode: H008
     sku: H008
     faction: general
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystemsBasis: setting
+    settings:
+      - horse-and-musket
+    settingsBasis: code
     category: terrain
     categoryBasis: mapped
     packaging: box
@@ -9124,9 +9134,13 @@ products:
     manufacturer: sarissa-precision
     productCode: WGB-BASE-01
     sku: WGB-BASE-01
+    gameSystems:
+      - bolt-action
     faction: general
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystemsBasis: code
+    settings:
+      - world-war-two
+    settingsBasis: derived
     category: hobby-auxiliary
     categoryBasis: mapped
     role: basing
@@ -9152,9 +9166,13 @@ products:
     manufacturer: sarissa-precision
     productCode: WGB-BASE-02
     sku: WGB-BASE-02
+    gameSystems:
+      - bolt-action
     faction: general
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystemsBasis: code
+    settings:
+      - world-war-two
+    settingsBasis: derived
     category: hobby-auxiliary
     categoryBasis: mapped
     role: basing
@@ -9182,8 +9200,10 @@ products:
     ean: '5060572503984'
     eanConfidence: provisional
     faction: french
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystemsBasis: setting
+    settings:
+      - horse-and-musket
+    settingsBasis: code
     category: terrain
     categoryBasis: stated
     packaging: single

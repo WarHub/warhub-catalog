@@ -187,6 +187,35 @@ clauses:
   # are load-bearing: the lookbehind keeps Epic Warpath out (a different game at a different
   # scale, not an edition), the lookahead keeps the universe compounds out. 15 false
   # disagreements before the guard, and every one of them a product of another Warpath game.
+  # THE GAMES A NAME STATES. Graded 2026-12-23 against products placed by a source or a shelf: every
+  # one of the 330 agrees. `Halo: Flashpoint` is Mantic's own spelling beside `Halo Flashpoint`.
+  - nameMatches: '\bKINGS OF WAR\b(?!:? ?VANGUARD)'
+    gameSystems: [kings-of-war]
+  - nameMatches: '\bFIREFIGHT\b'
+    gameSystems: [firefight]
+  - nameMatches: '\bDEADZONE\b'
+    gameSystems: [deadzone]
+  - nameMatches: '\bDREADBALL\b'
+    gameSystems: [dreadball]
+  - nameMatches: '\bHALO:? FLASHPOINT\b'
+    gameSystems: [halo-flashpoint]
+  - nameMatches: '\bARMADA\b'
+    gameSystems: [armada]
+  - codeMatches: '^MGDBM'
+    gameSystems: [dreadball]
+  - codeMatches: '^(MG|KS)AR\d'
+    gameSystems: [armada]
+  - codeMatches: '^(MG|KS)KW(?!M06)'
+    gameSystems: [kings-of-war]
+  - codeMatches: '^MGFFN'
+    gameSystems: [deadzone, firefight]
+    note: >-
+      the Nameless, as the shelf files the rest of them
+  - nameMatches: '\b(STARTER|RESERVE|MEGA) FORCE$'
+    gameSystems: [warpath]
+    note: >-
+      six of the same boxes carry `(Warpath)` in their names
+
   - codeMatches: '^MGWPM(?!103)'
     gameSystems: [warpath]
     note: MGWPM103 is the Warpath FIREFIGHT rulebook, as the header says; the other 9 of the block are Warpath's own
