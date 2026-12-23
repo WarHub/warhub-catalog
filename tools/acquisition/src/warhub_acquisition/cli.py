@@ -14,10 +14,11 @@ from warhub_acquisition.yamlio import read_yaml, write_yaml
 # Exit codes for the `acquire` verb (documented in .github/workflows/catalog-acquire.yml's header
 # and enforced by its "Run acquire" step):
 #   0                  -- every selected source succeeded.
-#   EXIT_DEGRADED (3)  -- the ONLY failures were upstream rate-limits (HTTP 429 / Cloudflare 403);
-#                         successful sources committed, rate-limited ones kept their cursors and
-#                         retry next run. The workflow treats this as success-with-annotation, not
-#                         a red job -- a throttled night is a DEGRADED run, not a broken one.
+#   EXIT_DEGRADED (3)  -- the ONLY failures were upstream rate-limits (HTTP 429 / Cloudflare 403) or
+#                         anti-bot challenge pages; successful sources committed, the others kept
+#                         their evidence and cursors. The workflow treats this as
+#                         success-with-annotation, not a red job -- a throttled night is a DEGRADED
+#                         run, not a broken one.
 #   EXIT_SOURCE_FAILURE (4) -- at least one GENUINE failure (contract violation, parse error,
 #                         unexpected exception). Rate-limits present alongside a real failure do
 #                         NOT downgrade this: a real fault always wins.
@@ -34,6 +35,7 @@ def _run_acquire(args: argparse.Namespace, paths: DataPaths) -> int:
         SourceFailure,
         SourceRateLimited,
         build_health_report,
+        describe_last_read,
     )
     from warhub_acquisition.acquire.runner import (
         STRATEGIES,
@@ -42,6 +44,7 @@ def _run_acquire(args: argparse.Namespace, paths: DataPaths) -> int:
         load_mappings,
         run_source,
     )
+    from warhub_acquisition.evidence.store import EvidenceStore
     from warhub_acquisition.models.descriptor import load_descriptors
     from warhub_acquisition.taxonomy import Taxonomy
 
@@ -99,10 +102,18 @@ def _run_acquire(args: argparse.Namespace, paths: DataPaths) -> int:
                 # code/data fault, so it must NOT fail the run the way a genuine error does. The
                 # source made no progress this run but its cursor is intact and it converges later.
                 if isinstance(exc, FetchError) and exc.rate_limited:
-                    rate_limited.append(
-                        SourceRateLimited(source_id=source_id, status=exc.status, message=str(exc))
+                    last_read = max(
+                        (o.lastSeen for o in EvidenceStore(paths.evidence_products).load(source_id).values()),
+                        default=None,
                     )
-                    print(f"RATE LIMITED {source_id}: {exc}")
+                    rate_limited.append(
+                        SourceRateLimited(
+                            source_id=source_id, status=exc.status, message=str(exc),
+                            blocked=exc.blocked, last_read=last_read,
+                        )
+                    )
+                    verdict = "BLOCKED" if exc.blocked else "RATE LIMITED"
+                    print(f"{verdict} {source_id}: {exc}; {describe_last_read(last_read, args.run_date)}")
                     continue
                 errors.append(SourceError(source_id=source_id, exc_type=type(exc).__name__, message=str(exc)))
                 print(f"SOURCE ERROR {source_id}: {type(exc).__name__}: {exc}")
@@ -113,7 +124,7 @@ def _run_acquire(args: argparse.Namespace, paths: DataPaths) -> int:
     finally:
         # Always write the health report once the loop has run, even if every source failed --
         # successful sources' results must never be silently lost because a later source raised.
-        report_text = build_health_report(healths, failures, errors, rate_limited, skipped)
+        report_text = build_health_report(healths, failures, errors, rate_limited, skipped, args.run_date)
         report_path = paths.root / "review" / "acquisition-health.md"
         report_path.parent.mkdir(parents=True, exist_ok=True)
         report_path.write_text(report_text, encoding="utf-8", newline="\n")

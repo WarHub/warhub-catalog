@@ -28,20 +28,23 @@ BROWSER_UA = (
 
 _MAX_ATTEMPTS = 3
 
-# Ceiling on how long a single request will block on a RATE-LIMIT (429) backoff -- and 429 ONLY.
-# A 429 can carry a `Retry-After` of minutes; sleeping that literally would let ONE throttled
-# endpoint consume the whole job's `timeout-minutes` budget and -- on a GitHub runner -- get the
-# source cancelled mid-run with its cursor never saved (the exact July-2026 group-A1 degradation).
-# When the honored delay would exceed this cap we stop retrying rather than sleep for minutes or
-# retry sooner than the site asked (both would be wrong): the request fails, the source is
-# recorded as rate-limited/degraded, and it retries cleanly on the next run. A 5xx is deliberately
-# NOT subject to this cap: it's a genuine upstream fault, not a throttle -- its FetchError isn't
-# flagged rate_limited (it would fail the run, not degrade it), so giving up early there would
-# only narrow the pre-existing 5xx honor-Retry-After-and-retry resilience for no benefit. Pacing
-# (`_pace`) still governs how fast we ever send -- this only bounds how long we WAIT before giving
-# up. The exponential fallback (`2**attempt`) tops out at 2s and never trips this cap; only a
-# server-supplied `Retry-After` can.
-_MAX_BACKOFF_SECONDS = 30.0
+# How long a client waits when a site answers 429, and 429 ONLY. A 429 carries the site's own answer
+# to "when may I ask again?" (`Retry-After`), and waiting it out is both the polite and the working
+# response: Shopify's edge says `retry-after: 60` on the first request of a run and serves the next
+# one normally (measured on tistaminis.com, 2026-12-23).
+#
+# UNTIL THEN THE CEILING WAS 30 SECONDS, so that same answer made the client give up at once. Every
+# Shopify source was dropped on its first request on any night the shared runner address was
+# throttled, and in detail fetching the client went on to the next URL two seconds after being asked
+# to wait sixty.
+#
+# Two ceilings, because a wait is only affordable if the job still finishes (`timeout-minutes`; a
+# cancelled job saves nothing): one per answer, and one for everything a client, i.e. one source's
+# run, spends waiting. Past either, the request fails as rate-limited instead of being retried
+# sooner than the site asked. A 5xx is deliberately NOT subject to them: it is an upstream fault,
+# not a throttle, and its FetchError fails the run rather than degrading it.
+_MAX_RETRY_AFTER_SECONDS = 120.0
+_MAX_THROTTLE_WAIT_SECONDS = 900.0
 
 
 def _parses_as_json(response: httpx.Response) -> bool:
@@ -69,6 +72,14 @@ def _looks_like_edge_rate_block(response: httpx.Response) -> bool:
     return "cf-ray" in response.headers
 
 
+def _is_bot_challenge(response: httpx.Response) -> bool:
+    """True when Cloudflare answered with a challenge page (`cf-mitigated: challenge`, its
+    documented marker for one) instead of passing the request on. That is a site deciding not to
+    serve automated clients, not a site asking them to slow down: no wait and no later run gets
+    through it, and this bot does not try to look like something else."""
+    return response.headers.get("cf-mitigated", "").strip().lower() == "challenge"
+
+
 class FetchError(Exception):
     """Raised when a URL could not be fetched after retries.
 
@@ -77,12 +88,19 @@ class FetchError(Exception):
     genuine fault. A 429 is ALWAYS a rate-limit; a 403 only counts as one when the caller passes
     `rate_limited=True` (PoliteClient._request does so on an edge-block signature -- see
     `_looks_like_edge_rate_block`); every other status defaults to a real error.
+
+    `blocked` marks the one kind of `rate_limited` that no retry will clear: a challenge page (see
+    `_is_bot_challenge`). Such a source does not fail the run either, but it is reported as blocked,
+    because "retries next run" would be untrue.
     """
 
-    def __init__(self, url: str, status: int | None, *, rate_limited: bool | None = None) -> None:
+    def __init__(
+        self, url: str, status: int | None, *, rate_limited: bool | None = None, blocked: bool = False
+    ) -> None:
         self.url = url
         self.status = status
-        self.rate_limited = (status == 429) if rate_limited is None else rate_limited
+        self.blocked = blocked
+        self.rate_limited = (status == 429 or blocked) if rate_limited is None else rate_limited
         super().__init__(f"failed to fetch {url} (status={status})")
 
 
@@ -131,6 +149,7 @@ class PoliteClient:
         self._min_interval = 1.0 / rps if rps > 0 else 0.0
         self._sleep = sleep
         self._last_request_at: float | None = None
+        self._throttle_waited = 0.0  # seconds spent honouring 429s; see _MAX_THROTTLE_WAIT_SECONDS
         self._user_agent = user_agent
         # Robots rules are always evaluated under the canonical bot token, even when the
         # PRESENTED UA is a browser profile (politeness.uaProfile: browser): matching our own
@@ -297,14 +316,15 @@ class PoliteClient:
                 last_status = response.status_code
                 if attempt < _MAX_ATTEMPTS - 1:
                     delay = self._backoff_delay(attempt, response.headers.get("Retry-After"))
-                    if response.status_code == 429 and delay > _MAX_BACKOFF_SECONDS:
-                        # The rate-limiter asked us to wait longer than we're willing to block the
-                        # whole run for (see _MAX_BACKOFF_SECONDS): stop now rather than sleep for
-                        # minutes. FetchError(429) is flagged rate_limited, so the source degrades
-                        # cleanly and retries next run instead of eating the job timeout. 429-only
-                        # ON PURPOSE: a 5xx keeps its pre-existing honor-Retry-After-and-retry
-                        # behavior -- see the _MAX_BACKOFF_SECONDS comment above.
-                        raise FetchError(url, last_status)
+                    if response.status_code == 429:
+                        # Wait as asked, or stop: never retry sooner than the site said. 429-only ON
+                        # PURPOSE, see the comment on the two ceilings.
+                        if (
+                            delay > _MAX_RETRY_AFTER_SECONDS
+                            or self._throttle_waited + delay > _MAX_THROTTLE_WAIT_SECONDS
+                        ):
+                            raise FetchError(url, last_status)
+                        self._throttle_waited += delay
                     self._sleep(delay)
                     continue
                 raise FetchError(url, last_status)
@@ -328,8 +348,11 @@ class PoliteClient:
                 # Exception: a Cloudflare-style 403 is an edge rate/anti-bot block, not an origin
                 # decision, so flag it rate_limited (-> degraded, retry next run) -- but only when
                 # the response actually carries an edge signature, so a genuine 403 still fails.
-                rate_limited = response.status_code == 403 and _looks_like_edge_rate_block(response)
-                raise FetchError(url, response.status_code, rate_limited=rate_limited)
+                blocked = _is_bot_challenge(response)
+                rate_limited = blocked or (
+                    response.status_code == 403 and _looks_like_edge_rate_block(response)
+                )
+                raise FetchError(url, response.status_code, rate_limited=rate_limited, blocked=blocked)
 
             if accept is not None and not accept(response):
                 # 2xx but the payload failed the caller's validation (e.g. get_json's

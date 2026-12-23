@@ -265,6 +265,45 @@ def test_acquire_cloudflare_403_flagged_rate_limited_exits_degraded_3(
     assert "rate-limited" in health
 
 
+def test_unread_source_says_when_it_was_last_read(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys
+) -> None:
+    """A source refused every night looks, one row at a time, like a source refused once. The row
+    carries the newest `lastSeen` in the source's evidence, and a challenge page is not reported as
+    a rate-limit that the next run may clear."""
+    paths = DataPaths(tmp_path)
+    seed_taxonomy(paths)
+    write_descriptor(paths, "toy-walled", "toy-walled")
+    write_descriptor(paths, "toy-new", "toy-new")
+    register(
+        monkeypatch,
+        "toy-walled",
+        StrategyResult(observations=[obs("toy-walled:a", lastSeen="2026-07-13")], full_sweep=True, stats={}, cursor={}),
+    )
+    assert main(["acquire", "--data", str(tmp_path), "--source", "toy-walled", "--run-date", "2026-07-13"]) == 0
+    evidence = paths.evidence_products / "toy-walled" / "observations.jsonl"
+    before = evidence.read_bytes()
+
+    def challenge(desc, client, cursor, ctx):
+        raise FetchError("https://example.test/products.json", 403, blocked=True)
+
+    monkeypatch.setitem(STRATEGIES, "toy-walled", challenge)
+    monkeypatch.setitem(STRATEGIES, "toy-new", challenge)
+    capsys.readouterr()
+    assert main(["acquire", "--data", str(tmp_path), "--run-date", "2026-11-10"]) == 3
+    assert "BLOCKED toy-walled" in capsys.readouterr().out
+    assert evidence.read_bytes() == before
+
+    rows = {
+        line.split("|")[1].strip(): line
+        for line in (tmp_path / "review" / "acquisition-health.md").read_text(encoding="utf-8").splitlines()
+        if line.startswith("| toy-")
+    }
+    assert "| blocked |" in rows["toy-walled"]
+    assert "last read 2026-07-13, 120 days ago" in rows["toy-walled"]
+    assert "never read" in rows["toy-new"]
+
+
 def test_acquire_plain_403_not_flagged_is_genuine_error_exits_4(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys
 ) -> None:

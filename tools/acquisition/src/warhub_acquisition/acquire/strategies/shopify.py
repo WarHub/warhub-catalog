@@ -229,6 +229,7 @@ def shopify_strategy(
         "out_of_scope_vendor": 0,
         "unmapped_hints": 0,
         "detail_fetch_errors": 0,
+        "details_throttled": 0,
         "enumeration_capped": 0,
         "enumeration_capped_by_400": 0,
     }
@@ -337,13 +338,25 @@ def shopify_strategy(
     }
 
     refreshed_this_run: set[str] = set()
+    throttled = False
     for handle in to_fetch:
+        if throttled:
+            # Not asked for, so not an error: exactly what the budget does to the queue's tail.
+            stats["details_throttled"] += 1
+            if handle in old_updated_at:
+                new_updated_at[handle] = old_updated_at[handle]
+            continue
         product = products[handle]
         stats["details_fetched"] += 1
         try:
             detail = client.get_json(f"/products/{handle}.js")
-        except FetchError:
+        except FetchError as error:
             stats["detail_fetch_errors"] += 1
+            # A 429 gets here only after the client has waited as long as the store asked, or as
+            # long as it is allowed to. The store has answered for every page, not for this one, so
+            # the rest of the queue waits for the next run. (On 2026-12-19, 655 of mfr-warmachine's
+            # 663 detail requests failed one after another.) Any other failure is one page's own.
+            throttled = error.status == 429
             # A transient fetch failure must not destroy a previously-confirmed ean: preserve it
             # and leave the handle queued (via pending_details below) for a later run.
             if handle in old_updated_at:

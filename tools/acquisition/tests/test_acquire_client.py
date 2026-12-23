@@ -455,6 +455,7 @@ def test_cloudflare_403_is_flagged_rate_limited() -> None:
         client.get_json("/products.json")
     assert excinfo.value.status == 403
     assert excinfo.value.rate_limited is True
+    assert excinfo.value.blocked is False  # an edge refusal without a challenge page
     assert len(calls) == 1  # 403 is surfaced immediately, no retry
 
 
@@ -477,29 +478,84 @@ def test_plain_403_without_edge_signature_is_not_rate_limited() -> None:
     assert excinfo.value.rate_limited is False
 
 
-def test_429_retry_after_beyond_cap_gives_up_without_long_sleep() -> None:
-    """A Retry-After longer than _MAX_BACKOFF_SECONDS must NOT be slept literally (it would eat the
-    job's timeout-minutes and risk a mid-run cancellation with the cursor unsaved). The client
-    gives up immediately, flagged rate_limited, so the source degrades and retries next run."""
-    calls: list[str] = []
-    sleeps: list[float] = []
+def _throttling_client(retry_after: str, calls: list[str], sleeps: list[float], ok_after: int | None = None):
+    """A site that answers 429 with `retry_after`, and serves normally from request `ok_after` on."""
 
     def handler(request: httpx.Request) -> httpx.Response:
         calls.append(str(request.url))
-        return httpx.Response(429, headers={"Retry-After": "3600"}, text="slow down")
+        if ok_after is not None and len(calls) >= ok_after:
+            return httpx.Response(200, json={"ok": True})
+        return httpx.Response(429, headers={"Retry-After": retry_after}, text="local_rate_limited")
 
-    client = PoliteClient(
-        "https://example.test",
-        rps=1000,
-        transport=httpx.MockTransport(handler),
-        sleep=sleeps.append,
+    return PoliteClient(
+        "https://example.test", rps=1000, transport=httpx.MockTransport(handler), sleep=sleeps.append
     )
+
+
+def test_429_asking_for_a_minute_is_waited_out() -> None:
+    """Shopify's edge answers the first request of a run with `retry-after: 60` and serves the next
+    one. Giving up on that answer dropped every Shopify source on a throttled night."""
+    calls: list[str] = []
+    sleeps: list[float] = []
+    client = _throttling_client("60", calls, sleeps, ok_after=2)
+    assert client.get_json("/products.json") == {"ok": True}
+    assert len(calls) == 2
+    assert 60.0 in sleeps
+
+
+def test_429_retry_after_beyond_cap_gives_up_without_long_sleep() -> None:
+    """A Retry-After longer than _MAX_RETRY_AFTER_SECONDS must NOT be slept literally (it would eat
+    the job's timeout-minutes and risk a mid-run cancellation with the cursor unsaved), nor retried
+    sooner than the site asked: the client gives up at once, flagged rate_limited."""
+    calls: list[str] = []
+    sleeps: list[float] = []
+    client = _throttling_client("3600", calls, sleeps)
     with pytest.raises(FetchError) as excinfo:
         client.get_json("/products.json")
     assert excinfo.value.status == 429
     assert excinfo.value.rate_limited is True
+    assert excinfo.value.blocked is False
     assert len(calls) == 1  # gave up after the first attempt -- never retried
     assert sleeps == []  # never slept the hour-long Retry-After, nor any backoff at all
+
+
+def test_429_waits_are_capped_for_the_whole_client_not_just_per_answer() -> None:
+    """One client is one source's run. A site that throttles every page must not add two waits per
+    page until the job is cancelled: once the run's allowance is spent, a 429 fails at once."""
+    calls: list[str] = []
+    sleeps: list[float] = []
+    client = _throttling_client("100", calls, sleeps)
+    for _ in range(10):
+        with pytest.raises(FetchError):
+            client.get_json("/products.json")
+    waits = [s for s in sleeps if s == 100.0]
+    assert len(waits) == 9  # 900 s in all, then none
+    del calls[:]
+    with pytest.raises(FetchError):
+        client.get_json("/products.json")
+    assert len(calls) == 1
+
+
+def test_challenge_page_is_blocked_and_never_retried() -> None:
+    """Cloudflare marks a challenge page with `cf-mitigated: challenge`. It degrades the run like a
+    throttle, but it is told apart, because waiting for it is pointless."""
+    calls: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls.append(str(request.url))
+        return httpx.Response(
+            403, text="Just a moment...",
+            headers={"cf-ray": "8a1b", "Server": "cloudflare", "cf-mitigated": "challenge"},
+        )
+
+    client = PoliteClient(
+        "https://example.test", rps=1000, transport=httpx.MockTransport(handler), sleep=lambda seconds: None
+    )
+    with pytest.raises(FetchError) as excinfo:
+        client.get_json("/products.json")
+    assert excinfo.value.blocked is True
+    assert excinfo.value.rate_limited is True
+    assert len(calls) == 1
 
 
 def test_5xx_retry_after_beyond_cap_still_sleeps_and_retries() -> None:
