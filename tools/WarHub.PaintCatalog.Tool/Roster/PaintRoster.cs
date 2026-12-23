@@ -10,8 +10,8 @@ namespace WarHub.PaintCatalog.Tool.Roster;
 /// One brand's roster, <c>data/paints/rosters/&lt;brandSlug&gt;.yaml</c>: every release of the
 /// brand's paints the manufacturer's own evidence attests, one row per release (a brand label,
 /// range and pot size of one colour). Written by
-/// <c>tools/acquisition/scripts/gen_gw_paint_roster.py</c> as a pure function of committed GW
-/// evidence; this tool only reads it. A brand with a roster takes its fresh records from it, and
+/// <c>tools/acquisition/scripts/gen_gw_paint_roster.py</c> as a pure function of committed evidence:
+/// GW's own, and the barcodes shops state for GW's pots; this tool only reads it. A brand with a roster takes its fresh records from it, and
 /// from nothing else (PaintCatalogApp's <c>--rosters</c>).
 /// </summary>
 public sealed class PaintRoster
@@ -43,6 +43,11 @@ public sealed class RosterRelease
     public string? ProductCode { get; set; }
     public string? Ean { get; set; }
     public List<string>? AdditionalEans { get; set; }
+    /// <summary>
+    /// The barcodes among <see cref="Ean"/> and <see cref="AdditionalEans"/> that shops state and GW
+    /// does not. The archive takes them like the others; who said so stays in the roster.
+    /// </summary>
+    public List<RosterShopBarcode>? ShopBarcodes { get; set; }
     public List<RosterSku>? Skus { get; set; }
     public string? ColourFamily { get; set; }
     public bool? Colourless { get; set; }
@@ -64,6 +69,13 @@ public sealed class RosterRelease
         new[] { ProductCode }.Concat((Skus ?? []).Select(s => s.Code))
             .Where(c => !string.IsNullOrWhiteSpace(c))
             .Select(c => c!.Trim());
+}
+
+/// <summary>A barcode of a release that no GW evidence states, and the sources that do.</summary>
+public sealed class RosterShopBarcode
+{
+    public string Ean { get; set; } = "";
+    public List<string>? StatedBy { get; set; }
 }
 
 /// <summary>One trade code of a release. <see cref="Listed"/> is the roster's own (not archived).</summary>
@@ -202,6 +214,11 @@ public static partial class RosterLoader
                 // barcode fields hold, or no scan would find it.
                 if (!string.IsNullOrWhiteSpace(sku.Ean) && sku.Ean != r.Ean && r.AdditionalEans?.Contains(sku.Ean) != true)
                     problems.Add($"{where}: SKU {sku.Code}'s barcode {sku.Ean} is in neither ean nor additionalEans");
+            }
+            foreach (RosterShopBarcode shop in r.ShopBarcodes ?? [])
+            {
+                if (shop.Ean != r.Ean && r.AdditionalEans?.Contains(shop.Ean) != true)
+                    problems.Add($"{where}: the shops' barcode {shop.Ean} is in neither ean nor additionalEans");
             }
             IEnumerable<RosterLink> links = (r.Supersedes ?? []).Concat(r.SupersededBy is { } by ? [by] : []);
             foreach (RosterLink link in links)

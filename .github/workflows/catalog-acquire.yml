@@ -37,8 +37,8 @@ name: Nightly Acquisition
 #             the budget caps only the `_next/data` detail queue, whose records are 417-456 KB
 #             each. The arithmetic is at the group's matrix entry.
 #
-# The integrate job turns the two GW sources (G and H) into data/paints/rosters/ with
-# gen_gw_paint_roster.py, after the evidence merge and carry-over, so the sticky PR carries the
+# The integrate job turns the two GW sources (G and H), and the barcodes the shops state for GW's
+# paints, into data/paints/rosters/ with gen_gw_paint_roster.py, after the evidence merge and carry-over, so the sticky PR carries the
 # rosters beside the evidence they were generated from. That is the only part of data/paints this
 # workflow writes: the brand files are paint-catalog-update.yml's, which reads the rosters.
 #

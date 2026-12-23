@@ -121,9 +121,13 @@ named group of graded tones, and `tone`, the paint's place in it (1 is the darke
 
 **Built from rosters, not from Arcturus.** Each GW brand is built from `rosters/<slug>.yaml` alone,
 and its Arcturus file is skipped (`Roster/PaintRoster.cs`). `gen_gw_paint_roster.py` writes the
-rosters from GW's own evidence and nothing else: the trade sheets (`mfr-gw-trade`, with the
+rosters from GW's own evidence: the trade sheets (`mfr-gw-trade`, with the
 `register.jsonl` of dated inserts, deletions and code changes beside its observations) and the
-storefront's paint index (`mfr-gw-webstore-paints`). catalog-acquire.yml regenerates them after
+storefront's paint index (`mfr-gw-webstore-paints`). One field takes shops at their word too. GW
+publishes no barcode for many pots it no longer sells, so a barcode a shop states beside the pot's
+hobby number (GW's short code) joins the release's own, and `shopBarcodes` in the roster names who
+stated it. A barcode that could be the Citadel pot's or its Warhammer Colour relabel's is left out
+and reported. catalog-acquire.yml regenerates them after
 every harvest and commits them beside that evidence, and paint-catalog-update.yml builds the brand
 files from them. A roster is generated: never edit one.
 
