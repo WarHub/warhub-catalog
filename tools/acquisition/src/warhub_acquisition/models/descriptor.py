@@ -299,6 +299,14 @@ class SourceDescriptor(BaseModel):
     # other maker's rows it is one more retailer: its name and its barcode for an AK paint do not
     # outrank AK's (`kind_of`). Empty means everything it lists is its own.
     makes: list[str] = Field(default_factory=list)
+    # What this shop adds to the end of a product's name in its titles: regexes, each taken off.
+    # Tistaminis writes `New` on what it does not sell used, Radaddel's old pages `von Games Workshop`.
+    titleAdds: list[str] = Field(default_factory=list)
+    # This source prints names in capitals, and their usual spelling is looked up (resolve/spelling.py).
+    namesInCapitals: bool = False
+    # This source's names end after so many characters, wherever that falls in a word. A fuller name
+    # from another source that begins with the same letters is the product's (resolve/attributes.py).
+    namesCutAt: int | None = None
     # A maker's shop that also sells other companies' goods, and says so nowhere but in the article
     # number: `{regex over the whole sku: manufacturer slug}`, first match wins. Read when the evidence
     # is resolved, so adding a line moves the rows already stored.

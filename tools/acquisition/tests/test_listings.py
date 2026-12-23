@@ -126,3 +126,21 @@ def test_discontinued_is_kept_beside_the_title(title: str, name: str) -> None:
 def test_a_note_on_how_it_sells_is_no_part_of_the_name(title: str, name: str) -> None:
     out = read(row("ret-shop:a", name=title), kind="retailer")["ret-shop:a"]
     assert (out.name, says_discontinued(out)) == (name, False)
+
+
+@pytest.mark.parametrize(
+    "title, sku, name",
+    [
+        ("Bolt Action Armies Of Italy New", None, "Bolt Action Armies Of Italy"),
+        ("Bolt Action British Gurkhas New - WGB-BI-04", "WGB-BI-04", "Bolt Action British Gurkhas"),
+        # Somebody's house is not the maker.
+        ("Stark: Vorreiter von Haus Stark von CMON", None, "Stark: Vorreiter von Haus Stark"),
+        ("Brave New World", None, "Brave New World"),
+        # A name that is nothing else keeps it.
+        ("New", None, "New"),
+    ],
+)
+def test_what_a_shop_adds_to_its_titles_is_no_part_of_the_name(title: str, sku: str | None, name: str) -> None:
+    listing = row("ret-shop:a", name=title, sku=sku)
+    (out,) = as_products({listing.key: listing}, "retailer", [r"\s+(?i:new)", r"\s+von CMON"])
+    assert out.name == name

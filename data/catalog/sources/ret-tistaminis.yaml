@@ -55,3 +55,6 @@ contract:
 # The shop buys the magazine from Warlord and tags it `Warlord Games`. The numbers are the magazine's own.
 makerBySku:
   'WG?I\d{3}': wargames-illustrated
+# GW's and Army Painter's goods are titled in capitals here, and `New` is said of what is not sold used.
+namesInCapitals: true
+titleAdds: ['\s+(?i:new)']

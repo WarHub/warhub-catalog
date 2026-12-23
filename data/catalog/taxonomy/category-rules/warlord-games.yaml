@@ -252,9 +252,9 @@ clauses:
     category: miniatures
     packaging: bundle
     note: armies made up of boxes sold on their own
-  - nameMatches: '\bmedals reward\b|\bexpansion pack\b|\bsquadron\b|\bplastic (boxed set|infantry|tank kit)\b|\bboxed? set$|\bframe$|\bvon warlord games$'
+  - nameMatches: '\bmedals reward\b|\bexpansion pack\b|\bsquadron\b|\bplastic (boxed set|infantry|tank kit)\b|\bboxed? set$|\bframe$|\b(armoured car|wirbelwind|squad in greatcoats|dacian nobles|gaul warriors|studebaker us6 truck)$'
     category: miniatures
-    note: loyalty figures, squadrons, sprues, and the units Radaddel lists in German
+    note: loyalty figures, squadrons, sprues, and units only Radaddel lists
   - codeMatches: '^(WG[ABPRZ]-?[A-Z0-9]|ACW\d|AGM\d|AW\d|AT\d|FN\d|BA-|HB-|DIRECT-WGB|3030200003$|4030200013$|6930000002$|264460045141$|405107401NEW$)'
     category: miniatures
     note: Warlord's and its suppliers' older codes for a unit or a model

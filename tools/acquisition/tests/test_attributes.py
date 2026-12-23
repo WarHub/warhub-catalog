@@ -838,6 +838,13 @@ def test_a_classification_fills_a_hole_and_can_never_overrule_a_source() -> None
     assert (filled.gameSystems, filled.gameSystemsBasis) == (["warhammer-40k"], "classified")
 
 
+def test_a_classification_is_found_by_the_title_it_was_made_from() -> None:
+    decisions = {"mfr/raven-guard-dice-new": {"gameSystem": "warhammer-40k", "faction": None}}
+    dice = _product(id="mfr/raven-guard-dice", name="Raven Guard Dice")
+    assert apply_classification(dice, decisions).gameSystems == []
+    assert apply_classification(dice, decisions, titles=["RAVEN GUARD DICE New"]).gameSystems == ["warhammer-40k"]
+
+
 # --- settings: the layer above the game --------------------------------------------------------
 
 
@@ -920,3 +927,29 @@ def test_an_override_of_the_category_stamps_its_basis() -> None:
                                status="current", firstSeen="2026-07-01", category="paint", categoryBasis="mapped")
     patched = apply_overrides(product, Overrides(products={"vallejo/28890": {"category": "hobby-auxiliary"}}))
     assert (patched.category, patched.categoryBasis) == ("hobby-auxiliary", "override")
+
+
+@pytest.mark.parametrize(
+    "cut, fuller, name",
+    [
+        # 40 characters of it, and the shop has the rest.
+        ("Slaves to Darkness: Chaos Warriors of th", "Slaves to Darkness - Chaos Warriors of the Void",
+         "Slaves to Darkness - Chaos Warriors of the Void"),
+        # The 40th was a space, which is gone.
+        ("Chaos Space Marines: Hellforged Warband", "Chaos Space Marines: Hellforged Warband Battleforce",
+         "Chaos Space Marines: Hellforged Warband Battleforce"),
+        # It just fitted: the bracket is closed.
+        ("Warhammer 40000: Introductory Set (ENG)X"[:-1], "Warhammer 40000: Introductory Set (ENG) 2023",
+         "Warhammer 40000: Introductory Set (ENG)"),
+        # Too short to have been cut.
+        ("Chaos Warriors", "Chaos Warriors and a Dice Set", "Chaos Warriors"),
+        # Another name altogether.
+        ("Slaves to Darkness: Chaos Warriors of th", "Chaos Warriors", "Slaves to Darkness: Chaos Warriors of th"),
+    ],
+)
+def test_a_name_its_source_cut_short_is_finished_by_another(cut: str, fuller: str, name: str) -> None:
+    members = [obs("mfr-gw:a", name=cut), obs("ret-a:a", name=fuller)]
+    product = resolve_attributes("games-workshop/1", members, KINDS, NO_EAN, "1", names_cut_at={"mfr-gw": 40})
+    assert product.name == name
+    # A source that does not cut names is taken at its word.
+    assert resolve_attributes("games-workshop/1", members, KINDS, NO_EAN, "1").name == cut

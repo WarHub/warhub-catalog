@@ -1,11 +1,13 @@
 """Fold an entity's observations into one canonical record; derive lifecycle."""
 import re
+from collections.abc import Iterable
 
 from warhub_acquisition.models.catalog import CanonicalProduct, Overrides
 from warhub_acquisition.taxonomy import Settings
 from warhub_acquisition.models.descriptor import KIND_PRIORITY, kind_of
 from warhub_acquisition.models.observation import Observation
 from warhub_acquisition.resolve.corroborate import EanResolution
+from warhub_acquisition.resolve.identity import entity_id
 from warhub_acquisition.resolve.listings import is_gift_copy, page_is_gone, says_discontinued
 from warhub_acquisition.resolve.set_refs import (
     contents_from_case_sku,
@@ -73,6 +75,23 @@ def _lifecycle(members: list[Observation], kinds: dict[str, str], miss_threshold
     return "suspected-discontinued", len(dropped) == len(shops)
 
 
+def _letters(name: str) -> str:
+    return "".join(c for c in name.lower() if c.isalnum())
+
+
+def _whole_name(members: list[Observation], cut_at: dict[str, int]) -> str:
+    """The first member's name, or the fuller one it is the beginning of, where its source cuts names
+    (`SourceDescriptor.namesCutAt`). A space the cut fell on is gone, hence one character less. A name
+    that ends in a closed bracket just fitted."""
+    first = members[0]
+    limit = cut_at.get(first.source_id)
+    if limit is None or len(first.name) < limit - 1 or first.name.endswith(")"):
+        return first.name
+    begins = _letters(first.name)
+    longer = (m.name for m in members[1:] if _letters(m.name).startswith(begins) and len(_letters(m.name)) > len(begins))
+    return next(longer, first.name)
+
+
 def resolve_attributes(
     entity: str,
     members: list[Observation],
@@ -85,6 +104,7 @@ def resolve_attributes(
     member_codes: dict[str, str | None] | None = None,
     default_hints: dict[str, dict[str, str]] | None = None,
     stale_fields: dict[str, list[str]] | None = None,
+    names_cut_at: dict[str, int] | None = None,
 ) -> CanonicalProduct:
     # A repackaging join folds an OLD product code's observations (superseded) into the surviving
     # entity. Their attributes describe the retired box (a stale price, an old image), so within a
@@ -152,6 +172,7 @@ def resolve_attributes(
         fields[name] = _first([getattr(member, name) for member in eligible])
     for name in _HINT_FIELDS:
         fields[name] = _first([_claimed(member, name) for member in _for(name)])
+    fields["name"] = _whole_name(_for("name"), names_cut_at or {})
 
     # A SOURCE ROW NAMES ONE GAME, AND SO DOES THIS FOLD. Measured 2026-09-01 over all 19,904
     # observations carrying a `gameSystem` hint -- legacy-catalog, mfr-gw-algolia,
@@ -278,7 +299,10 @@ def apply_overrides(product: CanonicalProduct, overrides: Overrides) -> Canonica
 
 
 def apply_classification(
-    product: CanonicalProduct, decisions: dict[str, dict], accepted: str = "classified"
+    product: CanonicalProduct,
+    decisions: dict[str, dict],
+    accepted: str = "classified",
+    titles: Iterable[str] = (),
 ) -> CanonicalProduct:
     """Apply an LLM classification, and ONLY where the evidence said nothing.
 
@@ -292,8 +316,13 @@ def apply_classification(
 
     A guess is now what it always was, ranked accordingly: it fills a hole and can never fill
     anything else. A human override still outranks it, because `apply_overrides` still runs after.
+
+    A decision is filed under the id the product had when it was made. For a product without a code
+    that was its listing's title, whatever the resolver has learned to take off titles since, so the
+    listings' `titles` are looked up too.
     """
-    decision = decisions.get(product.id)
+    ids = [product.id, *(entity_id(product.manufacturer, None, title) for title in titles)]
+    decision = next((decisions[i] for i in ids if i in decisions), None)
     if not decision or product.gameSystems or not decision.get("gameSystem"):
         return product
     # THE DECISION FILE STAYS SCALAR and is not migrated, because its scalar shape is its contract:

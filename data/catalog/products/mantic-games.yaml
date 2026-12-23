@@ -12295,7 +12295,7 @@ products:
     evidence:
       - mfr-manticgames:316505
   - id: mantic-games/MGDG154
-    name: 'DIGITAL EDITION Galactic Tour: Magnetar Circuit'
+    name: 'Digital Edition Galactic Tour: Magnetar Circuit'
     manufacturer: mantic-games
     productCode: MGDG154
     sku: MGDG154
@@ -12764,7 +12764,7 @@ products:
       - legacy-catalog:mantic-games/deadzone/general/deadzone-getting-started-free-rules
       - mfr-manticgames:409823
   - id: mantic-games/MGDG171
-    name: 'Firefight: Second Edition Rulebook And Force Lists – DIGITAL EDITION'
+    name: 'Firefight: Second Edition Rulebook And Force Lists – Digital Edition'
     manufacturer: mantic-games
     productCode: MGDG171
     sku: MGDG171
@@ -25932,7 +25932,7 @@ products:
       - legacy-catalog:mantic-games/kings-of-war/general/kings-of-war-third-edition-collectors-bundle
       - mfr-manticgames:28559
   - id: mantic-games/MGKW502
-    name: 'KINGS OF WAR: THIRD GAMERS BUNDLE'
+    name: 'Kings of War: Third Gamers Bundle'
     manufacturer: mantic-games
     productCode: MGKW502
     sku: MGKW502
@@ -37975,6 +37975,7 @@ products:
     evidence:
       - legacy-catalog:mantic-games/kings-of-war/general/riftforged-orc-storm-giant
       - mfr-manticgames:429975
+      - ret-radaddel:/riftforged-orc-storm-giant
   - id: mantic-games/MGKWO60-1
     name: Orc Gore Riders Regiment
     manufacturer: mantic-games
@@ -42859,7 +42860,7 @@ products:
       - ret-goblingaming:witch-hunter-shuugch-kings-of-war
       - ret-tistaminis:kings-of-war-xirkaali-witch-hunter-shuugch
   - id: mantic-games/MGKWX203
-    name: Xirkaali Xorxoi Prowlmaster BUNDLE ITEM
+    name: Xirkaali Xorxoi Prowlmaster Bundle Item
     manufacturer: mantic-games
     productCode: MGKWX203
     sku: MGKWX203
@@ -62280,7 +62281,7 @@ products:
     evidence:
       - mfr-manticgames:22376
   - id: mantic-games/MGWEWD002
-    name: CALL TO ARMS SURVIVOR BUNDLE
+    name: Call To Arms Survivor Bundle
     manufacturer: mantic-games
     productCode: MGWEWD002
     sku: MGWEWD002
@@ -64362,7 +64363,7 @@ products:
     evidence:
       - mfr-manticgames:484102
   - id: mantic-games/MGWO101-DEU
-    name: Worms - Das Brettspiel (deutsch) von Mantic Games
+    name: Worms - Das Brettspiel (deutsch)
     manufacturer: mantic-games
     productCode: MGWO101-DEU
     sku: '129508'
@@ -67370,8 +67371,12 @@ products:
     name: A Storm In The Shires & 4th Edition Books Bundle
     manufacturer: mantic-games
     sku: BUNDLE
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - kings-of-war
+    gameSystemsBasis: classified
+    settings:
+      - pannithor
+    settingsBasis: derived
     category: miniatures
     categoryBasis: code
     packaging: bundle
@@ -67952,7 +67957,7 @@ products:
       - legacy-catalog:mantic-games/kings-of-war/general/champions-company-bundle-the-voidtalon
       - mfr-manticgames:494737
   - id: mantic-games/clash-of-kings-doubles-ticket-2020
-    name: CLASH OF KINGS DOUBLES TICKET 2020
+    name: Clash of Kings Doubles Ticket 2020
     manufacturer: mantic-games
     sku: MGEV001-old1
     gameSystems:
@@ -68969,7 +68974,7 @@ products:
     evidence:
       - mfr-manticgames:523845
   - id: mantic-games/free-promotional-halo-flashpoint-digital-pdf
-    name: 'FREE PROMOTIONAL Halo: Flashpoint Digital PDF'
+    name: 'Free Promotional Halo: Flashpoint Digital PDF'
     manufacturer: mantic-games
     sku: NOTANITEM
     gameSystems:
@@ -69355,7 +69360,7 @@ products:
     evidence:
       - legacy-catalog:mantic-games/halo-flashpoint/general/heroes-of-reach-bundle
   - id: mantic-games/how-will-you-survive
-    name: HOW WILL YOU SURVIVE?
+    name: How Will You Survive?
     manufacturer: mantic-games
     sku: ''
     gameSystems:
@@ -69793,7 +69798,7 @@ products:
     evidence:
       - mfr-manticgames:563475
   - id: mantic-games/kings-of-war-invasion-expansion-book-1-signed-bundle-item
-    name: Kings of War Invasion – Expansion Book 1 SIGNED BUNDLE ITEM
+    name: Kings of War Invasion – Expansion Book 1 Signed Bundle Item
     manufacturer: mantic-games
     sku: MGKWM132-SIG
     gameSystems:
@@ -69850,7 +69855,7 @@ products:
     evidence:
       - mfr-manticgames:563474
   - id: mantic-games/kings-of-war-rulebook-4th-edition-signed-bundle-item
-    name: Kings of War Rulebook – 4th Edition SIGNED BUNDLE ITEM
+    name: Kings of War Rulebook – 4th Edition Signed Bundle Item
     manufacturer: mantic-games
     sku: MGKWM131-SIG
     gameSystems:
@@ -70645,8 +70650,8 @@ products:
     url: https://www.manticgames.com/pathfinder-box-1/
     evidence:
       - mfr-manticgames:488408
-  - id: mantic-games/ratkin-clawshots-troop-von-mantic-games
-    name: Ratkin Clawshots Troop von Mantic Games
+  - id: mantic-games/ratkin-clawshots-troop
+    name: Ratkin Clawshots Troop
     manufacturer: mantic-games
     sku: '125664'
     ean: '5060469666747'
@@ -70735,8 +70740,8 @@ products:
     evidence:
       - legacy-catalog:mantic-games/halo-flashpoint/general/recon-bundle-organised-play
       - mfr-manticgames:518993
-  - id: mantic-games/riftforged-orc-helstrikers-von-mantic-games
-    name: Riftforged Orc Helstrikers von Mantic Games
+  - id: mantic-games/riftforged-orc-helstrikers
+    name: Riftforged Orc Helstrikers
     manufacturer: mantic-games
     sku: '125651'
     gameSystemsBasis: unknown
@@ -70748,19 +70753,6 @@ products:
     url: https://www.radaddel.de/riftforged-orc-helstrikers
     evidence:
       - ret-radaddel:/riftforged-orc-helstrikers
-  - id: mantic-games/riftforged-orc-storm-giant-von-mantic-games
-    name: Riftforged Orc Storm Giant von Mantic Games
-    manufacturer: mantic-games
-    sku: '125652'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
-    category: miniatures
-    categoryBasis: code
-    status: current
-    firstSeen: '2026-07-13'
-    url: https://www.radaddel.de/riftforged-orc-storm-giant
-    evidence:
-      - ret-radaddel:/riftforged-orc-storm-giant
   - id: mantic-games/rotatek-rockslides-brokkr-team
     name: Rotatek Rockslides Brokkr Team
     manufacturer: mantic-games
