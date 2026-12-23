@@ -84,6 +84,23 @@ def test_both_sides_observed_as_distinct_entities_is_ready_to_promote(tmp_path: 
     assert proposal["assertedBy"] == "mfr-gw-trade:99120110002"
 
 
+def test_a_link_the_catalog_already_publishes_is_not_ready_to_promote(tmp_path: Path) -> None:
+    # The maker's store stated it (`idOutlivesCode`), so there is nothing to paste into matches.yaml.
+    paths = _seed(
+        tmp_path,
+        observations=[
+            {**NEW, "hints": {"supersedes": [{"productCode": "99120110001"}]}},
+            {"key": "mfr-gw-trade:99120110001", "name": "WIDGET", "sku": "99120110001", "archived": True},
+        ],
+        products=[
+            _product("games-workshop/99120110002", "99120110002", ["mfr-gw-trade:99120110002"]),
+            {**_product("games-workshop/99120110001", "99120110001", ["mfr-gw-trade:99120110001"]),
+             "supersededBy": "games-workshop/99120110002"},
+        ],
+    )
+    assert [p["bucket"] for p in generate_supersession_proposals(paths)] == [ALREADY_DECLARED]
+
+
 def test_retired_code_nothing_observes_is_reported_not_silently_dropped(tmp_path: Path) -> None:
     # The population no mechanism reaches yet: the register says the code existed, but no source
     # observes it, so there is no entity to link. It must still be counted and carry its barcode.

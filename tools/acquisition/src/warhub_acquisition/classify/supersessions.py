@@ -201,6 +201,11 @@ def generate_supersession_proposals(paths: DataPaths) -> list[dict]:
         for retired, surviving in matches.supersessions.items()
     }
     entity_by_key, entity_by_code, records = _catalog_index(paths)
+    # The published links are the declared ones and the ones the maker's store states
+    # (resolve/releases.py); an edge the catalog already has is not one to propose.
+    declared = {
+        entity: record["supersededBy"] for entity, record in records.items() if record.get("supersededBy")
+    } | declared
     sku_ids = {sid: d.skuIsListingId for sid, d in load_descriptors(paths.sources).items()}
 
     # Collect edges first so a retired code asserted against two survivors can be spotted before

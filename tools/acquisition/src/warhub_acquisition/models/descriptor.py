@@ -239,6 +239,11 @@ class SourceDescriptor(BaseModel):
     # matches the maker's `codePattern`: a six-digit house number is indistinguishable from a
     # Corvus Belli reference.
     skuIsListingId: bool = False
+    # This source is the MAKER'S OWN STORE and its observation keys end in `-<product code>` after
+    # an id the store gave the product page. The id stays when the product is repackaged under a new
+    # code, so two codes that have appeared behind one id are two releases of one product, and
+    # `resolve/releases.py` links them (`supersedes` / `supersededBy`) without anyone declaring it.
+    idOutlivesCode: bool = False
     # This source's `manufacturer` names the SHELF a row was filed under, not the company that made
     # the thing. Where such a row shares a product URL with a row from a source that is not filed
     # this way, `resolve/join.py` takes the other source's manufacturer before it groups anything.
@@ -303,6 +308,14 @@ class SourceDescriptor(BaseModel):
     # by all product sources and by the paint sources that declare no carve-out; each records why
     # in a comment on its own descriptor.
     crossoverToProducts: Crossover | None = None
+
+    @model_validator(mode="after")
+    def _only_a_maker_states_releases(self) -> "SourceDescriptor":
+        # A shop's page id says what the shop lists on one page, which is not a statement about what
+        # the maker released.
+        if self.idOutlivesCode and self.kind != "manufacturer":
+            raise ValueError(f"{self.id}: idOutlivesCode requires `kind: manufacturer` (got {self.kind!r})")
+        return self
 
     @model_validator(mode="after")
     def _crossover_only_from_paints(self) -> "SourceDescriptor":

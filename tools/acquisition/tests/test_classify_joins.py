@@ -779,3 +779,18 @@ def test_declared_supersession_pair_is_not_proposed_as_a_join(tmp_path: Path) ->
 
     write_yaml(paths.matches, {"supersessions": {"games-workshop/99120204012": "games-workshop/99120204035"}})
     assert generate_candidates(paths) == []
+
+
+def test_a_published_link_nobody_declared_is_not_proposed_as_a_join(tmp_path: Path) -> None:
+    """The maker's own store can state a release (`idOutlivesCode`), and then the link is on the
+    record and not in matches.yaml. It is as settled as a declared one."""
+    paths = DataPaths(tmp_path)
+    write_taxonomy(paths, ["games-workshop"])
+    retired = _product("games-workshop/99120204012", "Dryads", "games-workshop", sku="99120204012",
+                       ean="5011921062164", evidence=["mfr-gw-trade:99120204012"])
+    current = _product("games-workshop/99120204035", "Dryads", "games-workshop", sku="99120204035",
+                       ean="5011921179398", evidence=["mfr-gw-trade:99120204035"])
+    write_products(
+        paths, "games-workshop", [{**retired, "supersededBy": "games-workshop/99120204035"}, current]
+    )
+    assert generate_candidates(paths) == []
