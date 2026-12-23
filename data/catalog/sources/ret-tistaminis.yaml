@@ -52,3 +52,6 @@ contract:
   requiredFieldRates:
     name: 1.0
     sku: 0.8
+# The shop buys the magazine from Warlord and tags it `Warlord Games`. The numbers are the magazine's own.
+makerBySku:
+  'WG?I\d{3}': wargames-illustrated

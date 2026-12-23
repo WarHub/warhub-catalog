@@ -232,7 +232,7 @@ public class RoleClassifierTests
     [InlineData("ammo-mig", "Primers", "Red Primer  High Lights")]
     [InlineData("ammo-mig", "Primers", "Red Primer Base")]
     [InlineData("vallejo", "Panzer Aces", "Track Primer")]
-    [InlineData("scale75", "Warfront  Range", "Rotbraun Primer")]
+    [InlineData("scale75", "Warfront Range", "Rotbraun Primer")]
     [InlineData("mr-hobby", "Mr Color", "Chromate Yellow Primer Fs33481")]
     [InlineData("ak-interactive", "Air (3rd Gen)", "Wwi German Grey-green Primer")]
     [InlineData("ak-interactive", "Air", "FS 36118 Medium Gunship Grey")]

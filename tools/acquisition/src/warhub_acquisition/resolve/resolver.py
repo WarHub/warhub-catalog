@@ -255,7 +255,8 @@ def select_product_observations(
         if rule is None:
             continue
         spec = rule.model_dump()
-        for observation in source.values():
+        for stored in source.values():
+            observation = stored.model_copy(update={"name": listings.plain_name(stored.name)})
             stamp = crossover.category_for(observation.model_dump(), spec)
             if stamp is None:
                 continue

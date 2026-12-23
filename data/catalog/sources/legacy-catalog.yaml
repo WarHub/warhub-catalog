@@ -83,3 +83,6 @@ staleFields:
 # Grim Black` -- same code, same name, same price, same image, one record per source. None of the
 # 772 carries a barcode, so nothing was ever going to fuse them.
 manufacturerIsShelf: true
+# The import read Warlord's store as Warlord's own range, magazine included.
+makerBySku:
+  'WI\d{3}': wargames-illustrated

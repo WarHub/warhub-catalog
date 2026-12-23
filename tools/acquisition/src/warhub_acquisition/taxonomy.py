@@ -101,7 +101,8 @@ class Taxonomy:
         code = sku.upper().replace(" ", "")
         for prefix in spec.codeStrip:
             code = code.removeprefix(prefix.upper())
-        code = code.removesuffix("-EN")
+        # An English edition, and a shop's damaged copy (resolve/listings.py).
+        code = code.removesuffix("-EN").removesuffix("-DING")
         for rewrite in spec.codeRewrite:
             code = re.sub(rf"^(?:{rewrite.match})$", rewrite.replace, code, count=1)
         match = re.fullmatch(spec.codePattern, code, flags=re.IGNORECASE)

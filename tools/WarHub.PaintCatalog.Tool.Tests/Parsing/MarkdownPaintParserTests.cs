@@ -105,6 +105,21 @@ public class MarkdownPaintParserTests
     }
 
     [Fact]
+    public void Parse_DoubledSpaces_AreOne()
+    {
+        string content = """
+            |Name|Code|Set|R|G|B|Hex|
+            |---|---|---|---|---|---|---|
+            |French Green  2|AK4055|Warfront  Range|48|51|42|`#30332A`|
+            """;
+
+        Paint paint = Assert.Single(MarkdownPaintParser.Parse(content));
+
+        Assert.Equal("French Green 2", paint.Name);
+        Assert.Equal("Warfront Range", paint.Set);
+    }
+
+    [Fact]
     public void Parse_SpecialCharactersInNames_Preserved()
     {
         string content = """

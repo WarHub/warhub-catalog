@@ -1,8 +1,10 @@
 # tools/acquisition/src/warhub_acquisition/resolve/listings.py
 """What a store's row says about its LISTING, taken off before anyone reads it as a product.
 
-The ledger keeps what a store published, word for word. Four things a store publishes describe
-its listing and not the thing sold:
+The ledger keeps what a store published, word for word. Its slips of the keyboard and of its own
+software are no part of a name: tabs, doubled and invisible spaces, `&amp;`, and the quotation marks
+of the Windows character set, which arrive as control characters (`plain_name`). And five things a
+store publishes describe its listing and not the thing sold:
 
 A GIFT COPY. The free-gift app some Shopify stores run puts a second listing beside each product a
 promotion gives away: the handle gains `-sca_clone_freegift`, the title `» ` and ` (100% off)`, the
@@ -21,8 +23,14 @@ A NOTE ON HOW IT SELLS, before or after the title: `(PREORDER)`, `– SOLD OUT`,
 comes and goes while the product stays, and a product with no code takes its id from the title.
 `DISCONTINUED` is the one note that says something about the product, so it is kept beside the
 title (`says_discontinued`); whose word that is, attributes.py decides.
+
+A DAMAGED COPY. Game Nerdz sells dented boxes under the product's own number with `-DING` after it
+(taxonomy.py takes that off) and `(Ding & Dent)` after the title. The price and the stock are the
+copy's, not the product's.
 """
+import html
 import re
+import unicodedata
 from collections.abc import Mapping
 
 from warhub_acquisition.models.observation import Observation
@@ -43,6 +51,20 @@ _NOTE_AFTER = re.compile(rf"(?:^|[\s/–-]+|(?<=\W))[(\[*\"]?(?P<note>{_NOTE})[)
 # `[Special Issue – Sold Out for 2026]`: the special issue is the product, the rest is the note.
 _NOTE_WITHIN = re.compile(rf"\s*–\s*(?P<note>{_NOTE})(?=\]$)", re.IGNORECASE)
 _SAYS = "listedAs"
+_DAMAGED = re.compile(r"\s*\(ding (?:&|and) dent\)", re.IGNORECASE)
+# U+0080 to U+009F are control characters. In a name each is the Windows character of that number.
+_WINDOWS = {n: bytes([n]).decode("cp1252", "ignore") for n in range(0x80, 0xA0)}
+
+
+def plain_name(name: str) -> str:
+    text = html.unescape(name).translate(_WINDOWS)
+    # `Cf` is the invisible kind: a soft hyphen, a zero-width space, a byte-order mark.
+    return " ".join("".join(c for c in text if unicodedata.category(c) != "Cf").split())
+
+
+def _plainly_named(row: Observation) -> Observation:
+    name = plain_name(row.name)
+    return row if name == row.name else row.model_copy(update={"name": name})
 
 
 def is_gift_copy(key: str) -> bool:
@@ -59,7 +81,7 @@ def page_is_gone(row: Observation) -> bool:
 
 
 def _without_notes(row: Observation) -> Observation:
-    name, notes = row.name.strip(), []
+    name, notes = row.name, []
     while found := _NOTE_WITHIN.search(name) or _NOTE_AFTER.search(name) or _NOTE_BEFORE.search(name):
         name = (name[: found.start()] + name[found.end() :]).strip()
         notes.append(found["note"])
@@ -92,6 +114,7 @@ def _gift_copy(row: Observation, original: Observation | None) -> Observation:
 def as_products(rows: Mapping[str, Observation], kind: str) -> list[Observation]:
     """One source's rows, keyed by observation key, with what is only about the listing removed."""
     products: list[Observation] = []
+    rows = {key: _plainly_named(row) for key, row in rows.items()}
     for key, row in rows.items():
         if is_gift_copy(key):
             row = _gift_copy(row, rows.get(key.removesuffix(_GIFT_COPY)))
@@ -101,6 +124,8 @@ def as_products(rows: Mapping[str, Observation], kind: str) -> list[Observation]
                 update = {field: None for field in _PRICES if getattr(row, field) == 0}
             if _IN_ENGLISH.search(row.name):
                 update["name"] = _IN_ENGLISH.sub("(English)", row.name)
+            if _DAMAGED.search(row.name):
+                update |= {**_NO_PRICE, "availability": None, "name": _DAMAGED.sub("", row.name)}
             row = row.model_copy(update=update) if update else row
         products.append(_without_notes(row))
     return products

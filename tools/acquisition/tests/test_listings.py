@@ -56,6 +56,30 @@ def test_a_makers_free_download_stays_free() -> None:
     assert read(pdf)["mfr-maker:rules-pdf"] == pdf
 
 
+@pytest.mark.parametrize(
+    "written, read_as",
+    [
+        ("Green Stuff World\tBasing Sets - Avatar World", "Green Stuff World Basing Sets - Avatar World"),
+        ("Field Grey\xa0 Base 2 (Grey Uniform). ", "Field Grey Base 2 (Grey Uniform)."),
+        ("Noble Warriors vs. The\u202fCockatrix", "Noble Warriors vs. The Cockatrix"),
+        ("Movement &amp; Range Tools Pack", "Movement & Range Tools Pack"),
+        ("Neoprene Mat 48\x94x48\x94", "Neoprene Mat 48”x48”"),
+        ("\ufeffThe Early\u200b Libyan cha\xadriot", "The Early Libyan chariot"),
+        ("Galadriel™ & Celeborn – “Lothlórien”", "Galadriel™ & Celeborn – “Lothlórien”"),
+    ],
+)
+def test_a_name_is_read_without_the_slips_of_its_store(written: str, read_as: str) -> None:
+    assert read(row("mfr-maker:thing", name=written))["mfr-maker:thing"].name == read_as
+
+
+def test_a_damaged_copy_is_the_product_without_its_price() -> None:
+    dented = row("ret-shop:n5-ding-dent", name="Infinity: N5 (Hardcover) (DIng & Dent)", priceUsd=30.0,
+                 availability="in_stock", sku="CVB287703-DING")
+    copy = read(dented, kind="retailer")["ret-shop:n5-ding-dent"]
+    assert (copy.name, copy.priceUsd, copy.availability) == ("Infinity: N5 (Hardcover)", None, None)
+    assert copy.sku == "CVB287703-DING"  # taxonomy.normalize_code takes the shop's suffix off
+
+
 def test_a_shops_note_about_the_language_is_in_the_makers_words() -> None:
     book = row("ret-shop:book", name="White Dwarf 530 (Nov-26) (englisch)")
     assert read(book, kind="retailer")["ret-shop:book"].name == "White Dwarf 530 (Nov-26) (English)"
