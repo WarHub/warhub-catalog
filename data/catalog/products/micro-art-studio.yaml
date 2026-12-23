@@ -940,10 +940,14 @@ products:
   - id: micro-art-studio/H00211
     name: 'Tianyu Town: Fangwu'
     manufacturer: micro-art-studio
+    productCode: H00211
     sku: '130665'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
-    categoryBasis: unknown
+    gameSystemsBasis: setting
+    settings:
+      - world-war-two
+    settingsBasis: code
+    category: terrain
+    categoryBasis: code
     status: current
     availability: in_stock
     firstSeen: '2026-12-16'
@@ -955,10 +959,14 @@ products:
   - id: micro-art-studio/H00212
     name: 'Tianyu Town: Jiaowu'
     manufacturer: micro-art-studio
+    productCode: H00212
     sku: '130666'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
-    categoryBasis: unknown
+    gameSystemsBasis: setting
+    settings:
+      - world-war-two
+    settingsBasis: code
+    category: terrain
+    categoryBasis: code
     status: current
     availability: in_stock
     firstSeen: '2026-12-16'
@@ -970,10 +978,14 @@ products:
   - id: micro-art-studio/H00213
     name: 'Tianyu Town: Zhimiao'
     manufacturer: micro-art-studio
+    productCode: H00213
     sku: '130667'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
-    categoryBasis: unknown
+    gameSystemsBasis: setting
+    settings:
+      - world-war-two
+    settingsBasis: code
+    category: terrain
+    categoryBasis: code
     status: current
     availability: in_stock
     firstSeen: '2026-12-16'
@@ -985,10 +997,14 @@ products:
   - id: micro-art-studio/H00214
     name: 'Tianyu Town: Da Fangzi'
     manufacturer: micro-art-studio
+    productCode: H00214
     sku: '130668'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
-    categoryBasis: unknown
+    gameSystemsBasis: setting
+    settings:
+      - world-war-two
+    settingsBasis: code
+    category: terrain
+    categoryBasis: code
     status: current
     availability: in_stock
     firstSeen: '2026-12-16'
@@ -1002,6 +1018,8 @@ products:
     manufacturer: micro-art-studio
     productCode: H00215
     sku: H00215
+    ean: '5907652564919'
+    eanConfidence: provisional
     gameSystems:
       - achtung-panzer
       - bolt-action
@@ -1017,6 +1035,7 @@ products:
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 22.0
+    priceEur: 19.15
     url: https://store.warlordgames.com/products/pre-painted-ww2-ruin-1
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/files/H00215_Pre-paintedWWIIRuin2_01.jpg?v=1731947614
     description: |-
@@ -1034,11 +1053,14 @@ products:
     evidence:
       - legacy-catalog:warlord-games/bolt-action/general/pre-painted-ww2-ruin-1
       - mfr-warlord-store:pre-painted-ww2-ruin-1
+      - ret-radaddel:pre-painted-ruin-1
   - id: micro-art-studio/H00216
     name: Pre-Painted WW2 Ruin 2
     manufacturer: micro-art-studio
     productCode: H00216
     sku: H00216
+    ean: '5907652564926'
+    eanConfidence: provisional
     gameSystems:
       - achtung-panzer
       - bolt-action
@@ -1054,6 +1076,7 @@ products:
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 22.0
+    priceEur: 19.15
     url: https://store.warlordgames.com/products/pre-painted-ww2-ruin-2
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/files/H00216_Pre-paintedWWIIRuins2_01.jpg?v=1731947710
     description: |-
@@ -1071,11 +1094,14 @@ products:
     evidence:
       - legacy-catalog:warlord-games/bolt-action/general/pre-painted-ww2-ruin-2
       - mfr-warlord-store:pre-painted-ww2-ruin-2
+      - ret-radaddel:pre-painted-ruin-2
   - id: micro-art-studio/H00217
     name: Pre-Painted WW2 Ruin 3
     manufacturer: micro-art-studio
     productCode: H00217
     sku: H00217
+    ean: '5907652564933'
+    eanConfidence: provisional
     gameSystems:
       - achtung-panzer
       - bolt-action
@@ -1091,6 +1117,7 @@ products:
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 22.0
+    priceEur: 19.15
     url: https://store.warlordgames.com/products/pre-painted-ww2-ruin-3
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/files/H00217_Pre-paintedWWII-Ruins3_01.jpg?v=1731947784
     description: |-
@@ -1108,6 +1135,7 @@ products:
     evidence:
       - legacy-catalog:warlord-games/bolt-action/general/pre-painted-ww2-ruin-3
       - mfr-warlord-store:pre-painted-ww2-ruin-3
+      - ret-radaddel:pre-painted-ruin-3
   - id: micro-art-studio/H00218
     name: Pre-Painted WW2 Winter Ruin 1
     manufacturer: micro-art-studio
@@ -1154,6 +1182,8 @@ products:
     manufacturer: micro-art-studio
     productCode: H00219
     sku: H00219
+    ean: '5907652564957'
+    eanConfidence: provisional
     gameSystems:
       - achtung-panzer
       - bolt-action
@@ -1169,6 +1199,7 @@ products:
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 22.0
+    priceEur: 19.15
     url: https://store.warlordgames.com/products/pre-painted-ww2-winter-ruin-2
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/files/H00219_Pre-paintedWWIIWinterRuin2_01.jpg?v=1727359039
     description: |-
@@ -1186,11 +1217,14 @@ products:
     evidence:
       - legacy-catalog:warlord-games/bolt-action/general/pre-painted-ww2-winter-ruin-2
       - mfr-warlord-store:pre-painted-ww2-winter-ruin-2
+      - ret-radaddel:pre-painted-winter-ruin-2
   - id: micro-art-studio/H00220
     name: Pre-Painted WW2 Winter Ruin 3
     manufacturer: micro-art-studio
     productCode: H00220
     sku: H00220
+    ean: '5907652564964'
+    eanConfidence: provisional
     gameSystems:
       - achtung-panzer
       - bolt-action
@@ -1206,6 +1240,7 @@ products:
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 22.0
+    priceEur: 19.15
     url: https://store.warlordgames.com/products/pre-painted-ww2-winter-ruin-3
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/files/H00220_Pre-paintedWWIIWinterRuin3_01.jpg?v=1727359141
     description: |-
@@ -1223,6 +1258,7 @@ products:
     evidence:
       - legacy-catalog:warlord-games/bolt-action/general/pre-painted-ww2-winter-ruin-3
       - mfr-warlord-store:pre-painted-ww2-winter-ruin-3
+      - ret-radaddel:pre-painted-winter-ruin-3
   - id: micro-art-studio/H00233
     name: Pre-Painted WW2 Ostfront Village Doma
     manufacturer: micro-art-studio
@@ -2495,10 +2531,14 @@ products:
   - id: micro-art-studio/H00278
     name: Shangdian Tianyu Shop PREPAINTED [28mm/1:56]
     manufacturer: micro-art-studio
+    productCode: H00278
     sku: '137175'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
-    categoryBasis: unknown
+    gameSystemsBasis: setting
+    settings:
+      - world-war-two
+    settingsBasis: code
+    category: terrain
+    categoryBasis: code
     status: current
     availability: in_stock
     firstSeen: '2026-12-16'
@@ -2679,6 +2719,69 @@ products:
     evidence:
       - legacy-catalog:warlord-games/bolt-action/general/pre-painted-ww2-pacific-guard-tower-2
       - mfr-warlord-store:pre-painted-ww2-pacific-guard-tower-2
+  - id: micro-art-studio/H00289
+    name: Fantasy Cottages (2) PREPAINTED
+    manufacturer: micro-art-studio
+    productCode: H00289
+    sku: '135381'
+    ean: '5907652566951'
+    eanConfidence: provisional
+    gameSystemsBasis: setting
+    settings:
+      - world-war-two
+    settingsBasis: code
+    category: terrain
+    categoryBasis: code
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-16'
+    priceEur: 27.6
+    url: https://radaddel.de/products/fantasy-cottages-2-prepainted
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/135381-fantasy-cottages-2-prepainted-h00289-1.webp?v=1781231510
+    evidence:
+      - ret-radaddel:fantasy-cottages-2-prepainted
+  - id: micro-art-studio/H00290
+    name: Fantasy Noble's Abode (1) PREPAINTED
+    manufacturer: micro-art-studio
+    productCode: H00290
+    sku: '135382'
+    ean: '5907652566968'
+    eanConfidence: provisional
+    gameSystemsBasis: setting
+    settings:
+      - world-war-two
+    settingsBasis: code
+    category: terrain
+    categoryBasis: code
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-16'
+    priceEur: 24.15
+    url: https://radaddel.de/products/fantasy-nobles-abode-1-prepainted
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/135382-fantasy-nobles-abode-1-prepainted-h00290-1.webp?v=1781231506
+    evidence:
+      - ret-radaddel:fantasy-nobles-abode-1-prepainted
+  - id: micro-art-studio/H00291
+    name: Fantasy Alchemist Lab (1) PREPAINTED
+    manufacturer: micro-art-studio
+    productCode: H00291
+    sku: '135383'
+    ean: '5907652566975'
+    eanConfidence: provisional
+    gameSystemsBasis: setting
+    settings:
+      - world-war-two
+    settingsBasis: code
+    category: terrain
+    categoryBasis: code
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-16'
+    priceEur: 24.15
+    url: https://radaddel.de/products/fantasy-alchemist-lab-1-prepainted
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/135383-fantasy-alchemist-lab-1-prepainted-h00291-1.webp?v=1781231502
+    evidence:
+      - ret-radaddel:fantasy-alchemist-lab-1-prepainted
   - id: micro-art-studio/H00292
     name: WW2 Italy Balcony House (1) PREPAINTED [28mm/1:56]
     manufacturer: micro-art-studio
@@ -2722,6 +2825,8 @@ products:
     manufacturer: micro-art-studio
     productCode: H00295
     sku: H00295
+    ean: '5907652567026'
+    eanConfidence: provisional
     gameSystemsBasis: setting
     settings:
       - world-war-two
@@ -2732,15 +2837,19 @@ products:
     availability: in_stock
     firstSeen: '2026-12-16'
     priceGbp: 27.5
+    priceEur: 31.15
     url: https://store.warlordgames.com/products/ww2-italy-corner-cafe-1-prepainted-28mm-1-56
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/files/ww2-italy-corner-cafe-1-prepainted-28mm156-_3.jpg?v=1795088052
     evidence:
       - mfr-warlord-store:ww2-italy-corner-cafe-1-prepainted-28mm-1-56
+      - ret-radaddel:corner-cafe-italy-prepainted-28mm-1-56
   - id: micro-art-studio/H00297
     name: WW2 Italy Church (1) PREPAINTED [28mm/1:56]
     manufacturer: micro-art-studio
     productCode: H00297
     sku: H00297
+    ean: '5907652567040'
+    eanConfidence: provisional
     gameSystemsBasis: setting
     settings:
       - world-war-two
@@ -2751,10 +2860,12 @@ products:
     availability: in_stock
     firstSeen: '2026-12-16'
     priceGbp: 31.5
+    priceEur: 35.6
     url: https://store.warlordgames.com/products/ww2-italy-church-1-prepainted-28mm-1-56
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/files/ww2-italy-church-1-prepainted-28mm156-_4.jpg?v=1795088534
     evidence:
       - mfr-warlord-store:ww2-italy-church-1-prepainted-28mm-1-56
+      - ret-radaddel:church-italy-prepainted-28mm-1-56
   - id: micro-art-studio/H00298
     name: WW2 Italy Gate House (1) PREPAINTED [28mm/1:56]
     manufacturer: micro-art-studio
@@ -2817,6 +2928,8 @@ products:
     manufacturer: micro-art-studio
     productCode: H00301
     sku: H00301
+    ean: '5907652567088'
+    eanConfidence: provisional
     gameSystemsBasis: setting
     settings:
       - world-war-two
@@ -2827,10 +2940,12 @@ products:
     availability: in_stock
     firstSeen: '2026-12-16'
     priceGbp: 12.5
+    priceEur: 14.2
     url: https://store.warlordgames.com/products/ww2-italy-chapel-1-prepainted-28mm-1-56
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/files/ww2-italy-chapel-1-prepainted-28mm156.jpg?v=1795088871
     evidence:
       - mfr-warlord-store:ww2-italy-chapel-1-prepainted-28mm-1-56
+      - ret-radaddel:chapel-italy-prepainted-28mm-1-56
   - id: micro-art-studio/H00303
     name: WW2 Italy Wall (1) PREPAINTED [28mm/1:56]
     manufacturer: micro-art-studio
@@ -2852,6 +2967,69 @@ products:
     evidence:
       - mfr-warlord-store:ww2-italy-wall-1-prepainted-28mm-1-56
       - ret-radaddel:wall-italy-prepainted-28mm-1-56
+  - id: micro-art-studio/H00316
+    name: Fantasy Tavern PREPAINTED
+    manufacturer: micro-art-studio
+    productCode: H00316
+    sku: '136674'
+    ean: '5907652567323'
+    eanConfidence: provisional
+    gameSystemsBasis: setting
+    settings:
+      - world-war-two
+    settingsBasis: code
+    category: terrain
+    categoryBasis: code
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-16'
+    priceEur: 19.8
+    url: https://radaddel.de/products/fantasy-tavern-prepainted
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/fantasy-tavern-prepainted-micro-art-studio-radaddel.webp?v=1788656982
+    evidence:
+      - ret-radaddel:fantasy-tavern-prepainted
+  - id: micro-art-studio/H00317
+    name: Fantasy Forge PREPAINTED [28-35mm]
+    manufacturer: micro-art-studio
+    productCode: H00317
+    sku: '137173'
+    ean: '5907652567330'
+    eanConfidence: provisional
+    gameSystemsBasis: setting
+    settings:
+      - world-war-two
+    settingsBasis: code
+    category: terrain
+    categoryBasis: code
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-16'
+    priceEur: 30.35
+    url: https://radaddel.de/products/fantasy-forge-prepainted-28-35mm
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/fantasy-forge-prepainted-28-35mm-micro-art-studio-radaddel.webp?v=1791336109
+    evidence:
+      - ret-radaddel:fantasy-forge-prepainted-28-35mm
+  - id: micro-art-studio/H00341
+    name: Fantasy Old Walls (10 pieces) PREPAINTED [28-35mm]
+    manufacturer: micro-art-studio
+    productCode: H00341
+    sku: '137174'
+    ean: '5907652567590'
+    eanConfidence: provisional
+    gameSystemsBasis: setting
+    settings:
+      - world-war-two
+    settingsBasis: code
+    category: terrain
+    categoryBasis: code
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-16'
+    priceEur: 14.2
+    url: https://radaddel.de/products/fantasy-old-walls-10-pieces-prepainted-28-35mm
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/fantasy-old-walls-10-pieces-prepainted-28-35mm-micro-art-studio-radaddel.webp?v=1791336093
+    evidence:
+      - ret-radaddel:fantasy-old-walls-10-pieces-prepainted-28-35mm
   - id: micro-art-studio/ISBUNDLE
     name: WW2 Italian Street Bundle PREPAINTED [28mm/1:56]
     manufacturer: micro-art-studio
@@ -2869,159 +3047,6 @@ products:
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/files/ww2-italy-street-basic-bundle-5-prepainted-28mm156.jpg?v=1783427296
     evidence:
       - mfr-warlord-store:ww2-italian-street-bundle-prepainted-28mm-1-56
-  - id: micro-art-studio/chapel-italy-prepainted-28mm-1-56
-    name: Chapel Italy PREPAINTED [28mm/1:56]
-    manufacturer: micro-art-studio
-    sku: '137178'
-    ean: '5907652567088'
-    eanConfidence: provisional
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
-    categoryBasis: unknown
-    status: current
-    availability: in_stock
-    firstSeen: '2026-12-16'
-    priceEur: 14.2
-    url: https://radaddel.de/products/chapel-italy-prepainted-28mm-1-56
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/chapel-italy-prepainted-28mm156-micro-art-studio-radaddel.webp?v=1791336033
-    evidence:
-      - ret-radaddel:chapel-italy-prepainted-28mm-1-56
-  - id: micro-art-studio/church-italy-prepainted-28mm-1-56
-    name: Church Italy PREPAINTED [28mm/1:56]
-    manufacturer: micro-art-studio
-    sku: '137177'
-    ean: '5907652567040'
-    eanConfidence: provisional
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
-    categoryBasis: unknown
-    status: current
-    availability: in_stock
-    firstSeen: '2026-12-16'
-    priceEur: 35.6
-    url: https://radaddel.de/products/church-italy-prepainted-28mm-1-56
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/church-italy-prepainted-28mm156-micro-art-studio-radaddel.webp?v=1791336047
-    evidence:
-      - ret-radaddel:church-italy-prepainted-28mm-1-56
-  - id: micro-art-studio/corner-cafe-italy-prepainted-28mm-1-56
-    name: Corner Cafe Italy PREPAINTED [28mm/1:56]
-    manufacturer: micro-art-studio
-    sku: '137176'
-    ean: '5907652567026'
-    eanConfidence: provisional
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
-    categoryBasis: unknown
-    status: current
-    availability: in_stock
-    firstSeen: '2026-12-16'
-    priceEur: 31.15
-    url: https://radaddel.de/products/corner-cafe-italy-prepainted-28mm-1-56
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/corner-cafe-italy-prepainted-28mm156-micro-art-studio-radaddel.webp?v=1791336062
-    evidence:
-      - ret-radaddel:corner-cafe-italy-prepainted-28mm-1-56
-  - id: micro-art-studio/fantasy-alchemist-lab-1-prepainted
-    name: Fantasy Alchemist Lab (1) PREPAINTED
-    manufacturer: micro-art-studio
-    sku: '135383'
-    ean: '5907652566975'
-    eanConfidence: provisional
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
-    categoryBasis: unknown
-    status: current
-    availability: in_stock
-    firstSeen: '2026-12-16'
-    priceEur: 24.15
-    url: https://radaddel.de/products/fantasy-alchemist-lab-1-prepainted
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/135383-fantasy-alchemist-lab-1-prepainted-h00291-1.webp?v=1781231502
-    evidence:
-      - ret-radaddel:fantasy-alchemist-lab-1-prepainted
-  - id: micro-art-studio/fantasy-cottages-2-prepainted
-    name: Fantasy Cottages (2) PREPAINTED
-    manufacturer: micro-art-studio
-    sku: '135381'
-    ean: '5907652566951'
-    eanConfidence: provisional
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
-    categoryBasis: unknown
-    status: current
-    availability: in_stock
-    firstSeen: '2026-12-16'
-    priceEur: 27.6
-    url: https://radaddel.de/products/fantasy-cottages-2-prepainted
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/135381-fantasy-cottages-2-prepainted-h00289-1.webp?v=1781231510
-    evidence:
-      - ret-radaddel:fantasy-cottages-2-prepainted
-  - id: micro-art-studio/fantasy-forge-prepainted-28-35mm
-    name: Fantasy Forge PREPAINTED [28-35mm]
-    manufacturer: micro-art-studio
-    sku: '137173'
-    ean: '5907652567330'
-    eanConfidence: provisional
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
-    categoryBasis: unknown
-    status: current
-    availability: in_stock
-    firstSeen: '2026-12-16'
-    priceEur: 30.35
-    url: https://radaddel.de/products/fantasy-forge-prepainted-28-35mm
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/fantasy-forge-prepainted-28-35mm-micro-art-studio-radaddel.webp?v=1791336109
-    evidence:
-      - ret-radaddel:fantasy-forge-prepainted-28-35mm
-  - id: micro-art-studio/fantasy-noble-s-abode-1-prepainted
-    name: Fantasy Noble's Abode (1) PREPAINTED
-    manufacturer: micro-art-studio
-    sku: '135382'
-    ean: '5907652566968'
-    eanConfidence: provisional
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
-    categoryBasis: unknown
-    status: current
-    availability: in_stock
-    firstSeen: '2026-12-16'
-    priceEur: 24.15
-    url: https://radaddel.de/products/fantasy-nobles-abode-1-prepainted
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/135382-fantasy-nobles-abode-1-prepainted-h00290-1.webp?v=1781231506
-    evidence:
-      - ret-radaddel:fantasy-nobles-abode-1-prepainted
-  - id: micro-art-studio/fantasy-old-walls-10-pieces-prepainted-28-35mm
-    name: Fantasy Old Walls (10 pieces) PREPAINTED [28-35mm]
-    manufacturer: micro-art-studio
-    sku: '137174'
-    ean: '5907652567590'
-    eanConfidence: provisional
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
-    categoryBasis: unknown
-    status: current
-    availability: in_stock
-    firstSeen: '2026-12-16'
-    priceEur: 14.2
-    url: https://radaddel.de/products/fantasy-old-walls-10-pieces-prepainted-28-35mm
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/fantasy-old-walls-10-pieces-prepainted-28-35mm-micro-art-studio-radaddel.webp?v=1791336093
-    evidence:
-      - ret-radaddel:fantasy-old-walls-10-pieces-prepainted-28-35mm
-  - id: micro-art-studio/fantasy-tavern-prepainted
-    name: Fantasy Tavern PREPAINTED
-    manufacturer: micro-art-studio
-    sku: '136674'
-    ean: '5907652567323'
-    eanConfidence: provisional
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
-    categoryBasis: unknown
-    status: current
-    availability: in_stock
-    firstSeen: '2026-12-16'
-    priceEur: 19.8
-    url: https://radaddel.de/products/fantasy-tavern-prepainted
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/fantasy-tavern-prepainted-micro-art-studio-radaddel.webp?v=1788656982
-    evidence:
-      - ret-radaddel:fantasy-tavern-prepainted
   - id: micro-art-studio/imperial-ii-capacitors-prepainted
     name: Imperial II Capacitors PREPAINTED
     manufacturer: micro-art-studio
@@ -3346,57 +3371,6 @@ products:
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/132815-pre-painted-imperial-terrain-footprint-fenris-12x6-6-h00266-1.webp?v=1781221615
     evidence:
       - ret-radaddel:pre-painted-imperial-terrain-footprint-fenris-12x6-6
-  - id: micro-art-studio/pre-painted-ruin-1
-    name: Pre-painted Ruin 1
-    manufacturer: micro-art-studio
-    sku: '129806'
-    ean: '5907652564919'
-    eanConfidence: provisional
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
-    categoryBasis: unknown
-    status: current
-    availability: in_stock
-    firstSeen: '2026-12-16'
-    priceEur: 19.15
-    url: https://radaddel.de/products/pre-painted-ruin-1
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/129806-pre-painted-ruin-1-h00215-1.webp?v=1781214981
-    evidence:
-      - ret-radaddel:pre-painted-ruin-1
-  - id: micro-art-studio/pre-painted-ruin-2
-    name: Pre-painted Ruin 2
-    manufacturer: micro-art-studio
-    sku: '129807'
-    ean: '5907652564926'
-    eanConfidence: provisional
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
-    categoryBasis: unknown
-    status: current
-    availability: in_stock
-    firstSeen: '2026-12-16'
-    priceEur: 19.15
-    url: https://radaddel.de/products/pre-painted-ruin-2
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/129807-pre-painted-ruin-2-h00216-1.webp?v=1781214982
-    evidence:
-      - ret-radaddel:pre-painted-ruin-2
-  - id: micro-art-studio/pre-painted-ruin-3
-    name: Pre-painted Ruin 3
-    manufacturer: micro-art-studio
-    sku: '129808'
-    ean: '5907652564933'
-    eanConfidence: provisional
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
-    categoryBasis: unknown
-    status: current
-    availability: in_stock
-    firstSeen: '2026-12-16'
-    priceEur: 19.15
-    url: https://radaddel.de/products/pre-painted-ruin-3
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/129808-pre-painted-ruin-3-h00217-1.webp?v=1781214984
-    evidence:
-      - ret-radaddel:pre-painted-ruin-3
   - id: micro-art-studio/pre-painted-walls-high
     name: Pre-painted Walls High
     manufacturer: micro-art-studio
@@ -3465,40 +3439,6 @@ products:
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/132314-pre-painted-walls-low-fenris-h00265-1.webp?v=1781220414
     evidence:
       - ret-radaddel:pre-painted-walls-low-fenris
-  - id: micro-art-studio/pre-painted-winter-ruin-2
-    name: Pre-painted Winter Ruin 2
-    manufacturer: micro-art-studio
-    sku: '129810'
-    ean: '5907652564957'
-    eanConfidence: provisional
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
-    categoryBasis: unknown
-    status: current
-    availability: in_stock
-    firstSeen: '2026-12-16'
-    priceEur: 19.15
-    url: https://radaddel.de/products/pre-painted-winter-ruin-2
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/129810-pre-painted-winter-ruin-2-h00219-1.webp?v=1781214987
-    evidence:
-      - ret-radaddel:pre-painted-winter-ruin-2
-  - id: micro-art-studio/pre-painted-winter-ruin-3
-    name: Pre-painted Winter Ruin 3
-    manufacturer: micro-art-studio
-    sku: '129811'
-    ean: '5907652564964'
-    eanConfidence: provisional
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
-    categoryBasis: unknown
-    status: current
-    availability: in_stock
-    firstSeen: '2026-12-16'
-    priceEur: 19.15
-    url: https://radaddel.de/products/pre-painted-winter-ruin-3
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/129811-pre-painted-winter-ruin-3-h00220-1.webp?v=1781214989
-    evidence:
-      - ret-radaddel:pre-painted-winter-ruin-3
   - id: micro-art-studio/pre-painted-wtc-container
     name: Pre-painted WTC Container
     manufacturer: micro-art-studio

@@ -1,5 +1,6 @@
 # tools/acquisition/src/warhub_acquisition/resolve/join.py
 """Deterministic entity resolution: group observations via union-find."""
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -125,15 +126,44 @@ class Matches(BaseModel):
         return {ean for ean in map(canonical_ean, values) if ean is not None}
 
 
+def listed_code(
+    source_id: str,
+    manufacturer: str | None,
+    sku: str | None,
+    taxonomy: Taxonomy,
+    sku_is_listing_id: Mapping[str, bool],
+) -> str | None:
+    """The maker's product code a row states in its `sku` -- the one reading every stage shares.
+
+    A SHOP'S OWN LISTING NUMBER IS NOT A PRODUCT CODE, WHATEVER IT LOOKS LIKE. A source that
+    declares `skuIsListingId` has said what its sku is, and a maker whose codes are bare digits
+    cannot contradict it: Corvus Belli's `codePattern` is six digits and so is every number
+    radaddel gives a listing. The day that shop's Corvus Belli shelf was first harvested
+    (2026-12-16) its numbers became product codes on 102 records, and put a second code on 236
+    more.
+    """
+    if not manufacturer or sku_is_listing_id.get(source_id):
+        return None
+    return taxonomy.normalize_code(manufacturer, sku)
+
+
 def filed_under(
-    key: str, manufacturer: str | None, sku: str | None, taxonomy: Taxonomy, matches: Matches
+    key: str,
+    source_id: str,
+    manufacturer: str | None,
+    sku: str | None,
+    taxonomy: Taxonomy,
+    matches: Matches,
+    sku_is_listing_id: Mapping[str, bool],
 ) -> str | None:
     """The entity id a row is filed under by its own catalogue number -- its `reassignCodes`
     entry, else the maker's code parsed from its sku -- which is what `rejectEansByCode` keys on.
     None for a row with no manufacturer or no parseable code."""
     if not manufacturer:
         return None
-    code = matches.reassignCodes.get(key) or taxonomy.normalize_code(manufacturer, sku)
+    code = matches.reassignCodes.get(key) or listed_code(
+        source_id, manufacturer, sku, taxonomy, sku_is_listing_id
+    )
     return f"{manufacturer}/{code}" if code else None
 
 
@@ -144,6 +174,10 @@ class JoinResult:
     # Observation key -> the maker's OTHER code that row carried, read as the canonical one under
     # `Matches.codeAliases`. The resolver publishes them as `additionalCodes`.
     aliased_codes: dict[str, str] = field(default_factory=dict)
+    # Observation key -> the maker's code read from `SourceDescriptor.codeFromHint`, for a row whose
+    # sku states none. The resolver counts it as that row's code, so a product only such a row
+    # names publishes the code and not just an id spelled like one.
+    hint_codes: dict[str, str] = field(default_factory=dict)
 
 
 class _UnionFind:
@@ -198,98 +232,6 @@ def _listing_url(observation: Observation) -> str | None:
     return str(observation.url).split("?")[0].split("#")[0].rstrip("/").lower() or None
 
 
-def _barcoded_listings(
-    observations: list[Observation],
-    code_from_hint: dict[str, str],
-    sku_is_listing_id: dict[str, bool],
-) -> frozenset[str]:
-    """Observation keys whose LISTING already has a barcode -- see `_code_from_hint`.
-
-    For a source that declares `skuIsListingId`, one store article number is one listing however
-    many of this source's rows carry it, so a barcode on any of them is a barcode on all of them.
-    """
-    keys: set[str] = set()
-    by_sku: dict[tuple[str, str], list[Observation]] = {}
-    for observation in observations:
-        if observation.source_id not in code_from_hint:
-            continue
-        if canonical_ean(observation.ean) is not None:
-            keys.add(observation.key)
-        if observation.sku and sku_is_listing_id.get(observation.source_id):
-            by_sku.setdefault((observation.source_id, observation.sku), []).append(observation)
-    for members in by_sku.values():
-        if any(canonical_ean(m.ean) is not None for m in members):
-            keys.update(m.key for m in members)
-    return frozenset(keys)
-
-
-def _code_from_hint(
-    observation: Observation,
-    taxonomy: Taxonomy,
-    code_from_hint: dict[str, str],
-    barcoded_listings: frozenset[str],
-    declared_codes: frozenset[tuple[str, str]] = frozenset(),
-) -> str | None:
-    """The manufacturer's article number, where the source publishes it beside its own number.
-
-    See SourceDescriptor.codeFromHint. Exactly one candidate or nothing: a shop's tag list is
-    prose, and a code that names the wrong product MERGES two records.
-    """
-    hint = code_from_hint.get(observation.source_id)
-    if hint is None or not observation.manufacturer:
-        return None
-    value = (observation.hints or {}).get(hint)
-    if value is None:
-        return None
-    values = value if isinstance(value, (list, tuple, set)) else [value]
-    # A TAG WITH A SPACE IN IT IS A SHELF NAME, NOT AN ARTICLE NUMBER. `normalize_code` drops
-    # spaces before it matches, so `Warlord Games` and `BA Deutschland` came out as `WARLORDGAMES`
-    # and `BADEUTSCHLAND` -- both shaped like Warlord's alpha codes -- and made every candidate set
-    # ambiguous. Measured 2026-09-02 on radaddel's 969 Warlord rows: 955 held more than one
-    # candidate and 14 exactly one; with the shelf names out, the article number is the only
-    # candidate on 870 of them (58 still hold two, e.g. a code beside `GoA`). No maker's article
-    # number contains whitespace.
-    candidates = {
-        code
-        for raw in values
-        if not any(ch.isspace() for ch in str(raw).strip())
-        and (code := taxonomy.normalize_code(observation.manufacturer, str(raw)))
-    }
-    if len(candidates) != 1:
-        return None
-    code = next(iter(candidates))
-    if observation.key in barcoded_listings and (observation.manufacturer, code) not in declared_codes:
-        # A BARCODE IS ALREADY AN IDENTITY, AND A BETTER ONE. This repo's standing rule is that the
-        # barcode identifies the box in hand while a lister's catalogue number goes stale across a
-        # re-code -- the rule `supersession-stale-code` re-homing already rests on. A shop's tag is
-        # exactly such a catalogue number, so where the LISTING carries both, the barcode decides
-        # and the tag adds nothing: a barcoded row already joins the entity its barcode belongs to.
-        #
-        # THE UNIT IS THE LISTING, NOT THE ROW, and that distinction is what the second measurement
-        # cost. `ret-radaddel` is mid-strategy-change and holds 3,820 listings twice (see
-        # `skuIsListingId` on its descriptor); the older copy usually has the barcode and the newer
-        # one usually does not. Guarding per ROW left the newer copy free to take the tag code,
-        # and `skuIsListingId` then re-attached its barcoded twin -- and the manufacturer row that
-        # twin anchors -- to whatever the tag named.
-        #
-        # WITHOUT THIS, DECLARED SUPERSESSION PAIRS COLLAPSED INTO ONE RECORD: 15 guarding
-        # nothing, 12 guarding only the row. `ret-radaddel:soulblight-gravelords-lauka-vai-...`
-        # tags GW's CURRENT code `99120207229` while its own older twin carries the RETIRED
-        # product's barcode `5011921138999`, so taking the tag pulled `mfr-gw-trade:99120207086`
-        # into the current entity and `games-workshop/99120207086` -- a published id -- stopped
-        # existing. The union barrier could not see it: the pair is declared against `99120207138`,
-        # and the fusion happened onto a third code.
-        #
-        # THE ONE EXCEPTION IS A BARCODE DECLARED TO BELONG TO TWO PRODUCTS (`Matches.bundles`).
-        # There the barcode does NOT identify the box in hand -- a book and the web bundle that
-        # contains it scan the same -- so the tag is the only thing that says which of the two the
-        # listing is, and it is taken when it names either side of a declared pair. Measured
-        # 2026-09-02: four radaddel listings of plain rulebooks, each tagged with the book's code
-        # and carrying its ISBN, were fused into the bundle because the tag was silenced.
-        return None
-    return code
-
-
 def _shelf_manufacturer_corrections(
     observations: list[Observation], manufacturer_is_shelf: dict[str, bool]
 ) -> tuple[dict[str, str], list[dict]]:
@@ -338,6 +280,135 @@ def _shelf_manufacturer_corrections(
     return corrections, reports
 
 
+def _hint_candidates(
+    observation: Observation, taxonomy: Taxonomy, code_from_hint: Mapping[str, str]
+) -> set[str]:
+    """Everything in a row's hint that is shaped like its maker's code (SourceDescriptor.codeFromHint)."""
+    hint = code_from_hint.get(observation.source_id)
+    if hint is None or not observation.manufacturer:
+        return set()
+    value = (observation.hints or {}).get(hint)
+    if value is None:
+        return set()
+    values = value if isinstance(value, (list, tuple, set)) else [value]
+    # A TAG WITH A SPACE IN IT IS A SHELF NAME, NOT AN ARTICLE NUMBER. `normalize_code` drops
+    # spaces before it matches, so `Warlord Games` and `BA Deutschland` came out as `WARLORDGAMES`
+    # and `BADEUTSCHLAND` -- both shaped like Warlord's alpha codes -- and made every candidate set
+    # ambiguous. No maker's article number contains whitespace.
+    return {
+        code
+        for raw in values
+        if not any(ch.isspace() for ch in str(raw).strip())
+        and (code := taxonomy.normalize_code(observation.manufacturer, str(raw)))
+    }
+
+
+def _hint_codes(
+    observations: list[Observation],
+    codes: Mapping[str, str | None],
+    taxonomy: Taxonomy,
+    code_from_hint: Mapping[str, str],
+    sku_is_listing_id: Mapping[str, bool],
+    declared_codes: frozenset[tuple[str, str]],
+) -> dict[str, str]:
+    """Observation key -> the code taken from its hint. `codes` is what each row states itself,
+    and a row that states a code never gets another.
+
+    A SHELF IS NOT A CODE. A shop also tags its shelves, and a permissive `codePattern` reads
+    `FLIEGERASSE` ("flying aces", 18 listings), `USA-K47` (12) and `DEAKTIVIERT` ("disabled") as
+    Warlord codes. A code names one product, so a tag that several listings share is a shelf, and
+    a tag of letters alone is a word -- unless some other source files a product under it, which
+    makes it a code however it looks (`401510008`: one box, a German and an English listing).
+
+    EXACTLY ONE CANDIDATE OR NOTHING, once the shelves are out: a shop's tag list is prose, and a
+    code that names the wrong product MERGES two records.
+
+    A BARCODE THAT ANOTHER ROW FILES UNDER A CODE DECIDES, AND THE TAG IS SILENT. The barcode
+    identifies the box in hand while a lister's catalogue number goes stale across a re-code.
+    `ret-radaddel:soulblight-gravelords-lauka-vai-...` tagged GW's CURRENT code while the listing
+    carried the RETIRED box's barcode, and taking the tag fused a declared supersession pair into
+    one record. THE UNIT IS THE LISTING: `skuIsListingId` re-attaches a listing's rows to each
+    other, so a barcode on one of them speaks for all of them.
+
+    BUT A BARCODE THAT NO ROW FILES UNDER ANY CODE SAYS NOTHING ABOUT WHICH PRODUCT IT IS, and
+    there the tag is the only thing that does. It is taken when the barcode and the tag are on the
+    same row, no row gives the code another barcode, and no row with this barcode is tagged with
+    another code. Silencing the tag here too published the product twice where the maker lists it
+    without a barcode (`ak-interactive/AK712` beside `ak-interactive/acrylic-thinner`), and
+    without its product code everywhere else.
+
+    THE ONE EXCEPTION TO THE FIRST BARCODE RULE is a barcode declared to belong to two products
+    (`Matches.bundles`): a book and the web bundle that contains it scan the same, so the tag is
+    the only thing that says which of the two the listing is, and it is taken when it names either
+    side of a declared pair.
+    """
+    if not code_from_hint:
+        return {}
+
+    def listing(observation: Observation) -> tuple[str, str]:
+        if observation.sku and sku_is_listing_id.get(observation.source_id):
+            return (observation.source_id, observation.sku)
+        return (observation.source_id, observation.key)
+
+    candidates: dict[str, set[str]] = {}
+    stated_codes: set[tuple[str, str]] = set()
+    stated_eans: set[tuple[str, str]] = set()
+    eans_of_code: dict[tuple[str, str], set[str]] = {}
+    listing_eans: dict[tuple[str, str], set[str]] = {}
+    for observation in observations:
+        if not observation.manufacturer:
+            continue
+        ean = canonical_ean(observation.ean)
+        code = codes[observation.key]
+        if ean is not None:
+            listing_eans.setdefault(listing(observation), set()).add(ean)
+        if code is not None:
+            stated_codes.add((observation.manufacturer, code))
+            if ean is not None:
+                stated_eans.add((observation.manufacturer, ean))
+                eans_of_code.setdefault((observation.manufacturer, code), set()).add(ean)
+        elif found := _hint_candidates(observation, taxonomy, code_from_hint):
+            candidates[observation.key] = found
+
+    listings_of_code: dict[tuple[str, str], set[tuple[str, str]]] = {}
+    for observation in observations:
+        for code in candidates.get(observation.key, ()):
+            listings_of_code.setdefault((observation.manufacturer, code), set()).add(listing(observation))
+
+    hinted: dict[str, str] = {}
+    codes_of_ean: dict[tuple[str, str], set[str]] = {}
+    for observation in observations:
+        named = {
+            code
+            for code in candidates.get(observation.key, ())
+            if (observation.manufacturer, code) in stated_codes
+            or not (code.isalpha() or len(listings_of_code[(observation.manufacturer, code)]) > 1)
+        }
+        if len(named) != 1:
+            continue
+        code = hinted[observation.key] = next(iter(named))
+        if (ean := canonical_ean(observation.ean)) is not None:
+            codes_of_ean.setdefault((observation.manufacturer, ean), set()).add(code)
+
+    taken: dict[str, str] = {}
+    for observation in observations:
+        if (code := hinted.get(observation.key)) is None:
+            continue
+        coded = (observation.manufacturer, code)
+        if listing_eans.get(listing(observation)) and coded not in declared_codes:
+            ean = canonical_ean(observation.ean)
+            scanned = (observation.manufacturer, ean)
+            if (
+                ean is None
+                or scanned in stated_eans
+                or eans_of_code.get(coded)
+                or codes_of_ean[scanned] != {code}
+            ):
+                continue
+        taken[observation.key] = code
+    return taken
+
+
 def join_observations(
     observations: list[Observation],
     taxonomy: Taxonomy,
@@ -380,10 +451,12 @@ def join_observations(
                 observation.source_id,
                 filed_under(
                     observation.key,
+                    observation.source_id,
                     manufacturer or observation.manufacturer,
                     observation.sku,
                     taxonomy,
                     matches,
+                    sku_is_listing_id,
                 )
                 if observation.source_id in matches.rejectEansByCode
                 else None,
@@ -394,9 +467,6 @@ def join_observations(
                 observation.model_copy(update=update) if update else observation
             )
         observations = corrected_observations
-    # AFTER the corrections, because `rejectEans` takes barcodes away and a listing whose only
-    # barcode was disbelieved has none.
-    barcoded_listings = _barcoded_listings(observations, code_from_hint, sku_is_listing_id)
     ordered = sorted(observations, key=lambda o: _priority(o, kinds))
 
     # barcode-db observations must never MINT an entity -- they exist only to corroborate an
@@ -432,6 +502,19 @@ def join_observations(
         for alias, canonical in pairs
     }
 
+    stated = {
+        observation.key: matches.reassignCodes.get(observation.key)
+        or listed_code(
+            observation.source_id, observation.manufacturer, observation.sku, taxonomy, sku_is_listing_id
+        )
+        for observation in ordered
+    }
+    # AFTER the corrections above, because `rejectEans` takes barcodes away and a listing whose
+    # only barcode was disbelieved has none.
+    result.hint_codes = _hint_codes(
+        ordered, stated, taxonomy, code_from_hint, sku_is_listing_id, declared_codes
+    )
+
     attributed: list[Observation] = []
     codes: dict[str, str | None] = {}
     eans: dict[str, str | None] = {}
@@ -439,13 +522,7 @@ def join_observations(
         if not observation.manufacturer:
             result.ambiguous.append({"type": "unattributed", "key": observation.key, "name": observation.name})
             continue
-        code = matches.reassignCodes.get(observation.key) or taxonomy.normalize_code(
-            observation.manufacturer, observation.sku
-        )
-        if code is None:
-            code = _code_from_hint(
-                observation, taxonomy, code_from_hint, barcoded_listings, declared_codes
-            )
+        code = stated[observation.key] or result.hint_codes.get(observation.key)
         # A DECLARED ALIAS IS READ AS THE CANONICAL CODE, and remembered: the row still said the
         # other number, and the record publishes it (`additionalCodes`).
         if code is not None and (observation.manufacturer, code) in alias_codes:
@@ -708,6 +785,18 @@ def join_observations(
     # 1 `arc-wargameportal`) -- none of which has an anchorless member, so none of them is a group
     # this pass would otherwise change. Nothing anywhere disagrees on the normalized product code
     # or on the manufacturer.
+    #
+    # THE THIRD CASE IS A LISTING THAT FOLLOWED ITS PRODUCT TO A NEW CODE. The maker repackages, the
+    # shop restocks the new box under the listing it already had, and the two generations of that
+    # listing carry the two boxes' barcodes. Each row is already in the record its barcode names,
+    # and when the declared lineage connects those records there is nothing to decide: it is
+    # reported as a placement (`listing-recoded`), never unioned. Measured 2026-12-23: 96 of the
+    # 102 groups radaddel's fresh barcodes put in the working set. A group whose barcodes are all
+    # in ONE record already is a re-barcode the catalog knows, and joins like any other.
+    lineage = _UnionFind()
+    for manufacturer, pairs in barred_pairs.items():
+        for retired_code, surviving_code in pairs:
+            lineage.union(f"{manufacturer}/{retired_code}", f"{manufacturer}/{surviving_code}")
     sku_groups: dict[tuple[str, str], list[Observation]] = {}
     for observation in attributed:
         if not observation.sku or not sku_is_listing_id.get(observation.source_id):
@@ -717,10 +806,16 @@ def join_observations(
         if len(members) < 2:
             continue
         distinct_eans = {eans[m.key] for m in members} - {None}
-        if len(distinct_eans) > 1:
+        roots = {uf.find(m.key): m.manufacturer for m in members if eans[m.key] is not None}
+        if len(roots) > 1:
+            lines = [
+                {lineage.find(f"{manufacturer}/{code}") for code in group_codes.get(root, ())}
+                for root, manufacturer in roots.items()
+            ]
+            recoded = all(len(line) == 1 for line in lines) and len(set().union(*lines)) == 1
             result.ambiguous.append(
                 {
-                    "type": "sku-group-ean-conflict",
+                    "type": "listing-recoded" if recoded else "sku-group-ean-conflict",
                     "source": source_id,
                     "sku": sku,
                     "keys": sorted(m.key for m in members),

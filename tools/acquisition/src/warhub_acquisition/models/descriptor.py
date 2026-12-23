@@ -234,6 +234,10 @@ class SourceDescriptor(BaseModel):
     #
     # It is about the SOURCE's own rows only. It never joins across sources; two stores using the
     # same number for different things is the normal case, not a claim about anything.
+    #
+    # AND IT IS NEVER READ AS THE MAKER'S CODE (`resolve/join.py::listed_code`), however well it
+    # matches the maker's `codePattern`: a six-digit house number is indistinguishable from a
+    # Corvus Belli reference.
     skuIsListingId: bool = False
     # This source's `manufacturer` names the SHELF a row was filed under, not the company that made
     # the thing. Where such a row shares a product URL with a row from a source that is not filed
@@ -282,6 +286,9 @@ class SourceDescriptor(BaseModel):
     # is right. The other 1,253 sit in a SECOND record -- `ak-interactive/acrylic-thinner` beside
     # `ak-interactive/AK712`, `vallejo/model-air-097-medium-gunship-gray` beside `vallejo/71097` --
     # one product published twice because one of the two rows could not say which product it was.
+    #
+    # WHEN THE LISTING ALSO HAS A BARCODE, or the tag is on several listings, see
+    # `resolve/join.py::_hint_codes` for which of the two is believed.
     #
     # EXACTLY ONE, OR NOTHING. 948 Warlord rows match two or more tags, because that manufacturer's
     # `codePattern` is deliberately permissive (`[A-Z0-9-]{6,}`) and a shop's tag list is full of

@@ -48,8 +48,9 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from warhub_acquisition.evidence.store import EvidenceStore
+from warhub_acquisition.models.descriptor import load_descriptors
 from warhub_acquisition.resolve import layout
-from warhub_acquisition.resolve.join import Matches
+from warhub_acquisition.resolve.join import Matches, listed_code
 from warhub_acquisition.resolve.resolver import DataPaths
 from warhub_acquisition.taxonomy import Taxonomy
 from warhub_acquisition.yamlio import dump_yaml, read_yaml
@@ -200,6 +201,7 @@ def generate_supersession_proposals(paths: DataPaths) -> list[dict]:
         for retired, surviving in matches.supersessions.items()
     }
     entity_by_key, entity_by_code, records = _catalog_index(paths)
+    sku_ids = {sid: d.skuIsListingId for sid, d in load_descriptors(paths.sources).items()}
 
     # Collect edges first so a retired code asserted against two survivors can be spotted before
     # any of them is called `ready`. `observed_in` is built alongside: which entities hold an
@@ -212,7 +214,9 @@ def generate_supersession_proposals(paths: DataPaths) -> list[dict]:
         for observation in source.values():
             if not observation.manufacturer:
                 continue
-            observed_code = taxonomy.normalize_code(observation.manufacturer, observation.sku)
+            observed_code = listed_code(
+                observation.source_id, observation.manufacturer, observation.sku, taxonomy, sku_ids
+            )
             holder = entity_by_key.get(observation.key)
             if observed_code and holder:
                 observed_in.setdefault((observation.manufacturer, observed_code), set()).add(holder)

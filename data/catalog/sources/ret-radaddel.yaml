@@ -51,9 +51,12 @@ contract:
 # The two generations differ in exactly the way that matters here: the old one carries a barcode on
 # 3,614 of 4,095 rows, the new one on 1,959 of 7,709, because `shopify` budgets the per-handle
 # detail fetch and accumulates barcodes over nights. So the newer copy of a listing is typically
-# anchorless -- no code (this store's sku is a 6-digit house number that matches no manufacturer's
-# codePattern; measured: 0 of 11,804 rows normalize to a product code) and no barcode -- and it
-# founds an entity of its own under a slug of the German shop title.
+# anchorless -- no code (this store's sku is a 6-digit house number) and no barcode -- and it founds
+# an entity of its own under a slug of the German shop title.
+#
+# THE FLAG ALSO KEEPS THE HOUSE NUMBER FROM BEING READ AS A PRODUCT CODE. It matched no maker's
+# codePattern until the store's Corvus Belli shelf was first harvested on 2026-12-16; that maker's
+# references are six bare digits too.
 #
 # WHAT SAYS THE TWO GENERATIONS ARE THE SAME LISTING. Measured 2026-08-26 over the committed
 # evidence: 3,819 sku groups, and of the 638 where BOTH generations carry a barcode, 638 agree and
@@ -63,8 +66,8 @@ skuIsListingId: true
 
 # ...AND THE MANUFACTURER'S ARTICLE NUMBER IS IN ITS TAGS -- see SourceDescriptor.codeFromHint.
 #
-# The paragraph above ends "0 of 11,804 rows normalize to a product code", and that was read as a
-# fact about this store. It is a fact about the FIELD. radaddel puts the real number in its tag
+# The house number is a fact about the FIELD, not about the store: radaddel puts the real number in
+# its tag
 # list next to the brand: handle `adepta-sororitas-armageddon-battalion` has sku `135478` and tag
 # `99120108120`; `0-2-needle-nozzle-0-2-top-line` has sku `135142` and tags
 # `[AK-Airbrush, AK-Interactive, AK9600-02]`.
