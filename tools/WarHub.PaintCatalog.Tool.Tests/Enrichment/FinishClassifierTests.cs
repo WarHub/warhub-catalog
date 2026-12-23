@@ -79,6 +79,7 @@ public class FinishClassifierTests
     [Theory]
     [InlineData("citadel-colour", "Technical", "Ardcoat Gloss Varnish", "Gloss")]
     [InlineData("citadel-colour", "Technical", "Stormshield", "Satin")]
+    [InlineData("citadel-colour", "Spray", "Purity Seal", "Satin")]
     [InlineData("citadel-colour", "Technical", "Spiritstone Red", "Gloss")]
     [InlineData("citadel-colour", "Shade", "Nuln Oil Gloss", "Gloss")]
     [InlineData("citadel-colour", "Shade", "Nuln Oil", "Matte")]

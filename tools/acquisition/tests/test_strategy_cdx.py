@@ -16,6 +16,11 @@ built from and `cdx_archive.py`'s module docstring for full detail:
 - `gw-legacy-product.html`: the probe doc's `10-man-kill-team` 2016 capture, `id_` form, trimmed
   to the primary product's title/skuid/price block. Real `data-skuid="99020109002"`, `£44`, title
   `"10-Man Kill Team | Games Workshop Webstore"`.
+  Its container line was put back on 2026-12-23, in the form every page of that layout has.
+- the other `gw-*.html`: real archived pages of GW's old webstore, fetched 2026-12-23 at one a second
+  and cut down to their own product and one other of the page's products. `gw-page-of-an-ebook` and
+  `gw-page-of-a-paint-range` are of the first layout, `gw-page-with-product-detail` of the second,
+  `gw-page-drawn-by-script` and `gw-page-of-a-paint` of the third.
 - `tistaminis-archived-product.html`: REAL, captured LIVE 2026-07-13 (single polite request, UA
   `warhub-catalog-bot/1.0`) via `https://web.archive.org/web/20250323050632id_/https://
   tistaminis.com/products/adeptus-custodes-blade-champion`, trimmed to its two `ld+json` blocks + a
@@ -26,6 +31,7 @@ built from and `cdx_archive.py`'s module docstring for full detail:
   shaped `offers`, not at the Product node's top level. Real `gtin13: "5011921163106"`, `sku:
   "01-17"`, `brand: "GW-Local"`, `name: "ADEPTUS CUSTODES: BLADE CHAMPION"`.
 """
+import re
 from pathlib import Path
 
 import httpx
@@ -39,7 +45,9 @@ from warhub_acquisition.acquire.strategies.cdx_archive import (
     _show_num_pages,
     cdx_archive_strategy,
 )
+from warhub_acquisition.evidence.store import EvidenceStore
 from warhub_acquisition.models.descriptor import SourceDescriptor
+from warhub_acquisition.models.observation import Observation
 from warhub_acquisition.resolve.resolver import DataPaths
 from warhub_acquisition.taxonomy import Manufacturer, Taxonomy
 
@@ -448,7 +456,8 @@ def test_reenumerates_once_reenumerate_after_days_elapses() -> None:
         "cdx_pages_fetched": 1,
         "cdx_num_pages": 1,
         "last_enumerated": "2026-06-01",  # 42 days before the run below
-        "fetched": {},
+        "reader": "shopify-jsonld@1",
+        "read": {},
     }
     calls: list[str] = []
     client = PoliteClient(WAYBACK_BASE, transport=goblin_transport(calls), sleep=lambda s: None)
@@ -465,7 +474,8 @@ def test_does_not_reenumerate_before_reenumerate_after_days_elapses() -> None:
         "cdx_pages_fetched": 1,
         "cdx_num_pages": 1,
         "last_enumerated": "2026-06-20",  # 23 days before the run below, under the 30-day default
-        "fetched": {},
+        "reader": "shopify-jsonld@1",
+        "read": {},
     }
     calls: list[str] = []
     client = PoliteClient(WAYBACK_BASE, transport=goblin_transport(calls), sleep=lambda s: None)
@@ -480,7 +490,8 @@ def test_reenumerates_when_prior_enumeration_was_incomplete() -> None:
         "cdx_pages_fetched": 1,  # fewer than cdx_num_pages -> incomplete
         "cdx_num_pages": 3,
         "last_enumerated": "2026-07-13",  # same day -- would NOT trigger the age check
-        "fetched": {},
+        "reader": "shopify-jsonld@1",
+        "read": {},
     }
     calls: list[str] = []
     client = PoliteClient(WAYBACK_BASE, transport=goblin_transport(calls), sleep=lambda s: None)
@@ -497,7 +508,8 @@ def test_reenumerate_after_days_explicit_zero_means_always_reenumerate() -> None
         "cdx_pages_fetched": 1,
         "cdx_num_pages": 1,
         "last_enumerated": "2026-07-13",  # same day as the run below
-        "fetched": {},
+        "reader": "shopify-jsonld@1",
+        "read": {},
     }
     calls: list[str] = []
     client = PoliteClient(WAYBACK_BASE, transport=goblin_transport(calls), sleep=lambda s: None)
@@ -514,7 +526,7 @@ def test_first_run_with_empty_cursor_always_enumerates() -> None:
     assert any("/cdx/search/cdx" in c for c in calls)
 
 
-# --- Budget / priority (never-fetched, then oldest-fetched) --------------------------------------
+# --- What is read, and how much of it ------------------------------------------------------------
 
 
 def test_budget_caps_snapshot_fetches() -> None:
@@ -525,42 +537,37 @@ def test_budget_caps_snapshot_fetches() -> None:
     assert not any(GOBLIN_SNAPSHOT_PATH in c for c in calls)
 
 
-def test_never_fetched_is_prioritized_before_oldest_fetched() -> None:
-    """Two filtered URLs (`1-x-large-flying-stand` and `10-gift-card`), pre-seeded url_index with
-    `last_enumerated` fresh + complete so no re-enumeration triggers this run (exercises the
-    fetch-priority queue in isolation); one already in the cursor's `fetched` map and budget=1 --
-    the never-fetched path must win priority."""
-    old_cursor = {
-        "url_index": {
-            "/products/1-x-large-flying-stand": {"original": GOBLIN_ORIGINAL, "timestamp": GOBLIN_TIMESTAMP},
-            "/products/10-gift-card": {
-                "original": "https://www.goblingaming.co.uk/products/10-gift-card",
-                "timestamp": "20220810182744",
-            },
-        },
+FLYING_STAND = "/products/1-x-large-flying-stand"
+
+
+def stored_cursor(**overrides: object) -> dict:
+    """A complete index of one address, whose capture has been read."""
+    return {
+        "url_index": {FLYING_STAND: {"original": GOBLIN_ORIGINAL, "timestamp": GOBLIN_TIMESTAMP}},
         "cdx_pages_fetched": 1,
         "cdx_num_pages": 1,
         "last_enumerated": "2026-07-13",
-        "fetched": {"/products/10-gift-card": "2020-01-01"},
+        "reader": "shopify-jsonld@1",
+        "read": {FLYING_STAND: GOBLIN_TIMESTAMP},
+        **overrides,
     }
-    calls: list[str] = []
 
-    def handler(request: httpx.Request) -> httpx.Response:
-        calls.append(str(request.url))
-        if request.url.path == GOBLIN_SNAPSHOT_PATH:
-            return httpx.Response(200, text=load_text("goblin-archived-product.html"))
-        raise AssertionError(f"unexpected request: {request.url}")
 
-    client = PoliteClient(WAYBACK_BASE, transport=httpx.MockTransport(handler), sleep=lambda s: None)
-    result = cdx_archive_strategy(
-        goblin_descriptor(urlInclude=None), client, old_cursor, context(budget=1, run_date="2026-07-13")
-    )
-    assert result.stats["snapshots_fetched"] == 1
-    fetched_paths = set(result.cursor["fetched"]) - {"/products/10-gift-card"}
-    # the never-fetched path (flying-stand) must be the one snapshot-fetched this run, not the
-    # already-fetched (however-stale) gift-card path.
-    assert fetched_paths == {"/products/1-x-large-flying-stand"}
-    assert result.cursor["fetched"]["/products/10-gift-card"] == "2020-01-01"  # untouched, stayed stale
+@pytest.mark.parametrize(
+    "overrides, fetched",
+    [
+        ({}, 0),
+        ({"read": {}}, 1),
+        ({"read": {FLYING_STAND: "20190101000000"}}, 1),  # read at another capture
+        ({"reader": "shopify-jsonld@0"}, 1),  # read by an earlier version of the extractor
+    ],
+)
+def test_a_capture_is_read_once_by_each_version_of_the_reader(overrides: dict, fetched: int) -> None:
+    client = PoliteClient(WAYBACK_BASE, transport=goblin_transport(), sleep=lambda s: None)
+    result = cdx_archive_strategy(goblin_descriptor(), client, stored_cursor(**overrides), context())
+    assert result.stats["unread"] == result.stats["snapshots_fetched"] == fetched
+    assert result.cursor["reader"] == "shopify-jsonld@1"
+    assert result.cursor["read"] == {FLYING_STAND: GOBLIN_TIMESTAMP}
 
 
 # --- shopify-jsonld extractor: real fixture -------------------------------------------------------
@@ -648,7 +655,7 @@ def test_shopify_jsonld_skips_and_counts_unknown_brand_and_gs1_prefix() -> None:
     assert result.observations == []
     assert result.stats["skipped_unknown_manufacturer"] == 1
     # the snapshot was still fetched successfully -- counts toward "fetched" cursor bookkeeping
-    assert "/products/1-x-large-flying-stand" in result.cursor["fetched"]
+    assert "/products/1-x-large-flying-stand" in result.cursor["read"]
 
 
 def test_shopify_jsonld_extraction_failed_when_no_product_node() -> None:
@@ -665,10 +672,161 @@ def test_shopify_jsonld_extraction_failed_when_no_product_node() -> None:
 # --- gw-legacy extractor: real fixture -------------------------------------------------------------
 
 
-def test_gw_legacy_extraction_unit_from_real_fixture() -> None:
-    html = load_text("gw-legacy-product.html")
-    record = _extract_gw_legacy(html)
-    assert record == {"code": GW_CODE, "name": GW_NAME, "priceGbp": GW_PRICE_GBP}
+@pytest.mark.parametrize(
+    "fixture, code, name, price, hints",
+    [
+        ("gw-legacy-product.html", GW_CODE, GW_NAME, GW_PRICE_GBP, {"soldAs": "single product bundle"}),
+        # The first code on the page is a Devastator Squad's, whom the page recommends. The e-book's own
+        # is in its picture's name.
+        (
+            "gw-page-of-an-ebook.html",
+            "60630101101",
+            "Codex: Space Marines (eBook)",
+            29.99,
+            {"soldAs": "external digital product", "codeFrom": "picture"},
+        ),
+        (
+            "gw-page-with-product-detail.html",
+            "60030116005",
+            "Codex: Adeptus Mechanicus",
+            25.0,
+            {
+                "launchDate": "2017-09-22",
+                "shelves": [
+                    "GW: Warhammer 40K - Armies - Adeptus Mechanicus",
+                    "GW: Warhammer 40K - Gaming and Painting Books - Codexes",
+                    "GW: Warhammer 40k - Format - Hardback",
+                    "GW: Warhammer 40k - Language - English",
+                ],
+                "departments": ["GW: New and Exclusive", "GW: Warhammer 40K"],
+                "soldAs": "single product",
+            },
+        ),
+        (
+            "gw-page-drawn-by-script.html",
+            "99120113059",
+            "XV95 Ghostkeel Battlesuit",
+            50.0,
+            {"launchDate": "2015-10-17", "departments": ["GW: Warhammer 40K"], "soldAs": "single product"},
+        ),
+        # The page's title is `Balor Brown` alone, which is also a layer paint's.
+        (
+            "gw-page-of-a-paint.html",
+            "99189958092",
+            "Air: Balor Brown (24ml)",
+            4.75,
+            {"launchDate": "2019-06-15", "shelves": ["Air"], "soldAs": "single product"},
+        ),
+    ],
+)
+def test_a_gw_page_is_read_for_its_own_product(
+    fixture: str, code: str, name: str, price: float, hints: dict
+) -> None:
+    assert _extract_gw_legacy(load_text(fixture)) == {"code": code, "name": name, "priceGbp": price, "hints": hints}
+
+
+def test_a_gw_page_that_no_longer_sells_its_product_has_no_price() -> None:
+    # The next price on the page is that of a product it recommends.
+    page = load_text("gw-page-of-an-ebook.html")
+    own, sep, rest = page.partition("£29.99")
+    assert sep and "£" in rest
+    unsold = _extract_gw_legacy(own + rest)
+    assert unsold is not None and (unsold["code"], unsold["priceGbp"]) == ("60630101101", None)
+
+
+def test_a_launch_date_in_milliseconds_is_the_same_day() -> None:
+    page = load_text("gw-page-of-a-paint.html")
+    assert page.count('"15/06/2019"') == 1
+    later = _extract_gw_legacy(page.replace('"15/06/2019"', '"1560592500000"'))
+    assert later is not None and later["hints"]["launchDate"] == "2019-06-15"
+
+
+def test_a_gw_page_that_offers_a_range_of_paints_has_no_product() -> None:
+    assert _extract_gw_legacy(load_text("gw-page-of-a-paint-range.html")) is None
+
+
+def test_a_product_made_to_order_says_so_beside_its_launch_date() -> None:
+    # The date is the return's: Vostroyan kits of the 2000s say 2018-12-25.
+    drawn, detail = load_text("gw-page-drawn-by-script.html"), load_text("gw-page-with-product-detail.html")
+    for page in (
+        re.sub(r'("product.isMadeToOrder": \[\s*)"0"', r'\1"1"', drawn),
+        detail.replace('"isMadeToOrder": false', '"isMadeToOrder": true'),
+    ):
+        assert _extract_gw_legacy(page)["hints"]["madeToOrder"] is True
+
+
+@pytest.mark.parametrize(
+    ("text", "size"),
+    [
+        ("This pot contains 24ml of paint.", 24),
+        ("This can contains 400ml.", 400),
+        ("Our black primer in a handy 800ml can.", 800),
+        ("Thin it with 5ml of water.", None),
+    ],
+)
+def test_a_paints_page_says_what_the_pot_holds(text: str, size: int | None) -> None:
+    page = load_text("gw-page-of-a-paint.html") + f"<p>{text}</p>"
+    assert _extract_gw_legacy(page)["hints"].get("volumeMl") == size
+
+
+def test_a_gallery_names_the_product_where_no_other_picture_does() -> None:
+    page = load_text("gw-page-of-an-ebook.html").replace("60630101101_", "")
+    gallery = 'var productMedia = [{"imgPath":"60630101100_Ipad.jpg"},{"imgPath":"60630101199_Other.jpg"}];'
+    record = _extract_gw_legacy(page + gallery)
+    assert (record["code"], record["hints"]["codeFrom"]) == ("60630101100", "picture")
+
+
+def test_a_gw_product_the_page_gives_no_code_for_keeps_its_name() -> None:
+    page = load_text("gw-page-of-an-ebook.html").replace("60630101101_", "")
+    record = _extract_gw_legacy(page)
+    assert (record["code"], record["name"]) == (None, "Codex: Space Marines (eBook)")
+    # GW also offered several products at once, under a name and with no number: `An Alliance of Plague`.
+    assert _extract_gw_legacy(page.replace("external digital product", "multi product bundle")) is None
+
+
+@pytest.mark.parametrize(
+    "markup, price",
+    [("£44", 44.0), ("£20<sup>.50</sup>", 20.5), ("£29.99", 29.99), ("£1,250", 1250.0), ("£0", None)],
+)
+def test_a_gw_price_is_read_in_each_of_its_spellings(markup: str, price: float | None) -> None:
+    page = load_text("gw-legacy-product.html").replace("£44", markup)
+    assert _extract_gw_legacy(page)["priceGbp"] == price
+
+
+@pytest.mark.parametrize("stored_capture, kept", [(GW_TIMESTAMP, False), ("20150101000000", True)])
+def test_a_row_read_from_a_capture_that_holds_no_product_is_taken_back(
+    tmp_path: Path, stored_capture: str, kept: bool
+) -> None:
+    paths, store = DataPaths(tmp_path), EvidenceStore(DataPaths(tmp_path).evidence_products)
+    key = "arch-gw-legacy:/en-GB/10-man-kill-team"
+    store.upsert(
+        "arch-gw-legacy",
+        Observation(
+            key=key,
+            manufacturer="games-workshop",
+            name="Citadel Dry",
+            sku="99100000001",
+            hints={"archiveTimestamp": stored_capture},
+            firstSeen="2026-07-13",
+            lastSeen="2026-07-13",
+            archived=True,
+            extractor="cdx-archive@1",
+        ),
+    )
+    store.save("arch-gw-legacy")
+    archive = gw_transport(
+        product_response=httpx.Response(200, text=load_text("gw-page-of-a-paint-range.html"))
+    )
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/robots.txt":
+            return httpx.Response(404)
+        return archive.handle_request(request)
+
+    health = run_source(gw_descriptor(), paths, context(), transport=httpx.MockTransport(handler), sleep=lambda s: None)
+
+    assert health.stats["misread_retracted"] == (0 if kept else 1)
+    assert (key in EvidenceStore(paths.evidence_products).load("arch-gw-legacy")) is kept
 
 
 def test_gw_legacy_strategy_extracts_real_code_name_price_from_real_archived_fixture() -> None:
@@ -733,8 +891,45 @@ def test_fetch_error_on_snapshot_counts_and_continues_and_stays_queued() -> None
 
     assert result.stats["fetch_errors"] == 1
     assert result.observations == []
-    assert "/products/1-x-large-flying-stand" not in result.cursor["fetched"]
+    assert "/products/1-x-large-flying-stand" not in result.cursor["read"]
     assert result.full_sweep is False
+
+
+@pytest.mark.parametrize(
+    ("leads_to", "timestamps", "moved"),
+    [
+        (["/products/1-x-large-flying-stand"], ["20200101000000"], 0),
+        (["/1-x-large-flying-stand", "/products/1-x-large-flying-stand"], ["20200102000000"], 0),
+        (["/collections/all"], [], 1),
+        (["/en-us/products/1-x-large-flying-stand"], [], 1),
+        (["/products/1-x-large-flying-stand", None], [], 1),
+    ],
+)
+def test_a_capture_the_archive_does_not_serve_is_read_at_the_one_it_names(
+    leads_to: list[str | None], timestamps: list[str], moved: int
+) -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        path = request.url.path
+        if path == "/cdx/search/cdx":
+            if request.url.params.get("showNumPages") == "true":
+                return httpx.Response(200, text="1")
+            return httpx.Response(200, text=load_text("goblin-cdx-page.json"))
+        at = 0 if path == GOBLIN_SNAPSHOT_PATH else int(path[len("/web/202001"):][:2])
+        if at < len(leads_to) and leads_to[at] is None:
+            return httpx.Response(404)
+        if at < len(leads_to):
+            location = f"{WAYBACK_BASE}/web/202001{at + 1:02}000000id_/https://www.goblingaming.co.uk{leads_to[at]}"
+            return httpx.Response(302, headers={"Location": location})
+        return httpx.Response(200, text=load_text("goblin-archived-product.html"))
+
+    client = PoliteClient(WAYBACK_BASE, transport=httpx.MockTransport(handler), sleep=lambda s: None)
+    result = cdx_archive_strategy(goblin_descriptor(), client, {}, context())
+
+    assert [o.hints["archiveTimestamp"] for o in result.observations] == timestamps
+    assert (result.stats["moved"], result.stats["fetch_errors"]) == (moved, 0)
+    # Read either way: the index's own capture is what the next run compares.
+    index = result.cursor["url_index"]["/products/1-x-large-flying-stand"]
+    assert result.cursor["read"]["/products/1-x-large-flying-stand"] == index["timestamp"]
 
 
 # --- full_sweep always False -----------------------------------------------------------------------

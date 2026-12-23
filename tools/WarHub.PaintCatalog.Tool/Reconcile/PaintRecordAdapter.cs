@@ -308,6 +308,8 @@ public static class NameSources
     public const string Storefront = "storefront";
     /// <summary>Derived from a trade description: never replaces an archived name.</summary>
     public const string Trade = "trade";
+    /// <summary>The spelling of GW's former webstore: never replaces an archived name.</summary>
+    public const string Archive = "archive";
     /// <summary>An overrides.yaml <c>name:</c>: the last word, like every field override.</summary>
     public const string Override = "override";
 }

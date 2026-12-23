@@ -126,23 +126,74 @@ clauses:
   # `CARTES TECHNIQUES:`, `DATENBLATTKARTEN:`, `TOME DE BATAILLE:`, `SCHRIFTROLLENKARTEN:`,
   # `TARJETAS DATOS:`. The lexicon's patterns are English by construction; a digit pair is not.
 
-  # NAMES AND CLASSES THAT THE CLAUSES BELOW WOULD MISREAD COME FIRST. GW gave its 2013-2017 e-books the
-  # class of the models they were sold beside (`99 12 01 01 127`, Codex: Space Marines), a datacard keeps
-  # its class whatever scenery its name mentions, a boxed `Base Paint Set` holds no bases, and Black
-  # Library's class 70 is bookmarks, calendars and maps to hang up.
+  # WHAT GW'S WEB SHOP SOLD TOGETHER. The code says only that it is a bundle (class 02), so a name decides,
+  # and where it cannot, what the shop's archived page says is inside: a codex with its cards, dice and
+  # spells is a book, and a rulebook with an army is models. `6002` codes that none of these reach are
+  # models, by the clause near the end of this file.
+  - nameMatches: '\bpaint (web )?(bundles?|collections?|set bundle)\b|^colours of\b|^all the new paints$|^idoneth deepkin flesh$'
+    category: paint-set
+    packaging: bundle
+  - codeMatches: '^(60020181(?!00[56]$|017$)|60020281|60029981|99020181)\d{3}$'
+    category: book
+    note: Black Library's; the three left out come with a model
+  - nameMatches: '^(?!(khorne bloodbound|stormcast eternals|chaos knights|dark imperium) essentials|kill team: killzone|.*\bcitadel essentials).*\bessentials?( collection)?$|\b(gaming|gamer.?s.?) collection\b'
+    category: book
+    note: the first four left out hold an army, a Knight or a starter set, and Citadel's hold paints
+  - codeMatches: '^60020(1010(22|26|38|39|41|43|45)|10201[0-3]|103008|10800[3-6]|109005|11000[35]|111002|11200[34]|11300[367]|115006|11600[47]|117003|199(011|012|021|023|024|029|031|032|047|051)|20102[37]|20400[15]|2050(09|11)|206005|2070(04|09|11|12)|20900[58]|213002|215006|216003|21800[36]|299(01[34]|022|031|035)|399009|599013)$|^(60021499006|60029999010|99020599003|99029999139)$'
+    category: book
+    note: a codex or battletome with its cards, or books alone
+  - codeMatches: '^(60020(102020|302001|308001)|99020(199001|299001|299031|299036)|99080[12]99001)$'
+    category: game-accessory
+    note: card packs, gauges and tokens, and two campaign games made of map tiles, with the tiles sold to add to them
+  - nameMatches: '\bscenery (set|bundle|collection)$|^gothic scenery$'
+    category: terrain
+  - codeMatches: '^(99020199(023|049)|99020299(004|010|012|014|015|016|018|019|020|030)|99029999074)$'
+    category: terrain
+    note: fortresses, realmgates and boards built from several kits
+  - codeMatches: '^(99020199(033|034|035|036|037|038|039|050)|99020299(023|024|033)|99020399003|99020999\d{3}|9902149901[34]|99029999069|60020599015|60020699003|99080199005)$'
+    category: miniatures
+    note: detachments, blood bowl teams and characters, two boxes with more models than scenery, and a frame of vehicle parts
+  - nameMatches: '\bpainting handle collection$|^essential tools$|^ultimate project box$'
+    category: hobby-auxiliary
+    packaging: bundle
+    role: tool
+
+  - nameMatches: '^dark emissary$'
+    category: miniatures
+    note: the page of 2016, which gives no number for it
+
+  # NAMES AND CLASSES THAT THE CLAUSES BELOW WOULD MISREAD. A pot keeps its class whatever forest its
+  # colour is named after, a datacard keeps its class whatever scenery its
+  # name mentions, a boxed `Base Paint Set` holds no bases, and Black Library's class 70 is bookmarks,
+  # calendars and maps to hang up.
+  - codeMatches: '^9918995\d{4,6}$'
+    category: paint
   - codeMatches: '^\d{2}05\d{7}$'
     category: game-accessory
   - codeMatches: '^\d{2}70\d{2}81\d{3}$'
     category: merch
-  - nameMatches: '^(codex|battletome|dataslate)\b(?!.*\b(archaon|virulent horde)$)|\ba codex:|\b(e-?book|ibooks?|tablet edition|digital edition)\b|\bahriman: exodus\b|\bwhite dwarf digital\b'
+  - nameMatches: '\bfunko pop\b|\baction figure$|\bbandai\b.*\bfigure\b|\b(art cards?|pin badges?|campaign badge|day badge|christmas gift sack|advent calendar|white dwarf binder|dog tags|keyring|(promotional|collector.s) coin|promotional code|steam code card)\b|^warrant of trade$'
+    category: merch
+    note: art cards, badges, coins and gifts, most of them given with an order
+  - nameMatches: '\bwhite dwarf: the app\b|\bvisions app\b'
+    category: book
+    packaging: digital
+    note: the magazines, read on a tablet
+  - nameMatches: '\bcitadel colour: the app\b'
+    category: hobby-auxiliary
+    packaging: digital
+    role: tool
+  - nameMatches: '\bthe app\b|\bmy pilot app\b|\bsilver tower my hero\b'
+    category: game-accessory
+    packaging: digital
+  - nameMatches: '\bgames master.s screen$|^maelstrom dice\b'
+    category: game-accessory
+  - nameMatches: '^(codex|battletome|dataslate)\b(?!.*\b(archaon|virulent horde)$)|\ba codex:|\b(e-?book|e-?pub|e-?short|ibooks?|tablet edition|digitale? edition|(interactive|enhanced) edition)\b|\((digital|enhanced|interactive|pdf|mp3)\)|\bahriman: exodus\b|\bwhite dwarf digital\b|^white dwarf issue\b|\bspace hulk mission files\b|\bhorus heresy: fulgrim\b'
     category: book
     note: the two battletomes left out are bundles of a book and its army
   - nameMatches: '\bpaint sets?\b'
     category: paint-set
     packaging: set
-  - nameMatches: '\bmy dugout the app\b'
-    category: game-accessory
-    packaging: digital
   - nameMatches: '\bdice cube\b|\bdaemons dice\b|\bwound trackers?\b|\b(battlezone|realmscape) objective set\b|\bstorm cards\b|\bcit. de cendre\b|\bcitt. della cenere\b|\bciudad de ceniza\b|\bstadt der asche\b'
     category: game-accessory
     note: >-
@@ -471,9 +522,11 @@ clauses:
     packaging: bundle
     note: 51 web bundles; the only population `bundle` has beyond legacy's 19
 
-  - nameMatches: '\b(EBOOK|EPUB|iBOOKS?|INTERACTIVE .{0,20}EDITION|WHITE DWARF DIGITAL)\b|\((PDF|TABLET|ENHANCED|DIGITAL)\b'
+  - nameMatches: '\b(E-?BOOK|E-?PUB|E-?SHORT|iBOOKS?|INTERACTIVE .{0,20}EDITION|(ENHANCED|DIGITALE?) EDITION|WHITE DWARF DIGITAL|SPACE HULK MISSION FILES)\b|\((PDF|MP3|TABLET|ENHANCED|DIGITAL|INTERACTIVE)\b'
     packaging: digital
-    note: 8 products
+  - codeMatches: '^\d{2}6[345]\d{7}$'
+    packaging: digital
+    note: e-books, audio to download and apps
 
   # =============================================================================================
   # WHICH GAME.
@@ -492,9 +545,9 @@ clauses:
   # the shops' own codes are held off by the words a novel's listing carries.
   - nameMatches: '\bWARCRY\b(?!.*(\((HB|PB)\)|\bANTHOLOGY\b))'
     gameSystems: [warcry]
-  - nameMatches: '\bBLACKSTONE FORTRESS\b|\bB/S(TONE)? FORTRESS\b'
+  - nameMatches: '\bBLACKSTONE FORTRESS\b|\bB/S(TONE)? FORTRESS\b|\b(THE BEAST WITHIN|TRAITOR COMMAND) COLLECTION$'
     gameSystems: [blackstone-fortress]
-  - nameMatches: '\bWARHAMMER QUEST\b(?!.*\bBLACKSTONE\b)|\bWHQ\b|\bCURSED CITY\b|\bSILVER TOWER\b'
+  - nameMatches: '\bWARHAMMER QUEST\b(?!.*\b(BLACKSTONE|BEAST WITHIN|TRAITOR COMMAND)\b)|\bWHQ\b|\bCURSED CITY\b|\bSILVER TOWER\b'
     gameSystems: [warhammer-quest]
   - nameMatches: '\bUNDERWORLDS\b|\bWHU\b'
     gameSystems: [warhammer-underworlds]
@@ -532,9 +585,6 @@ clauses:
   # cases (23). Measured: 1,193 products, 1,149 of them unclassified. The 44 that carried a value
   # were all LLM guesses and all wrong -- `CONTRAST: ASURMEN BLUE` had even acquired the faction
   # `aeldari` from the colour's name. These decide a CATEGORY and deliberately no game system.
-  - nameMatches: '\bbitz box\b'
-    category: hobby-auxiliary
-    role: tool
   - codeMatches: '^\d{2}1799\d{5}$'
     category: paint-set
     packaging: set
@@ -543,14 +593,14 @@ clauses:
     category: paint
   - codeMatches: '^\d{2}2099\d{5}$'
     category: paint
-  - codeMatches: '^99229999(07[68]|08[0-3]|089|09\d|11[1-7]|12[5-8]|17[679])$'
+  - codeMatches: '^99229999(07[68]|08[0-3]|089|09\d|11[1-7]|12[015-8]|17[679])$'
     category: hobby-auxiliary
     role: basing
     note: bare bases, grass, sand, snow, tufts and basing kits, read by name
-  - codeMatches: '^99229999100$'
+  - codeMatches: '^99229999(100|171|191)$'
     category: hobby-auxiliary
     role: tool
-    note: the water pot
+    note: water pots
   - codeMatches: '^\d{2}(19|21|22|23)99\d{5}$'
     category: hobby-auxiliary
   # WHITE DWARF is a magazine, in every segment. 131 products, every name `WHITE DWARF <n> (...)`.
@@ -587,6 +637,28 @@ clauses:
       4 digital editions (`Apocalypse (Interactive iBook Edition)`, `Everchosen Painting Guide
       (ePub)`). They already carry `packaging: digital` from the EBOOK/EPUB name clause; only the
       category was missing.
+
+  # THE RARER CLASSES, each read name by name on GW's archived pages.
+  - codeMatches: '^\d{2}13\d{7}$'
+    category: event
+    note: tickets to Warhammer Fest, to tournaments and to the exhibition
+  - codeMatches: '^\d{2}(25|72)99\d{5}$'
+    category: book
+    generic: true
+    note: the magazine Warhammer Visions, and subscriptions to it and to White Dwarf
+  - codeMatches: '^60(64|65|72)\d{7}$'
+    category: book
+    note: audio to download, warscrolls as a file, and a book a year by subscription
+  - codeMatches: '^60440108001$'
+    category: book
+    note: rules added to the first Talons of the Emperor
+  - codeMatches: '^6044\d{7}$|^60220(3|6)99\d{3}$|^602218\d{5}$|^99220399002$|^99221899\d{3}$'
+    category: game-accessory
+    note: cards, tokens and boards
+  - codeMatches: '^999999990\d{2}$'
+    category: hobby-auxiliary
+    role: tool
+    note: water pots
 
   # The segments themselves. Every one of these is 100% pure against independently-stated evidence
   # once the vetoes above have run; the two that are not (01 at 92.4% and 30 at 94.0% raw) are
@@ -637,17 +709,12 @@ clauses:
   # which only GW's trade sheets name.
 
   # The web shop's bundles.
-  - nameMatches: '\b(gaming|gamer.s) collection\b|^craftworlds (phoenix lord )?collection$|\b(battle hardened|commanding officer) collection\b|\bblades of khorne essentials\b|\brealmgate wars collection\b|& (psychic powers|death from the skies)$|\brules \(english pdf\)|\bspace wolves painting\b'
+  - nameMatches: '^craftworlds (phoenix lord )?collection$|\b(battle hardened|commanding officer) collection\b|\brealmgate wars collection\b|& (psychic powers|death from the skies)$|\brules \(english pdf\)|\bspace wolves painting\b'
     category: book
     note: a codex or rulebooks, some with their datacards and dice, and two guides
-  - nameMatches: '\b(iPad|English PDF)\b'
-    packaging: digital
   - codeMatches: '^6002\d{7}$'
     category: miniatures
     note: starter collections, boxed games and new releases, with a book or paints added
-  - nameMatches: '\b(paint (bundle|collection|set bundle))\b|^colours of (order|chaos|the woods|pestilens|disease)$|^citadel base$'
-    category: paint-set
-    packaging: set
   - nameMatches: '\bbrush (set|collection)\b|\bbase brush\b'
     category: hobby-auxiliary
     role: applicator
@@ -658,9 +725,6 @@ clauses:
     category: hobby-auxiliary
     role: tool
     note: cases and painting handles, as the figure cases of class 23
-  - codeMatches: '^(990201990(34|39)|99020999013|99029999069)$'
-    category: miniatures
-    note: three detachments of models
 
   # Upgrade parts sold on their own, and the two that are for scenery.
   - codeMatches: '^990801990\d\d$'

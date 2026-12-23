@@ -29,8 +29,8 @@ public sealed class RosterRelease
     public string Name { get; set; } = "";
     /// <summary>
     /// <c>storefront</c> when <see cref="Name"/> is GW's own storefront spelling, <c>trade</c> when it
-    /// was derived from a trade description. Decides whether the name may replace an archived one
-    /// (PaintRecordAdapter.MergeRelease).
+    /// was derived from a trade description, <c>archive</c> when GW's former webstore spelled it so.
+    /// Decides whether the name may replace an archived one (PaintRecordAdapter.MergeRelease).
     /// </summary>
     public string NameSource { get; set; } = "";
     public List<string>? FormerNames { get; set; }
@@ -107,7 +107,7 @@ public sealed class RosterLink
 public static partial class RosterLoader
 {
     public static readonly IReadOnlySet<string> NameSources =
-        new HashSet<string>(StringComparer.Ordinal) { "storefront", "trade" };
+        new HashSet<string>(StringComparer.Ordinal) { "storefront", "trade", "archive" };
 
     public static readonly IReadOnlySet<string> Statuses =
         new HashSet<string>(StringComparer.Ordinal) { "current", "upcoming", "suspected-discontinued", "discontinued" };

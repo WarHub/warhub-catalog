@@ -97,8 +97,8 @@ def listing(pim, name, line, *, miss=0, family="Red", first_seen="2026-12-05", l
     }
 
 
-def run(trade_rows=(), register=(), storefront=(), shops=()):
-    return roster.build(roster.Evidence(list(trade_rows), list(register), list(storefront), list(shops)))
+def run(trade_rows=(), register=(), storefront=(), shops=(), archive=()):
+    return roster.build(roster.Evidence(list(trade_rows), list(register), list(storefront), list(shops), list(archive)))
 
 
 def barcode(number):
@@ -110,6 +110,11 @@ def barcode(number):
 def shop(source, name, ean, sku=None):
     """One GW row of a shop's product ledger."""
     return {"key": f"{source}:{name}", "manufacturer": "games-workshop", "name": name, "sku": sku, "ean": ean}
+
+
+def page(code, name, *, path="page", **hints):
+    """A page of GW's former webstore, as the archive has it."""
+    return {"key": f"arc-gw-webstore:/en-GB/{path}", "sku": code, "name": name, "url": f"https://example.invalid/en-GB/{path}", "hints": hints}
 
 
 def release(result, brand, key):
@@ -1475,6 +1480,8 @@ def test_a_barcode_gw_states_too_is_gws() -> None:
     {"sku": "22-01"},
     {"sku": "GWS22-01"},
     {"sku": "GWS22-01-12ML"},
+    {"sku": "GW-22-01"},
+    {"sku": "GW-22-01-80"},
     {"sku": RED},
     {"sku": RED + "06"},  # the code and the pack it came in
     {"name": "Layer: Test Red - 22-01"},
@@ -1523,6 +1530,10 @@ def test_of_two_sizes_the_title_says_which() -> None:
     assert release(result, CITADEL, "gw:24-01/shade/18ml").ean == barcode(1)
     assert release(result, CITADEL, "gw:24-01/shade/24ml").ean is None
     assert len(refused(result)) == 1 and "2 releases of that name" in refused(result)[0]
+    # Of a wash that went from one range to another, the shop's title may say which it has.
+    rows[1] = trade("99100000102", "TECHNICAL: TEST WASH (24ML)", "24-01", volumeMl=24)
+    result = run(rows, shops=[shop("ret-a", "TECHNICAL: TEST WASH", barcode(1), sku="24-01")])
+    assert [r.set for r in result.releases if r.shop_barcodes] == ["Technical"]
 
 
 def test_a_value_that_is_not_a_barcode_of_this_paint_is_refused() -> None:
@@ -1559,6 +1570,77 @@ def test_the_shops_are_every_other_ledger_less_what_is_disbelieved(tmp_path: Pat
     (tmp_path / "catalog").mkdir()
     (tmp_path / "catalog" / "matches.yaml").write_text(f"rejectEans:\n  'ret-a:Test Blue': ['{barcode(6)}']\n", encoding="utf-8")
     assert roster.load_evidence(tmp_path).shops == [kept]
+
+    item = {"sku": "GW-22-01", "ean": f"{barcode(7)};{barcode(8)}", "name": "Test Red", "url": "https://s.example/en/test-red/", "store": "s"}
+    (tmp_path / "paints" / "stores").mkdir(parents=True)
+    (tmp_path / "paints" / "stores" / "citadel-colour.yaml").write_text(json.dumps({"citadel-colour": {"items": [item]}}), encoding="utf-8")
+    old_pot = {"key": "s:test-red", "sku": "GW-22-01", "name": "Test Red"}
+    assert roster.load_evidence(tmp_path).shops == [kept, {**old_pot, "ean": barcode(7)}, {**old_pot, "ean": barcode(8)}]
+
+
+# --- the pots of GW's former webstore ------------------------------------------------------------
+
+
+def old_red(**hints):
+    return trade(RED, "LAYER: TEST RED (12ML) (6-PACK)", "22-01", volumeMl=12, **hints)
+
+
+@pytest.mark.parametrize(
+    "archived",
+    [
+        page("99189900001", "Layer: Test Red"),
+        page("99189900001", "Test Red", shelves=["Layer"]),
+        page("99189900001", "Citadel Layer: Test Red (UK)", shelves=["GW: Painting and Modelling - Browse Paint by Type - Layer"]),
+        page("99189900001", "Test Red", volumeMl=12),
+        page("99189900001", "Layer: Test Red (12ml)"),
+        page("99189900001", "Test Red", path="Layer-Test-Red-12ML"),
+    ],
+)
+def test_an_archived_code_joins_the_pot_its_page_describes(archived: dict) -> None:
+    result = run([old_red()], archive=[archived])
+    (only,) = result.releases
+    assert [s.code for s in only.skus] == [RED, "99189900001"]
+    assert (only.product_code, only.name_source) == (RED, "trade")
+
+
+def test_an_archived_size_no_trade_file_has_is_a_release_the_later_size_replaced() -> None:
+    result = run([trade(RED, "TECHNICAL: TEST EARTH (24ML)", "27-01", volumeMl=24)], archive=[page("99189900001", "Technical: Test Earth", volumeMl=12)])
+    old, new = release(result, CITADEL, "gw:27-01/technical/12ml"), release(result, CITADEL, "gw:27-01/technical/24ml")
+    assert (old.status, old.status_basis, old.superseded_by) == ("discontinued", "superseded", (new, "resize"))
+    assert (old.name, old.product_code) == ("Test Earth", "99189900001")
+    assert new.status == "current"
+
+
+def test_a_pot_gw_stopped_making_before_its_trade_files_is_a_release_under_its_code() -> None:
+    result = run(archive=[page("99209900001", "Citadel Test White Spray", volumeMl=400), page("99209900002", "Test White Spray", volumeMl=400)])
+    only = release(result, CITADEL, "gw:99209900001/spray/400ml")
+    assert (only.status, only.status_basis, only.superseded_by) == ("discontinued", "gw-trade", None)
+    assert (only.name, only.set, only.product_code) == ("Test White", "Spray", "99209900002")
+    text = rendered_release(result, CITADEL, "gw:99209900001/spray/400ml")
+    assert text["nameSource"] == "archive" and "statusDate" not in text and "introduced" not in text
+
+
+def test_an_archived_short_name_finds_the_paint_it_begins() -> None:
+    rows = [trade("99200000001", "TEST SHIELD SATIN VARNISH SPRAY", "62-01", volumeMl=400)]
+    result = run(rows, archive=[page("99209900001", "Test Shield", volumeMl=400)])
+    assert [s.code for s in release(result, CITADEL, "gw:62-01/spray/400ml").skus] == ["99200000001", "99209900001"]
+
+
+def test_an_archived_pot_that_could_be_two_or_states_no_range_is_reported() -> None:
+    rows = [old_red(), trade("99100000109", "BASE: TEST RED (12ML)", "21-09", volumeMl=12)]
+    result = run(rows, archive=[page("99189900001", "Test Red"), page("99189900002", "Test Gone")])
+    assert len(result.releases) == 2
+    assert lines(result, "archived_pots_unplaced") == [
+        "99189900001 Test Red: fits gw:21-09/base/12ml, gw:22-01/layer/12ml",
+        "99189900002 Test Gone: fits no release",
+    ]
+
+
+def test_an_archived_page_says_nothing_about_a_code_the_trade_files_have() -> None:
+    rows = [trade("99189900001", "LAYER: TEST RED (12ML)", "22-01", volumeMl=12)]
+    result = run(rows, archive=[page("99189900001", "Layer: Test Crimson", volumeMl=24), page("99120000001", "Test Squad")])
+    assert keys(result) == [(CITADEL, "gw:22-01/layer/12ml")]
+    assert lines(result, "archived_names_that_differ") == ["99189900001 Layer: Test Crimson: Test Red"]
 
 
 # --- the committed rosters -----------------------------------------------------------------------
