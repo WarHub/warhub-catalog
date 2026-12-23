@@ -25,10 +25,11 @@ public static partial class RangeTypes
         ("ak-interactive", "Air", ["Air", "Air (3rd Gen)"]),
         ("ak-interactive", "Contrast", ["Quick Gen"]),
         ("ak-interactive", "Ink", ["Ink (3rd Gen)", "Inks"]),
-        ("ak-interactive", "Metallic", ["Metallic (3rd Gen)", "Xtreme Metal"]),
+        ("ak-interactive", "Metallic", ["Metallic (3rd Gen)", "Super Chrome", "True Metal", "Xtreme Metal"]),
         ("ak-interactive", "Primer", ["Primer (3rd Gen)"]),
         ("ak-interactive", "Spray", ["Spray"]),
-        ("ak-interactive", "Technical", ["Abteilung 502 Pigments", "Weathering Effects"]),
+        ("ak-interactive", "Technical", ["Abteilung 502 Pigments", "Auxiliary Products", "Pastes & Textures", "Pigments", "Wargame Terrains",
+            "Weathering Effects"]),
         ("ak-interactive", "Wash", ["Acrylic Wash"]),
 
         ("ak-real-color", "Standard", ["Real Colors - AFV", "Real Colors - Civil (Dropper)", "Real Colors - Military (Dropper)",

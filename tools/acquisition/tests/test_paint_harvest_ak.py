@@ -71,6 +71,29 @@ def test_an_old_acrylic_points_at_the_colour_that_took_over_by_its_id(harvest, m
     assert [c["sku"] for c in out.candidates] == ["AK4231"]
 
 
+def test_the_catalogue_adds_what_the_shop_does_not_list(harvest, monkeypatch) -> None:
+    write(harvest.BRANDS_DIR, "ak-interactive", {"paints": []})
+    write(harvest.LISTS_DIR, "ak-interactive", {"ak-interactive": {
+        "lists": [{"url": "https://example/catalogue.pdf"}],
+        "ranges": [{"set": "Xtreme Metal", "volumeMl": 30, "paints": {
+                        "AK757": {"name": "Black Primer", "volumeMl": 100, "type": "Primer", "metallic": False},
+                        "AK477": {"name": "Chrome"}}},
+                   {"set": "Weathering Effects", "volumeMl": 35, "container": "jar", "soldSeparately": False,
+                    "paints": {"AK7001": {"name": "Streaking Grime"}}}]}})
+    monkeypatch.setattr(harvest, "read_observations", lambda source: [
+        {"sku": "AK477", "name": "XTREME METAL CHROME", "url": "https://example/AK477",
+         "hints": {"categorySlugs": ["xtreme-metal-paints"]}}])
+
+    added = {a["productCode"]: a for a in harvest.bridge_ak().additions}
+
+    common = {"sourceUrl": "https://example/catalogue.pdf", "source": "ak-catalogue"}
+    assert added["AK477"]["source"] == "mfr-ak-interactive"
+    assert added["AK757"] == {"name": "Black Primer", "set": "Xtreme Metal", "productCode": "AK757", "volumeMl": 100,
+                              "type": "Primer", "metallic": False, **common}
+    assert added["AK7001"] == {"name": "Streaking Grime", "set": "Weathering Effects", "productCode": "AK7001",
+                               "volumeMl": 35, "container": "jar", "soldSeparately": False, **common}
+
+
 def test_a_paint_takes_the_barcode_of_the_product_with_its_code(harvest) -> None:
     write(harvest.BRANDS_DIR, "ak-interactive", {"paints": [
         paint("Ochre", "AK11118", "Standard"), paint("Blue Grey", "AK11011", "Standard"), paint("Old Rust", "AK709", "AFV")]})

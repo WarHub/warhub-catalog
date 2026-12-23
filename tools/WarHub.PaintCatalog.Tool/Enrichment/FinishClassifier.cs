@@ -66,7 +66,7 @@ public static partial class FinishClassifier
         string words = $"{range} {name}";
         if (Satin().IsMatch(words))
             return "Satin";
-        if (Gloss().IsMatch(words) || BaseCoat().IsMatch(name) || IsGemPaint(brandSlug, name))
+        if (Gloss().IsMatch(words) || BaseCoat().IsMatch(name) || StandInWater().IsMatch(name) || IsGemPaint(brandSlug, name))
             return "Gloss";
         if (Matt().IsMatch(words))
             return "Matte";
@@ -117,6 +117,10 @@ public static partial class FinishClassifier
     /// <summary>The gloss black AK sells under its Xtreme Metal paints.</summary>
     [GeneratedRegex(@"\bblack base\b", RegexOptions.IgnoreCase)]
     private static partial Regex BaseCoat();
+
+    /// <summary>What stands in for water on a base, and what makes a surface look wet. Its foam is not water.</summary>
+    [GeneratedRegex(@"^(still|transparent|river|swamp|muddy|brown) water\b|\bwater (effects?|gel)\b|^wet effects\b|^medium wet$", RegexOptions.IgnoreCase)]
+    private static partial Regex StandInWater();
 
     [GeneratedRegex(@"\bsatin\b|\bstormshield\b|\bsemi[- ]?gloss\b", RegexOptions.IgnoreCase)]
     private static partial Regex Satin();

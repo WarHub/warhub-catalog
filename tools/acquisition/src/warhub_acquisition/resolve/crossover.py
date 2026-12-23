@@ -98,9 +98,8 @@ def category_for(observation: Mapping, rule: Mapping | None) -> str | None:
 
     ONE SOURCE CAN CROSS TWO DIFFERENT KINDS OF THING. ak-interactive.com sells boxed sets (which
     are `paint-set` products) and auxiliary agents -- thinners, burnishing fluids, chipping fluids
-    -- out of the same paint categories. Both belong in the product catalog and NEITHER belongs in
-    the paint catalog, but stamping an agent `paint-set` would be the same structural lie the block
-    was introduced to fix, one level down. A per-clause override says the true thing about each
+    -- out of the same paint categories. Both belong in the product catalog, but stamping an agent
+    `paint-set` would be the same structural lie the block was introduced to fix, one level down. A per-clause override says the true thing about each
     without needing a second block, so the four sources that cross exactly one kind are untouched.
     """
     clause = matched_clause(observation, rule)

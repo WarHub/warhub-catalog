@@ -148,10 +148,12 @@ crossoverToProducts:
     # The word lists are deliberately narrow and anchored: BURNISHING and MICROFILLER name
     # processes, THINNER/CLEANER name solvents, and `\bFLUID\b` is a whole word so it cannot catch
     # a colour named e.g. "Fluid Blue" -- nor a weathering product named for its effect rather than
-    # its medium, which is why "MEDIUM RUST DEPOSITS" is NOT matched despite reading like one. No
-    # committed AK archive name matches the lists at all. Re-derive both with
-    # crossover.clause_matches over data/evidence/products/mfr-ak-interactive/observations.jsonl
-    # and over the names in data/paints/brands/ak-interactive.yaml.
+    # its medium, which is why "MEDIUM RUST DEPOSITS" is NOT matched despite reading like one.
+    # Re-derive with crossover.clause_matches over
+    # data/evidence/products/mfr-ak-interactive/observations.jsonl.
+    #
+    # The bottles these three clauses select are in the paint catalog too, from AK's printed
+    # catalogue (data/paints/lists/ak-interactive.yaml). That is the design: a pot is in both.
     #
     # `FOR BRUSHES` are the two Abteilung 502 gels that clean and reshape a brush (AKABT114,
     # AKABT117): sold among the paints, and never in one.

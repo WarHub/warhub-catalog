@@ -1,4 +1,5 @@
-"""Grid-anchored swatch sampling from raster colour-chart images.
+"""Grid-anchored swatch sampling from raster colour-chart images, and from PDF pages whose codes are
+drawn instead of written.
 
 Some manufacturers publish their master chart as a plain JPG/PNG: a regular grid of colour
 cells with the product code printed on each cell (AK's 235-colour briefcase chart). There is
@@ -85,6 +86,9 @@ class GridSpec:
     set_name: str | None = None  # optional: restrict catalog matching to this set
     # How many tones to read from left to right where the chart draws each paint as a run of them.
     gradient_stops: int = 0
+    # The page, counted from 0, when the chart is a PDF. The geometry is then in points, and the caller
+    # renders the page and passes `extract_grid` its pixels per point.
+    page: int | None = None
 
 
 def iter_cells(spec: GridSpec) -> Iterator[tuple[int, int, int, str]]:
@@ -103,31 +107,33 @@ def iter_cells(spec: GridSpec) -> Iterator[tuple[int, int, int, str]]:
         emitted += 1
 
 
-def extract_grid(image, spec: GridSpec) -> list[Swatch]:
-    """Sample every configured cell of a PIL chart image.
+def extract_grid(image, spec: GridSpec, scale: float = 1.0) -> list[Swatch]:
+    """Sample every configured cell of a PIL chart image, `scale` pixels to the unit of the geometry.
 
-    Returned swatches carry page=0 (a raster chart is a single "page"; the bridge keys its
-    render dict accordingly), the cell's top-left pixel as label_x0/label_top, and the FULL
+    Returned swatches carry the chart's page (0 for a raster chart, a single "page"; the bridge
+    keys its render dict accordingly), the cell's top-left pixel as label_x0/label_top, and the FULL
     cell rectangle as crop_box_px -- the contact-sheet contract described in the module
     docstring. Colour and confidence come from the sub-region alone.
     """
     image = image.convert("RGB")
     width_px, height_px = image.size
 
+    cell_w, cell_h = spec.cell_w * scale, spec.cell_h * scale
+
     swatches: list[Swatch] = []
     for _position, row, col, code in iter_cells(spec):
-        x0 = spec.origin_x + col * spec.cell_w
-        y0 = spec.origin_y + row * spec.cell_h
-        cell_box = (round(x0), round(y0), round(x0 + spec.cell_w), round(y0 + spec.cell_h))
+        x0 = spec.origin_x * scale + col * cell_w
+        y0 = spec.origin_y * scale + row * cell_h
+        cell_box = (round(x0), round(y0), round(x0 + cell_w), round(y0 + cell_h))
         if cell_box[0] < 0 or cell_box[1] < 0 or cell_box[2] > width_px or cell_box[3] > height_px:
             continue  # geometry overshoots the image: mis-set rows/cols, nothing to sample
 
         s = spec.sample
         sample_box = (
-            round(x0 + s.x0 * spec.cell_w),
-            round(y0 + s.y0 * spec.cell_h),
-            round(x0 + s.x1 * spec.cell_w),
-            round(y0 + s.y1 * spec.cell_h),
+            round(x0 + s.x0 * cell_w),
+            round(y0 + s.y0 * cell_h),
+            round(x0 + s.x1 * cell_w),
+            round(y0 + s.y1 * cell_h),
         )
         if sample_box[2] - sample_box[0] < 4 or sample_box[3] - sample_box[1] < 4:
             continue
@@ -153,7 +159,7 @@ def extract_grid(image, spec: GridSpec) -> list[Swatch]:
         swatches.append(
             Swatch(
                 code=code,
-                page=0,
+                page=spec.page or 0,
                 hex=_rgb_hex(rgb),
                 rgb=rgb,
                 # Same bar as pdf_chart. A run of tones is spread on purpose.
