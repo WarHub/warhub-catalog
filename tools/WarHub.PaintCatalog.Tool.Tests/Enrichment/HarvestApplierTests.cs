@@ -69,6 +69,28 @@ public class HarvestApplierTests
     }
 
     [Fact]
+    public void ApplyEnrichment_CarriesTheMakersWordThatItWithdrewAPaintAndWhatReplacedIt()
+    {
+        string dir = WriteHarvestDir("""
+            vallejo:
+              enrich:
+                "Dead White|Game Color":
+                  status: discontinued
+                  supersededBy: "Dead White|Game Color 2"
+            """);
+        try
+        {
+            IReadOnlyList<Paint> result = HarvestApplier.ApplyEnrichment(SamplePaints, "vallejo", HarvestApplier.Load(dir));
+
+            Paint deadWhite = result.Single(p => p.Name == "Dead White");
+            Assert.Equal(("discontinued", true, "Dead White|Game Color 2"), (deadWhite.Status, deadWhite.IsDiscontinued, deadWhite.SupersededBy));
+            Paint black = result.Single(p => p.Name == "Black");
+            Assert.Equal((null, false, null), (black.Status, black.IsDiscontinued, black.SupersededBy));
+        }
+        finally { Directory.Delete(dir, recursive: true); }
+    }
+
+    [Fact]
     public void ApplyEnrichment_UnknownBrand_ReturnsOriginal()
     {
         string dir = WriteHarvestDir("""

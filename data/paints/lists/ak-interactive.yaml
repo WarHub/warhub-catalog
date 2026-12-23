@@ -1,0 +1,173 @@
+# Hand-read from the maker's own catalogue: which old acrylic each 3rd Gen colour took over from. The
+# paints themselves are read from AK's shop.
+#
+# Read by bridge_ak in tools/acquisition/scripts/gen_paint_harvest.py. `replaces` maps a 3rd Gen code to
+# what the catalogue's equivalence tables print beside it under "AK old reference" (the AFV, Figure and
+# Aircraft series; the Generic range has no such column). The old paint is marked discontinued and
+# superseded by the new one. Six of the codes are in no list of AK's paints the archive has, and the
+# catalogue does not name them, so they are only reported.
+ak-interactive:
+  lists:
+    - title: 'AK Interactive Catalogue 2026'
+      url: https://ak-masters.com/app/pdf/AK_Catalogue2026.pdf
+      pages: '14-17'
+      read: '2026-12-23'
+  # Ranges in which the archive has paints that neither the catalogue nor AK's shop lists, though the
+  # catalogue prints 566 of the 571 acrylics that shop sells (read 2026-12-23) and no set on sale there
+  # names one. AK never says it withdrew them, so those paints are suspected-discontinued.
+  absent:
+    - AFV
+    - Air
+    - Figures
+    - General
+    - Naval
+    - Ink (3rd Gen)
+  replaces:
+    AK11301: AK4042
+    AK11302: AK4051
+    AK11303: AK4052
+    AK11304: AK4053
+    AK11305: AK4054
+    AK11306: AK4055
+    AK11310: AK755
+    AK11311: AK715
+    AK11312: AK716
+    AK11325: AK728
+    AK11326: AK727
+    AK11327: AK702
+    AK11328: AK717
+    AK11329: AK731
+    AK11330: AK718
+    AK11331: AK700
+    AK11333: AK092
+    AK11334: AK134
+    AK11335: AK4214
+    AK11336: AK4221
+    AK11337: AK4222
+    AK11338: AK4223
+    AK11339: AK4211
+    AK11340: AK4224
+    AK11341: AK4225
+    AK11342: AK4231
+    AK11343: AK4233
+    AK11344: AK4234
+    AK11345: AK4012
+    AK11347: AK4022
+    AK11348: AK4021
+    AK11349: AK122
+    AK11351: AK779
+    AK11356: AK794
+    AK11357: AK795
+    AK11358: AK796
+    AK11359: AK797
+    AK11360: AK799
+    AK11361: AK725
+    AK11362: AK726
+    AK11363: AK4081
+    AK11364: AK4082
+    AK11365: AK4083
+    AK11366: AK4132
+    AK11372: AK751
+    AK11373: AK4035
+    AK11374: AK4032
+    AK11375: AK4033
+    AK11377: AK4034
+    AK11378: AK4031
+    AK11401: AK3011
+    AK11402: AK3012
+    AK11403: AK3013
+    AK11404: AK3014
+    AK11405: AK3015
+    AK11406: AK3016
+    AK11407: AK3002
+    AK11408: AK3021
+    AK11409: AK3022
+    AK11410: AK3023
+    AK11411: AK3024
+    AK11412: AK3025
+    AK11413: AK3026
+    AK11414: AK3041
+    AK11415: AK3043
+    AK11416: AK3051
+    AK11417: AK3055
+    AK11418: AK3056
+    AK11419: AK3061
+    AK11420: AK3065
+    AK11421: AK3071
+    AK11422: AK3072
+    AK11423: AK3142
+    AK11424: AK3143
+    AK11426: AK3146
+    AK11427: AK3114
+    AK11428: AK3115
+    AK11429: AK3121
+    AK11430: AK3122
+    AK11431: AK3124
+    AK11432: AK3125
+    AK11434: AK3073
+    AK11435: AK3075
+    AK11436: AK3076
+    AK11437: AK3081
+    AK11438: AK3082
+    AK11439: AK3101
+    AK11440: AK3111
+    AK11801: AK2271
+    AK11802: AK2272
+    AK11803: AK2273
+    AK11804: AK2274
+    AK11805: AK2275
+    AK11806: AK2276
+    AK11807: AK2277
+    AK11808: AK2278
+    AK11809: AK2282
+    AK11810: AK2283
+    AK11813: AK2091
+    AK11857: AK2205
+    AK11858: AK2207
+    AK11859: AK2206
+    AK11860: AK2201
+    AK11861: AK2202
+    AK11862: AK2203
+    AK11863: AK2204
+    AK11864: AK2234
+    AK11865: AK2231
+    AK11867: AK2146
+    AK11868: AK2052
+    AK11869: AK2151
+    AK11870: AK2053
+    AK11873: AK2106
+    AK11876: AK2153
+    AK11879: AK2145
+    AK11880: AK2154
+    AK11881: AK2144
+    AK11883: AK2143
+    AK11885: AK2142
+    AK11886: AK2141
+    AK11890: AK2104
+    AK11891: AK2061
+    AK11892: AK2062
+    AK11893: AK2063
+    AK11894: AK2064
+    AK11895: AK2066
+    AK11896: AK2067
+    AK11897: AK2068
+    AK11899: AK2261
+    AK11900: AK2262
+    AK11901: AK2263
+    AK11902: AK2264
+    AK11903: AK2265
+    AK11904: AK2266
+    AK11905: AK2267
+    AK11906: AK2268
+    AK11908: AK2251
+    AK11909: AK2252
+    AK11910: AK2253
+    AK11911: AK2241
+    AK11912: AK2254
+    AK11913: AK2255
+    AK11914: AK2248
+    AK11915: AK2242
+    AK11916: AK2244
+    AK11917: AK2245
+    AK11918: AK2246
+    AK11919: AK2302

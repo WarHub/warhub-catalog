@@ -1,4 +1,5 @@
 using WarHub.PaintCatalog.Tool.Models;
+using WarHub.PaintCatalog.Tool.Reconcile;
 using YamlDotNet.Serialization;
 using YamlDotNet.Serialization.NamingConventions;
 
@@ -19,7 +20,8 @@ namespace WarHub.PaintCatalog.Tool.Enrichment;
 ///   excluded from equivalence matching (they would otherwise read as pure black).
 /// - `enrich`: exact identities matched at generation time (fuzzy logic lives in Python, once):
 ///   "{Name}|{Set}", or "{Name}|{Set}|{Code}" where two paints share a name and a set. Fills a
-///   blank Ean, ImageUrl or price, and replaces a size with the one the maker states. A blank
+///   blank Ean, ImageUrl or price, replaces a size with the one the maker states, and carries the
+///   maker's word that it withdrew the paint and what replaced it. A blank
 ///   ProductCode is part of the identity, so <see cref="FillCodes"/> settles it earlier.
 /// </summary>
 public static class HarvestApplier
@@ -66,6 +68,14 @@ public static class HarvestApplier
         public int? WeightG { get; set; }
         /// <summary>What the paint comes in, where the range's container is not this one's.</summary>
         public string? Container { get; set; }
+        /// <summary>
+        /// The paint's status, absent while its maker sells it: <c>discontinued</c> where the maker says
+        /// it withdrew the paint, <c>suspected-discontinued</c> where it no longer lists it and says
+        /// nothing. It beats the base's flag.
+        /// </summary>
+        public string? Status { get; set; }
+        /// <summary>The paint its maker replaced this one by: the <c>{Name}|{Set}</c> of the same brand's, or an id.</summary>
+        public string? SupersededBy { get; set; }
     }
 
     public sealed class HarvestAddition
@@ -332,6 +342,9 @@ public static class HarvestApplier
                 VolumeMl = size.VolumeMl,
                 WeightG = size.WeightG,
                 Packaging = size.Container,
+                Status = string.IsNullOrWhiteSpace(entry.Status) ? p.Status : entry.Status,
+                IsDiscontinued = string.IsNullOrWhiteSpace(entry.Status) ? p.IsDiscontinued : PaintRecordMapper.CountsAsDiscontinued(entry.Status),
+                SupersededBy = p.SupersededBy ?? (string.IsNullOrWhiteSpace(entry.SupersededBy) ? null : entry.SupersededBy),
             };
         }).ToList();
     }

@@ -93,6 +93,8 @@ public class FinishClassifierTests
     // These three makers sell one colour in several sheens, so where nothing states it, it is unknown.
     [InlineData("tamiya", "Lacquer Paint", "Buff", null)]
     [InlineData("mr-hobby", "Mr Color", "Aircraft Gray", null)]
+    [InlineData("ak-real-color", "Real Colors - Military (Dropper)", "NATO Green", null)]
+    [InlineData("ak-real-color", "Real Colors - Standard (Dropper)", "Flat Black RAL 9005", "Matte")]
     public void TheSheenIsWhatTheRangeOrNameStates(string brand, string range, string name, string? expected, bool? stated = null) =>
         Assert.Equal(expected, Finish(brand, range, name, stated: stated));
 }

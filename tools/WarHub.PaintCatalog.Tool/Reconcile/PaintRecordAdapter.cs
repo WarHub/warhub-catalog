@@ -168,7 +168,10 @@ public sealed class PaintRecordAdapter(IReadOnlyDictionary<string, string>? name
             new NetContents.Claim(fresh.Details.VolumeMl, fresh.Details.WeightG, fresh.Details.Container),
             new NetContents.Claim(existing.Details.VolumeMl, existing.Details.WeightG, existing.Details.Container));
 
-        bool freshStatusWins = fresh.Status is "discontinued" or "delisted";
+        // A harvest that finds the paint nowhere at its maker's only suspects the end of it, so it
+        // does not take back a withdrawal.
+        bool freshStatusWins = fresh.Status is "discontinued" or "delisted"
+            || (fresh.Status == "suspected-discontinued" && existing.Status != "discontinued");
         return existing with
         {
             // FirstSeen, Category and the identity components (Set/Hex/ProductCode) are immutable. The

@@ -79,6 +79,16 @@ public class PaintRecordAdapterTests
         Assert.Equal("discontinued", merged.Status);
     }
 
+    [Theory]
+    [InlineData("current", "suspected-discontinued")]
+    [InlineData("suspected-discontinued", "suspected-discontinued")]
+    [InlineData("discontinued", "discontinued")]
+    public void Merge_Status_AFreshSuspicionWins_ButNotOverAWithdrawal(string archived, string expected)
+    {
+        PaintRecord merged = _a.Merge(R(status: archived), R(status: "suspected-discontinued"));
+        Assert.Equal(expected, merged.Status);
+    }
+
     [Fact]
     public void Merge_Status_FreshDiscontinuedWins()
     {

@@ -69,7 +69,8 @@ public static class PaintRecordMapper
     /// <summary>
     /// The archival record. Status and availability: a fresh paint carries none, so both derive
     /// from <see cref="Paint.IsDiscontinued"/> (<c>discontinued</c>/<c>out_of_stock</c> or
-    /// <c>current</c>/<c>unknown</c>). An archived paint carries both, and they are kept while the
+    /// <c>current</c>/<c>unknown</c>), unless its harvest states the status; nobody knows whether a
+    /// <c>suspected-discontinued</c> paint can still be bought. An archived paint carries both, and they are kept while the
     /// flag still agrees with the status; when it does not, an override flipped the flag, and the
     /// flag wins exactly as it does on the fresh path. The status's basis and date describe the
     /// status they came with, so a flip replaces them too: a record that had a basis (a roster
@@ -91,7 +92,7 @@ public static class PaintRecordMapper
             StatusDate = flipped ? null : p.StatusDate,
             Availability = carried && p.Availability is not null
                 ? p.Availability
-                : p.IsDiscontinued ? "out_of_stock" : "unknown",
+                : p.IsDiscontinued && !(carried && p.Status == "suspected-discontinued") ? "out_of_stock" : "unknown",
             SoldSeparately = p.SoldSeparately,
             Colourless = p.Colourless,
             Role = p.Role,

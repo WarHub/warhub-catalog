@@ -13,7 +13,8 @@ Per-source ROLES (docs/research/2026-07-23-paint-manufacturer-harvest-design.md,
   gives each of its paints a code and a name. A brand upstream does not list is built from these
   alone (Two Thin Coats, The Colour Forge).
 - A MAKER'S PRINTED COLOUR LIST does the same where its site names no colours (Mr Hobby) or lacks a
-  range (Two Thin Coats' Dark Arts). It is read by hand into data/paints/lists/<brand>.yaml.
+  range (Two Thin Coats' Dark Arts, AK's Real Colors). It is read by hand into
+  data/paints/lists/<brand>.yaml. It may also say which paints the range replaced.
 - A RETAILER never proposes one, and supplies barcodes only. The exception is a can The Colour Forge
   has dropped: Mantic still lists it, under the maker's own number.
 - EVERYTHING ELSE IS REPORTED. A row that becomes neither lands in `candidates` with the reason
@@ -27,11 +28,16 @@ colour list (data/paints/lists/mr-hobby.yaml) names them, and data/paints/stores
 committed RETAILER barcode snapshot taken on demand by gen_paint_store_barcodes.py (that script
 owns the network; this one never does), has the barcodes.
 
+AK prints no barcode either, and there no snapshot is needed: the shops that stock it are read for the
+PRODUCT catalog, whose resolver has already joined their rows on AK's own code. `BARCODES_BY_CODE` names
+the brands that take their barcodes from there.
+
 Output shape per brand file:
 
     <brand-slug>:
       enrich:
-        "{Name}|{Set}": {ean?, imageUrl?, volumeMl?, finish?, sku?, sourceUrl, source, price<Ccy>?}
+        "{Name}|{Set}": {ean?, eanFrom?, imageUrl?, volumeMl?, finish?, status?, supersededBy?,
+                         sku?, sourceUrl, source, price<Ccy>?}
         "{Name}|{Set}|{code}": the same, where two paints share a name and a set
       additions:
         - {name, set, productCode?, imageUrl?, volumeMl?, container?, finish?, sourceUrl, source, price<Ccy>?}
@@ -55,6 +61,7 @@ import json
 import re
 import sys
 from collections.abc import Callable
+from difflib import get_close_matches
 from functools import lru_cache
 from pathlib import Path
 from typing import NamedTuple
@@ -67,6 +74,7 @@ SOURCES_DIR = REPO / "data/catalog/sources"
 BRANDS_DIR = REPO / "data/paints/brands"
 STORES_DIR = REPO / "data/paints/stores"
 LISTS_DIR = REPO / "data/paints/lists"
+PRODUCTS_DIR = REPO / "data/catalog/products"
 OUT_DIR = REPO / "data/paints/harvest"
 
 # THE INVARIANT: A SOURCE'S CROSSOVER PREDICATE IS EXACTLY WHAT ITS PAINT BRIDGE REFUSES.
@@ -576,6 +584,60 @@ def read_maker_list(slug: str) -> dict:
     return (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get(slug) or {}
 
 
+# The brands whose maker prints no barcode while the shops that stock them do, and the manufacturer the
+# product catalog files them under.
+BARCODES_BY_CODE = {"ak-interactive": "ak-interactive", "ak-real-color": "ak-interactive"}
+
+
+def read_product_barcodes(manufacturer: str) -> dict[str, dict]:
+    """`{code: {id, name, ean, additionalEans?}}` of the maker's products in the product catalog.
+
+    Its records, not the shops' rows: the resolver has settled which code a row is about and which of
+    two barcodes is right, and a rejected barcode (matches.yaml) stays rejected here. A code that two
+    products carry names neither.
+    """
+    found: dict[str, list[dict]] = {}
+    for path in sorted([*PRODUCTS_DIR.glob(f"{manufacturer}.yaml"), *PRODUCTS_DIR.glob(f"{manufacturer}.*.yaml")]):
+        for product in (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("products") or []:
+            if product.get("productCode") and product.get("ean"):
+                found.setdefault(str(product["productCode"]), []).append(product)
+    return {code: products[0] for code, products in found.items() if len(products) == 1}
+
+
+def fill_barcodes(out: "BrandHarvest", products: dict[str, dict]) -> None:
+    """Give every paint of the brand the barcode of the product with its code.
+
+    The code is the maker's and joins exactly. The names only have to share a word, give or take its
+    spelling (`Ochre`, `Ocher 17ml`): both are shops' spellings of one label, and a pair without one
+    word in common is a code misread by a shop, so it is reported and left out.
+    """
+    def words(name: str) -> set[str]:
+        return set(re.findall(r"[^\W\d_]{3,}|\d+", name.lower().replace("grey", "gray")))
+
+    def barcodes(name: str, code: str | None) -> dict:
+        product = products.get(code or "")
+        if product is None:
+            return {}
+        if not any(get_close_matches(word, words(product["name"]), n=1, cutoff=0.75) for word in words(name)):
+            out.candidates.append({"name": name, "sku": code, "url": product.get("url"), "source": product["id"],
+                                   "reason": f"the product with this code is called {product['name']}"})
+            return {}
+        eans = [e for e in [product["ean"], *(product.get("additionalEans") or [])] if barcode_ok(e)]
+        return {"ean": eans[0], **({"additionalEans": eans[1:]} if eans[1:] else {}), "eanFrom": product["id"]} if eans else {}
+
+    added = {a.get("productCode") for a in out.additions}
+    for addition in out.additions:
+        if not addition.get("ean"):
+            addition.update(barcodes(addition["name"], addition.get("productCode")))
+    for paint in out.catalog.paints if out.catalog else []:
+        code = paint.get("productCode")
+        if code in added or len(out.catalog.paints_for_code(code)) != 1:
+            continue
+        if found := barcodes(paint["name"], code):
+            product = products[code]
+            out.add_enrich(out.catalog.key_of(paint), sku=code, **found, sourceUrl=product.get("url"), source=product["id"])
+
+
 def barcode_ok(value: str | None) -> bool:
     """The check digit of a barcode as it is printed: 13 digits, or the 8 of a jar too small for them."""
     digits = str(value or "")
@@ -988,7 +1050,7 @@ def ak_prettify(name: str) -> str:
     """ALL-CAPS store name -> the Arcturus capitalization style (plain per-word capitalize:
     'APC INTERIOR LIGHT GREEN (FS24533)' -> 'Apc Interior Light Green (fs24533)'-ish)."""
     words = []
-    for word in name.lower().split():
+    for word in html.unescape(name).lower().split():
         words.append(word if word.startswith("(") and any(ch.isdigit() for ch in word)
                      else word.capitalize())
     return " ".join(words)
@@ -1029,8 +1091,10 @@ def bridge_ak() -> BrandHarvest:
     catalog = Catalog("ak-interactive", BRANDS_DIR)
     prior_additions = previous_addition_codes("ak-interactive")
     out = BrandHarvest(catalog)
+    listed: set[str] = set()
     for o in paint_rows("mfr-ak-interactive", out):
         sku = str(o.get("sku") or "")
+        listed.add(sku)
         key = catalog.match_code(sku)
         common = {"sourceUrl": o.get("url"), "source": "mfr-ak-interactive"}
         if key is not None and sku not in prior_additions:
@@ -1110,6 +1174,50 @@ def bridge_ak() -> BrandHarvest:
              "imageUrl": o.get("imageUrl"), **stated_contents(o), **common,
              **observed_price(o, "mfr-ak-interactive")}
         )
+
+    # The old acrylics. AK's catalogue prints, beside each 3rd Gen colour, the "AK old reference" it
+    # took over from.
+    maker_list = read_maker_list("ak-interactive")
+    common = {"sourceUrl": next((x["url"] for x in maker_list.get("lists") or []), None), "source": "ak-catalogue"}
+    added = {str(a["productCode"]): f"{a['name']}|{a['set']}" for a in out.additions if a.get("productCode")}
+    for code, old in (maker_list.get("replaces") or {}).items():
+        # The successor by its id, which no renaming moves; a paint this run adds has none yet.
+        held = catalog.paints_for_code(code)
+        key, successor = catalog.match_code(old), held[0]["id"] if held else added.get(code)
+        if key is None or successor is None:
+            out.candidates.append({"name": None, "sku": old, "url": common["sourceUrl"], "source": common["source"],
+                                   "reason": f"the old reference of {code}, by a code alone: the catalogue does not name it"})
+            continue
+        out.add_enrich(key, sku=old, status="discontinued", supersededBy=successor, **common)
+    listed.update((maker_list.get("replaces") or {}).values())
+    for paint in catalog.paints:
+        if paint["details"].get("set") in (maker_list.get("absent") or []) and paint.get("productCode") not in listed:
+            out.add_enrich(catalog.key_of(paint), sku=paint.get("productCode"), status="suspected-discontinued", **common)
+    return out
+
+
+def bridge_akrealcolor() -> BrandHarvest:
+    """AK's Real Colors, off the maker's catalogue: its shop has no page of the range.
+
+    AK moved the range from 10 ml jars to dropper bottles under new codes, and its catalogue prints the
+    jar each bottle replaces. So the bottles are new paints, and every jar is discontinued, with the
+    bottle that succeeds it where there is one.
+    """
+    catalog = Catalog("ak-real-color", BRANDS_DIR)
+    out = BrandHarvest(catalog)
+    maker_list = read_maker_list("ak-real-color")
+    common = {"sourceUrl": next((x["url"] for x in maker_list.get("lists") or []), None), "source": "ak-catalogue"}
+    successors: dict[str, str] = {}
+    for group in maker_list.get("ranges") or []:
+        contents = {k: group[k] for k in ("volumeMl", "container", "type") if k in group}
+        for code, paint in group["paints"].items():
+            out.additions.append({"name": paint["name"], "set": group["set"], "productCode": code, **contents, **common})
+            if "previous" in paint:
+                successors[paint["previous"]] = f"{paint['name']}|{group['set']}"
+    for paint in catalog.paints:
+        if paint["details"]["set"] in (maker_list.get("withdrawn") or []):
+            code = paint["productCode"]
+            out.add_enrich(catalog.key_of(paint), sku=code, status="discontinued", supersededBy=successors.get(code), **common)
     return out
 
 
@@ -2330,6 +2438,7 @@ def bridge_p3() -> BrandHarvest:
 BRIDGES = {
     "vallejo": bridge_vallejo,
     "ak-interactive": bridge_ak,
+    "ak-real-color": bridge_akrealcolor,
     "army-painter": bridge_armypainter,
     "monument-pro-acryl": bridge_monument,
     "turbo-dork": bridge_turbodork,
@@ -2348,6 +2457,8 @@ def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     for slug, bridge in BRIDGES.items():
         harvest = bridge()
+        if slug in BARCODES_BY_CODE:
+            fill_barcodes(harvest, read_product_barcodes(BARCODES_BY_CODE[slug]))
         data = harvest.to_yaml()
         out_path = OUT_DIR / f"{slug}.yaml"
         if not data:

@@ -203,6 +203,13 @@ match a name the record has had, plus `adopt:` and `retract:`.
   own item code, for brands whose own site publishes no barcode anywhere (Mr Hobby). Taken on
   demand by `gen_paint_store_barcodes.py`, configured in `store-sources.yaml`, and read offline
   by the harvest bridge. Metadata-only: they fill a blank EAN, they never add a paint.
+- **Barcodes from the product catalog:** AK prints none either, but the shops that stock it are read
+  for the products, whose resolver has already joined their rows on AK's own code. AK's paints take
+  the barcode of the product with their code (`BARCODES_BY_CODE` in `gen_paint_harvest.py`).
+- **Status:** a paint outside the GW brands is `current` unless its harvest or `overrides.yaml` says
+  otherwise. A maker's list (`lists/<slug>.yaml`) can say that the maker withdrew a range or replaced
+  a paint by another (`discontinued`, with `supersededBy` where there is a successor), or that the
+  maker lists it nowhere and says nothing (`suspected-discontinued`).
 - **Overrides:** manual corrections in `overrides.yaml`
 - **Equivalences:** CIEDE2000 Delta E, cross-brand only, both thresholds INCLUSIVE: `close` is
   Delta E <= 5, `substitute` <= 10 (`Equivalence/EquivalenceFinder.cs`). `totalEntries` is written

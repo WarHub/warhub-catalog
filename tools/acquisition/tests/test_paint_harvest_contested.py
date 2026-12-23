@@ -54,6 +54,7 @@ def evidence(monkeypatch, tmp_path: Path):
     monkeypatch.setattr(harvest, "EVIDENCE_DIR", tmp_path / "evidence")
     monkeypatch.setattr(harvest, "BRANDS_DIR", tmp_path / "brands")
     monkeypatch.setattr(harvest, "STORES_DIR", tmp_path / "stores")
+    monkeypatch.setattr(harvest, "LISTS_DIR", tmp_path / "lists")
     monkeypatch.setattr(harvest, "OUT_DIR", tmp_path / "out")
     for name in ("evidence", "brands", "stores", "out"):
         (tmp_path / name).mkdir()

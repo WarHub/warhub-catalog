@@ -34,7 +34,11 @@ public static partial class FinishClassifier
         [("vallejo", "True Metallic Metal")] = "Satin",
     };
 
-    private static readonly HashSet<string> SheenVaries = new(StringComparer.Ordinal) { "humbrol", "mr-hobby", "tamiya" };
+    /// <summary>
+    /// The scale-model makers. AK does not print the sheen of a Real Color, and reviewers call it flat,
+    /// semi-matt, eggshell and satin, each of another colour (read on 2026-12-23).
+    /// </summary>
+    private static readonly HashSet<string> SheenVaries = new(StringComparer.Ordinal) { "ak-real-color", "humbrol", "mr-hobby", "tamiya" };
 
     /// <param name="stated">What the maker says (the harvest): a metallic, not a metallic, or null when it says neither.</param>
     /// <param name="colourFamily">GW's own colour family for the paint, or null.</param>

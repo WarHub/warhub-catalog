@@ -92,7 +92,7 @@ public static class VolumeTable
         // AK Interactive
         new("ak-interactive", null, 17, "dropper"),
 
-        // AK Real Color
+        // AK Real Color: the glass jars. The harvest states the size of the bottles that replaced them.
         new("ak-real-color", null, 10, "jar"),
 
         // Scale75
