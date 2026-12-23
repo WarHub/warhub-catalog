@@ -933,11 +933,11 @@ internal static class PaintCatalogApp
             var heldSlugs = archives.Concat(unwritten).Select(a => a.BrandSlug).ToHashSet(StringComparer.Ordinal);
             archives = [.. archives.Select(a => WithLifecycle(a, heldSlugs))];
 
-            // A RELABELLED POT IS THE SAME PAINT: the two records of a relabel pair share their
-            // colour (RelabelColours).
+            // A RELABELLED POT IS THE SAME PAINT, and a resized one keeps its chart colour: such
+            // records share it (RelabelColours).
             (archives, int relabelFills) = RelabelColours.Share(archives, unwritten);
             if (verbose && relabelFills > 0)
-                Console.WriteLine($"Relabel pairs: {relabelFills} record(s) took colour from their partner.");
+                Console.WriteLine($"Relabels and resizes: {relabelFills} record(s) took colour from another release of the same paint.");
 
             // LINEAGE IS LINKED, THEN CHECKED, ACROSS EVERY BRAND THE ARCHIVE WILL HOLD, because a
             // link may name a paint of another brand. Lineage is stated in ids, so both wait for

@@ -681,7 +681,7 @@ def _run_gw_tiles(slug, spec: GwTilesSpec, client, committed, ctx: _GwContext, u
 
     tiles: list[_Tile] = []
     unconfigured: dict[str, int] = {}
-    colourless = no_image = fetched = reused = 0
+    colourless = no_image = fetched = 0
     lines: list[str] = []
     for rk in sorted(releases):
         release = releases[rk]
@@ -722,7 +722,6 @@ def _run_gw_tiles(slug, spec: GwTilesSpec, client, committed, ctx: _GwContext, u
                             raw=raw, stops=stops, fetched=True, image=image,
                         )
         else:
-            reused += 1
             tile.code = _tile_code(release) or tile.code
         if tile is not None:
             tiles.append(tile)
@@ -747,7 +746,6 @@ def _run_gw_tiles(slug, spec: GwTilesSpec, client, committed, ctx: _GwContext, u
     entries: dict[str, dict] = {}
     rows: dict[str, list[dict]] = {}
     filled_by_set: dict[str, int] = {}
-    kept_by_set: dict[str, int] = {}
     for t in tiles:
         group = spec.calibration_sets(t.set_name)
         fit = fits[group]
@@ -756,8 +754,7 @@ def _run_gw_tiles(slug, spec: GwTilesSpec, client, committed, ctx: _GwContext, u
         ref = refs[t.key]
         sticky = _hex_or_none(committed.get(t.key, {}).get("hex"))
         if sticky and (not ref.hex or ref.self_filled):
-            hex_out, fate = sticky, "kept (emitted by an earlier run)"
-            kept_by_set[t.set_name] = kept_by_set.get(t.set_name, 0) + 1
+            hex_out, fate = sticky, "filled"
         elif ref.hex and not ref.self_filled:
             # A genuine reference (an override, a chart, a relabel partner's own colour) outranks
             # even a fill this generator made earlier: emitting ours would overwrite it at merge time.
@@ -776,6 +773,7 @@ def _run_gw_tiles(slug, spec: GwTilesSpec, client, committed, ctx: _GwContext, u
             hex_out, fate = None, f"not filled: calibration fails ({verdict})"
         else:
             hex_out, fate = sample, "filled"
+        if hex_out:
             filled_by_set[t.set_name] = filled_by_set.get(t.set_name, 0) + 1
         entry: dict = {}
         if hex_out:
@@ -820,7 +818,6 @@ def _run_gw_tiles(slug, spec: GwTilesSpec, client, committed, ctx: _GwContext, u
             "layout": spec.layouts[set_name],
             "calibratedOn": list(group),
             "tiles": len(ordered),
-            "fetched": sum(1 for _, t, _ in ordered if t.fetched),
             "n": fit.stats.n,
         }
         if fit.stats.n:
@@ -836,7 +833,6 @@ def _run_gw_tiles(slug, spec: GwTilesSpec, client, committed, ctx: _GwContext, u
         if verdict:
             block["reason"] = verdict
         block["hexFilled"] = filled_by_set.get(set_name, 0)
-        block["hexKept"] = kept_by_set.get(set_name, 0)
         if fit.curve:
             block["curve"] = [{"pos": p, "median": _r2(s.median), "p90": _r2(s.p90)} for p, s in fit.curve]
         block["rows"] = [row for _, _, row in ordered]
@@ -846,11 +842,14 @@ def _run_gw_tiles(slug, spec: GwTilesSpec, client, committed, ctx: _GwContext, u
             + (f" median={fit.stats.median:.2f} p90={fit.stats.p90:.2f}" if fit.stats.n else "")
             + (f" at position {fit.position}" if fit.position is not None else "")
             + (" -> passes" if verdict is None else f" -> refused ({verdict})")
-            + f"; hex filled={filled_by_set.get(set_name, 0)} kept={kept_by_set.get(set_name, 0)}"
+            + f"; hex filled={filled_by_set.get(set_name, 0)}"
         )
         if any(t.fetched for _, t, _ in ordered):
             tile_sheet(ordered, spec.gate, REVIEW_DIR / f"{slug}-{spec.chart_id}-{_set_slug(set_name)}.jpg")
 
+    # The report states what the committed tiles say, never what this run did: how many tiles it
+    # downloaded, or whether a fill is new or an earlier run's, would change the file on every run
+    # that measured nothing new. The print lines carry the run's own numbers.
     report = {
         "brand": slug,
         "chart": spec.chart_id,
@@ -858,8 +857,6 @@ def _run_gw_tiles(slug, spec: GwTilesSpec, client, committed, ctx: _GwContext, u
         "gate": {"median": spec.gate.median, "p90": spec.gate.p90, "minN": spec.gate.min_n},
         "releases": len(releases),
         "measured": len(tiles),
-        "fetched": fetched,
-        "reused": reused,
         "colourless": colourless,
         "withoutImage": no_image,
         "sets": report_sets,
@@ -882,7 +879,7 @@ def _run_gw_tiles(slug, spec: GwTilesSpec, client, committed, ctx: _GwContext, u
     unmatched.extend(f"{spec.chart_id}: {line}" for line in sorted(lines))
     print(
         f"{slug}/{spec.chart_id}: releases={len(releases)} measured={len(tiles)} fetched={fetched} "
-        f"reused={reused} colourless={colourless} unusable={len(lines)}"
+        f"colourless={colourless} unusable={len(lines)}"
         + (f" unconfigured sets={sorted(unconfigured)}" if unconfigured else "")
     )
     return entries, {rk for rk, release in releases.items() if not release.get("colourless")}

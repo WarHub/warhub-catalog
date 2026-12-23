@@ -72,7 +72,6 @@ public class RelabelColoursTests
     /// has no partner.
     /// </summary>
     [Theory]
-    [InlineData("same-brand")]
     [InlineData("another-size")]
     [InlineData("another-set")]
     [InlineData("no-lineage")]
@@ -91,7 +90,6 @@ public class RelabelColoursTests
         BrandArchive citadel = Archive("citadel-colour", Rec("citadel-colour/baal-red", hex: "#9C1B21", rgb: 156));
         BrandArchive warhammer = variant switch
         {
-            "same-brand" => Archive("citadel-colour", partner),
             "three" => Archive("warhammer-colour", partner, Rec("warhammer-colour/baal-red-2")),
             _ => Archive("warhammer-colour", partner),
         };
@@ -100,6 +98,45 @@ public class RelabelColoursTests
 
         Assert.Equal(0, filled);
         Assert.All(archives[1].Paints, p => Assert.Equal("", p.Details.Hex));
+    }
+
+    /// <summary>
+    /// Nuln Oil: the archive's chart colour was made for the 24 ml pot and sits on the 18 ml record,
+    /// which also carries the current formula's tile. The old pot takes the chart colour alone; a
+    /// colour measured on the tile does not travel back to a formula it never showed.
+    /// </summary>
+    [Theory]
+    [InlineData(null, "#9E9A98")]
+    [InlineData("gw-tile", "")]
+    public void Share_AnOlderPotSizeTakesTheChartColour_AndNothingMeasuredOnTheCurrentPot(string? basis, string expected)
+    {
+        PaintRecord old = Rec("citadel-colour/nuln-oil-24ml", lineage: "gw:24-14", set: "Shade", volume: 24);
+        PaintRecord current = Rec("citadel-colour/nuln-oil", lineage: "gw:24-14", set: "Shade", hex: "#9E9A98", rgb: 158,
+            basis: basis, gradient: Tile, family: "Black");
+
+        (List<BrandArchive> archives, int filled) = RelabelColours.Share([Archive("citadel-colour", old, current)], []);
+
+        PaintDetails details = archives[0].Paints[0].Details;
+        Assert.Equal(expected.Length > 0 ? 1 : 0, filled);
+        Assert.Equal((expected, expected.Length > 0 ? 158 : 0), (details.Hex, details.R));
+        Assert.Null(details.Gradient);
+        Assert.Null(details.ColourFamily);
+        Assert.Null(details.HexBasis);
+        Assert.Equal(current, archives[0].Paints[1]);
+    }
+
+    /// <summary>Two pot sizes whose chart colours disagree give a third nothing: neither is known to be its colour. A gloss version is another paint.</summary>
+    [Fact]
+    public void Share_AcrossSizes_RefusesToChooseAndToCrossNames()
+    {
+        PaintRecord bare = Rec("citadel-colour/a", volume: 24);
+        (List<BrandArchive> disagreeing, int filled) = RelabelColours.Share([Archive("citadel-colour", bare,
+            Rec("citadel-colour/b", hex: "#9C1B21", rgb: 156), Rec("citadel-colour/c", volume: 12, hex: "#A01C22", rgb: 160))], []);
+        Assert.Equal((0, ""), (filled, disagreeing[0].Paints[0].Details.Hex));
+
+        (List<BrandArchive> renamed, filled) = RelabelColours.Share([Archive("citadel-colour", bare,
+            Rec("citadel-colour/b", hex: "#9C1B21", rgb: 156) with { Name = "Baal Red Gloss" })], []);
+        Assert.Equal((0, ""), (filled, renamed[0].Paints[0].Details.Hex));
     }
 
     /// <summary>An archive the run only reads (a --brand run's other brand) gives, and is not rewritten.</summary>

@@ -297,21 +297,18 @@ def test_a_second_run_fetches_nothing_and_writes_the_same_bytes(world: World) ->
     client = world.run()
     assert client.calls == []  # every committed entry already records the same imageUrl
     assert world.out.read_bytes() == first
-    second = world.report()
-    assert second["reused"] == 20 and second["fetched"] == 0
-    # The calibration is recomputed from the committed stops and samples, so it is the same...
-    before = yaml.safe_load(report)["sets"]
-    for set_name in ("Base", "Contrast", "Dry", "Tone Pro"):
-        for field in ("n", "median", "p90", "max", "position", "passed", "curve"):
-            assert second["sets"][set_name].get(field) == before[set_name].get(field), (set_name, field)
-    # ...and the one hex the first run filled is now carried, not filled again.
-    new_base = next(r for r in second["sets"]["Base"]["rows"] if r["releaseKey"] == "gw:21-50/base/12ml")
-    assert new_base["hex"].startswith("kept")
-    assert (second["sets"]["Base"]["hexFilled"], second["sets"]["Base"]["hexKept"]) == (0, 1)
+    # The calibration is recomputed from the committed stops and samples, and the report says nothing
+    # of the run itself, so a run that measures nothing new leaves it alone too. Until 2026-12-23 it
+    # counted downloads and told a new fill from a carried one, and changed on every run.
+    assert (world.tmp / "review" / f"{BRAND}-gw-tiles-calibration.yaml").read_bytes() == report
+    base = world.report()["sets"]["Base"]
+    assert base["hexFilled"] == 1
+    assert next(r for r in base["rows"] if r["releaseKey"] == "gw:21-50/base/12ml")["hex"] == "filled"
     # --refetch downloads again and still lands on the same bytes.
     client = world.run("--refetch")
     assert len(client.calls) == 20
     assert world.out.read_bytes() == first
+    assert (world.tmp / "review" / f"{BRAND}-gw-tiles-calibration.yaml").read_bytes() == report
 
 
 def test_fills_are_sticky_and_never_calibrate_themselves(world: World) -> None:
@@ -322,9 +319,9 @@ def test_fills_are_sticky_and_never_calibrate_themselves(world: World) -> None:
     world.run()
     assert world.entries()["release:gw:21-50/base/12ml"]["hex"] == filled
     base = world.report()["sets"]["Base"]
-    assert base["n"] == 12 and base["hexKept"] == 1  # the own fill is not a 13th reference
+    assert base["n"] == 12 and base["hexFilled"] == 1  # the own fill is not a 13th reference
     row = next(r for r in base["rows"] if r["releaseKey"] == "gw:21-50/base/12ml")
-    assert "own fill" in row["referenceFrom"] and row["hex"].startswith("kept")
+    assert "own fill" in row["referenceFrom"] and row["hex"] == "filled"
     # A genuine hex on the record (an override, say) IS a reference, and it outranks the old fill.
     world.write_archive(BRAND, [{"name": "New Base", "releaseKey": "gw:21-50/base/12ml", "details": {"set": "Base", "hex": "#0BC71F"}}])
     world.run()
@@ -352,7 +349,7 @@ def test_a_hex_based_on_our_own_method_is_our_fill_whatever_its_value(world: Wor
     assert world.entries()["release:gw:21-50/base/12ml"]["hex"] == filled  # and it does not block the sticky hex
     row = _row(world, "Base", "gw:21-50/base/12ml")
     assert row["referenceFrom"] == f"archive, hexBasis {basis} (own fill: not a reference)"
-    assert row["hex"].startswith("kept")
+    assert row["hex"] == "filled"
 
 
 @pytest.mark.parametrize("basis", ["chart", "override"])
