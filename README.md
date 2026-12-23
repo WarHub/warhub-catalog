@@ -60,7 +60,7 @@ Every document carries a self-describing envelope plus its payload:
 
 ```jsonc
 {
-  "schemaVersion": "1.2",
+  "schemaVersion": "1.1",
   "kind": "paint-catalog",             // or *-partition, product-catalog, index, manifest,
                                        // barcode-index, set-contents
   "version": "2026.7.4",
@@ -117,9 +117,23 @@ The authoritative contract is the JSON Schema set under `schema/` (also validate
 
 ### Versioning
 
+`schemaVersion` says whether a reader still works. It changes when one would have to: a field is
+removed, renamed or given another type or meaning. New documents, new optional fields and new
+`status` or `category` values do not change it, so ignore what you do not know.
+
 Versions are per-day `yyyy.m.d` (e.g. `2026.7.4`); a second build the same day becomes
 `2026.7.4.2`. The git tag is `v<version>`. Consume `.../latest` (Pages) for the newest, or pin
 a release tag for a frozen snapshot.
+
+### What stays the same between releases
+
+- a barcode, once published, keeps leading to a record
+- a paint `id` never changes and is never reused
+- a maker's `productCode` stays with its product. A product `id` is built from it and moves when a
+  product filed under its name gets its code, so store the code or the barcode, not the `id`
+
+[docs/consumers.md](docs/consumers.md) lists the projects known to read these files and what each
+one relies on. If yours is not there, open an issue.
 
 ## Repository layout
 

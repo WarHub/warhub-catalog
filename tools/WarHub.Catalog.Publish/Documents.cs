@@ -431,6 +431,8 @@ internal sealed class ManifestDocument
 
 internal static class SchemaInfo
 {
-    // 1.2 (2026-12): stored paint ids, the paint release fields, brand lifecycle records.
-    public const string SchemaVersion = "1.2";
+    // Changes only when a reader of the current documents would have to change (README, "Versioning").
+    // It said 1.2 from v2026.12.21 to v2026.12.23.3 for fields that were only added, and a reader
+    // that accepts 1.1 alone stopped updating.
+    public const string SchemaVersion = "1.1";
 }
