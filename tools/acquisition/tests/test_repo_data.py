@@ -955,6 +955,10 @@ def test_every_retract_key_names_exactly_one_committed_paint() -> None:
             key = _paint_identity_key(record)
             identities[key] = identities.get(key, 0) + 1
             details = record.get("details") or {}
+            # A colour stated by an override was moved here from the twin that was retracted, so the
+            # two agreeing on everything but the code is the fold itself, not a slip.
+            if details.get("hexBasis") == "override":
+                continue
             by_set_and_name.setdefault(
                 (_normalize(str(details.get("set") or "")), _normalize(str(record["name"]))), []
             ).append((key, str(record["name"])))

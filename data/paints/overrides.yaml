@@ -138,46 +138,11 @@ additions:
       set: Standard (3rd Gen)
       productCode: AK11388
 
-  # --- Green Stuff World dipping inks: the MISSING 17 ml pot of 31 colours (2026-08-06) --------
-  # greenstuffworld.com sells these 31 colours in two pots -- 17 ml at EUR 2.125 and 60 ml at
-  # EUR 3.7375, separate skus with separate gtin13s -- and the paint catalog has ONE record per
-  # colour. `suffix_match` (gen_paint_harvest.py:1199) joins on the longest catalog name a store
-  # title ENDS with, and GSW writes the volume mid-title ("Dipping ink 60 ml - PAPYRUS DIP"), so
-  # both pots claimed the same bare archived name and first-wins gave that record the 60 ml row's
-  # ean, priceEur and imageUrl. The 17 ml pot reached nothing: measured 2026-08-06, its 31
-  # barcodes are held by no record in data/paints/brands/*.yaml, no product in
-  # data/catalog/products/*.yaml, and appear nowhere under data/ outside the evidence file and
-  # its cursor. These entries are that pot, and the field-override block at the bottom of this
-  # file is the other half of the same repair -- read them together.
-  #
-  # THE GENERATOR CANNOT DO THIS, WHICH IS WHY EACH ENTRY CARRIES ITS OWN ean AND imageUrl.
-  # Simulated 2026-08-06 with all 31 records already in the archive: bridge_gsw's output is
-  # unchanged -- enrich 174, additions 161, candidates 142, +0/-0 on all three. `suffix_match`
-  # stays volume-blind (norm("Dipping ink 17 ml - Papyrus Dip") ends with `papyrusdip`, never
-  # `papyrusdip17ml`), so both rows still contest the bare key and both still land in
-  # `candidates`, where a candidate carries no ean and no image (9789741). Minting is necessary
-  # and not sufficient, exactly as suffix_match's own comment says.
-  #
-  # NOTHING BELOW IS TRANSCRIBED. Each entry is joined to the observations row whose `sku` is its
-  # productCode: `ean` (all 31 pass the EAN-13 check digit), `imageUrl` (whose filename states the
-  # volume: dipping-ink-17-ml-<slug>.jpg), and `hints.ml == 17` on all 31. `name` is
-  # `gsw_clean_name` (gen_paint_harvest.py:1164) applied to the store title, spelling included --
-  # so if bridge_gsw ever promotes these rows to `additions`, HarvestApplier runs first
-  # (PaintCatalogApp.cs:210) and this block dedups on the identical {Name}|{Set}|{ProductCode}
-  # triple (OverrideApplier.cs:132-141) instead of minting a twin.
-  #
-  # WHAT A PaintAddition CANNOT SAY (:291-302 -- no price, no volume, no hex), and where each of
-  # those comes from instead:
-  #   * priceEur: asserted per colour in the field-override block at the bottom of this file.
-  #   * volumeMl: correct for free. AppendAdditions runs at PaintCatalogApp.cs:217, BEFORE
-  #     VolumeEnricher (:223), and VolumeTable.cs:101's brand-wide rule ("Green Stuff World",
-  #     null, 17, "dropper") is right for a 17 ml dropper. It is wrong for 81 other GSW records;
-  #     that is the deferred change described at the bottom of this file.
-  #   * hex: born empty, like 66 of the brand's 381 records. swatch-sources.yaml's `chip-dipping`
-  #     item-image chart samples this exact shape from the catalog imageUrl -- `Green Stone Dip
-  #     17 ml|Dipping Inks|4220` in data/paints/swatches/green-stuff-world.yaml is the precedent,
-  #     minted the same way -- and the auto-alias pass (PaintCatalogApp.cs:483-490) then merges
-  #     the hexed identity onto the hexless one instead of stranding it.
+  # --- Green Stuff World dipping inks: the 17 ml pot of 31 colours (2026-08-06) ---------------
+  # The shop sells each colour in 17 ml and in 60 ml, with a code, a barcode and a price each.
+  # Upstream's one record per colour is the 60 ml pot (`volumeMl: 60` in the brand section below);
+  # these are the other. Each entry comes from the shop's row for its code, and the harvest finds
+  # each pot by its size, so the prices are not repeated here.
   green-stuff-world:
     - name: Acid Green Dip 17 ml
       set: Dipping Inks
@@ -618,9 +583,9 @@ aliases:
     # reconciler mints a hexless twin and leaves the coloured record standing beside it --
     # measured on the first attempt: +94 records, every varnish in the archive twice.
     Skin Tones Paint Set|Warpaints Mixing Medium||: Skin Tones Paint Set|Warpaints Mixing Medium||#EFF1F0
-    Speedpaint Set 2.0|Speedpaint Medium||: Speedpaint Set 2.0|Speedpaint Medium||#F3F0EB
+    Speedpaint Set 2.0|Speedpaint Medium|WP2000P|: Speedpaint Set 2.0|Speedpaint Medium||#F3F0EB
     Speedpaint Set|Speedpaint Medium||: Speedpaint Set|Speedpaint Medium||#EFEFEF
-    Warpaints Fanatic Wash|Wash Medium||: Warpaints Fanatic Wash|Wash Medium||#B1B3B4
+    Warpaints Fanatic Wash|Wash Medium|WP3216P|: Warpaints Fanatic Wash|Wash Medium||#B1B3B4
     Warpaints Fanatic|Gloss Varnish|WP3173P|: Warpaints Fanatic|Gloss Varnish|WP3173P|#D8D6D0
     Warpaints Fanatic|Matt Varnish|WP3174P|: Warpaints Fanatic|Matt Varnish|WP3174P|#D7D6D1
     Warpaints Fanatic|Warpaints Retarder|WP3172P|: Warpaints Fanatic|Warpaints Retarder|WP3172P|#D6D3CC
@@ -638,6 +603,9 @@ aliases:
     # duplicate the correction exists to remove. The old key is safe to name here because the
     # override rewrites the code BEFORE reconciliation, so nothing else claims it this run.
     Warpaints|Brainmatter Beige|WP1406|#F1F2E2: Warpaints|Brainmatter Beige|WP1405|#F1F2E2
+    # Names corrected 2026-12-23 (see the brand section).
+    'Warpaints Air|Bright Gold|AW1144P|#B48024': 'Warpaints Air|Metallics: Bright Gold|AW1144P|'
+    'Speedpaint Set|Malignant Green||#B2B886': 'Speedpaint Set|Malignent Green||#B2B886'
   p3:
     # Pairs with the `name:` override in the p3 section below, and required for the same reason
     # the army-painter line above is: the correction moves the identity key, so without this the
@@ -781,7 +749,7 @@ aliases:
     # hex these keys assert. (Regenerating that file cannot do it: gen_paint_swatches.py's
     # ratchet emits no entry for a paint that already has hex, and carries the committed entry
     # forward verbatim under its old key.)
-    'Dipping Inks|Green Stone Dip 60 ml|3487|': 'Dipping Inks|Green Stone Dip|3487|'
+    'Dipping Inks|Green Stone Dip 60 ml|3487|#3E4639': 'Dipping Inks|Green Stone Dip|3487|'
     'Dipping Inks|Green Stone Dip 17 ml|4220|#4B5345': 'Dipping Inks|Green Stone Dip|4220|#4B5345'
     'Dipping Inks|Nightshade Purple Dip 17 ml|4231|#533968': 'Dipping Inks|Nightshade Purple Dip|4231|#533968'
 
@@ -864,6 +832,10 @@ aliases:
 #
 # CI is unaffected either way: the guard's only paint-side enforcement point is
 # paint-catalog-update.yml, which runs it AFTER the tool (:102-108), and ci.yml does not run it.
+    # Names corrected 2026-12-23 (see the brand section).
+    'Metallic Colors|Gunmetal Grey|1860|#AEB0AE': 'Metallic Colors|Metallic Gun metal grey paint|1860|#AEB0AE'
+    'Primer|Matt Black Primer 240ml|4689|#1A1A1A': 'Primer|Matt Black Primer 240ml - Black|4689|'
+    'Dipping Inks|Nightshade Purple Dip|3498|#472D5A': 'Dipping Inks|Nightsahde Purple Dip||#472D5A'
   vallejo:
     # Paired with the `colourless: true` assertions in this brand's section below. Clearing a
     # stand-in hex MOVES the identity (`set|name|productCode|hex`), so without these the
@@ -938,7 +910,9 @@ aliases:
     # PaintCatalogApp.cs:490 (explicit entries are assigned first; the generated ones only `TryAdd`),
     # which is what we want -- that one would aim at this record's own hexless key, which no archive
     # record holds.
-    'Warfront  Range|Titanium Grey||#41342B': 'Warfront  Range|Titanium Gray||#41342B'
+    'Warfront  Range|Titanium Grey|SW-40|#41342B': 'Warfront  Range|Titanium Gray||#41342B'
+    # Names corrected 2026-12-23 (see the brand section).
+    'Metal N Alchemy Range|Thrash Metal|SC-64|#544943': 'Metal N Alchemy Range|Trash Metal|SC-64|'
   reaper:
     # Paired with the `colourless: true` assertions in this brand's section below. Clearing a
     # stand-in hex MOVES the identity (`set|name|productCode|hex`), so without these the
@@ -1168,8 +1142,6 @@ retract:
   #     formula correction, and pinned in tests/test_repo_data.py's `_KNOWN_SHARED_BARCODES`.
   #   * army-painter WP1405. A genuine MISCODE, not a duplicate -- Brainmatter Beige is WP1406
   #     (our own mantic-games catalog lists it in sequence). It needs a correction, not a deletion.
-  #   * mission-models MMP-096. One pot, differing by a double space and 1 unit of RGB; it is a
-  #     transcription artefact rather than a category re-listing, and belongs with the corrections.
   ak-interactive:
     - 'AFV|Burnt Umber|AK789|#3D362E'
     - 'AFV|Chipping Color|AK711|#362E2B'
@@ -1399,6 +1371,27 @@ retract:
     - 'Warpaints Fanatic|Brigadine Brown||#443A40'     # -> Brigandine Brown, WP3073P, 5713799307308
     - 'Warpaints Fanatic|Terrestial Titan||#303149'    # -> Terrestrial Titan, WP3127P, 5713799312708
     - 'Warpaints Fanatic|Violent Vermillion||#F37964'  # -> Violent Vermilion, WP3107P, 5713799310704
+    # --- 16 more paints published twice (2026-12-23) --------------------------------------------
+    # Upstream files the Fanatic effects with the washes, so the shop's were minted beside them. The
+    # shop's addresses say `warpaints-fanatic-effects-...`. In Warpaints Air, Bright Gold was titled
+    # `Metallics: Bright Gold`, and Brethil Blush is upstream's `Brethil Flesh`. The maker's record
+    # stays, with its code and barcode.
+    - 'Warpaints Fanatic Wash|Brush-On Primer||#727475'  # -> Brush-On Primer, WP3175P
+    - 'Warpaints Fanatic Wash|Dark Rust||#290F12'  # -> Dark Rust, WP3166P
+    - 'Warpaints Fanatic Wash|Data System Glow||#87C866'  # -> Data System Glow, WP3177P
+    - 'Warpaints Fanatic Wash|Disgusting Slime||#A5C345'  # -> Disgusting Slime, WP3163P
+    - 'Warpaints Fanatic Wash|Dry Blood||#24000E'  # -> Dry Blood, WP3164P
+    - 'Warpaints Fanatic Wash|Fresh Rust||#C25428'  # -> Fresh Rust, WP3167P
+    - 'Warpaints Fanatic Wash|Lens Flare Glow||#FFF464'  # -> Lens Flare Glow, WP3178P
+    - 'Warpaints Fanatic Wash|Oil Stains||#1D252B'  # -> Oil Stains, WP3169P
+    - 'Warpaints Fanatic Wash|Oozing Vomit||#7B5C1D'  # -> Oozing Vomit, WP3170P
+    - 'Warpaints Fanatic Wash|Plasma Coil Glow||#5ECDF4'  # -> Plasma Coil Glow, WP3176P
+    - 'Warpaints Fanatic Wash|Power Node Glow||#F286B5'  # -> Power Node Glow, WP3180P
+    - 'Warpaints Fanatic Wash|Radiation Glow||#FBB375'  # -> Radiation Glow, WP3179P
+    - 'Warpaints Fanatic Wash|True Blood||#8D0422'  # -> True Blood, WP3165P
+    - 'Warpaints Fanatic Wash|Verdigris||#61B89B'  # -> Verdigris, WP3168P
+    - 'Warpaints Air|Brethil Flesh||#C4915A'  # -> Brethil Blush, AW3421P
+    - 'Warpaints Air|Bright Gold||#B48024'  # -> Metallics: Bright Gold, AW1144P
   green-stuff-world:
     - 'Acrylic Inks|Acrylic Inks Set - Basic Opaque (x4)|13344|'
     - 'Acrylic Inks|Acrylic Inks Set - Basic Transparent (x4)|13348|'
@@ -1628,6 +1621,16 @@ retract:
     - 'Fluor Metallic|Rose||#F470A1'
     - 'Fluor Metallic|White||#FFFFFF'
     - 'Fluor Metallic|Yellow||#F8FB48'
+    # --- seven paints published twice (2026-12-23) ------------------------------------------------
+    # Upstream's surface primers are the shop's 60 ml primers, its gunmetal is 1860, and its `Black
+    # Green Stone Dip` is 3487, whose shop address still says that. The maker's record stays.
+    - 'Metallic Colors|Gunmetal Grey||#ACB1B7'  # -> Metallic Gun metal grey paint, 1860
+    - 'Dipping Inks|Black Green Stone Dip||#3E4639'  # -> Green Stone Dip 60 ml, 3487
+    - 'Matt Surface|Primer Black||#1A1A1A'  # -> Matt Black Primer 60ml, 1740
+    - 'Matt Surface|Primer Grey||#CCCCCC'  # -> Matt Grey Primer 60ml, 1742
+    - 'Matt Surface|Primer Red||#882A1E'  # -> Matt Red Primer 60ml, 1888
+    - 'Matt Surface|Primer White||#FDFDFD'  # -> Matt White Primer 60ml, 1741
+    - 'Gloss Surface|Primer Black||#202020'  # -> Gloss Black Primer 60ml, 1743
   reaper:
     # Double-quoted rather than single: a single-quoted YAML scalar would need `Sophie''s`, which
     # reads like a typo in the one entry that can least afford to look like one.
@@ -1866,6 +1869,53 @@ retract:
     # pigment. Without them the range is Scale75's ten oil washes, the medium and the thinner.
     - 'Soil Works|Dust In Summertime||#727556'
     - 'Soil Works|Fuel And Grease||#EEEAE9'
+    # --- 38 more paints published twice (2026-12-23) --------------------------------------------
+    # The same defect as the seven above, in five other ranges: upstream's spelling missed the shop's
+    # by a letter or a word (`Dunkelbraun Brown`, `Rainy Gray`), so the shop's was minted beside it.
+    # In each range every row left without a code met exactly one of the shop's, and the colours agree.
+    # The maker's record stays: it has the code, the picture, the price and a colour off its chart.
+    - 'Warfront  Range|Dunkelbraun Brown||#413028'  # -> Dunkelbraun, SW-05
+    - 'Warfront  Range|Dunkelgelb Yellow||#CBB550'  # -> Dunkelgelb, SW-00
+    - 'Warfront  Range|Dunkelgrau Gray||#57585A'  # -> Dunkelgrau, SW-04
+    - 'Warfront  Range|Gelbraun Brown||#D5AC74'  # -> Gelbbraun, SW-06
+    - 'Warfront  Range|Graugrun Gray||#A08848'  # -> Graugrün, SW-07
+    - 'Warfront  Range|Ocean Gray||#556477'  # -> Ocean Grey, SW-49
+    - 'Warfront  Range|Olivegrun 44||#93A45D'  # -> Olivgrün 44, SW-26
+    - 'Warfront  Range|Olivegrun Green||#5A6432'  # -> Olivgrün, SW-01
+    - 'Warfront  Range|Rotbraun Primer Red||#925447'  # -> Rotbraun Primer, SW-03
+    - 'Warfront  Range|Rotbraun Red||#52341A'  # -> Rotbraun, SW-02
+    - 'Warfront  Range|Slate Gray||#372B15'  # -> Slate Grey, SW-42
+    - 'Warfront  Range|Smoke Gray||#886859'  # -> Smoke Grey, SW-41
+    - 'Warfront  Range|Ss Camo Dark Brown||#220B05'  # -> Camo Dark Brown, SW-18
+    - 'Warfront  Range|Ss Camo Dark Green||#2A331E'  # -> Camo Dark Green, SW-09
+    - 'Warfront  Range|SS Camo Golden Brown||#F0A001'  # -> Camo Golden Brown, SW-19
+    - 'Warfront  Range|Ss Camo Gray Brown||#6F4F36'  # -> Camo Grey Brown, SW-13
+    - 'Warfront  Range|Ss Camo Grey||#8F8063'  # -> Camo Grey, SW-16
+    - 'Warfront  Range|Ss Camo Highlights||#FAB861'  # -> Camo Highlights, SW-14
+    - 'Warfront  Range|Ss Camo Italian Green||#3F5232'  # -> Camo Italian Green, SW-20
+    - 'Warfront  Range|Ss Camo Light Green||#7E8126'  # -> Camo Light Green, SW-11
+    - 'Warfront  Range|Ss Camo Medium Brown||#825D31'  # -> Camo Medium Brown, SW-08
+    - 'Warfront  Range|Ss Camo Medium Green||#4D5025'  # -> Camo Medium Green, SW-10
+    - 'Warfront  Range|Ss Camo Ocher Brown||#CFAE5F'  # -> Camo Ochre Brown, SW-12
+    - 'Warfront  Range|Ss Camo Red Brown||#593A1B'  # -> Camo Red Brown, SW-17
+    - 'Warfront  Range|Ss Camo Top Lights||#FBC77E'  # -> Camo Top Lights, SW-22
+    - 'Warfront  Range|Ss Camo Top Shadows||#343428'  # -> Camo Top Shadows, SW-23
+    - 'Warfront  Range|Ss Camo Yellow Sand||#C0A56E'  # -> Camo Yellow Sand, SW-21
+    - 'Scale Color Range|Anthartic Grey||#42424C'  # -> Anthracite Grey, SC-04
+    - 'Scale Color Range|Artic Blue||#9FB3BC'  # -> Arctic Blue, SC-05
+    - 'Scale Color Range|Brown Gray||#7B7170'  # -> Brown Grey, SC-59
+    - 'Scale Color Range|Field Gray||#66736C'  # -> Field Grey, SC-46
+    - 'Scale Color Range|Graphene Gray||#4A515B'  # -> Graphene Grey, SC-58
+    - 'Scale Color Range|Petroleum Gray||#554D4B'  # -> Petroleum Grey, SC-57
+    - 'Scale Color Range|Rainy Gray||#8B8683'  # -> Rainy Grey, SC-60
+    - 'Fantasy & Games Range|Airnrhod Blue||#39398F'  # -> Arianrhod Blue, SFG-29
+    - 'Fantasy & Games Range|Chink Orange||#B2621B'  # -> Vulcan Orange, SFG-37
+    - 'Inktensity Range|Inktense Chesnut||#803C15'  # -> Inktense Chestnut, SC-81
+    - 'Metal N Alchemy Range|Thrash Metal||#544943'  # -> Trash Metal, SC-64
+  mission-models:
+    # Upstream has MMP-096 twice, one of them with a double space in its name and a hex 2 units off.
+    - 'Mission Models|Grey Blue Cockpit  / Camo Modern Russian Jets|MMP-096|#6299C4'
+
 adopt:
   citadel-colour:
     # --- GW's trade register cuts a description short (2022-06-13 withdrawals) -------------------
@@ -1954,6 +2004,16 @@ army-painter:
     colourless: true   # cleared #D8D6D1
   Wash Medium|Warpaints Fanatic Wash:
     colourless: true   # cleared #B1B3B4
+
+  # --- names and colours, 2026-12-23: what the retracted twins knew, and one paint in two sizes ---
+  'Brethil Blush|Warpaints Air':
+    hex: '#C4915A'
+  'Metallics: Bright Gold|Warpaints Air':
+    name: Bright Gold
+    hex: '#B48024'
+  'Malignent Green|Speedpaint Set':
+    name: Malignant Green
+
 citadel-colour:
   # citadel-colour is built from its roster, data/paints/rosters/citadel-colour.yaml, which
   # gen_gw_paint_roster.py generates from GW's own evidence: status, statusBasis and statusDate,
@@ -2009,82 +2069,14 @@ citadel-colour:
     isDiscontinued: true
   Waywatcher Green|Glaze:
     isDiscontinued: true
-# --- Green Stuff World dipping inks: WHICH POT the bare record is (decided 2026-08-06) ----------
-# 31 `volumeMl: 60` assertions and 31 `priceEur` assertions, one pair per colour. They are the
-# second half of the `additions:` block at the top of this file; neither half is correct alone.
-#
-# THE DECISION, AND IT IS A DECISION. `Papyrus Dip` carries ean 8435646508412, priceEur 3.7375 and
-# .../dipping-ink-60-ml-papyrus-dip.jpg. All three belong to sku 3481, the 60 ml pot, and are
-# byte-identical to its evidence row on 31/31 records -- only `volumeMl: 17` disagrees. So the
-# record is declared to BE the 60 ml pot, and the 17 ml pot is minted beside it. The rival reading
-# (a 17 ml record wearing three of the 60 ml pot's fields) fits the same bytes; it is rejected
-# because it needs three fields rewritten and this needs one, and because `imageUrl` is not
-# overridable at all (PaintOverride, OverrideApplier.cs:251-288, has no such field and `Apply`
-# never assigns ImageUrl), so under that reading the record would keep a 60 ml photo forever.
-#
-# WHY NOT JUST CORRECT THE ean, which is the obvious repair. Nothing in this pipeline can REMOVE a
-# barcode from a surviving record: the displaced value is unioned straight back as `additionalEans`
-# (OverrideApplier.cs:83, and PaintRecordAdapter.cs:31 does it again in Merge). A 60 ml pot's
-# gtin13 would then be published as an alternate barcode of a 17 ml pot -- the exact "factual lie"
-# report.py:200-203 says the ean-guard was loosened to avoid -- and since `_check_paints` keys
-# holders on (brand, role) at :227-240, the demotion reports as `paint_moved` and exits 0 (only
-# `lost`/`paint_lost` reaches the exit-5 branch at cli.py:355). That repair fails
-# silently and green, which is worse than failing loudly.
-#
-# WHY THE RECORDS ARE NOT RENAMED TO `X 60 ml`, which would be the symmetric shape. All 31 are
-# Arcturus-origin -- firstSeen 2026-07-10, no productCode; the partition is exact (220 Arcturus /
-# 161 harvest over 381 records) and all 31 appear in the initial import a3ca2c6, which carries 220
-# records and zero eans. The base source therefore re-asserts their identity key on every run, so
-# `consumed` is seeded with it (CatalogReconciler.cs:40-46) and an `aliases:` entry is refused at
-# :84. The three GSW aliases above only fire because `Green Stone Dip` and `Nightshade Purple Dip`
-# are harvest-minted names Arcturus never supplied -- while "Nightsahde", the store's typo, IS in
-# that import. Renaming these would need `retract:`: 31 deleted records, 31 firstSeen dates reset
-# to today, 31 archived hexes to re-assert by hand. The asymmetry that buys (`Papyrus Dip` = 60 ml
-# beside `Papyrus Dip 17 ml`) is a price already paid elsewhere in this set -- see `Nightsahde
-# Purple Dip` beside `Nightshade Purple Dip 17 ml`.
-#
-# WHAT MOVES: NOTHING. No `ean:` is overridden anywhere in this block, so `BarcodeSet.Union` drops
-# the one value equal to the primary and not a single `additionalEans` entry is written. The 31
-# sixty-ml barcodes stay the primary `ean` of the same record in the same brand file, which
-# `_check_paints` answers with no finding at all -- not even an informational `moved` -- and the 31
-# seventeen-ml barcodes are new, so HEAD attests nothing about them. Predicted `warhub-data report
-# --ean-guard` after the tool runs: paint_lost 0, paint_moved 0, exit 0. (Measured green on this
-# tree before the edit, and again after it -- the guard reads brands/ and products/, and this
-# commit changes neither.)
-#
-# THE ARCHIVE DOES NOT CHANGE IN THIS COMMIT, DELIBERATELY. Only the paint tool writes
-# data/paints/brands/green-stuff-world.yaml and it is not run here: all 31 records still say
-# `volumeMl: 17`, and the 31 minted pots do not exist yet. Reading this block as already applied is
-# the mistake to avoid.
-#
-# DELIBERATELY NOT FIXED HERE, so the asymmetry is visible rather than an oversight. `volumeMl: 17`
-# is wrong on 81 OTHER GSW records, two of which are dipping inks and will sit right beside these:
-# `Green Stone Dip 60 ml` (3487) and `Nightsahde Purple Dip` (ean 8435646508580 = sku 3498, 60 ml).
-# Neither is a collision -- their 17 ml siblings are ALREADY held correctly by `Green Stone Dip
-# 17 ml` (4220) and `Nightshade Purple Dip 17 ml` (4231), so nothing is unhomed and there is
-# nothing to mint; only the volume is wrong. Measured 2026-08-06, joining every record's ean to
-# observations.jsonl on `hints.ml`: 369 records carry an ean, 369 join, 127 joins carry an ml hint,
-# 112 contradict `volumeMl: 17` (60 ml x44, 240 ml x30, 30 ml x20, 400 ml x18). 31 of the 112 are
-# this block; the other 81 are one brand-wide rule -- VolumeTable.cs:101, written unconditionally
-# by VolumeEnricher.cs:26-30 -- which also stamps `container: dropper` on 18 aerosol cans. Fixing
-# that is a C# change to the volume tables sized at 81 records + 18 containers, sharing no code, no
-# failure mode and no barcode exposure with this one, and it will additionally have to cover the 31
-# pots minted here: they are born at 17 ml, which is right, but their bare 60 ml partners are only
-# right because of the `volumeMl: 60` lines below.
-#
-# THAT FOLLOW-UP HAS NOW LANDED (2026-08-06), and the count came out at 79, not 81: the two dipping
-# inks named just above were taken by the `volumeMl: 60` lines in this very block, leaving 79. It is
-# a SPLIT, because one mechanism does not fit them: 64 are three per-set rows in VolumeTable.cs
-# (Flexible, Dry Brush, and one row for the three 400 ml spray sets, which also carries the 18
-# aerosol containers), and the other 15 are per-record `volumeMl` assertions at the bottom of this
-# section, because Primer/Varnish/Blackest Black are mixed-volume sets no constant can express. The
-# 31 pots minted here are untouched by both: they are 17 ml, the brand-wide rule still says 17, and
-# no `Dipping Inks` row was added precisely because that set is 36 evidenced 17s beside 33
-# evidenced 60s.
+# --- Green Stuff World dipping inks: which pot the bare record is (2026-08-06) ------------------
+# `Papyrus Dip` was archived with the barcode, price and photo of the shop's 60 ml pot, and only its
+# size said 17. So it is the 60 ml pot, and the 17 ml one is an addition at the top of this file.
+# Correcting the barcode instead would publish the 60 ml pot's as an alternate of a 17 ml pot,
+# because a barcode never leaves a record. The names stay as they are: upstream lists the bare one.
+# One brand-wide size cannot hold for this set, nor for Primer, Varnish and Blackest Black, whose
+# sizes are stated per paint at the end of this section. The other sizes are in VolumeTable.cs.
 green-stuff-world:
-  # The bare Arcturus record IS the 60 ml pot: on all 31, its ean, priceEur and imageUrl
-  # are the 60 ml sku's, and VolumeTable.cs:101's brand-wide 17 is the one field that
-  # contradicts them.
   Acid Green Dip|Dipping Inks:
     volumeMl: 60
   Amberglow Dip|Dipping Inks:
@@ -2158,73 +2150,76 @@ green-stuff-world:
   # 8435646508580 is sku 3498 at hints.ml 60 (the "Nightsahde" spelling is the store's own typo,
   # carried verbatim because it is the archived name and renaming it is a separate decision).
   Green Stone Dip 60 ml|Dipping Inks:
+    hex: '#3E4639'
     volumeMl: 60
   Nightsahde Purple Dip|Dipping Inks:
+    name: Nightshade Purple Dip
+    productCode: '3498'
     volumeMl: 60
   # List price of the pots minted at the top of this file -- a PaintAddition carries no
   # price. EUR 2.125 is the observations row named by each mint's productCode, 31/31.
   Acid Green Dip 17 ml|Dipping Inks:
-    priceEur: 2.125
+    hex: '#455C0E'
   Amberglow Dip 17 ml|Dipping Inks:
-    priceEur: 2.125
+    hex: '#642D0F'
   Azure Dip 17 ml|Dipping Inks:
-    priceEur: 2.125
+    hex: '#094448'
   Blue Glacier Dip 17 ml|Dipping Inks:
-    priceEur: 2.125
+    hex: '#53A7CB'
   Burgundy Dip 17 ml|Dipping Inks:
-    priceEur: 2.125
+    hex: '#4F2330'
   Cool Blue Dip 17 ml|Dipping Inks:
-    priceEur: 2.125
+    hex: '#387971'
   Deep Black Dip 17 ml|Dipping Inks:
-    priceEur: 2.125
+    hex: '#252525'
   Dusty Blue Dip 17 ml|Dipping Inks:
-    priceEur: 2.125
+    hex: '#2C4655'
   Elfwood Brown Dip 17 ml|Dipping Inks:
-    priceEur: 2.125
+    hex: '#4C361F'
   Garnet Purple Dip 17 ml|Dipping Inks:
-    priceEur: 2.125
+    hex: '#712F53'
   Glorious Magenta Dip 17 ml|Dipping Inks:
-    priceEur: 2.125
+    hex: '#7A2E4A'
   Goth Skin Dip 17 ml|Dipping Inks:
-    priceEur: 2.125
+    hex: '#632D2B'
   Green Ghost Dip 17 ml|Dipping Inks:
-    priceEur: 2.125
+    hex: '#1D5113'
   Green Shark Skin Dip 17 ml|Dipping Inks:
-    priceEur: 2.125
+    hex: '#004542'
   Grey Mist Dip 17 ml|Dipping Inks:
-    priceEur: 2.125
+    hex: '#787878'
   Hulky Green Dip 17 ml|Dipping Inks:
-    priceEur: 2.125
+    hex: '#094625'
   Limelight Dip 17 ml|Dipping Inks:
-    priceEur: 2.125
+    hex: '#605A02'
   Misted Yellow Dip 17 ml|Dipping Inks:
-    priceEur: 2.125
+    hex: '#8D611A'
   Morrow Purple Dip 17 ml|Dipping Inks:
-    priceEur: 2.125
+    hex: '#786696'
   Ork Flesh Dip 17 ml|Dipping Inks:
-    priceEur: 2.125
+    hex: '#13331B'
   Papyrus Dip 17 ml|Dipping Inks:
-    priceEur: 2.125
+    hex: '#6E4E1B'
   Purple Vanity Dip 17 ml|Dipping Inks:
-    priceEur: 2.125
+    hex: '#392E56'
   Radiant Orange Dip 17 ml|Dipping Inks:
-    priceEur: 2.125
+    hex: '#844406'
   Red Cloak Dip 17 ml|Dipping Inks:
-    priceEur: 2.125
+    hex: '#B2655D'
   Red Opulence Dip 17 ml|Dipping Inks:
-    priceEur: 2.125
+    hex: '#BB2320'
   Seraphim Flesh Dip 17 ml|Dipping Inks:
-    priceEur: 2.125
+    hex: '#BC6F51'
   Skeleton Brown Dip 17 ml|Dipping Inks:
-    priceEur: 2.125
+    hex: '#4E3E25'
   Turquoise Ghost Dip 17 ml|Dipping Inks:
-    priceEur: 2.125
+    hex: '#055145'
   Violet Hint Dip 17 ml|Dipping Inks:
-    priceEur: 2.125
+    hex: '#9A82BC'
   Yellow Submarine Dip 17 ml|Dipping Inks:
-    priceEur: 2.125
+    hex: '#BD9C0F'
   Zombie Dip 17 ml|Dipping Inks:
-    priceEur: 2.125
+    hex: '#373B22'
   # ---------------------------------------------------------------------------------------------
   # THE 15 THE VOLUME TABLE CANNOT REACH (2026-08-06). The other 64 of the 79 records that
   # contradicted `volumeMl: 17` are fixed in VolumeTable.cs by three per-set rows, because their
@@ -2270,22 +2265,31 @@ green-stuff-world:
   Paint 60 ml|Blackest Black:
     volumeMl: 60
   Gloss Black Primer 60ml|Primer:
+    hex: '#202020'
     volumeMl: 60
   Matt Black Primer 60ml|Primer:
+    hex: '#1A1A1A'
     volumeMl: 60
   Matt Cream Primer 60ml|Primer:
     volumeMl: 60
   Matt Grey Primer 60ml|Primer:
+    hex: '#CCCCCC'
     volumeMl: 60
   Matt Red Primer 60ml|Primer:
+    hex: '#882A1E'
     volumeMl: 60
   Matt White Primer 60ml|Primer:
+    hex: '#FDFDFD'
     volumeMl: 60
   Gloss Black Primer 240ml|Primer:
+    hex: '#202020'
     volumeMl: 240
   Matt Black Primer 240ml - Black|Primer:
+    name: Matt Black Primer 240ml
+    hex: '#1A1A1A'
     volumeMl: 240
   Matt White Primer 240ml|Primer:
+    hex: '#FDFDFD'
     volumeMl: 240
   Chrome Clear Coat 60 ml|Varnish:
     volumeMl: 60
@@ -2486,6 +2490,12 @@ green-stuff-world:
     colourless: true
   Satin Varnish 17ml|Varnish:
     colourless: true
+
+  # --- names and colours, 2026-12-23: what the retracted twins knew, and one paint in two sizes ---
+  'Metallic Gun metal grey paint|Metallic Colors':
+    name: Gunmetal Grey
+    hex: '#AEB0AE'
+
 p3:
   Trollblod Highlight|Privateer Press Formula P3:
     # Keyed on the MISSPELLING, and the code lives here with the name for the same reason:
@@ -2804,6 +2814,9 @@ monument-pro-acryl:
     colourless: true   # cleared #D3D4CC
 
 mr-hobby:
+  # A clear paste (2026-12-23).
+  Wet Clear|Mr Weathering Paste:
+    colourless: true
   # --- colourless utility products (2026-08-13) ---
   Clear|Acrysion:
     colourless: true   # cleared #FFFFFF
@@ -3414,6 +3427,11 @@ scale75:
   # "opposite sides of the fence" trap, and it is why this is an override and not a bridge change.
   'Titanium Gray|Warfront  Range':
     name: Titanium Grey
+
+  # --- names and colours, 2026-12-23: what the retracted twins knew, and one paint in two sizes ---
+  'Trash Metal|Metal N Alchemy Range':
+    name: Thrash Metal
+    hex: '#544943'
 
 tamiya:
   # --- colourless utility products (2026-08-13) ---
