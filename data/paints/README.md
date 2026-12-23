@@ -150,13 +150,13 @@ The roster applies the first rule that holds (`_status` in `gen_gw_paint_roster.
 |---|---|---|
 | `current` | `gw-storefront` | GW's storefront listed the release on its latest sweep |
 | `discontinued` | `superseded` | every SKU is withdrawn on GW's register or archived in its trade sheets, and a later release supersedes it |
-| `discontinued` | `gw-register` | every SKU is withdrawn on GW's trade register, and nothing supersedes it |
-| `discontinued` | `gw-trade` | every SKU's trade row is archived, and nothing supersedes it |
+| `discontinued` | `gw-register` | every SKU is withdrawn on GW's trade register, or the register ends with a withdrawal and no trade sheet holds its codes; nothing supersedes it |
+| `discontinued` | `gw-trade` | every SKU's trade row is archived, or GW's order forms carry the rest of its range without it; nothing supersedes it |
 | `current` | `gw-storefront` | the storefront missed it on its last one or two sweeps only |
 | `upcoming` | `gw-code-map` | no SKU has been on sale, and one is a new code of GW's Warhammer Colour code map or a row of its Tone Pro codes workbook |
 | `suspected-discontinued` | `absent-from-gw-storefront` | GW's storefront was swept and does not list it |
 | `current` | `gw-trade` | there is no storefront evidence, and nothing above applies |
-| `current` or `discontinued` | `override` | `overrides.yaml` states the status (`isDiscontinued`) against GW's evidence; the paint tool applies it after the roster |
+| `current` or `discontinued` | `override` | `overrides.yaml` states the status (`isDiscontinued`) against GW's evidence, or settles a suspected discontinuation; the paint tool applies it after the roster |
 
 `statusDate` dates that evidence (the withdrawal, the last storefront sighting), and `introduced`
 the release's first sale. An archived record no release covers (a range GW's evidence never lists)

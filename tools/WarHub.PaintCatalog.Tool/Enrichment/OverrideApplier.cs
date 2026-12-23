@@ -163,8 +163,16 @@ public static class OverrideApplier
             new NetContents.Claim(over.VolumeMl, over.WeightG, over.Packaging),
             new NetContents.Claim(p.VolumeMl, p.WeightG, p.Packaging));
 
+        // `suspected-discontinued` already reads as not on sale, so the flag alone would leave the
+        // suspicion standing; an override that states the discontinuation settles it.
+        bool settled = over.IsDiscontinued == true && p.Status == "suspected-discontinued";
+
         return p with
         {
+            Status = settled ? "discontinued" : p.Status,
+            StatusBasis = settled && p.StatusBasis is not null ? "override" : p.StatusBasis,
+            StatusDate = settled ? null : p.StatusDate,
+            Availability = settled ? "out_of_stock" : p.Availability,
             // Name/Set move the record's IDENTITY, so they land here rather than in the
             // reconciler -- see PaintOverride.Name. Every enrichment keyed on `{Name}|{Set}`
             // has ALREADY run by this point (HarvestApplier.ApplyEnrichment and SwatchApplier

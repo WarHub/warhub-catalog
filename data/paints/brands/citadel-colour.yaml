@@ -1718,10 +1718,9 @@ paints:
 - name: Tallarn Sand
   id: citadel-colour/tallarn-sand-air
   category: paint
-  status: suspected-discontinued
-  statusBasis: absent-from-gw-storefront
-  statusDate: '2026-12-20'
-  availability: unknown
+  status: discontinued
+  statusBasis: gw-trade
+  availability: out_of_stock
   role: colour
   firstSeen: '2026-07-10'
   releaseKey: gw:28-35/air/24ml
@@ -2035,10 +2034,9 @@ paints:
 - name: Valdor Gold
   id: citadel-colour/valdor-gold
   category: paint
-  status: suspected-discontinued
-  statusBasis: absent-from-gw-storefront
-  statusDate: '2026-12-20'
-  availability: unknown
+  status: discontinued
+  statusBasis: gw-trade
+  availability: out_of_stock
   role: colour
   firstSeen: '2026-07-10'
   releaseKey: gw:28-77/air/24ml
@@ -7227,10 +7225,9 @@ paints:
 - name: Sigmarite
   id: citadel-colour/sigmarite
   category: paint
-  status: suspected-discontinued
-  statusBasis: absent-from-gw-storefront
-  statusDate: '2026-12-20'
-  availability: unknown
+  status: discontinued
+  statusBasis: gw-trade
+  availability: out_of_stock
   role: colour
   firstSeen: '2026-07-10'
   releaseKey: gw:23-30/dry/12ml
@@ -9207,9 +9204,9 @@ paints:
 - name: Bloodletter
   id: citadel-colour/bloodletter
   category: paint
-  status: suspected-discontinued
-  statusBasis: absent-from-gw-storefront
-  availability: unknown
+  status: discontinued
+  statusBasis: override
+  availability: out_of_stock
   role: colour
   firstSeen: '2026-07-10'
   details:
@@ -9225,9 +9222,9 @@ paints:
 - name: Guilliman Blue
   id: citadel-colour/guilliman-blue
   category: paint
-  status: suspected-discontinued
-  statusBasis: absent-from-gw-storefront
-  availability: unknown
+  status: discontinued
+  statusBasis: override
+  availability: out_of_stock
   role: colour
   firstSeen: '2026-07-10'
   details:
@@ -9243,9 +9240,9 @@ paints:
 - name: Lamenters Yellow
   id: citadel-colour/lamenters-yellow
   category: paint
-  status: suspected-discontinued
-  statusBasis: absent-from-gw-storefront
-  availability: unknown
+  status: discontinued
+  statusBasis: override
+  availability: out_of_stock
   role: colour
   firstSeen: '2026-07-10'
   details:
@@ -9261,9 +9258,9 @@ paints:
 - name: Waywatcher Green
   id: citadel-colour/waywatcher-green
   category: paint
-  status: suspected-discontinued
-  statusBasis: absent-from-gw-storefront
-  availability: unknown
+  status: discontinued
+  statusBasis: override
+  availability: out_of_stock
   role: colour
   firstSeen: '2026-07-10'
   details:
@@ -9537,6 +9534,7 @@ paints:
   - code: '99189951243'
     ean: '5011921186501'
     introduced: '2022-06-27'
+  supersededBy: warhammer-colour/bestigor-flesh
   details:
     set: Layer
     r: 208
@@ -13480,10 +13478,10 @@ paints:
 - name: Corax White
   id: citadel-colour/corax-white-spray
   category: paint
-  status: suspected-discontinued
-  statusBasis: absent-from-gw-storefront
-  statusDate: '2026-12-20'
-  availability: unknown
+  status: discontinued
+  statusBasis: gw-register
+  statusDate: '2022-06-20'
+  availability: out_of_stock
   role: primer
   firstSeen: '2026-07-10'
   releaseKey: gw:62-01/spray

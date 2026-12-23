@@ -592,6 +592,26 @@ public class OverrideApplierTests
     }
 
     [Fact]
+    public void Override_settles_a_suspected_discontinuation()
+    {
+        // Citadel's Glazes: GW's evidence says only that its storefront does not list them.
+        string path = WriteTempOverrides("citadel-colour:\n  Mephiston Red|Base:\n    isDiscontinued: true\n");
+        Paint suspected = SamplePaints[0] with
+        {
+            IsDiscontinued = true, Status = "suspected-discontinued", StatusBasis = "absent-from-gw-storefront",
+            StatusDate = "2026-12-20", Availability = "unknown",
+        };
+
+        Paint result = OverrideApplier.Apply([suspected], "citadel-colour", path).Single();
+        Assert.Equal(("discontinued", "override", null, "out_of_stock"),
+            (result.Status, result.StatusBasis, result.StatusDate, result.Availability));
+
+        // A brand with no status evidence of its own has no basis to replace.
+        Paint noBasis = OverrideApplier.Apply([suspected with { StatusBasis = null }], "citadel-colour", path).Single();
+        Assert.Equal(("discontinued", null), (noBasis.Status, noBasis.StatusBasis));
+    }
+
+    [Fact]
     public void Override_can_also_contradict_a_retirement_the_source_asserted()
     {
         // Authoritative both ways. `bool?` distinguishes an absent key from an explicit `false`,
