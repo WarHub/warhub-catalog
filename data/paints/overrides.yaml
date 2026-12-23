@@ -1178,7 +1178,29 @@ aliases:
     # reconciler mints a hexless twin and leaves the coloured record standing beside it --
     # measured on the first attempt: +94 records, every varnish in the archive twice.
     Humbrol Acrylics - Gloss|Gloss Varnish|35|: Humbrol Acrylics - Gloss|Gloss Varnish|35|#FFFFFF
-    Humbrol Acrylics - Gloss|Satin Varnish|135|: Humbrol Acrylics - Gloss|Satin Varnish|135|#FFFFFF
+    # The names and the ranges the maker's shop gives (this brand's section below).
+    'Humbrol Acrylics - Gloss|Bright Red|19|#D80D20': 'Humbrol Acrylics - Gloss|Red|19|#D80D20'
+    'Humbrol Acrylics - Gloss|Fluorescent Fire Orange|209|#E0181B': 'Humbrol Acrylics - Gloss|Fire Orange|209|#E0181B'
+    'Humbrol Acrylics - Matt|Violet|42|#CDA9CF': 'Humbrol Acrylics - Matt|Pastel Violet|42|#CDA9CF'
+    'Humbrol Acrylics - Matt|Pastel Pink|57|#EFAEB4': 'Humbrol Acrylics - Matt|Pink|57|#EFAEB4'
+    'Humbrol Acrylics - Matt|Olive Drab|155|#525123': 'Humbrol Acrylics - Matt|Matt Olive Drab|155|#525123'
+    'Humbrol Acrylics - Matt|Tank Grey|67|#2B3A3D': 'Humbrol Acrylics - Matt|Matt Tank Grey|67|#2B3A3D'
+    'Humbrol Acrylics - Matt|Grey Primer|1|#575B5A': 'Humbrol Acrylics - Matt|Primer|1|#575B5A'
+    'Humbrol Aerosol Sprays|Grey Primer|S1|#525D57': 'Humbrol Aerosol Sprays|Primer|S1|#525D57'
+    'Humbrol Aerosol Sprays|Bright Red|S19|#DE1D2E': 'Humbrol Aerosol Sprays|Red|S19|#DE1D2E'
+    'Humbrol Aerosol Sprays|Dark Earth|S29|#7B614E': 'Humbrol Aerosol Sprays|Dark Brown|S29|#ECDBCB'
+    'Humbrol Aerosol Sprays|White Matt|S34|#FFFFFF': 'Humbrol Aerosol Sprays|White Matt|S34|#323232'
+    'Humbrol Aerosol Sprays|Light Grey|S64|#999CA3': 'Humbrol Aerosol Sprays|Grey|S64|#999CA3'
+    'Humbrol Aerosol Sprays|Olive Green|S86|#665C40': 'Humbrol Aerosol Sprays|Light Olive|S86|#665C40'
+    'Humbrol Aerosol Sprays|Italian Red|S220|#C32025': 'Humbrol Aerosol Sprays|Italian Racing Red|S220|#C32025'
+    'Humbrol Acrylics - Satin|Dark Camouflage Grey|156|#827773': 'Humbrol Acrylics - Gloss|Dark Camouflage Grey Satin|156|#827773'
+    'Humbrol Acrylics - Satin|Dark Green|163|#232B13': 'Humbrol Acrylics - Gloss|Dark Green|163|#232B13'
+    'Humbrol Acrylics - Satin|Extra Dark Sea Grey|123|#6E6D75': 'Humbrol Acrylics - Gloss|Extra Dark Sea Grey|123|#6E6D75'
+    'Humbrol Acrylics - Satin|Signal Red|174|#D32C19': 'Humbrol Acrylics - Gloss|Signal Red|174|#D32C19'
+    'Humbrol Acrylics - Satin|White|130|#FFFFFF': 'Humbrol Acrylics - Gloss|White|130|#FFFFFF'
+    'Humbrol Acrylics - Satin|Satin Varnish|135|': 'Humbrol Acrylics - Gloss|Satin Varnish|135|'
+    'Humbrol Acrylics - Matt|Mediterranean Blue|48|#328AB0': 'Humbrol Acrylics - Gloss|Mediterranean Blue|48|#328AB0'
+    'Humbrol Acrylics - Gloss|Brunswick Green|3|#213C1D': 'Humbrol Acrylics - Matt|Brunswick Green|3|#213C1D'
   ammo-mig:
     # An ampersand left as HTML.
     'Acrylics|Rubber & Tires|AMIG0033|#3D383C': 'Acrylics|Rubber &amp; Tires|AMIG0033|#3D383C'
@@ -2716,8 +2738,67 @@ humbrol:
   # --- colourless utility products (2026-08-13) ---
   Gloss Varnish|Humbrol Acrylics - Gloss:
     colourless: true   # cleared #FFFFFF
+  # --- the maker's own shop (uk.humbrol.com, read 2026-12-23), article by article ---
+  # A colour has another name on the bottle, or the finish was written into it.
+  Red|Humbrol Acrylics - Gloss:
+    name: Bright Red
+  Fire Orange|Humbrol Acrylics - Gloss:
+    name: Fluorescent Fire Orange
+  Pastel Violet|Humbrol Acrylics - Matt:
+    name: Violet
+  Pink|Humbrol Acrylics - Matt:
+    name: Pastel Pink
+  Matt Olive Drab|Humbrol Acrylics - Matt:
+    name: Olive Drab
+  Matt Tank Grey|Humbrol Acrylics - Matt:
+    name: Tank Grey
+  Primer|Humbrol Acrylics - Matt:
+    name: Grey Primer
+  Primer|Humbrol Aerosol Sprays:
+    name: Grey Primer
+  Red|Humbrol Aerosol Sprays:
+    name: Bright Red
+  Dark Brown|Humbrol Aerosol Sprays:
+    name: Dark Earth
+    hex: '#7B614E'   # the can's own picture, and Dark Earth 29 in every other range; was #ECDBCB
+  Grey|Humbrol Aerosol Sprays:
+    name: Light Grey
+  Light Olive|Humbrol Aerosol Sprays:
+    name: Olive Green
+  Italian Racing Red|Humbrol Aerosol Sprays:
+    name: Italian Red
+  # Filed under another sheen than the maker's. The page of each says it twice, in the title and in the text.
+  Dark Camouflage Grey Satin|Humbrol Acrylics - Gloss:
+    name: Dark Camouflage Grey
+    set: Humbrol Acrylics - Satin
+  Dark Green|Humbrol Acrylics - Gloss:
+    set: Humbrol Acrylics - Satin
+  Extra Dark Sea Grey|Humbrol Acrylics - Gloss:
+    set: Humbrol Acrylics - Satin
+  Signal Red|Humbrol Acrylics - Gloss:
+    set: Humbrol Acrylics - Satin
+  White|Humbrol Acrylics - Gloss|130:
+    set: Humbrol Acrylics - Satin
   Satin Varnish|Humbrol Acrylics - Gloss:
+    set: Humbrol Acrylics - Satin
     colourless: true   # cleared #FFFFFF
+  Mediterranean Blue|Humbrol Acrylics - Gloss:
+    set: Humbrol Acrylics - Matt
+  Brunswick Green|Humbrol Acrylics - Matt:
+    set: Humbrol Acrylics - Gloss
+  # White, which the shop draws in a pale grey to show on a white page.
+  White Matt|Humbrol Aerosol Sprays:
+    hex: '#FFFFFF'   # was #323232
+  White|Humbrol Enamels - Gloss:
+    hex: '#FFFFFF'
+  White|Humbrol Enamels - Matt:
+    hex: '#FFFFFF'
+  White|Humbrol Enamels - Satin:
+    hex: '#FFFFFF'
+  White|Humbrol Enamels (50 ml) - Gloss:
+    hex: '#FFFFFF'
+  White|Humbrol Enamels (50 ml) - Matt:
+    hex: '#FFFFFF'
 
 mission-models:
   # --- colourless utility products (2026-08-13) ---

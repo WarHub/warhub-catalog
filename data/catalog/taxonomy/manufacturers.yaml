@@ -333,8 +333,10 @@ manufacturers:
     #
     # `R7xxx` (Hornby model-railway scenic trees) is the range that made this necessary: it shares
     # the letter `R` with Sarissa's armoured-train series `R001`-`R034`, and the four-digit width
-    # separates them exactly as `H` separates Micro Art Studio from Sarissa above.
-    codePattern: 'R7\d{3}|A[0-9A-Z]\d{4}[A-Z]?'
+    # separates them exactly as `H` separates Micro Art Studio from Sarissa above. Humbrol's own numbers
+    # are DB for a dropper and A with a letter for all else; `P1xxx` are its colour charts and `M7239` a
+    # history of the firm.
+    codePattern: '(?:DB|A[0-9A-Z])\d{4}[A-Z]?|[RM]7\d{3}|P1\d{3}'
     vendorNames: [Hornby, Humbrol, Airfix]
   - slug: freesia-enterprise
     name: Freesia Enterprise

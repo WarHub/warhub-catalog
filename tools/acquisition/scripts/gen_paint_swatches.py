@@ -132,6 +132,7 @@ def load_specs(path: Path | None = None) -> dict[str, tuple[dict, list]]:
                             for r in raw_regions
                         ),
                         set_name=chart.get("set"),
+                        set_prefix=chart.get("setPrefix"),
                         skip_codes=frozenset(str(c) for c in chart.get("skipCodes") or ()),
                         reject_backdrop=bool(chart.get("rejectBackdrop", True)),
                         max_spread=float(chart.get("maxSpread", 60.0)),
@@ -243,8 +244,9 @@ def _gw_tiles_spec(slug: str, chart: dict) -> GwTilesSpec:
         raise SystemExit(f"{slug}/{chart.get('id')}: invalid gw-tiles chart -- {exc}") from exc
 
 
-def load_catalog(slug: str, set_name: str | None = None) -> dict[str, dict]:
-    """productCode -> {key, hex} for the brand's committed catalog, or for one of its sets.
+def load_catalog(slug: str, set_name: str | None = None, set_prefix: str | None = None) -> dict[str, dict]:
+    """productCode -> {key, hex} for the brand's committed catalog, or for one of its sets, or for the
+    sets whose names begin with `set_prefix`.
 
     A code can name a paint in several sets (Tamiya's XF-1 is a jar of 23 ml, one of 10 ml and an
     enamel), so a chart of one set reads that set."""
@@ -259,6 +261,8 @@ def load_catalog(slug: str, set_name: str | None = None) -> dict[str, dict]:
             continue
         details = p.get("details") or {}
         if set_name is not None and (details.get("set") or "") != set_name:
+            continue
+        if set_prefix is not None and not (details.get("set") or "").startswith(set_prefix):
             continue
         by_code.setdefault(
             code,
@@ -1052,7 +1056,7 @@ def main(argv: list[str] | None = None, *, client_factory: Callable[[dict], obje
                 print(f"{slug}/{spec.chart_id}: no catalog file with product codes; skipped")
                 continue
             if isinstance(spec, ItemImageSpec):
-                in_set = load_catalog(slug, spec.set_name)
+                in_set = load_catalog(slug, spec.set_name, spec.set_prefix)
                 _run_item_image(slug, spec, in_set, client, applied, cross_checks, unmatched)
                 continue
             raw = client.get_response(spec.url).content

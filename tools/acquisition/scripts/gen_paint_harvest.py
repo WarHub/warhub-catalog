@@ -251,6 +251,7 @@ SOURCE_PRICE_FIELD = {
     "mfr-armypainter": "priceUsd",
     "mfr-colour-forge": "priceGbp",
     "mfr-greenstuffworld": "priceEur",
+    "mfr-humbrol": "priceGbp",
     "mfr-monument": "priceUsd",
     "mfr-reaper": "priceUsd",
     "mfr-scale75": "priceEur",
@@ -342,6 +343,7 @@ CROSSOVER_REASON = {
     "paint": "sold beside the pots (a thinner, a cleaner, a marker) -- a product with a role, claimed by the product catalog",
     "hobby-auxiliary": "a brush, a tool or glue -- crosses to the product catalog",
     "miniatures": "a figure -- crosses to the product catalog",
+    "terrain": "scenery -- crosses to the product catalog",
     "book": "a book -- crosses to the product catalog",
     "merch": "merchandise -- crosses to the product catalog",
 }
@@ -2404,6 +2406,148 @@ def bridge_colourforge() -> BrandHarvest:
     return out
 
 
+# --- Humbrol --------------------------------------------------------------------------------
+
+
+class HumbrolRange(NamedTuple):
+    """What the first letters of an article number stand for."""
+
+    name: str
+    container: str
+    by_finish: bool = True  # split by sheen, as the archive splits the acrylics
+
+
+# A Humbrol number is a colour: 33 is matt black in every form it is sold in. The article number tells the
+# form, and only that number tells the maker's five black 33s apart, so each paint carries both.
+HUMBROL_RANGES = {
+    "DB": HumbrolRange("Humbrol Acrylics", "dropper"),
+    "AB": HumbrolRange("Humbrol Acrylics (Pot)", "pot"),
+    "AA": HumbrolRange("Humbrol Enamels", "tin"),
+    "AC50": HumbrolRange("Humbrol Enamels", "tin"),
+    "AQ": HumbrolRange("Humbrol Enamels (50 ml)", "tin"),
+    "AD699": HumbrolRange("Humbrol Enamel Sprays", "spray", by_finish=False),
+    "AD": HumbrolRange("Humbrol Aerosol Sprays", "spray", by_finish=False),
+}
+# The two Metal Cote cans are acrylics, on numbers beside the enamel varnishes.
+HUMBROL_ACRYLIC_CANS = {"AD6995", "AD6996"}
+# What has no colour number: the washes, the powders and the bottles beside the paints.
+HUMBROL_UNNUMBERED = {
+    "AV02": ("Humbrol Enamel Washes", "pot"),
+    "AV00": ("Humbrol Weathering Powders", "pot"),
+    "AV0101": ("Humbrol Auxiliaries", "dropper"),
+    "AV0102": ("Humbrol Auxiliaries", "pot"),
+    "AC": ("Humbrol Auxiliaries", "bottle"),
+}
+HUMBROL_SETS = {"Metallic": "Metallics"}
+HUMBROL_FINISHES = {"Matt": "Matte", "Satin": "Satin", "Gloss": "Gloss"}
+# The page calls this pot matt. The box it came in (AB9063) lists it as "Sea Blue Gloss", twice, and the
+# enamel of the number is a gloss.
+HUMBROL_MISTITLED = {"AB0047EP": "Gloss"}
+# "Acrylic Paint - 240 (RLM 02): Grau - Matt - (14ml)", "Enamel Varnish - 35: Gloss - 14ml",
+# "Acrylic Paint: 251 - RLM 81: Dunkelbraun - Matt - (14ml + 30% Extra Free Pot)"
+HUMBROL_TITLE = re.compile(
+    r"^(?P<what>(?:Acrylic|Enamel|Primer)[A-Za-z ]*?)(?::| -) (?P<number>\d+)(?: \((?P<rlm>RLM \d+)\))?(?::| -) (?P<rest>.+?)"
+    r" - \(?\d+ml\b.*$")
+HUMBROL_RLM = re.compile(r"^RLM ?(\d+): ")
+
+
+def humbrol_title(title: str) -> tuple[str, str, str | None] | None:
+    """The number, the name and the finish in a Humbrol title; None for one without a number."""
+    said = HUMBROL_TITLE.match(title)
+    if said is None:
+        return None
+    words = said["rest"].split(" - ")
+    finish = words.pop() if words[-1] in {*HUMBROL_FINISHES, "Metallic", "Metal Cote"} else None
+    if "Metal Cote" in said["what"]:
+        finish = "Metal Cote"
+    name = " - ".join(words)
+    if "Varnish" in said["what"] or name.endswith("Varnish"):
+        name = f"{finish} Varnish"
+    elif "Primer" in said["what"]:
+        name = f"{name} Primer"
+    elif said["rlm"]:
+        name = f"{said['rlm']} {name}"
+    return said["number"], HUMBROL_RLM.sub(r"RLM \1 ", name).removesuffix(f" {finish}"), finish
+
+
+def bridge_humbrol() -> BrandHarvest:
+    """The maker's shop lists every form of the paints; the archive had the droppers and the cans, in part.
+
+    The droppers took over from the pots. Expo Tools, a trade supplier, announced them so (its page of the
+    DB range, read 2026-12-23), the shop calls them a second formula after "the earlier pot range", and it
+    has every pot out of stock. So a pot is discontinued, and the dropper of its number succeeds it.
+    """
+    catalog = Catalog("humbrol", BRANDS_DIR)
+    out = BrandHarvest(catalog)
+    prior = {(a["set"], str(a["productCode"]), str(a["name"]).lower()) for a in previous_additions("humbrol")}
+
+    def form(set_name: str) -> str:
+        """The range without its finish: the one part of a set the shop and the archive agree on."""
+        return re.sub(r" - (Gloss|Matt|Satin|Metallics|Metal Cote)$", "", set_name)
+
+    ids = {(form(p["details"]["set"]), str(p.get("productCode"))): p["id"] for p in catalog.paints}
+    held = {
+        (form(p["details"]["set"]), str(p.get("productCode"))): p for p in catalog.paints
+        if (p["details"]["set"], str(p.get("productCode")), str(p["name"]).lower()) not in prior
+    }
+    # The droppers first: the pots point at them.
+    rows = sorted(paint_rows("mfr-humbrol", out), key=lambda o: (not str(o["sku"]).startswith("DB"), str(o["sku"])))
+    numbered: dict[tuple[str, str], dict] = {}
+    for o in rows:
+        item = str(o["sku"])
+        if item.startswith(("BUNDLE", "MBUN")):
+            out.refuse(o, "mfr-humbrol", "the shop's own bundle, several products at one price")
+            continue
+        said = humbrol_title(str(o["name"]))
+        facts: dict[str, object] = {"imageUrl": o.get("imageUrl"), "sourceUrl": o.get("url"), "source": "mfr-humbrol",
+                                    **observed_price(o, "mfr-humbrol")}
+        if said is None:
+            set_name, container = next(v for k, v in HUMBROL_UNNUMBERED.items() if item.startswith(k))
+            name = re.sub(r"^(Enamel Wash|Weathering Powder) - | - \d+ml$", "", str(o["name"]))
+            if name.startswith("Clear Varnish - "):
+                name = f"{name.removeprefix('Clear Varnish - ')} Clear Varnish"
+            out.additions.append({"name": name, "set": set_name, "productCode": item, **facts, **stated_size(o), "container": container})
+            continue
+        number, name, finish = said
+        finish = HUMBROL_MISTITLED.get(item, finish)
+        shape = HUMBROL_RANGES["AD" if item in HUMBROL_ACRYLIC_CANS else next(k for k in HUMBROL_RANGES if item.startswith(k))]
+        code = f"S{number}" if shape.container == "spray" else number
+        # The same pot, some of them with a third more in it for a while.
+        if (twin := numbered.get((shape.name, code))) is not None:
+            twin.setdefault("additionalItemNumbers", []).append(item)
+            out.confirming.add(o.get("url"))
+            continue
+        facts |= {"itemNumber": item, "finish": HUMBROL_FINISHES.get(str(finish)), "metallic": True if finish in ("Metallic", "Metal Cote") else None}
+        facts |= {**stated_size(o), "container": shape.container}
+        if shape.name == "Humbrol Acrylics (Pot)":
+            acrylics = HUMBROL_RANGES["DB"].name
+            facts |= {"status": "discontinued", "supersededBy": ids.get((acrylics, code)) or numbered_key(out, acrylics, code)}
+        facts = {k: v for k, v in facts.items() if v is not None}
+        paint = held.get((shape.name, code))
+        if paint is not None:
+            key = catalog.key_of(paint)
+            out.add_enrich(key, code=code, sku=code, **facts)
+            continue
+        set_name = f"{shape.name} - {HUMBROL_SETS.get(str(finish), finish)}" if shape.by_finish else shape.name
+        numbered[(shape.name, code)] = addition = {"name": name, "set": set_name, "productCode": code, **facts}
+        out.additions.append(addition)
+
+    # The shop keeps the page of a paint it is out of, so a can without a page is one it dropped.
+    listed = {(form(str(e["set"])), str(e["productCode"])) for e in out.additions} | {
+        (form(k.split("|")[1]), str(e["sku"])) for k, e in out.enrich.items()}
+    for place, paint in held.items():
+        if place not in listed:
+            out.add_enrich(catalog.key_of(paint), code=place[1], sku=place[1], status="suspected-discontinued",
+                           sourceUrl="https://uk.humbrol.com", source="mfr-humbrol")
+    return out
+
+
+def numbered_key(out: BrandHarvest, range_name: str, code: str) -> str | None:
+    """The `{Name}|{Set}` of a paint this run adds, for a link to it before it has an id."""
+    return next((f"{a['name']}|{a['set']}" for a in out.additions
+                 if a["productCode"] == code and str(a["set"]).startswith(f"{range_name} - ")), None)
+
+
 # --- Two Thin Coats ------------------------------------------------------------------------
 
 # What a category of the maker's guide says about the kind of paint. Shadow, Midtone, Highlight and
@@ -2598,6 +2742,7 @@ BRIDGES = {
     "two-thin-coats": bridge_twothincoats,
     "colour-forge": bridge_colourforge,
     "p3": bridge_p3,
+    "humbrol": bridge_humbrol,
 }
 
 

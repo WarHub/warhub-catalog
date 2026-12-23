@@ -107,6 +107,14 @@ public static partial class RoleClassifier
         "colour-forge" => name.EndsWith(" Varnish", StringComparison.Ordinal) ? Varnish : Primer,
         "coat-darmes" => set == "Brushscape Range" ? Texture : null,
         "green-stuff-world" => ClassifyGreenStuffWorld(set, name),
+        "humbrol" => set switch
+        {
+            "Humbrol Weathering Powders" => Pigment,
+            "Humbrol Auxiliaries" when name.EndsWith(" Paste", StringComparison.Ordinal) => Texture,
+            "Humbrol Auxiliaries" when name.EndsWith(" Varnish", StringComparison.Ordinal) || name.EndsWith(" Model Cote", StringComparison.Ordinal) => Varnish,
+            "Humbrol Auxiliaries" => Medium, // thinners, a decal softener, a mask, and a fluid under the paint that is to chip
+            _ => null,
+        },
         "kimera-kolors" => Colour,
         "mission-models" => set == "Mission Models Primer" ? Primer : null,
         "monument-pro-acryl" => ClassifyMonument(set, name),

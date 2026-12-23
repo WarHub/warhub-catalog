@@ -259,6 +259,19 @@ def test_a_code_printed_twice_is_settled_by_the_name_beside_it(gsw) -> None:
     assert "already in this set" in entry["unresolved"][0]["reason"]
 
 
+def test_an_article_number_names_one_of_the_paints_that_share_a_colour_number(tmp_path) -> None:
+    (tmp_path / "humbrol.yaml").write_text(
+        "paints:\n"
+        "- {name: Silver, productCode: '11', skus: [{code: AB0011}], details: {set: Pot}}\n"
+        "- {name: Silver, productCode: '11', skus: [{code: DB0011}], details: {set: Dropper}}\n",
+        encoding="utf-8",
+    )
+    generator = _generator()
+    catalog = generator.Catalog("humbrol", tmp_path)
+    assert len(generator.paints_for_ref([catalog], "11")) == 2
+    assert [paint["details"]["set"] for _, paint in generator.paints_for_ref([catalog], "DB0011")] == ["Dropper"]
+
+
 def test_every_range_named_for_a_bare_name_exists() -> None:
     rules = _load(REPO_ROOT / "data/catalog/set-refs.yaml").get("ranges") or {}
     brands = _generator().MANUFACTURER_BRANDS

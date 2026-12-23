@@ -1,6 +1,6 @@
 ## Acquisition health
 
-4 of 35 sources were not read by their latest run:
+4 of 36 sources were not read by their latest run:
 
 | source | status | run | why | recent runs |
 |---|---|---|---|---|
@@ -26,6 +26,7 @@
 | mfr-gw-algolia | 2026-12-24 | True | 2900 | 297 | ok 14 | cross_slice_duplicates=198, fetched_pages=34, malformed_object_id=0, missing_game_system_facets=0, products_seen=2900, reported_nbhits=2901, skipped_missing_name=0, skipped_unknown_vendor=0, slices_over_pagination_cap=0, unmapped_hints=2475 |
 | mfr-gw-trade | 2026-12-20 |  | 7552 |  | ok 2 |  |
 | mfr-gw-webstore-paints | 2026-12-20 |  | 477 |  | ok 1 |  |
+| mfr-humbrol | 2026-12-23 | True | 515 | 0 | ok 1 | detail_fetch_errors=0, detail_not_found=0, detail_parse_misses=0, details_fetched=515, eans_found=0, fetched_sitemaps=1, ml_parsed=377, prices_found=515, products_enumerated=515, sitemap_urls_filtered=516, sitemap_urls_total=516, skipped_non_product=0, skipped_unknown_vendor=0 |
 | mfr-manticgames | 2026-12-24 | True | 2914 | 4 | ok 14 | detail_fetch_errors=2, details_fetched=38, details_throttled=0, excluded_keys=1, excluded_retracted=0, fetched_pages=31, gtins_found=2, pages_gone=3, products_seen=2915, reported_total=2915, skipped_unknown_vendor=0, unmapped_hints=4452 |
 | mfr-monument | 2026-12-23 |  | 255 |  | ok 1 |  |
 | mfr-mr-hobby | 2026-12-23 |  | 134 |  | ok 1 |  |

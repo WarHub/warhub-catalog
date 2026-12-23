@@ -1,5 +1,5 @@
-"""Sitemap + structured-data PAINTS strategy (Green Stuff World): a manufacturer-store harvest driven
-by the shop's own language sitemap.
+"""Sitemap + structured-data PAINTS strategy (Green Stuff World, Humbrol): a manufacturer-store harvest
+driven by the shop's own language sitemap.
 
 Registered as `STRATEGIES["sitemap-sd-paints"]`. Derived from sitemap_sd.py's enumeration (its
 sitemap fetch/parse helpers are imported, not duplicated) but this is a `mfr-*` paints source,
@@ -15,7 +15,8 @@ page locs. A sitemap-level `FetchError` propagates (enumeration failures are fat
 per-page detail fetches are error-tolerant -- same convention as every other strategy).
 `scope.urlInclude` (regex, `re.search`) narrows to the paint category slugs; surviving URLs
 must then parse as product URLs (`.../{category-slug}/{id}-{slug}.html`, the id being the shop's own
-number for the product -- the stable local key, which the rebuilt shop kept). Filter-passing URLs without that
+number for the product -- the stable local key, which the rebuilt shop kept; another shop gives its own
+pattern in `scope.productUrl`, with an `id` group and, if its URLs name one, a `category` group). Filter-passing URLs without that
 shape (e.g. the `/en/122-acrylic-paints` category landing page under a loose filter) count
 `skipped_non_product` and are never fetched. The category slug in the URL feeds
 `hints.categorySlug`.
@@ -31,7 +32,7 @@ on):
                          | {"detailMisses": <n>}},                # page fetched, not parseable
      "pending_details": ["<id>", ...]}
 
-New ids first (numeric order), then parse-miss retries below DETAIL_MISS_CAP. A parsed detail
+New ids first (in order), then parse-miss retries below DETAIL_MISS_CAP. A parsed detail
 is never re-fetched (one-off snapshot model -- a fresh-eyes re-harvest means deleting the
 cursor), and cached details whose id the budget doesn't reach this run are carried forward
 untouched. A 404 is a definitive absence (sitemap staleness): it caps immediately rather than
@@ -44,7 +45,7 @@ cap). Ids that drop out of the filtered sitemap are pruned from the cursor.
 - name, and gtin: the barcode.
 - sku: GSW's internal reference, the barcode with an `ES` suffix (`8435646505800ES`), NOT the printed
   paint number.
-- offers.price: the current selling price, recorded ONLY when priceCurrency is EUR.
+- offers.price: the current selling price, recorded under its priceCurrency.
 - offers.availability: a schema.org URL, normalized to snake_case (`in_stock` / `out_of_stock` / ...),
   matching the shopify strategies' vocabulary.
 - image: the pictures, the cover first.
@@ -93,7 +94,8 @@ DETAIL_MISS_CAP = 3
 
 # Product URL: /{lang}/{category-slug}/{id_product}-{slug}.html.
 # Anchored on the last two path segments so any language prefix works.
-_PRODUCT_URL_RE = re.compile(r"/([^/]+)/(\d+)-[^/]+\.html$")
+_PRODUCT_URL = r"/(?P<category>[^/]+)/(?P<id>\d+)-[^/]+\.html$"
+_PRICES = {"EUR": "priceEur", "GBP": "priceGbp", "USD": "priceUsd"}
 
 _CODE_RE = re.compile(r"<span[^>]*>\s*Code:\s*</span>\s*<span[^>]*>\s*([^<\s]+)")
 _DESCRIPTION_RE = re.compile(r'<div class="prose prose-product">(.*?)</div>', re.S)
@@ -110,6 +112,10 @@ def _availability(url: object) -> str | None:
     (InStock -> in_stock, OutOfStock -> out_of_stock, PreOrder -> pre_order, ...)."""
     tail = str(url or "").rstrip("/").rsplit("/", 1)[-1].strip()
     return re.sub(r"(?<!^)(?=[A-Z])", "_", tail).lower() or None
+
+
+def _in_order(product_id: str) -> tuple[int, str]:
+    return int(product_id) if product_id.isdigit() else 0, product_id
 
 
 def _number(text: str) -> int | float:
@@ -149,7 +155,7 @@ def _parse_product(page_html: str) -> dict:
     images = node.get("image")
     code = _CODE_RE.search(page_html)
     try:
-        price = float(offer["price"]) if offer.get("priceCurrency") == "EUR" else None
+        price = float(offer["price"])
     except (KeyError, TypeError, ValueError):
         price = None
     fields = {
@@ -157,11 +163,12 @@ def _parse_product(page_html: str) -> dict:
         "reference": _clean(node.get("sku")),
         "mpn": html.unescape(code.group(1)) if code else None,
         "ean": _digits(node.get("gtin13") or node.get("gtin")),
-        "priceEur": price,
         "availability": _availability(offer.get("availability")),
         "imageUrl": images[0] if isinstance(images, list) and images else images,
         "ml": _content_ml(page_html),
     }
+    if currency := _PRICES.get(str(offer.get("priceCurrency")).upper()):
+        fields[currency] = price
     return {key: value for key, value in fields.items() if value}
 
 
@@ -209,12 +216,16 @@ def sitemap_sd_paints_strategy(
     # duplicate id (not observed live -- PrestaShop emits one canonical URL per product)
     # deterministic: the lexicographically-smallest URL wins.
     products: dict[str, dict[str, str]] = {}
+    product_url = re.compile(str(descriptor.scope.get("productUrl") or _PRODUCT_URL))
     for url in sorted(filtered_urls):
-        match = _PRODUCT_URL_RE.search(urlsplit(url).path)
+        match = product_url.search(urlsplit(url).path)
         if match is None:
             stats["skipped_non_product"] += 1
             continue
-        products.setdefault(match.group(2), {"url": url, "categorySlug": match.group(1)})
+        named = match.groupdict()
+        products.setdefault(
+            named["id"], {"url": url, **({"categorySlug": named["category"]} if named.get("category") else {})}
+        )
     stats["products_enumerated"] = len(products)
 
     if manufacturer is None:
@@ -237,7 +248,7 @@ def sitemap_sd_paints_strategy(
             # else: capped out -- never re-queued (and, with no name, never observed).
         # else: parsed data known; never re-fetched (one-off snapshot model -- see docstring).
 
-    detail_queue = sorted(new_candidates, key=int) + sorted(retry_candidates, key=int)
+    detail_queue = sorted(new_candidates, key=_in_order) + sorted(retry_candidates, key=_in_order)
     budget = context.budget
     to_fetch = detail_queue if budget is None else detail_queue[: max(budget, 0)]
     to_fetch_set = set(to_fetch)
@@ -273,7 +284,7 @@ def sitemap_sd_paints_strategy(
             row = {
                 "name": parsed.get("name"),
                 "sku": parsed.get("mpn") or parsed.get("reference"),
-                "hints": {"category": "paint", "categorySlug": products[product_id]["categorySlug"]},
+                "hints": {"category": "paint", "categorySlug": products[product_id].get("categorySlug")},
             }
             description = _DESCRIPTION_RE.search(page_html)
             parsed |= box_contents(descriptor, row, description.group(1) if description else None)
@@ -286,7 +297,7 @@ def sitemap_sd_paints_strategy(
 
     # --- Observations: only ids with parsed detail data (a bare sitemap loc has no fields). ---
     observations: list[Observation] = []
-    for product_id in sorted(products, key=int):
+    for product_id in sorted(products, key=_in_order):
         detail = new_details.get(product_id) or {}
         name = detail.get("name")
         if not name:
@@ -296,10 +307,9 @@ def sitemap_sd_paints_strategy(
         reference = detail.get("reference")
         sku = mpn or reference
 
-        hints: dict[str, object] = {
-            "category": "paint",
-            "categorySlug": products[product_id]["categorySlug"],
-        }
+        hints: dict[str, object] = {"category": "paint"}
+        if slug := products[product_id].get("categorySlug"):
+            hints["categorySlug"] = slug
         ml = _ml(str(name)) or detail.get("ml")
         if ml is not None:
             hints["ml"] = ml
@@ -311,9 +321,8 @@ def sitemap_sd_paints_strategy(
         ean = detail.get("ean")
         if ean:
             stats["eans_found"] += 1
-        price_eur = detail.get("priceEur")
-        if price_eur is not None:
-            stats["prices_found"] += 1
+        prices = {field: detail[field] for field in _PRICES.values() if field in detail}
+        stats["prices_found"] += len(prices)
 
         observations.append(
             Observation(
@@ -323,7 +332,7 @@ def sitemap_sd_paints_strategy(
                 name=str(name),
                 sku=str(sku) if sku else None,
                 ean=str(ean) if ean else None,
-                priceEur=price_eur,
+                **prices,
                 imageUrl=detail.get("imageUrl"),
                 availability=detail.get("availability"),
                 hints=hints,
@@ -333,7 +342,7 @@ def sitemap_sd_paints_strategy(
             )
         )
 
-    pending_details = sorted(set(detail_queue) - refreshed, key=int)
+    pending_details = sorted(set(detail_queue) - refreshed, key=_in_order)
     # Queue drained == every enumerated product page fetched (or definitively capped): this IS
     # the manufacturer's full population, so the sweep claim is honest -- see docstring.
     full_sweep = not pending_details

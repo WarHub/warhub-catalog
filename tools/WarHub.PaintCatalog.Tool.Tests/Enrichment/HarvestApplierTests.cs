@@ -141,6 +141,30 @@ public class HarvestApplierTests
     }
 
     [Fact]
+    public void AppendAdditions_CarriesEveryArticleNumberAndWhatReplacedThePaint()
+    {
+        string dir = WriteHarvestDir("""
+            vallejo:
+              additions:
+                - name: Old Copper
+                  set: True Metallic Metal
+                  productCode: "77.703"
+                  itemNumber: AB0012
+                  additionalItemNumbers: [AB0012EP]
+                  status: discontinued
+                  supersededBy: "Copper|Game Color"
+            """);
+        try
+        {
+            Paint added = HarvestApplier.AppendAdditions(SamplePaints, "vallejo", HarvestApplier.Load(dir)).Single(p => p.Name == "Old Copper");
+
+            Assert.Equal(["AB0012", "AB0012EP"], added.Skus!.Select(s => s.Code));
+            Assert.Equal(("discontinued", true, "Copper|Game Color"), (added.Status, added.IsDiscontinued, added.SupersededBy));
+        }
+        finally { Directory.Delete(dir, recursive: true); }
+    }
+
+    [Fact]
     public void AJarSoldByItsWeight_HasNoVolume()
     {
         var harvests = new Dictionary<string, HarvestApplier.BrandHarvest>

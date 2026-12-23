@@ -428,6 +428,50 @@ monument-pro-acryl:
       codes: { prefix: MWP-, start: 1, pad: 2, maxCount: 8 }
       sample: *disc-top
 # --- Store product-image calibrations (agent-calibrated 2026-07-24).
+humbrol:
+  # The maker's shop (uk.humbrol.com) draws a flat splash of the paint beside its container. The same
+  # pictures are where the archive's own Humbrol colours came from (2026-12-23: median distance 1). A
+  # number means one colour in every range, but each range has its own picture. White is drawn in a pale
+  # grey, to show on a white page, so the guard leaves it out and data/paints/overrides.yaml states it.
+  # The washes are photographed through their glass and have no splash.
+  rps: 1.5
+  charts:
+    - id: droppers
+      type: item-image
+      useCatalogImages: true
+      setPrefix: 'Humbrol Acrylics - '
+      region: { x0: 0.34, y0: 0.45, x1: 0.44, y1: 0.62 }
+    - id: pots
+      type: item-image
+      useCatalogImages: true
+      setPrefix: Humbrol Acrylics (Pot)
+      # Hemp's picture is bright yellow. The dropper of the same number is the grey beige of the name.
+      skipCodes: ['168']
+      region: { x0: 0.50, y0: 0.28, x1: 0.60, y1: 0.46 }
+    - id: tinlets
+      type: item-image
+      useCatalogImages: true
+      setPrefix: 'Humbrol Enamels - '
+      region: { x0: 0.42, y0: 0.32, x1: 0.62, y1: 0.50 }
+    - id: tins-50ml
+      type: item-image
+      useCatalogImages: true
+      setPrefix: Humbrol Enamels (50 ml)
+      region: { x0: 0.46, y0: 0.24, x1: 0.64, y1: 0.42 }
+    # A cloud of spray, solid in its middle. Black Matt, Wine and Polished Aluminium have a picture of the
+    # can alone.
+    - id: cans
+      type: item-image
+      useCatalogImages: true
+      setPrefix: Humbrol Aerosol Sprays
+      skipCodes: [S33, S73, S27002]
+      region: { x0: 0.50, y0: 0.33, x1: 0.60, y1: 0.45 }
+    # The powder seen through its jar, between the lid and the label.
+    - id: powder-jars
+      type: item-image
+      useCatalogImages: true
+      setPrefix: Humbrol Weathering Powders
+      region: { x0: 0.38, y0: 0.405, x1: 0.52, y1: 0.435 }
 tamiya:
   # The maker's lists draw every paint of a colour range as a flat hexagon, the same one for every size
   # the colour is sold in. They are where the archive's own Tamiya colours came from (2026-12-23: median

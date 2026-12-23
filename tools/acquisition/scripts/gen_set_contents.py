@@ -55,6 +55,7 @@ from warhub_acquisition.yamlio import dump_yaml  # noqa: E402
 # tests/test_set_contents.py fails on it.
 MANUFACTURER_BRANDS = {
     "reaper": ["reaper"],
+    "hornby-hobbies": ["humbrol"],
     # AK Interactive's "Quick Gen" boxes, resold; some of Warlord's own rows carry an Army Painter code.
     "warlord-games": ["army-painter", "ak-interactive"],
     "ak-interactive": ["ak-interactive"],
@@ -95,14 +96,16 @@ def paints_for_ref(catalogs: list[Catalog], code: str) -> list[tuple[Catalog, di
     """Every paint of these brands that `code` names: 0, 1 or several.
 
     As printed, else without leading zeros: Reaper's site prints `09412` for the paint filed as `9412`.
-    No zero after a letter prefix is dropped, since AK really has both shapes (AK012).
+    No zero after a letter prefix is dropped, since AK really has both shapes (AK012). Else the article
+    number a paint is sold under: Humbrol's 11 is a pot, a dropper and a tin, and DB0011 is the dropper.
     tests/test_repo_data.py asks this same function whether a correction in set-refs.yaml lands.
     """
     return [
         (catalog, paint)
         for catalog in catalogs
         for paint in (catalog.paints_for_code(code)
-                      or catalog.paints_for_code(code.lstrip("0") or code))
+                      or catalog.paints_for_code(code.lstrip("0") or code)
+                      or catalog.paints_for_sku(code))
     ]
 
 
