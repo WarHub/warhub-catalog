@@ -9629,11 +9629,8 @@ products:
     productCode: SFIK-KDR210
     sku: SFIK-KDR210
     ean: '5060453699959'
-    eanConfidence: conflicted
-    additionalEans:
-      - '5061060704463'
-    additionalCodes:
-      - SFIK-KDR386
+    eanConfidence: confirmed
+    supersededBy: steamforged-games/SFIK-KDR386
     gameSystems:
       - warmachine
     faction: old-umbrey
@@ -9641,8 +9638,7 @@ products:
     settings:
       - iron-kingdoms
     settingsBasis: derived
-    category: miniatures
-    categoryBasis: mapped
+    categoryBasis: unknown
     packaging: single
     status: current
     availability: in_stock
@@ -9664,9 +9660,7 @@ products:
     evidence:
       - legacy-catalog:steamforged-games/warmachine/old-umbrey/warmachine-khador-old-umbrey-battlegroup-box
       - mfr-steamforged:warmachine-khador-old-umbrey-battlegroup-box
-      - mfr-warmachine:warmachine-khador-old-umbrey-battlegroup-box
       - ret-gamenerdz:/warmachine-khador-old-umbrey-battlegroup-box-set
-      - ret-gamenerdz:/warmachine-khador-old-umbrey-battlegroup-box-set-revised
   - id: steamforged-games/SFIK-KDR221
     name: 'Warmachine: Khador SKS-6 Command Cadre (HIPS)'
     manufacturer: steamforged-games
@@ -10563,6 +10557,32 @@ products:
       - legacy-catalog:steamforged-games/warmachine/old-umbrey/warmachine-old-umbrey-ursine-apex
       - mfr-steamforged:warmachine-old-umbrey-ursine-apex
       - mfr-warmachine:warmachine-old-umbrey-ursine-apex
+  - id: steamforged-games/SFIK-KDR386
+    name: 'Warmachine: Khador Old Umbrey Battlegroup Box'
+    manufacturer: steamforged-games
+    productCode: SFIK-KDR386
+    sku: SFIK-KDR386
+    ean: '5061060704463'
+    eanConfidence: provisional
+    supersedes:
+      - steamforged-games/SFIK-KDR210
+    gameSystems:
+      - warmachine
+    gameSystemsBasis: mapped
+    settings:
+      - iron-kingdoms
+    settingsBasis: derived
+    category: miniatures
+    categoryBasis: mapped
+    status: current
+    availability: in_stock
+    firstSeen: '2026-08-12'
+    priceUsd: 69.99
+    url: https://warmachine.gg/products/warmachine-khador-old-umbrey-battlegroup-box
+    imageUrl: https://cdn.shopify.com/s/files/1/0609/0863/4169/files/Warmachine-Khador-ProductShot-2000x2000-BattlegroupBoxGroup.png?v=1777554945
+    evidence:
+      - mfr-warmachine:warmachine-khador-old-umbrey-battlegroup-box
+      - ret-gamenerdz:/warmachine-khador-old-umbrey-battlegroup-box-set-revised
   - id: steamforged-games/SFIK-KDR389
     name: 'Warmachine: Old Umbrey Lupine Shifted Variant'
     manufacturer: steamforged-games

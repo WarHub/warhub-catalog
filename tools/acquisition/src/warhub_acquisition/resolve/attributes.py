@@ -6,6 +6,7 @@ from warhub_acquisition.taxonomy import Settings
 from warhub_acquisition.models.descriptor import KIND_PRIORITY
 from warhub_acquisition.models.observation import Observation
 from warhub_acquisition.resolve.corroborate import EanResolution
+from warhub_acquisition.resolve.listings import is_gift_copy
 from warhub_acquisition.resolve.set_refs import (
     content_skus_from_case_sku,
     content_skus_from_description,
@@ -50,10 +51,15 @@ def resolve_attributes(
     # source kind they must lose to the surviving code's observations -- otherwise a still-live
     # old-packaging manufacturer page could pin a stale price over the current one. This does NOT
     # touch the curated>manufacturer>retailer>archive kind ladder: it only breaks ties WITHIN a
-    # kind, and is a no-op for the single-code majority (no member is superseded there).
+    # kind, and is a no-op for the single-code majority (no member is superseded there). A
+    # promotion's copy of a listing loses the same way (resolve/listings.py).
     ordered = sorted(
         members,
-        key=lambda m: (KIND_PRIORITY.get(kinds.get(m.source_id, "barcode-db"), 9), m.key in superseded, m.key),
+        key=lambda m: (
+            KIND_PRIORITY.get(kinds.get(m.source_id, "barcode-db"), 9),
+            m.key in superseded or is_gift_copy(m.key),
+            m.key,
+        ),
     )
     # `sku` is the only direct field that IDENTIFIES this product rather than describing it, so it
     # is the only one a member may be disqualified from supplying. An observation re-homed onto the

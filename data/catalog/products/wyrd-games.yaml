@@ -2132,9 +2132,7 @@ products:
     productCode: WYR11618
     sku: WYR11618
     ean: '0813856019665'
-    eanConfidence: conflicted
-    additionalEans:
-      - '0813856019818'
+    eanConfidence: confirmed
     gameSystems:
       - malifaux
     faction: general
@@ -2161,7 +2159,6 @@ products:
       - legacy-catalog:wyrd-games/malifaux/general/vagrantsong-game-of-life-and-death-poker-deck
       - mfr-wyrd-store:game-of-life-and-death
       - mfr-wyrd-store:game-of-life-and-death-sca_clone_freegift
-      - mfr-wyrd-store:random-waldo-keychain-promotional-gift-sca_clone_freegift
   - id: wyrd-games/WYR11624
     name: 'Vagrantsong: BOO! Bandana'
     manufacturer: wyrd-games
@@ -3483,10 +3480,8 @@ products:
     manufacturer: wyrd-games
     productCode: WYR2049
     sku: WYR2049
-    ean: '0812152034051'
-    eanConfidence: confirmed
-    additionalEans:
-      - '0813856013274'
+    ean: '0813856013274'
+    eanConfidence: provisional
     gameSystems:
       - malifaux
     faction: general
@@ -3510,8 +3505,6 @@ products:
     evidence:
       - legacy-catalog:wyrd-games/malifaux/general/malifaux-classics-crooligans-3-pack
       - mfr-wyrd-store:malifaux-classics-crooligans-3-pack
-      - mfr-wyrd-store:malifaux-fourth-edition-limited-edition-miss-tique-alternative-carlos-vasquez
-      - mfr-wyrd-store:malifaux-fourth-edition-limited-edition-miss-tique-alternative-carlos-vasquez-sca_clone_freegift
       - ret-gamenerdz:/malifaux-resurrectionists-crooligans
   - id: wyrd-games/WYR2050
     name: 'Malifaux Classics: Rogue Necromancy'
@@ -4086,6 +4079,28 @@ products:
     imageUrl: https://cdn.shopify.com/s/files/1/0825/4481/products/WYR21032-DarkCarnival_NightmareBox_FRONT.png?v=1606247266
     evidence:
       - mfr-wyrd-store:nightmare-edition-dark-carnival
+  - id: wyrd-games/WYR21331LE
+    name: Limited Edition - Miss Feasance - Alternative Seamus
+    manufacturer: wyrd-games
+    productCode: WYR21331LE
+    sku: WYR21331 LE
+    gameSystems:
+      - malifaux
+    faction: resurrectionists
+    gameSystemsBasis: classified
+    settings:
+      - malifaux
+    settingsBasis: derived
+    category: miniatures
+    categoryBasis: code
+    status: current
+    availability: in_stock
+    firstSeen: '2026-07-13'
+    priceUsd: 25.0
+    url: https://giveusyourmoneypleasethankyou-wyrd.com/products/miss-feasance
+    imageUrl: https://cdn.shopify.com/s/files/1/0825/4481/products/2021_NGPW-Event_Graphic_MissFeasance.png?v=1713282580
+    evidence:
+      - mfr-wyrd-store:miss-feasance
   - id: wyrd-games/WYR21336
     name: 'Malifaux Third Edition: Limited Edition - Swine Cursed'
     manufacturer: wyrd-games
@@ -4334,8 +4349,6 @@ products:
     manufacturer: wyrd-games
     productCode: WYR21358
     sku: WYR21358
-    ean: '0813856015957'
-    eanConfidence: confirmed
     gameSystems:
       - malifaux
     faction: resurrectionists
@@ -4353,7 +4366,6 @@ products:
     imageUrl: https://cdn.shopify.com/s/files/1/0825/4481/products/EasterSale_Webstore_Graphic_Draugr-Alt.png?v=1649690367
     evidence:
       - mfr-wyrd-store:copy-of-limited-edition-draugr
-      - mfr-wyrd-store:malifaux-fourth-edition-limited-edition-miss-anne-thrope-alternative-ruffian
   - id: wyrd-games/WYR21359
     name: 'Malifaux Third Edition: Limited Edition - Alternative Lazarus'
     manufacturer: wyrd-games
@@ -5505,6 +5517,8 @@ products:
     sku: WYR21507
     ean: '0813856019436'
     eanConfidence: confirmed
+    additionalCodes:
+      - WYR21307LNE
     gameSystems:
       - malifaux
     gameSystemsBasis: mapped
@@ -5543,23 +5557,6 @@ products:
     imageUrl: https://cdn.shopify.com/s/files/1/0825/4481/products/Webstore_Graphic_Alt-DeathMarshal-MissTerious.png?v=1669224641
     evidence:
       - mfr-wyrd-store:malifaux-fourth-edition-limited-edition-miss-terious-alternative-death-marshal
-  - id: wyrd-games/WYR21510
-    name: '» Malifaux Fourth Edition: Nightmare Edition - Dark Carnival Coryphée (100% off)'
-    manufacturer: wyrd-games
-    productCode: WYR21510
-    sku: WYR21510
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
-    category: miniatures
-    categoryBasis: code
-    status: current
-    availability: out_of_stock
-    firstSeen: '2026-11-25'
-    priceUsd: 0.0
-    url: https://giveusyourmoneypleasethankyou-wyrd.com/products/malifaux-fourth-edition-nightmare-edition-dark-carnival-coryphee-sca_clone_freegift
-    imageUrl: https://cdn.shopify.com/s/files/1/0825/4481/files/2026_BF-Event_Graphic_Coryphee-Nightmare.png?v=1795535265
-    evidence:
-      - mfr-wyrd-store:malifaux-fourth-edition-nightmare-edition-dark-carnival-coryphee-sca_clone_freegift
   - id: wyrd-games/WYR21511
     name: 'Malifaux Fourth Edition: Nightmare Edition - Dark Carnival Coryphée'
     manufacturer: wyrd-games
@@ -5581,6 +5578,7 @@ products:
     imageUrl: https://cdn.shopify.com/s/files/1/0825/4481/products/DarkCarnivalCoryphee_FRONT.png?v=1606247531
     evidence:
       - mfr-wyrd-store:malifaux-fourth-edition-nightmare-edition-dark-carnival-coryphee
+      - mfr-wyrd-store:malifaux-fourth-edition-nightmare-edition-dark-carnival-coryphee-sca_clone_freegift
   - id: wyrd-games/WYR21512
     name: 'Malifaux Fourth Edition: Nightmare Edition - Brine and Bones - Mary Bonnet (Molly)'
     manufacturer: wyrd-games
@@ -5621,14 +5619,14 @@ products:
     categoryBasis: code
     status: current
     availability: out_of_stock
-    firstSeen: '2026-07-13'
+    firstSeen: '2026-11-25'
     priceUsd: 35.0
     url: https://giveusyourmoneypleasethankyou-wyrd.com/products/malifaux-fourth-edition-nightmare-edition-salty-seadevil-alternative-rogue-necromancy
     imageUrl: https://cdn.shopify.com/s/files/1/0825/4481/files/2026-Easter-Event_Graphic_Salty-Seadevil.png?v=1775058052
     evidence:
+      - mfr-wyrd-store:m4e-salty-seadevil-promotional-gift-sca_clone_freegift
       - mfr-wyrd-store:malifaux-fourth-edition-nightmare-edition-salty-seadevil-alternative-rogue-necromancy
       - mfr-wyrd-store:malifaux-fourth-edition-nightmare-edition-salty-seadevil-alternative-rogue-necromancy-sca_clone_freegift
-      - mfr-wyrd-store:miss-feasance
   - id: wyrd-games/WYR21514
     name: 'Malifaux Fourth Edition: Limited Edition Bah Humbug Waldo 2019'
     manufacturer: wyrd-games
@@ -5715,6 +5713,29 @@ products:
     imageUrl: https://cdn.shopify.com/s/files/1/0825/4481/products/2021_NGPW-Event_Graphic_Kaeris-Alt.png?v=1637348341
     evidence:
       - mfr-wyrd-store:malifaux-fourth-edition-limited-edition-kaeris
+  - id: wyrd-games/WYR21520
+    name: 'Malifaux Fourth Edition: Limited Edition - Miss Anne Thrope - Alternative Ruffian'
+    manufacturer: wyrd-games
+    productCode: WYR21520
+    sku: WYR21520
+    ean: '0813856015957'
+    eanConfidence: confirmed
+    gameSystems:
+      - malifaux
+    gameSystemsBasis: mapped
+    settings:
+      - malifaux
+    settingsBasis: derived
+    category: miniatures
+    categoryBasis: code
+    status: current
+    availability: in_stock
+    firstSeen: '2026-11-25'
+    priceUsd: 25.0
+    url: https://giveusyourmoneypleasethankyou-wyrd.com/products/malifaux-fourth-edition-limited-edition-miss-anne-thrope-alternative-ruffian
+    imageUrl: https://cdn.shopify.com/s/files/1/0825/4481/products/2021_NGPW-Event_Graphic_MissAnneThrope.png?v=1637348547
+    evidence:
+      - mfr-wyrd-store:malifaux-fourth-edition-limited-edition-miss-anne-thrope-alternative-ruffian
   - id: wyrd-games/WYR21521
     name: 'Malifaux Fourth Edition: Limited Edition - Sparkle Steed'
     manufacturer: wyrd-games
@@ -5912,6 +5933,31 @@ products:
     imageUrl: https://cdn.shopify.com/s/files/1/0825/4481/products/2021_NGPW-Event_Graphic_BahHumRug.png?v=1637606787
     evidence:
       - mfr-wyrd-store:limited-edition-bah-hum-rug-waldo-2021-copy
+  - id: wyrd-games/WYR21530
+    name: 'Malifaux Fourth Edition: Limited Edition - Miss Tique - Alternative Carlos Vasquez'
+    manufacturer: wyrd-games
+    productCode: WYR21530
+    sku: WYR21530
+    ean: '0812152034051'
+    eanConfidence: confirmed
+    gameSystems:
+      - malifaux
+    gameSystemsBasis: mapped
+    settings:
+      - malifaux
+    settingsBasis: derived
+    category: miniatures
+    categoryBasis: code
+    status: current
+    availability: out_of_stock
+    firstSeen: '2026-11-25'
+    priceUsd: 25.0
+    url: https://giveusyourmoneypleasethankyou-wyrd.com/products/malifaux-fourth-edition-limited-edition-miss-tique-alternative-carlos-vasquez
+    imageUrl: https://cdn.shopify.com/s/files/1/0825/4481/products/Webstore_GenCon2022_MissModel_Graphic.png?v=1659027604
+    evidence:
+      - mfr-wyrd-store:m4e-miss-tique-promotional-gift-sca_clone_freegift
+      - mfr-wyrd-store:malifaux-fourth-edition-limited-edition-miss-tique-alternative-carlos-vasquez
+      - mfr-wyrd-store:malifaux-fourth-edition-limited-edition-miss-tique-alternative-carlos-vasquez-sca_clone_freegift
   - id: wyrd-games/WYR21531
     name: 'Malifaux Fourth Edition: Limited Edition - Snow Much Mayhem Waldo 2022'
     manufacturer: wyrd-games
@@ -6082,6 +6128,7 @@ products:
     url: https://giveusyourmoneypleasethankyou-wyrd.com/products/malifaux-fourth-edition-limited-edition-alternative-pale-rider
     imageUrl: https://cdn.shopify.com/s/files/1/0825/4481/files/2023_BF-Event_Graphic_Alt-PaleRider.png?v=1700584372
     evidence:
+      - mfr-wyrd-store:m4e-alternative-pale-rider-promotional-gift-sca_clone_freegift
       - mfr-wyrd-store:malifaux-fourth-edition-limited-edition-alternative-pale-rider
       - mfr-wyrd-store:malifaux-fourth-edition-limited-edition-alternative-pale-rider-sca_clone_freegift
   - id: wyrd-games/WYR21539
@@ -6322,7 +6369,7 @@ products:
     evidence:
       - mfr-wyrd-store:malifaux-fourth-edition-limited-edition-miss-tified-alternative-mctavish
   - id: wyrd-games/WYR21562A
-    name: '» Malifaux Fourth Edition: Alternative Mr. Graves (Promotional Gift) (100% off)'
+    name: 'Malifaux Fourth Edition: Alternative Mr. Graves (Promotional Gift)'
     manufacturer: wyrd-games
     productCode: WYR21562A
     sku: WYR21562a
@@ -6333,13 +6380,12 @@ products:
     status: current
     availability: in_stock
     firstSeen: '2026-11-25'
-    priceUsd: 0.0
     url: https://giveusyourmoneypleasethankyou-wyrd.com/products/m4e-alternative-graves-promotional-gift-sca_clone_freegift
     imageUrl: https://cdn.shopify.com/s/files/1/0825/4481/files/2026-BF-Event-Graphic-Mr-Graves-Alt.png?v=1795452445
     evidence:
       - mfr-wyrd-store:m4e-alternative-graves-promotional-gift-sca_clone_freegift
   - id: wyrd-games/WYR21562B
-    name: '» Malifaux Fourth Edition: Alternative Mr. Tannen (Promotional Gift) (100% off)'
+    name: 'Malifaux Fourth Edition: Alternative Mr. Tannen (Promotional Gift)'
     manufacturer: wyrd-games
     productCode: WYR21562B
     sku: WYR21562b
@@ -6350,13 +6396,12 @@ products:
     status: current
     availability: in_stock
     firstSeen: '2026-11-25'
-    priceUsd: 0.0
     url: https://giveusyourmoneypleasethankyou-wyrd.com/products/m4e-alternative-tannen-promotional-gift-sca_clone_freegift
     imageUrl: https://cdn.shopify.com/s/files/1/0825/4481/files/2026-BF-Event-Graphic-Mr-Tannen-Alt.png?v=1795452450
     evidence:
       - mfr-wyrd-store:m4e-alternative-tannen-promotional-gift-sca_clone_freegift
   - id: wyrd-games/WYR21563
-    name: '» Malifaux Fourth Edition: Alternative Rogue Necromancy (Promotional Gift) (100% off)'
+    name: 'Malifaux Fourth Edition: Alternative Rogue Necromancy (Promotional Gift)'
     manufacturer: wyrd-games
     productCode: WYR21563
     sku: WYR21563
@@ -6367,13 +6412,12 @@ products:
     status: current
     availability: in_stock
     firstSeen: '2026-11-25'
-    priceUsd: 0.0
     url: https://giveusyourmoneypleasethankyou-wyrd.com/products/malifaux-fourth-edition-alternative-rogue-necromancy-promotional-gift-sca_clone_freegift
     imageUrl: https://cdn.shopify.com/s/files/1/0825/4481/files/2026-BF-Event-Graphic-Rogue-Necromancy-Alt.png?v=1795452454
     evidence:
       - mfr-wyrd-store:malifaux-fourth-edition-alternative-rogue-necromancy-promotional-gift-sca_clone_freegift
   - id: wyrd-games/WYR21564
-    name: '» Malifaux Fourth Edition: Alternative Lenny Jones (Promotional Gift) (100% off)'
+    name: 'Malifaux Fourth Edition: Alternative Lenny Jones (Promotional Gift)'
     manufacturer: wyrd-games
     productCode: WYR21564
     sku: WYR21564
@@ -6384,7 +6428,6 @@ products:
     status: current
     availability: in_stock
     firstSeen: '2026-11-25'
-    priceUsd: 0.0
     url: https://giveusyourmoneypleasethankyou-wyrd.com/products/m4e-alternative-lenny-jones-promotional-gift-sca_clone_freegift
     imageUrl: https://cdn.shopify.com/s/files/1/0825/4481/files/2026-BF-Event-Graphic-Lenny-Alt.png?v=1795452441
     evidence:
@@ -21400,6 +21443,9 @@ products:
     sku: WYR24507
     ean: '0812152035386'
     eanConfidence: confirmed
+    additionalCodes:
+      - WYR24508
+      - WYR24602
     gameSystems:
       - malifaux
     faction: outcasts
@@ -21413,7 +21459,9 @@ products:
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
+    priceGbp: 47.31
     priceUsd: 62.5
+    priceCad: 62.0
     url: https://giveusyourmoneypleasethankyou-wyrd.com/products/malifaux-fourth-edition-captain-zipp-dread-pirate
     imageUrl: https://cdn.shopify.com/s/files/1/0825/4481/files/WYR24602_Zipp-Dread-Pirate_Front.png?v=1753709420
     description: |-
@@ -21438,28 +21486,6 @@ products:
       - legacy-catalog:wyrd-games/malifaux/outcasts/malifaux-fourth-edition-captain-zipp-dread-pirate
       - mfr-wyrd-store:malifaux-fourth-edition-captain-zipp-dread-pirate
       - ret-gamenerdz:/malifaux-4e-captain-zipp-dread-pirate
-  - id: wyrd-games/WYR24508
-    name: Captain Zipp, Dread Pirate - 4th Edition - Malifaux
-    manufacturer: wyrd-games
-    productCode: WYR24508
-    sku: WYR24508
-    gameSystems:
-      - malifaux
-    faction: bayou
-    gameSystemsBasis: classified
-    settings:
-      - malifaux
-    settingsBasis: derived
-    category: miniatures
-    categoryBasis: mapped
-    status: current
-    availability: in_stock
-    firstSeen: '2026-07-13'
-    priceGbp: 47.31
-    priceCad: 62.0
-    url: https://www.goblingaming.co.uk/products/captain-zipp-dread-pirate-4th-edition-bayou
-    imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/WYR24508_cover_65e3.avif?v=1753881392
-    evidence:
       - ret-goblingaming:captain-zipp-dread-pirate-4th-edition-bayou
       - ret-tistaminis:malifaux-outcasts-captain-zipp-dread-pirate
   - id: wyrd-games/WYR24512
@@ -28768,22 +28794,6 @@ products:
     imageUrl: https://cdn.shopify.com/s/files/1/0825/4481/products/Outcast-Shirt.jpg?v=1602513558
     evidence:
       - mfr-wyrd-store:outcast-t-shirt
-  - id: wyrd-games/malifaux-fourth-edition-alternative-pale-rider-promotional-gift-100-off
-    name: '» Malifaux Fourth Edition: Alternative Pale Rider (Promotional Gift) (100% off)'
-    manufacturer: wyrd-games
-    sku: WYR21538-GIFT
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
-    category: miniatures
-    categoryBasis: code
-    status: current
-    availability: out_of_stock
-    firstSeen: '2026-12-07'
-    priceUsd: 0.0
-    url: https://giveusyourmoneypleasethankyou-wyrd.com/products/m4e-alternative-pale-rider-promotional-gift-sca_clone_freegift
-    imageUrl: https://cdn.shopify.com/s/files/1/0825/4481/files/2023_BF-Event_Graphic_Alt-PaleRider.png?v=1700584372
-    evidence:
-      - mfr-wyrd-store:m4e-alternative-pale-rider-promotional-gift-sca_clone_freegift
   - id: wyrd-games/malifaux-fourth-edition-crumb-special-order
     name: 'Malifaux Fourth Edition: Crumb, Special Order'
     manufacturer: wyrd-games
@@ -28804,8 +28814,8 @@ products:
     imageUrl: https://cdn.shopify.com/s/files/1/0825/4481/files/malifaux-fourth-edition-crumb-character-art.png?v=1785160437
     evidence:
       - mfr-wyrd-store:malifaux-fourth-edition-crumb-special-order
-  - id: wyrd-games/malifaux-fourth-edition-dark-carnival-coryphee-original-plastic-promotional-gift-100-off
-    name: '» Malifaux Fourth Edition: Dark Carnival Coryphée, Original Plastic (Promotional Gift) (100% off)'
+  - id: wyrd-games/malifaux-fourth-edition-dark-carnival-coryphee-original-plastic-promotional-gift
+    name: 'Malifaux Fourth Edition: Dark Carnival Coryphée, Original Plastic (Promotional Gift)'
     manufacturer: wyrd-games
     sku: WYR21511-GIFT
     gameSystemsBasis: unknown
@@ -28815,43 +28825,10 @@ products:
     status: current
     availability: out_of_stock
     firstSeen: '2026-12-07'
-    priceUsd: 0.0
     url: https://giveusyourmoneypleasethankyou-wyrd.com/products/m4e-dark-carnival-coryphee-original-promotional-gift-sca_clone_freegift
     imageUrl: https://cdn.shopify.com/s/files/1/0825/4481/files/2026_BF-Event_Graphic_Coryphee-Nightmare.png?v=1795535265
     evidence:
       - mfr-wyrd-store:m4e-dark-carnival-coryphee-original-promotional-gift-sca_clone_freegift
-  - id: wyrd-games/malifaux-fourth-edition-miss-tique-alternative-carlos-vasquez-promotional-gift-100-off
-    name: '» Malifaux Fourth Edition: Miss Tique, Alternative Carlos Vasquez (Promotional Gift) (100% off)'
-    manufacturer: wyrd-games
-    sku: WYR21530-GIFT
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
-    category: miniatures
-    categoryBasis: code
-    status: current
-    availability: out_of_stock
-    firstSeen: '2026-12-07'
-    priceUsd: 0.0
-    url: https://giveusyourmoneypleasethankyou-wyrd.com/products/m4e-miss-tique-promotional-gift-sca_clone_freegift
-    imageUrl: https://cdn.shopify.com/s/files/1/0825/4481/products/Webstore_GenCon2022_MissModel_Graphic.png?v=1659027604
-    evidence:
-      - mfr-wyrd-store:m4e-miss-tique-promotional-gift-sca_clone_freegift
-  - id: wyrd-games/malifaux-fourth-edition-salty-seadevil-alternative-rogue-necromancy-promotional-gift-100-off
-    name: '» Malifaux Fourth Edition: Salty Seadevil, Alternative Rogue Necromancy (Promotional Gift) (100% off)'
-    manufacturer: wyrd-games
-    sku: WYR21513-GIFT
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
-    category: miniatures
-    categoryBasis: code
-    status: current
-    availability: out_of_stock
-    firstSeen: '2026-12-07'
-    priceUsd: 0.0
-    url: https://giveusyourmoneypleasethankyou-wyrd.com/products/m4e-salty-seadevil-promotional-gift-sca_clone_freegift
-    imageUrl: https://cdn.shopify.com/s/files/1/0825/4481/files/2026-Easter-Event_Graphic_Salty-Seadevil.png?v=1775058052
-    evidence:
-      - mfr-wyrd-store:m4e-salty-seadevil-promotional-gift-sca_clone_freegift
   - id: wyrd-games/malifaux-fourth-edition-the-brass-bull-special-order
     name: 'Malifaux Fourth Edition: The Brass Bull, Special Order'
     manufacturer: wyrd-games
@@ -29194,8 +29171,8 @@ products:
       | Chest | 34-36 | 38-40 | 42-44 | 46-48 | 50-52 | 54-56 |
     evidence:
       - legacy-catalog:wyrd-games/malifaux/outcasts/outcast-t-shirt
-  - id: wyrd-games/random-holiday-waldo-wholesale-gift-100-off
-    name: » Random Holiday Waldo (Wholesale Gift) (100% off)
+  - id: wyrd-games/random-holiday-waldo-wholesale-gift
+    name: Random Holiday Waldo (Wholesale Gift)
     manufacturer: wyrd-games
     sku: WH-HOLIDAY-WALDO-RANDOM
     gameSystemsBasis: unknown
@@ -29204,10 +29181,24 @@ products:
     status: current
     availability: in_stock
     firstSeen: '2026-11-27'
-    priceUsd: 0.0
     url: https://giveusyourmoneypleasethankyou-wyrd.com/products/random-holiday-waldo-wholesale-gift-sca_clone_freegift
     evidence:
       - mfr-wyrd-store:random-holiday-waldo-wholesale-gift-sca_clone_freegift
+  - id: wyrd-games/random-waldo-keychain-promotional-gift
+    name: Random Waldo Keychain (Promotional Gift)
+    manufacturer: wyrd-games
+    ean: '0813856019818'
+    eanConfidence: confirmed
+    gameSystemsBasis: unknown
+    settingsBasis: unknown
+    categoryBasis: unknown
+    status: current
+    availability: in_stock
+    firstSeen: '2026-11-25'
+    url: https://giveusyourmoneypleasethankyou-wyrd.com/products/random-waldo-keychain-promotional-gift-sca_clone_freegift
+    imageUrl: https://cdn.shopify.com/s/files/1/0825/4481/files/WYR90601_CursedKeychain_Rhukus.jpg?v=1690814884
+    evidence:
+      - mfr-wyrd-store:random-waldo-keychain-promotional-gift-sca_clone_freegift
   - id: wyrd-games/reduce-reuse-recycle-t-shirt
     name: Reduce Reuse Recycle T-Shirt
     manufacturer: wyrd-games
@@ -30332,19 +30323,6 @@ products:
     imageUrl: https://cdn.shopify.com/s/files/1/0825/4481/files/2025_BF-Event_Graphic_DC.png?v=1764110073
     evidence:
       - mfr-wyrd-store:vagrantsong-limited-edition-dc-miniature
-  - id: wyrd-games/vagrantsong-limited-edition-dc-miniature-100-off
-    name: '» Vagrantsong: Limited Edition DC Miniature (100% off)'
-    manufacturer: wyrd-games
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
-    categoryBasis: unknown
-    status: current
-    availability: in_stock
-    firstSeen: '2026-11-25'
-    priceUsd: 0.0
-    url: https://giveusyourmoneypleasethankyou-wyrd.com/products/vagrantsong-limited-edition-dc-miniature-sca_clone_freegift
-    imageUrl: https://cdn.shopify.com/s/files/1/0825/4481/files/2025_BF-Event_Graphic_DC.png?v=1764110073
-    evidence:
       - mfr-wyrd-store:vagrantsong-limited-edition-dc-miniature-sca_clone_freegift
   - id: wyrd-games/vagrantsong-logo-mens-classic-t-shirt
     name: 'Vagrantsong: Logo Men’s Classic T-Shirt'
