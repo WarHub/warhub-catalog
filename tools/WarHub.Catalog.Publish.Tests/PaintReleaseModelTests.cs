@@ -4,11 +4,10 @@ using WarHub.Catalog.Publish;
 namespace WarHub.Catalog.Publish.Tests;
 
 /// <summary>
-/// What the publisher refuses in the paint release model (#252): a lineage link that names no
-/// paint, several paints or the record itself; two directions that disagree; a SKU barcode no
-/// barcode lookup would find; a gradient that is not one; and a brand lifecycle that does not hold
-/// together. Each one fails the build instead of publishing a guess. The fixture-wide happy path
-/// is in <see cref="PublishTests"/>.
+/// What the publisher refuses in the paint release model (#252): a lineage link that is not the id
+/// of another paint; two directions that disagree; a SKU barcode no barcode lookup would find; a
+/// gradient that is not one; and a brand lifecycle that does not hold together. Each one fails the
+/// build instead of publishing a guess. The fixture-wide happy path is in <see cref="PublishTests"/>.
 /// </summary>
 public sealed class PaintReleaseModelTests
 {
@@ -56,13 +55,13 @@ public sealed class PaintReleaseModelTests
     // ---- lineage --------------------------------------------------------------------------
 
     [Fact]
-    public void A_cross_brand_pair_and_a_transitional_same_brand_pair_both_publish_as_ids()
+    public void A_cross_brand_pair_and_a_same_brand_pair_both_publish()
     {
         PaintYaml technical = Paint("citadel-colour/hexwraith-flame", "Hexwraith Flame", "Technical");
-        technical.SupersededBy = "Hexwraith Flame|Contrast";           // transitional form
+        technical.SupersededBy = "citadel-colour/hexwraith-flame-contrast";
         PaintYaml contrast = Paint("citadel-colour/hexwraith-flame-contrast", "Hexwraith Flame", "Contrast");
-        contrast.Supersedes = ["Hexwraith Flame|Technical"];
-        contrast.SupersededBy = "warhammer-colour/hexwraith-flame";     // an id, across brands
+        contrast.Supersedes = ["citadel-colour/hexwraith-flame"];
+        contrast.SupersededBy = "warhammer-colour/hexwraith-flame";     // across brands
         PaintYaml relabel = Paint("warhammer-colour/hexwraith-flame", "Hexwraith Flame", "Contrast");
         relabel.Supersedes = ["citadel-colour/hexwraith-flame-contrast"];
 
@@ -78,7 +77,6 @@ public sealed class PaintReleaseModelTests
 
     [Theory]
     [InlineData("warhammer-colour/nothing", "lineage id 'warhammer-colour/nothing' names no paint")]
-    [InlineData("Nothing At All|Contrast", "lineage 'Nothing At All|Contrast' names no paint in 'citadel-colour'")]
     [InlineData("citadel-colour/ghost-ash", "names the record itself")]
     public void A_lineage_link_that_names_no_other_paint_fails_the_build(string successor, string expected)
     {
@@ -94,18 +92,19 @@ public sealed class PaintReleaseModelTests
     }
 
     [Fact]
-    public void An_ambiguous_transitional_key_fails_the_build()
+    public void A_pair_that_names_each_other_by_name_and_set_fails_the_build()
     {
-        // `{Name}|{Set}` omits code and hex, so two variants of one colour share it.
-        PaintYaml successor = Paint("vallejo/grey", "Grey", "Model Color", code: "70.001");
-        successor.Supersedes = ["Old Grey|Model Color"];
+        // `{Name}|{Set}` is how overrides.yaml may name a successor. The paint tool resolves it, so
+        // an archive holds ids only, and here it is a broken link even where it names one paint.
         PaintYaml old = Paint("vallejo/old-grey", "Old Grey", "Model Color", code: "70.002");
         old.SupersededBy = "Grey|Model Color";
-        PaintYaml twin = Paint("vallejo/grey-70-003", "Grey", "Model Color", code: "70.003");
+        PaintYaml successor = Paint("vallejo/grey", "Grey", "Model Color", code: "70.001");
+        successor.Supersedes = ["Old Grey|Model Color"];
 
-        InvalidOperationException ex = Refused(Brand("vallejo", successor, old, twin));
+        InvalidOperationException ex = Refused(Brand("vallejo", successor, old));
 
-        Assert.Contains("lineage 'Grey|Model Color' names more than one paint in 'vallejo'; name it by id", ex.Message);
+        Assert.Contains("'Old Grey' [Model Color] 70.002: lineage id 'Grey|Model Color' names no paint", ex.Message);
+        Assert.Contains("'Grey' [Model Color] 70.001: lineage id 'Old Grey|Model Color' names no paint", ex.Message);
     }
 
     [Fact]

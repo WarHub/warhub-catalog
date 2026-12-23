@@ -281,7 +281,7 @@ public class BrandArchiveWriterTests
         PaintRecord source = R("Hexwraith Flame", set: "Contrast", code: "99189960060", ean: null) with
         {
             AdditionalEans = ["5011921175291", "5011921175383"],
-            Supersedes = ["Hexwraith Flame|Technical"],
+            Supersedes = ["citadel-colour/hexwraith-flame-technical"],
             SupersededBy = null,
             PriceGbp = 3.30m,
             PriceCad = 7.25m,
@@ -290,7 +290,7 @@ public class BrandArchiveWriterTests
         {
             Brand = "Citadel",
             BrandSlug = "citadel-colour",
-            Paints = [source, R("Old Pot", set: "Technical", code: null) with { SupersededBy = "Hexwraith Flame|Contrast" }],
+            Paints = [source, R("Old Pot", set: "Technical", code: null) with { SupersededBy = "citadel-colour/hexwraith-flame-contrast" }],
         };
         string dir = NewTempDir();
         try
@@ -301,11 +301,11 @@ public class BrandArchiveWriterTests
 
             PaintRecord back = loaded.Single(p => p.Name == "Hexwraith Flame");
             Assert.Equal(["5011921175291", "5011921175383"], back.AdditionalEans);
-            Assert.Equal(["Hexwraith Flame|Technical"], back.Supersedes);
+            Assert.Equal(["citadel-colour/hexwraith-flame-technical"], back.Supersedes);
             Assert.Equal(3.30m, back.PriceGbp);
             Assert.Equal(7.25m, back.PriceCad);
             Assert.Null(back.PriceUsd);
-            Assert.Equal("Hexwraith Flame|Contrast", loaded.Single(p => p.Name == "Old Pot").SupersededBy);
+            Assert.Equal("citadel-colour/hexwraith-flame-contrast", loaded.Single(p => p.Name == "Old Pot").SupersededBy);
         }
         finally
         {

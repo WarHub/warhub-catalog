@@ -346,8 +346,9 @@ public class PaintRecordAdapterTests
     public void Merge_LineageIsDeclarative_FreshWinsIncludingWithdrawal()
     {
         // Unlike evidence fields, lineage comes from overrides.yaml. Withdrawing the declaration
-        // has to actually withdraw the link, or a mistaken supersession is unfixable.
-        PaintRecord existing = R() with { SupersededBy = "Black|Contrast", Supersedes = ["Old|Base"] };
+        // has to actually withdraw the link, or a mistaken supersession is unfixable. The archive
+        // holds ids; a fresh declaration may still be a {Name}|{Set}, which LineageLinker resolves.
+        PaintRecord existing = R() with { SupersededBy = "citadel-colour/black-contrast", Supersedes = ["citadel-colour/old"] };
         PaintRecord declared = _a.Merge(existing, R() with { SupersededBy = "Black|Speedpaint" });
         PaintRecord withdrawn = _a.Merge(existing, R());
 

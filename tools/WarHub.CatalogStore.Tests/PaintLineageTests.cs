@@ -3,22 +3,22 @@ namespace WarHub.CatalogStore.Tests;
 /// <summary>
 /// The lineage rule the paint tool checks before it writes (LineageInvariant) and the publisher
 /// checks before it publishes (PaintReleaseModelTests drive it through the publisher). These cases
-/// pin the rule itself: what a value may name, how it resolves, and that the two directions agree.
+/// pin the rule itself: a value is another paint's id, and the two directions agree.
 /// </summary>
 public sealed class PaintLineageTests
 {
     private static PaintLineageSubject P(
         string id, string name, string set, string? supersededBy = null, params string[] supersedes) =>
-        new(id[..id.IndexOf('/')], id, name, set, supersedes.Length > 0 ? supersedes : null, supersededBy, $"{id} '{name}' [{set}]");
+        new(id, supersedes.Length > 0 ? supersedes : null, supersededBy, $"{id} '{name}' [{set}]");
 
     [Fact]
-    public void Ids_of_any_brand_and_transitional_keys_resolve_to_ids_and_an_agreeing_chain_holds()
+    public void An_agreeing_chain_of_ids_holds_within_a_brand_and_across_brands()
     {
         PaintLineageResult result = PaintLineage.Resolve(
         [
-            P("citadel-colour/hexwraith-flame-technical", "Hexwraith Flame", "Technical", supersededBy: "Hexwraith Flame|Contrast"),
+            P("citadel-colour/hexwraith-flame-technical", "Hexwraith Flame", "Technical", supersededBy: "citadel-colour/hexwraith-flame-contrast"),
             P("citadel-colour/hexwraith-flame-contrast", "Hexwraith Flame", "Contrast",
-                "warhammer-colour/hexwraith-flame", "Hexwraith Flame|Technical"),
+                "warhammer-colour/hexwraith-flame", "citadel-colour/hexwraith-flame-technical"),
             P("warhammer-colour/hexwraith-flame", "Hexwraith Flame", "Contrast", null, "citadel-colour/hexwraith-flame-contrast"),
         ]);
 
@@ -32,14 +32,14 @@ public sealed class PaintLineageTests
     }
 
     [Fact]
-    public void Supersedes_is_trimmed_matched_without_case_deduplicated_and_ordered()
+    public void Values_are_trimmed_and_supersedes_is_deduplicated_and_ordered()
     {
-        // The same predecessor named twice, once by key (in other case, padded) and once by id.
+        // One predecessor is named twice, once padded.
         PaintLineageResult result = PaintLineage.Resolve(
         [
-            P("v/grey", "Grey", "Model Color", null, " old grey|model color ", "v/older-grey", "v/old-grey"),
+            P("v/grey", "Grey", "Model Color", null, " v/older-grey ", "v/old-grey", "v/older-grey"),
             P("v/old-grey", "Old Grey", "Model Color", supersededBy: "v/grey"),
-            P("v/older-grey", "Older Grey", "Model Color", supersededBy: " Grey|Model Color "),
+            P("v/older-grey", "Older Grey", "Model Color", supersededBy: " v/grey "),
         ]);
 
         Assert.Empty(result.Problems);
@@ -49,22 +49,39 @@ public sealed class PaintLineageTests
 
     [Theory]
     [InlineData("w/nothing", "lineage id 'w/nothing' names no paint")]
-    [InlineData("Nothing At All|Contrast", "lineage 'Nothing At All|Contrast' names no paint in 'c'")]
-    [InlineData("Twin|Layer", "lineage 'Twin|Layer' names more than one paint in 'c'; name it by id")]
-    [InlineData("c/ghost-ash", "lineage 'c/ghost-ash' names the record itself")]
-    [InlineData("Ghost Ash|Technical", "lineage 'Ghost Ash|Technical' names the record itself")]
-    public void A_value_that_names_no_other_single_paint_is_a_problem(string successor, string expected)
+    // An id is matched exactly, and the {Name}|{Set} overrides.yaml may name a paint by is no id.
+    [InlineData("c/Ghost-Glaze", "lineage id 'c/Ghost-Glaze' names no paint")]
+    [InlineData("Ghost Glaze|Contrast", "lineage id 'Ghost Glaze|Contrast' names no paint")]
+    [InlineData("c/ghost-ash", "lineage id 'c/ghost-ash' names the record itself")]
+    public void A_value_that_is_not_another_paints_id_is_a_problem(string successor, string expected)
     {
         PaintLineageResult result = PaintLineage.Resolve(
         [
             P("c/ghost-ash", "Ghost Ash", "Technical", supersededBy: successor),
-            P("c/twin-a1", "Twin", "Layer"),
-            P("c/twin-b2", "Twin", "Layer"),
+            P("c/ghost-glaze", "Ghost Glaze", "Contrast", null, "c/ghost-ash"),
         ]);
 
         // One problem, not two: agreement is not checked once a value fails to resolve.
         Assert.Equal([$"c/ghost-ash 'Ghost Ash' [Technical]: {expected}"], result.Problems);
         Assert.Null(result.Links[0].SupersededBy);
+    }
+
+    /// <summary>Both directions are held to it: the name and set of the right paint are still not its id.</summary>
+    [Fact]
+    public void A_pair_that_names_each_other_by_name_and_set_is_broken_both_ways()
+    {
+        PaintLineageResult result = PaintLineage.Resolve(
+        [
+            P("citadel-colour/hexwraith-flame-technical", "Hexwraith Flame", "Technical", supersededBy: "Hexwraith Flame|Contrast"),
+            P("citadel-colour/hexwraith-flame-contrast", "Hexwraith Flame", "Contrast", null, "Hexwraith Flame|Technical"),
+        ]);
+
+        Assert.Equal(
+        [
+            "citadel-colour/hexwraith-flame-technical 'Hexwraith Flame' [Technical]: lineage id 'Hexwraith Flame|Contrast' names no paint",
+            "citadel-colour/hexwraith-flame-contrast 'Hexwraith Flame' [Contrast]: lineage id 'Hexwraith Flame|Technical' names no paint",
+        ], result.Problems);
+        Assert.All(result.Links, l => Assert.Equal(new PaintLineageLinks(null, null), l));
     }
 
     [Fact]
@@ -75,7 +92,7 @@ public sealed class PaintLineageTests
         // supersedes.
         PaintLineageResult result = PaintLineage.Resolve(
         [
-            P("citadel-colour/hexwraith-flame-technical", "Hexwraith Flame", "Technical", supersededBy: "Hexwraith Flame|Contrast"),
+            P("citadel-colour/hexwraith-flame-technical", "Hexwraith Flame", "Technical", supersededBy: "citadel-colour/hexwraith-flame-contrast"),
             P("citadel-colour/hexwraith-flame-contrast", "Hexwraith Flame", "Contrast"),
         ]);
 
@@ -135,7 +152,7 @@ public sealed class PaintLineageTests
     {
         PaintLineageSubject[] subjects =
         [
-            P("citadel-colour/hexwraith-flame-technical", "Hexwraith Flame", "Technical", supersededBy: "Hexwraith Flame|Contrast"),
+            P("citadel-colour/hexwraith-flame-technical", "Hexwraith Flame", "Technical", supersededBy: "citadel-colour/hexwraith-flame-contrast"),
             // Lost its back-link, and still lists a predecessor whose supersededBy points elsewhere.
             P("citadel-colour/hexwraith-flame-contrast", "Hexwraith Flame", "Contrast", "warhammer-colour/hexwraith-flame", "citadel-colour/khorne-red"),
             P("warhammer-colour/hexwraith-flame", "Hexwraith Flame", "Contrast"),
@@ -162,15 +179,14 @@ public sealed class PaintLineageTests
 
     [Theory]
     [InlineData("w/nothing", "lineage id 'w/nothing' names no paint")]
-    [InlineData("Twin|Layer", "lineage 'Twin|Layer' names more than one paint in 'c'; name it by id")]
-    [InlineData("c/ghost-ash", "lineage 'c/ghost-ash' names the record itself")]
-    public void Link_refuses_a_forward_value_that_names_no_other_single_paint(string successor, string expected)
+    [InlineData("Ghost Glaze|Contrast", "lineage id 'Ghost Glaze|Contrast' names no paint")]
+    [InlineData("c/ghost-ash", "lineage id 'c/ghost-ash' names the record itself")]
+    public void Link_refuses_a_forward_value_that_is_not_another_paints_id(string successor, string expected)
     {
         PaintLineageResult linked = PaintLineage.Link(
         [
             P("c/ghost-ash", "Ghost Ash", "Technical", supersededBy: successor),
-            P("c/twin-a1", "Twin", "Layer"),
-            P("c/twin-b2", "Twin", "Layer"),
+            P("c/ghost-glaze", "Ghost Glaze", "Contrast"),
         ]);
 
         Assert.Equal([$"c/ghost-ash 'Ghost Ash' [Technical]: {expected}"], linked.Problems);

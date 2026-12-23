@@ -19,10 +19,9 @@ namespace WarHub.Catalog.Publish.Tests;
 ///
 /// The paint brands exercise the release model: `citadel` is a FORMER brand succeeded by
 /// `warhammer`, and citadel/mephiston-red is superseded across that boundary by its relabel
-/// warhammer/mephiston-red (stored as ids, sharing a lineage). The Hexwraith Flame pair inside
-/// citadel still uses the transitional same-brand `{Name}|{Set}` form. The warhammer records
-/// carry every release field between them, and none carries a barcode, so the barcode seam
-/// above is unchanged.
+/// warhammer/mephiston-red (sharing a lineage). The Hexwraith Flame pair is superseded inside
+/// citadel. The warhammer records carry every release field between them, and none carries a
+/// barcode, so the barcode seam above is unchanged.
 /// </summary>
 public sealed class PublishFixture : IDisposable
 {
@@ -223,7 +222,7 @@ public sealed class PublishFixture : IDisposable
               availability: out_of_stock
               role: colour
               firstSeen: '2026-07-07'
-              supersededBy: Hexwraith Flame|Contrast
+              supersededBy: citadel/hexwraith-flame-contrast
               details:
                 set: Technical
                 r: 41
@@ -241,7 +240,7 @@ public sealed class PublishFixture : IDisposable
               firstSeen: '2026-07-07'
               productCode: '99189960060'
               supersedes:
-                - Hexwraith Flame|Technical
+                - citadel/hexwraith-flame-technical
               details:
                 set: Contrast
                 r: 0

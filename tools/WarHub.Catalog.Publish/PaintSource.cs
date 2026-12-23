@@ -60,11 +60,9 @@ internal sealed class PaintYaml
     public decimal? PriceUsd { get; set; }
     public decimal? PriceEur { get; set; }
     public decimal? PriceCad { get; set; }
-    // Archival lineage: paint ids (`brand-slug/paint-slug`), possibly of another brand. A value
-    // with a '|' in it is the transitional same-brand `{Name}|{Set}` key the paint tool still
-    // writes for an overrides.yaml declaration. PaintBuilder resolves both to published ids and
-    // fails the build on anything that names no paint, names several, or disagrees with the
-    // other direction, so the catalog never publishes a dangling or one-sided link.
+    // Archival lineage: paint ids (`brand-slug/paint-slug`), possibly of another brand. PaintBuilder
+    // fails the build on a value that is no other paint's id and on one the other direction
+    // disagrees with, so the catalog never publishes a dangling or one-sided link.
     public List<string>? Supersedes { get; set; }
     public string? SupersededBy { get; set; }
     public PaintDetailsYaml Details { get; set; } = new();

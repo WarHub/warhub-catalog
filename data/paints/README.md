@@ -134,12 +134,14 @@ its releases (`gw:<ssc>`, GW's short code; published). A relabel, a resize or a 
 range is a new release, and the two records are linked, never merged: the older one's `supersededBy`
 names the newer one's id, and the newer one lists it in `supersedes`, across brands when a Citadel
 pot is superseded by its Warhammer Colour relabel. The roster states each link's reason, `relabel`,
-`resize` or `range`; `Reconcile/LineageLinker.cs` resolves the links to ids, and a relabel pair
-shares a colour either record lacks (`Reconcile/RelabelColours.cs`). A re-code or a regional code of
-the same pot is not a new release: it is an entry of the record's `skus` (code, barcode, region,
-introduced, withdrawn), and every SKU barcode is also the record's `ean` or one of its
-`additionalEans`. A barcode can move to the release GW now sells it under, but it never leaves the
-archive (`Reconcile/BarcodeConservation.cs`).
+`resize` or `range`, and `Reconcile/LineageLinker.cs` resolves the links to ids. In any brand, both
+fields hold paint ids only, and the publisher refuses anything else; a `supersededBy` in
+`overrides.yaml` may also name a successor of the same brand by its `{Name}|{Set}`, which the linker
+turns into the id. A relabel pair shares a colour either record lacks
+(`Reconcile/RelabelColours.cs`). A re-code or a regional code of the same pot is not a new release:
+it is an entry of the record's `skus` (code, barcode, region, introduced, withdrawn), and every SKU
+barcode is also the record's `ean` or one of its `additionalEans`. A barcode can move to the release
+GW now sells it under, but it never leaves the archive (`Reconcile/BarcodeConservation.cs`).
 
 **GW's evidence decides the status**, not the liveness ledger, and `statusBasis` names the evidence.
 The roster applies the first rule that holds (`_status` in `gen_gw_paint_roster.py`):

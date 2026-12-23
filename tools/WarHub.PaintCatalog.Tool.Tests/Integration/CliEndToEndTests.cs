@@ -817,8 +817,8 @@ public class CliEndToEndTests
         }
     }
 
-    // Citadel's Arcturus shape (no code column). The two Hexwraith Flame rows are the releases the
-    // committed overrides.yaml links: the Technical pot, superseded by its Contrast reformulation.
+    // Citadel's Arcturus shape (no code column). The two Hexwraith Flame rows are two releases of one
+    // colour: the Technical pot, superseded by its Contrast reformulation.
     private const string CitadelSample = """
         # Citadel Colour
 
@@ -875,6 +875,58 @@ public class CliEndToEndTests
                 CitadelSample + HexwraithContrastRow, TestContext.Current.CancellationToken);
 
             // The unseen pot is carried as it was, link included, and so is its partner's back-link.
+            Assert.Equal(0, await PaintCatalogApp.RunAsync(run));
+            Assert.Equal(brandBefore, await File.ReadAllTextAsync(brandFile, TestContext.Current.CancellationToken));
+        }
+        finally
+        {
+            if (Directory.Exists(root))
+                Directory.Delete(root, recursive: true);
+        }
+    }
+
+    /// <summary>
+    /// The two overrides.yaml successors no field-override key names by the time lineage is linked:
+    /// a minted addition's, and that of an entry that also renames its paint. Each reaches the
+    /// linker on the record, as the <c>{Name}|{Set}</c> it was declared by, and is written as an id,
+    /// both ways. A second run over the written archive changes nothing.
+    /// </summary>
+    [Fact]
+    public async Task RunAsync_ASuccessorDeclaredOnAnAdditionOrARename_IsWrittenAsAnId()
+    {
+        string root = Path.Combine(Path.GetTempPath(), $"paint-cli-lineage-carried-{Guid.NewGuid():N}");
+        string srcDir = Path.Combine(root, "src");
+        string outDir = Path.Combine(root, "out");
+        string overridesPath = Path.Combine(root, "overrides.yaml");
+        string brandFile = Path.Combine(outDir, "brands", "citadel-colour.yaml");
+        Directory.CreateDirectory(srcDir);
+
+        try
+        {
+            await File.WriteAllTextAsync(overridesPath, """
+                additions:
+                  citadel-colour:
+                    - name: Hexwraith Flame
+                      set: Technical
+                      supersededBy: Hexwraith Flame|Contrast
+                citadel-colour:
+                  "Abaddon Black|Base":
+                    name: Chaos Black
+                    supersededBy: Hexwraith Flame|Contrast
+                """, TestContext.Current.CancellationToken);
+            await File.WriteAllTextAsync(Path.Combine(srcDir, "Citadel_Colour.md"),
+                CitadelSample + HexwraithContrastRow, TestContext.Current.CancellationToken);
+            string[] run = ["--source", srcDir, "--output", outDir, "--overrides", overridesPath];
+
+            Assert.Equal(0, await PaintCatalogApp.RunAsync(run));
+            BrandArchive linked = await Archive(outDir, "citadel-colour");
+            PaintRecord minted = linked.Paints.Single(p => p.Details.Set == "Technical");
+            PaintRecord renamed = linked.Paints.Single(p => p.Name == "Chaos Black");
+            PaintRecord contrast = linked.Paints.Single(p => p.Details.Set == "Contrast");
+            Assert.Equal((contrast.Id, contrast.Id), (minted.SupersededBy, renamed.SupersededBy));
+            Assert.Equal(new[] { minted.Id!, renamed.Id! }.Order(StringComparer.Ordinal), contrast.Supersedes);
+
+            string brandBefore = await File.ReadAllTextAsync(brandFile, TestContext.Current.CancellationToken);
             Assert.Equal(0, await PaintCatalogApp.RunAsync(run));
             Assert.Equal(brandBefore, await File.ReadAllTextAsync(brandFile, TestContext.Current.CancellationToken));
         }

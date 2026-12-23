@@ -90,16 +90,15 @@ public class LineageLinkerTests
     }
 
     /// <summary>
-    /// A brand without a roster keeps the links it stores (an id, or the transitional
-    /// <c>{Name}|{Set}</c> an older run wrote, rewritten as an id), and the back-link is derived
-    /// whatever the successor stored; a stale back-link is dropped.
+    /// A brand without a roster keeps the ids it stores, and the back-link is derived whatever the
+    /// successor stored; a stale back-link is dropped.
     /// </summary>
     [Fact]
-    public void Link_AStoredLinkIsKept_AsAnId_AndTheBackLinkIsDerived()
+    public void Link_AStoredLinkIsKept_AndTheBackLinkIsDerived()
     {
         LineageLinkResult result = LineageLinker.Link(
             [Archive("citadel-colour",
-                Rec("citadel-colour/hexwraith-flame-technical", "Hexwraith Flame", "Technical", supersededBy: "Hexwraith Flame|Contrast"),
+                Rec("citadel-colour/hexwraith-flame-technical", "Hexwraith Flame", "Technical", supersededBy: "citadel-colour/hexwraith-flame-contrast"),
                 Rec("citadel-colour/hexwraith-flame-contrast", "Hexwraith Flame", "Contrast"),
                 Rec("citadel-colour/stale", "Stale", "Base", supersedes: ["citadel-colour/hexwraith-flame-technical"]))],
             [], Rosters(), NoOverrides);
@@ -108,6 +107,82 @@ public class LineageLinkerTests
         Assert.Equal("citadel-colour/hexwraith-flame-contrast", Paint(result, "citadel-colour/hexwraith-flame-technical").SupersededBy);
         Assert.Equal(["citadel-colour/hexwraith-flame-technical"], Paint(result, "citadel-colour/hexwraith-flame-contrast").Supersedes);
         Assert.Null(Paint(result, "citadel-colour/stale").Supersedes);
+    }
+
+    /// <summary>
+    /// A <c>{Name}|{Set}</c> successor becomes an id here, before the lineage rule sees it, whether
+    /// the overrides.yaml section declares it for the record (<paramref name="onTheRecord"/> false)
+    /// or it came on the record itself, as an addition's or a renaming entry's does (true). It is
+    /// trimmed and matched without case, and only among the record's own brand.
+    /// </summary>
+    [Theory]
+    [InlineData("Hexwraith Flame|Contrast", false)]
+    [InlineData("Hexwraith Flame|Contrast", true)]
+    [InlineData(" hexwraith flame|contrast ", false)]
+    [InlineData(" hexwraith flame|contrast ", true)]
+    public void Link_ASuccessorNamedByNameAndSet_IsWrittenAsItsId(string successor, bool onTheRecord)
+    {
+        LineageLinkResult result = LineageLinker.Link(
+            [
+                Archive("citadel-colour",
+                    Rec("citadel-colour/hexwraith-flame-technical", "Hexwraith Flame", "Technical", supersededBy: onTheRecord ? successor : null),
+                    Rec("citadel-colour/hexwraith-flame-contrast", "Hexwraith Flame", "Contrast")),
+                Archive("warhammer-colour", Rec("warhammer-colour/hexwraith-flame", "Hexwraith Flame", "Contrast")),
+            ],
+            [], Rosters(),
+            slug => slug == "citadel-colour" && !onTheRecord
+                ? new Dictionary<string, string> { ["Hexwraith Flame|Technical"] = successor }
+                : new Dictionary<string, string>());
+
+        Assert.Empty(result.Violations);
+        Assert.Equal("citadel-colour/hexwraith-flame-contrast", Paint(result, "citadel-colour/hexwraith-flame-technical").SupersededBy);
+        Assert.Equal(["citadel-colour/hexwraith-flame-technical"], Paint(result, "citadel-colour/hexwraith-flame-contrast").Supersedes);
+        Assert.Null(Paint(result, "warhammer-colour/hexwraith-flame").Supersedes);
+    }
+
+    /// <summary>
+    /// A <c>{Name}|{Set}</c> that names no paint of the brand, several paints or the record itself
+    /// is one violation and no link, on both ways in.
+    /// </summary>
+    [Theory]
+    [InlineData("Nothing At All|Contrast", "supersededBy 'Nothing At All|Contrast' names no paint in 'c'")]
+    [InlineData("Elsewhere|Layer", "supersededBy 'Elsewhere|Layer' names no paint in 'c'")]
+    [InlineData("Twin|Layer", "supersededBy 'Twin|Layer' names more than one paint in 'c'; name it by id")]
+    [InlineData("Ghost Ash|Technical", "lineage id 'c/ghost-ash' names the record itself")]
+    public void Link_ANameAndSetThatNamesNoOtherSinglePaint_IsAViolation(string successor, string expected)
+    {
+        foreach (bool onTheRecord in (bool[])[false, true])
+        {
+            LineageLinkResult result = LineageLinker.Link(
+                [
+                    Archive("c",
+                        Rec("c/ghost-ash", "Ghost Ash", "Technical", supersededBy: onTheRecord ? successor : null),
+                        Rec("c/twin-a1", "Twin", "Layer"),
+                        Rec("c/twin-b2", "Twin", "Layer")),
+                    Archive("w", Rec("w/elsewhere", "Elsewhere", "Layer")),
+                ],
+                [], Rosters(),
+                _ => onTheRecord ? new Dictionary<string, string>() : new Dictionary<string, string> { ["Ghost Ash|Technical"] = successor });
+
+            Assert.Equal([$"c: 'Ghost Ash' [Technical]: {expected}"], result.Violations);
+            Assert.Null(Paint(result, "c/ghost-ash").SupersededBy);
+        }
+    }
+
+    /// <summary>
+    /// overrides.yaml does not apply to a brand the run only reads, so a <c>{Name}|{Set}</c> there
+    /// can only be a stored value, and a stored value is an id.
+    /// </summary>
+    [Fact]
+    public void Link_AReadOnlyBrandHoldingANameAndSet_IsAViolation()
+    {
+        LineageLinkResult result = LineageLinker.Link([],
+            [Archive("citadel-colour",
+                Rec("citadel-colour/hexwraith-flame-technical", "Hexwraith Flame", "Technical", supersededBy: "Hexwraith Flame|Contrast"),
+                Rec("citadel-colour/hexwraith-flame-contrast", "Hexwraith Flame", "Contrast"))],
+            Rosters(), NoOverrides);
+
+        Assert.Equal(["citadel-colour: 'Hexwraith Flame' [Technical]: lineage id 'Hexwraith Flame|Contrast' names no paint"], result.Violations);
     }
 
     /// <summary>A maintainer's overrides.yaml <c>supersededBy</c> wins over the roster, and the run says so.</summary>

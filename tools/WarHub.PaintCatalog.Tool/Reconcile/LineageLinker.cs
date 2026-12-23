@@ -16,6 +16,12 @@ public sealed record LineageLinkResult(
 /// two directions agree by construction and may cross brands (a Citadel Colour pot is superseded
 /// by its Warhammer Colour relabel).
 ///
+/// This is where the <c>{Name}|{Set}</c> that overrides.yaml may name a successor by becomes an id.
+/// It is resolved among the records of the same brand, before the lineage rule sees it, because
+/// that rule (<see cref="PaintLineage"/>) and the archive know ids only. The key omits code and
+/// hex, so it can name several paints (variant ranges ship one colour name under several codes);
+/// one that names several, or none, is a violation.
+///
 /// A record's successor, first that applies:
 /// <list type="number">
 /// <item>its overrides.yaml <c>supersededBy</c> (a same-brand <c>{Name}|{Set}</c> or an id): a
@@ -25,12 +31,14 @@ public sealed record LineageLinkResult(
 /// <item>its roster's link: the release's own <c>supersededBy</c>, or another release's
 /// <c>supersedes</c> naming it (brand slug + release key, resolved to the record holding that
 /// key; two different successors are a conflict);</item>
-/// <item>the value the record already carries: a stored id, or the transitional
-/// <c>{Name}|{Set}</c> an older run wrote.</item>
+/// <item>the value the record already carries: the id it stores, or the overrides.yaml value that
+/// came with it when no key names it here (a minted <c>additions:</c> entry's, or that of an entry
+/// that also renames its record). The two are told apart by form alone, so a <c>{Name}|{Set}</c>
+/// is resolved here wherever it came from.</item>
 /// </list>
-/// A record of a brand this run only reads (a --brand run's other brands) keeps its stored value;
-/// a roster link it would contradict is a violation, because the record cannot be rewritten. A
-/// value that names no paint, several paints or the record itself is a violation as well.
+/// A record of a brand this run only reads (a --brand run's other brands) keeps its stored value,
+/// which must be an id; a roster link it would contradict is a violation, because the record cannot
+/// be rewritten. A value that names no paint or the record itself is a violation as well.
 /// </summary>
 public static class LineageLinker
 {
@@ -119,6 +127,7 @@ public static class LineageLinker
                 ? declaredSuccessors(archive.BrandSlug)
                 : new Dictionary<string, string>();
             var declaredKeys = new OverrideKeys(declared.Keys);
+            Dictionary<string, string?> idByKey = writable ? IdsByKey(archive) : [];
             string? Declared(PaintRecord r)
             {
                 if (!rosters.ContainsKey(archive.BrandSlug))
@@ -140,23 +149,34 @@ public static class LineageLinker
                     continue;
                 string? rosterId = !string.IsNullOrWhiteSpace(r.ReleaseKey)
                     && rosterSuccessorId.TryGetValue((archive.BrandSlug, r.ReleaseKey), out string? found) ? found : null;
+                string where = $"{archive.BrandSlug}: '{r.Name}' [{r.Details.Set}]"
+                    + (string.IsNullOrEmpty(r.ProductCode) ? "" : $" {r.ProductCode}");
+                // The id a written record's value names; an id is PaintLineage's to judge.
+                string? ToId(string? value)
+                {
+                    if (value?.Trim() is not { } key || !key.Contains('|'))
+                        return value;
+                    if (!idByKey.TryGetValue(key, out string? id))
+                        violations.Add($"{where}: supersededBy '{key}' names no paint in '{archive.BrandSlug}'");
+                    else if (id is null)
+                        violations.Add($"{where}: supersededBy '{key}' names more than one paint in '{archive.BrandSlug}'; name it by id");
+                    return id;
+                }
                 string? forward;
                 if (!writable)
                     forward = r.SupersededBy;
                 else if (Declared(r) is { } decided)
                 {
-                    forward = decided;
+                    forward = ToId(decided);
                     if (rosterId is not null)
                         notes.Add($"{archive.BrandSlug}: '{r.Name}' [{r.Details.Set}] overrides.yaml supersededBy '{decided}' wins over the roster's {rosterId}");
                 }
                 else
-                    forward = rosterId ?? r.SupersededBy;
+                    forward = rosterId ?? ToId(r.SupersededBy);
 
                 if (rosterId is not null)
                     rosterIdOf[subjects.Count] = rosterId;
-                string where = $"{archive.BrandSlug}: '{r.Name}' [{r.Details.Set}]"
-                    + (string.IsNullOrEmpty(r.ProductCode) ? "" : $" {r.ProductCode}");
-                subjects.Add(new PaintLineageSubject(archive.BrandSlug, r.Id, r.Name, r.Details.Set, null, forward, where));
+                subjects.Add(new PaintLineageSubject(r.Id, null, forward, where));
                 slots.Add((a, i));
             }
         }
@@ -201,5 +221,19 @@ public static class LineageLinker
 
         List<BrandArchive> archives = [.. written.Select((archive, a) => archive with { Paints = rewritten[a] })];
         return new LineageLinkResult(archives, violations, notes);
+    }
+
+    // One brand's `{Name}|{Set}` -> id, null marking a key several records share, which names none.
+    private static Dictionary<string, string?> IdsByKey(BrandArchive archive)
+    {
+        var idByKey = new Dictionary<string, string?>(StringComparer.OrdinalIgnoreCase);
+        foreach (PaintRecord r in archive.Paints)
+        {
+            if (string.IsNullOrWhiteSpace(r.Id))
+                continue;
+            string key = OverrideKeys.Key(r.Name, r.Details.Set);
+            idByKey[key] = idByKey.ContainsKey(key) ? null : r.Id;
+        }
+        return idByKey;
     }
 }

@@ -185,12 +185,12 @@ public record PaintRecord
     /// relation is deliberately NOT encoded in <see cref="Status"/>, which every consumer filters on
     /// and would hide exactly the archival record this keeps reachable.
     ///
-    /// The values are paint IDS (<c>brand-slug/paint-slug</c>), possibly of another brand -- a
-    /// Citadel Colour pot is superseded by its Warhammer Colour relabel.
-    /// <see cref="Reconcile.LineageLinker"/> writes them. A same-brand <c>{Name}|{Set}</c> key -- an
-    /// overrides.yaml declaration, or a value an older run stored -- is only an input it resolves to
-    /// an id; the publisher still accepts that form as a transitional input, resolving it within the
-    /// brand.
+    /// The values are paint IDS (<c>brand-slug/paint-slug</c>) and nothing else, possibly of another
+    /// brand -- a Citadel Colour pot is superseded by its Warhammer Colour relabel.
+    /// <see cref="Reconcile.LineageLinker"/> writes them, resolving the same-brand
+    /// <c>{Name}|{Set}</c> an overrides.yaml declaration may name a successor by. That form is never
+    /// written: <see cref="Reconcile.LineageInvariant"/> and the publisher both refuse it as a
+    /// broken link.
     /// </summary>
     public List<string>? Supersedes { get; init; }
     public string? SupersededBy { get; init; }

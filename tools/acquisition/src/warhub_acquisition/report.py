@@ -196,8 +196,8 @@ def _head_document(repo_root: Path, rel: str) -> dict:
 def _paint_label(brand: str, record: dict) -> str:
     """Human label for a paint in a finding -- COSMETIC ONLY, never used for matching.
 
-    Shaped like the `name|set` natural key the paint files already use for their own
-    `supersedes`/`supersededBy` references, prefixed with the brand slug.
+    Shaped like the `{Name}|{Set}` key data/paints/overrides.yaml names a paint by, prefixed with
+    the brand slug.
     """
     name = str(record.get("name") or "?")
     paint_set = (record.get("details") or {}).get("set")
