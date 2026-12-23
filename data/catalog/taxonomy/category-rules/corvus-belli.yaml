@@ -81,6 +81,8 @@ clauses:
   - codeMatches: '^28[012]\d{3}$'
     category: miniatures
     note: 337 fills; 396/396 once the two clauses above have run
+  - nameMatches: '\bcard pack\b'
+    category: game-accessory
   - codeMatches: '^WW0[1-6]'
     category: miniatures
     note: 39 fills; 66/66
@@ -108,3 +110,34 @@ clauses:
     gameSystems: [infinity]
   - codeMatches: '^(GGB|BAI|WHP)'
     gameSystems: [infinity]
+
+  # What the blocks above leave, read name by name on 2026-12-23. The codes of the first three are a
+  # store's own, so the names decide.
+  - nameMatches: '\b(ITS|WTS|AGL)\b.*\b(season \d+|tournament pack|competition pack|event pack|edition)$|\bITS \(Infinity Tournament System\)'
+    category: game-accessory
+    note: >-
+      organised-play kits: tokens, patches, posters and a promotional model for running an event
+  - nameMatches: '\b(ITS book|rulebook|core rules|human sphere( N3)?|hyperthermal|infinity N\d \(EN\)|infinity: endsong)$|\bITS book\b|\bhyperthermal\b|^infinity N\d\b'
+    category: book
+  - codeMatches: '^(288100|289300)$'
+    category: book
+    note: comics set in Infinity, the limited editions with a model in the box
+  - nameMatches: '\badvanced tactics decks?\b|\btemplates?\b|^marcadores\b|\bthematic rule\b'
+    category: game-accessory
+    note: cards, templates, a ruler, and `marcadores` = markers
+  - nameMatches: '\bbases\b'
+    category: hobby-auxiliary
+    role: basing
+  - nameMatches: '\bscenery (expansion )?pack\b'
+    category: terrain
+  - codeMatches: '^CBARI(10|16|17|19|2[01589]|3[01456]|4[24567]|24)$'
+    category: miniatures
+    note: Aristeia! figures with their cards -- filed by contents, as overrides.yaml rules
+  - nameMatches: '\baristeia!?( core box|! core \+ prime time bundle)?$|\ball-in-one aristeia\b|\bwarcrow adventures\b'
+    category: board-game
+  - nameMatches: '\b(battle ?pack|action pack|expansion pack|remotes pack|tag pack|tactical pack|starter set|operation (kaldstrom|coldfront|icestorm|red veil|blackwind)|winds from the north|spec-ops|observance bundle|endsong bundle|bugbowls|highlander rifles)\b'
+    category: miniatures
+    note: boxes of models
+  - nameMatches: '\((TAG|spitfire/ ?boarding shotgun|viral pistol|thunderbolt, light shotgun|chain rifle, panzerfaust|AP marksman rifle|engineer & remote)\)$|^(skyhounds|stingers|switchers|tarkshyas|tech bee|thamyris|the nazarova twins|yuan yuan|zeybek)\b'
+    category: miniatures
+    note: Radaddel's German shelf gives units by their name and weapon alone

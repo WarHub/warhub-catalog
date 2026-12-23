@@ -41,6 +41,10 @@ reason: >-
   direction taken, out loud.
 
 clauses:
+  # The one Necromunda gang whose weapon frame carries the tag of the game's accessories.
+  - category: miniatures
+    nameMatches: '\bdelaque weapons and upgrades\b'
+
   # --- BRUSHES FIRST, and the order is load-bearing ---------------------------------------------
   # AK files its Abteilung 502 brushes under the Abteilung 502 RANGE, so a range clause placed
   # first would call seven brushes oil paints. Every brush shelf therefore precedes every range.
@@ -81,6 +85,10 @@ clauses:
     nameMatches: '^(TERRAINS|WATER GEL|SPLATTER EFFECTS|STILL WATER|PUDDLES|WATER FOAM|SNOW SPRINKLES|CORROSION TEXTURE|NEUTRAL TEXTURE)\b.*\dML\b|\bCRACKLE EFF|\bRESIN\b.*\bWATER\b|^(ANTI-SLIP|MOSS) TEXTURE\b|\bFOAM TEXTURIZER\b|\bPLASTER BASE\b'
     note: 41 pots of AK's Diorama Series, names read 2026-12-23
   - category: hobby-auxiliary
+    role: tool
+    nameMatches: '\bsandpaper\b'
+    note: AK9327, on the shelf of the weathering effects
+  - category: hobby-auxiliary
     hintContainsAny:
       tags: ['AK Werkzeuge', 'AK-Zubehör', 'AK-ZUBEHÖR*', 'Army Painter Werkzeuge', 'WERKZEUGE AP*',
              'Kleber', 'AK-GLUE RANGE*', 'Malzubehör', 'Modelliermassen', 'Masking Tapes',
@@ -95,6 +103,14 @@ clauses:
   # `Farbset` = colour set. A boxed set carries both its set shelf and its range shelf; the range
   # clause would otherwise call it a single paint. 80 independently-STATED `paint-set` products
   # grade these at 92 of 94.
+  - category: paint-set
+    packaging: set
+    nameMatches: '\b(play|quick |RC )markers?\b.*(\bset\b|\bspecial box\b)|\bmarkers? set\b.*\b3gen\b'
+    note: AK's marker sets, on the shelf of the single markers
+  - category: paint-set
+    packaging: set
+    nameMatches: '\btotal weathering set\b|\bset \(\d+ tubes\b|\b(watercolor pencil|verdigris effect|dry pigments|speedpaint marker most wanted) set\b|^weathering pencils (deluxe|cloth case)\b'
+    note: two AK sets on the shelf of the single paints
   - category: paint-set
     packaging: set
     hintContainsAny:
@@ -241,6 +257,7 @@ clauses:
         - 'AK-Playmarkers'
         - 'AK-ÖLE & WASHES*'
         - 'Abteilung 502'
+        - 'ABTEILUNG 502*'
         # Army Painter and Monument
         - 'Warpaints Fanatic'
         - 'WARPAINTS FANATIC ACRYLICS*'

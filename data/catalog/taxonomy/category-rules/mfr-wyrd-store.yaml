@@ -35,6 +35,14 @@ reason: >-
   shelf that holds one kind of thing are different problems.
 
 clauses:
+  - category: hobby-auxiliary
+    role: basing
+    nameMatches: '\bbases\b|^Wyrdscape .*\b\d\dmm$'
+    note: the nine Wyrdscapes named by a size are five bases with themed inserts each
+  - category: book
+    nameMatches: '\bExpansion Book$'
+  - category: game-accessory
+    nameMatches: '\bToken Set\b'
   # --- miniatures, loose and boxed ---------------------------------------------------------------
   - category: miniatures
     hintEquals: {productType: Malifaux Miniatures}

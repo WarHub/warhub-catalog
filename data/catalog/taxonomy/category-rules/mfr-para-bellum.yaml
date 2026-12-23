@@ -17,6 +17,10 @@ reason: >-
   same reason, one level worse -- it spans three of this vocabulary's categories in its own name.
 
 clauses:
+  - category: hobby-auxiliary
+    role: basing
+    nameMatches: '\bbases\b'
+    note: 7 rows on the accessories shelf, magnetic, printed and plain
   - category: book
     hintContainsAny: {categories: [books]}
   # `lore-campaigns` IS NOT A BOOK SHELF, and this clause was publishing named character

@@ -31,9 +31,15 @@ reason: >-
   error, and one of them (71.097) turned out to be this store's own mislabel, fixed by override.
 
 clauses:
+  - category: game-accessory
+    nameMatches: '\bMISSION PACK\b.*\bSHATTERPOINT\b|^3D OBJECTIVE TOKENS\b'
+    note: cards and markers for two Star Wars games, on the Miniatures shelf
   # NARROW BEFORE BROAD, since 2026-09-02: a scan takes the first clause that answers the axis, so
   # the name guards and the shelves a `Scenery` tag rides on come before `Miniatures`. Every
   # number here is from the adjudication of that day's review rows.
+  - category: merch
+    nameMatches: '^(?!.*\bDICE\b.*\bDICE\b)(?!.*\bD6\b).*\bDICE BAG\b'
+    note: a bag without dice (categories.yaml `merch`)
   - category: game-accessory
     nameMatches: '\bDICE\b(?!\s+GAME)'
     note: >-
@@ -46,6 +52,21 @@ clauses:
   - category: book
     nameMatches: '\b(HARDCOVER|HARDBACK|PAPERBACK)\b|\((HB|PB)\)'
     note: Novels 115 + Rules Supplements 2 agree; 9 untyped Black Library rows decided, 1 paperback on the Miniatures shelf corrected
+  - category: terrain
+    nameMatches: '^KILLZONE:'
+    note: 4 of 5 on the Miniatures shelf; Games Workshop's own shop calls them Terrain - Killzones
+  - category: miniatures
+    nameMatches: '\bDELAQUE WEAPONS PACK\b'
+    note: the one gang of eight whose weapon frame stands under Gaming Accessories
+  - category: game-accessory
+    nameMatches: '\bPITCH & DUGOUTS?\b'
+    note: a printed board to play Blood Bowl on; 2 rows on the Scenery shelf
+  - category: terrain
+    nameMatches: '\bCIVITAS IMPERIALIS\b'
+    note: Legions Imperialis' buildings and roads; 2 rows on the Miniatures shelf
+  - category: book
+    nameMatches: '^JOURNAL TACTICA\b'
+    note: 1 row on the Miniatures shelf, the others under Rules Supplements
   - category: game-accessory
     hintEquals: {productType: Game Mats}
     note: a play surface, not modelled scenery -- categories.yaml `terrain` boundary
@@ -95,6 +116,10 @@ clauses:
       9 rows on the Miniatures shelf carry it, 7 already terrain and 2 Civitas Imperialis buildings
       wrongly miniatures; the mats/basing/bases shelves above carry it on 13/4/1 rows and decide first
 
+  - category: terrain
+    packaging: set
+    nameMatches: '\bTERRAIN STARTER SET\b'
+    note: Star Wars Legion's starter box of scenery, on the Miniatures shelf
   - category: miniatures
     hintEquals: {productType: Miniatures}
 
@@ -166,6 +191,9 @@ clauses:
       38 rows, every one a spray: 18 Army Painter Colour Primers, 3 Base Primers (two of them
       varnishes), 12 Citadel colour sprays, Munitorum Varnish Spray, 4 Army Painter colours. Held
       out while colour was the test; the role clauses above name the primers and varnishes
+  - category: paint-set
+    packaging: set
+    nameMatches: '\bMARKER\b.*\bSET$'
   - category: paint
     hintEquals: {productType: Paint Marker}
     note: >-

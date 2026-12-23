@@ -14,3 +14,12 @@ clauses:
   - codeMatches: '^RNMB'
     category: terrain
     note: 2 undecided; control 31 across the RN series, 100%
+
+  - nameMatches: '\bbases\b'
+    category: hobby-auxiliary
+    role: basing
+    note: >-
+      Radaddel's German names: `runde Bases flach` = flat round bases
+  - nameMatches: '^(Bar Fencing|Breached Wall|Fässer|Gabion Set|Grabsteine|Lattenzaun|Palisade|Sandsäcke)$'
+    category: terrain
+    note: fences, barrels, gabions, gravestones and sandbags

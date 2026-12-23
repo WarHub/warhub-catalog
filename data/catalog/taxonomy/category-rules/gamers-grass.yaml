@@ -1,0 +1,13 @@
+manufacturer: gamers-grass
+reason: >-
+  Gamers Grass makes tufts, laser-cut plants, scatter and finished bases, and codes all of it
+  `GG`. All of it goes on a base or a scenery board, so all of it is basing. The one box of
+  pigments is named first.
+
+clauses:
+  - nameMatches: '\bpigments\b.*\bset\b'
+    category: paint-set
+    packaging: set
+  - codeMatches: '^GG'
+    category: hobby-auxiliary
+    role: basing

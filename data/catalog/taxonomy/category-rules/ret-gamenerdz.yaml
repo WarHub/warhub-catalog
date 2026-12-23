@@ -28,6 +28,13 @@ reason: >-
   `guessed` it would replace, and the whole point of `categoryBasis` is that the two can be told
   apart. A clause predicting anything else does add an answer, and is worth keeping at a lower bar.
 
+noneOf:
+  # The `Boxed Games` crumb of Games Workshop holds army books, a rivals deck and boxes of Chaos Warriors
+  # beside core sets, and GW's own code names the kind of every one of them (games-workshop.yaml). Its `(Hardcover)` titles
+  # carry no code, and there the crumb is right.
+  - nameMatches: '^Warhammer\b(?!.*\((hard|soft)cover\))'
+    blocks: [category]
+
 clauses:
   # `Paint and Crafting` IS NOT MAPPED (removed 2026-09-02). It is the department, and its one
   # sub-crumb is `Supplies` -- paints and brushes alike, 308 products. Filing the department as
@@ -51,6 +58,21 @@ clauses:
   - category: book
     nameMatches: '\b(HARDCOVER|HARDBACK|PAPERBACK)\b'
     note: 2 of 2 on the Board/Boxed Games crumbs (Traitor Legios, Shadow & Iron), both ISBN-barcoded (2026-09-02)
+  # ARISTEIA! IS FILED BY CONTENTS (the maintainer's ruling of 2026-09-02, overrides.yaml): a pack of
+  # figures with their cards is miniatures, and only the game itself is a board game.
+  - category: game-accessory
+    nameMatches: '^Aristeia!.*\bAGL\b'
+    note: organised-play kits for the Aristeia Global League
+  - category: miniatures
+    nameMatches: '^Aristeia!\s+(8-Ball|Chemical Brothers|Double Trouble|Fullmetal Kozmo|Gata|Hexx3r|Human Fate|Laxmee|Legendary Bahadurs|Lunah|Master of Puppets|Maximus|Mendoza|Moonchild|Parvati|Prysm|Reckless Hearts|Smoke and Mirrors|Soldiers of Fortune|Taowu)\b'
+  - category: miniatures
+    nameMatches: '^(Marvel:? Crisis Protocol|Star Wars: Legion)\b.*\b(Starter Set|Rival Panels|General Veers)\b'
+    note: >-
+      three boxes of two miniatures games on the Board Games crumb; `Night of the Goblin` beside them is
+      a cooperative game with its own boards and campaign, and stays one
+  - category: miniatures
+    nameMatches: '^(Dungeon Saga: )?(The )?(Legendary Heroes of|Heroes of (Mantica|Kickstarter)|Denizens of the Abyss|Green Rage Miniature|Dungeon Critters)\b'
+    note: packs of figures for Dungeon Saga; its adventures beside them hold tiles and a book and stay games
   - category: board-game
     hintContainsAny: {breadcrumbs: [Board Games]}
   - category: board-game

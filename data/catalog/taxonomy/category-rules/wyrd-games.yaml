@@ -17,6 +17,8 @@ reason: >-
   range. Every non-miniature in those ranges sits in the low hundred the clauses exclude.
 
 clauses:
+  - nameMatches: '\bwyrd dice\b'
+    category: game-accessory
   - codeMatches: '^WYR23[1-9]'
     category: miniatures
     note: 89 fills; 244/244. Malifaux Third Edition crews and singles
@@ -45,3 +47,27 @@ clauses:
   # is a standalone co-operative board game with its own productType family in the Wyrd store and
   # no Malifaux tag. `stated` outranks every table, so this needs an override or a descriptor
   # change, not a rule.
+
+  # Older and one-off products, read name by name on 2026-12-23. The store's gift cards stay undecided.
+  - nameMatches: '\bfate deck\b|\bfaction upgrades\b'
+    category: game-accessory
+  - nameMatches: '\b(crossroads|shifting loyalties|ripples of fate|faction book|malifaux burns|gaining grounds)\b'
+    category: book
+    note: rulebooks and expansions of Malifaux
+  - nameMatches: '\bbase inserts\b'
+    category: hobby-auxiliary
+    role: basing
+  - nameMatches: '\bmorgue accessories\b|^tombstones and pumpkins\b'
+    category: terrain
+    note: >-
+      slabs, coffins, gravestones: Wyrd's own word is `miniature accessories`
+  - nameMatches: '\bkeychain\b'
+    category: merch
+  - nameMatches: '^WRLD\b'
+    category: board-game
+    note: a cube-building game for two to four
+  - codeMatches: '^WYR(1014|3016|20008)$'
+    category: miniatures
+    note: a crew from the first edition, a figure, and the box of a second edition wave
+  - nameMatches: '\bholiday waldo\b'
+    category: miniatures

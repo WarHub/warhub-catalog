@@ -138,6 +138,40 @@ clauses:
   # `CARTES TECHNIQUES:`, `DATENBLATTKARTEN:`, `TOME DE BATAILLE:`, `SCHRIFTROLLENKARTEN:`,
   # `TARJETAS DATOS:`. The lexicon's patterns are English by construction; a digit pair is not.
 
+  # NAMES AND CLASSES THAT THE CLAUSES BELOW WOULD MISREAD COME FIRST. GW gave its 2013-2017 e-books the
+  # class of the models they were sold beside (`99 12 01 01 127`, Codex: Space Marines), a datacard keeps
+  # its class whatever scenery its name mentions, a boxed `Base Paint Set` holds no bases, and Black
+  # Library's class 70 is bookmarks, calendars and maps to hang up.
+  - codeMatches: '^\d{2}05\d{7}$'
+    category: game-accessory
+  - codeMatches: '^\d{2}70\d{2}81\d{3}$'
+    category: merch
+  - nameMatches: '^(codex|battletome|dataslate)\b(?!.*\b(archaon|virulent horde)$)|\ba codex:|\b(e-?book|ibooks?|tablet edition|digital edition)\b|\bahriman: exodus\b|\bwhite dwarf digital\b'
+    category: book
+    note: the two battletomes left out are bundles of a book and its army
+  - nameMatches: '\bpaint sets?\b'
+    category: paint-set
+    packaging: set
+  - nameMatches: '\bmy dugout the app\b'
+    category: game-accessory
+    packaging: digital
+  - nameMatches: '\bdice cube\b|\bdaemons dice\b|\bwound trackers?\b|\b(battlezone|realmscape) objective set\b|\bstorm cards\b|\bcit. de cendre\b|\bcitt. della cenere\b|\bciudad de ceniza\b|\bstadt der asche\b'
+    category: game-accessory
+    note: >-
+      the last four are Spearhead City of Ash in French, Italian, Spanish and German; the English box is
+      a `GAMING PACK`, decided below
+  - nameMatches: '\bbasing (kit|set)\b|\bblood bowl bases\b'
+    category: hobby-auxiliary
+    packaging: single
+    role: basing
+  - nameMatches: '\bi\.d\. tags?\b'
+    category: hobby-auxiliary
+    role: tool
+  - nameMatches: '\b(chaos dreadhold|chaos bastion|fortress of dol guldur|citadel wood|promethium tanks refuelling|aegis defence line|munitoru?i?um armoured containers|compound siege|basilica administratum|deathworld forest|battlefield expansion set|manufactorum imperialis|dreadstone blight|dreadfire portal|deathknell watch|balewind vortex|sigmarite mausoleum|nexus syphon|cleansing aqualith|megadroth remains|scales of talaxis|elder gnarloak|primal lair|shatter(ed|d) stormvault|souldrain forest)\b'
+    category: terrain
+    note: >-
+      scenery kits of class 12 (plastic) and 22 whose names carry none of the scenery words below; GW's
+      own webstore shelves their reboxed editions under Terrain
   # NARROWEST FIRST. Bare bases sit inside the character and plastic-kit segments, and
   # categories.yaml is explicit that a base sold on its own is a component, not a model.
   # `BASE:` WITH A COLON IS THE CITADEL BASE PAINT RANGE -- `BASE: RHINOX HIDE (12ML) (6-PACK)` on
@@ -181,6 +215,9 @@ clauses:
   - nameMatches: '\b(ROHAN|GONDOR|DOL\s+GULDUR|LAKE-?TOWN|MINAS\s+TIRITH)\b.*\b(HOUSE|TOWER|WATCHTOWER|STRONGHOLD|MANSION|RUINS|PALISADE|FORTRESS)\b'
     category: terrain
     note: 8 undecided; control 7/7
+  - nameMatches: '\bCIVITAS IMPERIALIS\b'
+    category: terrain
+    note: the city of Adeptus Titanicus and Legions Imperialis; two of its kits carry the class of a model
   - nameMatches: '\b(RUINS|RUINED)\b'
     category: terrain
     note: >-
@@ -227,8 +264,6 @@ clauses:
   # `WARSCROLL CARDS:`, `PACK DE FACTION:`. 99.0% over a control of 102; both disagreements are
   # the control's, a datacard deck one store shelved `board-game` and a warscroll deck another
   # shelved `miniatures`.
-  - codeMatches: '^\d{2}05\d{7}$'
-    category: game-accessory
     note: 560 products; control 102, 99.0%
   # 70 IS THE OBJECTIVE-SET TYPE -- `OBJECTIVE SET: PARIAH NEXUS`, `CHAPTER APPROVED: OBJECTIVES
   # SET 2025-26`. Nine products, one of which another source already calls `game-accessory`, and
@@ -375,7 +410,7 @@ clauses:
   # `TYRANID PAINT SET+`); the eighth is `Warhammer 40000 Paints + Tools` shelved
   # `hobby-auxiliary` by one store while another shelves the identical `AOS PAINTS+TOOLS` as
   # `paint-set`. That is the two stores disagreeing, not a signal.
-  - nameMatches: '^\s*GETTING STARTED WITH\b'
+  - nameMatches: '^\s*(GETTING STARTED WITH|COMMENCER AVEC LES|INIZIA CON GLI|GU.A DE INICIO CON|DEIN EINSTIEG)\b'
     category: miniatures
     note: >-
       2 undecided (the Chinese-market rows); control 2, 100% -- the English rows of the same two
@@ -441,7 +476,7 @@ clauses:
     packaging: bundle
     note: 51 web bundles; the only population `bundle` has beyond legacy's 19
 
-  - nameMatches: '\b(EBOOK|EPUB|iBOOK|INTERACTIVE .{0,20}EDITION)\b|\(PDF\)'
+  - nameMatches: '\b(EBOOK|EPUB|iBOOKS?|INTERACTIVE .{0,20}EDITION|WHITE DWARF DIGITAL)\b|\((PDF|TABLET|ENHANCED|DIGITAL)\b'
     packaging: digital
     note: 8 products
 
@@ -465,10 +500,25 @@ clauses:
   # cases (23). Measured: 1,193 products, 1,149 of them unclassified. The 44 that carried a value
   # were all LLM guesses and all wrong -- `CONTRAST: ASURMEN BLUE` had even acquired the faction
   # `aeldari` from the colour's name. These decide a CATEGORY and deliberately no game system.
-  - codeMatches: '^\d{2}(17|18)99\d{5}$'
+  - nameMatches: '\bbitz box\b'
+    category: hobby-auxiliary
+    role: tool
+  - codeMatches: '^\d{2}1799\d{5}$'
+    category: paint-set
+    packaging: set
+    note: 27 products -- the boxed sets of Citadel paints; the basing set is decided above
+  - codeMatches: '^\d{2}1899\d{5}$'
     category: paint
   - codeMatches: '^\d{2}2099\d{5}$'
     category: paint
+  - codeMatches: '^99229999(07[68]|08[0-3]|089|09\d|11[1-7]|12[5-8]|17[679])$'
+    category: hobby-auxiliary
+    role: basing
+    note: bare bases, grass, sand, snow, tufts and basing kits, read by name
+  - codeMatches: '^99229999100$'
+    category: hobby-auxiliary
+    role: tool
+    note: the water pot
   - codeMatches: '^\d{2}(19|21|22|23)99\d{5}$'
     category: hobby-auxiliary
   # WHITE DWARF is a magazine, in every segment. 131 products, every name `WHITE DWARF <n> (...)`.
@@ -494,8 +544,6 @@ clauses:
     category: book
     note: 21 products, all Black Library audio; no control, full name read
 
-  - codeMatches: '^\d{2}70\d{2}81\d{3}$'
-    category: merch
     note: >-
       6 products -- 2 poster maps, 3 bookmarks, `BLACK LIBRARY HORUS HERESY BOOK ENDS`. No
       control; full name read. `categories.yaml` names posters and art prints under `merch`, and
@@ -543,3 +591,82 @@ clauses:
   - codeMatches: '^\d{4}06\d{5}$'
     gameSystems: [other-games]
     note: 18 undecided; no control, full name read of all 24
+
+  # WHAT THE CODES ABOVE LEAVE, read name by name on 2026-12-23: the web shop's old bundles, whose code
+  # says only that they are bundles, and what other shops list without a code. What GW's archived pages say
+  # is in a bundle decides it by its main content: a `Gaming Collection` is a codex with its cards and dice,
+  # a `Starter Collection` is a box of models with the rules. Left undecided: the two painting demo packs,
+  # which only GW's trade sheets name.
+
+  # The web shop's bundles.
+  - nameMatches: '\b(gaming|gamer.s) collection\b|^craftworlds (phoenix lord )?collection$|\b(battle hardened|commanding officer) collection\b|\bblades of khorne essentials\b|\brealmgate wars collection\b|& (psychic powers|death from the skies)$|\brules \(english pdf\)|\bspace wolves painting\b'
+    category: book
+    note: a codex or rulebooks, some with their datacards and dice, and two guides
+  - nameMatches: '\b(iPad|English PDF)\b'
+    packaging: digital
+  - codeMatches: '^6002\d{7}$'
+    category: miniatures
+    note: starter collections, boxed games and new releases, with a book or paints added
+  - nameMatches: '\b(paint (bundle|collection|set bundle))\b|^colours of (order|chaos|the woods|pestilens|disease)$|^citadel base$'
+    category: paint-set
+    packaging: set
+  - nameMatches: '\bbrush (set|collection)\b|\bbase brush\b'
+    category: hobby-auxiliary
+    role: applicator
+  - nameMatches: '\bbasing materials collection\b'
+    category: hobby-auxiliary
+    role: basing
+  - nameMatches: '\bcitadel (project box|painting accessories)\b|\bcrusade case\b'
+    category: hobby-auxiliary
+    role: tool
+    note: cases and painting handles, as the figure cases of class 23
+  - codeMatches: '^(990201990(34|39)|99020999013|99029999069)$'
+    category: miniatures
+    note: three detachments of models
+
+  # Upgrade parts sold on their own, and the two that are for scenery.
+  - codeMatches: '^990801990\d\d$'
+    category: terrain
+    note: floors for Cities of Death and parts for the bastion
+  - codeMatches: '^9908\d{7}$'
+    category: miniatures
+
+  # Names without a code. Scenery first.
+  - nameMatches: '\b(battle mat (starter set|& scenery collection)|battle mat: .* & scenery( collection)?)$|\b(dropzone defence network|void field generatorum|city ruin & scenery|direstone redoubt|skyshield landing pad|imperial bastion|wall of martyrs|citadel woods|haemotrope reactor|idol of motzlpota|starfire pylon)\b'
+    category: terrain
+
+  # Paper to read.
+  - nameMatches: '\b(kriegsbuch|offiziellen regeln|the official rules|sammelband|einblick in warhammer|leitfaden|genehmigte eins.tze|matched play guide|(underhive|u/hive) journal|gangs of the (outlands|underhive)|chapter approved|battle journal|season of war|war in rohan|broken realms|exemplary battles)\b|\bwarhammer 40k: apocalypse$'
+    category: book
+  - nameMatches: '^(Eidolon: Der goldene Hammer|Feuerd.mmerung: Der Stille K.nig|F.rst Des Exzesses|Kreuzzug der Gebrochenen|Lazarus: Klinge Der Feindschaft|Lelith Hesperax \(deutsch|Weitschuss)\b'
+    category: book
+    note: Black Library's novels in German
+
+  # Things to play with.
+  - nameMatches: '\bdatenblattkarten\b|\bpremium sleeves\b|\b(warscroll|reference|combat|scenario|gang|gang tactics|approved ops|malign portents|red banner) cards?\b|\bcombat gauge\b|\bpitch & dugouts?\b|^space marines: (command pack|kommandoset)\b|\barena mortis\b|\bkill team arena\b'
+    category: game-accessory
+    note: cards, sleeves, gauges, pitches and boards
+  - nameMatches: '\bmap of the old world\b'
+    category: merch
+    note: a calendar
+
+  # Things to build and paint with.
+  - nameMatches: '\bpaint set\b|\+ paints\b|\bpaints (\+|and) tools\b'
+    category: paint-set
+    packaging: set
+    note: a few models with paints and a brush, as the 17 class is filed
+  - nameMatches: '\bcitadel plastic glue\b'
+    category: hobby-auxiliary
+    role: build
+
+  # Models, last.
+  - nameMatches: '\b(introductory set|einsteiger set|army set|armeeset|battle march army|battleforce|army reinforcement set|second season edition|skirmish core set|nightvault core game|1st edition starter box|kill team: armageddon|brawlers of behemat|behemats schl.ger|tooth and claw|getting started with (orks|space marines))\b'
+    category: miniatures
+    packaging: set
+  - nameMatches: '\bspace marine heroes\b|\bbandai intercessor\b|\b(terminator assault|heavy weapon|vanguard veteran) squad\b|\bblack powder\b.*\bconfederate\b|\bMIDDLE-EARTH SBG: (CASTELLANS|HALBARAD|IN THE CLUTCHES|WILDMEN)|\(LOTR - Good\)$'
+    category: miniatures
+  - nameMatches: '^(OLD )?(Khazalite Holds|Orruk Warclans|ORCS AND GOBLINS|Maggotkin of Nurgle|Ogor Mawtribes|Nighthaunt|Orks|Stormcast Eternals|Sons of Behemat|Tau Empire|Slaves to Darkness|Tyranids|Space Wolves|Necromunda: Orlock)\b.*\b(Clangunners|Clanshields|Fjori''s Vengeance|Gholems|Valankrom|Hjulda|Spearhead|Oathkeeper Cannon|Ormyr|Runewright|Thrynn|Valayan Guardians|Killaboss|Mugruk|Gutrippa|Plague Drones|Cleavers|Mantrapper|Maulbeast|Chainrasps|Kommand Krew|Annihilation Host|Farstalker Kinband|Legion of Damnation|Trygon|Tyrannocyte|Champions of Fenris|Ogryn Minders|Road Sergeants|Road Warriors)\b'
+    category: miniatures
+  - nameMatches: '\b(Wraithlord|Dexcessa|Ironbreakers|Shardspeaker|Vanguard-Hunters|Tree-Revenants|Legion Cataphractii|Skeleton (Archers|Chariots|Horsemen|Warriors)|Eradicators|Indomitus Task Force|Vanguard Taskforce|Champions of Armageddon|Lexicanum Varus|Lieutenant with Storm Shield|Severina Raine|Beastmaster|Knights Panther|Visarch|Thricefold Discord|Realmgore Ritualist|Obsidius Mallex|General on Griffon|Defiler von Games Workshop)\b'
+    category: miniatures
+    note: units and characters other shops list without GW's code

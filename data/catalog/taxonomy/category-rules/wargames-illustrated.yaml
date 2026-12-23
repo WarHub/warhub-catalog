@@ -17,3 +17,7 @@ clauses:
     # says so instead of reading as undecided -- see the reason above.
     generic: true
     note: 4 undecided; control 20, 100%
+
+  - nameMatches: '\bWargames Illustrated\b.*\b\d{3}$'
+    category: book
+    note: an issue by its month and number

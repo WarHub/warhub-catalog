@@ -33,3 +33,18 @@ clauses:
     note: >-
       60 fills; 156/156. The clause already existed and decided only the GAME -- it never set a
       category, so the 60 German ret-radaddel rows it reaches stayed undecided.
+
+  # Titles CMON's own site lists without a word on what they are, read one by one on 2026-12-23.
+  # The two comics come from its `CMON Comics` line. Left undecided: `Demo for grid`, and
+  # `Scoop - Extra Game Mode`, which nothing explains.
+  - nameMatches: '^(Dust: London Falling|The Chronicles of HATE\b)'
+    category: book
+    note: graphic novels
+  - nameMatches: '^(A Song of Ice & Fire: Tactics\b|Bolton Bastard.s Girls|Stag Knights)'
+    category: miniatures
+    gameSystems: [asoiaf]
+  - nameMatches: '^(Monsoon|The Grizzled: Armistice) Digital$'
+    category: board-game
+    packaging: digital
+  - nameMatches: '^(ATRAH|Airship City|Android: Run the Citadel|Blue Moon City|Bug Hunt|Classic Art|Cthulhu:|DC Super Heroes United|DCeased|Dream On|Dune: War for Arrakis|Ethnos|Fairy Perfume|Fairy Tale Inn|Foodies|God of War:|Grow Sky|HATE$|Kick-Ass|KumoKumo Park|Marvel United:|Marvel Zombies|Masters of The Universe:|Metal Gear Solid:|Modern Art:|Monolyth|Mordred|Narcos|Nova Era|Nyakuza|Peanuts Talent Show|Project: ELITE|Scooby-Doo:|Sheriff of Nottingham|Stranger Things:|Sugar Blast|Super Fantasy Brawl|The Others: 7 Sins|Victorian Masterminds|Wacky Races|XenoShyft)'
+    category: board-game
