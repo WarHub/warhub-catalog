@@ -1,9 +1,11 @@
 # tools/acquisition/tests/test_listings.py
 """What describes the listing and not the product comes off first (resolve/listings.py)."""
+import pytest
+
 from warhub_acquisition.models.observation import Observation
 from warhub_acquisition.resolve.attributes import resolve_attributes
 from warhub_acquisition.resolve.corroborate import EanResolution
-from warhub_acquisition.resolve.listings import as_products
+from warhub_acquisition.resolve.listings import as_products, says_discontinued
 
 
 def row(key: str, **kw: object) -> Observation:
@@ -68,3 +70,35 @@ def test_a_product_is_never_named_after_a_gift_copy_while_it_has_a_listing() -> 
         "wyrd-games/WYR21530", [copy, listing], {"mfr-wyrd": "manufacturer"}, EanResolution(None, None, []), "WYR21530"
     )
     assert product.name == "Limited Edition - Miss Tique"
+
+
+@pytest.mark.parametrize(("title", "name"), [
+    ("Orc Army – DISCONTINUED", "Orc Army"),
+    ("Orc Army (Mantic Essentials) DISCONTINUED", "Orc Army (Mantic Essentials)"),
+    ("DISCONTINUED Dreadball Card Deck", "Dreadball Card Deck"),
+    ("Empire of Dust Army – DISCONTINED", "Empire of Dust Army"),
+    ("Matt White Spray 500ml UK ONLY (DISCONTINUED)", "Matt White Spray 500ml"),
+    ("Dreadball Accessories *DISCONTINUED*", "Dreadball Accessories"),
+])
+def test_discontinued_is_kept_beside_the_title(title: str, name: str) -> None:
+    out = read(row("mfr-shop:a", name=title, hints={"tags": ["x"]}))["mfr-shop:a"]
+    assert (out.name, says_discontinued(out), out.hints["tags"]) == (name, True, ["x"])
+
+
+@pytest.mark.parametrize(("title", "name"), [
+    ("Star Wars: Legion - Barc Speeder (PREORDER)", "Star Wars: Legion - Barc Speeder"),
+    ("SERAPHON DICE - PRE-ORDER (WAVE 2)", "SERAPHON DICE"),
+    ("SPIKE! ALMANAC 2024 Pre-Order", "SPIKE! ALMANAC 2024"),
+    ("Spartan Killers JAN 2027  Pre-Order", "Spartan Killers"),
+    ("All-In Bundle [Pre-Orders Ended 31st August]", "All-In Bundle"),
+    ("Fireteam Phoenix [Special Issue – Sold Out for 2026]", "Fireteam Phoenix [Special Issue]"),
+    ("[STORE ONLY] The Colour Forge Brush Pack", "The Colour Forge Brush Pack"),
+    ("(FIRST RESTOCK) Battle March General's Companion", "Battle March General's Companion"),
+    # Part of the name:
+    ("Infinity: Glyph Warcor Pre-Order Exclusive Edition", "Infinity: Glyph Warcor Pre-Order Exclusive Edition"),
+    ("Mars Pattern Warhound Titan Mega Bolter (Left Arm only)", "Mars Pattern Warhound Titan Mega Bolter (Left Arm only)"),
+    ("Colonel Schaeffers Last Chancers", "Colonel Schaeffers Last Chancers"),
+])
+def test_a_note_on_how_it_sells_is_no_part_of_the_name(title: str, name: str) -> None:
+    out = read(row("ret-shop:a", name=title), kind="retailer")["ret-shop:a"]
+    assert (out.name, says_discontinued(out)) == (name, False)

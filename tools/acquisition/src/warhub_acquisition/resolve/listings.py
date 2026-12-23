@@ -1,7 +1,7 @@
 # tools/acquisition/src/warhub_acquisition/resolve/listings.py
 """What a store's row says about its LISTING, taken off before anyone reads it as a product.
 
-The ledger keeps what a store published, word for word. Three things a store publishes describe
+The ledger keeps what a store published, word for word. Four things a store publishes describe
 its listing and not the thing sold:
 
 A GIFT COPY. The free-gift app some Shopify stores run puts a second listing beside each product a
@@ -16,6 +16,11 @@ the price field nobody filled in.
 
 A NOTE IN THE SHOP'S OWN LANGUAGE. radaddel writes `(englisch)` after the title of an English
 edition. The makers write `(ENGLISH)`, and only then do the two titles match.
+
+A NOTE ON HOW IT SELLS, before or after the title: `(PREORDER)`, `– SOLD OUT`, `UK ONLY`. It
+comes and goes while the product stays, and a product with no code takes its id from the title.
+`DISCONTINUED` is the one note that says something about the product, so it is kept beside the
+title (`says_discontinued`); whose word that is, attributes.py decides.
 """
 import re
 from collections.abc import Mapping
@@ -26,10 +31,39 @@ _GIFT_COPY = "-sca_clone_freegift"
 _PRICES = ("priceGbp", "priceUsd", "priceEur", "priceCad")
 _NO_PRICE: dict[str, None] = dict.fromkeys(_PRICES)
 _IN_ENGLISH = re.compile(r"\(englisch\)", re.IGNORECASE)
+_DISCONTINUED = r"DISCONTIN\w*"
+_MONTH = r"(?:(?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)[A-Z]* \d{4}\s+)"
+_NOTE = (
+    rf"(?:{_DISCONTINUED}|PRE-?ORDERS? ENDED [^\])]+|{_MONTH}?PRE-?ORDER(?: \(WAVE \d+\))?|SOLD OUT(?: FOR \d{{4}})?|OUT OF STOCK"
+    r"|NOT AVAILABLE|LIMITED AVAILABILITY|NEW VERSION AVAILABLE|EARLY ACCESS|FIRST RESTOCK|ON SALE|CLEARANCE"
+    r"|FREEZE WARNING|(?:STORE|UK) ONLY)"
+)
+_NOTE_BEFORE = re.compile(rf"^[(\[*]?(?P<note>{_NOTE})[)\]*]?[\s:–-]+", re.IGNORECASE)
+_NOTE_AFTER = re.compile(rf"(?:^|[\s/–-]+|(?<=\W))[(\[*\"]?(?P<note>{_NOTE})[)\]*\"]?$", re.IGNORECASE)
+# `[Special Issue – Sold Out for 2026]`: the special issue is the product, the rest is the note.
+_NOTE_WITHIN = re.compile(rf"\s*–\s*(?P<note>{_NOTE})(?=\]$)", re.IGNORECASE)
+_SAYS = "listedAs"
 
 
 def is_gift_copy(key: str) -> bool:
     return key.endswith(_GIFT_COPY)
+
+
+def says_discontinued(row: Observation) -> bool:
+    return row.hints.get(_SAYS) == "discontinued"
+
+
+def _without_notes(row: Observation) -> Observation:
+    name, notes = row.name.strip(), []
+    while found := _NOTE_WITHIN.search(name) or _NOTE_AFTER.search(name) or _NOTE_BEFORE.search(name):
+        name = (name[: found.start()] + name[found.end() :]).strip()
+        notes.append(found["note"])
+    if not notes or not name:
+        return row
+    update: dict[str, object] = {"name": name}
+    if any(re.match(_DISCONTINUED, note, re.IGNORECASE) for note in notes):
+        update["hints"] = {**row.hints, _SAYS: "discontinued"}
+    return row.model_copy(update=update)
 
 
 def _gift_copy(row: Observation, original: Observation | None) -> Observation:
@@ -63,5 +97,5 @@ def as_products(rows: Mapping[str, Observation], kind: str) -> list[Observation]
             if _IN_ENGLISH.search(row.name):
                 update["name"] = _IN_ENGLISH.sub("(English)", row.name)
             row = row.model_copy(update=update) if update else row
-        products.append(row)
+        products.append(_without_notes(row))
     return products

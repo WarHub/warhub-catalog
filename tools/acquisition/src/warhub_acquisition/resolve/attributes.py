@@ -6,7 +6,7 @@ from warhub_acquisition.taxonomy import Settings
 from warhub_acquisition.models.descriptor import KIND_PRIORITY, kind_of
 from warhub_acquisition.models.observation import Observation
 from warhub_acquisition.resolve.corroborate import EanResolution
-from warhub_acquisition.resolve.listings import is_gift_copy
+from warhub_acquisition.resolve.listings import is_gift_copy, says_discontinued
 from warhub_acquisition.resolve.set_refs import (
     content_skus_from_case_sku,
     content_skus_from_description,
@@ -31,6 +31,47 @@ _DIRECT_FIELDS = ("name", "sku", "availability", "url", "imageUrl", "priceGbp", 
 
 def _first(values: list[object | None]) -> object | None:
     return next((value for value in values if value is not None), None)
+
+
+def _lifecycle(members: list[Observation], kinds: dict[str, str], miss_threshold: int) -> tuple[str, bool]:
+    """The product's status, and whether every shop that had it has stopped listing it.
+
+    A MAKER'S OWN WORD DECIDES. What its shop lists is `current`. What it says it withdrew is
+    `discontinued`, whoever still has stock, the maker included: a shop's stock is `availability`.
+    It says so in a dated register (an `archived` row: GW's, gw_trade_sheets.py) or in the title of
+    the listing ("Orc Army - DISCONTINUED", listings.py). What its shop has merely stopped listing is
+    `suspected-discontinued`.
+
+    A RESELLER'S LISTING says a product is `current` only where the maker says nothing, and not when
+    its title says the reseller has discontinued it. That is about the reseller's shelf.
+
+    THE FROZEN IMPORT copied its titles from the makers' shops, so "DISCONTINUED" in one is the
+    maker's word too, until the maker lists the product without it. A lifecycle it states as a field
+    is a maintainer's decision, and wins.
+
+    A barcode database corroborates a barcode and says nothing about sale: its rows are never missed,
+    so they count in neither direction.
+    """
+    kind = {member.key: kind_of(member, kinds) for member in members}
+    curated = [member for member in members if kind[member.key] == "curated"]
+    maker = [member for member in members if kind[member.key] == "manufacturer"]
+    curated_status = _first([member.hints.get("status") for member in curated])
+    if curated_status in ("discontinued", "delisted"):
+        return str(curated_status), False
+
+    live = [member for member in members if not member.archived and kind[member.key] != "barcode-db"]
+    shops = [member for member in live if kind[member.key] != "curated"]
+    listed = [m for m in shops if m.missStreak < miss_threshold and not says_discontinued(m)]
+    if any(kind[member.key] == "manufacturer" for member in listed):
+        return "current", False
+    withdrawn = any(member.archived for member in maker) or any(says_discontinued(m) for m in [*maker, *curated])
+    if withdrawn or not live:
+        return "discontinued", False
+    if not shops:
+        return str(curated_status or "current"), False
+    if listed and not maker:
+        return "current", False
+    return "suspected-discontinued", all(member.missStreak >= miss_threshold for member in shops)
 
 
 def resolve_attributes(
@@ -218,37 +259,9 @@ def resolve_attributes(
     if fields.get("role") is not None:
         fields["roleBasis"] = "stated"
 
-    curated_status = _first(
-        [member.hints.get("status") for member in members if kind_of(member, kinds) == "curated"]
-    )
-    # barcode-db members never run a full_sweep -- their strategy only ever corroborates EAN, so
-    # their missStreak is permanently frozen at 0 and their presence says NOTHING about liveness
-    # in either direction. They are excluded from BOTH lifecycle collections: from scraped_live
-    # (a frozen missStreak would keep `any(missStreak < miss_threshold)` true forever, pinning
-    # status: current after every real source decayed) AND from live (a weekly bdb corroboration
-    # of a recovered archived-only entity's provisional EAN must not flip discontinued->current).
-    live = [
-        member
-        for member in members
-        if not member.archived and kind_of(member, kinds) != "barcode-db"
-    ]
-    scraped_live = [member for member in live if kind_of(member, kinds) != "curated"]
-    if not live:
-        status = "discontinued"
-    elif not scraped_live:
-        # curated-only OR curated+bdb-only entity (e.g. legacy import not yet re-observed live,
-        # or a legacy entity corroborated only by a barcode-db EAN lookup): trust the curated
-        # claim if one exists; curated sources are never miss-flagged. Note a bdb-only entity
-        # with NO curated member also lands here (scraped_live empty, curated_status None) and
-        # falls through to "current" -- consistent with bdb never driving lifecycle on its own.
-        status = str(curated_status) if curated_status else "current"
-    elif any(member.missStreak < miss_threshold for member in scraped_live):
-        status = "current"
-    else:
-        status = "suspected-discontinued"
+    status, off_every_shelf = _lifecycle(members, kinds, miss_threshold)
+    if off_every_shelf:
         fields["availability"] = "unknown"
-    if curated_status in ("discontinued", "delisted"):
-        status = str(curated_status)  # explicit curated lifecycle always wins
 
     return CanonicalProduct(
         id=entity,
