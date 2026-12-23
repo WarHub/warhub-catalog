@@ -706,6 +706,27 @@ def test_a_trade_packs_number_names_its_product_unless_the_barcode_disagrees() -
     assert filed("99189950002064") == "games-workshop/99189950002"
 
 
+def test_a_hobby_number_names_the_one_product_that_has_it() -> None:
+    taxonomy = Taxonomy({"games-workshop": Manufacturer(
+        slug="games-workshop", name="GW", codePattern=r"\d{11}", codeStrip=["GWS"], shortCode=r"\d{2,3}-\d{2,3}")})
+    gw = [
+        obs("mfr-gw:pot", sku="99100000001", ean="5011921000012", name="TN: TEST WOOD 1 12ML ROW", hints={"sscCode": "20-021"}),
+        obs("mfr-gw:old", sku="99100000002", name="TEST KNIGHTS", hints={"sscCode": "41-01"}),
+        obs("mfr-gw:new", sku="99100000003", name="TEST KNIGHTS", hints={"sscCode": "41-01"}),
+    ]
+    def filed(**row: object) -> str | None:
+        joined = join_observations([*gw, obs("ret-goblin:x", **row)], taxonomy, KINDS, Matches())
+        assert sum(map(len, joined.entities.values())) == 4
+        return joined.hint_codes.get("ret-goblin:x")
+    assert filed(name="Tone: Test Wood 1 (12ml) 20-021") == "99100000001"
+    assert filed(name="Test Wood 1", sku="GWS20-021") == "99100000001"
+    assert filed(name="Tone: Test Wood 1 (12ml) 20-021 / 20-022") is None  # which of the two?
+    assert filed(name="Caledor Sky 20-021") is None  # the number is another product's
+    assert filed(name="Test Knights 41-01") is None  # two codes have it
+    # The barcode decides: this is a pot GW does not list, whoever else has its number.
+    assert filed(name="Tone: Test Wood 1 (12ml) 20-021", ean="5011921000029") is None
+
+
 def test_reassign_manufacturer_moves_a_reseller_row_to_the_real_maker() -> None:
     # A store's catalogue filed someone else's accessory under the store's own brand. Both sides
     # already exist, each holding the same barcode, so the catalog publishes the item twice and

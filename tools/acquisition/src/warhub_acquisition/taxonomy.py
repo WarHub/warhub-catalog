@@ -37,6 +37,10 @@ class Manufacturer(BaseModel):
     # when the maker brings out a new release may leave the old release's barcode on the page, so
     # `resolve/join.py` believes it only where the barcode does not say another product.
     packCode: str | None = None
+    # The maker's short number of a product, where shops write that and not the code (GW's `21-25`,
+    # `hints.sscCode` in its own sheets). Several codes may share one, so `resolve/join.py` reads it
+    # only where the maker gives it to a single code.
+    shortCode: str | None = None
     gs1Prefixes: list[str] = Field(default_factory=list)
     # A regex matched at the start of a barcode: the part of the maker's GS1 block it took numbers
     # from in turn, so that of two releases of one product the later one has the higher number.
@@ -75,6 +79,20 @@ class Taxonomy:
             return None
         pack = re.fullmatch(spec.packCode, number.replace(" ", ""), flags=re.IGNORECASE)
         return self.normalize_code(manufacturer, pack[1]) if pack else None
+
+    def short_code(self, manufacturer: str, number: str | None, title: str) -> str | None:
+        """The short number a listing gives, as its article number or once in its title
+        (`Manufacturer.shortCode`)."""
+        spec = self.manufacturers.get(manufacturer)
+        if spec is None or spec.shortCode is None:
+            return None
+        bare = (number or "").upper().replace(" ", "")
+        for prefix in spec.codeStrip:
+            bare = bare.removeprefix(prefix.upper())
+        if re.fullmatch(spec.shortCode, bare):
+            return bare
+        found = set(re.findall(rf"(?<![\w-])(?:{spec.shortCode})(?![\w-])", title))
+        return found.pop() if len(found) == 1 else None
 
     def normalize_code(self, manufacturer: str, sku: str | None) -> str | None:
         spec = self.manufacturers.get(manufacturer)

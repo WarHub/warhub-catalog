@@ -10,6 +10,10 @@ manufacturers:
     # `9918995814506` is six pots of `99189958145`. On 2026-12-23, 80 of Goblin Gaming's 373 rows had
     # the pack number of a paint's present release beside the barcode of the one before it.
     packCode: '(\d{11})0[1-9]'
+    # The hobby number, `sscCode` in GW's trade sheets. Of the 2,350 shop listings that give one GW
+    # has for a single code, and a barcode GW assigns, 2,343 have the barcode of that code (measured
+    # 2026-12-23): two gave a wrong number, and five are older boxes whose own code GW's sheets lack.
+    shortCode: '\d{2,3}-\d{2,3}'
     gs1Prefixes: ['5011921']
     # Of the 765 declared GW links with both barcodes here, 753 rise; the other 12
     # are regional editions and paint sets (measured 2026-12-23).
