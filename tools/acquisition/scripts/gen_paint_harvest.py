@@ -265,7 +265,11 @@ CROSSOVER_REASON = {
     # chart lists, colour or not, and they cross as `paint` with a `role`. They are still refused
     # HERE, for the same reason as before: the archive is the chart's colours, and these are the
     # agents sold beside them, addressable as products and not as archive records.
-    "paint": "auxiliary agent the maker sells beside its colours -- a product with a role, claimed by the product catalog",
+    "paint": "sold beside the pots (a thinner, a cleaner, a marker) -- a product with a role, claimed by the product catalog",
+    "hobby-auxiliary": "a brush, a tool or glue -- crosses to the product catalog",
+    "miniatures": "a figure -- crosses to the product catalog",
+    "book": "a book -- crosses to the product catalog",
+    "merch": "merchandise -- crosses to the product catalog",
 }
 
 
@@ -874,7 +878,7 @@ def bridge_ak() -> BrandHarvest:
             out.candidates.append(
                 {"name": name_raw, "sku": sku or None, "url": o.get("url"),
                  "source": "mfr-ak-interactive",
-                 "reason": "not a single pot of paint (a guide, a book, a figure)"}
+                 "reason": "not a single pot of paint"}
             )
             continue
 
@@ -943,15 +947,6 @@ def tap_split(title: str) -> tuple[str | None, str]:
     return None, title.strip()
 
 
-def tap_refusal(sku: str, title: str) -> str:
-    """Why a row of the shop that is no pot of paint is not in the paint catalog."""
-    if sku.startswith("BNDL"):
-        return "shop bundle: several products at one price, with no barcode of its own"
-    if sku.startswith("SM"):
-        return "a marker, not a pot -- a product"
-    return "not a single pot of paint (a box of several, a brush, a tool)"
-
-
 def bridge_armypainter() -> BrandHarvest:
     """thearmypainter.com, the maker's own shop.
 
@@ -964,8 +959,9 @@ def bridge_armypainter() -> BrandHarvest:
     for o in paint_rows("mfr-armypainter", out):
         sku = str(o.get("sku") or "")
         prefix, paint_name = tap_split(o["name"])
-        if TAP_SINGLE_SKU.fullmatch(sku) is None or "triad" in o["name"].lower():
-            out.refuse(o, "mfr-armypainter", tap_refusal(sku, o["name"]))
+        if TAP_SINGLE_SKU.fullmatch(sku) is None:
+            out.refuse(o, "mfr-armypainter", "shop bundle: several products at one price, with no barcode of its own"
+                       if sku.startswith("BNDL") else "not a single pot of paint")
             continue
         set_hint = TAP_SET_BY_PREFIX.get(prefix or "") or TAP_SET_BY_SKU.get(sku)
         # Code-match against ARCTURUS-shaped codes only (store SKUs carry a P/S packaging

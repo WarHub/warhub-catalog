@@ -152,7 +152,10 @@ crossoverToProducts:
     # committed AK archive name matches the lists at all. Re-derive both with
     # crossover.clause_matches over data/evidence/products/mfr-ak-interactive/observations.jsonl
     # and over the names in data/paints/brands/ak-interactive.yaml.
-    - nameMatches: '\bCLEANER\b'
+    #
+    # `FOR BRUSHES` are the two Abteilung 502 gels that clean and reshape a brush (AKABT114,
+    # AKABT117): sold among the paints, and never in one.
+    - nameMatches: '\b(CLEANER|FOR BRUSHES)\b'
       category: paint
       role: cleaner
     - nameMatches: '\bMICROFILLER\b'
@@ -161,5 +164,15 @@ crossoverToProducts:
     - nameMatches: '\b(THINNER|BURNISHING|FLUID)\b'
       category: paint
       role: medium
+    # Abteilung 502 is also AK's label for books and for resin figures (the last clause), and the
+    # sweep of its shelf brings them along. AK files each under its own shelf.
+    - hintContainsAny: {categorySlugs: [book]}
+      category: book
+    # "DELUXE EDITION BOX": the boxes of the dense acrylics are the AKAD1xx.
+    - codeMatches: '^AKAD1\d\d$'
     - hintContainsAny: {categorySlugs: [3rd-set, paints-acrylics-sets, b2b-3gen-sets]}
     - nameMatches: '\b(SET|COLLECTION|FULL RANGE|BRIEFCASE|WOODEN BOX)\b'
+    # LAST: AKPACK74 is a figure boxed with the paints for it. AK files it under both shelves, and it
+    # is a set.
+    - hintContainsAny: {categorySlugs: [historical-figure-series]}
+      category: miniatures

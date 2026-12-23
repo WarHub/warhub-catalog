@@ -1,0 +1,20 @@
+manufacturer: ak-interactive
+reason: >-
+  WHICH PERIOD, FOR THE ONLY FIGURES AK MAKES. The Abteilung 502 Historical Figure Series (ABT10xx)
+  are display figures in resin, sold for no game, and AK names the war or the century of nearly
+  every one. The category is AK's own shelf (see mfr-ak-interactive.yaml), so this table answers
+  the setting alone.
+
+
+  Two are left out because their page gives no date: ABT1024, an Oerlikon 20 mm gun, and ABT1028,
+  "The Old Pirate".
+clauses:
+  - codeMatches: '^ABT10(01|02|04)$'
+    settings: [world-war-two]
+    note: the 8th Army, a pilot at Midway, and the Free India Legion of 1941-1945
+  - codeMatches: '^ABT10(11|12|16|17|19|20|30|31)$'
+    settings: [ancient-and-medieval]
+    note: Celts of the 3rd century B.C. to Robin Hood
+  - codeMatches: '^ABT10(10|13|14|15|18|21|22|25|26|27|32|33|34|38)$'
+    settings: [horse-and-musket]
+    note: a pirate captain of 1700 to the American Civil War

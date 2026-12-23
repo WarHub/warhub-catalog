@@ -1,53 +1,41 @@
 summary:
-  products: 30450
-  undecided: 2062
+  products: 30530
+  undecided: 2058
   byBasis:
     code: 8465
-    lexicon: 798
-    mapped: 18040
+    lexicon: 797
+    mapped: 17996
     override: 14
     paint-barcode: 30
-    stated: 1041
-    unknown: 2062
-  decidedThisRun: 27333
+    stated: 1170
+    unknown: 2058
+  decidedThisRun: 27288
   gameSystemsByBasis:
     classified: 991
     code: 5092
     mapped: 3091
-    not-applicable: 8569
+    not-applicable: 8618
     override: 101
-    setting: 1142
+    setting: 1167
     stated: 9421
-    unknown: 2043
+    unknown: 2049
   settingsByBasis:
-    code: 1033
+    code: 1058
     derived: 18690
     mapped: 11
-    not-applicable: 8640
+    not-applicable: 8689
     override: 3
-    unknown: 2073
+    unknown: 2079
   rolesByBasis:
     code: 115
     lexicon: 151
-    mapped: 1282
-    none: 22840
+    mapped: 1272
+    none: 22916
     override: 2
     paint-archive: 2017
-    stated: 16
-    unknown: 4027
+    stated: 53
+    unknown: 4004
 conflicts:
-  - entity: army-painter/awakened-ancient-alloy-combat-se7ens
-    type: category-disagreement
-    detail: 'retailer: ret-goblingaming=paint; ret-radaddel=paint-set -- a tie, left to the code and name rungs'
-  - entity: army-painter/black-relic-armour-combat-se7ens
-    type: category-disagreement
-    detail: 'retailer: ret-goblingaming=paint; ret-radaddel=paint-set -- a tie, left to the code and name rungs'
-  - entity: army-painter/field-gear-green-combat-se7ens
-    type: category-disagreement
-    detail: 'retailer: ret-goblingaming=paint; ret-radaddel=paint-set -- a tie, left to the code and name rungs'
-  - entity: army-painter/purple-xenos-flesh-combat-se7ens
-    type: category-disagreement
-    detail: 'retailer: ret-goblingaming=paint; ret-radaddel=paint-set -- a tie, left to the code and name rungs'
   - entity: games-workshop/60010399003
     type: category-disagreement
     detail: 'retailer: ret-gamenerdz=board-game; ret-goblingaming=miniatures -- a tie, left to the code and name rungs'
@@ -609,17 +597,6 @@ unmapped:
       wouldDecide: 1
     - value: 'breadcrumbs=Infinity ITS Book Season 9: Treason'
       wouldDecide: 1
-  ret-goblingaming:
-    - value: productType=Paints
-      wouldDecide: 4
-    - value: tags=New Releases
-      wouldDecide: 4
-    - value: tags=Paint & Hobby
-      wouldDecide: 4
-    - value: tags=Paints
-      wouldDecide: 4
-    - value: vendor=The Army Painter
-      wouldDecide: 4
   ret-radaddel:
     - value: tags=Gamers Grass
       wouldDecide: 273
@@ -681,10 +658,6 @@ unmapped:
       wouldDecide: 17
     - value: tags=6mm Grass Tuft
       wouldDecide: 16
-    - value: tags=The Army Painter
-      wouldDecide: 16
-    - value: vendor=The Army Painter
-      wouldDecide: 16
     - value: tags=4-5mm Grass Tufts
       wouldDecide: 14
     - value: tags=6MM GRASS TUFTS*
@@ -701,6 +674,10 @@ unmapped:
       wouldDecide: 13
     - value: tags=Renedra Bases
       wouldDecide: 13
+    - value: tags=DESERTS OF MAAHL BASES*
+      wouldDecide: 12
+    - value: tags=Decals & Gelände
+      wouldDecide: 12
   ret-tistaminis:
     - value: vendor=Gamers Grass
       wouldDecide: 117
