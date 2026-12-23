@@ -13,6 +13,8 @@
 #                  supplies. Distinct from data/paints/harvest/*.yaml `additions:`, which are
 #                  GENERATED from observed manufacturer listings and rewritten by the generator.
 #   aliases:       <brand-slug> -> {new identity key: old identity key} (reconciler renames)
+#                  Every change of name, set, code or hex needs one, except a change of capitals
+#                  only, which leaves the identity as it was.
 #   retract:       <brand-slug> -> [identity key] (drop from the archive)
 #   adopt:         <brand-slug> -> {"{Name}|{Set}" or stored id: release key}. For a brand built
 #                  from a roster (data/paints/rosters/): ties an archived record to the roster
@@ -1015,30 +1017,9 @@ aliases:
     'Mr Color Lascivus|Clear Pale Orange|CL04|#FBD3A0': 'Mr Color Lascivus|Clear Pale Orange|SM214|#FBD3A0'
     'Mr Color Lascivus|Clear Pale Brown|CL05|#F4A26A': 'Mr Color Lascivus|Clear Pale Brown|SM215|#F4A26A'
     # Names corrected against the maker's list.
-    'Acrysion|IJA Green|N60|#004D39': 'Acrysion|Ija Green|N60|#004D39'
     'Acrysion|Dark Gray (1)|N82|#909694': 'Acrysion|Darkgray (1)|N82|#909694'
     'Acrysion|Dark Gray (2)|N83|#3A555A': 'Acrysion|Darkgray (2)|N83|#3A555A'
-    'Aqueous Hobby Color|IJA Green|H60|#00523A': 'Aqueous Hobby Color|Ija Green|H60|#00523A'
-    'Aqueous Hobby Color|IJA Gray|H62|#86A092': 'Aqueous Hobby Color|Ija Gray|H62|#86A092'
     'Aqueous Hobby Color|Clear Green|H94|#009944': 'Aqueous Hobby Color|Glear Green|H94|#009944'
-    'Aqueous Hobby Color|Gray FS36081|H301|#17383B': 'Aqueous Hobby Color|Gray Fs36081|H301|#17383B'
-    'Aqueous Hobby Color|Green FS34092|H302|#004540': 'Aqueous Hobby Color|Green Fs34092|H302|#004540'
-    'Aqueous Hobby Color|Green FS34102|H303|#295245': 'Aqueous Hobby Color|Green Fs34102|H303|#295245'
-    'Aqueous Hobby Color|Olive Drab FS34087|H304|#283A35': 'Aqueous Hobby Color|Olive Drab Fs34087|H304|#283A35'
-    'Aqueous Hobby Color|Gray FS36118|H305|#275D58': 'Aqueous Hobby Color|Gray Fs36118|H305|#275D58'
-    'Aqueous Hobby Color|Gray FS36270|H306|#6E7173': 'Aqueous Hobby Color|Gray Fs36270|H306|#6E7173'
-    'Aqueous Hobby Color|Gray FS36320|H307|#2B848C': 'Aqueous Hobby Color|Gray Fs36320|H307|#2B848C'
-    'Aqueous Hobby Color|Gray FS36375|H308|#46A0A9': 'Aqueous Hobby Color|Gray Fs36375|H308|#46A0A9'
-    'Aqueous Hobby Color|Green FS34079|H309|#0D4440': 'Aqueous Hobby Color|Green Fs34079|H309|#0D4440'
-    'Aqueous Hobby Color|Brown FS30219|H310|#494B3C': 'Aqueous Hobby Color|Brown Fs30219|H310|#494B3C'
-    'Aqueous Hobby Color|Gray FS36622|H311|#F8FBED': 'Aqueous Hobby Color|Gray Fs36622|H311|#F8FBED'
-    'Aqueous Hobby Color|Green FS34227|H312|#00804C': 'Aqueous Hobby Color|Green Fs34227|H312|#00804C'
-    'Aqueous Hobby Color|Yellow FS33531|H313|#EAC850': 'Aqueous Hobby Color|Yellow Fs33531|H313|#EAC850'
-    'Aqueous Hobby Color|Blue FS35622|H314|#E6F4F3': 'Aqueous Hobby Color|Blue Fs35622|H314|#E6F4F3'
-    'Aqueous Hobby Color|Gray FS16440|H315|#AEC2AE': 'Aqueous Hobby Color|Gray Fs16440|H315|#AEC2AE'
-    'Aqueous Hobby Color|White FS17875|H316|#FFFFFF': 'Aqueous Hobby Color|White Fs17875|H316|#FFFFFF'
-    'Aqueous Hobby Color|Gray FS36231|H317|#3E5C54': 'Aqueous Hobby Color|Gray Fs36231|H317|#3E5C54'
-    'Aqueous Hobby Color|Gray FS26440|H325|#AABBA4': 'Aqueous Hobby Color|Gray Fs26440|H325|#AABBA4'
     'Aqueous Hobby Color|Blue FS15044|H326|#1F3134': 'Aqueous Hobby Color|Blue Fs15044 A|H326|#1F3134'
     'Aqueous Hobby Color|Red FS11136|H327|#A22327': 'Aqueous Hobby Color|Red Fs11136 A|H327|#A22327'
     'Aqueous Hobby Color|Blue FS15050|H328|#1E3042': 'Aqueous Hobby Color|Blue Fs15050 A|H328|#1E3042'
@@ -1064,76 +1045,11 @@ aliases:
     'Aqueous Hobby Color|RLM81 Brown Violet|H421|#4B5649': 'Aqueous Hobby Color|RLM81 Brown Violet A|H421|#4B5649'
     'Aqueous Hobby Color|RLM82 Light Green|H422|#407038': 'Aqueous Hobby Color|RLM82 Light Green A|H422|#407038'
     'Aqueous Hobby Color|RLM83 Dark Green|H423|#15614E': 'Aqueous Hobby Color|RLM83 Dark Green A|H423|#15614E'
-    'Mr Color|IJA Green|16|#004D39': 'Mr Color|Ija Green|16|#004D39'
-    'Mr Color|RLM71 Dark Green|17|#595A4F': 'Mr Color|Rlm71 Dark Green|17|#595A4F'
-    'Mr Color|RLM70 Black Green|18|#233C50': 'Mr Color|Rlm70 Black Green|18|#233C50'
-    'Mr Color|RLM74 Gray Green|36|#053C3E': 'Mr Color|Rlm74 Gray Green|36|#053C3E'
-    'Mr Color|RLM75 Gray Violet|37|#485D56': 'Mr Color|Rlm75 Gray Violet|37|#485D56'
-    'Mr Color|RLM02 Gray|60|#9F9D89': 'Mr Color|Rlm02 Gray|60|#9F9D89'
-    'Mr Color|RLM04 Yellow|113|#F7AB00': 'Mr Color|Rlm04 Yellow|113|#F7AB00'
-    'Mr Color|RLM23 Red|114|#C8113D': 'Mr Color|Rlm23 Red|114|#C8113D'
-    'Mr Color|RLM65 Light Blue|115|#779AA8': 'Mr Color|Rlm65 Light Blue|115|#779AA8'
-    'Mr Color|RLM66 Black Gray|116|#3E3A39': 'Mr Color|Rlm66 Black Gray|116|#3E3A39'
-    'Mr Color|RLM76 Light Blue|117|#BFD5D4': 'Mr Color|Rlm76 Light Blue|117|#BFD5D4'
-    'Mr Color|RLM78 Light Blue|118|#81A7B6': 'Mr Color|Rlm78 Light Blue|118|#81A7B6'
-    'Mr Color|RLM79 Sand Yellow|119|#947054': 'Mr Color|Rlm79 Sand Yellow|119|#947054'
-    'Mr Color|RLM80 Olive Green|120|#003C2A': 'Mr Color|Rlm80 Olive Green|120|#003C2A'
-    'Mr Color|RLM81 Brown Violet|121|#595A4F': 'Mr Color|Rlm81 Brown Violet|121|#595A4F'
-    'Mr Color|RLM82 Light Green|122|#5D8352': 'Mr Color|Rlm82 Light Green|122|#5D8352'
-    'Mr Color|RLM83 Dark Green|123|#26544A': 'Mr Color|Rlm83 Dark Green|123|#26544A'
-    'Mr Color|Red Brown II|131|#501D11': 'Mr Color|Red Brown Ii|131|#501D11'
-    'Mr Color|Super White IV|156|#FFFFFF': 'Mr Color|Super White Iv|156|#FFFFFF'
-    'Mr Color|Gray FS36081|301|#253C45': 'Mr Color|Gray Fs36081|301|#253C45'
-    'Mr Color|Green FS34092|302|#265450': 'Mr Color|Green Fs34092|302|#265450'
-    'Mr Color|Green FS34102|303|#485D50': 'Mr Color|Green Fs34102|303|#485D50'
-    'Mr Color|Olive Drab FS34087|304|#373C34': 'Mr Color|Olive Drab Fs34087|304|#373C34'
-    'Mr Color|Gray FS36118|305|#406A68': 'Mr Color|Gray Fs36118|305|#406A68'
-    'Mr Color|Gray FS36270|306|#688887': 'Mr Color|Gray Fs36270|306|#688887'
-    'Mr Color|Gray FS36320|307|#68888F': 'Mr Color|Gray Fs36320|307|#68888F'
-    'Mr Color|Gray FS36375|308|#809E9F': 'Mr Color|Gray Fs36375|308|#809E9F'
-    'Mr Color|Green FS34079|309|#265450': 'Mr Color|Green Fs34079|309|#265450'
-    'Mr Color|Brown FS30219|310|#72624E': 'Mr Color|Brown Fs30219|310|#72624E'
-    'Mr Color|Gray FS36622|311|#EBECD5': 'Mr Color|Gray Fs36622|311|#EBECD5'
-    'Mr Color|Green FS34227|312|#2D845D': 'Mr Color|Green Fs34227|312|#2D845D'
-    'Mr Color|Yellow FS33531|313|#E8C689': 'Mr Color|Yellow Fs33531|313|#E8C689'
-    'Mr Color|Blue FS35622|314|#EBF5EC': 'Mr Color|Blue Fs35622|314|#EBF5EC'
-    'Mr Color|Gray FS16440|315|#9BADA4': 'Mr Color|Gray Fs16440|315|#9BADA4'
-    'Mr Color|White FS17875|316|#FFFFFF': 'Mr Color|White Fs17875|316|#FFFFFF'
-    'Mr Color|Gray FS36231|317|#6D796A': 'Mr Color|Gray Fs36231|317|#6D796A'
     'Mr Color|Phthalo Cyanine Blue|322|#193451': 'Mr Color|Phthalo Cyanne Blue|322|#193451'
-    'Mr Color|Gray FS26440|325|#A7B1A4': 'Mr Color|Gray Fs26440|325|#A7B1A4'
-    'Mr Color|Blue FS15044|326|#1E3046': 'Mr Color|Blue Fs15044|326|#1E3046'
-    'Mr Color|Red FS11136|327|#9E2328': 'Mr Color|Red Fs11136|327|#9E2328'
-    'Mr Color|Blue FS15050|328|#193451': 'Mr Color|Blue Fs15050|328|#193451'
-    'Mr Color|Yellow FS13538|329|#F5A200': 'Mr Color|Yellow Fs13538|329|#F5A200'
-    'Mr Color|Dark Green BS381C/641|330|#304847': 'Mr Color|Dark Green Bs381c/641|330|#304847'
-    'Mr Color|Dark Seagray BS381C 638|331|#4A565A': 'Mr Color|Dark Seagray Bs381c 638|331|#4A565A'
     'Mr Color|Light Aircraft Gray BS381C 627|332|#9DA399': 'Mr Color|Lightircraft Gray Bs381c 627|332|#9DA399'
-    'Mr Color|Extra Dark Seagray BS381C 640|333|#194751': 'Mr Color|Extra Dark Seagray Bs381c 640|333|#194751'
-    'Mr Color|Barley Gray BS4800/18B21|334|#829693': 'Mr Color|Barley Gray Bs4800/18b21|334|#829693'
-    'Mr Color|Medium Seagray BS381C 637|335|#5E7678': 'Mr Color|Medium Seagray Bs381c 637|335|#5E7678'
-    'Mr Color|Hemp BS4800/10B21|336|#698E6A': 'Mr Color|Hemp Bs4800/10b21|336|#698E6A'
-    'Mr Color|Grayish Blue FS35237|337|#3A7179': 'Mr Color|Grayish Blue Fs35237|337|#3A7179'
-    'Mr Color|Light Gray FS36495|338|#BEC3C4': 'Mr Color|Light Gray Fs36495|338|#BEC3C4'
-    'Mr Color|Engine Gray FS16081|339|#194751': 'Mr Color|Engine Gray Fs16081|339|#194751'
-    'Mr Color|Field Green FS34097|340|#28543C': 'Mr Color|Field Green Fs34097|340|#28543C'
-    'Mr Color|Zinc-chromate Type I FS34151|351|#787845': 'Mr Color|Zinc-chromate Type I Fs34151|351|#787845'
-    'Mr Color|Chromate Yellow Primer FS33481|352|#BAA310': 'Mr Color|Chromate Yellow Primer Fs33481|352|#BAA310'
-    'Mr Color|Dark Green BS641|361|#3A3F34': 'Mr Color|Dark Green Bs641|361|#3A3F34'
-    'Mr Color|Medium Seagray BS637|363|#81939A': 'Mr Color|Medium Seagray Bs637|363|#81939A'
-    'Mr Color|Aircraft Gray Green BS283|364|#68825D': 'Mr Color|Aircraft Gray Green Bs283|364|#68825D'
     'Mr Color|Gloss Seablue FS15042|365|#00001C': 'Mr Color|Gloss Seablue Fs151042|365|#00001C'
-    'Mr Color|Intermediate Blue FS35164|366|#5E788B': 'Mr Color|Intermediate Blue Fs35164|366|#5E788B'
-    'Mr Color|Blue Gray FS35189|367|#70929A': 'Mr Color|Blue Gray Fs35189|367|#70929A'
-    'Mr Color|Sky BS381C/210|368|#ACBE99': 'Mr Color|Sky Bs381c/210|368|#ACBE99'
-    'Mr Color|Dark Earth BS381C/450|369|#605132': 'Mr Color|Dark Earth Bs381c/450|369|#605132'
-    'Mr Color|JASDF Shallow Ocean Blue|374|#5081AA': 'Mr Color|Jasdf Shallow Ocean Blue|374|#5081AA'
-    'Mr Color|JASDF Deep Ocean Blue|375|#252B45': 'Mr Color|Jasdf Deep Ocean Blue|375|#252B45'
-    'Mr Color|JASDF Radome Gray|376|#C0CAC6': 'Mr Color|Jasdf Radome Gray|376|#C0CAC6'
     'Mr Color|Red (IJN Aircraft Marking)|385|#B6000D': 'Mr Color|Red (IJNircraftmarking)|385|#B6000D'
     'Mr Color|Russian Aircraft Blue II|393|#000001': 'Mr Color|Russianircraft Blueii|393|#000001'
-    'Mr Color|Russian Green "4BO"|511|#455D2F': 'Mr Color|Russian Green "4bo"|511|#455D2F'
-    'Mr Color|Russian Green "4BO" 1947|512|#5A602F': 'Mr Color|Russian Green "4bo" 1947|512|#5A602F'
     'Mr Color|IDF Gray 1 (-1981 Sinai)|528|#C9B384': 'Mr Color|IDF Grau 1 (-1981 Shinai)|528|#C9B384'
     'Mr Color|IDF Gray 2 (-1981 Golan)|529|#877E69': 'Mr Color|IDF Gray2 (-1981 Golan)|529|#877E69'
     'Mr Color|IDF Gray 3 (Modern)|530|#7C7358': 'Mr Color|IDF Gray3 (Modern)|530|#7C7358'
@@ -1141,7 +1057,17 @@ aliases:
     'Mr Color|IJN Type22 Camouflage Color|605|#85AF6C': 'Mr Color|IJN Type22 Camoflage Color|605|#85AF6C'
     'Mr Color Spray|Japanese Naval Arsenal Color Kure|SJ01|#6C7B83': 'Mr Color Spray|Japanese Navalrsenal Color Kure|SJ01|#6C7B83'
     'Mr Color Spray|Japanese Naval Arsenal Color Sasebo|SJ02|#514F4F': 'Mr Color Spray|Japanese Navalrsenal Color Sasebo|SJ02|#514F4F'
-    'Mr Color Spray|IJA Green|SP16|#004D39': 'Mr Color Spray|Ija Green|SP16|#004D39'
+    # Colours the maker's lists correct (see the brand section).
+    "Acrysion|Steel|N18|#534C4A": "Acrysion|Steel|N18|#000000"
+    "Aqueous Hobby Color|Steel|H18|#736C6A": "Aqueous Hobby Color|Steel|H18|#000000"
+    "Acrysion|Metal Black|N28|#3B4247": "Acrysion|Metal Black|N28|#000000"
+    "Aqueous Hobby Color|Metal Black|H28|#5D686E": "Aqueous Hobby Color|Metal Black|H28|#000000"
+    "Acrysion|Tire Black|N77|#4B4C4D": "Acrysion|Tire Black|N77|#000000"
+    "Aqueous Hobby Color|Tire Black|H77|#474A4E": "Aqueous Hobby Color|Tire Black|H77|#000000"
+    "Mr Color|Tire Black|137|#4B4C4D": "Mr Color|Tire Black|137|#000000"
+    "Aqueous Hobby Color|Midnight Blue|H55|#1D1933": "Aqueous Hobby Color|Midnight Blue|H55|#000000"
+    "Aqueous Hobby Color|Green FS34092|H302|#3A5B58": "Aqueous Hobby Color|Green FS34092|H302|#004540"
+    "Aqueous Hobby Color|Gray FS36320|H307|#698890": "Aqueous Hobby Color|Gray FS36320|H307|#2B848C"
   monument-pro-acryl:
     # Paired with the `colourless: true` assertions in this brand's section below. Clearing a
     # stand-in hex MOVES the identity (`set|name|productCode|hex`), so without these the
@@ -3118,6 +3044,7 @@ mr-hobby:
   'Gray Fs36081|Aqueous Hobby Color':
     name: 'Gray FS36081'
   'Green Fs34092|Aqueous Hobby Color':
+    hex: "#3A5B58"
     name: 'Green FS34092'
   'Green Fs34102|Aqueous Hobby Color':
     name: 'Green FS34102'
@@ -3128,6 +3055,7 @@ mr-hobby:
   'Gray Fs36270|Aqueous Hobby Color':
     name: 'Gray FS36270'
   'Gray Fs36320|Aqueous Hobby Color':
+    hex: "#698890"
     name: 'Gray FS36320'
   'Gray Fs36375|Aqueous Hobby Color':
     name: 'Gray FS36375'
@@ -3357,6 +3285,27 @@ mr-hobby:
     name: 'Japanese Naval Arsenal Color Sasebo'
   'Ija Green|Mr Color Spray':
     name: 'IJA Green'
+
+  # --- colours the maker's lists correct (2026-12-23) -----------------------------------------
+  # Steel, Metal Black, Tire Black and Midnight Blue were published as pure black, which is how an
+  # older list prints them; the 2026 one shows each. Both lists show FS34092 (H302) and FS36320 (H307)
+  # as the greyed colours those standards are, not the bright green and teal upstream has.
+  "Steel|Acrysion":
+    hex: "#534C4A"
+  "Steel|Aqueous Hobby Color":
+    hex: "#736C6A"
+  "Metal Black|Acrysion":
+    hex: "#3B4247"
+  "Metal Black|Aqueous Hobby Color":
+    hex: "#5D686E"
+  "Tire Black|Acrysion":
+    hex: "#4B4C4D"
+  "Tire Black|Aqueous Hobby Color":
+    hex: "#474A4E"
+  "Tire Black|Mr Color":
+    hex: "#4B4C4D"
+  "Midnight Blue|Aqueous Hobby Color":
+    hex: "#1D1933"
 
 reaper:
   # --- colourless utility products (2026-08-13) ---
