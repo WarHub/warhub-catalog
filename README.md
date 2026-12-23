@@ -119,8 +119,8 @@ Every document carries a self-describing envelope plus its payload:
   — keyed by product id, so a consumer holding a product does one lookup. `paintId` is attached
   by the publisher, the one stage that holds both catalogs: the upstream relation names each paint
   by its identity (name, range, product code), and the publisher turns that into the paint's
-  stored id. `ref` is the manufacturer's own code, verbatim, and may differ from the
-  resolved paint's `productCode`. A code that names no paint appears under `unresolved` with the
+  stored id. `ref` is what the maker prints, a code or, where it prints none, a name, and
+  a code may differ from the resolved paint's `productCode`. An item that names no paint appears under `unresolved` with the
   reason rather than being dropped, so a partly-resolved box is never mistaken for a smaller one.
 
 The authoritative contract is the JSON Schema set under `schema/` (also validated on every build).

@@ -8,7 +8,19 @@
 # hand-authored decision keeps a file that no tool writes. Re-adding `setRefs:` to overrides.yaml
 # is a loud ValidationError (Overrides is extra="forbid").
 
-# Codes a manufacturer mistyped in its OWN contents prose: {product id: {stated ref: real code}}.
+# Which range a bare name means, where a maker gives one name to paints of several: the first rule whose
+# `nameMatches` fits the box's name, and of its `order` the first range that has the name.
+ranges:
+  green-stuff-world:
+    # Air Formula repeats the names of the acrylic colours and the fluorescent paints (2026), and its boxes
+    # say "Airbrush". The older boxes print an acrylic colour's name and nothing else, and their pages call
+    # them "Maxx Formula Acrylic Paint Set". Metals and liquid pigments share names with the pure metal
+    # pigments, the patinas and the ground textures, whose own boxes print codes (read 2026-12-23).
+    - nameMatches: '\bAirbrush\b'
+      order: [Airbrush Paints, Airbrush Fluor]
+    - order: [Acrylic Colors, Metallic Colors, Fluorescent, Liquid Pigments]
+
+# What a manufacturer misprinted in its OWN list: {product id: {printed code or name: real code}}.
 # See models/catalog.py::SetRefs for why a human may state this and a generator may not.
 setRefs:
   ak-interactive/AK11781:
@@ -30,3 +42,78 @@ setRefs:
     #     two and the name confirms it; neither half is sufficient alone, which is exactly why this
     #     needs a human and gets a file entry instead of a heuristic.
     AK111424: AK11424
+  # Green Stuff World prints names without a code in its older boxes, some misspelt, some shortened and
+  # some left in Spanish. Read 2026-12-23. What carries most of them is its own Special Effects Mega Paint
+  # Set (12262), which lists the same paints with their codes.
+  green-stuff-world/9353:
+    # "Set x8 Fluor Paints" names its eight in the order of their codes, 1700 to 1707; the five not here
+    # carry the paint's own name.
+    Lima Green: '1700'
+    Yellorange (Light orange): '1702'
+    Rosa: '1705'
+  green-stuff-world/12253:
+    # The airbrush set's page is a copy of the one above. Its own eight are 6694 to 6701, in the same order.
+    Lima Green: '6694'
+    Yellorange (Light orange): '6696'
+    Rosa: '6699'
+  green-stuff-world/10116:
+    Imprerium Blue: '1846'  # Imperium Blue
+  green-stuff-world/10132:
+    # The paints' own names are "Vivid Metallic Paint - Purple Passion" and so on.
+    Purple Passion: '2570'
+    Kingsfall Gold: '2569'
+    Ironleaf Green: '2568'
+    Anvil Blue: '2567'
+    Flameflare Red: '2566'
+  green-stuff-world/11286:
+    '177': '1777'  # "ref. 177 FLUOR Pigments - Turquoise 30ml": Pigment FLUOR TURQUOISE is 1777
+  green-stuff-world/11743:
+    Ochre Dessert: '1828'  # Ochre Desert
+  green-stuff-world/11747:
+    # The maker sells five blood effects, and Vol. 2 (11748) holds the other three. It calls True Blood its
+    # "fresh blood effect paint", which leaves Coagulated Blood for "Blood Effect".
+    Fresh Blood Effect: '1718'
+    Blood Effect: '1709'
+    Bile Colour: '2398'
+    Vomi Colour: '2399'
+  green-stuff-world/11748:
+    Prince Tau Blood: '4147'
+    Demon Blood: '4148'
+    Blackes Black Paint: '11947'
+  green-stuff-world/12065:
+    Vomit Colour: '2399'
+  green-stuff-world/12066:
+    Demon Blood: '4148'
+  green-stuff-world/12067:
+    Prince Tau Blood: '4147'
+  green-stuff-world/12250:
+    Fluor Lime: '1700'
+    Fluor White: '1760'
+    Fluor Turquoise: '1776'
+    # Two inks are called Osl White. The mega set prints this one's code, and the other (4285) went on sale
+    # after this box: the shop numbers its pages as it makes them, 2949, then 3073 for the box, then 3560.
+    Osl White: '3506'
+  green-stuff-world/12251:
+    Elder Bronze: '1866'  # Dark Elder Bronze, its only Elder Bronze
+  green-stuff-world/12252:
+    Fluor Lime: '1700'
+  # Vallejo's boxes, read in its own shop 2026-12-23. Its 2026 catalogue prints every box's numbers too
+  # (old.acrylicosvallejo.com/wp-content/uploads/2025/10/Catalogo_2026-R02.pdf, page beside each), and has
+  # these right.
+  vallejo/70253:
+    '79.773': '70.773'  # Violet Grey, page 15
+  vallejo/71189:
+    '72.323': '71.323'  # BS Dark Earth, page 32
+  vallejo/71190:
+    '70.039': '71.039'  # Red Brown, page 31
+  vallejo/71646:
+    '70.057': '71.057'  # "Negro", page 32
+  vallejo/72190:
+    '73209': '73.209'  # Violet, page 60
+  vallejo/72313:
+    '72009': '72.009'  # "Toasted Orange", page 63
+  vallejo/77250:
+    # The full range, each colour once a tone. The catalogue repeats the slip on its page 77; its colour
+    # chart on page 76 has 77.140 and 77.160.
+    '11.140': '77.140'
+    '11.160': '77.160'

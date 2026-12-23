@@ -1269,7 +1269,7 @@ def test_every_set_ref_correction_is_live_and_resolvable() -> None:
 
     Two halves, because the entry makes two claims:
 
-      1. THE MISTYPED REF IS STILL PRINTED. If it is gone from that product's `contentSkus`, the
+      1. THE MISTYPED REF IS STILL PRINTED. If it is gone from that product's `contents`, the
          manufacturer fixed its own prose (or the description changed shape) and the entry must be
          DELETED, not left behind where it can catch a future code that happens to collide.
       2. THE CORRECTED CODE STILL NAMES EXACTLY ONE PAINT, in the brands this manufacturer's sets
@@ -1331,7 +1331,7 @@ def test_every_set_ref_correction_is_live_and_resolvable() -> None:
             "wholesale and gets no set-contents file, so the correction can never fire"
         )
         catalogs = list(_catalogs_for_manufacturer(manufacturer))
-        stated = [str(code) for code in (product.get("contentSkus") or [])]
+        stated = [item.get("code") or item["name"] for item in (product.get("contents") or [])]
         for wrong, right in mapping.items():
             if str(wrong) not in stated:
                 stale.append((product_id, wrong, right))
@@ -1344,7 +1344,7 @@ def test_every_set_ref_correction_is_live_and_resolvable() -> None:
                 ))
 
     assert not stale, (
-        "setRefs entries whose mistyped ref is NO LONGER in the product's contentSkus -- the "
+        "setRefs entries whose mistyped ref is NO LONGER in the product's contents -- the "
         "source fixed its own prose, so the correction is dead weight that can only misfire on a "
         f"future code. Delete them: {stale}"
     )
@@ -1412,7 +1412,7 @@ def test_a_setref_correction_in_a_sources_zero_padded_vocabulary_still_resolves(
     """The FALSE FAIL of the same guard, and the reason the fix could not just be "scope it".
 
     A maintainer writing a reaper correction writes it the way reapermini.com prints the code --
-    zero-padded, `09412` -- because that is the string sitting in `contentSkus` next to the typo.
+    zero-padded, `09412` -- because that is the string sitting in `contents` next to the typo.
     The generator resolves it (verbatim, then `lstrip("0")`); a guard without the strip returns
     zero hits and calls the correction unresolvable.
 
@@ -1429,9 +1429,9 @@ def test_a_setref_correction_in_a_sources_zero_padded_vocabulary_still_resolves(
     repo_wide = _codes_across_every_archive()
 
     refs = sorted({
-        str(ref)
+        item["code"]
         for product in layout.read_catalog(REPO_DATA / "catalog" / "products")["reaper"]
-        for ref in (product.get("contentSkus") or [])
+        for item in (product.get("contents") or [])
     })
     padded = [ref for ref in refs if ref.startswith("0")]
     # Padded, resolving to exactly one paint through the generator's rule, and invisible to a

@@ -13,7 +13,7 @@
     "gitCommit": { "type": "string" },
     "counts": {
       "type": "object",
-      "description": "sets (boxed sets published), refs (every content code that reached this relation), members (refs resolved to a paint id), paints (distinct paints reachable through it), unresolved (refs carrying a reason instead of a paint), unresolvedAtPublish (the subset of those refused by this build rather than upstream -- normally 0; a non-zero value means the paint catalog and the relation were built from different data). members + unresolved == refs always.",
+      "description": "sets (boxed sets published), refs (every item the sources list), members (refs resolved to a paint id), paints (distinct paints reachable through it), unresolved (refs carrying a reason instead of a paint), unresolvedAtPublish (the subset of those refused by this build rather than upstream -- normally 0; a non-zero value means the paint catalog and the relation were built from different data). members + unresolved == refs always.",
       "additionalProperties": { "type": "integer" }
     },
     "source": { "$ref": "#/$defs/source" },
@@ -34,7 +34,7 @@
           "description": "A review label copied off the product record, so this document is readable on its own. The product record is authoritative; never join on this."
         },
         "contentSkusFrom": {
-          "description": "HOW THE SOURCE STATED ITS CONTENTS, and therefore how much the member list is worth. These are three different claims and are kept apart deliberately -- flattening them would misstate the weaker ones. 'stated': the source published a machine-readable contents array, which is exhaustive by construction -- this IS the box. 'description': the codes were read out of the source's own prose, which is editorial and NOT guaranteed exhaustive -- treat the member list as a LOWER BOUND on the box, since a page may state a colour count in words and enumerate only some of them. 'sku': the source published no list at all; the membership is derived from its own code scheme, where a multi-unit case pack's code plus a suffix is the single pot it holds. A 'sku' set therefore has exactly ONE member and is exhaustive in colours while saying nothing about multiplicity -- a Pack of 6 contains six of that one paint, and the pack size lives in `name`, not in `quantity`.",
+          "description": "HOW THE SOURCE STATED ITS CONTENTS, and therefore how much the member list is worth. These are three different claims and are kept apart deliberately -- flattening them would misstate the weaker ones. 'stated': the source published a machine-readable contents array, which is exhaustive by construction -- this IS the box. 'description': the items were read out of the source's own text, which is editorial and NOT guaranteed exhaustive -- treat the member list as a LOWER BOUND on the box, since a page may state a colour count in words and enumerate only some of them. 'sku': the source published no list at all; the membership is derived from its own code scheme, where a multi-unit case pack's code plus a suffix is the single pot it holds. A 'sku' set therefore has exactly ONE member and is exhaustive in colours while saying nothing about multiplicity -- a Pack of 6 contains six of that one paint, and the pack size lives in `name`, not in `quantity`.",
           "enum": ["stated", "description", "sku"]
         },
         "members": {
@@ -44,7 +44,7 @@
         },
         "unresolved": {
           "type": "array",
-          "description": "Content codes that could NOT be turned into a paint, published with their reason rather than dropped, so a partially-resolved box is never mistaken for a smaller one. Omitted entirely when every ref resolved.",
+          "description": "Listed items that could NOT be turned into a paint, published with their reason rather than dropped, so a partially-resolved box is never mistaken for a smaller one. Omitted entirely when every ref resolved.",
           "minItems": 1,
           "items": { "$ref": "#/$defs/unresolved" }
         }
@@ -60,20 +60,20 @@
         },
         "ref": {
           "type": "string",
-          "description": "The manufacturer's OWN code for this item, verbatim from the source and before any normalization -- the audit link back to the product's content list. It may differ from the resolved paint's productCode: a source that zero-pads prints '09030' for the paint stored as '9030'."
+          "description": "What the source prints for this item, verbatim: the manufacturer's own code, or the paint's name where the source prints no code (then resolvedBy is 'statedName' or 'correction'). A code may differ from the resolved paint's productCode: a source that zero-pads prints '09030' for the paint stored as '9030'."
         },
         "quantity": {
           "type": "integer",
           "minimum": 1,
-          "description": "How many of this item the source states the box contains. ABSENT MEANS THE SOURCE DID NOT SAY -- it does not mean one. No source in this catalog states a count today, so this key is currently present on no member."
+          "description": "How many of this item the source states the box contains. ABSENT MEANS THE SOURCE DID NOT SAY -- it does not mean one."
         },
         "resolvedBy": {
-          "description": "Present only when the printed ref did NOT identify this paint on its own, naming what settled it instead. Absent -- the overwhelming majority -- means the code resolved directly. 'statedName': the set listed one code twice and the name printed beside the second occurrence identified the paint. 'correction': a human declared, in a reviewed committed file scoped to this one product, that the manufacturer mistyped a code in its own contents list. In both cases `ref` still carries what the source printed, so the repair is visible rather than laundered.",
+          "description": "Absent when a printed code identified this paint. Otherwise what did. 'statedName': the printed name, because the source prints no code for the item, or prints one code twice. 'correction': a person declared, in a reviewed committed file and for this one product, that the manufacturer misprinted the item in its own list. In both cases `ref` still carries what the source printed, so the repair is visible rather than laundered.",
           "enum": ["statedName", "correction"]
         },
         "statedName": {
           "type": "string",
-          "description": "The paint name the source printed beside the ref, carried alongside resolvedBy: statedName as the evidence for that resolution."
+          "description": "The paint name the source printed, carried alongside resolvedBy: statedName as the evidence for that resolution."
         }
       }
     },
@@ -83,7 +83,7 @@
       "properties": {
         "ref": {
           "type": "string",
-          "description": "The content code, verbatim, that names no paint this release publishes."
+          "description": "What the source prints for the item, a code or a name, verbatim."
         },
         "reason": {
           "type": "string",

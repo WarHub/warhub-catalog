@@ -7,6 +7,8 @@ strategy: sitemap-sd-paints
 baseUrl: https://www.greenstuffworld.com
 scope:
   manufacturer: Green Stuff World
+  # A set's page lists its paints a line each: "1x Forest Green", "3221 Phanton Violet".
+  contents: lines
   # The shop publishes one sitemap index with a file per language and kind of page. Until some time after
   # 2026-07-24 a language had one file, `1_en_0_sitemap.xml`, which is gone.
   sitemaps:

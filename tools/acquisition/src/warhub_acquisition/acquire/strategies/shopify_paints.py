@@ -45,6 +45,7 @@ pending_details) -- specialized for paint catalogs:
   baseUrl and only the host root serves it.
 - scope.sizes: true records in hints.sizes every size the title and the description print, in order
   and as written ("18 ml", "8 x 18 ml"). The description itself is not kept.
+- scope.contents: "lines" or "names" records what a boxed set holds (extract.py::box_contents).
 - Observations keep the store title verbatim as `name`; paint-relevant raw signals ride along
   in hints for the downstream bridge (scripts/gen_paint_harvest.py) to parse into
   range/paint-name/volume per brand: hints.productType, hints.grams (first variant),
@@ -58,6 +59,7 @@ import html
 import re
 
 from warhub_acquisition.acquire.client import FetchError, PoliteClient
+from warhub_acquisition.acquire.extract import box_contents
 from warhub_acquisition.acquire.runner import STRATEGIES, AcquireContext, StrategyResult
 from warhub_acquisition.acquire.strategies.shopify import (
     DETAIL_MISS_CAP,
@@ -131,6 +133,8 @@ def _build_observation(
     tags = product.get("tags") or []
     if tags:
         hints["tags"] = sorted(str(t) for t in tags)
+    row = {"name": product["title"], "sku": first_variant.get("sku"), "hints": hints}
+    hints |= box_contents(descriptor, row, product.get("body_html"))
 
     return Observation(
         key=f"{descriptor.id}:{handle}",

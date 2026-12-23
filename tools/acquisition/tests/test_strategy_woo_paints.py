@@ -128,11 +128,11 @@ def test_a_captured_description_carries_the_boxed_sets_membership() -> None:
     """End to end on a REAL captured payload: AK11787 "Sun & Shade Tone Collection" states 14
     colours in prose and nowhere else. This is the whole point of the capture, so it is asserted
     against the parser rather than left to be inferred from the two halves passing separately."""
-    from warhub_acquisition.resolve.set_refs import content_skus_from_description
+    from warhub_acquisition.resolve.set_refs import contents_from_description
 
     result = run()
     boxed_set = next(o for o in result.observations if o.key.endswith(":704678"))
-    refs = content_skus_from_description(boxed_set.hints["description"])
+    refs = [item["code"] for item in contents_from_description(boxed_set.hints["description"])]
     assert refs == [
         "AK11001", "AK11029", "AK11040", "AK11051", "AK11064", "AK11087", "AK11103",
         "AK11109", "AK11112", "AK11113", "AK11121", "AK11124", "AK11151", "AK11156",
@@ -140,4 +140,4 @@ def test_a_captured_description_carries_the_boxed_sets_membership() -> None:
     # ...and the single pot in the same sweep states no membership at all, so capturing the field
     # on every row does not turn 999 singles into 999 one-item sets.
     single = next(o for o in result.observations if o.key.endswith(":107107"))
-    assert content_skus_from_description(single.hints["description"]) is None
+    assert contents_from_description(single.hints["description"]) is None

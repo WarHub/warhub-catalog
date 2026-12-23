@@ -1,0 +1,46 @@
+"""acquire/extract.py::box_contents: what a boxed set's own page says it holds."""
+import pytest
+
+from warhub_acquisition.acquire.extract import box_contents
+from warhub_acquisition.models.descriptor import Crossover, SourceDescriptor
+
+# Turbo Dork's listing, 2026-12-23, shortened.
+NAMES = """<p>Six dazzling metallics for your first steps into the shimmering world of Turbo Dork paints.</p>
+<p>Includes:</p><p>Bullion<br>Cool&nbsp;Ranch<br/>Gordian Knot</p><p>Ready to shine!</p>"""
+# Vallejo's, 2026-12-23, shortened.
+LINES = """<p>Contents:</p><p>8 x 18 ml/0.6 fl oz Game Color</p><ul><li>72.098  Elven Flesh</li>
+<li><b>72.003</b> Pale Flesh</li></ul><p>""" + "A long paragraph that praises the colours. " * 3 + "</p>"
+
+
+def source(style: str | None) -> SourceDescriptor:
+    return SourceDescriptor(
+        id="mfr-test", kind="manufacturer", strategy="shopify-paints", baseUrl="https://example.test", catalog="paints",
+        scope={"contents": style} if style else {},
+        crossoverToProducts=Crossover(category="paint-set", reason="x", anyOf=[
+            {"nameMatches": "SET"}, {"nameMatches": "BRUSH", "category": "hobby-auxiliary"}]),
+    )
+
+
+def row(name: str) -> dict:
+    return {"name": name, "sku": "T1", "hints": {}}
+
+
+def test_every_short_line_is_kept_as_printed() -> None:
+    assert box_contents(source("lines"), row("Elf SET"), LINES) == {"contentLines": [
+        "Contents:", "8 x 18 ml/0.6 fl oz Game Color", "72.098 Elven Flesh", "72.003 Pale Flesh"]}
+
+
+def test_names_leave_out_what_ends_like_a_sentence_or_a_heading() -> None:
+    assert box_contents(source("names"), row("Metallic SET"), NAMES) == {
+        "contentNames": ["Bullion", "Cool Ranch", "Gordian Knot"]}
+
+
+@pytest.mark.parametrize("style, name, text", [
+    (None, "Elf SET", LINES),  # the source does not ask for it
+    ("lines", "Elven Flesh", LINES),  # a single paint
+    ("lines", "BRUSH kit", LINES),  # crosses over, but not as a box of paints
+    ("lines", "Elf SET", None),
+    ("names", "Elf SET", "<p>Bullion</p>"),  # one line is not a list
+])
+def test_anything_else_says_nothing(style: str | None, name: str, text: str | None) -> None:
+    assert box_contents(source(style), row(name), text) == {}

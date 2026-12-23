@@ -1,6 +1,6 @@
 """data/catalog/set-contents/*.yaml: the resolved boxed-set -> member-paint relation.
 
-The generator joins each product's raw `contentSkus` against the paint archive ONCE, here, so a
+The generator joins each product's `contents` against the paint archive ONCE, here, so a
 publisher only ever does an exact lookup. Two properties matter more than the counts:
 
 - NO REF IS SILENTLY DROPPED. Every ref is either a member or an `unresolved:` entry with a
@@ -57,26 +57,22 @@ def test_every_ref_is_a_member_or_a_named_refusal() -> None:
             assert counts.get("sets") == len(sets)
 
 
-def test_the_relation_covers_exactly_the_products_that_state_contents() -> None:
+def test_the_relation_holds_exactly_what_the_products_state() -> None:
     """Cross-checked against the SOURCE of the refs, not just internal consistency: every product
-    carrying `contentSkus` must appear, with the same number of refs it declares."""
-    declared: dict[str, list[str]] = {}
-    for product in iter_products(PRODUCTS_DIR):
-        if product.get("contentSkus"):
-            declared[product["id"]] = product["contentSkus"]
-
-    seen: dict[str, int] = {}
-    for path in _require():
-        for block in _load(path).values():
-            for set_id, entry in (block.get("sets") or {}).items():
-                seen[set_id] = len(entry.get("members") or []) + len(entry.get("unresolved") or [])
-
+    carrying `contents` must appear, with the very items it lists, repeats included."""
+    declared = {
+        product["id"]: sorted(item.get("code") or item["name"] for item in product["contents"])
+        for product in iter_products(PRODUCTS_DIR) if product.get("contents")
+    }
+    seen = {
+        set_id: sorted(entry["ref"] for entry in [*(entries.get("members") or []), *(entries.get("unresolved") or [])])
+        for path in _require() for block in _load(path).values() for set_id, entries in (block.get("sets") or {}).items()
+    }
     assert set(seen) == set(declared), (
         f"relation covers {len(seen)} sets, products declare {len(declared)}; "
         f"missing={sorted(set(declared) - set(seen))[:5]} extra={sorted(set(seen) - set(declared))[:5]}"
     )
-    mismatched = {k: (seen[k], len(v)) for k, v in declared.items() if seen[k] != len(v)}
-    assert not mismatched, f"ref count differs from the product record: {mismatched}"
+    assert not {k: (seen[k], v) for k, v in declared.items() if seen[k] != v}
 
 
 def test_no_member_invents_a_quantity() -> None:
@@ -191,26 +187,84 @@ def test_every_set_records_where_its_refs_came_from() -> None:
                 )
 
 
-def test_a_description_derived_set_is_still_reproducible_from_that_description() -> None:
-    """The provenance claim has to be checkable, or it is decoration. For every set marked
-    `from: description`, re-running resolve/set_refs.py over the product record's own description
-    must reproduce its refs exactly -- same codes, same order, same repeats. This is the
-    description-side equivalent of the contentSkus cross-check above, and together they mean no ref
-    in this file can exist without a committed source line that states it."""
-    sys.path.insert(0, str(REPO_ROOT / "tools/acquisition/src"))
-    from warhub_acquisition.resolve.set_refs import content_skus_from_description
+# --- one item at a time -------------------------------------------------------------------------
 
-    descriptions: dict[str, str | None] = {}
-    for product in iter_products(PRODUCTS_DIR):
-        descriptions[product["id"]] = product.get("description")
 
-    for path in _require():
-        for block in _load(path).values():
-            for set_id, entry in (block.get("sets") or {}).items():
-                if entry.get("from") != "description":
-                    continue
-                refs = [m["ref"] for m in entry.get("members") or []]
-                refs += [u["ref"] for u in entry.get("unresolved") or []]
-                assert sorted(refs) == sorted(
-                    content_skus_from_description(descriptions.get(set_id)) or []
-                ), f"{set_id}: refs do not reproduce from the product record's description"
+@pytest.fixture
+def gsw(tmp_path: Path):
+    """A shelf where one name is an acrylic colour, an airbrush paint and a pigment."""
+    paints = [
+        ("Nuclear White", "Acrylic Colors", "1840"), ("Nuclear White", "Airbrush Paints", "6426"),
+        ("Rust", "Pigments", "1766"), ("Rust", "Ground Textures", "9001"),
+        ("Golden Hive", "Colorshift", "1555"),
+    ]
+    (tmp_path / "gsw.yaml").write_text(yaml.safe_dump({"brand": "GSW", "paints": [
+        {"name": name, "productCode": code, "details": {"set": range_}} for name, range_, code in paints
+    ]}), encoding="utf-8")
+    generator = _generator()
+    catalogs = [generator.Catalog("gsw", tmp_path)]
+    ranges = [{"nameMatches": r"\bAirbrush\b", "order": ["Airbrush Paints"]}, {"order": ["Acrylic Colors"]}]
+
+    def resolve(name: str, contents: list[dict], set_refs: dict | None = None) -> dict:
+        product = {"id": "gsw/1", "name": name, "contents": contents, "contentsFrom": "description"}
+        return generator.resolve_manufacturer("gsw", [product], catalogs, set_refs, ranges)["sets"]["gsw/1"]
+
+    return resolve
+
+
+def _generator():
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("gen_set_contents", SCRIPT)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_a_bare_name_is_looked_up_in_the_range_the_box_holds(gsw) -> None:
+    item = {"name": "NUCLEAR WHITE", "quantity": 1}
+    assert gsw("Paint Set - Skulls", [item])["members"] == [{
+        "ref": "NUCLEAR WHITE", "brand": "gsw", "paint": "Nuclear White|Acrylic Colors", "productCode": "1840",
+        "resolvedBy": "statedName", "statedName": "NUCLEAR WHITE", "quantity": 1,
+    }]
+    assert gsw("Airbrush Set - Skulls", [item])["members"][0]["productCode"] == "6426"
+
+
+def test_a_name_one_paint_has_needs_no_range(gsw) -> None:
+    assert gsw("Paint Set", [{"name": "Golden Hive"}])["members"][0]["paint"] == "Golden Hive|Colorshift"
+
+
+def test_a_name_no_listed_range_settles_is_refused(gsw) -> None:
+    entry = gsw("Paint Set", [{"name": "Rust"}, {"name": "Nuclear Whit"}])
+    assert "members" not in entry
+    assert [u["ref"] for u in entry["unresolved"]] == ["Rust", "Nuclear Whit"]
+    assert "is called 'Nuclear Whit'" in entry["unresolved"][1]["reason"]
+    assert "2 paints" in entry["unresolved"][0]["reason"]
+
+
+def test_a_misprinted_name_is_corrected_for_its_own_box_only(gsw) -> None:
+    items = [{"name": "Nuclear Whit", "quantity": 1}]
+    member = gsw("Paint Set", items, {"gsw/1": {"Nuclear Whit": "1840"}})["members"][0]
+    assert (member["ref"], member["productCode"], member["resolvedBy"]) == ("Nuclear Whit", "1840", "correction")
+    assert "members" not in gsw("Paint Set", items, {"gsw/2": {"Nuclear Whit": "1840"}})
+
+
+def test_a_code_printed_twice_is_settled_by_the_name_beside_it(gsw) -> None:
+    """AK17522 prints AK17068 for both "OLD GOLD" and "COLD STEEL"."""
+    entry = gsw("Paint Set", [{"code": "1840", "name": "Nuclear White"}, {"code": "1840", "name": "Golden Hive"}])
+    assert [m["productCode"] for m in entry["members"]] == ["1840", "1555"]
+    assert "resolvedBy" not in entry["members"][0] and entry["members"][1]["resolvedBy"] == "statedName"
+    # The same name again is a repeat, not a second paint.
+    entry = gsw("Paint Set", [{"code": "1555", "name": "Golden Hive"}, {"code": "1555", "name": "Golden Hive"}])
+    assert "already in this set" in entry["unresolved"][0]["reason"]
+
+
+def test_every_range_named_for_a_bare_name_exists() -> None:
+    rules = _load(REPO_ROOT / "data/catalog/set-refs.yaml").get("ranges") or {}
+    brands = _generator().MANUFACTURER_BRANDS
+    for manufacturer, entries in rules.items():
+        sets = {
+            (paint.get("details") or {}).get("set")
+            for brand in brands[manufacturer] for paint in _load(BRANDS_DIR / f"{brand}.yaml")["paints"]
+        }
+        assert not {name for rule in entries for name in rule["order"]} - sets, manufacturer

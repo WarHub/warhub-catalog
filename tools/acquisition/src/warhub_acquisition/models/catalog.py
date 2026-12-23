@@ -1,7 +1,22 @@
 """Canonical catalog records and human overrides."""
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+
+class ContentItem(BaseModel):
+    """One line of a box's contents as its source prints it: a code, a name, or both."""
+    model_config = ConfigDict(extra="forbid")
+    code: str | None = None
+    name: str | None = None
+    # Absent means the source did not say, NOT one.
+    quantity: int | None = None
+
+    @model_validator(mode="after")
+    def _says_something(self) -> "ContentItem":
+        if not self.code and not self.name:
+            raise ValueError("a content item needs a code or a name")
+        return self
 
 
 class CanonicalProduct(BaseModel):
@@ -35,7 +50,7 @@ class CanonicalProduct(BaseModel):
     # THE PRODUCT THIS WEB BUNDLE CONTAINS, as an entity id -- a link like `supersededBy`, declared
     # in matches.yaml `bundles`. Warlord sells a rulebook and a web-only "rulebook with special
     # miniature" under two codes and puts the book's ISBN on both; the bundle publishes no barcode
-    # of the book's and says which book it is. NOT `contentSkus`: that field is the input of the
+    # of the book's and says which book it is. NOT `contents`: that field is the input of the
     # paint-set contents relation (data/catalog/set-contents/, joined against the paint archive),
     # and a product code in it would be searched for as a paint.
     bundleOf: str | None = None
@@ -187,61 +202,22 @@ class CanonicalProduct(BaseModel):
     url: str | None = None
     imageUrl: str | None = None
     description: str | None = None
-    # WHAT IS IN THE BOX, as the source states it: the manufacturer's own product codes for the
-    # items a boxed set contains. Raw refs, NOT resolved catalog ids -- resolving them needs the
-    # PAINT catalog, which this resolver deliberately never loads, so the resolved relation lives
-    # in data/catalog/set-contents/ and is generated separately.
+    # WHAT IS IN THE BOX, as its source prints it: one item per line of the source's own list, in its
+    # order, with whatever of code, name and count the line gives. The input of the set-contents
+    # relation (data/catalog/set-contents/, written by scripts/gen_set_contents.py), which is where an
+    # item is matched to a paint; the resolver never loads the paint catalog. So nothing is corrected
+    # here, a misprint included. One source's list is taken whole: two shops' lists of one box are never
+    # merged into a third that neither of them states.
     #
-    # `mfr-reaper` WAS the only source that stated this, and the reason it went first is that it
-    # needed no acquisition at all, not that it was a big win: it hands us a machine-readable array
-    # and every one of its refs now resolves against data/paints/brands/reaper.yaml. That is no
-    # longer the whole picture. ak-interactive and warlord-games state their contents in prose
-    # inside a `description`, resolve/set_refs.py reads it, and AK is now by a wide margin the
-    # LARGEST of the three. Re-derive the current split from each file's own `counts` block under
-    # data/catalog/set-contents/.
-    #
-    # FIRST-WINS across kind-ordered members like every other hint, NOT a union: two sources
-    # disagreeing about a box's contents is a conflict to surface, and unioning them would
-    # fabricate a set neither one asserts.
-    #
-    # QUANTITY IS NOT HERE, and for reaper no strategy change could recover it -- that SOURCE never
-    # states one. This comment previously blamed `strategies/reaper.py::_content_skus` for building
-    # a SET, which was wrong in the way that costs someone a pointless re-acquire: it named a
-    # mechanism that is inert. Measured live 2026-08-07 over reapermini.com's three set-kind pages,
-    # every `associatedProducts` entry carries exactly {sku, name, category, filename, material},
-    # there is no count field of any kind, and no set repeats a sku -- so that set comprehension
-    # discards nothing on real data.
-    #
-    # AK IS THE EXCEPTION, and it is why this field stays a plain list of codes. AK's prose DOES
-    # state per-member counts ("- 2x AK17080 - ..."), and resolve/set_refs.py captures them -- but
-    # they land on the MEMBER in data/catalog/set-contents/, never here, because absence in this
-    # list must keep reading as "not stated" and a repeat-preserving list would silently assert a
-    # quantity of 1 on every other ref. The relation reserves a per-member `quantity` key on
-    # exactly those terms (gen_set_contents.py::_stated_prose populates it), so a value arriving
-    # later is additive rather than a re-typing of this field.
-    # `| None`, like every other member of `_HINT_FIELDS`: `_first` yields None when no source
-    # states one, and None reads correctly as "this source said nothing about the contents",
-    # which is a different claim from "this box is empty".
-    contentSkus: list[str] | None = None
-    # WHERE THE LIST ABOVE CAME FROM, because the two provenances make DIFFERENT claims and a
-    # consumer cannot tell them apart from the refs alone.
-    #
-    # - "stated": a source handed us a machine-readable contents array (today only mfr-reaper's
-    #   `associatedProducts`). Exhaustive by construction -- the field either lists the box or is
-    #   absent.
-    # - "description": resolve/set_refs.py read the refs out of the source's own prose. NOT
-    #   guaranteed exhaustive, and that is measured rather than cautious: live 2026-08-07, a
-    #   substantial minority of AK's boxed-set rows enumerate no codes at all while still stating a
-    #   count in words (AK11701 says 233 colours and lists none), and a few print a second,
-    #   explicitly NOT-INCLUDED bulleted list in the identical shape. A prose list is editorial;
-    #   an array is data.
-    #
-    # None whenever `contentSkus` is None, and dropped from the published YAML by exclude_none, so
-    # adding it is byte-identical for every product that states no contents -- the overwhelming
-    # majority of the catalog. Only reaper's `stated` sets and the description-derived
-    # ak-interactive and warlord-games ones carry it. Re-derive by counting `contentSkusFrom:` in
-    # data/catalog/products/.
-    contentSkusFrom: Literal["stated", "description", "sku"] | None = None
+    # None, never [], when no source says: "nobody listed it" is not "the box is empty".
+    contents: list[ContentItem] | None = None
+    # How the source stated them, because the claims differ:
+    # - "stated": a machine-readable list the source published (mfr-reaper's `associatedProducts`),
+    #   which is the whole box.
+    # - "description": read out of the source's own text (resolve/set_refs.py). A LOWER BOUND: a page may
+    #   give a count of colours and name only some of them.
+    # - "sku": a case pack of one colour, whose own code names the single it holds.
+    contentsFrom: Literal["stated", "description", "sku"] | None = None
     evidence: list[str] = Field(default_factory=list)
 
 
@@ -257,9 +233,18 @@ class Overrides(BaseModel):
     products: dict[str, dict[str, object]] = Field(default_factory=dict)
 
 
+class NameRange(BaseModel):
+    """Which ranges a box's bare names are looked up in, for the boxes whose name matches."""
+    model_config = ConfigDict(extra="forbid")
+    # Absent: every box the rules above it did not take.
+    nameMatches: str | None = None
+    # The first of these ranges (`details.set` in the paint archive) that has the name is the one meant.
+    order: list[str] = Field(min_length=1)
+
+
 class SetRefs(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    # A CODE THE SOURCE MISTYPED IN ITS OWN CONTENTS PROSE: {product id: {stated ref: real code}}.
+    # WHAT THE SOURCE MISPRINTED IN ITS OWN LIST: {product id: {printed code or name: real code}}.
     # Read by scripts/gen_set_contents.py when it resolves a set's members, and by nothing else.
     #
     # LIVES IN ITS OWN FILE, data/catalog/set-refs.yaml (DataPaths.set_refs), which no code in this
@@ -280,17 +265,21 @@ class SetRefs(BaseModel):
     # box and a real code in another, and a correction that cannot say WHERE it applies would
     # silently rewrite both. It also keeps the entry auditable: the box is the evidence.
     #
-    # `contentSkus` on the product record stays VERBATIM and is not touched -- it is documented as
-    # the manufacturer's own raw refs, and a catalog that quietly launders them loses the only
+    # `contents` on the product record stays VERBATIM and is not touched -- it is documented as
+    # what the source prints, and a catalog that quietly launders them loses the only
     # record that the source ever said something else. The correction applies at RESOLUTION, so
     # the member keeps `ref:` exactly as printed and carries `resolvedBy: correction`. That is the
     # same shape the stated-name repair uses for a code a set contradicts itself about.
     #
     # tests/test_repo_data.py::test_every_set_ref_correction_is_live_and_resolvable holds it to
-    # both halves of its claim: the mistyped ref must STILL be in that product's contentSkus (if
+    # both halves of its claim: the mistyped ref must STILL be in that product's contents (if
     # the manufacturer fixes its own prose, the entry is stale and must be deleted, not left to
     # rot), and the corrected code must name exactly one committed paint.
     setRefs: dict[str, dict[str, str]] = Field(default_factory=dict)
+    # WHICH RANGE A BARE NAME MEANS, by manufacturer: Green Stuff World's "Nuclear White" is an acrylic
+    # colour and an airbrush paint, and a box that prints the name alone says by its own name which it
+    # holds. A name one paint has needs no rule.
+    ranges: dict[str, list[NameRange]] = Field(default_factory=dict)
 
 
 class WithdrawnEans(BaseModel):

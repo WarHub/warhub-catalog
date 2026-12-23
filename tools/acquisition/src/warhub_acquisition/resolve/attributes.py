@@ -8,23 +8,21 @@ from warhub_acquisition.models.observation import Observation
 from warhub_acquisition.resolve.corroborate import EanResolution
 from warhub_acquisition.resolve.listings import is_gift_copy, page_is_gone, says_discontinued
 from warhub_acquisition.resolve.set_refs import (
-    content_skus_from_case_sku,
-    content_skus_from_description,
+    contents_from_case_sku,
+    contents_from_description,
+    contents_from_lines,
+    contents_from_names,
 )
 
 # `weightG` is NET CONTENTS in grams for a product sold by mass (added 2026-08-06), first-wins
 # across the kind-ordered members exactly like `volumeMl` beside it. It is NOT Shopify's `grams`
 # hint, which is gross shipping weight and stays out of this tuple.
-# `contentSkus` is LIST-valued, unlike every other member of this tuple, and folds the same way:
-# `_first` takes the highest-priority source's list WHOLE. That is deliberate -- see
-# CanonicalProduct.contentSkus. Unioning two sources' contents claims would assert a box neither
-# of them describes.
 # `gameSystem` is NOT here. Every other field in this tuple folds first-wins to a single value;
 # game systems fold to a LIST -- of at most one element here; see below -- and the two rules
 # cannot share a loop.
 _HINT_FIELDS = (
     "faction", "category", "packaging", "quantity", "volumeMl", "weightG",
-    "description", "contentSkus", "role",
+    "description", "role",
 )
 _DIRECT_FIELDS = ("name", "sku", "availability", "url", "imageUrl", "priceGbp", "priceUsd", "priceEur", "priceCad")
 
@@ -210,42 +208,25 @@ def resolve_attributes(
                     fields["faction"] = (mapping.get("faction") or {}).get(str(trade_category))
                 break
 
-    # WHAT IS IN THE BOX, when the source states it in prose instead of in a field. Only
-    # `mfr-reaper` hands us a machine-readable contents array; every other brand writes the codes
-    # into its `description`, which by this point has already been folded above and so is one
-    # string regardless of which source supplied it. Never overrides a stated list -- a structured
-    # array is the stronger claim and prose must not be allowed to contradict it.
-    #
-    # HERE rather than in the strategy (acquire-time parsing would make a better regex cost a
-    # re-fetch) and rather than in gen_set_contents.py (which cannot reach `contentSkus` at all,
-    # since it is written only from hints, and whose coverage test cross-checks the relation
-    # against exactly this field). See resolve/set_refs.py, which argues all four candidate homes.
-    #
-    # Both `warlord-games` and `ak-interactive` derive contents from descriptions, with
-    # `ak-interactive` by far the dominant population. When this path was first measured
-    # (2026-08-07) Warlord was the ONLY population, which is why older notes describe it that way;
-    # AK's own boxed sets arrived later and now outnumber it heavily. The Warlord entries are AK
-    # "Quick Gen" boxes Warlord resells; their descriptions come from `legacy-catalog` -- a frozen
-    # curated import with `strategy: none`, so no strategy change could ever have produced them.
-    # Re-derive with `content_skus_from_description` over the committed product descriptions, or
-    # count `contentSkusFrom: description` in data/catalog/products/.
-    if fields["contentSkus"] is None and fields["description"]:
-        derived = content_skus_from_description(str(fields["description"]))
-        if derived:
-            fields["contentSkus"] = derived
-            fields["contentSkusFrom"] = "description"
-    # A case pack of ONE colour states its membership in its own sku rather than in prose, so it
-    # is tried after the description and only when that found nothing. See
-    # `content_skus_from_case_sku` for why the rule is narrow and why it claims the colour but
-    # not the count.
-    if fields["contentSkus"] is None:
-        derived = content_skus_from_case_sku(
-            fields.get("sku") and str(fields["sku"]), fields.get("name") and str(fields["name"]))
-        if derived:
-            fields["contentSkus"] = derived
-            fields["contentSkusFrom"] = "sku"
-    if fields["contentSkus"] is not None:
-        fields.setdefault("contentSkusFrom", "stated")
+    # WHAT IS IN THE BOX (CanonicalProduct.contents). The first statement found wins whole, the
+    # strongest kind first: a list the source published as data, its own text, and last the code of a
+    # case pack. Two sources' lists are never merged.
+    def _hint(name: str) -> list | None:
+        return _first([_claimed(member, name) for member in _for("contents")])
+
+    stated = [{"code": str(code)} for code in _hint("contentSkus") or []]
+    text = fields["description"] and str(fields["description"])
+    for source, contents in (
+        ("stated", stated),
+        ("description", contents_from_description(text)),
+        ("description", contents_from_lines(_hint("contentLines"))),
+        ("description", contents_from_names(_hint("contentNames"))),
+        ("sku", contents_from_case_sku(
+            fields.get("sku") and str(fields["sku"]), fields.get("name") and str(fields["name"]))),
+    ):
+        if contents:
+            fields["contents"], fields["contentsFrom"] = contents, source
+            break
 
     # NOTHING IS GUESSED HERE ANY MORE. `category` used to fall back to `miniatures` whenever no
     # source spoke, which put a value on every product and so made a wrong one invisible -- the

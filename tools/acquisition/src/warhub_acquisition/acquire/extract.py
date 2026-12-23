@@ -18,6 +18,8 @@ import html
 import json
 import re
 
+from warhub_acquisition.models.descriptor import SourceDescriptor
+from warhub_acquisition.resolve.crossover import category_for
 from warhub_acquisition.taxonomy import Taxonomy
 
 _LDJSON_RE = re.compile(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', re.S)
@@ -48,6 +50,40 @@ def _clean(value: object) -> str | None:
         return None
     text = html.unescape(str(value)).strip()
     return text or None
+
+
+# --- What a box holds ----------------------------------------------------------------------------
+
+_LINE_END_RE = re.compile(r"<br\s*/?>|</?(?:p|li|div|ul|ol|h\d|tr|td|table)\b[^>]*>|\n", re.I)
+_MARKUP_RE = re.compile(r"<[^>]+>")
+# Long enough for "4132 - Extra Opaque - NIGHTMARE PURPLE" with room to spare; a longer line is a sentence
+# of advertising.
+_LISTED_LINE_LIMIT = 80
+
+
+def box_contents(descriptor: SourceDescriptor, row: dict, description: str | None) -> dict[str, list[str]]:
+    """The hint that says what a boxed paint set holds, from its own description; {} for anything else.
+
+    `scope.contents` says how the shop lists it. "lines": each item has a count or a code ("1x Forest
+    Green", "72.098 Elven Flesh"), and every short line of the description is kept as printed, as
+    `contentLines`; which of them are items is resolve/set_refs.py's question. "names": bare names, a
+    line each, kept as `contentNames` without the lines that end like a sentence or a heading.
+
+    The rest of the description is the shop's advertising and is not kept. A row is a boxed paint set
+    when the source's `crossoverToProducts` says so.
+    """
+    style = descriptor.scope.get("contents")
+    rule = descriptor.crossoverToProducts
+    if not style or not description or rule is None or category_for(row, rule.model_dump()) != "paint-set":
+        return {}
+    lines = (
+        re.sub(r"\s+", " ", html.unescape(_MARKUP_RE.sub("", part))).strip() for part in _LINE_END_RE.split(description)
+    )
+    short = [line for line in lines if line and len(line) <= _LISTED_LINE_LIMIT]
+    if style == "names":
+        short = [line for line in short if line[-1] not in ".:!?"]
+        return {"contentNames": short} if len(short) >= 2 else {}
+    return {"contentLines": short} if len(short) >= 2 else {}
 
 
 # --- JSON-LD -------------------------------------------------------------------------------------

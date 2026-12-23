@@ -14,6 +14,8 @@ scope:
   # mixed bucket that still contains paints -- kept in evidence, bridge classifies.
   # Bundle and Accessories (2026-12-23) are the boxed sets and the tools.
   includeTypes: [TurboShift, Metallic, ZeniShift, Retail, Medium, Bundle, Accessories]
+  # A box's listing names its paints, a line each.
+  contents: names
 politeness:
   rps: 0.5
 budget:

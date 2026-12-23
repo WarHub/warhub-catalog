@@ -14,10 +14,21 @@ import re
 import pytest
 
 from warhub_acquisition.resolve.layout import iter_products, read_catalog
-from warhub_acquisition.resolve.set_refs import content_skus_from_description, enumerated_members
+from warhub_acquisition.resolve.set_refs import (
+    contents_from_case_sku,
+    contents_from_description,
+    contents_from_lines,
+    contents_from_names,
+    enumerated_members,
+)
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 PRODUCTS_DIR = REPO_ROOT / "data/catalog/products"
+
+
+def _codes(description: str | None) -> list[str] | None:
+    items = contents_from_description(description)
+    return items and [item["code"] for item in items]
 
 
 def _derived_from_committed_products() -> dict[str, list[str]]:
@@ -25,7 +36,7 @@ def _derived_from_committed_products() -> dict[str, list[str]]:
         pytest.skip("data/catalog/products/ not present")
     derived: dict[str, list[str]] = {}
     for product in iter_products(PRODUCTS_DIR):
-        refs = content_skus_from_description(product.get("description"))
+        refs = _codes(product.get("description"))
         if refs:
             derived[product["id"]] = refs
     return derived
@@ -79,15 +90,15 @@ def test_the_one_false_positive_in_the_corpus_stays_out() -> None:
     """`AK-47` on two Walking Dead equipment cards (mantic-games/MGWD126, MGWEB777) is the only
     AK-shaped token in 11,503 descriptions that is not a paint code. It is excluded twice over --
     the pattern permits no separator and floors at 3 digits -- and this pins both."""
-    assert content_skus_from_description("- AK-47 assault rifle\n- AK-47 ammunition") is None
-    assert content_skus_from_description("Contains:\n- AK47 one\n- AK99 two") is None
+    assert _codes("- AK-47 assault rifle\n- AK-47 ammunition") is None
+    assert _codes("Contains:\n- AK47 one\n- AK99 two") is None
 
 
 def test_a_single_code_is_a_cross_reference_not_a_set() -> None:
     """One bullet naming one code is "pairs well with", not a boxed set of one. Publishing it
     would give every singles page that mentions a companion pot a one-item membership."""
-    assert content_skus_from_description("Contains:\n- AK11405 RED") is None
-    assert content_skus_from_description("Contains:\n- AK11405 RED\n- AK11404 BLUE") == [
+    assert _codes("Contains:\n- AK11405 RED") is None
+    assert _codes("Contains:\n- AK11405 RED\n- AK11404 BLUE") == [
         "AK11405", "AK11404",
     ]
 
@@ -102,7 +113,7 @@ def test_a_code_in_flowing_prose_is_not_a_member() -> None:
         "\n"
         "Designed to paint skin tones in miniature (previously AK3010).\n"
     )
-    assert content_skus_from_description(description) == ["AK11405", "AK11404"]
+    assert _codes(description) == ["AK11405", "AK11404"]
 
 
 def test_a_repeated_code_survives_to_be_refused() -> None:
@@ -137,7 +148,7 @@ def test_a_comma_separated_bullet_is_a_member_not_a_silent_loss() -> None:
             "<li>AK11435, IJA KHAKI (Field Drab)</li>"
             "<li>AK11906, IJA TEA BROWN</li>"
             "<li>AK11902, IJA GREEN</li></ul>")
-    assert content_skus_from_description(html) == ["AK11435", "AK11906", "AK11902"]
+    assert _codes(html) == ["AK11435", "AK11906", "AK11902"]
 
 
 def test_a_stated_per_member_quantity_is_captured_not_dropped() -> None:
@@ -190,7 +201,7 @@ def test_the_spanish_half_of_a_bilingual_description_is_not_a_second_membership(
     the full English block AND the full Spanish block, each with its own <ul> of the same codes.
     An unbounded scan reports every AK set's members exactly twice -- and gen_set_contents.py's
     within-set repeat rule would then refuse half of every set in the file."""
-    assert content_skus_from_description(AK17524_LIVE) == ["AK17082", "AK17007", "AK17034"]
+    assert _codes(AK17524_LIVE) == ["AK17082", "AK17007", "AK17034"]
 
 
 def test_html_and_markdown_reach_the_same_answer() -> None:
@@ -200,7 +211,7 @@ def test_html_and_markdown_reach_the_same_answer() -> None:
         "The selected tones in this QUICK GEN set are perfect.\n\nContains:\n\n"
         "- AK17082 WOLF BLUE GREY\n- AK17007 DIRTY YELLOW\n- AK17034 SPACE RED\n"
     )
-    assert content_skus_from_description(markdown) == content_skus_from_description(AK17524_LIVE)
+    assert _codes(markdown) == _codes(AK17524_LIVE)
 
 
 AK11701_LIVE = (
@@ -221,7 +232,7 @@ def test_an_explicitly_not_included_list_never_becomes_a_membership() -> None:
     A fabricated membership is strictly worse than a missing one -- a refusal is visible in the
     relation and a false member is indistinguishable from a true one -- so the rule stops dead at
     the marker and AK11701, which states 233 colours and lists none of them, yields nothing."""
-    assert content_skus_from_description(AK11701_LIVE) is None
+    assert _codes(AK11701_LIVE) is None
 
 
 AK8252_LIVE = (
@@ -240,7 +251,7 @@ def test_contents_split_over_several_lists_are_all_collected() -> None:
     """11 of the 256 sets group their contents under sub-headings ("3Gen Acrylics:", "Enamel
     Effects:", "Brushes:"). A single-contiguous-run rule truncated AK11757 and AK11763 at 3 of 18
     members, so the scan spans intervening prose -- and still stops at the not-included marker."""
-    assert content_skus_from_description(AK8252_LIVE) == ["AK11001", "AK11029", "AK012"]
+    assert _codes(AK8252_LIVE) == ["AK11001", "AK11029", "AK012"]
 
 
 def test_a_malformed_code_is_captured_so_it_can_be_refused_rather_than_vanish() -> None:
@@ -249,7 +260,7 @@ def test_a_malformed_code_is_captured_so_it_can_be_refused_rather_than_vanish() 
     disappears without a trace anywhere; the six-digit ceiling turns it into a ref that
     gen_set_contents.py refuses BY NAME. Measured, widening the ceiling changes only this token."""
     description = "Contains:\n- AK11425 Field Grey\n- AK111424 Grey Green\n- AK11003 White Grey\n"
-    assert content_skus_from_description(description) == ["AK11425", "AK111424", "AK11003"]
+    assert _codes(description) == ["AK11425", "AK111424", "AK11003"]
 
 
 AK8253_LIVE_SHAPE = (
@@ -273,10 +284,60 @@ def test_a_late_sub_header_does_not_swallow_the_contents_above_it() -> None:
     (measured live: "This set contains:" 138, "Contains:" 37, "The set contains:" 31, and 44 sets
     with none at all) stopped mattering entirely.
     """
-    assert content_skus_from_description(AK8253_LIVE_SHAPE) == [
+    assert _codes(AK8253_LIVE_SHAPE) == [
         "AK11253", "AK11001", "AK11029", "AK014", "AK604", "AK610",
     ]
     for header in ("This set contains:", "The set contains:", "It includes:", ""):
-        assert content_skus_from_description(f"{header}\n- AK11405 RED\n- AK11404 BLUE") == [
+        assert _codes(f"{header}\n- AK11405 RED\n- AK11404 BLUE") == [
             "AK11405", "AK11404",
         ], header
+
+
+# --- a shop's own list, line by line (the `contentLines` hint) ----------------------------------
+
+
+@pytest.mark.parametrize("line, item", [
+    # Green Stuff World, 2026-12-23.
+    ("1x Forest Green", {"name": "Forest Green", "quantity": 1}),
+    ("1 x Fluor Lime", {"name": "Fluor Lime", "quantity": 1}),
+    ("1x BURNING GOLD 1606", {"code": "1606", "name": "BURNING GOLD", "quantity": 1}),
+    ("3221 Phanton Violet", {"code": "3221", "name": "Phanton Violet"}),
+    ("1885-Deck Grey", {"code": "1885", "name": "Deck Grey"}),
+    ("4132 - Extra Opaque - NIGHTMARE PURPLE", {"code": "4132", "name": "Extra Opaque - NIGHTMARE PURPLE"}),
+    ("1x ref. 1761 Pigments 30ml - DARK RED OXIDE 30ml",
+     {"code": "1761", "name": "Pigments - DARK RED OXIDE", "quantity": 1}),
+    # Vallejo, 2026-12-23.
+    ("72.098 Elven Flesh", {"code": "72.098", "name": "Elven Flesh"}),
+])
+def test_a_listed_line_is_read_in_every_shape_the_shops_print(line: str, item: dict) -> None:
+    assert contents_from_lines([line, line]) == [item, item]
+
+
+@pytest.mark.parametrize("line", [
+    "Contains 6x 17ml.", "Contains: 6x 60ml paint pots of Dipping Ink", "Contents: 48x", "Content: 8 bottles of 17 ml each.",
+    "8 x 18 ml/0.6 fl oz Game Color", "Ref. 26.235", "Finish: Matte", "Opaque Acrylic Inks Set", "Contents:",
+])
+def test_a_line_about_the_whole_box_is_no_item(line: str) -> None:
+    assert contents_from_lines([line, "1x Forest Green", "1x Moss Green"]) == [
+        {"name": "Forest Green", "quantity": 1}, {"name": "Moss Green", "quantity": 1},
+    ]
+
+
+def test_dashes_start_items_only_where_nothing_has_a_count_or_a_code() -> None:
+    assert contents_from_lines(["Contents: 6 x 10 ml", "- Black Goo", "- Violet Goo"]) == [
+        {"name": "Black Goo"}, {"name": "Violet Goo"},
+    ]
+    assert contents_from_lines(["- Matte", "1x Black Goo", "1x Violet Goo"]) == [
+        {"name": "Black Goo", "quantity": 1}, {"name": "Violet Goo", "quantity": 1},
+    ]
+
+
+def test_one_item_is_not_a_box() -> None:
+    assert contents_from_lines(["1x Forest Green", "Finish: Matte"]) is None
+    assert contents_from_names(["Electrum"]) is None
+    assert contents_from_lines(None) is None and contents_from_names(None) is None
+
+
+def test_a_case_pack_holds_the_single_its_code_names() -> None:
+    assert contents_from_case_sku("SFP3-N143", "Coal Black (Pack of 6)") == [{"code": "SFP3-N143-S"}]
+    assert contents_from_case_sku("SFP3-N143", "Coal Black") is None

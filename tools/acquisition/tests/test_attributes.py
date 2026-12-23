@@ -339,40 +339,31 @@ def test_trade_fallback_is_inert_without_category_maps() -> None:
     assert product.faction is None
 
 
-def test_a_list_valued_hint_folds_first_wins_and_is_never_unioned() -> None:
-    """`contentSkus` is the first LIST-valued member of `_HINT_FIELDS`, and the fold must take one
-    source's list WHOLE rather than merging them.
-
-    Two sources disagreeing about what is in a box is a conflict to surface, not an input to
+def test_one_source_s_contents_list_wins_whole_and_is_never_merged() -> None:
+    """Two sources disagreeing about what is in a box is a conflict to surface, not an input to
     average: a union would assert a set neither source describes, and nothing downstream could
-    tell afterwards which refs came from where. `_first` already does the right thing -- this pins
-    it, so a well-meaning "merge the lists" change fails instead of silently fabricating contents.
-    """
-    from warhub_acquisition.resolve.attributes import _HINT_FIELDS
-
-    assert "contentSkus" in _HINT_FIELDS
-
+    tell afterwards which items came from where."""
     manufacturer = obs("mfr-gw:box", hints={"contentSkus": ["A1", "A2"]})
     retailer = obs("ret-a:box", hints={"contentSkus": ["B1", "B2", "B3"]})
 
-    product = resolve_attributes("e", [manufacturer, retailer], KINDS, NO_EAN, None)
-    assert product.contentSkus == ["A1", "A2"], "the manufacturer's list must win WHOLE"
+    # Sorted by kind priority, so the same answer whichever arrives first.
+    for members in ([manufacturer, retailer], [retailer, manufacturer]):
+        product = resolve_attributes("e", members, KINDS, NO_EAN, None)
+        assert _printed(product) == ["A1", "A2"]
 
-    # Sorting is by kind priority, so the same answer regardless of arrival order -- and in
-    # particular the retailer's three refs never appear alongside the manufacturer's two.
-    product = resolve_attributes("e", [retailer, manufacturer], KINDS, NO_EAN, None)
-    assert product.contentSkus == ["A1", "A2"]
+
+def _printed(product) -> list[str] | None:
+    return product.contents and [item.code or item.name for item in product.contents]
 
 
 def test_a_product_with_no_contents_hint_states_nothing_rather_than_empty() -> None:
     """None, not `[]`. "The source said nothing about the contents" and "the source says this box
-    is empty" are different claims, and every other hint field in `_HINT_FIELDS` is nullable for
-    the same reason."""
+    is empty" are different claims."""
     product = resolve_attributes("e", [obs("mfr-gw:a")], KINDS, NO_EAN, None)
-    assert product.contentSkus is None
+    assert product.contents is None
 
 
-# --- contentSkus derived from the source's own prose (resolve/set_refs.py) ----------------------
+# --- contents read out of the source's own words (resolve/set_refs.py) ---------------------------
 
 QUICK_GEN = (
     "QUICK GEN colour set for painting WWII German soldiers.\n\nContains:\n\n"
@@ -395,21 +386,36 @@ def test_contents_are_derived_from_a_description_when_no_source_states_them() ->
         [obs("legacy-catalog:a", hints={"description": QUICK_GEN})],
         KINDS, NO_EAN, "AK17501",
     )
-    assert product.contentSkus == ["AK17071", "AK17072", "AK17049"]
-    assert product.contentSkusFrom == "description"
+    assert _printed(product) == ["AK17071", "AK17072", "AK17049"]
+    assert product.contentsFrom == "description"
 
 
 def test_a_stated_contents_array_is_never_overridden_by_prose() -> None:
     """A machine-readable array is the stronger claim and is exhaustive by construction; a prose
     list is editorial and may be a lower bound. Prose must not be allowed to contradict it, and
-    `contentSkusFrom` must keep saying which one a consumer is looking at."""
+    `contentsFrom` must keep saying which one a consumer is looking at."""
     product = resolve_attributes(
         "reaper/09901",
         [obs("mfr-gw:a", hints={"contentSkus": ["09030", "09031"], "description": QUICK_GEN})],
         KINDS, NO_EAN, None,
     )
-    assert product.contentSkus == ["09030", "09031"]
-    assert product.contentSkusFrom == "stated"
+    assert _printed(product) == ["09030", "09031"]
+    assert product.contentsFrom == "stated"
+
+
+def test_the_kept_lines_and_names_of_a_set_become_its_contents() -> None:
+    lines = resolve_attributes(
+        "green-stuff-world/10115",
+        [obs("mfr-gw:a", hints={"contentLines": ["Contains 6x 17ml.", "1x Forest Green", "1x MOSS GREEN 1848"]})],
+        KINDS, NO_EAN, None,
+    )
+    assert [item.model_dump(exclude_none=True) for item in lines.contents] == [
+        {"name": "Forest Green", "quantity": 1}, {"code": "1848", "name": "MOSS GREEN", "quantity": 1},
+    ]
+    names = resolve_attributes(
+        "turbo-dork/TDK1", [obs("mfr-gw:a", hints={"contentNames": ["Electrum", "Gold Rush"]})], KINDS, NO_EAN, None)
+    assert _printed(names) == ["Electrum", "Gold Rush"]
+    assert lines.contentsFrom == names.contentsFrom == "description"
 
 
 def test_a_description_stating_no_membership_leaves_contents_unset() -> None:
@@ -420,8 +426,8 @@ def test_a_description_stating_no_membership_leaves_contents_unset() -> None:
         [obs("mfr-gw:a", hints={"description": "A single 18ml bottle of intense white."})],
         KINDS, NO_EAN, None,
     )
-    assert product.contentSkus is None
-    assert product.contentSkusFrom is None
+    assert product.contents is None
+    assert product.contentsFrom is None
 
 
 # --- gameSystems: the FOLD stays single-valued, and the reason is measured ----------------------

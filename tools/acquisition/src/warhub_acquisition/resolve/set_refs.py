@@ -1,54 +1,22 @@
-"""Derive `contentSkus` from a boxed set's own prose, when the source states no structured list.
+"""What a box holds, read out of its source's own words: the items, with whatever of code, name and
+count each line gives (models/catalog.py::ContentItem). Matching an item to a paint is
+scripts/gen_set_contents.py's work.
 
-WHY THIS EXISTS. `mfr-reaper` is the only source that hands us a machine-readable contents array
-(`associatedProducts`). Every other brand states what is in the box in a `description` -- and for
-AK Interactive that prose is exhaustive and code-bearing, so the membership is already in evidence
-and only needs reading. THIS RULE SERVES TWO POPULATIONS: warlord-games (whose descriptions come
-from the frozen `legacy-catalog` import) and ak-interactive (whose exhaustive prose describes
-contents in code-bearing detail), with AK Interactive now the dominant consumer. Re-derive counts
-with `enumerated_members` over the committed product descriptions.
+THREE SOURCES OF WORDS, and one function for each:
 
-WHY AT RESOLVE TIME, which is the one structural decision here and was got wrong twice on the way:
+- `contents_from_description`: a source whose `description` hint is kept whole. AK Interactive, whose
+  pages list a set's paints as bullets with codes, and the AK boxes Warlord resells.
+- `contents_from_lines`: the `contentLines` hint, the short lines of a set's own page (extract.py). Kept
+  instead of the description where the rest of it is advertising.
+- `contents_from_case_sku`: a case pack of one colour, whose code says what it holds.
 
-- NOT in the strategy. Parsing at acquire time is the classification `shopify_paints.py` and
-  `mr_hobby.py` exist to forbid: a better regex tomorrow would then cost a full re-fetch instead
-  of a `warhub-data resolve` run. The strategy's job is to store the source's words verbatim.
-- NOT in tools/acquisition/scripts/gen_set_contents.py. `contentSkus` is populated ONLY from
-  `Observation.hints` (resolve/attributes.py:_HINT_FIELDS), which only a strategy writes, so a
-  bridge-side parse cannot reach the field at all. It would have to invent a second, parallel
-  member source -- and then
-  test_set_contents.py::test_the_relation_covers_exactly_the_products_that_state_contents, whose
-  whole job is to cross-check the relation against the products that DECLARE contents, would see
-  every description-derived set as `extra` and have to be rewritten into a self-check against the
-  generator's own regex. Deriving here instead puts the refs on the product record, so that test
-  keeps cross-checking two independent things and needed no change at all.
-- NOT declared per-source beside `crossoverToProducts`, which was the other candidate. Two
-  reasons, both measured. (a) `description` is folded FIRST-WINS across members of different
-  sources, so after the fold no single descriptor owns it: warlord-games/AK17501's description
-  comes from `legacy-catalog` while ak-interactive/AK17501's will come from `mfr-ak-interactive`,
-  and one physical box would need the identical rule declared twice. (b) `legacy-catalog` is
-  `kind: curated` / `strategy: none` with no scope at all, and SourceDescriptor forbids
-  `crossoverToProducts` on a `catalog: products` source -- there is literally nowhere on that
-  descriptor to put it.
+HERE, and not in the strategy that read the page: a better rule then costs a `warhub-data resolve`
+instead of reading the shop again. And not in gen_set_contents.py: the items are on the product record,
+so tests/test_set_contents.py can hold the relation against something it did not write itself.
 
-AND NOT IN data/catalog/overrides.yaml, which is the loophole worth refusing on the record:
-`apply_overrides` revalidates the merged record, so a maintainer COULD hand-write these 90 refs
-onto the 24 warlord rows and leave every test byte-identical. Don't. It would hand-copy refs the
-description already states, go stale the moment the description changes, turn "a better regex
-tomorrow" into a hand re-edit, and not scale to AK's own boxed-set rows at all -- which now
-outnumber Warlord's many times over, so the hand-written alternative was never going to hold.
-
-THE REF PATTERN IS AK-SPECIFIC ON PURPOSE, and that is a measurement rather than a preference.
-NO OTHER BRAND ENUMERATES MULTIPLE ARMY PAINTER CODES (WP/TL/ST/BR/GM/BF + 3-4 digits), Vallejo
-`7x.xxx`, or Scale75 `SSE-`/`SFLOW-` in boxed-set descriptions, so a brand-generic rule would
-earn nothing and would put every other brand's prose inside the blast radius. The pattern also
-excludes the corpus's one real false positive: `AK-47`, in mantic-games/MGWD126 and
-mantic-games/MGWEB777 (Walking Dead equipment cards) -- excluded twice over, by the 3-digit floor
-and by permitting no separator.
-
-Deliberately NOT matched: `RC\\d{3}` (ak-real-color). Most of that archive's distinct codes are
-duplicated across its paints, so nearly every such ref would refuse anyway -- and not one AK set's
-prose names one.
+THE AK PATTERN IS AK'S ALONE, because descriptions are kept for every source and only AK's list paints.
+A looser one reads `AK-47` off two of Mantic's Walking Dead equipment cards; this one asks for three
+digits and allows no separator.
 """
 from __future__ import annotations
 
@@ -93,7 +61,7 @@ _EXCLUDED = re.compile(r"not\s+included|no\s+incluid|optional\s+material", re.I)
 # was `({_REF})\s+`, which rejects every bullet AK writes with a comma -- measured 2026-08-07,
 # ak-interactive/AK11774 "WWII JAPANESE ARMY AFV COLORS" prints `<li>AK11435, IJA KHAKI (Field
 # Drab)</li>` for its members. All codes resolve to exactly one archive paint, but the set fell
-# below the two-distinct-codes floor, `content_skus_from_description` returned None, and the refs
+# below the two-distinct-codes floor, `contents_from_description` returned None, and the refs
 # appeared in NEITHER `members` NOR `unresolved` -- the exact vanishing the relation's own
 # invariant forbids, and invisible because the set simply was not in the file.
 #
@@ -104,13 +72,6 @@ _EXCLUDED = re.compile(r"not\s+included|no\s+incluid|optional\s+material", re.I)
 # rule rejected that line outright, so it vanished rather than landing without its count -- and
 # `counts.quantified: 0` is documented as "the source did not say", which would have been false
 # the moment a PAINT bullet carried one.
-#
-# CAPTURED HERE AND CARRIED THROUGH, which needs saying because the two halves live in different
-# files: this regex captures the count, and gen_set_contents.py::_stated_prose is what puts it on
-# a member -- by re-reading this same enumeration against an alignment the product record proves.
-# `content_skus_from_description` below deliberately returns CODES ONLY, because `contentSkus` is
-# a flat code list by design; the prose, not that field, is what carries the count. Wiring the
-# second half is what stopped `quantified` being pinned at 0 by the pipeline itself.
 _MEMBER = re.compile(
     rf"^[-*•]\s*(?:(\d+)\s*[xX×]\s*)?({_REF})(?:\s*[,;:\-–—]\s*|\s+)(\S.*)$"
 )
@@ -181,20 +142,68 @@ def enumerated_members(description: str | None) -> list[tuple[str, str, int | No
     ]
 
 
-def content_skus_from_description(description: str | None) -> list[str] | None:
-    """The refs a description enumerates, or None when it enumerates no membership.
+def _item(code: str | None = None, name: str | None = None, quantity: int | None = None) -> dict:
+    stated = {"code": code, "name": name, "quantity": quantity}
+    return {key: value for key, value in stated.items() if value is not None}
 
-    >=2 DISTINCT CODES REQUIRED. A single code on a bullet is a cross-reference ("pairs well
-    with..."), not a boxed set of one, and calling it a membership would publish a one-item set
-    for every singles page that mentions a companion pot. THIS RULE DOES EXCLUDE A FEW ROWS: some
-    AK descriptions enumerate exactly one code, and those rows are correctly filtered out. These
-    excluded rows happen to be precisely the ones that state a per-member quantity -- so
-    `counts.quantified: 0` is partly the source's silence and partly this bar's work.
+
+def contents_from_description(description: str | None) -> list[dict] | None:
+    """The items a description enumerates, or None when it enumerates no box.
+
+    AT LEAST TWO DIFFERENT CODES. One code on a bullet is a cross-reference ("pairs well with..."), and
+    calling it a box would publish a one-item set for every page that mentions a companion pot.
     """
-    refs = [code for code, _name, _qty in enumerated_members(description)]
-    if len(set(refs)) < 2:
+    members = enumerated_members(description)
+    if len({code for code, _name, _quantity in members}) < 2:
         return None
-    return refs
+    return [_item(*member) for member in members]
+
+
+# One item of a shop's own list, in the shapes the shops print:
+#   "1x Forest Green", "1 x Fluor Lime"                 Green Stuff World
+#   "1x BURNING GOLD 1606", "3221 Phanton Violet", "1885-Deck Grey", "4132 - Extra Opaque - NIGHTMARE PURPLE"
+#   "1x ref. 1761 Pigments 30ml - DARK RED OXIDE 30ml"
+#   "72.098 Elven Flesh"                                Vallejo
+_COUNT = re.compile(r"^(\d{1,2})\s?[xX×]\s*(?=\D|\d{3}|\d[A-Za-z])")
+_CODE_FIRST = re.compile(r"^(?:ref\.?\s*)?(\d{2}\.\d{3}|\d{3,5})(?![\d.])\s*[-–—:]?\s*(?=\D)", re.I)
+_CODE_LAST = re.compile(r"\s(\d{2}\.\d{3}|\d{3,5})$")
+_SIZE = re.compile(r"\s*\b\d+(?:[.,]\d+)?\s?(?:ml|g)\b\.?", re.I)
+# "Contains 6x 17ml.", "8 x 18 ml/0.6 fl oz Game Color", "Content: 8 bottles of 17 ml each": how many of
+# what size, which is a statement about the whole box. "Ref. 26.235" under a warning is no item either.
+_BOX_SIZE = re.compile(r"\d\s?[xX×]\s?\d+\s?ml|^(?:contents?|contains?)\b|^ref\.?\s*[\d.]+$", re.I)
+
+
+def _listed_item(line: str) -> dict | None:
+    """The item a line lists, or None for a line that lists none: it gives neither a count nor a code."""
+    line = line.lstrip("-*• ").strip()
+    if _BOX_SIZE.search(line):
+        return None
+    quantity = code = None
+    if count := _COUNT.match(line):
+        quantity, line = int(count.group(1)), line[count.end():]
+    if first := _CODE_FIRST.match(line):
+        code, line = first.group(1), line[first.end():]
+    name = _SIZE.sub("", line).strip(" -–—.*")
+    if code is None and (last := _CODE_LAST.search(name)):
+        code, name = last.group(1), name[: last.start()].strip(" -–—.*")
+    return _item(code, name or None, quantity) if (quantity or code) and name else None
+
+
+def contents_from_lines(lines: list[str] | None) -> list[dict] | None:
+    """The items the short lines of a set's page list, or None when they list no box.
+
+    A line counts as an item when it gives a count or a code, and where none does, when a dash starts it
+    ("- Clear Snot Effect"). At least two of them, for the reason `contents_from_description` gives.
+    """
+    items = [item for line in lines or [] if (item := _listed_item(line))]
+    items = items or [_item(name=line[2:].strip()) for line in lines or [] if line.startswith("- ")]
+    return items if len(items) >= 2 else None
+
+
+def contents_from_names(names: list[str] | None) -> list[dict] | None:
+    """A list that is names and nothing else (the `contentNames` hint)."""
+    items = [_item(name=name) for name in names or []]
+    return items if len(items) >= 2 else None
 
 
 # A CASE PACK states its contents in its OWN SKU, and only Steamforged's P3 does it this way in
@@ -208,25 +217,16 @@ def content_skus_from_description(description: str | None) -> list[str] | None:
 # cannot enrol anything: nothing else in the corpus pairs `X` with `X-S` under a "(Pack of N)"
 # title, and a rule keyed only on the suffix would.
 #
-# WHAT THIS DOES NOT CLAIM. It says the case contains that one colour, which is the fact the sku
-# states; it does not say SIX, because `contentSkus` is a list of codes with no multiplicity and
-# inventing one would put a number in a field that cannot hold it (`quantity` on the product is
-# the pack's own unit count, a different statement, and no source states it either). The pack size
-# stays where the store put it -- in the name.
+# WHAT THIS DOES NOT CLAIM. It says the case holds that one colour, which is what the code states; how
+# many stays where the store put it, in the name.
 _CASE_PACK_TITLE = re.compile(r"\(pack of \d+\)\s*$", re.IGNORECASE)
 _CASE_PACK_SKU = re.compile(r"^SFP3-N\d{3}$")
 
 
-def content_skus_from_case_sku(sku: str | None, name: str | None) -> list[str] | None:
-    """`['SFP3-N143-S']` for the case pack `SFP3-N143` titled `... (Pack of 6)`, else None.
-
-    The membership a multi-unit pack of ONE colour has. It is a real containment -- somebody
-    holding the case is holding six of that pot -- and it is the only kind this corpus states
-    outside prose, so it is derived here beside `content_skus_from_description` rather than
-    hand-listed: 110 refs that no description mentions and no `associatedProducts` array carries.
-    """
+def contents_from_case_sku(sku: str | None, name: str | None) -> list[dict] | None:
+    """The one colour in the case pack `SFP3-N143`, titled `... (Pack of 6)`: `SFP3-N143-S`. Else None."""
     if not sku or not name:
         return None
     if not _CASE_PACK_SKU.fullmatch(sku.strip()) or not _CASE_PACK_TITLE.search(name):
         return None
-    return [f"{sku.strip()}-S"]
+    return [_item(code=f"{sku.strip()}-S")]
