@@ -313,10 +313,7 @@ internal static class PaintCatalogApp
                 // Enrich with Vallejo EAN
                 if (brand.Slug == "vallejo")
                 {
-                    paints = paints.Select(p => p with
-                    {
-                        Ean = EanComputer.ComputeVallejoEan(p.ProductCode) ?? p.Ean
-                    }).ToList();
+                    paints = paints.Select(EanComputer.WithVallejoEan).ToList();
                 }
 
                 // Fill blank Ean/ImageUrl from the committed manufacturer harvest (exact

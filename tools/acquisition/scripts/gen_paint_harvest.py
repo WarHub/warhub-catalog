@@ -13,8 +13,9 @@ Per-source ROLES (docs/research/2026-07-23-paint-manufacturer-harvest-design.md,
   gives each of its paints a code and a name. A brand upstream does not list is built from these
   alone (Two Thin Coats, The Colour Forge).
 - A MAKER'S PRINTED COLOUR LIST does the same where its site names no colours (Mr Hobby) or lacks a
-  range (Two Thin Coats' Dark Arts, AK's Real Colors). It is read by hand into
-  data/paints/lists/<brand>.yaml. It may also say which paints the range replaced.
+  range (Two Thin Coats' Dark Arts, AK's Real Colors, Vallejo's Shifters). It is read by hand into
+  data/paints/lists/<brand>.yaml. It may also say which paints the range replaced, and which of the
+  archive's it no longer has.
 - A RETAILER never proposes one, and supplies barcodes only. The exception is a can The Colour Forge
   has dropped: Mantic still lists it, under the maker's own number.
 - EVERYTHING ELSE IS REPORTED. A row that becomes neither lands in `candidates` with the reason
@@ -874,17 +875,25 @@ def vallejo_contents(shop_row: dict, set_name: str) -> dict:
 
 
 def bridge_vallejo() -> BrandHarvest:
-    """Vallejo, read twice: its former site, and the shop that replaced it in 2026.
+    """Vallejo, off its former site, the shop that replaced it in 2026, and its printed catalogue.
 
     The former site's names and shelves came first and are part of what those paints are called
     here, so they stay. The link, the picture, the price and the size come from the shop: the former
     site's pages now lead there, and its pictures are gone, so a paint that only it shows gets no
     picture. The shop also has paints the former site did not.
+
+    The catalogue (data/paints/lists/vallejo.yaml) adds what comes in sets only, gives the former
+    site's pages without a code their code, and says which paints of the archive are gone and what
+    replaced them.
     """
     catalog = Catalog("vallejo", BRANDS_DIR)
     prior_additions = previous_addition_codes("vallejo")
     out = BrandHarvest(catalog)
     shop = {str(o.get("sku") or o.get("url")): o for o in paint_rows("mfr-vallejo-shop", out)}
+    maker_list = read_maker_list("vallejo")
+    listed = {code: (paint, group) for group in maker_list.get("ranges") or [] for code, paint in group["paints"].items()}
+    listed_pages = {paint["page"]: code for code, (paint, _) in listed.items() if "page" in paint}
+    catalogue = {"sourceUrl": next((x["url"] for x in maker_list.get("lists") or []), None), "source": "vallejo-catalogue"}
 
     def evidence(sku: str, former: dict | None, set_name: str) -> dict:
         row = shop.get(sku)
@@ -901,21 +910,27 @@ def bridge_vallejo() -> BrandHarvest:
         price = observed_price(shop[sku], "mfr-vallejo-shop") if sku in shop else {}
         out.additions.append({"name": name, "set": set_name, "productCode": code, **evidence(sku, former, set_name), **price})
 
-    seen: set[str] = set()
+    seen = {code.replace(".", "") for code in listed}
+    pages: dict[str, str] = {}
     for o in paint_rows("mfr-vallejo", out):
         slugs = (o.get("hints") or {}).get("categorySlugs") or []
         set_name = next((VALLEJO_SET_BY_CATEGORY[s] for s in slugs if s in VALLEJO_SET_BY_CATEGORY), None)
         sku = str(o.get("sku") or "")
         code = vallejo_code(sku)
         if code is None:
-            out.refuse(o, "mfr-vallejo", "no catalog code on product slug")
+            if page := listed_pages.get(str(o.get("url")).rstrip("/").rsplit("/", 1)[-1]):
+                pages[page] = o["url"]
+                out.confirming.add(o["url"])
+            else:
+                out.refuse(o, "mfr-vallejo", "no catalog code on product slug")
             continue
         out.confirming.add(o.get("url"))
         if sku in seen:
             continue  # it had two pages for one of the textures
         # Its new-to-catalog singles stay additions once they are in the catalog, see
-        # previous_addition_codes.
-        key = catalog.match_code(code) or (catalog.match_name(o["name"], set_name) if set_name else None)
+        # previous_addition_codes. A name says nothing about a paint the catalog has under another
+        # code: Dark Green is 72.728 in the old Game Air and 76.028 in the new.
+        key = catalog.match_code(code)
         if key is not None and code not in prior_additions:
             enrich(key, code, sku, o)
         elif set_name is not None:
@@ -938,6 +953,31 @@ def bridge_vallejo() -> BrandHarvest:
             out.refuse(row, "mfr-vallejo-shop", found)
         else:
             add(*found, code, sku, None)
+
+    for code, (paint, group) in listed.items():
+        sku = code.replace(".", "")
+        facts = {k: v for k in ("type", "metallic", "volumeMl", "container", "soldSeparately", "status")
+                 if (v := paint.get(k, group.get(k))) is not None}
+        if sku in shop:
+            add(paint["name"], group["set"], code, sku, None)
+            out.additions[-1] = {**facts, **out.additions[-1]}
+        else:
+            page = {"sourceUrl": pages[code], "source": "mfr-vallejo"} if code in pages else catalogue
+            out.additions.append({"name": paint["name"], "set": group["set"], "productCode": code, **facts, **page})
+
+    gone = {code for codes in (maker_list.get("absentPaints") or {}).values() for code in codes}
+    added = {a["productCode"]: a for a in out.additions}
+    # A successor goes by its id, so one this run adds is linked by the next.
+    successors = {old: {"supersededBy": held[0]["id"]} for new, old in (maker_list.get("replaces") or {}).items()
+                  if (held := catalog.paints_for_code(new))}
+    for paint in catalog.paints:
+        code = str(paint.get("productCode") or "")
+        if code.replace(".", "") in shop or not (code in gone or paint["details"].get("set") in (maker_list.get("absent") or [])):
+            continue
+        if code in added:
+            added[code].setdefault("status", "suspected-discontinued")
+        else:
+            out.add_enrich(catalog.key_of(paint), sku=code, status="suspected-discontinued", **successors.get(code, {}), **catalogue)
     return out
 
 

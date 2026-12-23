@@ -1,6 +1,6 @@
 # Manufacturer colour-chart sources for swatch extraction (scripts/gen_paint_swatches.py).
 # Three kinds of chart:
-# - default (pdf-chart): the code-label regex, the pages carrying the REAL chart (codes
+# - default (pdf-chart): the code-label regex, the pages, counted from 0, carrying the REAL chart (codes
 #   reappear in combination tables and indexes), and the sampling rectangle in PDF points
 #   relative to each code label's (x0, top) -- negative dy means the chip sits above the
 #   label.
@@ -206,9 +206,25 @@ two-thin-coats:
       # Below the skull, above the name.
       sample: { x0: 0.42, y0: 0.38, x1: 0.58, y1: 0.58 }
 vallejo:
-  # The PDF charts this read (CC298, CC329, CC331, CC336, CC339) went away with Vallejo's former
-  # site; the colours they gave stay in data/paints/swatches/vallejo.yaml.
+  # Vallejo keeps its catalogues and colour charts on old.acrylicosvallejo.com, whose robots.txt asks for
+  # ten minutes between requests: fetch the one file here and no more. The charts read before it (CC298,
+  # CC329, CC331, CC336, CC339) were on the former site, and the colours they gave stay in
+  # data/paints/swatches/vallejo.yaml.
   charts:
+    # The WizKids range on its own page: a 21 pt square above each number. The two varnishes have none, and
+    # Dead White's square cannot be told from the paper (data/paints/overrides.yaml has it).
+    - id: catalogue-2026-wizkids
+      url: &vallejo2026 https://old.acrylicosvallejo.com/wp-content/uploads/2025/10/Catalogo_2026-R02.pdf
+      codePattern: '80\.([01]\d\d|20\d)'
+      pages: [61]
+      set: WizKids Premium Paints
+      sample: &square { dx: 4, dy: -13, width: 12, height: 8 }
+    # Paints of boxed sets, which the catalogue shows in the set and in no chart of the range.
+    - id: catalogue-2026-sets
+      url: *vallejo2026
+      codePattern: '71\.4\d\d|74\.5\d\d|76\.8\d\d'
+      pages: [18, 19, 31, 32, 33, 34, 35, 37, 38, 39]
+      sample: *square
     # Its shop pictures each paint beside a flat corner of its colour, the metallics' a gradient.
     # Against the colours already published, the corner is within 7 (of 441) for nearly all of Model
     # Color, Model Air, Mecha Color and Hobby Paint. Game Color, Game Air and Premium print it darker

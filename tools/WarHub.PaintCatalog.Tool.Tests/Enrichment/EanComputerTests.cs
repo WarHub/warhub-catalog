@@ -1,4 +1,5 @@
 using WarHub.PaintCatalog.Tool.Enrichment;
+using WarHub.PaintCatalog.Tool.Models;
 
 namespace WarHub.PaintCatalog.Tool.Tests.Enrichment;
 
@@ -15,6 +16,17 @@ public class EanComputerTests
         Assert.NotNull(ean);
         Assert.Equal(expectedEan, ean);
         Assert.Equal(13, ean.Length);
+    }
+
+    [Theory]
+    [InlineData(null, "8429551800563")]
+    [InlineData(true, "8429551800563")]
+    [InlineData(false, null)]
+    public void WithVallejoEan_LeavesASetOnlyBottleWithout(bool? soldSeparately, string? expectedEan)
+    {
+        var paint = new Paint { Name = "Glorious Gold", Set = "WizKids Premium Paints", ProductCode = "80.056", R = 0, G = 0, B = 0, Hex = "", SoldSeparately = soldSeparately };
+
+        Assert.Equal(expectedEan, EanComputer.WithVallejoEan(paint).Ean);
     }
 
     [Fact]

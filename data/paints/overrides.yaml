@@ -9,7 +9,7 @@
 #                  the published catalog (harvest/, swatches/) goes by the corrected one.
 #
 #   additions:     <brand-slug> -> list of MINTED paints (name, set, productCode, ean, imageUrl,
-#                  supersededBy). For records a maintainer researched that NO upstream source
+#                  supersededBy, soldSeparately, volumeMl, packaging, status). For records a maintainer researched that NO upstream source
 #                  supplies. Distinct from data/paints/harvest/*.yaml `additions:`, which are
 #                  GENERATED from observed manufacturer listings and rewritten by the generator.
 #   aliases:       <brand-slug> -> {new identity key: old identity key} (reconciler renames)
@@ -387,6 +387,14 @@ additions:
       ean: '8429551262323'
       volumeMl: 35
       packaging: bottle
+    # In the sets 71.617 and 71.618, which Vallejo's catalogue of 2026 no longer has. Scale Model Shop,
+    # Everything Airbrush and Oakridge list it there by code and name.
+    - name: Pinkish White
+      set: Model Air
+      productCode: '71.421'
+      status: suspected-discontinued
+      volumeMl: 17
+      packaging: dropper
     - name: Still Water 35 ml
       set: Diorama FX
       productCode: '26.235'
@@ -844,6 +852,44 @@ aliases:
     # The role invariant's two Vallejo additions (2026-09-02); pair with the brand section below.
     Weathering FX|Wet Effects|73.828|: Weathering FX|Wet Effects|73.828|#BDBAA7
     Xpress Color|Medium Xpress|72.448|: Xpress Color|Medium Xpress|72.448|#FFFBF8
+    # Names and metallic colours as Vallejo's charts give them (2026-12-23); see this brand's section.
+    'Surface Primer|Ultramarine Blue|70.625|#333657': 'Surface Primer|Ultramarine|70.625|#333657'
+    'Model Color|Gloss Black|70.861|#241E1E': 'Model Color|Glossy Black|70.861|#241E1E'
+    'Model Color|Light Green Grey|70.971|#B5B6AE': 'Model Color|Green Grey|70.971|#B5B6AE'
+    'Game Color Special FX|Fresh Blood|72.601|#F27466': 'Game Color Special FX|Flesh Blood|72.601|#F27466'
+    'Game Color Special FX|Green Rust|72.605|#8CC5B2': 'Game Color Special FX|Green Rush|72.605|#8CC5B2'
+    'Pigment FX|Dark Yellow Ochre|73.103|#8C5F3C': 'Pigment FX|Dark Yellow Ocre|73.103|#8C5F3C'
+    'Game Color Wash|Violet Wash|73.209|#886CA7': 'Game Color|Violeta Wash|73.209|#886CA7'
+    'Game Color Wash|Yellow Wash|73.208|#E9E85C': 'Game Color|Yellow Wash|73.208|#E9E85C'
+    'Premium Airbrush Color|Metallic Yellow|62.042|#E7A638': 'Premium Airbrush Color|Metallic Yellow|62.042|#FBEDD3'
+    'Premium Airbrush Color|Metallic Orange|62.043|#EE7360': 'Premium Airbrush Color|Metallic Orange|62.043|#F6DEDA'
+    'Premium Airbrush Color|Metallic Red|62.044|#C14E5F': 'Premium Airbrush Color|Metallic Red|62.044|#F0D3D5'
+    'Premium Airbrush Color|Metallic Violet|62.045|#715087': 'Premium Airbrush Color|Metallic Violet|62.045|#DBD7EE'
+    'Premium Airbrush Color|Metallic Blue|62.046|#276BA5': 'Premium Airbrush Color|Metallic Blue|62.046|#D0D7E9'
+    'Premium Airbrush Color|Metallic Green|62.047|#419566': 'Premium Airbrush Color|Metallic Green|62.047|#DBEBE1'
+    'Premium Airbrush Color|Silver|62.048|#B9B7B5': 'Premium Airbrush Color|Silver|62.048|#ECECEE'
+    'Premium Airbrush Color|Gold|62.049|#E09A3A': 'Premium Airbrush Color|Gold|62.049|#F0E3D2'
+    'Premium Airbrush Color|Copper|62.050|#B36536': 'Premium Airbrush Color|Copper|62.050|#E9DBD2'
+    'Premium Airbrush Color|Steel|62.051|#8F919C': 'Premium Airbrush Color|Steel|62.051|#DFDFDF'
+    'Premium Airbrush Color|Gunmetal|62.052|#4A4B50': 'Premium Airbrush Color|Gunmetal|62.052|#D1CFD2'
+    'Premium Airbrush Color|Metallic Black|62.053|#2A2824': 'Premium Airbrush Color|Metallic Black|62.053|#BEBABB'
+    'Liquid Gold|Silver|70.790|#D4DADF': 'Liquid Gold|Silver|70.790|#F5F6F8'
+    'Liquid Gold|Gold|70.791|#B4A088': 'Liquid Gold|Gold|70.791|#EEE6E3'
+    'Liquid Gold|Old Gold|70.792|#C6B31C': 'Liquid Gold|Old Gold|70.792|#F2ECCA'
+    'Liquid Gold|Rich Gold|70.793|#AC8427': 'Liquid Gold|Rich Gold|70.793|#E9DEC2'
+    'Liquid Gold|Red Gold|70.794|#CB9011': 'Liquid Gold|Red Gold|70.794|#F3E2C8'
+    'Liquid Gold|Green Gold|70.795|#8E7528': 'Liquid Gold|Green Gold|70.795|#E3D8C4'
+    'Liquid Gold|White Gold|70.796|#DFE0E2': 'Liquid Gold|White Gold|70.796|#F6F6F6'
+    'Liquid Gold|Copper|70.797|#9D4523': 'Liquid Gold|Copper|70.797|#E7CFC5'
+    'Game Color|Silver|72.052|#B3B9BA': 'Game Color|Silver|72.052|#EBEDEC'
+    'Game Color|Chainmail|72.053|#969CA2': 'Game Color|Chainmail|72.053|#E4E5E9'
+    'Game Color|Dark Gunmetal|72.054|#6F7074': 'Game Color|Dark Gunmetal|72.054|#DADADA'
+    'Game Color|Polished Gold|72.055|#E7B721': 'Game Color|Polished Gold|72.055|#F8ECC2'
+    'Game Color|Glorious Gold|72.056|#D58727': 'Game Color|Glorious Gold|72.056|#F4E3C5'
+    'Game Color|Bright Bronze|72.057|#A55B0C': 'Game Color|Bright Bronze|72.057|#E7D5BF'
+    'Game Color|Brassy Brass|72.058|#AD653A': 'Game Color|Brassy Brass|72.058|#E9D7CB'
+    'Game Color|Hammered Copper|72.059|#764D32': 'Game Color|Hammered Copper|72.059|#DCCFC7'
+    'Game Color|Tinny Tin|72.060|#542E18': 'Game Color|Tinny Tin|72.060|#D5C7C6'
   tamiya:
     # Paired with the `colourless: true` assertions in this brand's section below. Clearing a
     # stand-in hex MOVES the identity (`set|name|productCode|hex`), so without these the
@@ -3770,3 +3816,121 @@ vallejo:
     colourless: true   # cleared #FFFBF8
   Wet Effects|Weathering FX:
     colourless: true   # cleared #BDBAA7
+
+  # Sizes and set-only bottles from the catalogue of 2026.
+  Dead White|WizKids Premium Paints:
+    hex: '#FFFFFF'  # the square of its colour, p. 62
+  Gloss Varnish|WizKids Premium Paints:
+    colourless: true
+  Matt Varnish|WizKids Premium Paints:
+    colourless: true
+  Gloss Metal Varnish 60 ml|Metal Color:
+    colourless: true
+  Liquid Mask 85 ml|Auxiliaries:
+    colourless: true
+  Gloss Varnish 60 ml|Auxiliaries:
+    colourless: true
+  Matt Varnish 60 ml|Auxiliaries:
+    colourless: true
+  Satin Varnish 60 ml|Auxiliaries:
+    colourless: true
+  Ultra Matt Polyurethane Varnish 60 ml|Auxiliaries:
+    colourless: true
+  Gloss Varnish 500 ml|Auxiliaries:
+    colourless: true
+  Matt Varnish 500 ml|Auxiliaries:
+    colourless: true
+  Satin Varnish 500 ml|Auxiliaries:
+    colourless: true
+  Ultra Matt Polyurethane Varnish 500 ml|Auxiliaries:
+    colourless: true
+  Gloss Polyurethane Varnish 500 ml|Auxiliaries:
+    colourless: true
+  Matt Polyurethane Varnish 500 ml|Auxiliaries:
+    colourless: true
+  Satin Polyurethane Varnish 500 ml|Auxiliaries:
+    colourless: true
+
+  # Names as Vallejo's charts print them: the catalogue of 2026, and CC329 for Model Color, where
+  # 70.971 shared its name with 70.886.
+  Ultramarine|Surface Primer:
+    name: Ultramarine Blue
+  Glossy Black|Model Color:
+    name: Gloss Black
+  Green Grey|Model Color|70.971:
+    name: Light Green Grey
+  Flesh Blood|Game Color Special FX:
+    name: Fresh Blood
+  Green Rush|Game Color Special FX:
+    name: Green Rust
+  Dark Yellow Ocre|Pigment FX:
+    name: Dark Yellow Ochre
+  # Vallejo shelved these two with the colours of Game Color, and the other eight washes too.
+  Violeta Wash|Game Color:
+    name: Violet Wash
+    set: Game Color Wash
+  Yellow Wash|Game Color:
+    set: Game Color Wash
+  Uk BSC 64 Portland Stone|Model Air:
+    name: UK BSC 64 Portland Stone
+
+  # The charts draw a metallic as its colour at the edges and a white gleam in the middle. In these three
+  # ranges the archive had the gleam, #E7CFC5 for a copper; in the others it has the edge, as here now.
+  Metallic Yellow|Premium Airbrush Color:
+    hex: '#E7A638'
+  Metallic Orange|Premium Airbrush Color:
+    hex: '#EE7360'
+  Metallic Red|Premium Airbrush Color:
+    hex: '#C14E5F'
+  Metallic Violet|Premium Airbrush Color:
+    hex: '#715087'
+  Metallic Blue|Premium Airbrush Color:
+    hex: '#276BA5'
+  Metallic Green|Premium Airbrush Color:
+    hex: '#419566'
+  Silver|Premium Airbrush Color:
+    hex: '#B9B7B5'
+  Gold|Premium Airbrush Color:
+    hex: '#E09A3A'
+  Copper|Premium Airbrush Color:
+    hex: '#B36536'
+  Steel|Premium Airbrush Color:
+    hex: '#8F919C'
+  Gunmetal|Premium Airbrush Color:
+    hex: '#4A4B50'
+  Metallic Black|Premium Airbrush Color:
+    hex: '#2A2824'
+  Silver|Liquid Gold:
+    hex: '#D4DADF'
+  Gold|Liquid Gold:
+    hex: '#B4A088'
+  Old Gold|Liquid Gold:
+    hex: '#C6B31C'
+  Rich Gold|Liquid Gold:
+    hex: '#AC8427'
+  Red Gold|Liquid Gold:
+    hex: '#CB9011'
+  Green Gold|Liquid Gold:
+    hex: '#8E7528'
+  White Gold|Liquid Gold:
+    hex: '#DFE0E2'
+  Copper|Liquid Gold:
+    hex: '#9D4523'
+  Silver|Game Color:
+    hex: '#B3B9BA'
+  Chainmail|Game Color:
+    hex: '#969CA2'
+  Dark Gunmetal|Game Color:
+    hex: '#6F7074'
+  Polished Gold|Game Color:
+    hex: '#E7B721'
+  Glorious Gold|Game Color:
+    hex: '#D58727'
+  Bright Bronze|Game Color:
+    hex: '#A55B0C'
+  Brassy Brass|Game Color:
+    hex: '#AD653A'
+  Hammered Copper|Game Color:
+    hex: '#764D32'
+  Tinny Tin|Game Color:
+    hex: '#542E18'

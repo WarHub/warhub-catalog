@@ -247,7 +247,7 @@ class TestTheTwoModes:
     def test_the_committed_vallejo_paints_that_share_a_name_all_have_their_photo(self) -> None:
         enrich = _committed("vallejo").get("enrich") or {}
         for key in ("Black|Game Color|72.051", "Black|Game Color|72.094",
-                    "Green Grey|Model Color|70.886", "Green Grey|Model Color|70.971"):
+                    "Red|Model Air|71.102", "Red|Model Air|71.269"):
             assert enrich[key].get("imageUrl"), key
 
 

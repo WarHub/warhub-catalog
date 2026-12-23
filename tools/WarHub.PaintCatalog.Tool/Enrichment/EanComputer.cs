@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using WarHub.PaintCatalog.Tool.Models;
 
 namespace WarHub.PaintCatalog.Tool.Enrichment;
 
@@ -12,6 +13,13 @@ public static partial class EanComputer
 
     [GeneratedRegex(@"^\d{2}\.\d{3}$")]
     private static partial Regex VallejoCodePattern();
+
+    /// <summary>
+    /// The paint with the barcode its code computes to. One that comes only inside a set is left as it is:
+    /// the formula describes what is sold over a counter, and no source shows a barcode on such a bottle.
+    /// </summary>
+    public static Paint WithVallejoEan(Paint paint) =>
+        paint.SoldSeparately is false ? paint : paint with { Ean = ComputeVallejoEan(paint.ProductCode) ?? paint.Ean };
 
     /// <summary>
     /// Computes an EAN-13 barcode for a Vallejo paint product code.
