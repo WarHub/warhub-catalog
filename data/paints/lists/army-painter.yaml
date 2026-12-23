@@ -1,0 +1,23 @@
+# What The Army Painter says of the ranges its shop no longer sells. Its shop names the paints it does
+# sell, with their barcodes (the `mfr-armypainter` evidence), so this list holds none.
+#
+# Read by bridge_armypainter in tools/acquisition/scripts/gen_paint_harvest.py.
+#
+# The maker wrote on 2024-09-26 that "the new and improved Warpaints Fanatic range replaced our
+# long-standing original Warpaints line". `withdrawn` maps each range of that line to the Fanatic range
+# its colours went to. A colour that kept its name is linked to the new paint. The chart on the same
+# page is no such link: it pairs the closest matches, of Citadel and of Warpaints Air too.
+#
+# `absent` is a range the maker's shop has no page of, and does not say it withdrew. The shop describes
+# Speedpaint 2.0 as the first range's colours in a new formula.
+army-painter:
+  lists:
+    - title: The Warpaints Fanatic Colour Conversion Chart
+      url: https://thearmypainter.com/blogs/explore/the-warpaints-fanatic-colour-conversion-chart
+      read: '2026-12-23'
+  withdrawn:
+    Warpaints: Warpaints Fanatic
+    Warpaints Tone: Warpaints Fanatic Wash
+    Warpaints Wash: Warpaints Fanatic Wash
+  absent:
+    Speedpaint Set: Speedpaint Set 2.0

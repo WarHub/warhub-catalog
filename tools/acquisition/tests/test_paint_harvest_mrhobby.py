@@ -117,7 +117,8 @@ def _bridge(tmp_path, monkeypatch):
     (tmp_path / "stores" / "mr-hobby.yaml").write_text(
         "mr-hobby:\n"
         "  items:\n"
-        "  - {sku: UG04, ean: '4973028935684', name: MS Red, url: 'https://shop/ug04', store: shop}\n"
+        "  - {sku: GUNZE-UG-04, ean: '4973028716009', name: Červená, url: 'https://other/ug04', store: other}\n"
+        "  - {sku: UG04, ean: '4973028935684', name: MS Red, url: 'https://shop/ug04', store: aztoyhobby}\n"
         "  - {sku: NH06, ean: '4973028507645', name: Cassis Pink, url: 'https://shop/nf06', store: shop}\n"
         "  - {sku: CL07, ean: '4973028505697', name: Rosy Peach, url: 'https://shop/cl07', store: shop}\n"
         "  - {sku: GM01, ean: '4973028635270', name: A marker, url: 'https://shop/gm01', store: shop}\n", encoding="utf-8")
@@ -138,6 +139,8 @@ def test_the_makers_list_adds_paints_and_states_finishes(tmp_path, monkeypatch) 
     assert list(out.enrich) == ["MS Red|Mr Color Gundam Color"]
     entry = out.enrich["MS Red|Mr Color Gundam Color"]
     assert (entry["finish"], entry["ean"], entry["sourceUrl"]) == ("Satin", "4973028935684", "https://maker/ug")
+    # The bottle sold in Europe has a barcode of its own.
+    assert entry["additionalEans"] == ["4973028716009"]
 
     # Every listed paint is an addition each run, also one an earlier run brought in; the shop's own
     # number for Cassis Pink is wrong, and a barcode with a bad check digit is refused.

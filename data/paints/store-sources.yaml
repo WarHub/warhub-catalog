@@ -26,6 +26,15 @@ mr-hobby:
       # Vallejo, ... -- scope to the brand, then to paints, before spending detail requests.
       vendors: [Mr. Hobby]
       includeTypes: [Paint]
+    # Read for the paints the first store does not stock. Its article is `GUNZE-` and GSI's code.
+    - id: htmodel
+      platform: pages
+      baseUrl: https://www.htmodel.sk
+      rps: 0.7
+      listings: [/znacka/gunze-sangyo-mr-hobby/]
+      nextPage: strana-{n}/
+      productLink: '<a href="([^"]+)" class="name"'
+      urlMatches: '^/(?!sada)(?:farb|lak|riedidl|zakladn|textur|transparat|spomal|.*surfacer|.*top-coat|.*\d-?ml\b)'
 
 tamiya:
   # tamiya.com lists every paint by its item number and prints no barcode.
@@ -44,6 +53,15 @@ tamiya:
       rps: 0.4
       collections: [tamiya-acrylic-bottle-paint, tamiya-panel-liner-and-accent-enamels, tamiya-primers, tamiya-spray-lacquer-paint]
       vendors: [TAMIYA, TAMYIA]
+    # Its article is `TAM-` and the maker's item number.
+    - id: htmodel
+      platform: pages
+      baseUrl: https://www.htmodel.sk
+      rps: 0.7
+      listings: [/znacka/tamiya/]
+      nextPage: strana-{n}/
+      productLink: '<a href="([^"]+)" class="name"'
+      urlMatches: '^/(?!sada)(?:farb|lak|riedidl|zakladn|textur|transparat|spomal|.*surfacer|.*top-coat|.*\d-?ml\b)'
 
 colour-forge:
   # The maker's own shop states no barcode. Its number for an article is the first store's sku.
@@ -60,3 +78,113 @@ colour-forge:
       baseUrl: https://www.maelstromgames.co.uk
       rps: 0.3
       collections: [the-colour-forge-spray-paints]
+
+ammo-mig:
+  # The maker's shop refuses this bot. The store's article is a shelf number and the maker's code
+  # (`3210257` is A.MIG-0257), or for ATOM the code itself (`AMMO-ATOM-20055`).
+  stores:
+    - id: htmodel
+      platform: pages
+      baseUrl: https://www.htmodel.sk
+      # robots.txt (read 2026-12-23) keeps bots out of its filters, its cart and its accounts only.
+      rps: 0.7
+      listings: [/znacka/ammo-by-mig-jimenez/]
+      nextPage: strana-{n}/
+      productLink: '<a href="([^"]+)" class="name"'
+      urlMatches: '^/(?!sada)(?:farb|lak|riedidl|zakladn|textur|transparat|spomal|.*surfacer|.*top-coat|.*\d-?ml\b)'
+
+ak-interactive:
+  # The maker's own shop states the barcodes of what it still sells, and refuses this bot.
+  stores:
+    - id: htmodel
+      platform: pages
+      baseUrl: https://www.htmodel.sk
+      rps: 0.7
+      listings: [/znacka/ak-interactive/]
+      nextPage: strana-{n}/
+      productLink: '<a href="([^"]+)" class="name"'
+      urlMatches: '^/(?!sada)(?:farb|lak|riedidl|zakladn|textur|transparat|spomal|.*surfacer|.*top-coat|.*\d-?ml\b)'
+    # Its article is the maker's code, `AK-045`.
+    - id: coloursofwarriors
+      platform: pages
+      baseUrl: https://www.coloursofwarriors.com
+      rps: 0.5
+      listings: [/en/ak-interactive-paints/, /en/abteilung-502-paints/]
+      nextPage: page-{n}/
+      productLink: '<a href="([^"]+)" class="name"'
+
+vallejo:
+  # The maker states no barcode: the paint tool builds them from the codes, and this shop's pages show
+  # that it does so rightly (tests/test_paint_harvest_store_barcodes.py).
+  stores:
+    - id: htmodel
+      platform: pages
+      baseUrl: https://www.htmodel.sk
+      rps: 0.7
+      listings: [/znacka/vallejo/]
+      nextPage: strana-{n}/
+      productLink: '<a href="([^"]+)" class="name"'
+      urlMatches: '^/(?!sada)(?:farb|lak|riedidl|zakladn|textur|transparat|spomal|.*surfacer|.*top-coat|.*\d-?ml\b)'
+
+scale75:
+  # The maker's shop states no barcode. The store's article is `SCA-` and the maker's code.
+  stores:
+    - id: philibert
+      platform: pages
+      baseUrl: https://www.philibertnet.com
+      # robots.txt (read 2026-12-23) keeps bots out of its filters, its cart and its accounts only. It
+      # answered 429 after 88 pages at 0.4 a second.
+      rps: 0.1
+      listings: [/en/17388-saclecolor-base, /en/17389-metallics-scalecolors, /en/17387-inktense-scale-75]
+      nextPage: '?p={n}'
+      urlMatches: '^/en/(saclecolor-base|metallics-scalecolors|inktense-scale-75)/'
+    # Its article is `SC-` and the maker's code.
+    - id: coloursofwarriors
+      platform: pages
+      baseUrl: https://www.coloursofwarriors.com
+      # robots.txt (read 2026-12-23) keeps bots out of its filters, its cart and its accounts only.
+      rps: 0.5
+      listings: [/en/scale-75-paints/]
+      nextPage: page-{n}/
+      productLink: '<a href="([^"]+)" class="name"'
+
+reaper:
+  # The maker's shop states no barcode. The store states the maker's number as the part number.
+  stores:
+    - id: pippd
+      platform: pages
+      baseUrl: https://pippd.com
+      # robots.txt (read 2026-12-23) keeps bots out of its collections, its blog and its pages.
+      rps: 0.4
+      listings: [/sitemap-0.xml]
+      urlMatches: '^/product/(?=.*(master-series|reaper)).*-(09|29)\d{3}(-|/)'
+
+army-painter:
+  # The maker's shop states the barcodes of the ranges it sells today. The store still lists the
+  # Warpaints that Warpaints Fanatic replaced, by the maker's code as `AP-WP1101`.
+  stores:
+    - id: rpgmodels
+      platform: pages
+      baseUrl: https://www.rpgmodels.co.uk
+      # robots.txt (read 2026-12-23) asks for a Crawl-delay of 1 and forbids nothing.
+      rps: 0.5
+      listings: [/the-army-painter-warpaints-304-c]
+      nextPage: /page/{n}/
+      urlMatches: '^/[a-z0-9-]+-\d+-p$'
+    # The other store misprints some check digits. This one gives numbers of its own, so the code is read
+    # out of the barcode.
+    - id: 4tk
+      platform: pages
+      baseUrl: https://www.4tk.co.uk
+      # robots.txt (read 2026-12-23) asks for a Crawl-delay of 2 and forbids nothing.
+      rps: 0.5
+      listings: [/paints-and-sprays/army-painter/warpaints/]
+      urlMatches: '^/warpaint-[a-z0-9-]+\.html$'
+    # Its article is `AP-` and the maker's code.
+    - id: coloursofwarriors
+      platform: pages
+      baseUrl: https://www.coloursofwarriors.com
+      rps: 0.5
+      listings: [/en/warpaints/]
+      nextPage: page-{n}/
+      productLink: '<a href="([^"]+)" class="name"'

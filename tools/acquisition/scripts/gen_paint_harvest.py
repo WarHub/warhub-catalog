@@ -40,6 +40,7 @@ Output shape per brand file:
         "{Name}|{Set}": {ean?, eanFrom?, imageUrl?, volumeMl?, finish?, status?, supersededBy?,
                          sku?, sourceUrl, source, price<Ccy>?}
         "{Name}|{Set}|{code}": the same, where two paints share a name and a set
+        `eanFrom` is the product the barcode was read off, or `code` for one built of the paint's own code
       additions:
         - {name, set, productCode?, imageUrl?, volumeMl?, container?, finish?, sourceUrl, source, price<Ccy>?}
       candidates:
@@ -652,6 +653,95 @@ def fill_barcodes(out: "BrandHarvest", products: dict[str, dict]) -> None:
             out.add_enrich(out.catalog.key_of(paint), sku=code, **found, sourceUrl=product.get("url"), source=product["id"])
 
 
+class BarcodeRule(NamedTuple):
+    """How a maker's barcodes read. `block` is the company number GS1 gave it."""
+
+    block: str
+    # The article a store gives, down to the maker's code. Another is no article of this brand's.
+    article: str = r"(.+)"
+    # The brand whose stores (data/paints/stores/) have this one's paints too.
+    stores_of: str | None = None
+    # The five digits after the block are the paint's own code. They leave no digit free, so the barcode
+    # of a paint no store stocks is known too.
+    is_code: bool = False
+
+
+BARCODE_RULES = {
+    # 122 of the 123 Reaper figures a shop states a barcode for read this way, and every paint does.
+    "reaper": BarcodeRule("0762486", r"(\d{5})", is_code=True),
+    # `3210257` is A.MIG-0257: the store's shelf comes first.
+    "ammo-mig": BarcodeRule("8432074", r"(?:\d{3}(?=\d{4}$)|AMMO-AMIG|AMMO-ATOM-)(\d+)", is_code=True),
+    "scale75": BarcodeRule("84(?:12548|35635|23153)", r"(?:SCA-|SC-(?=[A-Z]))?(.+)"),
+    # `AKI-AK045` at one store and `AK-045` at the other, whose `ABT-002` is AKABT002.
+    "ak-interactive": BarcodeRule("843(?:5568|6535|6564)", r"(?:AKI-)?(AK(?!I-).+|ABT.+)"),
+    "ak-real-color": BarcodeRule("843(?:5568|6535|6564)", r"AKI-(RC\d+)", stores_of="ak-interactive"),
+}
+
+
+def store_code(code: str) -> str:
+    """A maker's code without what stores spell in more than one way."""
+    return re.sub(r"^ABT", "AKABT", code.replace("-", ""))
+
+
+def code_number(code: str) -> str:
+    """The digits of a maker's code, as its barcode has them."""
+    return re.sub(r"\D", "", code).zfill(5)
+
+
+def fill_store_barcodes(out: "BrandHarvest", slug: str, rule: BarcodeRule) -> None:
+    """Give the brand's paints the barcodes that stores state for them (data/paints/stores/).
+
+    A store's article holds the maker's code, and the join is on that. One with a wrong check digit, one
+    that two paints claim and one outside the maker's block are a store's slips: they are reported and
+    left out. Where two stores state the same number for the same article, it is what the bottle says,
+    also outside the block. A maker that prints its own number in the barcode has each checked against it.
+    """
+    def built(code: str) -> str:
+        digits = rule.block + code_number(code)
+        return next(digits + str(d) for d in range(10) if ean13_ok(digits + str(d)))
+
+    # A paint that was renamed kept its number and its barcode. The present name has them.
+    paints = {str(p["productCode"]): p for p in sorted(out.catalog.paints, key=lambda p: not p.get("supersededBy")) if p.get("productCode")}
+    spell = code_number if rule.is_code else store_code
+    by_code = {spell(code): code for code in paints}
+    rows = []
+    stores: dict[tuple[str, str], set[str]] = {}
+    for row in read_store_barcodes(rule.stores_of or slug):
+        article = re.fullmatch(rule.article, str(row["sku"]))
+        if article is None:
+            continue
+        # A store that has no barcode for an article puts a number of its own there, a shorter one.
+        ean = str(row["ean"]).zfill(13) if len(str(row["ean"])) == 12 else str(row["ean"])
+        rows.append({**row, "ean": ean, "code": spell(article[1])})
+        stores.setdefault((rows[-1]["code"], ean), set()).add(row["store"])
+    stated: dict[str, list[dict]] = {}
+    holder: dict[str, str] = {}
+    for row in rows:
+        ean = row["ean"]
+        paint = by_code.get(row["code"])
+        confirmed = (ean.startswith(rule.block + row["code"]) if rule.is_code
+                     else re.match(rule.block, ean) or len(stores[row["code"], ean]) > 1)
+        reason = (f"rejected barcode {ean}" if not ean13_ok(ean) or not confirmed
+                  else "no paint of the catalog has this code" if paint is None
+                  else f"rejected barcode {ean}: {holder[ean]} has it" if holder.setdefault(ean, paint) != paint else None)
+        if reason:
+            out.candidates.append({"name": row["name"], "sku": row["sku"], "url": row["url"], "source": row["store"], "reason": reason})
+        elif ean not in {r["ean"] for r in stated.setdefault(paint, [])}:
+            stated[paint].append(row)
+
+    for code, paint in paints.items():
+        rows = stated.get(code) or []
+        eans = [r["ean"] for r in rows] or ([built(code)] if rule.is_code else [])
+        if not eans:
+            continue
+        entry = out.state_barcodes(paint, eans)
+        if rows:
+            entry.setdefault("sourceUrl", rows[0]["url"])
+            entry.setdefault("source", rows[0]["store"])
+        else:
+            entry.setdefault("eanFrom", "code")
+
+
 def barcode_ok(value: str | None) -> bool:
     """The check digit of a barcode as it is printed: 13 digits, or the 8 of a jar too small for them."""
     digits = str(value or "")
@@ -756,6 +846,28 @@ class BrandHarvest:
             if v not in (None, "") and k not in entry:
                 entry[k] = v
         return True
+
+    def entry_of(self, paint: dict) -> dict:
+        """The entry that lands on this paint of the catalog, made if there is none: its addition, when an
+        earlier run brought it in."""
+        code = paint.get("productCode")
+        for addition in self.additions:
+            if code and addition.get("productCode") == code:
+                return addition
+        key = self.catalog.key_of(paint)
+        if key in self.catalog.ambiguous:
+            key = f"{key}|{code}"
+        return self.enrich.setdefault(key, {})
+
+    def state_barcodes(self, paint: dict, eans: list[str]) -> dict:
+        """Add barcodes to the entry of a paint. The one it is published under stays its first."""
+        entry = self.entry_of(paint)
+        first = entry.get("ean") or paint.get("ean") or eans[0]
+        if first in eans:
+            entry["ean"] = first
+        if more := [e for e in eans if e != first and e not in entry.get("additionalEans", [])]:
+            entry["additionalEans"] = [*entry.get("additionalEans", []), *more]
+        return entry
 
     def contested_candidates(self) -> list[dict]:
         """One candidate per withheld claim. Derived, never stored, so asking twice says it once.
@@ -1302,11 +1414,33 @@ def tap_split(title: str) -> tuple[str | None, str]:
     return None, title.strip()
 
 
+# A pot of the first Warpaints carries its own number in its barcode: `256`, WP's four digits and
+# `11111` on the first labels, and a barcode of the maker's own block on the later ones.
+TAP_WARPAINT_BARCODE = re.compile(r"(?:256(\d{4})11111|5713799(\d{4})\d)\d")
+
+
+def tap_warpaint_barcodes(out: BrandHarvest) -> dict[str, list[str]]:
+    """The barcodes shops state for the first Warpaints, by the maker's code, the later label's first."""
+    found: dict[str, list[str]] = {}
+    for row in read_store_barcodes("army-painter"):
+        ean = str(row["ean"])
+        printed = TAP_WARPAINT_BARCODE.fullmatch(ean)
+        article = re.search(r"WP\d{4}$", str(row["sku"]))
+        code = f"WP{printed[1] or printed[2]}" if printed else None
+        if code is None or not ean13_ok(ean) or (article and article[0] != code):
+            out.candidates.append({"name": row["name"], "sku": row["sku"], "url": row["url"], "source": row["store"],
+                                   "reason": f"rejected barcode {ean}"})
+        elif ean not in found.setdefault(code, []):
+            found[code].append(ean)
+    return {code: sorted(eans, key=lambda ean: ean.startswith("256")) for code, eans in found.items()}
+
+
 def bridge_armypainter() -> BrandHarvest:
-    """thearmypainter.com, the maker's own shop.
+    """thearmypainter.com, the maker's own shop, and what it says of the ranges it no longer sells.
 
     A row is a paint when its code is a single's (TAP_SINGLE_SKU) and its title names a range the
-    catalog has a set for. One without a range still fills in the paint its code names.
+    catalog has a set for. One without a range still fills in the paint its code names. A paint of a
+    range the maker replaced has its barcodes from shops that still list it.
     """
     catalog = Catalog("army-painter", BRANDS_DIR)
     prior_additions = previous_addition_codes("army-painter")
@@ -1340,6 +1474,22 @@ def bridge_armypainter() -> BrandHarvest:
                  **observed_price(o, "mfr-armypainter")})
         else:
             out.refuse(o, "mfr-armypainter", "no range the catalog knows")
+
+    maker_list = read_maker_list("army-painter")
+    common = {"sourceUrl": next((x["url"] for x in maker_list.get("lists") or []), None), "source": "mfr-armypainter"}
+    named = {(p["details"]["set"], p["name"].lower()): p.get("id") for p in catalog.paints}
+    on_sale = set(out.enrich)
+    for status, word in (("discontinued", "withdrawn"), ("suspected-discontinued", "absent")):
+        for old, new in (maker_list.get(word) or {}).items():
+            for paint in catalog.paints:
+                # The gloss varnish is the one pot of the first Warpaints the shop still sells.
+                if paint["details"]["set"] != old or catalog.key_of(paint) in on_sale:
+                    continue
+                out.add_enrich(catalog.key_of(paint), sku=paint.get("productCode"), status=status,
+                               supersededBy=named.get((new, paint["name"].lower())), **common)
+    for code, eans in tap_warpaint_barcodes(out).items():
+        for paint in catalog.paints_for_code(code):
+            out.state_barcodes(paint, eans)
     return out
 
 
@@ -1932,7 +2082,8 @@ def bridge_reaper() -> BrandHarvest:
         line = str(hints.get("line") or "")
         set_name = REAPER_SET_BY_LINE.get(line)
         common = {"imageUrl": o.get("imageUrl"), "sourceUrl": o.get("url"), "source": "mfr-reaper"}
-        key = catalog.match_code(code)
+        # A paint that was renamed kept its number, so the number names the old paint and the new one.
+        key = next((catalog.key_of(p) for p in catalog.paints_for_code(code) if p["name"] == o["name"]), catalog.match_code(code))
         if key is not None and code not in prior_additions:
             out.add_enrich(key, sku=code, **common,
                            **pinned_price(catalog, key, code, o, "mfr-reaper"), **stated_kind(o, "mfr-reaper"))
@@ -2109,10 +2260,14 @@ def bridge_mrhobby() -> BrandHarvest:
                 {**common, "reason": f"codes of a known range absent from catalog: {', '.join(absent)}"})
     pages = {f: site_code for canonical, site_code in site.items() if (f := in_catalog(canonical)) is not None}
 
-    # Pass 2 -- the retailer: the barcode, onto a paint one of the maker's two sources names.
-    barcodes: dict[str, str] = {}
-    for item in read_store_barcodes("mr-hobby"):
+    # Pass 2 -- the retailers: the barcodes, onto a paint one of the maker's two sources names. A
+    # bottle sold in Europe has another barcode than the Japanese one, so a paint has two, and the
+    # first store's stays its first.
+    barcodes: dict[str, list[str]] = {}
+    for item in sorted(read_store_barcodes("mr-hobby"), key=lambda r: r.get("store") != "aztoyhobby"):
         sku = str(item.get("sku") or "")
+        if sku.startswith("GUNZE-"):
+            sku = sku.removeprefix("GUNZE-").replace("-", "")
         ean = str(item.get("ean") or "")
         store = str(item.get("store") or "store")
         common = {"name": item.get("name"), "sku": sku or None, "url": item.get("url"),
@@ -2131,8 +2286,14 @@ def bridge_mrhobby() -> BrandHarvest:
         if not ean13_ok(ean) or not ean.startswith(MRHOBBY_GS1_PREFIX):
             out.candidates.append({**common, "reason": f"rejected barcode {ean or '(none)'}"})
             continue
+        known = barcodes.setdefault(canonical if form is None else form, [])
+        if ean in known:
+            continue
+        known.append(ean)
         if form is None:
-            barcodes[canonical] = ean
+            continue
+        if len(known) > 1:
+            facts[form]["additionalEans"] = known[1:]
             continue
         site_code, series_url = pages.get(form, (None, None))
         facts.setdefault(form, {}).update(
@@ -2152,7 +2313,8 @@ def bridge_mrhobby() -> BrandHarvest:
     for canonical, (code, paint, group) in listed.items():
         addition = {
             "name": paint["name"], "set": group["set"], "productCode": code,
-            "ean": barcodes.get(canonical), "volumeMl": group.get("volumeMl"),
+            "ean": next(iter(barcodes.get(canonical, [])), None),
+            "additionalEans": barcodes.get(canonical, [])[1:] or None, "volumeMl": group.get("volumeMl"),
             "container": group.get("container"), "finish": paint.get("finish"),
             "soldSeparately": group.get("soldSeparately"),
             "sourceUrl": site[canonical][1] if canonical in site else list_url,
@@ -2288,7 +2450,8 @@ _TAMIYA_BLOCK = range(495034406830, 495034407700)
 
 
 def tamiya_barcodes() -> dict[str, list[str]]:
-    """The barcodes two shops state for each item number, the newest first."""
+    """The barcodes three shops state for each item number, the newest first and one that repeats the item
+    number (Tamiya's jars carry one beside their own) last."""
     found: dict[str, list[str]] = {}
     holder: dict[str, str] = {}
     # The second shop gives TS-67 the barcode of TS-66, which the first shop and a third one have
@@ -2296,16 +2459,18 @@ def tamiya_barcodes() -> dict[str, list[str]]:
     for row in sorted(read_store_barcodes("tamiya"), key=lambda r: r.get("store") != "aztoyhobby"):
         # The shops' article is `TAM` and the item number, or in a dozen rows the colour code; the
         # first shop's titles always start with the number.
-        item = re.search(r"^Tamiya (\d{5})\b", str(row.get("name") or "")) or re.search(r"^(?:TAM)?(\d{5})$", str(row.get("sku") or ""))
+        item = re.search(r"^Tamiya (\d{5})\b", str(row.get("name") or "")) or re.search(r"^(?:TAM-?)?(\d{5})$", str(row.get("sku") or ""))
         ean = str(row.get("ean") or "")
         if item and barcode_ok(ean) and (ean.startswith("4950344") if len(ean) == 13 else ean[:2] in ("45", "49")):
             if holder.setdefault(ean, item[1]) == item[1] and ean not in found.setdefault(item[1], []):
                 found[item[1]].append(ean)
-    return {item: sorted(eans, key=lambda e: int(e[:-1]) not in _TAMIYA_BLOCK) for item, eans in found.items()}
+    return {
+        item: sorted(eans, key=lambda e: (int(e[:-1]) not in _TAMIYA_BLOCK, e[7:12] == item)) for item, eans in found.items()
+    }
 
 
 def bridge_tamiya() -> BrandHarvest:
-    """The maker's lists name the paints and draw their colours; two shops hold the barcodes.
+    """The maker's lists name the paints and draw their colours; three shops hold the barcodes.
 
     A colour code is shared by the sizes a colour is sold in, so a paint is found by its range and its
     code, and carries the maker's item number beside the code.
@@ -2727,7 +2892,13 @@ def bridge_p3() -> BrandHarvest:
     return out
 
 
+def bridge_ammo() -> BrandHarvest:
+    """AMMO by Mig: its shop refuses this bot, so stores' barcodes are all there is to add."""
+    return BrandHarvest(Catalog("ammo-mig", BRANDS_DIR))
+
+
 BRIDGES = {
+    "ammo-mig": bridge_ammo,
     "vallejo": bridge_vallejo,
     "ak-interactive": bridge_ak,
     "ak-real-color": bridge_akrealcolor,
@@ -2752,6 +2923,8 @@ def main() -> None:
         harvest = bridge()
         if slug in BARCODES_BY_CODE:
             fill_barcodes(harvest, read_product_barcodes(BARCODES_BY_CODE[slug]))
+        if slug in BARCODE_RULES:
+            fill_store_barcodes(harvest, slug, BARCODE_RULES[slug])
         data = harvest.to_yaml()
         out_path = OUT_DIR / f"{slug}.yaml"
         if not data:

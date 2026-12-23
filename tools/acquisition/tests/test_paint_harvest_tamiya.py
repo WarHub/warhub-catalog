@@ -60,6 +60,7 @@ def test_the_present_barcode_comes_first(monkeypatch: pytest.MonkeyPatch) -> Non
         # Another maker's barcode, and one with a wrong digit.
         {"sku": "TAM81701", "name": "x", "ean": "4973028635584"},
         {"sku": "TAM81701", "name": "x", "ean": "4950344069508"},
+        {"sku": "TAM-85065", "name": "Lak v spreji Tamiya - TS-65", "ean": "4950344073429"},
         # The barcode of TS-66 on TS-67, by the shop that is read second.
         {"sku": "TAM85067", "name": "TS-67", "ean": "4950344073443", "store": "centralhobbies"},
         {"sku": "TAM85066", "name": "TS-66", "ean": "4950344073443", "store": "aztoyhobby"},
@@ -67,6 +68,7 @@ def test_the_present_barcode_comes_first(monkeypatch: pytest.MonkeyPatch) -> Non
     monkeypatch.setattr(harvest, "read_store_barcodes", lambda slug: rows)
     assert harvest.tamiya_barcodes() == {
         "81311": ["4950344069507", "49376319"],
+        "85065": ["4950344073429"],
         "85066": ["4950344073443"],
         "86001": ["4950344860012"],
     }
