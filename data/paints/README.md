@@ -210,6 +210,8 @@ match a name the record has had, plus `adopt:` and `retract:`.
   otherwise. A maker's list (`lists/<slug>.yaml`) can say that the maker withdrew a range or replaced
   a paint by another (`discontinued`, with `supersededBy` where there is a successor), or that the
   maker lists it nowhere and says nothing (`suspected-discontinued`).
+- **Barcode spelling:** 13 digits, as in the product catalog, so that a pot found in one is found in
+  the other: a 12-digit UPC-A is written behind a zero. The 8 digits of an EAN-8 stay 8.
 - **Overrides:** manual corrections in `overrides.yaml`
 - **Equivalences:** CIEDE2000 Delta E, cross-brand only, both thresholds INCLUSIVE: `close` is
   Delta E <= 5, `substitute` <= 10 (`Equivalence/EquivalenceFinder.cs`). `totalEntries` is written

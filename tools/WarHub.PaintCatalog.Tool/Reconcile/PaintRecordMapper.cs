@@ -1,3 +1,4 @@
+using WarHub.PaintCatalog.Tool.Enrichment;
 using WarHub.PaintCatalog.Tool.Models;
 
 namespace WarHub.PaintCatalog.Tool.Reconcile;
@@ -102,8 +103,8 @@ public static class PaintRecordMapper
             Lineage = p.Lineage,
             FormerNames = Copy(p.FormerNames),
             ProductCode = p.ProductCode,
-            Ean = p.Ean,
-            AdditionalEans = Copy(p.AdditionalEans),
+            Ean = BarcodeSet.Canonical(p.Ean),
+            AdditionalEans = BarcodeSet.Union(p.Ean, p.AdditionalEans),
             Skus = Copy(p.Skus),
             ImageUrl = p.ImageUrl,
             PriceGbp = p.PriceGbp,

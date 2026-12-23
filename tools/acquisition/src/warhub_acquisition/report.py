@@ -2,6 +2,7 @@
 import subprocess
 from pathlib import Path
 
+from warhub_acquisition.ean import normalize_ean
 from warhub_acquisition.evidence.store import EvidenceStore
 from warhub_acquisition.models.catalog import WithdrawnEans
 from warhub_acquisition.resolve import layout
@@ -39,13 +40,14 @@ def _paint_barcodes(record: dict) -> list[tuple[str, str]]:
     """Every barcode a paint record attests, paired with the role it holds it in.
 
     Both roles are returned: paints have no `eanConfidence` (see `_check_paints`), so the primary
-    `ean` and each `additionalEans` entry are equally attested and equally tracked.
+    `ean` and each `additionalEans` entry are equally attested and equally tracked. The 12 digits of a
+    UPC-A and the 13 it is published in are one barcode.
     """
     barcodes: list[tuple[str, str]] = []
     if record.get("ean"):
         barcodes.append((str(record["ean"]), "primary"))
     barcodes.extend((str(extra), "additional") for extra in record.get("additionalEans") or [])
-    return barcodes
+    return [(normalize_ean(barcode) or barcode, role) for barcode, role in barcodes]
 
 
 def build_report(paths: DataPaths) -> str:

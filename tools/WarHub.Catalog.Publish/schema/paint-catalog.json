@@ -88,7 +88,7 @@
         },
         "container": { "type": "string" },
         "productCode": { "type": "string" },
-        "ean": { "type": "string", "description": "The barcode as printed on the pot: EAN-13, UPC-A (12 digits) or EAN-8." },
+        "ean": { "type": "string", "description": "The barcode in 13 digits: an EAN-13 as printed, a 12-digit UPC-A behind a zero. The 8 digits of an EAN-8 stay 8." },
         "additionalEans": { "type": "array", "description": "Other barcodes the same pot has carried.", "items": { "type": "string" }, "minItems": 1 },
         "skus": {
           "type": "array",

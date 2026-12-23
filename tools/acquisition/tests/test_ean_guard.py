@@ -511,6 +511,20 @@ def test_paint_identity_change_alone_is_not_a_finding(tmp_path: Path, capsys) ->
     assert "## Paint-EAN moved" not in out
 
 
+def test_a_upc_written_in_13_digits_is_still_the_same_barcode(tmp_path: Path, capsys) -> None:
+    repo_root = tmp_path / "repo"
+    paths = _init_repo(repo_root)
+    paint = {"name": "Cool Grey", "productCode": "AMP-002", "details": {"set": "AMP Colors"}}
+    _write_brand(paths, "monument-pro-acryl", [{**paint, "ean": "655368313035"}])
+    _commit(repo_root, "seed paints")
+    _write_brand(paths, "monument-pro-acryl", [{**paint, "ean": "0655368313035"}])
+
+    exit_code = main(["report", "--data", str(paths.root), "--ean-guard"])
+
+    assert exit_code == 0
+    assert "## Paint-EAN" not in capsys.readouterr().out
+
+
 def test_new_paint_brand_file_absent_from_head_tracks_nothing(tmp_path: Path, capsys) -> None:
     repo_root = tmp_path / "repo"
     paths = _init_repo(repo_root)
