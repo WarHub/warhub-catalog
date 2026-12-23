@@ -159,6 +159,17 @@ joins:
 #
 # NOT USED AS EVIDENCE: any of these records' own url slugs or image filenames.
 reassignManufacturer:
+  # Four mats Warlord sells under its own numbers (809710002-809710005) and Playmats.eu makes. The
+  # store's vendor field names the supplier; the product number is Warlord's. The legacy rows are
+  # listed because `manufacturerIsShelf` would otherwise move them after the store's vendor.
+  'mfr-warlord-store:early-spring-gaming-mat': warlord-games
+  'legacy-catalog:warlord-games/bolt-action/general/early-spring-gaming-mat-6x4-183x122cm': warlord-games
+  'mfr-warlord-store:grassland-gaming-mat': warlord-games
+  'legacy-catalog:warlord-games/bolt-action/general/grassland-gaming-mat-6x4-183x122cm': warlord-games
+  'mfr-warlord-store:rocky-desert-gaming-mat': warlord-games
+  'legacy-catalog:warlord-games/bolt-action/general/rocky-desert-gaming-mat-6x4-183x122cm': warlord-games
+  'mfr-warlord-store:tundra-gaming-mat': warlord-games
+  'legacy-catalog:warlord-games/bolt-action/general/tundra-gaming-mat-6x4-183x122cm': warlord-games
   # AK Interactive 3rd-gen varnishes and playmarkers. GS1 8435568.
   'legacy-catalog:warlord-games/bolt-action/general/matt-varnish-100-ml': ak-interactive
   'legacy-catalog:warlord-games/bolt-action/general/satin-varnish-100-ml': ak-interactive

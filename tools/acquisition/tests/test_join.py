@@ -1,6 +1,6 @@
 # tools/acquisition/tests/test_join.py
 from warhub_acquisition.models.observation import Observation
-from warhub_acquisition.resolve.join import Matches, join_observations
+from warhub_acquisition.resolve.join import JoinResult, Matches, join_observations
 from warhub_acquisition.taxonomy import Manufacturer, Taxonomy
 
 TAXONOMY = Taxonomy(
@@ -509,6 +509,7 @@ def test_sku_grouping_cannot_re_merge_a_declared_supersession() -> None:
     # before the union barrier is ever consulted -- which is why that barrier has never fired on
     # this pass. Both are kept: the guard is what makes the claim `skuIsListingId` makes checkable,
     # and routing the union through `barred` costs nothing if a future group reaches it another way.
+    # It is a placement and not a question: the listing followed its product to the new box.
     matches = Matches(supersessions={"games-workshop/99120101234": "games-workshop/99120105678"})
     members = [
         obs("mfr-gw:retired", sku="99120101234", ean="5011921000012", name="Old Kit"),
@@ -519,7 +520,119 @@ def test_sku_grouping_cannot_re_merge_a_declared_supersession() -> None:
     result = join_observations(members, TAXONOMY, KINDS, matches, {"ret-radaddel": True})
     assert "games-workshop/99120101234" in result.entities
     assert "games-workshop/99120105678" in result.entities
-    assert [c["type"] for c in result.ambiguous] == ["sku-group-ean-conflict"]
+    assert [c["type"] for c in result.ambiguous] == ["listing-recoded"]
+
+
+def test_a_listing_whose_two_barcodes_are_one_product_is_not_a_question() -> None:
+    # The maker changed the barcode and kept the code, and both are on the record already.
+    members = [
+        obs("mfr-gw:kit", sku="99120101234", ean="5011921000036", name="A Kit"),
+        obs("ret-goblin:kit", sku="99120101234", ean="5011921000012", name="A Kit"),
+        obs("ret-radaddel:/a-kit", sku="119157", ean="5011921000012", name="A Kit"),
+        obs("ret-radaddel:a-kit", sku="119157", ean="5011921000036", name="A Kit"),
+        obs("ret-radaddel:a-kit-1", sku="119157", name="A Kit von Games Workshop"),
+    ]
+    result = join_observations(members, TAXONOMY, KINDS, Matches(), {"ret-radaddel": True})
+    assert list(result.entities) == ["games-workshop/99120101234"]
+    assert not result.ambiguous
+
+
+def test_a_listing_number_shaped_like_a_product_code_is_not_one() -> None:
+    # Corvus Belli's references are six bare digits and so is every number radaddel gives a listing.
+    taxonomy = Taxonomy(
+        {"corvus-belli": Manufacturer(slug="corvus-belli", name="CB", codePattern=r"\d{6}")}
+    )
+    members = [
+        obs("mfr-gw:tag", sku="280874", ean="8436607710639", name="TAG", manufacturer="corvus-belli"),
+        obs("ret-radaddel:tag", sku="137599", ean="8436607710639", name="TAG", manufacturer="corvus-belli"),
+        obs("ret-radaddel:other", sku="280874", name="Another Box", manufacturer="corvus-belli"),
+    ]
+    result = join_observations(members, taxonomy, KINDS, Matches(), {"ret-radaddel": True})
+    assert {eid: [m.key for m in ms] for eid, ms in result.entities.items()} == {
+        "corvus-belli/280874": ["mfr-gw:tag", "ret-radaddel:tag"],
+        "corvus-belli/another-box": ["ret-radaddel:other"],
+    }
+    assert not result.ambiguous
+
+
+def _tagged(*rows: Observation, **kw: object) -> JoinResult:
+    return join_observations(
+        list(rows), TAXONOMY, KINDS, kw.pop("matches", Matches()),
+        sku_is_listing_id={"ret-radaddel": True}, code_from_hint={"ret-radaddel": "tags"},
+    )
+
+
+def test_a_tag_says_which_product_a_barcode_nobody_files_under_a_code_belongs_to() -> None:
+    # AK Interactive publishes no barcodes: its row has the code, the shop's has the barcode and
+    # the code in a tag, and without the tag they are two products.
+    result = _tagged(
+        obs("mfr-gw:thinner", sku="99120101234", name="Thinner"),
+        obs("ret-radaddel:thinner", sku="135142", ean="5011921000012", name="Acrylic Thinner",
+            hints={"tags": ["99120101234", "Games Workshop"]}),
+    )
+    assert [m.key for m in result.entities["games-workshop/99120101234"]] == [
+        "mfr-gw:thinner", "ret-radaddel:thinner",
+    ]
+    assert result.hint_codes == {"ret-radaddel:thinner": "99120101234"}
+
+
+def test_a_tag_is_silent_where_the_barcode_is_already_filed_under_a_code() -> None:
+    # The tag is a catalogue number the shop updated; the barcode is the retired box's.
+    result = _tagged(
+        obs("mfr-gw:old", sku="99120101234", ean="5011921000012", name="Kit"),
+        obs("mfr-gw:new", sku="99120105678", name="Kit"),
+        obs("ret-radaddel:kit", sku="135142", ean="5011921000012", name="Kit",
+            hints={"tags": ["99120105678"]}),
+    )
+    assert [m.key for m in result.entities["games-workshop/99120101234"]] == ["mfr-gw:old", "ret-radaddel:kit"]
+    assert not result.hint_codes
+
+
+def test_a_tag_is_silent_where_the_barcode_is_on_the_listings_other_row() -> None:
+    # The barcode was read from the listing in July and the tag in December: nothing says the two
+    # describe the same box, so the tag does not name the barcode's product.
+    result = _tagged(
+        obs("mfr-gw:new", sku="99120105678", name="Kit"),
+        obs("ret-radaddel:/kit", sku="135142", ean="5011921000012", name="Kit von GW"),
+        obs("ret-radaddel:kit", sku="135142", name="Kit von GW", hints={"tags": ["99120105678"]}),
+    )
+    assert not result.hint_codes
+
+
+def test_a_tag_is_silent_where_the_code_has_another_barcode() -> None:
+    result = _tagged(
+        obs("mfr-gw:new", sku="99120105678", ean="5011921000036", name="Kit"),
+        obs("ret-radaddel:kit", sku="135142", ean="5011921000012", name="Kit von GW",
+            hints={"tags": ["99120105678"]}),
+    )
+    assert not result.hint_codes
+    assert len(result.entities) == 2
+
+
+def test_a_shelf_is_not_a_code() -> None:
+    # Several listings share it, or it is a word: it names no product, and it does not stop the
+    # real code beside it from being read either.
+    taxonomy = Taxonomy(
+        {"warlord-games": Manufacturer(slug="warlord-games", name="WG", codePattern=r"[A-Z0-9-]{6,}")}
+    )
+    def row(key: str, *tags: str) -> Observation:
+        return obs(f"ret-radaddel:{key}", sku=key, name=key, manufacturer="warlord-games",
+                   hints={"tags": list(tags)})
+    rows = [
+        row("walker", "USA-K47", "452010403"), row("dice-bag", "USA-K47"),
+        row("gone", "DEAKTIVIERT"), row("german", "401510008"), row("english", "401510008"),
+        obs("mfr-gw:island", sku="401510008", name="Island Assault", manufacturer="warlord-games"),
+    ]
+    result = join_observations(
+        rows, taxonomy, KINDS, Matches(),
+        sku_is_listing_id={"ret-radaddel": True}, code_from_hint={"ret-radaddel": "tags"},
+    )
+    # `401510008` is shared too, but the maker files a product under it: one box, two languages.
+    assert result.hint_codes == {
+        "ret-radaddel:walker": "452010403",
+        "ret-radaddel:german": "401510008",
+        "ret-radaddel:english": "401510008",
+    }
 
 
 def test_reassign_manufacturer_moves_a_reseller_row_to_the_real_maker() -> None:

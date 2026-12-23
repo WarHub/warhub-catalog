@@ -169,10 +169,12 @@ manufacturers:
     # Set - Great Britain`) and half carries Skytrex's (`GABIONS01`, `OTT02`), which is what a
     # subsidiary looks like mid-absorption and is not a reason to split it out.
     #
-    # `War World Scenics` (28) and `Playmats.eu` (4) -- suppliers, not brands, and the SKU says so:
-    # every one of the 32 rows carries a Warlord 9-digit code, and the 28 static-grass tubs are
-    # Warlord's own `Battlefields & Basing` range ("from War World Scenics", in Warlord's copy).
-    # The vendor field names who manufactured it; the product is Warlord's.
+    # `War World Scenics` (28) -- a supplier, not a brand, and the SKU says so: every row carries a
+    # Warlord 9-digit code, and the static-grass tubs are Warlord's own `Battlefields & Basing`
+    # range ("from War World Scenics", in Warlord's copy). The vendor field names who manufactured
+    # it; the product is Warlord's. The store's four `Playmats.eu` mats are the same case, but
+    # that company also sells under its own name elsewhere, so it has its own entry below and the
+    # four rows are named in matches.yaml `reassignManufacturer`.
     #
     # `Wargames Factory` (9) -- the US plastics company behind the Saxon Fyrd and Numidian sprues.
     # It stopped trading between 2016 and 2019 and Warlord, its exclusive distributor since 2016,
@@ -184,7 +186,7 @@ manufacturers:
     # product every time it appears here.
     vendorNames: [Warlord Games, Warlord-BLISTER, Warlord-WEB, 'Warlord Games - web exclusive',
                   Warlord Games Ltd, Skytrex, 'Warlord Games/Skytrex', War World Scenics,
-                  Playmats.eu, Wargames Factory, ITALERI]
+                  Wargames Factory, ITALERI]
   - slug: wyrd-games
     name: Wyrd Games
     codePattern: 'WYR\d+[A-Z ]*'
@@ -244,6 +246,18 @@ manufacturers:
     # recorded the publisher would be wrong about every box.
     codePattern: '[A-Z]{2,4}\d{2,4}'
     vendorNames: [Northstar, North Star Military Figures]
+  - slug: playmats-eu
+    name: Playmats.eu
+    # Polish maker of neoprene gaming mats, dice trays and flat terrain, GS1 5905794 and 5907737.
+    # 104 rows on ret-radaddel from 2026-12-16, all under those two prefixes where they carry a
+    # barcode, and filed as Warlord's until 2026-12-23 because the vendor string was mapped off
+    # Warlord's store alone.
+    #
+    # THE NUMBER IS THE DESIGN, THE LETTERS ARE THE SIZE: `A014-R2` and `GWM014-R2` are both Swamp,
+    # `A021-R2` and `C021-R` both Treasure Land. `T0xx` is flat terrain, `DT0xx` a dice tray.
+    codePattern: '[A-Z]{1,3}\d{3}(?:-(?:R2?|F))?|TOKEN\d'
+    gs1Prefixes: ['5905794', '5907737']
+    vendorNames: [Playmats.eu]
   - slug: micro-art-studio
     name: Micro Art Studio
     # 69 products, all `H00xxx`: pre-painted HDF terrain licensed for Bolt Action, made in Gdynia.
@@ -259,13 +273,29 @@ manufacturers:
     # North Star and Warlord themselves, so the same caution as Sarissa applies -- what is recorded
     # here is the range Renedra sells under its own name and numbers `REN-*`, `RN*` or by object
     # (`BARFENCE`, `GRAVES2`, `PICKETFENCE`).
-    codePattern: '(?=[A-Z0-9_-]*[A-Z])[A-Z0-9][A-Z0-9_-]{2,}'
+    #
+    # `RD-*` IS NOT RENEDRA'S. It appears on one shop only (ret-radaddel, 18 tags, 2026-12-16), and
+    # there the palisade Warlord's store numbers `REN-PALISADE` is `RD-FEN-PL`.
+    codePattern: '(?!RD-)(?=[A-Z0-9_-]*[A-Z])[A-Z0-9][A-Z0-9_-]{2,}'
     vendorNames: [Renedra]
   - slug: perry-miniatures
     name: Perry Miniatures
     # 33 products. Alan and Michael Perry's own company; 28mm historical metal and plastic. The
     # codes carry a space in eight of them (`ACW 120`, `BH 90-BRIG`), which is why the class here
     # is wider than the others.
+    #
+    # ONE NUMBER, SEVERAL SPELLINGS. `PM-AO60` is Perry's `AO60` with the shop's own prefix on it,
+    # and both the shop's zero padding (`PM-BH080`, `PM-ACW002`) and the hyphen or space that one
+    # listing in ten puts between letters and number (`RPB-3`, `VLW 1`) are typing. Measured
+    # 2026-12-23: 37 radaddel tags carry the prefix, no other source writes it, and every one whose
+    # number Warlord's store also lists names the same box.
+    codeRewrite:
+      - match: 'PM-(?:WG-)?(.+)'
+        replace: '\1'
+        reason: radaddel's prefix, 37 tags, 0 on any other source
+      - match: '([A-Z]{2,4})-?0*([1-9]\d*(?:-[A-Z]+)?)'
+        replace: '\1\2'
+        reason: zero padding and separators between Perry's letters and number
     codePattern: '(?=[A-Z0-9 _-]*[A-Z])[A-Z][A-Z0-9 _-]{2,}'
     vendorNames: [Perry Miniatures]
   - slug: hornby-hobbies

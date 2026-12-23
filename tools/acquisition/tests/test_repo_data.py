@@ -19,7 +19,7 @@ import yaml
 from warhub_acquisition.models.catalog import Overrides, SetRefs
 from warhub_acquisition.models.descriptor import load_descriptors
 from warhub_acquisition.resolve import crossover, layout
-from warhub_acquisition.resolve.join import Matches
+from warhub_acquisition.resolve.join import Matches, listed_code
 from warhub_acquisition.resolve.resolver import DataPaths
 from warhub_acquisition.taxonomy import Settings, Taxonomy, load_labels
 from warhub_acquisition.yamlio import read_yaml
@@ -1441,11 +1441,13 @@ def test_no_backfilled_barcode_survives_that_its_own_source_and_the_maker_both_c
     taxonomy = Taxonomy.load(paths.taxonomy)
     descriptors = load_descriptors(paths.sources)
     matches = Matches.model_validate(read_yaml(paths.matches))
+    sku_ids = {source_id: descriptor.skuIsListingId for source_id, descriptor in descriptors.items()}
 
     def effective_code(observation: dict) -> str | None:
         # Same precedence as resolve/join.py: a hand reassignment wins over the parsed sku.
-        return matches.reassignCodes.get(observation["key"]) or taxonomy.normalize_code(
-            observation.get("manufacturer") or "", observation.get("sku")
+        return matches.reassignCodes.get(observation["key"]) or listed_code(
+            observation["key"].split(":", 1)[0], observation.get("manufacturer"),
+            observation.get("sku"), taxonomy, sku_ids,
         )
 
     def coded_eans(source_id: str) -> dict[tuple[str, str], set[str]]:
@@ -1596,7 +1598,10 @@ def test_no_new_entity_fuses_two_products_the_maker_itself_tells_apart() -> None
     others: list[dict] = []
     for source_id, descriptor in descriptors.items():
         for observation in _observations(paths, source_id):
-            code = taxonomy.normalize_code(observation.get("manufacturer") or "", observation.get("sku"))
+            code = listed_code(
+                source_id, observation.get("manufacturer"), observation.get("sku"), taxonomy,
+                {source_id: descriptor.skuIsListingId},
+            )
             ean = _canonical(observation.get("ean"))
             if not (code and ean):
                 continue

@@ -22,6 +22,10 @@
 #   lasts as long as the reseller keeps stocking the brand. `matches.reassignManufacturer` is still
 #   the tool for a single row a maintainer wants to correct by hand, and it outranks this.
 #
+# `listing-recoded` -- one listing of a source that declares `skuIsListingId` carries two barcodes,
+#   because the maker repackaged the product and the shop restocked it under the listing it had.
+#   Each row stays in the record its barcode names, and a DECLARED supersession connects them.
+#
 # `supersession-blocked-merge` -- the union barrier refused a merge that would have folded a
 #   declared pair back together through a shared barcode.
 #
@@ -309,6 +313,870 @@ rehomed:
     ean: '5060572505155'
     bundle: warlord-games/799910003
     component: warlord-games/791510001
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '123975'
+    keys:
+      - ret-radaddel:/contrast-sigvald-burgundy-18ml-29-64
+      - ret-radaddel:contrast-sigvald-burgundy-18ml-29-64
+    eans:
+      - '5011921144594'
+      - '5011921262458'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '124000'
+    keys:
+      - ret-radaddel:/contrast-dreadful-visage-18ml-29-65
+      - ret-radaddel:contrast-dreadful-visage-18ml-29-65
+    eans:
+      - '5011921144600'
+      - '5011921262465'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '123965'
+    keys:
+      - ret-radaddel:/contrast-garaghak-s-sewer-18ml-29-44
+      - ret-radaddel:contrast-garaghaks-sewer-18ml-29-44
+    eans:
+      - '5011921145027'
+      - '5011921262250'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '123990'
+    keys:
+      - ret-radaddel:/contrast-black-legion-18ml-29-45
+      - ret-radaddel:contrast-black-legion-18ml-29-45
+    eans:
+      - '5011921145034'
+      - '5011921262267'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '123966'
+    keys:
+      - ret-radaddel:/contrast-ratling-grime-18ml-29-46
+      - ret-radaddel:contrast-ratling-grime-18ml-29-46
+    eans:
+      - '5011921145041'
+      - '5011921262274'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '123991'
+    keys:
+      - ret-radaddel:/contrast-mantis-warriors-green-18ml-29-47
+      - ret-radaddel:contrast-mantis-warriors-green-18ml-29-47
+    eans:
+      - '5011921145058'
+      - '5011921262281'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '123967'
+    keys:
+      - ret-radaddel:/contrast-aeldari-emerald-18ml-29-48
+      - ret-radaddel:contrast-aeldari-emerald-18ml-29-48
+    eans:
+      - '5011921145065'
+      - '5011921262298'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '123992'
+    keys:
+      - ret-radaddel:/contrast-gutrippa-flesh-18ml-29-49
+      - ret-radaddel:contrast-gutrippa-flesh-18ml-29-49
+    eans:
+      - '5011921145072'
+      - '5011921262304'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '123968'
+    keys:
+      - ret-radaddel:/contrast-karandras-green-18ml-29-50
+      - ret-radaddel:contrast-karandras-green-18ml-29-50
+    eans:
+      - '5011921145089'
+      - '5011921262311'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '123993'
+    keys:
+      - ret-radaddel:/contrast-s-scorpion-green-18ml-29-51
+      - ret-radaddel:contrast-s-scorpion-green-18ml-29-51
+    eans:
+      - '5011921145096'
+      - '5011921262328'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '123969'
+    keys:
+      - ret-radaddel:/contrast-ironjawz-yellow-18ml-29-52
+      - ret-radaddel:contrast-ironjawz-yellow-18ml-29-52
+    eans:
+      - '5011921145102'
+      - '5011921262335'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '123994'
+    keys:
+      - ret-radaddel:/contrast-bad-moon-yellow-18ml-29-53
+      - ret-radaddel:contrast-bad-moon-yellow-18ml-29-53
+    eans:
+      - '5011921145119'
+      - '5011921262342'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '123970'
+    keys:
+      - ret-radaddel:/contrast-imperial-fist-18ml-29-54
+      - ret-radaddel:contrast-imperial-fist-18ml-29-54
+    eans:
+      - '5011921145126'
+      - '5011921262359'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '123995'
+    keys:
+      - ret-radaddel:/contrast-kroxigor-scales-18ml-29-55
+      - ret-radaddel:contrast-kroxigor-scales-18ml-29-55
+    eans:
+      - '5011921145133'
+      - '5011921262366'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '123971'
+    keys:
+      - ret-radaddel:/contrast-briar-queen-chill-18ml-29-56
+      - ret-radaddel:contrast-briar-queen-chill-18ml-29-56
+    eans:
+      - '5011921145140'
+      - '5011921262373'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '123996'
+    keys:
+      - ret-radaddel:/contrast-frostheart-18ml-29-57
+      - ret-radaddel:contrast-frostheart-18ml-29-57
+    eans:
+      - '5011921145157'
+      - '5011921262380'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '123972'
+    keys:
+      - ret-radaddel:/contrast-pylar-glacier-18ml-29-58
+      - ret-radaddel:contrast-pylar-glacier-18ml-29-58
+    eans:
+      - '5011921145164'
+      - '5011921262397'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '123997'
+    keys:
+      - ret-radaddel:/contrast-asurmen-blue-18ml-29-59
+      - ret-radaddel:contrast-asurmen-blue-18ml-29-59
+    eans:
+      - '5011921145171'
+      - '5011921262403'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '123973'
+    keys:
+      - ret-radaddel:/contrast-celestium-blue-18ml-29-60
+      - ret-radaddel:contrast-celestium-blue-18ml-29-60
+    eans:
+      - '5011921145188'
+      - '5011921262410'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '123998'
+    keys:
+      - ret-radaddel:/contrast-stormfiend-18ml-29-61
+      - ret-radaddel:contrast-stormfiend-18ml-29-61
+    eans:
+      - '5011921145195'
+      - '5011921262427'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '123974'
+    keys:
+      - ret-radaddel:/contrast-leviathan-purple-18ml-29-62
+      - ret-radaddel:contrast-leviathan-purple-18ml-29-62
+    eans:
+      - '5011921145201'
+      - '5011921262434'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '123999'
+    keys:
+      - ret-radaddel:/contrast-luxion-purple-18ml-29-63
+      - ret-radaddel:contrast-luxion-purple-18ml-29-63
+    eans:
+      - '5011921145218'
+      - '5011921262441'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '123976'
+    keys:
+      - ret-radaddel:/contrast-doomfire-magenta-18ml-29-66
+      - ret-radaddel:contrast-doomfire-magenta-18ml-29-66
+    eans:
+      - '5011921176304'
+      - '5011921262472'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '124001'
+    keys:
+      - ret-radaddel:/contrast-baal-red-18ml-29-67
+      - ret-radaddel:contrast-baal-red-18ml-29-67
+    eans:
+      - '5011921176311'
+      - '5011921262489'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '123977'
+    keys:
+      - ret-radaddel:/contrast-magmadroth-flame-18ml-29-68
+      - ret-radaddel:contrast-magmadroth-flame-18ml-29-68
+    eans:
+      - '5011921176328'
+      - '5011921262496'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '123989'
+    keys:
+      - ret-radaddel:/contrast-hexwraith-flame-18ml-27-20
+      - ret-radaddel:contrast-hexwraith-flame-18ml-27-20
+    eans:
+      - '5011921176335'
+      - '5011921262502'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '123964'
+    keys:
+      - ret-radaddel:/contrast-nighthaunt-gloom-18ml-27-19
+      - ret-radaddel:contrast-nighthaunt-gloom-18ml-27-19
+    eans:
+      - '5011921176342'
+      - '5011921262519'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '119906'
+    keys:
+      - ret-radaddel:/air-leadbelcher-24ml-28-16
+      - ret-radaddel:air-leadbelcher-24ml-28-16
+    eans:
+      - '5011921182855'
+      - '5011921199464'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '120050'
+    keys:
+      - ret-radaddel:/contrast-iyanden-yellow-18ml-29-10
+      - ret-radaddel:contrast-iyanden-yellow-18ml-29-10
+    eans:
+      - '5011921184798'
+      - '5011921261932'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '119968'
+    keys:
+      - ret-radaddel:/contrast-gryph-hound-orange-18ml-29-11
+      - ret-radaddel:contrast-gryph-hound-orange-18ml-29-11
+    eans:
+      - '5011921184811'
+      - '5011921261949'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '120051'
+    keys:
+      - ret-radaddel:/contrast-blood-angels-red-18ml-29-12
+      - ret-radaddel:contrast-blood-angels-red-18ml-29-12
+    eans:
+      - '5011921184828'
+      - '5011921261956'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '119969'
+    keys:
+      - ret-radaddel:/contrast-flesh-tearers-red-18ml-29-13
+      - ret-radaddel:contrast-flesh-tearers-red-18ml-29-13
+    eans:
+      - '5011921184835'
+      - '5011921261963'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '119970'
+    keys:
+      - ret-radaddel:/contrast-volupus-pink-18ml-29-14
+      - ret-radaddel:contrast-volupus-pink-18ml-29-14
+    eans:
+      - '5011921184842'
+      - '5011921261970'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '119971'
+    keys:
+      - ret-radaddel:/contrast-shyish-purple-18ml-29-15
+      - ret-radaddel:contrast-shyish-purple-18ml-29-15
+    eans:
+      - '5011921184859'
+      - '5011921261987'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '119972'
+    keys:
+      - ret-radaddel:/contrast-magos-purple-18ml-29-16
+      - ret-radaddel:contrast-magos-purple-18ml-29-16
+    eans:
+      - '5011921184866'
+      - '5011921261994'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '109067'
+    keys:
+      - ret-radaddel:/layer-wazdakka-red-12ml-22-07
+      - ret-radaddel:layer-wazdakka-red-12ml-22-07
+    eans:
+      - '5011921185177'
+      - '5011921197149'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '109068'
+    keys:
+      - ret-radaddel:/layer-squig-orange-12ml-22-08
+      - ret-radaddel:layer-squig-orange-12ml-22-08
+    eans:
+      - '5011921185184'
+      - '5011921197156'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '109071'
+    keys:
+      - ret-radaddel:/layer-warpfiend-grey-12ml-22-11
+      - ret-radaddel:layer-warpfiend-grey-12ml-22-11
+    eans:
+      - '5011921185214'
+      - '5011921197187'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '109072'
+    keys:
+      - ret-radaddel:/layer-slaanesh-grey-12ml-22-12
+      - ret-radaddel:layer-slaanesh-grey-12ml-22-12
+    eans:
+      - '5011921185221'
+      - '5011921197194'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '109073'
+    keys:
+      - ret-radaddel:/layer-alaitoc-blue-22-13
+      - ret-radaddel:layer-alaitoc-blue-22-13
+    eans:
+      - '5011921185252'
+      - '5011921197200'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '109074'
+    keys:
+      - ret-radaddel:/layer-hoeth-blue-12ml-22-14
+      - ret-radaddel:layer-hoeth-blue-12ml-22-14
+    eans:
+      - '5011921185269'
+      - '5011921197217'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '119973'
+    keys:
+      - ret-radaddel:/contrast-leviadon-blue-18ml-29-17
+      - ret-radaddel:contrast-leviadon-blue-18ml-29-17
+    eans:
+      - '5011921185399'
+      - '5011921262007'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '119974'
+    keys:
+      - ret-radaddel:/contrast-ultramarines-blue-18ml-29-18
+      - ret-radaddel:contrast-ultramarines-blue-18ml-29-18
+    eans:
+      - '5011921185405'
+      - '5011921262014'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '119975'
+    keys:
+      - ret-radaddel:/contrast-akhelian-green-18ml-29-19
+      - ret-radaddel:contrast-akhelian-green-18ml-29-19
+    eans:
+      - '5011921185412'
+      - '5011921262021'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '119976'
+    keys:
+      - ret-radaddel:/contrast-dark-angels-green-18ml-29-20
+      - ret-radaddel:contrast-dark-angels-green-18ml-29-20
+    eans:
+      - '5011921185436'
+      - '5011921262038'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '119977'
+    keys:
+      - ret-radaddel:/contrast-nazdreg-yellow-18ml-29-21
+      - ret-radaddel:contrast-nazdreg-yellow-18ml-29-21
+    eans:
+      - '5011921185443'
+      - '5011921262045'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '119978'
+    keys:
+      - ret-radaddel:/contrast-ork-flesh-18ml-29-22
+      - ret-radaddel:contrast-ork-flesh-18ml-29-22
+    eans:
+      - '5011921185474'
+      - '5011921262052'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '119979'
+    keys:
+      - ret-radaddel:/contrast-creed-camo-18ml-29-23
+      - ret-radaddel:contrast-creed-camo-18ml-29-23
+    eans:
+      - '5011921185481'
+      - '5011921195350'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '119980'
+    keys:
+      - ret-radaddel:/contrast-militarum-green-18ml-29-24
+      - ret-radaddel:contrast-militarum-green-18ml-29-24
+    eans:
+      - '5011921185504'
+      - '5011921262069'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '119981'
+    keys:
+      - ret-radaddel:/contrast-aggaros-dunes-18ml-29-25
+      - ret-radaddel:contrast-aggaros-dunes-18ml-29-25
+    eans:
+      - '5011921185511'
+      - '5011921262076'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '119982'
+    keys:
+      - ret-radaddel:/contrast-skeleton-horde-18ml-29-26
+      - ret-radaddel:contrast-skeleton-horde-18ml-29-26
+    eans:
+      - '5011921185528'
+      - '5011921262083'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '119983'
+    keys:
+      - ret-radaddel:/contrast-snakebite-leather-18ml-29-27
+      - ret-radaddel:contrast-snakebite-leather-18ml-29-27
+    eans:
+      - '5011921185535'
+      - '5011921262090'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '119984'
+    keys:
+      - ret-radaddel:/contrast-gore-grunta-fur-18ml-29-28
+      - ret-radaddel:contrast-gore-grunta-fur-18ml-29-28
+    eans:
+      - '5011921185542'
+      - '5011921262106'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '119985'
+    keys:
+      - ret-radaddel:/contrast-cygor-brown-18ml-29-29
+      - ret-radaddel:contrast-cygor-brown-18ml-29-29
+    eans:
+      - '5011921185559'
+      - '5011921262113'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '119986'
+    keys:
+      - ret-radaddel:/contrast-wyldwood-18ml-29-30
+      - ret-radaddel:contrast-wyldwood-18ml-29-30
+    eans:
+      - '5011921185573'
+      - '5011921262120'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '119987'
+    keys:
+      - ret-radaddel:/contrast-fyreslayer-flesh-18ml-29-31
+      - ret-radaddel:contrast-fyreslayer-flesh-18ml-29-31
+    eans:
+      - '5011921185580'
+      - '5011921195435'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '120052'
+    keys:
+      - ret-radaddel:/contrast-guilliman-flesh-18ml-29-32
+      - ret-radaddel:contrast-guilliman-flesh-18ml-29-32
+    eans:
+      - '5011921185597'
+      - '5011921262137'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '119988'
+    keys:
+      - ret-radaddel:/contrast-darkoath-flesh-18ml-29-33
+      - ret-radaddel:contrast-darkoath-flesh-18ml-29-33
+    eans:
+      - '5011921185603'
+      - '5011921262144'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '119989'
+    keys:
+      - ret-radaddel:/contrast-apothecary-white-18ml-29-34
+      - ret-radaddel:contrast-apothecary-white-18ml-29-34
+    eans:
+      - '5011921185610'
+      - '5011921262151'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '119990'
+    keys:
+      - ret-radaddel:/contrast-gryph-charger-grey-18ml-29-35
+      - ret-radaddel:contrast-gryph-charger-grey-18ml-29-35
+    eans:
+      - '5011921185627'
+      - '5011921262168'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '119991'
+    keys:
+      - ret-radaddel:/contrast-space-wolves-grey-29-36
+      - ret-radaddel:contrast-space-wolves-grey-29-36
+    eans:
+      - '5011921185634'
+      - '5011921262175'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '119992'
+    keys:
+      - ret-radaddel:/contrast-basilicanum-grey-18ml-29-37
+      - ret-radaddel:contrast-basilicanum-grey-18ml-29-37
+    eans:
+      - '5011921185641'
+      - '5011921262182'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '119993'
+    keys:
+      - ret-radaddel:/contrast-black-templar-18ml-29-38
+      - ret-radaddel:contrast-black-templar-18ml-29-38
+    eans:
+      - '5011921185658'
+      - '5011921262199'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '119994'
+    keys:
+      - ret-radaddel:/contrast-talassar-blue-18ml-29-39
+      - ret-radaddel:contrast-talassar-blue-18ml-29-39
+    eans:
+      - '5011921185665'
+      - '5011921262205'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '119995'
+    keys:
+      - ret-radaddel:/contrast-warp-lightning-18ml-29-40
+      - ret-radaddel:contrast-warp-lightning-18ml-29-40
+    eans:
+      - '5011921185672'
+      - '5011921262212'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '119996'
+    keys:
+      - ret-radaddel:/contrast-aethermatic-blue-18ml-29-41
+      - ret-radaddel:contrast-aethermatic-blue-18ml-29-41
+    eans:
+      - '5011921185689'
+      - '5011921262229'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '119997'
+    keys:
+      - ret-radaddel:/contrast-plaguebearer-flesh-18ml-29-42
+      - ret-radaddel:contrast-plaguebearer-flesh-18ml-29-42
+    eans:
+      - '5011921185696'
+      - '5011921262236'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '119998'
+    keys:
+      - ret-radaddel:/contrast-terradon-turquoise-18ml-29-43
+      - ret-radaddel:contrast-terradon-turquoise-18ml-29-43
+    eans:
+      - '5011921185702'
+      - '5011921262243'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '109077'
+    keys:
+      - ret-radaddel:/layer-teclis-blue-12ml-22-17
+      - ret-radaddel:layer-teclis-blue-12ml-22-17
+    eans:
+      - '5011921186105'
+      - '5011921197248'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '109086'
+    keys:
+      - ret-radaddel:/layer-skarsnik-green-12ml-22-26
+      - ret-radaddel:layer-skarsnik-green-12ml-22-26
+    eans:
+      - '5011921186259'
+      - '5011921197330'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '109087'
+    keys:
+      - ret-radaddel:/layer-loren-forest-22-27
+      - ret-radaddel:layer-loren-forest-22-27
+    eans:
+      - '5011921186280'
+      - '5011921197347'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '109088'
+    keys:
+      - ret-radaddel:/layer-straken-green-22-28
+      - ret-radaddel:layer-straken-green-22-28
+    eans:
+      - '5011921186303'
+      - '5011921197354'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '109089'
+    keys:
+      - ret-radaddel:/layer-nurgling-green-12ml-22-29
+      - ret-radaddel:layer-nurgling-green-12ml-22-29
+    eans:
+      - '5011921186327'
+      - '5011921197361'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '109091'
+    keys:
+      - ret-radaddel:/layer-ogryn-camo-12ml-22-31
+      - ret-radaddel:layer-ogryn-camo-12ml-22-31
+    eans:
+      - '5011921186341'
+      - '5011921197385'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '109092'
+    keys:
+      - ret-radaddel:/layer-ushabti-bone-12ml-22-32
+      - ret-radaddel:layer-ushabti-bone-12ml-22-32
+    eans:
+      - '5011921186372'
+      - '5011921197392'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '109094'
+    keys:
+      - ret-radaddel:/layer-tallarn-sand-22-34
+      - ret-radaddel:layer-tallarn-sand-22-34
+    eans:
+      - '5011921186402'
+      - '5011921197415'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '109098'
+    keys:
+      - ret-radaddel:/layer-bestigor-flesh-12ml-22-38
+      - ret-radaddel:layer-bestigor-flesh-12ml-22-38
+    eans:
+      - '5011921186501'
+      - '5011921197453'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '109099'
+    keys:
+      - ret-radaddel:/layer-ungor-flesh-22-39
+      - ret-radaddel:layer-ungor-flesh-22-39
+    eans:
+      - '5011921186518'
+      - '5011921197460'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '109101'
+    keys:
+      - ret-radaddel:/layer-deathclaw-brown-22-41
+      - ret-radaddel:layer-deathclaw-brown-22-41
+    eans:
+      - '5011921186532'
+      - '5011921197484'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '109108'
+    keys:
+      - ret-radaddel:/layer-baneblade-brown-12ml-22-48
+      - ret-radaddel:layer-baneblade-brown-12ml-22-48
+    eans:
+      - '5011921186600'
+      - '5011921197569'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '109113'
+    keys:
+      - ret-radaddel:/layer-thunderhawk-blue-12ml-22-53
+      - ret-radaddel:layer-thunderhawk-blue-12ml-22-53
+    eans:
+      - '5011921186693'
+      - '5011921197613'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '109121'
+    keys:
+      - ret-radaddel:/layer-gehenna-s-gold-22-61
+      - ret-radaddel:layer-gehennas-gold-22-61
+    eans:
+      - '5011921186792'
+      - '5011921197682'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '109125'
+    keys:
+      - ret-radaddel:/layer-brass-scorpion-12ml-22-65
+      - ret-radaddel:layer-brass-scorpion-12ml-22-65
+    eans:
+      - '5011921186822'
+      - '5011921197712'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '109127'
+    keys:
+      - ret-radaddel:/layer-russ-grey-22-67
+      - ret-radaddel:layer-russ-grey-22-67
+    eans:
+      - '5011921186839'
+      - '5011921197729'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '109130'
+    keys:
+      - ret-radaddel:/layer-emperor-s-children-22-70
+      - ret-radaddel:layer-emperors-children-22-70
+    eans:
+      - '5011921187416'
+      - '5011921197750'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '114775'
+    keys:
+      - ret-radaddel:/layer-flayed-one-flesh-22-72
+      - ret-radaddel:layer-flayed-one-flesh-22-72
+    eans:
+      - '5011921187447'
+      - '5011921197774'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '115808'
+    keys:
+      - ret-radaddel:/layer-skullcrusher-brass-12ml-22-73
+      - ret-radaddel:layer-skullcrusher-brass-12ml-22-73
+    eans:
+      - '5011921187454'
+      - '5011921197972'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '115809'
+    keys:
+      - ret-radaddel:/layer-fulgurite-copper-12ml-22-74
+      - ret-radaddel:layer-fulgurite-copper-12ml-22-74
+    eans:
+      - '5011921187461'
+      - '5011921197989'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '120018'
+    keys:
+      - ret-radaddel:/layer-fulgrim-pink-12ml-22-81
+      - ret-radaddel:layer-fulgrim-pink-12ml-22-81
+    eans:
+      - '5011921187539'
+      - '5011921198054'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '120022'
+    keys:
+      - ret-radaddel:/layer-lugganath-orange-12ml-22-85
+      - ret-radaddel:layer-lugganath-orange-12ml-22-85
+    eans:
+      - '5011921187577'
+      - '5011921198092'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '120023'
+    keys:
+      - ret-radaddel:/layer-kakophoni-purple-12ml-22-86
+      - ret-radaddel:layer-kakophoni-purple-12ml-22-86
+    eans:
+      - '5011921187584'
+      - '5011921198108'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '120024'
+    keys:
+      - ret-radaddel:/layer-sons-of-horus-green-12ml-22-87
+      - ret-radaddel:layer-sons-of-horus-green-12ml-22-87
+    eans:
+      - '5011921187591'
+      - '5011921198115'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '120026'
+    keys:
+      - ret-radaddel:/layer-castellax-bronze-12ml-22-89
+      - ret-radaddel:layer-castellax-bronze-12ml-22-89
+    eans:
+      - '5011921187614'
+      - '5011921198139'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '120027'
+    keys:
+      - ret-radaddel:/layer-vulkan-green-12ml-22-90
+      - ret-radaddel:layer-vulkan-green-12ml-22-90
+    eans:
+      - '5011921187621'
+      - '5011921198146'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '120029'
+    keys:
+      - ret-radaddel:/layer-bloodreaver-flesh-12ml-22-92
+      - ret-radaddel:layer-bloodreaver-flesh-12ml-22-92
+    eans:
+      - '5011921187652'
+      - '5011921198184'
+  - type: listing-recoded
+    source: ret-radaddel
+    sku: '125539'
+    keys:
+      - ret-radaddel:/gondor-ruins-middle-earth-gelaende
+      - ret-radaddel:gondor-ruins-middle-earth-gelande
+    eans:
+      - '5011921189700'
+      - '5011921197057'
   - type: shelf-manufacturer-corrected
     key: legacy-catalog:warlord-games/black-powder/american/american-civil-war-battle-set
     name: American Civil War Battle Set
