@@ -1,0 +1,47 @@
+# Hand-read from the maker's own colour chart: The Dark Arts, the 30 paints Trans Atlantis Games added
+# in 2025 and its product guide does not list yet. The maker sells them as a set and announces the
+# single bottles for later, so no code or barcode of one is known.
+#
+# Read by bridge_twothincoats in tools/acquisition/scripts/gen_paint_harvest.py, which makes each an
+# addition. Colours are not here: they are sampled from the same chart
+# (data/paints/swatch-sources.yaml). When the guide lists these paints, delete this file.
+two-thin-coats:
+  lists:
+    - title: 'Dark Arts by Two Thin Coats Paints: swatch chart'
+      url: https://transatlantisgames.com/wp-content/uploads/2025/09/Dark-Arts-Swatch-v2.png
+      page: https://transatlantisgames.com/two-thin-coats/darkarts/
+      read: '2026-12-23'
+  ranges:
+    # "21 Acrylics ..., 3 grubby metallics, and 6 acrylic inks", in the order of the chart.
+    - set: Dark Arts
+      paints:
+        - {name: Blood Red Sky}
+        - {name: Flayer Red}
+        - {name: Diablo Red}
+        - {name: Archon Orange}
+        - {name: Pustule Ochre}
+        - {name: Abhorrent Ochre}
+        - {name: Malign Yellow}
+        - {name: Cultmaster Green}
+        - {name: Betrayer Green}
+        - {name: Diabolical Green}
+        - {name: Crypt Grey}
+        - {name: Altar Ivory}
+        - {name: Grindhouse Orange}
+        - {name: Masque Flesh}
+        - {name: Noir Brown}
+        - {name: Cinderborn Brown}
+        - {name: Dystopian Dust}
+        - {name: Blight Cream}
+        - {name: Divination White}
+        - {name: Animus Black}
+        - {name: Cherubic White}
+        - {name: Old Brown Metal, metallic: true}
+        - {name: Ancient Iron, metallic: true}
+        - {name: Ironclad Silver, metallic: true}
+        - {name: Brown Ink, type: Ink}
+        - {name: Warm Brown Ink, type: Ink}
+        - {name: Deep Red Ink, type: Ink}
+        - {name: Tobacco Ink, type: Ink}
+        - {name: Black Ink, type: Ink}
+        - {name: White Ink, type: Ink}

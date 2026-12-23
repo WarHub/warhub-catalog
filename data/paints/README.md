@@ -190,7 +190,9 @@ match a name the record has had, plus `adopt:` and `retract:`.
 ## Source & Enrichment
 
 - **Primary source:** [Arcturus5404/miniature-paints](https://github.com/Arcturus5404/miniature-paints) (MIT License),
-  except for the GW brands, built from their rosters (above).
+  except for the GW brands, built from their rosters (above), and a brand it does not list, built from
+  its maker's own list (`harvest/<slug>.yaml`, Two Thin Coats). Where a source states no colour, a paint
+  keeps the one its archived record has (`Reconcile/KeptColours.cs`).
 - **Volume & Packaging:** a per-`(brand, set)` table is the DEFAULT, not the last word — e.g.
   Citadel Base = 12 ml pot (`Configuration/VolumeTable.cs`). A brand built from a roster takes
   the pot size the roster states instead, and `overrides.yaml` wins over both.

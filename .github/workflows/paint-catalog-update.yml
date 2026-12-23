@@ -1,10 +1,11 @@
 name: Paint Catalog Update
 
 # Regenerates the paint catalog under data/paints/ (brand files, cross-brand Delta-E
-# equivalences, manifest) and opens a sticky PR. Every brand but the two GW ones is built from
-# Arcturus5404/miniature-paints plus the committed harvest and swatch files; the GW brands
-# (Citadel Colour, Warhammer Colour) are built from data/paints/rosters/, which catalog-acquire.yml
-# generates from GW's evidence, plus their storefront tile colours, refreshed here.
+# equivalences, manifest) and opens a sticky PR. A brand is built from
+# Arcturus5404/miniature-paints plus the committed harvest and swatch files, or from those files
+# alone when upstream does not list it (Two Thin Coats); the GW brands (Citadel Colour, Warhammer
+# Colour) are built from data/paints/rosters/, which catalog-acquire.yml generates from GW's
+# evidence, plus their storefront tile colours, refreshed here.
 # Merging that PR triggers catalog-publish.yml.
 
 on:
@@ -20,12 +21,6 @@ on:
         required: false
         default: ''
         type: string
-      scrape:
-        description: 'Enable web scraping (Scalemates, Shopify)'
-        required: false
-        default: 'true'
-        type: choice
-        options: ['true', 'false']
       direct-push:
         description: 'Push directly to main (instead of a PR)'
         required: false
@@ -160,7 +155,6 @@ jobs:
         env:
           SAMPLE: ${{ github.event.inputs.sample }}
           BRAND: ${{ github.event.inputs.brand }}
-          SCRAPE: ${{ github.event.inputs.scrape }}
         run: |
           SAMPLE="${SAMPLE:-0}"
           # Validated rather than trusted: --sample reaches a .NET arg parser, and "fail here with
@@ -196,7 +190,6 @@ jobs:
             --verbose
           )
           [ -n "$BRAND" ] && args+=( --brand "$BRAND" )
-          [ "${SCRAPE:-true}" = "true" ] && args+=( --scrape )
 
           dotnet run --project tools/WarHub.PaintCatalog.Tool -c Release -- "${args[@]}"
 

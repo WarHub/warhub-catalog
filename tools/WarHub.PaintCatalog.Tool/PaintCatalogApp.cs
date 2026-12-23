@@ -11,7 +11,6 @@ using WarHub.PaintCatalog.Tool.Output;
 using WarHub.PaintCatalog.Tool.Parsing;
 using WarHub.PaintCatalog.Tool.Reconcile;
 using WarHub.PaintCatalog.Tool.Roster;
-using WarHub.PaintCatalog.Tool.Scraping;
 
 namespace WarHub.PaintCatalog.Tool;
 
@@ -26,9 +25,12 @@ internal static class PaintCatalogApp
 
     /// <summary>
     /// The archive's <c>license</c> for a brand built from its roster: facts read from GW's public
-    /// files, which is what <c>Scraped</c> already says for the Scalemates brands.
+    /// files. A brand built from its maker's list alone has the same.
     /// </summary>
     internal const string RosterLicense = "Scraped";
+
+    /// <summary>The archive's <c>source</c> for a brand built from its maker's own list alone.</summary>
+    internal const string HarvestSource = "The maker's own paint list (data/paints/harvest)";
 
     /// <summary>
     /// One brand's final working paints, waiting for the finalization pass, plus whether its source
@@ -102,11 +104,6 @@ internal static class PaintCatalogApp
             Description = "Generate paint equivalences (cross-brand matches via Delta E)"
         };
 
-        Option<bool> scrapeOption = new("--scrape")
-        {
-            Description = "Enable web scraping for additional brands (Scalemates, Shopify)"
-        };
-
         Option<bool> verboseOption = new("--verbose")
         {
             Description = "Verbose logging"
@@ -124,7 +121,6 @@ internal static class PaintCatalogApp
             sampleOption,
             brandOption,
             equivalencesOption,
-            scrapeOption,
             verboseOption
         };
 
@@ -140,28 +136,19 @@ internal static class PaintCatalogApp
             int sample = parseResult.GetValue(sampleOption);
             string? brandFilter = parseResult.GetValue(brandOption);
             bool generateEquivalences = parseResult.GetValue(equivalencesOption);
-            bool enableScraping = parseResult.GetValue(scrapeOption);
             bool verbose = parseResult.GetValue(verboseOption);
 
             if (source is null || !source.Exists)
             {
-                if (!enableScraping)
-                {
-                    Console.Error.WriteLine("Error: --source directory is required and must exist.");
-                    Console.Error.WriteLine("Provide the path to the Arcturus5404/miniature-paints/paints/ directory.");
-                    Console.Error.WriteLine("Or use --scrape to only scrape web sources.");
-                    return 1;
-                }
-                // Scraping-only mode: skip Arcturus5404 parsing
-                if (verbose) Console.WriteLine("Running in scrape-only mode (no --source provided).");
+                Console.Error.WriteLine("Error: --source directory is required and must exist.");
+                Console.Error.WriteLine("Provide the path to the Arcturus5404/miniature-paints/paints/ directory.");
+                return 1;
             }
 
-            string[] mdFiles = source is not null && source.Exists
-                ? Directory.GetFiles(source.FullName, "*.md")
-                : [];
-            if (mdFiles.Length == 0 && !enableScraping)
+            string[] mdFiles = Directory.GetFiles(source.FullName, "*.md");
+            if (mdFiles.Length == 0)
             {
-                Console.Error.WriteLine($"Error: No .md files found in {source?.FullName}");
+                Console.Error.WriteLine($"Error: No .md files found in {source.FullName}");
                 return 1;
             }
 
@@ -194,9 +181,9 @@ internal static class PaintCatalogApp
             var brandSummaries = new List<BrandSummary>();
             var allCatalogs = new List<BrandCatalog>();
 
-            // Every brand's final flat Paints (post all enrichment, including Shopify) plus whether its
-            // source succeeded this run. A single finalization pass below maps -> loads -> reconciles ->
-            // ledgers -> writes each brand exactly once, after both phases below have contributed to it.
+            // Every brand's final flat Paints (post all enrichment) plus whether its source succeeded
+            // this run. A single finalization pass below maps -> loads -> reconciles -> ledgers -> writes
+            // each brand exactly once.
             var pendingBrands = new Dictionary<string, PendingBrand>(StringComparer.OrdinalIgnoreCase);
 
             string today = DateTime.UtcNow.ToString("yyyy-MM-dd");
@@ -208,12 +195,11 @@ internal static class PaintCatalogApp
             // discontinued in the archive. A --brand run only touches its own source, so it is safe.
             bool authoritativeRun = sample == 0;
 
-            if (verbose) Console.WriteLine($"Source: {source?.FullName ?? "(none)"}");
+            if (verbose) Console.WriteLine($"Source: {source.FullName}");
             if (verbose) Console.WriteLine($"Output: {outputDir}");
             if (verbose) Console.WriteLine($"Sample: {(sample > 0 ? sample.ToString() : "all")}");
             if (verbose) Console.WriteLine($"Brand: {brandFilter ?? "all"}");
             if (verbose) Console.WriteLine($"Equivalences: {generateEquivalences}");
-            if (verbose) Console.WriteLine($"Scraping: {enableScraping}");
 
             foreach (string mdFile in mdFiles.OrderBy(f => f))
             {
@@ -259,6 +245,39 @@ internal static class PaintCatalogApp
                     paints = paints.Take(sample).ToList();
                 }
 
+                ProduceListedBrand(brandInfo, paints, BrandCatalog.Upstream, BrandCatalog.UpstreamLicense);
+            }
+
+            // A roster brand whose Arcturus file is absent (warhammer-colour has none) is built
+            // after the Arcturus brands, in slug order.
+            foreach ((string rosterSlug, PaintRoster roster) in rosters.OrderBy(r => r.Key, StringComparer.Ordinal))
+            {
+                if (!pendingBrands.ContainsKey(rosterSlug))
+                    ProduceRosterBrand(rosterSlug, roster);
+            }
+
+            // A brand with neither an Arcturus file nor a roster is what its maker's own list says: the
+            // additions of its harvest (data/paints/harvest/<slug>.yaml).
+            foreach (BrandInfo brand in BrandRegistry.AllBrands)
+            {
+                if (brand.ArcturusFile is not null || pendingBrands.ContainsKey(brand.Slug)
+                    || harvestData.GetValueOrDefault(brand.Slug)?.Additions is not { Count: > 0 })
+                {
+                    continue;
+                }
+                if (!string.IsNullOrEmpty(brandFilter) && !brand.DisplayName.Equals(brandFilter, StringComparison.OrdinalIgnoreCase))
+                {
+                    if (verbose) Console.WriteLine($"  Skipping the {brand.Slug} harvest (brand filter: {brandFilter})");
+                    continue;
+                }
+
+                if (verbose) Console.Write($"  Building {brand.Slug} from its harvest...");
+                ProduceListedBrand(brand, [], HarvestSource, RosterLicense);
+            }
+
+            // A brand that is a LIST of paints: Arcturus' file of it, or nothing but its maker's harvest.
+            void ProduceListedBrand(BrandInfo brand, IReadOnlyList<Paint> paints, string source, string license)
+            {
                 // Merge harvested additions (committed manufacturer snapshots) BEFORE the
                 // enrichment chain, so volume/type/finish/EAN enrichment treats them like
                 // native paints. Skipped on sampled runs: a sample is a smoke test of the
@@ -267,32 +286,32 @@ internal static class PaintCatalogApp
                 // The names, sets and codes overrides.yaml corrects are settled first, and then the
                 // codes the maker's shop knows, so that an addition finds the paint it would
                 // duplicate. Overrides are settled again for what was added.
-                paints = OverrideApplier.CorrectIdentities(paints, brandInfo.Slug, overridesPath);
-                paints = HarvestApplier.FillCodes(paints, brandInfo.Slug, harvestData);
+                paints = OverrideApplier.CorrectIdentities(paints, brand.Slug, overridesPath);
+                paints = HarvestApplier.FillCodes(paints, brand.Slug, harvestData);
                 if (sample == 0)
                 {
                     int before = paints.Count;
-                    paints = HarvestApplier.AppendAdditions(paints, brandInfo.Slug, harvestData);
+                    paints = HarvestApplier.AppendAdditions(paints, brand.Slug, harvestData);
                     if (verbose && paints.Count > before)
                         Console.Write($" +{paints.Count - before} harvested");
 
                     // Hand-minted records (overrides.yaml `additions:`) join here too, so the
                     // enrichment chain below treats them exactly like a native paint.
                     before = paints.Count;
-                    paints = OverrideApplier.AppendAdditions(paints, brandInfo.Slug, overridesPath);
+                    paints = OverrideApplier.AppendAdditions(paints, brand.Slug, overridesPath);
                     if (verbose && paints.Count > before)
                         Console.Write($" +{paints.Count - before} minted");
-                    paints = OverrideApplier.CorrectIdentities(paints, brandInfo.Slug, overridesPath);
+                    paints = OverrideApplier.CorrectIdentities(paints, brand.Slug, overridesPath);
                 }
 
                 // Enrich with volume/packaging
-                paints = paints.Select(p => VolumeEnricher.Enrich(p, brandInfo.Slug)).ToList();
+                paints = paints.Select(p => VolumeEnricher.Enrich(p, brand.Slug)).ToList();
 
                 // Enrich with role. Type and finish are set on the finished archive (PaintKinds).
-                paints = paints.Select(p => RoleClassifier.Enrich(p, brandInfo.Slug)).ToList();
+                paints = paints.Select(p => RoleClassifier.Enrich(p, brand.Slug)).ToList();
 
                 // Enrich with Vallejo EAN
-                if (brandInfo.Slug == "vallejo")
+                if (brand.Slug == "vallejo")
                 {
                     paints = paints.Select(p => p with
                     {
@@ -302,46 +321,40 @@ internal static class PaintCatalogApp
 
                 // Fill blank Ean/ImageUrl from the committed manufacturer harvest (exact
                 // {Name}|{Set} lookups resolved at generation time; overrides below still win).
-                paints = HarvestApplier.ApplyEnrichment(paints, brandInfo.Slug, harvestData);
+                paints = HarvestApplier.ApplyEnrichment(paints, brand.Slug, harvestData);
 
                 // Fill EMPTY hex from the committed chart-swatch extraction (exact
                 // {Name}|{Set}|{ProductCode} lookups; overrides below still win).
-                paints = SwatchApplier.Apply(paints, brandInfo.Slug, swatchData);
+                paints = SwatchApplier.Apply(paints, brand.Slug, swatchData);
 
                 // Apply overrides. Lineage is linked later, across every brand (LineageLinker).
-                paints = OverrideApplier.Apply(paints, brandInfo.Slug, overridesPath);
+                paints = OverrideApplier.Apply(paints, brand.Slug, overridesPath);
 
                 bool hasProductCodes = paints.Any(p => p.ProductCode is not null);
 
                 var catalog = new BrandCatalog
                 {
-                    Brand = brandInfo.DisplayName,
-                    BrandSlug = brandInfo.Slug,
+                    Brand = brand.DisplayName,
+                    BrandSlug = brand.Slug,
+                    Source = source,
+                    License = license,
                     PaintCount = paints.Count,
                     Paints = paints.ToList()
                 };
 
                 allCatalogs.Add(catalog);
-                pendingBrands[brandInfo.Slug] = new PendingBrand(
+                pendingBrands[brand.Slug] = new PendingBrand(
                     catalog.Brand, catalog.BrandSlug, catalog.Source, catalog.License,
                     paints.ToList(), Succeeded: paints.Count > 0);
 
                 brandSummaries.Add(new BrandSummary
                 {
-                    Name = brandInfo.DisplayName,
-                    Slug = brandInfo.Slug,
+                    Name = brand.DisplayName,
+                    Slug = brand.Slug,
                     HasProductCodes = hasProductCodes
                 });
 
                 if (verbose) Console.WriteLine($" {paints.Count} paints");
-            }
-
-            // A roster brand whose Arcturus file is absent (warhammer-colour has none) is built
-            // after the Arcturus brands, in slug order.
-            foreach ((string rosterSlug, PaintRoster roster) in rosters.OrderBy(r => r.Key, StringComparer.Ordinal))
-            {
-                if (!pendingBrands.ContainsKey(rosterSlug))
-                    ProduceRosterBrand(rosterSlug, roster);
             }
 
             // ROSTER BRANDS. The roster is the manufacturer's own evidence (spec #252: GW evidence
@@ -399,168 +412,8 @@ internal static class PaintCatalogApp
                 if (verbose) Console.WriteLine($"  {rosterSlug}: {swatched.Count} releases from its roster");
             }
 
-            // Phase 2: Scrape additional brands from web sources
-            if (enableScraping)
-            {
-                if (verbose) Console.WriteLine("\n--- Web Scraping Phase ---");
-
-                // Scrape brands from Scalemates
-                foreach (var (slug, scrapedBrand) in ScrapedBrandRegistry.ScalematesBrands)
-                {
-                    // Apply brand filter
-                    if (!string.IsNullOrEmpty(brandFilter) &&
-                        !scrapedBrand.DisplayName.Equals(brandFilter, StringComparison.OrdinalIgnoreCase))
-                    {
-                        if (verbose) Console.WriteLine($"  Skipping {scrapedBrand.DisplayName} (brand filter: {brandFilter})");
-                        continue;
-                    }
-
-                    if (verbose) Console.Write($"  Scraping {scrapedBrand.DisplayName} from Scalemates...");
-
-                    using var scraper = new ScalematesPaintSource(verbose: verbose);
-                    IReadOnlyList<Paint> scrapedPaints = await scraper.FetchBrandPaintsAsync(
-                        scrapedBrand.ScalematesPath, scrapedBrand.DisplayName, cancellationToken);
-
-                    if (scrapedPaints.Count == 0)
-                    {
-                        if (verbose) Console.WriteLine(" no paints found");
-                        continue;
-                    }
-
-                    // Apply sampling
-                    if (sample > 0)
-                        scrapedPaints = scrapedPaints.Take(sample).ToList();
-
-                    // Hand-minted records join BEFORE enrichment, as on the Arcturus path.
-                    if (sample == 0)
-                        scrapedPaints = OverrideApplier.AppendAdditions(scrapedPaints, slug, overridesPath);
-
-                    // Enrich with volume/packaging (use defaults if scraper didn't provide).
-                    // Through NetContents like the other four write sites: this one was left
-                    // open-coding the same triple, and it is inert only by accident today --
-                    // ScalematesPaintSource parses `ml` only, so a scraped paint never carries a
-                    // mass. The moment one does, or a scraped brand's default is a weight, the
-                    // bare `??` would stamp a volume and a container beside it, which is exactly
-                    // what this rule exists to stop. The scraped default is the INCOMING claim
-                    // only where the paint itself said nothing, so it is passed as `current`.
-                    scrapedPaints = scrapedPaints.Select(p =>
-                    {
-                        var merged = NetContents.Merge(
-                            new NetContents.Claim(p.VolumeMl, p.WeightG, p.Packaging),
-                            new NetContents.Claim(
-                                scrapedBrand.DefaultVolumeMl, null, scrapedBrand.DefaultPackaging));
-                        return p with
-                        {
-                            VolumeMl = merged.VolumeMl,
-                            WeightG = merged.WeightG,
-                            Packaging = merged.Container,
-                        };
-                    }).ToList();
-
-                    // Enrich with role
-                    scrapedPaints = scrapedPaints.Select(p => RoleClassifier.Enrich(p, slug)).ToList();
-
-                    // Apply overrides. Lineage is linked later, across every brand (LineageLinker).
-                    scrapedPaints = OverrideApplier.Apply(scrapedPaints, slug, overridesPath);
-
-                    bool hasProductCodes = scrapedPaints.Any(p => p.ProductCode is not null);
-
-                    var catalog = new BrandCatalog
-                    {
-                        Brand = scrapedBrand.DisplayName,
-                        BrandSlug = slug,
-                        Source = "Scalemates.com",
-                        License = "Scraped",
-                        PaintCount = scrapedPaints.Count,
-                        Paints = scrapedPaints.ToList()
-                    };
-
-                    allCatalogs.Add(catalog);
-                    pendingBrands[slug] = new PendingBrand(
-                        catalog.Brand, catalog.BrandSlug, catalog.Source, catalog.License,
-                        scrapedPaints.ToList(), Succeeded: true);
-
-                    brandSummaries.Add(new BrandSummary
-                    {
-                        Name = scrapedBrand.DisplayName,
-                        Slug = slug,
-                        HasProductCodes = hasProductCodes
-                    });
-
-                    if (verbose) Console.WriteLine($" {scrapedPaints.Count} paints");
-                }
-
-                // Enrich existing catalogs with Shopify data (swatch images, SKUs)
-                foreach (var (storeSlug, storeInfo) in ScrapedBrandRegistry.ShopifyStores)
-                {
-                    // Find matching catalog
-                    BrandCatalog? matchingCatalog = allCatalogs.FirstOrDefault(c =>
-                        c.BrandSlug.Equals(storeSlug, StringComparison.OrdinalIgnoreCase));
-
-                    if (matchingCatalog is null)
-                    {
-                        if (verbose) Console.WriteLine($"  Skipping Shopify enrichment for {storeSlug} (no matching catalog)");
-                        continue;
-                    }
-
-                    if (verbose) Console.Write($"  Enriching {matchingCatalog.Brand} from Shopify ({storeInfo.BaseUrl})...");
-
-                    using var shopifySource = new ShopifyPaintSource(storeInfo.BaseUrl, verbose: verbose);
-
-                    var allEnrichment = new Dictionary<string, PaintEnrichmentData>(StringComparer.OrdinalIgnoreCase);
-                    foreach (string collection in storeInfo.Collections)
-                    {
-                        var enrichment = await shopifySource.FetchPaintEnrichmentAsync(collection, cancellationToken);
-                        foreach (var (key, value) in enrichment)
-                        {
-                            allEnrichment.TryAdd(key, value);
-                        }
-                    }
-
-                    if (allEnrichment.Count == 0)
-                    {
-                        if (verbose) Console.WriteLine(" no enrichment data found");
-                        continue;
-                    }
-
-                    // Apply enrichment: match by paint name
-                    int enriched = 0;
-                    List<Paint> enrichedPaints = matchingCatalog.Paints.Select(p =>
-                    {
-                        if (allEnrichment.TryGetValue(p.Name, out PaintEnrichmentData? data))
-                        {
-                            enriched++;
-                            return p with
-                            {
-                                ImageUrl = data.ImageUrl ?? p.ImageUrl,
-                                Ean = data.Barcode ?? p.Ean,
-                                ProductCode = data.Sku ?? p.ProductCode,
-                            };
-                        }
-                        return p;
-                    }).ToList();
-
-                    // Update the catalog with enriched paints
-                    var updatedCatalog = matchingCatalog with
-                    {
-                        Paints = enrichedPaints
-                    };
-
-                    // Replace in allCatalogs
-                    int idx = allCatalogs.IndexOf(matchingCatalog);
-                    if (idx >= 0) allCatalogs[idx] = updatedCatalog;
-
-                    // Carry the enrichment into the pending write: the brand's file is written exactly
-                    // once, in the finalization pass below, after all enrichment for it is complete.
-                    if (pendingBrands.TryGetValue(storeSlug, out PendingBrand? pendingEntry))
-                        pendingBrands[storeSlug] = pendingEntry with { Paints = enrichedPaints };
-
-                    if (verbose) Console.WriteLine($" enriched {enriched}/{matchingCatalog.PaintCount} paints");
-                }
-            }
-
-            // Finalization: for each brand (after all working-model enrichment, including Shopify, is
-            // complete), map its final flat Paints to archival PaintRecords, reconcile them against the
+            // Finalization: for each brand (after all working-model enrichment is complete), map its
+            // final flat Paints to archival PaintRecords, reconcile them against the
             // existing archive (append-only), update the shared liveness ledger, apply auto-flag /
             // reactivation transitions, and write the brand file exactly once.
             if (verbose) Console.WriteLine("\n--- Finalizing brands (reconcile + ledger + write) ---");
@@ -661,6 +514,8 @@ internal static class PaintCatalogApp
                 // it was archived without it: a harvested paint is born with no colour, and the
                 // source lists some paints with no code. The archived record is then the same paint,
                 // and an alias makes the two merge.
+                // A paint the source lists without a colour keeps the archived one.
+                fresh = KeptColours.Fill(existing, fresh, adapter, aliases);
                 IReadOnlyDictionary<string, string> mergedAliases = GainedIdentities.Aliases(existing, fresh, adapter, aliases);
 
                 ReconcileResult<PaintRecord> reconciled = reconciler.Reconcile(existing, fresh, mergedAliases, retracted, today);
@@ -751,7 +606,7 @@ internal static class PaintCatalogApp
                         .Select(p => $"{brandSlug}/{adapter.IdentityKey(p)}")
                         .ToHashSet(StringComparer.Ordinal);
 
-                    // A brand whose fresh scrape came back implausibly smaller than its
+                    // A brand whose fresh list came back implausibly smaller than its
                     // last-good count (per the ledger) is treated as unhealthy: it must not
                     // drive miss-flagging this run, and it is excluded from orphan GC below.
                     int priorCount = priorCounts.GetValueOrDefault(brandSlug);
@@ -846,15 +701,15 @@ internal static class PaintCatalogApp
                 if (verbose) Console.WriteLine($"  {brandSlug}: {finalRecords.Count} archived records ({fresh.Count} fresh this run)");
             }
 
-            // ARCHIVE-ONLY BRANDS. A brand no source produced this run -- two-thin-coats on any
-            // run without --scrape, any brand whose source is down -- still has an archive file,
+            // ARCHIVE-ONLY BRANDS. A brand no source produced this run -- a run without --harvest,
+            // an upstream clone that lacks its file -- still has an archive file,
             // and the role facet, the field overrides and the invariant are properties of the
             // ARCHIVE, not of which sources happened to run. So every brand file this run did not
             // produce is loaded, given its roles and its overrides exactly as the unseen records
             // of a produced brand are (FinishArchived), checked, rewritten (byte-identical when
             // nothing changed, so no churn), and handed to the equivalence pass -- which then
             // sees the whole archive, as the comment above demands, rather than the subset this
-            // run scraped. What it does NOT get is anything that needs the fresh path: minted
+            // run produced. What it does NOT get is anything that needs the fresh path: minted
             // `additions:`, and the `aliases:`/`retract:` the reconciler applies. A --brand run
             // touches only its own file and skips this.
             if (string.IsNullOrEmpty(brandFilter))
@@ -876,8 +731,8 @@ internal static class PaintCatalogApp
                     // whose Arcturus file the run parsed is refused in the finalization pass when
                     // the run has no roster for it. One no source produced lands here, where
                     // carrying it would freeze its statuses unseen: warhammer-colour, which has no
-                    // Arcturus file, and citadel-colour on a run that parsed none for it (a --scrape
-                    // run with no --source, or a --source without Citadel_Colour.md).
+                    // Arcturus file, and citadel-colour on a run that parsed none for it (a --source
+                    // without Citadel_Colour.md).
                     if (archived.Paints.Count(r => !string.IsNullOrWhiteSpace(r.ReleaseKey)) is > 0 and int keyed)
                         violations.Add(NoRosterViolation(slug, keyed));
 

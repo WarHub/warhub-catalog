@@ -934,6 +934,18 @@ aliases:
     'Tamiya Spray|Pure orange|TS-98|#E38E00': 'Tamiya Spray|Pure orange|TS-98|#FFFFFF'
     'Tamiya Spray|IJN gray (Maizuru Arsenal)|TS-99|#7D8085': 'Tamiya Spray|IJN gray (Maizuru Arsenal)|TS-99|#FFFFFF'
     'Tamiya Spray|Semi-gloss bright gun metal|TS-100|#707F86': 'Tamiya Spray|Semi-gloss bright gun metal|TS-100|#FFFFFF'
+  two-thin-coats:
+    # The maker's product guide, which the brand is built from, against the spellings and the one
+    # colour the archive had from a third party (see this brand's section below).
+    Acrylic|Barbarian Brawn|10025|#8F5F55: Acrylic|Barbarian Brown||#8F5F55
+    Acrylic|Bitz O' Tin|10174|#7E6D62: Acrylic|Bitz O Tin||#7E6D62
+    Acrylic|Carcharodon Grey|10023|#959597: Acrylic|Chacharodon Grey||#959597
+    Acrylic|Dragon's Gold|10044|#CDA052: Acrylic|Dragons Gold||#CDA052
+    Acrylic|Emperor's Purple|10166|#64526C: Acrylic|Emperors Purple||#64526C
+    Acrylic|Flesh Wash|10057|#916F59: Acrylic|Flash Wash||#916F59
+    Acrylic|Gung-ho Green|10080|#A8A264: Acrylic|GungHo Green||#A8A264
+    Acrylic|Sorcerer's Cloak|10017|#79588D: Acrylic|Sorcerors Cloak||#79588D
+    Acrylic|Boar Hide|10029|#694238: Acrylic|Boar Hide||#4D1A16
   scale75:
     # Paired with the `colourless: true` assertions in this brand's section below. Clearing a
     # stand-in hex MOVES the identity (`set|name|productCode|hex`), so without these the
@@ -3670,6 +3682,16 @@ tamiya:
   Flat clear|Polycarbonate Spray:
     colourless: true
   Pearl clear|Polycarbonate Spray:
+    colourless: true
+
+two-thin-coats:
+  # The mid tone of its triad, and mid brown on the maker's Wave 1 chart. The maker's 180-paint chart
+  # and product guide show Berserker Red's swatch in its place, which the archive had.
+  Boar Hide|Acrylic:
+    hex: '#694238'
+  Gloss Varnish|Acrylic:
+    colourless: true
+  Satin Varnish|Acrylic:
     colourless: true
 
 vallejo:

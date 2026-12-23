@@ -370,6 +370,7 @@ SOURCES_WITHOUT_A_CROSSOVER_BLOCK = [
     # be added to one of them without someone deleting this line and reading why.
     "mfr-turbodork",  # 4 title hits, all junk: a display rack + three "_R" retailer trade packs
     "mfr-tamiya",  # one row per jar or can; its weathering palettes and markers are not sets of paint
+    "mfr-trans-atlantis",  # the product guide lists single bottles only
     "mfr-mr-hobby",  # SERIES-level evidence: `sku` is a range string ("C1~C189"), not an identity
     "mfr-vallejo",  # the closed site: its evidence holds no boxes, and mfr-vallejo-shop crosses them
     "mfr-gw-webstore-paints",  # single pots only: GW files its paint sets as productType:boxedSet

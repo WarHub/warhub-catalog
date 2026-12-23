@@ -266,7 +266,7 @@ public static class OverrideApplier
 
     /// <summary>
     /// The same field overrides, for records the reconciler carries forward UNCHANGED -- every
-    /// record of a brand no source produced this run (two-thin-coats without --scrape), and any
+    /// record of a brand no source produced this run (a run without --harvest), and any
     /// pot a source stopped listing. <see cref="Apply"/> runs on the fresh working list before
     /// reconciliation, so until this existed a `colourless:` or `role:` line for such a record
     /// could never land, and the invariant's advice to declare one was advice that could not

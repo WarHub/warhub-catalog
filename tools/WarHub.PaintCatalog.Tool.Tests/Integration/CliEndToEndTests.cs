@@ -161,6 +161,85 @@ public class CliEndToEndTests
     }
 
     /// <summary>
+    /// A brand upstream does not list is built from its harvest alone, through the same chain. An
+    /// archived paint gains the code and barcode the maker states and keeps the colour it does not,
+    /// also when the maker spells its name another way and an alias says so.
+    /// </summary>
+    [Fact]
+    public async Task RunAsync_ABrandUpstreamDoesNotList_IsBuiltFromItsHarvest()
+    {
+        string root = Path.Combine(Path.GetTempPath(), $"paint-cli-harvest-{Guid.NewGuid():N}");
+        string srcDir = Path.Combine(root, "src");
+        string outDir = Path.Combine(root, "out");
+        string harvestDir = Path.Combine(root, "harvest");
+        string brandFile = Path.Combine(outDir, "brands", "two-thin-coats.yaml");
+        string overridesFile = Path.Combine(root, "overrides.yaml");
+        foreach (string dir in new[] { srcDir, harvestDir, Path.GetDirectoryName(brandFile)! })
+            Directory.CreateDirectory(dir);
+
+        try
+        {
+            CancellationToken token = TestContext.Current.CancellationToken;
+            await File.WriteAllTextAsync(Path.Combine(srcDir, "Vallejo.md"), VallejoSample, token);
+            await File.WriteAllTextAsync(brandFile, """
+                brand: Two Thin Coats
+                brandSlug: two-thin-coats
+                source: Somewhere else
+                license: Scraped
+                paints:
+                - name: Abyss Blue
+                  id: two-thin-coats/abyss-blue
+                  category: paint
+                  status: current
+                  availability: unknown
+                  role: colour
+                  firstSeen: '2026-07-23'
+                  details: {set: Acrylic, r: 52, g: 76, b: 104, hex: '#344C68', type: Standard, finish: Matte}
+                - name: Flash Wash
+                  id: two-thin-coats/flash-wash
+                  category: paint
+                  status: current
+                  availability: unknown
+                  role: colour
+                  firstSeen: '2026-07-23'
+                  details: {set: Acrylic, r: 145, g: 111, b: 89, hex: '#916F59', type: Wash, finish: Matte}
+                """, token);
+            await File.WriteAllTextAsync(Path.Combine(harvestDir, "two-thin-coats.yaml"), """
+                two-thin-coats:
+                  additions:
+                  - {name: Abyss Blue, set: Acrylic, productCode: '10001', ean: '5060951920005', source: mfr-x}
+                  - {name: Flesh Wash, set: Acrylic, productCode: '10057', type: Wash, source: mfr-x}
+                  - {name: Blood Red Sky, set: Dark Arts, source: mfr-x}
+                """, token);
+            await File.WriteAllTextAsync(overridesFile, """
+                aliases:
+                  two-thin-coats:
+                    'Acrylic|Flesh Wash|10057|#916F59': Acrylic|Flash Wash||#916F59
+                """, token);
+
+            string[] args = ["--source", srcDir, "--output", outDir, "--harvest", harvestDir, "--overrides", overridesFile];
+            Assert.Equal(0, await PaintCatalogApp.RunAsync(args));
+            string yaml = await File.ReadAllTextAsync(brandFile, token);
+            Assert.Contains($"source: {PaintCatalogApp.HarvestSource}", yaml);
+            Assert.Equal(("two-thin-coats/abyss-blue", "10001", "5060951920005"),
+                (FieldOf(yaml, "Abyss Blue", "id"), FieldOf(yaml, "Abyss Blue", "productCode"), FieldOf(yaml, "Abyss Blue", "ean")));
+            Assert.Contains("hex: '#344C68'", yaml);
+            Assert.Equal(("two-thin-coats/flash-wash", "10057"), (FieldOf(yaml, "Flesh Wash", "id"), FieldOf(yaml, "Flesh Wash", "productCode")));
+            Assert.Contains("hex: '#916F59'", yaml);
+            Assert.DoesNotContain("name: Flash Wash", yaml);
+            Assert.Equal("two-thin-coats/blood-red-sky", FieldOf(yaml, "Blood Red Sky", "id"));
+
+            // The next run finds the paints it wrote.
+            Assert.Equal(0, await PaintCatalogApp.RunAsync(args));
+            Assert.Equal(yaml, await File.ReadAllTextAsync(brandFile, token));
+        }
+        finally
+        {
+            Directory.Delete(root, recursive: true);
+        }
+    }
+
+    /// <summary>
     /// The ledger is per-run operational state and warhub-catalog commits it OUTSIDE data/paints/,
     /// because catalog-publish.yml triggers on that tree and the ledger churns ~8.4k lines a week
     /// with no catalog change behind it. --liveness is what makes that possible, so it is asserted
@@ -343,7 +422,7 @@ public class CliEndToEndTests
 
     /// <summary>
     /// The facet is a property of the ARCHIVE, not of which sources ran: a brand file the run did
-    /// not produce (two-thin-coats without --scrape, a brand whose source is down) is backfilled
+    /// not produce (one built from its maker's list, on a run without --harvest) is backfilled
     /// and held to the same invariant. Here the source has only Vallejo; the pre-existing Tamiya
     /// file gains its roles, and a violation inside it stops the whole run.
     /// </summary>

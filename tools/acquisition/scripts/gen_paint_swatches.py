@@ -159,7 +159,10 @@ def load_specs(path: Path | None = None) -> dict[str, tuple[dict, list]]:
             sample = chart["sample"]
             if chart.get("type") == "grid-image":
                 grid = chart["grid"]
-                codes = chart["codes"]
+                names = tuple(str(n) for n in chart.get("names") or ())
+                codes = chart["codes"] if not names else {"prefix": "", "start": 0}
+                if names and not chart.get("set"):
+                    raise SystemExit(f"{slug}/{chart['id']}: names needs `set`, since two ranges can share a name")
                 charts.append(
                     GridSpec(
                         chart_id=chart["id"],
@@ -174,7 +177,8 @@ def load_specs(path: Path | None = None) -> dict[str, tuple[dict, list]]:
                         code_start=int(codes["start"]),
                         code_pad=int(codes.get("pad", 0)),
                         max_count=None if codes.get("maxCount") is None else int(codes["maxCount"]),
-                        skip_cells=frozenset(int(i) for i in codes.get("skipCells") or ()),
+                        skip_cells=frozenset(int(i) for i in (chart if names else codes).get("skipCells") or ()),
+                        names=names,
                         sample=CellSample(
                             x0=float(sample["x0"]),
                             y0=float(sample["y0"]),
@@ -258,6 +262,29 @@ def load_catalog(slug: str, set_name: str | None = None) -> dict[str, dict]:
              "colourless": p.get("colourless") is True},
         )
     return by_code
+
+
+def load_uncoded(slug: str) -> set[str]:
+    """The `{Name}|{Set}|` keys of the paints in the brand's committed catalog that have no code."""
+    path = BRANDS_DIR / f"{slug}.yaml"
+    paints = (yaml.safe_load(path.read_text(encoding="utf-8")).get("paints") or []) if path.exists() else []
+    return {f"{p['name']}|{(p.get('details') or {}).get('set') or ''}|" for p in paints if not p.get("productCode")}
+
+
+def load_named(slug: str, set_name: str) -> dict[str, dict]:
+    """name -> {key, hex, code} for one set of the brand's committed catalog, for a chart that prints
+    names only. A name two paints of the set share is left out: it says which of them for neither."""
+    path = BRANDS_DIR / f"{slug}.yaml"
+    paints = (yaml.safe_load(path.read_text(encoding="utf-8")).get("paints") or []) if path.exists() else []
+    by_name: dict[str, list[dict]] = {}
+    for p in paints:
+        details = p.get("details") or {}
+        if details.get("set") == set_name:
+            by_name.setdefault(p["name"], []).append(
+                {"key": f"{p['name']}|{set_name}", "hex": details.get("hex") or "", "set": set_name,
+                 "code": str(p.get("productCode") or ""), "colourless": p.get("colourless") is True}
+            )
+    return {name: found[0] for name, found in by_name.items() if len(found) == 1}
 
 
 def make_client(brand_cfg: dict) -> PoliteClient:
@@ -996,6 +1023,7 @@ def main(argv: list[str] | None = None, *, client_factory: Callable[[dict], obje
 
         client = None if args.offline else (client_factory or make_client)(brand_cfg)
         committed = load_committed(slug)
+        uncoded = load_uncoded(slug)
         applied: dict[str, dict] = {}
         roster_keys: set[str] = set()
         cross_checks: list[str] = []
@@ -1089,8 +1117,9 @@ def main(argv: list[str] | None = None, *, client_factory: Callable[[dict], obje
             contact_sheet(shown, renders, REVIEW_DIR / f"{slug}-{spec.chart_id}.jpg", **sheet_size)
 
             filled = checked = 0
+            named = load_named(slug, spec.set_name) if getattr(spec, "names", ()) else None
             for sw in swatches:
-                entry = catalog.get(sw.code)
+                entry = catalog.get(sw.code) if named is None else named.get(sw.code)
                 if entry is None:
                     unmatched.append(f"{spec.chart_id}: {sw.code} {sw.hex}")
                     continue
@@ -1113,11 +1142,12 @@ def main(argv: list[str] | None = None, *, client_factory: Callable[[dict], obje
                 # Keyed by {Name}|{Set}|{ProductCode}: variant ranges (TMM) reuse a colour
                 # name across 4 coded variants with DIFFERENT chart colours -- a 2-part key
                 # would paint all four with one variant's hex.
+                code = sw.code if named is None else entry["code"]
                 applied.setdefault(
-                    f"{entry['key']}|{sw.code}",
+                    f"{entry['key']}|{code}",
                     {
                         "hex": sw.hex,
-                        "code": sw.code,
+                        **({"code": code} if code else {}),
                         "method": method,
                         "chart": spec.chart_id,
                         "source": spec.url,
@@ -1148,7 +1178,7 @@ def main(argv: list[str] | None = None, *, client_factory: Callable[[dict], obje
             if key.startswith(RELEASE_PREFIX):
                 if key[len(RELEASE_PREFIX):] in roster_keys:
                     applied[key] = entry
-            elif str(entry.get("code") or "") in catalog:
+            elif str(entry.get("code") or "") in catalog or ("code" not in entry and key in uncoded):
                 applied[key] = entry
 
         if applied:

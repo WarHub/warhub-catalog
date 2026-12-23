@@ -2,16 +2,14 @@ namespace WarHub.PaintCatalog.Tool.Models;
 
 /// <summary>
 /// How much of the product is in the pot, and what the pot is: <c>volumeMl</c> OR <c>weightG</c>,
-/// plus the <c>container</c> that was asserted alongside. One rule, stated once, because FIVE write
-/// sites merged this triple (<see cref="Enrichment.VolumeEnricher"/>,
-/// the Citadel barcode bridge, since retired, <see cref="Enrichment.OverrideApplier"/>,
-/// <see cref="Reconcile.PaintRecordAdapter"/>, and the Scalemates scraped-brand default in
-/// PaintCatalogApp -- that fifth one was missed on the first pass and found in review)
+/// plus the <c>container</c> that was asserted alongside. One rule, stated once, because every write
+/// site merges this triple (<see cref="Enrichment.VolumeEnricher"/>, <see cref="Enrichment.HarvestApplier"/>,
+/// <see cref="Enrichment.OverrideApplier"/> and <see cref="Reconcile.PaintRecordAdapter"/>)
 /// and before this they each open-coded a bare
 /// <c>incoming ?? current</c>. That coalesce is why adding <c>weightG</c> on its own would have
 /// changed NOTHING visible: measured 2026-08-06, both weight-sold paint records carry a committed
 /// `volumeMl: 17` written by VolumeTable's brand-wide Green Stuff World row, and a `??` at any of
-/// the five sites re-supplies it forever. The field is the small half of the job; this is the
+/// those sites re-supplies it forever. The field is the small half of the job; this is the
 /// other half.
 ///
 /// THE RULE: a net-contents claim is ATOMIC. Whoever states one states the whole of it, so a

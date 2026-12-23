@@ -1,0 +1,23 @@
+id: mfr-trans-atlantis
+kind: manufacturer
+# Feeds the PAINT catalog: gen_paint_harvest.py projects these observations onto data/paints/.
+catalog: paints
+strategy: trans-atlantis
+baseUrl: https://transatlantisgames.com
+scope:
+  # Trans Atlantis Games makes the paints of the Duncan Rhodes Painting Academy, Two Thin Coats.
+  manufacturer: Trans Atlantis Games
+  page: /product-list/
+politeness:
+  # One page. robots.txt keeps bots out of /wp-admin/ only, and the site serves the bot UA.
+  rps: 0.5
+contract:
+  # 180 paints on 2026-12-23: the three waves and two varnishes. The Dark Arts (2025) is not in the
+  # guide yet, so data/paints/lists/two-thin-coats.yaml names its paints.
+  minCount: 170
+  maxDropPct: 10
+  requiredFieldRates:
+    name: 1.0
+    sku: 1.0
+    ean: 0.95
+# No crossoverToProducts: the guide lists single bottles only.
