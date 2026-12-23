@@ -330,6 +330,25 @@ manufacturers:
     # in this catalog's vocabulary and belongs to no game system.
     codePattern: 'WI\d{3}'
     vendorNames: [Wargames Illustrated]
+  # --- A brand Wyrd Games RESELLS on its own webstore ----------------------------------------------
+  - slug: plast-craft-games
+    name: Plast Craft Games
+    # 18 products, `MF0xx`: foamed-PVC terrain sold as officially designed for Malifaux. Wyrd's
+    # store lists them under the vendor `Plastcraft` and numbers them `WYRMF0xx`.
+    #
+    # NOT `wyrd-games`, by the product-code line drawn above. The `WYR` is Wyrd's: other shops
+    # list the same boxes as `PCGMF018` and `PCGMF022` with Plast Craft Games as the maker, and
+    # the maker's number is in the barcode, `8435423185` + `18` + check digit on MF018 (12 of the
+    # store's 13 EAN-13s, read 2026-12-21; `rejectEans` in matches.yaml has the thirteenth).
+    #
+    # THE PATTERN TAKES THIS ONE RANGE. Plast Craft made terrain for other games too, and no source
+    # here has shown how it numbers those; such a row publishes under a slug, not a guessed code.
+    codePattern: 'PCGMF\d{3}'
+    codeRewrite:
+      - match: 'WYR(MF\d{3})'
+        replace: 'PCG\1'
+        reason: Wyrd's own store, 18 rows, and gamenerdz, 2 rows; `WYR` is the reseller's prefix
+    vendorNames: [Plastcraft]
   # --- Paint manufacturers (paint harvest sources; see
   # docs/research/2026-07-23-paint-manufacturer-harvest-design.md) ---
   - slug: vallejo

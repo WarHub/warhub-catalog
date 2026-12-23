@@ -236,6 +236,13 @@ reassignManufacturer:
   'ret-tistaminis:wargames-illustrated-wi445-january-edition': wargames-illustrated  # WI445 Wargames Illustrated WI445 January Edition
   'ret-tistaminis:wargames-illustrated-wi446-february-2025-edition': wargames-illustrated  # WI446 Wargames Illustrated WI446 February 2025 Edi
 
+  # --- PLAST CRAFT'S MALIFAUX TERRAIN, AS A RETAILER SEES IT (2 rows, 2026-12-21) ---------------
+  # Same shape again: gamenerdz files both under Wyrd Games, whose store resells them. Wyrd's own
+  # store names the vendor `Plastcraft` on the same two products, with the same barcodes, and
+  # those are Plast Craft's: its number for each is inside it (8435423185 | 18 | 8).
+  'ret-gamenerdz:/malifaux-downtown-building-color-edition': plast-craft-games  # PCGMF018 Downtown Building
+  'ret-gamenerdz:/malifaux-the-tower-colored': plast-craft-games  # PCGMF019 The Tower
+
 # `{observation key: [barcodes to disbelieve]}` -- see Matches.rejectEans in resolve/join.py.
 rejectEans:
   # THE MATT VARNISH WITH THE SATIN VARNISH'S BARCODE (2026-12-17). When Warlord's store moved its
@@ -245,6 +252,11 @@ rejectEans:
   # 57137993 | 003 | 16 for CP3003 and 57137993 | 027 | 16 for CP3027. Believed, it joined the two
   # varnishes into one record and CP3003 stopped existing.
   'mfr-warlord-store:anti-shine-matt-varnish-spray': ['5713799302716']
+  # CIRCUS STAGE WITH CIRCUS ENTRANCE'S BARCODE (2026-12-21). Wyrd's store has 8435423185126 on
+  # both. Plast Craft's number carries the code, 8435423185 | 12 | 6, so it is PCGMF012's, Circus
+  # Entrance; PCGMF011, Circus Stage, would be 8435423185119, which no source states. The store's
+  # other eleven EAN-13s for the range all agree with their own code.
+  'mfr-wyrd-store:circus-stage': ['8435423185126']
   #
   # --- WHAT THE `multi-code-entity` REPORT FOUND (2026-09-02) ---------------------------------
   # resolve/join.py started reporting records that hold two of the maker's own codes; 56 rows,
