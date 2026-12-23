@@ -108,7 +108,7 @@ public static partial class RoleClassifier
         "kimera-kolors" => Colour,
         "mission-models" => set == "Mission Models Primer" ? Primer : null,
         "monument-pro-acryl" => ClassifyMonument(set, name),
-        "mr-hobby" => set == "Primary Color Pigments" ? Colour : null,
+        "mr-hobby" => ClassifyMrHobby(set, name),
         "reaper" => set == "Master Series Paints Core Colors Primer" ? Primer : null,
         "scale75" => ClassifyScale75(set, name),
         "vallejo" => ClassifyVallejo(set, name, productCode),
@@ -136,6 +136,23 @@ public static partial class RoleClassifier
         "AFV" or "AFV (3rd Gen)" or "Figures" or "Figures (3rd Gen)" or "Air" or "Air (3rd Gen)" or "Naval" or "General"
             => MediumName().IsMatch(name) ? Medium : Colour,
         _ => null,
+    };
+
+    // The ranges say what they are; inside the colour ranges a clear coat is named in the maker's own
+    // words (`Super Clear III UV Cut Gloss`, `GGX Clear UV Cut Matt`, the pearl coat over a figure's
+    // skin). `Clear White` is a colour: Mr Hobby sells it to lighten a finished skin tone. `Gold Pearl
+    // Base` is a powder for mixing into the stocking colours. The Yakumo sets hold a jar of mud and a
+    // jar of dust beside their washes.
+    private static string? ClassifyMrHobby(string set, string name) => set switch
+    {
+        "Primary Color Pigments" or "Aqueous Primary Color Pigments" or "Acrysion Base Color" => Colour,
+        "Mr Surfacer" or "Mr Surfacer Spray" or "Mr Primer" or "Mr Primer Spray" or "Aqueous Surfacer" or "Aqueous Surfacer Spray" => Primer,
+        "Mr Super Clear Spray" or "Aqueous Top Coat Spray" or "Aqueous Premium Top Coat" => Varnish,
+        "Mr Weathering Paste" => Texture,
+        "Thinners and Cleaners" => CleanerName().IsMatch(name) ? Cleaner : Medium,
+        "Yakumo" => name.EndsWith(" Mud", StringComparison.Ordinal) ? Texture
+            : name is "Europe Dust" or "Dry Earth" or "Light Dust" or "Earth & Grime" ? Pigment : Colour,
+        _ => name == "Gold Pearl Base" ? Medium : MrHobbyClearCoat().IsMatch(name) ? Varnish : null,
     };
 
     // Three varnishes (RC500-RC502, flagged) in Real Colors - Standard; everything else in the
@@ -326,6 +343,10 @@ public static partial class RoleClassifier
         @"|\bdecal (fix|softener|setter|solution)\b|\bfixer\b|\bleveling\b|^oxidi[sz]ing agent$|^wet effects( fluid)?$",
         RegexOptions.IgnoreCase | RegexOptions.Compiled)]
     private static partial Regex MediumName();
+
+    /// <summary>Mr Hobby's clear coats whose names say more than the sheen <see cref="VarnishName"/> reads.</summary>
+    [GeneratedRegex(@"^(GGX|Super) Clear (III )?UV Cut\b|^Smooth Pearl Coat$", RegexOptions.Compiled)]
+    private static partial Regex MrHobbyClearCoat();
 
     /// <summary>Does not go into the paint: 4 records, all Vallejo, all flagged.</summary>
     [GeneratedRegex(@"\bcleaner\b|\brestorer\b|\bstripper\b|\bremover\b", RegexOptions.IgnoreCase | RegexOptions.Compiled)]

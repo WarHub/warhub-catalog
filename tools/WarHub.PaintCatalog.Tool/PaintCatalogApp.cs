@@ -263,6 +263,10 @@ internal static class PaintCatalogApp
                 // enrichment chain, so volume/type/finish/EAN enrichment treats them like
                 // native paints. Skipped on sampled runs: a sample is a smoke test of the
                 // Arcturus parse, not a place to grow the catalog.
+                //
+                // The names, sets and codes overrides.yaml corrects are settled first, so that an
+                // addition finds the paint it would duplicate, and again for what was added.
+                paints = OverrideApplier.CorrectIdentities(paints, brandInfo.Slug, overridesPath);
                 if (sample == 0)
                 {
                     int before = paints.Count;
@@ -276,6 +280,7 @@ internal static class PaintCatalogApp
                     paints = OverrideApplier.AppendAdditions(paints, brandInfo.Slug, overridesPath);
                     if (verbose && paints.Count > before)
                         Console.Write($" +{paints.Count - before} minted");
+                    paints = OverrideApplier.CorrectIdentities(paints, brandInfo.Slug, overridesPath);
                 }
 
                 // Enrich with volume/packaging
@@ -697,6 +702,11 @@ internal static class PaintCatalogApp
                 {
                     Records = FinishUnseen(reconciled, adapter, brandSlug, overridesPath, applyOverrides),
                 };
+
+                // A roster decides the barcodes of its own releases. Elsewhere one that was first
+                // published on the wrong paint is taken off it once the right paint has it.
+                if (pending.Roster is null)
+                    reconciled = reconciled with { Records = MisplacedBarcodes.Remove(reconciled.Records) };
 
                 if (pending.Roster is { } coveringRoster && rosterKeys is not null)
                 {

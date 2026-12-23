@@ -7,6 +7,13 @@ public record Paint
 {
     public required string Name { get; init; }
     /// <summary>
+    /// What the source calls this paint, once <see cref="Enrichment.OverrideApplier.CorrectIdentities"/>
+    /// has given it its corrected name, set and code: the name an overrides.yaml key goes by. Null on a
+    /// paint that step never saw, an archived record above all. It is never written.
+    /// </summary>
+    internal (string Name, string Set, string? ProductCode)? SourceIdentity { get; init; }
+
+    /// <summary>
     /// See PaintRecord.Id. No source produces one: it rides on this shape only so an archived
     /// record survives the working-shape round trip (OverrideApplier.ApplyToArchived) with its
     /// stored id intact.

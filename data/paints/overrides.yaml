@@ -5,8 +5,9 @@
 #   <brand-slug>:  "{Name}|{Set}" -> field overrides (name, set, productCode, hex, volumeMl,
 #                  weightG, packaging, ean, additionalEans, priceGbp/Usd/Eur/Cad, supersededBy,
 #                  isDiscontinued, soldSeparately, colourless, role)
+#                  The key is always the name the SOURCE gives the paint. Everything generated from
+#                  the published catalog (harvest/, swatches/) goes by the corrected one.
 #
-
 #   additions:     <brand-slug> -> list of MINTED paints (name, set, productCode, ean, imageUrl,
 #                  supersededBy). For records a maintainer researched that NO upstream source
 #                  supplies. Distinct from data/paints/harvest/*.yaml `additions:`, which are
@@ -970,6 +971,177 @@ aliases:
     Mr Color|Super Clear Gray Tone|183|: Mr Color|Super Clear Gray Tone|183|#F5F7F7
     # The role invariant's one Mr Hobby addition (2026-09-02); pairs with the brand section below.
     Mr Color GX|Super Smooth Clear|GX114|: Mr Color GX|Super Smooth Clear|GX114|#DCDDDD
+    # Every Gundam colour's name moves back by one code (see the brand section), with its hex.
+    'Gundam Color for Builders|RX-78 Yellow|UG21|#F9B700': 'Gundam Color Spray|RX-78 Yellow|SG1|#F1F7FA'
+    'Gundam Color Spray|MS White|SG1|#F1F7FA': 'Gundam Color Spray|MS White|SG2|#00489B'
+    'Gundam Color Spray|MS Blue|SG2|#00489B': 'Gundam Color Spray|MS Blue|SG3|#FAC000'
+    'Gundam Color Spray|MS Yellow|SG3|#FAC000': 'Gundam Color Spray|MS Yellow|SG4|#C92220'
+    'Gundam Color Spray|MS Red|SG4|#C92220': 'Gundam Color Spray|MS Red|SG5|#323232'
+    'Gundam Color Spray|U.N.T.''s MS Gray|SG5|#323232': 'Gundam Color Spray|U.N.T''.s MS Gray|SG6|#8EAF8C'
+    'Gundam Color Spray|MS Green|SG6|#8EAF8C': 'Gundam Color Spray|MS Green|SG7|#426A4E'
+    'Gundam Color Spray|MS Deep Green|SG7|#426A4E': 'Gundam Color Spray|MS Deep Green|SG8|#A688BD'
+    'Gundam Color Spray|MS Purple|SG8|#A688BD': 'Gundam Color Spray|MS Purple|SG9|#585B69'
+    'Gundam Color Spray|Zeon''s MS Gray|SG9|#585B69': 'Gundam Color Spray|Zeon''s MS Gray|SG10|#DD6B69'
+    'Gundam Color Spray|MS Char''s Pink|SG10|#DD6B69': 'Gundam Color Spray|MS Char''s Pink|SG11|#862544'
+    'Gundam Color Spray|MS Char''s Red|SG11|#862544': 'Gundam Color Spray|MS Char''s Red|SG12|#D0121B'
+    'Gundam Color Spray|MS Sazabi Red|SG12|#D0121B': 'Gundam Color Spray|MS Sazabi Red|SG13|#003E97'
+    'Gundam Color Spray|A.E.U.G.''s MS Blue|SG13|#003E97': 'Gundam Color Spray|A.E.U.G''.s MS Blue|SG14|#427BBF'
+    'Gundam Color Spray|MS Light Blue|SG14|#427BBF': 'Gundam Color Spray|MS Light Blue|SG15|#000011'
+    'Mr Color Gundam Color|MS Titans Blue 2|UG17|#020758': 'Gundam Color for Builders|MS Titans Blue 2|UG18|#DEEFE0'
+    'Gundam Color for Builders|RX-78 White|UG18|#DEEFE0': 'Gundam Color for Builders|RX-78 White|UG19|#0098D6'
+    'Gundam Color for Builders|RX-78 Blue|UG19|#0098D6': 'Gundam Color for Builders|RX-78 Blue|UG20|#E72D1C'
+    'Gundam Color for Builders|RX-78 Red|UG20|#E72D1C': 'Gundam Color for Builders|RX-78 Red|UG21|#F9B700'
+    'Mr Color Gundam Color|MS White|UG1|#F1F7FA': 'Mr Color Gundam Color|MS White|UG2|#00489B'
+    'Mr Color Gundam Color|MS Blue|UG2|#00489B': 'Mr Color Gundam Color|MS Blue|UG3|#FAC000'
+    'Mr Color Gundam Color|MS Yellow|UG3|#FAC000': 'Mr Color Gundam Color|MS Yellow|UG4|#C92220'
+    'Mr Color Gundam Color|MS Red|UG4|#C92220': 'Mr Color Gundam Color|MS Red|UG5|#323232'
+    'Mr Color Gundam Color|U.N.T.''s MS Gray|UG5|#323232': 'Mr Color Gundam Color|U.N.T''.s MS Gray|UG6|#8EAF8C'
+    'Mr Color Gundam Color|MS Green|UG6|#8EAF8C': 'Mr Color Gundam Color|MS Green|UG7|#426A4E'
+    'Mr Color Gundam Color|MS Deep Green|UG7|#426A4E': 'Mr Color Gundam Color|MS Deep Green|UG8|#A688BD'
+    'Mr Color Gundam Color|MS Purple|UG8|#A688BD': 'Mr Color Gundam Color|MS Purple|UG9|#585B69'
+    'Mr Color Gundam Color|Zeon''s MS Gray|UG9|#585B69': 'Mr Color Gundam Color|Zeon''s MS Gray|UG10|#DD6B69'
+    'Mr Color Gundam Color|MS Char''s Pink|UG10|#DD6B69': 'Mr Color Gundam Color|MS Char''s Pink|UG11|#862544'
+    'Mr Color Gundam Color|MS Char''s Red|UG11|#862544': 'Mr Color Gundam Color|MS Char''s Red|UG12|#D0121B'
+    'Mr Color Gundam Color|MS Sazabi Red|UG12|#D0121B': 'Mr Color Gundam Color|MS Sazabi Red|UG13|#003E97'
+    'Mr Color Gundam Color|A.E.U.G.''s MS Blue|UG13|#003E97': 'Mr Color Gundam Color|A.E.U.G''.s MS Blue|UG14|#427BBF'
+    'Mr Color Gundam Color|MS Light Blue|UG14|#427BBF': 'Mr Color Gundam Color|MS Light Blue|UG15|#000011'
+    'Mr Color Gundam Color|MS Phantom Gray|UG15|#000011': 'Mr Color Gundam Color|MS Phantom Gray|UG16|#080118'
+    'Mr Color Gundam Color|MS Titans Blue 1|UG16|#080118': 'Mr Color Gundam Color|MS Titans Blue 1|UG17|#020758'
+    # Codes and a hex the maker's list corrects.
+    'Mr Color|IJN Gray (Mitsubishi)|35|#A6BBC7': 'Mr Color|IJN Gray (Mitsubishi)|35|#000000'
+    'Mr Color Lascivus|White Peach|CL01|#FBD7BE': 'Mr Color Lascivus|White Peach|SM211|#FBD7BE'
+    'Mr Color Lascivus|Cocoa Milk|CL02|#A98071': 'Mr Color Lascivus|Cocoa Milk|SM212|#A98071'
+    'Mr Color Lascivus|Clear Pale Red|CL03|#FACFC7': 'Mr Color Lascivus|Clear Pale Red|SM213|#FACFC7'
+    'Mr Color Lascivus|Clear Pale Orange|CL04|#FBD3A0': 'Mr Color Lascivus|Clear Pale Orange|SM214|#FBD3A0'
+    'Mr Color Lascivus|Clear Pale Brown|CL05|#F4A26A': 'Mr Color Lascivus|Clear Pale Brown|SM215|#F4A26A'
+    # Names corrected against the maker's list.
+    'Acrysion|IJA Green|N60|#004D39': 'Acrysion|Ija Green|N60|#004D39'
+    'Acrysion|Dark Gray (1)|N82|#909694': 'Acrysion|Darkgray (1)|N82|#909694'
+    'Acrysion|Dark Gray (2)|N83|#3A555A': 'Acrysion|Darkgray (2)|N83|#3A555A'
+    'Aqueous Hobby Color|IJA Green|H60|#00523A': 'Aqueous Hobby Color|Ija Green|H60|#00523A'
+    'Aqueous Hobby Color|IJA Gray|H62|#86A092': 'Aqueous Hobby Color|Ija Gray|H62|#86A092'
+    'Aqueous Hobby Color|Clear Green|H94|#009944': 'Aqueous Hobby Color|Glear Green|H94|#009944'
+    'Aqueous Hobby Color|Gray FS36081|H301|#17383B': 'Aqueous Hobby Color|Gray Fs36081|H301|#17383B'
+    'Aqueous Hobby Color|Green FS34092|H302|#004540': 'Aqueous Hobby Color|Green Fs34092|H302|#004540'
+    'Aqueous Hobby Color|Green FS34102|H303|#295245': 'Aqueous Hobby Color|Green Fs34102|H303|#295245'
+    'Aqueous Hobby Color|Olive Drab FS34087|H304|#283A35': 'Aqueous Hobby Color|Olive Drab Fs34087|H304|#283A35'
+    'Aqueous Hobby Color|Gray FS36118|H305|#275D58': 'Aqueous Hobby Color|Gray Fs36118|H305|#275D58'
+    'Aqueous Hobby Color|Gray FS36270|H306|#6E7173': 'Aqueous Hobby Color|Gray Fs36270|H306|#6E7173'
+    'Aqueous Hobby Color|Gray FS36320|H307|#2B848C': 'Aqueous Hobby Color|Gray Fs36320|H307|#2B848C'
+    'Aqueous Hobby Color|Gray FS36375|H308|#46A0A9': 'Aqueous Hobby Color|Gray Fs36375|H308|#46A0A9'
+    'Aqueous Hobby Color|Green FS34079|H309|#0D4440': 'Aqueous Hobby Color|Green Fs34079|H309|#0D4440'
+    'Aqueous Hobby Color|Brown FS30219|H310|#494B3C': 'Aqueous Hobby Color|Brown Fs30219|H310|#494B3C'
+    'Aqueous Hobby Color|Gray FS36622|H311|#F8FBED': 'Aqueous Hobby Color|Gray Fs36622|H311|#F8FBED'
+    'Aqueous Hobby Color|Green FS34227|H312|#00804C': 'Aqueous Hobby Color|Green Fs34227|H312|#00804C'
+    'Aqueous Hobby Color|Yellow FS33531|H313|#EAC850': 'Aqueous Hobby Color|Yellow Fs33531|H313|#EAC850'
+    'Aqueous Hobby Color|Blue FS35622|H314|#E6F4F3': 'Aqueous Hobby Color|Blue Fs35622|H314|#E6F4F3'
+    'Aqueous Hobby Color|Gray FS16440|H315|#AEC2AE': 'Aqueous Hobby Color|Gray Fs16440|H315|#AEC2AE'
+    'Aqueous Hobby Color|White FS17875|H316|#FFFFFF': 'Aqueous Hobby Color|White Fs17875|H316|#FFFFFF'
+    'Aqueous Hobby Color|Gray FS36231|H317|#3E5C54': 'Aqueous Hobby Color|Gray Fs36231|H317|#3E5C54'
+    'Aqueous Hobby Color|Gray FS26440|H325|#AABBA4': 'Aqueous Hobby Color|Gray Fs26440|H325|#AABBA4'
+    'Aqueous Hobby Color|Blue FS15044|H326|#1F3134': 'Aqueous Hobby Color|Blue Fs15044 A|H326|#1F3134'
+    'Aqueous Hobby Color|Red FS11136|H327|#A22327': 'Aqueous Hobby Color|Red Fs11136 A|H327|#A22327'
+    'Aqueous Hobby Color|Blue FS15050|H328|#1E3042': 'Aqueous Hobby Color|Blue Fs15050 A|H328|#1E3042'
+    'Aqueous Hobby Color|Yellow FS13538|H329|#F6A800': 'Aqueous Hobby Color|Yellow Fs13538 A|H329|#F6A800'
+    'Aqueous Hobby Color|Dark Green BS381C/641|H330|#193737': 'Aqueous Hobby Color|Dark Green Bs381c/641 A|H330|#193737'
+    'Aqueous Hobby Color|Dark Seagray BS381C/638|H331|#0A3F43': 'Aqueous Hobby Color|Dark Seagray Bs381c/638 A|H331|#0A3F43'
+    'Aqueous Hobby Color|Light Aircraft Gray BS381C/627|H332|#5B918B': 'Aqueous Hobby Color|Light Aircraft Gray Bs381c/627 A|H332|#5B918B'
+    'Aqueous Hobby Color|Extra Dark Seagray BS381C/640|H333|#0C3E45': 'Aqueous Hobby Color|Extra Dark Seagray Bs381c/640 A|H333|#0C3E45'
+    'Aqueous Hobby Color|Barley Gray BS4800/18B21|H334|#4D919A': 'Aqueous Hobby Color|Barley Gray Bs4800/18b21 A|H334|#4D919A'
+    'Aqueous Hobby Color|Medium Seagray BS381C/637|H335|#365D55': 'Aqueous Hobby Color|Medium Seagray Bs381c/637 A|H335|#365D55'
+    'Aqueous Hobby Color|Hemp BS4800/10B21|H336|#4D8452': 'Aqueous Hobby Color|Hemp Bs4800/10b21 A|H336|#4D8452'
+    'Aqueous Hobby Color|Grayish Blue FS35237|H337|#006E5B': 'Aqueous Hobby Color|Grayish Blue Fs35237 A|H337|#006E5B'
+    'Aqueous Hobby Color|Light Gray FS36495|H338|#BECFC4': 'Aqueous Hobby Color|Light Gray Fs36495 A|H338|#BECFC4'
+    'Aqueous Hobby Color|Engine Gray FS16081|H339|#18373A': 'Aqueous Hobby Color|Engine Gray Fs16081 A|H339|#18373A'
+    'Aqueous Hobby Color|Field Green FS34097|H340|#074239': 'Aqueous Hobby Color|Field Green Fs34097 A|H340|#074239'
+    'Aqueous Hobby Color|Dark Gray|H401|#113C41': 'Aqueous Hobby Color|Dark Gray T|H401|#113C41'
+    'Aqueous Hobby Color|Green Brown|H402|#BF9D5A': 'Aqueous Hobby Color|Green Brown T|H402|#BF9D5A'
+    'Aqueous Hobby Color|Chocolate Brown|H406|#492F32': 'Aqueous Hobby Color|Chocolate Brown T|H406|#492F32'
+    'Aqueous Hobby Color|RLM66 Black Gray|H416|#1F1E1D': 'Aqueous Hobby Color|RLM66 Black Gray A|H416|#1F1E1D'
+    'Aqueous Hobby Color|RLM76 Light Blue|H417|#C6DEE4': 'Aqueous Hobby Color|RLM76 Light Blue A|H417|#C6DEE4'
+    'Aqueous Hobby Color|RLM78 Light Blue|H418|#78AEC6': 'Aqueous Hobby Color|RLM78 Light Blue A|H418|#78AEC6'
+    'Aqueous Hobby Color|RLM80 Olive Green|H420|#4C5635': 'Aqueous Hobby Color|RLM80 Olive Green A|H420|#4C5635'
+    'Aqueous Hobby Color|RLM81 Brown Violet|H421|#4B5649': 'Aqueous Hobby Color|RLM81 Brown Violet A|H421|#4B5649'
+    'Aqueous Hobby Color|RLM82 Light Green|H422|#407038': 'Aqueous Hobby Color|RLM82 Light Green A|H422|#407038'
+    'Aqueous Hobby Color|RLM83 Dark Green|H423|#15614E': 'Aqueous Hobby Color|RLM83 Dark Green A|H423|#15614E'
+    'Mr Color|IJA Green|16|#004D39': 'Mr Color|Ija Green|16|#004D39'
+    'Mr Color|RLM71 Dark Green|17|#595A4F': 'Mr Color|Rlm71 Dark Green|17|#595A4F'
+    'Mr Color|RLM70 Black Green|18|#233C50': 'Mr Color|Rlm70 Black Green|18|#233C50'
+    'Mr Color|RLM74 Gray Green|36|#053C3E': 'Mr Color|Rlm74 Gray Green|36|#053C3E'
+    'Mr Color|RLM75 Gray Violet|37|#485D56': 'Mr Color|Rlm75 Gray Violet|37|#485D56'
+    'Mr Color|RLM02 Gray|60|#9F9D89': 'Mr Color|Rlm02 Gray|60|#9F9D89'
+    'Mr Color|RLM04 Yellow|113|#F7AB00': 'Mr Color|Rlm04 Yellow|113|#F7AB00'
+    'Mr Color|RLM23 Red|114|#C8113D': 'Mr Color|Rlm23 Red|114|#C8113D'
+    'Mr Color|RLM65 Light Blue|115|#779AA8': 'Mr Color|Rlm65 Light Blue|115|#779AA8'
+    'Mr Color|RLM66 Black Gray|116|#3E3A39': 'Mr Color|Rlm66 Black Gray|116|#3E3A39'
+    'Mr Color|RLM76 Light Blue|117|#BFD5D4': 'Mr Color|Rlm76 Light Blue|117|#BFD5D4'
+    'Mr Color|RLM78 Light Blue|118|#81A7B6': 'Mr Color|Rlm78 Light Blue|118|#81A7B6'
+    'Mr Color|RLM79 Sand Yellow|119|#947054': 'Mr Color|Rlm79 Sand Yellow|119|#947054'
+    'Mr Color|RLM80 Olive Green|120|#003C2A': 'Mr Color|Rlm80 Olive Green|120|#003C2A'
+    'Mr Color|RLM81 Brown Violet|121|#595A4F': 'Mr Color|Rlm81 Brown Violet|121|#595A4F'
+    'Mr Color|RLM82 Light Green|122|#5D8352': 'Mr Color|Rlm82 Light Green|122|#5D8352'
+    'Mr Color|RLM83 Dark Green|123|#26544A': 'Mr Color|Rlm83 Dark Green|123|#26544A'
+    'Mr Color|Red Brown II|131|#501D11': 'Mr Color|Red Brown Ii|131|#501D11'
+    'Mr Color|Super White IV|156|#FFFFFF': 'Mr Color|Super White Iv|156|#FFFFFF'
+    'Mr Color|Gray FS36081|301|#253C45': 'Mr Color|Gray Fs36081|301|#253C45'
+    'Mr Color|Green FS34092|302|#265450': 'Mr Color|Green Fs34092|302|#265450'
+    'Mr Color|Green FS34102|303|#485D50': 'Mr Color|Green Fs34102|303|#485D50'
+    'Mr Color|Olive Drab FS34087|304|#373C34': 'Mr Color|Olive Drab Fs34087|304|#373C34'
+    'Mr Color|Gray FS36118|305|#406A68': 'Mr Color|Gray Fs36118|305|#406A68'
+    'Mr Color|Gray FS36270|306|#688887': 'Mr Color|Gray Fs36270|306|#688887'
+    'Mr Color|Gray FS36320|307|#68888F': 'Mr Color|Gray Fs36320|307|#68888F'
+    'Mr Color|Gray FS36375|308|#809E9F': 'Mr Color|Gray Fs36375|308|#809E9F'
+    'Mr Color|Green FS34079|309|#265450': 'Mr Color|Green Fs34079|309|#265450'
+    'Mr Color|Brown FS30219|310|#72624E': 'Mr Color|Brown Fs30219|310|#72624E'
+    'Mr Color|Gray FS36622|311|#EBECD5': 'Mr Color|Gray Fs36622|311|#EBECD5'
+    'Mr Color|Green FS34227|312|#2D845D': 'Mr Color|Green Fs34227|312|#2D845D'
+    'Mr Color|Yellow FS33531|313|#E8C689': 'Mr Color|Yellow Fs33531|313|#E8C689'
+    'Mr Color|Blue FS35622|314|#EBF5EC': 'Mr Color|Blue Fs35622|314|#EBF5EC'
+    'Mr Color|Gray FS16440|315|#9BADA4': 'Mr Color|Gray Fs16440|315|#9BADA4'
+    'Mr Color|White FS17875|316|#FFFFFF': 'Mr Color|White Fs17875|316|#FFFFFF'
+    'Mr Color|Gray FS36231|317|#6D796A': 'Mr Color|Gray Fs36231|317|#6D796A'
+    'Mr Color|Phthalo Cyanine Blue|322|#193451': 'Mr Color|Phthalo Cyanne Blue|322|#193451'
+    'Mr Color|Gray FS26440|325|#A7B1A4': 'Mr Color|Gray Fs26440|325|#A7B1A4'
+    'Mr Color|Blue FS15044|326|#1E3046': 'Mr Color|Blue Fs15044|326|#1E3046'
+    'Mr Color|Red FS11136|327|#9E2328': 'Mr Color|Red Fs11136|327|#9E2328'
+    'Mr Color|Blue FS15050|328|#193451': 'Mr Color|Blue Fs15050|328|#193451'
+    'Mr Color|Yellow FS13538|329|#F5A200': 'Mr Color|Yellow Fs13538|329|#F5A200'
+    'Mr Color|Dark Green BS381C/641|330|#304847': 'Mr Color|Dark Green Bs381c/641|330|#304847'
+    'Mr Color|Dark Seagray BS381C 638|331|#4A565A': 'Mr Color|Dark Seagray Bs381c 638|331|#4A565A'
+    'Mr Color|Light Aircraft Gray BS381C 627|332|#9DA399': 'Mr Color|Lightircraft Gray Bs381c 627|332|#9DA399'
+    'Mr Color|Extra Dark Seagray BS381C 640|333|#194751': 'Mr Color|Extra Dark Seagray Bs381c 640|333|#194751'
+    'Mr Color|Barley Gray BS4800/18B21|334|#829693': 'Mr Color|Barley Gray Bs4800/18b21|334|#829693'
+    'Mr Color|Medium Seagray BS381C 637|335|#5E7678': 'Mr Color|Medium Seagray Bs381c 637|335|#5E7678'
+    'Mr Color|Hemp BS4800/10B21|336|#698E6A': 'Mr Color|Hemp Bs4800/10b21|336|#698E6A'
+    'Mr Color|Grayish Blue FS35237|337|#3A7179': 'Mr Color|Grayish Blue Fs35237|337|#3A7179'
+    'Mr Color|Light Gray FS36495|338|#BEC3C4': 'Mr Color|Light Gray Fs36495|338|#BEC3C4'
+    'Mr Color|Engine Gray FS16081|339|#194751': 'Mr Color|Engine Gray Fs16081|339|#194751'
+    'Mr Color|Field Green FS34097|340|#28543C': 'Mr Color|Field Green Fs34097|340|#28543C'
+    'Mr Color|Zinc-chromate Type I FS34151|351|#787845': 'Mr Color|Zinc-chromate Type I Fs34151|351|#787845'
+    'Mr Color|Chromate Yellow Primer FS33481|352|#BAA310': 'Mr Color|Chromate Yellow Primer Fs33481|352|#BAA310'
+    'Mr Color|Dark Green BS641|361|#3A3F34': 'Mr Color|Dark Green Bs641|361|#3A3F34'
+    'Mr Color|Medium Seagray BS637|363|#81939A': 'Mr Color|Medium Seagray Bs637|363|#81939A'
+    'Mr Color|Aircraft Gray Green BS283|364|#68825D': 'Mr Color|Aircraft Gray Green Bs283|364|#68825D'
+    'Mr Color|Gloss Seablue FS15042|365|#00001C': 'Mr Color|Gloss Seablue Fs151042|365|#00001C'
+    'Mr Color|Intermediate Blue FS35164|366|#5E788B': 'Mr Color|Intermediate Blue Fs35164|366|#5E788B'
+    'Mr Color|Blue Gray FS35189|367|#70929A': 'Mr Color|Blue Gray Fs35189|367|#70929A'
+    'Mr Color|Sky BS381C/210|368|#ACBE99': 'Mr Color|Sky Bs381c/210|368|#ACBE99'
+    'Mr Color|Dark Earth BS381C/450|369|#605132': 'Mr Color|Dark Earth Bs381c/450|369|#605132'
+    'Mr Color|JASDF Shallow Ocean Blue|374|#5081AA': 'Mr Color|Jasdf Shallow Ocean Blue|374|#5081AA'
+    'Mr Color|JASDF Deep Ocean Blue|375|#252B45': 'Mr Color|Jasdf Deep Ocean Blue|375|#252B45'
+    'Mr Color|JASDF Radome Gray|376|#C0CAC6': 'Mr Color|Jasdf Radome Gray|376|#C0CAC6'
+    'Mr Color|Red (IJN Aircraft Marking)|385|#B6000D': 'Mr Color|Red (IJNircraftmarking)|385|#B6000D'
+    'Mr Color|Russian Aircraft Blue II|393|#000001': 'Mr Color|Russianircraft Blueii|393|#000001'
+    'Mr Color|Russian Green "4BO"|511|#455D2F': 'Mr Color|Russian Green "4bo"|511|#455D2F'
+    'Mr Color|Russian Green "4BO" 1947|512|#5A602F': 'Mr Color|Russian Green "4bo" 1947|512|#5A602F'
+    'Mr Color|IDF Gray 1 (-1981 Sinai)|528|#C9B384': 'Mr Color|IDF Grau 1 (-1981 Shinai)|528|#C9B384'
+    'Mr Color|IDF Gray 2 (-1981 Golan)|529|#877E69': 'Mr Color|IDF Gray2 (-1981 Golan)|529|#877E69'
+    'Mr Color|IDF Gray 3 (Modern)|530|#7C7358': 'Mr Color|IDF Gray3 (Modern)|530|#7C7358'
+    'Mr Color|IJN Type21 Camouflage Color|604|#527D3F': 'Mr Color|IJN Type21 Camoflage Color|604|#527D3F'
+    'Mr Color|IJN Type22 Camouflage Color|605|#85AF6C': 'Mr Color|IJN Type22 Camoflage Color|605|#85AF6C'
+    'Mr Color Spray|Japanese Naval Arsenal Color Kure|SJ01|#6C7B83': 'Mr Color Spray|Japanese Navalrsenal Color Kure|SJ01|#6C7B83'
+    'Mr Color Spray|Japanese Naval Arsenal Color Sasebo|SJ02|#514F4F': 'Mr Color Spray|Japanese Navalrsenal Color Sasebo|SJ02|#514F4F'
+    'Mr Color Spray|IJA Green|SP16|#004D39': 'Mr Color Spray|Ija Green|SP16|#004D39'
   monument-pro-acryl:
     # Paired with the `colourless: true` assertions in this brand's section below. Clearing a
     # stand-in hex MOVES the identity (`set|name|productCode|hex`), so without these the
@@ -2745,6 +2917,446 @@ mr-hobby:
   # #DCDDDD is the grey of a matt swatch, not a colour. Paired alias in `aliases:` above.
   Super Smooth Clear|Mr Color GX:
     colourless: true   # cleared #DCDDDD
+
+  # --- the Gundam colours were one name out of step (2026-12-23) ------------------------------
+  # Upstream's first row in each range has no name, and every name below it moved up into the row
+  # before, so `MS White` stood on MS Blue's code, colour and barcode. The maker's colour lists, the
+  # store's titles and the colours themselves all agree on the order. The record keeps its id and its
+  # name, which is what people know it by, and gets that name's code, colour and barcode; what the
+  # blank row held (MS White) is UG1 and SG1. The one name left over at the end of the spray range,
+  # `RX-78 Yellow`, is no spray: it is UG21, the jar whose name the other range had lost.
+  'RX-78 Yellow|Gundam Color Spray':
+    set: Gundam Color for Builders
+    productCode: UG21
+    hex: '#F9B700'
+    ean: '4973028736182'
+    volumeMl: 10
+    packaging: jar
+  'MS White|Gundam Color Spray':
+    productCode: SG1
+    hex: '#F1F7FA'
+    ean: '4973028935011'
+  'MS Blue|Gundam Color Spray':
+    productCode: SG2
+    hex: '#00489B'
+    ean: '4973028935028'
+  'MS Yellow|Gundam Color Spray':
+    productCode: SG3
+    hex: '#FAC000'
+    ean: '4973028935035'
+  'MS Red|Gundam Color Spray':
+    productCode: SG4
+    hex: '#C92220'
+    ean: '4973028935042'
+  'U.N.T''.s MS Gray|Gundam Color Spray':
+    name: 'U.N.T.''s MS Gray'
+    productCode: SG5
+    hex: '#323232'
+    ean: '4973028935059'
+  'MS Green|Gundam Color Spray':
+    productCode: SG6
+    hex: '#8EAF8C'
+    ean: '4973028935066'
+  'MS Deep Green|Gundam Color Spray':
+    productCode: SG7
+    hex: '#426A4E'
+    ean: '4973028935073'
+  'MS Purple|Gundam Color Spray':
+    productCode: SG8
+    hex: '#A688BD'
+    ean: '4973028935080'
+  'Zeon''s MS Gray|Gundam Color Spray':
+    productCode: SG9
+    hex: '#585B69'
+    ean: '4973028935097'
+  'MS Char''s Pink|Gundam Color Spray':
+    productCode: SG10
+    hex: '#DD6B69'
+    ean: '4973028935103'
+  'MS Char''s Red|Gundam Color Spray':
+    productCode: SG11
+    hex: '#862544'
+    ean: '4973028935110'
+  'MS Sazabi Red|Gundam Color Spray':
+    productCode: SG12
+    hex: '#D0121B'
+    ean: '4973028935127'
+  'A.E.U.G''.s MS Blue|Gundam Color Spray':
+    name: 'A.E.U.G.''s MS Blue'
+    productCode: SG13
+    hex: '#003E97'
+    ean: '4973028935134'
+  'MS Light Blue|Gundam Color Spray':
+    productCode: SG14
+    hex: '#427BBF'
+    ean: '4973028033861'
+  'MS Titans Blue 2|Gundam Color for Builders':
+    set: Mr Color Gundam Color
+    productCode: UG17
+    hex: '#020758'
+    ean: '4973028112023'
+  'RX-78 White|Gundam Color for Builders':
+    productCode: UG18
+    hex: '#DEEFE0'
+    ean: '4973028736151'
+  'RX-78 Blue|Gundam Color for Builders':
+    productCode: UG19
+    hex: '#0098D6'
+    ean: '4973028736168'
+  'RX-78 Red|Gundam Color for Builders':
+    productCode: UG20
+    hex: '#E72D1C'
+    ean: '4973028736175'
+  'MS White|Mr Color Gundam Color':
+    productCode: UG1
+    hex: '#F1F7FA'
+    ean: '4973028935653'
+  'MS Blue|Mr Color Gundam Color':
+    productCode: UG2
+    hex: '#00489B'
+    ean: '4973028935660'
+  'MS Yellow|Mr Color Gundam Color':
+    productCode: UG3
+    hex: '#FAC000'
+    ean: '4973028935677'
+  'MS Red|Mr Color Gundam Color':
+    productCode: UG4
+    hex: '#C92220'
+    ean: '4973028935684'
+  'U.N.T''.s MS Gray|Mr Color Gundam Color':
+    name: 'U.N.T.''s MS Gray'
+    productCode: UG5
+    hex: '#323232'
+    ean: '4973028935691'
+  'MS Green|Mr Color Gundam Color':
+    productCode: UG6
+    hex: '#8EAF8C'
+    ean: '4973028935707'
+  'MS Deep Green|Mr Color Gundam Color':
+    productCode: UG7
+    hex: '#426A4E'
+    ean: '4973028935714'
+  'MS Purple|Mr Color Gundam Color':
+    productCode: UG8
+    hex: '#A688BD'
+    ean: '4973028935721'
+  'Zeon''s MS Gray|Mr Color Gundam Color':
+    productCode: UG9
+    hex: '#585B69'
+    ean: '4973028935738'
+  'MS Char''s Pink|Mr Color Gundam Color':
+    productCode: UG10
+    hex: '#DD6B69'
+    ean: '4973028935745'
+  'MS Char''s Red|Mr Color Gundam Color':
+    productCode: UG11
+    hex: '#862544'
+    ean: '4973028935752'
+  'MS Sazabi Red|Mr Color Gundam Color':
+    productCode: UG12
+    hex: '#D0121B'
+    ean: '4973028935769'
+  'A.E.U.G''.s MS Blue|Mr Color Gundam Color':
+    name: 'A.E.U.G.''s MS Blue'
+    productCode: UG13
+    hex: '#003E97'
+    ean: '4973028935776'
+  'MS Light Blue|Mr Color Gundam Color':
+    productCode: UG14
+    hex: '#427BBF'
+    ean: '4973028033847'
+  'MS Phantom Gray|Mr Color Gundam Color':
+    productCode: UG15
+    hex: '#000011'
+    ean: '4973028033854'
+  'MS Titans Blue 1|Mr Color Gundam Color':
+    productCode: UG16
+    hex: '#080118'
+    ean: '4973028112016'
+
+  # --- codes and a colour the maker's list corrects (2026-12-23) ------------------------------
+  # The Lascivus skin colours are CL01 to CL05. Upstream files them under SM211 to SM215, and SM211
+  # and SM212 are real Super Metallic paints, whose barcodes these two had. CL03 to CL05 are 10 ml.
+  # IJN Gray (Mitsubishi) was published as black; the colour is its Acrysion twin's, N61.
+  'IJN Gray (Mitsubishi)|Mr Color':
+    hex: '#A6BBC7'
+  'White Peach|Mr Color Lascivus':
+    productCode: CL01
+    ean: '4973028736885'
+  'Cocoa Milk|Mr Color Lascivus':
+    productCode: CL02
+    ean: '4973028736892'
+  'Clear Pale Red|Mr Color Lascivus':
+    productCode: CL03
+    ean: '4973028719901'
+    volumeMl: 10
+  'Clear Pale Orange|Mr Color Lascivus':
+    productCode: CL04
+    ean: '4973028719918'
+    volumeMl: 10
+  'Clear Pale Brown|Mr Color Lascivus':
+    productCode: CL05
+    ean: '4973028719925'
+    volumeMl: 10
+
+  # --- names (2026-12-23) ---------------------------------------------------------------------
+  # Upstream lost letters (`Lightircraft`), lowered the capitals of standards (`Fs`, `Rlm`) and kept
+  # the A and T the maker's list prints beside a name to say aircraft or tank. Three are the maker's
+  # own misprints: FS numbers have five digits, `Camoflage`, `Cyanne`.
+  'Ija Green|Acrysion':
+    name: 'IJA Green'
+  'Darkgray (1)|Acrysion':
+    name: 'Dark Gray (1)'
+  'Darkgray (2)|Acrysion':
+    name: 'Dark Gray (2)'
+  'Ija Green|Aqueous Hobby Color':
+    name: 'IJA Green'
+  'Ija Gray|Aqueous Hobby Color':
+    name: 'IJA Gray'
+  'Glear Green|Aqueous Hobby Color':
+    name: 'Clear Green'
+  'Gray Fs36081|Aqueous Hobby Color':
+    name: 'Gray FS36081'
+  'Green Fs34092|Aqueous Hobby Color':
+    name: 'Green FS34092'
+  'Green Fs34102|Aqueous Hobby Color':
+    name: 'Green FS34102'
+  'Olive Drab Fs34087|Aqueous Hobby Color':
+    name: 'Olive Drab FS34087'
+  'Gray Fs36118|Aqueous Hobby Color':
+    name: 'Gray FS36118'
+  'Gray Fs36270|Aqueous Hobby Color':
+    name: 'Gray FS36270'
+  'Gray Fs36320|Aqueous Hobby Color':
+    name: 'Gray FS36320'
+  'Gray Fs36375|Aqueous Hobby Color':
+    name: 'Gray FS36375'
+  'Green Fs34079|Aqueous Hobby Color':
+    name: 'Green FS34079'
+  'Brown Fs30219|Aqueous Hobby Color':
+    name: 'Brown FS30219'
+  'Gray Fs36622|Aqueous Hobby Color':
+    name: 'Gray FS36622'
+  'Green Fs34227|Aqueous Hobby Color':
+    name: 'Green FS34227'
+  'Yellow Fs33531|Aqueous Hobby Color':
+    name: 'Yellow FS33531'
+  'Blue Fs35622|Aqueous Hobby Color':
+    name: 'Blue FS35622'
+  'Gray Fs16440|Aqueous Hobby Color':
+    name: 'Gray FS16440'
+  'White Fs17875|Aqueous Hobby Color':
+    name: 'White FS17875'
+  'Gray Fs36231|Aqueous Hobby Color':
+    name: 'Gray FS36231'
+  'Gray Fs26440|Aqueous Hobby Color':
+    name: 'Gray FS26440'
+  'Blue Fs15044 A|Aqueous Hobby Color':
+    name: 'Blue FS15044'
+  'Red Fs11136 A|Aqueous Hobby Color':
+    name: 'Red FS11136'
+  'Blue Fs15050 A|Aqueous Hobby Color':
+    name: 'Blue FS15050'
+  'Yellow Fs13538 A|Aqueous Hobby Color':
+    name: 'Yellow FS13538'
+  'Dark Green Bs381c/641 A|Aqueous Hobby Color':
+    name: 'Dark Green BS381C/641'
+  'Dark Seagray Bs381c/638 A|Aqueous Hobby Color':
+    name: 'Dark Seagray BS381C/638'
+  'Light Aircraft Gray Bs381c/627 A|Aqueous Hobby Color':
+    name: 'Light Aircraft Gray BS381C/627'
+  'Extra Dark Seagray Bs381c/640 A|Aqueous Hobby Color':
+    name: 'Extra Dark Seagray BS381C/640'
+  'Barley Gray Bs4800/18b21 A|Aqueous Hobby Color':
+    name: 'Barley Gray BS4800/18B21'
+  'Medium Seagray Bs381c/637 A|Aqueous Hobby Color':
+    name: 'Medium Seagray BS381C/637'
+  'Hemp Bs4800/10b21 A|Aqueous Hobby Color':
+    name: 'Hemp BS4800/10B21'
+  'Grayish Blue Fs35237 A|Aqueous Hobby Color':
+    name: 'Grayish Blue FS35237'
+  'Light Gray Fs36495 A|Aqueous Hobby Color':
+    name: 'Light Gray FS36495'
+  'Engine Gray Fs16081 A|Aqueous Hobby Color':
+    name: 'Engine Gray FS16081'
+  'Field Green Fs34097 A|Aqueous Hobby Color':
+    name: 'Field Green FS34097'
+  'Dark Gray T|Aqueous Hobby Color':
+    name: 'Dark Gray'
+  'Green Brown T|Aqueous Hobby Color':
+    name: 'Green Brown'
+  'Chocolate Brown T|Aqueous Hobby Color':
+    name: 'Chocolate Brown'
+  'RLM66 Black Gray A|Aqueous Hobby Color':
+    name: 'RLM66 Black Gray'
+  'RLM76 Light Blue A|Aqueous Hobby Color':
+    name: 'RLM76 Light Blue'
+  'RLM78 Light Blue A|Aqueous Hobby Color':
+    name: 'RLM78 Light Blue'
+  'RLM80 Olive Green A|Aqueous Hobby Color':
+    name: 'RLM80 Olive Green'
+  'RLM81 Brown Violet A|Aqueous Hobby Color':
+    name: 'RLM81 Brown Violet'
+  'RLM82 Light Green A|Aqueous Hobby Color':
+    name: 'RLM82 Light Green'
+  'RLM83 Dark Green A|Aqueous Hobby Color':
+    name: 'RLM83 Dark Green'
+  'Ija Green|Mr Color':
+    name: 'IJA Green'
+  'Rlm71 Dark Green|Mr Color':
+    name: 'RLM71 Dark Green'
+  'Rlm70 Black Green|Mr Color':
+    name: 'RLM70 Black Green'
+  'Rlm74 Gray Green|Mr Color':
+    name: 'RLM74 Gray Green'
+  'Rlm75 Gray Violet|Mr Color':
+    name: 'RLM75 Gray Violet'
+  'Rlm02 Gray|Mr Color':
+    name: 'RLM02 Gray'
+  'Rlm04 Yellow|Mr Color':
+    name: 'RLM04 Yellow'
+  'Rlm23 Red|Mr Color':
+    name: 'RLM23 Red'
+  'Rlm65 Light Blue|Mr Color':
+    name: 'RLM65 Light Blue'
+  'Rlm66 Black Gray|Mr Color':
+    name: 'RLM66 Black Gray'
+  'Rlm76 Light Blue|Mr Color':
+    name: 'RLM76 Light Blue'
+  'Rlm78 Light Blue|Mr Color':
+    name: 'RLM78 Light Blue'
+  'Rlm79 Sand Yellow|Mr Color':
+    name: 'RLM79 Sand Yellow'
+  'Rlm80 Olive Green|Mr Color':
+    name: 'RLM80 Olive Green'
+  'Rlm81 Brown Violet|Mr Color':
+    name: 'RLM81 Brown Violet'
+  'Rlm82 Light Green|Mr Color':
+    name: 'RLM82 Light Green'
+  'Rlm83 Dark Green|Mr Color':
+    name: 'RLM83 Dark Green'
+  'Red Brown Ii|Mr Color':
+    name: 'Red Brown II'
+  'Super White Iv|Mr Color':
+    name: 'Super White IV'
+  'Gray Fs36081|Mr Color':
+    name: 'Gray FS36081'
+  'Green Fs34092|Mr Color':
+    name: 'Green FS34092'
+  'Green Fs34102|Mr Color':
+    name: 'Green FS34102'
+  'Olive Drab Fs34087|Mr Color':
+    name: 'Olive Drab FS34087'
+  'Gray Fs36118|Mr Color':
+    name: 'Gray FS36118'
+  'Gray Fs36270|Mr Color':
+    name: 'Gray FS36270'
+  'Gray Fs36320|Mr Color':
+    name: 'Gray FS36320'
+  'Gray Fs36375|Mr Color':
+    name: 'Gray FS36375'
+  'Green Fs34079|Mr Color':
+    name: 'Green FS34079'
+  'Brown Fs30219|Mr Color':
+    name: 'Brown FS30219'
+  'Gray Fs36622|Mr Color':
+    name: 'Gray FS36622'
+  'Green Fs34227|Mr Color':
+    name: 'Green FS34227'
+  'Yellow Fs33531|Mr Color':
+    name: 'Yellow FS33531'
+  'Blue Fs35622|Mr Color':
+    name: 'Blue FS35622'
+  'Gray Fs16440|Mr Color':
+    name: 'Gray FS16440'
+  'White Fs17875|Mr Color':
+    name: 'White FS17875'
+  'Gray Fs36231|Mr Color':
+    name: 'Gray FS36231'
+  'Phthalo Cyanne Blue|Mr Color':
+    name: 'Phthalo Cyanine Blue'
+  'Gray Fs26440|Mr Color':
+    name: 'Gray FS26440'
+  'Blue Fs15044|Mr Color':
+    name: 'Blue FS15044'
+  'Red Fs11136|Mr Color':
+    name: 'Red FS11136'
+  'Blue Fs15050|Mr Color':
+    name: 'Blue FS15050'
+  'Yellow Fs13538|Mr Color':
+    name: 'Yellow FS13538'
+  'Dark Green Bs381c/641|Mr Color':
+    name: 'Dark Green BS381C/641'
+  'Dark Seagray Bs381c 638|Mr Color':
+    name: 'Dark Seagray BS381C 638'
+  'Lightircraft Gray Bs381c 627|Mr Color':
+    name: 'Light Aircraft Gray BS381C 627'
+  'Extra Dark Seagray Bs381c 640|Mr Color':
+    name: 'Extra Dark Seagray BS381C 640'
+  'Barley Gray Bs4800/18b21|Mr Color':
+    name: 'Barley Gray BS4800/18B21'
+  'Medium Seagray Bs381c 637|Mr Color':
+    name: 'Medium Seagray BS381C 637'
+  'Hemp Bs4800/10b21|Mr Color':
+    name: 'Hemp BS4800/10B21'
+  'Grayish Blue Fs35237|Mr Color':
+    name: 'Grayish Blue FS35237'
+  'Light Gray Fs36495|Mr Color':
+    name: 'Light Gray FS36495'
+  'Engine Gray Fs16081|Mr Color':
+    name: 'Engine Gray FS16081'
+  'Field Green Fs34097|Mr Color':
+    name: 'Field Green FS34097'
+  'Zinc-chromate Type I Fs34151|Mr Color':
+    name: 'Zinc-chromate Type I FS34151'
+  'Chromate Yellow Primer Fs33481|Mr Color':
+    name: 'Chromate Yellow Primer FS33481'
+  'Dark Green Bs641|Mr Color':
+    name: 'Dark Green BS641'
+  'Medium Seagray Bs637|Mr Color':
+    name: 'Medium Seagray BS637'
+  'Aircraft Gray Green Bs283|Mr Color':
+    name: 'Aircraft Gray Green BS283'
+  'Gloss Seablue Fs151042|Mr Color':
+    name: 'Gloss Seablue FS15042'
+  'Intermediate Blue Fs35164|Mr Color':
+    name: 'Intermediate Blue FS35164'
+  'Blue Gray Fs35189|Mr Color':
+    name: 'Blue Gray FS35189'
+  'Sky Bs381c/210|Mr Color':
+    name: 'Sky BS381C/210'
+  'Dark Earth Bs381c/450|Mr Color':
+    name: 'Dark Earth BS381C/450'
+  'Jasdf Shallow Ocean Blue|Mr Color':
+    name: 'JASDF Shallow Ocean Blue'
+  'Jasdf Deep Ocean Blue|Mr Color':
+    name: 'JASDF Deep Ocean Blue'
+  'Jasdf Radome Gray|Mr Color':
+    name: 'JASDF Radome Gray'
+  'Red (IJNircraftmarking)|Mr Color':
+    name: 'Red (IJN Aircraft Marking)'
+  'Russianircraft Blueii|Mr Color':
+    name: 'Russian Aircraft Blue II'
+  'Russian Green "4bo"|Mr Color':
+    name: 'Russian Green "4BO"'
+  'Russian Green "4bo" 1947|Mr Color':
+    name: 'Russian Green "4BO" 1947'
+  'IDF Grau 1 (-1981 Shinai)|Mr Color':
+    name: 'IDF Gray 1 (-1981 Sinai)'
+  'IDF Gray2 (-1981 Golan)|Mr Color':
+    name: 'IDF Gray 2 (-1981 Golan)'
+  'IDF Gray3 (Modern)|Mr Color':
+    name: 'IDF Gray 3 (Modern)'
+  'IJN Type21 Camoflage Color|Mr Color':
+    name: 'IJN Type21 Camouflage Color'
+  'IJN Type22 Camoflage Color|Mr Color':
+    name: 'IJN Type22 Camouflage Color'
+  'Japanese Navalrsenal Color Kure|Mr Color Spray':
+    name: 'Japanese Naval Arsenal Color Kure'
+  'Japanese Navalrsenal Color Sasebo|Mr Color Spray':
+    name: 'Japanese Naval Arsenal Color Sasebo'
+  'Ija Green|Mr Color Spray':
+    name: 'IJA Green'
 
 reaper:
   # --- colourless utility products (2026-08-13) ---

@@ -34,7 +34,7 @@ public static class PaintKinds
     {
         PaintDetails details = record.Details;
         string role = record.Role ?? RoleClassifier.Classify(brandSlug, details.Set, record.Name, record.ProductCode);
-        (string? type, bool? metallic) = stated.Of(record);
+        (string? type, bool? metallic, string? finish) = stated.Of(record);
         bool isMetallic = FinishClassifier.IsMetallic(brandSlug, details.Set, record.Name, role, metallic, details.ColourFamily);
         bool colourless = RoleClassifier.ColourlessRoles.Contains(role) && string.IsNullOrWhiteSpace(details.Hex);
         return record with
@@ -43,7 +43,7 @@ public static class PaintKinds
             Details = details with
             {
                 Type = PaintTypeClassifier.Classify(brandSlug, details.Set, record.Name, role, type, isMetallic),
-                Finish = FinishClassifier.Classify(brandSlug, details.Set, record.Name, isMetallic),
+                Finish = finish ?? FinishClassifier.Classify(brandSlug, details.Set, record.Name, isMetallic),
             },
         };
     }

@@ -98,4 +98,24 @@ public class PaintKindsTests
         string note = Assert.Single(PaintKinds.UnnamedRanges(archive));
         Assert.Equal("vallejo: range 'Matt Washes' has no type in RangeTypes; published as Wash", note);
     }
+
+    /// <summary>
+    /// A maker that prints the sheen beside every colour has said it all: its word wins over the rules,
+    /// and a metallic one also makes the paint a metallic. Without it Mr Hobby's paints have no finish,
+    /// because its colour ranges mix them.
+    /// </summary>
+    [Theory]
+    [InlineData("Satin", "Standard", "Satin")]
+    [InlineData("Metallic", "Standard", "Metallic")]
+    [InlineData(null, "Standard", null)]
+    public void AStatedFinish_IsTheRecordsFinish(string? stated, string type, string? finish)
+    {
+        BrandArchive archive = Archive("mr-hobby", Record("U.N.T.'s MS Gray", "Mr Color Gundam Color", "UG5"));
+        var harvest = new HarvestApplier.BrandHarvest
+        {
+            Enrich = new() { ["U.N.T.'s MS Gray|Mr Color Gundam Color|UG5"] = new() { Sku = "UG5", Finish = stated } },
+        };
+
+        Assert.Equal([("U.N.T.'s MS Gray", type, finish)], Kinds(archive, harvest));
+    }
 }

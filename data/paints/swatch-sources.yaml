@@ -1,5 +1,5 @@
 # Manufacturer colour-chart sources for swatch extraction (scripts/gen_paint_swatches.py).
-# Two chart kinds:
+# Three kinds of chart:
 # - default (pdf-chart): the code-label regex, the pages carrying the REAL chart (codes
 #   reappear in combination tables and indexes), and the sampling rectangle in PDF points
 #   relative to each code label's (x0, top) -- negative dy means the chip sits above the
@@ -9,6 +9,9 @@
 #   stops before logo-covered or unprinted trailing cells, skipCells punches mid-grid
 #   holes), and the per-cell sampling sub-region as cell fractions (dodges the printed
 #   code/name text).
+# - type: pdf-cells -- a PDF drawn as a table of cells: the chip's size in points, and the label is
+#   what is printed to its left. `barePrefix` names the pages that print bare numbers,
+#   and `badge` the colour of the NEW badge that covers a corner of some chips.
 # A pdf-chart may set `anchorNames: true` instead of `codePattern` when the chart labels its
 # chips with paint NAMES (a name is several words, so no word regex can see it). It then joins
 # through the catalog's own names inside `set`, which becomes REQUIRED -- see
@@ -347,6 +350,29 @@ scale75:
       y0: 0.86
       x1: 0.57
       y1: 0.92
+mr-hobby:
+  # The maker's own colour lists, the same two data/paints/lists/mr-hobby.yaml is read from.
+  # The download links given there redirect to these files.
+  # The English list comes first because the Japanese one, though newer, prints many greens and
+  # olives as brown: against the colours the archive already had (2026-12-23), its median distance
+  # is 28 in RGB, the English list's 15. So it only fills what the English list does not show.
+  # Left out are the pages of markers, tools and sets. The weathering paints are photographs there,
+  # and the primers have no chip.
+  charts:
+    - id: colour-list-en
+      type: pdf-cells
+      url: https://www.mr-hobby.com/uploads/catalogs/01KFWR0BFQHA6TGDVX1ZQM4TBG.pdf
+      pages: [0, 1, 2, 3, 4, 5, 6, 7, 9, 11, 12]
+      barePrefix: { 3: SP, 5: H, 7: N }
+      chip: { minWidth: 28, maxWidth: 46, minHeight: 18, maxHeight: 30 }
+      badge: '#EE1D23'
+    - id: colour-chart-2026
+      type: pdf-cells
+      url: https://www.mr-hobby.com/uploads/catalogs/01KSPS461YX0JD05FJ8HRWEPJD.pdf
+      pages: [0, 1, 3, 4, 5, 6, 7, 8, 11, 12, 19]
+      barePrefix: { 3: SP, 5: H, 7: N }
+      chip: { minWidth: 28, maxWidth: 46, minHeight: 18, maxHeight: 30 }
+      badge: '#EE1D23'
 p3:
   # FOUR charts across TWO ranges that must never be confused, so every one is set-scoped: the
   # relaunched `P3 Paints` and the original `Privateer Press Formula P3*`. A chart that spilled

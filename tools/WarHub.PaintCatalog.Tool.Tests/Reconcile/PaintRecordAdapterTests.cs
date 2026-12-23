@@ -428,4 +428,14 @@ public class PaintRecordAdapterTests
         Assert.Equal("pot", _a.Merge(R(vol: 12), R(vol: 18)).Details.Container);
         Assert.Null(_a.Merge(R(vol: 12), R(vol: 18)).Details.WeightG);
     }
+
+    /// <summary>
+    /// The identity does not see capitals, so a correction that only changes those is the same paint and
+    /// never comes as a rename: it has to arrive here. A different name never does.
+    /// </summary>
+    [Theory]
+    [InlineData("Blue Fs15044", "Blue FS15044", "Blue FS15044")]
+    [InlineData("Blue FS15044", "Navy", "Blue FS15044")]
+    public void Merge_TakesThisRunsSpelling_OfTheSameName(string archived, string fresh, string expected) =>
+        Assert.Equal(expected, _a.Merge(R(name: archived), R(name: fresh)).Name);
 }
