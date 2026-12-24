@@ -3,7 +3,7 @@
 
 The ledger keeps what a store published, word for word. Its slips of the keyboard and of its own
 software are no part of a name: tabs, doubled and invisible spaces, `&amp;`, and the quotation marks
-of the Windows character set, which arrive as control characters (`plain_name`). And five things a
+of the Windows character set, which arrive as control characters (`plain_name`). And six things a
 store publishes describe its listing and not the thing sold:
 
 A GIFT COPY. The free-gift app some Shopify stores run puts a second listing beside each product a
@@ -24,6 +24,9 @@ comes and goes while the product stays, and a product with no code takes its id 
 `DISCONTINUED` is the one note that says something about the product, so it is kept beside the
 title (`says_discontinued`); whose word that is, attributes.py decides.
 
+WHAT THE SHOP ADDS TO THE NAME: its article number after a dash (`Bolt Action Italian Infantry New -
+WGB-II-02`), and the words its descriptor lists (`titleAdds`).
+
 A DAMAGED COPY. Game Nerdz sells dented boxes under the product's own number with `-DING` after it
 (taxonomy.py takes that off) and `(Ding & Dent)` after the title. The price and the stock are the
 copy's, not the product's.
@@ -31,7 +34,7 @@ copy's, not the product's.
 import html
 import re
 import unicodedata
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 
 from warhub_acquisition.models.observation import Observation
 
@@ -65,6 +68,13 @@ def plain_name(name: str) -> str:
 def _plainly_named(row: Observation) -> Observation:
     name = plain_name(row.name)
     return row if name == row.name else row.model_copy(update={"name": name})
+
+
+def _without_additions(row: Observation, additions: Sequence[str]) -> Observation:
+    name = row.name.removesuffix(f" - {row.sku}")
+    for addition in additions:
+        name = re.sub(rf"(?:{addition})$", "", name).rstrip()
+    return row.model_copy(update={"name": name}) if name and name != row.name else row
 
 
 def is_gift_copy(key: str) -> bool:
@@ -111,10 +121,11 @@ def _gift_copy(row: Observation, original: Observation | None) -> Observation:
     )
 
 
-def as_products(rows: Mapping[str, Observation], kind: str) -> list[Observation]:
-    """One source's rows, keyed by observation key, with what is only about the listing removed."""
+def as_products(rows: Mapping[str, Observation], kind: str, additions: Sequence[str] = ()) -> list[Observation]:
+    """One source's rows, keyed by observation key, with what is only about the listing removed.
+    `additions` is the source's `titleAdds`."""
     products: list[Observation] = []
-    rows = {key: _plainly_named(row) for key, row in rows.items()}
+    rows = {key: _without_additions(_plainly_named(row), additions) for key, row in rows.items()}
     for key, row in rows.items():
         if is_gift_copy(key):
             row = _gift_copy(row, rows.get(key.removesuffix(_GIFT_COPY)))

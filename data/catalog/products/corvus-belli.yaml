@@ -10287,8 +10287,13 @@ products:
     sku: CVB281131-1038
     ean: '8436607711209'
     eanConfidence: confirmed
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - infinity
+    faction: ariadna
+    gameSystemsBasis: classified
+    settings:
+      - infinity-universe
+    settingsBasis: derived
     category: miniatures
     categoryBasis: mapped
     status: current
@@ -11582,8 +11587,13 @@ products:
     sku: CVB281242-1125
     ean: '8436607712763'
     eanConfidence: confirmed
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - infinity
+    faction: panoceania
+    gameSystemsBasis: classified
+    settings:
+      - infinity-universe
+    settingsBasis: derived
     category: miniatures
     categoryBasis: mapped
     status: current
@@ -11603,7 +11613,8 @@ products:
     sku: 281243-1128
     gameSystems:
       - infinity
-    gameSystemsBasis: code
+    faction: panoceania
+    gameSystemsBasis: classified
     settings:
       - infinity-universe
     settingsBasis: derived
@@ -11623,7 +11634,7 @@ products:
     sku: 281243-1131
     gameSystems:
       - infinity
-    gameSystemsBasis: code
+    gameSystemsBasis: classified
     settings:
       - infinity-universe
     settingsBasis: derived
@@ -17123,8 +17134,12 @@ products:
     sku: CVB281705-1126
     ean: '8436607712770'
     eanConfidence: provisional
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - infinity
+    gameSystemsBasis: classified
+    settings:
+      - infinity-universe
+    settingsBasis: derived
     category: miniatures
     categoryBasis: mapped
     status: current
@@ -19602,7 +19617,7 @@ products:
       - ret-gamenerdz:/infinity-n5-hardcover-ding-dent
       - ret-goblingaming:infinity-n5-lorebook
   - id: corvus-belli/288100
-    name: 'INFINITY AFTERMATH: Limited Edition'
+    name: 'Infinity Aftermath: Limited Edition'
     manufacturer: corvus-belli
     productCode: '288100'
     sku: '288100'

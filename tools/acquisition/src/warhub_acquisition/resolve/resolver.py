@@ -9,7 +9,7 @@ from warhub_acquisition.evidence.store import EvidenceStore
 from warhub_acquisition.models.catalog import CanonicalProduct, Overrides, RetainedEans
 from warhub_acquisition.models.descriptor import SourceDescriptor, SourceKinds, load_descriptors
 from warhub_acquisition.models.observation import Observation
-from warhub_acquisition.resolve import crossover, layout, listings
+from warhub_acquisition.resolve import crossover, layout, listings, spelling
 from warhub_acquisition.resolve.attributes import (
     apply_classification,
     apply_overrides,
@@ -247,7 +247,7 @@ def select_product_observations(
         if descriptor.catalog == "products":
             observations.extend(
                 filed_under_maker(row, descriptor, taxonomy)
-                for row in listings.as_products(source, descriptor.kind)
+                for row in listings.as_products(source, descriptor.kind, descriptor.titleAdds)
             )
             product_source_count += len(source)
             continue
@@ -307,6 +307,7 @@ def select_product_observations(
             role = crossover.role_for(observation.model_dump(), spec)
             hints = {**observation.hints, "category": stamp, **({"role": role} if role else {})}
             observations.append(observation.model_copy(update={"hints": hints}))
+    observations = spelling.respelled(observations, evidence, descriptors)
     return ProductObservations(observations, crossover_conflicts, product_source_count)
 
 
@@ -414,6 +415,7 @@ def resolve_catalog(paths: DataPaths) -> dict[str, list[CanonicalProduct]]:
     settings = Settings.load(paths.taxonomy)
     default_hints = {sid: d.defaultHints for sid, d in descriptors.items() if d.defaultHints}
     stale_fields = {sid: d.staleFields for sid, d in descriptors.items() if d.staleFields}
+    names_cut_at = {sid: d.namesCutAt for sid, d in descriptors.items() if d.namesCutAt}
 
     evidence = EvidenceStore(paths.evidence_products).load_all()
     unknown = set(evidence) - set(descriptors)
@@ -531,7 +533,7 @@ def resolve_catalog(paths: DataPaths) -> dict[str, list[CanonicalProduct]]:
         record = resolve_attributes(
             entity, members, kinds, ean, code, superseded=superseded, category_maps=category_maps,
             default_hints=default_hints, stale_fields=stale_fields,
-            member_codes=member_codes,
+            member_codes=member_codes, names_cut_at=names_cut_at,
         )
         # Stamped before apply_overrides so a hand override can still correct a link.
         record.supersededBy = superseded_by.get(entity)
@@ -553,7 +555,8 @@ def resolve_catalog(paths: DataPaths) -> dict[str, list[CanonicalProduct]]:
             record.additionalEans = sorted({*record.additionalEans, *keep})
         # EVIDENCE, THEN THE GUESS, THEN THE HUMAN. A classification only ever fills a hole the
         # sources left; an override always wins, because it is the one thing here a person wrote.
-        product = apply_classification(record, classifications)
+        titles = [] if code else [evidence[member.source_id][member.key].name for member in members]
+        product = apply_classification(record, classifications, titles=titles)
         product = apply_overrides(product, overrides)
         # AFTER overrides, so a hand-written `category:` in overrides.yaml is held to the same
         # vocabulary as a resolved one -- a typo there would otherwise mint an undeclared value

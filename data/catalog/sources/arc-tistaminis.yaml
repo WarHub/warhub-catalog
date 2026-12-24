@@ -56,3 +56,6 @@ contract:
     # carry an ean. 0.65 leaves real headroom for normal variance while still tripping on a
     # genuine JSON-LD-extraction regression (the class of bug this floor exists to catch).
     ean: 0.65
+# See ret-tistaminis.yaml.
+namesInCapitals: true
+titleAdds: ['\s+(?i:new)']
