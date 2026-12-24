@@ -33,7 +33,7 @@
       "properties": {
         "id": {
           "type": "string",
-          "description": "brand-slug/paint-slug, fully slugged and all-lowercase. STORED in the paint archive and published verbatim: once written, an id never changes and is never reused, so a record that is renamed, re-coded or re-coloured keeps it, and an id that leaves the catalog is retired rather than handed to another paint. A new paint whose name collides inside its brand is qualified by set (then product code, then hex) when it is minted; that suffix records how the id was first made, not a field to parse. NOTE this is STRICTER than product-catalog.json's id pattern, which preserves manufacturer casing -- the two grammars differ on purpose; see that schema.",
+          "description": "brand-slug/paint-slug, fully slugged and all-lowercase. STORED in the paint archive and published verbatim: once written, an id never changes and is never reused, so a record that is renamed, re-coded or re-coloured keeps it, and an id that leaves the catalog is retired rather than handed to another paint; where its record was folded into another one, that one lists it in `formerIds`. A new paint whose name collides inside its brand is qualified by set (then product code, then hex) when it is minted; that suffix records how the id was first made, not a field to parse. NOTE this is STRICTER than product-catalog.json's id pattern, which preserves manufacturer casing -- the two grammars differ on purpose; see that schema.",
           "pattern": "^[a-z0-9-]+/[a-z0-9-]+$"
         },
         "brand": { "type": "string" },
@@ -49,6 +49,12 @@
           "type": "array",
           "description": "Earlier names this same release was sold under. A name-only rename keeps the record and its id; the old spelling is listed here so a search by it still finds the paint.",
           "items": { "type": "string" },
+          "minItems": 1
+        },
+        "formerIds": {
+          "type": "array",
+          "description": "Ids that used to name this paint and are retired. The catalog had published the paint twice; the two records are one now, and it keeps this record's `id`. If you stored one of these ids, replace it with `id`.",
+          "items": { "type": "string", "pattern": "^[a-z0-9-]+/[a-z0-9-]+$" },
           "minItems": 1
         },
         "hex": { "type": "string", "pattern": "^#[0-9a-f]{6}$" },

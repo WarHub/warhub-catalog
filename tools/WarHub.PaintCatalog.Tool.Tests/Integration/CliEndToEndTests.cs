@@ -748,6 +748,27 @@ public class CliEndToEndTests
             BrandArchive archive = await Archive(outDir, "vallejo");
             Assert.Equal(["vallejo/flat-red"], archive.RetiredIds);
             Assert.Equal("vallejo/flat-red-game-color", archive.Paints.Single(p => p.Name == "Flat Red").Id);
+
+            // Once the file says which paint the retired id was, that paint lists it, and a paint the
+            // brand does not hold fails the run.
+            string retraction = await File.ReadAllTextAsync(overridesPath, TestContext.Current.CancellationToken);
+            await File.WriteAllTextAsync(overridesPath, retraction + """
+
+                formerIds:
+                  vallejo:
+                    vallejo/flat-red: vallejo/flat-red-game-color
+                """, TestContext.Current.CancellationToken);
+            Assert.Equal(0, await PaintCatalogApp.RunAsync(["--source", srcDir, "--output", outDir, "--overrides", overridesPath]));
+            archive = await Archive(outDir, "vallejo");
+            Assert.Equal(["vallejo/flat-red"], archive.Paints.Single(p => p.Name == "Flat Red").FormerIds);
+
+            await File.WriteAllTextAsync(overridesPath, retraction + """
+
+                formerIds:
+                  vallejo:
+                    vallejo/flat-red: vallejo/no-such-paint
+                """, TestContext.Current.CancellationToken);
+            Assert.NotEqual(0, await PaintCatalogApp.RunAsync(["--source", srcDir, "--output", outDir, "--overrides", overridesPath]));
         }
         finally
         {

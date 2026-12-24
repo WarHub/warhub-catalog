@@ -67,12 +67,14 @@ paints:
 ```
 
 A record leaves its archive only by an `overrides.yaml` `retract:`, or when two records fold into
-one, and its id then joins the brand file's `retiredIds`. Every record's `id` is assigned once
-(`Reconcile/PaintIdAssigner.cs`) and checked on every run: present, of its own brand, held by one
-record, and never a retired one (`Reconcile/IdInvariant.cs`). On a brand without a roster, a paint
-that stops appearing in three consecutive full runs becomes `status: suspected-discontinued` (the
-liveness ledger counts the misses), and reverts to `current` if it comes back; either way it keeps
-its `firstSeen` and its barcode. A GW brand's status comes from GW's evidence instead (below).
+one, and its id then joins the brand file's `retiredIds`. `formerIds:` in `overrides.yaml` says
+which paint the id was, and that paint's record lists it as `formerIds` (`Reconcile/FormerIds.cs`).
+Every record's `id` is assigned once (`Reconcile/PaintIdAssigner.cs`) and checked on every run:
+present, of its own brand, held by one record, and never a retired one
+(`Reconcile/IdInvariant.cs`). On a brand without a roster, a paint that stops appearing in three
+consecutive full runs becomes `status: suspected-discontinued` (the liveness ledger counts the
+misses), and reverts to `current` if it comes back; either way it keeps its `firstSeen` and its
+barcode. A GW brand's status comes from GW's evidence instead (below).
 `colourless: true` marks a medium or varnish: a record with no colour to match on, as opposed to one
 whose colour is merely unknown, which is what an empty hex means (`Models/PaintRecord.cs`).
 

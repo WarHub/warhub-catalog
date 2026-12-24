@@ -286,6 +286,8 @@ public sealed class PublishFixture : IDisposable
               lineage: gw:21-03
               formerNames:
               - Mephiston Red (2026)
+              formerIds:
+              - warhammer/mephiston-red-2026
               productCode: '99189950003'
               skus:
               - code: '56189950003'

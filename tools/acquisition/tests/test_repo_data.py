@@ -788,7 +788,7 @@ def test_every_alias_names_exactly_one_side_of_its_rename() -> None:
 
 
 #: Top-level keys of overrides.yaml that are not brand blocks.
-_OVERRIDE_SECTIONS = {"additions", "aliases", "retract"}
+_OVERRIDE_SECTIONS = {"additions", "adopt", "aliases", "formerIds", "retract"}
 
 
 def test_every_name_or_set_override_lands_as_a_rename_and_not_as_a_split() -> None:
@@ -897,6 +897,23 @@ def test_every_name_or_set_override_lands_as_a_rename_and_not_as_a_split() -> No
         "spelling -- a field override is matched with an ordinal dictionary, so this rewrites "
         f"nothing and reports nothing. {dead}"
     )
+
+
+def test_every_retired_paint_id_says_which_paint_it_was() -> None:
+    """A reader keeps a paint by its `id`, so an id that leaves has to lead somewhere: `formerIds:` in
+    overrides.yaml names the paint it was, or `~` where it named no paint. The paint tool checks the
+    entries that are there; only this test sees one that is missing, and an id also retires when the
+    tool folds two records into one, which nobody writes down."""
+    declared = (read_yaml(REPO_DATA / "paints" / "overrides.yaml") or {}).get("formerIds") or {}
+    missing, unwritten = [], []
+    for path in sorted((REPO_DATA / "paints" / "brands").glob("*.yaml")):
+        brand = read_yaml(path)
+        entries = declared.get(path.stem) or {}
+        held = {former: paint["id"] for paint in brand["paints"] for former in paint.get("formerIds") or []}
+        missing += [i for i in brand.get("retiredIds") or [] if i not in entries]
+        unwritten += [i for i, current in entries.items() if held.get(i) != current]
+    assert not missing, f"retired ids with no entry under `formerIds:` in overrides.yaml: {missing}"
+    assert not unwritten, f"`formerIds:` entries the brand files do not hold; run the paint tool: {unwritten}"
 
 
 def test_every_retract_key_names_exactly_one_committed_paint() -> None:

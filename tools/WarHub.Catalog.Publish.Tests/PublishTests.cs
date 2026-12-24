@@ -380,6 +380,7 @@ public sealed class PublishTests(PublishFixture fx) : IClassFixture<PublishFixtu
         Assert.Equal("gw-storefront", relabel.GetProperty("statusBasis").GetString());
         Assert.Equal("2026-03-06", relabel.GetProperty("introduced").GetString());
         Assert.Equal(["Mephiston Red (2026)"], relabel.GetProperty("formerNames").EnumerateArray().Select(e => e.GetString()));
+        Assert.Equal(["warhammer/mephiston-red-2026"], relabel.GetProperty("formerIds").EnumerateArray().Select(e => e.GetString()));
         Assert.Equal("Red", relabel.GetProperty("colourFamily").GetString());
         JsonElement[] skus = [.. relabel.GetProperty("skus").EnumerateArray()];
         Assert.Equal(["56189950003", "99189950003"], skus.Select(s => s.GetProperty("code").GetString()));
@@ -393,8 +394,8 @@ public sealed class PublishTests(PublishFixture fx) : IClassFixture<PublishFixtu
         // Each field sits beside the fact it qualifies.
         string[] keys = [.. relabel.EnumerateObject().Select(p => p.Name)];
         Assert.Equal(
-            ["id", "brand", "category", "role", "range", "name", "formerNames", "hex", "colourFamily", "volumeMl",
-             "container", "productCode", "skus", "status", "statusBasis", "introduced", "availability",
+            ["id", "brand", "category", "role", "range", "name", "formerNames", "formerIds", "hex", "colourFamily",
+             "volumeMl", "container", "productCode", "skus", "status", "statusBasis", "introduced", "availability",
              "supersedes", "lineage", "equivalents"],
             keys);
 
@@ -422,7 +423,7 @@ public sealed class PublishTests(PublishFixture fx) : IClassFixture<PublishFixtu
         // consumer of the 1.1 shape sees exactly what it saw before.
         JsonElement black = Doc("paints.json").GetProperty("paints").EnumerateArray()
             .Single(p => p.GetProperty("id").GetString() == "vallejo/black");
-        foreach (string key in new[] { "formerNames", "gradient", "colourFamily", "colourGroup", "tone", "skus",
+        foreach (string key in new[] { "formerNames", "formerIds", "gradient", "colourFamily", "colourGroup", "tone", "skus",
                      "statusBasis", "statusDate", "introduced", "lineage", "releaseKey" })
         {
             Assert.False(black.TryGetProperty(key, out _), $"vallejo/black publishes '{key}'");
