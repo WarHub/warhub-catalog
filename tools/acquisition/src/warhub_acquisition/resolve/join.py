@@ -333,6 +333,38 @@ def _own_number(
     return code if scanned in (None, code) else None
 
 
+def _short_numbers(
+    observations: list[Observation], codes: Mapping[str, str | None]
+) -> dict[tuple[str, str], dict[str, str]]:
+    """(manufacturer, short number) -> the codes the maker gives it to, each with the maker's name."""
+    numbers: dict[tuple[str, str], dict[str, str]] = {}
+    for observation in observations:
+        number, code = (observation.hints or {}).get(_SHORT_NUMBER), codes[observation.key]
+        if number and code and observation.manufacturer:
+            numbers.setdefault((observation.manufacturer, str(number).strip()), {})[code] = observation.name
+    return numbers
+
+
+def _short_number_code(
+    observation: Observation, taxonomy: Taxonomy, numbers: Mapping[tuple[str, str], Mapping[str, str]]
+) -> str | None:
+    """The code of the one product with the short number a listing gives (`Manufacturer.shortCode`).
+
+    A shop mistypes a number (`08-08` on a pot of Castellan Green), so the title has to agree with the
+    maker's name: half the words of the name are in it, a word GW cut short included."""
+    number = taxonomy.short_code(observation.manufacturer or "", observation.sku, observation.name)
+    named = numbers.get((observation.manufacturer or "", number or ""), {})
+    if len(named) != 1:
+        return None
+    ((code, name),) = named.items()
+    title, words = slugify(observation.name).split("-"), slugify(name).split("-")
+    said = [w for w in words if any(w == t or (len(w) > 3 and t.startswith(w)) for t in title)]
+    return code if 2 * len(said) >= len(words) else None
+
+
+_SHORT_NUMBER = "sscCode"
+
+
 def _hint_candidates(
     observation: Observation, taxonomy: Taxonomy, code_from_hint: Mapping[str, str]
 ) -> set[str]:
@@ -367,7 +399,8 @@ def _hint_codes(
 ) -> dict[str, str]:
     """Observation key -> the code taken from its listing. `codes` is what each row states itself,
     and a row that states a code never gets another. `_own_number` is asked before the tags, because it
-    is one number and not a list of words.
+    is one number and not a list of words, and the maker's short number after them, because it is not
+    the code itself.
 
     A SHELF IS NOT A CODE. A shop also tags its shelves, and a permissive `codePattern` reads
     `FLIEGERASSE` ("flying aces", 18 listings), `USA-K47` (12) and `DEAKTIVIERT` ("disabled") as
@@ -412,6 +445,7 @@ def _hint_codes(
     stated_eans: set[tuple[str, str]] = set()
     eans_of_code: dict[tuple[str, str], set[str]] = {}
     listing_eans: dict[tuple[str, str], set[str]] = {}
+    short_numbers = _short_numbers(observations, codes)
     for observation in observations:
         if not observation.manufacturer:
             continue
@@ -429,6 +463,9 @@ def _hint_codes(
             numbered.add(observation.key)
         elif found := _hint_candidates(observation, taxonomy, code_from_hint):
             candidates[observation.key] = found
+        elif short := _short_number_code(observation, taxonomy, short_numbers):
+            candidates[observation.key] = {short}
+            numbered.add(observation.key)
 
     listings_of_code: dict[tuple[str, str], set[tuple[str, str]]] = {}
     for observation in observations:
