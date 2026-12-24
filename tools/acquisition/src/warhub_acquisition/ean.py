@@ -1,4 +1,4 @@
-"""GTIN/EAN normalization and validation (EAN-13 and UPC-A)."""
+"""GTIN/EAN normalization and validation (EAN-13, UPC-A and EAN-8)."""
 
 
 def normalize_ean(raw: str | None) -> str | None:
@@ -11,14 +11,17 @@ def normalize_ean(raw: str | None) -> str | None:
         digits = "0" + digits  # UPC-A embeds into EAN-13 with a leading zero
     elif len(digits) == 14 and digits.startswith("0"):
         digits = digits[1:]  # a GTIN-14 of one single item is its EAN-13 behind a zero
-    if len(digits) != 13 or int(digits) == 0:
+    # An EAN-8 is a barcode for a small package, and stays eight digits. A shop's own eight-digit number
+    # would look the same, but every one in the evidence has a right check digit: 92, all Revell's (2026-12-24).
+    if len(digits) not in (8, 13) or int(digits) == 0:
         return None
     return digits
 
 
 def is_valid_ean(ean: str) -> bool:
-    if len(ean) != 13 or not ean.isdigit():
+    if len(ean) not in (8, 13) or not ean.isdigit():
         return False
+    ean = ean.zfill(13)
     total = sum(int(d) * (3 if i % 2 else 1) for i, d in enumerate(ean[:12]))
     return (10 - total % 10) % 10 == int(ean[12])
 

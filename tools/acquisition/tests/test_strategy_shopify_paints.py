@@ -422,3 +422,22 @@ def test_sizes_are_what_the_page_prints_and_only_when_asked_for() -> None:
     # "18 ml" and "18 ML" are one size; a multipack is another, and a percentage is none.
     assert black.hints["sizes"] == ["18 ml", "8 x 18 ml"]
     assert "sizes" not in wash.hints
+
+
+def test_a_store_without_types_is_read_by_article_number() -> None:
+    """Revell's shop: 303 of its paints and tools are on seven shelves, three more on none of them."""
+    from warhub_acquisition.acquire.client import PoliteClient
+
+    def listed(handle: str, sku: str) -> dict:
+        return {"handle": handle, "title": handle, "vendor": "Monument Hobbies", "product_type": "", "tags": [],
+                "updated_at": "2026-12-01T00:00:00Z", "variants": [{"id": 1, "sku": sku, "price": "2.99"}], "images": []}
+
+    rows = [listed("matt-black", "321089090"), listed("tiger-tank", "035039090"), listed("no-number", "")]
+    transport = httpx.MockTransport(lambda r: httpx.Response(
+        200, json={"products": rows if r.url.params.get("page", "1") == "1" else []}))
+    descriptor = monument_descriptor()
+    descriptor = descriptor.model_copy(update={"scope": {
+        "vendors": ["Monument Hobbies"], "includeCodes": r"3[246]\d{3}9\d{3}", "skipDetails": True}})
+    result = shopify_paints_strategy(descriptor, PoliteClient(descriptor.baseUrl, transport=transport, sleep=lambda s: None), {}, context())
+    assert [o.sku for o in result.observations] == ["321089090"]
+    assert result.stats["skipped_code"] == 2

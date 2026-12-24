@@ -1305,3 +1305,33 @@ ttcombat:
       set: Spray Primers
       skipCodes: [TTAP-005]
       region: { x0: 0.29, y0: 0.25, x1: 0.35, y1: 0.42 }
+revell:
+  # A ball of the paint stands beside each pot, lit from the upper left, and a can stands before a cloud of
+  # its paint. A matt ball is flat in its shaded half. A gloss one is so only beside the reflection, where 15
+  # colours of the community list agree within 4 of 255 (2026-12-24).
+  rps: 1
+  charts:
+    - { id: ball-email-gloss, type: item-image, useCatalogImages: true, set: Email Color - Gloss, rejectBackdrop: false,
+        region: { x0: 0.68, y0: 0.47, x1: 0.73, y1: 0.54 } }
+    - { id: ball-email-matt, type: item-image, useCatalogImages: true, set: Email Color - Matt, rejectBackdrop: false,
+        region: { x0: 0.70, y0: 0.48, x1: 0.80, y1: 0.60 } }
+    - { id: ball-email-metallic, type: item-image, useCatalogImages: true, set: Email Color - Metallic, rejectBackdrop: false,
+        region: { x0: 0.70, y0: 0.48, x1: 0.80, y1: 0.60 } }
+    - { id: ball-email-silk, type: item-image, useCatalogImages: true, set: Email Color - Silk, rejectBackdrop: false,
+        region: { x0: 0.70, y0: 0.48, x1: 0.80, y1: 0.60 } }
+    - { id: ball-aqua-gloss, type: item-image, useCatalogImages: true, set: Aqua Color - Gloss, rejectBackdrop: false,
+        region: { x0: 0.68, y0: 0.47, x1: 0.73, y1: 0.54 } }
+    - { id: ball-aqua-matt, type: item-image, useCatalogImages: true, set: Aqua Color - Matt, rejectBackdrop: false,
+        region: { x0: 0.70, y0: 0.48, x1: 0.80, y1: 0.60 } }
+    - { id: ball-aqua-metallic, type: item-image, useCatalogImages: true, set: Aqua Color - Metallic, rejectBackdrop: false,
+        region: { x0: 0.70, y0: 0.48, x1: 0.80, y1: 0.60 } }
+    - { id: ball-aqua-silk, type: item-image, useCatalogImages: true, set: Aqua Color - Silk, rejectBackdrop: false,
+        region: { x0: 0.70, y0: 0.48, x1: 0.80, y1: 0.60 } }
+    - { id: cloud-gloss, type: item-image, useCatalogImages: true, set: Spray Color - Gloss, rejectBackdrop: false,
+        region: { x0: 0.45, y0: 0.40, x1: 0.55, y1: 0.55 } }
+    - { id: cloud-matt, type: item-image, useCatalogImages: true, set: Spray Color - Matt, rejectBackdrop: false,
+        region: { x0: 0.45, y0: 0.40, x1: 0.55, y1: 0.55 } }
+    - { id: cloud-metallic, type: item-image, useCatalogImages: true, set: Spray Color - Metallic, rejectBackdrop: false,
+        region: { x0: 0.45, y0: 0.40, x1: 0.55, y1: 0.55 } }
+    - { id: cloud-silk, type: item-image, useCatalogImages: true, set: Spray Color - Silk, rejectBackdrop: false,
+        region: { x0: 0.45, y0: 0.40, x1: 0.55, y1: 0.55 } }

@@ -42,6 +42,8 @@ public static class BrandRegistry
         new("MR. Paint", "mr-paint", ArcturusFile: null),
         new("P3 (Privateer Press)", "p3", "P3.md"),
         new("Reaper", "reaper", "Reaper.md"),
+        // Not the Arcturus file, which has one of its three ranges: the maker's shop (data/paints/harvest).
+        new("Revell", "revell", ArcturusFile: null),
         new("Scale75", "scale75", "Scale75.md"),
         new("Tamiya", "tamiya", "Tamiya.md"),
         // No Arcturus file: the maker's shop lists the whole range (data/paints/harvest).

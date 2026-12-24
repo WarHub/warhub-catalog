@@ -131,6 +131,15 @@ public static partial class RoleClassifier
             _ => name == "Flat Base" ? Medium
                 : name == "HAVE Glass" || name.StartsWith("Super Clear ", StringComparison.Ordinal) ? Varnish : Colour,
         },
+        "revell" => name switch
+        {
+            "Aqua Color Basic" or "Basic Color" => Primer,
+            "Airbrush Clean" or "Aqua Color Clean" or "Painta Clean" or "Paint Remover" => Cleaner,
+            "Aqua Color Mix" or "Color Mix" or "Color Stop" or "Decal Soft" => Medium,
+            // The finisher is sprayed over a plain colour and gives it a metallic shimmer.
+            "Clear Gloss" or "Clear Matt" or "Spray Color Metallic Finisher" => Varnish,
+            _ => Colour,
+        },
         "tamiya" => set is "Primer" or "Primer Spray" ? Primer
             : set == "Diorama Texture Paint" ? Texture
             : name == "Chipping liquid" ? Medium : null,

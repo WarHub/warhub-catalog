@@ -155,6 +155,12 @@ public static partial class RangeTypes
         ("reaper", "Primer", ["Master Series Paints Core Colors Primer"]),
         ("reaper", "Wash", ["Master Series Paints Core Colors Wash"]),
 
+        ("revell", "Metallic", ["Aqua Color - Metallic", "Email Color - Metallic"]),
+        ("revell", "Spray", ["Spray Color - Gloss", "Spray Color - Matt", "Spray Color - Metallic", "Spray Color - Silk"]),
+        ("revell", "Standard", ["Aqua Color - Gloss", "Aqua Color - Matt", "Aqua Color - Silk", "Email Color - Gloss",
+            "Email Color - Matt", "Email Color - Silk"]),
+        ("revell", "Technical", ["Auxiliaries"]),
+
         ("scale75", "Standard", ["Artist Range", "Drop & Paint", "Fantasy & Games Range", "FX Range", "Scale Color Range",
             "Scalecolor Floww", "Scalecolor Games", "Warfront Range"]),
         ("scale75", "Contrast", ["Instant Colors Range"]),

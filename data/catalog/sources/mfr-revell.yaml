@@ -1,0 +1,45 @@
+id: mfr-revell
+kind: manufacturer
+makes: [revell]
+# Feeds the PAINT catalog: gen_paint_harvest.py projects these observations onto
+# data/paints/. Without this the product resolver publishes every paint a second time.
+catalog: paints
+strategy: shopify-paints
+baseUrl: https://revell.com
+scope:
+  currency: eur
+  vendors: [Revell]
+  # The shop gives no product type and its shelves miss some of its paint, but the article number says what
+  # a thing is. Its kits, puzzles and airbrushes with their spare parts are not read.
+  includeCodes: '(3[246]\d{3}|29(000|6\d\d)|38370|39(005|0[5-8]\d|5[56]\d|6\d\d|80\d))9\d{3}'
+  sizes: true
+politeness:
+  rps: 0.4
+contract:
+  minCount: 260
+  maxDropPct: 30
+  requiredFieldRates:
+    name: 1.0
+    sku: 1.0
+crossoverToProducts:
+  reason: >
+    The article number says what a row is: its first five digits, the other four being the shop's. 32, 34
+    and 36 are the three paints, whose sets have 2 or 34 next, or 0 next in Model Color; 390 and 396 are
+    tools, sets, glue, brushes and what goes with a paint. SET is in the name of 22 of the 27 boxes.
+    Measured 2026-12-24 on all rows.
+  category: paint-set
+  anyOf:
+    - codeMatches: '^(322\d\d|3234\d|3620\d|3907[1-5]|3908[78]|39066)'
+    - codeMatches: '^(29610|29621|3956[01]|39624)'  # sets of brushes, which have no role
+      category: hobby-auxiliary
+    - codeMatches: '^(3956[2-8]|396(19|4[1-8]|55))'
+      category: hobby-auxiliary
+      role: applicator
+    - codeMatches: '^(2960\d|3960\d|396(13|18))'  # glue and filler
+      category: hobby-auxiliary
+      role: build
+    - codeMatches: '^(29000|29619|29620|390(5[6-9]|6[2-578]|69|7[07]|8[56])|396(39|40|9[456])|38370)'
+      category: hobby-auxiliary
+      role: tool
+  noneOf:
+    - codeMatches: '^B'  # the shop's own bundles

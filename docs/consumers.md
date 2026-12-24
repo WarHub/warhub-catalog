@@ -11,8 +11,9 @@ changing a published field, an id or `schemaVersion`.
 | [Strecker-IT/armamentarium-box-data](https://github.com/Strecker-IT/armamentarium-box-data), box contents for an army list builder | `products.json` | `productCode` and `ean` of Games Workshop products; `gameSystems` by label; `category` equal to `miniatures`; `status`; `name` |
 | a personal inventory of miniatures and paints ([issue 252](https://github.com/WarHub/warhub-catalog/issues/252)) | products and paints | not stated; it noticed the missing 2022 Contrast and Shade paints |
 
-A barcode is 13 digits in both catalogs, a 12-digit UPC-A behind a zero. A scanner that reports the 12
-digits needs the zero added before the lookup.
+A barcode is 13 digits in both catalogs, a 12-digit UPC-A behind a zero, or the 8 digits of an EAN-8 on a
+small package (Tamiya's jars, Revell's). A scanner that reports 12 digits needs the zero added before the
+lookup.
 
 A paint's `type` and `finish` are derived and get corrected. PaintForge imports a retyped paint as a
 new one beside the old, so land a change of types in one release rather than over several.

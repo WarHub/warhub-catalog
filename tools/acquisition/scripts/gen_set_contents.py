@@ -56,6 +56,7 @@ from warhub_acquisition.yamlio import dump_yaml  # noqa: E402
 MANUFACTURER_BRANDS = {
     "andrea-miniatures": ["andrea-color"],
     "mr-paint": ["mr-paint"],
+    "revell": ["revell"],
     "reaper": ["reaper"],
     "hornby-hobbies": ["humbrol"],
     # AK Interactive's "Quick Gen" boxes, resold; some of Warlord's own rows carry an Army Painter code.

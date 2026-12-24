@@ -260,6 +260,7 @@ SOURCE_PRICE_FIELD = {
     "mfr-pegaso": "priceEur",
     "mfr-mr-paint": "priceEur",
     "mfr-reaper": "priceUsd",
+    "mfr-revell": "priceEur",
     "mfr-scale75": "priceEur",
     "mfr-ttcombat": "priceGbp",
     "mfr-turbodork": "priceUsd",
@@ -3035,6 +3036,58 @@ def bridge_mission() -> BrandHarvest:
     return out
 
 
+# --- Revell ---------------------------------------------------------------------------------
+
+REVELL_TITLE = re.compile(r'(?:(Matt|Gloss|Silk|Metallic|Met\.|Clear) )?"([^"]+)"')
+REVELL_RANGES = {"32": "Email Color", "34": "Spray Color", "36": "Aqua Color"}
+REVELL_SHEENS = {"Matt": "Matte", "Gloss": "Gloss", "Silk": "Satin", "Metallic": "Metallic"}
+# The title of 32146 is that of 32145. The other two ranges call the number NATO Olive.
+REVELL_MISTITLED = {"32146": "NATO Olive"}
+# What goes with the paints: the name on the label, and how much is in it.
+REVELL_AUXILIARIES = {
+    "39005": ("Airbrush Clean", 500, "spray"),
+    "39612": ("Color Mix", 100, "bottle"),
+    "39614": ("Painta Clean", 100, "bottle"),
+    "39617": ("Paint Remover", 100, "bottle"),
+    "39620": ("Aqua Color Clean", 100, "bottle"),
+    "39621": ("Aqua Color Mix", 100, "bottle"),
+    "39622": ("Aqua Color Basic", 25, "jar"),
+    "39627": ("Spray Color Metallic Finisher", 100, "spray"),
+    "39628": ("Chrome Spray", 150, "spray"),
+    "39693": ("Decal Soft", 30, "bottle"),
+    "39801": ("Color Stop", 30, "bottle"),
+    "39804": ("Basic Color", 150, "spray"),
+}
+
+
+def bridge_revell() -> BrandHarvest:
+    """Revell's own shop: one numbering over three ranges, enamel (32), acrylic (36) and spray (34)."""
+    source = "mfr-revell"
+    out = BrandHarvest(Catalog("revell", BRANDS_DIR))
+    for o in paint_rows("mfr-revell", out):
+        code = str(o.get("sku") or "")[:5]
+        title = REVELL_TITLE.search(str(o["name"]))
+        facts = {**({"ean": o["ean"]} if o.get("ean") else {}), "imageUrl": o.get("imageUrl"),
+                 "sourceUrl": o.get("url"), "source": source, **observed_price(o, source)}
+        if code in REVELL_AUXILIARIES:
+            name, size, container = REVELL_AUXILIARIES[code]
+            out.additions.append({"name": name, "set": "Auxiliaries", "productCode": code, "volumeMl": size, "container": container, **facts})
+        elif title and code[:2] in REVELL_RANGES:
+            sheen, name = title.groups()
+            name = REVELL_MISTITLED.get(code, name.replace("Lum. ", "Luminous "))
+            kind = {}
+            if sheen == "Clear" or name.startswith("Clear "):  # two clear coats, and three clear colours, which are glossy
+                name = f"Clear {name.removeprefix('Clear ')}"
+                sheen = "Matt" if name == "Clear Matt" else "Gloss"
+                kind = {} if name in ("Clear Matt", "Clear Gloss") else {"type": "Transparent"}
+            sheen = "Metallic" if sheen == "Met." else sheen
+            out.additions.append({"name": name, "set": f"{REVELL_RANGES[code[:2]]} - {sheen}", "productCode": code,
+                                  "finish": REVELL_SHEENS[sheen], **kind, **facts})
+        else:
+            out.refuse(o, source, "no paint")
+    return out
+
+
 # --- MR. Paint ------------------------------------------------------------------------------
 
 MRP_TITLE = re.compile(r"MRP-([A-Z]*)(\d*) (?:/ )?(.+)")
@@ -3221,6 +3274,7 @@ BRIDGES = {
     "kimera-kolors": bridge_kimera,
     "mission-models": bridge_mission,
     "mr-paint": bridge_mr_paint,
+    "revell": bridge_revell,
     "ttcombat": bridge_ttcombat,
 }
 
