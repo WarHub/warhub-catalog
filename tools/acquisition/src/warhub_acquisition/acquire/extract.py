@@ -15,6 +15,7 @@ warhub_acquisition.acquire.strategies.sitemap_sd import _extract_jsonld`) is una
 still defined there.
 """
 import html
+import itertools
 import json
 import re
 
@@ -54,7 +55,7 @@ def _clean(value: object) -> str | None:
 
 # --- What a box holds ----------------------------------------------------------------------------
 
-_LINE_END_RE = re.compile(r"<br\s*/?>|</?(?:p|li|div|ul|ol|h\d|tr|td|table)\b[^>]*>|\n", re.I)
+_LINE_END_RE = re.compile(r"<br\b[^>]*>|</?(?:p|li|div|ul|ol|h\d|tr|td|table)\b[^>]*>|\n", re.I)
 _MARKUP_RE = re.compile(r"<[^>]+>")
 # Long enough for "4132 - Extra Opaque - NIGHTMARE PURPLE" with room to spare; a longer line is a sentence
 # of advertising.
@@ -69,6 +70,10 @@ def box_contents(descriptor: SourceDescriptor, row: dict, description: str | Non
     `contentLines`; which of them are items is resolve/set_refs.py's question. "names": bare names, a
     line each, kept as `contentNames` without the lines that end like a sentence or a heading.
 
+    `scope.contentsAfter`, a regex, is for a shop whose pages have other lists of short lines beside this
+    one: the list is what follows the line it matches, up to the first line that is too long for an item
+    or ends like a sentence or a heading.
+
     The rest of the description is the shop's advertising and is not kept. A row is a boxed paint set
     when the source's `crossoverToProducts` says so.
     """
@@ -79,6 +84,11 @@ def box_contents(descriptor: SourceDescriptor, row: dict, description: str | Non
     lines = (
         re.sub(r"\s+", " ", html.unescape(_MARKUP_RE.sub("", part))).strip() for part in _LINE_END_RE.split(description)
     )
+    after = descriptor.scope.get("contentsAfter")
+    if after:
+        lines = itertools.dropwhile(lambda line: not re.search(str(after), line, re.I), filter(None, lines))
+        next(lines, None)
+        lines = itertools.takewhile(lambda line: len(line) <= _LISTED_LINE_LIMIT and line[-1] not in ".:!?", lines)
     short = [line for line in lines if line and len(line) <= _LISTED_LINE_LIMIT]
     if style == "names":
         short = [line for line in short if line[-1] not in ".:!?"]

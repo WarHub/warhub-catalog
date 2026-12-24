@@ -12,10 +12,15 @@ LINES = """<p>Contents:</p><p>8 x 18 ml/0.6 fl oz Game Color</p><ul><li>72.098  
 <li><b>72.003</b> Pale Flesh</li></ul><p>""" + "A long paragraph that praises the colours. " * 3 + "</p>"
 
 
-def source(style: str | None) -> SourceDescriptor:
+# Kimera's, 2026-12-24, shortened.
+AFTER = """<p>Velvet Inks Primaries SET</p><p>Color List</p><h3>🎨 Included Colors:</h3><ul><li>PR170 – Red</li><li>PY151 – Yellow</li></ul>
+<br clear="all" />Each bottle contains 15 ml of highly concentrated ink.<p>Ben Komets</p><p>Fabrizio Russo</p>"""
+
+
+def source(style: str | None, after: str | None = None) -> SourceDescriptor:
     return SourceDescriptor(
         id="mfr-test", kind="manufacturer", strategy="shopify-paints", baseUrl="https://example.test", catalog="paints",
-        scope={"contents": style} if style else {},
+        scope={"contents": style, "contentsAfter": after} if style else {},
         crossoverToProducts=Crossover(category="paint-set", reason="x", anyOf=[
             {"nameMatches": "SET"}, {"nameMatches": "BRUSH", "category": "hobby-auxiliary"}]),
     )
@@ -33,6 +38,12 @@ def test_every_short_line_is_kept_as_printed() -> None:
 def test_names_leave_out_what_ends_like_a_sentence_or_a_heading() -> None:
     assert box_contents(source("names"), row("Metallic SET"), NAMES) == {
         "contentNames": ["Bullion", "Cool Ranch", "Gordian Knot"]}
+
+
+def test_a_list_among_others_is_the_one_after_its_heading() -> None:
+    assert box_contents(source("names", "Included Colors:$"), row("Primaries SET"), AFTER) == {
+        "contentNames": ["PR170 – Red", "PY151 – Yellow"]}
+    assert box_contents(source("names", "COLOR LIST:$"), row("Primaries SET"), AFTER) == {}
 
 
 @pytest.mark.parametrize("style, name, text", [

@@ -339,6 +339,18 @@ def test_one_item_is_not_a_box() -> None:
     assert contents_from_lines(None) is None and contents_from_names(None) is None
 
 
+@pytest.mark.parametrize("printed, name", [
+    ("PB16 – Turquoise Deep", "Turquoise Deep"),
+    ("PB15:4 – Blue", "Blue"),
+    ("PBK7, PY83, PBR25 – Sepia", "Sepia"),
+    ("Carbon Black – Series 1", "Carbon Black"),
+    ("Alizarin Crimson – Series 3 (PR 179) – Transparent", "Alizarin Crimson"),
+    ("Gold 79", "Gold 79"),
+])
+def test_the_pigments_beside_a_name_are_not_the_name(printed: str, name: str) -> None:
+    assert contents_from_names([printed, "Electrum"]) == [{"name": name}, {"name": "Electrum"}]
+
+
 def test_a_case_pack_holds_the_single_its_code_names() -> None:
     assert contents_from_case_sku("SFP3-N143", "Coal Black (Pack of 6)") == [{"code": "SFP3-N143-S"}]
     assert contents_from_case_sku("SFP3-N143", "Coal Black") is None

@@ -18,6 +18,12 @@ termination -- mirrors woo.py):
    of it at resolve time); see the comment at the capture site for the size it costs and why it
    is stored unsliced.
 
+5. **`scope.variations: true`** reads a product sold in variants as its variants: Kimera sells its
+   single pots as three products with a colour to choose. One request lists all variants of one.
+   Each is a row of its own under both names, the product's and what is chosen, and
+   `hints.variant` is what is chosen.
+6. **`scope.contents`** records what a boxed set holds (extract.py::box_contents).
+
 No detail fetches: AK product pages carry no gtin in their JSON-LD (live-checked), so there
 is nothing worth a per-product request. Paint ranges are near-static (one-off snapshot model
 -- see docs/research/2026-07-23-paint-manufacturer-harvest-design.md): the cursor stays empty.
@@ -25,6 +31,7 @@ is nothing worth a per-product request. Paint ranges are near-static (one-off sn
 import html as html_lib
 
 from warhub_acquisition.acquire.client import PoliteClient
+from warhub_acquisition.acquire.extract import box_contents
 from warhub_acquisition.acquire.runner import STRATEGIES, AcquireContext, StrategyResult
 from warhub_acquisition.acquire.strategies.woo import (
     PAGE_SIZE,
@@ -46,6 +53,33 @@ def _price_field_for(product: dict, scope: dict) -> str:
     to scope.currency, then GBP -- the payload is authoritative when present."""
     currency = (product.get("prices") or {}).get("currency_code") or scope.get("currency") or "gbp"
     return _PRICE_FIELDS.get(str(currency).casefold(), "priceGbp")
+
+
+def _listing(client: PoliteClient, params: dict[str, object], stats: dict[str, int]) -> list[dict]:
+    """Every page of one listing."""
+    listed: list[dict] = []
+    page = 1
+    while True:
+        payload, _headers = client.get_json_response(PRODUCTS_PATH, params={"per_page": PAGE_SIZE, "page": page, **params})
+        stats["fetched_pages"] += 1
+        products = payload if isinstance(payload, list) else []
+        listed += products
+        if len(products) < PAGE_SIZE:
+            return listed
+        page += 1
+
+
+def _variants(client: PoliteClient, product: dict, extra_params: dict[str, str], stats: dict[str, int]) -> list[dict]:
+    """A product's variants, each with what is chosen (`The White`) and its product's name and shelves."""
+    chosen = {
+        str(v["id"]): " ".join(str(a.get("value") or "") for a in v.get("attributes") or []).strip()
+        for v in product.get("variations") or []
+    }
+    listed = _listing(client, {"type": "variation", "parent": product["id"], **extra_params}, stats)
+    return [
+        {**v, "name": f"{product['name']}: {said}", "variant": html_lib.unescape(said), "categories": product.get("categories")}
+        for v in listed if (said := chosen.get(str(v["id"])))
+    ]
 
 
 def woo_paints_strategy(
@@ -75,19 +109,15 @@ def woo_paints_strategy(
     products: dict[str, dict] = {}
     for slug in category_slugs or [None]:
         stats["categories_swept"] += 1
-        page = 1
-        while True:
-            params: dict[str, object] = {"per_page": PAGE_SIZE, "page": page, **extra_params}
-            if slug is not None:
-                params["category"] = slug
-            payload, _headers = client.get_json_response(PRODUCTS_PATH, params=params)
-            stats["fetched_pages"] += 1
-            page_products = payload if isinstance(payload, list) else []
-            for product in page_products:
-                products[str(product["id"])] = product
-            if len(page_products) < PAGE_SIZE:
-                break
-            page += 1
+        params: dict[str, object] = {**extra_params}
+        if slug is not None:
+            params["category"] = slug
+        for product in _listing(client, params, stats):
+            products[str(product["id"])] = product
+    if descriptor.scope.get("variations"):
+        for pid in [pid for pid, product in products.items() if product.get("variations")]:
+            product = products.pop(pid)
+            products |= {str(v["id"]): v for v in _variants(client, product, extra_params, stats)}
 
     stats["products_seen"] = len(products)
 
@@ -130,8 +160,10 @@ def woo_paints_strategy(
             # its 300-char prompt window: measured over these 999 rows a raw window is only 45%
             # prose, and the place to fix that is the prompt, not the archive.
             short_description = product.get("short_description")
-            if short_description and str(short_description).strip():
+            if not descriptor.scope.get("contents") and short_description and str(short_description).strip():
                 hints["description"] = str(short_description)
+            if product.get("variant"):
+                hints["variant"] = product["variant"]
             slugs = sorted(
                 category.get("slug", "")
                 for category in (product.get("categories") or [])
@@ -139,6 +171,8 @@ def woo_paints_strategy(
             )
             if slugs:
                 hints["categorySlugs"] = slugs
+            row = {"name": html_lib.unescape(product["name"]), "sku": product.get("sku") or None, "hints": hints}
+            hints |= box_contents(descriptor, row, f"{short_description or ''}<br>{product.get('description') or ''}")
 
             observations.append(
                 Observation(

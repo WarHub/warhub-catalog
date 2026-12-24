@@ -115,7 +115,7 @@ public static partial class RoleClassifier
             "Humbrol Auxiliaries" => Medium, // thinners, a decal softener, a mask, and a fluid under the paint that is to chip
             _ => null,
         },
-        "kimera-kolors" => Colour,
+        "kimera-kolors" => name == "Satin Medium" ? Medium : Colour,
         "mission-models" => set == "Mission Models Primer" ? Primer : null,
         "monument-pro-acryl" => ClassifyMonument(set, name),
         "mr-hobby" => ClassifyMrHobby(set, name),

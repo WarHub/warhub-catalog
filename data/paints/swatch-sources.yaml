@@ -1116,3 +1116,104 @@ warhammer-colour:
         Technical: [Base, Layer]
         Tone Pro: [Base, Layer]
       gate: { median: 2.5, p90: 5.0, minN: 10 }
+kimera-kolors:
+  # The picture of each box shows its colours as flat chips, beside the pigments of each or in a row. They
+  # are the archive's colours: over the 26 paints of three boxes it had, the median distance is 11 in RGB.
+  # The maker's colour chart (kolors-charts.pdf) is not used. Its swatches are scans, far brighter than the
+  # chips (42 over 39 paints, Dark Ochre #EE9620 against #956B23), so the three paints that are only on the
+  # chart have no colour. All read 2026-12-24.
+  charts:
+    - id: box-shifted-primaries
+      type: grid-image
+      url: https://www.pegasoworld.com/wp-content/uploads/2025/10/ShiftedPrimaries_setweb.jpg
+      grid: { originX: 64, originY: 87, cellWidth: 80, cellHeight: 72.7, cols: 1, rows: 6 }
+      sample: { x0: 0.38, y0: 0.38, x1: 0.62, y1: 0.62 }
+      set: Kimera Kolors Expansion Set 2
+      names: [Turquoise Deep, Indigo, Perylene Violet, Scarlet, Permanent Yellow, Emerald Green]
+    - id: box-masclans
+      type: grid-image
+      url: https://www.pegasoworld.com/wp-content/uploads/2024/11/masclans_setweb.jpg
+      grid: { originX: 700, originY: 376, cellWidth: 65.5, cellHeight: 96, cols: 6, rows: 1 }
+      sample: { x0: 0.35, y0: 0.35, x1: 0.75, y1: 0.65 }
+      set: Kimera Kolors Marc Masclans Signature Set
+      names: [Black Skintone, Pale Carmine Red, Middle Brown, Pumpskin, Shiny Skintone, Ivory Light]
+    - id: box-richiero
+      type: grid-image
+      url: https://www.pegasoworld.com/wp-content/uploads/2024/11/richiero_setweb.jpg
+      grid: { originX: 700, originY: 376, cellWidth: 65.5, cellHeight: 96, cols: 6, rows: 1 }
+      sample: { x0: 0.35, y0: 0.35, x1: 0.75, y1: 0.65 }
+      set: Kimera Kolors Massimiliano Richiero Signature Set
+      names: [Dark Mud, Pastel Green, Cold Armour, Cherry Wood, Peach Skin, Tooth and Nails]
+    # The chips of the next two boxes are not in the order of the bottles. The box's second picture prints the
+    # names on them.
+    - id: box-karlsson
+      type: grid-image
+      url: https://www.pegasoworld.com/wp-content/uploads/2023/11/karlsson_setweb.jpg
+      grid: { originX: 700, originY: 376, cellWidth: 65.5, cellHeight: 96, cols: 6, rows: 1 }
+      sample: { x0: 0.35, y0: 0.35, x1: 0.75, y1: 0.65 }
+      set: Kimera Kolors Robert Karlsson Signature Set
+      names: [Salmon Skin, Pink Skin, Fuchsia Skin, Blue Black, Sea Blue, Gold 79]
+    - id: box-russo
+      type: grid-image
+      url: https://www.pegasoworld.com/wp-content/uploads/2023/11/rusto_setweb.jpg
+      grid: { originX: 700, originY: 376, cellWidth: 65.5, cellHeight: 96, cols: 6, rows: 1 }
+      sample: { x0: 0.35, y0: 0.35, x1: 0.75, y1: 0.65 }
+      set: Kimera Kolors Fabrizio Russo Signature Set
+      names: [Deep Rusto, Darkness, Viridian Grim, Poison Green, Bone Khaki, Dark Honey]
+    - id: box-velvet-primaries
+      type: grid-image
+      url: https://www.pegasoworld.com/wp-content/uploads/2025/10/VelvetPRIMARIES-set-web.jpg
+      grid: { originX: 70, originY: 82.3, cellWidth: 90, cellHeight: 63.4, cols: 1, rows: 6 }
+      sample: { x0: 0.39, y0: 0.42, x1: 0.54, y1: 0.58 }
+      set: Velvet Inks
+      names: [Red, Cold Yellow, Black, White, Phthalo Blue, Magenta]
+    - id: box-velvet-goldleaf
+      type: grid-image
+      url: https://www.pegasoworld.com/wp-content/uploads/2025/10/VelvetGOLDLEAF-set-web.jpg
+      grid: { originX: 70, originY: 82.3, cellWidth: 90, cellHeight: 63.4, cols: 1, rows: 6 }
+      sample: { x0: 0.39, y0: 0.42, x1: 0.54, y1: 0.58 }
+      set: Velvet Inks
+      names: [Rust, Rich Gold, Green Gold, Acid Green, Forest Green, Petroleum]
+    - id: box-velvet-hot-and-cold
+      type: grid-image
+      url: https://www.pegasoworld.com/wp-content/uploads/2025/10/VelvetHOTANDCOLD-set-web.jpg
+      grid: { originX: 70, originY: 82.3, cellWidth: 90, cellHeight: 63.4, cols: 1, rows: 6 }
+      sample: { x0: 0.39, y0: 0.42, x1: 0.54, y1: 0.58 }
+      set: Velvet Inks
+      names: [Dark Ocean, Turquoise Deep, Phthalo Green, Tomato, Flame Orange, Egg Yolk]
+    - id: box-velvet-purple-dusk
+      type: grid-image
+      url: https://www.pegasoworld.com/wp-content/uploads/2025/10/VelvetPURPLE-DUSK-set-web.jpg
+      grid: { originX: 70, originY: 82.3, cellWidth: 90, cellHeight: 63.4, cols: 1, rows: 6 }
+      sample: { x0: 0.39, y0: 0.42, x1: 0.54, y1: 0.58 }
+      set: Velvet Inks
+      names: [Indigo, Violet, Dark Purple, Perylene Violet, Wine, Carmine]
+    - id: box-velvet-skin-leather
+      type: grid-image
+      url: https://www.pegasoworld.com/wp-content/uploads/2025/10/VelvetSKINLEATHER-set-web.jpg
+      grid: { originX: 70, originY: 82.3, cellWidth: 90, cellHeight: 63.4, cols: 1, rows: 6 }
+      sample: { x0: 0.39, y0: 0.42, x1: 0.54, y1: 0.58 }
+      set: Velvet Inks
+      names: [Smoke, Sepia, Royal Brown, Alizarine Crimson, Leather, Papyrus]
+    # Its chips run the other way than its bottles.
+    - id: box-blushing-sun
+      type: grid-image
+      url: https://www.pegasoworld.com/wp-content/uploads/2026/04/release-web-lightblender01.jpg
+      grid: { originX: 414, originY: 270, cellWidth: 63.5, cellHeight: 70, cols: 6, rows: 1 }
+      sample: { x0: 0.42, y0: 0.45, x1: 0.58, y1: 0.58 }
+      set: Velvet Light Blender
+      names: [Apricot, Melon, Porcelain, Aged Linen, Champagne, Vanilla]
+    - id: box-muted-moon
+      type: grid-image
+      url: https://www.pegasoworld.com/wp-content/uploads/2026/04/release-web-lightblender02.jpg
+      grid: { originX: 414, originY: 270, cellWidth: 63.5, cellHeight: 70, cols: 6, rows: 1 }
+      sample: { x0: 0.42, y0: 0.45, x1: 0.58, y1: 0.58 }
+      set: Velvet Light Blender
+      names: [Green Tea, Celeste, Uranian Sky, Lavender, Dusty Rose, Titan Buff]
+    - id: box-clouded-horizon
+      type: grid-image
+      url: https://www.pegasoworld.com/wp-content/uploads/2026/11/VelvetLIGHTBLENDER-CLOUD-scaled.jpg
+      grid: { originX: 606, originY: 417, cellWidth: 99.2, cellHeight: 110, cols: 6, rows: 1 }
+      sample: { x0: 0.42, y0: 0.45, x1: 0.58, y1: 0.58 }
+      set: Velvet Light Blender
+      names: [Parchment, Platinum, Oyster, Pale Mauve, Aurora, Blue Grey]

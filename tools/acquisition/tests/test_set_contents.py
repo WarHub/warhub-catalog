@@ -249,6 +249,11 @@ def test_a_misprinted_name_is_corrected_for_its_own_box_only(gsw) -> None:
     assert "members" not in gsw("Paint Set", items, {"gsw/2": {"Nuclear Whit": "1840"}})
 
 
+def test_a_correction_may_name_a_paint_its_maker_gives_no_code(gsw) -> None:
+    member = gsw("Paint Set", [{"name": "Hive"}], {"gsw/1": {"Hive": "Golden Hive"}})["members"][0]
+    assert (member["ref"], member["paint"], member["resolvedBy"]) == ("Hive", "Golden Hive|Colorshift", "correction")
+
+
 def test_a_code_printed_twice_is_settled_by_the_name_beside_it(gsw) -> None:
     """AK17522 prints AK17068 for both "OLD GOLD" and "COLD STEEL"."""
     entry = gsw("Paint Set", [{"code": "1840", "name": "Nuclear White"}, {"code": "1840", "name": "Golden Hive"}])

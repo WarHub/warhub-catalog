@@ -1,6 +1,6 @@
 ## Acquisition health
 
-6 of 36 sources were not read by their latest run:
+6 of 37 sources were not read by their latest run:
 
 | source | status | run | why | recent runs |
 |---|---|---|---|---|
@@ -33,6 +33,7 @@
 | mfr-monument | 2026-12-23 |  | 255 |  | ok 1 |  |
 | mfr-mr-hobby | 2026-12-23 |  | 134 |  | ok 1 |  |
 | mfr-para-bellum | 2026-12-24 | True | 434 | 15 | ok 14 | detail_fetch_errors=0, details_fetched=0, details_throttled=0, fetched_pages=6, gtins_found=0, pages_gone=0, products_seen=434, reported_total=434, skipped_unknown_vendor=0, unmapped_hints=85 |
+| mfr-pegaso | 2026-12-24 | True | 133 | 0 | ok 1 | categories_swept=2, fetched_pages=6, products_seen=133, skipped_unknown_vendor=0 |
 | mfr-reaper | 2026-12-23 |  | 571 |  | ok 1 |  |
 | mfr-scale75 | 2026-12-23 |  | 556 |  | ok 1 |  |
 | mfr-tamiya | 2026-12-23 |  | 663 |  | ok 1 |  |

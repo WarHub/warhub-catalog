@@ -1,0 +1,49 @@
+id: mfr-pegaso
+kind: manufacturer
+# Feeds the PAINT catalog: gen_paint_harvest.py projects these observations onto
+# data/paints/. Without this the product resolver publishes every paint a second time.
+catalog: paints
+makes: [pegaso-models]
+strategy: woo-paints
+baseUrl: https://www.pegasoworld.com
+scope:
+  # Kimera Kolors is Pegaso's paint brand, and this is its shop. Its figures are not read.
+  manufacturer: Pegaso Models
+  currency: eur
+  # `Kimera Kolors` and `Kimera Brushes`. This shop's API takes a shelf's number and answers nothing to
+  # its name (2026-12-24).
+  categories: ['158', '709']
+  # The single pots are three products (pure pigments, signatures, Velvet inks) with a colour to choose.
+  variations: true
+  # A box's page names its paints, a line each, after one of these lines. It has other lists of short lines
+  # too: the painters who tested the range, the shop's links.
+  contents: names
+  contentsAfter: '^COLOR LIST:$|Included Colors:$|pure pigment in each bottle:$|^Every shade in this '
+politeness:
+  rps: 0.5
+contract:
+  # 100 single pots, 16 sets of paint, 2 bundles and the brushes on 2026-12-24.
+  minCount: 100
+  maxDropPct: 30
+  requiredFieldRates:
+    name: 1.0
+    # NO sku gate: a single pot has no number, only its set has.
+crossoverToProducts:
+  reason: >
+    The shop gives its boxes a number and its single pots none: KM- a set of the 30 ml paints, KMV- one of
+    the Velvet inks, KMB- and KSB- brushes. `noneOf` keeps out the shop's own bundles, which are several
+    products at one price. Measured 2026-12-24 on all rows.
+  category: paint-set
+  anyOf:
+    # A set of brushes has no role (categories.yaml), a brush has.
+    - codeMatches: '^K[MS]B-SET\d$'
+      category: hobby-auxiliary
+    - codeMatches: '^KPALETTE$|^KMB-SO$'
+      category: hobby-auxiliary
+      role: tool
+    - codeMatches: '^K[MS]B-'
+      category: hobby-auxiliary
+      role: applicator
+    - codeMatches: '^KMV?-[A-Z]+\d+$'
+  noneOf:
+    - codeMatches: 'BUNDLE$'
