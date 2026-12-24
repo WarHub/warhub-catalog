@@ -64,6 +64,9 @@ class AcquireContext:
     # simply ignore both.
     snapshot_dir: Path | None = None
     from_snapshot: bool = False
+    # The `time.monotonic()` at which this source's share of the run's --time-limit ends. `run_source`
+    # hands it to the client (client.py), so no strategy has to look at it.
+    deadline: float | None = None
 
 
 Strategy = Callable[[SourceDescriptor, PoliteClient, dict, AcquireContext], StrategyResult]
@@ -232,7 +235,9 @@ def run_source(
     # guarantee the base-URL preflight alone can't give -- `PoliteClient._request` now checks
     # EVERY request this client makes, not just `descriptor.baseUrl`, against the exact same
     # `RobotsPolicy` the preflight already fetched (no second robots.txt fetch).
-    client = PoliteClient(descriptor.baseUrl, rps=effective_rps, robots=policy, **client_kwargs)
+    client = PoliteClient(
+        descriptor.baseUrl, rps=effective_rps, robots=policy, deadline=context.deadline, **client_kwargs
+    )
 
     cursor_store = CursorStore(paths.evidence_products)
     cursor = cursor_store.load(descriptor.id)
@@ -249,6 +254,8 @@ def run_source(
     result = strategy(descriptor, client, cursor, strategy_context)
     if robots_stats:
         result.stats.update(robots_stats)
+    if client.unsent:
+        result.stats["requests_out_of_time"] = client.unsent
 
     # Declared exclusions are applied BEFORE the contract, so every downstream number -- minCount,
     # requiredFieldRates, last_good_count -- measures the population this source actually keeps

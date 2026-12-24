@@ -48,9 +48,23 @@ local-only source until Cloudflare's policy changes.
 from contextlib import contextmanager
 from typing import Iterator
 
-from warhub_acquisition.acquire.client import FetchError
+from warhub_acquisition.acquire.client import FetchError, is_bot_challenge
 
 _NAV_TIMEOUT_MS = 30_000
+
+
+def page_text(url: str, response) -> str:
+    """The body of a navigation's response, or a `FetchError` that carries the site's status, so that a
+    refusal is reported as one. Without it a challenge page was read as the page asked for: a sitemap
+    without a single address in it, and then a contract violation about the missing products.
+
+    `response` is Playwright's: `status`, `headers` (names in lower case) and `text()`."""
+    if response is None:
+        raise FetchError(url, None)
+    blocked = is_bot_challenge(response.headers)
+    if blocked or not 200 <= response.status < 300:
+        raise FetchError(url, response.status, blocked=blocked)
+    return response.text()
 
 
 @contextmanager
@@ -67,9 +81,7 @@ def launch_page_fetcher(headless: bool = True) -> Iterator["PageFetcher"]:  # no
                     response = page.goto(url, wait_until="domcontentloaded", timeout=_NAV_TIMEOUT_MS)
                 except Exception as exc:  # noqa: BLE001 -- any Playwright navigation failure -> FetchError
                     raise FetchError(url, None) from exc
-                if response is None:
-                    raise FetchError(url, None)
-                return response.text()
+                return page_text(url, response)
 
             yield fetch
         finally:

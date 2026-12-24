@@ -356,7 +356,7 @@ def shopify_strategy(
             # long as it is allowed to. The store has answered for every page, not for this one, so
             # the rest of the queue waits for the next run. (On 2026-12-19, 655 of mfr-warmachine's
             # 663 detail requests failed one after another.) Any other failure is one page's own.
-            throttled = error.status == 429
+            throttled = error.ends_queue
             # A transient fetch failure must not destroy a previously-confirmed ean: preserve it
             # and leave the handle queued (via pending_details below) for a later run.
             if handle in old_updated_at:

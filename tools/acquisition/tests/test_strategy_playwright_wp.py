@@ -597,3 +597,28 @@ def test_module_import_itself_never_touches_playwright(monkeypatch) -> None:
 
     importlib.reload(strategies_pkg)
     assert STRATEGIES["playwright-wp"] is playwright_wp_strategy
+
+
+class _BrowserResponse:
+    def __init__(self, status: int, headers: dict[str, str] | None = None) -> None:
+        self.status, self.headers = status, headers or {}
+
+    def text(self) -> str:
+        return "<urlset/>"
+
+
+def test_the_browser_says_what_the_site_answered():
+    """A refusal used to be read as the page: no products in it, and a contract violation."""
+    from warhub_acquisition.acquire.strategies._playwright_browser import page_text
+
+    def refused(response) -> tuple[int | None, bool, bool]:
+        with pytest.raises(FetchError) as caught:
+            page_text("https://example.test/sitemap.xml", response)
+        return caught.value.status, caught.value.rate_limited, caught.value.blocked
+
+    assert page_text("https://example.test/sitemap.xml", _BrowserResponse(200)) == "<urlset/>"
+    assert refused(_BrowserResponse(429)) == (429, True, False)
+    assert refused(_BrowserResponse(403, {"cf-mitigated": "challenge"})) == (403, True, True)
+    assert refused(_BrowserResponse(200, {"cf-mitigated": "challenge"})) == (200, True, True)
+    assert refused(_BrowserResponse(500)) == (500, False, False)
+    assert refused(None) == (None, False, False)

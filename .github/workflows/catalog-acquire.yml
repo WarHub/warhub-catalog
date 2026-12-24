@@ -65,10 +65,11 @@ name: Nightly Acquisition
 #      job starts together (one scheduled workflow) from GitHub's shared Azure egress range, and
 #      that synchronized burst is itself part of what earns the 429s. The heaviest group (A1) waits
 #      0s to keep its full timeout budget; the others are spaced ~1 min apart.
-# Even so, timeout-minutes remains the ultimate backstop: cursor/evidence for a source is written
-# only when its run_source completes (not incrementally), so a hard timeout cancellation still
-# loses that source's in-flight night -- which is exactly why group A1's budget is sized (2000, see
-# below) to finish well inside 120 min rather than relying on the timeout.
+#   3. A run stops by itself after 100 minutes (`--time-limit`): it asks for no more pages, saves what
+#      it has read, and leaves the rest of its queue to the next run. A source's evidence and cursor
+#      are written when that source is done, so a job cancelled at timeout-minutes loses the night of
+#      the source it was reading (group A1 on 2026-07-16). A source whose listing the time did not
+#      reach is recorded as `out-of-time` and counts as degraded.
 #
 # Weekly deep-sweep mode: the Saturday-02:00-UTC schedule (or workflow_dispatch mode=weekly) adds
 # groups E, F, G and H above and raises the D groups' budget to 2500 (converges a ~14k-URL backlog
@@ -360,7 +361,7 @@ jobs:
       # Exit-code contract (defined in tools/acquisition/src/warhub_acquisition/cli.py::_run_acquire):
       #   0 = every source ok; 4 = at least one GENUINE failure (contract violation / parse error /
       #   unexpected exception); 3 = DEGRADED -- the only failures were upstream rate-limits (HTTP
-      #   429 / Cloudflare 403) or challenge pages. Exit 4 is NOT swallowed: the step (and job) fails, so
+      #   429 / Cloudflare 403), challenge pages, or the time limit. Exit 4 is NOT swallowed: the step (and job) fails, so
       #   a broken source is loud in the Checks tab. Exit 3 IS tolerated: the job stays green with a
       #   ::warning:: annotation, because a throttled runner IP is an environment condition, not a
       #   code/data fault -- the rate-limited source kept its cursor and retries next run, and
@@ -379,56 +380,31 @@ jobs:
             # Group F (barcode-db) needs distinct, always-explicit per-source budgets --
             # upcitemdb=80, go-upc=50 -- because `acquire --budget N` applies N to every source in
             # a single invocation (AcquireContext.budget is one shared value), not divided across
-            # sources. data/review/acquisition-health.md is a TRACKED committed file (always
-            # present from checkout), so its mere existence after an invocation can't signal
-            # freshness on its own -- it's rm -f'd immediately before EACH of the two
-            # sub-invocations, so the post-invocation `-f` check genuinely means "this invocation
-            # produced/updated the file" (and a pre-try/finally crash before any write correctly
-            # yields no stash for that source, instead of mislabelling stale/other-source content
-            # as fresh). Each surviving per-source stash is concatenated below. $BUDGET
-            # (steps.plan.outputs.budget) is deliberately ignored here -- see the roster comment at
-            # the top of this file.
-            shopt -s nullglob
-            crashed=0
-            ran_any=0
+            # sources. $BUDGET (steps.plan.outputs.budget) is deliberately ignored here -- see the
+            # roster comment at the top of this file.
+            worst=0
             for entry in "bdb-upcitemdb:80" "bdb-goupc:50"; do
               src="${entry%%:*}"
               bud="${entry##*:}"
               case " $RUN_SOURCES " in
                 *" $src "*)
-                  rm -f ../../data/review/acquisition-health.md
                   set +e
                   uv run warhub-data acquire --data ../../data --source "$src" \
                     --budget "$bud" \
                     --run-date "$(date -u +%F)"
                   sub=$?
                   set -e
-                  # Exit 3 = DEGRADED (source rate-limited): tolerate + annotate, don't fail. Any
-                  # other non-zero is a genuine crash for this source -> crashed=1 -> exit 4 below.
+                  # Exit 3 = DEGRADED: tolerate + annotate, don't fail. Any other non-zero code fails
+                  # the job once the group's last source has run, and stays the code it was.
                   if [ "$sub" = "3" ]; then
                     echo "::warning::Group F ($src): DEGRADED -- source not read (rate-limited, or blocked by a challenge page). Its evidence and cursor are intact. See data/review/acquisition-health.md for which, and for when it was last read."
                   elif [ "$sub" != "0" ]; then
-                    crashed=1
+                    worst="$sub"
                   fi
-                  if [ -f ../../data/review/acquisition-health.md ]; then
-                    cp ../../data/review/acquisition-health.md "../../_health-F-$src.md"
-                  fi
-                  ran_any=1
                   ;;
               esac
             done
-            # REBUILD ONLY IF A STASH SURVIVED. With nullglob on, an empty glob runs the loop body
-            # zero times while the redirect still fires, truncating a TRACKED file to nothing -- and
-            # that empty health report then travels through the artifact into the combined report and
-            # the PR body. `ran_any` alone does not cover it: a source can be selected and still leave
-            # no stash, by crashing before its first write.
-            stashes=( ../../_health-F-*.md )
-            if [ "${#stashes[@]}" -gt 0 ]; then
-              { for f in "${stashes[@]}"; do cat "$f"; echo; echo "---"; echo; done; } > ../../data/review/acquisition-health.md
-            elif [ "$ran_any" = "1" ]; then
-              echo "::warning::Group F: ran but produced no health report -- every selected source crashed before writing one. Leaving the committed acquisition-health.md as it was."
-            fi
-            [ "$crashed" = "0" ] || exit 4
+            exit "$worst"
           else
             SRC_ARGS=""
             for s in $RUN_SOURCES; do
@@ -441,7 +417,7 @@ jobs:
             [ -n "$BUDGET" ] && BUDGET_ARG="--budget $BUDGET"
             set +e
             uv run warhub-data acquire --data ../../data $SRC_ARGS \
-              $BUDGET_ARG \
+              $BUDGET_ARG --time-limit 100 \
               --run-date "$(date -u +%F)"
             code=$?
             set -e
@@ -449,7 +425,7 @@ jobs:
             # green and the throttle is still visible. Exit 4 (or anything else non-zero) fails the
             # job. Exit 0 = clean. See the exit-code contract comment above this step.
             if [ "$code" = "3" ]; then
-              echo "::warning::Group $GROUP: DEGRADED acquire run -- one or more sources were not read (rate-limited, or blocked by a challenge page). Their evidence and cursors are intact; successful sources committed normally. See data/review/acquisition-health.md for which, and for when each was last read."
+              echo "::warning::Group $GROUP: DEGRADED acquire run -- one or more sources were not read (rate-limited, blocked by a challenge page, or out of time). Their evidence and cursors are intact; successful sources committed normally. See data/review/acquisition-health.md for which, and for when each was last read."
             elif [ "$code" != "0" ]; then
               exit "$code"
             fi
@@ -473,8 +449,8 @@ jobs:
               cp -r "../../data/evidence/products/$s" "../../_stage/evidence/$s"
             fi
           done
-          if [ -f ../../data/review/acquisition-health.md ]; then
-            cp ../../data/review/acquisition-health.md "../../_stage/health-${GROUP}.md"
+          if [ -f ../../data/state/source-health.yaml ]; then
+            cp ../../data/state/source-health.yaml "../../_stage/health-${GROUP}.yaml"
           fi
 
       - name: Upload evidence + health artifact
@@ -664,6 +640,9 @@ jobs:
           fi
           echo "catalog/acquisition is at $tip; its merge-base with this checkout is $base."
 
+          # How the runs since main last moved ended, for "Combine source health" below.
+          git show "$tip:data/state/source-health.yaml" > _health_branch.yaml 2> /dev/null || rm -f _health_branch.yaml
+
           # A source directory's tree id at a revision, or "-" where the revision has none.
           tree_id() { git rev-parse --verify --quiet "$1:data/evidence/products/$2" || echo -; }
           carried=""
@@ -720,38 +699,19 @@ jobs:
           set -e
           cat _gw_roster.txt
 
-      # KNOWN GAP: `acquire` overwrites data/review/acquisition-health.md with only its own run's
-      # rows, and each matrix job runs a disjoint source set. Since matrix jobs can't share a
-      # single working tree, the combined health state is regenerated here by concatenating each
-      # group's staged health file (deterministic group-letter order A1-H) rather than by rerunning
-      # `acquire` (which would require live network access again, defeating the point).
-      - name: Combine health reports
+      # Each group ran its own sources on its own checkout, so each staged file holds main's entries
+      # for all the others. `merge-health` takes from each what that group changed, adds the days only
+      # the unmerged pull request knows of, and redraws data/review/acquisition-health.md. Main's
+      # evidence for a carried source is older than what the PR holds, and so is main's entry for it:
+      # the branch's copy brings both.
+      - name: Combine source health
+        working-directory: tools/acquisition
         run: |
           shopt -s nullglob
-          mkdir -p data/review
-          # Bash glob results are lexicographically sorted, so this naturally comes out in group
-          # order (health-A1.md < health-A2.md < health-B.md < health-C.md < health-D1.md < health-D2.md <
-          # health-E.md < health-F.md < health-G.md < health-H.md).
-          health_files=(artifacts/acquire-data-*/health-*.md)
-          {
-            echo "# Acquisition health (combined)"
-            echo
-            echo "_Run $(date -u +%F) -- combined per-group reports, group order A1-H._"
-            if [ "${#health_files[@]}" -eq 0 ]; then
-              echo
-              echo "_No matrix group reported a health file this run (no sources were selected)._"
-            else
-              for f in "${health_files[@]}"; do
-                group="$(basename "$f" | sed -E 's/^health-(.*)\.md$/\1/')"
-                echo
-                echo "---"
-                echo
-                echo "## Group $group"
-                echo
-                cat "$f"
-              done
-            fi
-          } > data/review/acquisition-health.md
+          BRANCH_ARG=""
+          [ -f ../../_health_branch.yaml ] && BRANCH_ARG="--branch ../../_health_branch.yaml"
+          uv run warhub-data merge-health --data ../../data $BRANCH_ARG \
+            ../../artifacts/acquire-data-*/health-*.yaml
 
       # Conflicts (exit 2) are expected review material during early live-source rollout, not a
       # failure -- capture the exit code and continue either way.

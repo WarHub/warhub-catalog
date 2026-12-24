@@ -183,15 +183,18 @@ carries no meaning.
    merges the evidence, runs `resolve`/`categorize`/`report`/`report --ean-guard`, and opens or updates a
    sticky PR (`catalog/acquisition`) with the combined health report, coverage table, and any
    confirmed-EAN guard findings. It supersedes the legacy `product-catalog-update.yml` /
-   `product-catalog-enrich.yml` generation workflows. The health report carries a per-source
-   `status` (`ok` / `rate-limited` / `blocked` / `ERROR` / `CONTRACT VIOLATION`), so a throttled
-   source is distinguishable at a glance from a genuine failure. GitHub-runner IPs are routinely
+   `product-catalog-enrich.yml` generation workflows. How each source's latest run ended is in
+   `data/state/source-health.yaml`: a `status` (`ok` / `rate-limited` / `blocked` / `out-of-time` /
+   `error` / `contract-violation`), the day the source was last read, that run's numbers, and how its
+   last 14 runs ended. The health report (`data/review/acquisition-health.md`) is drawn from it and
+   lists the sources that were not read first. GitHub-runner IPs are routinely
    rate-limited by Shopify/Cloudflare: the client waits as long as the site asks, within a limit,
    and a source still refused after that is recorded as `rate-limited`. One that answers with an
    anti-bot challenge page is recorded as `blocked`; no later run gets past that, and the bot does
-   not try to. Both rows say when the source was last read, and both make the run exit **degraded**
-   (a distinct exit code the workflow treats as success-with-annotation) rather than fail: the
-   source keeps its evidence and cursor, and real failures still fail the run loudly. Every nightly run does full
+   not try to. A run also stops asking for pages after a set time (`--time-limit`) and saves what it
+   has read; a source whose listing it did not reach is `out-of-time`. All three make the run exit
+   **degraded** (a distinct exit code the workflow treats as success-with-annotation) rather than fail:
+   the source keeps its evidence and cursor, and real failures still fail the run loudly. Every nightly run does full
    (cheap) enumeration plus budgeted detail fetches with persistent per-source cursors, converging
    to full coverage across nights; the weekly sweep additionally runs two source kinds that are too
    slow/quota-limited for nightly cadence: **archive mining** (`arc-*` sources, e.g. Wayback
