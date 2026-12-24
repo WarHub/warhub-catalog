@@ -615,10 +615,13 @@ def test_sources_without_a_crossover_block_declare_none() -> None:
 
 
 def test_no_crossed_set_also_reaches_the_paint_catalog() -> None:
-    """T3, and the whole point: A SOURCE'S CROSSOVER PREDICATE IS EXACTLY WHAT ITS PAINT BRIDGE
-    REFUSES. A row the product resolver admits must not also be published as an individual paint
+    """T3, and the whole point: WHAT CROSSES AS SOMETHING OTHER THAN A PAINT IS NO PAINT. A box, a
+    brush or a book the product resolver admits must not also be published as an individual paint
     -- that is the double-publish `catalog: paints` exists to prevent, re-opened one carve-out at
-    a time. Measured 2026-08-05: 0 of the 545 selected rows appear in any brand's harvest file.
+    a time.
+
+    A row that crosses as `category: paint` is a single bottle, and a bottle belongs in both
+    catalogs: AK's thinners and primers cross from its shop and are paints of its catalogue.
 
     Joins on the BRIDGE's own code convention, not on `sourceUrl`: every Reaper single on a line
     page shares one URL, so a URL join reports false hits for all 115 Reaper sets.
@@ -657,14 +660,14 @@ def test_no_crossed_set_also_reaches_the_paint_catalog() -> None:
             if not raw.strip():
                 continue
             observation = json.loads(raw)
-            if not crossover.matches(observation, spec):
+            if crossover.category_for(observation, spec) in (None, "paint"):
                 continue
             code = spell(str(observation.get("sku") or ""))
             if code and code in published:
                 offenders.append((brand, code, observation.get("name")))
 
     assert not offenders, (
-        f"rows that cross to the product catalog AND publish as paints: {offenders}"
+        f"rows that cross to the product catalog as no paint AND publish as paints: {offenders}"
     )
 
 

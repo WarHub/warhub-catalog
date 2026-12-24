@@ -1144,6 +1144,7 @@ def bridge_ak() -> BrandHarvest:
 
     `AK_FAMILIES` names the ranges with an article number or a title shape of their own; the rest
     are told apart by the range AK prints after the name ("PURPLE – STANDARD") or by the shelf.
+    The ranges that reader has never been shown come from AK's catalogue (data/paints/lists/ak-interactive.yaml).
     Additions are born without a colour; AK's charts supply it (swatch-sources.yaml).
     """
     catalog = Catalog("ak-interactive", BRANDS_DIR)
@@ -1233,10 +1234,17 @@ def bridge_ak() -> BrandHarvest:
              **observed_price(o, "mfr-ak-interactive")}
         )
 
-    # The old acrylics. AK's catalogue prints, beside each 3rd Gen colour, the "AK old reference" it
-    # took over from.
     maker_list = read_maker_list("ak-interactive")
     common = {"sourceUrl": next((x["url"] for x in maker_list.get("lists") or []), None), "source": "ak-catalogue"}
+    for group in maker_list.get("ranges") or []:
+        for code, paint in group["paints"].items():
+            if code not in listed:
+                facts = {k: v for k in ("type", "metallic", "finish", "volumeMl", "container", "soldSeparately")
+                         if (v := paint.get(k, group.get(k))) is not None}
+                out.additions.append({"name": paint["name"], "set": group["set"], "productCode": code, **facts, **common})
+
+    # The old acrylics. AK's catalogue prints, beside each 3rd Gen colour, the "AK old reference" it
+    # took over from.
     added = {str(a["productCode"]): f"{a['name']}|{a['set']}" for a in out.additions if a.get("productCode")}
     for code, old in (maker_list.get("replaces") or {}).items():
         # The successor by its id, which no renaming moves; a paint this run adds has none yet.

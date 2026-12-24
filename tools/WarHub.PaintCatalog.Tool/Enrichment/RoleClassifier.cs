@@ -131,9 +131,16 @@ public static partial class RoleClassifier
     // Effect paints, colourless and a medium. The spray cans say what they are, but for the seven
     // Wargame cans (AK1052-AK1059), which carry a colour's name and which AK sells for "priming
     // your miniatures": the undercoats Citadel and Army Painter sell as cans are primers too.
+    // Xtreme Metal holds the three primers under the metals and what cleans up after them. Of the
+    // Auxiliary Products the varnishes are named so, but for the clear coats AK calls gauzy agents
+    // and the matt one it calls Antishine; the rest thins, fixes, chips or burnishes.
     private static string? ClassifyAkInteractive(string set, string name, string productCode) => set switch
     {
-        "Abteilung 502 Pigments" => Pigment,
+        "Abteilung 502 Pigments" or "Pigments" => Pigment,
+        "Pastes & Textures" => name == "Natural Leaves & Plants Neutral Protection" ? Medium : Texture,
+        "Wargame Terrains" => Texture,
+        "Auxiliary Products" => AkClearCoat().IsMatch(name) ? Varnish : CleanerName().IsMatch(name) ? Cleaner : Medium,
+        "Xtreme Metal" => CleanerName().IsMatch(name) ? Cleaner : PrimerWord().IsMatch(name) ? Primer : Colour,
         "Spray" => VarnishName().IsMatch(name) ? Varnish
             : PrimerWord().IsMatch(name) || AkWargameSpray().IsMatch(productCode) ? Primer : Colour,
         "Auxiliary (3rd Gen)" => Medium,
@@ -333,7 +340,7 @@ public static partial class RoleClassifier
     /// Super Clear` -- fixed here).
     /// </summary>
     [GeneratedRegex(
-        @"\bvarnish(,?\s*\d+\s*ml)?$|^varnish (gloss|matt|matte|satin)$|\bsealer\b|\bclear coat\b|^'?ardcoat$|^stormshield$" +
+        @"\bvarnish(,?\s*\d+\s*ml)?$|^varnish (ultra )?(gloss|matt|matte|satin)$|\bsealer\b|\bclear coat\b|^'?ardcoat$|^stormshield$" +
         @"|^((flat|matt|matte|gloss|semi[- ]?gloss|satin|pearl)\s+)?(super\s+(smooth\s+)?)?clear(\s+(iii|ii|gray tone|uv cut))?$" +
         @"|^(flat|gloss|satin|semi[- ]?gloss) (top ?coat|lacquer)$|^top ?coat\b",
         RegexOptions.IgnoreCase | RegexOptions.Compiled)]
@@ -406,6 +413,10 @@ public static partial class RoleClassifier
     /// <summary>Army Painter only, whose ranges are trusted not to name a colour `Primer`.</summary>
     [GeneratedRegex(@"\bprimer\b", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
     private static partial Regex PrimerWord();
+
+    /// <summary>The clear coats among AK's Auxiliary Products.</summary>
+    [GeneratedRegex(@"\bvarnish\b|\bgauzy agent\b|^precision antishine$", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
+    private static partial Regex AkClearCoat();
 
     /// <summary>AK's Wargame Sprays, all with the same text on AK's page. AK1055 is not on it.</summary>
     [GeneratedRegex(@"^AK105[2-9]$", RegexOptions.IgnoreCase | RegexOptions.Compiled)]

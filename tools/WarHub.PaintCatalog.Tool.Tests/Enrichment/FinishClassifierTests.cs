@@ -90,6 +90,10 @@ public class FinishClassifierTests
     [InlineData("ak-interactive", "Dual Exo", "Tauro Red", "Satin")]
     [InlineData("vallejo", "True Metallic Metal", "Gold Shade", "Satin", false)]
     [InlineData("ak-interactive", "Dual Exo Scenery", "Mud Brown", "Matte")]
+    [InlineData("ak-interactive", "Pastes & Textures", "Water Gel Swamp Green", "Gloss")]
+    [InlineData("ak-interactive", "Pastes & Textures", "Water Foam", "Matte")]
+    [InlineData("vallejo", "Diorama FX", "Still Water 35 ml", "Gloss")]
+    [InlineData("vallejo", "Weathering FX", "Wet Effects", "Gloss")]
     [InlineData("army-painter", "Quickshade Dip", "Strong Tone", "Gloss")]
     // These three makers sell one colour in several sheens, so where nothing states it, it is unknown.
     [InlineData("tamiya", "Lacquer Paint", "Buff", null)]

@@ -24,8 +24,8 @@ ak-interactive:
   counts:
     sets: 212
     refs: 1223
-    members: 1213
-    unresolved: 10
+    members: 1215
+    unresolved: 8
     quantified: 0
   sets:
     ak-interactive/AK1063:
@@ -5066,6 +5066,14 @@ ak-interactive:
       brand: ak-interactive
       from: description
       members:
+        - ref: AK088
+          brand: ak-interactive
+          paint: Worn Effects Acrylic Fluid|Auxiliary Products
+          productCode: AK088
+        - ref: AK089
+          brand: ak-interactive
+          paint: Heavy Chipping Acrylic Fluid|Auxiliary Products
+          productCode: AK089
         - ref: AK11113
           brand: ak-interactive
           paint: Chocolate (chipping)|Standard (3rd Gen)
@@ -5074,11 +5082,6 @@ ak-interactive:
           brand: ak-interactive
           paint: Aluminium|Metallic (3rd Gen)
           productCode: AK11207
-      unresolved:
-        - ref: AK088
-          reason: 'no paint in brand(s) ''ak-interactive'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
-        - ref: AK089
-          reason: 'no paint in brand(s) ''ak-interactive'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
     ak-interactive/AK16021:
       name: PRIMARY COLORS – INK SET
       brand: ak-interactive

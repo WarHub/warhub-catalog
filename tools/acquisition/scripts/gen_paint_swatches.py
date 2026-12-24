@@ -81,6 +81,7 @@ from warhub_acquisition.swatch.gw_tile import (  # noqa: E402
 from warhub_acquisition.swatch.item_image import ItemImageSpec, sample_item, template_url  # noqa: E402
 from warhub_acquisition.swatch.pdf_cells import CellChartSpec, canonical_code, extract_cells  # noqa: E402
 from warhub_acquisition.swatch.pdf_chart import (  # noqa: E402
+    RENDER_DPI,
     ChartSpec,
     SampleSpec,
     extract_chart,
@@ -189,6 +190,7 @@ def load_specs(path: Path | None = None) -> dict[str, tuple[dict, list]]:
                         ),
                         set_name=chart.get("set"),
                         gradient_stops=int(chart.get("gradientStops", 0)),
+                        page=None if chart.get("page") is None else int(chart["page"]),
                     )
                 )
                 continue
@@ -1056,14 +1058,22 @@ def main(argv: list[str] | None = None, *, client_factory: Callable[[dict], obje
             raw = client.get_response(spec.url).content
             sha = hashlib.sha256(raw).hexdigest()
             if isinstance(spec, GridSpec):
-                from PIL import Image
+                scale = 1.0
+                if spec.page is None:
+                    from PIL import Image
 
-                chart_image = Image.open(io.BytesIO(raw)).convert("RGB")
-                swatches = extract_grid(chart_image, spec)
-                renders = {0: chart_image}  # extract_grid stamps page=0 on every swatch
+                    chart_image = Image.open(io.BytesIO(raw)).convert("RGB")
+                else:
+                    import pdfplumber
+
+                    scale = RENDER_DPI / 72
+                    with pdfplumber.open(io.BytesIO(raw)) as pdf:
+                        chart_image = pdf.pages[spec.page].to_image(resolution=RENDER_DPI).original.convert("RGB")
+                swatches = extract_grid(chart_image, spec, scale)
+                renders = {spec.page or 0: chart_image}  # the page extract_grid stamps on every swatch
                 method = "grid-image"
                 # Full cells at ~original scale so the printed code stays readable.
-                sheet_size = {"row_h": round(spec.cell_h) + 12, "crop_w": round(spec.cell_w) + 16}
+                sheet_size = {"row_h": round(spec.cell_h * scale) + 12, "crop_w": round(spec.cell_w * scale) + 16}
             elif isinstance(spec, CellChartSpec):
                 import pdfplumber
 

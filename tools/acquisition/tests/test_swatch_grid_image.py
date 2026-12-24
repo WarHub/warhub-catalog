@@ -72,6 +72,14 @@ def test_a_cell_drawn_as_a_run_of_tones_gives_them_as_stops_and_its_middle_as_th
     assert swatch.confidence == "high"
 
 
+def test_a_page_of_a_pdf_is_measured_in_points_and_read_in_pixels() -> None:
+    page = build_grid()
+    spec = dataclasses.replace(SPEC, page=7, origin_x=ORIGIN_X / 2, origin_y=ORIGIN_Y / 2, cell_w=CELL_W / 2, cell_h=CELL_H / 2)
+    swatches = extract_grid(page, spec, scale=2)
+    assert [(s.page, s.code, s.rgb, s.crop_box_px) for s in swatches] == [
+        (7, s.code, s.rgb, s.crop_box_px) for s in extract_grid(page, SPEC)]
+
+
 def test_a_flat_cell_has_no_stops() -> None:
     assert all(s.stops == () for s in extract_grid(build_grid(), SPEC))
 

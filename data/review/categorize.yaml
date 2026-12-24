@@ -3,13 +3,13 @@ summary:
   undecided: 1912
   byBasis:
     code: 8338
-    lexicon: 724
-    mapped: 17149
-    override: 12
-    paint-barcode: 47
+    lexicon: 714
+    mapped: 17144
+    override: 17
+    paint-barcode: 57
     stated: 1558
     unknown: 1912
-  decidedThisRun: 26258
+  decidedThisRun: 26253
   gameSystemsByBasis:
     classified: 989
     code: 5117
@@ -28,14 +28,23 @@ summary:
     unknown: 2077
   rolesByBasis:
     code: 92
-    lexicon: 93
+    lexicon: 87
     mapped: 1452
     none: 22944
-    override: 3
-    paint-archive: 2985
+    override: 8
+    paint-archive: 3025
     stated: 131
-    unknown: 2040
+    unknown: 2001
 conflicts:
+  - entity: ak-interactive/AK329
+    type: paint-barcode-vs-taxonomy
+    detail: the paint catalog publishes this barcode, but ret-radaddel tags~AK Werkzeuge,AK-Zubehör,AK-ZUBEHÖR*,Army Painter Werkzeuge,WERKZEUGE AP*,Kleber,AK-GLUE RANGE*,Malzubehör,Modelliermassen,Masking Tapes,Magnetfolie,MAGNETE*,Nasspaletten,NASSPALETTEN*,Modular Workshop System,MODULAR WORKSHOP SYSTEM*,AK-Airbrush,AK-AIRBRUSH*,Airbrush Schablonen,Airbrush Schläuche,Airbrush Pistolen,Adapter und Kupplungen,AK-Stencils,VALLEJO STENCILS*,AK Bases says hobby-auxiliary
+  - entity: ak-interactive/AK582
+    type: paint-barcode-vs-taxonomy
+    detail: the paint catalog publishes this barcode, but ret-radaddel tags~AK Werkzeuge,AK-Zubehör,AK-ZUBEHÖR*,Army Painter Werkzeuge,WERKZEUGE AP*,Kleber,AK-GLUE RANGE*,Malzubehör,Modelliermassen,Masking Tapes,Magnetfolie,MAGNETE*,Nasspaletten,NASSPALETTEN*,Modular Workshop System,MODULAR WORKSHOP SYSTEM*,AK-Airbrush,AK-AIRBRUSH*,Airbrush Schablonen,Airbrush Schläuche,Airbrush Pistolen,Adapter und Kupplungen,AK-Stencils,VALLEJO STENCILS*,AK Bases says hobby-auxiliary
+  - entity: ak-interactive/AK893
+    type: paint-barcode-vs-taxonomy
+    detail: the paint catalog publishes this barcode, but ret-radaddel tags~AK Werkzeuge,AK-Zubehör,AK-ZUBEHÖR*,Army Painter Werkzeuge,WERKZEUGE AP*,Kleber,AK-GLUE RANGE*,Malzubehör,Modelliermassen,Masking Tapes,Magnetfolie,MAGNETE*,Nasspaletten,NASSPALETTEN*,Modular Workshop System,MODULAR WORKSHOP SYSTEM*,AK-Airbrush,AK-AIRBRUSH*,Airbrush Schablonen,Airbrush Schläuche,Airbrush Pistolen,Adapter und Kupplungen,AK-Stencils,VALLEJO STENCILS*,AK Bases says hobby-auxiliary
   - entity: games-workshop/60010399003
     type: category-disagreement
     detail: 'retailer: ret-gamenerdz=board-game; ret-goblingaming=miniatures -- a tie, left to the code and name rungs'

@@ -5,7 +5,8 @@
 #   relative to each code label's (x0, top) -- negative dy means the chip sits above the
 #   label.
 # - type: grid-image -- raster chart image: grid geometry in pixels (origin + cell pitch +
-#   cols/rows), the sequential code spec the cells spell out (prefix/start/pad, maxCount
+#   cols/rows; in points when `page`, counted from 0, names the page of a PDF whose codes are drawn
+#   instead of written), the sequential code spec the cells spell out (prefix/start/pad, maxCount
 #   stops before logo-covered or unprinted trailing cells, skipCells punches mid-grid
 #   holes; or prefix/list where the codes do not run in sequence), and the per-cell sampling
 #   sub-region as cell fractions (dodges the printed code/name text). A chart that prints names and no codes lists them in `names` instead, in
@@ -104,6 +105,84 @@ ak-interactive:
       # Cells print the code at ~y 0.10-0.25 and the name at ~y 0.63-0.75; this band
       # samples pure fill between the two.
       sample: { x0: 0.10, y0: 0.30, x1: 0.90, y1: 0.58 }
+    # From here on, the ranges of the 2026 catalogue that the shop shows without a colour chip. The
+    # catalogue has none for Gouache, Abteilung 502's pigments and the enamel effects.
+    - id: oils-catalogue-2026
+      url: https://ak-masters.com/app/pdf/AK_Catalogue2026.pdf
+      # A round chip above each centred label, with a shadow along its upper left edge. The white one
+      # comes out as paper and is dropped.
+      codePattern: 'AKABT\d{3}'
+      pages: [57]
+      set: Abteilung 502 Oils
+      sample: { dx: 8, dy: -33, width: 20, height: 19 }
+    - id: dense-acrylics-catalogue-2026
+      url: https://ak-masters.com/app/pdf/AK_Catalogue2026.pdf
+      # A painted stroke under each label, with the name printed across its middle.
+      codePattern: 'AKAD0\d\d'
+      pages: [64]
+      set: Artistic Dense Acrylic
+      sample: { dx: -25, dy: 11, width: 14, height: 20 }
+    - id: xtreme-metal-catalogue-2026
+      url: https://ak-masters.com/app/pdf/AK_Catalogue2026.pdf
+      # A sphere under each label. A window shines in its upper half, so the band under it is the colour.
+      codePattern: 'AK(47[1-9]|48\d|669|67\d)'
+      pages: [60]
+      set: Xtreme Metal
+      sample: { dx: 4, dy: 34.5, width: 14, height: 7, inset: 0 }
+    # A disc up and left of each label, at one of two distances, with a gleam from its upper left to its
+    # lower right. The upper right is the colour.
+    - id: true-metal-catalogue-2026
+      url: https://ak-masters.com/app/pdf/AK_Catalogue2026.pdf
+      codePattern: 'AK4(5[03478]|60)'
+      pages: [61]
+      set: True Metal
+      sample: { dx: -54, dy: -105.5, width: 5, height: 5, inset: 0 }
+    - id: true-metal-2-catalogue-2026
+      url: https://ak-masters.com/app/pdf/AK_Catalogue2026.pdf
+      codePattern: 'AK4(5[12569]|61)'
+      pages: [61]
+      set: True Metal
+      sample: { dx: -62, dy: -105.5, width: 5, height: 5, inset: 0 }
+    - id: pigments-catalogue-2026
+      url: https://ak-masters.com/app/pdf/AK_Catalogue2026.pdf
+      # A heap of the powder above each label.
+      codePattern: 'AK(0\d\d|14\d|20\d\d)'
+      pages: [55]
+      set: Pigments
+      sample: { dx: 0, dy: -52, width: 24, height: 22, inset: 0 }
+    # The disc printed on each can. What is left out: the varnishes and the metal and resin primers, whose
+    # discs are all the same grey, and the Wargame cans, shown by a miniature under coloured light.
+    - id: sprays-catalogue-2026
+      url: https://ak-masters.com/app/pdf/AK_Catalogue2026.pdf
+      codePattern: 'AK10(1[89]|2\d)'
+      pages: [68]
+      set: Spray
+      sample: { dx: 7.5, dy: -39.3, width: 6, height: 6, inset: 0 }
+    - id: primer-sprays-catalogue-2026
+      url: https://ak-masters.com/app/pdf/AK_Catalogue2026.pdf
+      codePattern: 'AK10(09|1[01])'
+      pages: [68]
+      set: Spray
+      sample: { dx: 11.7, dy: -64, width: 5, height: 5, inset: 0 }
+    - id: dual-exo-catalogue-2026
+      type: grid-image
+      url: https://ak-masters.com/app/pdf/AK_Catalogue2026.pdf
+      page: 66
+      # The codes are drawn, in order: AK1501 to AK1542, light and dark (A and B) of 21 colours. The
+      # name is printed across each cell, clear of its upper left corner.
+      grid: { originX: 39.44, originY: 298.3, cellWidth: 46.53, cellHeight: 39.97, cols: 11, rows: 4 }
+      codes: { prefix: AK, start: 1501, pad: 4, maxCount: 42 }
+      set: Dual Exo
+      sample: { x0: 0.03, y0: 0.06, x1: 0.16, y1: 0.42 }
+    - id: dual-exo-scenery-catalogue-2026
+      type: grid-image
+      url: https://ak-masters.com/app/pdf/AK_Catalogue2026.pdf
+      page: 66
+      # Two rows of discs, the light tone of each pair above the dark one.
+      grid: { originX: 79.1, originY: 748.55, cellWidth: 82.24, cellHeight: 27.4, cols: 6, rows: 2 }
+      codes: { prefix: AK, list: ['1571', '1573', '1575', '1577', '1579', '1587', '1572', '1574', '1576', '1578', '1580', '1588'] }
+      set: Dual Exo Scenery
+      sample: { x0: 0.42, y0: 0.3, x1: 0.58, y1: 0.7 }
 army-painter:
   uaProfile: browser # thearmypainter.com Shopify bot management 429s bot UAs (mfr-armypainter precedent)
   # No TAP chart PDF is code-anchored (posters/naming charts are name-keyed or raster-text;

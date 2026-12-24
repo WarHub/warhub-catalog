@@ -72,6 +72,9 @@ public static class VolumeTable
         // size; the shops do (AK012, AK045, AK046 and the box AK064, "3x 35ml enamel", 2026-12-23).
         // The panel liners state their own 30 ml, and the three acrylic effects are in overrides.yaml.
         new("ak-interactive", ["Weathering Effects"], 35, "jar"),
+        // The harvest states the size of each jar but the four that come in the rally boxes, whose size
+        // no source gives.
+        new("ak-interactive", ["Pastes & Textures"], null, "jar"),
         new("vallejo", ["Liquid Gold"], 35, "jar"),
         new("vallejo", ["Premium Airbrush Color"], 60, "bottle"),
         new("vallejo", ["Hobby Paint"], 400, "spray"),

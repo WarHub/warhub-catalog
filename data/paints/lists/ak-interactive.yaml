@@ -1,17 +1,223 @@
-# Hand-read from the maker's own catalogue: which old acrylic each 3rd Gen colour took over from. The
-# paints themselves are read from AK's shop.
+# Hand-read from the maker's own catalogue: the ranges its shop has never shown our reader, and which old
+# acrylic each 3rd Gen colour took over from. AK's other paints are read from its shop.
 #
-# Read by bridge_ak in tools/acquisition/scripts/gen_paint_harvest.py. `replaces` maps a 3rd Gen code to
-# what the catalogue's equivalence tables print beside it under "AK old reference" (the AFV, Figure and
-# Aircraft series; the Generic range has no such column). The old paint is marked discontinued and
-# superseded by the new one. Six of the codes are in no list of AK's paints the archive has, and the
-# catalogue does not name them, so they are only reported.
+# Read by bridge_ak in tools/acquisition/scripts/gen_paint_harvest.py. `ranges` are paints to add, by
+# code. `replaces` maps a 3rd Gen code to what the catalogue's equivalence tables print beside it under
+# "AK old reference" (the AFV, Figure and Aircraft series; the Generic range has no such column). The old
+# paint is marked discontinued and superseded by the new one. Six of the codes are in no list of AK's
+# paints the archive has, and the catalogue does not name them, so they are only reported.
 ak-interactive:
   lists:
     - title: 'AK Interactive Catalogue 2026'
       url: https://ak-masters.com/app/pdf/AK_Catalogue2026.pdf
-      pages: '14-17'
+      pages: '14-17, 51, 53, 56, 57, 61-63, 69, 83-85, 89, 98, 99, 101'
       read: '2026-12-23'
+  ranges:
+    # Page 56. AK prints no size; its fixer, in the same jar, is 35 ml, and so are the pigments in the shops.
+    - set: Pigments
+      volumeMl: 35
+      container: jar
+      paints:
+        AK039: {name: Black}
+        AK040: {name: Light Dust}
+        AK041: {name: North Africa Dust}
+        AK042: {name: European Earth}
+        AK043: {name: Medium Rust}
+        AK044: {name: Light Rust}
+        AK081: {name: Dark Earth}
+        AK085: {name: Track Rust}
+        AK086: {name: Dark Steel}
+        AK140: {name: Sienna Soil}
+        AK141: {name: Vietnam Earth}
+        AK142: {name: White Ashes}
+        AK143: {name: Burnt Umber}
+        AK144: {name: Burnt Rust Red}
+        AK145: {name: City Dirt}
+        AK146: {name: Asphalt Road Dirt}
+        AK147: {name: Middle East Soil}
+        AK148: {name: Faded Green}
+        AK2038: {name: Smoke}
+        AK2041: {name: Burnt Jet Engine}
+        AK2042: {name: Dark Rust}
+        AK2043: {name: Ocher Rust}
+    # Page 62: wax paints in tubes, 20 ml in the shops. The captions of AK459 and AK460 are swapped there:
+    # the tube over AK459 is labelled Iron and the one over AK460 Brass, as the shops name them.
+    - set: True Metal
+      volumeMl: 20
+      container: tube
+      paints:
+        AK450: {name: Gold}
+        AK451: {name: Metallic Blue}
+        AK452: {name: Metallic Purple}
+        AK453: {name: Old Bronze}
+        AK454: {name: Copper}
+        AK455: {name: Aluminium}
+        AK456: {name: Dark Aluminium}
+        AK457: {name: Steel}
+        AK458: {name: Silver}
+        AK459: {name: Iron}
+        AK460: {name: Brass}
+        AK461: {name: Gun Metal}
+    # Page 53, and the fluid of page 51.
+    - set: Weathering Effects
+      volumeMl: 35
+      container: jar
+      paints:
+        AK079: {name: Wet Effects Fluid}
+        AK324: {name: Dark Sepia Pin Wash}
+        AK325: {name: Dark Umber Pin Wash}
+        AK326: {name: Black Pin Wash}
+    # Page 57: the bottles of the boxes for trains (AK7000, AK7010, AK7020 and AK7023), 35 ml in the shops,
+    # which no page of the catalogue shows alone.
+    - set: Weathering Effects
+      volumeMl: 35
+      container: jar
+      soldSeparately: false
+      paints:
+        AK7001: {name: Streaking Grime}
+        AK7002: {name: Rust Streaks}
+        AK7003: {name: Neutral Grey Wash}
+        AK7011: {name: Light Rust Wash}
+        AK7012: {name: Shafts and Bearings Grease}
+        AK7013: {name: Light Dust Deposit}
+        AK7021: {name: Rainmarks}
+        AK7022: {name: Decay Effect}
+        AK7024: {name: Railroad Wash}
+    # Page 61, "a dedicated cleaner/thinner, three different dedicated primers". The primers are 100 ml in
+    # the shops.
+    - set: Xtreme Metal
+      paints:
+        AK470: {name: Xtreme Cleaner and Thinner, volumeMl: 100, container: bottle, type: Technical, metallic: false}
+        AK757: {name: Black Primer and Microfiller, volumeMl: 100, container: bottle, type: Primer, metallic: false}
+        AK758: {name: Grey Primer and Microfiller, volumeMl: 100, container: bottle, type: Primer, metallic: false}
+        AK759: {name: White Primer and Microfiller, volumeMl: 100, container: bottle, type: Primer, metallic: false}
+    # Page 63: an ink that dries to a mirror, and what thins it.
+    - set: Super Chrome
+      volumeMl: 60
+      container: bottle
+      paints:
+        AK9198: {name: Super Chrome}
+        AK9199: {name: Thinner Cleaner for Super Chrome, type: Technical, metallic: false}
+    # Page 69.
+    - set: Spray
+      volumeMl: 150
+      container: spray
+      paints:
+        AK1018: {name: Microfiller Primer}
+        AK1021: {name: Flesh Base}
+    # Page 99.
+    - set: Primer (3rd Gen)
+      volumeMl: 100
+      container: bottle
+      paints:
+        AK11252: {name: Varnish Ultra Matt}
+    # Pages 98, 99 and 101: what thins, cleans, seals and fixes. Not here: the two-part anti-slip texture
+    # (AK8200), the putties and the shine wax (AK9050), which are products. Where the pages print no size it
+    # is the shops'. The captions of AK9315 and AK9316 are swapped: AK's shop and others sell AK9315 as the
+    # cleaner for acrylics, and the two barcodes run in that order.
+    - set: Auxiliary Products
+      paints:
+        AK011: {name: White Spirit, volumeMl: 35, container: jar}
+        AK047: {name: White Spirit, volumeMl: 100, container: bottle}
+        AK048: {name: Pigment Fixer, volumeMl: 35, container: jar}
+        AK049: {name: Odorless Thinner, volumeMl: 35, container: jar}
+        AK050: {name: Odorless Thinner, volumeMl: 100, container: bottle}
+        AK088: {name: Worn Effects Acrylic Fluid, volumeMl: 35, container: jar}
+        AK089: {name: Heavy Chipping Acrylic Fluid, volumeMl: 35, container: jar}
+        AK119: {name: Perfect Cleaner, volumeMl: 100, container: bottle}
+        AK159: {name: Metal Burnishing Fluid, metallic: false, volumeMl: 100, container: bottle}
+        AK174: {name: Photoetch Burnishing, volumeMl: 100, container: bottle}
+        AK183: {name: Varnish Ultra Matte, volumeMl: 60, container: bottle}
+        AK186: {name: Paint Stripper, volumeMl: 100, container: bottle}
+        AK190: {name: Varnish Matte, volumeMl: 60, container: bottle}
+        AK191: {name: Varnish Satin, volumeMl: 60, container: bottle}
+        AK192: {name: Varnish Gloss, volumeMl: 60, container: bottle}
+        AK329: {name: Decal Setter, volumeMl: 18, container: dropper}
+        AK330: {name: Decal Softener, volumeMl: 18, container: dropper}
+        AK582: {name: Decal Adapter Solution, volumeMl: 100, container: bottle}
+        AK665: {name: Texturizer Acrylic Resin, volumeMl: 100, container: bottle}
+        AK712: {name: Acrylic Thinner, volumeMl: 60, container: bottle}
+        AK737: {name: Drying Retarder, volumeMl: 60, container: bottle}
+        AK893: {name: Gauzy Agent Glass Coat, finish: Gloss, volumeMl: 100, container: jar}
+        AK894: {name: Intermediate Gauzy Agent Shine Enhancer, finish: Gloss, volumeMl: 100, container: bottle}
+        AK8077: {name: 'Multipurpose Ceramic Varnish (Super Gloss)', volumeMl: 60, container: bottle}
+        AK9315: {name: Atomizer Cleaner for Acrylic, volumeMl: 125, container: bottle}
+        AK9316: {name: Atomizer Cleaner for Enamel, volumeMl: 125, container: bottle}
+        AK9322: {name: Precision Antishine, volumeMl: 40, container: bottle}
+        AK11500: {name: Thinner, volumeMl: 100, container: bottle}
+        AK11505: {name: Perfect Cleaner, volumeMl: 250, container: bottle}
+        AK11586: {name: Paint Stripper, volumeMl: 250, container: bottle}
+    # Pages 83 to 85, and two pots of page 101. Not here: the resins, which are kits of two parts, and what
+    # is strewn on, the snow powder (AK8010) and the glitter (AK8037).
+    - set: 'Pastes & Textures'
+      paints:
+        AK617: {name: Weathering Plaster Base, volumeMl: 100, container: jar}
+        AK897: {name: Easy Cast Texture, volumeMl: 75, container: jar}
+        AK8002: {name: Water Gel Transparent, volumeMl: 250, container: jar}
+        AK8003: {name: Water Gel Atlantic Blue, volumeMl: 250, container: jar}
+        AK8004: {name: Water Gel Pacific Blue, volumeMl: 250, container: jar}
+        AK8006: {name: Water Gel Swamp Green, volumeMl: 250, container: jar}
+        AK8007: {name: Water Gel Effects, volumeMl: 100, container: jar}
+        AK8008: {name: Still Water, volumeMl: 250, container: bottle}
+        AK8009: {name: Snow Sprinkles, volumeMl: 100, container: jar}
+        AK8011: {name: Terrains Snow, volumeMl: 250, container: jar}
+        AK8013: {name: Terrains Asphalt, volumeMl: 250, container: jar}
+        AK8014: {name: Terrains Concrete, volumeMl: 250, container: jar}
+        AK8015: {name: Terrains Dry Ground, volumeMl: 250, container: jar}
+        AK8016: {name: Terrains Wet Ground, volumeMl: 250, container: jar}
+        AK8017: {name: Terrains Muddy Ground, volumeMl: 250, container: jar}
+        AK8018: {name: Terrains Dark Earth, volumeMl: 250, container: jar}
+        AK8019: {name: Terrains Beach Sand, volumeMl: 250, container: jar}
+        AK8020: {name: Terrains Desert Sand, volumeMl: 250, container: jar}
+        AK8021: {name: Terrains Light Earth, volumeMl: 250, container: jar}
+        AK8022: {name: Terrains Sandy Desert, volumeMl: 250, container: jar}
+        AK8023: {name: Terrains Neutral Texture for Earth, volumeMl: 250, container: jar}
+        AK8025: {name: Neutral Texture for Rough Terrain, volumeMl: 250, container: jar}
+        AK8026: {name: Splatter Effects Wet Mud, volumeMl: 100, container: jar}
+        AK8027: {name: Splatter Effects Dry Mud, volumeMl: 100, container: jar}
+        AK8028: {name: Puddles, finish: Gloss, volumeMl: 60, container: bottle}
+        AK8029: {name: Splatter Effects Wet Ground, volumeMl: 100, container: jar}
+        AK8030: {name: Splatter Effects Stirred Earth, volumeMl: 100, container: jar}
+        AK8031: {name: Splatter Effects Accumulated Dust, volumeMl: 100, container: jar}
+        AK8032: {name: 'Dark & Dry Crackle Effects', volumeMl: 100, container: jar}
+        AK8033: {name: 'Light & Dry Crackle Effects', volumeMl: 100, container: jar}
+        AK8034: {name: Wet Crackle Effects, volumeMl: 100, container: jar}
+        AK8035: {name: Splatter Effects Dirt, volumeMl: 100, container: jar}
+        AK8036: {name: Water Foam, volumeMl: 100, container: jar}
+        AK8038: {name: Moss Texture, volumeMl: 100, container: jar}
+        AK8040: {name: Corrosion Texture, volumeMl: 100, container: jar}
+        AK8042: {name: 'Natural Leaves & Plants Neutral Protection', volumeMl: 250, container: bottle}
+    # Page 57: the jars of the rally boxes (AK4089, AK4090 and AK4091 there, AK8089 to AK8091 in the shops).
+    - set: 'Pastes & Textures'
+      soldSeparately: false
+      paints:
+        AK8085: {name: Stirred Earth Splatter Effects}
+        AK8086: {name: Dirt Splatter Effects}
+        AK8087: {name: Wet Ground Splatter Effects}
+        AK8088: {name: Snow Texture}
+    # Page 89.
+    - set: Wargame Terrains
+      volumeMl: 100
+      container: jar
+      paints:
+        AK1217: {name: Plague Ground}
+        AK1218: {name: Fire Land}
+        AK1219: {name: Shadow Soil}
+        AK1220: {name: Daemon Earth}
+        AK1221: {name: Sunrise Blaze}
+        AK1222: {name: Turquoise Mine}
+        AK1223: {name: Emerald Sphere}
+        AK1224: {name: Lunar Desert}
+        AK1225: {name: Dark Earth}
+        AK1226: {name: Muddy Ground}
+        AK1227: {name: Snow}
+        AK1228: {name: Asphalt}
+        AK1229: {name: Concrete}
+        AK1230: {name: Wet Ground}
+        AK1231: {name: Dry Ground}
+        AK1232: {name: Bloody Land}
+        AK1233: {name: Sorcery Ground}
+        AK1234: {name: Volcanic Earth}
   # Ranges in which the archive has paints that neither the catalogue nor AK's shop lists, though the
   # catalogue prints 566 of the 571 acrylics that shop sells (read 2026-12-23) and no set on sale there
   # names one. AK never says it withdrew them, so those paints are suspected-discontinued.
