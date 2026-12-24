@@ -32,6 +32,7 @@ public class PaintTypeClassifierTests
     [InlineData("kimera-kolors", "Velvet Inks", "Ink")]
     [InlineData("mission-models", "Mission Models RC", "Standard")]
     [InlineData("andrea-color", "Andrea Color", "Standard")]
+    [InlineData("mr-paint", "Clear", "Transparent")]
     [InlineData("mission-models", "Mission Models Additives", "Technical")]
     [InlineData("kimera-kolors", "Velvet Light Blender", "Ink")]
     [InlineData("kimera-kolors", "Kimera Kolors Signature Blend", "Standard")]

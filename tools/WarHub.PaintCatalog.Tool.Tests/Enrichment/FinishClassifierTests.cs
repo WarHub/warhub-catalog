@@ -101,6 +101,8 @@ public class FinishClassifierTests
     [InlineData("mission-models", "Mission Models", "Olive Drab US Army", null)]
     [InlineData("mission-models", "Mission Models", "Flat Clear Coat", "Matte")]
     [InlineData("mr-hobby", "Mr Color", "Aircraft Gray", null)]
+    [InlineData("mr-paint", "Lacquer", "Dark Sea Grey BS 638", null)]
+    [InlineData("mr-paint", "Lacquer", "Exhaust Soot Matt", "Matte")]
     [InlineData("ak-real-color", "Real Colors - Military (Dropper)", "NATO Green", null)]
     [InlineData("ak-real-color", "Real Colors - Standard (Dropper)", "Flat Black RAL 9005", "Matte")]
     public void TheSheenIsWhatTheRangeOrNameStates(string brand, string range, string name, string? expected, bool? stated = null) =>

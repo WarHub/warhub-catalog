@@ -38,6 +38,8 @@ public static class BrandRegistry
         new("Mission Models", "mission-models", "MissionModels.md"),
         new("Monument (Pro Acryl)", "monument-pro-acryl", "Monument.md"),
         new("Mr Hobby", "mr-hobby", "MrHobby.md"),
+        // Not the Arcturus file: the maker's shop has all of it (data/paints/harvest).
+        new("MR. Paint", "mr-paint", ArcturusFile: null),
         new("P3 (Privateer Press)", "p3", "P3.md"),
         new("Reaper", "reaper", "Reaper.md"),
         new("Scale75", "scale75", "Scale75.md"),

@@ -1255,3 +1255,30 @@ andrea-color:
       set: Primer
       rejectBackdrop: false
       region: { x0: 0.42, y0: 0.38, x1: 0.58, y1: 0.42 }
+mr-paint:
+  # The maker's own card of each paint: a field of the colour, over a strip with its number and name. On 288
+  # flat cards the community list has the card's colour (median distance 0, 2026-12-24). A metal's field runs
+  # from dark to a highlight and back, and its middle value is taken. A clear colour's fades to white from the
+  # corner where it is strongest.
+  rps: 1
+  charts:
+    - id: card-clear
+      type: item-image
+      useCatalogImages: true
+      set: Clear
+      rejectBackdrop: false
+      maxSpread: 200
+      region: { x0: 0.06, y0: 0.1, x1: 0.2, y1: 0.2 }
+      # The card of the soot is grey with two bands of the paint on it: overrides.yaml has its colour.
+      skipCodes: [MRP-180]
+    # MRP-295 is two bottles under one number, and its card shows both colours.
+    - { id: card-lacquer, type: item-image, useCatalogImages: true, set: Lacquer, rejectBackdrop: false, maxSpread: 255, skipCodes: [MRP-295],
+        region: { x0: 0.1, y0: 0.12, x1: 0.9, y1: 0.68 } }
+    - { id: card-aqua, type: item-image, useCatalogImages: true, set: Aqua Colors, rejectBackdrop: false, maxSpread: 255,
+        region: { x0: 0.1, y0: 0.12, x1: 0.9, y1: 0.68 } }
+    - { id: card-cars, type: item-image, useCatalogImages: true, set: Cars, rejectBackdrop: false, maxSpread: 255,
+        region: { x0: 0.1, y0: 0.12, x1: 0.9, y1: 0.68 } }
+    - { id: card-primer, type: item-image, useCatalogImages: true, set: Fine Surface Primer, rejectBackdrop: false, maxSpread: 255,
+        region: { x0: 0.1, y0: 0.12, x1: 0.9, y1: 0.68 } }
+    - { id: card-aqua-primer, type: item-image, useCatalogImages: true, set: Aqua Primer, rejectBackdrop: false, maxSpread: 255,
+        region: { x0: 0.1, y0: 0.12, x1: 0.9, y1: 0.68 } }

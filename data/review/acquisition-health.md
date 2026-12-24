@@ -1,6 +1,6 @@
 ## Acquisition health
 
-6 of 39 sources were not read by their latest run:
+6 of 40 sources were not read by their latest run:
 
 | source | status | run | why | recent runs |
 |---|---|---|---|---|
@@ -34,6 +34,7 @@
 | mfr-mission-models | 2026-12-24 | True | 280 | 0 | ok 1 | barcodes_found=271, detail_fetch_errors=0, details_fetched=280, enumeration_capped=0, enumeration_capped_by_400=0, fetched_pages=3, kept_paint_products=280, out_of_scope_vendor=48, products_seen=329, skipped_type=1, skipped_unknown_vendor=0 |
 | mfr-monument | 2026-12-23 |  | 255 |  | ok 1 |  |
 | mfr-mr-hobby | 2026-12-23 |  | 134 |  | ok 1 |  |
+| mfr-mr-paint | 2026-12-24 | True | 624 | 0 | ok 1 | fetched_pages=11, products_seen=624, skipped_unknown_vendor=0 |
 | mfr-para-bellum | 2026-12-24 | True | 434 | 15 | ok 14 | detail_fetch_errors=0, details_fetched=0, details_throttled=0, fetched_pages=6, gtins_found=0, pages_gone=0, products_seen=434, reported_total=434, skipped_unknown_vendor=0, unmapped_hints=85 |
 | mfr-pegaso | 2026-12-24 | True | 133 | 0 | ok 1 | categories_swept=2, fetched_pages=6, products_seen=133, skipped_unknown_vendor=0 |
 | mfr-reaper | 2026-12-23 |  | 571 |  | ok 1 |  |

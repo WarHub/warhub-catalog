@@ -313,11 +313,11 @@ carries no meaning.
 that the maintainer merges. Most brands come from
 [Arcturus5404/miniature-paints](https://github.com/Arcturus5404/miniature-paints), filled in from
 committed manufacturer harvests (`data/paints/harvest/`), makers' printed colour lists
-(`data/paints/lists/`) and swatch charts (`data/paints/swatches/`). A brand upstream does not list
-(`two-thin-coats`, `colour-forge`) is built from its maker's harvest alone. AK's two brands take
-their barcodes from the product catalog, by AK's own code: AK prints none, and the shops that do are
-read there. The two Games Workshop
-brands come from GW's own evidence instead:
+(`data/paints/lists/`) and swatch charts (`data/paints/swatches/`). A brand is built from its maker's
+harvest alone where the maker's own shop or list has the whole range (`ArcturusFile: null` in
+`Configuration/BrandRegistry.cs`). AK's two brands take their barcodes from the product catalog, by
+AK's own code: AK prints none, and the shops that do are read there. The two Games Workshop brands
+come from GW's own evidence instead:
 `citadel-colour`, the former label, and `warhammer-colour`, which succeeded it and holds the
 relabelled pots and Tone Pro. The path is trade and storefront evidence (the weekly acquisition
 sweep), then a roster per brand (`data/paints/rosters/`, committed by the acquisition PR), then the
