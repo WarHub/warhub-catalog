@@ -1,7 +1,10 @@
 import json
 from pathlib import Path
 
-from warhub_acquisition.resolve.resolver import DataPaths, resolve_catalog
+from warhub_acquisition.models.descriptor import SourceDescriptor
+from warhub_acquisition.models.observation import Observation
+from warhub_acquisition.resolve.resolver import DataPaths, filed_under_maker, resolve_catalog
+from warhub_acquisition.taxonomy import Manufacturer, Taxonomy
 from warhub_acquisition.yamlio import read_yaml, write_yaml
 
 
@@ -896,3 +899,65 @@ def test_a_bundle_and_a_code_alias_publish_as_the_declaration_says(tmp_path: Pat
     assert written["warlord-games/302412504"]["additionalCodes"] == ["302412408"]
     assert written["warlord-games/109930002"]["bundleOf"] == "warlord-games/101010004"
     assert "bundleOf" not in written["warlord-games/101010004"]
+
+
+def test_a_stored_row_is_filed_under_the_maker_its_shop_names_today() -> None:
+    """A row keeps the maker it was given at harvest, which a later taxonomy may know better."""
+    taxonomy = Taxonomy({
+        slug: Manufacturer(slug=slug, name=slug, vendorNames=vendors)
+        for slug, vendors in (("warlord-games", ["Warlord Games"]), ("playmats-eu", ["Playmats.eu"]),
+                              ("mantic-games", []), ("vallejo", []))
+    })
+    shop = SourceDescriptor(id="mfr-shop", kind="manufacturer", strategy="shopify",
+                            makerBySku={r"VAL\d+": "vallejo"})
+
+    def filed(maker: str, sku: str | None = None, vendor: str | None = None) -> str | None:
+        row = Observation(key="mfr-shop:x", name="X", manufacturer=maker, sku=sku,
+                          hints={"vendor": vendor} if vendor else {},
+                          firstSeen="2026-07-12", lastSeen="2026-07-12", extractor="test@1")
+        return filed_under_maker(row, shop, taxonomy).manufacturer
+
+    assert filed("warlord-games", vendor="Playmats.eu") == "playmats-eu"
+    # A vendor nobody knows any more moves nothing.
+    assert filed("warlord-games", vendor="Some Shop") == "warlord-games"
+    assert filed("mantic-games", sku="VAL70510") == "vallejo"
+    # The whole number has to match, and a row without one stays.
+    assert filed("mantic-games", sku="VAL70510-X") == "mantic-games"
+    assert filed("mantic-games") == "mantic-games"
+
+
+def test_a_makers_shop_is_one_more_retailer_for_what_others_make(tmp_path: Path) -> None:
+    """Mantic sells Vallejo's paints. Its name and barcode for one do not outrank Vallejo's own."""
+    paths = DataPaths(tmp_path)
+    write_yaml(paths.taxonomy / "manufacturers.yaml", {"manufacturers": [
+        {"slug": "mantic-games", "name": "Mantic", "codePattern": r"MG\d{3}"},
+        {"slug": "vallejo", "name": "Vallejo", "codePattern": r"\d{5}"}]})
+    write_yaml(paths.sources / "mfr-mantic.yaml", {
+        "id": "mfr-mantic", "kind": "manufacturer", "strategy": "shopify", "makes": ["mantic-games"]})
+    write_yaml(paths.sources / "mfr-vallejo.yaml", {
+        "id": "mfr-vallejo", "kind": "manufacturer", "strategy": "shopify"})
+
+    def seed_row(source: str, slug: str, **kw: object) -> str:
+        return json.dumps({"key": f"{source}:{slug}", "firstSeen": "2026-07-12", "lastSeen": "2026-07-12",
+                           "extractor": "test@1", **kw}, sort_keys=True) + "\n"
+
+    for source, rows in {
+        "mfr-mantic": [
+            seed_row("mfr-mantic", "ogre", name="Ogre", manufacturer="mantic-games", sku="MG101",
+                     ean="5011921194285"),
+            seed_row("mfr-mantic", "mud", name="Vellejo Mud", manufacturer="vallejo", sku="26809",
+                     ean="5011921194292"),
+        ],
+        "mfr-vallejo": [
+            seed_row("mfr-vallejo", "mud", name="Industrial Thick Mud", manufacturer="vallejo", sku="26809",
+                     ean="8429551268097"),
+        ],
+    }.items():
+        path = paths.evidence_products / source / "observations.jsonl"
+        path.parent.mkdir(parents=True)
+        path.write_text("".join(rows), encoding="utf-8", newline="\n")
+
+    catalog = resolve_catalog(paths)
+    [ogre], [mud] = catalog["mantic-games"], catalog["vallejo"]
+    assert (ogre.name, ogre.eanConfidence) == ("Ogre", "confirmed")
+    assert (mud.name, mud.ean, mud.additionalEans) == ("Industrial Thick Mud", "8429551268097", ["5011921194292"])

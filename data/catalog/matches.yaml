@@ -28,6 +28,15 @@
 # change, an edition-content change, or a premium/limited-variant line make them DISTINCT products
 # with no lineage at all.
 joins:
+  # Two brushes Goblin Gaming numbers after one release and scans as another (2026-12-23). GW made one
+  # glaze brush, 99199999079, and that is what the listing's barcode says; its article number is the
+  # Shade Brush Small that took the glaze brush's place at 63-30. The other has the name and article
+  # number of the Citadel Small Base Brush and the barcode of the brush that came after it.
+  'ret-goblingaming:synthetic-glaze-brush': games-workshop/99199999079
+  'ret-goblingaming:citadel-small-base-brush': games-workshop/99199999043
+  # Radaddel tags Army Painter's replacement tips for its paint markers SM8006. The maker's shop sells
+  # them as PS6084, and SM8006 nowhere (2026-12-23).
+  'ret-radaddel:speedpaint-marker-replacement-tips': army-painter/PS6084
   # --- THE TWO ARCHIVE CAPTURES (2026-08-27) ---------------------------------------------------
   # wargameportal.com is an `archive` source, so its rows are point-in-time captures with no
   # barcode. Both captures are recent (archiveTimestamp 2025-05-21 and 2025-10-06) and the site is
@@ -289,6 +298,14 @@ rejectEans:
   # Entrance; PCGMF011, Circus Stage, would be 8435423185119, which no source states. The store's
   # other eleven EAN-13s for the range all agree with their own code.
   'mfr-wyrd-store:circus-stage': ['8435423185126']
+  # TWO PRODUCTS WITH A NEIGHBOUR'S BARCODE (2026-12-23), found when their shops' spellings of the
+  # code began to be read. Warlord's store gives AK's Deep Green (AK11142) 8435568303799, which Goblin
+  # Gaming and Radaddel both have on Dark Green (AK11146); both have ...3751 on Deep Green, four
+  # numbers lower like the code. tistaminis gives two Reaper figures 762486071355, whose middle is
+  # 07135, Daehana Drithirien's code; Ryelle Rainheather is 07124.
+  'mfr-warlord-store:deep-green-17ml': ['8435568303799']
+  'legacy-catalog:warlord-games/bolt-action/general/deep-green-17ml': ['8435568303799']
+  'ret-tistaminis:reaper-miniatures-ryelle-rainheather-elf-bard-alternate-sculpt': ['762486071355']
   #
   # --- WHAT THE `multi-code-entity` REPORT FOUND (2026-09-02) ---------------------------------
   # resolve/join.py started reporting records that hold two of the maker's own codes; 56 rows,
@@ -2184,6 +2201,22 @@ reassignCodes:
 # is weaker evidence than breadth (independent sellers in different countries), because one source
 # can produce structure by itself.
 preferEans:
+  # --- WHAT THE MAKER PRINTS NOW (2026-12-23) ---------------------------------------------------
+  # The Army Painter's first cans had a number from the block every shop may use for itself, with the
+  # article number inside (`2530151111112` and `2540101130117` are CP3015 and CP3011); the cans that
+  # followed have one from its registered block, 5713799. Shops still list both. Its two dry brushes
+  # had the barcode of a German brush maker before.
+  army-painter/CP3004: '5713799300415'
+  army-painter/CP3011: '5713799301115'
+  army-painter/CP3013: '5713799301313'
+  army-painter/CP3015: '5713799301511'
+  army-painter/CP3018: '5713799301818'
+  army-painter/CP3022: '5713799302211'
+  army-painter/CP3027: '5713799302716'
+  army-painter/BR7009: '5713799700901'
+  army-painter/BR7010: '5713799701007'
+  # A book, whose ISBN is also its article number. The other is on Warlord's listing alone.
+  dave-taylor-miniatures/9781950423200: '9781950423200'
   # --- THREE TWO-BARCODE PRODUCTS A HUMAN LOOKED AT (2026-09-02) ------------------------------
   # Two discontinued Kings of War kits with a barcode per generation: gamenerdz's 2nd-edition
   # listings carry the 2015 block (...660394 Dwarf Stone Priest, ...660400, ...660417 Elf War
@@ -2307,7 +2340,10 @@ bundles:
 # Ten Gauge Ten Gallons: Wyrd's own store SKU has a doubled 3 (WYR233639, copied by the import and
 #   tistaminis); every distributor writes WYR23639, Wyrd's five-digit scheme. The maker's spelling
 #   is kept as the alias rather than corrected away.
+# Armada Extra Dice Set: one page of Mantic's shop, MGARM106 when it was first read and 8848120401
+#   since; the barcode, 5060469666457, came with the first.
 codeAliases:
+  mantic-games/8848120401: mantic-games/MGARM106
   warlord-games/302412408: warlord-games/302412504
   warlord-games/452600003: warlord-games/452610003
   warlord-games/311513401: warlord-games/311513402

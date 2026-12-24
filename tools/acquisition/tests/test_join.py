@@ -635,6 +635,77 @@ def test_a_shelf_is_not_a_code() -> None:
     }
 
 
+_CDN = "https://cdn.shopify.com/s/files/1/files/"
+
+
+def _pictured(*rows: Observation, taxonomy: Taxonomy = TAXONOMY, **kw: object) -> JoinResult:
+    return join_observations(
+        list(rows), taxonomy, KINDS, kw.pop("matches", Matches()),
+        sku_is_listing_id={"ret-radaddel": True}, code_from_image={"ret-radaddel": True},
+    )
+
+
+def _listing(key: str, picture: str, **kw: object) -> Observation:
+    kw.setdefault("sku", picture.split("-")[0])
+    return obs(f"ret-radaddel:{key}", name=str(kw.pop("name", key)), url=f"https://radaddel.de/products/{key}",
+               imageUrl=f"{_CDN}{picture}?v=1781230709", **kw)
+
+
+def test_the_name_of_a_listings_picture_states_its_code() -> None:
+    result = _pictured(
+        obs("mfr-gw:kit", sku="99120101234", name="Kit"),
+        _listing("st-katherine-s-kit", "124076-st_-katherines-kit-99120101234-1.webp"),
+        # Another listing's picture, one named after nothing, and one without the number of its own.
+        _listing("borrowed", "124077-borrowed-99120105678-1.webp", sku="124099"),
+        _listing("plain", "plain-games-workshop-radaddel.webp", sku="124078"),
+        _listing("other-kit", "124079-some-other-words-99120105678-1.webp"),
+    )
+    assert result.hint_codes == {"ret-radaddel:st-katherine-s-kit": "99120101234"}
+    assert [m.key for m in result.entities["games-workshop/99120101234"]] == [
+        "mfr-gw:kit", "ret-radaddel:st-katherine-s-kit",
+    ]
+
+
+def test_a_picture_shared_by_two_products_names_neither() -> None:
+    # Radaddel's Madder Carmin and Coagulated Blood both show AKABT505.
+    pictures = (
+        _listing("madder", "129630-madder-99120105678-1.webp", ean="5011921000012"),
+        _listing("blood", "128293-blood-99120105678-1.webp", ean="5011921000036"),
+    )
+    assert not _pictured(*pictures).hint_codes
+    assert not _pictured(obs("mfr-gw:madder", sku="99120105678", name="Madder"), *pictures).hint_codes
+
+
+def test_a_pictures_code_holds_for_the_listings_one_barcode_whichever_row_has_it() -> None:
+    maker = obs("mfr-gw:kit", sku="99120101234", name="Kit")
+    old = obs("ret-radaddel:/kit", sku="124076", ean="5011921000012", name="Kit von GW")
+    new = _listing("kit", "124076-kit-99120101234-1.webp")
+    assert len(_pictured(maker, old, new).entities) == 1
+    # Two barcodes on one listing are two boxes, and the picture shows one of them.
+    recoded = _listing("kit-2", "124076-kit-2-99120101234-1.webp", ean="5011921000036")
+    assert "ret-radaddel:kit" not in _pictured(maker, old, new, recoded).hint_codes
+
+
+def test_a_trade_packs_number_names_its_product_unless_the_barcode_disagrees() -> None:
+    taxonomy = Taxonomy({"games-workshop": Manufacturer(
+        slug="games-workshop", name="GW", codePattern=r"\d{11}", packCode=r"(\d{11})0[1-9]")})
+    def rows(ean: str | None) -> list[Observation]:
+        return [
+            obs("mfr-gw:old", sku="99189950001", ean="5011921000012", name="Paint"),
+            obs("mfr-gw:new", sku="99189950002", name="Paint"),
+            obs("ret-goblin:paint", sku="9918995000206", ean=ean, name="Paint - 12ml"),
+        ]
+    def filed(ean: str | None) -> str:
+        joined = join_observations(rows(ean), taxonomy, KINDS, Matches())
+        return next(i for i, ms in joined.entities.items() if any(m.key == "ret-goblin:paint" for m in ms))
+    assert filed(None) == "games-workshop/99189950002"
+    # The shop renewed the number and kept the old pot's barcode.
+    assert filed("5011921000012") == "games-workshop/99189950001"
+    # The barcode is a pack's number too, and another pack's.
+    assert filed("99189950001067") == "games-workshop/paint-12ml"
+    assert filed("99189950002064") == "games-workshop/99189950002"
+
+
 def test_reassign_manufacturer_moves_a_reseller_row_to_the_real_maker() -> None:
     # A store's catalogue filed someone else's accessory under the store's own brand. Both sides
     # already exist, each holding the same barcode, so the catalog publishes the item twice and

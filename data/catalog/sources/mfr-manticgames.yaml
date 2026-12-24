@@ -1,5 +1,6 @@
 id: mfr-manticgames
 kind: manufacturer
+makes: [mantic-games]
 strategy: woo-store-api
 baseUrl: https://www.manticgames.com
 scope:
@@ -17,6 +18,14 @@ scope:
   gtinFromJsonLd: true
 politeness:
   rps: 0.5
+# The shop also sells other makers' paints, brushes and sprays, under the makers' own numbers. On
+# 2026-12-23: 153 `VAL…` rows, 225 of Army Painter's, 98 Colour Forge ones and one Vallejo set under
+# its bare number. All but two of the `VAL` rows are named Vallejo or stand on its shelf, and Colour
+# Forge's numbers are the ones its own shop uses.
+makerBySku:
+  'VAL\d+|70187': vallejo
+  '(?:WP|CP|TL|BF|BR|GL|QS|ST)\d{4}[A-Z]?': army-painter
+  '\d{4,5}': colour-forge
 # Mantic's own Woo test entry, published as the real `status: current` product
 # `mantic-games/test-product` until 2026-08-12. Name "Test product", no sku, no gtin, and
 # mfr-manticgames is its only evidence. The key is Woo's opaque numeric product id rather than a

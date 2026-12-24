@@ -33,6 +33,10 @@ class Manufacturer(BaseModel):
     # catalog: 332 published records held two spellings of one code, and 61 products were
     # published TWICE, once under each, because the spellings never met.
     codeRewrite: list[CodeRewrite] = Field(default_factory=list)
+    # The number of a trade pack, with the product's own code as its one group. A shop that renews it
+    # when the maker brings out a new release may leave the old release's barcode on the page, so
+    # `resolve/join.py` believes it only where the barcode does not say another product.
+    packCode: str | None = None
     gs1Prefixes: list[str] = Field(default_factory=list)
     # A regex matched at the start of a barcode: the part of the maker's GS1 block it took numbers
     # from in turn, so that of two releases of one product the later one has the higher number.
@@ -63,6 +67,14 @@ class Taxonomy:
 
     def manufacturer_for_vendor(self, vendor: str) -> str | None:
         return self._vendor_index.get(vendor.casefold())
+
+    def pack_code(self, manufacturer: str, number: str | None) -> str | None:
+        """The code of the product inside the trade pack a number names (`Manufacturer.packCode`)."""
+        spec = self.manufacturers.get(manufacturer)
+        if spec is None or spec.packCode is None or not number:
+            return None
+        pack = re.fullmatch(spec.packCode, number.replace(" ", ""), flags=re.IGNORECASE)
+        return self.normalize_code(manufacturer, pack[1]) if pack else None
 
     def normalize_code(self, manufacturer: str, sku: str | None) -> str | None:
         spec = self.manufacturers.get(manufacturer)

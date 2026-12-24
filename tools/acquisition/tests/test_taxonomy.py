@@ -116,6 +116,9 @@ def test_army_painter_codes_its_tool_and_brush_prefixes() -> None:
     # trailing letter is a different product and stays.
     assert taxonomy.normalize_code("army-painter", "TL5063P") == "TL5063"
     assert taxonomy.normalize_code("army-painter", "GM1010C") == "GM1010C"
+    # Radaddel and tistaminis put the maker's name before the number.
+    assert taxonomy.normalize_code("army-painter", "AP-WP2007") == "WP2007"
+    assert taxonomy.normalize_code("army-painter", "ARMYP-SM8003") == "SM8003"
     # A retailer's variant suffix is NOT an Army Painter article number.
     assert taxonomy.normalize_code("army-painter", "TL5034-SINGLE") is None
     # Still the one row left uncoded on purpose rather than widening further to chase it.
@@ -134,3 +137,38 @@ def test_the_makers_own_suffixes_and_the_last_retailer_spellings_2026_09_02() ->
     assert taxonomy.normalize_code("steamforged-games", "SFGT-020") == "SFGT-020"
     assert taxonomy.normalize_code("mantic-games", "MGEMGWD108") == "MGWD108"
     assert taxonomy.normalize_code("mantic-games", "MGEWF401") == "MGEWF401"
+
+
+def test_the_shops_spellings_of_a_makers_code_2026_12_23() -> None:
+    """Each pair is a shop's spelling and the code the maker's own shop or barcode has."""
+    taxonomy = Taxonomy.load(Path(__file__).resolve().parents[3] / "data" / "catalog" / "taxonomy")
+    for maker, sku, code in (
+        ("ak-interactive", "AK11152+AC0-SINGLE", "AK11152"),
+        ("ak-interactive", "AKM014-SINGLE", "AKM014"),
+        ("ak-interactive", "AK10002-5", "AK10002"),
+        ("ak-interactive", "AKFA-018GT", "AKFA-018GT"),
+        ("ak-interactive", "RCS001", "RCS001"),
+        ("games-workshop", "4030104013", "04030104013"),
+        ("gamers-grass", "GG12-SG", "GG12-SG"),
+        ("mantic-games", "MGKWD22-1", "MGKWD22-1"),
+        ("mantic-games", "7718010001", "7718010001"),
+        ("monument-hobbies", "MMH-MPAM-001", "MPAM-001"),
+        ("reaper", "7040", "07040"),
+        ("vallejo", "VAL510", "70510"),
+        ("vallejo", "ST-CAM001", "ST-CAM001"),
+        ("wyrd-games", "WYR40013-A", "WYR40013-A"),
+        ("wyrd-games", "WYRWS010", "WYRWS010"),
+    ):
+        assert taxonomy.normalize_code(maker, sku) == code, sku
+    # A shirt's size is not another product code, and a Vallejo listing number is not a paint.
+    assert taxonomy.normalize_code("wyrd-games", "WYRSHIRT01-XL") is None
+    assert taxonomy.normalize_code("vallejo", "135142") is None
+
+
+def test_a_trade_pack_number_is_read_only_where_it_is_asked_for() -> None:
+    taxonomy = Taxonomy.load(Path(__file__).resolve().parents[3] / "data" / "catalog" / "taxonomy")
+    assert taxonomy.pack_code("games-workshop", "9918995814506") == "99189958145"
+    assert taxonomy.normalize_code("games-workshop", "9918995814506") is None
+    assert taxonomy.pack_code("games-workshop", "99189958145") is None
+    assert taxonomy.pack_code("games-workshop", None) is None
+    assert taxonomy.pack_code("vallejo", "9918995814506") is None

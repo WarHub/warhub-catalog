@@ -87,8 +87,8 @@ WEIGHT_SOLD_PAINTS = {
 WEIGHT_SOLD_PRODUCTS = {
     "games-workshop/80219999043": 15,
     "games-workshop/99219999043": 15,
-    "mantic-games/colour-forge-basing-sand-fine-grit-400g": 400,
-    "ak-interactive/ak-professional-plastic-glue-30g": 30,
+    "colour-forge/46366": 400,
+    "ak-interactive/AK12027": 30,
 }
 
 # (1) the digit run is not preceded by a letter or digit -- kills `Bf109G`, `3G`;

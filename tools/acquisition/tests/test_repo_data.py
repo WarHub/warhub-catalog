@@ -1870,3 +1870,14 @@ def test_the_gw_trade_descriptor_chooses_no_file_by_name() -> None:
     scope = load_descriptors(paths.sources)["mfr-gw-trade"].scope
     assert "filePatterns" not in scope
     assert "excludeTitlePatterns" not in scope
+
+
+def test_every_maker_a_source_names_is_in_the_taxonomy() -> None:
+    """A slug spelled wrong in `makerBySku` would publish a manufacturer that does not exist, and one in
+    `makes` would turn a maker's shop into a reseller of its own goods."""
+    root = Path(__file__).resolve().parents[3] / "data" / "catalog"
+    known = set(Taxonomy.load(root / "taxonomy").manufacturers)
+    for source_id, descriptor in load_descriptors(root / "sources").items():
+        assert {*descriptor.makerBySku.values(), *descriptor.makes} <= known, source_id
+        for pattern in descriptor.makerBySku:
+            re.compile(pattern)

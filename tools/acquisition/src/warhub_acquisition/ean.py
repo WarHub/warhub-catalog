@@ -9,6 +9,8 @@ def normalize_ean(raw: str | None) -> str | None:
         return None  # contained non-digit junk beyond separators
     if len(digits) == 12:
         digits = "0" + digits  # UPC-A embeds into EAN-13 with a leading zero
+    elif len(digits) == 14 and digits.startswith("0"):
+        digits = digits[1:]  # a GTIN-14 of one single item is its EAN-13 behind a zero
     if len(digits) != 13 or int(digits) == 0:
         return None
     return digits

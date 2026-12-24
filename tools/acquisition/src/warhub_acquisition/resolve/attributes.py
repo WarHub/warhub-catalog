@@ -3,7 +3,7 @@ import re
 
 from warhub_acquisition.models.catalog import CanonicalProduct, Overrides
 from warhub_acquisition.taxonomy import Settings
-from warhub_acquisition.models.descriptor import KIND_PRIORITY
+from warhub_acquisition.models.descriptor import KIND_PRIORITY, kind_of
 from warhub_acquisition.models.observation import Observation
 from warhub_acquisition.resolve.corroborate import EanResolution
 from warhub_acquisition.resolve.listings import is_gift_copy
@@ -56,7 +56,7 @@ def resolve_attributes(
     ordered = sorted(
         members,
         key=lambda m: (
-            KIND_PRIORITY.get(kinds.get(m.source_id, "barcode-db"), 9),
+            KIND_PRIORITY.get(kind_of(m, kinds), 9),
             m.key in superseded or is_gift_copy(m.key),
             m.key,
         ),
@@ -219,7 +219,7 @@ def resolve_attributes(
         fields["roleBasis"] = "stated"
 
     curated_status = _first(
-        [member.hints.get("status") for member in members if kinds.get(member.source_id) == "curated"]
+        [member.hints.get("status") for member in members if kind_of(member, kinds) == "curated"]
     )
     # barcode-db members never run a full_sweep -- their strategy only ever corroborates EAN, so
     # their missStreak is permanently frozen at 0 and their presence says NOTHING about liveness
@@ -230,9 +230,9 @@ def resolve_attributes(
     live = [
         member
         for member in members
-        if not member.archived and kinds.get(member.source_id) != "barcode-db"
+        if not member.archived and kind_of(member, kinds) != "barcode-db"
     ]
-    scraped_live = [member for member in live if kinds.get(member.source_id) != "curated"]
+    scraped_live = [member for member in live if kind_of(member, kinds) != "curated"]
     if not live:
         status = "discontinued"
     elif not scraped_live:

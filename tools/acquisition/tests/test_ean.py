@@ -18,6 +18,9 @@ from warhub_acquisition.ean import canonical_ean, is_valid_ean, normalize_ean
         ("501192119428²", None),               # non-decimal digit regression test
         ("12345", None),                       # too short
         ("50119211942850000", None),           # too long
+        ("05011921058174", "5011921058174"),   # the GTIN-14 of one item: its EAN-13 behind a zero
+        ("15011921058171", None),              # a GTIN-14 of a case of them is not the item's
+        ("99199999079037", None),              # GW's trade-pack number, which shops scan as a barcode
     ],
 )
 def test_normalize_ean(raw: str | None, expected: str | None) -> None:

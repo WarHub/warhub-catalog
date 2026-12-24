@@ -232,6 +232,7 @@ products:
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 28.0
+    priceEur: 29.45
     url: https://store.warlordgames.com/products/napoleonic-wars-napoleonic-austrian-infantry-1809-1815
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/austrian_box.jpg?v=1575565902
     description: |-
@@ -243,6 +244,7 @@ products:
     evidence:
       - legacy-catalog:warlord-games/bolt-action/general/napoleonic-wars-austrian-infantry-1809-1815
       - mfr-warlord-store:napoleonic-wars-napoleonic-austrian-infantry-1809-1815
+      - ret-radaddel:napoleonic-austrian-infantry
   - id: perry-miniatures/AN80
     name: Austrian Napoleonic Cavalry
     manufacturer: perry-miniatures
@@ -638,6 +640,7 @@ products:
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 28.0
+    priceEur: 29.45
     url: https://store.warlordgames.com/products/napoleonic-wars-french-dragoons-1812-1815
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/FN_130_Dragoon_unit.jpg?v=1575565677
     description: |-
@@ -649,6 +652,7 @@ products:
     evidence:
       - legacy-catalog:warlord-games/bolt-action/french/napoleonic-wars-french-dragoons-1812-1815
       - mfr-warlord-store:napoleonic-wars-french-dragoons-1812-1815
+      - ret-radaddel:napoleonic-french-dragoons-1812-1815
   - id: perry-miniatures/FN140
     name: Napolenic French Hussars 1792-1815
     manufacturer: perry-miniatures
@@ -1322,6 +1326,7 @@ products:
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 28.0
+    priceEur: 29.45
     url: https://store.warlordgames.com/products/dark-ages-wars-of-the-roses-infantry-1455-1487
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/files/WotR-box-small.jpg?v=1734100010
     description: |-
@@ -1333,6 +1338,7 @@ products:
     evidence:
       - legacy-catalog:warlord-games/bolt-action/general/wars-of-the-roses-infantry-1455-1487-plastic-boxed-set
       - mfr-warlord-store:dark-ages-wars-of-the-roses-infantry-1455-1487
+      - ret-radaddel:war-of-the-roses-infantry
   - id: perry-miniatures/WR20
     name: 'Wars of the Roses: Mercenaries - European Infantry (1450-1500) plastic boxed set'
     manufacturer: perry-miniatures
@@ -1352,6 +1358,7 @@ products:
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 28.0
+    priceEur: 32.5
     url: https://store.warlordgames.com/products/dark-ages-mercenaries-european-infantry-1450-1500
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/mercenaries-european-infantry-1450-1500-5521-p.jpg?v=1575565667
     description: |-
@@ -1363,6 +1370,7 @@ products:
     evidence:
       - legacy-catalog:warlord-games/bolt-action/general/wars-of-the-roses-mercenaries-european-infantry-1450-1500-plastic-boxed-set
       - mfr-warlord-store:dark-ages-mercenaries-european-infantry-1450-1500
+      - ret-radaddel:mercenaries-european-infantry
   - id: perry-miniatures/WR40
     name: 'Wars of the Roses:  Mounted Men-at-Arms (1450-1500) plastic boxed set'
     manufacturer: perry-miniatures
@@ -1476,67 +1484,3 @@ products:
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/111479-desert-rats-1940-1943-pm-ww01-1.webp?v=1781189245
     evidence:
       - ret-radaddel:desert-rats-1940-1943
-  - id: perry-miniatures/mercenaries-european-infantry
-    name: Mercenaries' European Infantry
-    manufacturer: perry-miniatures
-    sku: '111491'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
-    categoryBasis: unknown
-    status: current
-    availability: out_of_stock
-    firstSeen: '2026-12-16'
-    priceEur: 32.5
-    url: https://radaddel.de/products/mercenaries-european-infantry
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/111491-mercenaries-european-infantry-pm-wr20-1.webp?v=1781189285
-    evidence:
-      - ret-radaddel:mercenaries-european-infantry
-  - id: perry-miniatures/napoleonic-austrian-infantry
-    name: Napoleonic Austrian Infantry
-    manufacturer: perry-miniatures
-    sku: '111495'
-    gameSystemsBasis: setting
-    settings:
-      - horse-and-musket
-    settingsBasis: code
-    categoryBasis: unknown
-    status: current
-    availability: in_stock
-    firstSeen: '2026-12-16'
-    priceEur: 29.45
-    url: https://radaddel.de/products/napoleonic-austrian-infantry
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/111495-napoleonic-austrian-infantry-pm-an40-1.webp?v=1781189326
-    evidence:
-      - ret-radaddel:napoleonic-austrian-infantry
-  - id: perry-miniatures/napoleonic-french-dragoons-1812-1815
-    name: Napoleonic French Dragoons 1812-1815
-    manufacturer: perry-miniatures
-    sku: '111499'
-    gameSystemsBasis: setting
-    settings:
-      - horse-and-musket
-    settingsBasis: code
-    categoryBasis: unknown
-    status: current
-    availability: in_stock
-    firstSeen: '2026-12-16'
-    priceEur: 29.45
-    url: https://radaddel.de/products/napoleonic-french-dragoons-1812-1815
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/111499-napoleonic-french-dragoons-1812-1815-pm-fn130-1.webp?v=1781189355
-    evidence:
-      - ret-radaddel:napoleonic-french-dragoons-1812-1815
-  - id: perry-miniatures/war-of-the-roses-infantry
-    name: War Of The Roses Infantry
-    manufacturer: perry-miniatures
-    sku: '111490'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
-    categoryBasis: unknown
-    status: current
-    availability: in_stock
-    firstSeen: '2026-12-16'
-    priceEur: 29.45
-    url: https://radaddel.de/products/war-of-the-roses-infantry
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/111490-war-of-the-roses-infantry-pm-wr01-1.webp?v=1781189276
-    evidence:
-      - ret-radaddel:war-of-the-roses-infantry
