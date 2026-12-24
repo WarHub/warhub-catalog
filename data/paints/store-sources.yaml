@@ -188,3 +188,16 @@ army-painter:
       listings: [/en/warpaints/]
       nextPage: page-{n}/
       productLink: '<a href="([^"]+)" class="name"'
+
+citadel-colour:
+  # Games Workshop states no barcode for the pots it sold before its present trade files. This shop
+  # still lists many of them, by GW's hobby number (`GW-23-19`), and gen_gw_paint_roster.py reads its
+  # rows as it reads every other shop's. The Warhammer Colour pots are on the same shelf.
+  stores:
+    - id: coloursofwarriors
+      platform: pages
+      baseUrl: https://www.coloursofwarriors.com
+      rps: 0.5
+      listings: [/en/citadel-paints/, /en/sprays/]
+      nextPage: page-{n}/
+      productLink: '<a href="([^"]+)" class="name"'

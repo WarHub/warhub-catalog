@@ -108,10 +108,6 @@ joins:
   'ret-radaddel:warriors-of-chaos-chaos-warriors': games-workshop/99122701018
   'ret-radaddel:/star-wars-legion-at-st-walker': atomic-mass-games/SWQ10
   'ret-radaddel:/star-wars-legion-range-troopers': atomic-mass-games/SWQ89
-  # Archived GW webstore page for the Baneblade carrying that store's own SKU (60100181151) rather
-  # than the multi-build kit's code. A store SKU on a dead page is not product-code lineage, and no
-  # barcode is at stake, so this stays a fold.
-  'arc-gw-webstore:/en-GB/Baneblade': games-workshop/99120105107
   # WARLORD'S "-copy" PAGES ARE NOT DUPLICATES (corrected 2026-09-02). Two of them used to be
   # joined here as CMS duplicates of the page they were copied from. Measured: 4 of the store's 7
   # `-copy` pages carry a DIFFERENT sku from their base page and are the plain product -- the base
@@ -156,6 +152,10 @@ joins:
   'arc-tistaminis:/products/battletome-blades-of-khorne': games-workshop/60030201013
   'arc-tistaminis:/products/battletome-hedonites-of-slaanesh': games-workshop/60030201024
   'arc-tistaminis:/products/age-of-sigmar-hedonites-of-slaanesh-dice': games-workshop/99220201029
+  # GLOOMSPITE GITZ'S THREE BATTLETOMES. The shop's own number for this listing was `89-63-2025`, its
+  # picture is GW's of 60030209015, and it lists the edition before that as `PREVIOUS VERSION`.
+  'arc-tistaminis:/products/battletome-gloomspite-gitz-pre-order': games-workshop/60030209015
+  'ret-tistaminis:battletome-gloomspite-gitz-pre-order': games-workshop/60030209015
 # `{observation key: correct manufacturer slug}` -- see Matches.reassignManufacturer in
 # resolve/join.py for what this is and what the bar for an entry is.
 #

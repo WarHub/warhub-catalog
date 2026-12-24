@@ -118,8 +118,9 @@ class EvidenceStore:
     def drop(self, source_id: str, keys: set[str]) -> int:
         """Remove records outright. Returns how many were actually present.
 
-        The ONLY deletion path in this store, and deliberately narrow: it exists for
-        `SourceDescriptor.excludeKeys` -- storefront test entries that were never real products.
+        The ONLY deletion path in this store, and deliberately narrow: it exists for rows that were
+        never real products, declared (`SourceDescriptor.excludeKeys`, a storefront's test entries)
+        or found on reading the same page again (`StrategyResult.no_product`).
         Everything else that stops being observed decays through `mark_missed`/`missStreak`
         instead, because a product disappearing from a source is evidence about the SOURCE, not
         permission to forget the product ever existed.

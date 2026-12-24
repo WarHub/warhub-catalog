@@ -49,11 +49,13 @@ def in_capitals(name: str) -> bool:
 
 
 def _words(name: str) -> list[tuple[str, str, bool]]:
-    """Each word with what stands before it, and whether it starts a phrase."""
+    """Each word with what stands before it, and whether it is written as one that starts a phrase."""
     words, end = [], 0
     for match in _WORD.finditer(name):
         before = name[end : match.start()]
-        words.append((before, match[0], not match.start() or _STARTS_A_PHRASE.search(before) is not None))
+        # A letter with a word tied to it is no small word: `Snowman's A-Bomb`.
+        letter = len(match[0]) == 1 and name[match.end() : match.end() + 1] == "-" and before != "-"
+        words.append((before, match[0], not match.start() or letter or _STARTS_A_PHRASE.search(before) is not None))
         end = match.end()
     return [*words, (name[end:], "", False)]
 

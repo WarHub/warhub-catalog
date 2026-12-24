@@ -1,7 +1,7 @@
 thresholds:
   close: 5
   substitute: 10
-totalEntries: 10130
+totalEntries: 10145
 equivalences:
 - source:
     brand: AK Interactive
@@ -30202,7 +30202,7 @@ equivalences:
       brand: Citadel Colour
       brandSlug: citadel-colour
       name: Martian Ironearth
-      productCode: '99189956070'
+      productCode: '99189956012'
       set: Technical
       hex: '#CF705D'
     deltaE: 2.6
@@ -76805,7 +76805,7 @@ equivalences:
       brand: Citadel Colour
       brandSlug: citadel-colour
       name: Agrellan Earth
-      productCode: '99189956068'
+      productCode: '99189956007'
       set: Technical
       hex: '#B39E80'
     deltaE: 1.1
@@ -140854,6 +140854,59 @@ equivalences:
     brand: Citadel Colour
     brandSlug: citadel-colour
     name: Agrellan Earth
+    productCode: '99189956007'
+    set: Technical
+    hex: '#B39E80'
+  matches:
+  - paint:
+      brand: Warhammer Colour
+      brandSlug: warhammer-colour
+      name: Agrellan Badland
+      productCode: '99189956093'
+      set: Technical
+      hex: '#B39E80'
+    deltaE: 0
+    tier: close
+  - paint:
+      brand: AK Real Color
+      brandSlug: ak-real-color
+      name: CARC Tan 686A FS 33446
+      productCode: RC885
+      set: Real Colors - Military (Dropper)
+      hex: '#B59E81'
+    deltaE: 1.1
+    tier: close
+  - paint:
+      brand: Scale75
+      brandSlug: scale75
+      name: Buff
+      productCode: SART-13
+      set: Artist Range
+      hex: '#B29D82'
+    deltaE: 1.13
+    tier: close
+  - paint:
+      brand: Vallejo
+      brandSlug: vallejo
+      name: US Desert Armour 686
+      productCode: '71.122'
+      set: Model Air
+      hex: '#AE9B7D'
+    deltaE: 1.37
+    tier: close
+  - paint:
+      brand: Foundry
+      brandSlug: foundry
+      name: Rawhide Light
+      productCode: 11C
+      set: Foundry Paint System
+      hex: '#AC9B81'
+    deltaE: 2.07
+    tier: close
+- source:
+    brand: Citadel Colour
+    brandSlug: citadel-colour
+    name: Agrellan Earth
     productCode: '99189956068'
     set: Technical
     hex: '#B39E80'
@@ -140955,6 +141008,59 @@ equivalences:
       set: Foundry Paint System
       hex: '#AC9B81'
     deltaE: 2.07
+    tier: close
+- source:
+    brand: Citadel Colour
+    brandSlug: citadel-colour
+    name: Martian Ironearth
+    productCode: '99189956012'
+    set: Technical
+    hex: '#CF705D'
+  matches:
+  - paint:
+      brand: Warhammer Colour
+      brandSlug: warhammer-colour
+      name: Martian Ironcrust
+      productCode: '99189956095'
+      set: Technical
+      hex: '#CF705D'
+    deltaE: 0
+    tier: close
+  - paint:
+      brand: Green Stuff World
+      brandSlug: green-stuff-world
+      name: Flesh Rose
+      productCode: '6458'
+      set: Airbrush Paints
+      hex: '#D26956'
+    deltaE: 1.92
+    tier: close
+  - paint:
+      brand: AK Interactive
+      brandSlug: ak-interactive
+      name: Char's Pink
+      productCode: AK1516
+      set: Dual Exo
+      hex: '#D77864'
+    deltaE: 2.6
+    tier: close
+  - paint:
+      brand: Foundry
+      brandSlug: foundry
+      name: North African Flesh Light
+      productCode: 124C
+      set: Foundry Paint System
+      hex: '#D17961'
+    deltaE: 2.94
+    tier: close
+  - paint:
+      brand: Vallejo
+      brandSlug: vallejo
+      name: Golden Ochre
+      productCode: '85.110'
+      set: Arte Deco
+      hex: '#C87356'
+    deltaE: 3.92
     tier: close
 - source:
     brand: Citadel Colour
@@ -147975,6 +148081,692 @@ equivalences:
       set: D&D Nolzur's Marvelous Pigments
       hex: '#9FA3A3'
     deltaE: 1.55
+    tier: close
+- source:
+    brand: Citadel Colour
+    brandSlug: citadel-colour
+    name: Runelord Brass
+    productCode: '99209999101'
+    set: Spray
+    hex: '#8D806F'
+  matches:
+  - paint:
+      brand: Warhammer Colour
+      brandSlug: warhammer-colour
+      name: Runelord Brass
+      productCode: '99189950318'
+      set: Base
+      hex: '#8D806F'
+    deltaE: 0
+    tier: close
+  - paint:
+      brand: Two Thin Coats
+      brandSlug: two-thin-coats
+      name: Old Brown Metal
+      set: Dark Arts
+      hex: '#887969'
+    deltaE: 2.82
+    tier: close
+  - paint:
+      brand: Reaper
+      brandSlug: reaper
+      name: Adamantine
+      productCode: '89556'
+      set: Master Series Paints Pathfinder
+      hex: '#90867D'
+    deltaE: 4.18
+    tier: close
+  - paint:
+      brand: Coat D'Armes
+      brandSlug: coat-darmes
+      name: Gun Metal
+      productCode: '142'
+      set: Fantasy Range
+      hex: '#917F75'
+    deltaE: 5.05
+    tier: substitute
+  - paint:
+      brand: AK Interactive
+      brandSlug: ak-interactive
+      name: Xtreme Metal Titanium 30ml
+      productCode: AK669
+      set: Xtreme Metal
+      hex: '#948B86'
+    deltaE: 6.87
+    tier: substitute
+- source:
+    brand: Citadel Colour
+    brandSlug: citadel-colour
+    name: White Scar
+    productCode: '99209999102'
+    set: Spray
+    hex: '#FFFFFF'
+  matches:
+  - paint:
+      brand: AK Interactive
+      brandSlug: ak-interactive
+      name: Titanium White/Snow White
+      productCode: AKABT001
+      set: Abteilung 502 Oils
+      hex: '#FFFFFF'
+    deltaE: 0
+    tier: close
+  - paint:
+      brand: AK Real Color
+      brandSlug: ak-real-color
+      name: Solid White
+      productCode: RC827
+      set: Real Colors - Civil (Dropper)
+      hex: '#FFFFFF'
+    deltaE: 0
+    tier: close
+  - paint:
+      brand: Army Painter
+      brandSlug: army-painter
+      name: Matt White
+      productCode: AW1102P
+      set: Warpaints Air
+      hex: '#FFFFFF'
+    deltaE: 0
+    tier: close
+  - paint:
+      brand: Coat D'Armes
+      brandSlug: coat-darmes
+      name: White
+      productCode: '101'
+      set: Fantasy Range
+      hex: '#FFFFFF'
+    deltaE: 0
+    tier: close
+  - paint:
+      brand: Foundry
+      brandSlug: foundry
+      name: White
+      productCode: 33C
+      set: Foundry Paint System
+      hex: '#FFFFFF'
+    deltaE: 0
+    tier: close
+- source:
+    brand: Citadel Colour
+    brandSlug: citadel-colour
+    name: Skull White
+    productCode: '99209999011'
+    set: Spray
+    hex: '#FFFFFF'
+  matches:
+  - paint:
+      brand: AK Interactive
+      brandSlug: ak-interactive
+      name: Titanium White/Snow White
+      productCode: AKABT001
+      set: Abteilung 502 Oils
+      hex: '#FFFFFF'
+    deltaE: 0
+    tier: close
+  - paint:
+      brand: AK Real Color
+      brandSlug: ak-real-color
+      name: Solid White
+      productCode: RC827
+      set: Real Colors - Civil (Dropper)
+      hex: '#FFFFFF'
+    deltaE: 0
+    tier: close
+  - paint:
+      brand: Army Painter
+      brandSlug: army-painter
+      name: Matt White
+      productCode: AW1102P
+      set: Warpaints Air
+      hex: '#FFFFFF'
+    deltaE: 0
+    tier: close
+  - paint:
+      brand: Coat D'Armes
+      brandSlug: coat-darmes
+      name: White
+      productCode: '101'
+      set: Fantasy Range
+      hex: '#FFFFFF'
+    deltaE: 0
+    tier: close
+  - paint:
+      brand: Foundry
+      brandSlug: foundry
+      name: White
+      productCode: 33C
+      set: Foundry Paint System
+      hex: '#FFFFFF'
+    deltaE: 0
+    tier: close
+- source:
+    brand: Citadel Colour
+    brandSlug: citadel-colour
+    name: The Fang
+    productCode: '99209999056'
+    set: Spray
+    hex: '#405B71'
+  matches:
+  - paint:
+      brand: Warhammer Colour
+      brandSlug: warhammer-colour
+      name: The Fang
+      productCode: '99189950295'
+      set: Base
+      hex: '#405B71'
+    deltaE: 0
+    tier: close
+  - paint:
+      brand: Mission Models
+      brandSlug: mission-models
+      name: USN Flight Deck Blue 21
+      productCode: MMP-132
+      set: Mission Models
+      hex: '#475C6D'
+    deltaE: 2.13
+    tier: close
+  - paint:
+      brand: Vallejo
+      brandSlug: vallejo
+      name: Heavy Blue
+      productCode: '72.143'
+      set: Game Color
+      hex: '#405B78'
+    deltaE: 3.02
+    tier: close
+  - paint:
+      brand: The Colour Forge
+      brandSlug: colour-forge
+      name: Wolfkin Grey
+      productCode: '47735'
+      set: Spray
+      hex: '#425770'
+    deltaE: 3.25
+    tier: close
+  - paint:
+      brand: P3 (Privateer Press)
+      brandSlug: p3
+      name: Gravedigger Denim
+      productCode: SFP3-N167-S
+      set: P3 Paints
+      hex: '#49647B'
+    deltaE: 3.27
+    tier: close
+- source:
+    brand: Citadel Colour
+    brandSlug: citadel-colour
+    name: Mournfang Brown
+    productCode: '99209999049'
+    set: Spray
+    hex: '#490F06'
+  matches:
+  - paint:
+      brand: Warhammer Colour
+      brandSlug: warhammer-colour
+      name: Mournfang Brown
+      productCode: '99189950284'
+      set: Base
+      hex: '#490F06'
+    deltaE: 0
+    tier: close
+  - paint:
+      brand: Tamiya
+      brandSlug: tamiya
+      name: Maroon
+      productCode: TS-11
+      set: Tamiya Spray
+      hex: '#4D1202'
+    deltaE: 2.34
+    tier: close
+  - paint:
+      brand: AMMO by Mig Jimenez
+      brandSlug: ammo-mig
+      name: Red Primer Base
+      productCode: AMIG0920
+      set: Primers
+      hex: '#491404'
+    deltaE: 2.35
+    tier: close
+  - paint:
+      brand: Green Stuff World
+      brandSlug: green-stuff-world
+      name: Redwood Brown
+      productCode: '6420'
+      set: Airbrush Paints
+      hex: '#3F0E00'
+    deltaE: 2.48
+    tier: close
+  - paint:
+      brand: AK Interactive
+      brandSlug: ak-interactive
+      name: Ral 8013 Rotbraun
+      productCode: AK11329
+      set: AFV (3rd Gen)
+      hex: '#531812'
+    deltaE: 2.58
+    tier: close
+- source:
+    brand: Citadel Colour
+    brandSlug: citadel-colour
+    name: Incubi Darkness
+    productCode: '99209999037'
+    set: Spray
+    hex: '#082E32'
+  matches:
+  - paint:
+      brand: Warhammer Colour
+      brandSlug: warhammer-colour
+      name: Incubi Darkness
+      productCode: '99189950275'
+      set: Base
+      hex: '#082E32'
+    deltaE: 0
+    tier: close
+  - paint:
+      brand: Humbrol
+      brandSlug: humbrol
+      name: Smoke
+      productCode: AV0014
+      set: Humbrol Weathering Powders
+      hex: '#143032'
+    deltaE: 1.91
+    tier: close
+  - paint:
+      brand: Mr Hobby
+      brandSlug: mr-hobby
+      name: Engine Gray FS16081
+      productCode: H339
+      set: Aqueous Hobby Color
+      hex: '#18373A'
+    deltaE: 3.07
+    tier: close
+  - paint:
+      brand: Warcolours
+      brandSlug: warcolours
+      name: Turquoise 5
+      set: Layer paints
+      hex: '#002327'
+    deltaE: 3.35
+    tier: close
+  - paint:
+      brand: Scale75
+      brandSlug: scale75
+      name: Despair Green
+      productCode: SFG-43
+      set: Fantasy & Games Range
+      hex: '#17383D'
+    deltaE: 3.38
+    tier: close
+- source:
+    brand: Citadel Colour
+    brandSlug: citadel-colour
+    name: Rhinox Hide
+    productCode: '99209999038'
+    set: Spray
+    hex: '#462F30'
+  matches:
+  - paint:
+      brand: Warhammer Colour
+      brandSlug: warhammer-colour
+      name: Rhinox Hide
+      productCode: '99189950286'
+      set: Base
+      hex: '#462F30'
+    deltaE: 0
+    tier: close
+  - paint:
+      brand: AK Interactive
+      brandSlug: ak-interactive
+      name: Asphalt Road Dirt
+      productCode: AK146
+      set: Pigments
+      hex: '#45302F'
+    deltaE: 1.43
+    tier: close
+  - paint:
+      brand: Mr Hobby
+      brandSlug: mr-hobby
+      name: Chocolate Brown
+      productCode: H406
+      set: Aqueous Hobby Color
+      hex: '#492F32'
+    deltaE: 1.6
+    tier: close
+  - paint:
+      brand: Scale75
+      brandSlug: scale75
+      name: Black Leather
+      productCode: SC-32
+      set: Scale Color Range
+      hex: '#422A2A'
+    deltaE: 1.71
+    tier: close
+  - paint:
+      brand: Army Painter
+      brandSlug: army-painter
+      name: Mocca Skin
+      set: Skin Tones Paint Set
+      hex: '#402828'
+    deltaE: 2.3
+    tier: close
+- source:
+    brand: Citadel Colour
+    brandSlug: citadel-colour
+    name: Khorne Red
+    productCode: '99209999040'
+    set: Spray
+    hex: '#650001'
+  matches:
+  - paint:
+      brand: Warhammer Colour
+      brandSlug: warhammer-colour
+      name: Khorne Red
+      productCode: '99189950268'
+      set: Base
+      hex: '#650001'
+    deltaE: 0
+    tier: close
+  - paint:
+      brand: Green Stuff World
+      brandSlug: green-stuff-world
+      name: Blood Gloops
+      productCode: '6775'
+      set: Slime Effects
+      hex: '#640000'
+    deltaE: 0.23
+    tier: close
+  - paint:
+      brand: Tamiya
+      brandSlug: tamiya
+      name: Dull red
+      productCode: TS-33
+      set: Tamiya Spray
+      hex: '#660000'
+    deltaE: 0.39
+    tier: close
+  - paint:
+      brand: Reaper
+      brandSlug: reaper
+      name: Bloodstain Red
+      productCode: '9133'
+      set: Master Series Paints Core Colors
+      hex: '#680001'
+    deltaE: 0.67
+    tier: close
+  - paint:
+      brand: AK Interactive
+      brandSlug: ak-interactive
+      name: Wine Red
+      productCode: AK11096
+      set: Standard (3rd Gen)
+      hex: '#69140D'
+    deltaE: 2.55
+    tier: close
+- source:
+    brand: Citadel Colour
+    brandSlug: citadel-colour
+    name: Caliban Green
+    productCode: '99209999047'
+    set: Spray
+    hex: '#003D15'
+  matches:
+  - paint:
+      brand: Warhammer Colour
+      brandSlug: warhammer-colour
+      name: Caliban Green
+      productCode: '99189950276'
+      set: Base
+      hex: '#003D15'
+    deltaE: 0
+    tier: close
+  - paint:
+      brand: Green Stuff World
+      brandSlug: green-stuff-world
+      name: Forest Green
+      productCode: '1797'
+      set: Acrylic Colors
+      hex: '#003910'
+    deltaE: 1.33
+    tier: close
+  - paint:
+      brand: Tamiya
+      brandSlug: tamiya
+      name: Green
+      productCode: X-5
+      set: Acrylics Mini Gloss
+      hex: '#00441B'
+    deltaE: 2.15
+    tier: close
+  - paint:
+      brand: Reaper
+      brandSlug: reaper
+      name: Dragon Green
+      productCode: '9410'
+      set: Master Series Paints Bones
+      hex: '#023B1B'
+    deltaE: 2.33
+    tier: close
+  - paint:
+      brand: P3 (Privateer Press)
+      brandSlug: p3
+      name: Gnarls Green
+      productCode: SFP3-N166-S
+      set: P3 Paints
+      hex: '#18421D'
+    deltaE: 2.86
+    tier: close
+- source:
+    brand: Citadel Colour
+    brandSlug: citadel-colour
+    name: Averland Sunset
+    productCode: '99209999052'
+    set: Spray
+    hex: '#FBB81C'
+  matches:
+  - paint:
+      brand: Warhammer Colour
+      brandSlug: warhammer-colour
+      name: Averland Sunset
+      productCode: '99189950265'
+      set: Base
+      hex: '#FBB81C'
+    deltaE: 0
+    tier: close
+  - paint:
+      brand: AK Interactive
+      brandSlug: ak-interactive
+      name: Yellow
+      productCode: AK11044
+      set: Standard (3rd Gen)
+      hex: '#FAB711'
+    deltaE: 0.47
+    tier: close
+  - paint:
+      brand: Mr Hobby
+      brandSlug: mr-hobby
+      name: RX-78-2 Gundam Yellow
+      productCode: HUG03
+      set: Aqueous Gundam Color
+      hex: '#FCBA13'
+    deltaE: 0.85
+    tier: close
+  - paint:
+      brand: Reaper
+      brandSlug: reaper
+      name: Golden Yellow
+      productCode: '9470'
+      set: Master Series Paints Bones
+      hex: '#F7B717'
+    deltaE: 0.9
+    tier: close
+  - paint:
+      brand: Foundry
+      brandSlug: foundry
+      name: Yellow Shade
+      productCode: 2A
+      set: Foundry Paint System
+      hex: '#F8B409'
+    deltaE: 1.03
+    tier: close
+- source:
+    brand: Citadel Colour
+    brandSlug: citadel-colour
+    name: Chaos Black XL
+    productCode: '99209999053'
+    set: Spray
+    hex: '#000000'
+  matches:
+  - paint:
+      brand: AK Interactive
+      brandSlug: ak-interactive
+      name: Pure Black -84-
+      productCode: AK3084
+      set: Figures
+      hex: '#000000'
+    deltaE: 0
+    tier: close
+  - paint:
+      brand: AK Real Color
+      brandSlug: ak-real-color
+      name: Flat Black, RAL 9005
+      productCode: RC001
+      set: Real Colors - Standard
+      hex: '#000000'
+    deltaE: 0
+    tier: close
+  - paint:
+      brand: Army Painter
+      brandSlug: army-painter
+      name: Matt Black
+      productCode: WP3001P
+      set: Warpaints Fanatic
+      hex: '#000000'
+    deltaE: 0
+    tier: close
+  - paint:
+      brand: Coat D'Armes
+      brandSlug: coat-darmes
+      name: Black
+      productCode: '102'
+      set: Fantasy Range
+      hex: '#000000'
+    deltaE: 0
+    tier: close
+  - paint:
+      brand: Foundry
+      brandSlug: foundry
+      name: Charcoal Black Shade
+      productCode: 34A
+      set: Foundry Paint System
+      hex: '#000000'
+    deltaE: 0
+    tier: close
+- source:
+    brand: Citadel Colour
+    brandSlug: citadel-colour
+    name: Corax White XL
+    productCode: '99209999054'
+    set: Spray
+    hex: '#FFFFFF'
+  matches:
+  - paint:
+      brand: AK Interactive
+      brandSlug: ak-interactive
+      name: Titanium White/Snow White
+      productCode: AKABT001
+      set: Abteilung 502 Oils
+      hex: '#FFFFFF'
+    deltaE: 0
+    tier: close
+  - paint:
+      brand: AK Real Color
+      brandSlug: ak-real-color
+      name: Solid White
+      productCode: RC827
+      set: Real Colors - Civil (Dropper)
+      hex: '#FFFFFF'
+    deltaE: 0
+    tier: close
+  - paint:
+      brand: Army Painter
+      brandSlug: army-painter
+      name: Matt White
+      productCode: AW1102P
+      set: Warpaints Air
+      hex: '#FFFFFF'
+    deltaE: 0
+    tier: close
+  - paint:
+      brand: Coat D'Armes
+      brandSlug: coat-darmes
+      name: White
+      productCode: '101'
+      set: Fantasy Range
+      hex: '#FFFFFF'
+    deltaE: 0
+    tier: close
+  - paint:
+      brand: Foundry
+      brandSlug: foundry
+      name: White
+      productCode: 33C
+      set: Foundry Paint System
+      hex: '#FFFFFF'
+    deltaE: 0
+    tier: close
+- source:
+    brand: Citadel Colour
+    brandSlug: citadel-colour
+    name: Stormvermin Fur
+    productCode: '99209999055'
+    set: Spray
+    hex: '#6D655F'
+  matches:
+  - paint:
+      brand: Warhammer Colour
+      brandSlug: warhammer-colour
+      name: Stormvermin Fur
+      productCode: '99189951353'
+      set: Layer
+      hex: '#6D655F'
+    deltaE: 0
+    tier: close
+  - paint:
+      brand: Vallejo
+      brandSlug: vallejo
+      name: Olive Grey
+      productCode: '71.096'
+      set: Model Air
+      hex: '#6C635E'
+    deltaE: 1.13
+    tier: close
+  - paint:
+      brand: AK Real Color
+      brandSlug: ak-real-color
+      name: Quarzgrau-quartz Grey RAL 7039 10ml
+      productCode: RC216
+      set: Real Colors - Air
+      hex: '#6B6660'
+    deltaE: 1.71
+    tier: close
+  - paint:
+      brand: Mr Hobby
+      brandSlug: mr-hobby
+      name: Light Mud Brown
+      productCode: WT03
+      set: Mr Weathering Paint Gouache
+      hex: '#6E675E'
+    deltaE: 2.04
+    tier: close
+  - paint:
+      brand: Green Stuff World
+      brandSlug: green-stuff-world
+      name: Granite Grey
+      productCode: '4111'
+      set: Opaque Colors
+      hex: '#726960'
+    deltaE: 2.17
     tier: close
 - source:
     brand: Coat D'Armes
@@ -168362,7 +169154,7 @@ equivalences:
       brand: Citadel Colour
       brandSlug: citadel-colour
       name: Martian Ironearth
-      productCode: '99189956070'
+      productCode: '99189956012'
       set: Technical
       hex: '#CF705D'
     deltaE: 2.94
@@ -170113,7 +170905,7 @@ equivalences:
       brand: Citadel Colour
       brandSlug: citadel-colour
       name: Agrellan Earth
-      productCode: '99189956068'
+      productCode: '99189956007'
       set: Technical
       hex: '#B39E80'
     deltaE: 2.07
@@ -177067,7 +177859,7 @@ equivalences:
       brand: Citadel Colour
       brandSlug: citadel-colour
       name: Martian Ironearth
-      productCode: '99189956070'
+      productCode: '99189956012'
       set: Technical
       hex: '#CF705D'
     deltaE: 2.14
@@ -184080,7 +184872,7 @@ equivalences:
       brand: Citadel Colour
       brandSlug: citadel-colour
       name: Martian Ironearth
-      productCode: '99189956070'
+      productCode: '99189956012'
       set: Technical
       hex: '#CF705D'
     deltaE: 1.92
@@ -343527,7 +344319,7 @@ equivalences:
       brand: Citadel Colour
       brandSlug: citadel-colour
       name: Agrellan Earth
-      productCode: '99189956068'
+      productCode: '99189956007'
       set: Technical
       hex: '#B39E80'
     deltaE: 1.13
@@ -364553,7 +365345,7 @@ equivalences:
       brand: Citadel Colour
       brandSlug: citadel-colour
       name: Agrellan Earth
-      productCode: '99189956068'
+      productCode: '99189956007'
       set: Technical
       hex: '#B39E80'
     deltaE: 1.81
@@ -443087,7 +443879,7 @@ equivalences:
       brand: Citadel Colour
       brandSlug: citadel-colour
       name: Agrellan Earth
-      productCode: '99189956068'
+      productCode: '99189956007'
       set: Technical
       hex: '#B39E80'
     deltaE: 2.42
@@ -444482,7 +445274,7 @@ equivalences:
       brand: Citadel Colour
       brandSlug: citadel-colour
       name: Agrellan Earth
-      productCode: '99189956068'
+      productCode: '99189956007'
       set: Technical
       hex: '#B39E80'
     deltaE: 1.37
@@ -449773,7 +450565,7 @@ equivalences:
       brand: Citadel Colour
       brandSlug: citadel-colour
       name: Agrellan Earth
-      productCode: '99189956068'
+      productCode: '99189956007'
       set: Technical
       hex: '#B39E80'
     deltaE: 2.45
@@ -504824,6 +505616,15 @@ equivalences:
     hex: '#082E32'
   matches:
   - paint:
+      brand: Citadel Colour
+      brandSlug: citadel-colour
+      name: Incubi Darkness
+      productCode: '99209999037'
+      set: Spray
+      hex: '#082E32'
+    deltaE: 0
+    tier: close
+  - paint:
       brand: Humbrol
       brandSlug: humbrol
       name: Smoke
@@ -504857,15 +505658,6 @@ equivalences:
       set: Fantasy & Games Range
       hex: '#17383D'
     deltaE: 3.38
-    tier: close
-  - paint:
-      brand: Vallejo
-      brandSlug: vallejo
-      name: Midnight Blue
-      productCode: '85.070'
-      set: Arte Deco
-      hex: '#012D2C'
-    deltaE: 3.69
     tier: close
 - source:
     brand: Warhammer Colour
@@ -505403,6 +506195,15 @@ equivalences:
     hex: '#462F30'
   matches:
   - paint:
+      brand: Citadel Colour
+      brandSlug: citadel-colour
+      name: Rhinox Hide
+      productCode: '99209999038'
+      set: Spray
+      hex: '#462F30'
+    deltaE: 0
+    tier: close
+  - paint:
       brand: AK Interactive
       brandSlug: ak-interactive
       name: Asphalt Road Dirt
@@ -505436,15 +506237,6 @@ equivalences:
       set: Skin Tones Paint Set
       hex: '#402828'
     deltaE: 2.3
-    tier: close
-  - paint:
-      brand: Vallejo
-      brandSlug: vallejo
-      name: Charred Brown
-      productCode: '76.045'
-      set: Game Air
-      hex: '#422A26'
-    deltaE: 3.24
     tier: close
 - source:
     brand: Warhammer Colour
@@ -507094,6 +507886,15 @@ equivalences:
     hex: '#8D806F'
   matches:
   - paint:
+      brand: Citadel Colour
+      brandSlug: citadel-colour
+      name: Runelord Brass
+      productCode: '99209999101'
+      set: Spray
+      hex: '#8D806F'
+    deltaE: 0
+    tier: close
+  - paint:
       brand: Two Thin Coats
       brandSlug: two-thin-coats
       name: Old Brown Metal
@@ -507127,15 +507928,6 @@ equivalences:
       set: Xtreme Metal
       hex: '#948B86'
     deltaE: 6.87
-    tier: substitute
-  - paint:
-      brand: Vallejo
-      brandSlug: vallejo
-      name: Copper
-      productCode: '77.710'
-      set: Metal Color
-      hex: '#9C8F87'
-    deltaE: 7.12
     tier: substitute
 - source:
     brand: Warhammer Colour
@@ -510158,6 +510950,15 @@ equivalences:
     hex: '#6D655F'
   matches:
   - paint:
+      brand: Citadel Colour
+      brandSlug: citadel-colour
+      name: Stormvermin Fur
+      productCode: '99209999055'
+      set: Spray
+      hex: '#6D655F'
+    deltaE: 0
+    tier: close
+  - paint:
       brand: Vallejo
       brandSlug: vallejo
       name: Olive Grey
@@ -510192,15 +510993,6 @@ equivalences:
       set: Opaque Colors
       hex: '#726960'
     deltaE: 2.17
-    tier: close
-  - paint:
-      brand: Reaper
-      brandSlug: reaper
-      name: Shadowed Stone
-      productCode: '9085'
-      set: Master Series Paints Core Colors
-      hex: '#64615C'
-    deltaE: 3.31
     tier: close
 - source:
     brand: Warhammer Colour
@@ -513301,7 +514093,7 @@ equivalences:
       brand: Citadel Colour
       brandSlug: citadel-colour
       name: Agrellan Earth
-      productCode: '99189956068'
+      productCode: '99189956007'
       set: Technical
       hex: '#B39E80'
     deltaE: 0
@@ -513407,7 +514199,7 @@ equivalences:
       brand: Citadel Colour
       brandSlug: citadel-colour
       name: Martian Ironearth
-      productCode: '99189956070'
+      productCode: '99189956012'
       set: Technical
       hex: '#CF705D'
     deltaE: 0

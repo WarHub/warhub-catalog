@@ -122,7 +122,8 @@ public static partial class FinishClassifier
     [GeneratedRegex(@"^(still|transparent|river|swamp|muddy|brown) water\b|\bwater (effects?|gel)\b|^wet effects\b|^medium wet$", RegexOptions.IgnoreCase)]
     private static partial Regex StandInWater();
 
-    [GeneratedRegex(@"\bsatin\b|\bstormshield\b|\bsemi[- ]?gloss\b", RegexOptions.IgnoreCase)]
+    /// <summary>With two varnishes of GW's: Stormshield, and Purity Seal's "semi-matt or satin finish".</summary>
+    [GeneratedRegex(@"\bsatin\b|\bstormshield\b|\bpurity seal\b|\bsemi[- ]?gloss\b", RegexOptions.IgnoreCase)]
     private static partial Regex Satin();
 
     [GeneratedRegex(@"\bgloss(y)?\b|'?ardcoat\b", RegexOptions.IgnoreCase)]

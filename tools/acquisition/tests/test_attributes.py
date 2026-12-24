@@ -97,6 +97,17 @@ def test_lifecycle_discontinued_when_archive_only() -> None:
     assert product.status == "discontinued"
 
 
+def test_an_archived_page_is_linked_as_captured_and_prices_only_what_is_no_longer_sold() -> None:
+    kinds = {"mfr": "manufacturer", "arc": "archive"}
+    page = obs("arc:/en-GB/Wraithknight", url="https://shop.example/en-GB/Wraithknight", priceGbp=70.0, archived=True,
+               hints={"archiveTimestamp": "20160703182353"})
+    capture = "https://web.archive.org/web/20160703182353/https://shop.example/en-GB/Wraithknight"
+    gone = resolve_attributes("m/1", [page], kinds, NO_EAN, None)
+    assert (gone.status, gone.url, gone.priceGbp) == ("discontinued", capture, 70.0)
+    sold = resolve_attributes("m/1", [obs("mfr:1"), page], kinds, NO_EAN, None)
+    assert (sold.status, sold.url, sold.priceGbp) == ("current", capture, None)
+
+
 def test_curated_discontinued_hint_wins() -> None:
     members = [obs("legacy-catalog:a", hints={"status": "delisted"}), obs("mfr-gw:b", missStreak=0)]
     product = resolve_attributes("e", members, KINDS, NO_EAN, None)

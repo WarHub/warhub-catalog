@@ -117,7 +117,7 @@ public class RosterLoaderTests
     [InlineData("brandSlug: warhammer-colour", "brandSlug: citadel-colour", "is not the file's name 'warhammer-colour'")]
     [InlineData("brand: Warhammer Colour", "brand: Warhammer Paints", "brand 'Warhammer Paints' is not the registry's 'Warhammer Colour'")]
     [InlineData("gw:20-022/tone-pro/12ml", "gw:20-021/tone-pro/12ml", "release 'gw:20-021/tone-pro/12ml' is listed twice")]
-    [InlineData("nameSource: trade", "nameSource: web", "nameSource 'web' is not one of storefront, trade")]
+    [InlineData("nameSource: trade", "nameSource: web", "nameSource 'web' is not one of archive, storefront, trade")]
     [InlineData("status: upcoming", "status: retired", "status 'retired' is not one of")]
     [InlineData("statusBasis: gw-code-map", "statusBasis: override", "statusBasis 'override' is not one of")]
     [InlineData("introduced: '2026-10-24'", "introduced: 24/10/2026", "introduced '24/10/2026' is not YYYY-MM-DD")]

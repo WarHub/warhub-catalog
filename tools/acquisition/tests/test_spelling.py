@@ -32,6 +32,8 @@ GW = Spelling(
         # A small word is small within a phrase and not at its start.
         ("THE DEAD OF THE EMPIRE: THE ARMY", "The Dead of the Empire: The Army"),
         ("T'AU EMPIRE", "T'au Empire"),
+        # Unless it is a letter with a word tied to it.
+        ("THE EMPIRE'S A-BOMB OF A DICE", "The Empire's A-Bomb of a Dice"),
         # One name shouts it and one does not.
         ("MARAUDER BOMBERS", "Marauder Bombers"),
         # Every name writes it so.

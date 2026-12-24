@@ -45,6 +45,9 @@ class StrategyResult:
     # Keys the listing carries that the run made no observation of, such as a product whose vendor
     # the source no longer takes. They are listed, so they are not missed.
     listed: frozenset[str] = frozenset()
+    # Archive captures that hold no product, as {key: capture timestamp}. A stored row made from that
+    # very capture was a misreading by an earlier version, and goes.
+    no_product: dict[str, str] = field(default_factory=dict)
     # Extra evidence files, by file name, that `run_source` writes into the source's evidence
     # directory once the contract has passed (evidence/store.py::Sidecar). `load_all` reads only
     # observations.jsonl, so a sidecar can never change what resolve or categorize see.
@@ -288,6 +291,15 @@ def run_source(
     # accompanying hand-edit of the evidence file to remember or get wrong.
     if excluded_keys:
         result.stats["excluded_retracted"] = store.drop(descriptor.id, excluded_keys)
+
+    if result.no_product:
+        stored = store.load(descriptor.id)
+        misread = {
+            key
+            for key, capture in result.no_product.items()
+            if key in stored and stored[key].hints.get("archiveTimestamp") == capture
+        }
+        result.stats["misread_retracted"] = store.drop(descriptor.id, misread)
 
     seen_keys: set[str] = set()
     for observation in result.observations:

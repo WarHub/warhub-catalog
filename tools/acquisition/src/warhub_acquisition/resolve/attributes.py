@@ -75,6 +75,22 @@ def _lifecycle(members: list[Observation], kinds: dict[str, str], miss_threshold
     return "suspected-discontinued", len(dropped) == len(shops)
 
 
+def _stated(member: Observation, name: str, withdrawn: bool) -> object | None:
+    """What a row states in one of `_DIRECT_FIELDS`.
+
+    A page read from a web archive (`archiveTimestamp`) is the page as it was. Its address may lead
+    nowhere today, so the link is to the capture. Its price is what the maker or shop asked then: the
+    last one, for a product no longer sold, and out of date for one that is.
+    """
+    value = getattr(member, name)
+    captured = member.hints.get("archiveTimestamp")
+    if value is None or not captured:
+        return value
+    if name == "url":
+        return f"https://web.archive.org/web/{captured}/{value}"
+    return value if withdrawn or not name.startswith("price") else None
+
+
 def _letters(name: str) -> str:
     return "".join(c for c in name.lower() if c.isalnum())
 
@@ -166,10 +182,13 @@ def resolve_attributes(
             return None
         return value
 
+    status, off_every_shelf = _lifecycle(members, kinds, miss_threshold)
+    withdrawn = status in ("discontinued", "delisted")
+
     fields: dict[str, object] = {}
     for name in _DIRECT_FIELDS:
         eligible = [m for m in _for(name) if name != "sku" or m.key not in foreign]
-        fields[name] = _first([getattr(member, name) for member in eligible])
+        fields[name] = _first([_stated(member, name, withdrawn) for member in eligible])
     for name in _HINT_FIELDS:
         fields[name] = _first([_claimed(member, name) for member in _for(name)])
     fields["name"] = _whole_name(_for("name"), names_cut_at or {})
@@ -262,7 +281,6 @@ def resolve_attributes(
     if fields.get("role") is not None:
         fields["roleBasis"] = "stated"
 
-    status, off_every_shelf = _lifecycle(members, kinds, miss_threshold)
     if off_every_shelf:
         fields["availability"] = "unknown"
 
