@@ -48,13 +48,13 @@ public static class VolumeTable
         // Vallejo's own shop prints 18 ml on every colour of these ranges that states a size. The
         // three below them left the range at 17 ml, before Vallejo changed the label.
         new("vallejo", ["Model Color", "Game Color", "Game Color Special FX", "Game Color Wash", "Xpress Color", "Xpress Color Intense",
-            "Model Air", "Mecha Color", "Surface Primer"], 18, "dropper"),
+            "Model Air", "Mecha Color", "Squidmar Color", "Surface Primer"], 18, "dropper"),
         new("vallejo", ["Game Air", "Panzer Aces", "Nocturna Models"], 17, "dropper"),
         new("vallejo", ["Metal Color"], 32, "dropper"),
         new("vallejo", ["True Metallic Metal"], 18, "dropper"),
         new("vallejo", ["Pigment FX"], 35, "jar"),
         new("vallejo", ["Wash FX"], 35, "dropper"),
-        new("vallejo", ["Weathering FX"], 40, null),
+        new("vallejo", ["Weathering FX"], 40, "jar"),
         // AK prints "18ml" on the page of every 3rd Gen colour it lists (482 of 482, 2026-12-23). The
         // harvest carries that; these rows are for the paints its shop no longer lists.
         new("ak-interactive", ["AFV (3rd Gen)", "Air (3rd Gen)", "Auxiliary (3rd Gen)", "Color Punch (3rd Gen)", "Figures (3rd Gen)",
@@ -72,8 +72,8 @@ public static class VolumeTable
         // size; the shops do (AK012, AK045, AK046 and the box AK064, "3x 35ml enamel", 2026-12-23).
         // The panel liners state their own 30 ml, and the three acrylic effects are in overrides.yaml.
         new("ak-interactive", ["Weathering Effects"], 35, "jar"),
-        new("vallejo", ["Liquid Gold"], 35, "dropper"),
-        new("vallejo", ["Premium Airbrush Color"], 60, "dropper"),
+        new("vallejo", ["Liquid Gold"], 35, "jar"),
+        new("vallejo", ["Premium Airbrush Color"], 60, "bottle"),
         new("vallejo", ["Hobby Paint"], 400, "spray"),
         new("vallejo", ["Arte Deco"], 60, "dropper"),
 

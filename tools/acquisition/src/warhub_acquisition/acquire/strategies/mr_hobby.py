@@ -41,7 +41,7 @@ cross-listed, e.g. collaboration paints appear under their base range too):
   labels, sorted, when cross-listed), volumeMl when the free-text volume parses, tag=verbatim
   listing lifecycle tag when present.
 
-scope keys: manufacturer (pinned vendor name resolved via taxonomy, like wp_rest_paints),
+scope keys: manufacturer (pinned vendor name resolved via taxonomy),
 categories (list of {id|path, label}; id N maps to /en/products/category/N).
 
 Cursor schema (same discipline as shopify_paints -- carry known data forward, budgeted queue,
@@ -242,7 +242,7 @@ def mr_hobby_strategy(
     stats["products_seen"] = len(entries)
 
     if manufacturer is None:
-        # Same posture as wp_rest_paints: an unattributable pinned vendor observes nothing
+        # An unattributable pinned vendor observes nothing
         # (and the descriptor's minCount then fails the run loudly) rather than emitting
         # manufacturer-less evidence.
         stats["skipped_unknown_vendor"] = len(entries)

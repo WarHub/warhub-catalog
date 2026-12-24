@@ -370,7 +370,7 @@ SOURCES_WITHOUT_A_CROSSOVER_BLOCK = [
     # be added to one of them without someone deleting this line and reading why.
     "mfr-turbodork",  # 4 title hits, all junk: a display rack + three "_R" retailer trade packs
     "mfr-mr-hobby",  # SERIES-level evidence: `sku` is a range string ("C1~C189"), not an identity
-    "mfr-vallejo",  # 0 of 1,194 titles match, and scope.urlInclude never fetched a sets endpoint
+    "mfr-vallejo",  # the closed site: its evidence holds no boxes, and mfr-vallejo-shop crosses them
     "mfr-gw-webstore-paints",  # single pots only: GW files its paint sets as productType:boxedSet
 ]
 
@@ -388,9 +388,14 @@ SOURCES_WITHOUT_A_CROSSOVER_BLOCK = [
 # The word list's own justification: models/descriptor.py, the `nameMatches` field comment.
 CROSSOVER_NAME_CLAUSE_DIVERGES: dict[str, str] = {
     # source_id -> the MEASUREMENT that justifies a different `anyOf` word list for that source.
-    # Empty today. Adding a line here is the second half of an intentional edit (the first is the
-    # descriptor's own `reason` prose, which T1 already forces to be >= 80 chars); the test below
-    # rejects a stale line, so re-converging later forces its deletion.
+    # Adding a line here is the second half of an intentional edit (the first is the descriptor's
+    # own `reason` prose, which T1 already forces to be >= 80 chars); the test below rejects a
+    # stale line, so re-converging later forces its deletion.
+    "mfr-vallejo-shop": (
+        "2026-12-23, 2,317 rows: its 40 to 80-bottle boxes are a CASE or a MALETIN and nothing else "
+        "(9 rows), and COLLECTION, the one shared word it does print beside SET, is on two bundles "
+        "of the shop's own that `noneOf` keeps out"
+    ),
 }
 CROSSOVER_SOURCES_WITH_NO_NAME_CLAUSE = {
     # A declaring source may legitimately have no name clause at all. Listed so that SILENTLY
@@ -622,6 +627,7 @@ def test_no_crossed_set_also_reaches_the_paint_catalog() -> None:
         "mfr-monument": ("monument-pro-acryl", lambda sku: sku),
         "mfr-reaper": ("reaper", lambda sku: sku.lstrip("0")),  # site zero-pads, the base does not
         "mfr-scale75": ("scale75", lambda sku: sku),
+        "mfr-vallejo-shop": ("vallejo", lambda sku: f"{sku[:2]}.{sku[2:]}"),  # the shop drops the dot
     }
 
     offenders = []

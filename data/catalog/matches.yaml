@@ -255,6 +255,10 @@ reassignManufacturer:
 
 # `{observation key: [barcodes to disbelieve]}` -- see Matches.rejectEans in resolve/join.py.
 rejectEans:
+  # Vallejo's four Flexisanders are T04001 to T04004 and 8429551930017, then ...031 and ...048. The
+  # number goblingaming gives T04002, 8429551930482, is between the steel rule's (T15003) and the
+  # pick-up tool's: it is the mould line remover's, T15004, which the shop lists with it too.
+  'ret-goblingaming:flexisander-dual-grit-90x19x12mm': ['8429551930482']
   # --- FIVE LISTINGS WITH ANOTHER PRODUCT'S BARCODE (2026-12-23) -------------------------------
   # The plastic DM-40 Molot (452010803, listed 2026-12-18) was made from the page of the resin one
   # (452410807, May 2026) and kept its barcode. 5060917998284 sits among Warlord's numbers for the
@@ -1905,6 +1909,39 @@ supersessions:
   # live state.
   games-workshop/99120104067: games-workshop/99120104091
 reassignCodes:
+  # --- VALLEJO BOXES A SHOP LISTS WITHOUT VALLEJO'S NUMBER (2026-12-23). radaddel uses numbers of
+  # its own. Six Game Color sets are told by their barcode (8429551, the code, a check digit), the
+  # others by the one box of that name in Vallejo's own shop. goblingaming cut 70.326 to VAL326.
+  'ret-radaddel:vallejo-airbrush-cleaning-pot-26005': '26005'
+  'ret-goblingaming:panzer-aces-17ml-russian-tank-crew-ii': '70326'
+  'ret-radaddel:game-color-set-skin-tone': '72187'
+  'ret-radaddel:game-color-set-specialist-1': '72188'
+  'ret-radaddel:game-color-set-leather-metal': '72189'
+  'ret-radaddel:game-color-set-non-metallic-metal': '72193'
+  'ret-radaddel:game-color-set-purple-dragons': '72194'
+  'ret-radaddel:game-color-set-aztec-dragons': '72195'
+  'ret-radaddel:squidmar-color-mega-set-72': '74302'
+  'ret-radaddel:squidmar-color-the-essentials-30': '74303'
+  'ret-radaddel:squidmar-color-elven-skin-set-4': '74304'
+  'ret-radaddel:squidmar-color-dark-skin-set-4': '74305'
+  'ret-radaddel:squidmar-color-fairy-skin-set-4': '74306'
+  'ret-radaddel:squidmar-color-ork-skin-set-4': '74307'
+  'ret-radaddel:squidmar-color-demon-skin-set-4': '74308'
+  'ret-radaddel:squidmar-color-leather-set-4': '74309'
+  'ret-radaddel:squidmar-color-gold-nmm-set-4': '74310'
+  'ret-radaddel:squidmar-color-steel-nmm-set-4': '74311'
+  'ret-radaddel:vallejo-colorshift-magic-dust-set-77090-6-farben': '77090'
+  'ret-radaddel:vallejo-colorshift-space-dust-set-77091-6-farben': '77091'
+  'ret-radaddel:tmm-paint-set-sterling-silver': '77251'
+  'ret-radaddel:tmm-paint-set-imperial-gold': '77252'
+  'ret-radaddel:tmm-paint-set-ancient-copper': '77253'
+  'ret-radaddel:tmm-paint-set-ruby-red': '77254'
+  'ret-radaddel:tmm-paint-set-amethyst-purple': '77255'
+  'ret-radaddel:tmm-paint-set-sapphire-blue': '77256'
+  'ret-radaddel:tmm-paint-set-dusken-green': '77257'
+  'ret-radaddel:tmm-paint-set-aged-metal': '77258'
+  'ret-radaddel:tmm-starter-set': '77272'
+  'ret-radaddel:vallejo-metal-set-metallic-panel': '77601'
   # --- WARLORD GAVE A DICE CODE TO NEW DICE (2026-12-23). goblingaming and tistaminis sell the Grey
   # Rift Dice as 452600002, an early number for what Warlord sells as 452610002. Warlord's store now
   # uses 452600002 for the Yellow and White gem dice (5061106610369, in one run with 452600001).

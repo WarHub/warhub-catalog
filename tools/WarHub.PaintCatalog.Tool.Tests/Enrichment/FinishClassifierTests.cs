@@ -87,11 +87,12 @@ public class FinishClassifierTests
     [InlineData("army-painter", "Warpaints", "Ultramarine Blue", "Matte")]
     // What the maker says of the whole range.
     [InlineData("ak-interactive", "Dual Exo", "Tauro Red", "Satin")]
+    [InlineData("vallejo", "True Metallic Metal", "Gold Shade", "Satin", false)]
     [InlineData("ak-interactive", "Dual Exo Scenery", "Mud Brown", "Matte")]
     [InlineData("army-painter", "Quickshade Dip", "Strong Tone", "Gloss")]
     // These three makers sell one colour in several sheens, so where nothing states it, it is unknown.
     [InlineData("tamiya", "Lacquer Paint", "Buff", null)]
     [InlineData("mr-hobby", "Mr Color", "Aircraft Gray", null)]
-    public void TheSheenIsWhatTheRangeOrNameStates(string brand, string range, string name, string? expected) =>
-        Assert.Equal(expected, Finish(brand, range, name));
+    public void TheSheenIsWhatTheRangeOrNameStates(string brand, string range, string name, string? expected, bool? stated = null) =>
+        Assert.Equal(expected, Finish(brand, range, name, stated: stated));
 }

@@ -44,7 +44,7 @@ public class VolumeEnricherTests
     [InlineData("vallejo", "Panzer Aces", 17, "dropper")] // left the range before the 18 ml label
     [InlineData("vallejo", "Pigment FX", 35, "jar")]
     [InlineData("vallejo", "Hobby Paint", 400, "spray")]
-    [InlineData("vallejo", "Weathering FX", 40, null)]
+    [InlineData("vallejo", "Weathering FX", 40, "jar")]
     [InlineData("vallejo", "Metal Color", 32, "dropper")]
     [InlineData("vallejo", "Xpress Color", 18, "dropper")]
     public void Enrich_Vallejo_CorrectVolume(string brand, string set, int expectedVolume, string? expectedPackaging)

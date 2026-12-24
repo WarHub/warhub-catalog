@@ -88,7 +88,7 @@ jobs:
         run: git clone --depth 1 https://github.com/Arcturus5404/miniature-paints.git /tmp/miniature-paints
 
       # Refresh data/paints/harvest/*.yaml from the committed manufacturer paint evidence
-      # (mfr-vallejo, mfr-armypainter, ...). Reads only committed files, no network. Most of those
+      # (mfr-vallejo-shop, mfr-armypainter, ...). Reads only committed files, no network. Most of those
       # sources are one-off snapshot harvests, run by hand (`warhub-data acquire --source <id>
       # --budget N`) and landed in a pull request; mfr-warmachine, whose P3 singles it also reads,
       # is a product source catalog-acquire.yml harvests nightly. (GW's paint evidence takes

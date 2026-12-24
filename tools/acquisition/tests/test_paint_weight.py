@@ -170,6 +170,19 @@ def _weight_overrides():
     return {k: v["weightG"] for k, v in section.items() if isinstance(v, dict) and "weightG" in v}
 
 
+@cache
+def _harvested_weights():
+    """`(brand slug, productCode) -> weightG`, what the makers' own shops state."""
+    out = {}
+    for path in sorted((REPO_ROOT / "data/paints/harvest").glob("*.yaml")):
+        for brand, section in _yaml(path).items():
+            rows = [*((section or {}).get("enrich") or {}).values(),
+                    *((section or {}).get("additions") or [])]
+            out |= {(brand, row.get("productCode") or row.get("sku")): row["weightG"]
+                    for row in rows if "weightG" in row}
+    return out
+
+
 class TestTheRuleItself:
     """Pinned against the named traps, so nobody replaces it with the regex that looks obvious."""
 
@@ -312,12 +325,20 @@ class TestTheArchiveIsInOneOfTheTwoLegitimateStates:
                 "and it is a record claiming to be two sizes at once"
             )
 
-    def test_no_other_paint_record_gained_a_weight(self):
-        """The 8,545 genuinely volume-sold records must be untouched by this change."""
-        strays = {_key(r) for _brand, r in _paint_records()
-                  if (r.get("details") or {}).get("weightG") is not None
-                  and _key(r) not in WEIGHT_SOLD_PAINTS}
-        assert not strays, f"records carrying a mass nothing in this repair asserted: {strays}"
+    def test_every_other_weight_is_the_one_the_makers_shop_states(self):
+        """A mass comes from an override or from a harvest file, never from a default."""
+        stated = _harvested_weights()
+        strays = {(brand, _key(r)): details["weightG"] for brand, r in _paint_records()
+                  if (details := r.get("details") or {}).get("weightG") is not None
+                  and _key(r) not in WEIGHT_SOLD_PAINTS
+                  and stated.get((brand, r.get("productCode"))) != details["weightG"]}
+        assert not strays, f"records carrying a mass no source states: {strays}"
+
+    def test_a_record_with_a_weight_states_no_volume(self):
+        both = [_key(r) for _brand, r in _paint_records()
+                if (details := r.get("details") or {}).get("weightG") is not None
+                and details.get("volumeMl") is not None]
+        assert not both, f"records claiming to be two sizes at once: {both}"
 
     def test_the_product_side_gained_the_capability_and_not_a_value(self):
         """Its rows carry no volume, so unlike the paint side nothing false is published.

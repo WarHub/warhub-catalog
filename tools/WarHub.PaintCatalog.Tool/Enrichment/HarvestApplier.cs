@@ -54,6 +54,8 @@ public static class HarvestApplier
         public bool? Metallic { get; set; }
         /// <summary>The net content the maker states for this paint. It beats <see cref="Configuration.VolumeTable"/>, which knows only the range.</summary>
         public int? VolumeMl { get; set; }
+        /// <summary>The net weight the maker prints on a jar of dry texture. Never a shipping weight (<see cref="NetContents"/>).</summary>
+        public int? WeightG { get; set; }
         /// <summary>What the paint comes in, where the range's container is not this one's.</summary>
         public string? Container { get; set; }
     }
@@ -77,6 +79,8 @@ public static class HarvestApplier
         public bool? Metallic { get; set; }
         /// <inheritdoc cref="HarvestEntry.VolumeMl"/>
         public int? VolumeMl { get; set; }
+        /// <inheritdoc cref="HarvestEntry.WeightG"/>
+        public int? WeightG { get; set; }
         /// <inheritdoc cref="HarvestEntry.Container"/>
         public string? Container { get; set; }
     }
@@ -166,6 +170,7 @@ public static class HarvestApplier
                 PriceEur = addition.PriceEur,
                 PriceCad = addition.PriceCad,
                 VolumeMl = addition.VolumeMl,
+                WeightG = addition.WeightG,
                 Packaging = string.IsNullOrWhiteSpace(addition.Container) ? null : addition.Container,
             });
         }
@@ -262,7 +267,7 @@ public static class HarvestApplier
                 return p;
 
             NetContents.Claim size = NetContents.Merge(
-                new NetContents.Claim(entry.VolumeMl, null, entry.Container),
+                new NetContents.Claim(entry.VolumeMl, entry.WeightG, entry.Container),
                 new NetContents.Claim(p.VolumeMl, p.WeightG, p.Packaging));
             return p with
             {

@@ -184,9 +184,7 @@ real fetch target (e.g. an Algolia or AppSync API host reached via an absolute U
 strategy, unrelated to the marketing-site `baseUrl` the descriptor happens to declare) or where
 robots.txt is otherwise not the right compliance mechanism. It must be set explicitly per
 descriptor, with a comment citing why -- see `data/catalog/sources/mfr-gw-algolia.yaml`,
-`mfr-corvus-belli.yaml` and `mfr-vallejo.yaml` for the THREE real cases this repo currently needs
-it for. (This said "two" while four descriptors carried the flag; corrected 2026-08-05, when
-retiring the ClaudeBot token let `mfr-reaper.yaml` drop its own.) If you add or remove one, fix
+and `mfr-corvus-belli.yaml`, the TWO cases this repo needs it for. If you add or remove one, fix
 this line -- an undercount here reads as "the escape hatch is barely used" when auditing it.
 """
 import re

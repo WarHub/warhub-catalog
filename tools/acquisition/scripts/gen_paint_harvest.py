@@ -1,7 +1,7 @@
 """Generate data/paints/harvest/<brand>.yaml — manufacturer paint-harvest bridge files.
 
 Projects the committed paint-source evidence (data/evidence/products/mfr-*/observations.jsonl,
-produced by the shopify-paints / wp-rest-paints / woo-paints acquire strategies) onto the paint
+produced by the shopify-paints / woo-paints / reaper / ... acquire strategies) onto the paint
 catalog's own identities, ONCE, here — so the C# HarvestApplier only ever does exact lookups.
 The committed YAML is the audit trail: it shows
 exactly which store/catalog product matched which paint.
@@ -125,6 +125,59 @@ VALLEJO_SET_BY_CATEGORY = {
     "auxiliary-products-hobby": "Auxiliaries",  # *
 }
 
+# Collection of Vallejo's shop (vallejocolors.com) -> set, for a paint the catalog does not hold yet.
+VALLEJO_SET_BY_COLLECTION = {
+    "squidmar-color": "Squidmar Color",  # *
+    "true-metallic-metal": "True Metallic Metal",
+    "game-air": "Game Air",
+    "model-air": "Model Air",
+    "model-color": "Model Color",
+    "game-color": "Game Color",
+    "xpress-color": "Xpress Color",
+    "mecha-color": "Mecha Color",
+    "metal-color": "Metal Color",
+    "liquid-metal": "Liquid Gold",
+    "premium-color": "Premium Airbrush Color",
+    "hobby-paint": "Hobby Paint",
+    "primers": "Surface Primer",
+    "weathering-fx": "Weathering FX",
+    "wash-fx": "Wash FX",
+    "pigment-fx": "Pigment FX",
+    "diorama-fx": "Diorama FX",
+}
+
+# The mediums, varnishes and thinners Vallejo files on no shelf, under the names its former site
+# gave them (the new shop titles half of these in Spanish). Everything else the catalog does not
+# hold is the artists' line.
+VALLEJO_AUXILIARIES = {
+    "27650": "Gloss Polyurethane Varnish 200 ml",
+    "27651": "Matt Polyurethane Varnish 200 ml",
+    "27652": "Satin Polyurethane Varnish 200 ml",
+    "27653": "Ultra Matt Polyurethane Varnish 200 ml",
+    "28100": "White Gesso",
+    "28550": "Satin Removable Acrylic Varnish 500 ml",
+    "71161": "Airbrush Thinner 200 ml",
+    "71199": "Airbrush Cleaner 200 ml",
+    "71361": "Airbrush Thinner 60 ml",
+    "71562": "Airbrush Flow Improver 200 ml",
+    "72650": "Gloss Polyurethane Varnish",
+    "72651": "Matt Polyurethane Varnish",
+    "72652": "Satin Polyurethane Varnish",
+    "73596": "Glaze Medium 60 ml",
+}
+
+# The 200 ml bottles have codes of their own: what they begin with instead of the small bottle's,
+# whose name they take ("White 200 ml"). `74660` is the gloss black of the Metal Color line, `77660`.
+VALLEJO_LARGE = {"746": "706", "630": "620"}
+
+# What Vallejo's auxiliaries and scenery come in, as its shop pictures them. The rest are bottles.
+VALLEJO_CONTAINERS = {
+    "dropper": re.compile(r"70[45]\d\d|7126\d|7265\d|7321\d"),
+    "jar": re.compile(r"26(?!23[01]|270)[238]\d\d|28100|2818[056]|28491|2853[56]|28560|28588|2859[3489]|28890|28900|71099"),
+    "tube": re.compile(r"26190|26270"),
+    "spray": re.compile(r"2853[012]"),
+}
+
 # Army Painter shop title prefix (before ":") -> catalog set. Only prefixes that resolve to an
 # Arcturus set enrich; anything else stays name-matched or a candidate.
 TAP_SET_BY_PREFIX = {
@@ -169,7 +222,9 @@ TAP_SET_BY_SKU = {
 #   mfr-turbodork        priceUsd   357/357   descriptor scope.currency: usd (live /cart.js)
 #   mfr-monument         priceUsd   197/197   descriptor scope.currency: usd (live /cart.js)
 #
-# Deliberately absent: mfr-vallejo (0 of 1194 observations carry any price) and mfr-mr-hobby
+#   mfr-vallejo-shop     priceEur  2317/2317  descriptor scope.currency: eur (live /cart.js, 2026-12-23)
+#
+# Deliberately absent: mfr-vallejo (the former site, which sold nothing) and mfr-mr-hobby
 # (0 of 134; neither the series pages nor the retailer barcode snapshot quote one). No paint
 # source quotes GBP or CAD, so those two fields are never emitted by this bridge.
 #   mfr-warmachine       priceUsd   110/110   descriptor scope.currency: usd; every P3 single
@@ -183,6 +238,7 @@ SOURCE_PRICE_FIELD = {
     "mfr-scale75": "priceEur",
     "mfr-turbodork": "priceUsd",
     "mfr-warmachine": "priceUsd",
+    "mfr-vallejo-shop": "priceEur",
 }
 
 @lru_cache(maxsize=None)
@@ -367,25 +423,43 @@ def stated_kind(observation: dict, source_id: str) -> dict:
         return {"metallic": True} if "metallics" in tags else {}
     if source_id == "mfr-warmachine":
         return {"metallic": True} if "p3-metallic" in tags else {}
+    if source_id == "mfr-vallejo-shop":
+        # The title where it has been given one ("Ink Magenta 18 ml - Game Color Ink"), and for the
+        # rest of the range the name of the picture ("vallejo-game-color-ink-72088-1.jpg").
+        title, picture = str(observation.get("name") or ""), str(observation.get("imageUrl") or "").rsplit("/", 1)[-1]
+        if title.startswith("Wash "):
+            return {"type": "Wash", "metallic": False}
+        if title.startswith("Metallic paint "):
+            return {"type": "Air", "metallic": True} if title.endswith("True Metallic Metal Airbrush") else {"metallic": True}
+        if "-game-color-ink-" in picture:
+            return {"type": "Ink"}
+        return {"metallic": True} if "-game-color-metallic-" in picture else {}
     return {}
 
 
 _ML = re.compile(r"\b(\d{1,4})\s?ml\b", re.IGNORECASE)
+_SIZE = re.compile(r"(\d{1,4}) (ml|g)")
 _TAG = re.compile(r"<[^>]+>")
 
 
 def stated_size(observation: dict) -> dict:
     """`{"volumeMl": n}` when the maker's own words give this product one size, else `{}`.
 
-    Its size field first (Green Stuff World), then the title, then the description (AK Interactive
-    prints "It comes in 18ml bottles" on every 3rd Gen page). A text that names two sizes says
-    nothing here: it may be describing the set the paint also comes in.
+    Its size field first (Green Stuff World), then the title, then the one plain size its text
+    prints (Vallejo) or the text itself (AK Interactive: "It comes in 18ml bottles" on every 3rd Gen
+    page).
+    A text that names two sizes says nothing here: it may be describing the set the paint also comes
+    in, or the other bottles. A jar of dry texture is sold by its net weight: `{"weightG": n}`.
     """
     hints = observation.get("hints") or {}
     field = hints.get("ml")
     if isinstance(field, int) and not isinstance(field, bool) and field > 0:
         return {"volumeMl": field}
-    for text in (observation.get("name"), hints.get("description")):
+    title = str(observation.get("name") or "")
+    printed = [m for m in map(_SIZE.fullmatch, hints.get("sizes") or []) if m]
+    if len(printed) == 1 and not _ML.search(title):
+        return {"volumeMl" if printed[0][2] == "ml" else "weightG": int(printed[0][1])}
+    for text in (title, hints.get("description")):
         said = {int(n) for n in _ML.findall(html.unescape(_TAG.sub(" ", str(text or ""))))}
         if said:
             return {"volumeMl": said.pop()} if len(said) == 1 and 0 not in said else {}
@@ -643,42 +717,115 @@ def vallejo_code(raw_sku: str | None) -> str | None:
     return digits
 
 
+def vallejo_new_paint(shop_row: dict, catalog: Catalog) -> tuple[str, str] | str:
+    """The (name, set) of a paint only Vallejo's shop has shown us, or why it is not one."""
+    sku, title = str(shop_row.get("sku") or ""), shop_row["name"]
+    if sku in VALLEJO_AUXILIARIES:
+        return VALLEJO_AUXILIARIES[sku], "Auxiliaries"
+    set_name = next((s for c, s in VALLEJO_SET_BY_COLLECTION.items() if c in (shop_row["hints"].get("collections") or [])), None)
+    if not sku:
+        return "bundle of products sold on their own, without a code"
+    if set_name is None:
+        return "artists' line, no miniature paint"
+    if sku[:3] in VALLEJO_LARGE:
+        small = catalog.match_code(vallejo_code(VALLEJO_LARGE[sku[:3]] + sku[3:])) or catalog.match_code(vallejo_code("77" + sku[2:]))
+        size = _ML.search(title)
+        return (f"{small.split('|')[0]} {size[1]} ml", set_name) if small and size else "larger bottle of a paint the catalog lacks"
+    # "Metallic paint Godly Steel 18 ml - Squidmar Color"
+    name = re.sub(r"^(?:Metallic paint|Paint|Texture|Effect|Pigment|Wash) |\s+\d+ (?:ml|g) - .*$", "", title)
+    return re.sub(r"\bink$", "Ink", name.replace("\u2019", "'")), set_name
+
+
+def vallejo_contents(shop_row: dict, set_name: str) -> dict:
+    """`stated_contents` for a row of Vallejo's shop.
+
+    Where the page prints no size, the picture's name does ("...-gloss-medium-500ml-28450.jpg").
+    Goblin Gaming and Radaddel sell the droppers of auxiliaries at 18 ml, the size of the colours'
+    bottles. Those held 17 ml before 2023: a page that still says so has not been revised, and says
+    nothing.
+    """
+    sku, picture = str(shop_row.get("sku") or ""), str(shop_row.get("imageUrl") or "").rsplit("/", 1)[-1]
+    size = stated_size(shop_row)
+    if size == {"volumeMl": 17}:
+        return {}
+    if set_name not in ("Auxiliaries", "Diorama FX"):
+        return stated_contents(shop_row)
+    container = next((c for c, codes in VALLEJO_CONTAINERS.items() if codes.fullmatch(sku)), "bottle")
+    if not size:
+        printed = re.search(r"-(\d+)ml-\d{5}", picture)
+        # Of the scenery only Grey Sand and Still Water name two sizes, their own and the 35 ml
+        # bottle's, which has another code. The pigment binder comes in the pigments' jar.
+        volume = (int(printed[1]) if printed else {"dropper": 18, "spray": 400}.get(container)
+                  or (200 if set_name == "Diorama FX" else 35 if sku == "26233" else None))
+        size = {"volumeMl": volume} if volume else {}
+    return {**size, "container": container}
+
+
 def bridge_vallejo() -> BrandHarvest:
+    """Vallejo, read twice: its former site, and the shop that replaced it in 2026.
+
+    The former site's names and shelves came first and are part of what those paints are called
+    here, so they stay. The link, the picture, the price and the size come from the shop: the former
+    site's pages now lead there, and its pictures are gone, so a paint that only it shows gets no
+    picture. The shop also has paints the former site did not.
+    """
     catalog = Catalog("vallejo", BRANDS_DIR)
     prior_additions = previous_addition_codes("vallejo")
     out = BrandHarvest(catalog)
+    shop = {str(o.get("sku") or o.get("url")): o for o in paint_rows("mfr-vallejo-shop", out)}
+
+    def evidence(sku: str, former: dict | None, set_name: str) -> dict:
+        row = shop.get(sku)
+        if row is None:
+            return {"sourceUrl": former.get("url"), "source": "mfr-vallejo"}
+        return {"imageUrl": row.get("imageUrl"), "sourceUrl": row.get("url"), "source": "mfr-vallejo-shop",
+                **vallejo_contents(row, set_name), **stated_kind(row, "mfr-vallejo-shop")}
+
+    def enrich(key: str, code: str, sku: str, former: dict | None) -> None:
+        price = pinned_price(catalog, key, code, shop[sku], "mfr-vallejo-shop") if sku in shop else {}
+        out.add_enrich(key, sku=code, **evidence(sku, former, key.split("|")[1]), **price)
+
+    def add(name: str, set_name: str, code: str, sku: str, former: dict | None) -> None:
+        price = observed_price(shop[sku], "mfr-vallejo-shop") if sku in shop else {}
+        out.additions.append({"name": name, "set": set_name, "productCode": code, **evidence(sku, former, set_name), **price})
+
+    seen: set[str] = set()
     for o in paint_rows("mfr-vallejo", out):
         slugs = (o.get("hints") or {}).get("categorySlugs") or []
-        set_name = next(
-            (VALLEJO_SET_BY_CATEGORY[s] for s in slugs if s in VALLEJO_SET_BY_CATEGORY), None
-        )
-        code = vallejo_code(o.get("sku"))
-        common = {"sourceUrl": o.get("url"), "source": "mfr-vallejo"}
+        set_name = next((VALLEJO_SET_BY_CATEGORY[s] for s in slugs if s in VALLEJO_SET_BY_CATEGORY), None)
+        sku = str(o.get("sku") or "")
+        code = vallejo_code(sku)
         if code is None:
-            out.candidates.append(
-                {"name": o["name"], "url": o.get("url"), "source": "mfr-vallejo",
-                 "reason": "no catalog code on product slug"}
-            )
+            out.refuse(o, "mfr-vallejo", "no catalog code on product slug")
             continue
-        key = catalog.match_code(code)
-        if key is None and set_name is not None:
-            key = catalog.match_name(o["name"], set_name)
-        is_prior_addition = code in prior_additions
-        if key is not None and not is_prior_addition:
-            out.add_enrich(key, imageUrl=o.get("imageUrl"), sku=code, **common)
+        out.confirming.add(o.get("url"))
+        if sku in seen:
+            continue  # it had two pages for one of the textures
+        # Its new-to-catalog singles stay additions once they are in the catalog, see
+        # previous_addition_codes.
+        key = catalog.match_code(code) or (catalog.match_name(o["name"], set_name) if set_name else None)
+        if key is not None and code not in prior_additions:
+            enrich(key, code, sku, o)
         elif set_name is not None:
-            # New-to-catalog singles AND prior additions (ratchet -- see
-            # previous_addition_codes): additions must not flip to enrich-only just because
-            # an earlier merge landed them.
-            out.additions.append(
-                {"name": o["name"], "set": set_name, "productCode": code,
-                 "imageUrl": o.get("imageUrl"), **common}
-            )
+            add(o["name"], set_name, code, sku, o)
         else:
-            out.candidates.append(
-                {"name": o["name"], "sku": code, "url": o.get("url"), "source": "mfr-vallejo",
-                 "reason": f"no set mapping for categories: {','.join(slugs) or '(none)'}"}
-            )
+            out.refuse(o, "mfr-vallejo", f"no set mapping for categories: {','.join(slugs) or '(none)'}")
+            continue
+        seen.add(sku)
+
+    for sku, row in shop.items():
+        if sku in seen:
+            continue
+        code = vallejo_code(row.get("sku"))
+        key = catalog.match_code(code) if code else None
+        if key is not None and code not in prior_additions:
+            enrich(key, code, sku, None)
+            continue
+        found = vallejo_new_paint(row, catalog)
+        if isinstance(found, str):
+            out.refuse(row, "mfr-vallejo-shop", found)
+        else:
+            add(*found, code, sku, None)
     return out
 
 

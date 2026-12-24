@@ -14,4 +14,3 @@ from warhub_acquisition.acquire.strategies import sitemap_sd  # noqa: F401
 from warhub_acquisition.acquire.strategies import sitemap_sd_paints  # noqa: F401
 from warhub_acquisition.acquire.strategies import woo  # noqa: F401
 from warhub_acquisition.acquire.strategies import woo_paints  # noqa: F401
-from warhub_acquisition.acquire.strategies import wp_rest_paints  # noqa: F401

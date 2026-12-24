@@ -673,7 +673,7 @@ def gw_webstore_paints_strategy(
         }
 
     if manufacturer is None:
-        # Same posture as mr_hobby/wp_rest_paints: an unattributable pinned vendor observes
+        # Same posture as mr_hobby: an unattributable pinned vendor observes
         # nothing (and the descriptor's minCount then fails the run loudly) rather than emitting
         # manufacturer-less evidence.
         stats["skipped_unknown_vendor"] = len(entries)

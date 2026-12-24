@@ -38,7 +38,8 @@ public static class OverrideApplier
 
     /// <summary>
     /// Loads overrides from a YAML file and applies them to the paint list.
-    /// Override key format: "{brand-slug}" → "{Name}|{Set}" → override fields.
+    /// Override key format: "{brand-slug}" → "{Name}|{Set}" → override fields, or
+    /// "{Name}|{Set}|{ProductCode}" for one of several paints that share a name and a set.
     /// When hex is overridden, R/G/B are recomputed to stay in sync.
     /// </summary>
     public static IReadOnlyList<Paint> Apply(IReadOnlyList<Paint> paints, string brandSlug, string? overridesPath)
@@ -49,7 +50,9 @@ public static class OverrideApplier
 
         return paints.Select(p =>
         {
-            string key = $"{p.Name}|{p.Set}";
+            string key = $"{p.Name}|{p.Set}|{p.ProductCode}";
+            if (!brandOverrides.ContainsKey(key))
+                key = $"{p.Name}|{p.Set}";
             return brandOverrides.TryGetValue(key, out PaintOverride? over) && over is not null
                 ? ApplyOne(p, brandSlug, key, over)
                 : p;
@@ -361,6 +364,8 @@ public static class OverrideApplier
                 ImageUrl = Blank(addition.ImageUrl),
                 SupersededBy = Blank(addition.SupersededBy),
                 SoldSeparately = addition.SoldSeparately,
+                VolumeMl = addition.VolumeMl,
+                Packaging = Blank(addition.Packaging),
             });
         }
 
@@ -529,6 +534,9 @@ public record PaintAddition
     public string? Ean { get; init; }
     public string? ImageUrl { get; init; }
     public string? SupersededBy { get; init; }
+    /// <summary>The bottle's own size, where the range is also sold in another (<see cref="Configuration.VolumeTable"/>).</summary>
+    public int? VolumeMl { get; init; }
+    public string? Packaging { get; init; }
     /// <summary>Provenance for the human reader; not consumed by the pipeline.</summary>
     public string? Source { get; init; }
     public string? SourceUrl { get; init; }

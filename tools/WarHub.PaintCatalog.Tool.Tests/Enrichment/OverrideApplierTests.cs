@@ -477,6 +477,54 @@ public class OverrideApplierTests
     }
 
     [Fact]
+    public void AppendAdditions_TakesTheBottlesOwnSize()
+    {
+        string path = WriteTempOverrides("""
+            additions:
+              vallejo:
+                - name: White 60 ml
+                  set: Surface Primer
+                  productCode: '73.600'
+                  volumeMl: 60
+                  packaging: bottle
+                - name: White
+                  set: Surface Primer
+                  productCode: '70.600'
+            """);
+        try
+        {
+            IReadOnlyList<Paint> added = OverrideApplier.AppendAdditions([], "vallejo", path);
+            Assert.Equal([(60, "bottle"), (null, null)], added.Select(p => (p.VolumeMl, p.Packaging)));
+        }
+        finally { File.Delete(path); }
+    }
+
+    [Fact]
+    public void Apply_AKeyWithTheCode_NamesOneOfTheMakersNamesakes()
+    {
+        // Vallejo has sold two Game Air paints as "Bone White", 72.734 and 76.034.
+        string path = WriteTempOverrides("""
+            vallejo:
+              "Bone White|Game Air|76.034":
+                hex: "#D4C9A9"
+              "Black|Game Air":
+                ean: "8429551760515"
+              "Black|Game Air|76.051":
+                hex: "#010101"
+            """);
+        Paint Bottle(string name, string code) => new() { Name = name, Set = "Game Air", ProductCode = code, R = 195, G = 184, B = 156, Hex = "#C3B89C" };
+        try
+        {
+            IReadOnlyList<Paint> result = OverrideApplier.Apply(
+                [Bottle("Bone White", "72.734"), Bottle("Bone White", "76.034"), Bottle("Black", "76.051"), Bottle("Black", "72.751")], "vallejo", path);
+            Assert.Equal(["#C3B89C", "#D4C9A9", "#010101", "#C3B89C"], result.Select(p => p.Hex));
+            // The entry for the one bottle is the whole of what is said about it.
+            Assert.Equal([null, null, null, "8429551760515"], result.Select(p => p.Ean));
+        }
+        finally { File.Delete(path); }
+    }
+
+    [Fact]
     public void AppendAdditions_ThenApply_LetsFieldOverridesWin()
     {
         string path = WriteTempOverrides("""

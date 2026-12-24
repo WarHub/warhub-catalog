@@ -317,3 +317,80 @@ def test_skip_details_fetches_no_js_and_reaches_full_sweep_with_empty_cursor() -
     assert all(obs.ean is None for obs in result.observations)
     assert result.cursor == {"updated_at": {}, "pending_details": []}
     assert result.full_sweep is True
+
+
+# --- A store with a language prefix, whose collections do not cover it (vallejocolors.com) -------
+
+
+def _vallejo_product(handle: str, title: str, body: str = "") -> dict:
+    return {
+        "handle": handle,
+        "title": title,
+        "body_html": body,
+        "vendor": "Vallejo",
+        "product_type": "",
+        "tags": [],
+        "variants": [{"sku": "70950", "price": "2.95", "available": True}],
+        "images": [],
+    }
+
+
+def run_prefixed(calls: list[str], **extra_scope: object):
+    from warhub_acquisition.acquire.client import PoliteClient
+
+    listed = _vallejo_product("black", "Black - 18 ml", "<p>One 18&nbsp;ML bottle</p><p>or 8x18ml</p>")
+    unlisted = _vallejo_product("wash", "Wash", "<p>No size here, 100% acrylic</p>")
+    pages = {
+        "/en/collections/model-color/products.json": [listed],
+        "/en/products.json": [listed, unlisted],
+    }
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls.append(request.url.path)
+        products = pages.get(request.url.path)
+        if products is None:
+            raise AssertionError(f"unexpected request: {request.url}")
+        return httpx.Response(200, json={"products": products if request.url.params["page"] == "1" else []})
+
+    descriptor = SourceDescriptor(
+        id="mfr-vallejo-shop",
+        kind="manufacturer",
+        strategy="shopify-paints",
+        baseUrl="https://vallejocolors.com",
+        scope={"currency": "eur", "skipDetails": True, "pathPrefix": "/en", **extra_scope},
+    )
+    taxonomy = Taxonomy({"vallejo": Manufacturer(slug="vallejo", name="Vallejo", vendorNames=["Vallejo"])})
+    client = PoliteClient(
+        "https://vallejocolors.com", transport=httpx.MockTransport(handler), sleep=lambda s: None
+    )
+    ctx = AcquireContext(taxonomy=taxonomy, mappings={}, run_date="2026-12-23", budget=None)
+    return shopify_paints_strategy(descriptor, client, {}, ctx)
+
+
+def test_path_prefix_is_put_before_listings_and_product_links() -> None:
+    calls: list[str] = []
+    result = run_prefixed(calls)
+    assert set(calls) == {"/en/products.json"}
+    assert [o.url for o in result.observations] == [
+        "https://vallejocolors.com/en/products/black",
+        "https://vallejocolors.com/en/products/wash",
+    ]
+
+
+def test_store_wide_adds_what_no_scoped_collection_lists() -> None:
+    without = run_prefixed([], collections=["model-color"])
+    assert [o.key for o in without.observations] == ["mfr-vallejo-shop:black"]
+    result = run_prefixed([], collections=["model-color"], storeWide=True)
+    black, wash = result.observations
+    assert black.hints["collections"] == ["model-color"]
+    # Nothing says which range it is in, and the hint says so by its absence.
+    assert wash.key == "mfr-vallejo-shop:wash" and "collections" not in wash.hints
+    assert result.full_sweep is True
+
+
+def test_sizes_are_what_the_page_prints_and_only_when_asked_for() -> None:
+    assert all("sizes" not in o.hints for o in run_prefixed([]).observations)
+    black, wash = run_prefixed([], sizes=True).observations
+    # "18 ml" and "18 ML" are one size; a multipack is another, and a percentage is none.
+    assert black.hints["sizes"] == ["18 ml", "8 x 18 ml"]
+    assert "sizes" not in wash.hints

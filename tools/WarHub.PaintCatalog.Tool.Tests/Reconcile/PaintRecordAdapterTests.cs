@@ -343,6 +343,16 @@ public class PaintRecordAdapterTests
     }
 
     [Fact]
+    public void Merge_KeepsThePicture_UnlessItsSiteIsGone()
+    {
+        string? Kept(string archived, string? fresh = null) => _a.Merge(R() with { ImageUrl = archived }, R() with { ImageUrl = fresh }).ImageUrl;
+
+        Assert.Equal("https://example.invalid/black.png", Kept("https://example.invalid/black.png"));
+        Assert.Null(Kept("https://acrylicosvallejo.com/wp-content/uploads/black.jpg"));
+        Assert.Equal("https://example.invalid/new.png", Kept("https://acrylicosvallejo.com/wp-content/uploads/black.jpg", "https://example.invalid/new.png"));
+    }
+
+    [Fact]
     public void Merge_LineageIsDeclarative_FreshWinsIncludingWithdrawal()
     {
         // Unlike evidence fields, lineage comes from overrides.yaml. Withdrawing the declaration
