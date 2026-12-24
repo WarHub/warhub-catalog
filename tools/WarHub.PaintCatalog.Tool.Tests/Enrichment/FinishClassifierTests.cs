@@ -96,8 +96,10 @@ public class FinishClassifierTests
     [InlineData("vallejo", "Diorama FX", "Still Water 35 ml", "Gloss")]
     [InlineData("vallejo", "Weathering FX", "Wet Effects", "Gloss")]
     [InlineData("army-painter", "Quickshade Dip", "Strong Tone", "Gloss")]
-    // These three makers sell one colour in several sheens, so where nothing states it, it is unknown.
+    // Scale-model makers print sheens that differ from paint to paint, so where nothing states one, it is unknown.
     [InlineData("tamiya", "Lacquer Paint", "Buff", null)]
+    [InlineData("mission-models", "Mission Models", "Olive Drab US Army", null)]
+    [InlineData("mission-models", "Mission Models", "Flat Clear Coat", "Matte")]
     [InlineData("mr-hobby", "Mr Color", "Aircraft Gray", null)]
     [InlineData("ak-real-color", "Real Colors - Military (Dropper)", "NATO Green", null)]
     [InlineData("ak-real-color", "Real Colors - Standard (Dropper)", "Flat Black RAL 9005", "Matte")]

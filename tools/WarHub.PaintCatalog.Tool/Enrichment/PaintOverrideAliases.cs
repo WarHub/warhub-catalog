@@ -1,4 +1,6 @@
 using WarHub.CatalogStore;
+using WarHub.PaintCatalog.Tool.Models;
+using WarHub.PaintCatalog.Tool.Reconcile;
 
 namespace WarHub.PaintCatalog.Tool.Enrichment;
 
@@ -34,5 +36,18 @@ public static class PaintOverrideAliases
                 retracted.Add(NameNormalizer.Normalize(key));
 
         return (aliases, retracted);
+    }
+
+    /// <summary>
+    /// The source's rows without those <c>retract:</c> names. The reconciler drops them too, but a row
+    /// that repeats another's name, set and code would first keep the harvest from telling whose
+    /// barcode it holds (<see cref="HarvestApplier.ApplyEnrichment"/>).
+    /// </summary>
+    public static IReadOnlyList<Paint> WithoutRetracted(IReadOnlyList<Paint> paints, string brandSlug, string? overridesPath)
+    {
+        ISet<string> retracted = Load(overridesPath, brandSlug).Retracted;
+        return retracted.Count == 0
+            ? paints
+            : [.. paints.Where(p => !retracted.Contains(PaintRecordAdapter.CompositeKey(PaintRecordMapper.ToRecord(p))))];
     }
 }

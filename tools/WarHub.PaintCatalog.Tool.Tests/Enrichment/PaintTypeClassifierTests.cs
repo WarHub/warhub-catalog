@@ -30,6 +30,8 @@ public class PaintTypeClassifierTests
     [InlineData("ak-interactive", "Quick Gen", "Contrast")]
     [InlineData("ak-interactive", "Ink (3rd Gen)", "Ink")]
     [InlineData("kimera-kolors", "Velvet Inks", "Ink")]
+    [InlineData("mission-models", "Mission Models RC", "Standard")]
+    [InlineData("mission-models", "Mission Models Additives", "Technical")]
     [InlineData("kimera-kolors", "Velvet Light Blender", "Ink")]
     [InlineData("kimera-kolors", "Kimera Kolors Signature Blend", "Standard")]
     [InlineData("ak-interactive", "Spray", "Spray")]

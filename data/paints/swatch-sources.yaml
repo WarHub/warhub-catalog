@@ -1217,3 +1217,21 @@ kimera-kolors:
       sample: { x0: 0.42, y0: 0.45, x1: 0.58, y1: 0.58 }
       set: Velvet Light Blender
       names: [Parchment, Platinum, Oyster, Pale Mauve, Aurora, Blue Grey]
+mission-models:
+  # The shop's picture of a paint is a tile of its colour. The Color Change paints are shown as bottles,
+  # which look white, and have no one colour.
+  charts:
+    - id: shop-tiles
+      type: item-image
+      useCatalogImages: true
+      set: Mission Models
+      rejectBackdrop: false
+      skipCodes: [MMP-162, MMP-163, MMP-164, MMP-165, MMP-166]
+      region: { x0: 0.1, y0: 0.1, x1: 0.9, y1: 0.9 }
+    - id: shop-tiles-rc
+      type: item-image
+      useCatalogImages: true
+      set: Mission Models RC
+      rejectBackdrop: false
+      skipCodes: [MMRC-036, MMRC-037, MMRC-038, MMRC-039, MMRC-040]
+      region: { x0: 0.1, y0: 0.1, x1: 0.9, y1: 0.9 }

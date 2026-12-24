@@ -164,8 +164,9 @@ def contents_from_description(description: str | None) -> list[dict] | None:
 #   "1x BURNING GOLD 1606", "3221 Phanton Violet", "1885-Deck Grey", "4132 - Extra Opaque - NIGHTMARE PURPLE"
 #   "1x ref. 1761 Pigments 30ml - DARK RED OXIDE 30ml"
 #   "72.098 Elven Flesh"                                Vallejo
+#   "MMP-009 Olivgrun RAL 6003"                         Mission Models; the last number is the standard's
 _COUNT = re.compile(r"^(\d{1,2})\s?[xX×]\s*(?=\D|\d{3}|\d[A-Za-z])")
-_CODE_FIRST = re.compile(r"^(?:ref\.?\s*)?(\d{2}\.\d{3,4}|\d{3,5})(?![\d.])\s*[-–—:]?\s*(?=\D)", re.I)
+_CODE_FIRST = re.compile(r"^(?:ref\.?\s*)?(\d{2}\.\d{3,4}|\d{3,5}|[A-Z]{3}-\d{3})(?![\d.])\s*[-–—:]?\s*(?=\D)", re.I)
 _CODE_LAST = re.compile(r"\s(\d{2}\.\d{3,4}|\d{3,5})$")
 _SIZE = re.compile(r"\s*\b\d+(?:[.,]\d+)?\s?(?:ml|g)\b\.?", re.I)
 # "Contains 6x 17ml.", "8 x 18 ml/0.6 fl oz Game Color", "Content: 8 bottles of 17 ml each": how many of

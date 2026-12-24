@@ -116,7 +116,8 @@ public static partial class RoleClassifier
             _ => null,
         },
         "kimera-kolors" => name == "Satin Medium" ? Medium : Colour,
-        "mission-models" => set == "Mission Models Primer" ? Primer : null,
+        // Its thinner is sold as a cleaner too, and its page says how much of it to mix into the paint.
+        "mission-models" => set == "Mission Models Primer" ? Primer : name.StartsWith("Thinner ", StringComparison.Ordinal) ? Medium : null,
         "monument-pro-acryl" => ClassifyMonument(set, name),
         "mr-hobby" => ClassifyMrHobby(set, name),
         "tamiya" => set is "Primer" or "Primer Spray" ? Primer

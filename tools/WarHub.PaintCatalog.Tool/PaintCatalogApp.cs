@@ -287,6 +287,7 @@ internal static class PaintCatalogApp
                 // codes the maker's shop knows, so that an addition finds the paint it would
                 // duplicate. Overrides are settled again for what was added.
                 paints = OverrideApplier.CorrectIdentities(paints, brand.Slug, overridesPath);
+                paints = PaintOverrideAliases.WithoutRetracted(paints, brand.Slug, overridesPath);
                 paints = HarvestApplier.FillCodes(paints, brand.Slug, harvestData);
                 if (sample == 0)
                 {

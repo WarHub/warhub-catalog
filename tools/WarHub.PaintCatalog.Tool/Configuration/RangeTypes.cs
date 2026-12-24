@@ -106,7 +106,8 @@ public static partial class RangeTypes
             "Kimera Kolors Pure Pigments", "Kimera Kolors Robert Karlsson Signature Set", "Kimera Kolors Signature Blend"]),
         ("kimera-kolors", "Ink", ["Velvet Inks", "Velvet Light Blender"]),
 
-        ("mission-models", "Standard", ["Mission Models"]),
+        ("mission-models", "Standard", ["Mission Models", "Mission Models RC"]),
+        ("mission-models", "Technical", ["Mission Models Additives"]),
         ("mission-models", "Primer", ["Mission Models Primer"]),
 
         ("monument-pro-acryl", "Standard", ["AMP Colors", "Monument Pro Acrylic Paints", "Monument Pro Signature Series", "Pro Acryl Expert Acrylics"]),

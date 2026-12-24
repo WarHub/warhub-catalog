@@ -657,3 +657,15 @@ manufacturers:
         reason: an id cannot hold a slash; `sku` keeps it
     codePattern: 'KMV?-[A-Z]+\d+|K[MS]B-[A-Z]+[\d-]*|KPALETTE'
     vendorNames: [Pegaso Models, Pegaso World, Kimera Kolors, Kimera Models]
+  - slug: mission-models
+    name: Mission Models
+    # US maker of paints for scale models and RC cars. The letters tell the range: MMP paint, MMM and MMC
+    # metals, MMS primer, MMW weathering, MMA clear coats and additives, MMRC the RC paints. Its shop puts
+    # MIO before them.
+    codePattern: 'MM[A-Z]*(?:-Set)?-\d{3}|MIX-\d{3}'
+    codeStrip: [MIO]
+    codeRewrite:
+      - match: 'MMP Set-(\d{3})'
+        replace: 'MMP-Set-\1'
+        reason: the boxes' number has a space in it on the shop, 7 rows, and an id has none
+    vendorNames: [Mission Models]
