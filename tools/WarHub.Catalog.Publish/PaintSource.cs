@@ -36,6 +36,7 @@ internal sealed class PaintYaml
     /// archive-only and never published.</summary>
     public string? Lineage { get; set; }
     public List<string>? FormerNames { get; set; }
+    public List<string>? FormerIds { get; set; }
     public string Availability { get; set; } = "";
     /// <summary>`false` when a source states the pot is only sold inside a set; null unstated.
     /// Nullable on purpose -- a non-nullable bool would read an absent key as `false`, turning

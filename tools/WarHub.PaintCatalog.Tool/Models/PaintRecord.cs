@@ -141,6 +141,13 @@ public record PaintRecord
     /// new release). Null, never empty, while there are none.
     /// </summary>
     public List<string>? FormerNames { get; init; }
+    /// <summary>
+    /// Ids of records that were folded into this one, all of them in the brand's
+    /// <see cref="BrandArchive.RetiredIds"/>. Published, so a consumer that stored one finds the
+    /// paint again. Written from overrides.yaml <c>formerIds:</c> on every run
+    /// (<see cref="Reconcile.FormerIds"/>). Null, never empty, while there are none.
+    /// </summary>
+    public List<string>? FormerIds { get; init; }
     public string? ProductCode { get; init; }
     public string? Ean { get; init; }
     /// <summary>

@@ -653,7 +653,9 @@ internal static class PaintCatalogApp
                 finalRecords = PaintIdAssigner.AssignMissing(brandSlug, finalRecords, retiredIds);
 
                 IReadOnlyList<string> idViolations = IdInvariant.Violations(brandSlug, finalRecords, retiredIds);
-                violations.AddRange(idViolations);
+                (finalRecords, IReadOnlyList<string> formerViolations) = FormerIds.Apply(
+                    brandSlug, finalRecords, retiredIds, OverrideApplier.FormerIds(overridesPath, brandSlug));
+                violations.AddRange([.. idViolations, .. formerViolations]);
                 idsValid &= idViolations.Count == 0;
 
                 var archive = new BrandArchive
@@ -742,7 +744,9 @@ internal static class PaintCatalogApp
                     List<PaintRecord> seeded = PaintIdAssigner.AssignMissing(slug, archived.Paints, archived.RetiredIds);
                     List<PaintRecord> records = FinishArchived(seeded, slug, overridesPath);
                     IReadOnlyList<string> idViolations = IdInvariant.Violations(slug, records, archived.RetiredIds);
-                    violations.AddRange(idViolations);
+                    (records, IReadOnlyList<string> formerViolations) = FormerIds.Apply(
+                        slug, records, archived.RetiredIds, OverrideApplier.FormerIds(overridesPath, slug));
+                    violations.AddRange([.. idViolations, .. formerViolations]);
                     idsValid &= idViolations.Count == 0;
                     archives.Add(archived with { Paints = records });
 

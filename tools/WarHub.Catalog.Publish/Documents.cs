@@ -195,6 +195,8 @@ internal sealed record PaintRecord(
     //
     // Earlier spellings of `name` for this same release: a name-only rename is not a new record.
     [property: JsonPropertyOrder(5)] IReadOnlyList<string>? FormerNames = null,
+    // Retired ids of records that were folded into this one: the same paint, once published twice.
+    [property: JsonPropertyOrder(5)] IReadOnlyList<string>? FormerIds = null,
     // Where `hex` came from, when the paint tool recorded it: `gw-tile` / `svg-fill` (measured
     // from the manufacturer's storefront tile), `chart` (another swatch chart) or `override` (set
     // by hand). Absent when unknown -- an upstream hex states no basis -- and whenever `hex` is.

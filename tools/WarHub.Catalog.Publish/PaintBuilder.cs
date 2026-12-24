@@ -136,6 +136,7 @@ internal static partial class PaintBuilder
                 SupersededBy: Trimmed(e.Paint.SupersededBy),
                 Equivalents: [], // filled below
                 FormerNames: e.Paint.FormerNames is { Count: > 0 } former ? former : null,
+                FormerIds: e.Paint.FormerIds is { Count: > 0 } formerIds ? formerIds : null,
                 HexBasis: HexBasis(e),
                 Gradient: Gradient(e),
                 ColourFamily: Trimmed(e.Paint.Details.ColourFamily),

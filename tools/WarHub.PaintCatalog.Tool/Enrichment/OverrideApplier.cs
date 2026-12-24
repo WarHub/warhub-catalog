@@ -23,7 +23,7 @@ public static class OverrideApplier
 {
     /// <summary>Top-level keys that are sections, not brand slugs.</summary>
     internal static readonly IReadOnlySet<string> ReservedSections =
-        new HashSet<string>(StringComparer.Ordinal) { "additions", "adopt", "aliases", "retract" };
+        new HashSet<string>(StringComparer.Ordinal) { "additions", "adopt", "aliases", "formerIds", "retract" };
 
     private static readonly IDeserializer YamlDeserializer = new DeserializerBuilder()
         .WithNamingConvention(CamelCaseNamingConvention.Instance)
@@ -307,6 +307,19 @@ public static class OverrideApplier
         return adopt?.GetValueOrDefault(brandSlug) is { } entries
             ? new Dictionary<string, string>(entries, StringComparer.Ordinal)
             : new Dictionary<string, string>(StringComparer.Ordinal);
+    }
+
+    /// <summary>
+    /// The <c>formerIds:</c> entries of one brand: a retired id -> the id of the paint its record
+    /// became, or null where it named something that is no paint.
+    /// </summary>
+    public static IReadOnlyDictionary<string, string?> FormerIds(string? overridesPath, string brandSlug)
+    {
+        var former = Bind<Dictionary<string, Dictionary<string, string?>>>(LoadRoot(overridesPath), "formerIds");
+        var declared = new Dictionary<string, string?>(StringComparer.Ordinal);
+        foreach ((string retired, string? current) in former?.GetValueOrDefault(brandSlug) ?? [])
+            declared[retired] = Blank(current);
+        return declared;
     }
 
     /// <summary>

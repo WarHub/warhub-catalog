@@ -43,6 +43,8 @@ public record Paint
     public string? ReleaseKey { get; init; }
     public string? Lineage { get; init; }
     public List<string>? FormerNames { get; init; }
+    /// <summary>Retired ids of records folded into this one; see <see cref="PaintRecord.FormerIds"/>.</summary>
+    public List<string>? FormerIds { get; init; }
     public List<PaintSku>? Skus { get; init; }
     public PaintGradient? Gradient { get; init; }
     public string? ColourFamily { get; init; }

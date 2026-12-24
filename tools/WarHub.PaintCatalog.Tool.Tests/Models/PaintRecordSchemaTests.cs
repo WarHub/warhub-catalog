@@ -28,12 +28,12 @@ public class PaintRecordSchemaTests
         //
         // The #252 fields follow the facts they qualify: a status's basis and date right after
         // it; the release's own dates and identities (introduced, releaseKey, lineage,
-        // formerNames) after firstSeen; its SKU history after the barcodes it explains.
+        // formerNames, formerIds) after firstSeen; its SKU history after the barcodes it explains.
         string[] expected =
         [
             "Name", "Id", "Category", "Status", "StatusBasis", "StatusDate", "Availability", "SoldSeparately",
             "Colourless", "Role", "FirstSeen", "Introduced", "ReleaseKey", "Lineage", "FormerNames",
-            "ProductCode", "Ean", "AdditionalEans", "Skus", "ImageUrl", "PriceGbp", "PriceUsd", "PriceEur",
+            "FormerIds", "ProductCode", "Ean", "AdditionalEans", "Skus", "ImageUrl", "PriceGbp", "PriceUsd", "PriceEur",
             "PriceCad", "Supersedes", "SupersededBy", "Details",
         ];
         string[] actual = typeof(PaintRecord).GetProperties().Select(p => p.Name).ToArray();
@@ -91,7 +91,7 @@ public class PaintRecordSchemaTests
     public void EveryReleaseField_IsNullable_AndListsAreLists()
     {
         string[] recordFields =
-            ["StatusBasis", "StatusDate", "Introduced", "ReleaseKey", "Lineage", "FormerNames", "Skus"];
+            ["StatusBasis", "StatusDate", "Introduced", "ReleaseKey", "Lineage", "FormerNames", "FormerIds", "Skus"];
         string[] detailFields = ["HexBasis", "Gradient", "ColourFamily", "ColourGroup", "Tone"];
         string[] brandFields = ["Status", "RenamedOn", "SucceededBy", "RetiredIds"];
 

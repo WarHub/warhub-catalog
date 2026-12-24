@@ -16,6 +16,8 @@
 #                  Every change of name, set, code or hex needs one, except a change of capitals
 #                  only, which leaves the identity as it was.
 #   retract:       <brand-slug> -> [identity key] (drop from the archive)
+#   formerIds:     <brand-slug> -> {retired id: id of the paint it was}. Every id in a brand file's
+#                  `retiredIds` has an entry; `~` where it named something that is no paint.
 #   adopt:         <brand-slug> -> {"{Name}|{Set}" or stored id: release key}. For a brand built
 #                  from a roster (data/paints/rosters/): ties an archived record to the roster
 #                  release it is when no barcode, code or name can, whether the record holds no
@@ -2051,6 +2053,77 @@ retract:
   mission-models:
     # Upstream has MMP-096 twice, one of them with a double space in its name and a hex 2 units off.
     - 'Mission Models|Grey Blue Cockpit  / Camo Modern Russian Jets|MMP-096|#6299C4'
+
+formerIds:
+  # The paints published twice, under `retract:` above: the id each second copy had, and the paint it was.
+  army-painter:
+    army-painter/brethil-flesh: army-painter/brethil-blush
+    army-painter/bright-gold-warpaints-air: army-painter/metallics-bright-gold
+    army-painter/brush-on-primer-warpaints-fanatic-wash: army-painter/brush-on-primer-warpaints-fanatic
+    army-painter/dark-rust-warpaints-fanatic-wash: army-painter/dark-rust-warpaints-fanatic
+    army-painter/data-system-glow-warpaints-fanatic-wash: army-painter/data-system-glow-warpaints-fanatic
+    army-painter/disgusting-slime-warpaints-fanatic-wash: army-painter/disgusting-slime-warpaints-fanatic
+    army-painter/dry-blood-warpaints-fanatic-wash: army-painter/dry-blood-warpaints-fanatic
+    army-painter/fresh-rust-warpaints-fanatic-wash: army-painter/fresh-rust-warpaints-fanatic
+    army-painter/lens-flare-glow-warpaints-fanatic-wash: army-painter/lens-flare-glow-warpaints-fanatic
+    army-painter/oil-stains-warpaints-fanatic-wash: army-painter/oil-stains-warpaints-fanatic
+    army-painter/oozing-vomit-warpaints-fanatic-wash: army-painter/oozing-vomit-warpaints-fanatic
+    army-painter/plasma-coil-glow-warpaints-fanatic-wash: army-painter/plasma-coil-glow-warpaints-fanatic
+    army-painter/power-node-glow-warpaints-fanatic-wash: army-painter/power-node-glow-warpaints-fanatic
+    army-painter/radiation-glow-warpaints-fanatic-wash: army-painter/radiation-glow-warpaints-fanatic
+    army-painter/true-blood-warpaints-fanatic-wash: army-painter/true-blood-warpaints-fanatic
+    army-painter/verdigris-warpaints-fanatic-wash: army-painter/verdigris-warpaints-fanatic
+  green-stuff-world:
+    green-stuff-world/black-green-stone-dip: green-stuff-world/green-stone-dip-60-ml
+    green-stuff-world/gunmetal-grey: green-stuff-world/metallic-gun-metal-grey-paint
+    green-stuff-world/primer-black-gloss-surface: green-stuff-world/gloss-black-primer-60ml
+    green-stuff-world/primer-black-matt-surface: green-stuff-world/matt-black-primer-60ml
+    green-stuff-world/primer-grey: green-stuff-world/matt-grey-primer-60ml
+    green-stuff-world/primer-red: green-stuff-world/matt-red-primer-60ml
+    green-stuff-world/primer-white: green-stuff-world/matt-white-primer-60ml
+  mission-models:
+    mission-models/grey-blue-cockpit-camo-modern-russian-jets-mission-models-mmp-096-6299c4: mission-models/grey-blue-cockpit-camo-modern-russian-jets-mission-models-mmp-096-6198c2
+  scale75:
+    scale75/airnrhod-blue: scale75/arianrhod-blue
+    scale75/anthartic-grey: scale75/anthracite-grey
+    scale75/artic-blue: scale75/arctic-blue-scale-color-range
+    scale75/brown-gray: scale75/brown-grey
+    scale75/chink-orange: scale75/vulcan-orange
+    scale75/dunkelbraun-brown: scale75/dunkelbraun
+    scale75/dunkelgelb-yellow: scale75/dunkelgelb
+    scale75/dunkelgrau-gray: scale75/dunkelgrau
+    scale75/dust-in-summertime: ~  # a box of weathering products, not a paint
+    scale75/field-gray: scale75/field-grey
+    scale75/fuel-and-grease: ~  # a box of weathering products, not a paint
+    scale75/gelbraun-brown: scale75/gelbbraun
+    scale75/graphene-gray: scale75/graphene-grey
+    scale75/graugrun-gray: scale75/graugr-n
+    scale75/inktense-chesnut: scale75/inktense-chestnut
+    scale75/ocean-gray: scale75/ocean-grey
+    scale75/olivegrun-44: scale75/olivgr-n-44
+    scale75/olivegrun-green: scale75/olivgr-n
+    scale75/petroleum-gray: scale75/petroleum-grey
+    scale75/rainy-gray: scale75/rainy-grey
+    scale75/rotbraun-primer-red: scale75/rotbraun-primer
+    scale75/rotbraun-red: scale75/rotbraun
+    scale75/slate-gray: scale75/slate-grey
+    scale75/smoke-gray: scale75/smoke-grey
+    scale75/ss-camo-dark-brown: scale75/camo-dark-brown
+    scale75/ss-camo-dark-green: scale75/camo-dark-green
+    scale75/ss-camo-golden-brown: scale75/camo-golden-brown
+    scale75/ss-camo-gray-brown: scale75/camo-grey-brown
+    scale75/ss-camo-grey: scale75/camo-grey
+    scale75/ss-camo-highlights: scale75/camo-highlights
+    scale75/ss-camo-italian-green: scale75/camo-italian-green
+    scale75/ss-camo-light-green: scale75/camo-light-green
+    scale75/ss-camo-medium-brown: scale75/camo-medium-brown
+    scale75/ss-camo-medium-green: scale75/camo-medium-green
+    scale75/ss-camo-ocher-brown: scale75/camo-ochre-brown
+    scale75/ss-camo-red-brown: scale75/camo-red-brown
+    scale75/ss-camo-top-lights: scale75/camo-top-lights
+    scale75/ss-camo-top-shadows: scale75/camo-top-shadows
+    scale75/ss-camo-yellow-sand: scale75/camo-yellow-sand
+    scale75/thrash-metal: scale75/trash-metal
 
 adopt:
   citadel-colour:

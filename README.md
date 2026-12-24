@@ -97,7 +97,8 @@ Every document carries a self-describing envelope plus its payload:
 - **Paint**: `{ id, brand, range?, name, hex?, type?, finish?, status?, statusBasis?, lineage?, supersedes?, supersededBy?, skus?, ean?, additionalEans?, equivalents: [{ id, deltaE, tier? }] }`
   — `id` is the stable global key (`brand-slug/paint-slug`). It is stored in the paint archive
   and published verbatim: it never changes and is never reused, so a renamed, re-coded or
-  re-coloured paint keeps it. `equivalents` reference other paints' ids and are stored
+  re-coloured paint keeps it. Two records of one paint become one now and then: the one that stays
+  lists the other's id in `formerIds`. `equivalents` reference other paints' ids and are stored
   **bidirectionally**. Colour equivalence is precomputed here, so clients need no colour math. A
   paint is matched only with its own kind: a metallic with metallics, a wash, ink or contrast paint
   with others that let what is under them show, an opaque colour with opaque colours. What kind a
@@ -139,7 +140,8 @@ a release tag for a frozen snapshot.
 ### What stays the same between releases
 
 - a barcode, once published, keeps leading to a record
-- a paint `id` never changes and is never reused
+- a paint `id` never changes and is never reused. If one is gone, look for it in `formerIds`: that
+  record is the same paint
 - a maker's `productCode` stays with its product. A product `id` is built from it and moves when a
   product filed under its name gets its code, so store the code or the barcode, not the `id`
 
