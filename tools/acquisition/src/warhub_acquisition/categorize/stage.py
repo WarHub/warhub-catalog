@@ -322,6 +322,12 @@ def categorize(paths: DataPaths, apply: bool = True) -> Outcome:
             if decision is not None and decision.packaging and record.packaging is None:
                 record.packaging = decision.packaging
                 touched = True
+            # A PAINT SET IS A SET, by the definition of the category (categories.yaml promises a
+            # reader both values). `single` is legacy-catalog's word for whatever it did not know to
+            # be a box, so on a paint set it is corrected too.
+            if record.category == "paint-set" and record.packaging in (None, "single"):
+                record.packaging = "set"
+                touched = True
 
             # THE ROLE, after the category and the packaging because both are what make the
             # question applicable -- see _apply_role.

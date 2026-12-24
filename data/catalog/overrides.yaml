@@ -71,9 +71,8 @@ products:
   # the lexicon give them (medium, cleaner, cleaner); the override still settles the retailer tie.
   #   AK11500 is a thinner and AK9511 wet-palette paper (radaddel's own tags say so); Vallejo 28890
   #   and 28900 are brush restorer/cleaner, `colourless` in the paint catalog, and radaddel's
-  #   Farbsets collection is not a set; WP8112 is a ten-pot set Warlord's store typed `Paint Pot`;
-  #   WP8124/25 are ten- and twenty-pot sets goblingaming filed as paint and the maker's snapshot
-  #   predates; CBARI38 is a card deck; the two Maxx Darth pots are GSW's blackest-black acrylic
+  #   Farbsets collection is not a set; CBARI38 is a card deck; the two Maxx Darth pots are GSW's
+  #   blackest-black acrylic
   #   on a supplies shelf; the seven game rows follow the maker's own pages (an AoS painting guide,
   #   a Tzeentch battalion, a Mortal Realms issue-500 dwarf, a Mark III box GW files as 40k, two
   #   Mantic products Mantic sells into two games, a Konflikt '47 Open Day hero); and the three
@@ -81,6 +80,10 @@ products:
   #   universe and to no game.
   ak-interactive/AK11500:
     category: paint
+  # One 18 ml pot of the Quick Gen medium, which Warlord's store files under Paint Set.
+  ak-interactive/AK17080:
+    category: paint
+    role: medium
   ak-interactive/AK9511:
     category: hobby-auxiliary
   vallejo/28890:
@@ -89,12 +92,6 @@ products:
   vallejo/28900:
     category: paint
     packaging: single
-  army-painter/WP8112:
-    category: paint-set
-  army-painter/WP8124:
-    category: paint-set
-  army-painter/WP8125:
-    category: paint-set
   corvus-belli/CBARI38:
     category: game-accessory
   green-stuff-world/green-stuff-world-maxx-darth-black-paint-17-ml:

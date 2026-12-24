@@ -552,6 +552,25 @@ def test_packaging_is_filled_only_where_the_record_had_none(tmp_path: Path) -> N
     assert _catalog(paths)["games-workshop/BRUSH1"]["packaging"] == "set"
 
 
+@pytest.mark.parametrize("before, after", [(None, "set"), ("single", "set"), ("box", "box")])
+def test_a_paint_set_is_a_set(tmp_path: Path, before: str | None, after: str) -> None:
+    """categories.yaml promises `packaging: set` beside `category: paint-set`. `box` is already a
+    spelling of it."""
+    paths = _seed(tmp_path)
+    path = paths.catalog_products / "games-workshop.yaml"
+    document = read_yaml(path)
+    for record in document["products"]:
+        if record["id"] == "games-workshop/BRUSH1":
+            record.update(category="paint-set", categoryBasis="stated")
+            record.pop("packaging", None)
+            if before is not None:
+                record["packaging"] = before
+    write_yaml(path, document)
+
+    categorize(paths)
+    assert _catalog(paths)["games-workshop/BRUSH1"]["packaging"] == after
+
+
 def test_a_dry_run_writes_nothing(tmp_path: Path) -> None:
     paths = _seed(tmp_path)
     before = {p: p.read_bytes() for p in sorted(paths.catalog_products.glob("*.yaml"))}
