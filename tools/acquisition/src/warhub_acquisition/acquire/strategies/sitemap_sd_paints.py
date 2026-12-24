@@ -1,4 +1,4 @@
-"""Sitemap + structured-data PAINTS strategy (Green Stuff World, Humbrol): a manufacturer-store harvest
+"""Sitemap + structured-data PAINTS strategy (Green Stuff World, Humbrol, Andrea): a manufacturer-store harvest
 driven by the shop's own language sitemap.
 
 Registered as `STRATEGIES["sitemap-sd-paints"]`. Derived from sitemap_sd.py's enumeration (its
@@ -57,6 +57,11 @@ And beside it, in the page's own text:
 - `Content: 1x Acrylic Paint 17ml`, at the end of the description: how much is in one, for the titles
   that do not say.
 
+**A shop without either** (Andrea, 2026-12-24) is read by the descriptor's own words: `scope.listings` are
+shelf pages, whose links are enumerated in place of a sitemap that is years behind, and `scope.page` gives
+a pattern per field (`name`, `mpn`, `ml`, `price`, `imageUrl`, `description`) in place of the JSON-LD, with
+`scope.currency` for the price.
+
 `scope.contents` keeps what a boxed set holds (extract.py::box_contents), from the same description.
 
 `hints`: category="paint", categorySlug from the URL, ml from the name ("Dipping ink 60 ml - PAPYRUS
@@ -76,7 +81,7 @@ capped out). Budget-starved runs leave ids pending and therefore never claim a s
 """
 import html
 import re
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 
 from warhub_acquisition.acquire.client import FetchError, PoliteClient
 from warhub_acquisition.acquire.extract import _clean, _digits, box_contents, product_node
@@ -172,6 +177,32 @@ def _parse_product(page_html: str) -> dict:
     return {key: value for key, value in fields.items() if value}
 
 
+def _parse_by_patterns(page_html: str, url: str, scope: dict) -> dict:
+    """The same fields off a page that states them in its markup alone, by `scope.page`."""
+    stated = {
+        field: text
+        for field, pattern in scope["page"].items()
+        if (found := re.search(pattern, page_html, re.S)) and (text := _clean(found.group(1)))
+    }
+    fields = {key: stated[key] for key in ("name", "mpn") if key in stated}
+    if "ml" in stated:
+        fields["ml"] = _number(stated["ml"])
+    if "imageUrl" in stated:
+        fields["imageUrl"] = urljoin(url, stated["imageUrl"])
+    if "price" in stated:
+        fields[_PRICES[str(scope["currency"]).upper()]] = float(stated["price"])
+    return fields if "name" in fields else {}
+
+
+def _shelf_urls(client: PoliteClient, listings: list[str], stats: dict) -> set[str]:
+    """Every address a shop's shelf pages link to. An unreachable shelf is fatal, as a sitemap is."""
+    urls = set()
+    for listing in listings:
+        stats["fetched_listings"] = stats.get("fetched_listings", 0) + 1
+        urls |= {urljoin(listing, html.unescape(link)) for link in re.findall(r'href="([^"]+)"', client.get_text(listing))}
+    return urls
+
+
 def sitemap_sd_paints_strategy(
     descriptor: SourceDescriptor,
     client: PoliteClient,
@@ -202,9 +233,11 @@ def sitemap_sd_paints_strategy(
         context.taxonomy.manufacturer_for_vendor(manufacturer_name) if manufacturer_name else None
     )
 
-    # --- Enumerate the sitemap(s) -- the full population, every run. ---
+    # --- Enumerate the sitemap(s), or the shelves -- the full population, every run. ---
     sitemap_urls = [str(u) for u in (descriptor.scope.get("sitemaps") or [])]
-    all_urls = _enumerate_urls(client, sitemap_urls, stats)
+    all_urls = set(_enumerate_urls(client, sitemap_urls, stats)) | _shelf_urls(
+        client, [str(u) for u in (descriptor.scope.get("listings") or [])], stats
+    )
     stats["sitemap_urls_total"] = len(all_urls)
 
     url_include = descriptor.scope.get("urlInclude")
@@ -279,14 +312,19 @@ def sitemap_sd_paints_strategy(
             if product_id in old_details:
                 new_details[product_id] = old_details[product_id]
             continue  # stays pending; transient errors never count against the miss cap
-        parsed = _parse_product(page_html)
+        patterns = descriptor.scope.get("page")
+        parsed = (
+            _parse_by_patterns(page_html, products[product_id]["url"], descriptor.scope)
+            if patterns
+            else _parse_product(page_html)
+        )
         if parsed:
             row = {
                 "name": parsed.get("name"),
                 "sku": parsed.get("mpn") or parsed.get("reference"),
                 "hints": {"category": "paint", "categorySlug": products[product_id].get("categorySlug")},
             }
-            description = _DESCRIPTION_RE.search(page_html)
+            description = re.search((patterns or {}).get("description", _DESCRIPTION_RE.pattern), page_html, re.S)
             parsed |= box_contents(descriptor, row, description.group(1) if description else None)
             new_details[product_id] = parsed
             refreshed.add(product_id)
@@ -316,7 +354,7 @@ def sitemap_sd_paints_strategy(
             stats["ml_parsed"] += 1
         if reference and reference != sku:
             hints["reference"] = reference
-        hints |= {key: detail[key] for key in ("contentLines", "contentNames") if key in detail}
+        hints |= {key: detail[key] for key in ("contentLines", "contentNames", "contentCodes") if key in detail}
 
         ean = detail.get("ean")
         if ean:

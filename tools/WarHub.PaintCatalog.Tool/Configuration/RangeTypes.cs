@@ -41,6 +41,9 @@ public static partial class RangeTypes
         ("ammo-mig", "Primer", ["Primers"]),
         ("ammo-mig", "Wash", ["Washes"]),
 
+        ("andrea-color", "Primer", ["Primer"]),
+        ("andrea-color", "Standard", ["Andrea Color"]),
+
         ("army-painter", "Standard", ["D&D Nolzur's Marvelous Pigments", "D&D Undead Set", "D&D Underdark Set",
             "John Blanche Masterclass", "Skin Tones Paint Set", "Warpaints", "Warpaints Fanatic", "Warpaints Historical"]),
         ("army-painter", "Air", ["Warpaints Air"]),

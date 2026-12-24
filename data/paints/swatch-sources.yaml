@@ -1235,3 +1235,23 @@ mission-models:
       rejectBackdrop: false
       skipCodes: [MMRC-036, MMRC-037, MMRC-038, MMRC-039, MMRC-040]
       region: { x0: 0.1, y0: 0.1, x1: 0.9, y1: 0.9 }
+andrea-color:
+  # The maker's photograph of each pot, whose wall shows the paint: the band between the cap and the label.
+  # It agrees with the band below the label within 28 on every pot that shows both, 13 at the median. The
+  # page of Silver shows another paint's pot.
+  rps: 0.4
+  charts:
+    - id: pot-band
+      type: item-image
+      useCatalogImages: true
+      set: Andrea Color
+      rejectBackdrop: false
+      maxSpread: 120
+      skipCodes: [XNAC-56]
+      region: { x0: 0.42, y0: 0.44, x1: 0.58, y1: 0.48 }
+    - id: primer-bottle
+      type: item-image
+      useCatalogImages: true
+      set: Primer
+      rejectBackdrop: false
+      region: { x0: 0.42, y0: 0.38, x1: 0.58, y1: 0.42 }

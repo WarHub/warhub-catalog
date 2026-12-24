@@ -250,6 +250,7 @@ TAP_SET_BY_SKU = {
 #                                             quotes $4.10 (91) or $4.65 (19)
 SOURCE_PRICE_FIELD = {
     "mfr-ak-interactive": "priceEur",
+    "mfr-andrea": "priceEur",
     "mfr-armypainter": "priceUsd",
     "mfr-colour-forge": "priceGbp",
     "mfr-greenstuffworld": "priceEur",
@@ -3032,12 +3033,48 @@ def bridge_mission() -> BrandHarvest:
     return out
 
 
+# --- Andrea Color ---------------------------------------------------------------------------
+
+
+# Its five metals. The first is printed "Cooper", which no word list knows; the pot says cuivre and cobre too.
+ANDREA_METALS = {"XNAC-53", "XNAC-54", "XNAC-55", "XNAC-56", "XNAC-57"}
+ANDREA_WRONG_PICTURE = {"XNAC-56"}  # the page of Silver shows the pot of NAC-46 Medium brown (2026-12-24)
+ANDREA_NAMES = {"AMP-01": "Multipurpose Primer (White)"}  # as printed, without the brand
+
+
+def bridge_andrea() -> BrandHarvest:
+    """The maker's own shelves: 60 numbered pots and a primer. No page states a barcode."""
+    source = "mfr-andrea"
+    out = BrandHarvest(Catalog("andrea-color", BRANDS_DIR))
+    for o in paint_rows("mfr-andrea", out):
+        code = str(o.get("sku") or "")
+        primer = code.startswith("AMP-")
+        if not primer and not code.startswith("XNAC-"):
+            out.refuse(o, source, "no paint")
+            continue
+        ml = (o.get("hints") or {}).get("ml")
+        out.additions.append({
+            "name": ANDREA_NAMES.get(code) or str(o["name"]).strip(),
+            "set": "Primer" if primer else "Andrea Color",
+            "productCode": code,
+            **({"volumeMl": ml} if ml else {}),
+            **({"metallic": True} if code in ANDREA_METALS else {}),
+            **({"finish": "Satin"} if code == "XNAC-03" else {}),  # the label of Shiny Black: noir satiné, negro satinado
+            **({"imageUrl": o.get("imageUrl")} if code not in ANDREA_WRONG_PICTURE else {}),
+            "sourceUrl": o.get("url"),
+            "source": source,
+            **observed_price(o, source),
+        })
+    return out
+
+
 def bridge_ammo() -> BrandHarvest:
     """AMMO by Mig: its shop refuses this bot, so stores' barcodes are all there is to add."""
     return BrandHarvest(Catalog("ammo-mig", BRANDS_DIR))
 
 
 BRIDGES = {
+    "andrea-color": bridge_andrea,
     "ammo-mig": bridge_ammo,
     "vallejo": bridge_vallejo,
     "ak-interactive": bridge_ak,

@@ -20,7 +20,9 @@ _DESCRIPTION_LIMIT = 300
 # What a box of paints holds is excluded for size: EVERY paint-set product has a null gameSystem, so all
 # of them reach this queue, and reaper/09956 alone carries 216 codes. A contents list tells an LLM
 # nothing about a game system and would crowd the prompt.
-_EXCLUDED_HINT_KEYS = {"gameSystem", "faction", "description", "contentSkus", "contentLines", "contentNames"}
+_EXCLUDED_HINT_KEYS = {
+    "gameSystem", "faction", "description", "contentSkus", "contentLines", "contentNames", "contentCodes",
+}
 
 
 _TAG = re.compile(r"<[^>]+>")

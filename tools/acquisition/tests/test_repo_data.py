@@ -406,6 +406,10 @@ CROSSOVER_SOURCES_WITH_NO_NAME_CLAUSE = {
     # A declaring source may legitimately have no name clause at all. Listed so that SILENTLY
     # DROPPING one -- which a pure equality check cannot see, since it only compares what is
     # there -- fails here instead.
+    "mfr-andrea": (
+        "the maker's code says what a row is: a boxed set has an ACS- or PS- number, whatever its page "
+        "calls it (2026-12-24)"
+    ),
     "mfr-humbrol": (
         "the maker's article number says what a row is: SET is in the title of 9 rows, a kit and five "
         "tools among them, and not in those of 11 of the 14 paint boxes (2026-12-23)"
@@ -645,6 +649,7 @@ def test_no_crossed_set_also_reaches_the_paint_catalog() -> None:
     # source id -> (brand harvest slug, how that bridge spells a code)
     bridge_codes = {
         "mfr-ak-interactive": ("ak-interactive", lambda sku: sku),
+        "mfr-andrea": ("andrea-color", lambda sku: sku),
         "mfr-armypainter": ("army-painter", lambda sku: sku),
         "mfr-greenstuffworld": ("green-stuff-world", lambda sku: sku),
         "mfr-humbrol": ("humbrol", lambda sku: sku),

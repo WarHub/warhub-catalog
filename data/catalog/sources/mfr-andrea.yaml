@@ -1,0 +1,65 @@
+id: mfr-andrea
+kind: manufacturer
+makes: [andrea-miniatures]
+# Feeds the PAINT catalog: gen_paint_harvest.py projects these observations onto
+# data/paints/. Without this the product resolver publishes every paint a second time.
+catalog: paints
+strategy: sitemap-sd-paints
+baseUrl: https://www.andrea-world.com
+scope:
+  # Andrea Color is the paint of Andrea Miniatures. Its figures are not read.
+  manufacturer: Andrea Miniatures
+  currency: eur
+  # The sitemap stops at the eleventh of nineteen paint sets, so the shelves are read, a page each.
+  listings:
+    - https://www.andrea-world.com/en/4/andrea-complements/420/acrylic-colours.html?p=1&tamanio=100
+    - https://www.andrea-world.com/en/4/andrea-complements/402/paint-sets.html?p=1&tamanio=100
+    - https://www.andrea-world.com/en/4/andrea-complements/404/brushes.html?p=1&tamanio=100
+    - https://www.andrea-world.com/en/4/andrea-complements/488/multipurpose-primer.html?p=1&tamanio=100
+    - https://www.andrea-world.com/en/4/andrea-complements/419/pigments.html?p=1&tamanio=100
+    - https://www.andrea-world.com/en/4/andrea-complements/406/cyanoacrylate-glue.html?p=1&tamanio=100
+    - https://www.andrea-world.com/en/4/andrea-complements/416/artificial-snow.html?p=1&tamanio=100
+    - https://www.andrea-world.com/en/4/andrea-complements/86/palettes.html?p=1&tamanio=100
+  productUrl: '/andrea-complements/\d+/(?P<category>[^/]+)/(?P<id>\d+)/[^/]+\.html$'
+  # A page has no structured data, and says each thing in a place of its own.
+  page:
+    name: '<h1 class="nombre">([^<]+)</h1>'
+    mpn: '<div class="referencia"[^>]*>([^<]+)</div>'
+    ml: '<div class="texto-ficha">(?:&#160;|\s)*(\d+) ?ml\b'
+    price: 'name="my-item-price" value="([\d.]+)"'
+    imageUrl: 'data-fancybox="gallery" href="([^"]+)"'
+    description: '<div class="texto-ficha">(.*?)</div>'
+  # One set gives the paints in it by their codes, inside a sentence. The others say how many there are.
+  contents: codes
+  contentsCode: 'XNAC-\d\d'
+politeness:
+  rps: 0.4
+contract:
+  # 60 paints, a primer, 23 sets, 17 brushes and 5 more on 2026-12-24.
+  minCount: 90
+  maxDropPct: 30
+  requiredFieldRates:
+    name: 1.0
+    # No page states a barcode.
+    sku: 1.0
+crossoverToProducts:
+  reason: >
+    The maker's code says what a row is: XNAC a paint, AMP its primer, ACS and PS a boxed set, KS, KYC,
+    KYL, TS and BS a brush. No name decides: "Natural Earth Pigments Set" is six jars, and an inks set and
+    a white paint set are boxes too. Measured 2026-12-24 on all rows.
+  category: paint-set
+  anyOf:
+    - codeMatches: '^(ACS|PS|PIGMENTSET)-'
+    - codeMatches: '^(KS|KYC|KYL|TSP?|BS)-'
+      category: hobby-auxiliary
+      role: applicator
+    # Cyanoacrylate and what makes it set.
+    - codeMatches: '^(PE|PA)-'
+      category: hobby-auxiliary
+      role: build
+    - codeMatches: '^AAS-'
+      category: hobby-auxiliary
+      role: basing
+    - codeMatches: '^ACP-'
+      category: hobby-auxiliary
+      role: tool

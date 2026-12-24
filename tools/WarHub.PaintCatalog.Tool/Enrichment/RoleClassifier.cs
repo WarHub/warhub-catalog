@@ -101,6 +101,7 @@ public static partial class RoleClassifier
         "ak-interactive" => ClassifyAkInteractive(set, name, productCode),
         "ak-real-color" => ClassifyAkRealColor(name),
         "ammo-mig" => ClassifyAmmo(set, name),
+        "andrea-color" => set == "Primer" ? Primer : null,
         "army-painter" => ClassifyArmyPainter(set, name),
         "citadel-colour" or "warhammer-colour" => ClassifyCitadel(set, name),
         // The maker calls every can a primer but its two varnishes, the MDF Sealer included.

@@ -68,7 +68,9 @@ def box_contents(descriptor: SourceDescriptor, row: dict, description: str | Non
     `scope.contents` says how the shop lists it. "lines": each item has a count or a code ("1x Forest
     Green", "72.098 Elven Flesh"), and every short line of the description is kept as printed, as
     `contentLines`; which of them are items is resolve/set_refs.py's question. "names": bare names, a
-    line each, kept as `contentNames` without the lines that end like a sentence or a heading.
+    line each, kept as `contentNames` without the lines that end like a sentence or a heading. "codes": the
+    paints' own numbers inside a longer text ("Andrea Colors (XNAC-01, XNAC-03)"), each found by the regex
+    `scope.contentsCode` (its first group that matched, or all of it) and kept as `contentCodes`.
 
     `scope.contentsAfter`, a regex, is for a shop whose pages have other lists of short lines beside this
     one: the list is what follows the line it matches, up to the first line that is too long for an item
@@ -84,6 +86,10 @@ def box_contents(descriptor: SourceDescriptor, row: dict, description: str | Non
     lines = (
         re.sub(r"\s+", " ", html.unescape(_MARKUP_RE.sub("", part))).strip() for part in _LINE_END_RE.split(description)
     )
+    if style == "codes":
+        found = re.finditer(str(descriptor.scope["contentsCode"]), "\n".join(lines), re.M)
+        codes = list(dict.fromkeys(next(filter(None, match.groups()), match.group()) for match in found))
+        return {"contentCodes": codes} if len(codes) >= 2 else {}
     after = descriptor.scope.get("contentsAfter")
     if after:
         lines = itertools.dropwhile(lambda line: not re.search(str(after), line, re.I), filter(None, lines))
