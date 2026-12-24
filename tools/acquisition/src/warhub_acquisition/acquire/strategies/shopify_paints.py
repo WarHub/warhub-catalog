@@ -69,6 +69,7 @@ from warhub_acquisition.acquire.strategies.shopify import (
     _extract_barcode,
     _image_url,
     _price_field,
+    list_price,
 )
 from warhub_acquisition.models.descriptor import SourceDescriptor
 from warhub_acquisition.models.observation import Observation
@@ -112,12 +113,8 @@ def _build_observation(
     first_variant = _first_variant(product)
 
     price_kwargs: dict[str, object] = {}
-    raw_price = first_variant.get("price")
-    if raw_price not in (None, ""):
-        try:
-            price_kwargs[_price_field(descriptor.scope.get("currency", "usd"))] = float(raw_price)
-        except (TypeError, ValueError):
-            pass
+    if (price := list_price(first_variant)) is not None:
+        price_kwargs[_price_field(descriptor.scope.get("currency", "usd"))] = price
 
     hints: dict[str, object] = {
         "category": "paint",

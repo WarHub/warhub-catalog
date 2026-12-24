@@ -72,8 +72,9 @@ def _price_field(currency: object) -> str:
 def _price_major_units(prices: dict) -> float | None:
     """Woo Store API prices are strings in MINOR units + a `currency_minor_unit` exponent --
     e.g. `{"price": "2499", "currency_minor_unit": 2}` -> 24.99. A malformed/missing price is
-    silently omitted (matches shopify.py's price-parse-failure handling), not a hard failure."""
-    raw = prices.get("price")
+    silently omitted (matches shopify.py's price-parse-failure handling), not a hard failure.
+    A product on sale has its list price, the published one, in `regular_price`."""
+    raw = prices.get("regular_price") or prices.get("price")
     if raw in (None, ""):
         return None
     try:
