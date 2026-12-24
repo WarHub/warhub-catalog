@@ -1,5 +1,6 @@
 using WarHub.PaintCatalog.Tool.Enrichment;
 using WarHub.PaintCatalog.Tool.Models;
+using WarHub.PaintCatalog.Tool.Reconcile;
 
 namespace WarHub.PaintCatalog.Tool.Tests.Enrichment;
 
@@ -472,6 +473,26 @@ public class OverrideApplierTests
             // other brand's addition never leaks in.
             Assert.Equal(SamplePaints.Count, once.Count);
             Assert.Equal(SamplePaints.Count, twice.Count);
+        }
+        finally { File.Delete(path); }
+    }
+
+    [Fact]
+    public void AppendAdditions_TakesTheStatedStatus()
+    {
+        string path = WriteTempOverrides("""
+            additions:
+              vallejo:
+                - name: Pinkish White
+                  set: Model Air
+                  status: suspected-discontinued
+            """);
+
+        try
+        {
+            Paint minted = Assert.Single(OverrideApplier.AppendAdditions([], "vallejo", path));
+
+            Assert.Equal("suspected-discontinued", PaintRecordMapper.ToRecord(minted).Status);
         }
         finally { File.Delete(path); }
     }

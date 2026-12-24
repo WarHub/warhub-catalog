@@ -1,0 +1,316 @@
+# Hand-read from Vallejo's own 2026 catalogue: the paints it lists and the shop does not sell as single
+# bottles, and the paints of the archive that neither has.
+#
+# Read by bridge_vallejo in tools/acquisition/scripts/gen_paint_harvest.py. Each paint under `ranges` is an
+# addition; `page` is its page on Vallejo's former site, which printed no code. Colours are not here: they
+# are sampled from the catalogue (data/paints/swatch-sources.yaml).
+vallejo:
+  lists:
+    - title: 'Vallejo Hobby catalogue 2026 (Catalogo_2026-R02)'
+      url: https://old.acrylicosvallejo.com/wp-content/uploads/2025/10/Catalogo_2026-R02.pdf
+      page: https://vallejocolors.com/en/pages/cartas-de-colores
+      read: '2026-12-23'
+  ranges:
+    # Colour-shifting airbrush paints, p. 86. The catalogue has the three sets of six and no single
+    # bottle. The names are the ones the shop prints on the sets' pages.
+    - set: The Shifters
+      type: Colorshift
+      volumeMl: 17
+      container: dropper
+      soldSeparately: false
+      paints:
+        '77.001': {name: Violet/Old Copper}
+        '77.002': {name: Light Violet/Green}
+        '77.003': {name: Orange/Violet}
+        '77.004': {name: Electric Blue/Intense Violet}
+        '77.005': {name: Green/Blue Violet}
+        '77.006': {name: Gold/Pale Blue}
+        '77.007': {name: Pearl/Violet}
+        '77.008': {name: Green Gold/Cold Blue}
+        '77.009': {name: Turquoise/Violet}
+        '77.010': {name: Emerald Green/Mauve}
+        '77.011': {name: Old Silver/Violet}
+        '77.012': {name: Silver/Pink}
+        '77.013': {name: Bright Gold/Brown}
+        '77.014': {name: Old Gold/Grey Violet}
+        '77.015': {name: Gold Yellow/Burnt Orange}
+        '77.016': {name: Red/Gold}
+        '77.017': {name: Green/Silver Blue}
+        '77.018': {name: Dark Green/Tin}
+    # WizKids Premium Paints by Vallejo, pp. 60-62: two cases of 40 and ten sets of 8. The names are the
+    # ones on the cases' shop pages, except 80.143: those call it a second 'Magic Blue', and Miniature
+    # Market and Game Nerdz list it as Heavy Blue, the name of its Game Color twin 72.143.
+    - set: WizKids Premium Paints
+      volumeMl: 8
+      container: dropper
+      soldSeparately: false
+      paints:
+        '80.001': {name: Dead White}
+        '80.003': {name: Pale Flesh}
+        '80.007': {name: Gold Yellow}
+        '80.008': {name: Orange Fire}
+        '80.013': {name: Squid Pink}
+        '80.014': {name: Warlord Purple}
+        '80.015': {name: Hexed Lichen}
+        '80.019': {name: Night Blue}
+        '80.021': {name: Magic Blue}
+        '80.023': {name: Electric Blue}
+        '80.024': {name: Turquoise}
+        '80.030': {name: Goblin Green}
+        '80.031': {name: Camouflage Green}
+        '80.032': {name: Scorpy Green}
+        '80.033': {name: Livery Green}
+        '80.034': {name: Bone White}
+        '80.035': {name: Dead Flesh}
+        '80.037': {name: Filthy Brown}
+        '80.040': {name: Leather Brown}
+        '80.041': {name: Dwarf Skin}
+        '80.042': {name: Parasite Brown}
+        '80.043': {name: Beasty Brown}
+        '80.044': {name: Dark Fleshtone}
+        '80.045': {name: Charred Brown}
+        '80.047': {name: Wolf Grey}
+        '80.048': {name: Sombre Grey}
+        '80.049': {name: Stonewall Grey}
+        '80.050': {name: Cold Grey}
+        '80.051': {name: Black}
+        '80.052': {name: Silver, metallic: true}
+        '80.053': {name: Chainmail Silver, metallic: true}
+        '80.054': {name: Gunmetal, metallic: true}
+        '80.055': {name: Polished Gold, metallic: true}
+        '80.056': {name: Glorious Gold, metallic: true}
+        '80.057': {name: Bright Bronze, metallic: true}
+        '80.059': {name: Hammered Copper, metallic: true}
+        '80.060': {name: Tinny Tin, metallic: true}
+        '80.061': {name: Khaki}
+        '80.066': {name: Tan}
+        '80.067': {name: Cayman Green}
+        '80.085': {name: Yellow Ink, type: Ink}
+        '80.086': {name: Red Ink, type: Ink}
+        '80.087': {name: Violet Ink, type: Ink}
+        '80.088': {name: Blue Ink, type: Ink}
+        '80.089': {name: Green Ink, type: Ink}
+        '80.090': {name: Black Green Ink, type: Ink}
+        '80.092': {name: Brown Ink, type: Ink}
+        '80.095': {name: Glacier Blue}
+        '80.097': {name: Pale Yellow}
+        '80.099': {name: Cadmium Skin}
+        '80.100': {name: Rosy Flesh}
+        '80.101': {name: Off-White}
+        '80.102': {name: Steel Grey}
+        '80.106': {name: Scarlet Blood}
+        '80.130': {name: Rotten White}
+        '80.131': {name: Rust}
+        '80.132': {name: Fresh Blood}
+        '80.133': {name: Dried Blood}
+        '80.134': {name: Vomit}
+        '80.135': {name: Verdigris}
+        '80.136': {name: Dry Rust}
+        '80.140': {name: Heavy Skin Tone}
+        '80.141': {name: Heavy Red}
+        '80.142': {name: Heavy Violet}
+        '80.143': {name: Heavy Blue}
+        '80.144': {name: Heavy Blue Grey}
+        '80.146': {name: Heavy Green}
+        '80.150': {name: Heavy Ochre}
+        '80.153': {name: Heavy Brown}
+        '80.154': {name: Heavy Sienna}
+        '80.155': {name: Heavy Charcoal}
+        '80.200': {name: Sepia Wash, type: Wash}
+        '80.201': {name: Black Wash, type: Wash}
+        '80.203': {name: Umber Wash, type: Wash}
+        '80.204': {name: Flesh Wash, type: Wash}
+        '80.205': {name: Green Wash, type: Wash}
+        '80.206': {name: Red Wash, type: Wash}
+        '80.207': {name: Blue Wash, type: Wash}
+        '80.510': {name: Gloss Varnish, type: Varnish}
+        '80.520': {name: Matt Varnish, type: Varnish}
+    # Model Air colours that today come in sets only, pp. 32-40. The former site had a page for each.
+    #
+    # It made those pages in the order of the codes, backwards, and the times they carry still show it:
+    # 415 to 400, 420 to 416, 254 to 252 and 242 to 223 follow each other without a gap. Every code
+    # below that a retailer attests falls into its place, and the order alone gives 71.403 and tells the
+    # two called First Light apart.
+    - set: Model Air
+      paints:
+        '71.400': {name: UK Desert Pink, page: uk-desert-pink}
+        '71.401': {name: UK BSC28 Silver Grey, page: uk-bsc28-silver-grey}
+        '71.402': {name: UK BSC 49 Purple Brown, page: uk-bsc-49-purple-brown}
+        '71.404': {name: Num. 1 Sky Blue “Duck Egg Blue”, page: num-1-sky-blue-duck-egg-blue}
+        '71.405': {name: BS Dark Sea Grey, page: bs-dark-sea-grey}
+        '71.406': {name: Light Slate Grey, page: light-slate-grey}
+        '71.407': {name: Sky Grey, page: sky-grey}
+        '71.408': {name: PRU Pink, page: pru-pink}
+        '71.416': {name: IJA Dark Beige, page: ija-dark-beige}
+        '71.417': {name: '“Aotake” Translucent Green', page: aotake-translucent-green}
+        '71.418': {name: IJN Medium Brown, page: ijn-medium-brown}
+        '71.419': {name: '“Aotake” Translucent Blue', page: aotake-translucent-blue}
+        '71.420': {name: Nº 17 Earth Yellow, page: no-17-earth-yellow}
+    # Made for the Titanic set, 71.646, p. 32.
+    - set: Model Air
+      soldSeparately: false
+      paints:
+        '71.442': {name: Anti-Fouling Red}
+        '71.443': {name: Faded Yellow}
+        '71.444': {name: Wood Deck}
+    # Model Air colours the catalogue no longer has. BNA Model World lists 71.240-71.243 in the emergency
+    # vehicle set 71.154, with their RAL numbers (1016, 6029, 5017, 1014); Sunward Hobbies and Wheels &
+    # Wings list 71.410-71.415; Scalemates has 71.409.
+    - set: Model Air
+      status: suspected-discontinued
+      volumeMl: 17
+      container: dropper
+      paints:
+        '71.240': {name: Sulfur Yellow, page: sulfur-yellow}
+        '71.241': {name: Mint Green, page: mint-green}
+        '71.242': {name: Traffic Blue, page: traffic-blue}
+        '71.243': {name: Ivory, page: ivory}
+        '71.403': {name: Light Green, page: light-green}
+        '71.409': {name: Zashchitnyi Khaki, page: zashchitnyi-khaki}
+        '71.410': {name: AII Zashchitnyi Camouflage Green, page: aii-zashchitnyi-camouflage-green}
+        '71.411': {name: A-19F Grass Green, page: a-19f-grass-green}
+        '71.412': {name: VVS Grey Blue, page: vvs-grey-blue}
+        '71.413': {name: A-18F Light Blue, page: a-18f-light-blue}
+        '71.414': {name: AEH-9 Light Grey, page: aeh-9-light-grey}
+        '71.415': {name: A-21 Light Greyish Brown, page: a-21-light-greyish-brown}
+    # The highlight colours of the AFV Painting System, sets of six 8 ml bottles (78.400-78.413) that the
+    # catalogue no longer has. Andy's HQ, Everything Airbrush and Scale Model Shop list the sets by code:
+    # 71.223 and 71.225 in 78.403, 71.230 in 78.409, 71.231 in 78.413, 71.252 in 78.407, 71.253 in
+    # 78.411, 71.254 in 78.408.
+    - set: Model Air
+      status: suspected-discontinued
+      volumeMl: 8
+      container: dropper
+      paints:
+        '71.223': {name: Green, page: green}
+        '71.225': {name: Light Green, page: light-green-2}
+        '71.230': {name: Light, page: light}
+        '71.231': {name: NATO Light, page: nato-light}
+        '71.252': {name: First Light, page: first-light-2}
+        '71.253': {name: First Light, page: first-light}
+        '71.254': {name: Bright, page: bright}
+    # The 18 ml droppers of washes and effects sold in jars and larger bottles otherwise, pp. 19, 20, 33.
+    # The number after the dot is the large bottle's, and so is the name.
+    - set: Wash FX
+      volumeMl: 18
+      container: dropper
+      soldSeparately: false
+      paints:
+        '74.501': {name: White 18 ml}
+        '74.505': {name: Light Rust 18 ml}
+        '74.506': {name: Rust 18 ml}
+        '74.513': {name: Brown 18 ml}
+        '74.517': {name: Dark Grey 18 ml}
+        '74.521': {name: Oiled Earth 18 ml}
+    - set: Weathering FX
+      volumeMl: 18
+      container: dropper
+      soldSeparately: false
+      paints:
+        '76.813': {name: Oil Stains 18 ml}
+        '76.817': {name: Petrol Spills 18 ml}
+        '76.818': {name: Brown Engine Soot 18 ml}
+    # P. 113; the shop has it in the set 73.189 only.
+    - set: Diorama FX
+      volumeMl: 35
+      container: bottle
+      paints:
+        '26.591': {name: Transparent Water 35 ml}
+    # Sizes of the varnishes and of Liquid Mask, pp. 43, 147 and 149.
+    - set: Auxiliaries
+      container: bottle
+      paints:
+        '26.517': {name: Gloss Varnish 60 ml, volumeMl: 60}
+        '26.518': {name: Matt Varnish 60 ml, volumeMl: 60}
+        '26.519': {name: Satin Varnish 60 ml, volumeMl: 60}
+        '26.653': {name: Ultra Matt Polyurethane Varnish 60 ml, volumeMl: 60}
+        '28.517': {name: Gloss Varnish 500 ml, volumeMl: 500}
+        '28.518': {name: Matt Varnish 500 ml, volumeMl: 500}
+        '28.519': {name: Satin Varnish 500 ml, volumeMl: 500}
+        '28.650': {name: Gloss Polyurethane Varnish 500 ml, volumeMl: 500}
+        '28.651': {name: Matt Polyurethane Varnish 500 ml, volumeMl: 500}
+        '28.652': {name: Satin Polyurethane Varnish 500 ml, volumeMl: 500}
+        '28.653': {name: Ultra Matt Polyurethane Varnish 500 ml, volumeMl: 500}
+        '28.850': {name: Liquid Mask 85 ml, volumeMl: 85}
+    - set: Metal Color
+      volumeMl: 60
+      container: bottle
+      paints:
+        '26.657': {name: Gloss Metal Varnish 60 ml, type: Varnish}
+  # New Game Air paint: the old one it took over from. Vallejo's Game Color chart (CC266,
+  # old.acrylicosvallejo.com/wp-content/uploads/2024/02/CC266-Game_Color-NewIC.pdf) prints the old Game
+  # Air's number beside each Game Color, 72.728 beside 72.028 Dark Green, under the name the colour has
+  # today; the new Game Air is numbered after the same Game Color, 76.028. The old paints with no new one of
+  # their colour are left out, and so is 72.747 Wolf Grey, which the set 71.612 still holds.
+  replaces:
+    '76.001': '72.701'
+    '76.003': '72.703'
+    '76.004': '72.704'
+    '76.005': '72.705'
+    '76.006': '72.706'
+    '76.007': '72.707'
+    '76.008': '72.708'
+    '76.010': '72.710'
+    '76.012': '72.712'
+    '76.013': '72.713'
+    '76.014': '72.714'
+    '76.020': '72.720'
+    '76.021': '72.721'
+    '76.022': '72.722'
+    '76.023': '72.723'
+    '76.028': '72.728'
+    '76.032': '72.732'
+    '76.034': '72.734'
+    '76.035': '72.735'
+    '76.036': '72.736'
+    '76.040': '72.740'
+    '76.043': '72.743'
+    '76.045': '72.745'
+    '76.048': '72.748'
+    '76.049': '72.749'
+    '76.050': '72.750'
+    '76.051': '72.751'
+    '76.062': '72.762'
+    '76.063': '72.763'
+    '76.071': '72.771'
+    '76.076': '72.776'
+  # Ranges and paints of the archive that are in neither the catalogue nor the shop, nor in any set on
+  # sale. Vallejo does not say it withdrew them, so they are suspected-discontinued.
+  #
+  # Tale of Painters names the Game Color colours that went in the relaunch of 2022, and says the new
+  # Game Air (76.0xx) replaced the old one (72.7xx) in 2023.
+  absent:
+    - Arte Deco
+    - Arte Deco Colores Fluoresecents
+    - Nocturna Models
+    - Panzer Aces
+  absentPaints:
+    Auxiliaries: ['27.591', '27.592', '29.550']
+    Game Air:
+      [
+        '72.701', '72.703', '72.704', '72.705', '72.706', '72.707', '72.708', '72.709', '72.710', '72.711',
+        '72.712', '72.713', '72.714', '72.715', '72.720', '72.721', '72.722', '72.723', '72.728', '72.729',
+        '72.730', '72.732', '72.733', '72.734', '72.735', '72.736', '72.740', '72.741', '72.743', '72.744',
+        '72.745', '72.748', '72.749', '72.750', '72.751', '72.752', '72.753', '72.754', '72.755', '72.756',
+        '72.757', '72.758', '72.761', '72.762', '72.763', '72.769', '72.770', '72.771', '72.772', '72.776',
+      ]
+    Game Color:
+      [
+        '72.002', '72.017', '72.018', '72.033', '72.037', '72.041', '72.046', '72.064', '72.065', '72.068',
+        '72.092', '72.097', '72.105', '72.130', '72.131', '72.132', '72.133', '72.134', '72.135', '72.136',
+        '72.140', '72.141', '72.142', '72.143', '72.144', '72.146', '72.147', '72.149', '72.150', '72.151',
+        '72.152', '72.153', '72.154',
+      ]
+    Game Color Wash: ['73.202', '73.205']
+    Model Color:
+      [
+        '70.730', '70.733', '70.735', '70.736', '70.737', '70.831', '70.832', '70.834', '70.839', '70.842',
+        '70.853', '70.854', '70.855', '70.857', '70.900', '70.903', '70.904', '70.910', '70.912', '70.934',
+        '70.935', '70.936', '70.937', '70.938', '70.942', '70.973',
+      ]
+    Surface Primer:
+      [
+        '70.624', '70.626', '70.627', '70.628', '73.600', '73.601', '73.602', '73.603', '73.604', '73.605',
+        '73.606', '73.607', '73.608', '73.609', '73.610', '73.611', '73.612', '73.613', '73.614', '73.615',
+        '73.660',
+      ]

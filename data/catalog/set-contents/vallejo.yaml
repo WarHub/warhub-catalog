@@ -22,10 +22,10 @@
 #                misprinted it (data/catalog/set-refs.yaml).
 vallejo:
   counts:
-    sets: 202
-    refs: 2462
-    members: 2330
-    unresolved: 132
+    sets: 215
+    refs: 2579
+    members: 2578
+    unresolved: 1
     quantified: 0
   sets:
     vallejo/62101:
@@ -1334,9 +1334,31 @@ vallejo:
           brand: vallejo
           paint: Wood|Model Air
           productCode: '71.077'
-      unresolved:
         - ref: '74.505'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Light Rust 18 ml|Wash FX
+          productCode: '74.505'
+    vallejo/70199:
+      name: Set of 4 Liquid Metal paints for metallic surfaces
+      brand: vallejo
+      from: stated
+      members:
+        - ref: '70.790'
+          brand: vallejo
+          paint: Silver|Liquid Gold
+          productCode: '70.790'
+        - ref: '70.791'
+          brand: vallejo
+          paint: Gold|Liquid Gold
+          productCode: '70.791'
+        - ref: '70.792'
+          brand: vallejo
+          paint: Old Gold|Liquid Gold
+          productCode: '70.792'
+        - ref: '70.797'
+          brand: vallejo
+          paint: Copper|Liquid Gold
+          productCode: '70.797'
     vallejo/70201:
       name: Set of 6 paints and 2 washes for WWII and WWIII miniatures
       brand: vallejo
@@ -1888,7 +1910,7 @@ vallejo:
           productCode: '70.883'
         - ref: '70.971'
           brand: vallejo
-          paint: Green Grey|Model Color
+          paint: Light Green Grey|Model Color
           productCode: '70.971'
         - ref: '70.907'
           brand: vallejo
@@ -1924,7 +1946,7 @@ vallejo:
           productCode: '70.950'
         - ref: '70.861'
           brand: vallejo
-          paint: Glossy Black|Model Color
+          paint: Gloss Black|Model Color
           productCode: '70.861'
         - ref: '70.997'
           brand: vallejo
@@ -2225,7 +2247,7 @@ vallejo:
           productCode: '70.985'
         - ref: '70.971'
           brand: vallejo
-          paint: Green Grey|Model Color
+          paint: Light Green Grey|Model Color
           productCode: '70.971'
         - ref: '70.906'
           brand: vallejo
@@ -3097,13 +3119,18 @@ vallejo:
           brand: vallejo
           paint: Dark Brown RLM61|Model Air
           productCode: '71.042'
-      unresolved:
         - ref: '74.506'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Rust 18 ml|Wash FX
+          productCode: '74.506'
         - ref: '74.513'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Brown 18 ml|Wash FX
+          productCode: '74.513'
         - ref: '74.521'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Oiled Earth 18 ml|Wash FX
+          productCode: '74.521'
     vallejo/70263:
       name: Set of 8 paints for winter weathering effects
       brand: vallejo
@@ -3121,6 +3148,18 @@ vallejo:
           brand: vallejo
           paint: Rust|Model Air
           productCode: '71.080'
+        - ref: '74.501'
+          brand: vallejo
+          paint: White 18 ml|Wash FX
+          productCode: '74.501'
+        - ref: '74.506'
+          brand: vallejo
+          paint: Rust 18 ml|Wash FX
+          productCode: '74.506'
+        - ref: '74.521'
+          brand: vallejo
+          paint: Oiled Earth 18 ml|Wash FX
+          productCode: '74.521'
         - ref: '70.981'
           brand: vallejo
           paint: Orange Brown|Model Color
@@ -3129,13 +3168,6 @@ vallejo:
           brand: vallejo
           paint: Chipping Medium|Auxiliaries
           productCode: '73.214'
-      unresolved:
-        - ref: '74.501'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
-        - ref: '74.506'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
-        - ref: '74.521'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
     vallejo/70264:
       name: Set of 8 paints for railway weathering effects
       brand: vallejo
@@ -3149,19 +3181,30 @@ vallejo:
           brand: vallejo
           paint: Dark Brown RLM61|Model Air
           productCode: '71.042'
-      unresolved:
         - ref: '74.506'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Rust 18 ml|Wash FX
+          productCode: '74.506'
         - ref: '74.513'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Brown 18 ml|Wash FX
+          productCode: '74.513'
         - ref: '74.521'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Oiled Earth 18 ml|Wash FX
+          productCode: '74.521'
         - ref: '76.813'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Oil Stains 18 ml|Weathering FX
+          productCode: '76.813'
         - ref: '76.817'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Petrol Spills 18 ml|Weathering FX
+          productCode: '76.817'
         - ref: '76.818'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Brown Engine Soot 18 ml|Weathering FX
+          productCode: '76.818'
     vallejo/70265:
       name: Karonkids Velocirraptor - Starter Set for Painting Miniatures
       brand: vallejo
@@ -3261,6 +3304,10 @@ vallejo:
           brand: vallejo
           paint: Eau de Nil “Duck Egg Green”|Model Air
           productCode: '71.009'
+        - ref: '71.404'
+          brand: vallejo
+          paint: Num. 1 Sky Blue “Duck Egg Blue”|Model Air
+          productCode: '71.404'
         - ref: '71.057'
           brand: vallejo
           paint: Black|Model Air
@@ -3273,9 +3320,6 @@ vallejo:
           brand: vallejo
           paint: Interior Grey Green|Model Air
           productCode: '71.305'
-      unresolved:
-        - ref: '71.404'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
     vallejo/71145:
       name: Set of 8 paints for RAF bombers and training aircraft 1939-1945
       brand: vallejo
@@ -3363,6 +3407,18 @@ vallejo:
           brand: vallejo
           paint: Dark Slate Grey|Model Air
           productCode: '71.309'
+        - ref: '71.405'
+          brand: vallejo
+          paint: BS Dark Sea Grey|Model Air
+          productCode: '71.405'
+        - ref: '71.406'
+          brand: vallejo
+          paint: Light Slate Grey|Model Air
+          productCode: '71.406'
+        - ref: '71.407'
+          brand: vallejo
+          paint: Sky Grey|Model Air
+          productCode: '71.407'
         - ref: '71.302'
           brand: vallejo
           paint: Sky Type S|Model Air
@@ -3375,13 +3431,6 @@ vallejo:
           brand: vallejo
           paint: Insignia White|Model Air
           productCode: '71.279'
-      unresolved:
-        - ref: '71.405'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
-        - ref: '71.406'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
-        - ref: '71.407'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
     vallejo/71148:
       name: Set of 8 paints for RAF Coastal Command aircraft 1939-1945
       brand: vallejo
@@ -3436,6 +3485,10 @@ vallejo:
           brand: vallejo
           paint: IJA Khaki Brown|Model Air
           productCode: '71.287'
+        - ref: '71.416'
+          brand: vallejo
+          paint: IJA Dark Beige|Model Air
+          productCode: '71.416'
         - ref: '71.326'
           brand: vallejo
           paint: IJA Grey Green|Model Air
@@ -3444,15 +3497,14 @@ vallejo:
           brand: vallejo
           paint: IJA Light Grey Green|Model Air
           productCode: '71.321'
+        - ref: '71.417'
+          brand: vallejo
+          paint: “Aotake” Translucent Green|Model Air
+          productCode: '71.417'
         - ref: '71.062'
           brand: vallejo
           paint: Aluminum (Metallic)|Model Air
           productCode: '71.062'
-      unresolved:
-        - ref: '71.416'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
-        - ref: '71.417'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
     vallejo/71155:
       name: Set of 8 paints for US Navy and USMC aircraft from the 1970s onward
       brand: vallejo
@@ -3626,6 +3678,10 @@ vallejo:
           brand: vallejo
           paint: Faded P.R.U. Blue|Model Air
           productCode: '71.109'
+        - ref: '71.408'
+          brand: vallejo
+          paint: PRU Pink|Model Air
+          productCode: '71.408'
         - ref: '71.057'
           brand: vallejo
           paint: Black|Model Air
@@ -3634,9 +3690,6 @@ vallejo:
           brand: vallejo
           paint: Insignia White|Model Air
           productCode: '71.279'
-      unresolved:
-        - ref: '71.408'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
     vallejo/71163:
       name: Set of 8 paints for RAF aircraft in desert and Mediterranean 1940-1945
       brand: vallejo
@@ -3810,15 +3863,18 @@ vallejo:
           brand: vallejo
           paint: IJN Medium Grey|Model Air
           productCode: '71.312'
+        - ref: '71.418'
+          brand: vallejo
+          paint: IJN Medium Brown|Model Air
+          productCode: '71.418'
+        - ref: '71.419'
+          brand: vallejo
+          paint: “Aotake” Translucent Blue|Model Air
+          productCode: '71.419'
         - ref: '71.062'
           brand: vallejo
           paint: Aluminum (Metallic)|Model Air
           productCode: '71.062'
-      unresolved:
-        - ref: '71.418'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
-        - ref: '71.419'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
     vallejo/71171:
       name: 72 Colour Selection Case
       brand: vallejo
@@ -4675,9 +4731,10 @@ vallejo:
           brand: vallejo
           paint: IDF Sand Grey 73|Model Air
           productCode: '71.141'
-      unresolved:
         - ref: '74.517'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Dark Grey 18 ml|Wash FX
+          productCode: '74.517'
     vallejo/71188:
       name: Set of 8 paints for Soviet vehicles from 1935 to 1945
       brand: vallejo
@@ -4781,9 +4838,10 @@ vallejo:
           brand: vallejo
           paint: BS Dark Green|Model Air
           productCode: '71.324'
-      unresolved:
         - ref: '71.407'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Sky Grey|Model Air
+          productCode: '71.407'
     vallejo/71190:
       name: Set of 16 paints for WWII German and Allied vehicles
       brand: vallejo
@@ -4854,6 +4912,144 @@ vallejo:
           brand: vallejo
           paint: Olive Grey|Model Air
           productCode: '71.096'
+    vallejo/71191:
+      name: Set of 16 paints Railway Colors (Europe) 16 x 18 ml - Model Air
+      brand: vallejo
+      from: stated
+      members:
+        - ref: '71.001'
+          brand: vallejo
+          paint: White|Model Air
+          productCode: '71.001'
+        - ref: '71.014'
+          brand: vallejo
+          paint: Gunship Green|Model Air
+          productCode: '71.014'
+        - ref: '71.019'
+          brand: vallejo
+          paint: Camouflage Dark Green|Model Air
+          productCode: '71.019'
+        - ref: '71.028'
+          brand: vallejo
+          paint: Sand Yellow|Model Air
+          productCode: '71.028'
+        - ref: '71.037'
+          brand: vallejo
+          paint: Mud Brown|Model Air
+          productCode: '71.037'
+        - ref: '71.039'
+          brand: vallejo
+          paint: Hull Red|Model Air
+          productCode: '71.039'
+        - ref: '71.049'
+          brand: vallejo
+          paint: Sea Grey|Model Air
+          productCode: '71.049'
+        - ref: '71.057'
+          brand: vallejo
+          paint: Black|Model Air
+          productCode: '71.057'
+        - ref: '70.522'
+          brand: vallejo
+          paint: Satin Varnish|Auxiliaries
+          productCode: '70.522'
+        - ref: '71.062'
+          brand: vallejo
+          paint: Aluminum (Metallic)|Model Air
+          productCode: '71.062'
+        - ref: '71.069'
+          brand: vallejo
+          paint: Rust (Metallic)|Model Air
+          productCode: '71.069'
+        - ref: '71.076'
+          brand: vallejo
+          paint: Skin Tone|Model Air
+          productCode: '71.076'
+        - ref: '71.078'
+          brand: vallejo
+          paint: Yellow RLM04|Model Air
+          productCode: '71.078'
+        - ref: '71.080'
+          brand: vallejo
+          paint: Rust|Model Air
+          productCode: '71.080'
+        - ref: '71.084'
+          brand: vallejo
+          paint: Fire Red|Model Air
+          productCode: '71.084'
+        - ref: '71.090'
+          brand: vallejo
+          paint: Deep Sky|Model Air
+          productCode: '71.090'
+    vallejo/71192:
+      name: Set of 16 paints Building Colors 16 x 18 ml - Model Air
+      brand: vallejo
+      from: stated
+      members:
+        - ref: '71.001'
+          brand: vallejo
+          paint: White|Model Air
+          productCode: '71.001'
+        - ref: '71.002'
+          brand: vallejo
+          paint: Medium Yellow|Model Air
+          productCode: '71.002'
+        - ref: '71.004'
+          brand: vallejo
+          paint: Blue|Model Air
+          productCode: '71.004'
+        - ref: '71.006'
+          brand: vallejo
+          paint: Light Green Chromate|Model Air
+          productCode: '71.006'
+        - ref: '71.007'
+          brand: vallejo
+          paint: Olive Green|Model Air
+          productCode: '71.007'
+        - ref: '71.010'
+          brand: vallejo
+          paint: Interior Green|Model Air
+          productCode: '71.010'
+        - ref: '71.027'
+          brand: vallejo
+          paint: Light Brown|Model Air
+          productCode: '71.027'
+        - ref: '71.029'
+          brand: vallejo
+          paint: Dark Earth|Model Air
+          productCode: '71.029'
+        - ref: '71.036'
+          brand: vallejo
+          paint: Mahogany|Model Air
+          productCode: '71.036'
+        - ref: '71.042'
+          brand: vallejo
+          paint: Dark Brown RLM61|Model Air
+          productCode: '71.042'
+        - ref: '71.050'
+          brand: vallejo
+          paint: Light Gray|Model Air
+          productCode: '71.050'
+        - ref: '71.057'
+          brand: vallejo
+          paint: Black|Model Air
+          productCode: '71.057'
+        - ref: '70.510'
+          brand: vallejo
+          paint: Gloss Varnish|Auxiliaries
+          productCode: '70.510'
+        - ref: '71.072'
+          brand: vallejo
+          paint: Gunmetal (Metallic)|Model Air
+          productCode: '71.072'
+        - ref: '71.073'
+          brand: vallejo
+          paint: Black (Metallic)|Model Air
+          productCode: '71.073'
+        - ref: '71.085'
+          brand: vallejo
+          paint: Ferrari Red|Model Air
+          productCode: '71.085'
     vallejo/71193:
       name: Set of 16 RLM paints for German aircraft
       brand: vallejo
@@ -5108,6 +5304,10 @@ vallejo:
       brand: vallejo
       from: description
       members:
+        - ref: '71.420'
+          brand: vallejo
+          paint: Nº 17 Earth Yellow|Model Air
+          productCode: '71.420'
         - ref: '71.038'
           brand: vallejo
           paint: Camouflage Medium Brown|Model Air
@@ -5136,9 +5336,6 @@ vallejo:
           brand: vallejo
           paint: Ivory|Model Air
           productCode: '71.075'
-      unresolved:
-        - ref: '71.420'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
     vallejo/71206:
       name: Set of 8 paints for German vehicles from 1940 to 1945
       brand: vallejo
@@ -5339,12 +5536,16 @@ vallejo:
       members:
         - ref: '71.288'
           brand: vallejo
-          paint: Uk BSC 64 Portland Stone|Model Air
+          paint: UK BSC 64 Portland Stone|Model Air
           productCode: '71.288'
         - ref: '71.143'
           brand: vallejo
           paint: UK Light Stone|Model Air
           productCode: '71.143'
+        - ref: '71.401'
+          brand: vallejo
+          paint: UK BSC28 Silver Grey|Model Air
+          productCode: '71.401'
         - ref: '71.012'
           brand: vallejo
           paint: Dark Green|Model Air
@@ -5353,11 +5554,10 @@ vallejo:
           brand: vallejo
           paint: Khaki Green Num.3|Model Air
           productCode: '71.330'
-      unresolved:
-        - ref: '71.401'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
         - ref: '71.402'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: UK BSC 49 Purple Brown|Model Air
+          productCode: '71.402'
     vallejo/71212:
       name: Set of 6 paints for MERDC Desert camouflage
       brand: vallejo
@@ -5680,6 +5880,10 @@ vallejo:
       brand: vallejo
       from: description
       members:
+        - ref: '71.400'
+          brand: vallejo
+          paint: UK Desert Pink|Model Air
+          productCode: '71.400'
         - ref: '71.143'
           brand: vallejo
           paint: UK Light Stone|Model Air
@@ -5708,9 +5912,6 @@ vallejo:
           brand: vallejo
           paint: Black|Model Air
           productCode: '71.057'
-      unresolved:
-        - ref: '71.400'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
     vallejo/71624:
       name: Set of 6 paints for USMC Sand Patterns camouflage 1942-1945
       brand: vallejo
@@ -5722,8 +5923,9 @@ vallejo:
           productCode: '71.075'
         - ref: '71.073'
           brand: vallejo
-          paint: Black (Metallic)|Model Air
-          productCode: '71.073'
+          paint: Mud Brown|Model Air
+          productCode: '71.037'
+          resolvedBy: correction
         - ref: '71.293'
           brand: vallejo
           paint: US Earth Red|Model Air
@@ -5788,28 +5990,33 @@ vallejo:
           productCode: '71.270'
         - ref: '71.288'
           brand: vallejo
-          paint: Uk BSC 64 Portland Stone|Model Air
+          paint: UK BSC 64 Portland Stone|Model Air
           productCode: '71.288'
         - ref: '71.078'
           brand: vallejo
           paint: Yellow RLM04|Model Air
           productCode: '71.078'
+        - ref: '71.443'
+          brand: vallejo
+          paint: Faded Yellow|Model Air
+          productCode: '71.443'
+        - ref: '71.442'
+          brand: vallejo
+          paint: Anti-Fouling Red|Model Air
+          productCode: '71.442'
         - ref: '71.027'
           brand: vallejo
           paint: Light Brown|Model Air
           productCode: '71.027'
+        - ref: '71.444'
+          brand: vallejo
+          paint: Wood Deck|Model Air
+          productCode: '71.444'
         - ref: '70.057'
           brand: vallejo
           paint: Black|Model Air
           productCode: '71.057'
           resolvedBy: correction
-      unresolved:
-        - ref: '71.443'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
-        - ref: '71.442'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
-        - ref: '71.444'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
     vallejo/71647:
       name: Model Air Starter Set
       brand: vallejo
@@ -6355,7 +6562,7 @@ vallejo:
           productCode: '73.201'
         - ref: '72.601'
           brand: vallejo
-          paint: Flesh Blood|Game Color Special FX
+          paint: Fresh Blood|Game Color Special FX
           productCode: '72.601'
         - ref: '72.610'
           brand: vallejo
@@ -6971,6 +7178,10 @@ vallejo:
           brand: vallejo
           paint: Angel Green|Game Air
           productCode: '76.123'
+        - ref: '76.028'
+          brand: vallejo
+          paint: Dark Green|Game Air
+          productCode: '76.028'
         - ref: '76.035'
           brand: vallejo
           paint: Dead Flesh|Game Air
@@ -7045,7 +7256,7 @@ vallejo:
           productCode: '70.632'
         - ref: '70.625'
           brand: vallejo
-          paint: Ultramarine|Surface Primer
+          paint: Ultramarine Blue|Surface Primer
           productCode: '70.625'
         - ref: '70.630'
           brand: vallejo
@@ -7067,9 +7278,6 @@ vallejo:
           brand: vallejo
           paint: Airbrush Flow Improver|Auxiliaries
           productCode: '71.262'
-      unresolved:
-        - ref: '76.028'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
     vallejo/72187:
       name: Skin Tones
       brand: vallejo
@@ -7252,7 +7460,7 @@ vallejo:
       members:
         - ref: '73.208'
           brand: vallejo
-          paint: Yellow Wash|Game Color
+          paint: Yellow Wash|Game Color Wash
           productCode: '73.208'
         - ref: '73.204'
           brand: vallejo
@@ -7264,7 +7472,7 @@ vallejo:
           productCode: '73.206'
         - ref: '73209'
           brand: vallejo
-          paint: Violeta Wash|Game Color
+          paint: Violet Wash|Game Color Wash
           productCode: '73.209'
           resolvedBy: correction
         - ref: '73.207'
@@ -7306,8 +7514,9 @@ vallejo:
           productCode: '72.024'
         - ref: '72.033'
           brand: vallejo
-          paint: Livery Green|Game Color
-          productCode: '72.033'
+          paint: Bile Green|Game Color
+          productCode: '72.122'
+          resolvedBy: correction
         - ref: '72.035'
           brand: vallejo
           paint: Dead Flesh|Game Color
@@ -7788,6 +7997,11 @@ vallejo:
       brand: vallejo
       from: description
       members:
+        - ref: '72.8401'
+          brand: vallejo
+          paint: Templar White|Xpress Color
+          productCode: '72.401'
+          resolvedBy: correction
         - ref: '72.403'
           brand: vallejo
           paint: Imperial Yellow|Xpress Color
@@ -8651,6 +8865,10 @@ vallejo:
           brand: vallejo
           paint: Still Water 35 ml|Diorama FX
           productCode: '26.235'
+        - ref: '26.591'
+          brand: vallejo
+          paint: Transparent Water 35 ml|Diorama FX
+          productCode: '26.591'
         - ref: '73.807'
           brand: vallejo
           paint: European Thick Mud|Weathering FX
@@ -8659,9 +8877,6 @@ vallejo:
           brand: vallejo
           paint: Black Thick Mud|Weathering FX
           productCode: '73.812'
-      unresolved:
-        - ref: '26.591'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
     vallejo/73190:
       name: Set of 4 pigments for dust and dirt effects
       brand: vallejo
@@ -8669,7 +8884,7 @@ vallejo:
       members:
         - ref: '73.103'
           brand: vallejo
-          paint: Dark Yellow Ocre|Pigment FX
+          paint: Dark Yellow Ochre|Pigment FX
           productCode: '73.103'
         - ref: '73.110'
           brand: vallejo
@@ -9357,53 +9572,89 @@ vallejo:
       name: Magic Dust
       brand: vallejo
       from: description
-      unresolved:
+      members:
         - ref: '77.001'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Violet/Old Copper|The Shifters
+          productCode: '77.001'
         - ref: '77.006'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Gold/Pale Blue|The Shifters
+          productCode: '77.006'
         - ref: '77.007'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Pearl/Violet|The Shifters
+          productCode: '77.007'
         - ref: '77.011'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Old Silver/Violet|The Shifters
+          productCode: '77.011'
         - ref: '77.012'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Silver/Pink|The Shifters
+          productCode: '77.012'
         - ref: '77.015'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Gold Yellow/Burnt Orange|The Shifters
+          productCode: '77.015'
     vallejo/77091:
       name: Space Dust
       brand: vallejo
       from: description
-      unresolved:
+      members:
         - ref: '77.003'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Orange/Violet|The Shifters
+          productCode: '77.003'
         - ref: '77.004'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Electric Blue/Intense Violet|The Shifters
+          productCode: '77.004'
         - ref: '77.005'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Green/Blue Violet|The Shifters
+          productCode: '77.005'
         - ref: '77.013'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Bright Gold/Brown|The Shifters
+          productCode: '77.013'
         - ref: '77.014'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Old Gold/Grey Violet|The Shifters
+          productCode: '77.014'
         - ref: '77.016'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Red/Gold|The Shifters
+          productCode: '77.016'
     vallejo/77092:
       name: Galaxy Dust
       brand: vallejo
       from: description
-      unresolved:
+      members:
         - ref: '77.002'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Light Violet/Green|The Shifters
+          productCode: '77.002'
         - ref: '77.008'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Green Gold/Cold Blue|The Shifters
+          productCode: '77.008'
         - ref: '77.009'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Turquoise/Violet|The Shifters
+          productCode: '77.009'
         - ref: '77.010'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Emerald Green/Mauve|The Shifters
+          productCode: '77.010'
         - ref: '77.017'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Green/Silver Blue|The Shifters
+          productCode: '77.017'
         - ref: '77.018'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Dark Green/Tin|The Shifters
+          productCode: '77.018'
     vallejo/77250:
       name: Metal Case with 80 True Metallic Metal Paints - Full Collection
       brand: vallejo
@@ -10480,173 +10731,703 @@ vallejo:
           brand: vallejo
           paint: Exhaust Manifold|Metal Color
           productCode: '77.723'
+    vallejo/80250:
+      name: Set of 8 paints Champions of the Realm 8 x 8 ml - WizKids
+      brand: vallejo
+      from: stated
+      members:
+        - ref: '80.034'
+          brand: vallejo
+          paint: Bone White|WizKids Premium Paints
+          productCode: '80.034'
+        - ref: '80.040'
+          brand: vallejo
+          paint: Leather Brown|WizKids Premium Paints
+          productCode: '80.040'
+        - ref: '80.042'
+          brand: vallejo
+          paint: Parasite Brown|WizKids Premium Paints
+          productCode: '80.042'
+        - ref: '80.054'
+          brand: vallejo
+          paint: Gunmetal|WizKids Premium Paints
+          productCode: '80.054'
+        - ref: '80.154'
+          brand: vallejo
+          paint: Heavy Sienna|WizKids Premium Paints
+          productCode: '80.154'
+        - ref: '80.203'
+          brand: vallejo
+          paint: Umber Wash|WizKids Premium Paints
+          productCode: '80.203'
+        - ref: '80.200'
+          brand: vallejo
+          paint: Sepia Wash|WizKids Premium Paints
+          productCode: '80.200'
+        - ref: '80.201'
+          brand: vallejo
+          paint: Black Wash|WizKids Premium Paints
+          productCode: '80.201'
+    vallejo/80251:
+      name: Set of 8 paints Dungeon Depths 8 x 8 ml - WizKids
+      brand: vallejo
+      from: stated
+      members:
+        - ref: '80.034'
+          brand: vallejo
+          paint: Bone White|WizKids Premium Paints
+          productCode: '80.034'
+        - ref: '80.132'
+          brand: vallejo
+          paint: Fresh Blood|WizKids Premium Paints
+          productCode: '80.132'
+        - ref: '80.153'
+          brand: vallejo
+          paint: Heavy Brown|WizKids Premium Paints
+          productCode: '80.153'
+        - ref: '80.133'
+          brand: vallejo
+          paint: Dried Blood|WizKids Premium Paints
+          productCode: '80.133'
+        - ref: '80.049'
+          brand: vallejo
+          paint: Stonewall Grey|WizKids Premium Paints
+          productCode: '80.049'
+        - ref: '80.144'
+          brand: vallejo
+          paint: Heavy Blue Grey|WizKids Premium Paints
+          productCode: '80.144'
+        - ref: '80.200'
+          brand: vallejo
+          paint: Sepia Wash|WizKids Premium Paints
+          productCode: '80.200'
+        - ref: '80.201'
+          brand: vallejo
+          paint: Black Wash|WizKids Premium Paints
+          productCode: '80.201'
+    vallejo/80252:
+      name: Set of 8 paints Protectors of Virtue 8 x 8 ml - WizKids
+      brand: vallejo
+      from: stated
+      members:
+        - ref: '80.101'
+          brand: vallejo
+          paint: Off-White|WizKids Premium Paints
+          productCode: '80.101'
+        - ref: '80.052'
+          brand: vallejo
+          paint: Silver|WizKids Premium Paints
+          productCode: '80.052'
+        - ref: '80.023'
+          brand: vallejo
+          paint: Electric Blue|WizKids Premium Paints
+          productCode: '80.023'
+        - ref: '80.056'
+          brand: vallejo
+          paint: Glorious Gold|WizKids Premium Paints
+          productCode: '80.056'
+        - ref: '80.044'
+          brand: vallejo
+          paint: Dark Fleshtone|WizKids Premium Paints
+          productCode: '80.044'
+        - ref: '80.200'
+          brand: vallejo
+          paint: Sepia Wash|WizKids Premium Paints
+          productCode: '80.200'
+        - ref: '80.207'
+          brand: vallejo
+          paint: Blue Wash|WizKids Premium Paints
+          productCode: '80.207'
+        - ref: '80.201'
+          brand: vallejo
+          paint: Black Wash|WizKids Premium Paints
+          productCode: '80.201'
+    vallejo/80253:
+      name: Set of 8 paints Shadow Warriors 8 x 8 ml - WizKids
+      brand: vallejo
+      from: stated
+      members:
+        - ref: '80.106'
+          brand: vallejo
+          paint: Scarlet Blood|WizKids Premium Paints
+          productCode: '80.106'
+        - ref: '80.141'
+          brand: vallejo
+          paint: Heavy Red|WizKids Premium Paints
+          productCode: '80.141'
+        - ref: '80.153'
+          brand: vallejo
+          paint: Heavy Brown|WizKids Premium Paints
+          productCode: '80.153'
+        - ref: '80.102'
+          brand: vallejo
+          paint: Steel Grey|WizKids Premium Paints
+          productCode: '80.102'
+        - ref: '80.054'
+          brand: vallejo
+          paint: Gunmetal|WizKids Premium Paints
+          productCode: '80.054'
+        - ref: '80.155'
+          brand: vallejo
+          paint: Heavy Charcoal|WizKids Premium Paints
+          productCode: '80.155'
+        - ref: '80.203'
+          brand: vallejo
+          paint: Umber Wash|WizKids Premium Paints
+          productCode: '80.203'
+        - ref: '80.201'
+          brand: vallejo
+          paint: Black Wash|WizKids Premium Paints
+          productCode: '80.201'
+    vallejo/80254:
+      name: Set of 8 paints Woodland Creatures 8 x 8 ml - WizKids
+      brand: vallejo
+      from: stated
+      members:
+        - ref: '80.101'
+          brand: vallejo
+          paint: Off-White|WizKids Premium Paints
+          productCode: '80.101'
+        - ref: '80.061'
+          brand: vallejo
+          paint: Khaki|WizKids Premium Paints
+          productCode: '80.061'
+        - ref: '80.037'
+          brand: vallejo
+          paint: Filthy Brown|WizKids Premium Paints
+          productCode: '80.037'
+        - ref: '80.042'
+          brand: vallejo
+          paint: Parasite Brown|WizKids Premium Paints
+          productCode: '80.042'
+        - ref: '80.043'
+          brand: vallejo
+          paint: Beasty Brown|WizKids Premium Paints
+          productCode: '80.043'
+        - ref: '80.154'
+          brand: vallejo
+          paint: Heavy Sienna|WizKids Premium Paints
+          productCode: '80.154'
+        - ref: '80.203'
+          brand: vallejo
+          paint: Umber Wash|WizKids Premium Paints
+          productCode: '80.203'
+        - ref: '80.201'
+          brand: vallejo
+          paint: Black Wash|WizKids Premium Paints
+          productCode: '80.201'
+    vallejo/80255:
+      name: Set of 8 paints Defenders of the Wild 8 x 8 ml - WizKids
+      brand: vallejo
+      from: stated
+      members:
+        - ref: '80.040'
+          brand: vallejo
+          paint: Leather Brown|WizKids Premium Paints
+          productCode: '80.040'
+        - ref: '80.045'
+          brand: vallejo
+          paint: Charred Brown|WizKids Premium Paints
+          productCode: '80.045'
+        - ref: '80.031'
+          brand: vallejo
+          paint: Camouflage Green|WizKids Premium Paints
+          productCode: '80.031'
+        - ref: '80.030'
+          brand: vallejo
+          paint: Goblin Green|WizKids Premium Paints
+          productCode: '80.030'
+        - ref: '80.146'
+          brand: vallejo
+          paint: Heavy Green|WizKids Premium Paints
+          productCode: '80.146'
+        - ref: '80.054'
+          brand: vallejo
+          paint: Gunmetal|WizKids Premium Paints
+          productCode: '80.054'
+        - ref: '80.200'
+          brand: vallejo
+          paint: Sepia Wash|WizKids Premium Paints
+          productCode: '80.200'
+        - ref: '80.201'
+          brand: vallejo
+          paint: Black Wash|WizKids Premium Paints
+          productCode: '80.201'
+    vallejo/80256:
+      name: Set of 8 paints Wood & Steel 8 x 8 ml - WizKids
+      brand: vallejo
+      from: stated
+      members:
+        - ref: '80.037'
+          brand: vallejo
+          paint: Filthy Brown|WizKids Premium Paints
+          productCode: '80.037'
+        - ref: '80.131'
+          brand: vallejo
+          paint: Rust|WizKids Premium Paints
+          productCode: '80.131'
+        - ref: '80.042'
+          brand: vallejo
+          paint: Parasite Brown|WizKids Premium Paints
+          productCode: '80.042'
+        - ref: '80.154'
+          brand: vallejo
+          paint: Heavy Sienna|WizKids Premium Paints
+          productCode: '80.154'
+        - ref: '80.136'
+          brand: vallejo
+          paint: Dry Rust|WizKids Premium Paints
+          productCode: '80.136'
+        - ref: '80.052'
+          brand: vallejo
+          paint: Silver|WizKids Premium Paints
+          productCode: '80.052'
+        - ref: '80.054'
+          brand: vallejo
+          paint: Gunmetal|WizKids Premium Paints
+          productCode: '80.054'
+        - ref: '80.201'
+          brand: vallejo
+          paint: Black Wash|WizKids Premium Paints
+          productCode: '80.201'
+    vallejo/80257:
+      name: Set of 8 paints Masters of the Arcane 8 x 8 ml - WizKids
+      brand: vallejo
+      from: stated
+      members:
+        - ref: '80.008'
+          brand: vallejo
+          paint: Orange Fire|WizKids Premium Paints
+          productCode: '80.008'
+        - ref: '80.106'
+          brand: vallejo
+          paint: Scarlet Blood|WizKids Premium Paints
+          productCode: '80.106'
+        - ref: '80.141'
+          brand: vallejo
+          paint: Heavy Red|WizKids Premium Paints
+          productCode: '80.141'
+        - ref: '80.056'
+          brand: vallejo
+          paint: Glorious Gold|WizKids Premium Paints
+          productCode: '80.056'
+        - ref: '80.023'
+          brand: vallejo
+          paint: Electric Blue|WizKids Premium Paints
+          productCode: '80.023'
+        - ref: '80.021'
+          brand: vallejo
+          paint: Magic Blue|WizKids Premium Paints
+          productCode: '80.021'
+        - ref: '80.143'
+          brand: vallejo
+          paint: Heavy Blue|WizKids Premium Paints
+          productCode: '80.143'
+        - ref: '80.201'
+          brand: vallejo
+          paint: Black Wash|WizKids Premium Paints
+          productCode: '80.201'
+    vallejo/80258:
+      name: Set of 8 paints Arcane Elements 8 x 8 ml - WizKids
+      brand: vallejo
+      from: stated
+      members:
+        - ref: '80.097'
+          brand: vallejo
+          paint: Pale Yellow|WizKids Premium Paints
+          productCode: '80.097'
+        - ref: '80.085'
+          brand: vallejo
+          paint: Yellow Ink|WizKids Premium Paints
+          productCode: '80.085'
+        - ref: '80.013'
+          brand: vallejo
+          paint: Squid Pink|WizKids Premium Paints
+          productCode: '80.013'
+        - ref: '80.086'
+          brand: vallejo
+          paint: Red Ink|WizKids Premium Paints
+          productCode: '80.086'
+        - ref: '80.089'
+          brand: vallejo
+          paint: Green Ink|WizKids Premium Paints
+          productCode: '80.089'
+        - ref: '80.023'
+          brand: vallejo
+          paint: Electric Blue|WizKids Premium Paints
+          productCode: '80.023'
+        - ref: '80.088'
+          brand: vallejo
+          paint: Blue Ink|WizKids Premium Paints
+          productCode: '80.088'
+        - ref: '80.087'
+          brand: vallejo
+          paint: Violet Ink|WizKids Premium Paints
+          productCode: '80.087'
+    vallejo/80259:
+      name: Set of 8 paints Fleshtones 8 x 8 ml - WizKids
+      brand: vallejo
+      from: stated
+      members:
+        - ref: '80.003'
+          brand: vallejo
+          paint: Pale Flesh|WizKids Premium Paints
+          productCode: '80.003'
+        - ref: '80.099'
+          brand: vallejo
+          paint: Cadmium Skin|WizKids Premium Paints
+          productCode: '80.099'
+        - ref: '80.140'
+          brand: vallejo
+          paint: Heavy Skin Tone|WizKids Premium Paints
+          productCode: '80.140'
+        - ref: '80.044'
+          brand: vallejo
+          paint: Dark Fleshtone|WizKids Premium Paints
+          productCode: '80.044'
+        - ref: '80.154'
+          brand: vallejo
+          paint: Heavy Sienna|WizKids Premium Paints
+          productCode: '80.154'
+        - ref: '80.042'
+          brand: vallejo
+          paint: Parasite Brown|WizKids Premium Paints
+          productCode: '80.042'
+        - ref: '80.204'
+          brand: vallejo
+          paint: Flesh Wash|WizKids Premium Paints
+          productCode: '80.204'
+        - ref: '80.201'
+          brand: vallejo
+          paint: Black Wash|WizKids Premium Paints
+          productCode: '80.201'
     vallejo/80260:
       name: 40-Paint Case for Wizkids Miniatures - Basic Level
       brand: vallejo
       from: description
-      unresolved:
+      members:
         - ref: '80.001'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Dead White|WizKids Premium Paints
+          productCode: '80.001'
         - ref: '80.101'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Off-White|WizKids Premium Paints
+          productCode: '80.101'
         - ref: '80.034'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Bone White|WizKids Premium Paints
+          productCode: '80.034'
         - ref: '80.097'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Pale Yellow|WizKids Premium Paints
+          productCode: '80.097'
         - ref: '80.007'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Gold Yellow|WizKids Premium Paints
+          productCode: '80.007'
         - ref: '80.003'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Pale Flesh|WizKids Premium Paints
+          productCode: '80.003'
         - ref: '80.099'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Cadmium Skin|WizKids Premium Paints
+          productCode: '80.099'
         - ref: '80.008'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Orange Fire|WizKids Premium Paints
+          productCode: '80.008'
         - ref: '80.013'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Squid Pink|WizKids Premium Paints
+          productCode: '80.013'
         - ref: '80.014'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Warlord Purple|WizKids Premium Paints
+          productCode: '80.014'
         - ref: '80.106'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Scarlet Blood|WizKids Premium Paints
+          productCode: '80.106'
         - ref: '80.141'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Heavy Red|WizKids Premium Paints
+          productCode: '80.141'
         - ref: '80.140'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Heavy Skin Tone|WizKids Premium Paints
+          productCode: '80.140'
         - ref: '80.153'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Heavy Brown|WizKids Premium Paints
+          productCode: '80.153'
         - ref: '80.040'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Leather Brown|WizKids Premium Paints
+          productCode: '80.040'
         - ref: '80.037'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Filthy Brown|WizKids Premium Paints
+          productCode: '80.037'
         - ref: '80.056'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Glorious Gold|WizKids Premium Paints
+          productCode: '80.056'
         - ref: '80.042'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Parasite Brown|WizKids Premium Paints
+          productCode: '80.042'
         - ref: '80.154'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Heavy Sienna|WizKids Premium Paints
+          productCode: '80.154'
         - ref: '80.061'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Khaki|WizKids Premium Paints
+          productCode: '80.061'
         - ref: '80.033'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Livery Green|WizKids Premium Paints
+          productCode: '80.033'
         - ref: '80.032'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Scorpy Green|WizKids Premium Paints
+          productCode: '80.032'
         - ref: '80.030'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Goblin Green|WizKids Premium Paints
+          productCode: '80.030'
         - ref: '80.146'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Heavy Green|WizKids Premium Paints
+          productCode: '80.146'
         - ref: '80.095'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Glacier Blue|WizKids Premium Paints
+          productCode: '80.095'
         - ref: '80.023'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Electric Blue|WizKids Premium Paints
+          productCode: '80.023'
         - ref: '80.021'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Magic Blue|WizKids Premium Paints
+          productCode: '80.021'
         - ref: '80.143'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Heavy Blue|WizKids Premium Paints
+          productCode: '80.143'
         - ref: '80.047'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Wolf Grey|WizKids Premium Paints
+          productCode: '80.047'
         - ref: '80.048'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Sombre Grey|WizKids Premium Paints
+          productCode: '80.048'
         - ref: '80.054'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Gunmetal|WizKids Premium Paints
+          productCode: '80.054'
         - ref: '80.142'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Heavy Violet|WizKids Premium Paints
+          productCode: '80.142'
         - ref: '80.051'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Black|WizKids Premium Paints
+          productCode: '80.051'
         - ref: '80.204'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Flesh Wash|WizKids Premium Paints
+          productCode: '80.204'
         - ref: '80.206'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Red Wash|WizKids Premium Paints
+          productCode: '80.206'
         - ref: '80.203'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Umber Wash|WizKids Premium Paints
+          productCode: '80.203'
         - ref: '80.200'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Sepia Wash|WizKids Premium Paints
+          productCode: '80.200'
         - ref: '80.205'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Green Wash|WizKids Premium Paints
+          productCode: '80.205'
         - ref: '80.207'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Blue Wash|WizKids Premium Paints
+          productCode: '80.207'
         - ref: '80.201'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Black Wash|WizKids Premium Paints
+          productCode: '80.201'
     vallejo/80261:
       name: 40-Paint Case for Wizkids Miniatures – Advanced Level
       brand: vallejo
       from: description
-      unresolved:
+      members:
         - ref: '80.130'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Rotten White|WizKids Premium Paints
+          productCode: '80.130'
         - ref: '80.055'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Polished Gold|WizKids Premium Paints
+          productCode: '80.055'
         - ref: '80.150'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Heavy Ochre|WizKids Premium Paints
+          productCode: '80.150'
         - ref: '80.100'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Rosy Flesh|WizKids Premium Paints
+          productCode: '80.100'
         - ref: '80.041'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Dwarf Skin|WizKids Premium Paints
+          productCode: '80.041'
         - ref: '80.066'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Tan|WizKids Premium Paints
+          productCode: '80.066'
         - ref: '80.131'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Rust|WizKids Premium Paints
+          productCode: '80.131'
         - ref: '80.132'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Fresh Blood|WizKids Premium Paints
+          productCode: '80.132'
         - ref: '80.057'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Bright Bronze|WizKids Premium Paints
+          productCode: '80.057'
         - ref: '80.043'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Beasty Brown|WizKids Premium Paints
+          productCode: '80.043'
         - ref: '80.059'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Hammered Copper|WizKids Premium Paints
+          productCode: '80.059'
         - ref: '80.044'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Dark Fleshtone|WizKids Premium Paints
+          productCode: '80.044'
         - ref: '80.133'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Dried Blood|WizKids Premium Paints
+          productCode: '80.133'
         - ref: '80.060'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Tinny Tin|WizKids Premium Paints
+          productCode: '80.060'
         - ref: '80.045'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Charred Brown|WizKids Premium Paints
+          productCode: '80.045'
         - ref: '80.035'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Dead Flesh|WizKids Premium Paints
+          productCode: '80.035'
         - ref: '80.031'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Camouflage Green|WizKids Premium Paints
+          productCode: '80.031'
         - ref: '80.134'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Vomit|WizKids Premium Paints
+          productCode: '80.134'
         - ref: '80.067'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Cayman Green|WizKids Premium Paints
+          productCode: '80.067'
         - ref: '80.136'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Dry Rust|WizKids Premium Paints
+          productCode: '80.136'
         - ref: '80.135'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Verdigris|WizKids Premium Paints
+          productCode: '80.135'
         - ref: '80.024'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Turquoise|WizKids Premium Paints
+          productCode: '80.024'
         - ref: '80.102'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Steel Grey|WizKids Premium Paints
+          productCode: '80.102'
         - ref: '80.019'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Night Blue|WizKids Premium Paints
+          productCode: '80.019'
         - ref: '80.052'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Silver|WizKids Premium Paints
+          productCode: '80.052'
         - ref: '80.049'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Stonewall Grey|WizKids Premium Paints
+          productCode: '80.049'
         - ref: '80.144'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Heavy Blue Grey|WizKids Premium Paints
+          productCode: '80.144'
         - ref: '80.050'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Cold Grey|WizKids Premium Paints
+          productCode: '80.050'
         - ref: '80.053'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Chainmail Silver|WizKids Premium Paints
+          productCode: '80.053'
         - ref: '80.155'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Heavy Charcoal|WizKids Premium Paints
+          productCode: '80.155'
         - ref: '80.015'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Hexed Lichen|WizKids Premium Paints
+          productCode: '80.015'
         - ref: '80.085'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Yellow Ink|WizKids Premium Paints
+          productCode: '80.085'
         - ref: '80.086'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Red Ink|WizKids Premium Paints
+          productCode: '80.086'
         - ref: '80.087'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Violet Ink|WizKids Premium Paints
+          productCode: '80.087'
         - ref: '80.088'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Blue Ink|WizKids Premium Paints
+          productCode: '80.088'
         - ref: '80.089'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Green Ink|WizKids Premium Paints
+          productCode: '80.089'
         - ref: '80.090'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Black Green Ink|WizKids Premium Paints
+          productCode: '80.090'
         - ref: '80.092'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Brown Ink|WizKids Premium Paints
+          productCode: '80.092'
         - ref: '80.510'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Gloss Varnish|WizKids Premium Paints
+          productCode: '80.510'
         - ref: '80.520'
-          reason: 'no paint in brand(s) ''vallejo'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: vallejo
+          paint: Matt Varnish|WizKids Premium Paints
+          productCode: '80.520'

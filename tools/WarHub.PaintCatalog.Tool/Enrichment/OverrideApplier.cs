@@ -396,6 +396,8 @@ public static class OverrideApplier
                 SoldSeparately = addition.SoldSeparately,
                 VolumeMl = addition.VolumeMl,
                 Packaging = Blank(addition.Packaging),
+                Status = Blank(addition.Status),
+                IsDiscontinued = PaintRecordMapper.CountsAsDiscontinued(addition.Status),
             });
         }
 
@@ -567,6 +569,8 @@ public record PaintAddition
     /// <summary>The bottle's own size, where the range is also sold in another (<see cref="Configuration.VolumeTable"/>).</summary>
     public int? VolumeMl { get; init; }
     public string? Packaging { get; init; }
+    /// <inheritdoc cref="HarvestApplier.HarvestEntry.Status"/>
+    public string? Status { get; init; }
     /// <summary>Provenance for the human reader; not consumed by the pipeline.</summary>
     public string? Source { get; init; }
     public string? SourceUrl { get; init; }

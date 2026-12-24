@@ -18,6 +18,163 @@
 # maintainer moving a product between systems is exactly the thing overrides.yaml is for.
 retract: []
 products:
+  # Thirteen Vallejo boxes whose contents its shop does not list. Its catalogue of 2026 does, by code
+  # (old.acrylicosvallejo.com/wp-content/uploads/2025/10/Catalogo_2026-R02.pdf, page beside each).
+  vallejo/70199:  # page 25
+    contentsFrom: stated
+    contents:
+    - code: '70.790'
+    - code: '70.791'
+    - code: '70.792'
+    - code: '70.797'
+  vallejo/71191:  # page 32
+    contentsFrom: stated
+    contents:
+    - code: '71.001'
+    - code: '71.014'
+    - code: '71.019'
+    - code: '71.028'
+    - code: '71.037'
+    - code: '71.039'
+    - code: '71.049'
+    - code: '71.057'
+    - code: '70.522'
+    - code: '71.062'
+    - code: '71.069'
+    - code: '71.076'
+    - code: '71.078'
+    - code: '71.080'
+    - code: '71.084'
+    - code: '71.090'
+  vallejo/71192:  # page 32
+    contentsFrom: stated
+    contents:
+    - code: '71.001'
+    - code: '71.002'
+    - code: '71.004'
+    - code: '71.006'
+    - code: '71.007'
+    - code: '71.010'
+    - code: '71.027'
+    - code: '71.029'
+    - code: '71.036'
+    - code: '71.042'
+    - code: '71.050'
+    - code: '71.057'
+    - code: '70.510'
+    - code: '71.072'
+    - code: '71.073'
+    - code: '71.085'
+  vallejo/80250:  # page 60
+    contentsFrom: stated
+    contents:
+    - code: '80.034'
+    - code: '80.040'
+    - code: '80.042'
+    - code: '80.054'
+    - code: '80.154'
+    - code: '80.203'
+    - code: '80.200'
+    - code: '80.201'
+  vallejo/80251:  # page 60
+    contentsFrom: stated
+    contents:
+    - code: '80.034'
+    - code: '80.132'
+    - code: '80.153'
+    - code: '80.133'
+    - code: '80.049'
+    - code: '80.144'
+    - code: '80.200'
+    - code: '80.201'
+  vallejo/80252:  # page 61
+    contentsFrom: stated
+    contents:
+    - code: '80.101'
+    - code: '80.052'
+    - code: '80.023'
+    - code: '80.056'
+    - code: '80.044'
+    - code: '80.200'
+    - code: '80.207'
+    - code: '80.201'
+  vallejo/80253:  # page 61
+    contentsFrom: stated
+    contents:
+    - code: '80.106'
+    - code: '80.141'
+    - code: '80.153'
+    - code: '80.102'
+    - code: '80.054'
+    - code: '80.155'
+    - code: '80.203'
+    - code: '80.201'
+  vallejo/80254:  # page 61
+    contentsFrom: stated
+    contents:
+    - code: '80.101'
+    - code: '80.061'
+    - code: '80.037'
+    - code: '80.042'
+    - code: '80.043'
+    - code: '80.154'
+    - code: '80.203'
+    - code: '80.201'
+  vallejo/80255:  # page 61
+    contentsFrom: stated
+    contents:
+    - code: '80.040'
+    - code: '80.045'
+    - code: '80.031'
+    - code: '80.030'
+    - code: '80.146'
+    - code: '80.054'
+    - code: '80.200'
+    - code: '80.201'
+  vallejo/80256:  # page 61
+    contentsFrom: stated
+    contents:
+    - code: '80.037'
+    - code: '80.131'
+    - code: '80.042'
+    - code: '80.154'
+    - code: '80.136'
+    - code: '80.052'
+    - code: '80.054'
+    - code: '80.201'
+  vallejo/80257:  # page 61
+    contentsFrom: stated
+    contents:
+    - code: '80.008'
+    - code: '80.106'
+    - code: '80.141'
+    - code: '80.056'
+    - code: '80.023'
+    - code: '80.021'
+    - code: '80.143'
+    - code: '80.201'
+  vallejo/80258:  # page 61
+    contentsFrom: stated
+    contents:
+    - code: '80.097'
+    - code: '80.085'
+    - code: '80.013'
+    - code: '80.086'
+    - code: '80.089'
+    - code: '80.023'
+    - code: '80.088'
+    - code: '80.087'
+  vallejo/80259:  # page 61
+    contentsFrom: stated
+    contents:
+    - code: '80.003'
+    - code: '80.099'
+    - code: '80.140'
+    - code: '80.044'
+    - code: '80.154'
+    - code: '80.042'
+    - code: '80.204'
+    - code: '80.201'
   # Turbo Dork's shop states no barcode for its two older starter sets, and turns two digits of the mixing
   # sticks' around (850025885854 fails its own check digit). Millennium Games lists all three
   # (shop.millenniumgames.com, 2026-12-23), and each ends in the last four digits of the maker's number,

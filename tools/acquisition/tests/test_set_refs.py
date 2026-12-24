@@ -308,6 +308,7 @@ def test_a_late_sub_header_does_not_swallow_the_contents_above_it() -> None:
      {"code": "1761", "name": "Pigments - DARK RED OXIDE", "quantity": 1}),
     # Vallejo, 2026-12-23.
     ("72.098 Elven Flesh", {"code": "72.098", "name": "Elven Flesh"}),
+    ("72.8401 Templar White", {"code": "72.8401", "name": "Templar White"}),  # misprinted, for set-refs.yaml to correct
 ])
 def test_a_listed_line_is_read_in_every_shape_the_shops_print(line: str, item: dict) -> None:
     assert contents_from_lines([line, line]) == [item, item]

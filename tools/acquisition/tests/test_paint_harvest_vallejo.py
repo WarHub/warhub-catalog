@@ -1,5 +1,5 @@
 # tools/acquisition/tests/test_paint_harvest_vallejo.py
-"""Vallejo's two sources in scripts/gen_paint_harvest.py: the former site, and its shop.
+"""Vallejo's sources in scripts/gen_paint_harvest.py: the former site, its shop, and its catalogue.
 
 The rows are trimmed from the committed evidence of 2026-12-23.
 """
@@ -27,6 +27,7 @@ def _load():
 harvest = _load()
 SHOP = "https://vallejocolors.com/en/products/"
 PICTURES = "https://cdn.shopify.com/s/files/1/files/"
+CATALOGUE = "https://old.acrylicosvallejo.com/catalogue.pdf"
 
 
 def former(name: str, sku: str, shelf: str) -> dict:
@@ -43,17 +44,20 @@ def shop(title: str, sku: str, *shelves: str, sizes: tuple[str, ...] = (), pictu
 @pytest.fixture
 def bridge(monkeypatch, tmp_path: Path):
     """`bridge_vallejo` over the given rows and archived paints."""
-    for name in ("EVIDENCE_DIR", "BRANDS_DIR", "OUT_DIR"):
+    for name in ("EVIDENCE_DIR", "BRANDS_DIR", "OUT_DIR", "LISTS_DIR"):
         (tmp_path / name).mkdir()
         monkeypatch.setattr(harvest, name, tmp_path / name)
 
-    def run(former_rows: list[dict], shop_rows: list[dict], paints: list[tuple[str, str, str]] = ()):
+    def run(former_rows: list[dict], shop_rows: list[dict], paints: list[tuple[str, str, str]] = (), maker_list: dict | None = None):
         for source, rows in (("mfr-vallejo", former_rows), ("mfr-vallejo-shop", shop_rows)):
             folder = tmp_path / "EVIDENCE_DIR" / source
             folder.mkdir(exist_ok=True)
             (folder / "observations.jsonl").write_text("\n".join(map(json.dumps, rows)), encoding="utf-8")
         (tmp_path / "BRANDS_DIR/vallejo.yaml").write_text(json.dumps({"paints": [
-            {"name": n, "productCode": c, "details": {"set": s}} for n, s, c in paints]}), encoding="utf-8")
+            {"id": f"vallejo/{c}", "name": n, "productCode": c, "details": {"set": s}} for n, s, c in paints]}), encoding="utf-8")
+        if maker_list:
+            text = json.dumps({"vallejo": {"lists": [{"id": "catalogue", "url": CATALOGUE}], **maker_list}})
+            (tmp_path / "LISTS_DIR/vallejo.yaml").write_text(text, encoding="utf-8")
         return harvest.bridge_vallejo()
 
     return run
@@ -102,6 +106,62 @@ def test_what_the_archive_lacks_is_added_and_the_rest_refused_with_a_reason(brid
         "Studio 58 ml": "artists' line, no miniature paint",
         "Everything for skin": "bundle of products sold on their own, without a code",
     }
+
+
+def test_a_paint_with_another_code_is_another_paint_whatever_its_name(bridge) -> None:
+    out = bridge([], [shop("Dark Green 18 ml - Game Air", "76028", "game-air", sizes=("18 ml",))],
+                 [("Dark Green", "Game Air", "72.728")])
+    assert not out.enrich
+    assert [(a["name"], a["set"], a["productCode"]) for a in out.additions] == [("Dark Green", "Game Air", "76.028")]
+
+
+def test_the_catalogue_adds_what_only_a_set_holds(bridge) -> None:
+    wizkids = {"set": "WizKids Premium Paints", "volumeMl": 8, "container": "dropper", "soldSeparately": False,
+               "paints": {"80.052": {"name": "Silver", "metallic": True}}}
+    assert bridge([], [], maker_list={"ranges": [wizkids]}).additions == [
+        {"name": "Silver", "set": "WizKids Premium Paints", "productCode": "80.052", "metallic": True, "volumeMl": 8,
+         "container": "dropper", "soldSeparately": False, "sourceUrl": CATALOGUE, "source": "vallejo-catalogue"}]
+
+
+def test_a_listed_paint_the_shop_sells_is_described_by_the_shop(bridge) -> None:
+    varnishes = {"set": "Auxiliaries", "volumeMl": 60, "container": "bottle", "paints": {"26.517": {"name": "Gloss Varnish 60 ml"}}}
+    out = bridge([], [shop("Gloss Varnish", "26517", sizes=("60 ml",))], maker_list={"ranges": [varnishes]})
+    [added] = out.additions
+    assert (added["name"], added["set"], added["volumeMl"]) == ("Gloss Varnish 60 ml", "Auxiliaries", 60)
+    assert added["source"] == "mfr-vallejo-shop" and added["priceEur"] == 2.95 and added["imageUrl"] == PICTURES + "26517.jpg"
+
+
+def test_the_catalogue_gives_a_page_without_a_code_its_code(bridge) -> None:
+    row = {**former("Light Green", "", "model-air-en"), "url": "https://acrylicosvallejo.com/en/product/light-green/"}
+    other = {**former("Bundle", "", "model-air-en"), "url": "https://acrylicosvallejo.com/en/product/bundle/"}
+    gone = {"set": "Model Air", "volumeMl": 17, "status": "suspected-discontinued",
+            "paints": {"71.403": {"name": "Light Green", "page": "light-green"}}}
+    out = bridge([row, other], [], maker_list={"ranges": [gone]})
+    assert [(a["productCode"], a["status"], a["sourceUrl"], a["source"]) for a in out.additions] == [
+        ("71.403", "suspected-discontinued", row["url"], "mfr-vallejo")]
+    assert [(c["name"], c["reason"]) for c in out.candidates] == [("Bundle", "no catalog code on product slug")]
+
+
+def test_what_the_catalogue_no_longer_has_is_suspected_gone_unless_the_shop_sells_it(bridge) -> None:
+    out = bridge(
+        [],
+        [shop("Black 60 ml", "73602", "primers", sizes=("60 ml",))],
+        [("Yellow", "Panzer Aces", "70.301"), ("Black 60 ml", "Surface Primer", "73.602"), ("Grey 60 ml", "Surface Primer", "73.601"),
+         ("White 60 ml", "Surface Primer", "73.600")],
+        {"absent": ["Panzer Aces"], "absentPaints": {"Surface Primer": ["73.601", "73.602"]}})
+    assert {key: entry.get("status") for key, entry in out.enrich.items()} == {
+        "Yellow|Panzer Aces": "suspected-discontinued",
+        "Grey 60 ml|Surface Primer": "suspected-discontinued",
+        "Black 60 ml|Surface Primer": None,
+    }
+
+
+def test_an_old_game_air_paint_points_to_the_new_one(bridge) -> None:
+    out = bridge([], [shop("Dark Green", "76028", "game-air", sizes=("18 ml",))],
+                 [("Dark Green", "Game Air", "72.728"), ("Dark Green", "Game Air", "76.028")],
+                 {"absentPaints": {"Game Air": ["72.728"]}, "replaces": {"76.028": "72.728"}})
+    old = out.enrich["Dark Green|Game Air|72.728"]
+    assert (old["status"], old["supersededBy"]) == ("suspected-discontinued", "vallejo/76.028")
 
 
 @pytest.mark.parametrize(("row", "set_name", "expected"), [

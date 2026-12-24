@@ -165,8 +165,8 @@ def contents_from_description(description: str | None) -> list[dict] | None:
 #   "1x ref. 1761 Pigments 30ml - DARK RED OXIDE 30ml"
 #   "72.098 Elven Flesh"                                Vallejo
 _COUNT = re.compile(r"^(\d{1,2})\s?[xX×]\s*(?=\D|\d{3}|\d[A-Za-z])")
-_CODE_FIRST = re.compile(r"^(?:ref\.?\s*)?(\d{2}\.\d{3}|\d{3,5})(?![\d.])\s*[-–—:]?\s*(?=\D)", re.I)
-_CODE_LAST = re.compile(r"\s(\d{2}\.\d{3}|\d{3,5})$")
+_CODE_FIRST = re.compile(r"^(?:ref\.?\s*)?(\d{2}\.\d{3,4}|\d{3,5})(?![\d.])\s*[-–—:]?\s*(?=\D)", re.I)
+_CODE_LAST = re.compile(r"\s(\d{2}\.\d{3,4}|\d{3,5})$")
 _SIZE = re.compile(r"\s*\b\d+(?:[.,]\d+)?\s?(?:ml|g)\b\.?", re.I)
 # "Contains 6x 17ml.", "8 x 18 ml/0.6 fl oz Game Color", "Content: 8 bottles of 17 ml each": how many of
 # what size, which is a statement about the whole box. "Ref. 26.235" under a warning is no item either.
