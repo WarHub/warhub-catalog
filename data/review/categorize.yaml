@@ -1,36 +1,36 @@
 summary:
-  products: 29720
-  undecided: 1954
+  products: 29690
+  undecided: 1931
   byBasis:
-    code: 8343
-    lexicon: 737
-    mapped: 17153
+    code: 8338
+    lexicon: 736
+    mapped: 17152
     override: 12
     paint-barcode: 16
     stated: 1505
-    unknown: 1954
-  decidedThisRun: 26249
+    unknown: 1931
+  decidedThisRun: 26242
   gameSystemsByBasis:
-    classified: 983
-    code: 5119
-    mapped: 2989
+    classified: 989
+    code: 5117
+    mapped: 2988
     not-applicable: 7830
     override: 113
     setting: 1177
     stated: 9409
-    unknown: 2100
+    unknown: 2067
   settingsByBasis:
     code: 1068
-    derived: 18607
+    derived: 18611
     mapped: 11
     not-applicable: 7901
     override: 3
-    unknown: 2130
+    unknown: 2096
   rolesByBasis:
     code: 92
     lexicon: 109
     mapped: 1452
-    none: 22956
+    none: 22926
     override: 3
     paint-archive: 2016
     stated: 118
@@ -197,6 +197,9 @@ deadClauses:
   - warlord-games code~^11\d{7}$
   - warlord-games code~^21\d{7}$
 unmapped:
+  legacy-catalog:
+    - value: listedAs=discontinued
+      wouldDecide: 92
   mfr-gw-trade:
     - value: sheets=Code Changes
       wouldDecide: 1
@@ -205,6 +208,8 @@ unmapped:
     - value: sheets=Insertions
       wouldDecide: 1
   mfr-manticgames:
+    - value: listedAs=discontinued
+      wouldDecide: 207
     - value: categories=kings-of-war
       wouldDecide: 36
     - value: categories=deadzone
@@ -282,8 +287,6 @@ unmapped:
     - value: categories=4th-edition-launch
       wouldDecide: 4
     - value: categories=enforcers
-      wouldDecide: 4
-    - value: categories=expansions-armada
       wouldDecide: 4
   mfr-para-bellum:
     - value: categories=conquest
@@ -476,11 +479,11 @@ unmapped:
       wouldDecide: 1
   ret-gamenerdz:
     - value: breadcrumbs=Home
-      wouldDecide: 154
+      wouldDecide: 153
     - value: breadcrumbs=Miniatures
-      wouldDecide: 144
+      wouldDecide: 143
     - value: breadcrumbs=Infinity
-      wouldDecide: 52
+      wouldDecide: 51
     - value: breadcrumbs=Games Workshop
       wouldDecide: 39
     - value: breadcrumbs=Warhammer Age of Sigmar
@@ -523,8 +526,6 @@ unmapped:
       wouldDecide: 2
     - value: breadcrumbs=Warmachine
       wouldDecide: 2
-    - value: breadcrumbs=Yu Jing
-      wouldDecide: 2
     - value: breadcrumbs=Aristeia!
       wouldDecide: 1
     - value: breadcrumbs=Aristeia! AGL (Aristiea! Global League) - Bixie Edition
@@ -555,6 +556,8 @@ unmapped:
       wouldDecide: 1
     - value: 'breadcrumbs=Infinity ITS Book Season 9: Treason'
       wouldDecide: 1
+    - value: 'breadcrumbs=Infinity: ''Decontaminated'' Tokens (6)'
+      wouldDecide: 1
   ret-radaddel:
     - value: tags=Gamers Grass
       wouldDecide: 273
@@ -569,9 +572,9 @@ unmapped:
     - value: vendor=Games Workshop
       wouldDecide: 65
     - value: tags=Atomic Mass Games
-      wouldDecide: 53
+      wouldDecide: 51
     - value: vendor=Atomic Mass Games
-      wouldDecide: 53
+      wouldDecide: 51
     - value: tags=Warlord Games
       wouldDecide: 46
     - value: vendor=Warlord Games
@@ -606,12 +609,12 @@ unmapped:
       wouldDecide: 17
     - value: tags=Basing & Pigments
       wouldDecide: 17
-    - value: tags=Galaktische Republik SWL
-      wouldDecide: 17
     - value: tags=WÜRFEL
       wouldDecide: 17
     - value: tags=6mm Grass Tuft
       wouldDecide: 16
+    - value: tags=Galaktische Republik SWL
+      wouldDecide: 15
     - value: tags=4-5mm Grass Tufts
       wouldDecide: 14
     - value: tags=6MM GRASS TUFTS*
@@ -648,13 +651,13 @@ unmapped:
     - value: tags=Gamers Grass
       wouldDecide: 54
     - value: vendor=GW-LOCAL
-      wouldDecide: 38
+      wouldDecide: 37
     - value: tags=Bases
       wouldDecide: 30
     - value: vendor=GW-OOP
       wouldDecide: 26
     - value: tags=Amazon
-      wouldDecide: 19
+      wouldDecide: 18
     - value: tags=Dwarves
       wouldDecide: 12
     - value: tags=Basing Materials
@@ -687,8 +690,6 @@ unmapped:
       wouldDecide: 6
     - value: vendor=Warlord Games
       wouldDecide: 6
-    - value: tags=Orks
-      wouldDecide: 5
     - value: productType=Tabletop Games & Accessories
       wouldDecide: 4
     - value: productType=Toys & Hobbies:Games:Miniatures, War Games:Terrain & Scenery
@@ -698,6 +699,8 @@ unmapped:
     - value: tags=40k Terrain
       wouldDecide: 4
     - value: tags=Not Sorted
+      wouldDecide: 4
+    - value: tags=Orks
       wouldDecide: 4
     - value: tags=Warhammer Lord of the Rings
       wouldDecide: 4

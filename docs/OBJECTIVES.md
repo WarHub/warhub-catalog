@@ -41,11 +41,13 @@ source's provenance, never from the fact of overlap.
 **5. Evidence is the truth; the catalog is derived.** A source's claim stays that source's claim.
 Conflicts and refusals are recorded, never guessed — a number that hides what it could not decide
 is worse than one that admits it. No published field has a fallback behind it: where nothing was
-asserted the record carries no value, and its basis says which of those two happened. GW's own
-evidence (its trade register, trade sheets and storefront) decides a GW paint's status, and
-`statusBasis` names which; a maintainer who overrules it is recorded as `override`.
+asserted the record carries no value, and its basis says which of those two happened. The maker's
+own word decides a status, never a shop that still has stock. GW's own evidence (its trade
+register, trade sheets and storefront) decides a GW paint's, and `statusBasis` names which; a
+maintainer who overrules it is recorded as `override`.
 — `README.md` "Pipeline"; `tools/acquisition/scripts/gen_set_contents.py`;
-`CanonicalProduct.categoryBasis` and the `categorize` stage that shrinks it; `_status` in
+`CanonicalProduct.categoryBasis` and the `categorize` stage that shrinks it; `_lifecycle` in
+`tools/acquisition/src/warhub_acquisition/resolve/attributes.py`; `_status` in
 `tools/acquisition/scripts/gen_gw_paint_roster.py`, and `Roster/UncoveredRecords.cs` and
 `Reconcile/PaintRecordMapper.cs` in the paint tool
 

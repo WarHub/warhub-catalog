@@ -67,7 +67,10 @@
           "enum": ["colour", "primer", "varnish", "medium", "cleaner", "texture", "pigment", "applicator", "tool", "basing", "build"],
           "description": "What a hobby supply is FOR (data/catalog/taxonomy/categories.yaml, axis 3). Present only on `paint` and `hobby-auxiliary` records that are not sets; a set's members carry their own roles through set-contents.json."
         },
-        "status": { "type": "string" },
+        "status": {
+          "type": "string",
+          "description": "`current`: on sale. `suspected-discontinued`: absent from the manufacturer's own store but never stated withdrawn, or gone from every shop that had it. `discontinued`: withdrawn, by the manufacturer's own word or known from archives only. A withdrawn product can still be in stock: see `availability`."
+        },
         "availability": { "type": "string" },
         "quantity": { "type": "integer", "minimum": 1 },
         "volumeMl": { "type": "integer", "minimum": 1 },

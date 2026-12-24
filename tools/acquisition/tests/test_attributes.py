@@ -53,6 +53,35 @@ def test_lifecycle_suspected_when_all_live_sources_miss() -> None:
     assert product.availability == "unknown"
 
 
+SAID = {"listedAs": "discontinued"}
+
+
+@pytest.mark.parametrize(("members", "status"), [
+    # The maker's word, in its register or its title, outlives a reseller's stock and its own.
+    ([obs("mfr-gw:a", archived=True), obs("ret-a:b", availability="in_stock")], "discontinued"),
+    ([obs("mfr-gw:a", hints=SAID, availability="in_stock"), obs("ret-a:b")], "discontinued"),
+    # Until it lists the product again: withdrawn from trade sale, still in its own shop.
+    ([obs("mfr-gw:a", archived=True), obs("mfr-gw:b")], "current"),
+    ([obs("mfr-gw:a", hints=SAID), obs("mfr-gw:b", missStreak=3)], "discontinued"),
+    # The frozen import copied the maker's title. It counts while the maker's shop says nothing.
+    ([obs("legacy-catalog:a", hints={"status": "current", **SAID}), obs("ret-a:b")], "discontinued"),
+    ([obs("legacy-catalog:a", hints={"status": "current", **SAID}), obs("mfr-gw:b")], "current"),
+    # Gone from the maker's shop, and nobody has said why.
+    ([obs("mfr-gw:a", missStreak=3), obs("ret-a:b")], "suspected-discontinued"),
+    # A reseller's word is about its own shelf.
+    ([obs("ret-a:b", hints=SAID)], "suspected-discontinued"),
+    ([obs("ret-a:b", hints=SAID), obs("ret-a:c")], "current"),
+    ([obs("ret-a:b", hints=SAID), obs("mfr-gw:a")], "current"),
+])
+def test_the_makers_word_decides_the_status(members: list[Observation], status: str) -> None:
+    assert resolve_attributes("e", members, KINDS, NO_EAN, None).status == status
+
+
+def test_a_listing_that_says_discontinued_still_says_what_is_in_stock() -> None:
+    product = resolve_attributes("e", [obs("ret-a:b", hints=SAID, availability="out_of_stock")], KINDS, NO_EAN, None)
+    assert (product.status, product.availability) == ("suspected-discontinued", "out_of_stock")
+
+
 def test_lifecycle_discontinued_when_archive_only() -> None:
     product = resolve_attributes("e", [obs("arc-x:a", archived=True)], KINDS, NO_EAN, None)
     assert product.status == "discontinued"
