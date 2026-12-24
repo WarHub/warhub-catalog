@@ -52,8 +52,7 @@ class Catalog:
         # answers "yes" unconditionally. A refusal branch built on it would be decorative.
         #
         # Across the brand files, a small number of product codes are carried by more than one
-        # paint -- today they sit in coat-darmes, mission-models (`MMP-096`) and vallejo
-        # (`72.483`). reaper carries none, so for the oldest set-contents brand this branch is
+        # paint -- today they sit in coat-darmes and vallejo (`72.483`). reaper carries none, so for the oldest set-contents brand this branch is
         # provably dead. IT IS DEAD BY MEASUREMENT, NOT BY CONSTRUCTION, which is the whole reason
         # the branch exists: the population moves. It was an order of magnitude larger when this
         # was written (ak-real-color and ak-interactive held most of it) and shrank when AK's

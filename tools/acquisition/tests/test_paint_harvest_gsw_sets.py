@@ -348,10 +348,12 @@ def test_every_displaced_barcode_is_retracted_or_listed() -> None:
     minted = {f"{r['name']}|{(r.get('details') or {}).get('set') or ''}|"
               f"{r.get('productCode') or ''}".lower() for r in records}
 
+    corrected = _yaml(OVERRIDES).get("green-stuff-world") or {}
     unanswered = []
     for addition in _committed().get("additions") or []:
         ean = str(addition.get("ean") or "")
-        skip_key = (f"{addition.get('name')}|{addition.get('set')}|"
+        fixed = corrected.get(f"{addition.get('name')}|{addition.get('set')}") or {}
+        skip_key = (f"{fixed.get('name', addition.get('name'))}|{fixed.get('set', addition.get('set'))}|"
                     f"{addition.get('productCode') or ''}").lower()
         if skip_key in minted:
             continue  # the ratchet re-emitting a record it already minted -- same record

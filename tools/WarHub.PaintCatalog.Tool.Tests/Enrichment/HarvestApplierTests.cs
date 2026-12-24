@@ -284,4 +284,31 @@ public class HarvestApplierTests
 
         Assert.Equal([false, null], HarvestApplier.AppendAdditions([], "mr-hobby", harvests).Select(p => p.SoldSeparately));
     }
+
+    [Fact]
+    public void A_paint_with_no_code_gets_the_one_its_makers_shop_states()
+    {
+        Paint P(string name, string? code = null) => new() { Name = name, Set = "Base", ProductCode = code, R = 1, G = 1, B = 1, Hex = "#010101" };
+        IReadOnlyList<Paint> paints = [P("Ivory"), P("Umber"), P("Coal", "C-3"), P("Slate"), P("Moss"), P("Rust"), P("Sand", "C-9")];
+        HarvestApplier.HarvestEntry E(string sku, string source = "mfr-shop") => new() { Sku = sku, Source = source };
+        var harvests = new Dictionary<string, HarvestApplier.BrandHarvest>
+        {
+            ["brand"] = new()
+            {
+                Enrich = new Dictionary<string, HarvestApplier.HarvestEntry>
+                {
+                    ["Ivory|Base"] = E("C-1"),
+                    ["Umber|Base"] = E("R-2", "retailer"),  // not the maker's
+                    ["Coal|Base"] = E("C-4"),               // has one
+                    ["Slate|Base"] = E("C-5"),              // one code, two paints
+                    ["Moss|Base"] = E("c-5"),
+                    ["Rust|Base"] = E("C-9"),               // another paint's
+                },
+            },
+        };
+
+        Assert.Equal(["C-1", null, "C-3", null, null, null, "C-9"],
+            HarvestApplier.FillCodes(paints, "brand", harvests).Select(p => p.ProductCode));
+        Assert.Same(paints, HarvestApplier.FillCodes(paints, "other", harvests));
+    }
 }

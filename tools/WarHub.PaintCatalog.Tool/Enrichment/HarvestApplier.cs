@@ -19,9 +19,8 @@ namespace WarHub.PaintCatalog.Tool.Enrichment;
 ///   excluded from equivalence matching (they would otherwise read as pure black).
 /// - `enrich`: exact identities matched at generation time (fuzzy logic lives in Python, once):
 ///   "{Name}|{Set}", or "{Name}|{Set}|{Code}" where two paints share a name and a set. Fills a
-///   blank Ean, ImageUrl or price, and replaces a size with the one the maker states.
-///   ProductCode and Hex are part of the identity key and are never touched, even though the
-///   harvest file records the store SKU for audit.
+///   blank Ean, ImageUrl or price, and replaces a size with the one the maker states. A blank
+///   ProductCode is part of the identity, so <see cref="FillCodes"/> settles it earlier.
 /// </summary>
 public static class HarvestApplier
 {
@@ -128,6 +127,31 @@ public static class HarvestApplier
         }
 
         return result;
+    }
+
+    /// <summary>
+    /// Gives a paint the source lists without a code the one its maker sells it under: the sku of the
+    /// maker's entry that names it. A code is filled only when it names one paint of the brand. Runs
+    /// before the additions, so that an addition finds the paint it would duplicate.
+    /// </summary>
+    public static IReadOnlyList<Paint> FillCodes(
+        IReadOnlyList<Paint> paints,
+        string brandSlug,
+        IReadOnlyDictionary<string, BrandHarvest> harvests)
+    {
+        if (!harvests.TryGetValue(brandSlug, out BrandHarvest? harvest) || harvest.Enrich is not { Count: > 0 } enrich)
+            return paints;
+
+        ILookup<string, string?> codes = paints.ToLookup(p => $"{p.Name}|{p.Set}", p => p.ProductCode, StringComparer.Ordinal);
+        string?[] stated = [.. paints.Select(p =>
+            string.IsNullOrWhiteSpace(p.ProductCode)
+            && EntryFor(enrich, p.Name, p.Set, null, [.. codes[$"{p.Name}|{p.Set}"]]) is { Sku: { Length: > 0 } sku } entry
+            && entry.Source?.StartsWith("mfr-", StringComparison.Ordinal) == true
+                ? sku : null)];
+        var claims = paints.Select((p, i) => stated[i] ?? p.ProductCode).OfType<string>()
+            .GroupBy(c => c, StringComparer.OrdinalIgnoreCase)
+            .ToDictionary(g => g.Key, g => g.Count(), StringComparer.OrdinalIgnoreCase);
+        return [.. paints.Select((p, i) => stated[i] is { } code && claims[code] == 1 ? p with { ProductCode = code } : p)];
     }
 
     /// <summary>

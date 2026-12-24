@@ -347,34 +347,52 @@ def test_the_committed_monument_entries_name_the_dropper_not_the_1_step() -> Non
 # --- routing: a GSW refusal must not mint a paint ---------------------------------------------
 
 
-def test_two_volumes_of_one_ink_are_reported_not_published(evidence) -> None:
-    """THE TRAP THIS TEST EXISTS FOR: in bridge_gsw a missing match is not a refusal.
-
-    `suffix_match` returning None falls straight through to `GSW_SET_BY_CATEGORY`, and every one
-    of the 62 contested rows sits in a mapped category -- so "refuse both" implemented as "return
-    None" proposes 62 NEW paints. The refusal has to be routed to `candidates` by name.
-    """
+def test_each_bottle_of_an_ink_reaches_the_record_of_its_size(evidence) -> None:
+    """The title states the size. The record may state it in its name or in `volumeMl`, and a bottle
+    with no record yet is a new paint, not a claim on the other bottle."""
     evidence.catalog("green-stuff-world", [
-        {"name": "Papyrus Dip", "productCode": None,
-         "details": {"set": "Dipping Inks", "hex": "#C9A227"}},
+        {"name": "Papyrus Dip", "details": {"set": "Dipping Inks", "hex": "#C9A227", "volumeMl": 60}},
+        {"name": "Papyrus Dip 17 ml", "productCode": "4214",
+         "details": {"set": "Dipping Inks", "hex": "", "volumeMl": 17}},
+        {"name": "Azure Dip", "details": {"set": "Dipping Inks", "hex": "#0080FF", "volumeMl": 60}},
     ])
     evidence("mfr-greenstuffworld", [
-        {"name": "Dipping ink 60 ml - PAPYRUS DIP", "sku": "3481", "ean": "8435646508412",
-         "url": "sixty", "priceEur": 3.7375, "hints": {"categorySlug": "dipping-inks"}},
-        {"name": "Dipping ink 17 ml - Papyrus Dip", "sku": "4214", "ean": "8435646514208",
-         "url": "seventeen", "priceEur": 2.125, "hints": {"categorySlug": "dipping-inks"}},
+        {"name": f"Dipping ink {ml} ml - {name}", "sku": sku, "url": sku, "hints": {"categorySlug": "dipping-inks"}}
+        for name, ml, sku in [("PAPYRUS DIP", 60, "3481"), ("Papyrus Dip", 17, "4214"),
+                              ("AZURE DIP", 60, "3500"), ("Azure Dip", 17, "4219")]
     ])
     out = harvest.bridge_gsw()
-    assert out.enrich == {}
-    assert out.additions == [], "a refused row must not publish as a new paint"
-    assert [(c["sku"], c["reason"]) for c in out.candidates] == [
-        ("3481", "contested identity (Papyrus Dip|Dipping Inks) -- 2 store products claim it: "
-                 "3481, 4214"),
-        ("4214", "contested identity (Papyrus Dip|Dipping Inks) -- 2 store products claim it: "
-                 "3481, 4214"),
-    ]
-    # The bridge routes its own contests, so the shared net has nothing left to catch.
-    assert out.contested == {}
+    assert {key: entry["sku"] for key, entry in out.enrich.items()} == {
+        "Papyrus Dip|Dipping Inks": "3481", "Papyrus Dip 17 ml|Dipping Inks": "4214", "Azure Dip|Dipping Inks": "3500"}
+    assert [(a["name"], a["productCode"]) for a in out.additions] == [("Azure Dip 17 ml", "4219")]
+    assert out.candidates == []
+
+
+def test_two_products_that_reach_one_gsw_paint_are_reported_not_published(evidence) -> None:
+    """In bridge_gsw a missing match is not a refusal: it proposes a new paint. So a refusal has to be
+    filed as a candidate."""
+    evidence.catalog("green-stuff-world", [
+        {"name": "Wonka Violet", "details": {"set": "Acrylic Colors", "hex": "#6B2C91"}},
+    ])
+    evidence("mfr-greenstuffworld", [
+        {"name": title, "sku": sku, "url": sku, "hints": {"categorySlug": "opaque-acrylic-paints"}}
+        for title, sku in [("Acrylic Color WONKA VIOLET", "1786"), ("Acrylic Paint - Wonka Violet", "9786")]
+    ])
+    out = harvest.bridge_gsw()
+    assert (out.enrich, out.additions, out.contested) == ({}, [], {})
+    assert [c["sku"] for c in out.candidates] == ["1786", "9786"]
+    assert all(c["reason"].endswith("2 store products claim it: 1786, 9786") for c in out.candidates)
+
+
+def test_a_gsw_paint_is_recognised_by_its_code_when_the_shop_words_its_name_otherwise(evidence) -> None:
+    evidence.catalog("green-stuff-world", [
+        {"name": "Gunmetal Grey", "productCode": "1860", "details": {"set": "Metallic Colors", "hex": "#AEB0AE"}},
+    ])
+    evidence("mfr-greenstuffworld", [
+        {"name": "Metallic Paint GUN METAL GREY", "sku": "1860", "url": "u", "hints": {"categorySlug": "metallic-paints"}},
+    ])
+    out = harvest.bridge_gsw()
+    assert (list(out.enrich), out.additions) == (["Gunmetal Grey|Metallic Colors"], [])
 
 
 def test_an_uncontested_new_colour_still_becomes_an_addition(evidence) -> None:
@@ -396,22 +414,10 @@ def test_an_uncontested_new_colour_still_becomes_an_addition(evidence) -> None:
 
 
 def test_a_refused_gsw_row_is_never_also_published() -> None:
-    """The same invariant over the committed file, where the count is 62 rows on 31 keys: no sku
-    reported as contested may appear as an enrich sku or an addition's productCode.
-
-    Was 73 on 34 until 2026-08-06, when `suffix_match` gained the set filter. The 11 rows and 3
-    keys that left were never a real contest: `White|Fluor Metallic`, `Orange|Fluor Metallic` and
-    `Yellow|Fluor Metallic` were CROWDED by rows the store files under other categories -- inks
-    reaching a fluor set -- and the refusal was the join's own blindness reported as a collision.
-    The 62 that remain are the genuine article, dipping inks whose 17 ml and 60 ml rows really do
-    both end with the one catalog name. See test_paint_harvest_gsw_sets.py.
-    """
     data = _committed("green-stuff-world")
     published = {str(e.get("sku")) for e in (data.get("enrich") or {}).values()}
     published |= {str(a.get("productCode")) for a in (data.get("additions") or [])}
     refused = [c for c in (data.get("candidates") or []) if str(c.get("reason", "")).startswith(CONTESTED)]
-    assert len(refused) == 62
-    assert len({c["reason"] for c in refused}) == 31
     assert [c for c in refused if str(c.get("sku")) in published] == []
 
 

@@ -1453,9 +1453,6 @@ def gsw_allowed_sets(slug: str) -> set[str] | None:
 #    Deleting the alternative outright is NOT the fix, and that was measured too: `[-–]` is
 #    ^-anchored, so the volume is precisely what unblocks it. Drop it and the loop stalls with
 #    the dash unreached -- 69 dipping-ink names become "60 ml - Grey Mist Dip".
-#    What this does NOT fix: `suffix_match` below still joins BOTH volume listings onto the one
-#    bare catalog name, so 31 of those 32 pairs never reach this function at all. See its own
-#    comment.
 #
 # 2. IT MUST NOT EAT A PREFIX OUT OF THE MIDDLE OF A WORD. The word alternatives carry no
 #    trailing \b before today, so `metallic paint` matched 14 characters of "Metallic Paints
@@ -1474,6 +1471,8 @@ _GSW_PREFIX = re.compile(
     r"|^[-–]\s*",
     re.IGNORECASE,
 )
+# "Dipping ink 60 ml - PAPYRUS DIP": the bottle, then the ink.
+_GSW_DIP = re.compile(r"dipping ink (?P<ml>\d+) ?ml\s*[-–]\s*(?P<name>.+)$", re.IGNORECASE)
 # Peeled by the same loop, but REMEMBERED rather than discarded -- see (1) above. Re-emitted in
 # one canonical spelling ("60 ml"), so a store retitle from "60ml" to "60 ml" is not a rename --
 # but ONLY for a volume in the LEADING position, which is all this `^`-anchored regex can reach.
@@ -1524,121 +1523,8 @@ def bridge_gsw() -> BrandHarvest:
     norms = sorted(by_norm, key=len, reverse=True)
 
     def suffix_match(store_name: str, allowed: set[str] | None = None) -> str | None:
-        # STILL VOLUME-BLIND, AND THAT IS NOW ANSWERED BY REFUSING, NOT BY MATCHING BETTER.
-        # This runs on the RAW title, so norm("Dipping ink 60 ml - PAPYRUS DIP") and
-        # norm("Dipping ink 17 ml - Papyrus Dip") both END with `papyrusdip` and both return
-        # `Papyrus Dip|Dipping Inks`. Two different pots, two gtin13s, 3.7375 vs 2.125 EUR, one
-        # identity. Measured 2026-08-06: 31 keys claimed by more than one row, 62 rows involved,
-        # 39 of them formerly discarded in silence by first-wins. (34 keys / 73 rows before the
-        # set filter landed later the same day -- the 3 keys and 11 rows it removed were the
-        # crowded `Fluor Metallic` ones, which were never a volume collision at all.)
-        #
-        # WHY NOT MAKE THE MATCH VOLUME-AWARE INSTEAD, AND WHY MINTING THE RECORDS WOULD NOT
-        # DO IT. 5b9d39b taught `gsw_clean_name` to keep the volume, but that function names
-        # ADDITIONS -- it never touches the catalog side of this join, and 0 of the 41 committed
-        # `Dipping Inks` records carry a volume in their name (86 of the brand's 400 end in one,
-        # none of them here). The tempting conclusion is that minting "Papyrus Dip 17 ml" and
-        # "Papyrus Dip 60 ml" would then let a volume-aware matcher prefer the right one. IT
-        # WOULD NOT, and that is a fact about THIS FUNCTION, not about the archive: the rule
-        # below is `n.endswith(cand)` -- the store title must END with the catalog name -- and
-        # Green Stuff World writes the volume in the MIDDLE of these titles. Measured on this
-        # branch over the 73 refused rows: 62 carry a volume mid-title, 0 carry one at the end,
-        # 11 carry none. `norm("Dipping ink 60 ml - PAPYRUS DIP")` is `dippingink60mlpapyrusdip`,
-        # which does not end with `papyrusdip60ml` and never will. The 86 records that DO end in
-        # a volume match only because the store writes it last in THEIR titles (sprays,
-        # varnishes: "Chrome Spray Paint 400ml"), which is exactly the position this rule can
-        # reach. So a volume-aware join means replacing the suffix rule with one that parses the
-        # volume out of the title and matches on (colour, volume) -- a different matcher, not a
-        # richer catalog. Minting the records is necessary and NOT sufficient, and doing it
-        # first, as a pure archive pass, is still the right order.
-        #
-        # And no SKU can settle it either -- the test `Catalog.owner` and HarvestApplier both
-        # apply. All 31 contested keys have exactly ONE catalog paint and 0 of those paints
-        # carry a productCode (nor does any of the 171 current enrich targets; 5 of 41
-        # `Dipping Inks` and 0 of 9 `Fluor Metallic` records have one, none of them here). So
-        # this is `add_enrich`'s MODE B throughout -- one paint, N products -- and the caller
-        # refuses BOTH claimants and reports them, which is the half of the HarvestApplier
-        # precedent that applies when nothing can disambiguate.
-        #
-        # NO LONGER SET-BLIND, AND THE FIX IS A FILTER, NOT A TIEBREAK (2026-08-06). `allowed` is
-        # `gsw_allowed_sets(categorySlug)` and it is applied with `Catalog.match_name`'s exact
-        # IN-SET-ONLY semantics (:405-414): the out-of-set keys are DISCARDED before the
-        # uniqueness test, with no fallback branch, so a name that exists only in some other set
-        # is refused outright. Two softer shapes were simulated against all 408 rows and are exact
-        # NO-OPS -- a tiebreak (consult the sets only when several keys match) and a preference
-        # (in-set first, unhinted fallback) each change 0 rows and home 0 of the 8 orphans,
-        # because every one of the 42 cross-set joins already has `len(keys) == 1` at the matched
-        # candidate. Widening the FILTER SET is therefore the only lever; see GSW_UMBRELLA_SETS
-        # for why it holds exactly four names and why admitting `Fluor Metallic` is a trap.
-        #
-        # WHAT IT COSTS AND WHAT IT BUYS, measured over the 408 rows: 14 change disposition,
-        # 394 do not, and no enrich entry changes CONTENT. 174/161/142 (enrich/additions/
-        # candidates) becomes 171/175/131. All 28 umbrella joins survive. 11 rows leave the three
-        # crowded `Fluor Metallic` contests and 3 leave `enrich` (1702/1706/2454, answered by
-        # `retract:` + `hex:` in overrides.yaml -- see the GSW_UMBRELLA_SETS note for why an alias
-        # cannot fire for an Arcturus-supplied record). The point of it is the 8 barcodes that were held by no
-        # paint record and no product at all -- 8435646516455/516486/516547 (Acrylic Ink Opaque
-        # OSL White/Orange/Yellow), 8435646524566/524580 (Fluor Acrylic Ink Yellow/Orange),
-        # 8436574500608/500622/501193 (Fluor Paint YELLOW/ORANGE/WHITE) -- which now home as
-        # additions. The `Fluor Paint` three land beside the Blue/Lime/Red/Rose/Turquoise
-        # `Fluorescent` already holds; the ink five had no catalog representation whatsoever.
-        #
-        # AND THE CROWDING, NOT THE MATCH, IS WHAT UNHOMED THEM. The set-blind join wrote ZERO
-        # wrong values into today's harvest: 11 of its 14 wrong-set rows were ALREADY refused as
-        # contested and the other 3 put their own barcode on a record that holds exactly it. What
-        # it did was pile 3-4 claimants onto `White|Fluor Metallic`, `Orange|Fluor Metallic` and
-        # `Yellow|Fluor Metallic` until the refusal above fired on all of them. The three wrong
-        # barcodes sitting on those records on disk are residue from 7873af8, predating contest
-        # detection -- this filter stops nothing that is currently happening, it promotes 11
-        # candidates to correct homes.
-        #
-        # NOT the reason Blue/Lime/Red/Rose escaped, though it looks like it: those four names
-        # exist in BOTH `Fluorescent` and `Fluor Metallic`, but the loop never gets far enough to
-        # notice. `blue`/`lime`/`rose` norm to 4 characters and `red` to 3, so `len(cand) < 5`
-        # breaks first and they match nothing at all. `white` (5) is the shortest name that clears
-        # the floor and is exactly the shortest that got mis-joined. Anyone lowering that floor is
-        # relying on the two-set ambiguity, which is a second line of defence, not the operative
-        # one.
-        #
-        # WHAT THIS DOES NOT REPAIR, and it is most of it. Re-measured 2026-08-06 over the 39
-        # committed `Dipping Inks` records (41 before 2277fb1 retracted the 2 boxed sets; the
-        # brand is 381 records, not 400): 33 carry a 60 ml row's ean/EUR 3.7375/image, 5 carry a
-        # 17 ml row's, 1 has none. Withholding an entry never un-writes a populated field
-        # (`HarvestApplier.ApplyEnrichment` blank-fills), so all 33 stay
-        # exactly as they are, and this bridge cannot repair one of them.
-        #
-        # THAT ARCHIVE PASS HAS NOW LANDED FOR 31 OF THE 33, BY HAND, in data/paints/overrides.yaml
-        # (2026-08-06) -- and it is invisible from here, deliberately. Those 31 are the ones whose
-        # 17 ml sibling barcode was held by NOTHING; the file declares the bare record to be the
-        # 60 ml pot (`volumeMl: 60`) and mints the 17 ml pot with its own ean/imageUrl, so no
-        # barcode moves. This function is unaffected: simulated with all 31 minted records in the
-        # archive, this bridge's output is unchanged (+0/-0 on enrich 174, additions 161,
-        # candidates 142), because the rule below is still `n.endswith(cand)` and
-        # `dippingink17mlpapyrusdip` ends with `papyrusdip`, never `papyrusdip17ml`. Minting was
-        # necessary and, exactly as the paragraph above says, not sufficient.
-        #
-        # CLOSED 2026-08-06, and it was NOT a barcode question -- `volumeMl` said nothing about
-        # which pot a record meant anywhere else in this brand. The brand-wide
-        # `("Green Stuff World", null, 17, "dropper")` rule, written unconditionally by
-        # VolumeEnricher, contradicted 79 records' own `hints.ml` (Flexible 26, Dry Brush 20,
-        # Primer 9, Spray Primer 9, Chameleon Spray 7, Varnish 5, Chrome Spray 2, Blackest Black 1
-        # -- the 2 Dipping Inks of the old count of 81 having been taken by overrides.yaml in
-        # fe4a2dd), and the same line stamped `container: dropper` on 18 aerosol cans. It was a
-        # volume-table change, not a bridge one, and that is where it went: three per-set rows above
-        # the brand-wide one in VolumeTable.cs cover 64 of the 79 plus all 18 containers, and the
-        # 15 in the three mixed-volume sets are per-record `volumeMl` assertions in overrides.yaml.
-        # Nothing here moved, and nothing here should: it was a volume-table fault, and the table
-        # is where it was fixed.
-        # Worse in kind and NOT a volume question at all: `Orange`, `Yellow` and `White` in
-        # `Fluor Metallic` hold a Transparent Acrylic Ink's / Intensity Ink OSL's barcode, from a
-        # different range entirely, and in all three contests the row first-wins discarded was
-        # the `Fluor Paint` one that belongs there. STILL TRUE ON DISK after this change: the
-        # filter mints those inks' rightful owners (3506/4273/4281 -> `Acrylic Inks`) but nothing
-        # here can take a barcode OFF a record -- `OverrideApplier` unions the displaced primary
-        # back into `additionalEans` and so does `PaintRecordAdapter.Merge`, leaving `retract:` as
-        # the only mechanism in the pipeline that removes one. That is an archive change, tracked
-        # separately; the ordering it needs is supplied here, because a retraction whose barcode
-        # lands on a same-brand, same-role record in the SAME run is `moved`, not `lost`.
+        """The one paint the title ends with, in a set its category may reach. A name found only in
+        another set is refused, because a colour name alone (`Fluor Paint WHITE`) names several ranges."""
         n = norm(store_name)
         for cand in norms:
             if len(cand) < 5:
@@ -1654,82 +1540,42 @@ def bridge_gsw() -> BrandHarvest:
                 return None  # ambiguous (or out of set) at the longest match -- refuse
         return None
 
+    def match(o: dict) -> str | None:
+        """The paint a row sells: the one that carries its code, or else the one its title names. A
+        dipping ink comes in two bottles with a code and a barcode each, and its title states which:
+        the record is the one of that size, whose name may say it too."""
+        coded = catalog.paints_for_code(str(o.get("sku") or ""))
+        if len(coded) == 1:
+            return catalog.key_of(coded[0])
+        ink = _GSW_DIP.match(o["name"])
+        if ink:
+            volume, name = int(ink["ml"]), ink["name"]
+            keys = [catalog.key_of(p) for p in catalog.paints
+                    if p["details"]["set"] == "Dipping Inks"
+                    and (norm(p["name"]) == norm(f"{name} {volume} ml")
+                         or norm(p["name"]) == norm(name) and p["details"].get("volumeMl") == volume)]
+            return keys[0] if len(keys) == 1 else None
+        return suffix_match(o["name"], gsw_allowed_sets((o.get("hints") or {}).get("categorySlug") or ""))
+
     rows = paint_rows("mfr-greenstuffworld", out)
-    # PASS 1 -- WHO CLAIMS WHAT. A store product is identified by its sku, so a key two skus
-    # reach is two products claiming one paint. Counted before anything is filed, because
-    # first-wins cannot be undone from inside the loop: by the time the 17 ml row arrives the
-    # 60 ml row has already filed the ean, and `add_enrich` (which does catch this now) would
-    # report it under the catalog's name rather than the store's own two titles.
-    #
-    # Only rows that would actually enrich count as claimants: a `previous_addition_codes` row
-    # is on its way to `additions` and takes no identity here (0 of the 62 contested rows are
-    # prior additions today, and 0 of the 14 the set filter promoted out of the contests were
-    # either -- the guard is for the day one is).
-    #
-    # The `allowed` argument MUST be computed the same way here as in the filing loop below.
-    # A pass that counts claims on an unfiltered join and files them on a filtered one contests
-    # keys the filing loop never reaches, and vice versa -- the two would disagree about which
-    # rows are refused, which is the one thing this two-pass shape exists to make impossible.
+    # Who claims what is counted before anything is filed: two products that reach one paint are both
+    # refused, because the first would otherwise put its barcode on the other's bottle.
     claims: dict[str, set[str]] = {}
     for o in rows:
-        key = suffix_match(o["name"],
-                           gsw_allowed_sets((o.get("hints") or {}).get("categorySlug") or ""))
+        key = match(o)
         if key is not None and str(o.get("sku") or "") not in prior_additions:
             claims.setdefault(key, set()).add(str(o.get("sku") or ""))
     contested = {key: skus for key, skus in claims.items() if len(skus) > 1}
 
     for o in rows:
         slug = (o.get("hints") or {}).get("categorySlug") or ""
-        # The set gate that stood here is now `paint_rows`, which every bridge shares. It covers
-        # both signals this descriptor declares: the `paint-sets` category AND the set word list.
-        # The category check alone is necessary but NOT sufficient -- greenstuffworld.com files
-        # its RANGE sets under the range's own category, so "Paint Set - Chrome" arrives as
-        # chrome-paints and "Set x8 Fluor Paints" as fluorescent-acrylic-paints, both mapped in
-        # GSW_SET_BY_CATEGORY and both promoted. Measured 2026-08-05: 50 rows leave on the
-        # category, 19 more on the title (69 total), and those 19 are exactly the boxes that
-        # reached `additions` and published as single 17 ml droppers before commit 6b3c930.
-        #
-        # Gating in the READER is what keeps this BEFORE the enrich/ratchet branch, which is
-        # load-bearing here: `catalog` reads the archive, so all 17 already-published sets
-        # self-match by name. A gate after the ratchet would demote them to candidates in
-        # generation N, find their codes gone from `previous_addition_codes` in N+1 and re-promote
-        # them -- a two-generation oscillation. The cost of that placement is stated plainly: if
-        # the store ever retitles an EXISTING single to contain a set word, that real paint drops
-        # out of `fresh` too.
         sku = str(o.get("sku") or "")
         common = {"ean": o.get("ean"), "imageUrl": o.get("imageUrl"),
                   "sourceUrl": o.get("url"), "source": "mfr-greenstuffworld"}
-        key = suffix_match(o["name"], gsw_allowed_sets(slug))
+        key = match(o)
         if key is not None and sku not in prior_additions:
             if key in contested:
-                # REFUSED EXPLICITLY, and the explicitness is the whole point: in this bridge a
-                # missing match is not a refusal. `suffix_match` returning None falls through to
-                # the GSW_SET_BY_CATEGORY branch below, and all 62 contested rows sit in a mapped
-                # category -- so "refuse both" written as "return None" PROPOSES 62 NEW PAINTS
-                # (measured on this branch; since 5b9d39b their cleaned names are volume-suffixed,
-                # 0 colliding with each other and 0 with an existing catalog key, so they would
-                # all mint). Those 62 records are probably the right end state, but not yet:
-                # minting "Papyrus Dip 60 ml" and "Papyrus Dip 17 ml" beside a bare "Papyrus Dip"
-                # that still holds the 60 ml barcode grows the catalog instead of repairing it.
-                # Candidates now, additions after the archive pass -- in that order.
-                #
-                # WHAT THAT COSTS, EXACTLY, because a candidate carries only
-                # {name, sku, url, source, reason} -- no ean, no price, no imageUrl (see
-                # `BrandHarvest.contested_candidates`). All 62 of these rows carry a gtin13, 62
-                # DISTINCT ones. Before the refusal landed, 31 of them reached data/paints/harvest
-                # as the first-wins winner's `ean`; after it, 0 appear anywhere under
-                # data/paints/harvest. Of the 62 barcodes, 31 are already written into
-                # data/paints/brands/green-stuff-world.yaml (the winners, all 31 on `Dipping Inks`
-                # records) and 31 exist NOWHERE under data/ outside
-                # data/evidence/products/mfr-greenstuffworld/observations.jsonl. So the refusal
-                # does not lose a barcode the repo had; it declines to promote 31 and reports,
-                # rather than hides, the other 31. Recovering any of them means reading the
-                # evidence file.
-                #
-                # The 3 `Fluor Metallic` winners this paragraph used to count here are gone from
-                # the tally (2026-08-06): the set filter took all 11 of those rows out of the
-                # contests entirely, and the 8 barcodes that were held by nothing at all now home
-                # as additions. What is left is one phenomenon, not two -- 31 dipping-ink pairs.
+                # Reported here, because a row that merely failed to match would become an addition.
                 out.candidates.append(
                     {"name": o["name"], "sku": sku or None, "url": o.get("url"),
                      "source": "mfr-greenstuffworld",

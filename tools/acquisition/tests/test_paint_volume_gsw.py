@@ -96,12 +96,18 @@ def _by_ean():
     return {str(o["ean"]): o for o in rows if o.get("ean")}
 
 
+def _published(key, fields):
+    """The `{Name}|{Set}` a record is published under: an override's key stays the spelling its source uses."""
+    name, set_name = key.rsplit("|", 1)
+    return f"{fields.get('name', name)}|{fields.get('set', set_name)}"
+
+
 def _volume_overrides():
-    """`{Name}|{Set}` -> volumeMl, the hand assertions in the green-stuff-world section."""
+    """Published `{Name}|{Set}` -> volumeMl, the hand assertions in the green-stuff-world section."""
     if not OVERRIDES.exists():
         pytest.skip("data/paints/overrides.yaml not present")
     section = _yaml(OVERRIDES).get(SLUG) or {}
-    return {k: v["volumeMl"] for k, v in section.items() if "volumeMl" in v}
+    return {_published(k, v): v["volumeMl"] for k, v in section.items() if "volumeMl" in v}
 
 
 def _key(record, details):

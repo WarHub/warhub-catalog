@@ -264,9 +264,11 @@ internal static class PaintCatalogApp
                 // native paints. Skipped on sampled runs: a sample is a smoke test of the
                 // Arcturus parse, not a place to grow the catalog.
                 //
-                // The names, sets and codes overrides.yaml corrects are settled first, so that an
-                // addition finds the paint it would duplicate, and again for what was added.
+                // The names, sets and codes overrides.yaml corrects are settled first, and then the
+                // codes the maker's shop knows, so that an addition finds the paint it would
+                // duplicate. Overrides are settled again for what was added.
                 paints = OverrideApplier.CorrectIdentities(paints, brandInfo.Slug, overridesPath);
+                paints = HarvestApplier.FillCodes(paints, brandInfo.Slug, harvestData);
                 if (sample == 0)
                 {
                     int before = paints.Count;
@@ -655,27 +657,11 @@ internal static class PaintCatalogApp
                 var adapter = new PaintRecordAdapter(nameSources);
                 var reconciler = new CatalogReconciler<PaintRecord>(adapter);
 
-                // Auto-alias every hex-carrying fresh identity to its empty-hex twin key.
-                // Harvest additions are born colour-less (hex is part of the identity key);
-                // the moment a colour source lands (chart swatches, an override), the fresh
-                // record's identity moves — this alias makes the archived colour-less record
-                // MERGE into it (keeping FirstSeen/history) instead of splitting into a
-                // stale twin. An alias only fires when the old key actually exists in the
-                // archive, so blanket generation is harmless; explicit overrides-file aliases
-                // keep priority via TryAdd.
-                var mergedAliases = new Dictionary<string, string>(StringComparer.Ordinal);
-                foreach (var (newKey, oldKey) in aliases)
-                    mergedAliases[newKey] = oldKey;
-                foreach (PaintRecord rec in fresh)
-                {
-                    if (string.IsNullOrEmpty(rec.Details.Hex))
-                        continue;
-                    string hexKey = adapter.IdentityKey(rec);
-                    string hexlessKey = adapter.IdentityKey(
-                        rec with { Details = rec.Details with { Hex = "" } });
-                    if (hexKey != hexlessKey)
-                        mergedAliases.TryAdd(hexKey, hexlessKey);
-                }
+                // Hex and product code are part of the identity, and a paint may gain either after
+                // it was archived without it: a harvested paint is born with no colour, and the
+                // source lists some paints with no code. The archived record is then the same paint,
+                // and an alias makes the two merge.
+                IReadOnlyDictionary<string, string> mergedAliases = GainedIdentities.Aliases(existing, fresh, adapter, aliases);
 
                 ReconcileResult<PaintRecord> reconciled = reconciler.Reconcile(existing, fresh, mergedAliases, retracted, today);
 
