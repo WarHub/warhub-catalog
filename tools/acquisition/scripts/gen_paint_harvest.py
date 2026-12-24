@@ -261,6 +261,7 @@ SOURCE_PRICE_FIELD = {
     "mfr-mr-paint": "priceEur",
     "mfr-reaper": "priceUsd",
     "mfr-scale75": "priceEur",
+    "mfr-ttcombat": "priceGbp",
     "mfr-turbodork": "priceUsd",
     "mfr-warmachine": "priceUsd",
     "mfr-vallejo-shop": "priceEur",
@@ -3149,6 +3150,51 @@ def bridge_andrea() -> BrandHarvest:
     return out
 
 
+# --- TTCombat -------------------------------------------------------------------------------
+
+TTCOMBAT_CODE = re.compile(r"(TTP|TTPFX|TTAP-)(\d{3})")
+# Two titles the shop misspells. The pot prints the first word right, the core set's page the second.
+TTCOMBAT_SPELLED = {"Lavendar": "Lavender", "Forbidden Fushia": "Forbidden Fuchsia"}
+TTCOMBAT_LARGE = {"TTP182", "TTP183", "TTP184"}  # 95 ml, as their pages say: what goes in an airbrush
+
+
+def ttcombat_range(family: str, number: int) -> str:
+    """The numbers run by range, and the shop's tags do not say it as well: one metallic lacks the tag,
+    and one blue has it (2026-12-24)."""
+    if family != "TTP":
+        return {"TTPFX": "Candy Coats", "TTAP-": "Spray Primers"}[family]
+    for last, name in (12, "Washes"), (156, "Paints"), (180, "Metallics"), (187, "Auxiliaries"), (193, "Effect Paints"):
+        if number <= last:
+            return name
+    return "Paints"
+
+
+def bridge_ttcombat() -> BrandHarvest:
+    """TTCombat's own shop, which also feeds the product catalog: its paints, numbered without a gap."""
+    source = "mfr-ttcombat"
+    out = BrandHarvest(Catalog("ttcombat", BRANDS_DIR))
+    for o in paint_rows("mfr-ttcombat", out, among=lambda o: (o.get("hints") or {}).get("productType") == "Paint"):
+        code = str(o.get("sku") or "")
+        found = TTCOMBAT_CODE.fullmatch(code)
+        if not found:
+            out.refuse(o, source, "a set of paints -- in the product catalog")
+            continue
+        name = re.sub(r"( Spray Primer| Spray|\s*\*)$", "", str(o["name"]).strip())
+        out.additions.append({
+            "name": TTCOMBAT_SPELLED.get(name, name),
+            "set": ttcombat_range(found[1], int(found[2])),
+            "productCode": code,
+            **({"ean": o["ean"]} if o.get("ean") else {}),
+            **({"volumeMl": 95, "container": "bottle"} if code in TTCOMBAT_LARGE else {}),
+            **({"finish": "Satin"} if found[1] == "TTPFX" else {}),  # "a slightly glossy finish"
+            "imageUrl": o.get("imageUrl"),
+            "sourceUrl": o.get("url"),
+            "source": source,
+            **observed_price(o, source),
+        })
+    return out
+
+
 def bridge_ammo() -> BrandHarvest:
     """AMMO by Mig: its shop refuses this bot, so stores' barcodes are all there is to add."""
     return BrandHarvest(Catalog("ammo-mig", BRANDS_DIR))
@@ -3175,6 +3221,7 @@ BRIDGES = {
     "kimera-kolors": bridge_kimera,
     "mission-models": bridge_mission,
     "mr-paint": bridge_mr_paint,
+    "ttcombat": bridge_ttcombat,
 }
 
 

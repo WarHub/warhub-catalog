@@ -44,6 +44,8 @@ public static class BrandRegistry
         new("Reaper", "reaper", "Reaper.md"),
         new("Scale75", "scale75", "Scale75.md"),
         new("Tamiya", "tamiya", "Tamiya.md"),
+        // No Arcturus file: the maker's shop lists the whole range (data/paints/harvest).
+        new("TTCombat", "ttcombat", ArcturusFile: null),
         new("Turbo Dork", "turbo-dork", "TurboDork.md"),
         // No Arcturus file: the maker's product guide lists the whole range (data/paints/harvest).
         new("Two Thin Coats", "two-thin-coats", ArcturusFile: null),

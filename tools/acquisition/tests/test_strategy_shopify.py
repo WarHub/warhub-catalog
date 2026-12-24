@@ -894,3 +894,90 @@ def test_category_map_is_absent_by_default_and_maps_nothing() -> None:
 ])
 def test_the_price_is_the_one_without_a_sale(variant: dict, price: float | None) -> None:
     assert list_price(variant) == price
+
+
+def _gang() -> dict:
+    """TTCombat's shape: the vendor is the game, and one product holds a miniature to choose."""
+    return {
+        "handle": "single-miniature",
+        "title": "Gang Single Miniature",
+        "vendor": "Rumbleslam",
+        "updated_at": "2026-12-01T00:00:00+00:00",
+        "images": [{"src": "https://cdn.example/gang.jpg"}],
+        "variants": [
+            {"id": 11, "title": "Brawler", "sku": "G-1", "price": "5.00", "available": True,
+             "featured_image": {"src": "https://cdn.example/brawler.jpg"}},
+            {"id": 12, "title": "Golem", "sku": "G-2", "price": "7.00", "available": False},
+        ],
+    }
+
+
+def _run_shop(products: list[dict], barcodes: dict[str, str], *, budget: int | None = None, cursor: dict | None = None, **scope):
+    calls: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls.append(request.url.path)
+        if request.url.path == "/products.json":
+            return httpx.Response(200, json={"products": products if request.url.params["page"] == "1" else []})
+        handle = request.url.path.removeprefix("/products/").removesuffix(".js")
+        product = next(p for p in products if p["handle"] == handle)
+        return httpx.Response(200, json={"variants": [{**v, "barcode": barcodes.get(v["sku"])} for v in product["variants"]]})
+
+    client = PoliteClient(
+        base_url="https://store.warlordgames.com", rps=1000.0, transport=httpx.MockTransport(handler), sleep=lambda s: None
+    )
+    result = shopify_strategy(descriptor(**scope), client, cursor or {}, context(warlord_taxonomy(), budget=budget))
+    return result, calls
+
+
+def test_a_product_sold_in_variants_is_a_row_for_each_with_its_own_facts() -> None:
+    result, calls = _run_shop(
+        [_gang()], {"G-1": "5060000000011", "G-2": "5060000000028"}, variants=True, manufacturer="Warlord Games"
+    )
+
+    rows = {o.sku: o for o in result.observations}
+    assert {(o.key, o.name, o.ean, o.priceGbp) for o in rows.values()} == {
+        ("mfr-warlord-store:single-miniature?variant=11", "Gang Single Miniature: Brawler", "5060000000011", 5.0),
+        ("mfr-warlord-store:single-miniature?variant=12", "Gang Single Miniature: Golem", "5060000000028", 7.0),
+    }
+    assert rows["G-1"].imageUrl == "https://cdn.example/brawler.jpg"
+    assert rows["G-2"].imageUrl == "https://cdn.example/gang.jpg"  # none of its own
+    assert (rows["G-1"].availability, rows["G-2"].availability) == ("in_stock", "out_of_stock")
+    assert calls.count("/products/single-miniature.js") == 1  # one page states both barcodes
+    assert result.full_sweep and result.cursor["pending_details"] == []
+
+
+def test_a_paint_set_keeps_the_names_its_page_lists() -> None:
+    product = {
+        "handle": "set", "title": "Core Paint Set", "vendor": "Hobby Accessories", "variants": [{"id": 1, "sku": "S-1"}],
+        "body_html": "<p>Our paints are made for miniatures.</p><p>Contains 2 paints:</p><ul><li>Old Rust</li>"
+                     "<li>Port Red</li></ul><p>Each paint bottle contains 17ML of the specified colour and conforms to a standard.</p>",
+    }
+    scope = {"contents": "names", "contentsOf": "Paint Set$", "contentsAfter": r"^contains \d+ paints"}
+
+    boxed, _ = _run_shop([product], {}, manufacturer="Warlord Games", **scope)
+    other, _ = _run_shop([{**product, "title": "Paint Rack"}], {}, manufacturer="Warlord Games", **scope)
+
+    assert boxed.observations[0].hints["contentNames"] == ["Old Rust", "Port Red"]
+    assert "contentNames" not in other.observations[0].hints
+
+
+def test_variants_that_share_one_number_are_one_row() -> None:
+    product = _gang()
+    product["variants"][1]["sku"] = "G-1"
+
+    result, _ = _run_shop([product], {}, variants=True, manufacturer="Warlord Games")
+
+    assert [(o.key, o.name) for o in result.observations] == [
+        ("mfr-warlord-store:single-miniature", "Gang Single Miniature")
+    ]
+
+
+def test_without_the_option_a_product_stays_one_row_and_its_vendor_must_be_known() -> None:
+    assert _run_shop([_gang()], {})[0].observations == []
+
+    result, _ = _run_shop([_gang()], {}, manufacturer="Warlord Games")
+
+    assert [(o.sku, o.manufacturer, o.hints["vendor"]) for o in result.observations] == [
+        ("G-1", "warlord-games", "Rumbleslam")
+    ]

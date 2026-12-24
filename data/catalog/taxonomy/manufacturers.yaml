@@ -679,3 +679,10 @@ manufacturers:
         replace: 'MMP-Set-\1'
         reason: the boxes' number has a space in it on the shop, 7 rows, and an id has none
     vendorNames: [Mission Models]
+  - slug: ttcombat
+    name: TTCombat
+    # Cornish maker of MDF scenery, paints, and the games Rumbleslam, Carnevale, Dropfleet Commander,
+    # Dropzone Commander and Half Tilt.
+    # The letters tell the game and the faction (TTCGR-VAT-023), or the scenery line (TTSCW-WAR-045).
+    codePattern: '[A-Z]+(?:-[A-Z0-9]+)*-?\d+|GS\d+INCH|BRFLY|TTPXMM-BUN'
+    vendorNames: [TTCombat, TT Combat, Troll Trader Combat]

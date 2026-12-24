@@ -1,0 +1,37 @@
+id: mfr-ttcombat
+kind: manufacturer
+makes: [ttcombat]
+strategy: shopify
+baseUrl: https://ttcombat.com
+scope:
+  # The shop is the maker's own. Its vendor field holds the game or the scenery line, which
+  # taxonomy/category-rules/mfr-ttcombat.yaml reads.
+  manufacturer: TTCombat
+  currency: gbp
+  # 40 products are sold in variants, 582 articles in all: the single miniatures of a Rumbleslam or
+  # Carnevale gang, the sizes of a gaming mat (2026-12-24).
+  variants: true
+  # A paint set's page lists its paints by name, a line each, after a line that counts them.
+  contents: names
+  contentsOf: '\bPaint Set$|^(Candy Coats|Washes|Metallics) Set$'
+  contentsAfter: '^(This starter set )?contains \d+ paints\b|^Paints included'
+politeness:
+  rps: 0.4
+# Notes on how a product is sold: `- Direct Only`, `- SOV Direct Only`, `(Resin Direct Only)`,
+# `*CHRISTMAS EXCLUSIVE*`, and a lone asterisk after one paint.
+titleAdds:
+  - '\s*\*+CHRISTMAS EXCLUSIVE\*+'
+  - '\s+- CHRISTMAS EXCLUSIVE'
+  - '\s+\((?:Resin )?Direct Only\)'
+  - '\s+- (?:(?:Dropzone|Eightfold Syndicate|Fauna|Gifted|Guild|SOV|Strigoi|Vatican) )?Direct [Oo]nly'
+  - '\s+Direct Only'
+  - '\s+\*'
+excludeKeys:
+  - gift-card
+contract:
+  # 1,777 products on 2026-12-24, 2,318 rows with their variants.
+  minCount: 1900
+  maxDropPct: 30
+  requiredFieldRates:
+    name: 1.0
+    sku: 0.95

@@ -45,7 +45,8 @@ PRICE_FIELDS = ("priceGbp", "priceUsd", "priceEur", "priceCad")
 # (scale75, mr-hobby, turbo-dork, vallejo) and THREE declare no block at all (mr-hobby,
 # turbo-dork, vallejo). A tenth `catalog: paints` source, mfr-gw-webstore-paints, has no
 # evidence directory and so no brand file here.
-SET_WORDS = re.compile(r"\b(SET|COLLECTION|FULL RANGE|BRIEFCASE|WOODEN BOX)\b", re.IGNORECASE)
+# TTCombat has a paint called Briefcase Leather Red.
+SET_WORDS = re.compile(r"\b(SET|COLLECTION|FULL RANGE|BRIEFCASE(?! LEATHER)|WOODEN BOX)\b", re.IGNORECASE)
 
 
 def _load():

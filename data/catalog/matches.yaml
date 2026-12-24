@@ -257,6 +257,9 @@ reassignManufacturer:
 
 # `{observation key: [barcodes to disbelieve]}` -- see Matches.rejectEans in resolve/join.py.
 rejectEans:
+  # TTCombat's own shop gives two brushes one barcode. Its Kolinsky brushes run 2 (5061024728122),
+  # 1 (...139), 0 (...146), 2/0 (...153), 3/0 (...160), so the number is brush 0's, not brush 3's (2026-12-24).
+  'mfr-ttcombat:kolinsky-sable-brush-3': ['5061024728146']
   # Vallejo's four Flexisanders are T04001 to T04004 and 8429551930017, then ...031 and ...048. The
   # number goblingaming gives T04002, 8429551930482, is between the steel rule's (T15003) and the
   # pick-up tool's: it is the mould line remover's, T15004, which the shop lists with it too.
