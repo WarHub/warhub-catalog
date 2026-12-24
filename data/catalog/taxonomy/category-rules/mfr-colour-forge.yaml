@@ -1,0 +1,61 @@
+source: mfr-colour-forge
+reason: >-
+  thecolourforge.com is the maker's own WooCommerce shop and its shelves say what a thing is. The
+  range is small enough to have been read whole: 203 products under 29 shelves on 2026-12-23. Only
+  `new-releases`, `hobby-more` and `mdf-accessories` say nothing (the last is the material, and holds
+  paint racks, brush stands and dice towers alike), so no clause names them for those.
+
+clauses:
+  # --- the spray range, which is the maker's paint chart -----------------------------------------
+  - category: paint
+    role: varnish
+    nameMatches: '\bVarnish\b'
+    note: Matt and Satin Varnish
+  - category: paint
+    role: primer
+    hintContainsAny: {categories: [spray-paint, signature-series]}
+    note: the other 38 cans; the maker calls every one a primer
+
+  # --- things used to build and finish -----------------------------------------------------------
+  - category: hobby-auxiliary
+    role: build
+    hintContainsAny: {categories: [glue, magnets, modelling-putty-green-stuff, foamboard]}
+    note: >-
+      glue and its activator, magnets and the sheets they hold to, green stuff, foamboard. Before the
+      movement-tray shelf, which the magnetic sheets stand on too
+  - category: hobby-auxiliary
+    role: basing
+    hintContainsAny:
+      categories: [sand-flock, snow, cork, mdf-bases-basing, plain-bases-basing]
+  - category: hobby-auxiliary
+    role: tool
+    hintContainsAny:
+      categories: [paint-racks-hobby-more, paint-palettes-hobby-more, the-colour-forge-tools]
+    note: racks, pot holders, dry palettes, brush stands, mixing balls, dropper bottles
+  - category: hobby-auxiliary
+    role: tool
+    nameMatches: '\b(Brush Stand|Brush Soap)\b'
+    note: a tin of soap is on no paint chart, so it is not `paint` with role `cleaner`
+  - category: hobby-auxiliary
+    role: applicator
+    hintContainsAny: {categories: [brushes]}
+
+  # --- things played with -----------------------------------------------------------------------
+  - category: game-accessory
+    hintContainsAny:
+      categories: [movement-trays-hobby-more-2, dice-accessories-dice, tokens-gems, token-sets,
+                   objective-markers, tapes-measuring-sticks]
+  - category: game-accessory
+    nameMatches: '\bMarker set\b'
+    note: >-
+      the marker sets that stand only on `hobby-more`
+  - category: game-accessory
+    nameMatches: '\bTerrain Footprint\b'
+    note: >-
+      flat MDF outlines that show where terrain goes: a play aid, on the terrain shelf
+  - category: terrain
+    hintContainsAny: {categories: [the-colour-forge-terrain]}
+
+  # A range made for one game by name.
+  - gameSystems: [infinity]
+    nameMatches: '^Infinity Terrain\b'

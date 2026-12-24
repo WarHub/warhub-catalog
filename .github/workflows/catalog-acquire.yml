@@ -10,7 +10,7 @@ name: Nightly Acquisition
 #   group A1: mfr-warlord-store                                       (budget 2000 nightly)
 #   group A2: mfr-steamforged, mfr-wyrd-store, mfr-warmachine         (budget 1000 nightly)
 #   group B:  mfr-gw-algolia, mfr-manticgames, mfr-para-bellum,
-#             mfr-corvus-belli                                        (budget 3000)
+#             mfr-corvus-belli, mfr-colour-forge                      (budget 3000)
 #   group C:  ret-goblingaming, ret-tistaminis                        (budget 1500 nightly)
 #   group D1: ret-radaddel                                            (budget 1000 nightly,
 #                                                                       2500 weekly override)
@@ -170,7 +170,7 @@ jobs:
             neverBudget: false
             startupDelay: 60
           - group: B
-            sources: mfr-gw-algolia mfr-manticgames mfr-para-bellum mfr-corvus-belli
+            sources: mfr-gw-algolia mfr-manticgames mfr-para-bellum mfr-corvus-belli mfr-colour-forge
             budget: 3000
             weeklyBudget: ''
             weeklyOnly: false

@@ -44,3 +44,19 @@ tamiya:
       rps: 0.4
       collections: [tamiya-acrylic-bottle-paint, tamiya-panel-liner-and-accent-enamels, tamiya-primers, tamiya-spray-lacquer-paint]
       vendors: [TAMIYA, TAMYIA]
+
+colour-forge:
+  # The maker's own shop states no barcode. Its number for an article is the first store's sku.
+  stores:
+    - id: sundonmodelshop
+      platform: shopify
+      baseUrl: https://www.sundonmodelshop.com
+      rps: 0.3
+      collections: [colour-forge]
+      titleMatches: '(?i)500\s?ml'
+    # Three cans the first store does not stock, under the maker's trade numbers (TCF-SPR-001).
+    - id: maelstromgames
+      platform: shopify
+      baseUrl: https://www.maelstromgames.co.uk
+      rps: 0.3
+      collections: [the-colour-forge-spray-paints]

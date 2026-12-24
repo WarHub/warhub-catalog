@@ -1,0 +1,37 @@
+id: mfr-colour-forge
+kind: manufacturer
+makes: [colour-forge]
+strategy: woo-store-api
+baseUrl: https://thecolourforge.com
+scope:
+  # The shop is the maker's own and sells nothing else, so the maker is stated once.
+  manufacturer: The Colour Forge
+  currency: gbp
+  # No gtinFromJsonLd: on 2026-12-23 neither the listing nor a product page stated a barcode.
+politeness:
+  rps: 0.5
+# Not things a hobbyist buys: the display unit shops stand the cans on, its header boards and
+# magnetic price strips, and the caps and nozzle the maker lists to replace broken ones (GBP 0.00, or
+# GBP 99.99 to stop an order). Read one by one on 2026-12-23; the keys are Woo's product ids.
+excludeKeys:
+  - '106888'   # 51164 FSDU module
+  - '126376'   # 50671 FSDU, second version
+  - '125713'   # 54073 stabiliser feet for the FSDU
+  - '125715'   # 54074 stabiliser frames for the FSDU
+  - '616129'   # 58044 FSDU header board, Signature Series
+  - '616130'   # 58045 FSDU magnetic pack, Signature Series
+  - '474105'   # 57186 FSDU magnetic pack, core range
+  - '474106'   # 57187 FSDU header board
+  - '474107'   # 57188 FSDU header bar
+  - '1415041'  # 62994 FSDU magnetic pack, 2026 range
+  - '1482416'  # 63232 FSDU magnetic pack, introductory bundle
+  - '1118931'  # 61414 replacement cap, 500 ml
+  - '1118932'  # 61415 replacement cap, 200 ml
+  - '1118933'  # 61416 replacement nozzle
+contract:
+  # 217 products on 2026-12-23, 203 of them kept; 203 * 0.85 = 172.6.
+  minCount: 172
+  maxDropPct: 30
+  requiredFieldRates:
+    name: 1.0
+    sku: 0.95

@@ -119,6 +119,7 @@ def load_specs(path: Path | None = None) -> dict[str, tuple[dict, list]]:
                         chart_id=chart["id"],
                         url_template=chart.get("urlTemplate"),
                         code_pad=int(chart.get("codePad", 0)),
+                        spellings=dict(chart.get("spellings") or {}),
                         use_catalog_images=bool(chart.get("useCatalogImages", False)),
                         regions=tuple(
                             CellSample(
@@ -340,7 +341,7 @@ def _run_item_image(slug, spec, catalog, client, applied, cross_checks, unmatche
         entry = catalog[code]
         if entry["colourless"]:
             continue  # a clear coat's picture shows what is behind it
-        url = template_url(spec, code) if spec.url_template else entry["imageUrl"]
+        url = template_url(spec, code, entry["key"].rpartition("|")[0]) if spec.url_template else entry["imageUrl"]
         if not url:
             continue
         # A skipped code is never FILLED -- see ItemImageSpec.skip_codes. It is still sampled,

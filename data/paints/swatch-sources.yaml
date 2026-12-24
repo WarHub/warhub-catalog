@@ -129,6 +129,20 @@ army-painter:
       # alternative if review prefers.
       regions:
         - { x0: 0.35, y0: 0.72, x1: 0.42, y1: 0.79 }
+colour-forge:
+  charts:
+    # The maker's Colour Browser (thecolourforge.com/colour-browser) draws each can's colour as a flat
+    # tile with the name across its middle; the region is the band above the name. Its conversion chart
+    # and the labels in its product pictures are printed colours, visibly off from these. A metallic's
+    # tile is a sheen from dark to bright: Steelforge Silver, "a gun metal", comes out near black.
+    - id: colour-browser
+      type: item-image
+      urlTemplate: https://thecolourforge.com/wp-content/uploads/colour-compare-buttons/{name}.png
+      spellings: { Dissenter Green: disseneter-green, Siege Armour: seige-armour }
+      rejectBackdrop: false
+      maxSpread: 120
+      skipCodes: ['47726']
+      region: { x0: 0.08, y0: 0.08, x1: 0.92, y1: 0.22 }
 two-thin-coats:
   rps: 0.5
   charts:

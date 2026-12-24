@@ -103,6 +103,8 @@ public static partial class RoleClassifier
         "ammo-mig" => ClassifyAmmo(set, name),
         "army-painter" => ClassifyArmyPainter(set, name),
         "citadel-colour" or "warhammer-colour" => ClassifyCitadel(set, name),
+        // The maker calls every can a primer but its two varnishes, the MDF Sealer included.
+        "colour-forge" => name.EndsWith(" Varnish", StringComparison.Ordinal) ? Varnish : Primer,
         "coat-darmes" => set == "Brushscape Range" ? Texture : null,
         "green-stuff-world" => ClassifyGreenStuffWorld(set),
         "kimera-kolors" => Colour,

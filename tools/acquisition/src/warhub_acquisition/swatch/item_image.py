@@ -20,7 +20,9 @@ cross-check output).
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+import re
+from collections.abc import Mapping
+from dataclasses import dataclass, field
 
 from warhub_acquisition.swatch.grid_image import CellSample
 from warhub_acquisition.swatch.pdf_chart import (
@@ -40,10 +42,13 @@ _BACKDROP_DISTANCE = 18.0
 @dataclass(frozen=True)
 class ItemImageSpec:
     chart_id: str
-    # Exactly one URL source: a `{code}` template (code optionally zero-padded to code_pad),
-    # or the catalog's own harvested imageUrl per paint (use_catalog_images).
+    # Exactly one URL source: a `{code}` template (code optionally zero-padded to code_pad), a
+    # `{name}` one (the paint's name in lower case, hyphens between the words; `spellings` has the
+    # files whose name is another), or the catalog's own harvested imageUrl per paint
+    # (use_catalog_images).
     url_template: str | None = None
     code_pad: int = 0
+    spellings: Mapping[str, str] = field(default_factory=dict)
     use_catalog_images: bool = False
     # Candidate regions tried IN ORDER; the first that passes every guard wins. Product-photo
     # layouts drift across a brand's label generations, so one fixed window can reject most of
@@ -66,9 +71,10 @@ class ItemImageSpec:
     max_spread: float = 60.0
 
 
-def template_url(spec: ItemImageSpec, code: str) -> str:
+def template_url(spec: ItemImageSpec, code: str, name: str) -> str:
     padded = code.zfill(spec.code_pad) if spec.code_pad else code
-    return (spec.url_template or "").replace("{code}", padded)
+    file_name = spec.spellings.get(name) or re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+    return (spec.url_template or "").replace("{code}", padded).replace("{name}", file_name)
 
 
 def sample_item(image, code: str, spec: ItemImageSpec) -> tuple[Swatch | None, str | None]:

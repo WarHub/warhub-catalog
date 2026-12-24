@@ -2342,7 +2342,13 @@ bundles:
 #   is kept as the alias rather than corrected away.
 # Armada Extra Dice Set: one page of Mantic's shop, MGARM106 when it was first read and 8848120401
 #   since; the barcode, 5060469666457, came with the first.
+# The Colour Forge's brush pack: its shop lists the pack of three twice, once for hobbyists (52740) and
+#   once marked STORE ONLY for the shops that resell it (59476), with one text.
+# The Colour Forge's 10th edition objective markers: 54437 is an empty page in its shop, with no text and
+#   no picture; 54646 is the finished one, under the same name and price.
 codeAliases:
+  colour-forge/59476: colour-forge/52740
+  colour-forge/54437: colour-forge/54646
   mantic-games/8848120401: mantic-games/MGARM106
   warlord-games/302412408: warlord-games/302412504
   warlord-games/452600003: warlord-games/452610003
