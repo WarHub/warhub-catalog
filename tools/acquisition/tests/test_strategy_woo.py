@@ -582,6 +582,23 @@ def read(cursor: dict, answers: dict[str, httpx.Response], run_date: str = "2026
     return result, asked
 
 
+def test_a_barcode_in_the_listing_spares_the_page() -> None:
+    """Gamers Grass fills in WooCommerce's own field for it, 157 of 279 (2026-12-25)."""
+    alpha, bravo = two_known_products_page()
+    listed = [{**alpha, "global_unique_id": "0738956787880"}, {**bravo, "global_unique_id": ""}]
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/wp-json/wc/store/products":
+            return httpx.Response(200, json=listed if request.url.params["page"] == "1" else [])
+        assert request.url.path == "/bravo/"
+        return httpx.Response(200, text=NO_GTIN_HTML)
+
+    client = PoliteClient(MANTIC_BASE, transport=httpx.MockTransport(handler), sleep=lambda s: None)
+    result = woo_strategy(mantic_descriptor(), client, {}, context(mantic_taxonomy()))
+    assert [observation.ean for observation in result.observations] == ["0738956787880", None]
+    assert result.cursor == {"gtin": {}, "detailMisses": {"200": 1}, "gone": {}}
+
+
 def test_every_page_is_read_again_when_its_turn_comes() -> None:
     known = {"gtin": {"200": "5000000000000"}, "detailMisses": {"100": 3}, "gone": {}}
     page = httpx.Response(200, text='<script type="application/ld+json">{"@type": "Product", "gtin": "5"}</script>')
