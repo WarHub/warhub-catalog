@@ -74,6 +74,9 @@ public class RosterLoaderTests
           statusBasis: gw-storefront
           introduced: '2026-10-24'
           ean: '5011921275571'
+          additionalEans: ['5011921275458']
+          shopBarcodes:
+          - {ean: '5011921275458', statedBy: [ret-gamenerdz]}
           skus:
           - {code: '99189961216', ean: '5011921275571', region: ROW}
           tone: 1
@@ -94,7 +97,10 @@ public class RosterLoaderTests
         string dir = Dir(("warhammer-colour", Minimal));
         try
         {
-            Assert.Equal(2, RosterLoader.Load(dir)["warhammer-colour"].Releases.Count);
+            List<RosterRelease> releases = RosterLoader.Load(dir)["warhammer-colour"].Releases;
+            Assert.Equal(2, releases.Count);
+            RosterShopBarcode shop = Assert.Single(releases[0].ShopBarcodes!);
+            Assert.Equal(("5011921275458", "ret-gamenerdz"), (shop.Ean, Assert.Single(shop.StatedBy!)));
         }
         finally
         {
@@ -118,6 +124,7 @@ public class RosterLoaderTests
     [InlineData("  tone: 1\n", "  tone: 0\n", "tone 0 is below 1")]
     [InlineData("  volumeMl: 12\n", "  volumeMl: 0\n", "volumeMl 0 is not a volume")]
     [InlineData("ean: '5011921275571', region", "ean: '5011921275588', region", "SKU 99189961216's barcode 5011921275588 is in neither ean nor additionalEans")]
+    [InlineData("- {ean: '5011921275458'", "- {ean: '5011921275465'", "the shops' barcode 5011921275465 is in neither ean nor additionalEans")]
     [InlineData("reason: relabel", "reason: rename", "link reason 'rename' is not one of")]
     [InlineData("{brandSlug: citadel-colour,", "{brandSlug: citadel-paints,", "a link names brand 'citadel-paints', which is not registered")]
     [InlineData("{brandSlug: citadel-colour, releaseKey: gw:21-25/base/12ml,", "{brandSlug: warhammer-colour, releaseKey: gw:20-021/tone-pro/12ml,", "links to itself")]
