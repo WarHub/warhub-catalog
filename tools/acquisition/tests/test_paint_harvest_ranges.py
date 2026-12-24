@@ -31,7 +31,7 @@ harvest = _load()
 @pytest.fixture
 def evidence(monkeypatch, tmp_path: Path):
     """Synthetic evidence over an empty catalog and an empty prior harvest; the real descriptors."""
-    for name in ("EVIDENCE_DIR", "BRANDS_DIR", "STORES_DIR", "OUT_DIR"):
+    for name in ("EVIDENCE_DIR", "BRANDS_DIR", "STORES_DIR", "LISTS_DIR", "OUT_DIR"):
         directory = tmp_path / name.lower()
         directory.mkdir()
         monkeypatch.setattr(harvest, name, directory)

@@ -121,6 +121,17 @@ public class PaintRecordMapperTests
         Assert.Equal(Yaml(paint), Yaml(PaintRecordMapper.ToPaint(PaintRecordMapper.ToRecord(paint))));
     }
 
+    [Theory]
+    [InlineData(null, false, "current", "unknown")]
+    [InlineData(null, true, "discontinued", "out_of_stock")]
+    [InlineData("discontinued", true, "discontinued", "out_of_stock")]
+    [InlineData("suspected-discontinued", true, "suspected-discontinued", "unknown")]
+    public void ToRecord_DerivesTheAvailabilityOfAFreshPaint(string? status, bool discontinued, string expected, string availability)
+    {
+        PaintRecord r = PaintRecordMapper.ToRecord(P() with { Status = status, Availability = null, IsDiscontinued = discontinued });
+        Assert.Equal((expected, availability), (r.Status, r.Availability));
+    }
+
     [Fact]
     public void ToRecord_KeepsTheCarriedStatus_UnlessTheFlagWasFlipped()
     {

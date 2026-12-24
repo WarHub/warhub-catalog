@@ -240,6 +240,50 @@ public class CliEndToEndTests
     }
 
     /// <summary>
+    /// A harvest that finds a paint nowhere at its maker's decides its status, though upstream goes on
+    /// listing it. The suspicion ends with the first run whose harvest no longer states it.
+    /// </summary>
+    [Fact]
+    public async Task RunAsync_AHarvestsSuspicion_HoldsWhileItIsStated()
+    {
+        string root = Path.Combine(Path.GetTempPath(), $"paint-cli-suspected-{Guid.NewGuid():N}");
+        string srcDir = Path.Combine(root, "src");
+        string outDir = Path.Combine(root, "out");
+        string harvestDir = Path.Combine(root, "harvest");
+        string harvestFile = Path.Combine(harvestDir, "vallejo.yaml");
+        foreach (string dir in new[] { srcDir, harvestDir })
+            Directory.CreateDirectory(dir);
+
+        try
+        {
+            CancellationToken token = TestContext.Current.CancellationToken;
+            await File.WriteAllTextAsync(Path.Combine(srcDir, "Vallejo.md"), VallejoSample, token);
+            string[] args = ["--source", srcDir, "--output", outDir, "--harvest", harvestDir];
+            async Task<(string?, string?)> RunAsync(string harvest)
+            {
+                await File.WriteAllTextAsync(harvestFile, harvest, token);
+                Assert.Equal(0, await PaintCatalogApp.RunAsync(args));
+                string yaml = await File.ReadAllTextAsync(Path.Combine(outDir, "brands", "vallejo.yaml"), token);
+                return (FieldOf(yaml, "Flat Red", "status"), FieldOf(yaml, "Flat Red", "availability"));
+            }
+
+            const string Stated = """
+                vallejo:
+                  enrich:
+                    Flat Red|Model Color: {status: suspected-discontinued, source: mfr-x}
+                """;
+            Assert.Equal(("current", "unknown"), await RunAsync("vallejo: {}"));
+            Assert.Equal(("suspected-discontinued", "unknown"), await RunAsync(Stated));
+            Assert.Equal(("suspected-discontinued", "unknown"), await RunAsync(Stated));
+            Assert.Equal(("current", "unknown"), await RunAsync("vallejo: {}"));
+        }
+        finally
+        {
+            Directory.Delete(root, recursive: true);
+        }
+    }
+
+    /// <summary>
     /// The ledger is per-run operational state and warhub-catalog commits it OUTSIDE data/paints/,
     /// because catalog-publish.yml triggers on that tree and the ledger churns ~8.4k lines a week
     /// with no catalog change behind it. --liveness is what makes that possible, so it is asserted

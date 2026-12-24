@@ -31,7 +31,9 @@ public static partial class RangeTypes
         ("ak-interactive", "Technical", ["Abteilung 502 Pigments", "Weathering Effects"]),
         ("ak-interactive", "Wash", ["Acrylic Wash"]),
 
-        ("ak-real-color", "Standard", ["Real Colors - AFV", "Real Colors - Standard"]),
+        ("ak-real-color", "Standard", ["Real Colors - AFV", "Real Colors - Civil (Dropper)", "Real Colors - Military (Dropper)",
+            "Real Colors - Standard", "Real Colors - Standard (Dropper)"]),
+        ("ak-real-color", "Varnish", ["Real Colors - Varnish"]),
         ("ak-real-color", "Air", ["Real Colors - Air"]),
 
         ("ammo-mig", "Standard", ["Acrylics"]),

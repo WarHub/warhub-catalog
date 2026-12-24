@@ -1,0 +1,222 @@
+# Hand-read from the maker's own catalogue: the 180 Real Colors AK sells since it moved the range
+# from 10 ml glass jars to dropper bottles. AK's shop lists no page of the range (its category does not
+# answer), so this is the only maker's list there is.
+#
+# Read by bridge_akrealcolor in tools/acquisition/scripts/gen_paint_harvest.py. Every paint here
+# becomes an addition. `previous` is the code the catalogue's conversion chart prints for the jar the
+# bottle replaces ("New format, same formula"): the harvest marks that paint superseded by this one.
+# The catalogue says the range "consists of 180 colors", so every paint of the ranges under `withdrawn`
+# is discontinued, the ones without a successor too. Colours are not here: they are sampled from the
+# same pages (data/paints/swatch-sources.yaml), and barcodes come from the product catalog.
+#
+# AK prints its ranges as Standard, Civil and Military. "(Dropper)" is ours: without it the new
+# Standard range would carry the name of the old one.
+#
+# To update: open the newest catalogue from https://ak-masters.com, add what is new, and never take a
+# paint out because a newer catalogue dropped it.
+ak-real-color:
+  lists:
+    - title: 'AK Interactive Catalogue 2026'
+      url: https://ak-masters.com/app/pdf/AK_Catalogue2026.pdf
+      pages: '37-49'
+      read: '2026-12-23'
+  withdrawn: [Real Colors - AFV, Real Colors - Air, Real Colors - Standard]
+  ranges:
+    - set: Real Colors - Standard (Dropper)
+      volumeMl: 18
+      container: dropper
+      paints:
+        RC801: {name: "Flat Varnish", previous: RC500}
+        RC802: {name: "Satin Varnish", previous: RC501}
+        RC803: {name: "Gloss Varnish", previous: RC502}
+        RC804: {name: "Flat Black RAL 9005", previous: RC001}
+        RC805: {name: "Rubber Black", previous: RC022}
+        RC806: {name: "Flat White RAL 9003", previous: RC004}
+        RC807: {name: "Cream White RAL 9001", previous: RC002}
+        RC808: {name: "Off White", previous: RC013}
+        RC809: {name: "White Grey RAL 9002", previous: RC003}
+        RC810: {name: "Red RAL 3000", previous: RC006}
+        RC811: {name: "Signal Red RAL 3020", previous: RC005}
+        RC812: {name: "Orange RAL 2004", previous: RC009}
+        RC813: {name: "Maize Yellow RAL 1006", previous: RC008}
+        RC814: {name: "Yellow RAL 1003", previous: RC007}
+        RC815: {name: "Buff", previous: RC014}
+        RC816: {name: "Pale Blue", previous: RC017}
+        RC817: {name: "Blue RAL 5001", previous: RC011}
+        RC818: {name: "Pure Blue RAL 5005", previous: RC010}
+        RC819: {name: "Gun Metal", previous: RC015}
+        RC820: {name: "Aluminium", previous: RC020}
+        RC821: {name: "Clear Red", previous: RC503}
+        RC822: {name: "Clear Blue", previous: RC504}
+        RC823: {name: "Clear Green", previous: RC505}
+        RC824: {name: "Clear Orange", previous: RC506}
+        RC825: {name: "Clear Yellow", previous: RC507}
+        RC826: {name: "Clear Smoke", previous: RC508}
+    - set: Real Colors - Civil (Dropper)
+      volumeMl: 18
+      container: dropper
+      paints:
+        RC827: {name: "Solid White"}
+        RC828: {name: "British F1 Black 1972-1986"}
+        RC829: {name: "Carbon Fibre Grey"}
+        RC830: {name: "Wheel Rim Gold"}
+        RC831: {name: "Fork Gold"}
+        RC832: {name: "Alfa BT Red"}
+        RC833: {name: "Maranello F1 Red 1970s-1980s"}
+        RC834: {name: "Maranello Red 300"}
+        RC835: {name: "Italian Red"}
+        RC836: {name: "Panigale Red"}
+        RC837: {name: "Fluorescent Red RAL 3026"}
+        RC838: {name: "Fluorescent Orange"}
+        RC839: {name: "Gulf Orange"}
+        RC840: {name: "Jäger Orange"}
+        RC841: {name: "French F1 Yellow 1970s-1980s"}
+        RC842: {name: "Light Blue"}
+        RC843: {name: "Tyrrell Blue"}
+        RC844: {name: "Gulf Blue"}
+        RC845: {name: "Rally Blue 74F 1997-2002"}
+        RC846: {name: "Rally Blue 02C 2001-2006"}
+        RC847: {name: "British Racing Green"}
+        RC848: {name: "Vaillant Green"}
+        RC849: {name: "Ninja Green"}
+        RC850: {name: "Holographic Pearl"}
+    - set: Real Colors - Military (Dropper)
+      volumeMl: 18
+      container: dropper
+      paints:
+        RC851: {name: "Elfenbein-Ivory RAL 1001 (Interior Color)", previous: RC046}
+        RC852: {name: "Olivgrün-Olive Green RAL 6003", previous: RC047}
+        RC853: {name: "Graugrün-Grey Green RAL 7008", previous: RC053}
+        RC854: {name: "Hellgrau-Light Grey RAL 7009 (Interior Color)", previous: RC054}
+        RC855: {name: "Dunkelbraun-Dark Brown RAL 7017", previous: RC056}
+        RC856: {name: "Dunkelgrau-Dark Grey RAL 7021", previous: RC057}
+        RC857: {name: "Grau-Grey RAL 7027", previous: RC058}
+        RC858: {name: "Dunkelgelb nach Muster-Dark Yellow acc. to Sample", previous: RC059}
+        RC859: {name: "Dunkelgelb-Dark Yellow RAL 7028", previous: RC060}
+        RC860: {name: "Dunkelgelb Ausgabe 44-Dark Yellow 1944 RAL 7028", previous: RC061}
+        RC861: {name: "Gelbbraun-Yellow Brown RAL 8000", previous: RC063}
+        RC862: {name: "Rot (Rotbraun)-Red (Red Brown) RAL 8012", previous: RC067}
+        RC863: {name: "Rot (Rotbraun)-Red (Red Brown) RAL 8013", previous: RC066}
+        RC864: {name: "Rotbraun-Red Brown RAL 8017", previous: RC068}
+        RC865: {name: "Braun-Brown RAL 8020", previous: RC069}
+        RC866: {name: "Silver Grey No.28 (BS381)", previous: RC038}
+        RC867: {name: "Slate No.34 (BS381)", previous: RC039}
+        RC868: {name: "Light Stone No.61 (BS381)", previous: RC040}
+        RC869: {name: "Portland Stone No.64 (BS381)", previous: RC041}
+        RC870: {name: "British Dark Olive Green PFI", previous: RC042}
+        RC871: {name: "British Desert Pink ZI", previous: RC043}
+        RC872: {name: "British Light Mud", previous: RC044}
+        RC873: {name: "S.C.C. No.1A Very Dark Brown", previous: RC034}
+        RC874: {name: "S.C.C. No.2 Brown", previous: RC035}
+        RC875: {name: "S.C.C. No.15 Olive Drab", previous: RC037}
+        RC876: {name: "Russian Green Protective 4BO", previous: RC073}
+        RC877: {name: "Russian Modern Green", previous: RC098}
+        RC878: {name: "Russian Greyish Yellow", previous: RC099}
+        RC879: {name: "Russian Grey Green", previous: RC100}
+        RC880: {name: "IDF Early Sand Yellow", previous: RC096}
+        RC881: {name: "IDF Sand Grey 1970s-1980s", previous: RC095}
+        RC882: {name: "IDF Modern Grey", previous: RC094}
+        RC883: {name: "No.9/No.22 Olive Drab (WWII)", previous: RC023}
+        RC884: {name: "Olive Drab Faded", previous: RC024}
+        RC885: {name: "CARC Tan 686A FS 33446", previous: RC079}
+        RC886: {name: "NATO Green", previous: RC080}
+        RC887: {name: "NATO Brown", previous: RC081}
+        RC888: {name: "NATO Black", previous: RC082}
+        RC889: {name: "Light Gull Grey FS 16440", previous: RC220}
+        RC890: {name: "ADC Grey FS 16473", previous: RC221}
+        RC891: {name: "Insignia White FS 17875", previous: RC222}
+        RC892: {name: "Earth Brown FS 30099", previous: RC029}
+        RC893: {name: "Earth Red FS 30117", previous: RC031}
+        RC894: {name: "Field Drab FS 30118", previous: RC085}
+        RC895: {name: "Dark Tan FS 30219", previous: RC225}
+        RC896: {name: "Sand FS 30277", previous: RC084}
+        RC897: {name: "Desert Sand FS 30279", previous: RC032}
+        RC898: {name: "Sand FS 33531", previous: RC226}
+        RC899: {name: "US Army Helo Drab FS 34031", previous: RC229}
+        RC900: {name: "Forest Green FS 34079", previous: RC027}
+        RC901: {name: "Olive Drab FS 34087", previous: RC026}
+        RC902: {name: "Dull Dark Green FS 34092", previous: RC230}
+        RC903: {name: "USMC Green FS 34095", previous: RC209}
+        RC904: {name: "Field Green FS 34097", previous: RC231}
+        RC905: {name: "Green FS 34102", previous: RC083}
+        RC906: {name: "Interior Green FS 34151", previous: RC028}
+        RC907: {name: "Pale Green FS 34227", previous: RC232}
+        RC908: {name: "Intermediate Blue FS 35164", previous: RC235}
+        RC909: {name: "Medium Blue Grey FS 35237", previous: RC237}
+        RC910: {name: "Air Superiority Blue FS 35450", previous: RC239}
+        RC911: {name: "Duck Egg Blue FS 35622", previous: RC241}
+        RC912: {name: "Grey FS 36081", previous: RC243}
+        RC913: {name: "Medium Gunship Grey FS 36118", previous: RC244}
+        RC914: {name: "Have Glass Grey FS 36170", previous: RC245}
+        RC915: {name: "F-15 Dark Grey (Mod Eagle) FS 36176", previous: RC246}
+        RC916: {name: "Dark Gull Grey FS 36231", previous: RC247}
+        RC917: {name: "Aggressor Grey FS 36251", previous: RC248}
+        RC918: {name: "Medium Grey FS 36270", previous: RC249}
+        RC919: {name: "Dark Ghost Grey FS 36320", previous: RC251}
+        RC920: {name: "Light Ghost Grey FS 36375", previous: RC252}
+        RC921: {name: "Light Grey FS 36495", previous: RC253}
+        RC922: {name: "Camouflage Grey FS 36622", previous: RC254}
+        RC923: {name: "M-485 Blue Grey", previous: RC256}
+        RC924: {name: "Sea Blue", previous: RC257}
+        RC925: {name: "Dark Sea Blue", previous: RC258}
+        RC926: {name: "Dark Olive Drab 41", previous: RC259}
+        RC927: {name: "Medium Green 42", previous: RC260}
+        RC928: {name: "Neutral Grey 43", previous: RC261}
+        RC929: {name: "US Interior Yellow Green", previous: RC262}
+        RC930: {name: "Zinc Chromate Yellow", previous: RC263}
+        RC931: {name: "Bronze Green", previous: RC264}
+        RC932: {name: "RLM 02 RLM-Grau (1938)", previous: RC265}
+        RC933: {name: "RLM 02 RLM-Grau (1941)", previous: RC266}
+        RC934: {name: "RLM 04", previous: RC267}
+        RC935: {name: "RLM 65 (1938)", previous: RC271}
+        RC936: {name: "RLM 65 (1941)", previous: RC272}
+        RC937: {name: "RLM 66 (1938)", previous: RC339}
+        RC938: {name: "RLM 66 (1941)", previous: RC273}
+        RC939: {name: "RLM 70", previous: RC274}
+        RC940: {name: "RLM 71", previous: RC275}
+        RC941: {name: "RLM 74", previous: RC278}
+        RC942: {name: "RLM 75", previous: RC279}
+        RC943: {name: "RLM 76 Version 1", previous: RC320}
+        RC944: {name: "RLM 76 Version 2", previous: RC321}
+        RC945: {name: "RLM 76 Late War Variation", previous: RC322}
+        RC946: {name: "RLM 78", previous: RC280}
+        RC947: {name: "RLM 79", previous: RC282}
+        RC948: {name: "RLM 80", previous: RC284}
+        RC949: {name: "RLM 81 Ver.2 (incorrectly called RLM 83)", previous: RC324}
+        RC950: {name: "RLM 81 Version 3", previous: RC325}
+        RC951: {name: "RLM 82", previous: RC326}
+        RC952: {name: "IJN J3 Hai-Iro (Grey)", previous: RC302}
+        RC953: {name: "IJN J3 SP (Amber Grey)", previous: RC303}
+        RC954: {name: "IJN D1 Deep Green Black", previous: RC304}
+        RC955: {name: "IJN D2 Green Black", previous: RC305}
+        RC956: {name: "IJN M3(M) Mitsubishi Interior Green", previous: RC306}
+        RC957: {name: "IJN M3(N) Nakajima Interior Green", previous: RC307}
+        RC958: {name: "IJN / IJA Aotake"}
+        RC959: {name: "RAF Sky Grey", previous: RC285}
+        RC960: {name: "RAF Dark Green", previous: RC286}
+        RC961: {name: "RAF Dark Earth", previous: RC287}
+        RC962: {name: "RAF Ocean Grey", previous: RC288}
+        RC963: {name: "RAF Medium Sea Grey BS381C/637", previous: RC289}
+        RC964: {name: "RAF Sky / FS 34424", previous: RC290}
+        RC965: {name: "RAF Azure Blue", previous: RC291}
+        RC966: {name: "RAF Middle Stone", previous: RC292}
+        RC967: {name: "RAF Cockpit Grey-Green", previous: RC293}
+        RC968: {name: "RAF Dark Slate Grey", previous: RC294}
+        RC969: {name: "RAF Extra Dark Sea Grey BS381C/640", previous: RC295}
+        RC970: {name: "RAF Dark Sea Grey BS381C/638", previous: RC296}
+        RC971: {name: "RAF PRU Blue BS381C/636", previous: RC297}
+        RC972: {name: "RAF Light Aircraft Grey BS381C/627", previous: RC298}
+        RC973: {name: "RAF Barley Grey BS381C/626", previous: RC299}
+        RC974: {name: "AMT-1 Light Brown", previous: RC313}
+        RC975: {name: "AMT-4 / A-24m Green", previous: RC315}
+        RC976: {name: "AMT-7 Light Blue", previous: RC316}
+        RC977: {name: "AMT-11 Blue Grey", previous: RC317}
+        RC978: {name: "AMT-12 Dark Grey", previous: RC318}
+        RC979: {name: "A-14 Interior Steel Grey", previous: RC319}
+        RC980: {name: "Russian Cockpit Turquoise", previous: RC206}
+    # Page 38, printed beside the range. The size is the shops': the catalogue gives none.
+    - set: Real Colors - Varnish
+      volumeMl: 120
+      container: bottle
+      paints:
+        RC705: {name: "Super Gloss Finish 1K"}

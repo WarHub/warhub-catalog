@@ -601,8 +601,12 @@ internal static class PaintCatalogApp
                         .Select(k => $"{brandSlug}/{k}").ToHashSet(StringComparer.Ordinal);
                     var knownLedgerKeys = reconciled.Records
                         .Select(p => $"{brandSlug}/{adapter.IdentityKey(p)}").ToList();
+                    // Upstream still listing a paint does not answer a harvest that found it
+                    // nowhere at its maker's, so only the other suspicions can end here.
+                    var suspectedByHarvest = fresh.Where(p => p.Status == "suspected-discontinued")
+                        .Select(adapter.IdentityKey).ToHashSet(StringComparer.Ordinal);
                     var currentlyFlagged = reconciled.Records
-                        .Where(p => p.Status == "suspected-discontinued")
+                        .Where(p => p.Status == "suspected-discontinued" && !suspectedByHarvest.Contains(adapter.IdentityKey(p)))
                         .Select(p => $"{brandSlug}/{adapter.IdentityKey(p)}")
                         .ToHashSet(StringComparer.Ordinal);
 

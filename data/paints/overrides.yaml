@@ -535,6 +535,15 @@ additions:
 # MINTS a new one, stranding the old.
 aliases:
   ak-interactive:
+    # Names broken upstream: a search-and-replace that put AK into Hairyokushoku, slips of the
+    # keyboard, and an ampersand left as HTML.
+    'Air|Hairyokushoku (grey-green)|AK2261|#A7A898': 'Air|HairAKyokushoku (grey-green)|AK2261|#A7A898'
+    'Air|Hairanshoku (grey Indigo)|AK2262|#485B59': 'Air|HairAKanshoku (grey Indigo)|AK2262|#485B59'
+    'Air|Q1 Anti-glare Blue-black|AK2066|#151716': 'Air|Q1 Anti-glare Blue-blacl|AK2066|#151716'
+    'Air|M3 (n) Nakajima Interior Green|AK2068|#4A4A30': 'Air|M3 (n) Kakajima Interior Green|AK2068|#4A4A30'
+    'Air|FS 36251 Aggressor Grey|AK2142|#75807C': 'Air|FS 36251 Agressor Grey|AK2142|#75807C'
+    'Figures|Grey Green / Field Grey Lights -68-|AK3143|#787A53': 'Figures|Grey Green / Filed Grey Lights -68-|AK3143|#787A53'
+    'Air (3rd Gen)|Radome & Wheel Hub Green|AK11919|#2C652E': 'Air (3rd Gen)|Radome &amp; Wheel Hub Green|AK11919|#2C652E'
     # Paired with the `colourless: true` assertions in this brand's section below. Clearing a
     # stand-in hex MOVES the identity (`set|name|productCode|hex`), so without these the
     # reconciler mints a hexless twin and leaves the coloured record standing beside it --
@@ -1131,6 +1140,8 @@ aliases:
     Humbrol Acrylics - Gloss|Gloss Varnish|35|: Humbrol Acrylics - Gloss|Gloss Varnish|35|#FFFFFF
     Humbrol Acrylics - Gloss|Satin Varnish|135|: Humbrol Acrylics - Gloss|Satin Varnish|135|#FFFFFF
   ammo-mig:
+    # An ampersand left as HTML.
+    'Acrylics|Rubber & Tires|AMIG0033|#3D383C': 'Acrylics|Rubber &amp; Tires|AMIG0033|#3D383C'
     # Paired with the `colourless: true` assertions in this brand's section below. Clearing a
     # stand-in hex MOVES the identity (`set|name|productCode|hex`), so without these the
     # reconciler mints a hexless twin and leaves the coloured record standing beside it --
@@ -2759,6 +2770,22 @@ p3:
     colourless: true
 
 ak-interactive:
+  # Names broken upstream: a search-and-replace that put AK into Hairyokushoku, slips of the
+  # keyboard, and an ampersand left as HTML.
+  'HairAKyokushoku (grey-green)|Air':
+    name: 'Hairyokushoku (grey-green)'
+  'HairAKanshoku (grey Indigo)|Air':
+    name: 'Hairanshoku (grey Indigo)'
+  'Q1 Anti-glare Blue-blacl|Air':
+    name: 'Q1 Anti-glare Blue-black'
+  'M3 (n) Kakajima Interior Green|Air':
+    name: 'M3 (n) Nakajima Interior Green'
+  'FS 36251 Agressor Grey|Air':
+    name: 'FS 36251 Aggressor Grey'
+  'Grey Green / Filed Grey Lights -68-|Figures':
+    name: 'Grey Green / Field Grey Lights -68-'
+  'Radome &amp; Wheel Hub Green|Air (3rd Gen)':
+    name: 'Radome & Wheel Hub Green'
   # --- colourless utility products (2026-08-13) ---
   Crackle Medium|Auxiliary (3rd Gen):
     colourless: true   # cleared #ACACAC
@@ -2813,8 +2840,25 @@ ak-real-color:
     colourless: true   # cleared #E5E5E5
   Satin Varnish|Real Colors - Standard:
     colourless: true   # cleared #DCDCDC
+  Flat Varnish|Real Colors - Standard (Dropper):
+    colourless: true
+  Gloss Varnish|Real Colors - Standard (Dropper):
+    colourless: true
+  Satin Varnish|Real Colors - Standard (Dropper):
+    colourless: true
+  # The catalogue draws both as a white square in a frame, which the sampler cannot tell from paper.
+  Flat White RAL 9003|Real Colors - Standard (Dropper):
+    hex: '#FFFFFF'
+  Solid White|Real Colors - Civil (Dropper):
+    hex: '#FFFFFF'
+  Super Gloss Finish 1K|Real Colors - Varnish:
+    colourless: true
+    role: varnish
 
 ammo-mig:
+  # An ampersand left as HTML.
+  'Rubber &amp; Tires|Acrylics':
+    name: 'Rubber & Tires'
   # The One Shot Primers come in 60 ml bottles; the Red Primer colours beside them are 17 ml.
   One Shot Primer - Black|Primers:
     volumeMl: 60
