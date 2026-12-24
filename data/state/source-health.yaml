@@ -94,10 +94,28 @@ sources:
         observations: 320
   mfr-colour-forge:
     status: ok
-    lastRun: '2026-12-23'
-    lastRead: '2026-12-23'
+    lastRun: '2026-12-24'
+    lastRead: '2026-12-24'
     observations: 203
+    fullSweep: true
+    markedMissed: 0
+    stats:
+      detail_fetch_errors: 0
+      details_fetched: 0
+      details_throttled: 0
+      excluded_keys: 14
+      excluded_retracted: 0
+      fetched_pages: 4
+      gtins_found: 0
+      pages_gone: 0
+      products_seen: 217
+      reported_total: 217
+      skipped_unknown_vendor: 0
+      unmapped_hints: 416
     history:
+      - date: '2026-12-24'
+        status: ok
+        observations: 203
       - date: '2026-12-23'
         status: ok
         observations: 203
@@ -201,7 +219,7 @@ sources:
       skipped_missing_name: 0
       skipped_unknown_vendor: 0
       slices_over_pagination_cap: 0
-      unmapped_hints: 2475
+      unmapped_hints: 2476
     history:
       - date: '2026-12-24'
         status: ok
@@ -382,8 +400,10 @@ sources:
     stats:
       detail_fetch_errors: 0
       details_fetched: 0
+      details_throttled: 0
       fetched_pages: 6
       gtins_found: 0
+      pages_gone: 0
       products_seen: 434
       reported_total: 434
       skipped_unknown_vendor: 0
@@ -450,30 +470,13 @@ sources:
         status: ok
         observations: 556
   mfr-steamforged:
-    status: ok
+    status: rate-limited
     lastRun: '2026-12-24'
     lastRead: '2026-12-24'
-    observations: 245
-    fullSweep: false
-    markedMissed: 0
-    stats:
-      barcodes_found: 4
-      detail_fetch_errors: 2
-      details_fetched: 6
-      details_throttled: 241
-      enumeration_capped: 0
-      enumeration_capped_by_400: 0
-      excluded_keys: 2
-      excluded_retracted: 0
-      fetched_pages: 4
-      out_of_scope_vendor: 0
-      products_seen: 586
-      skipped_unknown_vendor: 339
-      unmapped_hints: 488
+    detail: 'HTTP 429: failed to fetch /products.json (status=429)'
     history:
       - date: '2026-12-24'
-        status: ok
-        observations: 245
+        status: rate-limited
       - date: '2026-12-23'
         status: ok
         observations: 245
@@ -586,13 +589,28 @@ sources:
         status: ok
         observations: 2317
   mfr-warlord-store:
-    status: rate-limited
+    status: ok
     lastRun: '2026-12-24'
-    lastRead: '2026-12-22'
-    detail: 'HTTP 429: failed to fetch /products.json (status=429)'
+    lastRead: '2026-12-24'
+    observations: 5936
+    fullSweep: true
+    markedMissed: 111
+    stats:
+      barcodes_found: 780
+      detail_fetch_errors: 0
+      details_fetched: 2000
+      details_throttled: 0
+      enumeration_capped: 0
+      enumeration_capped_by_400: 0
+      fetched_pages: 25
+      out_of_scope_vendor: 0
+      products_seen: 5953
+      skipped_unknown_vendor: 17
+      unmapped_hints: 8561
     history:
       - date: '2026-12-24'
-        status: rate-limited
+        status: ok
+        observations: 5936
       - date: '2026-12-23'
         status: rate-limited
       - date: '2026-12-21'
@@ -622,28 +640,13 @@ sources:
       - date: '2026-11-17'
         status: rate-limited
   mfr-warmachine:
-    status: ok
+    status: rate-limited
     lastRun: '2026-12-24'
     lastRead: '2026-12-24'
-    observations: 665
-    fullSweep: false
-    markedMissed: 0
-    stats:
-      barcodes_found: 0
-      detail_fetch_errors: 7
-      details_fetched: 7
-      details_throttled: 658
-      enumeration_capped: 0
-      enumeration_capped_by_400: 0
-      fetched_pages: 5
-      out_of_scope_vendor: 0
-      products_seen: 817
-      skipped_unknown_vendor: 152
-      unmapped_hints: 1219
+    detail: 'HTTP 429: failed to fetch /products.json (status=429)'
     history:
       - date: '2026-12-24'
-        status: ok
-        observations: 665
+        status: rate-limited
       - date: '2026-12-23'
         status: ok
         observations: 665
@@ -682,28 +685,13 @@ sources:
       - date: '2026-11-17'
         status: rate-limited
   mfr-wyrd-store:
-    status: ok
+    status: rate-limited
     lastRun: '2026-12-24'
     lastRead: '2026-12-24'
-    observations: 617
-    fullSweep: false
-    markedMissed: 0
-    stats:
-      barcodes_found: 5
-      detail_fetch_errors: 1
-      details_fetched: 6
-      details_throttled: 611
-      enumeration_capped: 0
-      enumeration_capped_by_400: 0
-      fetched_pages: 4
-      out_of_scope_vendor: 0
-      products_seen: 617
-      skipped_unknown_vendor: 0
-      unmapped_hints: 1234
+    detail: 'HTTP 429: failed to fetch /products.json (status=429)'
     history:
       - date: '2026-12-24'
-        status: ok
-        observations: 617
+        status: rate-limited
       - date: '2026-12-23'
         status: ok
         observations: 617
@@ -745,26 +733,26 @@ sources:
     status: ok
     lastRun: '2026-12-24'
     lastRead: '2026-12-24'
-    observations: 791
+    observations: 706
     fullSweep: false
     markedMissed: 0
     stats:
-      breadcrumbs_found: 791
-      ean_source_bcdata: 787
-      ean_source_jsonld: 1
+      breadcrumbs_found: 706
+      ean_source_bcdata: 704
+      ean_source_jsonld: 0
       ean_source_microdata: 0
-      eans_found: 788
-      extraction_failed: 6
+      eans_found: 704
+      extraction_failed: 7
       fetch_errors: 7
       fetched_sitemaps: 34
       pages_fetched: 1000
       sitemap_urls_filtered: 5112
-      sitemap_urls_total: 271442
-      skipped_unknown_manufacturer: 196
+      sitemap_urls_total: 271450
+      skipped_unknown_manufacturer: 280
     history:
       - date: '2026-12-24'
         status: ok
-        observations: 791
+        observations: 706
       - date: '2026-12-23'
         status: ok
         observations: 964
@@ -876,8 +864,8 @@ sources:
         status: rate-limited
   ret-sceneryworkshop:
     status: ok
-    lastRun: '2026-12-23'
-    lastRead: '2026-12-23'
+    lastRun: '2026-12-24'
+    lastRead: '2026-12-24'
     observations: 2994
     fullSweep: true
     markedMissed: 0
@@ -885,9 +873,12 @@ sources:
       excluded_keys: 1
       excluded_retracted: 0
       fetched_pages: 38
-      products_seen: 3724
-      skipped_unknown_vendor: 729
+      products_seen: 3722
+      skipped_unknown_vendor: 727
     history:
+      - date: '2026-12-24'
+        status: ok
+        observations: 2994
       - date: '2026-12-23'
         status: ok
         observations: 2994
