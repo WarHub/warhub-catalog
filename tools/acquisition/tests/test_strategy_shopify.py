@@ -10,6 +10,7 @@ from warhub_acquisition.acquire.runner import STRATEGIES, AcquireContext
 from warhub_acquisition.acquire.strategies.shopify import (
     PLATFORM_MAX_PAGES,
     _price_field,
+    list_price,
     shopify_strategy,
 )
 from warhub_acquisition.models.descriptor import SourceDescriptor
@@ -881,3 +882,15 @@ def test_category_map_is_absent_by_default_and_maps_nothing() -> None:
 
     assert result.observations[0].hints == {"productType": "Paint", "vendor": "Warlord Games"}
     assert "category" not in result.observations[0].hints
+
+
+@pytest.mark.parametrize("variant, price", [
+    ({"price": "17.00", "compare_at_price": "20.00"}, 20.0),  # on sale
+    ({"price": "20.00", "compare_at_price": None}, 20.0),
+    ({"price": "20.00", "compare_at_price": ""}, 20.0),
+    ({"price": "35.00", "compare_at_price": "30.00"}, 35.0),  # the shop's mistake
+    ({"price": "", "compare_at_price": "30.00"}, None),
+    ({}, None),
+])
+def test_the_price_is_the_one_without_a_sale(variant: dict, price: float | None) -> None:
+    assert list_price(variant) == price

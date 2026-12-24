@@ -61,6 +61,19 @@ def _price_field(currency: object) -> str:
     return _PRICE_FIELDS.get(str(currency).casefold(), "priceGbp")
 
 
+def list_price(variant: dict) -> float | None:
+    """What a variant costs when it is not on sale. The published price is the maker's list price, and a shop
+    that sells below it states it as `compare_at_price`: Warlord's whole shop was at 15% off on 2026-12-24.
+    A `compare_at_price` below the price is the shop's mistake (TTCombat has one) and is not taken."""
+    prices = []
+    for field in ("price", "compare_at_price"):
+        try:
+            prices.append(float(variant.get(field) or ""))
+        except (TypeError, ValueError):
+            continue
+    return max(prices, default=None) if variant.get("price") not in (None, "") else None
+
+
 def _availability(variants: list[dict]) -> str | None:
     flags = [v["available"] for v in variants if isinstance(v, dict) and "available" in v]
     if not flags:
@@ -187,12 +200,8 @@ def _build_candidate(
     sku = first_variant.get("sku") or None
 
     price_kwargs: dict[str, object] = {}
-    raw_price = first_variant.get("price")
-    if raw_price not in (None, ""):
-        try:
-            price_kwargs[_price_field(descriptor.scope.get("currency", "gbp"))] = float(raw_price)
-        except (TypeError, ValueError):
-            pass
+    if (price := list_price(first_variant)) is not None:
+        price_kwargs[_price_field(descriptor.scope.get("currency", "gbp"))] = price
 
     hints, unmapped = _apply_hints(product, mapping)
 

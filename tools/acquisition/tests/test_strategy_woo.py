@@ -7,7 +7,7 @@ import pytest
 
 from warhub_acquisition.acquire.client import PoliteClient
 from warhub_acquisition.acquire.runner import STRATEGIES, AcquireContext
-from warhub_acquisition.acquire.strategies.woo import _extract_gtin, woo_strategy
+from warhub_acquisition.acquire.strategies.woo import _extract_gtin, _price_major_units, woo_strategy
 from warhub_acquisition.models.descriptor import SourceDescriptor
 from warhub_acquisition.taxonomy import Manufacturer, Taxonomy
 
@@ -686,3 +686,8 @@ def test_gtin_success_clears_detail_misses_counter() -> None:
     assert result.stats["gtins_found"] == 1
     assert result.cursor["gtin"] == {"100": "5000000000000"}
     assert "100" not in result.cursor["detailMisses"]
+
+
+def test_the_price_is_the_one_without_a_sale() -> None:
+    assert _price_major_units({"price": "2999", "regular_price": "3500", "sale_price": "2999", "currency_minor_unit": 2}) == 35.0
+    assert _price_major_units({"price": "2999", "currency_minor_unit": 2}) == 29.99
