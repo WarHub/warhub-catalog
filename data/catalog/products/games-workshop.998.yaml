@@ -519,6 +519,7 @@ products:
     manufacturer: games-workshop
     productCode: '99810103008'
     sku: '99810103008'
+    supersededBy: games-workshop/99810103024
     gameSystems:
       - warhammer-40k
     gameSystemsBasis: code
@@ -576,6 +577,7 @@ products:
     manufacturer: games-workshop
     productCode: '99810103013'
     sku: '99810103013'
+    supersededBy: games-workshop/99810103025
     gameSystems:
       - warhammer-40k
     gameSystemsBasis: code
@@ -652,6 +654,8 @@ products:
     manufacturer: games-workshop
     productCode: '99810103024'
     sku: '99810103024'
+    supersedes:
+      - games-workshop/99810103008
     gameSystems:
       - warhammer-40k
     gameSystemsBasis: code
@@ -671,6 +675,8 @@ products:
     manufacturer: games-workshop
     productCode: '99810103025'
     sku: '99810103025'
+    supersedes:
+      - games-workshop/99810103013
     gameSystems:
       - warhammer-40k
     gameSystemsBasis: code
@@ -1519,6 +1525,7 @@ products:
     manufacturer: games-workshop
     productCode: '99810201008'
     sku: '99810201008'
+    supersededBy: games-workshop/99810201040
     gameSystems:
       - age-of-sigmar
     gameSystemsBasis: code
@@ -1749,6 +1756,8 @@ products:
     manufacturer: games-workshop
     productCode: '99810201040'
     sku: '99810201040'
+    supersedes:
+      - games-workshop/99810201008
     gameSystems:
       - age-of-sigmar
     gameSystemsBasis: code

@@ -420,6 +420,7 @@ products:
     manufacturer: games-workshop
     productCode: '99120102045'
     sku: '99120102045'
+    supersededBy: games-workshop/99120102055
     gameSystems:
       - warhammer-40k
     gameSystemsBasis: code
@@ -439,6 +440,7 @@ products:
     manufacturer: games-workshop
     productCode: '99120102046'
     sku: '99120102046'
+    supersededBy: games-workshop/99120102093
     gameSystems:
       - warhammer-40k
     gameSystemsBasis: code
@@ -597,6 +599,8 @@ products:
     manufacturer: games-workshop
     productCode: '99120102055'
     sku: '99120102055'
+    supersedes:
+      - games-workshop/99120102045
     gameSystems:
       - warhammer-40k
     gameSystemsBasis: code
@@ -1261,6 +1265,9 @@ products:
     manufacturer: games-workshop
     productCode: '99120102093'
     sku: '99120102093'
+    supersedes:
+      - games-workshop/99120102046
+    supersededBy: games-workshop/99120102169
     gameSystems:
       - warhammer-40k
     gameSystemsBasis: code
@@ -1325,6 +1332,7 @@ products:
     manufacturer: games-workshop
     productCode: '99120102096'
     sku: '99120102096'
+    supersededBy: games-workshop/99120102170
     gameSystems:
       - warhammer-40k
     gameSystemsBasis: code
@@ -1414,6 +1422,7 @@ products:
     manufacturer: games-workshop
     productCode: '99120102100'
     sku: '99120102100'
+    supersededBy: games-workshop/99120102174
     gameSystems:
       - warhammer-40k
     gameSystemsBasis: code
@@ -3461,6 +3470,8 @@ products:
     sku: '99120102169'
     ean: '5011921178223'
     eanConfidence: confirmed
+    supersedes:
+      - games-workshop/99120102093
     gameSystems:
       - warhammer-40k
     faction: armies-of-chaos
@@ -3500,6 +3511,8 @@ products:
     sku: '99120102170'
     ean: '5011921178230'
     eanConfidence: confirmed
+    supersedes:
+      - games-workshop/99120102096
     gameSystems:
       - warhammer-40k
     faction: armies-of-chaos
@@ -3660,6 +3673,8 @@ products:
     sku: '99120102174'
     ean: '5011921178278'
     eanConfidence: confirmed
+    supersedes:
+      - games-workshop/99120102100
     gameSystems:
       - warhammer-40k
     faction: armies-of-chaos
@@ -6496,6 +6511,7 @@ products:
     manufacturer: games-workshop
     productCode: '99120103013'
     sku: '99120103013'
+    supersededBy: games-workshop/99120103052
     gameSystems:
       - warhammer-40k
     gameSystemsBasis: code
@@ -7063,6 +7079,8 @@ products:
     sku: '99120103052'
     ean: '5011921096138'
     eanConfidence: confirmed
+    supersedes:
+      - games-workshop/99120103013
     supersededBy: games-workshop/99120103091
     gameSystems:
       - warhammer-40k
@@ -9644,6 +9662,7 @@ products:
     manufacturer: games-workshop
     productCode: '99120104013'
     sku: '99120104013'
+    supersededBy: games-workshop/99120104054
     gameSystems:
       - warhammer-40k
     gameSystemsBasis: code
@@ -9681,7 +9700,7 @@ products:
       - arc-gw-webstore:/en-GB/Eldar-Vyper-Jetbike
       - mfr-gw-trade:99120104015
   - id: games-workshop/99120104018
-    name: Black Guardians
+    name: Eldar Guardian Squad
     manufacturer: games-workshop
     productCode: '99120104018'
     sku: '99120104018'
@@ -9705,6 +9724,7 @@ products:
     manufacturer: games-workshop
     productCode: '99120104023'
     sku: '99120104023'
+    supersededBy: games-workshop/99120104051
     gameSystems:
       - warhammer-40k
     gameSystemsBasis: code
@@ -9859,6 +9879,7 @@ products:
     manufacturer: games-workshop
     productCode: '99120104031'
     sku: '99120104031'
+    supersededBy: games-workshop/99120104053
     gameSystems:
       - warhammer-40k
     gameSystemsBasis: code
@@ -9899,6 +9920,7 @@ products:
     manufacturer: games-workshop
     productCode: '99120104033'
     sku: '99120104033'
+    supersededBy: games-workshop/99120104044
     gameSystems:
       - warhammer-40k
     gameSystemsBasis: code
@@ -9972,10 +9994,11 @@ products:
     evidence:
       - arc-gw-webstore:/en-GB/Ghost-Warriors
   - id: games-workshop/99120104038
-    name: Black Guardian Windriders
+    name: Windriders
     manufacturer: games-workshop
     productCode: '99120104038'
     sku: '99120104038'
+    supersededBy: games-workshop/99120104052
     gameSystems:
       - warhammer-40k
     gameSystemsBasis: code
@@ -10054,6 +10077,8 @@ products:
     sku: '99120104044'
     ean: '5011921087051'
     eanConfidence: confirmed
+    supersedes:
+      - games-workshop/99120104033
     supersededBy: games-workshop/99120104079
     gameSystems:
       - warhammer-40k
@@ -10159,6 +10184,8 @@ products:
     sku: '99120104051'
     ean: '5011921087129'
     eanConfidence: confirmed
+    supersedes:
+      - games-workshop/99120104023
     supersededBy: games-workshop/99120104081
     gameSystems:
       - warhammer-40k
@@ -10182,6 +10209,8 @@ products:
     sku: '99120104052'
     ean: '5011921087136'
     eanConfidence: confirmed
+    supersedes:
+      - games-workshop/99120104038
     supersededBy: games-workshop/99120104082
     gameSystems:
       - warhammer-40k
@@ -10202,6 +10231,8 @@ products:
     sku: '99120104053'
     ean: '5011921087143'
     eanConfidence: confirmed
+    supersedes:
+      - games-workshop/99120104031
     supersededBy: games-workshop/99120104083
     gameSystems:
       - warhammer-40k
@@ -10222,6 +10253,8 @@ products:
     sku: '99120104054'
     ean: '5011921087150'
     eanConfidence: confirmed
+    supersedes:
+      - games-workshop/99120104013
     supersededBy: games-workshop/99120104085
     gameSystems:
       - warhammer-40k
@@ -12414,6 +12447,7 @@ products:
     manufacturer: games-workshop
     productCode: '99120105009'
     sku: '99120105009'
+    supersededBy: games-workshop/99120105079
     gameSystems:
       - warhammer-40k
     gameSystemsBasis: code
@@ -12636,6 +12670,7 @@ products:
     manufacturer: games-workshop
     productCode: '99120105039'
     sku: '99120105039'
+    supersededBy: games-workshop/99120105074
     gameSystems:
       - warhammer-40k
     gameSystemsBasis: code
@@ -12727,6 +12762,7 @@ products:
     manufacturer: games-workshop
     productCode: '99120105045'
     sku: '99120105045'
+    supersededBy: games-workshop/99120105082
     gameSystems:
       - warhammer-40k
     gameSystemsBasis: code
@@ -12921,6 +12957,7 @@ products:
     manufacturer: games-workshop
     productCode: '99120105053'
     sku: '99120105053'
+    supersededBy: games-workshop/99120105077
     gameSystems:
       - warhammer-40k
     gameSystemsBasis: code
@@ -12986,6 +13023,7 @@ products:
     manufacturer: games-workshop
     productCode: '99120105055'
     sku: '99120105055'
+    supersededBy: games-workshop/99120105075
     gameSystems:
       - warhammer-40k
     gameSystemsBasis: code
@@ -13278,6 +13316,8 @@ products:
     manufacturer: games-workshop
     productCode: '99120105074'
     sku: '99120105074'
+    supersedes:
+      - games-workshop/99120105039
     gameSystems:
       - warhammer-40k
     gameSystemsBasis: code
@@ -13299,6 +13339,8 @@ products:
     sku: '99120105075'
     ean: '5011921092437'
     eanConfidence: confirmed
+    supersedes:
+      - games-workshop/99120105055
     supersededBy: games-workshop/99120105116
     gameSystems:
       - warhammer-40k
@@ -13351,6 +13393,8 @@ products:
     sku: '99120105077'
     ean: '5011921113750'
     eanConfidence: confirmed
+    supersedes:
+      - games-workshop/99120105053
     supersededBy: games-workshop/99120105117
     gameSystems:
       - warhammer-40k
@@ -13394,6 +13438,8 @@ products:
     sku: '99120105079'
     ean: '5011921113781'
     eanConfidence: confirmed
+    supersedes:
+      - games-workshop/99120105009
     supersededBy: games-workshop/99120105097
     gameSystems:
       - warhammer-40k
@@ -13459,6 +13505,8 @@ products:
     sku: '99120105082'
     ean: '5011921113774'
     eanConfidence: confirmed
+    supersedes:
+      - games-workshop/99120105045
     gameSystems:
       - warhammer-40k
     gameSystemsBasis: code
@@ -15823,6 +15871,7 @@ products:
     manufacturer: games-workshop
     productCode: '99120106021'
     sku: '99120106021'
+    supersededBy: games-workshop/99120106046
     gameSystems:
       - warhammer-40k
     gameSystemsBasis: code
@@ -15842,6 +15891,7 @@ products:
     manufacturer: games-workshop
     productCode: '99120106022'
     sku: '99120106022'
+    supersededBy: games-workshop/99120106042
     gameSystems:
       - warhammer-40k
     gameSystemsBasis: code
@@ -15929,6 +15979,7 @@ products:
     manufacturer: games-workshop
     productCode: '99120106025'
     sku: '99120106025'
+    supersededBy: games-workshop/99120106055
     gameSystems:
       - warhammer-40k
     gameSystemsBasis: code
@@ -15949,6 +16000,7 @@ products:
     manufacturer: games-workshop
     productCode: '99120106026'
     sku: '99120106026'
+    supersededBy: games-workshop/99120106056
     gameSystems:
       - warhammer-40k
     gameSystemsBasis: code
@@ -15969,6 +16021,7 @@ products:
     manufacturer: games-workshop
     productCode: '99120106027'
     sku: '99120106027'
+    supersededBy: games-workshop/99120106036
     gameSystems:
       - warhammer-40k
     gameSystemsBasis: code
@@ -16179,6 +16232,8 @@ products:
     sku: '99120106036'
     ean: '5011921056552'
     eanConfidence: confirmed
+    supersedes:
+      - games-workshop/99120106027
     supersededBy: games-workshop/99120106058
     gameSystems:
       - warhammer-40k
@@ -16277,6 +16332,9 @@ products:
     manufacturer: games-workshop
     productCode: '99120106042'
     sku: '99120106042'
+    supersedes:
+      - games-workshop/99120106022
+    supersededBy: games-workshop/99120106045
     gameSystems:
       - warhammer-40k
     gameSystemsBasis: code
@@ -16317,6 +16375,8 @@ products:
     sku: '99120106045'
     ean: '5011921118502'
     eanConfidence: confirmed
+    supersedes:
+      - games-workshop/99120106042
     supersededBy: games-workshop/99120106060
     gameSystems:
       - warhammer-40k
@@ -16340,6 +16400,8 @@ products:
     sku: '99120106046'
     ean: '5011921118519'
     eanConfidence: confirmed
+    supersedes:
+      - games-workshop/99120106021
     supersededBy: games-workshop/99120106061
     gameSystems:
       - warhammer-40k
@@ -16582,6 +16644,8 @@ products:
     sku: '99120106055'
     ean: '5011921173686'
     eanConfidence: confirmed
+    supersedes:
+      - games-workshop/99120106025
     gameSystems:
       - warhammer-40k
     faction: tyranids
@@ -16626,6 +16690,8 @@ products:
     sku: '99120106056'
     ean: '5011921173693'
     eanConfidence: confirmed
+    supersedes:
+      - games-workshop/99120106026
     gameSystems:
       - warhammer-40k
     faction: tyranids
@@ -17749,6 +17815,7 @@ products:
     manufacturer: games-workshop
     productCode: '99120107002'
     sku: '99120107002'
+    supersededBy: games-workshop/99120107005
     gameSystems:
       - warhammer-40k
     gameSystemsBasis: code
@@ -17770,6 +17837,7 @@ products:
     manufacturer: games-workshop
     productCode: '99120107003'
     sku: '99120107003'
+    supersededBy: games-workshop/99120107008
     gameSystems:
       - warhammer-40k
     gameSystemsBasis: code
@@ -17808,6 +17876,8 @@ products:
     manufacturer: games-workshop
     productCode: '99120107005'
     sku: '99120107005'
+    supersedes:
+      - games-workshop/99120107002
     gameSystems:
       - warhammer-40k
     gameSystemsBasis: code
@@ -17850,6 +17920,8 @@ products:
     sku: '99120107008'
     ean: '5011921053582'
     eanConfidence: confirmed
+    supersedes:
+      - games-workshop/99120107003
     supersededBy: games-workshop/99120107017
     gameSystems:
       - warhammer-40k
