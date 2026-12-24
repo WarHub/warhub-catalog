@@ -1140,6 +1140,29 @@ def test_no_barcode_is_held_by_two_records_in_one_brand() -> None:
     )
 
 
+def test_every_barcode_is_written_one_way() -> None:
+    """13 digits, a UPC-A behind a zero, or the 8 of an EAN-8, with the right check digit. A lookup is
+    exact string membership, so a paint written `655368313035` never meets its product
+    `0655368313035`: 258 paints of Monument and Turbo Dork were published like that until 2026-12-23."""
+    from warhub_acquisition.ean import is_valid_ean
+
+    records = [
+        (record.get("name"), record)
+        for folder, key in ((REPO_ROOT / "data/paints/brands", "paints"), (REPO_ROOT / "data/catalog/products", "products"))
+        for path in sorted(folder.glob("*.yaml"))
+        for record in (read_yaml(path) or {}).get(key) or []
+    ]
+    if not records:
+        pytest.skip("no committed catalog")
+    wrong = [
+        (name, ean)
+        for name, record in records
+        for ean in [record.get("ean"), *(record.get("additionalEans") or []), *(s.get("ean") for s in record.get("skus") or [])]
+        if ean and not (len(ean) in (8, 13) and is_valid_ean(ean.zfill(13)))
+    ]
+    assert wrong == []
+
+
 # YAML 1.2 core schema, verbatim from the spec's resolution table. NOT PyYAML's 1.1 resolver,
 # which is the whole point of the test below.
 _CORE_NULL = re.compile(r"^(~|null|Null|NULL|)$")

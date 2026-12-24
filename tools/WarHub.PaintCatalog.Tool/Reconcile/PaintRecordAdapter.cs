@@ -196,7 +196,7 @@ public sealed class PaintRecordAdapter(IReadOnlyDictionary<string, string>? name
             FormerNames = fresh.FormerNames ?? existing.FormerNames,
             Skus = fresh.Skus ?? existing.Skus,
             Availability = Pick(fresh.Availability, existing.Availability) ?? "unknown",
-            Ean = Pick(fresh.Ean, existing.Ean),
+            Ean = Enrichment.BarcodeSet.Canonical(Pick(fresh.Ean, existing.Ean)),
             // Non-destructive re-barcoding. EAN is not part of the identity key (set|name|productCode|
             // hex), so a fresh harvest carrying a DIFFERENT barcode lands on this same record and
             // `Pick` hands the primary slot to fresh -- which previously destroyed the stored barcode

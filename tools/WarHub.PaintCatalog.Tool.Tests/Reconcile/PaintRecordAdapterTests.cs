@@ -64,6 +64,22 @@ public class PaintRecordAdapterTests
     }
 
     [Fact]
+    public void Merge_ABarcodeInItsOtherSpellingIsTheSameBarcode()
+    {
+        // A UPC-A is archived in 13 digits like every other barcode, also where the archive or the
+        // source still has its 12.
+        PaintRecord merged = _a.Merge(
+            R(ean: "655368313035") with { AdditionalEans = ["628504411018"] },
+            R(ean: "0655368313035") with { AdditionalEans = ["655368313035"] });
+        Assert.Equal("0655368313035", merged.Ean);
+        Assert.Equal(["0628504411018"], merged.AdditionalEans);
+
+        PaintRecord silent = _a.Merge(R(ean: "655368313035"), R(ean: null));
+        Assert.Equal(("0655368313035", null), (silent.Ean, silent.AdditionalEans));
+        Assert.Equal("45135797", _a.Merge(R(), R(ean: "45135797")).Ean);
+    }
+
+    [Fact]
     public void Merge_UnchangedBarcodeAddsNoExtras()
     {
         // The single-barcode majority must stay byte-identical: null, never an empty list.

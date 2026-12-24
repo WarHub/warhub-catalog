@@ -27,7 +27,7 @@
           "pattern": "^[a-z0-9-]+/[A-Za-z0-9_-]+$"
         },
         "manufacturer": { "type": "string" },
-        "ean": { "type": "string" },
+        "ean": { "type": "string", "description": "The barcode in 13 digits: an EAN-13 as printed, a 12-digit UPC-A behind a zero." },
         "additionalEans": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
         "additionalCodes": {
           "type": "array",

@@ -97,6 +97,7 @@ OUT_DIR = REPO / "data/paints/harvest"
 # `Catalog`/`norm` moved OUT of this file (2026-08-07) so gen_set_contents.py joins manufacturer
 # codes to paints through the same index rather than a second spelling of it -- f181a73's rule.
 sys.path.insert(0, str(REPO / "tools/acquisition/src"))
+from warhub_acquisition.ean import normalize_ean  # noqa: E402
 from warhub_acquisition.paints.catalog import Catalog, norm  # noqa: E402
 from warhub_acquisition.resolve.crossover import (  # noqa: E402
     category_for as crossover_category,
@@ -492,6 +493,7 @@ def stated_contents(observation: dict, container: str | None = None, *, volume: 
 
 
 def read_observations(source_id: str) -> list[dict]:
+    """A source's rows, a 12-digit UPC-A barcode in the 13 digits both catalogs publish."""
     path = EVIDENCE_DIR / source_id / "observations.jsonl"
     if not path.exists():
         return []
@@ -499,7 +501,10 @@ def read_observations(source_id: str) -> list[dict]:
     for line in path.read_text(encoding="utf-8").splitlines():
         line = line.strip()
         if line:
-            rows.append(json.loads(line))
+            row = json.loads(line)
+            if row.get("ean"):
+                row["ean"] = normalize_ean(row["ean"]) or row["ean"]
+            rows.append(row)
     return rows
 
 

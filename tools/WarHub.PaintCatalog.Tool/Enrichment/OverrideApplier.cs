@@ -576,21 +576,32 @@ public record PaintAddition
 public static class BarcodeSet
 {
     /// <summary>
-    /// Every extra barcode, deduped and ordinal-sorted, with the primary removed and blanks
-    /// dropped. Returns null (never an empty list) so the key is omitted from YAML/JSON rather
-    /// than churning every archive file with `additionalEans: []`.
+    /// The one spelling both catalogs give a barcode: 13 digits, a 12-digit UPC-A behind a zero, as
+    /// <c>warhub_acquisition/ean.py</c> writes the products'. The 8 digits of an EAN-8 stay 8. Null for
+    /// a blank.
+    /// </summary>
+    public static string? Canonical(string? barcode)
+    {
+        string trimmed = barcode?.Trim() ?? "";
+        return trimmed.Length == 0 ? null : trimmed.Length == 12 && trimmed.All(char.IsAsciiDigit) ? "0" + trimmed : trimmed;
+    }
+
+    /// <summary>
+    /// Every extra barcode in its <see cref="Canonical"/> spelling, deduped and ordinal-sorted, with
+    /// the primary removed and blanks dropped. Returns null (never an empty list) so the key is omitted
+    /// from YAML/JSON rather than churning every archive file with `additionalEans: []`.
     /// </summary>
     public static List<string>? Union(string? primary, params IEnumerable<string?>?[] sources)
     {
+        string? own = Canonical(primary);
         var set = new SortedSet<string>(StringComparer.Ordinal);
         foreach (IEnumerable<string?>? source in sources)
         {
             if (source is null) continue;
             foreach (string? value in source)
             {
-                string trimmed = value?.Trim() ?? "";
-                if (trimmed.Length > 0 && !string.Equals(trimmed, primary?.Trim(), StringComparison.Ordinal))
-                    set.Add(trimmed);
+                if (Canonical(value) is { } extra && extra != own)
+                    set.Add(extra);
             }
         }
         return set.Count > 0 ? set.ToList() : null;

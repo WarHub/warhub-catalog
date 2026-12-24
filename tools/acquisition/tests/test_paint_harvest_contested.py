@@ -276,7 +276,7 @@ def test_a_1_step_bottle_cannot_take_a_droppers_identity_by_name(evidence) -> No
     out = harvest.bridge_monument()
     assert out.enrich == {
         "Blue|Monument Pro Acrylic Paints": {
-            "sku": "MPA-005", "ean": "628504411056", "sourceUrl": "dropper",
+            "sku": "MPA-005", "ean": "0628504411056", "sourceUrl": "dropper",
             "source": "mfr-monument", "priceUsd": 5.0,
         }
     }
@@ -318,7 +318,7 @@ def test_the_committed_monument_entries_name_the_dropper_not_the_1_step() -> Non
 
     `sku` alone is not enough and pinning only `sku` was a real hole: the whole damage is a
     1-Step bottle's EAN, photo and $6.00 price sitting on a dropper, so a regression that put
-    655368408984 back under sku MPA-005 would have passed. The barcode, the price and the image
+    0655368408984 back under sku MPA-005 would have passed. The barcode, the price and the image
     are asserted here; `Warm Yellow` is the control that never flipped.
     """
     data = _committed("monument-pro-acryl")
@@ -326,10 +326,10 @@ def test_the_committed_monument_entries_name_the_dropper_not_the_1_step() -> Non
     keys = ("Blue|Monument Pro Acrylic Paints", "Orange|Monument Pro Acrylic Paints",
             "Shadow Flesh|Monument Pro Acrylic Paints", "Warm Yellow|Monument Pro Acrylic Paints")
     assert {k: (enrich[k]["sku"], enrich[k]["ean"], enrich[k]["priceUsd"]) for k in keys} == {
-        "Blue|Monument Pro Acrylic Paints": ("MPA-005", "628504411056", 5.0),
-        "Orange|Monument Pro Acrylic Paints": ("MPA-007", "628504411070", 5.0),
-        "Shadow Flesh|Monument Pro Acrylic Paints": ("MPA-042", "628504411421", 5.0),
-        "Warm Yellow|Monument Pro Acrylic Paints": ("MPA-072", "628504411728", 5.0),
+        "Blue|Monument Pro Acrylic Paints": ("MPA-005", "0628504411056", 5.0),
+        "Orange|Monument Pro Acrylic Paints": ("MPA-007", "0628504411070", 5.0),
+        "Shadow Flesh|Monument Pro Acrylic Paints": ("MPA-042", "0628504411421", 5.0),
+        "Warm Yellow|Monument Pro Acrylic Paints": ("MPA-072", "0628504411728", 5.0),
     }
     # The photo has to move too -- the dropper record still shows the 22 ml bottle otherwise.
     assert [enrich[k]["imageUrl"].rsplit("/", 1)[-1].split("?")[0] for k in keys] == [
@@ -342,7 +342,7 @@ def test_the_committed_monument_entries_name_the_dropper_not_the_1_step() -> Non
     assert sorted(one_step) == ["MPA-500", "MPA-501", "MPA-502", "MPA-503", "MPA-504", "MPA-505",
                                 "MPA-506", "MPA-507", "MPA-508", "MPA-509", "MPA-510", "MPA-511"]
     assert (one_step["MPA-500"], one_step["MPA-511"], one_step["MPA-506"]) == (
-        "655368408984", "655368429989", "655368417375")
+        "0655368408984", "0655368429989", "0655368417375")
 
 
 # --- routing: a GSW refusal must not mint a paint ---------------------------------------------
