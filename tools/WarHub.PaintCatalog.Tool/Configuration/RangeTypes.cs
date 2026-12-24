@@ -101,7 +101,10 @@ public static partial class RangeTypes
         ("humbrol", "Wash", ["Humbrol Enamel Washes"]),
 
         ("kimera-kolors", "Standard", ["Kimera Kolors Danilo Cartacci Signature Set", "Kimera Kolors Expansion Set 1",
-            "Kimera Kolors Michal Pisarski Signature Set", "Kimera Kolors Pure Pigments"]),
+            "Kimera Kolors Expansion Set 2", "Kimera Kolors Fabrizio Russo Signature Set", "Kimera Kolors Marc Masclans Signature Set",
+            "Kimera Kolors Massimiliano Richiero Signature Set", "Kimera Kolors Michal Pisarski Signature Set",
+            "Kimera Kolors Pure Pigments", "Kimera Kolors Robert Karlsson Signature Set", "Kimera Kolors Signature Blend"]),
+        ("kimera-kolors", "Ink", ["Velvet Inks", "Velvet Light Blender"]),
 
         ("mission-models", "Standard", ["Mission Models"]),
         ("mission-models", "Primer", ["Mission Models Primer"]),

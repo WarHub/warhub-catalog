@@ -238,7 +238,8 @@ class NameRange(BaseModel):
 
 class SetRefs(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    # WHAT THE SOURCE MISPRINTED IN ITS OWN LIST: {product id: {printed code or name: real code}}.
+    # WHAT THE SOURCE MISPRINTED IN ITS OWN LIST: {product id: {printed code or name: real code}}, or the
+    # paint's real name where the maker gives it no code.
     # Read by scripts/gen_set_contents.py when it resolves a set's members, and by nothing else.
     #
     # LIVES IN ITS OWN FILE, data/catalog/set-refs.yaml (DataPaths.set_refs), which no code in this

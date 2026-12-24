@@ -647,3 +647,13 @@ manufacturers:
     # Live store vendor string is 'SCALE75 - HOBBIES & GAMES' (all caps, 2026-07-24); matching
     # is casefolded so the mixed-case spelling below also covers it.
     vendorNames: ['SCALE75 - Hobbies & Games', 'Scale75', 'SCALE75']
+  - slug: pegaso-models
+    name: Pegaso Models
+    # Italian maker of the Kimera Kolors paints and brushes. KM- and KMV- a box of paints, KMB- and KSB-
+    # brushes (KMB-O2/1 is No. 00 Round); a single pot has no number (2026-12-24).
+    codeRewrite:
+      - match: '(K[MS]B-[A-Z]+\d*)/(\d+)'
+        replace: '\1-\2'
+        reason: an id cannot hold a slash; `sku` keeps it
+    codePattern: 'KMV?-[A-Z]+\d+|K[MS]B-[A-Z]+[\d-]*|KPALETTE'
+    vendorNames: [Pegaso Models, Pegaso World, Kimera Kolors, Kimera Models]

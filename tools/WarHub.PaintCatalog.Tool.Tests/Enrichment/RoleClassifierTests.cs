@@ -45,6 +45,7 @@ public class RoleClassifierTests
     [InlineData("ak-interactive", "Spray", "Dunkelgelb", "colour")]
     [InlineData("army-painter", "GameMaster", "Dungeon & Subterrain", "primer")]
     [InlineData("army-painter", "GameMaster", "Terrain Sealer", "varnish")]
+    [InlineData("kimera-kolors", "Kimera Kolors Pure Pigments", "Satin Medium", "medium")]
     [InlineData("monument-pro-acryl", "Pro Acryl Mediums", "Glaze & Wash Medium", "medium")]
     [InlineData("monument-pro-acryl", "Pro Acryl Mediums", "Matte Varnish", "varnish")]
     [InlineData("monument-pro-acryl", "Pro Acryl Weathering Pigments", "Titanium White", "pigment")]

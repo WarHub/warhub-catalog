@@ -64,6 +64,7 @@ MANUFACTURER_BRANDS = {
     "green-stuff-world": ["green-stuff-world"],
     "turbo-dork": ["turbo-dork"],
     "vallejo": ["vallejo"],
+    "pegaso-models": ["kimera-kolors"],
 }
 
 HEADER = """\
@@ -100,7 +101,6 @@ def paints_for_ref(catalogs: list[Catalog], code: str) -> list[tuple[Catalog, di
     number a paint is sold under: Humbrol's 11 is a pot, a dropper and a tin, and DB0011 is the dropper.
     A paint the maker sells on under another name and the same code is the one of that name now: Reaper's
     09444 was Scholar Flesh and is Tawny Flesh.
-    tests/test_repo_data.py asks this same function whether a correction in set-refs.yaml lands.
     """
     hits = [
         (catalog, paint)
@@ -126,6 +126,11 @@ def paints_for_name(name: str | None, catalogs: list[Catalog], ranges: list[str]
             if within := [hit for hit in hits if (hit[1].get("details") or {}).get("set") == wanted]:
                 return within
     return hits
+
+
+def paints_for_correction(catalogs: list[Catalog], meant: str, ranges: list[str]) -> list[tuple[Catalog, dict]]:
+    """What a correction in set-refs.yaml names: a paint's code, or its name where the maker gives no code."""
+    return paints_for_ref(catalogs, meant) or paints_for_name(meant, catalogs, ranges)
 
 
 def ranges_for(product_name: str, rules: list[dict]) -> list[str]:
@@ -171,7 +176,7 @@ def resolve_manufacturer(manufacturer: str, products: list[dict], catalogs: list
             code, name = item.get("code"), item.get("name")
             ref = code or name
             if ref in corrections:
-                hits = paints_for_ref(catalogs, corrections[ref])
+                hits = paints_for_correction(catalogs, corrections[ref], order)
                 why = {"resolvedBy": "correction"}
                 missing = f"set-refs.yaml corrects this to {corrections[ref]!r}, which names no paint in '{brands}'"
             elif code and code not in seen:

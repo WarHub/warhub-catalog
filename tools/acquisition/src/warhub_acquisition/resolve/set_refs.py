@@ -200,9 +200,14 @@ def contents_from_lines(lines: list[str] | None) -> list[dict] | None:
     return items if len(items) >= 2 else None
 
 
+# What Kimera prints around a name: the pigments before it ("PBR25, PBK7 \u2013 Smoke") or its price
+# group and the pigment after it ("Dark Ochre \u2013 Series 3 (PBR 48)").
+_PIGMENTS = re.compile(r"^P[A-Z]+\d+(?:[:.]\d)?(?:, P[A-Z]+\d+(?:[:.]\d)?)* \u2013 | \u2013 Series \d\b.*$")
+
+
 def contents_from_names(names: list[str] | None) -> list[dict] | None:
     """A list that is names and nothing else (the `contentNames` hint)."""
-    items = [_item(name=name) for name in names or []]
+    items = [_item(name=_PIGMENTS.sub("", name)) for name in names or []]
     return items if len(items) >= 2 else None
 
 

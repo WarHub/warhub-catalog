@@ -141,3 +141,33 @@ def test_a_captured_description_carries_the_boxed_sets_membership() -> None:
     # on every row does not turn 999 singles into 999 one-item sets.
     single = next(o for o in result.observations if o.key.endswith(":107107"))
     assert contents_from_description(single.hints["description"]) is None
+
+
+def test_a_product_with_variants_is_read_as_its_variants_and_a_box_says_what_it_holds() -> None:
+    """Kimera, 2026-12-24, shortened: the pots are one product with a colour to choose, the boxes are not."""
+    pots = {"id": 60100, "name": "Pure pigments &#8211; Single pots", "categories": [{"slug": "kimera"}], "variations": [
+        {"id": 60108, "attributes": [{"name": "Color", "value": "The White"}]},
+        {"id": 60109, "attributes": [{"name": "Color", "value": "The Red"}]}]}
+    box = {"id": 95071, "sku": "KMV-S06", "name": "Light Blender", "categories": [{"slug": "kimera"}], "variations": [],
+           "short_description": "", "description": "<p>COLOR LIST:</p><p>Vanilla<br>Melon</p>"}
+    asked: list[dict] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        asked.append(dict(request.url.params))
+        if request.url.params.get("type") == "variation":
+            return httpx.Response(200, json=[
+                {"id": 60108, "name": "Single pots", "sku": "", "permalink": "https://x/?color=The+White", "prices": {}},
+                {"id": 60109, "name": "Single pots", "sku": "", "permalink": "https://x/?color=The+Red", "prices": {}}])
+        return httpx.Response(200, json=[pots, box])
+
+    source = SourceDescriptor(
+        id="mfr-kimera", kind="manufacturer", strategy="woo-paints", baseUrl="https://x", catalog="paints",
+        scope={"manufacturer": "AK Interactive", "categories": ["158"], "variations": True, "contents": "names", "contentsAfter": "^COLOR LIST:$"},
+        crossoverToProducts={"reason": "x", "category": "paint-set", "anyOf": [{"codeMatches": "^KMV-"}]})
+    client = PoliteClient("https://x", transport=httpx.MockTransport(handler), sleep=lambda s: None)
+    rows = {o.key: o for o in woo_paints_strategy(source, client, {}, context()).observations}
+    assert [(a.get("category"), a.get("type"), a.get("parent")) for a in asked] == [("158", None, None), (None, "variation", "60100")]
+    assert set(rows) == {"mfr-kimera:60108", "mfr-kimera:60109", "mfr-kimera:95071"}
+    assert rows["mfr-kimera:60109"].name == "Pure pigments – Single pots: The Red"
+    assert rows["mfr-kimera:60109"].hints["variant"] == "The Red"
+    assert rows["mfr-kimera:95071"].hints["contentNames"] == ["Vanilla", "Melon"]

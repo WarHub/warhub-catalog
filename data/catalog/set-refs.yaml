@@ -19,8 +19,14 @@ ranges:
     - nameMatches: '\bAirbrush\b'
       order: [Airbrush Paints, Airbrush Fluor]
     - order: [Acrylic Colors, Metallic Colors, Fluorescent, Liquid Pigments]
+  pegaso-models:
+    # Eight names are both a Velvet ink and a pure pigment.
+    - nameMatches: '\bVelvet\b'
+      order: [Velvet Inks, Velvet Light Blender]
+    - order: [Kimera Kolors Pure Pigments, Kimera Kolors Expansion Set 1, Kimera Kolors Expansion Set 2]
 
-# What a manufacturer misprinted in its OWN list: {product id: {printed code or name: real code}}.
+# What a manufacturer misprinted in its OWN list: {product id: {printed code or name: real code}}, or the
+# paint's name where the maker gives it no code.
 # See models/catalog.py::SetRefs for why a human may state this and a generator may not.
 setRefs:
   ak-interactive/AK11781:
@@ -129,3 +135,21 @@ setRefs:
     # chart on page 76 has 77.140 and 77.160.
     '11.140': '77.140'
     '11.160': '77.160'
+  # Kimera's boxes and its pots differ in a name here and there. The name on the pot and on the colour chart
+  # (pegasoworld.com/wp-content/uploads/2026/05/kolors-charts.pdf, read 2026-12-24) is the paint's, but for
+  # the first three, which the archive spells its own way.
+  pegaso-models/KM-PPS1:
+    Phthalo Green: PG7
+    Phthalo blue (red shade): PB15.2
+    Phthalo blue (green shade): PB15.4
+  pegaso-models/KM-SSMP1:
+    Cloud Sky: Cloudy Sky
+  pegaso-models/KM-SSMR1:
+    Soft Green: Pastel Green
+  pegaso-models/KMV-S01:
+    # The box's six are the pigments PY151 and PB15:4 among others, and these are the pots made of them.
+    Yellow: Cold Yellow
+    Blue: Phthalo Blue
+  pegaso-models/KMV-S03:
+    Deep Turquoise: Turquoise Deep
+    Phtalo Green: Phthalo Green

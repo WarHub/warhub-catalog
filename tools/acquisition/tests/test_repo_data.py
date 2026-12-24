@@ -410,6 +410,10 @@ CROSSOVER_SOURCES_WITH_NO_NAME_CLAUSE = {
         "the maker's article number says what a row is: SET is in the title of 9 rows, a kit and five "
         "tools among them, and not in those of 11 of the 14 paint boxes (2026-12-23)"
     ),
+    "mfr-pegaso": (
+        "the maker's code says what a row is: a box of paints has a KM- or KMV- number, and SET is in the "
+        "title of the brush sets too (2026-12-24)"
+    ),
     "mfr-scale75": (
         "the title signal selects ZERO: scale75.com names its boxes 'BOREAL LIGHTS.COOL "
         "COLORS', 'CORE', 'PRIMARY', never 'set'. Its only nameMatches is the `\\bCASE\\b` VETO "
@@ -642,6 +646,7 @@ def test_no_crossed_set_also_reaches_the_paint_catalog() -> None:
         "mfr-greenstuffworld": ("green-stuff-world", lambda sku: sku),
         "mfr-humbrol": ("humbrol", lambda sku: sku),
         "mfr-monument": ("monument-pro-acryl", lambda sku: sku),
+        "mfr-pegaso": ("kimera-kolors", lambda sku: sku),
         "mfr-reaper": ("reaper", lambda sku: sku.lstrip("0")),  # site zero-pads, the base does not
         "mfr-scale75": ("scale75", lambda sku: sku),
         "mfr-turbodork": ("turbo-dork", lambda sku: sku),
@@ -1333,7 +1338,8 @@ def test_every_set_ref_correction_is_live_and_resolvable() -> None:
     set_refs_path = REPO_DATA / "catalog" / "set-refs.yaml"
     if not set_refs_path.exists():
         pytest.skip("data/catalog/set-refs.yaml not present")
-    corrections = (read_yaml(set_refs_path) or {}).get("setRefs") or {}
+    set_refs = read_yaml(set_refs_path) or {}
+    corrections, ranges = set_refs.get("setRefs") or {}, set_refs.get("ranges") or {}
     if not corrections:
         pytest.skip("no setRefs corrections declared")
 
@@ -1360,10 +1366,11 @@ def test_every_set_ref_correction_is_live_and_resolvable() -> None:
         )
         catalogs = list(_catalogs_for_manufacturer(manufacturer))
         stated = [item.get("code") or item["name"] for item in (product.get("contents") or [])]
+        order = generator.ranges_for(str(product["name"]), ranges.get(manufacturer) or [])
         for wrong, right in mapping.items():
             if str(wrong) not in stated:
                 stale.append((product_id, wrong, right))
-            hits = generator.paints_for_ref(catalogs, str(right))
+            hits = generator.paints_for_correction(catalogs, str(right), order)
             if len(hits) != 1:
                 unresolvable.append((
                     product_id, wrong, right,
@@ -1377,7 +1384,7 @@ def test_every_set_ref_correction_is_live_and_resolvable() -> None:
         f"future code. Delete them: {stale}"
     )
     assert not unresolvable, (
-        "setRefs entries whose corrected code does not name exactly one paint IN THE BRANDS THAT "
+        "setRefs entries whose corrected code or name does not name exactly one paint IN THE BRANDS THAT "
         "MANUFACTURER'S SETS SEARCH (last field). Zero means the repair refuses just as loudly as "
         "the typo did -- and note a code that exists in some OTHER brand's archive still counts as "
         "zero here, because gen_set_contents.py never looks there. Several means it would be "
@@ -1941,3 +1948,15 @@ def test_every_maker_a_source_names_is_in_the_taxonomy() -> None:
         assert {*descriptor.makerBySku.values(), *descriptor.makes} <= known, source_id
         for pattern in descriptor.makerBySku:
             re.compile(pattern)
+
+
+@pytest.mark.parametrize(("record", "files"), [("product", "catalog/products"), ("paint", "paints/brands")])
+def test_every_id_is_one_the_published_schema_takes(record: str, files: str) -> None:
+    """A maker's number can hold a character that an id cannot (`KMB-O/1`), and the publisher then refuses the
+    whole catalog, after the merge."""
+    _require_repo_data()
+    schema = REPO_ROOT / "tools/WarHub.Catalog.Publish/schema" / f"{record}-catalog.json"
+    pattern = json.loads(schema.read_text(encoding="utf-8"))["$defs"][record]["properties"]["id"]["pattern"]
+    refused = [entry["id"] for path in sorted((REPO_DATA / files).glob("*.yaml"))
+               for entry in read_yaml(path)[f"{record}s"] if not re.search(pattern, entry["id"])]
+    assert refused == []

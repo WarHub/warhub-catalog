@@ -105,6 +105,7 @@ from warhub_acquisition.resolve.crossover import (  # noqa: E402
     category_for as crossover_category,
     matches as crossover_matches,
 )
+from warhub_acquisition.resolve.set_refs import contents_from_names  # noqa: E402
 from warhub_acquisition.yamlio import dump_yaml  # noqa: E402
 
 # SM (Speedpaint Marker) deliberately excluded: markers share paint NAMES with the Speedpaint
@@ -254,6 +255,7 @@ SOURCE_PRICE_FIELD = {
     "mfr-greenstuffworld": "priceEur",
     "mfr-humbrol": "priceGbp",
     "mfr-monument": "priceUsd",
+    "mfr-pegaso": "priceEur",
     "mfr-reaper": "priceUsd",
     "mfr-scale75": "priceEur",
     "mfr-turbodork": "priceUsd",
@@ -566,6 +568,7 @@ def paint_rows(source_id: str, out: "BrandHarvest", among: Callable[[dict], obje
             out.refuse(observation, source_id, "old page of a product the shop lists at another address")
             continue
         if is_set(observation, source_id):
+            out.crossed.append(observation)
             out.candidates.append(
                 {"name": observation.get("name"),
                  "sku": str(observation.get("sku") or "") or None,
@@ -786,6 +789,8 @@ class BrandHarvest:
         self.contested: dict[str, list[dict]] = {}
         # Every row `paint_rows` gave the bridge. See `unreported`.
         self.handed_out: list[tuple[str, dict]] = []
+        # And every row it kept back because the row goes to the product catalog: the boxes.
+        self.crossed: list[dict] = []
         # The pages that only confirm paints the catalog holds, and so leave no entry of their own.
         self.confirming: set[str | None] = set()
 
@@ -2892,6 +2897,99 @@ def bridge_p3() -> BrandHarvest:
     return out
 
 
+# --- Kimera Kolors --------------------------------------------------------------------------
+
+# The number of each box and the range its paints are filed under. The shop sells the pots of several
+# ranges together, so the boxes tell which pot is of which.
+KIMERA_BOXES = {
+    "KM-PPS1": "Kimera Kolors Pure Pigments",
+    "KM-PPS2": "Kimera Kolors Expansion Set 1",
+    "KM-PPS3": "Kimera Kolors Expansion Set 2",
+    "KM-SSDC1": "Kimera Kolors Danilo Cartacci Signature Set",
+    "KM-SSFR1": "Kimera Kolors Fabrizio Russo Signature Set",
+    "KM-SSMM1": "Kimera Kolors Marc Masclans Signature Set",
+    "KM-SSMP1": "Kimera Kolors Michal Pisarski Signature Set",
+    "KM-SSMR1": "Kimera Kolors Massimiliano Richiero Signature Set",
+    "KM-SSRK1": "Kimera Kolors Robert Karlsson Signature Set",
+    **{f"KMV-S0{n}": "Velvet Inks" for n in range(1, 6)},
+    **{f"KMV-S0{n}": "Velvet Light Blender" for n in range(6, 9)},
+}
+# Where the shop's text and the name we file a paint under differ. The first four are the archive's own
+# spelling, and a paint's id holds its name. The others are the name printed on the pot and the chart.
+KIMERA_NAMES = {
+    ("Kimera Kolors Pure Pigments", "phthalo green"): "Phtalo Green",
+    ("Kimera Kolors Pure Pigments", "phthalo blue (green shade)"): "Phthalo Blu (Green Shade)",
+    ("Kimera Kolors Pure Pigments", "phthalo blue (red shade)"): "Phthalo Blu (Red Shade)",
+    ("Kimera Kolors Pure Pigments", "red oxide"): "Red Oxide",
+    ("Kimera Kolors Michal Pisarski Signature Set", "cloud sky"): "Cloudy Sky",
+    ("Kimera Kolors Massimiliano Richiero Signature Set", "soft green"): "Pastel Green",
+    ("Velvet Inks", "yellow"): "Cold Yellow",
+    ("Velvet Inks", "blue"): "Phthalo Blue",
+    ("Velvet Inks", "deep turquoise"): "Turquoise Deep",
+    ("Velvet Inks", "phtalo green"): "Phthalo Green",
+}
+# "PB16 \u2013 Turquoise Deep": the pigment, which the archive files as the code of a paint made of one.
+KIMERA_PIGMENT = re.compile(r"^(P[A-Z]+\d+) \u2013 ")
+# The ranges whose pots the shop shows with a picture that is no longer there (all 12 answer 404, 2026-12-24).
+KIMERA_LOST_PICTURES = {"Kimera Kolors Fabrizio Russo Signature Set", "Kimera Kolors Robert Karlsson Signature Set"}
+KIMERA_VELVET = {"type": "Ink", "finish": "Satin", "volumeMl": 15, "container": "dropper"}
+
+
+def bridge_kimera() -> BrandHarvest:
+    """The maker's shop lists every pot by its name, its boxes say which range a name is of, and its colour
+    chart has three paints more. None has a number or a barcode of its own."""
+    source = "mfr-pegaso"
+    catalog = Catalog("kimera-kolors", BRANDS_DIR)
+    out = BrandHarvest(catalog)
+    prior = {(a["name"], a["set"]) for a in previous_additions("kimera-kolors")}
+    archived = {catalog.key_of(p): p for p in catalog.paints if (p["name"], p["details"]["set"]) not in prior}
+
+    rows = paint_rows("mfr-pegaso", out)
+    boxed: dict[tuple[str, str], dict] = {}  # (range, name): the box it is in, and its pigment
+    for box in out.crossed:
+        if set_name := KIMERA_BOXES.get(str(box.get("sku"))):
+            for line in (box.get("hints") or {}).get("contentNames") or []:
+                name = str(contents_from_names([line, line])[0]["name"])
+                pigment = KIMERA_PIGMENT.match(line)
+                boxed[set_name, KIMERA_NAMES.get((set_name, name.lower()), name)] = {
+                    "box": box, "productCode": pigment and set_name == "Kimera Kolors Expansion Set 2" and pigment[1]}
+
+    pots: dict[tuple[str, str], dict] = {}
+    for o in rows:
+        said, line = str((o.get("hints") or {}).get("variant") or ""), str(o["name"])
+        found = [
+            (set_name, name) for set_name, name in boxed
+            if ("VELVET" in line) == set_name.startswith("Velvet")
+            for printed in ([said, said.partition(" ")[2]] if "SIGNATURE" in line else [said])
+            if KIMERA_NAMES.get((set_name, printed.lower()), printed) == name
+        ]
+        if len(found) != 1:
+            out.refuse(o, source, "in no box of paints" if said else "no paint, or several products at one price")
+            continue
+        pots[found[0]] = o
+
+    for (set_name, name), stated in boxed.items():
+        pot = pots.get((set_name, name))
+        page = pot or stated["box"]
+        facts = {**(KIMERA_VELVET if set_name.startswith("Velvet") else {}),
+                 **({"imageUrl": pot.get("imageUrl")} if pot and set_name not in KIMERA_LOST_PICTURES else {}),
+                 **(observed_price(pot, source) if pot else {"soldSeparately": False}),
+                 "sourceUrl": page.get("url"), "source": source}
+        key = f"{name}|{set_name}"
+        if key in archived:
+            out.add_enrich(key, sku=archived[key].get("productCode"), **facts)
+        else:
+            code = {"productCode": stated["productCode"]} if stated["productCode"] else {}
+            out.additions.append({"name": name, "set": set_name, **code, "metallic": False, **facts})
+    maker_list = read_maker_list("kimera-kolors")
+    chart = next((x["url"] for x in maker_list.get("lists") or []), None)
+    out.additions += [
+        {"name": p["name"], "set": group["set"], "metallic": False, "sourceUrl": chart, "source": "kimera-kolors-chart"}
+        for group in maker_list.get("ranges") or [] for p in group["paints"]
+    ]
+    return out
+
+
 def bridge_ammo() -> BrandHarvest:
     """AMMO by Mig: its shop refuses this bot, so stores' barcodes are all there is to add."""
     return BrandHarvest(Catalog("ammo-mig", BRANDS_DIR))
@@ -2914,6 +3012,7 @@ BRIDGES = {
     "colour-forge": bridge_colourforge,
     "p3": bridge_p3,
     "humbrol": bridge_humbrol,
+    "kimera-kolors": bridge_kimera,
 }
 
 
