@@ -1002,6 +1002,8 @@ aliases:
     # Names corrected 2026-12-23 (see the brand section).
     'Metal N Alchemy Range|Thrash Metal|SC-64|#544943': 'Metal N Alchemy Range|Trash Metal|SC-64|'
   reaper:
+    # The archive took the code off the name of the picture (see the brand section).
+    'Master Series Paints Bones|Tawny Flesh|9444|#E4B895': 'Master Series Paints Bones|Tawny Flesh|9444b|#E4B895'
     # Paired with the `colourless: true` assertions in this brand's section below. Clearing a
     # stand-in hex MOVES the identity (`set|name|productCode|hex`), so without these the
     # reconciler mints a hexless twin and leaves the coloured record standing beside it --
@@ -3396,6 +3398,14 @@ reaper:
     colourless: true   # cleared #FFFFFF
   Wash Medium|Master Series Paints Core Colors:
     colourless: true   # cleared #FFFFFF
+  # Reaper sells 09444 as Tawny Flesh, and shops that stock it say that some bottles still read Scholar
+  # Flesh (reapermini.com and twentysidedstore.com, read 2026-12-23). The archive's 9444b is the name
+  # of the picture. Paired alias in `aliases:` above.
+  Scholar Flesh|Master Series Paints Bones:
+    isDiscontinued: true
+    supersededBy: reaper/tawny-flesh
+  Tawny Flesh|Master Series Paints Bones:
+    productCode: '9444'
 
 scale75:
   # --- colourless utility products (2026-08-13) ---
@@ -3404,6 +3414,15 @@ scale75:
   Odorless Thinner|Soil Works:
     colourless: true   # cleared #DFDFDF
     volumeMl: 60
+
+  # The maker no longer lists its three primers. A shop that still had them on its shelf gives their
+  # codes and barcodes: https://www.coloursofwarriors.com/en/scale-75-paints/ (read 2026-12-23).
+  Primer Surface White|Primers:
+    productCode: PR-001
+  Primer Surface Black|Primers:
+    productCode: PR-002
+  Primer Surface Gray|Primers:
+    productCode: PR-003
 
   # --- Artist Range: the colour of seven misspelled twins, moved onto the survivor (2026-08-14) ---
   #

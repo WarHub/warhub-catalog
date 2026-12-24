@@ -272,6 +272,21 @@ def test_an_article_number_names_one_of_the_paints_that_share_a_colour_number(tm
     assert [paint["details"]["set"] for _, paint in generator.paints_for_ref([catalog], "DB0011")] == ["Dropper"]
 
 
+def test_a_code_two_paints_carry_names_the_one_that_replaced_the_other(tmp_path) -> None:
+    (tmp_path / "reaper.yaml").write_text(
+        "paints:\n"
+        "- {name: Scholar Flesh, id: reaper/scholar-flesh, productCode: '9444', supersededBy: reaper/tawny-flesh, details: {set: Bones}}\n"
+        "- {name: Tawny Flesh, id: reaper/tawny-flesh, productCode: '9444', details: {set: Bones}}\n"
+        # Replaced by a paint with a code of its own: the box holds the old one.
+        "- {name: Old Bone, id: reaper/old-bone, productCode: '9000', supersededBy: reaper/new-bone, details: {set: Bones}}\n"
+        "- {name: New Bone, id: reaper/new-bone, productCode: '9001', details: {set: Bones}}\n",
+        encoding="utf-8",
+    )
+    generator = _generator()
+    catalog = generator.Catalog("reaper", tmp_path)
+    assert [p["name"] for ref in ("09444", "9000") for _, p in generator.paints_for_ref([catalog], ref)] == ["Tawny Flesh", "Old Bone"]
+
+
 def test_every_range_named_for_a_bare_name_exists() -> None:
     rules = _load(REPO_ROOT / "data/catalog/set-refs.yaml").get("ranges") or {}
     brands = _generator().MANUFACTURER_BRANDS

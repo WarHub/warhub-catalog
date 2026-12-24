@@ -98,15 +98,19 @@ def paints_for_ref(catalogs: list[Catalog], code: str) -> list[tuple[Catalog, di
     As printed, else without leading zeros: Reaper's site prints `09412` for the paint filed as `9412`.
     No zero after a letter prefix is dropped, since AK really has both shapes (AK012). Else the article
     number a paint is sold under: Humbrol's 11 is a pot, a dropper and a tin, and DB0011 is the dropper.
+    A paint the maker sells on under another name and the same code is the one of that name now: Reaper's
+    09444 was Scholar Flesh and is Tawny Flesh.
     tests/test_repo_data.py asks this same function whether a correction in set-refs.yaml lands.
     """
-    return [
+    hits = [
         (catalog, paint)
         for catalog in catalogs
         for paint in (catalog.paints_for_code(code)
                       or catalog.paints_for_code(code.lstrip("0") or code)
                       or catalog.paints_for_sku(code))
     ]
+    ids = {paint.get("id") for _, paint in hits}
+    return [(catalog, paint) for catalog, paint in hits if (paint.get("supersededBy") or "") not in ids]
 
 
 def paints_for_name(name: str | None, catalogs: list[Catalog], ranges: list[str]) -> list[tuple[Catalog, dict]]:

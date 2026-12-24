@@ -5,20 +5,19 @@ it must stay that way. This is the on-demand NETWORK half, like `gen_paint_swatc
 chart source: run it by hand when a brand needs a barcode snapshot, review the diff, commit the
 result. The harvest bridge then consumes the committed file offline.
 
-WHY retailers at all. Some manufacturers publish no barcode anywhere. Mr Hobby (GSI Creos) is
-the extreme case: mr-hobby.com is series-level only -- one page covers all of "Mr.COLOR
-C1~C189" -- and carries no JAN/EAN, no per-colour page and no hex chip (live-probed 2026-07-24,
-EN+JA; see data/catalog/sources/mfr-mr-hobby.yaml). The manufacturer source can therefore never
-supply an EAN, so the brand's 668 catalog paints all sit EAN-less. Hobby retailers that stock
-the range DO publish the JAN on each single, keyed by the manufacturer's own item code -- an
+WHY retailers at all. Some makers print a barcode on every bottle and publish none (Mr Hobby, Tamiya,
+Scale75, Reaper), and some publish them on a shop that refuses this bot (AMMO, AK). The shops that
+stock their paints state the barcode beside an article number that holds the maker's own code: an
 exact join, no fuzzy matching.
 
-ROLE. Retailers are METADATA-ONLY, the same rule the harvest bridge applies to manufacturer
-storefronts: a snapshot may fill a BLANK ean on an identity the catalog already has, and it may
-propose candidates for review. It never mints a paint. Codes are taken verbatim from the store
-sku; the brand-specific alias between a store sku and a catalog productCode lives in the
-bridge, not here (evidence stays faithful to the store, and re-tuning the join must never
-require a re-fetch -- same discipline as the acquire strategies).
+ROLE. A retailer states barcodes and nothing else, the same rule the harvest bridges follow: a
+snapshot may give a paint the catalog already has its barcode, or a second one, and it may propose
+candidates for review. It never adds a paint. Codes are taken verbatim from the store; how a store's
+article holds the maker's code is the harvest's business (`BARCODE_RULES`), not this script's, so
+re-tuning the join never needs a re-fetch.
+
+HOW a store is read depends on its `platform`: `shopify` is the store's own products.json, `pages` is
+the shelves of any other shop and the product data (JSON-LD or microdata) of each page they link to.
 
 WHY NOT an acquire source. These stores stock thousands of non-paint products (aztoyhobby.com:
 8,913 products, 712 of them Mr Hobby). A `data/catalog/sources/ret-*.yaml` descriptor would
@@ -30,11 +29,16 @@ Config: data/paints/store-sources.yaml (per brand, ordered list of stores).
 Output: data/paints/stores/<brand>.yaml -- {sku, ean, name, url, store} rows, sku-sorted, plus
 the per-store provenance block (snapshot date, base url, scanned/matched counts).
 
-    uv run --with pyyaml python tools/acquisition/scripts/gen_paint_store_barcodes.py [brand...]
+    uv run --with pyyaml python tools/acquisition/scripts/gen_paint_store_barcodes.py [brand[/store]...]
+
+`brand/store` reads that store alone and keeps what the committed file has from the brand's others.
 """
 from __future__ import annotations
 
 import datetime as dt
+import html
+import itertools
+import json
 import re
 import sys
 from pathlib import Path
@@ -44,7 +48,7 @@ import yaml
 REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO / "tools/acquisition/src"))
 
-from warhub_acquisition.acquire.client import PoliteClient  # noqa: E402
+from warhub_acquisition.acquire.client import FetchError, PoliteClient  # noqa: E402
 from warhub_acquisition.acquire.robots import fetch_policy  # noqa: E402
 from warhub_acquisition.yamlio import dump_yaml  # noqa: E402
 
@@ -110,23 +114,104 @@ def scan_shopify(client: PoliteClient, store: dict) -> tuple[list[dict], int]:
     return rows, scanned
 
 
-SCANNERS = {"shopify": scan_shopify}
+_GONE = {301, 302, 303, 307, 308, 404, 410}
+
+
+def _stated_product(page: str) -> dict:
+    """`{sku, ean, name}` as a product's page states them for search engines: a schema.org Product in
+    JSON-LD, or the same facts as microdata."""
+    for block in re.findall(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>', page, re.S):
+        try:
+            data = json.loads(block, strict=False)
+        except ValueError:
+            continue
+        for node in data if isinstance(data, list) else data.get("@graph") or [data]:
+            if isinstance(node, dict) and node.get("@type") == "Product":
+                ean = next((node[k] for k in ("gtin13", "gtin", "gtin12", "gtin8") if node.get(k)), None)
+                if ean:
+                    return {"sku": str(node.get("mpn") or node.get("sku") or ""), "ean": str(ean), "name": node.get("name")}
+    facts = dict(re.findall(r'itemprop="(sku|gtin13)" content="([^"]*)"', page))
+    heading = re.search(r"<h1[^>]*>(.*?)</h1>", page, re.S)
+    name = " ".join(re.sub(r"<[^>]+>", " ", heading[1]).split()) if heading else None
+    return {"sku": facts.get("sku", ""), "ean": facts.get("gtin13", ""), "name": name}
+
+
+def scan_pages(client: PoliteClient, store: dict) -> tuple[list[dict], int]:
+    """A shop without an API: its `listings` (a shelf, a maker's page, or a sitemap) link to its products,
+    and each product's own page states the shop's article and the barcode.
+
+    `productLink` finds a product's address in a listing, where a plain link is not enough to go by, and
+    `urlMatches` tells the wanted products from the others; where only their titles do (a maker's page
+    with its kits on it), `titleMatches` drops the rest once read. `nextPage` is how the shop spells the
+    further pages of one, `{n}` being the number; a listing ends at a page that links to nothing new, that
+    is not there, or that sends the reader elsewhere.
+    """
+    base = store["baseUrl"].rstrip("/")
+    link = re.compile(store.get("productLink") or r'(?:href="|<loc>)([^"<]+)')
+    wanted, title = re.compile(store.get("urlMatches") or ""), re.compile(store.get("titleMatches") or "")
+    listed: dict[str, None] = {}
+    seen: set[str] = set()
+    for listing in store["listings"]:
+        for page in itertools.count(1):
+            if page > 1 and not store.get("nextPage"):
+                break
+            try:
+                text = client.get_text(listing + (store["nextPage"].format(n=page) if page > 1 else ""))
+            except FetchError as error:
+                if page > 1 and error.status in _GONE:
+                    break
+                raise
+            links = [html.unescape(path).removeprefix(base) for path in link.findall(text)]
+            if seen.issuperset(links):
+                break
+            seen.update(links)
+            listed.update(dict.fromkeys(x for x in links if wanted.search(x)))
+
+    rows: list[dict] = []
+    for path in listed:
+        try:
+            stated = _stated_product(client.get_text(path))
+        except FetchError as error:
+            if error.status in _GONE:  # a listing still links to a product the shop has dropped
+                continue
+            raise
+        name = html.unescape(stated["name"] or "")
+        if stated["sku"] and stated["ean"] and title.search(name):
+            rows.append({**stated, "name": name, "url": f"{base}{path}", "store": store["id"]})
+    return rows, len(listed)
+
+
+SCANNERS = {"shopify": scan_shopify, "pages": scan_pages}
+
+
+def committed(slug: str) -> tuple[dict[str, dict], list[dict]]:
+    """What the brand's file holds: each store's block and the rows of all."""
+    path = OUT_DIR / f"{slug}.yaml"
+    data = (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get(slug, {}) if path.exists() else {}
+    return data.get("stores") or {}, data.get("items") or []
 
 
 def main() -> None:
-    brands = sys.argv[1:]
+    asked = [tuple(arg.partition("/")[::2]) for arg in sys.argv[1:]]
     config = yaml.safe_load(CONFIG.read_text(encoding="utf-8")) or {}
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     today = dt.date.today().isoformat()
 
     for slug, brand_cfg in config.items():
-        if brands and slug not in brands:
+        only = {store for brand, store in asked if brand == slug}
+        if asked and not only:
             continue
+        held_meta, held_rows = committed(slug) if "" not in only else ({}, [])
         stores_meta: dict[str, dict] = {}
         # The first store to state a barcode for an article is its source. A second store may state
         # another one: the maker gives an article a new barcode now and then, and both stay on sale.
         seen: dict[tuple[str, str], dict] = {}
         for store in brand_cfg.get("stores") or []:
+            if only and "" not in only and store["id"] not in only:
+                if store["id"] in held_meta:
+                    stores_meta[store["id"]] = held_meta[store["id"]]
+                    seen.update(((r["sku"], r["ean"]), r) for r in held_rows if r["store"] == store["id"])
+                continue
             # Two clients on purpose, same as acquire.runner: the first is a bare probe used
             # ONLY to fetch robots.txt (checking robots against the robots.txt fetch would be
             # nonsensical); every real request goes through the second, which enforces the
