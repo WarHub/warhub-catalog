@@ -149,7 +149,7 @@ public static partial class RangeTypes
         // shift colour (the harvest carries it).
         ("turbo-dork", "Metallic", ["Turbo Dork"]),
 
-        ("two-thin-coats", "Standard", ["Acrylic"]),
+        ("two-thin-coats", "Standard", ["Acrylic", "Dark Arts"]),
 
         ("vallejo", "Standard", ["Arte Deco", "Arte Deco Colores Fluoresecents", "Auxiliaries", "Game Color", "Mecha Color",
             "Model Color", "Nocturna Models", "Panzer Aces", "Squidmar Color"]),

@@ -47,6 +47,12 @@ SPEC = GridSpec(
 )
 
 
+def test_a_chart_without_codes_is_read_by_its_names() -> None:
+    spec = dataclasses.replace(SPEC, code_prefix="", names=("Rust", "Sky", "Sun"), skip_cells=frozenset({1}))
+    assert [s.code for s in extract_grid(build_grid(), spec)] == ["Rust", "Sky", "Sun"]
+    assert [s.rgb for s in extract_grid(build_grid(), spec)] == [FILLS[0], FILLS[2], FILLS[3]]
+
+
 def build_grid(blank: frozenset[int] = frozenset()) -> Image.Image:
     """Draw the fixture chart; `blank` positions stay bare background (unprinted cell)."""
     im = Image.new("RGB", (ORIGIN_X + COLS * CELL_W + 8, ORIGIN_Y + ROWS * CELL_H + 6), "white")

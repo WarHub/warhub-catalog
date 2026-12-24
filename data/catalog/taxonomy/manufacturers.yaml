@@ -580,6 +580,13 @@ manufacturers:
     codeStrip: [TAM]
     gs1Prefixes: ['4950344']
     vendorNames: [Tamiya]
+  - slug: trans-atlantis-games
+    name: Trans Atlantis Games
+    # Its product guide numbers a bottle 10001, and shops number the Dark Arts set 35001.
+    codePattern: '\d{5}'
+    codeStrip: [TRA]
+    gs1Prefixes: ['506095192']
+    vendorNames: [Trans Atlantis Games, Two Thin Coats]
   - slug: green-stuff-world
     name: Green Stuff World
     # mpn paint numbers off product-page microdata (3220 Wonka Violet etc.). Widened 3,4 -> 3,5

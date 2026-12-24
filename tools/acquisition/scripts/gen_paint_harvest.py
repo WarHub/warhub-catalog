@@ -10,9 +10,10 @@ Per-source ROLES (docs/research/2026-07-23-paint-manufacturer-harvest-design.md,
 
 - A MAKER'S OWN SHOP OR SITE may propose new paints (`additions`) in the ranges its bridge names,
   and fills blanks on the ones the catalog has (`enrich`). A bridge names a range when the maker
-  gives each of its paints a code and a name.
-- A MAKER'S PRINTED COLOUR LIST does the same where its site names no colours (Mr Hobby). It is read
-  by hand into data/paints/lists/<brand>.yaml.
+  gives each of its paints a code and a name. A brand upstream does not list is built from these
+  alone (Two Thin Coats).
+- A MAKER'S PRINTED COLOUR LIST does the same where its site names no colours (Mr Hobby) or lacks a
+  range (Two Thin Coats' Dark Arts). It is read by hand into data/paints/lists/<brand>.yaml.
 - A RETAILER never proposes one. mr-hobby's supplies barcodes only.
 - EVERYTHING ELSE IS REPORTED. A row that becomes neither lands in `candidates` with the reason
   (ignored by C#). `unreported` finds a row that left in silence, and the tests hold it at none:
@@ -2089,6 +2090,42 @@ def bridge_tamiya() -> BrandHarvest:
     return out
 
 
+# --- Two Thin Coats ------------------------------------------------------------------------
+
+# What a category of the maker's guide says about the kind of paint. Shadow, Midtone, Highlight and
+# Bright are the ordinary paints; "Effect" holds the two varnishes, which their names tell.
+TWO_THIN_COATS_KINDS = {"Metallic": {"metallic": True}, "Wash": {"type": "Wash"}, "Glaze": {"type": "Glaze"}}
+
+
+def bridge_twothincoats() -> BrandHarvest:
+    """The maker's product guide is the whole brand: no other source lists it, so every paint is an
+    addition. The range the guide does not list yet is read by hand off its chart."""
+    out = BrandHarvest(Catalog("two-thin-coats", BRANDS_DIR))
+    for o in paint_rows("mfr-trans-atlantis", out):
+        ean = str(o.get("ean") or "")
+        # Two of the guide's names end in a word without its capital (Vambrace brown).
+        name = " ".join(w[:1].upper() + w[1:] for w in str(o["name"]).replace("\u2019", "'").split())
+        out.additions.append({
+            "name": name,
+            "set": "Acrylic",
+            "productCode": str(o["sku"]),
+            **({"ean": ean} if barcode_ok(ean) else {}),
+            **TWO_THIN_COATS_KINDS.get((o.get("hints") or {}).get("line"), {"metallic": False}),
+            "sourceUrl": o.get("url"),
+            "source": "mfr-trans-atlantis",
+        })
+    listed = {a["name"].lower() for a in out.additions}
+    maker_list = read_maker_list("two-thin-coats")
+    chart = next((x["page"] for x in maker_list.get("lists") or []), None)
+    for group in maker_list.get("ranges") or []:
+        out.additions += [
+            {"name": p["name"], "set": group["set"], **({"type": p["type"]} if "type" in p else {}),
+             "metallic": p.get("metallic", False), "sourceUrl": chart, "source": "two-thin-coats-chart"}
+            for p in group["paints"] if p["name"].lower() not in listed
+        ]
+    return out
+
+
 # --- Steamforged P3 (the RELAUNCHED Formula P3) --------------------------------------------
 
 # Every row the store publishes for this range is titled "P3 Paints: <Colour>" -- singles,
@@ -2243,6 +2280,7 @@ BRIDGES = {
     "reaper": bridge_reaper,
     "mr-hobby": bridge_mrhobby,
     "tamiya": bridge_tamiya,
+    "two-thin-coats": bridge_twothincoats,
     "p3": bridge_p3,
 }
 

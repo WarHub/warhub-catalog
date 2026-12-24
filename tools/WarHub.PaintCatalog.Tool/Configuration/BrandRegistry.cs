@@ -4,7 +4,8 @@ namespace WarHub.PaintCatalog.Tool.Configuration;
 /// Registry of miniature paint brands, keyed by brand SLUG -- the key every archive file, every
 /// paint id and every override section already uses. A brand's Arcturus file is one of its
 /// possible sources, not its identity: Warhammer Colour has none and is built from its GW roster
-/// alone (PaintCatalogApp's <c>--rosters</c>).
+/// alone (PaintCatalogApp's <c>--rosters</c>), and a brand with neither is built from its maker's own
+/// list (<c>--harvest</c>).
 /// </summary>
 public static class BrandRegistry
 {
@@ -38,6 +39,8 @@ public static class BrandRegistry
         new("Scale75", "scale75", "Scale75.md"),
         new("Tamiya", "tamiya", "Tamiya.md"),
         new("Turbo Dork", "turbo-dork", "TurboDork.md"),
+        // No Arcturus file: the maker's product guide lists the whole range (data/paints/harvest).
+        new("Two Thin Coats", "two-thin-coats", ArcturusFile: null),
         new("Vallejo", "vallejo", "Vallejo.md"),
         new("Warcolours", "warcolours", "Warcolours.md"),
         // No Arcturus file: every record comes from its GW roster (data/paints/rosters).

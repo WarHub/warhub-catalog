@@ -305,7 +305,9 @@ carries no meaning.
 that the maintainer merges. Most brands come from
 [Arcturus5404/miniature-paints](https://github.com/Arcturus5404/miniature-paints), filled in from
 committed manufacturer harvests (`data/paints/harvest/`), makers' printed colour lists
-(`data/paints/lists/`) and swatch charts (`data/paints/swatches/`). The two Games Workshop brands come from GW's own evidence instead:
+(`data/paints/lists/`) and swatch charts (`data/paints/swatches/`). A brand upstream does not list
+(`two-thin-coats`) is built from its maker's harvest alone. The two Games Workshop brands come from
+GW's own evidence instead:
 `citadel-colour`, the former label, and `warhammer-colour`, which succeeded it and holds the
 relabelled pots and Tone Pro. The path is trade and storefront evidence (the weekly acquisition
 sweep), then a roster per brand (`data/paints/rosters/`, committed by the acquisition PR), then the
@@ -350,7 +352,8 @@ Product data is scraped from manufacturer and retailer sites and resolved throug
 ledger (`data/evidence/` → `data/catalog/`). Paint data derives from
 [Arcturus5404/miniature-paints](https://github.com/Arcturus5404/miniature-paints) (MIT) plus
 public swatch sources, except the two Games Workshop brands, which are built from GW's own trade
-sheets and storefront. For source-data terms see `data/paints/LICENSE` (paints) and
+sheets and storefront, and the brands upstream does not list, which are built from their makers' own
+lists. For source-data terms see `data/paints/LICENSE` (paints) and
 `data/evidence/products/legacy-catalog/LICENSE` (the legacy product catalog that seeded the
 evidence ledger) — both MIT, matching this repo's [LICENSE](LICENSE); tooling is under this
 repo's [LICENSE](LICENSE).

@@ -13,5 +13,6 @@ from warhub_acquisition.acquire.strategies import shopify_paints  # noqa: F401
 from warhub_acquisition.acquire.strategies import sitemap_sd  # noqa: F401
 from warhub_acquisition.acquire.strategies import sitemap_sd_paints  # noqa: F401
 from warhub_acquisition.acquire.strategies import tamiya  # noqa: F401
+from warhub_acquisition.acquire.strategies import trans_atlantis  # noqa: F401
 from warhub_acquisition.acquire.strategies import woo  # noqa: F401
 from warhub_acquisition.acquire.strategies import woo_paints  # noqa: F401

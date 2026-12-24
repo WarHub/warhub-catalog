@@ -71,9 +71,12 @@ class GridSpec:
     cell_h: float
     cols: int
     rows: int
-    code_prefix: str
-    code_start: int
+    code_prefix: str = ""
+    code_start: int = 0
     code_pad: int = 0
+    # What the cells print where they print names and no codes, in reading order. Each stands in for
+    # the code, and the caller joins it on the name.
+    names: tuple[str, ...] = ()
     max_count: int | None = None
     skip_cells: frozenset[int] = frozenset()
     sample: CellSample = CellSample()
@@ -83,13 +86,14 @@ class GridSpec:
 def iter_cells(spec: GridSpec) -> Iterator[tuple[int, int, int, str]]:
     """Yield (grid_position, row, col, code) for every code-bearing cell, reading order."""
     emitted = 0
+    count = len(spec.names) if spec.names else spec.max_count
     for position in range(spec.cols * spec.rows):
-        if spec.max_count is not None and emitted >= spec.max_count:
+        if count is not None and emitted >= count:
             return
         if position in spec.skip_cells:
             continue
         row, col = divmod(position, spec.cols)
-        code = f"{spec.code_prefix}{spec.code_start + emitted:0{spec.code_pad}d}"
+        code = spec.names[emitted] if spec.names else f"{spec.code_prefix}{spec.code_start + emitted:0{spec.code_pad}d}"
         yield position, row, col, code
         emitted += 1
 

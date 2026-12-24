@@ -122,6 +122,13 @@ public class BrandRegistryTests
         Assert.False(BrandRegistry.IsGw("vallejo"));
     }
 
+    [Fact]
+    public void ABrandUpstreamDoesNotList_HasNoArcturusFile()
+    {
+        BrandInfo brand = BrandRegistry.GetByDisplayName("Two Thin Coats")!;
+        Assert.Equal(("two-thin-coats", null), (brand.Slug, brand.ArcturusFile));
+    }
+
     /// <summary>Every brand states its lifecycle whole or not at all, and a successor is a registered brand.</summary>
     [Fact]
     public void EveryLifecycle_IsWhole_AndNamesARegisteredSuccessor()

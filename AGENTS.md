@@ -115,7 +115,7 @@ Then:
 - `--brand` matches the display name in `Configuration/BrandRegistry.cs`, not the slug. It also
   rewrites `data/paints/manifest.yaml` from that one brand, so restore the manifest from git
   afterwards.
-- Dropping `--scrape` locally is safe. Keep `--equivalences` whenever a paint identity has moved.
+- Keep `--equivalences` whenever a paint identity has moved.
 - On Windows the tool writes CRLF, so judge the result by `git diff`, never by a working-tree
   `diff -r`.
 - Afterwards, run `gen_set_contents.py` (it reads the brand files), then run

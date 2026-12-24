@@ -8,7 +8,8 @@
 #   cols/rows), the sequential code spec the cells spell out (prefix/start/pad, maxCount
 #   stops before logo-covered or unprinted trailing cells, skipCells punches mid-grid
 #   holes), and the per-cell sampling sub-region as cell fractions (dodges the printed
-#   code/name text).
+#   code/name text). A chart that prints names and no codes lists them in `names` instead, in
+#   reading order, and needs `set`.
 # - type: pdf-cells -- a PDF drawn as a table of cells: the chip's size in points, and the label is
 #   what is printed to its left. `barePrefix` names the pages that print bare numbers,
 #   and `badge` the colour of the NEW badge that covers a corner of some chips.
@@ -128,6 +129,51 @@ army-painter:
       # alternative if review prefers.
       regions:
         - { x0: 0.35, y0: 0.72, x1: 0.42, y1: 0.79 }
+two-thin-coats:
+  rps: 0.5
+  charts:
+    - id: dark-arts-2025
+      type: grid-image
+      # 1100x1000 PNG: 6 x 5 round swatches, each with a name below it and a skull over its top. No
+      # code is printed, so the names stand here in reading order.
+      url: https://transatlantisgames.com/wp-content/uploads/2025/09/Dark-Arts-Swatch-v2.png
+      set: Dark Arts
+      grid: { originX: 19, originY: 320, cellWidth: 176.6, cellHeight: 130.2, cols: 6, rows: 5 }
+      # Divination White (row 4, first) is drawn in Blight Cream's colour, while the maker's painted
+      # sample of it (Dark-Arts-Sir-Coats-Swatch.png) is nearly white: it stays without a colour.
+      skipCells: [18]
+      names:
+        - Blood Red Sky
+        - Flayer Red
+        - Diablo Red
+        - Archon Orange
+        - Pustule Ochre
+        - Abhorrent Ochre
+        - Malign Yellow
+        - Cultmaster Green
+        - Betrayer Green
+        - Diabolical Green
+        - Crypt Grey
+        - Altar Ivory
+        - Grindhouse Orange
+        - Masque Flesh
+        - Noir Brown
+        - Cinderborn Brown
+        - Dystopian Dust
+        - Blight Cream
+        - Animus Black
+        - Cherubic White
+        - Old Brown Metal
+        - Ancient Iron
+        - Ironclad Silver
+        - Brown Ink
+        - Warm Brown Ink
+        - Deep Red Ink
+        - Tobacco Ink
+        - Black Ink
+        - White Ink
+      # Below the skull, above the name.
+      sample: { x0: 0.42, y0: 0.38, x1: 0.58, y1: 0.58 }
 vallejo:
   # The PDF charts this read (CC298, CC329, CC331, CC336, CC339) went away with Vallejo's former
   # site; the colours they gave stay in data/paints/swatches/vallejo.yaml.
