@@ -1,0 +1,42 @@
+manufacturer: tamiya
+reason: >-
+  ONLY TAMIYA'S PAINTS AND FINISHING MATERIALS ARE HERE, and the name cannot tell them apart: a
+  bottle of cement and a tube of polishing compound state a size in millilitres just as a paint
+  does, which is what the lexicon calls a paint. Tamiya numbers its finishing materials 87001 to
+  87999 and prints a paint's own number (X-22, LP-1, TS-6) in the name of the bottle. Every name
+  below was read on 2026-12-23.
+
+
+  Tamiya's cans of surface primer are numbered among the finishing materials and are on its paint
+  chart, so they come first.
+clauses:
+  - category: paint
+    role: primer
+    nameMatches: '\bSURFACE PRIMER\b'
+  - category: paint
+    role: texture
+    nameMatches: '\bTEXTURE PAINT\b'
+  - category: hobby-auxiliary
+    role: build
+    nameMatches: '\b(CEMENT|PUTTY)\b'
+  - category: hobby-auxiliary
+    role: tool
+    nameMatches: '\b(MASKING|ABRASIVES?|SANDPAPER|SANDING|POLISHING|COMPOUND|FILE|KNIFE|CUTTER|NIPPERS?|TWEEZERS)\b'
+    note: tape, sticker sheets, sanding sheets and the compounds that polish a finished surface
+  - category: hobby-auxiliary
+    role: applicator
+    nameMatches: '\b(BRUSH(ES)?|COTTON SWABS?)\b'
+  - category: paint
+    role: medium
+    nameMatches: '\b(THINNER|RETARDER|FLAT BASE)\b'
+  - category: paint
+    role: cleaner
+    nameMatches: '\bCLEANER\b'
+  - category: paint
+    role: varnish
+    nameMatches: '^CLEAR - X-22\b'
+    note: the paint archive has X-22 as a varnish, under the barcode of the smaller bottle
+  - category: paint
+    role: colour
+    nameMatches: '\b(XF?|LP|TS|AS|PS)-\d+A?\b'
+    note: a paint's own number

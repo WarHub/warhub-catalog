@@ -1,41 +1,47 @@
 summary:
-  products: 29740
-  undecided: 1912
+  products: 30055
+  undecided: 2032
   byBasis:
-    code: 8338
-    lexicon: 714
-    mapped: 17144
+    code: 8369
+    lexicon: 725
+    mapped: 17141
     override: 17
-    paint-barcode: 57
+    paint-barcode: 213
     stated: 1558
-    unknown: 1912
-  decidedThisRun: 26253
+    unknown: 2032
+  decidedThisRun: 26448
   gameSystemsByBasis:
     classified: 989
     code: 5117
     mapped: 2988
-    not-applicable: 7899
+    not-applicable: 8094
     override: 113
     setting: 1177
     stated: 9409
-    unknown: 2048
+    unknown: 2168
   settingsByBasis:
     code: 1068
     derived: 18611
     mapped: 11
-    not-applicable: 7970
+    not-applicable: 8165
     override: 3
-    unknown: 2077
+    unknown: 2197
   rolesByBasis:
-    code: 92
-    lexicon: 87
-    mapped: 1452
-    none: 22944
+    code: 123
+    lexicon: 40
+    mapped: 1451
+    none: 23064
     override: 8
-    paint-archive: 3025
+    paint-archive: 3338
     stated: 131
-    unknown: 2001
+    unknown: 1900
 conflicts:
+  - entity: ak-interactive/AK011
+    type: paint-barcode-vs-taxonomy
+    detail: the paint catalog publishes this barcode, but ret-radaddel tags~AK Werkzeuge,AK-Zubehör,AK-ZUBEHÖR*,Army Painter Werkzeuge,WERKZEUGE AP*,Kleber,AK-GLUE RANGE*,Malzubehör,Modelliermassen,Masking Tapes,Magnetfolie,MAGNETE*,Nasspaletten,NASSPALETTEN*,Modular Workshop System,MODULAR WORKSHOP SYSTEM*,AK-Airbrush,AK-AIRBRUSH*,Airbrush Schablonen,Airbrush Schläuche,Airbrush Pistolen,Adapter und Kupplungen,AK-Stencils,VALLEJO STENCILS*,AK Bases says hobby-auxiliary
+  - entity: ak-interactive/AK047
+    type: paint-barcode-vs-taxonomy
+    detail: the paint catalog publishes this barcode, but ret-radaddel tags~AK Werkzeuge,AK-Zubehör,AK-ZUBEHÖR*,Army Painter Werkzeuge,WERKZEUGE AP*,Kleber,AK-GLUE RANGE*,Malzubehör,Modelliermassen,Masking Tapes,Magnetfolie,MAGNETE*,Nasspaletten,NASSPALETTEN*,Modular Workshop System,MODULAR WORKSHOP SYSTEM*,AK-Airbrush,AK-AIRBRUSH*,Airbrush Schablonen,Airbrush Schläuche,Airbrush Pistolen,Adapter und Kupplungen,AK-Stencils,VALLEJO STENCILS*,AK Bases says hobby-auxiliary
   - entity: ak-interactive/AK329
     type: paint-barcode-vs-taxonomy
     detail: the paint catalog publishes this barcode, but ret-radaddel tags~AK Werkzeuge,AK-Zubehör,AK-ZUBEHÖR*,Army Painter Werkzeuge,WERKZEUGE AP*,Kleber,AK-GLUE RANGE*,Malzubehör,Modelliermassen,Masking Tapes,Magnetfolie,MAGNETE*,Nasspaletten,NASSPALETTEN*,Modular Workshop System,MODULAR WORKSHOP SYSTEM*,AK-Airbrush,AK-AIRBRUSH*,Airbrush Schablonen,Airbrush Schläuche,Airbrush Pistolen,Adapter und Kupplungen,AK-Stencils,VALLEJO STENCILS*,AK Bases says hobby-auxiliary
@@ -203,6 +209,9 @@ deadClauses:
   - ret-goblingaming productType=Dice Accessories
   - ret-goblingaming productType=Model Bases
   - ret-radaddel tags~HALO FLASHPOINT
+  - tamiya name~\b(BRUSH(ES)?|COTTON SWABS?)\b
+  - tamiya name~\bCLEANER\b
+  - tamiya name~\bTEXTURE PAINT\b
   - turbo-dork code~^TDK0
   - warlord-games code~^11\d{7}$
   - warlord-games code~^21\d{7}$
@@ -649,6 +658,13 @@ unmapped:
       wouldDecide: 11
     - value: tags=Grundspiel und Zubehör SWL
       wouldDecide: 11
+  ret-sceneryworkshop:
+    - value: vendor=Gamers Grass
+      wouldDecide: 127
+    - value: vendor=AK interactive
+      wouldDecide: 91
+    - value: vendor=Vallejo
+      wouldDecide: 29
   ret-tistaminis:
     - value: vendor=Gamers Grass
       wouldDecide: 117

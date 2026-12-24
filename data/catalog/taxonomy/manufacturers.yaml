@@ -426,7 +426,7 @@ manufacturers:
       - match: '(\d{3})'
         replace: '70\1'
         reason: shops drop the 70 of the oldest range (`VAL510` gloss varnish is 70.510, `VAL326` Russian tank crew II is 70.326), 7 rows
-    codeStrip: [VAL]
+    codeStrip: [VAL-, VAL]
     # GS1 prefix verified by the paint tool's EanComputer (computed Vallejo EANs are
     # 8429551 + code digits + check digit).
     gs1Prefixes: ['8429551']
@@ -529,7 +529,7 @@ manufacturers:
     # of the same product. GL (glue), PS (spare parts) and ME (merchandise) joined the tools' group
     # the same day, when the maker's own rows for them started to cross.
     # Radaddel writes `AP-WP2007` (676 listings) and tistaminis `ARMYP-SM8003`.
-    codeStrip: [ARMYP-, AP-, AP]
+    codeStrip: [ARMYP-, AP-, AP, TAP]
     # A TRAILING `P` IS A SPELLING AND EVERY OTHER TRAILING LETTER IS A PRODUCT, measured
     # 2026-09-02 on thearmypainter.com's own rows: `WP8057P` is `WP8057` (689 rows carry the `P`,
     # the frozen import and Warlord's store write it without), while `GM1010C` is the Combo and
@@ -586,7 +586,7 @@ manufacturers:
     # The item number: 81791, 85100, 87131. A paint's colour code (XF-91) is a second name for it,
     # shared by the sizes a colour is sold in.
     codePattern: '\d{5}'
-    codeStrip: [TAM]
+    codeStrip: [TAM, T]
     gs1Prefixes: ['4950344']
     vendorNames: [Tamiya]
   - slug: trans-atlantis-games

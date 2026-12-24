@@ -81,7 +81,7 @@ TABLE_DEFAULT_CONTAINER = "dropper"
 # joined 2026-12-16, when ret-radaddel dropped `(Preorder)` from its title: a glue's grams are net
 # contents, the same reading as GW's `(15g)` plastic glue. The Colour Forge's sand left on 2026-12-23,
 # when its own shop, whose title gives no weight, took over from Mantic's (`400g`); its tin of brush
-# soap joined.
+# soap joined. AK's eight bags of leaves came with ret-sceneryworkshop the same day.
 WEIGHT_SOLD_PAINTS = {
     "Foam Primer and Coat - Black 250gr|Primer": 250,
     "Foam Primer and Coat - Grey 250gr|Primer": 250,
@@ -96,6 +96,8 @@ WEIGHT_SOLD_PRODUCTS = {
     "games-workshop/99219999043": 15,
     "colour-forge/64274": 60,
     "ak-interactive/AK12027": 30,
+    # AK's paper leaves, by the bag of 7 g.
+    **{f"ak-interactive/AK{number}": 7 for number in range(8152, 8160)},
 }
 
 # (1) the digit run is not preceded by a letter or digit -- kills `Bf109G`, `3G`;

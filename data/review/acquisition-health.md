@@ -1,6 +1,6 @@
 ## Acquisition health
 
-4 of 34 sources were not read by their latest run:
+4 of 35 sources were not read by their latest run:
 
 | source | status | run | why | recent runs |
 |---|---|---|---|---|
@@ -41,3 +41,4 @@
 | mfr-warmachine | 2026-12-24 | False | 665 | 0 | ok 12, rate-limited 2 | barcodes_found=0, detail_fetch_errors=7, details_fetched=7, details_throttled=658, enumeration_capped=0, enumeration_capped_by_400=0, fetched_pages=5, out_of_scope_vendor=0, products_seen=817, skipped_unknown_vendor=152, unmapped_hints=1219 |
 | mfr-wyrd-store | 2026-12-24 | False | 617 | 0 | ok 12, rate-limited 2 | barcodes_found=5, detail_fetch_errors=1, details_fetched=6, details_throttled=611, enumeration_capped=0, enumeration_capped_by_400=0, fetched_pages=4, out_of_scope_vendor=0, products_seen=617, skipped_unknown_vendor=0, unmapped_hints=1234 |
 | ret-gamenerdz | 2026-12-24 | False | 791 | 0 | ok 14 | breadcrumbs_found=791, ean_source_bcdata=787, ean_source_jsonld=1, ean_source_microdata=0, eans_found=788, extraction_failed=6, fetch_errors=7, fetched_sitemaps=34, pages_fetched=1000, sitemap_urls_filtered=5112, sitemap_urls_total=271442, skipped_unknown_manufacturer=196 |
+| ret-sceneryworkshop | 2026-12-23 | True | 2994 | 0 | ok 1 | excluded_keys=1, excluded_retracted=0, fetched_pages=38, products_seen=3724, skipped_unknown_vendor=729 |

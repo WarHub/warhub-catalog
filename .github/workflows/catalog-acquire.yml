@@ -14,7 +14,7 @@ name: Nightly Acquisition
 #   group C:  ret-goblingaming, ret-tistaminis                        (budget 1500 nightly)
 #   group D1: ret-radaddel                                            (budget 1000 nightly,
 #                                                                       2500 weekly override)
-#   group D2: ret-gamenerdz                                           (budget 1000 nightly,
+#   group D2: ret-sceneryworkshop, ret-gamenerdz                      (budget 1000 nightly,
 #                                                                       2500 weekly override)
 #   group E:  arc-goblingaming, arc-gw-webstore -- WEEKLY ONLY        (budget 500 each; same
 #             host, web.archive.org -- naturally sequential+paced within one job since `acquire`
@@ -196,8 +196,10 @@ jobs:
             weeklyOnly: false
             neverBudget: false
             startupDelay: 240
+          # ret-sceneryworkshop is about forty requests whatever the budget. It comes first, because the
+          # time a source leaves goes to the next one.
           - group: D2
-            sources: ret-gamenerdz
+            sources: ret-sceneryworkshop ret-gamenerdz
             budget: 1000
             weeklyBudget: 2500
             weeklyOnly: false
