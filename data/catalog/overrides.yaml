@@ -18,6 +18,105 @@
 # maintainer moving a product between systems is exactly the thing overrides.yaml is for.
 retract: []
 products:
+  # Nine Humbrol boxes, from the list on each one's page (uk.humbrol.com, read 2026-12-23). The page
+  # prints the colour's number, which a pot and a dropper share, so the article number stands here: AB for
+  # the pots, DB for the droppers. AB9064 and AB9065 are left out: their pages give the same list under
+  # "Pack contains" and two others under "What's Inside".
+  hornby-hobbies/AB9060:
+    contentsFrom: stated
+    contents:
+    - {code: AB0011EP, name: Silver}
+    - {code: AB0012EP, name: Copper}
+    - {code: AB0016, name: Gold}
+    - {code: AB0033EP, name: Black}
+    - {code: AB0034, name: White}
+    - {code: AB0053, name: Gun Metal}
+    - {code: AB0061EP, name: Flesh}
+    - {code: AB0062, name: Leather}
+  hornby-hobbies/AB9061:
+    contentsFrom: stated
+    contents:
+    - {code: AB0063, name: Sand}
+    - {code: AB0070, name: Brick Red}
+    - {code: AB0091, name: Black Green}
+    - {code: AB0099, name: Lemon}
+    - {code: AB0113, name: Rust}
+    - {code: AB0117, name: Light Green}
+    - {code: AB0186EP, name: Brown}
+    - {code: AB0226, name: Green}
+  hornby-hobbies/AB9062:
+    contentsFrom: stated
+    contents:
+    - {code: AB0012EP, name: Copper Metallic}
+    - {code: AB0011EP, name: Silver Metallic}
+    - {code: AB0171, name: Antique Bronze Metallic}
+    - {code: AB0016, name: Gold Metallic}
+    - {code: AB0053, name: Gunmetal Metallic}
+    - {code: AB0052, name: Baltic Blue Metallic}
+  hornby-hobbies/AB9063:
+    contentsFrom: stated
+    contents:
+    - {code: AB0047EP, name: Sea Blue Gloss}
+    - {code: AB0038EP, name: Lime Green Gloss}
+    - {code: AB0018EP, name: Orange Gloss}
+    - {code: AB0009, name: Tan Gloss}
+    - {code: AB0020, name: Crimson Gloss}
+    - {code: AB0041, name: Ivory Gloss}
+  hornby-hobbies/DB9061:
+    contentsFrom: stated
+    contents:
+    - {code: DB0024, name: Matt Yellow}
+    - {code: DB0025, name: Matt Blue}
+    - {code: DB0033, name: Matt Black}
+    - {code: DB0037, name: Matt Bright Green}
+    - {code: DB0044, name: Matt Pastel Blue}
+    - {code: DB0060, name: Matt Scarlett}
+    - {code: DB0061, name: Matt Light Orange}
+    - {code: DB0109, name: Matt Light Blue}
+  hornby-hobbies/DB9062:
+    contentsFrom: stated
+    contents:
+    - {code: DB0023, name: Duck Egg Blue}
+    - {code: DB0024, name: Trainer Yellow}
+    - {code: DB0029, name: Dark Earth}
+    - {code: DB0030, name: Dark Green}
+    - {code: DB0033, name: Black}
+    - {code: DB0053, name: Gunmetal}
+    - {code: DB0056, name: Aluminium}
+    - {code: DB0062, name: Leather}
+  hornby-hobbies/DB9063:
+    contentsFrom: stated
+    contents:
+    - {code: DB0011, name: Silver}
+    - {code: DB0021, name: Black}
+    - {code: DB0024, name: Trainer Yellow}
+    - {code: DB0032, name: Dark Grey}
+    - {code: DB0033, name: Black}
+    - {code: DB0053, name: Gunmetal}
+    - {code: DB0056, name: Aluminium}
+    - {code: DB0062, name: Leather}
+  hornby-hobbies/DB9064:
+    contentsFrom: stated
+    contents:
+    - {code: DB0011, name: Silver}
+    - {code: DB0026, name: Khaki}
+    - {code: DB0033, name: Black}
+    - {code: DB0053, name: Gunmetal}
+    - {code: DB0086, name: Olive Green}
+    - {code: DB0113, name: Rust}
+    - {code: DB0155, name: Matt Olive Drab}
+    - {code: DB0186, name: Brown}
+  hornby-hobbies/DB9065:
+    contentsFrom: stated
+    contents:
+    - {code: DB0011, name: Silver}
+    - {code: DB0033, name: Black}
+    - {code: DB0053, name: Gunmetal}
+    - {code: DB0067, name: Matt Tank Grey}
+    - {code: DB0086, name: Olive Green}
+    - {code: DB0093, name: Desert Yellow}
+    - {code: DB0113, name: Rust}
+    - {code: DB0160, name: German Camouflage Red}
   # Thirteen Vallejo boxes whose contents its shop does not list. Its catalogue of 2026 does, by code
   # (old.acrylicosvallejo.com/wp-content/uploads/2025/10/Catalogo_2026-R02.pdf, page beside each).
   vallejo/70199:  # page 25

@@ -88,6 +88,8 @@ public static class HarvestApplier
         public List<string>? AdditionalEans { get; set; }
         /// <inheritdoc cref="HarvestEntry.ItemNumber"/>
         public string? ItemNumber { get; set; }
+        /// <summary>Further article numbers of the same paint: Humbrol sold some pots with a third more in them under a second one.</summary>
+        public List<string>? AdditionalItemNumbers { get; set; }
         public string? ImageUrl { get; set; }
         public decimal? PriceGbp { get; set; }
         public decimal? PriceUsd { get; set; }
@@ -111,6 +113,8 @@ public static class HarvestApplier
         public string? Container { get; set; }
         /// <inheritdoc cref="HarvestEntry.Status"/>
         public string? Status { get; set; }
+        /// <inheritdoc cref="HarvestEntry.SupersededBy"/>
+        public string? SupersededBy { get; set; }
     }
 
     public sealed class BrandHarvest
@@ -218,7 +222,7 @@ public static class HarvestApplier
                 Hex = "",
                 Ean = string.IsNullOrWhiteSpace(addition.Ean) ? null : addition.Ean,
                 AdditionalEans = BarcodeSet.Union(addition.Ean, addition.AdditionalEans),
-                Skus = SkusOf(addition.ItemNumber),
+                Skus = SkusOf(addition.ItemNumber, addition.AdditionalItemNumbers),
                 ImageUrl = string.IsNullOrWhiteSpace(addition.ImageUrl) ? null : addition.ImageUrl,
                 PriceGbp = addition.PriceGbp,
                 PriceUsd = addition.PriceUsd,
@@ -230,6 +234,7 @@ public static class HarvestApplier
                 SoldSeparately = addition.SoldSeparately,
                 Status = string.IsNullOrWhiteSpace(addition.Status) ? null : addition.Status,
                 IsDiscontinued = PaintRecordMapper.CountsAsDiscontinued(addition.Status),
+                SupersededBy = string.IsNullOrWhiteSpace(addition.SupersededBy) ? null : addition.SupersededBy,
             });
         }
 
@@ -301,8 +306,8 @@ public static class HarvestApplier
                 ? entry : null;
     }
 
-    private static List<PaintSku>? SkusOf(string? itemNumber) =>
-        string.IsNullOrWhiteSpace(itemNumber) ? null : [new PaintSku { Code = itemNumber }];
+    private static List<PaintSku>? SkusOf(string? itemNumber, List<string>? more = null) =>
+        string.IsNullOrWhiteSpace(itemNumber) ? null : [.. new[] { itemNumber }.Concat(more ?? []).Select(code => new PaintSku { Code = code })];
 
     private static bool SameCode(string? a, string? b) => string.Equals(a ?? "", b ?? "", StringComparison.OrdinalIgnoreCase);
 

@@ -59,6 +59,7 @@ class Catalog:
         # duplicate records were retracted, so do not read today's small number as a guarantee.
         # Re-derive by counting repeated `productCode` values per file in data/paints/brands/.
         self._paints_by_code: dict[str, list[dict]] = {}
+        self._paints_by_sku: dict[str, list[dict]] = {}
         self.by_name: dict[str, list[str]] = {}
         self.keys: set[str] = set()
         # Keys more than one paint answers to. "{Name}|{Set}" is the C# applier's whole lookup,
@@ -78,6 +79,8 @@ class Catalog:
             if code:
                 self.by_code.setdefault(code, key)
                 self._paints_by_code.setdefault(code, []).append(p)
+            for sku in p.get("skus") or []:
+                self._paints_by_sku.setdefault(sku["code"], []).append(p)
             self.by_name.setdefault(norm(p["name"]), []).append(key)
 
     def paints_for_code(self, code: str | None) -> list[dict]:
@@ -88,6 +91,10 @@ class Catalog:
         for why `by_code` cannot be asked this.
         """
         return list(self._paints_by_code.get(code or "", ()))
+
+    def paints_for_sku(self, sku: str) -> list[dict]:
+        """Every paint sold under this article number."""
+        return list(self._paints_by_sku.get(sku, ()))
 
     def key_of(self, paint: dict) -> str:
         """The "{Name}|{Set}" identity of a paint record from this catalog."""

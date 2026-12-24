@@ -56,6 +56,9 @@ class ItemImageSpec:
     # (put the historically-calibrated window first). A single-region spec is just a 1-list.
     regions: tuple[CellSample, ...] = (CellSample(0.1, 0.1, 0.9, 0.9),)
     set_name: str | None = None
+    # Instead of one set, every set whose name begins so: a maker's range split by finish, whose numbers
+    # do not repeat within it.
+    set_prefix: str | None = None
     # Codes this chart must never FILL. For products whose honest colour is "none" -- mixing
     # mediums, thinners, varnishes -- where the image still yields a confident sample (the
     # render gives them a neutral backdrop) and the guards therefore cannot catch them: a

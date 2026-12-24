@@ -1,0 +1,73 @@
+id: mfr-humbrol
+kind: manufacturer
+makes: [hornby-hobbies]
+# Feeds the PAINT catalog: gen_paint_harvest.py projects these observations onto
+# data/paints/. Without this the product resolver publishes every paint a second time.
+catalog: paints
+strategy: sitemap-sd-paints
+baseUrl: https://uk.humbrol.com
+scope:
+  # Humbrol is a brand of Hornby Hobbies, and the taxonomy files it there.
+  manufacturer: Humbrol
+  # The British shop: the maker's others list fewer products.
+  sitemaps:
+    - https://uk.humbrol.com/sitemaps/uk.humbrol/sitemap-products-gb-1.xml
+  urlInclude: '/products/'
+  # /products/{words}-{article number}
+  productUrl: '/products/(?:[^/]*-)?(?P<id>[a-z0-9]+)$'
+politeness:
+  rps: 0.5
+  timeoutSeconds: 60
+contract:
+  # 515 product pages on 2026-12-23. Rows exist for pages that were read, so run this source without a
+  # small budget, like the other makers' paint shops.
+  minCount: 437
+  requiredFieldRates:
+    name: 1.0
+    # The article number. No page states a barcode.
+    sku: 1.0
+crossoverToProducts:
+  reason: >
+    The shop sells brushes, tools, glues, scenery and boxed sets beside its paints, and the maker's
+    article numbers tell them apart: AG tools and brushes, AE glues, R scenery, M a book, A5 a kit, and
+    90xx after DB or AB a set of paints with brushes. The order matters: the trees and the grass share
+    the letter R, and the brushes and the tools share AG. What `noneOf` keeps out reaches neither
+    catalog: the shop's own bundles, which are several products at one price.
+    Re-derive with `crossover.matches` over data/evidence/products/mfr-humbrol/observations.jsonl.
+  category: paint-set
+  anyOf:
+    - codeMatches: '^(DB|AB)9\d{3}$'
+    # Six powders in one box, and six pens.
+    - codeMatches: '^AV0(02[01]|100)$'
+    # A pack of brushes has no role (categories.yaml), a brush has.
+    - codeMatches: '^AG4([012]50|30[456])$'
+      category: hobby-auxiliary
+    - codeMatches: '^AG4\d{3}$'
+      category: hobby-auxiliary
+      role: applicator
+    - codeMatches: '^AG917[3-6]$'
+      category: hobby-auxiliary
+      role: build
+    - codeMatches: '^(AG|AV6)\d{3,4}[A-Z]?$'
+      category: hobby-auxiliary
+      role: tool
+    # Clear Fix is a glue for clear parts.
+    - codeMatches: '^(AE\d{4}|AC5708)$'
+      category: hobby-auxiliary
+      role: build
+    # Trees and bushes; the rest of the scenery is what covers a base.
+    - codeMatches: '^R7(19[89]|2\d\d)$'
+      category: terrain
+    - codeMatches: '^R7182$'
+      category: hobby-auxiliary
+      role: tool
+    - codeMatches: '^R7\d{3}$'
+      category: hobby-auxiliary
+      role: basing
+    # The colour charts and the history of the company.
+    - codeMatches: '^(P1|M7)\d{3}$'
+      category: book
+    - codeMatches: '^A5\d{4}[A-Z]?$'
+      category: miniatures
+  noneOf:
+    - codeMatches: '^M?BUN'

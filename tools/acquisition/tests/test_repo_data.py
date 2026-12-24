@@ -406,6 +406,10 @@ CROSSOVER_SOURCES_WITH_NO_NAME_CLAUSE = {
     # A declaring source may legitimately have no name clause at all. Listed so that SILENTLY
     # DROPPING one -- which a pure equality check cannot see, since it only compares what is
     # there -- fails here instead.
+    "mfr-humbrol": (
+        "the maker's article number says what a row is: SET is in the title of 9 rows, a kit and five "
+        "tools among them, and not in those of 11 of the 14 paint boxes (2026-12-23)"
+    ),
     "mfr-scale75": (
         "the title signal selects ZERO: scale75.com names its boxes 'BOREAL LIGHTS.COOL "
         "COLORS', 'CORE', 'PRIMARY', never 'set'. Its only nameMatches is the `\\bCASE\\b` VETO "
@@ -636,6 +640,7 @@ def test_no_crossed_set_also_reaches_the_paint_catalog() -> None:
         "mfr-ak-interactive": ("ak-interactive", lambda sku: sku),
         "mfr-armypainter": ("army-painter", lambda sku: sku),
         "mfr-greenstuffworld": ("green-stuff-world", lambda sku: sku),
+        "mfr-humbrol": ("humbrol", lambda sku: sku),
         "mfr-monument": ("monument-pro-acryl", lambda sku: sku),
         "mfr-reaper": ("reaper", lambda sku: sku.lstrip("0")),  # site zero-pads, the base does not
         "mfr-scale75": ("scale75", lambda sku: sku),
@@ -652,6 +657,9 @@ def test_no_crossed_set_also_reaches_the_paint_catalog() -> None:
         data = (read_yaml(harvest_path) or {}).get(brand) or {}
         published = {str(entry.get("sku")) for entry in (data.get("enrich") or {}).values()}
         published |= {str(entry.get("productCode")) for entry in data.get("additions") or []}
+        # Humbrol's paints carry a colour's number; the shop's sku is their article number.
+        for entry in [*(data.get("enrich") or {}).values(), *(data.get("additions") or [])]:
+            published |= {str(entry.get("itemNumber")), *(entry.get("additionalItemNumbers") or [])}
         published.discard("None")
 
         spec = descriptor.crossoverToProducts.model_dump()

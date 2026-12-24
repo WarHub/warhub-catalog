@@ -202,15 +202,36 @@ def test_reference_becomes_sku_when_the_code_is_absent() -> None:
     assert "reference" not in wonka.hints
 
 
-def test_price_is_dropped_when_currency_is_not_eur() -> None:
-    # Guard against a geo/currency-module drift: a non-EUR priceCurrency must never land in
-    # priceEur.
-    wonka_usd = load_fixture("gsw-product-1864.html").replace(
-        '"priceCurrency":"EUR"', '"priceCurrency":"USD"',
-    )
-    result = run(wonka_html=wonka_usd)
-    assert observation(result, "1864").priceEur is None
-    assert result.stats["prices_found"] == 1  # papyrus (still EUR) keeps its price
+def test_a_price_is_recorded_in_its_own_currency() -> None:
+    # A shop that starts to answer in dollars must not put them in priceEur, and a currency the
+    # catalog has no field for gives no price.
+    page = load_fixture("gsw-product-1864.html")
+    dollars = observation(run(wonka_html=page.replace('"priceCurrency":"EUR"', '"priceCurrency":"usd"')), "1864")
+    assert dollars.priceEur is None and dollars.priceUsd is not None
+    yen = run(wonka_html=page.replace('"priceCurrency":"EUR"', '"priceCurrency":"JPY"'))
+    wonka = observation(yen, "1864")
+    assert (wonka.priceEur, wonka.priceUsd, wonka.priceGbp) == (None, None, None)
+    assert yen.stats["prices_found"] == 1  # papyrus (still EUR) keeps its price
+
+
+def test_a_shop_gives_its_own_pattern_for_a_products_address() -> None:
+    """Humbrol's addresses end in the article number and name no category."""
+    listing = load_fixture("gsw-sitemap-en.xml").replace(
+        f"{BASE}{WONKA_PATH}</loc>", f"{BASE}/products/black-matt-db0033</loc>")
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path.endswith(".xml"):
+            return httpx.Response(200, text=listing)
+        assert request.url.path == "/products/black-matt-db0033"
+        return httpx.Response(200, text=load_fixture("gsw-product-1864.html"))
+
+    result = sitemap_sd_paints_strategy(
+        descriptor(urlInclude="/products/", productUrl=r"/products/(?:[^/]*-)?(?P<id>[a-z0-9]+)$"),
+        PoliteClient(BASE, rps=1000, transport=httpx.MockTransport(handler), sleep=lambda _: None),
+        {}, context())
+    row = observation(result, "db0033")
+    assert row.key == "mfr-greenstuffworld:db0033"
+    assert "categorySlug" not in row.hints
 
 
 def test_parse_product_unit_availability_and_ml_helpers() -> None:
