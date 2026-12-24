@@ -494,13 +494,18 @@ manufacturers:
     # measured both ways, it changes nothing here (same 47/46), and leaving it off keeps a
     # retailer's variant suffix out of Army Painter's article numbers.
     #
+    # `AP` BEFORE THE CODE IS THE SHOPS' PREFIX for the brand (Goblin Gaming's `APWP8114` is
+    # `WP8114`); 152 records had no code for it on 2026-12-23, two of them beside the coded record
+    # of the same product. GL (glue), PS (spare parts) and ME (merchandise) joined the tools' group
+    # the same day, when the maker's own rows for them started to cross.
+    codeStrip: [AP]
     # A TRAILING `P` IS A SPELLING AND EVERY OTHER TRAILING LETTER IS A PRODUCT, measured
     # 2026-09-02 on thearmypainter.com's own rows: `WP8057P` is `WP8057` (689 rows carry the `P`,
     # the frozen import and Warlord's store write it without), while `GM1010C` is the Combo and
     # `…S` the Satin, each with a barcode of its own. So the named groups keep any letter but `P`,
     # and the `P?` outside them is what the group leaves behind. 20 published records held both
     # spellings before this.
-    codePattern: '(?P<paint>(WP|AW|CP|SM|GM|QS|BF|ST)\d{4}[A-OQ-Z]?)P?|(?P<bundle>BNDL\d{3,4})|(?P<tool>(TL|BR)\d{4}[A-OQ-Z]?)P?'
+    codePattern: '(?P<paint>(WP|AW|CP|SM|GM|QS|BF|ST)\d{4}[A-OQ-Z]?)P?|(?P<bundle>BNDL\d{3,4})|(?P<tool>(TL|BR|GL|PS|ME)\d{4}[A-OQ-Z]?)P?'
     # EAN 5713799314009 observed live on thearmypainter.com variant barcode (Warpaints
     # Fanatic: Moldy Wine, WP3140P) -> GS1 Denmark company prefix.
     gs1Prefixes: ['5713799']

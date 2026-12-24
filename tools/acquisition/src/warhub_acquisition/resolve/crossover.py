@@ -84,10 +84,11 @@ def matched_clause(observation: Mapping, rule: Mapping | None) -> Mapping | None
         return None
     name = str(observation.get("name") or "")
     hints = observation.get("hints") or {}
-    if any(clause_matches(name, hints, clause) for clause in rule.get("noneOf") or []):
+    code = str(observation.get("sku") or "")
+    if any(clause_matches(name, hints, clause, code) for clause in rule.get("noneOf") or []):
         return None
     for clause in rule.get("anyOf") or []:
-        if clause_matches(name, hints, clause):
+        if clause_matches(name, hints, clause, code):
             return clause
     return None
 

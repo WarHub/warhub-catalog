@@ -25,7 +25,7 @@ class Contract(BaseModel):
 class CrossoverClause(BaseModel):
     """One signal by which a paint source's observation is recognised as a boxed SET.
 
-    Exactly one of the three forms per clause -- a clause is a single signal, and `anyOf` is where
+    Exactly one of the four forms per clause -- a clause is a single signal, and `anyOf` is where
     signals combine. Allowing two forms in one clause would silently mean AND, which no source
     needs and every reader would have to guess at.
     """
@@ -53,6 +53,10 @@ class CrossoverClause(BaseModel):
     # WOODEN BOX and near-green on two more tokens. Re-derive with `crossover.clause_matches` over
     # data/evidence/products/*/observations.jsonl.
     nameMatches: str | None = None
+    # Regex against the shop's own article number (`sku`), case-insensitive. For a maker that numbers
+    # its boxes, brushes and books apart from its paints, which states the kind where the title does
+    # not: Army Painter's `Combat Se7ens: Frost Grey Relic Armour` is WP8123P, and the 8000s are boxes.
+    codeMatches: str | None = None
     hintEquals: dict[str, str] | None = None  # scalar hint == value (hints.categorySlug, ...)
     # Overrides the BLOCK's `category` for rows this clause selects. Absent on almost every
     # clause: a source that crosses one kind of thing needs one stamp. See
@@ -71,7 +75,7 @@ class CrossoverClause(BaseModel):
     @model_validator(mode="after")
     def _exactly_one_form(self) -> "CrossoverClause":
         # TRUTHINESS, not `is not None`, so this agrees with `resolve/crossover.clause_matches`,
-        # which reads the same three keys with `if clause.get(...)`. Under the `is not None` form
+        # which reads the same four keys with `if clause.get(...)`. Under the `is not None` form
         # an empty clause (`nameMatches: ''`, `hintEquals: {}`, `hintContainsAny: {}`) validated
         # cleanly and then silently matched nothing -- a block that selects zero rows while every
         # test in the suite passes, which is the exact failure test_repo_data's non-empty-`anyOf`
@@ -80,12 +84,12 @@ class CrossoverClause(BaseModel):
         # future one gets written.
         set_forms = [
             name
-            for name in ("nameMatches", "hintEquals", "hintContainsAny")
+            for name in ("nameMatches", "codeMatches", "hintEquals", "hintContainsAny")
             if getattr(self, name)
         ]
         if len(set_forms) != 1:
             raise ValueError(
-                "a crossover clause must set exactly one NON-EMPTY of nameMatches/hintEquals/"
+                "a crossover clause must set exactly one NON-EMPTY of nameMatches/codeMatches/hintEquals/"
                 f"hintContainsAny, got {set_forms or ['none']}"
             )
         return self

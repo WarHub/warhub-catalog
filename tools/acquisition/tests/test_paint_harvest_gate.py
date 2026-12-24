@@ -29,7 +29,7 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 SCRIPT = REPO_ROOT / "tools/acquisition/scripts/gen_paint_harvest.py"
 
 CROSSED = "boxed set -- crosses to the product catalog"
-AUX = "auxiliary agent the maker sells beside its colours -- a product with a role, claimed by the product catalog"
+AUX = "sold beside the pots (a thinner, a cleaner, a marker) -- a product with a role, claimed by the product catalog"
 
 
 def _load():
@@ -191,14 +191,21 @@ def test_armypainter_set_rows_are_gated_whatever_their_code_looks_like(evidence)
     assert _reasons(out) == [CROSSED]
 
 
-def test_armypainter_boxes_are_the_8000s(evidence) -> None:
-    """A box whose title no predicate knows still has a box's code, and stays out of the paints."""
-    evidence("mfr-armypainter", [
-        {"name": "Combat Se7ens: Dwarven Forge", "sku": "WP8114P", "ean": "5713799811409", "url": "u", "hints": {}},
-    ])
+@pytest.mark.parametrize("name, sku, tags, kind", [
+    ("Combat Se7ens: Crimson Relic Armour", "WP8122P", [], "paint-set"),
+    ("Air Triads - Teals", "AW1525P", [], "paint-set"),
+    ("Speedpaint Marker: Blood Red", "SM1034P", [], "paint"),
+    ("Speedpaint Marker Metallics Set", "SM8002P", [], "paint-set"),
+    ("Wargamer: Detail Brush", "BR7037P", [], "hobby-auxiliary"),
+    ("Mega Brush Set", "TL5070P", ["brushset"], "hobby-auxiliary"),
+    ("The Army Painter Brush Holder", "ME1010", [], "hobby-auxiliary"),
+    ("Beanie: Olive", "ME1017", [], "merch"),
+])
+def test_armypainter_tells_its_goods_by_their_article_number(evidence, name, sku, tags, kind) -> None:
+    evidence("mfr-armypainter", [{"name": name, "sku": sku, "ean": "5713799811409", "url": "u", "hints": {"tags": tags}}])
     out = harvest.bridge_armypainter()
     assert (out.enrich, out.additions) == ({}, [])
-    assert [c["sku"] for c in out.candidates] == ["WP8114P"]
+    assert _reasons(out) == [harvest.CROSSOVER_REASON[kind]]
 
 
 def test_monument_set_rows_are_gated_even_when_the_producttype_lies(evidence) -> None:
