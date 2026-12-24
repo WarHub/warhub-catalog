@@ -1,0 +1,23 @@
+# What Italeri prints on the boxes of its 18 sets and its colour list (the source mfr-italeri-paints) leaves
+# out: six washes, which are sold as a set, and the sheen of one colour. Which paints a set holds is in
+# data/catalog/overrides.yaml.
+#
+# Read by bridge_italeri in tools/acquisition/scripts/gen_paint_harvest.py.
+italeri:
+  lists:
+    - title: The pictures of the sets in the maker's shop, one a set
+      url: https://www.italeri.com/en/risultati?idCategoria=47
+      read: '2026-12-24'
+  finishes:
+    Matte: [4846AP] # in 438AP
+  ranges:
+    - set: Model Wash
+      url: https://www.italeri.com/en/product/2733
+      volumeMl: 20
+      paints:
+        4951AP: {name: Dark Brown}
+        4952AP: {name: Black}
+        4953AP: {name: Oiled Earth}
+        4954AP: {name: Rust}
+        4955AP: {name: Grey}
+        4956AP: {name: Dark Green}

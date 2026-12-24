@@ -59,6 +59,7 @@ MANUFACTURER_BRANDS = {
     "revell": ["revell"],
     "reaper": ["reaper"],
     "hornby-hobbies": ["humbrol"],
+    "italeri": ["italeri"],
     # AK Interactive's "Quick Gen" boxes, resold; some of Warlord's own rows carry an Army Painter code.
     "warlord-games": ["army-painter", "ak-interactive"],
     "ak-interactive": ["ak-interactive"],

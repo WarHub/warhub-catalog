@@ -33,6 +33,8 @@ public static class BrandRegistry
         new("Foundry", "foundry", "Foundry.md"),
         new("Green Stuff World", "green-stuff-world", "GreenStuffWorld.md"),
         new("Humbrol", "humbrol", "Humbrol.md"),
+        // Not the Arcturus file, a copy of the colour list on the maker's own site (data/paints/harvest).
+        new("Italeri", "italeri", ArcturusFile: null),
         new("Kimera Kolors", "kimera-kolors", "KimeraKolors.md"),
         new("AMMO by Mig Jimenez", "ammo-mig", "Mig.md"),
         new("Mission Models", "mission-models", "MissionModels.md"),

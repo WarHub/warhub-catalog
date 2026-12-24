@@ -1,0 +1,46 @@
+id: mfr-italeri
+kind: manufacturer
+makes: [italeri]
+strategy: italeri
+baseUrl: https://www.italeri.com
+scope:
+  manufacturer: Italeri
+  # What is for the tabletop or the painter's desk. The kits of aircraft, ships, cars and trucks, and the
+  # military vehicles in 1:35 and larger, are not read.
+  shelves:
+    - { id: 54, label: Wargames 1:56 - 28 mm }
+    - { id: 60, label: Battle Sets }
+    - { id: 34, label: Historics }
+    - { id: 35, label: Soldiers - WWII }
+    - { id: 36, label: Military Fast Assembly }
+    - { id: 37, label: Accessories }
+    - { id: 4, label: Miniatures }
+    - { id: 47, label: Acrylic Set }
+    - { id: 49, label: Liquid Cement }
+    - { id: 42, label: Tools }
+    - { id: 50, label: Brushes }
+  periods:
+    - { id: 2, label: Rome and its enemies }
+    - { id: 3, label: Middle ages }
+    - { id: 4, label: American Revolution }
+    - { id: 5, label: Napoleonic Wars }
+    - { id: 6, label: American Civil War }
+    - { id: 7, label: Crimean War }
+    - { id: 22, label: Colonial Wars }
+    - { id: 12, label: Vietnam }
+politeness:
+  rps: 0.5
+# The battle sets say so at the end of their titles, as do the quick-build kits, which have a shelf.
+titleAdds:
+  - '\s+-\s+(?:BATTLE ?SET|DIORAMA SET|FAST ASSEMBLY)(?:\s*-)?$'
+  - '\s+- SINGLE PACK$'
+excludeKeys:
+  # A row for the whole range of brushes, which are also listed one by one.
+  - '2032'
+contract:
+  # 293 on 2026-12-24.
+  minCount: 249
+  maxDropPct: 25
+  requiredFieldRates:
+    name: 1.0
+    sku: 1.0

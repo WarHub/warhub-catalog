@@ -1,0 +1,65 @@
+source: mfr-italeri
+reason: >-
+  italeri.com is the maker's own shop. Its shelves say what a thing is and its period filter which war it
+  belongs to; the shelves of Miniatures and Battle Sets were read by name for the boxes the filter leaves
+  out (2026-12-24, all 293 rows).
+
+clauses:
+  # --- what it is --------------------------------------------------------------------------------
+  - category: paint-set
+    hintContainsAny: {shelves: [Acrylic Set]}
+  - category: hobby-auxiliary
+    role: build
+    hintContainsAny: {shelves: [Liquid Cement]}
+  - category: hobby-auxiliary
+    role: tool
+    hintContainsAny: {shelves: [Tools]}
+  - category: hobby-auxiliary
+    role: applicator
+    hintContainsAny: {shelves: [Brushes]}
+  - category: terrain
+    hintContainsAny: {shelves: [Accessories]}
+  - category: terrain
+    nameMatches: '\b(BARN|STABLES)$|^Battlefield accessories set$'
+  - category: miniatures
+    packaging: box
+    hintContainsAny: {shelves: [Battle Sets]}
+    note: figures of both sides with a building for them to fight over
+  - category: miniatures
+    hintContainsAny: {shelves: [Wargames 1:56 - 28 mm, Historics, Soldiers - WWII, Military Fast Assembly, Miniatures]}
+
+  # --- when it is --------------------------------------------------------------------------------
+  - generic: true
+    hintContainsAny: {shelves: [Acrylic Set, Liquid Cement, Tools, Brushes]}
+  - generic: true
+    nameMatches: '^(CHURCH|Rail tracks|Station|Wrecked House|DESERT WELL|COUNTRY HOUSE|WALLS AND RUINS|STONE|AFRICAN HOUSE|FENCES|Battlefield accessories)\b'
+    note: the scenery of no one war
+  - generic: true
+    hintEquals: {period: Vietnam}
+    note: the catalog has no setting after 1945
+  - generic: true
+    nameMatches: '^(NATO|WARSAW PACT) TROOPS|\b[89]0s$|^U\.S\. Special Forces$|^GULF WAR\b'
+    note: after 1945 as well
+  - settings: [ancient-and-medieval]
+    hintEquals: {period: Rome and its enemies}
+  - settings: [ancient-and-medieval]
+    hintEquals: {period: Middle ages}
+  - settings: [horse-and-musket]
+    hintEquals: {period: American Revolution}
+  - settings: [horse-and-musket]
+    hintEquals: {period: Napoleonic Wars}
+  - settings: [horse-and-musket]
+    hintEquals: {period: American Civil War}
+  - settings: [horse-and-musket]
+    hintEquals: {period: Crimean War}
+  - settings: [horse-and-musket]
+    hintEquals: {period: Colonial Wars}
+  - settings: [horse-and-musket]
+    nameMatches: "^THE LAST OUTPOST\\b|\\bRORKE\\b|^(?-i:ZULU WARRIORS|BRITISH INFANTRY)$"
+    note: >-
+      the French and Indian War, and three boxes of the Zulu War. The box of 1944's British is titled in small
+      letters
+  - settings: [world-war-two]
+    hintContainsAny: {shelves: [Wargames 1:56 - 28 mm, Soldiers - WWII, Military Fast Assembly]}
+  - settings: [world-war-two]
+    nameMatches: '\b19[34]\d\b|^WWII\b|^BATTLE of BERLIN\b|^(BUNKER|COASTAL DEFENCE|AT/AA|BERLIN|ANTITANK|Quonset)\b|\bCREW$|^EL ALAMEIN\b|^Bastogne\b|^U\.S\. (PARATROOPS|INFANTRY ON BOARD)$|^Japanese Infantry$'

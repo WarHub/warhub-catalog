@@ -912,10 +912,10 @@ def test_a_stored_row_is_filed_under_the_maker_its_shop_names_today() -> None:
     taxonomy = Taxonomy({
         slug: Manufacturer(slug=slug, name=slug, vendorNames=vendors)
         for slug, vendors in (("warlord-games", ["Warlord Games"]), ("playmats-eu", ["Playmats.eu"]),
-                              ("mantic-games", []), ("vallejo", []))
+                              ("mantic-games", []), ("vallejo", []), ("italeri", ["Italeri"]))
     })
     shop = SourceDescriptor(id="mfr-shop", kind="manufacturer", strategy="shopify",
-                            makerBySku={r"VAL\d+": "vallejo"})
+                            makerBySku={r"VAL\d+": "vallejo"}, makerByVendor={"ITALERI": "warlord-games"})
 
     def filed(maker: str, sku: str | None = None, vendor: str | None = None) -> str | None:
         row = Observation(key="mfr-shop:x", name="X", manufacturer=maker, sku=sku,
@@ -926,6 +926,8 @@ def test_a_stored_row_is_filed_under_the_maker_its_shop_names_today() -> None:
     assert filed("warlord-games", vendor="Playmats.eu") == "playmats-eu"
     # A vendor nobody knows any more moves nothing.
     assert filed("warlord-games", vendor="Some Shop") == "warlord-games"
+    # Another maker's name everywhere else, this shop's own boxes here.
+    assert filed("italeri", vendor="ITALERI") == "warlord-games"
     assert filed("mantic-games", sku="VAL70510") == "vallejo"
     # The whole number has to match, and a row without one stays.
     assert filed("mantic-games", sku="VAL70510-X") == "mantic-games"

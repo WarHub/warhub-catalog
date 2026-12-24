@@ -44,6 +44,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import io
+import json
 import re
 import sys
 import warnings
@@ -94,6 +95,7 @@ from warhub_acquisition.yamlio import dump_yaml, read_yaml  # noqa: E402
 # spec file without racing edits on the committed one; positional args stay brand filters.
 CONFIG = REPO / "data/paints/swatch-sources.yaml"
 BRANDS_DIR = REPO / "data/paints/brands"
+EVIDENCE_DIR = REPO / "data/evidence/products"
 OUT_DIR = REPO / "data/paints/swatches"
 REVIEW_DIR = REPO / "data/review/swatches"
 RELEASE_PREFIX = "release:"
@@ -138,6 +140,9 @@ def load_specs(path: Path | None = None) -> dict[str, tuple[dict, list]]:
                         max_spread=float(chart.get("maxSpread", 60.0)),
                     )
                 )
+                continue
+            if chart.get("type") == "stated":
+                charts.append(StatedSpec(chart["id"], chart["source"]))
                 continue
             # gw-tiles has no `sample` block either, so it has to branch before the generic read
             # below -- `chart["sample"]` would KeyError on it.
@@ -521,6 +526,32 @@ def _hex_basis(details: dict, brand: str, release_key: str) -> str | None:
             "Place the new basis in OWN_FILL_BASES or REFERENCE_BASES."
         )
     return basis
+
+
+@dataclass(frozen=True)
+class StatedSpec:
+    """A source whose rows state the colour as a number (`hints.hex`): `type: stated`, `source: <id>`."""
+
+    chart_id: str
+    source: str
+
+
+def _run_stated(slug: str, spec: StatedSpec, catalog: dict[str, dict], applied: dict[str, dict], unmatched: list[str]) -> None:
+    """Fill from the committed evidence: nothing is fetched and nothing is measured, so there is no sheet."""
+    filled = 0
+    for line in (EVIDENCE_DIR / spec.source / "observations.jsonl").read_text(encoding="utf-8").splitlines():
+        row = json.loads(line)
+        code, colour = str(row.get("sku") or ""), (row.get("hints") or {}).get("hex")
+        if not colour:
+            continue
+        entry = catalog.get(code)
+        if entry is None:
+            unmatched.append(f"{spec.chart_id}: {code} is not in the catalog")
+        elif not entry["colourless"]:
+            filled += 1
+            applied.setdefault(f"{entry['key']}|{code}", {"hex": colour.upper(), "code": code, "method": "stated",
+                                                          "chart": spec.chart_id, "source": row["url"], "confidence": "high"})
+    print(f"{slug}/{spec.chart_id}: filled={filled}")
 
 
 class _GwContext:
@@ -1048,6 +1079,9 @@ def main(argv: list[str] | None = None, *, client_factory: Callable[[dict], obje
                 for key, entry in entries.items():
                     applied.setdefault(key, entry)
                 roster_keys |= keys
+                continue
+            if isinstance(spec, StatedSpec):
+                _run_stated(slug, spec, catalog, applied, unmatched)
                 continue
             if client is None:
                 print(f"{slug}/{spec.chart_id}: skipped (--offline)")

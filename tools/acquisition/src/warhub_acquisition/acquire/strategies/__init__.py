@@ -5,6 +5,7 @@ from warhub_acquisition.acquire.strategies import barcode_db  # noqa: F401
 from warhub_acquisition.acquire.strategies import cdx_archive  # noqa: F401
 from warhub_acquisition.acquire.strategies import gw_trade_sheets  # noqa: F401
 from warhub_acquisition.acquire.strategies import gw_webstore_paints  # noqa: F401
+from warhub_acquisition.acquire.strategies import italeri  # noqa: F401
 from warhub_acquisition.acquire.strategies import lightspeed  # noqa: F401
 from warhub_acquisition.acquire.strategies import mr_hobby  # noqa: F401
 from warhub_acquisition.acquire.strategies import opencart_paints  # noqa: F401

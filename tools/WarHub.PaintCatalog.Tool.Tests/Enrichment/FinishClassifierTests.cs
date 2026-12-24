@@ -97,6 +97,7 @@ public class FinishClassifierTests
     [InlineData("vallejo", "Weathering FX", "Wet Effects", "Gloss")]
     [InlineData("army-painter", "Quickshade Dip", "Strong Tone", "Gloss")]
     // Scale-model makers print sheens that differ from paint to paint, so where nothing states one, it is unknown.
+    [InlineData("italeri", "Acrylic Paint", "Grau RLM 02", null)]
     [InlineData("tamiya", "Lacquer Paint", "Buff", null)]
     [InlineData("mission-models", "Mission Models", "Olive Drab US Army", null)]
     [InlineData("mission-models", "Mission Models", "Flat Clear Coat", "Matte")]

@@ -311,6 +311,9 @@ class SourceDescriptor(BaseModel):
     # number: `{regex over the whole sku: manufacturer slug}`, first match wins. Read when the evidence
     # is resolved, so adding a line moves the rows already stored.
     makerBySku: dict[str, str] = Field(default_factory=dict)
+    # Who a vendor is in this shop, where the name is another maker's elsewhere: `{vendor: manufacturer
+    # slug}`. Read when the evidence is resolved as well, and `makerBySku` goes before it.
+    makerByVendor: dict[str, str] = Field(default_factory=dict)
     # The hint under which this source publishes THE MANUFACTURER'S OWN ARTICLE NUMBER, for a
     # source whose `sku` is its own house number. Where the sku does not normalize to a product
     # code and exactly one value under this hint does, that value is the code.
