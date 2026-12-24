@@ -155,7 +155,7 @@ jobs:
       # only those. A file the generator CREATES has no entry in that snapshot, so it is never
       # compared and the test stays green with a new, uncommitted relation file sitting in the
       # tree -- and gen_set_contents.py does create files, one per manufacturer that states
-      # contentSkus (:517). `git status --porcelain` sees an untracked file; a byte-compare over
+      # what its sets hold. `git status --porcelain` sees an untracked file; a byte-compare over
       # a pre-run snapshot structurally cannot. This step is therefore the half of "the committed
       # relation is stale" that the test cannot reach, at a cost of one git invocation.
       #

@@ -893,7 +893,7 @@ def test_a_bundle_and_a_code_alias_publish_as_the_declaration_says(tmp_path: Pat
     book, bundle, box = (by_id[i] for i in sorted(by_id))
     assert book.ean == "9781915319975" and book.url == "https://g/rulebook"
     assert bundle.ean is None and bundle.additionalEans == []
-    assert bundle.bundleOf == "warlord-games/101010004" and bundle.contentSkus is None
+    assert bundle.bundleOf == "warlord-games/101010004" and bundle.contents is None
     assert book.bundleOf is None
     assert box.ean == "5060917990387" and box.productCode == "302412504"
     assert box.additionalCodes == ["302412408"]

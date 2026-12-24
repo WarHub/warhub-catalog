@@ -48,7 +48,7 @@ public sealed class SetContentsTests(PublishFixture fx) : IClassFixture<PublishF
         // id exists only here, and it resolves in paints.json.
         Assert.Equal("citadel/abaddon-black", first.GetProperty("paintId").GetString());
 
-        // And the source's own code survives, unnormalized -- it is the link back to contentSkus.
+        // And the source's own code survives, unnormalized -- it is the link back to the product's contents.
         Assert.Equal("0C1", first.GetProperty("ref").GetString());
 
         string paints = fx.ReadDist("paints.json");

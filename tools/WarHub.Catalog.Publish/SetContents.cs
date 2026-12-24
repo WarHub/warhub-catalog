@@ -4,7 +4,7 @@ namespace WarHub.Catalog.Publish;
 /// The boxed-set relation: which paints are inside which product.
 ///
 /// THE JOIN IS DONE TWICE, ON PURPOSE, AND THIS IS THE SECOND HALF. Upstream,
-/// gen_set_contents.py resolves every <c>contentSkus</c> ref against the paint archive and writes
+/// gen_set_contents.py resolves every item of a set's <c>contents</c> against the paint archive and writes
 /// what it found to data/catalog/set-contents/ -- naming each paint by its IDENTITY
 /// ({Name}|{Set} plus productCode), not by its id. This type closes that last hop: it turns each
 /// identity into the paint's stored id, as PaintBuilder read it for this build, holding both

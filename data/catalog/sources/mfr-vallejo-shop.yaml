@@ -12,6 +12,8 @@ scope:
   currency: eur
   vendors: [Vallejo Colors]
   sizes: true
+  # A box lists its paints a line each, with their codes: "72.098 Elven Flesh".
+  contents: lines
   # No variant carries a barcode.
   skipDetails: true
   # A range is known only by its collection. The shelves missing here (auxiliaries, books, stencils)

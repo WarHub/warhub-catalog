@@ -24,7 +24,7 @@ from warhub_acquisition.acquire.strategies.sitemap_sd_paints import (
     _parse_product,
     sitemap_sd_paints_strategy,
 )
-from warhub_acquisition.models.descriptor import SourceDescriptor
+from warhub_acquisition.models.descriptor import Crossover, SourceDescriptor
 from warhub_acquisition.taxonomy import Manufacturer, Taxonomy
 
 FIXTURES = Path(__file__).parent / "fixtures" / "sitemap_sd_paints"
@@ -118,13 +118,14 @@ def run(
     not_found: set[str] | None = None,
     wonka_html: str | None = None,
     sitemap: str | None = None,
+    source: SourceDescriptor | None = None,
 ):
     client = PoliteClient(
         BASE,
         transport=transport(calls, drift_details, not_found, wonka_html, sitemap),
         sleep=lambda s: None,
     )
-    return sitemap_sd_paints_strategy(descriptor(), client, cursor or {}, context(taxonomy, budget))
+    return sitemap_sd_paints_strategy(source or descriptor(), client, cursor or {}, context(taxonomy, budget))
 
 
 def observation(result, product_id: str):
@@ -363,3 +364,24 @@ def test_unknown_pinned_vendor_fetches_nothing_and_observes_nothing() -> None:
     assert result.stats["details_fetched"] == 0
     assert [c for c in calls if "sitemap" not in c] == []
     assert result.observations == []
+
+
+def test_a_boxed_set_keeps_the_lines_that_list_its_paints() -> None:
+    """Kept in the cursor with the rest of what the page said, so a run that does not read it again still
+    has them."""
+    source = descriptor(contents="lines").model_copy(update={
+        "catalog": "paints",
+        "crossoverToProducts": Crossover(category="paint-set", reason="x", anyOf=[{"nameMatches": "SET"}]),
+    })
+    page = load_fixture("gsw-product-1864.html").replace("Acrylic Color WONKA VIOLET", "Paint SET - Violet").replace(
+        '<div class="prose prose-product"><!---->',
+        '<div class="prose prose-product"><!----><ul><li>1x Wonka Violet</li><li>1x <b>Liche</b> Purple</li></ul>')
+    first = run(wonka_html=page, source=source)
+    lines = observation(first, "1864").hints["contentLines"]
+    assert lines[:2] == ["1x Wonka Violet", "1x Liche Purple"]
+    assert all(len(line) <= 80 for line in lines)
+    # The jar beside it is no box.
+    assert "contentLines" not in observation(first, "2417").hints
+    again = run(cursor=first.cursor, source=source)
+    assert again.stats["details_fetched"] == 0
+    assert observation(again, "1864").hints["contentLines"] == lines

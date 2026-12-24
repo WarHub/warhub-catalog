@@ -76,7 +76,7 @@ DERIVED_GAME_SYSTEM_BASES = DERIVED_BASES
 NON_TAXONOMY_HINTS = frozenset({
     # claims the resolver folds directly
     "gameSystem", "faction", "category", "packaging", "quantity", "status", "description",
-    "contentSkus", "namedInSet", "namedOnlyInSets",
+    "contentSkus", "contentLines", "contentNames", "namedInSet", "namedOnlyInSets",
     # measurements and identifiers
     "volumeMl", "weightG", "grams", "ml", "reference", "sscCode", "legacyProductCode",
     "supersedes", "retiredOn", "lineageDerived", "eanSource", "modified", "archiveTimestamp",

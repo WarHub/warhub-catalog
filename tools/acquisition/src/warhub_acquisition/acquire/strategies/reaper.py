@@ -112,9 +112,7 @@ def _content_skus(product: dict) -> list[str]:
     repeating a sku (the doubling-likely candidates 08906/08907 and the Quick-Paint Kits included).
     The set comprehension below therefore discards nothing on 100% of real data, and swapping it
     for a repeat-preserving list would be a change that can never fire. Do NOT "recover" quantity
-    with a strategy change plus a re-acquire; there is nothing upstream to recover. See
-    models/catalog.py::CanonicalProduct.contentSkus, which asserted the opposite reason until
-    this was measured.
+    with a strategy change plus a re-acquire; there is nothing upstream to recover.
 
     `material == "paint"` is a WHITELIST, and 2 real paints fall outside it -- see the caller's
     `content_sku_material_unstated` stat for why that is reported rather than papered over.

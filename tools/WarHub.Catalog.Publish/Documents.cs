@@ -316,23 +316,19 @@ internal sealed class BarcodeIndexDocument
 /// Deliberately NOT carried: the member's brand and the resolved paint's product code. Both are
 /// on the paint record already, and the brand is literally the id's first segment -- restating
 /// them here would give one fact two published homes that can disagree. <c>ref</c> IS carried
-/// because it exists nowhere else: it is the manufacturer's own printed code, before the leading
-/// zeros were stripped ('09030' resolving to productCode '9030'), and it is the only link back to
-/// the <c>contentSkus</c> entry this member came from.
+/// because it exists nowhere else: it is what the manufacturer prints, a code with its leading zeros
+/// ('09030' resolving to productCode '9030') or a bare name, and it is the only link back to the
+/// <c>contents</c> entry this member came from.
 /// </summary>
 internal sealed record SetMemberRecord(
     [property: JsonPropertyOrder(1)] string PaintId,
     [property: JsonPropertyOrder(2)] string Ref,
-    // How many the source states. ABSENT MEANS THE SOURCE DID NOT SAY -- not one unit. No source
-    // in this corpus states a count today (every file's counts.quantified is 0), so the key is
-    // currently emitted on no member at all; it is declared because the generator can already
-    // carry one and a consumer must not read the silence as "1".
+    // How many the source states. ABSENT MEANS THE SOURCE DID NOT SAY -- not one unit.
     [property: JsonPropertyOrder(3)] int? Quantity,
-    // Absent -- on 2,211 of 2,214 members -- means the printed code resolved to this paint on its
-    // own. Present means it did NOT, and names what settled it instead: `statedName` (the set
-    // listed one code twice and the name printed beside it picked the paint) or `correction` (a
-    // human declared in data/catalog/set-refs.yaml that the manufacturer mistyped its own code).
-    // Both keep `ref` verbatim, so the repair is visible rather than laundered.
+    // Absent when a printed code identified this paint. Otherwise what did: `statedName` (the printed
+    // name, because no code is printed or one code is printed twice) or `correction` (a person declared
+    // in data/catalog/set-refs.yaml that the manufacturer misprinted the item). Both keep `ref` verbatim,
+    // so the repair is visible rather than laundered.
     [property: JsonPropertyOrder(4)] string? ResolvedBy,
     [property: JsonPropertyOrder(5)] string? StatedName);
 

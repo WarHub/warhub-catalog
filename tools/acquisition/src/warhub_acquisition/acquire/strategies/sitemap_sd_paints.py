@@ -56,6 +56,8 @@ And beside it, in the page's own text:
 - `Content: 1x Acrylic Paint 17ml`, at the end of the description: how much is in one, for the titles
   that do not say.
 
+`scope.contents` keeps what a boxed set holds (extract.py::box_contents), from the same description.
+
 `hints`: category="paint", categorySlug from the URL, ml from the name ("Dipping ink 60 ml - PAPYRUS
 DIP" -> 60) or else from the description, reference as above. A fetched page with no Product node
 or no name is a parse miss (counts toward
@@ -76,7 +78,7 @@ import re
 from urllib.parse import urlsplit
 
 from warhub_acquisition.acquire.client import FetchError, PoliteClient
-from warhub_acquisition.acquire.extract import _clean, _digits, product_node
+from warhub_acquisition.acquire.extract import _clean, _digits, box_contents, product_node
 from warhub_acquisition.acquire.runner import STRATEGIES, AcquireContext, StrategyResult
 from warhub_acquisition.acquire.strategies.sitemap_sd import _enumerate_urls
 from warhub_acquisition.models.descriptor import SourceDescriptor
@@ -268,6 +270,13 @@ def sitemap_sd_paints_strategy(
             continue  # stays pending; transient errors never count against the miss cap
         parsed = _parse_product(page_html)
         if parsed:
+            row = {
+                "name": parsed.get("name"),
+                "sku": parsed.get("mpn") or parsed.get("reference"),
+                "hints": {"category": "paint", "categorySlug": products[product_id]["categorySlug"]},
+            }
+            description = _DESCRIPTION_RE.search(page_html)
+            parsed |= box_contents(descriptor, row, description.group(1) if description else None)
             new_details[product_id] = parsed
             refreshed.add(product_id)
         else:
@@ -297,6 +306,7 @@ def sitemap_sd_paints_strategy(
             stats["ml_parsed"] += 1
         if reference and reference != sku:
             hints["reference"] = reference
+        hints |= {key: detail[key] for key in ("contentLines", "contentNames") if key in detail}
 
         ean = detail.get("ean")
         if ean:
