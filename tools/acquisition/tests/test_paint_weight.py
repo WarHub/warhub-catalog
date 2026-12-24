@@ -1,45 +1,18 @@
 # tools/acquisition/tests/test_paint_weight.py
-"""Products sold by MASS: the population, the two assertions, and the decoy that must stay out.
+"""What is sold by MASS: which paints and products say so, and the decoys that must stay out.
 
-WHAT WAS ACTUALLY BROKEN. `volumeMl` was the only net-contents field either catalog had, and
-nothing in the write path could decline to fill it: `VolumeRule` took a non-nullable `int VolumeMl`
-and a non-nullable `string Packaging`, `VolumeEnricher` wrote both unconditionally, and all three
-merges downstream (the Citadel barcode bridge, since retired, `OverrideApplier.Apply` and
-`PaintRecordAdapter.Merge`) were
-`incoming ?? current` coalesces that can replace a value but never withdraw one. So the pipeline
-was structurally incapable of saying "this is not measured in millilitres", and the two Green Stuff
-World foam-primer tubs published `volumeMl: 17, container: dropper` -- a figure and a vessel both
-inherited wholesale from the brand-wide GSW row at VolumeTable.cs:154. Adding a `weightG` field
-alone would have fixed NOTHING visible: the 17 is committed to the archive, and any one of those
-three coalesces re-supplies it forever. The field plus the clearing rule (Models/NetContents.cs) is
-the change; this module guards the data half of it.
+`volumeMl` was once the only net-contents field, and nothing could decline to fill it, so the two
+Green Stuff World foam-primer tubs published `volumeMl: 17, container: dropper`, inherited from the
+brand-wide row of VolumeTable.cs. The archive carries values forward, so a `weightG` field alone
+would have changed nothing visible: the clearing rule (Models/NetContents.cs) is what lets a mass
+replace an inherited volume, and this module guards the data half of it.
 
-THE POPULATION IS 5 ROWS, MEASURED, NOT ESTIMATED -- 2 paint records and 3 product rows (2 distinct
-products), across 8,547 paint records, 22,529 products and 31,076 catalog names, 2026-08-06. The
-brief that commissioned this expected "dry pigments, weathering powders, basing sands, texture
-pastes and modelling putties" to be a large hidden set. In this corpus they are not: of 317 paint
-records in pigment/powder/paste/putty/sand/glue-named sets, 3 state a volume and ZERO state a mass;
-VolumeTable.cs:51 already prices Vallejo `Pigment FX` at 30 ml in a jar; Mantic sells 5 of its 6
-Colour Forge basing sands at 275 ml and only Fine Grit at 400 g. Miniature-hobby dry goods are sold
-by jar volume. The change is worth making as a CONTRACT fix, not as a repair, and this module pins
-the population so nobody re-sizes the work on the old premise.
-
-THE MATCHING RULE HAS FIVE CLAUSES AND ALL OF THEM ARE LOAD-BEARING. The obvious `\\d+\\s?g\\b`
-is unusable in both directions at once: measured over all 31,076 catalog names it returns 11 hits
-of which 8 are junk (`Bf 109G Ace`, `2G Proxies`, `SIGNATURE SET - JOSEDAVINCI 3G`, ...) AND it
-misses both records that matter, because `250gr` has no word boundary after the `g`. `_MASS_RE`
-below plus `_mass_g` is the rule that survives every one of those; `TestTheRuleItself` keeps it
-honest against the named traps rather than trusting the count.
-
-THE FIFTH CLAUSE IS GRAMMAGE. From 2026-09-22 the nightly harvested Vallejo's wet-palette refill
-`30 sheets of Moisture Paper (60gr) 225x145 - Wet Palette`, which clauses (1)-(4) read as 60 g. A
-gram figure on paper is g/m², how heavy the stock is, not how much is in the pack: the product is
-sold by the sheet. The population pin below caught it, and the answer is the rule refusing it, not
-the pin admitting it. The tell is the MATERIAL -- `paper` or `sheet` as a whole word -- and not
-the `225x145` beside it: of the six palette-paper names in the corpus only this one states a
-size, so a size-keyed clause would admit the next one that states only its grammage. The rule
-lives here alone; nothing in the pipeline reads a mass out of a name (a product's `weightG` comes
-only from a `weightG` hint, and no source emits one -- see `TestTheGrossShippingWeightStaysOut`).
+A mass is read out of a NAME by `categorize/sizes.py::mass_g`, whose five clauses are pinned here.
+The obvious `\\d+\\s?g\\b` is wrong in both directions at once: it takes `Bf 109G Ace`, `2G Proxies`
+and `SIGNATURE SET - JOSEDAVINCI 3G` for masses, and misses `250gr`, which has no word boundary
+after the `g`. The fifth clause is GRAMMAGE: a gram figure on paper is how heavy the stock is
+(Vallejo's `30 sheets of Moisture Paper (60gr) 225x145`), and the tell is the word `paper` or
+`sheet`, not the format beside it.
 
 TWO LEGITIMATE ARCHIVE STATES, the pattern test_paint_overrides_gsw_dips.py established and
 test_paint_volume_gsw.py reuses. Only the C# paint tool writes data/paints/brands/*.yaml and the
@@ -57,6 +30,7 @@ from pathlib import Path
 import pytest
 import yaml
 
+from warhub_acquisition.categorize.sizes import MEASURED_CATEGORIES, mass_g
 from warhub_acquisition.models.catalog import CanonicalProduct
 from warhub_acquisition.resolve.attributes import _HINT_FIELDS
 from warhub_acquisition.resolve.layout import iter_products
@@ -76,12 +50,7 @@ SLUG = "green-stuff-world"
 TABLE_DEFAULT_ML = 17
 TABLE_DEFAULT_CONTAINER = "dropper"
 
-# The whole weight-sold population, measured 2026-08-06. Listed so a change in it is a test
-# failure with a name attached rather than a silent drift in a count. AK's plastic glue (AK12027)
-# joined 2026-12-16, when ret-radaddel dropped `(Preorder)` from its title: a glue's grams are net
-# contents, the same reading as GW's `(15g)` plastic glue. The Colour Forge's sand left on 2026-12-23,
-# when its own shop, whose title gives no weight, took over from Mantic's (`400g`); its tin of brush
-# soap joined. AK's eight bags of leaves came with ret-sceneryworkshop the same day.
+# The paints whose own name states a mass. Each needs a `weightG:` in overrides.yaml.
 WEIGHT_SOLD_PAINTS = {
     "Foam Primer and Coat - Black 250gr|Primer": 250,
     "Foam Primer and Coat - Grey 250gr|Primer": 250,
@@ -91,40 +60,6 @@ WEIGHT_SOLD_PAINTS = {
 WEIGHT_ON_THE_LABEL = {
     "Silver|Pure Metal Pigments": 23,
 }
-WEIGHT_SOLD_PRODUCTS = {
-    "games-workshop/80219999043": 15,
-    "games-workshop/99219999043": 15,
-    "colour-forge/64274": 60,
-    "ak-interactive/AK12027": 30,
-    # AK's paper leaves, by the bag of 7 g.
-    **{f"ak-interactive/AK{number}": 7 for number in range(8152, 8160)},
-}
-
-# (1) the digit run is not preceded by a letter or digit -- kills `Bf109G`, `3G`;
-# (2) the unit is not followed by any letter, accented ones included -- kills `Grün`, `Grit`;
-# (3) enforced separately in _mass_g: the token is terminal or bracket-closed -- kills
-#     `Bf 109G Ace`, `Messerschmitt Bf 109G squadron`;
-# (4) also in _mass_g: a BARE single-letter unit must be lowercase `g` -- kills `... 3G`;
-# (5) also in _mass_g: the name is not sheet stock, whose grams are grammage (g/m²) -- kills
-#     `30 sheets of Moisture Paper (60gr) 225x145`. Whole words, so `Paperback`, `Datasheet` and
-#     `Wallpaper` are not sheet stock.
-_MASS_RE = re.compile(r"(?<![A-Za-z0-9])(\d+)\s*(g|gr|gram|grams)(?![^\W\d_])", re.IGNORECASE)
-_SHEET_STOCK_RE = re.compile(r"\b(?:papers?|sheets?)\b", re.IGNORECASE)
-
-
-def _mass_g(name: str) -> int | None:
-    """Net mass in grams stated by a product NAME, or None. See the five clauses above."""
-    if _SHEET_STOCK_RE.search(name):  # clause (5): `60gr` on paper is g/m², not net contents
-        return None
-    for match in _MASS_RE.finditer(name):
-        unit = match.group(2)
-        if len(unit) == 1 and unit != "g":  # clause (4): `3G` is a signature set, not 3 grams
-            continue
-        tail = name[match.end():].strip()
-        if tail and not tail.startswith((")", "]", "}")):  # clause (3)
-            continue
-        return int(match.group(1))
-    return None
 
 
 def _yaml(path):
@@ -214,7 +149,7 @@ class TestTheRuleItself:
         ("Wallpaper Paste 125g", 125),  # still a mass: a whole word, and `Wallpaper` is not paper
     ])
     def test_the_five_clauses_hold(self, name, expected):
-        assert _mass_g(name) == expected
+        assert mass_g(name) == expected
 
     def test_the_obvious_regex_is_wrong_in_both_directions(self):
         """Why the rule is not one line. It over-matches AND under-matches simultaneously.
@@ -229,24 +164,27 @@ class TestTheRuleItself:
 
 
 class TestThePopulationIsWhatTheChangeWasSizedFor:
-    """6 rows, 5 physical products, 4 manufacturers -- and not one weight-sold RANGE."""
+    """Two paints name a mass, and not one weight-sold RANGE."""
 
     def test_the_paint_archive_holds_exactly_the_two_known_records(self):
-        found = {_key(r): _mass_g(r["name"]) for _brand, r in _paint_records() if _mass_g(r["name"])}
+        found = {_key(r): mass_g(r["name"]) for _brand, r in _paint_records() if mass_g(r["name"])}
         assert found == WEIGHT_SOLD_PAINTS, (
             "the weight-sold paint population moved. A NEW row here is not a failure of this "
             "repo, it is a record that needs a `weightG:` assertion in data/paints/overrides.yaml "
             "and the same volume-clearing treatment as the two tubs"
         )
 
-    def test_the_product_catalog_holds_exactly_the_known_rows(self):
-        found = {p["id"]: _mass_g(p["name"]) for p in _products() if _mass_g(p["name"])}
-        assert found == WEIGHT_SOLD_PRODUCTS, (
-            "the weight-sold product population moved. A NEW row is either a product genuinely "
-            "sold by mass -- add it above -- or a gram figure that is not net contents (a model "
-            "designation, a paper's grammage) that `_mass_g` must learn to refuse; never the "
-            "second admitted as the first"
-        )
+    def test_a_supply_whose_name_states_a_mass_publishes_it(self):
+        """A model's designation is safe by its category: only a paint or a supply is weighed."""
+        silent = {p["id"]: p["name"] for p in _products()
+                  if p.get("category") in MEASURED_CATEGORIES
+                  and mass_g(p["name"]) and p.get("weightG") != mass_g(p["name"])}
+        assert not silent, f"products that name a mass and do not publish it: {silent}"
+
+    def test_nothing_but_a_paint_or_a_supply_is_weighed(self):
+        weighed = {p["id"]: p.get("category") for p in _products()
+                   if p.get("weightG") is not None and p.get("category") not in MEASURED_CATEGORIES}
+        assert not weighed, f"products with a mass that are not sold by it: {weighed}"
 
     def test_no_set_is_weight_sold_as_a_whole(self):
         """Why no VolumeTable row carries a WeightG and none should be added speculatively.
@@ -262,7 +200,7 @@ class TestThePopulationIsWhatTheChangeWasSizedFor:
         for key in WEIGHT_SOLD_PAINTS:
             set_name = key.rsplit("|", 1)[1]
             members = by_set[set_name]
-            by_mass = [n for n in members if _mass_g(n)]
+            by_mass = [n for n in members if mass_g(n)]
             assert len(by_mass) < len(members), (
                 f"set {set_name!r} is now entirely weight-sold ({len(members)} members) -- a "
                 "VolumeTable row with a WeightG is now the right home for it, and these per-record "
@@ -295,7 +233,7 @@ class TestEveryAssertionIsDerivedFromTheRecordsOwnName:
             record = by_key.get(key)
             if record is None:
                 continue  # reported by the test above
-            stated = WEIGHT_ON_THE_LABEL.get(key) or _mass_g(record["name"])
+            stated = WEIGHT_ON_THE_LABEL.get(key) or mass_g(record["name"])
             if stated != asserted:
                 wrong.append((key, f"asserts {asserted} g", f"name states {stated}"))
         assert not wrong, f"weight assertions the record's own name does not support: {wrong}"
@@ -350,23 +288,6 @@ class TestTheArchiveIsInOneOfTheTwoLegitimateStates:
                 and details.get("volumeMl") is not None]
         assert not both, f"records claiming to be two sizes at once: {both}"
 
-    def test_the_product_side_gained_the_capability_and_not_a_value(self):
-        """Its rows carry no volume, so unlike the paint side nothing false is published.
-
-        They are deliberately NOT asserted: `data/catalog/products/*.yaml` is generated by
-        `warhub-data resolve` from evidence, and the honest way for a mass to arrive there is a
-        source emitting a `weightG` hint, not a hand-typed figure in a generated file. Games
-        Workshop's own register says `15g` on both glue SKUs while ret-gamenerdz names the same
-        product `(15ml)` under a third barcode (5011921259304), so there is a live disagreement to
-        settle first -- recorded here rather than resolved silently.
-        """
-        by_id = {p["id"]: p for p in _products()}
-        for product_id in WEIGHT_SOLD_PRODUCTS:
-            assert by_id[product_id].get("volumeMl") is None, (
-                f"{product_id} now claims a volume as well as naming a mass -- the product side "
-                "had an absence, not an error, and that has changed"
-            )
-
     def test_the_canonical_product_model_accepts_a_mass(self):
         """extra='forbid', so this fails loudly if the field is ever dropped from the model."""
         product = CanonicalProduct.model_validate(
@@ -416,7 +337,7 @@ class TestTheGrossShippingWeightStaysOut:
             )
 
     def test_no_source_emits_a_weight_hint_today(self):
-        """So the five rows above are the whole story and nothing is quietly flowing behind them.
+        """So every mass comes from a name or from the paint catalog, and nothing flows behind them.
 
         When a strategy does start emitting `weightG` this fails, and that is the moment to check
         it is a stated NET content off a label and not a `grams` field renamed.

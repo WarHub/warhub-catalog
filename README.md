@@ -238,7 +238,9 @@ carries no meaning.
    would decide the most still-undecided products. The same pass answers the third axis, `role`
    (what a paint or a hobby auxiliary is FOR -- `categories.yaml`), by the same ladder plus one
    rung: the paint archive's own `role` for the product's barcode, ranked like its category
-   counterpart. Every rule carries the measurement that justified it, re-derivable with
+   counterpart. It also gives a paint or a supply its size (`volumeMl`, `weightG`) where no source
+   states one as data: the paint catalog's, by barcode, or else the one the listings' titles agree
+   on (`categorize/sizes.py`). Every rule carries the measurement that justified it, re-derivable with
    `scripts/measure_category_rules.py` (`--axis role` grades role rules against the archive). **Anywhere `resolve` runs,
    `categorize` must run after it** -- `resolve` rewrites every product file, so a run that skips
    it republishes decided products as guesses.

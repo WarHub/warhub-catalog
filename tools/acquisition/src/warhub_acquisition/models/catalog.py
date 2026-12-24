@@ -177,20 +177,14 @@ class CanonicalProduct(BaseModel):
     roleBasis: str | None = None
     packaging: str | None = None
     quantity: int | None = None
-    volumeMl: int | None = None
-    # NET CONTENTS in grams, for the products sold by mass rather than by volume. Sibling of
-    # volumeMl, never a replacement -- either, both or neither. Measured 2026-08-06, only a handful
-    # of products name a mass at all (the GW `WH COLOUR PLASTIC GLUE (15g)` regional SKUs and
-    # Mantic's `Colour Forge Basing Sand - Fine Grit - 400g`) and none of them carries a volume, so
-    # this closes an ABSENCE on the product side rather than correcting an error. It exists chiefly so
-    # the cross-catalog seam cannot disagree with itself: a barcode resolving to both a paint and
-    # a product must not have net contents on one side and silence on the other.
+    # NET CONTENTS: millilitres for what is sold by volume, grams for what is sold by mass (glue,
+    # basing sand). Either, both or neither. On a case of one paint, the size of the single pot. A
+    # source's own `volumeMl` or `weightG` hint decides; where there is none, `categorize` takes the
+    # size from the paint catalog or the listings' titles (categorize/sizes.py).
     #
-    # NOTHING FEEDS IT YET AND THAT IS DELIBERATE. It flows the moment a source emits a `weightG`
-    # hint (it is in resolve.attributes._HINT_FIELDS), and no source does today -- the only
-    # mass-shaped hint in the corpus is Shopify's `grams`, which is GROSS SHIPPING weight on well
-    # over a thousand observations (a brush 3 g, an 18 ml dropper 26-31 g) and must never be
-    # wired here.
+    # Shopify's `grams` hint is NOT this: it is the weight of the parcel (a brush 3 g, an 18 ml
+    # dropper 26-31 g), and must never be wired here.
+    volumeMl: int | None = None
     weightG: int | None = None
     status: str
     availability: str | None = None
