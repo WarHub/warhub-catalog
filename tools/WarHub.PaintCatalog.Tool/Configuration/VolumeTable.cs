@@ -107,6 +107,11 @@ public static class VolumeTable
         // Monument (Pro Acryl)
         new("monument-pro-acryl", null, 22, "dropper"),
 
+        // MR. Paint: the sizes its labels and pages print; the auxiliaries bring theirs from the harvest
+        new("mr-paint", ["Aqua Colors"], 17, "bottle"),
+        new("mr-paint", ["Aqua Primer", "Fine Surface Primer"], 50, "bottle"),
+        new("mr-paint", null, 30, "bottle"),
+
         // Andrea Color
         new("andrea-color", ["Andrea Color"], 17, "dropper"),
 

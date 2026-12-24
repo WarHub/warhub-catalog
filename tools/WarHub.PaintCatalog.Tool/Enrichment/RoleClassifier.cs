@@ -121,6 +121,15 @@ public static partial class RoleClassifier
         "mission-models" => set == "Mission Models Primer" ? Primer : name.StartsWith("Thinner ", StringComparison.Ordinal) ? Medium : null,
         "monument-pro-acryl" => ClassifyMonument(set, name),
         "mr-hobby" => ClassifyMrHobby(set, name),
+        // Lacquer has the colours of real primers, zinc chromate among them, five clear coats, and a powder
+        // stirred into a paint to make it matt.
+        "mr-paint" => set switch
+        {
+            "Aqua Primer" or "Fine Surface Primer" => Primer,
+            "Auxiliaries" => name == "MR. Degreaser" ? Cleaner : Medium,
+            _ => name == "Flat Base" ? Medium
+                : name == "HAVE Glass" || name.StartsWith("Super Clear ", StringComparison.Ordinal) ? Varnish : Colour,
+        },
         "tamiya" => set is "Primer" or "Primer Spray" ? Primer
             : set == "Diorama Texture Paint" ? Texture
             : name == "Chipping liquid" ? Medium : null,

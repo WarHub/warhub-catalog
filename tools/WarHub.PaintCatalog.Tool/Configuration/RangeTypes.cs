@@ -142,6 +142,11 @@ public static partial class RangeTypes
         ("mr-hobby", "Varnish", ["Aqueous Premium Top Coat"]),
         ("mr-hobby", "Wash", ["Gundam Assemble Color Shade", "Mr Weathering Color", "Mr Weathering Color Filter Liquid"]),
 
+        ("mr-paint", "Primer", ["Aqua Primer", "Fine Surface Primer"]),
+        ("mr-paint", "Standard", ["Aqua Colors", "Cars", "Lacquer"]),
+        ("mr-paint", "Technical", ["Auxiliaries"]),
+        ("mr-paint", "Transparent", ["Clear"]),
+
         ("p3", "Standard", ["P3 Paints", "Privateer Press Formula P3"]),
         ("p3", "Wash", ["Privateer Press Formula P3 Wash"]),
 

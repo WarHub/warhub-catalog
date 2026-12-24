@@ -258,6 +258,7 @@ SOURCE_PRICE_FIELD = {
     "mfr-mission-models": "priceUsd",
     "mfr-monument": "priceUsd",
     "mfr-pegaso": "priceEur",
+    "mfr-mr-paint": "priceEur",
     "mfr-reaper": "priceUsd",
     "mfr-scale75": "priceEur",
     "mfr-turbodork": "priceUsd",
@@ -3033,6 +3034,86 @@ def bridge_mission() -> BrandHarvest:
     return out
 
 
+# --- MR. Paint ------------------------------------------------------------------------------
+
+MRP_TITLE = re.compile(r"MRP-([A-Z]*)(\d*) (?:/ )?(.+)")
+# Words of its titles that are abbreviations. Every other word in capitals is only shouted.
+MRP_ABBREVIATIONS = frozenset(
+    "AFV AMT ANA BBS BRZ BS BSC CDL ČSN FS GR GT HAVE IDF II IJAAF IJNAF KR NATO NC PC PFI RAF RAL RLM SAC SCC SEA SL SMT "
+    "SP US WRC ZI".split()
+)
+# Misprints of the shop's titles, corrected from the label (every label was read against its title, 2026-12-24).
+MRP_MISPRINTS = {
+    "Bronz": "Bronze", "CAMOUFLGE": "Camouflage", "COCPIT": "Cockpit", "DOMBRA": "d'Ombra", "FS363118": "FS36118",
+    "Gey": "Gray", "Metalic": "Metallic", "NOBELS": "Nobel's", "RICHTHOFENS": "Richthofen's", "VIOLLET": "Violet",
+}
+# Names the label tells better: two paints share the title of the RLM 76 pair, and A014 is titled Dark Aluminium,
+# where the bottle says Gunmetal and the colour is that of the lacquer Gun Metal, MRP-149.
+MRP_NAMES = {"MRP-A014": "Gunmetal", "MRP-A066": "Blaugrün RLM 76", "MRP-A067": "Grünblau RLM 76"}
+# "Metallic" on the label, and not on the shop's shelf of metals. That shelf also has the black sold to go under
+# one, and Bronze Green is a green.
+MRP_METALS = {"MRP-409", "MRP-410", *(f"MRP-A{n:03}" for n in range(11, 26)),
+              # Drawn as a bar of metal, like the ones on that shelf, where a plain colour's card is flat.
+              "MRP-C003", "MRP-C004", "MRP-C005", "MRP-C006", "MRP-C007", "MRP-C012", "MRP-C022"}
+MRP_COATS = ("Super Clear", "FLAT BASE", "HAVE Glass")  # on the shelf of clear colours, and no colour
+MRP_LINES = {"": "Lacquer", "A": "Aqua Colors", "C": "Cars", "AP": "Aqua Primer", "LP": "Fine Surface Primer"}
+# What thins and cleans: the name and the size on the label.
+MRP_AUXILIARIES = {
+    "MRP-AT": ("Aqua Thinner & Cleaner", 125), "MRP-DG": ("MR. Degreaser", 50), "MRP-LT": ("MR. Thinner", 125),
+    "MRP-LTSD": ("MR. Thinner Slow Dry", 125),
+}
+
+
+def mrp_name(title: str) -> str:
+    """The title in the catalog's capitals: `DARK SEA GREY BS 638` -> `Dark Sea Grey BS 638`. SEA is a word
+    but in `SEA Camouflage`, South-East Asia's."""
+    def word(match: re.Match[str]) -> str:
+        text = match[0]
+        if text in MRP_MISPRINTS:
+            return MRP_MISPRINTS[text]
+        if text in MRP_ABBREVIATIONS or text in ("for", "var") or re.search(r"\d", text) or re.fullmatch(r"(?:[A-Z]\.)+[A-Z]?|[A-Z]", text):
+            return text
+        return text[0].upper() + (text[1:].lower() if text.isupper() else text[1:])
+
+    title = re.sub(r"\bU\.S\.(?=\w)", "U.S. ", title).replace("PRIMER-", "PRIMER ").rstrip(".")
+    title = re.sub(r"\bSEA(?! Camouflage)\b", "Sea", title)
+    title = re.sub(r"(?<!\w)[^\W\d_](?:[^\W_]|')*(?:\.[A-Z](?![a-z]))*(?!\w)", word, title)
+    title = re.sub(r"(?<=[a-z]) - (?=(?:Blue|Gray|Green|Pink|Tan)\b)", "-", title)  # as the labels have it
+    return re.sub(r"\. (?=FS|RLM)", " ", title).replace("{", "(").replace("}", ")")
+
+
+def bridge_mr_paint() -> BrandHarvest:
+    """MR. Paint's own shop, a title for each paint: its number, then its name in capitals of every kind."""
+    source = "mfr-mr-paint"
+    out = BrandHarvest(Catalog("mr-paint", BRANDS_DIR))
+    for o in paint_rows("mfr-mr-paint", out):
+        code, title = str(o.get("sku") or ""), MRP_TITLE.fullmatch(str(o["name"]))
+        facts = {"imageUrl": o.get("imageUrl"), "sourceUrl": o.get("url"), "source": source, **observed_price(o, source)}
+        if code in MRP_AUXILIARIES:
+            name, size = MRP_AUXILIARIES[code]
+            out.additions.append({"name": name, "set": "Auxiliaries", "productCode": code, "volumeMl": size, **facts})
+            continue
+        letters, number, name = title.groups() if title else ("", "", "")
+        line = MRP_LINES.get(letters if number else letters[:2])
+        if line is None or not title:
+            out.refuse(o, source, "no paint")
+            continue
+        shelves = (o.get("hints") or {}).get("lines") or []
+        kind = {}
+        if code in MRP_METALS or "Metallic" in shelves:
+            kind["metallic"] = "BLACK BLUE" not in name
+        elif "BRONZE" in name:
+            kind["metallic"] = False
+        if "Chameleon" in name:
+            kind |= {"type": "Colorshift", "metallic": True}
+        if "Clear" in shelves and not name.startswith(MRP_COATS):
+            line = "Clear"
+        # 77 is the one number the shop writes without its zero.
+        out.additions.append({"name": MRP_NAMES.get(code) or mrp_name(name), "set": line, "productCode": f"MRP-{letters}{number.zfill(3) if number else ''}",
+                              **kind, **facts})
+    return out
+
+
 # --- Andrea Color ---------------------------------------------------------------------------
 
 
@@ -3093,6 +3174,7 @@ BRIDGES = {
     "humbrol": bridge_humbrol,
     "kimera-kolors": bridge_kimera,
     "mission-models": bridge_mission,
+    "mr-paint": bridge_mr_paint,
 }
 
 

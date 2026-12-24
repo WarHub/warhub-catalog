@@ -1,0 +1,49 @@
+id: mfr-mr-paint
+kind: manufacturer
+makes: [mr-paint]
+# Feeds the PAINT catalog: gen_paint_harvest.py projects these observations onto
+# data/paints/. Without this the product resolver publishes every paint a second time.
+catalog: paints
+strategy: opencart-paints
+baseUrl: https://mrpaint.sk
+scope:
+  manufacturer: MR. Paint
+  currency: eur
+  code: 'MRP-(?:[A-Z]+\d*|\d+)(?= )'
+  # Printed on the label (the picture), and not in the title.
+  codes:
+    MR. THINNER: MRP-LT
+    MR. THINNER Slow Dry: MRP-LTSD
+    MRP- Aqua THINNER 125ml: MRP-AT
+    MR. DeGREASER: MRP-DG
+    MR. FILLER: MRP-FLP
+    MR. WELDER: MRP-W
+  # The last shelf holds everything; the ones before it say what some of it is.
+  shelves:
+    - { path: farby/Clear, label: Clear }
+    - { path: farby/Metalic, label: Metallic }
+    - { path: farby/SURFACE - PRIMER, label: Primer }
+    - { path: farby/Thinner, label: Thinner }
+    - { path: farby, label: Paints }
+politeness:
+  rps: 0.5
+contract:
+  # 624 on 2026-12-24.
+  minCount: 550
+  maxDropPct: 20
+  requiredFieldRates:
+    name: 1.0
+    # Two bottle caps and a set of three paints have no number.
+    sku: 0.99
+crossoverToProducts:
+  reason: >
+    What is no paint: a glue and a filler with numbers of their own, a set of paints for one helicopter and
+    two caps for a paint bottle. The set and the caps have neither a number nor a barcode, so no record could
+    hold them. Measured 2026-12-24 on all 624 rows.
+  category: hobby-auxiliary
+  anyOf:
+    - codeMatches: '^MRP-(FLP|W)$'
+      role: build
+  noneOf:
+    - nameMatches: '^ALIEN Mi-35 '
+    - nameMatches: '^\d+/\d+ closure$'

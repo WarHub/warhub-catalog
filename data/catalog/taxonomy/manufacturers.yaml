@@ -662,6 +662,11 @@ manufacturers:
         reason: an id cannot hold a slash; `sku` keeps it
     codePattern: 'KMV?-[A-Z]+\d+|K[MS]B-[A-Z]+[\d-]*|KPALETTE'
     vendorNames: [Pegaso Models, Pegaso World, Kimera Kolors, Kimera Models]
+  - slug: mr-paint
+    name: MR. Paint
+    # GREEN s.r.o. of Slovakia, maker of paints for scale models, whose label says MRP.
+    codePattern: 'MRP-[A-Z]*\d*'
+    vendorNames: [MR. Paint, MRP]
   - slug: mission-models
     name: Mission Models
     # US maker of paints for scale models and RC cars. The letters tell the range: MMP paint, MMM and MMC
