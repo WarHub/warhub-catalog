@@ -1377,8 +1377,9 @@ def bridge_turbodork() -> BrandHarvest:
     for o in paint_rows("mfr-turbodork", out):
         sku = str(o.get("sku") or "")
         sku = TURBO_DORK_SKUS.get(sku, sku)
-        if (o.get("hints") or {}).get("productType") == "Retail":
-            out.refuse(o, "mfr-turbodork", "a case, rack or display sold to shops")
+        kind = (o.get("hints") or {}).get("productType")
+        if kind in ("Retail", "Bundle", "Accessories"):
+            out.refuse(o, "mfr-turbodork", "a case, rack or display sold to shops" if kind == "Retail" else "a bundle or a tool, no paint")
             continue
         # The one product in two sizes, "Turbo Dork Thinning Medium - 22ml" and "- 120ml".
         name = re.sub(r"\s+-\s+(\d+)\s?ml$", r" \1 ml", o["name"].removeprefix("Turbo Dork "))
