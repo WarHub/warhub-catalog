@@ -376,6 +376,13 @@ public class PaintRecordAdapterTests
         Assert.Equal("https://example.invalid/black.png", Kept("https://example.invalid/black.png"));
         Assert.Null(Kept("https://acrylicosvallejo.com/wp-content/uploads/black.jpg"));
         Assert.Equal("https://example.invalid/new.png", Kept("https://acrylicosvallejo.com/wp-content/uploads/black.jpg", "https://example.invalid/new.png"));
+        Assert.Equal(
+            "https://cdn.greenstuffworld.com/products/originals/27991.jpg",
+            Kept("https://www.greenstuffworld.com/27991-large_default/dipping-ink-60-ml-acid-green-dip.jpg"));
+        // The harvest still states the old address for a paint the shop has dropped.
+        Assert.Equal(
+            "https://cdn.greenstuffworld.com/products/originals/27991.jpg",
+            Kept("https://example.invalid/black.png", "https://www.greenstuffworld.com/27991-large_default/dipping-ink-60-ml-acid-green-dip.jpg"));
     }
 
     [Fact]

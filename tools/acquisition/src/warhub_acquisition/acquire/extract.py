@@ -98,13 +98,10 @@ def _node_gtin(node: dict) -> object:
     return None
 
 
-def _extract_jsonld(html: str) -> dict[str, str | None] | None:
-    """First `Product` node found across every `<script type="application/ld+json">` block
-    (malformed blocks are skipped, not fatal -- a later valid block can still match), unwrapping
-    `@graph` nesting. Returns None only when no Product node with a usable `name` is found at
-    all -- a Product node with a `name` but no gtin field still counts as a hit (`ean` is None in
-    that case), matching the field-merge design of both callers. gtin lookup: see `_node_gtin`
-    for the top-level-then-offers precedence."""
+def product_node(html: str) -> dict | None:
+    """First `Product` node with a name found across every `<script type="application/ld+json">`
+    block (malformed blocks are skipped, not fatal -- a later valid block can still match),
+    unwrapping `@graph` nesting."""
     for block in _LDJSON_RE.findall(html):
         try:
             data = json.loads(block)
@@ -121,19 +118,24 @@ def _extract_jsonld(html: str) -> dict[str, str | None] | None:
             else:
                 nodes.append(entry)
         for node in nodes:
-            if not _is_product_node(node):
-                continue
-            name = _clean(node.get("name"))
-            if not name:
-                continue
-            raw_gtin = _node_gtin(node)
-            return {
-                "name": name,
-                "sku": _clean(node.get("sku")),
-                "ean": _digits(raw_gtin),
-                "brand": _jsonld_brand(node.get("brand")),
-            }
+            if _is_product_node(node) and _clean(node.get("name")):
+                return node
     return None
+
+
+def _extract_jsonld(html: str) -> dict[str, str | None] | None:
+    """The page's `product_node`. One without a gtin field still counts as a hit (`ean` is None in that
+    case), matching the field-merge design of both callers. gtin lookup: see `_node_gtin` for the
+    top-level-then-offers precedence."""
+    node = product_node(html)
+    if node is None:
+        return None
+    return {
+        "name": _clean(node.get("name")),
+        "sku": _clean(node.get("sku")),
+        "ean": _digits(_node_gtin(node)),
+        "brand": _jsonld_brand(node.get("brand")),
+    }
 
 
 def _extract_breadcrumbs(html: str) -> list[str] | None:

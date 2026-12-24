@@ -57,13 +57,10 @@ public class VolumeEnricherTests
         Assert.Equal(expectedPackaging, enriched.Packaging);
     }
 
-    // Green Stuff World's brand-wide rule is a 17 ml dropper, which was wrong for 79 records --
-    // measured 2026-08-06 against each one's own barcode in the mfr-greenstuffworld evidence. 64 of
-    // them are these five sets; the other 15 sit in mixed-volume sets and are asserted per record
-    // in data/paints/overrides.yaml. See the rule comment in VolumeTable.
+    // Green Stuff World's sizes come with the harvest; these ranges keep theirs for a paint the shop
+    // has stopped listing.
     [Theory]
-    [InlineData("Flexible", 240, "dropper")]
-    [InlineData("Dry Brush", 30, "dropper")]
+    [InlineData("Flexible", 240, "bottle")]
     [InlineData("Spray Primer", 400, "spray")]
     [InlineData("Chameleon Spray", 400, "spray")]
     [InlineData("Chrome Spray", 400, "spray")]
@@ -80,10 +77,8 @@ public class VolumeEnricherTests
         Assert.Equal(expectedPackaging, enriched.Packaging);
     }
 
-    // The rules above must not widen the brand's default. `Dipping Inks` is the one that would
-    // hurt: it holds 36 records at an evidenced 17 ml (including all 31 pots minted in c709958)
-    // beside 33 at an evidenced 60, so any per-set constant for it is wrong for one group or the
-    // other -- and the 33 are handled by overrides, which run last.
+    // The rules above must not widen the brand's default: `Dipping Inks` holds 17 ml bottles beside
+    // 60 ml ones, so any constant for the range is wrong for one group or the other.
     [Theory]
     [InlineData("Dipping Inks")]
     [InlineData("Acrylic Colors")]

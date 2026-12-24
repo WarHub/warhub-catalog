@@ -484,10 +484,10 @@ def stated_size(observation: dict) -> dict:
 
 
 def stated_contents(observation: dict, container: str | None = None, *, volume: int | None = None) -> dict:
-    """`stated_size` with what it comes in: `container` where the bridge knows it, or a bottle from
-    60 ml up, which no maker sells as a dropper. `volume` stands in where the page gives none."""
+    """`stated_size` with what it comes in: `container` where the bridge knows it, or a bottle in place of
+    a dropper from 60 ml up. `volume` stands in where the page gives none."""
     size = stated_size(observation) or ({"volumeMl": volume} if volume else {})
-    if container != "spray" and size.get("volumeMl", 0) >= 60:
+    if container not in ("spray", "jar") and size.get("volumeMl", 0) >= 60:
         container = "bottle"
     return {**size, "container": container} if container else size
 
@@ -1571,6 +1571,74 @@ GSW_UMBRELLA_SETS = {
 }
 
 
+class GswRange(NamedTuple):
+    """One range the shop's shelves hold, named as its labels name it."""
+
+    shelves: str
+    name: str
+    volume: int  # the size a title need not state; a jar of another size says so in its name
+    container: str | None = None
+    titles: str = ""
+
+
+# The ranges read since 2026-12-23. The shop files the textures on more shelves than the labels have
+# ranges, and two of its older shelves hold a newer range beside the old one: those rows are told by title.
+GSW_RANGES = (
+    GswRange("airbrush-paint", "Airbrush Paints", 17),
+    GswRange("fluorescent-acrylic-paints", "Airbrush Fluor", 17, titles=r"fluorescent airbrush paint\b"),
+    GswRange("opaque-colors", "Opaque Colors", 17),
+    GswRange("effect-paints", "Slime Effects", 10, "jar", titles=r".* 10 ?ml$"),
+    GswRange("electrically-conductive-paint", "Effects", 15),
+    GswRange("panel-liner", "Panel Liner", 40, "jar"),
+    GswRange("water-soluble-patinas", "Water Soluble Patina", 60),
+    GswRange("crackle-paint", "Crackle Paint", 60),
+    GswRange("weathering-powder-pigments", "Black Steel Pigments", 30, "jar", titles="pigment black steel$"),
+    GswRange("weathering-powder-pigments", "Natural Earth Pigments", 30, "jar"),
+    GswRange("fluor-pigment", "Fluor Pigments", 30, "jar"),
+    GswRange("glow-in-the-dark-pigment", "Glow Pigments", 30, "jar"),
+    GswRange("metallic-pigments", "Pure Metal Pigments", 30, "jar"),
+    GswRange("earth-textures|sand-textures|asphalt-textures", "Ground Textures", 30, "jar"),
+    GswRange("mud-textures", "Mud Textures", 30, "jar"),
+    GswRange("splash-mud-textures", "Splash Mud Textures", 30, "jar"),
+    GswRange("rust-textures", "Rust Textures", 30, "jar"),
+    GswRange("snow-textures", "Snow Textures", 30, "jar"),
+    GswRange("martian-earth-textures", "Martian Textures", 30, "jar"),
+    GswRange("flaming-textures|water-gel", "Splash Gel", 30, "jar"),
+    GswRange("hobby-paint-spray|protective-varnish-spray", "Spray Varnish", 400, "spray"),
+    GswRange("acrylic-medium", "Auxiliary", 17),
+    GswRange("pigment-fixer", "Auxiliary", 30, "jar"),
+    GswRange("paint-remover", "Auxiliary", 240),
+)
+
+# What the older shelves' goods come in, where it is not a dropper bottle.
+GSW_CONTAINERS = {"dry-brush-paints": "jar", "colour-primers-spray": "spray", "colorshift-chameleon-spray": "spray",
+                  "chrome-spray-paint": "spray"}
+
+# What those titles put around the name on the label.
+_GSW_AROUND = re.compile(
+    r"^(?:(?:fluorescent )?airbrush paint|opaque colors|water soluble patina|crackle paint|glow in the dark|"
+    r"pure metal pigments|pigment(?: fluor)?(?! fixer)|(?:earth|mud|splash mud|rust|snow|sand|ground) textures|"
+    r"sand texture paint|textured paint(?: - martian)?|splash gel|spray)\b(?: [-–] | )| panel liner$",
+    re.IGNORECASE,
+)
+
+
+def gsw_range(o: dict) -> GswRange | None:
+    slug = (o.get("hints") or {}).get("categorySlug") or ""
+    return next((r for r in GSW_RANGES if slug in r.shelves.split("|")
+                 and re.match(r.titles, o["name"], re.IGNORECASE)), None)
+
+
+def gsw_label_name(o: dict, line: GswRange) -> str:
+    """The name on the label, in title case: "Earth Textures - LIGHT EARTH 250ml" is `Light Earth 250 ml`
+    and its 30 ml jar `Light Earth`."""
+    size = stated_size(o).get("volumeMl", line.volume)
+    name = _GSW_AROUND.sub("", re.sub(r"\s*\b\d+ ?ml$", "", o["name"].strip(), flags=re.IGNORECASE))
+    name = re.sub(r"^water effect gel [-–] ", "Water Effect ", name, flags=re.IGNORECASE)
+    name = re.sub(r"[^\W\d_]+", lambda w: w[0].capitalize(), name)
+    return name if size == line.volume else f"{name} {size} ml"
+
+
 def gsw_allowed_sets(slug: str) -> set[str] | None:
     """Archive sets `slug` may join, or None when the slug maps to no set at all.
 
@@ -1666,7 +1734,10 @@ def bridge_gsw() -> BrandHarvest:
     the store's REAL gtin13 EANs (100% fill) + images; unmatched paints in mapped categories
     join as additions (cleaned name, mpn as productCode, EAN at birth)."""
     catalog = Catalog("green-stuff-world", BRANDS_DIR)
-    prior_additions = previous_addition_codes("green-stuff-world")
+    # A title the shop rewords does not rename a published paint: `Fluor Paint LIME` became
+    # `Fluor Paint LIME Green` in 2026, and the new name beside the old one was one bottle twice.
+    prior_additions = {str(a["productCode"]): a["name"]
+                       for a in previous_additions("green-stuff-world") if a.get("productCode")}
     out = BrandHarvest(catalog)
     # normed catalog name -> keys, for suffix lookup
     by_norm: dict[str, list[str]] = catalog.by_name
@@ -1697,6 +1768,8 @@ def bridge_gsw() -> BrandHarvest:
         coded = catalog.paints_for_code(str(o.get("sku") or ""))
         if len(coded) == 1:
             return catalog.key_of(coded[0])
+        if gsw_range(o):
+            return None  # a colour name says nothing here: WARCRY GREEN is an acrylic and an airbrush paint
         ink = _GSW_DIP.match(o["name"])
         if ink:
             volume, name = int(ink["ml"]), ink["name"]
@@ -1720,7 +1793,9 @@ def bridge_gsw() -> BrandHarvest:
     for o in rows:
         slug = (o.get("hints") or {}).get("categorySlug") or ""
         sku = str(o.get("sku") or "")
+        line = gsw_range(o)
         common = {"ean": o.get("ean"), "imageUrl": o.get("imageUrl"),
+                  **stated_contents(o, line.container if line else GSW_CONTAINERS.get(slug), volume=line and line.volume),
                   "sourceUrl": o.get("url"), "source": "mfr-greenstuffworld"}
         key = match(o)
         if key is not None and sku not in prior_additions:
@@ -1736,10 +1811,11 @@ def bridge_gsw() -> BrandHarvest:
             out.add_enrich(key, sku=sku, **common,
                            **pinned_price(catalog, key, sku, o, "mfr-greenstuffworld"))
             continue
-        set_name = GSW_SET_BY_CATEGORY.get(slug)
+        set_name = line.name if line else GSW_SET_BY_CATEGORY.get(slug)
         if set_name is not None:
+            name = gsw_label_name(o, line) if line else gsw_clean_name(o["name"])
             out.additions.append(
-                {"name": gsw_clean_name(o["name"]), "set": set_name,
+                {"name": prior_additions.get(sku, name), "set": set_name,
                  "productCode": sku or None, **common,
                  **observed_price(o, "mfr-greenstuffworld")}
             )

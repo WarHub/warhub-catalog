@@ -409,7 +409,12 @@ turbo-dork:
       x1: 0.57
       y1: 0.8
     maxSpread: 70
+# Since the site was rebuilt (some time after 2026-07-24) each picture is the bottle beside a flat
+# rectangle of its colour, which the region below lies inside on every layout. Left without a colour:
+# the panel liners, patinas, crackle paints, rust and splashed mud, whose pictures show no single one,
+# and the glow pigments, shown as they shine in the dark. 0.5 rps is mfr-greenstuffworld's own spacing.
 green-stuff-world:
+  rps: 0.5
   charts:
   - id: chip-dry-brush
     type: item-image
@@ -451,7 +456,12 @@ green-stuff-world:
     type: item-image
     useCatalogImages: true
     set: Effects
+    skipCodes: ['2100']  # conductive paint: a picture of a circuit
     regions:
+    - x0: 0.5  # the bloods are poured out below their bottle, where the other pictures are white
+      y0: 0.57
+      x1: 0.6
+      y1: 0.63
     - x0: 0.62
       y0: 0.32
       x1: 0.8
@@ -487,6 +497,105 @@ green-stuff-world:
       y0: 0.4
       x1: 0.76
       y1: 0.48
+  - id: chip-airbrush
+    type: item-image
+    useCatalogImages: true
+    set: Airbrush Paints
+    regions:
+    - x0: 0.62
+      y0: 0.32
+      x1: 0.8
+      y1: 0.44
+  - id: chip-airbrush-fluor
+    type: item-image
+    useCatalogImages: true
+    set: Airbrush Fluor
+    regions:
+    - x0: 0.62
+      y0: 0.32
+      x1: 0.8
+      y1: 0.44
+  - id: chip-opaque
+    type: item-image
+    useCatalogImages: true
+    set: Opaque Colors
+    regions:
+    - x0: 0.62
+      y0: 0.32
+      x1: 0.8
+      y1: 0.44
+  - id: chip-earth-pigments
+    type: item-image
+    useCatalogImages: true
+    set: Natural Earth Pigments
+    regions:
+    - x0: 0.62
+      y0: 0.32
+      x1: 0.8
+      y1: 0.44
+  - id: chip-black-steel
+    type: item-image
+    useCatalogImages: true
+    set: Black Steel Pigments
+    regions:
+    - x0: 0.62
+      y0: 0.32
+      x1: 0.8
+      y1: 0.44
+  - id: chip-fluor-pigments
+    type: item-image
+    useCatalogImages: true
+    set: Fluor Pigments
+    regions:
+    - x0: 0.62
+      y0: 0.32
+      x1: 0.8
+      y1: 0.44
+  - id: chip-metal-pigments
+    type: item-image
+    useCatalogImages: true
+    set: Pure Metal Pigments
+    regions:
+    - x0: 0.62
+      y0: 0.32
+      x1: 0.8
+      y1: 0.44
+  - id: chip-ground
+    type: item-image
+    useCatalogImages: true
+    set: Ground Textures
+    regions:
+    - x0: 0.62
+      y0: 0.32
+      x1: 0.8
+      y1: 0.44
+  - id: chip-mud
+    type: item-image
+    useCatalogImages: true
+    set: Mud Textures
+    regions:
+    - x0: 0.62
+      y0: 0.32
+      x1: 0.8
+      y1: 0.44
+  - id: chip-snow
+    type: item-image
+    useCatalogImages: true
+    set: Snow Textures
+    regions:
+    - x0: 0.62
+      y0: 0.32
+      x1: 0.8
+      y1: 0.44
+  - id: chip-martian
+    type: item-image
+    useCatalogImages: true
+    set: Martian Textures
+    regions:
+    - x0: 0.62
+      y0: 0.32
+      x1: 0.8
+      y1: 0.44
   - id: spray-chameleon
     type: item-image
     useCatalogImages: true
@@ -527,6 +636,51 @@ green-stuff-world:
       y0: 0.28
       x1: 0.62
       y1: 0.32
+  # The ink's stroke fades to the right: read its solid left. 4292's stroke is pink and its bottle brown.
+  - id: stroke-inks
+    type: item-image
+    useCatalogImages: true
+    set: Acrylic Inks
+    maxSpread: 150
+    skipCodes: ['4292']
+    regions:
+    - x0: 0.57
+      y0: 0.28
+      x1: 0.66
+      y1: 0.37
+  # An interference filter's tile is one hue with a sheen across it. 1673 shows every colour at once.
+  - id: chip-filters
+    type: item-image
+    useCatalogImages: true
+    set: Chameleon Colorshift Metallic
+    maxSpread: 255
+    skipCodes: ['1673']
+    regions:
+    - x0: 0.46
+      y0: 0.3
+      x1: 0.84
+      y1: 0.43
+  - id: splat-slime
+    type: item-image
+    useCatalogImages: true
+    set: Slime Effects
+    maxSpread: 150
+    regions:
+    - x0: 0.58
+      y0: 0.35
+      x1: 0.7
+      y1: 0.43
+  # A see-through bottle. The two foam primers (5723, 5724) come in tubs, which this does not fit.
+  - id: bottle-primer
+    type: item-image
+    useCatalogImages: true
+    set: Primer
+    skipCodes: ['5723', '5724']
+    regions:
+    - x0: 0.44
+      y0: 0.265
+      x1: 0.56
+      y1: 0.3
 scale75:
   uaProfile: browser
   charts:

@@ -106,7 +106,7 @@ public static partial class RoleClassifier
         // The maker calls every can a primer but its two varnishes, the MDF Sealer included.
         "colour-forge" => name.EndsWith(" Varnish", StringComparison.Ordinal) ? Varnish : Primer,
         "coat-darmes" => set == "Brushscape Range" ? Texture : null,
-        "green-stuff-world" => ClassifyGreenStuffWorld(set),
+        "green-stuff-world" => ClassifyGreenStuffWorld(set, name),
         "kimera-kolors" => Colour,
         "mission-models" => set == "Mission Models Primer" ? Primer : null,
         "monument-pro-acryl" => ClassifyMonument(set, name),
@@ -224,9 +224,15 @@ public static partial class RoleClassifier
     // foam-primer tubs sold by weight). `Liquid Pigments` are washes, `Dry Brush` holds
     // `Metallic Dry Brush - Cursed Gold 30 ml` (a paint, not a brush), `Effects` the blood and
     // bile gels, `Flexible` the 240 ml foam paints and `Chrome` a record named just `Airbrush`.
-    private static string? ClassifyGreenStuffWorld(string set) => set switch
+    private static string? ClassifyGreenStuffWorld(string set, string name) => set switch
     {
-        "Varnish" => Varnish,
+        "Varnish" or "Spray Varnish" => Varnish,
+        "Natural Earth Pigments" or "Black Steel Pigments" or "Fluor Pigments" or "Glow Pigments" or "Pure Metal Pigments" => Pigment,
+        "Crackle Paint" or "Ground Textures" or "Martian Textures" or "Rust Textures" or "Snow Textures" or "Splash Gel" or "Splash Mud Textures" => Texture,
+        "Mud Textures" => MediumName().IsMatch(name) ? Medium : Texture,
+        "Airbrush Paints" or "Airbrush Fluor" or "Opaque Colors" or "Panel Liner" or "Water Soluble Patina" => Colour,
+        "Slime Effects" => name == "Slime Thinner" ? Medium : Colour,
+        "Auxiliary" => name.StartsWith("Paint Remover", StringComparison.Ordinal) ? Cleaner : Medium,
         "Primer" or "Spray Primer" or "Matt Surface" or "Gloss Surface" => Primer,
         "Liquid Pigments" or "Dry Brush" or "Effects" or "Flexible" or "Chrome" => Colour,
         _ => null,

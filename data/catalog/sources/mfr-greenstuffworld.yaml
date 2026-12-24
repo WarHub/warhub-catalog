@@ -7,45 +7,33 @@ strategy: sitemap-sd-paints
 baseUrl: https://www.greenstuffworld.com
 scope:
   manufacturer: Green Stuff World
-  # PrestaShop 1.7 publishes one single-urlset sitemap per shop language; EN is
-  # 1_en_0_sitemap.xml (2.8 MB, 3,929 locs of which 3,370 are product URLs, CDATA-wrapped --
-  # live-verified 2026-07-24). No sitemap index nesting.
+  # The shop publishes one sitemap index with a file per language and kind of page. Until some time after
+  # 2026-07-24 a language had one file, `1_en_0_sitemap.xml`, which is gone.
   sitemaps:
-    - https://www.greenstuffworld.com/1_en_0_sitemap.xml
-  # Paint category slugs, singles + sets (per-slug product-URL counts against the live
-  # sitemap summed 477 on 2026-07-24: acrylic-paints 104, dipping-inks 71, acrylic-inks 65,
-  # paint-sets 50, metallic 28, chameleon 28, flexible 26, dry-brush 20, liquid-pigments 18,
-  # fluorescent 11, acrylic-primers 11, chrome-paints 9, colour-primers-spray 9,
-  # colorshift-spray 7, effect-paints 7, varnishes 9, chrome-spray 2, blackest-black 2).
-  # airbrush-paint and auxiliary-paints matched 0 URLs that day (recon-listed categories;
-  # kept in case they return). Product URLs are /en/{category}/{id}-{slug}.html -- the
-  # trailing /\d+- keeps category landing pages (e.g. /en/122-acrylic-paints) out of the
-  # detail queue. Deliberately excludes brushes, empty pots, paint racks/displays,
-  # paint-packs-deals (retail bundles of the same singles) and the outlet tree -- singles
-  # ranges + boxed paint sets only, matching data/paints scope.
-  urlInclude: '/en/(acrylic-paints|acrylic-inks|dipping-inks|metallic-acrylic-paints|chameleon-acrylic-paints|fluorescent-acrylic-paints|dry-brush-paints|chrome-paints|effect-paints|flexible-paints|liquid-pigments|acrylic-primers|varnishes|colorshift-chameleon-spray|colour-primers-spray|chrome-spray-paint|airbrush-paint|blackest-black-paint|paint-sets|auxiliary-paints)/\d+-'
+    - https://www.greenstuffworld.com/1_en_products_0_sitemap.xml
+  # Every category of what goes on a model from a pot, a jar or a can, and the boxed sets of it. Product
+  # URLs are /en/{category}/{id}-{slug}.html, and the trailing /\d+- keeps a category's own page (e.g.
+  # /en/122-acrylic-paints) out of the detail queue. Left out are brushes, empty pots, racks, displays,
+  # the shop's packs of 20 (paint-packs-deals), the dipping ink markers, loose snow and glass.
+  # On 2026-12-23 these were 759 pages: 590 in the categories read since July, the rest in the pigments,
+  # patinas, panel liners, mediums and texture pastes, which had not been read.
+  urlInclude: '/en/(acrylic-paints|acrylic-inks|dipping-inks|metallic-acrylic-paints|chameleon-acrylic-paints|fluorescent-acrylic-paints|dry-brush-paints|chrome-paints|effect-paints|flexible-paints|liquid-pigments|acrylic-primers|varnishes|colorshift-chameleon-spray|colour-primers-spray|chrome-spray-paint|airbrush-paint|blackest-black-paint|paint-sets|auxiliary-paints|opaque-colors|panel-liner|water-soluble-patinas|weathering-powder-pigments|fluor-pigment|glow-in-the-dark-pigment|metallic-pigments|pigment-fixer|acrylic-medium|electrically-conductive-paint|paint-remover|crackle-paint|hobby-paint-spray|protective-varnish-spray|(earth|mud|rust|snow|asphalt|sand|splash-mud|martian-earth|flaming)-textures|water-gel)/\d+-'
 politeness:
-  # greenstuffworld.com serves the canonical bot UA byte-identical product/sitemap responses
-  # (no WAF, no bot wall, no rate limiting observed at 0.5 rps -- live-verified 2026-07-24),
-  # so no uaProfile override. robots.txt (PrestaShop-generated) disallows only legacy ?p=
-  # pagination and account/cart controller params -- nothing this strategy fetches -- and is
-  # evaluated normally (no ignoreRobots).
+  # The site serves the bot's own user agent (759 pages at this pace on 2026-12-23 without an error),
+  # and its robots.txt disallows nothing this source reads.
   rps: 0.5
-  # The EN sitemap body is a single 2.8 MB document -- give the transfer headroom over the
-  # 30 s default.
   timeoutSeconds: 60
 contract:
-  # 477 paint-category product URLs on 2026-07-24; the floor leaves room for delistings
+  # 759 product URLs on 2026-12-23; the floor leaves room for delistings
   # while still catching a category-slug rename or sitemap collapse. Observations only
   # exist for FETCHED product pages (a sitemap loc carries no fields), so run this source
   # unbudgeted (one-off snapshot model, like the other mfr-* paint sources): a
   # budget-starved partial run fails this floor by design instead of committing a sliver.
-  minCount: 350
+  minCount: 640
   requiredFieldRates:
     name: 1.0
-    # Every probed product page carries meta gtin13 (real EAN, GS1 prefixes 8435646/8436574)
-    # and an itemprop sku Reference (EAN + 'ES'); meta mpn is the true paint number when
-    # present. 0.9 leaves margin for set/bundle pages missing barcodes.
+    # Every page carried both on 2026-12-23: the barcode (GS1 prefixes 8435646 and 8436574) and the
+    # number on the label. 0.9 leaves room for a set without a barcode.
     ean: 0.9
     sku: 0.9
 # Boxed multi-pot sets are PRODUCTS, not paints -- they cross into the product catalog from here
@@ -53,20 +41,13 @@ contract:
 crossoverToProducts:
   reason: >
     Boxed multi-pot sets are PRODUCTS, not paints (maintainer decision 2026-08-05).
-    Measured 2026-08-05 over all 477 observations: this block selects 69 boxes, all 69
-    carrying an EAN and a price. greenstuffworld.com files 50 of them under `paint-sets`
-    and the other 19 under the RANGE category ("Paint Set - Chrome" in chrome-paints,
-    "Set x8 Fluor Paints" in fluorescent-acrylic-paints), so the category signal alone
-    selects 50 of 69 and the title signal is a strict superset here (cat - name = 0).
-    Those 19 are exactly the box EANs currently sole-held by paint records in
-    data/paints/brands/green-stuff-world.yaml (19/19 verified); the other 50 are held by
-    0 paint records -- so the re-home set and the pending retraction set coincide
-    precisely, and the retraction happens SECOND, once the barcode exists as a product.
-    All 69 carry hints.category "paint", hence the category stamp below. The word list is
-    the narrow one the AK bridge has always used; the measurement justifying THAT list is
-    source-agnostic and lives with the field it describes, on `CrossoverClause.nameMatches`
-    in tools/acquisition/src/warhub_acquisition/models/descriptor.py -- it was copied here
-    once, and one copy of a measurement is where the next four copies come from.
+    Measured 2026-12-23 over all 763 observations: this block selects 93 boxes, each with a
+    barcode and a price, and no paint record holds any of their barcodes. greenstuffworld.com
+    files some of them under the RANGE's category ("Paint Set - Chrome" in chrome-paints), so the
+    category signal alone would miss them. All carry hints.category "paint", hence the category
+    stamp below. The word list is the narrow one the AK bridge has always used; the measurement
+    justifying THAT list lives with the field it describes, on `CrossoverClause.nameMatches`
+    in tools/acquisition/src/warhub_acquisition/models/descriptor.py.
   category: paint-set
   anyOf:
     - hintEquals: {categorySlug: paint-sets}
