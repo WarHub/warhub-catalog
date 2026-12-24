@@ -638,6 +638,16 @@ manufacturers:
         replace: '0\1'
         reason: tistaminis drops the leading zero on 68 rows; the maker's barcode has all five digits (`762486070402` is 07040), and 67 of the 68 agree
     vendorNames: [Reaper, Reaper Miniatures]
+  - slug: revell
+    name: Revell
+    # German maker of model kits, read for its paints and tools. An article number has five digits, and the
+    # shop puts four more after them: 9090, or 0000.
+    codePattern: '\d{5}'
+    codeRewrite:
+      - match: '(\d{5})\d{4}'
+        replace: '\1'
+        reason: the last four digits are the shop's variant of the article, one per article
+    vendorNames: [Revell]
   - slug: scale75
     name: Scale75
     # Verified against the mfr-scale75 snapshot's full sku inventory (2026-07-24, 562/562

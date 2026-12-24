@@ -422,6 +422,9 @@ CROSSOVER_SOURCES_WITH_NO_NAME_CLAUSE = {
     "mfr-mr-paint": (
         "the glue and the filler have numbers of their own, MRP-W and MRP-FLP, and SET is in no title (2026-12-24)"
     ),
+    "mfr-revell": (
+        "the article number says what a row is, and SET is in the name of 14 of its 26 boxes (2026-12-24)"
+    ),
     "mfr-pegaso": (
         "the maker's code says what a row is: a box of paints has a KM- or KMV- number, and SET is in the "
         "title of the brush sets too (2026-12-24)"
@@ -661,6 +664,7 @@ def test_no_crossed_set_also_reaches_the_paint_catalog() -> None:
         "mfr-mission-models": ("mission-models", lambda sku: sku.removeprefix("MIO")),
         "mfr-monument": ("monument-pro-acryl", lambda sku: sku),
         "mfr-mr-paint": ("mr-paint", lambda sku: "MRP-077" if sku == "MRP-77" else sku),
+        "mfr-revell": ("revell", lambda sku: sku[:5]),
         "mfr-pegaso": ("kimera-kolors", lambda sku: sku),
         "mfr-reaper": ("reaper", lambda sku: sku.lstrip("0")),  # site zero-pads, the base does not
         "mfr-scale75": ("scale75", lambda sku: sku),

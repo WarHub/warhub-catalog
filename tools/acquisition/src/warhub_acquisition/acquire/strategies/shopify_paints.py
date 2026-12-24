@@ -9,6 +9,8 @@ pending_details) -- specialized for paint catalogs:
   -- some Army Painter paint ranges ship untyped). Omitted = every product observed.
 - scope.includeTags: a product carrying one of these tags is kept whatever its product_type. For an
   untyped range in a store whose other untyped products are not paint.
+- scope.includeCodes: a regex the whole article number of a product must match. For a store that
+  states no product types, and whose shelves miss some of its paint.
 - scope.vendors: optional exact vendor allow-list applied BEFORE taxonomy attribution
   (monumenthobbies.com carries Mesko Pinsel / Printify / ... third-party stock).
 - scope.manufacturer: the maker of everything the vendor allow-list lets in, where the store files some
@@ -247,6 +249,7 @@ def shopify_paints_strategy(
     # --- Filter to paint-relevant products, attribute manufacturer, bucket detail queue. ---
     include_types = descriptor.scope.get("includeTypes")
     include_tags = set(descriptor.scope.get("includeTags") or [])
+    include_codes = re.compile(descriptor.scope.get("includeCodes") or "(?s:.*)")
     scope_vendors = descriptor.scope.get("vendors")
     skip_details = bool(descriptor.scope.get("skipDetails"))
 
@@ -267,6 +270,9 @@ def shopify_paints_strategy(
         typed = include_types is None or (product.get("product_type") or "") in include_types
         if not typed and not include_tags.intersection(product.get("tags") or []):
             stats["skipped_type"] += 1
+            continue
+        if not include_codes.fullmatch(str((product.get("variants") or [{}])[0].get("sku") or "")):
+            stats["skipped_code"] = stats.get("skipped_code", 0) + 1
             continue
         manufacturer_by_handle[handle] = manufacturer
 

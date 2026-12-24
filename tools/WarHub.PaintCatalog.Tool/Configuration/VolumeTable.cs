@@ -185,6 +185,11 @@ public static class VolumeTable
         new("ttcombat", ["Spray Primers"], 500, "spray"),
         new("ttcombat", null, 17, "dropper"),
 
+        // Revell: enamel in a tin, acrylic in a square pot; its auxiliaries come with their own from the harvest
+        new("revell", ["Email Color - Gloss", "Email Color - Matt", "Email Color - Metallic", "Email Color - Silk"], 14, "tin"),
+        new("revell", ["Aqua Color - Gloss", "Aqua Color - Matt", "Aqua Color - Metallic", "Aqua Color - Silk"], 18, "pot"),
+        new("revell", ["Spray Color - Gloss", "Spray Color - Matt", "Spray Color - Metallic", "Spray Color - Silk"], 100, "spray"),
+
         // Two Thin Coats
         new("two-thin-coats", null, 15, "dropper"),
 
