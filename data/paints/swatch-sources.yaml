@@ -163,6 +163,70 @@ vallejo:
 # render shading darkens all samples ~15%% -- hue-correct but below the accuracy bar,
 # see docs/research design doc wave notes). Per-set verdicts + unusable-form reasons
 # live as comments in the per-entry blocks of the calibration report (PR).
+tamiya:
+  # The maker's lists draw every paint of a colour range as a flat hexagon, the same one for every size
+  # the colour is sold in. They are where the archive's own Tamiya colours came from (2026-12-23: median
+  # distance 0 for the lacquers, under 1 for the rest). The region is the corner of the hexagon that no
+  # printed code reaches, and a white one is a white paint. The primers, accents and decoration colours
+  # are photographs, so they fill nothing.
+  rps: 1.0
+  charts:
+    - id: tile-lacquer
+      type: item-image
+      useCatalogImages: true
+      set: Lacquer Paint
+      rejectBackdrop: false
+      region: { x0: 0.22, y0: 0.72, x1: 0.42, y1: 0.82 }
+    - id: tile-acrylic-flat
+      type: item-image
+      useCatalogImages: true
+      set: Acrylics Flat
+      rejectBackdrop: false
+      region: { x0: 0.22, y0: 0.72, x1: 0.42, y1: 0.82 }
+    - id: tile-acrylic-gloss
+      type: item-image
+      useCatalogImages: true
+      set: Acrylics Gloss
+      rejectBackdrop: false
+      region: { x0: 0.22, y0: 0.72, x1: 0.42, y1: 0.82 }
+    - id: tile-acrylic-mini-flat
+      type: item-image
+      useCatalogImages: true
+      set: Acrylics Mini Flat
+      rejectBackdrop: false
+      region: { x0: 0.22, y0: 0.72, x1: 0.42, y1: 0.82 }
+    - id: tile-enamel-flat
+      type: item-image
+      useCatalogImages: true
+      set: Enamels Flat
+      rejectBackdrop: false
+      region: { x0: 0.22, y0: 0.72, x1: 0.42, y1: 0.82 }
+    - id: tile-enamel-gloss
+      type: item-image
+      useCatalogImages: true
+      set: Enamels Gloss
+      rejectBackdrop: false
+      region: { x0: 0.22, y0: 0.72, x1: 0.42, y1: 0.82 }
+    - id: tile-spray
+      type: item-image
+      useCatalogImages: true
+      set: Tamiya Spray
+      rejectBackdrop: false
+      region: { x0: 0.22, y0: 0.72, x1: 0.42, y1: 0.82 }
+    - id: tile-aircraft
+      type: item-image
+      useCatalogImages: true
+      set: Aircraft Spray
+      rejectBackdrop: false
+      region: { x0: 0.22, y0: 0.72, x1: 0.42, y1: 0.82 }
+    - id: tile-polycarbonate
+      type: item-image
+      useCatalogImages: true
+      set: Polycarbonate Spray
+      rejectBackdrop: false
+      # Two colours that shift with the light and a clear coat full of flakes: no one colour is theirs.
+      skipCodes: [PS-46, PS-47, PS-53]
+      region: { x0: 0.22, y0: 0.72, x1: 0.42, y1: 0.82 }
 turbo-dork:
   charts:
   - id: bottle-band

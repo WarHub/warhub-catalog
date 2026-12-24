@@ -136,8 +136,14 @@ public static partial class RangeTypes
         ("scale75", "Primer", ["Primers"]),
         ("scale75", "Technical", ["Soil Works"]),
 
-        ("tamiya", "Standard", ["Acrylics Mini Flat", "Acrylics Mini Gloss", "Lacquer Paint"]),
-        ("tamiya", "Spray", ["Aircraft Spray", "Tamiya Spray"]),
+        ("tamiya", "Standard", ["Acrylics Flat", "Acrylics Gloss", "Acrylics Mini Flat", "Acrylics Mini Gloss", "Decoration Color",
+            "Enamels Flat", "Enamels Gloss", "Lacquer Paint", "Polycarbonate Brush Paint"]),
+        ("tamiya", "Metallic", ["Mirror Paint"]),
+        ("tamiya", "Primer", ["Primer"]),
+        ("tamiya", "Spray", ["Aircraft Spray", "Polycarbonate Spray", "Primer Spray", "Tamiya Spray"]),
+        ("tamiya", "Technical", ["Diorama Texture Paint", "Painting & Finishing"]),
+        // Thin enamels that run into panel lines and folds.
+        ("tamiya", "Wash", ["Accent Color", "Figure Accent Color", "Panel Line Accent Color"]),
 
         // Every Turbo Dork colour is a metallic. The maker's own product type tells the ones that
         // shift colour (the harvest carries it).

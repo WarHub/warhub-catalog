@@ -567,6 +567,12 @@ def read_maker_list(slug: str) -> dict:
     return (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get(slug) or {}
 
 
+def barcode_ok(value: str | None) -> bool:
+    """The check digit of a barcode as it is printed: 13 digits, or the 8 of a jar too small for them."""
+    digits = str(value or "")
+    return len(digits) in (8, 13) and ean13_ok(digits.zfill(13))
+
+
 def ean13_ok(value: str | None) -> bool:
     """EAN/JAN-13 check digit. A retailer barcode is third-party keyed data: one transposed
     digit would plant a barcode that resolves to a DIFFERENT product, and nothing downstream
@@ -705,6 +711,15 @@ class BrandHarvest:
         return out
 
 
+def previous_additions(slug: str) -> list[dict]:
+    """The additions in the brand's committed harvest file. See previous_addition_codes."""
+    path = OUT_DIR / f"{slug}.yaml"
+    if not path.exists():
+        return []
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    return (data.get(slug) or {}).get("additions") or []
+
+
 def previous_addition_codes(slug: str) -> set[str]:
     """Codes emitted as additions in the brand's committed harvest file. Additions must be a
     STABLE projection of the source: once a merge lands an addition, the catalog code-matches
@@ -712,12 +727,7 @@ def previous_addition_codes(slug: str) -> set[str]:
     drop it from the fresh set entirely (it exists nowhere but this file). This ratchet keeps
     prior additions additions (hand-prune the file to actually retire one); the C# (Name, Set,
     Code) skip keeps re-emission idempotent against Arcturus-covered paints."""
-    path = OUT_DIR / f"{slug}.yaml"
-    if not path.exists():
-        return set()
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
-    additions = (data.get(slug) or {}).get("additions") or []
-    return {str(a.get("productCode")) for a in additions if a.get("productCode")}
+    return {str(a.get("productCode")) for a in previous_additions(slug) if a.get("productCode")}
 
 
 def vallejo_code(raw_sku: str | None) -> str | None:
@@ -1885,6 +1895,200 @@ def bridge_mrhobby() -> BrandHarvest:
     return out
 
 
+# --- Tamiya ---------------------------------------------------------------------------------
+
+# The range each of the maker's lists is, by the letters of the colour code. X colours are gloss and
+# XF colours flat in all three paints they are sold as, which the archive's names for the 10 ml
+# acrylics already said.
+TAMIYA_SETS = {
+    ("Lacquer Paint", "LP"): "Lacquer Paint",
+    ("Acrylic Paint", "X"): "Acrylics Gloss",
+    ("Acrylic Paint", "XF"): "Acrylics Flat",
+    ("Acrylic Paint Mini", "X"): "Acrylics Mini Gloss",
+    ("Acrylic Paint Mini", "XF"): "Acrylics Mini Flat",
+    ("Enamel Paint", "X"): "Enamels Gloss",
+    ("Enamel Paint", "XF"): "Enamels Flat",
+    ("Spray", "TS"): "Tamiya Spray",
+    ("Aircraft", "AS"): "Aircraft Spray",
+    ("Polycarbonate", "PS"): "Polycarbonate Spray",
+    ("Decoration", "D"): "Decoration Color",
+    ("Decoration", "X"): "Decoration Color",
+}
+
+# The ranges the archive's base lists. A paint of theirs is an addition only where the base lacks it.
+TAMIYA_BASE_SETS = frozenset({"Lacquer Paint", "Acrylics Mini Gloss", "Acrylics Mini Flat", "Tamiya Spray", "Aircraft Spray"})
+
+
+class TamiyaFluid(NamedTuple):
+    """A paint sold under its item number, because it has no colour code."""
+
+    name: str
+    set: str
+    volume: int
+    container: str
+
+
+# What the maker's lists of primers, finishing materials and accents hold beside tools: name and
+# range from the list, size from the item's own page, read on 2026-12-23.
+TAMIYA_FLUIDS = {
+    "87026": TamiyaFluid("Surface primer gray", "Primer Spray", 100, "spray"),
+    "87042": TamiyaFluid("Surface primer L gray", "Primer Spray", 180, "spray"),
+    "87044": TamiyaFluid("Fine surface primer L white", "Primer Spray", 180, "spray"),
+    "87061": TamiyaFluid("Metal primer", "Primer Spray", 100, "spray"),
+    "87064": TamiyaFluid("Fine surface primer L light gray", "Primer Spray", 180, "spray"),
+    "87146": TamiyaFluid("Fine surface primer L pink", "Primer Spray", 180, "spray"),
+    "87152": TamiyaFluid("Primer for nylon & polypropylene", "Primer Spray", 100, "spray"),
+    "87160": TamiyaFluid("Fine surface primer L oxide red", "Primer Spray", 180, "spray"),
+    "87075": TamiyaFluid("Liquid surface primer", "Primer", 40, "bottle"),
+    "87096": TamiyaFluid("Liquid surface primer white", "Primer", 40, "bottle"),
+    "87204": TamiyaFluid("Metal primer", "Primer", 40, "bottle"),
+    "69951": TamiyaFluid("Primer for mirror paint", "Primer", 23, "bottle"),
+    "69950": TamiyaFluid("Mirror paint", "Mirror Paint", 10, "bottle"),
+    "87228": TamiyaFluid("Black", "Polycarbonate Brush Paint", 23, "bottle"),
+    "87077": TamiyaFluid("Lacquer thinner 250 ml", "Painting & Finishing", 250, "bottle"),
+    "87114": TamiyaFluid("Paint retarder (acrylic)", "Painting & Finishing", 40, "bottle"),
+    "87151": TamiyaFluid("Gloss coating varnish", "Painting & Finishing", 10, "bottle"),
+    "87183": TamiyaFluid("Paint remover", "Painting & Finishing", 250, "bottle"),
+    "87194": TamiyaFluid("Lacquer thinner (retarder type) 250 ml", "Painting & Finishing", 250, "bottle"),
+    "87198": TamiyaFluid("Paint retarder (lacquer)", "Painting & Finishing", 40, "bottle"),
+    "87225": TamiyaFluid("Chipping liquid", "Painting & Finishing", 40, "bottle"),
+    "87131": TamiyaFluid("Black", "Panel Line Accent Color", 40, "bottle"),
+    "87132": TamiyaFluid("Brown", "Panel Line Accent Color", 40, "bottle"),
+    "87133": TamiyaFluid("Gray", "Panel Line Accent Color", 40, "bottle"),
+    "87140": TamiyaFluid("Dark brown", "Panel Line Accent Color", 40, "bottle"),
+    "87189": TamiyaFluid("Light gray", "Panel Line Accent Color", 40, "bottle"),
+    "87199": TamiyaFluid("Dark gray", "Panel Line Accent Color", 40, "bottle"),
+    "87201": TamiyaFluid("Pink-brown", "Figure Accent Color", 40, "bottle"),
+    "87089": TamiyaFluid("Airbrush cleaner 250 ml", "Painting & Finishing", 250, "bottle"),
+    "69944": TamiyaFluid("Dark blue", "Polycarbonate Spray", 100, "spray"),
+    "87209": TamiyaFluid("Orange-brown", "Accent Color", 40, "bottle"),
+    "87210": TamiyaFluid("Deep brown", "Accent Color", 40, "bottle"),
+    # Tamiya's pages of the last five to come out print no size. Its US branch and other shops sell
+    # them as the 100 ml the first four state.
+    "87108": TamiyaFluid("Soil effect, brown", "Diorama Texture Paint", 100, "bottle"),
+    "87109": TamiyaFluid("Soil effect, dark earth", "Diorama Texture Paint", 100, "bottle"),
+    "87110": TamiyaFluid("Grit effect, light sand", "Diorama Texture Paint", 100, "bottle"),
+    "87111": TamiyaFluid("Grass effect, green", "Diorama Texture Paint", 100, "bottle"),
+    "87115": TamiyaFluid("Pavement effect, dark gray", "Diorama Texture Paint", 100, "bottle"),
+    "87116": TamiyaFluid("Pavement effect, light gray", "Diorama Texture Paint", 100, "bottle"),
+    "87117": TamiyaFluid("Grass effect, khaki", "Diorama Texture Paint", 100, "bottle"),
+    "87119": TamiyaFluid("Snow effect, white", "Diorama Texture Paint", 100, "bottle"),
+    "87120": TamiyaFluid("Powder snow effect, white", "Diorama Texture Paint", 100, "bottle"),
+    "87121": TamiyaFluid("Soil effect, dark earth 250 ml", "Diorama Texture Paint", 250, "bottle"),
+    "87122": TamiyaFluid("Grit effect, light sand 250 ml", "Diorama Texture Paint", 250, "bottle"),
+}
+
+_TAMIYA_PAGE = "https://www.tamiya.com/english/products/{}/index.html"
+# Paints the lists leave out. The maker still has a page for the first three; the dark blue was a
+# limited edition whose page is gone, and is read from the shop that sells it.
+TAMIYA_UNLISTED = {
+    "81030": ("ACRYLIC PAINT MINI X-20A ACRYLIC THINNER (40ml)", "Acrylic Paint Mini", _TAMIYA_PAGE.format("81030")),
+    "81040": ("ACRYLIC PAINT MINI X-20A ACRYLIC THINNER (250ml)", "Acrylic Paint Mini", _TAMIYA_PAGE.format("81040")),
+    "87089": ("TAMIYA AIRBRUSH CLEANER (250ml)", "Painting & Finishing", _TAMIYA_PAGE.format("87089")),
+    "69944": (
+        "PS DARK BLUE", "Polycarbonate",
+        "https://aztoyhobby.com/products/tamiya-69944-ps-dark-blue-polycarbonate-spray-paint-100ml-tam69944",
+    ),
+}
+
+_TAMIYA_TITLE = re.compile(
+    r"^(?:ACRYLIC (?:PAINT )?(?:MINI )?|DECORATION COLOR )?(?P<code>(?P<line>XF|X|LP|TS|AS|PS|D)-\d+A?) (?P<name>.+?)"
+    r"(?: ?\((?P<ml>\d+)ml\))?$"
+)
+# Words the maker's capitals hide the spelling of.
+_TAMIYA_PROPER = {w.lower(): w for w in (
+    "IJN", "IJA", "JGSDF", "RAF", "DAK", "NATO", "RLM", "J.N.", "J.A.", "Luftwaffe", "Kure", "Sasebo", "Maizuru", "Yokosuka", "Arsenal",
+    "Hawaii")}
+
+
+def tamiya_title(title: str) -> tuple[str, str, str, int | None] | None:
+    """`ACRYLIC MINI XF-75 IJN GRAY (KURE ARSENAL)` as code letters, code, name in the archive's
+    capitals (`IJN gray (Kure Arsenal)`) and the size a thinner's title states."""
+    m = _TAMIYA_TITLE.match(title)
+    if m is None:
+        return None
+    text = re.sub(r"(?<=\w)\(", " (", m["name"]).replace("GRREY", "GREY")
+    text = re.sub(r"\bJ\. ?([AN])\.", r"J.\1.", text)
+    text = re.sub(r"(?i)\bsemi gloss\b", "semi-gloss", text)
+    name = re.sub(r"[A-Za-z.]+", lambda w: _TAMIYA_PROPER.get(w[0].lower(), w[0].lower()), text)
+    return m["line"], m["code"], name[0].upper() + name[1:], int(m["ml"]) if m["ml"] else None
+
+
+# Tamiya gave all its paints new barcodes in one block, in the order of their item numbers: it runs
+# from X-1 (81001) past XF-93 to the primers, so it is younger than the paints of every range. An
+# older barcode of the same jar, often one of 8 digits, stays on the shelves beside it.
+_TAMIYA_BLOCK = range(495034406830, 495034407700)
+
+
+def tamiya_barcodes() -> dict[str, list[str]]:
+    """The barcodes two shops state for each item number, the newest first."""
+    found: dict[str, list[str]] = {}
+    holder: dict[str, str] = {}
+    # The second shop gives TS-67 the barcode of TS-66, which the first shop and a third one have
+    # right. So the first shop is read first, and a barcode stays with the paint that had it.
+    for row in sorted(read_store_barcodes("tamiya"), key=lambda r: r.get("store") != "aztoyhobby"):
+        # The shops' article is `TAM` and the item number, or in a dozen rows the colour code; the
+        # first shop's titles always start with the number.
+        item = re.search(r"^Tamiya (\d{5})\b", str(row.get("name") or "")) or re.search(r"^(?:TAM)?(\d{5})$", str(row.get("sku") or ""))
+        ean = str(row.get("ean") or "")
+        if item and barcode_ok(ean) and (ean.startswith("4950344") if len(ean) == 13 else ean[:2] in ("45", "49")):
+            if holder.setdefault(ean, item[1]) == item[1] and ean not in found.setdefault(item[1], []):
+                found[item[1]].append(ean)
+    return {item: sorted(eans, key=lambda e: int(e[:-1]) not in _TAMIYA_BLOCK) for item, eans in found.items()}
+
+
+def bridge_tamiya() -> BrandHarvest:
+    """The maker's lists name the paints and draw their colours; two shops hold the barcodes.
+
+    A colour code is shared by the sizes a colour is sold in, so a paint is found by its range and its
+    code, and carries the maker's item number beside the code.
+    """
+    catalog = Catalog("tamiya", BRANDS_DIR)
+    out = BrandHarvest(catalog)
+    prior = {(a["set"], str(a["productCode"]), str(a["name"]).lower()) for a in previous_additions("tamiya")}
+    held = {
+        (p["details"]["set"], str(p.get("productCode") or "")): p for p in catalog.paints
+        if (p["details"]["set"], str(p.get("productCode") or ""), str(p["name"]).lower()) not in prior
+    }
+    barcodes = tamiya_barcodes()
+
+    listed = paint_rows("mfr-tamiya", out)
+    unlisted = [
+        {"sku": item, "name": name, "url": url, "hints": {"line": line},
+         "source": "mfr-tamiya" if "tamiya.com" in url else "aztoyhobby"}
+        for item, (name, line, url) in TAMIYA_UNLISTED.items() if item not in {str(o["sku"]) for o in listed}
+    ]
+    for o in [*listed, *unlisted]:
+        item, line = str(o["sku"]), (o.get("hints") or {}).get("line")
+        facts: dict[str, object] = {"imageUrl": o.get("imageUrl"), "sourceUrl": o.get("url"), "source": o.get("source") or "mfr-tamiya"}
+        eans = barcodes.get(item, [])
+        facts["ean"] = eans[0] if eans else None
+        facts["additionalEans"] = eans[1:] or None
+        if (fluid := TAMIYA_FLUIDS.get(item)) is not None:
+            set_name, code, name = fluid.set, item, fluid.name
+            facts |= {"volumeMl": fluid.volume, "container": fluid.container}
+        else:
+            title = tamiya_title(str(o["name"]))
+            set_name = TAMIYA_SETS.get((line, title[0])) if title else None
+            if title is None or set_name is None:
+                out.refuse(o, "mfr-tamiya", "a marker, a palette, a stick or a tool, not a paint of a range")
+                continue
+            _, code, name, ml = title
+            facts["itemNumber"] = item
+            if name.lower().endswith("thinner"):
+                name = {"Thinner": "Acrylic thinner"}.get(name, name)
+                # The same thinner in several sizes: the size names it, but in the range's own jar.
+                if ml and (set_name, ml) not in {("Enamels Gloss", 10), ("Lacquer Paint", 10), ("Acrylics Gloss", 23)}:
+                    name, facts["volumeMl"], facts["container"] = f"{name} {ml} ml", ml, "bottle"
+        facts = {k: v for k, v in facts.items() if v is not None}
+        paint = held.get((set_name, code))
+        if set_name in TAMIYA_BASE_SETS and paint is not None and "volumeMl" not in facts:
+            out.add_enrich(catalog.key_of(paint), code=code, sku=code, **facts)
+        else:
+            out.additions.append({"name": name, "set": set_name, "productCode": code, **facts})
+    return out
+
+
 # --- Steamforged P3 (the RELAUNCHED Formula P3) --------------------------------------------
 
 # Every row the store publishes for this range is titled "P3 Paints: <Colour>" -- singles,
@@ -2038,6 +2242,7 @@ BRIDGES = {
     "green-stuff-world": bridge_gsw,
     "reaper": bridge_reaper,
     "mr-hobby": bridge_mrhobby,
+    "tamiya": bridge_tamiya,
     "p3": bridge_p3,
 }
 

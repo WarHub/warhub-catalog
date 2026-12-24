@@ -128,7 +128,8 @@ public static class VolumeTable
         new("p3", null, 18, "pot"),
 
         // Tamiya
-        new("tamiya", ["Tamiya Spray", "Aircraft Spray"], 100, "spray"),
+        new("tamiya", ["Tamiya Spray", "Aircraft Spray", "Polycarbonate Spray"], 100, "spray"),
+        new("tamiya", ["Acrylics Flat", "Acrylics Gloss"], 23, "jar"),
         new("tamiya", null, 10, "jar"),
 
         // Humbrol

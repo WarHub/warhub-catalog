@@ -234,8 +234,11 @@ def _gw_tiles_spec(slug: str, chart: dict) -> GwTilesSpec:
         raise SystemExit(f"{slug}/{chart.get('id')}: invalid gw-tiles chart -- {exc}") from exc
 
 
-def load_catalog(slug: str) -> dict[str, dict]:
-    """productCode -> {key, hex} for the brand's committed catalog."""
+def load_catalog(slug: str, set_name: str | None = None) -> dict[str, dict]:
+    """productCode -> {key, hex} for the brand's committed catalog, or for one of its sets.
+
+    A code can name a paint in several sets (Tamiya's XF-1 is a jar of 23 ml, one of 10 ml and an
+    enamel), so a chart of one set reads that set."""
     path = BRANDS_DIR / f"{slug}.yaml"
     if not path.exists():
         return {}
@@ -246,6 +249,8 @@ def load_catalog(slug: str) -> dict[str, dict]:
         if not code:
             continue
         details = p.get("details") or {}
+        if set_name is not None and (details.get("set") or "") != set_name:
+            continue
         by_code.setdefault(
             code,
             {"key": f"{p['name']}|{details.get('set') or ''}", "hex": details.get("hex") or "",
@@ -306,8 +311,8 @@ def _run_item_image(slug, spec, catalog, client, applied, cross_checks, unmatche
     check_budget = 40  # coloured paints sampled for the distance distribution
     for code in sorted(catalog):
         entry = catalog[code]
-        if spec.set_name is not None and entry["set"] != spec.set_name:
-            continue
+        if entry["colourless"]:
+            continue  # a clear coat's picture shows what is behind it
         url = template_url(spec, code) if spec.url_template else entry["imageUrl"]
         if not url:
             continue
@@ -1014,7 +1019,8 @@ def main(argv: list[str] | None = None, *, client_factory: Callable[[dict], obje
                 print(f"{slug}/{spec.chart_id}: no catalog file with product codes; skipped")
                 continue
             if isinstance(spec, ItemImageSpec):
-                _run_item_image(slug, spec, catalog, client, applied, cross_checks, unmatched)
+                in_set = load_catalog(slug, spec.set_name)
+                _run_item_image(slug, spec, in_set, client, applied, cross_checks, unmatched)
                 continue
             raw = client.get_response(spec.url).content
             sha = hashlib.sha256(raw).hexdigest()

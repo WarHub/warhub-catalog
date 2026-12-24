@@ -32,6 +32,13 @@ public static class HarvestApplier
     public sealed class HarvestEntry
     {
         public string? Ean { get; set; }
+        /// <summary>Further barcodes of the same pot: the maker gave it a new one while the old was on sale.</summary>
+        public List<string>? AdditionalEans { get; set; }
+        /// <summary>
+        /// The article number the maker sells the paint under, where its code is a colour number shared
+        /// by several sizes (Tamiya's XF-1 is 81301, 81701 and 80301). Published among the paint's SKUs.
+        /// </summary>
+        public string? ItemNumber { get; set; }
         public string? ImageUrl { get; set; }
         /// <summary>
         /// Storefront list price, in the currency the source actually quotes. The generator pins
@@ -67,6 +74,10 @@ public static class HarvestApplier
         public string? Set { get; set; }
         public string? ProductCode { get; set; }
         public string? Ean { get; set; }
+        /// <inheritdoc cref="HarvestEntry.AdditionalEans"/>
+        public List<string>? AdditionalEans { get; set; }
+        /// <inheritdoc cref="HarvestEntry.ItemNumber"/>
+        public string? ItemNumber { get; set; }
         public string? ImageUrl { get; set; }
         public decimal? PriceGbp { get; set; }
         public decimal? PriceUsd { get; set; }
@@ -194,6 +205,8 @@ public static class HarvestApplier
                 B = 0,
                 Hex = "",
                 Ean = string.IsNullOrWhiteSpace(addition.Ean) ? null : addition.Ean,
+                AdditionalEans = BarcodeSet.Union(addition.Ean, addition.AdditionalEans),
+                Skus = SkusOf(addition.ItemNumber),
                 ImageUrl = string.IsNullOrWhiteSpace(addition.ImageUrl) ? null : addition.ImageUrl,
                 PriceGbp = addition.PriceGbp,
                 PriceUsd = addition.PriceUsd,
@@ -274,6 +287,9 @@ public static class HarvestApplier
                 ? entry : null;
     }
 
+    private static List<PaintSku>? SkusOf(string? itemNumber) =>
+        string.IsNullOrWhiteSpace(itemNumber) ? null : [new PaintSku { Code = itemNumber }];
+
     private static bool SameCode(string? a, string? b) => string.Equals(a ?? "", b ?? "", StringComparison.OrdinalIgnoreCase);
 
     /// <summary>
@@ -302,9 +318,12 @@ public static class HarvestApplier
             NetContents.Claim size = NetContents.Merge(
                 new NetContents.Claim(entry.VolumeMl, entry.WeightG, entry.Container),
                 new NetContents.Claim(p.VolumeMl, p.WeightG, p.Packaging));
+            string? ean = p.Ean ?? (string.IsNullOrWhiteSpace(entry.Ean) ? null : entry.Ean);
             return p with
             {
-                Ean = p.Ean ?? (string.IsNullOrWhiteSpace(entry.Ean) ? null : entry.Ean),
+                Ean = ean,
+                AdditionalEans = BarcodeSet.Union(ean, p.AdditionalEans, entry.AdditionalEans),
+                Skus = p.Skus ?? SkusOf(entry.ItemNumber),
                 ImageUrl = p.ImageUrl ?? (string.IsNullOrWhiteSpace(entry.ImageUrl) ? null : entry.ImageUrl),
                 PriceGbp = p.PriceGbp ?? entry.PriceGbp,
                 PriceUsd = p.PriceUsd ?? entry.PriceUsd,
