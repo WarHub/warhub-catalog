@@ -171,8 +171,12 @@ public sealed class PaintRecordAdapter(IReadOnlyDictionary<string, string>? name
         bool freshStatusWins = fresh.Status is "discontinued" or "delisted";
         return existing with
         {
-            // Name, FirstSeen, Category, and the identity components (Set/Hex/ProductCode) are immutable.
-            // So is the stored id, and it survives ApplyRename too, which is the point of storing
+            // FirstSeen, Category and the identity components (Set/Hex/ProductCode) are immutable. The
+            // name is too, up to its capitals and spacing, which the identity key does not see: there
+            // this run's spelling wins, or a correction like `Blue Fs15044` -> `Blue FS15044` could
+            // never arrive.
+            Name = NameNormalizer.Normalize(fresh.Name) == NameNormalizer.Normalize(existing.Name) ? fresh.Name : existing.Name,
+            // The stored id is immutable, and it survives ApplyRename too, which is the point of storing
             // it: a renamed or re-coloured paint keeps the id consumers already hold. No source
             // produces an id, so fresh can only offer one where the archive has none. The release
             // key ties the record to its roster row and is kept the same way.

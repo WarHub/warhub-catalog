@@ -301,8 +301,8 @@ carries no meaning.
 `tools/WarHub.PaintCatalog.Tool` over its inputs and opens a sticky PR (`catalog/paint-update`)
 that the maintainer merges. Most brands come from
 [Arcturus5404/miniature-paints](https://github.com/Arcturus5404/miniature-paints), filled in from
-committed manufacturer harvests (`data/paints/harvest/`) and swatch charts
-(`data/paints/swatches/`). The two Games Workshop brands come from GW's own evidence instead:
+committed manufacturer harvests (`data/paints/harvest/`), makers' printed colour lists
+(`data/paints/lists/`) and swatch charts (`data/paints/swatches/`). The two Games Workshop brands come from GW's own evidence instead:
 `citadel-colour`, the former label, and `warhammer-colour`, which succeeded it and holds the
 relabelled pots and Tone Pro. The path is trade and storefront evidence (the weekly acquisition
 sweep), then a roster per brand (`data/paints/rosters/`, committed by the acquisition PR), then the

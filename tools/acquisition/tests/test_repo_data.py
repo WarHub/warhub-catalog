@@ -844,6 +844,8 @@ def test_every_name_or_set_override_lands_as_a_rename_and_not_as_a_split() -> No
                 _normalize(str(fields.get("set", base_set))),
                 _normalize(str(fields.get("name", base_name))),
             )
+            if corrected == base:
+                continue  # only capitals or spacing change: the same identity, so nothing moves
             where = (brand_slug, str(key), "|".join(corrected))
             if base in live and corrected in live:
                 split.append(where)

@@ -141,7 +141,8 @@ Generated files are never hand-edited. Change the input and re-run the writer.
 Hand-authored files hold the decisions: `data/catalog/matches.yaml`, `overrides.yaml`,
 `set-refs.yaml`, `retained-eans.yaml` and `withdrawn-eans.yaml`; everything under
 `data/catalog/sources/`, `taxonomy/` and `mappings/`; and `data/paints/overrides.yaml`,
-`swatch-sources.yaml` and `store-sources.yaml`.
+`swatch-sources.yaml`, `store-sources.yaml` and `lists/` (a maker's printed colour list, read by
+hand; the harvest turns it into paints and finishes).
 
 ## Running things by hand
 

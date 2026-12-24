@@ -872,4 +872,47 @@ public class OverrideApplierTests
         Assert.Same(records, OverrideApplier.ApplyToArchived(records, "tamiya", null));
         Assert.Same(records, OverrideApplier.ApplyToArchived(records, "tamiya", "/nonexistent/overrides.yaml"));
     }
+
+    /// <summary>
+    /// Mr Hobby's Gundam colours were one name out of step upstream. Correcting them gives a paint the
+    /// very name and code the source uses for its neighbour, so each must be known by what the source
+    /// called it, and corrected once.
+    /// </summary>
+    [Fact]
+    public void CorrectIdentities_MovesNeighbouringNames_AndApplyStillFindsEachOverride()
+    {
+        string path = WriteTempOverrides("""
+            mr-hobby:
+              "MS Blue|Gundam":
+                name: MS White
+                ean: '111'
+              "MS Yellow|Gundam":
+                name: MS Blue
+                productCode: UG2
+                ean: '222'
+              "White|Modulation|C38":
+                set: Mr Color
+            """);
+        static Paint P(string name, string set, string code) =>
+            new() { Name = name, Set = set, ProductCode = code, R = 0, G = 0, B = 0, Hex = "#000000" };
+        IReadOnlyList<Paint> upstream =
+            [P("MS Blue", "Gundam", "UG1"), P("MS Yellow", "Gundam", "UG3"), P("White", "Modulation", "C38"), P("White", "Modulation", "C39")];
+
+        try
+        {
+            IReadOnlyList<Paint> corrected = OverrideApplier.CorrectIdentities(upstream, "mr-hobby", path);
+            IReadOnlyList<Paint> withAdded = OverrideApplier.CorrectIdentities([.. corrected, P("MS Green", "Gundam", "UG6")], "mr-hobby", path);
+            IReadOnlyList<Paint> result = OverrideApplier.Apply(withAdded, "mr-hobby", path);
+
+            (string, string, string?)[] expected =
+                [("MS White", "Gundam", "UG1"), ("MS Blue", "Gundam", "UG2"), ("White", "Mr Color", "C38"), ("White", "Modulation", "C39"), ("MS Green", "Gundam", "UG6")];
+            Assert.Equal(expected, withAdded.Select(p => (p.Name, p.Set, p.ProductCode)));
+            Assert.Equal(expected, result.Select(p => (p.Name, p.Set, p.ProductCode)));
+            Assert.Equal(["111", "222", null, null, null], result.Select(p => p.Ean));
+        }
+        finally
+        {
+            File.Delete(path);
+        }
+    }
 }

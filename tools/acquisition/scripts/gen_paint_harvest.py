@@ -11,25 +11,28 @@ Per-source ROLES (docs/research/2026-07-23-paint-manufacturer-harvest-design.md,
 - A MAKER'S OWN SHOP OR SITE may propose new paints (`additions`) in the ranges its bridge names,
   and fills blanks on the ones the catalog has (`enrich`). A bridge names a range when the maker
   gives each of its paints a code and a name.
+- A MAKER'S PRINTED COLOUR LIST does the same where its site names no colours (Mr Hobby). It is read
+  by hand into data/paints/lists/<brand>.yaml.
 - A RETAILER never proposes one. mr-hobby's supplies barcodes only.
 - EVERYTHING ELSE IS REPORTED. A row that becomes neither lands in `candidates` with the reason
   (ignored by C#). `unreported` finds a row that left in silence, and the tests hold it at none:
   182 Army Painter rows, 63 of them paints, went missing for months because one `continue` said
   nothing.
 
-Most bridges read one evidence directory. mr-hobby reads TWO inputs because no single source
-holds the join: the manufacturer site knows the codes but publishes no barcode, so the bridge
-unions it with data/paints/stores/mr-hobby.yaml — a committed RETAILER barcode snapshot taken
-on demand by gen_paint_store_barcodes.py (that script owns the network; this one never does).
+Most bridges read one evidence directory. mr-hobby reads THREE inputs because no single source
+holds the join: the maker's site knows the codes but names no colour and publishes no barcode, its
+colour list (data/paints/lists/mr-hobby.yaml) names them, and data/paints/stores/mr-hobby.yaml, a
+committed RETAILER barcode snapshot taken on demand by gen_paint_store_barcodes.py (that script
+owns the network; this one never does), has the barcodes.
 
 Output shape per brand file:
 
     <brand-slug>:
       enrich:
-        "{Name}|{Set}": {ean?, imageUrl?, volumeMl?, sku?, sourceUrl, source, price<Ccy>?}
+        "{Name}|{Set}": {ean?, imageUrl?, volumeMl?, finish?, sku?, sourceUrl, source, price<Ccy>?}
         "{Name}|{Set}|{code}": the same, where two paints share a name and a set
       additions:
-        - {name, set, productCode?, imageUrl?, volumeMl?, container?, sourceUrl, source, price<Ccy>?}
+        - {name, set, productCode?, imageUrl?, volumeMl?, container?, finish?, sourceUrl, source, price<Ccy>?}
       candidates:
         - {name, sku?, url?, source, reason}
 
@@ -60,6 +63,7 @@ EVIDENCE_DIR = REPO / "data/evidence/products"
 SOURCES_DIR = REPO / "data/catalog/sources"
 BRANDS_DIR = REPO / "data/paints/brands"
 STORES_DIR = REPO / "data/paints/stores"
+LISTS_DIR = REPO / "data/paints/lists"
 OUT_DIR = REPO / "data/paints/harvest"
 
 # THE INVARIANT: A SOURCE'S CROSSOVER PREDICATE IS EXACTLY WHAT ITS PAINT BRIDGE REFUSES.
@@ -552,6 +556,15 @@ def read_store_barcodes(slug: str) -> list[dict]:
         return []
     data = (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get(slug) or {}
     return data.get("items") or []
+
+
+def read_maker_list(slug: str) -> dict:
+    """data/paints/lists/<slug>.yaml: what the maker prints on its colour lists, read by hand. Empty
+    when a brand has none."""
+    path = LISTS_DIR / f"{slug}.yaml"
+    if not path.exists():
+        return {}
+    return (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get(slug) or {}
 
 
 def ean13_ok(value: str | None) -> bool:
@@ -1844,6 +1857,10 @@ MRHOBBY_CODE_ALIAS = {"C": "", "MC": "", "S": "SP"}
 # exact failure this catches, and a rejected row is reported as a candidate, never dropped.
 MRHOBBY_GS1_PREFIX = "4973028"
 
+# The store's item numbers that are not the code on the label. `NH06` is titled `NF06 ... Cassis Pink`,
+# and it files three thinners under a `GNZ` of its own.
+MRHOBBY_STORE_SKU = {"NH06": "NF06", "GNZT104": "T104", "GNZT108": "T108", "GNZT117": "T117"}
+
 
 def mrhobby_expand(raw: str | None) -> list[str] | None:
     """'C1~C189' -> ['C1'...'C189']; 'WC01-08,14-18' -> ['WC01'...'WC08','WC14'...'WC18'].
@@ -1913,28 +1930,36 @@ def mrhobby_code_forms(code: str, *, alias_ok: bool = True) -> list[str]:
 
 
 def bridge_mrhobby() -> BrandHarvest:
-    """METADATA-ONLY, and a UNION of two sources that each hold half the join.
+    """A UNION of three sources, because each holds a part of the paint.
 
-    mr-hobby.com knows which codes exist (as ranges) but publishes no JAN/EAN, no per-colour
-    page and no hex, EN or JA -- so the manufacturer can never fill a field, and all 668
-    catalog paints sat EAN-less. A hobby retailer stocking the range publishes the JAN per
-    single, keyed by GSI's own item code (data/paints/stores/mr-hobby.yaml, snapshotted on
-    demand by gen_paint_store_barcodes.py). So: the manufacturer's expanded ranges CONFIRM the
-    identity and supply the canonical site code + series page for the audit trail, the store
-    supplies the barcode, and the join is EXACT on the code at both ends -- no fuzzy matching,
-    no name matching, nowhere.
+    The maker's COLOUR LIST names a colour and prints its code, its size and its sheen, so it proposes
+    the paints the catalog lacks and states the finish of the ones it has. The maker's SITE knows
+    which codes exist, as ranges, and has a page for each. Neither prints a barcode: that comes from a
+    hobby RETAILER stocking the range, keyed by GSI's own item code. Everything joins on the code, at
+    both ends and exactly; no name is ever compared.
 
-    No `additions`: neither source can name a new colour (the manufacturer publishes series
-    pages only, and a storefront is not a catalog-provider). Everything unmatched -- a whole
-    manufacturer range the catalog lacks, a store single, a barcode that fails its check digit
-    -- lands in `candidates` for a human, never in the catalog.
+    What none of them can place is reported in `candidates`: a range the list does not name (the
+    markers, the sets), a store's tool, a barcode that fails its check digit.
     """
     catalog = Catalog("mr-hobby", BRANDS_DIR)
     out = BrandHarvest(catalog)
+    maker_list = read_maker_list("mr-hobby")
+    list_url = next((x["url"] for x in maker_list.get("lists") or []), None)
+    listed = {mrhobby_canonical(code): (code, paint, group)
+              for group in maker_list.get("ranges") or [] for code, paint in group["paints"].items()}
 
-    # Pass 1 -- manufacturer: expand every series range onto catalog identities.
-    confirmed: dict[str, tuple[str, str | None]] = {}  # catalog code -> (site code, series url)
-    site_codes: set[str] = set()  # every code the manufacturer lists, in or out of the catalog
+    def in_catalog(code: str, *, alias_ok: bool = True) -> str | None:
+        return next((f for f in mrhobby_code_forms(code, alias_ok=alias_ok) if f in catalog.by_code), None)
+
+    # What is known of each paint the catalog holds and the list does not name, by catalog code.
+    facts: dict[str, dict] = {}
+    for finish, codes in (maker_list.get("finishes") or {}).items():
+        for code in codes:
+            if code in catalog.by_code:
+                facts[code] = {"finish": finish, "sku": code, "sourceUrl": list_url, "source": "mr-hobby-colour-list"}
+
+    # Pass 1 -- the maker's site: expand every series range onto the codes the other two know.
+    site: dict[str, tuple[str, str | None]] = {}  # canonical code -> (site code, series url)
     for o in paint_rows("mfr-mr-hobby", out):
         codes = mrhobby_expand(o.get("sku"))
         common = {"name": o["name"], "sku": o.get("sku") or None, "url": o.get("url"),
@@ -1942,14 +1967,11 @@ def bridge_mrhobby() -> BrandHarvest:
         if codes is None:
             out.candidates.append({**common, "reason": "product number is not a code range"})
             continue
-        site_codes.update(mrhobby_canonical(code) for code in codes)
         absent = []
         for code in codes:
-            form = next((f for f in mrhobby_code_forms(code) if f in catalog.by_code), None)
-            if form is None:
+            site.setdefault(mrhobby_canonical(code), (code, o.get("url")))
+            if mrhobby_canonical(code) not in listed and in_catalog(code) is None:
                 absent.append(code)
-            else:
-                confirmed.setdefault(form, (code, o.get("url")))
         if not absent:
             out.confirming.add(o.get("url"))
         elif len(absent) == len(codes):
@@ -1962,21 +1984,21 @@ def bridge_mrhobby() -> BrandHarvest:
             # The series table is a span ("C1~C189"), so a hole may be a number GSI never used.
             out.candidates.append(
                 {**common, "reason": f"codes of a known range absent from catalog: {', '.join(absent)}"})
+    pages = {f: site_code for canonical, site_code in site.items() if (f := in_catalog(canonical)) is not None}
 
-    # Pass 2 -- retailer: the barcode, onto identities the catalog already has.
+    # Pass 2 -- the retailer: the barcode, onto a paint one of the maker's two sources names.
+    barcodes: dict[str, str] = {}
     for item in read_store_barcodes("mr-hobby"):
         sku = str(item.get("sku") or "")
         ean = str(item.get("ean") or "")
         store = str(item.get("store") or "store")
         common = {"name": item.get("name"), "sku": sku or None, "url": item.get("url"),
                   "source": store}
+        canonical = mrhobby_canonical(MRHOBBY_STORE_SKU.get(sku, sku))
         # Manufacturer-corroborated codes may use the prefix alias; store-only ones may not.
-        corroborated = mrhobby_canonical(sku) in site_codes
-        form = next(
-            (f for f in mrhobby_code_forms(sku, alias_ok=corroborated) if f in catalog.by_code),
-            None,
-        )
-        if form is None:
+        corroborated = canonical in site
+        form = None if canonical in listed else in_catalog(sku, alias_ok=corroborated)
+        if form is None and canonical not in listed:
             out.candidates.append(
                 {**common,
                  "reason": "manufacturer range not in catalog" if corroborated
@@ -1986,10 +2008,11 @@ def bridge_mrhobby() -> BrandHarvest:
         if not ean13_ok(ean) or not ean.startswith(MRHOBBY_GS1_PREFIX):
             out.candidates.append({**common, "reason": f"rejected barcode {ean or '(none)'}"})
             continue
-        site_code, series_url = confirmed.get(form, (None, None))
-        out.add_enrich(
-            catalog.by_code[form],
-            code=form,
+        if form is None:
+            barcodes[canonical] = ean
+            continue
+        site_code, series_url = pages.get(form, (None, None))
+        facts.setdefault(form, {}).update(
             ean=ean,
             # Prefer the MANUFACTURER's own spelling and page when its ranges cover this code:
             # the store is the barcode's source, but the site is the authority on the identity.
@@ -1997,6 +2020,22 @@ def bridge_mrhobby() -> BrandHarvest:
             sourceUrl=series_url or item.get("url"),
             source=f"mfr-mr-hobby+{store}" if site_code else store,
         )
+
+    for form, fields in facts.items():
+        out.add_enrich(catalog.by_code[form], code=form, **fields)
+
+    # Every listed paint, also the ones an earlier run brought into the catalog: they exist nowhere
+    # but here. The tool skips one that the base has caught up with.
+    for canonical, (code, paint, group) in listed.items():
+        addition = {
+            "name": paint["name"], "set": group["set"], "productCode": code,
+            "ean": barcodes.get(canonical), "volumeMl": group.get("volumeMl"),
+            "container": group.get("container"), "finish": paint.get("finish"),
+            "soldSeparately": group.get("soldSeparately"),
+            "sourceUrl": site[canonical][1] if canonical in site else list_url,
+            "source": "mr-hobby-colour-list",
+        }
+        out.additions.append({k: v for k, v in addition.items() if v is not None})
     return out
 
 

@@ -3,7 +3,8 @@
 Reads data/paints/swatch-sources.yaml (per-brand chart configs), downloads each chart
 (PoliteClient: pacing, browser-UA profile where the WAF demands it, WARHUB_HTTP_CACHE_DIR
 cache), samples swatch colours — anchored to the vector code labels for PDFs (see
-swatch/pdf_chart.py) or to configured grid geometry for raster chart images (`type:
+swatch/pdf_chart.py), to the chips themselves for PDFs drawn as a table of cells (`type: pdf-cells`,
+see swatch/pdf_cells.py) or to configured grid geometry for raster chart images (`type:
 grid-image`, see swatch/grid_image.py) — and projects them onto the paint catalog's
 identities — code-matched, once, here, so the C# SwatchApplier only ever does exact
 "{Name}|{Set}" lookups (same architecture as the harvest bridge).
@@ -78,6 +79,7 @@ from warhub_acquisition.swatch.gw_tile import (  # noqa: E402
     summarize,
 )
 from warhub_acquisition.swatch.item_image import ItemImageSpec, sample_item, template_url  # noqa: E402
+from warhub_acquisition.swatch.pdf_cells import CellChartSpec, canonical_code, extract_cells  # noqa: E402
 from warhub_acquisition.swatch.pdf_chart import (  # noqa: E402
     ChartSpec,
     SampleSpec,
@@ -103,8 +105,8 @@ REFERENCE_BASES = frozenset({"chart", "override"})
 
 
 def load_specs(path: Path | None = None) -> dict[str, tuple[dict, list]]:
-    """brand slug -> (brand config, chart specs). A spec is a ChartSpec (pdf), GridSpec,
-    ItemImageSpec or GwTilesSpec."""
+    """brand slug -> (brand config, chart specs). A spec is a ChartSpec (pdf), CellChartSpec,
+    GridSpec, ItemImageSpec or GwTilesSpec."""
     config = yaml.safe_load((path or CONFIG).read_text(encoding="utf-8")) or {}
     result: dict[str, tuple[dict, list]] = {}
     for slug, brand_cfg in config.items():
@@ -138,6 +140,21 @@ def load_specs(path: Path | None = None) -> dict[str, tuple[dict, list]]:
             # below -- `chart["sample"]` would KeyError on it.
             if chart.get("type") == "gw-tiles":
                 charts.append(_gw_tiles_spec(slug, chart))
+                continue
+            if chart.get("type") == "pdf-cells":
+                chip = chart["chip"]
+                charts.append(
+                    CellChartSpec(
+                        chart_id=chart["id"],
+                        url=chart["url"],
+                        pages=tuple(int(n) for n in chart["pages"]),
+                        chip_width=(float(chip["minWidth"]), float(chip["maxWidth"])),
+                        chip_height=(float(chip["minHeight"]), float(chip["maxHeight"])),
+                        bare_prefix={int(n): str(v) for n, v in (chart.get("barePrefix") or {}).items()},
+                        badge=hex_to_rgb(chart["badge"]) if chart.get("badge") else None,
+                        inset=float(chip.get("inset", 0.2)),
+                    )
+                )
                 continue
             sample = chart["sample"]
             if chart.get("type") == "grid-image":
@@ -232,7 +249,8 @@ def load_catalog(slug: str) -> dict[str, dict]:
         by_code.setdefault(
             code,
             {"key": f"{p['name']}|{details.get('set') or ''}", "hex": details.get("hex") or "",
-             "set": details.get("set") or "", "imageUrl": p.get("imageUrl") or ""},
+             "set": details.get("set") or "", "imageUrl": p.get("imageUrl") or "",
+             "colourless": p.get("colourless") is True},
         )
     return by_code
 
@@ -1009,6 +1027,13 @@ def main(argv: list[str] | None = None, *, client_factory: Callable[[dict], obje
                 method = "grid-image"
                 # Full cells at ~original scale so the printed code stays readable.
                 sheet_size = {"row_h": round(spec.cell_h) + 12, "crop_w": round(spec.cell_w) + 16}
+            elif isinstance(spec, CellChartSpec):
+                import pdfplumber
+
+                with pdfplumber.open(io.BytesIO(raw)) as pdf:
+                    swatches, renders = extract_cells(pdf, spec, {canonical_code(c): c for c in catalog})
+                method = "pdf-cells"
+                sheet_size = {}
             else:
                 import pdfplumber
 
@@ -1046,7 +1071,16 @@ def main(argv: list[str] | None = None, *, client_factory: Callable[[dict], obje
                     swatches, renders = extract_chart(pdf, spec, names=names)
                 method = "pdf-chart"
                 sheet_size = {}
-            contact_sheet(swatches, renders, REVIEW_DIR / f"{slug}-{spec.chart_id}.jpg", **sheet_size)
+            shown = swatches
+            if isinstance(spec, CellChartSpec):
+                # A maker's whole list: the sheet shows the chips a colour may come from, not the
+                # hundreds of paints that have one already.
+                shown = [
+                    sw for sw in swatches
+                    if (entry := catalog.get(sw.code)) is None
+                    or not entry["hex"] or f"{entry['key']}|{sw.code}" in committed
+                ]
+            contact_sheet(shown, renders, REVIEW_DIR / f"{slug}-{spec.chart_id}.jpg", **sheet_size)
 
             filled = checked = 0
             for sw in swatches:
@@ -1054,9 +1088,10 @@ def main(argv: list[str] | None = None, *, client_factory: Callable[[dict], obje
                 if entry is None:
                     unmatched.append(f"{spec.chart_id}: {sw.code} {sw.hex}")
                     continue
-                if spec.set_name is not None and entry["set"] != spec.set_name:
+                set_name = getattr(spec, "set_name", None)
+                if set_name is not None and entry["set"] != set_name:
                     unmatched.append(
-                        f"{spec.chart_id}: {sw.code} -> {entry['key']} (outside set {spec.set_name})"
+                        f"{spec.chart_id}: {sw.code} -> {entry['key']} (outside set {set_name})"
                     )
                     continue
                 if entry["hex"]:
@@ -1066,6 +1101,8 @@ def main(argv: list[str] | None = None, *, client_factory: Callable[[dict], obje
                             f"{spec.chart_id}: {sw.code} chart {sw.hex} vs catalog {entry['hex']} ({entry['key']})"
                         )
                     continue
+                if entry["colourless"]:
+                    continue  # a clear coat's chip shows the paper under it
                 filled += 1
                 # Keyed by {Name}|{Set}|{ProductCode}: variant ranges (TMM) reuse a colour
                 # name across 4 coded variants with DIFFERENT chart colours -- a 2-part key

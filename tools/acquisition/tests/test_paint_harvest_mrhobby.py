@@ -96,3 +96,74 @@ def test_canonical_ignores_padding() -> None:
 )
 def test_ean13_check_digit(value: str | None, ok: bool) -> None:
     assert harvest.ean13_ok(value) is ok
+
+
+def _bridge(tmp_path, monkeypatch):
+    """The bridge over a small catalog, list, shop and site."""
+    for name in ("brands", "lists", "stores"):
+        (tmp_path / name).mkdir()
+    (tmp_path / "brands" / "mr-hobby.yaml").write_text(
+        "paints:\n"
+        "- {name: MS Red, productCode: UG4, details: {set: Mr Color Gundam Color}}\n"
+        "- {name: Rosy Peach, productCode: CL07, details: {set: Mr Color Lascivus}}\n", encoding="utf-8")
+    (tmp_path / "lists" / "mr-hobby.yaml").write_text(
+        "mr-hobby:\n"
+        "  lists: [{title: List, url: 'https://maker/list'}]\n"
+        "  ranges:\n"
+        "  - {set: Mr Color Lascivus, volumeMl: 18, paints: {CL07: {name: Rosy Peach, finish: Gloss}}}\n"
+        "  - {set: Acrysion Classy, volumeMl: 18, paints: {NF06: {name: Cassis Pink, finish: Matte}}}\n"
+        "  - {set: Flesh Set, volumeMl: 18, soldSeparately: false, paints: {BC01: {name: Pale Orange}}}\n"
+        "  finishes: {Satin: [UG4, UG99]}\n", encoding="utf-8")
+    (tmp_path / "stores" / "mr-hobby.yaml").write_text(
+        "mr-hobby:\n"
+        "  items:\n"
+        "  - {sku: UG04, ean: '4973028935684', name: MS Red, url: 'https://shop/ug04', store: shop}\n"
+        "  - {sku: NH06, ean: '4973028507645', name: Cassis Pink, url: 'https://shop/nf06', store: shop}\n"
+        "  - {sku: CL07, ean: '4973028505697', name: Rosy Peach, url: 'https://shop/cl07', store: shop}\n"
+        "  - {sku: GM01, ean: '4973028635270', name: A marker, url: 'https://shop/gm01', store: shop}\n", encoding="utf-8")
+    monkeypatch.setattr(harvest, "BRANDS_DIR", tmp_path / "brands")
+    monkeypatch.setattr(harvest, "LISTS_DIR", tmp_path / "lists")
+    monkeypatch.setattr(harvest, "STORES_DIR", tmp_path / "stores")
+    monkeypatch.setattr(harvest, "paint_rows", lambda source_id, out: [
+        {"name": "G COLOR", "sku": "UG01-04", "url": "https://maker/ug"},
+        {"name": "ACRYSION", "sku": "NF06", "url": "https://maker/nf"}])
+    return harvest.bridge_mrhobby()
+
+
+def test_the_makers_list_adds_paints_and_states_finishes(tmp_path, monkeypatch) -> None:
+    out = _bridge(tmp_path, monkeypatch)
+
+    # A paint the catalog has: the sheen from the list and the barcode from the shop are one claim,
+    # and a code the catalog lacks states nothing.
+    assert list(out.enrich) == ["MS Red|Mr Color Gundam Color"]
+    entry = out.enrich["MS Red|Mr Color Gundam Color"]
+    assert (entry["finish"], entry["ean"], entry["sourceUrl"]) == ("Satin", "4973028935684", "https://maker/ug")
+
+    # Every listed paint is an addition each run, also one an earlier run brought in; the shop's own
+    # number for Cassis Pink is wrong, and a barcode with a bad check digit is refused.
+    added = {a["productCode"]: a for a in out.additions}
+    assert set(added) == {"CL07", "NF06", "BC01"}
+    assert added["NF06"] == {"name": "Cassis Pink", "set": "Acrysion Classy", "productCode": "NF06",
+                             "ean": "4973028507645", "volumeMl": 18, "finish": "Matte",
+                             "sourceUrl": "https://maker/nf", "source": "mr-hobby-colour-list"}
+    assert "ean" not in added["CL07"]
+    assert added["BC01"]["soldSeparately"] is False
+
+    assert {c["sku"]: c["reason"].split(" (")[0] for c in out.candidates} == {
+        "UG01-04": "codes of a known range absent from catalog: UG01, UG02, UG03",
+        "CL07": "rejected barcode 4973028505697",
+        "GM01": "store-only code",
+    }
+
+
+def test_the_committed_list_names_each_paint_once() -> None:
+    """data/paints/lists/mr-hobby.yaml is typed by hand, and one code in two places would be two paints,
+    or one paint with two finishes."""
+    listed = harvest.read_maker_list("mr-hobby")
+    codes = [code for group in listed["ranges"] for code in group["paints"]]
+    codes += [code for group in listed["finishes"].values() for code in group]
+    canonical = [harvest.mrhobby_canonical(code) for code in codes]
+    assert sorted(c for c in set(canonical) if canonical.count(c) > 1) == []
+
+    finishes = {paint.get("finish") for group in listed["ranges"] for paint in group["paints"].values()}
+    assert finishes | set(listed["finishes"]) == {None, "Gloss", "Satin", "Matte", "Metallic"}

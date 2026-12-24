@@ -198,7 +198,9 @@ public static class VolumeTable
         new("green-stuff-world", ["Dry Brush"], 30, "dropper"),
         new("green-stuff-world", null, 17, "dropper"),
 
-        // Mr Hobby
+        // Mr Hobby. The ranges read from the maker's own list bring their sizes with them
+        // (data/paints/lists/mr-hobby.yaml), and it prints none for Yakumo, whose jars differ.
+        new("mr-hobby", ["Yakumo"], null, null),
         new("mr-hobby", ["Mr Color Spray", "Gundam Color Spray"], 100, "spray"),
         new("mr-hobby", ["Mr Color GX", "Mr Metallic Color GX", "Mr Clear Color GX", "Mr Crystal Color", "Mr Color Lascivus", "Primary Color Pigments",
             "Mr Color Super Metallic"], 18, "jar"),

@@ -48,15 +48,48 @@ public static class OverrideApplier
         if (brandOverrides is null)
             return paints;
 
+        return paints.Select(p => Find(p, brandOverrides) is var (key, over) ? ApplyOne(p, brandSlug, key, over) : p).ToList();
+    }
+
+    /// <summary>
+    /// Gives each paint the name, set and code its override corrects them to, and remembers what the
+    /// source called it, which is what <see cref="Apply"/> then finds the override by.
+    ///
+    /// It runs before the enrichment chain, because everything there is looked up by name: the
+    /// harvest and the swatches are written from the published archive, so they key a paint by its
+    /// corrected name, and the volume, role and kind tables know the corrected range. Correcting the
+    /// name last, with the other fields, left a renamed paint without its barcode, picture and size.
+    ///
+    /// Safe to call again after paints were added: one that was already corrected is left alone, so a
+    /// corrected name that is another paint's old name is not corrected twice.
+    /// </summary>
+    public static IReadOnlyList<Paint> CorrectIdentities(IReadOnlyList<Paint> paints, string brandSlug, string? overridesPath)
+    {
+        Dictionary<string, PaintOverride>? brandOverrides = Section(overridesPath, brandSlug);
+        if (brandOverrides is null)
+            return paints;
+
         return paints.Select(p =>
         {
-            string key = $"{p.Name}|{p.Set}|{p.ProductCode}";
-            if (!brandOverrides.ContainsKey(key))
-                key = $"{p.Name}|{p.Set}";
-            return brandOverrides.TryGetValue(key, out PaintOverride? over) && over is not null
-                ? ApplyOne(p, brandSlug, key, over)
-                : p;
+            if (p.SourceIdentity is not null)
+                return p;
+            Paint known = p with { SourceIdentity = (p.Name, p.Set, p.ProductCode) };
+            return Find(p, brandOverrides) is var (_, over)
+                ? known with { Name = over.Name ?? p.Name, Set = over.Set ?? p.Set, ProductCode = over.ProductCode ?? p.ProductCode }
+                : known;
         }).ToList();
+    }
+
+    /// <summary>The override written for this paint under the name its source gives it: by name, set and code, or else by name and set.</summary>
+    private static (string Key, PaintOverride Override)? Find(Paint p, Dictionary<string, PaintOverride> brandOverrides)
+    {
+        (string name, string set, string? code) = p.SourceIdentity ?? (p.Name, p.Set, p.ProductCode);
+        foreach (string key in (string[])[$"{name}|{set}|{code}", $"{name}|{set}"])
+        {
+            if (brandOverrides.TryGetValue(key, out PaintOverride? over) && over is not null)
+                return (key, over);
+        }
+        return null;
     }
 
     /// <summary>
@@ -184,12 +217,9 @@ public static class OverrideApplier
             StatusBasis = settled && p.StatusBasis is not null ? "override" : p.StatusBasis,
             StatusDate = settled ? null : p.StatusDate,
             Availability = settled ? "out_of_stock" : p.Availability,
-            // Name/Set move the record's IDENTITY, so they land here rather than in the
-            // reconciler -- see PaintOverride.Name. Every enrichment keyed on `{Name}|{Set}`
-            // has ALREADY run by this point (HarvestApplier.ApplyEnrichment and SwatchApplier
-            // in PaintCatalogApp), which is deliberate and is the half of the contract a
-            // renaming block has to honour: those files must key the paint by the name the
-            // BASE emits, never the corrected one.
+            // Name/Set move the record's IDENTITY, so they are settled before the reconciler
+            // sees it -- see PaintOverride.Name. A fresh paint has them already
+            // (CorrectIdentities); an archived one gets them here.
             Name = name,
             Set = set,
             ProductCode = productCode,
@@ -465,12 +495,12 @@ public record PaintOverride
     /// alias was refused and the run minted a duplicate with today's firstSeen instead.
     ///
     /// Writing it here fixes that the same way the army-painter `Brainmatter Beige` code
-    /// correction already does: <see cref="Apply"/> runs at PaintCatalogApp.cs:256, BEFORE
-    /// reconciliation, so the old key is never asserted and the paired `aliases:` entry fires.
+    /// correction already does: <see cref="OverrideApplier.CorrectIdentities"/> runs before anything
+    /// else reads the paint, so the old key is never asserted and the paired `aliases:` entry fires.
     /// A rename therefore still REQUIRES its alias — without one the reconciler sees an unknown
     /// key, mints, and strands the original.
     ///
-    /// THE LOOKUP KEY IS THE OLD NAME AND STAYS THAT WAY. <see cref="Apply"/> matches on
+    /// THE LOOKUP KEY IS THE OLD NAME AND STAYS THAT WAY. An override is found by
     /// `{Name}|{Set}` as the BASE emits it, so a block that renames must keep the misspelling as
     /// its own key forever; "tidying" it to the corrected name silently disables the correction.
     /// </summary>

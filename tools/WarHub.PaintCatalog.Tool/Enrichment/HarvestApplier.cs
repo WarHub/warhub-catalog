@@ -52,6 +52,8 @@ public static class HarvestApplier
         public string? Type { get; set; }
         /// <summary>Whether the maker says this is a metallic; absent when it says neither.</summary>
         public bool? Metallic { get; set; }
+        /// <summary>The sheen the maker prints beside the colour, in the catalog's words (<see cref="FinishClassifier"/>).</summary>
+        public string? Finish { get; set; }
         /// <summary>The net content the maker states for this paint. It beats <see cref="Configuration.VolumeTable"/>, which knows only the range.</summary>
         public int? VolumeMl { get; set; }
         /// <summary>The net weight the maker prints on a jar of dry texture. Never a shipping weight (<see cref="NetContents"/>).</summary>
@@ -77,6 +79,10 @@ public static class HarvestApplier
         public string? Type { get; set; }
         /// <inheritdoc cref="HarvestEntry.Metallic"/>
         public bool? Metallic { get; set; }
+        /// <inheritdoc cref="HarvestEntry.Finish"/>
+        public string? Finish { get; set; }
+        /// <summary>See PaintRecord.SoldSeparately: false on a paint the maker sells only inside a set.</summary>
+        public bool? SoldSeparately { get; set; }
         /// <inheritdoc cref="HarvestEntry.VolumeMl"/>
         public int? VolumeMl { get; set; }
         /// <inheritdoc cref="HarvestEntry.WeightG"/>
@@ -172,6 +178,7 @@ public static class HarvestApplier
                 VolumeMl = addition.VolumeMl,
                 WeightG = addition.WeightG,
                 Packaging = string.IsNullOrWhiteSpace(addition.Container) ? null : addition.Container,
+                SoldSeparately = addition.SoldSeparately,
             });
         }
 
@@ -181,15 +188,17 @@ public static class HarvestApplier
     /// <summary>What a brand's harvest says its paints are, looked up by archived record.</summary>
     public sealed class StatedKinds
     {
-        private readonly Dictionary<PaintRecord, (string? Type, bool? Metallic)> _kinds = new(ReferenceEqualityComparer.Instance);
+        private readonly Dictionary<PaintRecord, (string? Type, bool? Metallic, string? Finish)> _kinds = new(ReferenceEqualityComparer.Instance);
 
-        internal void Add(PaintRecord record, string? type, bool? metallic)
+        /// <summary>A maker that prints a sheen has said whether the paint is a metallic, too.</summary>
+        internal void Add(PaintRecord record, string? type, bool? metallic, string? finish)
         {
-            if (!string.IsNullOrWhiteSpace(type) || metallic is not null)
-                _kinds[record] = (type, metallic);
+            string? sheen = string.IsNullOrWhiteSpace(finish) ? null : finish.Trim();
+            if (!string.IsNullOrWhiteSpace(type) || metallic is not null || sheen is not null)
+                _kinds[record] = (type, metallic ?? (sheen is null ? null : sheen == "Metallic"), sheen);
         }
 
-        public (string? Type, bool? Metallic) Of(PaintRecord record) => _kinds.GetValueOrDefault(record);
+        public (string? Type, bool? Metallic, string? Finish) Of(PaintRecord record) => _kinds.GetValueOrDefault(record);
     }
 
     /// <summary>
@@ -211,13 +220,13 @@ public static class HarvestApplier
             {
                 List<string?> codes = [.. byKey[$"{record.Name}|{record.Details.Set}"].Select(r => r.ProductCode)];
                 if (EntryFor(enrich, record.Name, record.Details.Set, record.ProductCode, codes) is { } entry)
-                    stated.Add(record, entry.Type, entry.Metallic);
+                    stated.Add(record, entry.Type, entry.Metallic, entry.Finish);
             }
         }
         foreach (HarvestAddition addition in harvest.Additions ?? [])
         {
             foreach (PaintRecord record in byKey[$"{addition.Name}|{addition.Set}"].Where(r => SameCode(r.ProductCode, addition.ProductCode)))
-                stated.Add(record, addition.Type, addition.Metallic);
+                stated.Add(record, addition.Type, addition.Metallic, addition.Finish);
         }
         return stated;
     }

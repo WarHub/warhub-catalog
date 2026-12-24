@@ -266,4 +266,22 @@ public class HarvestApplierTests
 
         Assert.All(HarvestApplier.ApplyEnrichment(paints, "vallejo", harvests), p => Assert.Null(p.ImageUrl));
     }
+
+    [Fact]
+    public void An_addition_says_whether_the_maker_sells_it_on_its_own()
+    {
+        var harvests = new Dictionary<string, HarvestApplier.BrandHarvest>
+        {
+            ["mr-hobby"] = new()
+            {
+                Additions =
+                [
+                    new() { Name = "Pale Orange", Set = "Mr Color Bome Flesh Set", ProductCode = "BC01", SoldSeparately = false },
+                    new() { Name = "Rosy Peach", Set = "Mr Color Lascivus", ProductCode = "CL07" },
+                ],
+            },
+        };
+
+        Assert.Equal([false, null], HarvestApplier.AppendAdditions([], "mr-hobby", harvests).Select(p => p.SoldSeparately));
+    }
 }
