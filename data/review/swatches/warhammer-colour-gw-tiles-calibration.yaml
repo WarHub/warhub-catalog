@@ -12,8 +12,6 @@ gate:
   minN: 10
 releases: 448
 measured: 397
-fetched: 436
-reused: 0
 colourless: 7
 withoutImage: 5
 sets:
@@ -23,7 +21,6 @@ sets:
       - Base
       - Layer
     tiles: 39
-    fetched: 39
     n: 127
     median: 1.56
     p90: 2.51
@@ -35,7 +32,6 @@ sets:
       max: 21.5
     passed: true
     hexFilled: 0
-    hexKept: 0
     rows:
       - releaseKey: gw:28-55/air/24ml
         name: Angron Red Clear
@@ -394,7 +390,6 @@ sets:
       - Base
       - Layer
     tiles: 48
-    fetched: 48
     n: 127
     median: 1.56
     p90: 2.51
@@ -406,7 +401,6 @@ sets:
       max: 13.25
     passed: true
     hexFilled: 0
-    hexKept: 0
     rows:
       - releaseKey: gw:21-02/base/12ml
         name: Jokaero Orange
@@ -845,7 +839,6 @@ sets:
     calibratedOn:
       - Contrast
     tiles: 57
-    fetched: 57
     n: 34
     median: 19.51
     p90: 33.73
@@ -854,7 +847,6 @@ sets:
     passed: false
     reason: median 19.51 > 2.5
     hexFilled: 0
-    hexKept: 0
     curve:
       - pos: 0.02
         median: 19.51
@@ -1454,7 +1446,6 @@ sets:
       - Base
       - Layer
     tiles: 79
-    fetched: 79
     n: 127
     median: 1.56
     p90: 2.51
@@ -1466,7 +1457,6 @@ sets:
       max: 17.25
     passed: true
     hexFilled: 0
-    hexKept: 0
     rows:
       - releaseKey: gw:22-22/layer/12ml
         name: Sybarite Green
@@ -2184,7 +2174,6 @@ sets:
     calibratedOn:
       - Shade
     tiles: 19
-    fetched: 19
     n: 12
     median: 8.69
     p90: 16.44
@@ -2193,7 +2182,6 @@ sets:
     passed: false
     reason: median 8.69 > 2.5
     hexFilled: 0
-    hexKept: 0
     curve:
       - pos: 0.02
         median: 27.18
@@ -2499,7 +2487,6 @@ sets:
       - Base
       - Layer
     tiles: 5
-    fetched: 5
     n: 127
     median: 1.56
     p90: 2.51
@@ -2511,7 +2498,6 @@ sets:
       max: 10.14
     passed: true
     hexFilled: 0
-    hexKept: 0
     rows:
       - releaseKey: gw:27-26/technical/24ml
         name: Stirland Mud
@@ -2564,7 +2550,6 @@ sets:
       - Base
       - Layer
     tiles: 150
-    fetched: 150
     n: 127
     median: 1.56
     p90: 2.51
@@ -2573,907 +2558,1356 @@ sets:
       n: 0
     passed: true
     hexFilled: 150
-    hexKept: 0
     rows:
       - releaseKey: gw:20-021/tone-pro/12ml
         name: Gnarlwood 1
         code: '99189961216'
         method: gw-tile
         sample: '#392E2A'
+        reference: '#392E2A'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-022/tone-pro/12ml
         name: Gnarlwood 2
         code: '99189961217'
         method: gw-tile
         sample: '#5A4738'
+        reference: '#5A4738'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-023/tone-pro/12ml
         name: Gnarlwood 3
         code: '99189961218'
         method: gw-tile
         sample: '#7D6247'
+        reference: '#7D6247'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-024/tone-pro/12ml
         name: Gnarlwood 4
         code: '99189961219'
         method: gw-tile
         sample: '#82705C'
+        reference: '#82705C'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-025/tone-pro/12ml
         name: Gnarlwood 5
         code: '99189961220'
         method: gw-tile
         sample: '#93836A'
+        reference: '#93836A'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-031/tone-pro/12ml
         name: Khemri Sands 1
         code: '99189961221'
         method: gw-tile
         sample: '#745117'
+        reference: '#745117'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-032/tone-pro/12ml
         name: Khemri Sands 2
         code: '99189961222'
         method: gw-tile
         sample: '#91630D'
+        reference: '#91630D'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-033/tone-pro/12ml
         name: Khemri Sands 3
         code: '99189961223'
         method: gw-tile
         sample: '#B68020'
+        reference: '#B68020'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-034/tone-pro/12ml
         name: Khemri Sands 4
         code: '99189961224'
         method: gw-tile
         sample: '#CE8900'
+        reference: '#CE8900'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-035/tone-pro/12ml
         name: Khemri Sands 5
         code: '99189961225'
         method: gw-tile
         sample: '#DA9F01'
+        reference: '#DA9F01'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-051/tone-pro/12ml
         name: Necrolith Bone 1
         code: '99189961231'
         method: gw-tile
         sample: '#917D65'
+        reference: '#917D65'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-052/tone-pro/12ml
         name: Necrolith Bone 2
         code: '99189961232'
         method: gw-tile
         sample: '#B6996F'
+        reference: '#B6996F'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-053/tone-pro/12ml
         name: Necrolith Bone 3
         code: '99189961233'
         method: gw-tile
         sample: '#C1A987'
+        reference: '#C1A987'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-054/tone-pro/12ml
         name: Necrolith Bone 4
         code: '99189961234'
         method: gw-tile
         sample: '#C9B38E'
+        reference: '#C9B38E'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-055/tone-pro/12ml
         name: Necrolith Bone 5
         code: '99189961235'
         method: gw-tile
         sample: '#C7C1A7'
+        reference: '#C7C1A7'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-071/tone-pro/12ml
         name: Carthalos Skin 1
         code: '99189961241'
         method: gw-tile
         sample: '#2B1F18'
+        reference: '#2B1F18'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-072/tone-pro/12ml
         name: Carthalos Skin 2
         code: '99189961242'
         method: gw-tile
         sample: '#321C11'
+        reference: '#321C11'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-073/tone-pro/12ml
         name: Carthalos Skin 3
         code: '99189961243'
         method: gw-tile
         sample: '#532917'
+        reference: '#532917'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-074/tone-pro/12ml
         name: Carthalos Skin 4
         code: '99189961244'
         method: gw-tile
         sample: '#663F38'
+        reference: '#663F38'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-075/tone-pro/12ml
         name: Carthalos Skin 5
         code: '99189961245'
         method: gw-tile
         sample: '#825747'
+        reference: '#825747'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-091/tone-pro/12ml
         name: Celestine Skin 1
         code: '99189961251'
         method: gw-tile
         sample: '#D1866F'
+        reference: '#D1866F'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-092/tone-pro/12ml
         name: Celestine Skin 2
         code: '99189961252'
         method: gw-tile
         sample: '#D89376'
+        reference: '#D89376'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-093/tone-pro/12ml
         name: Celestine Skin 3
         code: '99189961253'
         method: gw-tile
         sample: '#DB9E81'
+        reference: '#DB9E81'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-094/tone-pro/12ml
         name: Celestine Skin 4
         code: '99189961254'
         method: gw-tile
         sample: '#EBB092'
+        reference: '#EBB092'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-095/tone-pro/12ml
         name: Celestine Skin 5
         code: '99189961255'
         method: gw-tile
         sample: '#E1BCA2'
+        reference: '#E1BCA2'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-101/tone-pro/12ml
         name: Dataslate Grey 1
         code: '99189961256'
         method: gw-tile
         sample: '#333029'
+        reference: '#333029'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-102/tone-pro/12ml
         name: Dataslate Grey 2
         code: '99189961257'
         method: gw-tile
         sample: '#454136'
+        reference: '#454136'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-103/tone-pro/12ml
         name: Dataslate Grey 3
         code: '99189961258'
         method: gw-tile
         sample: '#5E5B54'
+        reference: '#5E5B54'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-104/tone-pro/12ml
         name: Dataslate Grey 4
         code: '99189961259'
         method: gw-tile
         sample: '#7C756B'
+        reference: '#7C756B'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-105/tone-pro/12ml
         name: Dataslate Grey 5
         code: '99189961260'
         method: gw-tile
         sample: '#92928A'
+        reference: '#92928A'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-121/tone-pro/12ml
         name: Blackstone Void 1
         code: '99189961266'
         method: gw-tile
         sample: '#0E0E0E'
+        reference: '#0E0E0E'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-122/tone-pro/12ml
         name: Blackstone Void 2
         code: '99189961267'
         method: gw-tile
         sample: '#56575B'
+        reference: '#56575B'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-123/tone-pro/12ml
         name: Blackstone Void 3
         code: '99189961268'
         method: gw-tile
         sample: '#767678'
+        reference: '#767678'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-124/tone-pro/12ml
         name: Blackstone Void 4
         code: '99189961269'
         method: gw-tile
         sample: '#A7A7A7'
+        reference: '#A7A7A7'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-125/tone-pro/12ml
         name: Blackstone Void 5
         code: '99189961270'
         method: gw-tile
         sample: '#FFFFFF'
+        reference: '#FFFFFF'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-141/tone-pro/12ml
         name: Carmine Blades 1
         code: '99189961276'
         method: gw-tile
         sample: '#412B2D'
+        reference: '#412B2D'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-142/tone-pro/12ml
         name: Carmine Blades 2
         code: '99189961277'
         method: gw-tile
         sample: '#623A3A'
+        reference: '#623A3A'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-143/tone-pro/12ml
         name: Carmine Blades 3
         code: '99189961278'
         method: gw-tile
         sample: '#75111B'
+        reference: '#75111B'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-144/tone-pro/12ml
         name: Carmine Blades 4
         code: '99189961279'
         method: gw-tile
         sample: '#920A22'
+        reference: '#920A22'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-145/tone-pro/12ml
         name: Carmine Blades 5
         code: '99189961280'
         method: gw-tile
         sample: '#C44C4E'
+        reference: '#C44C4E'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-151/tone-pro/12ml
         name: Bloodtoof Red 1
         code: '99189961281'
         method: gw-tile
         sample: '#5C2318'
+        reference: '#5C2318'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-152/tone-pro/12ml
         name: Bloodtoof Red 2
         code: '99189961282'
         method: gw-tile
         sample: '#92091D'
+        reference: '#92091D'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-153/tone-pro/12ml
         name: Bloodtoof Red 3
         code: '99189961283'
         method: gw-tile
         sample: '#A91127'
+        reference: '#A91127'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-154/tone-pro/12ml
         name: Bloodtoof Red 4
         code: '99189961284'
         method: gw-tile
         sample: '#CB061A'
+        reference: '#CB061A'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-155/tone-pro/12ml
         name: Bloodtoof Red 5
         code: '99189961285'
         method: gw-tile
         sample: '#E32E37'
+        reference: '#E32E37'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-171/tone-pro/12ml
         name: Chotec Orange 1
         code: '99189961291'
         method: gw-tile
         sample: '#911C0B'
+        reference: '#911C0B'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-172/tone-pro/12ml
         name: Chotec Orange 2
         code: '99189961292'
         method: gw-tile
         sample: '#B5302B'
+        reference: '#B5302B'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-173/tone-pro/12ml
         name: Chotec Orange 3
         code: '99189961293'
         method: gw-tile
         sample: '#DB4431'
+        reference: '#DB4431'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-174/tone-pro/12ml
         name: Chotec Orange 4
         code: '99189961294'
         method: gw-tile
         sample: '#E95A2E'
+        reference: '#E95A2E'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-175/tone-pro/12ml
         name: Chotec Orange 5
         code: '99189961295'
         method: gw-tile
         sample: '#EF7E30'
+        reference: '#EF7E30'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-181/tone-pro/12ml
         name: Ta'unar Ochre 1
         code: '99189961296'
         method: gw-tile
         sample: '#BA5328'
+        reference: '#BA5328'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-182/tone-pro/12ml
         name: Ta'unar Ochre 2
         code: '99189961297'
         method: gw-tile
         sample: '#D17043'
+        reference: '#D17043'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-183/tone-pro/12ml
         name: Ta'unar Ochre 3
         code: '99189961298'
         method: gw-tile
         sample: '#E48545'
+        reference: '#E48545'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-184/tone-pro/12ml
         name: Ta'unar Ochre 4
         code: '99189961299'
         method: gw-tile
         sample: '#E9A370'
+        reference: '#E9A370'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-185/tone-pro/12ml
         name: Ta'unar Ochre 5
         code: '99189961300'
         method: gw-tile
         sample: '#ECB772'
+        reference: '#ECB772'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-191/tone-pro/12ml
         name: Hawkshroud Yellow 1
         code: '99189961301'
         method: gw-tile
         sample: '#F09218'
+        reference: '#F09218'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-192/tone-pro/12ml
         name: Hawkshroud Yellow 2
         code: '99189961302'
         method: gw-tile
         sample: '#F5A301'
+        reference: '#F5A301'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-193/tone-pro/12ml
         name: Hawkshroud Yellow 3
         code: '99189961303'
         method: gw-tile
         sample: '#FABD00'
+        reference: '#FABD00'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-194/tone-pro/12ml
         name: Hawkshroud Yellow 4
         code: '99189961304'
         method: gw-tile
         sample: '#FFD300'
+        reference: '#FFD300'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-195/tone-pro/12ml
         name: Hawkshroud Yellow 5
         code: '99189961305'
         method: gw-tile
         sample: '#FCE284'
+        reference: '#FCE284'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-201/tone-pro/12ml
         name: Megaboss Yellow 1
         code: '99189961306'
         method: gw-tile
         sample: '#F6AF01'
+        reference: '#F6AF01'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-202/tone-pro/12ml
         name: Megaboss Yellow 2
         code: '99189961307'
         method: gw-tile
         sample: '#F9D002'
+        reference: '#F9D002'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-203/tone-pro/12ml
         name: Megaboss Yellow 3
         code: '99189961308'
         method: gw-tile
         sample: '#FFE342'
+        reference: '#FFE342'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-204/tone-pro/12ml
         name: Megaboss Yellow 4
         code: '99189961309'
         method: gw-tile
         sample: '#FBE95F'
+        reference: '#FBE95F'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-205/tone-pro/12ml
         name: Megaboss Yellow 5
         code: '99189961310'
         method: gw-tile
         sample: '#FFF078'
+        reference: '#FFF078'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-211/tone-pro/12ml
         name: Plague Toad Venom 1
         code: '99189961311'
         method: gw-tile
         sample: '#558821'
+        reference: '#558821'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-212/tone-pro/12ml
         name: Plague Toad Venom 2
         code: '99189961312'
         method: gw-tile
         sample: '#5F9825'
+        reference: '#5F9825'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-213/tone-pro/12ml
         name: Plague Toad Venom 3
         code: '99189961313'
         method: gw-tile
         sample: '#8DBC1E'
+        reference: '#8DBC1E'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-214/tone-pro/12ml
         name: Plague Toad Venom 4
         code: '99189961314'
         method: gw-tile
         sample: '#A8C50A'
+        reference: '#A8C50A'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-215/tone-pro/12ml
         name: Plague Toad Venom 5
         code: '99189961315'
         method: gw-tile
         sample: '#D4D400'
+        reference: '#D4D400'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-221/tone-pro/12ml
         name: Kruleboyz Green 1
         code: '99189961316'
         method: gw-tile
         sample: '#567F33'
+        reference: '#567F33'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-222/tone-pro/12ml
         name: Kruleboyz Green 2
         code: '99189961317'
         method: gw-tile
         sample: '#6D833A'
+        reference: '#6D833A'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-223/tone-pro/12ml
         name: Kruleboyz Green 3
         code: '99189961318'
         method: gw-tile
         sample: '#868741'
+        reference: '#868741'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-224/tone-pro/12ml
         name: Kruleboyz Green 4
         code: '99189961319'
         method: gw-tile
         sample: '#9F9F59'
+        reference: '#9F9F59'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-225/tone-pro/12ml
         name: Kruleboyz Green 5
         code: '99189961320'
         method: gw-tile
         sample: '#BAB86E'
+        reference: '#BAB86E'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-251/tone-pro/12ml
         name: Lustria Green 1
         code: '99189961331'
         method: gw-tile
         sample: '#0F4716'
+        reference: '#0F4716'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-252/tone-pro/12ml
         name: Lustria Green 2
         code: '99189961332'
         method: gw-tile
         sample: '#166722'
+        reference: '#166722'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-253/tone-pro/12ml
         name: Lustria Green 3
         code: '99189961333'
         method: gw-tile
         sample: '#107728'
+        reference: '#107728'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-254/tone-pro/12ml
         name: Lustria Green 4
         code: '99189961334'
         method: gw-tile
         sample: '#41A430'
+        reference: '#41A430'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-255/tone-pro/12ml
         name: Lustria Green 5
         code: '99189961335'
         method: gw-tile
         sample: '#57AC2F'
+        reference: '#57AC2F'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-261/tone-pro/12ml
         name: Kasrkin Green 1
         code: '99189961336'
         method: gw-tile
         sample: '#101F1E'
+        reference: '#101F1E'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-262/tone-pro/12ml
         name: Kasrkin Green 2
         code: '99189961337'
         method: gw-tile
         sample: '#2B4731'
+        reference: '#2B4731'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-263/tone-pro/12ml
         name: Kasrkin Green 3
         code: '99189961338'
         method: gw-tile
         sample: '#4A733B'
+        reference: '#4A733B'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-264/tone-pro/12ml
         name: Kasrkin Green 4
         code: '99189961339'
         method: gw-tile
         sample: '#739153'
+        reference: '#739153'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-265/tone-pro/12ml
         name: Kasrkin Green 5
         code: '99189961340'
         method: gw-tile
         sample: '#91AC77'
+        reference: '#91AC77'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-271/tone-pro/12ml
         name: Hierotek Green 1
         code: '99189961341'
         method: gw-tile
         sample: '#09331F'
+        reference: '#09331F'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-272/tone-pro/12ml
         name: Hierotek Green 2
         code: '99189961342'
         method: gw-tile
         sample: '#01532D'
+        reference: '#01532D'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-273/tone-pro/12ml
         name: Hierotek Green 3
         code: '99189961343'
         method: gw-tile
         sample: '#016527'
+        reference: '#016527'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-274/tone-pro/12ml
         name: Hierotek Green 4
         code: '99189961344'
         method: gw-tile
         sample: '#008246'
+        reference: '#008246'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-275/tone-pro/12ml
         name: Hierotek Green 5
         code: '99189961345'
         method: gw-tile
         sample: '#29AC76'
+        reference: '#29AC76'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-281/tone-pro/12ml
         name: Green Morkshroom 1
         code: '99189961346'
         method: gw-tile
         sample: '#1F3331'
+        reference: '#1F3331'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-282/tone-pro/12ml
         name: Green Morkshroom 2
         code: '99189961347'
         method: gw-tile
         sample: '#144F49'
+        reference: '#144F49'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-283/tone-pro/12ml
         name: Green Morkshroom 3
         code: '99189961348'
         method: gw-tile
         sample: '#086459'
+        reference: '#086459'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-284/tone-pro/12ml
         name: Green Morkshroom 4
         code: '99189961349'
         method: gw-tile
         sample: '#06796C'
+        reference: '#06796C'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-285/tone-pro/12ml
         name: Green Morkshroom 5
         code: '99189961350'
         method: gw-tile
         sample: '#1FA37E'
+        reference: '#1FA37E'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-301/tone-pro/12ml
         name: Seraphon Blue 1
         code: '99189961356'
         method: gw-tile
         sample: '#0B3036'
+        reference: '#0B3036'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-302/tone-pro/12ml
         name: Seraphon Blue 2
         code: '99189961357'
         method: gw-tile
         sample: '#014851'
+        reference: '#014851'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-303/tone-pro/12ml
         name: Seraphon Blue 3
         code: '99189961358'
         method: gw-tile
         sample: '#006675'
+        reference: '#006675'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-304/tone-pro/12ml
         name: Seraphon Blue 4
         code: '99189961359'
         method: gw-tile
         sample: '#008890'
+        reference: '#008890'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-305/tone-pro/12ml
         name: Seraphon Blue 5
         code: '99189961360'
         method: gw-tile
         sample: '#01B0B6'
+        reference: '#01B0B6'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-311/tone-pro/12ml
         name: Craventhrone Cloak 1
         code: '99189961361'
         method: gw-tile
         sample: '#15262E'
+        reference: '#15262E'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-312/tone-pro/12ml
         name: Craventhrone Cloak 2
         code: '99189961362'
         method: gw-tile
         sample: '#1E383F'
+        reference: '#1E383F'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-313/tone-pro/12ml
         name: Craventhrone Cloak 3
         code: '99189961363'
         method: gw-tile
         sample: '#214B5A'
+        reference: '#214B5A'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-314/tone-pro/12ml
         name: Craventhrone Cloak 4
         code: '99189961364'
         method: gw-tile
         sample: '#487582'
+        reference: '#487582'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-315/tone-pro/12ml
         name: Craventhrone Cloak 5
         code: '99189961365'
         method: gw-tile
         sample: '#638F92'
+        reference: '#638F92'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-331/tone-pro/12ml
         name: Stormwolf Blue 1
         code: '99189961371'
         method: gw-tile
         sample: '#2E4056'
+        reference: '#2E4056'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-332/tone-pro/12ml
         name: Stormwolf Blue 2
         code: '99189961372'
         method: gw-tile
         sample: '#45566A'
+        reference: '#45566A'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-333/tone-pro/12ml
         name: Stormwolf Blue 3
         code: '99189961373'
         method: gw-tile
         sample: '#5B6C80'
+        reference: '#5B6C80'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-334/tone-pro/12ml
         name: Stormwolf Blue 4
         code: '99189961374'
         method: gw-tile
         sample: '#7A9BAA'
+        reference: '#7A9BAA'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-335/tone-pro/12ml
         name: Stormwolf Blue 5
         code: '99189961375'
         method: gw-tile
         sample: '#98B6C0'
+        reference: '#98B6C0'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-341/tone-pro/12ml
         name: Scinari Blue 1
         code: '99189961376'
         method: gw-tile
         sample: '#004181'
+        reference: '#004181'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-342/tone-pro/12ml
         name: Scinari Blue 2
         code: '99189961377'
         method: gw-tile
         sample: '#015291'
+        reference: '#015291'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-343/tone-pro/12ml
         name: Scinari Blue 3
         code: '99189961378'
         method: gw-tile
         sample: '#006C9B'
+        reference: '#006C9B'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-344/tone-pro/12ml
         name: Scinari Blue 4
         code: '99189961379'
         method: gw-tile
         sample: '#0088BC'
+        reference: '#0088BC'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-345/tone-pro/12ml
         name: Scinari Blue 5
         code: '99189961380'
         method: gw-tile
         sample: '#009ABC'
+        reference: '#009ABC'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-351/tone-pro/12ml
         name: Blue Gorkshroom 1
         code: '99189961381'
         method: gw-tile
         sample: '#092554'
+        reference: '#092554'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-352/tone-pro/12ml
         name: Blue Gorkshroom 2
         code: '99189961382'
         method: gw-tile
         sample: '#013E7F'
+        reference: '#013E7F'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-353/tone-pro/12ml
         name: Blue Gorkshroom 3
         code: '99189961383'
         method: gw-tile
         sample: '#014F9A'
+        reference: '#014F9A'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-354/tone-pro/12ml
         name: Blue Gorkshroom 4
         code: '99189961384'
         method: gw-tile
         sample: '#0067AA'
+        reference: '#0067AA'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-355/tone-pro/12ml
         name: Blue Gorkshroom 5
         code: '99189961385'
         method: gw-tile
         sample: '#007BB4'
+        reference: '#007BB4'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-361/tone-pro/12ml
         name: Ultramar Blue 1
         code: '99189961386'
         method: gw-tile
         sample: '#091F41'
+        reference: '#091F41'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-362/tone-pro/12ml
         name: Ultramar Blue 2
         code: '99189961387'
         method: gw-tile
         sample: '#1C3062'
+        reference: '#1C3062'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-363/tone-pro/12ml
         name: Ultramar Blue 3
         code: '99189961388'
         method: gw-tile
         sample: '#1B4C85'
+        reference: '#1B4C85'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-364/tone-pro/12ml
         name: Ultramar Blue 4
         code: '99189961389'
         method: gw-tile
         sample: '#4B6CA1'
+        reference: '#4B6CA1'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-365/tone-pro/12ml
         name: Ultramar Blue 5
         code: '99189961390'
         method: gw-tile
         sample: '#7DA3D2'
+        reference: '#7DA3D2'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-371/tone-pro/12ml
         name: Shalaxi Violet 1
         code: '99189961391'
         method: gw-tile
         sample: '#1E0A3D'
+        reference: '#1E0A3D'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-372/tone-pro/12ml
         name: Shalaxi Violet 2
         code: '99189961392'
         method: gw-tile
         sample: '#2E2D67'
+        reference: '#2E2D67'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-373/tone-pro/12ml
         name: Shalaxi Violet 3
         code: '99189961393'
         method: gw-tile
         sample: '#384991'
+        reference: '#384991'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-374/tone-pro/12ml
         name: Shalaxi Violet 4
         code: '99189961394'
         method: gw-tile
         sample: '#6B72B6'
+        reference: '#6B72B6'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-375/tone-pro/12ml
         name: Shalaxi Violet 5
         code: '99189961395'
         method: gw-tile
         sample: '#8A8FC7'
+        reference: '#8A8FC7'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-381/tone-pro/12ml
         name: Enrapturess Dusk 1
         code: '99189961396'
         method: gw-tile
         sample: '#251B34'
+        reference: '#251B34'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-382/tone-pro/12ml
         name: Enrapturess Dusk 2
         code: '99189961397'
         method: gw-tile
         sample: '#45384A'
+        reference: '#45384A'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-383/tone-pro/12ml
         name: Enrapturess Dusk 3
         code: '99189961398'
         method: gw-tile
         sample: '#5B5061'
+        reference: '#5B5061'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-384/tone-pro/12ml
         name: Enrapturess Dusk 4
         code: '99189961399'
         method: gw-tile
         sample: '#786C78'
+        reference: '#786C78'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-385/tone-pro/12ml
         name: Enrapturess Dusk 5
         code: '99189961400'
         method: gw-tile
         sample: '#8B818C'
+        reference: '#8B818C'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-391/tone-pro/12ml
         name: Hive Fleet Purple 1
         code: '99189961401'
         method: gw-tile
         sample: '#27203F'
+        reference: '#27203F'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-392/tone-pro/12ml
         name: Hive Fleet Purple 2
         code: '99189961402'
         method: gw-tile
         sample: '#3F2251'
+        reference: '#3F2251'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-393/tone-pro/12ml
         name: Hive Fleet Purple 3
         code: '99189961403'
         method: gw-tile
         sample: '#6B4E8E'
+        reference: '#6B4E8E'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-394/tone-pro/12ml
         name: Hive Fleet Purple 4
         code: '99189961404'
         method: gw-tile
         sample: '#8E67AA'
+        reference: '#8E67AA'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-395/tone-pro/12ml
         name: Hive Fleet Purple 5
         code: '99189961405'
         method: gw-tile
         sample: '#9A8BB4'
+        reference: '#9A8BB4'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-401/tone-pro/12ml
         name: Magnus the Red 1
         code: '99189961406'
         method: gw-tile
         sample: '#3F252E'
+        reference: '#3F252E'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-402/tone-pro/12ml
         name: Magnus the Red 2
         code: '99189961407'
         method: gw-tile
         sample: '#4E1D3D'
+        reference: '#4E1D3D'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-403/tone-pro/12ml
         name: Magnus the Red 3
         code: '99189961408'
         method: gw-tile
         sample: '#79143E'
+        reference: '#79143E'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-404/tone-pro/12ml
         name: Magnus the Red 4
         code: '99189961409'
         method: gw-tile
         sample: '#9B2257'
+        reference: '#9B2257'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-405/tone-pro/12ml
         name: Magnus the Red 5
         code: '99189961410'
         method: gw-tile
         sample: '#AD4576'
+        reference: '#AD4576'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-411/tone-pro/12ml
         name: Eye of Terror 1
         code: '99189961411'
         method: gw-tile
         sample: '#91092F'
+        reference: '#91092F'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-412/tone-pro/12ml
         name: Eye of Terror 2
         code: '99189961412'
         method: gw-tile
         sample: '#B80441'
+        reference: '#B80441'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-413/tone-pro/12ml
         name: Eye of Terror 3
         code: '99189961413'
         method: gw-tile
         sample: '#C0055A'
+        reference: '#C0055A'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-414/tone-pro/12ml
         name: Eye of Terror 4
         code: '99189961414'
         method: gw-tile
         sample: '#D1427A'
+        reference: '#D1427A'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
       - releaseKey: gw:20-415/tone-pro/12ml
         name: Eye of Terror 5
         code: '99189961415'
         method: gw-tile
         sample: '#DA6599'
+        reference: '#DA6599'
+        referenceFrom: 'archive, hexBasis gw-tile (own fill: not a reference)'
+        dE00: 0.0
         hex: filled
 unusable:
   - 'gw:21-28/base/12ml: tile refused -- core is not a flat colour (spread 24.4 > 6) (https://www.warhammer.com/app/resources/catalog/product/920x950/99189950292_56189950292_BASE_LEADBELCHER_12ML.jpg)'

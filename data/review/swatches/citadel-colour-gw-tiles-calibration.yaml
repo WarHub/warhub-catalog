@@ -10,12 +10,10 @@ gate:
   median: 2.5
   p90: 5.0
   minN: 10
-releases: 396
+releases: 412
 measured: 28
-fetched: 34
-reused: 0
-colourless: 5
-withoutImage: 357
+colourless: 6
+withoutImage: 372
 sets:
   Dry:
     layout: svg
@@ -23,7 +21,6 @@ sets:
       - Dry
       - Spray
     tiles: 20
-    fetched: 20
     n: 28
     median: 0.0
     p90: 0.0
@@ -35,7 +32,6 @@ sets:
       max: 0.0
     passed: true
     hexFilled: 0
-    hexKept: 0
     rows:
       - releaseKey: gw:23-01/dry/12ml
         name: Hexos Palesun
@@ -223,7 +219,6 @@ sets:
       - Dry
       - Spray
     tiles: 8
-    fetched: 8
     n: 28
     median: 0.0
     p90: 0.0
@@ -235,7 +230,6 @@ sets:
       max: 0.35
     passed: true
     hexFilled: 0
-    hexKept: 0
     rows:
       - releaseKey: gw:62-16/spray/400ml
         name: Macragge Blue
