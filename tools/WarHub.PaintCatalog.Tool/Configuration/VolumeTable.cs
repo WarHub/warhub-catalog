@@ -190,6 +190,9 @@ public static class VolumeTable
         new("revell", ["Aqua Color - Gloss", "Aqua Color - Matt", "Aqua Color - Metallic", "Aqua Color - Silk"], 18, "pot"),
         new("revell", ["Spray Color - Gloss", "Spray Color - Matt", "Spray Color - Metallic", "Spray Color - Silk"], 100, "spray"),
 
+        // Italeri: the colour list has the sizes
+        new("italeri", null, 20, "bottle"),
+
         // Two Thin Coats
         new("two-thin-coats", null, 15, "dropper"),
 

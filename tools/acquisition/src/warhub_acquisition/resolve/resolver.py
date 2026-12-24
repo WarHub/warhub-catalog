@@ -202,12 +202,14 @@ def filed_under_maker(
     """The row under the maker its shop names, as the descriptor and the taxonomy read that today.
 
     A row stores the maker it was given when it was harvested. A vendor mapped to another maker since
-    then, or a line added to `makerBySku`, would otherwise wait for the shop's next visit: 104
+    then, or a line added to `makerBySku` or `makerByVendor`, would otherwise wait for the shop's next visit: 104
     Playmats.eu mats stayed Warlord's on 2026-12-23 after the vendor had an entry of its own. A vendor
     the taxonomy no longer knows changes nothing, because the row was kept for a reason.
     """
     vendor = (observation.hints or {}).get("vendor")
-    maker = taxonomy.manufacturer_for_vendor(vendor) if isinstance(vendor, str) else None
+    maker = None
+    if isinstance(vendor, str):
+        maker = descriptor.makerByVendor.get(vendor) or taxonomy.manufacturer_for_vendor(vendor)
     if observation.sku:
         for pattern, slug in descriptor.makerBySku.items():
             if re.fullmatch(pattern, observation.sku.strip(), flags=re.IGNORECASE):

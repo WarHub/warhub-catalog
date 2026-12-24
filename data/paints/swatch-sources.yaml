@@ -15,6 +15,7 @@
 # - type: pdf-cells -- a PDF drawn as a table of cells: the chip's size in points, and the label is
 #   what is printed to its left. `barePrefix` names the pages that print bare numbers,
 #   and `badge` the colour of the NEW badge that covers a corner of some chips.
+# - type: stated -- no picture: the rows of a source (`source`) state the colour as a number (`hints.hex`).
 # A pdf-chart may set `anchorNames: true` instead of `codePattern` when the chart labels its
 # chips with paint NAMES (a name is several words, so no word regex can see it). It then joins
 # through the catalog's own names inside `set`, which becomes REQUIRED -- see
@@ -1335,3 +1336,15 @@ revell:
         region: { x0: 0.45, y0: 0.40, x1: 0.55, y1: 0.55 } }
     - { id: cloud-silk, type: item-image, useCatalogImages: true, set: Spray Color - Silk, rejectBackdrop: false,
         region: { x0: 0.45, y0: 0.40, x1: 0.55, y1: 0.55 } }
+
+italeri:
+  # The maker's colour list has a dot for each paint, whose colour is a number in the page. The six washes are
+  # not on it: their box draws them.
+  charts:
+    - { id: colour-list, type: stated, source: mfr-italeri-paints }
+    - id: model-wash-box
+      type: grid-image
+      url: https://www.italeri.com/uploads/products/Model-wash-800scheda.jpg
+      grid: { originX: 117, originY: 15, cellWidth: 110.6, cellHeight: 135, cols: 6, rows: 1 }
+      codes: { prefix: '', list: [4951AP, 4952AP, 4953AP, 4954AP, 4955AP, 4956AP] }
+      sample: { x0: 0.36, y0: 0.19, x1: 0.64, y1: 0.41 }

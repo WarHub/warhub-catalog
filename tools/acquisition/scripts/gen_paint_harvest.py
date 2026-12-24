@@ -62,6 +62,7 @@ import html
 import json
 import re
 import sys
+from collections import Counter
 from collections.abc import Callable
 from difflib import get_close_matches
 from functools import lru_cache
@@ -255,6 +256,7 @@ SOURCE_PRICE_FIELD = {
     "mfr-colour-forge": "priceGbp",
     "mfr-greenstuffworld": "priceEur",
     "mfr-humbrol": "priceGbp",
+    "mfr-italeri-paints": "priceEur",
     "mfr-mission-models": "priceUsd",
     "mfr-monument": "priceUsd",
     "mfr-pegaso": "priceEur",
@@ -2334,6 +2336,58 @@ def bridge_mrhobby() -> BrandHarvest:
     return out
 
 
+# --- Italeri --------------------------------------------------------------------------------
+
+# The legend of the colour list, and how the boxes print it.
+ITALERI_SHEENS = {
+    "F": ("Flat", {"finish": "Matte"}),
+    "SG": ("Semi Gloss", {"finish": "Satin"}),
+    "G": ("Gloss", {"finish": "Gloss"}),
+    "MF": ("Metal Flat", {"metallic": True}),
+    "MG": ("Metal Gloss", {"metallic": True}),
+}
+# Names the list shortens or misspells, as the boxes print them.
+ITALERI_NAMES = {
+    "4640AP": "Marrone Mimetico 1",
+    "4714AP": "Insignia Red",
+    "4721AP": "Insignia Yellow",
+    "4812AP": "US Army / Marines Gulf Armor Sand",
+    "4842AP": "Olive Drab ANA 613",
+    "4846AP": "Dark Earth ANA 617",
+    "4853AP": "Grey Green RLM 66",
+    "4856AP": "Sky Type S",
+    "4860AP": "Sandgelb RAL 1002",
+    "5049AP": "Thinner for Brush Colors",
+}
+
+
+def bridge_italeri() -> BrandHarvest:
+    """The maker's colour list, a row a paint, and what only its boxed sets print (data/paints/lists)."""
+    source = "mfr-italeri-paints"
+    out = BrandHarvest(Catalog("italeri", BRANDS_DIR))
+    printed = read_maker_list("italeri")
+    finishes = {code: finish for finish, codes in (printed.get("finishes") or {}).items() for code in codes}
+    listed = [(str(o["sku"]), o) for o in paint_rows("mfr-italeri-paints", out)]
+    names = {code: ITALERI_NAMES.get(code) or str(o["name"]).removeprefix("Flat ") for code, o in listed}
+    shared = {name for name, times in Counter(names.values()).items() if times > 1}  # a flat and a gloss Black
+    for code, o in listed:
+        hints = o.get("hints") or {}
+        label, kind = ITALERI_SHEENS.get(hints.get("sheen"), ("", {}))
+        if code in finishes:
+            kind = {"finish": finishes[code]}
+        name = names[code]
+        out.additions.append({
+            "name": f"{label} {name}" if name in shared or name == "Clear Acryl" else name,
+            "set": "Acrylic Paint", "productCode": code, "volumeMl": hints["ml"], **kind,
+            "sourceUrl": o.get("url"), "source": source, **observed_price(o, source),
+        })
+    for group in printed.get("ranges") or []:
+        for code, paint in group["paints"].items():
+            out.additions.append({"name": paint["name"], "set": group["set"], "productCode": code,
+                                  "volumeMl": group["volumeMl"], "sourceUrl": group["url"], "source": "italeri-boxes"})
+    return out
+
+
 # --- Tamiya ---------------------------------------------------------------------------------
 
 # The range each of the maker's lists is, by the letters of the colour code. X colours are gloss and
@@ -3271,6 +3325,7 @@ BRIDGES = {
     "colour-forge": bridge_colourforge,
     "p3": bridge_p3,
     "humbrol": bridge_humbrol,
+    "italeri": bridge_italeri,
     "kimera-kolors": bridge_kimera,
     "mission-models": bridge_mission,
     "mr-paint": bridge_mr_paint,

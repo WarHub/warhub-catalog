@@ -103,6 +103,9 @@ public static partial class RangeTypes
         ("humbrol", "Technical", ["Humbrol Auxiliaries", "Humbrol Weathering Powders"]),
         ("humbrol", "Wash", ["Humbrol Enamel Washes"]),
 
+        ("italeri", "Standard", ["Acrylic Paint"]),
+        ("italeri", "Wash", ["Model Wash"]),
+
         ("kimera-kolors", "Standard", ["Kimera Kolors Danilo Cartacci Signature Set", "Kimera Kolors Expansion Set 1",
             "Kimera Kolors Expansion Set 2", "Kimera Kolors Fabrizio Russo Signature Set", "Kimera Kolors Marc Masclans Signature Set",
             "Kimera Kolors Massimiliano Richiero Signature Set", "Kimera Kolors Michal Pisarski Signature Set",

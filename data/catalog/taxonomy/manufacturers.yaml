@@ -197,14 +197,9 @@ manufacturers:
     # `Wargames Factory` (9) -- the US plastics company behind the Saxon Fyrd and Numidian sprues.
     # It stopped trading between 2016 and 2019 and Warlord, its exclusive distributor since 2016,
     # has held and modified the tooling since; 8 of the 9 rows carry Warlord's numbering.
-    #
-    # `ITALERI` (9) -- co-branded rather than resold. Italeri S.p.A. tools the 1:56 Bolt Action
-    # vehicles under agreement with Warlord, who packages and numbers them (`402013057 M24 Chaffee
-    # Light Tank`). Italeri's OWN kits are not in this catalog, so the string means the Warlord
-    # product every time it appears here.
     vendorNames: [Warlord Games, Warlord-BLISTER, Warlord-WEB, 'Warlord Games - web exclusive',
                   Warlord Games Ltd, Skytrex, 'Warlord Games/Skytrex', War World Scenics,
-                  Wargames Factory, ITALERI]
+                  Wargames Factory]
   - slug: wyrd-games
     name: Wyrd Games
     # `WYRWS010` and `WYRCP002` are its bases and its Malifaux Classics, `WYR40013-A` to `-K` the base
@@ -284,6 +279,12 @@ manufacturers:
     # British maker of spray primers, basing materials and hobby tools. The number is its shop's own.
     codePattern: '\d{4,5}'
     vendorNames: [The Colour Forge, Colour Forge]
+  - slug: italeri
+    name: Italeri
+    # Italian maker of model kits, read for its miniatures, scenery, paints and tools. A paint's number ends
+    # in AP, a glue's in P.
+    codePattern: '\d{3,5}(?:AP|P)?'
+    vendorNames: [Italeri]
   - slug: micro-art-studio
     name: Micro Art Studio
     # 69 products, all `H00xxx`: pre-painted HDF terrain licensed for Bolt Action, made in Gdynia.

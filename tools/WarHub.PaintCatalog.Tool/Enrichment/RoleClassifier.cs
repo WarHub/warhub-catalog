@@ -116,6 +116,8 @@ public static partial class RoleClassifier
             "Humbrol Auxiliaries" => Medium, // thinners, a decal softener, a mask, and a fluid under the paint that is to chip
             _ => null,
         },
+        "italeri" => name.EndsWith(" Clear Acryl", StringComparison.Ordinal) ? Varnish
+            : name.StartsWith("Thinner ", StringComparison.Ordinal) ? Medium : Colour,
         "kimera-kolors" => name == "Satin Medium" ? Medium : Colour,
         // Its thinner is sold as a cleaner too, and its page says how much of it to mix into the paint.
         "mission-models" => set == "Mission Models Primer" ? Primer : name.StartsWith("Thinner ", StringComparison.Ordinal) ? Medium : null,

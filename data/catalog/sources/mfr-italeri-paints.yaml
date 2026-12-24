@@ -1,0 +1,21 @@
+id: mfr-italeri-paints
+kind: manufacturer
+makes: [italeri]
+# The maker's colour list, one page. It feeds the PAINT catalog: gen_paint_harvest.py projects it onto
+# data/paints/. Its paint sets are on the shelves mfr-italeri reads. Run it on demand, like the other makers'
+# lists.
+catalog: paints
+strategy: italeri-colours
+baseUrl: https://www.italeri.com
+scope:
+  manufacturer: Italeri
+  page: /colori/9
+politeness:
+  rps: 0.5
+contract:
+  # 101 on 2026-12-24.
+  minCount: 90
+  requiredFieldRates:
+    name: 1.0
+    sku: 1.0
+    priceEur: 1.0
