@@ -39,11 +39,15 @@ public class VolumeEnricherTests
     [Theory]
     [InlineData("vallejo", "Model Color", 18, "dropper")]
     [InlineData("vallejo", "Game Color", 18, "dropper")]
-    [InlineData("vallejo", "Model Air", 17, "dropper")]
-    [InlineData("vallejo", "Mecha Color", 17, "dropper")]
+    [InlineData("vallejo", "Model Air", 18, "dropper")]
+    [InlineData("vallejo", "Mecha Color", 18, "dropper")]
+    [InlineData("vallejo", "Panzer Aces", 17, "dropper")] // left the range before the 18 ml label
+    [InlineData("vallejo", "Pigment FX", 35, "jar")]
+    [InlineData("vallejo", "Hobby Paint", 400, "spray")]
+    [InlineData("vallejo", "Weathering FX", 40, null)]
     [InlineData("vallejo", "Metal Color", 32, "dropper")]
     [InlineData("vallejo", "Xpress Color", 18, "dropper")]
-    public void Enrich_Vallejo_CorrectVolume(string brand, string set, int expectedVolume, string expectedPackaging)
+    public void Enrich_Vallejo_CorrectVolume(string brand, string set, int expectedVolume, string? expectedPackaging)
     {
         Paint paint = MakePaint(set);
 
@@ -146,6 +150,34 @@ public class VolumeEnricherTests
         Assert.Equal("dropper", enriched.Packaging);
     }
 
+    // A brand's usual bottle was stamped on its spray cans, tubes and larger jars until 2026-12-23.
+    [Theory]
+    [InlineData("army-painter", "Warpaints Air", 18, "dropper")]
+    [InlineData("army-painter", "Warpaints Primer", 400, "spray")]
+    [InlineData("army-painter", "D&D Underdark Set", 12, "dropper")]
+    [InlineData("tamiya", "Tamiya Spray", 100, "spray")]
+    [InlineData("tamiya", "Lacquer Paint", 10, "jar")]
+    [InlineData("humbrol", "Humbrol Aerosol Sprays - Matt", 150, "spray")]
+    [InlineData("humbrol", "Humbrol Acrylics - Gloss", 14, "dropper")]
+    [InlineData("mr-hobby", "Mr Color Spray", 100, "spray")]
+    [InlineData("mr-hobby", "Mr Color GX", 18, "jar")]
+    [InlineData("mr-hobby", "Mr Color Super Metallic", 18, "jar")]
+    [InlineData("mr-hobby", "Mr Color Super Metallic 2", 10, "jar")]
+    [InlineData("scale75", "Artist Range", 20, "tube")]
+    [InlineData("scale75", "Primers", 60, "bottle")]
+    [InlineData("scale75", "Soil Works", 30, "bottle")]
+    [InlineData("scale75", "Scale Color Range", 17, "dropper")]
+    [InlineData("ammo-mig", "Washes", 35, "jar")]
+    [InlineData("ammo-mig", "Acrylics", 17, "dropper")]
+    [InlineData("coat-darmes", "Military Range", 18, "pot")]
+    public void Enrich_ARangeInAnotherContainer_BeatsTheBrandsDefault(string brand, string set, int volume, string container)
+    {
+        Paint enriched = VolumeEnricher.Enrich(MakePaint(set), brand);
+
+        Assert.Equal(volume, enriched.VolumeMl);
+        Assert.Equal(container, enriched.Packaging);
+    }
+
     [Fact]
     public void Enrich_Monument_22mlDropper()
     {
@@ -190,9 +222,8 @@ public class VolumeEnricherTests
         // WeightG`) and deliberately carries none: measured across 8,547 records, no (brand, set)
         // is weight-sold as a range, and the only two weight-sold records sit in the genuinely
         // mixed Green Stuff World `Primer` set which no constant can describe. `Pigment FX` is
-        // here because it is the tempting one -- 29 records of real dry powder that the table
-        // prices at 30 ml with zero corroboration in any of the 29 evidence sources. Guessing
-        // grams there would replace an unevidenced volume with an unevidenced mass.
+        // here because it is the tempting one -- dry powder, which Vallejo nonetheless sells and
+        // labels by volume, 35 ml.
         Assert.Null(VolumeEnricher.Enrich(MakePaint(set), brand).WeightG);
     }
 

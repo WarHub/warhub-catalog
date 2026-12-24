@@ -45,11 +45,16 @@ public static class VolumeTable
         new("citadel-colour", ["Spray"], 400, "spray"),
 
         // Vallejo — various ranges
-        new("vallejo", ["Model Color", "Game Color", "Game Color Special FX", "Xpress Color"], 18, "dropper"),
-        new("vallejo", ["Model Air", "Game Air", "Mecha Color", "Surface Primer", "Panzer Aces", "Nocturna Models"], 17, "dropper"),
+        // Vallejo's own shop prints 18 ml on every colour of these ranges that states a size. The
+        // three below them left the range at 17 ml, before Vallejo changed the label.
+        new("vallejo", ["Model Color", "Game Color", "Game Color Special FX", "Game Color Wash", "Xpress Color", "Xpress Color Intense",
+            "Model Air", "Mecha Color", "Surface Primer"], 18, "dropper"),
+        new("vallejo", ["Game Air", "Panzer Aces", "Nocturna Models"], 17, "dropper"),
         new("vallejo", ["Metal Color"], 32, "dropper"),
         new("vallejo", ["True Metallic Metal"], 18, "dropper"),
-        new("vallejo", ["Pigment FX"], 30, "jar"),
+        new("vallejo", ["Pigment FX"], 35, "jar"),
+        new("vallejo", ["Wash FX"], 35, "dropper"),
+        new("vallejo", ["Weathering FX"], 40, null),
         // AK prints "18ml" on the page of every 3rd Gen colour it lists (482 of 482, 2026-12-23). The
         // harvest carries that; these rows are for the paints its shop no longer lists.
         new("ak-interactive", ["AFV (3rd Gen)", "Air (3rd Gen)", "Auxiliary (3rd Gen)", "Color Punch (3rd Gen)", "Figures (3rd Gen)",
@@ -69,11 +74,18 @@ public static class VolumeTable
         new("ak-interactive", ["Weathering Effects"], 35, "jar"),
         new("vallejo", ["Liquid Gold"], 35, "dropper"),
         new("vallejo", ["Premium Airbrush Color"], 60, "dropper"),
-        new("vallejo", ["Hobby Paint"], 18, "dropper"),
+        new("vallejo", ["Hobby Paint"], 400, "spray"),
         new("vallejo", ["Arte Deco"], 60, "dropper"),
 
         // Army Painter
-        new("army-painter", ["Warpaints", "Warpaints Fanatic", "Warpaints Historical", "John Blanche Masterclass", "Speedpaint", "Washes"], 18, "dropper"),
+        new("army-painter", ["Warpaints", "Warpaints Air", "Warpaints Fanatic", "Warpaints Fanatic Wash", "Warpaints Historical", "Warpaints Tone",
+            "Warpaints Wash", "John Blanche Masterclass", "Metallic Colours Paint Set", "Quickshade Washes Set", "Skin Tones Paint Set",
+            "Skin Tones Paint Set - Washes", "Speedpaint Set", "Speedpaint Set 2.0"], 18, "dropper"),
+        // The Dungeons & Dragons line is smaller.
+        new("army-painter", ["D&D Nolzur's Marvelous Pigments", "D&D Nolzur's Marvelous Pigments Primer", "D&D Nolzur's Marvelous Pigments Wash",
+            "D&D Undead Set", "D&D Underdark Set"], 12, "dropper"),
+        // Two brush-on primers share the range with the cans; overrides.yaml states them.
+        new("army-painter", ["Warpaints Primer"], 400, "spray"),
         new("army-painter", ["GameMaster"], 300, "spray"),
         new("army-painter", ["Quickshade Dip"], 250, "tin"),
 
@@ -84,6 +96,9 @@ public static class VolumeTable
         new("ak-real-color", null, 10, "jar"),
 
         // Scale75
+        new("scale75", ["Artist Range", "Scalecolor Floww"], 20, "tube"),
+        new("scale75", ["Primers"], 60, "bottle"),
+        new("scale75", ["Soil Works"], 30, "bottle"),
         new("scale75", null, 17, "dropper"),
 
         // Monument (Pro Acryl)
@@ -113,13 +128,16 @@ public static class VolumeTable
         new("p3", null, 18, "pot"),
 
         // Tamiya
+        new("tamiya", ["Tamiya Spray", "Aircraft Spray"], 100, "spray"),
         new("tamiya", null, 10, "jar"),
 
         // Humbrol
+        new("humbrol", ["Humbrol Aerosol Sprays", "Humbrol Aerosol Sprays - Matt", "Humbrol Aerosol Sprays - Satin"], 150, "spray"),
+        new("humbrol", ["Humbrol Acrylics - Gloss", "Humbrol Acrylics - Matt", "Humbrol Acrylics - Metallics", "Humbrol Acrylics - Satin"], 14, "dropper"),
         new("humbrol", null, 14, "tin"),
 
         // Coat D'Armes
-        new("coat-darmes", null, 18, "dropper"),
+        new("coat-darmes", null, 18, "pot"),
 
         // Foundry
         new("foundry", null, 20, "pot"),
@@ -181,6 +199,9 @@ public static class VolumeTable
         new("green-stuff-world", null, 17, "dropper"),
 
         // Mr Hobby
+        new("mr-hobby", ["Mr Color Spray", "Gundam Color Spray"], 100, "spray"),
+        new("mr-hobby", ["Mr Color GX", "Mr Metallic Color GX", "Mr Clear Color GX", "Mr Crystal Color", "Mr Color Lascivus", "Primary Color Pigments",
+            "Mr Color Super Metallic"], 18, "jar"),
         new("mr-hobby", null, 10, "jar"),
 
         // Warcolours
@@ -193,6 +214,7 @@ public static class VolumeTable
         new("two-thin-coats", null, 15, "dropper"),
 
         // AMMO by Mig Jimenez
+        new("ammo-mig", ["Washes"], 35, "jar"),
         new("ammo-mig", null, 17, "dropper"),
     ];
 
