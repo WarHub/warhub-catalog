@@ -71,3 +71,10 @@ clauses:
     note: a crew from the first edition, a figure, and the box of a second edition wave
   - nameMatches: '\bholiday waldo\b'
     category: miniatures
+
+  # WHICH GAME, by the name. Vagrantsong stands alone; the thirty products of it the frozen import
+  # files under Malifaux are corrected in overrides.yaml.
+  - nameMatches: '\bMALIFAUX\b'
+    gameSystems: [malifaux]
+  - nameMatches: '\bVAGRANTSONG\b'
+    gameSystems: [vagrantsong]

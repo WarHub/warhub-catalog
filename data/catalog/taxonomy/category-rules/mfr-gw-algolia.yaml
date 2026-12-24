@@ -122,12 +122,13 @@ clauses:
   - gameSystems: [aeronautica-imperialis]
     hintContainsAny: {hierarchy.lvl1: ['Other Games > Aeronautica Imperialis']}
 
-  # TWO SHELVES ARE DELIBERATELY NOT MAPPED, and both refusals are about what a list would assert.
-  #
-  # `Other Games > Warcry` (23 rows): `game-systems.yaml` has no `warcry` slug. Mapping it to
-  # `other-games` would EXTEND 22 products from `[age-of-sigmar]` to `[age-of-sigmar,
-  # other-games]` -- adding a catch-all bucket beside a real claim, which is strictly worse than
-  # what they publish now. Mint the slug first or leave the value on the review worklist.
+  - gameSystems: [warcry]
+    hintContainsAny: {hierarchy.lvl1: ['Other Games > Warcry']}
+    note: >-
+      The warbands and beasts sold for Warcry, each of which also fights in Age of Sigmar and keeps that game
+      beside this one.
+
+  # ONE SHELF IS DELIBERATELY NOT MAPPED, and the refusal is about what a list would assert.
   #
   # `Other Games > Kill Team` (62 rows): it would extend 34 products from `[warhammer-40k]` to
   # `[kill-team, warhammer-40k]`, and those products are `Primaris Redemptor Dreadnought`,

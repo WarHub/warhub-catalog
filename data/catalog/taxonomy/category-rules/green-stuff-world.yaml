@@ -18,3 +18,8 @@ clauses:
   - nameMatches: '\b(air compressor|magnifying glasses|refillable marker|tape \d+ inches)\b'
     category: hobby-auxiliary
     role: tool
+
+  - nameMatches: '\bBLOOD BOWL\b'
+    gameSystems: [blood-bowl]
+  - nameMatches: '\bKILL TEAM\b'
+    gameSystems: [kill-team]

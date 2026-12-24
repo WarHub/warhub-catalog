@@ -8,7 +8,7 @@ products:
     ean: '5011921200207'
     eanConfidence: confirmed
     gameSystems:
-      - age-of-sigmar
+      - warcry
     gameSystemsBasis: code
     settings:
       - age-of-sigmar
@@ -349,7 +349,7 @@ products:
     ean: '5011921200214'
     eanConfidence: confirmed
     gameSystems:
-      - age-of-sigmar
+      - warcry
     gameSystemsBasis: code
     settings:
       - age-of-sigmar
@@ -506,8 +506,8 @@ products:
     ean: '5011921249152'
     eanConfidence: confirmed
     gameSystems:
-      - warhammer-underworlds
-    gameSystemsBasis: code
+      - warhammer-quest
+    gameSystemsBasis: mapped
     settings:
       - age-of-sigmar
     settingsBasis: derived
@@ -3294,8 +3294,12 @@ products:
     sku: '128569'
     ean: '5011921209750'
     eanConfidence: provisional
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - warhammer-40k
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
     category: game-accessory
     categoryBasis: code
     status: current
@@ -3309,8 +3313,12 @@ products:
     sku: '127354'
     ean: '5011921140558'
     eanConfidence: provisional
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - warhammer-40k
+    gameSystemsBasis: mapped
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
     category: game-accessory
     categoryBasis: code
     status: current
@@ -3328,10 +3336,12 @@ products:
     ean: '5011921104987'
     eanConfidence: provisional
     gameSystems:
-      - other-games
+      - adeptus-titanicus
     faction: adeptus-titanicus
-    gameSystemsBasis: classified
-    settingsBasis: unknown
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
     category: game-accessory
     categoryBasis: lexicon
     status: discontinued
@@ -3346,10 +3356,12 @@ products:
     ean: '5011921107391'
     eanConfidence: provisional
     gameSystems:
-      - other-games
+      - adeptus-titanicus
     faction: adeptus-titanicus
-    gameSystemsBasis: classified
-    settingsBasis: unknown
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
     category: game-accessory
     categoryBasis: lexicon
     status: discontinued
@@ -3364,10 +3376,12 @@ products:
     ean: '5011921103119'
     eanConfidence: provisional
     gameSystems:
-      - other-games
+      - adeptus-titanicus
     faction: adeptus-titanicus
-    gameSystemsBasis: classified
-    settingsBasis: unknown
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
     category: game-accessory
     categoryBasis: lexicon
     status: discontinued
@@ -3396,7 +3410,7 @@ products:
     manufacturer: games-workshop
     gameSystems:
       - age-of-sigmar
-    gameSystemsBasis: classified
+    gameSystemsBasis: code
     settings:
       - age-of-sigmar
     settingsBasis: derived
@@ -3419,7 +3433,7 @@ products:
     eanConfidence: provisional
     gameSystems:
       - age-of-sigmar
-    gameSystemsBasis: classified
+    gameSystemsBasis: code
     settings:
       - age-of-sigmar
     settingsBasis: derived
@@ -3436,8 +3450,12 @@ products:
     sku: 80-15-1
     ean: '5011921260348'
     eanConfidence: provisional
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - age-of-sigmar
+    gameSystemsBasis: code
+    settings:
+      - age-of-sigmar
+    settingsBasis: derived
     category: miniatures
     categoryBasis: code
     packaging: set
@@ -3455,7 +3473,7 @@ products:
     sku: 60-09
     gameSystems:
       - age-of-sigmar
-    gameSystemsBasis: classified
+    gameSystemsBasis: code
     settings:
       - age-of-sigmar
     settingsBasis: derived
@@ -3475,7 +3493,7 @@ products:
     eanConfidence: provisional
     gameSystems:
       - age-of-sigmar
-    gameSystemsBasis: classified
+    gameSystemsBasis: code
     settings:
       - age-of-sigmar
     settingsBasis: derived
@@ -3495,7 +3513,7 @@ products:
     eanConfidence: confirmed
     gameSystems:
       - age-of-sigmar
-    gameSystemsBasis: classified
+    gameSystemsBasis: code
     settings:
       - age-of-sigmar
     settingsBasis: derived
@@ -3679,8 +3697,10 @@ products:
     sku: '137836'
     ean: '9781836095422'
     eanConfidence: confirmed
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystemsBasis: setting
+    settings:
+      - warhammer-40k
+    settingsBasis: code
     category: book
     categoryBasis: mapped
     status: current
@@ -3799,9 +3819,9 @@ products:
     manufacturer: games-workshop
     sku: NB1016-3
     gameSystems:
-      - warhammer-40k
+      - blackstone-fortress
     faction: chaos
-    gameSystemsBasis: classified
+    gameSystemsBasis: code
     settings:
       - warhammer-40k
     settingsBasis: derived
@@ -3821,7 +3841,7 @@ products:
     gameSystems:
       - warhammer-40k
     faction: space-marines
-    gameSystemsBasis: classified
+    gameSystemsBasis: mapped
     settings:
       - warhammer-40k
     settingsBasis: derived
@@ -3861,8 +3881,12 @@ products:
     sku: '122168'
     ean: '9781788269605'
     eanConfidence: provisional
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - blood-bowl
+    gameSystemsBasis: code
+    settings:
+      - old-world
+    settingsBasis: derived
     category: book
     categoryBasis: code
     status: current
@@ -3881,10 +3905,12 @@ products:
     ean: '5011921155033'
     eanConfidence: provisional
     gameSystems:
-      - other-games
+      - blood-bowl
     faction: blood-bowl
-    gameSystemsBasis: classified
-    settingsBasis: unknown
+    gameSystemsBasis: code
+    settings:
+      - old-world
+    settingsBasis: derived
     category: game-accessory
     categoryBasis: code
     status: current
@@ -3899,10 +3925,12 @@ products:
     name: 'Blood Bowl: Second Season Edition'
     manufacturer: games-workshop
     gameSystems:
-      - other-games
+      - blood-bowl
     faction: blood-bowl
-    gameSystemsBasis: classified
-    settingsBasis: unknown
+    gameSystemsBasis: code
+    settings:
+      - old-world
+    settingsBasis: derived
     category: miniatures
     categoryBasis: code
     packaging: set
@@ -3915,10 +3943,12 @@ products:
     name: 'Blood Bowl: The Official Rules'
     manufacturer: games-workshop
     gameSystems:
-      - other-games
+      - blood-bowl
     faction: blood-bowl
-    gameSystemsBasis: classified
-    settingsBasis: unknown
+    gameSystemsBasis: code
+    settings:
+      - old-world
+    settingsBasis: derived
     category: book
     categoryBasis: code
     status: discontinued
@@ -4036,8 +4066,12 @@ products:
     sku: '125731'
     ean: '5011921937561'
     eanConfidence: provisional
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - warhammer-40k
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
     category: miniatures
     categoryBasis: code
     status: current
@@ -4054,7 +4088,7 @@ products:
     gameSystems:
       - warhammer-40k
     faction: armies-of-chaos
-    gameSystemsBasis: classified
+    gameSystemsBasis: mapped
     settings:
       - warhammer-40k
     settingsBasis: derived
@@ -5783,8 +5817,10 @@ products:
     name: Die Schattenchronik von Terra Sammelband (Pb) (deutsch)
     manufacturer: games-workshop
     sku: '136926'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystemsBasis: setting
+    settings:
+      - warhammer-40k
+    settingsBasis: code
     category: book
     categoryBasis: mapped
     status: current
@@ -5804,7 +5840,7 @@ products:
     gameSystems:
       - warhammer-40k
     faction: drukhari
-    gameSystemsBasis: classified
+    gameSystemsBasis: mapped
     settings:
       - warhammer-40k
     settingsBasis: derived
@@ -5920,8 +5956,12 @@ products:
     sku: '126633'
     ean: '9781804571736'
     eanConfidence: provisional
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - warhammer-40k
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
     category: book
     categoryBasis: code
     status: current
@@ -5956,8 +5996,12 @@ products:
     sku: NB2203
     ean: '5011921255641'
     eanConfidence: provisional
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - warhammer-40k
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
     category: miniatures
     categoryBasis: code
     status: current
@@ -5975,7 +6019,7 @@ products:
     gameSystems:
       - the-old-world
     faction: empire-of-man
-    gameSystemsBasis: classified
+    gameSystemsBasis: mapped
     settings:
       - old-world
     settingsBasis: derived
@@ -6184,10 +6228,10 @@ products:
     manufacturer: games-workshop
     sku: 82-10-FRENCH
     gameSystems:
-      - the-old-world
-    gameSystemsBasis: classified
+      - age-of-sigmar
+    gameSystemsBasis: mapped
     settings:
-      - old-world
+      - age-of-sigmar
     settingsBasis: derived
     category: miniatures
     categoryBasis: code
@@ -6226,7 +6270,7 @@ products:
     eanConfidence: provisional
     gameSystems:
       - horus-heresy
-    gameSystemsBasis: classified
+    gameSystemsBasis: mapped
     settings:
       - warhammer-40k
     settingsBasis: derived
@@ -6246,8 +6290,10 @@ products:
     sku: '128127'
     ean: '9781781934272'
     eanConfidence: provisional
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystemsBasis: setting
+    settings:
+      - warhammer-40k
+    settingsBasis: code
     category: book
     categoryBasis: code
     status: current
@@ -6261,8 +6307,12 @@ products:
     sku: '137355'
     ean: '5011921268085'
     eanConfidence: provisional
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - age-of-sigmar
+    gameSystemsBasis: mapped
+    settings:
+      - age-of-sigmar
+    settingsBasis: derived
     category: miniatures
     categoryBasis: code
     packaging: set
@@ -6280,8 +6330,12 @@ products:
     sku: '137437'
     ean: '9781804577745'
     eanConfidence: confirmed
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - age-of-sigmar
+    gameSystemsBasis: mapped
+    settings:
+      - age-of-sigmar
+    settingsBasis: derived
     category: book
     categoryBasis: lexicon
     status: current
@@ -6300,8 +6354,12 @@ products:
     sku: '137447'
     ean: '5011921268283'
     eanConfidence: confirmed
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - age-of-sigmar
+    gameSystemsBasis: mapped
+    settings:
+      - age-of-sigmar
+    settingsBasis: derived
     category: miniatures
     categoryBasis: code
     status: current
@@ -6320,8 +6378,12 @@ products:
     sku: '137442'
     ean: '5011921268207'
     eanConfidence: confirmed
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - age-of-sigmar
+    gameSystemsBasis: mapped
+    settings:
+      - age-of-sigmar
+    settingsBasis: derived
     category: miniatures
     categoryBasis: code
     status: current
@@ -6340,8 +6402,12 @@ products:
     sku: '137445'
     ean: '5011921275243'
     eanConfidence: confirmed
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - age-of-sigmar
+    gameSystemsBasis: mapped
+    settings:
+      - age-of-sigmar
+    settingsBasis: derived
     category: game-accessory
     categoryBasis: mapped
     status: current
@@ -6360,8 +6426,12 @@ products:
     sku: '137450'
     ean: '5011921268177'
     eanConfidence: confirmed
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - age-of-sigmar
+    gameSystemsBasis: mapped
+    settings:
+      - age-of-sigmar
+    settingsBasis: derived
     category: miniatures
     categoryBasis: code
     status: current
@@ -6380,8 +6450,12 @@ products:
     sku: '137443'
     ean: '5011921268238'
     eanConfidence: confirmed
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - age-of-sigmar
+    gameSystemsBasis: mapped
+    settings:
+      - age-of-sigmar
+    settingsBasis: derived
     category: miniatures
     categoryBasis: code
     status: current
@@ -6400,8 +6474,12 @@ products:
     sku: '137446'
     ean: '5011921268276'
     eanConfidence: confirmed
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - age-of-sigmar
+    gameSystemsBasis: mapped
+    settings:
+      - age-of-sigmar
+    settingsBasis: derived
     category: miniatures
     categoryBasis: code
     status: current
@@ -6420,8 +6498,12 @@ products:
     sku: '137438'
     ean: '5011921268252'
     eanConfidence: confirmed
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - age-of-sigmar
+    gameSystemsBasis: mapped
+    settings:
+      - age-of-sigmar
+    settingsBasis: derived
     category: miniatures
     categoryBasis: code
     status: current
@@ -6440,8 +6522,12 @@ products:
     sku: '137436'
     ean: '9781804577783'
     eanConfidence: provisional
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - age-of-sigmar
+    gameSystemsBasis: mapped
+    settings:
+      - age-of-sigmar
+    settingsBasis: derived
     category: book
     categoryBasis: code
     status: current
@@ -6458,8 +6544,12 @@ products:
     sku: '137449'
     ean: '5011921268160'
     eanConfidence: confirmed
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - age-of-sigmar
+    gameSystemsBasis: mapped
+    settings:
+      - age-of-sigmar
+    settingsBasis: derived
     category: miniatures
     categoryBasis: code
     status: current
@@ -6478,8 +6568,12 @@ products:
     sku: '137441'
     ean: '5011921268245'
     eanConfidence: confirmed
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - age-of-sigmar
+    gameSystemsBasis: mapped
+    settings:
+      - age-of-sigmar
+    settingsBasis: derived
     category: miniatures
     categoryBasis: code
     status: current
@@ -6498,8 +6592,12 @@ products:
     sku: '137444'
     ean: '5011921268306'
     eanConfidence: confirmed
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - age-of-sigmar
+    gameSystemsBasis: mapped
+    settings:
+      - age-of-sigmar
+    settingsBasis: derived
     category: miniatures
     categoryBasis: code
     status: current
@@ -6518,8 +6616,12 @@ products:
     sku: '137440'
     ean: '5011921268269'
     eanConfidence: confirmed
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - age-of-sigmar
+    gameSystemsBasis: mapped
+    settings:
+      - age-of-sigmar
+    settingsBasis: derived
     category: miniatures
     categoryBasis: code
     status: current
@@ -6538,8 +6640,12 @@ products:
     sku: '137439'
     ean: '5011921268191'
     eanConfidence: confirmed
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - age-of-sigmar
+    gameSystemsBasis: mapped
+    settings:
+      - age-of-sigmar
+    settingsBasis: derived
     category: miniatures
     categoryBasis: code
     status: current
@@ -6558,8 +6664,12 @@ products:
     sku: '137448'
     ean: '5011921268290'
     eanConfidence: confirmed
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - age-of-sigmar
+    gameSystemsBasis: mapped
+    settings:
+      - age-of-sigmar
+    settingsBasis: derived
     category: miniatures
     categoryBasis: code
     status: current
@@ -6867,7 +6977,7 @@ products:
     gameSystems:
       - middle-earth
     faction: the-lord-of-the-rings-evil
-    gameSystemsBasis: classified
+    gameSystemsBasis: mapped
     settings:
       - middle-earth
     settingsBasis: derived
@@ -6927,8 +7037,12 @@ products:
     name: 'Maggotkin of Nurgle: Faction Pack (English)'
     manufacturer: games-workshop
     sku: '129452'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - age-of-sigmar
+    gameSystemsBasis: mapped
+    settings:
+      - age-of-sigmar
+    settingsBasis: derived
     category: game-accessory
     categoryBasis: mapped
     status: current
@@ -6943,8 +7057,12 @@ products:
     name: 'Maggotkin of Nurgle: Plague Drones / Seuchendrohnen'
     manufacturer: games-workshop
     sku: '138187'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - age-of-sigmar
+    gameSystemsBasis: mapped
+    settings:
+      - age-of-sigmar
+    settingsBasis: derived
     category: miniatures
     categoryBasis: code
     status: current
@@ -6980,8 +7098,12 @@ products:
     name: 'Middle-earth: Matched Play Guide (English)'
     manufacturer: games-workshop
     sku: '136600'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - middle-earth
+    gameSystemsBasis: mapped
+    settings:
+      - middle-earth
+    settingsBasis: derived
     category: book
     categoryBasis: code
     status: current
@@ -7001,7 +7123,7 @@ products:
     gameSystems:
       - middle-earth
     faction: the-lord-of-the-rings-evil
-    gameSystemsBasis: classified
+    gameSystemsBasis: mapped
     settings:
       - middle-earth
     settingsBasis: derived
@@ -7021,7 +7143,7 @@ products:
     sku: NB1395
     gameSystems:
       - middle-earth
-    gameSystemsBasis: classified
+    gameSystemsBasis: mapped
     settings:
       - middle-earth
     settingsBasis: derived
@@ -7043,7 +7165,7 @@ products:
     eanConfidence: provisional
     gameSystems:
       - middle-earth
-    gameSystemsBasis: classified
+    gameSystemsBasis: mapped
     settings:
       - middle-earth
     settingsBasis: derived
@@ -7065,7 +7187,7 @@ products:
     eanConfidence: provisional
     gameSystems:
       - middle-earth
-    gameSystemsBasis: classified
+    gameSystemsBasis: mapped
     settings:
       - middle-earth
     settingsBasis: derived
@@ -7125,8 +7247,12 @@ products:
     name: 'Necromunda: Campaign And Scenario Cards (English)'
     manufacturer: games-workshop
     sku: '136593'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - necromunda
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
     category: game-accessory
     categoryBasis: code
     status: current
@@ -7141,8 +7267,12 @@ products:
     name: 'Necromunda: Core Gang Tactics Card (English)'
     manufacturer: games-workshop
     sku: '136587'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - necromunda
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
     category: game-accessory
     categoryBasis: code
     status: current
@@ -7157,8 +7287,12 @@ products:
     name: 'Necromunda: Gangs of the Outlands (English)'
     manufacturer: games-workshop
     sku: '136591'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - necromunda
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
     category: book
     categoryBasis: code
     status: current
@@ -7173,8 +7307,12 @@ products:
     name: 'Necromunda: Gangs of the Underhive (English)'
     manufacturer: games-workshop
     sku: '136590'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - necromunda
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
     category: book
     categoryBasis: code
     status: current
@@ -7191,8 +7329,12 @@ products:
     sku: '137428'
     ean: '5011921286492'
     eanConfidence: confirmed
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - necromunda
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
     category: game-accessory
     categoryBasis: mapped
     status: current
@@ -7211,8 +7353,12 @@ products:
     sku: '137429'
     ean: '5011921286508'
     eanConfidence: confirmed
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - necromunda
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
     category: game-accessory
     categoryBasis: lexicon
     status: current
@@ -7231,8 +7377,12 @@ products:
     sku: '137426'
     ean: '5011921266807'
     eanConfidence: confirmed
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - necromunda
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
     category: miniatures
     categoryBasis: code
     status: current
@@ -7251,8 +7401,12 @@ products:
     sku: '137425'
     ean: '5011921266791'
     eanConfidence: confirmed
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - necromunda
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
     category: miniatures
     categoryBasis: code
     status: current
@@ -7271,8 +7425,12 @@ products:
     sku: '137424'
     ean: '5011921266784'
     eanConfidence: confirmed
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - necromunda
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
     category: miniatures
     categoryBasis: code
     status: current
@@ -7289,8 +7447,12 @@ products:
     name: 'Necromunda: Skirmish Core Set (English)'
     manufacturer: games-workshop
     sku: '136588'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - necromunda
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
     category: miniatures
     categoryBasis: code
     packaging: set
@@ -7308,8 +7470,12 @@ products:
     sku: '137427'
     ean: '9781837792665'
     eanConfidence: confirmed
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - necromunda
+    gameSystemsBasis: mapped
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
     category: book
     categoryBasis: code
     status: current
@@ -7349,8 +7515,12 @@ products:
     sku: '118645'
     ean: '5011921100811'
     eanConfidence: provisional
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - age-of-sigmar
+    gameSystemsBasis: mapped
+    settings:
+      - age-of-sigmar
+    settingsBasis: derived
     category: miniatures
     categoryBasis: code
     status: current
@@ -7366,8 +7536,12 @@ products:
     name: 'Ogor Mawtribes: Battletome (English)'
     manufacturer: games-workshop
     sku: '136622'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - age-of-sigmar
+    gameSystemsBasis: mapped
+    settings:
+      - age-of-sigmar
+    settingsBasis: derived
     category: book
     categoryBasis: lexicon
     status: current
@@ -7382,8 +7556,12 @@ products:
     name: 'Ogor Mawtribes: Cleavers/Gutseers'
     manufacturer: games-workshop
     sku: '136626'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - age-of-sigmar
+    gameSystemsBasis: mapped
+    settings:
+      - age-of-sigmar
+    settingsBasis: derived
     category: miniatures
     categoryBasis: code
     status: current
@@ -7398,8 +7576,12 @@ products:
     name: 'Ogor Mawtribes: Dice Set'
     manufacturer: games-workshop
     sku: '136620'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - age-of-sigmar
+    gameSystemsBasis: mapped
+    settings:
+      - age-of-sigmar
+    settingsBasis: derived
     category: game-accessory
     categoryBasis: mapped
     status: current
@@ -7414,8 +7596,12 @@ products:
     name: 'Ogor Mawtribes: Kriegsbuch (deutsch)'
     manufacturer: games-workshop
     sku: '136621'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - age-of-sigmar
+    gameSystemsBasis: mapped
+    settings:
+      - age-of-sigmar
+    settingsBasis: derived
     category: book
     categoryBasis: code
     status: current
@@ -7430,8 +7616,12 @@ products:
     name: 'Ogor Mawtribes: Mantrapper'
     manufacturer: games-workshop
     sku: '136638'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - age-of-sigmar
+    gameSystemsBasis: mapped
+    settings:
+      - age-of-sigmar
+    settingsBasis: derived
     category: miniatures
     categoryBasis: code
     status: current
@@ -7446,8 +7636,12 @@ products:
     name: 'Ogor Mawtribes: Maulbeast Raiders/Maulbeast Cavalry'
     manufacturer: games-workshop
     sku: '136625'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - age-of-sigmar
+    gameSystemsBasis: mapped
+    settings:
+      - age-of-sigmar
+    settingsBasis: derived
     category: miniatures
     categoryBasis: code
     status: current
@@ -7462,8 +7656,12 @@ products:
     name: 'OLD Warhammer 40K: Craftworlds - Wraithlord'
     manufacturer: games-workshop
     sku: GWS46-17
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - warhammer-40k
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
     category: miniatures
     categoryBasis: code
     status: current
@@ -7475,8 +7673,12 @@ products:
     name: 'OLD Warhammer Age of Sigmar: Hedonites of Slaanesh - Dexcessa, the Talon of Slaanesh'
     manufacturer: games-workshop
     sku: GWS97-50
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - age-of-sigmar
+    gameSystemsBasis: code
+    settings:
+      - age-of-sigmar
+    settingsBasis: derived
     category: miniatures
     categoryBasis: code
     status: current
@@ -7492,7 +7694,7 @@ products:
     eanConfidence: provisional
     gameSystems:
       - the-old-world
-    gameSystemsBasis: classified
+    gameSystemsBasis: mapped
     settings:
       - old-world
     settingsBasis: derived
@@ -7512,8 +7714,12 @@ products:
     sku: 09-20
     ean: '5011921274789'
     eanConfidence: provisional
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - the-old-world
+    gameSystemsBasis: mapped
+    settings:
+      - old-world
+    settingsBasis: derived
     category: miniatures
     categoryBasis: code
     packaging: set
@@ -7530,11 +7736,11 @@ products:
     manufacturer: games-workshop
     sku: NB2278
     gameSystems:
-      - the-old-world
+      - age-of-sigmar
     faction: orc-and-goblin-tribes
-    gameSystemsBasis: classified
+    gameSystemsBasis: mapped
     settings:
-      - old-world
+      - age-of-sigmar
     settingsBasis: derived
     category: miniatures
     categoryBasis: code
@@ -7553,11 +7759,11 @@ products:
     ean: '5011921145560'
     eanConfidence: provisional
     gameSystems:
-      - the-old-world
+      - age-of-sigmar
     faction: orc-and-goblin-tribes
-    gameSystemsBasis: classified
+    gameSystemsBasis: mapped
     settings:
-      - old-world
+      - age-of-sigmar
     settingsBasis: derived
     category: miniatures
     categoryBasis: code
@@ -7594,8 +7800,12 @@ products:
     name: 'Orks: Kommand Krew'
     manufacturer: games-workshop
     sku: '136673'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - warhammer-40k
+    gameSystemsBasis: mapped
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
     category: miniatures
     categoryBasis: code
     status: current
@@ -7653,8 +7863,12 @@ products:
     name: 'Orruk Warclans: Killaboss with Stab-Grot'
     manufacturer: games-workshop
     sku: '130876'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - age-of-sigmar
+    gameSystemsBasis: mapped
+    settings:
+      - age-of-sigmar
+    settingsBasis: derived
     category: miniatures
     categoryBasis: code
     status: current
@@ -7854,8 +8068,10 @@ products:
     name: 'Siege of Terra: Sammelband V (deutsch)'
     manufacturer: games-workshop
     sku: '137837'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystemsBasis: setting
+    settings:
+      - warhammer-40k
+    settingsBasis: code
     category: book
     categoryBasis: mapped
     status: current
@@ -7870,8 +8086,12 @@ products:
     name: 'Skaven: Schriftrollenkarten (deutsch)'
     manufacturer: games-workshop
     sku: '129766'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - age-of-sigmar
+    gameSystemsBasis: mapped
+    settings:
+      - age-of-sigmar
+    settingsBasis: derived
     category: game-accessory
     categoryBasis: mapped
     status: current
@@ -7930,8 +8150,12 @@ products:
     sku: 71-832
     ean: '5011921274598'
     eanConfidence: provisional
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - age-of-sigmar
+    gameSystemsBasis: mapped
+    settings:
+      - age-of-sigmar
+    settingsBasis: derived
     category: miniatures
     categoryBasis: code
     status: current
@@ -7946,8 +8170,12 @@ products:
     name: 'Slaves to Darkness: Legion of Damnation / Legion der Verdammnis'
     manufacturer: games-workshop
     sku: '137474'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - age-of-sigmar
+    gameSystemsBasis: mapped
+    settings:
+      - age-of-sigmar
+    settingsBasis: derived
     category: miniatures
     categoryBasis: code
     status: current
@@ -7962,8 +8190,12 @@ products:
     name: 'Sons of Behemat: Battletome (English)'
     manufacturer: games-workshop
     sku: '136764'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - age-of-sigmar
+    gameSystemsBasis: mapped
+    settings:
+      - age-of-sigmar
+    settingsBasis: derived
     category: book
     categoryBasis: lexicon
     status: current
@@ -7978,8 +8210,12 @@ products:
     name: 'Sons of Behemat: Behemats Schläger (deutsch)'
     manufacturer: games-workshop
     sku: '136770'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - age-of-sigmar
+    gameSystemsBasis: mapped
+    settings:
+      - age-of-sigmar
+    settingsBasis: derived
     category: miniatures
     categoryBasis: code
     packaging: set
@@ -7995,8 +8231,12 @@ products:
     name: 'Sons of Behemat: Brawlers of Behemat (English)'
     manufacturer: games-workshop
     sku: '136771'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - age-of-sigmar
+    gameSystemsBasis: mapped
+    settings:
+      - age-of-sigmar
+    settingsBasis: derived
     category: miniatures
     categoryBasis: code
     packaging: set
@@ -8012,8 +8252,12 @@ products:
     name: 'Sons of Behemat: Dice Set'
     manufacturer: games-workshop
     sku: '136767'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - age-of-sigmar
+    gameSystemsBasis: mapped
+    settings:
+      - age-of-sigmar
+    settingsBasis: derived
     category: game-accessory
     categoryBasis: mapped
     status: current
@@ -8028,8 +8272,12 @@ products:
     name: 'Sons of Behemat: Kriegsbuch (deutsch)'
     manufacturer: games-workshop
     sku: '136763'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - age-of-sigmar
+    gameSystemsBasis: mapped
+    settings:
+      - age-of-sigmar
+    settingsBasis: derived
     category: book
     categoryBasis: code
     status: current
@@ -8044,8 +8292,12 @@ products:
     name: 'Sons of Behemat: Schriftrollenkarten (deutsch)'
     manufacturer: games-workshop
     sku: '136765'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - age-of-sigmar
+    gameSystemsBasis: mapped
+    settings:
+      - age-of-sigmar
+    settingsBasis: derived
     category: game-accessory
     categoryBasis: mapped
     status: current
@@ -8083,8 +8335,12 @@ products:
     sku: '5011921267583'
     ean: '5011921267583'
     eanConfidence: provisional
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - warhammer-40k
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
     category: miniatures
     categoryBasis: code
     status: current
@@ -8099,8 +8355,12 @@ products:
     name: 'Space Marines: Command Pack (English)'
     manufacturer: games-workshop
     sku: '136812'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - warhammer-40k
+    gameSystemsBasis: mapped
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
     category: game-accessory
     categoryBasis: code
     status: current
@@ -8115,8 +8375,12 @@ products:
     name: 'Space Marines: Dice Set'
     manufacturer: games-workshop
     sku: '136817'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - warhammer-40k
+    gameSystemsBasis: mapped
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
     category: game-accessory
     categoryBasis: mapped
     status: current
@@ -8131,8 +8395,12 @@ products:
     name: 'Space Marines: Eradicators with Heavy Bolters'
     manufacturer: games-workshop
     sku: '136816'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - warhammer-40k
+    gameSystemsBasis: mapped
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
     category: miniatures
     categoryBasis: code
     status: current
@@ -8152,7 +8420,7 @@ products:
     gameSystems:
       - warhammer-40k
     faction: space-marines
-    gameSystemsBasis: classified
+    gameSystemsBasis: mapped
     settings:
       - warhammer-40k
     settingsBasis: derived
@@ -8170,8 +8438,12 @@ products:
     name: 'Space Marines: Indomitus Task Force / Indomitus-Einsatzverband'
     manufacturer: games-workshop
     sku: '137473'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - warhammer-40k
+    gameSystemsBasis: mapped
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
     category: miniatures
     categoryBasis: code
     status: current
@@ -8186,8 +8458,12 @@ products:
     name: 'Space Marines: Kommandoset (deutsch)'
     manufacturer: games-workshop
     sku: '136811'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - warhammer-40k
+    gameSystemsBasis: mapped
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
     category: game-accessory
     categoryBasis: code
     status: current
@@ -8204,8 +8480,12 @@ products:
     sku: NB2189
     ean: '5011921256419'
     eanConfidence: provisional
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - warhammer-40k
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
     category: miniatures
     categoryBasis: code
     status: current
@@ -8225,7 +8505,7 @@ products:
     gameSystems:
       - warhammer-40k
     faction: space-marines
-    gameSystemsBasis: classified
+    gameSystemsBasis: code
     settings:
       - warhammer-40k
     settingsBasis: derived
@@ -8243,8 +8523,12 @@ products:
     name: 'Space Marines: Vanguard Veteran Squad with Jump Packs'
     manufacturer: games-workshop
     sku: '136813'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - warhammer-40k
+    gameSystemsBasis: mapped
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
     category: miniatures
     categoryBasis: code
     status: current
@@ -8259,8 +8543,12 @@ products:
     name: 'Space Wolves: Champions of Fenris / Champions von Fenris'
     manufacturer: games-workshop
     sku: '137471'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - warhammer-40k
+    gameSystemsBasis: mapped
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
     category: miniatures
     categoryBasis: code
     status: current
@@ -8338,8 +8626,12 @@ products:
     name: 'Stormcast Eternals: Annihilation Host / Heer der Vernichtung'
     manufacturer: games-workshop
     sku: '137476'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - age-of-sigmar
+    gameSystemsBasis: mapped
+    settings:
+      - age-of-sigmar
+    settingsBasis: derived
     category: miniatures
     categoryBasis: code
     status: current
@@ -8359,7 +8651,7 @@ products:
     gameSystems:
       - age-of-sigmar
     faction: stormcast-eternals
-    gameSystemsBasis: classified
+    gameSystemsBasis: mapped
     settings:
       - age-of-sigmar
     settingsBasis: derived
@@ -8419,8 +8711,12 @@ products:
     name: 'Tau Empire: Farstalker Kinband'
     manufacturer: games-workshop
     sku: '136572'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - warhammer-40k
+    gameSystemsBasis: mapped
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
     category: miniatures
     categoryBasis: code
     status: current
@@ -8477,8 +8773,10 @@ products:
     name: 'Terras Zorn: The Scouring Buch 2 (deutsch)'
     manufacturer: games-workshop
     sku: '137435'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystemsBasis: setting
+    settings:
+      - warhammer-40k
+    settingsBasis: code
     category: book
     categoryBasis: mapped
     status: current
@@ -8495,8 +8793,10 @@ products:
     sku: BL3370
     ean: '9781836095378'
     eanConfidence: provisional
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystemsBasis: setting
+    settings:
+      - warhammer-40k
+    settingsBasis: code
     category: book
     categoryBasis: mapped
     status: current
@@ -8511,8 +8811,10 @@ products:
     name: 'The Horus Heresy Saga: Galaxy In Flames (Pb) (English)'
     manufacturer: games-workshop
     sku: '137432'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystemsBasis: setting
+    settings:
+      - warhammer-40k
+    settingsBasis: code
     category: book
     categoryBasis: mapped
     status: current
@@ -8527,8 +8829,10 @@ products:
     name: 'The Horus Heresy Saga: The Flight of the Eisenstein (Hb) (English)'
     manufacturer: games-workshop
     sku: '137423'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystemsBasis: setting
+    settings:
+      - warhammer-40k
+    settingsBasis: code
     category: book
     categoryBasis: mapped
     status: current
@@ -8611,8 +8915,10 @@ products:
     sku: BL3374
     ean: '9781836095576'
     eanConfidence: provisional
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystemsBasis: setting
+    settings:
+      - warhammer-40k
+    settingsBasis: code
     category: book
     categoryBasis: mapped
     status: current
@@ -8697,8 +9003,10 @@ products:
     sku: BL3367
     ean: '9781836095477'
     eanConfidence: provisional
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystemsBasis: setting
+    settings:
+      - warhammer-40k
+    settingsBasis: code
     category: book
     categoryBasis: mapped
     status: current
@@ -8768,8 +9076,12 @@ products:
     name: 'Tomb Kings of Khemri: Battle March Army / Gefechtsmarsch-Armee'
     manufacturer: games-workshop
     sku: '137830'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - the-old-world
+    gameSystemsBasis: mapped
+    settings:
+      - old-world
+    settingsBasis: derived
     category: miniatures
     categoryBasis: code
     packaging: set
@@ -8785,8 +9097,12 @@ products:
     name: 'Tomb Kings of Khemri: Dice Set'
     manufacturer: games-workshop
     sku: '137407'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - the-old-world
+    gameSystemsBasis: mapped
+    settings:
+      - old-world
+    settingsBasis: derived
     category: game-accessory
     categoryBasis: mapped
     status: current
@@ -8801,8 +9117,12 @@ products:
     name: 'Tomb Kings of Khemri: Host of Nehekhara Army Reinforcement Set'
     manufacturer: games-workshop
     sku: '137408'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - the-old-world
+    gameSystemsBasis: mapped
+    settings:
+      - old-world
+    settingsBasis: derived
     category: miniatures
     categoryBasis: code
     packaging: set
@@ -8818,8 +9138,12 @@ products:
     name: 'Tomb Kings of Khemri: Skeleton Archers / Skelettbogenschützen'
     manufacturer: games-workshop
     sku: '137827'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - the-old-world
+    gameSystemsBasis: mapped
+    settings:
+      - old-world
+    settingsBasis: derived
     category: miniatures
     categoryBasis: code
     status: current
@@ -8834,8 +9158,12 @@ products:
     name: 'Tomb Kings of Khemri: Skeleton Chariots / Skelettstreitwagen'
     manufacturer: games-workshop
     sku: '137829'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - the-old-world
+    gameSystemsBasis: mapped
+    settings:
+      - old-world
+    settingsBasis: derived
     category: miniatures
     categoryBasis: code
     status: current
@@ -8850,8 +9178,12 @@ products:
     name: 'Tomb Kings of Khemri: Skeleton Horsemen / Skelettreiter'
     manufacturer: games-workshop
     sku: '137828'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - the-old-world
+    gameSystemsBasis: mapped
+    settings:
+      - old-world
+    settingsBasis: derived
     category: miniatures
     categoryBasis: code
     status: current
@@ -8866,8 +9198,12 @@ products:
     name: 'Tomb Kings of Khemri: Skeleton Warriors / Skelettkrieger'
     manufacturer: games-workshop
     sku: '137826'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - the-old-world
+    gameSystemsBasis: mapped
+    settings:
+      - old-world
+    settingsBasis: derived
     category: miniatures
     categoryBasis: code
     status: current
@@ -8937,8 +9273,12 @@ products:
     name: 'Tyranids: Trygon / Morgon'
     manufacturer: games-workshop
     sku: '106436'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - warhammer-40k
+    gameSystemsBasis: mapped
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
     category: miniatures
     categoryBasis: code
     status: current
@@ -8953,8 +9293,12 @@ products:
     name: 'Tyranids: Tyrannocyte/Sporocyst & Mucolid Spore'
     manufacturer: games-workshop
     sku: '113688'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - warhammer-40k
+    gameSystemsBasis: mapped
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
     category: miniatures
     categoryBasis: code
     status: current
@@ -9011,8 +9355,12 @@ products:
     name: 'Underhive Journal: Escher: House of Blades (English)'
     manufacturer: games-workshop
     sku: '136749'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - necromunda
+    gameSystemsBasis: mapped
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
     category: book
     categoryBasis: code
     status: current
@@ -9027,8 +9375,12 @@ products:
     name: 'Underhive Journal: Goliath: House of Chains (English)'
     manufacturer: games-workshop
     sku: '136745'
-    gameSystemsBasis: unknown
-    settingsBasis: unknown
+    gameSystems:
+      - necromunda
+    gameSystemsBasis: mapped
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
     category: book
     categoryBasis: code
     status: current

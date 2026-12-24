@@ -31,3 +31,9 @@ clauses:
   - codeMatches: '^ST\d{4}$'
     category: hobby-auxiliary
     packaging: set
+
+  # Licensed paint sets, for the game printed on the box.
+  - nameMatches: '^INFINITY:'
+    gameSystems: [infinity]
+  - nameMatches: '^KINGS OF WAR\b'
+    gameSystems: [kings-of-war]

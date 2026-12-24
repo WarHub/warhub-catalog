@@ -700,7 +700,7 @@ products:
     eanConfidence: confirmed
     gameSystems:
       - warhammer-40k
-    gameSystemsBasis: code
+    gameSystemsBasis: mapped
     settings:
       - warhammer-40k
     settingsBasis: derived
@@ -723,8 +723,12 @@ products:
     sku: '126289'
     ean: '5011921196951'
     eanConfidence: provisional
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
+    gameSystems:
+      - warhammer-40k
+    gameSystemsBasis: code
+    settings:
+      - warhammer-40k
+    settingsBasis: derived
     category: paint-set
     categoryBasis: code
     packaging: set
@@ -772,7 +776,7 @@ products:
     eanConfidence: confirmed
     gameSystems:
       - age-of-sigmar
-    gameSystemsBasis: code
+    gameSystemsBasis: mapped
     settings:
       - age-of-sigmar
     settingsBasis: derived
@@ -858,7 +862,7 @@ products:
     eanConfidence: confirmed
     gameSystems:
       - age-of-sigmar
-    gameSystemsBasis: code
+    gameSystemsBasis: mapped
     settings:
       - age-of-sigmar
     settingsBasis: derived

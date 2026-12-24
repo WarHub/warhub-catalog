@@ -58,19 +58,7 @@ noneOf:
     blocks: [gameSystems]
     note: Black Library, setting is not the game
 
-  # SEGMENTS WHERE THE STATED EVIDENCE ITSELF SPLITS (Custodes, Knights, Titans, Chaos). These
-  # are the same shape as Forge World and not dual membership either: `3008/3043` grades
-  # horus-heresy 56 / warhammer-40k 21, `0108/0117` grades warhammer-40k 105 / horus-heresy 5 /
-  # other-games 3. Refusing 266 products removes the last 17 disagreements and is what takes the
-  # ladder to 99.89%.
-  - codeMatches: '^\d{4}30(08|43)\d{3}$'
-    blocks: [gameSystems]
-    note: mixed Horus Heresy / Warhammer 40,000 segment, 56 vs 21
-  - codeMatches: '^\d{2}12(01)99\d{3}$'
-    blocks: [gameSystems]
-    note: 40k plastic kits with a generic faction segment
-
-  # TWO VETOES THAT STOOD HERE ARE GONE, AND THE PARAGRAPH ABOVE IS WHY THEY WERE WRONG. It says
+  # TWO VETOES THAT STOOD HERE ARE GONE, AND THEIR REASON WAS WRONG. It said
   # these classes are heterogeneous rather than dual -- a real distinction, and the right call for
   # Forge World, whose 670 products split six ways. It is not the right call for these two, and
   # re-measuring them the way `gameSystems` being a LIST makes possible is what showed it.
@@ -456,6 +444,13 @@ clauses:
   # Fortress, Execution Force, Space Marine Adventures, Imperial Knights: Renegade. A catch-all
   # places a product in no game, so this clause supplies the universe the way a novel's does; all
   # 24 names read (2026-09-02).
+  - nameMatches: '\b(HORUS HERESY|THH) SAGA\b|\bHORUS HERESY: SAMMELBAND\b|\bTHE SCOURING\b(?! OF THE SHIRE)|^SIEGE OF TERRA\b|\bVON TERRA\b'
+    settings: [warhammer-40k]
+    note: >-
+      the novels a shop lists under its own code
+  - nameMatches: '\bSPACE MARINE HEROES\b|^WH HEROES\b.*\bSM\b'
+    settings: [warhammer-40k]
+    note: collectable figures, sold one to a box, for no game
   - codeMatches: '^\d{4}06\d{5}$'
     settings: [warhammer-40k]
 
@@ -489,6 +484,43 @@ clauses:
   # GW's own abbreviations on trade rows.
   - nameMatches: '\bKILL[ -]?TEAM\b|\bKILLZONE\b|\bK/T\b|\bK/TEAM\b'
     gameSystems: [kill-team]
+
+  # THE OTHER GAMES A NAME STATES, which is what reaches the listings that carry a shop's own code and
+  # the kits whose code block GW shares between two games: `07` holds Warhammer Quest beside
+  # Underworlds, `02` holds Warcry, `01` holds the first two Horus Heresy board games and `06`
+  # Blackstone Fortress. A novel is not reached: the veto on Black Library's codes stands above, and
+  # the shops' own codes are held off by the words a novel's listing carries.
+  - nameMatches: '\bWARCRY\b(?!.*(\((HB|PB)\)|\bANTHOLOGY\b))'
+    gameSystems: [warcry]
+  - nameMatches: '\bBLACKSTONE FORTRESS\b|\bB/S(TONE)? FORTRESS\b'
+    gameSystems: [blackstone-fortress]
+  - nameMatches: '\bWARHAMMER QUEST\b(?!.*\bBLACKSTONE\b)|\bWHQ\b|\bCURSED CITY\b|\bSILVER TOWER\b'
+    gameSystems: [warhammer-quest]
+  - nameMatches: '\bUNDERWORLDS\b|\bWHU\b'
+    gameSystems: [warhammer-underworlds]
+  - nameMatches: '\bHORUS HERESY\b(?! SAGA|: SAMMELBAND| BOOK ENDS)(?!.*\b(LEGIONS IMPERIALIS|TITANICUS|AERONAUTICA)\b)'
+    gameSystems: [horus-heresy]
+  - nameMatches: '\bLEGIONS IMPERIALIS\b'
+    gameSystems: [legions-imperialis]
+  - nameMatches: '\bADEPTUS TITANICUS\b'
+    gameSystems: [adeptus-titanicus]
+  - nameMatches: '\bAERONAUTICA IMPERIALIS\b'
+    gameSystems: [aeronautica-imperialis]
+  - nameMatches: '\bNECROMUNDA\b|\bUNDERHIVE JOURNAL\b'
+    gameSystems: [necromunda]
+  - nameMatches: '\bBLOOD BOWL\b'
+    gameSystems: [blood-bowl]
+  - nameMatches: '\bMIDDLE-EARTH\b|\bWAR IN ROHAN\b'
+    gameSystems: [middle-earth]
+  - nameMatches: '\bWARHAMMER: THE OLD WORLD\b|^(WARHAMMER )?(THE )?OLD WORLD\b(?! ALLIANCE|: THE RISE)|^TOMB KINGS OF KHEMRI:'
+    gameSystems: [the-old-world]
+  - nameMatches: '\bAGE OF SIGMAR\b(?!.*\b(WARCRY|UNDERWORLDS)\b)|\bBATTLETOME\b|^(KHAZALITE HOLDS|OGOR MAWTRIBES|SONS OF BEHEMAT|SKAVEN|NIGHTHAUNT|ORRUK WARCLANS|SLAVES TO DARKNESS|STORMCAST ETERNALS|BLADES OF KHORNE|MAGGOTKIN OF NURGLE|DISCIPLES OF TZEENTCH):|^WARHAMMER HEDONITES OF SLAANESH\b'
+    gameSystems: [age-of-sigmar]
+  - nameMatches: '\bWARHAMMER 40[,. ]?(K|000)\b(?!.*(\bKILL TEAM\b|\bKILLZONE\b))|\bCODEX\b(?!.*\bKILL TEAM\b)(?<!KILL TEAM CODEX)(?<!KILL TEAM: CODEX)|^(SPACE WOLVES|CHAOS SPACE MARINES|ORKS|TYRANIDS|TAU EMPIRE|ADEPTUS (CUSTODES|MECHANICUS)|CRAFTWORLDS):|^SPACE MARINES\b(?!.*\b(KILL TEAM|HORUS HERESY)\b)|^ELDAR (?!FLESH)'
+    gameSystems: [warhammer-40k]
+  # A DAEMON KIT SERVES TWO GAMES, and a shop stands it on the shelf of one. See the d78 `15` clause below.
+  - nameMatches: '^(?!WARCRY).*\bDAEMONS OF (KHORNE|NURGLE|SLAANESH|TZEENTCH)\b(?!.*\bSTARTER\b)|^SKARBRAND\b|^SKULLTAKER\b'
+    gameSystems: [age-of-sigmar, warhammer-40k]
 
   # A LEGION TRANSFER SHEET is Horus Heresy even though it sits in the 40k segment: d34 51 is the
   # transfer-sheet product type and the Legion sheets are period-specific.
@@ -581,6 +613,12 @@ clauses:
     gameSystems: [the-old-world]
   - codeMatches: '^\d{4}30\d{5}$'
     gameSystems: [horus-heresy]
+  # THE DAEMONS OF CHAOS stand in the segment that names no game, with their faction in d78, because
+  # one kit serves two games: GW's own store shelves 37 of them, all 37 under both Age of Sigmar and
+  # Warhammer 40,000 (2026-12-23). A codex or a battletome among them is claimed by its name above.
+  # The two left out, the Magister and Dexcessa, are Age of Sigmar's alone.
+  - codeMatches: '^\d{4}9915(?!057$|059$)\d{3}$'
+    gameSystems: [age-of-sigmar, warhammer-40k]
 
   # d56 06 IS A SEGMENT THIS TABLE NEVER MAPPED: 24 products, 18 with no game system at all --
   # Blackstone Fortress (12), Space Marine Adventures, `Assassinorum: Execution Force`,

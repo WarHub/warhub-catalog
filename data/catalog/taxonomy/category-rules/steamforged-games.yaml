@@ -23,3 +23,9 @@ clauses:
     note: a guild's team in resin
   - nameMatches: '\b(battlegroup box|core army starter)\b'
     category: miniatures
+
+  # The role-playing game of the Iron Kingdoms, and Guild Ball's tokens.
+  - nameMatches: '\bIRON KINGDOM''?S\b|\bSTRANGELIGHT\b'
+    gameSystems: [iron-kingdoms]
+  - nameMatches: '\bGUILD BALL\b'
+    gameSystems: [guild-ball]

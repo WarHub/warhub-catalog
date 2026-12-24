@@ -50,6 +50,10 @@ clauses:
   # Necromunda one. The game derives the setting.
   - codeMatches: '^(AG|GR|FB)\d{2}$'
     gameSystems: [gates-of-antares]
+  - nameMatches: '\bBOLT ACTION\b'
+    gameSystems: [bolt-action]
+  - nameMatches: '\bWATERLOO\b|\bFRENCH INDIAN WAR\b'
+    settings: [horse-and-musket]
 
   - codeMatches: '^(N0\d\d|ST\d\d|T\d{3}[A-Z]{0,2})$'
     category: terrain
