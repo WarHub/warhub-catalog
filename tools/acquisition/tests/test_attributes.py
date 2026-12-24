@@ -414,7 +414,7 @@ def test_a_stated_contents_array_is_never_overridden_by_prose() -> None:
     assert product.contentsFrom == "stated"
 
 
-def test_the_kept_lines_and_names_of_a_set_become_its_contents() -> None:
+def test_the_kept_lines_names_and_codes_of_a_set_become_its_contents() -> None:
     lines = resolve_attributes(
         "green-stuff-world/10115",
         [obs("mfr-gw:a", hints={"contentLines": ["Contains 6x 17ml.", "1x Forest Green", "1x MOSS GREEN 1848"]})],
@@ -426,7 +426,10 @@ def test_the_kept_lines_and_names_of_a_set_become_its_contents() -> None:
     names = resolve_attributes(
         "turbo-dork/TDK1", [obs("mfr-gw:a", hints={"contentNames": ["Electrum", "Gold Rush"]})], KINDS, NO_EAN, None)
     assert _printed(names) == ["Electrum", "Gold Rush"]
-    assert lines.contentsFrom == names.contentsFrom == "description"
+    codes = resolve_attributes(
+        "andrea-miniatures/PS-05", [obs("mfr-gw:a", hints={"contentCodes": ["XNAC-01", "XNAC-03"]})], KINDS, NO_EAN, None)
+    assert [item.model_dump(exclude_none=True) for item in codes.contents] == [{"code": "XNAC-01"}, {"code": "XNAC-03"}]
+    assert lines.contentsFrom == names.contentsFrom == codes.contentsFrom == "description"
 
 
 def test_a_description_stating_no_membership_leaves_contents_unset() -> None:

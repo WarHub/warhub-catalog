@@ -261,6 +261,7 @@ def resolve_attributes(
         ("description", contents_from_description(text)),
         ("description", contents_from_lines(_hint("contentLines"))),
         ("description", contents_from_names(_hint("contentNames"))),
+        ("description", [{"code": code} for code in _hint("contentCodes") or []]),
         ("sku", contents_from_case_sku(
             fields.get("sku") and str(fields["sku"]), fields.get("name") and str(fields["name"]))),
     ):

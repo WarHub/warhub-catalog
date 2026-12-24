@@ -107,6 +107,9 @@ public static class VolumeTable
         // Monument (Pro Acryl)
         new("monument-pro-acryl", null, 22, "dropper"),
 
+        // Andrea Color
+        new("andrea-color", ["Andrea Color"], 17, "dropper"),
+
         // Kimera Kolors
         new("kimera-kolors", null, 30, "dropper"),
 

@@ -19,6 +19,8 @@ public static class BrandRegistry
     {
         new("AK Interactive", "ak-interactive", "AK.md"),
         new("AK Real Color", "ak-real-color", "AKRC.md"),
+        // No Arcturus file: the maker's shop lists the whole range (data/paints/harvest).
+        new("Andrea Color", "andrea-color", ArcturusFile: null),
         new("Army Painter", "army-painter", "Army_Painter.md"),
         // A FORMER brand: GW relabelled its paints Warhammer Colour on 2026-03-06. The records keep
         // this slug and their ids -- they are the archive of what was sold under the old label --

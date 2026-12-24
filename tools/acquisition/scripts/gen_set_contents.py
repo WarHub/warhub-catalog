@@ -54,6 +54,7 @@ from warhub_acquisition.yamlio import dump_yaml  # noqa: E402
 # decided by the order. A manufacturer that states contents and has no entry is refused loudly, and
 # tests/test_set_contents.py fails on it.
 MANUFACTURER_BRANDS = {
+    "andrea-miniatures": ["andrea-color"],
     "reaper": ["reaper"],
     "hornby-hobbies": ["humbrol"],
     # AK Interactive's "Quick Gen" boxes, resold; some of Warlord's own rows carry an Army Painter code.

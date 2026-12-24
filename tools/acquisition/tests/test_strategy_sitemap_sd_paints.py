@@ -234,6 +234,35 @@ def test_a_shop_gives_its_own_pattern_for_a_products_address() -> None:
     assert "categorySlug" not in row.hints
 
 
+def test_a_shop_with_no_structured_data_is_read_by_the_descriptors_patterns() -> None:
+    """Andrea, 2026-12-24: the shelves' links stand in for a sitemap, and each field has a place on the page."""
+    pages = {
+        "/en/420/colours.html": '<a href="/en/420/colours/1267/gun-metal.html"><img></a> <a href="/en/contact.html">Contact</a>',
+        "/en/420/colours/1267/gun-metal.html":
+            '<h1 class="nombre">Gun &amp; Metal</h1><div class="referencia" style="x">XNAC-57</div>'
+            '<div class="texto-ficha">17 ml</div><input name="my-item-price" value="3.10" /><a href="/fotos/XNAC-57-01.jpg">',
+    }
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, text=pages[request.url.path])
+
+    result = sitemap_sd_paints_strategy(
+        descriptor(
+            sitemaps=[], listings=[f"{BASE}/en/420/colours.html"], urlInclude=None, currency="eur",
+            productUrl=r"/(?P<category>[^/]+)/(?P<id>\d+)/[^/]+\.html$",
+            page={
+                "name": '<h1 class="nombre">([^<]+)</h1>', "mpn": 'class="referencia"[^>]*>([^<]+)<',
+                "ml": r'texto-ficha">(\d+) ml', "price": r'my-item-price" value="([\d.]+)"', "imageUrl": 'href="(/fotos/[^"]+)"',
+            },
+        ),
+        PoliteClient(BASE, rps=1000, transport=httpx.MockTransport(handler), sleep=lambda _: None),
+        {}, context())
+    (row,) = result.observations
+    assert (row.name, row.sku, row.priceEur, row.hints["ml"]) == ("Gun & Metal", "XNAC-57", 3.1, 17)
+    assert row.imageUrl == f"{BASE}/fotos/XNAC-57-01.jpg" and row.hints["categorySlug"] == "colours"
+    assert result.full_sweep
+
+
 def test_parse_product_unit_availability_and_ml_helpers() -> None:
     parsed = _parse_product(load_fixture("gsw-product-1864.html"))
     assert parsed == {

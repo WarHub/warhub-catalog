@@ -1,6 +1,6 @@
 ## Acquisition health
 
-6 of 38 sources were not read by their latest run:
+6 of 39 sources were not read by their latest run:
 
 | source | status | run | why | recent runs |
 |---|---|---|---|---|
@@ -20,6 +20,7 @@
 | bdb-goupc | 2026-12-19 |  | 3 |  | ok 2 |  |
 | bdb-upcitemdb | 2026-12-19 |  | 0 |  | ok 2 |  |
 | mfr-ak-interactive | 2026-08-09 |  | 1253 |  | ok 1 |  |
+| mfr-andrea | 2026-12-24 | True | 106 | 0 | ok 1 | detail_fetch_errors=0, detail_not_found=0, detail_parse_misses=0, details_fetched=1, eans_found=0, fetched_listings=8, fetched_sitemaps=0, ml_parsed=61, prices_found=106, products_enumerated=106, sitemap_urls_filtered=330, sitemap_urls_total=330, skipped_non_product=224, skipped_unknown_vendor=0 |
 | mfr-armypainter | 2026-07-23 |  | 794 |  | ok 1 |  |
 | mfr-cmon | 2026-07-13 |  | 320 |  | ok 1 |  |
 | mfr-colour-forge | 2026-12-24 | True | 203 | 0 | ok 2 | detail_fetch_errors=0, details_fetched=0, details_throttled=0, excluded_keys=14, excluded_retracted=0, fetched_pages=4, gtins_found=0, pages_gone=0, products_seen=217, reported_total=217, skipped_unknown_vendor=0, unmapped_hints=416 |
