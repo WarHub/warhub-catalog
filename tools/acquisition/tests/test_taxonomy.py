@@ -36,6 +36,7 @@ def test_normalize_code_strips_and_matches(tmp_path: Path) -> None:
     taxonomy = make_taxonomy(tmp_path)
     assert taxonomy.normalize_code("games-workshop", "GWS99120110077") == "99120110077"
     assert taxonomy.normalize_code("games-workshop", "99120110077-EN") == "99120110077"
+    assert taxonomy.normalize_code("games-workshop", "GWS99120110077-DING") == "99120110077"
     assert taxonomy.normalize_code("games-workshop", "49-04") is None  # short code: not identity-grade
     assert taxonomy.normalize_code("wyrd-games", "wyr21331") == "WYR21331"
     assert taxonomy.normalize_code("games-workshop", None) is None

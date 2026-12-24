@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using WarHub.PaintCatalog.Tool.Models;
 
 namespace WarHub.PaintCatalog.Tool.Parsing;
@@ -6,7 +7,7 @@ namespace WarHub.PaintCatalog.Tool.Parsing;
 /// Parses Arcturus5404 markdown table files into Paint objects.
 /// Handles both 6-column (Name|Set|R|G|B|Hex) and 7-column (Name|Code|Set|R|G|B|Hex) formats.
 /// </summary>
-public static class MarkdownPaintParser
+public static partial class MarkdownPaintParser
 {
     /// <summary>
     /// Parses a markdown file content into a list of paints.
@@ -89,9 +90,9 @@ public static class MarkdownPaintParser
 
             int offset = hasCodeColumn ? 1 : 0;
 
-            string name = cells[0].Trim();
+            string name = OneLine(cells[0]);
             string? code = hasCodeColumn ? NormalizeCode(cells[1].Trim()) : null;
-            string set = cells[1 + offset].Trim();
+            string set = OneLine(cells[1 + offset]);
             string rStr = cells[2 + offset].Trim();
             string gStr = cells[3 + offset].Trim();
             string bStr = cells[4 + offset].Trim();
@@ -127,6 +128,12 @@ public static class MarkdownPaintParser
             return null;
         }
     }
+
+    // The archive doubles a space inside some names and in one range (`Warfront  Range`).
+    private static string OneLine(string cell) => Spaces().Replace(cell, " ").Trim();
+
+    [GeneratedRegex(@"\s+")]
+    private static partial Regex Spaces();
 
     private static string? NormalizeCode(string code)
     {

@@ -243,30 +243,6 @@ reassignManufacturer:
   'ret-tistaminis:warlord-games-mdf-terrain-ww2-normandy-wall-with-gate-high-prepainted': micro-art-studio  # H00134 Wall with Gate (high)
   'ret-tistaminis:warlord-games-mdf-terrain-ww2-normandy-wall-with-gate-low-prepainted': micro-art-studio  # H00133 Wall with Gate (low)
 
-  # --- WARGAMES ILLUSTRATED, AS A RETAILER SEES IT (11 rows, 2026-09-01) --------------------
-  # Same shape as the Micro Art Studio block above and the same three-way bar: Warlord's own
-  # store names the vendor `Wargames Illustrated` on these very issues, the article numbers are
-  # the magazine's own `WI4xx`, and the publisher is a magazine house rather than a games
-  # company. `ret-tistaminis` tags them `Warlord Games` / `Warlord-WEB`, which is where it
-  # bought them.
-  #
-  # WITHOUT THIS THEY WOULD SPLIT RATHER THAN MERGE. `WI432` is five characters and Warlord's
-  # `codePattern` needs six, so a row attributed to Warlord cannot carry a product code at all
-  # and founds a record under a slug of the shop's title. Until now they joined the right record
-  # by BARCODE -- and that barcode is an ISSN, which `ean.py` stopped believing in this same
-  # change because it is the same thirteen digits on every issue ever printed.
-  'ret-tistaminis:wargames-illustrated-august-2026-issue-464': wargames-illustrated  # WI464 Wargames Illustrated August 2026 Issue 464
-  'ret-tistaminis:wargames-illustrated-issue-448-april-2025': wargames-illustrated  # WI448 Wargames Illustrated Issue 448 - APRIL 2025
-  'ret-tistaminis:wargames-illustrated-issue-456-december-2025': wargames-illustrated  # WI456 Wargames Illustrated Issue 456 - December 20
-  'ret-tistaminis:wargames-illustrated-issue-458-febuary-2026': wargames-illustrated  # WI458 Wargames Illustrated Issue 458, Febuary 2026
-  'ret-tistaminis:wargames-illustrated-issue-460-april-2026': wargames-illustrated  # WI460 Wargames Illustrated Issue 460, April 2026
-  'ret-tistaminis:wargames-illustrated-septmeber-2025-issue-453': wargames-illustrated  # WI453 Wargames Illustrated Septmeber 2025, Issue 4
-  'ret-tistaminis:wargames-illustrated-wi425-may-edition': wargames-illustrated  # WI425 Wargames Illustrated WI425 May Edition New
-  'ret-tistaminis:wargames-illustrated-wi440-august-2024': wargames-illustrated  # WI440 Wargames Illustrated WI440 August 2024
-  'ret-tistaminis:wargames-illustrated-wi442-october-2024-edition': wargames-illustrated  # WI442 Wargames Illustrated WI442 October 2024 Edit
-  'ret-tistaminis:wargames-illustrated-wi445-january-edition': wargames-illustrated  # WI445 Wargames Illustrated WI445 January Edition
-  'ret-tistaminis:wargames-illustrated-wi446-february-2025-edition': wargames-illustrated  # WI446 Wargames Illustrated WI446 February 2025 Edi
-
   # --- PLAST CRAFT'S MALIFAUX TERRAIN, AS A RETAILER SEES IT (2 rows, 2026-12-21) ---------------
   # Same shape again: gamenerdz files both under Wyrd Games, whose store resells them. Wyrd's own
   # store names the vendor `Plastcraft` on the same two products, with the same barcodes, and

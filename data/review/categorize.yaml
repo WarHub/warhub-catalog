@@ -1,40 +1,40 @@
 summary:
-  products: 29898
-  undecided: 38
+  products: 29875
+  undecided: 28
   byBasis:
-    code: 10457
-    lexicon: 245
-    mapped: 17194
+    code: 10442
+    lexicon: 244
+    mapped: 17197
     override: 102
     paint-barcode: 380
     stated: 1482
-    unknown: 38
-  decidedThisRun: 28276
+    unknown: 28
+  decidedThisRun: 28263
   gameSystemsByBasis:
-    classified: 984
-    code: 5128
+    classified: 978
+    code: 5129
     mapped: 2988
-    not-applicable: 8477
+    not-applicable: 8484
     override: 112
     setting: 1179
     stated: 9409
-    unknown: 1621
+    unknown: 1596
   settingsByBasis:
     code: 1070
-    derived: 18616
+    derived: 18611
     mapped: 11
-    not-applicable: 8548
+    not-applicable: 8555
     override: 3
-    unknown: 1650
+    unknown: 1625
   rolesByBasis:
     code: 1079
     lexicon: 29
     mapped: 1502
-    none: 22600
+    none: 22567
     override: 64
     paint-archive: 3451
     stated: 131
-    unknown: 1042
+    unknown: 1052
 conflicts:
   - entity: ak-interactive/AK011
     type: paint-barcode-vs-taxonomy
@@ -156,6 +156,7 @@ deadClauses:
   - tamiya name~\bCLEANER\b
   - tamiya name~\bTEXTURE PAINT\b
   - turbo-dork code~^TDK0
+  - wargames-illustrated name~\bWargames Illustrated\b.*\b\d{3}$
   - warlord-games code~^11\d{7}$
   - warlord-games code~^21\d{7}$
 unmapped:
@@ -187,36 +188,16 @@ unmapped:
     - value: vendor=Guild Ball
       wouldDecide: 1
   mfr-warlord-store:
-    - value: tags=sale-birthday19
-      wouldDecide: 14
-    - value: tags=eu
-      wouldDecide: 13
-    - value: tags=us
-      wouldDecide: 13
-    - value: vendor=Warlord Games
-      wouldDecide: 13
-    - value: productType=Blood Red Skies
-      wouldDecide: 10
-    - value: tags=accessory
-      wouldDecide: 10
-    - value: tags=blood-red-skies
-      wouldDecide: 10
-    - value: tags=decals
-      wouldDecide: 10
-    - value: tags=sale-brs26
-      wouldDecide: 10
-    - value: tags=sale-nm26-4for3
-      wouldDecide: 10
-    - value: tags=under-10
-      wouldDecide: 10
-    - value: tags=0319
-      wouldDecide: 9
-    - value: tags=Luftwaffe
-      wouldDecide: 5
-    - value: tags=raf
-      wouldDecide: 5
     - value: tags=over-10
       wouldDecide: 4
+    - value: tags=sale-birthday19
+      wouldDecide: 4
+    - value: tags=eu
+      wouldDecide: 3
+    - value: tags=us
+      wouldDecide: 3
+    - value: vendor=Warlord Games
+      wouldDecide: 3
     - value: productType=Bundle
       wouldDecide: 2
     - value: tags=1225
@@ -228,8 +209,6 @@ unmapped:
     - value: productType=Gift Card
       wouldDecide: 1
     - value: productType=lights
-      wouldDecide: 1
-    - value: tags=0419
       wouldDecide: 1
     - value: tags=black-powder
       wouldDecide: 1

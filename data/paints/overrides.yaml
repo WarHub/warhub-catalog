@@ -980,7 +980,7 @@ aliases:
     # measured on the first attempt: +94 records, every varnish in the archive twice.
     Soil Works|Medium Wet||: Soil Works|Medium Wet||#FFFFFF
     Soil Works|Odorless Thinner||: Soil Works|Odorless Thinner||#DFDFDF
-    # Pairs with the `Titanium Gray|Warfront  Range` name override in this file's `scale75:` block,
+    # Pairs with the `Titanium Gray|Warfront Range` name override in this file's `scale75:` block,
     # which states the evidence. Name is half the identity key, so without this line the rename
     # SPLITS: the reconciler meets `...|titanium grey||#41342b`, has never seen it, mints a second
     # record with today's firstSeen and leaves the `Gray` one standing beside it forever.
@@ -998,7 +998,7 @@ aliases:
     # PaintCatalogApp.cs:490 (explicit entries are assigned first; the generated ones only `TryAdd`),
     # which is what we want -- that one would aim at this record's own hexless key, which no archive
     # record holds.
-    'Warfront  Range|Titanium Grey|SW-40|#41342B': 'Warfront  Range|Titanium Gray||#41342B'
+    'Warfront Range|Titanium Grey|SW-40|#41342B': 'Warfront Range|Titanium Gray||#41342B'
     # Names corrected 2026-12-23 (see the brand section).
     'Metal N Alchemy Range|Thrash Metal|SC-64|#544943': 'Metal N Alchemy Range|Trash Metal|SC-64|'
   reaper:
@@ -1359,14 +1359,14 @@ retract:
     - 'Real Colors - WWII|Green Fs 34258 10ml|RC233|#7F8159'
     - 'Real Colors - WWII|Grün – Green RAL 6007|RC049|#2A2B19'
     - 'Real Colors - WWII|Hellgrau – Light Grey RAL 7009 (interior Color)|RC054|#5D5A49'
-    - 'Real Colors - WWII|Ija  1 Hairyokushoku (grey-green) 10ml|RC328|#A4A788'
-    - 'Real Colors - WWII|Ija  21 Midori Iro (green) 10ml|RC331|#414E30'
-    - 'Real Colors - WWII|Ija  27 Ao Midori Iro (blue-green) 10ml|RC332|#1D3327'
-    - 'Real Colors - WWII|Ija  29 Ki Midori Iro (yellow-green) 10ml|RC333|#828B3C'
-    - 'Real Colors - WWII|Ija  3 Hairanshoku (grey Indigo) 10ml|RC329|#464C48'
-    - 'Real Colors - WWII|Ija  30 Karekusa Iro (dry Grass Colour) 10ml|RC334|#958247'
-    - 'Real Colors - WWII|Ija  31 Cha Kasshoku (tea Colour) 10ml|RC335|#694E39'
-    - 'Real Colors - WWII|Ija  7 Ohryuko Nana Go Shoku (olive Brown) 10ml|RC330|#56502E'
+    - 'Real Colors - WWII|Ija 1 Hairyokushoku (grey-green) 10ml|RC328|#A4A788'
+    - 'Real Colors - WWII|Ija 21 Midori Iro (green) 10ml|RC331|#414E30'
+    - 'Real Colors - WWII|Ija 27 Ao Midori Iro (blue-green) 10ml|RC332|#1D3327'
+    - 'Real Colors - WWII|Ija 29 Ki Midori Iro (yellow-green) 10ml|RC333|#828B3C'
+    - 'Real Colors - WWII|Ija 3 Hairanshoku (grey Indigo) 10ml|RC329|#464C48'
+    - 'Real Colors - WWII|Ija 30 Karekusa Iro (dry Grass Colour) 10ml|RC334|#958247'
+    - 'Real Colors - WWII|Ija 31 Cha Kasshoku (tea Colour) 10ml|RC335|#694E39'
+    - 'Real Colors - WWII|Ija 7 Ohryuko Nana Go Shoku (olive Brown) 10ml|RC330|#56502E'
     - 'Real Colors - WWII|Ijn D1 Deep Green Black 10ml|RC304|#133527'
     - 'Real Colors - WWII|Ijn D2 Green Black 10ml|RC305|#1A4F3D'
     - 'Real Colors - WWII|Ijn J3 Hai-iro (grey) 10ml|RC302|#BBBFB0'
@@ -1986,33 +1986,33 @@ retract:
     # by a letter or a word (`Dunkelbraun Brown`, `Rainy Gray`), so the shop's was minted beside it.
     # In each range every row left without a code met exactly one of the shop's, and the colours agree.
     # The maker's record stays: it has the code, the picture, the price and a colour off its chart.
-    - 'Warfront  Range|Dunkelbraun Brown||#413028'  # -> Dunkelbraun, SW-05
-    - 'Warfront  Range|Dunkelgelb Yellow||#CBB550'  # -> Dunkelgelb, SW-00
-    - 'Warfront  Range|Dunkelgrau Gray||#57585A'  # -> Dunkelgrau, SW-04
-    - 'Warfront  Range|Gelbraun Brown||#D5AC74'  # -> Gelbbraun, SW-06
-    - 'Warfront  Range|Graugrun Gray||#A08848'  # -> Graugrün, SW-07
-    - 'Warfront  Range|Ocean Gray||#556477'  # -> Ocean Grey, SW-49
-    - 'Warfront  Range|Olivegrun 44||#93A45D'  # -> Olivgrün 44, SW-26
-    - 'Warfront  Range|Olivegrun Green||#5A6432'  # -> Olivgrün, SW-01
-    - 'Warfront  Range|Rotbraun Primer Red||#925447'  # -> Rotbraun Primer, SW-03
-    - 'Warfront  Range|Rotbraun Red||#52341A'  # -> Rotbraun, SW-02
-    - 'Warfront  Range|Slate Gray||#372B15'  # -> Slate Grey, SW-42
-    - 'Warfront  Range|Smoke Gray||#886859'  # -> Smoke Grey, SW-41
-    - 'Warfront  Range|Ss Camo Dark Brown||#220B05'  # -> Camo Dark Brown, SW-18
-    - 'Warfront  Range|Ss Camo Dark Green||#2A331E'  # -> Camo Dark Green, SW-09
-    - 'Warfront  Range|SS Camo Golden Brown||#F0A001'  # -> Camo Golden Brown, SW-19
-    - 'Warfront  Range|Ss Camo Gray Brown||#6F4F36'  # -> Camo Grey Brown, SW-13
-    - 'Warfront  Range|Ss Camo Grey||#8F8063'  # -> Camo Grey, SW-16
-    - 'Warfront  Range|Ss Camo Highlights||#FAB861'  # -> Camo Highlights, SW-14
-    - 'Warfront  Range|Ss Camo Italian Green||#3F5232'  # -> Camo Italian Green, SW-20
-    - 'Warfront  Range|Ss Camo Light Green||#7E8126'  # -> Camo Light Green, SW-11
-    - 'Warfront  Range|Ss Camo Medium Brown||#825D31'  # -> Camo Medium Brown, SW-08
-    - 'Warfront  Range|Ss Camo Medium Green||#4D5025'  # -> Camo Medium Green, SW-10
-    - 'Warfront  Range|Ss Camo Ocher Brown||#CFAE5F'  # -> Camo Ochre Brown, SW-12
-    - 'Warfront  Range|Ss Camo Red Brown||#593A1B'  # -> Camo Red Brown, SW-17
-    - 'Warfront  Range|Ss Camo Top Lights||#FBC77E'  # -> Camo Top Lights, SW-22
-    - 'Warfront  Range|Ss Camo Top Shadows||#343428'  # -> Camo Top Shadows, SW-23
-    - 'Warfront  Range|Ss Camo Yellow Sand||#C0A56E'  # -> Camo Yellow Sand, SW-21
+    - 'Warfront Range|Dunkelbraun Brown||#413028'  # -> Dunkelbraun, SW-05
+    - 'Warfront Range|Dunkelgelb Yellow||#CBB550'  # -> Dunkelgelb, SW-00
+    - 'Warfront Range|Dunkelgrau Gray||#57585A'  # -> Dunkelgrau, SW-04
+    - 'Warfront Range|Gelbraun Brown||#D5AC74'  # -> Gelbbraun, SW-06
+    - 'Warfront Range|Graugrun Gray||#A08848'  # -> Graugrün, SW-07
+    - 'Warfront Range|Ocean Gray||#556477'  # -> Ocean Grey, SW-49
+    - 'Warfront Range|Olivegrun 44||#93A45D'  # -> Olivgrün 44, SW-26
+    - 'Warfront Range|Olivegrun Green||#5A6432'  # -> Olivgrün, SW-01
+    - 'Warfront Range|Rotbraun Primer Red||#925447'  # -> Rotbraun Primer, SW-03
+    - 'Warfront Range|Rotbraun Red||#52341A'  # -> Rotbraun, SW-02
+    - 'Warfront Range|Slate Gray||#372B15'  # -> Slate Grey, SW-42
+    - 'Warfront Range|Smoke Gray||#886859'  # -> Smoke Grey, SW-41
+    - 'Warfront Range|Ss Camo Dark Brown||#220B05'  # -> Camo Dark Brown, SW-18
+    - 'Warfront Range|Ss Camo Dark Green||#2A331E'  # -> Camo Dark Green, SW-09
+    - 'Warfront Range|SS Camo Golden Brown||#F0A001'  # -> Camo Golden Brown, SW-19
+    - 'Warfront Range|Ss Camo Gray Brown||#6F4F36'  # -> Camo Grey Brown, SW-13
+    - 'Warfront Range|Ss Camo Grey||#8F8063'  # -> Camo Grey, SW-16
+    - 'Warfront Range|Ss Camo Highlights||#FAB861'  # -> Camo Highlights, SW-14
+    - 'Warfront Range|Ss Camo Italian Green||#3F5232'  # -> Camo Italian Green, SW-20
+    - 'Warfront Range|Ss Camo Light Green||#7E8126'  # -> Camo Light Green, SW-11
+    - 'Warfront Range|Ss Camo Medium Brown||#825D31'  # -> Camo Medium Brown, SW-08
+    - 'Warfront Range|Ss Camo Medium Green||#4D5025'  # -> Camo Medium Green, SW-10
+    - 'Warfront Range|Ss Camo Ocher Brown||#CFAE5F'  # -> Camo Ochre Brown, SW-12
+    - 'Warfront Range|Ss Camo Red Brown||#593A1B'  # -> Camo Red Brown, SW-17
+    - 'Warfront Range|Ss Camo Top Lights||#FBC77E'  # -> Camo Top Lights, SW-22
+    - 'Warfront Range|Ss Camo Top Shadows||#343428'  # -> Camo Top Shadows, SW-23
+    - 'Warfront Range|Ss Camo Yellow Sand||#C0A56E'  # -> Camo Yellow Sand, SW-21
     - 'Scale Color Range|Anthartic Grey||#42424C'  # -> Anthracite Grey, SC-04
     - 'Scale Color Range|Artic Blue||#9FB3BC'  # -> Arctic Blue, SC-05
     - 'Scale Color Range|Brown Gray||#7B7170'  # -> Brown Grey, SC-59
@@ -3385,7 +3385,7 @@ scale75:
   # blank-filled.
   #
   # `bridge_scale75`'s docstring defers this, on the grounds that settling it would force SW-40 to
-  # "MINT `Titanium Grey|Warfront  Range` ... i.e. assert a new paint on the strength of one store
+  # "MINT `Titanium Grey|Warfront Range` ... i.e. assert a new paint on the strength of one store
   # collection tag". THAT PREMISE IS FALSE, and this override is the whole correction: Warfront
   # ALREADY HOLDS the record, under the American spelling. Nothing is minted and no range is
   # promoted -- one published name gains an `e`, both SKUs then match IN-SET, the two claims land
@@ -3406,7 +3406,7 @@ scale75:
   # `Gray` when the exact `{Name}|{Set}` lookup happens and its entry never lands. That costs
   # nothing today -- the record holds no imageUrl and no price to begin with -- but it is the
   # "opposite sides of the fence" trap, and it is why this is an override and not a bridge change.
-  'Titanium Gray|Warfront  Range':
+  'Titanium Gray|Warfront Range':
     name: Titanium Grey
 
   # --- names and colours, 2026-12-23: what the retracted twins knew, and one paint in two sizes ---

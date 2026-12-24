@@ -1443,13 +1443,13 @@ def bridge_turbodork() -> BrandHarvest:
     return out
 
 
-# scale75.com collection handle -> Arcturus set spelling ("Warfront  Range" really has two
-# spaces in the base data). Handles absent here (drop-paint, flow/floww, scalecolor-games,
-# prism sets) are ranges the catalog does not know yet -> candidates for a later promotion.
+# scale75.com collection handle -> the archive's name for the range. Handles absent here
+# (drop-paint, flow/floww, scalecolor-games, prism sets) are ranges the catalog does not know
+# yet -> candidates for a later promotion.
 SCALE75_SET_BY_COLLECTION = {
     "scalecolor-individual": "Scale Color Range",
     "artist-individuales": "Artist Range",
-    "warfront-individuales": "Warfront  Range",
+    "warfront-individuales": "Warfront Range",
     "fantasy-games-individuales": "Fantasy & Games Range",
     "instant-individuales": "Instant Colors Range",
     "metal-n-alchemy-individuales": "Metal N Alchemy Range",
@@ -1483,7 +1483,7 @@ def bridge_scale75() -> BrandHarvest:
     `Catalog.owner` returned None for both skus and neither could claim it.
 
     This docstring used to defer settling it on the grounds that SW-40 would then "fall to the
-    addition branch and MINT `Titanium Grey|Warfront  Range` ... i.e. assert a new paint on the
+    addition branch and MINT `Titanium Grey|Warfront Range` ... i.e. assert a new paint on the
     strength of one store collection tag". THAT WAS WRONG: Warfront already HELD the record, under
     the American spelling. The fix was one `name:` override (`Gray` -> `Grey`) plus its alias in
     data/paints/overrides.yaml, which states the evidence. Both skus then match IN-SET, the two

@@ -382,10 +382,14 @@ manufacturers:
     vendorNames: [Gripping Beast]
   - slug: wargames-illustrated
     name: Wargames Illustrated
-    # 20 products, `WI4xx`: single print issues of the monthly magazine, which Warlord's store
-    # files under the non-taxonomy product type `No Discount Codes`. A magazine issue is a `book`
-    # in this catalog's vocabulary and belongs to no game system.
+    # `WI4xx`: single print issues of the monthly magazine, which Warlord's store files under the
+    # non-taxonomy product type `No Discount Codes`. A magazine issue is a `book` in this catalog's
+    # vocabulary and belongs to no game system.
     codePattern: 'WI\d{3}'
+    codeRewrite:
+      - match: 'WGI(\d{3})'
+        replace: 'WI\1'
+        reason: tistaminis since issue 461, whose title gives the same number
     vendorNames: [Wargames Illustrated]
   # --- A brand Wyrd Games RESELLS on its own webstore ----------------------------------------------
   - slug: plast-craft-games
