@@ -254,6 +254,7 @@ SOURCE_PRICE_FIELD = {
     "mfr-colour-forge": "priceGbp",
     "mfr-greenstuffworld": "priceEur",
     "mfr-humbrol": "priceGbp",
+    "mfr-mission-models": "priceUsd",
     "mfr-monument": "priceUsd",
     "mfr-pegaso": "priceEur",
     "mfr-reaper": "priceUsd",
@@ -2990,6 +2991,47 @@ def bridge_kimera() -> BrandHarvest:
     return out
 
 
+# --- Mission Models -------------------------------------------------------------------------
+
+# "Mission Models RC - MMRC-003 Red", "Mission Models - MMA-002 Thinner / Airbrush Cleaner 2oz".
+MISSION_TITLE = re.compile(r"Mission Models(?: RC)? - (MM[A-Z]+-\d{3})\s+(.+?)(?:\s+(\d)oz)?")
+# The ranges the archive does not have. It files everything else under `Mission Models`.
+MISSION_NEW_RANGES = {"MMRC": "Mission Models RC", "MMA": "Mission Models Additives"}
+# The shop prints MMRC-018's barcode on this page too. The numbers run on, so it is 018's.
+MISSION_MISPRINTED = {"MMRC-037": "0855888007241"}
+
+
+def bridge_mission() -> BrandHarvest:
+    """Mission Models' own shop: a page for each pot, with the number the archive files it under."""
+    source = "mfr-mission-models"
+    catalog = Catalog("mission-models", BRANDS_DIR)
+    prior = previous_addition_codes("mission-models")
+    out = BrandHarvest(catalog)
+    for o in paint_rows("mfr-mission-models", out):
+        title = MISSION_TITLE.fullmatch(str(o["name"]).strip())
+        if not title or not str(o.get("sku") or "").endswith(title[1]):
+            out.refuse(o, source, "no paint")
+            continue
+        code, name, ounces = title.groups()
+        family = code.partition("-")[0]
+        pot = {"volumeMl": 30 * int(ounces or (2 if family == "MMRC" else 1))}
+        if pot["volumeMl"] > 30:
+            pot["container"] = "bottle"
+        if name.startswith("Color Change "):
+            pot |= {"type": "Colorshift", "metallic": True}
+        ean = o.get("ean") if o.get("ean") != MISSION_MISPRINTED.get(code) else None
+        facts = {"ean": ean, "imageUrl": o.get("imageUrl"), **pot, "sourceUrl": o.get("url"), "source": source}
+        key = catalog.match_code(code)
+        if key and code not in prior:
+            out.add_enrich(key, sku=code, **facts, **pinned_price(catalog, key, code, o, source))
+            continue
+        if ounces and family == "MMA" and name.startswith("Thinner"):
+            name = f"{name} {ounces} oz"  # sold in two sizes, each with a number
+        out.additions.append({"name": name, "set": MISSION_NEW_RANGES.get(family, "Mission Models"), "productCode": code,
+                              **{k: v for k, v in facts.items() if v}, **observed_price(o, source)})
+    return out
+
+
 def bridge_ammo() -> BrandHarvest:
     """AMMO by Mig: its shop refuses this bot, so stores' barcodes are all there is to add."""
     return BrandHarvest(Catalog("ammo-mig", BRANDS_DIR))
@@ -3013,6 +3055,7 @@ BRIDGES = {
     "p3": bridge_p3,
     "humbrol": bridge_humbrol,
     "kimera-kolors": bridge_kimera,
+    "mission-models": bridge_mission,
 }
 
 

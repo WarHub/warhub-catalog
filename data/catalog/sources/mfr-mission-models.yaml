@@ -1,0 +1,47 @@
+id: mfr-mission-models
+kind: manufacturer
+# Feeds the PAINT catalog: gen_paint_harvest.py projects these observations onto
+# data/paints/. Without this the product resolver publishes every paint a second time.
+catalog: paints
+makes: [mission-models]
+strategy: shopify-paints
+baseUrl: https://missionmodelsus.com
+scope:
+  # /cart.js says "USD" (2026-12-24).
+  currency: usd
+  # The shop also sells other makers' glue, tape, tools and kits.
+  vendors: [Mission Models]
+  includeTypes:
+    - Paint
+    - paint
+    - RC Paint
+    - Metallic
+    - Primer
+    - Weathering
+    - Clear Coat
+    - Polyurethane
+    - Thinner airbrush cleaner
+    - Paint Set
+    - ''  # the two bases for chrome, and what the crossover and the bridge sort out
+  sizes: true
+  # A set's page names its paints, a line each: "MMP-008 Graugrun Khakibrun RAL 7008".
+  contents: lines
+politeness:
+  rps: 0.4
+contract:
+  # 270 paints and 7 sets on 2026-12-24.
+  minCount: 235
+  maxDropPct: 30
+  requiredFieldRates:
+    name: 1.0
+    sku: 0.95
+crossoverToProducts:
+  reason: >
+    The shop files its boxed sets under the product type `Paint Set`, numbered `MMP Set-001`. Its colour
+    chart, which it files as a paint, is printed matter. Measured 2026-12-24 on all rows.
+  category: paint-set
+  anyOf:
+    - hintEquals: {productType: Paint Set}
+    - codeMatches: '^MIOMIX-'  # mixing cups
+      category: hobby-auxiliary
+      role: tool

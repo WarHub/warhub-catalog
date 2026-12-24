@@ -24,6 +24,7 @@ would have produced.
 """
 import json
 import re
+from collections import Counter
 from functools import cache
 from pathlib import Path
 
@@ -330,6 +331,8 @@ class TestTheGrossShippingWeightStaysOut:
         """
         grams = self._grams()
         assert grams, "no source carries a grams hint any more; this guard is now vacuous"
+        # Mission Models sells nothing that heavy: its one-ounce bottle (30 ml) weighs 57 g packed.
+        assert Counter(grams.pop("mfr-mission-models", [57])).most_common(1)[0][0] == 57
         for source, values in grams.items():
             assert max(values) > 1000, (
                 f"{source}'s grams hint no longer looks like a shipping weight (max "

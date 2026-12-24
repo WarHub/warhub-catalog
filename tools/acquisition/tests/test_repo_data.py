@@ -410,6 +410,9 @@ CROSSOVER_SOURCES_WITH_NO_NAME_CLAUSE = {
         "the maker's article number says what a row is: SET is in the title of 9 rows, a kit and five "
         "tools among them, and not in those of 11 of the 14 paint boxes (2026-12-23)"
     ),
+    "mfr-mission-models": (
+        "the shop files its 7 boxes under a product type of their own (2026-12-24)"
+    ),
     "mfr-pegaso": (
         "the maker's code says what a row is: a box of paints has a KM- or KMV- number, and SET is in the "
         "title of the brush sets too (2026-12-24)"
@@ -645,6 +648,7 @@ def test_no_crossed_set_also_reaches_the_paint_catalog() -> None:
         "mfr-armypainter": ("army-painter", lambda sku: sku),
         "mfr-greenstuffworld": ("green-stuff-world", lambda sku: sku),
         "mfr-humbrol": ("humbrol", lambda sku: sku),
+        "mfr-mission-models": ("mission-models", lambda sku: sku.removeprefix("MIO")),
         "mfr-monument": ("monument-pro-acryl", lambda sku: sku),
         "mfr-pegaso": ("kimera-kolors", lambda sku: sku),
         "mfr-reaper": ("reaper", lambda sku: sku.lstrip("0")),  # site zero-pads, the base does not

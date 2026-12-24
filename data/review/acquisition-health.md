@@ -1,6 +1,6 @@
 ## Acquisition health
 
-6 of 37 sources were not read by their latest run:
+6 of 38 sources were not read by their latest run:
 
 | source | status | run | why | recent runs |
 |---|---|---|---|---|
@@ -30,6 +30,7 @@
 | mfr-gw-webstore-paints | 2026-12-20 |  | 477 |  | ok 1 |  |
 | mfr-humbrol | 2026-12-23 | True | 515 | 0 | ok 1 | detail_fetch_errors=0, detail_not_found=0, detail_parse_misses=0, details_fetched=515, eans_found=0, fetched_sitemaps=1, ml_parsed=377, prices_found=515, products_enumerated=515, sitemap_urls_filtered=516, sitemap_urls_total=516, skipped_non_product=0, skipped_unknown_vendor=0 |
 | mfr-manticgames | 2026-12-24 | True | 2914 | 4 | ok 14 | detail_fetch_errors=2, details_fetched=38, details_throttled=0, excluded_keys=1, excluded_retracted=0, fetched_pages=31, gtins_found=2, pages_gone=3, products_seen=2915, reported_total=2915, skipped_unknown_vendor=0, unmapped_hints=4452 |
+| mfr-mission-models | 2026-12-24 | True | 280 | 0 | ok 1 | barcodes_found=271, detail_fetch_errors=0, details_fetched=280, enumeration_capped=0, enumeration_capped_by_400=0, fetched_pages=3, kept_paint_products=280, out_of_scope_vendor=48, products_seen=329, skipped_type=1, skipped_unknown_vendor=0 |
 | mfr-monument | 2026-12-23 |  | 255 |  | ok 1 |  |
 | mfr-mr-hobby | 2026-12-23 |  | 134 |  | ok 1 |  |
 | mfr-para-bellum | 2026-12-24 | True | 434 | 15 | ok 14 | detail_fetch_errors=0, details_fetched=0, details_throttled=0, fetched_pages=6, gtins_found=0, pages_gone=0, products_seen=434, reported_total=434, skipped_unknown_vendor=0, unmapped_hints=85 |

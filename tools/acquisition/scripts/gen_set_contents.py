@@ -65,6 +65,7 @@ MANUFACTURER_BRANDS = {
     "turbo-dork": ["turbo-dork"],
     "vallejo": ["vallejo"],
     "pegaso-models": ["kimera-kolors"],
+    "mission-models": ["mission-models"],
 }
 
 HEADER = """\
