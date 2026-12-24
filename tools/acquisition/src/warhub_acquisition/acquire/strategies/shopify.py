@@ -37,8 +37,19 @@ has dropped. Until 2026-12-23 it also waited for the queue to empty. A store tha
 detail pages never empties it, so no dropped product was ever marked: 353 of mfr-steamforged's 598
 rows and 248 of mfr-wyrd-store's 865 had left their store and were still published as current. A
 listed product whose vendor this source does not take is returned as `listed`, never as missed.
+
+`scope.manufacturer` names the maker of everything in a maker's own store that uses the vendor field
+for something else: TTCombat's holds the game or the scenery line.
+
+`scope.variants: true` reads a product sold in variants as its variants, each with its own number,
+barcode and picture: TTCombat sells the 62 miniatures of one gang as one product with a miniature to
+choose. Each is a row of its own, `<handle>?variant=<id>`, under both names, the product's and what is
+chosen. A product whose variants share one number stays one row.
+
+`scope.contents` with `scope.contentsOf` keeps what a boxed paint set holds (extract.py::box_contents).
 """
 from warhub_acquisition.acquire.client import FetchError, PoliteClient
+from warhub_acquisition.acquire.extract import box_contents
 from warhub_acquisition.acquire.runner import STRATEGIES, AcquireContext, StrategyResult
 from warhub_acquisition.models.descriptor import SourceDescriptor
 from warhub_acquisition.models.observation import Observation
@@ -175,9 +186,30 @@ def _apply_hints(product: dict, mapping: dict) -> tuple[dict[str, object], int]:
     return hints, unmapped
 
 
-def _extract_barcode(detail: dict) -> str | None:
-    """First non-empty variant barcode, digits-only after strip. Validation stays downstream."""
+def _variants(handle: str, product: dict) -> dict[str, dict]:
+    """The product as its variants, by `<handle>?variant=<id>`, or as itself when they are one article."""
+    variants = [v for v in product.get("variants") or [] if v.get("sku")]
+    if len({v["sku"] for v in variants}) < 2:
+        return {handle: product}
+    rows = [
+        {
+            **product,
+            "handle": f"{handle}?variant={v['id']}",
+            "title": f"{product['title']}: {v['title']}",
+            "variants": [v],
+            "images": [v["featured_image"]] if v.get("featured_image") else product.get("images"),
+        }
+        for v in variants
+    ]
+    return {row["handle"]: row for row in rows}
+
+
+def _extract_barcode(detail: dict, variant_id: str | None = None) -> str | None:
+    """First non-empty variant barcode, digits-only after strip, or that of the one variant asked for.
+    Validation stays downstream."""
     for variant in detail.get("variants") or []:
+        if variant_id and str(variant.get("id")) != variant_id:
+            continue
         barcode = variant.get("barcode") if isinstance(variant, dict) else None
         if barcode:
             digits = "".join(ch for ch in str(barcode) if ch.isdigit())
@@ -204,6 +236,7 @@ def _build_candidate(
         price_kwargs[_price_field(descriptor.scope.get("currency", "gbp"))] = price
 
     hints, unmapped = _apply_hints(product, mapping)
+    hints |= box_contents(descriptor, {"name": product["title"]}, product.get("body_html"))
 
     observation = Observation(
         key=f"{descriptor.id}:{handle}",
@@ -288,6 +321,9 @@ def shopify_strategy(
     if enumeration_capped:
         stats["enumeration_capped"] = 1
 
+    if descriptor.scope.get("variants"):
+        products = {key: row for handle, product in products.items() for key, row in _variants(handle, product).items()}
+
     stats["products_seen"] = len(products)
 
     # --- Attribute manufacturer, bucket into priority classes for the detail queue. ---
@@ -308,7 +344,7 @@ def shopify_strategy(
         if scope_vendors is not None and vendor not in scope_vendors:
             stats["out_of_scope_vendor"] += 1
             continue
-        manufacturer = context.taxonomy.manufacturer_for_vendor(vendor)
+        manufacturer = context.taxonomy.manufacturer_for_vendor(str(descriptor.scope.get("manufacturer") or vendor))
         if manufacturer is None:
             stats["skipped_unknown_vendor"] += 1
             continue
@@ -351,6 +387,7 @@ def shopify_strategy(
     }
 
     refreshed_this_run: set[str] = set()
+    details: dict[str, object] = {}  # the page of a product sold in variants is asked for once
     throttled = False
     for handle in to_fetch:
         if throttled:
@@ -360,9 +397,15 @@ def shopify_strategy(
                 new_updated_at[handle] = old_updated_at[handle]
             continue
         product = products[handle]
-        stats["details_fetched"] += 1
+        page, _, variant_id = handle.partition("?variant=")
         try:
-            detail = client.get_json(f"/products/{handle}.js")
+            if page not in details:
+                stats["details_fetched"] += 1
+                detail = client.get_json(f"/products/{page}.js")
+                if variant_id:
+                    details[page] = detail
+            else:
+                detail = details[page]
         except FetchError as error:
             stats["detail_fetch_errors"] += 1
             # A 429 gets here only after the client has waited as long as the store asked, or as
@@ -377,7 +420,7 @@ def shopify_strategy(
             continue
 
         bulk_updated_at = product.get("updated_at") or ""
-        barcode = _extract_barcode(detail if isinstance(detail, dict) else {})
+        barcode = _extract_barcode(detail if isinstance(detail, dict) else {}, variant_id)
         if barcode:
             stats["barcodes_found"] += 1
             new_updated_at[handle] = {"updatedAt": bulk_updated_at, "ean": barcode}

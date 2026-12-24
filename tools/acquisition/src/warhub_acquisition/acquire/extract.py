@@ -77,11 +77,18 @@ def box_contents(descriptor: SourceDescriptor, row: dict, description: str | Non
     or ends like a sentence or a heading.
 
     The rest of the description is the shop's advertising and is not kept. A row is a boxed paint set
-    when the source's `crossoverToProducts` says so.
+    when the source's `crossoverToProducts` says so, or, in a shop whose every row is a product, when its
+    name matches the regex `scope.contentsOf`.
     """
     style = descriptor.scope.get("contents")
-    rule = descriptor.crossoverToProducts
-    if not style or not description or rule is None or category_for(row, rule.model_dump()) != "paint-set":
+    if not style or not description:
+        return {}
+    boxes, rule = descriptor.scope.get("contentsOf"), descriptor.crossoverToProducts
+    if boxes:
+        is_box = re.search(str(boxes), str(row.get("name") or ""), re.I) is not None
+    else:
+        is_box = rule is not None and category_for(row, rule.model_dump()) == "paint-set"
+    if not is_box:
         return {}
     lines = (
         re.sub(r"\s+", " ", html.unescape(_MARKUP_RE.sub("", part))).strip() for part in _LINE_END_RE.split(description)

@@ -1,0 +1,189 @@
+source: mfr-ttcombat
+reason: >-
+  ttcombat.com is the maker's own shop. Its vendor field names the game or the scenery line and its
+  product type says what a thing is; the exceptions were found by reading every product that is neither
+  scenery nor a miniature, and every miniature whose tags or name say accessory, on 2026-12-24.
+
+clauses:
+  # --- games -------------------------------------------------------------------------------------
+  # Two scenery lines are made for a game: 85 of the 100 pages of Streets Of Venice name Carnevale, and
+  # 34 of the 41 of Sci-Fi X, in 10 mm, name Dropzone Commander.
+  - gameSystems: [dropfleet-commander]
+    nameMatches: '^Dropfleet Commander Gaming Mat\b'
+  - gameSystems: [carnevale]
+    hintEquals: {vendor: Carnevale}
+  - gameSystems: [carnevale]
+    hintEquals: {vendor: Streets Of Venice}
+  - gameSystems: [dropzone-commander]
+    nameMatches: '^Dropzone Commander Widgets Pack$|^Bioficer Dice$|^(PHR|Resistance|Scourge|Shaltari|UCM) Dice$'
+    note: on the Dropfleet shelf with Dropzone numbers (TTDZR, DZC)
+  - gameSystems: [dropfleet-commander]
+    hintEquals: {vendor: Dropfleet Commander}
+  - gameSystems: [dropzone-commander]
+    hintEquals: {vendor: Dropzone Commander}
+  - gameSystems: [dropzone-commander]
+    hintEquals: {vendor: Sci-Fi X}
+  - gameSystems: [half-tilt]
+    hintEquals: {vendor: Half Tilt}
+  - gameSystems: [relics]
+    hintEquals: {vendor: Relics}
+  - gameSystems: [rumbleslam]
+    hintEquals: {vendor: Rumbleslam}
+  - gameSystems: [space-swarm]
+    hintEquals: {vendor: Space Swarm}
+  # The rest of the scenery is for any game of its period or kind.
+  - settings: [world-war-two]
+    hintEquals: {vendor: World War}
+  - settings: [horse-and-musket]
+    hintEquals: {vendor: Wild West}
+  - settings: [horse-and-musket]
+    nameMatches: '^Western Accessories$'
+    note: on the shelf of last copies
+  - generic: true
+    hintEquals: {vendor: City Streets}
+  - generic: true
+    hintEquals: {vendor: Eastern Empires}
+  - generic: true
+    hintEquals: {vendor: Fantasy Realms}
+  - generic: true
+    hintEquals: {vendor: Industrial Hive}
+  - generic: true
+    hintEquals: {vendor: Landscaping Accessories}
+  - generic: true
+    hintEquals: {vendor: Sci-Fi Gothic}
+  - generic: true
+    hintEquals: {vendor: Sci-Fi Utopia}
+  - generic: true
+    hintEquals: {vendor: TTCombat}
+  - generic: true
+    hintEquals: {vendor: Hobby Accessories}
+
+  # --- factions, from the tags -------------------------------------------------------------------
+  - faction: bioficers
+    hintContainsAny: {tags: [Faction_Bioficers]}
+  - faction: britanan
+    hintContainsAny: {tags: [Races_Britanan]}
+  - faction: diamond-oasis
+    hintContainsAny: {tags: [Casinos_Diamond Oasis]}
+  - faction: doctors
+    hintContainsAny: {tags: [Faction_The Doctors]}
+  - faction: eightfold-syndicate
+    hintContainsAny: {tags: [Faction_Eightfold Syndicate]}
+  - faction: fauna
+    hintContainsAny: {tags: [Faction_Fauna]}
+  - faction: feral-den
+    hintContainsAny: {tags: [Casinos_The Feral Den]}
+  - faction: forest-soul
+    hintContainsAny: {tags: [Casinos_The Forest Soul]}
+  - faction: free-agents
+    hintContainsAny: {tags: [Casinos_Free Agents]}
+  - faction: gifted
+    hintContainsAny: {tags: [Faction_Gifted]}
+  - faction: gomorrah
+    hintContainsAny: {tags: [Casinos_Gomorrah]}
+  - faction: guild-of-venice
+    hintContainsAny: {tags: [Faction_The Guild]}
+  - faction: kaisers-palace
+    hintContainsAny: {tags: ['Casinos_Kaiser''s Palace']}
+  - faction: moote-carlo
+    hintContainsAny: {tags: [Casinos_Moote Carlo]}
+  - faction: orcnar
+    hintContainsAny: {tags: [Races_Orcnar]}
+  - faction: patricians
+    hintContainsAny: {tags: [Faction_Patricians]}
+  - faction: phr
+    hintContainsAny: {tags: [PHR]}
+  - faction: pieces-of-d8
+    hintContainsAny: {tags: [Casinos_Pieces of D8]}
+  - faction: rashaar
+    hintContainsAny: {tags: [Faction_Rashaar]}
+  - faction: resistance
+    hintContainsAny: {tags: [Faction_Resistance]}
+  - faction: ridend
+    hintContainsAny: {tags: [Races_Ridend]}
+  - faction: rolling-bones
+    hintContainsAny: {tags: [Casinos_Rolling Bones]}
+  - faction: scourge
+    hintContainsAny: {tags: [Faction_Scourge]}
+  - faction: shaltari
+    hintContainsAny: {tags: [Faction_Shaltari]}
+  - faction: strigoi
+    hintContainsAny: {tags: [Faction_Strigoi]}
+  - faction: the-keep
+    hintContainsAny: {tags: [Casinos_The Keep]}
+  - faction: the-mountain
+    hintContainsAny: {tags: [Casinos_The Mountain]}
+  - faction: ucm
+    hintContainsAny: {tags: [UCM]}
+  - faction: vatican
+    hintContainsAny: {tags: [Faction_The Vatican]}
+  # --- what a thing is ---------------------------------------------------------------------------
+  - category: game-accessory
+    nameMatches: '\bGaming Mat\b|\bMap Pack$|\b(Clean|Grassy) Ring$|\bCounters\b|\bDice( \(20\)|$)|\bD6 \(20\)$|^(Spindle )?Dice (Box|Tower|Tray)$|\bTape Measure$'
+    note: mats, printed maps, dice, tokens and what holds them
+  - category: game-accessory
+    hintEquals: {productType: Cards}
+    note: cards of the games, sleeves, a deck box, a card binder
+  - category: game-accessory
+    nameMatches: '^(Agenda|Item|Magic) Cards\b|^Carnevale Gaming Accessories$'
+  - category: hobby-auxiliary
+    role: basing
+    hintEquals: {productType: Bases}
+  - category: hobby-auxiliary
+    role: basing
+    nameMatches: '\bBase Pack$|\bCobblestone Bases$|^Large Flying Stands\b|^Cork Basing\b|\bWidgets Pack$'
+  - category: hobby-auxiliary
+    role: build
+    nameMatches: '^MDF Sealer\b|^Green Stuff\b|^Mini-Mould\b|^Neodymium Magnets\b|\b(Plastic Glue|Superglue)$|^Window Glass$|^Wire Mesh$'
+    note: the sealer goes on bare MDF before a primer and is not part of the paint range
+  - category: hobby-auxiliary
+    role: tool
+    nameMatches: '^Side Clippers$|\bHobby Knife$|\bCutting Mat$|^Paint Agitators$'
+  - category: hobby-auxiliary
+    role: tool
+    hintEquals: {productType: Paint Rack}
+  - category: hobby-auxiliary
+    role: applicator
+    hintEquals: {productType: Painting}
+    note: 20 brushes and the 2 brush sets of Duncan Rhodes
+  - category: paint-set
+    nameMatches: '\bPaint Set( Bundle)?$|^(Candy Coats|Washes|Metallics) Set$'
+  - category: paint
+    role: varnish
+    nameMatches: '\bVarnish( Spray)?$'
+  - category: paint
+    role: medium
+    nameMatches: '^(Thinning|Glaze) Medium$|^Airbrush (Thinner|Flow Improver)$'
+  - category: paint
+    role: cleaner
+    nameMatches: '^Airbrush Cleaner$'
+  - category: paint
+    role: primer
+    nameMatches: '\bSpray Primer$'
+  - category: paint
+    role: colour
+    hintEquals: {productType: Paint}
+  - category: book
+    hintEquals: {productType: Book}
+  - category: board-game
+    nameMatches: '^Space Swarm Core Game Set$'
+    note: a game of its own, spaceships cut from MDF
+  - category: terrain
+    nameMatches: '\bSpace Stations?\b|^Asteroid Pack\b|^Debris Field Pack\b|^City Dropsites$|^Hangar Feature$|^Features Pack$|\bGondola\b|^Venetian (Wells|Dockyard Accessories)$|^(Venetian Carriage|Corpse Carts and Piles|Chummage''s Kitchen|Executioner''s Scatter|Floating Debris)\b|^(TLC Dosh|TLC Furniture|Tables, Ladders, Chests)$|^Tomb World (Monuments|Pillars)$|^Bolstered (Drop|Machinery|Munitions)'
+    note: scenery cast in resin, which the shop files as miniatures
+  - category: terrain
+    hintEquals: {productType: Scenery}
+  - category: terrain
+    hintEquals: {vendor: TTCombat}
+    note: seven castle and tournament buildings on the toys shelf
+  - category: terrain
+    nameMatches: '^Fantasy Keep$'
+    note: the one product without a type
+  - category: miniatures
+    hintEquals: {productType: Miniature}
+  - category: miniatures
+    packaging: set
+    nameMatches: '\b2-Player Starter Box$|^Half Tilt Core Set$|: Operation Artemis$|^PHR Frontier Walkers$|^Gifted Commedia'
+    note: the two-player boxes of the games, and two boxes of figures on the games shelf
+  - category: miniatures
+    hintEquals: {vendor: Half Tilt}

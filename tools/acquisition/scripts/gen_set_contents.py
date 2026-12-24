@@ -68,6 +68,7 @@ MANUFACTURER_BRANDS = {
     "vallejo": ["vallejo"],
     "pegaso-models": ["kimera-kolors"],
     "mission-models": ["mission-models"],
+    "ttcombat": ["ttcombat"],
 }
 
 HEADER = """\

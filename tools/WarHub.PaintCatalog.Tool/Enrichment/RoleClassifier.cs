@@ -120,6 +120,7 @@ public static partial class RoleClassifier
         // Its thinner is sold as a cleaner too, and its page says how much of it to mix into the paint.
         "mission-models" => set == "Mission Models Primer" ? Primer : name.StartsWith("Thinner ", StringComparison.Ordinal) ? Medium : null,
         "monument-pro-acryl" => ClassifyMonument(set, name),
+        "ttcombat" => set == "Spray Primers" && !name.EndsWith(" Varnish", StringComparison.Ordinal) ? Primer : null,
         "mr-hobby" => ClassifyMrHobby(set, name),
         // Lacquer has the colours of real primers, zinc chromate among them, five clear coats, and a powder
         // stirred into a paint to make it matt.

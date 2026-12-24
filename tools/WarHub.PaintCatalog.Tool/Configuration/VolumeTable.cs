@@ -181,6 +181,10 @@ public static class VolumeTable
         // The Colour Forge, whose every can says 500 ml
         new("colour-forge", null, 500, "spray"),
 
+        // TTCombat, as its pages say; the three auxiliaries in 95 ml come from the harvest
+        new("ttcombat", ["Spray Primers"], 500, "spray"),
+        new("ttcombat", null, 17, "dropper"),
+
         // Two Thin Coats
         new("two-thin-coats", null, 15, "dropper"),
 

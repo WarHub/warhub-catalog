@@ -1282,3 +1282,26 @@ mr-paint:
         region: { x0: 0.1, y0: 0.12, x1: 0.9, y1: 0.68 } }
     - { id: card-aqua-primer, type: item-image, useCatalogImages: true, set: Aqua Primer, rejectBackdrop: false, maxSpread: 255,
         region: { x0: 0.1, y0: 0.12, x1: 0.9, y1: 0.68 } }
+ttcombat:
+  # Beside each pot stands a die in the paint's flat colour. The pot is no measure of it: its lower band is
+  # 49 darker over the 144 colours, and the Candy Coats are drawn in another colour altogether. A metallic's
+  # die is a sheen from dark to bright, and this is halfway. White is as white as the paper.
+  rps: 1
+  charts:
+    - &die
+      id: die-paints
+      type: item-image
+      useCatalogImages: true
+      set: Paints
+      rejectBackdrop: false
+      region: { x0: 0.80, y0: 0.53, x1: 0.87, y1: 0.63 }
+    - { <<: *die, id: die-washes, set: Washes }
+    - { <<: *die, id: die-candy-coats, set: Candy Coats }
+    - { <<: *die, id: die-effects, set: Effect Paints, maxSpread: 80 }
+    - { <<: *die, id: die-metallics, set: Metallics, maxSpread: 200 }
+    # A can stands before a cloud of its paint.
+    - <<: *die
+      id: cloud-sprays
+      set: Spray Primers
+      skipCodes: [TTAP-005]
+      region: { x0: 0.29, y0: 0.25, x1: 0.35, y1: 0.42 }

@@ -24,6 +24,9 @@ ranges:
     - nameMatches: '\bVelvet\b'
       order: [Velvet Inks, Velvet Light Blender]
     - order: [Kimera Kolors Pure Pigments, Kimera Kolors Expansion Set 1, Kimera Kolors Expansion Set 2]
+  ttcombat:
+    # Nine paints share their name with a spray can, and a box of bottles holds no can.
+    - order: [Paints, Auxiliaries]
 
 # What a manufacturer misprinted in its OWN list: {product id: {printed code or name: real code}}, or the
 # paint's name where the maker gives it no code.
@@ -153,3 +156,10 @@ setRefs:
   pegaso-models/KMV-S03:
     Deep Turquoise: Turquoise Deep
     Phtalo Green: Phthalo Green
+  # TTCombat's pages list a set's paints by name, two of them misspelt and one with its range (2026-12-24).
+  ttcombat/TTPX001:
+    Gunmetal (Metallic): Gunmetal
+  ttcombat/TTPX006:
+    Adniralty Grey: Admiralty Grey
+  ttcombat/TTPX008:
+    Putrid Pus Green: Putrid Green Pus

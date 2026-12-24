@@ -1,6 +1,6 @@
 ## Acquisition health
 
-6 of 40 sources were not read by their latest run:
+6 of 41 sources were not read by their latest run:
 
 | source | status | run | why | recent runs |
 |---|---|---|---|---|
@@ -41,6 +41,7 @@
 | mfr-scale75 | 2026-12-23 |  | 556 |  | ok 1 |  |
 | mfr-tamiya | 2026-12-23 |  | 663 |  | ok 1 |  |
 | mfr-trans-atlantis | 2026-12-23 |  | 180 |  | ok 1 |  |
+| mfr-ttcombat | 2026-12-24 | True | 2318 | 0 | ok 1 | barcodes_found=0, detail_fetch_errors=0, details_fetched=0, details_throttled=0, enumeration_capped=0, enumeration_capped_by_400=0, excluded_keys=1, excluded_retracted=0, fetched_pages=9, out_of_scope_vendor=0, products_seen=2319, skipped_unknown_vendor=0, unmapped_hints=4594 |
 | mfr-turbodork | 2026-12-23 | True | 421 | 0 | ok 1 | barcodes_found=39, detail_fetch_errors=0, details_fetched=40, enumeration_capped=0, enumeration_capped_by_400=0, fetched_pages=3, kept_paint_products=421, out_of_scope_vendor=8, products_seen=442, skipped_type=13, skipped_unknown_vendor=0 |
 | mfr-vallejo | 2026-07-23 |  | 1194 |  | ok 1 |  |
 | mfr-vallejo-shop | 2026-12-23 | True | 2317 | 0 | ok 1 | barcodes_found=0, collections_enumerated=31, detail_fetch_errors=0, details_fetched=0, enumeration_capped=0, enumeration_capped_by_400=0, fetched_pages=73, kept_paint_products=2317, out_of_scope_vendor=0, products_seen=2317, skipped_type=0, skipped_unknown_vendor=0 |

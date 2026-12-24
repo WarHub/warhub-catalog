@@ -174,6 +174,13 @@ public static partial class RangeTypes
 
         // Every Turbo Dork colour is a metallic. The maker's own product type tells the ones that
         // shift colour (the harvest carries it).
+        ("ttcombat", "Metallic", ["Metallics"]),
+        ("ttcombat", "Spray", ["Spray Primers"]),
+        ("ttcombat", "Standard", ["Paints"]),
+        ("ttcombat", "Technical", ["Auxiliaries", "Effect Paints"]),
+        ("ttcombat", "Transparent", ["Candy Coats"]),
+        ("ttcombat", "Wash", ["Washes"]),
+
         ("turbo-dork", "Metallic", ["Turbo Dork"]),
 
         ("two-thin-coats", "Standard", ["Acrylic", "Dark Arts"]),

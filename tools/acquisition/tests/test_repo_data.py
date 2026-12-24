@@ -160,6 +160,8 @@ _STORE_TEST_ARTIFACT = re.compile(
     r"^test\b|\btest (product|item|sku|bundle)\b|^do not (buy|order|purchase)\b|^(dummy|placeholder)\b",
     re.IGNORECASE,
 )
+# TTCombat's radio dish on Test Hill, an MDF kit with a barcode of its own (5060880914113) and a ruined twin.
+_NAMED_TEST = {"ttcombat/TTSCW-SFG-148"}
 
 
 def test_no_published_product_looks_like_a_store_test_artifact() -> None:
@@ -184,7 +186,7 @@ def test_no_published_product_looks_like_a_store_test_artifact() -> None:
     for path in sorted((REPO_DATA / "catalog" / "products").glob("*.yaml")):
         for product in (read_yaml(path) or {}).get("products") or []:
             name = product.get("name") or ""
-            if _STORE_TEST_ARTIFACT.search(name):
+            if _STORE_TEST_ARTIFACT.search(name) and product.get("id") not in _NAMED_TEST:
                 offenders.append(f"{product.get('id')} ({name!r}) in {path.name}")
 
     assert not offenders, (
