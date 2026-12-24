@@ -8,18 +8,20 @@ baseUrl: https://monumenthobbies.com
 scope:
   # Store default currency confirmed live 2026-07-23 via /cart.js -> "USD".
   currency: usd
-  # monumenthobbies.com is multi-vendor (Tri Art, Mesko Pinsel, Printify merch, ...): only
-  # Monument's own products are in scope for the paint harvest.
-  vendors: [Monument Hobbies]
+  # monumenthobbies.com is multi-vendor (Mesko Pinsel, Printify merch, ...): only Monument's own
+  # products are in scope for the paint harvest. Tri Art is the firm that fills two of its ranges, and
+  # the shop names it as the vendor of those (22 Expert Acrylics and 9 weathering pigments, all titled
+  # and labelled as Monument's, 2026-12-23). It sells nothing else of Tri Art's.
+  vendors: [Monument Hobbies, Tri Art]
+  manufacturer: Monument Hobbies
   # Live probe 2026-07-23: 333 products; paint-relevant types below (179 Paint Singles,
   # 21 Paint Sets, 5 Paint Mediums, 10 Primers, 4 Spray Paints). Sets kept as evidence
   # (set EANs are real retail EANs); the harvest bridge projects singles only.
   includeTypes: [Paint Singles, Paint Sets, Paint Mediums, Primers, Spray Paints]
+  # The pigments and one paint set have no product type; nor have 27 busts, cards and patches.
+  includeTags: [weathering pigments, Paint Sets]
+  sizes: true
 politeness:
-  # Same Shopify bot management as mfr-armypainter: bot-token UA gets a persistent 429 on
-  # /products.json (live matrix 2026-07-23: bot UA 429, browser UA 200). One-off snapshot
-  # source; pacing unchanged.
-  uaProfile: browser
   rps: 0.5
 budget:
   pagesPerRun: 40
@@ -44,7 +46,9 @@ crossoverToProducts:
     All 21 need the widened `(MPA|AMP|MEA)-[A-Z0-9-]+` codePattern in
     data/catalog/taxonomy/manufacturers.yaml -- the old `MPA-[A-Z0-9]+` cannot match the
     second hyphen in MPA-SET-ACON, and codes 0 of 21 without it.
+    BUNDLE is in this source's list alone (2026-12-23): its box of the eight weathering pigments
+    carries the word, no product type and none of the others.
   category: paint-set
   anyOf:
     - hintEquals: {productType: Paint Sets}
-    - nameMatches: '\b(SET|COLLECTION|FULL RANGE|BRIEFCASE|WOODEN BOX)\b'
+    - nameMatches: '\b(SET|COLLECTION|FULL RANGE|BRIEFCASE|WOODEN BOX|BUNDLE)\b'

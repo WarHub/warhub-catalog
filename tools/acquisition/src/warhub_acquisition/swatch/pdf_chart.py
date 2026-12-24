@@ -80,6 +80,9 @@ class Swatch:
     label_x0: float
     label_top: float
     crop_box_px: tuple[int, int, int, int] = field(default=(0, 0, 0, 0))
+    # (position 0..1 from the left, hex) for a chip the maker draws as a run of tones. `hex` is then
+    # the middle one.
+    stops: tuple[tuple[float, str], ...] = ()
 
 
 def _median_rgb(pixels: list[tuple[int, int, int]]) -> tuple[int, int, int]:

@@ -151,16 +151,48 @@ def test_army_painter_singles_and_the_rest(evidence) -> None:
 # --- Monument Hobbies and Turbo Dork ----------------------------------------------------------
 
 
-def test_monument_primers_mediums_and_cans(evidence) -> None:
+def test_monument_ranges(evidence) -> None:
     evidence("mfr-monument",
-             {"name": "PRO Acryl PRIME 002 - Black", "sku": "MPAP-002", "hints": {"productType": "Primers"}},
-             {"name": "PRO Acryl Matte Varnish", "sku": "MPAM-002", "hints": {"productType": "Paint Mediums"}},
-             {"name": "PRO Acryl Spray - Matte Black Primer", "sku": "MPAR-P02", "hints": {"productType": "Spray Paints"}})
+             {"name": "Pro Acryl PRIME 029 - Taupe", "sku": "MPAP-029", "hints": {"productType": "Primers", "sizes": ["120 ml"]}},
+             {"name": "Pro Acryl Matte Varnish", "sku": "MPAM-002", "hints": {"productType": "Paint Mediums", "sizes": ["120 ml"]}},
+             {"name": "PRO Acryl Spray - Matte Grey Primer", "sku": "MPAR-003", "hints": {"productType": "Spray Paints", "sizes": ["500 ml"]}},
+             {"name": "PRO Acryl 1-Step 524 - Dark Golden Brown", "sku": "MPA-524", "hints": {"productType": "Paint Singles"}},
+             {"name": "Expert Acrylics 013 - Payne's Grey", "sku": "MEA-013", "hints": {"productType": "Paint Singles", "sizes": ["30 ml"]}},
+             {"name": "PRO Acryl Weathering Pigments 01 - Titanium White", "sku": "MWP-01", "hints": {"sizes": ["37 ml"]}})
     assert _added(harvest.bridge_monument()) == [
-        ("MPAP-002", "PRIME Black", "Monument Pro Acrylic Primer", 120, "bottle"),
+        ("MPAP-029", "PRIME Taupe", "Monument Pro Acrylic Primer", 120, "bottle"),
         ("MPAM-002", "Matte Varnish", "Pro Acryl Mediums", 120, "bottle"),
-        ("MPAR-P02", "Matte Black Primer", "Pro Acryl Spray", 500, "spray"),
+        ("MPAR-003", "Matte Grey Primer", "Pro Acryl Spray", 500, "spray"),
+        ("MPA-524", "Dark Golden Brown", "Pro Acryl 1-Step", None, None),
+        ("MEA-013", "Payne's Grey", "Pro Acryl Expert Acrylics", 30, "tube"),
+        ("MWP-01", "Titanium White", "Pro Acryl Weathering Pigments", 37, "bottle"),
     ]
+
+
+# --- what a shop stops listing ------------------------------------------------------------------
+
+
+def test_a_paint_the_makers_shop_dropped_is_suspected_discontinued(evidence) -> None:
+    """Reaper lists a whole line on one page, so the page alone says nothing about one paint."""
+    line = {"url": "core-colors", "hints": {"category": "paint", "line": "Master Series Paints Core Colors"}}
+    evidence("mfr-reaper", {**line, "name": "Rose Gold", "sku": "09337", "missStreak": 1},
+             {**line, "name": "Black Indigo", "sku": "09328", "missStreak": 0})
+    out = harvest.bridge_reaper().to_yaml()
+    assert {a["productCode"]: a.get("status") for a in out["additions"]} == {"9337": "suspected-discontinued", "9328": None}
+
+
+def test_a_renamed_page_is_no_second_paint(evidence) -> None:
+    single = {"sku": "MPA-S12", "hints": {"productType": "Paint Singles"}}
+    evidence("mfr-monument", {**single, "name": "Ninjon - Red Grey", "missStreak": 1}, {**single, "name": "Signature - Red Grey", "missStreak": 0})
+    out = harvest.bridge_monument().to_yaml()
+    assert [(a["name"], a["sourceUrl"], a.get("status")) for a in out["additions"]] == [("Red Grey", "u1", None)]
+    assert [(c["url"], c["reason"]) for c in out["candidates"]] == [("u0", "old page of a product the shop lists at another address")]
+
+
+def test_a_sku_cut_from_its_barcode_is_read_as_the_code_it_stands_for(evidence) -> None:
+    evidence("mfr-turbodork", {"name": "Draconic Tonic", "sku": "5085781246_1", "ean": "850085781246",
+                               "hints": {"productType": "TurboShift"}})
+    assert [a["productCode"] for a in harvest.bridge_turbodork().additions] == ["TDK011246_1"]
 
 
 def test_turbo_dork_cases_are_no_paints_and_its_medium_is_two(evidence) -> None:

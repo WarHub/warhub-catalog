@@ -7,8 +7,12 @@ pending_details) -- specialized for paint catalogs:
 
 - scope.includeTypes: product_type allow-list applied at harvest time (exact match, "" allowed
   -- some Army Painter paint ranges ship untyped). Omitted = every product observed.
+- scope.includeTags: a product carrying one of these tags is kept whatever its product_type. For an
+  untyped range in a store whose other untyped products are not paint.
 - scope.vendors: optional exact vendor allow-list applied BEFORE taxonomy attribution
-  (monumenthobbies.com carries Tri Art / Mesko Pinsel / ... third-party stock).
+  (monumenthobbies.com carries Mesko Pinsel / Printify / ... third-party stock).
+- scope.manufacturer: the maker of everything the vendor allow-list lets in, where the store files some
+  of its own range under the firm that fills it (Monument's Expert Acrylics: Tri Art).
 - scope.collections: optional list of collection handles. When present, enumeration walks
   /collections/{handle}/products.json (each paginated to an empty page, in descriptor order)
   INSTEAD of the store-wide /products.json; absent, behavior is exactly the store-wide
@@ -241,6 +245,7 @@ def shopify_paints_strategy(
 
     # --- Filter to paint-relevant products, attribute manufacturer, bucket detail queue. ---
     include_types = descriptor.scope.get("includeTypes")
+    include_tags = set(descriptor.scope.get("includeTags") or [])
     scope_vendors = descriptor.scope.get("vendors")
     skip_details = bool(descriptor.scope.get("skipDetails"))
 
@@ -254,11 +259,12 @@ def shopify_paints_strategy(
         if scope_vendors is not None and vendor not in scope_vendors:
             stats["out_of_scope_vendor"] += 1
             continue
-        manufacturer = context.taxonomy.manufacturer_for_vendor(vendor)
+        manufacturer = context.taxonomy.manufacturer_for_vendor(str(descriptor.scope.get("manufacturer") or vendor))
         if manufacturer is None:
             stats["skipped_unknown_vendor"] += 1
             continue
-        if include_types is not None and (product.get("product_type") or "") not in include_types:
+        typed = include_types is None or (product.get("product_type") or "") in include_types
+        if not typed and not include_tags.intersection(product.get("tags") or []):
             stats["skipped_type"] += 1
             continue
         manufacturer_by_handle[handle] = manufacturer

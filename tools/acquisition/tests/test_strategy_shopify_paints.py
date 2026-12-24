@@ -97,6 +97,34 @@ def run_tap(budget: int | None = None, cursor: dict | None = None, calls: list[s
     return shopify_paints_strategy(tap_descriptor(), client, cursor or {}, context(budget))
 
 
+def test_a_shop_may_file_its_own_range_under_the_firm_that_fills_it() -> None:
+    """Monument's shop: the Expert Acrylics' vendor is Tri Art, and the pigments have no product type."""
+    from warhub_acquisition.acquire.client import PoliteClient
+
+    def product(handle: str, vendor: str, kind: str, tags: list[str]) -> dict:
+        return {"handle": handle, "title": handle, "vendor": vendor, "product_type": kind, "tags": tags,
+                "updated_at": "2026-12-23", "variants": [{"sku": handle, "price": "7.00"}], "images": []}
+
+    products = [
+        product("own", "Monument Hobbies", "Paint Singles", []),
+        product("filled-by-tri-art", "Tri Art", "Paint Singles", []),
+        product("untyped-pigment", "Tri Art", "", ["weathering pigments"]),
+        product("untyped-bust", "Monument Hobbies", "", ["Miniatures"]),
+        product("another-makers", "Mesko Pinsel", "Paint Singles", ["weathering pigments"]),
+    ]
+    transport = httpx.MockTransport(lambda request: httpx.Response(
+        200, json={"products": products if request.url.params.get("page") == "1" else []}))
+    descriptor = monument_descriptor()
+    descriptor = descriptor.model_copy(update={"scope": {
+        **descriptor.scope, "vendors": ["Monument Hobbies", "Tri Art"], "manufacturer": "Monument Hobbies",
+        "includeTags": ["weathering pigments"], "skipDetails": True}})
+    client = PoliteClient(descriptor.baseUrl, transport=transport, sleep=lambda s: None)
+    result = shopify_paints_strategy(descriptor, client, {}, context())
+    assert {o.key.split(":")[1]: o.manufacturer for o in result.observations} == {
+        "own": "monument-hobbies", "filled-by-tri-art": "monument-hobbies", "untyped-pigment": "monument-hobbies"}
+    assert (result.stats["out_of_scope_vendor"], result.stats["skipped_type"]) == (1, 1)
+
+
 def test_strategy_is_registered() -> None:
     assert STRATEGIES["shopify-paints"] is shopify_paints_strategy
 

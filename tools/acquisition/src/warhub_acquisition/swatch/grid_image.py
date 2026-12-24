@@ -77,23 +77,28 @@ class GridSpec:
     # What the cells print where they print names and no codes, in reading order. Each stands in for
     # the code, and the caller joins it on the name.
     names: tuple[str, ...] = ()
+    # The codes themselves in reading order, for a chart whose codes do not run in sequence.
+    codes: tuple[str, ...] = ()
     max_count: int | None = None
     skip_cells: frozenset[int] = frozenset()
     sample: CellSample = CellSample()
     set_name: str | None = None  # optional: restrict catalog matching to this set
+    # How many tones to read from left to right where the chart draws each paint as a run of them.
+    gradient_stops: int = 0
 
 
 def iter_cells(spec: GridSpec) -> Iterator[tuple[int, int, int, str]]:
     """Yield (grid_position, row, col, code) for every code-bearing cell, reading order."""
     emitted = 0
-    count = len(spec.names) if spec.names else spec.max_count
+    listed = spec.names or spec.codes
+    count = len(listed) if listed else spec.max_count
     for position in range(spec.cols * spec.rows):
         if count is not None and emitted >= count:
             return
         if position in spec.skip_cells:
             continue
         row, col = divmod(position, spec.cols)
-        code = spec.names[emitted] if spec.names else f"{spec.code_prefix}{spec.code_start + emitted:0{spec.code_pad}d}"
+        code = listed[emitted] if listed else f"{spec.code_prefix}{spec.code_start + emitted:0{spec.code_pad}d}"
         yield position, row, col, code
         emitted += 1
 
@@ -137,6 +142,13 @@ def extract_grid(image, spec: GridSpec) -> list[Swatch]:
 
         pixels = list(image.crop(sample_box).get_flattened_data())
         rgb = _median_rgb(pixels)
+        stops: list[tuple[float, str]] = []
+        for i in range(spec.gradient_stops):
+            left, right = (
+                round(sample_box[0] + (sample_box[2] - sample_box[0]) * n / spec.gradient_stops) for n in (i, i + 1)
+            )
+            tone = image.crop((left, sample_box[1], right, sample_box[3])).get_flattened_data()
+            stops.append((round((i + 0.5) / spec.gradient_stops, 3), _rgb_hex(_median_rgb(list(tone)))))
         spread = _channel_spread(pixels)
         swatches.append(
             Swatch(
@@ -144,7 +156,9 @@ def extract_grid(image, spec: GridSpec) -> list[Swatch]:
                 page=0,
                 hex=_rgb_hex(rgb),
                 rgb=rgb,
-                confidence="high" if spread < 18.0 else "medium",  # same bar as pdf_chart
+                # Same bar as pdf_chart. A run of tones is spread on purpose.
+                confidence="high" if stops or spread < 18.0 else "medium",
+                stops=tuple(stops),
                 label_x0=x0,
                 label_top=y0,
                 crop_box_px=cell_box,

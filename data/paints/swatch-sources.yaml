@@ -7,9 +7,10 @@
 # - type: grid-image -- raster chart image: grid geometry in pixels (origin + cell pitch +
 #   cols/rows), the sequential code spec the cells spell out (prefix/start/pad, maxCount
 #   stops before logo-covered or unprinted trailing cells, skipCells punches mid-grid
-#   holes), and the per-cell sampling sub-region as cell fractions (dodges the printed
-#   code/name text). A chart that prints names and no codes lists them in `names` instead, in
-#   reading order, and needs `set`.
+#   holes; or prefix/list where the codes do not run in sequence), and the per-cell sampling
+#   sub-region as cell fractions (dodges the printed code/name text). A chart that prints names and no codes lists them in `names` instead, in
+#   reading order, and needs `set`. Where each cell is a run of tones instead of one colour,
+#   `gradientStops` says how many to read from left to right, and the paint gets them as its gradient.
 # - type: pdf-cells -- a PDF drawn as a table of cells: the chip's size in points, and the label is
 #   what is printed to its left. `barePrefix` names the pages that print bare numbers,
 #   and `badge` the colour of the NEW badge that covers a corner of some chips.
@@ -235,10 +236,103 @@ vallejo:
       useCatalogImages: true
       set: Weathering FX
       region: { x0: 0.03, y0: 0.22, x1: 0.30, y1: 0.42 }
-# --- Store product-image calibrations (agent-calibrated 2026-07-24; monument withheld:
-# render shading darkens all samples ~15%% -- hue-correct but below the accuracy bar,
-# see docs/research design doc wave notes). Per-set verdicts + unusable-form reasons
-# live as comments in the per-entry blocks of the calibration report (PR).
+monument-pro-acryl:
+  # The maker's own swatch list, from its colour chart page (monumenthobbies.com/pages/color-brochure).
+  # Each paint is a flat disc 104 px wide, read at its top edge, above the name and the big letter that
+  # marks a metallic, wash, primer or transparent. The page also offers the list as a PDF in CMYK; the
+  # picture is the maker's own conversion of it. The bottle pictures are shaded renders and are not used.
+  # Codes are spelled as the archive has them: the number on the bottle for the older ranges, the shop's
+  # for those it added.
+  charts:
+    - id: swatch-list-standard
+      type: grid-image
+      url: &monument https://monumenthobbies.com/cdn/shop/files/Swatch-List.png
+      grid: { originX: 18.7, originY: 89, cellWidth: 117.45, cellHeight: 121.8, cols: 9, rows: 7 }
+      codes:
+        prefix: ''
+        list: ['001', '002', '003', '004', '005', '006', '007', '008', '009', '010', '011', '012', '013',
+               '014', '015', '016', '017', '018', '019', '020', '021', '022', '023', '024', '034', '035',
+               '036', '037', '038', '039', '040', '041', '042', '043', '044', '045', '054', '055', '056',
+               '057', '058', '059', '060', '061', '062', '063', '065', '066', '067', '068', '069', '070',
+               '071', '072', '073', '074', '075']
+      sample: &disc-top { x0: 0.34, y0: 0.04, x1: 0.544, y1: 0.11 }
+    - id: swatch-list-metallic
+      type: grid-image
+      url: *monument
+      grid: { originX: 18.7, originY: 1022, cellWidth: 117.45, cellHeight: 121.8, cols: 9, rows: 1 }
+      codes: { prefix: '', start: 25, pad: 3, maxCount: 9 }
+      sample: *disc-top
+    - id: swatch-list-transparent
+      type: grid-image
+      url: *monument
+      grid: { originX: 18.7, originY: 1226, cellWidth: 117.45, cellHeight: 121.8, cols: 9, rows: 1 }
+      codes: { prefix: '', list: ['046', '047', '048', '049', '050', '051', '052', '053', '064'] }
+      sample: *disc-top
+    - id: swatch-list-signature
+      type: grid-image
+      url: *monument
+      grid: { originX: 18.7, originY: 1426, cellWidth: 117.45, cellHeight: 121.8, cols: 9, rows: 5 }
+      codes:
+        prefix: ''
+        list: ['S01', 'S02', 'S03', 'S04', 'S05', 'S06', 'S07', 'S08', 'S09', 'S10', 'S11',
+               'S12', 'S13', 'S14', 'S15', 'S16', 'S17', 'S18', 'S19', 'S20', 'S21', 'S22',
+               'S23', 'S24', 'S25', 'S26', 'S27', 'S28', 'S29', 'S30', 'S31', 'S32', 'S33',
+               'S34', 'S35', 'S36', 'S37', 'S38', 'S39', 'S40', 'S41', 'S42', 'MPA-S49']
+      sample: *disc-top
+    - id: swatch-list-amp
+      type: grid-image
+      url: *monument
+      grid: { originX: 20.4, originY: 2116, cellWidth: 117.4, cellHeight: 123, cols: 9, rows: 2 }
+      codes:
+        prefix: AMP-
+        list: ['002', '004', '005', '006', '007', '008', '009', '011', '012',
+               '013', '017', '018', '020', '021', '022', '010', '023', '024']
+      sample: *disc-top
+    - id: swatch-list-fluorescent
+      type: grid-image
+      url: *monument
+      grid: { originX: 18.7, originY: 2442, cellWidth: 117.45, cellHeight: 121.8, cols: 6, rows: 1 }
+      codes: { prefix: F, start: 1, pad: 2, maxCount: 6 }
+      sample: *disc-top
+    - id: swatch-list-expert
+      type: grid-image
+      url: *monument
+      grid: { originX: 18.5, originY: 2645, cellWidth: 117.57, cellHeight: 123, cols: 9, rows: 3 }
+      codes: { prefix: MEA-, start: 1, pad: 3, maxCount: 22 }
+      sample: *disc-top
+    # A 1-Step paint runs from a light tone to a dark one over a bright primer, and its disc is drawn as
+    # that run. It is read across the disc just above the name; the paint's own colour is the middle.
+    - id: swatch-list-1-step
+      type: grid-image
+      url: *monument
+      grid: { originX: 18.2, originY: 3094, cellWidth: 117.65, cellHeight: 125.7, cols: 9, rows: 4 }
+      codes:
+        prefix: MPA-
+        list: ['507', '506', '505', '504', '503', '502', '501', '500', '508',
+               '509', '510', '511', '512', '513', '514', '515', '516', '517',
+               '518', '519', '520', '521', '522', '523', '524', '525', '526',
+               '527', '528', '529', '530', '531', '532', '533', '534', '535']
+      gradientStops: 5
+      sample: { x0: 0.153, y0: 0.111, x1: 0.731, y1: 0.167 }
+    - id: swatch-list-primer
+      type: grid-image
+      url: *monument
+      grid: { originX: 18.5, originY: 3660, cellWidth: 117.3, cellHeight: 121.8, cols: 8, rows: 1 }
+      codes: { prefix: '', list: [002P, 003P, 005P, 007P, 011P, MPAP-019, MPAP-023, MPAP-029] }
+      sample: *disc-top
+    - id: swatch-list-wash
+      type: grid-image
+      url: *monument
+      grid: { originX: 18.5, originY: 3864, cellWidth: 117.45, cellHeight: 121.8, cols: 3, rows: 1 }
+      codes: { prefix: '', start: 200, pad: 3, maxCount: 3 }
+      sample: *disc-top
+    - id: swatch-list-pigment
+      type: grid-image
+      url: *monument
+      grid: { originX: 18.5, originY: 4269, cellWidth: 117.57, cellHeight: 121.8, cols: 8, rows: 1 }
+      codes: { prefix: MWP-, start: 1, pad: 2, maxCount: 8 }
+      sample: *disc-top
+# --- Store product-image calibrations (agent-calibrated 2026-07-24).
 tamiya:
   # The maker's lists draw every paint of a colour range as a flat hexagon, the same one for every size
   # the colour is sold in. They are where the archive's own Tamiya colours came from (2026-12-23: median

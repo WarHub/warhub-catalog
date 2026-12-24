@@ -50,11 +50,6 @@ scope:
   # ~600 requests per run to learn nothing.
   skipDetails: true
 politeness:
-  # Same Shopify bot management posture as mfr-armypainter/mfr-monument: bot-token UAs draw
-  # persistent 429s on /products.json bursts (recon 2026-07-24); browser UA 200s. uaProfile
-  # swaps the identification string only; pacing stays 0.5 rps, runs are one-off snapshots
-  # (~35 requests total for the scoped collections).
-  uaProfile: browser
   rps: 0.5
 contract:
   # Evidence-based floor (~85% of observed): the 2026-07-24 snapshot observed 562 unique

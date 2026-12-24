@@ -35,6 +35,7 @@ public class FinishClassifierTests
     [InlineData("Steel Legion Drab")]
     [InlineData("Red Iron Oxide")]
     [InlineData("Heavy Titanium White")]
+    [InlineData("Unbleached Titanium")]
     [InlineData("Copper Verdigris")]
     [InlineData("NMM Gold Base")]
     [InlineData("Gloss Black Base for Chrome")]

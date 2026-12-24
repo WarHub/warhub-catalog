@@ -552,8 +552,16 @@ manufacturers:
     #
     # `MPAM`, `MPAP` and `MPAR` are its mediums, its airbrush and brush-on primers, and its spray cans
     # (its own shop, 19 products on 2026-12-23).
-    codePattern: '(MPA[A-Z]?|AMP|MEA)-[A-Z0-9-]+'
+    # `MWP` are its weathering pigments.
+    codePattern: '(MPA[A-Z]?|AMP|MEA|MWP)-[A-Z0-9-]+'
     codeStrip: [MMH-]
+    codeRewrite:
+      - match: 'MEA-(\d{2})'
+        replace: 'MEA-0\1'
+        reason: Radaddel writes the Expert Acrylics with two digits, Monument's own shop with three (16 rows on 2026-12-23)
+      - match: 'AMP-SET-00(\d)'
+        replace: 'AMP-SET-\1'
+        reason: Radaddel writes the two AMP Colors sets with three digits, Monument's own shop with one
     # UPC-12 655368409059 observed live on monumenthobbies.com variant barcode
     # (Pro Acryl 1-Step 501) -> EAN-13 zero-padded prefix.
     gs1Prefixes: ['0655368']

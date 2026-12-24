@@ -398,6 +398,10 @@ CROSSOVER_NAME_CLAUSE_DIVERGES: dict[str, str] = {
         "(9 rows), and COLLECTION, the one shared word it does print beside SET, is on two bundles "
         "of the shop's own that `noneOf` keeps out"
     ),
+    "mfr-monument": (
+        "2026-12-23, 256 rows: BUNDLE is on one row, the box of all eight weathering pigments (MWP-Set), "
+        "which the shop files under no product type; the shop's other bundles are no paint and not read"
+    ),
 }
 CROSSOVER_SOURCES_WITH_NO_NAME_CLAUSE = {
     # A declaring source may legitimately have no name clause at all. Listed so that SILENTLY

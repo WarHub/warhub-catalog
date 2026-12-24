@@ -209,7 +209,8 @@ match a name the record has had, plus `adopt:` and `retract:`.
 - **Status:** a paint outside the GW brands is `current` unless its harvest or `overrides.yaml` says
   otherwise. A maker's list (`lists/<slug>.yaml`) can say that the maker withdrew a range or replaced
   a paint by another (`discontinued`, with `supersededBy` where there is a successor), or that the
-  maker lists it nowhere and says nothing (`suspected-discontinued`).
+  maker lists it nowhere and says nothing (`suspected-discontinued`). The same goes for a paint whose
+  page the maker's shop has dropped since it was last read.
 - **Barcode spelling:** 13 digits, as in the product catalog, so that a pot found in one is found in
   the other: a 12-digit UPC-A is written behind a zero. The 8 digits of an EAN-8 stay 8.
 - **Overrides:** manual corrections in `overrides.yaml`

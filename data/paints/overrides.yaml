@@ -1125,6 +1125,28 @@ aliases:
     Monument Pro Signature Series|AdeptiCon Spray-Team Drab Brown|S40|#4E3E28: Monument Pro Acrylic Primer|AdeptiCon Spray-Team Drab Brown|S40|#4E3E28
     Monument Pro Signature Series|AdeptiCon Spray-Team Bright Shadow Flesh|S41|#F79B7D: Monument Pro Acrylic Primer|AdeptiCon Spray-Team Bright Shadow Flesh|S41|#F79B7D
     Monument Pro Signature Series|AdeptiCon Spray-Team Magnesium|S42|#463D2F: Monument Pro Acrylic Primer|AdeptiCon Spray-Team Magnesium|S42|#463D2F
+    # ... and the 21 colours read from the maker's swatch list.
+    Monument Pro Acrylic Paints|Copper|027|#925C38: Monument Pro Acrylic Paints|Copper|027|#AE7849
+    Monument Pro Acrylic Paints|Bronze|032|#5E4936: Monument Pro Acrylic Paints|Bronze|032|#78685B
+    Monument Pro Acrylic Paints|Transparent Green|048|#154C36: Monument Pro Acrylic Paints|Transparent Green|048|#082930
+    Monument Pro Acrylic Paints|Transparent Yellow|049|#9E9933: Monument Pro Acrylic Paints|Transparent Yellow|049|#E6B802
+    Monument Pro Acrylic Paints|Transparent Orange|050|#A67332: Monument Pro Acrylic Paints|Transparent Orange|050|#A22207
+    Monument Pro Acrylic Paints|Transparent Purple|051|#392A53: Monument Pro Acrylic Paints|Transparent Purple|051|#16172B
+    Monument Pro Acrylic Paints|Turquoise|054|#15A2B4: Monument Pro Acrylic Paints|Turquoise|054|#75F1F1
+    Monument Pro Acrylic Paints|Grey Blue|055|#7FA2C0: Monument Pro Acrylic Paints|Grey Blue|055|#BCE3F2
+    Monument Pro Acrylic Paints|Blue Black|056|#40474F: Monument Pro Acrylic Paints|Blue Black|056|#517283
+    Monument Pro Acrylic Paints|Black Green|057|#38413C: Monument Pro Acrylic Paints|Black Green|057|#3F5F50
+    Monument Pro Acrylic Paints|Bright Pale Green|058|#BCDECE: Monument Pro Acrylic Paints|Bright Pale Green|058|#D8F4E8
+    Monument Pro Acrylic Paints|Burnt Sienna|059|#753323: Monument Pro Acrylic Paints|Burnt Sienna|059|#AD4E32
+    Monument Pro Acrylic Paints|Pale Yellow|060|#FDF2B0: Monument Pro Acrylic Paints|Pale Yellow|060|#E8E7D2
+    Monument Pro Acrylic Paints|Dark Golden Brown|062|#5F481C: Monument Pro Acrylic Paints|Dark Golden Brown|062|#A58F56
+    Monument Pro Acrylic Paints|Faded Plum|063|#A18CB7: Monument Pro Acrylic Paints|Faded Plum|063|#C8B5D5
+    Monument Pro Acrylic Paints|Transparent White|064|#D3CFD0: Monument Pro Acrylic Paints|Transparent White|064|#F5F5F5
+    Monument Pro Signature Series|Vince Venturella Dark Yellow Green|S06|#55593E: Monument Pro Signature Series|Vince Venturella Dark Yellow Green|S06|#6A7546
+    Monument Pro Signature Series|Ninjon Red Grey|S12|#725E60: Monument Pro Signature Series|Ninjon Red Grey|S12|#837876
+    Monument Pro Signature Series|Flameon Dark Green Brown|S25|#403020: Monument Pro Signature Series|Flameon Dark Green Brown|S25|#614529
+    Monument Pro Signature Series|Flameon Dark Orange Brown|S26|#61462B: Monument Pro Signature Series|Flameon Dark Orange Brown|S26|#8D5C25
+    Monument Pro Signature Series|Flameon Orange Brown|S27|#8E5C27: Monument Pro Signature Series|Flameon Orange Brown|S27|#805F3E
   mission-models:
     # Paired with the `colourless: true` assertions in this brand's section below. Clearing a
     # stand-in hex MOVES the identity (`set|name|productCode|hex`), so without these the
@@ -2928,6 +2950,53 @@ monument-pro-acryl:
     set: Monument Pro Signature Series
   AdeptiCon Spray-Team Magnesium|Monument Pro Acrylic Primer:
     set: Monument Pro Signature Series
+  # --- colours that were another paint's, or no paint's (2026-12-23) ---
+  # From the maker's swatch list (swatch-sources.yaml). Its colour replaces the archive's only where
+  # the flat colour printed on the bottle's own label says the same: 20 paints whose label is nearer
+  # to the list by 8 or more in Lab. Arcturus also gives Flameon's S25, S26 and S27 the colours of
+  # the paint after each, which leaves S27 and S28 alike.
+  Copper|Monument Pro Acrylic Paints:
+    hex: '#925C38'   # was #AE7849
+  Bronze|Monument Pro Acrylic Paints:
+    hex: '#5E4936'   # was #78685B
+  Transparent Green|Monument Pro Acrylic Paints:
+    hex: '#154C36'   # was #082930
+  Transparent Yellow|Monument Pro Acrylic Paints:
+    hex: '#9E9933'   # was #E6B802
+  Transparent Orange|Monument Pro Acrylic Paints:
+    hex: '#A67332'   # was #A22207
+  Transparent Purple|Monument Pro Acrylic Paints:
+    hex: '#392A53'   # was #16172B
+  Turquoise|Monument Pro Acrylic Paints:
+    hex: '#15A2B4'   # was #75F1F1
+  Grey Blue|Monument Pro Acrylic Paints:
+    hex: '#7FA2C0'   # was #BCE3F2
+  Blue Black|Monument Pro Acrylic Paints:
+    hex: '#40474F'   # was #517283
+  Black Green|Monument Pro Acrylic Paints:
+    hex: '#38413C'   # was #3F5F50
+  Bright Pale Green|Monument Pro Acrylic Paints:
+    hex: '#BCDECE'   # was #D8F4E8
+  Burnt Sienna|Monument Pro Acrylic Paints:
+    hex: '#753323'   # was #AD4E32
+  Pale Yellow|Monument Pro Acrylic Paints:
+    hex: '#FDF2B0'   # was #E8E7D2
+  Dark Golden Brown|Monument Pro Acrylic Paints:
+    hex: '#5F481C'   # was #A58F56
+  Faded Plum|Monument Pro Acrylic Paints:
+    hex: '#A18CB7'   # was #C8B5D5
+  Transparent White|Monument Pro Acrylic Paints:
+    hex: '#D3CFD0'   # was #F5F5F5
+  Vince Venturella Dark Yellow Green|Monument Pro Signature Series:
+    hex: '#55593E'   # was #6A7546
+  Ninjon Red Grey|Monument Pro Signature Series:
+    hex: '#725E60'   # was #837876
+  Flameon Dark Green Brown|Monument Pro Signature Series:
+    hex: '#403020'   # was #614529
+  Flameon Dark Orange Brown|Monument Pro Signature Series:
+    hex: '#61462B'   # was #8D5C25
+  Flameon Orange Brown|Monument Pro Signature Series:
+    hex: '#8E5C27'   # was #805F3E
   # --- colourless utility products (2026-08-13) ---
   Metallic Medium|Monument Pro Acrylic Paints:
     colourless: true   # cleared #D3D4CC
