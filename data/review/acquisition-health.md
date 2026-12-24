@@ -26,7 +26,7 @@
 | mfr-gw-algolia | 2026-12-24 | True | 2900 | 297 | ok 14 | cross_slice_duplicates=198, fetched_pages=34, malformed_object_id=0, missing_game_system_facets=0, products_seen=2900, reported_nbhits=2901, skipped_missing_name=0, skipped_unknown_vendor=0, slices_over_pagination_cap=0, unmapped_hints=2475 |
 | mfr-gw-trade | 2026-12-20 |  | 7552 |  | ok 2 |  |
 | mfr-gw-webstore-paints | 2026-12-20 |  | 477 |  | ok 1 |  |
-| mfr-manticgames | 2026-12-24 | False | 2914 | 0 | ok 14 | detail_fetch_errors=265, details_fetched=289, excluded_keys=1, excluded_retracted=0, fetched_pages=31, gtins_found=0, products_seen=2915, reported_total=2915, skipped_unknown_vendor=0, unmapped_hints=4452 |
+| mfr-manticgames | 2026-12-24 | True | 2914 | 4 | ok 14 | detail_fetch_errors=2, details_fetched=38, details_throttled=0, excluded_keys=1, excluded_retracted=0, fetched_pages=31, gtins_found=2, pages_gone=3, products_seen=2915, reported_total=2915, skipped_unknown_vendor=0, unmapped_hints=4452 |
 | mfr-monument | 2026-12-23 |  | 255 |  | ok 1 |  |
 | mfr-mr-hobby | 2026-12-23 |  | 134 |  | ok 1 |  |
 | mfr-para-bellum | 2026-12-24 | True | 434 | 15 | ok 14 | detail_fetch_errors=0, details_fetched=0, fetched_pages=6, gtins_found=0, products_seen=434, reported_total=434, skipped_unknown_vendor=0, unmapped_hints=85 |

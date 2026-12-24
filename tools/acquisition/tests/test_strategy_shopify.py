@@ -136,7 +136,7 @@ def test_enumeration_and_detail_fetch_produces_ean_from_fixture() -> None:
     assert observation.availability == "in_stock"
     assert observation.extractor == "shopify@1"
 
-    assert result.full_sweep is True  # enumeration complete, nothing left pending
+    assert result.full_sweep is True
     assert result.cursor["pending_details"] == []
     assert result.cursor["updated_at"]["p40-medium-tank"]["ean"] == "5060917997751"
     assert result.cursor["updated_at"]["p40-medium-tank"]["updatedAt"] == "2026-07-13T03:10:32+01:00"
@@ -176,7 +176,8 @@ def test_unknown_vendor_is_skipped_and_counted() -> None:
     assert result.observations == []
     assert result.stats["skipped_unknown_vendor"] == 1
     assert result.stats["details_fetched"] == 0
-    assert result.full_sweep is True  # nothing kept means nothing pending either
+    assert result.full_sweep is True
+    assert result.listed == {"mfr-warlord-store:mystery-item"}  # still on the store's shelf, so not missed
 
 
 def two_known_products_page() -> dict:
@@ -223,7 +224,7 @@ def test_budget_zero_upserts_bulk_only_observations_and_queues_details() -> None
     assert all(observation.ean is None for observation in result.observations)
     assert result.stats["details_fetched"] == 0
     assert result.cursor["pending_details"] == ["alpha", "bravo"]
-    assert result.full_sweep is False
+    assert result.full_sweep is True  # every product was listed; the pages still owed say nothing about that
 
 
 def test_second_run_with_unchanged_updated_at_and_existing_ean_skips_detail_fetch() -> None:
@@ -367,7 +368,6 @@ def test_detail_fetch_error_does_not_abort_sweep_and_stays_pending() -> None:
     assert result.stats["detail_fetch_errors"] == 1
     assert result.stats["barcodes_found"] == 0
     assert result.cursor["pending_details"] == ["flaky"]
-    assert result.full_sweep is False
 
 
 def retailer_descriptor(vendors: list[str]) -> SourceDescriptor:
@@ -503,7 +503,6 @@ def test_detail_fetch_error_on_stale_refresh_preserves_previously_known_ean() ->
     assert result.observations[0].ean == "1111111111111"  # preserved through the transient failure
     assert result.cursor["updated_at"]["flaky"]["ean"] == "1111111111111"
     assert result.cursor["pending_details"] == ["flaky"]  # still queued for a future retry
-    assert result.full_sweep is False
 
 
 def test_a_throttled_store_ends_the_detail_queue_and_loses_no_ean() -> None:
@@ -536,7 +535,7 @@ def test_a_throttled_store_ends_the_detail_queue_and_loses_no_ean() -> None:
     }
     assert result.cursor["updated_at"] == known
     assert result.cursor["pending_details"] == ["alpha", "bravo"]
-    assert result.full_sweep is False
+    assert result.full_sweep is True
 
 
 def _quiet_product(handle: str = "quiet", updated_at: str = "2026-07-01T00:00:00+00:00") -> dict:
@@ -574,7 +573,6 @@ def test_detail_fetch_success_with_no_barcode_increments_detail_misses() -> None
     assert result.cursor["updated_at"]["quiet"]["detailMisses"] == 1
     assert "ean" not in result.cursor["updated_at"]["quiet"]
     assert result.cursor["pending_details"] == ["quiet"]
-    assert result.full_sweep is False
 
 
 def test_fetch_error_does_not_increment_detail_misses() -> None:
@@ -600,10 +598,9 @@ def test_fetch_error_does_not_increment_detail_misses() -> None:
     assert result.stats["detail_fetch_errors"] == 1
     assert result.cursor["updated_at"]["flaky"]["detailMisses"] == 2  # unchanged, not incremented
     assert result.cursor["pending_details"] == ["flaky"]
-    assert result.full_sweep is False
 
 
-def test_detail_misses_cap_excludes_handle_from_queue_and_reaches_full_sweep() -> None:
+def test_detail_misses_cap_excludes_handle_from_queue() -> None:
     capped_cursor = {
         "updated_at": {"capped": {"updatedAt": "2026-07-01T00:00:00+00:00", "detailMisses": 3}},
         "pending_details": ["capped"],
@@ -626,10 +623,7 @@ def test_detail_misses_cap_excludes_handle_from_queue_and_reaches_full_sweep() -
     assert result.stats["details_fetched"] == 0
     assert result.observations[0].ean is None
     assert result.cursor["updated_at"]["capped"]["detailMisses"] == 3  # carried forward unchanged
-    # excluded from every queue bucket -> pending_details empties out -> counts as resolved,
-    # exactly like a barcode-carrying handle, for the full_sweep calculation.
     assert result.cursor["pending_details"] == []
-    assert result.full_sweep is True
 
 
 def test_updated_at_change_resets_detail_misses_and_requeues_despite_cap() -> None:
@@ -658,7 +652,6 @@ def test_updated_at_change_resets_detail_misses_and_requeues_despite_cap() -> No
     assert result.stats["details_fetched"] == 1  # the updated_at change re-queued it despite the cap
     assert result.cursor["updated_at"]["changed"]["detailMisses"] == 1  # reset to 0, then this miss -> 1
     assert result.cursor["pending_details"] == ["changed"]
-    assert result.full_sweep is False
 
 
 def test_enumeration_stops_at_platform_cap_without_requesting_beyond() -> None:
@@ -717,7 +710,6 @@ def test_scope_max_enumeration_pages_lowers_platform_cap() -> None:
     assert result.stats["fetched_pages"] == 1
     assert result.stats["enumeration_capped"] == 1
     assert result.cursor["pending_details"] == []
-    # capped enumeration forces full_sweep False even though pending_details is empty --
     # this store's remainder past page 1 was never observed, not confirmed absent.
     assert result.full_sweep is False
 

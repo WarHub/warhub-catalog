@@ -71,10 +71,9 @@ def test_contract_min_count_violation_raises_and_writes_nothing(tmp_path: Path, 
 def test_unconditional_min_count_applies_on_budgeted_partial_run(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """Regression (final fix wave, item 3): minCount must be checked on EVERY run, not only
-    full-sweep ones -- shopify.py/woo.py sources can never reach full_sweep at all (barcode-less
-    products requeue forever), so a minCount gated on full_sweep was permanently inert for them
-    and a partial enumeration collapse (e.g. the bulk listing itself shrinking) would be silent."""
+    """minCount must be checked on EVERY run, not only full-sweep ones: a store past Shopify's
+    25k-product cap never has a full sweep, and a partial enumeration collapse (e.g. the bulk listing
+    itself shrinking) would be silent there."""
     result = StrategyResult(
         observations=[obs("toy-src:a")],
         full_sweep=False,
@@ -158,6 +157,25 @@ def test_healthy_full_sweep_writes_evidence_and_updates_miss_streaks(
     assert cursor["page"] == 3
     assert cursor["last_good_count"] == 2
     assert cursor["last_run_date"] == "2026-07-13"
+
+
+def test_a_product_the_listing_carries_is_not_missed_though_the_run_observes_nothing_of_it(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    paths = DataPaths(tmp_path)
+    store = EvidenceStore(paths.evidence_products)
+    store.upsert("toy-src", obs("toy-src:skipped"))
+    store.upsert("toy-src", obs("toy-src:dropped"))
+    store.save("toy-src")
+    result = StrategyResult(
+        observations=[obs("toy-src:a")], full_sweep=True, stats={}, cursor={},
+        listed=frozenset({"toy-src:a", "toy-src:skipped"}),
+    )
+    register("toy-src", result, monkeypatch)
+
+    assert run_source(descriptor(minCount=1), paths, context(tmp_path)).marked_missed == 1
+    streaks = {key: row.missStreak for key, row in EvidenceStore(paths.evidence_products).load("toy-src").items()}
+    assert streaks == {"toy-src:a": 0, "toy-src:skipped": 0, "toy-src:dropped": 1}
 
 
 def test_budgeted_partial_run_never_increments_miss_streak(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

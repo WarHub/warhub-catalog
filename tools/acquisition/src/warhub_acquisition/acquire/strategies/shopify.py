@@ -29,10 +29,14 @@ missing-ean queue bucket -- it is still enumerated and observed every run (bulk 
 never re-fetched for a detail page again. A bulk `updated_at` change newer than what's recorded
 resets `detailMisses` to 0 (the product changed upstream -- worth re-checking regardless of past
 misses) and re-queues the handle via the existing staleness bucket. `FetchError` never touches
-`detailMisses` (transient, handled entirely by the pre-existing preserve-on-error path). A
-capped-out handle is absent from `pending_details` exactly like a barcode-carrying one, so it
-counts as "resolved" for `full_sweep` -- a source where every remaining detail-less product is
-capped can reach `full_sweep=True` (this is intended; see task-7-report.md).
+`detailMisses` (transient, handled entirely by the pre-existing preserve-on-error path).
+
+`full_sweep` is true when the listing was read to its empty last page, whatever is left in the
+detail queue: every product is observed from the listing, so one that is not in it is one the store
+has dropped. Until 2026-12-23 it also waited for the queue to empty. A store that throttles its
+detail pages never empties it, so no dropped product was ever marked: 353 of mfr-steamforged's 598
+rows and 248 of mfr-wyrd-store's 865 had left their store and were still published as current. A
+listed product whose vendor this source does not take is returned as `listed`, never as missed.
 """
 from warhub_acquisition.acquire.client import FetchError, PoliteClient
 from warhub_acquisition.acquire.runner import STRATEGIES, AcquireContext, StrategyResult
@@ -383,8 +387,7 @@ def shopify_strategy(
             new_updated_at[handle] = {"updatedAt": bulk_updated_at, "detailMisses": misses + 1}
             # not added to refreshed_this_run -- re-queues below via pending_details unless the
             # new count just hit the cap, in which case the classification loop above will
-            # exclude it from every bucket on the NEXT run (this run's pending_details entry is
-            # unaffected -- see full_sweep consequence note in the module docstring).
+            # exclude it from every bucket on the NEXT run.
 
     observations: list[Observation] = []
     for handle in sorted(kept_handles):
@@ -397,11 +400,9 @@ def shopify_strategy(
         observations.append(observation)
 
     pending_details = sorted(set(detail_queue) - refreshed_this_run)
-    # A cap-ended enumeration never observed the store's full population -- an empty
-    # pending_details here just means the budgeted detail queue emptied, not that every
-    # product was seen. Force full_sweep False so run_source's mark_missed never runs and
-    # inflates missStreak on products this run simply couldn't reach past the platform cap.
-    full_sweep = not pending_details and not enumeration_capped
+    # A cap-ended enumeration never saw the store's full population, so a product missing from it
+    # may only lie past the platform cap.
+    full_sweep = not enumeration_capped
 
     result_cursor = {
         "updated_at": new_updated_at,
@@ -413,6 +414,7 @@ def shopify_strategy(
         full_sweep=full_sweep,
         stats=stats,
         cursor=result_cursor,
+        listed=frozenset(f"{descriptor.id}:{handle}" for handle in products),
     )
 
 

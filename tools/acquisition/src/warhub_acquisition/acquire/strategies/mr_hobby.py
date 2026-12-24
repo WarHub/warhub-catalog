@@ -55,9 +55,9 @@ one-off snapshot model, a fresh-eyes re-harvest means deleting the cursor):
       "pending_details": ["<detail id>", ...]
     }
 
-`context.budget` caps detail-page fetches per run. full_sweep is True only when the detail
-queue is drained and enumeration wasn't capped (mirrors shopify_paints), so mark_missed never
-fires off a partial run.
+`context.budget` caps detail-page fetches per run. full_sweep is True when every listing page was
+read, whatever detail pages are still owed (mirrors shopify_paints): the listing tile alone observes
+a product.
 """
 import html as html_lib
 import re
@@ -70,9 +70,8 @@ from warhub_acquisition.models.observation import Observation
 EXTRACTOR = "mr-hobby@1"
 
 # Same rationale as shopify.py's DETAIL_MISS_CAP: after this many successful fetches that
-# yielded no parseable data, stop re-queuing the page (markup drift on one page must not pin
-# the source below full_sweep forever). Fetch ERRORS deliberately don't count -- they stay
-# queued and retry next run.
+# yielded no parseable data, stop re-queuing the page. Fetch ERRORS deliberately don't count --
+# they stay queued and retry next run.
 DETAIL_MISS_CAP = 3
 
 # Defensive ceiling per category, only reachable if the numbered-paginator markup drifts into
@@ -284,8 +283,7 @@ def mr_hobby_strategy(
                 # The EN listings advertise a handful of tiles whose EN detail pages simply do
                 # not exist (live 2026-07-24: detail/39, 2508, 2509, 2541 -- JA-only products
                 # with an unpublished EN page). A 404 is a definitive absence, not a transient
-                # fault: give up NOW (cap, not pending) so four dead links can't pin
-                # full_sweep=False forever. The listing tile still observes the product.
+                # fault: give up NOW (cap, not pending). The listing tile still observes the product.
                 stats["detail_not_found"] += 1
                 new_details[detail_id] = {"detailMisses": DETAIL_MISS_CAP}
                 refreshed.add(detail_id)
@@ -344,7 +342,7 @@ def mr_hobby_strategy(
         )
 
     pending_details = sorted(set(detail_queue) - refreshed, key=int)
-    full_sweep = not pending_details and not enumeration_capped
+    full_sweep = manufacturer is not None and not enumeration_capped
 
     return StrategyResult(
         observations=observations,

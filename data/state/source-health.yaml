@@ -255,15 +255,17 @@ sources:
     lastRun: '2026-12-24'
     lastRead: '2026-12-24'
     observations: 2914
-    fullSweep: false
-    markedMissed: 0
+    fullSweep: true
+    markedMissed: 4
     stats:
-      detail_fetch_errors: 265
-      details_fetched: 289
+      detail_fetch_errors: 2
+      details_fetched: 38
+      details_throttled: 0
       excluded_keys: 1
       excluded_retracted: 0
       fetched_pages: 31
-      gtins_found: 0
+      gtins_found: 2
+      pages_gone: 3
       products_seen: 2915
       reported_total: 2915
       skipped_unknown_vendor: 0
