@@ -22,6 +22,12 @@ reason: >-
   DATACARDS.
 
 clauses:
+  - category: game-accessory
+    nameMatches: '\bGAME PLAN DECK\b'
+  - category: game-accessory
+    packaging: digital
+    nameMatches: '\bTERRAIN TEMPLATES\b|\bOVERLAY BUNDLE\b'
+    note: maps and templates to print, on the Digital Download shelf beside the rulebooks
   # A PLAYMAT IS NOT A MINIATURE, and it is the single exception on the Expansion shelf.
   # categories.yaml's `terrain` boundary settles it: a neoprene mat is a play surface.
   - category: game-accessory

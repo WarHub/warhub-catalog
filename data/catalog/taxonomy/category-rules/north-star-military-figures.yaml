@@ -10,6 +10,8 @@ reason: >-
   (`9781472833044`, `9781472834683`) and they are already `book`, so the model clause below is
   written to leave them alone rather than to reach them.
 clauses:
+  - nameMatches: '\btreasure tokens\b'
+    category: game-accessory
   - codeMatches: '^(FGVP?|FGX|OAKP|SGVP)\d+$'
     category: miniatures
     note: 10 undecided; control 77, 100%
@@ -28,3 +30,17 @@ clauses:
     gameSystems: [frostgrave]
   - nameMatches: '\boathmark\b'
     gameSystems: [oathmark]
+
+  - nameMatches: '^Chronicles of\b'
+    category: book
+    note: a supplement by Osprey
+  - nameMatches: '\bstarter set\b'
+    category: miniatures
+    packaging: set
+  - codeMatches: '^(ACW|DMH)\d+$'
+    category: miniatures
+    settings: [horse-and-musket]
+    note: the American Civil War, and Dead Man's Hand
+  - nameMatches: '^Hussite Wars\b'
+    category: miniatures
+    settings: [ancient-and-medieval]

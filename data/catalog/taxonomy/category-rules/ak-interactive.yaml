@@ -18,3 +18,43 @@ clauses:
   - codeMatches: '^ABT10(10|13|14|15|18|21|22|25|26|27|32|33|34|38)$'
     settings: [horse-and-musket]
     note: a pirate captain of 1700 to the American Civil War
+
+  # What no shelf decides, read name by name on 2026-12-23. The names come first because AK's numbers
+  # do not keep to one kind: `AK2xx` holds books and chains, `AK5xx` books, bottles and brushes.
+  - nameMatches: '\b\d+ ?pag(es)?\b|\bAK learning\b|\bF\.?A\.?Q\b'
+    category: book
+    note: >-
+      `92pag` = 92 pages
+  - nameMatches: '\bempty pots\b|\bsand(paper|ing)\b|\bsplatter tool\b|\bair hose\b'
+    category: hobby-auxiliary
+    role: tool
+  - nameMatches: '^drybrush$'
+    category: hobby-auxiliary
+    role: applicator
+  - nameMatches: '\bcork sheets?\b|\bleaves\b|\bfoliage\b|\bbushes\b|\btufts\b|\b(hollow|round|square|oval) base \d'
+    category: hobby-auxiliary
+    role: basing
+  - nameMatches: '\b(glue|cyanoacrylate|green stuff|(carving|construction)( gray)? foam|wooden sheets|copper wire|spring|rigging|tow chain)\b'
+    category: hobby-auxiliary
+    role: build
+  - nameMatches: '\bdecals\b'
+    category: hobby-auxiliary
+  - codeMatches: '^(AKMQ?|RCM)1\d\d$'
+    category: paint-set
+    packaging: set
+    note: the sets of Playmarkers, Quick Markers and Real Colors markers; the single ones are numbered below 100
+  - nameMatches: '\b(weathering|signature) set\b|\bset \(\d+ tubes\b'
+    category: paint-set
+    packaging: set
+  - codeMatches: '^(AKMQ?|RCM)0\d\d$|^AK100([0-2]\d|3[0-7])$'
+    category: paint
+    role: colour
+    note: single markers and watercolour pencils, numbered below their sets
+  - codeMatches: '^AK130[1-4]$'
+    category: paint
+    role: colour
+    note: single metallic markers
+  - codeMatches: '^AK1359$'
+    category: terrain
+    note: >-
+      `Party Time`: eleven resin pieces of a tavern table

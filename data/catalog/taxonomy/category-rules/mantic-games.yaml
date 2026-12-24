@@ -30,6 +30,44 @@ reason: >-
   (`Twilight Kin One-Click Ultimate Bundle`, `Trident Realm Complete Fleet Bundle`).
 
 clauses:
+  # Named exceptions to the blocks and names below, so they come first.
+  - codeMatches: '^MG[A-Z]{2}A?OP\d'
+    category: game-accessory
+    note: >-
+      organised-play kits: booklets, posters, stickers and acrylic tokens for running an event,
+      and its trophy
+  - nameMatches: '\bfast grow\b'
+    category: miniatures
+    packaging: bundle
+    note: a faction box with a rulebook added; the rulebook clause below would call it a book
+  - nameMatches: '\b(token sheet|acrylic token|tokens pack|dice set|(survivor|unit) cards)\b|\bGM screen$'
+    category: game-accessory
+  - nameMatches: '\banthology\b|\b4th edition (gamers|master|grand master) bundle\b'
+    category: book
+    note: >-
+      rules, scenarios and campaigns between two covers; the rulebook with its cards, counters or map
+  - nameMatches: '\bTails of Equestria: (Tokens of Friendship|Ogres & Oubliettes)'
+    category: game-accessory
+    note: tokens, and a box of standees with a map
+  - nameMatches: '\bTails of Equestria: Starter Set\b'
+    category: book
+    packaging: set
+    note: a solo adventure book with dice, tokens and a map; it holds no model
+  - nameMatches: '\bteam bases\b'
+    category: hobby-auxiliary
+    role: basing
+  - nameMatches: '\b(messenger|book|dice|tote) bag\b'
+    category: merch
+  - nameMatches: '\bdice booster\b'
+    category: game-accessory
+    note: the `booster` clause below reads a box of models
+  - nameMatches: '\bequipment booster\b'
+    category: game-accessory
+    note: 55 equipment cards and no model
+  - nameMatches: '\bhellboy\b.*\bRPG\b'
+    category: book
+    note: the rulebook with its screen, dice and character sheets
+
   - codeMatches: '^MGKW(?!M\d|TC)[A-Z]'
     category: miniatures
     note: 403 fills; 80/80 against the shelf table. `TC` excluded -- TerrainCrate is not a KoW army
@@ -285,3 +323,101 @@ clauses:
   #
   #   `MGTC`/`KSTC` TerrainCrate -- 140 of 180 terrain, 17 miniatures, 15 game-accessory. NOT a
   #   blanket terrain block, and only 6 fills were available anyway.
+
+  # What the blocks and names above leave, read name by name on 2026-12-23. Where a name says nothing,
+  # the contents Mantic's shop lists for it decide. A box is what its main content is: a rulebook with
+  # dice or counters is a book, an army with a rulebook is miniatures, and an expansion of a board game
+  # goes with the game unless it holds nothing but models.
+  - nameMatches: '\b(boot camp)\b'
+    category: event
+    note: a ticket to three days at Mantic's own store
+  - nameMatches: '\btails of equestria\b'
+    category: book
+    note: >-
+      a storytelling game: its rules and adventures
+  - nameMatches: '\b(role-?playing game|adventure game)\b'
+    category: book
+    note: rules in a hardback book, also in a bundle with the screen, dice and a set of figures
+  - nameMatches: '\b((spell|artefact|character|equipment|event|unit|sponsorship|update|reference) cards|(magic|tactics|intel|card|item) deck|cardboard tokens|(token|counter|template|objective) set|counter upgrade|damage trackers?|measuring sticks|score tracker|turn counter|(organi[sz]er|card) tray|accessory set|badge & guns)\b'
+    category: game-accessory
+  - codeMatches: '^MGARM108$'
+    category: game-accessory
+    note: 16 cards and 7 tokens
+  - codeMatches: '^MGWD174$'
+    category: game-accessory
+    packaging: set
+    note: decks, tokens and dice, with the rules; the models are sold apart
+  - nameMatches: '\b(base converters|bases pack|flagstone bases)\b'
+    category: hobby-auxiliary
+    role: basing
+  - nameMatches: '\b(big board|battlefield pack)\b'
+    category: terrain
+    note: scenery kits with mats to stand them on
+  - codeMatches: '^MGTC(144|21[3-6]|522|0102)$'
+    category: terrain
+    note: >-
+      a hospital, a dungeon, and the four adventures in a box: 20 to 30 pieces of scenery each, a
+      paper mat and an adventure to play on it
+  - nameMatches: '\b(fantasy miniatures|dungeon adventures):'
+    category: miniatures
+  - codeMatches: '^(MG|KS)TC\d'
+    category: terrain
+    note: the TerrainCrate range, where no shelf says so
+  - codeMatches: '^(9921000001|MGDZM33)$'
+    category: terrain
+    note: >-
+      crates, broken pillars and debris for a pitch; walls, a mat and a sourcebook for Exham IV,
+      with one model
+  - codeMatches: '^MGWD010FARM$'
+    category: terrain
+  - nameMatches: '\b(library bundle|book bundle|books? pack|clash of kings 20\d\d|expansion book|third (edition: )?gamers bundle|4th edition (gamers|master|grand master) bundle|2nd edition: (uncharted empires|deluxe gamer)|destiny of kings|seas aflame|high seas bundle|veteran bundle|last hurrah|digital pdf)\b'
+    category: book
+    note: >-
+      rulebooks and supplements, alone or with their cards, counters or map, and a DreadBall novel
+  - codeMatches: '^MG(KW502|WEKW103|ARM116)$'
+    category: book
+    note: the rulebook with its map, cards, counters or dice
+  - nameMatches: '\b(halls of dolgarth|galactic tour)\b'
+    category: game-accessory
+    note: floor tiles; a league handbook with pads, decals and cards
+  - codeMatches: '^(MGHB(206|60[12])|MGDS(12|50)|MGODM20\d|7730030210|MGWOM901)$'
+    category: miniatures
+    note: models for a board game with nothing but their cards
+  - nameMatches: '\b(resin hellboy|limited edition nimue)\b'
+    category: miniatures
+    note: the board game's figures in resin
+  - nameMatches: '\b(advent calendars?|the board game|brettspiel|sports board game|crazy boardgame box|solo gaming|house of hell|hellboy expansions|I.ll take the lot|hellboy mega bundle|hellboy board game|overdrive all in|countless stars, endless adventures|board game \+ expansions)\b'
+    category: board-game
+  - codeMatches: '^(MGDS(O)?\d|KSDS\d|MGSS\d|MGHB\d|MGLE\d|KSUA\d|MGWO\d|MGWEDSO?\d|MGWESS\d|MGWEMI\d)'
+    category: board-game
+    note: >-
+      Dungeon Saga, Star Saga, Hellboy, League of Infamy, The Umbrella Academy and Worms: the
+      games, their expansions and their bundles
+  - nameMatches: '\b(dreadball core game|dreadball xtreme$|core game the galaxy.s most brutal sport)'
+    category: miniatures
+    packaging: set
+    note: the starter box of a game whose teams are sold as models, as Blood Bowl's is
+  - nameMatches: '\b(core set|walking dead: collector.s edition|taster set|2-player set|two player (mega )?battle set|shadows in the north|schatten im norden|storm in the shires)'
+    category: miniatures
+    packaging: set
+    note: >-
+      two armies with the rules: a miniatures game's starter box
+  - nameMatches: '\bmantic points\b|\b(10|15|25) points\b'
+    category: miniatures
+    note: alternate sculpts given for loyalty points
+  - codeMatches: '^(3339|55\d\d|66\d\d|77\d\d|991\d|9920)\d{6}$'
+    category: miniatures
+    note: >-
+      Mantic's older numbers for resin, metal and plastic models and parts of models; its counters
+      and accessories are 4400, 9921 and 9999
+  - codeMatches: '^MG((PD[SX]|MPS?|WEFF|WEKW|WEDZ|WEDB|WEBD?|WEOD|WEAR|WEHA?|WEM|AR|ARM3|BF|DBX?|DZM2|HA[BCU]|KW0|WD|GSM)\d|KW(107|501)$)'
+    category: miniatures
+    note: >-
+      what is left of each game's own block once the cards, books, bases and scenery above are
+      out: characters, units, upgrade parts, fleets and army bundles
+  - nameMatches: '\b((starter|warhost|faction|battle|essentials|all-in|ultimate|new player|getting started|release|releases|miniatures|commander.s|green lady.s|great journey|reach|weapon|organised play|all-new|reinforcements|one-click ultimate|books) bundle|new player\b.*\bbundle|black friday strike force|games club bundle|pathfinder box)\b'
+    category: miniatures
+    packaging: bundle
+    note: army and faction boxes sold together, some with a rulebook, a mat or scenery added
+  - nameMatches: '\b(made to suffer collection|helstrikers|storm giant|recon bundle)\b'
+    category: miniatures

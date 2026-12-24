@@ -1,0 +1,39 @@
+manufacturer: vallejo
+reason: >-
+  Vallejo's code names the kind: `69` to `77` with three figures is a paint, a set or a book, `B`
+  a brush, `T` a tool, `ST` a stencil. The paints and sets are decided by the paint archive and by
+  the shops' shelves; these are the rest, read name by name on 2026-12-23.
+
+clauses:
+  - codeMatches: '^B90\d{3}$'
+    category: hobby-auxiliary
+    role: tool
+    note: the wet palette, its paper and its sponge
+  - codeMatches: '^B0\d{4}$'
+    category: hobby-auxiliary
+    role: applicator
+  - codeMatches: '^(T\d{5}|ST-.*)$'
+    category: hobby-auxiliary
+    role: tool
+  - codeMatches: '^75\d{3}$'
+    category: book
+  - codeMatches: '^70098$'
+    category: hobby-auxiliary
+    role: tool
+    note: an empty case for 80 bottles
+  - nameMatches: '\bpaint set\b'
+    category: paint-set
+    packaging: set
+  - nameMatches: '\bgame ink\b|\binky?\b'
+    category: paint
+    role: colour
+  - nameMatches: '\bprimer\b'
+    category: paint
+    role: primer
+  - nameMatches: '\bvallejo washes\b'
+    category: paint
+    role: colour
+  - codeMatches: '^72[01]\d\d$'
+    category: paint
+    role: colour
+    note: Game Color bottles a shop still lists by an old name

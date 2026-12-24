@@ -1,0 +1,25 @@
+manufacturer: steamforged-games
+reason: >-
+  What Steamforged's own store shelves say nothing about, read name by name on 2026-12-23. The
+  card PDFs exist in French beside the English ones its store files as cards. Left undecided:
+  `Guild Ball - Mystery Pack`, three codes to download a model, and nothing in the vocabulary says
+  what that is.
+
+clauses:
+  - nameMatches: '\bcards\b.*\(PDF\)$'
+    category: game-accessory
+    packaging: digital
+  - nameMatches: '\((STL files?)\)$'
+    category: miniatures
+    packaging: digital
+    note: trophies to print, each a captain's model on a plinth
+  - nameMatches: '\b(token|objectives) set\b|\bmatched play kit\b'
+    category: game-accessory
+  - nameMatches: '^Strangelight Confidential\b'
+    category: book
+    packaging: digital
+  - nameMatches: '^Guild Ball - The \w+: '
+    category: miniatures
+    note: a guild's team in resin
+  - nameMatches: '\b(battlegroup box|core army starter)\b'
+    category: miniatures

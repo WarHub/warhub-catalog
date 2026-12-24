@@ -1,40 +1,40 @@
 summary:
   products: 29898
-  undecided: 2026
+  undecided: 38
   byBasis:
-    code: 8367
-    lexicon: 334
-    mapped: 17141
-    override: 17
-    paint-barcode: 455
-    stated: 1558
-    unknown: 2026
-  decidedThisRun: 26297
+    code: 10457
+    lexicon: 245
+    mapped: 17194
+    override: 102
+    paint-barcode: 380
+    stated: 1482
+    unknown: 38
+  decidedThisRun: 28276
   gameSystemsByBasis:
-    classified: 985
-    code: 5117
+    classified: 984
+    code: 5128
     mapped: 2988
-    not-applicable: 7944
+    not-applicable: 8477
     override: 112
-    setting: 1177
+    setting: 1179
     stated: 9409
-    unknown: 2166
+    unknown: 1621
   settingsByBasis:
-    code: 1068
-    derived: 18606
+    code: 1070
+    derived: 18616
     mapped: 11
-    not-applicable: 8015
+    not-applicable: 8548
     override: 3
-    unknown: 2195
+    unknown: 1650
   rolesByBasis:
-    code: 123
-    lexicon: 35
-    mapped: 1451
-    none: 23057
-    override: 8
-    paint-archive: 3625
+    code: 1079
+    lexicon: 29
+    mapped: 1502
+    none: 22600
+    override: 64
+    paint-archive: 3451
     stated: 131
-    unknown: 1468
+    unknown: 1042
 conflicts:
   - entity: ak-interactive/AK011
     type: paint-barcode-vs-taxonomy
@@ -54,141 +54,75 @@ conflicts:
   - entity: ak-interactive/AK893
     type: paint-barcode-vs-taxonomy
     detail: the paint catalog publishes this barcode, but ret-radaddel tags~AK Werkzeuge,AK-Zubehör,AK-ZUBEHÖR*,Army Painter Werkzeuge,WERKZEUGE AP*,Kleber,AK-GLUE RANGE*,Malzubehör,Modelliermassen,Masking Tapes,Magnetfolie,MAGNETE*,Nasspaletten,NASSPALETTEN*,Modular Workshop System,MODULAR WORKSHOP SYSTEM*,AK-Airbrush,AK-AIRBRUSH*,Airbrush Schablonen,Airbrush Schläuche,Airbrush Pistolen,Adapter und Kupplungen,AK-Stencils,VALLEJO STENCILS*,AK Bases says hobby-auxiliary
+  - entity: ak-interactive/AKM101
+    type: category-disagreement
+    detail: 'retailer: ret-goblingaming=paint; ret-radaddel=paint-set -- a tie, left to the code and name rungs'
+  - entity: ak-interactive/AKM102
+    type: category-disagreement
+    detail: 'retailer: ret-goblingaming=paint; ret-radaddel=paint-set -- a tie, left to the code and name rungs'
+  - entity: ak-interactive/AKM103
+    type: category-disagreement
+    detail: 'retailer: ret-goblingaming=paint; ret-radaddel=paint-set -- a tie, left to the code and name rungs'
+  - entity: ak-interactive/AKM104
+    type: category-disagreement
+    detail: 'retailer: ret-goblingaming=paint; ret-radaddel=paint-set -- a tie, left to the code and name rungs'
+  - entity: ak-interactive/AKM105
+    type: category-disagreement
+    detail: 'retailer: ret-goblingaming=paint; ret-radaddel=paint-set -- a tie, left to the code and name rungs'
+  - entity: ak-interactive/AKM106
+    type: category-disagreement
+    detail: 'retailer: ret-goblingaming=paint; ret-radaddel=paint-set -- a tie, left to the code and name rungs'
+  - entity: ak-interactive/AKM107
+    type: category-disagreement
+    detail: 'retailer: ret-goblingaming=paint; ret-radaddel=paint-set -- a tie, left to the code and name rungs'
+  - entity: ak-interactive/AKM108
+    type: category-disagreement
+    detail: 'retailer: ret-goblingaming=paint; ret-radaddel=paint-set -- a tie, left to the code and name rungs'
+  - entity: ak-interactive/AKM109
+    type: category-disagreement
+    detail: 'retailer: ret-goblingaming=paint; ret-radaddel=paint-set -- a tie, left to the code and name rungs'
+  - entity: ak-interactive/AKM150
+    type: category-disagreement
+    detail: 'retailer: ret-goblingaming=paint; ret-radaddel=paint-set -- a tie, left to the code and name rungs'
+  - entity: ak-interactive/AKMQ101
+    type: category-disagreement
+    detail: 'retailer: ret-goblingaming=paint; ret-radaddel=paint-set -- a tie, left to the code and name rungs'
+  - entity: ak-interactive/AKMQ102
+    type: category-disagreement
+    detail: 'retailer: ret-goblingaming=paint; ret-radaddel=paint-set -- a tie, left to the code and name rungs'
+  - entity: ak-interactive/AKMQ103
+    type: category-disagreement
+    detail: 'retailer: ret-goblingaming=paint; ret-radaddel=paint-set -- a tie, left to the code and name rungs'
+  - entity: ak-interactive/AKMQ104
+    type: category-disagreement
+    detail: 'retailer: ret-goblingaming=paint; ret-radaddel=paint-set -- a tie, left to the code and name rungs'
+  - entity: ak-interactive/AKMQ105
+    type: category-disagreement
+    detail: 'retailer: ret-goblingaming=paint; ret-radaddel=paint-set -- a tie, left to the code and name rungs'
+  - entity: ak-interactive/AKMQ106
+    type: category-disagreement
+    detail: 'retailer: ret-goblingaming=paint; ret-radaddel=paint-set -- a tie, left to the code and name rungs'
+  - entity: ak-interactive/AKMQ107
+    type: category-disagreement
+    detail: 'retailer: ret-goblingaming=paint; ret-radaddel=paint-set -- a tie, left to the code and name rungs'
+  - entity: ak-interactive/AKMQ108
+    type: category-disagreement
+    detail: 'retailer: ret-goblingaming=paint; ret-radaddel=paint-set -- a tie, left to the code and name rungs'
+  - entity: ak-interactive/AKMQ109
+    type: category-disagreement
+    detail: 'retailer: ret-goblingaming=paint; ret-radaddel=paint-set -- a tie, left to the code and name rungs'
+  - entity: ak-interactive/AKMQ110
+    type: category-disagreement
+    detail: 'retailer: ret-goblingaming=paint; ret-radaddel=paint-set -- a tie, left to the code and name rungs'
+  - entity: ak-interactive/AKMQ111
+    type: category-disagreement
+    detail: 'retailer: ret-goblingaming=paint; ret-radaddel=paint-set -- a tie, left to the code and name rungs'
+  - entity: ak-interactive/AKMQ150
+    type: category-disagreement
+    detail: 'retailer: ret-goblingaming=paint; ret-radaddel=paint-set -- a tie, left to the code and name rungs'
   - entity: games-workshop/60010399003
     type: category-disagreement
     detail: 'retailer: ret-gamenerdz=board-game; ret-goblingaming=miniatures -- a tie, left to the code and name rungs'
-  - entity: games-workshop/60010799028
-    type: category-disagreement
-    detail: 'retailer: ret-gamenerdz=board-game; ret-goblingaming=miniatures -- a tie, left to the code and name rungs'
-  - entity: games-workshop/60010799029
-    type: category-disagreement
-    detail: 'retailer: ret-gamenerdz=board-game; ret-goblingaming=miniatures -- a tie, left to the code and name rungs'
-  - entity: games-workshop/60042703001
-    type: category-disagreement
-    detail: 'retailer: ret-gamenerdz=board-game; ret-goblingaming=book -- a tie, left to the code and name rungs'
-  - entity: games-workshop/60042717001
-    type: category-disagreement
-    detail: 'retailer: ret-gamenerdz=board-game; ret-goblingaming=book -- a tie, left to the code and name rungs'
-  - entity: games-workshop/60042717002
-    type: category-disagreement
-    detail: 'retailer: ret-gamenerdz=board-game; ret-goblingaming=book -- a tie, left to the code and name rungs'
-  - entity: games-workshop/60042799001
-    type: category-disagreement
-    detail: 'retailer: ret-gamenerdz=board-game; ret-goblingaming=book -- a tie, left to the code and name rungs'
-  - entity: games-workshop/60042799003
-    type: category-disagreement
-    detail: 'retailer: ret-gamenerdz=board-game; ret-goblingaming=book -- a tie, left to the code and name rungs'
-  - entity: games-workshop/60042799004
-    type: category-disagreement
-    detail: 'retailer: ret-gamenerdz=board-game; ret-goblingaming=book -- a tie, left to the code and name rungs'
-  - entity: games-workshop/60042799008
-    type: category-disagreement
-    detail: 'retailer: ret-gamenerdz=board-game; ret-goblingaming=book -- a tie, left to the code and name rungs'
-  - entity: games-workshop/60042799009
-    type: category-disagreement
-    detail: 'retailer: ret-gamenerdz=board-game; ret-goblingaming=book -- a tie, left to the code and name rungs'
-  - entity: games-workshop/60042799010
-    type: category-disagreement
-    detail: 'retailer: ret-gamenerdz=board-game; ret-goblingaming=book -- a tie, left to the code and name rungs'
-  - entity: games-workshop/60042799011
-    type: category-disagreement
-    detail: 'retailer: ret-gamenerdz=board-game; ret-goblingaming=book -- a tie, left to the code and name rungs'
-  - entity: games-workshop/60050799015
-    type: category-disagreement
-    detail: 'retailer: ret-gamenerdz=board-game; ret-goblingaming=game-accessory -- a tie, left to the code and name rungs'
-  - entity: games-workshop/60050799016
-    type: category-disagreement
-    detail: 'retailer: ret-gamenerdz=board-game; ret-goblingaming=game-accessory -- a tie, left to the code and name rungs'
-  - entity: games-workshop/60050799018
-    type: category-disagreement
-    detail: 'retailer: ret-gamenerdz=board-game; ret-goblingaming=game-accessory -- a tie, left to the code and name rungs'
-  - entity: games-workshop/60053099001
-    type: category-disagreement
-    detail: 'retailer: ret-gamenerdz=board-game; ret-goblingaming=game-accessory -- a tie, left to the code and name rungs'
-  - entity: games-workshop/60120799003
-    type: category-disagreement
-    detail: 'retailer: ret-gamenerdz=board-game; ret-goblingaming=miniatures -- a tie, left to the code and name rungs'
-  - entity: games-workshop/99120701001
-    type: category-disagreement
-    detail: 'retailer: ret-gamenerdz=board-game; ret-goblingaming=miniatures -- a tie, left to the code and name rungs'
-  - entity: games-workshop/99120709001
-    type: category-disagreement
-    detail: 'retailer: ret-gamenerdz=board-game; ret-goblingaming=miniatures -- a tie, left to the code and name rungs'
-  - entity: games-workshop/99120712001
-    type: category-disagreement
-    detail: 'retailer: ret-gamenerdz=board-game; ret-goblingaming=miniatures -- a tie, left to the code and name rungs'
-  - entity: games-workshop/99120799010
-    type: category-disagreement
-    detail: 'retailer: ret-gamenerdz=board-game; ret-goblingaming=miniatures -- a tie, left to the code and name rungs'
-  - entity: games-workshop/99120799011
-    type: category-disagreement
-    detail: 'retailer: ret-gamenerdz=board-game; ret-goblingaming=miniatures -- a tie, left to the code and name rungs'
-  - entity: games-workshop/99120799012
-    type: category-disagreement
-    detail: 'retailer: ret-gamenerdz=board-game; ret-goblingaming=miniatures -- a tie, left to the code and name rungs'
-  - entity: games-workshop/99122601006
-    type: category-disagreement
-    detail: 'retailer: ret-gamenerdz=board-game; ret-goblingaming=miniatures -- a tie, left to the code and name rungs'
-  - entity: games-workshop/99122601017
-    type: category-disagreement
-    detail: 'retailer: ret-gamenerdz=board-game; ret-goblingaming=miniatures -- a tie, left to the code and name rungs'
-  - entity: games-workshop/99122605006
-    type: category-disagreement
-    detail: 'retailer: ret-gamenerdz=board-game; ret-goblingaming=miniatures -- a tie, left to the code and name rungs'
-  - entity: games-workshop/99122608001
-    type: category-disagreement
-    detail: 'retailer: ret-gamenerdz=board-game; ret-goblingaming=miniatures -- a tie, left to the code and name rungs'
-  - entity: games-workshop/99122608007
-    type: category-disagreement
-    detail: 'retailer: ret-gamenerdz=board-game; ret-goblingaming=miniatures -- a tie, left to the code and name rungs'
-  - entity: games-workshop/99122699011
-    type: category-disagreement
-    detail: 'retailer: ret-gamenerdz=board-game; ret-goblingaming=miniatures -- a tie, left to the code and name rungs'
-  - entity: games-workshop/99122699013
-    type: category-disagreement
-    detail: 'retailer: ret-gamenerdz=board-game; ret-goblingaming=miniatures -- a tie, left to the code and name rungs'
-  - entity: games-workshop/99122699022
-    type: category-disagreement
-    detail: 'retailer: ret-gamenerdz=board-game; ret-goblingaming=miniatures -- a tie, left to the code and name rungs'
-  - entity: games-workshop/99122701002
-    type: category-disagreement
-    detail: 'retailer: ret-gamenerdz=board-game; ret-goblingaming=miniatures -- a tie, left to the code and name rungs'
-  - entity: games-workshop/99122705001
-    type: category-disagreement
-    detail: 'retailer: ret-gamenerdz=board-game; ret-goblingaming=miniatures -- a tie, left to the code and name rungs'
-  - entity: games-workshop/99122705009
-    type: category-disagreement
-    detail: 'retailer: ret-gamenerdz=board-game; ret-goblingaming=miniatures -- a tie, left to the code and name rungs'
-  - entity: games-workshop/99122705010
-    type: category-disagreement
-    detail: 'retailer: ret-gamenerdz=board-game; ret-goblingaming=miniatures -- a tie, left to the code and name rungs'
-  - entity: games-workshop/99122709008
-    type: category-disagreement
-    detail: 'retailer: ret-gamenerdz=board-game; ret-goblingaming=miniatures -- a tie, left to the code and name rungs'
-  - entity: games-workshop/99122710008
-    type: category-disagreement
-    detail: 'retailer: ret-gamenerdz=board-game; ret-goblingaming=miniatures -- a tie, left to the code and name rungs'
-  - entity: games-workshop/99122710010
-    type: category-disagreement
-    detail: 'retailer: ret-gamenerdz=board-game; ret-goblingaming=miniatures -- a tie, left to the code and name rungs'
-  - entity: games-workshop/99122710012
-    type: category-disagreement
-    detail: 'retailer: ret-gamenerdz=board-game; ret-goblingaming=miniatures -- a tie, left to the code and name rungs'
-  - entity: games-workshop/99123001010
-    type: category-disagreement
-    detail: 'retailer: ret-gamenerdz=board-game; ret-goblingaming=miniatures -- a tie, left to the code and name rungs'
-  - entity: games-workshop/99123001011
-    type: category-disagreement
-    detail: 'retailer: ret-gamenerdz=board-game; ret-goblingaming=miniatures -- a tie, left to the code and name rungs'
-  - entity: games-workshop/99123001013
-    type: category-disagreement
-    detail: 'retailer: ret-gamenerdz=board-game; ret-goblingaming=miniatures -- a tie, left to the code and name rungs'
-  - entity: games-workshop/99123001016
-    type: category-disagreement
-    detail: 'retailer: ret-gamenerdz=board-game; ret-goblingaming=miniatures -- a tie, left to the code and name rungs'
-  - entity: games-workshop/99222799001
-    type: category-disagreement
-    detail: 'retailer: ret-gamenerdz=board-game; ret-goblingaming=game-accessory -- a tie, left to the code and name rungs'
   - entity: games-workshop/99700199045
     type: category-disagreement
     detail: 'retailer: ret-goblingaming=game-accessory; ret-tistaminis=terrain -- a tie, left to the code and name rungs'
@@ -196,8 +130,8 @@ conflicts:
     type: category-disagreement
     detail: 'manufacturer: mfr-manticgames=board-game; mfr-manticgames=game-accessory -- a tie, left to the code and name rungs'
 deadClauses:
-  - games-workshop code~^\d{2}70\d{2}81\d{3}$
   - games-workshop code~^\d{4}1481\d{3}$
+  - games-workshop name~\bBASING SET\b
   - mantic-games code~^BF\d
   - mantic-games code~^VAL72\d
   - mantic-games name~(?<!dry[ -])\bbrush(es)?\b(?![ -]on\b)
@@ -205,10 +139,16 @@ deadClauses:
   - mfr-gw-algolia hierarchy.lvl1~Other Games > Aeronautica Imperialis
   - mfr-gw-trade sheets~Brushes
   - mfr-manticgames categories~game-color
+  - mfr-steamforged productType=Card Game
+  - mfr-warlord-store productType=Blister - Plastic
+  - mfr-warlord-store productType=Blister - wood
   - mfr-warmachine vendor=Epic Encounters
   - 'mfr-warmachine vendor=Epic Encounters: Local Legends'
   - mfr-warmachine vendor=Godtear
   - mfr-warmachine vendor=Guild Ball
+  - mfr-wyrd-store productType=Bases & Accessories
+  - mfr-wyrd-store productType=The Other Side Miniatures
+  - playmats-eu code~^(A|C|GWM)\d{3}-R\d?$
   - ret-goblingaming productType=Dice Accessories
   - ret-goblingaming productType=Model Bases
   - ret-radaddel tags~HALO FLASHPOINT
@@ -221,7 +161,7 @@ deadClauses:
 unmapped:
   legacy-catalog:
     - value: listedAs=discontinued
-      wouldDecide: 92
+      wouldDecide: 1
   mfr-gw-trade:
     - value: sheets=Code Changes
       wouldDecide: 1
@@ -231,524 +171,84 @@ unmapped:
       wouldDecide: 1
   mfr-manticgames:
     - value: listedAs=discontinued
-      wouldDecide: 207
-    - value: categories=kings-of-war
-      wouldDecide: 36
-    - value: categories=deadzone
-      wouldDecide: 16
-    - value: categories=firefight-asterians
-      wouldDecide: 15
-    - value: categories=walking-dead-collections
-      wouldDecide: 15
-    - value: categories=firefight-getting-started
-      wouldDecide: 13
-    - value: categories=accessories-kings-of-war
-      wouldDecide: 12
-    - value: categories=warpath-universe-new-upcoming
-      wouldDecide: 12
-    - value: categories=dreadball
-      wouldDecide: 11
-    - value: categories=deals-and-offers
-      wouldDecide: 10
-    - value: categories=hellboy
-      wouldDecide: 10
-    - value: pageGone=https://www.manticgames.com/
-      wouldDecide: 10
-    - value: categories=deadonze-matsudan
-      wouldDecide: 9
-    - value: categories=xirkaali
-      wouldDecide: 9
-    - value: categories=accessories-dreadball
-      wouldDecide: 8
-    - value: categories=ogre-miniatures
-      wouldDecide: 8
-    - value: categories=firefight-enforcers
-      wouldDecide: 7
-    - value: categories=firefight-forge-fathers
-      wouldDecide: 7
-    - value: categories=firefight-gcps
-      wouldDecide: 7
-    - value: categories=firefight-marauders
-      wouldDecide: 7
-    - value: categories=firefight-plague
-      wouldDecide: 7
-    - value: categories=firefight-veer-myn
-      wouldDecide: 7
-    - value: categories=northern-alliance-kings-of-war
-      wouldDecide: 7
-    - value: categories=plague
-      wouldDecide: 7
-    - value: categories=asterian
-      wouldDecide: 6
-    - value: categories=dungeon-saga
-      wouldDecide: 6
-    - value: categories=firefight
-      wouldDecide: 6
-    - value: categories=forge-fathers
-      wouldDecide: 6
-    - value: categories=marauders
-      wouldDecide: 6
-    - value: categories=salamanders
-      wouldDecide: 6
-    - value: categories=vallejo
-      wouldDecide: 6
-    - value: categories=accessories-army-painter
-      wouldDecide: 5
-    - value: categories=army-painter
-      wouldDecide: 5
-    - value: categories=gcps
-      wouldDecide: 5
-    - value: categories=getting-started-kings-of-war
-      wouldDecide: 5
-    - value: categories=hellboy-rpg
-      wouldDecide: 5
-    - value: categories=painting-modelling
-      wouldDecide: 5
-    - value: categories=ratkin
-      wouldDecide: 5
-    - value: categories=veer-myn
-      wouldDecide: 5
-    - value: pageGone=https://www.manticgames.com/mantic-points-shop/
-      wouldDecide: 5
-  mfr-para-bellum:
-    - value: categories=conquest
-      wouldDecide: 31
-    - value: categories=factions
-      wouldDecide: 25
-    - value: categories=spires
-      wouldDecide: 19
-    - value: categories=limited-editions
-      wouldDecide: 11
-    - value: categories=start-here
-      wouldDecide: 7
-    - value: categories=new-releases
-      wouldDecide: 5
-    - value: categories=new-upcoming
-      wouldDecide: 5
-    - value: categories=2000pt-armies
-      wouldDecide: 3
-    - value: categories=the-last-argument-of-kings
-      wouldDecide: 3
-    - value: categories=yoroni
       wouldDecide: 2
-    - value: categories=city-states
+    - value: categories=deadzone
       wouldDecide: 1
-    - value: categories=dweghom
+    - value: categories=deals-sci-fi
       wouldDecide: 1
-    - value: categories=first-blood
+    - value: categories=new
       wouldDecide: 1
-    - value: categories=hundred-kingdoms
-      wouldDecide: 1
+  mfr-para-bellum:
     - value: categories=para-bellum-gift-cards
       wouldDecide: 1
-    - value: categories=wadrhun
-      wouldDecide: 1
-    - value: categories=weaver-courts
-      wouldDecide: 1
   mfr-steamforged:
-    - value: vendor=Guild Ball
-      wouldDecide: 10
-    - value: productType=Product
-      wouldDecide: 8
-    - value: tags=Game_Guild Ball
-      wouldDecide: 8
-    - value: tags=SFG Exclusive
-      wouldDecide: 8
-    - value: tags=Type_Miniature
-      wouldDecide: 8
-    - value: tags=miniatures
-      wouldDecide: 8
-    - value: tags=shop3d
-      wouldDecide: 8
     - value: tags=digitalproduct
-      wouldDecide: 3
-    - value: tags=free-resource
       wouldDecide: 1
-    - value: tags=no-stock-label
-      wouldDecide: 1
-    - value: vendor=Steamforged Games
+    - value: vendor=Guild Ball
       wouldDecide: 1
   mfr-warlord-store:
-    - value: tags=eu
-      wouldDecide: 210
-    - value: tags=us
-      wouldDecide: 210
-    - value: tags=sale-nm26-4for3
-      wouldDecide: 141
-    - value: vendor=Warlord Games
-      wouldDecide: 135
     - value: tags=sale-birthday19
-      wouldDecide: 121
-    - value: tags=under-10
-      wouldDecide: 111
-    - value: tags=over-10
-      wouldDecide: 94
-    - value: tags=mdf
-      wouldDecide: 77
-    - value: tags=bolt-action
-      wouldDecide: 66
-    - value: productType=Bolt Action
-      wouldDecide: 64
-    - value: tags=gaming-equipment
-      wouldDecide: 64
-    - value: tags=deal
-      wouldDecide: 60
-    - value: tags=loose-item
-      wouldDecide: 58
-    - value: tags=gaming-markers
-      wouldDecide: 54
-    - value: tags=warlord-games-skytrex
-      wouldDecide: 49
-    - value: vendor=Skytrex
-      wouldDecide: 47
-    - value: tags=accessory
-      wouldDecide: 46
-    - value: tags=sale-gaids26
-      wouldDecide: 46
-    - value: tags=plastic
-      wouldDecide: 38
-    - value: tags=bolt-action-armoury
-      wouldDecide: 36
-    - value: tags=terrain
-      wouldDecide: 33
-    - value: tags=EPIC
-      wouldDecide: 32
-    - value: tags=Epic-Battles
-      wouldDecide: 32
-    - value: tags=new-year-new-army
-      wouldDecide: 30
-    - value: tags=black-powder
-      wouldDecide: 28
+      wouldDecide: 14
+    - value: tags=eu
+      wouldDecide: 13
+    - value: tags=us
+      wouldDecide: 13
+    - value: vendor=Warlord Games
+      wouldDecide: 13
     - value: productType=Blood Red Skies
-      wouldDecide: 27
+      wouldDecide: 10
+    - value: tags=accessory
+      wouldDecide: 10
     - value: tags=blood-red-skies
-      wouldDecide: 27
+      wouldDecide: 10
     - value: tags=decals
-      wouldDecide: 27
-    - value: tags=0122
-      wouldDecide: 26
+      wouldDecide: 10
     - value: tags=sale-brs26
-      wouldDecide: 25
-    - value: tags=british
-      wouldDecide: 23
-    - value: tags=direct
-      wouldDecide: 20
-    - value: tags=terrain-building
-      wouldDecide: 20
-    - value: productType=Black Powder
-      wouldDecide: 19
-    - value: tags=black-seas
-      wouldDecide: 19
-    - value: tags=sale-bs26
-      wouldDecide: 19
-    - value: tags=trade-web
-      wouldDecide: 18
-    - value: tags=german
-      wouldDecide: 17
-    - value: tags=warlord-games
-      wouldDecide: 17
+      wouldDecide: 10
+    - value: tags=sale-nm26-4for3
+      wouldDecide: 10
+    - value: tags=under-10
+      wouldDecide: 10
+    - value: tags=0319
+      wouldDecide: 9
+    - value: tags=Luftwaffe
+      wouldDecide: 5
+    - value: tags=raf
+      wouldDecide: 5
+    - value: tags=over-10
+      wouldDecide: 4
+    - value: productType=Bundle
+      wouldDecide: 2
+    - value: tags=1225
+      wouldDecide: 2
+    - value: tags=1225-week-2
+      wouldDecide: 2
     - value: tags=perfect-present
-      wouldDecide: 16
-  mfr-warmachine:
-    - value: productType=Wargame
-      wouldDecide: 2
-    - value: tags=WM-OP-KIT
-      wouldDecide: 2
-    - value: vendor=Warmachine
-      wouldDecide: 2
-  mfr-wyrd-store:
-    - value: productType=Board & Card Games
-      wouldDecide: 2
-    - value: tags=NOPE
-      wouldDecide: 2
-    - value: tags=WRLD
-      wouldDecide: 2
-    - value: tags=bogos-gift
-      wouldDecide: 2
-    - value: vendor=Wyrd Miniatures
       wouldDecide: 2
     - value: productType=Gift Card
       wouldDecide: 1
-    - value: tags=50-Percent-Deposit
+    - value: productType=lights
       wouldDecide: 1
-    - value: tags=Case-Only
+    - value: tags=0419
       wouldDecide: 1
-    - value: tags=First Printing
+    - value: tags=black-powder
       wouldDecide: 1
-    - value: tags=Pre-Order
+    - value: tags=black-powder-armoury
       wouldDecide: 1
-    - value: tags=Pre-Purchase
+    - value: tags=gaming-equipment
       wouldDecide: 1
-    - value: tags=Sailboat-Cube
+    - value: tags=warlord-games
       wouldDecide: 1
-    - value: tags=Setup-Pending
+    - value: tags=warlord-games-web-exclusive
       wouldDecide: 1
-    - value: tags=WRLD-Presale
+    - value: vendor=Warlord Games - web exclusive
       wouldDecide: 1
-    - value: tags=WRLD-Retailer-Preorder
+  mfr-wyrd-store:
+    - value: productType=Gift Card
+      wouldDecide: 1
+    - value: tags=NOPE
       wouldDecide: 1
     - value: tags=gift card
       wouldDecide: 1
-    - value: tags=wholesale
-      wouldDecide: 1
-    - value: tags=wholesale-only
-      wouldDecide: 1
-    - value: vendor=WYRD - PROMO
-      wouldDecide: 1
-    - value: vendor=Wyrd Games
-      wouldDecide: 1
     - value: vendor=Wyrd Miniatures - Online Store
-      wouldDecide: 1
-  ret-gamenerdz:
-    - value: breadcrumbs=Home
-      wouldDecide: 149
-    - value: breadcrumbs=Miniatures
-      wouldDecide: 139
-    - value: breadcrumbs=Infinity
-      wouldDecide: 51
-    - value: breadcrumbs=Games Workshop
-      wouldDecide: 35
-    - value: breadcrumbs=Warhammer Age of Sigmar
-      wouldDecide: 17
-    - value: breadcrumbs=Terrain & Accessories
-      wouldDecide: 15
-    - value: breadcrumbs=Malifaux
-      wouldDecide: 14
-    - value: breadcrumbs=Warhammer 40K
-      wouldDecide: 13
-    - value: breadcrumbs=More Miniatures
-      wouldDecide: 11
-    - value: breadcrumbs=Warcrow
-      wouldDecide: 10
-    - value: breadcrumbs=Kings of War
-      wouldDecide: 6
-    - value: breadcrumbs=Panoceania
-      wouldDecide: 6
-    - value: breadcrumbs=Star Wars Legion
-      wouldDecide: 6
-    - value: 'breadcrumbs=Walking Dead: All Out War'
-      wouldDecide: 6
-    - value: breadcrumbs=Preorders
-      wouldDecide: 5
-    - value: breadcrumbs=Supplies
-      wouldDecide: 5
-    - value: breadcrumbs=Halo Flashpoint
-      wouldDecide: 4
-    - value: breadcrumbs=Nomads
-      wouldDecide: 3
-    - value: breadcrumbs=The Old World
-      wouldDecide: 3
-    - value: breadcrumbs=Aleph
-      wouldDecide: 2
-    - value: breadcrumbs=Citadel Accessories & Supplies
-      wouldDecide: 2
-    - value: breadcrumbs=Combined Army
-      wouldDecide: 2
-    - value: breadcrumbs=Paint and Crafting
-      wouldDecide: 2
-    - value: breadcrumbs=Warmachine
-      wouldDecide: 2
-    - value: breadcrumbs=Aristeia!
-      wouldDecide: 1
-    - value: breadcrumbs=Aristeia! AGL (Aristiea! Global League) - Bixie Edition
-      wouldDecide: 1
-    - value: breadcrumbs=Aristeia! Maximus 'Thermopylae'
-      wouldDecide: 1
-    - value: breadcrumbs=Aristeia! Parvati Victorian Automata
-      wouldDecide: 1
-    - value: 'breadcrumbs=Beyond the Gates of Antares: Templates "Clearance"'
-      wouldDecide: 1
-    - value: breadcrumbs=Card Sleeves
-      wouldDecide: 1
-    - value: 'breadcrumbs=Dungeon Saga: Counter Upgrade Set'
-      wouldDecide: 1
-    - value: 'breadcrumbs=Dungeon Saga: Halls of Dolgarth Tile Pack'
-      wouldDecide: 1
-    - value: 'breadcrumbs=Guild Ball: (Brewer''s Guild) Token Set (Clearance)'
-      wouldDecide: 1
-    - value: 'breadcrumbs=Guild Ball: (Mortician''s Guild) Token Set (Clearance)'
-      wouldDecide: 1
-    - value: 'breadcrumbs=Halo: Flashpoint - Banished Sangheili Mercenaries'
-      wouldDecide: 1
-    - value: 'breadcrumbs=Halo: Flashpoint - Force Organizer Pack'
-      wouldDecide: 1
-    - value: 'breadcrumbs=Halo: Flashpoint - Judgement Expansion (Covenant Faction Set) (PREORDER)'
-      wouldDecide: 1
-    - value: 'breadcrumbs=Halo: Flashpoint - Sergeant Major Johnson (PREORDER)'
-      wouldDecide: 1
-    - value: 'breadcrumbs=Infinity ITS Book Season 9: Treason'
-      wouldDecide: 1
-    - value: 'breadcrumbs=Infinity: ''Decontaminated'' Tokens (6)'
-      wouldDecide: 1
-  ret-radaddel:
-    - value: tags=Gamers Grass
-      wouldDecide: 273
-    - value: vendor=Gamers Grass
-      wouldDecide: 273
-    - value: tags=Playmats.eu
-      wouldDecide: 67
-    - value: vendor=Playmats.eu
-      wouldDecide: 67
-    - value: tags=Games Workshop
-      wouldDecide: 65
-    - value: vendor=Games Workshop
-      wouldDecide: 65
-    - value: tags=Atomic Mass Games
-      wouldDecide: 51
-    - value: vendor=Atomic Mass Games
-      wouldDecide: 51
-    - value: tags=Warlord Games
-      wouldDecide: 46
-    - value: vendor=Warlord Games
-      wouldDecide: 46
-    - value: tags=Corvus Belli
-      wouldDecide: 37
-    - value: vendor=Corvus Belli
-      wouldDecide: 37
-    - value: tags=2D Gelände
-      wouldDecide: 35
-    - value: tags=Playmats Gelände
-      wouldDecide: 35
-    - value: tags=Neuheiten Games Workshop
-      wouldDecide: 33
-    - value: tags=Spielplatten & Spielmatten
-      wouldDecide: 32
-    - value: tags=FLOWERS AND SHRUBS*
-      wouldDecide: 21
-    - value: tags=PLAYMATS 2D GELÄNDE*
-      wouldDecide: 21
-    - value: tags=Renedra
-      wouldDecide: 20
-    - value: vendor=Renedra
-      wouldDecide: 20
-    - value: tags=BA Würfel
-      wouldDecide: 17
-    - value: tags=Basing & Pigments
-      wouldDecide: 17
-    - value: tags=WÜRFEL
-      wouldDecide: 17
-    - value: tags=6mm Grass Tuft
-      wouldDecide: 16
-    - value: tags=Galaktische Republik SWL
-      wouldDecide: 15
-    - value: tags=4-5mm Grass Tufts
-      wouldDecide: 14
-    - value: tags=6MM GRASS TUFTS*
-      wouldDecide: 14
-    - value: tags=Khazalite Holds
-      wouldDecide: 14
-    - value: tags=URBAN BASES*
-      wouldDecide: 14
-    - value: tags=Urban Warfare Bases
-      wouldDecide: 14
-    - value: tags=Historische Gelände
-      wouldDecide: 13
-    - value: tags=PLAYMATS SPIELMATTEN*
-      wouldDecide: 13
-    - value: tags=Renedra Bases
-      wouldDecide: 13
-    - value: tags=DESERTS OF MAAHL BASES*
-      wouldDecide: 12
-    - value: tags=Decals & Gelände
-      wouldDecide: 12
-    - value: tags=Star Wars Shatterpoint
-      wouldDecide: 12
-    - value: tags=TOPPERS*
-      wouldDecide: 12
-    - value: tags=Winter Bases
-      wouldDecide: 12
-    - value: tags=BADLAND BASES*
-      wouldDecide: 11
-    - value: tags=Grundspiel und Zubehör SWL
-      wouldDecide: 11
-  ret-sceneryworkshop:
-    - value: vendor=Gamers Grass
-      wouldDecide: 127
-    - value: vendor=AK interactive
-      wouldDecide: 91
-    - value: vendor=Vallejo
-      wouldDecide: 29
-  ret-tistaminis:
-    - value: vendor=Gamers Grass
-      wouldDecide: 117
-    - value: vendor=Reaper Miniatures
-      wouldDecide: 71
-    - value: tags=Reaper Miniatures
-      wouldDecide: 69
-    - value: tags=Gamers Grass Bases
-      wouldDecide: 57
-    - value: tags=Gamers Grass
-      wouldDecide: 54
-    - value: vendor=GW-LOCAL
-      wouldDecide: 37
-    - value: tags=Bases
-      wouldDecide: 30
-    - value: vendor=GW-OOP
-      wouldDecide: 24
-    - value: tags=Amazon
-      wouldDecide: 18
-    - value: tags=Dwarves
-      wouldDecide: 12
-    - value: tags=Basing Materials
-      wouldDecide: 11
-    - value: tags=Khazalite Holds
-      wouldDecide: 11
-    - value: tags=Gamesworkshop
-      wouldDecide: 10
-    - value: vendor=GW-WEB
-      wouldDecide: 10
-    - value: vendor=Green Stuff World
-      wouldDecide: 9
-    - value: vendor=Mantic
-      wouldDecide: 9
-    - value: tags=Circle Bases
-      wouldDecide: 8
-    - value: tags=GW Accessories
-      wouldDecide: 8
-    - value: tags=Battleforce
-      wouldDecide: 7
-    - value: tags=Gamers Grass Tufts
-      wouldDecide: 7
-    - value: tags=Green Stuff World
-      wouldDecide: 7
-    - value: tags=Necromunda
-      wouldDecide: 6
-    - value: tags=Old World
-      wouldDecide: 6
-    - value: tags=Space Marines
-      wouldDecide: 6
-    - value: vendor=Warlord Games
-      wouldDecide: 6
-    - value: productType=Tabletop Games & Accessories
-      wouldDecide: 4
-    - value: productType=Toys & Hobbies:Games:Miniatures, War Games:Terrain & Scenery
-      wouldDecide: 4
-    - value: productType=Toys & Hobbies:Games:Miniatures, War Games:Warhammer:Warhammer 40K:40K Miniatures
-      wouldDecide: 4
-    - value: tags=40k Terrain
-      wouldDecide: 4
-    - value: tags=Not Sorted
-      wouldDecide: 4
-    - value: tags=Orks
-      wouldDecide: 4
-    - value: tags=Warhammer Lord of the Rings
-      wouldDecide: 4
-    - value: tags=Bolt Action
-      wouldDecide: 3
-    - value: tags=Evil
-      wouldDecide: 3
-    - value: tags=Kill Team
-      wouldDecide: 3
-    - value: tags=Orcs and Goblins
-      wouldDecide: 3
-    - value: tags=Tomb Kings
-      wouldDecide: 3
-    - value: tags=Wargames Illustrated
-      wouldDecide: 3
-    - value: tags=Warhammer
-      wouldDecide: 3
-    - value: tags=orruk warclans
-      wouldDecide: 3
-  seed-curated:
-    - value: productType=starter_set
       wouldDecide: 1

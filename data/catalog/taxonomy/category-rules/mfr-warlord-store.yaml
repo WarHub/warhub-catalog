@@ -92,6 +92,33 @@ reason: >-
 # Same finding as Mantic's accessories shelves, arrived at the same way: by running the clauses and
 # reading what came out with more than one game.
 clauses:
+  # DECALS AND DICE BAGS STAND ON SHELVES OF MODELS, SUPPLIES AND PAINT, so their names go first. A sheet
+  # of decals is a supply, dice with a bag are dice, and a bag alone is merchandise (categories.yaml
+  # `merch`): the lookaheads refuse a name with `dice` in it twice, or with a D6.
+  - category: hobby-auxiliary
+    nameMatches: '(?<!with )\bdecals?( sheet)?( \(\w+\))?$'
+  - category: merch
+    nameMatches: '^(?!.*\bdice\b.*\bdice\b)(?!.*\bD6\b).*\bdice bag\b'
+  # THE BOX, SPRUE AND BLISTER SHELVES NAME A MATERIAL, not a kind of thing: scenery, bases, dice and
+  # markers stand on them beside the models. The names that say so are read here, in the order of
+  # categories.yaml's own words.
+  - category: game-accessory
+    nameMatches: '\bdice\b'
+  - category: miniatures
+    nameMatches: '\bcasualty markers?\b'
+    note: figures of the fallen, cast like any other
+  - category: game-accessory
+    nameMatches: '\b(objective marker set|wool markers|plume markers|torpedo marker|pinned markers|templates frame|cards PDF|water plumes pack)\b|\b(damage marker|(ghar|skimmer|drone) objective)$'
+  - category: hobby-auxiliary
+    role: basing
+    nameMatches: '(?<!with stone )\bbases\b'
+  - category: terrain
+    nameMatches: '\b(stone walls?|barricade set|wagon barricade|stone (packhorse )?bridge|straight wall|wall (corner|gated)|wooden fence|animal enclosure|sandbag emplacement|oil barrel|lighthouse|ruined (building|farmhouse|hamlet|temple)|dragon.s teeth|wrecked house|watchtower and fort|desert well|church \(italeri\)|(flak|coastal defence) bunker|signals corps tower|sandpit|(bell|a-frame) tents|pillar boxes)\b|^(barn|cottage|medieval chapel|merchant.s house|stable|townhouse)$'
+  - category: miniatures
+    packaging: set
+    nameMatches: '\bstarter force\b|^for the emperor! bundle|\bhundred days campaign bundle\b'
+    note: an army with its book, on the Books shelf
+
   - generic: true
     hintEquals: {productType: Dice}
   - generic: true
@@ -171,6 +198,10 @@ clauses:
     hintEquals: {productType: Starter Set}
 
   # --- the rest ---------------------------------------------------------------------------------
+  - category: hobby-auxiliary
+    role: basing
+    nameMatches: '^Laser Plants\b'
+    note: Gamers Grass plants for a base, on the scenery shelf
   # THREE SPELLINGS OF ONE SHELF, and they are not a tidy-up: they were 92 undecided products.
   # This store types its `product_type` by hand and the third-party terrain arrived under
   # `terrain` (75), `MDF terrrain` (17, with the typo) and `MDF` (2) rather than under the

@@ -32,6 +32,16 @@ reason: >-
   read `Konflikt '47 MDF Unit Pin Markers`, so the control is simply wrong there and two rows is
   not enough to say which way. 96 is five decal sheets with no control at all.
 clauses:
+  # Dice, a paint set, a deck and scenery carry the codes of the models they were made for.
+  - nameMatches: '^(?!.*\bdice\b.*\bdice\b)(?!.*\bD6\b).*\bdice bag\b'
+    category: merch
+  - nameMatches: '\bdice\b|\bcard deck\b|\b(ghar|skimmer|drone) objective$'
+    category: game-accessory
+  - nameMatches: '\bpaint set\b'
+    category: paint-set
+    packaging: set
+  - nameMatches: '\b(ruined temple|sandpit|(bell|a-frame) tents)\b'
+    category: terrain
   # THE MODEL TYPES. Eight values, one clause, because they behave identically and splitting them
   # would invite eight arguments about the same evidence. Per-value controls, all 2026-09-01:
   #
@@ -164,3 +174,89 @@ clauses:
     gameSystems: [cruel-seas]
   - codeMatches: '^79\d{7}$'
     gameSystems: [black-seas]
+
+  # WHAT THE CODES ABOVE LEAVE, read name by name on 2026-12-23. The store shelves these under a word that
+  # says nothing of the kind (`Accessory`, `Bundle`, `Loyalty`, the game's own name), or no longer sells
+  # them. Other makers' goods stand here too, because the frozen import files whatever Warlord resold as
+  # Warlord's: Osprey's, Helion's and River Horse's books, Hornby's trees, The Army Painter's sets.
+  # Left undecided: the gift card, `Volleyfire Lights`, `The Artist Bundle` (paints and brushes) and
+  # `The Big One`, whose contents nobody states.
+
+  # Paper: rulebooks, supplements, histories, novels and magazines.
+  - nameMatches: '\bTails of Equestria: Starter Set\b'
+    category: book
+    packaging: set
+    note: a solo adventure book with dice, tokens and a map
+  - nameMatches: '^Tokens of Friendship$'
+    category: game-accessory
+  - nameMatches: '\barmies of (the (united states|soviet union)|great britain|imperial japan|france|italy)\b|\btank war\b|\bcase blue\b|\bcampaign gigant\b|\balbion triumphant\b|\bbritannia - rome.s invasion\b|^rebellion!|\binvasion amerika\b|\((hard|soft|paper)back\)|\bmodelling and painting world war\b|\bwargames illustrated\b'
+    category: book
+  - codeMatches: '^(ENP200\d|HEL\d{4}|HELL-\d\d|NJD44030[789]|BP15\d\d|OSPSGV\d+|GOAOS\d\d|WHP-\d+|LANDSER-\d+|WG-BP-?\d+|WGH-005|WGB-0[79])$'
+    category: book
+    note: >-
+      Judge Dredd's and Stargrave's rulebooks, Osprey's Frostgrave supplements, Helion's histories
+      and books of paper soldiers, two Antares novels, studies of uniform
+
+  # Things to play with.
+  - nameMatches: '\bMDF (unit|vehicle|artillery|turn|time|hero|rift)\b|\b(pin markers?|tokens?|counters|templates?|punchboard|wake set|playing mat|card/token bundle)\b'
+    category: game-accessory
+    note: markers, dashboards, trackers, counters and mats
+
+  # Things to build and paint with.
+  - nameMatches: '(?<!with )\bdecal sheet\b'
+    category: hobby-auxiliary
+  - nameMatches: '\bBlack Seas\b.*\b(sails|ratlines)\b'
+    category: hobby-auxiliary
+    role: build
+    note: printed sheets to cut and fit to a ship, as the store's flags are
+  - nameMatches: '\brigging thread\b|\bmagnets\b'
+    category: hobby-auxiliary
+    role: build
+  - nameMatches: '\bbrush(es)?\b'
+    category: hobby-auxiliary
+    role: applicator
+  - nameMatches: '\bmodelling knife\b|\bfoam insert\b|\bsafe & sound\b|^The (Sculptor|Army Builder) Bundle$'
+    category: hobby-auxiliary
+    role: tool
+    note: a knife, storage, and the two bundles of tools
+  - nameMatches: '^The Landscaper Bundle$'
+    category: hobby-auxiliary
+    role: basing
+  - nameMatches: '^(Speedpaint Starter|Warpaints Fanatic: Complete) Set$'
+    category: paint-set
+    packaging: set
+  - nameMatches: '^Warpaints Fanatic: '
+    category: paint
+    role: colour
+
+  # Scenery.
+  - nameMatches: '\b(marching fort|palisade fencing|baggage camp|hedges|civil war camp|bunker complex|pre-columbian (temple|village|idols)|palm trees|adobe building|altar gantry|pill boxes|gabions|barricade|defence fortifications)\b'
+    category: terrain
+  - codeMatches: '^(R72\d\d|PL-AUTUMN-N)$'
+    category: terrain
+    note: model trees
+
+  # Games that are not Warlord's.
+  - nameMatches: '\b(battle for japan card game|evil dead 2: the board ?game|quelle affaire)\b'
+    category: board-game
+
+  # Models, last.
+  - nameMatches: '\bSTL\b.*\b3D print file\b'
+    category: miniatures
+    packaging: digital
+  - nameMatches: '\b(starter set|starter game|airfix presents|revolution! (with george washington|250th anniversary))\b'
+    category: miniatures
+    packaging: set
+    note: two forces with the rules
+  - nameMatches: '^start collecting\b|\b((gamer|people''s army|adventure|camelot|all in|eleme) bundle|\"[^\"]+\" bundle|(cavalry|infantry) (wing|brigade)|zouaves division|infantry division|starter army( .*)?|epic battles - .* collection|fleet battles|monstrous horde platoon|platoon with bronekator|artillery battery|hessian brigade)$|\bfleet battles\b|\bspecial offer\b'
+    category: miniatures
+    packaging: bundle
+    note: armies made up of boxes sold on their own
+  - nameMatches: '\bmedals reward\b|\bexpansion pack\b|\bsquadron\b|\bplastic (boxed set|infantry|tank kit)\b|\bboxed? set$|\bframe$|\bvon warlord games$'
+    category: miniatures
+    note: loyalty figures, squadrons, sprues, and the units Radaddel lists in German
+  - codeMatches: '^(WG[ABPRZ]-?[A-Z0-9]|ACW\d|AGM\d|AW\d|AT\d|FN\d|BA-|HB-|DIRECT-WGB|3030200003$|4030200013$|6930000002$|264460045141$|405107401NEW$)'
+    category: miniatures
+    note: Warlord's and its suppliers' older codes for a unit or a model
+  - nameMatches: '\b(napoleonic wars: british line|leFH 18|destruction group|numidian skirmishers|chi-nu)\b'
+    category: miniatures

@@ -45,3 +45,19 @@ clauses:
   # `first-blood` and `the-last-argument-of-kings` are Conquest's skirmish and mass-battle
   # rulesets, and NO SLUG IS MINTED for either: all 428 products already publish `conquest`, so a
   # slug would decide zero undecided products. Same arithmetic as Mantic's Vanguard.
+
+  # `PBW10`, `PBW11`, `PBW65` and `PBW66`, read name by name on 2026-12-23: the campaigns, prints and dice
+  # are shelved in Para Bellum's store, and what the store does not shelve is models. Left undecided:
+  # the gift card, which the vocabulary has no word for, and `Angry Gift Chicken`, which nothing explains.
+  - nameMatches: '\bcampaign$'
+    category: book
+  - nameMatches: '\bbases\b'
+    category: hobby-auxiliary
+    role: basing
+  - nameMatches: '\b2 player starter set\b|\bvs\b|\bstarter( set 2026)?$|\bstarter set\b'
+    category: miniatures
+    packaging: set
+  - nameMatches: '\bfishgnome\b|\bwarband offer\b'
+    category: miniatures
+  - codeMatches: '^PBW(10[67]\d|109\d|11[0-3]\d|66\d\d)$'
+    category: miniatures

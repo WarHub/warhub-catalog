@@ -1,0 +1,20 @@
+manufacturer: playmats-eu
+reason: >-
+  Playmats.eu prints battle mats and 2D scenery, and codes them by kind: a letter or two for the
+  size of the mat, `T` for scenery, `TOKEN` for tokens. A mat is a play surface (game-accessory);
+  a river, a road or a wall to lay on it is scenery, printed flat or not, which is how the lexicon
+  already files the `2D Terrain Set` range.
+
+clauses:
+  - codeMatches: '^TOKEN\d'
+    category: game-accessory
+  - codeMatches: '^T\d{3}$'
+    category: terrain
+    note: rivers, roads, walls and tournament sets
+  - nameMatches: '^Rubber Zones\b'
+    category: terrain
+    note: the area-terrain footprints of Warhammer 40,000, in rubber
+  - nameMatches: '\b(neoprene|universal|rubber|cloth|mousepad) (battle |play)?mat\b'
+    category: game-accessory
+  - codeMatches: '^(A|C|GWM)\d{3}-R\d?$'
+    category: game-accessory

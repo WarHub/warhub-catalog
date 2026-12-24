@@ -1,0 +1,20 @@
+manufacturer: green-stuff-world
+reason: >-
+  Green Stuff World's own shop files nearly everything it makes; these are products only a
+  retailer lists, read name by name on 2026-12-23. A tool, a decal and a base are all supplies.
+
+clauses:
+  - nameMatches: '\bdecals\b'
+    category: hobby-auxiliary
+  - nameMatches: '\bdry brush set\b'
+    category: hobby-auxiliary
+    role: applicator
+  - nameMatches: '\bbases \d+ ?mm\b'
+    category: hobby-auxiliary
+    role: basing
+  - nameMatches: '\bhobby chain\b'
+    category: hobby-auxiliary
+    role: build
+  - nameMatches: '\b(air compressor|magnifying glasses|refillable marker|tape \d+ inches)\b'
+    category: hobby-auxiliary
+    role: tool

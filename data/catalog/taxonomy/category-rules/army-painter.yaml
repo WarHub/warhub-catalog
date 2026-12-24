@@ -1,0 +1,33 @@
+manufacturer: army-painter
+reason: >-
+  The Army Painter's codes name the kind: `TL` tools, `ST` tool and brush sets, `BF` basing, `GM`
+  its GameMaster range of everything. A shop's shelf decides most of them; these are the rest,
+  read name by name on 2026-12-23.
+
+clauses:
+  - nameMatches: '\bwargaming dice\b'
+    category: game-accessory
+  - nameMatches: '\bbrush(es)?\b(?![- ]on\b)'
+    category: hobby-auxiliary
+    role: applicator
+  - nameMatches: '\bpaint set\b'
+    category: paint-set
+    packaging: set
+  - nameMatches: '\bfoam cutter\b'
+    category: hobby-auxiliary
+    role: tool
+  - nameMatches: '\bglue activator\b'
+    category: hobby-auxiliary
+    role: build
+  - codeMatches: '^SM1\d{3}$'
+    role: colour
+    note: Speedpaint Markers
+  - codeMatches: '^BF\d{4}$'
+    category: hobby-auxiliary
+    role: basing
+  - codeMatches: '^TL\d{4}$'
+    category: hobby-auxiliary
+    role: tool
+  - codeMatches: '^ST\d{4}$'
+    category: hobby-auxiliary
+    packaging: set

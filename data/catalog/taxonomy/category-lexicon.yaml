@@ -73,6 +73,11 @@ entries:
   - nameMatches: '\bOBJECTIVE MARKERS?\b'
     category: game-accessory
     measured: reaches 5 undecided; 1 control, 1 agrees
+  - nameMatches: '^(?!.*\bDICE\b.*\bDICE\b)(?!.*\bD6\b).*\bDICE BAG\b'
+    category: merch
+    measured: >-
+      a bag alone (categories.yaml `merch`); reaches 9 of the 33 names with a dice bag that a table does
+      not decide, and leaves the 21 that come with dice to the entry below
   - nameMatches: '\bDICE\b'
     category: game-accessory
     measured: >-

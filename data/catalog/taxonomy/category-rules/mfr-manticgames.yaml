@@ -48,6 +48,37 @@ noneOf:
     note: fiction -- the factions in the story are not the games the book belongs to
 
 clauses:
+  # Read by name on 2026-12-23, ahead of the shelves: each stands on a shelf that says what else is there.
+  - nameMatches: '\bDungeon Adventures (I|II|III|IV):'
+    category: terrain
+    note: 20 to 30 pieces of scenery each, a paper mat and an adventure to play on it
+  - nameMatches: '\b(dice booster|token sheet|tokens pack|tokens digital)\b'
+    category: game-accessory
+  - nameMatches: '\b(captain|magic|survivor|unit|equipment) cards\b|\bpower dice pack\b|\bcards upgrade bundle\b|\broster sheet\b|\bGM screen$'
+    category: game-accessory
+  - nameMatches: '\bvanguard rulebook\b|\bcampaign book\b|\bice and iron\b|\bvanguard free warbands\b'
+    category: book
+    note: 5 rows on Vanguard's and Kings of War's shelves of models
+  - nameMatches: '^TerrainCrate.*\b(scenery advent|dungeons advent)\b'
+    category: terrain
+  - nameMatches: '^TerrainCrate.*\bminiatures advent\b'
+    category: miniatures
+  - nameMatches: '^(Dungeon Saga: )?(Legendary Heroes of|Heroes of (Mantica|Kickstarter)|Denizens of the Abyss|Green Rage Miniature|Dungeon Critters)\b|\bholiday hellboy miniature\b|\bnimue the blood queen booster\b|\b(hecate monster|agent) booster\b'
+    category: miniatures
+    note: >-
+      packs that hold figures and their cards alone, on the shelves of two board games; the expansions
+      beside them bring tiles and adventures and stay games
+  - nameMatches: '\barmy painter\b(?!.*\bbrush\b).*\b(washes|hobby|starter|mega|paint) set\b|\bfanatic: mega set\b'
+    category: paint-set
+    packaging: set
+  - nameMatches: '\bmessenger bag\b'
+    category: merch
+  - nameMatches: '\badventurer.s companion\b'
+    category: book
+  - nameMatches: '\bdiorama$'
+    category: miniatures
+    note: a collector's model, on the shelf of the board game it comes from
+
   # --- the two membership questions a game clause cannot answer --------------------------------
   # FICTION HAS A UNIVERSE AND NO GAME. The two shelves vetoed above for the game axis name the
   # setting exactly: Mantic files its novels under the universe they are set in, and `Pious
