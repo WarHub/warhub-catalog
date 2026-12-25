@@ -62,7 +62,8 @@ _WINDOWS = {n: bytes([n]).decode("cp1252", "ignore") for n in range(0x80, 0xA0)}
 def plain_name(name: str) -> str:
     text = html.unescape(name).translate(_WINDOWS)
     # `Cf` is the invisible kind: a soft hyphen, a zero-width space, a byte-order mark.
-    return " ".join("".join(c for c in text if unicodedata.category(c) != "Cf").split())
+    text = " ".join("".join(c for c in text if unicodedata.category(c) != "Cf").split())
+    return text.replace("( ", "(").replace(" )", ")")
 
 
 def _plainly_named(row: Observation) -> Observation:

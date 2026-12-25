@@ -1,31 +1,55 @@
 manufacturer: perry-miniatures
 reason: >-
-  ALAN AND MICHAEL PERRY'S OWN COMPANY, 33 products here, all off Warlord's webstore. 28 are
-  already `miniatures`; the five left divide two ways and the code says which.
+  PERRY'S NUMBER BEGINS WITH THE RANGE, and a range is one army of one war, so the number decides what a product is
+  and which period it belongs to. Read 2026-12-25 off the 3,085 numbers in Perry's own shop (mfr-perry) and
+  the category each range has there. Its figures are for any rules, so they have a period and no game.
 
 
-  `RPB` IS THE PLASTIC BUILDING RANGE and the only part of Perry's catalogue that is not figures:
-  `Medieval Cottage (1300-1700) plastic boxed set`, `North American Farmhouse 1750-1900`,
-  `North American Store 1800-1900`. Everything else is 28mm historical infantry and cavalry.
+  `B` NUMBERS THE ACCESSORIES one after another, whatever they are: bases, scenery, and loose sprues of the plastic
+  sets. Those are listed by number. `D` is a deal of several boxes and packs.
+
+
+  WHAT HAS NO NUMBER is a book, a print or a bundle of them, and the shop's category says which.
 clauses:
-  - codeMatches: '^RPB'
+  # --- what it is ----------------------------------------------------------------------------------
+  - codeMatches: '^(RPB\d+|B(9|10|11|12|13|14|27|33|34|36|45|47|48|56|57|60|75|76|90|95)|SAM6[23])$'
     category: terrain
-    note: 3 undecided; no control, all three names read
-  - codeMatches: '^[A-Z]{2,6}\s?\d'
+    note: houses, barns, fences, tents and barrels, the boards of TravelBattle, and two barricades
+  - codeMatches: '^B(1|2|3|4|5|6|7|8|35|49|50|51|52|53|59|63|64|65|71|80|92)$'
+    category: hobby-auxiliary
+    role: basing
+  - codeMatches: '^SAM-MON'
+    category: hobby-auxiliary
+    note: transfers
+  - codeMatches: '^MUG\d'
+    category: merch
+  - codeMatches: '^[A-Z]{1,4}\s?\d'
     category: miniatures
-    note: 2 undecided; control 28, 100%
 
-  # WHICH PERIOD. Perry's ranges are historical figures for any rules the buyer prefers, so they
-  # are placed by SETTING and no game: every name in the range says its war, and every war here is
-  # in the Horse and Musket period (1700-1900) -- the American Civil War, the Napoleonic Wars,
-  # the American War of Independence, the Franco-Prussian War.
-  - nameMatches: '\b(american civil war|napoleonic|war of independence|franco-prussian|hussars|continental infantry)\b'
-    settings: [horse-and-musket]
-  - nameMatches: '\b(american civil war|napoleonic|war of independence|french[ -]indian|FIW|waterloo|anglo[- ]zulu|zulu war|zulus?|rorke.?s drift|marlborough|comanche|seminole|crazy horse|american revolutionary war|chasseurs a cheval 1808|mahdist|afghan(istan)?\b.*(tribesmen|sudan))\b'
-    settings: [horse-and-musket]
-  - nameMatches: '\b(normandy|pacific theatre|beachhead|eastern european|flak bunker|coastal defence bunker|panzernest|wwii|ww2|world war (ii|two)|german army grenadier 1944|afrikakorps|desert rats|(19[34]\d)-(19)?4\d|case blue)\b'
-    settings: [world-war-two]
-
-  - nameMatches: '\bbattle set\b'
+  - codeMatches: '^D\d+$'
+    packaging: bundle
+  - nameMatches: '\bdeal$'
+    packaging: bundle
+  - nameMatches: '\bbattle set\b|\b(skirmish|battle) in a box\b|^TravelBattle$'
     category: miniatures
     packaging: set
+
+  # --- which game and period -------------------------------------------------------------------------
+  - codeMatches: '^(TBL?\d+|BB2|B(56|57|58|59|60))$'
+    gameSystems: [travelbattle]
+  - codeMatches: '^((WR|AO|CU|MA|EA)\d+|B(21|26|29|41|55)|D(25|26|27|28|29|30|31|47|48))$'
+    settings: [ancient-and-medieval]
+  - codeMatches: '^(SAM|KOR|ECW|SW|BR)(\d+$|-MON)'
+    settings: [pike-and-shot]
+  - codeMatches: '^((WW|GWW|FWW|ITWW|US|BM)\d+|B(37|38))$'
+    settings: [world-war-two]
+  - codeMatches: '^(ACW|AN|AW|BAV|BB|BH|BIF|CAT|CFB|CFW|DAN|DB|DOW|EP|FE|FN|FRE|ISA|KH|MF|MUG|NBK|NCR|NN|NX|OT|PE|PEP|PN|PORT|PRU|RCS|REV[AFV]|RN|RPN|SA|SAX|SB|SKM|SPA|SU|SWED|TA|TBL?|VLW)\s?\d+(-BRIG)?$'
+    settings: [horse-and-musket]
+  - codeMatches: '^D(?!(2[5-9]|30|31|47|48)$)\d+$'
+    settings: [horse-and-musket]
+    note: the deals between are of the Wars of the Roses
+  - codeMatches: '^B(15|16|17|18|19|20|22|23|24|25|28|30|31|32|39|40|43|44|46|54|61|62|66|67|68|69|70|72|73|74|77|78|79|81|82|83|84|85|86|87|88|89|91|93|94)$'
+    settings: [horse-and-musket]
+  # As other shops name them.
+  - nameMatches: '\b(american civil war|napoleonic|american war of independence|franco-prussian|anglo[- ]zulu)\b'
+    settings: [horse-and-musket]

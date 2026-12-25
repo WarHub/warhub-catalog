@@ -28,6 +28,18 @@
 # change, an edition-content change, or a premium/limited-variant line make them DISTINCT products
 # with no lineage at all.
 joins:
+  # Other publishers' books in Perry's shop, which gives them no number of their own: the same titles at Warlord's
+  # list prices, and Renedra's barn (2026-12-25).
+  'mfr-perry:15278': warlord-games/309910019
+  'mfr-perry:16779': warlord-games/309910009
+  'mfr-perry:16787': warlord-games/309910010
+  'mfr-perry:16784': warlord-games/309910012
+  'mfr-perry:16785': warlord-games/WG-BP006
+  'mfr-perry:16788': warlord-games/WGB-14
+  'mfr-perry:16792': warlord-games/309910005
+  'mfr-perry:172392': warlord-games/109913204
+  'mfr-perry:174948': warlord-games/209914001
+  'mfr-perry:191088': renedra/RNPB
   # Renedra's sprues, which Radaddel sells without a number: its German name, size and count are those of
   # North Star's row (2026-12-25).
   'ret-radaddel:100-mm-x-50-mm-flache-bases-4stuck': renedra/BASE15
@@ -202,6 +214,11 @@ joins:
 #
 # NOT USED AS EVIDENCE: any of these records' own url slugs or image filenames.
 reassignManufacturer:
+  # `Spectre – Out of Time`, a supplement for Spectre: Operations that Perry's shop sells.
+  'mfr-perry:183886': spectre-miniatures
+  # Joined above to records that rest on one other shop's row, which would leave Perry as the maker.
+  'mfr-perry:16785': warlord-games
+  'mfr-perry:191088': renedra
   # Goods another maker's shelf or a general vendor word hides at a shop.
   'ret-tistaminis:dead-mans-hand-us-cavalry': great-escape-games
   'ret-tistaminis:gangs-of-rome-two-player-starter-set-2nd-edition': footsore-miniatures
@@ -291,6 +308,9 @@ reassignManufacturer:
 
 # `{observation key: [barcodes to disbelieve]}` -- see Matches.rejectEans in resolve/join.py.
 rejectEans:
+  # Radaddel gives Perry's Desert Rats 9780201379624. 978 is the range of book numbers, and the box is 38 plastic
+  # soldiers: the shop has some book's number there (2026-12-25).
+  'ret-radaddel:desert-rats-1940-1943': ['9780201379624']
   # TTCombat's own shop gives two brushes one barcode. Its Kolinsky brushes run 2 (5061024728122),
   # 1 (...139), 0 (...146), 2/0 (...153), 3/0 (...160), so the number is brush 0's, not brush 3's (2026-12-24).
   'mfr-ttcombat:kolinsky-sable-brush-3': ['5061024728146']

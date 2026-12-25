@@ -1,6 +1,6 @@
 ## Acquisition health
 
-6 of 51 sources were not read by their latest run:
+6 of 52 sources were not read by their latest run:
 
 | source | status | run | why | recent runs |
 |---|---|---|---|---|
@@ -46,6 +46,7 @@
 | mfr-osprey | 2026-12-25 | True | 202 | 0 | ok 1 | electronic_only=25, fetched_pages=472, gone=1, other_imprints=232, products_seen=202 |
 | mfr-para-bellum | 2026-12-24 | True | 434 | 15 | ok 14 | detail_fetch_errors=0, details_fetched=0, details_throttled=0, fetched_pages=6, gtins_found=0, pages_gone=0, products_seen=434, reported_total=434, skipped_unknown_vendor=0, unmapped_hints=85 |
 | mfr-pegaso | 2026-12-24 | True | 133 | 0 | ok 1 | categories_swept=2, fetched_pages=6, products_seen=133, skipped_unknown_vendor=0 |
+| mfr-perry | 2026-12-25 | True | 3114 | 0 | ok 1 | detail_fetch_errors=0, details_fetched=0, details_throttled=0, excluded_keys=6, excluded_retracted=0, fetched_pages=33, gtins_found=0, pages_gone=0, products_seen=3120, reported_total=3120, skipped_unknown_vendor=0, unmapped_hints=6238 |
 | mfr-reaper | 2026-12-23 |  | 571 |  | ok 1 |  |
 | mfr-revell | 2026-12-24 | True | 306 | 0 | ok 1 | barcodes_found=0, detail_fetch_errors=0, details_fetched=0, enumeration_capped=0, enumeration_capped_by_400=0, fetched_pages=7, kept_paint_products=306, out_of_scope_vendor=0, products_seen=1313, skipped_code=1007, skipped_type=0, skipped_unknown_vendor=0 |
 | mfr-scale75 | 2026-12-23 |  | 556 |  | ok 1 |  |

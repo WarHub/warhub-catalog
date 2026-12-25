@@ -5,7 +5,8 @@ GW's trade sheets print every name in capitals: `KILL TEAM: CORSAIR VOIDSCARRED`
 The capitals are the sheet's. GW's own stores and its resellers write the same words the usual way,
 so each word is written as most names of that maker's products write it, and where none does, as most
 names of all products do. Its form at the start of a phrase and its form within one are counted apart
-(`The` and `the`). A word nobody writes gets a capital first letter, or stays as it is where it is
+(`The` and `the`). A name that reads as a sentence (`Union Infantry in sack coats skirmishing`) does not say
+how a title writes its small letters. A word nobody writes gets a capital first letter, or stays as it is where it is
 short enough to be an abbreviation.
 
 A source says that it prints names like this with `namesInCapitals` in its descriptor. A name in
@@ -70,6 +71,13 @@ def _loud(words: list[tuple[str, str, bool]]) -> list[bool]:
     return loud
 
 
+def _is_title(words: list[tuple[str, str, bool]]) -> bool:
+    """Whether two thirds of the words within a phrase have a capital, not counting short ones and the second
+    half of a word like `Gore-gruntas`."""
+    capital = [word[0].isupper() for before, word, first in words if not first and before != "-" and len(word) > 3]
+    return 3 * sum(capital) >= 2 * len(capital)
+
+
 class Spelling:
     def __init__(self, names: Iterable[str], otherwise: "Spelling | None" = None) -> None:
         self._seen: dict[tuple[str, bool], Counter[str]] = defaultdict(Counter)
@@ -77,8 +85,9 @@ class Spelling:
         for name in names:
             words = _words(name)
             if not in_capitals(name):
+                title = _is_title(words)
                 for (_, word, first), loud in zip(words, _loud(words), strict=True):
-                    if not loud:
+                    if not loud and (title or not word[:1].islower()):
                         word = word.replace("’", "'")
                         self._seen[word.lower(), first][word] += 1
 

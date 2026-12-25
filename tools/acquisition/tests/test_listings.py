@@ -65,6 +65,7 @@ def test_a_makers_free_download_stays_free() -> None:
         ("Movement &amp; Range Tools Pack", "Movement & Range Tools Pack"),
         ("Neoprene Mat 48\x94x48\x94", "Neoprene Mat 48”x48”"),
         ("\ufeffThe Early\u200b Libyan cha\xadriot", "The Early Libyan chariot"),
+        ("Plastic Infantry ( box of 36 figures )", "Plastic Infantry (box of 36 figures)"),
         ("Galadriel™ & Celeborn – “Lothlórien”", "Galadriel™ & Celeborn – “Lothlórien”"),
     ],
 )
