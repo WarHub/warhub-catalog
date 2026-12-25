@@ -75,6 +75,13 @@ def _lifecycle(members: list[Observation], kinds: dict[str, str], miss_threshold
     return "suspected-discontinued", len(dropped) == len(shops)
 
 
+# What a shop shows in place of a picture it does not have: a card that says so (Goblin Gaming's `demo_` files are
+# all one), a brand's logo, and a page's background, which the old import took with the end of its CSS rule.
+_NO_PICTURE = re.compile(
+    r"coming[-_ ]?soon|(?<![a-z])no-?image|/product-default|/demo_[0-9a-f]{8}-|/vallejo-logo|\);$", re.IGNORECASE
+)
+
+
 def _stated(member: Observation, name: str, withdrawn: bool) -> object | None:
     """What a row states in one of `_DIRECT_FIELDS`.
 
@@ -83,6 +90,8 @@ def _stated(member: Observation, name: str, withdrawn: bool) -> object | None:
     last one, for a product no longer sold, and out of date for one that is.
     """
     value = getattr(member, name)
+    if name == "imageUrl" and value and _NO_PICTURE.search(value):
+        return None
     captured = member.hints.get("archiveTimestamp")
     if value is None or not captured:
         return value

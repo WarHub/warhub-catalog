@@ -108,6 +108,21 @@ def test_an_archived_page_is_linked_as_captured_and_prices_only_what_is_no_longe
     assert (sold.status, sold.url, sold.priceGbp) == ("current", capture, None)
 
 
+def test_a_card_that_says_there_is_no_picture_is_none() -> None:
+    def picture(*urls: str) -> str | None:
+        rows = [obs(f"{source}:1", imageUrl=url) for source, url in zip(("mfr-gw", "ret-a"), urls)]
+        return resolve_attributes("m/1", rows, KINDS, NO_EAN, None).imageUrl
+
+    cards = [
+        "https://cdn/files/ImageComingSoon_8cf05dbd.png?v=1", "https://cdn/files/Product_Image_Coming_Soon.webp",
+        "https://cdn/files/NoImageProduct_d5ea475d.webp", "https://media/product-default-1.jpg",
+        "https://cdn/files/demo_997377dc-1e08-4903-a01c-f3b21ff80675.jpg?v=1", "https://cdn/uploads/SW_StarField.webp);",
+    ]
+    assert [picture(card) for card in cards] == [None] * 6
+    assert picture(cards[0], "https://ret/img.jpg") == "https://ret/img.jpg", "another shop has one"
+    assert picture("https://cdn/files/casino-image.jpg") == "https://cdn/files/casino-image.jpg"
+
+
 def test_curated_discontinued_hint_wins() -> None:
     members = [obs("legacy-catalog:a", hints={"status": "delisted"}), obs("mfr-gw:b", missStreak=0)]
     product = resolve_attributes("e", members, KINDS, NO_EAN, None)
