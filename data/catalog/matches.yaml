@@ -28,6 +28,23 @@
 # change, an edition-content change, or a premium/limited-variant line make them DISTINCT products
 # with no lineage at all.
 joins:
+  # One page of the maker's shop that the old import and today's reader have under two titles, and without a
+  # number. The old id does not move when the title changes again (2026-12-25).
+  'mfr-cmon:a-song-of-ice-fire-tactics-cmon-play': cmon/a-song-of-ice-fire-tactics-cmon-play
+  'mfr-cmon:frozen-shore-bear-riders': cmon/free-folk-frozen-shore-bear-riders
+  'legacy-catalog:cmon/asoiaf/stark/stark-sworn-swords': cmon/CMN0056
+  'mfr-wyrd-store:outcast-t-shirt': wyrd-games/outcast-t-shirt
+  'mfr-wyrd-store:red-guild-t-shirt': wyrd-games/guild-t-shirt
+  'mfr-wyrd-store:tos-abyssinia-t-shirt': wyrd-games/tos-abyssinia-t-shirt
+  'mfr-wyrd-store:tos-cult-of-the-burning-man-t-shirt': wyrd-games/tos-cult-of-the-burning-man-t-shirt
+  'mfr-wyrd-store:tos-gibbering-hordes-t-shirt': wyrd-games/tos-gibbering-hordes-t-shirt
+  'mfr-wyrd-store:tos-kings-empire-t-shirt': wyrd-games/tos-king-s-empire-t-shirt
+  'mfr-wyrd-store:vagrantsong-mens-classic-tee': wyrd-games/vagrantsong-men-s-classic-t-shirt
+  'mfr-wyrd-store:vagrantsong-womens-relaxed-t-shirt': wyrd-games/vagrantsong-women-s-relaxed-t-shirt
+  'mfr-wyrd-store:wyrd-webstore-waldo-gift-bucks': wyrd-games/wyrd-webstore-waldo-gift-bucks
+  'mfr-manticgames:539321': mantic-games/april-2026-all-new-bundle
+  'mfr-manticgames:539222': mantic-games/april-2026-all-releases-bundle
+  'mfr-manticgames:539221': mantic-games/heroes-of-reach-bundle
   # Listings of Corvus Belli's boxes without its number, by the maker's own title (2026-12-25). Radaddel's two N5
   # books are the English ones, by title and tag; their barcodes are the next after those other shops state.
   'legacy-catalog:corvus-belli/aristeia/general/all-in-one-aristeia-core-prime-time-bundle': corvus-belli/CBARI50
