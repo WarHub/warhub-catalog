@@ -23,6 +23,7 @@
 | mfr-andrea | 2026-12-24 | True | 106 | 0 | ok 1 | detail_fetch_errors=0, detail_not_found=0, detail_parse_misses=0, details_fetched=1, eans_found=0, fetched_listings=8, fetched_sitemaps=0, ml_parsed=61, prices_found=106, products_enumerated=106, sitemap_urls_filtered=330, sitemap_urls_total=330, skipped_non_product=224, skipped_unknown_vendor=0 |
 | mfr-armypainter | 2026-07-23 |  | 794 |  | ok 1 |  |
 | mfr-artizan | 2026-12-25 | True | 802 | 0 | ok 1 | fetched_pages=74, products_seen=802, skipped_shelves=0, skipped_unknown_vendor=0 |
+| mfr-atomicmass | 2026-12-25 | True | 307 | 0 | ok 1 | fetched_pages=7, products_seen=307, skipped_no_code=0, skipped_unknown_vendor=0 |
 | mfr-cmon | 2026-07-13 |  | 320 |  | ok 1 |  |
 | mfr-colour-forge | 2026-12-24 | True | 203 | 0 | ok 2 | detail_fetch_errors=0, details_fetched=0, details_throttled=0, excluded_keys=14, excluded_retracted=0, fetched_pages=4, gtins_found=0, pages_gone=0, products_seen=217, reported_total=217, skipped_unknown_vendor=0, unmapped_hints=416 |
 | mfr-copplestone | 2026-12-25 | True | 356 | 0 | ok 1 | fetched_pages=31, products_seen=356, skipped_shelves=0, skipped_unknown_vendor=0 |

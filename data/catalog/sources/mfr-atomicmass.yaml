@@ -1,0 +1,17 @@
+id: mfr-atomicmass
+kind: manufacturer
+makes: [atomic-mass-games]
+strategy: atomic-mass
+baseUrl: https://www.atomicmassgames.com
+scope:
+  manufacturer: Atomic Mass Games
+politeness:
+  rps: 0.5
+contract:
+  # 307 on 2026-12-25.
+  minCount: 260
+  maxDropPct: 30
+  requiredFieldRates:
+    name: 1.0
+    sku: 1.0
+    imageUrl: 0.95

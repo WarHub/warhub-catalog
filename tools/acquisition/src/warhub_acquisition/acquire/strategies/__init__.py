@@ -1,6 +1,7 @@
 """Strategy implementations: importing this package registers all of them into STRATEGIES."""
 from warhub_acquisition.acquire.strategies import algolia  # noqa: F401
 from warhub_acquisition.acquire.strategies import appsync  # noqa: F401
+from warhub_acquisition.acquire.strategies import atomic_mass  # noqa: F401
 from warhub_acquisition.acquire.strategies import barcode_db  # noqa: F401
 from warhub_acquisition.acquire.strategies import cdx_archive  # noqa: F401
 from warhub_acquisition.acquire.strategies import gw_trade_sheets  # noqa: F401
