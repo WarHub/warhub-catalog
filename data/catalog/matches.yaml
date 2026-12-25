@@ -1042,8 +1042,11 @@ supersessions:
   # same theme, edge, size and number of bases, by the old shop's text and the new shop's title. The old shop's
   # Beveled Edge is the new one's Round Bases (the addresses of some of those pages still say beveled-edge), its
   # Round Lip is Round Edge, its 01 to 04 are A to D, and its 25x70 mm is 70x25 mm: both shops show the same
-  # photographs. Not linked: the 55 mm bases, one to a pack then and two now, and the largest ovals, whose sizes
-  # are not the same now. The new Urban Rubble of 120x92 mm is not the old one of 95x120 mm but another casting.
+  # photographs. The largest ovals are measured anew: 95x120 mm is 120x92 mm, 168x106 mm is 170x105 mm, and
+  # 90x150 mm is 150x90 or 150x92 mm. Those are paired one by one, where the two shops' pictures show the same
+  # sculpt. Not linked: the 55 mm bases, one to a pack then and two now; Urban Rubble of 95x120 mm, whose new one
+  # is another casting; and nine large ovals whose pictures are missing or do not settle it (BATKB01, BBF90150,
+  # BBFFB01, BDM90150, BFSKB01, BHBFB01, BHBKB01, BTSKB01, BUSKB01).
   # Flagstone's Round Edge has names for ids because its new numbers belong to another theme (`rejectCodes`).
   secret-weapon-miniatures/BAG2501: secret-weapon-miniatures/R25MM-AG-10
   secret-weapon-miniatures/BAG3201: secret-weapon-miniatures/R32MM-AG-10
@@ -1052,6 +1055,8 @@ supersessions:
   secret-weapon-miniatures/BAG6001: secret-weapon-miniatures/R60MM-AG-A-1
   secret-weapon-miniatures/BAG6002: secret-weapon-miniatures/R60MM-AG-B-2
   secret-weapon-miniatures/BAGBB01: secret-weapon-miniatures/OV-70X25MM-AG-3
+  secret-weapon-miniatures/BAGFB01: secret-weapon-miniatures/OV-120X92MM-AG-1
+  secret-weapon-miniatures/BAGKB01: secret-weapon-miniatures/OV-170X105MM-AG-1
   secret-weapon-miniatures/BAI1001: secret-weapon-miniatures/R100MM-AI-1
   secret-weapon-miniatures/BAI1051: secret-weapon-miniatures/OV-105X70MM-AI-1
   secret-weapon-miniatures/BAI2501: secret-weapon-miniatures/R25MM-AI-10
@@ -1062,6 +1067,8 @@ supersessions:
   secret-weapon-miniatures/BAI6002: secret-weapon-miniatures/R60MM-AI-B-2
   secret-weapon-miniatures/BAI7501: secret-weapon-miniatures/OV-75X40MM-AI-1
   secret-weapon-miniatures/BAIBB01: secret-weapon-miniatures/OV-70X25MM-AI-3
+  secret-weapon-miniatures/BAIFB01: secret-weapon-miniatures/OV-120X92MM-AI-1
+  secret-weapon-miniatures/BAIKB01: secret-weapon-miniatures/OV-170X105MM-AI-1
   secret-weapon-miniatures/BAS1051: secret-weapon-miniatures/OV-105X70MM-AS-1
   secret-weapon-miniatures/BAS2501: secret-weapon-miniatures/R25MM-AS-10
   secret-weapon-miniatures/BAS3201: secret-weapon-miniatures/R32MM-AS-10
@@ -1072,6 +1079,8 @@ supersessions:
   secret-weapon-miniatures/BAS6035: secret-weapon-miniatures/OV-60X35MM-AS-1
   secret-weapon-miniatures/BAS7501: secret-weapon-miniatures/OV-75X40MM-AS-1
   secret-weapon-miniatures/BASBB01: secret-weapon-miniatures/OV-70X25MM-AS-3
+  secret-weapon-miniatures/BASFB01: secret-weapon-miniatures/OV-120X92MM-AS-1
+  secret-weapon-miniatures/BASKB01: secret-weapon-miniatures/OV-170X105MM-AS-1
   secret-weapon-miniatures/BAT1051: secret-weapon-miniatures/OV-105X70MM-AT-1
   secret-weapon-miniatures/BAT2501: secret-weapon-miniatures/R25MM-AT-10
   secret-weapon-miniatures/BAT3201: secret-weapon-miniatures/R32MM-AT-10
@@ -1082,6 +1091,7 @@ supersessions:
   secret-weapon-miniatures/BAT6035: secret-weapon-miniatures/OV-60X35MM-AT-1
   secret-weapon-miniatures/BAT7501: secret-weapon-miniatures/OV-75X40MM-AT-1
   secret-weapon-miniatures/BATBB01: secret-weapon-miniatures/OV-70X25MM-AT-3
+  secret-weapon-miniatures/BATFB01: secret-weapon-miniatures/OV-120X92MM-AT-1
   secret-weapon-miniatures/BBF1001: secret-weapon-miniatures/R100MM-BF-1
   secret-weapon-miniatures/BBF1051: secret-weapon-miniatures/OV-105X70MM-BF-1
   secret-weapon-miniatures/BBF2501: secret-weapon-miniatures/R25MM-BF-10
@@ -1094,6 +1104,7 @@ supersessions:
   secret-weapon-miniatures/BBF7501: secret-weapon-miniatures/OV-75X40MM-BF-1
   secret-weapon-miniatures/BBF8001: secret-weapon-miniatures/R80MM-BF-1
   secret-weapon-miniatures/BBFBB01: secret-weapon-miniatures/OV-70X25MM-BF-3
+  secret-weapon-miniatures/BBFKB01: secret-weapon-miniatures/OV-170X105MM-BF-1
   secret-weapon-miniatures/BBW1051: secret-weapon-miniatures/OV-105X70MM-BW-1
   secret-weapon-miniatures/BBW2501: secret-weapon-miniatures/R25MM-BW-10
   secret-weapon-miniatures/BBW3201: secret-weapon-miniatures/R32MM-BW-10
@@ -1105,6 +1116,8 @@ supersessions:
   secret-weapon-miniatures/BBW7501: secret-weapon-miniatures/OV-75X40MM-BW-1
   secret-weapon-miniatures/BBW8001: secret-weapon-miniatures/R80MM-BW-1
   secret-weapon-miniatures/BBWBB01: secret-weapon-miniatures/OV-70X25MM-BW-3
+  secret-weapon-miniatures/BBWFB01: secret-weapon-miniatures/OV-120X92MM-BW-1
+  secret-weapon-miniatures/BBWKB01: secret-weapon-miniatures/OV-170X105MM-BW-1
   secret-weapon-miniatures/BCF1051: secret-weapon-miniatures/OV-105X70MM-CF-1
   secret-weapon-miniatures/BCF2501: secret-weapon-miniatures/R25MM-CF-10
   secret-weapon-miniatures/BCF3201: secret-weapon-miniatures/R32MM-CF-10
@@ -1115,6 +1128,8 @@ supersessions:
   secret-weapon-miniatures/BCF6035: secret-weapon-miniatures/OV-60X35MM-CF-1
   secret-weapon-miniatures/BCF7501: secret-weapon-miniatures/OV-75X40MM-CF-1
   secret-weapon-miniatures/BCFBB01: secret-weapon-miniatures/OV-70X25MM-CF-3
+  secret-weapon-miniatures/BCFFB01: secret-weapon-miniatures/OV-120X92MM-CF-1
+  secret-weapon-miniatures/BCFKB01: secret-weapon-miniatures/OV-170X105MM-CF-1
   secret-weapon-miniatures/BCI1051: secret-weapon-miniatures/OV-105X70MM-CI-1
   secret-weapon-miniatures/BCI2501: secret-weapon-miniatures/R25MM-CI-10
   secret-weapon-miniatures/BCI3201: secret-weapon-miniatures/R32MM-CI-10
@@ -1125,6 +1140,8 @@ supersessions:
   secret-weapon-miniatures/BCI6035: secret-weapon-miniatures/OV-60X35MM-CI-1
   secret-weapon-miniatures/BCI7501: secret-weapon-miniatures/OV-75X40MM-CI-1
   secret-weapon-miniatures/BCIBB01: secret-weapon-miniatures/OV-70X25MM-CI-3
+  secret-weapon-miniatures/BCIFB01: secret-weapon-miniatures/OV-120X92MM-CI-1
+  secret-weapon-miniatures/BCIKB01: secret-weapon-miniatures/OV-170X105MM-CI-1
   secret-weapon-miniatures/BDB1001: secret-weapon-miniatures/R100MM-DB-1
   secret-weapon-miniatures/BDB1051: secret-weapon-miniatures/OV-105X70MM-DB-1
   secret-weapon-miniatures/BDB2501: secret-weapon-miniatures/R25MM-DB-10
@@ -1136,6 +1153,8 @@ supersessions:
   secret-weapon-miniatures/BDB7501: secret-weapon-miniatures/OV-75X40MM-DB-1
   secret-weapon-miniatures/BDB8001: secret-weapon-miniatures/R80MM-DB-1
   secret-weapon-miniatures/BDBBB01: secret-weapon-miniatures/OV-70X25MM-DB-3
+  secret-weapon-miniatures/BDBFB01: secret-weapon-miniatures/OV-120X92MM-DB-1
+  secret-weapon-miniatures/BDBKB01: secret-weapon-miniatures/OV-170X105MM-DB-1
   secret-weapon-miniatures/BDM1051: secret-weapon-miniatures/OV-105X70MM-DMS-1
   secret-weapon-miniatures/BDM2501: secret-weapon-miniatures/R25MM-DMS-10
   secret-weapon-miniatures/BDM2502: secret-weapon-miniatures/R25MM-DMS-B-10
@@ -1147,6 +1166,7 @@ supersessions:
   secret-weapon-miniatures/BDM7501: secret-weapon-miniatures/OV-75X40MM-DMS-1
   secret-weapon-miniatures/BDM8001: secret-weapon-miniatures/R80MM-DMS-1
   secret-weapon-miniatures/BDMBB01: secret-weapon-miniatures/OV-70X25MM-DMS-3
+  secret-weapon-miniatures/BDMFB01: secret-weapon-miniatures/OV-120X92MM-DMS-1
   secret-weapon-miniatures/BDS1051: secret-weapon-miniatures/OV-105X70MM-DS-1
   secret-weapon-miniatures/BDS2501: secret-weapon-miniatures/R25MM-DS-A-10
   secret-weapon-miniatures/BDS2502: secret-weapon-miniatures/R25MM-DS-B-10
@@ -1157,7 +1177,11 @@ supersessions:
   secret-weapon-miniatures/BDS6002: secret-weapon-miniatures/R60MM-DS-B-2
   secret-weapon-miniatures/BDS7501: secret-weapon-miniatures/OV-75X40MM-DS-1
   secret-weapon-miniatures/BDS8001: secret-weapon-miniatures/R80MM-DS-1
+  secret-weapon-miniatures/BDS90150: secret-weapon-miniatures/OV-150X90MM-DS-1
   secret-weapon-miniatures/BDSBB01: secret-weapon-miniatures/OV-70X25MM-DS-3
+  secret-weapon-miniatures/BDSFB01: secret-weapon-miniatures/OV-120X92MM-DS-A-1
+  secret-weapon-miniatures/BDSFB02: secret-weapon-miniatures/OV-120X92MM-DS-1
+  secret-weapon-miniatures/BDSKB01: secret-weapon-miniatures/OV-170X105MM-DS-1
   secret-weapon-miniatures/BDW1001: secret-weapon-miniatures/R100MM-DW-1
   secret-weapon-miniatures/BDW1051: secret-weapon-miniatures/OV-105X70MM-DW-1
   secret-weapon-miniatures/BDW2501: secret-weapon-miniatures/R25MM-DW-10
@@ -1171,6 +1195,8 @@ supersessions:
   secret-weapon-miniatures/BDW8001: secret-weapon-miniatures/R80MM-DW-1
   secret-weapon-miniatures/BDWBB01: secret-weapon-miniatures/OV-70X25MM-DW-A-3
   secret-weapon-miniatures/BDWBB02: secret-weapon-miniatures/OV-70X25MM-DW-B-3
+  secret-weapon-miniatures/BDWFB01: secret-weapon-miniatures/OV-120X92MM-DW-1
+  secret-weapon-miniatures/BDWKB01: secret-weapon-miniatures/OV-170X105MM-DW-1
   secret-weapon-miniatures/BFD1051: secret-weapon-miniatures/OV-105X70MM-FD-1
   secret-weapon-miniatures/BFD2501: secret-weapon-miniatures/R25MM-FD-10
   secret-weapon-miniatures/BFD3201: secret-weapon-miniatures/R32MM-FD-10
@@ -1181,7 +1207,10 @@ supersessions:
   secret-weapon-miniatures/BFD6035: secret-weapon-miniatures/OV-60X35MM-FD-1
   secret-weapon-miniatures/BFD7501: secret-weapon-miniatures/OV-75X40MM-FD-1
   secret-weapon-miniatures/BFD8001: secret-weapon-miniatures/R80MM-FD-1
+  secret-weapon-miniatures/BFD90150: secret-weapon-miniatures/OV-150X92MM-FD-1
   secret-weapon-miniatures/BFDBB01: secret-weapon-miniatures/OV-70X25MM-FD-3
+  secret-weapon-miniatures/BFDFB01: secret-weapon-miniatures/OV-120X92MM-FD-1
+  secret-weapon-miniatures/BFDKB01: secret-weapon-miniatures/OV-170X105MM-FD-1
   secret-weapon-miniatures/BFS1051: secret-weapon-miniatures/OV-105X70MM-FGS-1
   secret-weapon-miniatures/BFS2501: secret-weapon-miniatures/R25MM-FGS-10
   secret-weapon-miniatures/BFS3201: secret-weapon-miniatures/R32MM-FGS-10
@@ -1193,6 +1222,7 @@ supersessions:
   secret-weapon-miniatures/BFS7501: secret-weapon-miniatures/OV-75X40MM-FGS-1
   secret-weapon-miniatures/BFS8001: secret-weapon-miniatures/R80MM-FGS-1
   secret-weapon-miniatures/BFSBB01: secret-weapon-miniatures/OV-70X25MM-FGS-3
+  secret-weapon-miniatures/BFSFB01: secret-weapon-miniatures/OV-120X92MM-FGS-1
   secret-weapon-miniatures/BGS1051: secret-weapon-miniatures/OV-105X70MM-GS-1
   secret-weapon-miniatures/BGS2501: secret-weapon-miniatures/R25MM-GS-10
   secret-weapon-miniatures/BGS3201: secret-weapon-miniatures/R32MM-GS-10
@@ -1203,6 +1233,8 @@ supersessions:
   secret-weapon-miniatures/BGS6035: secret-weapon-miniatures/OV-60X35MM-GS-1
   secret-weapon-miniatures/BGS7501: secret-weapon-miniatures/OV-75X40MM-GS-1
   secret-weapon-miniatures/BGSBB01: secret-weapon-miniatures/OV-70X25MM-GS-3
+  secret-weapon-miniatures/BGSFB01: secret-weapon-miniatures/OV-120X92MM-GS-1
+  secret-weapon-miniatures/BGSKB01: secret-weapon-miniatures/OV-170X105MM-GS-1
   secret-weapon-miniatures/BHB1001: secret-weapon-miniatures/R100MM-HB-1
   secret-weapon-miniatures/BHB1051: secret-weapon-miniatures/OV-105X70MM-HB-1
   secret-weapon-miniatures/BHB2501: secret-weapon-miniatures/R25MM-HB-10
@@ -1225,6 +1257,8 @@ supersessions:
   secret-weapon-miniatures/BHW6035: secret-weapon-miniatures/OV-60X35MM-FS-1
   secret-weapon-miniatures/BHW7501: secret-weapon-miniatures/OV-75X40MM-FS-1
   secret-weapon-miniatures/BHWBB01: secret-weapon-miniatures/OV-70X25MM-FS-3
+  secret-weapon-miniatures/BHWFB01: secret-weapon-miniatures/OV-120X92MM-FS-1
+  secret-weapon-miniatures/BHWKB01: secret-weapon-miniatures/OV-170X105MM-FS-1
   secret-weapon-miniatures/BID1001: secret-weapon-miniatures/R100MM-ID-1
   secret-weapon-miniatures/BID2501: secret-weapon-miniatures/R25MM-ID-10
   secret-weapon-miniatures/BID3201: secret-weapon-miniatures/R32MM-ID-10
@@ -1232,7 +1266,10 @@ supersessions:
   secret-weapon-miniatures/BID6001: secret-weapon-miniatures/R60MM-ID-A-1
   secret-weapon-miniatures/BID6002: secret-weapon-miniatures/R60MM-ID-B-2
   secret-weapon-miniatures/BID8001: secret-weapon-miniatures/R80MM-ID-1
+  secret-weapon-miniatures/BID90150: secret-weapon-miniatures/OV-150X90MM-ID-1
   secret-weapon-miniatures/BIDBB01: secret-weapon-miniatures/OV-70X25MM-ID-3
+  secret-weapon-miniatures/BIDFB01: secret-weapon-miniatures/OV-120X92MM-ID-1
+  secret-weapon-miniatures/BIDKB01: secret-weapon-miniatures/OV-170X105MM-ID-1
   secret-weapon-miniatures/BLF1001: secret-weapon-miniatures/R100MM-LF-1
   secret-weapon-miniatures/BLF1051: secret-weapon-miniatures/OV-105X70MM-LF-1
   secret-weapon-miniatures/BLF1301: secret-weapon-miniatures/R130MM-LF-1
@@ -1246,6 +1283,8 @@ supersessions:
   secret-weapon-miniatures/BLF7501: secret-weapon-miniatures/OV-75X40MM-LF-1
   secret-weapon-miniatures/BLF8001: secret-weapon-miniatures/R80MM-LF-1
   secret-weapon-miniatures/BLFBB01: secret-weapon-miniatures/OV-70X25MM-LF-3
+  secret-weapon-miniatures/BLFFB01: secret-weapon-miniatures/OV-120X92MM-LF-1
+  secret-weapon-miniatures/BLFKB01: secret-weapon-miniatures/OV-170X105MM-LF-1
   secret-weapon-miniatures/BOB2501: secret-weapon-miniatures/R25MM-OB-10
   secret-weapon-miniatures/BOB3201: secret-weapon-miniatures/R32MM-OB-10
   secret-weapon-miniatures/BOB4001: secret-weapon-miniatures/R40MM-OB-5
@@ -1253,6 +1292,8 @@ supersessions:
   secret-weapon-miniatures/BOB6001: secret-weapon-miniatures/R60MM-OB-A-1
   secret-weapon-miniatures/BOB6002: secret-weapon-miniatures/R60MM-OB-B-2
   secret-weapon-miniatures/BOBBB01: secret-weapon-miniatures/OV-70X25MM-OB-3
+  secret-weapon-miniatures/BOBFB01: secret-weapon-miniatures/OV-120X92MM-OB-1
+  secret-weapon-miniatures/BOBKB01: secret-weapon-miniatures/OV-170X105MM-OB-1
   secret-weapon-miniatures/BRM1051: secret-weapon-miniatures/OV-105X70MM-RM-1
   secret-weapon-miniatures/BRM2501: secret-weapon-miniatures/R25MM-RM-A-10
   secret-weapon-miniatures/BRM2502: secret-weapon-miniatures/R25MM-RM-B-10
@@ -1269,6 +1310,8 @@ supersessions:
   secret-weapon-miniatures/BRM8001: secret-weapon-miniatures/R80MM-RM-1
   secret-weapon-miniatures/BRMBB01: secret-weapon-miniatures/OV-70X25MM-RM-A-3
   secret-weapon-miniatures/BRMBB02: secret-weapon-miniatures/OV-70X25MM-RM-B-3
+  secret-weapon-miniatures/BRMFB01: secret-weapon-miniatures/OV-120X92MM-RM-1
+  secret-weapon-miniatures/BRMKB01: secret-weapon-miniatures/OV-170X105MM-RM-1
   secret-weapon-miniatures/BRT1001: secret-weapon-miniatures/R100MM-RT-1
   secret-weapon-miniatures/BRT1051: secret-weapon-miniatures/OV-105X70MM-RT-1
   secret-weapon-miniatures/BRT2501: secret-weapon-miniatures/R25MM-RT-10
@@ -1281,6 +1324,8 @@ supersessions:
   secret-weapon-miniatures/BRT7501: secret-weapon-miniatures/OV-75X40MM-RT-1
   secret-weapon-miniatures/BRT8001: secret-weapon-miniatures/R80MM-RT-1
   secret-weapon-miniatures/BRTBB01: secret-weapon-miniatures/OV-70X25MM-RT-3
+  secret-weapon-miniatures/BRTFB01: secret-weapon-miniatures/OV-120X92MM-RT-1
+  secret-weapon-miniatures/BRTKB01: secret-weapon-miniatures/OV-170X105MM-RT-1
   secret-weapon-miniatures/BSH1001: secret-weapon-miniatures/R100MM-SH-1
   secret-weapon-miniatures/BSH1051: secret-weapon-miniatures/OV-105X70MM-SH-A-1
   secret-weapon-miniatures/BSH2501: secret-weapon-miniatures/R25MM-SH-10
@@ -1292,6 +1337,9 @@ supersessions:
   secret-weapon-miniatures/BSH6002: secret-weapon-miniatures/R60MM-SH-A-2
   secret-weapon-miniatures/BSH6035: secret-weapon-miniatures/OV-60X35MM-SH-1
   secret-weapon-miniatures/BSH8001: secret-weapon-miniatures/R80MM-SH-1
+  secret-weapon-miniatures/BSH90150: secret-weapon-miniatures/OV-150X92MM-SH-1
+  secret-weapon-miniatures/BSHFB01: secret-weapon-miniatures/OV-120X92MM-SH-1
+  secret-weapon-miniatures/BSHKB01: secret-weapon-miniatures/OV-170X105MM-SH-1
   secret-weapon-miniatures/BSI1051: secret-weapon-miniatures/OV-105X70MM-SI-1
   secret-weapon-miniatures/BSI2501: secret-weapon-miniatures/R25MM-SI-10
   secret-weapon-miniatures/BSI3201: secret-weapon-miniatures/R32MM-SI-10
@@ -1301,6 +1349,8 @@ supersessions:
   secret-weapon-miniatures/BSI6002: secret-weapon-miniatures/R60MM-SI-B-2
   secret-weapon-miniatures/BSI7501: secret-weapon-miniatures/OV-75X40MM-SI-1
   secret-weapon-miniatures/BSIBB01: secret-weapon-miniatures/OV-70X25MM-SI-3
+  secret-weapon-miniatures/BSIFB01: secret-weapon-miniatures/OV-120X92MM-SI-1
+  secret-weapon-miniatures/BSIKB01: secret-weapon-miniatures/OV-170X105MM-SI-1
   secret-weapon-miniatures/BSP1001: secret-weapon-miniatures/R100MM-SP-1
   secret-weapon-miniatures/BSP1051: secret-weapon-miniatures/OV-105X70MM-SP-1
   secret-weapon-miniatures/BSP2501: secret-weapon-miniatures/R25MM-SP-10
@@ -1313,6 +1363,8 @@ supersessions:
   secret-weapon-miniatures/BSP7501: secret-weapon-miniatures/OV-75X40MM-SP-1
   secret-weapon-miniatures/BSP8001: secret-weapon-miniatures/R80MM-SP-1
   secret-weapon-miniatures/BSPBB01: secret-weapon-miniatures/OV-70X25MM-SP-3
+  secret-weapon-miniatures/BSPFB01: secret-weapon-miniatures/OV-120X92MM-SP-1
+  secret-weapon-miniatures/BSPKB01: secret-weapon-miniatures/OV-170X105MM-SP-1
   secret-weapon-miniatures/BSR1001: secret-weapon-miniatures/R100MM-SR-1
   secret-weapon-miniatures/BSR1051: secret-weapon-miniatures/OV-105X70MM-SR-A-1
   secret-weapon-miniatures/BSR2501: secret-weapon-miniatures/R25MM-SR-10
@@ -1323,6 +1375,8 @@ supersessions:
   secret-weapon-miniatures/BSR6002: secret-weapon-miniatures/R60MM-SR-A-2
   secret-weapon-miniatures/BSR6035: secret-weapon-miniatures/OV-60X35MM-SR-1
   secret-weapon-miniatures/BSR8001: secret-weapon-miniatures/R80MM-SR-1
+  secret-weapon-miniatures/BSRFB01: secret-weapon-miniatures/OV-120X92MM-SR-1
+  secret-weapon-miniatures/BSRKB01: secret-weapon-miniatures/OV-170X105MM-SR-1
   secret-weapon-miniatures/BSY1001: secret-weapon-miniatures/R100MM-SY-1
   secret-weapon-miniatures/BSY1051: secret-weapon-miniatures/OV-105X70MM-SY-1
   secret-weapon-miniatures/BSY1301: secret-weapon-miniatures/R130MM-X-1
@@ -1336,6 +1390,8 @@ supersessions:
   secret-weapon-miniatures/BSY7501: secret-weapon-miniatures/OV-75X40MM-SY-1
   secret-weapon-miniatures/BSY8001: secret-weapon-miniatures/R80MM-SY-1
   secret-weapon-miniatures/BSYBB01: secret-weapon-miniatures/OV-70X25MM-SY-3
+  secret-weapon-miniatures/BSYFB01: secret-weapon-miniatures/OV-120X92MM-SY-1
+  secret-weapon-miniatures/BSYKB01: secret-weapon-miniatures/OV-170X105MM-SY-1
   secret-weapon-miniatures/BTC1001: secret-weapon-miniatures/R100MM-TC-1
   secret-weapon-miniatures/BTC1051: secret-weapon-miniatures/OV-105X70MM-TC-1
   secret-weapon-miniatures/BTC1301: secret-weapon-miniatures/R130MM-TC-1
@@ -1350,6 +1406,8 @@ supersessions:
   secret-weapon-miniatures/BTC7501: secret-weapon-miniatures/OV-75X40MM-TC-1
   secret-weapon-miniatures/BTC8001: secret-weapon-miniatures/R80MM-TC-1
   secret-weapon-miniatures/BTCBB01: secret-weapon-miniatures/OV-70X25MM-TC-3
+  secret-weapon-miniatures/BTCFB01: secret-weapon-miniatures/OV-120X92MM-TC-1
+  secret-weapon-miniatures/BTCKB01: secret-weapon-miniatures/OV-170X105MM-TC-1
   secret-weapon-miniatures/BTS2501: secret-weapon-miniatures/R25MM-TS-10
   secret-weapon-miniatures/BTS3201: secret-weapon-miniatures/R32MM-TS-10
   secret-weapon-miniatures/BTS4001: secret-weapon-miniatures/R40MM-TS-5
@@ -1359,6 +1417,7 @@ supersessions:
   secret-weapon-miniatures/BTS6035: secret-weapon-miniatures/OV-60X35MM-TS-1
   secret-weapon-miniatures/BTS7501: secret-weapon-miniatures/OV-75X40MM-TS-1
   secret-weapon-miniatures/BTSBB01: secret-weapon-miniatures/OV-70X25MM-TS-3
+  secret-weapon-miniatures/BTSFB01: secret-weapon-miniatures/OV-120X92MM-TS-1
   secret-weapon-miniatures/BTW2501: secret-weapon-miniatures/R25MM-TWK-10
   secret-weapon-miniatures/BTW3201: secret-weapon-miniatures/R32MM-TWK-10
   secret-weapon-miniatures/BTW4001: secret-weapon-miniatures/R40MM-TWK-5
@@ -1369,6 +1428,8 @@ supersessions:
   secret-weapon-miniatures/BTW7540: secret-weapon-miniatures/OV-75X40MM-TWK-1
   secret-weapon-miniatures/BTW8001: secret-weapon-miniatures/R80MM-TWK-1
   secret-weapon-miniatures/BTWBB01: secret-weapon-miniatures/OV-70X25MM-TWK-3
+  secret-weapon-miniatures/BTWFB01: secret-weapon-miniatures/OV-120X92MM-TWK-1
+  secret-weapon-miniatures/BTWKB01: secret-weapon-miniatures/OV-170X105MM-TWK-1
   secret-weapon-miniatures/BUI1051: secret-weapon-miniatures/OV-105X70MM-UI-1
   secret-weapon-miniatures/BUI2501: secret-weapon-miniatures/R25MM-UI-A-10
   secret-weapon-miniatures/BUI2502: secret-weapon-miniatures/R25MM-UI-B-10
@@ -1380,6 +1441,8 @@ supersessions:
   secret-weapon-miniatures/BUI6035: secret-weapon-miniatures/OV-60X35MM-UI-1
   secret-weapon-miniatures/BUI7501: secret-weapon-miniatures/OV-75X40MM-UI-1
   secret-weapon-miniatures/BUIBB01: secret-weapon-miniatures/OV-70X25MM-UI-3
+  secret-weapon-miniatures/BUIFB01: secret-weapon-miniatures/OV-120X92MM-UI-1
+  secret-weapon-miniatures/BUIKB01: secret-weapon-miniatures/OV-170X105MM-UI-1
   secret-weapon-miniatures/BUR1001: secret-weapon-miniatures/R100MM-UR-1
   secret-weapon-miniatures/BUR1051: secret-weapon-miniatures/OV-105X70MM-UR-1
   secret-weapon-miniatures/BUR1301: secret-weapon-miniatures/R130MM-UR-1
@@ -1393,6 +1456,7 @@ supersessions:
   secret-weapon-miniatures/BUR7501: secret-weapon-miniatures/OV-75X40MM-UR-1
   secret-weapon-miniatures/BUR8001: secret-weapon-miniatures/R80MM-UR-1
   secret-weapon-miniatures/BURBB01: secret-weapon-miniatures/OV-70X25MM-UR-3
+  secret-weapon-miniatures/BURKB01: secret-weapon-miniatures/OV-170X105MM-UR-1
   secret-weapon-miniatures/BUS1001: secret-weapon-miniatures/R100MM-US-1
   secret-weapon-miniatures/BUS1051: secret-weapon-miniatures/OV-105X70MM-US-1
   secret-weapon-miniatures/BUS2501: secret-weapon-miniatures/R25MM-US-10
@@ -1405,6 +1469,7 @@ supersessions:
   secret-weapon-miniatures/BUS7501: secret-weapon-miniatures/OV-75X40MM-US-1
   secret-weapon-miniatures/BUS8001: secret-weapon-miniatures/R80MM-US-1
   secret-weapon-miniatures/BUSBB01: secret-weapon-miniatures/OV-70X25MM-US-3
+  secret-weapon-miniatures/BUSFB01: secret-weapon-miniatures/OV-120X92MM-US-1
   secret-weapon-miniatures/BWC2501: secret-weapon-miniatures/R25MM-WC-10
   secret-weapon-miniatures/BWC3201: secret-weapon-miniatures/R32MM-WC-10
   secret-weapon-miniatures/BWC4001: secret-weapon-miniatures/R40MM-WC-5
@@ -1414,6 +1479,8 @@ supersessions:
   secret-weapon-miniatures/BWC6035: secret-weapon-miniatures/OV-60X35MM-WC-1
   secret-weapon-miniatures/BWC7501: secret-weapon-miniatures/OV-75X40MM-WC-1
   secret-weapon-miniatures/BWCBB01: secret-weapon-miniatures/OV-70X25MM-WC-3
+  secret-weapon-miniatures/BWCFB01: secret-weapon-miniatures/OV-120X92MM-WC-1
+  secret-weapon-miniatures/BWCKB01: secret-weapon-miniatures/OV-170X105MM-WC-1
   secret-weapon-miniatures/RLAG1001: secret-weapon-miniatures/RE100MM-AG-1
   secret-weapon-miniatures/RLAG1201: secret-weapon-miniatures/RE120MM-AG-1
   secret-weapon-miniatures/RLAG3001: secret-weapon-miniatures/RE30MM-AG-10
