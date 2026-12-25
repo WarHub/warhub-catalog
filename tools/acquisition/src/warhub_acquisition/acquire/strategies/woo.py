@@ -18,6 +18,9 @@ task-8-report.md:
    unlike shopify's cursor (`{handle: {updatedAt, ean}}`) nothing here says when a page is worth
    reading again. Time does instead: see the detail queue below.
 
+**The barcode a shop states in the listing itself.** WooCommerce has a field for it, which the Store API
+gives as `global_unique_id`. Where a product has one, its page need not be read for it.
+
 Cursor schema:
 
     {
@@ -185,6 +188,11 @@ def _extract_gtin(html: str) -> str | None:
     return None
 
 
+def _listed_gtin(product: dict) -> str | None:
+    """WooCommerce's own "GTIN, UPC, EAN, or ISBN" field, digits only."""
+    return "".join(ch for ch in str(product.get("global_unique_id") or "") if ch.isdigit()) or None
+
+
 def _build_candidate(
     descriptor: SourceDescriptor,
     product: dict,
@@ -213,7 +221,7 @@ def _build_candidate(
         # unescaping plain text with no entities in it is a no-op.
         name=html.unescape(product["name"]),
         sku=product.get("sku") or None,
-        ean=gtin,
+        ean=_listed_gtin(product) or gtin,
         imageUrl=_image_url(product),
         availability=_availability(product),
         hints=hints,
@@ -301,7 +309,8 @@ def woo_strategy(
         open_ids, turn_ids = [], []
         for pid in sorted(kept_ids, key=int):
             misses = new_detail_misses.get(pid, 0)
-            if pid not in new_gtin_map and pid not in new_gone and misses < DETAIL_MISS_CAP:
+            known = pid in new_gtin_map or _listed_gtin(products[pid])
+            if not known and pid not in new_gone and misses < DETAIL_MISS_CAP:
                 open_ids.append(pid)
             elif (today - int(pid)) % REREAD_DAYS == 0:
                 turn_ids.append(pid)

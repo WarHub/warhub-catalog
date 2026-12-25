@@ -1,0 +1,23 @@
+id: mfr-gamersgrass
+kind: manufacturer
+makes: [gamers-grass]
+strategy: woo-store-api
+baseUrl: https://gamersgrass.com
+scope:
+  manufacturer: Gamers Grass
+  currency: eur
+politeness:
+  rps: 0.5
+excludeKeys:
+  # A display rack and the assortment that goes with one, for shopkeepers.
+  - '267137'
+  - '267305'
+contract:
+  # 279 on 2026-12-25.
+  minCount: 237
+  maxDropPct: 30
+  requiredFieldRates:
+    name: 1.0
+    sku: 1.0
+    # The shop states one for 157: the bases have none.
+    ean: 0.45

@@ -1,6 +1,6 @@
 ## Acquisition health
 
-6 of 44 sources were not read by their latest run:
+6 of 45 sources were not read by their latest run:
 
 | source | status | run | why | recent runs |
 |---|---|---|---|---|
@@ -25,6 +25,7 @@
 | mfr-cmon | 2026-07-13 |  | 320 |  | ok 1 |  |
 | mfr-colour-forge | 2026-12-24 | True | 203 | 0 | ok 2 | detail_fetch_errors=0, details_fetched=0, details_throttled=0, excluded_keys=14, excluded_retracted=0, fetched_pages=4, gtins_found=0, pages_gone=0, products_seen=217, reported_total=217, skipped_unknown_vendor=0, unmapped_hints=416 |
 | mfr-corvus-belli | 2026-12-24 | True | 254 | 50 | ok 14 | fetched_pages=23, products_seen=254, reported_total=254, skipped_missing_identifier=0, skipped_missing_name=0, skipped_unknown_vendor=0, unmapped_hints=0 |
+| mfr-gamersgrass | 2026-12-25 | True | 277 | 0 | ok 1 | detail_fetch_errors=0, details_fetched=0, details_throttled=0, excluded_keys=2, excluded_retracted=2, fetched_pages=4, gtins_found=0, pages_gone=0, products_seen=279, reported_total=279, skipped_unknown_vendor=0, unmapped_hints=558 |
 | mfr-greenstuffworld | 2026-12-23 | True | 759 | 4 | ok 1 | detail_fetch_errors=0, detail_not_found=0, detail_parse_misses=0, details_fetched=92, eans_found=759, fetched_sitemaps=1, ml_parsed=518, prices_found=759, products_enumerated=759, sitemap_urls_filtered=759, sitemap_urls_total=3551, skipped_non_product=0, skipped_unknown_vendor=0 |
 | mfr-gw-algolia | 2026-12-24 | True | 2900 | 297 | ok 14 | cross_slice_duplicates=198, fetched_pages=34, malformed_object_id=0, missing_game_system_facets=0, products_seen=2900, reported_nbhits=2901, skipped_missing_name=0, skipped_unknown_vendor=0, slices_over_pagination_cap=0, unmapped_hints=2476 |
 | mfr-gw-trade | 2026-12-20 |  | 7552 |  | ok 2 |  |
