@@ -1,0 +1,11 @@
+source: mfr-perry
+reason: >-
+  WHAT PERRY'S SHOP SELLS WITHOUT A NUMBER: 21 of its 3,114 products on 2026-12-25, all books and prints. The number
+  decides the rest (perry-miniatures.yaml).
+clauses:
+  - hintContainsAny:
+      categories: [books]
+    category: book
+  - hintContainsAny:
+      categories: [prints, mugs]
+    category: merch

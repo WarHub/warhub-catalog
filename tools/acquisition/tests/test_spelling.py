@@ -62,6 +62,13 @@ def test_capitals_are_undone(printed: str, written: str) -> None:
     assert GW.of(printed) == written
 
 
+def test_a_name_that_reads_as_a_sentence_has_no_say_in_small_letters() -> None:
+    names = ["Uniform Colors", "Infantry in full dress uniform, resting", "Two men in uniform", "Boar-gruntas in SEAC uniform",
+             "Boar-gruntas Set", "SEAC Set", "SEAC Dice"]
+    assert Spelling(names).of("BRITISH UNIFORM DICE") == "British Uniform Dice"
+    assert Spelling(names).of("SEAC BOAR-GRUNTAS") == "SEAC Boar-gruntas"
+
+
 def test_only_a_name_with_a_word_in_it_is_in_capitals() -> None:
     assert in_capitals("ORKS")
     assert not in_capitals("XV8")

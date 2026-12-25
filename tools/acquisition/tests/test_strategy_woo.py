@@ -7,7 +7,7 @@ import pytest
 
 from warhub_acquisition.acquire.client import PoliteClient
 from warhub_acquisition.acquire.runner import STRATEGIES, AcquireContext
-from warhub_acquisition.acquire.strategies.woo import _extract_gtin, _price_major_units, woo_strategy
+from warhub_acquisition.acquire.strategies.woo import _extract_gtin, _name_and_sku, _price_major_units, woo_strategy
 from warhub_acquisition.models.descriptor import SourceDescriptor
 from warhub_acquisition.taxonomy import Manufacturer, Taxonomy
 
@@ -708,3 +708,17 @@ def test_gtin_success_clears_detail_misses_counter() -> None:
 def test_the_price_is_the_one_without_a_sale() -> None:
     assert _price_major_units({"price": "2999", "regular_price": "3500", "sale_price": "2999", "currency_minor_unit": 2}) == 35.0
     assert _price_major_units({"price": "2999", "currency_minor_unit": 2}) == 29.99
+
+
+@pytest.mark.parametrize(("listed", "name", "sku"), [
+    ("BH 90 Napoleonic British Light Dragoons 1808-15", "Napoleonic British Light Dragoons 1808-15", "BH 90"),
+    ("BM123 &#8211; ALFA  ROMEO 6C 2500", "ALFA ROMEO 6C 2500", "BM123"),
+    ("VLW 21Afghan tribal cavalry command", "Afghan tribal cavalry command", "VLW 21"),
+    ("FN12B Mounted ADC&#8217;s.", "Mounted ADC\u2019s.", "FN12B"),
+    ("Go Strong into the Desert", "Go Strong into the Desert", "26004"),
+    ("BH 90", "BH 90", "26004"),
+])
+def test_a_shop_may_write_the_makers_number_in_the_name(listed: str, name: str, sku: str) -> None:
+    pattern = r"[A-Za-z]{1,4} ?\d+(?:[A-Z](?![a-z]))?"
+    assert _name_and_sku({"name": listed, "sku": "26004"}, pattern) == (name, sku)
+    assert _name_and_sku({"name": listed, "sku": ""}, None)[1] is None

@@ -582,9 +582,8 @@ manufacturers:
     vendorNames: [Renedra]
   - slug: perry-miniatures
     name: Perry Miniatures
-    # 33 products. Alan and Michael Perry's own company; 28mm historical metal and plastic. The
-    # codes carry a space in eight of them (`ACW 120`, `BH 90-BRIG`), which is why the class here
-    # is wider than the others.
+    # Alan and Michael Perry's own company; 28mm historical metal and plastic. Half the numbers carry a
+    # space (`ACW 120`, `BH 90-BRIG`), which is why the class here is wider than the others.
     #
     # ONE NUMBER, SEVERAL SPELLINGS. `PM-AO60` is Perry's `AO60` with the shop's own prefix on it,
     # and both the shop's zero padding (`PM-BH080`, `PM-ACW002`) and the hyphen or space that one
@@ -595,10 +594,13 @@ manufacturers:
       - match: 'PM-(?:WG-)?(.+)'
         replace: '\1'
         reason: radaddel's prefix, 37 tags, 0 on any other source
+      - match: 'PM(DOW\d)'
+        replace: '\1'
+        reason: the same prefix without its hyphen, 2 tags
       - match: '([A-Z]{2,4})-?0*([1-9]\d*(?:-[A-Z]+)?)'
         replace: '\1\2'
         reason: zero padding and separators between Perry's letters and number
-    codePattern: '(?=[A-Z0-9 _-]*[A-Z])[A-Z][A-Z0-9 _-]{2,}'
+    codePattern: '(?=[A-Z0-9 _-]*[A-Z])[A-Z][A-Z0-9 _-]+'
     vendorNames: [Perry Miniatures]
   - slug: hornby-hobbies
     name: Hornby Hobbies

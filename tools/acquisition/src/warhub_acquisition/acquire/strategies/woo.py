@@ -18,6 +18,10 @@ task-8-report.md:
    unlike shopify's cursor (`{handle: {updatedAt, ean}}`) nothing here says when a page is worth
    reading again. Time does instead: see the detail queue below.
 
+**The number a shop writes in the name.** `scope.skuInName` is a pattern for it at the start of the name, and
+what follows is the name. Perry Miniatures lists `BH 90 Napoleonic British Light Dragoons`, and its `sku`
+field holds a stock number, which stays only on a product whose name has no number.
+
 **The barcode a shop states in the listing itself.** WooCommerce has a field for it, which the Store API
 gives as `global_unique_id`. Where a product has one, its page need not be read for it.
 
@@ -193,6 +197,17 @@ def _listed_gtin(product: dict) -> str | None:
     return "".join(ch for ch in str(product.get("global_unique_id") or "") if ch.isdigit()) or None
 
 
+def _name_and_sku(product: dict, sku_in_name: str | None) -> tuple[str, str | None]:
+    # Woo's Store API returns `name` HTML-entity-encoded (e.g. `&#8211;` for a dash) -- every
+    # other strategy that pulls free text out of an HTML-flavored payload unescapes it
+    # (appsync.py's `html.unescape(product.Shortname)`), this one didn't. Never guessed:
+    # unescaping plain text with no entities in it is a no-op.
+    name = html.unescape(product["name"])
+    number = re.match(sku_in_name, name) if sku_in_name else None
+    rest = " ".join(name[number.end():].lstrip(" \t:.-\u2013\u2014").split()) if number else ""
+    return (rest, number[0]) if rest else (name, product.get("sku") or None)
+
+
 def _build_candidate(
     descriptor: SourceDescriptor,
     product: dict,
@@ -211,16 +226,13 @@ def _build_candidate(
     if gone is not None:
         hints["pageGone"] = gone
 
+    name, sku = _name_and_sku(product, descriptor.scope.get("skuInName"))
     observation = Observation(
         key=f"{descriptor.id}:{product['id']}",
         url=product.get("permalink"),
         manufacturer=manufacturer,
-        # Woo's Store API returns `name` HTML-entity-encoded (e.g. `&#8211;` for a dash) -- every
-        # other strategy that pulls free text out of an HTML-flavored payload unescapes it
-        # (appsync.py's `html.unescape(product.Shortname)`), this one didn't. Never guessed:
-        # unescaping plain text with no entities in it is a no-op.
-        name=html.unescape(product["name"]),
-        sku=product.get("sku") or None,
+        name=name,
+        sku=sku,
         ean=_listed_gtin(product) or gtin,
         imageUrl=_image_url(product),
         availability=_availability(product),

@@ -1,0 +1,29 @@
+id: mfr-perry
+kind: manufacturer
+makes: [perry-miniatures]
+strategy: woo-store-api
+baseUrl: https://www.perry-miniatures.com
+scope:
+  manufacturer: Perry Miniatures
+  currency: gbp
+  # The name begins with Perry's number (`BH 90 Napoleonic British Light Dragoons`). The shop's own `sku` is a
+  # stock number that Perry prints nowhere else.
+  skuInName: '[A-Za-z]{1,4} ?\d+(?:[A-Z](?![a-z]))?|SAM-mon-\d'
+politeness:
+  # robots.txt asks for 180 seconds between requests, so a run is 33 requests in 100 minutes. By hand, not in a
+  # nightly group.
+  rps: 0.0055
+excludeKeys:
+  # Histories by other publishers, and a book's second listing for buyers abroad.
+  - '15277'
+  - '16794'
+  - '117754'
+  - '117760'
+  - '142762'
+  - '16782'
+contract:
+  # 3,120 on 2026-12-25.
+  minCount: 2650
+  maxDropPct: 30
+  requiredFieldRates:
+    name: 1.0
