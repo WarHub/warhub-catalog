@@ -45,6 +45,13 @@ noneOf:
   # carry no code, and there the crumb is right.
   - nameMatches: '^Warhammer\b(?!.*\((hard|soft)cover\))'
     blocks: [category]
+  - nameMatches: '^(Masters of the Universe:? Battleground|Fallout:? Wasteland Warfare|(The )?Elder Scrolls: Call to Arms|Star Saga)\b'
+    blocks: [category]
+    note: >-
+      a few boxes of these stand on the Board Games shelf. Their makers' rules read the titles (2026-12-25)
+  - nameMatches: '^(The )?Elder Scrolls: Call to Arms\b'
+    blocks: [gameSystems]
+    note: one of its boxes stands on Fallout's shelf
 
 clauses:
   # `Paint and Crafting` IS NOT MAPPED (removed 2026-09-02). It is the department, and its one
@@ -84,6 +91,11 @@ clauses:
   - category: miniatures
     nameMatches: '^(Dungeon Saga: )?(The )?(Legendary Heroes of|Heroes of (Mantica|Kickstarter)|Denizens of the Abyss|Green Rage Miniature|Dungeon Critters)\b'
     note: packs of figures for Dungeon Saga; its adventures beside them hold tiles and a book and stay games
+  # What stands on the Board Games shelf and is no game (2026-12-25): dice, boards and holders for one, and an art book.
+  - category: game-accessory
+    nameMatches: '^Zombicide: (Dice\b|Invader - (3D Doors|Deck Holder))|^Marvel United: .*\b(Dashboards|Cardboard Locations)\b|^The Others: .*\bToken Pack\b'
+  - category: book
+    nameMatches: '^Heroes of Might and Magic III\b.*\bArt Book\b'
   - category: board-game
     hintContainsAny: {breadcrumbs: [Board Games]}
   - category: board-game
@@ -100,6 +112,21 @@ clauses:
   - gameSystems: [infinity]
     hintContainsAny:
       breadcrumbs: ['Infinity']
+  - gameSystems: [asoiaf]
+    hintContainsAny:
+      breadcrumbs: ['A Song of Ice and Fire']
+  - gameSystems: [elder-scrolls-call-to-arms]
+    hintContainsAny:
+      breadcrumbs: ['Elder Scrolls: Call to Arms']
+  - gameSystems: [fallout-wasteland-warfare]
+    hintContainsAny:
+      breadcrumbs: ['Fallout Wasteland Warfare']
+  - gameSystems: [grimdark-future]
+    hintContainsAny:
+      breadcrumbs: ['Grimdark Future']
+  - gameSystems: [starcraft]
+    hintContainsAny:
+      breadcrumbs: ['StarCraft']
   - gameSystems: [malifaux]
     hintContainsAny:
       breadcrumbs: ['Malifaux']

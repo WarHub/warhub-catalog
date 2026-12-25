@@ -25,7 +25,7 @@ comes and goes while the product stays, and a product with no code takes its id 
 title (`says_discontinued`); whose word that is, attributes.py decides.
 
 WHAT THE SHOP ADDS TO THE NAME: its article number after a dash (`Bolt Action Italian Infantry New -
-WGB-II-02`), and the words its descriptor lists (`titleAdds`).
+WGB-II-02`), and the words its descriptor lists (`titleAdds`), such as the maker's name as a label in front.
 
 A DAMAGED COPY. Game Nerdz sells dented boxes under the product's own number with `-DING` after it
 (taxonomy.py takes that off) and `(Ding & Dent)` after the title. The price and the stock are the
@@ -75,7 +75,7 @@ def _plainly_named(row: Observation) -> Observation:
 def _without_additions(row: Observation, additions: Sequence[str]) -> Observation:
     name = row.name.removesuffix(f" - {row.sku}")
     for addition in additions:
-        name = re.sub(rf"(?:{addition})$", "", name).rstrip()
+        name = re.sub(addition if addition.startswith("^") else rf"(?:{addition})$", "", name).strip()
     return row.model_copy(update={"name": name}) if name and name != row.name else row
 
 

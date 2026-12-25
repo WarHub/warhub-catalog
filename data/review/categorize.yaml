@@ -1,40 +1,40 @@
 summary:
-  products: 48751
-  undecided: 93
+  products: 49079
+  undecided: 65
   byBasis:
-    code: 18632
-    lexicon: 235
-    mapped: 27515
+    code: 18879
+    lexicon: 232
+    mapped: 27627
     override: 105
     paint-barcode: 382
     stated: 1789
-    unknown: 93
-  decidedThisRun: 46764
+    unknown: 65
+  decidedThisRun: 47120
   gameSystemsByBasis:
     classified: 446
-    code: 8513
-    mapped: 6532
-    not-applicable: 14028
+    code: 8594
+    mapped: 6673
+    not-applicable: 14031
     override: 145
     setting: 8045
-    stated: 9618
-    unknown: 1424
+    stated: 9614
+    unknown: 1531
   settingsByBasis:
     code: 4686
-    derived: 25248
+    derived: 25466
     mapped: 3280
-    not-applicable: 14099
+    not-applicable: 14102
     override: 3
-    unknown: 1435
+    unknown: 1542
   rolesByBasis:
-    code: 1735
-    lexicon: 34
+    code: 1736
+    lexicon: 35
     mapped: 3813
-    none: 37835
+    none: 38161
     override: 64
-    paint-archive: 3458
+    paint-archive: 3470
     stated: 303
-    unknown: 1509
+    unknown: 1497
 conflicts:
   - entity: ak-interactive/AK011
     type: paint-barcode-vs-taxonomy
@@ -130,6 +130,8 @@ conflicts:
     type: category-disagreement
     detail: 'manufacturer: mfr-manticgames=board-game; mfr-manticgames=game-accessory -- a tie, left to the code and name rungs'
 deadClauses:
+  - cmon name~\bSong of Ice & Fire Miniatures Game\b
+  - cmon name~\bSong of Ice & Fire Miniatures Game\b.*\bCard Update Pack\b
   - games-workshop code~^\d{4}1481\d{3}$
   - games-workshop name~\bBASING SET\b
   - mantic-games code~^BF\d
@@ -267,69 +269,6 @@ unmapped:
     - value: tags=gift card
       wouldDecide: 1
     - value: vendor=Wyrd Miniatures - Online Store
-      wouldDecide: 1
-  ret-gamenerdz:
-    - value: breadcrumbs=Home
-      wouldDecide: 28
-    - value: breadcrumbs=Roleplaying
-      wouldDecide: 28
-    - value: breadcrumbs=More RPGs
-      wouldDecide: 26
-    - value: 'breadcrumbs=Infinity RPG: Acheron Cascade'
-      wouldDecide: 1
-    - value: 'breadcrumbs=Infinity RPG: Adversary Deck'
-      wouldDecide: 1
-    - value: 'breadcrumbs=Infinity RPG: Aleph'
-      wouldDecide: 1
-    - value: 'breadcrumbs=Infinity RPG: Ariadna'
-      wouldDecide: 1
-    - value: 'breadcrumbs=Infinity RPG: Combined Army - Geomorphic Tile Set'
-      wouldDecide: 1
-    - value: 'breadcrumbs=Infinity RPG: Cost of Greed'
-      wouldDecide: 1
-    - value: 'breadcrumbs=Infinity RPG: GM Plot Deck'
-      wouldDecide: 1
-    - value: 'breadcrumbs=Infinity RPG: GM Screen'
-      wouldDecide: 1
-    - value: 'breadcrumbs=Infinity RPG: Gamemaster''s Guide'
-      wouldDecide: 1
-    - value: 'breadcrumbs=Infinity RPG: Haqqislam'
-      wouldDecide: 1
-    - value: 'breadcrumbs=Infinity RPG: Hypercorps'
-      wouldDecide: 1
-    - value: 'breadcrumbs=Infinity RPG: Location Deck'
-      wouldDecide: 1
-    - value: 'breadcrumbs=Infinity RPG: Nebula of Mirrors'
-      wouldDecide: 1
-    - value: 'breadcrumbs=Infinity RPG: Nomads'
-      wouldDecide: 1
-    - value: 'breadcrumbs=Infinity RPG: PanOceania'
-      wouldDecide: 1
-    - value: 'breadcrumbs=Infinity RPG: Paradiso'
-      wouldDecide: 1
-    - value: 'breadcrumbs=Infinity RPG: Paradiso Geomorphic Tile Set'
-      wouldDecide: 1
-    - value: 'breadcrumbs=Infinity RPG: Quantronic Heat'
-      wouldDecide: 1
-    - value: 'breadcrumbs=Infinity RPG: Shadow Affairs Campaign'
-      wouldDecide: 1
-    - value: 'breadcrumbs=Infinity RPG: Ships of the Human Sphere'
-      wouldDecide: 1
-    - value: 'breadcrumbs=Infinity RPG: TAGS (Tactical Armoured Gears)'
-      wouldDecide: 1
-    - value: 'breadcrumbs=Infinity RPG: Technology of the Human Sphere'
-      wouldDecide: 1
-    - value: 'breadcrumbs=Infinity RPG: Wilderness of Mirrors Deck'
-      wouldDecide: 1
-    - value: 'breadcrumbs=Infinity RPG: Yu Jing'
-      wouldDecide: 1
-    - value: breadcrumbs=Judge Dredd & the Worlds of 2000 AD RPG
-      wouldDecide: 1
-    - value: 'breadcrumbs=Judge Dredd & the Worlds of 2000 AD RPG: Rogue Trooper'
-      wouldDecide: 1
-    - value: 'breadcrumbs=Judge Dredd & the Worlds of 2000 AD RPG: Strontium Dog'
-      wouldDecide: 1
-    - value: 'breadcrumbs=Judge Dredd & the Worlds of 2000 AD RPG: The Robot Wars'
       wouldDecide: 1
   ret-sceneryworkshop:
     - value: vendor=Juweela

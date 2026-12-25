@@ -140,9 +140,11 @@ def test_a_note_on_how_it_sells_is_no_part_of_the_name(title: str, name: str) ->
         ("Brave New World", None, "Brave New World"),
         # A name that is nothing else keeps it.
         ("New", None, "New"),
+        ("The Army Painter: Speedpaint Marker", None, "Speedpaint Marker"),
+        ("Speedpaint - The Army Painter: Marker", None, "Speedpaint - The Army Painter: Marker"),
     ],
 )
 def test_what_a_shop_adds_to_its_titles_is_no_part_of_the_name(title: str, sku: str | None, name: str) -> None:
     listing = row("ret-shop:a", name=title, sku=sku)
-    (out,) = as_products({listing.key: listing}, "retailer", [r"\s+(?i:new)", r"\s+von CMON"])
+    (out,) = as_products({listing.key: listing}, "retailer", [r"\s+(?i:new)", r"\s+von CMON", "^The Army Painter: "])
     assert out.name == name

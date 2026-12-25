@@ -1,0 +1,15 @@
+manufacturer: one-page-rules
+reason: >-
+  The boxes of Grimdark Future, whose titles name the game and the kind of box. Read title by title on 2026-12-25.
+clauses:
+  - nameMatches: '\bGrimdark Future\b'
+    gameSystems: [grimdark-future]
+  - nameMatches: '\b(Dice|Mat|Tokens Set|Objective Markers|Cards)\b'
+    category: game-accessory
+  - nameMatches: '\bBrush Set\b'
+    category: hobby-auxiliary
+    role: applicator
+  - nameMatches: '\b(Rules & World Book|Rulebook)\b'
+    category: book
+  - nameMatches: '\b(Core|Elite|Vanguard) Expansion\b|\b2-Player\b'
+    category: miniatures

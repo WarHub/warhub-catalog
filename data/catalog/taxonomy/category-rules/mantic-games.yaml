@@ -417,6 +417,8 @@ clauses:
     note: the board game's figures in resin
   - nameMatches: '\b(advent calendars?|the board game|brettspiel|sports board game|crazy boardgame box|solo gaming|house of hell|hellboy expansions|I.ll take the lot|hellboy mega bundle|hellboy board game|overdrive all in|countless stars, endless adventures|board game \+ expansions)\b'
     category: board-game
+  - nameMatches: '^Star Saga: .*\bTile Pack$'
+    category: game-accessory
   - codeMatches: '^(MGDS(O)?\d|KSDS\d|MGSS\d|MGHB\d|MGLE\d|KSUA\d|MGWO\d|MGWEDSO?\d|MGWESS\d|MGWEMI\d)'
     category: board-game
     note: >-

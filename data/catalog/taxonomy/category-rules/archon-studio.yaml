@@ -1,0 +1,19 @@
+manufacturer: archon-studio
+reason: >-
+  Two miniatures games with their dice and terrain, and the board game of Heroes of Might and Magic III. Read title by
+  title on 2026-12-25.
+clauses:
+  - nameMatches: '^StarCraft\b'
+    gameSystems: [starcraft]
+  - nameMatches: '^Masters of the Universe:? Battleground\b'
+    gameSystems: [masters-of-the-universe-battleground]
+  - nameMatches: '\bDice Set\b'
+    category: game-accessory
+  - nameMatches: '\b(Rules Book|Art Book)\b'
+    category: book
+  - nameMatches: '\bTerrain\b'
+    category: terrain
+  - nameMatches: '^StarCraft\b|^Masters of the Universe:? Battleground\b'
+    category: miniatures
+  - nameMatches: '^Heroes of Might and Magic III\b'
+    category: board-game
