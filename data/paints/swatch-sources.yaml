@@ -1348,3 +1348,20 @@ italeri:
       grid: { originX: 117, originY: 15, cellWidth: 110.6, cellHeight: 135, cols: 6, rows: 1 }
       codes: { prefix: '', list: [4951AP, 4952AP, 4953AP, 4954AP, 4955AP, 4956AP] }
       sample: { x0: 0.36, y0: 0.19, x1: 0.64, y1: 0.41 }
+secret-weapon-miniatures:
+  # The shop is closed. The Internet Archive has the picture it showed of each paint, and refuses a reader
+  # that asks for more than about fifteen files a minute.
+  rps: 0.15
+  charts:
+    # A tile of one flat colour, some with the paint's name across the middle. Two rusts run into a second
+    # colour towards the bottom right, and are read before that.
+    - { id: tile-mech, type: item-image, useCatalogImages: true, set: Mech Acrylics, rejectBackdrop: false,
+        region: { x0: 0.05, y0: 0.05, x1: 0.35, y1: 0.20 } }
+    - { id: tile-weathering, type: item-image, useCatalogImages: true, set: Weathering Acrylics, rejectBackdrop: false,
+        region: { x0: 0.05, y0: 0.05, x1: 0.35, y1: 0.20 } }
+    - { id: tile-washes, type: item-image, useCatalogImages: true, set: Washes, rejectBackdrop: false,
+        region: { x0: 0.05, y0: 0.05, x1: 0.35, y1: 0.20 } }
+    # A photograph of a heap of the pigment, whose grains are lighter and darker. Two heaps lie higher, above
+    # a second photograph.
+    - { id: heap, type: item-image, useCatalogImages: true, set: Weathering Pigments, rejectBackdrop: false, maxSpread: 200,
+        region: { x0: 0.42, y0: 0.33, x1: 0.58, y1: 0.43 } }

@@ -2,6 +2,8 @@ id: arc-gw-webstore
 kind: archive
 strategy: cdx-archive
 baseUrl: https://web.archive.org
+# The shop was GW's own, so what nobody lists any more is discontinued by its maker's word.
+makes: [games-workshop]
 scope:
   # Every product of GW's former webstore had a single-segment address under /en-GB/, e.g.
   # /en-GB/10-man-kill-team. How its pages are read, in the three layouts they had, is in

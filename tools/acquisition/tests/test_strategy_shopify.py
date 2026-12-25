@@ -973,6 +973,20 @@ def test_variants_that_share_one_number_are_one_row() -> None:
     ]
 
 
+def test_a_shop_can_be_read_for_the_listings_with_a_tag_and_its_own_numbers_are_no_barcodes() -> None:
+    def listing(handle: str, vendor: str, tags: list[str]) -> dict:
+        return {"handle": handle, "title": handle, "vendor": vendor, "tags": tags, "variants": [{"id": 1, "sku": handle}]}
+
+    result, _ = _run_shop(
+        [listing("P1001", "Owner_INV", ["Pigment", "SWM"]), listing("TER017", "Owner_ROY", []), listing("TWIX", "Owner", ["Snack"])],
+        {"P1001": "700646491742", "TER017": "54626863"},
+        manufacturer="Warlord Games", tags=["SWM"], vendors=["Owner_ROY"], barcodeOf=r"\d{12}",
+    )
+
+    assert {(o.sku, o.ean) for o in result.observations} == {("P1001", "700646491742"), ("TER017", None)}
+    assert (result.stats["out_of_scope_vendor"], result.stats["barcodes_not_taken"]) == (1, 1)
+
+
 def test_without_the_option_a_product_stays_one_row_and_its_vendor_must_be_known() -> None:
     assert _run_shop([_gang()], {})[0].observations == []
 

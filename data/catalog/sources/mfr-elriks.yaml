@@ -1,0 +1,27 @@
+id: mfr-elriks
+kind: manufacturer
+# Elrik's Hobbies bought Secret Weapon's resin and terrain in 2023, with all that was left in its warehouse.
+# It sells that stock and makes the bases and scenery anew, so it speaks for Secret Weapon now.
+makes: [secret-weapon-miniatures]
+strategy: shopify
+baseUrl: https://www.elrikshobbies.com
+scope:
+  manufacturer: Secret Weapon Miniatures
+  currency: usd
+  # The rest of the shop, its own bases and other makers' goods, is not read. One Secret Weapon product has
+  # the vendor and not the tag (2026-12-25).
+  tags: [SWM]
+  vendors: ["Elrik's Hobbies_SWM_INV", "Elrik's Hobbies_SWM_ROY", Secret Weapon Miniatures]
+  # A base is one product in all its sizes.
+  variants: true
+  # The old stock has barcodes. The shop gives everything else an eight-digit number of its own.
+  barcodeOf: '\d{12,13}'
+politeness:
+  rps: 0.4
+contract:
+  # 85% of the 982 rows of the first run (2026-12-25), 760 of them the new bases in their sizes.
+  minCount: 830
+  maxDropPct: 30
+  requiredFieldRates:
+    name: 1.0
+    sku: 0.95

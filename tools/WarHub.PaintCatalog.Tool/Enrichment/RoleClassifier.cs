@@ -142,6 +142,7 @@ public static partial class RoleClassifier
             "Clear Gloss" or "Clear Matt" or "Spray Color Metallic Finisher" => Varnish,
             _ => Colour,
         },
+        "secret-weapon-miniatures" => name == "Fixer" ? Medium : set == "Weathering Pigments" ? Pigment : Colour,
         "tamiya" => set is "Primer" or "Primer Spray" ? Primer
             : set == "Diorama Texture Paint" ? Texture
             : name == "Chipping liquid" ? Medium : null,

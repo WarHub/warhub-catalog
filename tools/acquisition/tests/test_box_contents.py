@@ -50,6 +50,14 @@ def test_a_list_among_others_is_the_one_after_its_heading() -> None:
     assert box_contents(source("names", "COLOR LIST:$"), row("Primaries SET"), AFTER) == {}
 
 
+def test_a_short_line_that_is_no_item_can_be_named() -> None:
+    # Secret Weapon's washes, archived 2021, shortened.
+    shop = source("names")
+    shop.scope["contentsNot"] = "^made in the USA$"
+    text = "Parchment<br />Stone<br />Made in the USA<br />\"Our washes are non toxic.\""
+    assert box_contents(shop, row("Wash SET"), text) == {"contentNames": ["Parchment", "Stone"]}
+
+
 @pytest.mark.parametrize("code", [r"XNAC-\d\d", r"(XNAC-\d\d)[,)]"])
 def test_codes_are_found_inside_a_sentence(code: str) -> None:
     assert box_contents(source("codes", code=code), row("Fantasy SET"), CODES) == {

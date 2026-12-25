@@ -1,0 +1,59 @@
+source: mfr-elriks
+reason: >-
+  WHAT ELRIK'S HOBBIES SELLS OF SECRET WEAPON'S RANGE: the old stock, and the bases and scenery it makes anew.
+  Its product type says what a thing is, but for the ones it leaves without a type. Filed as the same
+  products of the closed shop are (arc-secret-weapon), and like them for any game.
+clauses:
+  - nameMatches: '.'
+    generic: true
+
+  # paint
+  - nameMatches: '\bPigment Fixer$'
+    category: paint
+    role: medium
+  - hintEquals: {productType: Pigment}
+    category: paint
+    role: pigment
+  - hintEquals: {productType: Paint}
+    category: paint
+    role: colour
+  - hintEquals: {productType: Washes}
+    category: paint
+    role: colour
+
+  # bases, and what covers one
+  - hintEquals: {productType: Model Bases}
+    category: hobby-auxiliary
+    role: basing
+  - hintEquals: {productType: Bases}
+    category: hobby-auxiliary
+    role: basing
+  - hintEquals: {productType: Displays}
+    category: hobby-auxiliary
+    role: basing
+  - nameMatches: '^(Esper Crystals|Masterclass Scenics|Instant Scenery Kit): |^Spent Shell Casings - '
+    category: hobby-auxiliary
+    role: basing
+  - nameMatches: '^Masterclass Scenics: .*\bBundle$'
+    packaging: bundle
+
+  # scenery
+  - hintEquals: {productType: Terrain}
+    category: terrain
+  - hintEquals: {productType: Dungeon Tiles}
+    category: terrain
+  - hintEquals: {productType: Tablescapes Tiles}
+    category: terrain
+  - nameMatches: '^Caverns & Mines Bundle\b'
+    packaging: bundle
+
+  - hintEquals: {productType: Gaming Supplies}
+    category: game-accessory
+    note: objective markers
+  - nameMatches: '^Brass Etch\b'
+    category: hobby-auxiliary
+    role: build
+    note: letters, mesh, wire and panniers in photo-etched brass
+  - nameMatches: '^(Backpacks|Gas Masks|Miss(i?)le Pod) - |\bHelmet Crests$|^(Bio Swords - |Buffalo Skeleton$|Sack O )'
+    category: miniatures
+    note: parts to change models with, and small models to put on a base

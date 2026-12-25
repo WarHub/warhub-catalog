@@ -2,6 +2,7 @@ import pytest
 from pydantic import ValidationError
 
 from warhub_acquisition.models.catalog import CanonicalProduct, Overrides
+from warhub_acquisition.models.descriptor import SourceDescriptor, SourceKinds
 from warhub_acquisition.models.observation import Observation
 from warhub_acquisition.resolve.attributes import apply_overrides, resolve_attributes
 from warhub_acquisition.resolve.corroborate import EanResolution
@@ -14,6 +15,11 @@ KINDS = {
     "bdb-upcitemdb": "barcode-db",
 }
 NO_EAN = EanResolution(None, None, [])
+# The same, and `arc-own` is what an archive has of GW's own shop.
+WITH_OWN = SourceKinds({
+    source: SourceDescriptor(id=source, kind=kind, strategy="x", baseUrl="https://x.test", makes=makes)
+    for source, kind, makes in [*((s, k, []) for s, k in KINDS.items()), ("arc-own", "archive", ["games-workshop"])]
+})
 
 
 def obs(key: str, **kw: object) -> Observation:
@@ -92,19 +98,31 @@ def test_a_listing_that_says_discontinued_still_says_what_is_in_stock() -> None:
     assert (product.status, product.availability) == ("suspected-discontinued", "out_of_stock")
 
 
-def test_lifecycle_discontinued_when_archive_only() -> None:
-    product = resolve_attributes("e", [obs("arc-x:a", archived=True)], KINDS, NO_EAN, None)
-    assert product.status == "discontinued"
+@pytest.mark.parametrize(("members", "status", "price"), [
+    # The maker's own shop had it, and closed or was replaced.
+    ([obs("arc-own:a", archived=True)], "discontinued", 70.0),
+    # A reseller's page says that the reseller had it once. The last price is still the last price.
+    ([obs("arc-x:a", archived=True)], "suspected-discontinued", 70.0),
+    ([obs("arc-own:a", archived=True, manufacturer="juweela")], "suspected-discontinued", 70.0),
+    ([obs("arc-own:a", archived=True), obs("arc-x:a", archived=True)], "discontinued", 70.0),
+    ([obs("arc-own:a", archived=True), obs("ret-a:b")], "current", None),
+])
+def test_an_archived_page_is_the_makers_word_only_if_the_shop_was_the_makers(
+    members: list[Observation], status: str, price: float | None
+) -> None:
+    pages = [m if not m.archived else m.model_copy(update={
+        "priceGbp": 70.0, "hints": {"archiveTimestamp": "20160703182353"}}) for m in members]
+    product = resolve_attributes("e", pages, WITH_OWN, NO_EAN, None)
+    assert (product.status, product.priceGbp) == (status, price)
 
 
 def test_an_archived_page_is_linked_as_captured_and_prices_only_what_is_no_longer_sold() -> None:
-    kinds = {"mfr": "manufacturer", "arc": "archive"}
-    page = obs("arc:/en-GB/Wraithknight", url="https://shop.example/en-GB/Wraithknight", priceGbp=70.0, archived=True,
+    page = obs("arc-own:/en-GB/Wraithknight", url="https://shop.example/en-GB/Wraithknight", priceGbp=70.0, archived=True,
                hints={"archiveTimestamp": "20160703182353"})
     capture = "https://web.archive.org/web/20160703182353/https://shop.example/en-GB/Wraithknight"
-    gone = resolve_attributes("m/1", [page], kinds, NO_EAN, None)
+    gone = resolve_attributes("m/1", [page], WITH_OWN, NO_EAN, None)
     assert (gone.status, gone.url, gone.priceGbp) == ("discontinued", capture, 70.0)
-    sold = resolve_attributes("m/1", [obs("mfr:1"), page], kinds, NO_EAN, None)
+    sold = resolve_attributes("m/1", [obs("mfr-gw:1"), page], WITH_OWN, NO_EAN, None)
     assert (sold.status, sold.url, sold.priceGbp) == ("current", capture, None)
 
 
@@ -207,8 +225,8 @@ def test_barcode_db_corroboration_never_revives_an_archived_only_entity() -> Non
     # gets its provisional EAN corroborated by a weekly bdb lookup. The bdb member is
     # archived=False with a permanently-frozen missStreak, but it says nothing about liveness --
     # it must not make `live` non-empty and flip a 2016-delisted product back to current.
-    members = [obs("arc-x:a", archived=True), obs("bdb-upcitemdb:a", missStreak=0)]
-    product = resolve_attributes("e", members, KINDS, NO_EAN, None)
+    members = [obs("arc-own:a", archived=True), obs("bdb-upcitemdb:a", missStreak=0)]
+    product = resolve_attributes("e", members, WITH_OWN, NO_EAN, None)
     assert product.status == "discontinued"
 
 

@@ -172,6 +172,10 @@ public static partial class RangeTypes
         ("scale75", "Primer", ["Primers"]),
         ("scale75", "Technical", ["Soil Works"]),
 
+        ("secret-weapon-miniatures", "Standard", ["Mech Acrylics", "Weathering Acrylics"]),
+        ("secret-weapon-miniatures", "Technical", ["Weathering Pigments"]),
+        ("secret-weapon-miniatures", "Wash", ["Washes"]),
+
         ("tamiya", "Standard", ["Acrylics Flat", "Acrylics Gloss", "Acrylics Mini Flat", "Acrylics Mini Gloss", "Decoration Color",
             "Enamels Flat", "Enamels Gloss", "Lacquer Paint", "Polycarbonate Brush Paint"]),
         ("tamiya", "Metallic", ["Mirror Paint"]),

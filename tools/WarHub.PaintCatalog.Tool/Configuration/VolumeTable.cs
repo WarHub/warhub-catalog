@@ -193,6 +193,10 @@ public static class VolumeTable
         // Italeri: the colour list has the sizes
         new("italeri", null, 20, "bottle"),
 
+        // Secret Weapon Miniatures, as its pages say: 20 ml of a wash or a pigment, and half a fluid ounce of paint
+        new("secret-weapon-miniatures", ["Mech Acrylics", "Weathering Acrylics"], 15, "dropper"),
+        new("secret-weapon-miniatures", null, 20, "bottle"),
+
         // Two Thin Coats
         new("two-thin-coats", null, 15, "dropper"),
 

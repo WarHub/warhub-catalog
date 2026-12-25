@@ -33,6 +33,13 @@ def kind_of(observation: Observation, kinds: Mapping[str, str]) -> str:
     return "retailer" if makes and observation.manufacturer not in makes else kind
 
 
+def is_makers_own(observation: Observation, kinds: Mapping[str, str]) -> bool:
+    """Whether the row is from a shop of the product's own maker, open or archived. Whose shop an archive
+    was, only its `makes` says."""
+    kind = kind_of(observation, kinds)
+    return kind == "manufacturer" or (kind == "archive" and observation.source_id in getattr(kinds, "makes", {}))
+
+
 class Contract(BaseModel):
     model_config = ConfigDict(extra="forbid")
     minCount: int = 0
@@ -297,7 +304,8 @@ class SourceDescriptor(BaseModel):
     manufacturerIsShelf: bool = False
     # The makers this source speaks for, where a maker's shop also sells what others made. On every
     # other maker's rows it is one more retailer: its name and its barcode for an AK paint do not
-    # outrank AK's (`kind_of`). Empty means everything it lists is its own.
+    # outrank AK's (`kind_of`). Empty means everything it lists is its own, and for an archive that the
+    # shop was a reseller's (`is_makers_own`).
     makes: list[str] = Field(default_factory=list)
     # What this shop adds to the end of a product's name in its titles: regexes, each taken off.
     # Tistaminis writes `New` on what it does not sell used, Radaddel's old pages `von Games Workshop`.

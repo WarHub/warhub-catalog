@@ -1,6 +1,6 @@
 ## Acquisition health
 
-6 of 52 sources were not read by their latest run:
+6 of 55 sources were not read by their latest run:
 
 | source | status | run | why | recent runs |
 |---|---|---|---|---|
@@ -15,6 +15,7 @@
 |---|---|---|---|---|---|---|
 | arc-goblingaming | 2026-12-19 |  | 10 |  | ok 2 |  |
 | arc-gw-webstore | 2026-12-12 |  | 340 |  | ok 1, error 1 |  |
+| arc-secret-weapon | 2026-12-25 | False | 1203 | 0 | ok 1 | cdx_pages_fetched=9, codes_found=1051, eans_found=0, excluded_keys=1, excluded_retracted=0, extraction_failed=0, fetch_errors=0, moved=1, skipped_unknown_manufacturer=0, snapshots_fetched=1205, unread=1205, urls_indexed=1205 |
 | arc-tistaminis | 2026-07-13 |  | 499 |  | ok 1 |  |
 | arc-wargameportal | 2026-07-13 |  | 320 |  | ok 1 |  |
 | bdb-goupc | 2026-12-19 |  | 3 |  | ok 2 |  |
@@ -29,6 +30,7 @@
 | mfr-copplestone | 2026-12-25 | True | 356 | 0 | ok 1 | fetched_pages=31, products_seen=356, skipped_shelves=0, skipped_unknown_vendor=0 |
 | mfr-corvus-belli | 2026-12-24 | True | 254 | 50 | ok 14 | fetched_pages=23, products_seen=254, reported_total=254, skipped_missing_identifier=0, skipped_missing_name=0, skipped_unknown_vendor=0, unmapped_hints=0 |
 | mfr-crusader | 2026-12-25 | True | 721 | 0 | ok 1 | excluded_keys=1, excluded_retracted=1, fetched_pages=139, products_seen=722, skipped_shelves=0, skipped_unknown_vendor=0 |
+| mfr-elriks | 2026-12-25 | True | 982 | 0 | ok 1 | barcodes_found=189, barcodes_not_taken=792, detail_fetch_errors=0, details_fetched=281, details_throttled=0, enumeration_capped=0, enumeration_capped_by_400=0, fetched_pages=10, out_of_scope_vendor=3011, products_seen=3993, skipped_unknown_vendor=0, unmapped_hints=1909 |
 | mfr-gamersgrass | 2026-12-25 | True | 277 | 0 | ok 1 | detail_fetch_errors=0, details_fetched=0, details_throttled=0, excluded_keys=2, excluded_retracted=2, fetched_pages=4, gtins_found=0, pages_gone=0, products_seen=279, reported_total=279, skipped_unknown_vendor=0, unmapped_hints=558 |
 | mfr-greenstuffworld | 2026-12-23 | True | 759 | 4 | ok 1 | detail_fetch_errors=0, detail_not_found=0, detail_parse_misses=0, details_fetched=92, eans_found=759, fetched_sitemaps=1, ml_parsed=518, prices_found=759, products_enumerated=759, sitemap_urls_filtered=759, sitemap_urls_total=3551, skipped_non_product=0, skipped_unknown_vendor=0 |
 | mfr-gw-algolia | 2026-12-24 | True | 2900 | 297 | ok 14 | cross_slice_duplicates=198, fetched_pages=34, malformed_object_id=0, missing_game_system_facets=0, products_seen=2900, reported_nbhits=2901, skipped_missing_name=0, skipped_unknown_vendor=0, slices_over_pagination_cap=0, unmapped_hints=2476 |
