@@ -1,0 +1,448 @@
+source: mfr-northstar
+reason: >-
+  A shelf of North Star's shop is a game, a war or a maker, and most products stand under two further headings on
+  it (`section`, `theme`). All 4,112 products were read by name and heading on 2026-12-25. What is no book, no
+  terrain and nothing to play or build with is a figure: the shop sells little else.
+
+
+  A game is given where the shop shelves a product under it, or the maker sells nothing else on that shelf. A
+  period is given where a heading, or the whole range, is one. Pulp Figures' heading `Pulp Era Adventures` is the
+  1920s and 1930s.
+noneOf:
+  # Three other makers' figures, which North Star recommends for Rangers of Shadow Deep.
+  - nameMatches: '^(Giant Spiders|Vultures|Skeleton Cavalry and Chariots)$'
+    blocks: [gameSystems]
+clauses:
+  # --- what it is ----------------------------------------------------------------------------------
+  - category: board-game
+    nameMatches: '^(World of Tanks: The Card Game|Wolfenstein: (The Boardgame|Old Blood)|Sun Rot: Cooperative|Jim Henson.s |The Dark Crystal Adventure Game|1812 The Retreat From Moscow|Bolt Action: Combined Arms|Cry Havoc$)|^(Worms|The Walking Dead|Hellboy).*Advent Calendar'
+  - category: game-accessory
+    nameMatches: '\bSpell Cards$'
+  - category: book
+    nameMatches: '\b(rule ?book|rule set|rulebooks|booklet|handbook|bestiary book|campaign book|source ?book|supplement|anthology)\b|- book\b|\(inc\.? cards|\+ card|book( bundle| deal|, .* cards)|\(book|^SAGA:? (Age|The Age|Book)\b|^SAGA - Age|\bBackdrops\b|^The (Good|Bad & The Ugly) - Dead Man|Advanced Rules & World Book|^Halo: Flashpoint Rulebook Pack'
+  - category: game-accessory
+    nameMatches: '\b(dice|card (deck|set|pack|update pack)|cards|(solo|starter) deck|tokens?|templates?|rulers?|gaming mat|movement tray|guardhouse roster)\b|^The Loot\b|^Trackers / Counters\b|^(Treasure Chest|Tatakaka)$|: Accessory Pack$'
+    note: cards, dice, templates, and the tokens that lie on the table
+  - category: board-game
+    hintContainsAny:
+      theme: [Boardgames]
+  - category: book
+    hintContainsAny:
+      theme: [Wargames Rules, History Books, Books, Role Playing Games, The Chicago Way Rules]
+  - category: book
+    hintContainsAny:
+      section: [Wargames Rules, Painting Guides, History Books, Booklets, Helion Wargames, 'Check Your Six!', Frostgrave Rulebooks, Frostgrave Fiction, Clash of Empires]
+  - category: miniatures
+    nameMatches: '^Thalassa: One-Player Set$'
+    note: five ships with the rules
+  - category: book
+    hintContainsAny:
+      vendor: ['Wargames, Soldiers & Strategy', Wargames Illustrated, Spectre, Forbidden Psalm, V for Victory., The League of Augsburg]
+  - category: book
+    nameMatches: '^(1914|Rules of Engagement|Warhost|ArcWorlde: Core Rules .*|Test of Honour Gaming Set|Thalassa \(Booklet.*|Thud & Blunder .*|(Gothic - )?In Her Majesty.s Name|Muskets and Tomahawks|Redcoats and Tomahawks|Mousquets et Tomahawks\..*|Shakos & Bayonets|Kepis & Bayonets|Burn & Loot.*|Deus Vult|Stargrave: .*|The Silver Bayonet(: (The Carpathians|Canada|Egypt|Italy|Britain|Venice).*)?|Warriors of Athena: (Heroes|Quests)|Tooth and Claw|The Hussite Wars .*|Dracula.s America ?: .*|Rogue Stars|Hairfoot Jousting|Hairfoot Polo: .*|Rangers of Shadow Deep( - A Gathering of Heroes)?|''O'' Group .*|Wars of the Samurai - .*|Death and The Landsknecht)$'
+  # paint and supplies
+  - category: paint-set
+    hintContainsAny:
+      theme: [Paint Set, 'Masterclass: John Blanche']
+  - category: paint-set
+    nameMatches: '^Flexible Triad\b|\bPaint Set$|\bPigments\b.*\bSet$'
+  - category: hobby-auxiliary
+    role: basing
+    nameMatches: '^(Plastic Bases\.|(50mm )?Textured Bases|Bases \(Dual use.*|Detailed Bases Pack|Scenic Urban Bases Set|Oathmark .*\bbases? \(.*|Hairfoot Jousting Plastic Base|Plastic DitDC bases|Red Horizon)$'
+  - category: hobby-auxiliary
+    role: basing
+    hintEquals:
+      vendor: Gamers Grass
+  - category: hobby-auxiliary
+    role: basing
+    hintEquals:
+      vendor: Renedra Plastic Accessories
+      section: Plastic Bases
+  - category: hobby-auxiliary
+    role: basing
+    hintEquals:
+      vendor: Army Painter
+      section: Hobby Scenics
+  - category: hobby-auxiliary
+    role: applicator
+    hintEquals:
+      vendor: Army Painter
+      section: Paint Brushes
+  - category: hobby-auxiliary
+    role: applicator
+    nameMatches: '\bChipping Brush Set$'
+  - category: hobby-auxiliary
+    role: tool
+    hintEquals:
+      vendor: Army Painter
+      section: Hobby Tools
+  - category: hobby-auxiliary
+    nameMatches: '\b(transfers?|flags?|banners?)\b|^Flag Finial'
+    note: printed sheets of flags and shields, and the tip of a flagpole
+  - category: hobby-auxiliary
+    role: build
+    nameMatches: '\bWire Spears\b|\bPlastic Solvent\b'
+  - category: paint
+    role: cleaner
+    nameMatches: '\bAirbrush Cleaner\b'
+  - category: paint
+    role: primer
+    nameMatches: '\bAir Primer\b'
+  - category: paint
+    role: medium
+    nameMatches: '\bAirbrush Medium\b'
+  - category: hobby-auxiliary
+    role: tool
+    nameMatches: '^(Hot Wire Foam Cutter|Project Paint Station)$'
+  - category: hobby-auxiliary
+    role: basing
+    nameMatches: '^GameMaster: Dungeons & Cavern'
+  # scenery, and the figures and vehicles on a scenery maker's shelf
+  - category: miniatures
+    nameMatches: '\bFarm Animal Kit\b|\bpaddle steamer\b|^ironclad\b|\blocomotive\b|^copplestone tank\b|^ox cart$'
+    note: animals, steamers, engines and a cart with its oxen
+  - category: terrain
+    hintEquals:
+      vendor: Sarissa Precision
+  - category: terrain
+    hintEquals:
+      vendor: Renedra Plastic Accessories
+  - category: miniatures
+    nameMatches: '^Terrain Crate: Fantasy Miniatures\b'
+  - category: terrain
+    hintEquals:
+      vendor: Tabletop Workshop
+      section: Plastic Terrain and Accessories
+  - category: terrain
+    nameMatches: '\b(terrain (tile|expansion|kit|set|crate™)|3d terrain|stone heads terrain|lost temple|scenery set|building plastic|plastic building|barber shop|saloon|boardwalks|street scatter|plastic gallows|barricades|shipping containers|candlesticks|dining tables|alien mounds|palisades pack|honjing pack|market stall|dark age huts|wattle fences|zulu hut|scary woods|red herrings|race gates?|race gate and ramp set|girders and obstacles|gas pumps|fire hydrants|saguero cacti|shrine of the grail|altar of evil)\b|^(Dead Man.s Hand Well|The Mine|Barrels|Sacks|Treasure & Chests|Armour Rack and Lectern)$'
+  - category: miniatures
+    nameMatches: '^(Xenodragon|Thall The Defiler|Origon The Denouncer|Freyr The Stormbreaker|Animal Companions|Marduk The Tyrant|Draculus The Cunning|Durkar The Sovereign Serpent|Dragon of Schmargonrog|.* Miniatures? Pack|(Ghost|Mimic) Dragon|Yahazzal The Hungry Troll|Pepe The Giant|Phoenix|Stagecoach|Tarrasque|Fantasy Miniatures Pack|Fantasy Customization Bits|Sci-Fi Customization Bits|Wyvern|Woodland Dwellers|Thos the Young Dragon|Ygrid The Giantess|Deceptive Encounters|Wolfrake|Dragon Turtle|Observer|Beastkin Hybrids|Horrors of Deuslair|Warlords of Chaos|Giant Kraken|Armies of Deuslair|Owlbear Family|Kaoz|Runic Golems|Sandwyrm|White Eyes Dunes|Victims of Insanity|Adventurer.s Gear Set|Anara The Undying Queen|Raiders and Beasts: .*|Kingdom of the Deep|Bal.or|Dwarven Miners|Infernal Imps|Baef the Horned Demon|Skeleton Crew|Gervase The Ettin|Goblin (Warband|King)|Arachnea|Cave Spiders|Minotaur|Formless Shambler|Parasites|Evil Eyes|Ancient Brain|Iron Crown Monarchs|Mammoth Walker|Wolverine Tank)$'
+    note: the creatures of Dungeons & Lasers and Rampart; the rest of both ranges is scenery
+  - category: terrain
+    hintContainsAny:
+      vendor: [Archon Studios]
+      section: ['Dungeons & Lasers', Rampart, Pathfinder Terrain, 'Dungeons & Dragons']
+  # the shelves of figures
+  - category: miniatures
+    hintContainsAny:
+      vendor:
+        [Great War Miniatures, Trench Crusade, Pulp Figures, Great Escape Games, Archon Studios, Frostgrave,
+         Victrix Ltd., Bad Squiddo Games, Wargames Atlantic, Fireforge Games, Oathmark, North Star 1866,
+         'Muskets & Tomahawks', 'North Star Africa!', North Star 1672, The Silver Bayonet.,
+         'Frostgrave: Ghost Archipelago', Stargrave, Grey For Now Games, Warlord Games, Crucible Crush,
+         'Dracula''s America', Giants in Miniature, North Star Steampunk, Mace Face Miniatures,
+         Dropfleet Commander, EMP Games, Gripping Beast, Rangers of Shadow Deep, Mantic Games,
+         North Star Fantasy Worlds, Gaslands Refuelled, Tabletop Workshop, Hairfoot Jousting,
+         Warriors of Athena, Wiglaf Miniatures, Rogue Stars, Warp Miniatures, North Star Kadesh,
+         North Star ACW, North Star 1864, Never Mind The Billhooks, North Star Menagerie, Of Gods And Mortals,
+         One Page Rules, Sun Rot, North Star Hussite Wars, Shieldwolf Miniatures, Ronin,
+         North Star Plastic Conversion, On The Seven Seas., Conquest Games, Relicblade, A Fistful Of Kung Fu,
+         North Star Spears, Footsore Miniatures, North Star Spanish Civil War, Agema Miniatures,
+         North Star Horror, Thalassa]
+
+  # --- how it is packed ----------------------------------------------------------------------------
+  - packaging: set
+    nameMatches: '\b(starter (set|army|box|warband|bundle)|two[- ]player|core (set|game|box)|master box|battle-set|gang set|introductory set|single player gunslinger)\b|^Carcass Front$'
+  - packaging: bundle
+    nameMatches: '\b(deal|bundle|collection|army deal)\b|^(British|American|US|French|Russian) Army (\(|- )'
+  - packaging: bundle
+    hintEquals:
+      theme: Regimental Deals
+
+  # --- no game and no period -----------------------------------------------------------------------
+  - generic: true
+    nameMatches: '^Jon Hodgson\b'
+  - generic: true
+    hintContainsAny:
+      vendor: [Gamers Grass, Krautcover, Epic Loot Box, Wargames Illustrated, 'Wargames, Soldiers & Strategy', North Star Spears]
+  - generic: true
+    hintContainsAny:
+      vendor: [Army Painter]
+      section: [Hobby Scenics, Hobby Tools, Paint Brushes, Speedpaint, Speedpaint Markerpens, Warpaints Air., Flexible Triad, GameMaster]
+  - generic: true
+    hintEquals:
+      vendor: Renedra Plastic Accessories
+      section: Plastic Bases
+  - generic: true
+    hintContainsAny:
+      vendor: [Archon Studios]
+      section: ['Dungeons & Lasers']
+    note: scenery and creatures for any fantasy game
+  - generic: true
+    nameMatches: '^(Wolfenstein: The Boardgame|Jim Henson.s .*|The Dark Crystal Adventure Game|(50mm )?Textured Bases|Bases \(Dual use.*|Hard Plastic Solvent\.?|Painting War - Bases)$'
+
+  # --- which game ----------------------------------------------------------------------------------
+  - gameSystems: [frostgrave]
+    hintContainsAny:
+      shelves: [Frostgrave]
+  - gameSystems: [ghost-archipelago]
+    hintContainsAny:
+      shelves: ['Frostgrave: Ghost Archipelago']
+  - gameSystems: [oathmark]
+    hintContainsAny:
+      shelves: [Oathmark]
+  - gameSystems: [stargrave]
+    hintContainsAny:
+      shelves: [Stargrave]
+  - gameSystems: [silver-bayonet]
+    hintContainsAny:
+      shelves: [The Silver Bayonet.]
+  - gameSystems: [draculas-america]
+    hintContainsAny:
+      shelves: ['Dracula''s America']
+  - gameSystems: [gaslands]
+    hintContainsAny:
+      shelves: [Gaslands Refuelled]
+  - gameSystems: [rangers-of-shadow-deep]
+    hintContainsAny:
+      shelves: [Rangers of Shadow Deep]
+  - gameSystems: [muskets-and-tomahawks]
+    hintContainsAny:
+      shelves: ['Muskets & Tomahawks']
+  - gameSystems: [rogue-stars]
+    hintContainsAny:
+      shelves: [Rogue Stars]
+  - gameSystems: [hairfoot-jousting]
+    hintContainsAny:
+      shelves: [Hairfoot Jousting]
+  - gameSystems: [warriors-of-athena]
+    hintContainsAny:
+      shelves: [Warriors of Athena]
+  - gameSystems: [of-gods-and-mortals]
+    hintContainsAny:
+      shelves: [Of Gods And Mortals]
+  - gameSystems: [ronin]
+    hintContainsAny:
+      shelves: [Ronin]
+  - gameSystems: [a-fistful-of-kung-fu]
+    hintContainsAny:
+      shelves: [A Fistful Of Kung Fu]
+  - gameSystems: [on-the-seven-seas]
+    hintContainsAny:
+      shelves: [On The Seven Seas.]
+  - gameSystems: [saga]
+    hintContainsAny:
+      shelves: [Saga]
+  - gameSystems: [relicblade]
+    hintContainsAny:
+      shelves: [Relicblade]
+  - gameSystems: [sun-rot]
+    hintContainsAny:
+      shelves: [Sun Rot]
+  - gameSystems: [dropfleet-commander]
+    hintContainsAny:
+      shelves: [Dropfleet Commander]
+  - gameSystems: [dead-mans-hand]
+    hintContainsAny:
+      section: [Dead Mans Hand]
+  - gameSystems: [the-chicago-way]
+    hintContainsAny:
+      section: [The Chicago Way]
+  - gameSystems: [test-of-honour]
+    hintContainsAny:
+      section: [Test of Honour]
+  - gameSystems: [02-hundred-hours]
+    hintContainsAny:
+      section: ['02 Hundred Hours']
+  - gameSystems: [guards-of-traitors-toll]
+    hintContainsAny:
+      section: ['Guards of Traitor''s Toll']
+  - gameSystems: [masters-of-the-universe-battleground]
+    hintContainsAny:
+      section: [Masters of the Universe]
+  - gameSystems: [starcraft]
+    hintContainsAny:
+      section: [StarCraft TMG]
+  - gameSystems: [halo-flashpoint]
+    hintContainsAny:
+      section: ['Halo: Flashpoint']
+  - gameSystems: [kings-of-war]
+    hintContainsAny:
+      section: [Kings of War]
+  - gameSystems: [arcworlde]
+    hintContainsAny:
+      section: [Arcworlde]
+  - gameSystems: [flint-and-feather]
+    hintContainsAny:
+      section: [Flint and Feather]
+  - gameSystems: [forgotten-world]
+    hintContainsAny:
+      section: [Forgotten World]
+  - gameSystems: [gangs-of-rome]
+    hintContainsAny:
+      section: [Gangs of Rome]
+  - gameSystems: [barons-war]
+    hintContainsAny:
+      section: ['Baron''s War']
+  - gameSystems: [quar]
+    hintContainsAny:
+      section: [Quar]
+  - gameSystems: [pillage]
+    hintContainsAny:
+      section: [Pillage]
+  - gameSystems: [warlords-of-erehwon]
+    hintContainsAny:
+      section: [Warlords of Erehwon]
+  - gameSystems: [konflikt-47]
+    hintContainsAny:
+      section: ['Konflikt ''47']
+  - gameSystems: [konflikt-47]
+    nameMatches: '^Konflikt ''47: Invasion Amerika\b'
+  - gameSystems: [trench-crusade]
+    nameMatches: '\bTrench Crusade\b|^Trench Missionaries$'
+  - gameSystems: [trench-crusade]
+    hintContainsAny:
+      vendor: [Trench Crusade]
+  - gameSystems: [grimdark-future]
+    nameMatches: '^One Page Rules: '
+  - gameSystems: [never-mind-the-billhooks]
+    nameMatches: '\bBillhooks\b|^Assassins? (and Templars|Heroes)\b'
+  - gameSystems: [undaunted]
+    nameMatches: '^Undaunted: '
+  - gameSystems: [saga]
+    nameMatches: '\bSaga\b.*\bStarter Warband\b|^Plastic (Saracen|Viking|Saxon) .*Starter\b'
+  - gameSystems: [bolt-action]
+    nameMatches: '^Bolt Action: |^Humber Mk II/IV armoured car$|\bBolt Action Starter Set$'
+  - gameSystems: [achtung-panzer]
+    nameMatches: '^Achtung Panzer! '
+  - gameSystems: [black-powder]
+    nameMatches: '^Black Powder II$|\bBlack Powder supplement'
+  - gameSystems: [hail-caesar]
+    nameMatches: '^Hail Caesar Rulebook|\bHail Caesar Supplement'
+  - gameSystems: [pike-and-shotte]
+    nameMatches: '^Pike & Shotte Rulebook$|\bPike & Shotte Supplement|^Death and The Landsknecht$'
+  - gameSystems: [epic-black-powder]
+    nameMatches: '^Black Powder Epic Battles\b|^(Wellington.s British|Bonaparte.s French) Starter Set$|^British Infantry Brigade$'
+  - gameSystems: [epic-hail-caesar]
+    nameMatches: '^Hail Caesar Epic Battles\b'
+  - gameSystems: [epic-pike-and-shotte]
+    nameMatches: '^Pike & Shotte Epic Battles\b'
+
+  # --- which period, where no game says it ---------------------------------------------------------
+  - settings: [ancient-and-medieval]
+    hintContainsAny:
+      vendor: [Conquest Games, Agema Miniatures, Wiglaf Miniatures, North Star Kadesh, North Star Hussite Wars]
+  - settings: [ancient-and-medieval]
+    hintContainsAny:
+      vendor: [Victrix Ltd.]
+      section: [Ancient Greece, Ancient Rome, Carthaginians, Ancient World, Dark Ages, Medieval]
+  - settings: [ancient-and-medieval]
+    hintContainsAny:
+      vendor: [Fireforge Games]
+      section: [Medieval, Deus Vult]
+  - settings: [ancient-and-medieval]
+    hintContainsAny:
+      vendor: [Wargames Atlantic]
+      section: [Blood Oaths, Decline and Fall, First Empires]
+  - settings: [ancient-and-medieval]
+    hintContainsAny:
+      vendor: [Gripping Beast]
+      theme: [Dark Ages, Romans, Ancients, Plastic Figures]
+  - settings: [ancient-and-medieval]
+    nameMatches: 'corcheurs! '
+  - settings: [ancient-and-medieval]
+    hintContainsAny:
+      vendor: [Great Escape Games]
+      section: [Clash of Empires]
+  - settings: [ancient-and-medieval]
+    hintContainsAny:
+      vendor: [Bad Squiddo Games]
+      section: [Shieldmaidens, Feudal Japan, 'Ancients & Amazons', Medieval]
+  - settings: [ancient-and-medieval]
+    hintContainsAny:
+      vendor: [Sarissa Precision]
+      section: [Dark Ages, Streets of Rome]
+  - settings: [ancient-and-medieval]
+    hintContainsAny:
+      section: ['1066']
+  - settings: [ancient-and-medieval]
+    hintContainsAny:
+      vendor: [Footsore Miniatures]
+      section: [Cry Havoc]
+  - settings: [ancient-and-medieval]
+    hintContainsAny:
+      vendor: [Osprey Games, Great Escape Games, Too Fat Lardies, History and Games Lab]
+      theme: [Ancients, Medieval, Dark Ages]
+  - settings: [ancient-and-medieval]
+    nameMatches: '^Azincourt |^SWORDPOINT\b|^(Barn|Cottage|Merchant.s House|Stable|Town House|Medieval Chapel|Round Fortified Tower|Fortified Wall .*|Castle Connector Set.*|28mm Fortified .*)$|^(Three Ages of Rome|The Age of Alexander|The Rise of Byzantium|Swords of God .*|Joan of Arc)$|^Painting War ?(6|7|9|12)\b|^Assassins? (and Templars|Heroes)\b'
+  - settings: [pike-and-shot]
+    hintContainsAny:
+      vendor: [North Star 1672]
+  - settings: [pike-and-shot]
+    hintContainsAny:
+      vendor: [Fireforge Games]
+      section: [Samurai]
+  - settings: [pike-and-shot]
+    hintContainsAny:
+      vendor: [Wargames Atlantic]
+      section: [Renaissance.]
+  - settings: [pike-and-shot]
+    hintContainsAny:
+      vendor: [The League of Augsburg, Osprey Games]
+      theme: ['17th Century']
+  - settings: [pike-and-shot]
+    hintContainsAny:
+      vendor: [Wargames Atlantic]
+      theme: [Samurai]
+  - settings: [pike-and-shot]
+    nameMatches: '^(In Deo Veritas|Renatio et Glori[au]m)\b|^Never Mind the Matchlocks\b'
+  - settings: [horse-and-musket]
+    hintContainsAny:
+      vendor: [North Star 1864, North Star 1866, North Star ACW, 'North Star Africa!', Soldiers of Napoleon, Bataille Empire, Death in the Dark Continent.]
+  - settings: [horse-and-musket]
+    hintContainsAny:
+      section: [Napoleonic Wars, 'Napoleon''s Wars', 'Sharpe''s Rifles', Age of Reason, Imperial Conquests, Crimean War, POTEMKIN WARS, Steam Pulp, African Kingdoms, French Indian War, North American, American Civil War]
+  - settings: [horse-and-musket]
+    hintContainsAny:
+      vendor: [The League of Augsburg, Osprey Games, Too Fat Lardies]
+      theme: ['19th Century', '18th Century', Napoleonic Wars, Wild West]
+  - settings: [horse-and-musket]
+    hintContainsAny:
+      vendor: [Sarissa Precision]
+      section: [Black Powder]
+  - settings: [horse-and-musket]
+    nameMatches: '^(Napoleon.s Spring Campaign|Leipzig|Khalsa|Muskets and Springfields|Victory or Death|Bismarck.s Wars|1812 The Retreat)\b|^Painting War ?(8|11|13)\b'
+  - settings: [first-world-war]
+    hintContainsAny:
+      section: [World War One, Great War, Australian Light Horse., '1914']
+  - settings: [interwar]
+    hintContainsAny:
+      vendor: [North Star Spanish Civil War, Pulp Alley]
+  - settings: [interwar]
+    hintContainsAny:
+      section: [American Adventurers Abroad, Western/ Mexican Rev., The British Empire, Mystery and Horror, Weird Menace, China Station, Heroes and Personalities, Imperial Japan, Gangland Justice, Far Flung French, Savage Seas, Yukon Peril]
+  - settings: [interwar]
+    nameMatches: '^Painting War ?5\b|^Pulp! |^A World Aflame'
+  - settings: [world-war-two]
+    hintContainsAny:
+      section: [World War Two, Rules of Engagement, World Ablaze, Women of WW2, Tanks]
+      vendor: [Great Escape Games, Wargames Atlantic, Bad Squiddo Games, Victrix Ltd., Sarissa Precision, Tabletop Workshop]
+  - settings: [world-war-two]
+    hintContainsAny:
+      theme: ['12mm WW2']
+  - settings: [world-war-two]
+    hintContainsAny:
+      vendor: ['Check Your 6!', Too Fat Lardies, Osprey Games]
+      theme: [World War Two]
+  - settings: [world-war-two]
+    hintContainsAny:
+      vendor: [V for Victory.]
+  - settings: [world-war-two]
+    nameMatches: '^Painting War ?(3|14)\b|^''O'' Group\b|^Chain of Command\b|^World of Tanks: '
+  # Fantasy, horror, steampunk, science fiction, animals and plain scenery, for any rules and of no period.
+  - generic: true
+    hintContainsAny:
+      vendor: [Shieldwolf Miniatures, North Star Steampunk, North Star Horror, North Star Menagerie]
+  - generic: true
+    hintContainsAny:
+      section: [My Last Sunrise (Vampire Gothic), Ghosts of Gaia, Hobby Scenics, Mis-Guided Fantasy, Pulp Sci/Fi, 'Cthulhu 28''s',
+        Classic Fantasy, Classic Fantasy Battle., Death Fields, Iron-Core, Reptilian Overlords, General Accoutrements, Rampart,
+        Plastic Spears, Lost Horizon, Hornblower 15mm]
+  - generic: true
+    hintContainsAny:
+      vendor: [Bad Squiddo Games]
+      section: [Animals, Fantasy, Steampunk]
+  - generic: true
+    hintContainsAny:
+      vendor: [North Star Fantasy Worlds]
+      section: [Demons, Dwarfs, Fantasy, Science-Fiction, Undead]

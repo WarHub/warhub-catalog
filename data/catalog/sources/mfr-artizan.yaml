@@ -1,0 +1,20 @@
+id: mfr-artizan
+kind: manufacturer
+makes: [artizan-designs]
+# A full stop after a name.
+titleAdds: ['(?<!\.[A-Z])\.']
+strategy: north-star
+baseUrl: https://www.artizandesigns.com
+scope:
+  # Run by North Star on the same software. Any page has the menu, and every shelf is a range of Artizan Designs.
+  shelf: /
+  shelves: ranges
+politeness:
+  rps: 0.5
+contract:
+  # 802 on 2026-12-25.
+  minCount: 680
+  maxDropPct: 30
+  requiredFieldRates:
+    name: 1.0
+    sku: 1.0

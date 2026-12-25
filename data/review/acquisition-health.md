@@ -1,6 +1,6 @@
 ## Acquisition health
 
-6 of 47 sources were not read by their latest run:
+6 of 51 sources were not read by their latest run:
 
 | source | status | run | why | recent runs |
 |---|---|---|---|---|
@@ -22,9 +22,12 @@
 | mfr-ak-interactive | 2026-08-09 |  | 1253 |  | ok 1 |  |
 | mfr-andrea | 2026-12-24 | True | 106 | 0 | ok 1 | detail_fetch_errors=0, detail_not_found=0, detail_parse_misses=0, details_fetched=1, eans_found=0, fetched_listings=8, fetched_sitemaps=0, ml_parsed=61, prices_found=106, products_enumerated=106, sitemap_urls_filtered=330, sitemap_urls_total=330, skipped_non_product=224, skipped_unknown_vendor=0 |
 | mfr-armypainter | 2026-07-23 |  | 794 |  | ok 1 |  |
+| mfr-artizan | 2026-12-25 | True | 802 | 0 | ok 1 | fetched_pages=74, products_seen=802, skipped_shelves=0, skipped_unknown_vendor=0 |
 | mfr-cmon | 2026-07-13 |  | 320 |  | ok 1 |  |
 | mfr-colour-forge | 2026-12-24 | True | 203 | 0 | ok 2 | detail_fetch_errors=0, details_fetched=0, details_throttled=0, excluded_keys=14, excluded_retracted=0, fetched_pages=4, gtins_found=0, pages_gone=0, products_seen=217, reported_total=217, skipped_unknown_vendor=0, unmapped_hints=416 |
+| mfr-copplestone | 2026-12-25 | True | 356 | 0 | ok 1 | fetched_pages=31, products_seen=356, skipped_shelves=0, skipped_unknown_vendor=0 |
 | mfr-corvus-belli | 2026-12-24 | True | 254 | 50 | ok 14 | fetched_pages=23, products_seen=254, reported_total=254, skipped_missing_identifier=0, skipped_missing_name=0, skipped_unknown_vendor=0, unmapped_hints=0 |
+| mfr-crusader | 2026-12-25 | True | 721 | 0 | ok 1 | excluded_keys=1, excluded_retracted=1, fetched_pages=139, products_seen=722, skipped_shelves=0, skipped_unknown_vendor=0 |
 | mfr-gamersgrass | 2026-12-25 | True | 277 | 0 | ok 1 | detail_fetch_errors=0, details_fetched=0, details_throttled=0, excluded_keys=2, excluded_retracted=2, fetched_pages=4, gtins_found=0, pages_gone=0, products_seen=279, reported_total=279, skipped_unknown_vendor=0, unmapped_hints=558 |
 | mfr-greenstuffworld | 2026-12-23 | True | 759 | 4 | ok 1 | detail_fetch_errors=0, detail_not_found=0, detail_parse_misses=0, details_fetched=92, eans_found=759, fetched_sitemaps=1, ml_parsed=518, prices_found=759, products_enumerated=759, sitemap_urls_filtered=759, sitemap_urls_total=3551, skipped_non_product=0, skipped_unknown_vendor=0 |
 | mfr-gw-algolia | 2026-12-24 | True | 2900 | 297 | ok 14 | cross_slice_duplicates=198, fetched_pages=34, malformed_object_id=0, missing_game_system_facets=0, products_seen=2900, reported_nbhits=2901, skipped_missing_name=0, skipped_unknown_vendor=0, slices_over_pagination_cap=0, unmapped_hints=2476 |
@@ -39,6 +42,7 @@
 | mfr-monument | 2026-12-23 |  | 255 |  | ok 1 |  |
 | mfr-mr-hobby | 2026-12-23 |  | 134 |  | ok 1 |  |
 | mfr-mr-paint | 2026-12-24 | True | 624 | 0 | ok 1 | fetched_pages=11, products_seen=624, skipped_unknown_vendor=0 |
+| mfr-northstar | 2026-12-25 | True | 4110 | 0 | ok 1 | excluded_keys=2, excluded_retracted=2, fetched_pages=427, products_seen=4112, skipped_shelves=2, skipped_unknown_vendor=0 |
 | mfr-osprey | 2026-12-25 | True | 202 | 0 | ok 1 | electronic_only=25, fetched_pages=472, gone=1, other_imprints=232, products_seen=202 |
 | mfr-para-bellum | 2026-12-24 | True | 434 | 15 | ok 14 | detail_fetch_errors=0, details_fetched=0, details_throttled=0, fetched_pages=6, gtins_found=0, pages_gone=0, products_seen=434, reported_total=434, skipped_unknown_vendor=0, unmapped_hints=85 |
 | mfr-pegaso | 2026-12-24 | True | 133 | 0 | ok 1 | categories_swept=2, fetched_pages=6, products_seen=133, skipped_unknown_vendor=0 |

@@ -38,6 +38,8 @@ name: Nightly Acquisition
 #             roster of GW's storefront paints is one Algolia request and always runs in full;
 #             the budget caps only the `_next/data` detail queue, whose records are 417-456 KB
 #             each. The arithmetic is at the group's matrix entry.
+#   group I:  mfr-northstar, mfr-artizan, mfr-copplestone, mfr-crusader -- WEEKLY ONLY. Four small shops
+#             on one server, read one after the other. A run reads every shelf, whatever the budget.
 #
 # The integrate job turns the two GW sources (G and H), and the barcodes the shops state for GW's
 # paints, into data/paints/rosters/ with gen_gw_paint_roster.py, after the evidence merge and carry-over, so the sticky PR carries the
@@ -74,10 +76,10 @@ name: Nightly Acquisition
 #      reach is recorded as `out-of-time` and counts as degraded.
 #
 # Weekly deep-sweep mode: the Saturday-02:00-UTC schedule (or workflow_dispatch mode=weekly) adds
-# groups E, F, G and H above and raises the D groups' budget to 2500 (converges a ~14k-URL backlog
+# groups E, F, G, H and I above and raises the D groups' budget to 2500 (converges a ~14k-URL backlog
 # in ~3 weeks). Nightly runs (the Sun-Fri 04:00 UTC schedule, or workflow_dispatch mode=nightly/unset)
-# never include E, F, G or H. The nightly cron deliberately EXCLUDES Saturday: weekly mode already
-# runs every nightly group PLUS E-H, so a Saturday nightly run at 04:00 (2h after the 02:00 weekly run
+# never include E, F, G, H or I. The nightly cron deliberately EXCLUDES Saturday: weekly mode already
+# runs every nightly group PLUS E-I, so a Saturday nightly run at 04:00 (2h after the 02:00 weekly run
 # starts) would gain nothing -- and integrate's create-pull-request step force-resets
 # catalog/acquisition from main + its own artifacts, so a same-day nightly run would silently
 # destroy that Saturday's archive/barcode-db evidence before the weekly PR could ever be reviewed
@@ -255,6 +257,14 @@ jobs:
             weeklyOnly: true
             neverBudget: true
             startupDelay: 540
+          # ~430 requests for North Star's shop at rps 0.5, ~15 min, and fewer for each of the others.
+          - group: I
+            sources: mfr-northstar mfr-artizan mfr-copplestone mfr-crusader
+            budget: 1000
+            weeklyBudget: ''
+            weeklyOnly: true
+            neverBudget: false
+            startupDelay: 600
     defaults:
       run:
         working-directory: tools/acquisition
@@ -286,7 +296,7 @@ jobs:
           OVERRIDE_BUDGET: ${{ github.event.inputs.budget }}
         run: |
           # MODE: weekly if the Saturday-02:00-UTC cron fired, or workflow_dispatch explicitly
-          # asked for it; nightly otherwise. Weekly-only groups (E-H) are skipped below by
+          # asked for it; nightly otherwise. Weekly-only groups (E-I) are skipped below by
           # forcing run_sources empty -- the SAME "ran=false" path already used when a dispatch
           # `sources` override selects nothing from this group -- rather than a separate branch,
           # so every downstream step's existing `if: steps.plan.outputs.ran == 'true'` guard just

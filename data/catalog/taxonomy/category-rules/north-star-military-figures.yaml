@@ -1,46 +1,50 @@
 manufacturer: north-star-military-figures
 reason: >-
-  NORTH STAR MAKES THE PLASTICS AND METALS FOR THREE OSPREY GAMES TITLES, and numbers each range
-  for itself: `FGV`/`FGVP`/`FGX` Frostgrave, `OAKP` Oathmark, `SGVP` Stargrave. All 96 of its
-  products here come off Warlord's webstore, which resells them.
+  FOR NORTH STAR'S GOODS AS OTHER SHOPS SELL THEM. Its own shop's shelves decide what it lists
+  (mfr-northstar.yaml), and the number alone decides the rest: North Star gives each game a range of its own,
+  and a game has one setting. Read 2026-12-25 off the 1,095 numbers in its shop; a prefix is here when every
+  figure with it is of that game.
 
 
-  OSPREY IS NOT THE MANUFACTURER AND `BP` IS WHERE THAT SHOWS. Osprey publishes the rulebooks and
-  North Star makes the figures; the two `BP17xx` rows are books carrying real Bloomsbury ISBNs
-  (`9781472833044`, `9781472834683`) and they are already `book`, so the model clause below is
-  written to leave them alone rather than to reach them.
+  THE BOOKS ARE NOT HERE. `BP` numbers a book of any publisher, and Osprey's are filed under Osprey Games.
 clauses:
-  - nameMatches: '\btreasure tokens\b'
+  - nameMatches: '\b(treasure tokens|dice)\b'
     category: game-accessory
-  - codeMatches: '^(FGVP?|FGX|OAKP|SGVP)\d+$'
+  - codeMatches: '^(FG[AV]P?|FGX|OAKP?|SGVP?|TSB|DRAC|HJH|MTB?|NSPIOC|NSHWP?|OGAM|ROG|RONIN|ROSD|WOA|ACW|GS|NSA|NSD|NSK|NSPA|NSSP|REGT)\d+$'
     category: miniatures
-    note: 10 undecided; control 77, 100%
 
-  # WHICH GAME: the range prefix IS the game, and each game has its own setting in the taxonomy.
-  # `FGV`/`FGVP`/`FGX` and the `FGAP` pre-painted sets are Frostgrave, `OAKP` is Oathmark, `SGVP`
-  # is Stargrave. The two `BP` rows are Osprey rulebooks and are placed by name; every Stargrave
-  # product carries its code, so no name clause is needed for it.
-  - codeMatches: '^(FGVP?|FGX|FGAP)\d+$'
+  - codeMatches: '^(FGVP?|FGX)\d+$'
     gameSystems: [frostgrave]
-  - codeMatches: '^OAKP\d+$'
+  - codeMatches: '^FGAP?\d+$'
+    gameSystems: [ghost-archipelago]
+  - codeMatches: '^OAKP?\d+$'
     gameSystems: [oathmark]
-  - codeMatches: '^SGVP\d+$'
+  - codeMatches: '^SGVP?\d+$'
     gameSystems: [stargrave]
-  - nameMatches: '\bfrostgrave\b'
-    gameSystems: [frostgrave]
-  - nameMatches: '\boathmark\b'
-    gameSystems: [oathmark]
+  - codeMatches: '^TSB\d+$'
+    gameSystems: [silver-bayonet]
+  - codeMatches: '^DRAC\d+$'
+    gameSystems: [draculas-america]
+  - codeMatches: '^HJH\d+$'
+    gameSystems: [hairfoot-jousting]
+  - codeMatches: '^MTB?\d+$'
+    gameSystems: [muskets-and-tomahawks]
+  - codeMatches: '^NSPIOC\d+$'
+    gameSystems: [gaslands]
+  - codeMatches: '^OGAM\d+$'
+    gameSystems: [of-gods-and-mortals]
+  - codeMatches: '^ROG\d+$'
+    gameSystems: [rogue-stars]
+  - codeMatches: '^RONIN\d+$'
+    gameSystems: [ronin]
+  - codeMatches: '^ROSD\d+$'
+    gameSystems: [rangers-of-shadow-deep]
+  - codeMatches: '^WOA\d+$'
+    gameSystems: [warriors-of-athena]
 
-  - nameMatches: '^Chronicles of\b'
-    category: book
-    note: a supplement by Osprey
-  - nameMatches: '\bstarter set\b'
-    category: miniatures
-    packaging: set
-  - codeMatches: '^(ACW|DMH)\d+$'
-    category: miniatures
+  - codeMatches: '^(ACW|NSA|NSD|NSPA)\d+$'
     settings: [horse-and-musket]
-    note: the American Civil War, and Dead Man's Hand
-  - nameMatches: '^Hussite Wars\b'
-    category: miniatures
+  - codeMatches: '^(GS|REGT)\d+$'
+    settings: [pike-and-shot]
+  - codeMatches: '^(NSK|NSHWP?)\d+$'
     settings: [ancient-and-medieval]

@@ -1,0 +1,41 @@
+source: mfr-crusader
+reason: >-
+  CRUSADER MINIATURES SELLS METAL FIGURES, all 721 products read by name on 2026-12-25, with eight sheets of flags and three
+  packs of shields among them. A shelf is a period. `Fantasy Adventures` and `Post Apocalypse` have none, and `Crusader
+  Collections` holds three small ranges with a period each.
+clauses:
+  - generic: true
+    hintContainsAny:
+      shelves: [Fantasy Adventures, Post Apocalypse]
+  - nameMatches: '\bFlags \d$|^Embossed Macedonian Phalangite Shields$'
+    category: hobby-auxiliary
+  - hintContainsAny:
+      section: [Seperate Shields]
+    category: hobby-auxiliary
+    note: the shop's own spelling
+  - hintContainsAny:
+      shelves: [American Civil War, Ancients, Boxer Rebellion, Crusader Collections, Dark Ages, Fantasy Adventures,
+        'Medieval, Crusades, Feudal.', Modelling Accessories, Napoleonics, Post Apocalypse, Seven Years War, World War II]
+    category: miniatures
+  - hintContainsAny:
+      section: [Unit Deals]
+    packaging: bundle
+
+  - hintContainsAny:
+      shelves: [Ancients, Dark Ages, 'Medieval, Crusades, Feudal.']
+    settings: [ancient-and-medieval]
+  - hintContainsAny:
+      section: [Norse Mercenaries]
+    settings: [ancient-and-medieval]
+  - hintContainsAny:
+      section: [Pirates]
+    settings: [pike-and-shot]
+  - hintContainsAny:
+      shelves: [American Civil War, Boxer Rebellion, Napoleonics, Seven Years War]
+    settings: [horse-and-musket]
+  - hintContainsAny:
+      section: [Wild West]
+    settings: [horse-and-musket]
+  - hintContainsAny:
+      shelves: [World War II]
+    settings: [world-war-two]

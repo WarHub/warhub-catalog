@@ -853,6 +853,14 @@ def test_a_hobby_product_named_for_a_game_is_a_question_not_a_dismissal() -> Non
     assert settled.gameSystemsBasis == "unknown"
 
 
+def test_a_games_name_inside_a_word_is_not_the_games_name() -> None:
+    labels = {"quar": "Quar"}
+    square = complete_game_systems_basis(_product(name="Square Bases 25mm", category="hobby-auxiliary"), labels)
+    assert square.gameSystemsBasis == "not-applicable"
+    quar = complete_game_systems_basis(_product(name="Bases for Quar", category="hobby-auxiliary"), labels)
+    assert quar.gameSystemsBasis == "unknown"
+
+
 def test_a_colour_named_after_a_faction_is_still_a_colour() -> None:
     """The one judgement in the predicate. `CONTRAST: BLACK LEGION (18ML)` names a 40k faction and
     is a pot of paint; a prior classification wave called 34 near-identical records 40k products."""

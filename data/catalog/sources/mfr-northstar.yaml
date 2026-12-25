@@ -1,0 +1,87 @@
+id: mfr-northstar
+kind: manufacturer
+makes: [north-star-military-figures]
+# A full stop after a name, and how many bottles there are.
+titleAdds: ['(?<!\.[A-Z])\.', ',?\s+\(?(?i:single bottle)\)?']
+strategy: north-star
+baseUrl: https://www.northstarfigures.com
+scope:
+  # Any page has the menu of all shelves.
+  shelf: /list.php?man=195&page=1
+# A shelf is a maker, a game or a war. The makers the taxonomy knows by the shelf's name are not listed here. Of
+# two shelves that have a product, a maker's own shelf comes before North Star's, and then the first in this
+# order. Not read: Clearance Page, whose four products are of three makers.
+makerByVendor:
+  # Their goods also stand on a shelf of another maker.
+  Sarissa Precision: sarissa-precision
+  Wargames Atlantic: wargames-atlantic
+  Handiwork Games: handiwork-games
+  # Shelves with the name of a game, or of a range.
+  'Bataille Empire': onyx-editions
+  'Check Your 6!': skirmish-campaigns
+  'Dropfleet Commander': ttcombat
+  'Forbidden Psalm': space-penguin-ink
+  'Giants in Miniature': wargames-illustrated
+  'Mars: Code Aurora': studio-tomahawk
+  'Never Mind The Billhooks': wargames-illustrated
+  'Renedra Plastic Accessories': renedra
+  'Saga': studio-tomahawk
+  'Soldiers of Napoleon': artorus-games
+  'Spectre': spectre-miniatures
+  'Sun Rot': smashbash
+  'Thalassa': wargames-illustrated
+  'V for Victory.': studio-tomahawk
+  # North Star's own goods.
+  'Frostgrave': north-star-military-figures
+  'Frostgrave: Ghost Archipelago': north-star-military-figures
+  'Oathmark': north-star-military-figures
+  'Stargrave': north-star-military-figures
+  'The Silver Bayonet.': north-star-military-figures
+  'Dracula''s America': north-star-military-figures
+  'Rogue Stars': north-star-military-figures
+  'Of Gods And Mortals': north-star-military-figures
+  'Ronin': north-star-military-figures
+  'A Fistful Of Kung Fu': north-star-military-figures
+  'On The Seven Seas.': north-star-military-figures
+  'Warriors of Athena': north-star-military-figures
+  'Hairfoot Jousting': north-star-military-figures
+  'Gaslands Refuelled': north-star-military-figures
+  'Rangers of Shadow Deep': north-star-military-figures
+  'Muskets & Tomahawks': north-star-military-figures
+  'Death in the Dark Continent.': north-star-military-figures
+  'North Star 1672': north-star-military-figures
+  'North Star 1864': north-star-military-figures
+  'North Star 1866': north-star-military-figures
+  'North Star ACW': north-star-military-figures
+  'North Star Africa!': north-star-military-figures
+  'North Star Hussite Wars': north-star-military-figures
+  'North Star Kadesh': north-star-military-figures
+  'North Star Spanish Civil War': north-star-military-figures
+  'North Star Fantasy Worlds': north-star-military-figures
+  'North Star Horror': north-star-military-figures
+  'North Star Steampunk': north-star-military-figures
+  'North Star Menagerie': north-star-military-figures
+  'North Star Plastic Conversion': north-star-military-figures
+  'North Star Spears': north-star-military-figures
+# What stands on a game's shelf beside the figures. `BP` numbers a book of any publisher.
+makerBySku:
+  'BP(1900a|1947|1569)|WoAbundle': north-star-military-figures
+  'BP(1717F?|1718|1759|1927|1613)|SRB28|SD\d\d|MT(RT|SB|KB)CARD|MTTOKN': studio-tomahawk
+  'AP-WP8107': army-painter
+  'C07': copplestone-castings
+  'BP(1753|1882)|MUH\d+': modiphius
+  'BP(1378|1391|1396|1416|1480|1492|1529|1550|1551|1562|1586|1596|1609|1617|1635|1640|1648|1669|1687|1692|1698)': osprey-games
+  'BP(1732(SE)?|1742|1756|1787|1791|1806|1815|1822|1828|1852|1853|1860|1863|1874|1879|1884|1894)|SGVSH': osprey-games
+  'BP(1900|1901|1906|1912|1924|1925|1937|1945|1948)': osprey-games
+  'GL\d\d|SP-(SG|DA)\d\d': sarissa-precision
+  'NSPIoC.*|NSTARD20|Dice10|NSS\d.*|BJC-Deal.*': north-star-military-figures
+# A history book, and a book of rules whose publisher no page names.
+excludeKeys: ['20902', '19353']
+politeness:
+  rps: 0.5
+contract:
+  minCount: 3400 # 4,110 on 2026-12-25
+  maxDropPct: 30
+  requiredFieldRates:
+    name: 1.0
+    sku: 1.0

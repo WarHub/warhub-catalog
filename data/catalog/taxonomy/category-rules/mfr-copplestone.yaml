@@ -1,0 +1,31 @@
+source: mfr-copplestone
+reason: >-
+  MARK COPPLESTONE'S FIGURES, all 356 products read by name on 2026-12-25. A shelf is a range. `Back of Beyond` is Central
+  Asia after the Russian Revolution, `Darkest Africa` the 1880s and 1890s, and `Gangsters` and `High Adventure`
+  are the 1920s and 1930s. The rest are fantasy, science fiction, spies of the 1960s and toy soldiers of
+  invented countries, which have no period. What is on two shelves has both periods.
+clauses:
+  - generic: true
+    hintContainsAny:
+      shelves: [10mm Fantasy, 15mm Barbarica Fantasy, Copplestone Collection, Future Wars, Kiss Kiss Bang Bang, Mark's Little Soldiers]
+  - hintContainsAny:
+      section: [TERRAIN ITEMS]
+    category: terrain
+  - nameMatches: '^Explosions$'
+    category: game-accessory
+  - hintContainsAny:
+      shelves: [10mm Fantasy, 15mm Barbarica Fantasy, Back of Beyond, Copplestone Collection, Darkest Africa, Future Wars,
+        Gangsters, High Adventure, Kiss Kiss Bang Bang, Mark's Little Soldiers, World War 1]
+    category: miniatures
+  - nameMatches: '\bdeals?$'
+    packaging: bundle
+
+  - hintContainsAny:
+      shelves: [Darkest Africa]
+    settings: [horse-and-musket]
+  - hintContainsAny:
+      shelves: [World War 1]
+    settings: [first-world-war]
+  - hintContainsAny:
+      shelves: [Back of Beyond, Gangsters, High Adventure]
+    settings: [interwar]

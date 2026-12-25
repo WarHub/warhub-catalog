@@ -1,0 +1,43 @@
+source: mfr-artizan
+reason: >-
+  ARTIZAN DESIGNS SELLS METAL FIGURES AND NOTHING ELSE: all 802 products read by name on 2026-12-25. A shelf is a range,
+  and most ranges are one war. `Thrilling Tales` is pulp of the 1930s with several groups that fight the
+  Second World War. Borderlands and Victorian Science Fiction are worlds of Artizan's own, Frontier is science
+  fiction and Kiss Kiss Bang Bang is spies of the 1960s, so those four have no period here.
+clauses:
+  - generic: true
+    hintContainsAny:
+      shelves: [Borderlands Fantasy, Frontier, Kiss Kiss Bang Bang, Victorian Science Fiction]
+  - hintContainsAny:
+      shelves: [2nd Afghan War, Borderlands Fantasy, Dark Ages, First World War, Frontier, Kiss Kiss Bang Bang, March or Die,
+        Pirates, Renaissance, Russian Civil War, Second World War, Thrilling Tales, Victorian Science Fiction, Wild West]
+    category: miniatures
+  - nameMatches: '\b(deal|pike block|collection)\b'
+    packaging: bundle
+
+  - hintContainsAny:
+      shelves: [Dark Ages]
+    settings: [ancient-and-medieval]
+  - hintContainsAny:
+      shelves: [Renaissance, Pirates]
+    settings: [pike-and-shot]
+  - hintContainsAny:
+      shelves: [2nd Afghan War, March or Die, Wild West]
+    settings: [horse-and-musket]
+    note: March or Die is the French Foreign Legion of 1890 to 1914, by the shop's own words
+  - hintContainsAny:
+      shelves: [First World War]
+    settings: [first-world-war]
+    note: the Arab Revolt
+  - hintContainsAny:
+      shelves: [Russian Civil War]
+    settings: [interwar]
+  - hintContainsAny:
+      theme: [Thrilling Tales, Koschei's Cossacks, Curse of Fairhaven, Long Arm of the Law, Riddle of the Sands, Sky Pirates]
+    settings: [interwar]
+  - hintContainsAny:
+      shelves: [Second World War]
+    settings: [world-war-two]
+  - hintContainsAny:
+      theme: [A Very Private Army, Europe Ablaze, Immortal Battalion, Nacht jager, Sturm Battalion Zorn]
+    settings: [world-war-two]
