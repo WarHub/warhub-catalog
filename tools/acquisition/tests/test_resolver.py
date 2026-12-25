@@ -842,6 +842,31 @@ def test_a_stale_rehomed_file_is_replaced_rather_than_appended_to(tmp_path: Path
     assert read_yaml(paths.rehomed) == {"rehomed": []}
 
 
+def test_a_number_decided_by_hand_is_the_records_own(tmp_path: Path) -> None:
+    """The maker sold two boxes as 281243, and gave a third no number. A fourth page has another box's number,
+    which is published nowhere on the record."""
+    paths = DataPaths(tmp_path)
+    write_yaml(paths.taxonomy / "manufacturers.yaml", {"manufacturers": [
+        {"slug": "corvus-belli", "name": "Corvus Belli", "codePattern": r"\d{6}(-\d{4})?", "vendorNames": []}]})
+    write_yaml(paths.sources / "mfr-cb.yaml", {"id": "mfr-cb", "kind": "manufacturer", "strategy": "shopify"})
+    rows = [("one", "281243"), ("two", "281243"), ("three", None), ("four", "281999")]
+    evidence = paths.evidence_products / "mfr-cb" / "observations.jsonl"
+    evidence.parent.mkdir(parents=True)
+    evidence.write_text("".join(json.dumps({
+        "key": f"mfr-cb:{name}", "name": name, "manufacturer": "corvus-belli", "sku": sku,
+        "firstSeen": "2026-07-01", "lastSeen": "2026-09-01", "extractor": "shopify@1"}, sort_keys=True) + "\n"
+        for name, sku in rows), encoding="utf-8", newline="\n")
+    write_yaml(paths.matches, {"joins": {}, "reassignCodes": {
+        "mfr-cb:two": "281243-1131", "mfr-cb:three": "280777", "mfr-cb:four": "280888"}})
+    records = {p.name: p for p in resolve_catalog(paths)["corvus-belli"]}
+    assert {name: (p.id.split("/")[1], p.productCode, p.sku) for name, p in records.items()} == {
+        "one": ("281243", "281243", "281243"),
+        "two": ("281243-1131", "281243-1131", "281243"),
+        "three": ("280777", "280777", None),
+        "four": ("280888", "280888", None),
+    }
+
+
 def test_a_bundle_and_a_code_alias_publish_as_the_declaration_says(tmp_path: Path) -> None:
     """End to end for matches.yaml `bundles` and `codeAliases`: the book keeps its ISBN and the
     bundle links to it in `bundleOf`; the re-coded box is one record under the canonical code
