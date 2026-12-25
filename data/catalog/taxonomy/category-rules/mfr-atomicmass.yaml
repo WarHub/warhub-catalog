@@ -1,0 +1,18 @@
+source: mfr-atomicmass
+reason: >-
+  Atomic Mass Games files each product by the kind of pack it is (`type`). All 307 were read on 2026-12-25. The
+  kinds that hold models are left to the maker's table, and named here are the ones that hold none.
+clauses:
+  - category: game-accessory
+    hintContainsAny:
+      type: [Card Pack, Devices Pack, Dial Pack, Dice Pack, Mission Pack, Reinforcements Pack, Scenario Pack, Tools Pack]
+  - category: game-accessory
+    nameMatches: '^Hotshots and Aces\b|^Battle Over Endor\b'
+    note: cards for X-Wing, which the site files as an expansion or not at all
+  - category: miniatures
+    hintContainsAny:
+      type: [Character Pack]
+    note: a Rival Panels box has two characters on a piece of terrain, and is filed as both
+  - category: terrain
+    hintContainsAny:
+      type: [Terrain Pack]

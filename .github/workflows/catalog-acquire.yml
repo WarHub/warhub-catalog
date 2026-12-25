@@ -12,7 +12,7 @@ name: Nightly Acquisition
 #             mfr-ttcombat                                            (budget 1000 nightly)
 #   group B:  mfr-gw-algolia, mfr-manticgames, mfr-para-bellum,
 #             mfr-corvus-belli, mfr-colour-forge, mfr-italeri,
-#             mfr-gamersgrass, mfr-microart                           (budget 3000)
+#             mfr-gamersgrass, mfr-microart, mfr-atomicmass           (budget 3000)
 #   group C:  ret-goblingaming, ret-tistaminis                        (budget 1500 nightly)
 #   group D1: ret-radaddel                                            (budget 1000 nightly,
 #                                                                       2500 weekly override)
@@ -176,7 +176,7 @@ jobs:
             neverBudget: false
             startupDelay: 60
           - group: B
-            sources: mfr-gw-algolia mfr-manticgames mfr-para-bellum mfr-corvus-belli mfr-colour-forge mfr-italeri mfr-gamersgrass mfr-microart
+            sources: mfr-gw-algolia mfr-manticgames mfr-para-bellum mfr-corvus-belli mfr-colour-forge mfr-italeri mfr-gamersgrass mfr-microart mfr-atomicmass
             budget: 3000
             weeklyBudget: ''
             weeklyOnly: false
