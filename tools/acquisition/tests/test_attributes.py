@@ -353,20 +353,14 @@ TRADE_KINDS = {**KINDS, "mfr-gw-trade": "manufacturer"}
 TRADE_MAPS = {
     "mfr-gw-trade": {
         "gameSystem": {"40K": "warhammer-40k", "AOS": "age-of-sigmar", "Necromunda": "other-games"},
-        "faction": {
-            "40K - Xenos - Aeldari": "aeldari",
-            "AOS - Order - Stormcast Eternals": "grand-alliance-order",
-            "Necromunda - Escher": "necromunda",
-        },
     }
 }
 
 
-def test_trade_category_fills_null_game_system_and_faction() -> None:
+def test_trade_category_fills_a_missing_game_system() -> None:
     members = [obs("mfr-gw-trade:99120", hints={"tradeCategory": "40K - Xenos - Aeldari"})]
     product = resolve_attributes("e", members, TRADE_KINDS, NO_EAN, "99120", category_maps=TRADE_MAPS)
     assert product.gameSystems == ["warhammer-40k"]
-    assert product.faction == "aeldari"
 
 
 def test_trade_category_never_overrides_a_supplied_game_system() -> None:
@@ -381,22 +375,12 @@ def test_trade_category_never_overrides_a_supplied_game_system() -> None:
     assert product.faction == "necrons"
 
 
-def test_trade_category_system_only_when_faction_unmapped() -> None:
-    # "40K - Generic" maps a system but no faction: classify the system, leave faction null
-    # rather than guess.
-    members = [obs("mfr-gw-trade:99120", hints={"tradeCategory": "40K - Generic"})]
-    product = resolve_attributes("e", members, TRADE_KINDS, NO_EAN, "99120", category_maps=TRADE_MAPS)
-    assert product.gameSystems == ["warhammer-40k"]
-    assert product.faction is None
-
-
 def test_trade_category_unmapped_prefix_classifies_nothing() -> None:
     # A paint/accessory/opaque bucket has no gameSystem prefix in the mapping -> stays null.
     for raw in ("Paint - WH Colour - Layer", "E:B200b", "Chaos Daemons - Khorne"):
         members = [obs("mfr-gw-trade:99120", hints={"tradeCategory": raw})]
         product = resolve_attributes("e", members, TRADE_KINDS, NO_EAN, "99120", category_maps=TRADE_MAPS)
         assert product.gameSystems == [], raw
-        assert product.faction is None, raw
 
 
 def test_trade_fallback_is_inert_without_category_maps() -> None:
@@ -404,7 +388,6 @@ def test_trade_fallback_is_inert_without_category_maps() -> None:
     members = [obs("mfr-gw-trade:99120", hints={"tradeCategory": "40K - Xenos - Aeldari"})]
     product = resolve_attributes("e", members, TRADE_KINDS, NO_EAN, "99120")
     assert product.gameSystems == []
-    assert product.faction is None
 
 
 def test_one_source_s_contents_list_wins_whole_and_is_never_merged() -> None:

@@ -1,0 +1,292 @@
+# Which army a Games Workshop product is for. Read by the categorize stage (categorize/armies.py).
+#
+# One box sits on many shelves: a Rhino is on every chapter's. So an army is a place in `tree`, and a
+# product filed under several of its places gets the narrowest one that holds them all: `space-marines`
+# for the Rhino. The next source, in the order of `sources`, then `codes`, may name one of those several
+# (a Basilisk is the Genestealer Cults' too, and the trade form says Astra Militarum), and may narrow a
+# shelf that says only part of the tree. It never moves what an earlier one said, and never narrows a
+# box that is also on the shelf of the army that holds them all. Last, an army whose name is in the
+# product's name narrows it (`Codex: Death Guard (Français)`).
+#
+# Every slug here is in factions.yaml, whose label is what a shelf is recognised by.
+manufacturer: games-workshop
+
+tree:
+  space-marines: [black-templars, blood-angels, dark-angels, deathwatch, grey-knights, imperial-fists,
+    iron-hands, raven-guard, salamanders, space-wolves, ultramarines, white-scars]
+  armies-of-the-imperium: [adepta-sororitas, adeptus-custodes, adeptus-mechanicus, astra-militarum,
+    imperial-agents, imperial-knights]
+  chaos:
+    armies-of-chaos:
+      chaos-daemons:
+      chaos-knights:
+      # Two warbands of the same models.
+      chaos-space-marines: [iron-warriors, red-corsairs]
+      death-guard:
+      emperors-children:
+      thousand-sons:
+      world-eaters:
+    grand-alliance-chaos: [beasts-of-chaos, blades-of-khorne, disciples-of-tzeentch, hedonites-of-slaanesh,
+      helsmiths-of-hashut, maggotkin-of-nurgle, skaven, slaves-to-darkness]
+    armies-of-the-warmaster: [daemons-of-the-ruinstorm]
+  aeldari:
+  drukhari:
+  genestealer-cults:
+  leagues-of-votann:
+  necrons:
+  orks:
+  tau-empire:
+  tyranids:
+  titan-legions:
+  grand-alliance-death: [flesh-eater-courts, nighthaunt, ossiarch-bonereapers, soulblight-gravelords]
+  grand-alliance-destruction: [gloomspite-gitz, ogor-mawtribes, orruk-warclans, sons-of-behemat]
+  grand-alliance-order: [cities-of-sigmar, daughters-of-khaine, fyreslayers, idoneth-deepkin,
+    kharadron-overlords, khazalite-holds, lumineth-realm-lords, seraphon, stormcast-eternals, sylvaneth]
+  beastman-brayherds:
+  dogs-of-war:
+  dwarfen-mountain-holds:
+  empire-of-man:
+  grand-cathay:
+  high-elf-realms:
+  kingdom-of-bretonnia:
+  orc-and-goblin-tribes:
+  tomb-kings-of-khemri:
+  warriors-of-chaos:
+  wood-elf-realms:
+  legiones-astartes:
+    loyalist-legiones-astartes: [blood-angels, dark-angels, imperial-fists, iron-hands, knights-errant,
+      raven-guard, salamanders, space-wolves, ultramarines, white-scars]
+    traitor-legiones-astartes: [alpha-legion, death-guard, emperors-children, iron-warriors, night-lords,
+      sons-of-horus, thousand-sons, word-bearers, world-eaters]
+  forces-of-the-emperor: [imperialis-militia-and-cults, legio-custodes, officio-assassinorum,
+    sisters-of-silence, solar-auxilia]
+  mechanicum:
+  dark-mechanicum:
+  the-lord-of-the-rings-good: [arnor, fangorn, lothlorien, minas-tirith, numenor, rivendell, rohan,
+    the-dead-of-dunharrow, the-fellowship, the-fiefdoms, the-kingdom-of-khazad-dum, the-misty-mountains,
+    the-rangers, the-shire, wanderers-in-the-wild]
+  the-lord-of-the-rings-evil: [angmar, barad-dur, corsairs-of-umbar, dunland, far-harad, isengard, mordor,
+    moria, sharkeys-rogues, the-easterlings, the-serpent-horde, variags-of-khand]
+  the-hobbit-good: [army-of-lake-town, army-of-thror, erebor-reclaimed, garrison-of-dale,
+    halls-of-thranduil, radagasts-alliance, survivors-of-lake-town, the-iron-hills, thorins-company]
+  the-hobbit-evil: [azogs-hunters, azogs-legion, dark-denizens-of-mirkwood, dark-powers-of-dol-guldur,
+    desolator-of-the-north, goblin-town, the-trolls]
+  the-war-of-the-rohirrim-good:
+  the-war-of-the-rohirrim-evil:
+  ash-waste-nomads:
+  corpse-grinder-cult:
+  house-cawdor:
+  house-delaque:
+  house-escher:
+  house-goliath:
+  house-orlock:
+  house-van-saar:
+  ironhead-squat-prospectors:
+  malstrain-gangs:
+  palanite-enforcers:
+  spyre-hunting-parties:
+
+# `under`: the shelves whose own shelves are armies, and the part of the tree they are looked up in by
+# label. A shelf that is not found there (`Unit Type`, `Generic`) counts as the part itself where nothing
+# under it is found, and as nothing where the part is a list. `as`: single shelves by hand.
+sources:
+  mfr-gw-algolia:
+    hint: hierarchy
+    separator: ' > '
+    under:
+      Warhammer 40,000 > Space Marines: space-marines
+      Warhammer 40,000 > Armies of the Imperium: armies-of-the-imperium
+      Warhammer 40,000 > Armies of Chaos: armies-of-chaos
+      Warhammer 40,000 > Xenos Armies: [aeldari, drukhari, genestealer-cults, leagues-of-votann, necrons, orks,
+        tau-empire, tyranids]
+      Age of Sigmar > Grand Alliance Chaos: grand-alliance-chaos
+      Age of Sigmar > Grand Alliance Death: grand-alliance-death
+      Age of Sigmar > Grand Alliance Destruction: grand-alliance-destruction
+      Age of Sigmar > Grand Alliance Order: grand-alliance-order
+      The Old World > Armies of the Old World: [beastman-brayherds, dogs-of-war, dwarfen-mountain-holds,
+        empire-of-man, grand-cathay, high-elf-realms, kingdom-of-bretonnia, orc-and-goblin-tribes,
+        tomb-kings-of-khemri, warriors-of-chaos, wood-elf-realms]
+      The Horus Heresy > Legiones Astartes: legiones-astartes
+      The Horus Heresy > Loyalist Legiones Astartes: loyalist-legiones-astartes
+      The Horus Heresy > Traitor Legiones Astartes: traitor-legiones-astartes
+      The Horus Heresy > Forces of The Emperor: forces-of-the-emperor
+      The Horus Heresy > Armies of the Warmaster: armies-of-the-warmaster
+      The Horus Heresy > Mechanicum: mechanicum
+      Middle-Earth > The Lord of the Rings™ - Good: the-lord-of-the-rings-good
+      Middle-Earth > The Lord of the Rings™ - Evil: the-lord-of-the-rings-evil
+      Middle-Earth > The Hobbit™ - Good: the-hobbit-good
+      Middle-Earth > The Hobbit™ - Evil: the-hobbit-evil
+      Other Games > Necromunda: [ash-waste-nomads, corpse-grinder-cult, house-cawdor, house-delaque, house-escher,
+        house-goliath, house-orlock, house-van-saar, ironhead-squat-prospectors, malstrain-gangs,
+        palanite-enforcers, spyre-hunting-parties]
+      Other Games > Legions Imperialis: [legiones-astartes, mechanicum, dark-mechanicum, solar-auxilia]
+    as:
+      # A Warlord Titan is sold for three games and either side.
+      Warhammer 40,000 > Armies of the Imperium > Adeptus Titanicus: titan-legions
+      Warhammer 40,000 > Armies of Chaos > Titanicus Traitoris: titan-legions
+      The Horus Heresy > Mechanicum > Titan Legions: titan-legions
+      Other Games > Adeptus Titanicus > Titans: titan-legions
+      The Horus Heresy > Mechanicum > Questoris Knights: imperial-knights
+      Other Games > Adeptus Titanicus > Knights: imperial-knights
+      The Horus Heresy > Legiones Astartes > Loyalist: loyalist-legiones-astartes
+      The Horus Heresy > Legiones Astartes > Traitor: traitor-legiones-astartes
+      The Horus Heresy > Forces of The Emperor > Assassins: officio-assassinorum
+      Middle-Earth > The Hobbit™ - Good > The Army of Lake-town: army-of-lake-town
+      Middle-Earth > The Hobbit™ - Good > The Survivor's of Lake-town: survivors-of-lake-town
+      Middle-Earth > The Hobbit™ - Evil > The Dark Denizens of Mirkwood: dark-denizens-of-mirkwood
+      Middle-Earth > The War of the Rohirrim™ - Good: the-war-of-the-rohirrim-good
+      Middle-Earth > The War of the Rohirrim™ - Evil: the-war-of-the-rohirrim-evil
+
+  mfr-gw-trade:
+    hint: tradeCategory
+    separator: ' - '
+    under:
+      40K - Space Marines: space-marines
+      40K - Imperium: armies-of-the-imperium
+      40K - Chaos: armies-of-chaos
+      40K - Xenos: &xenos [aeldari, drukhari, genestealer-cults, leagues-of-votann, necrons, orks, tau-empire, tyranids]
+      KT - Space Marines: space-marines
+      KT - Imperium: armies-of-the-imperium
+      KT - Chaos: armies-of-chaos
+      KT - Xenos: *xenos
+      AOS - Chaos: grand-alliance-chaos
+      AoS - Chaos: grand-alliance-chaos
+      AOS - Death: grand-alliance-death
+      AOS - Destruction: grand-alliance-destruction
+      AOS - Order: grand-alliance-order
+      WHU - Chaos: grand-alliance-chaos
+      WHU - Death: grand-alliance-death
+      WHU - Destruction: grand-alliance-destruction
+      WHU - Order: grand-alliance-order
+      Chaos Daemons: chaos-daemons
+      HH Astartes: legiones-astartes
+      HH Astartes - Loyalist: loyalist-legiones-astartes
+      HH Astartes - Traitor: traitor-legiones-astartes
+      HH Imperium: forces-of-the-emperor
+      HH Mechanicum: mechanicum
+      L/Imperialis Astartes: legiones-astartes
+      L/Imperialis Imperium: forces-of-the-emperor
+      L/Imperialis Mechanicum: mechanicum
+      Necromunda: [house-cawdor, house-delaque, house-escher, house-goliath, house-orlock, house-van-saar,
+        ash-waste-nomads]
+      Old World: [grand-cathay]
+    as:
+      HH Astartes - Loyalist Legiones: loyalist-legiones-astartes
+      HH Astartes - Traitor Legiones: traitor-legiones-astartes
+      HH Mechanicum - Knights: imperial-knights
+      L/Imperialis Astartes - Loyalist Legiones: loyalist-legiones-astartes
+      L/Imperialis Mechanicum - Dark Mechanicum: dark-mechanicum
+      L/Imperialis Mechanicum - Knights: imperial-knights
+      L/Imperialis Mechanicum - Titans: titan-legions
+      Middle-earth - Elves: the-lord-of-the-rings-good
+      Middle-earth - Orcs: the-lord-of-the-rings-evil
+      Necromunda - Cawdor: house-cawdor
+      Necromunda - Corpse Grinders: corpse-grinder-cult
+      Necromunda - Delaque: house-delaque
+      Necromunda - Enforcers: palanite-enforcers
+      Necromunda - Escher: house-escher
+      Necromunda - Goliath: house-goliath
+      Necromunda - Malstrain Genestealers: malstrain-gangs
+      Necromunda - Orlock: house-orlock
+      Necromunda - Spyrers: spyre-hunting-parties
+      Necromunda - Squats: ironhead-squat-prospectors
+      Necromunda - Van Saar: house-van-saar
+      Old World - Beastmen: beastman-brayherds
+      Old World - Bretonnians: kingdom-of-bretonnia
+      Old World - Chaos: warriors-of-chaos
+      Old World - Dwarf: dwarfen-mountain-holds
+      Old World - Empire: empire-of-man
+      Old World - High Elves: high-elf-realms
+      Old World - Orcs And Goblins: orc-and-goblin-tribes
+      Old World - Tomb Kings: tomb-kings-of-khemri
+      Old World - Wood Elves: wood-elf-realms
+
+  arc-gw-webstore:
+    hint: shelves
+    separator: ' - '
+    under:
+      'GW: Warhammer 40K - Armies': [space-marines, armies-of-the-imperium, armies-of-chaos, aeldari, drukhari,
+        genestealer-cults, necrons, orks, tau-empire, tyranids]
+      'GW: Age of Sigmar - Grand Alliance Chaos': grand-alliance-chaos
+      'GW: Age of Sigmar - Grand Alliance Death': grand-alliance-death
+      'GW: Age of Sigmar - Grand Alliance Destruction': grand-alliance-destruction
+      'GW: Age of Sigmar - Grand Alliance Order': grand-alliance-order
+      'GW: Warhammer Age of Sigmar - Grand Alliance Order': grand-alliance-order
+      'GW: The Hobbit - The Lord of the Rings Miniatures Good': the-lord-of-the-rings-good
+      'GW: The Hobbit - The Lord of the Rings Miniatures Evil': the-lord-of-the-rings-evil
+      'GW: The Hobbit - The Hobbit Miniatures Good': the-hobbit-good
+      'GW: The Hobbit - The Hobbit Miniatures Evil': the-hobbit-evil
+    as:
+      'GW: Warhammer 40K - Armies - Craftworlds': aeldari
+      'GW: Warhammer 40K - Armies - Harlequins': aeldari
+      'GW: Age of Sigmar - Grand Alliance Chaos - Clan Verminus': skaven
+      'GW: Age of Sigmar - Grand Alliance Destruction - Gutbusters': ogor-mawtribes
+      'GW: Age of Sigmar - Grand Alliance Destruction - Ironjawz': orruk-warclans
+      'GW: The Hobbit - The Hobbit Miniatures Good - Thranduils Halls': halls-of-thranduil
+      'GW: The Hobbit - The Lord of the Rings Miniatures Good - Fiefdoms': the-fiefdoms
+
+# The four digits in the middle of a product code are its range. Only the ranges below are one army's or
+# one group's; the 99 and 81 ones are boxed games and books of every army. An Age of Sigmar range that
+# was another army's in Warhammer Fantasy Battle (`0204` was the Wood Elves) says the grand alliance only.
+codes:
+  range: '^\d{4}(\d{4})\d{3}$'
+  games:
+    '01': [warhammer-40k, kill-team]
+    '02': [age-of-sigmar, warhammer-underworlds, warcry]
+    '26': [legions-imperialis]
+    '27': [the-old-world]
+    '30': [horus-heresy]
+    '99': [warhammer-40k, age-of-sigmar, horus-heresy]
+  armies:
+    '0101': space-marines
+    '0102': armies-of-chaos
+    '0103': orks
+    '0104': aeldari
+    '0105': astra-militarum
+    '0106': tyranids
+    '0107': grey-knights
+    '0108': armies-of-the-imperium
+    '0109': deathwatch
+    '0110': necrons
+    '0111': aeldari
+    '0112': drukhari
+    '0113': tau-empire
+    '0115': chaos-daemons
+    '0116': adeptus-mechanicus
+    '0117': genestealer-cults
+    '0118': leagues-of-votann
+    '0143': adeptus-custodes
+    '0201': grand-alliance-chaos
+    '0202': grand-alliance-order
+    '0204': grand-alliance-order
+    '0205': grand-alliance-order
+    '0206': skaven
+    '0207': grand-alliance-death
+    '0208': seraphon
+    '0209': grand-alliance-destruction
+    '0210': grand-alliance-order
+    '0211': grand-alliance-chaos
+    '0212': grand-alliance-order
+    '0213': ogor-mawtribes
+    '0216': beasts-of-chaos
+    '0218': stormcast-eternals
+    '0219': idoneth-deepkin
+    '0231': sons-of-behemat
+    '2601': legiones-astartes
+    '2605': solar-auxilia
+    '2701': warriors-of-chaos
+    '2702': empire-of-man
+    '2703': kingdom-of-bretonnia
+    '2704': wood-elf-realms
+    '2705': dwarfen-mountain-holds
+    '2709': orc-and-goblin-tribes
+    '2710': high-elf-realms
+    '2716': beastman-brayherds
+    '2717': tomb-kings-of-khemri
+    '2720': grand-cathay
+    '3001': legiones-astartes
+    '3002': traitor-legiones-astartes
+    '3005': forces-of-the-emperor
+    '3016': mechanicum
+    '3043': legio-custodes
+    '9915': chaos-daemons

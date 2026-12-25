@@ -285,7 +285,7 @@ def resolve_attributes(
     # supplied a gameSystem directly, and it never overrides one -- it fills the products (chiefly
     # the GW trade ingest's China Order Form rows) that would otherwise publish gameSystem: null.
     # `ordered` already puts higher-priority/surviving sources first, so the first member whose
-    # source maps its tradeCategory to a system wins; faction is taken from that same mapping.
+    # source maps its tradeCategory to a system wins.
     if not fields["gameSystems"] and category_maps:
         for member in ordered:
             trade_category = member.hints.get("tradeCategory")
@@ -297,8 +297,6 @@ def resolve_attributes(
             if system:
                 fields["gameSystems"] = [system]
                 fields["gameSystemsBasis"] = "mapped"
-                if fields["faction"] is None:
-                    fields["faction"] = (mapping.get("faction") or {}).get(str(trade_category))
                 break
 
     # WHAT IS IN THE BOX (CanonicalProduct.contents). The first statement found wins whole, the
