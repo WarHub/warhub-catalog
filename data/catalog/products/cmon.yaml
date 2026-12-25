@@ -4,21 +4,28 @@ products:
     name: 'Stark: Sworn Swords'
     manufacturer: cmon
     productCode: CMN0056
+    ean: '0889696005564'
+    eanConfidence: confirmed
     gameSystems:
       - asoiaf
-    gameSystemsBasis: code
+    faction: stark
+    gameSystemsBasis: stated
     settings:
       - a-song-of-ice-and-fire
     settingsBasis: derived
     category: miniatures
     categoryBasis: code
+    packaging: single
     status: current
     availability: in_stock
-    firstSeen: '2026-07-13'
+    firstSeen: '2026-07-07'
+    priceUsd: 37.99
     priceEur: 26.8
     url: https://www.cmon.com/products/stark-sworn-swords/
     imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/Thumbnail_ASOIF_StarkSwornSwords.jpg
+    description: Strength and training are valuable, but never underestimate the power of loyalty
     evidence:
+      - legacy-catalog:cmon/asoiaf/stark/stark-sworn-swords
       - mfr-cmon:stark-sworn-swords
       - ret-radaddel:/stark-sworn-swords
       - ret-radaddel:stark-sworn-swords
@@ -5112,23 +5119,6 @@ products:
     evidence:
       - legacy-catalog:cmon/asoiaf/neutral/a-song-of-ice-and-fire-tactics-battle-of-the-trident-starter-set
       - mfr-cmon:a-song-of-ice-and-fire-tactics-battle-of-the-trident-starter-set
-  - id: cmon/a-song-of-ice-fire-tactics-a-tabletop-miniatures-skirmish-game
-    name: 'A Song of Ice & Fire: Tactics - A Tabletop Miniatures Skirmish Game'
-    manufacturer: cmon
-    gameSystems:
-      - asoiaf
-    gameSystemsBasis: code
-    settings:
-      - a-song-of-ice-and-fire
-    settingsBasis: derived
-    category: miniatures
-    categoryBasis: code
-    status: current
-    firstSeen: '2026-07-13'
-    url: https://www.cmon.com/products/a-song-of-ice-fire-tactics-cmon-play/
-    imageUrl: https://www.cmon.com/wp-content/uploads/2024/02/ImageCardGrid-8.png
-    evidence:
-      - mfr-cmon:a-song-of-ice-fire-tactics-cmon-play
   - id: cmon/a-song-of-ice-fire-tactics-brotherhood-without-banners-reinforcement-pack
     name: 'A Song of Ice & Fire: Tactics – Brotherhood Without Banners Reinforcement Pack'
     manufacturer: cmon
@@ -5166,9 +5156,11 @@ products:
     availability: in_stock
     firstSeen: '2026-07-07'
     url: https://www.cmon.com/products/a-song-of-ice-fire-tactics-cmon-play/
+    imageUrl: https://www.cmon.com/wp-content/uploads/2024/02/ImageCardGrid-8.png
     description: 'Dive into the heart of Westeros with ''A Song of Ice and Fire: Tactics,'' our exhilarating new skirmish game set in George R.R. Martin''s iconic universe.'
     evidence:
       - legacy-catalog:cmon/asoiaf/general/a-song-of-ice-fire-tactics-cmon-play
+      - mfr-cmon:a-song-of-ice-fire-tactics-cmon-play
   - id: cmon/a-song-of-ice-fire-tactics-king-s-landing-skirmish-set
     name: 'A Song of Ice & Fire: Tactics – King’s Landing Skirmish Set'
     manufacturer: cmon
@@ -6308,16 +6300,18 @@ products:
       - a-song-of-ice-and-fire
     settingsBasis: derived
     category: miniatures
-    categoryBasis: code
+    categoryBasis: mapped
     packaging: single
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
     priceUsd: 34.99
     url: https://www.cmon.com/products/frozen-shore-bear-riders/
+    imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/thumb-37.jpg
     description: Just Like Everything, the Free Folk’s Cavalry Are Different From the Rest of Wes
     evidence:
       - legacy-catalog:cmon/asoiaf/free-folk/free-folk-frozen-shore-bear-riders
+      - mfr-cmon:frozen-shore-bear-riders
   - id: cmon/free-folk-frozen-shore-chariots
     name: 'Free Folk: Frozen Shore Chariots'
     manufacturer: cmon
@@ -6503,24 +6497,6 @@ products:
     evidence:
       - legacy-catalog:cmon/asoiaf/free-folk/free-folk-varamyr-sixskins
       - mfr-cmon:varmyr-sixskins
-  - id: cmon/frozen-shore-bear-riders
-    name: Frozen Shore Bear Riders
-    manufacturer: cmon
-    gameSystems:
-      - asoiaf
-    faction: free-folk
-    gameSystemsBasis: mapped
-    settings:
-      - a-song-of-ice-and-fire
-    settingsBasis: derived
-    category: miniatures
-    categoryBasis: mapped
-    status: current
-    firstSeen: '2026-07-13'
-    url: https://www.cmon.com/products/frozen-shore-bear-riders/
-    imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/thumb-37.jpg
-    evidence:
-      - mfr-cmon:frozen-shore-bear-riders
   - id: cmon/gizmos
     name: Gizmos
     manufacturer: cmon
@@ -8329,29 +8305,6 @@ products:
     evidence:
       - legacy-catalog:cmon/asoiaf/stark/stark-starter-set
       - mfr-cmon:stark-starter-set
-  - id: cmon/stark-sworn-swords
-    name: 'Stark: Sworn Swords'
-    manufacturer: cmon
-    ean: '0889696005564'
-    eanConfidence: confirmed
-    gameSystems:
-      - asoiaf
-    faction: stark
-    gameSystemsBasis: stated
-    settings:
-      - a-song-of-ice-and-fire
-    settingsBasis: derived
-    category: miniatures
-    categoryBasis: code
-    packaging: single
-    status: current
-    availability: in_stock
-    firstSeen: '2026-07-07'
-    priceUsd: 37.99
-    url: https://www.cmon.com/products/stark-sworn-swords/
-    description: Strength and training are valuable, but never underestimate the power of loyalty
-    evidence:
-      - legacy-catalog:cmon/asoiaf/stark/stark-sworn-swords
   - id: cmon/stark-tully-cavaliers
     name: 'Stark: Tully Cavaliers'
     manufacturer: cmon

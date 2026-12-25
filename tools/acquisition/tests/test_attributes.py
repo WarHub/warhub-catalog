@@ -340,6 +340,19 @@ def test_a_shops_own_number_beats_nothing_though_its_row_states_the_code_elsewhe
         assert product.sku == "GWS102-07-01"
 
 
+@pytest.mark.parametrize("sku", [
+    "BUNDLE", "NOTANITEM", "NOT AVAILABLE", "MGEV004 (used elsewhere)", "3991439_10187",
+    "a2e6daa4-a33d-42c7-8494-c7ac8eabe6c1",
+])
+def test_a_word_or_a_systems_id_in_place_of_a_number_is_none(sku: str) -> None:
+    def resolved(*members: Observation) -> str | None:
+        return resolve_attributes("mantic-games/x", list(members), KINDS, NO_EAN, None).sku
+
+    assert resolved(obs("mfr-gw:x", sku=sku)) is None
+    for number in ("SCCMBundle", "xx0065"):
+        assert resolved(obs("mfr-gw:x", sku=sku), obs("ret-a:x", sku=number)) == number
+
+
 def test_the_number_of_a_listing_is_not_the_products() -> None:
     # Radaddel's `137962` is its software's number of the page. It would be published as the maker's code.
     def sku(*members: Observation, code: str | None = None) -> str | None:

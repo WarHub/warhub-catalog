@@ -94,6 +94,13 @@ _NO_PICTURE = re.compile(
     r"coming[-_ ]?soon|(?<![a-z])no-?image|/product-default|/demo_[0-9a-f]{8}-|/vallejo-logo|\);$", re.IGNORECASE
 )
 
+# What a shop writes where a number is asked for and there is none: a word, a note, its software's own id (Steamforged)
+# or its print service's (Wyrd's `3991439_10187`).
+_NO_NUMBER = re.compile(
+    r"bundle|not ?an ?item|not available|.*\(used elsewhere\)|\d{7}_\d{5}|[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}",
+    re.IGNORECASE,
+)
+
 
 def _stated(member: Observation, name: str, on_sale: bool) -> object | None:
     """What a row states in one of `_DIRECT_FIELDS`.
@@ -107,6 +114,8 @@ def _stated(member: Observation, name: str, on_sale: bool) -> object | None:
     if value == "":
         return None
     if name == "imageUrl" and value and _NO_PICTURE.search(value):
+        return None
+    if name == "sku" and value and _NO_NUMBER.fullmatch(value):
         return None
     captured = member.hints.get("archiveTimestamp")
     if value is None or not captured:
