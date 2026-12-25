@@ -243,7 +243,9 @@ carries no meaning.
    rung: the paint archive's own `role` for the product's barcode, ranked like its category
    counterpart. It also gives a paint or a supply its size (`volumeMl`, `weightG`) where no source
    states one as data: the paint catalog's, by barcode, or else the one the listings' titles agree
-   on (`categorize/sizes.py`). Every rule carries the measurement that justified it, re-derivable with
+   on (`categorize/sizes.py`), and it decides the army (`faction`): what a source or a rule says, and
+   for Games Workshop the place in `taxonomy/armies/games-workshop.yaml` that holds every shelf the box
+   is on (`categorize/armies.py`). Every rule carries the measurement that justified it, re-derivable with
    `scripts/measure_category_rules.py` (`--axis role` grades role rules against the archive). **Anywhere `resolve` runs,
    `categorize` must run after it** -- `resolve` rewrites every product file, so a run that skips
    it republishes decided products as guesses.

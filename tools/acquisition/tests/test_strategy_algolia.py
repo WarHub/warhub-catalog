@@ -10,7 +10,6 @@ from warhub_acquisition.acquire.strategies.algolia import (
     GAME_SYSTEM_FACET,
     SEARCH_URL,
     _extract_gw_sku,
-    _raw_faction,
     algolia_strategy,
 )
 from warhub_acquisition.models.descriptor import SourceDescriptor
@@ -195,26 +194,17 @@ def test_enumeration_from_real_fixture_produces_expected_fields() -> None:
     )
     assert baggage.availability == "in_stock"
     assert baggage.ean is None
-    assert baggage.extractor == "algolia@1"
+    assert baggage.extractor == "algolia@2"
     assert baggage.manufacturer == "games-workshop"
-    # lvl3[0] = "...Armies of the Old World > Beastman Brayherds > Beastmen Brayherds Chariots"
-    # -> "Armies of the Old World" is skipped, "Beastman Brayherds" is the raw faction.
     assert baggage.hints["gameSystem"] == "the-old-world"
-    assert baggage.hints["faction"] == "beastman-brayherds"
-    # ...and GW'S OWN HIERARCHY, stored whole. `_raw_game_system_and_faction` reads lvl0 and the
-    # first non-empty of lvl3/lvl2/lvl1 and drops the rest -- including a `Unit Type` BRANCH that
-    # runs beside the army one and classifies FORM rather than allegiance. That branch is the
-    # reason every level is captured rather than the two the mapping happens to consume.
+    # The shelves are kept whole, the ones for a form (`Unit Type`) beside the ones for an army.
     assert baggage.hints["hierarchy"]["lvl0"] == ["The Old World"]
     assert "The Old World > Unit Type" in baggage.hints["hierarchy"]["lvl1"]
     assert "The Old World > Unit Type > Chariots" in baggage.hints["hierarchy"]["lvl2"]
 
     dragons = by_key["mfr-gw-algolia:P-253193-99062799001"]
     assert dragons.sku == "99062799001"
-    # only lvl1 = ["The Old World > Armies of the Old World"] -- every segment after the game
-    # system is skipped, so no army is stated.
     assert dragons.hints["gameSystem"] == "the-old-world"
-    assert "faction" not in dragons.hints
     # No Unit Type branch on this one, so the captured hierarchy is just the army one.
     assert dragons.hints["hierarchy"] == {
         "lvl0": ["The Old World"], "lvl1": ["The Old World > Armies of the Old World"],
@@ -223,9 +213,7 @@ def test_enumeration_from_real_fixture_produces_expected_fields() -> None:
     ogre = by_key["mfr-gw-algolia:P-253190-99062709042"]
     assert ogre.sku == "99062709042"
     assert ogre.priceGbp == 18.75
-    # lvl3[0] = "...Dwarfen Mountain Holds > Dwarfen Infantry" -> "Dwarfen Mountain Holds"
     assert ogre.hints["gameSystem"] == "the-old-world"
-    assert ogre.hints["faction"] == "dwarfen-mountain-holds"
     assert "The Old World > Unit Type > Infantry" in ogre.hints["hierarchy"]["lvl2"]
 
     assert result.full_sweep is True
@@ -303,7 +291,6 @@ def test_cross_slice_duplicate_object_ids_deduped_first_slice_wins() -> None:
     mappings = {
         "mfr-gw-algolia": {
             "gameSystem": {"Age of Sigmar": "age-of-sigmar", "Warhammer 40,000": "warhammer-40k"},
-            "faction": {},
         }
     }
     result = algolia_strategy(
@@ -459,14 +446,14 @@ def test_no_ean_invariant_holds_even_when_price_and_hierarchy_absent() -> None:
     assert observation.hints == {}
 
 
-def test_mapping_unmapped_game_system_and_faction_are_counted_not_guessed() -> None:
+def test_an_unmapped_game_is_counted_and_not_guessed() -> None:
     hit = simple_hit("P-1-00000000001", "Mystery Game Item")
     hit["GameSystemsRoot"] = {
         "lvl0": ["Some New Game"],
         "lvl1": ["Some New Game > Some New Faction"],
     }
     slices = {"Some New Game": [[hit]]}
-    mappings = {"mfr-gw-algolia": {"gameSystem": {"Warhammer 40,000": "warhammer-40k"}, "faction": {}}}
+    mappings = {"mfr-gw-algolia": {"gameSystem": {"Warhammer 40,000": "warhammer-40k"}}}
     result = algolia_strategy(
         descriptor(),
         make_client(sliced_transport(slices, nb_hits=1)),
@@ -474,24 +461,11 @@ def test_mapping_unmapped_game_system_and_faction_are_counted_not_guessed() -> N
         context(gw_taxonomy(), mappings=mappings),
     )
 
-    # Neither map matched, so NEITHER slug is guessed -- but GW's raw values are now recorded
-    # instead of vanishing, which is exactly the case that matters: an unmapped taxonomy nobody
-    # stores is one nobody can write a table against without re-harvesting the whole index.
+    # GW's own words are kept, so the map can be written without another sweep.
     assert result.observations[0].hints == {
         "hierarchy": {"lvl0": ["Some New Game"], "lvl1": ["Some New Game > Some New Faction"]},
     }
-    assert result.stats["unmapped_hints"] == 2  # unmapped gameSystem + unmapped faction
-
-
-def test_raw_faction_skips_generic_segments() -> None:
-    skip_terms = {"unit type", "armies of the old world"}
-    assert (
-        _raw_faction(
-            "The Old World > Armies of the Old World > Beastman Brayherds > Chariots", skip_terms
-        )
-        == "Beastman Brayherds"
-    )
-    assert _raw_faction("The Old World > Armies of the Old World", skip_terms) is None
+    assert result.stats["unmapped_hints"] == 1
 
 
 def test_context_budget_is_ignored() -> None:

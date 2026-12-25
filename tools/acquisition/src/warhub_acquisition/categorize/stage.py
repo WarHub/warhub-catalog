@@ -23,7 +23,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Mapping, Sequence
 
-from warhub_acquisition.models.catalog import CanonicalProduct
+from warhub_acquisition.models.catalog import CanonicalProduct, Overrides
 from warhub_acquisition.models.observation import Observation
 from warhub_acquisition.resolve import layout
 from warhub_acquisition.resolve.attributes import DERIVED_BASES, complete_membership_bases
@@ -32,6 +32,7 @@ from warhub_acquisition.taxonomy import Settings, Taxonomy, load_labels
 from warhub_acquisition.vocabulary import load_vocabulary
 from warhub_acquisition.yamlio import read_yaml, write_yaml
 
+from .armies import load_armies
 from .decide import game_axis_vetoed, Conflict, _clause_hit, _product_hit, _signal, decide, flatten_hints
 from .lexicon import load_lexicon
 from .paints import load_paint_barcodes, load_paint_roles
@@ -237,7 +238,10 @@ def categorize(paths: DataPaths, apply: bool = True) -> Outcome:
                 f"`crossoverToProducts`, which stamps a category itself. Delete the table."
             )
 
-    system_labels, _ = load_labels(paths.taxonomy)
+    system_labels, army_labels = load_labels(paths.taxonomy)
+    armies = load_armies(paths.taxonomy, army_labels)
+    corrected = Overrides.model_validate(read_yaml(paths.overrides) or {}) if paths.overrides.exists() else Overrides()
+    army_is_ours = {entity for entity, patch in corrected.products.items() if "faction" in patch}
     settings_taxonomy = Settings.load(paths.taxonomy)
     # A SET BY ANY SPELLING. legacy-catalog still writes `box` and `starter`, which categories.yaml
     # maps to `set`; a role must not land on those either.
@@ -345,11 +349,21 @@ def categorize(paths: DataPaths, apply: bool = True) -> Outcome:
             )
             if _apply_game_systems(record, decision, outcome, catch_alls, vetoed_guess):
                 touched = True
-            # THE ARMY, wherever none is stated, whoever named the game: a shop that says which game a
-            # box is for rarely says whose army it is.
-            if decision is not None and decision.faction and record.faction is None:
-                record.faction = decision.faction
-                touched = True
+            # THE ARMY. The rules fill it wherever none is stated, whoever named the game: a shop that says
+            # which game a box is for rarely says whose army it is. A maker with a tree of armies then has
+            # the last word (armies.py), after a maintainer. A pot of paint, a bare base and a spare part are
+            # for any army, whatever word their name borrows (`Contrast: Ork Flesh`).
+            if record.id not in army_is_ours:
+                army = record.faction or (decision.faction if decision is not None else None)
+                if record.category == "paint" or record.role in ("basing", "build"):
+                    army = None
+                elif tree := armies.get(record.manufacturer):
+                    army = tree.of(
+                        members, record.productCode or record.sku, record.name, record.gameSystems, army
+                    )
+                if army != record.faction:
+                    record.faction = army
+                    touched = True
             if _apply_settings(record, decision, outcome, settings_taxonomy, catch_alls):
                 touched = True
             if _apply_generic(record, decision, outcome):

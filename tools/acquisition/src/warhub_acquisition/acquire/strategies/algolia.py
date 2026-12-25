@@ -3,8 +3,7 @@
 Ports `AlgoliaProductSource` from the retired .NET tool (`git show
 1593ee1^:tools/WarHub.ProductCatalog.Tool/Scraping/AlgoliaProductSource.cs`) -- the app id, search
 key, index name, `productType:miniatureKit` filter, `hitsPerPage`/`page`/`nbPages` pagination, and
-the objectID -> GW sku parsing (`ExtractGwSku`) and hierarchy -> faction parsing (`ExtractFaction`)
-logic are all ported faithfully. Two deliberate deviations from the literal .NET source, both
+the objectID -> GW sku parsing (`ExtractGwSku`) are all ported faithfully. Two deliberate deviations from the literal .NET source, both
 driven by this repo's "never guess" convention (same one shopify.py/woo.py already established for
 malformed prices/vendors):
 
@@ -19,10 +18,6 @@ malformed prices/vendors):
    `sku` would poison the field (it never matches the manufacturer's `codePattern`, unlike every
    real sku) purely because a rare malformed id showed up -- so this port returns `None` and
    counts `stats["malformed_object_id"]` instead, mirroring shopify.py's malformed-price handling.
-3. **The faction skip-list is DATA, not code** (per the task brief): `AlgoliaProductSource.
-   ExtractFaction`'s hardcoded `skipTerms` array is ported into the mapping file
-   (`data/catalog/mappings/mfr-gw-algolia.yaml`'s `factionSkipTerms` list), not hardcoded here.
-   `_raw_faction` below is the ported *logic* only.
 
 No EAN: GW's Algolia payload carries no barcode/gtin field at all (probe-confirmed, per the task
 brief) -- `Observation.ean` is always `None` here, never invented.
@@ -64,7 +59,7 @@ from warhub_acquisition.acquire.runner import STRATEGIES, AcquireContext, Strate
 from warhub_acquisition.models.descriptor import SourceDescriptor
 from warhub_acquisition.models.observation import Observation
 
-EXTRACTOR = "algolia@1"
+EXTRACTOR = "algolia@2"
 
 # --- Ported constants (AlgoliaProductSource.DefaultAppId / DefaultSearchKey / DefaultIndexName /
 # MaxHitsPerPage). The search key is a public, rate-limited-by-design Algolia "search-only" API
@@ -114,84 +109,22 @@ def _extract_gw_sku(object_id: str | None) -> str | None:
     return None
 
 
-def _raw_faction(hierarchy_value: str, skip_terms: set[str]) -> str | None:
-    """Port of `AlgoliaProductSource.ExtractFaction`'s logic: split a single hierarchy value
-    (e.g. `"The Old World > Armies of the Old World > Beastman Brayherds"`) on `" > "`, skip the
-    game-system segment (index 0) plus any segment that case-insensitively matches a
-    `factionSkipTerms` entry, and return the first surviving segment. `skip_terms` must already be
-    casefolded by the caller. None when every segment is skipped.
-    """
-    parts = [part.strip() for part in hierarchy_value.split(">")]
-    parts = [part for part in parts if part]
-    for part in parts[1:]:
-        if part.casefold() not in skip_terms:
-            return part
-    return None
-
-
-def _raw_game_system_and_faction(hit: dict, skip_terms: set[str]) -> tuple[str | None, str | None]:
-    """Port of the hierarchy-reading half of `MapToRawProduct`: gameSystem from
-    `GameSystemsRoot.lvl0[0]`, faction from the first non-empty of lvl3/lvl2/lvl1 (in that
-    priority order, matching the .NET source's fallback chain), run through `_raw_faction`.
-    Neither value is guessed when the hierarchy field is absent -- see module docstring deviation
-    (1).
-    """
-    hierarchy = hit.get("GameSystemsRoot") or {}
-
-    lvl0 = hierarchy.get("lvl0") or []
-    game_system = lvl0[0] if lvl0 else None
-
-    faction = None
-    for level in ("lvl3", "lvl2", "lvl1"):
-        values = hierarchy.get(level) or []
-        if values:
-            faction = _raw_faction(values[0], skip_terms)
-            break
-
-    return game_system, faction
-
-
 def _apply_hints(hit: dict, mapping: dict) -> tuple[dict[str, object], int]:
-    """Map raw GameSystemsRoot.lvl0 / hierarchy-derived faction -> taxonomy slugs via the source's
-    mapping file. Never guesses: a present-but-unmapped raw gameSystem or faction each counts
-    (not hinted) -- same convention as shopify.py's product_type/tags and woo.py's categories.
+    """The game, by the source's mapping file, and every shelf the product is on, word for word.
+
+    A game that is not mapped is counted and not guessed. Which army the shelves make it is decided from
+    the evidence (categorize/armies.py): one product can be on every chapter's shelf at once.
     """
     hints: dict[str, object] = {}
     unmapped = 0
-    gs_map = mapping.get("gameSystem") or {}
-    faction_map = mapping.get("faction") or {}
-    skip_terms = {str(term).casefold() for term in (mapping.get("factionSkipTerms") or [])}
+    hierarchy = hit.get("GameSystemsRoot") or {}
 
-    raw_game_system, raw_faction = _raw_game_system_and_faction(hit, skip_terms)
-
-    if raw_game_system:
-        slug = gs_map.get(raw_game_system)
-        if slug:
+    for game in (hierarchy.get("lvl0") or [])[:1]:
+        if slug := (mapping.get("gameSystem") or {}).get(game):
             hints["gameSystem"] = slug
         else:
             unmapped += 1
 
-    if raw_faction:
-        slug = faction_map.get(raw_faction)
-        if slug:
-            hints["faction"] = slug
-        else:
-            unmapped += 1
-
-    # GW's OWN HIERARCHY, VERBATIM -- every level, whether or not the maps above matched. Same
-    # capture shopify.py and woo.py now perform: an unmapped taxonomy that is not stored cannot be
-    # mapped later without re-harvesting, and mfr-gw-algolia is a full re-sweep of a Cloudflare-
-    # fronted search index, so "just harvest it again" is the expensive option.
-    #
-    # STORED FLAT AND WHOLE rather than as the two values above pick out. `_raw_game_system_and_
-    # faction` reads lvl0 for a system and the FIRST non-empty of lvl3/lvl2/lvl1 for a faction,
-    # which throws away both the deeper levels and the fact that one product can sit under several
-    # branches (a starter set listed under two game lines -- see the module docstring). The deeper
-    # levels are where a product-form signal would live if GW publishes one at all; whether it
-    # does is a question this capture makes answerable offline instead of by another sweep.
-    #
-    # Free: `GameSystemsRoot` is already on every search hit this strategy reads.
-    hierarchy = hit.get("GameSystemsRoot") or {}
     levels = {
         level: sorted(str(value) for value in (hierarchy.get(level) or []))
         for level in ("lvl0", "lvl1", "lvl2", "lvl3")
