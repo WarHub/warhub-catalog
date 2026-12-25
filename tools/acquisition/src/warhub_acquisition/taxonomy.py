@@ -50,8 +50,10 @@ class Manufacturer(BaseModel):
 
 
 class Taxonomy:
-    def __init__(self, manufacturers: dict[str, Manufacturer]) -> None:
+    def __init__(self, manufacturers: dict[str, Manufacturer], factions: frozenset[str] | None = None) -> None:
         self.manufacturers = manufacturers
+        #: The sides a product can belong to; None takes any value a source gives.
+        self.factions = factions
         self._vendor_index: dict[str, str] = {}
         for manufacturer in manufacturers.values():
             for vendor in [manufacturer.name, *manufacturer.vendorNames]:
@@ -67,7 +69,7 @@ class Taxonomy:
     def load(cls, directory: Path) -> "Taxonomy":
         data = read_yaml(directory / "manufacturers.yaml")
         manufacturers = [Manufacturer.model_validate(entry) for entry in data["manufacturers"]]
-        return cls({m.slug: m for m in manufacturers})
+        return cls({m.slug: m for m in manufacturers}, frozenset(load_labels(directory)[1]) or None)
 
     def manufacturer_for_vendor(self, vendor: str) -> str | None:
         return self._vendor_index.get(vendor.casefold())

@@ -114,20 +114,19 @@ def _extract_gw_sku(object_id: str | None) -> str | None:
     return None
 
 
-def _raw_faction(hierarchy_value: str, skip_terms: set[str]) -> str:
+def _raw_faction(hierarchy_value: str, skip_terms: set[str]) -> str | None:
     """Port of `AlgoliaProductSource.ExtractFaction`'s logic: split a single hierarchy value
     (e.g. `"The Old World > Armies of the Old World > Beastman Brayherds"`) on `" > "`, skip the
     game-system segment (index 0) plus any segment that case-insensitively matches a
     `factionSkipTerms` entry, and return the first surviving segment. `skip_terms` must already be
-    casefolded by the caller. Falls back to `"General"` when every segment is skipped, exactly
-    like the .NET source.
+    casefolded by the caller. None when every segment is skipped.
     """
     parts = [part.strip() for part in hierarchy_value.split(">")]
     parts = [part for part in parts if part]
     for part in parts[1:]:
         if part.casefold() not in skip_terms:
             return part
-    return "General"
+    return None
 
 
 def _raw_game_system_and_faction(hit: dict, skip_terms: set[str]) -> tuple[str | None, str | None]:

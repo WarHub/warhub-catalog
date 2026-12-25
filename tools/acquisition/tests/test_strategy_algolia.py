@@ -212,9 +212,9 @@ def test_enumeration_from_real_fixture_produces_expected_fields() -> None:
     dragons = by_key["mfr-gw-algolia:P-253193-99062799001"]
     assert dragons.sku == "99062799001"
     # only lvl1 = ["The Old World > Armies of the Old World"] -- every segment after the game
-    # system is skipped, so `_raw_faction` falls back to "General".
+    # system is skipped, so no army is stated.
     assert dragons.hints["gameSystem"] == "the-old-world"
-    assert dragons.hints["faction"] == "general"
+    assert "faction" not in dragons.hints
     # No Unit Type branch on this one, so the captured hierarchy is just the army one.
     assert dragons.hints["hierarchy"] == {
         "lvl0": ["The Old World"], "lvl1": ["The Old World > Armies of the Old World"],
@@ -483,7 +483,7 @@ def test_mapping_unmapped_game_system_and_faction_are_counted_not_guessed() -> N
     assert result.stats["unmapped_hints"] == 2  # unmapped gameSystem + unmapped faction
 
 
-def test_raw_faction_skips_generic_segments_and_falls_back_to_general() -> None:
+def test_raw_faction_skips_generic_segments() -> None:
     skip_terms = {"unit type", "armies of the old world"}
     assert (
         _raw_faction(
@@ -491,7 +491,7 @@ def test_raw_faction_skips_generic_segments_and_falls_back_to_general() -> None:
         )
         == "Beastman Brayherds"
     )
-    assert _raw_faction("The Old World > Armies of the Old World", skip_terms) == "General"
+    assert _raw_faction("The Old World > Armies of the Old World", skip_terms) is None
 
 
 def test_context_budget_is_ignored() -> None:

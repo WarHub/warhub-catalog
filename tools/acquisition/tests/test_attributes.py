@@ -1074,3 +1074,20 @@ def test_the_link_is_to_a_page_that_is_still_there() -> None:
     # With no other list its name and price stand, and the link is to a shop that has it.
     assert of(old, shop) == ("Old", "https://a.example/1", 10.0)
     assert of(old) == ("Old", "https://old.example/1", 10.0)
+
+
+def test_only_a_listed_army_is_published() -> None:
+    armies = frozenset({"mechanicum"})
+    old = obs("legacy-catalog:x", name="A", hints={"faction": "general"})
+    shop = obs("ret-a:x", name="A", hints={"faction": "mechanicum"})
+
+    def army(*members: Observation) -> str | None:
+        return resolve_attributes("games-workshop/1", list(members), KINDS, NO_EAN, "1", factions=armies).faction
+
+    assert army(old) is None
+    assert army(old, shop) == "mechanicum"
+
+    bare = resolve_attributes("games-workshop/1", [old], KINDS, NO_EAN, "1", factions=armies)
+    guess = {"games-workshop/1": {"gameSystem": "necromunda", "faction": "necromunda"}}
+    guessed = apply_classification(bare, guess, factions=armies)
+    assert (guessed.gameSystems, guessed.faction) == (["necromunda"], None)
