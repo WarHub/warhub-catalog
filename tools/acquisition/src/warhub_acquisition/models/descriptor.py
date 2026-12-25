@@ -307,8 +307,9 @@ class SourceDescriptor(BaseModel):
     # outrank AK's (`kind_of`). Empty means everything it lists is its own, and for an archive that the
     # shop was a reseller's (`is_makers_own`).
     makes: list[str] = Field(default_factory=list)
-    # What this shop adds to the end of a product's name in its titles: regexes, each taken off.
-    # Tistaminis writes `New` on what it does not sell used, Radaddel's old pages `von Games Workshop`.
+    # What this shop adds to a product's name in its titles: regexes, each taken off the end, or off the
+    # beginning where it starts with `^`. Tistaminis writes `New` on what it does not sell used, Radaddel's
+    # old pages `von Games Workshop`, and Game Nerdz `The Army Painter: ` before each of its paints.
     titleAdds: list[str] = Field(default_factory=list)
     # This source prints names in capitals, and their usual spelling is looked up (resolve/spelling.py).
     namesInCapitals: bool = False

@@ -20,6 +20,23 @@ reason: >-
   the label only in punctuation and a subtitle.
 
 clauses:
+  # Game Nerdz's titles (2026-12-25): `A Song of Ice & Fire Miniatures Game: <unit>`, and the role-playing books.
+  - nameMatches: '\bSong of Ice & Fire Miniatures Game\b.*\bCard Update Pack\b'
+    category: game-accessory
+  - nameMatches: '\bSong of Ice & Fire Miniatures Game\b'
+    gameSystems: [asoiaf]
+    category: miniatures
+  - nameMatches: '^(Zombicide Chronicles RPG: Gamemaster|Broken Compass: Narrator Accessory)'
+    category: game-accessory
+  - nameMatches: '^(Zombicide Chronicles RPG|Broken Compass)\b'
+    category: book
+  - nameMatches: '^(Zombicide|Army of the Dead: A Zombicide Game|The Dead Keep)\b'
+    category: board-game
+
+  - nameMatches: '^[^:]+: Faction Pack$'
+    category: game-accessory
+    note: the same card updates, as CMON's own pages title them
+
   # CARD UPDATES FIRST -- `Kartenaktualisierungen` is what ret-radaddel calls A Song of Ice and
   # Fire's card-update packs, and they carry the same `<House>:` prefix as the models.
   - nameMatches: '\bKartenaktualisierung'

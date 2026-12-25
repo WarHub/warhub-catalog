@@ -1,0 +1,18 @@
+manufacturer: modiphius
+reason: >-
+  Two miniatures games, Fallout: Wasteland Warfare and The Elder Scrolls: Call to Arms, and the role-playing and solo
+  wargame books beside them. Read title by title on 2026-12-25 from Game Nerdz's shelves and North Star's list. The
+  packs of cards carry a book's barcode, so the barcode does not tell a book here; the title does.
+clauses:
+  - nameMatches: '^(The )?Elder Scrolls:? Call to Arms\b'
+    gameSystems: [elder-scrolls-call-to-arms]
+  - nameMatches: '^Fallout:? Wasteland Warfare\b(?! RPG)'
+    gameSystems: [fallout-wasteland-warfare]
+  - nameMatches: '\b(Card (Expansion )?Pack|Card Expansion|Deck|Tile Set|Notebook|GM Screen|Dice Set|Caps Set|Markers (& Tokens|\d)|Boston Searchables)\b'
+    category: game-accessory
+  - nameMatches: '\b(Rules Expansion|Commonwealth Expansion|Astoundingly Awesome Tales|Histories of the Empire|Core Rulebook|Compendium)\b|\bRPG\b|^(Five (Parsecs|Leagues)|County Road Z|XCOM|Rangers of Shadow Deep|Forgotten Ruin)\b'
+    category: book
+  - nameMatches: '\b(Terrain Expansion|Scenic Set|Street Scatter|Crashed Vertibird|Vault Tec Lockers|Red Rocket|Delve Set)\b'
+    category: terrain
+  - nameMatches: '^(The )?Elder Scrolls:? Call to Arms\b|^Fallout:? Wasteland Warfare\b'
+    category: miniatures

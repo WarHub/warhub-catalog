@@ -296,9 +296,11 @@ manufacturers:
     vendorNames: [Agema Miniatures]
   - slug: archon-studio
     name: Archon Studio
-    # Polish. Dungeons & Lasers (`DNL`), Rampart (`RAM`), Masters of the Universe: Battleground (`MOTU`) and the
-    # StarCraft tabletop game (`SCMG`).
-    codePattern: '(DND|DNL|MOTU|RAM|SCMG|WOLF|WOT)\d{4}|BP\d{4}'
+    # Polish. Dungeons & Lasers (`DNL`), Rampart (`RAM`), Masters of the Universe: Battleground (`MOTU`), the
+    # StarCraft tabletop game (`SCMG`) and the board game of Heroes of Might and Magic III (`HER`). Game Nerdz
+    # writes `ACS` before each.
+    codePattern: '(DND|DNL|HER|MOTU|RAM|SCMG|WOLF|WOT)\d{4}|BP\d{4}'
+    codeStrip: [ACS]
     vendorNames: [Archon Studio, Archon Studios]
   - slug: artorus-games
     name: Artorus Games
@@ -433,7 +435,7 @@ manufacturers:
   - slug: modiphius
     name: Modiphius
     # British publisher of role-playing and solo games. `MUH` is its own number.
-    codePattern: 'MUH\d{4,7}|BP\d{4}'
+    codePattern: 'MUH(\d{4,7}|\d{3}V\d{3})|BP\d{4}'
     vendorNames: [Modiphius, Modiphius Entertainment]
   - slug: one-page-rules
     name: One Page Rules
