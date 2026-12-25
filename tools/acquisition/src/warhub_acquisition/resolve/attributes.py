@@ -159,6 +159,7 @@ def resolve_attributes(
     stale_fields: dict[str, list[str]] | None = None,
     names_cut_at: dict[str, int] | None = None,
     factions: frozenset[str] | None = None,
+    listing_id_sources: frozenset[str] = frozenset(),
 ) -> CanonicalProduct:
     # A repackaging join folds an OLD product code's observations (superseded) into the surviving
     # entity. Their attributes describe the retired box (a stale price, an old image), so within a
@@ -184,9 +185,12 @@ def resolve_attributes(
     # publishing that would state a falsehood: `productCode: 99070207021` beside
     # `sku: 99120207208`, the code of a different product. A member whose SKU normalizes to a
     # DIFFERENT product code than this entity's is therefore skipped here. A retailer's own
-    # catalogue number (`GWS94-22`, `120563` -- no normalized code at all) is NOT a competing
-    # claim about GW's numbering and still qualifies, which is why this tests the NORMALIZED code
-    # rather than string-comparing raw SKUs.
+    # catalogue number (`GWS94-22` -- no normalized code at all) is NOT a competing claim about
+    # GW's numbering and still qualifies, which is why this tests the NORMALIZED code rather than
+    # string-comparing raw SKUs.
+    #
+    # The number a shop's software gave the listing (`skuIsListingId`, Radaddel's `120563`) says nothing about
+    # the product, and the publisher puts `sku` in the place of a missing `productCode`: it stays in the evidence.
     foreign = {
         member.key
         for member in members
@@ -241,6 +245,8 @@ def resolve_attributes(
             eligible = sorted(
                 (m for m in eligible if m.key not in foreign), key=lambda m: not _holds(m.sku, code)
             )
+        if name == "sku":
+            eligible = [m for m in eligible if m.source_id not in listing_id_sources or _holds(m.sku, code)]
         fields[name] = _first([_stated(member, name, on_sale) for member in eligible])
     for name in _HINT_FIELDS:
         fields[name] = _first([_claimed(member, name) for member in _for(name)])

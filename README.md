@@ -88,6 +88,8 @@ Every document carries a self-describing envelope plus its payload:
   `ean`, so a decade-old box still scans to a record and that record says what replaced it.
   `additionalCodes` is the narrower case of a re-code that kept its barcode: one record, its
   `productCode` the canonical number, the maker's other numbers for the same box listed here.
+  Where no source states a number in the maker's form, `productCode` is the one a shop or its
+  distributor sells the product under (`GWS40-09-60`).
   `bundleOf` links a maker's web-only bundle (a rulebook sold with a special miniature, under its
   own code) to the product inside it; the bundle publishes no barcode of that product's. `url` of a
   product only an archive still shows is the archived page itself, on `web.archive.org`. The

@@ -340,6 +340,18 @@ def test_a_shops_own_number_beats_nothing_though_its_row_states_the_code_elsewhe
         assert product.sku == "GWS102-07-01"
 
 
+def test_the_number_of_a_listing_is_not_the_products() -> None:
+    # Radaddel's `137962` is its software's number of the page. It would be published as the maker's code.
+    def sku(*members: Observation, code: str | None = None) -> str | None:
+        return resolve_attributes("games-workshop/cards", list(members), KINDS, NO_EAN, code,
+                                  member_codes={m.key: None for m in members},
+                                  listing_id_sources=frozenset({"ret-a"})).sku
+
+    assert sku(obs("ret-a:cards", sku="137962")) is None
+    assert sku(obs("ret-a:cards", sku="137962"), obs("ret-b:cards", sku="GWS102-07-01")) == "GWS102-07-01"
+    assert sku(obs("ret-a:cards", sku="137962"), code="137962") == "137962"
+
+
 def test_sku_eligibility_is_inert_without_member_codes() -> None:
     # The default call path (member_codes=None) must behave exactly as before this rule.
     members = [obs("legacy-catalog:widget", sku="99120110002"), obs("mfr-gw:widget", sku="99120110001")]
