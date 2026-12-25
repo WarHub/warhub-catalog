@@ -262,6 +262,13 @@ manufacturers:
     # recorded the publisher would be wrong about every box.
     codePattern: '[A-Z]{2,4}\d{2,4}'
     vendorNames: [Northstar, North Star Military Figures]
+  - slug: osprey-games
+    name: Osprey Games
+    # Osprey Publishing's games: rulebooks, role-playing books, board and card games. The code is the ISBN, which
+    # a boxed game has too. Shops have North Star's numbers for them, `BP` and four digits, and `OGBOX` for a box:
+    # `codeAliases` in matches.yaml says which ISBN is meant.
+    codePattern: '97[89]\d{10}|BP\d{4}[A-Z]{0,2}|OGBOX\d{2}|OSPSGV\d{3}|SGVSH'
+    vendorNames: [Osprey Games, Osprey Publishing]
   - slug: playmats-eu
     name: Playmats.eu
     # Polish maker of neoprene gaming mats, dice trays and flat terrain, GS1 5905794 and 5907737.

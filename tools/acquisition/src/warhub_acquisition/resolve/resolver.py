@@ -514,7 +514,9 @@ def resolve_catalog(paths: DataPaths) -> dict[str, list[CanonicalProduct]]:
             or joined.hint_codes.get(m.key)
             for m in members
         }
-        code = suffix if any(mc == suffix for mc in member_codes.values()) else None
+        # A code only its aliases state (`codeAliases`) is stated too: join.py read it off those rows.
+        stated = {*member_codes.values(), *(joined.canonical_codes.get(m.key) for m in members)}
+        code = suffix if suffix in stated else None
         # Codes a forced join folded into THIS entity that differ from the surviving code: the
         # retired packaging of a repackaging join. Every observation carrying such a code is
         # superseded, so EAN + attribute resolution treat it as the old box. Empty unless a

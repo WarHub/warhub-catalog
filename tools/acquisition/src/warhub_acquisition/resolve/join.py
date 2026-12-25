@@ -195,6 +195,8 @@ class JoinResult:
     # Observation key -> the maker's OTHER code that row carried, read as the canonical one under
     # `Matches.codeAliases`. The resolver publishes them as `additionalCodes`.
     aliased_codes: dict[str, str] = field(default_factory=dict)
+    # The canonical code each of those rows was read as.
+    canonical_codes: dict[str, str] = field(default_factory=dict)
     # Observation key -> the maker's code read from `SourceDescriptor.codeFromHint`, for a row whose
     # sku states none. The resolver counts it as that row's code, so a product only such a row
     # names publishes the code and not just an id spelled like one.
@@ -655,6 +657,7 @@ def join_observations(
         if code is not None and (observation.manufacturer, code) in alias_codes:
             result.aliased_codes[observation.key] = code
             code = alias_codes[(observation.manufacturer, code)]
+            result.canonical_codes[observation.key] = code
         ean = canonical_ean(observation.ean)
         forced = matches.joins.get(observation.key)
         is_barcode_db = kind_of(observation, kinds) == "barcode-db"

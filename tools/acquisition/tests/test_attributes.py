@@ -283,6 +283,30 @@ def test_a_retailer_catalogue_number_is_not_a_foreign_code() -> None:
     assert product.sku == "GWS94-22"
 
 
+def test_a_number_that_holds_the_code_beats_one_that_does_not() -> None:
+    # A publisher's shop numbers Warlord's book by its ISBN. Everything else it says still wins.
+    members = [
+        obs("mfr-gw:9781472863836", sku="9781472863836", priceGbp=28.0),
+        obs("ret-a:book", sku="401012002", priceGbp=20.0),
+    ]
+    product = resolve_attributes(
+        "warlord-games/401012002", members, KINDS, NO_EAN, "401012002",
+        member_codes={"mfr-gw:9781472863836": None, "ret-a:book": "401012002"},
+    )
+    assert product.sku == "401012002"
+    assert product.priceGbp == 28.0
+
+
+def test_a_shops_own_number_beats_nothing_though_its_row_states_the_code_elsewhere() -> None:
+    members = [obs("ret-a:cards", sku="GWS102-07-01"), obs("ret-b:cards", sku="137962")]
+    for code in ("60050199063", None):
+        product = resolve_attributes(
+            "games-workshop/cards", members, KINDS, NO_EAN, code,
+            member_codes={"ret-a:cards": None, "ret-b:cards": code},
+        )
+        assert product.sku == "GWS102-07-01"
+
+
 def test_sku_eligibility_is_inert_without_member_codes() -> None:
     # The default call path (member_codes=None) must behave exactly as before this rule.
     members = [obs("legacy-catalog:widget", sku="99120110002"), obs("mfr-gw:widget", sku="99120110001")]

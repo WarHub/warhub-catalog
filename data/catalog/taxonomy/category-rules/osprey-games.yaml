@@ -1,0 +1,10 @@
+manufacturer: osprey-games
+reason: >-
+  The books other shops sell and Osprey's site no longer has in print. Their names begin with the game.
+clauses:
+  - nameMatches: '^Oathmark\b'
+    gameSystems: [oathmark]
+  - nameMatches: '^Frostgrave\b(?!: Ghost Archipelago)'
+    gameSystems: [frostgrave]
+  - nameMatches: '^(Frostgrave: )?Ghost Archipelago\b'
+    gameSystems: [ghost-archipelago]
