@@ -27,8 +27,8 @@ name: Data CI
 # WHAT IT COSTS, which is the trade the old list was buying. ci.yml's Python job measures ~10 min
 # for the full suite on this runner (10m11s, run 32563899011); the seven-file job measured 2m42s.
 # So this is ~7 extra minutes on the handful of automated data PRs a week that trigger it, against
-# a class of failure that is invisible by construction. Nothing here builds the .NET solution --
-# that stays in ci.yml, gated on tools/**, because no YAML file can affect it.
+# a class of failure that is invisible by construction. Nothing here builds the .NET solution:
+# ci.yml does, and runs the publisher over the data there.
 #
 # `-m 'not live'` comes from pyproject.toml's addopts, so the network tests stay out without
 # being named here.
