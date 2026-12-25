@@ -2,6 +2,11 @@ name: CI
 
 # Builds and tests the .NET tooling under tools/. Runs on every PR and main push that
 # touches source, so regressions (incl. dependency bumps) are caught before merge.
+#
+# build-test also runs the publisher over the committed data, and so runs on a PR that changes only the
+# catalogs. catalog-publish.yml runs it after the merge, where a record its schema refuses stops every
+# release until someone notices. Nothing it refuses needs the product and the paint catalog to agree, so
+# neither bot PR can get stuck on it (see data-ci.yml's header).
 
 # ONE REQUIRED CHECK PER WORKFLOW, and it is the gate job at the bottom, not the work jobs.
 # Requiring `build-test` and `Python tests` by name would couple the branch ruleset to job names
@@ -61,6 +66,7 @@ jobs:
       pull-requests: read
     outputs:
       relevant: ${{ steps.check.outputs.relevant }}
+      published: ${{ steps.check.outputs.published }}
     steps:
       - id: check
         env:
@@ -74,19 +80,22 @@ jobs:
             exit 0
           fi
           relevant=false
+          published=false
           while IFS= read -r f; do
             case "$f" in
               tools/*|Directory.Build.props|Directory.Packages.props|WarHub.Catalog.slnx|global.json|.github/workflows/ci.yml)
-                relevant=true
-                break ;;
+                relevant=true ;;
+              data/catalog/*|data/paints/*)
+                published=true ;;
             esac
           done <<< "$(gh api "repos/$REPO/pulls/$PR/files" --paginate --jq '.[].filename')"
           echo "relevant=$relevant" >> "$GITHUB_OUTPUT"
-          echo "::notice::Relevant to CI: $relevant"
+          echo "published=$published" >> "$GITHUB_OUTPUT"
+          echo "::notice::Relevant to CI: $relevant; changes what is published: $published"
 
   build-test:
     needs: changes
-    if: needs.changes.outputs.relevant == 'true'
+    if: needs.changes.outputs.relevant == 'true' || needs.changes.outputs.published == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -108,6 +117,9 @@ jobs:
 
       - name: Test
         run: dotnet test -c Release --no-build --logger trx --results-directory test-results
+
+      - name: Publish the committed data, to nowhere
+        run: dotnet run --project tools/WarHub.Catalog.Publish -c Release --no-build -- --out "$RUNNER_TEMP/dist"
 
       - name: Upload test results
         if: always()
