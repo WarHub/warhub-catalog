@@ -543,6 +543,7 @@ def resolve_catalog(paths: DataPaths) -> dict[str, list[CanonicalProduct]]:
             entity, members, kinds, ean, code, superseded=superseded, category_maps=category_maps,
             default_hints=default_hints, stale_fields=stale_fields,
             member_codes=member_codes, names_cut_at=names_cut_at, factions=taxonomy.factions,
+            listing_id_sources=frozenset(sid for sid, is_id in sku_ids.items() if is_id),
         )
         # Stamped before apply_overrides so a hand override can still correct a link.
         record.supersededBy = superseded_by.get(entity)
