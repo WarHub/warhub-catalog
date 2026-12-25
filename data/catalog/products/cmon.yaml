@@ -1180,7 +1180,7 @@ products:
     description: 'Dive into the heart of Westeros with ''A Song of Ice and Fire: Tactics,'' our exhilarating new skirmish game set in George R.R. Martin''s iconic universe.'
     evidence:
       - legacy-catalog:cmon/asoiaf/general/a-song-of-ice-fire-tactics-cmon-play
-  - id: cmon/a-song-of-ice-fire-tactics-kings-landing-skirmish-set
+  - id: cmon/a-song-of-ice-fire-tactics-king-s-landing-skirmish-set
     name: 'A Song of Ice & Fire: Tactics – King’s Landing Skirmish Set'
     manufacturer: cmon
     gameSystems:
@@ -1282,7 +1282,7 @@ products:
     imageUrl: https://www.cmon.com/wp-content/uploads/2024/07/Army-Of-The-Dead-Page-Card-Grid.png
     evidence:
       - mfr-cmon:army-of-the-dead-a-zombicide-game
-  - id: cmon/assassins-creed-roleplaying-game-animus-handbook-core-rules
+  - id: cmon/assassin-s-creed-roleplaying-game-animus-handbook-core-rules
     name: 'Assassin’s Creed Roleplaying Game: Animus Handbook: Core Rules'
     manufacturer: cmon
     gameSystemsBasis: unknown
@@ -1560,24 +1560,6 @@ products:
     evidence:
       - ret-radaddel:/baratheon-highgarden-pikemen-pikeniere-von-rosengarten
   - id: cmon/baratheon-king-s-men
-    name: 'Baratheon: King''s Men'
-    manufacturer: cmon
-    gameSystems:
-      - asoiaf
-    faction: baratheon
-    gameSystemsBasis: mapped
-    settings:
-      - a-song-of-ice-and-fire
-    settingsBasis: derived
-    category: miniatures
-    categoryBasis: mapped
-    status: current
-    firstSeen: '2026-07-13'
-    url: https://www.cmon.com/products/kings-men/
-    imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/thumb-56.jpg
-    evidence:
-      - mfr-cmon:kings-men
-  - id: cmon/baratheon-kings-men
     name: 'Baratheon: King’s Men'
     manufacturer: cmon
     ean: '0889696010919'
@@ -1590,35 +1572,19 @@ products:
       - a-song-of-ice-and-fire
     settingsBasis: derived
     category: miniatures
-    categoryBasis: code
+    categoryBasis: mapped
     packaging: single
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
     priceUsd: 37.99
     url: https://www.cmon.com/products/kings-men/
+    imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/thumb-56.jpg
     description: The King’s Men Fight to See Stannis on the Iron Throne
     evidence:
       - legacy-catalog:cmon/asoiaf/baratheon/baratheon-kings-men
+      - mfr-cmon:kings-men
   - id: cmon/baratheon-queen-s-men
-    name: 'Baratheon: Queen''s Men'
-    manufacturer: cmon
-    gameSystems:
-      - asoiaf
-    faction: baratheon
-    gameSystemsBasis: mapped
-    settings:
-      - a-song-of-ice-and-fire
-    settingsBasis: derived
-    category: miniatures
-    categoryBasis: mapped
-    status: current
-    firstSeen: '2026-07-13'
-    url: https://www.cmon.com/products/queens-men/
-    imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/thumb-53.jpg
-    evidence:
-      - mfr-cmon:queens-men
-  - id: cmon/baratheon-queens-men
     name: 'Baratheon: Queen’s Men'
     manufacturer: cmon
     ean: '0889696011244'
@@ -1631,53 +1597,19 @@ products:
       - a-song-of-ice-and-fire
     settingsBasis: derived
     category: miniatures
-    categoryBasis: code
+    categoryBasis: mapped
     packaging: single
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
     priceUsd: 37.99
     url: https://www.cmon.com/products/queens-men/
+    imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/thumb-53.jpg
     description: The Queen’s Men Take to the Field of Battle
     evidence:
       - legacy-catalog:cmon/asoiaf/baratheon/baratheon-queens-men
+      - mfr-cmon:queens-men
   - id: cmon/baratheon-r-hllor-faithful
-    name: 'Baratheon: R''hllor Faithful'
-    manufacturer: cmon
-    gameSystems:
-      - asoiaf
-    faction: baratheon
-    gameSystemsBasis: mapped
-    settings:
-      - a-song-of-ice-and-fire
-    settingsBasis: derived
-    category: miniatures
-    categoryBasis: mapped
-    status: current
-    firstSeen: '2026-07-13'
-    url: https://www.cmon.com/products/rhllor-faithful/
-    imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/R_hollor-Faithful-Thumb.jpg
-    evidence:
-      - mfr-cmon:rhllor-faithful
-  - id: cmon/baratheon-r-hllor-lightbringers
-    name: 'Baratheon: R''hllor Lightbringers'
-    manufacturer: cmon
-    gameSystems:
-      - asoiaf
-    faction: baratheon
-    gameSystemsBasis: mapped
-    settings:
-      - a-song-of-ice-and-fire
-    settingsBasis: derived
-    category: miniatures
-    categoryBasis: mapped
-    status: current
-    firstSeen: '2026-07-13'
-    url: https://www.cmon.com/products/rhllor-lightbringers/
-    imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/thumb-54.jpg
-    evidence:
-      - mfr-cmon:rhllor-lightbringers
-  - id: cmon/baratheon-rhllor-faithful
     name: 'Baratheon: R’hllor Faithful'
     manufacturer: cmon
     ean: '0889696010216'
@@ -1690,17 +1622,19 @@ products:
       - a-song-of-ice-and-fire
     settingsBasis: derived
     category: miniatures
-    categoryBasis: code
+    categoryBasis: mapped
     packaging: single
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
     priceUsd: 37.99
     url: https://www.cmon.com/products/rhllor-faithful/
+    imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/R_hollor-Faithful-Thumb.jpg
     description: The Lord of Light’s Servants Go to War
     evidence:
       - legacy-catalog:cmon/asoiaf/baratheon/baratheon-rhllor-faithful
-  - id: cmon/baratheon-rhllor-lightbringers
+      - mfr-cmon:rhllor-faithful
+  - id: cmon/baratheon-r-hllor-lightbringers
     name: 'Baratheon: R’hllor Lightbringers'
     manufacturer: cmon
     ean: '0889696011299'
@@ -1713,16 +1647,18 @@ products:
       - a-song-of-ice-and-fire
     settingsBasis: derived
     category: miniatures
-    categoryBasis: code
+    categoryBasis: mapped
     packaging: single
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
     priceUsd: 37.99
     url: https://www.cmon.com/products/rhllor-lightbringers/
+    imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/thumb-54.jpg
     description: The R’hllor Lightbringers Rain Fire Down Upon Stannis’ Enemies
     evidence:
       - legacy-catalog:cmon/asoiaf/baratheon/baratheon-rhllor-lightbringers
+      - mfr-cmon:rhllor-lightbringers
   - id: cmon/baratheon-riders-of-highgarden
     name: 'Baratheon: Riders of Highgarden'
     manufacturer: cmon
@@ -2008,24 +1944,6 @@ products:
     evidence:
       - mfr-cmon:blue-team
   - id: cmon/bolton-bastard-s-girls
-    name: Bolton Bastard's Girls
-    manufacturer: cmon
-    gameSystems:
-      - asoiaf
-    faction: bolton
-    gameSystemsBasis: mapped
-    settings:
-      - a-song-of-ice-and-fire
-    settingsBasis: derived
-    category: miniatures
-    categoryBasis: mapped
-    status: current
-    firstSeen: '2026-07-13'
-    url: https://www.cmon.com/products/bolton-bastards-girls-2/
-    imageUrl: https://www.cmon.com/wp-content/uploads/2024/04/thumb-4.png
-    evidence:
-      - mfr-cmon:bolton-bastards-girls-2
-  - id: cmon/bolton-bastards-girls
     name: Bolton Bastard’s Girls
     manufacturer: cmon
     gameSystems:
@@ -2036,16 +1954,18 @@ products:
       - a-song-of-ice-and-fire
     settingsBasis: derived
     category: miniatures
-    categoryBasis: code
+    categoryBasis: mapped
     packaging: single
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
     priceUsd: 37.99
     url: https://www.cmon.com/products/bolton-bastards-girls-2/
+    imageUrl: https://www.cmon.com/wp-content/uploads/2024/04/thumb-4.png
     description: We’re Pretty Sure These Dogs Aren’t Going to Heaven
     evidence:
       - legacy-catalog:cmon/asoiaf/bolton/bolton-bastards-girls
+      - mfr-cmon:bolton-bastards-girls-2
   - id: cmon/bolton-blackguards
     name: Bolton Blackguards
     manufacturer: cmon
@@ -2948,23 +2868,6 @@ products:
       - legacy-catalog:cmon/asoiaf/free-folk/free-folk-giant-spear-throwers
       - mfr-cmon:free-folk-giant-spear-throwers
   - id: cmon/free-folk-harma-s-vanguard
-    name: 'Free Folk: Harma''s Vanguard'
-    manufacturer: cmon
-    gameSystems:
-      - asoiaf
-    gameSystemsBasis: mapped
-    settings:
-      - a-song-of-ice-and-fire
-    settingsBasis: derived
-    category: miniatures
-    categoryBasis: mapped
-    status: current
-    firstSeen: '2026-07-13'
-    url: https://www.cmon.com/products/free-folk-harmas-vanguard/
-    imageUrl: https://www.cmon.com/wp-content/uploads/2024/04/Thumb_640x430px-4.png
-    evidence:
-      - mfr-cmon:free-folk-harmas-vanguard
-  - id: cmon/free-folk-harmas-vanguard
     name: 'Free Folk: Harma’s Vanguard'
     manufacturer: cmon
     gameSystems:
@@ -2975,16 +2878,18 @@ products:
       - a-song-of-ice-and-fire
     settingsBasis: derived
     category: miniatures
-    categoryBasis: code
+    categoryBasis: mapped
     packaging: single
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
     priceUsd: 39.99
     url: https://www.cmon.com/products/free-folk-harmas-vanguard/
+    imageUrl: https://www.cmon.com/wp-content/uploads/2024/04/Thumb_640x430px-4.png
     description: A Rare Sighting from Beyond the Wall
     evidence:
       - legacy-catalog:cmon/asoiaf/free-folk/free-folk-harmas-vanguard
+      - mfr-cmon:free-folk-harmas-vanguard
   - id: cmon/free-folk-heroes-1
     name: 'Free Folk: Heroes 1'
     manufacturer: cmon
@@ -3882,24 +3787,6 @@ products:
       - legacy-catalog:cmon/asoiaf/lannister/lannister-casterly-rock-honor-guards
       - mfr-cmon:casterly-rock-honor-guards
   - id: cmon/lannister-clegane-s-brigands
-    name: 'Lannister: Clegane''s Brigands'
-    manufacturer: cmon
-    gameSystems:
-      - asoiaf
-    faction: lannister
-    gameSystemsBasis: mapped
-    settings:
-      - a-song-of-ice-and-fire
-    settingsBasis: derived
-    category: miniatures
-    categoryBasis: mapped
-    status: current
-    firstSeen: '2026-07-13'
-    url: https://www.cmon.com/products/cleganes-brigands/
-    imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/thumbnail-9.jpg
-    evidence:
-      - mfr-cmon:cleganes-brigands
-  - id: cmon/lannister-cleganes-brigands
     name: 'Lannister: Clegane’s Brigands'
     manufacturer: cmon
     gameSystems:
@@ -3910,16 +3797,18 @@ products:
       - a-song-of-ice-and-fire
     settingsBasis: derived
     category: miniatures
-    categoryBasis: code
+    categoryBasis: mapped
     packaging: single
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
     priceUsd: 39.99
     url: https://www.cmon.com/products/cleganes-brigands/
+    imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/thumbnail-9.jpg
     description: The Clegane’s Brigands Cavalry is Known for their Cruelty
     evidence:
       - legacy-catalog:cmon/asoiaf/lannister/lannister-cleganes-brigands
+      - mfr-cmon:cleganes-brigands
   - id: cmon/lannister-crossbowmen
     name: 'Lannister: Crossbowmen'
     manufacturer: cmon
@@ -4261,7 +4150,7 @@ products:
     evidence:
       - legacy-catalog:cmon/asoiaf/lannister/lannister-starter-set
       - mfr-cmon:lannister-starter-set
-  - id: cmon/lannister-the-mountains-men
+  - id: cmon/lannister-the-mountain-s-men
     name: 'Lannister: The Mountain’s Men'
     manufacturer: cmon
     gameSystems:
@@ -4284,7 +4173,7 @@ products:
     evidence:
       - legacy-catalog:cmon/asoiaf/lannister/lannister-the-mountains-men
       - mfr-cmon:the-mountains-men
-  - id: cmon/lannister-the-warriors-sons
+  - id: cmon/lannister-the-warrior-s-sons
     name: 'Lannister: The Warrior’s Sons'
     manufacturer: cmon
     gameSystems:
@@ -5290,7 +5179,7 @@ products:
     evidence:
       - legacy-catalog:cmon/asoiaf/neutral/neutral-bloody-mummer-zorse-riders
       - mfr-cmon:bloody-mummer-zorse-riders
-  - id: cmon/neutral-bolton-bastards-girls
+  - id: cmon/neutral-bolton-bastard-s-girls
     name: 'Neutral: Bolton Bastard’s Girls'
     manufacturer: cmon
     gameSystems:
@@ -5799,6 +5688,23 @@ products:
     imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/thumb-75.jpg
     evidence:
       - mfr-cmon:nights-watch-faction-pack
+  - id: cmon/night-s-watch-heroes-1
+    name: 'Night’s Watch: Heroes 1'
+    manufacturer: cmon
+    gameSystems:
+      - asoiaf
+    gameSystemsBasis: mapped
+    settings:
+      - a-song-of-ice-and-fire
+    settingsBasis: derived
+    category: miniatures
+    categoryBasis: mapped
+    status: current
+    firstSeen: '2026-07-13'
+    url: https://www.cmon.com/products/nights-watch-heroes-box-1/
+    imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/ASOIF_NightsWatchHeroes_Thumb_640x430.jpg
+    evidence:
+      - mfr-cmon:nights-watch-heroes-box-1
   - id: cmon/night-s-watch-heroes-2
     name: 'Night''s Watch: Heroes 2'
     manufacturer: cmon
@@ -5901,6 +5807,23 @@ products:
     imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/thumb-38.jpg
     evidence:
       - mfr-cmon:shadow-tower-spearmen
+  - id: cmon/night-s-watch-starter-set
+    name: 'Night’s Watch: Starter Set'
+    manufacturer: cmon
+    gameSystems:
+      - asoiaf
+    gameSystemsBasis: mapped
+    settings:
+      - a-song-of-ice-and-fire
+    settingsBasis: derived
+    category: miniatures
+    categoryBasis: mapped
+    status: current
+    firstSeen: '2026-07-13'
+    url: https://www.cmon.com/products/nights-watch-starter-set/
+    imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/Thumbnail_Night_sWatch1.jpg
+    evidence:
+      - mfr-cmon:nights-watch-starter-set
   - id: cmon/night-s-watch-sworn-brothers
     name: 'Night''s Watch: Sworn Brothers'
     manufacturer: cmon
@@ -5935,40 +5858,6 @@ products:
     imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/ASOIF_VeteransOfTheWatch_Thumb_640x430.jpg
     evidence:
       - mfr-cmon:veterans-of-the-watch
-  - id: cmon/nights-watch-heroes-1
-    name: 'Night’s Watch: Heroes 1'
-    manufacturer: cmon
-    gameSystems:
-      - asoiaf
-    gameSystemsBasis: mapped
-    settings:
-      - a-song-of-ice-and-fire
-    settingsBasis: derived
-    category: miniatures
-    categoryBasis: mapped
-    status: current
-    firstSeen: '2026-07-13'
-    url: https://www.cmon.com/products/nights-watch-heroes-box-1/
-    imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/ASOIF_NightsWatchHeroes_Thumb_640x430.jpg
-    evidence:
-      - mfr-cmon:nights-watch-heroes-box-1
-  - id: cmon/nights-watch-starter-set
-    name: 'Night’s Watch: Starter Set'
-    manufacturer: cmon
-    gameSystems:
-      - asoiaf
-    gameSystemsBasis: mapped
-    settings:
-      - a-song-of-ice-and-fire
-    settingsBasis: derived
-    category: miniatures
-    categoryBasis: mapped
-    status: current
-    firstSeen: '2026-07-13'
-    url: https://www.cmon.com/products/nights-watch-starter-set/
-    imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/Thumbnail_Night_sWatch1.jpg
-    evidence:
-      - mfr-cmon:nights-watch-starter-set
   - id: cmon/nova-era
     name: Nova Era
     manufacturer: cmon

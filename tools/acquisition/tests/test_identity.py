@@ -5,6 +5,7 @@ def test_slugify() -> None:
     assert slugify("Combat Patrol: Necrons") == "combat-patrol-necrons"
     assert slugify("Adrax Agatone") == "adrax-agatone"
     assert slugify("Tau'nar  Supremacy Suit!") == "tau-nar-supremacy-suit"
+    assert slugify("Tau’nar Supremacy Suit") == slugify("Tau`nar Supremacy Suit") == "tau-nar-supremacy-suit"
     assert slugify("Éléments — Terrain") == "elements-terrain"
 
 
