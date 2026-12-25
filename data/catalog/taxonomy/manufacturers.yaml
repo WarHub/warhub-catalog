@@ -70,6 +70,13 @@ manufacturers:
     # what make `fullmatch` leave the suffix out of the named group.
     codePattern: '(?P<code>\d{6})(-\d{4})?|(?P<lettered>[A-Z]{2,4}[A-Z0-9-]*?\d{2,})(-\d{4})?'
     codeStrip: [COR, CVB]
+    codeRewrite:
+      - match: '(28\d{4}|WW\d{5})(\d{4})'
+        replace: '\1-\2'
+        reason: gamenerdz leaves out the hyphen (`CVB2812551254`, `CVBWW010100030`), 25 rows on 2026-12-25
+      - match: 'REM(C?\d+)'
+        replace: 'CBREM\1'
+        reason: gamenerdz drops the maker's `CB` from the REM Racers card game (`CVBREMC03`)
     vendorNames: [Corvus Belli]
   - slug: mantic-games
     name: Mantic Games

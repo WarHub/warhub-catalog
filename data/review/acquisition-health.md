@@ -31,7 +31,7 @@
 | mfr-cmon | 2026-07-13 |  | 320 |  | ok 1 |  |
 | mfr-colour-forge | 2026-12-25 | True | 203 | 0 | ok 3 | detail_fetch_errors=0, details_fetched=0, details_throttled=0, excluded_keys=14, excluded_retracted=0, fetched_pages=4, gtins_found=0, pages_gone=0, products_seen=217, reported_total=217, skipped_unknown_vendor=0, unmapped_hints=416 |
 | mfr-copplestone | 2026-12-25 | True | 356 | 0 | ok 1 | fetched_pages=31, products_seen=356, skipped_shelves=0, skipped_unknown_vendor=0 |
-| mfr-corvus-belli | 2026-12-25 | True | 254 | 50 | ok 14 | fetched_pages=23, products_seen=254, reported_total=254, skipped_missing_identifier=0, skipped_missing_name=0, skipped_unknown_vendor=0, unmapped_hints=0 |
+| mfr-corvus-belli | 2026-12-25 | True | 546 | 50 | ok 14 | fetched_pages=54, products_seen=536, skipped_missing_name=0, skipped_not_ours=17, skipped_unknown_vendor=0 |
 | mfr-crusader | 2026-12-25 | True | 721 | 0 | ok 1 | excluded_keys=1, excluded_retracted=1, fetched_pages=139, products_seen=722, skipped_shelves=0, skipped_unknown_vendor=0 |
 | mfr-gamersgrass | 2026-12-25 | True | 277 | 0 | ok 1 | detail_fetch_errors=0, details_fetched=0, details_throttled=0, excluded_keys=2, excluded_retracted=0, fetched_pages=4, gtins_found=0, pages_gone=0, products_seen=279, reported_total=279, skipped_unknown_vendor=0, unmapped_hints=558 |
 | mfr-greenstuffworld | 2026-12-23 | True | 759 | 4 | ok 1 | detail_fetch_errors=0, detail_not_found=0, detail_parse_misses=0, details_fetched=92, eans_found=759, fetched_sitemaps=1, ml_parsed=518, prices_found=759, products_enumerated=759, sitemap_urls_filtered=759, sitemap_urls_total=3551, skipped_non_product=0, skipped_unknown_vendor=0 |

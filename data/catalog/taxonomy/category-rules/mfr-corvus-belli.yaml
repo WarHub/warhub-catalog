@@ -1,0 +1,34 @@
+source: mfr-corvus-belli
+reason: >-
+  Corvus Belli's shop files a book, a boxed game and an event kit on shelves of their own; every row on these was
+  read on 2026-12-25. Its miniatures share their shelf with paint sets and scenery, so those stay with the
+  maker's numbers and names (corvus-belli.yaml).
+
+clauses:
+  - hintEquals: {shelf: books > expansion}
+    category: book
+  - hintEquals: {shelf: books > graphic-novels}
+    category: book
+  - hintEquals: {shelf: books > hobby}
+    category: book
+  - hintEquals: {shelf: books > lore}
+    category: book
+  - hintEquals: {shelf: books > rules}
+    category: book
+  - hintEquals: {shelf: wargames > infinity > books}
+    category: book
+  - hintEquals: {shelf: infinity > hexadome > core}
+    category: board-game
+  - hintEquals: {shelf: infinity > rem-racers}
+    category: board-game
+  - hintEquals: {shelf: boardgames > others}
+    category: board-game
+    note: REM Racers
+  - hintEquals: {shelf: warcrow > adventures > core}
+    category: board-game
+  - hintEquals: {shelf: warcrow > adventures > expansions}
+    category: board-game
+  - hintEquals: {shelf: boardgames > hexadome > organized-play}
+    category: game-accessory
+  - nameMatches: '\bloadout bag\b'
+    category: game-accessory

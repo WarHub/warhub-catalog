@@ -28,6 +28,22 @@
 # change, an edition-content change, or a premium/limited-variant line make them DISTINCT products
 # with no lineage at all.
 joins:
+  # Listings of Corvus Belli's boxes without its number, by the maker's own title (2026-12-25). Radaddel's two N5
+  # books are the English ones, by title and tag; their barcodes are the next after those other shops state.
+  'legacy-catalog:corvus-belli/aristeia/general/all-in-one-aristeia-core-prime-time-bundle': corvus-belli/CBARI50
+  'mfr-corvus-belli:aristeia:all-in-one-aristeia-core-prime-time-bundle': corvus-belli/CBARI50
+  'ret-gamenerdz:/infinity-essentials-start-here-jsa-panoceania-2-player-starter-set': corvus-belli/280057
+  'ret-radaddel:aleph-marut-tag-pack': corvus-belli/280893
+  'ret-radaddel:essentials-start-here-en': corvus-belli/280057
+  'ret-radaddel:infinity-aftermath-graphic-novel-limited-edition-en': corvus-belli/288003
+  'ret-radaddel:infinity-n5-en': corvus-belli/287703
+  'ret-radaddel:infinity-n5-hyperthermal-en': corvus-belli/287603
+  'ret-radaddel:shasvastii-special-armored-corp-sphinx-tag': corvus-belli/281606
+  'ret-radaddel:the-nazarova-twins-kum-enforcers': corvus-belli/280472
+  'ret-radaddel:tiger-soldiers-spitfire-boarding-shotgun': corvus-belli/280396
+  'ret-radaddel:yara-haddad-ap-marksman-rifle': corvus-belli/281417
+  'ret-radaddel:zeta-unit-tag': corvus-belli/282008
+  'ret-radaddel:zoe-pi-well-special-clockmakers-team-engineer-amp-remote': corvus-belli/280594
   # The two markers that complete the Super Secret set, in the old shop and in the one that sells them now
   # (2026-12-25).
   'arc-secret-weapon:/index.php?products_id=751': secret-weapon-miniatures/objective-markers-super-secret-40mm-5-and-6
@@ -2833,35 +2849,59 @@ reassignCodes:
   # for it yet -- retailers carry only `60-12`.
   'ret-radaddel:/warhammer-40.000-paints-tools-set': '54170199001'
   'ret-radaddel:warhammer-40-000-paints-tools-set': '54170199001'
-  # --- CORVUS BELLI'S SUFFIX IS PART OF THE IDENTITY ON SIX BASES (9 rows, 2026-08-27) ---------
+  # --- CORVUS BELLI'S SUFFIX IS PART OF THE IDENTITY ON NINE BASES (2026-08-27, 2026-12-25) -----
   # `corvus-belli`'s codePattern names `(?P<code>\d{6})` as the identity and drops a trailing
   # `-NNNN`, because Corvus writes the same product both ways and 338 of the 340 bases that appear
   # in both forms carry the SAME barcode on both -- so the bare form is a truncation, not a
-  # different product. That is right for 788 of its 794 bases.
+  # different product. That is right for all but nine.
   #
-  # ON SIX IT IS WRONG, and measured: those bases carry MORE THAN ONE distinct suffix, and in all
-  # six the suffixes are different products -- `281131-1018` is the Kosmoflot Support Pack while
+  # ON NINE IT IS WRONG, and measured: those bases carry MORE THAN ONE distinct suffix, and in all
+  # nine the suffixes are different products -- `281131-1018` is the Kosmoflot Support Pack while
   # `281131-1038` is the 1st Highlander S.A.S. Stripping fuses them.
   #
   # NOT STRIPPING IS NOT THE ANSWER, and that was measured too rather than assumed: keeping the
   # suffix splits 49 pairs that ARE one product (a bare row with no barcode, plus its suffixed
   # twin, e.g. `280058` and `280058-1135` both "Dire Foes Mission Pack 15: Barrenlands"). It fixes
-  # 6 and breaks 49. The rule stays, and the six exceptions are corrected here by hand -- which is
+  # 6 and breaks 49. The rule stays, and the exceptions are corrected here by hand -- which is
   # what a per-observation override is for. Only the MINORITY product on each base is moved, so the
   # majority keeps the bare id and nothing else shifts.
   'ret-gamenerdz:/infinity-ariadna-1st-highlander-s-a-s-chain-rifle': '281131-1038'
   'ret-goblingaming:1st-highlander-s-a-s-chain-rifle': '281131-1038'
+  'mfr-corvus-belli:infinity:1st-highlander-s-a-s-chain-rifle': '281131-1038'
   'ret-gamenerdz:/infinity-panoceania-kestrel-expansion-pack-beta': '281242-1125'
   'ret-goblingaming:kestrel-expansion-pack-beta': '281242-1125'
+  'mfr-corvus-belli:infinity:kestrel-expansion-pack-beta': '281242-1125'
   'ret-gamenerdz:/infinity-jsa-shindenbutai-expansion-pack-beta': '281705-1126'
   'ret-goblingaming:shindenbutai-expansion-pack-beta': '281705-1126'
-  # 281243 has no bare row at all and no barcode on either side: two goblingaming listings for two
-  # different packs, so BOTH move rather than one keeping a base neither is more entitled to.
+  'mfr-corvus-belli:infinity:shindenbutai-expansion-pack-beta': '281705-1126'
+  # Neither of the two packs on 281243 is more entitled to the base, so both move.
   'ret-goblingaming:panoceania-dronbot-remotes-pack': '281243-1128'
+  'ret-gamenerdz:/infinity-essentials-panoceania-panoceania-dronbot-remotes-pack': '281243-1128'
+  'mfr-corvus-belli:infinity:panoceania-dronbot-remotes-pack': '281243-1128'
   'ret-goblingaming:kestrel-expansion-pack-gamma': '281243-1131'
+  'ret-gamenerdz:/infinity-panoceania-kestrel-expansion-pack-gamma': '281243-1131'
+  'mfr-corvus-belli:infinity:kestrel-expansion-pack-gamma': '281243-1131'
+  # Three more in 2026: the box that had the base first keeps it (Thamyris the Aoidos, Dragoes, the
+  # Caledonian characters).
+  'mfr-corvus-belli:infinity:aleph-rebot-remotes-pack': '280892-1210'
+  'ret-gamenerdz:/infinity-essentials-aleph-rebot-remotes-pack': '280892-1210'
+  'ret-gamenerdz:/infinity-essentials-aleph-rebot-remotes-pack-preorder': '280892-1210'
+  'mfr-corvus-belli:infinity:indigo-spec-ops': '281255-1254'
+  'ret-gamenerdz:/infinity-panoceania-indigo-spec-ops': '281255-1254'
+  'ret-gamenerdz:/infinity-panoceania-indigo-spec-ops-preorder': '281255-1254'
+  'mfr-corvus-belli:infinity:panoceania-kestrel-action-pack': '281256-1259'
+  'ret-gamenerdz:/infinity-panoceania-kestrel-action-pack': '281256-1259'
+  'ret-gamenerdz:/infinity-panoceania-kestrel-action-pack-preorder': '281256-1259'
   # Operation Kaldstrom is the odd one on 280034; the Betrayal Characters Pack rows (three sources
   # plus a bare gamenerdz row carrying the same barcode) keep the base.
   'seed-curated:corvus-belli/operation-kaldstrom': '280034-0878'
+  # --- THE SHOP'S OWN NUMBER OF A BOOK WITH A CHOICE OF LANGUAGE (2026-12-25) -------------------
+  # `286100` stands for the deck in any language; `286101` is the Spanish one and `286103` the English,
+  # which is the one these rows describe.
+  'legacy-catalog:corvus-belli/infinity/general/operations-deck': '286103'
+  'legacy-catalog:corvus-belli/infinity/general/infinity-aftermath-limited-edition': '288003'
+  'legacy-catalog:corvus-belli/infinity/general/infinity-endsong': '288303'
+  'legacy-catalog:corvus-belli/infinity/general/outrage': '289303'
   # --- THE LAST SIX FUSED RECORDS (2026-08-27) -------------------------------------------------
   # Five are one shape: `legacy-catalog` carries ANOTHER code's barcode, and because a second
   # source asserts that barcode under its real code, the wrong value wins its own code's vote and
@@ -3039,6 +3079,10 @@ reassignCodes:
 # is weaker evidence than breadth (independent sellers in different countries), because one source
 # can produce structure by itself.
 preferEans:
+  # Corvus Belli's N5 books: the number Goblin Gaming and Game Nerdz state for the English book. Radaddel
+  # states the next one under the same title, and that stays beside it (2026-12-25).
+  corvus-belli/287603: '8436607716082'
+  corvus-belli/287703: '8436607712039'
   # --- WHAT THE MAKER PRINTS NOW (2026-12-23) ---------------------------------------------------
   # The Army Painter's first cans had a number from the block every shop may use for itself, with the
   # article number inside (`2530151111112` and `2540101130117` are CP3015 and CP3011); the cans that
