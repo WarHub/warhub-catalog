@@ -1,35 +1,92 @@
 manufacturer: micro-art-studio
 reason: >-
-  MICRO ART STUDIO'S BUILDINGS ARE ONE RANGE: pre-painted HDF, first for Bolt Action, licensed by
-  Warlord, and numbered `H00xxx`. 60 of them are already `terrain` from
-  the store's own shelf; the 9 left are the rows that shelf types under the GAME (`Bolt Action`)
-  rather than the format, and they are `Pre-Painted WW2 Ruin 1/2/3`, `Winter Ruin 1/2/3`,
-  `Normandy Ruined Large House 1/2` and `Normandy Stable with Dovecote`.
+  Micro Art Studio's own number says what a thing is, by its letter: `B` resin bases, `D` Discworld
+  miniatures, `H` cut and printed HDF, `P` acrylic tokens and gauges, `T` resin scenery, `W` Wolsung, `XX`
+  bundles. Two parts of the HDF are bases: `H05xxx` toppers and `H1xxxx`, `H2xxxx` plain ones. Read off the
+  1,580 products of its shop on 2026-12-25.
 
 
-  THE FIVE DIGITS ARE LOAD-BEARING, not decoration. Sarissa Precision numbers its Waterloo
-  buildings `H003`-`H008` on the same letter -- La Belle Alliance, Hougoumont, La Haye Sainte --
-  and keying on `H` alone would hand one company's range to the other.
+  THE FIVE DIGITS ARE LOAD-BEARING, not decoration. Sarissa Precision numbers its Waterloo buildings
+  `H003`-`H008` on the same letter, and keying on `H` alone would hand one company's range to the other.
 clauses:
-  # WHICH SETTING, by the name: the range opened with Normandy, and since then it has taken in a town for Infinity,
-  # American Civil War houses in Warlord's Epic scale and fantasy cottages, which belong to no one's setting. A
-  # period building is placed by setting and not by game: one sold for Bolt Action is just as much a Konflikt '47 one.
+  # WHICH SETTING, by the name. A period building is placed by setting and not by game: one sold for Bolt
+  # Action is just as much a Konflikt '47 one.
   - nameMatches: '\bWW(2|II)\b'
     settings: [world-war-two]
   - nameMatches: '\bEPIC BATTLES SCALE\b'
     settings: [horse-and-musket]
   - nameMatches: '\bTIANYU\b'
     settings: [infinity-universe]
-  - codeMatches: '^H\d{5}$'
+  - codeMatches: '^(D|XD)\d{5}$|^DX\d{4}$'
+    settings: [discworld]
+
+  - codeMatches: '^W\d{5}$'
+    gameSystems: [wolsung]
+  - nameMatches: '\bWolsung\b|^Ven Rier Agents\b'
+    gameSystems: [wolsung]
+  - codeMatches: '^(PCP|PTT|T[BCM][GO]\d)|^T000(57|61|67|88|91)$|^T00(103|108)$'
+    gameSystems: [infinity]
+    note: command panels, tournament trays and markers for Infinity, and the scenery on the shop's Infinity shelf
+  - nameMatches: '\bINFINITY\b|^\d{3}( -)? (N5|OLDSCHOOL) |^N5 |^ITS '
+    gameSystems: [infinity]
+  - nameMatches: '^SWL '
+    gameSystems: [star-wars-legion]
+  - nameMatches: '\bKILL TEAM\b|\bKT\b'
+    gameSystems: [kill-team]
+  - nameMatches: '\bWARHAMMER 40K\b'
+    gameSystems: [warhammer-40k]
+  - nameMatches: '^AoS '
+    gameSystems: [age-of-sigmar]
+  - nameMatches: '^WARCROW\b'
+    gameSystems: [warcrow]
+  - generic: true
+    nameMatches: '^(AL MEDINAT|DAEDALUS|DELOS STATION|DISTRICT 5|FANTASY|KOKKYO|PRECINCT|TAUCETI|TRAFFIC JAM)\b'
+    note: scenery lines for any science-fiction or fantasy game
+  - generic: true
+    codeMatches: '^T0\d{4}$'
+  - generic: true
+    nameMatches: '^(GAUGE|MOVE TEMPLATE)\b|^\d" CONTROL WIDGETS\b|^OBJECTIVE "CRITICAL" MARKERS 40MM 1-6\b'
+
+  # Clubs of Wolsung.
+  - faction: alven-yard
+    nameMatches: '^Alven Yard\b'
+  - faction: ash-and-oak
+    nameMatches: '^Ash and Oak\b'
+  - faction: inventors
+    nameMatches: '^Inventors\b'
+  - faction: scylla
+    nameMatches: '^(The )?Scylla\b'
+  - faction: triad-of-the-lotus-dragon
+    nameMatches: '^Triad of Lotus Dragon\b'
+  - faction: ven-rier-agents
+    nameMatches: '^Ven Rier Agents\b'
+
+  - nameMatches: '\bRULEBOOK\b|\bEXPANSION BOOK\b'
+    category: book
+  - codeMatches: '^W40000$'
+    category: game-accessory
+    note: playing cards
+  - codeMatches: '^(W|D|XD)\d{5}$|^DX\d{4}$'
+    category: miniatures
+  - codeMatches: '^B\d{5}$|^HHEX|^H(05|1\d|2\d)\d{3}$'
+    category: hobby-auxiliary
+    role: basing
+  - nameMatches: '\bSIGNS PREPAINTED\b'
     category: terrain
-    note: 9 undecided; control 60, 100%
+  - codeMatches: '^P|^T[BCM][GO]\d'
+    category: game-accessory
+  - codeMatches: '^H?XX\d'
+    category: terrain
+    packaging: bundle
+  - codeMatches: '^[HT]\d{5}$'
+    category: terrain
 
   - nameMatches: '\btokens?\b|\bhull point\b'
     category: game-accessory
-    gameSystems: [infinity]
     note: acrylic tokens and counters for Infinity
-  - nameMatches: '\bPREPAINTED\b'
+  - nameMatches: '\bPREPAINTED\b.*\bBUNDLE\b|\bBUNDLE\b.*\bPREPAINTED\b'
     category: terrain
-    note: the Imperial II sets of ready-painted scenery
-  - nameMatches: '\bINFINITY\b'
-    gameSystems: [infinity]
+    packaging: bundle
+  - nameMatches: '\bPREPAINTED\b|\bCITYSCAPE BUNDLE\b'
+    category: terrain
+    note: ready-painted scenery without a number

@@ -2472,6 +2472,15 @@ bundles:
   warlord-games/BAGWDESERTRATS: warlord-games/402610008
 
 # =================================================================================================
+# Listings whose number is not theirs, or cannot be told to be (Matches.rejectCodes). Each publishes
+# without a code, under its name.
+rejectCodes:
+  # Micro Art Studio's shop gives xx0065 to its Fantasy Town bundle and to its 15 mm Cityscape bundle, and
+  # neither page prints a number (2026-12-25).
+  - mfr-microart:2518
+  - mfr-microart:2526
+
+# =================================================================================================
 # `{alias entity id: canonical entity id}` -- ONE PRODUCT, TWO OF THE MAKER'S OWN CODES, ONE
 # BARCODE. See resolve/join.py::Matches.codeAliases. The canonical id is the code the maker's live
 # store uses, except where noted; the alias publishes in `additionalCodes`.

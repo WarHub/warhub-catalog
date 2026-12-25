@@ -509,7 +509,8 @@ def resolve_catalog(paths: DataPaths) -> dict[str, list[CanonicalProduct]]:
             continue
         suffix = entity.split("/", 1)[1]
         member_codes = {
-            m.key: listed_code(m.source_id, m.manufacturer, m.sku, taxonomy, sku_ids)
+            m.key: (m.key not in matches.rejectCodes or None)
+            and listed_code(m.source_id, m.manufacturer, m.sku, taxonomy, sku_ids)
             or joined.hint_codes.get(m.key)
             for m in members
         }

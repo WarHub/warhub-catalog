@@ -19,7 +19,7 @@ import yaml
 from warhub_acquisition.models.catalog import Overrides, SetRefs
 from warhub_acquisition.models.descriptor import load_descriptors
 from warhub_acquisition.resolve import crossover, layout
-from warhub_acquisition.resolve.join import Matches, listed_code
+from warhub_acquisition.resolve.join import Matches, listed_code, stated_code
 from warhub_acquisition.resolve.resolver import DataPaths
 from warhub_acquisition.taxonomy import Settings, Taxonomy, load_labels
 from warhub_acquisition.yamlio import read_yaml
@@ -136,9 +136,15 @@ def test_every_game_system_is_placed_in_a_setting_or_declared_settingless() -> N
         assert bool(entry.get("setting")) != bool(entry.get("settingless")), (
             f"{entry['slug']}: name a `setting` or declare `settingless: true`, exactly one"
         )
-    referenced = set(settings.of_game.values())
-    unused = set(settings.labels) - referenced
-    assert not unused, f"settings.yaml declares {sorted(unused)}, which no game system belongs to"
+    # A setting may have products and no game: figures of Discworld belong to none. A rule table names it then.
+    by_rule = {
+        setting
+        for table in (paths.taxonomy / "category-rules").glob("*.yaml")
+        for clause in yaml.safe_load(table.read_text(encoding="utf-8")).get("clauses") or []
+        for setting in clause.get("settings") or []
+    }
+    unused = set(settings.labels) - set(settings.of_game.values()) - by_rule
+    assert not unused, f"settings.yaml declares {sorted(unused)}, which no game system belongs to and no rule names"
 
 
 def test_repo_source_descriptors_validate() -> None:
@@ -1548,10 +1554,9 @@ def test_no_backfilled_barcode_survives_that_its_own_source_and_the_maker_both_c
     sku_ids = {source_id: descriptor.skuIsListingId for source_id, descriptor in descriptors.items()}
 
     def effective_code(observation: dict) -> str | None:
-        # Same precedence as resolve/join.py: a hand reassignment wins over the parsed sku.
-        return matches.reassignCodes.get(observation["key"]) or listed_code(
-            observation["key"].split(":", 1)[0], observation.get("manufacturer"),
-            observation.get("sku"), taxonomy, sku_ids,
+        return stated_code(
+            observation["key"], observation["key"].split(":", 1)[0], observation.get("manufacturer"),
+            observation.get("sku"), taxonomy, matches, sku_ids,
         )
 
     def coded_eans(source_id: str) -> dict[tuple[str, str], set[str]]:
@@ -1765,7 +1770,7 @@ def test_the_fused_entity_tripwire_is_not_vacuous() -> None:
 
     It pins that the machinery still reaches real rows -- the makers' code-to-barcode maps are
     populated, non-manufacturer rows carry codes those maps know, and the committed adjudications
-    in `rejectEans`/`reassignCodes` name rows that exist.
+    in `rejectEans`, `reassignCodes` and `rejectCodes` name rows that exist.
     """
     paths = _require_repo_data()
     if not paths.evidence_products.exists():
@@ -1783,7 +1788,7 @@ def test_the_fused_entity_tripwire_is_not_vacuous() -> None:
     assert maker_pairs > 5000, f"only {maker_pairs} maker code+barcode pairs; the map is not loading"
     matches = Matches.model_validate(read_yaml(paths.matches))
     known = {o["key"] for sid in descriptors for o in _observations(paths, sid)}
-    dangling = sorted((set(matches.rejectEans) | set(matches.reassignCodes)) - known)
+    dangling = sorted((set(matches.rejectEans) | set(matches.reassignCodes) | set(matches.rejectCodes)) - known)
     assert not dangling, f"adjudication names observations that do not exist: {dangling}"
 
 
