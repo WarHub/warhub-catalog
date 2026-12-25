@@ -1,0 +1,18 @@
+id: mfr-copplestone
+kind: manufacturer
+makes: [copplestone-castings]
+strategy: north-star
+baseUrl: https://www.copplestonecastings.co.uk
+scope:
+  # Run by North Star on the same software. Any page has the menu, and every shelf is a range of Copplestone Castings.
+  shelf: /
+  shelves: ranges
+politeness:
+  rps: 0.5
+contract:
+  # 356 on 2026-12-25.
+  minCount: 300
+  maxDropPct: 30
+  requiredFieldRates:
+    name: 1.0
+    sku: 1.0

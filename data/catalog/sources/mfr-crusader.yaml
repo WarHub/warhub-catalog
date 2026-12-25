@@ -1,0 +1,22 @@
+id: mfr-crusader
+kind: manufacturer
+makes: [crusader-miniatures]
+# A full stop after a name.
+titleAdds: ['(?<!\.[A-Z])\.']
+strategy: north-star
+baseUrl: https://www.crusaderminiatures.com
+scope:
+  # Run by North Star on the same software. Any page has the menu, and every shelf is a range of Crusader Miniatures.
+  shelf: /
+  shelves: ranges
+# A paper flag numbered `FoW-WW2J01`, unlike every other product here: another maker's, whom no page names.
+excludeKeys: ['1209']
+politeness:
+  rps: 0.5
+contract:
+  # 721 on 2026-12-25.
+  minCount: 610
+  maxDropPct: 30
+  requiredFieldRates:
+    name: 1.0
+    sku: 1.0

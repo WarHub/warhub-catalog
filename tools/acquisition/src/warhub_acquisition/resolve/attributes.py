@@ -469,6 +469,8 @@ def _names_a_game_system(name: str, system_labels: dict[str, str]) -> bool:
     to `game-systems.yaml` is recognised here the same day.
     """
     text = (name or "").lower()
-    if not any(label.lower() in text for label in system_labels.values() if len(label) > 3):
+    # A label is found as words of the name: `Square Bases` does not name the game Quar.
+    labels = (re.escape(label.lower()) for label in system_labels.values() if len(label) > 3)
+    if not any(re.search(rf"(?<!\w){label}(?!\w)", text) for label in labels):
         return False
     return _COLOUR_RECORD.search(text) is None

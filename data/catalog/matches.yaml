@@ -28,6 +28,24 @@
 # change, an edition-content change, or a premium/limited-variant line make them DISTINCT products
 # with no lineage at all.
 joins:
+  # Renedra's sprues, which Radaddel sells without a number: its German name, size and count are those of
+  # North Star's row (2026-12-25).
+  'ret-radaddel:100-mm-x-50-mm-flache-bases-4stuck': renedra/BASE15
+  'ret-radaddel:20mm-x-20mm-flache-bases-40-stuck': renedra/BASE4
+  'ret-radaddel:20-mm-runde-bases-flach-64-stuck': renedra/BASE14
+  'ret-radaddel:25-mm-x-25-mm-flache-bases-30-stuck': renedra/BASE13
+  'ret-radaddel:25mm-runde-bases-flach-50-stuck': renedra/BASE7
+  'ret-radaddel:30-mm-runde-bases-flach-32': renedra/BASE10
+  'ret-radaddel:50mm-runde-bases-flach-8-stuck': renedra/BASE12
+  'ret-radaddel:bar-fencing': renedra/BARFENCE
+  'ret-radaddel:breached-wall': renedra/RNBREACH
+  'ret-radaddel:fasser': renedra/BARRELS
+  'ret-radaddel:gabion-set': renedra/GABIONS
+  'ret-radaddel:grabsteine': renedra/GRAVES
+  'ret-radaddel:lattenzaun': renedra/PICKETFENCE
+  'ret-radaddel:palisade': renedra/PALFENCE
+  'ret-radaddel:sandsacke': renedra/SANDBAG
+  'mfr-warlord-store:bohemian-knights': north-star-military-figures/NSHWP001
   # GW has sold three sets of dice as ORKS DICE. This listing names none of them; its picture is GW's own
   # file 99220103009_OrksDice02.jpg, uploaded for the wave of August 2026 (2026-12-23).
   'ret-tistaminis:warhammer-40000-orks-dice-pre-order': games-workshop/99220103009
@@ -184,6 +202,13 @@ joins:
 #
 # NOT USED AS EVIDENCE: any of these records' own url slugs or image filenames.
 reassignManufacturer:
+  # Goods another maker's shelf or a general vendor word hides at a shop.
+  'ret-tistaminis:dead-mans-hand-us-cavalry': great-escape-games
+  'ret-tistaminis:gangs-of-rome-two-player-starter-set-2nd-edition': footsore-miniatures
+  'ret-tistaminis:chronicles-of-midgard': too-fat-lardies
+  'ret-tistaminis:crusader-miniatures-acw-infantry-in-shirt-and-kepi-marching': crusader-miniatures
+  'legacy-catalog:warlord-games/hail-caesar/general/dark-ages-norman-knights-plastic-boxed-set': conquest-games
+  'mfr-warlord-store:dark-ages-norman-knights-plastic-boxed-set': conquest-games
   # Osprey's rulebooks, which Warlord's store resells under North Star's numbers (codeAliases has the ISBNs).
   'legacy-catalog:warlord-games/bolt-action/general/frostgrave-in-to-the-breeding-pits': osprey-games
   'legacy-catalog:warlord-games/bolt-action/general/frostgrave-forgotten-pacts': osprey-games
@@ -2532,6 +2557,175 @@ codeAliases:
   osprey-games/BP1725: osprey-games/9781472833044
   osprey-games/BP1732: osprey-games/9781472834683
   osprey-games/OSPSGV001: osprey-games/9781472837509
+  # North Star's number of an Osprey title (BP a book, OGBOX a box) and its ISBN, by the title (2026-12-25).
+  osprey-games/BP1357: osprey-games/9781849086820
+  osprey-games/BP1358: osprey-games/9781849086806
+  osprey-games/BP1378: osprey-games/9781780968469
+  osprey-games/BP1391: osprey-games/9781780968490
+  osprey-games/BP1396: osprey-games/9781782006381
+  osprey-games/BP1416: osprey-games/9781472801401
+  osprey-games/BP1474: osprey-games/9781472807700
+  osprey-games/BP1480: osprey-games/9781472815538
+  osprey-games/BP1492: osprey-games/9781472814098
+  osprey-games/BP1493: osprey-games/9781472807816
+  osprey-games/BP1496: osprey-games/9781472808097
+  osprey-games/BP1500: osprey-games/9781472810748
+  osprey-games/BP1528: osprey-games/9781472814180
+  osprey-games/BP1534: osprey-games/9781472815002
+  osprey-games/BP1539: osprey-games/9781472815132
+  osprey-games/BP1551: osprey-games/9781472810779
+  osprey-games/BP1555: osprey-games/9781472810809
+  osprey-games/BP1559: osprey-games/9781472817310
+  osprey-games/BP1586: osprey-games/9781472817778
+  osprey-games/BP1596: osprey-games/9781472817341
+  osprey-games/BP1609: osprey-games/9781472826534
+  osprey-games/BP1610: osprey-games/9781472823922
+  osprey-games/BP1617: osprey-games/9781472824127
+  osprey-games/BP1628: osprey-games/9781472823960
+  osprey-games/BP1635: osprey-games/9781472824011
+  osprey-games/BP1637: osprey-games/9781472826695
+  osprey-games/BP1640: osprey-games/9781472826572
+  osprey-games/BP1648: osprey-games/9781472832665
+  osprey-games/BP1667: osprey-games/9781472830227
+  osprey-games/BP1669: osprey-games/9781472824059
+  osprey-games/BP1679: osprey-games/9781472832610
+  osprey-games/BP1687: osprey-games/9781472832795
+  osprey-games/BP1692: osprey-games/9781472838834
+  osprey-games/BP1697: osprey-games/9781472838841
+  osprey-games/BP1698: osprey-games/9781472834591
+  osprey-games/BP1709: osprey-games/9781472834775
+  osprey-games/BP1715: osprey-games/9781472835697
+  osprey-games/BP1732SE: osprey-games/9781472874351
+  osprey-games/BP1741: osprey-games/9781472837745
+  osprey-games/BP1742: osprey-games/9781472838858
+  osprey-games/BP1743: osprey-games/9781472839367
+  osprey-games/BP1745: osprey-games/9781472840950
+  osprey-games/BP1748: osprey-games/9781472835659
+  osprey-games/BP1749: osprey-games/9781472837424
+  osprey-games/BP1756: osprey-games/9781472837509
+  osprey-games/BP1780: osprey-games/9781472843654
+  osprey-games/BP1786: osprey-games/9781472844835
+  osprey-games/BP1787: osprey-games/9781472843692
+  osprey-games/BP1791: osprey-games/9781472844859
+  osprey-games/BP1801: osprey-games/9781472847607
+  osprey-games/BP1805: osprey-games/9781472844910
+  osprey-games/BP1806: osprey-games/9781472841599
+  osprey-games/BP1815: osprey-games/9781472847720
+  osprey-games/BP1819: osprey-games/9781472852618
+  osprey-games/BP1821: osprey-games/9781472844965
+  osprey-games/BP1822: osprey-games/9781472852250
+  osprey-games/BP1827: osprey-games/9781472849670
+  osprey-games/BP1828: osprey-games/9781472852205
+  osprey-games/BP1832: osprey-games/9781472852366
+  osprey-games/BP1834: osprey-games/9781472847652
+  osprey-games/BP1835: osprey-games/9781472849632
+  osprey-games/BP1839: osprey-games/9781472849526
+  osprey-games/BP1840: osprey-games/9781472852632
+  osprey-games/BP1852: osprey-games/9781472858788
+  osprey-games/BP1853: osprey-games/9781472858153
+  osprey-games/BP1855: osprey-games/9781472854261
+  osprey-games/BP1859: osprey-games/9781472856258
+  osprey-games/BP1860: osprey-games/9781472856203
+  osprey-games/BP1861: osprey-games/9781472860002
+  osprey-games/BP1863: osprey-games/9781472858870
+  osprey-games/BP1866: osprey-games/9781472858993
+  osprey-games/BP1867: osprey-games/9781472855886
+  osprey-games/BP1870: osprey-games/9781472858412
+  osprey-games/BP1871: osprey-games/9781472849588
+  osprey-games/BP1874: osprey-games/9781472858177
+  osprey-games/BP1875: osprey-games/9781472860040
+  osprey-games/BP1879: osprey-games/9781472858863
+  osprey-games/BP1884: osprey-games/9781472856159
+  osprey-games/BP1891: osprey-games/9781472856104
+  osprey-games/BP1892: osprey-games/9781472866233
+  osprey-games/BP1893: osprey-games/9781472858399
+  osprey-games/BP1894: osprey-games/9781472865861
+  osprey-games/BP1898: osprey-games/9781472864666
+  osprey-games/BP1900: osprey-games/9781472869104
+  osprey-games/BP1901: osprey-games/9781472869173
+  osprey-games/BP1903: osprey-games/9781472859976
+  osprey-games/BP1906: osprey-games/9781472869135
+  osprey-games/BP1908: osprey-games/9781472866448
+  osprey-games/BP1909: osprey-games/9781472868640
+  osprey-games/BP1911: osprey-games/9781472860149
+  osprey-games/BP1912: osprey-games/9781472869357
+  osprey-games/BP1922: osprey-games/9781472870223
+  osprey-games/BP1923: osprey-games/9781472867285
+  osprey-games/BP1924: osprey-games/9781472869029
+  osprey-games/BP1925: osprey-games/9781472869036
+  osprey-games/BP1933: osprey-games/9781472868244
+  osprey-games/BP1937: osprey-games/9781472864628
+  osprey-games/BP1945: osprey-games/9781472870292
+  osprey-games/BP1948: osprey-games/9781472875587
+  osprey-games/BP1949: osprey-games/9781472871756
+  osprey-games/OGBOX03: osprey-games/9781472815033
+  osprey-games/OGBOX05: osprey-games/9781472817730
+  osprey-games/OGBOX08: osprey-games/9781472823052
+  osprey-games/OGBOX09: osprey-games/9781472824165
+  osprey-games/OGBOX17: osprey-games/9781472830654
+  osprey-games/OGBOX18: osprey-games/9781472835529
+  osprey-games/OGBOX19: osprey-games/9781472826954
+  osprey-games/OGBOX26: osprey-games/9781472834706
+  osprey-games/OGBOX30: osprey-games/9781472837318
+  osprey-games/OGBOX31: osprey-games/9781472836601
+  osprey-games/OGBOX32: osprey-games/9781472842428
+  osprey-games/OGBOX33: osprey-games/9781472842411
+  osprey-games/OGBOX34: osprey-games/9781472844842
+  osprey-games/OGBOX36: osprey-games/9781472850300
+  osprey-games/OGBOX37: osprey-games/9781472850072
+  osprey-games/OGBOX38: osprey-games/9781472853967
+  osprey-games/OGBOX39: osprey-games/9781472852670
+  osprey-games/OGBOX40: osprey-games/9781472855510
+  osprey-games/OGBOX41: osprey-games/9781472859860
+  osprey-games/OGBOX43: osprey-games/9781472858368
+  osprey-games/OGBOX44: osprey-games/9781472862846
+  osprey-games/OGBOX45: osprey-games/9781472858740
+  osprey-games/OGBOX46: osprey-games/9781472861894
+  osprey-games/OGBOX47: osprey-games/9781472867353
+  osprey-games/OGBOX48: osprey-games/9781472867186
+  osprey-games/OGBOX51: osprey-games/9781472869791
+  osprey-games/OGBOX52: osprey-games/9781472860071
+  osprey-games/OGBOX53: osprey-games/9781472870803
+  osprey-games/OGBOX54: osprey-games/9781472869883
+  osprey-games/OGBOX55: osprey-games/9781472871763
+  osprey-games/OGBOX56: osprey-games/9781472872111
+  osprey-games/OGBOX57: osprey-games/9781472871015
+  osprey-games/OGBOX58: osprey-games/9781472873774
+  osprey-games/SGVSH: osprey-games/9781472856180
+  # The same for three of Warlord's books.
+  warlord-games/BP1653: warlord-games/309910019
+  warlord-games/BP1877: warlord-games/481010001
+  warlord-games/BP1899: warlord-games/401013001
+  # Renedra's own numbers, which North Star's shop uses, and the ones Warlord's store made up.
+  renedra/REN-100X50: renedra/BASE15
+  renedra/REN-20X20: renedra/BASE4
+  renedra/REN-40X40: renedra/BASE5
+  renedra/REN-BARN: renedra/RAMBARN
+  renedra/REN-CHURCH: renedra/RENAC
+  renedra/REN-CROSSRAIL1-GRY: renedra/XFENCESTONE
+  renedra/REN-FENCES: renedra/FENCES
+  renedra/REN-GAB: renedra/GABIONS
+  renedra/REN-PALISADE: renedra/PALFENCE
+  renedra/REN-PB: renedra/PONTOON
+  renedra/REN-RAILG: renedra/RNRAILING
+  renedra/REN-SAXTENT: renedra/SAXTENT
+  renedra/REN-TER-05: renedra/GRAVES
+  renedra/REN-WAT2: renedra/WATFENCE
+  renedra/RENRH: renedra/RAMHSE
+  renedra/RN23021050: renedra/BASE21
+  renedra/RN40DIA: renedra/BASE9
+  renedra/RNMB: renedra/MUDBH
+  # Numbers of the same boxes in two shops.
+  tabletop-workshop/28MEDCHAP: tabletop-workshop/28MEDCHAPEL
+  tabletop-workshop/28MEDCOTT: tabletop-workshop/28MEDCOTTAGE
+  tabletop-workshop/28MEDMERC: tabletop-workshop/28MEDMERCHANT
+  tabletop-workshop/28MEDSTBL: tabletop-workshop/28MEDSTABLE
+  gripping-beast/GBP002: gripping-beast/GBP02
+  conquest-games/CONQUEST1: conquest-games/CGME001
+  gamers-grass/GGSB-ALI: gamers-grass/GGSB-A
+  gamers-grass/GGSB-DRY: gamers-grass/GGSB-D
+  gamers-grass/GGSB-GRE: gamers-grass/GGSB-G
+  gamers-grass/GGBB-SC: gamers-grass/GGBB-SG
   # Radaddel's "AdeptiCon Spray Team - 6 Paints (6x22ml)" is the maker's "AdeptiCon Paint Set", the box
   # of S37-S42, by the number it has among the Signature Series sets.
   monument-hobbies/MPA-SET-S07: monument-hobbies/MPA-SET-ACON

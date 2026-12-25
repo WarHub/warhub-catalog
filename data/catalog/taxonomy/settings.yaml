@@ -27,8 +27,9 @@
 # Civil War and the Anglo-Zulu War; Hail Caesar runs from 3000 BC to the early 13th century. Split
 # the periods finer and those games, plus Epic Black Powder, Black Seas and SPQR, all become
 # multi-setting for no gain -- Napoleonic, ACW and Punic are product-level facets, not universes.
-# The four are Ancient and Medieval (to c. 1500), Pike and Shot (c. 1500-1700), Horse and Musket
-# (1700-1900) and the Second World War.
+# They are Ancient and Medieval (to c. 1500), Pike and Shot (c. 1500-1700), Horse and Musket
+# (1700-1900), the First World War, Interwar and Pulp (1919-1939) and the Second World War. "Pulp" is
+# in the fifth because its makers sell adventurers, gangsters and the wars of those years as one range.
 #
 # ONE SETTING PER GAME, and it is a scalar because no game in the taxonomy is played in two
 # universes. The two near-exceptions are Bolt Action and Blood Red Skies, whose Korea supplements
@@ -50,6 +51,8 @@ settings:
     label: Ancient and Medieval
   - slug: antares
     label: Antares
+  - slug: arcworlde
+    label: ArcWorlde
   - slug: carnevale
     label: Carnevale
   - slug: commander-universe
@@ -64,12 +67,18 @@ settings:
     label: Eä
   - slug: erehwon
     label: Erehwon
+  - slug: first-world-war
+    label: First World War
+  - slug: forgotten-world
+    label: Forgotten World
   - slug: frostgrave
     label: Frostgrave
   - slug: gaslands
     label: Gaslands
   - slug: godtear
     label: Godtear
+  - slug: grimdark-future
+    label: Grimdark Future
   - slug: guild-ball
     label: Guild Ball
   - slug: hairfoot-jousting
@@ -84,6 +93,8 @@ settings:
     label: Horse and Musket
   - slug: infinity-universe
     label: Infinity Universe
+  - slug: interwar
+    label: Interwar and Pulp
   - slug: iron-kingdoms
     label: Iron Kingdoms
   - slug: judge-dredd
@@ -96,6 +107,8 @@ settings:
     label: Malifaux
   - slug: marvel
     label: Marvel
+  - slug: masters-of-the-universe
+    label: Masters of the Universe
   - slug: middle-earth
     label: Middle-earth
   - slug: oathmark
@@ -110,8 +123,14 @@ settings:
     label: Pike and Shot
   - slug: project-z
     label: Project Z
+  - slug: quar
+    label: Quar
+  - slug: rangers-of-shadow-deep
+    label: Rangers of Shadow Deep
   - slug: ravaged-galaxy
     label: Ravaged Galaxy
+  - slug: relicblade
+    label: Relicblade
   - slug: relics
     label: Relics
   - slug: rogue-stars
@@ -126,10 +145,18 @@ settings:
     label: Space Swarm
   - slug: star-wars
     label: Star Wars
+  - slug: starcraft
+    label: StarCraft
   - slug: strontium-dog
     label: Strontium Dog
+  - slug: sun-rot
+    label: Sun Rot
   - slug: the-walking-dead
     label: The Walking Dead
+  - slug: traitors-toll
+    label: Traitor's Toll
+  - slug: trench-crusade
+    label: Trench Crusade
   - slug: undaunted-2200
     label: Undaunted 2200
   - slug: vagrantsong

@@ -74,8 +74,9 @@ manufacturers:
   - slug: mantic-games
     name: Mantic Games
     # `MGKWD22-1` and the ten digits of `7718010001` are both Mantic's own: 110 and 143 codes in its
-    # shop on 2026-12-23, each with one product behind it. `MGWO101-DEU` is a German edition.
-    codePattern: '[A-Z]{2,10}\d{2,6}[A-Z]*(-(\d{1,2}|DEU))?|\d{10}'
+    # shop on 2026-12-23, each with one product behind it. `MGWO101-DEU` is a German edition. `RH_` are the
+    # Jim Henson games of River Horse, which Mantic now publishes.
+    codePattern: '[A-Z]{2,10}\d{2,6}[A-Z]*(-(\d{1,2}|DEU))?|\d{10}|RH_[A-Z]{3}_\d{3}'
     # TWO RETAILER SPELLINGS OF MANTIC'S OWN `MG` PREFIX, both from `ret-gamenerdz` and neither
     # ever written by Mantic. Measured 2026-09-02: `MAN…` and `MGC…` appear on 0 of 1,993 rows from
     # manticgames.com and 0 of 1,463 legacy rows, and 92 + 20 times on gamenerdz -- `MANKWR407` is
@@ -253,15 +254,276 @@ manufacturers:
     # rows on this vendor carrying a 9-digit Warlord code (`409913015 US LCVP Landing Craft`) are
     # Warlord products Sarissa cut, and an all-digit code must not become a Sarissa identity.
     codePattern: '(?=[A-Z0-9_-]*[A-Z])[A-Z0-9][A-Z0-9_-]{2,}'
-    vendorNames: [Sarissa, 'Warlord Games/Sarrisa']
+    codeRewrite:
+      - match: '(G\d{3})/(\d\d)/(\d\d)'
+        replace: '\1-\2-\3'
+        reason: a deal of three kits, and an id holds no `/`
+      - match: 'SP-(G\d{3}B?)'
+        replace: '\1'
+        reason: North Star's prefix for a few of the maker's numbers
+    vendorNames: [Sarissa, 'Warlord Games/Sarrisa', Sarissa Precision]
   - slug: north-star-military-figures
     name: North Star Military Figures
-    # 97 products. Nottingham; makes and sells the plastic and metal ranges for three Osprey Games
-    # titles -- `FGV`/`FGAP` Frostgrave, `OAKP` Oathmark, `SGVP` Stargrave. OSPREY IS NOT THE
-    # MANUFACTURER: it publishes the rulebooks, North Star makes the figures, and a catalog that
-    # recorded the publisher would be wrong about every box.
-    codePattern: '[A-Z]{2,4}\d{2,4}'
+    # Nottingham; makes the figures for Osprey Games' titles (`FGV`/`FGA` Frostgrave, `OAK` Oathmark, `SGV`
+    # Stargrave, `TSB` The Silver Bayonet, `DRAC` Dracula's America) and for its own ranges of the wars of
+    # 1672 to 1936. OSPREY IS NOT THE MANUFACTURER: it publishes the rulebooks, North Star makes the figures,
+    # and a catalog that recorded the publisher would be wrong about every box.
+    #
+    # `BP` and four digits numbers a book of any publisher in North Star's shop, and other shops use it too.
+    codePattern: '[A-Z]{2,10}\d{1,4}[A-Z]{0,4}|BJC-(\d{4}|DEAL\d)|[A-Z]+-NS-\d|TLD-ZA|(FG|HJ|SG|TSB|MT|NSA|CELT|DOTRP|DANE|SANTA|OTSS|DICE|WOA)[A-Z]*'
+    codeRewrite:
+      - match: '([A-Z]+)\(NS\)(\d)'
+        replace: '\1-NS-\2'
+        reason: sheets of transfers, and an id holds no brackets
+      - match: 'F:GABASE(\d)'
+        replace: 'FGABASE\1'
+        reason: one row, among the shop's `FGA` numbers
+      - match: 'FW1010REGT\.'
+        replace: 'FW1010REGT'
+        reason: a full stop at the end of one number
     vendorNames: [Northstar, North Star Military Figures]
+  - slug: agema-miniatures
+    name: Agema Miniatures
+    # Hard-plastic Romans and Carthaginians in 28mm.
+    codePattern: 'AGM\d{2}'
+    vendorNames: [Agema Miniatures]
+  - slug: archon-studio
+    name: Archon Studio
+    # Polish. Dungeons & Lasers (`DNL`), Rampart (`RAM`), Masters of the Universe: Battleground (`MOTU`) and the
+    # StarCraft tabletop game (`SCMG`).
+    codePattern: '(DND|DNL|MOTU|RAM|SCMG|WOLF|WOT)\d{4}|BP\d{4}'
+    vendorNames: [Archon Studio, Archon Studios]
+  - slug: artorus-games
+    name: Artorus Games
+    # Publishes Soldiers of Napoleon.
+    codePattern: 'BP\d{4}'
+    vendorNames: [Artorus Games]
+  - slug: bad-squiddo-games
+    name: Bad Squiddo Games
+    # British, 28mm women of history and fantasy, in metal.
+    codePattern: '(BFM|BFMSET|CMP|FAF|FZ|GG|GGSET|HF|LLF|OZO|RIK|VLF|WCD)\d{2,3}B?|BS-MLS\d{3}B?|FZGR\d'
+    vendorNames: [Bad Squiddo Games]
+  - slug: conquest-games
+    name: Conquest Games
+    # Plastic Normans in 28mm.
+    codePattern: 'CGM[A-Z]\d{3}|CONQUEST\d'
+    vendorNames: [Conquest Games]
+  - slug: crucible-crush
+    name: Crucible Crush
+    # Flint and Feather, a game of the Iroquois in 28mm metal.
+    codePattern: 'CC-\d{5}|FFDEAL|BP\d{4}'
+    codeRewrite:
+      - match: 'F&FDEAL'
+        replace: 'FFDEAL'
+        reason: an id holds no `&`
+    vendorNames: [Crucible Crush]
+  - slug: artizan-designs
+    name: Artizan Designs
+    # British, 28mm metals by Mike Owen: the Second World War, Thrilling Tales, Vikings, Landsknechts.
+    codePattern: '[A-Z]{3,4}\d{1,4}[A-Z]{0,2}|AD-[A-Z]{0,4}\d{1,2}'
+    vendorNames: [Artizan Designs]
+  - slug: copplestone-castings
+    name: Copplestone Castings
+    # British, metals by Mark Copplestone: Back of Beyond, Darkest Africa, Future Wars, and fantasy in 10mm and 15mm.
+    codePattern: '[A-Z]{1,4}\d{1,3}|FWDEAL|ROGUE\d|MLS-[A-Z]{1,3}\d{1,2}'
+    vendorNames: [Copplestone Castings]
+  - slug: crusader-miniatures
+    name: Crusader Miniatures
+    # British, 28mm metals by Mark Sims: ancients, the Dark Ages, the wars of 1756 to 1945.
+    codePattern: '[A-Z]{2,4}\d{1,3}[A-Z]?|WW2U\d{2}'
+    vendorNames: [Crusader Miniatures]
+  - slug: dadi-e-piombo
+    name: 'Dadi & Piombo'
+    # Italian publisher of wargames rules and a magazine.
+    codePattern: 'BP\d{4}'
+    vendorNames: ['Dadi & Piombo']
+  - slug: emp-games
+    name: EMP Games
+    # 28mm metals of explorers, African animals (`EMP-AA`) and the Australian Light Horse (`ALH`).
+    codePattern: 'EMP-[A-Z]{2}\d{3}|ALH\d{3}'
+    vendorNames: [EMP Games]
+  - slug: epic-loot-box
+    name: Epic Loot Box
+    # Wooden trackers and counters.
+    codePattern: 'WT-[0-9A-Z]+'
+    vendorNames: [Epic Loot Box]
+  - slug: factory-fortress
+    name: Factory Fortress
+    # Publishes Trench Crusade.
+    codePattern: 'TC(PB|PM|NC)\d{4}(EN)?(-\d)?'
+    vendorNames: [Factory Fortress, Trench Crusade]
+  - slug: fireforge-games
+    name: Fireforge Games
+    # Italian, plastic and resin 28mm. `DV` Deus Vult, `FF` and `FFG` plastic boxes, `FW` Forgotten World, `SW`
+    # samurai; `-BS` is a set in resin.
+    codePattern: '(DV|FF|FW|SW)[A-Z]{0,4}-?\d{2,3}(-BS)?|CH-SW\d{2}|BP\d{4}'
+    vendorNames: [Fireforge Games]
+  - slug: footsore-miniatures
+    name: Footsore Miniatures
+    # British. Gangs of Rome (`GOR`) and Cry Havoc (`CRYH`).
+    codePattern: 'CRYH\d{2}-\d{3}|GOR\d{1,2}(-\d)?'
+    vendorNames: [Footsore Miniatures]
+  - slug: great-escape-games
+    name: Great Escape Games
+    # British. Dead Man's Hand (`DMH`), The Chicago Way (`TCW`), 1914, Clash of Empires.
+    codePattern: '1914-[A-Z]{3}\d{3}|(NFTN|CDMH|DMH[PR]?|FCT|TCW|BFB)\d{3}[A-Z]?|DMH-RH|TCW-2D|ROM\d{2}|GEG[A-Z]{3}\d{3}S?|BP\d{4}'
+    codeRewrite:
+      - match: 'TCW/2D'
+        replace: 'TCW-2D'
+        reason: an id holds no `/`
+    vendorNames: [Great Escape Games]
+  - slug: great-war-miniatures
+    name: Great War Miniatures
+    # British, 28mm metals of the First World War, the Crimean War and Potemkin's wars. Russians `RUS01` are
+    # figures, `RUS001` flags. `WGB-GW` are its tanks.
+    codePattern: '(CBA|CRA|CB|CBC|FINIAL|BRC|FRC|RUS|CF|CWR|CR|CRC|POTRO|SWE|US|F|GWGUN|BL|B|G)\d{1,3}[A-Z]?|CBCCLB|WGB-GW-\d{3}'
+    vendorNames: [Great War Miniatures]
+  - slug: grey-for-now-games
+    name: Grey For Now Games
+    # British. 02 Hundred Hours, Test of Honour, Guards of Traitor's Toll.
+    codePattern: 'GFN-[0-9A-Z]+-\d{2}|SA-B029|TH01TOK'
+    vendorNames: [Grey For Now Games]
+  - slug: handiwork-games
+    name: Handiwork Games
+    # Scottish publisher of Jon Hodgson's backdrops for photographs.
+    codePattern: 'HNW\d{4}'
+    vendorNames: [Handiwork Games]
+  - slug: helion-and-company
+    name: 'Helion & Company'
+    # British publisher of military history. `HW` numbers its Helion Wargames.
+    codePattern: 'HW\d{2}'
+    vendorNames: ['Helion & Company']
+  - slug: history-and-games-lab
+    name: History and Games Lab
+    # Publishes books for Lion Rampant.
+    codePattern: 'BP\d{4}'
+    vendorNames: [History and Games Lab]
+  - slug: karwansaray-publishers
+    name: Karwansaray Publishers
+    # Dutch publisher of the magazine Wargames, Soldiers & Strategy.
+    codePattern: 'WSS\d{3}'
+    vendorNames: [Karwansaray Publishers, 'Wargames, Soldiers & Strategy']
+  - slug: krautcover
+    name: Krautcover
+    # German maker of basing materials and scenery.
+    codePattern: 'KCS-\d{5}'
+    vendorNames: [Krautcover]
+  - slug: mace-face-miniatures
+    name: Mace Face Miniatures
+    # Metals for wasteland cars (`MFMDZ`) and 15mm fantasy (`MFMH`).
+    codePattern: 'MFM(DZ|H)\d{2,3}'
+    vendorNames: [Mace Face Miniatures]
+  - slug: metal-king-studio
+    name: Metal King Studio
+    # Makes Relicblade.
+    codePattern: '[A-Z]{5,6}|BP\d{4}'
+    vendorNames: [Metal King Studio, Relicblade]
+  - slug: ministry-of-gentlemanly-warfare
+    name: The Ministry of Gentlemanly Warfare
+    # Publishes In Her Majesty's Name, Daisho and Blood Eagle.
+    codePattern: 'BP\d{4}'
+    vendorNames: [Ministry Gentlemanly Warfare]
+  - slug: modiphius
+    name: Modiphius
+    # British publisher of role-playing and solo games. `MUH` is its own number.
+    codePattern: 'MUH\d{4,7}|BP\d{4}'
+    vendorNames: [Modiphius, Modiphius Entertainment]
+  - slug: one-page-rules
+    name: One Page Rules
+    # Publishes Grimdark Future and its army boxes.
+    codePattern: 'OPR[A-Z]+\d[A-Z0-9]*'
+    vendorNames: [One Page Rules]
+  - slug: onyx-editions
+    name: Onyx Editions
+    # French publisher of Bataille Empire.
+    codePattern: 'BP\d{4}'
+    vendorNames: [Onyx Editions]
+  - slug: painting-war
+    name: Painting War
+    # Spanish series of painting guides.
+    codePattern: 'BP\d{4}'
+    vendorNames: [Painting War]
+  - slug: pazoot
+    name: Pazoot
+    # Publishes Battle Chronicle.
+    codePattern: 'BP\d{4}'
+    vendorNames: [Pazoot]
+  - slug: pulp-alley
+    name: Pulp Alley
+    # American skirmish game.
+    codePattern: 'PA-\d{3,4}'
+    vendorNames: [Pulp Alley]
+  - slug: pulp-figures
+    name: Pulp Figures
+    # Bob Murch's 28mm metals of the 1920s and 1930s. Three letters name the range; five digits number the
+    # Normans and Saxons of 1066.
+    codePattern: '[A-Z]{3}\d{2,3}|\d{5}|PULPDEAL'
+    vendorNames: [Pulp Figures]
+  - slug: second-escape-games
+    name: Second Escape Games
+    # Publishes No Easy Ground.
+    codePattern: 'NEG-[A-Z]+|BP-?\d{4}'
+    vendorNames: [Second Escape Games]
+  - slug: shieldwolf-miniatures
+    name: Shieldwolf Miniatures
+    # Greek, plastic fantasy regiments.
+    codePattern: '[A-Z]{1,3}-\d{1,3}'
+    vendorNames: [Shieldwolf Miniatures]
+  - slug: skirmish-campaigns
+    name: SkirmishCampaigns
+    # American publisher of Check Your 6!.
+    codePattern: 'BP\d{4}'
+    vendorNames: [SkirmishCampaigns]
+  - slug: smashbash
+    name: Smashbash
+    # American, makes Sun Rot.
+    codePattern: 'SRB?\d{2}'
+    vendorNames: [Smashbash, Smashbash Miniatures]
+  - slug: space-penguin-ink
+    name: Space Penguin Ink
+    # Publishes Forbidden Psalm.
+    codePattern: 'BP\d{4}'
+    vendorNames: [Space Penguin Ink]
+  - slug: spectre-miniatures
+    name: Spectre Miniatures
+    # British, publishes Spectre Operations.
+    codePattern: 'BP\d{4}'
+    vendorNames: [Spectre Miniatures]
+  - slug: studio-tomahawk
+    name: Studio Tomahawk
+    # French publisher of SAGA, Muskets & Tomahawks, V for Victory and Mars: Code Aurora.
+    codePattern: '(SAG|V4V)\d{3}|(SD|SRB|SPELL)\d{2}|MT(RT|SB|KB)CARD|MTTOKN|BP\d{4}F?'
+    vendorNames: [Studio Tomahawk]
+  - slug: the-league-of-augsburg
+    name: The League of Augsburg
+    # British publisher on the wars of 1660 to 1720.
+    codePattern: 'BP\d{4}'
+    vendorNames: [The League of Augsburg]
+  - slug: too-fat-lardies
+    name: TooFatLardies
+    # British publisher of Chain of Command, Sharp Practice and Midgard.
+    codePattern: 'BP\d{4}|MIDGARD\d|1850A'
+    vendorNames: [Too Fat Lardies, TooFatLardies]
+  - slug: victrix
+    name: Victrix
+    # British, hard-plastic 28mm (`VX`) and 12mm (`VG`).
+    codePattern: 'VX[A-Z]{0,2}\d{3,4}B?|V[GW]\d{4,5}|VXPINTSET|BP\d{4}'
+    vendorNames: [Victrix, Victrix Ltd., Victrix Limited]
+  - slug: wargames-atlantic
+    name: Wargames Atlantic
+    # Hard-plastic 28mm.
+    codePattern: 'WAA[A-Z]{2,4}\d{2,3}S?|MUSA\d{3}P|BWAT|OUTAT|BP\d{4}'
+    vendorNames: [Wargames Atlantic]
+  - slug: warp-miniatures
+    name: Warp Miniatures
+    # Welsh, makes ArcWorlde.
+    codePattern: 'ARCW-[A-Z]{3}-\d{3}|TWST-[A-Z]{3}-\d{3}|BP\d{4}'
+    vendorNames: [Warp Miniatures]
+  - slug: wiglaf-miniatures
+    name: Wiglaf Miniatures
+    # Early medieval Saxons and Welsh in 28mm metal.
+    codePattern: 'PEN\d{2}'
+    vendorNames: [Wiglaf Miniatures]
   - slug: osprey-games
     name: Osprey Games
     # Osprey Publishing's games: rulebooks, role-playing books, board and card games. The code is the ISBN, which
@@ -375,8 +637,8 @@ manufacturers:
     vendorNames: [Shaggy Dog, Shaggy Dog Publishing]
   - slug: tabletop-workshop
     name: Tabletop Workshop
-    # 6 products, `28MED*`: hard-plastic modular 28mm medieval buildings.
-    codePattern: '28[A-Z]{3,}'
+    # Hard-plastic buildings: `28MED*` medieval in 28mm, `TW15V*` and `TW20V*` villages in 15mm and 20mm.
+    codePattern: '2[08][A-Z]{3,}|TW(15|20)V\d{4}'
     vendorNames: [Tabletop Workshop]
   - slug: gamers-grass
     name: GamersGrass
@@ -401,8 +663,12 @@ manufacturers:
     # `WI4xx`: single print issues of the monthly magazine, which Warlord's store files under the
     # non-taxonomy product type `No Discount Codes`. A magazine issue is a `book` in this catalog's
     # vocabulary and belongs to no game system.
-    codePattern: 'WI\d{3}'
+    # `GIM` are the figures given with the magazine, `NMTB` and `BZ` Never Mind the Billhooks, `THG` Thalassa.
+    codePattern: 'WI\d{3}|GIM\d{3}|NMTB\d{3}|[BD]Z\d{2}|AT\d{3}|THG\d{3}(-ENG)?'
     codeRewrite:
+      - match: 'A&T(\d{3})'
+        replace: 'AT\1'
+        reason: Assassins and Templars, and an id holds no `&`
       - match: 'WGI(\d{3})'
         replace: 'WI\1'
         reason: tistaminis since issue 461, whose title gives the same number

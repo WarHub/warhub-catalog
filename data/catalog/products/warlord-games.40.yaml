@@ -249,7 +249,7 @@ products:
       - mfr-osprey:9781472836670
       - ret-goblingaming:korea-rules-supplement
   - id: warlord-games/401010014
-    name: 'Bolt Action: Combined Arms Campaign Game'
+    name: 'Bolt Action: Combined Arms'
     manufacturer: warlord-games
     productCode: '401010014'
     sku: '401010014'
@@ -257,17 +257,21 @@ products:
     eanConfidence: provisional
     gameSystems:
       - bolt-action
-    gameSystemsBasis: code
+    gameSystemsBasis: mapped
     settings:
       - world-war-two
     settingsBasis: derived
-    category: book
-    categoryBasis: code
-    status: discontinued
+    category: board-game
+    categoryBasis: mapped
+    status: current
+    availability: in_stock
     firstSeen: '2026-07-13'
-    url: https://web.archive.org/web/20250325163001/https://tistaminis.com/products/bolt-action-combined-arms-campaign-game-new
+    priceGbp: 53.0
+    url: https://www.northstarfigures.com/prod.php?prod=16529
+    imageUrl: https://www.northstarfigures.com/product-images/16529/lg/1.webp
     evidence:
       - arc-tistaminis:/products/bolt-action-combined-arms-campaign-game-new
+      - mfr-northstar:16529
   - id: warlord-games/401010015
     name: 'Bolt Action: Campaign: D-Day: British & Canadian Sectors'
     manufacturer: warlord-games
@@ -522,6 +526,7 @@ products:
     evidence:
       - legacy-catalog:warlord-games/bolt-action/british/bolt-action-third-edition-rulebook-with-francis-s-currey-special-miniature
       - legacy-catalog:warlord-games/bolt-action/general/bolt-action-3-mini-rulebook
+      - mfr-northstar:18495
       - mfr-osprey:9781472863799
       - mfr-warlord-store:bolt-action-3-mini-rulebook
       - mfr-warlord-store:bolt-action-third-edition-rulebook-includes-book-figure
@@ -644,6 +649,7 @@ products:
     url: https://www.ospreypublishing.com/uk/bolt-action-armies-of-great-britain-third-edition-9781472863911/
     imageUrl: https://res.cloudinary.com/bloomsbury-atlas/image/upload/w_360,c_scale,dpr_1.5/jackets/9781472863911.jpg
     evidence:
+      - mfr-northstar:19447
       - mfr-osprey:9781472863911
       - ret-goblingaming:armies-of-great-britain-3rd-edition-bolt-action
       - ret-radaddel:/armies-of-great-britain-third-edition-englisch
@@ -903,6 +909,8 @@ products:
     sku: '401013001'
     ean: '9781472863874'
     eanConfidence: confirmed
+    additionalCodes:
+      - BP1899
     gameSystems:
       - bolt-action
     gameSystemsBasis: mapped
@@ -920,6 +928,7 @@ products:
     url: https://www.ospreypublishing.com/uk/bolt-action-armies-of-the-united-states-third-edition-9781472863874/
     imageUrl: https://res.cloudinary.com/bloomsbury-atlas/image/upload/w_360,c_scale,dpr_1.5/jackets/9781472863874.jpg
     evidence:
+      - mfr-northstar:19118
       - mfr-osprey:9781472863874
       - ret-goblingaming:armies-of-the-united-states-book-bolt-action
       - ret-radaddel:/armies-of-the-united-states-third-edition-englisch
@@ -1417,6 +1426,7 @@ products:
       *Models supplied unassembled and unpainted.*
     evidence:
       - legacy-catalog:warlord-games/bolt-action/german/bolt-action-starter-set-band-of-brothers-third-edition
+      - mfr-northstar:19311
       - mfr-warlord-store:bolt-action-starter-set-band-of-brothers-third-edition
       - ret-goblingaming:band-of-brothers-two-player-starter-set-bolt-action
       - ret-radaddel:/bolt-action-band-of-brothers-starter-set-third-edition
@@ -10778,6 +10788,7 @@ products:
       *Models supplied unassembled and unpainted*
     evidence:
       - legacy-catalog:warlord-games/bolt-action/german/armies-of-germany-third-edition-with-josef-sepp-allerberger-special-figure
+      - mfr-northstar:18980
       - mfr-warlord-store:armies-of-germany-third-edition-with-josef-sepp-allerberger-special-figure
   - id: warlord-games/409912059
     name: Blitzkrieg Early War German Army
@@ -11094,6 +11105,7 @@ products:
     url: https://store.warlordgames.com/products/armies-of-the-commonwealth-with-havildar-umrao-singh-vc
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/files/409912601_ArmiesoftheCommonwealthwithHavildarSinghbookminiature01.jpg?v=1776943091
     evidence:
+      - mfr-northstar:20901
       - mfr-warlord-store:armies-of-the-commonwealth-with-havildar-umrao-singh-vc
   - id: warlord-games/409913001
     name: US Airborne 1000pt D-Day Invasion
@@ -11664,6 +11676,7 @@ products:
     url: https://store.warlordgames.com/products/armies-of-frances-and-marie-pierre-koenig-book-miniature
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/files/409915506_ArmiesofFrancewithMarie-PierreKoenigbookminiature01.jpg?v=1785414867
     evidence:
+      - mfr-northstar:21245
       - mfr-warlord-store:armies-of-frances-and-marie-pierre-koenig-book-miniature
   - id: warlord-games/409915801
     name: Armies of Italy with 'Desert Lightning' book miniature
@@ -11701,6 +11714,7 @@ products:
       *Models supplied unassembled and unpainted*
     evidence:
       - legacy-catalog:warlord-games/bolt-action/italian/armies-of-italy-with-desert-lightning-book-miniature
+      - mfr-northstar:20767
       - mfr-warlord-store:armies-of-italy-with-desert-lightning-book-miniature
   - id: warlord-games/409916006
     name: Armies of Imperial Japan with 'Into the Jungle' (Hiroo Onoda) book miniature
@@ -11739,6 +11753,7 @@ products:
       *Models supplied unassembled and unpainted*
     evidence:
       - legacy-catalog:warlord-games/bolt-action/japanese/armies-of-imperial-japan-with-into-the-jungle-hiroo-onoda-book-miniature
+      - mfr-northstar:19838
       - mfr-warlord-store:armies-of-imperial-japan-with-into-the-jungle-hiroo-onoda-book-miniature
       - ret-tistaminis:bolt-action-armies-of-imperial-japan-with-into-the-jungle-hiroo-onoda-book-miniature
   - id: warlord-games/409916006_EBOOK

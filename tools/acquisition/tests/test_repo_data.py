@@ -162,8 +162,9 @@ def test_repo_source_descriptors_validate() -> None:
 # barcode. `^test\b` spares it because "Testing" has no word boundary after "test"; also verified
 # to spare "Contest Winner" and "Latest Arrivals". Measured 2026-08-12 over all 22,543 published
 # products: these alternations flag exactly the three known store test entries and nothing else.
+# Test of Honour is a game of samurai skirmishes.
 _STORE_TEST_ARTIFACT = re.compile(
-    r"^test\b|\btest (product|item|sku|bundle)\b|^do not (buy|order|purchase)\b|^(dummy|placeholder)\b",
+    r"^test\b(?! of honour\b)|\btest (product|item|sku|bundle)\b|^do not (buy|order|purchase)\b|^(dummy|placeholder)\b",
     re.IGNORECASE,
 )
 # TTCombat's radio dish on Test Hill, an MDF kit with a barcode of its own (5060880914113) and a ruined twin.

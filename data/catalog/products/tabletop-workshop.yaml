@@ -1,5 +1,39 @@
 manufacturer: tabletop-workshop
 products:
+  - id: tabletop-workshop/20EXTFARMA
+    name: 1/72 scale Farm Animal Kit (2 frames per kit)
+    manufacturer: tabletop-workshop
+    productCode: 20EXTFARMA
+    sku: 20EXTFARMA
+    gameSystemsBasis: unknown
+    settingsBasis: unknown
+    category: miniatures
+    categoryBasis: mapped
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-25'
+    priceGbp: 14.99
+    url: https://www.northstarfigures.com/prod.php?prod=19346
+    imageUrl: https://www.northstarfigures.com/product-images/19346/lg/1.webp
+    evidence:
+      - mfr-northstar:19346
+  - id: tabletop-workshop/28EXTFARMA
+    name: 28mm Farm Animal Kit (2 frames per kit)
+    manufacturer: tabletop-workshop
+    productCode: 28EXTFARMA
+    sku: 28EXTFARMA
+    gameSystemsBasis: unknown
+    settingsBasis: unknown
+    category: miniatures
+    categoryBasis: mapped
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-25'
+    priceGbp: 15.0
+    url: https://www.northstarfigures.com/prod.php?prod=19202
+    imageUrl: https://www.northstarfigures.com/product-images/19202/lg/1.webp
+    evidence:
+      - mfr-northstar:19202
   - id: tabletop-workshop/28MEDBARN
     name: Barn
     manufacturer: tabletop-workshop
@@ -18,7 +52,7 @@ products:
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
-    priceGbp: 16.5
+    priceGbp: 18.0
     url: https://store.warlordgames.com/products/barn
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/Barn_1_5f6f645f-3504-48bc-a0ce-75964401fe8e.jpg?v=1575566041
     description: |-
@@ -27,14 +61,17 @@ products:
       *Note: Models supplied unassembled and unpainted*
     evidence:
       - legacy-catalog:warlord-games/bolt-action/general/barn
+      - mfr-northstar:14749
       - mfr-warlord-store:barn
-  - id: tabletop-workshop/28MEDCHAP
+  - id: tabletop-workshop/28MEDCHAPEL
     name: Medieval Chapel
     manufacturer: tabletop-workshop
-    productCode: 28MEDCHAP
-    sku: 28MEDCHAP
+    productCode: 28MEDCHAPEL
+    sku: 28MEDCHAPEL
     ean: '5573063263439'
     eanConfidence: confirmed
+    additionalCodes:
+      - 28MEDCHAP
     gameSystems:
       - hail-caesar
     faction: general
@@ -48,7 +85,7 @@ products:
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
-    priceGbp: 18.5
+    priceGbp: 21.0
     url: https://store.warlordgames.com/products/medieval-chapel
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/Medieval-Chapel-Box-Artwork.jpg?v=1575566007
     description: |-
@@ -57,12 +94,53 @@ products:
       *Note: Models supplied unassembled and unpainted*
     evidence:
       - legacy-catalog:warlord-games/bolt-action/general/medieval-chapel
+      - mfr-northstar:14752
       - mfr-warlord-store:medieval-chapel
-  - id: tabletop-workshop/28MEDCOTT
+  - id: tabletop-workshop/28MEDCONNECT
+    name: Castle Connector Set- Round Tower
+    manufacturer: tabletop-workshop
+    productCode: 28MEDCONNECT
+    sku: 28MEDCONNECT
+    gameSystemsBasis: setting
+    settings:
+      - ancient-and-medieval
+    settingsBasis: mapped
+    category: terrain
+    categoryBasis: mapped
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-25'
+    priceGbp: 10.0
+    url: https://www.northstarfigures.com/prod.php?prod=14757
+    imageUrl: https://www.northstarfigures.com/product-images/14757/lg/1.webp
+    evidence:
+      - mfr-northstar:14757
+  - id: tabletop-workshop/28MEDCONSQ
+    name: 28mm Fortified Square Castle Tower Connector
+    manufacturer: tabletop-workshop
+    productCode: 28MEDCONSQ
+    sku: 28MEDCONSQ
+    gameSystemsBasis: setting
+    settings:
+      - ancient-and-medieval
+    settingsBasis: mapped
+    category: terrain
+    categoryBasis: mapped
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-25'
+    priceGbp: 9.99
+    url: https://www.northstarfigures.com/prod.php?prod=19254
+    imageUrl: https://www.northstarfigures.com/product-images/19254/lg/1.webp
+    evidence:
+      - mfr-northstar:19254
+  - id: tabletop-workshop/28MEDCOTTAGE
     name: Cottage
     manufacturer: tabletop-workshop
-    productCode: 28MEDCOTT
-    sku: 28MEDCOTT
+    productCode: 28MEDCOTTAGE
+    sku: 28MEDCOTTAGE
+    additionalCodes:
+      - 28MEDCOTT
     gameSystems:
       - hail-caesar
     faction: general
@@ -76,7 +154,7 @@ products:
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
-    priceGbp: 16.5
+    priceGbp: 18.0
     url: https://store.warlordgames.com/products/cottage
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/Cottage-Box-Artwork.jpg?v=1575566000
     description: |-
@@ -85,12 +163,34 @@ products:
       *Note: Models supplied unassembled and unpainted*
     evidence:
       - legacy-catalog:warlord-games/bolt-action/general/cottage
+      - mfr-northstar:14753
       - mfr-warlord-store:cottage
-  - id: tabletop-workshop/28MEDMERC
+  - id: tabletop-workshop/28MEDGATE
+    name: Fortified Wall Gate
+    manufacturer: tabletop-workshop
+    productCode: 28MEDGATE
+    sku: 28MEDGATE
+    gameSystemsBasis: setting
+    settings:
+      - ancient-and-medieval
+    settingsBasis: mapped
+    category: terrain
+    categoryBasis: mapped
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-25'
+    priceGbp: 20.0
+    url: https://www.northstarfigures.com/prod.php?prod=14751
+    imageUrl: https://www.northstarfigures.com/product-images/14751/lg/1.webp
+    evidence:
+      - mfr-northstar:14751
+  - id: tabletop-workshop/28MEDMERCHANT
     name: Merchant's House
     manufacturer: tabletop-workshop
-    productCode: 28MEDMERC
-    sku: 28MEDMERC
+    productCode: 28MEDMERCHANT
+    sku: 28MEDMERCHANT
+    additionalCodes:
+      - 28MEDMERC
     gameSystems:
       - hail-caesar
     faction: general
@@ -104,7 +204,7 @@ products:
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
-    priceGbp: 19.0
+    priceGbp: 22.0
     url: https://store.warlordgames.com/products/merchants-house
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/Merchant_s-House-Box-Artwork.jpg?v=1575565997
     description: |-
@@ -113,12 +213,34 @@ products:
       *Note: Models supplied unassembled and unpainted*
     evidence:
       - legacy-catalog:warlord-games/bolt-action/general/merchant-s-house
+      - mfr-northstar:14754
       - mfr-warlord-store:merchants-house
-  - id: tabletop-workshop/28MEDSTBL
+  - id: tabletop-workshop/28MEDSQUT
+    name: 28mm Fortified Square Castle Tower
+    manufacturer: tabletop-workshop
+    productCode: 28MEDSQUT
+    sku: 28MEDSQUT
+    gameSystemsBasis: setting
+    settings:
+      - ancient-and-medieval
+    settingsBasis: mapped
+    category: terrain
+    categoryBasis: mapped
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-25'
+    priceGbp: 20.5
+    url: https://www.northstarfigures.com/prod.php?prod=19203
+    imageUrl: https://www.northstarfigures.com/product-images/19203/lg/1.webp
+    evidence:
+      - mfr-northstar:19203
+  - id: tabletop-workshop/28MEDSTABLE
     name: Stable
     manufacturer: tabletop-workshop
-    productCode: 28MEDSTBL
-    sku: 28MEDSTBL
+    productCode: 28MEDSTABLE
+    sku: 28MEDSTABLE
+    additionalCodes:
+      - 28MEDSTBL
     gameSystems:
       - hail-caesar
     faction: general
@@ -132,7 +254,7 @@ products:
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
-    priceGbp: 16.5
+    priceGbp: 18.0
     url: https://store.warlordgames.com/products/stable
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/Stable1.jpg?v=1575566035
     description: |-
@@ -141,7 +263,27 @@ products:
       *Note: Models supplied unassembled and unpainted*
     evidence:
       - legacy-catalog:warlord-games/bolt-action/general/stable
+      - mfr-northstar:14755
       - mfr-warlord-store:stable
+  - id: tabletop-workshop/28MEDTOWER
+    name: Round Fortified Tower
+    manufacturer: tabletop-workshop
+    productCode: 28MEDTOWER
+    sku: 28MEDTOWER
+    gameSystemsBasis: setting
+    settings:
+      - ancient-and-medieval
+    settingsBasis: mapped
+    category: terrain
+    categoryBasis: mapped
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-25'
+    priceGbp: 19.0
+    url: https://www.northstarfigures.com/prod.php?prod=14747
+    imageUrl: https://www.northstarfigures.com/product-images/14747/lg/1.webp
+    evidence:
+      - mfr-northstar:14747
   - id: tabletop-workshop/28MEDTOWN
     name: Townhouse
     manufacturer: tabletop-workshop
@@ -160,7 +302,7 @@ products:
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
-    priceGbp: 19.0
+    priceGbp: 21.0
     url: https://store.warlordgames.com/products/townhouse
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/Town-House-Box-Artwork.jpg?v=1575566003
     description: |-
@@ -169,4 +311,195 @@ products:
       *Note: Models supplied unassembled and unpainted*
     evidence:
       - legacy-catalog:warlord-games/bolt-action/general/townhouse
+      - mfr-northstar:14756
       - mfr-warlord-store:townhouse
+  - id: tabletop-workshop/28MEDWALL
+    name: Fortified Wall Section
+    manufacturer: tabletop-workshop
+    productCode: 28MEDWALL
+    sku: 28MEDWALL
+    gameSystemsBasis: setting
+    settings:
+      - ancient-and-medieval
+    settingsBasis: mapped
+    category: terrain
+    categoryBasis: mapped
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-25'
+    priceGbp: 19.0
+    url: https://www.northstarfigures.com/prod.php?prod=14750
+    imageUrl: https://www.northstarfigures.com/product-images/14750/lg/1.webp
+    evidence:
+      - mfr-northstar:14750
+  - id: tabletop-workshop/TW15V2001
+    name: 15mm 1/100 Matilda Mark II
+    manufacturer: tabletop-workshop
+    productCode: TW15V2001
+    sku: TW15V2001
+    gameSystemsBasis: setting
+    settings:
+      - world-war-two
+    settingsBasis: mapped
+    category: miniatures
+    categoryBasis: mapped
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-25'
+    priceGbp: 24.95
+    url: https://www.northstarfigures.com/prod.php?prod=19437
+    imageUrl: https://www.northstarfigures.com/product-images/19437/lg/1.webp
+    evidence:
+      - mfr-northstar:19437
+  - id: tabletop-workshop/TW15V2002
+    name: 15mm 1/100 Humber MKII/IV Armoured Car
+    manufacturer: tabletop-workshop
+    productCode: TW15V2002
+    sku: TW15V2002
+    gameSystemsBasis: setting
+    settings:
+      - world-war-two
+    settingsBasis: mapped
+    category: miniatures
+    categoryBasis: mapped
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-25'
+    priceGbp: 24.95
+    url: https://www.northstarfigures.com/prod.php?prod=19544
+    imageUrl: https://www.northstarfigures.com/product-images/19544/lg/1.webp
+    evidence:
+      - mfr-northstar:19544
+  - id: tabletop-workshop/TW20V2001
+    name: 1/72 Matilda Mark II
+    manufacturer: tabletop-workshop
+    productCode: TW20V2001
+    sku: TW20V2001
+    gameSystemsBasis: setting
+    settings:
+      - world-war-two
+    settingsBasis: mapped
+    category: miniatures
+    categoryBasis: mapped
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-25'
+    priceGbp: 24.95
+    url: https://www.northstarfigures.com/prod.php?prod=19345
+    imageUrl: https://www.northstarfigures.com/product-images/19345/lg/1.webp
+    evidence:
+      - mfr-northstar:19345
+  - id: tabletop-workshop/TW20V2002
+    name: 1/72 Humber MK.II/IV Armoured Car
+    manufacturer: tabletop-workshop
+    productCode: TW20V2002
+    sku: TW20V2002
+    gameSystemsBasis: setting
+    settings:
+      - world-war-two
+    settingsBasis: mapped
+    category: miniatures
+    categoryBasis: mapped
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-25'
+    priceGbp: 24.95
+    url: https://www.northstarfigures.com/prod.php?prod=20336
+    imageUrl: https://www.northstarfigures.com/product-images/20336/lg/1.webp
+    evidence:
+      - mfr-northstar:20336
+  - id: tabletop-workshop/TW20V2003
+    name: 1/72 M10 GMC Platoon (x2)
+    manufacturer: tabletop-workshop
+    productCode: TW20V2003
+    sku: TW20V2003
+    gameSystemsBasis: setting
+    settings:
+      - world-war-two
+    settingsBasis: mapped
+    category: miniatures
+    categoryBasis: mapped
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-25'
+    priceGbp: 25.94
+    url: https://www.northstarfigures.com/prod.php?prod=20335
+    imageUrl: https://www.northstarfigures.com/product-images/20335/lg/1.webp
+    evidence:
+      - mfr-northstar:20335
+  - id: tabletop-workshop/TW20V2004
+    name: 1/72 M3 “Lee” Troop British Medium Tanks (x3)
+    manufacturer: tabletop-workshop
+    productCode: TW20V2004
+    sku: TW20V2004
+    gameSystemsBasis: setting
+    settings:
+      - world-war-two
+    settingsBasis: mapped
+    category: miniatures
+    categoryBasis: mapped
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-25'
+    priceGbp: 24.95
+    url: https://www.northstarfigures.com/prod.php?prod=20966
+    imageUrl: https://www.northstarfigures.com/product-images/20966/lg/1.webp
+    evidence:
+      - mfr-northstar:20966
+  - id: tabletop-workshop/TW20V2005
+    name: M3 "Grant" Troop. (x3)
+    manufacturer: tabletop-workshop
+    productCode: TW20V2005
+    sku: TW20V2005
+    gameSystemsBasis: setting
+    settings:
+      - world-war-two
+    settingsBasis: mapped
+    category: miniatures
+    categoryBasis: mapped
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-25'
+    priceGbp: 24.95
+    url: https://www.northstarfigures.com/prod.php?prod=20828
+    imageUrl: https://www.northstarfigures.com/product-images/20828/lg/1.webp
+    evidence:
+      - mfr-northstar:20828
+  - id: tabletop-workshop/TW20V2006
+    name: 1/72 M3 American Medium Tanks (x3)
+    manufacturer: tabletop-workshop
+    productCode: TW20V2006
+    sku: TW20V2006
+    gameSystemsBasis: setting
+    settings:
+      - world-war-two
+    settingsBasis: mapped
+    category: miniatures
+    categoryBasis: mapped
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-25'
+    priceGbp: 24.95
+    url: https://www.northstarfigures.com/prod.php?prod=20968
+    imageUrl: https://www.northstarfigures.com/product-images/20968/lg/1.webp
+    evidence:
+      - mfr-northstar:20968
+  - id: tabletop-workshop/TW20V2007
+    name: 1/72 M3 Platoon Soviet Medium Tanks (x3)
+    manufacturer: tabletop-workshop
+    productCode: TW20V2007
+    sku: TW20V2007
+    gameSystemsBasis: setting
+    settings:
+      - world-war-two
+    settingsBasis: mapped
+    category: miniatures
+    categoryBasis: mapped
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-25'
+    priceGbp: 24.95
+    url: https://www.northstarfigures.com/prod.php?prod=20967
+    imageUrl: https://www.northstarfigures.com/product-images/20967/lg/1.webp
+    evidence:
+      - mfr-northstar:20967
