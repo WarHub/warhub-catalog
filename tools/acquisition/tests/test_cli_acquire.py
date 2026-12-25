@@ -8,6 +8,7 @@ from warhub_acquisition.acquire import client as client_module
 from warhub_acquisition.acquire import runner as runner_module
 from warhub_acquisition.acquire.client import FetchError
 from warhub_acquisition.acquire.health import load_health, save_health
+from warhub_acquisition.acquire.robots import RobotsFetchError
 from warhub_acquisition.acquire.runner import STRATEGIES, StrategyResult
 from warhub_acquisition.cli import main
 from warhub_acquisition.models.observation import Observation
@@ -265,6 +266,34 @@ def test_acquire_cloudflare_403_flagged_rate_limited_exits_degraded_3(
     assert "RATE LIMITED toy-cf" in out
     health = (tmp_path / "review" / "acquisition-health.md").read_text(encoding="utf-8")
     assert "rate-limited" in health
+
+
+@pytest.mark.parametrize(
+    ("cause", "code", "said"),
+    [
+        (FetchError("https://example.test/robots.txt", 403, rate_limited=True), 3, "RATE LIMITED toy-cf: HTTP 403"),
+        (FetchError("https://example.test/robots.txt", 429), 3, "RATE LIMITED toy-cf: HTTP 429"),
+        (FetchError("https://example.test/robots.txt", 403, blocked=True), 3, "BLOCKED toy-cf"),
+        (FetchError("https://example.test/robots.txt", 403), 4, "SOURCE ERROR toy-cf"),
+        (FetchError("https://example.test/robots.txt", 500), 4, "SOURCE ERROR toy-cf"),
+    ],
+)
+def test_a_refused_robots_txt_is_a_refusal_like_any_other(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys, cause: FetchError, code: int, said: str
+) -> None:
+    """Every run reads robots.txt first, so a shop whose edge refuses the runner refuses it there. Gamers
+    Grass's did on 2026-12-25, and the run counted it as a fault, which stops the auto-merge."""
+    paths = DataPaths(tmp_path)
+    seed_taxonomy(paths)
+    write_descriptor(paths, "toy-cf", "toy-cf")
+
+    def refuse(desc, client, cursor, ctx):
+        raise RobotsFetchError("https://example.test", cause)
+
+    monkeypatch.setitem(STRATEGIES, "toy-cf", refuse)
+
+    assert main(["acquire", "--data", str(tmp_path), "--source", "toy-cf", "--run-date", "2026-07-13"]) == code
+    assert said in capsys.readouterr().out
 
 
 def test_unread_source_says_when_it_was_last_read(

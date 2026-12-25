@@ -120,6 +120,7 @@ def _acquire_one(descriptor, paths: DataPaths, context) -> "SourceOutcome":
         SourceOutcome,
         describe_last_read,
     )
+    from warhub_acquisition.acquire.robots import RobotsFetchError
     from warhub_acquisition.acquire.runner import SourceContractError, run_source
     from warhub_acquisition.evidence.store import EvidenceStore
 
@@ -132,10 +133,12 @@ def _acquire_one(descriptor, paths: DataPaths, context) -> "SourceOutcome":
     except Exception as exc:
         # An upstream refusal (a 429, or a 403 the client recognised as the site's edge) and a run that
         # ran out of time are not faults in the code or the data: the source made no progress, its
-        # cursor is intact, and a later run carries on from it.
-        if isinstance(exc, FetchError) and (exc.rate_limited or exc.out_of_time):
-            status = OUT_OF_TIME if exc.out_of_time else BLOCKED if exc.blocked else RATE_LIMITED
-            detail = str(exc) if exc.status is None else f"HTTP {exc.status}: {exc}"
+        # cursor is intact, and a later run carries on from it. So it is when the first page refused is
+        # robots.txt.
+        refusal = exc.cause if isinstance(exc, RobotsFetchError) else exc
+        if isinstance(refusal, FetchError) and (refusal.rate_limited or refusal.out_of_time):
+            status = OUT_OF_TIME if refusal.out_of_time else BLOCKED if refusal.blocked else RATE_LIMITED
+            detail = str(exc) if refusal.status is None else f"HTTP {refusal.status}: {exc}"
         else:
             status, detail = ERROR, f"{type(exc).__name__}: {exc}"
     else:
