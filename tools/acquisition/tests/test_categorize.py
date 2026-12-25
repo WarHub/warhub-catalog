@@ -342,6 +342,28 @@ def _catalog(paths: DataPaths) -> dict[str, dict]:
     }
 
 
+def test_an_army_is_written_where_the_shop_named_the_game_and_not_over_a_stated_one(tmp_path: Path) -> None:
+    paths = _seed(tmp_path)
+    write_yaml(paths.taxonomy / "game-systems.yaml", {"gameSystems": [{"slug": "necromunda", "label": "Necromunda"}]})
+    write_yaml(paths.taxonomy / "factions.yaml", {"factions": [
+        {"slug": "house-escher", "label": "House Escher"}, {"slug": "house-orlock", "label": "House Orlock"}]})
+    evidence = paths.evidence_products / "ret-shop" / "observations.jsonl"
+    evidence.write_text("".join(
+        _line({"key": f"ret-shop:{code}", "name": f"Gang {code}", "manufacturer": "games-workshop", "sku": code,
+               "hints": {"productType": "Gangs", "gameSystem": "necromunda", **stated},
+               "firstSeen": "2026-07-01", "lastSeen": "2026-07-12", "extractor": "shopify@1"})
+        for code, stated in (("GANG1", {}), ("GANG2", {"faction": "house-orlock"}))
+    ), encoding="utf-8", newline="\n")
+    write_yaml(paths.category_rules / "ret-shop.yaml", {"source": "ret-shop", "reason": "x", "clauses": [
+        {"faction": "house-escher", "hintEquals": {"productType": "Gangs"}}]})
+    resolve_catalog(paths)
+    categorize(paths)
+    catalog = _catalog(paths)
+    assert catalog["games-workshop/GANG1"]["faction"] == "house-escher"
+    assert catalog["games-workshop/GANG1"]["gameSystemsBasis"] == "stated"
+    assert catalog["games-workshop/GANG2"]["faction"] == "house-orlock"
+
+
 def test_the_stage_decides_the_undecided_and_leaves_claims_alone(tmp_path: Path) -> None:
     paths = _seed(tmp_path)
     before = _catalog(paths)

@@ -538,7 +538,7 @@ def resolve_catalog(paths: DataPaths) -> dict[str, list[CanonicalProduct]]:
         record = resolve_attributes(
             entity, members, kinds, ean, code, superseded=superseded, category_maps=category_maps,
             default_hints=default_hints, stale_fields=stale_fields,
-            member_codes=member_codes, names_cut_at=names_cut_at,
+            member_codes=member_codes, names_cut_at=names_cut_at, factions=taxonomy.factions,
         )
         # Stamped before apply_overrides so a hand override can still correct a link.
         record.supersededBy = superseded_by.get(entity)
@@ -561,7 +561,7 @@ def resolve_catalog(paths: DataPaths) -> dict[str, list[CanonicalProduct]]:
         # EVIDENCE, THEN THE GUESS, THEN THE HUMAN. A classification only ever fills a hole the
         # sources left; an override always wins, because it is the one thing here a person wrote.
         titles = [] if code else [evidence[member.source_id][member.key].name for member in members]
-        product = apply_classification(record, classifications, titles=titles)
+        product = apply_classification(record, classifications, titles=titles, factions=taxonomy.factions)
         product = apply_overrides(product, overrides)
         # AFTER overrides, so a hand-written `category:` in overrides.yaml is held to the same
         # vocabulary as a resolved one -- a typo there would otherwise mint an undeclared value

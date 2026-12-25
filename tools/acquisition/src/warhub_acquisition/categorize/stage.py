@@ -345,6 +345,11 @@ def categorize(paths: DataPaths, apply: bool = True) -> Outcome:
             )
             if _apply_game_systems(record, decision, outcome, catch_alls, vetoed_guess):
                 touched = True
+            # THE ARMY, wherever none is stated, whoever named the game: a shop that says which game a
+            # box is for rarely says whose army it is.
+            if decision is not None and decision.faction and record.faction is None:
+                record.faction = decision.faction
+                touched = True
             if _apply_settings(record, decision, outcome, settings_taxonomy, catch_alls):
                 touched = True
             if _apply_generic(record, decision, outcome):
@@ -494,8 +499,6 @@ def _apply_game_systems(
     if extends or refines or replaces:
         record.gameSystems = proposed
         record.gameSystemsBasis = decision.game_systems_basis
-        if decision.faction and not record.faction:
-            record.faction = decision.faction
         outcome.game_system_decided += 1
         outcome.by_game_system_basis[decision.game_systems_basis or "?"] += 1
         return True

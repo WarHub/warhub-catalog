@@ -158,6 +158,7 @@ def resolve_attributes(
     default_hints: dict[str, dict[str, str]] | None = None,
     stale_fields: dict[str, list[str]] | None = None,
     names_cut_at: dict[str, int] | None = None,
+    factions: frozenset[str] | None = None,
 ) -> CanonicalProduct:
     # A repackaging join folds an OLD product code's observations (superseded) into the surviving
     # entity. Their attributes describe the retired box (a stale price, an old image), so within a
@@ -223,6 +224,8 @@ def resolve_attributes(
     def _claimed(member: Observation, name: str) -> object | None:
         value = member.hints.get(name)
         if value is not None and defaults.get(member.source_id, {}).get(name) == value:
+            return None
+        if name == "faction" and factions is not None and value not in factions:
             return None
         return value
 
@@ -372,6 +375,7 @@ def apply_classification(
     decisions: dict[str, dict],
     accepted: str = "classified",
     titles: Iterable[str] = (),
+    factions: frozenset[str] | None = None,
 ) -> CanonicalProduct:
     """Apply an LLM classification, and ONLY where the evidence said nothing.
 
@@ -398,10 +402,13 @@ def apply_classification(
     # the prompt tells the model to "pick EXACTLY ONE slug", so a record there is one answer to one
     # question. Wrapping it here says that plainly; rewriting 3,182 cached decisions into
     # single-element lists would only make a guess look like a measurement of membership.
+    army = decision.get("faction")
+    if factions is not None and army not in factions:
+        army = None
     return product.model_copy(
         update={
             "gameSystems": [str(decision["gameSystem"])],
-            "faction": product.faction or decision.get("faction"),
+            "faction": product.faction or army,
             "gameSystemsBasis": accepted,
         }
     )
