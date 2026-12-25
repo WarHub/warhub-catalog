@@ -23,6 +23,30 @@ sources:
         observations: 340
       - date: '2026-08-22'
         status: error
+  arc-secret-weapon:
+    status: ok
+    lastRun: '2026-12-25'
+    lastRead: '2026-12-25'
+    observations: 1203
+    fullSweep: false
+    markedMissed: 0
+    stats:
+      cdx_pages_fetched: 9
+      codes_found: 1051
+      eans_found: 0
+      excluded_keys: 1
+      excluded_retracted: 0
+      extraction_failed: 0
+      fetch_errors: 0
+      moved: 1
+      skipped_unknown_manufacturer: 0
+      snapshots_fetched: 1205
+      unread: 1205
+      urls_indexed: 1205
+    history:
+      - date: '2026-12-25'
+        status: ok
+        observations: 1203
   arc-tistaminis:
     status: ok
     lastRun: '2026-07-13'
@@ -269,6 +293,30 @@ sources:
       - date: '2026-12-25'
         status: ok
         observations: 721
+  mfr-elriks:
+    status: ok
+    lastRun: '2026-12-25'
+    lastRead: '2026-12-25'
+    observations: 982
+    fullSweep: true
+    markedMissed: 0
+    stats:
+      barcodes_found: 189
+      barcodes_not_taken: 792
+      detail_fetch_errors: 0
+      details_fetched: 281
+      details_throttled: 0
+      enumeration_capped: 0
+      enumeration_capped_by_400: 0
+      fetched_pages: 10
+      out_of_scope_vendor: 3011
+      products_seen: 3993
+      skipped_unknown_vendor: 0
+      unmapped_hints: 1909
+    history:
+      - date: '2026-12-25'
+        status: ok
+        observations: 982
   mfr-gamersgrass:
     status: ok
     lastRun: '2026-12-25'

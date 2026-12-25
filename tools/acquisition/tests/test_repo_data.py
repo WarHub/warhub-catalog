@@ -1230,6 +1230,23 @@ def test_every_barcode_is_written_one_way() -> None:
     assert wrong == []
 
 
+def test_every_product_id_is_one_the_published_schema_takes() -> None:
+    """The publisher refuses the whole catalog for one id outside its schema's pattern, and it runs only
+    after the merge. Secret Weapon's packs of 28.5 mm bases (`R28.5MM-AI-10`) brought the first dot."""
+    folder = REPO_DATA / "catalog" / "products"
+    if not folder.exists():
+        pytest.skip("data/catalog/products/ not created yet")
+    schema = json.loads((REPO_ROOT / "tools/WarHub.Catalog.Publish/schema/product-catalog.json").read_text(encoding="utf-8"))
+    pattern = re.compile(schema["$defs"]["product"]["properties"]["id"]["pattern"])
+    ids = [
+        line.removeprefix("  - id: ").strip("'\"")
+        for path in sorted(folder.glob("*.yaml"))
+        for line in path.read_text(encoding="utf-8").splitlines()
+        if line.startswith("  - id: ")
+    ]
+    assert ids and [i for i in ids if not pattern.fullmatch(i)] == []
+
+
 # YAML 1.2 core schema, verbatim from the spec's resolution table. NOT PyYAML's 1.1 resolver,
 # which is the whole point of the test below.
 _CORE_NULL = re.compile(r"^(~|null|Null|NULL|)$")

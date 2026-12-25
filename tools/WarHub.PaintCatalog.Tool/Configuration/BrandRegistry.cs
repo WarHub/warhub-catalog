@@ -47,6 +47,8 @@ public static class BrandRegistry
         // Not the Arcturus file, which has one of its three ranges: the maker's shop (data/paints/harvest).
         new("Revell", "revell", ArcturusFile: null),
         new("Scale75", "scale75", "Scale75.md"),
+        // No Arcturus file: its closed shop, as the Internet Archive has it (data/paints/harvest).
+        new("Secret Weapon Miniatures", "secret-weapon-miniatures", ArcturusFile: null),
         new("Tamiya", "tamiya", "Tamiya.md"),
         // No Arcturus file: the maker's shop lists the whole range (data/paints/harvest).
         new("TTCombat", "ttcombat", ArcturusFile: null),

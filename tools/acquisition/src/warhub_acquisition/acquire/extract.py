@@ -74,7 +74,7 @@ def box_contents(descriptor: SourceDescriptor, row: dict, description: str | Non
 
     `scope.contentsAfter`, a regex, is for a shop whose pages have other lists of short lines beside this
     one: the list is what follows the line it matches, up to the first line that is too long for an item
-    or ends like a sentence or a heading.
+    or ends like a sentence or a heading. `scope.contentsNot`, a regex, names short lines that are no item.
 
     The rest of the description is the shop's advertising and is not kept. A row is a boxed paint set
     when the source's `crossoverToProducts` says so, or, in a shop whose every row is a product, when its
@@ -103,8 +103,10 @@ def box_contents(descriptor: SourceDescriptor, row: dict, description: str | Non
         next(lines, None)
         lines = itertools.takewhile(lambda line: len(line) <= _LISTED_LINE_LIMIT and line[-1] not in ".:!?", lines)
     short = [line for line in lines if line and len(line) <= _LISTED_LINE_LIMIT]
+    if descriptor.scope.get("contentsNot"):
+        short = [line for line in short if not re.search(str(descriptor.scope["contentsNot"]), line, re.I)]
     if style == "names":
-        short = [line for line in short if line[-1] not in ".:!?"]
+        short = [line for line in short if line.rstrip('"”')[-1:] not in tuple(".:!?")]
         return {"contentNames": short} if len(short) >= 2 else {}
     return {"contentLines": short} if len(short) >= 2 else {}
 

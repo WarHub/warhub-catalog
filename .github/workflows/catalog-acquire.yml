@@ -9,7 +9,7 @@ name: Nightly Acquisition
 # absent):
 #   group A1: mfr-warlord-store                                       (budget 2000 nightly)
 #   group A2: mfr-steamforged, mfr-wyrd-store, mfr-warmachine,
-#             mfr-ttcombat                                            (budget 1000 nightly)
+#             mfr-ttcombat, mfr-elriks                                (budget 1000 nightly)
 #   group B:  mfr-gw-algolia, mfr-manticgames, mfr-para-bellum,
 #             mfr-corvus-belli, mfr-colour-forge, mfr-italeri,
 #             mfr-gamersgrass, mfr-microart, mfr-atomicmass           (budget 3000)
@@ -166,10 +166,10 @@ jobs:
           # its requests don't compound the per-host throttling that forced the A1/A2 split.
           # Worst case at rps 0.5 and this budget: steamforged ~4 min, wyrd ~24 min, warmachine
           # ~20 min on its first (cold-cursor) run and far less after, ttcombat ~42 min at rps 0.4
-          # on a day its whole shop changed, together inside the 120-min timeout below. `--budget`
-          # applies per source, not per group (see the acquire step).
+          # on a day its whole shop changed, elriks ~12 min at the same pace, together inside the 120-min
+          # timeout below. `--budget` applies per source, not per group (see the acquire step).
           - group: A2
-            sources: mfr-steamforged mfr-wyrd-store mfr-warmachine mfr-ttcombat
+            sources: mfr-steamforged mfr-wyrd-store mfr-warmachine mfr-ttcombat mfr-elriks
             budget: 1000
             weeklyBudget: ''
             weeklyOnly: false

@@ -21,6 +21,8 @@ built from and `cdx_archive.py`'s module docstring for full detail:
   and cut down to their own product and one other of the page's products. `gw-page-of-an-ebook` and
   `gw-page-of-a-paint-range` are of the first layout, `gw-page-with-product-detail` of the second,
   `gw-page-drawn-by-script` and `gw-page-of-a-paint` of the third.
+- the `zen-cart-*.html`: pages of Secret Weapon Miniatures' closed shop, fetched 2026-12-25 and cut down
+  to the marked blocks of the product.
 - `tistaminis-archived-product.html`: REAL, captured LIVE 2026-07-13 (single polite request, UA
   `warhub-catalog-bot/1.0`) via `https://web.archive.org/web/20250323050632id_/https://
   tistaminis.com/products/adeptus-custodes-blade-champion`, trimmed to its two `ld+json` blocks + a
@@ -40,6 +42,7 @@ import pytest
 from warhub_acquisition.acquire.client import PoliteClient
 from warhub_acquisition.acquire.runner import STRATEGIES, AcquireContext, run_source
 from warhub_acquisition.acquire.strategies.cdx_archive import (
+    _capture_rank,
     _enumerate_cdx,
     _extract_gw_legacy,
     _show_num_pages,
@@ -872,6 +875,128 @@ def test_gw_legacy_extraction_failed_when_no_skuid_present() -> None:
 
 
 # --- FetchError continue --------------------------------------------------------------------------
+
+
+# --- zen-cart ------------------------------------------------------------------------------------
+
+ZEN_SHOP = "https://www.secretweaponminiatures.com"
+ZEN_PAINTS = f"{ZEN_SHOP}/index.php?main_page=product_info&cPath=162_143_144&products_id=886"
+ZEN_PAVERS = f"{ZEN_SHOP}/index.php?main_page=product_info&products_id=1182"
+ZEN_PICTURE = "http://www.secretweaponminiatures.com/images/AcrylicSet-Rust.jpg"
+
+
+def zen_run(**options: object) -> tuple[dict[str, Observation], dict, list[str]]:
+    index = [
+        [f"{ZEN_SHOP}/index.php?main_page=product_info&products_id=886", "20120101000000", "200"],
+        [ZEN_PAINTS, "20210725210814", "200"],
+        [ZEN_PAVERS, "20210120210607", "200"],
+        [f"{ZEN_SHOP}/index.php?main_page=product_info&products_id=886&action=notify", "20210801000000", "200"],
+        [f"{ZEN_SHOP}/index.php?main_page=index&cPath=114", "20210120210607", "200"],
+    ]
+    images = [
+        [ZEN_PICTURE, "20160101000000", "200", "image/jpeg"],
+        [ZEN_PICTURE, "20180101000000", "200", "image/jpeg"],
+        [ZEN_PICTURE, "20251204181928", "200", "text/html"],
+    ]
+    pages = {ZEN_PAINTS: "zen-cart-paint-set.html", ZEN_PAVERS: "zen-cart-another-makers-product.html"}
+    calls: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls.append(str(request.url))
+        params = request.url.params
+        if request.url.path == "/cdx/search/cdx":
+            if params.get("showNumPages"):
+                return httpx.Response(200, text="1")
+            rows = images if "images" in params["url"] else index
+            return httpx.Response(200, json=[params["fl"].split(","), *rows])
+        return httpx.Response(200, text=load_text(pages[str(request.url).split("id_/", 1)[1]]))
+
+    descriptor = SourceDescriptor(
+        id="arc-secret-weapon",
+        kind="archive",
+        strategy="cdx-archive",
+        baseUrl=WAYBACK_BASE,
+        scope={
+            "cdxUrlPattern": "secretweaponminiatures.com/index.php*",
+            "urlInclude": r"main_page=product_info&(?:\w+=\w*&)*products_id=\d+$",
+            "pageParam": "products_id",
+            "everyCapture": True,
+            "pictures": "secretweaponminiatures.com/images/*",
+            "extractor": "zen-cart",
+            "manufacturer": "Secret Weapon Miniatures",
+            "contents": "names",
+            "contentsOf": r"\bset\b",
+        },
+        **options,
+    )
+    taxonomy = Taxonomy(
+        manufacturers={
+            "secret-weapon-miniatures": Manufacturer(slug="secret-weapon-miniatures", name="Secret Weapon Miniatures"),
+            "juweela": Manufacturer(slug="juweela", name="Juweela"),
+        }
+    )
+    client = PoliteClient(WAYBACK_BASE, transport=httpx.MockTransport(handler), sleep=lambda s: None)
+    context = AcquireContext(run_date="2026-12-25", taxonomy=taxonomy, mappings={}, budget=None)
+    result = cdx_archive_strategy(descriptor, client, {}, context)
+    return {row.key: row for row in result.observations}, result.stats, calls
+
+
+def test_a_zen_cart_shop_is_read_page_by_page_though_all_have_one_path() -> None:
+    rows, stats, calls = zen_run()
+
+    assert set(rows) == {
+        "arc-secret-weapon:/index.php?products_id=886",
+        "arc-secret-weapon:/index.php?products_id=1182",
+    }
+    assert stats["snapshots_fetched"] == 2
+    assert not any("collapse" in call for call in calls), "each capture is listed, and the newest is read"
+
+
+def test_the_newest_capture_up_to_a_day_is_read_or_else_the_first_after_it() -> None:
+    def best(*timestamps: str) -> str:
+        return max(timestamps, key=lambda timestamp: _capture_rank(timestamp, "20210731"))
+
+    assert best("20120101000000", "20210731235959", "20210801000000") == "20210731235959"
+    assert best("20230324120626", "20211016231639") == "20211016231639"
+
+
+def test_a_zen_cart_page_says_its_product_shelves_price_and_contents() -> None:
+    row = zen_run()[0]["arc-secret-weapon:/index.php?products_id=886"]
+
+    assert (row.manufacturer, row.sku, row.name) == (
+        "secret-weapon-miniatures", "A001-A002-A003-A004-A005-A006", "Acrylic Set - Rust",
+    )
+    assert row.priceUsd == 25.5
+    assert row.archived
+    assert row.hints == {
+        "archiveTimestamp": "20210725210814",
+        "shelves": ["Secret Weapon Paints", "Weathering Acrylics", "Paint Sets"],
+        "listedDate": "2016-04-05",
+        "contentNames": ["Rust Shadow", "Old Rust", "Brown Rust", "Red Rust", "Orange Rust", "Yellow Rust"],
+    }
+
+
+def test_the_newest_copy_of_a_picture_is_linked_where_the_archive_has_one() -> None:
+    rows = zen_run()[0]
+
+    assert rows["arc-secret-weapon:/index.php?products_id=886"].imageUrl == (
+        f"{WAYBACK_BASE}/web/20180101000000id_/{ZEN_PICTURE}"
+    )
+    assert rows["arc-secret-weapon:/index.php?products_id=1182"].imageUrl is None
+
+
+def test_a_zen_cart_page_may_name_another_maker() -> None:
+    row = zen_run()[0]["arc-secret-weapon:/index.php?products_id=1182"]
+
+    assert (row.manufacturer, row.sku) == ("juweela", "JU23383")
+    assert row.hints["vendor"] == "Juweela"
+
+
+def test_the_descriptor_may_say_whose_product_a_zen_cart_page_means() -> None:
+    row = zen_run(makerByVendor={"Juweela": "secret-weapon-miniatures"})[0]["arc-secret-weapon:/index.php?products_id=1182"]
+
+    assert row.manufacturer == "secret-weapon-miniatures"
+    assert row.hints["vendor"] == "Juweela"
 
 
 def test_fetch_error_on_snapshot_counts_and_continues_and_stays_queued() -> None:

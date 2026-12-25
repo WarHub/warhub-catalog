@@ -9,8 +9,9 @@ the Wayback Machine crawled while the page was live. See
 `docs/research/2026-07-12-source-probe-webarchive.md` for the full probe this strategy is built
 from -- every query shape and content pattern below is probe-verified, not assumed.
 
-Descriptor scope: `{cdxUrlPattern, urlInclude, extractor: "shopify-jsonld" | "gw-legacy",
-snapshotFrom, snapshotTo, reEnumerateAfterDays (default 30), manufacturer}`. `descriptor.baseUrl`
+Descriptor scope: `{cdxUrlPattern, urlInclude, extractor: "shopify-jsonld" | "gw-legacy" | "zen-cart",
+snapshotFrom, snapshotTo, reEnumerateAfterDays (default 30), manufacturer, currency, pageParam,
+everyCapture, asOf, pictures}`. `descriptor.baseUrl`
 is `https://web.archive.org` -- both the CDX endpoint (`/cdx/search/cdx`) and the snapshot server
 (`/web/<timestamp>id_/<original>`) live on that one host, so a single `PoliteClient` covers both.
 
@@ -35,6 +36,14 @@ clock `date.today()` (matches every other strategy's `context.run_date`-only tim
 never need to mock the clock). A run that doesn't need to re-enumerate makes ZERO CDX requests --
 it re-uses the cursor's cached `url_index` outright.
 
+**A shop whose pages are one path** (`/index.php?main_page=product_info&products_id=1213`) names the query
+parameter that tells them apart in `scope.pageParam`, and the page is known by the path and that.
+`collapse=urlkey` keeps the FIRST capture of an address, so for a page captured over years the index
+would name its oldest; `scope.everyCapture` leaves the collapse out, and the newest inside the bounds is
+read. `scope.asOf` is a day the shop still stood as it should be read: the newest capture up to it is
+taken, and for a page with none the first after it. `scope.pictures`, a second CDX pattern, lists the pictures the archive has: a row links the
+archive's copy of its picture, and none where there is no copy.
+
 **Each snapshot is read once.** A capture never changes, so the cursor's `read` map keeps the
 timestamp of the capture a path was last read at, and only a path that is new, or whose capture is
 another one now, is fetched. `reader` names the extractor and its version: a page read by an older
@@ -57,7 +66,7 @@ it was read from. A capture that leads to another page is the site's own redirec
 **A stored row is taken back when the capture it was made from turns out to hold no product**
 (`StrategyResult.no_product`): an earlier version misread it.
 
-**Two extractors**, selected by `scope.extractor`:
+**Three extractors**, selected by `scope.extractor`:
 
 - `"shopify-jsonld"`: reuses `acquire.extract._extract_jsonld` UNCHANGED (not the full
   jsonld+microdata+BCData merge `sitemap_sd.py`'s `_extract_page` runs -- archived Shopify pages
@@ -81,6 +90,12 @@ it was read from. A capture that leads to another page is the site's own redirec
   was taken, and `Codex: Space Marines (eBook)` was published under the number of a Devastator
   Squad. So a code counts only where the page ties it to its OWN product id, which the template puts
   into the page's class (`test-page-prod-tmpl_product-prod2860224`).
+
+- `"zen-cart"`: a shop on Zen Cart, whose product page has a marked block for the name, the price (the
+  regular one, where it has a sale), the shelf it was reached by, the model number, the maker, the day
+  it was added and the picture. A row the shop names no maker for is `scope.manufacturer`'s; one it names
+  another maker for is that maker's, and is skipped where the taxonomy has no such maker. What a boxed
+  paint set holds is read as `acquire.extract.box_contents` says.
 
 **Observations**: `archived=True` ALWAYS (this is the entire point of the strategy -- see the
 module-level "archived-only lifecycle" note below), `key = f"{descriptor.id}:{path}"` (the
@@ -113,6 +128,7 @@ Cursor schema (as-built):
       "last_enumerated": "<run_date ISO>",
       "reader": "<extractor>@<version>",
       "read": {"<path>": "<14-digit>"},
+      "pictures": {"<path>": "<address of the archive's copy>"},
     }
 
 `last_good_count` / `last_run_date` are added by `run_source`, never written here.
@@ -130,10 +146,10 @@ import html as html_lib
 import json
 import re
 from datetime import UTC, date, datetime
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urljoin, urlsplit
 
 from warhub_acquisition.acquire.client import FetchError, PoliteClient
-from warhub_acquisition.acquire.extract import _extract_jsonld, _resolve_manufacturer
+from warhub_acquisition.acquire.extract import _extract_jsonld, _resolve_manufacturer, box_contents
 from warhub_acquisition.acquire.runner import STRATEGIES, AcquireContext, StrategyResult
 from warhub_acquisition.models.descriptor import SourceDescriptor
 from warhub_acquisition.models.observation import Observation
@@ -141,8 +157,8 @@ from warhub_acquisition.models.observation import Observation
 EXTRACTOR = "cdx-archive@1"
 CDX_PATH = "/cdx/search/cdx"
 CDX_FL = "original,timestamp,statuscode"
-CDX_HEADER_ROW = ["original", "timestamp", "statuscode"]
 DEFAULT_REENUMERATE_AFTER_DAYS = 30
+WAYBACK = "https://web.archive.org"
 
 _GW_PRICE_RE = re.compile(r'class="price[^"]*">\s*£([\d,]+)(?:(?:<sup>)?\.(\d\d))?')
 # The template and the page's own product id. `multi_sku_product` is a page that lets the buyer choose:
@@ -228,19 +244,26 @@ def _show_num_pages(client: PoliteClient, descriptor: SourceDescriptor, base_par
     return num_pages
 
 
-def _fetch_cdx_page(client: PoliteClient, base_params: dict[str, str], page: int) -> list[list[str]]:
+def _fetch_cdx_page(
+    client: PoliteClient, base_params: dict[str, str], page: int, every_capture: bool = False, fields: str = CDX_FL
+) -> list[list[str]]:
+    collapse = {} if every_capture else {"collapse": "urlkey"}
     payload = client.get_json(
-        CDX_PATH, params={**base_params, "output": "json", "collapse": "urlkey", "fl": CDX_FL, "page": page}
+        CDX_PATH, params={**base_params, "output": "json", **collapse, "fl": fields, "page": page}
     )
     rows = payload if isinstance(payload, list) else []
-    if rows and rows[0] == CDX_HEADER_ROW:
+    if rows and rows[0] == fields.split(","):
         rows = rows[1:]
     return rows
 
 
-def _page_path(url: str) -> str:
-    """The path of a page's address, without a session id."""
-    return urlsplit(url).path.split(";", 1)[0]
+def _page_path(url: str, param: str | None = None) -> str:
+    """The path of a page's address, without a session id, and the query parameter that says which page it
+    is, in a shop that has them all at one path."""
+    parts = urlsplit(url)
+    path = parts.path.split(";", 1)[0]
+    value = parse_qs(parts.query).get(param) if param else None
+    return f"{path}?{param}={value[0]}" if value else path
 
 
 def _enumerate_cdx(
@@ -254,11 +277,13 @@ def _enumerate_cdx(
 
     url_include = descriptor.scope.get("urlInclude")
     pattern = re.compile(str(url_include)) if url_include else None
+    every_capture = bool(descriptor.scope.get("everyCapture"))
+    as_of = str(descriptor.scope.get("asOf") or "9")
 
     index: dict[str, dict[str, str]] = {}
     pages_fetched = 0
     for page in range(num_pages):
-        rows = _fetch_cdx_page(client, base_params, page)
+        rows = _fetch_cdx_page(client, base_params, page, every_capture)
         pages_fetched += 1
         stats["cdx_pages_fetched"] += 1
         for row in rows:
@@ -270,12 +295,38 @@ def _enumerate_cdx(
             if pattern is not None and not pattern.search(original):
                 continue
             # A visitor's session is no part of the address (`/en-GB/Books-Digital;jsessionid=...`).
-            path = _page_path(original)
+            path = _page_path(original, descriptor.scope.get("pageParam"))
             existing = index.get(path)
-            if existing is None or timestamp > existing["timestamp"]:
+            if existing is None or _capture_rank(timestamp, as_of) > _capture_rank(existing["timestamp"], as_of):
                 index[path] = {"original": original, "timestamp": timestamp}
 
     return index, pages_fetched, num_pages
+
+
+def _capture_rank(timestamp: str, as_of: str) -> tuple[bool, int]:
+    """The newest capture up to `as_of` ranks first, and after it the oldest of the later ones."""
+    before = timestamp[: len(as_of)] <= as_of
+    return before, int(timestamp) if before else -int(timestamp)
+
+
+def _pictures(client: PoliteClient, descriptor: SourceDescriptor, stats: dict[str, int]) -> dict[str, str]:
+    """`{path of a picture: address of the archive's newest copy}`, without the bounds the pages have: a
+    picture has one name for as long as the shop uses it. What answers at the address after the shop has
+    gone may be a page and no picture."""
+    pattern = descriptor.scope.get("pictures")
+    if not pattern:
+        return {}
+    newest: dict[str, tuple[str, str]] = {}
+    base_params = {"url": str(pattern)}
+    for page in range(_show_num_pages(client, descriptor, base_params)):
+        stats["cdx_pages_fetched"] += 1
+        for original, timestamp, statuscode, mimetype in _fetch_cdx_page(
+            client, base_params, page, every_capture=True, fields=f"{CDX_FL},mimetype"
+        ):
+            path = _page_path(original)
+            if statuscode == "200" and mimetype.startswith("image/") and timestamp > newest.get(path, ("", ""))[0]:
+                newest[path] = (timestamp, original)
+    return {path: f"{WAYBACK}/web/{at}id_/{original}" for path, (at, original) in sorted(newest.items())}
 
 
 def _should_reenumerate(cursor: dict, run_date: str, reenumerate_after_days: int) -> bool:
@@ -459,6 +510,51 @@ def _extract_gw_legacy(html: str) -> dict[str, object] | None:
     }
 
 
+# --- zen-cart extraction ---------------------------------------------------------------------
+
+_ZEN_NAME_RE = re.compile(r'<h1 id="productName"[^>]*>(.*?)</h1>', re.S)
+_ZEN_CRUMBS_RE = re.compile(r'<div id="navBreadCrumb">(.*?)</div>', re.S)
+_ZEN_LINK_RE = re.compile(r"<a\b[^>]*>(.*?)</a>", re.S)
+_ZEN_PRICES_RE = re.compile(r'<h2 id="productPrices"[^>]*>(.*?)</h2>', re.S)
+# The first figure is the regular price: a sale's follows it, in a span of its own.
+_ZEN_PRICE_RE = re.compile(r"[$£€]\s*([\d,]+(?:\.\d\d)?)")
+_ZEN_DETAILS_RE = re.compile(r'<ul id="productDetailsList"[^>]*>(.*?)</ul>', re.S)
+_ZEN_DESCRIPTION_RE = re.compile(r'<div id="productDescription"[^>]*>(.*?)<!--eof Product description', re.S)
+_ZEN_ADDED_RE = re.compile(r"added to our catalog on \w+ (\d{1,2} \w+, \d{4})")
+_ZEN_PICTURE_RE = re.compile(r'<div id="productMainImage".*?<img src="([^"]+)"', re.S)
+
+
+def _extract_zen_cart(html: str) -> dict[str, object] | None:
+    """What a Zen Cart product page states, or None where the page is not one."""
+    name = _ZEN_NAME_RE.search(html)
+    title = name and _clean_text(name[1])
+    if not title:
+        return None
+
+    def block(pattern: re.Pattern[str]) -> str:
+        found = pattern.search(html)
+        return found[1] if found else ""
+
+    details = dict(
+        line.split(": ", 1)
+        for line in (_clean_text(item) or "" for item in re.findall(r"<li>(.*?)</li>", block(_ZEN_DETAILS_RE), re.S))
+        if ": " in line
+    )
+    price = _ZEN_PRICE_RE.search(_clean_text(block(_ZEN_PRICES_RE)) or "")
+    added = block(_ZEN_ADDED_RE)
+    return {
+        "name": " ".join(title.split()),
+        "code": details.get("Model"),
+        "maker": details.get("Manufactured by"),
+        "price": float(price[1].replace(",", "")) if price else None,
+        "picture": block(_ZEN_PICTURE_RE) or None,
+        # The first link is the shop's front page.
+        "shelves": [shelf for link in _ZEN_LINK_RE.findall(block(_ZEN_CRUMBS_RE))[1:] if (shelf := _clean_text(link))],
+        "added": datetime.strptime(added, "%d %B, %Y").date().isoformat() if added else None,
+        "description": block(_ZEN_DESCRIPTION_RE),
+    }
+
+
 # --- Strategy ----------------------------------------------------------------------------------
 
 
@@ -537,14 +633,63 @@ def _build_gw_legacy_observation(
     )
 
 
+def _build_zen_cart_observation(
+    descriptor: SourceDescriptor,
+    context: AcquireContext,
+    path: str,
+    original: str,
+    timestamp: str,
+    html: str,
+    stats: dict[str, int],
+) -> Observation | None:
+    record = _extract_zen_cart(html)
+    if record is None:
+        stats["extraction_failed"] += 1
+        return None
+
+    maker = str(record["maker"] or descriptor.scope.get("manufacturer") or "")
+    manufacturer = descriptor.makerByVendor.get(maker) or context.taxonomy.manufacturer_for_vendor(maker)
+    if manufacturer is None:
+        stats["skipped_unknown_manufacturer"] += 1
+        return None
+
+    if record["code"]:
+        stats["codes_found"] += 1
+
+    price_field = f"price{str(descriptor.scope.get('currency') or 'usd').capitalize()}"
+    hints = {
+        "archiveTimestamp": timestamp,
+        "vendor": record["maker"],
+        "shelves": record["shelves"],
+        "listedDate": record["added"],
+        **box_contents(descriptor, {"name": record["name"]}, str(record["description"])),
+    }
+    return Observation(
+        key=f"{descriptor.id}:{path}",
+        url=original,
+        manufacturer=manufacturer,
+        name=str(record["name"]),
+        sku=record["code"],
+        imageUrl=record["picture"] and urljoin(original, str(record["picture"])),
+        hints={key: value for key, value in hints.items() if value},
+        firstSeen=context.run_date,
+        lastSeen=context.run_date,
+        archived=True,
+        extractor=EXTRACTOR,
+        **{price_field: record["price"]},
+    )
+
+
 _CAPTURE_RE = re.compile(r"/web/(\d{14})id_/(https?://.+)$")
 _MAX_CAPTURES = 5
 
 
-def _snapshot(client: PoliteClient, timestamp: str, original: str) -> tuple[str, str] | None:
+def _snapshot(
+    client: PoliteClient, timestamp: str, original: str, param: str | None = None
+) -> tuple[str, str] | None:
     """A page as the archive has it, and the time of the capture it gave. None when the archive has none,
     or only that the page led to another one."""
-    page, url = _page_path(original).lower(), f"/web/{timestamp}id_/{original}"
+    page, url = _page_path(original, param).lower(), f"/web/{timestamp}id_/{original}"
     # GW's webstore went by way of the address without its country, and back.
     without_country = page[page.rindex("/"):]
     at = page
@@ -557,7 +702,7 @@ def _snapshot(client: PoliteClient, timestamp: str, original: str) -> tuple[str,
                 if error.status == 404:
                     return None
                 raise
-            timestamp, url, at = capture[1], capture[0], _page_path(capture[2]).lower()
+            timestamp, url, at = capture[1], capture[0], _page_path(capture[2], param).lower()
             if at not in (page, without_country):
                 return None
         else:
@@ -570,6 +715,7 @@ def _snapshot(client: PoliteClient, timestamp: str, original: str) -> tuple[str,
 _BUILDERS = {
     "shopify-jsonld": (_build_shopify_observation, 1),
     "gw-legacy": (_build_gw_legacy_observation, 3),
+    "zen-cart": (_build_zen_cart_observation, 1),
 }
 
 
@@ -600,11 +746,13 @@ def cdx_archive_strategy(
     if _should_reenumerate(cursor, context.run_date, reenumerate_after_days):
         url_index, cdx_pages_fetched, cdx_num_pages = _enumerate_cdx(client, descriptor, stats)
         last_enumerated = context.run_date
+        pictures = _pictures(client, descriptor, stats)
     else:
         url_index = {path: dict(entry) for path, entry in (cursor.get("url_index") or {}).items()}
         cdx_pages_fetched = cursor.get("cdx_pages_fetched", 0)
         cdx_num_pages = cursor.get("cdx_num_pages", 0)
         last_enumerated = cursor.get("last_enumerated")
+        pictures = dict(cursor.get("pictures") or {})
 
     stats["urls_indexed"] = len(url_index)
 
@@ -627,7 +775,7 @@ def cdx_archive_strategy(
         original = entry["original"]
         stats["snapshots_fetched"] += 1
         try:
-            snapshot = _snapshot(client, entry["timestamp"], original)
+            snapshot = _snapshot(client, entry["timestamp"], original, scope.get("pageParam"))
         except FetchError:
             stats["fetch_errors"] += 1
             continue  # stays queued, retried next run
@@ -640,6 +788,9 @@ def cdx_archive_strategy(
         failed = stats["extraction_failed"]
         observation = builder(descriptor, context, path, original, timestamp, html, stats)
         if observation is not None:
+            if scope.get("pictures"):
+                picture = observation.imageUrl and pictures.get(_page_path(observation.imageUrl))
+                observation = observation.model_copy(update={"imageUrl": picture})
             observations.append(observation)
         elif stats["extraction_failed"] > failed:
             no_product[f"{descriptor.id}:{path}"] = timestamp
@@ -656,6 +807,7 @@ def cdx_archive_strategy(
             "last_enumerated": last_enumerated,
             "reader": reader,
             "read": read,
+            **({"pictures": pictures} if pictures else {}),
         },
         no_product=no_product,
     )

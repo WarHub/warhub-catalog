@@ -46,8 +46,14 @@ barcode and picture: TTCombat sells the 62 miniatures of one gang as one product
 choose. Each is a row of its own, `<handle>?variant=<id>`, under both names, the product's and what is
 chosen. A product whose variants share one number stays one row.
 
+`scope.tags` takes only listings with one of these tags, beside those of `scope.vendors`: Elrik's Hobbies
+marks what it has of Secret Weapon's range with one. `scope.barcodeOf`, a regex, says which of a shop's
+barcodes are one: the same shop gives every article without a barcode an eight-digit number of its own.
+
 `scope.contents` with `scope.contentsOf` keeps what a boxed paint set holds (extract.py::box_contents).
 """
+import re
+
 from warhub_acquisition.acquire.client import FetchError, PoliteClient
 from warhub_acquisition.acquire.extract import box_contents
 from warhub_acquisition.acquire.runner import STRATEGIES, AcquireContext, StrategyResult
@@ -271,6 +277,7 @@ def shopify_strategy(
         "products_seen": 0,
         "details_fetched": 0,
         "barcodes_found": 0,
+        "barcodes_not_taken": 0,
         "skipped_unknown_vendor": 0,
         "out_of_scope_vendor": 0,
         "unmapped_hints": 0,
@@ -337,11 +344,17 @@ def shopify_strategy(
     # taxonomy attribution, and counted separately from an ordinary unknown-vendor skip so a
     # health report can distinguish "not the brand this retailer source is scoped to" from "not
     # in the taxonomy anywhere." Manufacturer-kind sources (no scope.vendors) are unaffected.
-    scope_vendors = descriptor.scope.get("vendors")
+    scope_vendors, scope_tags = descriptor.scope.get("vendors"), descriptor.scope.get("tags")
+
+    def _in_scope(product: dict) -> bool:
+        return (scope_vendors is None and scope_tags is None) or (
+            (product.get("vendor") or "") in (scope_vendors or ())
+            or not set(scope_tags or ()).isdisjoint(product.get("tags") or ())
+        )
 
     for handle, product in sorted(products.items()):
         vendor = product.get("vendor") or ""
-        if scope_vendors is not None and vendor not in scope_vendors:
+        if not _in_scope(product):
             stats["out_of_scope_vendor"] += 1
             continue
         manufacturer = context.taxonomy.manufacturer_for_vendor(str(descriptor.scope.get("manufacturer") or vendor))
@@ -421,6 +434,9 @@ def shopify_strategy(
 
         bulk_updated_at = product.get("updated_at") or ""
         barcode = _extract_barcode(detail if isinstance(detail, dict) else {}, variant_id)
+        if barcode and not re.fullmatch(str(descriptor.scope.get("barcodeOf") or r"\d+"), barcode):
+            stats["barcodes_not_taken"] += 1
+            barcode = None
         if barcode:
             stats["barcodes_found"] += 1
             new_updated_at[handle] = {"updatedAt": bulk_updated_at, "ean": barcode}

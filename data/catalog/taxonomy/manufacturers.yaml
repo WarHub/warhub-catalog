@@ -978,3 +978,38 @@ manufacturers:
     # The letters tell the game and the faction (TTCGR-VAT-023), or the scenery line (TTSCW-WAR-045).
     codePattern: '[A-Z]+(?:-[A-Z0-9]+)*-?\d+|GS\d+INCH|BRFLY|TTPXMM-BUN'
     vendorNames: [TTCombat, TT Combat, Troll Trader Combat]
+
+  - slug: secret-weapon-miniatures
+    name: Secret Weapon Miniatures
+    # American maker of resin bases, scenery, washes, weathering pigments and paints. Its shop closed in
+    # August 2021, and Elrik's Hobbies has owned the range since 2023.
+    # Bases have the letters of the edge (B, RL), the theme and the shape, then the size and the piece
+    # (BTW2501); a set of paints has the numbers of all of them (A007-A008-A009). Walls (WFSEC) and
+    # dungeon tiles (SWMFS) have letters only. Elrik's Hobbies' packs of bases have the size, the theme,
+    # the piece and how many there are (RE50mm-FS-A-1).
+    codePattern: '[A-Z]{2,5}\d{2,5}|A\d{2,3}(?:-A\d{2,3})*|W\d{3}|AYB[A-Z]{2,3}(?:\d{2})?|BRMWB|W(?:FS|RT|SY|US)[A-Z]{1,2}|SW[A-Z][A-Z0-9]{1,2}|TSRAN8|TS\d{4}A|(?:RE?|OV-)\d+(?:\.\d+)?(?:x\d+)?mm(?:-[A-Z]+){1,3}-\d+'
+    vendorNames: [Secret Weapon Miniatures, Secret Weapon]
+
+  - slug: juweela
+    name: Juweela
+    # German maker of ceramic bricks, paving and other scenery in scale.
+    # Its number has five digits, and shops put letters of their own before it.
+    codePattern: '\d{5}'
+    codeStrip: [JUW-, JU]
+    vendorNames: [Juweela, Juweela Modellbau]
+
+  - slug: rathcore
+    name: Rathcore
+    # German maker of holders for a miniature that is being painted.
+    codePattern: 'RC-\d{6}'
+    vendorNames: [Rathcore]
+
+  - slug: raphael
+    name: Raphaël
+    # French maker of artists' brushes.
+    vendorNames: [Raphaël, Raphael]
+
+  - slug: scharff
+    name: Scharff
+    # German maker of artists' brushes.
+    vendorNames: [Scharff, Scharff Brushes]

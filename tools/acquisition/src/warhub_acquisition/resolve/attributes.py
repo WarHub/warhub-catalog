@@ -4,7 +4,7 @@ from collections.abc import Iterable
 
 from warhub_acquisition.models.catalog import CanonicalProduct, Overrides
 from warhub_acquisition.taxonomy import Settings
-from warhub_acquisition.models.descriptor import KIND_PRIORITY, kind_of
+from warhub_acquisition.models.descriptor import KIND_PRIORITY, is_makers_own, kind_of
 from warhub_acquisition.models.observation import Observation
 from warhub_acquisition.resolve.corroborate import EanResolution
 from warhub_acquisition.resolve.identity import entity_id
@@ -42,6 +42,10 @@ def _lifecycle(members: list[Observation], kinds: dict[str, str], miss_threshold
     the listing ("Orc Army - DISCONTINUED", listings.py). What its shop has merely stopped listing, or
     keeps in its data after taking the page down, is `suspected-discontinued`.
 
+    A PAGE THAT ONLY AN ARCHIVE STILL HAS is one no shop lists. If the shop was the maker's own, the
+    product is `discontinued`. If it was a reseller's, the maker has not spoken, and it is
+    `suspected-discontinued`.
+
     A RESELLER'S LISTING says a product is `current` only where the maker says nothing, and not when
     its title says the reseller has discontinued it. That is about the reseller's shelf.
 
@@ -66,8 +70,10 @@ def _lifecycle(members: list[Observation], kinds: dict[str, str], miss_threshold
     if any(kind[member.key] == "manufacturer" for member in listed):
         return "current", False
     withdrawn = any(member.archived for member in maker) or any(says_discontinued(m) for m in [*maker, *curated])
-    if withdrawn or not live:
+    if withdrawn or (not live and any(is_makers_own(member, kinds) for member in members)):
         return "discontinued", False
+    if not live:
+        return "suspected-discontinued", True
     if not shops:
         return str(curated_status or "current"), False
     if listed and not maker:
@@ -82,7 +88,7 @@ _NO_PICTURE = re.compile(
 )
 
 
-def _stated(member: Observation, name: str, withdrawn: bool) -> object | None:
+def _stated(member: Observation, name: str, on_sale: bool) -> object | None:
     """What a row states in one of `_DIRECT_FIELDS`.
 
     A page read from a web archive (`archiveTimestamp`) is the page as it was. Its address may lead
@@ -97,7 +103,7 @@ def _stated(member: Observation, name: str, withdrawn: bool) -> object | None:
         return value
     if name == "url":
         return f"https://web.archive.org/web/{captured}/{value}"
-    return value if withdrawn or not name.startswith("price") else None
+    return None if on_sale and name.startswith("price") else value
 
 
 def _letters(name: str) -> str:
@@ -198,7 +204,7 @@ def resolve_attributes(
         return value
 
     status, off_every_shelf = _lifecycle(members, kinds, miss_threshold)
-    withdrawn = status in ("discontinued", "delisted")
+    on_sale = status == "current"
 
     fields: dict[str, object] = {}
     for name in _DIRECT_FIELDS:
@@ -209,7 +215,7 @@ def resolve_attributes(
             eligible = sorted(
                 (m for m in eligible if m.key not in foreign), key=lambda m: not _holds(m.sku, code)
             )
-        fields[name] = _first([_stated(member, name, withdrawn) for member in eligible])
+        fields[name] = _first([_stated(member, name, on_sale) for member in eligible])
     for name in _HINT_FIELDS:
         fields[name] = _first([_claimed(member, name) for member in _for(name)])
     fields["name"] = _whole_name(_for("name"), names_cut_at or {})

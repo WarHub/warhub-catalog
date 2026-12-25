@@ -250,10 +250,12 @@ TAP_SET_BY_SKU = {
 #   mfr-warmachine       priceUsd   110/110   descriptor scope.currency: usd; every P3 single
 #                                             quotes $4.10 (91) or $4.65 (19)
 SOURCE_PRICE_FIELD = {
+    "arc-secret-weapon": "priceUsd",
     "mfr-ak-interactive": "priceEur",
     "mfr-andrea": "priceEur",
     "mfr-armypainter": "priceUsd",
     "mfr-colour-forge": "priceGbp",
+    "mfr-elriks": "priceUsd",
     "mfr-greenstuffworld": "priceEur",
     "mfr-humbrol": "priceGbp",
     "mfr-italeri-paints": "priceEur",
@@ -609,9 +611,10 @@ def read_maker_list(slug: str) -> dict:
     return (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get(slug) or {}
 
 
-# The brands whose maker prints no barcode while the shops that stock them do, and the manufacturer the
-# product catalog files them under.
-BARCODES_BY_CODE = {"ak-interactive": "ak-interactive", "ak-real-color": "ak-interactive"}
+# The brands whose maker prints no barcode while the shops that stock them do, and one whose shop gives some
+# paints another's, with the manufacturer the product catalog files them under.
+BARCODES_BY_CODE = {"ak-interactive": "ak-interactive", "ak-real-color": "ak-interactive",
+                    "secret-weapon-miniatures": "secret-weapon-miniatures"}
 
 
 def read_product_barcodes(manufacturer: str) -> dict[str, dict]:
@@ -3302,6 +3305,62 @@ def bridge_ttcombat() -> BrandHarvest:
     return out
 
 
+# --- Secret Weapon Miniatures ---------------------------------------------------------------
+
+SECRET_WEAPON_CODE = re.compile(r"A\d{3}|W\d{3}|WP1\d{3}")
+SECRET_WEAPON_TITLE = re.compile(r"(?:Acrylics?: |Acrylic Wash - |Weathering Pigment - )(.+?)(?: \((metallic|gloss|satin)\))?")
+SECRET_WEAPON_RANGES = {"W0": "Washes", "WP": "Weathering Pigments"}
+SECRET_WEAPON_ACRYLICS = ("Weathering Acrylics", "Mech Acrylics")
+# The page of this one says Brick Red. The pages of two sets with it, and the shop that sells it now, say this.
+SECRET_WEAPON_MISTITLED = {"WP1010": "Red Brick"}
+# The archive lists a copy of this one's picture and answers 404 for it. Elrik's Hobbies shows the same tile.
+SECRET_WEAPON_LOST_PICTURES = {"A051"}
+
+
+def secret_weapon_code(observation: dict) -> str:
+    """The paint's number. Elrik's Hobbies writes most of the pigments' without the W (`P1001`)."""
+    code = str(observation.get("sku") or "").upper()
+    return f"W{code}" if re.fullmatch(r"P1\d{3}", code) else code
+
+
+def bridge_secret_weapon() -> BrandHarvest:
+    """Secret Weapon Miniatures' own shop, which closed in 2021, as the Internet Archive has it, and the shop of
+    Elrik's Hobbies, who bought what was left. A paint is discontinued unless Elrik's Hobbies sells it. Both
+    shops also feed the product catalog."""
+    archive, owner = "arc-secret-weapon", "mfr-elriks"
+    out = BrandHarvest(Catalog("secret-weapon-miniatures", BRANDS_DIR))
+
+    def is_paint(observation: dict) -> object:
+        return SECRET_WEAPON_CODE.fullmatch(secret_weapon_code(observation))
+
+    sold = {secret_weapon_code(o): o for o in paint_rows(owner, out, among=is_paint)}
+    for o in paint_rows(archive, out, among=is_paint):
+        code, hints = secret_weapon_code(o), o.get("hints") or {}
+        title = SECRET_WEAPON_TITLE.fullmatch(str(o["name"]).strip())
+        shelf = next((shelf for shelf in hints.get("shelves") or [] if shelf in SECRET_WEAPON_ACRYLICS), None)
+        found = SECRET_WEAPON_RANGES.get(code[:2], shelf)
+        if title is None or found is None:
+            out.refuse(o, archive, "a name or a shelf of no range of its paints")
+            continue
+        now = sold.pop(code, None)
+        out.confirming.add(o["url"])  # The entry names the archive's address of this page, or the owner's page.
+        out.additions.append({
+            "name": SECRET_WEAPON_MISTITLED.get(code, title[1]),
+            "set": found,
+            "productCode": code,
+            **({"metallic": True} if title[2] == "metallic" else {"finish": title[2].capitalize()} if title[2] else {}),
+            **({} if now else {"status": "discontinued"}),
+            # The second shop does not have a tile of the colour for every paint.
+            "imageUrl": (now if now and code in SECRET_WEAPON_LOST_PICTURES else o).get("imageUrl"),
+            "sourceUrl": now["url"] if now else f"https://web.archive.org/web/{hints['archiveTimestamp']}/{o['url']}",
+            "source": owner if now else archive,
+            **(observed_price(now, owner) if now else {}),
+        })
+    for o in sold.values():
+        out.refuse(o, owner, "a number that the maker's own shop did not have")
+    return out
+
+
 def bridge_ammo() -> BrandHarvest:
     """AMMO by Mig: its shop refuses this bot, so stores' barcodes are all there is to add."""
     return BrandHarvest(Catalog("ammo-mig", BRANDS_DIR))
@@ -3330,6 +3389,7 @@ BRIDGES = {
     "mission-models": bridge_mission,
     "mr-paint": bridge_mr_paint,
     "revell": bridge_revell,
+    "secret-weapon-miniatures": bridge_secret_weapon,
     "ttcombat": bridge_ttcombat,
 }
 

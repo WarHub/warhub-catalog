@@ -70,6 +70,7 @@ MANUFACTURER_BRANDS = {
     "vallejo": ["vallejo"],
     "pegaso-models": ["kimera-kolors"],
     "mission-models": ["mission-models"],
+    "secret-weapon-miniatures": ["secret-weapon-miniatures"],
     "ttcombat": ["ttcombat"],
 }
 
@@ -119,8 +120,13 @@ def paints_for_ref(catalogs: list[Catalog], code: str) -> list[tuple[Catalog, di
     return [(catalog, paint) for catalog, paint in hits if (paint.get("supersededBy") or "") not in ids]
 
 
+# Secret Weapon prints a paint's finish after its name: `Tire Black (satin)`.
+FINISH = re.compile(r" \((?:gloss|metallic|satin)\)$", re.IGNORECASE)
+
+
 def paints_for_name(name: str | None, catalogs: list[Catalog], ranges: list[str]) -> list[tuple[Catalog, dict]]:
-    """Every paint of these brands called `name`, narrowed to the first of `ranges` that has it."""
+    """Every paint of these brands called `name`, or that without the finish after it, narrowed to the first of
+    `ranges` that has it."""
     hits = [
         (catalog, paint)
         for catalog in catalogs
@@ -131,6 +137,8 @@ def paints_for_name(name: str | None, catalogs: list[Catalog], ranges: list[str]
         for wanted in ranges:
             if within := [hit for hit in hits if (hit[1].get("details") or {}).get("set") == wanted]:
                 return within
+    if not hits and name and FINISH.search(name):
+        return paints_for_name(FINISH.sub("", name), catalogs, ranges)
     return hits
 
 

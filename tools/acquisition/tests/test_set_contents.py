@@ -234,6 +234,11 @@ def test_a_name_one_paint_has_needs_no_range(gsw) -> None:
     assert gsw("Paint Set", [{"name": "Golden Hive"}])["members"][0]["paint"] == "Golden Hive|Colorshift"
 
 
+def test_a_finish_a_list_prints_after_a_name_is_no_part_of_it(gsw) -> None:
+    member = gsw("Paint Set", [{"name": "Golden Hive (metallic)"}])["members"][0]
+    assert (member["paint"], member["statedName"]) == ("Golden Hive|Colorshift", "Golden Hive (metallic)")
+
+
 def test_a_name_no_listed_range_settles_is_refused(gsw) -> None:
     entry = gsw("Paint Set", [{"name": "Rust"}, {"name": "Nuclear Whit"}])
     assert "members" not in entry
