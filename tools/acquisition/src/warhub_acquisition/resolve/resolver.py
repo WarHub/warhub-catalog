@@ -514,8 +514,12 @@ def resolve_catalog(paths: DataPaths) -> dict[str, list[CanonicalProduct]]:
             or joined.hint_codes.get(m.key)
             for m in members
         }
+        # A number a person decided is the row's own where the listing gives none, or only its first part
+        # (Corvus Belli's reused `281243`, which is `281243-1131` here). A wrong one in the listing stays wrong.
+        decided = {m.key: matches.reassignCodes[m.key] for m in members if m.key in matches.reassignCodes}
+        member_codes |= {key: number for key, number in decided.items() if number.startswith(member_codes[key] or "")}
         # A code only its aliases state (`codeAliases`) is stated too: join.py read it off those rows.
-        stated = {*member_codes.values(), *(joined.canonical_codes.get(m.key) for m in members)}
+        stated = {*member_codes.values(), *decided.values(), *(joined.canonical_codes.get(m.key) for m in members)}
         code = suffix if suffix in stated else None
         # Codes a forced join folded into THIS entity that differ from the surviving code: the
         # retired packaging of a repackaging join. Every observation carrying such a code is
