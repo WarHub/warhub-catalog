@@ -36,6 +36,7 @@ _SMALL = frozenset(
 # Languages, which shops like to print in capitals after a name that is not.
 _LANGUAGES = {word.lower(): word for word in ("English", "Deutsch", "Français", "Italiano", "Español")}
 _LANGUAGES["francais"] = "Français"
+_LAST_BRACKET = re.compile(r"\((\w+?)(?:_|\)+)?$")
 # A word of four letters or more that some write in capitals and some do not is an abbreviation from
 # this many of the first on, if they are more.
 _ABBREVIATION = 3
@@ -47,6 +48,15 @@ def _shouted(word: str) -> bool:
 
 def in_capitals(name: str) -> bool:
     return name == name.upper() and re.search(r"[^\W\d_]{3}", name) is not None
+
+
+def closed(name: str) -> str:
+    """A name whose last bracket holds a binding or a language, with the bracket closed. Such a sheet cuts long
+    names (`THE CODEX (DEU`), and a few hands put something else for the end of it, or a second one."""
+    last = _LAST_BRACKET.search(name)
+    if not last or name.count("(") == name.count(")") or not (last[1] in _TAGS or last[1].lower() in _LANGUAGES):
+        return name
+    return name[: last.end(1)] + ")"
 
 
 def _words(name: str) -> list[tuple[str, str, bool]]:
@@ -153,7 +163,7 @@ def respelled(
             maker = row.manufacturer
             if maker not in spellings:
                 spellings[maker] = Spelling(names[maker], otherwise=everybody)
-            name = spellings[maker].of(row.name)
+            name = closed(spellings[maker].of(row.name))
             row = row if name == row.name else row.model_copy(update={"name": name})
         rows.append(row)
     return rows

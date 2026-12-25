@@ -1032,3 +1032,45 @@ def test_a_name_its_source_cut_short_is_finished_by_another(cut: str, fuller: st
     assert product.name == name
     # A source that does not cut names is taken at its word.
     assert resolve_attributes("games-workshop/1", members, KINDS, NO_EAN, "1").name == cut
+
+
+@pytest.mark.parametrize(
+    "stated, name",
+    [
+        ("Black Seas Rulebook -", "Black Seas Rulebook"),
+        ("Great Darcy of the Pale,", "Great Darcy of the Pale"),
+        ("Citroe\u0308n Kegresse", "Citro\u00ebn Kegresse"),
+        ("Half-", "Half"),
+        ("Kill Team: Tempestus-Aquilons", "Kill Team: Tempestus-Aquilons"),
+    ],
+)
+def test_a_name_ends_in_a_word_and_has_whole_letters(stated: str, name: str) -> None:
+    member = obs("mfr-gw:1", name=stated)
+    assert resolve_attributes("games-workshop/1", [member], KINDS, NO_EAN, "1").name == name
+
+
+def test_an_empty_code_or_picture_does_not_hide_a_stated_one() -> None:
+    members = [obs("mfr-gw:1", sku="", imageUrl=""), obs("ret-a:1", sku="60010199057", imageUrl="https://a.example/1.jpg")]
+    product = resolve_attributes("games-workshop/1", members, KINDS, NO_EAN, "1")
+    assert (product.sku, product.imageUrl) == ("60010199057", "https://a.example/1.jpg")
+    assert resolve_attributes("games-workshop/1", members[:1], KINDS, NO_EAN, "1").sku is None
+
+
+def test_the_link_is_to_a_page_that_is_still_there() -> None:
+    kinds = {**KINDS, "mfr-gx": KINDS["mfr-gw"]}
+    old = obs("mfr-gw:1", name="Old", url="https://old.example/1", priceGbp=10.0, missStreak=3)
+    new = obs("mfr-gx:1", name="New", url="https://new.example/1", priceGbp=12.0)
+    shop = obs("ret-a:1", name="Shop", url="https://a.example/1", priceGbp=9.0)
+
+    def of(*members: Observation) -> tuple[str, str | None, float | None]:
+        product = resolve_attributes("games-workshop/1", list(members), kinds, NO_EAN, "1")
+        return product.name, product.url, product.priceGbp
+
+    # The maker dropped it, and it stands on its other list. The link follows, the last price stays.
+    assert of(old, new, shop) == ("Old", "https://new.example/1", 10.0)
+    # A page the maker took down and still lists loses in everything to its other list.
+    down = old.model_copy(update={"missStreak": 0, "hints": {"pageGone": "/old/"}})
+    assert of(down, new, shop) == ("New", "https://new.example/1", 12.0)
+    # With no other list its name and price stand, and the link is to a shop that has it.
+    assert of(old, shop) == ("Old", "https://a.example/1", 10.0)
+    assert of(old) == ("Old", "https://old.example/1", 10.0)
