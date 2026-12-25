@@ -33,6 +33,10 @@ class Matches(BaseModel):
     # mis-code (e.g. a single-miniature listing tagged with an army-set's code); it is not a general
     # re-slotting tool. See resolve/join.py where `code` is computed.
     reassignCodes: dict[str, str] = Field(default_factory=dict)
+    # Listings whose number is not theirs, or cannot be told to be: the maker's shop gives one number to
+    # two different products. Such a row is read as stating no code, and its product is named by its title.
+    # Where the right number is known, `reassignCodes` is the correction.
+    rejectCodes: list[str] = Field(default_factory=list)
     # Hand corrections for a single observation attributed to the WRONG MANUFACTURER, mapping
     # observation key -> the correct manufacturer slug. Applied before anything else in
     # `join_observations`, so the corrected row groups, names and publishes as that manufacturer's.
@@ -149,6 +153,24 @@ def listed_code(
     return taxonomy.normalize_code(manufacturer, sku)
 
 
+def stated_code(
+    key: str,
+    source_id: str,
+    manufacturer: str | None,
+    sku: str | None,
+    taxonomy: Taxonomy,
+    matches: Matches,
+    sku_is_listing_id: Mapping[str, bool],
+) -> str | None:
+    """`listed_code` after the hand corrections: a row's `reassignCodes` entry, nothing for a row in
+    `rejectCodes`, else the maker's code parsed from its sku."""
+    if key in matches.reassignCodes:
+        return matches.reassignCodes[key]
+    if key in matches.rejectCodes:
+        return None
+    return listed_code(source_id, manufacturer, sku, taxonomy, sku_is_listing_id)
+
+
 def filed_under(
     key: str,
     source_id: str,
@@ -158,14 +180,11 @@ def filed_under(
     matches: Matches,
     sku_is_listing_id: Mapping[str, bool],
 ) -> str | None:
-    """The entity id a row is filed under by its own catalogue number -- its `reassignCodes`
-    entry, else the maker's code parsed from its sku -- which is what `rejectEansByCode` keys on.
-    None for a row with no manufacturer or no parseable code."""
+    """The entity id a row is filed under by its own catalogue number (`stated_code`), which is what
+    `rejectEansByCode` keys on. None for a row with no manufacturer or no parseable code."""
     if not manufacturer:
         return None
-    code = matches.reassignCodes.get(key) or listed_code(
-        source_id, manufacturer, sku, taxonomy, sku_is_listing_id
-    )
+    code = stated_code(key, source_id, manufacturer, sku, taxonomy, matches, sku_is_listing_id)
     return f"{manufacturer}/{code}" if code else None
 
 
@@ -606,9 +625,14 @@ def join_observations(
     }
 
     stated = {
-        observation.key: matches.reassignCodes.get(observation.key)
-        or listed_code(
-            observation.source_id, observation.manufacturer, observation.sku, taxonomy, sku_is_listing_id
+        observation.key: stated_code(
+            observation.key,
+            observation.source_id,
+            observation.manufacturer,
+            observation.sku,
+            taxonomy,
+            matches,
+            sku_is_listing_id,
         )
         for observation in ordered
     }

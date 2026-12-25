@@ -1,36 +1,36 @@
 summary:
-  products: 36805
+  products: 38277
   undecided: 36
   byBasis:
-    code: 14453
-    lexicon: 248
+    code: 15929
+    lexicon: 244
     mapped: 19795
     override: 102
     paint-barcode: 380
     stated: 1791
     unknown: 36
-  decidedThisRun: 34876
+  decidedThisRun: 36348
   gameSystemsByBasis:
     classified: 449
-    code: 8088
+    code: 8583
     mapped: 5435
-    not-applicable: 10320
+    not-applicable: 11173
     override: 145
-    setting: 1929
+    setting: 2049
     stated: 9352
-    unknown: 1087
+    unknown: 1091
   settingsByBasis:
-    code: 1563
-    derived: 23463
+    code: 1683
+    derived: 23958
     mapped: 287
-    not-applicable: 10391
+    not-applicable: 11244
     override: 3
-    unknown: 1098
+    unknown: 1102
   rolesByBasis:
-    code: 1133
+    code: 1874
     lexicon: 34
     mapped: 1853
-    none: 28547
+    none: 29278
     override: 64
     paint-archive: 3455
     stated: 303
@@ -149,6 +149,10 @@ deadClauses:
   - mfr-warmachine vendor=Guild Ball
   - mfr-wyrd-store productType=Bases & Accessories
   - mfr-wyrd-store productType=The Other Side Miniatures
+  - micro-art-studio code~^T0\d{4}$
+  - micro-art-studio name~\btokens?\b|\bhull point\b
+  - micro-art-studio name~^(AL MEDINAT|DAEDALUS|DELOS STATION|DISTRICT 5|FANTASY|KOKKYO|PRECINCT|TAUCETI|TRAFFIC JAM)\b
+  - micro-art-studio name~^(GAUGE|MOVE TEMPLATE)\b|^\d" CONTROL WIDGETS\b|^OBJECTIVE "CRITICAL" MARKERS 40MM 1-6\b
   - playmats-eu code~^(A|C|GWM)\d{3}-R\d?$
   - ret-goblingaming productType=Dice Accessories
   - ret-goblingaming productType=Model Bases

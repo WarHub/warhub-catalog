@@ -287,12 +287,18 @@ manufacturers:
     vendorNames: [Italeri]
   - slug: micro-art-studio
     name: Micro Art Studio
-    # 69 products, all `H00xxx`: pre-painted HDF terrain licensed for Bolt Action, made in Gdynia.
+    # A letter for the kind and five digits: `B` resin bases, `D` Discworld miniatures, `H` cut and printed
+    # HDF, `P` acrylic tokens and gauges, `T` resin scenery, `W` Wolsung; `XX` are bundles, `PCP` and `PTT`
+    # panels and trays for Infinity, `DX` painted miniatures, `HHEX` hexagonal bases.
     #
     # FIVE DIGITS, NOT THREE, AND THE WIDTH IS LOAD-BEARING. Sarissa numbers its Waterloo buildings
     # `H003`-`H008` (La Belle Alliance, Hougoumont, La Haye Sainte) on the same letter. Keying on
     # the letter alone would hand one company's buildings to the other.
-    codePattern: 'H\d{5}|[A-Z]{2,}BUNDLE'
+    codePattern: '[BDHPTW]\d{5}|XD\d{5}|DX\d{4}|HHEX\d{2}|PCPX\d{2,3}|P(CP|TT)\d{3}|PCP0MU|T[BCM][GO]\d{3}|H?XX\d{3,4}|[A-Z]{2,}BUNDLE'
+    codeRewrite:
+      - match: 'MAS([A-Z]\d{5})'
+        replace: '\1'
+        reason: gamenerdz's prefix, 13 rows; another shop sells `MASP00044`, `MASP00104` and `MASP00110` by the plain number
     vendorNames: [Micro Art Studio]
   - slug: renedra
     name: Renedra

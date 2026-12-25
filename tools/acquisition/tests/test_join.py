@@ -55,6 +55,15 @@ def test_reassign_code_splits_a_retailer_miscode_bridge() -> None:
     assert len(fixed.entities["games-workshop/99120103074"]) == 2
 
 
+def test_a_number_the_maker_gives_two_products_is_set_aside() -> None:
+    members = [
+        obs("mfr-gw:town", sku="99120110077", name="Fantasy Town Bundle"),
+        obs("mfr-gw:city", sku="99120110077", name="City Bundle"),
+    ]
+    result = join_observations(members, TAXONOMY, KINDS, Matches(rejectCodes=["mfr-gw:town", "mfr-gw:city"]))
+    assert set(result.entities) == {"games-workshop/fantasy-town-bundle", "games-workshop/city-bundle"}
+
+
 def test_join_by_normalized_code() -> None:
     result = join_observations(
         [obs("mfr-gw:necrons", sku="99120110077"), obs("ret-goblin:cp-necrons", sku="GWS99120110077")],

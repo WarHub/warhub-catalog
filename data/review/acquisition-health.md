@@ -1,6 +1,6 @@
 ## Acquisition health
 
-6 of 45 sources were not read by their latest run:
+6 of 46 sources were not read by their latest run:
 
 | source | status | run | why | recent runs |
 |---|---|---|---|---|
@@ -34,6 +34,7 @@
 | mfr-italeri | 2026-12-24 | True | 293 | 0 | ok 1 | excluded_keys=1, excluded_retracted=1, fetched_pages=22, products_seen=294, skipped_unknown_vendor=0 |
 | mfr-italeri-paints | 2026-12-24 | True | 101 | 0 | ok 1 | fetched_pages=1, products_seen=101, skipped_unknown_vendor=0 |
 | mfr-manticgames | 2026-12-24 | True | 2914 | 4 | ok 14 | detail_fetch_errors=2, details_fetched=38, details_throttled=0, excluded_keys=1, excluded_retracted=0, fetched_pages=31, gtins_found=2, pages_gone=3, products_seen=2915, reported_total=2915, skipped_unknown_vendor=0, unmapped_hints=4452 |
+| mfr-microart | 2026-12-25 | True | 1571 | 0 | ok 1 | excluded_keys=9, excluded_retracted=0, fetched_pages=38, products_seen=1580, skipped_unknown_vendor=0 |
 | mfr-mission-models | 2026-12-24 | True | 280 | 0 | ok 1 | barcodes_found=0, detail_fetch_errors=0, details_fetched=0, enumeration_capped=0, enumeration_capped_by_400=0, fetched_pages=3, kept_paint_products=280, out_of_scope_vendor=48, products_seen=329, skipped_type=1, skipped_unknown_vendor=0 |
 | mfr-monument | 2026-12-23 |  | 255 |  | ok 1 |  |
 | mfr-mr-hobby | 2026-12-23 |  | 134 |  | ok 1 |  |

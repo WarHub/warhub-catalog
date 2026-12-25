@@ -1,0 +1,20 @@
+id: mfr-microart
+kind: manufacturer
+makes: [micro-art-studio]
+strategy: prestashop
+baseUrl: https://shop.microartstudio.com
+scope:
+  manufacturer: Micro Art Studio
+  # The front shelf, which holds every product. The shop prices in złoty, which the catalog has no field for.
+  shelf: /en/2-strona-glowna
+# Nine of AK's markers, which it resells.
+excludeKeys: ['2334', '2335', '2336', '2337', '2338', '2339', '2340', '2341', '2342']
+politeness:
+  rps: 0.5
+contract:
+  # 1,571 on 2026-12-25.
+  minCount: 1335
+  maxDropPct: 30
+  requiredFieldRates:
+    name: 1.0
+    sku: 0.95
