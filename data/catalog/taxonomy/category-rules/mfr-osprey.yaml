@@ -1,0 +1,79 @@
+source: mfr-osprey
+reason: >-
+  Osprey's site states the format and the series of each title. A `Game` comes in a box, the rest are books. All
+  202 titles were read by name on 2026-12-25 for the period they are set in.
+
+
+  A title that is a whole game by itself, and that nothing else in the catalog is made for, belongs to no game
+  system: the board games but two families, and the role-playing books. Such a board game is named below when it
+  is also set in no period of history, because `generic` answers for the game and the setting at once.
+clauses:
+  # --- what it is --------------------------------------------------------------------------------
+  - category: game-accessory
+    nameMatches: '^Stargrave: Side Hustle$'
+    note: a deck of cards for the rulebook
+  - category: board-game
+    hintEquals: {format: Game}
+  - category: book
+    hintEquals: {format: Hardback}
+  - category: book
+    hintEquals: {format: Paperback}
+
+  # --- which game --------------------------------------------------------------------------------
+  - gameSystems: [konflikt-47]
+    nameMatches: '^Konflikt\b'
+    note: in Osprey's series `Bolt Action`
+  - gameSystems: [bolt-action]
+    nameMatches: '^Bolt Action: '
+  - gameSystems: [frostgrave]
+    hintEquals: {series: Frostgrave}
+  - gameSystems: [ghost-archipelago]
+    hintEquals: {series: 'Frostgrave: Ghost Archipelago'}
+  - gameSystems: [oathmark]
+    hintEquals: {series: Oathmark}
+  - gameSystems: [stargrave]
+    hintEquals: {series: Stargrave}
+  - gameSystems: [silver-bayonet]
+    hintEquals: {series: The Silver Bayonet}
+  - gameSystems: [draculas-america]
+    hintEquals: {series: Dracula's America}
+  - gameSystems: [gaslands]
+    hintEquals: {series: Gaslands}
+  - gameSystems: [last-days]
+    hintEquals: {series: 'Last Days: Zombie Apocalypse'}
+  - gameSystems: [wildlands]
+    hintEquals: {series: Wildlands}
+  - gameSystems: [undaunted]
+    nameMatches: '^Undaunted: '
+  - gameSystems: [undaunted-2200]
+    nameMatches: '^Undaunted 2200\b|^Line of Fire: Burnt Moon$'
+    note: Osprey's subtitle of the second is "An Undaunted 2200 Game"
+  - gameSystems: [ronin]
+    nameMatches: '^Ronin$'
+  - gameSystems: [of-gods-and-mortals]
+    nameMatches: '^Of Gods and Mortals$'
+  - gameSystems: [a-fistful-of-kung-fu]
+    nameMatches: '^A Fistful of Kung Fu$'
+  - gameSystems: [on-the-seven-seas]
+    nameMatches: '^On the Seven Seas$'
+  - gameSystems: [rogue-stars]
+    nameMatches: '^Rogue Stars$'
+  - gameSystems: [hairfoot-jousting]
+    nameMatches: '^Hairfoot Jousting$'
+  - gameSystems: [warriors-of-athena]
+    nameMatches: '^Warriors of Athena: '
+  - generic: true
+    nameMatches: "^(Ayar: Children of the Sun|CRAB RAGE!|Crescent Moon|Cryptid(: Urban Legends)?|Embers of Memory: A Throne of Glass Game|Escape from the Aliens in Outer Space|Flip Pick Towers|Imperium: (Classics|Horizons|Legends)|Inkling|Jonathan Strange & Mr Norrell|Katmai|Merv|Odin's Ravens|Ofrenda|Rattlesnake|Shahrazad|The King is Dead|The Lost Expedition(: .*)?|Threaded|Upland and Prairie|Village (Green|Rails))$"
+  - generic: true
+    hintEquals: {series: Osprey Roleplaying}
+
+  # --- which period ------------------------------------------------------------------------------
+  - settings: [world-war-two]
+    nameMatches: '^(Pacific Command|General Orders: World War II|War Story: Occupied France|Escape from Colditz)$'
+  - settings: [ancient-and-medieval]
+    nameMatches: "^(Dux Bellorum|Men of Bronze|Poseidon.s Warriors|Wars of the Republic|Outremer: Faith and Blood|Lion Rampant: Second Edition|Daimyo|General Orders: Sengoku Jidai|Battalion: War of the Ancients|Brian Boru)$"
+  - settings: [pike-and-shot]
+    nameMatches: "^(The Pikeman.s Lament|En Garde!|Broken Lances)$"
+    note: 1500 to 1700
+  - settings: [horse-and-musket]
+    nameMatches: "^(Absolute Emperor|Chosen Men|Fighting Sail|Honours of War|Rebels and Patriots|The Men Who Would Be Kings|With Hot Lead and Cold Steel|Bugles to the West)$"

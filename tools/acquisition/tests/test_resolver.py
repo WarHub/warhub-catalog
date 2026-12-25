@@ -878,16 +878,23 @@ def test_a_bundle_and_a_code_alias_publish_as_the_declaration_says(tmp_path: Pat
               "firstSeen": "2026-07-08", "lastSeen": "2026-09-01", "extractor": "shopify@1"}) + "\n"
         + line({"key": "ret-g:old", "name": "Belgian Carabiniers 1815", "manufacturer": "warlord-games",
                 "sku": "302412408", "ean": "5060917990387", "priceGbp": 28.0,
-                "firstSeen": "2026-07-08", "lastSeen": "2026-09-01", "extractor": "shopify@1"}) + "\n",
+                "firstSeen": "2026-07-08", "lastSeen": "2026-09-01", "extractor": "shopify@1"}) + "\n"
+        + line({"key": "ret-g:alone", "name": "Dutch Militia", "manufacturer": "warlord-games",
+                "sku": "302412409", "firstSeen": "2026-07-08", "lastSeen": "2026-09-01",
+                "extractor": "shopify@1"}) + "\n",
         encoding="utf-8", newline="\n",
     )
     write_yaml(paths.matches, {
         "bundles": {"warlord-games/109930002": "warlord-games/101010004"},
-        "codeAliases": {"warlord-games/302412408": "warlord-games/302412504"},
+        "codeAliases": {"warlord-games/302412408": "warlord-games/302412504",
+                        "warlord-games/302412409": "warlord-games/302412505"},
     })
 
     catalog = resolve_catalog(paths)
     by_id = {p.id: p for p in catalog["warlord-games"]}
+    # No shop states this box's own code, and its record has it all the same.
+    alone = by_id.pop("warlord-games/302412505")
+    assert (alone.productCode, alone.additionalCodes, alone.sku) == ("302412505", ["302412409"], None)
     assert sorted(by_id) == ["warlord-games/101010004", "warlord-games/109930002", "warlord-games/302412504"]
 
     book, bundle, box = (by_id[i] for i in sorted(by_id))

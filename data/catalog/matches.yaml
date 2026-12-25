@@ -184,6 +184,15 @@ joins:
 #
 # NOT USED AS EVIDENCE: any of these records' own url slugs or image filenames.
 reassignManufacturer:
+  # Osprey's rulebooks, which Warlord's store resells under North Star's numbers (codeAliases has the ISBNs).
+  'legacy-catalog:warlord-games/bolt-action/general/frostgrave-in-to-the-breeding-pits': osprey-games
+  'legacy-catalog:warlord-games/bolt-action/general/frostgrave-forgotten-pacts': osprey-games
+  'legacy-catalog:warlord-games/bolt-action/general/frostgrave-ii-rulebook': osprey-games
+  'mfr-warlord-store:frostgrave-ii-rulebook': osprey-games
+  'legacy-catalog:warlord-games/bolt-action/general/oathmark-battle-of-the-lost-age': osprey-games
+  'mfr-warlord-store:oathmark-battle-of-the-lost-age': osprey-games
+  'legacy-catalog:warlord-games/bolt-action/general/stargrave': osprey-games
+  'ret-goblingaming:the-frostgrave-folio': osprey-games
   # Four mats Warlord sells under its own numbers (809710002-809710005) and Playmats.eu makes. The
   # store's vendor field names the supplier; the product number is Warlord's. The legacy rows are
   # listed because `manufacturerIsShelf` would otherwise move them after the store's vendor.
@@ -2514,7 +2523,15 @@ rejectCodes:
 #   once marked STORE ONLY for the shops that resell it (59476), with one text.
 # The Colour Forge's 10th edition objective markers: 54437 is an empty page in its shop, with no text and
 #   no picture; 54646 is the finished one, under the same name and price.
+# Osprey's titles: the code is the ISBN, and shops order a title by North Star's number for it, `BP` and four
+#   digits. Each pair is one title by its name, and by its barcode where a shop states both.
 codeAliases:
+  osprey-games/BP1529: osprey-games/9781472815743
+  osprey-games/BP1550: osprey-games/9781472815774
+  osprey-games/BP1562: osprey-games/9781472818508
+  osprey-games/BP1725: osprey-games/9781472833044
+  osprey-games/BP1732: osprey-games/9781472834683
+  osprey-games/OSPSGV001: osprey-games/9781472837509
   # Radaddel's "AdeptiCon Spray Team - 6 Paints (6x22ml)" is the maker's "AdeptiCon Paint Set", the box
   # of S37-S42, by the number it has among the Signature Series sets.
   monument-hobbies/MPA-SET-S07: monument-hobbies/MPA-SET-ACON

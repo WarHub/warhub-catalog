@@ -1,26 +1,30 @@
 manufacturer: warlord-games
 products:
   - id: warlord-games/WGB-07
-    name: Bolt Action Armies Of France And The Allies
+    name: 'Bolt Action: Armies of France and the Allies'
     manufacturer: warlord-games
     productCode: WGB-07
     sku: WGB-07
     ean: '9781780960920'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     gameSystems:
       - bolt-action
     faction: french
-    gameSystemsBasis: code
+    gameSystemsBasis: mapped
     settings:
       - world-war-two
     settingsBasis: derived
     category: book
-    categoryBasis: code
-    status: discontinued
+    categoryBasis: mapped
+    status: current
+    availability: in_stock
     firstSeen: '2026-07-13'
-    url: https://web.archive.org/web/20220928105123/https://tistaminis.com/products/bolt-action-armies-of-france-and-the-allies-new
+    priceGbp: 25.0
+    url: https://www.ospreypublishing.com/uk/bolt-action-armies-of-france-and-the-allies-9781780960920/
+    imageUrl: https://res.cloudinary.com/bloomsbury-atlas/image/upload/w_360,c_scale,dpr_1.5/jackets/9781780960920.jpg
     evidence:
       - arc-tistaminis:/products/bolt-action-armies-of-france-and-the-allies-new
+      - mfr-osprey:9781780960920
   - id: warlord-games/WGB-08
     name: Bolt Action Armies Of Italy
     manufacturer: warlord-games
@@ -43,39 +47,15 @@ products:
     evidence:
       - arc-tistaminis:/products/bolt-action-armies-of-italy-new
   - id: warlord-games/WGB-09
-    name: Tank War (English)
+    name: 'Bolt Action: Tank War'
     manufacturer: warlord-games
     productCode: WGB-09
-    sku: '113378'
+    sku: '9781472807373'
     ean: '9781472807373'
-    eanConfidence: provisional
-    gameSystems:
-      - bolt-action
-    gameSystemsBasis: mapped
-    settings:
-      - world-war-two
-    settingsBasis: derived
-    category: book
-    categoryBasis: code
-    status: current
-    availability: in_stock
-    firstSeen: '2026-07-13'
-    priceEur: 24.95
-    url: https://www.radaddel.de/tank-war-englisch
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/113378-tank-war-englisch-wgb-09-1.webp?v=1781190185
-    evidence:
-      - ret-radaddel:/tank-war-englisch
-      - ret-radaddel:tank-war-englisch
-  - id: warlord-games/WGB-10
-    name: Battleground Europe - Bolt Action
-    manufacturer: warlord-games
-    productCode: WGB-10
-    sku: WGB-10
-    ean: '9781472807380'
     eanConfidence: confirmed
     gameSystems:
       - bolt-action
-    gameSystemsBasis: code
+    gameSystemsBasis: mapped
     settings:
       - world-war-two
     settingsBasis: derived
@@ -84,11 +64,38 @@ products:
     status: current
     availability: in_stock
     firstSeen: '2026-07-13'
-    priceGbp: 20.0
-    url: https://www.goblingaming.co.uk/products/battleground-europe
-    imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/products/supplement-battleground-europe-softback-bolt-actio.jpg?v=1560792730
+    priceGbp: 25.0
+    priceEur: 24.95
+    url: https://www.ospreypublishing.com/uk/bolt-action-tank-war-9781472807373/
+    imageUrl: https://res.cloudinary.com/bloomsbury-atlas/image/upload/w_360,c_scale,dpr_1.5/jackets/9781472807373.jpg
+    evidence:
+      - mfr-osprey:9781472807373
+      - ret-radaddel:/tank-war-englisch
+      - ret-radaddel:tank-war-englisch
+  - id: warlord-games/WGB-10
+    name: 'Bolt Action: Battleground Europe'
+    manufacturer: warlord-games
+    productCode: WGB-10
+    sku: WGB-10
+    ean: '9781472807380'
+    eanConfidence: confirmed
+    gameSystems:
+      - bolt-action
+    gameSystemsBasis: mapped
+    settings:
+      - world-war-two
+    settingsBasis: derived
+    category: book
+    categoryBasis: mapped
+    status: current
+    availability: in_stock
+    firstSeen: '2026-07-13'
+    priceGbp: 25.0
+    url: https://www.ospreypublishing.com/uk/bolt-action-battleground-europe-9781472807380/
+    imageUrl: https://res.cloudinary.com/bloomsbury-atlas/image/upload/w_360,c_scale,dpr_1.5/jackets/9781472807380.jpg
     evidence:
       - arc-tistaminis:/products/bolt-action-battlegroup-europe-new
+      - mfr-osprey:9781472807380
       - ret-goblingaming:battleground-europe
   - id: warlord-games/WGB-10-EBOO
     name: 'Digital Battleground Europe: D-Day to Germany - Bolt Action Theatre Book eBook'
@@ -159,7 +166,7 @@ products:
       - legacy-catalog:warlord-games/bolt-action/british/digital-battleground-europe-d-day-to-germany-bolt-action-theatre-book-pdf
       - mfr-warlord-store:digital-battleground-europe-d-day-to-germany-bolt-action-theatre-book-pdf
   - id: warlord-games/WGB-12
-    name: Germany Strikes! - Bolt Action
+    name: 'Bolt Action: Germany Strikes!'
     manufacturer: warlord-games
     productCode: WGB-12
     sku: WGB-12
@@ -168,7 +175,7 @@ products:
     gameSystems:
       - bolt-action
     faction: german
-    gameSystemsBasis: code
+    gameSystemsBasis: mapped
     settings:
       - world-war-two
     settingsBasis: derived
@@ -177,14 +184,15 @@ products:
     status: current
     availability: in_stock
     firstSeen: '2026-07-13'
-    priceGbp: 12.5
-    url: https://www.goblingaming.co.uk/products/germany-strikes
-    imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/products/supplement-germany-strikes-softback-bolt-action-wa.jpg?v=1560792730
+    priceGbp: 25.0
+    url: https://www.ospreypublishing.com/uk/bolt-action-germany-strikes-9781472807410/
+    imageUrl: https://res.cloudinary.com/bloomsbury-atlas/image/upload/w_360,c_scale,dpr_1.5/jackets/9781472807410.jpg
     evidence:
       - arc-tistaminis:/products/bolt-action-germany-strikes-new
+      - mfr-osprey:9781472807410
       - ret-goblingaming:germany-strikes
   - id: warlord-games/WGB-13
-    name: Empires in Flames
+    name: 'Bolt Action: Empires in Flames'
     manufacturer: warlord-games
     productCode: WGB-13
     sku: WGB-13
@@ -201,17 +209,18 @@ products:
     status: current
     availability: in_stock
     firstSeen: '2026-07-13'
-    priceGbp: 20.0
+    priceGbp: 25.0
     priceEur: 26.95
-    url: https://www.goblingaming.co.uk/products/empires-in-flames
-    imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/products/supplement-empires-in-flames-softback-bolt-action.jpg?v=1560792735
+    url: https://www.ospreypublishing.com/uk/bolt-action-empires-in-flames-9781472807403/
+    imageUrl: https://res.cloudinary.com/bloomsbury-atlas/image/upload/w_360,c_scale,dpr_1.5/jackets/9781472807403.jpg
     evidence:
       - arc-tistaminis:/products/bolt-action-empire-in-flames-new
+      - mfr-osprey:9781472807403
       - ret-goblingaming:empires-in-flames
       - ret-radaddel:/empires-in-flames-englisch
       - ret-radaddel:empires-in-flames-englisch
   - id: warlord-games/WGB-14
-    name: Duel in the Sun - Bolt Action
+    name: 'Bolt Action: Duel in the Sun'
     manufacturer: warlord-games
     productCode: WGB-14
     sku: WGB-14
@@ -228,12 +237,13 @@ products:
     status: current
     availability: in_stock
     firstSeen: '2026-07-13'
-    priceGbp: 20.0
+    priceGbp: 25.0
     priceEur: 22.75
-    url: https://www.goblingaming.co.uk/products/duel-in-the-sun
-    imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/products/supplement-duel-in-the-sun-softback-bolt-action-wa.jpg?v=1560792735
+    url: https://www.ospreypublishing.com/uk/bolt-action-duel-in-the-sun-9781472807427/
+    imageUrl: https://res.cloudinary.com/bloomsbury-atlas/image/upload/w_360,c_scale,dpr_1.5/jackets/9781472807427.jpg
     evidence:
       - arc-tistaminis:/products/bolt-action-duel-in-the-sun-new
+      - mfr-osprey:9781472807427
       - ret-goblingaming:duel-in-the-sun
       - ret-radaddel:/duel-in-the-sun-englisch
       - ret-radaddel:duel-in-the-sun-englisch
@@ -2840,7 +2850,7 @@ products:
     name: Bolt Action 101st Airborne Dice Bag
     manufacturer: warlord-games
     productCode: WGB-BAG-02
-    sku: '132073'
+    sku: WGB-BAG-02
     ean: '5060917995030'
     eanConfidence: provisional
     gameSystems:

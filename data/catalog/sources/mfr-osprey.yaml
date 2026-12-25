@@ -1,0 +1,57 @@
+id: mfr-osprey
+kind: manufacturer
+makes: [osprey-games, warlord-games]
+strategy: osprey
+baseUrl: https://www.ospreypublishing.com
+scope:
+  manufacturer: Osprey Games
+  imprint: Osprey Games
+  # The rulebooks from before 2016 have the parent's imprint.
+  series: [Osprey Wargames, Frostgrave, Bolt Action]
+  shelves:
+  - /uk/osprey-games/
+  - /uk/osprey-games/board-card-games/
+  - /uk/osprey-games/osprey-adventures/
+  - /uk/osprey-games/roleplaying-games/
+  - /uk/osprey-games/wargames/
+  - /uk/osprey-games/wargames/bolt-action/
+  - /uk/osprey-games/wargames/frostgrave/
+  - /uk/osprey-games/wargames/oathmark/
+  - /uk/osprey-games/wargames/osprey-wargames/
+  - /uk/osprey-games/wargames/other-wargames/
+  - /uk/osprey-games/wargames/stargrave/
+  - /uk/osprey-games/wargames/the-silver-bayonet/
+  # In the site's list of addresses (Resources/Sitemaps/Products_OS_UK_00.xml), and linked by no title read.
+  titles:
+  - /uk/black-ops-9781472807816/
+  - /uk/bolt-action-armies-of-france-and-the-allies-9781780960920/
+  - /uk/bolt-action-armies-of-germany-9781472817815/
+  - /uk/bolt-action-armies-of-germany-9781782009559/
+  - /uk/bolt-action-armies-of-the-allies--axis-third-edition-9781472864161/
+  - /uk/bolt-action-battleground-europe-9781472807380/
+  - /uk/bolt-action-germany-strikes-9781472807410/
+  - /uk/bolt-action-tank-war-9781472807373/
+  - /uk/bolt-action-world-war-ii-wargames-rules-9781472814951/
+  - /uk/bolt-action-world-war-ii-wargames-rules-9781782009696/
+  - /uk/bugles-to-the-west-9781472874511/
+  - /uk/cthulhu-campaigns-9781472816009/
+  - /uk/elf-warfare-9781472810564/
+  - /uk/nazi-moonbase-9781472814913/
+  - /uk/silver-bayonet-south-america-in-search-of-el-dorado-9781472873781/
+  - /uk/silver-bayonet-the-barbary-coast-9781472875426/
+  - /uk/warriors-of-athena-voyages-9781472876683/
+  - /uk/wildlands-map-pack-2-9781472841117/
+  - /uk/wildlands-the-ancients-9781472841551/
+  - /uk/world-aflame-9781849086820/
+# Warlord sells the Bolt Action books under its own numbers.
+makerByVendor:
+  Bolt Action: warlord-games
+politeness:
+  rps: 0.5
+contract:
+  # 202 on 2026-12-25.
+  minCount: 172
+  maxDropPct: 30
+  requiredFieldRates:
+    name: 1.0
+    ean: 1.0

@@ -9,6 +9,7 @@ from warhub_acquisition.acquire.strategies import italeri  # noqa: F401
 from warhub_acquisition.acquire.strategies import lightspeed  # noqa: F401
 from warhub_acquisition.acquire.strategies import mr_hobby  # noqa: F401
 from warhub_acquisition.acquire.strategies import opencart_paints  # noqa: F401
+from warhub_acquisition.acquire.strategies import osprey  # noqa: F401
 from warhub_acquisition.acquire.strategies import playwright_wp  # noqa: F401
 from warhub_acquisition.acquire.strategies import prestashop  # noqa: F401
 from warhub_acquisition.acquire.strategies import reaper  # noqa: F401

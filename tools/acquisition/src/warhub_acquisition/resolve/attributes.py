@@ -108,6 +108,12 @@ def _whole_name(members: list[Observation], cut_at: dict[str, int]) -> str:
     return next(longer, first.name)
 
 
+def _holds(sku: str | None, code: str | None) -> bool:
+    """Whether a shop's number is the code, whatever a shop put around or into it (`VAL-ST-CAM003`)."""
+    squash = lambda text: re.sub(r"[^A-Z0-9]", "", (text or "").upper())
+    return bool(code) and squash(code) in squash(sku)
+
+
 def resolve_attributes(
     entity: str,
     members: list[Observation],
@@ -187,7 +193,13 @@ def resolve_attributes(
 
     fields: dict[str, object] = {}
     for name in _DIRECT_FIELDS:
-        eligible = [m for m in _for(name) if name != "sku" or m.key not in foreign]
+        eligible = _for(name)
+        if name == "sku" and member_codes is not None:
+            # A number that holds this record's code comes before one that does not: a publisher's shop
+            # numbers a book by its ISBN, and a retailer by its own `137962`.
+            eligible = sorted(
+                (m for m in eligible if m.key not in foreign), key=lambda m: not _holds(m.sku, code)
+            )
         fields[name] = _first([_stated(member, name, withdrawn) for member in eligible])
     for name in _HINT_FIELDS:
         fields[name] = _first([_claimed(member, name) for member in _for(name)])
