@@ -1,7 +1,7 @@
 """resolve/spelling.py: a name its source prints in capitals is written the way other names write its words."""
 import pytest
 
-from warhub_acquisition.resolve.spelling import Spelling, in_capitals
+from warhub_acquisition.resolve.spelling import Spelling, closed, in_capitals
 
 EVERYBODY = Spelling(["The Lord of the Rings", "German Set of Dice", "Rat in a Trap"])
 GW = Spelling(
@@ -73,3 +73,21 @@ def test_only_a_name_with_a_word_in_it_is_in_capitals() -> None:
     assert in_capitals("ORKS")
     assert not in_capitals("XV8")
     assert not in_capitals("Orks")
+
+
+@pytest.mark.parametrize(
+    "printed, written",
+    [
+        ("Kriegsbuch: Skaven (DEU", "Kriegsbuch: Skaven (DEU)"),
+        ("Kriegsbuch: Skaven (Deutsch", "Kriegsbuch: Skaven (Deutsch)"),
+        ("Cartes Techniques: Aeldari (Français_", "Cartes Techniques: Aeldari (Français)"),
+        ("Codex: Space Marines (HB) (Español))", "Codex: Space Marines (HB) (Español)"),
+        ("Codex: Space Marines (HB", "Codex: Space Marines (HB)"),
+        ("Codex: Space Marines (HB) (ENG)", "Codex: Space Marines (HB) (ENG)"),
+        # Cut within the bracket: what it held is not known.
+        ("Kriegsbuch: Daughters of Khaine (Deu", "Kriegsbuch: Daughters of Khaine (Deu"),
+        ("Tomo de Batalla: Español)", "Tomo de Batalla: Español)"),
+    ],
+)
+def test_a_bracket_the_sheet_cut_off_is_closed(printed: str, written: str) -> None:
+    assert closed(printed) == written

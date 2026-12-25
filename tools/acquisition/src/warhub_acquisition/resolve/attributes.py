@@ -1,5 +1,6 @@
 """Fold an entity's observations into one canonical record; derive lifecycle."""
 import re
+import unicodedata
 from collections.abc import Iterable
 
 from warhub_acquisition.models.catalog import CanonicalProduct, Overrides
@@ -27,10 +28,16 @@ _HINT_FIELDS = (
     "description", "role",
 )
 _DIRECT_FIELDS = ("name", "sku", "availability", "url", "imageUrl", "priceGbp", "priceUsd", "priceEur", "priceCad")
+_OF_THE_PAGE = ("url", "availability")
 
 
 def _first(values: list[object | None]) -> object | None:
     return next((value for value in values if value is not None), None)
+
+
+def _is_dropped(row: Observation, miss_threshold: int) -> bool:
+    """Whether the shop no longer lists the product."""
+    return row.missStreak >= miss_threshold or page_is_gone(row)
 
 
 def _lifecycle(members: list[Observation], kinds: dict[str, str], miss_threshold: int) -> tuple[str, bool]:
@@ -65,7 +72,7 @@ def _lifecycle(members: list[Observation], kinds: dict[str, str], miss_threshold
 
     live = [member for member in members if not member.archived and kind[member.key] != "barcode-db"]
     shops = [member for member in live if kind[member.key] != "curated"]
-    dropped = {m.key for m in shops if m.missStreak >= miss_threshold or page_is_gone(m)}
+    dropped = {m.key for m in shops if _is_dropped(m, miss_threshold)}
     listed = [m for m in shops if m.key not in dropped and not says_discontinued(m)]
     if any(kind[member.key] == "manufacturer" for member in listed):
         return "current", False
@@ -94,8 +101,11 @@ def _stated(member: Observation, name: str, on_sale: bool) -> object | None:
     A page read from a web archive (`archiveTimestamp`) is the page as it was. Its address may lead
     nowhere today, so the link is to the capture. Its price is what the maker or shop asked then: the
     last one, for a product no longer sold, and out of date for one that is.
+    An empty text states nothing, and must not stand before what another row says.
     """
     value = getattr(member, name)
+    if value == "":
+        return None
     if name == "imageUrl" and value and _NO_PICTURE.search(value):
         return None
     captured = member.hints.get("archiveTimestamp")
@@ -121,6 +131,12 @@ def _whole_name(members: list[Observation], cut_at: dict[str, int]) -> str:
     begins = _letters(first.name)
     longer = (m.name for m in members[1:] if _letters(m.name).startswith(begins) and len(_letters(m.name)) > len(begins))
     return next(longer, first.name)
+
+
+def _tidied(name: str) -> str:
+    """The name without a separator left over at its end (`Black Seas Rulebook -`), and with each letter one
+    character (an e with two dots after it is `ë`)."""
+    return unicodedata.normalize("NFC", re.sub(r"\s*[-–,;:]+$", "", name))
 
 
 def _holds(sku: str | None, code: str | None) -> bool:
@@ -149,12 +165,14 @@ def resolve_attributes(
     # old-packaging manufacturer page could pin a stale price over the current one. This does NOT
     # touch the curated>manufacturer>retailer>archive kind ladder: it only breaks ties WITHIN a
     # kind, and is a no-op for the single-code majority (no member is superseded there). A
-    # promotion's copy of a listing loses the same way (resolve/listings.py).
+    # promotion's copy of a listing loses the same way (resolve/listings.py), and so does a page its
+    # shop has taken down and still states an old price for.
     ordered = sorted(
         members,
         key=lambda m: (
             KIND_PRIORITY.get(kind_of(m, kinds), 9),
             m.key in superseded or is_gift_copy(m.key),
+            page_is_gone(m),
             m.key,
         ),
     )
@@ -186,10 +204,15 @@ def resolve_attributes(
     # of. See SourceDescriptor.staleFields for the four-way measurement that made this per-field.
     stale = {sid: frozenset(names) for sid, names in (stale_fields or {}).items() if names}
 
+    # The link is to a page that opens, whoever's it is, before one that was taken down. Everything else a
+    # maker said before it dropped the product stands: its last price is newer than its trade form's.
+    gone = {m.key for m in members if _is_dropped(m, miss_threshold)}
+
     def _for(name: str) -> list[Observation]:
-        if not stale:
-            return ordered
-        return sorted(ordered, key=lambda m: name in stale.get(m.source_id, frozenset()))
+        return sorted(
+            ordered,
+            key=lambda m: (name in stale.get(m.source_id, frozenset()), name in _OF_THE_PAGE and m.key in gone),
+        )
 
     # A HINT A SOURCE DECLARES AS ITS OWN FILL IS NOT A CLAIM ABOUT THIS PRODUCT, so it never
     # enters the fold. `SourceDescriptor.defaultHints` names those values; until now it only
@@ -218,7 +241,7 @@ def resolve_attributes(
         fields[name] = _first([_stated(member, name, on_sale) for member in eligible])
     for name in _HINT_FIELDS:
         fields[name] = _first([_claimed(member, name) for member in _for(name)])
-    fields["name"] = _whole_name(_for("name"), names_cut_at or {})
+    fields["name"] = _tidied(_whole_name(_for("name"), names_cut_at or {}))
 
     # A SOURCE ROW NAMES ONE GAME, AND SO DOES THIS FOLD. Measured 2026-09-01 over all 19,904
     # observations carrying a `gameSystem` hint -- legacy-catalog, mfr-gw-algolia,
