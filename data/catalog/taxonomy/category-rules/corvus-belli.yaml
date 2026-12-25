@@ -99,6 +99,10 @@ clauses:
       each novel has one setting, and it is Infinity's.
 
   # --- WHICH GAME ------------------------------------------------------------------------------
+  - codeMatches: '^IHL\d'
+    gameSystems: [hexadome]
+  - codeMatches: '^(CB)?REM'
+    gameSystems: [rem-racers]
   # Aristeia! first -- it shares the Infinity code block and the Infinity retailer shelf.
   - codeMatches: '^(CBARI|ARI\d)'
     gameSystems: [aristeia]
@@ -125,7 +129,7 @@ clauses:
       organised-play kits: tokens, patches, posters and a promotional model for running an event
   - nameMatches: '\b(ITS book|rulebook|core rules|human sphere( N3)?|hyperthermal|infinity N\d \(EN\)|infinity: endsong)$|\bITS book\b|\bhyperthermal\b|^infinity N\d\b'
     category: book
-  - codeMatches: '^(288100|289300)$'
+  - codeMatches: '^(288003|289303)$'
     category: book
     note: comics set in Infinity, the limited editions with a model in the box
   - nameMatches: '\badvanced tactics decks?\b|\btemplates?\b|^marcadores\b|\bthematic rule\b'
@@ -147,3 +151,53 @@ clauses:
   - nameMatches: '\((TAG|spitfire/ ?boarding shotgun|viral pistol|thunderbolt, light shotgun|chain rifle, panzerfaust|AP marksman rifle|engineer & remote)\)$|^(skyhounds|stingers|switchers|tarkshyas|tech bee|thamyris|the nazarova twins|yuan yuan|zeybek)\b'
     category: miniatures
     note: Radaddel's German shelf gives units by their name and weapon alone
+
+  # --- WHOSE ARMY ------------------------------------------------------------------------------
+  # The four digits a number starts with name the army. Measured 2026-12-25 over the 750 records whose
+  # title at a shop names one: 742 agree, and the seven that belong elsewhere come first. The maker's
+  # own filter by army is no better guide: it lists a mercenary under every army that may hire one.
+  # `2800` is boxes for two armies.
+  - codeMatches: '^280748$'
+    faction: tohaa
+  - codeMatches: '^(280784|281256|28155[12])$'
+    faction: ariadna
+  - codeMatches: '^281216$'
+    faction: yu-jing
+  - codeMatches: '^281301$'
+    faction: jsa
+  - codeMatches: '^(2801|2811)\d\d\b'
+    faction: ariadna
+  - codeMatches: '^(2802|2812)\d\d\b'
+    faction: panoceania
+  - codeMatches: '^(2803|2813)\d\d\b'
+    faction: yu-jing
+  - codeMatches: '^(2804|2814)\d\d\b'
+    faction: haqqislam
+  - codeMatches: '^(2805|2815)\d\d\b'
+    faction: nomads
+  - codeMatches: '^(2806|2816)\d\d\b'
+    faction: combined-army
+  - codeMatches: '^(2807)\d\d\b'
+    faction: na2
+  - codeMatches: '^(2808)\d\d\b'
+    faction: aleph
+  - codeMatches: '^(2809)\d\d\b'
+    faction: tohaa
+  - codeMatches: '^(2817)\d\d\b'
+    faction: jsa
+  - codeMatches: '^(2820)\d\d\b'
+    faction: o-12
+  - codeMatches: '^WW01'
+    faction: northern-tribes
+  - codeMatches: '^WW02'
+    faction: hegemony-of-embersig
+  - codeMatches: '^WW03'
+    faction: syenann
+  - codeMatches: '^WW04'
+    faction: yaldabaoth
+  - codeMatches: '^WW05'
+    faction: feudom
+  - codeMatches: '^WW06'
+    faction: mounthaven
+  - codeMatches: '^WW07'
+    faction: red-caps
