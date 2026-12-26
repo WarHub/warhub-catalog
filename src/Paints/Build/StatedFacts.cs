@@ -6,7 +6,8 @@ namespace WarHub.Catalog.Paints;
 internal sealed class StatedFacts(Brand brand, IReadOnlyList<Draft> drafts)
 {
     private readonly PaintIndex index = new([.. drafts.Select(draft => draft.Paint)]);
-    private readonly ILookup<PaintKey, Addition> additions = brand.Harvest.Additions.ToLookup(addition => brand.Decisions.NameOf(new(addition.Name, addition.Set, addition.ProductCode)));
+    private readonly ILookup<PaintKey, (PaintKey Key, Addition Addition)> additions = brand.Harvest.Additions
+        .Select(addition => (Key: brand.Decisions.NameOf(new(addition.Name, addition.Set, addition.ProductCode)), addition)).ToLookup(added => added.Key.WithoutCode);
 
     /// <summary>The entry that means this very paint: by its name, set and code, or by name and set when that is clear.</summary>
     public Enrichment? EntryOf(Paint paint)
@@ -20,7 +21,10 @@ internal sealed class StatedFacts(Brand brand, IReadOnlyList<Draft> drafts)
     /// <summary>What kind of paint its maker says it is, by the addition it came from and by its entry.</summary>
     public StatedKind KindOf(Paint paint)
     {
-        var (addition, entry) = (additions[PaintKey.Of(paint)].FirstOrDefault(), EntryOf(paint));
+        // The list may know a code that the maker's page leaves out.
+        var (key, named) = (PaintKey.Of(paint), additions[PaintKey.NameAndSetOf(paint)].ToList());
+        var addition = named.Find(added => added.Key == key).Addition ?? named.Find(added => added.Key.Code is null).Addition;
+        var entry = EntryOf(paint);
         return new(addition?.Type ?? entry?.Type, addition?.Finish ?? entry?.Finish, addition?.Metallic ?? entry?.Metallic);
     }
 }

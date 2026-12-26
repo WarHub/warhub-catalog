@@ -13,8 +13,8 @@ internal static class Merge
     {
         Id = published.Id,
         FirstSeen = published.FirstSeen,
-        // A list may write a code in other letters, and people look it up as it was published.
-        ProductCode = string.Equals(fresh.ProductCode, published.ProductCode, StringComparison.OrdinalIgnoreCase) ? published.ProductCode : fresh.ProductCode,
+        // A list may write a code in another way, and people look it up as it was published.
+        ProductCode = NameKey.Letters(fresh.ProductCode ?? "") == NameKey.Letters(published.ProductCode ?? "") ? published.ProductCode : fresh.ProductCode,
         // Sources drop old paints sooner than they say that one is gone, so a paint once gone stays gone.
         Status = published.Status == Status.Discontinued ? published.Status : fresh.Status,
         Ean = fresh.Ean ?? published.Ean,
@@ -26,6 +26,15 @@ internal static class Merge
         PriceEur = fresh.PriceEur ?? published.PriceEur,
         PriceCad = fresh.PriceCad ?? published.PriceCad,
         Details = fresh.Details.ColouredBy(published.Details).Holding(NetContents.Of(fresh.Details).Over(NetContents.Of(published.Details))),
+    };
+
+    /// <summary>A paint of the list with what its maker's shop, or people, say of it. The list has only its name, its colour and at times its code.</summary>
+    public static Paint And(this Paint listed, Paint stated) => listed.Onto(stated) with
+    {
+        ProductCode = stated.ProductCode ?? listed.ProductCode,
+        Status = stated.Status == Status.Current ? listed.Status : stated.Status,
+        SoldSeparately = listed.SoldSeparately ?? stated.SoldSeparately,
+        SupersededBy = listed.SupersededBy ?? stated.SupersededBy,
     };
 
     /// <summary>The barcodes beside the primary one. One that was replaced is among them: people still scan the old pot.</summary>

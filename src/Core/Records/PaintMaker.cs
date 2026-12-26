@@ -14,6 +14,8 @@ public sealed partial record PaintMaker
     public IReadOnlyList<string> BoxesOf { get; init; } = [];
     /// <summary>The list in <c>paints/arcturus</c> that the brand is built from. Without one, what the harvest found is all of it.</summary>
     public string? Arcturus { get; init; }
+    /// <summary>The sets that this list calls otherwise than we do, and our name of each. Decisions on their paints go by ours.</summary>
+    public IReadOnlyDictionary<string, string> ArcturusSets { get; init; } = ReadOnlyDictionary<string, string>.Empty;
     /// <summary>For a brand that goes on under another name.</summary>
     public FormerBrand? Former { get; init; }
     /// <summary>
@@ -54,6 +56,8 @@ public sealed record PaintRange
     public string? Finish { get; init; }
     /// <summary>Metallics stand among its see-through paints.</summary>
     public bool HasMetallics { get; init; }
+    /// <summary>The maker has ended it and we have all of it. A paint that the list puts there now belongs to another range and is left out.</summary>
+    public bool IsClosed { get; init; }
 }
 
 /// <summary>A pattern for names or codes, in any case, and what a paint that fits it is.</summary>

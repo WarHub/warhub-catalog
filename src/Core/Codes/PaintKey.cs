@@ -13,9 +13,10 @@ public readonly record struct PaintKey(string Name, string Set, string? Code, st
 
     /// <summary>
     /// When are two paints the same? When set, name and code are, whatever their case, spaces and quotes: <c>set|name|code</c>.
+    /// Of a code only letters and digits count: AMP-006 is AMP006, and PB 60 is PB60.
     /// What a shop or a box calls a paint does not count here. It only finds one, by <see cref="PaintIndex"/>.
     /// </summary>
-    public string Identity => Release is null ? $"{NameKey.Identity(Set)}|{NameKey.Identity(Name)}|{NameKey.Identity(Code ?? "")}" : OfRelease + NameKey.Identity(Release);
+    public string Identity => Release is null ? $"{NameKey.Identity(Set)}|{NameKey.Identity(Name)}|{NameKey.Letters(Code ?? "")}" : OfRelease + NameKey.Identity(Release);
 
     /// <summary>Name and set alone, by which a file names a paint where no other of the brand has both.</summary>
     public PaintKey WithoutCode => this with { Code = null };

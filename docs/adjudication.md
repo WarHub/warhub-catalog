@@ -197,6 +197,16 @@ In the diff, a paint appears that is an old one under another name. Before that 
 `aliases` the new spelling and the old one, each as range, name, code and colour. They then stay one paint,
 with its id and history.
 
+If the list of miniature-paints calls a whole range otherwise, write its name and ours under `arcturusSets` in
+`data/paints/makers/<brand>.yaml`. The body of the pull request says which new paints have the name or code of
+a published one. That alone does not make them the same: two ranges may each have a Blood Red.
+
+### The list puts paints into a range that has ended
+
+Give the range `isClosed: true` in `data/paints/makers/<brand>.yaml`. The list then adds nothing to it. We must
+have the whole range, by the maker's own word. If the maker sells the paints under another range, its shop
+names them.
+
 ### A paint is published twice
 
 `retract`: the range, name, code and colour of the copy that goes, as they stand in the brand file. The other
