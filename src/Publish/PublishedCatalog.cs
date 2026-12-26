@@ -1,0 +1,172 @@
+using WarHub.Catalog.Core;
+
+namespace WarHub.Catalog.Publish;
+
+/// <summary>What a release is made from.</summary>
+public sealed record PublishInputs(IReadOnlyList<Product> Products, IReadOnlyList<BrandFile> Brands, IReadOnlyDictionary<string, SetContentsFile> SetContents,
+    EquivalencesFile Equivalences, Taxonomy Taxonomy)
+{
+    public static PublishInputs From(DataFolder data) => new(data.Products, data.Brands, data.SetContents, data.Equivalences, data.Taxonomy);
+}
+
+public sealed record GameWithProducts(Game Game, IReadOnlyList<PublishedProduct> Products);
+
+public sealed record BrandWithPaints(PublishedBrand Brand, IReadOnlyList<PublishedPaint> Paints);
+
+/// <summary>All that a release says: the records of both catalogs, each knowing those of the other that it belongs to.</summary>
+public sealed record PublishedCatalog
+{
+    public required IReadOnlyList<PublishedProduct> Products { get; init; }
+    /// <summary>By slug; only the games that a product is for.</summary>
+    public required IReadOnlyList<GameWithProducts> Games { get; init; }
+    /// <summary>The settings of these games, by slug.</summary>
+    public required IReadOnlyList<LabelledKey> Settings { get; init; }
+    /// <summary>By slug, each with its paints.</summary>
+    public required IReadOnlyList<BrandWithPaints> Brands { get; init; }
+    public required IReadOnlyList<PublishedPaint> Paints { get; init; }
+    public required Barcodes Barcodes { get; init; }
+    public required BoxedSets Sets { get; init; }
+
+    public static PublishedCatalog Of(PublishInputs inputs)
+    {
+        DataException.ThrowIfAny([.. Refusals.Of(inputs)]);
+
+        var words = inputs.Taxonomy;
+        var barcodes = new Barcodes(inputs.Products, inputs.Brands.SelectMany(brand => brand.Paints));
+        var products = inputs.Products.OrderBy(product => product.Manufacturer, StringComparer.Ordinal).ThenBy(product => product.Id, StringComparer.Ordinal)
+            .Select(product => (product.GameSystems, Published: Publish(product, words, barcodes))).ToList();
+        var games = products.SelectMany(product => product.GameSystems.Select(game => (Game: game, product.Published)))
+            .GroupBy(entry => entry.Game, entry => entry.Published, StringComparer.Ordinal).OrderBy(game => game.Key, StringComparer.Ordinal);
+        var lookalikes = Lookalikes(inputs);
+        var brands = inputs.Brands.OrderBy(brand => brand.BrandSlug, StringComparer.Ordinal).Select(brand => new BrandWithPaints(Publish(brand, inputs.Brands),
+            [.. brand.Paints.OrderBy(paint => paint.Id, StringComparer.Ordinal).Select(paint => Publish(paint, brand.Brand, lookalikes[paint.Id], barcodes))])).ToList();
+        return new()
+        {
+            Products = ByName(products.Select(product => product.Published)),
+            Games = [.. games.Select(game => new GameWithProducts(words.Games[game.Key], ByName(game)))],
+            Settings = [.. games.Select(game => words.Games[game.Key].Setting).OfType<string>().Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal)
+                .Select(setting => new LabelledKey(setting, words.Settings[setting]))],
+            Brands = brands,
+            Paints = [.. brands.SelectMany(brand => brand.Paints).OrderBy(paint => paint.Id, StringComparer.Ordinal)],
+            Barcodes = barcodes,
+            Sets = new(inputs),
+        };
+    }
+
+    /// <summary>By name and then barcode. The products must come by maker and id.</summary>
+    private static List<PublishedProduct> ByName(IEnumerable<PublishedProduct> products)
+    {
+        var ordered = products.ToList();
+        // Not stable, on purpose: several hundred products share a name and have no barcode, and the order in which this sort
+        // leaves them is the one that readers know.
+#pragma warning disable RS0030
+        ordered.Sort((one, other) => string.CompareOrdinal(one.Name, other.Name) is var byName and not 0 ? byName : string.CompareOrdinal(one.Ean ?? "", other.Ean ?? ""));
+#pragma warning restore RS0030
+        return ordered;
+    }
+
+    private static PublishedProduct Publish(Product product, Taxonomy words, Barcodes barcodes) => new()
+    {
+        Id = product.Id,
+        Manufacturer = product.Manufacturer,
+        Ean = product.Ean,
+        AdditionalEans = product.AdditionalEans,
+        AdditionalCodes = product.AdditionalCodes,
+        Name = product.Name,
+        GameSystems = [.. product.GameSystems.Select(game => words.Games[game].Label)],
+        Settings = [.. product.Settings.Select(setting => words.Settings[setting])],
+        Faction = product.Faction is null ? null : words.Factions[product.Faction],
+        Category = product.Category,
+        Role = product.Role,
+        Status = product.Status,
+        Availability = product.Availability ?? "unknown",
+        Quantity = product.Quantity ?? 1,
+        // Without a code of the maker's, a shop's own number is better than none.
+        ProductCode = product.ProductCode ?? product.Sku,
+        Url = product.Url,
+        ImageUrl = product.ImageUrl,
+        EanConfidence = product.EanConfidence,
+        PriceGbp = product.PriceGbp,
+        PriceUsd = product.PriceUsd,
+        PriceEur = product.PriceEur,
+        PriceCad = product.PriceCad,
+        VolumeMl = product.VolumeMl,
+        WeightG = product.WeightG,
+        Supersedes = product.Supersedes,
+        SupersededBy = product.SupersededBy,
+        BundleOf = product.BundleOf,
+        PaintIds = barcodes.PaintsWith(product.Barcodes),
+    };
+
+    private static PublishedPaint Publish(Paint paint, string brand, IEnumerable<Equivalent> lookalikes, Barcodes barcodes) => new()
+    {
+        Id = paint.Id,
+        Brand = brand,
+        Category = paint.Category,
+        Role = paint.Role,
+        Range = paint.Details.Set,
+        Name = paint.Name,
+        FormerNames = paint.FormerNames,
+        FormerIds = paint.FormerIds,
+        Hex = paint.Details.Hex.Length == 0 ? null : Publish(paint.Details.Hex),
+        HexBasis = paint.Details.Hex.Length == 0 ? null : paint.Details.HexBasis,
+        Gradient = paint.Details.Gradient is { } gradient ? new(gradient.Axis, [.. gradient.Stops.Select(stop => new PublishedStop((double)stop.Pos, Publish(stop.Hex)))]) : null,
+        ColourFamily = paint.Details.ColourFamily,
+        ColourGroup = paint.Details.ColourGroup,
+        Tone = paint.Details.Tone,
+        Type = paint.Details.Type,
+        Finish = paint.Details.Finish,
+        VolumeMl = paint.Details.VolumeMl,
+        WeightG = paint.Details.WeightG,
+        Container = paint.Details.Container,
+        ProductCode = paint.ProductCode,
+        Ean = paint.Ean,
+        AdditionalEans = paint.AdditionalEans,
+        Skus = paint.Skus,
+        ImageUrl = paint.ImageUrl,
+        PriceGbp = paint.PriceGbp,
+        PriceUsd = paint.PriceUsd,
+        PriceEur = paint.PriceEur,
+        PriceCad = paint.PriceCad,
+        Status = paint.Status,
+        StatusBasis = paint.StatusBasis,
+        StatusDate = paint.StatusDate,
+        Introduced = paint.Introduced,
+        Availability = paint.Availability,
+        SoldSeparately = paint.SoldSeparately,
+        Colourless = paint.Colourless,
+        Supersedes = paint.Supersedes,
+        SupersededBy = paint.SupersededBy,
+        Lineage = paint.Lineage,
+        Equivalents = [.. lookalikes.OrderBy(other => other.DeltaE).ThenBy(other => other.Id, StringComparer.Ordinal)],
+        ProductIds = barcodes.ProductsWith(paint.Barcodes),
+    };
+
+    private static string Publish(string hex) => hex.ToLowerInvariant();
+
+    private static PublishedBrand Publish(BrandFile brand, IReadOnlyList<BrandFile> all) => new()
+    {
+        Key = brand.BrandSlug,
+        Label = brand.Brand,
+        Status = brand.Status ?? "current",
+        RenamedOn = brand.RenamedOn,
+        SucceededBy = brand.SucceededBy,
+        Predecessors = [.. all.Where(other => other.SucceededBy == brand.BrandSlug).Select(other => other.BrandSlug).Order(StringComparer.Ordinal)],
+    };
+
+    /// <summary>By paint, those that look like it. The file lists only the nearest few of each, so a link counts for both of its ends.</summary>
+    private static ILookup<string, Equivalent> Lookalikes(PublishInputs inputs)
+    {
+        var ids = inputs.Brands.SelectMany(brand => brand.Paints.Select(paint => (brand.BrandSlug, Paint: paint)))
+            .ToDictionary(entry => (entry.BrandSlug, entry.Paint.Name, entry.Paint.Details.Set, entry.Paint.ProductCode, entry.Paint.Details.Hex), entry => entry.Paint.Id);
+        string? IdOf(PaintRef paint) => ids.GetValueOrDefault((paint.BrandSlug, paint.Name, paint.Set, paint.ProductCode, paint.Hex));
+        var links =
+            from entry in inputs.Equivalences.Equivalences
+            from match in entry.Matches
+            let ends = (One: IdOf(entry.Source), Other: IdOf(match.Paint))
+            where ends is { One: not null, Other: not null }
+            from link in new[] { (Paint: ends.One, To: ends.Other), (Paint: ends.Other, To: ends.One) }
+            select (link.Paint, Equivalent: new Equivalent(link.To, match.DeltaE, match.Tier));
+        return links.Distinct().ToLookup(link => link.Paint, link => link.Equivalent, StringComparer.Ordinal);
+    }
+}

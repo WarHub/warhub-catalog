@@ -1,0 +1,64 @@
+thresholds:
+  close: 2.0
+  substitute: 5.0
+totalEntries: 2
+equivalences:
+  - source:
+      brand: Brightone Colour
+      brandSlug: brightone
+      name: Ash Grey
+      productCode: B-10
+      set: Base
+      hex: '#F7C0A0'
+    matches:
+      - paint:
+          brand: Välé
+          brandSlug: vale
+          name: Zinc
+          productCode: V-2
+          set: Metals
+          hex: '#F7C0A2'
+        deltaE: 2
+        tier: close
+      - paint:
+          brand: Välé
+          brandSlug: vale
+          name: Viking Grey
+          productCode: V-3
+          set: Greys
+          hex: '#C0C0C1'
+        deltaE: 2
+        tier: close
+      - paint:
+          brand: Välé
+          brandSlug: vale
+          name: Moss
+          set: Greens
+          hex: '#F7C0A3'
+        deltaE: 2.63
+        tier: substitute
+  - source:
+      brand: Välé
+      brandSlug: vale
+      name: Zinc
+      productCode: V-2
+      set: Metals
+      hex: '#F7C0A2'
+    matches:
+      - paint:
+          brand: Brightone Colour
+          brandSlug: brightone
+          name: Ash Grey
+          productCode: B-10
+          set: Base
+          hex: '#F7C0A0'
+        deltaE: 2
+        tier: close
+      - paint:
+          brand: Old Tone
+          brandSlug: oldtone
+          name: Ash
+          set: Foundation
+          hex: '#F7C0A0'
+        deltaE: 4.25
+        tier: substitute
