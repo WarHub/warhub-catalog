@@ -9,17 +9,17 @@ closures must never remove data." We backfix or add; we drop only the genuinely 
 a relabel, a resize or a move to another range is a new record linked to the one it replaced
 (`supersedes` / `supersededBy`, with the colour's `lineage` on both), never merged into it, and a
 code-only change stays on the record as SKU history.
-— `docs/superpowers/specs/2026-07-07-catalog-storage-model-design.md`;
-`docs/superpowers/specs/2026-07-12-data-acquisition-rewrite-design.md`; `EvidenceStore.drop`,
-the only deletion path, and `mark_missed` / `missStreak`, how everything else decays instead;
-`CatalogReconciler`; the release rule in `tools/acquisition/scripts/gen_gw_paint_roster.py`, and
-`Reconcile/LineageLinker.cs` and `Reconcile/LineageInvariant.cs` in the paint tool
+— `src/Acquire/Run/Ledger.cs`, which takes out only what never was a product and counts how often
+everything else was missed (`missStreak`); `src/Paints/Build/`, which keeps every archived paint;
+the release rule in `src/Paints/Roster/`, and the links between releases in
+`src/Paints/Build/Links.cs`
 
 **2. A file changes only when a fact changes.** A record not seen this run is kept, not dropped.
 Identical input gives byte-identical output. A contract floor is never lowered to make a job green:
 a drop is a claim about the world, and it gets evidence or the run fails.
-— same specs; `yamlio.dump_yaml`; the wipe guard in `resolve_catalog`; `_check_contract`, which
-raises on a count below the descriptor's `minCount`
+— `src/Core/Files/OutputFiles.cs`, which writes only what differs; `warhub check`, which compares
+every generated file with what its inputs give; `src/Acquire/Run/Contract.cs`, which refuses a
+reading below the source's `minCount`
 
 **3. Anything published stays addressable.** A decade-old barcode still resolves, and its record
 says what replaced it. Re-home a barcode before retracting whatever held it. The BARCODE is a
@@ -28,15 +28,15 @@ ID is one too: stored in the paint archive and published verbatim, it does not c
 paint is renamed, re-coded or re-coloured, and an id that leaves the catalog is never reused. A
 product id is not one: it is built from the maker's code, and moves when a product filed under its
 name gets its code. The readers we know of store the code or the barcode.
-— `README.md`; `docs/consumers.md`; `report --ean-guard`, which attests a confirmed primary `ean` or any
-`additionalEans` entry; `tools/WarHub.CatalogStore/PaintIds.cs`, and `Reconcile/PaintIdAssigner.cs`
-and `Reconcile/IdInvariant.cs` in the paint tool, which assign and check stored paint ids;
-`matches.yaml` `aliases`, which records a product rename for the pointers inside the repository
+— `README.md`; `docs/consumers.md`; `warhub check` (`src/Core/Rules/BarcodeGuard.cs`), which attests
+a confirmed primary `ean`, any `additionalEans` entry and any barcode of a paint;
+`src/Paints/Build/Ids.cs`, which assigns and checks the stored paint ids; `matches.yaml` `aliases`,
+which records a product rename for the pointers inside the repository
 
 **4. The two catalogs overlap on purpose.** A pot is legitimately a product *and* a paint; the
 barcode is the join, computed once at publish. What belongs in which catalog follows from a
 source's provenance, never from the fact of overlap.
-— `tools/WarHub.Catalog.Publish/CrossCatalogLinks.cs`; `SourceDescriptor.catalog`
+— `src/Publish/Barcodes.cs`; `catalog` in a source's file (`src/Core/Records/Source.cs`)
 
 **5. Evidence is the truth; the catalog is derived.** A source's claim stays that source's claim.
 Conflicts and refusals are recorded, never guessed — a number that hides what it could not decide
@@ -45,18 +45,18 @@ asserted the record carries no value, and its basis says which of those two happ
 own word decides a status, never a shop that still has stock. GW's own evidence (its trade
 register, trade sheets and storefront) decides a GW paint's, and `statusBasis` names which; a
 maintainer who overrules it is recorded as `override`.
-— `README.md` "Pipeline"; `tools/acquisition/scripts/gen_set_contents.py`;
-`CanonicalProduct.categoryBasis` and the `categorize` stage that shrinks it; `_lifecycle` in
-`tools/acquisition/src/warhub_acquisition/resolve/attributes.py`; `_status` in
-`tools/acquisition/scripts/gen_gw_paint_roster.py`, and `Roster/UncoveredRecords.cs` and
-`Reconcile/PaintRecordMapper.cs` in the paint tool
+— `README.md` "How the data comes about"; `src/Paints/BoxedSets.cs`; `categoryBasis` and its like
+(`src/Core/Records/Vocabulary.cs`), and `src/Products/Categorize/`, which shrinks what is unknown;
+`src/Products/Lifecycle.cs`; `src/Paints/Roster/Releases.cs`, and `src/Paints/Build/` for the
+paints that no release covers and for what a maintainer overrules
 
 **6. Take politely; publish only what we may.** Honour robots and per-source rate limits. Read
 everything a source makes public and use what the catalog can; source terms bind what is
 published, not what is read. Wholesale and dealer prices, rows dated after the run (products or
 prices not yet released), and an undated GW code no other GW source attests are not published, as
 policy, not as taste.
-— `acquire/robots.py`; `acquire/strategies/gw_trade_sheets.py`, "What is published from GW's files"
+— `src/Core/Http/Robots.cs`; `src/Acquire/GamesWorkshop/`, which has no field for a dealer price and
+drops the rows dated after the run before anything else sees them
 
 ---
 

@@ -1,82 +1,266 @@
-# Correcting a data fact
+# Correcting a fact
 
-Start from the symptom. Each mechanism's authority is the header or docstring named in its **File**
-cell. This table points at those, and where it disagrees with one, the header is right and this
-page is stale.
+Find what is wrong among the headings below. Each names the file that mends it, and what must be true before
+you may write the entry. How an entry is written stands at the top of that file, or over the part of it.
 
-Not everything needs correcting. Sources that disagree while no evidence settles which is right
-stay in `data/review/conflicts.yaml` as `ean-mismatch`. That row is the catalog saying so honestly,
-and none of the mechanisms below exists to silence it.
+Not everything needs mending. When sources disagree and no evidence says who is right, the case stays in
+`data/review/conflicts.yaml`. That is the catalog admitting what it does not know, and no entry exists to
+silence it.
 
-Before applying an entry, predict what it changes (conflict rows, ids, barcodes). Afterwards,
-check that exactly that happened.
+## How to go about it
 
-**Run afterwards** uses these sequences:
+1. Look at what the sources say. Search `data/evidence/products/*/observations.jsonl` for the code, the
+   barcode or the name. Each line is a row. Its `key`, such as `mfr-ttcombat:100-inner-sleeves`, is the name
+   that a decision calls it by. A product is called by its id, `<maker>/<code>`.
+2. Say in advance what the entry will change: which records, barcodes and remarks.
+3. Write the entry, and the evidence for it in a comment beside it. An entry without evidence is worth
+   nothing to the next person.
+4. Run the commands from the root of the repository. For a product `warhub products`, for a paint `warhub
+   paints`, for a paint of Games Workshop both in this order. Then `warhub check`. `warhub` stands for
+   `dotnet run --project src/Cli --`.
+5. Read `git diff data`. Exactly what you said must have changed. An entry that changes nothing is misspelt,
+   or no longer needed: `check` names most of those as a `notice`.
 
-- **R**, from `tools/acquisition`: `uv run warhub-data resolve --data ../../data`, then
-  `uv run warhub-data categorize --data ../../data`, then
-  `uv run warhub-data report --data ../../data --ean-guard`. The order comes from `matches.yaml`'s
-  header, and README pipeline step 2 says why `categorize` must follow `resolve`. Guard exit 5
-  means a barcode HEAD attests (a confirmed primary, any `additionalEans` entry, any paint
-  barcode) is now held by no record. A dropped provisional barcode is reported but passes.
-- **S**, from the repo root: `uv run --with pyyaml python tools/acquisition/scripts/gen_set_contents.py`.
-- **T**: `uv run pytest -q` from `tools/acquisition`. `tests/test_repo_data.py` holds the
-  tripwires that fail on an entry that names nothing or no longer takes effect.
-- **P**: regenerate the paint catalog as [AGENTS.md](../AGENTS.md) "Regenerating the paint
-  catalog" says (the paint tool with `--rosters data/paints/rosters`), then S, then R's last
-  command, the guard.
-- **G**, from the repo root: `uv run --with pyyaml python tools/acquisition/scripts/gen_gw_paint_roster.py`,
-  then P. For a change to GW's evidence: the rosters are generated from it and never edited.
+Commit the entry together with the files that the commands wrote.
 
-## `data/catalog/matches.yaml`
+## Products: one or two?
 
-Keys on the left are an observation key (`source_id:key`) or an entity id (`manufacturer/code`),
-as each **File** cell says.
+All of these are parts of [data/catalog/matches.yaml](../data/catalog/matches.yaml).
 
-| Symptom | Evidence bar | Effect | File | Run afterwards |
-|---|---|---|---|---|
-| One product is published as two records: an archive capture, a listing with no code of its own, or a second store page for the same SKU. Or an `ambiguous-join` row, where a code-less listing's name matches two records. | The two are one product, and merging them destroys no product code and no barcode; that is the header's line between a join and a supersession. A name match alone does not qualify. For an `ambiguous-join`, find the listing's own barcode. | That observation joins the named entity. Anchor priority decides which id survives, so an entry may point at the other side's id. | `joins`: `{source_id:key: entity id}`. Authority: the header's "JOIN or SUPERSESSION?" | R, T |
-| One product exists under two codes and two barcodes (a re-code, a repackaging, a new edition of the same box) and nothing links them. Or a `readyToPromote` edge in `data/review/supersession-proposals.yaml`. Or an `unordered-releases` row: the maker's store showed the codes behind one page id, and nothing says which came first. | Both sides have the same contents. A material, roster or edition-content change makes them distinct products with no lineage. The later release has the later barcode: GW's own register writes some pairs backwards. A pair GW's store has shown behind one page id needs no entry (`idOutlivesCode` on its descriptor). For a box only GW's archived webstore shows, one of three things on GW's pages says it: the page id today's store still uses, a picture named after the old code, or the same description, each with the same name. Compare the model counts first: a box can double its contents and keep its name. | Both records are published: the retired one gains `supersededBy`, the current one gains `supersedes`, and no shared barcode can re-merge them. Keyed by the retired id, so a second entry replaces the first. | `supersessions`: `{retired id: current id}`. Authority: the header, and `Matches.supersessions` in `resolve/join.py` | R, T |
-| One box carries two of the maker's own codes and one barcode (re-coded, not re-barcoded), and the old code appears nowhere. | The same box, with one barcode. If the old code has a barcode of its own, it is a supersession. | Rows carrying the alias code are read as the canonical code. The record publishes the alias in `additionalCodes`. | `codeAliases`: `{alias id: canonical id}`. Authority: `Matches.codeAliases` | R, T |
-| A maker's web-only bundle (a book sold with a special figure) carries its component's barcode under its own code. The two fuse, or the bundle takes the barcode. | The maker sells both under separate codes, and the barcode is printed on the component. Nothing was retired, so it is not a supersession. | The barcode stays with the component and is dropped from the bundle's rows. The two stay two records, and the bundle publishes `bundleOf`. | `bundles`: `{bundle id: component id}`. Authority: `Matches.bundles` | R, T |
-| A listing's SKU names the wrong product code, fusing two different products into one record. | That one row is demonstrably mis-coded, and its barcode is right. If the barcode is the wrong part, use `rejectEans`: rejecting a barcode here would discard a correct one. | Before grouping, the row takes the corrected code, and the other product splits back out. | `reassignCodes`: `{source_id:key: code}`. Authority: `Matches.reassignCodes` | R, T |
-| The maker's shop gives one number to two different products, and they fuse into one record. | The two are different products (a kit that builds either of two things is one), and nothing says whose the number is. | Those rows are read as stating no code: each publishes under its name. | `rejectCodes`: `[source_id:key]`. Authority: `Matches.rejectCodes` | R, T |
-| A row is filed under the wrong maker, because its source took the maker from a shelf, a path or a store's `vendor` field. It shows as `cross-manufacturer-ean`, `ean-shared`, or one code under two manufacturers. | The item's own manufacturer, or its GS1 company prefix, says otherwise, and the entry says which. A whole source that files by shelf is fixed by `manufacturerIsShelf` on its descriptor (see that field's comment); this list is for single rows. | Applied before anything else: the row groups, is named and publishes as that maker's. | `reassignManufacturer`: `{source_id:key: slug}`. Authority: `Matches.reassignManufacturer` | R, T |
-| One listing asserts a barcode that belongs to a different product. It merges two records through the barcode union, or publishes someone else's barcode in `additionalEans`. | The item's own manufacturer asserts a different barcode, or the GS1 prefix belongs to someone else. "Two sources disagree" does not qualify. | That observation's barcode is disbelieved, and everything else it says stands. If it was a confirmed or additional barcode and no other record holds it, the guard reports it `lost` until `withdrawn-eans.yaml` names it. | `rejectEans`: `{source_id:key: [ean]}`. Authority: `Matches.rejectEans` | R, T |
-| The row above, for a listing `main`'s ledger does not hold yet (a nightly harvest found it, and that nightly cannot merge until the entry is on `main`), or one `main`'s ledger holds under the barcode's own code. | `rejectEans`'s bar, stated in the maker's own evidence: it gives the code another barcode, and gives the barcode to another of its codes. `tests/test_repo_data.py` checks both on every tree. | The same as `rejectEans`, for every row of that source filed under that code. It acts only while the source files a listing under that code. | `rejectEansByCode`: `{source_id: {entity id: [ean]}}`. Authority: `Matches.rejectEansByCode` | R, T |
-| An `ean-mismatch` row whose sources disagree about one product's barcode. The loser cannot be shown to be something else, but the automatic primary is the wrong one. | Evidence about the value, not about who asserts it. The value must be one the entity's own evidence asserts. | Sets the primary. Every rival stays in `additionalEans`, the record stays `conflicted`, and only the `conflicts.yaml` row goes. | `preferEans`: `{entity id: ean}`. Authority: `Matches.preferEans` | R, T |
-| A record's id changed (its maker was corrected, its code respelled), and a pointer in this repo still names the old id: a join target, a supersession side or a `withdrawn-eans.yaml` key. | The rename happened. | Moves no observation. Anything that still names the old id resolves to the new one: a group the resolver would name that way, a join target, a supersession, bundle or `codeAliases` side, or a `withdrawn-eans.yaml` key. It is not published. | `aliases`: `{old id: current id}`. Authority: the section's own comment, and `docs/OBJECTIVES.md` 3 | R, T |
+### One product has two records
 
-## The other hand-authored files
+`joins`: the key of a row, and the id of the product it belongs to.
 
-| Symptom | Evidence bar | Effect | File | Run afterwards |
-|---|---|---|---|---|
-| A published field is wrong, and fixing it is a maintainer's decision rather than a correction to evidence. | A person decided it. Nothing machine-written belongs here. | The patch applies after every source and sets that axis's basis to `override`. | `data/catalog/overrides.yaml` `products`: `{entity id: {field: value}}`. Authority: the file header | R, T |
-| A Games Workshop product has the wrong army, or none. | What the shop's shelves, the trade form and the code say about it. A whole shelf in the wrong place is an error of the file; one box the shop files wrongly is an entry in `overrides.yaml` (`faction`, and `null` for none). | Every product of that shelf, trade category or code range moves. An army that `factions.yaml` does not list is refused. | `data/catalog/taxonomy/armies/games-workshop.yaml`. Authority: the file header | R, T |
-| A record is genuinely bad or invalid. Looking redundant does not count. | `docs/OBJECTIVES.md` 1. Re-home its barcodes before retracting it (OBJECTIVES 3). | The entity is suppressed from the catalog entirely, and the resolver refuses any join, alias or supersession that points at it. | `data/catalog/overrides.yaml` `retract`: `[entity id]`. Authority: `resolve_catalog` in `resolve/resolver.py` (the header states no bar) | R, T |
-| A boxed set's member lands under `unresolved` because the maker misprinted a code or a name in its own contents list. | A human states the correction for one product, with the evidence beside it. The misprinted ref must still be in that product's `contents`, and the corrected code must name exactly one paint. | The item is looked up by the corrected code. `ref` keeps the printed string, and the member carries `resolvedBy: correction`. | `data/catalog/set-refs.yaml` `setRefs`: `{product id: {printed code or name: real code}}`. Authority: `SetRefs` in `models/catalog.py` | S, T |
-| A boxed set's member lands under `unresolved` because the maker gives one name to paints of several ranges and its boxes print the name alone. | The maker's own pages say which range its boxes hold: the box's name, its text, or a box that prints codes. | The name is looked up in the ranges listed, the first that has it. A name only one paint has never asks. | `data/catalog/set-refs.yaml` `ranges`: `{manufacturer: [{nameMatches?, order: [range]}]}`. Authority: `NameRange` in `models/catalog.py` | S, T |
-| The guard reports a published barcode `lost` because a source changed the barcode on a listing it already had, and nothing attests the old value any more. | `git log -S <ean>` over `data/catalog/products` shows it was published, and no source attests it now. A barcode that was only ever seen does not qualify. | Re-attached to that record's `additionalEans`. It is additive only: it never touches a primary, never removes anything, and never resurrects a retracted record. | `data/catalog/retained-eans.yaml` `retained`: `{product id: [ean]}`. Authority: the file header and `RetainedEans` | R, T |
-| A published barcode has been shown to belong to something else, and removing it with `rejectEans` makes the guard report it `lost`. | `docs/OBJECTIVES.md` 1: the value belongs to a different named product, or a reseller minted it. An uncorroborated barcode stays published and `conflicted`. | The guard reports the barcode `withdrawn` rather than `lost`. An entry only ever records a removal and never adds a barcode. The removal itself is the paired `rejectEans` entry, and this file is what tells the guard it was deliberate. | `data/catalog/withdrawn-eans.yaml` `withdrawn`: `{id the release published: [ean]}`. Authority: the file header and `WithdrawnEans` | R, T |
+It is for an archived page, a listing without a code, or a second page for the same article. Merging the two
+must lose no code and no barcode; if it would, read the next heading. The same name alone is not enough. For
+an `ambiguous-join`, find the barcode of the listing itself.
 
-Paint records are corrected in `data/paints/overrides.yaml`, whose header is the reference, and
-the paint catalog is regenerated as [AGENTS.md](../AGENTS.md) describes.
+### An old box and its new edition do not know each other
 
-## The GW paint brands
+`supersessions`: the id of the old one, and the id of the new one. Both stay, each with its own code and
+barcode, and each names the other.
 
-`citadel-colour` and `warhammer-colour` are built from `data/paints/rosters/`, which
-`gen_gw_paint_roster.py` generates from GW's evidence and the barcodes shops state, one record per release
-([data/paints/README.md](../data/paints/README.md)). A wrong fact is corrected in that evidence
-(run G) or decided in `data/paints/overrides.yaml` (run P); a roster is never edited. Code paths
-below are under `tools/WarHub.PaintCatalog.Tool/`.
+Both must hold the same. Another material, other models or the rules of another edition make it a different
+product, with no link at all. Compare the number of models first: a box can double and keep its name.
 
-| Symptom | Evidence bar | Effect | File | Run afterwards |
-|---|---|---|---|---|
-| The paint tool stops: a release no evidence tied to a record sits beside an untied archived record of the same set whose name equals, begins or is begun by the release's (GW's trade register cuts descriptions short). Publishing both would publish one paint twice. | The two are one pot by GW's own evidence: a code or barcode GW gives the release, stated for the record's name. If they are different paints, the evidence is what needs correcting. | The record takes the release's key and becomes that release; later runs match it by key alone. | `adopt:` `{brand: {"Name\|Set" or stored id: release key}}`. Key it by the stored id when two records share a name and set. Authority: `Roster/RosterAdoption.cs`, the file header | P, T |
-| The paint tool stops on a record whose release key the roster no longer carries, and no barcode, code or name ties it to the key that replaced it. The generator re-keys a release when its pot size becomes attested, or it moves set or brand. | GW's evidence shows which release the record now is. | `adopt:` names the new key and the record keeps its id. A release folded into another leaves its record nothing to be: `retract:` removes it by its release identity, and every barcode it held must survive on another record, or the run refuses. | `adopt:` as above, or `retract:` `{brand: ['release:<old key>']}`. Authority: `Roster/RosterAdoption.cs`, `Reconcile/PaintRecordAdapter.cs`, `Reconcile/BarcodeConservation.cs` | P, T |
-| An override on a GW brand applies to nothing. The run log says `overrides.yaml key '<key>' names no record of the brand, by its name or a name it has had`, or the run fails on two keys naming one record. | The key was written for a record that has since been renamed (GW's storefront spelling replaces the archive's, kept in `formerNames`), retracted or re-set. | A `{Name}\|{Set}` key on a roster brand names a record by its current name or any former one, normalized and without the set's `(discontinued)` suffix, unless it is another record's own exact key. Re-key or delete a key the log names; two keys for one record must become one. | the brand's section. Authority: `Enrichment/OverrideKeys.cs`, `OverrideApplier.ApplyByAnyName` and `ApplyToArchivedByAnyName` in `Enrichment/OverrideApplier.cs`, the key report in `PaintCatalogApp.cs` | P, T |
-| Every run lists archived records that no release covers, and when the roster carries storefront evidence a `current` or `upcoming` one is published `suspected-discontinued` with basis `absent-from-gw-storefront`. | GW's evidence lists no release for it (a range like Foundation). If the record is one of the roster's releases under another name, that is the first row. | Nothing, when the report is right: the record keeps its id, barcodes and history. When dated reports outside GW's evidence say the range was withdrawn (the Glazes, 2019), `isDiscontinued: true` settles it as `discontinued`. A status a maintainer states is never replaced. | none, or `adopt:` / `isDiscontinued`. Authority: `Roster/UncoveredRecords.cs` | P |
-| GW's evidence gives a release the wrong status: GW sells it and its storefront index does not list it, or the reverse. | GW's own statement (a product page, an announcement) that its trade sheets and storefront index do not carry. A guess about GW's intent does not qualify. | Sets `current` or `discontinued` with `statusBasis: override` and no `statusDate`. Every run logs `Override disagrees with the <brand> roster` while the evidence says otherwise. | `isDiscontinued: true \| false` under the record's `{Name}\|{Set}`. Authority: `Reconcile/PaintRecordMapper.cs`, `PaintCatalogApp.cs` | P, T |
-| The run refuses to write an archive: a record whose role is `varnish`, `medium` or `cleaner` is not `colourless`, or a `colourless` record has role `colour`. A roster marks a release `colourless` only when its storefront rows name no colour family, so a non-colour release GW's storefront does not list takes no `colourless` from its roster. | The product deposits no colour, and GW's own description says what it is; or the classifier read a colour as a medium. | `colourless: true` takes the record out of the colour-equivalence graph; `role:` corrects a role the classifier got wrong. | `colourless:` and `role:` under the record's `{Name}\|{Set}`. Authority: `Enrichment/RoleInvariant.cs`, `Enrichment/RoleClassifier.cs` | P, T |
-| A GW paint carries a barcode a shop gives another pot (`shopBarcodes` in the roster names the shop), or a run reports one under `shop_barcodes_refused` that is right. | The pot in hand, or GW's barcode for the other pot. | The listing's barcode is disbelieved, by the product catalog and the roster alike. A refused one stays out until GW or a shop states it for the right pot. | `rejectEans:` `{listing key: [barcode]}` in `data/catalog/matches.yaml`. Authority: `_shop_barcodes` in `gen_gw_paint_roster.py` | R, G, T |
-| Any other published field of a GW record is wrong (a name, a hex, a pot size). | GW's evidence states it wrongly, or a maintainer has researched the value. Evidence the generator misreads is fixed in the generator or the evidence, not here. | The field takes the value. A hex set here carries `hexBasis: override`, and the tile measurements treat it as a reference. | the field under the record's `{Name}\|{Set}`. Authority: `Enrichment/OverrideApplier.cs` | P, T |
+The later one has the later barcode; Games Workshop's own register has some pairs the wrong way round. When a
+maker's shop showed both codes on one page, the link comes by itself (`idOutlivesCode` in the source's file),
+and an `unordered-releases` remark asks only which came first. For a box that only the archived webstore of
+Games Workshop shows, one of these says it, together with the same name: the number of the page is the one that
+the shop of today uses, the picture is named after the old code, or the description is the same.
+
+`data/review/supersession-proposals.yaml` lists pairs that Games Workshop itself declares. Check a sample of
+`readyToPromote`, and copy it.
+
+### One box has two codes of its maker and one barcode
+
+`codeAliases`: the other id, and the id it is published under. The other code appears in `additionalCodes`.
+
+If the other code has a barcode of its own, it is an old edition: see above.
+
+### A bundle took the barcode of what is in it
+
+`bundles`: the id of the bundle, and the id of the product in it. It is for a maker's web offer, such as a
+book with a special figure, whose page quotes the barcode of the book. The barcode stays with the book, and
+the bundle gets `bundleOf`.
+
+The maker must sell both under codes of their own.
+
+### A shop's row has the code of another product
+
+`reassignCodes`: the key, and the right code. The row's barcode must be right. If the barcode is the wrong
+part, see below.
+
+### A maker gave one number to two products
+
+`rejectCodes`: the keys. The rows count as having no code, and each is published under its name. The two must
+be different products (a kit that builds either of two things is one), and nothing may say whose number it is.
+
+### A product stands under the wrong maker
+
+`reassignManufacturer`: the key, and the maker. It shows as `cross-manufacturer-ean` or `ean-shared`.
+
+The maker of the thing itself must say so, or the first digits of its barcode. When a whole shop files goods
+by shelf, set `manufacturerIsShelf` in the file of the source instead.
+
+### The id of a product has changed
+
+`aliases`: the old id, and the new one. It moves nothing. It only lets the entries of this repository that
+still name the old id find the product.
+
+## Barcodes
+
+### A row has the barcode of another product
+
+`rejectEans` in `matches.yaml`: the key, and the barcodes to disbelieve. All else that the row says stands. It
+also keeps a shop's barcode off a paint of Games Workshop.
+
+The maker of the product must give it another barcode, or the number must belong to somebody else by its first
+digits. That two sources disagree is not enough.
+
+If the evidence on `main` does not hold the row yet, because only the bot's branch has it, or holds it under
+the right code, write the entry under `rejectEansByCode`: the source, the id that the shop files it under, and
+the barcodes. The maker's own rows must then show both halves: that code has another barcode, and that barcode
+belongs to another code.
+
+If the barcode was published and no other record holds it, `check` now calls it lost. See two headings below.
+
+### The wrong one of two barcodes comes first
+
+`preferEans` in `matches.yaml`: the id, and the barcode. A source must state it for this product. The others
+stay in `additionalEans`. The reason must be about the number, not about who states it.
+
+### `check` says that a published barcode is gone
+
+Ask first whether it was right.
+
+- It was right, and a source has changed or dropped it. `git log -S <barcode> --oneline -- data/catalog/products
+  data/paints/brands` must show that it was published. Write it into
+  [data/catalog/retained-eans.yaml](../data/catalog/retained-eans.yaml), under the product that had it. It goes
+  back into `additionalEans`.
+- It was never this product's: it belongs to another product that you can name, or a reseller made it up.
+  Disbelieve it with `rejectEans`, and write it into
+  [data/catalog/withdrawn-eans.yaml](../data/catalog/withdrawn-eans.yaml), under the id that the last release
+  had. That file removes nothing. It tells `check` that the removal was meant. A barcode of which nobody can
+  say what it is stays published.
+- A paint had it: give it to the paint or product that has it now, with `ean` or `additionalEans` in
+  [data/paints/overrides.yaml](../data/paints/overrides.yaml).
+
+## What a product is
+
+### One field of one product is wrong
+
+`products` in [data/catalog/overrides.yaml](../data/catalog/overrides.yaml): the id, and the fields. `null`
+says that the product has no such value. Such an entry wins over every source for good, so write one only when
+the source cannot be mended.
+
+### A whole shelf has the wrong category, game or army
+
+Mend the table instead of the products:
+
+- what a shop's shelf or type means: `data/catalog/taxonomy/category-rules/<source>.yaml` for categories and
+  roles, `data/catalog/mappings/<source>.yaml` for games and armies
+- what a maker's codes and names mean: `data/catalog/taxonomy/category-rules/<maker>.yaml`
+- the armies of Games Workshop:
+  [data/catalog/taxonomy/armies/games-workshop.yaml](../data/catalog/taxonomy/armies/games-workshop.yaml)
+
+`data/review/categorize.yaml` lists the shelves that would settle the most products that have no category
+yet, and the products on which two tables disagree. `warhub measure --axis category` says how often each rule
+agrees with what others state.
+
+### A name carries words of the shop
+
+`titleAdds` in the file of the source, `data/catalog/sources/<id>.yaml`: a pattern of what the shop adds.
+
+### A record is no product at all
+
+If the shop lists something that is not for sale, such as a test article, write the site's id under
+`excludeKeys` in the file of the source. If a record is invalid for another reason, write its id under
+`retract` in `overrides.yaml`. That it looks superfluous is no reason
+([OBJECTIVES](OBJECTIVES.md), 1). Give its barcodes to another record first.
+
+### A product is missing
+
+If a shop lists it, the shop's name for the maker is probably unknown. The health report counts such rows as
+`skipped_unknown_vendor`. Add the name to `vendorNames` in
+[data/catalog/taxonomy/manufacturers.yaml](../data/catalog/taxonomy/manufacturers.yaml), and have the source
+read again. If no shop lists it, a new source has to: see [the README](../README.md#add-a-shop).
+
+## Boxed sets of paints
+
+Both are parts of [data/catalog/set-refs.yaml](../data/catalog/set-refs.yaml). They mend what stands under
+`unresolved` in `data/catalog/set-contents/`. Run `warhub paints` after a change.
+
+### The maker misprinted a code or name in the list of the box
+
+`setRefs`: the id of the box, what it prints, and what it means. The right code must name exactly one paint.
+
+### A name stands for paints of several ranges
+
+`ranges`: the maker, and the order in which its ranges are searched. The maker's own pages must say which range
+its boxes hold.
+
+## Paints
+
+All of these are in [data/paints/overrides.yaml](../data/paints/overrides.yaml), unless another file is named.
+[data/paints/README.md](../data/paints/README.md) explains the records.
+
+### One field of a paint is wrong
+
+Under the brand, the name and range as the source has them, and the fields. The paint keeps its id, also when
+its name, range or code changes. If a whole range has the wrong size, container, type or finish, mend
+`data/paints/makers/<brand>.yaml`.
+
+### A source calls an old paint by a new name
+
+In the diff, a paint appears that is an old one under another name. Before that is merged, write under
+`aliases` the new spelling and the old one, each as range, name, code and colour. They then stay one paint,
+with its id and history.
+
+### A paint is published twice
+
+`retract`: the range, name, code and colour of the copy that goes, as they stand in the brand file. The other
+must hold its barcode, in `additionalEans` if need be. Then write the lost id under `formerIds`, with the id
+of the paint that stays: other projects have stored it.
+
+First make sure that they are one paint. A maker who starts an old range again sells new paints under old
+names, and those stay apart.
+
+### A paint has the wrong colour from a chart
+
+Give the paint a `hex`. Mending the chart's entry in `data/paints/swatch-sources.yaml` helps only the paints
+that have no colour yet, because a chart never changes one that is there. The contact sheet in
+`data/review/swatches/` shows what was read for which paint.
+
+### A paint is missing
+
+`data/paints/harvest/<brand>.yaml` lists under `candidates` what was seen and not taken, with the reason. A
+paint that somebody has researched and no source lists goes under `additions`.
+
+## Paints of Games Workshop
+
+`citadel-colour` and `warhammer-colour` are made from `data/paints/rosters/`, one row per release. The rosters
+are made from evidence and never edited. An entry in `data/paints/overrides.yaml` may name such a paint by any
+name it has had. It cannot change the name, range or code.
+
+### A release "is no published paint, but … could be it"
+
+`warhub paints` stops, because it would publish one pot twice.
+
+`adopt`: the name and range of the published paint, or its id when two share them, and the key of the release.
+Games Workshop must give the release a code or barcode that others state for that paint. If they are two
+paints, the evidence is wrong: correct that.
+
+### A paint's release is gone from the roster
+
+`warhub paints` stops here too. A release gets another key when its size becomes known, or when it moves to
+another range or brand. If the evidence shows which release the paint is now, name it in `adopt`; the paint
+keeps its id. If the release has become part of another one, write `release:<old key>` under `retract`. Every
+barcode it had must be on another paint.
+
+### An entry names no paint, or two entries name one
+
+The first is a notice, the second a fault. The paint has been renamed, moved or removed since. Correct the name
+in the entry, or delete it; of two entries for one paint, keep one.
+
+### A paint has the wrong status
+
+The status comes from Games Workshop's files and shop, by the rules in
+[data/paints/README.md](../data/paints/README.md#status). If a page or an announcement of Games Workshop says
+otherwise, `isDiscontinued: true` or `false` decides it. What somebody guesses about its plans does not
+qualify.
+
+A paint that no release covers, such as one of a very old range, is `suspected-discontinued`. That is right,
+unless dated reports say that the range was withdrawn; then `isDiscontinued: true` settles it.
+
+### A varnish "has a colour", or a paint is `colourless`
+
+`warhub paints` refuses a varnish, medium or cleaner that is not `colourless`, and a `colourless` paint with
+the role `colour`. Write `colourless: true` for a product that leaves no colour, or the right `role`. The
+maker's own description must say what it is.
+
+### A paint has the barcode of another pot
+
+`shopBarcodes` in the roster names the shop that said so. Write the shop's row under `rejectEans` in
+`matches.yaml`. The pot in your hand is evidence, and so is the maker's barcode for the other pot. A barcode
+that was refused although it is right waits until the maker or a shop states it for the right pot.
