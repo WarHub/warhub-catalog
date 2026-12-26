@@ -19,6 +19,7 @@ internal static class ListedBrand
         var fresh = listed.Select(draft => draft with { IsSeen = true, Paint = Complete(brand, draft, facts.EntryOf(draft.Paint)) }).ToList();
 
         var pairs = Pairing.Pair(fresh, brand.Decisions.Named(brand.Archive), Ways);
+        NoteLikelyDoubles(brand, [.. fresh.Where(draft => !pairs.Of.ContainsKey(draft)).Select(draft => draft.Paint)]);
         List<Draft> drafts =
         [
             .. fresh.Select(draft => pairs.Of.TryGetValue(draft, out var published) ? draft with { Paint = draft.Paint.Onto(published) } : draft),
@@ -34,8 +35,41 @@ internal static class ListedBrand
     private static List<Draft> Upstream(Brand brand)
     {
         if (brand.UpstreamList is null && brand.Maker.Arcturus is { } name) brand.Fault($"its maker's file names the list '{name}', and data/{DataFolder.ArcturusFolder} has no {name}.md");
+        var (sets, rows) = (brand.Maker.ArcturusSets, UpstreamList.Read(brand.UpstreamList ?? "", brand.Note).ToList());
+        foreach (var set in sets.Keys.Except(rows.Select(row => row.Details.Set), StringComparer.Ordinal)) brand.Note($"data/paints/makers/{brand.Slug}.yaml: arcturusSets: the list has no set '{set}'");
         // One that people took back is written as the list has it, or as it was published.
-        return [.. UpstreamList.Read(brand.UpstreamList ?? "", brand.Note).Where(paint => !brand.IsRetracted(paint)).Select(brand.Decisions.OnListed).Where(draft => !brand.IsRetracted(draft.Paint))];
+        var drafts = rows.Where(row => !brand.IsRetracted(row)).Select(row => row with { Details = row.Details with { Set = sets.GetValueOrDefault(row.Details.Set, row.Details.Set) } })
+            .Select(brand.Decisions.OnListed).Where(draft => !brand.IsRetracted(draft.Paint));
+
+        var published = brand.Decisions.Named(brand.Archive).Select(PaintKey.NameAndSetOf).ToHashSet();
+        var isForeign = drafts.ToLookup(draft => Kinds.RangeOf(brand.Maker, draft.Paint)?.IsClosed == true && !published.Contains(PaintKey.NameAndSetOf(draft.Paint)));
+        foreach (var set in isForeign[true].Select(draft => draft.Paint).GroupBy(paint => paint.Details.Set, StringComparer.Ordinal))
+            brand.Note($"'{set.Key}' is closed. The list has {set.Count()} there that we do not, left out: {Names(set)}");
+        return [.. isForeign[false]];
+    }
+
+    /// <summary>
+    /// A list may call an old set by a new name, and then each paint in it would get a second id. Two ranges may as well have
+    /// a paint of one name. Only a person can tell, so the run says where to look.
+    /// </summary>
+    private static void NoteLikelyDoubles(Brand brand, IReadOnlyList<Paint> added)
+    {
+        var byName = brand.Archive.ToLookup(paint => NameKey.Letters(paint.Name), StringComparer.Ordinal);
+        var byCode = brand.Archive.Where(paint => paint.ProductCode is not null).ToLookup(paint => NameKey.Letters(paint.ProductCode!), StringComparer.Ordinal);
+        foreach (var set in added.GroupBy(paint => paint.Details.Set, StringComparer.Ordinal))
+        {
+            var alike = set.Select(paint => (Paint: paint, Published: byCode[NameKey.Letters(paint.ProductCode ?? "")].Concat(byName[NameKey.Letters(paint.Name)]).FirstOrDefault()))
+                .Where(pair => pair.Published is not null).ToList();
+            if (alike.Count > 0)
+                brand.Note($"{alike.Count} of the {set.Count()} new paints in '{set.Key}' have the name or code of a published one (the first: {alike[0].Published!.Id}), and may be the same: {Names(alike.Select(pair => pair.Paint))}");
+        }
+    }
+
+    private static string Names(IEnumerable<Paint> paints)
+    {
+        const int Enough = 5;
+        var names = paints.Select(paint => paint.Name).ToList();
+        return string.Join(", ", names.Take(Enough)) + (names.Count > Enough ? ", …" : "");
     }
 
     /// <summary>A paint without a code gets the one its maker states, unless another paint has it or would get it too.</summary>
@@ -51,10 +85,35 @@ internal static class ListedBrand
                 drafts[i] = drafts[i] with { Paint = paint with { ProductCode = code } };
     }
 
+    /// <summary>
+    /// Adds the paints that are not there yet. One that is there gets what the addition says of it. It is the same without a
+    /// code on one side too, as long as no other has its name and set.
+    /// </summary>
     private static void Add(Brand brand, List<Draft> drafts, IEnumerable<Paint> additions)
     {
-        var known = drafts.Select(draft => PaintKey.Of(draft.Paint)).ToHashSet();
-        drafts.AddRange(additions.Select(brand.Decisions.OnListed).Where(draft => known.Add(PaintKey.Of(draft.Paint))));
+        var added = additions.Select(brand.Decisions.OnListed).ToList();
+        var perName = added.CountBy(draft => PaintKey.NameAndSetOf(draft.Paint)).ToDictionary();
+        var places = new Dictionary<PaintKey, List<int>>();
+        for (var i = 0; i < drafts.Count; i++) PlacesOf(drafts[i]).Add(i);
+        foreach (var draft in added)
+        {
+            var (key, named) = (PaintKey.Of(draft.Paint), PlacesOf(draft));
+            var same = named.FindAll(i => PaintKey.Of(drafts[i].Paint) == key);
+            if (same.Count == 0 && named is [var only] && perName[key.WithoutCode] == 1 && (key.Code is null || drafts[only].Paint.ProductCode is null)) same = [only];
+            if (same.Count == 0)
+            {
+                named.Add(drafts.Count);
+                drafts.Add(draft);
+            }
+            // Of two that only their colours tell apart, nobody knows which is meant.
+            else if (same is [var place]) drafts[place] = drafts[place] with { Paint = drafts[place].Paint.And(draft.Paint), Decision = drafts[place].Decision ?? draft.Decision };
+        }
+
+        List<int> PlacesOf(Draft draft)
+        {
+            var name = PaintKey.NameAndSetOf(draft.Paint);
+            return places.TryGetValue(name, out var found) ? found : places[name] = [];
+        }
     }
 
     /// <summary>What the harvest, the charts and the range say of a paint, where the paint itself says nothing yet.</summary>

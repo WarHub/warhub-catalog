@@ -2381,7 +2381,11 @@ ak-interactive:
     colourless: true   # cleared #AFAFAF
   Metal Medium|Auxiliary (3rd Gen):
     colourless: true   # cleared #E0E0E0
-  # The upstream list has them since 2026-12-25, with white for a colour.
+  # The upstream list has these four since 2026-12-25: two with words of the shop, and two with white for a colour.
+  Space Yellow- Quick Gen Color|Quick Gen:
+    name: Space Yellow
+  Warm Yellow- Quick Gen Color|Quick Gen:
+    name: Warm Yellow
   Medium For Quick Gen Paints (18ml)|Quick Gen:
     colourless: true   # cleared #FFFFFF
   Medium For Quick Gen Paints (60ml)|Quick Gen:
@@ -2554,6 +2558,17 @@ humbrol:
 kimera-kolors:
   Satin Medium|Kimera Kolors Pure Pigments:
     colourless: true
+  # The list goes by the maker's shop and we by its charts. data/paints/makers/kimera-kolors.yaml says the same of the shop.
+  Soft Green|Kimera Kolors Massimiliano Richiero Signature Set:
+    name: Pastel Green
+  Blue|Velvet Inks:
+    name: Phthalo Blue
+  Deep Turquoise|Velvet Inks:
+    name: Turquoise Deep
+  Phtalo Green|Velvet Inks:
+    name: Phthalo Green
+  Yellow|Velvet Inks:
+    name: Cold Yellow
 
 revell:
   # --- clear coats, thinners, cleaners and what goes with decals and masks have no colour (2026-12-24) ---

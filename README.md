@@ -224,7 +224,8 @@ with a small page made up for it.
 2. Say where its paints come from:
    - `arcturus:` names a list of
      [Arcturus5404/miniature-paints](https://github.com/Arcturus5404/miniature-paints). For a list that is not
-     yet in `data/paints/arcturus/`, run `warhub paints` once with `--arcturus <a clone of it>`.
+     yet in `data/paints/arcturus/`, run `warhub paints` once with `--arcturus <a clone of it>`. If it calls
+     a range otherwise than the maker, `arcturusSets:` says so.
    - A colour list that the maker prints: read it into `data/paints/lists/<brand>.yaml`. Its `source` is
      the name under which a paint says that it is from this list.
    - The maker's shop: add it as a source with `catalog: paints`. How its rows become paints is a small

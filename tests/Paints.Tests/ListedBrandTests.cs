@@ -255,11 +255,82 @@ public class ListedBrandTests
             Overrides = "{additions: {acme: [{name: Gold, set: Metals, productCode: A2, volumeMl: 99}, {name: Navy, set: Base, ean: '9900000000011', status: upcoming, soldSeparately: false, volumeMl: 8, packaging: jar}]}, acme: {Navy|Base: {hex: '#000080'}}}",
         };
         Assert.Equal(["acme/red", "acme/navy", "acme/gold"], small.Ids.OrderByDescending(id => id == "acme/red").ThenByDescending(id => id, StringComparer.Ordinal).ToList());
-        Assert.Null(small["acme/red"].PriceEur);
+        Assert.Equal(1, small["acme/red"].PriceEur);
         var gold = small["acme/gold"];
         Assert.Equal((12, false, Status.Discontinued, "I-1 I-2"), (gold.Details.VolumeMl, gold.SoldSeparately, gold.Status, string.Join(' ', gold.Skus.Select(sku => sku.Code))));
         var navy = small["acme/navy"];
         Assert.Equal(("9900000000011", Status.Upcoming, false, 8, Container.Jar, "#000080"), (navy.Ean, navy.Status, navy.SoldSeparately, navy.Details.VolumeMl, navy.Details.Container, navy.Details.Hex));
+    }
+
+    [Fact]
+    public void A_paint_that_the_list_takes_up_keeps_what_its_makers_shop_says_of_it()
+    {
+        var small = new Small
+        {
+            Upstream = ["Red||Base|#FF0000", "Blue|PB 60|Base|#0000FF", "Pink|A3|Base (discontinued)|#FF00FF"],
+            Additions = """
+                [{name: Red, set: Base, productCode: A1, volumeMl: 60, container: bottle, ean: '9900000000011', soldSeparately: false, source: mfr-acme, sourceUrl: https://a},
+                {name: Blue, set: Base, type: Ink, finish: Gloss, status: suspected-discontinued, itemNumber: I-1, source: mfr-acme, sourceUrl: https://a},
+                {name: Pink, set: Base (discontinued), productCode: A3, source: mfr-acme, sourceUrl: https://a}]
+                """,
+            Published = [Was("acme/kept", "Red", code: "A1", hex: "#EE0000", ean: "9900000000011"), Was("acme/kept-too", "Blue")],
+        };
+        var red = small["acme/kept"];
+        Assert.Equal(("A1", 60, Container.Bottle, "9900000000011", false, "#FF0000"), (red.ProductCode, red.Details.VolumeMl, red.Details.Container, red.Ean, red.SoldSeparately, red.Details.Hex));
+        var blue = small["acme/kept-too"];
+        Assert.Equal(("PB 60", "Ink", "Gloss", Status.SuspectedDiscontinued, "I-1"), (blue.ProductCode, blue.Details.Type, blue.Details.Finish, blue.Status, Assert.Single(blue.Skus).Code));
+        // A shop that says nothing of the status does not take back what the list says.
+        Assert.Equal((3, Status.Discontinued), (small.Paints.Count, small.Paints.Single(paint => paint.Name == "Pink").Status));
+    }
+
+    [Fact]
+    public void A_paint_of_a_shop_that_could_be_either_of_two_is_neither()
+    {
+        string Added(string code) => $"{{name: Red, set: Base, productCode: {code}, priceEur: 1, source: mfr-acme, sourceUrl: https://a}}";
+        // The list has one Red without a code, and the shop has two.
+        var two = new Small { Upstream = ["Red||Base|#FF0000"], Additions = $"[{Added("A1")}, {Added("A2")}]" };
+        Assert.Equal([null, 1m, 1m], two.Paints.OrderBy(paint => paint.ProductCode, StringComparer.Ordinal).Select(paint => paint.PriceEur).ToList());
+        // The list has two with one code.
+        Assert.All(new Small { Upstream = ["Red|A1|Base|#FF0000", "Red|A1|Base|#EE0000"], Additions = $"[{Added("A1")}]" }.Paints, paint => Assert.Null(paint.PriceEur));
+    }
+
+    [Fact]
+    public void A_set_that_the_list_calls_otherwise_is_the_one_we_have()
+    {
+        var small = new Small
+        {
+            Maker = "arcturusSets: {Base Vol. 1: Base, Base Vol. 2: Base, Base Vol. 3: Base}", Upstream = ["Red|AB01|Base Vol. 1|#FF0000", "Bleu||Base Vol. 2|#0000FF"],
+            Published = [Was("acme/red", "Red", code: "AB-01"), Was("acme/blue", "Blue", code: "AB-02")],
+            // A decision goes by our name of the set.
+            Overrides = "{acme: {Bleu|Base: {name: Blue, productCode: AB-02}}}",
+        };
+        Assert.Equal(["acme/blue", "acme/red"], small.Ids);
+        Assert.Equal(("AB-01", "Base", "#FF0000"), (small["acme/red"].ProductCode, small["acme/red"].Details.Set, small["acme/red"].Details.Hex));
+        Assert.Equal(["data/paints/makers/acme.yaml: arcturusSets: the list has no set 'Base Vol. 3'"], small.Notices);
+    }
+
+    [Fact]
+    public void New_paints_with_the_name_or_code_of_a_published_one_are_told()
+    {
+        var small = new Small
+        {
+            Upstream = ["Red-Brown||Inks|#FF0000", "Navy|A 2|Inks|#0000FF", "Green|A3|Inks|#00FF00", "Grey|A4|Metals|#888888", "Black|A5|Base|#000000"],
+            Published = [Was("acme/red", "Red Brown", code: "A1"), Was("acme/blue", "Blue", code: "A2"), Was("acme/black", "Black", code: "A5")],
+        };
+        Assert.Equal(["2 of the 3 new paints in 'Inks' have the name or code of a published one (the first: acme/red), and may be the same: Red-Brown, Navy"], small.Notices);
+    }
+
+    [Fact]
+    public void A_range_that_its_maker_ended_takes_no_new_paint_from_the_list()
+    {
+        var small = new Small
+        {
+            Upstream = ["Red|A1|Ended|#FF0000", "Rouge|A2|Ended|#EE0000", "Blue|A3|Ended|#0000FF", "Green|A4|Base|#00FF00"],
+            Published = [Was("acme/red", "Red", "Ended"), Was("acme/dark-red", "Dark Red", "Ended"), Was("acme/gone", "Gone", "Ended")],
+            Overrides = "{acme: {Rouge|Ended: {name: Dark Red}}}",
+        };
+        Assert.Equal(["acme/dark-red", "acme/gone", "acme/green", "acme/red"], small.Ids.Order(StringComparer.Ordinal).ToList());
+        Assert.Equal(["'Ended' is closed. The list has 1 there that we do not, left out: Blue"], small.Notices);
     }
 
     [Fact]
@@ -334,9 +405,15 @@ public class ListedBrandTests
         Assert.Equal(("acme/red", hex, basis), (paint.Id, paint.Details.Hex, paint.Details.HexBasis));
     }
 
-    [Fact]
-    public void A_code_in_other_letters_is_written_as_it_was_published() =>
-        Assert.Equal("AB1", new Small { Upstream = ["Red|Ab1|Base|#FF0000"], Published = [Was("acme/red", "Red", code: "AB1")] }.Paint.ProductCode);
+    [Theory]
+    [InlineData("Ab-1", "AB-1")]
+    [InlineData("AB1", "AB-1")]
+    [InlineData("A B 1", "AB1")]
+    public void A_code_that_is_written_in_another_way_stays_as_it_was_published(string listed, string published)
+    {
+        var paint = new Small { Upstream = [$"Red|{listed}|Base|#FF0000"], Published = [Was("acme/kept", "Red", code: published)] }.Paint;
+        Assert.Equal(("acme/kept", published), (paint.Id, paint.ProductCode));
+    }
 
     [Fact]
     public void A_paint_that_is_added_is_the_same_in_another_spelling_or_under_the_name_that_people_gave_it()

@@ -41,6 +41,7 @@ public class CodesTests
     [InlineData("Red|Base|", " 'Red' |Base", true)]
     [InlineData("Red  Brown|Base|A1", "Red Brown|Base|A1", true)]
     [InlineData("Red-Brown|Base|A1", "Red Brown|Base|A1", false)]
+    [InlineData("Red|Base|A-01.5", "Red|Base|a 015", true)]
     [InlineData("Red|Base|A1", "Red|Base|A2", false)]
     [InlineData("Red|Base|A1", "Red|Base", false)]
     [InlineData("release:21-01", "Release:21-01|", false)]
