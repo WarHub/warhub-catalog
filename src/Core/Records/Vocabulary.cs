@@ -1,0 +1,66 @@
+using System.Text.Json.Serialization;
+
+namespace WarHub.Catalog.Core;
+
+/// <summary>Who runs a source. The order is the order in which they are believed.</summary>
+public enum SourceKind { Curated, Manufacturer, Retailer, Archive, BarcodeDb }
+
+public enum Status { Current, Discontinued, SuspectedDiscontinued, Upcoming }
+
+/// <summary>What a hobby supply is for. <c>taxonomy/categories.yaml</c> defines each word.</summary>
+public enum Role { Colour, Primer, Varnish, Medium, Cleaner, Texture, Pigment, Applicator, Tool, Basing, Build }
+
+/// <summary>What a value of a product rests on, from a person's decision down to nothing at all.</summary>
+public enum Basis
+{
+    Override,
+    Stated,
+    /// <summary>The rule table of a source.</summary>
+    Mapped,
+    /// <summary>The rule table of the maker, which reads its codes and names.</summary>
+    Code,
+    PaintBarcode,
+    PaintArchive,
+    Lexicon,
+    Classified,
+    /// <summary>A setting that follows from the product's game.</summary>
+    Derived,
+    /// <summary>No game, but a rule names the setting.</summary>
+    Setting,
+    NotApplicable,
+    Unknown,
+}
+
+public enum EanConfidence { Confirmed, Provisional, Conflicted }
+
+/// <summary>How surely a colour was read. High: off an even surface. Medium: off a texture or a gradient, of which the middle colour was taken.</summary>
+public enum Confidence { High, Medium }
+
+public enum ContentsFrom { Stated, Description, Sku }
+
+/// <summary>Why a paint has the status it has. Only paints of Games Workshop, or decided by hand, say so.</summary>
+public enum StatusBasis { GwStorefront, AbsentFromGwStorefront, GwRegister, GwTrade, GwCodeMap, Superseded, Override }
+
+public enum HexBasis { Chart, GwTile, SvgFill, Override }
+
+public enum Container { Dropper, Jar, Pot, Bottle, Spray, Tube, Tin }
+
+public enum Axis { Horizontal, Vertical }
+
+/// <summary>What changed when one release of a paint took the place of another.</summary>
+public enum Succession { Relabel, Resize, Range }
+
+public enum NameSource { Storefront, Trade, Archive }
+
+public enum Tier { Close, Substitute }
+
+/// <summary>How the reading of a source ended.</summary>
+public enum ReadStatus { Ok, RateLimited, Blocked, OutOfTime, ContractViolation, Error }
+
+public enum UserAgent { Bot, Browser }
+
+/// <summary>How a page lists what a box holds: codes in running text, names line by line, or lines with both.</summary>
+public enum ContentsStyle { Codes, Names, Lines }
+
+/// <summary>Which catalog the rows of a source belong to.</summary>
+public enum Catalog { Products, Paints }
