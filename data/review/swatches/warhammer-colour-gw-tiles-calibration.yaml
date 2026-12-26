@@ -10,9 +10,9 @@ gate:
   p90: 5.0
   minN: 10
 releases: 448
-measured: 397
+measured: 399
 colourless: 7
-withoutImage: 5
+withoutImage: 3
 sets:
   Air:
     layout: flat
@@ -837,7 +837,7 @@ sets:
     layout: horizontal
     calibratedOn:
       - Contrast
-    tiles: 57
+    tiles: 59
     n: 34
     median: 19.51
     p90: 33.73
@@ -1024,7 +1024,7 @@ sets:
         hex: 'not filled: reference hex present (archive)'
       - releaseKey: gw:29-21/contrast/18ml
         name: Nazdreg Yellow
-        code: '56189960215'
+        code: '99189960215'
         method: gw-tile
         sample: '#DB9815'
         reference: '#6C4C00'
@@ -1301,6 +1301,12 @@ sets:
         referenceFrom: archive
         dE00: 3.26
         hex: 'not filled: reference hex present (archive)'
+      - releaseKey: gw:27-19/contrast/18ml
+        name: Nighthaunt Gloom
+        code: '99189960262'
+        method: gw-tile
+        sample: '#48777D'
+        hex: 'not filled: calibration fails (median 19.51 > 2.5)'
       - releaseKey: gw:27-20/contrast/18ml
         name: Hexwraith Flame
         code: '99189960261'
@@ -1348,6 +1354,12 @@ sets:
         code: '99189960243'
         method: gw-tile
         sample: '#229659'
+        hex: 'not filled: calibration fails (median 19.51 > 2.5)'
+      - releaseKey: gw:29-52/contrast/18ml
+        name: Ironjawz Yellow
+        code: '99189960244'
+        method: gw-tile
+        sample: '#C2A24F'
         hex: 'not filled: calibration fails (median 19.51 > 2.5)'
       - releaseKey: gw:29-53/contrast/18ml
         name: Bad Moon Yellow
