@@ -10,6 +10,17 @@ public static class Readers
     /// <summary>Every way we can read a source, by the name its descriptor uses.</summary>
     private static readonly IReadOnlyList<Reader> All =
     [
+        new("shopify", "shopify@1", typeof(Shopify.Options), Shopify.Read, Queue: _ => true),
+        new("woo-store-api", "woo@1", typeof(Woo.Options), Woo.Read, Queue: scope => ((Woo.Options)scope).GtinFromJsonLd),
+        new("prestashop", "prestashop@1", typeof(PrestaShop.Options), PrestaShop.Read),
+        new("lightspeed", "lightspeed@1", typeof(Lightspeed.Options), Lightspeed.Read),
+        new("sitemap-structured-data", "sitemap-structured-data@1", typeof(SitemapPages.Options), SitemapPages.Read, Queue: _ => true),
+        new("algolia", "algolia@2", typeof(GwSearch.Options), GwSearch.Read),
+        new("appsync", "appsync@2", typeof(CorvusBelli.Options), CorvusBelli.Read),
+        new("atomic-mass", "atomic-mass@1", typeof(AtomicMass.Options), AtomicMass.Read),
+        new("italeri", "italeri@1", typeof(Italeri.Options), Italeri.Read),
+        new("north-star", "north-star@1", typeof(NorthStar.Options), NorthStar.Read),
+        new("osprey", "osprey@1", typeof(Osprey.Options), Osprey.Read),
         new("cdx-archive", "cdx-archive@1", typeof(Wayback.Options), Wayback.Read, Queue: _ => true),
         new("barcode-db", "barcode-db@1", typeof(BarcodeDatabases.Options), BarcodeDatabases.Read, Queue: _ => true),
         new("playwright-wp", "playwright-wp@1", typeof(Cmon.Options), Cmon.Read, Browser: true),
