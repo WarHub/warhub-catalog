@@ -1,0 +1,114 @@
+using System.Globalization;
+using System.Text.RegularExpressions;
+using WarHub.Catalog.Core;
+
+namespace WarHub.Catalog.Paints;
+
+/// <summary>
+/// The maker's site has a page for each series, with its codes as "C1～C189、C301": no paint, but it tells which codes are
+/// its own. Its colour list has the finishes and the paints that nobody else names; the barcodes are the shops'.
+/// </summary>
+internal static partial class MrHobby
+{
+    /// <summary>The colour list tells the finish of paints that the archive has.</summary>
+    public static void Read(BrandReading brand)
+    {
+        if (brand.List is not { } list) return;
+        foreach (var (finish, codes) in list.Finishes)
+            foreach (var paint in codes.SelectMany(brand.Archive.WithCode))
+            {
+                var entry = brand.EntryOf(paint);
+                entry.Paint = entry.Paint with { ProductCode = paint.ProductCode, Finish = finish, SourceUrl = list.Lists[0].Url, Source = list.Source };
+            }
+    }
+
+    public static void AddBarcodes(BrandReading brand)
+    {
+        var added = brand.Added.ToDictionary(entry => Canonical(entry.Paint.ProductCode!), StringComparer.Ordinal);
+        var site = ReadSite(brand, added);
+        foreach (var (code, entry) in added)
+            if (site.TryGetValue(code, out var page)) entry.Paint = entry.Paint with { SourceUrl = page.Url };
+        foreach (var item in brand.StoreItems)
+        {
+            var number = item.Sku.StartsWith("GUNZE-", StringComparison.Ordinal) ? item.Sku["GUNZE-".Length..].Replace("-", "", StringComparison.Ordinal) : item.Sku;
+            var code = Canonical(brand.Rules.Codes.GetValueOrDefault(number, number));
+            var entry = added.GetValueOrDefault(code);
+            var paint = entry is null ? InArchive(brand, code, site.ContainsKey(code)) : null;
+            if (entry is null && paint is null) Refuse(site.ContainsKey(code) ? "manufacturer range not in catalog" : "store-only code (marker/tool/finish, or a range the catalog lacks)");
+            else if (Barcode.Canonical(item.Ean)?.StartsWith("4973028", StringComparison.Ordinal) != true) Refuse($"rejected barcode {item.Ean}");
+            else if (paint is null) AddBarcode(entry!, item.Ean);
+            else
+            {
+                entry = brand.EntryOf(paint);
+                var page = site.GetValueOrDefault(code);
+                if (entry.Paint.Ean is null) entry.Paint = entry.Paint with
+                {
+                    ProductCode = page.Code ?? number,
+                    SourceUrl = page.Url ?? item.Url ?? "",
+                    Source = page.Url is null ? item.Store : $"mfr-mr-hobby+{item.Store}",
+                };
+                AddBarcode(entry, item.Ean);
+            }
+
+            void Refuse(string reason) => brand.Refuse(item.Name, number, item.Url, item.Store, reason);
+        }
+    }
+
+    /// <summary>The codes on the site, each with the page of its series. A series with codes that nobody names as a paint is told.</summary>
+    private static Dictionary<string, (string Code, string Url)> ReadSite(BrandReading brand, Dictionary<string, Entry> added)
+    {
+        var site = new Dictionary<string, (string Code, string Url)>(StringComparer.Ordinal);
+        foreach (var row in brand.Rows("mfr-mr-hobby"))
+        {
+            var codes = CodesIn(row.Sku ?? "");
+            foreach (var code in codes) site.TryAdd(Canonical(code), (code, row.Url!));
+            var absent = codes.Where(code => !added.ContainsKey(Canonical(code)) && InArchive(brand, Canonical(code), true) is null).ToList();
+            if (codes.Count == 0) brand.Refuse(row, "product number is not a code range");
+            else if (absent.Count == codes.Count) brand.Refuse(row, $"manufacturer range absent from catalog ({codes.Count} code{(codes.Count == 1 ? "" : "s")})");
+            else if (absent.Count > 0) brand.Refuse(row, $"codes of a known range absent from catalog: {string.Join(", ", absent)}");
+        }
+        return site;
+    }
+
+    private static void AddBarcode(Entry entry, string barcode)
+    {
+        if (entry.Paint.Ean is null) entry.Paint = entry.Paint with { Ean = barcode };
+        else if (entry.Paint.Ean != barcode && !entry.Paint.AdditionalEans.Contains(barcode, StringComparer.Ordinal)) entry.Paint = entry.Paint with { AdditionalEans = [.. entry.Paint.AdditionalEans, barcode] };
+    }
+
+    /// <summary>The archive writes 1 for the site's C1, 01 for some, and SP for its S. A shop's code is read so only when the site has it too.</summary>
+    private static Paint? InArchive(BrandReading brand, string code, bool isOnSite)
+    {
+        var (letters, number) = Parts(code);
+        string? archived = !isOnSite ? null : letters switch { "C" or "MC" => "", "S" => "SP", _ => null };
+        return new[] { archived, letters }.OfType<string>().SelectMany(line => new[] { $"{line}{number}", $"{line}{number:00}", $"{line}{number:000}" }).SelectMany(brand.Archive.WithCode).FirstOrDefault();
+    }
+
+    /// <summary>H1 for H01.</summary>
+    private static string Canonical(string code) => Code().IsMatch(code) && Parts(code) is var (letters, number) ? $"{letters}{number}" : code.ToUpperInvariant();
+
+    private static (string Letters, int Number) Parts(string code) =>
+        Code().Match(code) is { Success: true } parts ? (parts.Groups[1].Value.ToUpperInvariant(), int.Parse(parts.Groups[2].ValueSpan, CultureInfo.InvariantCulture)) : (code, 0);
+
+    /// <summary>Every code in "C1～C3、7": C1, C2, C3, C7. None when a part is no code, or a span that no series is so long for.</summary>
+    private static List<string> CodesIn(string text)
+    {
+        var codes = new List<string>();
+        var letters = "";
+        foreach (var part in text.Split([',', '、', '・', '/'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+        {
+            var span = Span().Match(part);
+            if (!span.Success) return [];
+            if (span.Groups["letters"].Length > 0) letters = span.Groups["letters"].Value.ToUpperInvariant();
+            var (first, last) = (span.Groups["first"].Value, span.Groups["last"].Success ? span.Groups["last"].Value : span.Groups["first"].Value);
+            var from = int.Parse(first, CultureInfo.InvariantCulture);
+            var length = int.Parse(last, CultureInfo.InvariantCulture) - from + 1;
+            if (length is < 1 or > 400) return [];
+            codes.AddRange(Enumerable.Range(from, length).Select(number => letters + number.ToString(CultureInfo.InvariantCulture).PadLeft(first.Length, '0')));
+        }
+        return codes;
+    }
+
+    [GeneratedRegex(@"^([A-Za-z]*)([0-9]{1,9})\z", RegexOptions.CultureInvariant)] private static partial Regex Code();
+    [GeneratedRegex(@"^(?<letters>[A-Za-z]*)(?<first>[0-9]{1,9})(?:\s*[～~-]\s*(?:\k<letters>)?(?<last>[0-9]{1,9}))?\z", RegexOptions.CultureInvariant)] private static partial Regex Span();
+}

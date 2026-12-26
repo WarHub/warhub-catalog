@@ -1,0 +1,46 @@
+# Titles are half in capitals, with abbreviations and misprints. The metallics have a shelf, with a paint too many and some
+# too few. The colour of a camouflage called bronze is no metal.
+harvest:
+  isOnlySource: true
+  ranges:
+  - {set: Cars, codes: 'MRP-C\d+'}
+  - {set: Fine Surface Primer, codes: 'MRP-LP.*'}
+  - {set: Lacquer, codes: 'MRP-\d+'}
+  paints:
+    MRP-LT: {name: MR. Thinner, set: Auxiliaries, volumeMl: 125}
+  metallics: [MRP-410]
+  words: [AFV, BS, FS, GR, GT, RLM, SEA, US]
+  misspelt: {COCPIT: Cockpit}
+rows:
+  mfr-mr-paint:
+  - {name: MRP-031 Chrome, sku: '31', imageUrl: 'https://shop/picture.jpg', priceEur: 6.05, hints: {lines: [Metallic, Paints]}}
+  - {name: MRP-080 US MODERN AFVs. FS 33446, sku: MRP-080}
+  - {name: MRP-101 SEA Camouflage FS34079, sku: MRP-101}
+  - {name: MRP-105 U.S.NAVY COCPIT FS35237, sku: MRP-105}
+  - {name: MRP-112 MEDIUM SEA GREY BS 637, sku: MRP-112}
+  - {name: MRP-130 SALMON - PINK PRIMER, sku: MRP-130}
+  - {name: MRP-22 / BLACK BLUE, sku: MRP-022, hints: {line: Metallic}}
+  - {name: MRP-24 BRONZE GREEN, sku: MRP-024}
+  - {name: MRP-410 GR Gold, sku: MRP-410}
+  - {name: MRP-LPW FINE SURFACE PRIMER-WHITE, sku: MRP-LPW}
+  - {name: 'MRP-C001 FORD GT Chameleon {Heritage Edition}', sku: MRP-C001}
+  - {name: MR. THINNER, sku: MRP-LT}
+  - {name: 20/410 closure, sku: '20410'}
+  - {name: MRP-XY Colour Chart, sku: MRP-XY}
+expected:
+  additions:
+  - {name: MR. Thinner, set: Auxiliaries, productCode: MRP-LT, volumeMl: 125, sourceUrl: 'https://shop/MRP-LT', source: mfr-mr-paint}
+  - {name: Ford GT Chameleon (Heritage Edition), set: Cars, productCode: MRP-C001, type: Colorshift, metallic: true, sourceUrl: 'https://shop/MRP-C001', source: mfr-mr-paint}
+  - {name: Fine Surface Primer White, set: Fine Surface Primer, productCode: MRP-LPW, sourceUrl: 'https://shop/MRP-LPW', source: mfr-mr-paint}
+  - {name: Black Blue, set: Lacquer, productCode: MRP-022, metallic: false, sourceUrl: 'https://shop/MRP-022', source: mfr-mr-paint}
+  - {name: Bronze Green, set: Lacquer, productCode: MRP-024, metallic: false, sourceUrl: 'https://shop/MRP-024', source: mfr-mr-paint}
+  - {name: Chrome, set: Lacquer, productCode: MRP-031, metallic: true, imageUrl: 'https://shop/picture.jpg', sourceUrl: 'https://shop/31', source: mfr-mr-paint, priceEur: 6.05}
+  - {name: GR Gold, set: Lacquer, productCode: MRP-410, metallic: true, sourceUrl: 'https://shop/MRP-410', source: mfr-mr-paint}
+  - {name: Medium Sea Grey BS 637, set: Lacquer, productCode: MRP-112, sourceUrl: 'https://shop/MRP-112', source: mfr-mr-paint}
+  - {name: SEA Camouflage FS34079, set: Lacquer, productCode: MRP-101, sourceUrl: 'https://shop/MRP-101', source: mfr-mr-paint}
+  - {name: Salmon-Pink Primer, set: Lacquer, productCode: MRP-130, sourceUrl: 'https://shop/MRP-130', source: mfr-mr-paint}
+  - {name: U.S. Navy Cockpit FS35237, set: Lacquer, productCode: MRP-105, sourceUrl: 'https://shop/MRP-105', source: mfr-mr-paint}
+  - {name: US Modern AFVs FS 33446, set: Lacquer, productCode: MRP-080, sourceUrl: 'https://shop/MRP-080', source: mfr-mr-paint}
+  candidates:
+  - {name: 20/410 closure, sku: '20410', url: 'https://shop/20410', source: mfr-mr-paint, reason: no paint}
+  - {name: MRP-XY Colour Chart, sku: MRP-XY, url: 'https://shop/MRP-XY', source: mfr-mr-paint, reason: no paint}

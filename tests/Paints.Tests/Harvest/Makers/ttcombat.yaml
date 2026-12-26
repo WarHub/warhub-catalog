@@ -1,0 +1,20 @@
+# The shop sells paints among everything else.
+harvest:
+  isOnlySource: true
+  ranges:
+  - {set: Paints, codes: 'TTP\d{3}'}
+  - {set: Spray Primers, codes: 'TTAP-\d{3}'}
+rows:
+  mfr-ttcombat:
+  - {name: Nautical Blue, sku: TTP098, imageUrl: 'https://shop/picture.jpg', ean: '5060956477436', priceGbp: 2.6, hints: {productType: Paint}}
+  - {name: Black V2 Spray Primer, sku: TTAP-002, hints: {productType: Paint}}
+  - {name: Ember Orange *, sku: TTP099, hints: {productType: Paint}}
+  - {name: Metallics Set, sku: TTPX005, hints: {productType: Paint}}
+  - {name: 100 Inner Sleeves, sku: TTHC-009, hints: {productType: Cards}}
+expected:
+  additions:
+  - {name: Ember Orange, set: Paints, productCode: TTP099, sourceUrl: 'https://shop/TTP099', source: mfr-ttcombat}
+  - {name: Nautical Blue, set: Paints, productCode: TTP098, ean: '5060956477436', imageUrl: 'https://shop/picture.jpg', sourceUrl: 'https://shop/TTP098', source: mfr-ttcombat, priceGbp: 2.6}
+  - {name: Black V2, set: Spray Primers, productCode: TTAP-002, sourceUrl: 'https://shop/TTAP-002', source: mfr-ttcombat}
+  candidates:
+  - {name: Metallics Set, sku: TTPX005, url: 'https://shop/TTPX005', source: mfr-ttcombat, reason: a set of paints -- in the product catalog}

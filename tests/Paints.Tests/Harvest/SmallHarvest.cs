@@ -1,0 +1,102 @@
+using WarHub.Catalog.Core;
+
+namespace WarHub.Catalog.Paints.Tests;
+
+/// <summary>
+/// One brand of a few paints: the rows of its shops, what the archive has, and its lists. What a test does not say is
+/// empty. In every shop a title that ends with "(box)" is a boxed set.
+/// </summary>
+public sealed record SmallHarvest
+{
+    private static readonly DateOnly Day = new(2026, 12, 24);
+    private static readonly Source Shop = new()
+    {
+        Id = "shop", Kind = SourceKind.Manufacturer, Strategy = "none",
+        CrossoverToProducts = new() { Reason = "", Category = "paint-set", AnyOf = [new() { NameMatches = @"\(box\)$" }] },
+    };
+
+    public PaintMakerHarvest Harvest { get; init; } = new();
+    public string? BarcodeBlock { get; init; }
+    /// <summary>By source.</summary>
+    public IReadOnlyDictionary<string, IReadOnlyList<Row>> Rows { get; init; } = new Dictionary<string, IReadOnlyList<Row>>(StringComparer.Ordinal);
+    public IReadOnlyList<Held> Archive { get; init; } = [];
+    /// <summary>By <c>Name|Set</c>, what people decided about a paint.</summary>
+    public IReadOnlyDictionary<string, PaintOverride> Decided { get; init; } = new Dictionary<string, PaintOverride>(StringComparer.Ordinal);
+    public MakerList? List { get; init; }
+    /// <summary>What shops say of barcodes. They are trusted in the order of their names.</summary>
+    public IReadOnlyList<StoreItem> Stores { get; init; } = [];
+    public IReadOnlyList<Sold> Products { get; init; } = [];
+    /// <summary>What the last harvest wrote.</summary>
+    public HarvestFile Last { get; init; } = new();
+    public HarvestFile? Expected { get; init; }
+
+    public sealed record Row
+    {
+        public required string Name { get; init; }
+        public string? Sku { get; init; }
+        public string? Url { get; init; }
+        public string? Ean { get; init; }
+        public string? ImageUrl { get; init; }
+        public decimal? PriceEur { get; init; }
+        public decimal? PriceGbp { get; init; }
+        public decimal? PriceUsd { get; init; }
+        public int MissStreak { get; init; }
+        /// <summary>The hint of this name, a number.</summary>
+        public int? Ml { get; init; }
+        /// <summary>The texts among the hints.</summary>
+        public Hints Hints { get; init; } = new();
+    }
+
+    /// <summary>A paint of the archive.</summary>
+    public sealed record Held(string Name, string Set, string? Code = null, string? Ean = null, string? SupersededBy = null);
+
+    /// <summary>A product, of the brand's maker unless it says another.</summary>
+    public sealed record Sold(string Name, string? Code, string? Ean, IReadOnlyList<string>? AdditionalEans = null, string? Maker = null);
+
+    public static HarvestFile Read(string brand, string yaml) => Yaml.Parse<SmallHarvest>(yaml, brand).Read(brand);
+
+    public HarvestFile Read(string brand)
+    {
+        var result = PaintHarvest.Run(new()
+        {
+            Makers = Of(new PaintMaker { Name = brand, Maker = brand, Harvest = Harvest, BarcodeBlock = BarcodeBlock }),
+            Sources = Rows.Keys.ToDictionary(source => source, _ => Shop, StringComparer.Ordinal),
+            Evidence = source => [.. Rows[source].Select(row => Seen(source, row))],
+            Brands = [new() { Brand = brand, BrandSlug = brand, Source = "", License = "", Paints = [.. Archive.Select(paint => Paint(brand, paint))] }],
+            Overrides = new() { Brands = Of<IReadOnlyDictionary<PaintKey, PaintOverride>>(Decided.ToDictionary(decided => PaintKey.Parse(decided.Key), decided => decided.Value)) },
+            Products = [.. Products.Select(product => Product(brand, product))],
+            Stores = Of(new StoreFile { Stores = new Dictionary<string, StoreSnapshot>(StringComparer.Ordinal), Items = Stores }),
+            StoreSources = Of(new BrandStores([.. Stores.Select(item => item.Store).Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal).Select(shop => new Store { Id = shop, Platform = StorePlatform.Pages, BaseUrl = "", Rps = 1 })])),
+            MakerLists = List is null ? new Dictionary<string, MakerList>(StringComparer.Ordinal) : Of(List),
+            Harvests = Of(Last),
+        });
+        return result.GetValueOrDefault(brand) ?? new();
+
+        Dictionary<string, T> Of<T>(T value) => new(StringComparer.Ordinal) { [brand] = value };
+    }
+
+    private static Observation Seen(string source, Row row)
+    {
+        var hints = row.Hints.Copy();
+        hints["ml"] = row.Ml;
+        return new()
+        {
+            Archived = false, Extractor = "", FirstSeen = Day, LastSeen = Day, Key = $"{source}:{row.Sku ?? row.Name}", MissStreak = row.MissStreak,
+            Name = row.Name, Sku = row.Sku, Url = row.Url ?? $"https://shop/{row.Sku}", Ean = row.Ean, ImageUrl = row.ImageUrl,
+            PriceEur = row.PriceEur, PriceGbp = row.PriceGbp, PriceUsd = row.PriceUsd, Hints = hints,
+        };
+    }
+
+    private static Paint Paint(string brand, Held paint) => new()
+    {
+        Name = paint.Name, Id = $"{brand}/{paint.Name}", ProductCode = paint.Code, Ean = paint.Ean, SupersededBy = paint.SupersededBy,
+        Category = "paint", Status = Status.Current, Availability = "unknown", Role = Role.Colour, FirstSeen = Day,
+        Details = new() { Set = paint.Set, R = 0, G = 0, B = 0, Hex = "", Type = "Standard" },
+    };
+
+    private static Product Product(string brand, Sold product) => new()
+    {
+        Id = $"{brand}/{product.Name}", Name = product.Name, Manufacturer = product.Maker ?? brand, ProductCode = product.Code, Ean = product.Ean, AdditionalEans = product.AdditionalEans ?? [],
+        Status = Status.Current, FirstSeen = Day, Evidence = [], Url = "https://product",
+    };
+}

@@ -1,0 +1,28 @@
+# The code stands in the title too. The size is in ounces, and stays in the name of a thinner only.
+harvest:
+  ranges:
+  - {set: Mission Models RC, codes: MMRC-.*}
+  - {set: Mission Models Additives, codes: MMA-.*}
+  - {set: Mission Models}
+rows:
+  mfr-mission-models:
+  - {name: Mission Models - MMP-102 Aircraft Grey Gloss FS 16473, sku: MIOMMP-102, imageUrl: 'https://shop/picture.jpg', ean: '855888007920', priceUsd: 6.79}
+  - {name: Mission Models - MMP-163 Color Change Blue, sku: MIOMMP-163}
+  - {name: Mission Models - MMA-001 Polyurethane Mix Additive 2oz, sku: MIOMMA-001}
+  - {name: Mission Models RC - MMRC-011 Aqua, sku: MIOMMRC-011}
+  - {name: Mission Models - MMA-002 Thinner / Reducer 4oz, sku: MIOMMA-002}
+  - {name: Mission Models - MMP-001 White, sku: MIOMMP-001-case}
+  - {name: Mission Models - Color Chart, sku: MIOColor Chart}
+archive:
+- {name: Aircraft Grey Gloss FS 16473, set: Mission Models, code: MMP-102}
+expected:
+  enrich:
+    Aircraft Grey Gloss FS 16473|Mission Models: {sku: MMP-102, ean: 0855888007920, imageUrl: 'https://shop/picture.jpg', volumeMl: 30, sourceUrl: 'https://shop/MIOMMP-102', source: mfr-mission-models, priceUsd: 6.79}
+  additions:
+  - {name: Color Change Blue, set: Mission Models, productCode: MMP-163, volumeMl: 30, type: Colorshift, metallic: true, sourceUrl: 'https://shop/MIOMMP-163', source: mfr-mission-models}
+  - {name: Polyurethane Mix Additive, set: Mission Models Additives, productCode: MMA-001, volumeMl: 60, container: bottle, sourceUrl: 'https://shop/MIOMMA-001', source: mfr-mission-models}
+  - {name: Thinner / Reducer 4 oz, set: Mission Models Additives, productCode: MMA-002, volumeMl: 120, container: bottle, sourceUrl: 'https://shop/MIOMMA-002', source: mfr-mission-models}
+  - {name: Aqua, set: Mission Models RC, productCode: MMRC-011, volumeMl: 60, container: bottle, sourceUrl: 'https://shop/MIOMMRC-011', source: mfr-mission-models}
+  candidates:
+  - {name: Mission Models - Color Chart, sku: MIOColor Chart, url: 'https://shop/MIOColor Chart', source: mfr-mission-models, reason: no paint}
+  - {name: Mission Models - MMP-001 White, sku: MIOMMP-001-case, url: 'https://shop/MIOMMP-001-case', source: mfr-mission-models, reason: no paint}

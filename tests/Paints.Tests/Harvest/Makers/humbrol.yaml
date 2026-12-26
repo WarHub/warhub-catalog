@@ -1,0 +1,58 @@
+# One number is in every form, and the finish parts each form into sets. The droppers follow the older pots, two pots of one
+# number are one paint, and a number of the archive that the shop has no more is suspected.
+harvest:
+  onlySourceOf: [Humbrol Enamel Washes, Humbrol Auxiliaries]
+  ranges:
+  - {set: Humbrol Acrylics, codes: DB.*, container: dropper}
+  - {set: Humbrol Acrylics (Pot), codes: AB.*, container: pot}
+  - {set: Humbrol Enamels, codes: AA.*|AC50.*, container: tin}
+  - {set: Humbrol Aerosol Sprays, codes: AD.*, container: spray}
+  - {set: Humbrol Enamel Washes, codes: AV02.*, container: pot}
+  - {set: Humbrol Auxiliaries, codes: AC.*, container: bottle}
+  paints:
+    AB0047EP: {finish: Gloss}
+rows:
+  mfr-humbrol:
+  - {name: 'Acrylic Paint: 47 - Sea Blue - Matt - (14ml + 30% Extra Free Pot)', sku: AB0047EP, ml: 14}
+  - {name: 'Acrylic Varnish: 35 - Gloss - (14ml + 30% Extra Free Pot)', sku: AB0035EP, ml: 14}
+  - {name: 'Acrylic Paint: 35 - Acrylic Varnish - Gloss - (14ml)', sku: AB0035, ml: 14}
+  - {name: 'Acrylic Paint: 168 - Hemp Satin - Satin - (14ml)', sku: AB0168, ml: 14}
+  - {name: 'Acrylic Paint: 240 - RLM02: Grau - Matt - (14ml)', sku: AB0240, ml: 14}
+  - {name: 'Acrylic Primer - 1: Grey - Matt - 14ml', sku: DB0001, ml: 14}
+  - {name: 'Acrylic Paint - 11: Silver - Metallic - 14ml', sku: DB0011, imageUrl: 'https://shop/picture.jpg', priceGbp: 2.89, ml: 14}
+  - {name: 'Acrylic Varnish - 35: Gloss - 14ml', sku: DB0035, ml: 14}
+  - {name: 'Acrylic Paint - 47: Sea Blue - Gloss - 14ml', sku: DB0047, ml: 14}
+  - {name: 'Enamel Paint - 240 (RLM 02): Grey - Matt - 14ml', sku: AA0240, ml: 14}
+  - {name: 'Enamel Varnish - 135: Satin - 14ml', sku: AA0135, ml: 14}
+  - {name: 'Enamel Metal Cote - 27001: Aluminium - 14ml', sku: AC5008, ml: 14}
+  - {name: 'Acrylic Spray - 90: Beige Green - Matt - 150ml', sku: AD6090, ml: 150}
+  - {name: Enamel Wash - Black - 28ml, sku: AV0201, ml: 28}
+  - {name: Clear Varnish - Gloss - 125ml, sku: AC7431, ml: 125}
+  - {name: Welcome to the Hobby Bundle, sku: BUNDLEHU1}
+  - {name: Smoke Lens, sku: XY1}
+archive:
+- {name: Gloss Varnish, set: Humbrol Acrylics - Gloss, code: '35'}
+- {name: Silver, set: Humbrol Acrylics - Metallics, code: '11'}
+- {name: Brass, set: Humbrol Acrylics - Metallics, code: '54'}
+- {name: Beige Green, set: Humbrol Aerosol Sprays - Matt, code: S90}
+expected:
+  enrich:
+    Beige Green|Humbrol Aerosol Sprays - Matt: {sku: S90, sourceUrl: 'https://shop/AD6090', source: mfr-humbrol, itemNumber: AD6090, finish: Matte, volumeMl: 150, container: spray}
+    Brass|Humbrol Acrylics - Metallics: {sku: '54', status: suspected-discontinued, sourceUrl: 'https://uk.humbrol.com', source: mfr-humbrol}
+    Gloss Varnish|Humbrol Acrylics - Gloss: {sku: '35', sourceUrl: 'https://shop/DB0035', source: mfr-humbrol, itemNumber: DB0035, finish: Gloss, volumeMl: 14, container: dropper}
+    Silver|Humbrol Acrylics - Metallics: {sku: '11', imageUrl: 'https://shop/picture.jpg', sourceUrl: 'https://shop/DB0011', source: mfr-humbrol, priceGbp: 2.89, itemNumber: DB0011, metallic: true, volumeMl: 14, container: dropper}
+  additions:
+  - {name: Gloss Varnish, set: Humbrol Acrylics (Pot) - Gloss, productCode: '35', sourceUrl: 'https://shop/AB0035', source: mfr-humbrol, itemNumber: AB0035, finish: Gloss, volumeMl: 14, container: pot, status: discontinued, supersededBy: humbrol/Gloss Varnish, additionalItemNumbers: [AB0035EP]}
+  - {name: Sea Blue, set: Humbrol Acrylics (Pot) - Gloss, productCode: '47', sourceUrl: 'https://shop/AB0047EP', source: mfr-humbrol, itemNumber: AB0047EP, finish: Gloss, volumeMl: 14, container: pot, status: discontinued, supersededBy: Sea Blue|Humbrol Acrylics - Gloss}
+  - {name: RLM 02 Grau, set: Humbrol Acrylics (Pot) - Matt, productCode: '240', sourceUrl: 'https://shop/AB0240', source: mfr-humbrol, itemNumber: AB0240, finish: Matte, volumeMl: 14, container: pot, status: discontinued}
+  - {name: Hemp, set: Humbrol Acrylics (Pot) - Satin, productCode: '168', sourceUrl: 'https://shop/AB0168', source: mfr-humbrol, itemNumber: AB0168, finish: Satin, volumeMl: 14, container: pot, status: discontinued}
+  - {name: Sea Blue, set: Humbrol Acrylics - Gloss, productCode: '47', sourceUrl: 'https://shop/DB0047', source: mfr-humbrol, itemNumber: DB0047, finish: Gloss, volumeMl: 14, container: dropper}
+  - {name: Grey Primer, set: Humbrol Acrylics - Matt, productCode: '1', sourceUrl: 'https://shop/DB0001', source: mfr-humbrol, itemNumber: DB0001, finish: Matte, volumeMl: 14, container: dropper}
+  - {name: Gloss Clear Varnish, set: Humbrol Auxiliaries, productCode: AC7431, sourceUrl: 'https://shop/AC7431', source: mfr-humbrol, volumeMl: 125, container: bottle}
+  - {name: Black, set: Humbrol Enamel Washes, productCode: AV0201, sourceUrl: 'https://shop/AV0201', source: mfr-humbrol, volumeMl: 28, container: pot}
+  - {name: RLM 02 Grey, set: Humbrol Enamels - Matt, productCode: '240', sourceUrl: 'https://shop/AA0240', source: mfr-humbrol, itemNumber: AA0240, finish: Matte, volumeMl: 14, container: tin}
+  - {name: Aluminium, set: Humbrol Enamels - Metal Cote, productCode: '27001', sourceUrl: 'https://shop/AC5008', source: mfr-humbrol, itemNumber: AC5008, metallic: true, volumeMl: 14, container: tin}
+  - {name: Satin Varnish, set: Humbrol Enamels - Satin, productCode: '135', sourceUrl: 'https://shop/AA0135', source: mfr-humbrol, itemNumber: AA0135, finish: Satin, volumeMl: 14, container: tin}
+  candidates:
+  - {name: Smoke Lens, sku: XY1, url: 'https://shop/XY1', source: mfr-humbrol, reason: an item number of no known form}
+  - {name: Welcome to the Hobby Bundle, sku: BUNDLEHU1, url: 'https://shop/BUNDLEHU1', source: mfr-humbrol, reason: 'the shop''s own bundle, several products at one price'}
