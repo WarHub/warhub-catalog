@@ -8,7 +8,6 @@
     <!-- The command line, YAML, and the browser for the one site that needs one -->
     <PackageVersion Include="Microsoft.Playwright" Version="1.66.1" />
     <PackageVersion Include="System.CommandLine" Version="3.0.1" />
-    <PackageVersion Include="ReverseMarkdown" Version="6.1.0" />
     <PackageVersion Include="YamlDotNet" Version="18.1.2" />
     <!-- Publisher: JSON Schema authoring + validation of generated artifacts -->
     <PackageVersion Include="JsonSchema.Net" Version="9.7.3" />
@@ -26,9 +25,5 @@
     <PackageVersion Include="Microsoft.Extensions.TimeProvider.Testing" Version="11.1.0" />
     <!-- global.json picks Microsoft.Testing.Platform for `dotnet test`: every test project must use xunit.v3, none xunit.v3.mtp-off. -->
     <PackageVersion Include="xunit.v3" Version="4.0.4" />
-    <!-- Of the old tools, until they go -->
-    <PackageVersion Include="coverlet.collector" Version="10.1.1" />
-    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
-    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.2" />
   </ItemGroup>
 </Project>
