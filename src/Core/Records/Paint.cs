@@ -1,0 +1,96 @@
+using System.Text.Json.Serialization;
+
+namespace WarHub.Catalog.Core;
+
+/// <summary><c>paints/brands/&lt;slug&gt;.yaml</c>.</summary>
+public sealed record BrandFile
+{
+    public required string Brand { get; init; }
+    public required string BrandSlug { get; init; }
+    /// <summary><c>former</c> for a brand that goes on under another name.</summary>
+    public string? Status { get; init; }
+    public DateOnly? RenamedOn { get; init; }
+    public string? SucceededBy { get; init; }
+    public required string Source { get; init; }
+    public required string License { get; init; }
+    /// <summary>Ids once published that name no paint any more. They are never given to another.</summary>
+    public IReadOnlyList<string> RetiredIds { get; init; } = [];
+    public required IReadOnlyList<Paint> Paints { get; init; }
+}
+
+public sealed record Paint
+{
+    public required string Name { get; init; }
+    public required string Id { get; init; }
+    public required string Category { get; init; }
+    public required Status Status { get; init; }
+    public StatusBasis? StatusBasis { get; init; }
+    public DateOnly? StatusDate { get; init; }
+    public required string Availability { get; init; }
+    /// <summary>Only ever false: the paint comes in a set and not alone.</summary>
+    public bool? SoldSeparately { get; init; }
+    /// <summary>Only ever true. It tells a medium or varnish from a paint whose colour nobody knows yet.</summary>
+    public bool? Colourless { get; init; }
+    public required Role Role { get; init; }
+    public required DateOnly FirstSeen { get; init; }
+    public DateOnly? Introduced { get; init; }
+    /// <summary>One release of a paint of Games Workshop, which sells several under one name and set.</summary>
+    public string? ReleaseKey { get; init; }
+    public string? Lineage { get; init; }
+    public IReadOnlyList<string> FormerNames { get; init; } = [];
+    public IReadOnlyList<string> FormerIds { get; init; } = [];
+    public string? ProductCode { get; init; }
+    public string? Ean { get; init; }
+    public IReadOnlyList<string> AdditionalEans { get; init; } = [];
+    public IReadOnlyList<Sku> Skus { get; init; } = [];
+    public string? ImageUrl { get; init; }
+    public decimal? PriceGbp { get; init; }
+    public decimal? PriceUsd { get; init; }
+    public decimal? PriceEur { get; init; }
+    public decimal? PriceCad { get; init; }
+    public IReadOnlyList<string> Supersedes { get; init; } = [];
+    public string? SupersededBy { get; init; }
+    public required PaintDetails Details { get; init; }
+
+    /// <summary>Every barcode it holds, the primary one first.</summary>
+    [JsonIgnore]
+    public IEnumerable<string> Barcodes => Ean is null ? AdditionalEans : AdditionalEans.Prepend(Ean);
+}
+
+public sealed record PaintDetails
+{
+    public required string Set { get; init; }
+    public required int R { get; init; }
+    public required int G { get; init; }
+    public required int B { get; init; }
+    /// <summary><c>#RRGGBB</c>, or empty when nobody knows the colour or there is none.</summary>
+    public required string Hex { get; init; }
+    public HexBasis? HexBasis { get; init; }
+    public Gradient? Gradient { get; init; }
+    public string? ColourFamily { get; init; }
+    public string? ColourGroup { get; init; }
+    public int? Tone { get; init; }
+    public int? VolumeMl { get; init; }
+    public int? WeightG { get; init; }
+    public Container? Container { get; init; }
+    public required string Type { get; init; }
+    public string? Finish { get; init; }
+}
+
+/// <summary>A colour that runs from one shade to another, as a chip or tile shows it.</summary>
+public sealed record Gradient(Axis Axis, IReadOnlyList<GradientStop> Stops);
+
+/// <summary><paramref name="Pos"/> is the share of the way, from 0 to 1.</summary>
+public sealed record GradientStop(decimal Pos, string Hex);
+
+/// <summary>One article number under which a paint is or was sold.</summary>
+public sealed record Sku
+{
+    public required string Code { get; init; }
+    public string? Ean { get; init; }
+    public string? Region { get; init; }
+    public DateOnly? Introduced { get; init; }
+    public DateOnly? Withdrawn { get; init; }
+    /// <summary>In rosters only: the maker's present lists have it.</summary>
+    public bool? Listed { get; init; }
+}
