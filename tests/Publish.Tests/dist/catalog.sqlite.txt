@@ -1,0 +1,119 @@
+CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)
+schemaVersion|1.1
+version|2026.12.25
+generatedAt|2026-12-25T00:00:00Z
+gitCommit|0123abc
+CREATE TABLE products (
+  "id" TEXT PRIMARY KEY,
+  "manufacturer" TEXT,
+  "ean" TEXT,
+  "additionalEans" TEXT,
+  "additionalCodes" TEXT,
+  "name" TEXT,
+  "gameSystems" TEXT,
+  "settings" TEXT,
+  "faction" TEXT,
+  "category" TEXT,
+  "role" TEXT,
+  "status" TEXT,
+  "availability" TEXT,
+  "quantity" INTEGER,
+  "productCode" TEXT,
+  "url" TEXT,
+  "imageUrl" TEXT,
+  "eanConfidence" TEXT,
+  "priceGbp" REAL,
+  "priceUsd" REAL,
+  "priceEur" REAL,
+  "priceCad" REAL,
+  "volumeMl" INTEGER,
+  "weightG" INTEGER,
+  "supersedes" TEXT,
+  "supersededBy" TEXT,
+  "bundleOf" TEXT,
+  "paintIds" TEXT
+)
+acme/A0|acme|2000000000091|NULL|NULL|Knight|["Far Future, 40,000"]|NULL|NULL|NULL|NULL|discontinued|unknown|1|A0|NULL|NULL|confirmed|NULL|NULL|NULL|NULL|NULL|NULL|NULL|acme/A1|NULL|NULL
+acme/A1|acme|2000000000015|["2000000000022","2000000000015"]|["A1-US"]|Knight "Éclair" & Squire's <Set> +1|["Far Skirmish","Far Future, 40,000"]|["The Far Future","The Old War"]|Star Knights|miniatures|build|current|in-stock|3|A1|https://acme.example/a1?x=1&y=2|https://acme.example/a1.jpg|confirmed|12.0|12.5|3.7375|774.0|12|40|["acme/A0"]|NULL|NULL|NULL
+acme/B-0|brightone|NULL|NULL|NULL|Iron paint set|NULL|NULL|NULL|NULL|NULL|current|unknown|1|B-0|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL
+acme/SET-1|acme|NULL|NULL|NULL|iron paint set|NULL|NULL|NULL|NULL|NULL|current|unknown|1|SET-1|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL
+acme/SET-2|acme|NULL|NULL|NULL|Iron paint set|NULL|NULL|NULL|NULL|NULL|current|unknown|1|SET-2|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL
+acme/knight-and-squire-bundle|acme|2000000000039|NULL|NULL|Knight|["Far Future, 40,000"]|NULL|NULL|NULL|NULL|suspected-discontinued|unknown|1|SHOP-8|NULL|NULL|provisional|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|acme/A1|NULL
+brightone/B-10|brightone|2000000000060|["2000000000046","2000000000053"]|NULL|Ash Grey 17 ml|NULL|NULL|NULL|paint|NULL|current|unknown|1|B-10|NULL|NULL|conflicted|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|["brightone/ash-grey","oldtone/ash","vale/zinc"]
+CREATE TABLE paints (
+  "id" TEXT PRIMARY KEY,
+  "brand" TEXT,
+  "category" TEXT,
+  "role" TEXT,
+  "range" TEXT,
+  "name" TEXT,
+  "formerNames" TEXT,
+  "formerIds" TEXT,
+  "hex" TEXT,
+  "hexBasis" TEXT,
+  "gradient" TEXT,
+  "colourFamily" TEXT,
+  "colourGroup" TEXT,
+  "tone" INTEGER,
+  "type" TEXT,
+  "finish" TEXT,
+  "volumeMl" INTEGER,
+  "weightG" INTEGER,
+  "container" TEXT,
+  "productCode" TEXT,
+  "ean" TEXT,
+  "additionalEans" TEXT,
+  "skus" TEXT,
+  "imageUrl" TEXT,
+  "priceGbp" REAL,
+  "priceUsd" REAL,
+  "priceEur" REAL,
+  "priceCad" REAL,
+  "status" TEXT,
+  "statusBasis" TEXT,
+  "statusDate" TEXT,
+  "introduced" TEXT,
+  "availability" TEXT,
+  "soldSeparately" INTEGER,
+  "colourless" INTEGER,
+  "supersedes" TEXT,
+  "supersededBy" TEXT,
+  "lineage" TEXT,
+  "equivalents" TEXT,
+  "productIds" TEXT
+)
+brightone/ash-grey|Brightone Colour|paint|colour|Base|Ash Grey|["Ash Gray"]|["brightone/ash"]|#f7c0a0|gw-tile|{"axis":"vertical","stops":[{"pos":0,"hex":"#ffffff"},{"pos":0.63,"hex":"#f7c0a0"},{"pos":1,"hex":"#112233"}]}|Grey|Ashes|2|Base|Matte|17|21|pot|B-10|2000000000046|["2000000000053"]|[{"code":"B-10","ean":"2000000000046"},{"code":"B-10-US","ean":"2000000000053","region":"JUC","introduced":"2026-03-06","withdrawn":"2026-10-01"}]|https://brightone.example/ash.svg|2.75|4.0|3.6|5.0|current|gw-trade|2026-12-01|2026-03-06|in-stock|NULL|NULL|["oldtone/ash"]|NULL|gw:29-67|[{"id":"vale/viking-grey-greys-v-3-c0c0c1","deltaE":2,"tier":"close"},{"id":"vale/zinc","deltaE":2,"tier":"close"},{"id":"vale/moss","deltaE":2.63,"tier":"substitute"}]|["brightone/B-10"]
+brightone/matt-varnish|Brightone Colour|paint|varnish|Technical|Matt Varnish|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|Varnish|Matte|NULL|NULL|spray|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|suspected-discontinued|absent-from-gw-storefront|2026-11-30|NULL|unknown|0|1|NULL|NULL|NULL|[]|NULL
+oldtone/ash|Old Tone|paint|colour|Foundation|Ash|NULL|NULL|#f7c0a0|NULL|NULL|NULL|NULL|NULL|Base|NULL|NULL|NULL|NULL|NULL|2000000000046|NULL|NULL|NULL|NULL|NULL|NULL|NULL|discontinued|NULL|NULL|NULL|unknown|NULL|NULL|NULL|brightone/ash-grey|NULL|[{"id":"vale/zinc","deltaE":4.25,"tier":"substitute"}]|["brightone/B-10"]
+vale/moss|Välé|paint|colour|Greens|Moss|NULL|NULL|#f7c0a3|NULL|NULL|NULL|NULL|NULL|Standard|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|current|NULL|NULL|NULL|unknown|NULL|NULL|NULL|NULL|NULL|[{"id":"brightone/ash-grey","deltaE":2.63,"tier":"substitute"}]|NULL
+vale/viking-grey-greys-v-3-c0c0c0|Välé|paint|colour|Greys|Viking Grey|NULL|NULL|#c0c0c0|NULL|NULL|NULL|NULL|NULL|Standard|NULL|NULL|NULL|NULL|V-3|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|upcoming|NULL|NULL|NULL|unknown|NULL|NULL|NULL|NULL|NULL|[]|NULL
+vale/viking-grey-greys-v-3-c0c0c1|Välé|paint|colour|Greys|Viking Grey|NULL|NULL|#c0c0c1|NULL|NULL|NULL|NULL|NULL|Standard|NULL|NULL|NULL|NULL|V-3|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|current|NULL|NULL|NULL|unknown|NULL|NULL|NULL|NULL|NULL|[{"id":"brightone/ash-grey","deltaE":2,"tier":"close"}]|NULL
+vale/zinc|Välé|paint|colour|Metals|Zinc|NULL|NULL|#f7c0a2|NULL|NULL|NULL|NULL|NULL|Standard|Metallic|NULL|NULL|NULL|V-2|2000000000060|NULL|NULL|NULL|NULL|NULL|NULL|NULL|current|NULL|NULL|NULL|unknown|NULL|NULL|NULL|NULL|NULL|[{"id":"brightone/ash-grey","deltaE":2,"tier":"close"},{"id":"oldtone/ash","deltaE":4.25,"tier":"substitute"}]|["brightone/B-10"]
+CREATE TABLE brands (
+  "key" TEXT PRIMARY KEY,
+  "label" TEXT,
+  "status" TEXT,
+  "renamedOn" TEXT,
+  "succeededBy" TEXT,
+  "predecessors" TEXT
+)
+brightone|Brightone Colour|current|NULL|NULL|["oldtone"]
+oldtone|Old Tone|former|2026-03-06|brightone|NULL
+vale|Välé|current|NULL|NULL|NULL
+CREATE TABLE barcodes (
+  barcode TEXT NOT NULL,
+  catalog TEXT NOT NULL,
+  id TEXT NOT NULL,
+  PRIMARY KEY (barcode, catalog, id)
+)
+2000000000015|product|acme/A1
+2000000000022|product|acme/A1
+2000000000039|product|acme/knight-and-squire-bundle
+2000000000046|paint|brightone/ash-grey
+2000000000046|paint|oldtone/ash
+2000000000046|product|brightone/B-10
+2000000000053|paint|brightone/ash-grey
+2000000000053|product|brightone/B-10
+2000000000060|paint|vale/zinc
+2000000000060|product|brightone/B-10
+2000000000091|product|acme/A0

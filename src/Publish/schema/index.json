@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://warhub.github.io/warhub-catalog/schema/index.json",
+  "title": "WarHub Catalog Partition Index",
+  "description": "Lists the available partitions for a catalog (game systems for products, brands for paints).",
+  "type": "object",
+  "required": ["schemaVersion", "kind", "version", "generatedAt", "partitionType", "total", "partitions"],
+  "properties": {
+    "schemaVersion": { "type": "string" },
+    "kind": { "enum": ["product-index", "paint-index"] },
+    "version": { "type": "string" },
+    "generatedAt": { "type": "string" },
+    "partitionType": { "type": "string" },
+    "total": { "type": "integer", "minimum": 0 },
+    "partitions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["key", "label", "records", "file"],
+        "properties": {
+          "key": { "type": "string" },
+          "label": { "type": "string" },
+          "records": { "type": "integer", "minimum": 0 },
+          "file": { "type": "string" },
+          "setting": {
+            "type": "string",
+            "description": "For a product index: the key of the setting this partition's game system is set in (see `settings` below). Absent on a paint index, and on a game-system bucket that belongs to no one universe."
+          },
+          "status": {
+            "enum": ["current", "former"],
+            "description": "For a paint index: the brand's lifecycle, as in paint-catalog.json's `brand`. Always present there; absent on a product index."
+          },
+          "renamedOn": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+          "succeededBy": { "type": "string" },
+          "predecessors": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+        }
+      }
+    },
+    "settings": {
+      "type": "array",
+      "description": "For a product index: the settings -- universes and historical periods -- the game-system partitions group into. Kill Team, Necromunda, The Horus Heresy and Warhammer 40,000 are four partitions in one setting.",
+      "items": {
+        "type": "object",
+        "required": ["key", "label"],
+        "properties": {
+          "key": { "type": "string" },
+          "label": { "type": "string" }
+        }
+      }
+    }
+  }
+}

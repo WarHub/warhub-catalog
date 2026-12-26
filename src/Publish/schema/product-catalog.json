@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://warhub.github.io/warhub-catalog/schema/product-catalog.json",
+  "title": "WarHub Product Catalog",
+  "description": "A consolidated or per-game-system product catalog document.",
+  "type": "object",
+  "required": ["schemaVersion", "kind", "version", "generatedAt", "counts", "source", "products"],
+  "properties": {
+    "schemaVersion": { "type": "string" },
+    "kind": { "enum": ["product-catalog", "product-catalog-partition"] },
+    "version": { "type": "string" },
+    "generatedAt": { "type": "string" },
+    "gitCommit": { "type": "string" },
+    "partition": { "$ref": "#/$defs/partition" },
+    "counts": { "type": "object", "additionalProperties": { "type": "integer" } },
+    "source": { "$ref": "#/$defs/source" },
+    "products": { "type": "array", "items": { "$ref": "#/$defs/product" } }
+  },
+  "$defs": {
+    "product": {
+      "type": "object",
+      "required": ["id", "manufacturer", "name", "quantity"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "manufacturer-slug/product-code-or-name-slug. The suffix keeps the MANUFACTURER'S OWN CASING for a product code like CP01, MGKWB112, or 101010004SP; many contain uppercase letters, so this pattern is deliberately laxer than paint-catalog.json's all-lowercase one. The two catalogs have different id grammars ON PURPOSE: lowercasing product ids would break every supersedes/supersededBy pointer and every stored consumer link. Cross-catalog references therefore carry explicit id fields (paintIds/productIds) rather than assuming one shared shape. THE UNDERSCORE was added 2026-09-01: Sarissa Precision prints it in its own article numbers (B25A_R is the 25mm Round Acrylic base pack, B40x30A_O the 40x30mm Oval), and refusing it would have published those four as slugs of a shop's title instead of as the maker's code. It is URL-safe and it is the maker's spelling. So is THE DOT, added 2026-12-25 for Secret Weapon's packs of 28.5 mm bases (R28.5mm-AI-10).",
+          "pattern": "^[a-z0-9-]+/[A-Za-z0-9_-]+(?:\\.[A-Za-z0-9_-]+)*$"
+        },
+        "manufacturer": { "type": "string" },
+        "ean": { "type": "string", "description": "The barcode in 13 digits: an EAN-13 as printed, a 12-digit UPC-A behind a zero." },
+        "additionalEans": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "additionalCodes": {
+          "type": "array",
+          "description": "The maker's other product codes for this same box (a re-code that kept the barcode). productCode stays the single canonical code. Omitted when there is none.",
+          "items": { "type": "string" },
+          "minItems": 1
+        },
+        "supersedes": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "supersededBy": { "type": "string" },
+        "bundleOf": {
+          "type": "string",
+          "description": "The id of the product this web bundle contains -- a maker's 'with special miniature' listing that quotes the contained product's barcode. Omitted for everything else."
+        },
+        "paintIds": {
+          "type": "array",
+          "description": "Paint records sharing a barcode with this product -- the same physical thing published in the paint catalog too. Omitted when there is none. See barcode-index.json; ids are stable within a release.",
+          "items": { "type": "string" },
+          "minItems": 1
+        },
+        "eanConfidence": { "type": "string", "enum": ["confirmed", "provisional", "conflicted"] },
+        "priceGbp": { "type": "number" },
+        "priceUsd": { "type": "number" },
+        "priceEur": { "type": "number" },
+        "priceCad": { "type": "number" },
+        "name": { "type": "string" },
+        "gameSystems": { "type": ["array", "null"], "items": { "type": "string" } },
+        "settings": {
+          "type": "array",
+          "description": "Labels of the SETTINGS -- universes or historical periods -- this product belongs to. For a product with gameSystems these are the settings those games are set in (see products/index.json, where each partition names its setting); a product with no game system can still carry one: a Black Library novel is set in Warhammer 40,000 and belongs to no game, a laser-cut Normandy farmhouse is a Second World War building however many WWII games sell it. Omitted when there is none.",
+          "items": { "type": "string" },
+          "minItems": 1
+        },
+        "faction": { "type": "string" },
+        "category": { "type": ["string", "null"] },
+        "role": {
+          "type": "string",
+          "enum": ["colour", "primer", "varnish", "medium", "cleaner", "texture", "pigment", "applicator", "tool", "basing", "build"],
+          "description": "What a hobby supply is FOR (data/catalog/taxonomy/categories.yaml, axis 3). Present only on `paint` and `hobby-auxiliary` records that are not sets; a set's members carry their own roles through set-contents.json."
+        },
+        "status": {
+          "type": "string",
+          "description": "`current`: on sale. `suspected-discontinued`: absent from the manufacturer's own store but never stated withdrawn, or gone from every shop that had it. `discontinued`: withdrawn, by the manufacturer's own word or known from archives only. A withdrawn product can still be in stock: see `availability`."
+        },
+        "availability": { "type": "string" },
+        "quantity": { "type": "integer", "minimum": 1 },
+        "volumeMl": { "type": "integer", "minimum": 1 },
+        "weightG": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "NET CONTENTS in grams, for a product sold by mass rather than by volume (plastic glue, basing sand). Sibling of volumeMl; either, both or neither may be present. NOT a shipping weight. `minimum` mirrors this schema's own volumeMl rather than paint-catalog.json's unconstrained integer -- each side keeps its existing convention."
+        },
+        "productCode": { "type": "string" },
+        "url": { "type": "string" },
+        "imageUrl": { "type": "string" }
+      }
+    },
+    "partition": {
+      "type": "object",
+      "required": ["type", "key", "label"],
+      "properties": {
+        "type": { "type": "string" },
+        "key": { "type": "string" },
+        "label": { "type": "string" }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["repo"],
+      "properties": {
+        "repo": { "type": "string" },
+        "release": {
+          "type": "object",
+          "required": ["tag", "url"],
+          "properties": { "tag": { "type": "string" }, "url": { "type": "string" } }
+        },
+        "pageUrl": { "type": "string" }
+      }
+    }
+  }
+}

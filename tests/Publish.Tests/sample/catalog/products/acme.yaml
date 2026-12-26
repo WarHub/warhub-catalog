@@ -1,0 +1,75 @@
+manufacturer: acme
+products:
+  - id: acme/A1
+    name: Knight "Éclair" & Squire's <Set> +1
+    manufacturer: acme
+    productCode: A1
+    sku: SHOP-7
+    ean: '2000000000015'
+    eanConfidence: confirmed
+    additionalEans:
+      - '2000000000022'
+      - '2000000000015'
+    additionalCodes:
+      - A1-US
+    supersedes:
+      - acme/A0
+    gameSystems:
+      - far-skirmish
+      - far-future
+    faction: star-knights
+    gameSystemsBasis: mapped
+    settings:
+      - far-future
+      - old-war
+    settingsBasis: derived
+    category: miniatures
+    categoryBasis: stated
+    role: build
+    roleBasis: override
+    packaging: box
+    quantity: 3
+    volumeMl: 12
+    weightG: 40
+    status: current
+    availability: in-stock
+    firstSeen: '2026-08-01'
+    priceGbp: 12.0
+    priceUsd: 12.5
+    priceEur: 3.7375
+    priceCad: 774.0
+    url: https://acme.example/a1?x=1&y=2
+    imageUrl: https://acme.example/a1.jpg
+    description: Not published.
+    contents:
+      - code: A1-1
+        quantity: 2
+    contentsFrom: stated
+    evidence:
+      - mfr-acme:1
+  - id: acme/A0
+    name: Knight
+    manufacturer: acme
+    productCode: A0
+    ean: '2000000000091'
+    eanConfidence: confirmed
+    supersededBy: acme/A1
+    gameSystems:
+      - far-future
+    status: discontinued
+    firstSeen: '2026-08-01'
+    evidence:
+      - mfr-acme:0
+  - id: acme/knight-and-squire-bundle
+    name: Knight
+    manufacturer: acme
+    sku: SHOP-8
+    ean: '2000000000039'
+    eanConfidence: provisional
+    bundleOf: acme/A1
+    gameSystems:
+      - far-future
+    status: suspected-discontinued
+    firstSeen: '2026-08-01'
+    evidence:
+      - ret-shop:8

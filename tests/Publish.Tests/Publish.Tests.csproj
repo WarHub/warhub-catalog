@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/Publish/Publish.csproj" />
+    <Content Include="sample/**;dist/**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
