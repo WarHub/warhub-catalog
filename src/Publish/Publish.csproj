@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="JsonSchema.Net" />
+    <PackageReference Include="Microsoft.Data.Sqlite" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Core/Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Written by hand and published as they are. -->
+    <EmbeddedResource Include="schema/*.json" LogicalName="schema/%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>

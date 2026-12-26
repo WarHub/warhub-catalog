@@ -1,0 +1,59 @@
+acme:
+  counts:
+    sets: 3
+    refs: 9
+    members: 7
+    unresolved: 2
+    quantified: 1
+  sets:
+    acme/SET-1:
+      name: Iron paint set
+      brand: vale
+      from: stated
+      members:
+        - ref: V-2
+          brand: vale
+          paint: Zinc|Metals
+          productCode: V-2
+          quantity: 2
+        - ref: Moss
+          brand: vale
+          paint: Moss|Greens
+          productCode: ''
+          resolvedBy: statedName
+          statedName: Moss
+        - ref: V-9
+          brand: vale
+          paint: Withdrawn|Greens
+          productCode: V-9
+        - ref: V-3
+          brand: vale
+          paint: Viking Grey|Greys
+          productCode: V-3
+        - ref: B-10
+          brand: brightone
+          paint: Ash Grey|Base
+          productCode: B-10
+        - ref: V-2A
+          brand: vale
+          paint: Zinc|Metals
+          productCode: V-2
+      unresolved:
+        - ref: V-77
+          reason: no paint has this code
+    acme/SET-2:
+      name: Iron paint set, second edition
+      brand: vale
+      from: description
+      unresolved:
+        - ref: V-78
+          reason: no paint has this code
+    acme/SET-3:
+      name: A box that is no product any more
+      brand: vale
+      from: sku
+      members:
+        - ref: V-2
+          brand: vale
+          paint: Zinc|Metals
+          productCode: V-2

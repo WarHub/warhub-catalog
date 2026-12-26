@@ -1,0 +1,86 @@
+brand: Brightone Colour
+brandSlug: brightone
+source: rosters
+license: none
+retiredIds:
+  - brightone/ash
+paints:
+  - name: Matt Varnish
+    id: brightone/matt-varnish
+    category: paint
+    status: suspected-discontinued
+    statusBasis: absent-from-gw-storefront
+    statusDate: '2026-11-30'
+    availability: unknown
+    soldSeparately: false
+    colourless: true
+    role: varnish
+    firstSeen: '2026-08-01'
+    details:
+      set: Technical
+      r: 0
+      g: 0
+      b: 0
+      hex: ''
+      type: Varnish
+      finish: Matte
+      container: spray
+  - name: Ash Grey
+    id: brightone/ash-grey
+    category: paint
+    status: current
+    statusBasis: gw-trade
+    statusDate: '2026-12-01'
+    availability: in-stock
+    role: colour
+    firstSeen: '2026-08-01'
+    introduced: '2026-03-06'
+    releaseKey: '1'
+    lineage: gw:29-67
+    formerNames:
+      - Ash Gray
+    formerIds:
+      - brightone/ash
+    productCode: B-10
+    ean: '2000000000046'
+    additionalEans:
+      - '2000000000053'
+    skus:
+      - code: B-10
+        ean: '2000000000046'
+      - code: B-10-US
+        ean: '2000000000053'
+        region: JUC
+        introduced: '2026-03-06'
+        withdrawn: '2026-10-01'
+    imageUrl: https://brightone.example/ash.svg
+    priceGbp: 2.75
+    priceUsd: 4.0
+    priceEur: 3.6
+    priceCad: 5.0
+    supersedes:
+      - oldtone/ash
+    details:
+      set: Base
+      r: 247
+      g: 192
+      b: 160
+      hex: '#F7C0A0'
+      hexBasis: gw-tile
+      gradient:
+        axis: vertical
+        stops:
+          - pos: 0.0
+            hex: '#FFFFFF'
+          - pos: 0.63
+            hex: '#F7C0A0'
+          - pos: 1.0
+            hex: '#112233'
+      colourFamily: Grey
+      colourGroup: Ashes
+      tone: 2
+      volumeMl: 17
+      weightG: 21
+      container: pot
+      type: Base
+      finish: Matte
