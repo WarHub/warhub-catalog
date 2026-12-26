@@ -1,4 +1,5 @@
 using System.Net;
+using System.Text;
 using WarHub.Catalog.Core;
 
 namespace WarHub.Catalog.Swatches.Tests;
@@ -18,10 +19,12 @@ internal sealed class Shop : IDisposable
     public TimeSpan TimeOfARequest { get; set; }
     public string Log => log.ToString();
 
-    public void Write(string path, string text)
+    public void Write(string path, string text) => Write(path, Encoding.UTF8.GetBytes(text));
+
+    public void Write(string path, byte[] content)
     {
         var files = new OutputFiles(folder.FullName);
-        files.Text(path, text);
+        files.Bytes(path, content);
         files.Save();
     }
 

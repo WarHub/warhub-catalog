@@ -1478,8 +1478,7 @@ retract:
   #     a PIP code and a chip
   #     (home.privateerpress.com/wp-content/uploads/2022/05/P3-Paint-Line-Web_2022_v2.pdf);
   #   * its 2013 predecessor, Formula P3 Paint Reference Sheet -- 72 entries, PIP 93011-93082
-  #     CONTIGUOUS, no gaps (privateerpress.com/files/Formula%20P3%20Paint%20Reference%20Sheet.pdf,
-  #     via Wayback 20130821154240). The line grew 72 -> 92 and was never larger;
+  #     CONTIGUOUS, no gaps (kept, see below). The line grew 72 -> 92 and was never larger;
   #   * upstream's OWN pre-relaunch file at b180abb8 (2022-05-15) -- the same 92 names.
   # Cross-tabulated against this archive: 91 records are in both 2022 sources, 1 is in the upstream
   # file under a misspelling the line sheet corrects (`Trollblod Highlight`, renamed in the `p3:`
@@ -1487,7 +1486,7 @@ retract:
   # 37 are in neither. Retracting exactly those 37 leaves exactly the 92.
   #
   # WHERE THE 37 CAME FROM. Privateer Press published a 130-swatch chart in November 2019
-  # (home.privateerpress.com/wp-content/uploads/2019/11/paints.jpg) announcing an expanded line,
+  # (kept, see below) announcing an expanded line,
   # its legend splitting FIRST RUN PAINTS from NEW PAINTS. The line was sold to Steamforged before
   # most of the NEW ones shipped: they are on no line sheet, carry no PIP code, and were never
   # buyable from Privateer Press. Named on that chart and among the 37 below: Arcantrik Green,
@@ -1495,6 +1494,17 @@ retract:
   # Pyg Grey, Riven Green, Runeshot, Sinari Skin, Troll Tongue, Voltaic Blue. So these rows are
   # not junk and not a copy of a rival's catalogue -- they are Privateer Press's own announcements
   # for paints it never released, and a catalogue of products is the wrong place for them.
+  #
+  # THE SHEET OF 2013 AND THE CHART OF 2019 ARE KEPT in data/paints/charts/, because Privateer Press has
+  # taken both from its site (404 on 2026-12-26). No program reads them, and no colour is taken from them.
+  #   * P3-Paint-Reference-Sheet_2013.pdf shows that the range had 72 paints before it had 92.
+  #     http://privateerpress.com/files/Formula%20P3%20Paint%20Reference%20Sheet.pdf
+  #     https://web.archive.org/web/20130821154240id_/http://privateerpress.com/files/Formula%20P3%20Paint%20Reference%20Sheet.pdf
+  #     SHA-256 d02382c752d9628bf3d4af6203795225f51fecba531b06a6c00599f29db7891a
+  #   * P3-Announced-Paints_2019-11.jpg is where the 37 rows came from.
+  #     https://home.privateerpress.com/wp-content/uploads/2019/11/paints.jpg
+  #     https://web.archive.org/web/20250827220711id_/https://home.privateerpress.com/wp-content/uploads/2019/11/paints.jpg
+  #     SHA-256 c7472a9f08e426728641f3978fd33816ea4130aa8626710f022e7534f9ab46a6
   #
   # THE COLOURS SAY THE SAME THING FROM THE OTHER SIDE. Steamforged shipped many of the colours
   # Privateer Press had announced, so these rows sit far closer to Steamforged's chips than a real
