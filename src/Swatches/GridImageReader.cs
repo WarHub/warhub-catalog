@@ -1,0 +1,60 @@
+using System.Globalization;
+using WarHub.Catalog.Core;
+
+namespace WarHub.Catalog.Swatches;
+
+/// <summary>Reads a chart drawn as a regular grid. Its codes are part of the picture, so a cell's place says which paint it is.</summary>
+public static class GridImageReader
+{
+    private const double BlankSpread = 4; // a real cell has printed text, so an even one is paper
+
+    public static IReadOnlyList<Reading> Read(byte[] file, GridImage chart)
+    {
+        var image = chart.Page is { } page ? Pdfium.ReadPage(file, page).Image : RgbImage.Decode(file);
+        var places = Enumerable.Range(0, chart.Grid.Rows * chart.Grid.Cols).Where(place => !chart.SkipCells.Contains(place));
+
+        // A cell without a colour still uses up its label, or every later paint would get its neighbour's colour.
+        return [.. places.Zip(LabelsOf(chart), (place, label) => ReadCell(image, chart, place, label)).OfType<Reading>()];
+    }
+
+    private static IEnumerable<string> LabelsOf(GridImage chart)
+    {
+        if (chart.Codes is not { } codes) return chart.Names;
+        var numbers = codes.List ?? Enumerable.Range(codes.Start, codes.MaxCount!.Value)
+            .Select(number => number.ToString(CultureInfo.InvariantCulture).PadLeft(codes.Pad, '0'));
+        return numbers.Select(number => codes.Prefix + number);
+    }
+
+    private static Reading? ReadCell(RgbImage image, GridImage chart, int place, string label)
+    {
+        var scale = chart.Page is null ? 1 : PdfPage.PixelsPerPoint;
+        var (row, column) = Math.DivRem(place, chart.Grid.Cols);
+        var (width, height) = (chart.Grid.CellWidth * scale, chart.Grid.CellHeight * scale);
+        var (left, top) = (chart.Grid.OriginX * scale + column * width, chart.Grid.OriginY * scale + row * height);
+
+        // Edges are rounded only here, because cells are seldom whole pixels wide.
+        PixelBox Part(double x0, double y0, double x1, double y1) =>
+            PixelBox.Round(left + x0 * width, top + y0 * height, left + x1 * width, top + y1 * height);
+        var cellBox = Part(0, 0, 1, 1);
+        if (!image.Contains(cellBox)) return null;
+
+        var cell = image.Crop(cellBox);
+        if (cell.Spread < BlankSpread) return null;
+
+        var sample = image.Crop(Part(chart.Sample.X0, chart.Sample.Y0, chart.Sample.X1, chart.Sample.Y1));
+        var stops = ReadStops(sample, chart.GradientStops ?? 0);
+        var confidence = stops.Count > 0 ? Confidence.High : Reading.ConfidenceOf(sample); // a run of tones is uneven on purpose
+        return new Reading(label, chart.Page ?? 0, sample.Median, confidence, cell) { Stops = stops };
+    }
+
+    private static List<GradientStop> ReadStops(RgbImage sample, int count)
+    {
+        var stops = new List<GradientStop>();
+        for (var i = 0; i < count; i++)
+        {
+            var slice = sample.Crop(PixelBox.Round((double)sample.Width * i / count, 0, (double)sample.Width * (i + 1) / count, sample.Height));
+            stops.Add(new GradientStop(Math.Round((i + 0.5m) / count, 3), slice.Median.Hex));
+        }
+        return stops;
+    }
+}

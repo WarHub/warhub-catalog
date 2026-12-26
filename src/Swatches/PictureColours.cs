@@ -1,0 +1,77 @@
+using System.Globalization;
+using WarHub.Catalog.Core;
+
+namespace WarHub.Catalog.Swatches;
+
+/// <summary>Colours from pictures that show one paint each.</summary>
+internal static class PictureColours
+{
+    private const int Compared = 40; // paints with a colour whose pictures are read too: enough to judge whether the region is right
+    private const double Near = 40; // plain distance; a picture under studio light is seldom nearer than half of it
+
+    public static async Task Read(BrandReading brand, ItemImage chart, CancellationToken stop)
+    {
+        // One code may name a pot, a spray and a set of both. In the sets of the chart its first paint is meant.
+        var paints = brand.Paints.Paints
+            .Where(paint => paint.ProductCode is not null)
+            .Where(paint => (chart.Set is null || paint.Details.Set == chart.Set) && paint.Details.Set.StartsWith(chart.SetPrefix ?? "", StringComparison.Ordinal))
+            .DistinctBy(paint => paint.ProductCode, StringComparer.Ordinal)
+            .Where(paint => paint.Colourless != true && AddressOf(paint, chart) is not null) // the picture of a clear coat shows what is behind it
+            .ToLookup(paint => paint.Details.Hex == "" || chart.SkipCodes.Contains(paint.ProductCode, StringComparer.Ordinal));
+        var readings = new List<Reading>();
+        var distances = new List<double>();
+        var filled = 0;
+        var coloured = paints[false].OrderBy(paint => paint.ProductCode, StringComparer.Ordinal).Take(Compared);
+        foreach (var paint in paints[true].Concat(coloured).OrderBy(paint => paint.ProductCode, StringComparer.Ordinal))
+        {
+            var (code, url) = (paint.ProductCode!, AddressOf(paint, chart)!);
+            if (await TryRead(brand, chart, code, url, stop) is not { } reading) continue;
+            readings.Add(reading);
+            if (chart.SkipCodes.Contains(code, StringComparer.Ordinal)) brand.Refuse(chart, $"{code} is {reading.Colour.Hex}, but stands in skipCodes");
+            else if (paint.Details.Hex == "")
+            {
+                filled++;
+                brand.Add(PaintKey.Of(paint), new SwatchEntry
+                {
+                    Hex = reading.Colour.Hex,
+                    Code = code,
+                    Method = "item-image",
+                    Chart = chart.Id,
+                    Source = chart.UrlTemplate is null ? "catalog imageUrl" : url,
+                    Confidence = reading.Confidence,
+                });
+            }
+            else
+            {
+                distances.Add(reading.Colour.DistanceTo(Rgb.Parse(paint.Details.Hex)));
+                if (distances[^1] > Near) brand.Differ(chart, paint, reading.Colour);
+            }
+        }
+        if (readings.Count > 0) brand.AddSheet(chart, ContactSheet.Of(readings));
+        brand.Log($"/{chart.Id}: {readings.Count} pictures read, {filled} for paints without a colour, {distances.Count} compared{Agreement(distances)}");
+    }
+
+    private static async Task<Reading?> TryRead(BrandReading brand, ItemImage chart, string code, string url, CancellationToken stop)
+    {
+        try
+        {
+            return ItemImageReader.Read(await brand.Downloads.Get(url, stop), code, chart);
+        }
+        catch (FetchException error)
+        {
+            brand.Refuse(chart, $"{code}: {error.Message}");
+        }
+        catch (InvalidDataException error)
+        {
+            brand.Refuse(chart, $"{code}: {error.Message} ({url})");
+        }
+        return null;
+    }
+
+    private static string? AddressOf(Paint paint, ItemImage chart) => chart.UrlTemplate is { } template
+        ? template.Replace("{name}", chart.Spellings.GetValueOrDefault(paint.Name) ?? Slug.Paint(paint.Name), StringComparison.Ordinal)
+        : paint.ImageUrl;
+
+    private static string Agreement(List<double> distances) => distances.Count == 0 ? "" : string.Create(CultureInfo.InvariantCulture,
+        $": half of them within {distances.Order().ElementAt(distances.Count / 2):F1}, {100.0 * distances.Count(distance => distance <= Near) / distances.Count:F0} % within {Near}");
+}

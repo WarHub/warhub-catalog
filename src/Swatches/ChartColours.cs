@@ -1,0 +1,87 @@
+using System.Security.Cryptography;
+using WarHub.Catalog.Core;
+
+namespace WarHub.Catalog.Swatches;
+
+/// <summary>Colours from a chart of many paints, and from the rows of a source that states them.</summary>
+internal static class ChartColours
+{
+    public static async Task Read(BrandReading brand, Chart chart, CancellationToken stop)
+    {
+        var (url, set, method) = chart switch
+        {
+            PdfChart pdf => (pdf.Url, pdf.Set, "pdf-chart"),
+            PdfCells cells => (cells.Url, null, "pdf-cells"),
+            GridImage grid => (grid.Url, grid.Set, "grid-image"),
+            _ => throw new ArgumentException($"{chart.Id} is no chart of many paints", nameof(chart)),
+        };
+        var printsNames = chart is PdfChart { AnchorNames: true } or GridImage { Codes: null };
+        Paint? Named(string label) => brand.Paints.Named(label, set);
+        Paint? Shown(string label) => printsNames ? Named(label) : brand.Paints.WithCode(label).FirstOrDefault();
+
+        var file = await brand.Downloads.Chart(url, stop);
+        var readings = chart switch
+        {
+            PdfChart pdf => PdfChartReader.Read(file, pdf, label => Named(label)?.Name),
+            PdfCells cells => PdfCellsReader.Read(file, cells, brand.Paints.Paints.Select(paint => paint.ProductCode).OfType<string>()),
+            _ => GridImageReader.Read(file, (GridImage)chart),
+        };
+
+        var sha256 = Convert.ToHexStringLower(SHA256.HashData(file));
+        var (filled, compared) = (0, 0);
+        foreach (var reading in readings)
+        {
+            var paint = Shown(reading.Label);
+            if (paint is null || (set is not null && paint.Details.Set != set)) brand.Refuse(chart, $"{reading.Label} {reading.Colour.Hex} is no paint of this set");
+            else if (paint.Details.Hex != "")
+            {
+                compared++;
+                if (Rgb.Parse(paint.Details.Hex) != reading.Colour) brand.Differ(chart, paint, reading.Colour);
+            }
+            else if (paint.Colourless != true) // the chip of a clear coat shows the paper under it
+            {
+                filled++;
+                brand.Add(PaintKey.Of(paint), new SwatchEntry
+                {
+                    Hex = reading.Colour.Hex,
+                    Code = paint.ProductCode,
+                    Method = method,
+                    Chart = chart.Id,
+                    Source = url,
+                    SourceSha256 = sha256,
+                    Page = reading.Page,
+                    Confidence = reading.Confidence,
+                    Gradient = reading.Stops.Count == 0 ? null : new Gradient(Axis.Horizontal, reading.Stops),
+                });
+            }
+        }
+        // A maker's whole list repeats hundreds of paints that have their colour from elsewhere. They would hide the others.
+        bool HasItsColourFromElsewhere(Reading reading) =>
+            Shown(reading.Label) is { Details.Hex: not "" } paint && !brand.Committed.ContainsKey(PaintKey.Of(paint).ToString());
+        var shown = readings.Where(reading => chart is not PdfCells || !HasItsColourFromElsewhere(reading)).ToList();
+        if (shown.Count > 0) brand.AddSheet(chart, ContactSheet.Of(shown, fullSize: chart is GridImage));
+        brand.Log($"/{chart.Id}: {readings.Count} readings, {filled} for paints without a colour, {compared} compared");
+    }
+
+    /// <summary>Such a colour is written also for a paint that has one: nothing was measured, so nothing can have gone wrong.</summary>
+    public static void TakeStated(BrandReading brand, StatedColours chart)
+    {
+        var rows = brand.Data.Evidence(chart.Source).Select(row => (Row: row, Hex: row.Hints["hex"].Text)).Where(stated => stated.Hex is not null).ToList();
+        foreach (var (row, hex) in rows)
+        {
+            var paint = brand.Paints.WithCode(row.Sku).FirstOrDefault();
+            if (paint is null) brand.Refuse(chart, $"{row.Sku} is no paint of the catalog");
+            else if (paint.Colourless != true)
+                brand.Add(PaintKey.Of(paint), new SwatchEntry
+                {
+                    Hex = Rgb.Parse(hex!).Hex,
+                    Code = row.Sku,
+                    Method = "stated",
+                    Chart = chart.Id,
+                    Source = row.Url,
+                    Confidence = Confidence.High,
+                });
+        }
+        brand.Log($"/{chart.Id}: {rows.Count} colours stated");
+    }
+}

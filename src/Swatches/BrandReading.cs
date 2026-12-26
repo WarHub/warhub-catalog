@@ -1,0 +1,54 @@
+using WarHub.Catalog.Core;
+
+namespace WarHub.Catalog.Swatches;
+
+/// <summary>What the charts of one brand have brought so far.</summary>
+public sealed class BrandReading(string slug, DataFolder data, Downloads downloads, TextWriter log)
+{
+    private const int Shown = 10; // lines of each kind that the log shows; a wrong chart fills them all
+
+    private readonly Dictionary<string, SwatchEntry> found = new(StringComparer.Ordinal);
+    private readonly OutputFiles files = new(data.Root);
+    private readonly List<string> differences = [], unusable = [];
+
+    public string Slug => slug;
+    public DataFolder Data => data;
+    public Downloads Downloads => downloads;
+    public PaintIndex Paints { get; } = new(data.Brands.FirstOrDefault(brand => brand.BrandSlug == slug)?.Paints ?? []);
+
+    /// <summary>What earlier runs have written.</summary>
+    public IReadOnlyDictionary<string, SwatchEntry> Committed { get; } = data.Swatches.GetValueOrDefault(slug) ?? new Dictionary<string, SwatchEntry>(StringComparer.Ordinal);
+
+    public void Log(string line) => log.WriteLine($"{slug}{line}");
+
+    /// <summary>Notes a reading or a file that gave no colour.</summary>
+    public void Refuse(Chart chart, string why) => unusable.Add($"{chart.Id}: {why}");
+
+    /// <summary>Notes a chart that shows a paint in another colour than the catalog has. That is for a person to judge.</summary>
+    public void Differ(Chart chart, Paint paint, Rgb shown) => differences.Add($"{chart.Id}: {PaintKey.Of(paint)} is {shown.Hex} here and {paint.Details.Hex} in the catalog");
+
+    /// <summary>Of two charts that show one paint, the first wins.</summary>
+    public void Add(PaintKey paint, SwatchEntry entry) => found.TryAdd(paint.ToString(), entry);
+
+    /// <param name="part">For a chart with several sheets, which one this is.</param>
+    public void AddSheet(Chart chart, byte[] sheet, string part = "") => files.Bytes($"{DataFolder.SwatchReviewFolder}/{slug}-{chart.Id}{part}.jpg", sheet);
+
+    public void AddReport(Chart chart, CalibrationReport report) => files.Yaml($"{DataFolder.SwatchReviewFolder}/{slug}-{chart.Id}-calibration.yaml", report, CalibrationReport.Header);
+
+    public void Save()
+    {
+        var entries = SwatchFiles.WithOlder(found, Committed, Paints.Paints, data.Rosters.GetValueOrDefault(slug)?.Releases ?? []);
+        if (entries.Count > 0) files.YamlUnderSlug(DataFolder.SwatchesFolder, slug, entries, SwatchFiles.Header);
+        files.Save();
+        Log($": {entries.Count} colours, {entries.Keys.Count(key => !Committed.ContainsKey(key))} of them new");
+        Tell("other colours than in the catalog", differences);
+        Tell("readings not usable", unusable);
+    }
+
+    private void Tell(string what, List<string> lines)
+    {
+        if (lines.Count == 0) return;
+        Log($": {lines.Count} {what}");
+        foreach (var line in lines.Take(Shown)) log.WriteLine($"  {line}");
+    }
+}

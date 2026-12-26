@@ -1,0 +1,275 @@
+using System.Net;
+using System.Security.Cryptography;
+using WarHub.Catalog.Core;
+using static WarHub.Catalog.Swatches.Tests.Shop;
+using static WarHub.Catalog.Swatches.Tests.TestPictures;
+
+namespace WarHub.Catalog.Swatches.Tests;
+
+public sealed class SwatchRunTests : IDisposable
+{
+    private const string Chart = "http://maker.test/chart.png";
+    private const string TwoCells = $"type: grid-image, url: '{Chart}', grid: {{cellWidth: 20, cellHeight: 20, cols: 2, rows: 1}}, sample: {{x0: 0, y0: 0.5, x1: 1, y1: 1}}";
+    private const string ByPicture = "type: item-image, region: {}";
+    private readonly Shop shop = new();
+
+    public SwatchRunTests() => shop.Files[Chart] = Draw(40, 20, (x, y) => y < 5 ? Black : x < 20 ? Red : Green).ToPng();
+
+    public void Dispose() => shop.Dispose();
+
+    [Fact]
+    public async Task A_chart_colours_only_the_paints_that_have_none()
+    {
+        shop.WriteBrand("acme", $"name: One, productCode: A1, {Details("Base", "")}", $"name: Two, productCode: A2, {Details("Base", "#123456")}", $"name: Other, productCode: A1, {Details("Spray", "")}");
+        Charts($"{{id: cells, {TwoCells}, codes: {{prefix: A, start: 1, maxCount: 2}}}}");
+
+        Assert.Equal(0, await shop.Run());
+
+        var (key, entry) = Assert.Single(shop.Swatches("acme"));
+        Assert.Equal(("One|Base|A1", Red.Hex, "A1", "grid-image", "cells", Chart, 0, Confidence.High), (key, entry.Hex, entry.Code, entry.Method, entry.Chart, entry.Source, entry.Page, entry.Confidence));
+        Assert.Equal((Convert.ToHexStringLower(SHA256.HashData(shop.Files[Chart])), null), (entry.SourceSha256, entry.Gradient));
+        Assert.Contains("Two|Base|A2 is #00783C here and #123456 in the catalog", shop.Log, StringComparison.Ordinal);
+        Assert.NotNull(shop.Read("review/swatches/acme-cells.jpg"));
+    }
+
+    [Fact]
+    public async Task A_clear_coat_and_a_paint_of_another_set_take_no_colour()
+    {
+        shop.WriteBrand("acme", $"name: Varnish, productCode: A1, colourless: true, {Details("Base", "")}", $"name: Two, productCode: A2, {Details("Spray", "")}");
+        Charts($"{{id: cells, {TwoCells}, set: Base, codes: {{prefix: A, start: 1, maxCount: 2}}}}");
+        await shop.Run();
+        Assert.Empty(shop.Swatches("acme"));
+        Assert.Contains("cells: A2 #00783C is no paint of this set", shop.Log, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task A_chart_that_shows_nothing_brings_nothing()
+    {
+        shop.WriteBrand("acme", $"name: One, productCode: A1, {Details("Base", "")}");
+        shop.Files[Chart] = Draw(40, 20, (_, _) => White).ToPng();
+        Charts($"{{id: cells, {TwoCells}, codes: {{prefix: A, start: 1, maxCount: 2}}}}");
+        Assert.Equal(0, await shop.Run());
+        Assert.Null(shop.Read("paints/swatches/acme.yaml"));
+        Assert.Contains("0 readings", shop.Log, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task A_run_of_tones_becomes_a_gradient_and_the_sheet_shows_the_whole_cell()
+    {
+        shop.WriteBrand("acme", $"name: One, productCode: A1, {Details("Base", "")}", $"name: Two, productCode: A2, {Details("Base", Green.Hex)}");
+        shop.Files[Chart] = Draw(400, 100, (x, y) => y < 20 ? White : x < 100 ? Red : Green).ToPng();
+        Charts($"{{id: cells, type: grid-image, url: '{Chart}', grid: {{cellWidth: 200, cellHeight: 100, cols: 2, rows: 1}}, sample: {{x0: 0, y0: 0.5, x1: 1, y1: 1}}, gradientStops: 2, codes: {{prefix: A, start: 1, maxCount: 2}}}}");
+        await shop.Run();
+        var gradient = shop.Swatches("acme")["One|Base|A1"].Gradient!;
+        Assert.Equal(Axis.Horizontal, gradient.Axis);
+        Assert.Equal([new(0.25m, Red.Hex), new(0.75m, Green.Hex)], gradient.Stops);
+        Assert.True(shop.Sheet("acme-cells").Height > 200);
+        Assert.DoesNotContain("other colours", shop.Log, StringComparison.Ordinal);
+    }
+
+    [Theory]
+    [InlineData("1", "#123456", false, false)]
+    [InlineData("1", "#123456", true, true)]
+    [InlineData("1", "", false, true)]
+    [InlineData("2", "#123456", false, true)] // what the chart shows is no paint of ours
+    public async Task The_sheet_of_a_whole_list_leaves_out_what_has_its_colour_from_elsewhere(string code, string hex, bool isOurs, bool isShown)
+    {
+        shop.WriteBrand("acme", $"name: One, productCode: '{code}', {Details("Base", hex)}");
+        if (isOurs) Earlier("'One|Base|1': {hex: '#123456', code: '1', method: pdf-cells, chart: list}");
+        shop.Files[Chart] = new TestPdf().Page().Box(Red, 40, 20, 36, 24).Text("1", 30, 20).ToBytes();
+        Charts($"{{id: list, type: pdf-cells, url: '{Chart}', pages: [0], badge: '#EE1D23', barePrefix: {{}}, chip: {{minWidth: 28, maxWidth: 46, minHeight: 18, maxHeight: 30}}}}");
+        await shop.Run();
+        Assert.Contains("1 readings", shop.Log, StringComparison.Ordinal);
+        Assert.Equal(isShown, shop.Read("review/swatches/acme-list.jpg") is not null);
+        if (hex == "") Assert.Equal("pdf-cells", Assert.Single(shop.Swatches("acme")).Value.Method);
+    }
+
+    [Fact]
+    public async Task A_name_counts_only_when_one_paint_of_the_set_has_it()
+    {
+        shop.WriteBrand("acme", $"name: One, {Details("Old", "")}", $"name: One, {Details("New", "")}", $"name: Two, productCode: A1, {Details("New", "")}", $"name: Two, productCode: A2, {Details("New", "")}");
+        Charts($"{{id: cells, {TwoCells}, set: New, names: [One, Two]}}");
+        await shop.Run();
+        Assert.Equal("One|New|", Assert.Single(shop.Swatches("acme")).Key);
+    }
+
+    [Fact]
+    public async Task The_first_of_two_charts_wins_and_their_file_is_fetched_once()
+    {
+        shop.WriteBrand("acme", $"name: One, productCode: A1, {Details("Base", "")}");
+        Charts($"{{id: first, {TwoCells}, codes: {{prefix: '', list: [X, A1]}}}}", $"{{id: second, {TwoCells}, codes: {{prefix: '', list: [A1]}}}}");
+        await shop.Run();
+        Assert.Equal(("first", Green.Hex), (shop.Swatches("acme")["One|Base|A1"].Chart, shop.Swatches("acme")["One|Base|A1"].Hex));
+        Assert.Single(shop.Asked);
+    }
+
+    [Theory]
+    [InlineData("set: Enamel Flat")]
+    [InlineData("setPrefix: Enamel")]
+    public async Task A_picture_is_read_for_the_first_paint_of_its_code_in_the_sets_of_the_chart(string sets)
+    {
+        shop.WriteBrand("acme",
+            $"name: Jar, productCode: A1, imageUrl: 'http://maker.test/red', {Details("Acrylic Flat", "")}",
+            $"name: Tin, productCode: A1, imageUrl: 'http://maker.test/green', {Details("Enamel Flat", "")}",
+            $"name: Set, productCode: A1, imageUrl: 'http://maker.test/red', {Details("Enamel Gloss", "")}",
+            $"name: Thinner, productCode: A2, imageUrl: 'http://maker.test/green', {Details("Enamel Flat", "")}",
+            $"name: Gone, productCode: A3, imageUrl: 'http://maker.test/gone', {Details("Enamel Flat", "")}",
+            $"name: Page, productCode: A4, imageUrl: 'http://maker.test/page', {Details("Enamel Flat", "")}",
+            $"name: Clear, productCode: A5, colourless: true, imageUrl: 'http://maker.test/red', {Details("Enamel Flat", "")}",
+            $"name: Unseen, productCode: A6, {Details("Enamel Flat", "")}",
+            $"name: No Code, imageUrl: 'http://maker.test/red', {Details("Enamel Flat", "")}");
+        AddPictures();
+        shop.Files["http://maker.test/page"] = "<html>"u8.ToArray();
+        Charts($"{{id: tins, {ByPicture}, {sets}, skipCodes: [A2]}}");
+
+        Assert.Equal(0, await shop.Run());
+
+        var (key, entry) = Assert.Single(shop.Swatches("acme"));
+        Assert.Equal(("Tin|Enamel Flat|A1", Green.Hex, "catalog imageUrl", Confidence.High), (key, entry.Hex, entry.Source, entry.Confidence));
+        Assert.Equal("green green gone page", string.Join(" ", shop.Asked.Select(url => url.Split('/')[^1])));
+        Assert.Contains("/tins: 2 pictures read, 1 for paints without a colour, 0 compared", shop.Log, StringComparison.Ordinal);
+        Assert.Contains("tins: A4: not a picture (http://maker.test/page)", shop.Log, StringComparison.Ordinal);
+        Assert.Contains("tins: A3: failed to fetch http://maker.test/gone", shop.Log, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task A_picture_may_be_found_by_the_paints_name()
+    {
+        shop.WriteBrand("acme", $"name: Blood Red!, productCode: A1, {Details("Base", "")}", $"name: Dissenter, productCode: A2, {Details("Base", "")}");
+        AddPictures();
+        shop.Files["http://maker.test/blood-red.png"] = shop.Files["http://maker.test/red"];
+        shop.Files["http://maker.test/disseneter.png"] = shop.Files["http://maker.test/green"];
+        Charts("{id: chips, type: item-image, urlTemplate: 'http://maker.test/{name}.png', region: {}, spellings: {Dissenter: disseneter}}");
+        await shop.Run();
+        Assert.Equal([(Red.Hex, "http://maker.test/blood-red.png"), (Green.Hex, "http://maker.test/disseneter.png")], shop.Swatches("acme").Values.Select(entry => (entry.Hex!, entry.Source!)));
+    }
+
+    [Fact]
+    public async Task Of_the_pictures_of_coloured_paints_only_some_are_read_and_those_of_skipped_codes()
+    {
+        shop.WriteBrand("acme", [.. Enumerable.Range(0, 60).Reverse().Select(i => $"name: P{i}, productCode: A{i:00}, imageUrl: 'http://maker.test/{i:00}', {Details("Base", "#000000")}")]);
+        Charts($"{{id: tins, {ByPicture}, skipCodes: [A59]}}");
+        await shop.Run();
+        Assert.Equal(Enumerable.Range(0, 40).Append(59).Select(i => $"http://maker.test/{i:00}"), shop.Asked, StringComparer.Ordinal);
+    }
+
+    [Fact]
+    public async Task The_pictures_of_coloured_paints_say_how_far_the_chart_can_be_trusted()
+    {
+        shop.WriteBrand("acme", $"name: Near, productCode: A1, imageUrl: 'http://maker.test/red', {Details("Base", Red.Hex)}", $"name: Far, productCode: A2, imageUrl: 'http://maker.test/green', {Details("Base", "#000000")}");
+        AddPictures();
+        Charts($"{{id: tins, {ByPicture}}}");
+        await shop.Run();
+        Assert.Contains("2 compared: half of them within 134.2, 50 % within 40", shop.Log, StringComparison.Ordinal);
+        Assert.Contains("1 other colours than in the catalog" + Environment.NewLine + "  tins: Far|Base|A2 is", shop.Log, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task A_stated_colour_is_written_also_for_a_coloured_paint()
+    {
+        shop.WriteBrand("acme", $"name: One, productCode: A1, {Details("Base", "#123456")}", $"name: Varnish, productCode: A2, colourless: true, {Details("Base", "")}");
+        shop.Write("evidence/products/mfr-acme/observations.jsonl", """
+            {"archived":false,"extractor":"x","firstSeen":"2026-01-01","hints":{"hex":"#aabbcc"},"key":"mfr-acme:1","lastSeen":"2026-01-01","missStreak":0,"name":"One","sku":"A1","url":"http://maker.test/1"}
+            {"archived":false,"extractor":"x","firstSeen":"2026-01-01","hints":{"hex":"#aabbcc"},"key":"mfr-acme:2","lastSeen":"2026-01-01","missStreak":0,"name":"Varnish","sku":"A2"}
+            {"archived":false,"extractor":"x","firstSeen":"2026-01-01","hints":{"hex":"#aabbcc"},"key":"mfr-acme:3","lastSeen":"2026-01-01","missStreak":0,"name":"Set","sku":"A3"}
+            {"archived":false,"extractor":"x","firstSeen":"2026-01-01","hints":{},"key":"mfr-acme:4","lastSeen":"2026-01-01","missStreak":0,"name":"Tin","sku":"A4"}
+
+            """);
+        Charts("{id: list, type: stated, source: mfr-acme}");
+        Assert.Equal(0, await shop.Run(offline: true));
+        var (key, entry) = Assert.Single(shop.Swatches("acme"));
+        Assert.Equal(("One|Base|A1", "#AABBCC", "http://maker.test/1", "stated", Confidence.High), (key, entry.Hex, entry.Source, entry.Method, entry.Confidence));
+        Assert.Contains("1 readings not usable" + Environment.NewLine + "  list: A3 is no paint of the catalog", shop.Log, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task An_earlier_colour_stays_for_as_long_as_its_paint_does()
+    {
+        shop.WriteBrand("acme", $"name: Renamed, productCode: A1, {Details("Base", "#111111")}", $"name: No Code, {Details("Base", "#222222")}");
+        Earlier("'Old Name|Base|A1': {hex: '#111111', code: A1, method: grid-image, chart: a-chart-of-long-ago}", "'No Code|Base|': {hex: '#222222', method: grid-image, chart: cells}",
+            "'Gone|Base|A9': {hex: '#333333', code: A9, method: grid-image, chart: cells}", "'Gone|Base|': {hex: '#444444', method: grid-image, chart: cells}");
+        Charts($"{{id: cells, {TwoCells}, codes: {{prefix: A, start: 1, maxCount: 2}}}}");
+        await shop.Run(offline: true);
+        Assert.Equal("No Code|Base|, Old Name|Base|A1", string.Join(", ", shop.Swatches("acme").Keys));
+        Assert.Empty(shop.Asked);
+    }
+
+    [Fact]
+    public async Task A_brand_whose_chart_is_gone_is_not_written_and_the_next_one_is()
+    {
+        shop.WriteBrand("acme", $"name: One, productCode: A1, {Details("Base", "")}");
+        shop.WriteBrand("other", $"name: One, productCode: A1, {Details("Base", "")}");
+        var cells = $"{{id: cells, {TwoCells}, codes: {{prefix: A, start: 1, maxCount: 2}}}}";
+        shop.Write("paints/swatch-sources.yaml", $"acme: {{charts: [{cells}, {cells.Replace("chart.png", "gone.png", StringComparison.Ordinal)}]}}\nother: {{charts: [{cells}]}}\n");
+
+        Assert.Equal(1, await shop.Run());
+
+        Assert.Null(shop.Read("paints/swatches/acme.yaml"));
+        Assert.Null(shop.Read("review/swatches/acme-cells.jpg"));
+        Assert.NotNull(shop.Read("paints/swatches/other.yaml"));
+        Assert.Contains("gone.png (status=404)", shop.Log, StringComparison.Ordinal);
+        Assert.Equal(0, await shop.Run(brands: "other"));
+    }
+
+    [Fact]
+    public async Task The_brands_share_the_time_and_one_that_failed_says_how_the_run_ended()
+    {
+        foreach (var brand in new[] { "acme", "other" }) shop.WriteBrand(brand, $"name: One, productCode: A1, imageUrl: 'http://maker.test/red', {Details("Base", "")}");
+        shop.Write("paints/swatch-sources.yaml", $"acme: {{charts: [{{id: cells, {TwoCells.Replace("chart.png", "gone.png", StringComparison.Ordinal)}, codes: {{prefix: A, start: 1, maxCount: 2}}}}]}}\nother: {{charts: [{{id: tins, {ByPicture}}}]}}\n");
+        shop.TimeOfARequest = TimeSpan.FromMinutes(10);
+        Assert.Equal(1, await shop.Run(limit: TimeSpan.FromMinutes(5)));
+        Assert.Single(shop.Asked);
+        Assert.Contains("other", shop.Log, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task A_site_that_refuses_us_is_asked_no_more_and_what_was_read_is_kept()
+    {
+        shop.WriteBrand("acme", [.. new[] { "red", "slow", "green" }.Select((name, i) => $"name: {name}, productCode: A{i}, imageUrl: 'http://maker.test/{name}', {Details("Base", "")}")]);
+        AddPictures();
+        shop.Refusals["http://maker.test/slow"] = HttpStatusCode.TooManyRequests;
+        Charts($"{{id: tins, {ByPicture}}}");
+        Assert.Equal(3, await shop.Run());
+        Assert.Equal("red|Base|A0", Assert.Single(shop.Swatches("acme")).Key);
+        Assert.EndsWith("/slow", shop.Asked[^1], StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task When_the_time_is_up_nothing_is_asked()
+    {
+        shop.WriteBrand("acme", $"name: red, productCode: A1, imageUrl: 'http://maker.test/red', {Details("Base", "")}");
+        Charts($"{{id: tins, {ByPicture}}}");
+        Assert.Equal(3, await shop.Run(limit: TimeSpan.Zero));
+        Assert.Empty(shop.Asked);
+    }
+
+    [Theory]
+    [InlineData("{id: c, type: grid-image, url: x, grid: {cellWidth: 1, cellHeight: 1, cols: 1, rows: 1}, sample: {}, names: [A]}", "acme/c: a chart that prints names needs a set")]
+    [InlineData("{id: c, type: grid-image, url: x, grid: {cellWidth: 1, cellHeight: 1, cols: 1, rows: 1}, sample: {}, codes: {prefix: A, start: 1}}", "acme/c: codes need a list or a maxCount")]
+    [InlineData("{id: c, url: x, sample: {dx: 1, dy: 1, width: 1, height: 1}}", "acme/c: needs codePattern or anchorNames")]
+    [InlineData("{id: c, url: x, sample: {dx: 1, dy: 1, width: 1, height: 1}, anchorNames: true}", "acme/c: a chart that prints names needs a set")]
+    [InlineData("{id: c, type: gw-tiles, gate: {median: 1, p90: 1, minN: 1}, layouts: {Dry: svg}, calibrateWith: {Dry: [Dry]}}", "acme/c: calibrateWith: Dry is an svg set")]
+    public async Task A_wrong_chart_stops_the_run_before_it_begins(string chart, string fault)
+    {
+        Charts(chart);
+        Assert.Contains(fault, (await Assert.ThrowsAsync<DataException>(() => shop.Run())).Message, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task A_brand_without_charts_cannot_be_asked_for() =>
+        Assert.Contains("other has no charts", (await Assert.ThrowsAsync<DataException>(() =>
+        {
+            Charts();
+            return shop.Run(brands: "other");
+        })).Message, StringComparison.Ordinal);
+
+    private void Charts(params string[] charts) => shop.Write("paints/swatch-sources.yaml", $"acme: {{charts: [{string.Join(", ", charts)}]}}\n");
+
+    private void Earlier(params string[] entries) => shop.Write("paints/swatches/acme.yaml", "acme:\n" + string.Concat(entries.Select(entry => $"  {entry}\n")));
+
+    private void AddPictures()
+    {
+        shop.Files["http://maker.test/red"] = Draw(20, 20, (_, _) => Red).ToPng();
+        shop.Files["http://maker.test/green"] = Draw(20, 20, (_, _) => Green).ToPng();
+    }
+}
