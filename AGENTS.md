@@ -167,7 +167,7 @@ differs, `warhub check` says so and names the command.
 Hand-authored files hold the decisions: `data/catalog/matches.yaml`, `overrides.yaml`,
 `set-refs.yaml`, `retained-eans.yaml` and `withdrawn-eans.yaml`; everything under
 `data/catalog/sources/`, `taxonomy/` and `mappings/`; and `data/paints/overrides.yaml`,
-`brand-order.yaml`, `swatch-sources.yaml`, `store-sources.yaml`, `makers/` and `lists/` (a maker's
+`brand-order.yaml`, `swatch-sources.yaml`, `store-sources.yaml`, `makers/`, `charts/` and `lists/` (a maker's
 printed colour list, read by hand; the harvest turns it into paints, finishes, and what the maker
 withdrew or replaced).
 

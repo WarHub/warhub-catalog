@@ -51,6 +51,8 @@ public abstract record Chart
 public sealed record PdfChart : Chart, IJsonOnDeserialized
 {
     public required string Url { get; init; }
+    /// <summary>A file in <c>data/paints/charts</c>, read in place of the address, because the maker has taken the chart from its site.</summary>
+    public string? Copy { get; init; }
     /// <summary>Counted from 0.</summary>
     public IReadOnlyList<int> Pages { get; init; } = [0];
     public string? CodePattern { get; init; }

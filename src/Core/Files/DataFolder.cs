@@ -111,6 +111,13 @@ public sealed class DataFolder(string root)
     /// <summary>By brand.</summary>
     public IReadOnlyDictionary<string, BrandCharts> SwatchSources => field ??= Read<IReadOnlyDictionary<string, BrandCharts>>("paints/swatch-sources.yaml");
 
+    /// <summary>A maker's chart that we keep, because its site has it no more.</summary>
+    public byte[] ChartCopy(string name)
+    {
+        var path = $"paints/charts/{name}";
+        return Named(path, () => File.ReadAllBytes(Full(path)));
+    }
+
     /// <summary>By brand.</summary>
     public IReadOnlyDictionary<string, BrandStores> StoreSources => field ??= Read<IReadOnlyDictionary<string, BrandStores>>("paints/store-sources.yaml");
 
