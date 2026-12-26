@@ -1,0 +1,26 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+name: Monument (Pro Acryl)
+maker: monument-hobbies
+arcturus: Monument
+finish: Matte
+ranges:
+  AMP Colors: {type: Standard, volumeMl: 22, container: dropper}
+  Monument Pro Acrylic Paints: {type: Standard, volumeMl: 22, container: dropper}
+  Monument Pro Signature Series: {type: Standard, volumeMl: 22, container: dropper}
+  Pro Acryl Expert Acrylics: {type: Standard, volumeMl: 22, container: dropper}
+  Pro Acryl 1-Step: {type: Contrast, volumeMl: 22, container: dropper}
+  Monument Pro Acrylic Primer: {type: Primer, role: primer, volumeMl: 22, container: dropper}
+  Pro Acryl Spray: {type: Spray, role: primer, volumeMl: 22, container: dropper}
+  Pro Acryl Mediums: {type: Technical, role: medium, volumeMl: 22, container: dropper}
+  Pro Acryl Weathering Pigments: {type: Technical, role: pigment, volumeMl: 22, container: dropper}
+  Monument Pro Acrylic Wash: {type: Wash, volumeMl: 22, container: dropper}
+harvest:
+  ranges:
+  - {set: Monument Pro Acrylic Primer, shelves: [Primers]}
+  - {set: Pro Acryl Mediums, shelves: [Paint Mediums]}
+  - {set: Pro Acryl Spray, shelves: [Spray Paints], container: spray}
+  - {set: Pro Acryl 1-Step, codes: 'MPA-5.*'}
+  - {set: AMP Colors, codes: 'AMP-.*'}
+  - {set: Monument Pro Signature Series, codes: 'MPA-S.*'}
+  - {set: Pro Acryl Expert Acrylics, codes: 'MEA-.*', container: tube}
+  - {set: Pro Acryl Weathering Pigments, codes: 'MWP-.*', container: bottle}

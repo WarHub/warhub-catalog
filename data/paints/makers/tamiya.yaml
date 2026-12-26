@@ -1,0 +1,89 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+name: Tamiya
+maker: tamiya
+arcturus: Tamiya
+ranges:
+  Acrylics Flat: {type: Standard, volumeMl: 23, container: jar}
+  Acrylics Gloss: {type: Standard, volumeMl: 23, container: jar}
+  Acrylics Mini Flat: {type: Standard, volumeMl: 10, container: jar}
+  Acrylics Mini Gloss: {type: Standard, volumeMl: 10, container: jar}
+  Decoration Color: {type: Standard, volumeMl: 10, container: jar}
+  Enamels Flat: {type: Standard, volumeMl: 10, container: jar}
+  Enamels Gloss: {type: Standard, volumeMl: 10, container: jar}
+  Lacquer Paint: {type: Standard, volumeMl: 10, container: jar}
+  Polycarbonate Brush Paint: {type: Standard, volumeMl: 10, container: jar}
+  Mirror Paint: {type: Metallic, volumeMl: 10, container: jar}
+  Primer: {type: Primer, role: primer, volumeMl: 10, container: jar}
+  Aircraft Spray: {type: Spray, volumeMl: 100, container: spray}
+  Polycarbonate Spray: {type: Spray, volumeMl: 100, container: spray}
+  Tamiya Spray: {type: Spray, volumeMl: 100, container: spray}
+  Primer Spray: {type: Spray, role: primer, volumeMl: 10, container: jar}
+  Diorama Texture Paint: {type: Technical, role: texture, volumeMl: 10, container: jar}
+  Painting & Finishing: {type: Technical, volumeMl: 10, container: jar}
+  Accent Color: {type: Wash, volumeMl: 10, container: jar}
+  Figure Accent Color: {type: Wash, volumeMl: 10, container: jar}
+  Panel Line Accent Color: {type: Wash, volumeMl: 10, container: jar}
+names:
+- {role: medium, name: '^Chipping liquid$'}
+- {isClear: true, name: '^smoke(\s+(gr[ae]y|blue))?$'}
+harvest:
+  onlySourceOf: [Acrylics Gloss, Acrylics Flat, Enamels Gloss, Enamels Flat, Polycarbonate Spray, Decoration Color]
+  ranges:
+  - {set: Lacquer Paint, shelves: [Lacquer Paint], codes: 'LP-.*'}
+  - {set: Acrylics Gloss, shelves: [Acrylic Paint], codes: 'X-.*'}
+  - {set: Acrylics Flat, shelves: [Acrylic Paint], codes: 'XF-.*'}
+  - {set: Acrylics Mini Gloss, shelves: [Acrylic Paint Mini], codes: 'X-.*'}
+  - {set: Acrylics Mini Flat, shelves: [Acrylic Paint Mini], codes: 'XF-.*'}
+  - {set: Enamels Gloss, shelves: [Enamel Paint], codes: 'X-.*'}
+  - {set: Enamels Flat, shelves: [Enamel Paint], codes: 'XF-.*'}
+  - {set: Tamiya Spray, shelves: [Spray], codes: 'TS-.*'}
+  - {set: Aircraft Spray, shelves: [Aircraft], codes: 'AS-.*'}
+  - {set: Polycarbonate Spray, shelves: [Polycarbonate], codes: 'PS-.*'}
+  - {set: Decoration Color, shelves: [Decoration], codes: '[DX]-.*'}
+  words: [IJN, IJA, JGSDF, RAF, DAK, NATO, RLM, J.N., J.A., Luftwaffe, Kure, Sasebo, Maizuru, Yokosuka, Arsenal, Hawaii]
+  paints: # titles that a rule does not read, and pages that no list of the shop has
+    '87026': {name: Surface primer gray, set: Primer Spray, volumeMl: 100, container: spray}
+    '87042': {name: Surface primer L gray, set: Primer Spray, volumeMl: 180, container: spray}
+    '87044': {name: Fine surface primer L white, set: Primer Spray, volumeMl: 180, container: spray}
+    '87061': {name: Metal primer, set: Primer Spray, volumeMl: 100, container: spray}
+    '87064': {name: Fine surface primer L light gray, set: Primer Spray, volumeMl: 180, container: spray}
+    '87146': {name: Fine surface primer L pink, set: Primer Spray, volumeMl: 180, container: spray}
+    '87152': {name: 'Primer for nylon & polypropylene', set: Primer Spray, volumeMl: 100, container: spray}
+    '87160': {name: Fine surface primer L oxide red, set: Primer Spray, volumeMl: 180, container: spray}
+    '87075': {name: Liquid surface primer, set: Primer, volumeMl: 40, container: bottle}
+    '87096': {name: Liquid surface primer white, set: Primer, volumeMl: 40, container: bottle}
+    '87204': {name: Metal primer, set: Primer, volumeMl: 40, container: bottle}
+    '69951': {name: Primer for mirror paint, set: Primer, volumeMl: 23, container: bottle}
+    '69950': {name: Mirror paint, set: Mirror Paint, volumeMl: 10, container: bottle}
+    '87228': {name: Black, set: Polycarbonate Brush Paint, volumeMl: 23, container: bottle}
+    '87077': {name: Lacquer thinner 250 ml, set: 'Painting & Finishing', volumeMl: 250, container: bottle}
+    '87114': {name: Paint retarder (acrylic), set: 'Painting & Finishing', volumeMl: 40, container: bottle}
+    '87151': {name: Gloss coating varnish, set: 'Painting & Finishing', volumeMl: 10, container: bottle}
+    '87183': {name: Paint remover, set: 'Painting & Finishing', volumeMl: 250, container: bottle}
+    '87194': {name: Lacquer thinner (retarder type) 250 ml, set: 'Painting & Finishing', volumeMl: 250, container: bottle}
+    '87198': {name: Paint retarder (lacquer), set: 'Painting & Finishing', volumeMl: 40, container: bottle}
+    '87225': {name: Chipping liquid, set: 'Painting & Finishing', volumeMl: 40, container: bottle}
+    '87131': {name: Black, set: Panel Line Accent Color, volumeMl: 40, container: bottle}
+    '87132': {name: Brown, set: Panel Line Accent Color, volumeMl: 40, container: bottle}
+    '87133': {name: Gray, set: Panel Line Accent Color, volumeMl: 40, container: bottle}
+    '87140': {name: Dark brown, set: Panel Line Accent Color, volumeMl: 40, container: bottle}
+    '87189': {name: Light gray, set: Panel Line Accent Color, volumeMl: 40, container: bottle}
+    '87199': {name: Dark gray, set: Panel Line Accent Color, volumeMl: 40, container: bottle}
+    '87201': {name: Pink-brown, set: Figure Accent Color, volumeMl: 40, container: bottle}
+    '87089': {name: Airbrush cleaner 250 ml, set: 'Painting & Finishing', volumeMl: 250, container: bottle, url: 'https://www.tamiya.com/english/products/87089/index.html', source: mfr-tamiya}
+    '81030': {name: Acrylic thinner 40 ml, set: Acrylics Mini Gloss, code: X-20A, volumeMl: 40, container: bottle, url: 'https://www.tamiya.com/english/products/81030/index.html', source: mfr-tamiya}
+    '81040': {name: Acrylic thinner 250 ml, set: Acrylics Mini Gloss, code: X-20A, volumeMl: 250, container: bottle, url: 'https://www.tamiya.com/english/products/81040/index.html', source: mfr-tamiya}
+    '69944': {name: Dark blue, set: Polycarbonate Spray, volumeMl: 100, container: spray, url: 'https://aztoyhobby.com/products/tamiya-69944-ps-dark-blue-polycarbonate-spray-paint-100ml-tam69944', source: aztoyhobby}
+    '87209': {name: Orange-brown, set: Accent Color, volumeMl: 40, container: bottle}
+    '87210': {name: Deep brown, set: Accent Color, volumeMl: 40, container: bottle}
+    '87108': {name: 'Soil effect, brown', set: Diorama Texture Paint, volumeMl: 100, container: bottle}
+    '87109': {name: 'Soil effect, dark earth', set: Diorama Texture Paint, volumeMl: 100, container: bottle}
+    '87110': {name: 'Grit effect, light sand', set: Diorama Texture Paint, volumeMl: 100, container: bottle}
+    '87111': {name: 'Grass effect, green', set: Diorama Texture Paint, volumeMl: 100, container: bottle}
+    '87115': {name: 'Pavement effect, dark gray', set: Diorama Texture Paint, volumeMl: 100, container: bottle}
+    '87116': {name: 'Pavement effect, light gray', set: Diorama Texture Paint, volumeMl: 100, container: bottle}
+    '87117': {name: 'Grass effect, khaki', set: Diorama Texture Paint, volumeMl: 100, container: bottle}
+    '87119': {name: 'Snow effect, white', set: Diorama Texture Paint, volumeMl: 100, container: bottle}
+    '87120': {name: 'Powder snow effect, white', set: Diorama Texture Paint, volumeMl: 100, container: bottle}
+    '87121': {name: 'Soil effect, dark earth 250 ml', set: Diorama Texture Paint, volumeMl: 250, container: bottle}
+    '87122': {name: 'Grit effect, light sand 250 ml', set: Diorama Texture Paint, volumeMl: 250, container: bottle}

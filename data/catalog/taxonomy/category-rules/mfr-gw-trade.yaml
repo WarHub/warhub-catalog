@@ -9,14 +9,13 @@ reason: >-
   taxonomy it has.
 
 
-  UNTIL 2026-09-02 THIS TABLE WAS A STAMP INSIDE THE HARVESTER. gw_trade_sheets.py wrote
-  `category: paint` for a `Paint -`/`Spray` range or a `Paint` tab, which made 938 products
-  `stated` paint by their maker -- true, and uncorrectable: a source's own claim outranks every
-  table, so the judgement could not be measured or argued with where every other source's lives.
-  Moved here by maintainer decision, the same rows decide the same way with basis `mapped`, and a
-  new range GW adds shows up in the review file's `unmapped` worklist instead of silently landing
-  nowhere. Values are enumerated rather than prefix-matched for the same reason: a value nobody
-  has read is a value nobody has mapped.
+  THE CATEGORY IS DECIDED HERE AND NOT STATED WHEN THE SHEETS ARE READ. A source's own claim outranks
+  every table, so a `category: paint` written beside each row of a `Paint -`/`Spray` range or a
+  `Paint` tab, as it was until 2026-09-02 for 938 products, could not be measured or argued with where
+  every other source's judgement lives. Decided here, by maintainer decision, the rows have the basis
+  `mapped`, and a new range GW adds shows up in the review file's `unmapped` worklist instead of
+  silently landing nowhere. Values are enumerated rather than prefix-matched for the same reason: a
+  value nobody has read is a value nobody has mapped.
 
 
   THE ROLES (categories.yaml axis 3) follow the range where the range is one thing: the six
@@ -28,9 +27,9 @@ reason: >-
 clauses:
   # --- what a chart lists: paint, with the role the range states --------------------------------
   # NARROW FIRST: the Air range lists its thinner beside its colours and the Technical range its
-  # two mediums, so they are taken out before a range says `colour`. QUALIFIED, not bare: a first
-  # draft matched `\bMEDIUM\b` and, this table being manufacturer-ranked, filed 14 `MEDIUM SHADE
-  # BRUSH`-style brushes as paint over every shelf below it (second reader, 2026-09-03).
+  # two mediums, so they are taken out before a range says `colour`. QUALIFIED, not bare: a bare
+  # `\bMEDIUM\b` files 14 `MEDIUM SHADE BRUSH`-style brushes as paint, and as the maker's table this
+  # one is heard before the shelves of every shop (2026-09-03).
   - category: paint
     role: medium
     nameMatches: '\bTHINNER\b|\b(LAHMIAN|CONTRAST) MEDIUM\b'

@@ -1,0 +1,47 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+name: Humbrol
+maker: hornby-hobbies
+boxesOf: [hornby-hobbies]
+arcturus: Humbrol
+ranges:
+  Humbrol Acrylics - Gloss: {type: Standard, volumeMl: 14, container: dropper}
+  Humbrol Acrylics - Matt: {type: Standard, volumeMl: 14, container: dropper}
+  Humbrol Acrylics - Satin: {type: Standard, volumeMl: 14, container: dropper}
+  Humbrol Acrylics (Pot) - Gloss: {type: Standard, volumeMl: 14, container: tin}
+  Humbrol Acrylics (Pot) - Matt: {type: Standard, volumeMl: 14, container: tin}
+  Humbrol Acrylics (Pot) - Satin: {type: Standard, volumeMl: 14, container: tin}
+  Humbrol Enamels - Gloss: {type: Standard, volumeMl: 14, container: tin}
+  Humbrol Enamels - Matt: {type: Standard, volumeMl: 14, container: tin}
+  Humbrol Enamels - Satin: {type: Standard, volumeMl: 14, container: tin}
+  Humbrol Enamels (50 ml) - Gloss: {type: Standard, volumeMl: 14, container: tin}
+  Humbrol Enamels (50 ml) - Matt: {type: Standard, volumeMl: 14, container: tin}
+  Humbrol Acrylics - Metallics: {type: Metallic, volumeMl: 14, container: dropper}
+  Humbrol Acrylics (Pot) - Metallics: {type: Metallic, volumeMl: 14, container: tin}
+  Humbrol Enamels - Metal Cote: {type: Metallic, volumeMl: 14, container: tin}
+  Humbrol Enamels - Metallics: {type: Metallic, volumeMl: 14, container: tin}
+  Humbrol Enamels (50 ml) - Metallics: {type: Metallic, volumeMl: 14, container: tin}
+  Humbrol Aerosol Sprays: {type: Spray, volumeMl: 150, container: spray}
+  Humbrol Aerosol Sprays - Matt: {type: Spray, volumeMl: 150, container: spray}
+  Humbrol Aerosol Sprays - Satin: {type: Spray, volumeMl: 150, container: spray}
+  Humbrol Enamel Sprays: {type: Spray, volumeMl: 14, container: tin}
+  Humbrol Auxiliaries: {type: Technical, role: medium, volumeMl: 14, container: tin}
+  Humbrol Weathering Powders: {type: Technical, role: pigment, volumeMl: 14, container: tin}
+  Humbrol Enamel Washes: {type: Wash, volumeMl: 14, container: tin}
+names:
+- {role: varnish, range: Humbrol Auxiliaries, name: ' Model Cote$'}
+harvest:
+  onlySourceOf: [Humbrol Enamel Washes, Humbrol Weathering Powders, Humbrol Auxiliaries]
+  ranges:
+  - {set: Humbrol Acrylics, codes: 'DB.*', container: dropper}
+  - {set: Humbrol Acrylics (Pot), codes: 'AB.*', container: pot}
+  - {set: Humbrol Enamels, codes: 'AA.*|AC50.*', container: tin}
+  - {set: Humbrol Enamels (50 ml), codes: 'AQ.*', container: tin}
+  - {set: Humbrol Enamel Sprays, codes: 'AD699[^56]', container: spray}
+  - {set: Humbrol Aerosol Sprays, codes: 'AD.*', container: spray}
+  - {set: Humbrol Enamel Washes, codes: 'AV02.*', container: pot}
+  - {set: Humbrol Weathering Powders, codes: 'AV00.*', container: pot}
+  - {set: Humbrol Auxiliaries, codes: 'AV0101', container: dropper}
+  - {set: Humbrol Auxiliaries, codes: 'AV0102', container: pot}
+  - {set: Humbrol Auxiliaries, codes: 'AC.*', container: bottle}
+  paints:
+    AB0047EP: {finish: Gloss} # its title says Matt, but the box it was in and the enamel of the number do not

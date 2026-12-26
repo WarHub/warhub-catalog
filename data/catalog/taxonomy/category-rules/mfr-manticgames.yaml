@@ -4,7 +4,8 @@ reason: >-
   a minority answer the format question: `kings-of-war` (157), `deadzone` (69), `dreadball` (76)
   and the ~120 faction slugs (`basilean`, `nightstalkers`, `forge-fathers`) name a game line or an
   army, and a game line contains rulebooks, dice and terrain as readily as models. Counts from
-  data/evidence/products/mfr-manticgames/observations.jsonl.
+  data/evidence/products/mfr-manticgames/observations.jsonl. A product names only the lowest shelves it
+  stands on, such as `kings-of-war-undead`; the shop counts them under `kings-of-war` as well.
 
 
   THE BRAND SLUGS ARE NOT CATEGORIES EITHER, and they are the trap this file exists to avoid.
@@ -226,12 +227,10 @@ clauses:
     note: 49 rows; every advent calendar is named "... The Advent Calendar Board Game"
 
   # --- tickets ----------------------------------------------------------------------------------
-  # THE ONLY REAL `event` SIGNAL IN THE CATALOG. `categories.yaml` predicted this value would be
-  # justified by a Warlord `Ticket` productType and a goblingaming `Local Events` shelf; the raw
-  # taxonomy capture has since landed and NEITHER of those values exists anywhere in the evidence.
-  # This one does: all 44 rows carry an `MGEV*` SKU -- `Clash of Kings 2023 Ticket`,
-  # `Death from the Void - A Firefight Tournament`, `Mantic Open Day 2024`. Two of the 44 are goods
-  # sold alongside (`Clash of Kings 2023 XL Goody Bag`).
+  # THE ONLY REAL `event` SIGNAL IN THE CATALOG: no other store has a shelf for tickets in its
+  # evidence, neither a `Ticket` at Warlord nor `Local Events` at goblingaming. All 44 rows here carry
+  # an `MGEV*` SKU -- `Clash of Kings 2023 Ticket`, `Death from the Void - A Firefight Tournament`,
+  # `Mantic Open Day 2024`. Two of the 44 are goods sold alongside (`Clash of Kings 2023 XL Goody Bag`).
   - category: event
     hintContainsAny: {categories: [tournaments]}
     note: 44 rows, all MGEV* SKUs
@@ -266,17 +265,13 @@ clauses:
   # FANTASY faction slugs are flawless -- kings-of-war 148/148, trident-realm-of-neritica 45/45,
   # xirkaali 32/32, orc-miniatures 31/31, salamanders 29/29, halfling-miniatures 28/28. The
   # impurity is not noise in the taxonomy; it is one model box being sold into two games, and 47
-  # rows carry a Deadzone shelf and a Firefight shelf at once. Under a single-valued field the
+  # rows carry a Deadzone shelf and a Firefight shelf at once. With a single value the
   # honest options were to pick one and be wrong half the time, or to refuse 114 products.
   #
-  # THIS IS THE CLAUSE THAT MADE THE FILL RULE GENERALISE. A rule used to be allowed to fill an
-  # empty field and nothing else, so where legacy had already picked one of the two -- which is
-  # most of them -- the clause could only report a disagreement, and 114 products went on
-  # asserting half of what their manufacturer says. On a set-valued field there IS a third
-  # possibility between filling and contradicting: the rule's set CONTAINS everything the catalog
-  # already claims, so adding the second game contradicts nothing. See
-  # `categorize/stage.py::_apply_game_systems` -- the test is containment, and it subsumes the
-  # empty case rather than sitting beside it.
+  # WHERE A SOURCE SAYS ONE OF THE TWO ALREADY, THE OTHER IS ADDED. What the clauses say is taken when
+  # it CONTAINS everything the catalog already claims, for then it contradicts nothing. The old import
+  # had picked one of the two for most of these 114 products, which is half of what their
+  # manufacturer says.
   - gameSystems: [deadzone, firefight]
     hintContainsAny:
       categories: [firefight-enforcers, firefight-gcps, firefight-plague, firefight-veer-myn,

@@ -1,12 +1,7 @@
-# Hand-authored. Written by no generator; read by scripts/gen_set_contents.py.
-#
-# WHY THIS IS NOT A KEY IN overrides.yaml, where it lived until 2026-08-11. A hand-authored
-# decision is worth nothing without the evidence beside it, and that evidence lives in comments,
-# which any tool that rewrites a file through PyYAML deletes. That is what happened here: the
-# since-removed `classify --apply` rebuilt overrides.yaml wholesale and deleted this block (22
-# lines, 19 of them the evidence below) while exiting 0, and nothing caught it. So each kind of
-# hand-authored decision keeps a file that no tool writes. Re-adding `setRefs:` to overrides.yaml
-# is a loud ValidationError (Overrides is extra="forbid").
+# Hand-authored: how the names and codes that a paint set's page prints are read. No command writes
+# this file. `warhub products` and `warhub paints` read it when they work out what is in the boxes
+# (data/catalog/set-contents/). An entry is worth nothing without the evidence beside it, so state it
+# in a comment.
 
 # Which range a bare name means, where a maker gives one name to paints of several: the first rule whose
 # `nameMatches` fits the box's name, and of its `order` the first range that has the name.
@@ -28,9 +23,11 @@ ranges:
     # Nine paints share their name with a spray can, and a box of bottles holds no can.
     - order: [Paints, Auxiliaries]
 
-# What a manufacturer misprinted in its OWN list: {product id: {printed code or name: real code}}, or the
-# paint's name where the maker gives it no code.
-# See models/catalog.py::SetRefs for why a human may state this and a generator may not.
+# What a manufacturer misprinted in its OWN list: {product id: {printed code or name: real code}}, or
+# the paint's name where the maker gives it no code. A correction is stated by a person, never
+# derived, and it holds for its one box: the same string can be a slip in one box and a real code in
+# another. The product's `contents` keeps what the maker printed, and the member in
+# data/catalog/set-contents/ carries the correction as `resolvedBy: correction`.
 setRefs:
   ak-interactive/AK11781:
     # "GERMAN PANZERGRENADIER DIVISION, EUROPE - WARGAME STARTER SET - 10 COLORS" lists

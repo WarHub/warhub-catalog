@@ -5,28 +5,17 @@ strategy: shopify
 # /products/<handle>.js to www, and the client does not follow redirects.
 baseUrl: https://www.goblingaming.co.uk
 scope:
-  # scope.vendors: [Games Workshop] REMOVED 2026-07-13 (Plan 5 Task 1): that allow-list
-  # was throwing away most of this store's barcoded catalog. Live full-catalog enumeration
-  # (54 pages) found 13,436 products store-wide vs. 2,923 harvested under the old
-  # GW-only scope -- a 78% loss. This store also stocks Warlord Games, Corvus Belli,
-  # Atomic Mass Games, Mantic Games and Wyrd Games (all tracked manufacturers) at
-  # meaningful volume. Taxonomy attribution (manufacturer_for_vendor) now governs
-  # inclusion instead: every product's vendor is resolved against
-  # data/catalog/taxonomy/manufacturers.yaml; unmapped vendors count as
-  # skipped_unknown_vendor rather than being silently dropped pre-taxonomy. This is
-  # existing, tested strategy behavior (test_scope_vendors_absent_behaves_unchanged) --
-  # no shopify.py code change was needed.
+  # No `vendors`: the shop also sells Warlord Games, Corvus Belli, Atomic Mass Games, Mantic Games and Wyrd
+  # Games in numbers. While only GW was read, 2,923 of its 13,436 products were kept (2026-07-13). A product
+  # is kept when its vendor is a name in taxonomy/manufacturers.yaml; the others are counted
+  # (`skipped_unknown_vendor`), and a vendor that is missing there is added there.
   currency: gbp
+schedule: {group: C, budget: 1500}
 politeness:
   rps: 0.5
 contract:
-  # Historical evidence-based floor (~85% of observed): live probe 2026-07-13 (full 54-page
-  # pagination, 13436 products store-wide) found exactly 2923 products with vendor "Games
-  # Workshop" -- the scope.vendors allow-list that governed inclusion at the time. Controller
-  # decision, task-6-report.md.
-  # NOT YET RAISED for the widened (taxonomy-attribution-governed) scope above -- left
-  # unchanged pending the first wide harvest's evidence (Plan 5 Task 1, Step 3); the
-  # controller re-floors minCount from that run's observed tracked-vendor product count.
+  # About 85% of the 2,923 products of GW that the shop had on 2026-07-13. The other makers' products have
+  # come on top since, so this floor is too low to notice that some of them are gone.
   minCount: 2500
   maxDropPct: 30
   requiredFieldRates:

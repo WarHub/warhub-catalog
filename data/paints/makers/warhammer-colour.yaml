@@ -1,0 +1,15 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+name: Warhammer Colour
+maker: games-workshop
+finish: Matte
+ranges:
+  Base: {type: Base, typeIsFixed: true, container: pot}
+  Layer: {type: Layer, typeIsFixed: true, container: pot}
+  Air: {type: Air, typeIsFixed: true, container: pot}
+  Contrast: {type: Contrast, typeIsFixed: true, container: pot}
+  Shade: {type: Shade, typeIsFixed: true, container: pot}
+  Tone Pro: {type: Standard, typeIsFixed: true}
+  Technical: {type: Technical, typeIsFixed: true, container: pot}
+names:
+- {role: texture, range: Technical, name: '^(agrellan|armageddon|astrogranite|stirland|mordant earth|valhallan blizzard|martian iron|lustrian undergrowth)'}
+- {isClear: true, finish: Gloss, name: '^(Soulstone Blue|Spiritstone Red|Waystone Green)$'}

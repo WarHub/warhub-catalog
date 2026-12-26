@@ -5,24 +5,22 @@ baseUrl: https://www.gamenerdz.com
 scope:
   sitemaps:
     - https://www.gamenerdz.com/xmlsitemap.php
-  # Broadened multi-manufacturer filter, Plan 5 Task 2 (2026-07-13). The old GW-only filter
-  # (warhammer|citadel|forge-world) structurally excluded Warlord/Mantic/etc -- exactly the two
-  # manufacturers holding 79% of the catalog's missing-EAN gap (3,979 Warlord + 1,983 Mantic of
-  # 7,547, docs/research/2026-07-13-coverage-arithmetic.md). Terms below were derived from
-  # data/catalog/taxonomy/{game-systems,manufacturers}.yaml slugs/vendorNames (every game-system
-  # slug published by a tracked non-GW manufacturer, plus each manufacturer's own brand token),
-  # NOT invented, then live-measured against the real sitemap (260,267 URLs, all 32 xmlsitemap.php
-  # child pages, 2026-07-13) and pruned of terms that proved to be junk generators:
+  # What the shop has of the makers we know. Until 2026-07-13 only GW was read
+  # (warhammer|citadel|forge-world), which left out Warlord, Mantic and the others -- exactly the two
+  # manufacturers holding 79% of the products without a barcode (3,979 Warlord + 1,983 Mantic of
+  # 7,547, docs/research/2026-07-13-coverage-arithmetic.md). The words are the games and makers of
+  # data/catalog/taxonomy/{game-systems,manufacturers}.yaml as they stand in addresses, tried on
+  # the whole sitemap (260,267 addresses in 32 files, 2026-07-13). These were taken out again, or made
+  # narrower, because they found other goods:
   #   - "middle-earth" alone matched 2,872 URLs, ~all Magic: The Gathering "Tales of Middle-earth"
   #     cards, not GW's Middle-earth SBG -- dropped (age-of-sigmar/horus-heresy/the-old-world/
   #     warhammer/citadel/forge-world already cover GW).
   #   - bare "warlord" matched 130 URLs on this site, ~98% MTG "Warlord" creature-type cards and an
   #     unrelated CCG literally named "Warlord" (site category /warlord/ = "Card Games - Warlord",
   #     confirmed by live browse) -- replaced with "warlord-games" + Warlord's specific game-system
-  #     slugs (bolt-action, black-powder, hail-caesar, ...). Net finding: Game Nerdz's actual
-  #     Warlord Games miniatures stock is negligible (exactly 1 confirmed product across the whole
-  #     260k-URL sitemap and site search: "bolt-action-us-army-command" -- a structural ceiling,
-  #     not a filter gap; matches the Plan-5 Warlord-store-ceiling pattern noted elsewhere).
+  #     slugs (bolt-action, black-powder, hail-caesar, ...). The shop has next to nothing of Warlord's
+  #     miniatures: 1 product in the whole sitemap and in the shop's own search,
+  #     "bolt-action-us-army-command".
   #   - bare "mantic" matched 76 URLs, ~97% "manticore"/"necromantic" collisions -- replaced with
   #     "mantic-games" + Mantic's specific game-system/product-line slugs (kings-of-war, deadzone,
   #     dreadball, walking-dead-all-out-war, halo-flashpoint, dungeon-saga).
@@ -34,24 +32,20 @@ scope:
   #     (Freebooter Miniatures "Imperiale Armada", "Master of Orion: Conquest", MTG cards, etc.);
   #     Para Bellum's Conquest is instead matched by the specific "last-argument-of-kings" slug
   #     token, Atomic Mass's Star Wars: Armada by "star-wars-armada".
-  # Result: 3,171 -> 5,455 URLs pass (of 260,267 total; 2,284 newly admitted), still well under a
-  # single controller sweep's budget (~20k). A 40-URL random sample of newly-admitted product-type
-  # URLs was 100% genuine wargaming-miniatures products (0% junk); across ALL types only 30 of the
-  # 5,455 total matches (0.55%) are non-product category/brand pages (harmless -- they just fail
-  # extraction and count extraction_failed, matching existing 7/3,171 behavior under the old
-  # filter). See docs/superpowers/reports/task-2-report.md for the full term-derivation method
-  # and measurement script.
+  # Result: 5,455 addresses pass instead of 3,171. Of 40 of the new ones, taken at random, all were
+  # wargaming miniatures. 30 of the 5,455 (0.55%) are pages of a category or a brand; no product is found on
+  # them, and the run counts them under `extraction_failed`.
   urlInclude: '(?i)(warhammer|citadel|forge-world|age-of-sigmar|horus-heresy|the-old-world|warlord-games|bolt-action|black-powder|hail-caesar|cruel-seas|victory-at-sea|blood-red-skies|konflikt-47|warlords-of-erehwon|gates-of-antares|spqr|judge-dredd|achtung-panzer|black-seas|pike-and-shotte|epic-black-powder|epic-hail-caesar|epic-pike-and-shotte|stargrave|mantic-games|kings-of-war|deadzone|dreadball|walking-dead-all-out-war|halo-flashpoint|dungeon-saga|infinity|aristeia|warcrow|wyrd|malifaux|the-other-side|steamforged|warmachine|guild-ball|godtear|epic-encounters|atomic-mass|marvel-crisis-protocol|star-wars-legion|star-wars-armada|star-wars-shatterpoint|star-wars-x-wing|cmon|asoiaf|para-bellum|last-argument-of-kings|song-of-ice|zombicide|death-may-die|blood-rage|/rising-sun|ankh-gods-of-egypt|massive-darkness|marvel-united|dc-super-heroes-united|marvel-zombies|dceased|bloodborne-the|munchkin-dungeon|broken-compass|/bug-hunt|cthulhu-dark-providence|cyberpunk-2077-gangs|dune-war-for-arrakis|/ethnos-|/gizmos-2nd|god-of-war-the|kick-ass-the|tunes-mayhem|titans-go-mayhem|/modern-art$|/monolyth|/nova-era|/nyakuza|smog-on-her|peanuts-talent|scooby-doo-the-board|sheriff-of-nottingham|stranger-things-upside|/the-dead-keep|/the-grizzled|/the-others-7|trudvang|metal-gear-solid-the-board|starcadia|/classic-art$|/dream-on$|army-painter|starcraft-miniatures|masters-of-the-universe-battleground|heroes-of-might-and-magic-iii|prismacast|fallout-wasteland-warfare|elder-scrolls-call-to-arms|county-road-z|five-parsecs|five-leagues|one-page-rules|frostgrave|oathmark|evil-dead-2-the|star-saga|hellboy-the-board|labyrinth-the-board)'
-  currency: usd
 # The maker's name as a label: `The Army Painter: Warpaints Air - Matt Black (18ml)`.
 titleAdds: ['^(The Army Painter|One Page Rules): ']
+# 2500 pages take 85 minutes, so it has a job of its own.
+schedule: {group: D2, budget: 1000, weeklyBudget: 2500}
 politeness:
   rps: 0.5
 contract:
-  # Pure EAN-enrichment source: partial coverage by design (~145,000 sitemap URLs across 27
-  # product-sitemap pages, observed live 2026-07-13, budgeted per-run), so minCount stays 0.
-  # requiredFieldRates.ean gates on the FETCHED set -- BigCommerce BCData markup drift must fail
-  # loudly. Controller decision, task-11-report.md.
+  # The shop is read for its barcodes, a part of it in each run (about 145,000 addresses in 27 product
+  # sitemaps, 2026-07-13), so there is no least count. The rate is taken of the pages read in the run: when
+  # it falls, the barcodes are no longer found on them.
   minCount: 0
   requiredFieldRates:
     ean: 0.5

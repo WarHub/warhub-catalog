@@ -1,8 +1,8 @@
 reason: >-
-  What a product's own NAME says, when no source publishes a taxonomy that says it. This is the
-  last thing the categorize stage tries and the weakest signal it acts on -- a store's per-product
-  filing and the paint catalog's barcode are both statements about the product, while a name
-  pattern is an inference from how the product is written.
+  What a product's own NAME says, when no source publishes a taxonomy that says it. This is the last
+  thing tried and the weakest signal acted on -- a store's per-product filing and the paint
+  catalog's barcode are both statements about the product, while a name pattern is an inference from
+  how the product is written.
 
 
   IT EXISTS FOR THE SOURCES THAT PUBLISH NOTHING ELSE. mfr-gw-trade is the sole source for 3,330
@@ -14,29 +14,28 @@ reason: >-
   EVERY ENTRY CARRIES ITS MEASUREMENT and that field is required, unlike a rule table's optional
   note. `measured` is: how many still-undecided products the pattern reaches, and how it scored
   against the products some OTHER evidence had already decided. Re-derive with
-  scripts/measure_category_rules.py. Figures below are from 2026-08-25 over 30,771 products.
+  `warhub measure --axis category`. Figures below are from 2026-08-25 over 30,771 products.
 
 
-  THE COLOURLESS AGENTS WERE DELIBERATELY ABSENT until 2026-09-02, and the reason is worth keeping.
-  `\bVARNISH\b`, `\bTHINNER\b`, `\bRETARDER\b`, `\bMEDIUM\b` and `\bFLOW IMPROVER\b` looked like
-  obvious `hobby-auxiliary` entries by the boundary categories.yaml then drew (colour was the
-  test), and measured against the committed evidence they scored 0%, 23%, 0%, 14% and 0% -- the
-  sources overwhelmingly called them `paint` already. That was the boundary being wrong, not the
-  sources, and the maintainer redrew it: `paint` is what a maker's chart lists, colour or not, and
-  a `role` says what each pot is for. The entries now exist with the category the sources always
-  gave them and the role the name states, each measured against the paint archive's own roles
-  (scripts/measure_category_rules.py --axis role). `\bMEDIUM\b` remains a trap -- 75 of its 125
-  category controls were paints whose COLOUR NAME contains the word (Medium Sea Grey, Medium Blue)
-  -- so its entry carries the colour lookahead the goblingaming table uses.
+  THE COLOURLESS AGENTS WERE DELIBERATELY ABSENT until 2026-09-02, and the reason is worth
+  keeping. `\bVARNISH\b`, `\bTHINNER\b`, `\bRETARDER\b`, `\bMEDIUM\b` and `\bFLOW IMPROVER\b`
+  looked like obvious `hobby-auxiliary` entries by the boundary categories.yaml then drew (colour
+  was the test), and measured against the committed evidence they scored 0%, 23%, 0%, 14% and 0%
+  -- the sources overwhelmingly called them `paint` already. That was the boundary being wrong,
+  not the sources, and the maintainer redrew it: `paint` is what a maker's chart lists, colour or
+  not, and a `role` says what each pot is for. The entries now exist with the category the
+  sources always gave them and the role the name states, each measured against the paint
+  archive's own roles (`warhub measure --axis role`). `\bMEDIUM\b` remains a trap -- 75 of its
+  125 category controls were paints whose COLOUR NAME contains the word (Medium Sea Grey, Medium
+  Blue) -- so its entry carries the colour lookahead the goblingaming table uses.
 
 
-  AN ENTRY MAY NAME A ROLE ALONE. The match is per axis (lexicon.py), so a role-only entry never
-  blocks a category entry below it; it exists for the products whose category a shelf or a code
-  already decided and whose role nothing else names.
+  AN ENTRY MAY NAME A ROLE ALONE. The match is per axis, so a role-only entry never blocks a
+  category entry below it; it exists for the products whose category a shelf or a code already
+  decided and whose role nothing else names.
 entries:
-  # `event` earns its place in the vocabulary here. categories.yaml added it provisionally with a
-  # note that it must justify itself or be deleted; these are the products that justify it, and all
-  # nine are genuine ticket rows (Mantic Open Day, Clash of Kings, Adepticon, Warmachine Nationals).
+  # All nine are genuine ticket rows (Mantic Open Day, Clash of Kings, Adepticon, Warmachine
+  # Nationals), and they are why categories.yaml has the word `event`.
   - nameMatches: '\bTICKET\b'
     category: event
     measured: >-
@@ -118,7 +117,7 @@ entries:
     category: paint
     role: varnish
     measured: >-
-      19 archive controls, 19 agree (scripts/measure_category_rules.py --axis role,
+      19 archive controls, 19 agree (`warhub measure --axis role`,
       2026-09-03); decided 29 roles nothing else had named
   # `Stainless Steel Paint Brush Cleaner` is a jar (a tool) and `Cyanoacrylate Glue Cleaner` a
   # debonder; both surfaced as role-category-mismatch rows and neither cleans paint.
@@ -127,10 +126,10 @@ entries:
     role: cleaner
     measured: >-
       4 archive controls, 4 agree; decided 6
-  # QUALIFIER FIRST (second reader, 2026-09-03): `MEDIUM` alone is a size on brushes, pipettes,
-  # rocks and silicone tips and a colour word on a dozen pots; what makes it a medium is the word
-  # before it (Glaze, Mixing, Lahmian, Metallic ...) or Vallejo's `Medium - Retarder` form. The
-  # same pattern as Goblin Gaming's clause. FIXER is here because a pigment fixer is a medium.
+  # QUALIFIER FIRST (2026-09-03): `MEDIUM` alone is a size on brushes, pipettes, rocks and silicone
+  # tips and a colour word on a dozen pots; what makes it a medium is the word before it (Glaze,
+  # Mixing, Lahmian, Metallic ...) or Vallejo's `Medium - Retarder` form. The same pattern as Goblin
+  # Gaming's clause. FIXER is here because a pigment fixer is a medium.
   - nameMatches: '\b(THINNER|RETARDER|FLOW IMPROVER|FLOW AID|MASKING FLUID|LIQUID MASK|FIXER|DECAL (FIX|SOFTENER|SOLUTION))\b|\b(GLAZE|GLAZING|MIXING|WASH|CONTRAST|LAHMIAN|CHIPPING|SPEEDPAINT|XPRESS|AIRBRUSH|GLOSS|MATT|MATTE|SATIN|METAL|METALLIC|PEARL|GEL|TEXTILE|CRACKLE|FLUID|TRANSPARENT|CLEAR|POURING|WEATHERING|ACRYLIC|FLOW|DRYING|CELL|EFFECTS?|WET|PAINTING|STABILI[SZ]ER)\s+MEDIUMS?\b|\bMEDIUM\s*[-:]\s*[A-Z]|\bMEDIUM\s+(XPRESS|RETARDER|GLAZE)\b|\bMEDIUMS?\s+\d+\s?ML\b'
     category: paint
     role: medium

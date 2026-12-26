@@ -1,17 +1,15 @@
 id: legacy-catalog
 kind: curated
 strategy: none
-# `category: miniatures` off this source is the old .NET pipeline's FILL, not a claim: it appears
-# on 12,533 of these 12,799 observations (97.9%). Because this source is `kind: curated` -- the top
-# of KIND_PRIORITY -- that fill wins the fold over every manufacturer and retailer, and 12,082
-# published products take their category from it. A crude name regex finds 357 it is plainly wrong
-# about (dice packs, card packs, novels). Declaring it here marks those records
-# `categoryBasis: default` so they are counted as undecided rather than as evidence; it changes no
-# value. See SourceDescriptor.defaultHints.
+# `category: miniatures` is what the old import filled in, and no statement: it stands on 12,533 of
+# these 12,799 rows (97.9%). This source is `kind: curated`, the kind believed before every maker and shop,
+# so the filler would win over all of them; 12,082 published products once had their category from it. By
+# their names alone at least 357 of those are plainly something else (dice, packs of cards, novels). Declared
+# here it counts as nothing said, and the category is decided by whoever else says something, or stays
+# `unknown`.
 #
 # `packaging` is NOT listed, and the difference is real: its four values (single/box/starter/bundle)
-# are a genuine claim this import carried about the shape of the box, and they are the only
-# packaging data the catalog has -- no live source has ever emitted a packaging hint.
+# are something the import knew about the shape of the box, and no shop states it as a fact of its own.
 defaultHints:
   category: miniatures
   # ...AND `gameSystem: bolt-action` FOR THE SAME REASON, one field over. This import files every
@@ -40,15 +38,15 @@ defaultHints:
   # SUPPRESSING IT LOSES NOTHING THAT WAS EVIDENCE. Where a live source corroborates the label,
   # that source supplies it and the record keeps the value with `gameSystemsBasis: stated`. What
   # goes is the label on the products nothing else spoke about -- which is exactly where it was
-  # never a claim. `mfr-warlord-store.yaml` then refills them from the store's own game tags,
-  # which could not be graded until now: every measurement of those tags was against THIS value,
-  # so `GoA` scored 39/39 "bolt-action" while being verbatim Gates of Antares products.
+  # never a claim. taxonomy/category-rules/mfr-warlord-store.yaml then fills them from the store's own
+  # game tags. Those tags could not be judged against THIS value: `GoA` agreed with it 39 times of 39
+  # on "bolt-action", on products that are Gates of Antares by name.
   gameSystem: bolt-action
-# FROZEN SNAPSHOT FIELDS. `strategy: none` -- this source is never re-observed, so its missStreak
-# never moves and its stock and price values are whatever they were on import day. Being
-# `kind: curated` they currently outrank every live manufacturer and retailer, which for these two
-# kinds of field is simply wrong: measured 2026-08-21 over the 10,245 products where this source
-# meets a live one, 1,205 availability values are overridden and 1,175 of those are a stale
+# FROZEN SNAPSHOT FIELDS. `strategy: none` -- nobody reads this source again, so it never notices that
+# a product is gone, and its stock and prices are those of the day of the import. Being
+# `kind: curated` they would be believed before every maker and shop that is read today, which for these
+# two kinds of field is simply wrong: measured 2026-08-21 over the 10,245 products where this source
+# meets a living one, 1,205 availability values were overridden and 1,175 of those were a stale
 # `in_stock` beating a live `out_of_stock`, plus 386 frozen RRPs beating live retail prices.
 #
 # Only these. `name` (981 overridden, legacy shorter in 733 -- no store chrome) and `url` (470,
@@ -66,11 +64,11 @@ staleFields:
 # ...AND THE MANUFACTURER, which is the third field this import filled because it had to pick
 # something -- and the only one of the three that is an IDENTITY rather than a label.
 #
-# The old .NET pipeline filed every record under a path, `<manufacturer>/<game>/<faction>/<slug>`,
+# The import filed every record under a path, `<manufacturer>/<game>/<faction>/<slug>`,
 # and the manufacturer it used is whose webstore the row came off. Warlord Games runs a
 # distribution arm, so store.warlordgames.com sells The Army Painter's paints and AK Interactive's
-# too, and this import filed all of them under `warlord-games`. `mfr-warlord-store` scrapes the
-# SAME PAGES and reads Shopify's `vendor` field, which says `Army Painter`.
+# too, and this import filed all of them under `warlord-games`. `mfr-warlord-store` reads the
+# SAME PAGES and the shop's `vendor` field on them, which says `Army Painter`.
 #
 # MEASURED 2026-09-01 over all 68,066 observations and all 48,441 distinct product URLs: exactly
 # 781 URLs carry a manufacturer disagreement, all 781 are this source against
@@ -78,10 +76,11 @@ staleFields:
 # is no counter-example -- no other pair of sources in this catalog disagrees about who made a
 # thing they both name by the same URL.
 #
-# IT PUBLISHED THEM TWICE. Manufacturer is the join's partition key, so 772 of the 781 are a second
-# product: `warlord-games/WP2001 Speedpaint Grim Black` next to `army-painter/WP2001 Speedpaint
+# IT PUBLISHED THEM TWICE. Rows of two makers never become one product, so 772 of the 781 were a second
+# one: `warlord-games/WP2001 Speedpaint Grim Black` next to `army-painter/WP2001 Speedpaint
 # Grim Black` -- same code, same name, same price, same image, one record per source. None of the
-# 772 carries a barcode, so nothing was ever going to fuse them.
+# 772 carries a barcode, so nothing was ever going to join them. With this flag the row goes to the
+# maker that all other sources of the same page name.
 manufacturerIsShelf: true
 # The import read Warlord's store as Warlord's own range, magazine included.
 makerBySku:

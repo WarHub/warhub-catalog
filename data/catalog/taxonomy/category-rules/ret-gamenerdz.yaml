@@ -1,13 +1,13 @@
 source: ret-gamenerdz
 reason: >-
-  gamenerdz.com publishes a schema.org breadcrumb trail, captured whole (PR #147) rather than as a
-  single leaf, and the trail is a DEPARTMENT path: `Home > Miniatures > Infinity > Nomads >
-  <product>`. Counts over the 2,471 rows carrying breadcrumbs, from
+  gamenerdz.com publishes a schema.org breadcrumb trail, captured whole rather than as a single
+  leaf, and the trail is a DEPARTMENT path: `Home > Miniatures > Infinity > Nomads > <product>`.
+  Counts over the 2,471 rows carrying breadcrumbs, from
   data/evidence/products/ret-gamenerdz/observations.jsonl on 2026-08-25.
 
 
   THIS FILE IS ALMOST ENTIRELY REFUSALS, and that is the finding rather than a shortcoming.
-  Measured with scripts/measure_category_rules.py against products a MANUFACTURER independently
+  Measured with `warhub measure --axis category` against products a MANUFACTURER independently
   states a category for, gamenerdz's departments are not format axes at all:
 
     Miniatures (1,260 rows)  22 checkable products, 22 of them WRONG -- 8 Halo terrain sets,
@@ -21,12 +21,10 @@ reason: >-
   Only `Paint and Crafting` survives: 220 checkable products, 220 agree.
 
 
-  DROPPING `Miniatures` COSTS NOTHING IN ACCURACY, which is the argument for dropping rather than
-  keeping a 16%-wrong rule. The resolver's fallback already writes `miniatures` for anything no
-  source decides, so a clause predicting `miniatures` adds no answer -- it adds only the CLAIM that
-  the answer is evidence-backed. A claim that is wrong one time in six is worse than the honest
-  `guessed` it would replace, and the whole point of `categoryBasis` is that the two can be told
-  apart. A clause predicting anything else does add an answer, and is worth keeping at a lower bar.
+  DROPPING `Miniatures` COSTS LITTLE, which is the argument for dropping rather than keeping a
+  16%-wrong rule. A product that nothing decides has no category and stands in the review file as
+  undecided. A claim that is wrong one time in six is worse than that honest gap, because it looks
+  backed by evidence, and the whole point of `categoryBasis` is that the two can be told apart.
 
 noneOf:
   # A game inside another game's shelf is told by its name (games-workshop.yaml), so the shelf says

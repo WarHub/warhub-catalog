@@ -1,5 +1,7 @@
-# Manufacturer colour-chart sources for swatch extraction (scripts/gen_paint_swatches.py).
-# Three kinds of chart:
+# The makers' colour charts and pictures from which `warhub swatches` reads a colour for each paint
+# that has none. What it read is kept in data/paints/swatches/.
+#
+# Kinds of chart:
 # - default (pdf-chart): the code-label regex, the pages, counted from 0, carrying the REAL chart (codes
 #   reappear in combination tables and indexes), and the sampling rectangle in PDF points
 #   relative to each code label's (x0, top) -- negative dy means the chip sits above the
@@ -9,20 +11,23 @@
 #   instead of written), the sequential code spec the cells spell out (prefix/start/pad, maxCount
 #   stops before logo-covered or unprinted trailing cells, skipCells punches mid-grid
 #   holes; or prefix/list where the codes do not run in sequence), and the per-cell sampling
-#   sub-region as cell fractions (dodges the printed code/name text). A chart that prints names and no codes lists them in `names` instead, in
-#   reading order, and needs `set`. Where each cell is a run of tones instead of one colour,
-#   `gradientStops` says how many to read from left to right, and the paint gets them as its gradient.
+#   sub-region as cell fractions (dodges the printed code/name text). A chart that prints names and no
+#   codes lists them in `names` instead, in reading order, and needs `set`. Where each cell is a run of
+#   tones instead of one colour, `gradientStops` says how many to read from left to right, and the paint
+#   gets them as its gradient.
+# - type: item-image -- one picture for each paint, at its imageUrl or where `urlTemplate` says, and the
+#   part of it that shows the colour.
 # - type: pdf-cells -- a PDF drawn as a table of cells: the chip's size in points, and the label is
 #   what is printed to its left. `barePrefix` names the pages that print bare numbers,
 #   and `badge` the colour of the NEW badge that covers a corner of some chips.
 # - type: stated -- no picture: the rows of a source (`source`) state the colour as a number (`hints.hex`).
+# - type: gw-tiles -- the tiles of Games Workshop's shop; see over `citadel-colour:`.
 # A pdf-chart may set `anchorNames: true` instead of `codePattern` when the chart labels its
-# chips with paint NAMES (a name is several words, so no word regex can see it). It then joins
-# through the catalog's own names inside `set`, which becomes REQUIRED -- see
-# gen_paint_swatches.py -- and every repeat of a name is a reading that the extractor reduces
-# by median rather than taking the first.
+# chips with paint NAMES (a name is several words, so no word regex can see it). It is then joined
+# through the catalog's own names inside `set`, which becomes REQUIRED, and of the repeats of a name
+# the median counts rather than the first.
 # Offsets are calibrated against the rendered contact sheets in data/review/swatches/
-# (regenerate and eyeball them whenever a chart URL/revision changes).
+# (run the command and look at them whenever a chart URL/revision changes).
 ak-real-color:
   # The catalogue data/paints/lists/ak-real-color.yaml is read from. Each code has a 33 pt square to
   # its left. Two are left without a colour: the varnishes, whose squares are grey gradients, and
@@ -82,7 +87,6 @@ ak-interactive:
       sample: { dx: 108, dy: 0.5, width: 24, height: 7 }
     - id: thirdgen-bottle-bg
       type: item-image
-      useCatalogImages: true
       set: Standard (3rd Gen)
       # 2026/03 product shots: the studio background panel IS the paint colour.
       # Calibration 2026-07-24 vs 40 coloured Standard paints: median dRGB 22.8, 78% within
@@ -187,14 +191,13 @@ ak-interactive:
 army-painter:
   uaProfile: browser # thearmypainter.com Shopify bot management 429s bot UAs (mfr-armypainter precedent)
   # No TAP chart PDF is code-anchored (posters/naming charts are name-keyed or raster-text;
-  # /pages/downloads inventoried 2026-07-24) -- product photos are the committed-pipeline
-  # source. Warpaints Air's 6 colour-less paints are deliberately ABSENT: old-label dropper
-  # chips miscalibrate (median d=56) and the varnish/primer bottles would false-fill
-  # near-black -- a missing colour beats a wrong one.
+  # /pages/downloads inventoried 2026-07-24), so the product photos are the source. Warpaints Air's
+  # 6 colour-less paints are deliberately ABSENT: old-label dropper chips miscalibrate (median d=56)
+  # and the varnish/primer bottles would false-fill near-black -- a missing colour beats a wrong
+  # one.
   charts:
     - id: fanatic-bottles
       type: item-image
-      useCatalogImages: true
       set: Warpaints Fanatic
       # Dropper shots: the lit strip of the label hexagon chip. Scratch calibration vs 175
       # coloured Fanatic paints: median dRGB 11.0, 89% within 40; the tail is the 11
@@ -206,7 +209,6 @@ army-painter:
         - { x0: 0.53, y0: 0.515, x1: 0.565, y1: 0.55 }
     - id: masterclass-bottles
       type: item-image
-      useCatalogImages: true
       set: John Blanche Masterclass
       # Same label template, chip framed narrower on WP4xxx renders; band sits above the
       # two-line name text and below the red banner, clean on both render framings. The
@@ -216,7 +218,6 @@ army-painter:
         - { x0: 0.50, y0: 0.515, x1: 0.55, y1: 0.542 }
     - id: primer-spray-caps
       type: item-image
-      useCatalogImages: true
       set: Warpaints Primer
       # Spray-can shots: the detached cap's end face is a flat colour disc (the can body is
       # constant olive). Borderline calibration (n=22 median d=36.9 -- disc renders sit
@@ -311,25 +312,21 @@ vallejo:
     # than the paint in the bottle beside it, so there it fills nothing and replaces nothing.
     - id: squidmar-corner
       type: item-image
-      useCatalogImages: true
       set: Squidmar Color
       # Every product of the range is a paint, so a near-white corner is a near-white paint.
       rejectBackdrop: false
       region: { x0: 0.03, y0: 0.22, x1: 0.30, y1: 0.42 }
     - id: metallic-metal-corner
       type: item-image
-      useCatalogImages: true
       set: True Metallic Metal
       rejectBackdrop: false # Sterling Silver's corner is nearly white
       region: { x0: 0.03, y0: 0.22, x1: 0.30, y1: 0.42 }
     - id: primer-corner
       type: item-image
-      useCatalogImages: true
       set: Surface Primer
       region: { x0: 0.03, y0: 0.22, x1: 0.30, y1: 0.42 }
     - id: weathering-corner
       type: item-image
-      useCatalogImages: true
       set: Weathering FX
       region: { x0: 0.03, y0: 0.22, x1: 0.30, y1: 0.42 }
 monument-pro-acryl:
@@ -428,7 +425,6 @@ monument-pro-acryl:
       grid: { originX: 18.5, originY: 4269, cellWidth: 117.57, cellHeight: 121.8, cols: 8, rows: 1 }
       codes: { prefix: MWP-, start: 1, pad: 2, maxCount: 8 }
       sample: *disc-top
-# --- Store product-image calibrations (agent-calibrated 2026-07-24).
 humbrol:
   # The maker's shop (uk.humbrol.com) draws a flat splash of the paint beside its container. The same
   # pictures are where the archive's own Humbrol colours came from (2026-12-23: median distance 1). A
@@ -439,38 +435,32 @@ humbrol:
   charts:
     - id: droppers
       type: item-image
-      useCatalogImages: true
       setPrefix: 'Humbrol Acrylics - '
       region: { x0: 0.34, y0: 0.45, x1: 0.44, y1: 0.62 }
     - id: pots
       type: item-image
-      useCatalogImages: true
       setPrefix: Humbrol Acrylics (Pot)
       # Hemp's picture is bright yellow. The dropper of the same number is the grey beige of the name.
       skipCodes: ['168']
       region: { x0: 0.50, y0: 0.28, x1: 0.60, y1: 0.46 }
     - id: tinlets
       type: item-image
-      useCatalogImages: true
       setPrefix: 'Humbrol Enamels - '
       region: { x0: 0.42, y0: 0.32, x1: 0.62, y1: 0.50 }
     - id: tins-50ml
       type: item-image
-      useCatalogImages: true
       setPrefix: Humbrol Enamels (50 ml)
       region: { x0: 0.46, y0: 0.24, x1: 0.64, y1: 0.42 }
     # A cloud of spray, solid in its middle. Black Matt, Wine and Polished Aluminium have a picture of the
     # can alone.
     - id: cans
       type: item-image
-      useCatalogImages: true
       setPrefix: Humbrol Aerosol Sprays
       skipCodes: [S33, S73, S27002]
       region: { x0: 0.50, y0: 0.33, x1: 0.60, y1: 0.45 }
     # The powder seen through its jar, between the lid and the label.
     - id: powder-jars
       type: item-image
-      useCatalogImages: true
       setPrefix: Humbrol Weathering Powders
       region: { x0: 0.38, y0: 0.405, x1: 0.52, y1: 0.435 }
 tamiya:
@@ -483,55 +473,46 @@ tamiya:
   charts:
     - id: tile-lacquer
       type: item-image
-      useCatalogImages: true
       set: Lacquer Paint
       rejectBackdrop: false
       region: { x0: 0.22, y0: 0.72, x1: 0.42, y1: 0.82 }
     - id: tile-acrylic-flat
       type: item-image
-      useCatalogImages: true
       set: Acrylics Flat
       rejectBackdrop: false
       region: { x0: 0.22, y0: 0.72, x1: 0.42, y1: 0.82 }
     - id: tile-acrylic-gloss
       type: item-image
-      useCatalogImages: true
       set: Acrylics Gloss
       rejectBackdrop: false
       region: { x0: 0.22, y0: 0.72, x1: 0.42, y1: 0.82 }
     - id: tile-acrylic-mini-flat
       type: item-image
-      useCatalogImages: true
       set: Acrylics Mini Flat
       rejectBackdrop: false
       region: { x0: 0.22, y0: 0.72, x1: 0.42, y1: 0.82 }
     - id: tile-enamel-flat
       type: item-image
-      useCatalogImages: true
       set: Enamels Flat
       rejectBackdrop: false
       region: { x0: 0.22, y0: 0.72, x1: 0.42, y1: 0.82 }
     - id: tile-enamel-gloss
       type: item-image
-      useCatalogImages: true
       set: Enamels Gloss
       rejectBackdrop: false
       region: { x0: 0.22, y0: 0.72, x1: 0.42, y1: 0.82 }
     - id: tile-spray
       type: item-image
-      useCatalogImages: true
       set: Tamiya Spray
       rejectBackdrop: false
       region: { x0: 0.22, y0: 0.72, x1: 0.42, y1: 0.82 }
     - id: tile-aircraft
       type: item-image
-      useCatalogImages: true
       set: Aircraft Spray
       rejectBackdrop: false
       region: { x0: 0.22, y0: 0.72, x1: 0.42, y1: 0.82 }
     - id: tile-polycarbonate
       type: item-image
-      useCatalogImages: true
       set: Polycarbonate Spray
       rejectBackdrop: false
       # Two colours that shift with the light and a clear coat full of flakes: no one colour is theirs.
@@ -541,7 +522,6 @@ turbo-dork:
   charts:
   - id: bottle-band
     type: item-image
-    useCatalogImages: true
     set: Turbo Dork
     regions:
     - x0: 0.43
@@ -558,7 +538,6 @@ green-stuff-world:
   charts:
   - id: chip-dry-brush
     type: item-image
-    useCatalogImages: true
     set: Dry Brush
     regions:
     - x0: 0.62
@@ -567,7 +546,6 @@ green-stuff-world:
       y1: 0.44
   - id: chip-fluorescent
     type: item-image
-    useCatalogImages: true
     set: Fluorescent
     regions:
     - x0: 0.62
@@ -576,7 +554,6 @@ green-stuff-world:
       y1: 0.44
   - id: chip-flexible
     type: item-image
-    useCatalogImages: true
     set: Flexible
     regions:
     - x0: 0.62
@@ -585,7 +562,6 @@ green-stuff-world:
       y1: 0.44
   - id: chip-liquid-pigments
     type: item-image
-    useCatalogImages: true
     set: Liquid Pigments
     regions:
     - x0: 0.62
@@ -594,7 +570,6 @@ green-stuff-world:
       y1: 0.44
   - id: chip-effects
     type: item-image
-    useCatalogImages: true
     set: Effects
     skipCodes: ['2100']  # conductive paint: a picture of a circuit
     regions:
@@ -608,7 +583,6 @@ green-stuff-world:
       y1: 0.44
   - id: chip-metallic
     type: item-image
-    useCatalogImages: true
     set: Metallic Colors
     regions:
     - x0: 0.62
@@ -617,7 +591,6 @@ green-stuff-world:
       y1: 0.44
   - id: chip-chrome
     type: item-image
-    useCatalogImages: true
     set: Chrome
     regions:
     - x0: 0.62
@@ -626,7 +599,6 @@ green-stuff-world:
       y1: 0.44
   - id: chip-dipping
     type: item-image
-    useCatalogImages: true
     set: Dipping Inks
     regions:
     - x0: 0.62
@@ -639,7 +611,6 @@ green-stuff-world:
       y1: 0.48
   - id: chip-airbrush
     type: item-image
-    useCatalogImages: true
     set: Airbrush Paints
     regions:
     - x0: 0.62
@@ -648,7 +619,6 @@ green-stuff-world:
       y1: 0.44
   - id: chip-airbrush-fluor
     type: item-image
-    useCatalogImages: true
     set: Airbrush Fluor
     regions:
     - x0: 0.62
@@ -657,7 +627,6 @@ green-stuff-world:
       y1: 0.44
   - id: chip-opaque
     type: item-image
-    useCatalogImages: true
     set: Opaque Colors
     regions:
     - x0: 0.62
@@ -666,7 +635,6 @@ green-stuff-world:
       y1: 0.44
   - id: chip-earth-pigments
     type: item-image
-    useCatalogImages: true
     set: Natural Earth Pigments
     regions:
     - x0: 0.62
@@ -675,7 +643,6 @@ green-stuff-world:
       y1: 0.44
   - id: chip-black-steel
     type: item-image
-    useCatalogImages: true
     set: Black Steel Pigments
     regions:
     - x0: 0.62
@@ -684,7 +651,6 @@ green-stuff-world:
       y1: 0.44
   - id: chip-fluor-pigments
     type: item-image
-    useCatalogImages: true
     set: Fluor Pigments
     regions:
     - x0: 0.62
@@ -693,7 +659,6 @@ green-stuff-world:
       y1: 0.44
   - id: chip-metal-pigments
     type: item-image
-    useCatalogImages: true
     set: Pure Metal Pigments
     regions:
     - x0: 0.62
@@ -702,7 +667,6 @@ green-stuff-world:
       y1: 0.44
   - id: chip-ground
     type: item-image
-    useCatalogImages: true
     set: Ground Textures
     regions:
     - x0: 0.62
@@ -711,7 +675,6 @@ green-stuff-world:
       y1: 0.44
   - id: chip-mud
     type: item-image
-    useCatalogImages: true
     set: Mud Textures
     regions:
     - x0: 0.62
@@ -720,7 +683,6 @@ green-stuff-world:
       y1: 0.44
   - id: chip-snow
     type: item-image
-    useCatalogImages: true
     set: Snow Textures
     regions:
     - x0: 0.62
@@ -729,7 +691,6 @@ green-stuff-world:
       y1: 0.44
   - id: chip-martian
     type: item-image
-    useCatalogImages: true
     set: Martian Textures
     regions:
     - x0: 0.62
@@ -738,7 +699,6 @@ green-stuff-world:
       y1: 0.44
   - id: spray-chameleon
     type: item-image
-    useCatalogImages: true
     set: Chameleon Spray
     regions:
     - x0: 0.66
@@ -747,7 +707,6 @@ green-stuff-world:
       y1: 0.6
   - id: spray-primer
     type: item-image
-    useCatalogImages: true
     set: Spray Primer
     regions:
     - x0: 0.66
@@ -756,7 +715,6 @@ green-stuff-world:
       y1: 0.6
   - id: spray-chrome
     type: item-image
-    useCatalogImages: true
     set: Chrome Spray
     regions:
     - x0: 0.66
@@ -765,7 +723,6 @@ green-stuff-world:
       y1: 0.6
   - id: bottle-blackest
     type: item-image
-    useCatalogImages: true
     set: Blackest Black
     regions:
     - x0: 0.42
@@ -779,7 +736,6 @@ green-stuff-world:
   # The ink's stroke fades to the right: read its solid left. 4292's stroke is pink and its bottle brown.
   - id: stroke-inks
     type: item-image
-    useCatalogImages: true
     set: Acrylic Inks
     maxSpread: 150
     skipCodes: ['4292']
@@ -791,7 +747,6 @@ green-stuff-world:
   # An interference filter's tile is one hue with a sheen across it. 1673 shows every colour at once.
   - id: chip-filters
     type: item-image
-    useCatalogImages: true
     set: Chameleon Colorshift Metallic
     maxSpread: 255
     skipCodes: ['1673']
@@ -802,7 +757,6 @@ green-stuff-world:
       y1: 0.43
   - id: splat-slime
     type: item-image
-    useCatalogImages: true
     set: Slime Effects
     maxSpread: 150
     regions:
@@ -813,7 +767,6 @@ green-stuff-world:
   # A see-through bottle. The two foam primers (5723, 5724) come in tubs, which this does not fit.
   - id: bottle-primer
     type: item-image
-    useCatalogImages: true
     set: Primer
     skipCodes: ['5723', '5724']
     regions:
@@ -826,7 +779,6 @@ scale75:
   charts:
   - id: dropper-scale-color
     type: item-image
-    useCatalogImages: true
     set: Scale Color Range
     regions:
     - x0: 0.43
@@ -835,7 +787,6 @@ scale75:
       y1: 0.92
   - id: dropper-warfront
     type: item-image
-    useCatalogImages: true
     set: Warfront Range
     regions:
     - x0: 0.43
@@ -844,7 +795,6 @@ scale75:
       y1: 0.92
   - id: dropper-fantasy-games
     type: item-image
-    useCatalogImages: true
     set: Fantasy & Games Range
     regions:
     - x0: 0.43
@@ -853,7 +803,6 @@ scale75:
       y1: 0.92
   - id: dropper-drop-and-paint
     type: item-image
-    useCatalogImages: true
     set: Drop & Paint
     regions:
     - x0: 0.43
@@ -862,7 +811,6 @@ scale75:
       y1: 0.92
   - id: dropper-scalecolor-games
     type: item-image
-    useCatalogImages: true
     set: Scalecolor Games
     regions:
     - x0: 0.43
@@ -871,7 +819,6 @@ scale75:
       y1: 0.92
   - id: dropper-inktensity
     type: item-image
-    useCatalogImages: true
     set: Inktensity Range
     regions:
     - x0: 0.43
@@ -928,7 +875,6 @@ p3:
       # Both were confirmed independently against the product-photo panel below (d=17, d=7).
     - id: bottle-panel
       type: item-image
-      useCatalogImages: true
       set: P3 Paints
       # The studio background panel IS the paint colour on this range (same shape as
       # ak-interactive's thirdgen-bottle-bg). Kept as the CROSS-CHECK and as the fill of last
@@ -985,8 +931,8 @@ p3:
     # other to a median of 1.0 dRGB (99% within 10) over the 78 colours both carry. Neither can
     # FILL anything -- all 92 legacy records already hold a colour -- so both run purely as
     # cross-checks, and that is the point: they are the standing verification behind the six
-    # `hex:` corrections and the 92 PIP codes in data/paints/overrides.yaml, re-derivable by
-    # running this generator instead of by trusting a comment.
+    # `hex:` corrections and the 92 PIP codes in data/paints/overrides.yaml, and `warhub swatches p3`
+    # repeats it.
     #
     # EXPECT DIFFERENCES EVERY RUN, and do not "fix" them. Most are +-1 per channel between a
     # rendered chip and a stored hex. The ones that matter are the two classes the correction rule
@@ -995,11 +941,10 @@ p3:
     # documents disagree with each OTHER about (Cold Steel 8.8, Radiant Platinum 11.7) are a flat
     # print failing to photograph sheen. See the correction rule on the p3 block in overrides.yaml.
     #
-    # The five washes report as `outside set` rather than as differences: they live in
-    # `Privateer Press Formula P3 Wash` and both charts are scoped to the main set. That is left
-    # as-is deliberately -- a second wash-scoped entry would cross-check five records whose chart
-    # colour is known to be the applied wash, i.e. it would report a difference every run and mean
-    # nothing by it.
+    # The five washes are not compared: they live in `Privateer Press Formula P3 Wash` and both
+    # charts are scoped to the main set. That is left as-is deliberately -- a second wash-scoped
+    # entry would cross-check five records whose chart colour is known to be the applied wash, i.e.
+    # it would report a difference every run and mean nothing by it.
     - id: pp-paint-line-2022-04
       url: https://home.privateerpress.com/wp-content/uploads/2022/05/P3-Paint-Line-Web_2022_v2.pdf
       # CODE-anchored: this sheet prints `PIP #####` under every name, which is where the
@@ -1031,22 +976,22 @@ p3:
       set: Privateer Press Formula P3
       sample: { dx: -11.03, dy: -1.33, width: 8.7, height: 8.7, inset: 0.25 }
 # --- Games Workshop: storefront tiles, one per release of the brand's ROSTER ----------------------
-# `type: gw-tiles` (issue #252) keys entries `release:<releaseKey>` from
-# data/paints/rosters/<brand>.yaml (generated from GW evidence; it supplies each release's imageUrl)
-# and takes reference hexes from the two GW archives: the record holding the releaseKey, else its
-# relabel partner's. `layouts` says how each roster set's tile is drawn -- swatch/gw_tile.py for the
-# raster renders, swatch/svg_fill.py for the Dry/Spray SVGs -- and a set with no layout is not read.
-# A set fills `hex` only when its calibration group passes `gate` (median and p90 dE00 over the
-# releases that already hold a reference hex, at least minN of them) and the release has no reference
-# hex of its own. `calibrateWith` names a set's group, and every FLAT set calibrates against
-# Base/Layer: one fit, shared by all five, over the two big opaque ranges drawn from the same flat
-# template. Tone Pro has no archive hexes, and Air and Technical (texture and effect paints) are held
-# to the same method check instead of passing or failing on their own ranges' agreement; the report
-# still shows each borrowing set's own agreement, as `own`, beside its group's numbers. The svg sets
-# need no line: the generator always calibrates every svg set (Dry + Spray) as ONE group, because
-# svg-fill reads GW's declared fill exactly (gw_tile.GwTilesSpec). Every tile is still measured and
-# recorded (`sample`, `gradient`), and data/review/swatches/<brand>-gw-tiles-calibration.yaml holds
-# the numbers each run decided on.
+# `type: gw-tiles` keys what it reads by `release:<releaseKey>` from
+# data/paints/rosters/<brand>.yaml (which `warhub products` writes from GW's evidence, with each
+# release's imageUrl) and takes the known colours from the two GW archives: the record holding the
+# releaseKey, else its relabel partner's. `layouts` says how each roster set's tile is drawn: `flat`,
+# `horizontal` and `vertical` for the pictures, `svg` for the drawings of Dry and Spray. A set with
+# no layout is not read. A set fills `hex` only when its calibration group passes `gate` (median and
+# p90 dE00 over the releases that already hold a known colour, at least minN of them) and the
+# release has no known colour of its own. `calibrateWith` names a set's group, and every FLAT set
+# calibrates against Base/Layer: one fit, shared by all five, over the two big opaque ranges drawn
+# from the same flat template. Tone Pro has no archive hexes, and Air and Technical (texture and
+# effect paints) are held to the same method check instead of passing or failing on their own
+# ranges' agreement; the report still shows each borrowing set's own agreement, as `own`, beside its
+# group's numbers. The svg sets need no line: they always calibrate together as ONE group, because
+# an svg tile states GW's fill exactly. Every tile is still measured and recorded (`sample`,
+# `gradient`), and data/review/swatches/<brand>-gw-tiles-calibration.yaml holds the numbers each run
+# decided on.
 #
 # MEASURED 2026-12-20 on the tiles saved from warhammer.com/app/resources/catalog/product/920x950/
 # on 2026-12-19 (all served at 1840x1900; the tile outline sits at image fractions (0.032, 0.031,
@@ -1063,12 +1008,11 @@ p3:
 #   Five stops reproduce the 49-point profiles within dE00 0.85 / 1.12 / 1.43 (Blood Angels Red,
 #   Baal Red, Nuln Oil).
 # Those four flat pairs alone are below minN; a full run calibrates on every release that holds a
-# reference hex. A flat core spreading more than `maxSpread` (default 6, see gw_tile.FLAT_MAX_SPREAD)
-# is refused and listed as unusable in the report -- metallic, texture and crackle tiles are -- so
-# raise it per chart only after looking at the contact sheet.
-# To reproduce: run the generator for the brand once its roster exists. Every run writes these
-# numbers, per release, into the calibration report, and each entry's sourceSha256 pins the bytes of
-# the tile it measured, so a later run can tell a re-encoded tile from the same one.
+# known colour. A flat core spreading more than 6 is refused and listed as unusable in the report --
+# metallic, texture and crackle tiles are.
+# Every run writes these numbers, per release, into the calibration report, and each entry's
+# sourceSha256 pins the bytes of the tile it measured, so a later run can tell a re-encoded tile from
+# the same one.
 # 0.5 rps is mfr-gw-webstore-paints' own spacing; GW serves these images to the bot UA, and its
 # robots.txt allows /app/resources/catalog/product/*.
 citadel-colour:
@@ -1076,7 +1020,6 @@ citadel-colour:
   charts:
     - id: gw-tiles
       type: gw-tiles
-      roster: data/paints/rosters/citadel-colour.yaml
       layouts:
         Base: flat
         Layer: flat
@@ -1099,7 +1042,6 @@ warhammer-colour:
   charts:
     - id: gw-tiles
       type: gw-tiles
-      roster: data/paints/rosters/warhammer-colour.yaml
       layouts:
         Base: flat
         Layer: flat
@@ -1224,14 +1166,12 @@ mission-models:
   charts:
     - id: shop-tiles
       type: item-image
-      useCatalogImages: true
       set: Mission Models
       rejectBackdrop: false
       skipCodes: [MMP-162, MMP-163, MMP-164, MMP-165, MMP-166]
       region: { x0: 0.1, y0: 0.1, x1: 0.9, y1: 0.9 }
     - id: shop-tiles-rc
       type: item-image
-      useCatalogImages: true
       set: Mission Models RC
       rejectBackdrop: false
       skipCodes: [MMRC-036, MMRC-037, MMRC-038, MMRC-039, MMRC-040]
@@ -1244,7 +1184,6 @@ andrea-color:
   charts:
     - id: pot-band
       type: item-image
-      useCatalogImages: true
       set: Andrea Color
       rejectBackdrop: false
       maxSpread: 120
@@ -1252,7 +1191,6 @@ andrea-color:
       region: { x0: 0.42, y0: 0.44, x1: 0.58, y1: 0.48 }
     - id: primer-bottle
       type: item-image
-      useCatalogImages: true
       set: Primer
       rejectBackdrop: false
       region: { x0: 0.42, y0: 0.38, x1: 0.58, y1: 0.42 }
@@ -1265,7 +1203,6 @@ mr-paint:
   charts:
     - id: card-clear
       type: item-image
-      useCatalogImages: true
       set: Clear
       rejectBackdrop: false
       maxSpread: 200
@@ -1273,15 +1210,15 @@ mr-paint:
       # The card of the soot is grey with two bands of the paint on it: overrides.yaml has its colour.
       skipCodes: [MRP-180]
     # MRP-295 is two bottles under one number, and its card shows both colours.
-    - { id: card-lacquer, type: item-image, useCatalogImages: true, set: Lacquer, rejectBackdrop: false, maxSpread: 255, skipCodes: [MRP-295],
+    - { id: card-lacquer, type: item-image, set: Lacquer, rejectBackdrop: false, maxSpread: 255, skipCodes: [MRP-295],
         region: { x0: 0.1, y0: 0.12, x1: 0.9, y1: 0.68 } }
-    - { id: card-aqua, type: item-image, useCatalogImages: true, set: Aqua Colors, rejectBackdrop: false, maxSpread: 255,
+    - { id: card-aqua, type: item-image, set: Aqua Colors, rejectBackdrop: false, maxSpread: 255,
         region: { x0: 0.1, y0: 0.12, x1: 0.9, y1: 0.68 } }
-    - { id: card-cars, type: item-image, useCatalogImages: true, set: Cars, rejectBackdrop: false, maxSpread: 255,
+    - { id: card-cars, type: item-image, set: Cars, rejectBackdrop: false, maxSpread: 255,
         region: { x0: 0.1, y0: 0.12, x1: 0.9, y1: 0.68 } }
-    - { id: card-primer, type: item-image, useCatalogImages: true, set: Fine Surface Primer, rejectBackdrop: false, maxSpread: 255,
+    - { id: card-primer, type: item-image, set: Fine Surface Primer, rejectBackdrop: false, maxSpread: 255,
         region: { x0: 0.1, y0: 0.12, x1: 0.9, y1: 0.68 } }
-    - { id: card-aqua-primer, type: item-image, useCatalogImages: true, set: Aqua Primer, rejectBackdrop: false, maxSpread: 255,
+    - { id: card-aqua-primer, type: item-image, set: Aqua Primer, rejectBackdrop: false, maxSpread: 255,
         region: { x0: 0.1, y0: 0.12, x1: 0.9, y1: 0.68 } }
 ttcombat:
   # Beside each pot stands a die in the paint's flat colour. The pot is no measure of it: its lower band is
@@ -1292,7 +1229,6 @@ ttcombat:
     - &die
       id: die-paints
       type: item-image
-      useCatalogImages: true
       set: Paints
       rejectBackdrop: false
       region: { x0: 0.80, y0: 0.53, x1: 0.87, y1: 0.63 }
@@ -1312,29 +1248,29 @@ revell:
   # colours of the community list agree within 4 of 255 (2026-12-24).
   rps: 1
   charts:
-    - { id: ball-email-gloss, type: item-image, useCatalogImages: true, set: Email Color - Gloss, rejectBackdrop: false,
+    - { id: ball-email-gloss, type: item-image, set: Email Color - Gloss, rejectBackdrop: false,
         region: { x0: 0.68, y0: 0.47, x1: 0.73, y1: 0.54 } }
-    - { id: ball-email-matt, type: item-image, useCatalogImages: true, set: Email Color - Matt, rejectBackdrop: false,
+    - { id: ball-email-matt, type: item-image, set: Email Color - Matt, rejectBackdrop: false,
         region: { x0: 0.70, y0: 0.48, x1: 0.80, y1: 0.60 } }
-    - { id: ball-email-metallic, type: item-image, useCatalogImages: true, set: Email Color - Metallic, rejectBackdrop: false,
+    - { id: ball-email-metallic, type: item-image, set: Email Color - Metallic, rejectBackdrop: false,
         region: { x0: 0.70, y0: 0.48, x1: 0.80, y1: 0.60 } }
-    - { id: ball-email-silk, type: item-image, useCatalogImages: true, set: Email Color - Silk, rejectBackdrop: false,
+    - { id: ball-email-silk, type: item-image, set: Email Color - Silk, rejectBackdrop: false,
         region: { x0: 0.70, y0: 0.48, x1: 0.80, y1: 0.60 } }
-    - { id: ball-aqua-gloss, type: item-image, useCatalogImages: true, set: Aqua Color - Gloss, rejectBackdrop: false,
+    - { id: ball-aqua-gloss, type: item-image, set: Aqua Color - Gloss, rejectBackdrop: false,
         region: { x0: 0.68, y0: 0.47, x1: 0.73, y1: 0.54 } }
-    - { id: ball-aqua-matt, type: item-image, useCatalogImages: true, set: Aqua Color - Matt, rejectBackdrop: false,
+    - { id: ball-aqua-matt, type: item-image, set: Aqua Color - Matt, rejectBackdrop: false,
         region: { x0: 0.70, y0: 0.48, x1: 0.80, y1: 0.60 } }
-    - { id: ball-aqua-metallic, type: item-image, useCatalogImages: true, set: Aqua Color - Metallic, rejectBackdrop: false,
+    - { id: ball-aqua-metallic, type: item-image, set: Aqua Color - Metallic, rejectBackdrop: false,
         region: { x0: 0.70, y0: 0.48, x1: 0.80, y1: 0.60 } }
-    - { id: ball-aqua-silk, type: item-image, useCatalogImages: true, set: Aqua Color - Silk, rejectBackdrop: false,
+    - { id: ball-aqua-silk, type: item-image, set: Aqua Color - Silk, rejectBackdrop: false,
         region: { x0: 0.70, y0: 0.48, x1: 0.80, y1: 0.60 } }
-    - { id: cloud-gloss, type: item-image, useCatalogImages: true, set: Spray Color - Gloss, rejectBackdrop: false,
+    - { id: cloud-gloss, type: item-image, set: Spray Color - Gloss, rejectBackdrop: false,
         region: { x0: 0.45, y0: 0.40, x1: 0.55, y1: 0.55 } }
-    - { id: cloud-matt, type: item-image, useCatalogImages: true, set: Spray Color - Matt, rejectBackdrop: false,
+    - { id: cloud-matt, type: item-image, set: Spray Color - Matt, rejectBackdrop: false,
         region: { x0: 0.45, y0: 0.40, x1: 0.55, y1: 0.55 } }
-    - { id: cloud-metallic, type: item-image, useCatalogImages: true, set: Spray Color - Metallic, rejectBackdrop: false,
+    - { id: cloud-metallic, type: item-image, set: Spray Color - Metallic, rejectBackdrop: false,
         region: { x0: 0.45, y0: 0.40, x1: 0.55, y1: 0.55 } }
-    - { id: cloud-silk, type: item-image, useCatalogImages: true, set: Spray Color - Silk, rejectBackdrop: false,
+    - { id: cloud-silk, type: item-image, set: Spray Color - Silk, rejectBackdrop: false,
         region: { x0: 0.45, y0: 0.40, x1: 0.55, y1: 0.55 } }
 
 italeri:
@@ -1355,13 +1291,13 @@ secret-weapon-miniatures:
   charts:
     # A tile of one flat colour, some with the paint's name across the middle. Two rusts run into a second
     # colour towards the bottom right, and are read before that.
-    - { id: tile-mech, type: item-image, useCatalogImages: true, set: Mech Acrylics, rejectBackdrop: false,
+    - { id: tile-mech, type: item-image, set: Mech Acrylics, rejectBackdrop: false,
         region: { x0: 0.05, y0: 0.05, x1: 0.35, y1: 0.20 } }
-    - { id: tile-weathering, type: item-image, useCatalogImages: true, set: Weathering Acrylics, rejectBackdrop: false,
+    - { id: tile-weathering, type: item-image, set: Weathering Acrylics, rejectBackdrop: false,
         region: { x0: 0.05, y0: 0.05, x1: 0.35, y1: 0.20 } }
-    - { id: tile-washes, type: item-image, useCatalogImages: true, set: Washes, rejectBackdrop: false,
+    - { id: tile-washes, type: item-image, set: Washes, rejectBackdrop: false,
         region: { x0: 0.05, y0: 0.05, x1: 0.35, y1: 0.20 } }
     # A photograph of a heap of the pigment, whose grains are lighter and darker. Two heaps lie higher, above
     # a second photograph.
-    - { id: heap, type: item-image, useCatalogImages: true, set: Weathering Pigments, rejectBackdrop: false, maxSpread: 200,
+    - { id: heap, type: item-image, set: Weathering Pigments, rejectBackdrop: false, maxSpread: 200,
         region: { x0: 0.42, y0: 0.33, x1: 0.58, y1: 0.43 } }

@@ -1,7 +1,7 @@
 id: mfr-mr-hobby
 kind: manufacturer
-# Feeds the PAINT catalog: gen_paint_harvest.py projects these observations onto
-# data/paints/. Without this the product resolver publishes every paint a second time.
+# Feeds the PAINT catalog: `warhub paints` reads these rows. Without this line `warhub products` would
+# publish every paint a second time, as a product.
 catalog: paints
 strategy: mr-hobby
 baseUrl: https://www.mr-hobby.com
@@ -13,7 +13,7 @@ scope:
   # thinner and finish products only, matching data/paints scope. Detail pages here are
   # SERIES-level (one page covers e.g. all of Mr.COLOR C1~C189) or single products; the site
   # publishes no per-colour pages, no JAN/EAN and no hex chips anywhere (live-probed
-  # 2026-07-24, EN+JA) -- the harvest bridge expands range skus against the existing catalog.
+  # 2026-07-24, EN+JA) -- `warhub paints` only reads from them which codes are the maker's own.
   categories:
     - id: 1
       label: Mr. COLOR # 41 series/products across 3 pages (2026-07-24)
@@ -36,8 +36,8 @@ politeness:
   # Crawl-delay) and the canonical bot UA is served byte-identical HTML to a browser UA
   # (both live-verified 2026-07-24; CloudFront-fronted, no bot wall, Laravel session cookies
   # set but never required) -- so no uaProfile/ignoreRobots overrides are needed here.
-  # Full snapshot footprint: ~11 listing pages + ~130 series-detail pages at 0.5 rps -> ~5
-  # minutes, and details are fetched ONCE (cursor-cached; one-off snapshot model, see
+  # A full reading is ~11 listing pages + ~130 series-detail pages at 0.5 rps -> ~5
+  # minutes, and each detail page is read ONCE and then remembered in the source's cursor.yaml (see
   # docs/research/2026-07-23-paint-manufacturer-harvest-design.md).
   rps: 0.5
 contract:
@@ -50,6 +50,6 @@ contract:
     sku: 0.9
 # NO crossoverToProducts, deliberately. Measured 2026-08-05 over all 134 observations: 11 title
 # hits exist, but this source is SERIES-level -- one observation covers a whole range and its
-# `sku` is the range STRING the site prints ("C1~C189", "WC01-08,14-18"), not a product identity
-# (see the strategy docstring and bridge_mrhobby's expansion). Crossing a range row would mint a
+# `sku` is the range STRING the site prints ("C1~C189", "WC01-08,14-18"), not a product identity,
+  # and one row may stand for many paints. Crossing a range row would mint a
 # product for something that is not one item, so there is nothing here to cross.

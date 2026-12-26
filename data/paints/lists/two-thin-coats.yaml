@@ -2,10 +2,11 @@
 # in 2025 and its product guide does not list yet. The maker sells them as a set and announces the
 # single bottles for later, so no code or barcode of one is known.
 #
-# Read by bridge_twothincoats in tools/acquisition/scripts/gen_paint_harvest.py, which makes each an
-# addition. Colours are not here: they are sampled from the same chart
-# (data/paints/swatch-sources.yaml). When the guide lists these paints, delete this file.
+# Read by `warhub paints`, which adds each to the brand. Colours are not here: they are sampled from
+# the same chart (data/paints/swatch-sources.yaml). When the guide lists these paints, delete this
+# file.
 two-thin-coats:
+  source: two-thin-coats-chart
   lists:
     - title: 'Dark Arts by Two Thin Coats Paints: swatch chart'
       url: https://transatlantisgames.com/wp-content/uploads/2025/09/Dark-Arts-Swatch-v2.png

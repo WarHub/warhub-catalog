@@ -1,0 +1,51 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+name: Army Painter
+maker: army-painter
+boxesOf: [warlord-games]
+arcturus: Army_Painter
+finish: Matte
+ranges:
+  D&D Nolzur's Marvelous Pigments: {type: Standard, volumeMl: 12, container: dropper}
+  D&D Undead Set: {type: Standard, volumeMl: 12, container: dropper}
+  D&D Underdark Set: {type: Standard, volumeMl: 12, container: dropper}
+  John Blanche Masterclass: {type: Standard, volumeMl: 18, container: dropper}
+  Skin Tones Paint Set: {type: Standard, volumeMl: 18, container: dropper}
+  Warpaints: {type: Standard, volumeMl: 18, container: dropper}
+  Warpaints Fanatic: {type: Standard, volumeMl: 18, container: dropper}
+  Warpaints Historical: {type: Standard, volumeMl: 18, container: dropper}
+  Warpaints Air: {type: Air, volumeMl: 18, container: dropper}
+  Speedpaint Set: {type: Contrast, volumeMl: 18, container: dropper, hasMetallics: true}
+  Speedpaint Set 2.0: {type: Contrast, volumeMl: 18, container: dropper, hasMetallics: true}
+  Metallic Colours Paint Set: {type: Metallic, volumeMl: 18, container: dropper}
+  D&D Nolzur's Marvelous Pigments Primer: {type: Primer, role: primer, volumeMl: 12, container: dropper}
+  GameMaster: {type: Spray, role: primer, volumeMl: 300, container: spray}
+  Warpaints Primer: {type: Spray, role: primer, volumeMl: 400, container: spray}
+  D&D Nolzur's Marvelous Pigments Wash: {type: Wash, volumeMl: 12, container: dropper}
+  Quickshade Dip: {type: Wash, volumeMl: 250, container: tin, finish: Gloss}
+  Quickshade Washes Set: {type: Wash, volumeMl: 18, container: dropper}
+  Skin Tones Paint Set - Washes: {type: Wash, volumeMl: 18, container: dropper}
+  Warpaints Fanatic Wash: {type: Wash, volumeMl: 18, container: dropper}
+  Warpaints Tone: {type: Wash, volumeMl: 18, container: dropper}
+  Warpaints Wash: {type: Wash, volumeMl: 18, container: dropper}
+names:
+- {type: Wash, range: John Blanche Masterclass, name: '^(Warm Skin Shade|Grimdark Shadow|Voodoo Shade|Pine Hollow Shade|Nightroot Shade|Grove Hollow Shade|Vineroot Shade)$'}
+- {type: Contrast, range: John Blanche Masterclass, name: '^(Bloodmoon Red|Turnbull Turquoise)$'}
+- {type: Technical, range: John Blanche Masterclass, name: '^Grim Rust$'}
+- {type: Wash, range: Warpaints Historical, name: '^(Black Tone|Brown Tone|Military Shade|Warm Skin Tone|Soft Tone)$'}
+- {type: Technical, range: Warpaints Historical, name: '^Rust$'}
+harvest:
+  ranges: # the shelf is what the title says before the name
+  - {set: Warpaints Fanatic, shelves: [warpaints fanatic, warpaints fanatic effects, warpaints fanatic metallic]}
+  - {set: Warpaints Fanatic Wash, shelves: [warpaints fanatic wash]}
+  - {set: Warpaints Air, shelves: [warpaints air, warpaints air metallics, warpaints air fluorescent]}
+  - {set: Speedpaint Set 2.0, shelves: [speedpaint]}
+  - {set: Warpaints Primer, shelves: [colour primer]}
+  - {set: John Blanche Masterclass, shelves: [john blanche masterclass]}
+  - {set: Warpaints Historical, shelves: [historical]}
+  - {set: Quickshade Dip, shelves: [quickshade dip]}
+  - {set: GameMaster, shelves: [gamemaster, gamemaster terrain primer]}
+  paints: # titles that name no range
+    WP2000P: {set: Speedpaint Set 2.0}
+    WP2090P: {set: Speedpaint Set 2.0}
+    AW2001P: {set: Warpaints Air}
+    AW2002P: {set: Warpaints Air}

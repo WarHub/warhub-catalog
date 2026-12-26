@@ -1,8 +1,8 @@
 id: mfr-humbrol
 kind: manufacturer
 makes: [hornby-hobbies]
-# Feeds the PAINT catalog: gen_paint_harvest.py projects these observations onto
-# data/paints/. Without this the product resolver publishes every paint a second time.
+# Feeds the PAINT catalog: `warhub paints` reads these rows. Without this line `warhub products` would
+# publish every paint a second time, as a product.
 catalog: paints
 strategy: sitemap-sd-paints
 baseUrl: https://uk.humbrol.com
@@ -19,8 +19,8 @@ politeness:
   rps: 0.5
   timeoutSeconds: 60
 contract:
-  # 515 product pages on 2026-12-23. Rows exist for pages that were read, so run this source without a
-  # small budget, like the other makers' paint shops.
+  # 515 product pages on 2026-12-23. A product has a row only once its page has been read, so run this source
+  # without a small `--budget`.
   minCount: 437
   requiredFieldRates:
     name: 1.0
@@ -33,13 +33,12 @@ crossoverToProducts:
     90xx after DB or AB a set of paints with brushes. The order matters: the trees and the grass share
     the letter R, and the brushes and the tools share AG. What `noneOf` keeps out reaches neither
     catalog: the shop's own bundles, which are several products at one price.
-    Re-derive with `crossover.matches` over data/evidence/products/mfr-humbrol/observations.jsonl.
   category: paint-set
   anyOf:
     - codeMatches: '^(DB|AB)9\d{3}$'
     # Six powders in one box, and six pens.
     - codeMatches: '^AV0(02[01]|100)$'
-    # A pack of brushes has no role (categories.yaml), a brush has.
+    # A pack of brushes has no role (taxonomy/categories.yaml), a brush has.
     - codeMatches: '^AG4([012]50|30[456])$'
       category: hobby-auxiliary
     - codeMatches: '^AG4\d{3}$'

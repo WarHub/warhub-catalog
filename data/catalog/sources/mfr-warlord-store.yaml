@@ -9,14 +9,14 @@ makerByVendor:
   ITALERI: warlord-games
 scope:
   currency: gbp
+# 2000 pages at two seconds each and the listing fit into the two hours of a job; 3000 did not.
+schedule: {group: A1, budget: 2000}
 politeness:
   rps: 0.5
-budget:
-  pagesPerRun: 400
 contract:
   # Evidence-based floor (~85% of observed): live probe 2026-07-13 found 4024 products with
   # vendor "Warlord Games" exactly (4140 counting co-brand variants) out of 5842 store-wide.
-  # Contracts are drop detectors, not aspirations -- controller decision, task-6-report.md.
+  # 0.85 * 4140 = 3519.
   minCount: 3500
   maxDropPct: 30
   requiredFieldRates:

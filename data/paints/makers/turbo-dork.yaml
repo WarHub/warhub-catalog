@@ -1,0 +1,14 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+name: Turbo Dork
+maker: turbo-dork
+boxesOf: [turbo-dork]
+arcturus: TurboDork
+finish: Matte
+ranges:
+  Turbo Dork: {type: Metallic, volumeMl: 22, container: dropper}
+harvest:
+  ranges:
+  - {set: Turbo Dork, shelves: [Metallic], type: Metallic, metallic: true}
+  - {set: Turbo Dork, shelves: [TurboShift, ZeniShift], type: Colorshift, metallic: true}
+  - {set: Turbo Dork}
+  codes: {5085781246_1: TDK011246_1} # the first digits of a barcode, where the other sizes have TDK01

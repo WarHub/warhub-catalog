@@ -1,12 +1,13 @@
 # Hand-read from the maker's own catalogue: the ranges its shop has never shown our reader, and which old
 # acrylic each 3rd Gen colour took over from. AK's other paints are read from its shop.
 #
-# Read by bridge_ak in tools/acquisition/scripts/gen_paint_harvest.py. `ranges` are paints to add, by
-# code. `replaces` maps a 3rd Gen code to what the catalogue's equivalence tables print beside it under
-# "AK old reference" (the AFV, Figure and Aircraft series; the Generic range has no such column). The old
-# paint is marked discontinued and superseded by the new one. Six of the codes are in no list of AK's
-# paints the archive has, and the catalogue does not name them, so they are only reported.
+# Read by `warhub paints`. `ranges` are paints to add, by code. `replaces` maps a 3rd Gen code to
+# what the catalogue's equivalence tables print beside it under "AK old reference" (the AFV, Figure
+# and Aircraft series; the Generic range has no such column). The old paint is marked discontinued
+# and superseded by the new one. Six of the codes are in no list of AK's paints the archive has, and
+# the catalogue does not name them, so they are only reported.
 ak-interactive:
+  source: ak-catalogue
   lists:
     - title: 'AK Interactive Catalogue 2026'
       url: https://ak-masters.com/app/pdf/AK_Catalogue2026.pdf

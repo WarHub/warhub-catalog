@@ -1,0 +1,94 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+name: Green Stuff World
+maker: green-stuff-world
+boxesOf: [green-stuff-world]
+arcturus: GreenStuffWorld
+finish: Matte
+ranges:
+  Acrylic Colors: {type: Standard, volumeMl: 17, container: dropper}
+  Blackest Black: {type: Standard, volumeMl: 17, container: dropper}
+  Fluorescent: {type: Standard, volumeMl: 17, container: dropper}
+  Opaque Colors: {type: Standard, volumeMl: 17, container: dropper}
+  Flexible: {type: Standard, volumeMl: 240, container: bottle}
+  Airbrush Fluor: {type: Air, volumeMl: 17, container: dropper}
+  Airbrush Paints: {type: Air, volumeMl: 17, container: dropper}
+  Chameleon Colorshift Metallic: {type: Colorshift, volumeMl: 17, container: dropper}
+  Chameleon Spray: {type: Colorshift, volumeMl: 400, container: spray}
+  Dipping Inks: {type: Contrast, volumeMl: 17, container: dropper}
+  Dry Brush: {type: Dry, volumeMl: 17, container: dropper}
+  Acrylic Inks: {type: Ink, volumeMl: 30, container: dropper}
+  Intensity Ink: {type: Ink, volumeMl: 17, container: dropper}
+  Candy Ink Metallic: {type: Metallic, volumeMl: 17, container: dropper}
+  Chrome: {type: Metallic, volumeMl: 17, container: dropper}
+  Metallic Colors: {type: Metallic, volumeMl: 17, container: dropper}
+  Chrome Spray: {type: Metallic, volumeMl: 400, container: spray}
+  Gloss Surface: {type: Primer, role: primer, volumeMl: 17, container: dropper}
+  Matt Surface: {type: Primer, role: primer, volumeMl: 17, container: dropper}
+  Primer: {type: Primer, role: primer, volumeMl: 17, container: dropper}
+  Spray Primer: {type: Spray, role: primer, volumeMl: 400, container: spray}
+  Auxiliary: {type: Technical, role: medium, volumeMl: 17, container: dropper}
+  Black Steel Pigments: {type: Technical, role: pigment, volumeMl: 17, container: dropper}
+  Fluor Pigments: {type: Technical, role: pigment, volumeMl: 17, container: dropper}
+  Glow Pigments: {type: Technical, role: pigment, volumeMl: 17, container: dropper}
+  Natural Earth Pigments: {type: Technical, role: pigment, volumeMl: 17, container: dropper}
+  Pure Metal Pigments: {type: Technical, role: pigment, volumeMl: 17, container: dropper}
+  Crackle Paint: {type: Technical, role: texture, volumeMl: 17, container: dropper}
+  Ground Textures: {type: Technical, role: texture, volumeMl: 17, container: dropper}
+  Martian Textures: {type: Technical, role: texture, volumeMl: 17, container: dropper}
+  Mud Textures: {type: Technical, role: texture, volumeMl: 17, container: dropper}
+  Rust Textures: {type: Technical, role: texture, volumeMl: 17, container: dropper}
+  Snow Textures: {type: Technical, role: texture, volumeMl: 17, container: dropper}
+  Splash Gel: {type: Technical, role: texture, volumeMl: 17, container: dropper}
+  Splash Mud Textures: {type: Technical, role: texture, volumeMl: 17, container: dropper}
+  Effects: {type: Technical, volumeMl: 17, container: dropper}
+  Liquid Pigments: {type: Technical, volumeMl: 17, container: dropper}
+  Slime Effects: {type: Technical, volumeMl: 17, container: dropper}
+  Water Soluble Patina: {type: Technical, volumeMl: 17, container: dropper}
+  Spray Varnish: {type: Varnish, role: varnish, volumeMl: 17, container: dropper}
+  Varnish: {type: Varnish, role: varnish, volumeMl: 17, container: dropper}
+  Panel Liner: {type: Wash, volumeMl: 17, container: dropper}
+  Wash Ink: {type: Wash, volumeMl: 17, container: dropper}
+harvest:
+  ranges:
+  - {set: Airbrush Paints, shelves: [airbrush-paint], volumeMl: 17}
+  - {set: Airbrush Fluor, shelves: [fluorescent-acrylic-paints], titles: '^fluorescent airbrush paint\b', volumeMl: 17}
+  - {set: Opaque Colors, shelves: [opaque-colors], volumeMl: 17}
+  - {set: Slime Effects, shelves: [effect-paints], titles: ' 10 ?ml$', volumeMl: 10, container: jar}
+  - {set: Effects, shelves: [electrically-conductive-paint], volumeMl: 15}
+  - {set: Panel Liner, shelves: [panel-liner], volumeMl: 40, container: jar}
+  - {set: Water Soluble Patina, shelves: [water-soluble-patinas], volumeMl: 60}
+  - {set: Crackle Paint, shelves: [crackle-paint], volumeMl: 60}
+  - {set: Black Steel Pigments, shelves: [weathering-powder-pigments], titles: 'pigment black steel$', volumeMl: 30, container: jar}
+  - {set: Natural Earth Pigments, shelves: [weathering-powder-pigments], volumeMl: 30, container: jar}
+  - {set: Fluor Pigments, shelves: [fluor-pigment], volumeMl: 30, container: jar}
+  - {set: Glow Pigments, shelves: [glow-in-the-dark-pigment], volumeMl: 30, container: jar}
+  - {set: Pure Metal Pigments, shelves: [metallic-pigments], volumeMl: 30, container: jar}
+  - {set: Ground Textures, shelves: [earth-textures, sand-textures, asphalt-textures], volumeMl: 30, container: jar}
+  - {set: Mud Textures, shelves: [mud-textures], volumeMl: 30, container: jar}
+  - {set: Splash Mud Textures, shelves: [splash-mud-textures], volumeMl: 30, container: jar}
+  - {set: Rust Textures, shelves: [rust-textures], volumeMl: 30, container: jar}
+  - {set: Snow Textures, shelves: [snow-textures], volumeMl: 30, container: jar}
+  - {set: Martian Textures, shelves: [martian-earth-textures], volumeMl: 30, container: jar}
+  - {set: Splash Gel, shelves: [flaming-textures, water-gel], volumeMl: 30, container: jar}
+  - {set: Spray Varnish, shelves: [hobby-paint-spray, protective-varnish-spray], volumeMl: 400, container: spray}
+  - {set: Auxiliary, shelves: [acrylic-medium], volumeMl: 17}
+  - {set: Auxiliary, shelves: [pigment-fixer], volumeMl: 30, container: jar}
+  - {set: Auxiliary, shelves: [paint-remover], volumeMl: 240}
+  - {set: Acrylic Colors, shelves: [acrylic-paints]}
+  - {set: Dipping Inks, shelves: [dipping-inks], volumeMl: 60}
+  - {set: Metallic Colors, shelves: [metallic-acrylic-paints]}
+  - {set: Chameleon Colorshift Metallic, shelves: [chameleon-acrylic-paints]}
+  - {set: Acrylic Inks, shelves: [acrylic-inks], titles: '^intensity ink\b', volumeMl: 17}
+  - {set: Acrylic Inks, shelves: [acrylic-inks], volumeMl: 30}
+  - {set: Fluorescent, shelves: [fluorescent-acrylic-paints]}
+  - {set: Dry Brush, shelves: [dry-brush-paints], container: jar}
+  - {set: Flexible, shelves: [flexible-paints]}
+  - {set: Liquid Pigments, shelves: [liquid-pigments]}
+  - {set: Chrome, shelves: [chrome-paints]}
+  - {set: Effects, shelves: [effect-paints]}
+  - {set: Varnish, shelves: [varnishes]}
+  - {set: Primer, shelves: [acrylic-primers]}
+  - {set: Spray Primer, shelves: [colour-primers-spray], container: spray}
+  - {set: Chameleon Spray, shelves: [colorshift-chameleon-spray], container: spray}
+  - {set: Chrome Spray, shelves: [chrome-spray-paint], container: spray}
+  - {set: Blackest Black, shelves: [blackest-black-paint]}

@@ -1,0 +1,79 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+name: AK Interactive
+maker: ak-interactive
+boxesOf: [ak-interactive, warlord-games]
+arcturus: AK
+finish: Matte
+ranges:
+  Abteilung 502 Oils: {type: Standard, typeIsFixed: true, volumeMl: 17, container: dropper}
+  AFV: {type: Standard, volumeMl: 17, container: dropper}
+  AK Gouache: {type: Standard, volumeMl: 17, container: dropper}
+  Artistic Dense Acrylic: {type: Standard, volumeMl: 17, container: dropper}
+  Dual Exo: {type: Standard, volumeMl: 17, container: dropper, finish: Satin}
+  Dual Exo Scenery: {type: Standard, volumeMl: 17, container: dropper}
+  Figures: {type: Standard, volumeMl: 17, container: dropper}
+  General: {type: Standard, volumeMl: 17, container: dropper}
+  Naval: {type: Standard, volumeMl: 17, container: dropper}
+  AFV (3rd Gen): {type: Standard, volumeMl: 18, container: dropper}
+  Color Punch (3rd Gen): {type: Standard, volumeMl: 18, container: dropper}
+  Figures (3rd Gen): {type: Standard, volumeMl: 18, container: dropper}
+  Intense (3rd Gen): {type: Standard, volumeMl: 18, container: dropper}
+  Pastel (3rd Gen): {type: Standard, volumeMl: 18, container: dropper}
+  Standard (3rd Gen): {type: Standard, volumeMl: 18, container: dropper}
+  Auxiliary (3rd Gen): {type: Standard, role: medium, volumeMl: 18, container: dropper}
+  Air: {type: Air, volumeMl: 17, container: dropper}
+  Air (3rd Gen): {type: Air, volumeMl: 18, container: dropper}
+  Quick Gen: {type: Contrast, volumeMl: 18, container: dropper, hasMetallics: true}
+  Ink (3rd Gen): {type: Ink, volumeMl: 18, container: dropper}
+  Inks: {type: Ink, volumeMl: 17, container: dropper}
+  Metallic (3rd Gen): {type: Metallic, volumeMl: 18, container: dropper}
+  Super Chrome: {type: Metallic, volumeMl: 17, container: dropper}
+  True Metal: {type: Metallic, volumeMl: 17, container: dropper}
+  Xtreme Metal: {type: Metallic, volumeMl: 30, container: dropper}
+  Primer (3rd Gen): {type: Primer, role: primer, volumeMl: 18, container: dropper}
+  Spray: {type: Spray, volumeMl: 17, container: dropper}
+  Abteilung 502 Pigments: {type: Technical, role: pigment, volumeMl: 17, container: dropper}
+  Pigments: {type: Technical, role: pigment, volumeMl: 17, container: dropper}
+  Auxiliary Products: {type: Technical, role: medium, volumeMl: 17, container: dropper}
+  Pastes & Textures: {type: Technical, role: texture, container: jar}
+  Wargame Terrains: {type: Technical, role: texture, volumeMl: 17, container: dropper}
+  Weathering Effects: {type: Technical, volumeMl: 35, container: jar}
+  Acrylic Wash: {type: Wash, volumeMl: 17, container: dropper}
+names:
+- {role: varnish, range: Auxiliary Products, name: '\bvarnish\b|\bgauzy agent\b|^precision antishine$'}
+- {role: medium, range: Pastes & Textures, name: '^Natural Leaves & Plants Neutral Protection$'}
+- {role: primer, range: Spray, name: '\bprimer\b|^(Cold Blood Turquoise|Cyborg Skin|Golden Armor|Green Flesh|Purple Heart|Space Robots Brown|Vampire Red)$'}
+- {role: primer, range: Xtreme Metal, name: '\bprimer\b'}
+harvest:
+  ranges: # a shelf in capitals is what the title says behind its last dash
+  - {set: Abteilung 502 Oils, codes: 'AKABT\d{3}', shelves: [b2b-oils-single], container: tube, volumeMl: 20}
+  - {set: Abteilung 502 Pigments, codes: 'ABTPF?\d{3}', shelves: [abteilung502], container: jar, volumeMl: 20}
+  - {set: Artistic Dense Acrylic, codes: 'AKAD0\d{2}', shelves: [acrylic-dense-paint], container: tube, volumeMl: 20}
+  - {set: AK Gouache, codes: 'AKG\d{2}', shelves: [ak-gouaches], container: tube, volumeMl: 20}
+  - {set: Dual Exo Scenery, codes: 'AK15\d{2}', shelves: [b2b-dual-exo-single], titles: '^DUAL EXO SCENERY'}
+  - {set: Dual Exo, codes: 'AK15\d{2}', shelves: [b2b-dual-exo-single], titles: '^DUAL EXO'}
+  - {set: Spray, codes: 'AK10\d{2}', shelves: [b2b-sprays], container: spray}
+  - {set: Quick Gen, codes: 'AK1708\d', shelves: [acrylics-basic-auxiliary]}
+  - {set: Standard (3rd Gen), codes: 'AK\d{3,5}', shelves: [STANDARD]}
+  - {set: Metallic (3rd Gen), codes: 'AK\d{3,5}', shelves: [METALLIC]}
+  - {set: Intense (3rd Gen), codes: 'AK\d{3,5}', shelves: [INTENSE]}
+  - {set: Pastel (3rd Gen), codes: 'AK\d{3,5}', shelves: [PASTEL]}
+  - {set: Ink (3rd Gen), codes: 'AK112\d*', shelves: [INK]}
+  - {set: Inks, codes: 'AK\d{3,5}', shelves: [INK]}
+  - {set: Quick Gen, codes: 'AK\d{3,5}', shelves: [QUICK GEN COLOR]}
+  - {set: Color Punch (3rd Gen), codes: 'AK\d{3,5}', shelves: [COLOR PUNCH]}
+  - {set: Acrylic Wash, codes: 'AK\d{3,5}', shelves: [acrylic-wash]}
+  - {set: Xtreme Metal, codes: 'AK\d{3,5}', shelves: [xtreme-metal-paints]}
+  - {set: Weathering Effects, codes: 'AK\d{3,5}', shelves: [paints-weathering-single]}
+  - {set: Standard (3rd Gen), codes: 'AK\d{3,5}', shelves: [3rd-acrylics], titles: '^(?!.*(\s[-–]|[-–]\s))|EFECTO ESCARCHA$'}
+  paints:
+    AK065: {name: Light Brown For Desert Yellow (afrika Korps Filter)}
+    AK262: {name: Red Brown Filter (filter For Wood)}
+    AKAD051: {container: bottle}
+    AKAD052: {container: bottle}
+  words: [NCC]
+  misspelt: {30ML: 30ml, 100ML: 100ml}
+  barcodes:
+    ofProducts: true
+    begin: '843(?:5568|6535|6564)'
+    article: '(?:AKI-)?(AK(?!I-).+|ABT.+)'

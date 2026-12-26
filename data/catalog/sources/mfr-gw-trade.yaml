@@ -3,12 +3,10 @@ kind: manufacturer
 strategy: gw-trade-sheets
 baseUrl: https://trade.games-workshop.com
 scope:
-  # Trade sheets carry no vendor column (same as mfr-gw-algolia / arc-gw-webstore), so the
-  # manufacturer is pinned here and resolved through Taxonomy.manufacturer_for_vendor. Must be the
-  # vendor NAME string, not the taxonomy slug -- manufacturer_for_vendor looks up name/vendorNames.
+  # The sheets name no maker. This has to be one of GW's names in taxonomy/manufacturers.yaml, not its slug.
   manufacturer: Games Workshop
-  # The public REST nonce is scraped from this page on every run (it rotates). It is not a
-  # credential: the media API serves the same data with no cookie and no session.
+  # Every visitor's page has a token for the list of documents, and it changes, so each run reads this page
+  # first. The token is no secret: the list is the same without cookie and session.
   resourcesPath: /resources/
   # Asset visibility is country-scoped and the slices genuinely differ (totals 5,109-5,927 across
   # the 43 ids). 220 = United Kingdom, the reference slice: it carries the InsertDelete register
@@ -17,36 +15,36 @@ scope:
   # country NAME returns total_items:0 with HTTP 200, which is what made a previous probe conclude
   # the endpoint was behind a login (docs/research/2026-07-22-gw-trade-barcode-retrieval.md SS1).
   countries: [220, 156, 157, 164]
-  # Every spreadsheet in the listing is downloaded and judged by its sheet headers
-  # (`_SHEET_KINDS` in gw_trade_sheets.py), never by its name or title: GW's names drift
+  # Every spreadsheet in the list is read and judged by the columns of its sheets
+  # (src/Acquire/GamesWorkshop/SheetKind.cs), never by its name or title: GW's names drift
   # (`InsertDelete` became `Insert_Delete_`, the China slice re-uploads English files under
-  # Chinese titles), and the old allow-list missed each change without a sound. The run's
-  # inventory.yaml sidecar lists every spreadsheet, each sheet's kind and state, and the header of
-  # every sheet nothing reads (the planograms, the packaging list).
+  # Chinese titles), and a list of names once missed each change without a sound. What a run made of each file
+  # and sheet is in data/evidence/products/mfr-gw-trade/inventory.yaml, with the header of every sheet that
+  # nothing reads (the planograms, the packaging list).
   #
-  # What is published from those files is decided in gw_trade_sheets.py (module docstring): retail
-  # prices only -- UK RRP to priceGbp, EU RRP to priceEur, AUD / NZD / CHF / CNY retail (the China
-  # Order Form's `RRP` included) to the `rrp` hint -- and no dealer or wholesale price in any field,
-  # hint or snapshot column; rows dated after the run wait for a later run; and an undated code no
-  # other GW source attests (the T150 planogram's hidden `Retail` sheet, the packaging list) is not
-  # published until a dated GW row or the storefront attests it.
+  # What of those files is published: retail prices only -- UK RRP to priceGbp, EU RRP to priceEur,
+  # AUD / NZD / CHF / CNY retail (the China Order Form's `RRP` included) to the `rrp` hint -- and no
+  # dealer or wholesale price in any field, hint or snapshot column; rows dated after the run wait
+  # for a later run; and an undated code no other GW source attests (the T150 planogram's hidden
+  # `Retail` sheet, the packaging list) is not published until a dated GW row or the storefront
+  # attests it.
   #
   # The China Order Form (weekly) is still the richest file -- barcode + SS Code + a 202-entry
   # `Category (ENG)` taxonomy captured as the `tradeCategory` hint.
+# Its reader takes no budget: every workbook has to be read, or the rows of the others would look withdrawn.
+schedule: {group: G, weeklyOnly: true}
 politeness:
   # 8s between requests. GW's edge 429s under sustained load AND -- the reason this is so low --
-  # degrades the media API to an empty-assets HTTP 200 rather than a 429, which silently truncates
-  # a paginator that reads len(assets). The strategy treats that as a retryable throttle, but the
+  # answers the list of documents with an empty page and HTTP 200 instead of a 429, which would cut the list
+  # short without a sound. A run that sees such a page ends as throttled and changes nothing, but the
   # cheapest fix is simply not to provoke it. Measured safe at this spacing over 258 requests.
   rps: 0.125
   # Workbooks run to ~500KB and the host is slow under load; 30s (the client default) is tight.
   timeoutSeconds: 60
 contract:
-  # Evidence-based floor from the live 2026-07-22 harvest: the four selected families yield 6,469
-  # distinct product-code -> EAN pairs, of which the InsertDelete register alone supplies the bulk.
-  # Floored well below that: a single-family fetch failure (one 404'd workbook after a GW re-upload)
-  # must degrade the run, not fail it outright, and the register is cumulative so the count only
-  # ever grows.
+  # Four kinds of workbook gave 6,469 pairs of code and barcode on 2026-07-22, most of them from the
+  # InsertDelete register. The floor is well below that: one workbook that cannot be fetched (a 404 after GW
+  # uploaded it anew) must cost its rows and not the run, and the register only ever grows.
   minCount: 4000
   maxDropPct: 30
   requiredFieldRates:
@@ -54,7 +52,7 @@ contract:
     # barcode -- rows missing either are skipped before emission, never emitted with a null. These
     # are therefore 1.0 by construction, and a drop below it means the sheet schema changed. The
     # records minted for retired codes (`lineageDerived`) may lack a barcode, because the register
-    # does not always give the old one; the runner leaves them out of these rates.
+    # does not always give the old one; they do not count in these rates.
     name: 1.0
     sku: 1.0
     ean: 1.0

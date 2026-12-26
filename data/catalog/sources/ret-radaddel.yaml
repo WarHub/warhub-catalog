@@ -4,35 +4,23 @@ strategy: shopify
 baseUrl: https://radaddel.de
 scope:
   currency: eur
+# 2500 pages take 85 minutes, so it has a job of its own.
+schedule: {group: D1, budget: 1000, weeklyBudget: 2500}
 politeness:
   # Unchanged. Live probe 2026-08-18: 80/80 detail fetches returned 200 at this rate, while a
   # ~2.5 rps sample of 400 handles drew a 39.5% error rate. Do not raise it.
   rps: 0.5
 contract:
-  # PORTED SHAPE, matching every other `strategy: shopify` descriptor in this repo
-  # (mfr-steamforged, mfr-warmachine, mfr-warlord-store, mfr-wyrd-store, ret-goblingaming,
-  # ret-tistaminis -- all six gate name+sku, none gates ean).
+  # NO `ean` RATE. The rates are taken of all rows, and the list alone gives a row to every product; the
+  # barcodes come from the products' own pages, of which a run reads no more than its budget. So a rate of
+  # barcodes would measure the budget and not whether they are still found: on 2026-08-18, with a budget of
+  # 200, all but one of the 200 pages had one (99.5%), and 199 of 7,691 rows are 0.026. And as a run below a
+  # rate keeps nothing, those 199 would be lost and the next run would read the same 200 pages. The barcodes
+  # are remembered in the source's cursor.yaml and grow in number from run to run.
   #
-  # WHY `ean: 0.5` DID NOT SURVIVE THE PORT, and why this is not a floor being lowered to go
-  # green. Under sitemap-structured-data the budget rations ENUMERATION, so `result.observations`
-  # was the set of pages actually fetched this run and an ean fill-rate over it measured exactly
-  # what the old comment claimed: whether extraction still works. Under shopify the budget rations
-  # only the per-handle DETAIL fetch; enumeration is full on every run (runner.py:84-97 states
-  # this as the assumption that makes the unconditional minCount check safe), so
-  # `result.observations` is the whole attributed population and an ean rate over it measures
-  # budget/population, not extraction health. Measured live 2026-08-18 at --budget 200:
-  # 199 barcodes off 200 detail fetches (99.5% -- extraction is fine) against 7,691 observations
-  # = 0.026, so the old gate fails at 4 every night and, because contract checks run before
-  # cursor_store.save, the 199 confirmed eans are never persisted: every run re-slices the same
-  # head and fails identically. It cannot converge. Gating the bulk fields instead is what makes
-  # the accumulate-over-nights mechanism work -- verified: exit 0, cursor holds 199 eans.
-  #
-  # minCount RAISED FROM 0, not lowered. The old 0 was correct for a strategy whose enumeration
-  # was itself budgeted ("partial by design"); shopify enumerates fully every run, so a floor is
-  # meaningful here and its absence would leave an enumeration collapse silent. Evidence-based at
-  # ~85% of observed, the convention used by the sibling descriptors: live run 2026-08-18 saw
-  # 11,733 products store-wide, 7,691 attributed to tracked manufacturers (4,042 dropped as
-  # unknown vendor). 0.85 * 7,691 = 6,537.
+  # The list is read whole in every run, so a least count makes sense here. About 85% of what there was:
+  # the run of 2026-08-18 saw 11,733 products, 7,691 of them by makers we know (4,042 of vendors we
+  # do not). 0.85 * 7,691 = 6,537.
   minCount: 6537
   maxDropPct: 30
   requiredFieldRates:
@@ -40,19 +28,19 @@ contract:
     name: 1.0
     sku: 0.8
 
-# THIS STORE'S ARTICLE NUMBER IS ITS LISTING ID -- see SourceDescriptor.skuIsListingId.
+# THIS STORE'S ARTICLE NUMBER IS THE NUMBER OF ITS LISTING, not a code of the maker's.
 #
-# WHY IT IS SET HERE AND NOWHERE ELSE. This source changed strategy on 2026-08-21
-# (`sitemap-structured-data` -> `shopify`, the port the `contract` block above documents), and the
-# key shape changed with it: 4,095 observations are still keyed `ret-radaddel:/<path>` from the
-# old extractor, 7,709 are keyed `ret-radaddel:<handle>` from the new one. Nothing prunes the old
-# generation, so 3,820 listings are in the ledger twice.
+# WHY IT IS SET HERE AND NOWHERE ELSE. Until 2026-08-21 the shop's pages were read one by one, since then its
+# list is, and the keys of the rows changed with that: 4,095 rows are still keyed
+# `ret-radaddel:/<path>`, 7,709 are keyed `ret-radaddel:<handle>`. No row is ever thrown away, so 3,820
+# listings are in the evidence twice.
 #
 # The two generations differ in exactly the way that matters here: the old one carries a barcode on
-# 3,614 of 4,095 rows, the new one on 1,959 of 7,709, because `shopify` budgets the per-handle
-# detail fetch and accumulates barcodes over nights. So the newer copy of a listing is typically
-# anchorless -- no code (this store's sku is a 6-digit house number) and no barcode -- and it founds
-# an entity of its own under a slug of the German shop title.
+# 3,614 of 4,095 rows, the new one on 1,959 of 7,709 (2026-08-26), because a run reads the barcodes of only
+# some products and gathers them over the nights. So the newer copy of a listing often has neither a code
+# (this store's sku is a 6-digit house number) nor a barcode. This setting makes the two one listing by their
+# number; without it the newer one would become a product of its own, named after the German shop
+# title.
 #
 # THE FLAG ALSO KEEPS THE HOUSE NUMBER FROM BEING READ AS A PRODUCT CODE. It matched no maker's
 # codePattern until the store's Corvus Belli shelf was first harvested on 2026-12-16; that maker's
@@ -60,11 +48,10 @@ contract:
 #
 # WHAT SAYS THE TWO GENERATIONS ARE THE SAME LISTING. Measured 2026-08-26 over the committed
 # evidence: 3,819 sku groups, and of the 638 where BOTH generations carry a barcode, 638 agree and
-# 0 disagree. No group disagrees on the manufacturer either. That is the bijection this flag
-# asserts, and `join.py` re-checks it per group on every run rather than trusting this comment.
+# 0 disagree. No group disagrees on the manufacturer either.
 skuIsListingId: true
 
-# ...AND THE MANUFACTURER'S ARTICLE NUMBER IS IN ITS TAGS -- see SourceDescriptor.codeFromHint.
+# ...AND THE MANUFACTURER'S ARTICLE NUMBER IS IN ITS TAGS.
 #
 # The house number is a fact about the FIELD, not about the store: radaddel puts the real number in
 # its tag
@@ -72,18 +59,18 @@ skuIsListingId: true
 # `99120108120`; `0-2-needle-nozzle-0-2-top-line` has sku `135142` and tags
 # `[AK-Airbrush, AK-Interactive, AK9600-02]`.
 #
-# MEASURED 2026-09-01 over the 11,804 attributed rows: 4,376 carry exactly one tag that normalizes
-# under that row's own manufacturer -- 1,897 games-workshop, 1,405 ak-interactive, 788 vallejo,
+# MEASURED 2026-09-01 over the 11,804 rows: 4,376 carry exactly one tag that is a code of that row's own
+# maker (its `codePattern`) -- 1,897 games-workshop, 1,405 ak-interactive, 788 vallejo,
 # 172 monument-hobbies, 47 cmon, 35 mantic-games, 21 warlord-games, 11 atomic-mass-games. A
-# further 948 warlord rows match two or more tags and are left alone by the uniqueness rule.
+# further 948 warlord rows match two or more tags and are left alone, because nothing says which is right.
 #
 # THE CONTROL IS THE 1,779 THAT ALREADY LANDED IN THE PRODUCT THEIR TAG NAMES, joined by barcode or
 # by name: where the code can be checked independently, it is right. The other 1,253 rows are in a
 # SECOND record for a product that already exists -- `vallejo/model-air-097-medium-gunship-gray`
 # beside `vallejo/71097`, `ak-interactive/acrylic-thinner` beside `ak-interactive/AK712` -- because
-# a row with no code and no barcode founds an entity under a slug of this shop's German title.
-# 24 of the 1,253 carry a barcode that disagrees with the target's; those surface as conflicts
-# rather than being merged silently, which is the join's existing behaviour and the right one.
+# a row with no code and no barcode becomes a product named after this shop's German title.
+# 24 of the 1,253 have a barcode that is not that of the product; a tag is a weaker sign than a barcode, so
+# those do not join by it.
 codeFromHint: tags
 # ...AND IN THE NAME OF ITS PICTURE, which most listings have and which names one product only.
 codeFromImageName: true

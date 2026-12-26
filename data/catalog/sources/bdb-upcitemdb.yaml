@@ -4,17 +4,15 @@ strategy: barcode-db
 baseUrl: https://api.upcitemdb.com
 scope:
   db: upcitemdb
+# The free access allows about 100 requests a day.
+schedule: {group: F, maxBudget: 80, weeklyOnly: true}
 politeness:
   rps: 0.5
-budget:
-  # Free trial quota is ~100 requests/day (probe-verified 2026-07-12, see
-  # docs/research/2026-07-12-source-probe-retailers-barcodedb.md). This field is documentation
-  # only -- barcode_db.py never reads descriptor.budget; the actual per-run cap is
-  # context.budget (the acquire CLI's --budget flag), exactly like every other strategy.
-  requestsPerRun: 80
+# A run is given 80 requests: the free trial allows about 100 a day (tried on 2026-07-12, see
+# docs/research/2026-07-12-source-probe-retailers-barcodedb.md).
 contract:
-  # Corroboration-only source: an empty result on any given run (e.g. no provisional entities
-  # left to query, or a quota-exhausted day) is not a failure signal.
+  # It is only asked about barcodes that a single source states. A run without an answer, because no such
+  # barcode is left or the day's requests are used up, is no failure.
   minCount: 0
   requiredFieldRates: {}
 # Titles are copied from sellers, who say that the article is new.

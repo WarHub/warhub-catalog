@@ -1,0 +1,82 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+name: Vallejo
+maker: vallejo
+boxesOf: [vallejo]
+arcturus: Vallejo
+barcodeBlock: '8429551'
+finish: Matte
+ranges:
+  Arte Deco: {type: Standard, volumeMl: 60, container: dropper}
+  Arte Deco Colores Fluoresecents: {type: Standard}
+  Auxiliaries: {type: Standard}
+  WizKids Premium Paints: {type: Standard}
+  Game Color: {type: Standard, volumeMl: 18, container: dropper}
+  Mecha Color: {type: Standard, volumeMl: 18, container: dropper}
+  Model Color: {type: Standard, volumeMl: 18, container: dropper}
+  Squidmar Color: {type: Standard, volumeMl: 18, container: dropper}
+  Nocturna Models: {type: Standard, volumeMl: 17, container: dropper}
+  Panzer Aces: {type: Standard, volumeMl: 17, container: dropper}
+  Game Air: {type: Air, volumeMl: 17, container: dropper}
+  Model Air: {type: Air, volumeMl: 18, container: dropper}
+  Premium Airbrush Color: {type: Air, volumeMl: 60, container: bottle}
+  The Shifters: {type: Colorshift}
+  Xpress Color: {type: Contrast, volumeMl: 18, container: dropper}
+  Xpress Color Intense: {type: Contrast, volumeMl: 18, container: dropper}
+  Liquid Gold: {type: Metallic, volumeMl: 35, container: jar}
+  Metal Color: {type: Metallic, volumeMl: 32, container: dropper}
+  True Metallic Metal: {type: Metallic, volumeMl: 18, container: dropper, finish: Satin}
+  Surface Primer: {type: Primer, role: primer, volumeMl: 18, container: dropper}
+  Hobby Paint: {type: Spray, volumeMl: 400, container: spray}
+  Diorama FX: {type: Technical, role: texture}
+  Game Color Special FX: {type: Technical, volumeMl: 18, container: dropper}
+  Pigment FX: {type: Technical, role: pigment, volumeMl: 35, container: jar}
+  Weathering FX: {type: Technical, volumeMl: 40, container: jar}
+  Game Color Wash: {type: Wash, volumeMl: 18, container: dropper}
+  Wash FX: {type: Wash, volumeMl: 35, container: dropper}
+names:
+- {role: primer, code: '^7[034]\.6[0-9][0-9]\Z'}
+- {role: basing, range: Diorama FX, name: '\d(\.\d+)?\s*-\s*\d(\.\d+)?\s*mm$'}
+- {role: colour, range: Game Color Special FX, name: '^Moss and Lichen$'}
+- {role: texture, range: Weathering FX, name: '\b(mud|snow|grass|moss|texture)\b'}
+harvest:
+  ranges:
+  - {set: Squidmar Color, shelves: [squidmar-color]}
+  - {set: True Metallic Metal, shelves: [true-metallic-metal, true-metallic-metal-en]}
+  - {set: Game Air, shelves: [game-air, game-air-en]}
+  - {set: Model Air, shelves: [model-air, model-air-en]}
+  - {set: Model Color, shelves: [model-color, model-color-en]}
+  - {set: Game Color, shelves: [game-color, game-color-en]}
+  - {set: Xpress Color, shelves: [xpress-color, xpress-color-en]}
+  - {set: Mecha Color, shelves: [mecha-color, mecha-color-en]}
+  - {set: Metal Color, shelves: [metal-color, metal-color-en]}
+  - {set: Liquid Gold, shelves: [liquid-metal, liquid-metal-en]}
+  - {set: Premium Airbrush Color, shelves: [premium-color, premium-color-en]}
+  - {set: Auxiliaries, shelves: [auxiliary-products-hobby], codes: '7(0\.[45]|1\.26|2\.65|3\.21)\d+', container: dropper, volumeMl: 18}
+  - {set: Auxiliaries, shelves: [auxiliary-products-hobby], codes: '28\.53[012]', container: spray, volumeMl: 400}
+  - {set: Auxiliaries, shelves: [auxiliary-products-hobby], codes: '26\.(190|270)', container: tube}
+  - {set: Auxiliaries, shelves: [auxiliary-products-hobby], codes: '26\.233', container: jar, volumeMl: 35}
+  - {set: Auxiliaries, shelves: [auxiliary-products-hobby], codes: '26\.[238]\d\d|28\.(100|18[056]|491|53[56]|560|588|59[3489]|890|900)|71\.099', container: jar}
+  - {set: Auxiliaries, shelves: [auxiliary-products-hobby], container: bottle}
+  - {set: Hobby Paint, shelves: [hobby-paint]}
+  - {set: Surface Primer, shelves: [primers, primers-en]}
+  - {set: Weathering FX, shelves: [weathering-fx, weathering-fx-en]}
+  - {set: Wash FX, shelves: [wash-fx, wash-fx-en]}
+  - {set: Pigment FX, shelves: [pigment-fx, pigment-fx-en]}
+  - {set: Diorama FX, shelves: [diorama-fx, diorama-fx-en], codes: '26\.23[01]', container: bottle, volumeMl: 200}
+  - {set: Diorama FX, shelves: [diorama-fx, diorama-fx-en], codes: '26\.[238]\d\d', container: jar, volumeMl: 200}
+  - {set: Diorama FX, shelves: [diorama-fx, diorama-fx-en], container: bottle, volumeMl: 200}
+  paints: # the shop has its auxiliaries on no shelf of their own
+    '27.650': {name: Gloss Polyurethane Varnish 200 ml, set: Auxiliaries}
+    '27.651': {name: Matt Polyurethane Varnish 200 ml, set: Auxiliaries}
+    '27.652': {name: Satin Polyurethane Varnish 200 ml, set: Auxiliaries}
+    '27.653': {name: Ultra Matt Polyurethane Varnish 200 ml, set: Auxiliaries}
+    '28.100': {name: White Gesso, set: Auxiliaries}
+    '28.550': {name: Satin Removable Acrylic Varnish 500 ml, set: Auxiliaries}
+    '71.161': {name: Airbrush Thinner 200 ml, set: Auxiliaries}
+    '71.199': {name: Airbrush Cleaner 200 ml, set: Auxiliaries}
+    '71.361': {name: Airbrush Thinner 60 ml, set: Auxiliaries}
+    '71.562': {name: Airbrush Flow Improver 200 ml, set: Auxiliaries}
+    '72.650': {name: Gloss Polyurethane Varnish, set: Auxiliaries}
+    '72.651': {name: Matt Polyurethane Varnish, set: Auxiliaries}
+    '72.652': {name: Satin Polyurethane Varnish, set: Auxiliaries}
+    '73.596': {name: Glaze Medium 60 ml, set: Auxiliaries}

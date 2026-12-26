@@ -1,0 +1,28 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+name: Italeri
+maker: italeri
+boxesOf: [italeri]
+ranges:
+  Acrylic Paint: {type: Standard, volumeMl: 20, container: bottle}
+  Model Wash: {type: Wash, volumeMl: 20, container: bottle}
+names:
+- {role: varnish, range: Acrylic Paint, name: ' Clear Acryl$'}
+harvest:
+  isOnlySource: true
+  ranges:
+  - {set: Acrylic Paint, shelves: [F], finish: Matte}
+  - {set: Acrylic Paint, shelves: [SG], finish: Satin}
+  - {set: Acrylic Paint, shelves: [G], finish: Gloss}
+  - {set: Acrylic Paint, shelves: [MF, MG], metallic: true}
+  - {set: Acrylic Paint, codes: '\d{4}AP'}
+  paints: # misprinted on the page
+    4640AP: {name: Marrone Mimetico 1}
+    4714AP: {name: Insignia Red}
+    4721AP: {name: Insignia Yellow}
+    4812AP: {name: US Army / Marines Gulf Armor Sand}
+    4842AP: {name: Olive Drab ANA 613}
+    4846AP: {name: Dark Earth ANA 617}
+    4853AP: {name: Grey Green RLM 66}
+    4856AP: {name: Sky Type S}
+    4860AP: {name: Sandgelb RAL 1002}
+    5049AP: {name: Thinner for Brush Colors}

@@ -2,12 +2,12 @@
 # from 10 ml glass jars to dropper bottles. AK's shop lists no page of the range (its category does not
 # answer), so this is the only maker's list there is.
 #
-# Read by bridge_akrealcolor in tools/acquisition/scripts/gen_paint_harvest.py. Every paint here
-# becomes an addition. `previous` is the code the catalogue's conversion chart prints for the jar the
-# bottle replaces ("New format, same formula"): the harvest marks that paint superseded by this one.
-# The catalogue says the range "consists of 180 colors", so every paint of the ranges under `withdrawn`
-# is discontinued, the ones without a successor too. Colours are not here: they are sampled from the
-# same pages (data/paints/swatch-sources.yaml), and barcodes come from the product catalog.
+# Read by `warhub paints`. Every paint here is added to the brand. `previous` is the code the
+# catalogue's conversion chart prints for the jar the bottle replaces ("New format, same formula"):
+# that paint is marked superseded by this one. The catalogue says the range "consists of 180 colors",
+# so every paint of the ranges under `withdrawn` is discontinued, the ones without a successor too.
+# Colours are not here: they are sampled from the same pages (data/paints/swatch-sources.yaml), and
+# barcodes come from the product catalog.
 #
 # AK prints its ranges as Standard, Civil and Military. "(Dropper)" is ours: without it the new
 # Standard range would carry the name of the old one.
@@ -15,6 +15,7 @@
 # To update: open the newest catalogue from https://ak-masters.com, add what is new, and never take a
 # paint out because a newer catalogue dropped it.
 ak-real-color:
+  source: ak-catalogue
   lists:
     - title: 'AK Interactive Catalogue 2026'
       url: https://ak-masters.com/app/pdf/AK_Catalogue2026.pdf

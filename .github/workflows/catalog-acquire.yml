@@ -1,135 +1,44 @@
 name: Nightly Acquisition
 
-# Harvests live product data from manufacturer/retailer sources into the evidence ledger
-# (data/evidence/), resolves it into the canonical catalog (data/catalog/), and opens/updates a
-# sticky PR. Merging that PR triggers catalog-publish.yml.
+# Reads the shops and makers' sites, builds the product catalog from what they say, and puts the result into one pull
+# request, catalog/acquisition. Every run rebuilds that branch from main. The pull request merges by itself when the
+# run was green from end to end, and starts catalog-publish.yml.
 #
-# Source roster (only these have descriptors today; ret-miniaturicum -- site 520s -- and
-# mfr-cmon -- Cloudflare-blocked, Plan-5 alternative pending -- are deferred and deliberately
-# absent):
-#   group A1: mfr-warlord-store                                       (budget 2000 nightly)
-#   group A2: mfr-steamforged, mfr-wyrd-store, mfr-warmachine,
-#             mfr-ttcombat, mfr-elriks                                (budget 1000 nightly)
-#   group B:  mfr-gw-algolia, mfr-manticgames, mfr-para-bellum,
-#             mfr-corvus-belli, mfr-colour-forge, mfr-italeri,
-#             mfr-gamersgrass, mfr-microart, mfr-atomicmass           (budget 3000)
-#   group C:  ret-goblingaming, ret-tistaminis                        (budget 1500 nightly)
-#   group D1: ret-radaddel                                            (budget 1000 nightly,
-#                                                                       2500 weekly override)
-#   group D2: ret-sceneryworkshop, ret-gamenerdz                      (budget 1000 nightly,
-#                                                                       2500 weekly override)
-#   group E:  arc-goblingaming, arc-gw-webstore -- WEEKLY ONLY        (budget 500 each; same
-#             host, web.archive.org -- naturally sequential+paced within one job since `acquire`
-#             already loops sources one at a time in-process, never in parallel)
-#   group F:  bdb-upcitemdb (budget 80), bdb-goupc (budget 50) -- WEEKLY ONLY, always these
-#             explicit per-source budgets, never the global `budget` dispatch override --
-#             upcitemdb's trial quota is ~100 requests/day and must never be blown by an
-#             unrelated global override.
-#   group G:  mfr-gw-trade -- WEEKLY ONLY, UNCAPPED (empty budget). The GW trade sheets are a
-#             cumulative register, not a paginated store: the strategy's `budget` slices the
-#             WORKBOOK list (`workbooks[:budget]`), and cutting it could drop the flagship
-#             InsertDelete file, so it must never be budgeted. Enforced by `neverBudget: true` in
-#             the matrix, not by prose: until that flag existed the `budget` dispatch input reached
-#             this group like any other, and because gw_trade_sheets.py:829 slices on
-#             `is not None`, a dispatch of `budget: 0` swept ZERO workbooks and still exited 0. A full sweep is ~36 workbooks at
-#             the descriptor's rps 0.125 (~35 min) -- its own group so that pacing runs in
-#             parallel with the others and keeps its own 120-min timeout.
-#   group H:  mfr-gw-webstore-paints -- WEEKLY ONLY, budget 120, fixed (`neverBudget: true`). The
-#             roster of GW's storefront paints is one Algolia request and always runs in full;
-#             the budget caps only the `_next/data` detail queue, whose records are 417-456 KB
-#             each. The arithmetic is at the group's matrix entry.
-#   group I:  mfr-northstar, mfr-artizan, mfr-copplestone, mfr-crusader -- WEEKLY ONLY. Four small shops
-#             on one server, read one after the other. A run reads every shelf, whatever the budget.
+# Which source is in which group, with which budget, stands in data/catalog/sources/<id>.yaml (`schedule`).
 #
-# The integrate job turns the two GW sources (G and H), and the barcodes the shops state for GW's
-# paints, into data/paints/rosters/ with gen_gw_paint_roster.py, after the evidence merge and carry-over, so the sticky PR carries the
-# rosters beside the evidence they were generated from. That is the only part of data/paints this
-# workflow writes: the brand files are paint-catalog-update.yml's, which reads the rosters.
-#
-# GitHub-runner IPs are heavily throttled by Shopify/Cloudflare (observed first real nightly run,
-# 29229516710): the pre-split group A and group C both hit the 120-minute timeout; group B took
-# ~90 min. Splitting A into A1/A2 and lowering C's budget reduces load, but the underlying reality
-# doesn't go away -- a throttled job is a DEGRADED run, not a broken one. Every source's cursor
-# persists in data/evidence/products/<source>/cursor.yaml, so forward progress accrues and
-# converges to full coverage across multiple nights.
-#
-# Two degradation modes are handled distinctly -- the goal is that a throttled night never paints
-# the job red (which hides genuine failures) yet never silently loses work:
-#   1. A source whose enumeration is 429'd (or Cloudflare-403'd) mid-run, after PoliteClient has
-#      waited as long as the site asked (up to 2 minutes per answer and 15 minutes per source --
-#      see client.py), no longer FAILS the run. `acquire` records it as `rate-limited` in the health
-#      report, or as `blocked` when the site served an anti-bot challenge page, with the date it was
-#      last read, and exits 3 (DEGRADED) when those are the ONLY failures; the "Run acquire" step
-#      below treats exit 3 as success + a ::warning:: annotation. A GENUINE failure (contract
-#      violation, parse error, unexpected exception) still exits 4 and fails the job loudly, even
-#      when a rate-limit is also present -- a real fault always wins. (Exit-code contract lives in
-#      cli.py's _run_acquire.)
-#   2. A per-group startup stagger (matrix.startupDelay; see the "Stagger group start" step) keeps
-#      the groups from opening connections to the shared hosts at the same instant -- every group's
-#      job starts together (one scheduled workflow) from GitHub's shared Azure egress range, and
-#      that synchronized burst is itself part of what earns the 429s. The heaviest group (A1) waits
-#      0s to keep its full timeout budget; the others are spaced ~1 min apart.
-#   3. A run stops by itself after 100 minutes (`--time-limit`): it asks for no more pages, saves what
-#      it has read, and leaves the rest of its queue to the next run. A source's evidence and cursor
-#      are written when that source is done, so a job cancelled at timeout-minutes loses the night of
-#      the source it was reading (group A1 on 2026-07-16). A source whose listing the time did not
-#      reach is recorded as `out-of-time` and counts as degraded.
-#
-# Weekly deep-sweep mode: the Saturday-02:00-UTC schedule (or workflow_dispatch mode=weekly) adds
-# groups E, F, G, H and I above and raises the D groups' budget to 2500 (converges a ~14k-URL backlog
-# in ~3 weeks). Nightly runs (the Sun-Fri 04:00 UTC schedule, or workflow_dispatch mode=nightly/unset)
-# never include E, F, G, H or I. The nightly cron deliberately EXCLUDES Saturday: weekly mode already
-# runs every nightly group PLUS E-I, so a Saturday nightly run at 04:00 (2h after the 02:00 weekly run
-# starts) would gain nothing -- and integrate's create-pull-request step force-resets
-# catalog/acquisition from main + its own artifacts, so a same-day nightly run would silently
-# destroy that Saturday's archive/barcode-db evidence before the weekly PR could ever be reviewed
-# or merged. This is mode-gated within the SAME workflow/matrix rather than a separate
-# workflow file: GitHub Actions matrices can't be conditionally composed at the strategy level, so
-# every group is always listed in `strategy.matrix.include`, and weekly-only groups instead get
-# `run_sources` forced empty (same "ran=false" skip path already used for an empty dispatch
-# override) whenever the derived MODE isn't "weekly". LLM spend (classification) stays entirely
-# out of this workflow -- and out of every workflow. Classification waves are run by hand through
-# `tools/acquisition/scripts/classify_local.py` (see README, pipeline step 3), so no schedule can
-# start one.
-#
-# THE STICKY PR MERGES ITSELF WHEN A RUN ENDS FULLY GREEN, and in no other case. The integrate job
-# withdraws any pending auto-merge before it pushes. As its last step, it re-enables auto-merge
-# (squash) only when every step and every acquire group succeeded AND the pushed head was built on
-# main's current tip. GitHub then merges once the required checks (`CI gate`, `Data CI gate`) pass
-# on that head. This applies to this workflow's PR alone: paint-catalog-update.yml's PR and every
-# human PR are merged by the maintainer.
-
+# A run from any branch but main, or with `dry-run`, is a trial: it reads and builds, uploads what it would have
+# changed as an artifact, and pushes nothing.
 on:
   schedule:
-    # Sun-Fri only (day-of-week 0-5) -- Saturday is covered exclusively by the weekly schedule
-    # below; see the roster comment above for why a same-day nightly run would destroy the
-    # weekly run's evidence.
     - cron: '0 4 * * 0-5'
-    - cron: '0 2 * * 6'
+    - cron: '0 2 * * 6'   # weekly: also the slow groups. No nightly run that day, because it would rebuild the branch without them.
   workflow_dispatch:
     inputs:
+      mode:
+        description: 'weekly also reads the groups that are read once a week'
+        type: choice
+        options: [nightly, weekly]
+        default: nightly
       sources:
-        description: 'Space-separated source ids to run (overrides group defaults; empty = all groups)'
-        required: false
+        description: 'Read only these sources (ids separated by commas), whatever their schedule. Empty: all of the mode'
         type: string
       budget:
-        description: 'Override budget for every group (empty = per-group default; never applies to groups F, G or H, whose budgets are fixed -- see roster comment above)'
-        required: false
+        description: 'Detail pages per source, in place of the budget in its descriptor, but never more than its maxBudget'
         type: string
-      mode:
-        description: 'nightly (default) or weekly -- weekly adds the archive/barcode-db groups and raises the D groups'' budget; auto-selected on the Saturday 02:00 UTC schedule regardless of this input'
-        required: false
-        type: choice
-        options:
-          - nightly
-          - weekly
-        default: nightly
+      dry-run:
+        description: 'Trial: push nothing'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
+env:
+  TRIAL: ${{ github.ref != 'refs/heads/main' || inputs.dry-run == true }}
+  MODE: ${{ (github.event.schedule == '0 2 * * 6' || inputs.mode == 'weekly') && 'weekly' || 'nightly' }}
+
 concurrency:
-  group: catalog-acquire
+  group: catalog-acquire${{ (github.ref != 'refs/heads/main' || inputs.dry-run == true) && format('-trial-{0}', github.ref) || '' }}
   cancel-in-progress: false
 
 jobs:
@@ -140,1147 +49,135 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # startupDelay (seconds) de-synchronizes each group's first outbound connections -- see
-        # the "Stagger group start" step and the throttling note in this file's header. Heaviest
-        # group A1 waits 0 (keeps its full 120-min budget); the rest are spaced ~1 min apart.
-        include:
-          # A1 budget sized to finish inside timeout-minutes rather than lean on it: at rps 0.5
-          # (2s/request pacing -> ~1800 req/hr ceiling) budget 3000 + full enumeration did NOT
-          # finish in 120 min on 2026-07-16 (run cancelled at 2h, losing the night's cursor -- see
-          # header), implying real throughput <~1500/hr once latency + 429 backoffs stack. Budget
-          # 2000 detail fetches ~= 80 min, + ~1 min enumeration + setup/upload, leaving ample
-          # headroom under 120 min. Enumeration is always full and budget-independent, so every run
-          # still yields all ~4k observations (>= minCount 3500); the budget only rations per-handle
-          # barcode detail fetches, which converge across nights via the persistent cursor.
-          - group: A1
-            sources: mfr-warlord-store
-            budget: 2000
-            weeklyBudget: ''
-            weeklyOnly: false
-            neverBudget: false
-            startupDelay: 0
-          # mfr-warmachine (warmachine.gg) joins A2 rather than opening a group of its own: it is
-          # the other half of a store split, so it belongs beside the source it split FROM, and
-          # A2 got cheaper in the same change -- mfr-steamforged dropped from ~600 attributed
-          # products to 248 when Warmachine moved out. warmachine.gg is also a DIFFERENT host, so
-          # its requests don't compound the per-host throttling that forced the A1/A2 split.
-          # Worst case at rps 0.5 and this budget: steamforged ~4 min, wyrd ~24 min, warmachine
-          # ~20 min on its first (cold-cursor) run and far less after, ttcombat ~42 min at rps 0.4
-          # on a day its whole shop changed, elriks ~12 min at the same pace, together inside the 120-min
-          # timeout below. `--budget` applies per source, not per group (see the acquire step).
-          - group: A2
-            sources: mfr-steamforged mfr-wyrd-store mfr-warmachine mfr-ttcombat mfr-elriks
-            budget: 1000
-            weeklyBudget: ''
-            weeklyOnly: false
-            neverBudget: false
-            startupDelay: 60
-          - group: B
-            sources: mfr-gw-algolia mfr-manticgames mfr-para-bellum mfr-corvus-belli mfr-colour-forge mfr-italeri mfr-gamersgrass mfr-microart mfr-atomicmass
-            budget: 3000
-            weeklyBudget: ''
-            weeklyOnly: false
-            neverBudget: false
-            startupDelay: 120
-          - group: C
-            sources: ret-goblingaming ret-tistaminis
-            budget: 1500
-            weeklyBudget: ''
-            weeklyOnly: false
-            neverBudget: false
-            startupDelay: 180
-          # Two groups because the two do not fit in one job. A weekly run gives each a budget of
-          # 2500 detail fetches, ~85 min at rps 0.5, so one job finished only when radaddel was
-          # throttled on its first request: the weekly runs of 2026-11-28 and 2026-12-05, where it
-          # was not, were cancelled at 120 min and saved nothing for either. They are different
-          # hosts, so running at the same time adds no load to either.
-          - group: D1
-            sources: ret-radaddel
-            budget: 1000
-            weeklyBudget: 2500
-            weeklyOnly: false
-            neverBudget: false
-            startupDelay: 240
-          # ret-sceneryworkshop is about forty requests whatever the budget. It comes first, because the
-          # time a source leaves goes to the next one.
-          - group: D2
-            sources: ret-sceneryworkshop ret-gamenerdz
-            budget: 1000
-            weeklyBudget: 2500
-            weeklyOnly: false
-            neverBudget: false
-            startupDelay: 300
-          - group: E
-            sources: arc-goblingaming arc-gw-webstore
-            budget: 500
-            weeklyBudget: ''
-            weeklyOnly: true
-            neverBudget: false
-            startupDelay: 360
-          - group: F
-            sources: bdb-upcitemdb bdb-goupc
-            budget: 0
-            weeklyBudget: ''
-            weeklyOnly: true
-            neverBudget: true
-            startupDelay: 420
-          # Empty budget = UNCAPPED (see the roster comment): the trade register must sweep every
-          # workbook, never a `workbooks[:budget]` slice. The acquire step omits --budget when it's
-          # empty. Longest stagger (heaviest weekly-only source, own group).
-          - group: G
-            sources: mfr-gw-trade
-            budget: ''
-            weeklyBudget: ''
-            weeklyOnly: true
-            neverBudget: true
-            startupDelay: 480
-          # GW's storefront paint index (gw_webstore_paints.py). The roster is ONE Algolia request
-          # listing every paint, run in full whatever the budget (`budget: 0` would run it alone).
-          # `--budget` caps the `_next/data` detail queue: new listings first, then retries, then
-          # listings whose product code or tile changed since their detail was fetched (the
-          # descriptor's `detailRefresh: code`). A detail is 417-456 KB, and at the descriptor's
-          # rps 0.5 each costs at least the 2 s pacing interval.
-          #
-          # 120 A WEEK. The cold queue of 477 listings (2026-12-19) drains in ceil(477 / 120) = 4
-          # weekly runs (120 + 120 + 120 + 117), each about 50-55 MB and 4 min of pacing, where one
-          # unbudgeted run would fetch ~200 MB at once. After that a week's queue is that week's
-          # new listings, re-codes and re-tiles, plus the retries (a parse miss up to
-          # DETAIL_MISS_CAP = 3 runs, a failed refresh up to REFRESH_MISS_CAP = 3), which stays far
-          # below 120; the rest is headroom, so even a re-code of every listing refreshes within 4
-          # weeks. Fixed (`neverBudget`): the dispatch override is sized for paginated stores, and
-          # here it would send hundreds of these fetches to GW in one run. Its own group, so the
-          # pacing does not lengthen another group's job.
-          - group: H
-            sources: mfr-gw-webstore-paints
-            budget: 120
-            weeklyBudget: ''
-            weeklyOnly: true
-            neverBudget: true
-            startupDelay: 540
-          # ~430 requests for North Star's shop at rps 0.5, ~15 min, and fewer for each of the others.
-          - group: I
-            sources: mfr-northstar mfr-artizan mfr-copplestone mfr-crusader
-            budget: 1000
-            weeklyBudget: ''
-            weeklyOnly: true
-            neverBudget: false
-            startupDelay: 600
-    defaults:
-      run:
-        working-directory: tools/acquisition
+        # `manual` holds the sources without a schedule; it reads only what `sources` names.
+        group: [A1, A2, B, C, D1, D2, E, F, G, H, I, manual]
     steps:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
+      - uses: $/.github/actions/warhub
 
-      - uses: astral-sh/setup-uv@v10.4.2
+      # The groups share GitHub's addresses, and several shops share a platform that counts requests per address.
+      - name: Wait for this group's turn
+        run: sleep ${{ strategy.job-index }}m
 
-      - run: uv sync --locked
-
-      # Inputs (github.event.inputs.*) are routed through env: rather than interpolated directly
-      # into the script body -- GitHub substitutes ${{ }} textually before bash ever parses the
-      # script, so free-text workflow_dispatch input belongs in an env var, not inline.
-      - name: Plan sources + budget for this group
-        id: plan
+      # 3: done, but a site throttled or blocked us, or time ran out. What was read is good; the next run goes on.
+      - name: Read the sources
         env:
-          GROUP: ${{ matrix.group }}
-          GROUP_SOURCES: ${{ matrix.sources }}
-          GROUP_BUDGET: ${{ matrix.budget }}
-          GROUP_WEEKLY_BUDGET: ${{ matrix.weeklyBudget }}
-          GROUP_WEEKLY_ONLY: ${{ matrix.weeklyOnly }}
-          GROUP_NEVER_BUDGET: ${{ matrix.neverBudget }}
-          EVENT_NAME: ${{ github.event_name }}
-          SCHEDULE_EXPR: ${{ github.event.schedule }}
-          DISPATCH_MODE: ${{ github.event.inputs.mode }}
-          OVERRIDE_SOURCES: ${{ github.event.inputs.sources }}
-          OVERRIDE_BUDGET: ${{ github.event.inputs.budget }}
+          SOURCES: ${{ inputs.sources }}
+          BUDGET: ${{ inputs.budget }}
         run: |
-          # MODE: weekly if the Saturday-02:00-UTC cron fired, or workflow_dispatch explicitly
-          # asked for it; nightly otherwise. Weekly-only groups (E-I) are skipped below by
-          # forcing run_sources empty -- the SAME "ran=false" path already used when a dispatch
-          # `sources` override selects nothing from this group -- rather than a separate branch,
-          # so every downstream step's existing `if: steps.plan.outputs.ran == 'true'` guard just
-          # works unchanged.
-          if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ "$DISPATCH_MODE" = "weekly" ]; then
-            MODE="weekly"
-          elif [ "$SCHEDULE_EXPR" = "0 2 * * 6" ]; then
-            MODE="weekly"
-          else
-            MODE="nightly"
-          fi
-          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+          warhub acquire --group ${{ matrix.group }} --mode "$MODE" --time-limit 100 --artifact out \
+            ${SOURCES:+--only "$SOURCES"} ${BUDGET:+--budget "$BUDGET"} || [ $? -eq 3 ]
 
-          if [ "$GROUP_WEEKLY_ONLY" = "true" ] && [ "$MODE" != "weekly" ]; then
-            echo "run_sources=" >> "$GITHUB_OUTPUT"
-            echo "budget=" >> "$GITHUB_OUTPUT"
-            echo "ran=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::Group $GROUP: weekly-only group, MODE=$MODE; skipping."
-            exit 0
-          fi
-
-          if [ -n "$OVERRIDE_SOURCES" ]; then
-            RUN_SOURCES=""
-            for s in $OVERRIDE_SOURCES; do
-              for g in $GROUP_SOURCES; do
-                if [ "$s" = "$g" ]; then RUN_SOURCES="$RUN_SOURCES $s"; fi
-              done
-            done
-            RUN_SOURCES="$(echo "$RUN_SOURCES" | xargs)"
-          else
-            RUN_SOURCES="$GROUP_SOURCES"
-          fi
-
-          # A GROUP WITH A FIXED QUOTA IGNORES THE DISPATCH OVERRIDE. Each such group's limit is
-          # stated as an invariant at the top of this file -- group F because upcitemdb's trial quota
-          # is ~100 requests/day, group G because the trade register must sweep every workbook,
-          # group H because each GW detail record is 417-456 KB. F and G were previously enforced
-          # only by whoever typed the dispatch. F survived by accident:
-          # its branch of the acquire step hardcodes per-source budgets and never reads $BUDGET. G had
-          # nothing. `budget` reached mfr-gw-trade like any other group, and since the strategy slices
-          # `workbooks[:budget]` on `is not None` (gw_trade_sheets.py:829), a dispatch of `budget: 0`
-          # harvested ZERO workbooks and exited 0 -- a silent no-op run of the one source that must
-          # always sweep everything. The flag makes the roster comment enforceable instead of advisory.
-          if [ "$GROUP_NEVER_BUDGET" = "true" ]; then
-            BUDGET="$GROUP_BUDGET"
-            if [ -n "$OVERRIDE_BUDGET" ]; then
-              echo "::notice::Group $GROUP: ignoring the dispatch budget override ($OVERRIDE_BUDGET) -- this group's budget is fixed by its source quotas."
-            fi
-          elif [ -n "$OVERRIDE_BUDGET" ]; then
-            BUDGET="$OVERRIDE_BUDGET"
-          elif [ "$MODE" = "weekly" ] && [ -n "$GROUP_WEEKLY_BUDGET" ]; then
-            BUDGET="$GROUP_WEEKLY_BUDGET"
-          else
-            BUDGET="$GROUP_BUDGET"
-          fi
-
-          echo "run_sources=$RUN_SOURCES" >> "$GITHUB_OUTPUT"
-          echo "budget=$BUDGET" >> "$GITHUB_OUTPUT"
-          if [ -n "$RUN_SOURCES" ]; then
-            echo "ran=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "ran=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::Group $GROUP: no sources selected (sources override='$OVERRIDE_SOURCES'); skipping acquire."
-          fi
-
-      # De-synchronize the matrix groups' first outbound connections. Every group's job starts at
-      # the same instant (one scheduled workflow), so without this they all open connections to
-      # Shopify/Cloudflare simultaneously from GitHub's shared Azure egress range -- part of what
-      # gets these runner IPs 429'd. A short per-group stagger (matrix.startupDelay, ~1 min apart;
-      # heaviest group A1 = 0 so it keeps its full 120-min budget) spreads the initial load. `sleep
-      # 0` (group A1) is a harmless no-op. Cheap relative to timeout-minutes; the weekly-only
-      # groups wait longest.
-      - name: Stagger group start
-        if: steps.plan.outputs.ran == 'true'
-        run: sleep ${{ matrix.startupDelay }}
-
-      # Exit-code contract (defined in tools/acquisition/src/warhub_acquisition/cli.py::_run_acquire):
-      #   0 = every source ok; 4 = at least one GENUINE failure (contract violation / parse error /
-      #   unexpected exception); 3 = DEGRADED -- the only failures were upstream rate-limits (HTTP
-      #   429 / Cloudflare 403), challenge pages, or the time limit. Exit 4 is NOT swallowed: the step (and job) fails, so
-      #   a broken source is loud in the Checks tab. Exit 3 IS tolerated: the job stays green with a
-      #   ::warning:: annotation, because a throttled runner IP is an environment condition, not a
-      #   code/data fault -- the rate-limited source kept its cursor and retries next run, and
-      #   painting the job red would only hide real failures. The integrate job below runs
-      #   regardless (needs: + if: always()), so a partial/degraded harvest never blocks integration
-      #   of the sources that did succeed.
-      - name: Run acquire
-        id: acquire
-        if: steps.plan.outputs.ran == 'true'
-        env:
-          RUN_SOURCES: ${{ steps.plan.outputs.run_sources }}
-          BUDGET: ${{ steps.plan.outputs.budget }}
-          GROUP: ${{ matrix.group }}
-        run: |
-          if [ "$GROUP" = "F" ]; then
-            # Group F (barcode-db) needs distinct, always-explicit per-source budgets --
-            # upcitemdb=80, go-upc=50 -- because `acquire --budget N` applies N to every source in
-            # a single invocation (AcquireContext.budget is one shared value), not divided across
-            # sources. $BUDGET (steps.plan.outputs.budget) is deliberately ignored here -- see the
-            # roster comment at the top of this file.
-            worst=0
-            for entry in "bdb-upcitemdb:80" "bdb-goupc:50"; do
-              src="${entry%%:*}"
-              bud="${entry##*:}"
-              case " $RUN_SOURCES " in
-                *" $src "*)
-                  set +e
-                  uv run warhub-data acquire --data ../../data --source "$src" \
-                    --budget "$bud" \
-                    --run-date "$(date -u +%F)"
-                  sub=$?
-                  set -e
-                  # Exit 3 = DEGRADED: tolerate + annotate, don't fail. Any other non-zero code fails
-                  # the job once the group's last source has run, and stays the code it was.
-                  if [ "$sub" = "3" ]; then
-                    echo "::warning::Group F ($src): DEGRADED -- source not read (rate-limited, or blocked by a challenge page). Its evidence and cursor are intact. See data/review/acquisition-health.md for which, and for when it was last read."
-                  elif [ "$sub" != "0" ]; then
-                    worst="$sub"
-                  fi
-                  ;;
-              esac
-            done
-            exit "$worst"
-          else
-            SRC_ARGS=""
-            for s in $RUN_SOURCES; do
-              SRC_ARGS="$SRC_ARGS --source $s"
-            done
-            # An empty group budget means UNCAPPED (--budget is omitted, so AcquireContext.budget
-            # stays None) -- used by group G (mfr-gw-trade), whose full workbook register must never
-            # be sliced by `workbooks[:budget]`. Every other group passes a numeric budget as before.
-            BUDGET_ARG=""
-            [ -n "$BUDGET" ] && BUDGET_ARG="--budget $BUDGET"
-            set +e
-            uv run warhub-data acquire --data ../../data $SRC_ARGS \
-              $BUDGET_ARG --time-limit 100 \
-              --run-date "$(date -u +%F)"
-            code=$?
-            set -e
-            # Exit 3 = DEGRADED (only rate-limits): tolerate with a ::warning:: so the job stays
-            # green and the throttle is still visible. Exit 4 (or anything else non-zero) fails the
-            # job. Exit 0 = clean. See the exit-code contract comment above this step.
-            if [ "$code" = "3" ]; then
-              echo "::warning::Group $GROUP: DEGRADED acquire run -- one or more sources were not read (rate-limited, blocked by a challenge page, or out of time). Their evidence and cursors are intact; successful sources committed normally. See data/review/acquisition-health.md for which, and for when each was last read."
-            elif [ "$code" != "0" ]; then
-              exit "$code"
-            fi
-          fi
-
-      # Stage exactly this group's evidence dirs (cursor.yaml + observations.jsonl live together
-      # under data/evidence/products/<source>/) plus its own health file, under a group-distinct
-      # name -- disjoint by source, so a plain copy on download in the integrate job is safe. Runs
-      # even if the acquire step above failed (exit 4): partial results must not be lost. A source
-      # that failed is staged too, as main's copy unchanged, and the integrate job's carry-over step
-      # reads it as one that saved nothing.
-      - name: Stage artifact payload
-        if: always() && steps.plan.outputs.ran == 'true'
-        env:
-          RUN_SOURCES: ${{ steps.plan.outputs.run_sources }}
-          GROUP: ${{ matrix.group }}
-        run: |
-          mkdir -p ../../_stage/evidence
-          for s in $RUN_SOURCES; do
-            if [ -d "../../data/evidence/products/$s" ]; then
-              cp -r "../../data/evidence/products/$s" "../../_stage/evidence/$s"
-            fi
-          done
-          if [ -f ../../data/state/source-health.yaml ]; then
-            cp ../../data/state/source-health.yaml "../../_stage/health-${GROUP}.yaml"
-          fi
-
-      - name: Upload evidence + health artifact
-        if: always() && steps.plan.outputs.ran == 'true'
-        uses: actions/upload-artifact@v7.0.2
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
         with:
-          name: acquire-data-${{ matrix.group }}
-          path: _stage
-          if-no-files-found: warn
+          name: acquired-${{ matrix.group }}
+          path: out
+          if-no-files-found: ignore
 
   integrate:
-    name: Integrate + sticky PR
+    name: Integrate and open the pull request
     needs: acquire
     if: always()
     runs-on: ubuntu-latest
-    timeout-minutes: 120
-    # The branch push, the pull request and the auto-merge calls are all made with the warhub-bot
-    # app token, which carries its own permissions. These two grants are for the fallback only:
-    # .github/actions/bot-token hands back GITHUB_TOKEN when the app is not configured, and the
-    # run is meant to still open its PR then.
+    timeout-minutes: 60
     permissions:
       contents: write
       pull-requests: write
     steps:
-      # No persisted credentials: this job runs the test suite and the pipeline over harvested
-      # data for up to two hours, and none of that needs a write token sitting in .git/config.
-      # The two steps that talk to the remote name their token themselves -- the carry-over
-      # fetch below, and create-pull-request, which configures its own from the `token` input.
-      #
-      # FULL HISTORY (fetch-depth: 0), for the carry-over step: it compares catalog/acquisition
-      # with main at their merge-base, and a depth-1 checkout holds no commit but main's tip.
+      # The full history, because evidence is carried over from the unmerged branch. No credentials are left in the
+      # checkout, because it works on what the sites sent.
       - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
-
-      - uses: astral-sh/setup-uv@v10.4.2
-
-      - name: uv sync
-        working-directory: tools/acquisition
-        run: uv sync --locked
-
-      # actions/download-artifact@v8 has no `if-no-artifact-found` input (that was a v3-only
-      # input; v4's action.yml only accepts name/artifact-ids/path/pattern/merge-multiple/
-      # github-token/repository/run-id -- verified against the action's own action.yml, final fix
-      # wave item 4). v4 already doesn't fail the step when a pattern matches zero artifacts (e.g.
-      # every acquire matrix job was skipped), so no replacement input is needed.
-      - name: Download acquisition artifacts
-        uses: actions/download-artifact@v8.0.2
+      - uses: $/.github/actions/warhub
+      # A folder for each group, because each has a health file of its own. The files of an only group come right into it.
+      - uses: actions/download-artifact@v8.0.2
         with:
-          pattern: acquire-data-*
-          path: artifacts
+          pattern: acquired-*
+          path: acquired
 
-      # ONE MATCH IS UNPACKED DIFFERENTLY. With a single matching artifact the action extracts it into
-      # `artifacts` itself; only two or more get a directory each. Every step below globs
-      # `artifacts/acquire-data-*/`, so a dispatch for one source (or sources of one group) harvested,
-      # merged nothing, and went green: run 49953946813 lost a full mfr-gw-trade harvest that way
-      # ("Harvested this run: (none)"). Give a lone artifact its directory, and fail on any other
-      # entry, because a layout these globs miss is a harvest silently dropped.
-      - name: Give a lone artifact its own directory
-        run: bash .github/scripts/normalize-acquire-artifacts.sh artifacts
-
-      # Disjoint by source (each matrix group only ever staged its own sources), so this is a
-      # plain copy -- no merge logic needed.
-      - name: Merge evidence directories
-        run: |
-          mkdir -p data/evidence/products
-          shopt -s nullglob
-          for group_dir in artifacts/acquire-data-*/; do
-            [ -d "${group_dir}evidence" ] || continue
-            for src_dir in "${group_dir}evidence"/*/; do
-              src="$(basename "$src_dir")"
-              mkdir -p "data/evidence/products/$src"
-              cp -r "$src_dir"* "data/evidence/products/$src/"
-            done
-          done
-
-      # A SOURCE THIS RUN SAVED NOTHING FOR MUST NOT LOSE GROUND. This job checks out `main`,
-      # and `peter-evans/create-pull-request` rebuilds catalog/acquisition from that checkout every
-      # run -- so a source with no artifact does not merely stand still, it is REVERTED to whatever
-      # main holds, and the previous run's unmerged harvest for it disappears with the force-push.
-      # Nothing anywhere said so: the artifact download tolerates a missing artifact by design (see
-      # the step above), the merge loop simply has nothing to copy, and the PR body reads like any
-      # other night.
-      #
-      # THAT IS NOT A HYPOTHETICAL FAILURE MODE. On 2026-08-21 the group-D job was cancelled after
-      # ret-radaddel's own harvest had finished; the run uploaded no artifact, this job carried
-      # main's copy forward, and the 11,785-observation state that had never been merged survived
-      # only as a dangling commit that `git gc` would have collected. It had to be recovered by
-      # hand from the reflog (PR #151).
-      #
-      # A SOURCE THAT RAN AND FAILED IS IN THE SAME POSITION, though its group uploaded an artifact.
-      # "Stage artifact payload" copies the directory of every source the group ran, and run_source
-      # writes nothing unless the source's contract passes, so after a contract violation, an error
-      # or a rate-limit (exit 3, which keeps the job green) that copy is main's, unchanged. A run
-      # that saved always rewrites cursor.yaml's last_run_date, so its directory differs from main's
-      # unless main's copy is from the same day and identical. So a source counts as harvested only
-      # when the merge above left its directory different from main's; any other source, with an
-      # artifact or without one, is one this run saved nothing for.
-      #
-      # SO THE BRANCH'S COPY IS TAKEN WHEN, AND ONLY WHEN, IT HOLDS WORK MAIN DOES NOT. For each
-      # source the branch has that this run saved nothing for, against the merge-base B of main
-      # (this checkout) and the branch:
-      #   - the branch changed it since B and main did not: restored from the branch, "carried";
-      #   - main changed it since B (a hand harvest, an evidence fix, a source retired): main's copy
-      #     stands, and when the branch changed it too the source is reported as "kept from main".
-      #     Taking the branch's copy would revert that merge, and a fully green run merges itself;
-      #   - neither changed it: nothing to do;
-      #   - absent on the branch: main's copy stands.
-      # A harvested source keeps this run's copy: the newest observation of it, made on main's copy,
-      # so it supersedes whatever the branch held for it.
-      # On a nightly the weekly-only groups (E-H) are the expected "carried" sources, which is why
-      # this reports rather than fails; the failure call is made in the final gate, from
-      # needs.acquire.result, where a CANCELLED group can be told apart from a skipped one.
-      #
-      # THE UNIT IS A SOURCE'S WHOLE DIRECTORY, compared by its tree id and restored with
-      # `checkout --no-overlay`: observations.jsonl, cursor.yaml and the sidecars beside them
-      # (mfr-gw-trade's register.jsonl and inventory.yaml) always come from one side together, and a
-      # file the branch no longer has goes too. ONE PATH PER `git checkout`, deliberately: `git
-      # checkout <ref> -- a b` is all-or-nothing, so one missing path would restore none of them.
-      #
-      # AN ABSENT BRANCH IS NORMAL, A FAILED LOOKUP IS NOT. delete-branch: true removes
-      # catalog/acquisition when the PR lands, so `ls-remote` exiting 2 (no such ref) means there
-      # is nothing to carry. Any other failure, after three tries, stops the job before it pushes:
-      # read as "no branch", it would drop every unmerged harvest the branch holds, and the
-      # force-push would make that final. THE FETCHES NAME THEIR TOKEN, because the checkout
-      # persists none: an anonymous fetch would do while this repository is public, and fail on a
-      # private one.
-      - name: Carry over evidence for sources this run saved nothing for
-        id: carryover
+      # It sets `push` as soon as the evidence is safe. What fails after that is named in the pull request and fails
+      # this job at the end, but the harvest is not lost.
+      - name: Build the catalog from the evidence
+        id: integrate
+        continue-on-error: true
         env:
-          READ_TOKEN: ${{ github.token }}
-        run: |
-          shopt -s nullglob
-          # Harvested = the merge above changed the source's directory. One with an artifact and an
-          # unchanged directory ran and saved nothing, and is treated like one with no artifact. A
-          # failing `git status` stops the step rather than reading as "unchanged".
-          harvested=""
-          unsaved=""
-          for src_dir in artifacts/acquire-data-*/evidence/*/; do
-            src="$(basename "$src_dir")"
-            changed="$(git status --porcelain -- "data/evidence/products/$src")"
-            if [ -n "$changed" ]; then
-              harvested="$harvested $src"
-            else
-              unsaved="$unsaved $src"
-            fi
-          done
-          echo "Harvested this run:${harvested:- (none)}"
-          if [ -n "$unsaved" ]; then
-            echo "Ran but saved nothing (the directory is main's copy):$unsaved"
-          fi
-          : > _carryover.txt
-          : > _carryover_kept.txt
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          READING: ${{ needs.acquire.result }}
+        run: warhub integrate --artifacts acquired --branch origin/catalog/acquisition --body body.md
 
-          remote="https://x-access-token:${READ_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          branch="refs/heads/catalog/acquisition"
-          found=""
-          for attempt in 1 2 3; do
-            rc=0
-            git ls-remote --exit-code --heads "$remote" "$branch" > /dev/null || rc=$?
-            if [ "$rc" = 2 ]; then
-              found=no
-              break
-            fi
-            if [ "$rc" = 0 ] && git fetch --no-tags --quiet "$remote" "$branch"; then
-              found=yes
-              break
-            fi
-            if [ "$attempt" != 3 ]; then
-              sleep 20
-            fi
-          done
-          if [ "$found" = no ]; then
-            echo "No catalog/acquisition branch to carry over from (normal right after its PR merged)."
-            echo "carried=" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          if [ "$found" != yes ]; then
-            echo "::error::Could not read catalog/acquisition after 3 attempts. Stopping before the push: carrying nothing over would drop every unmerged harvest the branch holds."
-            exit 1
-          fi
-          tip="$(git rev-parse FETCH_HEAD)"
-          if ! base="$(git merge-base HEAD "$tip")"; then
-            echo "::error::catalog/acquisition ($tip) shares no history with this checkout, so its own changes cannot be told from main's. Stopping before the push."
-            exit 1
-          fi
-          echo "catalog/acquisition is at $tip; its merge-base with this checkout is $base."
+      - name: Collect what a trial would have pushed
+        if: env.TRIAL == 'true'
+        run: git add --all data && git diff --cached --binary > changes.patch
+      - uses: actions/upload-artifact@v7.0.2
+        if: env.TRIAL == 'true'
+        with:
+          name: trial
+          path: |
+            changes.patch
+            body.md
 
-          # How the runs since main last moved ended, for "Combine source health" below.
-          git show "$tip:data/state/source-health.yaml" > _health_branch.yaml 2> /dev/null || rm -f _health_branch.yaml
-
-          # A source directory's tree id at a revision, or "-" where the revision has none.
-          tree_id() { git rev-parse --verify --quiet "$1:data/evidence/products/$2" || echo -; }
-          carried=""
-          kept=""
-          for src in $(git ls-tree --name-only "$tip" data/evidence/products/ | sed 's|.*/||'); do
-            case " $harvested " in
-              *" $src "*) continue ;;
-            esac
-            at_base="$(tree_id "$base" "$src")"
-            on_branch="$(tree_id "$tip" "$src")"
-            on_main="$(tree_id HEAD "$src")"
-            # Unchanged on the branch, or changed into exactly main's copy: nothing to carry.
-            if [ "$on_branch" = "$at_base" ] || [ "$on_branch" = "$on_main" ]; then
-              continue
-            fi
-            # Changed on main too: main's copy stands.
-            if [ "$on_main" != "$at_base" ]; then
-              kept="$kept $src"
-              continue
-            fi
-            git checkout --no-overlay "$tip" -- "data/evidence/products/$src"
-            carried="$carried $src"
-          done
-
-          carried="${carried# }"
-          kept="${kept# }"
-          echo "carried=$carried" >> "$GITHUB_OUTPUT"
-          if [ -n "$carried" ]; then
-            printf '%s\n' $carried > _carryover.txt
-            echo "::warning::This run saved no evidence for: $carried. catalog/acquisition held changes to them that main does not have, so their files were carried over from it instead of reverting to main. Expected for the weekly-only groups (E-H) on a nightly run; any other source failed or was rate-limited, or its group did not complete."
-          fi
-          if [ -n "$kept" ]; then
-            printf '%s\n' $kept > _carryover_kept.txt
-            echo "::warning::Kept from main: $kept. catalog/acquisition changed them, but so has main since the branch was built, so main's copy stands and the branch's unmerged changes to them are not in this PR."
-          fi
-
-      # THE GW PAINT ROSTERS, REGENERATED FROM THE EVIDENCE THIS TREE NOW HOLDS. After the merge
-      # and the carry-over, so a GW source this run saved nothing for (both are weekly-only, and a
-      # weekly run of either can fail) contributes the copy the PR will carry; before the snapshot
-      # below, so the data-integrity tests judge the result (tests/test_gen_gw_paint_roster.py
-      # fails unless the committed rosters are exactly what the committed evidence generates).
-      # `add-paths: data` commits data/paints/rosters/ beside that evidence. Nothing in this job
-      # reads the rosters: paint-catalog-update.yml builds the GW brands from them.
-      #
-      # Captured, not failed here, like resolve and categorize: the gate at the end fails the job
-      # on any non-zero exit (1 = no mfr-gw-trade evidence, so nothing was written; anything else
-      # a crash) after the PR carries the output. The report feeds the PR body's roster section.
-      - name: Regenerate the GW paint rosters
-        id: rosters
-        run: |
-          set +e
-          uv run --with pyyaml python tools/acquisition/scripts/gen_gw_paint_roster.py --report _gw_roster_report.json > _gw_roster.txt 2>&1
-          echo "exit_code=$?" >> "$GITHUB_OUTPUT"
-          set -e
-          cat _gw_roster.txt
-
-      # Each group ran its own sources on its own checkout, so each staged file holds main's entries
-      # for all the others. `merge-health` takes from each what that group changed, adds the days only
-      # the unmerged pull request knows of, and redraws data/review/acquisition-health.md. Main's
-      # evidence for a carried source is older than what the PR holds, and so is main's entry for it:
-      # the branch's copy brings both.
-      - name: Combine source health
-        working-directory: tools/acquisition
-        run: |
-          shopt -s nullglob
-          BRANCH_ARG=""
-          [ -f ../../_health_branch.yaml ] && BRANCH_ARG="--branch ../../_health_branch.yaml"
-          uv run warhub-data merge-health --data ../../data $BRANCH_ARG \
-            ../../artifacts/acquire-data-*/health-*.yaml
-
-      # Conflicts (exit 2) are expected review material during early live-source rollout, not a
-      # failure -- capture the exit code and continue either way.
-      - name: Resolve catalog
-        id: resolve
-        working-directory: tools/acquisition
-        run: |
-          set +e
-          uv run warhub-data resolve --data ../../data > ../../_resolve.txt
-          echo "exit_code=$?" >> "$GITHUB_OUTPUT"
-          set -e
-          cat ../../_resolve.txt
-
-      # ALWAYS AFTER `resolve`, ALWAYS BEFORE `report`. `resolve` rewrites every product file from
-      # evidence and leaves `category` ABSENT for anything no source stated; this stage is what
-      # puts the decided values back, from the committed rule tables and the paint catalog. A run
-      # that resolves and does not categorize publishes 11,759 products with no category at all
-      # that the tables can place -- so the two are one pipeline, not two optional steps. `report`
-      # follows so the coverage table in the PR body describes the tree that is about to be
-      # committed rather than the intermediate one.
-      #
-      # Exit 2 = disagreements found, and it is REVIEW MATERIAL, not a failure -- the same
-      # convention `resolve` uses for its own conflicts. Two stores disagreeing about what a
-      # product is says something true about the stores; stopping the catalog for it would be
-      # refusing to publish a fact. The findings land in data/review/categorize.yaml.
-      - name: Categorize products
-        id: categorize
-        working-directory: tools/acquisition
-        run: |
-          set +e
-          uv run warhub-data categorize --data ../../data > ../../_categorize.txt
-          echo "exit_code=$?" >> "$GITHUB_OUTPUT"
-          set -e
-          cat ../../_categorize.txt
-
-      # GW's register of code changes comes in with the evidence, and this file says which of its rows
-      # `matches.yaml` could declare. Nothing refreshed it until 2026-12-23, and it went on
-      # proposing links already published.
-      - name: Refresh the release-link proposals
-        id: lineage
-        working-directory: tools/acquisition
-        run: |
-          set +e
-          uv run warhub-data classify --propose-supersessions --data ../../data > ../../_lineage.txt
-          echo "exit_code=$?" >> "$GITHUB_OUTPUT"
-          set -e
-          cat ../../_lineage.txt
-
-      - name: Coverage report
-        id: report
-        working-directory: tools/acquisition
-        run: |
-          set +e
-          uv run warhub-data report --data ../../data > ../../_report.txt
-          echo "exit_code=$?" >> "$GITHUB_OUTPUT"
-          set -e
-          cat ../../_report.txt
-
-      # Exit 5 = confirmed-EAN guard found hits. Captured here, not failed immediately: the PR
-      # must still be opened/updated with the findings before the job is marked failed (see the
-      # final step below), so the guard hits are visible both in the PR body and loud in Checks.
-      - name: Confirmed-EAN guard report
-        id: guard
-        working-directory: tools/acquisition
-        run: |
-          set +e
-          uv run warhub-data report --data ../../data --ean-guard > ../../_report_guard.txt
-          echo "exit_code=$?" >> "$GITHUB_OUTPUT"
-          set -e
-          # Capture from ANY guard header: "## Confirmed-EAN changes" (regressions, exit 5),
-          # "## Confirmed-EAN repackaging ..." (tracked repackagings, still exit 0), and the
-          # visibility-only "## Provisional-EAN dropped" / "## Product-code dropped" sections --
-          # a run with only non-fatal findings must still surface them, not render "clean".
-          # "Paint-EAN" is listed too because the guard covers BOTH catalogs: omitting it made a
-          # paint finding invisible here, since the job would fail on the exit code with an empty
-          # findings section in the PR body. It is near-vacuous in THIS workflow (of data/paints it
-          # writes only the rosters, never the brand files the guard compares, so those are
-          # identical to HEAD and nothing fires) -- the real paint enforcement point is
-          # paint-catalog-update.yml, which writes them.
-          awk '/^## (Confirmed-EAN|Provisional-EAN|Product-code|Paint-EAN)/{flag=1} flag' ../../_report_guard.txt > ../../_guard_section.txt || true
-          cat ../../_guard_section.txt
-
-      # THE DATA-INTEGRITY NET, RUN ON THE PATH THAT PRODUCES THE DATA. data-ci.yml built this
-      # net for `data/**` changes, but it never ran on the two PRs that need it most: it triggers
-      # on `pull_request`, and the runs it queued for the sticky bot PRs sat at `action_required`
-      # awaiting manual approval and were never executed -- six-plus of them on
-      # catalog/acquisition from 2026-08-13 to 2026-08-18 (0s each), one on catalog/paint-update
-      # on 08-16. Meanwhile this workflow ran ZERO pytest of its own (`git grep -n pytest --
-      # .github/` returned only ci.yml and data-ci.yml). So the highest-churn automated path in
-      # the repo -- the one that produced the #111 incident -- was the one path the net did not
-      # cover. Running the files HERE removes the approval from the loop entirely: the job that
-      # writes the data validates it, in the same job, before anyone is asked to merge it.
-      #
-      # THERE IS NO LONGER A FILE LIST TO KEEP IN SYNC. Both paths run plain `pytest`. The two
-      # copies of a hand-picked list were the previous arrangement, and this comment used to end
-      # "a file added to one and not the other leaves exactly the half-hung net the rule warns
-      # about" -- which is what happened: tests/test_classify_queue.py was on neither list, the
-      # nightly merge #35 turned it red, and every check stayed green. Measured 2026-08-25, the
-      # list named 7 of the 27 test files that read committed data. data-ci.yml's header carries
-      # the cost measurement (~10 min for the suite against 2m42s for the seven files) and the one
-      # rule this arrangement needs: no test may require the product catalog and the paint catalog
-      # to agree, because neither pipeline's PR can fix such a failure.
-      #
-      # data-ci.yml STAYS AS IT IS. It is now the net for HUMAN pull requests touching data/**
-      # (and for paint-catalog-update.yml's PRs, which this workflow never touches). Narrowing it
-      # because this job duplicates it would reopen the hole for hand-authored data changes,
-      # which is the case it was actually written for.
-      #
-      # PLACED BEFORE THE STICKY PR, NOT AFTER, so the tests judge exactly the tree that is about
-      # to be committed. `set +e` + captured exit code is this job's existing idiom for
-      # resolve/report/guard: the step itself always succeeds, and the code is adjudicated in the
-      # single combined gate at the end, AFTER the PR exists. That keeps the documented
-      # fail-after-PR property -- a failing run still opens/updates a sticky PR carrying its own
-      # findings -- while the job still goes red in Checks.
-      #
-      # RUNTIME, on a real runner rather than an extrapolation. The seven-file job measured 2m42s
-      # on ubuntu-latest; the full suite measures ~10 min there (10m11s, ci.yml run 32563899011),
-      # and 13m47s for the 20 previously-unlisted files alone on a Windows dev box -- the ~2.3x is
-      # NTFS. So ~10 min here, against this job's timeout-minutes: 120 and a nightly that already
-      # runs 1h50m. Cheap for a run that has just rewritten every product file in the repo.
-      # SNAPSHOT THE TREE THE TESTS ARE ABOUT TO JUDGE. The drift check below compares against
-      # this hash, not against HEAD, because by now this job has rewritten most of data/ on purpose
-      # -- the evidence merge, the carryover, resolve, categorize -- so "differs from HEAD" is the
-      # normal state here and says nothing at all about what pytest did. A tree hash taken
-      # immediately before the suite isolates exactly the pytest delta and nothing else.
-      #
-      # The index is staged and immediately reset, so every step after this one sees the same clean
-      # index it always did; git write-tree needs the staging, nothing else does.
-      - name: Snapshot the data tree before the tests
-        id: pretree
-        run: |
-          git add -A data
-          echo "tree=$(git write-tree)" >> "$GITHUB_OUTPUT"
-          git reset -q
-
-      - name: Data-integrity tests
-        id: datatests
-        working-directory: tools/acquisition
-        run: |
-          set +e
-          uv run pytest -q
-          echo "exit_code=$?" >> "$GITHUB_OUTPUT"
-          set -e
-
-      # tests/test_set_contents.py:138 runs scripts/gen_set_contents.py as a subprocess and
-      # rewrites data/catalog/set-contents/*.yaml in place, so the tree state after pytest
-      # carries information (data-ci.yml:106-134 explains why the byte-compare inside the test
-      # cannot see a file the generator CREATES, only ones that already existed).
-      #
-      # Here that state is also a HAZARD the PR-path net does not have: the next step commits with
-      # `add-paths: data`, so anything pytest leaves behind rides into the sticky PR as an
-      # unexplained data change. So this restores it.
-      #
-      # IT WATCHES ALL OF data/, NOT JUST set-contents. The narrow version could only ever
-      # rediscover the write we already knew about: the suite is 27 files that read committed data,
-      # any of them may grow a fixture or a subprocess that writes, and on THIS path -- the one that
-      # auto-commits with no human between the write and the branch -- an unnoticed write is a
-      # committed one. A plain `git status -- data` cannot express that here, because the job's own
-      # legitimate output already fills the directory; the pre/post tree hashes are what make a
-      # whole-directory check meaningful inside a job that rewrites the directory itself.
-      #
-      # RESTORING IS EXACT, not approximate: `read-tree` puts the index back to the pre-test state,
-      # `checkout -- data` replays it into the worktree, and `clean -fdq data` drops the files
-      # pytest CREATED -- which are exactly the ones absent from that tree, so the pipeline's own
-      # new files (staged into the snapshot) survive untouched. `clean` without -x leaves ignored
-      # files alone. The closing `reset -q` hands the next step the clean index it expects.
-      #
-      # Drift is still reported and still fails the job, via the combined gate below -- a stale
-      # committed relation is a real finding. Measured on catalog/acquisition's tree 2026-08-18:
-      # no drift, so this is a guard, not a routine cleanup.
-      - name: Check the data tests did not rewrite committed data
-        id: datadrift
-        if: always()
-        run: |
-          pre="${{ steps.pretree.outputs.tree }}"
-          # No snapshot means no way to separate the tests' writes from this job's own output, and
-          # `git diff` against an empty rev would just crash the step. Report drift rather than
-          # guessing: the snapshot step only fails if git itself did, which is not a state in which
-          # to auto-commit data.
-          if [ -z "$pre" ]; then
-            echo "::error::No pre-test tree snapshot was recorded, so the tests' writes cannot be told apart from this run's own pipeline output. Treating as drift."
-            echo "drift=1" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          git add -A data
-          post="$(git write-tree)"
-          if [ "$pre" = "$post" ]; then
-            git reset -q
-            echo "drift=0" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-
-          echo "::error::The data tests wrote into data/. If the test step above PASSED, a committed generated file is stale for this run's catalog: regenerate with 'uv run --with pyyaml python tools/acquisition/scripts/gen_set_contents.py' and commit it. If that step FAILED or crashed, this is most likely fallout from a half-finished regeneration -- fix that failure first. The paths below are the tests' writes ONLY; this run's own pipeline output is excluded by construction."
-          git --no-pager diff --stat "$pre" "$post"
-          git --no-pager diff "$pre" "$post"
-          git read-tree "$pre"
-          git checkout -- data
-          git clean -fdq data
-          git reset -q
-          echo "drift=1" >> "$GITHUB_OUTPUT"
-
-      - name: Build PR body
-        run: |
-          {
-            echo "Automated nightly acquisition run."
-            echo
-            echo "**Run:** ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-            echo "**Trigger:** ${{ github.event_name }}"
-            echo
-            echo "### Resolve"
-            echo
-            cat _resolve.txt
-            if [ "${{ steps.resolve.outputs.exit_code }}" = "2" ]; then
-              echo
-              echo "> Conflicts detected -- expected during early live-source rollout. See \`data/review/conflicts.yaml\`; treat as review material, not a failure."
-            elif [ "${{ steps.resolve.outputs.exit_code }}" != "0" ]; then
-              echo
-              echo "> :warning: \`resolve\` exited ${{ steps.resolve.outputs.exit_code }} (expected 0 or 2)."
-            fi
-            echo
-            echo "### Categorize"
-            echo
-            cat _categorize.txt
-            if [ "${{ steps.categorize.outputs.exit_code }}" = "2" ]; then
-              echo
-              echo "> Disagreements found -- see \`data/review/categorize.yaml\`; review material, not a failure."
-            elif [ "${{ steps.categorize.outputs.exit_code }}" != "0" ]; then
-              echo
-              echo "> :warning: \`categorize\` exited ${{ steps.categorize.outputs.exit_code }} (expected 0 or 2)."
-            fi
-            echo
-            echo "### Coverage report"
-            echo
-            cat _report.txt
-            echo
-            if [ "${{ steps.guard.outputs.exit_code }}" = "5" ]; then
-              echo "### :rotating_light: Confirmed-EAN guard: HITS FOUND"
-              echo
-              echo "A previously **confirmed** EAN changed since the last HEAD -- review carefully before merging this PR."
-              echo
-              cat _guard_section.txt
-            elif [ -s _guard_section.txt ]; then
-              echo "### Confirmed-EAN guard: repackaging tracked (no losses)"
-              echo
-              echo "A primary EAN changed but the previous confirmed barcode was **retained** in \`additionalEans\` -- a tracked repackaging, informational only, not a failure."
-              echo
-              cat _guard_section.txt
-            else
-              echo "### Confirmed-EAN guard: clean"
-              echo
-              echo "No confirmed-EAN changes detected."
-            fi
-            echo
-            echo "### GW paint rosters"
-            echo
-            if [ "${{ steps.rosters.outputs.exit_code }}" = "0" ] && [ -s _gw_roster_report.json ]; then
-              echo "\`gen_gw_paint_roster.py\` regenerated \`data/paints/rosters/\` from this tree's GW evidence (\`mfr-gw-trade\`, \`mfr-gw-webstore-paints\`). Releases by status:"
-              echo
-              jq -r -f .github/scripts/gw-roster-summary.jq _gw_roster_report.json || echo "(The report could not be rendered; the job log has the generator's output.)"
-            else
-              echo ":rotating_light: \`gen_gw_paint_roster.py\` exited ${{ steps.rosters.outputs.exit_code }}, so \`data/paints/rosters/\` was not regenerated from this run's evidence, and this run fails. The end of its output:"
-              echo
-              echo '```'
-              tail -n 30 _gw_roster.txt
-              echo '```'
-            fi
-            echo
-            echo "### Sources carried over"
-            echo
-            if [ -s _carryover.txt ]; then
-              echo "This run saved no evidence for these sources, and the previous run's \`catalog/acquisition\` held changes to them that \`main\` does not have, so their files were taken from the branch rather than reverting to \`main\`:"
-              echo
-              sed 's/^/- `/; s/$/`/' _carryover.txt
-              echo
-              echo "On a nightly run the weekly-only groups (E: \`arc-*\`, F: \`bdb-*\`, G: \`mfr-gw-trade\`, H: \`mfr-gw-webstore-paints\`) belong here. Any other source failed or was rate-limited, or its acquire group did not complete -- check the Acquire jobs and \`data/review/acquisition-health.md\`."
-            else
-              echo "None -- the branch held no unmerged change to a source this run saved nothing for (the weekly-only groups on a nightly, the static imports, and any source that failed)."
-            fi
-            if [ -s _carryover_kept.txt ]; then
-              echo
-              echo "Kept from \`main\`: the branch had changed these too, but so has \`main\` since the branch was built, so \`main\`'s copy stands and the branch's unmerged changes to them are not in this PR. Their next harvest starts from \`main\`'s copy:"
-              echo
-              sed 's/^/- `/; s/$/`/' _carryover_kept.txt
-            fi
-            echo
-            echo "### Data-integrity tests"
-            echo
-            if [ "${{ steps.datatests.outputs.exit_code }}" = "0" ] && [ "${{ steps.datadrift.outputs.drift }}" = "0" ]; then
-              echo "Passed on this run's own tree -- the full suite, the same command \`data-ci.yml\` runs, executed here so the job that writes the data validates it."
-            else
-              echo ":rotating_light: **FAILED on this run's own data.** Do not merge until this is understood."
-              echo
-              if [ "${{ steps.datatests.outputs.exit_code }}" != "0" ]; then
-                echo "- \`pytest\` exited ${{ steps.datatests.outputs.exit_code }} -- see the job log for the failing assertions."
-              fi
-              if [ "${{ steps.datadrift.outputs.drift }}" = "1" ]; then
-                echo "- The tests wrote into \`data/\` -- the job log lists the exact paths. If they touched \`data/catalog/set-contents\`, the committed relation is stale for this catalog: regenerate with \`uv run --with pyyaml python tools/acquisition/scripts/gen_set_contents.py\` and commit it. Anywhere else means a test has started writing somewhere new, which this run reverted rather than committed."
-              fi
-            fi
-          } > pr-body.md
-
-      # Minted HERE, at the end of a job that allows 120 minutes and routinely spends most of
-      # them, because an installation token expires 60 minutes after it is issued. Everything above
-      # this point reads the repository with GITHUB_TOKEN, which needs no app identity and cannot
-      # go stale mid-job. See .github/actions/bot-token for why the app identity matters at all: a
-      # pull request opened with GITHUB_TOKEN cannot start a workflow run, which is why every check
-      # on this very branch sat at `action_required` and was never executed.
-      - name: Mint warhub-bot token
+      # Asked for here and not earlier: it is valid for one hour.
+      - uses: $/.github/actions/bot-token
         id: bot
-        uses: $/.github/actions/bot-token
+        if: env.TRIAL != 'true' && steps.integrate.outputs.push == 'true'
         with:
           client-id: ${{ vars.WARHUB_BOT_APP_CLIENT_ID }}
           private-key: ${{ secrets.WARHUB_BOT_APP_PRIVATE_KEY }}
 
-      # AUTO-MERGE IS WITHDRAWN BEFORE THIS RUN PUSHES. Only this run's own verdict, in the last
-      # step of the job, can give it back. An earlier green run may have enabled it on a PR that
-      # has not merged yet (its Data CI red, or still running), and GitHub keeps auto-merge
-      # enabled across a push by a writer, so this run's force-push would otherwise inherit a green
-      # light it never earned. The runs that most need stopping are the ones the required checks
-      # cannot see. Data CI does not run `report --ean-guard`, so an EAN-guard hit fails this job
-      # while the PR's checks can still pass. A cancelled or failed acquire group behaves the same
-      # way.
-      #
-      # A FAILURE HERE STOPS THE JOB BEFORE THE PUSH, on purpose: an auto-merge that cannot be
-      # withdrawn must not be handed a fresh tree. The previous run's PR stays as that run left it.
-      # That costs the night's harvest (no later run reads this run's artifacts), so a transient
-      # API error gets two more tries first.
-      - name: Withdraw auto-merge from the previous run
+      # Before the push, so that yesterday's permission to merge cannot carry today's tree.
+      - name: Withdraw auto-merge
+        if: steps.bot.outcome == 'success'
         env:
           GH_TOKEN: ${{ steps.bot.outputs.token }}
+          PENDING: '.[] | select(.autoMergeRequest != null) | .number'
         run: |
-          pending() {
-            gh pr list --repo "$GITHUB_REPOSITORY" --head catalog/acquisition --base main --state open \
-              --json number,autoMergeRequest --jq '.[] | select(.autoMergeRequest != null) | .number'
-          }
           for attempt in 1 2 3; do
-            if pr="$(pending)"; then
-              if [ -z "$pr" ]; then
-                echo "No auto-merge pending on catalog/acquisition."
-                exit 0
-              fi
-              if gh pr merge "$pr" --repo "$GITHUB_REPOSITORY" --disable-auto; then
-                echo "::notice::Auto-merge withdrawn from #$pr. This run re-enables it only if it ends fully green."
-                exit 0
-              fi
-            fi
-            if [ "$attempt" != 3 ]; then
-              sleep 20
-            fi
+            pr=$(gh pr list --head catalog/acquisition --base main --state open --json number,autoMergeRequest --jq "$PENDING") &&
+              { [ -z "$pr" ] || gh pr merge "$pr" --disable-auto; } && exit 0
+            sleep 20
           done
-          echo "::error::Could not confirm auto-merge is off on catalog/acquisition after 3 attempts. Stopping before the push, so an earlier run's auto-merge cannot carry this run's tree."
           exit 1
 
-      - name: Create or update sticky PR
-        id: cpr
-        uses: peter-evans/create-pull-request@v8.1.4
+      - uses: peter-evans/create-pull-request@v8.1.4
+        id: pr
+        if: steps.bot.outcome == 'success'
         with:
           token: ${{ steps.bot.outputs.token }}
           add-paths: data
           branch: catalog/acquisition
           base: main
-          title: 'Nightly acquisition update'
-          body-path: pr-body.md
-          commit-message: 'Nightly acquisition data update'
+          title: Nightly acquisition update
+          body-path: body.md
+          commit-message: Nightly acquisition data update
           committer: ${{ steps.bot.outputs.committer }}
           author: ${{ steps.bot.outputs.committer }}
           delete-branch: true
 
-      # Runs AFTER the PR step (mirrors the ean-guard's original fail-after-PR pattern) so a
-      # sticky PR carrying the run's findings always gets opened/updated before the job is marked
-      # failed. Covers two previously-quiet failure modes, both final fix wave item 4:
-      #   1. resolve/report exiting outside their documented code sets ({0,2} / {0,5}) -- a crash
-      #      (uncaught exception, interpreter fault, mid-write abort) previously only earned a
-      #      soft ":warning:" line in the PR body; `steps.report.outputs.exit_code` was captured
-      #      but never actually read anywhere. Now any unexpected exit code fails the job loudly.
-      #   2. the confirmed-EAN guard's own exit-5 "hits found" case, unchanged in substance from
-      #      before, just folded into this single combined check.
-      - name: Fail job on unexpected resolve/categorize/report/guard/roster exit codes or failing data tests
-        run: |
-          resolve_exit="${{ steps.resolve.outputs.exit_code }}"
-          categorize_exit="${{ steps.categorize.outputs.exit_code }}"
-          lineage_exit="${{ steps.lineage.outputs.exit_code }}"
-          report_exit="${{ steps.report.outputs.exit_code }}"
-          guard_exit="${{ steps.guard.outputs.exit_code }}"
-          datatests_exit="${{ steps.datatests.outputs.exit_code }}"
-          datadrift="${{ steps.datadrift.outputs.drift }}"
-          rosters_exit="${{ steps.rosters.outputs.exit_code }}"
+      # A failed group makes the run fail by itself. One that ran out of time or lost its machine is "cancelled", and does not.
+      - name: Fail if a stage failed or a group was cancelled
+        if: steps.integrate.outcome != 'success' || needs.acquire.result == 'cancelled'
+        run: exit 1
 
-          crashed=0
-
-          # {0} only. Exit 1 = no mfr-gw-trade evidence, so nothing was written and the committed
-          # rosters no longer follow the evidence beside them; anything else is a crash, possibly
-          # mid-write. Either way this run must not merge itself.
-          if [ "$rosters_exit" != "0" ]; then
-            echo "::error::gen_gw_paint_roster.py exited $rosters_exit (expected 0) -- data/paints/rosters/ was not regenerated from this run's evidence. See the sticky PR body / job log."
-            crashed=1
-          fi
-
-          # The data-integrity net. Adjudicated HERE rather than by letting the pytest step fail
-          # on its own, for the reason the whole step block exists: the sticky PR must be
-          # opened/updated with this run's findings -- including the test failure, which the PR
-          # body now carries -- before the job is marked failed.
-          if [ "$datatests_exit" != "0" ]; then
-            echo "::error::Data-integrity tests failed (pytest exited $datatests_exit) on this run's own data. See the sticky PR body / job log."
-            crashed=1
-          fi
-
-          if [ "$datadrift" = "1" ]; then
-            echo "::error::The data-integrity tests rewrote data/catalog/set-contents -- the committed relation is stale for this run's catalog. See the sticky PR body / job log."
-            crashed=1
-          fi
-
-          if [ "$resolve_exit" != "0" ] && [ "$resolve_exit" != "2" ]; then
-            echo "::error::resolve exited $resolve_exit (expected 0 or 2) -- possible crash, possibly mid-write. See the sticky PR body / job log for details."
-            crashed=1
-          fi
-
-          # Same contract as resolve: {0, 2}. An undeclared category in a rule table, or a table
-          # naming a source that does not exist, raises rather than publishing a value nobody
-          # defined -- and a mid-write crash there leaves the catalog half-categorized, which is
-          # exactly the state that must not reach a PR body reading "clean".
-          if [ "$categorize_exit" != "0" ] && [ "$categorize_exit" != "2" ]; then
-            echo "::error::categorize exited $categorize_exit (expected 0 or 2) -- possible crash, possibly mid-write. See the sticky PR body / job log for details."
-            crashed=1
-          fi
-
-          if [ "$lineage_exit" != "0" ]; then
-            echo "::error::classify --propose-supersessions exited $lineage_exit (expected 0) -- data/review/supersession-proposals.yaml was not refreshed. See the job log."
-            crashed=1
-          fi
-
-          # {0} only, not {0,5}. The coverage step runs `report` WITHOUT --ean-guard, and
-          # cli.py:392-403 sets exit 5 exclusively inside the `if args.ean_guard:` branch -- so a 5
-          # from that invocation is an anomaly, and tolerating it here meant the one code that
-          # cannot legitimately occur was the one code that passed. The guard's own step, below,
-          # is where {0,5} belongs.
-          if [ "$report_exit" != "0" ]; then
-            echo "::error::report (coverage) exited $report_exit (expected 0) -- possible crash. See the sticky PR body / job log for details."
-            crashed=1
-          fi
-
-          if [ "$guard_exit" != "0" ] && [ "$guard_exit" != "5" ]; then
-            echo "::error::Confirmed-EAN guard report exited $guard_exit (expected 0 or 5) -- possible crash. See the job log for details."
-            crashed=1
-          fi
-
-          # A CANCELLED ACQUIRE GROUP IS AN INCIDENT, not a quiet gap. Exit 4 (a genuine source
-          # failure) already paints its own Acquire job red, and the carryover step reads the
-          # failed source's unchanged copy in its artifact as a source that saved nothing, so
-          # nothing is lost there and this job has no need to repeat the alarm. A CANCELLED job
-          # uploads nothing at all -- and until the carryover step above existed, that silently
-          # reverted its sources to main's copy while every check stayed green. The carryover now
-          # holds the data; this makes the event itself visible in the one place a maintainer is
-          # certain to look before merging.
-          if [ "${{ needs.acquire.result }}" = "cancelled" ]; then
-            echo "::error::At least one acquire group was CANCELLED (timeout, runner loss, or a manual/concurrency cancel). Its sources uploaded no evidence, so this run harvested nothing for them: each keeps the unmerged copy catalog/acquisition held, where the branch alone had changed it, and main's copy otherwise -- see 'Sources carried over' in the PR body."
-            crashed=1
-          fi
-
-          if [ "$crashed" = "1" ]; then
-            exit 1
-          fi
-
-          if [ "$guard_exit" = "5" ]; then
-            echo "::error::Confirmed-EAN guard found hits this run -- see the sticky PR body and data/review for details. Failing job so this is loud in Checks."
-            exit 5
-          fi
-
-      # AUTO-MERGE, ON THE FULLY GREEN PATH ONLY. This step runs only when every step above
-      # succeeded, so the combined gate just above found nothing, AND every acquire group
-      # succeeded. A group that exits 4 paints its own job and the run red, and the gate above
-      # deliberately does not repeat that alarm, so it is tested here.
-      #
-      # ONLY ON A HEAD BUILT ON TODAY'S MAIN. This job checked out main as it stood when the run was
-      # created, about two hours before this step, and create-pull-request built the branch on
-      # that commit. "Re-run jobs" reuses it too, however old. If anything merged to main since
-      # (the paint PR is the likeliest, since categorize reads data/paints), this head carries
-      # files derived from inputs main no longer has, and a clean textual merge would publish them.
-      # So the step compares the pushed head's parent with main's tip now. If they differ, it
-      # leaves the PR for the next run to rebuild.
-      #
-      # USUALLY A REQUEST, NOT A MERGE. GitHub merges once the required checks on the pushed head
-      # pass (`CI gate` and `Data CI gate`, repo ruleset 21797609), and never while one is failing
-      # or has not reported. If they have already passed, as on a run that pushed nothing new, gh
-      # merges at once, under the same server-side rules. --match-head-commit refuses either if the
-      # head is no longer the commit this run judged.
-      #
-      # THE APP TOKEN IS REQUIRED HERE, NOT MERELY PREFERRED. GitHub performs the squash on behalf
-      # of whoever enabled auto-merge. Enabled with GITHUB_TOKEN, the merge push starts no
-      # workflow, so catalog-publish.yml would never cut the release. On bot-token's fallback the
-      # PR's own checks never ran either, so this step says so and leaves the PR to the maintainer.
-      #
-      # A FAILED REQUEST IS A WARNING, NOT A RED RUN. By this point the run has already been judged
-      # green, and the job's colour is the data's verdict. A PR that could not be queued waits for
-      # the maintainer, exactly as every PR did before this step existed.
-      - name: Enable auto-merge on a fully green run
-        if: success() && needs.acquire.result == 'success'
+      # Only a tree built on the present main may merge unseen: files made from others would be stale otherwise. A merge
+      # with GitHub's own token would not start the publishing.
+      - name: Let the pull request merge by itself
+        if: needs.acquire.result == 'success' && steps.bot.outputs.kind == 'app' && contains(fromJSON('["created", "updated", "none"]'), steps.pr.outputs.pull-request-operation) && steps.pr.outputs.pull-request-number
         env:
           GH_TOKEN: ${{ steps.bot.outputs.token }}
-          TOKEN_KIND: ${{ steps.bot.outputs.kind }}
-          PR: ${{ steps.cpr.outputs.pull-request-number }}
-          OPERATION: ${{ steps.cpr.outputs.pull-request-operation }}
-          HEAD_SHA: ${{ steps.cpr.outputs.pull-request-head-sha }}
-          EVENT_NAME: ${{ github.event_name }}
-          SCHEDULE_EXPR: ${{ github.event.schedule }}
-          DISPATCH_MODE: ${{ github.event.inputs.mode }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          PR: ${{ steps.pr.outputs.pull-request-number }}
+          HEAD: ${{ steps.pr.outputs.pull-request-head-sha }}
+          WHAT: ${{ env.MODE == 'weekly' && 'weekly acquisition sweep' || 'nightly acquisition' }}
         run: |
-          if [ "$TOKEN_KIND" != "app" ]; then
-            echo "::warning::Not enabling auto-merge: this run has no warhub-bot app token (see 'Mint warhub-bot token'). A merge enabled with GITHUB_TOKEN would not trigger catalog-publish.yml, and this PR's required checks never ran. The maintainer merges it by hand."
-            exit 0
-          fi
-          if [ -z "$PR" ] || [ "$OPERATION" = "closed" ]; then
-            echo "No open sticky PR (create-pull-request reported '${OPERATION:-nothing}'), so there is nothing to auto-merge."
-            exit 0
-          fi
-
-          # Anything but a full SHA counts as unknown, and unknown never matches, so a lookup that
-          # fails skips auto-merge rather than guessing. (On an API error gh prints the error body.)
-          built_on=""
-          if [ -n "$HEAD_SHA" ]; then
-            built_on="$(gh api "repos/$GITHUB_REPOSITORY/commits/$HEAD_SHA" --jq '.parents[0].sha' 2>/dev/null || true)"
-          fi
-          main_now="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha' 2>/dev/null || true)"
-          [[ "$built_on" =~ ^[0-9a-f]{40}$ ]] || built_on=""
-          [[ "$main_now" =~ ^[0-9a-f]{40}$ ]] || main_now=""
-          if [ -z "$built_on" ] || [ "$built_on" != "$main_now" ]; then
-            echo "::warning::Not enabling auto-merge: #$PR was built on '${built_on:-unknown}', and main is now '${main_now:-unknown}'. Something merged to main while this run was in flight, so the next run rebuilds the PR from it. Do not merge this one by hand."
-            exit 0
-          fi
-
-          # The same derivation as the acquire job's plan step, for the squash commit's subject.
-          if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ "$DISPATCH_MODE" = "weekly" ]; then
-            what="weekly acquisition sweep"
-          elif [ "$SCHEDULE_EXPR" = "0 2 * * 6" ]; then
-            what="weekly acquisition sweep"
+          built_on=$(gh api "repos/$GITHUB_REPOSITORY/commits/$HEAD" --jq '.parents[0].sha')
+          main=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+          if [ "$built_on" != "$main" ]; then
+            echo "::warning::main has moved since this run began, so #$PR waits for the next run"
           else
-            what="nightly acquisition"
-          fi
-
-          # The PR body is the run's health report, and as the squash commit's body it stays in
-          # main's history after the next run overwrites the PR.
-          args=(--auto --squash --subject "catalog: $what, $(date -u +%F) (#$PR)")
-          if [ -n "$HEAD_SHA" ]; then
-            args+=(--match-head-commit "$HEAD_SHA")
-          fi
-          if [ -s pr-body.md ]; then
-            args+=(--body-file pr-body.md)
-          else
-            args+=(--body "Run: $RUN_URL")
-          fi
-
-          if gh pr merge "$PR" --repo "$GITHUB_REPOSITORY" "${args[@]}"; then
-            echo "::notice::Auto-merge (squash) set on #$PR at ${HEAD_SHA:-its current head}: GitHub merges it once CI gate and Data CI gate pass on that commit, or has merged it already if they had."
-          else
-            echo "::warning::Could not enable auto-merge on #$PR (see the gh error above). This run is green; the PR waits for the maintainer."
+            gh pr merge "$PR" --auto --squash --match-head-commit "$HEAD" --body-file body.md \
+              --subject "catalog: $WHAT, $(date -u +%F) (#$PR)" || echo "::warning::GitHub refused auto-merge; #$PR waits for a person"
           fi

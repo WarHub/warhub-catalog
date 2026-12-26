@@ -5,36 +5,24 @@ baseUrl: https://www.warhammer.com
 # Keys are `<store id>-<product code>`, and GW keeps the id when it repackages the product.
 idOutlivesCode: true
 scope:
-  # Games Workshop's Algolia hit payload has no per-product vendor/brand field at all -- same
-  # "this whole index IS the manufacturer's own catalog" situation as woo.py's Mantic/Para Bellum
-  # descriptors, so the manufacturer is pinned here and resolved through the same
-  # Taxonomy.manufacturer_for_vendor mechanism (called once per source run). "Games Workshop" is
-  # already a vendorName on taxonomy/manufacturers.yaml's games-workshop entry.
+  # The shop's search names no maker: everything in it is Games Workshop's. This has to be one of GW's names in
+  # taxonomy/manufacturers.yaml, not its slug.
   manufacturer: Games Workshop
+schedule: {group: B}
 politeness:
-  # Algolia is a JSON search API, not a scraped storefront -- staying polite anyway per controller
-  # instruction rather than treating "it's an API" as license to hammer it.
+  # An interface and no web page, but no reason to hurry.
   rps: 0.5
-  # Robots preflight (Task 4b, 2026-07-13): baseUrl (www.warhammer.com, the marketing site) is NOT
-  # the actual fetch target -- algolia.py's SEARCH_URL is a hardcoded absolute URL on Algolia's own
-  # host (https://m5ziqznq2h-dsn.algolia.net/...), entirely unrelated to warhammer.com. Checking
-  # warhammer.com's robots.txt would say nothing about whether we're allowed to query Algolia's
-  # index. Verified live 2026-07-13: m5ziqznq2h-dsn.algolia.net/robots.txt -> 404 (via its own
-  # internal redirect to https://algolia.net/1/404) -- no restrictions published on the real fetch
-  # target either way, so this is a true no-op today, not a loophole.
+  # What we ask is not warhammer.com but the host of its search, m5ziqznq2h-dsn.algolia.net (hosted by
+  # Algolia), so the robots.txt of the shop says nothing about it. That host publishes none (404,
+  # 2026-07-13).
   ignoreRobots: true
 contract:
-  # Evidence-based floor: live query, 2026-07-13 (curl.exe POST, single request, hitsPerPage=5,
-  # filters=productType:miniatureKit, app m5ziqznq2h / index prod-lazarus-product-en-gb) read
-  # nbHits=2856 store-wide. 2856 * 0.85 = 2427.6, floored to 2427 -- below the spec's default 2500,
-  # so per controller policy ("honest floors": if nbHits * 0.85 < 2500, use floor(0.85 * nbHits)
-  # instead) minCount is set to the evidence-based 2427, not 2500. See task-9-report.md.
+  # 85% of what there was: the search counted 2,856 miniature kits (`productType:miniatureKit`, index
+  # prod-lazarus-product-en-gb) on 2026-07-13. 2856 * 0.85 = 2427.6.
   minCount: 2427
   maxDropPct: 30
   requiredFieldRates:
     name: 1.0
-    # All 3 real fixture hits parsed a valid sku from objectID's last dash-segment
-    # (e.g. "P-253194-99112799002" -> "99112799002", matching games-workshop's \d{11}
-    # codePattern exactly) -- kept at the spec's default 0.9 pending full-harvest evidence, since
-    # 3/3 is too small a sample to justify raising or lowering it.
+    # The code is the last part of the search's id: `P-253194-99112799002` is 99112799002. The rate was set
+    # before a full run had been measured.
     sku: 0.9

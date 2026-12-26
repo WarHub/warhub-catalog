@@ -1,21 +1,20 @@
 id: mfr-ak-interactive
 kind: manufacturer
-# Feeds the PAINT catalog: gen_paint_harvest.py projects these observations onto
-# data/paints/. Without this the product resolver publishes every paint a second time.
+# Feeds the PAINT catalog: `warhub paints` reads these rows. Without this line `warhub products` would
+# publish every paint a second time, as a product.
 catalog: paints
 strategy: woo-paints
 baseUrl: https://ak-interactive.com
 scope:
   manufacturer: AK Interactive
-  # WPML store: without lang=en the Store API answers in the default locale (live-verified
-  # 2026-07-23: Spanish names/permalinks).
+  # The shop has several languages. Without lang=en its interface answers in Spanish, names and
+  # addresses too (seen on 2026-07-23).
   extraParams:
     lang: en
-  # Store categories to sweep (Store API accepts category=<slug>, live-verified 2026-07-23
-  # with X-WP-Total counts): paints-acrylics 999 (3GEN singles/sets, washes, dense), quick-gen
-  # 112, abteilung502 119 (oils; includes a few books -- bridge filters), spray lines 25+25.
-  # real-colors has no working category slug on the EN store; that range stays covered by the
-  # Arcturus base set.
+  # The shelves to read, by their slug (2026-07-23, with the number of products on each): paints-acrylics
+  # 999 (3GEN singles and sets, washes, dense), quick-gen 112, abteilung502 119 (oils, and a few books),
+  # spray lines 25+25. The English shop has no working slug for the real colors; that range comes from
+  # AK's printed list (data/paints/lists/ak-real-color.yaml) and the list in data/paints/arcturus.
   categories:
     - paints-acrylics
     - quick-gen
@@ -23,44 +22,36 @@ scope:
     - ak-spray-colors
     - ak-spray-primers
     # ADDED 2026-08-09, and chosen by what AK's own boxed sets ask for rather than by browsing the
-    # category tree. Acquiring the 256 sets' contents produced 30 refusals over 14 distinct codes;
-    # querying the Store API for each showed 8 of them are products AK SELLS TODAY, in exactly
-    # these two categories -- AK479/480/488 (Xtreme Metal Aluminium family) and AK012/AK014
-    # (Streaking Grime), AK088/AK089 (chipping fluids), AK636 (Starship Detail Wash). The sets were
-    # naming paints the sweep could not see.
-    #
-    # This is the case where "extend the descriptor and re-acquire" is genuinely the fix -- worth
-    # saying because the same sentence was WRONG for mfr-reaper one commit ago, where no page
-    # existed to point at. The difference is checkable, not a matter of taste: here the products
-    # answer a live Store API query and name their own category slug.
+    # shelves. The 256 sets named 14 codes that no paint had; asked for each, the shop showed 8 of them
+    # as products AK SELLS TODAY, on exactly these two shelves -- AK479/480/488 (Xtreme Metal Aluminium
+    # family) and AK012/AK014 (Streaking Grime), AK088/AK089 (chipping fluids), AK636 (Starship Detail
+    # Wash).
     #
     # NARROWEST PAIR THAT DOES THE JOB. `paints-weathering` (196) and `metallic-paint` (48) would
-    # also cover them and pull in several times as much; these two are 84 + 27 and were picked by
-    # intersecting the categories the 8 refused skus actually carry. Weathering singles and Xtreme
-    # Metal are paints by AK's own taxonomy (both sit under its `paints` parent), which is the only
-    # authority this repo accepts for what a manufacturer sells.
+    # also cover them and pull in several times as much; these two are 84 + 27. Weathering singles and
+    # Xtreme Metal are paints by AK's own order (both sit under its `paints` shelf), and what a maker says
+    # of its own goods is what counts here.
     - xtreme-metal-paints
     - paints-weathering-single
 politeness:
-  # ak-interactive.com's WAF 403s any UA containing a bot token -- including the robots.txt
-  # fetch itself (live matrix 2026-07-23: bot UA 403, curl 200, browser 200). Their robots.txt
-  # rules allow us (only Amazon bots are disallowed); uaProfile swaps the identification string
-  # so robots.txt can actually be FETCHED and honored -- evaluation stays pinned to the
-  # canonical bot token (see runner.py).
+  # ak-interactive.com refuses every reader that calls itself a bot with a 403, also when it only wants
+  # robots.txt (2026-07-23: bot 403, curl 200, browser 200). Its robots.txt allows us (only Amazon's bots
+  # are kept out), so we go by a browser's name, or we could not even read it; what it says is still
+  # judged under our own name.
   uaProfile: browser
   rps: 0.5
   timeoutSeconds: 60
 contract:
-  # ~1,280 raw category memberships minus overlaps (quick-gen/set products are also in
-  # paints-acrylics); floor set after the first committed snapshot (2026-07-23 run: see
-  # evidence dir) -- generous because this source is run on demand, not on a schedule.
+  # About 1,280 places on shelves, less the products that stand on two (quick-gen and the sets are also in
+  # paints-acrylics); 2026-07-23. The floor is generous, because this source is read on demand and not on
+  # a schedule.
   minCount: 700
   maxDropPct: 50
   requiredFieldRates:
     name: 1.0
     sku: 0.9
-# Boxed multi-pot sets are PRODUCTS, not paints -- see resolve/crossover.py for the shared
-# evaluator gen_paint_harvest.py refuses the same rows with.
+# Boxed multi-pot sets are PRODUCTS, not paints: `warhub products` takes exactly the rows picked here,
+# and `warhub paints` leaves exactly those out.
 crossoverToProducts:
   reason: >
     Boxed multi-pot sets are PRODUCTS, not paints (maintainer decision 2026-08-05).
@@ -69,7 +60,7 @@ crossoverToProducts:
     and why the predicate cannot be one shared rule across sources -- greenstuffworld.com's
     title signal is a strict superset of its category signal and reapermini.com's category
     signal does nearly all the work, so the same rule would be wrong for all three.
-    A MINORITY FAIL THE RESOLVER'S IDENTITY FLOOR and land in review/conflicts.yaml rather
+    A ROW NEEDS A CODE OR A BARCODE, and a minority had neither and landed in review/conflicts.yaml rather
     than crossing: ak-interactive.com publishes ZERO barcodes anywhere (no observation from
     this source carries an ean), so a row whose sku does not match this manufacturer's
     codePattern has no addressable identity at all and would publish under a slug of its
@@ -101,56 +92,40 @@ crossoverToProducts:
     is the point, so the list lives in conflicts.yaml where it stays current, not here.
     The rest cross code-anchored and barcode-less, and contribute nothing to the EAN coverage
     the repo's guards measure.
-    RE-DERIVE any of the above with `crossover.matches` over
-    data/evidence/products/mfr-ak-interactive/observations.jsonl (or `crossover.category_for`
-    for the split by kind), and the refusals by counting the two `*-without-identity` types in
+    The rows that are refused are the two `*-without-identity` types in
     data/review/conflicts.yaml. Counts are deliberately not quoted here: this source is
-    re-harvested, and a number in this field goes stale silently because nothing validates it.
+    read again and again, and a number in this field goes stale silently because nothing validates it.
   category: paint-set
   anyOf:
-    # FIRST, because clause order decides the stamp where clauses overlap (crossover.py::
-    # matched_clause) and these are the narrow case. AK sells auxiliary AGENTS out of the same
-    # paint categories the sweep covers: thinners, cleaners, burnishing fluids, microfiller primer
+    # FIRST, because the first clause that fits decides, and these are the narrow case. AK sells auxiliary
+    # AGENTS out of the same paint shelves: thinners, cleaners, burnishing fluids, microfiller primer
     # sprays and the two chipping fluids the boxed sets enumerate (AK088 "Worn Effects Acrylic
     # Fluid", AK089 "Heavy Effects Acrylic Fluid"). They are products -- AK sells them, sets contain
-    # them, someone holding one needs to identify it -- and since 2026-09-02 they are `paint`:
-    # categories.yaml redrew that value to what a maker's chart lists, colour or not, and gave the
-    # thing a `role` to say what it is for. Until then these crossed as `hobby-auxiliary` ("not
-    # colours"), which was the boundary the redrawing ended. Three clauses rather than one because
-    # a clause stamps one role: a cleaner never enters the paint, a microfiller is an undercoat,
-    # and the rest go into or under it. `XTREME CLEANER & THINNER` takes the first that matches.
+    # them, someone holding one needs to identify it -- and they are `paint`: taxonomy/categories.yaml
+    # gives that word to what a maker's chart lists, colour or not, and the `role` says what it is for.
+    # Three clauses rather than one because a clause gives one role: a cleaner never enters the
+    # paint, a microfiller is an undercoat, and the rest go into or under it. `XTREME CLEANER &
+    # THINNER` takes the first that matches.
     #
-    # Neither clause's category is the block's `paint-set`: stamping an agent as a boxed set would
-    # be the same structural lie this block exists to fix, one level down.
+    # None of them leaves its category to the block's `paint-set`: calling an agent a boxed set would be
+    # as wrong as calling a set a paint.
     #
-    # THEY APPLY TO THE WHOLE SOURCE, NOT ONLY THE NEWLY SWEPT CATEGORIES, and that is the thing to
-    # know before touching the word lists. The single clause they replace was added alongside the
-    # xtreme-metal-paints and paints-weathering-single sweep and most of its hits sat there (XTREME
+    # THEY APPLY TO THE WHOLE SOURCE, and that is the thing to know before touching the word lists. Most
+    # of what they pick stands on the shelves xtreme-metal-paints and paints-weathering-single (XTREME
     # CLEANER & THINNER, the PRIMER AND MICROFILLER sprays, PHOTOETCH BURNISHING, Metal burnishing
-    # fluid, Wet/Worn/Heavy Effects Fluid) -- but a `nameMatches` clause is evaluated against
-    # EVERY row this source observes, so it also claims solvent-named rows from elsewhere in the
-    # catalogue: AKABT111 / AKABT112 / AKABT113 (odourless, matt-effect and fast-dry thinners),
-    # AK712, AK1566, ABT116 and AK1018. NONE OF THE 16 ROWS THESE CLAUSES SELECT MATCHES ANY OTHER
-    # CLAUSE IN THIS BLOCK (measured 2026-08-11 with crossover.clause_matches -- 0 of 16, the
-    # swept-category hits included), so they are not restamping rows that were already crossing:
-    # every row they select crosses BECAUSE of them. Widening a word list widens the catalog, not
-    # just a stamp.
+    # fluid, Wet/Worn/Heavy Effects Fluid), but the name of EVERY row is looked at, so they also pick
+    # AKABT111 / AKABT112 / AKABT113 (odourless, matt-effect and fast-dry thinners), AK712, AK1566, ABT116
+    # and AK1018. NONE OF THE 16 ROWS THEY PICKED ON 2026-08-11 MATCHES ANY OTHER CLAUSE IN THIS BLOCK:
+    # every one of them is a product BECAUSE of them. Widening a word list widens the catalog.
     #
-    # THEY ADMIT ALL 16 SINCE 2026-08-26, and did not before. AKABT111/112/113 -- the odourless,
-    # matt-effect and fast-dry thinners -- were selected here and then REFUSED by the resolver's
-    # identity floor, because their skus did not match this manufacturer's codePattern and AK
-    # publishes no barcode, so they reached neither catalog and sat in review/conflicts.yaml as
-    # `hobby-auxiliary-without-identity`. Widening the codePattern by prefix gave all three a
-    # product code (see the block above and taxonomy/manufacturers.yaml). Widening a WORD LIST
-    # below is still not free: a row it selects whose sku this manufacturer's codePattern cannot
-    # read widens conflicts.yaml rather than the catalog, which is the cheaper failure but a cost.
+    # And a row it picks must have a code that this maker's codePattern (taxonomy/manufacturers.yaml) can
+    # read. AK publishes no barcode, so without a code the row reaches neither catalog and stands in
+    # data/review/conflicts.yaml as `paint-without-identity`.
     #
     # The word lists are deliberately narrow and anchored: BURNISHING and MICROFILLER name
     # processes, THINNER/CLEANER name solvents, and `\bFLUID\b` is a whole word so it cannot catch
     # a colour named e.g. "Fluid Blue" -- nor a weathering product named for its effect rather than
     # its medium, which is why "MEDIUM RUST DEPOSITS" is NOT matched despite reading like one.
-    # Re-derive with crossover.clause_matches over
-    # data/evidence/products/mfr-ak-interactive/observations.jsonl.
     #
     # The bottles these three clauses select are in the paint catalog too, from AK's printed
     # catalogue (data/paints/lists/ak-interactive.yaml). That is the design: a pot is in both.

@@ -28,17 +28,16 @@ reason: >-
 
 # Vetoes first, and each names the AXIS it silences. Every one of these is a family where the
 # code cannot settle WHICH GAME, and a rule that answered anyway would be confidently wrong rather
-# than silent -- but the same products' CATEGORY is not in doubt at all, and until `blocks` existed
-# these vetoes were suppressing that answer too, for 1,635 products.
+# than silent -- but the same products' CATEGORY is not in doubt at all, so each veto names the game
+# alone: one that silenced everything would leave 1,635 products without a category too.
 #
 # THEY ARE ABOUT UNCERTAINTY, NOT ABOUT DUAL MEMBERSHIP, and the difference decides whether a list
-# is the fix. Earlier notes here read as though these classes were products belonging to two games
-# at once, which `gameSystems` could now express. MEASURED 2026-09-01 against independently-stated
-# systems, they are not: they are HETEROGENEOUS classes, each product belonging to exactly one game
-# the code does not name. Forge World's 670 split horus-heresy 331 / other-games 169 /
-# middle-earth 76 / warhammer-40k 47 / the-old-world 46 / age-of-sigmar 1 -- it is a production
-# line that makes kits for every GW game, not a game. Writing two slugs into the list for these
-# would assert a membership no source claims.
+# is the fix. A product for two games is said with two slugs in `gameSystems`. MEASURED 2026-09-01
+# against independently-stated systems, these are not that: they are HETEROGENEOUS classes, each
+# product belonging to exactly one game the code does not name. Forge World's 670 split horus-heresy
+# 331 / other-games 169 / middle-earth 76 / warhammer-40k 47 / the-old-world 46 / age-of-sigmar 1 --
+# it is a production line that makes kits for every GW game, not a game. Writing two slugs into the
+# list for these would assert a membership no source claims.
 noneOf:
   # FORGE WORLD is a production line, not a game: d34 85/86 spans six systems (counts above).
   # Vetoing the GAME costs nothing -- all 670 already carry one, so no coverage is lost and 21
@@ -58,29 +57,26 @@ noneOf:
     blocks: [gameSystems]
     note: Black Library, setting is not the game
 
-  # TWO VETOES THAT STOOD HERE ARE GONE, AND THEIR REASON WAS WRONG. It said
-  # these classes are heterogeneous rather than dual -- a real distinction, and the right call for
-  # Forge World, whose 670 products split six ways. It is not the right call for these two, and
-  # re-measuring them the way `gameSystems` being a LIST makes possible is what showed it.
+  # TWO SEGMENTS LOOK LIKE THE SAME CASE AND HAVE NO VETO. Forge World's 670 products split six ways;
+  # these two hold products that are for two games at once, which `gameSystems` can say, being a LIST.
   #
-  # `0108/0117` (Adeptus Custodes / Imperial Knights, 302 products, 146 of them undecided). The
-  # old note read "105 vs 5". Measured 2026-09-01 over every source EXCEPT the trade sheet this
-  # table decodes: 92 products where the sources agree, and they agree on `warhammer-40k` 92 times
-  # against `other-games` once. The disagreements are 10, and 7 of them are the same disagreement
-  # -- `Custodian Guard`, `Prosecutor Squad`, `Custodian Wardens` carry BOTH `horus-heresy` and
-  # `warhammer-40k`, because the Custodes plastics are sold into both games. That is not a segment
-  # the code cannot resolve; it is a segment whose products belong to two games, which is the thing
-  # a list can now say and a scalar could not.
+  # `0108/0117` (Adeptus Custodes / Imperial Knights, 302 products, 146 of them undecided).
+  # Measured 2026-09-01 over every source EXCEPT the trade sheet this table decodes: 92 products where
+  # the sources agree, and they agree on `warhammer-40k` 92 times against `other-games` once. The
+  # disagreements are 10, and 7 of them are the same disagreement -- `Custodian Guard`, `Prosecutor
+  # Squad`, `Custodian Wardens` carry BOTH `horus-heresy` and `warhammer-40k`, because the Custodes
+  # plastics are sold into both games. That is not a segment the code cannot resolve; it is a segment
+  # whose products belong to two games.
   #
   # `1202(01|07|13)` (Age of Sigmar plastic kits, 360 products, 112 undecided). Same measurement:
   # 197 agree on `age-of-sigmar`, 3 on `other-games`, 2 on `warhammer-40k`, and 4 disagree --
   # `Skull Altar`, `Tzaangors`, `Spearhead: Blades of Khorne` carrying age-of-sigmar AND
   # warhammer-40k. 97.5% is not a segment that fails to name a game.
   #
-  # NEITHER NEEDS A NEW CLAUSE. `^\d{4}01\d{5}$ -> warhammer-40k` and `^\d{4}02\d{5}$ ->
-  # age-of-sigmar` already cover both blocks; the vetoes were the only thing stopping them. And
-  # the manufacturer rung fires only on an empty field, so the 11 dual-membership products keep
-  # what their sources say and the 258 that say nothing gain the segment's answer.
+  # NEITHER NEEDS A CLAUSE OF ITS OWN. `^\d{4}01\d{5}$ -> warhammer-40k` and `^\d{4}02\d{5}$ ->
+  # age-of-sigmar` already cover both blocks. And the maker's code speaks only where no shelf and
+  # no name says a game, so the 11 dual-membership products keep what their sources say and the 258
+  # that say nothing gain the segment's answer.
 
 clauses:
   # =============================================================================================
@@ -96,12 +92,11 @@ clauses:
   # bases and painting handles alongside paint. Including it drops `d34=19 -> hobby-auxiliary`
   # from 100% to 54% purely because that store calls a drybrush a paint.
   #
-  # EVERY CLAUSE IN THIS FILE IS ANCHORED TO ELEVEN DIGITS, and the ones that were not were
-  # actively wrong. `codeMatches` is an unanchored `re.search`, and 603 of the 9,271 GW codes are
+  # EVERY CLAUSE IN THIS FILE IS ANCHORED TO ELEVEN DIGITS, and one that is not is actively wrong.
+  # A `codeMatches` pattern is found anywhere in the code, and 603 of the 9,271 GW codes are
   # not GW codes at all -- 345 six-digit house numbers from a German retailer import, 45 barcodes,
-  # 201 non-numeric retailer catalogue numbers. The category clauses added on 2026-09-01 were
-  # anchored from the start; THE GAME-SYSTEM SEGMENT CLAUSES BELOW WERE NOT, and they had been
-  # publishing nonsense on 31 products. At least 16 are unarguable:
+  # 201 non-numeric retailer catalogue numbers. Without the anchors the game-system segments below
+  # gave nonsense for 31 products (2026-09-01). At least 16 are unarguable:
   #
   #     136614 White Dwarf 527                        -> middle-earth
   #     109102 Layer: Tau Light Ochre (12ml)          -> age-of-sigmar   (a pot of paint)
@@ -111,13 +106,13 @@ clauses:
   #     129507 Lazarus: Klinge Der Feindschaft (novel) -> warhammer-underworlds
   #     134109 First Marshal (Hb) (novel)             -> blood-bowl
   #
-  # The unanchored `^\d{2}24 -> book` was also stamping `book` on `132489 Legiones Astartes: MkII
+  # An unanchored `^\d{2}24 -> book` also stamped `book` on `132489 Legiones Astartes: MkII
   # Veteran Squad`, a plastic kit. A six-digit shop number simply is not a GW product code, and a
   # regex that reads its first four characters as a language and a product type is inventing one.
   #
-  # THE COST IS 44 PAINTS THAT MATCHED BY ACCIDENT. `^\d{2}(17|18)99` was reaching 33 thirteen-digit
+  # THE COST IS 44 PAINTS THAT WOULD MATCH BY ACCIDENT. Unanchored, `^\d{2}(17|18)99` reaches 33 thirteen-digit
   # barcodes whose leading digits happen to spell a paint segment, and `^\d{2}(19|21|22|23)99` 11
-  # more. They were right by coincidence, which is not a reason to keep a rule that cannot tell why.
+  # more. They are right by coincidence, which is not a reason to keep a rule that cannot tell why.
   # The `^(BASE|LAYER|SHADE|...)\s*:` name clause below reaches that population deliberately: 237
   # GW products, 231 of which already publish `paint`, with zero contradicted.
   #
@@ -168,10 +163,19 @@ clauses:
   # calendars and maps to hang up.
   - codeMatches: '^9918995\d{4,6}$'
     category: paint
+  # THINGS PLAYED WITH. d34 05 is the card product type -- `DATACARDS:`, `INDEX CARDS:`,
+  # `WARSCROLL CARDS:`, `PACK DE FACTION:`. 99.0% over a control of 102; both disagreements are
+  # the control's, a datacard deck one store shelved `board-game` and a warscroll deck another
+  # shelved `miniatures`.
   - codeMatches: '^\d{2}05\d{7}$'
     category: game-accessory
+    note: 560 products; control 102, 99.0%
   - codeMatches: '^\d{2}70\d{2}81\d{3}$'
     category: merch
+    note: >-
+      6 products -- 2 poster maps, 3 bookmarks, `BLACK LIBRARY HORUS HERESY BOOK ENDS`. No
+      control; full name read. `categories.yaml` names posters and art prints under `merch`, and
+      a bookmark is not hobby equipment.
   - nameMatches: '\bfunko pop\b|\baction figure$|\bbandai\b.*\bfigure\b|\b(art cards?|pin badges?|campaign badge|day badge|christmas gift sack|advent calendar|white dwarf binder|dog tags|keyring|(promotional|collector.s) coin|promotional code|steam code card)\b|^warrant of trade$'
     category: merch
     note: art cards, badges, coins and gifts, most of them given with an order
@@ -214,8 +218,7 @@ clauses:
   # NARROWEST FIRST. Bare bases sit inside the character and plastic-kit segments, and
   # categories.yaml is explicit that a base sold on its own is a component, not a model.
   # `BASE:` WITH A COLON IS THE CITADEL BASE PAINT RANGE -- `BASE: RHINOX HIDE (12ML) (6-PACK)` on
-  # the trade sheet -- and the lookahead keeps those 12 six-packs out (2026-09-02; they publish
-  # `paint` from the crossover, and the clause only reported against them).
+  # the trade sheet -- and the lookahead keeps those 12 six-packs of paint out (2026-09-02).
   - nameMatches: '\b(BASES?|STEMS?)\b(?!:).*\b(SET|PACK|KIT|DETAIL|\d+\s?MM)\b|\b\d+\s?MM\b.*\bBASES?\b(?!:)|\b(HERO|INDUSTRIAL|VOID WAR)\s+BASES?\b'
     category: hobby-auxiliary
     role: basing
@@ -292,18 +295,13 @@ clauses:
     role: basing
     note: 1 undecided; categories.yaml puts basing materials with the components
 
-  # THE PAINT RANGE NAMES, which is how a Citadel colour is recognised now that the paint segment
-  # clause is anchored to eleven digits and no longer matches a barcode by accident. 237 GW
+  # THE PAINT RANGE NAMES, which is how a Citadel colour is recognised where the row has a barcode or
+  # a shop's number for a code, which the paint segment clause leaves alone. 237 GW
   # products, 231 of them already publishing `paint` from other evidence and NONE contradicted.
   - nameMatches: '^\s*(BASE|LAYER|SHADE|DRY|AIR|CONTRAST|TECHNICAL|SPRAY|GLAZE|EDGE)\s*:'
     category: paint
     note: 6 undecided; 231/231 agreement with what other evidence already decided
 
-  # THINGS PLAYED WITH. d34 05 is the card product type -- `DATACARDS:`, `INDEX CARDS:`,
-  # `WARSCROLL CARDS:`, `PACK DE FACTION:`. 99.0% over a control of 102; both disagreements are
-  # the control's, a datacard deck one store shelved `board-game` and a warscroll deck another
-  # shelved `miniatures`.
-    note: 560 products; control 102, 99.0%
   # 70 IS THE OBJECTIVE-SET TYPE -- `OBJECTIVE SET: PARIAH NEXUS`, `CHAPTER APPROVED: OBJECTIVES
   # SET 2025-26`. Nine products, one of which another source already calls `game-accessory`, and
   # `category-lexicon.yaml` already reaches the plural form by name.
@@ -364,8 +362,8 @@ clauses:
       holds)
 
   # MODELS. 85/86 is Forge World -- vetoed above for the GAME, because the line supplies six of
-  # them, and 99.8% `miniatures` on a control of 410 regardless. That veto used to suppress this
-  # answer too; `blocks: [gameSystems]` is what lets both be true.
+  # them, and 99.8% `miniatures` on a control of 410 regardless. `blocks: [gameSystems]` is what lets
+  # both be true.
   - codeMatches: '^\d{2}8[56]\d{7}$'
     category: miniatures
     note: 674 products; control 410, 99.8% -- the single miss is one terrain piece
@@ -625,11 +623,6 @@ clauses:
   - codeMatches: '^\d{2}68\d{7}$'
     category: book
     note: 21 products, all Black Library audio; no control, full name read
-
-    note: >-
-      6 products -- 2 poster maps, 3 bookmarks, `BLACK LIBRARY HORUS HERESY BOOK ENDS`. No
-      control; full name read. `categories.yaml` names posters and art prints under `merch`, and
-      a bookmark is not hobby equipment.
 
   - codeMatches: '^\d{2}63\d{7}$'
     category: book

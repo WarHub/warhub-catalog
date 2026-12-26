@@ -2,8 +2,8 @@ source: mfr-wyrd-store
 reason: >-
   wyrd-games.net files 618 observations under 62 `product_type` values, and unusually its values
   are game line AND format at once -- "Malifaux Miniatures", "The Other Side Fate Deck",
-  "Vagrantsong Apparel". The format half is what is read here; the game-line half already has a
-  home in data/catalog/mappings/mfr-wyrd-store.yaml. Because the two are fused, every clause is an
+  "Vagrantsong Apparel". The format half is what is read here; the game is read mostly from the shop's
+  tags, further down. Because the two are fused, every clause is an
   exact value and the table is long rather than clever: 47 of the 62 values, covering 604 of the
   618 rows. Counts from data/evidence/products/mfr-wyrd-store/observations.jsonl on 2026-08-25.
 
@@ -199,10 +199,9 @@ clauses:
     note: 2 rows of the game this table already maps twice over
 
   # --- digital models -------------------------------------------------------------------------
-  # This clause wrote NOTHING until the stage stopped gating on the category: `packaging`-only
-  # decisions were skipped entirely. Of its 5 rows, 3 are model files and 2 are a booklight and
-  # base inserts -- so the category is the majority reading rather than a certainty, and it is the
-  # form that was always safe.
+  # Of the 5 rows on this shelf 3 are model files and 2 are a booklight and base inserts -- so the
+  # category is the majority reading rather than a certainty, and the packaging is the part that is
+  # always safe.
   - category: miniatures
     packaging: digital
     hintEquals: {productType: Digital STL}

@@ -1,0 +1,43 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+name: Revell
+maker: revell
+boxesOf: [revell]
+ranges:
+  Aqua Color - Metallic: {type: Metallic, volumeMl: 18, container: pot}
+  Email Color - Metallic: {type: Metallic, volumeMl: 14, container: tin}
+  Spray Color - Gloss: {type: Spray, volumeMl: 100, container: spray}
+  Spray Color - Matt: {type: Spray, volumeMl: 100, container: spray}
+  Spray Color - Metallic: {type: Spray, volumeMl: 100, container: spray}
+  Spray Color - Silk: {type: Spray, volumeMl: 100, container: spray}
+  Aqua Color - Gloss: {type: Standard, volumeMl: 18, container: pot}
+  Aqua Color - Matt: {type: Standard, volumeMl: 18, container: pot}
+  Aqua Color - Silk: {type: Standard, volumeMl: 18, container: pot}
+  Email Color - Gloss: {type: Standard, volumeMl: 14, container: tin}
+  Email Color - Matt: {type: Standard, volumeMl: 14, container: tin}
+  Email Color - Silk: {type: Standard, volumeMl: 14, container: tin}
+  Auxiliaries: {type: Technical}
+names:
+- {role: varnish, name: '^(Clear Gloss|Clear Matt|Spray Color Metallic Finisher)$'}
+- {role: primer, range: Auxiliaries, name: '^(Aqua Color Basic|Basic Color)$'}
+- {role: cleaner, range: Auxiliaries, name: '^(Airbrush Clean|Aqua Color Clean|Painta Clean)$'}
+- {role: medium, range: Auxiliaries, name: '^(Aqua Color Mix|Color Mix|Color Stop|Decal Soft)$'}
+harvest:
+  isOnlySource: true
+  ranges:
+  - {set: Email Color, codes: '32\d{3}'}
+  - {set: Spray Color, codes: '34\d{3}'}
+  - {set: Aqua Color, codes: '36\d{3}'}
+  paints:
+    '32146': {name: NATO Olive}
+    '39005': {name: Airbrush Clean, set: Auxiliaries, volumeMl: 500, container: spray}
+    '39612': {name: Color Mix, set: Auxiliaries, volumeMl: 100, container: bottle}
+    '39614': {name: Painta Clean, set: Auxiliaries, volumeMl: 100, container: bottle}
+    '39617': {name: Paint Remover, set: Auxiliaries, volumeMl: 100, container: bottle}
+    '39620': {name: Aqua Color Clean, set: Auxiliaries, volumeMl: 100, container: bottle}
+    '39621': {name: Aqua Color Mix, set: Auxiliaries, volumeMl: 100, container: bottle}
+    '39622': {name: Aqua Color Basic, set: Auxiliaries, volumeMl: 25, container: jar}
+    '39627': {name: Spray Color Metallic Finisher, set: Auxiliaries, volumeMl: 100, container: spray}
+    '39628': {name: Chrome Spray, set: Auxiliaries, volumeMl: 150, container: spray}
+    '39693': {name: Decal Soft, set: Auxiliaries, volumeMl: 30, container: bottle}
+    '39801': {name: Color Stop, set: Auxiliaries, volumeMl: 30, container: bottle}
+    '39804': {name: Basic Color, set: Auxiliaries, volumeMl: 150, container: spray}

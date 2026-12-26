@@ -4,6 +4,7 @@ strategy: shopify
 baseUrl: https://warmachine.gg
 scope:
   currency: usd
+schedule: {group: A2, budget: 1000}
 politeness:
   rps: 0.5
 contract:
@@ -17,8 +18,8 @@ contract:
   # (all 404, /collections/warmachine 404 too) and reappeared here: 350 under an identical
   # handle, and all 352 matched by sku. Nothing was discontinued. steamforged.com's own
   # homepage carries the banner "Warmachine and P3 Paints have a new online home". The 352
-  # therefore keep a live member via THIS source, which is what stops resolve/attributes.py
-  # decaying them to suspected-discontinued as mfr-steamforged's copies age out.
+  # therefore are still on sale by the maker, but only THIS source says so: without it the products would
+  # become `suspected-discontinued` once steamforged.com has not listed them for a while.
   # See docs/research/2026-08-12-steamforged-warmachine-store-split.md.
   minCount: 520
   maxDropPct: 30

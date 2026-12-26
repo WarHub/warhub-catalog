@@ -1,0 +1,33 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+name: Kimera Kolors
+maker: pegaso-models
+boxesOf: [pegaso-models]
+arcturus: KimeraKolors
+finish: Matte
+ranges:
+  Kimera Kolors Danilo Cartacci Signature Set: {type: Standard, volumeMl: 30, container: dropper}
+  Kimera Kolors Expansion Set 1: {type: Standard, volumeMl: 30, container: dropper}
+  Kimera Kolors Expansion Set 2: {type: Standard, volumeMl: 30, container: dropper}
+  Kimera Kolors Fabrizio Russo Signature Set: {type: Standard, volumeMl: 30, container: dropper}
+  Kimera Kolors Marc Masclans Signature Set: {type: Standard, volumeMl: 30, container: dropper}
+  Kimera Kolors Massimiliano Richiero Signature Set: {type: Standard, volumeMl: 30, container: dropper}
+  Kimera Kolors Michal Pisarski Signature Set: {type: Standard, volumeMl: 30, container: dropper}
+  Kimera Kolors Pure Pigments: {type: Standard, volumeMl: 30, container: dropper}
+  Kimera Kolors Robert Karlsson Signature Set: {type: Standard, volumeMl: 30, container: dropper}
+  Kimera Kolors Signature Blend: {type: Standard, volumeMl: 30, container: dropper}
+  Velvet Inks: {type: Ink, volumeMl: 30, container: dropper}
+  Velvet Light Blender: {type: Ink, volumeMl: 30, container: dropper}
+harvest:
+  ranges: # a box is a range, and its page names the paints in it
+  - {set: Kimera Kolors Pure Pigments, shelves: [KM-PPS1], names: {phthalo green: Phtalo Green, phthalo blue (green shade): Phthalo Blu (Green Shade), phthalo blue (red shade): Phthalo Blu (Red Shade), red oxide: Red Oxide}}
+  - {set: Kimera Kolors Expansion Set 1, shelves: [KM-PPS2]}
+  - {set: Kimera Kolors Expansion Set 2, shelves: [KM-PPS3]}
+  - {set: Kimera Kolors Danilo Cartacci Signature Set, shelves: [KM-SSDC1]}
+  - {set: Kimera Kolors Fabrizio Russo Signature Set, shelves: [KM-SSFR1], picture: false}
+  - {set: Kimera Kolors Marc Masclans Signature Set, shelves: [KM-SSMM1]}
+  - {set: Kimera Kolors Michal Pisarski Signature Set, shelves: [KM-SSMP1], names: {cloud sky: Cloudy Sky}}
+  - {set: Kimera Kolors Massimiliano Richiero Signature Set, shelves: [KM-SSMR1], names: {soft green: Pastel Green}}
+  - {set: Kimera Kolors Robert Karlsson Signature Set, shelves: [KM-SSRK1], picture: false}
+  - {set: Velvet Inks, shelves: [KMV-S01, KMV-S02, KMV-S03, KMV-S04, KMV-S05], type: Ink, finish: Satin, volumeMl: 15, container: dropper, names: {yellow: Cold Yellow, blue: Phthalo Blue, deep turquoise: Turquoise Deep, phtalo green: Phthalo Green}}
+  - {set: Velvet Light Blender, shelves: [KMV-S06, KMV-S07, KMV-S08], type: Ink, finish: Satin, volumeMl: 15, container: dropper}
+  - {set: Kimera Kolors Signature Blend, metallic: false}
