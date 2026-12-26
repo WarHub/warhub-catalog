@@ -1,0 +1,47 @@
+# The page of a box names its paints. A pot is a variant of a page for all of a kind, and belongs to the box that has its
+# name. A paint without a pot is sold in its box only.
+harvest:
+  ranges:
+  - {set: Kimera Kolors Pure Pigments, shelves: [KM-PPS1], names: {phthalo green: Phtalo Green}}
+  - {set: Kimera Kolors Danilo Cartacci Signature Set, shelves: [KM-SSDC1]}
+  - {set: Kimera Kolors Expansion Set 2, shelves: [KM-PPS3]}
+  - {set: Velvet Inks, shelves: [KMV-S01], type: Ink, volumeMl: 15}
+rows:
+  mfr-pegaso:
+  - {name: Kimera Kolors – PURE pigments BASE SET (box), sku: KM-PPS1, priceEur: 80, imageUrl: 'https://shop/box.jpg', hints: {contentNames: [The White – Series 1, Phthalo Green – Series 1, Orange – Series 1, Moss – Series 1]}}
+  - {name: Kimera Kolors – DANILO CARTACCI SIGNATURE SET (box), sku: KM-SSDC1, hints: {contentNames: [Cartacci Red, PY42 – Golden Brown]}}
+  - {name: Kimera Kolors – PURE PIGMENTS EXPANSION SET 2 (box), sku: KM-PPS3, hints: {contentNames: [PB16 – Turquoise Deep, 'PY83, PG7 – Forest Green', Moss]}}
+  - {name: Kimera Kolors – VELVET Inks (box), sku: KMV-S01, hints: {contentNames: [Orange]}}
+  - {name: Kimera Brushes (box), sku: KMB-SET1, hints: {contentNames: [Brush 1]}}
+  - {name: 'PURE pigments – SINGLE POTS: The White', url: 'https://shop/pure?color=The+White', imageUrl: 'https://shop/picture.jpg', priceEur: 6.5, hints: {variant: The White}}
+  - {name: 'PURE pigments – SINGLE POTS: Phthalo Green', url: 'https://shop/pure?color=Phthalo+Green', hints: {variant: Phthalo Green}}
+  - {name: 'PURE pigments – SINGLE POTS: Moss', url: 'https://shop/pure?color=Moss', hints: {variant: Moss}}
+  - {name: 'SIGNATURES – SINGLE POTS: Cartacci Red', url: 'https://shop/signatures?color=Cartacci+Red', hints: {variant: Cartacci Red}}
+  - {name: 'SIGNATURES – SINGLE POTS: Cartacci Golden Brown', url: 'https://shop/signatures?color=Cartacci+Golden+Brown', hints: {variant: Cartacci Golden Brown}}
+  - {name: 'VELVET Inks – SINGLE POTS: Orange', url: 'https://shop/velvet?color=Orange', hints: {variant: Orange}}
+  - {name: 'PURE pigments – SINGLE POTS: Grey', url: 'https://shop/pure?color=Grey', hints: {variant: Grey}}
+  - {name: Kimera Kolors – PURE PIGMENTS DISCOUNT BUNDLE, sku: KM-PPS-Bundle}
+archive:
+- {name: The White, set: Kimera Kolors Pure Pigments, code: PW6}
+expected:
+  enrich:
+    The White|Kimera Kolors Pure Pigments: {sku: PW6, imageUrl: 'https://shop/picture.jpg', priceEur: 6.5, sourceUrl: 'https://shop/pure?color=The+White', source: mfr-pegaso}
+  additions:
+  - {name: Cartacci Red, set: Kimera Kolors Danilo Cartacci Signature Set, metallic: false, sourceUrl: 'https://shop/signatures?color=Cartacci+Red', source: mfr-pegaso}
+  - {name: Golden Brown, set: Kimera Kolors Danilo Cartacci Signature Set, metallic: false, sourceUrl: 'https://shop/signatures?color=Cartacci+Golden+Brown', source: mfr-pegaso}
+  - {name: Forest Green, set: Kimera Kolors Expansion Set 2, metallic: false, soldSeparately: false, sourceUrl: 'https://shop/KM-PPS3', source: mfr-pegaso}
+  - {name: Moss, set: Kimera Kolors Expansion Set 2, metallic: false, soldSeparately: false, sourceUrl: 'https://shop/KM-PPS3', source: mfr-pegaso}
+  - {name: Turquoise Deep, set: Kimera Kolors Expansion Set 2, productCode: PB16, metallic: false, soldSeparately: false, sourceUrl: 'https://shop/KM-PPS3', source: mfr-pegaso}
+  - {name: Moss, set: Kimera Kolors Pure Pigments, metallic: false, soldSeparately: false, sourceUrl: 'https://shop/KM-PPS1', source: mfr-pegaso}
+  - {name: Orange, set: Kimera Kolors Pure Pigments, metallic: false, soldSeparately: false, sourceUrl: 'https://shop/KM-PPS1', source: mfr-pegaso}
+  - {name: Phtalo Green, set: Kimera Kolors Pure Pigments, metallic: false, sourceUrl: 'https://shop/pure?color=Phthalo+Green', source: mfr-pegaso}
+  - {name: Orange, set: Velvet Inks, type: Ink, volumeMl: 15, metallic: false, sourceUrl: 'https://shop/velvet?color=Orange', source: mfr-pegaso}
+  candidates:
+  - {name: Kimera Brushes (box), sku: KMB-SET1, url: 'https://shop/KMB-SET1', source: mfr-pegaso, reason: boxed set -- crosses to the product catalog}
+  - {name: Kimera Kolors – DANILO CARTACCI SIGNATURE SET (box), sku: KM-SSDC1, url: 'https://shop/KM-SSDC1', source: mfr-pegaso, reason: boxed set -- crosses to the product catalog}
+  - {name: Kimera Kolors – PURE PIGMENTS EXPANSION SET 2 (box), sku: KM-PPS3, url: 'https://shop/KM-PPS3', source: mfr-pegaso, reason: boxed set -- crosses to the product catalog}
+  - {name: Kimera Kolors – PURE pigments BASE SET (box), sku: KM-PPS1, url: 'https://shop/KM-PPS1', source: mfr-pegaso, reason: boxed set -- crosses to the product catalog}
+  - {name: Kimera Kolors – VELVET Inks (box), sku: KMV-S01, url: 'https://shop/KMV-S01', source: mfr-pegaso, reason: boxed set -- crosses to the product catalog}
+  - {name: 'PURE pigments – SINGLE POTS: Grey', sku: null, url: 'https://shop/pure?color=Grey', source: mfr-pegaso, reason: in no box of paints}
+  - {name: 'PURE pigments – SINGLE POTS: Moss', sku: null, url: 'https://shop/pure?color=Moss', source: mfr-pegaso, reason: in no box of paints}
+  - {name: Kimera Kolors – PURE PIGMENTS DISCOUNT BUNDLE, sku: KM-PPS-Bundle, url: 'https://shop/KM-PPS-Bundle', source: mfr-pegaso, reason: 'no paint, or several products at one price'}

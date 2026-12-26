@@ -1,0 +1,51 @@
+# The range stands behind the last dash of a title, or around the name. Nearly everything is in capitals.
+harvest:
+  ranges:
+  - {set: Abteilung 502 Pigments, codes: 'ABTPF?\d{3}', shelves: [abteilung502], container: jar, volumeMl: 20}
+  - {set: Dual Exo Scenery, codes: 'AK15\d{2}', shelves: [b2b-dual-exo-single], titles: ^DUAL EXO SCENERY}
+  - {set: Dual Exo, codes: 'AK15\d{2}', shelves: [b2b-dual-exo-single], titles: ^DUAL EXO}
+  - {set: Spray, codes: 'AK10\d{2}', shelves: [b2b-sprays], container: spray}
+  - {set: Quick Gen, codes: AK1708\d, shelves: [acrylics-basic-auxiliary]}
+  - {set: Standard (3rd Gen), codes: 'AK\d{3,5}', shelves: [STANDARD]}
+  - {set: Intense (3rd Gen), codes: 'AK\d{3,5}', shelves: [INTENSE]}
+  - {set: Quick Gen, codes: 'AK\d{3,5}', shelves: [QUICK GEN COLOR]}
+  - {set: Weathering Effects, codes: 'AK\d{3,5}', shelves: [paints-weathering-single]}
+  - {set: Standard (3rd Gen), codes: 'AK\d{3,5}', shelves: [3rd-acrylics], titles: '^(?!.*(\s[-–]|[-–]\s))|EFECTO ESCARCHA$'}
+rows:
+  mfr-ak-interactive:
+  - {name: WHITE – INTENSE, sku: AK11001, imageUrl: 'https://shop/picture.jpg', priceEur: 2.27, hints: {categorySlugs: [3rd-acrylics], description: 18ml}}
+  - {name: SKY GREY FS 36463 – STANDARD, sku: AK11012, hints: {categorySlugs: [3rd-acrylics], description: 18ml}}
+  - {name: Nº1 LIGHT GREEN (FS 34151) – AFV, sku: AK11335, hints: {categorySlugs: [3rd-acrylics], description: 18ml}}
+  - {name: DUAL EXO 1A – XTREME WHITE 60ml., sku: AK1501, hints: {categorySlugs: [b2b-dual-exo-single]}}
+  - {name: DUAL EXO SCENERY – 22A – LIGHT STONE 60ml., sku: AK1571, hints: {categorySlugs: [b2b-dual-exo-single]}}
+  - {name: GOLDEN ARMOR SPRAY, sku: AK1052, hints: {categorySlugs: [b2b-sprays], description: a can of 400ml}}
+  - {name: BONE PRIMER – QUICK GEN SPRAY, sku: AK1060, hints: {categorySlugs: [b2b-sprays]}}
+  - {name: RUST – STREAKING EFFECTS, sku: AK301, hints: {categorySlugs: [paints-weathering-single]}}
+  - {name: MEDIUM FOR QUICK GEN PAINTS (18ml), sku: AK17080, hints: {categorySlugs: [acrylics-basic-auxiliary]}}
+  - {name: 'QUICK GEN COLOR GUIDE [PDF]', sku: AK17000GUIDE}
+  - {name: BLOOD EFFECT, sku: AK11260, hints: {categorySlugs: [3rd-acrylics], description: 18ml}}
+  - {name: DRAGON´S GREY – STANDARD, sku: AK11999}
+  - {name: OXIDE – SEMI-ENAMEL, sku: AK4711}
+  - {name: STAINLESS ALLOY PIGMENT, sku: ABTPF611, hints: {categorySlugs: [abteilung502]}}
+archive:
+- {name: Nº1 Light Green (fs34151), set: AFV (3rd Gen), code: AK11335}
+- {name: White, set: Intense (3rd Gen), code: AK11001}
+- {name: Sky Grey, set: Standard (3rd Gen), code: AK11012}
+expected:
+  enrich:
+    Nº1 Light Green (fs34151)|AFV (3rd Gen): {sku: AK11335, sourceUrl: 'https://shop/AK11335', source: mfr-ak-interactive, volumeMl: 18}
+    Sky Grey|Standard (3rd Gen): {sku: AK11012, sourceUrl: 'https://shop/AK11012', source: mfr-ak-interactive, volumeMl: 18}
+    White|Intense (3rd Gen): {imageUrl: 'https://shop/picture.jpg', sku: AK11001, sourceUrl: 'https://shop/AK11001', source: mfr-ak-interactive, volumeMl: 18, priceEur: 2.27}
+  additions:
+  - {name: Stainless Alloy, set: Abteilung 502 Pigments, productCode: ABTPF611, volumeMl: 20, container: jar, sourceUrl: 'https://shop/ABTPF611', source: mfr-ak-interactive}
+  - {name: Xtreme White, set: Dual Exo, productCode: AK1501, volumeMl: 60, container: bottle, sourceUrl: 'https://shop/AK1501', source: mfr-ak-interactive}
+  - {name: Light Stone, set: Dual Exo Scenery, productCode: AK1571, volumeMl: 60, container: bottle, sourceUrl: 'https://shop/AK1571', source: mfr-ak-interactive}
+  - {name: Medium For Quick Gen Paints (18ml), set: Quick Gen, productCode: AK17080, volumeMl: 18, sourceUrl: 'https://shop/AK17080', source: mfr-ak-interactive}
+  - {name: Bone Primer, set: Spray, productCode: AK1060, container: spray, sourceUrl: 'https://shop/AK1060', source: mfr-ak-interactive}
+  - {name: Golden Armor, set: Spray, productCode: AK1052, volumeMl: 400, container: spray, sourceUrl: 'https://shop/AK1052', source: mfr-ak-interactive}
+  - {name: Blood Effect, set: Standard (3rd Gen), productCode: AK11260, volumeMl: 18, sourceUrl: 'https://shop/AK11260', source: mfr-ak-interactive}
+  - {name: Dragon's Grey, set: Standard (3rd Gen), productCode: AK11999, sourceUrl: 'https://shop/AK11999', source: mfr-ak-interactive}
+  - {name: Rust – Streaking Effects, set: Weathering Effects, productCode: AK301, sourceUrl: 'https://shop/AK301', source: mfr-ak-interactive}
+  candidates:
+  - {name: 'QUICK GEN COLOR GUIDE [PDF]', sku: AK17000GUIDE, url: 'https://shop/AK17000GUIDE', source: mfr-ak-interactive, reason: not a single pot of paint}
+  - {name: OXIDE – SEMI-ENAMEL, sku: AK4711, url: 'https://shop/AK4711', source: mfr-ak-interactive, reason: 'single outside promoted ranges (suffix: SEMI-ENAMEL)'}

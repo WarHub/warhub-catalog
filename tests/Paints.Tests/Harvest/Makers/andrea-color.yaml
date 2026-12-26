@@ -1,0 +1,19 @@
+# The title is the name.
+harvest:
+  isOnlySource: true
+  ranges:
+  - {set: Andrea Color, codes: XNAC-.*}
+  - {set: Primer, codes: AMP-.*}
+  paints:
+    AMP-01: {name: Multipurpose Primer (White)}
+rows:
+  mfr-andrea:
+  - {name: Flat White, sku: XNAC-01, imageUrl: 'https://shop/picture.jpg', priceEur: 3.1, ml: 17}
+  - {name: Multipurpose Primer Andrea (White), sku: AMP-01}
+  - {name: Bust of a King, sku: S9-B01}
+expected:
+  additions:
+  - {name: Flat White, set: Andrea Color, productCode: XNAC-01, volumeMl: 17, imageUrl: 'https://shop/picture.jpg', sourceUrl: 'https://shop/XNAC-01', source: mfr-andrea, priceEur: 3.1}
+  - {name: Multipurpose Primer (White), set: Primer, productCode: AMP-01, sourceUrl: 'https://shop/AMP-01', source: mfr-andrea}
+  candidates:
+  - {name: Bust of a King, sku: S9-B01, url: 'https://shop/S9-B01', source: mfr-andrea, reason: no paint}

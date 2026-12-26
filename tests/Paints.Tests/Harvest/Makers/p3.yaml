@@ -1,0 +1,19 @@
+# Only the page of the case says that a paint is metallic. The shop sells more than paints.
+harvest:
+  isOnlySource: true
+  ranges:
+  - {set: P3 Paints, codes: 'SFP3-N\d{3}-S'}
+rows:
+  mfr-warmachine:
+  - {name: 'P3 Paints: Deathless Metal', sku: SFP3-N228-S, imageUrl: 'https://shop/picture.jpg', ean: '5061060702483', priceUsd: 4.65}
+  - {name: 'P3 Paints: Deathless Metal (Pack of 6)', sku: SFP3-N228, hints: {tags: [p3-metallic]}}
+  - {name: 'P3 Paints: Arcane Blue', sku: SFP3-N136-S}
+  - {name: 'Iron Kingdoms: Borderlands & Beyond (PDF)', sku: DIGI-IK12}
+archive:
+- {name: Arcane Blue, set: P3 Paints, code: SFP3-N136-S}
+expected:
+  additions:
+  - {name: Arcane Blue, set: P3 Paints, productCode: SFP3-N136-S, sourceUrl: 'https://shop/SFP3-N136-S', source: mfr-warmachine}
+  - {name: Deathless Metal, set: P3 Paints, productCode: SFP3-N228-S, ean: '5061060702483', imageUrl: 'https://shop/picture.jpg', sourceUrl: 'https://shop/SFP3-N228-S', source: mfr-warmachine, priceUsd: 4.65, metallic: true}
+  candidates:
+  - {name: 'P3 Paints: Deathless Metal (Pack of 6)', sku: SFP3-N228, url: 'https://shop/SFP3-N228', source: mfr-warmachine, reason: multi-bottle pack -- crosses to the product catalog}

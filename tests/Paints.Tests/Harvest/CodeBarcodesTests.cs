@@ -1,0 +1,150 @@
+using WarHub.Catalog.Core;
+
+namespace WarHub.Catalog.Paints.Tests;
+
+/// <summary>How a maker's code finds the barcodes that others state for it.</summary>
+public class CodeBarcodesTests
+{
+    private static HarvestFile Read(string barcodes, string archive, string stores = "", string products = "", string? block = null) => SmallHarvest.Read("acme", $$"""
+        barcodeBlock: {{block}}
+        harvest:
+          barcodes: { {{barcodes}} }
+        archive: [{{archive}}]
+        stores: [{{stores}}]
+        products: [{{products}}]
+        """);
+
+    private static string Item(string sku, string ean, string store = "one") => $"{{sku: {sku}, ean: '{ean}', name: a paint, url: 'https://{store}/{sku}', store: {store}}}";
+
+    private const string Begins = "article: '(?:X-)?(A.*)', begin: 506084";
+
+    [Fact]
+    public void A_barcode_of_the_makers_own_numbers_is_believed()
+    {
+        var paint = Read(Begins, "{name: Black, set: Colors, code: A-1}", Item("X-A1", "5060843100102")).Enrich["Black|Colors"];
+        Assert.Equal(("5060843100102", "https://one/X-A1", "one"), (paint.Ean, paint.SourceUrl, paint.Source));
+    }
+
+    [Fact]
+    public void Another_barcode_needs_two_shops_and_so_does_any_where_the_makers_numbers_are_not_known()
+    {
+        Assert.Equal("rejected barcode 4012345678901", Assert.Single(Read(Begins, "{name: Black, set: Colors, code: A1}", Item("A1", "4012345678901")).Candidates).Reason);
+        Assert.Equal("4012345678901", Read(Begins, "{name: Black, set: Colors, code: A1}", $"{Item("A1", "4012345678901")}, {Item("A1", "4012345678901", "two")}").Enrich["Black|Colors"].Ean);
+        Assert.Empty(Read(Begins, "{name: Black, set: Colors, code: A1}", $"{Item("A1", "4012345678901")}, {Item("A1", "4012345678901")}").Enrich);
+        Assert.Empty(Read("article: '(A.*)'", "{name: Black, set: Colors, code: A1}", Item("A1", "4012345678901")).Enrich);
+    }
+
+    [Theory]
+    [InlineData("A1", "5060843100101", "rejected barcode 5060843100101")]
+    [InlineData("A7", "5060843100102", "no paint of the catalog has this code")]
+    public void A_barcode_with_a_fault_or_without_a_paint_is_told(string sku, string ean, string reason) =>
+        Assert.Equal(reason, Assert.Single(Read(Begins, "{name: Black, set: Colors, code: A1}", Item(sku, ean)).Candidates).Reason);
+
+    [Fact]
+    public void One_barcode_goes_to_one_paint()
+    {
+        var harvest = Read(Begins, "{name: Black, set: Colors, code: A1}, {name: White, set: Colors, code: A2}", $"{Item("A1", "5060843100102")}, {Item("A2", "5060843100102")}");
+        Assert.Equal(["Black|Colors"], harvest.Enrich.Keys.ToList());
+        Assert.Equal("rejected barcode 5060843100102: A1 has it", Assert.Single(harvest.Candidates).Reason);
+    }
+
+    [Fact]
+    public void Shops_can_agree_and_may_leave_out_the_first_zero()
+    {
+        var harvest = Read("article: '(A.*)', begin: 0850", "{name: Black, set: Colors, code: A1}", $"{Item("A1", "850052885076")}, {Item("A1", "850052885076", "two")}");
+        Assert.Equal(("0850052885076", 0, 0), (harvest.Enrich["Black|Colors"].Ean, harvest.Enrich["Black|Colors"].AdditionalEans.Count, harvest.Candidates.Count));
+    }
+
+    [Fact]
+    public void An_article_of_another_brand_is_passed_over() =>
+        Assert.Empty(Read(Begins, "{name: Black, set: Colors, code: A1}", Item("B1", "5060843100102")).Candidates);
+
+    [Fact]
+    public void The_published_barcode_stays_the_first()
+    {
+        var both = $"{Item("A1", "5060843100102")}, {Item("A1", "5060843100119")}";
+        Assert.Equal(("5060843100119", "5060843100102"), Eans(Read(Begins, "{name: Black, set: Colors, code: A1, ean: '5060843100119'}", both)));
+        Assert.Equal((null, "5060843100102"), Eans(Read(Begins, "{name: Black, set: Colors, code: A1, ean: '5060843100119'}", Item("A1", "5060843100102"))));
+
+        static (string?, string) Eans(HarvestFile harvest) => (harvest.Enrich["Black|Colors"].Ean, Assert.Single(harvest.Enrich["Black|Colors"].AdditionalEans));
+    }
+
+    [Fact]
+    public void A_code_that_two_paints_have_means_the_one_that_no_other_replaced()
+    {
+        var harvest = Read(Begins, "{name: New, set: Colors, code: A1}, {name: Old, set: Colors, code: A1, supersededBy: acme/New}", Item("A1", "5060843100102"));
+        Assert.Equal(["New|Colors"], harvest.Enrich.Keys.ToList());
+    }
+
+    [Fact]
+    public void Where_the_barcode_holds_the_code_no_other_is_believed()
+    {
+        var harvest = Read("article: '(\\d+)'", block: "'5060843'", archive: "{name: Black, set: Colors, code: '9001'}, {name: White, set: Colors, code: '10010'}", stores: $"{Item("10010", "5060843100102")}, {Item("9001", "5060843100119")}");
+        Assert.Equal(("5060843100102", null, "one"), (harvest.Enrich["White|Colors"].Ean, harvest.Enrich["White|Colors"].EanFrom, harvest.Enrich["White|Colors"].Source));
+        Assert.Equal(["White|Colors"], harvest.Enrich.Keys.ToList());
+        Assert.Equal("rejected barcode 5060843100119", Assert.Single(harvest.Candidates).Reason);
+    }
+
+    [Fact]
+    public void Shops_leave_out_letters_of_a_code() =>
+        Assert.Equal(["Sepia|Oils"], Read("article: '(ABT.+)', begin: 506084", "{name: Sepia, set: Oils, code: AKABT002}", Item("ABT002", "5060843100102")).Enrich.Keys.ToList());
+
+    [Fact]
+    public void A_product_of_the_same_code_and_name_gives_its_barcodes()
+    {
+        var harvest = Read("ofProducts: true", "{name: Ochre Yellow, set: Colors, code: A1}", products: "{name: OCHER, code: A1, ean: '5060843100102', additionalEans: ['5060843100119', '5060843100000']}, {name: Ochre, maker: other, code: A1, ean: '5060843100126'}");
+        var paint = harvest.Enrich["Ochre Yellow|Colors"];
+        Assert.Equal(("5060843100102", "acme/OCHER", "https://product"), (paint.Ean, paint.EanFrom, paint.SourceUrl));
+        Assert.Equal(["5060843100119"], paint.AdditionalEans);
+    }
+
+    [Fact]
+    public void Shops_add_to_the_barcodes_of_the_product()
+    {
+        var harvest = Read(Begins + ", ofProducts: true", "{name: Black, set: Colors, code: A1}", Item("A1", "5060843100126"), "{name: Black, code: A1, ean: '5060843100102', additionalEans: ['5060843100119']}");
+        Assert.Equal("5060843100102", harvest.Enrich["Black|Colors"].Ean);
+        Assert.Equal<IEnumerable<string>>(["5060843100119", "5060843100126"], harvest.Enrich["Black|Colors"].AdditionalEans);
+    }
+
+    [Theory]
+    [InlineData("Grey", "GRAY PAINT", true)]
+    [InlineData("Viscera Red", "Visceral", true)]
+    [InlineData("Black", "White", false)]
+    [InlineData("Brown", "Bronze", false)]
+    [InlineData("Skin of Orcs", "Blood of Elves", false)]
+    [InlineData("FS 36", "RAL 36", true)]
+    public void The_names_must_share_a_word(string name, string product, bool isSame)
+    {
+        var harvest = Read("ofProducts: true", $"{{name: {name}, set: Colors, code: A1}}", products: $"{{name: {product}, code: A1, ean: '5060843100102'}}");
+        Assert.Equal(isSame, harvest.Enrich.Count == 1);
+        Assert.Equal(isSame ? [] : [$"the product with this code is called {product}"], harvest.Candidates.Select(row => row.Reason).ToList());
+    }
+
+    [Theory]
+    [InlineData("{name: Black, set: Colors, code: A1}", "{name: Black, code: A1, ean: '5060843100102'}, {name: Black, code: A1, ean: '5060843100119'}")]
+    [InlineData("{name: Black, set: Colors, code: A1}, {name: Black, set: Inks, code: A1}", "{name: Black, code: A1, ean: '5060843100102'}")]
+    public void A_code_that_two_have_gives_no_barcode(string archive, string products) =>
+        Assert.Empty(Read("ofProducts: true", archive, products: products).Enrich);
+
+    [Fact]
+    public void An_addition_gets_the_barcode_of_the_product_or_of_a_shop_unless_it_has_one()
+    {
+        var harvest = SmallHarvest.Read("andrea-color", """
+            harvest: {isOnlySource: true, ranges: [{set: Colors}], barcodes: {ofProducts: true, article: '(A.*)', begin: 506084}}
+            rows: {mfr-andrea: [{name: Black, sku: A1}, {name: White, sku: A2, ean: '5060843100119'}, {name: Red, sku: A3}]}
+            archive: [{name: White, set: Colors, code: A2}, {name: Red, set: Colors, code: A3}]
+            stores: [{sku: A3, ean: '5060843100133', name: Red, url: '', store: one}]
+            products: [{name: Black, code: A1, ean: '5060843100102'}, {name: White, code: A2, ean: '5060843100126'}]
+            """);
+        Assert.Equal(["Black 5060843100102", "Red 5060843100133", "White 5060843100119"], harvest.Additions.Select(paint => $"{paint.Name} {paint.Ean}").ToList());
+        Assert.Empty(harvest.Enrich);
+        Assert.Equal("https://shop/A1", harvest.Additions[0].SourceUrl);
+    }
+
+    [Fact]
+    public void A_brand_can_have_the_shops_of_another()
+    {
+        const string archive = "{name: Black, set: Colors, code: A1}";
+        Assert.Empty(Read(Begins + ", storesOf: other", archive, Item("A1", "5060843100102")).Enrich);
+    }
+}

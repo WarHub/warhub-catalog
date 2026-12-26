@@ -1,0 +1,42 @@
+# The title has a number, the brand and the name, and the archive has the number without its letters. With them it has only
+# what this harvest gave it.
+harvest:
+  ranges:
+  - {set: Monument Pro Acrylic Primer, shelves: [Primers]}
+  - {set: Pro Acryl Mediums, shelves: [Paint Mediums]}
+  - {set: AMP Colors, codes: AMP-.*}
+  - {set: Pro Acryl 1-Step, codes: MPA-5.*}
+  - {set: Monument Pro Signature Series, codes: MPA-S.*}
+rows:
+  mfr-monument:
+  - {name: PRO Acryl Turquoise, sku: MPA-900}
+  - {name: PRO Acryl Lost, sku: MPA-901}
+  - {name: PRO Acryl 1-Step 514 - Olive Yellow, sku: MPA-514}
+  - {name: 061 - Pro Acryl Khaki, sku: MPA-061, imageUrl: 'https://shop/picture.jpg', ean: '628504411612', priceUsd: 5.0, hints: {productType: Paint Singles, sizes: [22 ml]}}
+  - {name: 033-Pro Acryl Metallic Medium, sku: MPA-033, hints: {productType: Paint Singles, sizes: [22 ml], tags: [Metallics]}}
+  - {name: Pro Acryl PRIME 002 - Black, sku: MPAP-002, hints: {productType: Primers, sizes: [120 ml]}}
+  - {name: PRO Acryl PRIME 013 - Brush-On White, sku: MPAP-013, hints: {productType: Primers, sizes: [22 ml]}}
+  - {name: S49 - NOVA Orange, sku: MPA-S49, hints: {productType: Paint Singles, sizes: [22 ml]}}
+  - {name: AMP Colors 002 - Cool Grey, sku: AMP-002, hints: {productType: Paint Singles, sizes: [22 ml]}}
+  - {name: Pro Acryl Glaze & Wash Medium, sku: MPAM-001, hints: {productType: Paint Mediums, sizes: [120 ml]}}
+archive:
+- {name: Olive Yellow, set: Pro Acryl 1-Step, code: MPA-514}
+- {name: Turquoise, set: Monument Pro Acrylic Paints}
+- {name: Lost, set: Monument Pro Acrylic Paints, code: '201'}
+- {name: Khaki, set: Monument Pro Acrylic Paints, code: '061'}
+- {name: Metallic Medium, set: Monument Pro Acrylic Paints, code: '033'}
+- {name: PRIME Black, set: Monument Pro Acrylic Primer, code: 002P}
+expected:
+  enrich:
+    Khaki|Monument Pro Acrylic Paints: {sku: MPA-061, ean: 0628504411612, imageUrl: 'https://shop/picture.jpg', volumeMl: 22, sourceUrl: 'https://shop/MPA-061', source: mfr-monument, itemNumber: MPA-061, priceUsd: 5.0}
+    Metallic Medium|Monument Pro Acrylic Paints: {sku: MPA-033, volumeMl: 22, sourceUrl: 'https://shop/MPA-033', source: mfr-monument, metallic: true, itemNumber: MPA-033}
+    PRIME Black|Monument Pro Acrylic Primer: {sku: MPAP-002, volumeMl: 120, container: bottle, sourceUrl: 'https://shop/MPAP-002', source: mfr-monument, itemNumber: MPAP-002}
+    Turquoise|Monument Pro Acrylic Paints: {sku: MPA-900, sourceUrl: 'https://shop/MPA-900', source: mfr-monument, itemNumber: MPA-900}
+  additions:
+  - {name: Cool Grey, set: AMP Colors, productCode: AMP-002, volumeMl: 22, sourceUrl: 'https://shop/AMP-002', source: mfr-monument}
+  - {name: PRIME Brush-On White, set: Monument Pro Acrylic Primer, productCode: MPAP-013, volumeMl: 22, sourceUrl: 'https://shop/MPAP-013', source: mfr-monument}
+  - {name: NOVA Orange, set: Monument Pro Signature Series, productCode: MPA-S49, volumeMl: 22, sourceUrl: 'https://shop/MPA-S49', source: mfr-monument}
+  - {name: Olive Yellow, set: Pro Acryl 1-Step, productCode: MPA-514, sourceUrl: 'https://shop/MPA-514', source: mfr-monument}
+  - {name: Glaze & Wash Medium, set: Pro Acryl Mediums, productCode: MPAM-001, volumeMl: 120, container: bottle, sourceUrl: 'https://shop/MPAM-001', source: mfr-monument}
+  candidates:
+  - {name: PRO Acryl Lost, sku: MPA-901, url: 'https://shop/MPA-901', source: mfr-monument, reason: single outside promoted ranges (renamed?)}

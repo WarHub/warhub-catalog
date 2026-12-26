@@ -1,0 +1,86 @@
+# The shop's page has the facts, and the former site and the list have the plain names. A large bottle is named after the
+# usual one. A page of 17 ml is one that nobody has filled in. Of two paints of one name, that of the former site is first.
+harvest:
+  ranges:
+  - {set: True Metallic Metal, shelves: [true-metallic-metal]}
+  - {set: Model Air, shelves: [model-air, model-air-en]}
+  - {set: Game Color, shelves: [game-color, game-color-en]}
+  - {set: Premium Airbrush Color, shelves: [premium-color]}
+  - {set: Auxiliaries, codes: '73\.21.*', shelves: [never], container: dropper, volumeMl: 18}
+  - {set: Auxiliaries, codes: '26\..*', shelves: [never], container: bottle}
+list:
+  source: vallejo-catalogue
+  lists: [{title: Catalogue, url: 'https://maker/catalogue.pdf', read: 2026-12-01}]
+  ranges:
+  - set: Auxiliaries
+    paints:
+      '73.212': {name: Decal Softener}
+      '26.170': {name: Silicone Oil Cell Medium}
+  - set: Model Air
+    paints:
+      '71.413': {name: A-18F Light Blue, page: a-18f-light-blue}
+rows:
+  mfr-vallejo-shop:
+  - {name: Golden Yellow, sku: '72007', imageUrl: 'https://shop/vallejo-game-color-72007-1.jpg', priceEur: 3.27, hints: {collections: [game-color], sizes: [18 ml]}}
+  - {name: Metallic paint Gun Metal 17 ml - Game Color, sku: '72054', hints: {collections: [game-color]}}
+  - {name: Effect Silver 18 ml - Game Color, sku: '72052', imageUrl: 'https://shop/vallejo-game-color-metallic-72052.jpg', hints: {collections: [game-color], sizes: [18 ml]}}
+  - {name: Texture Grey 18 ml - Game Color, sku: '72090', hints: {collections: [game-color], sizes: [18 ml]}}
+  - {name: Paint Grey 18 ml - Game Color, sku: '72050', hints: {collections: [game-color], sizes: [18 ml]}}
+  - {name: Pintura Oro 18 ml - True Metallic Metal Airbrush, sku: '77170', hints: {collections: [true-metallic-metal], sizes: [18 ml]}}
+  - {name: Decal Fix, sku: '73213', imageUrl: 'https://shop/vallejo-decal-fix-73213.jpg'}
+  - {name: Premium Color Steel 200 ml - Fine Arts, sku: '63003', hints: {collections: [premium-color], sizes: [200 ml]}}
+  - {name: Wash Radiant Yellow 18 ml - True Metallic Metal Shade, sku: '77142', hints: {collections: [true-metallic-metal], sizes: [18 ml]}}
+  - {name: Paint Smith’s ink 18 ml - Game Color, sku: '72091', imageUrl: 'https://shop/vallejo-game-color-ink-72091.jpg', hints: {collections: [game-color], sizes: [18 ml]}}
+  - {name: Premium Color White 200 ml - Fine Arts, sku: '63001', hints: {collections: [premium-color], sizes: [200 ml, 60 ml]}}
+  - {name: Premium Color Red 200 ml - Fine Arts, sku: '63002', hints: {collections: [premium-color], sizes: [200 ml, 60 ml]}}
+  - {name: Premium Color Black 200 ml - Fine Arts, sku: '74601', hints: {collections: [premium-color], sizes: [200 ml]}}
+  - {name: Premium Color White - Fine Arts, sku: '74600', hints: {collections: [premium-color]}}
+  - {name: Decal Softener, sku: '73212', imageUrl: 'https://shop/vallejo-auxiliaries-decal-softener-85ml-73212.jpg'}
+  - {name: Silicone Oil Cell Medium 35 ml - Fine Arts, sku: '26170', imageUrl: 'https://shop/vallejo-15ml-26170.jpg', hints: {sizes: [35 ml, 15 ml]}}
+  - {name: Liquid Watercolor Golden Yellow 500 ml - Fine Arts, sku: '39130', hints: {sizes: [500 ml]}}
+  - {name: 4 TMM Sets Pack, url: 'https://shop/pack'}
+  - {name: Pigment Test 30 g - Game Color, sku: '9', hints: {collections: [game-color], sizes: [30 g]}}
+  - {name: 3B Verde Ruso, sku: '71281', imageUrl: 'https://shop/vallejo-model-air-17ml-71281.jpg', hints: {collections: [model-air]}}
+  mfr-vallejo:
+  - {name: 3B Russian Green, sku: '71281', url: 'https://former/3b-russian-green-71281', hints: {categorySlugs: [model-air-en]}}
+  - {name: 6K Russian Brown, sku: '71282', url: 'https://former/6k-russian-brown-71282', imageUrl: 'https://former/lost.jpg', hints: {categorySlugs: [model-air-en]}}
+  - {name: Grey, sku: '72050', url: 'https://former/grey-72050', hints: {categorySlugs: [game-color-en]}}
+  - {name: Old Book, sku: '75000', url: 'https://former/old-book', hints: {categorySlugs: [books-en]}}
+  - {name: Plata, sku: '72052', url: 'https://former/plata', hints: {categorySlugs: [news-en]}}
+  - {name: A 18F light blue, url: 'https://former/a-18f-light-blue/', missStreak: 2, hints: {categorySlugs: [model-air-en]}}
+  - {name: Arcane Gold, url: 'https://former/arcane-gold', hints: {categorySlugs: [game-color-en]}}
+archive:
+- {name: Gold Yellow, set: Game Color, code: '72.007'}
+- {name: Decal Fix, set: Auxiliaries, code: '73.213'}
+- {name: Steel, set: True Metallic Metal, code: '77.003'}
+- {name: White, set: Premium Airbrush Color, code: '62.001'}
+- {name: Black, set: Surface Primer, code: '70.601'}
+- {name: White, set: Surface Primer, code: '70.600'}
+expected:
+  enrich:
+    Decal Fix|Auxiliaries: {sku: '73.213', imageUrl: 'https://shop/vallejo-decal-fix-73213.jpg', sourceUrl: 'https://shop/73213', source: mfr-vallejo-shop, volumeMl: 18, container: dropper}
+    Gold Yellow|Game Color: {sku: '72.007', imageUrl: 'https://shop/vallejo-game-color-72007-1.jpg', sourceUrl: 'https://shop/72007', source: mfr-vallejo-shop, volumeMl: 18, priceEur: 3.27}
+  additions:
+  - {name: Decal Softener, set: Auxiliaries, productCode: '73.212', imageUrl: 'https://shop/vallejo-auxiliaries-decal-softener-85ml-73212.jpg', sourceUrl: 'https://shop/73212', source: mfr-vallejo-shop, volumeMl: 85, container: dropper}
+  - {name: Silicone Oil Cell Medium, set: Auxiliaries, productCode: '26.170', imageUrl: 'https://shop/vallejo-15ml-26170.jpg', sourceUrl: 'https://shop/26170', source: mfr-vallejo-shop, volumeMl: 35, container: bottle}
+  - {name: Grey, set: Game Color, productCode: '72.050', sourceUrl: 'https://shop/72050', source: mfr-vallejo-shop, volumeMl: 18}
+  - {name: Grey, set: Game Color, productCode: '72.090', sourceUrl: 'https://shop/72090', source: mfr-vallejo-shop, volumeMl: 18}
+  - {name: Gun Metal, set: Game Color, productCode: '72.054', sourceUrl: 'https://shop/72054', source: mfr-vallejo-shop, metallic: true}
+  - {name: Silver, set: Game Color, productCode: '72.052', imageUrl: 'https://shop/vallejo-game-color-metallic-72052.jpg', sourceUrl: 'https://shop/72052', source: mfr-vallejo-shop, volumeMl: 18, metallic: true}
+  - {name: Smith's Ink, set: Game Color, productCode: '72.091', imageUrl: 'https://shop/vallejo-game-color-ink-72091.jpg', sourceUrl: 'https://shop/72091', source: mfr-vallejo-shop, volumeMl: 18, type: Ink}
+  - {name: Test, set: Game Color, productCode: '9', sourceUrl: 'https://shop/9', source: mfr-vallejo-shop, weightG: 30}
+  - {name: 3B Russian Green, set: Model Air, productCode: '71.281', imageUrl: 'https://shop/vallejo-model-air-17ml-71281.jpg', sourceUrl: 'https://shop/71281', source: mfr-vallejo-shop}
+  - {name: 6K Russian Brown, set: Model Air, productCode: '71.282', sourceUrl: 'https://former/6k-russian-brown-71282', source: mfr-vallejo}
+  - {name: A-18F Light Blue, set: Model Air, productCode: '71.413', sourceUrl: 'https://former/a-18f-light-blue/', source: mfr-vallejo}
+  - {name: Black 200 ml, set: Premium Airbrush Color, productCode: '74.601', sourceUrl: 'https://shop/74601', source: mfr-vallejo-shop, volumeMl: 200, container: bottle}
+  - {name: Steel 200 ml, set: Premium Airbrush Color, productCode: '63.003', sourceUrl: 'https://shop/63003', source: mfr-vallejo-shop, volumeMl: 200, container: bottle}
+  - {name: White 200 ml, set: Premium Airbrush Color, productCode: '63.001', sourceUrl: 'https://shop/63001', source: mfr-vallejo-shop, volumeMl: 200, container: bottle}
+  - {name: Pintura Oro, set: True Metallic Metal, productCode: '77.170', sourceUrl: 'https://shop/77170', source: mfr-vallejo-shop, volumeMl: 18, type: Air}
+  - {name: Radiant Yellow, set: True Metallic Metal, productCode: '77.142', sourceUrl: 'https://shop/77142', source: mfr-vallejo-shop, volumeMl: 18, type: Wash, metallic: false}
+  candidates:
+  - {name: Liquid Watercolor Golden Yellow 500 ml - Fine Arts, sku: '39130', url: 'https://shop/39130', source: mfr-vallejo-shop, reason: 'artists'' line, no miniature paint'}
+  - {name: 4 TMM Sets Pack, sku: null, url: 'https://shop/pack', source: mfr-vallejo-shop, reason: 'bundle of products sold on their own, without a code'}
+  - {name: Premium Color Red 200 ml - Fine Arts, sku: '63002', url: 'https://shop/63002', source: mfr-vallejo-shop, reason: larger bottle of a paint the catalog lacks}
+  - {name: Premium Color White - Fine Arts, sku: '74600', url: 'https://shop/74600', source: mfr-vallejo-shop, reason: larger bottle of a paint the catalog lacks}
+  - {name: Arcane Gold, sku: null, url: 'https://former/arcane-gold', source: mfr-vallejo, reason: no catalog code on product slug}
+  - {name: Old Book, sku: '75000', url: 'https://former/old-book', source: mfr-vallejo, reason: 'no set mapping for categories: books-en'}

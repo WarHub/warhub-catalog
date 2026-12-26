@@ -1,0 +1,26 @@
+# A name is a paint's alone, in every range. The archive has some paints without a number.
+harvest:
+  ranges:
+  - {set: Turbo Dork, shelves: [Metallic], type: Metallic, metallic: true}
+  - {set: Turbo Dork, shelves: [TurboShift], type: Colorshift, metallic: true}
+  - {set: Turbo Dork}
+rows:
+  mfr-turbodork:
+  - {name: Absinthe, sku: TDK025076_1, imageUrl: 'https://shop/picture.jpg', ean: '850052885076', priceUsd: 7.5, hints: {productType: Metallic}}
+  - {name: 3D Glasses, sku: TDK015014_1, hints: {productType: TurboShift}}
+  - {name: Turbo Dork Thinning Medium - 120ml, sku: TDK055878, hints: {productType: Medium}}
+  - {name: 3D Glasses (1 Count for Retailers), sku: TDK015014_1R, hints: {productType: Retail}}
+  - {name: Turbo Dork Silicone Mixing Sticks, url: 'https://shop/sticks', hints: {productType: Accessories}}
+  - {name: All The Metallics Bundle, url: 'https://shop/bundle', hints: {productType: Bundle}}
+archive:
+- {name: Absinthe, set: Turbo Dork Metallics}
+expected:
+  enrich:
+    Absinthe|Turbo Dork Metallics: {sku: TDK025076_1, ean: '0850052885076', imageUrl: 'https://shop/picture.jpg', sourceUrl: 'https://shop/TDK025076_1', source: mfr-turbodork, type: Metallic, metallic: true, priceUsd: 7.5}
+  additions:
+  - {name: 3D Glasses, set: Turbo Dork, productCode: TDK015014_1, type: Colorshift, metallic: true, sourceUrl: 'https://shop/TDK015014_1', source: mfr-turbodork}
+  - {name: Thinning Medium 120 ml, set: Turbo Dork, productCode: TDK055878, volumeMl: 120, container: bottle, sourceUrl: 'https://shop/TDK055878', source: mfr-turbodork}
+  candidates:
+  - {name: All The Metallics Bundle, sku: null, url: 'https://shop/bundle', source: mfr-turbodork, reason: 'a bundle or a tool, no paint'}
+  - {name: Turbo Dork Silicone Mixing Sticks, sku: null, url: 'https://shop/sticks', source: mfr-turbodork, reason: 'a bundle or a tool, no paint'}
+  - {name: 3D Glasses (1 Count for Retailers), sku: TDK015014_1R, url: 'https://shop/TDK015014_1R', source: mfr-turbodork, reason: 'a case, rack or display sold to shops'}

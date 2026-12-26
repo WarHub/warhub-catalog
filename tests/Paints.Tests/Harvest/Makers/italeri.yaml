@@ -1,0 +1,31 @@
+# The sheen stands beside the title. It becomes part of a name that several paints share, and the boxes print it better.
+harvest:
+  isOnlySource: true
+  ranges:
+  - {set: Acrylic Paint, shelves: [F], finish: Matte}
+  - {set: Acrylic Paint, shelves: [SG], finish: Satin}
+  - {set: Acrylic Paint, shelves: [G], finish: Gloss}
+  - {set: Acrylic Paint, shelves: [MF, MG], metallic: true}
+  - {set: Acrylic Paint, codes: '\d{4}AP'}
+list:
+  source: italeri-boxes
+  lists: [{title: Boxes, url: 'https://maker/boxes.pdf', read: 2026-12-01}]
+  finishes: {Satin: [4307AP, 4681AP]}
+rows:
+  mfr-italeri-paints:
+  - {name: Clear Acryl, sku: 4636AP, ml: 35, hints: {sheen: F}}
+  - {name: Clear Acryl, sku: 4637AP, ml: 35, hints: {sheen: SG}}
+  - {name: Flat Brown 383, sku: 4858AP, ml: 20, hints: {sheen: F}}
+  - {name: Medium Blue, sku: 4307AP, ml: 20, hints: {sheen: F}}
+  - {name: Gun Metal, sku: 4681AP, ml: 20, hints: {sheen: MG}}
+  - {name: Gold, sku: 4671AP, ml: 20, hints: {sheen: MF}}
+  - {name: Gold, sku: 4672AP, ml: 20, hints: {sheen: MG}}
+expected:
+  additions:
+  - {name: Brown 383, set: Acrylic Paint, productCode: 4858AP, volumeMl: 20, finish: Matte, sourceUrl: 'https://shop/4858AP', source: mfr-italeri-paints}
+  - {name: Flat Clear Acryl, set: Acrylic Paint, productCode: 4636AP, volumeMl: 35, finish: Matte, sourceUrl: 'https://shop/4636AP', source: mfr-italeri-paints}
+  - {name: Gun Metal, set: Acrylic Paint, productCode: 4681AP, volumeMl: 20, finish: Satin, sourceUrl: 'https://shop/4681AP', source: mfr-italeri-paints}
+  - {name: Medium Blue, set: Acrylic Paint, productCode: 4307AP, volumeMl: 20, finish: Satin, sourceUrl: 'https://shop/4307AP', source: mfr-italeri-paints}
+  - {name: Metal Flat Gold, set: Acrylic Paint, productCode: 4671AP, volumeMl: 20, metallic: true, sourceUrl: 'https://shop/4671AP', source: mfr-italeri-paints}
+  - {name: Metal Gloss Gold, set: Acrylic Paint, productCode: 4672AP, volumeMl: 20, metallic: true, sourceUrl: 'https://shop/4672AP', source: mfr-italeri-paints}
+  - {name: Semi Gloss Clear Acryl, set: Acrylic Paint, productCode: 4637AP, volumeMl: 35, finish: Satin, sourceUrl: 'https://shop/4637AP', source: mfr-italeri-paints}

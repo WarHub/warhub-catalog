@@ -1,0 +1,101 @@
+using WarHub.Catalog.Core;
+
+namespace WarHub.Catalog.Paints.Tests;
+
+/// <summary>What a maker's printed list adds to its shop, told with the shop of Andrea Color.</summary>
+public class PrintedPaintsTests
+{
+    private static HarvestFile Read(string list, string rest = "", string printed = "https://maker/list.pdf") => SmallHarvest.Read("andrea-color", $$"""
+        harvest: {ranges: [{set: Colors, codes: 'A\d', volumeMl: 17}]}
+        list:
+          source: the-list
+          lists: [{title: List, url: '{{printed}}', page: 'https://maker/list', read: 2026-12-01}]
+          {{list}}
+        {{(rest.Contains("rows:", StringComparison.Ordinal) ? "" : "rows: {mfr-andrea: []}")}}
+        {{rest}}
+        """);
+
+    [Fact]
+    public void A_paint_that_the_shop_lacks_is_added()
+    {
+        var harvest = Read("ranges: [{set: Colors, status: discontinued, container: jar, soldSeparately: false, paints: {A1: {name: Black, finish: Matte}, A2: {name: White, volumeMl: 60}}}]",
+            "rows: {mfr-andrea: [{name: WEISS, sku: A2, priceEur: 2, missStreak: 1}]}");
+        var (black, white) = (harvest.Additions[0], harvest.Additions[1]);
+        Assert.Equal(("A1", 17, Container.Jar, Status.Discontinued, "Matte", false), (black.ProductCode, black.VolumeMl, black.Container, black.Status, black.Finish, black.SoldSeparately));
+        Assert.Equal(("the-list", "https://maker/list.pdf"), (black.Source, black.SourceUrl));
+        Assert.Equal(("White", "A2", 60, 2m, "mfr-andrea", null), (white.Name, white.ProductCode, white.VolumeMl, white.PriceEur, white.Source, white.SoldSeparately));
+        Assert.Equal(Status.Discontinued, white.Status); // And not only suspected, because the shop's page is missing.
+        Assert.Equal(2, harvest.Additions.Count);
+    }
+
+    [Fact]
+    public void A_paint_that_the_archive_has_from_the_list_stays_an_addition()
+    {
+        var harvest = Read("ranges: [{set: Colors, paints: {A1: {name: Black}}}]", "rows: {mfr-andrea: [{name: Black, sku: A1}]}\narchive: [{name: Black, set: Colors, code: A1}]");
+        Assert.Empty(harvest.Enrich);
+        Assert.Equal("mfr-andrea", Assert.Single(harvest.Additions).Source);
+    }
+
+    [Fact]
+    public void Where_the_maker_prints_no_codes_the_name_tells_whether_the_shop_has_it()
+    {
+        var harvest = Read("ranges: [{set: Blends, url: 'https://maker/blends', paints: [{name: Black}, {name: Grey}]}]", "rows: {mfr-andrea: [{name: BLACK, sku: A1}]}");
+        Assert.Equal(["Grey", "BLACK"], harvest.Additions.Select(paint => paint.Name).ToList());
+        Assert.Equal("https://maker/blends", harvest.Additions[0].SourceUrl);
+    }
+
+    [Fact]
+    public void A_list_that_is_a_picture_is_cited_by_its_page() =>
+        Assert.Equal("https://maker/list", Assert.Single(Read("ranges: [{set: Colors, paints: {A1: {name: Black}}}]", printed: "https://maker/list.png").Additions).SourceUrl);
+
+    [Fact]
+    public void A_withdrawn_range_is_discontinued_and_its_paints_go_on_in_the_new_one()
+    {
+        var harvest = Read("ranges: []\n  withdrawn: {Old: New}", "archive: [{name: Black, set: Old, code: B1}, {name: Black, set: New, code: B2}, {name: White, set: Old, code: B3}]");
+        Assert.Equal((Status.Discontinued, "andrea-color/Black", "https://maker/list.pdf"), (harvest.Enrich["Black|Old"].Status, harvest.Enrich["Black|Old"].SupersededBy, harvest.Enrich["Black|Old"].SourceUrl));
+        Assert.Equal((Status.Discontinued, null), (harvest.Enrich["White|Old"].Status, harvest.Enrich["White|Old"].SupersededBy));
+        Assert.Equal(2, harvest.Enrich.Count);
+    }
+
+    [Fact]
+    public void What_the_list_just_lacks_is_only_suspected()
+    {
+        var harvest = Read("ranges: []\n  absent: {Old: New}\n  absentPaints: {why: [B3]}", "archive: [{name: Black, set: Old, code: B1}, {name: Red, set: New, code: B2}, {name: White, set: New, code: B3}, {name: Black, set: New, code: B4}]");
+        Assert.Equal(["Black|Old", "White|New"], harvest.Enrich.Keys.ToList());
+        Assert.All(harvest.Enrich.Values, paint => Assert.Equal(Status.SuspectedDiscontinued, paint.Status));
+        Assert.Equal("andrea-color/Black", harvest.Enrich["Black|Old"].SupersededBy);
+    }
+
+    [Fact]
+    public void A_paint_replaced_by_one_that_nobody_can_name_is_not_suspected()
+    {
+        var harvest = Read("ranges: []\n  absent: {Old: New}\n  replaces: {B9: B1}", "archive: [{name: Black, set: Old, code: B1}]");
+        Assert.Empty(harvest.Enrich);
+        Assert.Equal("B1", Assert.Single(harvest.Candidates).Sku);
+    }
+
+    [Fact]
+    public void A_replaced_paint_is_discontinued_and_names_the_new_one()
+    {
+        var harvest = Read("ranges: [{set: Colors, paints: {A1: {name: Black}, A2: {name: Red, previous: B4}}}]\n  replaces: {B2: B1, A1: B3, B9: B5, A2: B7, B8: B6}\n  absentPaints: {why: [B6]}",
+            "archive: [{name: Old White, set: Old, code: B1}, {name: White, set: New, code: B2}, {name: Old Black, set: Old, code: B3}, {name: Old Red, set: Old, code: B4}, {name: Old Blue, set: Old, code: B5}, {name: Gone, set: Old, code: B6}]");
+        Assert.Equal(["Gone: ", "Old Black: Black|Colors", "Old Red: Red|Colors", "Old White: andrea-color/White"], harvest.Enrich.Select(paint => $"{paint.Key.Split('|')[0]}: {paint.Value.SupersededBy}").ToList());
+        Assert.All(harvest.Enrich.Values.Skip(1), paint => Assert.Equal(Status.Discontinued, paint.Status));
+        Assert.Equal(["B7: the old reference of A2, by a code alone: the catalogue does not name it", "B5: the old reference of B9, by a code alone: the catalogue does not name it"], harvest.Candidates.Select(row => $"{row.Sku}: {row.Reason}").ToList());
+    }
+
+    [Fact]
+    public void A_new_paint_is_no_successor_by_a_name_that_the_archive_has_too()
+    {
+        var harvest = Read("ranges: [{set: Colors, paints: {A1: {name: Black}}}]\n  replaces: {A1: B1}", "archive: [{name: Black, set: Colors, code: B1}]");
+        Assert.Empty(harvest.Enrich);
+        Assert.Equal("B1", Assert.Single(harvest.Candidates).Sku);
+    }
+
+    [Fact]
+    public void A_paint_that_the_shop_still_sells_is_not_gone()
+    {
+        var harvest = Read("ranges: []\n  withdrawn: {Old: New}", "rows: {mfr-andrea: [{name: Black, sku: B1}]}\narchive: [{name: Black, set: Old, code: B1}]");
+        Assert.Null(harvest.Enrich["Black|Old"].Status);
+    }
+}

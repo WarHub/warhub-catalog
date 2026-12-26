@@ -1,0 +1,25 @@
+# The site writes the number with a zero before it, and says which colours a paint has, metallic among them.
+harvest:
+  ranges:
+  - {set: Master Series Paints Core Colors, shelves: [Master Series Paints Core Colors]}
+  - {set: Master Series Paints High Density, shelves: [Master Series Paints High Density]}
+rows:
+  mfr-reaper:
+  - {name: Red Brick, sku: 09001, priceUsd: 3.89, hints: {line: Master Series Paints Core Colors, colorTags: [red], category: paint}}
+  - {name: Honed Steel, sku: 09053, hints: {line: Master Series Paints Core Colors, colorTags: [grey, Metallic], category: paint}}
+  - {name: Mist Green, sku: 09168, missStreak: 1, hints: {line: Master Series Paints Core Colors, colorTags: [green], category: paint}}
+  - {name: HD Dragon Blue, sku: '29815', hints: {line: Master Series Paints High Density, category: paint}}
+  - {name: Learn To Paint Bag, sku: 08906, hints: {category: accessory}}
+  - {name: Clear Paint, sku: 09900, hints: {category: paint}}
+archive:
+- {name: Red Brick, set: Master Series Paints Core Colors, code: '9001'}
+expected:
+  enrich:
+    Red Brick|Master Series Paints Core Colors: {sku: '9001', sourceUrl: 'https://shop/09001', source: mfr-reaper, priceUsd: 3.89, metallic: false}
+  additions:
+  - {name: Honed Steel, set: Master Series Paints Core Colors, productCode: '9053', sourceUrl: 'https://shop/09053', source: mfr-reaper, metallic: true}
+  - {name: Mist Green, set: Master Series Paints Core Colors, productCode: '9168', sourceUrl: 'https://shop/09168', source: mfr-reaper, metallic: false, status: suspected-discontinued}
+  - {name: HD Dragon Blue, set: Master Series Paints High Density, productCode: '29815', sourceUrl: 'https://shop/29815', source: mfr-reaper}
+  candidates:
+  - {name: Learn To Paint Bag, sku: 08906, url: 'https://shop/08906', source: mfr-reaper, reason: not a paint (accessory)}
+  - {name: Clear Paint, sku: 09900, url: 'https://shop/09900', source: mfr-reaper, reason: unmapped line (none)}

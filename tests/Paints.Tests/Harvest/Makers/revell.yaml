@@ -1,0 +1,33 @@
+# The name stands in quotes, and the sheen beside it parts each range. The shop's number ends with that of the pack.
+harvest:
+  isOnlySource: true
+  ranges:
+  - {set: Email Color, codes: '32\d{3}'}
+  - {set: Spray Color, codes: '34\d{3}'}
+  paints:
+    39005: {name: Airbrush Clean, set: Auxiliaries, volumeMl: 500, container: spray}
+rows:
+  mfr-revell:
+  - {name: '"Clear Gloss" Email Color Enamel - 14ml', sku: '321019090', hints: {sizes: [14 ml]}}
+  - {name: '"Clear Matt" Email Color Enamel - 14ml', sku: '321029090', hints: {sizes: [14 ml]}}
+  - {name: '"Clear Orange" Email Color Enamel - 14ml', sku: '327309090', hints: {sizes: [14 ml]}}
+  - {name: Gloss "White" (RAL 9010) Email Color Enamel - 14ml, sku: '321049090', imageUrl: 'https://shop/picture.jpg', ean: '42022657', priceEur: 2.79, hints: {sizes: [14 ml]}}
+  - {name: Metallic "Silver" Email Color Enamel - 14ml, sku: '321909090', hints: {sizes: [14 ml]}}
+  - {name: Silk "Luminous Red" (RAL 3026) Email Color - 14ml, sku: '323329090', hints: {sizes: [14 ml]}}
+  - {name: 'Met. "Lum. Blue" Email Color', sku: '321939090'}
+  - {name: 'Shiny "Green" Email Color', sku: '321949090'}
+  - {name: Clear "Gloss" Spray Color Acrylic Aerosol - 100ml, sku: '341019090', hints: {sizes: [100 ml]}}
+  - {name: Revell "Airbrush Clean" Cleaning Spray - 500ml, sku: '390059090', hints: {sizes: [500 ml]}}
+expected:
+  additions:
+  - {name: Airbrush Clean, set: Auxiliaries, productCode: '39005', volumeMl: 500, container: spray, sourceUrl: 'https://shop/390059090', source: mfr-revell}
+  - {name: Clear Gloss, set: Email Color - Gloss, productCode: '32101', finish: Gloss, sourceUrl: 'https://shop/321019090', source: mfr-revell}
+  - {name: Clear Orange, set: Email Color - Gloss, productCode: '32730', finish: Gloss, type: Transparent, sourceUrl: 'https://shop/327309090', source: mfr-revell}
+  - {name: White, set: Email Color - Gloss, productCode: '32104', finish: Gloss, ean: '42022657', imageUrl: 'https://shop/picture.jpg', sourceUrl: 'https://shop/321049090', source: mfr-revell, priceEur: 2.79}
+  - {name: Clear Matt, set: Email Color - Matt, productCode: '32102', finish: Matte, sourceUrl: 'https://shop/321029090', source: mfr-revell}
+  - {name: Luminous Blue, set: Email Color - Metallic, productCode: '32193', finish: Metallic, sourceUrl: 'https://shop/321939090', source: mfr-revell}
+  - {name: Silver, set: Email Color - Metallic, productCode: '32190', finish: Metallic, sourceUrl: 'https://shop/321909090', source: mfr-revell}
+  - {name: Luminous Red, set: Email Color - Silk, productCode: '32332', finish: Satin, sourceUrl: 'https://shop/323329090', source: mfr-revell}
+  - {name: Clear Gloss, set: Spray Color - Gloss, productCode: '34101', finish: Gloss, sourceUrl: 'https://shop/341019090', source: mfr-revell}
+  candidates:
+  - {name: 'Shiny "Green" Email Color', sku: '321949090', url: 'https://shop/321949090', source: mfr-revell, reason: no paint}

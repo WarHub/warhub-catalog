@@ -1,0 +1,26 @@
+# The archive knows some paints under a number of another range, so a paint is found by its name and range.
+harvest:
+  onlySourceOf: [Scalecolor Games]
+  ranges:
+  - {set: Scale Color Range, shelves: [scalecolor-individual]}
+  - {set: Artist Range, shelves: [artist-individuales]}
+  - {set: Scalecolor Games, shelves: [scalecolor-games-individuales]}
+  paints:
+    SCG-21: {name: Green-eyed Monster}
+rows:
+  mfr-scale75:
+  - {name: ABYSSAL BLUE, sku: SC-08, imageUrl: 'https://shop/picture.jpg', priceEur: 2.65, hints: {collections: [scalecolor-individual]}}
+  - {name: GREEN-EYED MONSTER, sku: SCG-21, hints: {collections: [scalecolor-games-individuales]}}
+  - {name: ALIZARIN GREEN, sku: SART-62, hints: {collections: [artist-individuales]}}
+  - {name: DR FLOWS PAINT CASE, sku: SFLOW-000, hints: {collections: [floww-oleos, novedades]}}
+archive:
+- {name: Alizarin Green, set: Artist Range, code: SC-08}
+- {name: Abyssal Blue, set: Scale Color Range}
+expected:
+  enrich:
+    Abyssal Blue|Scale Color Range: {sku: SC-08, imageUrl: 'https://shop/picture.jpg', sourceUrl: 'https://shop/SC-08', source: mfr-scale75, priceEur: 2.65}
+    Alizarin Green|Artist Range: {sku: SART-62, sourceUrl: 'https://shop/SART-62', source: mfr-scale75}
+  additions:
+  - {name: Green-eyed Monster, set: Scalecolor Games, productCode: SCG-21, sourceUrl: 'https://shop/SCG-21', source: mfr-scale75}
+  candidates:
+  - {name: DR FLOWS PAINT CASE, sku: SFLOW-000, url: 'https://shop/SFLOW-000', source: mfr-scale75, reason: 'sets/unmapped collections: floww-oleos,novedades'}
