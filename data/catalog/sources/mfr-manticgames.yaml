@@ -4,18 +4,16 @@ makes: [mantic-games]
 strategy: woo-store-api
 baseUrl: https://www.manticgames.com
 scope:
-  # Woo's Store API has no per-product vendor field at all (unlike Shopify) -- this whole store
-  # IS the manufacturer's own catalog, so the manufacturer is pinned here and resolved through
-  # Taxonomy.manufacturer_for_vendor (same mechanism shopify.py uses per-product, called once).
+  # The shop's list names no maker: apart from `makerBySku` below everything in it is Mantic's. This has to be
+  # one of the names in taxonomy/manufacturers.yaml, not the slug.
   manufacturer: Mantic Games
-  # Confirmed live 2026-07-13 (curl.exe, bot UA): every sampled product's prices.currency_code
-  # was "GBP" (page 1, page 500, page 200, plus several category-filtered samples).
+  # Every product looked at on 2026-07-13 had its prices in GBP.
   currency: gbp
-  # Detail-fetch the product's own permalink HTML and pull gtin/gtin13 out of its JSON-LD --
-  # confirmed live that most Mantic products have NO gtin (events, most miniatures kits), but at
-  # least some retail-distributed books do (e.g. "Kings of War FRACTURE (Hardback Edition)",
-  # gtin 9781911516675, the real fixture this strategy's tests assert against).
+  # The list states no barcode. Most products' pages state none either (events, most miniatures kits), but some
+  # books do, such as "Kings of War FRACTURE (Hardback Edition)", 9781911516675 (seen on 2026-07-13), so the
+  # pages are read too.
   gtinFromJsonLd: true
+schedule: {group: B, budget: 3000}
 politeness:
   rps: 0.5
 # The shop also sells other makers' paints, brushes and sprays, under the makers' own numbers. On
@@ -30,15 +28,11 @@ makerBySku:
 # `mantic-games/test-product` until 2026-08-12. Name "Test product", no sku, no gtin, and
 # mfr-manticgames is its only evidence. The key is Woo's opaque numeric product id rather than a
 # slug, which is what this store's observation keys are made of; if Mantic ever renumbers it the
-# exclusion simply stops matching (a stale entry excludes nothing and is harmless) and the
-# tripwire test catches the reappearance.
+# exclusion simply stops matching (a stale entry excludes nothing and is harmless).
 excludeKeys:
   - '202218'
 contract:
-  # Evidence-based floor (~85% of observed): live X-WP-Total header, 2026-07-13
-  # (GET /wp-json/wc/store/products?per_page=2&page=1) read exactly 2789 products store-wide.
-  # 2789 * 0.85 = 2370.65, floored to 2370. Contracts are drop detectors, not aspirations --
-  # controller policy, see task-8-report.md.
+  # 85% of what there was: the shop counted 2,789 products on 2026-07-13. 2789 * 0.85 = 2370.65.
   minCount: 2370
   maxDropPct: 30
   requiredFieldRates:

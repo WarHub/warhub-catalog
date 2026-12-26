@@ -1,21 +1,26 @@
-# Manual corrections to the paint catalog. Hand-edited; read by tools/WarHub.PaintCatalog.Tool
-# (--overrides). Every section is keyed by brand slug and read independently, so a mistake in one
-# section cannot silently disable another.
+# What people decided about paints. Hand-edited; read by `warhub paints`. Every section is keyed by
+# brand slug.
+#
+# UPSTREAM, here and below, is the list of paints that the brands began with, the tables of
+# Arcturus5404/miniature-paints. THE ARCHIVE is what data/paints/brands/ holds already, and no run
+# takes a paint out of it unless `retract:` says so.
 #
 #   <brand-slug>:  "{Name}|{Set}" -> field overrides (name, set, productCode, hex, volumeMl,
-#                  weightG, packaging, ean, additionalEans, priceGbp/Usd/Eur/Cad, supersededBy,
-#                  isDiscontinued, soldSeparately, colourless, role)
+#                  weightG, packaging, ean, additionalEans, supersededBy, isDiscontinued,
+#                  colourless, role). Where two paints share a name and a set the key is
+#                  "{Name}|{Set}|{ProductCode}".
 #                  The key is always the name the SOURCE gives the paint. Everything generated from
 #                  the published catalog (harvest/, swatches/) goes by the corrected one.
+#                  In this and every other key made of name and set, capitals, spaces and quotes at
+#                  the ends do not count.
 #
-#   additions:     <brand-slug> -> list of MINTED paints (name, set, productCode, ean, imageUrl,
-#                  supersededBy, soldSeparately, volumeMl, packaging, status). For records a maintainer researched that NO upstream source
-#                  supplies. Distinct from data/paints/harvest/*.yaml `additions:`, which are
-#                  GENERATED from observed manufacturer listings and rewritten by the generator.
-#   aliases:       <brand-slug> -> {new identity key: old identity key} (reconciler renames)
-#                  Every change of name, set, code or hex needs one, except a change of capitals
-#                  only, which leaves the identity as it was.
-#   retract:       <brand-slug> -> [identity key] (drop from the archive)
+#   additions:     <brand-slug> -> list of ADDED paints (name, set, productCode, ean, soldSeparately,
+#                  volumeMl, packaging, status, source). For records a maintainer researched that NO
+#                  upstream source supplies, on a brand without a roster. Distinct from data/paints/harvest/*.yaml `additions:`, which `warhub
+#                  paints` writes from what makers and shops list.
+#   aliases:       <brand-slug> -> {the key a paint has now: the key it was archived under}. Says
+#                  that the two are one paint, which keeps its id and its history.
+#   retract:       <brand-slug> -> [key] (drop from the archive)
 #   formerIds:     <brand-slug> -> {retired id: id of the paint it was}. Every id in a brand file's
 #                  `retiredIds` has an entry; `~` where it named something that is no paint.
 #   adopt:         <brand-slug> -> {"{Name}|{Set}" or stored id: release key}. For a brand built
@@ -29,9 +34,8 @@
 # (formerNames), because GW's spelling replaces the archive's; two keys naming one record fail the
 # run, and a key naming no record is reported.
 #
-# Minted paints are appended before the enrichment chain, so volume/container/type/finish/barcodes
-# come from the same tables a native paint uses. They are born colour-less (hex "", r/g/b 0) like
-# harvest additions; a swatch-extraction pass or an explicit `hex:` override fills the colour later.
+# An added paint gets its size, container, type and finish from its range, as every other paint
+# does. It has no colour (hex "", r/g/b 0) until a chart (swatches/) or a `hex:` here gives it one.
 
 additions:
   ak-interactive:
@@ -40,22 +44,21 @@ additions:
     #   - AK17082 WOLF BLUE GREY *Special color only for this set - not sold separately.*
     # Code, name, range and commercial status, all in the source's own words. Nothing STATED HERE
     # is inferred; the only thing missing is a product page, and the source explains why there is
-    # none. That is a claim about the four keys below, not about the published record -- see the
-    # note on derived fields at the end of this block.
+    # none. That is a claim about the four keys below, not about the published record, whose size,
+    # container, type and finish come from the range (data/paints/makers/ak-interactive.yaml).
     #
-    # WHY IT IS MINTED RATHER THAN LEFT AS A REFUSAL, which is the opposite of the usual answer
+    # WHY IT IS ADDED RATHER THAN LEFT AS A REFUSAL, which is the opposite of the usual answer
     # in this repo. `unresolved:` is right when the CATALOG has a gap -- when a code names a paint
     # we simply failed to acquire, refusing says "go and look". Here there is nothing to go and
     # look at: no page exists, no future acquisition can find one, and the refusal would stand
     # forever while the evidence it needs sits committed three files away. A permanent refusal
     # over settled evidence is not caution, it is a record we declined to write.
     #
-    # And this is the record that matters MOST, by the catalog's own stated purpose. The
-    # equivalence pass argues it about discontinued paints: somebody holding a pot nobody makes
-    # anymore is the single most likely person to need the catalog. A set-exclusive colour is the
-    # extreme of that -- it has no page to search, no shop listing, no barcode to scan. Someone
-    # holding this bottle and reading "AK17082 WOLF BLUE GREY" off the label has exactly one way
-    # to find out what it is, and this is it.
+    # And this is the record that matters MOST, by the catalog's own stated purpose. Somebody
+    # holding a pot nobody makes anymore is the single most likely person to need the catalog. A
+    # set-exclusive colour is the extreme of that -- it has no page to search, no shop listing, no
+    # barcode to scan. Someone holding this bottle and reading "AK17082 WOLF BLUE GREY" off the
+    # label has exactly one way to find out what it is, and this is it.
     #
     # THE CODE IS THE IDENTIFIER, and it is real. AK's Quick Gen numbering runs AK17001-AK17079
     # for the 79 retail colours (complete in the archive, zero gaps), then AK17080 and AK17081 for
@@ -68,19 +71,12 @@ additions:
     # absent rather than blank, and must stay absent: inventing one would be the only field on this
     # record with no basis at all.
     #
-    # Born colour-less (hex "", r/g/b 0) like every other minted paint. `soldSeparately: false` is
-    # the whole reason that field exists -- without it this publishes as status current /
-    # availability unknown, indistinguishable from a pot you can walk in and buy.
+    # `soldSeparately: false` is the whole reason that field exists -- without it this publishes as
+    # status current / availability unknown, indistinguishable from a pot you can walk in and buy.
     #
-    # FOUR PUBLISHED FIELDS ARE DERIVED, NOT STATED, and saying so is the honest version of the
-    # sentence at the top of this block. A human wrote exactly four keys here -- name, set,
-    # productCode, soldSeparately. The committed record additionally carries volumeMl 18 and
-    # container dropper, which come from VolumeTable's `["Quick Gen"], 18, "dropper"` row, and type
-    # Standard / finish Matte from the classifiers. The volume rule is itself evidenced -- AK's own
-    # full-range listing says "79 COLORS + 1 MEDIUM 18ML" -- but it is evidence about the RANGE, and
-    # no source states the volume of THIS pot, which has no listing to state one. That is the same
-    # treatment every minted paint in this file gets, and it is defensible; what was not defensible
-    # was calling the result "fully-sourced" while four of its published fields came from a table.
+    # The size of 18 ml is itself evidenced -- AK's own full-range listing says "79 COLORS + 1
+    # MEDIUM 18ML" -- but it is evidence about the RANGE. No source states the volume of THIS pot,
+    # which has no listing to state one.
     - name: Wolf Blue Grey
       set: Quick Gen
       productCode: AK17082
@@ -92,11 +88,11 @@ additions:
     # 2026-08-09, exact-sku search, no result), while every other refused code from those same
     # sets either answered or turned out to be a brush.
     #
-    # Same shape as reaper's 29107/29815, and minted for the same reason: a discontinued single
+    # Same shape as reaper's 29107/29815, and added for the same reason: a discontinued single
     # that a currently-sold box still contains is precisely the record someone holding the pot
     # needs, and the catalog is the only place left that can hold it. Both codes sit inside AK's
     # 3rd Gen AK11xxx block (502 codes committed), so they are gaps in a covered range rather than
-    # products of some line nobody swept -- there is no descriptor change that would recover them.
+    # products of some line nobody read.
     #
     # NO `soldSeparately` KEY, and the omission is the statement. AK17082 above carries `false`
     # because Warlord's listing SAYS "not sold separately". These two say nothing of the kind --
@@ -105,7 +101,7 @@ additions:
     # manufacturing decision.
     #
     # AK11388's `set` IS A GUESS, and this block used to be silent about the one field that is.
-    # `set` is half the identity key, so it cannot be left absent the way `soldSeparately` can --
+    # `set` tells one paint from another, so it cannot be left absent the way `soldSeparately` can --
     # something has to be written, and nothing states it. Three signals disagree, measured over the
     # committed AK11xxx blocks 2026-08-11:
     #
@@ -117,18 +113,17 @@ additions:
     #                            PILOT UNIFORM COLORS" and AK11691 "WWII US PILOT UNIFORM COLORS".
     #                            Harnesses and uniform belts on pilots is figure painting, not
     #                            armour.
-    #   THE RECORD SAYS STANDARD, which is what is written below. Excluding this mint, Standard
+    #   THE RECORD SAYS STANDARD, which is what is written below. Without this entry, Standard
     #                            (3rd Gen) runs AK11002-AK11262 (n=182); AK11388 sits 126 codes
     #                            above its top and is the only member above AK11262.
     #
-    # AND THE CHOICE IS SELF-CONFIRMING, which is the trap worth naming: computed WITHOUT this mint
+    # AND THE CHOICE IS SELF-CONFIRMING, which is the trap worth naming: computed WITHOUT this entry
     # Standard reads AK11002-AK11262, computed WITH it the same block reads AK11002-AK11388. The
-    # mint is the only thing that stretches the range far enough to cover its own code, so "it fits
+    # entry is the only thing that stretches the range far enough to cover its own code, so "it fits
     # in Standard" is an artefact of having put it there.
     #
     # Left as Standard rather than moved, deliberately. Moving it to AFV would trade one guess for
-    # a better-argued guess and churn the identity key -- the brand record, two set-contents members
-    # and a _liveness key -- while still asserting something no source says. The honest fix is to
+    # a better-argued guess, while still asserting something no source says. The honest fix is to
     # stop the value looking settled. A source that states the range replaces this paragraph; AK's
     # four published 3rd Gen full-range maps do not, having been checked and not naming AK11388 at
     # all, which is itself consistent with a colour AK stopped listing.
@@ -507,11 +502,13 @@ additions:
       packaging: bottle
 
 # Renames. `{Set}|{Name}|{ProductCode}|{Hex}` (NOT the `{Name}|{Set}` grammar of the field
-# overrides below), NEW key -> OLD key, whole-string NFKC/whitespace/case-normalized by
-# NameNormalizer, so readable casing here is cosmetic. This is the ONLY rename path paints have:
-# PaintRecordAdapter.Url => null deliberately disables URL-based rename detection, so without an
-# entry here a changed name does not rename a record -- CatalogReconciler falls to step 4 and
-# MINTS a new one, stranding the old.
+# overrides below), NEW key -> OLD key. Capitals, spaces and quotes at the ends do not count, and
+# neither does the hex: a change of colour alone needs no entry.
+#
+# A paint finds its archived record by set, name and code, first as they are now and then as its
+# source spells them, so a name corrected in this file finds it too. An entry is needed where
+# neither fits: the source itself changed the spelling, or the archive holds a third one. Without
+# it the paint is taken for a new one and stands beside its old record.
 aliases:
   ak-interactive:
     # Names broken upstream: a search-and-replace that put AK into Hairyokushoku, slips of the
@@ -523,10 +520,7 @@ aliases:
     'Air|FS 36251 Aggressor Grey|AK2142|#75807C': 'Air|FS 36251 Agressor Grey|AK2142|#75807C'
     'Figures|Grey Green / Field Grey Lights -68-|AK3143|#787A53': 'Figures|Grey Green / Filed Grey Lights -68-|AK3143|#787A53'
     'Air (3rd Gen)|Radome & Wheel Hub Green|AK11919|#2C652E': 'Air (3rd Gen)|Radome &amp; Wheel Hub Green|AK11919|#2C652E'
-    # Paired with the `colourless: true` assertions in this brand's section below. Clearing a
-    # stand-in hex MOVES the identity (`set|name|productCode|hex`), so without these the
-    # reconciler mints a hexless twin and leaves the coloured record standing beside it --
-    # measured on the first attempt: +94 records, every varnish in the archive twice.
+    # Marked `colourless: true` in this brand's section below, which takes the stand-in hex away.
     Auxiliary (3rd Gen)|Crackle Medium|AK11236|: Auxiliary (3rd Gen)|Crackle Medium|AK11236|#ACACAC
     Auxiliary (3rd Gen)|Glaze Medium|AK11233|: Auxiliary (3rd Gen)|Glaze Medium|AK11233|#D5D5D5
     Auxiliary (3rd Gen)|Gloss Medium|AK11235|: Auxiliary (3rd Gen)|Gloss Medium|AK11235|#D9D9D9
@@ -537,39 +531,13 @@ aliases:
     Primer (3rd Gen)|Varnish Gloss|AK11239|: Primer (3rd Gen)|Varnish Gloss|AK11239|#FEFEFE
     Primer (3rd Gen)|Varnish Matt|AK11237|: Primer (3rd Gen)|Varnish Matt|AK11237|#DADBE1
     Primer (3rd Gen)|Varnish Satin|AK11238|: Primer (3rd Gen)|Varnish Satin|AK11238|#F5F6F8
-    # Pairs with AK_LABEL_SUFFIXES in scripts/gen_paint_harvest.py (2026-08-11), which states the
-    # evidence. Until that list existed the AK bridge cut every store title at its LAST
-    # dash-with-whitespace and published only the part before it, so a suffix that was not a known
-    # range label was simply deleted. Two products lost the only words that told them apart:
-    # 'oif & oef – us vehicles wash' (AK121) and 'OIF & OEF – US Vehicles Streaking Effects'
-    # (AK123) both published as `Oif & Oef`, both into set `Weathering Effects`. Measured over a
-    # live bridge_ak() run: 242 additions, 143 carrying a suffix, and these 2 are the ONLY
-    # published names the inverted rule changes -- the other 240 are byte-identical.
-    #
-    # Without these two lines the fix would SPLIT rather than rename. Name is half the identity
-    # key, so the reconciler would see an unknown key, MINT a second record for each pot, and
-    # leave the two `Oif & Oef` records in the archive forever beside them -- one truncated name
-    # replaced by two, which is worse than the bug. Same failure mode as the army-painter entry
-    # below, reached through the name rather than the code.
-    #
-    # BOTH KEYS ARE HEXLESS, AND THAT IS THE ONLY REASON THEY ARE SAFE. `ApplyRename` assigns
-    # `Hex = fresh.Hex` wholesale, so a hexless alias onto a record that HOLDS a colour erases it
-    # -- the trap the green-stuff-world block below refuses the 4220/4231 belt-and-braces entries
-    # over. Here there is nothing to erase and nothing to re-key: the archive has `hex: ''` on
-    # both AK121 and AK123, and data/paints/swatches/ak-interactive.yaml holds no entry for
-    # either code, so SwatchApplier cannot supply one and `fresh` is hexless too.
-    #
-    # AND THE OLD KEYS ARE REACHABLE, unlike the 31 Arcturus-origin GSW records further down that
-    # `retract:` had to handle instead. AK121/AK123 are harvest-minted -- firstSeen 2026-08-09,
-    # with productCode, imageUrl and priceEur off the store -- so no base source re-asserts their
-    # old identity key, `consumed` never claims it, and the alias is not refused.
+    # AK's store titles two washes 'oif & oef – us vehicles wash' (AK121) and 'OIF & OEF – US
+    # Vehicles Streaking Effects' (AK123). Until 2026-08-11 both were published as `Oif & Oef`,
+    # because what follows the last dash of a title is most often the name of the range.
     'Weathering Effects|Oif & Oef – Us Vehicles Wash|AK121|': 'Weathering Effects|Oif & Oef|AK121|'
     'Weathering Effects|Oif & Oef – Us Vehicles Streaking Effects|AK123|': 'Weathering Effects|Oif & Oef|AK123|'
   army-painter:
-    # Paired with the `colourless: true` assertions in this brand's section below. Clearing a
-    # stand-in hex MOVES the identity (`set|name|productCode|hex`), so without these the
-    # reconciler mints a hexless twin and leaves the coloured record standing beside it --
-    # measured on the first attempt: +94 records, every varnish in the archive twice.
+    # Marked `colourless: true` in this brand's section below, which takes the stand-in hex away.
     Skin Tones Paint Set|Warpaints Mixing Medium||: Skin Tones Paint Set|Warpaints Mixing Medium||#EFF1F0
     Speedpaint Set 2.0|Speedpaint Medium|WP2000P|: Speedpaint Set 2.0|Speedpaint Medium||#F3F0EB
     Speedpaint Set|Speedpaint Medium||: Speedpaint Set|Speedpaint Medium||#EFEFEF
@@ -585,46 +553,19 @@ aliases:
     Warpaints|Gloss Varnish|WP1473|: Warpaints|Gloss Varnish|WP1473|#F7F7F7
     Warpaints|Warpaints Mixing Medium|WP1475|: Warpaints|Warpaints Mixing Medium|WP1475|#EFEFEF
     # Pairs with the `productCode: WP1406` override in the army-painter section below, which states
-    # the evidence. Without this line the correction would ADD a paint rather than fix one: the
-    # fresh record's identity key moves from ...|wp1405|... to ...|wp1406|..., the reconciler sees
-    # an unknown key, and the miscoded record stays in the archive forever beside it -- the exact
-    # duplicate the correction exists to remove. The old key is safe to name here because the
-    # override rewrites the code BEFORE reconciliation, so nothing else claims it this run.
+    # the evidence.
     Warpaints|Brainmatter Beige|WP1406|#F1F2E2: Warpaints|Brainmatter Beige|WP1405|#F1F2E2
     Warpaints Primer|Uniform Grey|CP3010|#545D62: Warpaints Primer|Uniform Grey|WP1118P|#545D62
     # Names corrected 2026-12-23 (see the brand section).
     'Warpaints Air|Bright Gold|AW1144P|#B48024': 'Warpaints Air|Metallics: Bright Gold|AW1144P|'
     'Speedpaint Set|Malignant Green||#B2B886': 'Speedpaint Set|Malignent Green||#B2B886'
   p3:
-    # Pairs with the `name:` override in the p3 section below, and required for the same reason
-    # the army-painter line above is: the correction moves the identity key, so without this the
-    # reconciler mints `Trollblood Highlight` fresh and leaves the misspelled record standing.
-    #
-    # THE HEX IS IDENTICAL ON BOTH SIDES, which is what makes this safe. `ApplyRename` assigns
-    # `Hex = fresh.Hex` outright (PaintRecordAdapter.cs:104), so an alias whose fresh side is
-    # hexless DESTROYS the archived colour -- the trap the green-stuff-world block below refuses
-    # its belt-and-braces entries over. Here the base supplies #BBB4A2 before and after; only the
-    # name moves.
-    # SUPERSEDES the rename alias this record carried one layer down, rather than chaining after
-    # it. That alias mapped `...|Trollblood Highlight||#BBB4A2` onto `...|Trollblod Highlight||`
-    # and did its job when the rename landed and the archive was rewritten under the corrected
-    # name. Adding the code moves the identity AGAIN, so BOTH of its sides are now gone and it
-    # would name nothing -- an alias has to name the record's CURRENT archived identity, which
-    # after that layer is the corrected name with no code.
+    # Pairs with the `name:` and `productCode:` overrides in the p3 section below. The archive held
+    # this one under the corrected name already, and without its code.
     Privateer Press Formula P3|Trollblood Highlight|93070|#BBB4A2: Privateer Press Formula P3|Trollblood Highlight||#BBB4A2
     # THE 92 PIP CODES. Each pairs with a `productCode:` (and for six of them a `hex:`) in the p3
-    # section at the end of this file, and is required for the same reason every alias here is:
-    # productCode is part of the identity key, so writing one moves the record and the reconciler
-    # would mint a duplicate without this line. The override rewrites the code BEFORE
-    # reconciliation, vacating the old key, so the alias fires.
-    #
-    # `'Jack Bone` IS AUTHORED WITHOUT ITS APOSTROPHE HERE, AND THAT IS NOT A TYPO. Alias keys are
-    # normalized as ONE string (PaintOverrideAliases.cs:30) while a record's identity key is
-    # normalized PER COMPONENT (PaintRecordAdapter.cs:10-14), and the per-component pass strips a
-    # leading quote. Written verbatim the key would normalize to `...|'jack bone|...` and match
-    # nothing -- the silent no-op that repo comments call this record unreachable over. Stripped,
-    # the two agree. The override key in the p3 section keeps the apostrophe, because
-    # OverrideApplier looks up the raw `{Name}|{Set}` with no normalization at all.
+    # section at the end of this file. `'Jack Bone` stands here without its apostrophe, which does
+    # not count in a key.
     Privateer Press Formula P3|Jack Bone|93064|#D6D3AA: Privateer Press Formula P3|Jack Bone||#D6D3AA
     Privateer Press Formula P3|Amethyst Rose|93211|#642317: Privateer Press Formula P3|Amethyst Rose||#481306
     Privateer Press Formula P3|Arcane Blue|93049|#7ACFD9: Privateer Press Formula P3|Arcane Blue||#7ACFD9
@@ -719,119 +660,20 @@ aliases:
   green-stuff-world:
     'Fluorescent|Violet|1706|#CC35B6': 'Fluorescent|Violet|1706|#BE68E3'
     'Fluorescent|Yellow-orange|1702|#FF9D01': 'Fluorescent|Yellow-orange|1702|#F89D68'
-    # gsw_clean_name stopped erasing the store's LEADING volume token on 2026-08-05 (17 ml and
-    # 60 ml dipping inks are different skus with different gtin13s and prices; erasing it
-    # manufactured 32 (set, name) collisions that do not exist on the raw titles). Measured over
-    # the 161 rows that reach `additions`: 3 names change, 158 byte-identical -- so these three
-    # entries are the complete archive impact, and every other GSW record keeps its identity.
-    #
-    # `Green Stone Dip` is the one pair that reached `additions` rather than being folded by
-    # suffix_match, so it minted TWICE under one name in commit 9200376 and is the SOLE ambiguous
-    # {Name}|{Set} key in the whole 400-record GSW archive. Renaming both halves retires it.
-    # `Nightshade Purple Dip` has no colliding twin (its 60 ml sibling is spelled "Nightsahde",
-    # a store typo) -- it renames as collateral of the same rule, which is the price of the rule
-    # being uniform.
-    #
-    # NO hexless variant of the 4220/4231 keys is written, deliberately. The tempting
-    # belt-and-braces entry ('...|4220|' -> '...|4220|#4B5345') is NOT a no-op: it fires only
-    # when SwatchApplier misses, and ApplyRename then assigns Hex = fresh.Hex, DESTROYING the
-    # archived colour. The swatch keys in data/paints/swatches/green-stuff-world.yaml were
-    # re-keyed to the new names in the same change so the swatch lands and `fresh` carries the
-    # hex these keys assert. (Regenerating that file cannot do it: gen_paint_swatches.py's
-    # ratchet emits no entry for a paint that already has hex, and carries the committed entry
-    # forward verbatim under its old key.)
+    # The shop sells most dipping inks in 17 ml and in 60 ml, each pot with a code, a barcode and a
+    # price of its own, and names the size at the front of the title. Until 2026-08-05 the size was
+    # cut off, which left two records called `Green Stone Dip`. `Nightshade Purple Dip` is the 17 ml
+    # pot; the shop spells its 60 ml one "Nightsahde", a typo.
     'Dipping Inks|Green Stone Dip 60 ml|3487|#3E4639': 'Dipping Inks|Green Stone Dip|3487|'
     'Dipping Inks|Green Stone Dip 17 ml|4220|#4B5345': 'Dipping Inks|Green Stone Dip|4220|#4B5345'
     'Dipping Inks|Nightshade Purple Dip 17 ml|4231|#533968': 'Dipping Inks|Nightshade Purple Dip|4231|#533968'
 
-# Retractions. `{Set}|{Name}|{ProductCode}|{Hex}` -- the same grammar as `aliases:` above and the
-# same whole-string NameNormalizer pass, so readable casing here is cosmetic. Everything else must
-# be exact: the ` - ` separators, the `(x4)` suffixes, and the trailing pipe an empty hex leaves.
-#
-# This is the ONLY code path in the pipeline that DELETES an archived record. Everything else is
-# append-only; CatalogReconciler subtracts exactly this set (:52-55 on the input side, :104 on the
-# output side) and nothing else. Keys are matched with an ORDINAL HashSet, so a mistyped key is a
-# silent no-op with no error, no warning and no log line -- it looks exactly like success while
-# the record stays. Every key below was GENERATED from the record it names rather than transcribed,
-# then round-tripped through YAML and checked back against PaintRecordAdapter.IdentityKey: 23/23
-# match, each exactly one archive record. `test_repo_data.py` pins that check.
-#
-# TWO GROUPS, and they are here for unrelated reasons. The 20 boxed sets below are the original
-# block; the 3 Green Stuff World singles appended after them (2026-08-06) are the forced half of
-# the `Fluor Metallic` set-naming question -- see the block comment that introduces them.
-#
-# The 20 are boxed MULTI-POT SETS published as if each were a single pot (maintainer decision
-# 2026-08-05: a boxed set is a PRODUCT, not a paint). Each carries fabricated single-pot structure
-# -- `container: dropper`, `hex: ''`, `volumeMl: 17` (reaper's says 15) -- describing a cardboard
-# box that has no volume, no container and no colour. 19 green-stuff-world, 1 reaper; they are the
-# only archive records anywhere whose NAME says set/collection and whose hex is empty.
-#
-# THE ORDER MATTERS, AND THE RE-HOME IS ALREADY DONE. Commit 9c62fb2 moved 516 boxed sets into the
-# product catalog first. Each of the 19 Green Stuff World box GTINs is now the primary `ean` of
-# exactly one `category: paint-set` product with `eanConfidence: confirmed`, under the id
-# `green-stuff-world/<the very productCode its key below carries>` (8435646528441 ->
-# green-stuff-world/13344 ... 8436574506310 -> green-stuff-world/10132). Uncovered: zero. Six of
-# the 19 match by GTIN but NOT by name -- the products keep the full store titles ("Chameleon
-# Acrylic Paint Set 1", "Paint Set - CHROME", "Metallic Paints Set - Colours/Gold/Silver") -- so a
-# name-based re-verification reports false gaps; join by barcode. Reaper's set has no barcode on
-# EITHER side (the paint record's `ean` is null and product reaper/09985 carries none), so it
-# retracts with nothing to preserve. Commit 725dc0e taught `report --ean-guard` to call a barcode
-# that crossed into the product catalog `moved` rather than `lost`, so these 19 report as moved
-# and the run stays green; retracting BEFORE the re-home would have been 19 genuine losses.
-#
-# APPLIED. This paragraph used to say the opposite -- "the archive does not change in this commit,
-# the 20 are still published" -- which was true when the block was written and false from the
-# moment commit 2277fb1 ran the paint tool. Measured 2026-08-07: 0 set-shaped hexless records
-# remain in either brand file, `report --ean-guard` reports the 19 GSW barcodes as `moved` (held
-# by their product records) and exits 0. A comment describing a pending action AFTER it has been
-# taken is worse than none: it tells the next reader the block is inert and invites them to
-# "apply" it again.
-#
-# The generator stopped PROPOSING them in 6b3c930: all 20 sit in `candidates:` in
-# data/paints/harvest/{green-stuff-world,reaper}.yaml under `reason: boxed set -- crosses to the
-# product catalog` (by sku for the six GSW rows whose store title differs from the archived name),
-# and none appears in either file's `enrich:` or `additions:`. They are therefore already absent
-# from `fresh`, so it is the OUTPUT-side arm that does the work this run; the input-side arm guards
-# a re-listing -- but only one AT THE SAME IDENTITY. The key includes hex, and all 20 are hexless,
-# so if a source ever supplies a colour for one of these boxes the fresh key differs,
-# `retracted.Contains(freshKey)` is false, and the auto-alias that would map the hex key back to
-# the hexless one is itself refused (CatalogReconciler.cs:82 `!retracted.Contains(canonicalKey)`).
-# The box would then be inserted as a brand-new record with today's firstSeen. Nil risk today
-# (0 swatch keys, 0 enrich keys, 0 additions for all 20), and stated because "standing guard"
-# overclaims otherwise.
-#
-# Nothing else in data/paints refers to them: 0 hits in equivalences.yaml (an empty hex is excluded
-# from equivalence matching), 0 in swatches/*.yaml, 0 in the `additions:`/`aliases:`/field-override
-# sections of this file, and 0 as any record's `supersedes`/`supersededBy` -- nor does any of the 20
-# declare lineage of its own. Their 20 `paint-liveness.yaml` entries (all `lastSeen: '2026-07-24'`,
-# `missStreak: 0`) become orphans the moment they leave `reconciled.Records`, and
-# LedgerMaintenance.PruneOrphans deletes them -- but ONLY on a FULL run (PaintCatalogApp.cs:452
-# `fullRun = authoritativeRun && brandFilter is empty`, :579). A `--brand` or `--sample` run
-# retracts the records and leaves 20 stale ledger rows behind.
-#
-# ONE HAND-RUN CAVEAT, shared with the monument-pro-acryl `ean:` correction that lands beside this
-# block. That correction hands three dropper records their own barcodes, so the three 1-Step
-# barcodes they were wrongly carrying (655368408984 / 655368429989 / 655368417375) briefly belong
-# to no record and `warhub-data report --ean-guard` exits 5 with three `paint_lost` findings.
-#
-# The window closes at COMMIT, not at the tool run. `check_ean_guard` diffs HEAD against the
-# WORKING TREE (report.py `_head_yaml_files`/`_head_document`), so it is only ever comparing
-# uncommitted edits: once HEAD carries the corrected `ean:` values, HEAD no longer attests the
-# three old barcodes and there is nothing to find. An earlier draft of this comment said the
-# window stayed open until the tool minted the 1-Step records, which was wrong about both the
-# mechanism and the duration.
-#
-# CI is unaffected either way: the guard's only paint-side enforcement point is
-# paint-catalog-update.yml, which runs it AFTER the tool (:102-108), and ci.yml does not run it.
     # Names corrected 2026-12-23 (see the brand section).
     'Metallic Colors|Gunmetal Grey|1860|#AEB0AE': 'Metallic Colors|Metallic Gun metal grey paint|1860|#AEB0AE'
     'Primer|Matt Black Primer 240ml|4689|#1A1A1A': 'Primer|Matt Black Primer 240ml - Black|4689|'
     'Dipping Inks|Nightshade Purple Dip|3498|#472D5A': 'Dipping Inks|Nightsahde Purple Dip||#472D5A'
   vallejo:
-    # Paired with the `colourless: true` assertions in this brand's section below. Clearing a
-    # stand-in hex MOVES the identity (`set|name|productCode|hex`), so without these the
-    # reconciler mints a hexless twin and leaves the coloured record standing beside it --
-    # measured on the first attempt: +94 records, every varnish in the archive twice.
+    # Marked `colourless: true` in this brand's section below, which takes the stand-in hex away.
     Game Air|Bone White|76.034|#D4C9A9: Game Air|Bone White|76.034|#BEA374
     Game Color|Bone White|72.034|#D4C9A9: Game Color|Bone White|72.034|#BEA374
     Arte Deco|Crackle Medium|84.160|: Arte Deco|Crackle Medium|84.160|#F8F5E5
@@ -852,7 +694,7 @@ aliases:
     Premium Airbrush Color|Reducer|62.066|: Premium Airbrush Color|Reducer|62.066|#FFFFFF
     Premium Airbrush Color|Retarder|62.065|: Premium Airbrush Color|Retarder|62.065|#FFFFFF
     Premium Airbrush Color|Satin Varnish|62.063|: Premium Airbrush Color|Satin Varnish|62.063|#FFFFFF
-    # The role invariant's two Vallejo additions (2026-09-02); pair with the brand section below.
+    # A medium has no colour (2026-09-02); these two pair with the brand section below.
     Weathering FX|Wet Effects|73.828|: Weathering FX|Wet Effects|73.828|#BDBAA7
     Xpress Color|Medium Xpress|72.448|: Xpress Color|Medium Xpress|72.448|#FFFBF8
     # Names and metallic colours as Vallejo's charts give them (2026-12-23); see this brand's section.
@@ -894,10 +736,7 @@ aliases:
     'Game Color|Hammered Copper|72.059|#764D32': 'Game Color|Hammered Copper|72.059|#DCCFC7'
     'Game Color|Tinny Tin|72.060|#542E18': 'Game Color|Tinny Tin|72.060|#D5C7C6'
   tamiya:
-    # Paired with the `colourless: true` assertions in this brand's section below. Clearing a
-    # stand-in hex MOVES the identity (`set|name|productCode|hex`), so without these the
-    # reconciler mints a hexless twin and leaves the coloured record standing beside it --
-    # measured on the first attempt: +94 records, every varnish in the archive twice.
+    # Marked `colourless: true` in this brand's section below, which takes the stand-in hex away.
     Acrylics Mini Flat|Flat clear|XF-86|: Acrylics Mini Flat|Flat clear|XF-86|#FFFFFF
     Acrylics Mini Gloss|Acrylic thinner|X-20A|: Acrylics Mini Gloss|Acrylic thinner|X-20A|#FFFFFF
     Acrylics Mini Gloss|Clear|X-22|: Acrylics Mini Gloss|Clear|X-22|#FFFFFF
@@ -911,7 +750,7 @@ aliases:
     Tamiya Spray|Clear|TS-13|: Tamiya Spray|Clear|TS-13|#FFFFFF
     Tamiya Spray|Flat clear|TS-80|: Tamiya Spray|Flat clear|TS-80|#FFFFFF
     Tamiya Spray|Semi-gloss clear|TS-79|: Tamiya Spray|Semi gloss clear|TS-79|
-    # The role invariant's two Tamiya additions (2026-09-02); pair with the brand section below.
+    # A varnish has no colour (2026-09-02); these two pair with the brand section below.
     Lacquer Paint|Pearl clear|LP-49|: Lacquer Paint|Pearl clear|LP-49|#F7F9F8
     Tamiya Spray|Pearl clear|TS-65|: Tamiya Spray|Pearl clear|TS-65|#E6E6CF
     # Names and colours as the maker's own lists give them (2026-12-23); see this brand's section below.
@@ -976,40 +815,18 @@ aliases:
     Acrylic|Sorcerer's Cloak|10017|#79588D: Acrylic|Sorcerors Cloak||#79588D
     Acrylic|Boar Hide|10029|#694238: Acrylic|Boar Hide||#4D1A16
   scale75:
-    # Paired with the `colourless: true` assertions in this brand's section below. Clearing a
-    # stand-in hex MOVES the identity (`set|name|productCode|hex`), so without these the
-    # reconciler mints a hexless twin and leaves the coloured record standing beside it --
-    # measured on the first attempt: +94 records, every varnish in the archive twice.
+    # Marked `colourless: true` in this brand's section below, which takes the stand-in hex away.
     Soil Works|Medium Wet||: Soil Works|Medium Wet||#FFFFFF
     Soil Works|Odorless Thinner||: Soil Works|Odorless Thinner||#DFDFDF
-    # Pairs with the `Titanium Gray|Warfront Range` name override in this file's `scale75:` block,
-    # which states the evidence. Name is half the identity key, so without this line the rename
-    # SPLITS: the reconciler meets `...|titanium grey||#41342b`, has never seen it, mints a second
-    # record with today's firstSeen and leaves the `Gray` one standing beside it forever.
-    #
-    # THE OLD KEY IS REACHABLE ONLY BECAUSE THE OVERRIDE VACATES IT. This record is Arcturus-origin
-    # and the base re-asserts `Titanium Gray` on every run, which is normally exactly the case an
-    # alias CANNOT touch -- `CatalogReconciler` seeds `consumed` with every key a fresh record
-    # re-asserts (:38-46) and refuses an alias onto anything in it (:83-86). What makes this one
-    # legal is that `OverrideApplier.Apply` runs BEFORE reconciliation (PaintCatalogApp.cs:256), so
-    # by the time `consumed` is built no fresh record claims the `Gray` spelling any more. That is
-    # the capability PR #131 added; before it, this move needed `retract:` plus a re-mint.
-    #
-    # Both sides carry the SAME hex, so `ApplyRename`'s wholesale `Hex = fresh.Hex` is a no-op here
-    # and there is no colour to destroy. It also beats the blanket auto-alias at
-    # PaintCatalogApp.cs:490 (explicit entries are assigned first; the generated ones only `TryAdd`),
-    # which is what we want -- that one would aim at this record's own hexless key, which no archive
-    # record holds.
+    # Pairs with the `Titanium Gray|Warfront Range` name override in this file's `scale75:` section,
+    # which states the evidence.
     'Warfront Range|Titanium Grey|SW-40|#41342B': 'Warfront Range|Titanium Gray||#41342B'
     # Names corrected 2026-12-23 (see the brand section).
     'Metal N Alchemy Range|Thrash Metal|SC-64|#544943': 'Metal N Alchemy Range|Trash Metal|SC-64|'
   reaper:
     # The archive took the code off the name of the picture (see the brand section).
     'Master Series Paints Bones|Tawny Flesh|9444|#E4B895': 'Master Series Paints Bones|Tawny Flesh|9444b|#E4B895'
-    # Paired with the `colourless: true` assertions in this brand's section below. Clearing a
-    # stand-in hex MOVES the identity (`set|name|productCode|hex`), so without these the
-    # reconciler mints a hexless twin and leaves the coloured record standing beside it --
-    # measured on the first attempt: +94 records, every varnish in the archive twice.
+    # Marked `colourless: true` in this brand's section below, which takes the stand-in hex away.
     Master Series Paints Core Colors|Anti-Shine Additive|9215|: Master Series Paints Core Colors|Anti-Shine Additive|9215|#FFFFFF
     Master Series Paints Core Colors|Brush-on Sealer|9107|: Master Series Paints Core Colors|Brush-on Sealer|9107|#FFFFFF
     Master Series Paints Core Colors|Drying Retarder|9216|: Master Series Paints Core Colors|Drying Retarder|9216|#FFFFFF
@@ -1017,10 +834,7 @@ aliases:
     Master Series Paints Core Colors|Gloss Sealer|9298|: Master Series Paints Core Colors|Gloss Sealer|9298|#FFFFFF
     Master Series Paints Core Colors|Wash Medium|9300|: Master Series Paints Core Colors|Wash Medium|9300|#FFFFFF
   mr-hobby:
-    # Paired with the `colourless: true` assertions in this brand's section below. Clearing a
-    # stand-in hex MOVES the identity (`set|name|productCode|hex`), so without these the
-    # reconciler mints a hexless twin and leaves the coloured record standing beside it --
-    # measured on the first attempt: +94 records, every varnish in the archive twice.
+    # Marked `colourless: true` in this brand's section below, which takes the stand-in hex away.
     Acrysion|Clear|N30|: Acrysion|Clear|N30|#FFFFFF
     Acrysion|Flat Base|N40|: Acrysion|Flat Base|N40|#FFFFFF
     Acrysion|Flat Clear|N20|: Acrysion|Flat Clear|N20|#FFFFFF
@@ -1037,7 +851,7 @@ aliases:
     Mr Color|Flat Clear|182|: Mr Color|Flat Clear|182|#FFFFFF
     Mr Color|Semi-gloss Super Clear|181|: Mr Color|Semi-gloss Super Clear|181|#FFFFFF
     Mr Color|Super Clear Gray Tone|183|: Mr Color|Super Clear Gray Tone|183|#F5F7F7
-    # The role invariant's one Mr Hobby addition (2026-09-02); pairs with the brand section below.
+    # A varnish has no colour (2026-09-02); this one pairs with the brand section below.
     Mr Color GX|Super Smooth Clear|GX114|: Mr Color GX|Super Smooth Clear|GX114|#DCDDDD
     # Every Gundam colour's name moves back by one code (see the brand section), with its hex.
     'Gundam Color for Builders|RX-78 Yellow|UG21|#F9B700': 'Gundam Color Spray|RX-78 Yellow|SG1|#F1F7FA'
@@ -1135,10 +949,7 @@ aliases:
     "Aqueous Hobby Color|Green FS34092|H302|#3A5B58": "Aqueous Hobby Color|Green FS34092|H302|#004540"
     "Aqueous Hobby Color|Gray FS36320|H307|#698890": "Aqueous Hobby Color|Gray FS36320|H307|#2B848C"
   monument-pro-acryl:
-    # Paired with the `colourless: true` assertions in this brand's section below. Clearing a
-    # stand-in hex MOVES the identity (`set|name|productCode|hex`), so without these the
-    # reconciler mints a hexless twin and leaves the coloured record standing beside it --
-    # measured on the first attempt: +94 records, every varnish in the archive twice.
+    # Marked `colourless: true` in this brand's section below, which takes the stand-in hex away.
     Monument Pro Acrylic Paints|Metallic Medium|033|: Monument Pro Acrylic Paints|Metallic Medium|033|#D3D4CC
     # Paired with the `set:` overrides in this brand's section below.
     Monument Pro Signature Series|AdeptiCon Spray-Team Red Oxide|S37|#863531: Monument Pro Acrylic Primer|AdeptiCon Spray-Team Red Oxide|S37|#863531
@@ -1170,17 +981,11 @@ aliases:
     Monument Pro Signature Series|Flameon Dark Orange Brown|S26|#61462B: Monument Pro Signature Series|Flameon Dark Orange Brown|S26|#8D5C25
     Monument Pro Signature Series|Flameon Orange Brown|S27|#8E5C27: Monument Pro Signature Series|Flameon Orange Brown|S27|#805F3E
   mission-models:
-    # Paired with the `colourless: true` assertions in this brand's section below. Clearing a
-    # stand-in hex MOVES the identity (`set|name|productCode|hex`), so without these the
-    # reconciler mints a hexless twin and leaves the coloured record standing beside it --
-    # measured on the first attempt: +94 records, every varnish in the archive twice.
+    # Marked `colourless: true` in this brand's section below, which takes the stand-in hex away.
     Mission Models Primer|Clear Primer (Transparent)|MMS-007|: Mission Models Primer|Clear Primer (Transparent)|MMS-007|#FFFFFF
     Mission Models|Transparent Medium|MMW-004|: Mission Models|Transparent Medium|MMW-004|#FFFFFF
   humbrol:
-    # Paired with the `colourless: true` assertions in this brand's section below. Clearing a
-    # stand-in hex MOVES the identity (`set|name|productCode|hex`), so without these the
-    # reconciler mints a hexless twin and leaves the coloured record standing beside it --
-    # measured on the first attempt: +94 records, every varnish in the archive twice.
+    # Marked `colourless: true` in this brand's section below, which takes the stand-in hex away.
     Humbrol Acrylics - Gloss|Gloss Varnish|35|: Humbrol Acrylics - Gloss|Gloss Varnish|35|#FFFFFF
     # The names and the ranges the maker's shop gives (this brand's section below).
     'Humbrol Acrylics - Gloss|Bright Red|19|#D80D20': 'Humbrol Acrylics - Gloss|Red|19|#D80D20'
@@ -1208,27 +1013,29 @@ aliases:
   ammo-mig:
     # An ampersand left as HTML.
     'Acrylics|Rubber & Tires|AMIG0033|#3D383C': 'Acrylics|Rubber &amp; Tires|AMIG0033|#3D383C'
-    # Paired with the `colourless: true` assertions in this brand's section below. Clearing a
-    # stand-in hex MOVES the identity (`set|name|productCode|hex`), so without these the
-    # reconciler mints a hexless twin and leaves the coloured record standing beside it --
-    # measured on the first attempt: +94 records, every varnish in the archive twice.
+    # Marked `colourless: true` in this brand's section below, which takes the stand-in hex away.
     Acrylics|Matt Varnish|AMIG0089|: Acrylics|Matt Varnish|AMIG0089|#FEFEFE
   ak-real-color:
-    # Paired with the `colourless: true` assertions in this brand's section below. Clearing a
-    # stand-in hex MOVES the identity (`set|name|productCode|hex`), so without these the
-    # reconciler mints a hexless twin and leaves the coloured record standing beside it --
-    # measured on the first attempt: +94 records, every varnish in the archive twice.
+    # Marked `colourless: true` in this brand's section below, which takes the stand-in hex away.
     Real Colors - Standard|Flat Varnish|RC500|: Real Colors - Standard|Flat Varnish|RC500|#F0F0F0
     Real Colors - Standard|Gloss Varnish|RC502|: Real Colors - Standard|Gloss Varnish|RC502|#E5E5E5
     Real Colors - Standard|Satin Varnish|RC501|: Real Colors - Standard|Satin Varnish|RC501|#DCDCDC
 retract:
+  # Each is a key `{Set}|{Name}|{ProductCode}|{Hex}`, the grammar of `aliases:` above. Capitals,
+  # spaces and quotes at the ends do not count. Everything else must be exact, the hex included: the
+  # ` - ` separators, the `(x4)` suffixes, and the trailing pipe an empty hex leaves. This is the
+  # ONLY thing that takes an archived record out, and it also keeps out a row of upstream's that has
+  # the same key. A mistyped key does nothing and says nothing, so copy the four parts from the
+  # record and look at the brand file after the run.
+  #
+  # A record goes only when nothing is lost with it. Its barcode first needs a record of its own,
+  # among the paints or the products; one that nobody holds stops the run.
+  #
   # --- AK: one pot listed twice, retracted (2026-08-07) ------------------------------------------
-  # 194 records that are NOT products. The upstream Arcturus5404/miniature-paints tables emit one
-  # row per (paint, BROWSING CATEGORY) -- AK.md:440 and :442 are two `AK706 Light Rust` rows
-  # identical but for the third column, "AFV" and "General" -- and `set` is part of this repo's
-  # paint identity key (set|name|productCode|hex, PaintRecordAdapter). So one pot filed under two
-  # headings becomes two identities. MarkdownPaintParser reads the rows faithfully; the duplication
-  # is inherited, not introduced, and the reader must NOT be "corrected".
+  # 194 records that are NOT products. Upstream's tables have one row per (paint, BROWSING CATEGORY)
+  # -- AK.md:440 and :442 are two `AK706 Light Rust` rows identical but for the third column, "AFV"
+  # and "General" -- and a paint is told from another by its set, too. So one pot filed under two
+  # headings becomes two paints. The duplication is upstream's, and its rows are read as they stand.
   #
   # Verified before deleting anything: all 194 groups are byte-identical apart from `set` and the
   # `type` derived from it. No group is two genuinely different products. And AK itself does not
@@ -1266,10 +1073,9 @@ retract:
   # here -- AK738/739/740 are three consecutive "Acrylic Color" products split General/AFV/General,
   # which no real range does.
   #
-  # NOT A DEDUPE ONLY: 89 ak-real-color records currently publish `type: Standard` under
-  # `- WWII` while the same pot publishes `type: Air` under `- Air` (type is derived from the set
-  # name by PaintTypeClassifier). Keeping `- Air` retires 89 wrong type values as well as 89
-  # phantom records.
+  # THE TYPE COMES WITH THE RANGE: 89 ak-real-color pots were published with `type: Standard` under
+  # `- WWII` and with `type: Air` under `- Air`. Keeping `- Air` took away 89 wrong types as well as
+  # 89 phantom records.
   #
   # DELIBERATELY EXCLUDED, with reasons:
   #   * coat-darmes' 5 same-name-same-hex groups (Fantasy/Military/WWII Range). No containment
@@ -1277,9 +1083,9 @@ retract:
   #     there is no evidence for which label survives. Deleting on a coin-flip is worse than
   #     leaving five duplicates visible.
   #   * vallejo 72.483 Viking Grey. ALREADY ADJUDICATED as two real paints sharing a GTIN after a
-  #     formula correction, and pinned in tests/test_repo_data.py's `_KNOWN_SHARED_BARCODES`.
+  #     formula correction.
   #   * army-painter WP1405. A genuine MISCODE, not a duplicate -- Brainmatter Beige is WP1406
-  #     (our own mantic-games catalog lists it in sequence). It needs a correction, not a deletion.
+  #     (our own mantic-games catalog lists it in sequence). It is corrected in its section below.
   ak-interactive:
     - 'AFV|Burnt Umber|AK789|#3D362E'
     - 'AFV|Chipping Color|AK711|#362E2B'
@@ -1480,18 +1286,16 @@ retract:
     # --- FOUR PAINTS PUBLISHED TWICE, ONCE UNDER A MISSPELLING (2026-08-14) ---------------------
     #
     # Found by auditing upstream's 2025-03-27 rewrite (Arcturus5404/miniature-paints b180abb ->
-    # 22791a6) across every brand, the way the P3 range was audited in PR #132. That rewrite added
+    # 22791a6) across every brand, the way the P3 range was audited (`p3:` below). That rewrite added
     # 1,531 distinct names to the brands WarHub publishes and it did NOT repeat the P3 failure:
     # its Army Painter additions carry a barcode 92% of the time against 51% for the rows that
     # predate it, so the new material is better evidenced than the old. These four are the
     # exception, and they are a different defect from P3's -- not a paint that never shipped, but
     # a real paint spelled wrong and therefore published beside itself.
     #
-    # THE MECHANISM IS THE ONE THE NAME-MATCH MISS ALWAYS PRODUCES. The misspelled row arrives
-    # from the base parse (firstSeen 2026-07-23). The next day the manufacturer harvest offers the
-    # correct spelling; `HarvestApplier.ApplyEnrichment` keys on `{Name}|{Set}`, misses by one
-    # letter, and `AppendAdditions` MINTS the correct name as a second paint (firstSeen
-    # 2026-07-24) carrying the barcode, the product code and its own colour. Both then publish.
+    # HOW IT COMES ABOUT. The misspelled row is upstream's. The correct spelling is the shop's, and
+    # it misses upstream's by one letter, so the shop's paint is ADDED as a second one, with the
+    # barcode, the product code and a colour of its own. Both then publish.
     #
     # THE MANUFACTURER SETTLES THE SPELLING, not a similarity score. thearmypainter.com lists
     # `Bony Spikes`, `Brigandine Brown`, `Terrestrial Titan` and `Violent Vermilion`, and lists
@@ -1502,15 +1306,14 @@ retract:
     # `productCode`; its only unique content is a hex, and the surviving record carries its own
     # (d = 2.3, 4.7, 8.0 and 28.0 respectively -- two independent measurements of one pot, except
     # Brigandine Brown where the archive and the store disagree more and the store's own product
-    # page is the better source anyway). No alias: an alias asserts these are the same record and
-    # would move history onto a hex the survivor already has. This is a deletion of a duplicate,
-    # which is exactly what `retract:` is for.
+    # page is the better source anyway). No alias: the maker's record is in the archive already, and
+    # upstream gives the misspelled row again on every run.
     - 'Warpaints Fanatic|Boney Spikes||#E6D4C1'        # -> Bony Spikes, WP3089P, 5713799308909
     - 'Warpaints Fanatic|Brigadine Brown||#443A40'     # -> Brigandine Brown, WP3073P, 5713799307308
     - 'Warpaints Fanatic|Terrestial Titan||#303149'    # -> Terrestrial Titan, WP3127P, 5713799312708
     - 'Warpaints Fanatic|Violent Vermillion||#F37964'  # -> Violent Vermilion, WP3107P, 5713799310704
     # --- 16 more paints published twice (2026-12-23) --------------------------------------------
-    # Upstream files the Fanatic effects with the washes, so the shop's were minted beside them. The
+    # Upstream files the Fanatic effects with the washes, so the shop's were added beside them. The
     # shop's addresses say `warpaints-fanatic-effects-...`. In Warpaints Air, Bright Gold was titled
     # `Metallics: Bright Gold`, and Brethil Blush is upstream's `Brethil Flesh`. The maker's record
     # stays, with its code and barcode.
@@ -1539,8 +1342,8 @@ retract:
     - 'Acrylic Inks|Acrylic Inks Set - Transparent Fire (x4)|13351|'
     - 'Acrylic Inks|Acrylic Inks Set - Transparent Nature (x4)|13349|'
     - 'Acrylic Inks|Acrylic Inks Set - Transparent Shades (x4)|13350|'
-    # `Set 1/2/3` are the names as ARCHIVED, not abbreviations: gsw_clean_name stripped the range
-    # prefix off "Chameleon Acrylic Paint Set 1". The products keep the full store titles.
+    # `Set 1/2/3` are the names as ARCHIVED, not abbreviations: the range's name had been cut off
+    # "Chameleon Acrylic Paint Set 1". The products keep the full store titles.
     - 'Chameleon Colorshift Metallic|Set 1|9340|'
     - 'Chameleon Colorshift Metallic|Set 2|9341|'
     - 'Chameleon Colorshift Metallic|Set 3|9349|'
@@ -1549,209 +1352,51 @@ retract:
     - 'Dipping Inks|Paint Set - Dipping collection 02|11694|'
     - 'Fluorescent|Set x8 Fluor Paints|9353|'
     - 'Metallic Colors|Vivid Metallic Paints Set|10132|'
-    # Same artefact, uglier: "Metallic Paints Set - Colours" lost its "Metallic Paint" prefix and
+    # The same, uglier: "Metallic Paints Set - Colours" lost its "Metallic Paint" and
     # kept the orphaned "s". These three keys are correct AS WRITTEN -- "fixing" them makes the
-    # retraction silently miss, and the three records stay in the archive looking retired.
+    # retraction silently miss, and the three records stay in the archive.
     - 'Metallic Colors|s Set - Colours|9912|'
     - 'Metallic Colors|s Set - Gold|9911|'
     - 'Metallic Colors|s Set - Silver|9910|'
-    # --- The three the set-aware GSW join FORCES, 2026-08-06 -------------------------------------
-    # These three are NOT boxed sets and NOT wrong records. They are the one part of the
-    # "`Fluor Metallic` is an Arcturus-only label" question that cannot be deferred, so they land
-    # with the join fix rather than with the rest of that set-naming decision.
+    # --- `Fluor Metallic` is no range of Green Stuff World (2026-08-06) --------------------------
+    # It is upstream's heading for the maker's ordinary `Fluor Paint` line, so all nine records
+    # under it are duplicates of a `Fluorescent` one. The shop has exactly ONE fluorescent category
+    # (fluorescent-acrylic-paints) holding exactly 10 individual paints, 1700-1776, every title
+    # `Fluor Paint <COLOUR>`; across all its 17 categories no row is a metallic fluorescent (all 477
+    # rows of data/evidence/products/mfr-greenstuffworld/observations.jsonl, read 2026-08-06).
+    # Upstream's nine names are those ten without Turquoise, 1776, the newest, which its list
+    # predates. "Metallic" is a word upstream adds elsewhere too: it files the maker's `Candy Ink
+    # AMBER ORANGE` as `Candy Ink Metallic` and its `Chameleon Acrylic Paint` as `Chameleon
+    # Colorshift Metallic`. The nine had `type: Metallic, finish: Metallic` from that word alone.
     #
-    # WHAT CHANGED. `suffix_match` in gen_paint_harvest.py now filters its candidates to the sets
-    # the row's own store category may reach (GSW_UMBRELLA_SETS). greenstuffworld.com files
-    # `Fluor Paint VIOLET` (1706) and `Fluor Paint YELLOW-ORANGE` (1702) under
-    # fluorescent-acrylic-paints -> `Fluorescent`, and `Chrome Paint` (2454) under
-    # chrome-paints -> `Chrome`; the archive files all three under Arcturus-era names. So the three
-    # rows stop enriching `Fluor Metallic|Violet` / `Fluor Metallic|Yellow-orange` /
-    # `Metallic Colors|Chrome Paint` and become additions instead -- carrying the SAME barcodes
-    # (8436574500653, 8436574500615, 8436574508130) the three records already hold. Without this
-    # block each of those barcodes would sit on two records at once.
+    # A MEASUREMENT SAYS THE SAME. The shop's own photo of `Fluor Paint ORANGE` (1703) gives
+    # #F96E33, BIT-IDENTICAL to upstream's hex for `Fluor Metallic|Orange`. A 24-bit exact match
+    # between two independently-authored files is not two similar oranges; it is one pot described
+    # twice. `Fluor Paint YELLOW` (1701) gives #EEFF34 against upstream's #F8FB48, d=22.7. Contact
+    # sheet: data/review/swatches/green-stuff-world-chip-fluorescent.jpg.
     #
-    # WHY NOT WIDEN THE FILTER INSTEAD, which would keep all three enrichments and mint nothing.
-    # Measured 2026-08-06 over all 408 rows: admitting `Fluor Metallic` for
-    # fluorescent-acrylic-paints also UN-CROWDS the three contested keys, so 1701/1703/1760 then
-    # enrich `Yellow|Fluor Metallic`, `Orange|Fluor Metallic` and `White|Fluor Metallic` -- the
-    # three records that hold a Transparent Acrylic Ink's / Intensity Ink OSL's barcode -- and
-    # `PaintRecordAdapter.Merge:25-33` would promote the fluor barcode to primary and demote the
-    # ink's into `additionalEans`, asserting that a fluor pot was also sold under an ink's GTIN.
-    # It homes 5 of the 8 unhomed barcodes and manufactures three archival lies to do it.
-    #
-    # WHY NOT `aliases:`, WHICH IS THE OBVIOUS TOOL AND DOES NOT WORK HERE. An alias would be
-    # strictly better on paper -- rename, keep firstSeen 2026-07-10, move no barcode. It cannot
-    # fire. All three records come from the Arcturus source, which the workflow re-clones every run
-    # (paint-catalog-update.yml:58), so each is present in `fresh` under its OWN key,
-    # composite-matches at CatalogReconciler.cs:60, and its key is therefore in `consumed`
-    # (:38-46). Step 3 refuses any alias whose canonical target is consumed (:84), so the alias is
-    # skipped and the addition mints the duplicate anyway. Measured, not reasoned: all three keys
-    # carry `lastSeen: '2026-08-06', missStreak: 0` in data/state/paint-liveness.yaml, which is the
-    # ledger saying `fresh` contained them on the last authoritative run. `retract:` is the only
-    # mechanism that answers a record the source keeps re-supplying -- it suppresses on INPUT
-    # (:52-55) as well as on output.
-    #
-    # THE BARCODES DO NOT GO ANYWHERE. Each retracted record's ean is the primary ean of the
-    # addition minted in the SAME run, same brand, same `primary` role -- and `_check_paints`
-    # (report.py:229) keys its no-finding rule on (brand, role), so the guard says nothing at all.
-    # Retracting these three WITHOUT the join fix would be three `paint_lost` findings and exit 5.
-    #
-    # THE ARCTURUS HEXES ARE PRESERVED BY HAND, in the field-override section below
-    # (`Violet|Fluorescent`, `Yellow-orange|Fluorescent`, `Chrome Paint|Chrome`): a harvest
-    # addition is born `hex: ''` and no swatch entry exists for any of the three, so without those
-    # three lines the colour would be lost. OverrideApplier runs after SwatchApplier and before
-    # reconciliation (PaintCatalogApp.cs:253-256, :497), so the minted record carries the hex.
-    #
-    # APPLIED, and this paragraph is corrected for the same reason as the one above the 20 boxed
-    # sets: it said "the archive does not change in this commit ... nothing below has happened",
-    # which stopped being true when 240dc3d ran the paint tool. Measured 2026-08-07: 0
-    # `Fluor Metallic` records remain, the 14 harvest additions exist, and the three barcodes are
-    # each held by exactly one record.
-    #
-    # WHAT WAS DELIBERATELY LEFT -- SETTLED in the block below, same day, once the archive had been
-    # rebuilt and the fluorescent chart could be re-sampled. The rest of this paragraph is kept
-    # verbatim because it is what the question looked like before that measurement existed:
-    # the other 7 `Fluor Metallic` records. Three (Orange/White/Yellow)
-    # hold a barcode from a different range entirely and their rightful owners are minted by this
-    # same run; four (Blue/Lime/Red/Rose) are barcodeless duplicates of `Fluorescent` records. That
-    # is a set-naming decision about all 7 at once, with four Arcturus hexes to weigh, and it does
-    # not belong inside a join fix. Nothing here depends on it.
-    #
-    # BUT IT IS NOT FREE, and this is the sharpest way to say it: after this run all SEVEN are
-    # duplicates of a `Fluorescent` namesake, because Yellow/Orange/White|Fluorescent are minted
-    # by this very change (post-run membership: Fluor Metallic = Blue, Lime, Orange, Red, Rose,
-    # White, Yellow; Fluorescent = those seven plus Turquoise, Violet, Yellow-orange).
-    #
-    # And it BREAKS A CURRENTLY-CLEAN INVARIANT. Measured 2026-08-06 over all 412 committed
-    # green-stuff-world records (primary ean + additionalEans): ZERO barcodes are held by more
-    # than one record. This change takes that to THREE -- 8435646508665, 8435646516332 and
-    # 8435646516417 each end up on a surviving `Fluor Metallic` record AND on the newly minted
-    # `Acrylic Inks` record that rightfully owns it. (CORRECTED 2026-08-06: this line and 240dc3d's
-    # commit message both named 8435646516547 as the third. Wrong -- that is `Acrylic Ink Opaque -
-    # Yellow` 4294, held by exactly ONE record then and now. The third duplicate is 8435646516417,
-    # `Transparent Acrylic Ink - Yellow` 4281, which is what test_paint_harvest_gsw_sets.py:321
-    # always said. Fixed here rather than left because this paragraph is the one a future reader
-    # trusts, and a wrong GTIN in it sends them auditing a record that is fine.)
-    # `report --ean-guard` cannot see this: it keys holders on `(brand, role)`, not on the record,
-    # so a barcode on two records reads as held. That is why the duplicate count is pinned by a
-    # Python test instead -- test_paint_harvest_gsw_sets.py -- and why "deferred" here means a
-    # known 0 -> 3 regression with an owner, not an unmeasured maybe.
-    # (SUPERSEDED 2026-08-06: that test cannot see these three any more, measured. The invariant
-    # now lives in test_repo_data.py::test_no_barcode_is_held_by_two_records_in_one_brand -- see
-    # the block below for why the harvest-suite one went vacuous.)
+    # The same goes for upstream's `Metallic Colors|Chrome Paint`, which the shop keeps under
+    # chrome-paints (2454). These three carried the barcodes of 1706, 1702 and 2454
+    # (8436574500653, 8436574500615, 8436574508130), which the maker's records hold now. An alias
+    # would not do: upstream gives these rows again on every run, and only `retract:` keeps them out.
     - 'Fluor Metallic|Violet||#BE68E3'
     - 'Fluor Metallic|Yellow-orange||#F89D68'
     - 'Metallic Colors|Chrome Paint||#FCFDFF'
-    # --- The remaining 7 `Fluor Metallic` records, settled 2026-08-06 ----------------------------
-    # The set-naming question the block above deferred. VERDICT: `Fluor Metallic` is not a Green
-    # Stuff World range. It is Arcturus's grouping label for GSW's ordinary `Fluor Paint` line, so
-    # all 7 survivors are duplicates of a `Fluorescent` record and all 7 go, following the ruling
-    # already executed on Violet and Yellow-orange three lines up.
+    # --- The other seven of `Fluor Metallic` (2026-08-06) ----------------------------------------
+    # THE COLOURS: THE PHOTO WINS EVERYWHERE IT EXISTS, and no upstream hex is carried across.
+    # Upstream's hex against the shop's own photo of the same pot, distance in RGB: Orange 0.0,
+    # Yellow 22.7, Red 51.7, Violet 69.4, Rose 73.6, Lime 87.7, Yellow-orange 103.2, Blue 116.5. So
+    # upstream agrees on the pot's IDENTITY and is unreliable about its COLOUR, per value, with no
+    # way to tell in advance which.
+    # WHITE 1760 IS THE ONE REAL COLOUR LOSS, stated rather than papered over: upstream's #FFFFFF
+    # went with the record and `White|Fluorescent` has no hex. Deliberate. The chart reader refused
+    # its photo (`backdrop-white`), because it cannot separate a white pot from the white studio
+    # backdrop, and a photographed fluorescent white is not pure white anyway. An empty hex is an
+    # honest absence; #FFFFFF would be an assertion nobody measured.
     #
-    # WHAT SETTLED IT IS A MEASUREMENT, NOT AN ARGUMENT ABOUT NAMES, and it is reproducible.
-    # `gen_paint_swatches.py --config <fluorescent-only>` sampled greenstuffworld.com's OWN product
-    # photo for `Fluor Paint ORANGE` (1703, hex-less until this change) and got #F96E33 --
-    # BIT-IDENTICAL to the hex Arcturus carries for `Fluor Metallic|Orange`. A 24-bit exact match
-    # between two independently-authored files is not two similar oranges; it is one pot described
-    # twice. `Fluor Paint YELLOW` (1701) sampled #EEFF34 vs Arcturus's #F8FB48, d=22.7, inside the
-    # sampler's own d<=40 band. Contact sheet: data/review/swatches/green-stuff-world-chip-
-    # fluorescent.jpg -- 8 rows, every one `high` confidence, crop and extracted colour agree.
-    # This is the calibration pair that did not exist before: the two sources never described the
-    # same pot, because the swatch pass only fills EMPTY hex and the 7 have no productCode, so
-    # `load_catalog` (gen_paint_swatches.py:140-142) skips them and always will.
-    #
-    # CORROBORATING, all measured 2026-08-06. Over all 477 rows of
-    # data/evidence/products/mfr-greenstuffworld/observations.jsonl the store has exactly ONE
-    # fluorescent category (fluorescent-acrylic-paints) holding exactly 10 individual paints,
-    # 1700-1776, every title `Fluor Paint <COLOUR>`; across all 17 category slugs
-    # (gen_paint_harvest.py:1092-1109) ZERO rows are a metallic fluorescent. Upstream's column
-    # header is `Set`, not `Range` (GreenStuffWorld.md:4), it has no fluorescent grouping other
-    # than this one, and its 9 `Fluor Metallic` names are GSW's 10 `Fluor Paint` colours MINUS
-    # Turquoise -- 1776, the highest/newest code, which upstream simply predates. "Metallic" is a
-    # qualifier Arcturus appends: it files GSW's `Candy Ink AMBER ORANGE` as `Candy Ink Metallic`
-    # and `Chameleon Acrylic Paint` as `Chameleon Colorshift Metallic` too.
-    #
-    # `type: Metallic, finish: Metallic` ON ALL 7 IS NOT EVIDENCE, and it reads like the strongest
-    # evidence there is. FinishClassifier.cs:56-63 and PaintTypeClassifier.cs:116/149/192 decide on
-    # a bare `set.Contains("Metallic")` substring test, so the Arcturus label CAUSED the
-    # classification. The pot never voted. Anyone re-opening this should discount those two fields
-    # first, exactly as the Violet/Yellow-orange retraction's own comment (below, field overrides)
-    # records for the same reason.
-    #
-    # THE COLOURS: THE PHOTO WINS EVERYWHERE IT EXISTS, and no Arcturus hex is carried across.
-    # Same run, same chart, Arcturus hex vs GSW's own photo of the same pot, in the sampler's own
-    # RGB metric: Orange 0.0, Yellow 22.7, Red 51.7, Violet 69.4, Rose 73.6, Lime 87.7,
-    # Yellow-orange 103.2, Blue 116.5 -- 2 of 8 inside the d<=40 band. So Arcturus agrees on the
-    # pot's IDENTITY and is unreliable about its COLOUR, per value, with no way to tell in advance
-    # which. That is why the four contested hexes (Blue/Lime/Red/Rose) are NOT overridden onto
-    # their `Fluorescent` twins: those twins already carry photo samples with recorded provenance
-    # in data/paints/swatches/green-stuff-world.yaml, and copying Arcturus over them would replace
-    # a cited measurement with an uncited one that is 116.5 away.
-    #   Orange 1703 and Yellow 1701 are NOT lost either -- this run FILLED them from GSW's photos
-    #   (#F96E33, #EEFF34), which is strictly better than transcribing the Arcturus value by hand.
-    #   No `hex:` field override is needed for any of the seven.
-    # WHITE 1760 IS THE ONE REAL COLOUR LOSS, stated rather than papered over: Arcturus's #FFFFFF
-    # dies with the record and `White|Fluorescent` stays hex-less. Deliberate. `sample_item`
-    # REJECTED 1760 this run with `backdrop-white` -- it cannot separate a white pot from the white
-    # studio backdrop -- so #FFFFFF is precisely the value the pipeline refuses to trust, and a
-    # photographed fluorescent white is not pure white anyway. An empty hex is an honest absence;
-    # #FFFFFF would be an assertion nobody measured. It waits for a chart with a coloured backdrop.
-    #
-    # THE 3 DUPLICATE BARCODES ARE CLEARED BY THIS, which is the regression this block exists for.
-    # 8435646508665 / 8435646516332 / 8435646516417 sit on `Fluor Metallic` White/Orange/Yellow AND
-    # on `Intensity Ink Osl White` 3506 / `Transparent Acrylic Ink - Orange` 4273 / `Transparent
-    # Acrylic Ink - Yellow` 4281, which rightfully own them (they are inks; the fluor records got
-    # them through a matching bug fixed in 240dc3d). Retracting the fluor side leaves each barcode
-    # held by exactly one record and takes green-stuff-world back to the ZERO duplicates it had
-    # before 240dc3d -- measured over all 423 committed records, and now the only 3 of the 4 in the
-    # whole catalogue that are fixable (the 4th, vallejo `Viking Grey` 72.483, is two real paints,
-    # PaintBuilder.cs:12-16). Nothing ends up holding nothing: holder `(brand, role)` is unchanged
-    # at (green-stuff-world, primary), which is also why `report --ean-guard` says nothing here --
-    # see the test note below before reading its silence as confirmation.
-    #
-    # WHY `retract:` AND NOT `aliases:` -- RE-VERIFIED FOR THESE 7, not inherited from above. All
-    # seven come from Arcturus, which paint-catalog-update.yml:58-59 re-clones every run, so each
-    # is in `fresh` under its own key, composite-matches at CatalogReconciler.cs:60 and lands in
-    # `consumed` (:38-46); step 3 refuses a consumed target (:84) and the alias is skipped
-    # silently. All 7 carry `lastSeen: '2026-08-06', missStreak: 0` in data/state/paint-liveness.yaml,
-    # which is the ledger saying `fresh` held them on the last authoritative run. Only `retract:`
-    # suppresses on INPUT (:52-55) as well as output, which is what a re-cloned source demands.
-    #
-    # KEYS GENERATED FROM THE RECORDS, never transcribed -- a mistyped key is a silent no-op
-    # (PaintOverrideAliases.cs:18 is an ordinal HashSet). All 7 verified to name exactly 1 of the
-    # 423 committed records under BOTH normalisations that matter: per-component
-    # `PaintRecordAdapter.IdentityKey` and whole-string `PaintOverrideAliases.Load:34`.
-    #
-    # WHAT ELSE MOVES, because "it only deletes 7 duplicates" is not the whole invoice:
-    #   - 7 SURVIVING records are RENAMED. `PaintBuilder` qualifies a name-slug group only when
-    #     contested (:101) and these `Fluorescent` twins are contested by nothing else, so
-    #     `green-stuff-world/blue-fluorescent` becomes `green-stuff-world/blue`, and likewise
-    #     lime/orange/red/rose/white/yellow. No id ever collides (:139 checked, 0). A consumer
-    #     holding `blue-fluorescent` gets a 404 -- the reverse of the case :74-75 argues for.
-    #   - 51 cross-brand equivalence pairs disappear and nothing replaces 50 of them; only 1 of the
-    #     51 counterparts is also matched by a `Fluorescent` twin. equivalences.yaml is computed
-    #     PRE-reconciliation, so the 7 will also linger in it as unresolvable refs after the run,
-    #     exactly as 240dc3d's three still do. That persistence is not the retraction failing.
-    #   - `paint-liveness.yaml` rows for the 7 become orphans pruned only on a FULL run
-    #     (`fullRun = authoritativeRun && brandFilter empty`, PaintCatalogApp.cs:452, :579).
-    #
-    # THE GUARD IS BLIND HERE AND ITS GREEN IS VACUOUS. `_check_paints` keys holders on
-    # (brand, role) (report.py:229), so it cannot see a barcode on two records at all; worse, on a
-    # commit that touches only this file `_head_yaml_files` intersects `git ls-tree` with
-    # `git diff --name-only HEAD` (report.py:180-195) and enumerates ZERO brand files, so it tracks
-    # nothing. The invariant is pinned in Python instead --
-    # test_repo_data.py::test_no_barcode_is_held_by_two_records_in_one_brand. NOT in
-    # test_paint_harvest_gsw_sets.py: `test_every_displaced_barcode_is_retracted_or_listed` is
-    # already vacuous for these three, verified by emptying its `deferred` dict and still getting
-    # 0 unanswered -- its ratchet-skip (:347) now treats the 3 ink records as prior mints because
-    # 240dc3d landed them in the archive. Deleting those `deferred` entries would change nothing.
-    #
-    # THE ARCHIVE DOES NOT CHANGE IN THIS COMMIT, DELIBERATELY, same as every block above. All 7
-    # records are still in data/paints/brands/green-stuff-world.yaml holding their barcodes; only
-    # the paint tool writes that file and it is not run here. The two swatch fills below are the
-    # single exception and they are only an INPUT: data/paints/swatches/green-stuff-world.yaml now
-    # carries `Orange|Fluorescent|1703` and `Yellow|Fluorescent|1701`, which SwatchApplier will
-    # spend on the next run. Until then, nothing here has happened.
+    # THREE CARRIED THE BARCODE OF AN INK. 8435646508665 / 8435646516332 / 8435646516417, once on
+    # White, Orange and Yellow here, are those of `Intensity Ink Osl White` 3506, `Transparent
+    # Acrylic Ink - Orange` 4273 and `Transparent Acrylic Ink - Yellow` 4281.
     - 'Fluor Metallic|Blue||#5E88FF'
     - 'Fluor Metallic|Lime||#4EFF71'
     - 'Fluor Metallic|Orange||#F96E33'
@@ -1771,7 +1416,8 @@ retract:
     - 'Gloss Surface|Primer Black||#202020'  # -> Gloss Black Primer 60ml, 1743
   reaper:
     # Double-quoted rather than single: a single-quoted YAML scalar would need `Sophie''s`, which
-    # reads like a typo in the one entry that can least afford to look like one.
+    # reads like a typo in the one entry that can least afford to look like one. The set has no
+    # barcode, neither here nor as the product reaper/09985.
     - "Master Series Paints Core Colors|Sophie's Mystery Paint Set|9985|"
   # --- P3: two apparent duplicate pairs, TWO DIFFERENT FAULTS (2026-08-13) -----------------------
   # data/paints/brands/p3.yaml carried two near-duplicate pairs, both inherited verbatim from
@@ -1795,8 +1441,8 @@ retract:
   #     (#5C4F19) and d=50.5 from Privateer Press's for Battledress Green (#747131). Its twin
   #     #757131 is the mirror image -- d=1.0 from Privateer Press, d=48.5 from Steamforged. The
   #     two guides disagree about this colour by 48.0, so each row matches one range and not the
-  #     other. (This is NOT the lineage-vs-identity error PR #128 warned about: the question here
-  #     is which RANGE a row was transcribed from, and the two ranges' own charts answer it.)
+  #     other. (The question here is which RANGE a row was transcribed from, and the two ranges'
+  #     own charts answer it.)
   #   * SPELLING. Privateer Press printed `Battledress Green`, one word, PIP 93060 -- its own guide
   #     plus six independent retailer listings (Wayland, Amazon, Dark Elf Dice, Combat Company,
   #     Over the Brick, Paizo), none of which lists a second green under either spelling. Two words
@@ -1805,8 +1451,8 @@ retract:
   #     no `Battle Dress Green` at all; the two-word row appears only after the 2025-03-27 rewrite
   #     that regenerated every paint file in that repo.
   # So this row is retracted rather than kept as a duplicate -- and NOTHING IS LOST, because the
-  # paint it describes is published by this same change as `Battle Dress Green|P3 Paints`
-  # (SFP3-N143-S, #5C4F19, ean 5061060701639), which is its correct home.
+  # paint it describes is published as `Battle Dress Green|P3 Paints` (SFP3-N143-S, #5C4F19, ean
+  # 5061060701639), which is its correct home.
   #
   # `Jack Bone` IS the transcription twin -- the mission-models MMP-096 shape the exclusion list
   # above describes, "a transcription artefact rather than a category re-listing". Both rows are
@@ -1818,10 +1464,9 @@ retract:
   # export and nothing plausibly adds. Nothing is lost here either: no code, no barcode, and a
   # colour 4 units from the survivor's.
   #
-  # WHY THESE KEYS AND NOT A SWATCH CHART. The Privateer Press guide cannot be committed to
-  # data/paints/swatch-sources.yaml the way Steamforged's is: gen_paint_swatches.py joins through
-  # `productCode`, and all 130 legacy records have none (Arcturus import). The guide is named here
-  # instead so the measurement stays re-derivable by hand.
+  # The guide is a chart of data/paints/swatch-sources.yaml (`pp-mixing-guide-2022-04`), so `warhub
+  # swatches p3` repeats the measurement.
+  #
   # --- P3: the legacy range Privateer Press SHIPPED is 92 paints (2026-08-13) --------------------
   # `Battle Dress Green` above was not one mistake, it was the one that happened to leave a TWIN.
   # Upstream regenerated every paints/*.md on 2025-03-27 (Arcturus5404/miniature-paints 22791a68)
@@ -1837,9 +1482,9 @@ retract:
   #     via Wayback 20130821154240). The line grew 72 -> 92 and was never larger;
   #   * upstream's OWN pre-relaunch file at b180abb8 (2022-05-15) -- the same 92 names.
   # Cross-tabulated against this archive: 91 records are in both 2022 sources, 1 is in the upstream
-  # file under a misspelling the line sheet corrects (`Trollblod Highlight`, renamed in the layer
-  # below -- genuine legacy, NOT a 2025 arrival), 0 are on the sheet but not upstream, and 37 are
-  # in neither. Retracting exactly those 37 leaves exactly the 92.
+  # file under a misspelling the line sheet corrects (`Trollblod Highlight`, renamed in the `p3:`
+  # section below -- genuine legacy, NOT a 2025 arrival), 0 are on the sheet but not upstream, and
+  # 37 are in neither. Retracting exactly those 37 leaves exactly the 92.
   #
   # WHERE THE 37 CAME FROM. Privateer Press published a 130-swatch chart in November 2019
   # (home.privateerpress.com/wp-content/uploads/2019/11/paints.jpg) announcing an expanded line,
@@ -1859,7 +1504,7 @@ retract:
   #     rows added by the 2025 rewrite,        n=34   median d = 10.7  71% within 15
   #
   # 54.7 is the reformulation offset between two real ranges; 10.7 is the same colour twice. Each
-  # `#` below records that row's own distance to the minted record it duplicates. (The five tagged
+  # `#` below records that row's own distance to the relaunched paint it duplicates. (The five tagged
   # `render-derived` -- Drake Grey 126.6, Devout White 102.3, Riven Green 94.6, Icy Yellow 87.4,
   # Sanguine Shadow 39.1 -- sit closer to the store's product RENDER than to any chart. Still 2025
   # arrivals.)
@@ -1871,10 +1516,8 @@ retract:
   # evidence anyway: named on the 2019 NEW PAINTS chart above, absent from the 2022 line sheet and
   # absent from upstream before the rewrite. The colour statistic is corroboration, not the case.
   #
-  # NOTHING IS LOST. Every one of the 34 names a paint this stack publishes properly, in its own
-  # set, with its manufacturer code, barcode, price and chart colour -- asserted at generation
-  # time, not assumed: the script that produced this list refuses to emit a key whose `P3 Paints`
-  # twin is absent.
+  # NOTHING IS LOST. Every one of the 34 names a paint that is published properly, in its own
+  # set, with its manufacturer code, barcode, price and chart colour.
   #
   # THE LAST THREE ARE RESOLVED BY PRIVATEER PRESS ITSELF, not by inference:
   #   * `Hoksune Red` was never a product. Its own announcement carries the correction --
@@ -1898,7 +1541,7 @@ retract:
   p3:
     - 'Privateer Press Formula P3|Battle Dress Green||#5E4E14'
     - 'Privateer Press Formula P3|Jack Bone||#D6D3AE'
-    # The 34, alphabetical. `d=` is the distance from this row's hex to the minted relaunch
+    # The 34, alphabetical. `d=` is the distance from this row's hex to the relaunched
     # record of the same name -- the measurement that says it is a copy of that, not a legacy pot.
     - 'Privateer Press Formula P3|Arcantrik Green||#547E5B'      # d=60.6
     - 'Privateer Press Formula P3|Bane Grey||#564F3D'            # d=11.8
@@ -1941,11 +1584,11 @@ retract:
   scale75:
     # --- SEVEN ARTIST RANGE PAINTS PUBLISHED TWICE, ONCE UNDER A MISSPELLING (2026-08-14) --------
     #
-    # The finding PR #137 left open (docs/research/2026-08-14-arcturus-2025-rewrite-audit.md).
-    # Same duplicate SHAPE as that PR's four Army Painter rows -- a name-match miss between the
-    # base parse and the manufacturer harvest -- but it PREDATES the 2025-03-27 rewrite, and it is
-    # not repaired the same way, because here the survivor has no colour of its own. The paired
-    # `hex:` overrides in this file's `scale75:` block move the colour first; see there.
+    # Found by the audit in docs/research/2026-08-14-arcturus-2025-rewrite-audit.md. The same kind
+    # of duplicate as Army Painter's four above -- upstream's spelling misses the shop's -- but it
+    # PREDATES the 2025-03-27 rewrite, and it is not repaired the same way, because here the
+    # survivor has no colour of its own. The paired `hex:` overrides in this file's `scale75:`
+    # section move the colour; see there.
     #
     # THE PAIRING IS A BIJECTION, NOT A SIMILARITY SCORE, which is what makes it safe to merge
     # seven pairs at once. scale75.com publishes SART-01 through SART-84 with no gaps -- 84
@@ -1953,10 +1596,10 @@ retract:
     # (data/evidence/products/mfr-scale75/observations.jsonl). Against that list the archive's 91
     # Artist Range records split exactly three ways:
     #
-    #   70  Arcturus rows whose name matches a SART product exactly  -> harvest `enrich`
-    #   13  SART products matching no Arcturus row                   -> harvest `additions` (minted)
+    #   70  upstream rows whose name matches a SART product exactly
+    #   13  SART products matching no upstream row                   -> added from the shop
     #    1  Titanium Grey, SART-60 -- NOT a duplicate, see below
-    #    7  Arcturus rows matching no SART product at all            -> retracted here
+    #    7  upstream rows matching no SART product at all            -> retracted here
     #
     # 0 of the 84 manufacturer SKUs fail to name a catalog record, and these 7 rows are the ONLY
     # records that name no SKU. 91 - 7 = 84 = the size of the range the manufacturer sells. Each
@@ -1972,29 +1615,19 @@ retract:
     # appealing to the colour at all, which is the right way round: the hex is the thing in doubt
     # here, so it cannot also be the witness.
     #
-    # THE COLOUR IS MOVED, NOT DROPPED, which is the whole difference from PR #137. There the
-    # survivor already held its own hex and the retracted row's colour was a second measurement of
-    # it. Here the survivor is harvest-minted and BORN COLOURLESS, so a bare retraction would
+    # THE COLOUR IS MOVED, NOT DROPPED. Army Painter's survivors already held a hex of their own.
+    # Here the survivor comes from the shop, which gives no colour, so a bare retraction would
     # delete the only colour the catalogue has for these seven pots. Each `hex:` override below
-    # lands the Arcturus colour on the survivor in the same change; the retraction is what stops
-    # the base re-asserting the misspelling on the next run.
+    # puts upstream's colour on the survivor.
     #
     # WHAT IS LOST, stated rather than glossed: `firstSeen`. The survivor keeps 2026-07-24 and the
     # retracted row's 2026-07-10 goes with it, so the archive forgets that it knew these colours a
-    # fortnight earlier. That is not a preference, it is the only reachable outcome -- an alias
-    # onto the Arcturus row would be REFUSED, because the base re-asserts that key every run and
-    # `CatalogReconciler` seeds `consumed` with it, and an alias onto a RETRACTED key is skipped
-    # outright (:83-86). Nothing else is at stake: scale75 publishes no EANs anywhere, so no
-    # barcode moves and `--ean-guard` cannot be affected.
+    # fortnight earlier. Nothing else is at stake: the retracted rows held no barcode.
     #
     # NOT IN THIS LIST: `Titanium Grey`. It was on the audit's suspect list and it is not a
-    # misspelling -- scale75 spells it `TITANIUM GREY` (SART-60) and so does the archive. It is
-    # the contested key `bridge_scale75`'s docstring already documents: SART-60 and Warfront's
-    # SW-40 are both titled "TITANIUM GREY", `add_enrich` refuses both, and the record carries the
-    # WRONG bottle's photo and price (SW-40's `4254.jpg`, EUR 2.25) from before that refusal
-    # existed. A real defect, a different one, and the bridge states why fixing it belongs in its
-    # own change: the loser has to become a new Warfront paint or be dropped, and that is a
-    # promotion decision, not a spelling one.
+    # misspelling -- scale75 spells it `TITANIUM GREY` (SART-60) and so does the archive. Its trouble
+    # was a namesake in the Warfront range: see `Titanium Gray|Warfront Range` in the brand's
+    # section below.
     - 'Artist Range|Artic Blue||#888FA1'      # -> Arctic Blue,   SART-44 (azul-artico)
     - 'Artist Range|Chesknut Ink||#40362D'    # -> Chestnut Ink,  SART-84 (chestnut-ink)
     - 'Artist Range|Crimsom||#C22335'         # -> Crimson,       SART-10 (carmesi)
@@ -2009,9 +1642,10 @@ retract:
     - 'Soil Works|Fuel And Grease||#EEEAE9'
     # --- 38 more paints published twice (2026-12-23) --------------------------------------------
     # The same defect as the seven above, in five other ranges: upstream's spelling missed the shop's
-    # by a letter or a word (`Dunkelbraun Brown`, `Rainy Gray`), so the shop's was minted beside it.
-    # In each range every row left without a code met exactly one of the shop's, and the colours agree.
-    # The maker's record stays: it has the code, the picture, the price and a colour off its chart.
+    # by a letter or a word (`Dunkelbraun Brown`, `Rainy Gray`), so the shop's was added beside it.
+    # In each range every row left without a code met exactly one of the shop's, and the colours
+    # agree. The maker's record stays: it has the code, the picture, the price and a colour off its
+    # chart.
     - 'Warfront Range|Dunkelbraun Brown||#413028'  # -> Dunkelbraun, SW-05
     - 'Warfront Range|Dunkelgelb Yellow||#CBB550'  # -> Dunkelgelb, SW-00
     - 'Warfront Range|Dunkelgrau Gray||#57585A'  # -> Dunkelgrau, SW-04
@@ -2133,14 +1767,15 @@ adopt:
     # 'AIR: SIGISMUND YELLOW CL (24ML) (6-PACK)' (code 99189958112) and SS 24-28 as
     # 'SHADE: CRYPTEK ARMOURSHADE (18ML) (6-PK)' (code 99189953038), both withdrawn 2022-06-13.
     # Each is the only release of its lineage, in the archived record's set and pot size, and the
-    # archived records carry no barcode or code to adopt them by, so the twin refusal stops the run
+    # archived records carry no barcode or code to adopt them by, so `warhub paints` stops
     # until these say which record each release is.
     Sigismund Yellow Clear|Air: gw:28-62/air/24ml
     Cryptek Armourshade Gloss|Shade: gw:24-28/shade/18ml
 
-# Hand-maintained paint overrides: `{brand-slug}` -> `{Name}|{Set}` -> fields.
-# Applied AFTER the VolumeTable and, for a brand built from a roster (data/paints/rosters/), after
-# the roster, so an entry here beats both. Keep every entry cited -- these are asserted facts.
+# Paint overrides: `{brand-slug}` -> `{Name}|{Set}` -> fields.
+# An entry here beats the size and container of the range (data/paints/makers/) and, for a brand
+# built from a roster, the roster (data/paints/rosters/). Keep every entry cited -- these are
+# asserted facts.
 army-painter:
   # Brainmatter Beige is stamped WP1405, which is Basilisk Brown's code. Two paints, one code, and
   # the source states no other. The correct code is WP1406, and that rests on three independent
@@ -2163,10 +1798,6 @@ army-painter:
   #
   # Any one of these alone would be thin. Together they close: the gap the alphabet predicts, the
   # gap the archive actually has, and the code a second retailer prints are the same code.
-  #
-  # The paired `aliases:` entry below is REQUIRED, not belt-and-braces -- productCode is part of
-  # the identity key, so rewriting it here mints a new record and strands the old one. The alias is
-  # what makes the reconciler treat this as the correction it is, preserving firstSeen.
   Brainmatter Beige|Warpaints:
     productCode: WP1406
 
@@ -2226,11 +1857,11 @@ army-painter:
 
 citadel-colour:
   # citadel-colour is built from its roster, data/paints/rosters/citadel-colour.yaml, which
-  # gen_gw_paint_roster.py generates from GW's own evidence: status, statusBasis and statusDate,
+  # `warhub products` writes from GW's own evidence: status, statusBasis and statusDate,
   # supersedes/supersededBy, pot size and set all come from there. An entry in this section applies
   # on top of the roster and is kept only for what GW's evidence cannot state; a status, a size or a
   # successor belongs in the evidence, not here. Keys match a record's current name or any of its
-  # formerNames (OverrideApplier.ApplyByAnyName).
+  # formerNames.
   # --- sizes the register leaves out (2026-12-23) ---
   # GW's description of these seven releases gives no size. Shops do: 12 ml for each of the Dry
   # paints, as for the other 26, and 400 ml for the two cans.
@@ -2315,10 +1946,10 @@ citadel-colour:
 # --- Green Stuff World dipping inks: which pot the bare record is (2026-08-06) ------------------
 # `Papyrus Dip` was archived with the barcode, price and photo of the shop's 60 ml pot, and only its
 # size said 17. So it is the 60 ml pot, and the 17 ml one is an addition at the top of this file.
-# Correcting the barcode instead would publish the 60 ml pot's as an alternate of a 17 ml pot,
-# because a barcode never leaves a record. The names stay as they are: upstream lists the bare one.
-# One brand-wide size cannot hold for this set, nor for Primer, Varnish and Blackest Black, whose
-# sizes are stated per paint at the end of this section. The other sizes are in VolumeTable.cs.
+# The names stay as they are: upstream lists the bare one.
+# One size for the whole range cannot hold for this set, nor for Primer, Varnish and Blackest Black,
+# whose sizes are stated per paint at the end of this section. The other sizes are those of the
+# ranges in data/paints/makers/green-stuff-world.yaml.
 green-stuff-world:
   Green Stone Dip 60 ml|Dipping Inks:
     hex: '#3E4639'
@@ -2415,8 +2046,8 @@ green-stuff-world:
     colourless: true
   Flexible varnish 240ml|Varnish:
     colourless: true
-  # Sold by weight, which the shop prints in the title or on the label alone. A weight also clears the
-  # range's volume and container (Models/NetContents.cs).
+  # Sold by weight, which the shop prints in the title or on the label alone. A weight also clears
+  # the range's volume and container.
   Foam Primer and Coat - Black 250gr|Primer:
     weightG: 250
   Foam Primer and Coat - Grey 250gr|Primer:
@@ -2449,9 +2080,9 @@ green-stuff-world:
 # Three typos in the guide against one in the archive, which is why names are taken from the line
 # sheet and only colours from the guide.
 #
-# `name:` is new (see PaintOverride.Name) and the paired `aliases:` entry above is REQUIRED. The
-# key below stays the MISSPELLING for as long as upstream emits it -- it is what the base parse
-# produces, and rewriting it to the corrected name would silently disable the correction.
+# The key below stays the MISSPELLING for as long as upstream has it: a key names the paint as its
+# source does, and rewriting it to the corrected name would silently disable the correction.
+#
 # --- P3: the 92 PIP codes, from Privateer Press's own line sheet ------------------------------
 # Every legacy record gains the code its maker printed for it. Source: FORMULA P3 PAINT LINE,
 # April 2022 (home.privateerpress.com/wp-content/uploads/2022/05/P3-Paint-Line-Web_2022_v2.pdf),
@@ -2513,9 +2144,8 @@ green-stuff-world:
 p3:
   Trollblod Highlight|Privateer Press Formula P3:
     # Keyed on the MISSPELLING, and the code lives here with the name for the same reason:
-    # OverrideApplier looks up `{Name}|{Set}` as the BASE emits it, so a second block keyed
-    # `Trollblood Highlight|...` would match nothing and the record would stay uncoded --
-    # measured, not hypothetical: that is exactly what happened on the first attempt here.
+    # a second entry keyed `Trollblood Highlight|...` would match nothing and the record would stay
+    # uncoded.
     name: Trollblood Highlight
     productCode: '93070'
   "'Jack Bone|Privateer Press Formula P3":
@@ -2767,11 +2397,9 @@ ak-interactive:
   Titanium White/Snow White|Abteilung 502 Oils:
     hex: '#FFFFFF'
 
-  # --- the role invariant (2026-09-02): a medium must say it has no colour ---------------------
+  # --- a medium must say that it has no colour (2026-09-02) ------------------------------------
   # AK11268 is the catalyst brushed over the Iron Effect and Bronze Effect paints (AK11266/7) to
-  # oxidise them -- a clear liquid, diluted with water, that deposits nothing of its own. The
-  # RoleClassifier files it as a medium, and this is the flag that role requires. Hexless
-  # already, so no alias: the identity does not move.
+  # oxidise them -- a clear liquid, diluted with water, that deposits nothing of its own.
   Oxidizing Agent|Weathering Effects:
     colourless: true
     volumeMl: 18
@@ -3032,7 +2660,7 @@ ttcombat:
 
 monument-pro-acryl:
   # --- the AdeptiCon set is paint, not primer (2026-12-23) ---
-  # Arcturus files S37-S42 with the PRIME primers, by the name of the "Spray-Team" they were made
+  # Upstream files S37-S42 with the PRIME primers, by the name of the "Spray-Team" they were made
   # with. Monument sells them as Signature Series paint singles, S42 among its metallics, and the
   # shops list the box (MPA-SET-ACON) as Signature Series set 7, "six 22ml bottles of paint".
   AdeptiCon Spray-Team Red Oxide|Monument Pro Acrylic Primer:
@@ -3050,7 +2678,7 @@ monument-pro-acryl:
   # --- colours that were another paint's, or no paint's (2026-12-23) ---
   # From the maker's swatch list (swatch-sources.yaml). Its colour replaces the archive's only where
   # the flat colour printed on the bottle's own label says the same: 20 paints whose label is nearer
-  # to the list by 8 or more in Lab. Arcturus also gives Flameon's S25, S26 and S27 the colours of
+  # to the list by 8 or more in Lab. Upstream also gives Flameon's S25, S26 and S27 the colours of
   # the paint after each, which leaves S27 and S28 alike.
   Copper|Monument Pro Acrylic Paints:
     hex: '#925C38'   # was #AE7849
@@ -3136,7 +2764,7 @@ mr-hobby:
   Super Clear III|Mr Color GX:
     colourless: true   # cleared #FFFFFF
 
-  # --- the role invariant (2026-09-02): a varnish must say it has no colour --------------------
+  # --- a varnish must say that it has no colour (2026-09-02) -----------------------------------
   # GX114 Super Smooth Clear (Flat) is the fluororesin flat clear that succeeded C182; the chart's
   # #DCDDDD is the grey of a matt swatch, not a colour. Paired alias in `aliases:` above.
   Super Smooth Clear|Mr Color GX:
@@ -3649,31 +3277,9 @@ scale75:
   #
   # THE OTHER HALF OF THE `retract: scale75:` BLOCK ABOVE, which states the evidence for all seven
   # pairs and must be read with these. Each key below is a real scale75 product (SART code in the
-  # comment) that the manufacturer harvest MINTED because `HarvestApplier.ApplyEnrichment` keys on
-  # `{Name}|{Set}` and the Arcturus base spelled the name differently. A minted addition is born
-  # colourless (`HarvestApplier.AppendAdditions` sets hex "" and R/G/B 0), so the only colour the
-  # catalogue holds for these seven pots is on the row being retracted. These lines move it.
-  #
-  # THE ORDER IS WHAT MAKES THIS WORK, and it is not the order the keys suggest. Harvest additions
-  # are appended at PaintCatalogApp.cs:210 and overrides applied at :256, so by the time this file
-  # is read the survivor is already in the list under the manufacturer's spelling -- which is why
-  # these keys are the CORRECT names, and why the usual "an override key stays the spelling the
-  # base emits" rule does not bite here. Nothing renames anything: the survivor's name and code
-  # are already right, and only its `hex` moves. `OverrideApplier` recomputes R/G/B from it (:40,
-  # :65), so the three colour fields cannot drift apart.
-  #
-  # NO HAND-WRITTEN ALIAS, and that IS the paired alias the identity move needs -- generated
-  # rather than authored. Hex is part of `set|name|productCode|hex`, so each of these moves its
-  # record and would MINT a hexless twin beside it. PaintCatalogApp.cs:490 already emits exactly
-  # this alias for every hex-carrying fresh identity, pointing it at the same record's empty-hex
-  # key; the archive holds that key today, so the alias fires and the record MERGES, keeping its
-  # history. Authoring the same pair by hand in `aliases:` would be a second spelling of a rule
-  # the tool applies for free -- and one that then has to be maintained past the next identity
-  # move. The auto-alias covers this direction ONLY (hex-carrying fresh -> hexless archive); the
-  # `colourless:` entries above run the other way and are hand-written for precisely that reason.
-  #
-  # Proof it worked, both halves checkable in the diff: 8,528 -> 8,521 records (seven retractions,
-  # no mints), and each survivor keeps `firstSeen: '2026-07-24'` rather than gaining today's date.
+  # comment) that upstream spells differently. The shop gives no colour, so the only one the
+  # catalogue had for these seven pots was on the row being retracted. These lines move it. The keys
+  # are the CORRECT names, because the shop, which these paints come from, spells them so.
   Arctic Blue|Artist Range:
     hex: '#888FA1'   # SART-44, from the retracted `Artic Blue`
   Chestnut Ink|Artist Range:
@@ -3689,28 +3295,13 @@ scale75:
   Yellow Ochre|Artist Range:
     hex: '#A0702E'   # SART-20, from the retracted `Yellow Ocre`
 
-  # --- Warfront `Titanium Gray` -> `Titanium Grey`, which settles a contested key (2026-08-14) ---
-  #
-  # THE SAME DEFECT CLASS AS THE SEVEN ABOVE -- a name-match miss on a spelling variant -- but it
-  # shows up as a CONTESTED KEY rather than a duplicate, and the damage it left is a record wearing
-  # another bottle's photograph.
+  # --- Warfront `Titanium Gray` -> `Titanium Grey` (2026-08-14) ----------------------------------
   #
   # scale75 sells two different paints both titled `TITANIUM GREY`: SART-60 (Artist Range) and
-  # SW-40 (Warfront). The archive spells the Warfront one `Titanium Gray`, so `bridge_scale75`'s
-  # in-set match misses it, SW-40 falls through to the brand-wide `catalog.match_name` fallback,
-  # and lands on the only `titaniumgrey` in the brand -- the ARTIST RANGE record. Two store
-  # products then claim one catalog identity, which is `add_enrich`'s Mode B, and both are refused.
-  # The refusal is correct and it came too late: `data/paints/brands/scale75.yaml` already had
-  # SW-40's photo (`4254.jpg`) and its EUR 2.25 on the Artist Range paint, and neither
-  # `ApplyEnrichment` (nor, then, the barcode bridge) could take a wrong value back out -- both only
-  # blank-filled.
-  #
-  # `bridge_scale75`'s docstring defers this, on the grounds that settling it would force SW-40 to
-  # "MINT `Titanium Grey|Warfront Range` ... i.e. assert a new paint on the strength of one store
-  # collection tag". THAT PREMISE IS FALSE, and this override is the whole correction: Warfront
-  # ALREADY HOLDS the record, under the American spelling. Nothing is minted and no range is
-  # promoted -- one published name gains an `e`, both SKUs then match IN-SET, the two claims land
-  # on two different keys, and the contest simply ceases to exist.
+  # SW-40 (Warfront). Upstream spells the Warfront one `Titanium Gray`, so the shop's SW-40 missed
+  # it and met the only `titaniumgrey` in the brand -- the ARTIST RANGE record, which so got SW-40's
+  # photo (`4254.jpg`) and its EUR 2.25. With this name corrected each of the two finds its own
+  # record.
   #
   # THE MANUFACTURER USES BOTH SPELLINGS, so this is a house-style choice, not a typo fix, and it
   # is made the way the seven above were made -- by the product TITLE. SW-40's title is
@@ -3719,14 +3310,6 @@ scale75:
   # The titles are consistently `GREY` and so is every other grey in this archive's Warfront and
   # Artist ranges, so `Grey` is both the manufacturer's word and the set's own convention.
   #
-  # WHAT THIS FIXES AND WHAT IT DOES NOT. Once the contest clears, SART-60's entry carries its own
-  # photo and price, and `Merge` prefers a non-blank fresh `ImageUrl`/price over the stored one
-  # (PaintRecordAdapter.cs:46-53) -- so the Artist Range record is REPAIRED, not merely stopped
-  # from getting worse. SW-40's own entry, however, is inert: harvest enrichment runs at
-  # PaintCatalogApp.cs:249 and this override at :256, so the fresh Warfront record is still spelled
-  # `Gray` when the exact `{Name}|{Set}` lookup happens and its entry never lands. That costs
-  # nothing today -- the record holds no imageUrl and no price to begin with -- but it is the
-  # "opposite sides of the fence" trap, and it is why this is an override and not a bridge change.
   'Titanium Gray|Warfront Range':
     name: Titanium Grey
 
@@ -3771,7 +3354,7 @@ tamiya:
   Semi-gloss clear|Acrylics Mini Gloss:
     colourless: true   # cleared #FFFFFF
 
-  # --- the role invariant (2026-09-02): a varnish must say it has no colour --------------------
+  # --- a varnish must say that it has no colour (2026-09-02) -----------------------------------
   # LP-49 and TS-65 Pearl Clear are clear coats carrying pearl flake, applied over a base colour
   # for a pearlescent finish -- the same kind of product as Green Stuff World's Chrome Clear
   # Coat, flagged the same way. The two chart hexes are the sheen of the flake, not a colour.
@@ -3837,8 +3420,9 @@ tamiya:
 
   # Colours. Every one but three was white, a stand-in for a paint upstream had no colour for. XF-26
   # was brown, and the two clear reds were both the same printer's magenta. These are the maker's
-  # tiles, which is where upstream's other Tamiya colours come from (gen_paint_swatches.py's tamiya
-  # charts read the same place of the same pictures). TS-101 Base white is white on its tile too.
+  # tiles, which is where upstream's other Tamiya colours come from (the Tamiya charts of
+  # swatch-sources.yaml read the same place of the same pictures). TS-101 Base white is white on its
+  # tile too.
   Deep green|Acrylics Mini Flat:
     hex: '#004731'   # the archive had #2E1F09
   Dark green 2 (RAF)|Acrylics Mini Flat:
@@ -4138,7 +3722,7 @@ vallejo:
   Thinner Medium|Auxiliaries:
     colourless: true
 
-  # --- the role invariant (2026-09-02): a medium must say it has no colour ---------------------
+  # --- a medium must say that it has no colour (2026-09-02) ------------------------------------
   # 72.448 is the Xpress Medium, sold beside the Xpress Colors to thin them and to make new shades
   # (Vallejo's own words), which the chart lists as "Medium Xpress" with a #FFFBF8 stand-in.
   # 73.828 Wet Effects is the transparent gloss medium of the Weathering FX range; its #BDBAA7 is

@@ -1,178 +1,47 @@
 name: CI
 
-# Builds and tests the .NET tooling under tools/. Runs on every PR and main push that
-# touches source, so regressions (incl. dependency bumps) are caught before merge.
-#
-# build-test also runs the publisher over the committed data, and so runs on a PR that changes only the
-# catalogs. catalog-publish.yml runs it after the merge, where a record its schema refuses stops every
-# release until someone notices. Nothing it refuses needs the product and the paint catalog to agree, so
-# neither bot PR can get stuck on it (see data-ci.yml's header).
-
-# ONE REQUIRED CHECK PER WORKFLOW, and it is the gate job at the bottom, not the work jobs.
-# Requiring `build-test` and `Python tests` by name would couple the branch ruleset to job names
-# -- rename a job and the ruleset silently waits forever for a check nobody reports. The gate is a
-# stable name that aggregates: it fails if any job it needs failed or was cancelled, and passes
-# when they succeeded or were correctly skipped.
-#
-# WHICH IS WHY `pull_request` NO LONGER CARRIES A `paths:` FILTER. A required status check that
-# never reports does not fail open, it DEADLOCKS: the pull request sits at "Expected -- waiting for
-# status to be reported" and can never merge. Measured 2026-08-29 on the two open bot PRs, #169
-# (catalog/acquisition) and #152 (catalog/paint-update): both touch data/** only, both had ZERO
-# check runs, and this workflow's old `paths:` list excludes data/ -- so requiring anything from it
-# would have made every nightly, paint and classify PR permanently unmergeable. The workflow now
-# always triggers on a pull request, and the `changes` job decides whether the expensive jobs run.
-# `push` keeps its filter: nothing requires a status check there.
-
+# The names of these two jobs are the checks that a ruleset requires on every pull request. So both always run: a
+# required check that never reports blocks a pull request for good. Do not add a path filter, and do not rename them.
 on:
+  pull_request:
   push:
     branches: [main]
-    paths:
-      - 'src/**'
-      - 'tests/**'
-      - 'tools/**'
-      - 'Directory.Build.props'
-      - 'Directory.Packages.props'
-      - 'WarHub.Catalog.slnx'
-      - 'global.json'
-      - '.github/workflows/ci.yml'
-  # No `paths:` here on purpose -- see the gate note below.
-  pull_request:
   workflow_dispatch:
 
-# Read-only by default. The one job that needs more than the repository's contents asks for it
-# itself (`changes`, below); the gate job needs no token at all.
 permissions:
   contents: read
 
-concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
-
-
 jobs:
-  # Cheap and checkout-free: the PR files API answers "does this change touch anything this
-  # workflow tests" in a second or two, where a fetch-depth: 0 clone of this repo to run `git diff`
-  # would cost far more than the answer is worth. On push/dispatch there is no PR to inspect and
-  # the workflow's own `paths:` filter has already decided, so the answer is always yes.
-  changes:
-    name: Detect relevant changes
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    # This job asks the API for the pull request's file list. On a PUBLIC repository any token
-    # can read that, which is why this was not noticed; on a private one the call 404s, the job
-    # fails, and because the gate reports its dependencies faithfully BOTH required checks then
-    # fail -- every pull request blocked, from a repository visibility change that has nothing to
-    # do with CI. One line, so the gate does not depend on the repo staying public. It is the
-    # job's whole grant: there is no checkout here, so it needs no `contents`.
-    permissions:
-      pull-requests: read
-    outputs:
-      relevant: ${{ steps.check.outputs.relevant }}
-      published: ${{ steps.check.outputs.published }}
-    steps:
-      - id: check
-        env:
-          GH_TOKEN: ${{ github.token }}
-          EVENT: ${{ github.event_name }}
-          PR: ${{ github.event.pull_request.number }}
-          REPO: ${{ github.repository }}
-        run: |
-          if [ "$EVENT" != "pull_request" ]; then
-            echo "relevant=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          relevant=false
-          published=false
-          while IFS= read -r f; do
-            case "$f" in
-              tools/*|Directory.Build.props|Directory.Packages.props|global.json|.github/workflows/ci.yml)
-                relevant=true ;;
-              # The new code needs build-test, which builds the solution and tests it, but not the Python suite.
-              src/*|tests/*|WarHub.Catalog.slnx|data/catalog/*|data/paints/*)
-                published=true ;;
-            esac
-          done <<< "$(gh api "repos/$REPO/pulls/$PR/files" --paginate --jq '.[].filename')"
-          echo "relevant=$relevant" >> "$GITHUB_OUTPUT"
-          echo "published=$published" >> "$GITHUB_OUTPUT"
-          echo "::notice::Relevant to CI: $relevant; changes what is published: $published"
-
-  build-test:
-    needs: changes
-    if: needs.changes.outputs.relevant == 'true' || needs.changes.outputs.published == 'true'
+  code:
+    name: CI gate
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      # Without data/, so that no test can come to depend on the committed data.
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/data/
       - uses: actions/setup-dotnet@v6.1.0
         with:
           global-json-file: global.json
+      - run: dotnet build -c Release
+      - run: dotnet test -c Release --no-build
+      # Not in the solution, because it brings a browser's driver along. No test runs it, so let it at least compile.
+      - run: dotnet build -c Release src/Cmon
 
-      - name: Restore
-        run: dotnet restore
-
-      # Warnings fail the build (TreatWarningsAsErrors in Directory.Build.props), so this
-      # is identical to what a local `dotnet build` does.
-      - name: Build
-        run: dotnet build -c Release --no-restore
-
-      - name: Test
-        run: dotnet test -c Release --no-build --report-xunit-trx --results-directory test-results
-
-      - name: Publish the committed data, to nowhere
-        run: dotnet run --project tools/WarHub.Catalog.Publish -c Release --no-build -- --out "$RUNNER_TEMP/dist"
-
-      - name: Upload test results
-        if: always()
-        uses: actions/upload-artifact@v7.0.2
-        with:
-          name: test-results
-          path: test-results/
-          retention-days: 7
-
-  python:
-    name: Python tests
-    needs: changes
-    if: needs.changes.outputs.relevant == 'true'
+  data:
+    name: Data CI gate
     runs-on: ubuntu-latest
-    # The suite measures ~10 min on this runner (10m11s, run 32563899011). Bounded like every
-    # other job in this repo rather than inheriting the 360-minute default, so a hung test takes
-    # a quarter-hour of runner time instead of six hours.
-    timeout-minutes: 25
-    defaults:
-      run:
-        working-directory: tools/acquisition
+    timeout-minutes: 15
     steps:
+      # A pull request is checked as merged into main, so the first parent is main.
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: astral-sh/setup-uv@v10.4.2
-      # The `swatch` extra (Pillow, pdfplumber) so the swatch tests run here instead of skipping.
-      # `uv run` keeps it: it only adds what is missing, it does not remove extras.
-      - run: uv sync --locked --extra swatch
-      - run: uv run pytest -v
-
-  # THE REQUIRED CHECK. `if: always()` so it reports whatever happened above -- without it a
-  # failed dependency would SKIP this job, and a skipped required check reads as satisfied, which
-  # is the exact opposite of a gate. skipped and success both pass (a job correctly not run is not
-  # a failure); failure and cancelled do not.
-  gate:
-    name: CI gate
-    needs: [changes, build-test, python]
-    if: always()
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - name: Merge job results
-        env:
-          RESULTS: ${{ toJSON(needs) }}
-        run: |
-          echo "$RESULTS" | jq -r 'to_entries[] | "  \(.key): \(.value.result)"'
-          bad="$(echo "$RESULTS" | jq -r '[to_entries[] | select(.value.result == "failure" or .value.result == "cancelled") | .key] | join(", ")')"
-          if [ -n "$bad" ]; then
-            echo "::error::CI gate: these jobs did not pass -- $bad"
-            exit 1
-          fi
-          echo "CI gate: green (skipped jobs are not failures)."
+          fetch-depth: 2
+      - uses: $/.github/actions/warhub
+      - run: warhub check --base HEAD^1

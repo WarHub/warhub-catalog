@@ -1,17 +1,17 @@
-# Retailer barcode snapshots per paint brand -- input to
-# tools/acquisition/scripts/gen_paint_store_barcodes.py (on-demand, network) whose committed
-# output under data/paints/stores/ is read offline by gen_paint_harvest.py.
+# Shops from which `warhub stores` reads the barcodes of a paint brand, on demand. What it read is
+# kept under data/paints/stores/, and `warhub paints` takes it from there.
 #
 # Only add a store here for a brand whose OWN site publishes no barcode: retailers are
-# metadata-only, and a manufacturer source always outranks them. Stores are listed in trust
-# order -- the first store to publish a given item code wins that code.
+# metadata-only, and a manufacturer source always outranks them. Stores are listed in trust order --
+# the first store to state a barcode for an item code is its source, and another barcode that a later
+# store states for the same code is kept beside it.
 
 mr-hobby:
   # mr-hobby.com is series-level ("Mr.COLOR C1~C189" is ONE page) and carries no JAN/EAN, no
   # per-colour page and no hex chip anywhere, EN or JA (live-probed 2026-07-24; see
   # data/catalog/sources/mfr-mr-hobby.yaml and the manufacturers.yaml note that deliberately
   # pins no gs1Prefixes for this brand). Every one of the 668 catalog paints was therefore
-  # EAN-less. Hobby retailers stocking the range publish the JAN per single, keyed by GSI's
+  # without a barcode. Hobby retailers stocking the range publish the JAN per single, keyed by GSI's
   # own item code -- so the join is exact, on the code, with no fuzzy matching anywhere.
   stores:
     - id: aztoyhobby
@@ -114,8 +114,8 @@ ak-interactive:
       productLink: '<a href="([^"]+)" class="name"'
 
 vallejo:
-  # The maker states no barcode: the paint tool builds them from the codes, and this shop's pages show
-  # that it does so rightly (tests/test_paint_harvest_store_barcodes.py).
+  # The maker states no barcode: `warhub paints` builds them from the codes and takes none from here.
+  # This shop's pages show that it builds them rightly.
   stores:
     - id: htmodel
       platform: pages
@@ -191,7 +191,7 @@ army-painter:
 
 citadel-colour:
   # Games Workshop states no barcode for the pots it sold before its present trade files. This shop
-  # still lists many of them, by GW's hobby number (`GW-23-19`), and gen_gw_paint_roster.py reads its
+  # still lists many of them, by GW's hobby number (`GW-23-19`), and `warhub products` reads its
   # rows as it reads every other shop's. The Warhammer Colour pots are on the same shelf.
   stores:
     - id: coloursofwarriors

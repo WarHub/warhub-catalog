@@ -1,7 +1,7 @@
 id: mfr-pegaso
 kind: manufacturer
-# Feeds the PAINT catalog: gen_paint_harvest.py projects these observations onto
-# data/paints/. Without this the product resolver publishes every paint a second time.
+# Feeds the PAINT catalog: `warhub paints` reads these rows. Without this line `warhub products` would
+# publish every paint a second time, as a product.
 catalog: paints
 makes: [pegaso-models]
 strategy: woo-paints
@@ -9,12 +9,10 @@ baseUrl: https://www.pegasoworld.com
 scope:
   # Kimera Kolors is Pegaso's paint brand, and this is its shop. Its figures are not read.
   manufacturer: Pegaso Models
-  currency: eur
   # `Kimera Kolors` and `Kimera Brushes`. This shop's API takes a shelf's number and answers nothing to
-  # its name (2026-12-24).
+  # its name (2026-12-24). The single pots are three products (pure pigments, signatures, Velvet inks) with a
+  # colour to choose.
   categories: ['158', '709']
-  # The single pots are three products (pure pigments, signatures, Velvet inks) with a colour to choose.
-  variations: true
   # A box's page names its paints, a line each, after one of these lines. It has other lists of short lines
   # too: the painters who tested the range, the shop's links.
   contents: names
@@ -35,7 +33,7 @@ crossoverToProducts:
     products at one price. Measured 2026-12-24 on all rows.
   category: paint-set
   anyOf:
-    # A set of brushes has no role (categories.yaml), a brush has.
+    # A set of brushes has no role (taxonomy/categories.yaml), a brush has.
     - codeMatches: '^K[MS]B-SET\d$'
       category: hobby-auxiliary
     - codeMatches: '^KPALETTE$|^KMB-SO$'

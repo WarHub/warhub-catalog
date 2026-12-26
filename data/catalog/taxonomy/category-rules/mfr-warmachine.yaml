@@ -23,9 +23,7 @@ clauses:
   - category: book
     hintEquals: {productType: Roleplaying Game}
     note: warmachine.gg's RPG shelf is the Iron Kingdoms rulebooks
-  # BOTH DIGITAL SHELVES ARE TEXT, and both used to write nothing at all -- a clause that set only
-  # `packaging` was skipped by the stage, so 24 products matched a committed rule and kept no value
-  # from it. The old note said `Digital Download` "holds rules PDFs and STL files alike"; measured
+  # BOTH DIGITAL SHELVES ARE TEXT. `Digital Download` sounds as if it held STL files as well; measured
   # 2026-09-01, there is not one STL on it. 12 of its 14 rows are `Iron Kingdoms: <title> (PDF)`,
   # the RPG rulebooks this table's own `Roleplaying Game` clause already calls books, and they line
   # up one-for-one with `vendor: Iron Kingdoms`. The other two are the Warmachine quick-start and

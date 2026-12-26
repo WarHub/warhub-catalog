@@ -1,0 +1,14 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+name: P3 (Privateer Press)
+maker: steamforged-games
+boxesOf: [steamforged-games]
+arcturus: P3
+finish: Matte
+ranges:
+  P3 Paints: {type: Standard, volumeMl: 18, container: dropper}
+  Privateer Press Formula P3: {type: Standard, volumeMl: 18, container: pot}
+  Privateer Press Formula P3 Wash: {type: Wash, volumeMl: 18, container: pot}
+harvest:
+  isOnlySource: true
+  ranges:
+  - {set: P3 Paints, codes: 'SFP3-N\d{3}-S'}

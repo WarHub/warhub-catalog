@@ -1,42 +1,35 @@
 id: mfr-armypainter
 kind: manufacturer
-# Feeds the PAINT catalog: gen_paint_harvest.py projects these observations onto
-# data/paints/. Without this the product resolver publishes every paint a second time.
+# Feeds the PAINT catalog: `warhub paints` reads these rows. Without this line `warhub products` would
+# publish every paint a second time, as a product.
 catalog: paints
 strategy: shopify-paints
-# Apex host, matching the C# ShopifyPaintSource's base URL. The www host 301s robots.txt, which
-# used to be a hard blocker here (the robots fetcher refused to assume permission on any redirect)
-# and is why this line said "No www"; as of 2026-08-12 acquire/robots.py follows robots.txt
-# redirects per RFC 9309 sec 2.3.1.2, so www would work too -- apex is now just the host we
-# already harvest from, not a workaround. Don't re-derive the old reason from this comment.
+# Without www. The other host leads here, also for robots.txt.
 baseUrl: https://thearmypainter.com
 scope:
-  # Store default currency confirmed live 2026-07-23 via /cart.js -> "USD".
+  # /cart.js says "USD" (2026-07-23).
   currency: usd
-  # Live probe 2026-07-23: 898 products; product_type "Paint" 487, "Spray" 33 (Colour Primer
-  # rasters), and "" 274 -- several real paint ranges ship untyped (e.g. some Warpaints
-  # Fanatic singles, Speedpaint Marker) so the empty type must stay in. Triads/bundles/brush
-  # products caught downstream by the harvest bridge, which classifies ranges/singles.
+  # 898 products on 2026-07-23: 487 of the type "Paint", 33 "Spray" (the Colour Primers) and 274 without
+  # a type, among them several real paint ranges (some Warpaints Fanatic singles, Speedpaint Markers), so
+  # the empty type must stay in. The triads, bundles and brushes that come with it are sorted out below
+  # and by `warhub paints`.
   includeTypes: [Paint, Spray, '']
 politeness:
-  # This shop's Shopify bot management 429s any bot-token UA on /products.json regardless of
-  # pacing (live matrix 2026-07-23: bot UA 429, browser UA 200, repeatable after cooldown).
-  # uaProfile swaps the identification string only; pacing stays 0.5 rps and runs are one-off
-  # snapshots, not scheduled.
+  # The shop answers a reader that calls itself a bot with 429 on /products.json, however slowly it asks
+  # (2026-07-23: bot 429, browser 200, the same again after a pause). So we go by a browser's name, at the
+  # usual pace, and only on demand, not on a schedule.
   uaProfile: browser
   rps: 0.5
-budget:
-  pagesPerRun: 400
 contract:
-  # Evidence-based floor (~85% of observed): live enumeration 2026-07-23 kept 794 products
-  # after the includeTypes filter (487+33+274). 794 * 0.85 = 674.9 -> 670.
+  # About 85% of what there was: 794 products of these types on 2026-07-23
+  # (487+33+274). 794 * 0.85 = 674.9 -> 670.
   minCount: 670
   maxDropPct: 30
   requiredFieldRates:
     name: 1.0
     sku: 0.9
-# Boxed multi-pot sets are PRODUCTS, not paints -- see resolve/crossover.py for the shared
-# evaluator gen_paint_harvest.py refuses the same rows with.
+# Boxed multi-pot sets are PRODUCTS, not paints: `warhub products` takes exactly the rows picked here,
+# and `warhub paints` leaves exactly those out.
 crossoverToProducts:
   reason: >
     The shop sells boxes, markers, brushes, tools, glue and clothing under the same three product
@@ -50,10 +43,9 @@ crossoverToProducts:
     WP8082, WP8083 and WP8084 (the first Historical boxes) used to be kept out because a shop had
     filed them under warlord-games. They are army-painter records since the vendor tag was
     overruled, so the maker's row now joins them.
-    Re-derive with `crossover.matches` over data/evidence/products/mfr-armypainter/observations.jsonl.
   category: paint-set
   anyOf:
-    # A brush set has no role: categories.yaml gives a role to what is one thing.
+    # A brush set has no role: taxonomy/categories.yaml gives a role to what is one thing.
     - hintContainsAny: {tags: [brushset]}
       category: hobby-auxiliary
     - codeMatches: '^BR\d{4}'
@@ -72,8 +64,7 @@ crossoverToProducts:
       category: paint
       role: colour
     - codeMatches: '^(WP|AW)8\d{3}'
-    # The block's own category, said again: a clause without one is this source's copy of the set
-    # words every paint source shares (tests/test_repo_data.py), and this is not one of those.
+    # Told by name, because they are numbered among the single paints.
     - nameMatches: '\bTRIADS?\b'
       category: paint-set
     - nameMatches: '\b(SET|COLLECTION|FULL RANGE|BRIEFCASE|WOODEN BOX)\b'

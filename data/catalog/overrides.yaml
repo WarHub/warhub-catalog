@@ -1,21 +1,15 @@
 # Human decisions that outrank every source. NOTHING MACHINE-WRITTEN BELONGS HERE.
 #
-# It held 3,182 LLM classifications until 2026-08-31, merged in by a `classify --apply` step
-# that no longer exists. That gave a Haiku guess the authority of a maintainer's judgement --
-# `apply_overrides` runs last, so 1,819 of them were deciding published records over the
-# sources that contradicted them. `resolve` now reads
-# data/catalog/classifications/products.yaml directly and applies a classification only where
-# the evidence said nothing, recording `gameSystemBasis: classified`.
+# That includes the guesses a language model made about the games. They stand in
+# data/catalog/classifications/products.yaml, and `warhub products` takes one only where the evidence
+# says nothing, recording `gameSystemsBasis: classified`. While they stood here, until 2026-08-31,
+# 1,819 of them decided published records over the sources that contradicted them.
 #
-# `retract` and `products` are both still honoured, for entries a PERSON writes.
+# `retract` lists the ids of records that were never a product. `products` corrects single fields of a
+# product, by its id; an entry whose id no product has changes nothing, and the run says so.
 #
-# KILL TEAM, 2026-08-31. The maintainer decided Kill Team is a game system in its own right
-# rather than a corner of Warhammer 40,000 -- see taxonomy/game-systems.yaml. Splitting a slug
-# is a decision, and these are its consequences: products whose own name says KILL TEAM but
-# which were filed under 40k or `other-games` because no better word existed when they were
-# resolved. They are listed one by one, and here rather than applied by the rule, because the
-# rule's contract is that it fills what nothing claimed and never overwrites a claim -- a
-# maintainer moving a product between systems is exactly the thing overrides.yaml is for.
+# `null` or `[]` takes a value away. A value for `category`, `role`, `gameSystems` or `settings` sets the
+# basis of that field to `override`.
 retract: []
 products:
   # Ten names lost a quotation mark on their way into Micro Art Studio's shop (`Timmy Weasel" O'Connor"`).
@@ -1038,6 +1032,13 @@ products:
     gameSystems: [black-powder]
   wyrd-games/WYR40009:
     gameSystems: [the-other-side]
+  # KILL TEAM, 2026-08-31. The maintainer decided Kill Team is a game system in its own right
+  # rather than a corner of Warhammer 40,000 -- see taxonomy/game-systems.yaml. Splitting a slug
+  # is a decision, and these are its consequences: products whose own name says KILL TEAM but
+  # which were filed under 40k or `other-games` because no better word existed when they were
+  # resolved. They are listed one by one, and here rather than applied by the rule, because the
+  # rule's contract is that it fills what nothing claimed and never overwrites a claim -- a
+  # maintainer moving a product between systems is exactly the thing overrides.yaml is for.
   games-workshop/15050101024:
     gameSystems: [kill-team]   # was warhammer-40k (mapped) -- KILL TEAM DATACARDS: SCOUT SQUAD (CHN)
   games-workshop/15050102019:

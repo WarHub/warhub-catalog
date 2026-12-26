@@ -1,12 +1,10 @@
 # WHAT A PRODUCT IS, on three independent axes.
 #
-# Until this file existed neither axis was declared anywhere. `models/catalog.py` typed both
-# `category` and `packaging` as bare `str | None`, nothing validated either, and the values in use
-# had been minted ad hoc by five unrelated mechanisms -- the legacy .NET import, three source
-# mapping files, gw-trade's `Range` column, reaper's page kind, and `resolve/crossover.py`'s
-# per-clause stamps. The same shelf of goods consequently got three different answers: GW's varnish
-# publishes `paint` (its source says so), AK's thinner publishes `hobby-auxiliary` (a crossover
-# clause says so), and Vallejo's varnish publishes `miniatures` (nothing said anything).
+# These are all the words there are: `warhub products` stops at a category or a packaging that is not
+# here, whoever gave it. Before there was one list, in August 2026, the same shelf of goods got three
+# different answers from five places that each made up their own: GW's varnish was `paint` (its source
+# said so), AK's thinner `hobby-auxiliary` (a clause of its source file said so), and Vallejo's varnish
+# `miniatures` (nothing said anything).
 #
 # THE AXES ARE INDEPENDENT AND THE FIRST TWO ARE ALWAYS ANSWERABLE. `category` is WHAT THE THING
 # IS; `packaging` is WHAT FORM IT COMES IN; `role` (axis 3, below) is WHAT A HOBBY SUPPLY IS FOR,
@@ -20,16 +18,15 @@
 # colour", so a varnish had to be `hobby-auxiliary` for no better reason than not being a colour.
 #
 # NOTHING IN THIS FILE RE-VALUES ANY RECORD ON ITS OWN. It declares the vocabulary and gives every
-# value a boundary a human can apply. `status: current` values may be written by anything;
-# `status: legacy` values are ones the catalog already contains, recorded here so validation
-# accepts today's data unchanged, each carrying the `mapsTo` that a later phase will migrate it by
-# -- with its own measurement and its own PR. Declaring and migrating in one step would hide a data
-# change inside a documentation change.
+# value a boundary a human can apply. `status: legacy` values are ones that the old import gave and
+# the catalog still has; they are here so that its records stay valid, each with the `mapsTo` that
+# says which value it stands for. Everything else may be written by anything. A change that gives
+# many records another value is made on its own, with its own measurement.
 #
-# Populations below are measured on `origin/catalog/acquisition` (fc3ff62), 2026-08-21, over 30,747
-# products. "lexicon" figures are first-match counts from a deliberately crude name regex and are
-# ORDERS OF MAGNITUDE, not classifications -- they exist to show a value has a real population
-# behind it, not to classify anything. Nothing reads them.
+# Populations below are measured on 2026-08-21, over 30,747 products. "lexicon" figures are
+# first-match counts from a deliberately crude name regex and are ORDERS OF MAGNITUDE, not
+# classifications -- they exist to show a value has a real population behind it, not to classify
+# anything. Nothing reads them.
 
 schemaVersion: 1
 
@@ -100,7 +97,7 @@ categories:
     boundary: >-
       Several pots of the SAME colour is a `multipack`, not a set -- a GW 6-pack of one Citadel
       colour is (paint, multipack).
-    measured: 517 published, from `resolve/crossover.py` stamps.
+    measured: 517 published, from the `crossoverToProducts` of the paint sources.
 
   - slug: terrain
     label: Terrain
@@ -113,7 +110,7 @@ categories:
       modelled ruin is `terrain`.
     measured: >-
       148 published; 381 name-lexicon hits catalog-wide, so the published figure is a
-      floor and the gap is what the categorize stage is for.
+      floor, and the rule tables have to close the gap.
 
   - slug: book
     label: Book
@@ -173,7 +170,7 @@ categories:
       game system. A standalone title that happens to contain miniatures is `board-game`.
     measured: >-
       48 lexicon hits; cmon's residual population is the real one (Marvel United, Dune,
-      Teen Titans Go!) and is not name-detectable without the store taxonomy Phase 2 captures.
+      Teen Titans Go!) and is not name-detectable without the store's own `productLine`.
 
   - slug: merch
     label: Merchandise
@@ -197,20 +194,17 @@ categories:
       where the manufacturer gives it one; the ticket stays an `event`.
     measured: >-
       9 lexicon hits -- the THINNEST value in this file, and named as such. The real
-      evidence is store taxonomy this repo does not capture yet: ret-goblingaming carries a
-      "Local Events" product_type and mfr-warlord-store a "Ticket" one, both discarded at acquire
-      time today. It is declared now so the value exists the moment Phase 2 records that signal;
-      if that capture lands and the population is still single digits, delete it.
+      evidence is Mantic's own shelf for tournaments: 44 rows, every one with an `MGEV` number
+      (category-rules/mfr-manticgames.yaml).
 
 # ---------------------------------------------------------------------------------------------
 # AXIS 2 -- `packaging`: what form it comes in.
 #
-# UNPUBLISHED, and that is why this axis can be designed at all. `packaging` is on the internal
-# `CanonicalModels.ProductRecord` the publisher reads, but it is NOT among the fields
-# `Documents.cs::ProductRecord` emits -- so nothing downstream has ever seen it and no consumer
-# contract constrains it. Measured: populated on 12,347 of 30,747 products, and EVERY ONE of those
-# comes from `legacy-catalog` (12,354 single / 336 box / 90 starter / 19 bundle observations). No
-# live source has ever emitted a packaging hint. The axis is effectively greenfield.
+# UNPUBLISHED, and that is why this axis can still be shaped. `packaging` is in the records under
+# data/catalog/products, but it is NOT among the fields of the published products.json -- so nothing
+# downstream has ever seen it and no consumer contract constrains it. On 2026-08-21 it was known of
+# 12,347 of 30,747 products, and EVERY ONE of those came from `legacy-catalog` (12,354 single / 336
+# box / 90 starter / 19 bundle observations); since then the rule tables fill it too.
 #
 # The question this axis answers is: HOW MANY THINGS, AND ARE THEY THE SAME THING? That is the
 # whole axis. Marketing distinctions that do not change the answer (is it a "starter"? a
@@ -270,10 +264,9 @@ packaging:
       (miniatures, digital). This is why there is no `digital` category.
     measured: 440 name-lexicon hits (eBook/PDF/STL/digital/download).
 
-  # Values the catalog already contains that this file does NOT endorse going forward. Validation
-  # accepts them so today's data passes unchanged; the migration to `mapsTo` is a separate phase
-  # with its own before/after measurement, because it changes 426 records and a data change must
-  # never ride inside a vocabulary declaration.
+  # Values the catalog already contains that this file does NOT endorse going forward: 426 records had
+  # them on 2026-08-21, all from the old import. They stay valid, a product with one of them counts as
+  # what `mapsTo` says, and no new clause should give them.
   - slug: box
     label: Box (legacy)
     status: legacy
@@ -305,7 +298,7 @@ packaging:
 # and a role on the box would be a tie rule nobody asked for (maintainer decision, 2026-09-02).
 #
 # THE PAINT ARCHIVE CARRIES THE SAME FIELD with the same slugs, decided by the range and name of
-# each record, and there it is held to an invariant the tool enforces by failing its run: a
+# each record, and there it is held to an invariant that stops `warhub paints` when it is broken: a
 # `varnish`, `medium` or `cleaner` must be `colourless: true`, and a `colourless` record must not
 # be a `colour`. Through the barcode join that gives the product side a role for every joined pot;
 # the rest are decided by a source's shelf, a maker's range or the product's name, and `roleBasis`

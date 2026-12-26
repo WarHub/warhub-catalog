@@ -4,6 +4,7 @@ strategy: shopify
 baseUrl: https://steamforged.com
 scope:
   currency: usd
+schedule: {group: A2, budget: 1000}
 politeness:
   rps: 0.5
 # The store's own Shopify test entries, live under vendor "Steamforged Games" and published as
@@ -23,12 +24,12 @@ contract:
   # Epic Encounters 59, 'Epic Encounters: Local Legends' 12, Steamforged Games 3, Warmachine 1
   # (a MiniCrate subscription box that stayed behind). 0.85 * 248 = 210.8.
   #
-  # This floor was 500, set against the 2026-07-13 probe's 600 attributed / 1089 store-wide
-  # (task-6-report.md). It is lowered because THIS STORE'S SCOPE SHRANK, not because the floor
-  # was failing: Steamforged moved Warmachine, P3 Paints and Iron Kingdoms to its own second
-  # Shopify store, warmachine.gg (see mfr-warmachine). Exactly 352 observations left, all of
-  # them Warmachine, and all 352 were found alive on warmachine.gg by sku. Every other line
-  # here is intact -- zero churn, zero re-tags, zero new products.
+  # This floor was 500, set against the 2026-07-13 probe's 600 attributed / 1089 store-wide.
+  # It is lowered because THIS STORE'S SCOPE SHRANK, not because the floor was failing: Steamforged
+  # moved Warmachine, P3 Paints and Iron Kingdoms to its own second Shopify store, warmachine.gg
+  # (see mfr-warmachine). Exactly 352 observations left, all of them Warmachine, and all 352 were
+  # found alive on warmachine.gg by sku. Every other line here is intact -- zero churn, zero
+  # re-tags, zero new products.
   #
   # A floor is only ever lowered against a live probe that says the products left the SITE.
   # The probe here says more than that: it identifies where each one went. Had the 352 merely

@@ -1,0 +1,21 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+name: Reaper
+maker: reaper
+boxesOf: [reaper]
+arcturus: Reaper
+barcodeBlock: '0762486'
+finish: Matte
+ranges:
+  Master Series Paints Bones: {type: Standard, volumeMl: 15, container: dropper}
+  Master Series Paints Core Colors: {type: Standard, volumeMl: 15, container: dropper}
+  Master Series Paints High Density: {type: Standard, volumeMl: 15, container: dropper}
+  Master Series Paints Pathfinder: {type: Standard, volumeMl: 15, container: dropper}
+  Master Series Paints Core Colors Primer: {type: Primer, role: primer, volumeMl: 15, container: dropper}
+  Master Series Paints Core Colors Wash: {type: Wash, volumeMl: 15, container: dropper}
+harvest:
+  ranges:
+  - {set: Master Series Paints Core Colors, shelves: [Master Series Paints Core Colors]}
+  - {set: Master Series Paints Bones, shelves: [Master Series Paints Bones]}
+  - {set: Master Series Paints Pathfinder, shelves: [Master Series Paints Pathfinder Colors]}
+  - {set: Master Series Paints High Density, shelves: [Master Series Paints High Density]}
+  barcodes: {article: '(\d{5})'}

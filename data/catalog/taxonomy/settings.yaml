@@ -2,13 +2,13 @@
 # above `game-systems.yaml`. Kill Team, Necromunda, The Horus Heresy and Warhammer 40,000 are four
 # games in one setting; Bolt Action, Konflikt '47 and Achtung Panzer! are three games in another.
 # Each game names its setting in game-systems.yaml (`setting:`), and a product's settings DERIVE
-# from its games -- see taxonomy.py::Settings and resolve/attributes.py::complete_membership_bases.
+# from its games.
 #
 # WHY A SEPARATE AXIS. A Black Library novel is set in Warhammer 40,000 and belongs to no game; a
 # laser-cut Normandy farmhouse is a Second World War building however many WWII games sell it.
-# Until this file existed the only honest answer for either was `gameSystemsBasis: unknown`, which
-# reads as "not decided yet" about products that are decided. Now they are placed BY SETTING, with
-# `gameSystemsBasis: setting` saying so, and a bag of dice is placed by neither.
+# `gameSystemsBasis: unknown` would read as "not decided yet" about products that are decided, so
+# they are placed BY SETTING, with `gameSystemsBasis: setting` saying so, and a bag of dice is placed
+# by neither.
 #
 # HOW THE LIST WAS DRAWN (2026-09-02), against the publishers' own descriptions of their games.
 #

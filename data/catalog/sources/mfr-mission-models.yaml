@@ -1,7 +1,7 @@
 id: mfr-mission-models
 kind: manufacturer
-# Feeds the PAINT catalog: gen_paint_harvest.py projects these observations onto
-# data/paints/. Without this the product resolver publishes every paint a second time.
+# Feeds the PAINT catalog: `warhub paints` reads these rows. Without this line `warhub products` would
+# publish every paint a second time, as a product.
 catalog: paints
 makes: [mission-models]
 strategy: shopify-paints
@@ -22,7 +22,7 @@ scope:
     - Polyurethane
     - Thinner airbrush cleaner
     - Paint Set
-    - ''  # the two bases for chrome, and what the crossover and the bridge sort out
+    - ''  # the two bases for chrome, and what is sorted out below and by `warhub paints`
   sizes: true
   # A set's page names its paints, a line each: "MMP-008 Graugrun Khakibrun RAL 7008".
   contents: lines

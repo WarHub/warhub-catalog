@@ -1,7 +1,7 @@
 id: mfr-vallejo-shop
 kind: manufacturer
-# Feeds the PAINT catalog: gen_paint_harvest.py projects these observations onto
-# data/paints/. Without this the product resolver publishes every paint a second time.
+# Feeds the PAINT catalog: `warhub paints` reads these rows. Without this line `warhub products` would
+# publish every paint a second time, as a product.
 catalog: paints
 strategy: shopify-paints
 # Vallejo's own shop since late 2026. The old site, which mfr-vallejo read, redirects here.
@@ -53,8 +53,6 @@ scope:
   storeWide: true
 politeness:
   rps: 0.5
-budget:
-  pagesPerRun: 60
 contract:
   minCount: 1950
   maxDropPct: 30
@@ -69,7 +67,6 @@ crossoverToProducts:
     260xx are bottles, pipettes and racks. The order matters: a brush set says SET, so the numbers
     come first. What `noneOf` keeps out reaches neither catalog: the shop's own bundles, which are
     several products at one price without a code, and the boxes of its artists' acrylics.
-    Re-derive with `crossover.matches` over data/evidence/products/mfr-vallejo-shop/observations.jsonl.
   category: paint-set
   anyOf:
     - codeMatches: '^75\d{3}$'
@@ -80,7 +77,7 @@ crossoverToProducts:
     - codeMatches: '^(90\d{3}|T\d{5}|260[01]\d|B9\d{4})$'
       category: hobby-auxiliary
       role: tool
-    # The shop sells its brushes only in sets of three. A set has no role (categories.yaml).
+    # The shop sells its brushes only in sets of three. A set has no role (taxonomy/categories.yaml).
     - codeMatches: '^B\d{5}$'
       category: hobby-auxiliary
     - codeMatches: '^SC\d{3}$'

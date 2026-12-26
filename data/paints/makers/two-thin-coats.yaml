@@ -1,0 +1,17 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+name: Two Thin Coats
+maker: two-thin-coats
+finish: Matte
+ranges:
+  Acrylic: {type: Standard, volumeMl: 15, container: dropper}
+  Dark Arts: {type: Standard, volumeMl: 15, container: dropper}
+harvest:
+  isOnlySource: true
+  ranges:
+  - {set: Acrylic, shelves: [Metallic], metallic: true}
+  - {set: Acrylic, shelves: [Wash], type: Wash}
+  - {set: Acrylic, shelves: [Glaze], type: Glaze}
+  - {set: Acrylic, metallic: false}
+  - {set: Dark Arts, metallic: false} # of the chart
+  paints:
+    '10080': {name: Gung-ho Green}

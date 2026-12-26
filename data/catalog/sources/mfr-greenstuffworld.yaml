@@ -1,7 +1,7 @@
 id: mfr-greenstuffworld
 kind: manufacturer
-# Feeds the PAINT catalog: gen_paint_harvest.py projects these observations onto
-# data/paints/. Without this the product resolver publishes every paint a second time.
+# Feeds the PAINT catalog: `warhub paints` reads these rows. Without this line `warhub products` would
+# publish every paint a second time, as a product.
 catalog: paints
 strategy: sitemap-sd-paints
 baseUrl: https://www.greenstuffworld.com
@@ -26,11 +26,10 @@ politeness:
   rps: 0.5
   timeoutSeconds: 60
 contract:
-  # 759 product URLs on 2026-12-23; the floor leaves room for delistings
-  # while still catching a category-slug rename or sitemap collapse. Observations only
-  # exist for FETCHED product pages (a sitemap loc carries no fields), so run this source
-  # unbudgeted (one-off snapshot model, like the other mfr-* paint sources): a
-  # budget-starved partial run fails this floor by design instead of committing a sliver.
+  # 759 product URLs on 2026-12-23; the floor leaves room for delistings while still catching a
+  # category-slug rename or sitemap collapse. A product has a row only once its page has been read, and
+  # each page is read once, so the first run has to be without a `--budget`: one that reads only some of
+  # the pages falls below this floor, and nothing of it is kept.
   minCount: 640
   requiredFieldRates:
     name: 1.0
@@ -38,8 +37,8 @@ contract:
     # number on the label. 0.9 leaves room for a set without a barcode.
     ean: 0.9
     sku: 0.9
-# Boxed multi-pot sets are PRODUCTS, not paints -- they cross into the product catalog from here
-# and gen_paint_harvest.py refuses exactly the same rows (one evaluator, resolve/crossover.py).
+# Boxed multi-pot sets are PRODUCTS, not paints: `warhub products` takes exactly the rows picked here,
+# and `warhub paints` leaves exactly those out.
 crossoverToProducts:
   reason: >
     Boxed multi-pot sets are PRODUCTS, not paints (maintainer decision 2026-08-05).
@@ -47,9 +46,8 @@ crossoverToProducts:
     barcode and a price, and no paint record holds any of their barcodes. greenstuffworld.com
     files some of them under the RANGE's category ("Paint Set - Chrome" in chrome-paints), so the
     category signal alone would miss them. All carry hints.category "paint", hence the category
-    stamp below. The word list is the narrow one the AK bridge has always used; the measurement
-    justifying THAT list lives with the field it describes, on `CrossoverClause.nameMatches`
-    in tools/acquisition/src/warhub_acquisition/models/descriptor.py.
+    stamp below. The word list is the one the other paint shops have too. The word BOX alone is not in
+    it, because it is also in the name of a colour (Turbo Dork's "Box Wine", 2026-08-05).
   category: paint-set
   anyOf:
     - hintEquals: {categorySlug: paint-sets}

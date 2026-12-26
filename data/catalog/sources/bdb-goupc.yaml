@@ -4,9 +4,10 @@ strategy: barcode-db
 baseUrl: https://go-upc.com
 scope:
   db: go-upc
+schedule: {group: F, maxBudget: 50, weeklyOnly: true}
 politeness:
-  # Extra polite -- anonymous/guest web scraping of go-upc.com's search page (no official API
-  # used here), unlike upcitemdb's documented trial endpoint.
+  # Slower than usual: this reads the pages go-upc.com has for visitors, not an interface it offers, as
+  # upcitemdb does.
   rps: 0.25
 contract:
   minCount: 0
