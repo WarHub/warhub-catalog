@@ -1,0 +1,77 @@
+using System.Collections.ObjectModel;
+using System.Text.Json.Serialization;
+using System.Text.RegularExpressions;
+
+namespace WarHub.Catalog.Core;
+
+/// <summary><c>paints/makers/&lt;brand&gt;.yaml</c>: what people know of a paint brand and no source states.</summary>
+public sealed partial record PaintMaker
+{
+    public required string Name { get; init; }
+    /// <summary>The manufacturer whose products hold the barcodes of this brand.</summary>
+    public required string Maker { get; init; }
+    /// <summary>The manufacturers whose boxed sets hold paints of this brand.</summary>
+    public IReadOnlyList<string> BoxesOf { get; init; } = [];
+    /// <summary>The list in <c>paints/arcturus</c> that the brand is built from. Without one, what the harvest found is all of it.</summary>
+    public string? Arcturus { get; init; }
+    /// <summary>For a brand that goes on under another name.</summary>
+    public FormerBrand? Former { get; init; }
+    /// <summary>
+    /// The first digits of the maker's barcodes, where the paint's code and the check digit are all that follows. Such a barcode
+    /// counts before one that others state, because the maker's own rule says what is on the bottle and a shop may be wrong.
+    /// </summary>
+    public string? BarcodeBlock { get; init; }
+    /// <summary>The finish of a paint when its range and name say nothing. Left out for a brand whose ranges mix finishes.</summary>
+    public string? Finish { get; init; }
+    /// <summary>By the name of the set, without a closing "(discontinued)".</summary>
+    public IReadOnlyDictionary<string, PaintRange> Ranges { get; init; } = ReadOnlyDictionary<string, PaintRange>.Empty;
+    /// <summary>What a name or code says against its range. The first that fits and answers the question decides.</summary>
+    public IReadOnlyList<PaintHint> Names { get; init; } = [];
+    public PaintMakerHarvest Harvest { get; init; } = new();
+
+    /// <summary>The barcode of the paint with this code, where the maker makes them of its codes: 9001 is 09001 in it, and of 71.001 and AMIG0001 only the digits count.</summary>
+    public string? BarcodeOf(string? code)
+    {
+        if (BarcodeBlock is null || NumberIn().Match(code ?? "") is not { Success: true } number) return null;
+        var body = BarcodeBlock + (number.Groups[1].Value + number.Groups[2].Value).PadLeft(5, '0');
+        return body + Barcode.CheckDigit(body);
+    }
+
+    [GeneratedRegex(@"^[A-Z]*([0-9]{2})\.?([0-9]{2,3})\z", RegexOptions.CultureInvariant)] private static partial Regex NumberIn();
+}
+
+public sealed record FormerBrand(DateOnly RenamedOn, string SucceededBy);
+
+/// <summary>What the paints of a range are, as far as their names do not say otherwise, and what they come in when no source says.</summary>
+public sealed record PaintRange
+{
+    public required string Type { get; init; }
+    /// <summary>The names say nothing about the type: a "Wash" among oil colours is one.</summary>
+    public bool TypeIsFixed { get; init; }
+    public Role Role { get; init; } = Role.Colour;
+    public int? VolumeMl { get; init; }
+    public Container? Container { get; init; }
+    public string? Finish { get; init; }
+    /// <summary>Metallics stand among its see-through paints.</summary>
+    public bool HasMetallics { get; init; }
+}
+
+/// <summary>A pattern for names or codes, in any case, and what a paint that fits it is.</summary>
+public sealed record PaintHint : IJsonOnDeserialized
+{
+    /// <summary>Left out: every range.</summary>
+    public string? Range { get; init; }
+    public string? Name { get; init; }
+    public string? Code { get; init; }
+
+    public Role? Role { get; init; }
+    public string? Type { get; init; }
+    public string? Finish { get; init; }
+    /// <summary>A clear colour, through which the one below shows.</summary>
+    public bool IsClear { get; init; }
+
+    void IJsonOnDeserialized.OnDeserialized()
+    {
+        foreach (var pattern in (string?[])[Name, Code]) DataPattern.Check(pattern);
+    }
+}
