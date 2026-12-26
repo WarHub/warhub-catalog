@@ -244,6 +244,9 @@ Add it to `data/paints/swatch-sources.yaml`, which explains the kinds of charts 
 swatches <brand>`, and look at the contact sheet in `data/review/swatches/`: it shows each colour beside the
 name it was read for. Then run `warhub paints`. A chart only fills colours that nobody stated.
 
+When a maker takes a PDF chart from its site, keep a copy in `data/paints/charts/`, and name it as `copy` in the
+chart's entry.
+
 ### When a check fails
 
 A pull request needs two checks.

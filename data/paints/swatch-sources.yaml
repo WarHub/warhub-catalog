@@ -22,6 +22,8 @@
 #   and `badge` the colour of the NEW badge that covers a corner of some chips.
 # - type: stated -- no picture: the rows of a source (`source`) state the colour as a number (`hints.hex`).
 # - type: gw-tiles -- the tiles of Games Workshop's shop; see over `citadel-colour:`.
+# A pdf-chart may name a `copy` in data/paints/charts/. It is read in place of `url`, for a chart that
+# its maker has taken from the site.
 # A pdf-chart may set `anchorNames: true` instead of `codePattern` when the chart labels its
 # chips with paint NAMES (a name is several words, so no word regex can see it). It is then joined
 # through the catalog's own names inside `set`, which becomes REQUIRED, and of the repeats of a name
@@ -941,12 +943,19 @@ p3:
     # documents disagree with each OTHER about (Cold Steel 8.8, Radiant Platinum 11.7) are a flat
     # print failing to photograph sheen. See the correction rule on the p3 block in overrides.yaml.
     #
+    # PRIVATEER PRESS HAS TAKEN BOTH FROM ITS SITE: each address answered 404 on 2026-12-25. So we keep
+    # copies, from the only capture that web.archive.org has of each. What it sent has the SHA-1 that it
+    # states, and the files are as long as the site had said.
+    #
     # The five washes are not compared: they live in `Privateer Press Formula P3 Wash` and both
     # charts are scoped to the main set. That is left as-is deliberately -- a second wash-scoped
     # entry would cross-check five records whose chart colour is known to be the applied wash, i.e.
     # it would report a difference every run and mean nothing by it.
     - id: pp-paint-line-2022-04
       url: https://home.privateerpress.com/wp-content/uploads/2022/05/P3-Paint-Line-Web_2022_v2.pdf
+      # https://web.archive.org/web/20240105084508id_/https://home.privateerpress.com/wp-content/uploads/2022/05/P3-Paint-Line-Web_2022_v2.pdf
+      # SHA-256 82591a773a48c63e4593b99b40c67a166f7a436d8e3763d41a9f7363645d9de8
+      copy: P3-Paint-Line-Web_2022_v2.pdf
       # CODE-anchored: this sheet prints `PIP #####` under every name, which is where the
       # archive's 92 product codes come from. One page, 4 columns, a 22.1 x 22.1pt chip per entry.
       #
@@ -963,6 +972,9 @@ p3:
       sample: { dx: -45.2, dy: -13.1, width: 22.1, height: 22.1, inset: 0.28 }
     - id: pp-mixing-guide-2022-04
       url: https://home.privateerpress.com/wp-content/uploads/2022/05/P3-Mixing-Guide-Web_2022_v1.pdf
+      # https://web.archive.org/web/20250726004321id_/https://home.privateerpress.com/wp-content/uploads/2022/05/P3-Mixing-Guide-Web_2022_v1.pdf
+      # SHA-256 563cd78a24fecd5a183120cae94ff1cad9bda57345ed97d8c6378f092d6f2c23
+      copy: P3-Mixing-Guide-Web_2022_v1.pdf
       # NAME-anchored, like Steamforged's: this one prints recipes, never codes. 2 pages, the same
       # BASE/SHADE/HIGHLIGHT/+HIGHLIGHT layout, 8.7pt chips. Names repeat across recipes and the
       # repeats are byte-identical (61 colours in 2+ cells, worst-vs-consensus median 0.0).

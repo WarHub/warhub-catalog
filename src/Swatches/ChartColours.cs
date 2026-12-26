@@ -19,7 +19,7 @@ internal static class ChartColours
         Paint? Named(string label) => brand.Paints.Named(label, set);
         Paint? Shown(string label) => printsNames ? Named(label) : brand.Paints.WithCode(label).FirstOrDefault();
 
-        var file = await brand.Downloads.Chart(url, stop);
+        var file = chart is PdfChart { Copy: { } copy } ? brand.Data.ChartCopy(copy) : await brand.Downloads.Chart(url, stop);
         var readings = chart switch
         {
             PdfChart pdf => PdfChartReader.Read(file, pdf, label => Named(label)?.Name),

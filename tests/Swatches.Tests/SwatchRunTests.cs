@@ -195,6 +195,20 @@ public sealed class SwatchRunTests : IDisposable
     }
 
     [Fact]
+    public async Task A_chart_that_we_keep_is_read_without_asking_the_site()
+    {
+        shop.WriteBrand("acme", $"name: One, productCode: A1, {Details("Base", "")}");
+        Charts($"{{id: sheet, url: '{Chart}', copy: sheet.pdf, codePattern: 'A\\d', sample: {{dx: -30, dy: 0, width: 20, height: 20}}}}");
+        Assert.Equal("data/paints/charts/sheet.pdf: the file is missing", (await Assert.ThrowsAsync<DataException>(() => shop.Run())).Message);
+
+        shop.Write("paints/charts/sheet.pdf", new TestPdf().Page().Box(Red, 20, 20, 20, 20).Text("A1", 50, 20).ToBytes());
+        Assert.Equal(0, await shop.Run(offline: true));
+        Assert.Equal((Red.Hex, Chart), (shop.Swatches("acme")["One|Base|A1"].Hex, shop.Swatches("acme")["One|Base|A1"].Source));
+        Assert.Equal(0, await shop.Run());
+        Assert.Empty(shop.Asked);
+    }
+
+    [Fact]
     public async Task A_brand_whose_chart_is_gone_is_not_written_and_the_next_one_is()
     {
         shop.WriteBrand("acme", $"name: One, productCode: A1, {Details("Base", "")}");
