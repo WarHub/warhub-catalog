@@ -1,0 +1,21 @@
+<Project>
+  <Import Project="../src/Directory.Build.props" />
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <!-- xunit sets it too. Said here, a project that `dotnet test` looks for in a wrong folder (a relative artifacts
+         path does that now and then) fails the run; otherwise it is left out without a word. -->
+    <IsTestingPlatformApplication>true</IsTestingPlatformApplication>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Tests may write files and set times; the rules on culture and comparers stay. -->
+    <AdditionalFiles Remove="@(AdditionalFiles)" />
+    <PackageReference Include="xunit.v3" />
+    <Using Include="Xunit" />
+    <Content Include="$(MSBuildThisFileDirectory)xunit.runner.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- In every project, because each is a program of its own that must have been given the setting. -->
+    <Compile Include="$(MSBuildThisFileDirectory)CultureTests.cs" Link="CultureTests.cs" />
+  </ItemGroup>
+</Project>
