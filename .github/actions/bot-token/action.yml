@@ -40,7 +40,7 @@ runs:
     # `secrets` cannot be asked for in an `if:`, so the key comes as an input.
     - id: app
       if: inputs.client-id != '' && inputs.private-key != ''
-      uses: actions/create-github-app-token@v3.4.0
+      uses: actions/create-github-app-token@v3.5.0
       with:
         client-id: ${{ inputs.client-id }}
         private-key: ${{ inputs.private-key }}
