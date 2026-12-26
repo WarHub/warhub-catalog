@@ -2813,6 +2813,28 @@ warhammer-colour:
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99189956124_56189956124_TECHNICAL_TYPHUS_CORROSION_12ML.jpg
     sourceSha256: d3ef6300b568799450a42aec39d02cc7b01aa860fc4c77b86d1aa2d4c402d3a0
     sample: '#373B24'
+  release:gw:27-19/contrast/18ml:
+    code: '99189960262'
+    method: gw-tile
+    chart: gw-tiles
+    layout: horizontal
+    imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99189960262_56189960262_CONTRAST_NIGHTHAUNT_GLOOM_18ML.jpg
+    sourceSha256: f3a6cf05ec6e6d9bc891789d060c1effabded622d697bd860c08ff61933f3762
+    sample: '#48777D'
+    position: 0.02
+    gradient:
+      axis: horizontal
+      stops:
+        - pos: 0.02
+          hex: '#48777D'
+        - pos: 0.28
+          hex: '#48777D'
+        - pos: 0.48
+          hex: '#507D83'
+        - pos: 0.56
+          hex: '#568187'
+        - pos: 0.98
+          hex: '#8EABAE'
   release:gw:27-20/contrast/18ml:
     code: '99189960261'
     method: gw-tile
@@ -3406,7 +3428,7 @@ warhammer-colour:
         - pos: 0.98
           hex: '#7FAAA3'
   release:gw:29-21/contrast/18ml:
-    code: '56189960215'
+    code: '99189960215'
     method: gw-tile
     chart: gw-tiles
     layout: horizontal
@@ -4065,6 +4087,28 @@ warhammer-colour:
           hex: '#3BA26B'
         - pos: 0.98
           hex: '#76BE98'
+  release:gw:29-52/contrast/18ml:
+    code: '99189960244'
+    method: gw-tile
+    chart: gw-tiles
+    layout: horizontal
+    imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99189960244_56189960244_CONTRAST_IRONJAWZ_YELLOW_18ML.jpg
+    sourceSha256: f613fdf82d0ab8144ffa7a6491c8e736b89d0d8b2fd0f4027f5d427c7d9623ce
+    sample: '#C2A24F'
+    position: 0.02
+    gradient:
+      axis: horizontal
+      stops:
+        - pos: 0.02
+          hex: '#C2A24F'
+        - pos: 0.36
+          hex: '#C3A251'
+        - pos: 0.52
+          hex: '#C6A95B'
+        - pos: 0.96
+          hex: '#DFCEA3'
+        - pos: 0.98
+          hex: '#DFD0A5'
   release:gw:29-53/contrast/18ml:
     code: '99189960245'
     method: gw-tile

@@ -1,3 +1,3 @@
 The files here are copied unchanged from paints/ of https://github.com/Arcturus5404/miniature-paints
-at commit 22791a682e1d155da388f4f856cd7196cd9f2677, under its LICENSE (MIT).
+at commit 3dbce76eb67dc99f17b1970ceb386f8a2c816cb9, under its LICENSE (MIT).
 `warhub paints --arcturus <clone>` takes them again.
