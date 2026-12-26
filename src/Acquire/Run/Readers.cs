@@ -24,6 +24,8 @@ public static class Readers
         new("cdx-archive", "cdx-archive@1", typeof(Wayback.Options), Wayback.Read, Queue: _ => true),
         new("barcode-db", "barcode-db@1", typeof(BarcodeDatabases.Options), BarcodeDatabases.Read, Queue: _ => true),
         new("playwright-wp", "playwright-wp@1", typeof(Cmon.Options), Cmon.Read, Browser: true),
+        new("gw-trade-sheets", "gw-trade-sheets", typeof(TradeSite.Options), TradeSite.Read),
+        new("gw-webstore-paints", "gw-webstore-paints@1", typeof(StorefrontPaints.Options), StorefrontPaints.Read, Queue: _ => true),
         new("shopify-paints", "shopify-paints@1", typeof(ShopifyPaints.Options), ShopifyPaints.Read, Queue: scope => !((ShopifyPaints.Options)scope).SkipDetails),
         new("woo-paints", "woo-paints@1", typeof(WooPaints.Options), WooPaints.Read),
         new("sitemap-sd-paints", "sitemap-sd-paints@2", typeof(SitemapPaints.Options), SitemapPaints.Read, Queue: _ => true),
