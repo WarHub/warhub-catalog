@@ -1,0 +1,383 @@
+using WarHub.Catalog.Core;
+using static WarHub.Catalog.Products.Tests.Small;
+
+namespace WarHub.Catalog.Products.Tests;
+
+public class RecordsTests
+{
+    [Fact]
+    public void A_field_is_the_first_statement_about_it_the_most_believed_first()
+    {
+        var small = new Small
+        {
+            Rows =
+            [
+                Row("shop:1", "Shop's name", "IW-001") with { PriceGbp = 3, PriceUsd = 4, ImageUrl = "shop.jpg", Url = "https://shop", Availability = "in_stock" },
+                Row("maker:1", "Name", "IW-001", seen: "2020-05-01/2020-12-31") with { PriceGbp = 5, ImageUrl = "", Url = "", Availability = "", Hints = new() { ["category"] = "miniatures", ["volumeMl"] = 17, ["packaging"] = "box" } },
+                Row("store:1", "Name of a page", "IW-001") with { PriceGbp = 2, Url = "https://store", Hints = new() { ["description"] = "Words", ["volumeMl"] = 18, ["quantity"] = 3, ["weightG"] = 12 } },
+            ],
+        };
+        var product = small.Product;
+        Assert.Equal(("Name", 5m, 4m, "shop.jpg", "https://shop", "in_stock"), (product.Name, product.PriceGbp, product.PriceUsd, product.ImageUrl, product.Url, product.Availability));
+        Assert.Equal(("miniatures", Basis.Stated, "box", 3, 17, 12, "Words"), (product.Category, product.CategoryBasis, product.Packaging, product.Quantity, product.VolumeMl, product.WeightG, product.Description));
+        Assert.Equal((new DateOnly(2020, 1, 1), "IW-001"), (product.FirstSeen, product.ProductCode));
+        Assert.Equal(["maker:1", "shop:1", "store:1"], product.Evidence);
+    }
+
+    [Fact]
+    public void A_page_that_is_gone_a_copy_and_an_old_import_come_after_the_others()
+    {
+        var small = new Small
+        {
+            Rows =
+            [
+                Row("maker:1", "Gone", "IW-001", hints: "{pageGone: true}") with { PriceGbp = 1, Url = "https://gone", Availability = "in_stock" }, Row("maker:2", "Here", "IW-001") with { PriceGbp = 2, Url = "https://missed", MissStreak = 3, Availability = "in_stock" },
+                Row("shop:0-sca_clone_freegift", "Copy", "IW-001") with { Url = "https://copy", Availability = "in_stock" },
+                Row("shop:1", "Shop", "IW-001", hints: "{gameSystem: war}") with { PriceGbp = 3, Url = "https://shop", Availability = "out_of_stock" }, Row("person:1", "Import", "IW-001", hints: "{gameSystem: other}") with { PriceGbp = 4, PriceUsd = 4 },
+                Row("maker:3", "Squire", "IW-002") with { Url = "https://missed", MissStreak = 3 }, Row("person:2", "Squire", "IW-002") with { Url = "https://import" },
+            ],
+        };
+        small.Sources["person"] = small.Sources["person"] with { StaleFields = ["priceGbp", "priceUsd", "name", "gameSystems", "url"] };
+        var knight = small["iron/IW-001"];
+        Assert.Equal(("Here", 2m, 4m), (knight.Name, knight.PriceGbp, knight.PriceUsd));
+        // A link should open, whoever has it. That of an old import is older still.
+        Assert.Equal(("https://shop", "out_of_stock", "https://missed"), (knight.Url, knight.Availability, small["iron/IW-002"].Url));
+        Assert.Equal(["war"], knight.GameSystems.ToList());
+    }
+
+    [Fact]
+    public void What_a_reader_fills_in_is_no_statement()
+    {
+        var small = new Small
+        {
+            Rows = [Row("shop:1", "Knight", "IW-001", hints: "{category: miniatures, gameSystem: war}"), Row("shop:2", "Squire", "IW-002", hints: "{category: paint-set, gameSystem: war}")],
+        };
+        small.Sources["shop"] = small.Sources["shop"] with { DefaultHints = new Dictionary<string, string>(StringComparer.Ordinal) { ["category"] = "miniatures", ["gameSystem"] = "war" } };
+        Assert.Equal((null, Basis.Unknown, "paint-set"), (small["iron/IW-001"].Category, small["iron/IW-001"].CategoryBasis, small["iron/IW-002"].Category));
+        Assert.Empty(small["iron/IW-001"].GameSystems);
+    }
+
+    [Theory]
+    [InlineData("shop:1", "IW 001", "store:1", "ABC", "IW 001")]
+    [InlineData("shop:1", "ABC", "store:1", "x-iw.001", "x-iw.001")] // the one that holds the code
+    [InlineData("shop:1", "BUNDLE-BUNDLE", "store:1", "ABC", "BUNDLE-BUNDLE")] // more than the word
+    [InlineData("shop:1", "IW-002", "store:1", "ABC", "ABC")] // filed under another product's code
+    [InlineData("shop:1", "ABC", "store:1", "BUNDLE", "ABC")]
+    [InlineData("shop:1", "Bundle", "store:1", "0123abcd-0123-0123-0123-0123456789ab", null)]
+    [InlineData("shop:1", "", "pages:1", "12345", null)] // a page's number
+    [InlineData("shop:1", "", "pages:1", "12IW00145", "12IW00145")]
+    public void A_number_is_the_one_the_product_is_sold_under(string key, string sku, string otherKey, string otherSku, string? shown)
+    {
+        var small = new Small { Rows = [Row("person:1", "Knight", ean: Ean(1)), Row(key, "Knight", sku, Ean(1)), Row(otherKey, "Knight", otherSku, Ean(1))], Matches = "reassignCodes: {'person:1': IW-001}" };
+        small.Sources["pages"] = small.Sources["shop"] with { Id = "pages", SkuIsListingId = true };
+        Assert.Equal(("IW-001", shown), (small.Product.ProductCode, small.Product.Sku));
+    }
+
+    [Theory]
+    [InlineData("Not An Item")]
+    [InlineData("not available")]
+    [InlineData("K-1 (used elsewhere)")]
+    [InlineData("1234567_12345")]
+    public void A_note_in_the_place_of_a_number_is_none(string sku) => Assert.Null(new Small { Rows = [Row("shop:1", "Knight", sku)] }.Product.Sku);
+
+    [Theory]
+    [InlineData("https://img/coming_soon.png")]
+    [InlineData("https://img/product-default.png")]
+    [InlineData("https://img/vallejo-logo.png")]
+    [InlineData("https://img/NoImage.png")]
+    [InlineData("https://img/demo_0a1b2c3d-1.png")]
+    [InlineData("url(https://img/x);")]
+    public void A_picture_that_shows_no_product_is_none(string picture)
+    {
+        Assert.Equal("casino-image.png", new Small { Rows = [Row("maker:1", "Knight", "IW-001") with { ImageUrl = picture }, Row("shop:1", "Knight", "IW-001") with { ImageUrl = "casino-image.png" }] }.Product.ImageUrl);
+    }
+
+    [Theory]
+    [InlineData("Crusade: Knights DEU", "Crusade Knights (deutsch)", "Crusade Knights (deutsch)")]
+    [InlineData("Crusade: Knights DEU", "Crusade Knight", "Crusade: Knights DEU")]
+    [InlineData("Crusade: Knights DEU", "Ritter des Kreuzzugs (deutsch)", "Crusade: Knights DEU")]
+    [InlineData("Knights", "Knights (deutsch)", "Knights")] // shorter than the cut
+    [InlineData("Crusade: Knights (DEU)", "Crusade: Knights (DEU) 2", "Crusade: Knights (DEU)")]
+    [InlineData("Knights -–,;:", "", "Knights")]
+    [InlineData("Citroe\u0308n", "", "Citro\u00EBn")]
+    public void A_name_is_whole_and_can_be_searched_for(string name, string other, string published)
+    {
+        var small = new Small { Rows = [Row("maker:1", name, "IW-001"), Row("shop:1", other, "IW-001")] };
+        small.Sources["maker"] = small.Sources["maker"] with { NamesCutAt = 21 };
+        Assert.Equal(published, small.Product.Name);
+    }
+
+    [Theory]
+    [InlineData(false, "https://web.archive.org/web/20190102030405/https://maker/1", 5)]
+    [InlineData(true, "https://shop/1", null)] // too old a price for what is sold today
+    public void A_page_from_the_web_archive_is_linked_there(bool isSold, string url, int? price)
+    {
+        var archived = Row("archive:1", "Knight", "IW-001", hints: "{archiveTimestamp: '20190102030405'}") with { Url = "https://maker/1", PriceGbp = 5 };
+        var product = new Small { Rows = isSold ? [archived, Row("shop:1", "Knight", "IW-001") with { Url = "https://shop/1" }] : [archived] }.Product;
+        Assert.Equal((url, price), (product.Url, (int?)product.PriceGbp));
+    }
+
+    [Theory]
+    [InlineData("maker:1 IW-001 1", 1, EanConfidence.Confirmed, "", false)]
+    [InlineData("shop:1 IW-001 1", 1, EanConfidence.Provisional, "", false)]
+    [InlineData("shop:1 IW-001 1, shop:2 IW-001 1", 1, EanConfidence.Provisional, "", false)] // one shop is one voice
+    [InlineData("shop:1 IW-001 1, numbers:1 - 1", 1, EanConfidence.Confirmed, "", false)]
+    [InlineData("shop:1 IW-001 2, maker:1 IW-001 1", 1, EanConfidence.Confirmed, "2", false)] // the maker sells it under one
+    [InlineData("shop:1 IW-002 2, shop:2 IW-002 1, maker:1 IW-001 1", 1, EanConfidence.Conflicted, "2", true)] // the other came only with another code
+    [InlineData("person:1 IW-001 1, shop:1 IW-001 1, maker:1 IW-001 2", 2, EanConfidence.Confirmed, "1", false)] // before what was once written down
+    [InlineData("person:1 IW-001 2, shop:1 IW-001 2, shop:2 IW-001 1, store:1 IW-001 1", 2, EanConfidence.Conflicted, "1", true)] // of two on sale, the more believed
+    [InlineData("shop:1 IW-001 1, shop:2 IW-001 2, store:1 IW-001 2", 2, EanConfidence.Conflicted, "1", true)] // more shops
+    [InlineData("shop:1 IW-001 2, store:1 IW-001 1", 1, EanConfidence.Conflicted, "2", true)] // the smaller number
+    [InlineData("person:1 IW-001 1, shop:1 IW-001 2", 2, EanConfidence.Conflicted, "1", true)] // what is on sale before what was once written down
+    [InlineData("maker:1 IW-001 1 gone, shop:1 IW-001 2", 2, EanConfidence.Conflicted, "1", true)]
+    [InlineData("maker:1 IW-001 1 archived, shop:1 IW-001 2", 2, EanConfidence.Conflicted, "1", true)]
+    [InlineData("maker:1 IW-001 2, maker:2 IW-002 1, maker:3 IW-002 2", 2, EanConfidence.Conflicted, "1", true)] // the maker has the other under another code
+    [InlineData("maker:1 IW-001 1, maker:2 IW-001 2", 1, EanConfidence.Conflicted, "2", true)]
+    [InlineData("shop:1 IW-001 -", 0, null, "", false)]
+    [InlineData("maker:1 IW-001 1, shop:1 IW-001 3, store:1 IW-001 3, shop:2 IW-001 2", 1, EanConfidence.Confirmed, "2 3", false)]
+    [InlineData("maker:1 - 1, shop:1 - 2", 1, EanConfidence.Confirmed, "2", false)] // a product without a code
+    public void One_barcode_is_the_primary_and_all_are_published(string stated, int primary, EanConfidence? confidence, string others, bool isReported)
+    {
+        var small = new Small
+        {
+            Rows =
+            [
+                .. stated.Split(", ").Select(row => row.Split(' ')).Select(row =>
+                    Row(row[0], "Knight", row[1] == "-" ? null : row[1], row[2] == "-" ? null : Ean(int.Parse(row[2], System.Globalization.CultureInfo.InvariantCulture))) with { MissStreak = row[^1] == "gone" ? 3 : 2, Archived = row[^1] == "archived" }),
+            ],
+        };
+        var product = small.Products[0];
+        Assert.Equal((primary == 0 ? null : Ean(primary), confidence), (product.Ean, product.EanConfidence));
+        Assert.Equal([.. others.Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(other => Ean(int.Parse(other, System.Globalization.CultureInfo.InvariantCulture)))], product.AdditionalEans);
+        Assert.Equal(isReported, small.Remarks.Any(remark => remark.StartsWith("{'type':'ean-mismatch'", StringComparison.Ordinal)));
+    }
+
+    [Fact]
+    public void Two_databases_of_barcodes_confirm_nothing_because_one_copies_the_other()
+    {
+        var small = new Small { Rows = [Row("shop:1", "Knight", "IW-001"), Row("numbers:1", "Item", ean: Ean(1)), Row("digits:1", "Item", ean: Ean(1))], Matches = "joins: {'numbers:1': iron/IW-001, 'digits:1': iron/IW-001}" };
+        small.Sources["digits"] = small.Sources["numbers"] with { Id = "digits" };
+        Assert.Equal((Ean(1), EanConfidence.Provisional), (small.Product.Ean, small.Product.EanConfidence));
+    }
+
+    [Theory]
+    [InlineData("K1", EanConfidence.Confirmed)] // no code of the maker's
+    [InlineData("IW-001", EanConfidence.Confirmed)] // the same, written out
+    [InlineData("IW-002", EanConfidence.Conflicted)] // filed under another product's
+    public void A_code_given_by_hand_vouches_for_the_barcode_unless_the_row_was_filed_under_another(string sku, EanConfidence confidence)
+    {
+        var small = new Small { Rows = [Row("maker:1", "Knight", sku, Ean(1)), Row("shop:1", "Knight", "IW-001A", Ean(2))], Matches = "reassignCodes: {'maker:1': IW-001A}" };
+        Assert.Equal((Ean(1), confidence), (small.Product.Ean, small.Product.EanConfidence));
+    }
+
+    [Fact]
+    public void A_code_that_was_read_elsewhere_vouches_for_the_barcode_as_well()
+    {
+        var small = new Small { Rows = [Row("maker:/a", "Knight", "7", Ean(1), hints: "{tags: IW-001}"), Row("maker:a", "Knight", "7", Ean(2), hints: "{tags: IW-001}") with { MissStreak = 3 }] };
+        small.Sources["maker"] = small.Sources["maker"] with { SkuIsListingId = true, CodeFromHint = "tags" };
+        Assert.Equal(("iron/IW-001", Ean(1), EanConfidence.Confirmed), (small.Product.Id, small.Product.Ean, small.Product.EanConfidence));
+    }
+
+    [Fact]
+    public void Where_people_took_the_code_away_none_speaks_against_a_barcode()
+    {
+        var small = new Small { Rows = [Row("maker:1", "Knight", "IW-001", Ean(1)), Row("shop:1", "Knight", "IW-001", Ean(2))], Matches = "aliases: {iron/IW-001: iron/knight}" };
+        Assert.Equal(("iron/knight", null, Ean(1), EanConfidence.Confirmed), (small.Product.Id, small.Product.ProductCode, small.Product.Ean, small.Product.EanConfidence));
+    }
+
+    [Fact]
+    public void People_are_asked_in_the_order_of_the_products()
+    {
+        var codes = Enumerable.Range(100, 200).Select(number => $"IW-{number}").ToList();
+        var small = new Small { Rows = [.. codes.SelectMany((code, at) => (Observation[])[Row($"shop:{at}", "Knight", code, Ean(at)), Row($"store:{at}", "Knight", code, Ean(1000 + at))])] };
+        Assert.Equal([.. codes.Select(code => $"iron/{code}")], small.Conflicts);
+    }
+
+    [Fact]
+    public void A_person_picks_the_primary_barcode_and_nobody_is_asked_again()
+    {
+        Observation[] rows = [Row("shop:1", "Knight", "IW-001", Ean(1)), Row("store:1", "Knight", "IW-001", Ean(2)), Row("shop:3", "Squire", "IW-003", Ean(3))];
+        Assert.Equal([$"{{'type':'ean-mismatch','entity':'iron/IW-001','chosen':'{Ean(1)}','assertions':[{{'ean':'{Ean(1)}','sources':['shop']}},{{'ean':'{Ean(2)}','sources':['store']}}]}}"], new Small { Rows = rows }.Remarks);
+
+        var small = new Small { Rows = rows, Matches = $"preferEans: {{iron/IW-001: '{Ean(2)[..7]} {Ean(2)[7..]}', iron/IW-003: '{Ean(9)}'}}" };
+        Assert.Equal((Ean(2), EanConfidence.Conflicted), (small["iron/IW-001"].Ean, small["iron/IW-001"].EanConfidence));
+        Assert.Equal((Ean(3), EanConfidence.Provisional), (small["iron/IW-003"].Ean, small["iron/IW-003"].EanConfidence)); // nobody has the picked one
+        Assert.Empty(small.Remarks);
+
+        // Also against the maker, and then it stays in doubt.
+        var against = new Small { Rows = [Row("maker:1", "Knight", "IW-001", Ean(1)), Row("shop:1", "Knight", "IW-001", Ean(2))], Matches = $"preferEans: {{iron/IW-001: '{Ean(2)}'}}" };
+        Assert.Equal((Ean(2), EanConfidence.Conflicted), (against.Product.Ean, against.Product.EanConfidence));
+    }
+
+    [Fact]
+    public void One_barcode_on_two_products_is_reported()
+    {
+        var small = new Small
+        {
+            Rows = [Row("maker:1", "Knight", "IW-001", Ean(1)), Row("shop:1", "Knight", "IW-001", Ean(2)), Row("shop:2", "Tree", ean: Ean(2), maker: "oak")],
+            Retained = $"{{iron/IW-001: ['{Ean(3)}'], oak/tree: ['{Ean(3)}']}}",
+        };
+        Assert.Equal($"{{'type':'ean-shared','ean':'{Ean(2)}','entities':['iron/IW-001','oak/tree'],'additionalIn':['iron/IW-001']}}", small.Remarks.Single(remark => remark.Contains("ean-shared", StringComparison.Ordinal)));
+    }
+
+    [Theory]
+    [InlineData("maker", Status.Current, "in_stock")]
+    [InlineData("shop", Status.Current, "in_stock")]
+    [InlineData("shop:discontinued", Status.SuspectedDiscontinued, "in_stock")] // a shop cannot say that for the maker
+    [InlineData("maker:discontinued shop", Status.Discontinued, "in_stock")]
+    [InlineData("maker:gone shop", Status.SuspectedDiscontinued, "in_stock")] // only the maker has dropped it
+    [InlineData("maker:gone shop:gone", Status.SuspectedDiscontinued, "unknown")]
+    [InlineData("maker:down", Status.SuspectedDiscontinued, "unknown")]
+    [InlineData("maker:archived shop", Status.Discontinued, "in_stock")]
+    [InlineData("shop:archived", Status.SuspectedDiscontinued, "unknown")]
+    [InlineData("shop:archived numbers", Status.SuspectedDiscontinued, "unknown")]
+    [InlineData("old:archived", Status.Discontinued, "in_stock")] // an archive of the maker's own shop
+    [InlineData("person", Status.Current, "in_stock")]
+    [InlineData("person maker:gone", Status.SuspectedDiscontinued, "unknown")] // no person has it on a shelf
+    [InlineData("numbers maker:gone", Status.SuspectedDiscontinued, "unknown")]
+    [InlineData("shop:retired", Status.Current, "in_stock")] // only a person's word is that
+    [InlineData("person:retired maker", Status.Discontinued, "in_stock")]
+    [InlineData("person:discontinued", Status.Discontinued, "in_stock")]
+    public void The_maker_decides_whether_a_product_is_still_made(string rows, Status status, string availability)
+    {
+        var small = new Small
+        {
+            Rows =
+            [
+                .. rows.Split(' ').Select(row => row.Split(':')).Select(row => (Source: row[0], Says: row.Length > 1 ? row[1] : "")).Select(row =>
+                    Row($"{row.Source}:1", row.Says == "discontinued" ? "Knight - discontinued" : "Knight (sold out)", "IW-001", Ean(1), hints: row.Says == "retired" ? "{status: discontinued}" : row.Says == "down" ? "{pageGone: true}" : "{}")
+                        with { Archived = row.Says == "archived", MissStreak = row.Says == "gone" ? 3 : 2, Availability = "in_stock" }),
+            ],
+        };
+        small.Sources["old"] = small.Sources["archive"] with { Id = "old", Makes = ["iron"] };
+        Assert.Equal((status, availability), (small.Product.Status, small.Product.Availability));
+    }
+
+    [Theory]
+    [InlineData("{gameSystem: war, tradeCategory: WAR - Orcs, faction: elves}", "war", Basis.Stated, "elves")]
+    [InlineData("{tradeCategory: WAR - Orcs, faction: general}", "war", Basis.Mapped, null)]
+    [InlineData("{}", "guessed", Basis.Classified, "orcs")]
+    [InlineData("{faction: elves}", "guessed", Basis.Classified, "elves")]
+    public void A_game_is_stated_or_mapped_or_guessed(string hints, string game, Basis basis, string? faction)
+    {
+        const string Guess = "decidedBy: m, model: m, inputHash: h, date: '2020-01-01'";
+        var small = new Small
+        {
+            Rows =
+            [
+                Row("shop:1", "Knight", "IW-001", hints: hints), Row("shop:2", "Squire (Sold Out)", ean: Ean(2)), Row("shop:3", "Page (Sold Out)", "IW-003"),
+                Row("shop:4", "Rook", "IW-004", hints: "{faction: general}"), Row("store:4", "Rook", "IW-004", hints: "{faction: elves}"),
+            ],
+            Guesses = $$"""
+                iron/IW-001: {gameSystem: guessed, faction: orcs, {{Guess}}}
+                iron/squire-sold-out: {gameSystem: guessed, faction: general, {{Guess}}}
+                iron/page-sold-out: {gameSystem: guessed, faction: null, {{Guess}}}
+                """,
+        };
+        Assert.Equal((game, basis, faction), (small["iron/IW-001"].GameSystems.Single(), small["iron/IW-001"].GameSystemsBasis, small["iron/IW-001"].Faction));
+        // The guess about a product without a code was filed under the name as the shop writes it.
+        Assert.Equal(("guessed", null), (small["iron/squire"].GameSystems.Single(), small["iron/squire"].Faction));
+        Assert.Empty(small["iron/IW-003"].GameSystems);
+        Assert.Equal("elves", small["iron/IW-004"].Faction); // a word that is no army hides none
+    }
+
+    [Fact]
+    public void A_guess_is_that_of_the_id_first_and_a_shelf_that_of_its_shop()
+    {
+        const string Guess = "decidedBy: m, model: m, inputHash: h, date: '2020-01-01'";
+        var small = new Small
+        {
+            Rows = [Row("shop:1", "Cook (Sold Out)"), Row("store:1", "Ox", hints: "{tradeCategory: WAR}")],
+            Guesses = $$"""
+                iron/cook: {gameSystem: war, faction: null, {{Guess}}}
+                iron/cook-sold-out: {gameSystem: guessed, faction: null, {{Guess}}}
+                """,
+        };
+        Assert.Equal("war", small["iron/cook"].GameSystems.Single());
+        Assert.Empty(small["iron/ox"].GameSystems);
+    }
+
+    [Theory]
+    [InlineData("{contentSkus: [A, B], contentCodes: [C]}", ContentsFrom.Stated, "A | B")]
+    [InlineData("{contentLines: [6 x 18 ml/0.6 fl oz, Ref. 26.235, 1x BURNING GOLD - 1606, '1x ref. 1761 Pigments 30ml - DARK RED OXIDE 30ml', '-*• 72.098 Elven Flesh.', 'MMP-009 Olive RAL 6003', 2x 17 ml, 2x35 g Tubs, 0x Sand, 72.099 17 ml, 1x Bronze 72.004]}", ContentsFrom.Description,
+        "1 1606 BURNING GOLD | 1 1761 Pigments - DARK RED OXIDE | 72.098 Elven Flesh | MMP-009 Olive RAL 6003 | 1 72.004 Bronze")]
+    [InlineData("{contentLines: ['A set:', '- Red', '- Blue']}", ContentsFrom.Description, "Red | Blue")]
+    [InlineData("{contentLines: [1x Red], contentNames: ['PBK7, PR83:1, PB15.3 – Sepia', Ochre – Series 3 (PBR 48)]}", ContentsFrom.Description, "Sepia | Ochre")]
+    [InlineData("{contentNames: [Red], contentCodes: [C, D]}", ContentsFrom.Description, "C | D")]
+    [InlineData("{contentNames: [Red, Blue], contentCodes: [C, D]}", ContentsFrom.Description, "Red | Blue")]
+    [InlineData("{contentLines: [1x Red, 1x Blue], description: '- AK11001 White<br>- AK11002 Black'}", ContentsFrom.Description, "AK11001 White | AK11002 Black")]
+    [InlineData("{description: '<ul><li>2x AK11001 - White</li><li>AK11001: White &amp; more</li><li><b>1 x AK11002 Black</b></li></ul><p>Not included:</p>- AK11003 Red'}", ContentsFrom.Description,
+        "2 AK11001 White | AK11001 White & more | 1 AK11002 Black")]
+    [InlineData("{description: '<span class=\"collapseomatic\">x</span><br>- AK11001 White<br>- AK11002 Black<span class=\"collapseomatic\">x</span><br>- AK11001 Blanco'}", ContentsFrom.Description, "AK11001 White | AK11002 Black")]
+    [InlineData("{description: '- AK11001 White<br>- AK11002 Black<br>No incluidos:<br>- AK11003 Red'}", ContentsFrom.Description, "AK11001 White | AK11002 Black")]
+    [InlineData("{description: '- AK11001 White<br>- AK11002 Black<br>Optional material:<br>- AK11003 Red'}", ContentsFrom.Description, "AK11001 White | AK11002 Black")]
+    [InlineData("{description: '- AK11001 White<br>- AK11001 White'}", null, "")] // one code alone is a hint at another product
+    public void What_a_box_holds_is_told_in_one_of_five_ways(string hints, ContentsFrom? from, string items)
+    {
+        var product = new Small { Rows = [Row("maker:1", "Knight", "IW-001", hints: hints)] }.Product;
+        Assert.Equal((from, items), (product.ContentsFrom, string.Join(" | ", product.Contents.Select(item => string.Join(' ', new[] { item.Quantity?.ToString("0", null), item.Code, item.Name }.OfType<string>())))));
+    }
+
+    [Theory]
+    [InlineData("SFP3-N001", "Red (pack of 6)", "SFP3-N001-S")]
+    [InlineData("SFP3-N001", "Red", null)]
+    [InlineData("IW-001", "Red (pack of 6)", null)]
+    public void A_case_of_one_paint_holds_the_single_pot(string sku, string name, string? pot)
+    {
+        var product = new Small { Rows = [Row("maker:1", name, sku)] }.Product;
+        Assert.Equal((pot, pot is null ? null : ContentsFrom.Sku), (product.Contents.SingleOrDefault()?.Code, product.ContentsFrom));
+    }
+
+    [Fact]
+    public void What_was_published_and_what_people_decided_comes_last()
+    {
+        var small = new Small
+        {
+            Rows = [Row("maker:1", "Knight", "IW-001", Ean(1), hints: "{gameSystem: war, category: miniatures}"), Row("shop:1", "Knight", "IW-001", Ean(5)), Row("shop:2", "Squire", "IW-002"), Row("shop:3", "Page", "IW-003", Ean(4))],
+            Matches = "supersessions: {iron/IW-002: iron/IW-001, iron/IW-008: iron/IW-001}\nbundles: {iron/IW-001: iron/IW-003}",
+            Retract = "[iron/IW-003]",
+            Retained = $"{{iron/IW-001: ['{Ean(3)}', '{Ean(1)}', '{Ean(2)}'], iron/IW-002: ['{Ean(6)}']}}",
+            Overrides = """
+                products:
+                  iron/IW-001: {gameSystems: [], category: null, name: Sir Knight}
+                  iron/IW-002: {additionalEans: [], role: tool}
+                  iron/IW-004: {name: Nobody}
+                """,
+            Guesses = "iron/IW-001: {gameSystem: guessed, faction: orcs, decidedBy: m, model: m, inputHash: h, date: '2020-01-01'}", // no guess fills what a person emptied
+        };
+        Assert.Equal(["iron/IW-001: maker:1 shop:1", "iron/IW-002: shop:2"], small.Groups);
+        var knight = small["iron/IW-001"];
+        Assert.Equal(("Sir Knight", null, Basis.Override, null), (knight.Name, knight.Category, knight.GameSystemsBasis, knight.BundleOf));
+        Assert.Equal([Ean(2), Ean(3), Ean(5)], knight.AdditionalEans);
+        Assert.Equal(["iron/IW-002"], knight.Supersedes);
+        Assert.Empty(knight.GameSystems);
+        var squire = small["iron/IW-002"];
+        Assert.Equal(("iron/IW-001", Role.Tool, Basis.Override), (squire.SupersededBy, squire.Role, squire.RoleBasis));
+        Assert.Empty(squire.AdditionalEans);
+        Assert.Contains("there is no product iron/IW-004", small.Notices.Single().Message, StringComparison.Ordinal);
+    }
+
+    [Theory]
+    [InlineData("aliases: {iron/old: iron/knight}", "{}", "aliases: iron/knight is retracted")]
+    [InlineData("joins: {'shop:9': iron/knight}", "{}", "joins: iron/knight is retracted")]
+    [InlineData("supersessions: {iron/knight: iron/IW-001}", "{}", "supersessions: iron/knight is retracted")]
+    [InlineData("supersessions: {iron/IW-001: iron/knight}", "{}", "supersessions: iron/knight is retracted")]
+    [InlineData("", "{category: tanks}", "iron/IW-001 has the category 'tanks'")]
+    [InlineData("", "{packaging: bag}", "iron/IW-001 has the packaging 'bag'")]
+    [InlineData("", "{gameSystem: peace}", "iron/IW-001 has the game 'peace'")]
+    [InlineData("", "{role: glue}", "shop:1 has the role 'glue'")]
+    public void Decisions_that_contradict_each_other_and_unknown_words_are_errors(string matches, string hints, string message)
+    {
+        var error = Assert.Throws<DataException>(() => new Small { Rows = [Row("shop:1", "Knight", "IW-001", hints: hints)], Matches = matches, Retract = "[iron/knight]" }.Products);
+        Assert.Contains(message, error.Message, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void The_words_of_a_person_are_looked_up_too()
+    {
+        var small = new Small { Rows = [Row("shop:1", "Knight", "IW-001")], Overrides = "products: {iron/IW-001: {category: tanks, packaging: bag}}" };
+        var error = Assert.Throws<DataException>(() => small.Products);
+        Assert.Contains("iron/IW-001 has the category 'tanks'", error.Message, StringComparison.Ordinal);
+        Assert.Contains("iron/IW-001 has the packaging 'bag'", error.Message, StringComparison.Ordinal);
+    }
+}
