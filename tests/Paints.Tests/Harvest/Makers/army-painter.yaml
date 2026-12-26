@@ -1,0 +1,45 @@
+# The title names the range before a colon, or before a comma that no size follows. The archive has a number with the
+# shop's last letter or without it. The barcodes of the first Warpaints hold the number, and no shop has an article for them.
+harvest:
+  ranges:
+  - {set: Warpaints Air, shelves: [warpaints air]}
+  - {set: Speedpaint Set 2.0, shelves: [speedpaint]}
+  - {set: Warpaints Primer, shelves: [colour primer]}
+  paints:
+    AW2002P: {set: Warpaints Air}
+rows:
+  mfr-armypainter:
+  - {name: 'Speedpaint: Absolution Green', sku: WP2007P, imageUrl: 'https://shop/picture.jpg', ean: '5713799200784', priceUsd: 5.61, hints: {productType: Paint}}
+  - {name: 'Speedpaint, Brazen Copper', sku: WP2073P, hints: {tags: [speedpaint metallics]}}
+  - {name: 'Airbrush Cleaner, 100 ml', sku: AW2002P}
+  - {name: 'Colour Primer: Alien Purple', sku: CP3019S}
+  - {name: 'Shadow Set: Alien Purple', sku: WP1128P}
+  - {name: Airbrush Resupply Kit, sku: BNDL112}
+  - {name: Hobby Starter Brush Set, sku: TL5067P}
+  - {name: 'Speedpaint: Rack', sku: WP2999C}
+archive:
+- {name: Absolution Green, set: Speedpaint Set 2.0, code: WP2007P}
+- {name: Alien Purple, set: Warpaints Primer, code: CP3019}
+- {name: Matt White, set: Warpaints, code: WP1102}
+- {name: White Primer, set: Warpaints Primer, code: WP1102}
+stores:
+- {sku: AP-WP1102, ean: '2561102111110', name: Matt White, url: 'https://other/2', store: other}
+- {sku: shop-1, ean: '5713799110205', name: Warpaint Matt White, url: 'https://other/1', store: other}
+- {sku: AP-WP1101, ean: '5713799110205', name: Matt Black, url: 'https://other/3', store: other}
+- {sku: AP-WP1103, ean: '5713799110305', name: a wrong last digit, url: 'https://other/4', store: other}
+expected:
+  enrich:
+    Absolution Green|Speedpaint Set 2.0: {sku: WP2007P, ean: '5713799200784', imageUrl: 'https://shop/picture.jpg', sourceUrl: 'https://shop/WP2007P', source: mfr-armypainter, priceUsd: 5.61}
+    Alien Purple|Warpaints Primer: {sku: CP3019S, sourceUrl: 'https://shop/CP3019S', source: mfr-armypainter}
+    Matt White|Warpaints: {ean: '5713799110205', additionalEans: ['2561102111110']}
+    White Primer|Warpaints Primer: {ean: '5713799110205', additionalEans: ['2561102111110']}
+  additions:
+  - {name: Brazen Copper, set: Speedpaint Set 2.0, productCode: WP2073P, metallic: true, sourceUrl: 'https://shop/WP2073P', source: mfr-armypainter}
+  - {name: 'Airbrush Cleaner, 100 ml', set: Warpaints Air, productCode: AW2002P, volumeMl: 100, container: bottle, sourceUrl: 'https://shop/AW2002P', source: mfr-armypainter}
+  candidates:
+  - {name: 'Shadow Set: Alien Purple', sku: WP1128P, url: 'https://shop/WP1128P', source: mfr-armypainter, reason: no range the catalog knows}
+  - {name: Hobby Starter Brush Set, sku: TL5067P, url: 'https://shop/TL5067P', source: mfr-armypainter, reason: not a single pot of paint}
+  - {name: 'Speedpaint: Rack', sku: WP2999C, url: 'https://shop/WP2999C', source: mfr-armypainter, reason: not a single pot of paint}
+  - {name: Matt Black, sku: AP-WP1101, url: 'https://other/3', source: other, reason: rejected barcode 5713799110205}
+  - {name: a wrong last digit, sku: AP-WP1103, url: 'https://other/4', source: other, reason: rejected barcode 5713799110305}
+  - {name: Airbrush Resupply Kit, sku: BNDL112, url: 'https://shop/BNDL112', source: mfr-armypainter, reason: 'shop bundle: several products at one price, with no barcode of its own'}

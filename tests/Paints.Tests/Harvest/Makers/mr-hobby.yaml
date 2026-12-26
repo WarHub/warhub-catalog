@@ -1,0 +1,63 @@
+# The site has a page for a series, with the codes in it. The archive writes 1 for its C1, 01 for some, and SP for its S.
+harvest:
+  codes: {WC19: WC18}
+  ranges:
+  - {set: Mr. Weathering Color, codes: WC.*, volumeMl: 40}
+list:
+  source: mr-hobby-chart
+  lists: [{title: Chart, url: 'https://maker/chart.pdf', read: 2026-12-01}]
+  finishes: {Gloss: ['1', H1], Matte: ['999']}
+  ranges:
+  - set: Mr. Weathering Color
+    paints:
+      WC18: {name: Shade Brown}
+rows:
+  mfr-mr-hobby:
+  - {name: Mr.COLOR, sku: 'C1～C2、7', url: 'https://maker/1'}
+  - {name: Mr.COLOR SPRAY, sku: S01-03, url: 'https://maker/2'}
+  - {name: WEATHERING COLOR, sku: 'WC018,20', url: 'https://maker/3'}
+  - {name: WEATHERING LINER, sku: PP201-203, url: 'https://maker/4'}
+  - {name: TOOL, sku: C1・Tool, url: 'https://maker/5'}
+  - {name: TWO SERIES, sku: C1～WC18, url: 'https://maker/8'}
+  - {name: TURNED ROUND, sku: C9～C1, url: 'https://maker/6'}
+  - {name: SINCE, sku: 1-2026, url: 'https://maker/7'}
+archive:
+- {name: White, set: Mr. Color, code: '1'}
+- {name: Black, set: Mr. Color, code: '02'}
+- {name: Brown, set: Mr. Color, code: '007'}
+- {name: White of old, set: Mr. Color, code: '001'}
+- {name: White, set: Mr. Color Spray, code: SP1}
+- {name: White, set: Aqueous, code: H1}
+- {name: Not C99, set: Another, code: '99'}
+stores:
+- {sku: C1, ean: '4973028101010', name: the second shop, url: 'https://other/1', store: other}
+- {sku: GUNZE-C-001, ean: '4973028001013', name: the first shop, url: 'https://aztoyhobby/1', store: aztoyhobby}
+- {sku: C1, ean: '4973028101010', name: a third shop, url: 'https://third/1', store: third}
+- {sku: C99, ean: '4973028001068', name: a code that the maker does not have, url: 'https://other/7', store: other}
+- {sku: H01, ean: '4973028001020', name: on no page of the maker, url: 'https://other/2', store: other}
+- {sku: WC19, ean: '4973028001037', name: a misprinted code, url: 'https://other/3', store: other}
+- {sku: S1, ean: '5060843100102', name: not Japanese, url: 'https://other/4', store: other}
+- {sku: S01, ean: '4973028001060', name: a wrong last digit, url: 'https://other/9', store: other}
+- {sku: PP201, ean: '4973028001044', name: a liner, url: 'https://other/5', store: other}
+- {sku: '4973028001068', ean: '4973028001068', name: an article with a barcode for its number, url: 'https://other/8', store: other}
+- {sku: MT606, ean: '4973028001051', name: a tool, url: 'https://other/6', store: other}
+expected:
+  enrich:
+    White|Aqueous: {sku: H01, finish: Gloss, ean: '4973028001020', sourceUrl: 'https://other/2', source: other}
+    White|Mr. Color: {sku: C1, finish: Gloss, ean: '4973028001013', additionalEans: ['4973028101010'], sourceUrl: 'https://maker/1', source: mfr-mr-hobby+aztoyhobby}
+  additions:
+  - {name: Shade Brown, set: Mr. Weathering Color, productCode: WC18, ean: '4973028001037', volumeMl: 40, sourceUrl: 'https://maker/3', source: mr-hobby-chart}
+  candidates:
+  - {name: Mr.COLOR SPRAY, sku: S01-03, url: 'https://maker/2', source: mfr-mr-hobby, reason: 'codes of a known range absent from catalog: S02, S03'}
+  - {name: WEATHERING COLOR, sku: 'WC018,20', url: 'https://maker/3', source: mfr-mr-hobby, reason: 'codes of a known range absent from catalog: WC20'}
+  - {name: WEATHERING LINER, sku: PP201-203, url: 'https://maker/4', source: mfr-mr-hobby, reason: manufacturer range absent from catalog (3 codes)}
+  - {name: a liner, sku: PP201, url: 'https://other/5', source: other, reason: manufacturer range not in catalog}
+  - {name: SINCE, sku: 1-2026, url: 'https://maker/7', source: mfr-mr-hobby, reason: product number is not a code range}
+  - {name: TOOL, sku: C1・Tool, url: 'https://maker/5', source: mfr-mr-hobby, reason: product number is not a code range}
+  - {name: TURNED ROUND, sku: C9～C1, url: 'https://maker/6', source: mfr-mr-hobby, reason: product number is not a code range}
+  - {name: TWO SERIES, sku: C1～WC18, url: 'https://maker/8', source: mfr-mr-hobby, reason: product number is not a code range}
+  - {name: a wrong last digit, sku: S01, url: 'https://other/9', source: other, reason: rejected barcode 4973028001060}
+  - {name: not Japanese, sku: S1, url: 'https://other/4', source: other, reason: rejected barcode 5060843100102}
+  - {name: a code that the maker does not have, sku: C99, url: 'https://other/7', source: other, reason: 'store-only code (marker/tool/finish, or a range the catalog lacks)'}
+  - {name: a tool, sku: MT606, url: 'https://other/6', source: other, reason: 'store-only code (marker/tool/finish, or a range the catalog lacks)'}
+  - {name: an article with a barcode for its number, sku: '4973028001068', url: 'https://other/8', source: other, reason: 'store-only code (marker/tool/finish, or a range the catalog lacks)'}

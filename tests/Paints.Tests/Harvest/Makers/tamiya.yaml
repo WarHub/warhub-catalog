@@ -1,0 +1,58 @@
+# The code stands in the title, and one code is in several ranges and in several sizes of a thinner. Shops state barcodes by
+# the shop's number, which older labels hold.
+harvest:
+  onlySourceOf: [Acrylics Gloss, Acrylics Flat, Primer Spray, Polycarbonate Spray]
+  ranges:
+  - {set: Acrylics Gloss, shelves: [Acrylic Paint], codes: X-.*}
+  - {set: Acrylics Flat, shelves: [Acrylic Paint], codes: XF-.*}
+  - {set: Acrylics Mini Gloss, shelves: [Acrylic Paint Mini], codes: X-.*}
+  - {set: Enamels Gloss, shelves: [Enamel Paint], codes: X-.*}
+  words: [IJN, J.A.]
+  paints:
+    '87026': {name: Surface primer gray, set: Primer Spray, volumeMl: 100, container: spray}
+    '81040': {name: Acrylic thinner 250 ml, set: Acrylics Mini Gloss, code: X-20A, volumeMl: 250, container: bottle, url: 'https://maker/81040', source: mfr-tamiya}
+    '69944': {name: Dark blue, set: Polycarbonate Spray, volumeMl: 100, container: spray, url: 'https://other/69944', source: aztoyhobby}
+rows:
+  mfr-tamiya:
+  - {name: ACRYLIC PAINT X-1 BLACK, sku: '81001', imageUrl: 'https://shop/picture.jpg', hints: {line: Acrylic Paint}}
+  - {name: ACRYLIC PAINT MINI X-1 BLACK, sku: '81501', hints: {line: Acrylic Paint Mini}}
+  - {name: X-20 ENAMEL THINNER (10ml), sku: '80020', hints: {line: Enamel Paint}}
+  - {name: X-20 ENAMEL THINNER (250ml), sku: '80040', hints: {line: Enamel Paint}}
+  - {name: ACRYLIC PAINT MINI X-20A THINNER, sku: '81520', hints: {line: Acrylic Paint Mini}}
+  - {name: ACRYLIC PAINT XF-14 J. A. GRREY, sku: '81314', hints: {line: Acrylic Paint}}
+  - {name: ACRYLIC MINI XF-71 COCKPIT GREEN(IJN), sku: '81371', hints: {line: Acrylic Paint}}
+  - {name: ACRYLIC PAINT MINI X-18 SEMI GLOSS BLACK, sku: '81518', hints: {line: Acrylic Paint Mini}}
+  - {name: SURFACE PRIMER for PLASTIC & METAL (GRAY), sku: '87026'}
+  - {name: TAMIYA BAKING MASTER (LIGHT BROWN), sku: '76614'}
+archive:
+- {name: Acrylic thinner 250 ml, set: Acrylics Mini Gloss, code: X-20A}
+- {name: Acrylic thinner, set: Acrylics Mini Gloss, code: X-20A}
+- {name: Black, set: Acrylics Gloss, code: X-1}
+- {name: Black, set: Acrylics Mini Gloss, code: X-1}
+- {name: Enamel thinner, set: Enamels Gloss, code: X-20}
+stores:
+- {sku: TAM81518, ean: '4950344810017', name: the barcode of another, url: 'https://other/4', store: other}
+- {sku: '81001', ean: '4950344810017', name: the older label, url: 'https://aztoyhobby/1', store: aztoyhobby}
+- {sku: '81001', ean: '4950344000012', name: a label from before the numbers of the newest, url: 'https://aztoyhobby/2', store: aztoyhobby}
+- {sku: '81001', ean: '45012358', name: another older label, url: 'https://other/1', store: other}
+- {sku: X1, ean: '4950344068302', name: Tamiya 81001 X-1 Black, url: 'https://other/2', store: other}
+- {sku: TAM-81501, ean: '45012341', name: a short barcode, url: 'https://other/3', store: other}
+- {sku: '81314', ean: '5060843100102', name: not Japanese, url: 'https://other/5', store: other}
+- {sku: '81314', ean: '4950344068303', name: a wrong last digit, url: 'https://other/7', store: other}
+- {sku: '81314', ean: '50123452', name: not Japanese, url: 'https://other/6', store: other}
+expected:
+  enrich:
+    Acrylic thinner|Acrylics Mini Gloss: {sku: X-20A, sourceUrl: 'https://shop/81520', source: mfr-tamiya, itemNumber: '81520'}
+    Black|Acrylics Mini Gloss: {sku: X-1, sourceUrl: 'https://shop/81501', source: mfr-tamiya, ean: '45012341', itemNumber: '81501'}
+    Enamel thinner|Enamels Gloss: {sku: X-20, sourceUrl: 'https://shop/80020', source: mfr-tamiya, itemNumber: '80020'}
+  additions:
+  - {name: Cockpit green (IJN), set: Acrylics Flat, productCode: XF-71, sourceUrl: 'https://shop/81371', source: mfr-tamiya, itemNumber: '81371'}
+  - {name: J.A. grey, set: Acrylics Flat, productCode: XF-14, sourceUrl: 'https://shop/81314', source: mfr-tamiya, itemNumber: '81314'}
+  - {name: Black, set: Acrylics Gloss, productCode: X-1, imageUrl: 'https://shop/picture.jpg', sourceUrl: 'https://shop/81001', source: mfr-tamiya, ean: '4950344068302', additionalEans: ['4950344000012', '45012358', '4950344810017'], itemNumber: '81001'}
+  - {name: Acrylic thinner 250 ml, set: Acrylics Mini Gloss, productCode: X-20A, sourceUrl: 'https://maker/81040', source: mfr-tamiya, itemNumber: '81040', volumeMl: 250, container: bottle}
+  - {name: Semi-gloss black, set: Acrylics Mini Gloss, productCode: X-18, sourceUrl: 'https://shop/81518', source: mfr-tamiya, itemNumber: '81518'}
+  - {name: Enamel thinner 250 ml, set: Enamels Gloss, productCode: X-20, sourceUrl: 'https://shop/80040', source: mfr-tamiya, itemNumber: '80040', volumeMl: 250, container: bottle}
+  - {name: Dark blue, set: Polycarbonate Spray, productCode: '69944', sourceUrl: 'https://other/69944', source: aztoyhobby, volumeMl: 100, container: spray}
+  - {name: Surface primer gray, set: Primer Spray, productCode: '87026', sourceUrl: 'https://shop/87026', source: mfr-tamiya, volumeMl: 100, container: spray}
+  candidates:
+  - {name: TAMIYA BAKING MASTER (LIGHT BROWN), sku: '76614', url: 'https://shop/76614', source: mfr-tamiya, reason: 'a marker, a palette, a stick or a tool, not a paint of a range'}

@@ -1,0 +1,26 @@
+# Mantic's shop has the cans that the maker's own shop dropped, and no price of the maker. Other shops have a can under the
+# maker's number, or under a trade number and its name. A shop may leave out the first zero of a barcode.
+harvest:
+  isOnlySource: true
+  metallics: ['47727']
+rows:
+  mfr-colour-forge:
+  - {name: 'Colour Forge Spray: Matt White (500ml)', sku: '46676', imageUrl: 'https://shop/picture.jpg', priceGbp: 13.5}
+  - {name: 'Colour Forge Spray: Signature Series – Ashen Grey (500ml)', sku: '57578'}
+  - {name: Brush of Choice – Paint Brush Stand, sku: '46294'}
+  mfr-manticgames:
+  - {name: Colour Forge Matt White Spray 500ml UK ONLY (DISCONTINUED), sku: '46676', priceGbp: 12.0}
+  - {name: Colour Forge Gauntlet Gold Spray 500ml UK ONLY (DISCONTINUED), sku: '47727', priceGbp: 12.0}
+  - {name: Kings of War Organised Play kit, sku: MGKWOP01}
+stores:
+- {sku: '46676', ean: '506084310085', name: White, url: 'https://other/1', store: other}
+- {sku: '46676', ean: '5060843100034', name: White, url: 'https://second/1', store: second}
+- {sku: TCF-SPR-019, ean: '5060843101321', name: 'Colour Forge: Gauntlet Gold (500ml)', url: 'https://other/2', store: other}
+- {sku: '57578', ean: '5060843101322', name: a wrong last digit, url: 'https://other/3', store: other}
+expected:
+  additions:
+  - {name: Ashen Grey, set: Signature Series, productCode: '57578', metallic: false, sourceUrl: 'https://shop/57578', source: mfr-colour-forge}
+  - {name: Gauntlet Gold, set: Spray, productCode: '47727', ean: '5060843101321', itemNumber: TCF-SPR-019, metallic: true, sourceUrl: 'https://shop/47727', source: mfr-manticgames}
+  - {name: Matt White, set: Spray, productCode: '46676', ean: '0506084310085', metallic: false, imageUrl: 'https://shop/picture.jpg', sourceUrl: 'https://shop/46676', source: mfr-colour-forge, priceGbp: 13.5}
+  candidates:
+  - {name: Brush of Choice – Paint Brush Stand, sku: '46294', url: 'https://shop/46294', source: mfr-colour-forge, reason: not a can of paint}

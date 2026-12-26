@@ -1,0 +1,76 @@
+using WarHub.Catalog.Core;
+
+namespace WarHub.Catalog.Paints;
+
+/// <summary>What the colour list that a maker prints adds to its shop: the paints that the shop lacks, and those that are gone.</summary>
+internal static class PrintedPaints
+{
+    /// <summary>The paints of the list, as additions.</summary>
+    public static IReadOnlyList<Addition> Of(BrandReading brand) =>
+        [.. from range in brand.List?.Ranges ?? []
+            from paint in range.Paints
+            select brand.Placed(new Addition
+            {
+                Name = paint.Name,
+                Set = range.Set,
+                ProductCode = paint.Code,
+                Status = range.Status,
+                SourceUrl = range.Url ?? PageOf(brand.List!),
+                Source = brand.List!.Source,
+                VolumeMl = paint.VolumeMl ?? range.VolumeMl,
+                Container = paint.Container ?? range.Container,
+                Type = paint.Type ?? range.Type,
+                Finish = paint.Finish,
+                Metallic = paint.Metallic,
+                SoldSeparately = range.SoldSeparately,
+            }, range.Set)];
+
+    /// <summary>Where a reader finds the list: the list itself, or the page that shows it when it is a picture.</summary>
+    private static string PageOf(MakerList list) => list.Lists[0] is { Page: { } page } picture && picture.Url.EndsWith(".png", StringComparison.Ordinal) ? page : list.Lists[0].Url;
+
+    /// <summary>
+    /// Adds the paints that the maker's shop does not have: by their code, or by their name where the maker prints no codes.
+    /// </summary>
+    public static void Add(BrandReading brand)
+    {
+        var names = brand.Added.Select(entry => NameKey.Identity(entry.Paint.Name)).ToHashSet(StringComparer.Ordinal);
+        foreach (var paint in brand.Listed)
+            if (paint.ProductCode is { } code ? brand.AddedWith(code) is null : !names.Contains(NameKey.Identity(paint.Name))) brand.Add(paint);
+    }
+
+    /// <summary>
+    /// Gives a status to the paints of the archive that the list calls gone and the maker's shop does not sell: replaced or
+    /// withdrawn ones are discontinued; of those that the list just does not have any more, it is only a suspicion.
+    /// </summary>
+    public static void MarkGone(BrandReading brand)
+    {
+        if (brand.List is not { } list) return;
+        var word = new Addition { Name = "", Set = "", SourceUrl = PageOf(list), Source = list.Source };
+        var absent = list.AbsentPaints.Values.SelectMany(codes => codes).ToHashSet(StringComparer.Ordinal);
+        var successors = new Dictionary<string, string?>(StringComparer.Ordinal);
+        foreach (var (code, old) in list.Replaces) successors[old] = brand.Archive.WithCode(code).FirstOrDefault()?.Id ?? NameOf(brand, code);
+        foreach (var range in list.Ranges)
+            foreach (var paint in range.Paints.Where(paint => paint.Previous is not null)) successors[paint.Previous!] = $"{paint.Name}|{range.Set}";
+        foreach (var paint in brand.Archive.Paints.Where(paint => !brand.IsOnSale(paint)))
+        {
+            var (code, set) = (paint.ProductCode ?? "", paint.Details.Set);
+            var successor = successors.GetValueOrDefault(code)
+                ?? ((list.Withdrawn.GetValueOrDefault(set) ?? list.Absent.GetValueOrDefault(set)) is { } newSet ? brand.Archive.Named(paint.Name, newSet)?.Id : null);
+            // In this order: a code that the list leaves out; a set that was withdrawn, or a paint that has a successor; and a set
+            // that the list leaves out, unless it says that another code replaced this one and we do not know that code.
+            Status? status = absent.Contains(code) ? Status.SuspectedDiscontinued
+                : list.Withdrawn.ContainsKey(set) || successors.GetValueOrDefault(code) is not null ? Status.Discontinued
+                : list.Absent.ContainsKey(set) && !successors.ContainsKey(code) ? Status.SuspectedDiscontinued : null;
+            if (status is null) continue;
+            var entry = brand.EntryOf(paint);
+            entry.Paint = entry.Paint.Or(word with { Status = status, SupersededBy = successor, ProductCode = paint.ProductCode });
+        }
+        foreach (var (code, old) in list.Replaces.Where(pair => !absent.Contains(pair.Value)))
+            if (!brand.Archive.WithCode(old).Any() || successors[old] is null)
+                brand.Refuse(null, old, word.SourceUrl, word.Source, $"the old reference of {code}, by a code alone: the catalogue does not name it");
+    }
+
+    /// <summary>How a paint is named that only this harvest has. A name that the archive has too would mean two paints.</summary>
+    private static string? NameOf(BrandReading brand, string code) =>
+        brand.AddedWith(code)?.Paint is { } paint && !brand.Archive.WithNameAndSet(new(paint.Name, paint.Set, null)).Any() ? $"{paint.Name}|{paint.Set}" : null;
+}

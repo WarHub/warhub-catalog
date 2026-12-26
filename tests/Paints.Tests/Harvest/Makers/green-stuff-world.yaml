@@ -1,0 +1,38 @@
+# What stands around the name in a title goes, and the size stays only when it is not the usual one of the range. A paint
+# whose number changed is found by its name. A picture that the shop no longer gives is named by the original.
+harvest:
+  ranges:
+  - {set: Panel Liner, shelves: [panel-liner], volumeMl: 40, container: jar}
+  - {set: Glow Pigments, shelves: [glow-in-the-dark-pigment], volumeMl: 30, container: jar}
+  - {set: Splash Gel, shelves: [water-gel], volumeMl: 30, container: jar}
+  - {set: Acrylic Colors, shelves: [acrylic-paints]}
+  - {set: Dipping Inks, shelves: [dipping-inks], volumeMl: 60}
+  - {set: Chameleon Colorshift Metallic, shelves: [chameleon-acrylic-paints]}
+  - {set: Varnish, shelves: [varnishes]}
+rows:
+  mfr-greenstuffworld:
+  - {name: Chameleon Paint COBALT BLUE, sku: '1552', imageUrl: 'https://shop/picture.jpg', ean: '8436554369515', priceEur: 3.65, hints: {categorySlug: chameleon-acrylic-paints}}
+  - {name: Acrylic white paint Nuclear White, sku: '1778', imageUrl: 'https://www.greenstuffworld.com/1234-large_default/white.jpg', ml: 17, hints: {categorySlug: acrylic-paints}}
+  - {name: Maxx Matt Varnish 17ml - Ultra Matte Varnish, sku: '2639', ml: 17, hints: {categorySlug: varnishes}}
+  - {name: Maxx Matt Varnish 60ml - Ultra Matte Varnish, sku: '2640', ml: 60, hints: {categorySlug: varnishes}}
+  - {name: Glow in the Dark - REALITY YELLOW-GREEN, sku: '2407', ml: 30, hints: {categorySlug: glow-in-the-dark-pigment}}
+  - {name: Water Effect Gel - CLEAR 250ml, sku: '2281', ml: 250, hints: {categorySlug: water-gel}}
+  - {name: Dipping ink 60 ml - GREEN STONE DIP, sku: '3487', ml: 60, hints: {categorySlug: dipping-inks}}
+  - {name: Black Panel Liner 40ml, sku: '6752', ml: 40, hints: {categorySlug: panel-liner}}
+  - {name: Cork Sheet, sku: '1010', hints: {categorySlug: cork}}
+archive:
+- {name: Nuclear White, set: Acrylic Colors, code: '9999'}
+- {name: Cobalt Blue, set: Chameleon Colorshift Metallic, code: '1552'}
+expected:
+  enrich:
+    Cobalt Blue|Chameleon Colorshift Metallic: {sku: '1552', ean: '8436554369515', imageUrl: 'https://shop/picture.jpg', sourceUrl: 'https://shop/1552', source: mfr-greenstuffworld, priceEur: 3.65}
+    Nuclear White|Acrylic Colors: {sku: '1778', imageUrl: 'https://cdn.greenstuffworld.com/products/originals/1234.jpg', volumeMl: 17, sourceUrl: 'https://shop/1778', source: mfr-greenstuffworld}
+  additions:
+  - {name: Green Stone Dip, set: Dipping Inks, productCode: '3487', volumeMl: 60, container: bottle, sourceUrl: 'https://shop/3487', source: mfr-greenstuffworld}
+  - {name: Reality Yellow-Green, set: Glow Pigments, productCode: '2407', volumeMl: 30, container: jar, sourceUrl: 'https://shop/2407', source: mfr-greenstuffworld}
+  - {name: Black, set: Panel Liner, productCode: '6752', volumeMl: 40, container: jar, sourceUrl: 'https://shop/6752', source: mfr-greenstuffworld}
+  - {name: Water Effect Clear 250 ml, set: Splash Gel, productCode: '2281', volumeMl: 250, container: jar, sourceUrl: 'https://shop/2281', source: mfr-greenstuffworld}
+  - {name: Maxx Matt Varnish - Ultra Matte Varnish, set: Varnish, productCode: '2639', volumeMl: 17, sourceUrl: 'https://shop/2639', source: mfr-greenstuffworld}
+  - {name: Maxx Matt Varnish - Ultra Matte Varnish 60 ml, set: Varnish, productCode: '2640', volumeMl: 60, container: bottle, sourceUrl: 'https://shop/2640', source: mfr-greenstuffworld}
+  candidates:
+  - {name: Cork Sheet, sku: '1010', url: 'https://shop/1010', source: mfr-greenstuffworld, reason: unmapped category (cork)}
