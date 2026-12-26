@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>warhub</AssemblyName>
+    <RootNamespace>WarHub.Catalog.Cli</RootNamespace>
+    <!-- Profiling code before it is made fast doubles the time of the first read of data/, and a command reads it once. -->
+    <TieredPGO>false</TieredPGO>
+    <!-- One heap per processor: publish takes a third less time, products a fifth, for 0.3 GB more memory. -->
+    <ServerGarbageCollection>true</ServerGarbageCollection>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.CommandLine" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Core/Core.csproj" />
+    <ProjectReference Include="../Acquire/Acquire.csproj" />
+    <ProjectReference Include="../Products/Products.csproj" />
+    <ProjectReference Include="../Paints/Paints.csproj" />
+    <ProjectReference Include="../Swatches/Swatches.csproj" />
+    <ProjectReference Include="../Publish/Publish.csproj" />
+  </ItemGroup>
+
+</Project>
