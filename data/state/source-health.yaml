@@ -2,10 +2,26 @@ schemaVersion: 1
 sources:
   arc-goblingaming:
     status: ok
-    lastRun: '2026-12-19'
-    lastRead: '2026-12-19'
-    observations: 10
+    lastRun: '2026-12-26'
+    lastRead: '2026-12-26'
+    observations: 0
+    fullSweep: false
+    markedMissed: 0
+    stats:
+      cdx_pages_fetched: 0
+      codes_found: 0
+      eans_found: 0
+      extraction_failed: 0
+      fetch_errors: 0
+      moved: 0
+      skipped_unknown_manufacturer: 0
+      snapshots_fetched: 0
+      unread: 0
+      urls_indexed: 1435
     history:
+      - date: '2026-12-26'
+        status: ok
+        observations: 0
       - date: '2026-12-19'
         status: ok
         observations: 10
@@ -14,10 +30,26 @@ sources:
         observations: 13
   arc-gw-webstore:
     status: ok
-    lastRun: '2026-12-12'
-    lastRead: '2026-12-12'
-    observations: 340
+    lastRun: '2026-12-26'
+    lastRead: '2026-12-26'
+    observations: 0
+    fullSweep: false
+    markedMissed: 0
+    stats:
+      cdx_pages_fetched: 0
+      codes_found: 0
+      eans_found: 0
+      extraction_failed: 0
+      fetch_errors: 3
+      moved: 0
+      skipped_unknown_manufacturer: 0
+      snapshots_fetched: 3
+      unread: 3
+      urls_indexed: 7106
     history:
+      - date: '2026-12-26'
+        status: ok
+        observations: 0
       - date: '2026-12-12'
         status: ok
         observations: 340
@@ -67,10 +99,22 @@ sources:
         observations: 320
   bdb-goupc:
     status: ok
-    lastRun: '2026-12-19'
-    lastRead: '2026-12-19'
-    observations: 3
+    lastRun: '2026-12-26'
+    lastRead: '2026-12-26'
+    observations: 21
+    fullSweep: false
+    markedMissed: 0
+    stats:
+      corroborated: 21
+      fetch_errors: 20
+      mismatched_title: 9
+      misses: 0
+      queried: 50
+      robots_crawl_delay_applied: 10.0
     history:
+      - date: '2026-12-26'
+        status: ok
+        observations: 21
       - date: '2026-12-19'
         status: ok
         observations: 3
@@ -79,10 +123,21 @@ sources:
         observations: 17
   bdb-upcitemdb:
     status: ok
-    lastRun: '2026-12-19'
-    lastRead: '2026-12-19'
-    observations: 0
+    lastRun: '2026-12-26'
+    lastRead: '2026-12-26'
+    observations: 41
+    fullSweep: false
+    markedMissed: 0
+    stats:
+      corroborated: 41
+      fetch_errors: 0
+      mismatched_title: 10
+      misses: 29
+      queried: 80
     history:
+      - date: '2026-12-26'
+        status: ok
+        observations: 41
       - date: '2026-12-19'
         status: ok
         observations: 0
@@ -135,8 +190,8 @@ sources:
         observations: 794
   mfr-artizan:
     status: ok
-    lastRun: '2026-12-25'
-    lastRead: '2026-12-25'
+    lastRun: '2026-12-26'
+    lastRead: '2026-12-26'
     observations: 802
     fullSweep: true
     markedMissed: 0
@@ -146,13 +201,16 @@ sources:
       skipped_shelves: 0
       skipped_unknown_vendor: 0
     history:
+      - date: '2026-12-26'
+        status: ok
+        observations: 802
       - date: '2026-12-25'
         status: ok
         observations: 802
   mfr-atomicmass:
     status: ok
-    lastRun: '2026-12-25'
-    lastRead: '2026-12-25'
+    lastRun: '2026-12-26'
+    lastRead: '2026-12-26'
     observations: 307
     fullSweep: true
     markedMissed: 0
@@ -162,6 +220,9 @@ sources:
       skipped_no_code: 0
       skipped_unknown_vendor: 0
     history:
+      - date: '2026-12-26'
+        status: ok
+        observations: 307
       - date: '2026-12-25'
         status: ok
         observations: 307
@@ -176,8 +237,8 @@ sources:
         observations: 320
   mfr-colour-forge:
     status: ok
-    lastRun: '2026-12-25'
-    lastRead: '2026-12-25'
+    lastRun: '2026-12-26'
+    lastRead: '2026-12-26'
     observations: 203
     fullSweep: true
     markedMissed: 0
@@ -195,6 +256,9 @@ sources:
       skipped_unknown_vendor: 0
       unmapped_hints: 416
     history:
+      - date: '2026-12-26'
+        status: ok
+        observations: 203
       - date: '2026-12-25'
         status: ok
         observations: 203
@@ -206,8 +270,8 @@ sources:
         observations: 203
   mfr-copplestone:
     status: ok
-    lastRun: '2026-12-25'
-    lastRead: '2026-12-25'
+    lastRun: '2026-12-26'
+    lastRead: '2026-12-26'
     observations: 356
     fullSweep: true
     markedMissed: 0
@@ -217,13 +281,16 @@ sources:
       skipped_shelves: 0
       skipped_unknown_vendor: 0
     history:
+      - date: '2026-12-26'
+        status: ok
+        observations: 356
       - date: '2026-12-25'
         status: ok
         observations: 356
   mfr-corvus-belli:
     status: ok
-    lastRun: '2026-12-25'
-    lastRead: '2026-12-25'
+    lastRun: '2026-12-26'
+    lastRead: '2026-12-26'
     observations: 546
     fullSweep: true
     markedMissed: 50
@@ -234,6 +301,9 @@ sources:
       skipped_not_ours: 17
       skipped_unknown_vendor: 0
     history:
+      - date: '2026-12-26'
+        status: ok
+        observations: 546
       - date: '2026-12-25'
         status: ok
         observations: 546
@@ -273,39 +343,41 @@ sources:
       - date: '2026-11-20'
         status: ok
         observations: 256
-      - date: '2026-11-18'
-        status: ok
-        observations: 256
   mfr-crusader:
     status: ok
-    lastRun: '2026-12-25'
-    lastRead: '2026-12-25'
+    lastRun: '2026-12-26'
+    lastRead: '2026-12-26'
     observations: 721
     fullSweep: true
     markedMissed: 0
     stats:
       excluded_keys: 1
-      excluded_retracted: 1
+      excluded_retracted: 0
       fetched_pages: 139
       products_seen: 722
       skipped_shelves: 0
       skipped_unknown_vendor: 0
     history:
+      - date: '2026-12-26'
+        status: ok
+        observations: 721
       - date: '2026-12-25'
         status: ok
         observations: 721
   mfr-elriks:
     status: rate-limited
-    lastRun: '2026-12-25'
+    lastRun: '2026-12-26'
     lastRead: '2026-12-25'
     detail: 'HTTP 429: failed to fetch /products.json (status=429)'
     history:
+      - date: '2026-12-26'
+        status: rate-limited
       - date: '2026-12-25'
         status: rate-limited
   mfr-gamersgrass:
     status: ok
-    lastRun: '2026-12-25'
-    lastRead: '2026-12-25'
+    lastRun: '2026-12-26'
+    lastRead: '2026-12-26'
     observations: 277
     fullSweep: true
     markedMissed: 0
@@ -323,6 +395,9 @@ sources:
       skipped_unknown_vendor: 0
       unmapped_hints: 558
     history:
+      - date: '2026-12-26'
+        status: ok
+        observations: 277
       - date: '2026-12-25'
         status: ok
         observations: 277
@@ -353,9 +428,9 @@ sources:
         observations: 759
   mfr-gw-algolia:
     status: ok
-    lastRun: '2026-12-25'
-    lastRead: '2026-12-25'
-    observations: 2900
+    lastRun: '2026-12-26'
+    lastRead: '2026-12-26'
+    observations: 2908
     fullSweep: true
     markedMissed: 297
     stats:
@@ -363,13 +438,16 @@ sources:
       fetched_pages: 34
       malformed_object_id: 0
       missing_game_system_facets: 0
-      products_seen: 2900
-      reported_nbhits: 2901
+      products_seen: 2908
+      reported_nbhits: 2909
       skipped_missing_name: 0
       skipped_unknown_vendor: 0
       slices_over_pagination_cap: 0
-      unmapped_hints: 2476
+      unmapped_hints: 0
     history:
+      - date: '2026-12-26'
+        status: ok
+        observations: 2908
       - date: '2026-12-25'
         status: ok
         observations: 2900
@@ -409,15 +487,70 @@ sources:
       - date: '2026-11-20'
         status: ok
         observations: 2896
-      - date: '2026-11-18'
-        status: ok
-        observations: 2891
   mfr-gw-trade:
     status: ok
-    lastRun: '2026-12-20'
-    lastRead: '2026-12-20'
-    observations: 7552
+    lastRun: '2026-12-26'
+    lastRead: '2026-12-26'
+    observations: 7557
+    fullSweep: false
+    markedMissed: 0
+    stats:
+      discontinued: 3393
+      ean_check_digit_rebuilt: 1800
+      ean_rebuilt_agrees: 1795
+      ean_rebuilt_differs: 0
+      emitted: 131946
+      lineage_links: 1174
+      lineage_placeholder_barcodes: 0
+      lineage_records: 92
+      lineage_records_ambiguous: 5
+      lineage_records_malformed: 1
+      lineage_records_with_barcode: 92
+      lineage_unmatched: 0
+      lineage_with_barcode: 569
+      pack_rows: 10270
+      pack_rows_other_suffix: 10
+      pack_rows_without_unit: 0
+      parse_errors: 0
+      price_unit_rows: 3380
+      register_bad_code: 0
+      register_barcode_rejected: 1377
+      register_case_gtin_rejected: 12
+      register_events: 10000
+      register_events_delete: 3963
+      register_events_insert: 4958
+      register_events_recode: 996
+      register_events_recode_from: 29
+      register_events_recode_to: 54
+      register_future_dropped: 0
+      register_half_rows_paired: 4
+      register_half_rows_unpaired: 83
+      register_identity_dropped: 73803
+      register_no_code: 0
+      register_rows: 110645
+      register_undated: 0
+      rows: 160288
+      sheets_unrecognised: 7
+      sidecar_inventory_rows: 41
+      sidecar_register_added: 0
+      sidecar_register_total: 10000
+      skipped_bad_prefix: 18024
+      skipped_dated_after_run: 0
+      skipped_no_ean: 4
+      skipped_no_kind: 0
+      skipped_unreleased: 3
+      snapshot_rows: 160285
+      spreadsheets_deferred: 0
+      spreadsheets_duplicate: 1
+      spreadsheets_error: 0
+      spreadsheets_seen: 41
+      spreadsheets_unrecognised: 4
+      withdrawn_relisted: 121
+      workbooks: 40
     history:
+      - date: '2026-12-26'
+        status: ok
+        observations: 7557
       - date: '2026-12-20'
         status: ok
         observations: 7552
@@ -426,10 +559,50 @@ sources:
         observations: 7676
   mfr-gw-webstore-paints:
     status: ok
-    lastRun: '2026-12-20'
-    lastRead: '2026-12-20'
-    observations: 477
+    lastRun: '2026-12-26'
+    lastRead: '2026-12-26'
+    observations: 479
+    fullSweep: true
+    markedMissed: 2
+    stats:
+      absent_details_kept: 0
+      build_id_changed: 0
+      build_id_discovery_failed: 0
+      build_id_reprobes: 0
+      colour_family_missing: 7
+      detail_fetch_errors: 0
+      detail_not_found: 0
+      detail_parse_misses: 0
+      details_fetched: 120
+      duplicate_listings: 0
+      enumeration_capped: 0
+      facet_mismatches: 0
+      fetched_pages: 1
+      image_code_pairs: 291
+      image_codes_differ_from_sku: 53
+      image_missing: 0
+      last_chance_to_buy: 0
+      lines_missing: 0
+      pim_key_disagreements: 0
+      products_seen: 479
+      refresh_given_up: 0
+      refresh_misses: 0
+      reported_nbhits: 479
+      roster_malformed: 0
+      skipped_no_product_code: 0
+      skipped_unknown_vendor: 0
+      stale_details: 0
+      stale_details_withheld: 0
+      tone_pro_names: 150
+      volume_from_description: 256
+      volume_from_features: 119
+      volume_from_image: 71
+      volume_missing: 33
+      volume_sources_disagree: 0
     history:
+      - date: '2026-12-26'
+        status: ok
+        observations: 479
       - date: '2026-12-20'
         status: ok
         observations: 477
@@ -460,8 +633,8 @@ sources:
         observations: 515
   mfr-italeri:
     status: ok
-    lastRun: '2026-12-25'
-    lastRead: '2026-12-25'
+    lastRun: '2026-12-26'
+    lastRead: '2026-12-26'
     observations: 293
     fullSweep: true
     markedMissed: 0
@@ -472,6 +645,9 @@ sources:
       products_seen: 294
       skipped_unknown_vendor: 0
     history:
+      - date: '2026-12-26'
+        status: ok
+        observations: 293
       - date: '2026-12-25'
         status: ok
         observations: 293
@@ -495,25 +671,28 @@ sources:
         observations: 101
   mfr-manticgames:
     status: ok
-    lastRun: '2026-12-25'
-    lastRead: '2026-12-25'
+    lastRun: '2026-12-26'
+    lastRead: '2026-12-26'
     observations: 2914
     fullSweep: true
     markedMissed: 4
     stats:
       detail_fetch_errors: 2
-      details_fetched: 37
+      details_fetched: 33
       details_throttled: 0
       excluded_keys: 1
       excluded_retracted: 0
       fetched_pages: 31
-      gtins_found: 1
-      pages_gone: 0
+      gtins_found: 3
+      pages_gone: 3
       products_seen: 2915
       reported_total: 2915
       skipped_unknown_vendor: 0
       unmapped_hints: 4452
     history:
+      - date: '2026-12-26'
+        status: ok
+        observations: 2914
       - date: '2026-12-25'
         status: ok
         observations: 2914
@@ -553,13 +732,10 @@ sources:
       - date: '2026-11-20'
         status: ok
         observations: 2888
-      - date: '2026-11-18'
-        status: ok
-        observations: 2888
   mfr-microart:
     status: ok
-    lastRun: '2026-12-25'
-    lastRead: '2026-12-25'
+    lastRun: '2026-12-26'
+    lastRead: '2026-12-26'
     observations: 1571
     fullSweep: true
     markedMissed: 0
@@ -570,6 +746,9 @@ sources:
       products_seen: 1580
       skipped_unknown_vendor: 0
     history:
+      - date: '2026-12-26'
+        status: ok
+        observations: 1571
       - date: '2026-12-25'
         status: ok
         observations: 1571
@@ -631,19 +810,22 @@ sources:
         observations: 624
   mfr-northstar:
     status: ok
-    lastRun: '2026-12-25'
-    lastRead: '2026-12-25'
+    lastRun: '2026-12-26'
+    lastRead: '2026-12-26'
     observations: 4110
     fullSweep: true
     markedMissed: 0
     stats:
       excluded_keys: 2
-      excluded_retracted: 2
+      excluded_retracted: 0
       fetched_pages: 427
       products_seen: 4112
       skipped_shelves: 2
       skipped_unknown_vendor: 0
     history:
+      - date: '2026-12-26'
+        status: ok
+        observations: 4110
       - date: '2026-12-25'
         status: ok
         observations: 4110
@@ -666,8 +848,8 @@ sources:
         observations: 202
   mfr-para-bellum:
     status: ok
-    lastRun: '2026-12-25'
-    lastRead: '2026-12-25'
+    lastRun: '2026-12-26'
+    lastRead: '2026-12-26'
     observations: 434
     fullSweep: true
     markedMissed: 15
@@ -683,6 +865,9 @@ sources:
       skipped_unknown_vendor: 0
       unmapped_hints: 85
     history:
+      - date: '2026-12-26'
+        status: ok
+        observations: 434
       - date: '2026-12-25'
         status: ok
         observations: 434
@@ -722,9 +907,6 @@ sources:
       - date: '2026-11-20'
         status: ok
         observations: 425
-      - date: '2026-11-18'
-        status: ok
-        observations: 426
   mfr-pegaso:
     status: ok
     lastRun: '2026-12-24'
@@ -809,10 +991,12 @@ sources:
         observations: 556
   mfr-steamforged:
     status: rate-limited
-    lastRun: '2026-12-25'
+    lastRun: '2026-12-26'
     lastRead: '2026-12-24'
     detail: 'HTTP 429: failed to fetch /products.json (status=429)'
     history:
+      - date: '2026-12-26'
+        status: rate-limited
       - date: '2026-12-25'
         status: rate-limited
       - date: '2026-12-24'
@@ -849,9 +1033,6 @@ sources:
       - date: '2026-11-20'
         status: ok
         observations: 245
-      - date: '2026-11-18'
-        status: ok
-        observations: 245
   mfr-tamiya:
     status: ok
     lastRun: '2026-12-23'
@@ -872,10 +1053,12 @@ sources:
         observations: 180
   mfr-ttcombat:
     status: rate-limited
-    lastRun: '2026-12-25'
+    lastRun: '2026-12-26'
     lastRead: '2026-12-24'
     detail: 'HTTP 429: failed to fetch /products.json (status=429)'
     history:
+      - date: '2026-12-26'
+        status: rate-limited
       - date: '2026-12-25'
         status: rate-limited
       - date: '2026-12-24'
@@ -939,10 +1122,12 @@ sources:
         observations: 2317
   mfr-warlord-store:
     status: rate-limited
-    lastRun: '2026-12-25'
+    lastRun: '2026-12-26'
     lastRead: '2026-12-25'
     detail: 'HTTP 429: failed to fetch /products.json (status=429)'
     history:
+      - date: '2026-12-26'
+        status: rate-limited
       - date: '2026-12-25'
         status: rate-limited
       - date: '2026-12-24'
@@ -972,14 +1157,14 @@ sources:
         status: rate-limited
       - date: '2026-11-20'
         status: rate-limited
-      - date: '2026-11-18'
-        status: rate-limited
   mfr-warmachine:
     status: rate-limited
-    lastRun: '2026-12-25'
+    lastRun: '2026-12-26'
     lastRead: '2026-12-24'
     detail: 'HTTP 429: failed to fetch /products.json (status=429)'
     history:
+      - date: '2026-12-26'
+        status: rate-limited
       - date: '2026-12-25'
         status: rate-limited
       - date: '2026-12-24'
@@ -1016,15 +1201,14 @@ sources:
       - date: '2026-11-20'
         status: ok
         observations: 664
-      - date: '2026-11-18'
-        status: ok
-        observations: 664
   mfr-wyrd-store:
     status: rate-limited
-    lastRun: '2026-12-25'
+    lastRun: '2026-12-26'
     lastRead: '2026-12-24'
     detail: 'HTTP 429: failed to fetch /products.json (status=429)'
     history:
+      - date: '2026-12-26'
+        status: rate-limited
       - date: '2026-12-25'
         status: rate-limited
       - date: '2026-12-24'
@@ -1061,30 +1245,31 @@ sources:
       - date: '2026-11-20'
         status: ok
         observations: 624
-      - date: '2026-11-18'
-        status: ok
-        observations: 622
   ret-gamenerdz:
     status: ok
-    lastRun: '2026-12-25'
-    lastRead: '2026-12-25'
-    observations: 1244
+    lastRun: '2026-12-26'
+    lastRead: '2026-12-26'
+    observations: 933
     fullSweep: false
     markedMissed: 0
     stats:
-      breadcrumbs_found: 1244
-      ean_source_bcdata: 1228
+      breadcrumbs_found: 933
+      ean_source_bcdata: 923
       ean_source_jsonld: 0
       ean_source_microdata: 0
-      eans_found: 1228
-      extraction_failed: 9
-      fetch_errors: 9
+      eans_found: 923
+      extraction_failed: 15
+      fetch_errors: 1052
       fetched_sitemaps: 34
-      pages_fetched: 1300
+      pages_fetched: 2500
+      requests_out_of_time: 1042
       sitemap_urls_filtered: 6407
-      sitemap_urls_total: 271447
-      skipped_unknown_manufacturer: 38
+      sitemap_urls_total: 271446
+      skipped_unknown_manufacturer: 500
     history:
+      - date: '2026-12-26'
+        status: ok
+        observations: 933
       - date: '2026-12-25'
         status: ok
         observations: 1244
@@ -1124,15 +1309,14 @@ sources:
       - date: '2026-11-20'
         status: ok
         observations: 947
-      - date: '2026-11-18'
-        status: ok
-        observations: 546
   ret-goblingaming:
     status: blocked
-    lastRun: '2026-12-25'
+    lastRun: '2026-12-26'
     lastRead: '2026-08-25'
     detail: 'HTTP 403: failed to fetch /products.json (status=403)'
     history:
+      - date: '2026-12-26'
+        status: blocked
       - date: '2026-12-25'
         status: blocked
       - date: '2026-12-24'
@@ -1159,14 +1343,14 @@ sources:
         status: rate-limited
       - date: '2026-11-20'
         status: rate-limited
-      - date: '2026-11-18'
-        status: rate-limited
   ret-radaddel:
     status: rate-limited
-    lastRun: '2026-12-25'
+    lastRun: '2026-12-26'
     lastRead: '2026-12-21'
     detail: 'HTTP 429: failed to fetch /products.json (status=429)'
     history:
+      - date: '2026-12-26'
+        status: rate-limited
       - date: '2026-12-25'
         status: rate-limited
       - date: '2026-12-24'
@@ -1195,22 +1379,23 @@ sources:
         status: rate-limited
       - date: '2026-11-20'
         status: rate-limited
-      - date: '2026-11-18'
-        status: rate-limited
   ret-sceneryworkshop:
     status: ok
-    lastRun: '2026-12-25'
-    lastRead: '2026-12-25'
-    observations: 3032
+    lastRun: '2026-12-26'
+    lastRead: '2026-12-26'
+    observations: 3031
     fullSweep: true
-    markedMissed: 0
+    markedMissed: 1
     stats:
       excluded_keys: 1
       excluded_retracted: 0
       fetched_pages: 38
-      products_seen: 3722
-      skipped_unknown_vendor: 689
+      products_seen: 3718
+      skipped_unknown_vendor: 686
     history:
+      - date: '2026-12-26'
+        status: ok
+        observations: 3031
       - date: '2026-12-25'
         status: ok
         observations: 3032
@@ -1222,10 +1407,12 @@ sources:
         observations: 2994
   ret-tistaminis:
     status: rate-limited
-    lastRun: '2026-12-25'
+    lastRun: '2026-12-26'
     lastRead: '2026-12-21'
     detail: 'HTTP 429: failed to fetch /products.json (status=429)'
     history:
+      - date: '2026-12-26'
+        status: rate-limited
       - date: '2026-12-25'
         status: rate-limited
       - date: '2026-12-24'
@@ -1252,6 +1439,4 @@ sources:
       - date: '2026-11-25'
         status: rate-limited
       - date: '2026-11-20'
-        status: rate-limited
-      - date: '2026-11-18'
         status: rate-limited
