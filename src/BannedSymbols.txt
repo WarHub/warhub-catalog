@@ -1,0 +1,14 @@
+P:System.Uri.AbsoluteUri;It rewrites escapes. Keep the address as text.
+M:System.Text.RegularExpressions.Regex.#ctor(System.String);Use [GeneratedRegex], or DataPattern for a pattern from a data file.
+M:System.Text.RegularExpressions.Regex.#ctor(System.String,System.Text.RegularExpressions.RegexOptions);Use [GeneratedRegex], or DataPattern for a pattern from a data file.
+M:System.Text.RegularExpressions.Regex.#ctor(System.String,System.Text.RegularExpressions.RegexOptions,System.TimeSpan);Use [GeneratedRegex], or DataPattern for a pattern from a data file.
+M:System.Collections.Generic.List`1.Sort;Not stable. Use OrderBy.
+M:System.Collections.Generic.List`1.Sort(System.Collections.Generic.IComparer{`0});Not stable. Use OrderBy.
+M:System.Collections.Generic.List`1.Sort(System.Comparison{`0});Not stable. Use OrderBy.
+M:System.IO.File.WriteAllText(System.String,System.String);Only OutputFiles and Ledger write files.
+M:System.IO.File.WriteAllText(System.String,System.String,System.Text.Encoding);Only OutputFiles and Ledger write files.
+M:System.IO.File.WriteAllBytes(System.String,System.Byte[]);Only OutputFiles and Ledger write files.
+M:System.IO.File.WriteAllLines(System.String,System.Collections.Generic.IEnumerable{System.String});Only OutputFiles and Ledger write files.
+P:System.DateTime.Now;Stages take a DateOnly; Program reads the date once.
+P:System.DateTime.UtcNow;Stages take a DateOnly; Program reads the date once.
+P:System.DateTime.Today;Stages take a DateOnly; Program reads the date once.

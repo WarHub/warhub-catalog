@@ -27,6 +27,8 @@ on:
   push:
     branches: [main]
     paths:
+      - 'src/**'
+      - 'tests/**'
       - 'tools/**'
       - 'Directory.Build.props'
       - 'Directory.Packages.props'
@@ -83,9 +85,10 @@ jobs:
           published=false
           while IFS= read -r f; do
             case "$f" in
-              tools/*|Directory.Build.props|Directory.Packages.props|WarHub.Catalog.slnx|global.json|.github/workflows/ci.yml)
+              tools/*|Directory.Build.props|Directory.Packages.props|global.json|.github/workflows/ci.yml)
                 relevant=true ;;
-              data/catalog/*|data/paints/*)
+              # The new code needs build-test, which builds the solution and tests it, but not the Python suite.
+              src/*|tests/*|WarHub.Catalog.slnx|data/catalog/*|data/paints/*)
                 published=true ;;
             esac
           done <<< "$(gh api "repos/$REPO/pulls/$PR/files" --paginate --jq '.[].filename')"
@@ -116,7 +119,7 @@ jobs:
         run: dotnet build -c Release --no-restore
 
       - name: Test
-        run: dotnet test -c Release --no-build --logger trx --results-directory test-results
+        run: dotnet test -c Release --no-build --report-xunit-trx --results-directory test-results
 
       - name: Publish the committed data, to nowhere
         run: dotnet run --project tools/WarHub.Catalog.Publish -c Release --no-build -- --out "$RUNNER_TEMP/dist"
