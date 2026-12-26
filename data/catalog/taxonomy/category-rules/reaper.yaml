@@ -22,19 +22,15 @@ reason: >-
   46 on pure Reaper numbering.
 
 
-  THEIR GAME SYSTEMS WILL NEVER BE DECIDED, and that is the right answer rather than a gap. Reaper
-  Bones are generic roleplaying miniatures belonging to no system. `miniatures` is deliberately
-  not in `_NO_GAME_SYSTEM_CATEGORIES` -- a Necromunda bulkhead and a Space Marines codex both
-  belong to a system -- so these 109 stay `gameSystemsBasis: unknown` permanently. The vocabulary
-  has no value for "a model that belongs to no game" and `other-games` would be a lie.
+  THEY BELONG TO NO GAME SYSTEM, and the clauses say so with `generic`. Reaper Bones are generic
+  roleplaying miniatures. The category alone does not say it -- a Necromunda bulkhead and a Space
+  Marines codex both belong to a system -- and `other-games` would be a lie.
 
 clauses:
   - codeMatches: '^(7\d{3}|30\d{3}|77\d{3}|80\d{3})$'
     category: miniatures
-    # ...AND THEY BELONG TO NO GAME AND NO SETTING, as a positive statement now that the vocabulary
-    # can make one: Bones and Dark Heaven are generic roleplaying figures, sold for whatever table
-    # the buyer plays at. The header above used to say they would stay `unknown` forever; `generic`
-    # is the answer it was missing.
+    # THEY BELONG TO NO GAME AND NO SETTING: Bones and Dark Heaven are generic roleplaying figures,
+    # sold for whatever table the buyer plays at.
     generic: true
     note: 109 fills, the whole undecided population
 

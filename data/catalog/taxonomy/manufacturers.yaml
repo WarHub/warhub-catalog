@@ -19,31 +19,29 @@ manufacturers:
     # are regional editions and paint sets (measured 2026-12-23).
     # `50119219` is left out: GW went back to it. `5011921999170` replaced `5011921085293` in 2020.
     barcodesRise: '5011921[0-8]'
-    # GW-Local: tistaminis.com vendors its new GW stock this way (taxonomy matching is
-    # casefolded, so one spelling also covers GW-LOCAL). Live-verified 2026-07-13.
-    # GW-Web / GW-OOP: same store, same brand-format tagging convention, discovered on a
-    # full 100-page live enumeration of tistaminis.com/products.json 2026-07-13 (Plan 5
-    # Task 1). Confirmed by product sample: "GW-Web" skus are raw GS1 5011921xxxxxx
-    # barcodes (e.g. sku 5011921221493, "High Elves Ellyrian Reavers"); "GW-OOP" titles
-    # are GW lines (Chaos Space Marines, Blood Bowl, Middle-earth SBG). Casefolded
-    # matching also covers "GW-WEB".
+    # GW-Local: tistaminis.com vendors its new GW stock this way (case does not matter, so one
+    # spelling also covers GW-LOCAL). Seen 2026-07-13.
+    # GW-Web / GW-OOP: same store, same convention, found by paging through all of
+    # tistaminis.com/products.json on 2026-07-13. Confirmed by product sample: "GW-Web" skus are raw
+    # GS1 5011921xxxxxx barcodes (e.g. sku 5011921221493, "High Elves Ellyrian Reavers"); "GW-OOP"
+    # titles are GW lines (Chaos Space Marines, Blood Bowl, Middle-earth SBG).
     vendorNames: [Games Workshop, Citadel, Forge World, GW-Local, GW-Web, GW-OOP]
   - slug: atomic-mass-games
     name: Atomic Mass Games
-    # WIDENED 2026-08-27. The old pattern allowed ONE letter between the range prefix and the
-    # digits, so it read `AMGP1` but not `AMGSWQ102` -- and `SWQ` is Atomic Mass's largest current
-    # range. Measured: 258 of 1,169 observations coded before, 794 after. The rest are
+    # UP TO FOUR LETTERS stand before the digits: `AMGSWQ102` is of Atomic Mass's largest current
+    # range, `SWQ`, and a pattern with one letter for the range reads only `AMGP1`. Measured
+    # 2026-08-27: 258 of 1,169 observations have a code with that one, 794 with this. The rest are
     # `ret-radaddel` house numbers (340, all 6 digits, correctly left alone).
     #
-    # `AMG` moves into codeStrip because it is a STORE prefix, not a range prefix -- gamenerdz
+    # `AMG` is in codeStrip because it is a STORE prefix, not a range prefix -- gamenerdz
     # writes `AMGMCP21` for what legacy writes `MCP21`. The trailing `[A-Z]*` sits OUTSIDE the named
     # group so a language/edition letter does not mint a second code.
     #
     # `FFG` IS DELIBERATELY NOT STRIPPED, and that was measured rather than assumed. Fantasy Flight
     # numbered the Marvel Crisis Protocol range `MSG07` where Atomic Mass numbers it `CP07`; the two
-    # are the same product and share a barcode. Stripping `FFG` codes the old row as `MSG07`, which
-    # fuses it with `CP07` and costs one of the two codes. Left unstripped, `FFGMSG07` normalizes to
-    # nothing and joins by barcode exactly as it did before -- one record, the AMG code, no loss.
+    # are the same product and share a barcode. Stripping `FFG` gives the old row the code `MSG07`, which
+    # fuses it with `CP07` and costs one of the two codes. Left unstripped, `FFGMSG07` is no code at all
+    # and the row joins by barcode -- one record, the AMG code, no loss.
     codePattern: '(?P<code>[A-Z]{2,4}\d+)[A-Z]*'
     codeStrip: [AMG]
     vendorNames: [Atomic Mass Games]
@@ -53,21 +51,20 @@ manufacturers:
     vendorNames: [CMON, Cool Mini or Not]
   - slug: corvus-belli
     name: Corvus Belli
-    # WIDENED 2026-08-27, and the named group is the point. Corvus Belli's own SKU is a 6-digit
-    # code optionally followed by a 4-digit suffix -- `280873` and `280873-0990` are the same
-    # product -- and 405 of its 794 codes appear BOTH ways across the sources here. Matching both
-    # as distinct codes would split 405 products; refusing the suffixed form would drop most of the
-    # corpus, since `mfr-corvus-belli` writes 231 of its 298 rows suffixed. `(?P<code>...)` names
-    # the part that is the identity, and `normalize_code` returns that.
+    # THE NAMED GROUP IS THE POINT. Corvus Belli's own SKU is a 6-digit code optionally followed by a
+    # 4-digit suffix -- `280873` and `280873-0990` are the same product -- and 405 of its 794 codes appear
+    # BOTH ways across the sources here. Matching both as distinct codes would split 405 products; refusing
+    # the suffixed form would drop most of the corpus, since `mfr-corvus-belli` writes 231 of its 298 rows
+    # suffixed. `(?P<code>...)` names the part that is the identity, and only that becomes the code.
     #
     # The second branch covers the lettered ranges the same stores use (`CBARI23`, `WW20009-0073`,
-    # `GGB-DBR25`). `CVB` joins `COR` in codeStrip: it is `ret-gamenerdz`'s house prefix on 874
-    # rows. Measured: 51 of 2,116 observations coded before, 2,024 after.
+    # `GGB-DBR25`). `CVB` is in codeStrip beside `COR`: it is `ret-gamenerdz`'s house prefix on 874
+    # rows. Measured 2026-08-27: 2,024 of 2,116 observations have a code.
     #
-    # THE LETTERED BRANCH DROPS THE SAME SUFFIX THE NUMERIC ONE DOES, since 2026-09-02. It used to
-    # swallow it -- `WW01001-0006` (goblingaming) and `WW01001` (gamenerdz) were two codes and two
-    # records for one Warcrow box, 32 times over. The lazy quantifier and the optional group are
-    # what make `fullmatch` leave the suffix out of the named group.
+    # THE LETTERED BRANCH DROPS THE SAME SUFFIX THE NUMERIC ONE DOES: `WW01001-0006` (goblingaming)
+    # and `WW01001` (gamenerdz) are one Warcrow box, and with the suffix 32 boxes had two codes and two
+    # records each (2026-09-02). The lazy quantifier and the optional group are what leave the suffix out
+    # of the named group.
     codePattern: '(?P<code>\d{6})(-\d{4})?|(?P<lettered>[A-Z]{2,4}[A-Z0-9-]*?\d{2,})(-\d{4})?'
     codeStrip: [COR, CVB]
     codeRewrite:
@@ -138,21 +135,17 @@ manufacturers:
     # vendor string means the same brand whichever store serves it, and the store split is a
     # fact about sources, not about who makes the product.
     #
-    # Guild Ball/Godtear/Epic Encounters (+ the "Local Legends" variant) are exactly the game
-    # lines the retired .NET tool's own vendorMap attributed to "Steamforged Games" (git show
-    # 1593ee1^:tools/WarHub.ProductCatalog.Tool/ProductCatalogApp.cs, ~line 1154).
+    # Guild Ball, Godtear and Epic Encounters (+ the "Local Legends" variant) are Steamforged's own
+    # game lines.
     #
-    # Iron Kingdoms and P3 Paints were EXCLUDED here until 2026-08-12, listed alongside the
-    # store's genuinely-licensed board-game/RPG tags (Dark Souls, Elden Ring, Monster Hunter,
-    # ...) on the grounds that the old tool never scraped them either. That was a
-    # misclassification: the licensed tags are third-party IP Steamforged only publishes,
-    # whereas Warmachine, Iron Kingdoms and Formula P3 are all brands Steamforged BOUGHT
-    # outright from Privateer Press in 2024 and now owns. The 2026-08 store split made the
-    # error visible -- warmachine.gg carries all three together as one in-house catalogue --
-    # so they are attributed here. Live probe 2026-08-12: 361 Warmachine, 222 P3 Paints, 25
-    # Iron Kingdoms, 1 app-subscriber variant. All 222 P3 skus match codePattern above (the
+    # Warmachine, Iron Kingdoms and Formula P3 are all brands Steamforged BOUGHT outright from
+    # Privateer Press in 2024 and now owns, and warmachine.gg carries all three together as one
+    # in-house catalogue, so they are attributed here. Live probe 2026-08-12: 361 Warmachine, 222 P3
+    # Paints, 25 Iron Kingdoms, 1 app-subscriber variant. All 222 P3 skus match codePattern above (the
     # range was re-coded to SF* after the acquisition), so they resolve like any other product.
-    # The licensed board-game/RPG tags remain excluded, unchanged.
+    #
+    # The store's genuinely-licensed board-game/RPG tags (Dark Souls, Elden Ring, Monster Hunter, ...)
+    # are NOT here: they are third-party IP that Steamforged only publishes.
     #
     # "Steamforged Games - Tradeshow" is deliberately NOT here despite naming the company: all
     # 4 products under it (both stores) are Baron of Dice accessories -- skus BOD001-BOD003,
@@ -171,19 +164,17 @@ manufacturers:
     codePattern: '(?P<num>[0-9]{9,12}(?:_(?:PDF|EBOOK))?)K?(-[0-9]{1,2})?|(?P<alpha>(?=[A-Z0-9-]*[A-Z])[A-Z0-9-]{5,}?)K?'
     # gamenerdz's house prefix on the maker's numeric codes (`WLG502412005`), 2 rows
     codeStrip: [WLG]
-    # Warlord-BLISTER / Warlord-WEB: tistaminis.com's brand-format tagging convention
-    # (same pattern as GW-Local/GW-Web/GW-OOP above) for Warlord Games stock. Discovered
-    # on a full 100-page live enumeration of tistaminis.com/products.json 2026-07-13
-    # (Plan 5 Task 1); "Warlord-BLISTER" alone was 77 products in a 1,500-product sample
-    # -- by far the largest unmapped tracked-brand vendor string found. Confirmed by
-    # product sample: titles/skus are Warlord Games lines (Hail Caesar sku WGH-IR-22,
-    # Bolt Action sku WGB-RI-130).
+    # Warlord-BLISTER / Warlord-WEB: tistaminis.com's brand-format tagging convention (same pattern as
+    # GW-Local/GW-Web/GW-OOP above) for Warlord Games stock, found by paging through all of
+    # tistaminis.com/products.json on 2026-07-13; "Warlord-BLISTER" alone was 77 products in a
+    # 1,500-product sample. Confirmed by product sample: titles/skus are Warlord Games lines (Hail Caesar
+    # sku WGH-IR-22, Bolt Action sku WGB-RI-130).
     #
     # THE OTHER EIGHT STRINGS WERE MEASURED OFF THE STORE ITSELF, 2026-09-01, by paging
-    # store.warlordgames.com/products.json (5,892 products, 44 distinct vendor strings). A vendor
-    # this file does not know is not a product filed elsewhere -- `shopify.py` counts it
-    # `skipped_unknown_vendor` and DROPS THE ROW -- so every string below was 100% absent from the
-    # live evidence while the products themselves sat in the catalog off the frozen legacy import.
+    # store.warlordgames.com/products.json (5,892 products, 44 distinct vendor strings). A row whose
+    # vendor this file does not know is NOT STORED: `warhub acquire` counts it as
+    # `skipped_unknown_vendor` and goes on. So every string below was 100% absent from the
+    # live evidence while the products themselves stood in the catalog off the frozen legacy import.
     #
     # `Warlord Games - web exclusive` (107), `Warlord Games Ltd` (2) -- the store's own label
     # variants. Nothing to decide; they were simply unlisted.
@@ -217,17 +208,17 @@ manufacturers:
     # giveusyourmoneypleasethankyou-wyrd.com (own Shopify store, probed 2026-07-13) uses these 5
     # vendor tag variants across its ~707 products (518 "Wyrd Miniatures - Online Store", 185
     # "Wyrd", 2 "Wyrd Games", 1 "Wyrd Miniatures", 1 "WYRD - PROMO") -- all the same company's
-    # own catalog, no other vendor observed. See task-6-report.md.
+    # own catalog, no other vendor observed.
     vendorNames: [Wyrd Games, Wyrd Miniatures, Wyrd, 'Wyrd Miniatures - Online Store', 'WYRD - PROMO']
   # --- Brands Warlord Games RESELLS on its own webstore -------------------------------------------
   #
   # WHY THEY ARE HERE AND NOT UNDER `warlord-games`. store.warlordgames.com is a shop as well as a
   # manufacturer's site, and 1,012 of its 5,892 products are somebody else's -- measured 2026-09-01
-  # off its own `products.json`. Every one of those products is ALREADY IN THIS CATALOG, filed
+  # off its own `products.json`. Every one of those products was ALREADY IN THIS CATALOG, filed
   # under `warlord-games`, because the frozen legacy import took the manufacturer from the path it
   # scraped (`warlord-games/<game>/<faction>/<slug>`) and had no other answer available. Naming the
   # vendor here does not add a product; it moves one that is already published to the company that
-  # made it, through `SourceDescriptor.manufacturerIsShelf`.
+  # made it (`manufacturerIsShelf` in the import's source file, sources/legacy-catalog.yaml).
   #
   # NONE OF THESE IMPLIES A HARVEST. A manufacturer entry is an identity, not a source: `reaper`
   # has stood here for months with its products arriving from one retailer. What an entry buys is
@@ -707,14 +698,13 @@ manufacturers:
   # docs/research/2026-07-23-paint-manufacturer-harvest-design.md) ---
   - slug: vallejo
     name: Vallejo
-    # `\d{5}` AND `VAL` STRIPPED, ADDED 2026-08-27, because the dotted form alone matched NOTHING
-    # that reaches the product catalog. Vallejo prints its codes as `70.886`, but no source in this
-    # repo writes them that way: `ret-goblingaming` says `VAL70886` (1,201 rows) or bare `70886`
-    # (10), and `mfr-vallejo` -- which is `catalog: paints` and never reaches this resolver anyway
-    # -- says `71282`. Measured before this change: 0 of 2,295 vallejo product observations
-    # normalized to a code, so every one of the 2,270 published Vallejo products was a slug of some
-    # shop's title. That is what fused `vallejo/green-grey-18ml-model-colour` -- two DIFFERENT
-    # paints, 70886 and 70971, that one retailer happens to name identically.
+    # FIVE DIGITS, AND `VAL` STRIPPED, because the dotted form alone matches NOTHING that reaches the
+    # product catalog. Vallejo prints its codes as `70.886`, but no source here writes them that way:
+    # `ret-goblingaming` says `VAL70886` (1,201 rows) or bare `70886` (10), and `mfr-vallejo` says
+    # `71282`. Measured 2026-08-27: with the dotted form alone 0 of 2,295 Vallejo rows had a code, so
+    # every one of the 2,270 published Vallejo products was a slug of some shop's title. That is what
+    # fused `vallejo/green-grey-18ml-model-colour` -- two DIFFERENT paints, 70886 and 70971, that one
+    # retailer happens to name identically.
     #
     # `\d{5}` cannot swallow a shop's house number here: `ret-radaddel` numbers its Vallejo listings
     # 6 digits (1,084 of 1,084 measured), so they stay uncoded, which is correct -- they are
@@ -728,39 +718,28 @@ manufacturers:
         replace: '70\1'
         reason: shops drop the 70 of the oldest range (`VAL510` gloss varnish is 70.510, `VAL326` Russian tank crew II is 70.326), 7 rows
     codeStrip: [VAL-, VAL]
-    # GS1 prefix verified by the paint tool's EanComputer (computed Vallejo EANs are
-    # 8429551 + code digits + check digit).
+    # A Vallejo barcode is 8429551 + the five digits of the code + the check digit.
     gs1Prefixes: ['8429551']
     vendorNames: [Vallejo, Acrylicos Vallejo, Vallejo Colors, AV]
   - slug: ak-interactive
     name: AK Interactive
-    # WIDENED 2026-08-26 BY PREFIX, and that distinction is the whole point. The old pattern
-    # `(AK|RC|ABT)\s?\d{2,5}[A-Z]?(-[A-Z0-9]+)?` codes 1,094 of this source's 1,253 observations.
-    # The 159 it misses are not a ragged edge: they are whole product FAMILIES whose article
-    # numbers carry a longer letter prefix -- AKABT (69 rows, the Abteilung 502 oils), AKAD (48,
-    # Artistic Dense acrylics), ABTP (15) and ABTPF (3, pigments), AKG (14, gouaches), AKPACK (4,
-    # signature bundles). Every family fails 100%, singles and sets alike. 32 of those rows reach
-    # the product catalog through `crossoverToProducts` and the resolver's identity floor then
-    # refuses them -- ak-interactive.com publishes no barcode anywhere, so a row whose sku will not
-    # normalize has no addressable identity at all and would publish under a slug of the shop's
-    # title. They are conflicts.yaml's `paint-set-without-identity` and
-    # `hobby-auxiliary-without-identity` rows, including the AKABT111/112/113 thinners.
+    # THE LETTER PREFIXES ARE WHOLE PRODUCT FAMILIES. With `AK`, `RC` and `ABT` alone 1,094 of the
+    # 1,253 rows of AK's own site have a code, and 153 of the 159 others are families whose article numbers
+    # carry a longer prefix -- AKABT (69 rows, the Abteilung 502 oils), AKAD (48, Artistic Dense acrylics),
+    # ABTP (15) and ABTPF (3, pigments), AKG (14, gouaches), AKPACK (4, signature bundles).
+    # ak-interactive.com publishes no barcode anywhere, so a row whose sku is no code has no addressable
+    # identity at all: 32 of those rows are picked by `crossoverToProducts` and would be refused as
+    # conflicts.yaml's `paint-set-without-identity` and `hobby-auxiliary-without-identity`, the
+    # AKABT111/112/113 thinners among them.
     #
-    # THE SOURCE DESCRIPTOR SAYS THIS CANNOT BE FIXED THIS WAY, and it is right about one shape of
-    # widening and wrong about the other. `mfr-ak-interactive.yaml` says "a pattern loose enough to
-    # swallow the item numbers would code the range strings too". Measured over the committed
+    # WIDEN BY PREFIX, NEVER BY WHAT FOLLOWS THE DIGITS. Measured 2026-08-26 over the committed
     # evidence, both shapes:
     #
     #   loosen the TRAILING letters  `(AK|RC|ABT)\s?\d{1,5}[A-Z]*...`
-    #       codes 1,099 of 1,253 -- and codes 4 of the 5 range strings, because after
-    #       space-stripping `AK 3G RANGE AFV` is `AK` + `3` + `GRANGEAFV`. The warning holds.
-    #   extend the PREFIX (this change)
-    #       codes 1,247 of 1,253 -- and codes 0 of the 5 range strings, because `AK3GRANGEAFV`
-    #       still has letters after its digit run and `RANGEAKAD` has no digit run at all.
-    #
-    # The five freehand range strings were left refused on that basis until 2026-08-27, when the
-    # maker's own product pages showed them to be boxed products with skus -- see the RANGE
-    # alternative below. They are still the only SKUs in the whole 1,253-row file with a space.
+    #       codes 1,099 of 1,253 -- and reads the range set `AK 3G RANGE AFV`, whose spaces are
+    #       taken out first, as `AK` + `3` + `GRANGEAFV`.
+    #   list the PREFIXES (as here)
+    #       codes 1,247 of 1,253.
     #
     # ENUMERATED RATHER THAN `AK[A-Z]*`, which measures identically (1,247 of 1,253) but would code
     # any future letter salad this source ships.
@@ -772,22 +751,15 @@ manufacturers:
     # The prefixes after `AKG` are read from the shops: `AKM`/`AKMQ` playmarkers and quick markers,
     # `AKB` brushes, `AKBIT` drill bits, `AKMAGNET` magnets, `AKORG` organisers, `AKFA-` Fine Art
     # airbrushes, `RCM`/`RCS` Real Colors markers and sprays.
-    # THE `RANGE` ALTERNATIVE, ADDED 2026-08-27, REVERSES A REFUSAL THIS FILE ARGUED FOR. Five AK
-    # skus contain a space and were left uncoded on the grounds that they are "shop range pages,
-    # not product identities". ak-interactive.com says otherwise: /product/3gen-afv-full-range/
-    # publishes `SKU: AK 3G RANGE AFV`, price 220,00 EUR, "80 colors in total", 8kg, shipped in one
-    # 50x35x33cm box. That is a boxed product with the maker's own article number, and the identity
-    # floor exists to stop a record being named after a shop's TITLE -- which a maker's sku is not.
     #
-    # `normalize_code` strips spaces before matching, so the sku becomes `AK3GRANGEAFV` and the id
-    # becomes `ak-interactive/AK3GRANGEAFV`: stable across a retitle, which is the whole point.
-    # IT ENUMERATES THE TWO RANGE FAMILIES ON PURPOSE, against this file's own "KINDS, NOT MEMBERS"
-    # rule, because the kind-level version is demonstrably unsafe: `[A-Z0-9]*RANGE[A-Z0-9]*` also
-    # matches a shop TITLE -- "3GEN AFV Series Full Range" space-strips to `3GENAFVSERIESFULLRANGE`
-    # and would become a product code. That is precisely the failure the identity floor exists to
-    # prevent, so the looser form trades the bug it fixes for the bug it was guarding against.
-    # `test_ak_interactive_codes_its_letter_prefixed_families_but_not_the_range_pages` pins both
-    # halves: the five skus code to themselves, and two title-shaped strings still refuse.
+    # THE FIVE RANGE SETS HAVE A SKU IN WORDS, the only ones of the 1,253 with a space, and it is the
+    # maker's own article number and not a shop's title: /product/3gen-afv-full-range/
+    # publishes `SKU: AK 3G RANGE AFV`, price 220,00 EUR, "80 colors in total", 8kg, shipped in one
+    # 50x35x33cm box (2026-08-27). Without its spaces it is the code, so the id is
+    # `ak-interactive/AK3GRANGEAFV` and stays when the title changes.
+    # THE PATTERN NAMES THE TWO FAMILIES OF THEM ON PURPOSE: `[A-Z0-9]*RANGE[A-Z0-9]*` also
+    # matches a shop TITLE -- "3GEN AFV Series Full Range" without its spaces is
+    # `3GENAFVSERIESFULLRANGE` and would become a product code.
     codePattern: '(AKABT|AKAD|AKPACK|AKG|AKMAGNET|AKMQ|AKM|AKBIT|AKB|AKORG|AK|ABTPF|ABTP|ABT|RC[MS]?)\s?\d{1,6}[A-Z]?(-[A-Z0-9]+)?|AKFA-\d{3}[A-Z]{0,2}|AK3GRANGE[A-Z]+|RANGEAKAD'
     codeRewrite:
       - match: '(AK[A-Z]*\d+)(?:\+AC\d+)?-SINGLE'
@@ -804,31 +776,20 @@ manufacturers:
     vendorNames: [Andrea Miniatures, Andrea Color]
   - slug: army-painter
     name: The Army Painter
-    # BNDL added 2026-08-05 for the boxed sets crossing into the product catalog
-    # (mfr-armypainter.yaml crossoverToProducts): thearmypainter.com numbers its bundles
-    # BNDL212/224/230, outside the range prefixes. Codes 48 of the 49 selected sets. The last
-    # uncoded row is 75005 "D&D Undead Paint Set"; left as a name slug rather than widening
-    # further to chase one row.
+    # BNDL numbers thearmypainter.com's bundles (BNDL212/224/230), outside the range prefixes; they are
+    # the boxed sets that cross into the product catalog (mfr-armypainter.yaml crossoverToProducts).
+    # Codes 48 of the 49 selected sets (2026-08-05). The last uncoded row is 75005 "D&D Undead Paint Set";
+    # left as a name slug rather than widening further to chase one row.
     #
-    # TL/BR ADDED 2026-08-26, REVERSING THE NOTE THAT STOOD HERE. It said "TL/BR were considered
-    # and rejected -- they are the BRUSH set prefixes, which that block vetoes anyway, and adding
-    # them measures 52 of 56 rather than the 55 an earlier estimate claimed." Both halves are about
-    # the CROSSOVER SELECTION -- which of this paint source's rows get pulled into the product
-    # catalog as boxed sets -- and that is a different code path from `Taxonomy.normalize_code`.
-    # TL and BR rows reach the product catalog anyway, from `legacy-catalog` and from retailers who
-    # stock Army Painter tools and brushes, and for those the pattern decides whether the record
-    # gets a product code or a slug of somebody's shop title.
-    #
-    # Measured 2026-08-26 over the resolved catalog: 47 published ids are replaced by 46, every one
-    # of them under army-painter, and the swap is name-slug -> article number
-    # (`army-painter/hobby-knife` -> `army-painter/TL5034`, `army-painter/basecoating-brush` ->
-    # `army-painter/BR7003`). 47 for 46 because two slugs that were separate records collapse onto
-    # one code. No conflict count moves -- this fixes identity, not disagreement -- and
-    # `report --ean-guard` reports 0 lost, every barcode following its record to the coded id.
+    # TL AND BR ARE THE TOOLS AND BRUSHES. Their rows reach the product catalog from `legacy-catalog`
+    # and from retailers who stock them, and the pattern decides whether the record gets a product code or
+    # a slug of somebody's shop title: `army-painter/TL5034` or `army-painter/hobby-knife`,
+    # `army-painter/BR7003` or `army-painter/basecoating-brush` (46 records, measured 2026-08-26). Two
+    # slugs that were separate records are one by their code.
     #
     # `(-[A-Z0-9]+)?` is deliberately NOT appended to this alternative, unlike ak-interactive's:
-    # measured both ways, it changes nothing here (same 47/46), and leaving it off keeps a
-    # retailer's variant suffix out of Army Painter's article numbers.
+    # measured both ways, it changes nothing here, and leaving it off keeps a retailer's variant suffix out
+    # of Army Painter's article numbers.
     #
     # `AP` BEFORE THE CODE IS THE SHOPS' PREFIX for the brand (Goblin Gaming's `APWP8114` is
     # `WP8114`); 152 records had no code for it on 2026-12-23, two of them beside the coded record
@@ -851,10 +812,9 @@ manufacturers:
     vendorNames: [The Army Painter, 'The Army Painter (B2C)', Army Painter]
   - slug: monument-hobbies
     name: Monument Hobbies
-    # Widened 2026-08-05 for the boxed sets crossing into the product catalog
-    # (mfr-monument.yaml crossoverToProducts): the old 'MPA-[A-Z0-9]+' matched no set at all
-    # (0 of 21) because it cannot cross the SECOND hyphen in MPA-SET-ACON, and the store also
-    # ships AMP- (AMP Colors) and MEA- prefixes. Codes 21 of 21 sets.
+    # A boxed set has a SECOND hyphen (MPA-SET-ACON), so what follows the prefix may hold hyphens; the
+    # sets cross into the product catalog (mfr-monument.yaml crossoverToProducts) and all 21 have a
+    # code (2026-08-05). The store also ships AMP- (AMP Colors) and MEA- prefixes.
     #
     # `MPAM`, `MPAP` and `MPAR` are its mediums, its airbrush and brush-on primers, and its spray cans
     # (its own shop, 19 products on 2026-12-23).
@@ -904,15 +864,10 @@ manufacturers:
     vendorNames: [Trans Atlantis Games, Two Thin Coats]
   - slug: green-stuff-world
     name: Green Stuff World
-    # mpn paint numbers off product-page microdata (3220 Wonka Violet etc.). Widened 3,4 -> 3,5
-    # on 2026-08-05 so the boxed sets crossing into the product catalog
-    # (mfr-greenstuffworld.yaml crossoverToProducts) are addressable by code rather than by a
-    # slug of the store title: 5-digit mpns code 69 of 69 sets, and across ALL 477 committed GSW
-    # observations the widened pattern yields 477 DISTINCT codes with zero collisions. Only 2
-    # non-set rows change code-ness (11947 "Maxx Darth Black Paint 17 ml", 12020 "Maxx Darth
-    # Paint 60 ml"), and neither reaches the paint bridge through this file: gen_paint_harvest.py
-    # never loads the taxonomy -- its Catalog.by_code is built from data/paints/brands/*.yaml
-    # productCode values -- so the paint catalog is untouched by this widening.
+    # mpn numbers off product-page microdata: a paint has three or four digits (3220 Wonka Violet), a
+    # boxed set five. The sets cross into the product catalog (mfr-greenstuffworld.yaml
+    # crossoverToProducts), and all 69 have a code; over ALL 477 committed GSW observations the pattern
+    # yields 477 DISTINCT codes with zero collisions (2026-08-05).
     codePattern: '\d{3,5}'
     # Three GS1 prefixes observed across the full 477-product snapshot 2026-07-24:
     # 8435646 (241), 8436574 (217), 8436554 (19 -- the Chameleon line + 1 fluor).

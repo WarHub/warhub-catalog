@@ -1,0 +1,18 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+name: AK Real Color
+maker: ak-interactive
+arcturus: AKRC
+ranges:
+  Real Colors - AFV: {type: Standard, volumeMl: 10, container: jar}
+  Real Colors - Civil (Dropper): {type: Standard, volumeMl: 10, container: jar}
+  Real Colors - Military (Dropper): {type: Standard, volumeMl: 10, container: jar}
+  Real Colors - Standard: {type: Standard, volumeMl: 10, container: jar}
+  Real Colors - Standard (Dropper): {type: Standard, volumeMl: 10, container: jar}
+  Real Colors - Varnish: {type: Varnish, volumeMl: 10, container: jar}
+  Real Colors - Air: {type: Air, volumeMl: 10, container: jar}
+harvest:
+  barcodes:
+    ofProducts: true
+    begin: '843(?:5568|6535|6564)'
+    article: 'AKI-(RC\d+)'
+    storesOf: ak-interactive

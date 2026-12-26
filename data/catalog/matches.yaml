@@ -1,17 +1,15 @@
-# Hand-maintained: forced entity joins/aliases/lineage the deterministic resolver (resolve/join.py)
-# cannot infer on its own. `joins` maps one observation key (source_id:key) belonging to the
-# entity being folded in -> the surviving entity id it should merge into; `aliases` maps a
-# retired entity id -> its surviving replacement id; `supersessions` LINKS two entities that both
-# keep their own record. See resolve/join.py's docstring and data/review/join-proposals.yaml's
-# header for the promotion procedure. After editing, re-run `warhub-data resolve`, then
-# `warhub-data categorize` (README, pipeline step 2), then `warhub-data report --ean-guard`.
+# What people decided about which rows are one product, where the rows do not say it themselves.
+# Read by `warhub products`. A row is named by its key, `<source id>:<key>`, and a product by its id,
+# `<maker>/<code>`, or `<maker>/<name>` where it has no code. `joins` maps the key of a row to the id
+# of the product it belongs to; `supersessions` LINKS two products that both keep their own record;
+# the comment over each other part says what that one is. After editing, run `warhub products`, then
+# `warhub check`, which also says whether a published barcode is gone.
 # Which map a symptom calls for, and each one's evidence bar: docs/adjudication.md.
 #
-# Note: the "surviving" id on the right of a JOIN isn't always the entity that was named as the
-# join's target when promoted from join-proposals.yaml -- resolve/join.py's own anchor-priority
-# rule (curated > manufacturer > retailer > archive > barcode-db) decides which side's id actually
-# survives once the two groups merge, so a few entries below point at the OTHER side's id (the
-# one carrying the higher-priority evidence) to avoid a spurious unresolved-forced-join conflict.
+# Note: a JOIN names the id that the joined record HAS IN THE END. That is the first code among its
+# rows, the most believed source first (curated, manufacturer, retailer, archive, barcode-db), so a
+# few entries below point at the OTHER side's id, the one with the higher-priority evidence. An entry
+# whose row ends elsewhere is reported in data/review/conflicts.yaml as `unresolved-forced-join`.
 # `supersessions` has no such quirk: nothing merges, so both ids are exactly as written and the
 # direction is the real one (retired -> current).
 #
@@ -21,8 +19,8 @@
 #   * `supersessions` -- the two sides are one product across TWO product codes (a re-code, a
 #     repackaging, a new edition of the same box). Folding those destroys a real product code and
 #     usually a real barcode, and people own the old box for decades: both records are kept and
-#     linked instead. resolve/join.py additionally BARS the union-find from re-merging a declared
-#     pair through a shared barcode (every GW pair below is bridged by a retailer still listing the
+#     linked instead. A declared pair is also KEPT APART where a shared barcode would merge it
+#     again (every GW pair below is bridged by a retailer still listing the
 #     retired code while carrying the current barcode).
 # Do NOT link a pair whose CONTENTS differ -- a material change (metal -> resin), a roster/content
 # change, an edition-content change, or a premium/limited-variant line make them DISTINCT products
@@ -315,11 +313,11 @@ joins:
   'arc-wargameportal:/products/chaos-warriors': games-workshop/99120201131
   # --- `ambiguous-join` SETTLED FROM THE SHOP'S OWN BARCODE (8 rows, 2026-08-27) ---------------
   # Each is a `ret-radaddel` listing with no product code and no barcode IN THE LEDGER, whose name
-  # matches two coded entities -- so `resolve/join.py` refuses to pick and the row founds an entity
-  # named after the German shop title. The earlier note said these clear themselves once the
-  # nightly's `shopify` detail-fetch budget reaches the handle. It has not yet, but the shop already
-  # publishes the answer: radaddel.de is a Shopify store and `/products/<handle>.json` carries the
-  # variant barcode. Read 2026-08-27, one request per handle:
+  # matches two coded entities -- so neither is picked, and the row would found a product named
+  # after the German shop title. The nightly acquisition reads the listings' own pages a few at a
+  # time and had not come to these, but the shop already publishes the answer: radaddel.de is a
+  # Shopify store and `/products/<handle>.json` carries the variant barcode. Read 2026-08-27, one
+  # request per handle:
   #
   #   speedpaint-most-wanted-set-2-0        5713799806009
   #   chaos-space-marines-raptors-1         5011921273355
@@ -332,7 +330,7 @@ joins:
   #
   # Every one of those is already a published product's confirmed primary here, so the join states
   # only WHICH entity the listing belongs to -- no barcode is invented, and the value will arrive in
-  # the ledger on its own when the budget reaches the handle, at which point these become no-ops.
+  # the ledger on its own when the handle's page is read, at which point these become no-ops.
   #
   # SEVEN LAND ON A NAME CANDIDATE. THE EIGHTH REFUTES THE NAME, which is the reason not to settle
   # this family by picking between the candidates: `ogor-mawtribes-butcher` scans as 5011921266906,
@@ -346,24 +344,23 @@ joins:
   'ret-radaddel:warriors-of-chaos-chaos-warriors': games-workshop/99122701018
   'ret-radaddel:/star-wars-legion-at-st-walker': atomic-mass-games/SWQ10
   'ret-radaddel:/star-wars-legion-range-troopers': atomic-mass-games/SWQ89
-  # WARLORD'S "-copy" PAGES ARE NOT DUPLICATES (corrected 2026-09-02). Two of them used to be
-  # joined here as CMS duplicates of the page they were copied from. Measured: 4 of the store's 7
-  # `-copy` pages carry a DIFFERENT sku from their base page and are the plain product -- the base
-  # page is the web-only "with special miniature" bundle. `germania-hail-caesar-supplement-copy`
-  # (WGH-006) and `hail-caesar-age-of-bronze-supplement-copy` (101010002) are therefore declared
-  # under `bundles` below, as the component of 109910007 and 109910010 respectively.
+  # WARLORD'S "-copy" PAGES ARE NOT DUPLICATES of the page they were copied from. Measured
+  # 2026-09-02: 4 of the store's 7 `-copy` pages carry a DIFFERENT sku from their base page and are
+  # the plain product -- the base page is the web-only "with special miniature" bundle.
+  # `germania-hail-caesar-supplement-copy` (WGH-006) and
+  # `hail-caesar-age-of-bronze-supplement-copy` (101010002) are therefore declared under `bundles`
+  # below, as the component of 109910007 and 109910010 respectively.
   'mfr-warlord-store:hail-caesar-rulebook-spanish-language-richard-i-the-lionheart-special-figure': warlord-games/101010004SP
   # --- `ambiguous-join` adjudications, 2026-08-26 ------------------------------------------------
   # Each of these is a listing with no product code and no barcode whose name slug matches two or
-  # more coded entities under one manufacturer, so `resolve/join.py`'s name-join pass refuses to
-  # pick and the row founds an entity named after the shop's own title. The four below are the ones
-  # some OTHER field of the SAME listing decides. The eight that nothing decides are left as
-  # conflicts on purpose, with their reasons recorded under `ambiguous-join, DELIBERATELY LEFT`
-  # at the end of this file -- guessing one would publish a price and a stock level against the
-  # wrong box.
+  # more coded entities under one manufacturer, so none is picked, and the row would found a
+  # product named after the shop's own title. The four below are the ones some OTHER field of the
+  # SAME listing decides. The eight that nothing decides are left as conflicts on purpose, with
+  # their reasons recorded under `ambiguous-join, DELIBERATELY LEFT` at the end of this file --
+  # guessing one would publish a price and a stock level against the wrong box.
   #
-  # This store's own sku IS the product code, with a store suffix `normalize_code` does not strip
-  # (it strips `-EN` only). `60220599003` is a real published GW code, and the listing's
+  # This store's own sku IS the product code, with a store suffix that is not taken off by itself
+  # (`-EN` and `-DING` are). `60220599003` is a real published GW code, and the listing's
   # `hints.tags` independently carry the bare string "OLD". The competing candidate `60050599005`
   # is the one the NAME matches -- a name is marketing text and a code is an identifier, and this
   # store publishes exactly one Orlock Gang Tactics Cards page, so there is no second listing the
@@ -394,26 +391,28 @@ joins:
   # picture is GW's of 60030209015, and it lists the edition before that as `PREVIOUS VERSION`.
   'arc-tistaminis:/products/battletome-gloomspite-gitz-pre-order': games-workshop/60030209015
   'ret-tistaminis:battletome-gloomspite-gitz-pre-order': games-workshop/60030209015
-# `{observation key: correct manufacturer slug}` -- see Matches.reassignManufacturer in
-# resolve/join.py for what this is and what the bar for an entry is.
+# `{key of a row: correct manufacturer slug}`, for a row whose source has the wrong maker. Done
+# before all else: the row is grouped, named and published as that maker's. The bar for an entry is
+# that the item's own manufacturer, or its GS1 company prefix, says otherwise, and the entry says
+# which.
 #
-# ALL THIRTEEN ENTRIES ARE ONE DEFECT, MEASURED 2026-08-26. A wargame store's catalogue filed
-# somebody else's hobby accessory under the store's own brand, and the catalog believed it. Every
-# one of them raised BOTH a `cross-manufacturer-ean` and an `ean-shared` conflict, because the real
-# manufacturer's own entity for the same item already existed and already held the same barcode.
+# THIRTEEN OF THE ENTRIES ARE ONE DEFECT, MEASURED 2026-08-26 (AK Interactive and Army Painter
+# below). A wargame store's catalogue filed somebody else's hobby accessory under the store's own
+# brand, and the catalog believed it. Every one of them raised BOTH a `cross-manufacturer-ean` and
+# an `ean-shared` conflict, because the real manufacturer's own entity for the same item already
+# existed and already held the same barcode.
 #
 # THE EVIDENCE IS THE GS1 COMPANY PREFIX PLUS THE ITEM'S OWN MANUFACTURER, and both are in this
 # repo. Over the published catalog, primary barcodes only: prefix 5713799 holds 657 products, 649
 # army-painter and 8 warlord-games; prefix 8435568 holds 907, 902 ak-interactive and 5
-# warlord-games. The minorities are exactly the ids below. Warlord's own ranges (5060917, 584
+# warlord-games. The minorities are exactly those thirteen. Warlord's own ranges (5060917, 584
 # products) are 100% clean in the other direction, so this is not Warlord sharing a prefix.
 # And Warlord's OWN STORE sells these same items and attributes every one of them to Army Painter
 # or AK Interactive in its Shopify `vendor` field (`mfr-warlord-store:sculpting-tools`,
 # `:miniature-model-magnets`, `:warpaints-fanatic-world-war-ii-*-paint-set`, ...).
 #
-# WHERE THE WRONG ANSWER CAME FROM. Eleven are `legacy-catalog`, whose manufacturer IS the path the
-# old .NET pipeline filed the record under -- `migrate/legacy.py` builds the observation key prefix
-# and the `manufacturer` field from the same `manufacturerSlug` string, so a record under
+# WHERE THE WRONG ANSWER CAME FROM. Eleven are `legacy-catalog`, the import of the old catalog,
+# whose manufacturer IS the path the record was filed under: a record under
 # `warlord-games/bolt-action/general/` is attributed to Warlord by construction, with nothing
 # anywhere in the row claiming Warlord made it. Three are `ret-tistaminis`, whose Shopify `vendor`
 # on the Army Painter WWII paint sets literally reads "Warlord Games"; this was predicted three
@@ -491,10 +490,10 @@ reassignManufacturer:
   # range, and the barcodes are `59076525xxxxx` -- GS1 prefix 590, Poland. That is the bar this
   # list sets, met three ways.
   #
-  # WHY A HAND LIST AND NOT A RULE. `SourceDescriptor.manufacturerIsShelf` fixes this shape
-  # automatically where the two sources name the SAME URL, which is how the 781 Army Painter and
-  # AK Interactive rows on Warlord's own store were corrected. A third-party retailer has its own
-  # URLs, so nothing links its row to the page that knows the vendor. Measured over the whole
+  # WHY A HAND LIST AND NOT A RULE. `manufacturerIsShelf` in sources/legacy-catalog.yaml fixes this
+  # shape automatically where the two sources name the SAME URL, which is how the 781 Army Painter
+  # and AK Interactive rows on Warlord's own store were corrected. A third-party retailer has its
+  # own URLs, so nothing links its row to the page that knows the vendor. Measured over the whole
   # catalog after the Warlord vendor mapping: these 18 are the ONLY products left carrying one
   # product code under two manufacturers, so the list is complete and stays short.
   'ret-tistaminis:bolt-action-pre-painted-wwii-normandy-coach-house-with': micro-art-studio  # H00161 Coach House with Chicken Coop
@@ -523,7 +522,9 @@ reassignManufacturer:
   'ret-gamenerdz:/malifaux-downtown-building-color-edition': plast-craft-games  # PCGMF018 Downtown Building
   'ret-gamenerdz:/malifaux-the-tower-colored': plast-craft-games  # PCGMF019 The Tower
 
-# `{observation key: [barcodes to disbelieve]}` -- see Matches.rejectEans in resolve/join.py.
+# `{key of a row: [barcodes to disbelieve]}`. Everything else the row says stands. The bar: the
+# item's own manufacturer gives it another barcode, or the number is another product's, by its
+# prefix or by its place among the maker's numbers. That two sources disagree is not enough.
 rejectEans:
   # Elrik's Hobbies gives two paints one barcode five times. Secret Weapon's barcodes count up with the paint's
   # number, one by one (A036 ...49537, A038 ...49539; A049 ...49550, A051 ...49552), so each belongs to the
@@ -586,12 +587,12 @@ rejectEans:
   'ret-tistaminis:reaper-miniatures-ryelle-rainheather-elf-bard-alternate-sculpt': ['762486071355']
   #
   # --- WHAT THE `multi-code-entity` REPORT FOUND (2026-09-02) ---------------------------------
-  # resolve/join.py started reporting records that hold two of the maker's own codes; 56 rows,
-  # every one read against the ledger and the web the same day. Thirty are one cause -- Warlord's
-  # web bundle sharing the book's ISBN -- and are declared under `bundles`; seven are one product
-  # under two codes and are declared under `codeAliases`. The rest are these, each meeting this
-  # list's bar: the maker's own assignment, the ISBN registry, or the arithmetic of a barcode
-  # block the maker allocates in sequence.
+  # A record that holds two of the maker's own codes is reported in data/review/conflicts.yaml.
+  # There were 56, every one read against the ledger and the web the same day. Thirty are one cause
+  # -- Warlord's web bundle sharing the book's ISBN -- and are declared under `bundles`; seven are
+  # one product under two codes and are declared under `codeAliases`. The rest are these, each
+  # meeting this list's bar: the maker's own assignment, the ISBN registry, or the arithmetic of a
+  # barcode block the maker allocates in sequence.
   #
   # A DIGITAL EDITION CARRYING THE PRINT ISBN. The registry names the print edition (Osprey's
   # 9781472836670 is the printed Korea supplement; the Korea ebook is 9781472836656), Warlord's
@@ -669,7 +670,7 @@ rejectEans:
 
   # --- FIVE VALUES THE WEB DISPROVED (2026-08-27) ----------------------------------------------
   # Each is DECLARED in data/catalog/withdrawn-eans.yaml, which carries the evidence per row and is
-  # what lets `report --ean-guard` accept the removal instead of calling it a loss. Four are
+  # what lets the barcode guard accept the removal instead of calling it a loss. Four are
   # reseller-minted Walmart GTINs `legacy-catalog` hung on Atomic Mass products -- three of them
   # provably the barcode of a DIFFERENT, older product (CP02, SWL51, SWL53) -- against primaries
   # that Asmodee UK, Atomic Mass's own trade arm, confirms. The fifth is the thirteenth row of the
@@ -713,11 +714,10 @@ rejectEans:
   # into ordinary code-anchored records, and left exactly eight entities holding two unrelated
   # codes. Five are a wrong barcode; two are a wrong code (see reassignCodes); one is below.
   #
-  # VALLEJO PROVES ITSELF. The taxonomy already records that a Vallejo EAN is `8429551` + the
-  # 5-digit code + a check digit -- the paint tool computes them that way. Measured over every
-  # Vallejo observation carrying both: 1,050 of 1,056 obey it. Of the six that do not, two are
-  # books with real ISBNs, one is a malformed value that collides with nothing, and these three
-  # are a barcode that encodes a DIFFERENT Vallejo code -- which is what fused them.
+  # VALLEJO PROVES ITSELF. A Vallejo EAN is `8429551` + the 5-digit code + a check digit. Measured
+  # over every Vallejo observation carrying both: 1,050 of 1,056 obey it. Of the six that do not,
+  # two are books with real ISBNs, one is a malformed value that collides with nothing, and these
+  # three are a barcode that encodes a DIFFERENT Vallejo code -- which is what fused them.
   'ret-goblingaming:model-air-grey-violet': ['8429551712590']                     # encodes 71259, row is 71128
   'ret-goblingaming:vallejo-weathering-effects-40ml-black-splash-mud': ['8429551738088']   # encodes 73808, row is 73806
   'ret-goblingaming:vallejo-weathering-effects-40ml-light-brown-splash-mud': ['8429551738057'] # encodes 73805, row is 73804
@@ -797,9 +797,9 @@ rejectEans:
   # --- THE SAME DEFECT OUTSIDE `ean-mismatch` (8 rows, 2026-08-27) -----------------------------
   # A fused entity only raises `ean-mismatch` when the members end up disagreeing about the
   # barcode; where the wrong barcode is the only one on the record it fuses just as silently and
-  # reports nothing. `test_no_new_entity_fuses_two_products_the_maker_itself_tells_apart` finds
-  # both, and these eight were invisible until it did. Same bar as above: the maker separates the
-  # two codes cleanly, and the row's own NAME matches the maker's name for the row's code.
+  # reports nothing. These eight were found by asking of every record whether the maker itself tells
+  # two of its codes apart. Same bar as above: the maker separates the two codes cleanly, and the
+  # row's own NAME matches the maker's name for the row's code.
   #   'Black Powder Napoleonic Wars 1789-1815 Napoleonic Portuguese Line ' is coded WGN-PO-01 (the maker agrees) but carries
   #   5060572501348, which the maker gives to 402012009 'Puma\xa0Sd.Kfz 234/2 Armoured Car'.
   'arc-tistaminis:/products/black-powder-napoleonic-wars-1789-1815-napoleonic-portuguese-line-infantry-new': ['5060572501348']
@@ -826,10 +826,10 @@ rejectEans:
   'ret-tistaminis:black-powder-napoleonic-french-voltigeurs-skirmishing-new': ['5060200848272']
   # --- ONE BARCODE ON THE WRONG ROW, TWENTY TIMES OVER (35 rows, 2026-08-27) -------------------
   #
-  # `resolve/join.py` unions by (manufacturer, ean), so a single barcode written against the wrong
-  # product code does not just publish a wrong number -- it FUSES the two products into one record
-  # and the loser stops existing. 25 `ean-mismatch` entities held more than one product code that
-  # way, 76 codes in 25 records; `warlord-games/403205802` alone held nine.
+  # Rows of one maker with one barcode are one product, so a single barcode written against the
+  # wrong product code does not just publish a wrong number -- it FUSES the two products into one
+  # record and the loser stops existing. 25 `ean-mismatch` entities held more than one product code
+  # that way, 76 codes in 25 records; `warlord-games/403205802` alone held nine.
   #
   # HOW EACH ONE WAS DECIDED, and the first answer was wrong. The repo's standing rule is that a
   # barcode beats a SKU for identity (`supersession-stale-code` re-homing rests on it), so the
@@ -847,13 +847,13 @@ rejectEans:
   #     the NEXT ace's barcode, every name matching its own code at similarity 1.0.
   #
   # NOTHING IS DROPPED: every rejected value is the maker's own primary for the maker's own other
-  # code, so it publishes there instead of here. `report --ean-guard` reports 0 lost.
+  # code, so it publishes there instead of here.
   #
   # SIX CANDIDATE ROWS ARE DELIBERATELY NOT HERE -- the GW re-code pairs (Salamanders / Imperial
   # Fists Primaris Upgrades, Ministorum Priest with Vindictor, Master Lazarus) and Egyptian
   # Archers, where BOTH codes carry the same product name, so the name cannot discriminate and the
-  # row is the ordinary "retailer lists the old code with the current barcode" shape. Those want a
-  # verified supersession, not a rejection; see the `ean-mismatch, DELIBERATELY LEFT` note.
+  # row is the ordinary "retailer lists the old code with the current barcode" shape. Those are
+  # placed by their barcode, under `reassignCodes`.
   #
   # games-workshop/99120101190: 1 row(s) from seed-curated.
   #   'Intercessors' is coded 99120101190 (the maker agrees) but carries
@@ -1003,11 +1003,9 @@ rejectEans:
   # Only this one tistaminis row says otherwise, and its ten neighbouring Italian Paracadutisti
   # rows in the same file all carry 5060917 barcodes.
   #
-  # WHY THE EXISTING GUARD DID NOT CATCH IT. `resolve/corroborate.py`'s `bridged` test asks whether
-  # a losing barcode was ever carried on the SURVIVING product code. This row carries the CORRECT
-  # Warlord sku alongside the wrong barcode, so the test passes, `bridged` is empty, and the GW
-  # barcode is absorbed as "a retired version of this Warlord product" and stamped `confirmed`.
-  # The test never looks at the GS1 prefix, which is the signal that would have caught it.
+  # NOTHING ELSE CATCHES IT. This row carries the CORRECT Warlord sku alongside the wrong barcode,
+  # so without this entry the GW barcode is taken for a retired version of this Warlord product and
+  # published as `confirmed`. The GS1 prefix, which would have caught it, is not looked at.
   'ret-tistaminis:bolt-action-italian-paracadutisti-weapons-team': ['5011921171835']
   # --- A BACKFILL ITS OWN NAMED SOURCE NO LONGER AGREES WITH (17 rows, 2026-08-26) --------------
   #
@@ -1019,17 +1017,17 @@ rejectEans:
   # the intersection is what makes it a mis-filing rather than a repackaging (a repackaging shows
   # up as the SAME code gaining a new barcode, not as a barcode that is another code's primary).
   #
-  # WHAT IT COST. The (manufacturer, ean) union in resolve/join.py fuses the two codes, so eight
-  # real GW products had no record of their own -- 99120108083, 99120201066, 99120201114,
+  # WHAT IT COST. Rows of one maker with one barcode are one product, so the two codes fuse and
+  # eight real GW products had no record of their own -- 99120108083, 99120201066, 99120201114,
   # 99120205057, 99120207131, 99120209116, 99120299063, 99120599047 -- and three of the fusions
   # additionally re-homed a curated row onto the wrong side of a declared supersession, which is
-  # how `games-workshop/99120209100` came to publish as "Boingrot Bounderz" when no GW source
-  # calls that code anything but GLOOMSPITE GITZ SQUIG HOPPERS.
+  # how `games-workshop/99120209100` came to publish as "Boingrot Bounderz" when no GW source calls
+  # that code anything but GLOOMSPITE GITZ SQUIG HOPPERS.
   #
   # NOTHING IS DROPPED. Every rejected value is GW's own primary for GW's own other code, so it
-  # publishes there instead of here -- `report --ean-guard` reports 0 lost. Re-derive the whole
-  # set by joining `legacy-catalog`'s `hints.eanSource` against that shop's current evidence and
-  # intersecting with the manufacturer's own (code -> ean) map.
+  # publishes there instead of here. Re-derive the whole set by joining `legacy-catalog`'s
+  # `hints.eanSource` against that shop's current evidence and intersecting with the manufacturer's
+  # own (code -> ean) map.
   # 5011921133901 is 99120299063's per GW's trade sheet; GW gives 99120299088 5011921177806, and so does goblingaming today.
   'legacy-catalog:games-workshop/age-of-sigmar/grand-alliance-chaos/chaos-gargant': ['5011921133901']
   'legacy-catalog:games-workshop/age-of-sigmar/grand-alliance-destruction/mancrusher-gargant': ['5011921133901']
@@ -1057,10 +1055,10 @@ rejectEans:
   'legacy-catalog:games-workshop/other-games/necromunda/thatos-pattern-platforms-walkways': ['5011921176939']
   # 5011921180998 is 99120108083's per GW's trade sheet; GW gives 99120108113 5011921236336, and so does goblingaming today.
   'legacy-catalog:games-workshop/warhammer-40k/armies-of-the-imperium/rogue-trader-entourage-and-voidsmen-at-arms': ['5011921180998']
-  # TWELVE MDF TERRAIN PIECES WERE WEARING TWELVE TUBS OF BASING MATERIAL'S BARCODES, and the
-  # (manufacturer, ean) union in resolve/join.py fused each pair into one record: `warlord-games/
-  # 849110025` currently publishes as "Battlefields & Basing: Desert Sand (180ml)" with the WW2
-  # Normandy high Wall with Gate folded into it, and `warlord-games/H00134` does not exist.
+  # TWELVE MDF TERRAIN PIECES WERE WEARING TWELVE TUBS OF BASING MATERIAL'S BARCODES, and a shared
+  # barcode makes one record of two products of a maker. Without these entries
+  # `warlord-games/849110025` publishes as "Battlefields & Basing: Desert Sand (180ml)" with the
+  # WW2 Normandy high Wall with Gate folded into it, and the wall has no record.
   #
   # THE BLOCK IS CONTIGUOUS AND THE ERROR IS LOCALISED. Every `H001xx` legacy row carries
   # `hints.eanSource: shopify:flipsidegaming.com` -- the barcode is a BACKFILL from a third-party
@@ -1089,23 +1087,19 @@ rejectEans:
   'legacy-catalog:warlord-games/bolt-action/general/pre-painted-ww2-normandy-church': ['5060917992176']
   'legacy-catalog:warlord-games/bolt-action/general/pre-painted-ww2-normandy-walls-with-gate-high': ['5060917992091']
   #
-  # THE THIRTEENTH ROW OF THE BLOCK IS DELIBERATELY NOT HERE. `…pre-painted-ww2-normandy-walls-
-  # with-gate-low` (H00133) carries `5060917992084`, which is the same mistake -- but that value is
-  # claimed by NOTHING else in the catalog (there is no published `849110024`), so it fuses no two
-  # products and rejecting it would only delete a barcode this repo published as H00133's confirmed
-  # primary in every release from v2026.7.13 to v2026.8.25.2 (`git log -S 5060917992084 --
-  # data/catalog/products/`). The resolver already does the right thing there unaided: it makes
-  # ret-tistaminis's live `5907652563592` the primary and keeps `5060917992084` in
-  # `additionalEans`, and files the disagreement as an `ean-mismatch` -- which is a true record of
-  # the evidence and costs nothing. Left alone on purpose.
-  # --- EIGHT BARCODES THAT FUSE TWO UNRELATED PRODUCTS (2026-09-01) ----------------------------
-  # THE TEST WAS RUN OVER THE WHOLE CATALOG, not one manufacturer: an entity holding two product
-  # codes that are not spelling variants of each other, bridged by a barcode both codes claim.
-  # There are 341, and 333 of them are legitimate -- a re-code (`MGCKWR401` is Mantic's 2nd-edition
-  # number for `MGKWR401`), an edition suffix (`WGB-BI-35` / `WGB-BI-35K`), or a book and the
-  # book-plus-miniature bundle sharing an ISBN. These eight are the ones where the two names
-  # describe different things, found by ranking all 341 on how far apart their members' names are
-  # and reading down from the bottom.
+  # THE THIRTEENTH ROW OF THE BLOCK IS UNDER "FIVE VALUES THE WEB DISPROVED" ABOVE.
+  # `…pre-painted-ww2-normandy-walls-with-gate-low` (H00133) carries `5060917992084`, which is the
+  # same mistake -- but that value is claimed by NOTHING else in the catalog (there is no published
+  # `849110024`), and this repo published it as H00133's confirmed primary in every release from
+  # v2026.7.13 to v2026.8.25.2 (`git log -S 5060917992084 -- data/catalog/products/`). So its
+  # removal is declared in withdrawn-eans.yaml as well. --- EIGHT BARCODES THAT FUSE TWO UNRELATED
+  # PRODUCTS (2026-09-01) ---------------------------- THE TEST WAS RUN OVER THE WHOLE CATALOG, not
+  # one manufacturer: an entity holding two product codes that are not spelling variants of each
+  # other, bridged by a barcode both codes claim. There are 341, and 333 of them are legitimate --
+  # a re-code (`MGCKWR401` is Mantic's 2nd-edition number for `MGKWR401`), an edition suffix
+  # (`WGB-BI-35` / `WGB-BI-35K`), or a book and the book-plus-miniature bundle sharing an ISBN.
+  # These eight are the ones where the two names describe different things, found by ranking all
+  # 341 on how far apart their members' names are and reading down from the bottom.
   #
   # EACH IS DECIDED BY THE BARCODE'S OWN NEIGHBOURHOOD, not by counting sources. A manufacturer
   # allocates barcodes in blocks that follow its product numbering, so the question "which code
@@ -1155,7 +1149,8 @@ rejectEans:
   # own record and, where nothing else asserts a barcode for it, keeps no barcode -- which is what
   # OBJECTIVES 5 asks for over a value that is known to be somebody else's.
 # `{source_id: {entity id: [barcodes to disbelieve]}}` -- rejectEans keyed by the code a listing is
-# filed under. See Matches.rejectEansByCode in resolve/join.py for when that key is the right one.
+# filed under, for a listing that the evidence on `main` does not hold yet, or holds under the
+# barcode's own code. docs/adjudication.md says when that key is the right one.
 rejectEansByCode:
   # --- GOBLINGAMING RE-FILED FIVE GW LISTINGS UNDER THE NEW CODES AND KEPT THE OLD BARCODES ----
   # (2026-09-30, found by that night's acquisition run, 36690070733.) Between the 2026-09-29 and
@@ -1185,10 +1180,10 @@ rejectEansByCode:
   # (`rejectEans` above). Moving these rows to the old codes with `reassignCodes` instead would put
   # a live price and a shop page on boxes GW no longer supplies.
   #
-  # THE TRIPWIRE SUGGESTED `reassignCodes` FOR THE MAGISTER, and that is its word count rather than
-  # evidence: GW's trade sheet writes the new code "D/T: MAGISTER ON DISC OF TZEENTCH", so the
-  # store's spelled-out "Disciples of Tzeentch" scores nearer the old name. GW's own page for the
-  # new code is `disciples-of-tzeentch-magister-on-disc-of-tzeentch-2026`.
+  # THE NAMES ALONE WOULD SUGGEST `reassignCodes` FOR THE MAGISTER, and that is a count of words
+  # rather than evidence: GW's trade sheet writes the new code "D/T: MAGISTER ON DISC OF TZEENTCH",
+  # so the store's spelled-out "Disciples of Tzeentch" is nearer the old name. GW's own page for
+  # the new code is `disciples-of-tzeentch-magister-on-disc-of-tzeentch-2026`.
   #
   # NO PAIR IS ONE PRODUCT, so none is a `supersessions` link. GW's copy for its Warcry warband
   # boxes (legacy-catalog carries it for the Teratic Cohort, the Pyregheists and others) lists an
@@ -1198,21 +1193,21 @@ rejectEansByCode:
   # The magister's two codes may be one kit reboxed, and whether that is a lineage is for GW's
   # register to show; this entry does not depend on it.
   #
-  # KEYED BY CODE, not by listing, for the reason Matches.rejectEansByCode gives: three of these
-  # listings are in that nightly's ledger and not yet in `main`'s, and `main`'s holds the other two
-  # under the OLD codes with the old codes' own barcodes, which are right there. Every old code
-  # keeps its record and its barcode, which GW's trade sheet still asserts (so does gamenerdz,
-  # for the Huanchi, Legionnaires and magister barcodes), so no value leaves the catalog.
+  # KEYED BY CODE, not by listing, because three of these listings are in that nightly's ledger and
+  # not yet in `main`'s, and `main`'s holds the other two under the OLD codes with the old codes'
+  # own barcodes, which are right there. Every old code keeps its record and its barcode, which
+  # GW's trade sheet still asserts (so does gamenerdz, for the Huanchi, Legionnaires and magister
+  # barcodes), so no value leaves the catalog.
   ret-goblingaming:
     games-workshop/99120208049: ['5011921182060']
     games-workshop/99120202076: ['5011921203345']
     games-workshop/99120201216: ['5011921135776']
     games-workshop/99120206062: ['5011921200238']
     games-workshop/99120201251: ['5011921173785']
-# `{id a release published: the id that record has now}`. Read by `resolve/join.py` when it names
-# a group, when it resolves a forced-join target and when it reads a declared supersession, and by
-# the withdrawn-eans staleness test. An entry does NOT move anything: it records that a rename
-# happened, so a pointer written against the old spelling still lands.
+# `{id a release published: the id that record has now}`. Looked up for the ids in `joins`, `supersessions`,
+# `bundles` and `codeAliases`, when a record gets its id, and for the ids in withdrawn-eans.yaml. `preferEans`
+# and retained-eans.yaml need the id of now, and `warhub check` says when they have another. An entry does NOT
+# move anything: it records that a rename happened, so a pointer written against the old spelling still lands.
 aliases:
   # TWO RECORDS THAT CHANGED MANUFACTURER, 2026-09-01, and nothing else about them changed. Warlord
   # Games resells Micro Art Studio's pre-painted Normandy terrain and Wargames Illustrated's
@@ -1223,8 +1218,7 @@ aliases:
   warlord-games/wargames-illustrated-wi432-december-2023-edition: wargames-illustrated/WI432
 # `{retired entity id: current entity id}`. BOTH records are published: the retired one keeps its
 # own productCode, its own primary `ean`, its own name/firstSeen and gains `supersededBy`; the
-# current one gains `supersedes`. Migrated out of `joins` (2026-07-30) -- every entry here used to
-# fold the retired code away entirely.
+# current one gains `supersedes`.
 supersessions:
   # --- SECRET WEAPON'S BASES UNDER THEIR NEW OWNER (2026-12-25) ----------------------------------
   # Elrik's Hobbies casts Secret Weapon's bases anew and numbers the packs in its own way. A pair here has the
@@ -1884,8 +1878,7 @@ supersessions:
   # live in the trade sheet, so the retired record stays `current` -- the link is the lineage, the
   # status is whatever the evidence says.
   games-workshop/52170218004: games-workshop/52170218003
-  # --- GW re-codes where the current code is the one GW's own webstore lists today. Direction is
-  # the REVERSE of the old joins, whose target was the retired id (anchor-priority artefact).
+  # --- GW re-codes where the current code is the one GW's own webstore lists today.
   # Gutrot Spume: 99070201008 (5011921063765) -> 99120201240 (5011921259090).
   games-workshop/99070201008: games-workshop/99120201240
   # Legio Custodes Telemon Arachnus Storm Cannon: legacy 99853008187 -> webstore 99550108187.
@@ -1909,7 +1902,8 @@ supersessions:
   # here replaced the second, and three things say otherwise: GW's own store sells the second code
   # and not the first, the second has the later barcode, and the change dates match the boxes the
   # second code belongs to (for the five Blood Bowl teams and the Ogre, the edition of November
-  # 2020). `classify --propose-supersessions` lists the register's rows as `contradicts-declared`.
+  # 2020). data/review/supersession-proposals.yaml lists the register's rows as
+  # `contradicts-declared`.
   games-workshop/99070117009: games-workshop/99070117018
   games-workshop/99120199094: games-workshop/99120199098
   games-workshop/99120199095: games-workshop/99120199099
@@ -2028,10 +2022,10 @@ supersessions:
   # --- Bulk-promoted from data/review/supersession-proposals.yaml (2026-07-30): the `ready`
   # bucket of GW's own "Code Changes" register -- edges where BOTH sides already resolve to
   # their own distinct entity, so declaring the link adds lineage without inventing a record.
-  # Regenerate with `warhub-data classify --propose-supersessions`; the other buckets in that
-  # file are NOT paste-ready and each says why. Chains are expected and legal here (a code
-  # re-coded twice, or a discontinued region folding into another); cycles are not, and the
-  # generator keeps both directions of a self-contradicting pair out of this block.
+  # `warhub products` writes that file; the other buckets in it are NOT paste-ready and each has its
+  # own reason. Chains are expected and legal here (a code re-coded twice, or a discontinued region
+  # folding into another); cycles are not, and both directions of a self-contradicting pair are
+  # kept out of this block.
   games-workshop/01040299086: games-workshop/01040299156
   games-workshop/02040299086: games-workshop/02040299156
   games-workshop/02050199040: games-workshop/60050199040
@@ -2711,10 +2705,10 @@ supersessions:
   # --- Bulk-promoted from data/review/supersession-proposals.yaml (2026-07-30): the `ready`
   # bucket of GW's own "Code Changes" register -- edges where BOTH sides already resolve to
   # their own distinct entity, so declaring the link adds lineage without inventing a record.
-  # Regenerate with `warhub-data classify --propose-supersessions`; the other buckets in that
-  # file are NOT paste-ready and each says why. Chains are expected and legal here (a code
-  # re-coded twice, or a discontinued region folding into another); cycles are not, and the
-  # generator keeps both directions of a self-contradicting pair out of this block.
+  # `warhub products` writes that file; the other buckets in it are NOT paste-ready and each has its
+  # own reason. Chains are expected and legal here (a code re-coded twice, or a discontinued region
+  # folding into another); cycles are not, and both directions of a self-contradicting pair are
+  # kept out of this block.
   games-workshop/02040299080: games-workshop/60040299107
   games-workshop/99070101015: games-workshop/99070101057
   games-workshop/99070101032: games-workshop/99070101053
@@ -2801,20 +2795,15 @@ supersessions:
   games-workshop/99170199019: games-workshop/99170199014
   games-workshop/99239999075: games-workshop/99239999129
   # --- The `merged-with-survivor` bucket (2026-07-30). These retired codes ARE observed, but
-  # every observation of them currently resolves INTO the survivor, so declaring the pair is not
-  # a no-op paste: the union barrier has to split the entity back apart. Each is a clean 1:1
-  # edge from GW's register with distinct barcodes on both sides and a change date -- the same
-  # shape as the eight hand-verified pairs above.
+  # every observation of them resolved INTO the survivor, so declaring the pair is not
+  # a no-op paste: it splits the record back apart. Each is a clean 1:1 edge from GW's register
+  # with distinct barcodes on both sides and a change date -- the same shape as the eight
+  # hand-verified pairs above.
   games-workshop/99070117003: games-workshop/99070117012  # Biophagus, 2021-11-29
   games-workshop/99120108034: games-workshop/99120108058  # Canoness, 2021-09-06
   games-workshop/99120116009: games-workshop/99120116031  # Corpuscarii Electro-Priests, 2021-04-19
-  # The last two of that bucket. Both were tried on 2026-07-30 and produced
-  # `unresolved-supersession`, which was misread as "the retired code has no observation of its
-  # own left". It has: GW's China Order Form lists each retired code with its own retired barcode,
-  # and the split really did happen. What failed was NAMING the split-off group -- its `curated`
-  # bridge still carried the surviving code, and a curated source outranks the manufacturer when a
-  # group is named, so the retired group was named after the survivor and merged straight back in.
-  # Fixed in resolve/join.py; see the comment on the `supersession-stale-code` re-homing.
+  # The last two of that bucket. GW's China Order Form lists each retired code with its own retired
+  # barcode, so each has an observation of its own once it is split off.
   games-workshop/99070207021: games-workshop/99120207208  # Mortisan Boneshaper, 2026-03-09
   games-workshop/99120209100: games-workshop/99120209152  # Boingrot Bounderz, 2025-03-10
   # --- Adjudicated out of the `conflicting` bucket (2026-07-31). Each of these retired codes was
@@ -2978,6 +2967,8 @@ supersessions:
   games-workshop/99810103008: games-workshop/99810103024  # Ghazghkull Thraka
   games-workshop/99810103013: games-workshop/99810103025  # Ork Kommandos
   games-workshop/99810201008: games-workshop/99810201040  # Scyla Anfingrimm
+# `{key of a row: the maker's code}`, for a row whose number is missing or is another product's. The row joins
+# the product with this code. The shop's own number is kept beside it, unless the code only completes it.
 reassignCodes:
   # `ASM` is the distributor's prefix, and the box has Mantic's title (2026-12-25).
   'ret-gamenerdz:/hellboy-the-board-game-the-wild-hunt-expansion': MGHB102
@@ -3101,7 +3092,7 @@ reassignCodes:
   # --- TWO GW PAINTS + TOOLS SETS, THREE YEARS APART (2026-08-27) ------------------------------
   # `games-workshop/warhammer-40-000-paints-tools-set` was ONE record holding two products, because
   # radaddel articles 126289 and 135801 both carry that exact title and neither had a product code
-  # for the resolver to tell them apart -- GW's own trade sheet carries neither barcode.
+  # to tell them apart by -- GW's own trade sheet carries neither barcode.
   #
   # They are two editions. 5011921196951 is the 2023 European multi-language set (JB-Spielwaren
   # pairs that EAN with GW code 54170199001 and the title "WARHAMMER 40K PAINTS+TOOLS
@@ -3167,7 +3158,7 @@ reassignCodes:
   # --- THE LAST SIX FUSED RECORDS (2026-08-27) -------------------------------------------------
   # Five are one shape: `legacy-catalog` carries ANOTHER code's barcode, and because a second
   # source asserts that barcode under its real code, the wrong value wins its own code's vote and
-  # the automated consensus test cannot see it. Each name is identical on both codes -- these are
+  # a count of the sources does not show it. Each name is identical on both codes -- these are
   # re-codes and book/bundle pairs, not different products with different names -- so the name
   # cannot discriminate and the standing rule applies unopposed: the barcode identifies the box,
   # the SKU is a catalogue number. Moving the row splits the records without asserting lineage.
@@ -3270,7 +3261,7 @@ reassignCodes:
   # (60010103001, barcode 5011921138395) splits back out into its own product.
   'ret-goblingaming:new-games-workshop-zodgrod-wortsnagga-orks': '99120103074'
 
-# --- `ambiguous-join`, LEFT 2026-08-26, THEN SETTLED THE SAME DAY (#168) -----------------------
+# --- `ambiguous-join`, LEFT 2026-08-26, THEN SETTLED THE SAME DAY ------------------------------
 # Eight rows a human first chose to keep as conflicts, kept here as the record of why a NAME could
 # not decide them; the seven radaddel rows were then joined under `joins` above by the barcode each
 # listing scans, not by its name.
@@ -3278,7 +3269,7 @@ reassignCodes:
 # side. Joining one anyway would put a live price, a stock level and a shop URL onto a box that is
 # not the one being sold, which is a worse published fact than an open conflict (OBJECTIVES 5).
 # Each clears itself the moment the source publishes a barcode for the listing -- for the six
-# radaddel rows that is the nightly `shopify` detail-fetch budget walking onto the handle.
+# radaddel rows that is when the nightly acquisition reads the listing's own page.
 #
 #   ret-radaddel:speedpaint-most-wanted-set-2-0        army-painter/WP8060 | /WP8060P
 #     The two candidates were one product: Army Painter's trailing `P` is the store's spelling of
@@ -3327,7 +3318,7 @@ reassignCodes:
 # enough to be contiguous, which is why the run looked so convincing -- and the live trade channel
 # holds the one the boxes actually ship with. That is the ordinary case this repo already has a
 # rule for: the live-corroborated barcode is the primary and the older stays in `additionalEans`.
-# `strength` had it right on its own, and the override was the error.
+# The automatic ranking had it right on its own, and the override was the error.
 #
 # SO WHY KEEP AN ENTRY AT ALL, when it now names what the automatic ranking already picks? Because
 # the disagreement was adjudicated by a human and the reasoning should not have to be rediscovered.
@@ -3336,10 +3327,13 @@ reassignCodes:
 # the sources do disagree, and neither value is shown to belong to something else.
 #
 # THE LESSON, since this is twice now on one record: a corroboration read off a SNAPSHOT is only as
-# current as the snapshot. Both of my wrong answers here leaned on one source agreeing with another
+# current as the snapshot. Both wrong answers here leaned on one source agreeing with another
 # at a single point; the ledger moved and the argument went with it. Structure (a contiguous run)
 # is weaker evidence than breadth (independent sellers in different countries), because one source
 # can produce structure by itself.
+#
+# `{id of a product: barcode}`: which of the barcodes that its rows state comes first. The others stay in
+# `additionalEans`, and `eanConfidence` stays `conflicted`.
 preferEans:
   # Corvus Belli's N5 books: the number Goblin Gaming and Game Nerdz state for the English book. Radaddel
   # states the next one under the same title, and that stays beside it (2026-12-25).
@@ -3398,44 +3392,34 @@ preferEans:
   mantic-games/MGKWR204: '5060469668222'
   mantic-games/MGWD173: '5060924984799'
 
-# --- `supersession-stale-code`, DELIBERATELY LEFT (2026-08-26) ----------------------------------
-# 15 rows in data/review/conflicts.yaml, and all 15 are a MECHANISM REPORTING ITSELF rather than a
-# problem. Each names an observation whose listed sku is one side of a supersession declared above
-# while its barcode belongs to the other side, and resolve/join.py places it by BARCODE and drops
-# the stale code. That is the behaviour the archival split depends on -- it is what puts a
-# retailer's live price and url on the record a shopper can actually buy and leaves the other
+# --- `supersession-stale-code` IN data/review/rehomed.yaml IS NO PROBLEM TO SOLVE ---------------
+# Each row names a listing whose sku is one side of a supersession declared above
+# while its barcode belongs to the other side. The listing is placed by BARCODE and
+# the stale code is dropped. That is the behaviour the archival split depends on -- it is what puts
+# a retailer's live price and url on the record a shopper can actually buy and leaves the other
 # record attested by its own archived manufacturer evidence -- so the count moves with the number
 # of DECLARED pairs a bridging retailer still lists, not with anything being wrong.
 #
-# Every one of the 15 is a pair declared in this file, and the 28 entities involved are all
-# present in games-workshop's files under data/catalog/products/ with `supersedes`/`supersededBy` written on
-# both sides. No barcode among them is duplicated or lost.
-#
-# ONE THING WORTH KNOWING BEFORE READING THE LIST, because the field name invites the wrong
-# reading: `barcode_code` is NOT "the surviving side". `pair_owner` in resolve/join.py is built
-# from `kind: manufacturer` observations only, so `barcode_code` is whichever side GW's own trade
-# sheet exclusively asserts that barcode under, and the declared direction never enters. Three of
-# the 15 therefore re-home onto the declared RETIRED record: Mortisan Boneshaper
+# ONE THING WORTH KNOWING BEFORE READING THE LIST: `barcode_code` is NOT "the surviving side". It
+# is the side for which alone the MAKER states that barcode, and the declared direction never
+# enters. A listing can therefore move onto the declared RETIRED record: Mortisan Boneshaper
 # (99120207208 listed, 99070207021 owns the barcode; declared 99070207021 -> 99120207208) and the
 # two Boingrot Bounderz / Squig Hoppers rows (99120209152 listed, 99120209100 owns it; declared
-# 99120209100 -> 99120209152). That is correct under the ownership rule -- a barcode a MANUFACTURER
-# asserts under code C is C's -- and both of those retired codes are `archived: false` in GW's
-# China Order Form, i.e. still live. It does mean a curated row's name and url land on the retired
-# record, which is how `games-workshop/99120209100` comes to publish as "Boingrot Bounderz" when no
-# GW source calls that code anything but "GLOOMSPITE GITZ SQUIG HOPPERS". That is a separate defect
-# in resolve/attributes.py's `foreign` set (it guards `sku` and not the descriptive fields) and it
-# wants its own change with its own measurement, not a supersession edit.
+# 99120209100 -> 99120209152) did in August 2026. That is correct under the ownership rule -- a
+# barcode a MANUFACTURER asserts under code C is C's -- and both of those retired codes were still
+# live in GW's China Order Form.
 
 # =================================================================================================
 # `{bundle entity id: the entity id of the product whose barcode the bundle's listing carries}`.
-# See resolve/join.py::Matches.bundles for the mechanism. THIRTY-TWO WEB BUNDLES, 2026-09-02, all
-# Warlord Games: the store sells a rulebook or supplement (the `XX10...` trade code, or an old
-# `WG-BP...` alpha code) and a web-only "with special miniature" listing of the same book (the
-# `XX99...` web range, the `includes-special-figure` tag), and puts the BOOK's ISBN on both pages.
-# Retailers (goblingaming, tistaminis, radaddel's tag) list the plain code; the store and the
-# frozen import list the bundle's. Until this section existed the two fused on the ISBN and the
-# catalog published the bundle -- `warlord-games/401011001`, Armies of Great Britain, did not
-# exist; `409911028`, the bundle with the Capt. Brunt figure, did.
+# The barcode stays with that product, and the bundle keeps a record of its own, without it, that
+# says `bundleOf`. THIRTY-TWO WEB BUNDLES, 2026-09-02, all Warlord Games: the store sells a
+# rulebook or supplement (the `XX10...` trade code, or an old `WG-BP...` alpha code) and a web-only
+# "with special miniature" listing of the same book (the `XX99...` web range, the
+# `includes-special-figure` tag), and puts the BOOK's ISBN on both pages. Retailers (goblingaming,
+# tistaminis, radaddel's tag) list the plain code; the store and the frozen import list the
+# bundle's. Undeclared, the two fuse on the ISBN and the catalog publishes the bundle alone --
+# `warlord-games/401011001`, Armies of Great Britain, did not exist; `409911028`, the bundle with
+# the Capt. Brunt figure, did.
 #
 # Evidence per pair is the same: both codes carry the one ISBN, the plain code is what every
 # retailer sells, the bundle page names the figure. Where a pair differs it says so. The three
@@ -3484,7 +3468,7 @@ bundles:
   warlord-games/BAGWDESERTRATS: warlord-games/402610008
 
 # =================================================================================================
-# Listings whose number is not theirs, or cannot be told to be (Matches.rejectCodes). Each publishes
+# Listings whose number is not theirs, or cannot be told to be. Each publishes
 # without a code, under its name.
 rejectCodes:
   # OM4004 was Secret Weapon's number for its DC Falls markers, and is Elrik's Hobbies' for the two markers that
@@ -3508,8 +3492,8 @@ rejectCodes:
 
 # =================================================================================================
 # `{alias entity id: canonical entity id}` -- ONE PRODUCT, TWO OF THE MAKER'S OWN CODES, ONE
-# BARCODE. See resolve/join.py::Matches.codeAliases. The canonical id is the code the maker's live
-# store uses, except where noted; the alias publishes in `additionalCodes`.
+# BARCODE. The canonical id is the code the maker's live store uses, except where noted; the alias
+# publishes in `additionalCodes`.
 #
 # Belgian Carabiniers 1815: tistaminis (an archive capture and a listing created 2024-08) says
 #   302412408, Warlord's live store, the import, goblingaming, radaddel's tag and Wayland say

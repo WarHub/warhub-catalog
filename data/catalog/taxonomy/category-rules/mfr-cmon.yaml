@@ -6,13 +6,6 @@ reason: >-
   expansion of it.
 
 
-  IT WAS INVISIBLE. `mfr-cmon` appears nowhere in `data/review/categorize.yaml`'s `unmapped`
-  worklist despite being 387-for-387 undecided, because `productLine` was not in
-  `categorize/stage.py::TAXONOMY_HINTS` -- the same omission that hid `tradeCategory` until
-  2026-08-25 and made the largest block of undecided products look like a source with nothing to
-  offer.
-
-
   THERE IS NO CONTROL FOR `board-game`. Nothing in the catalog states that category for any
   product, so these clauses cannot be graded the way a paint clause can. What stands behind them
   is a read of all 72 names -- `Munchkin Dungeon: Cthulhu`, `Bloodborne: The Board Game - Chalice
@@ -32,6 +25,8 @@ clauses:
     nameMatches: '^Broken Compass: Narrator Accessory'
     note: a screen and cards, on the shelf of the books they are for
   # --- board games: a standalone title, whatever is in the box ---------------------------------
+  # Of the lines only A Song of Ice and Fire has a word in taxonomy/game-systems.yaml. Another one that is to name a
+  # game needs a word there first, and then a clause here.
   - category: board-game
     hintEquals: {productLine: Massive Darkness}
   - category: board-game
@@ -98,10 +93,9 @@ clauses:
     note: 6 rows, 5 of them books
   - category: book
     hintEquals: {productLine: "Assassin’s Creed Roleplaying Game"}
-    note: the curly apostrophe is CMON's own; with a straight one the clause matched nothing (2026-09-02)
     note: >-
-      1 row, the Animus Handbook core rules. The apostrophe in the productLine value is U+2019,
-      not an ASCII quote
+      1 row, the Animus Handbook core rules. The apostrophe in the productLine value is CMON's own
+      U+2019, not an ASCII quote; with a straight one the clause matched nothing (2026-09-02)
 
   # NO gameSystem CLAUSES BEYOND ASOIAF, and the reason is a taxonomy gap rather than a data one.
   # 22 of CMON's 24 product lines name a game `game-systems.yaml` has no word for -- Zombicide,

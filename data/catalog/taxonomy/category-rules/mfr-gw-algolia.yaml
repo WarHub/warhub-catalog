@@ -1,39 +1,33 @@
 source: mfr-gw-algolia
 reason: >-
-  GAMES WORKSHOP'S OWN STORE SHELVES 183 PRODUCTS UNDER TWO GAME SYSTEMS, and this catalog has
-  been storing that and reading none of it. `hierarchy` is captured verbatim from GW's Algolia
-  index -- the strategy's own comment says "one product can sit under several branches" -- and its
-  `lvl1` is a closed vocabulary of 51 values shaped `<Game System> > <Section>`. Nothing has ever
-  had a rule table for it.
+  GAMES WORKSHOP'S OWN STORE SHELVES 183 PRODUCTS UNDER TWO GAME SYSTEMS, and only `hierarchy` says
+  so. It is captured verbatim from the store's search index, where one product can sit under several
+  branches, and its `lvl1` is a closed vocabulary of 51 values shaped `<Game System> > <Section>`.
 
 
-  IT IS THE EVIDENCE THAT MADE `gameSystems` A LIST. `mfr-gw-algolia:prod3710168-99120108073`
+  IT IS WHY `gameSystems` IS A LIST. `mfr-gw-algolia:prod3710168-99120108073`
   (Custodian Guard) carries lvl1 `The Horus Heresy > Forces of The Emperor`, `The Horus Heresy >
   Unit Type`, `Warhammer 40,000 > Armies of the Imperium` AND `Warhammer 40,000 > Unit Type`. Its
-  scalar `gameSystem` hint says only `warhammer-40k`, because
-  `acquire/strategies/algolia.py::_raw_game_system_and_faction` takes `lvl0[0]` -- the first
-  element of a LIST -- and drops the rest.
+  `gameSystem` hint says only `warhammer-40k`, because that hint is the first of the games the store
+  lists for a product, and leaves out the rest.
 
 
-  MEASURED 2026-09-01 against the 2,675 GW products carrying a hierarchy, through the stage's own
-  extends/refines rules:
+  MEASURED 2026-09-01 against the 2,675 GW products carrying a hierarchy, by the rule that a table
+  may add to what a source states, or replace a catch-all, and nothing else:
 
     refines a catch-all to a real slug      167   (necromunda 88, blood-bowl 64, kill-team 6, ...)
     extends one system to two               187   (horus-heresy+40k 50, aos+40k 43, ...)
     exact agreement, record untouched     2,302
     DISAGREEMENTS                             0
 
-  Zero. This table never contradicts a value a source stated; it only says more than the scalar
-  projection could.
+  Zero. This table never contradicts a value a source stated; it only says more than one value can.
 
 
-  THE ACQUIRE-TIME MAPPING STAYS. `data/catalog/mappings/mfr-gw-algolia.yaml` emits the scalar
-  `gameSystem` hint on all 2,675 rows and the resolver folds it as `stated` -- a record that GW's
-  own store asserted it. Deleting it in favour of this table would move all 2,675 from `stated` to
-  `mapped` and lose that distinction, which is precisely the regression
-  `categorize/stage.py::_apply_game_systems` documents (4,242 products traded `stated` provenance
-  for a rule that agreed with them). Keeping both costs nothing, because this table's proposal is
-  a superset or an equal on every one of the 2,675.
+  THE MAPPING STAYS BESIDE IT. `data/catalog/mappings/mfr-gw-algolia.yaml` gives all 2,675 rows
+  their one `gameSystem`, and the product has it as `stated` -- a record that GW's own store
+  asserted it. Deleting it in favour of this table would move all 2,675 from `stated` to `mapped`
+  and lose that distinction. Keeping both costs nothing, because this table's proposal is a superset
+  or an equal on every one of the 2,675.
 
 clauses:
   # --- TERRAIN FIRST. `> Unit Type` co-occurs with almost everything, so the scenery sections

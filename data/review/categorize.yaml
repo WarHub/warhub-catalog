@@ -170,9 +170,6 @@ deadClauses:
   - warlord-games code~^60\d{7}
   - warlord-games code~^61\d{7}
 unmapped:
-  legacy-catalog:
-    - value: listedAs=discontinued
-      wouldDecide: 1
   mfr-corvus-belli:
     - value: shelf=wargames > infinity > packs
       wouldDecide: 2
@@ -184,8 +181,6 @@ unmapped:
     - value: sheets=Insertions
       wouldDecide: 1
   mfr-manticgames:
-    - value: listedAs=discontinued
-      wouldDecide: 2
     - value: categories=deadzone
       wouldDecide: 1
     - value: categories=deals-sci-fi

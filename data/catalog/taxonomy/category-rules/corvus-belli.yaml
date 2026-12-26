@@ -25,9 +25,9 @@ reason: >-
 
 clauses:
   # --- WHAT THE THING IS, from the same code blocks -------------------------------------------
-  # Corvus Belli's numbering answers the category question in four places, and its own source
-  # publishes NO category hint at all -- `mfr-corvus-belli` emits `gameSystem` and `faction` and
-  # nothing else -- so these clauses reach products no source table can. Each is a full name-read
+  # Corvus Belli's numbering answers the category question in four places, and most shelves of its
+  # own shop do not: they mix miniatures with paint sets and scenery (mfr-corvus-belli.yaml reads the
+  # few that hold one kind). So these clauses reach products no source table can. Each is a full name-read
   # of the block rather than a purity figure: nothing in the catalog independently states
   # `terrain`, `hobby-auxiliary` or `game-accessory` for a Corvus Belli product.
   - codeMatches: '^H00\d'

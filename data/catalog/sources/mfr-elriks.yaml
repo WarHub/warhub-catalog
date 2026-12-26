@@ -16,6 +16,7 @@ scope:
   variants: true
   # The old stock has barcodes. The shop gives everything else an eight-digit number of its own.
   barcodeOf: '\d{12,13}'
+schedule: {group: A2, budget: 1000}
 politeness:
   rps: 0.4
 contract:

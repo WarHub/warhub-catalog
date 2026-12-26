@@ -83,11 +83,11 @@ reason: >-
 # dice ARE for Black Powder -- and their union is false, because a bag of dice is not a Black
 # Powder product.
 #
-# THESE USED TO BE VETOES, AND A VETO WAS THE WRONG TOOL: it silenced the game axis, which left
-# the dice `gameSystemsBasis: unknown` -- "not decided yet" about a product that is decided. A
-# `generic` clause is the decision itself: no game and no setting, `not-applicable` on both axes.
-# The rule engine reads a source's generic clause BEFORE its game clauses, which is what keeps the
-# five game tags on the dice from being read at all.
+# A VETO IS THE WRONG TOOL FOR THEM: it silences the game axis, which leaves the dice
+# `gameSystemsBasis: unknown` -- "not decided yet" about a product that is decided. A `generic`
+# clause is the decision itself: no game and no setting, `not-applicable` on both axes. A row that a
+# generic clause fits is not asked for its games, which is what keeps the five game tags on the dice
+# from being read at all.
 #
 # Same finding as Mantic's accessories shelves, arrived at the same way: by running the clauses and
 # reading what came out with more than one game.
@@ -222,7 +222,7 @@ clauses:
     hintEquals: {productType: Box}
     note: 4 North Star plastic boxed sets; the store's short form of `Box - Plastic` above
   # HUMBROL'S WEATHERING POWDERS sit on the Hobby shelves and are paint with role pigment
-  # (second reader, 2026-09-03: nine `hornby-hobbies/AV00xx` records came out hobby-auxiliary).
+  # (2026-09-03: without this clause nine `hornby-hobbies/AV00xx` records come out hobby-auxiliary).
   - category: paint
     role: pigment
     nameMatches: '\bWEATHERING POWDERS?\b'
@@ -263,8 +263,7 @@ clauses:
     hintEquals: {productType: Gaming mat}
 
   # --- packaging only: the value names the FORM and says nothing about the contents -------------
-  # THE DIGITAL SHELF IS TEXT, and the old note here -- "rules PDFs and gift vouchers alike" --
-  # is no longer true of the data: there is not one gift voucher left on it. All 25 rows are text
+  # THE DIGITAL SHELF IS TEXT: the gift vouchers it once held are gone. All 25 rows are text
   # PDFs (16 rulebooks and supplements, 4 painting guides), 4 of 4 graded say `book`, and every
   # one carries the `pdf` or `digital` tag.
   - category: book

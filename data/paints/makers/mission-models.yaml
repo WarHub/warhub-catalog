@@ -1,0 +1,19 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+name: Mission Models
+maker: mission-models
+boxesOf: [mission-models]
+arcturus: MissionModels
+ranges:
+  Mission Models: {type: Standard, volumeMl: 30, container: dropper}
+  Mission Models RC: {type: Standard, volumeMl: 30, container: dropper}
+  Mission Models Additives: {type: Technical, volumeMl: 30, container: dropper}
+  Mission Models Primer: {type: Primer, role: primer, volumeMl: 30, container: dropper}
+names:
+- {role: medium, range: Mission Models Additives, name: '^Thinner '}
+harvest:
+  ranges:
+  - {set: Mission Models RC, codes: 'MMRC-.*'}
+  - {set: Mission Models Additives, codes: 'MMA-.*'}
+  - {set: Mission Models}
+  paints:
+    MMRC-037: {barcode: false} # that of another paint

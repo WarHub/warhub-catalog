@@ -3,40 +3,26 @@ kind: manufacturer
 strategy: playwright-wp
 baseUrl: https://www.cmon.com
 scope:
-  # CMON's site has no per-product vendor field at all (no store, marketing pages only) -- every
-  # enumerated page IS cmon.com's own catalog, pinned the same way woo.py pins mfr-manticgames's
-  # manufacturer. Resolved through Taxonomy.manufacturer_for_vendor against
-  # taxonomy/manufacturers.yaml's cmon entry (vendorNames: [CMON, Cool Mini or Not]).
+  # No page names a maker: the site shows only what CMON makes.
   manufacturer: CMON
-  # Cloudflare evidence (task-10-report.md, confirmed live 2026-07-13): vanilla headless Chromium
-  # got the "Just a moment..." managed-challenge interstitial 3/3 independent attempts, no
-  # cf_clearance cookie ever set. A HEADED browser clears it outright (status 200, cf-cache-status
-  # BYPASS, real 37,770-byte sitemap, no interstitial). Re-probed 2026-07-13 AFTER the unrelated
-  # response.text()/XML fetcher fix: headless STILL gets the challenge (zero <loc> tags) while
-  # headed still gets real content -- so this override is load-bearing, not a workaround for that
-  # other bug. CONSEQUENCE: this source cannot run in headless CI; it is local-only.
-  # `headless` defaults True in `_playwright_browser.py`/`playwright_wp.py` for every other
-  # caller/CI -- this is the one descriptor overriding it.
-  headless: false
+  # Cloudflare lets no headless browser in (three tries of three on 2026-07-13, and again after a fix of our own), but a
+  # visible one at once. So this source is read on somebody's own computer, by the program in src/Cmon.
 politeness:
   rps: 0.5
 # CMON's own placeholder page, published as the real `status: current` product
 # `cmon/demo-for-grid` until 2026-09-01. Name "Demo for grid", no sku, no barcode, no image, and
 # `mfr-cmon` is its only evidence -- the row exists to fill a slot in the site's product grid. The
 # key is the WordPress slug, which is what this source's observation keys are made of; if CMON ever
-# renames it the exclusion simply stops matching, and
-# `test_no_published_product_looks_like_a_store_test_artifact` is the tripwire for the next one.
+# renames it the exclusion simply stops matching.
 #
-# THAT TRIPWIRE DID NOT CATCH THIS ONE, and the reason is the reason `excludeKeys` takes exact keys
-# rather than a pattern: the test looks for names that read like a test entry, and "Demo for grid"
-# is a phrase a real product could plausibly carry. The list never guesses.
+# `excludeKeys` TAKES EXACT KEYS and no pattern: "Demo for grid" reads like a phrase that a real product could
+# carry, so nothing but a person who has looked at the page can tell.
 excludeKeys:
   - demo-2
 contract:
-  # Evidence-based floor (0.85 x observed): live wp-sitemap-posts-products-1.xml, 2026-07-13
-  # (fetched via an authenticated browser session -- Cloudflare walls this XML to curl/httpx too,
-  # see docs/research/2026-07-12-source-probe-manufacturers.md's CMON section and
-  # task-10-report.md) read exactly 320 <url> entries. 320 * 0.85 = 272.
+  # 85% of what there was: the site's list of its product pages (wp-sitemap-posts-products-1.xml), read in a
+  # visible browser on 2026-07-13, had exactly 320 of them. 320 * 0.85 = 272. The list is behind the same wall
+  # as the pages (docs/research/2026-07-12-source-probe-manufacturers.md, the section on CMON).
   minCount: 272
   maxDropPct: 30
   requiredFieldRates:

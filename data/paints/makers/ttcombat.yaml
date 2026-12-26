@@ -1,0 +1,29 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+name: TTCombat
+maker: ttcombat
+boxesOf: [ttcombat]
+finish: Matte
+ranges:
+  Metallics: {type: Metallic, volumeMl: 17, container: dropper}
+  Spray Primers: {type: Spray, role: primer, volumeMl: 500, container: spray}
+  Paints: {type: Standard, volumeMl: 17, container: dropper}
+  Auxiliaries: {type: Technical, volumeMl: 17, container: dropper}
+  Effect Paints: {type: Technical, volumeMl: 17, container: dropper}
+  Candy Coats: {type: Transparent, volumeMl: 17, container: dropper}
+  Washes: {type: Wash, volumeMl: 17, container: dropper}
+harvest:
+  isOnlySource: true
+  ranges:
+  - {set: Washes, codes: 'TTP0(0\d|1[0-2])'}
+  - {set: Metallics, codes: 'TTP1(5[7-9]|[67]\d|80)'}
+  - {set: Auxiliaries, codes: 'TTP18[1-7]'}
+  - {set: Effect Paints, codes: 'TTP1(8[89]|9[0-3])'}
+  - {set: Paints, codes: 'TTP\d{3}'}
+  - {set: Candy Coats, codes: 'TTPFX\d{3}', finish: Satin}
+  - {set: Spray Primers, codes: 'TTAP-\d{3}'}
+  paints:
+    TTP182: {volumeMl: 95, container: bottle}
+    TTP183: {volumeMl: 95, container: bottle}
+    TTP184: {volumeMl: 95, container: bottle}
+    TTP046: {name: Forbidden Fuchsia}
+    TTP095: {name: Lavender}

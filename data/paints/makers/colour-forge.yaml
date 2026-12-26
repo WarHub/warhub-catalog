@@ -1,0 +1,12 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+name: The Colour Forge
+maker: colour-forge
+finish: Matte
+ranges:
+  Signature Series: {type: Spray, role: primer, volumeMl: 500, container: spray}
+  Spray: {type: Spray, role: primer, volumeMl: 500, container: spray}
+names:
+- {role: primer, range: Spray, name: '^MDF Sealer$'}
+harvest:
+  isOnlySource: true
+  metallics: ['47726', '47727', '57582']

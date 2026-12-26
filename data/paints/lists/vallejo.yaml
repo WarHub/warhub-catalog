@@ -1,10 +1,11 @@
 # Hand-read from Vallejo's own 2026 catalogue: the paints it lists and the shop does not sell as single
 # bottles, and the paints of the archive that neither has.
 #
-# Read by bridge_vallejo in tools/acquisition/scripts/gen_paint_harvest.py. Each paint under `ranges` is an
-# addition; `page` is its page on Vallejo's former site, which printed no code. Colours are not here: they
-# are sampled from the catalogue (data/paints/swatch-sources.yaml).
+# Read by `warhub paints`. Each paint under `ranges` is added to the brand; `page` is its page on
+# Vallejo's former site, which printed no code. Colours are not here: they are sampled from the
+# catalogue (data/paints/swatch-sources.yaml).
 vallejo:
+  source: vallejo-catalogue
   lists:
     - title: 'Vallejo Hobby catalogue 2026 (Catalogo_2026-R02)'
       url: https://old.acrylicosvallejo.com/wp-content/uploads/2025/10/Catalogo_2026-R02.pdf

@@ -23,9 +23,9 @@ reason: >-
 
   THE ROLE CLAUSES (categories.yaml axis 3) are name patterns over the paint and hobby shelves,
   ordered narrow first: a varnish, a primer, a cleaner, a medium, a texture paste. The archive's
-  own role for a barcoded pot ranks BELOW these (decide.py::PAINT_ARCHIVE), so where the two
-  disagree the review file says so and the name here stands. Measured 2026-09-03 against the archive's roles for the 2,397 products on its barcodes
-  (scripts/measure_category_rules.py --axis role): varnish 18/18, cleaner 4/4, medium 17/17,
+  own role for a barcoded pot ranks BELOW these, so where the two disagree the review file says so
+  and the name here stands. Measured 2026-09-03 against the archive's roles for the 2,397 products on
+  its barcodes (`warhub measure --axis role`): varnish 18/18, cleaner 4/4, medium 17/17,
   ballast 20/20, texture 30/31, primer 40/46 -- the seven misses are Vallejo pots the archive
   read as colours at the time, an archive gap reported as `role-disagreement` rather than a shelf
   error, and one of them (71.097) turned out to be this store's own mislabel, fixed by override.
@@ -152,9 +152,9 @@ clauses:
     note: >-
       4 archive controls, 4 agree
   # QUALIFIER FIRST. `MEDIUM` alone is a size on this store's brushes and pipettes (`Dry Brush
-  # (Medium)`, `Pipettes Medium Size`) and a colour word on a dozen pots; a first draft guarded
-  # only the colours and filed nine brushes and a pipette pack as paint/medium (second reader,
-  # 2026-09-03). A medium is named by the word before it or by Vallejo's `Medium - Glaze` form.
+  # (Medium)`, `Pipettes Medium Size`) and a colour word on a dozen pots; a pattern that guards
+  # only the colours files nine brushes and a pipette pack as paint/medium (2026-09-03).
+  # A medium is named by the word before it or by Vallejo's `Medium - Glaze` form.
   - category: paint
     role: medium
     nameMatches: '\b(THINNER|RETARDER|FLOW IMPROVER|FLOW AID|MASKING FLUID|LIQUID MASK|FIXER|DECAL (FIX|SOFTENER|SOLUTION))\b|\b(GLAZE|GLAZING|MIXING|WASH|CONTRAST|LAHMIAN|CHIPPING|SPEEDPAINT|XPRESS|AIRBRUSH|GLOSS|MATT|MATTE|SATIN|METAL|METALLIC|PEARL|GEL|TEXTILE|CRACKLE|FLUID|TRANSPARENT|CLEAR|POURING|WEATHERING|ACRYLIC|FLOW|DRYING|CELL|EFFECTS?|WET|PAINTING|STABILI[SZ]ER)\s+MEDIUMS?\b|\bMEDIUM\s*[-:]\s*[A-Z]|\bMEDIUM\s+(XPRESS|RETARDER|GLAZE)\b|\bMEDIUMS?\s+\d+\s?ML\b'
@@ -213,7 +213,7 @@ clauses:
   # alongside its actual supplements. A `mapped` decision outranks the name lexicon, so the
   # lexicon's own datacards entry cannot correct this one -- the narrow clause has to live here.
   # data/catalog/taxonomy/category-lexicon.yaml carries the canonical pattern and the reasoning;
-  # this is the same rule applied one layer earlier, for the ~8 rows the shelf mislabels.
+  # this is the same rule for the ~8 rows the shelf mislabels.
   - category: game-accessory
     nameMatches: '\b(INDEX CARDS|DATACARDS?|DATASHEET CARDS|STAT CARDS)\b'
     note: reference cards are played with, not read -- categories.yaml `book` boundary

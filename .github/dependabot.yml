@@ -3,7 +3,7 @@
 # release (`cooldown`); security updates are not held back by it.
 version: 2
 updates:
-  # Workflows and the local composite action. Dependabot also updates the matching entry in
+  # Workflows and the local actions. Dependabot also updates the matching entry in
   # .github/workflows/actions.lock when it bumps an action.
   - package-ecosystem: github-actions
     directories:
@@ -18,7 +18,7 @@ updates:
         patterns: ["*"]
         update-types: ["minor", "patch"]
 
-  # Directory.Packages.props (central package management for everything under tools/).
+  # Directory.Packages.props (the versions of all packages).
   - package-ecosystem: nuget
     directory: /
     schedule:
@@ -39,17 +39,5 @@ updates:
       default-days: 5
     groups:
       dotnet-sdk:
-        patterns: ["*"]
-        update-types: ["minor", "patch"]
-
-  # tools/acquisition: pyproject.toml + uv.lock.
-  - package-ecosystem: uv
-    directory: /tools/acquisition
-    schedule:
-      interval: weekly
-    cooldown:
-      default-days: 5
-    groups:
-      python:
         patterns: ["*"]
         update-types: ["minor", "patch"]

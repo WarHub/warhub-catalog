@@ -1,0 +1,18 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+name: Andrea Color
+maker: andrea-miniatures
+boxesOf: [andrea-miniatures]
+finish: Matte
+ranges:
+  Primer: {type: Primer, role: primer}
+  Andrea Color: {type: Standard, volumeMl: 17, container: dropper}
+harvest:
+  isOnlySource: true
+  ranges:
+  - {set: Andrea Color, codes: 'XNAC-.*'}
+  - {set: Primer, codes: 'AMP-.*'}
+  paints:
+    AMP-01: {name: Multipurpose Primer (White)}
+    XNAC-03: {finish: Satin}
+    XNAC-56: {picture: false} # the page shows another paint
+  metallics: [XNAC-53, XNAC-54, XNAC-55, XNAC-56, XNAC-57]

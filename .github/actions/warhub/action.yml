@@ -1,0 +1,13 @@
+name: Build warhub
+description: Builds the command line program of this repository and puts `warhub` on the PATH.
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-dotnet@v6.1.0
+      with:
+        global-json-file: global.json
+    - shell: bash
+      run: |
+        dotnet publish src/Cli -c Release -o "$RUNNER_TEMP/warhub"
+        echo "$RUNNER_TEMP/warhub" >> "$GITHUB_PATH"

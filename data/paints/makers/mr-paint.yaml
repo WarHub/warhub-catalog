@@ -1,0 +1,38 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+name: MR. Paint
+maker: mr-paint
+boxesOf: [mr-paint]
+ranges:
+  Aqua Primer: {type: Primer, role: primer, volumeMl: 50, container: bottle}
+  Fine Surface Primer: {type: Primer, role: primer, volumeMl: 50, container: bottle}
+  Aqua Colors: {type: Standard, volumeMl: 17, container: bottle}
+  Cars: {type: Standard, volumeMl: 30, container: bottle}
+  Lacquer: {type: Standard, volumeMl: 30, container: bottle}
+  Auxiliaries: {type: Technical, role: medium, volumeMl: 30, container: bottle}
+  Clear: {type: Transparent, volumeMl: 30, container: bottle}
+names:
+- {role: cleaner, range: Auxiliaries, name: '^MR\. Degreaser$'}
+- {role: medium, range: Auxiliaries, name: '^Aqua Thinner '}
+- {role: varnish, name: '^HAVE Glass$|^Super Clear '}
+- {role: colour, range: Aqua Colors, name: '^Primer Red '}
+- {role: colour, range: Lacquer, name: '^Primer Red '}
+harvest:
+  isOnlySource: true
+  ranges:
+  - {set: Clear, shelves: [Clear], titles: '^MRP-\S+ (?:/ )?(?!Super Clear|FLAT BASE|HAVE Glass)'}
+  - {set: Aqua Colors, codes: 'MRP-A\d+'}
+  - {set: Cars, codes: 'MRP-C\d+'}
+  - {set: Aqua Primer, codes: 'MRP-AP.*'}
+  - {set: Fine Surface Primer, codes: 'MRP-LP.*'}
+  - {set: Lacquer, codes: 'MRP-\d+'}
+  paints:
+    MRP-A014: {name: Gunmetal}
+    MRP-A066: {name: Blaugrün RLM 76}
+    MRP-A067: {name: Grünblau RLM 76}
+    MRP-AT: {name: 'Aqua Thinner & Cleaner', set: Auxiliaries, volumeMl: 125}
+    MRP-DG: {name: MR. Degreaser, set: Auxiliaries, volumeMl: 50}
+    MRP-LT: {name: MR. Thinner, set: Auxiliaries, volumeMl: 125}
+    MRP-LTSD: {name: MR. Thinner Slow Dry, set: Auxiliaries, volumeMl: 125}
+  metallics: [MRP-409, MRP-410, MRP-A011, MRP-A012, MRP-A013, MRP-A014, MRP-A015, MRP-A016, MRP-A017, MRP-A018, MRP-A019, MRP-A020, MRP-A021, MRP-A022, MRP-A023, MRP-A024, MRP-A025, MRP-C003, MRP-C004, MRP-C005, MRP-C006, MRP-C007, MRP-C012, MRP-C022]
+  words: [AFV, AMT, ANA, BBS, BRZ, BS, BSC, CDL, FS, GR, GT, HAVE, IDF, II, IJAAF, IJNAF, KR, NATO, NC, PC, PFI, RAF, RAL, RLM, SAC, SCC, SEA, SMT, SP, US, WRC, ZI, ČSN, for, var]
+  misspelt: {Bronz: Bronze, CAMOUFLGE: Camouflage, COCPIT: Cockpit, DOMBRA: 'd''Ombra', FS363118: FS36118, Gey: Gray, Metalic: Metallic, NOBELS: 'Nobel''s', RICHTHOFENS: 'Richthofen''s', VIOLLET: Violet}

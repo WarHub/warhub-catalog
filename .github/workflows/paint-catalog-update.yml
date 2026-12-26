@@ -1,366 +1,87 @@
 name: Paint Catalog Update
 
-# Regenerates the paint catalog under data/paints/ (brand files, cross-brand Delta-E
-# equivalences, manifest) and opens a sticky PR. A brand is built from
-# Arcturus5404/miniature-paints plus the committed harvest and swatch files, or from those files
-# alone when upstream does not list it (Two Thin Coats, The Colour Forge); the GW brands (Citadel
-# Colour, Warhammer Colour) are built from data/paints/rosters/, which catalog-acquire.yml generates
-# from GW's evidence, plus their storefront tile colours, refreshed here.
-# Merging that PR triggers catalog-publish.yml.
-
+# Rebuilds the paint catalog from the upstream archive, the makers' own data and the rosters, and puts the result into
+# one pull request, catalog/paint-update, which a person merges.
+#
+# A run from any branch but main, or with `dry-run`, is a trial: it uploads what it would have changed and pushes nothing.
 on:
+  schedule:
+    - cron: '0 4 * * 0'
   workflow_dispatch:
     inputs:
-      sample:
-        description: 'Sample N paints per brand (0 = all)'
-        required: false
-        default: '0'
-        type: string
-      brand:
-        description: 'Process specific brand only (empty = all)'
-        required: false
-        default: ''
-        type: string
-      direct-push:
-        description: 'Push directly to main (instead of a PR)'
-        required: false
-        default: 'false'
-        type: choice
-        options: ['true', 'false']
-  schedule:
-    - cron: '0 4 * * 0'   # weekly, Sunday 04:00 UTC
+      dry-run:
+        description: 'Trial: push nothing'
+        type: boolean
+        default: false
 
-# Read-only by default; the one job below asks for the writes it performs.
 permissions:
   contents: read
 
-# The weekly cron and a manual dispatch can otherwise overlap, and two concurrent runs both
-# force-reset `catalog/paint-update` (peter-evans/create-pull-request rebuilds its branch from the
-# checkout every run) or race each other's `git push` on main in direct-push mode. Serialized, not
-# cancelled: a half-finished regeneration is worth less than a slightly stale one, and the tool
-# run costs real time. Every other workflow in this repo already had a concurrency group.
+env:
+  TRIAL: ${{ github.ref != 'refs/heads/main' || inputs.dry-run == true }}
+
 concurrency:
-  group: paint-catalog-update
+  group: paint-catalog-update${{ (github.ref != 'refs/heads/main' || inputs.dry-run == true) && format('-trial-{0}', github.ref) || '' }}
   cancel-in-progress: false
 
 jobs:
   update:
     runs-on: ubuntu-latest
-    # The GW tile step fetches only tiles whose image changed, a handful a week, but a pass with no
-    # committed measurements fetches every listed tile at 2 s apiece: 477 tiles (2026-12-19) are
-    # 16 min of pacing alone, on top of the build, the tests and the tool run. That step stops
-    # itself at 25 minutes, so the other steps keep the 30 the whole job had before it existed.
     timeout-minutes: 60
-    # The branch push, the pull request and the direct push are all made with the warhub-bot app
-    # token, which carries its own permissions. These two grants are for the fallback only:
-    # .github/actions/bot-token hands back GITHUB_TOKEN when the app is not configured, and the
-    # run is meant to still open its PR then.
     permissions:
       contents: write
       pull-requests: write
     steps:
-      # No persisted credentials: create-pull-request configures its own from the `token` input,
-      # and "Direct push" pushes over an explicit token URL.
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
+      - uses: $/.github/actions/warhub
+      - run: git clone --depth 1 https://github.com/Arcturus5404/miniature-paints.git "$RUNNER_TEMP/arcturus"
 
-      # global.json, not a floating '10.x' + quality:preview -- see catalog-publish.yml for the
-      # same change and why: the pin is rollForward: latestFeature, which does not cross feature
-      # bands, so a floating preview install eventually lands an SDK global.json rejects.
-      - uses: actions/setup-dotnet@v6.1.0
+      # New product pictures only. Without them the catalog is built from the colours measured before.
+      - name: Measure Games Workshop's colour tiles
+        continue-on-error: true
+        run: warhub swatches warhammer-colour citadel-colour --time-limit 25
+
+      - name: Build the paint catalog
+        id: paints
+        continue-on-error: true
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: warhub paints --arcturus "$RUNNER_TEMP/arcturus" --body body.md
+
+      - name: Collect what a trial would have pushed
+        if: env.TRIAL == 'true'
+        run: git add --all data && git diff --cached --binary > changes.patch
+      - uses: actions/upload-artifact@v7.0.2
+        if: env.TRIAL == 'true'
         with:
-          global-json-file: global.json
+          name: trial
+          path: |
+            changes.patch
+            body.md
 
-      - uses: astral-sh/setup-uv@v10.4.2
-
-      - name: Build and test tool
-        run: |
-          dotnet build tools/WarHub.PaintCatalog.Tool.Tests -c Release -v:q
-          dotnet test tools/WarHub.PaintCatalog.Tool.Tests -c Release -v:q --no-build
-
-      - name: Clone source data
-        run: git clone --depth 1 https://github.com/Arcturus5404/miniature-paints.git /tmp/miniature-paints
-
-      # Refresh data/paints/harvest/*.yaml from the committed manufacturer paint evidence
-      # (mfr-vallejo-shop, mfr-armypainter, ...). Reads only committed files, no network. Most of those
-      # sources are one-off snapshot harvests, run by hand (`warhub-data acquire --source <id>
-      # --budget N`) and landed in a pull request; mfr-warmachine, whose P3 singles it also reads,
-      # is a product source catalog-acquire.yml harvests nightly. (GW's paint evidence takes
-      # another path: catalog-acquire.yml harvests it weekly and commits the rosters made from it,
-      # which the tool reads via --rosters.) Deterministic; skips brands cleanly when their
-      # evidence is absent. The tool consumes the files via --harvest below.
-      - name: Regenerate manufacturer paint harvest files
-        run: uv run --with pyyaml python tools/acquisition/scripts/gen_paint_harvest.py
-
-      # THE GW TILE COLOURS, REFRESHED BEFORE THE TOOL READS THEM. gen_paint_swatches.py measures
-      # each roster release's storefront tile into data/paints/swatches/<brand>.yaml (the tool's
-      # --swatches input; a hex only where the set's calibration passes) and writes the
-      # calibration report and contact sheets to data/review/swatches/, which the PR carries too.
-      # Incremental, never --refetch: a tile is fetched only when its roster imageUrl is not the
-      # one its committed entry measured, and a failed fetch or a refused tile keeps the committed
-      # measurement. A brand with no roster is skipped and its swatch file left as it is.
-      #
-      # NON-FATAL, NEVER SILENT, BOUNDED. A non-zero exit (a crash: the script returns 0 whatever
-      # it fetched) becomes a warning and a line in the PR body, and the tool still runs, on the
-      # swatch files as committed or as far as the script got (it writes each brand's file once,
-      # at the end of that brand). The tile colours are one input among several, and a stale one
-      # is corrected next week; a missing catalog run is not. That is also why `timeout` stops the
-      # script at 25 minutes (exit 124, or 137 if it is still running a minute after SIGTERM): a
-      # full pass is ~16 min of pacing, but a tile that never answers costs ~6 min (three attempts
-      # at the client's 120 s timeout), and a host that fails slowly would otherwise run the job
-      # into its own 60-minute limit, which cancels it before the tool runs or the PR is opened. A
-      # stopped run is reported like a crash, but none of its output is kept: the SIGTERM can land
-      # in the middle of a file write, so both swatch directories go back to HEAD and the tool runs
-      # on the committed swatch files. Python's output is unbuffered so that the log still shows how
-      # far a stopped run got.
-      - name: Refresh GW tile swatches
-        id: swatches
-        working-directory: tools/acquisition
-        env:
-          PYTHONUNBUFFERED: '1'
-        run: |
-          set +e
-          timeout --kill-after=1m 25m uv run --locked --extra swatch python scripts/gen_paint_swatches.py warhammer-colour citadel-colour > ../../_swatches.txt 2>&1
-          code=$?
-          set -e
-          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
-          cat ../../_swatches.txt
-          if [ "$code" = "124" ] || [ "$code" = "137" ]; then
-            # Back to HEAD: the tracked files (when the directory has any), then the files the
-            # stopped run created. A git failure here fails the step rather than let the tool
-            # read a file the stop may have cut short.
-            for dir in data/paints/swatches data/review/swatches; do
-              if git -C ../.. ls-files --error-unmatch -- "$dir" > /dev/null 2>&1; then
-                git -C ../.. checkout HEAD -- "$dir"
-              fi
-              git -C ../.. clean -fdq -- "$dir"
-            done
-            echo "::warning::gen_paint_swatches.py was stopped at its 25-minute limit (exit $code). A stop can cut a file write short, so its output was discarded, and the paint tool runs on the swatch files as committed. See this step's log."
-          elif [ "$code" != "0" ]; then
-            echo "::warning::gen_paint_swatches.py exited $code, so the GW tile swatches were not refreshed (or only in part), and the paint tool runs on the swatch files as committed or as far as the script got. See this step's log."
-          fi
-
-      # DISPATCH INPUTS ARRIVE THROUGH env:, NEVER INLINE, and the argument list is an array
-      # rather than a string fed to `eval`. GitHub substitutes ${{ }} textually before bash parses
-      # the script, so an inlined free-text input is CODE, not an argument -- and this step then
-      # `eval`-ed the result, inside a job holding contents: write that can push to main. A brand
-      # of `x'; curl ... | sh; '` ran as written. Every other workflow here already routed inputs
-      # through env: and said so; this was the one holdout. An array expanded as "${args[@]}"
-      # needs neither eval nor hand-quoting.
-      #
-      # On the weekly schedule github.event.inputs is null, so each variable arrives empty and the
-      # fallbacks below restore the dispatch defaults.
-      - name: Run paint catalog tool
-        env:
-          SAMPLE: ${{ github.event.inputs.sample }}
-          BRAND: ${{ github.event.inputs.brand }}
-        run: |
-          SAMPLE="${SAMPLE:-0}"
-          # Validated rather than trusted: --sample reaches a .NET arg parser, and "fail here with
-          # a readable message" beats "fail 40 lines into a tool run with a parse error".
-          case "$SAMPLE" in
-            ''|*[!0-9]*)
-              echo "::error::sample must be a non-negative integer (0 = all); got '$SAMPLE'."
-              exit 1 ;;
-          esac
-
-          args=(
-            --source /tmp/miniature-paints/paints
-            --output data/paints
-            --overrides data/paints/overrides.yaml
-            --equivalences
-            # The GW brands (Citadel Colour, Warhammer Colour) are built from their rosters,
-            # generated from committed GW evidence by gen_gw_paint_roster.py, and from nothing
-            # else: their Arcturus file is skipped.
-            --rosters data/paints/rosters
-            --harvest data/paints/harvest
-            # The GW brands' swatch files come from the step above. Every other brand's are
-            # written by hand runs of gen_paint_swatches.py (a chart fetch plus a person reviewing
-            # the contact sheet) and only read here, like the harvest files.
-            --swatches data/paints/swatches
-            # OUTSIDE data/paints/** ON PURPOSE. The ledger is per-run operational state, not
-            # catalog data, and catalog-publish.yml triggers on data/paints/** -- so while it
-            # lived there, a week in which NOTHING about any paint changed still rewrote ~8.4k
-            # of its lines, merged, and cut an immutable Release plus a Pages deploy for a
-            # byte-identical catalog. The product side already stated the rule this restores:
-            # "evidence-only churn never mints a release" (README, pipeline step 4).
-            --liveness data/state/paint-liveness.yaml
-            --sample "$SAMPLE"
-            --verbose
-          )
-          [ -n "$BRAND" ] && args+=( --brand "$BRAND" )
-
-          dotnet run --project tools/WarHub.PaintCatalog.Tool -c Release -- "${args[@]}"
-
-      # THE paint-side enforcement point for the barcode regression gate. This workflow is the only
-      # one that writes data/paints/brands/*.yaml, so it is the only place the paint half of
-      # `--ean-guard` can ever fire: catalog-acquire.yml runs the same guard, but of data/paints it
-      # writes only the rosters, so the brand files there are identical to HEAD and the paint
-      # comparison is vacuous by construction. Without this step the gate landed in #82 (468d046)
-      # protected nothing in CI -- it only ever ran where paint data does not change.
-      #
-      # Runs BEFORE the PR is opened but does NOT fail the job here: a lost barcode must reach a
-      # human WITH the findings attached, so the PR is created first and the job is failed at the
-      # end (same shape as catalog-acquire.yml's guard). Exit 5 = a barcode HEAD attests is now
-      # held by no record at all; exit 0 with a section = a barcode merely changed role or brand.
-      # THE DIRECT-PUSH PATH IS THE EXCEPTION and is gated before the push instead -- see
-      # "Gate direct push on the paint-EAN guard" below for why fail-after cannot work there.
-      - name: Paint-EAN guard report
-        id: guard
-        working-directory: tools/acquisition
-        run: |
-          set +e
-          uv run warhub-data report --data ../../data --ean-guard > ../../_report_guard.txt
-          echo "exit_code=$?" >> "$GITHUB_OUTPUT"
-          set -e
-          awk '/^## Paint-EAN/{flag=1} flag' ../../_report_guard.txt > ../../_guard_section.txt || true
-          cat ../../_guard_section.txt
-
-      - name: Build PR body
-        run: |
-          {
-            echo "Automated paint data regeneration (incl. cross-brand equivalences)."
-            echo
-            echo "**Run:** ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-            echo "**Trigger:** ${{ github.event_name }}"
-            echo
-            if [ "${{ steps.guard.outputs.exit_code }}" = "5" ]; then
-              echo "### :rotating_light: Paint-EAN guard: BARCODE LOST"
-              echo
-              echo "A barcode this catalog attested at HEAD is held by **no paint record** in this run."
-              echo "A pot that used to be scannable no longer is -- review before merging."
-              echo
-              cat _guard_section.txt
-            elif [ -s _guard_section.txt ]; then
-              echo "### Paint-EAN guard: barcode moved (retained, not a regression)"
-              echo
-              echo "A barcode changed role (primary <-> \`additionalEans\`) or brand but is still held."
-              echo
-              cat _guard_section.txt
-            else
-              echo "### Paint-EAN guard: clean"
-              echo
-              echo "Every barcode HEAD attests is still held by a paint record."
-            fi
-            echo
-            echo "### GW tile swatches"
-            echo
-            swatch_exit="${{ steps.swatches.outputs.exit_code }}"
-            # Captured first: this step runs under `bash -e` without pipefail, where a pipeline
-            # returns its last command's status, so `grep ... | sed ... || echo` never echoes.
-            # The script prints these lines as it finishes each brand.
-            summary="$(grep -E '^(citadel-colour|warhammer-colour)(/gw-tiles)?: ' _swatches.txt || true)"
-            if [ "$swatch_exit" = "0" ]; then
-              if [ -n "$summary" ]; then
-                printf '%s\n' "$summary" | sed 's/^/- /'
-              else
-                echo "- (no summary line; see the step's log)"
-              fi
-            elif [ "$swatch_exit" = "124" ] || [ "$swatch_exit" = "137" ]; then
-              echo ":warning: \`gen_paint_swatches.py\` was stopped at its 25-minute limit. A stop can cut a file write short, so its output was discarded: the paint tool ran on the swatch files as committed, and this PR changes none of them. The \"Refresh GW tile swatches\" step's log shows how far it got."
-            else
-              echo ":warning: \`gen_paint_swatches.py\` exited $swatch_exit: the GW tile swatches were not refreshed (or only in part), and the paint tool ran on the swatch files as committed or as far as the script got. The \"Refresh GW tile swatches\" step's log has the error."
-            fi
-          } > pr-body.md
-
-      - name: Summary
-        run: |
-          git add -A data/paints data/state/paint-liveness.yaml data/review/swatches
-          echo "### 🎨 Paint Catalog Update" >> "$GITHUB_STEP_SUMMARY"
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
-          git diff --cached --stat -- data/paints data/state/paint-liveness.yaml data/review/swatches | tail -30 >> "$GITHUB_STEP_SUMMARY" || true
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
-          git reset -q HEAD
-          # The guard findings go to the run summary as well as the PR body. In direct-push mode
-          # there is no PR to carry them, and the summary is then the only durable place a
-          # reviewer can read what the guard saw.
-          if [ -s _guard_section.txt ]; then
-            echo "### Paint-EAN guard findings" >> "$GITHUB_STEP_SUMMARY"
-            cat _guard_section.txt >> "$GITHUB_STEP_SUMMARY"
-          fi
-
-      # THE GUARD IS ADJUDICATED BEFORE THE PUSH ON THIS PATH, not after it. "Open the PR first,
-      # fail the job after" is safe precisely because a PR is reviewable: nothing has reached main
-      # and a human still stands between the finding and the catalog. A PUSH has no such property.
-      # By the time the final gate at the bottom of this job ran, main already held the regression
-      # AND catalog-publish.yml had fired on it -- its paths include data/paints/** -- cutting an
-      # immutable Release and deploying Pages for a barcode this catalog attested and can no longer
-      # scan. Failing afterwards annotates a fact that can no longer be changed. So on the
-      # direct-push path the guard decides here, before anything leaves the runner, and the
-      # findings are in the run summary written by the step above.
-      - name: Gate direct push on the paint-EAN guard
-        if: github.event.inputs.direct-push == 'true'
-        run: |
-          guard_exit="${{ steps.guard.outputs.exit_code }}"
-          if [ "$guard_exit" = "5" ]; then
-            echo "::error::Paint-EAN guard: a barcode attested at HEAD is held by no paint record. REFUSING to push straight to main -- see 'Paint-EAN guard findings' in the run summary, and re-run without direct-push to get a reviewable PR."
-            exit 1
-          fi
-          if [ "$guard_exit" != "0" ]; then
-            echo "::error::Paint-EAN guard exited $guard_exit (expected 0 or 5) -- possible crash. REFUSING to push straight to main on an unverified guard result."
-            exit 1
-          fi
-
-      # Minted here, immediately before the two steps that write to the repository, because an
-      # installation token expires 60 minutes after it is issued and this job allows 60 minutes for
-      # the steps before it. See .github/actions/bot-token for why the app identity is what makes
-      # the PR below actually run its checks instead of parking them at `action_required`.
-      - name: Mint warhub-bot token
+      - uses: $/.github/actions/bot-token
         id: bot
-        uses: $/.github/actions/bot-token
+        if: env.TRIAL != 'true' && steps.paints.outputs.push == 'true'
         with:
           client-id: ${{ vars.WARHUB_BOT_APP_CLIENT_ID }}
           private-key: ${{ secrets.WARHUB_BOT_APP_PRIVATE_KEY }}
-
-      - name: Create or update sticky PR
-        if: github.event.inputs.direct-push != 'true'
-        uses: peter-evans/create-pull-request@v8.1.4
+      - uses: peter-evans/create-pull-request@v8.1.4
+        if: steps.bot.outcome == 'success'
         with:
           token: ${{ steps.bot.outputs.token }}
-          add-paths: |
-            data/paints
-            data/state/paint-liveness.yaml
-            data/review/swatches
+          add-paths: data
           branch: catalog/paint-update
           base: main
-          title: 'Update paint catalog data'
-          body-path: pr-body.md
-          commit-message: 'Update paint catalog data'
+          title: Update paint catalog data
+          body-path: body.md
+          commit-message: Update paint catalog data
           committer: ${{ steps.bot.outputs.committer }}
           author: ${{ steps.bot.outputs.committer }}
           delete-branch: true
 
-      - name: Direct push
-        if: github.event.inputs.direct-push == 'true'
-        env:
-          TOKEN: ${{ steps.bot.outputs.token }}
-          COMMITTER: ${{ steps.bot.outputs.committer }}
-        run: |
-          name="${COMMITTER%% <*}"
-          email="${COMMITTER##*<}"; email="${email%>}"
-          git config user.name "$name"
-          git config user.email "$email"
-          git add -A data/paints data/state/paint-liveness.yaml data/review/swatches
-          git diff --cached --quiet || git commit -m "Update paint catalog data"
-          # Pushed over an explicit token URL rather than the credentials actions/checkout
-          # persisted, which are GITHUB_TOKEN: a push made with GITHUB_TOKEN cannot start a
-          # workflow run, so catalog-publish.yml would never fire for a direct push and the
-          # release would silently not happen. The token is masked in the log.
-          git push "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main
-
-      # Last, so the PR above already carries the findings. The direct-push path never reaches
-      # here on a hit -- it is gated before the push instead. Two distinct failures, kept separate:
-      # an exit code we do not recognise means the guard itself broke (a crash reads as "clean" if
-      # you only test for 5), while exit 5 means it worked and found a lost barcode.
-      - name: Fail job on paint-EAN guard hits
-        run: |
-          guard_exit="${{ steps.guard.outputs.exit_code }}"
-          if [ "$guard_exit" != "0" ] && [ "$guard_exit" != "5" ]; then
-            echo "::error::Paint-EAN guard exited $guard_exit (expected 0 or 5) -- possible crash. See the job log."
-            exit 1
-          fi
-          if [ "$guard_exit" = "5" ]; then
-            echo "::error::Paint-EAN guard: a barcode attested at HEAD is held by no paint record. See the sticky PR body."
-            exit 1
-          fi
+      # After the pull request exists, so that a person can see which barcode was lost.
+      - name: Fail if the build failed or a published barcode is held by no paint
+        if: steps.paints.outcome != 'success'
+        run: exit 1

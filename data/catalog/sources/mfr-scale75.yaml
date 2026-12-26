@@ -1,31 +1,29 @@
 id: mfr-scale75
 kind: manufacturer
-# Feeds the PAINT catalog: gen_paint_harvest.py projects these observations onto
-# data/paints/. Without this the product resolver publishes every paint a second time.
+# Feeds the PAINT catalog: `warhub paints` reads these rows. Without this line `warhub products` would
+# publish every paint a second time, as a product.
 catalog: paints
 strategy: shopify-paints
-# Apex host serves robots.txt directly with 200 (live 2026-07-24); no www redirect involved.
+# Without www; no redirect (2026-07-24).
 baseUrl: https://scale75.com
 scope:
   # EUR store (recon 2026-07-24; live prices match, e.g. SC-00 "2.65").
   currency: eur
   # scale75.com publishes NO product_type (empty store-wide) and only generic tags
   # (PINTURAS / PINTURAS INDIVIDUALES) -- live-verified 2026-07-24 -- so per-range collection
-  # membership is the ONLY range signal the store has. Enumeration is therefore scoped to the
-  # per-range paint collections; hints.collections carries the attribution downstream. Dedupe
-  # order convention (see shopify_paints.py docstring): specific range collections FIRST, the
-  # 572-product PINTURAS INDIVIDUALES umbrella LAST -- attribution never depends on the order
-  # (every membership is recorded), but a degraded enumeration loses tail collections first,
-  # so the umbrella's range-less strays are what degrade, never a range's attribution.
-  # Per-collection product counts live-verified 2026-07-24 via /collections.json (138
-  # collections total; only paint collections scoped, sets collections left out). Two scoped
-  # collections turned out to carry set-shaped products (snapshot-verified 2026-07-24) and are
-  # KEPT as evidence, like mfr-monument's Paint Sets -- the harvest bridge classifies:
-  # prism + prism-effect-sets both list exactly the 2 SSE-08x Prism effect SETS (the range has
-  # no singles on the store), and floww-oleos is 4 oil sets + the SFLOW-000 paint case.
-  # zodiac-mystic-signs (12) was probed and EXCLUDED: it is the ZODIAC MYSTIC SIGNS
-  # miniature-bust line (ARIES..PISCES, sku SZ75-0xx, 41.32 EUR / 200 g, tags MINIATURAS),
-  # NOT a Mystic Colors paint range -- no Mystic Colors collection exists on the store at all.
+  # membership is the ONLY range signal the store has. So only the per-range paint collections are
+  # read, and `hints.collections` names every one of them that holds a product. Specific range
+  # collections FIRST, the 572-product PINTURAS INDIVIDUALES umbrella LAST: if the shop answers a
+  # run only in part, what is missing is the umbrella's strays without a range, never a range.
+  # Per-collection product counts live-verified 2026-07-24 via /collections.json (138 collections
+  # total; only paint collections scoped, sets collections left out). Two scoped collections turned
+  # out to carry set-shaped products (snapshot-verified 2026-07-24) and are KEPT as evidence, like
+  # mfr-monument's Paint Sets (crossoverToProducts below picks them out): prism + prism-effect-sets
+  # both list exactly the 2 SSE-08x Prism effect SETS (the range has no singles on the store), and
+  # floww-oleos is 4 oil sets + the SFLOW-000 paint case. zodiac-mystic-signs (12) was probed and
+  # EXCLUDED: it is the ZODIAC MYSTIC SIGNS miniature-bust line (ARIES..PISCES, sku SZ75-0xx, 41.32
+  # EUR / 200 g, tags MINIATURAS), NOT a Mystic Colors paint range -- no Mystic Colors collection
+  # exists on the store at all.
   collections:
     - scalecolor-individual # 63
     - artist-individuales # 84 (sku SART-xx)
@@ -45,23 +43,22 @@ scope:
     # strict superset: the 2026-07-24 snapshot found 7 singles listed only in their range
     # collection, and every observed product had at least one specific-range membership.
     - pinturas-para-miniaturas-colores-pinturas-acrilicas
-  # Variant barcodes are unpopulated store-wide (recon + live sample 2026-07-24: every .js
-  # detail checked carries barcode null), so the budgeted per-handle .js sweep would spend
-  # ~600 requests per run to learn nothing.
+  # The shop states no barcode (every product's data looked at on 2026-07-24 had `null`), so reading each
+  # product's own page would spend ~600 requests per run to learn nothing.
   skipDetails: true
 politeness:
   rps: 0.5
 contract:
-  # Evidence-based floor (~85% of observed): the 2026-07-24 snapshot observed 562 unique
-  # products across the scoped collections. 562 * 0.85 = 477.7 -> 480.
+  # About 85% of what there was: on 2026-07-24 there were 562 different products across the scoped
+  # collections. 562 * 0.85 = 477.7 -> 480.
   minCount: 480
   maxDropPct: 30
   requiredFieldRates:
     name: 1.0
     sku: 0.9
     # NO ean gate on purpose: barcodes unpopulated store-wide (see scope.skipDetails).
-# Boxed multi-pot sets are PRODUCTS, not paints -- see resolve/crossover.py for the shared
-# evaluator gen_paint_harvest.py refuses the same rows with.
+# Boxed multi-pot sets are PRODUCTS, not paints: `warhub products` takes exactly the rows picked here,
+# and `warhub paints` leaves exactly those out.
 crossoverToProducts:
   reason: >
     Boxed multi-pot sets are PRODUCTS, not paints (maintainer decision 2026-08-05).

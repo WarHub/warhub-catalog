@@ -1,0 +1,82 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+name: Mr Hobby
+maker: mr-hobby
+arcturus: MrHobby
+ranges:
+  Acrysion: {type: Standard, volumeMl: 10, container: jar}
+  Acrysion Classy'n Dressy: {type: Standard, volumeMl: 10, container: jar}
+  Acrysion Sweets Color: {type: Standard, volumeMl: 10, container: jar}
+  Aqueous 30 Minutes Sisters Color: {type: Standard, volumeMl: 10, container: jar}
+  Aqueous Classy'n Dressy: {type: Standard, volumeMl: 10, container: jar}
+  Aqueous Dragon Quest Color: {type: Standard, volumeMl: 10, container: jar}
+  Aqueous Evangelion Color: {type: Standard, volumeMl: 10, container: jar}
+  Aqueous Gundam Color: {type: Standard, volumeMl: 10, container: jar}
+  Aqueous Gundam GQuuuuuuX Color: {type: Standard, volumeMl: 10, container: jar}
+  Aqueous Gundam SEED Color: {type: Standard, volumeMl: 10, container: jar}
+  Aqueous Gundam SEED Destiny Color: {type: Standard, volumeMl: 10, container: jar}
+  Aqueous Gundam SEED Freedom Color: {type: Standard, volumeMl: 10, container: jar}
+  Aqueous Gundam The Witch from Mercury Color: {type: Standard, volumeMl: 10, container: jar}
+  Aqueous Hobby Color: {type: Standard, volumeMl: 10, container: jar}
+  Aqueous Hobby Color HJ: {type: Standard, volumeMl: 10, container: jar}
+  Aqueous Hobby Color Model Art: {type: Standard, volumeMl: 10, container: jar}
+  Aqueous Primary Color Pigments: {type: Standard, volumeMl: 10, container: jar}
+  Aqueous Votoms Color: {type: Standard, volumeMl: 10, container: jar}
+  Armored Core Color: {type: Standard, volumeMl: 10, container: jar}
+  Color for Soft PVC: {type: Standard, volumeMl: 10, container: jar}
+  Girls und Panzer Color: {type: Standard, volumeMl: 10, container: jar}
+  Gundam Assemble Color: {type: Standard, volumeMl: 10, container: jar}
+  Gundam Color for Builders: {type: Standard, volumeMl: 10, container: jar}
+  Kawasaki Color: {type: Standard, volumeMl: 10, container: jar}
+  Legend of the Galactic Heroes Color: {type: Standard, volumeMl: 10, container: jar}
+  Little Armory Color: {type: Standard, volumeMl: 10, container: jar}
+  Mr Color: {type: Standard, volumeMl: 10, container: jar}
+  Mr Color Ash & Machine: {type: Standard, volumeMl: 10, container: jar}
+  Mr Color Bome Flesh Set: {type: Standard, volumeMl: 10, container: jar}
+  Mr Color GGX: {type: Standard, volumeMl: 10, container: jar}
+  Mr Color Gundam Color: {type: Standard, volumeMl: 10, container: jar}
+  Mr Color Lascivus Aura: {type: Standard, volumeMl: 10, container: jar}
+  Mr Color Lascivus Stocking Color: {type: Standard, volumeMl: 10, container: jar}
+  Mr Color Modulation Set: {type: Standard, volumeMl: 10, container: jar}
+  Mr Color Revival: {type: Standard, volumeMl: 10, container: jar}
+  Ultraman Color: {type: Standard, volumeMl: 10, container: jar}
+  Mr Color GX: {type: Standard, volumeMl: 18, container: jar}
+  Mr Color Lascivus: {type: Standard, volumeMl: 18, container: jar}
+  Primary Color Pigments: {type: Standard, volumeMl: 18, container: jar}
+  Acrysion Base Color: {type: Base, volumeMl: 10, container: jar}
+  Aqueous LINKL PLANET Color: {type: Metallic, volumeMl: 10, container: jar}
+  Aqueous Super Metallic: {type: Metallic, volumeMl: 10, container: jar}
+  Mr Color Mirror Silver: {type: Metallic, volumeMl: 10, container: jar}
+  Mr Color Super Metallic 2: {type: Metallic, volumeMl: 10, container: jar}
+  Mr Color Ultra Metallic: {type: Metallic, volumeMl: 10, container: jar}
+  Mr Color Velvet: {type: Metallic, volumeMl: 10, container: jar}
+  Mr Metal Color: {type: Metallic, volumeMl: 10, container: jar}
+  Mr Color Super Metallic: {type: Metallic, volumeMl: 18, container: jar}
+  Mr Crystal Color: {type: Metallic, volumeMl: 18, container: jar}
+  Mr Metallic Color GX: {type: Metallic, volumeMl: 18, container: jar}
+  Aqueous Surfacer: {type: Primer, role: primer, volumeMl: 10, container: jar}
+  Mr Primer: {type: Primer, role: primer, volumeMl: 10, container: jar}
+  Mr Surfacer: {type: Primer, role: primer, volumeMl: 10, container: jar}
+  Aqueous Surfacer Spray: {type: Spray, role: primer, volumeMl: 10, container: jar}
+  Mr Primer Spray: {type: Spray, role: primer, volumeMl: 10, container: jar}
+  Mr Surfacer Spray: {type: Spray, role: primer, volumeMl: 10, container: jar}
+  Aqueous Top Coat Spray: {type: Spray, role: varnish, volumeMl: 10, container: jar}
+  Mr Super Clear Spray: {type: Spray, role: varnish, volumeMl: 10, container: jar}
+  Gundam Color Spray: {type: Spray, volumeMl: 100, container: spray}
+  Mr Color Spray: {type: Spray, volumeMl: 100, container: spray}
+  Mr Weathering Paint Gouache: {type: Technical, volumeMl: 10, container: jar}
+  Mr Weathering Paste: {type: Technical, role: texture, volumeMl: 10, container: jar}
+  Thinners and Cleaners: {type: Technical, role: medium, volumeMl: 10, container: jar}
+  Yakumo: {type: Technical}
+  Mr Clear Color GX: {type: Transparent, volumeMl: 18, container: jar}
+  Aqueous Premium Top Coat: {type: Varnish, role: varnish, volumeMl: 10, container: jar}
+  Gundam Assemble Color Shade: {type: Wash, volumeMl: 10, container: jar}
+  Mr Weathering Color: {type: Wash, volumeMl: 10, container: jar}
+  Mr Weathering Color Filter Liquid: {type: Wash, volumeMl: 10, container: jar}
+names:
+- {role: varnish, name: '^(GGX|Super) Clear (III )?UV Cut\b|^Smooth Pearl Coat$'}
+- {role: medium, name: '^Gold Pearl Base$'}
+- {role: texture, range: Yakumo, name: ' Mud$'}
+- {role: pigment, range: Yakumo, name: '^(Europe Dust|Dry Earth|Light Dust|Earth & Grime)$'}
+- {isClear: true, name: '^smoke(\s+(gr[ae]y|blue))?$'}
+harvest:
+  codes: {NH06: NF06, GNZT104: T104, GNZT108: T108, GNZT117: T117}

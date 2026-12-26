@@ -1,0 +1,42 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+name: Scale75
+maker: scale75
+arcturus: Scale75
+finish: Matte
+ranges:
+  Artist Range: {type: Standard, volumeMl: 20, container: tube}
+  Scalecolor Floww: {type: Standard, volumeMl: 20, container: tube}
+  Drop & Paint: {type: Standard, volumeMl: 17, container: dropper}
+  Fantasy & Games Range: {type: Standard, volumeMl: 17, container: dropper}
+  FX Range: {type: Standard, volumeMl: 17, container: dropper}
+  Scale Color Range: {type: Standard, volumeMl: 17, container: dropper}
+  Scalecolor Games: {type: Standard, volumeMl: 17, container: dropper}
+  Warfront Range: {type: Standard, volumeMl: 17, container: dropper}
+  Instant Colors Range: {type: Contrast, volumeMl: 17, container: dropper}
+  Inktensity Range: {type: Ink, volumeMl: 17, container: dropper}
+  Metal N Alchemy Range: {type: Metallic, volumeMl: 17, container: dropper}
+  Primers: {type: Primer, role: primer, volumeMl: 60, container: bottle}
+  Soil Works: {type: Technical, volumeMl: 30, container: bottle}
+names:
+- {role: pigment, range: Soil Works, name: '(dust|sand|mud|moss|earth)$|^dust\b'}
+harvest:
+  onlySourceOf: [Drop & Paint, Scalecolor Floww, Scalecolor Games]
+  ranges:
+  - {set: Scale Color Range, shelves: [scalecolor-individual]}
+  - {set: Artist Range, shelves: [artist-individuales]}
+  - {set: Warfront Range, shelves: [warfront-individuales]}
+  - {set: Fantasy & Games Range, shelves: [fantasy-games-individuales]}
+  - {set: Instant Colors Range, shelves: [instant-individuales]}
+  - {set: Metal N Alchemy Range, shelves: [metal-n-alchemy-individuales]}
+  - {set: Inktensity Range, shelves: [inktensity-individuales]}
+  - {set: FX Range, shelves: [fx-fluor-individuales]}
+  - {set: Drop & Paint, shelves: [drop-paint-individuales]}
+  - {set: Scalecolor Floww, shelves: [flow-individuales]}
+  - {set: Scalecolor Games, shelves: [scalecolor-games-individuales]}
+  paints:
+    SFL-04: {name: Cobalt Blue Light (hue)}
+    SCG-21: {name: Green-eyed Monster}
+    SDP-92: {name: U.f.o. Grey}
+  barcodes:
+    begin: '84(?:12548|35635|23153)'
+    article: '(?:SCA-|SC-(?=[A-Z]))?(.+)'

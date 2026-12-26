@@ -1,10 +1,10 @@
 # Hand-read from the maker's own colour lists: every paint Mr. Hobby (GSI Creos) prints that the
-# Arcturus base lacks, and the sheen printed beside each paint the base has.
+# list the brand began with (Arcturus5404/miniature-paints, "the base" here) lacks, and the sheen
+# printed beside each paint the base has.
 #
-# Read by bridge_mrhobby in tools/acquisition/scripts/gen_paint_harvest.py. A paint under `ranges`
-# becomes an addition (its barcode comes from data/paints/stores/mr-hobby.yaml); a code under
-# `finishes` states the finish of a paint the base has. Colours are not here: they are sampled from
-# the same lists (data/paints/swatch-sources.yaml).
+# Read by `warhub paints`. A paint under `ranges` is added to the brand (its barcode comes from
+# data/paints/stores/mr-hobby.yaml); a code under `finishes` states the finish of a paint the base
+# has. Colours are not here: they are sampled from the same lists (data/paints/swatch-sources.yaml).
 #
 # `name` is the maker's English name. Where only the Japanese list prints the paint, `nameJa` is what
 # it prints and `name` a translation. `finish`: gloss is Gloss, semi-gloss Satin, matt and 3/4 matt
@@ -13,6 +13,7 @@
 # To update: open the newest list from https://www.mr-hobby.com/ja/dl/catalog, add what is new, and
 # never take a paint out because a newer list dropped it.
 mr-hobby:
+  source: mr-hobby-colour-list
   lists:
     - title: 'Mr. Hobby Color list (EN)'
       url: https://www.mr-hobby.com/en/record-download/catalog/23

@@ -1,8 +1,5 @@
-# Written by `warhub-data acquire` (gw_trade_sheets.py) on every live run: every spreadsheet in
-# GW's trade media listing, what the run did with it, and each sheet's kind and state (an
-# unrecognised sheet also lists its header). Generated, never hand-edited. tests/test_repo_data.py
-# fails on an unrecognised sheet with a barcode column, a workbook that could not be parsed, a
-# parsed workbook with no recognised sheet, and a malformed entry.
+# Every spreadsheet on Games Workshop's trade site, and what the last run made of it. Written by `warhub acquire`.
+# A sheet that is unrecognised shows its header: if it holds barcodes, SheetKind.cs needs a kind for it.
 - fileName: InsertDelete30.03.2026.xlsx
   fileUrl: https://trade.games-workshop.com/assets/2026/03/InsertDelete30.03.2026.xlsx
   date: '2026-03-27'

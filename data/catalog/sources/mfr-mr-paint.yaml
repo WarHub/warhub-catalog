@@ -1,8 +1,8 @@
 id: mfr-mr-paint
 kind: manufacturer
 makes: [mr-paint]
-# Feeds the PAINT catalog: gen_paint_harvest.py projects these observations onto
-# data/paints/. Without this the product resolver publishes every paint a second time.
+# Feeds the PAINT catalog: `warhub paints` reads these rows. Without this line `warhub products` would
+# publish every paint a second time, as a product.
 catalog: paints
 strategy: opencart-paints
 baseUrl: https://mrpaint.sk
