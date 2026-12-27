@@ -248,7 +248,6 @@ ak-interactive:
       set: RC Markers
       sample: { dx: -100, dy: 3, width: 25, height: 22 }
 army-painter:
-  uaProfile: browser # thearmypainter.com Shopify bot management 429s bot UAs (mfr-armypainter precedent)
   # No TAP chart PDF is code-anchored (posters/naming charts are name-keyed or raster-text;
   # /pages/downloads inventoried 2026-07-24), so the product photos are the source. Warpaints Air's
   # 6 colour-less paints are deliberately ABSENT: old-label dropper chips miscalibrate (median d=56)
@@ -903,7 +902,6 @@ green-stuff-world:
       x1: 0.56
       y1: 0.3
 scale75:
-  uaProfile: browser
   charts:
   - id: dropper-scale-color
     type: item-image
