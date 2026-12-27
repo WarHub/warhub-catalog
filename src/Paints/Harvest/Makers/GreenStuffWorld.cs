@@ -31,9 +31,9 @@ internal static partial class GreenStuffWorld
     }
 
     [GeneratedRegex(@"^https://www\.greenstuffworld\.com/([0-9]+)-large_default/.+\z", RegexOptions.CultureInvariant)] private static partial Regex ShopPicture();
-    [GeneratedRegex(@"\s*\b[0-9]+ ?ml\b", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase)] private static partial Regex Size();
+    [GeneratedRegex(@"(?: [-–])?\s*\b[0-9]+ ?ml\b", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase)] private static partial Regex Size();
     [GeneratedRegex("^water effect gel [-–] ", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase)] private static partial Regex WaterEffect();
-    [GeneratedRegex(@"^(?:acrylic (?:colors?|(?:white |black )?paint)|dipping ink|metallic paint|chameleon(?: paint)?|fluor paint|dry brush|flexible paint|liquid pigments|chrome paint|maxx darth"
+    [GeneratedRegex(@"^(?:acrylic (?:colors?|(?:white |black )?paint)(?! thinner)|dipping ink(?: marker)?|uv resin|dye for resins|metallic paint|chameleon(?: paint)?|fluor paint|dry brush|flexible paint|liquid pigments|chrome paint|maxx darth"
         + @"|(?:fluorescent )?airbrush paint|opaque colors|water soluble patina|crackle paint|glow in the dark|pure metal pigments|pigment(?: fluor)?(?! fixer)"
         + @"|(?:earth|mud|splash mud|rust|snow|sand|ground) textures|sand texture paint|textured paint(?: - martian)?|splash gel|spray)\b(?: [-–] | )| panel liner\z",
         RegexOptions.CultureInvariant | RegexOptions.IgnoreCase)] private static partial Regex Around();

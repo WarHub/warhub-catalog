@@ -849,6 +849,16 @@ green-stuff-world:
       y0: 0.28
       x1: 0.66
       y1: 0.37
+  # A dye's chip fades to the right too.
+  - id: chip-dyes
+    type: item-image
+    set: Dye for Resins
+    maxSpread: 150
+    regions:
+    - x0: 0.43
+      y0: 0.32
+      x1: 0.48
+      y1: 0.44
   # An interference filter's tile is one hue with a sheen across it. 1673 shows every colour at once.
   - id: chip-filters
     type: item-image
