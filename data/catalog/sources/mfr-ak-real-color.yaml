@@ -1,0 +1,32 @@
+id: mfr-ak-real-color
+kind: manufacturer
+# The lacquers of AK Interactive, a brand of their own in the PAINT catalog. The same shop as mfr-ak-interactive.
+catalog: paints
+strategy: woo-paints
+baseUrl: https://ak-interactive.com
+scope:
+  manufacturer: AK Interactive
+  # Without it the shop's interface answers in Spanish.
+  extraParams:
+    lang: en
+  categories:
+    - real-colors-en
+politeness:
+  # The shop refuses every reader that calls itself a bot, see mfr-ak-interactive.yaml.
+  uaProfile: browser
+  rps: 0.4
+  timeoutSeconds: 60
+contract:
+  # 234 products on 2026-12-27: 181 bottles and 53 sets.
+  minCount: 200
+  maxDropPct: 50
+  requiredFieldRates:
+    name: 1.0
+    sku: 1.0
+crossoverToProducts:
+  reason: >
+    A boxed set is a product, not a paint (maintainer decision 2026-08-05), and the shop's titles do not say that they are
+    one ("WWII Luftwaffe Early War Colors"), but their numbers do. AK's other source rules in the same way.
+  category: paint-set
+  anyOf:
+    - codeMatches: '^RCS\d+$'

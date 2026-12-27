@@ -1,0 +1,17 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+#
+# Of this maker of artists' colours only the FW inks are read, which miniature painters use. The chart of the maker's
+# catalogue (data/paints/lists/daler-rowney.yaml) has them all; its site shows five without their number.
+name: Daler-Rowney
+maker: daler-rowney
+boxesOf: [daler-rowney]
+ranges:
+  FW Acrylic Ink: {type: Ink, volumeMl: 30, container: dropper}
+  FW Pearlescent Acrylic Ink: {type: Ink, volumeMl: 30, container: dropper, finish: Metallic}
+harvest:
+  isOnlySource: true
+  barcodes: {begin: '50[78]|5011386', article: '(D[0-9]{9})'}
+  shop: {source: mfr-daler-rowney, titles: '(?<range>FW (?:Pearlescent )?Acrylic Ink): (?<name>.+)'}
+  ranges:
+  - {set: FW Acrylic Ink, shelves: [FW Acrylic Ink], codes: 'D160029[0-9]{3}'}
+  - {set: FW Pearlescent Acrylic Ink, shelves: [FW Pearlescent Acrylic Ink], codes: 'D603201[0-9]{3}'}

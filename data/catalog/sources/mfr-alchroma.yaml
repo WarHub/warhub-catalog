@@ -1,0 +1,48 @@
+id: mfr-alchroma
+kind: manufacturer
+makes: [alchroma]
+# Feeds the PAINT catalog: `warhub paints` reads these rows. Without this line `warhub products` would
+# publish every paint a second time, as a product.
+catalog: paints
+strategy: sitemap-sd-paints
+baseUrl: https://www.alchroma.com
+scope:
+  manufacturer: Alchroma
+  # The sitemap has only the German pages, and the sets have German names there. So the English shelves are read.
+  listings:
+    - https://www.alchroma.com/en/shop/category/acrylic-paints-4/mono-pigmented-13/page/1
+    - https://www.alchroma.com/en/shop/category/acrylic-paints-4/mono-pigmented-13/page/2
+    - https://www.alchroma.com/en/shop/category/acrylic-paints-4/mixtures-3/page/1
+    - https://www.alchroma.com/en/shop/category/acrylic-paints-4/mixtures-3/page/2
+    - https://www.alchroma.com/en/shop/category/acrylic-paints-4/metal-8/page/1
+    - https://www.alchroma.com/en/shop/category/acrylic-paints-4/fluorescent-6/page/1
+    - https://www.alchroma.com/en/shop/category/utilities-7/page/1
+    - https://www.alchroma.com/en/shop/category/sets-and-boxes-2/page/1
+    - https://www.alchroma.com/en/shop/category/tools-9/page/1
+  # "Replace defective paint" is a form and no product.
+  productUrl: '/en/shop/(?!replace-)[^/]+-(?<id>[0-9]+)$'
+  page:
+    # A tag beside the name, and the button that chooses the colour.
+    ml: 'href="/en/shop\?tags=[^"]*"[^>]*>\s*<span[^>]*>([0-9]+)ml</span>'
+    hex: 'name="o_wsale_attribute_color_selector" style="background:(#[0-9a-fA-F]{6})"'
+politeness:
+  rps: 0.4
+contract:
+  # 85 paints, thinners and clear coats, 13 sets of eight, the Big Box in two forms and 2 packs of empty bottles
+  # on 2026-12-27.
+  minCount: 87
+  maxDropPct: 30
+  requiredFieldRates:
+    name: 1.0
+    sku: 1.0
+    ean: 0.95
+crossoverToProducts:
+  reason: >
+    The number says what a row is: 001 to 813 a bottle, 901 to 913 a set of eight, 990 and 991 the Big Box
+    with and without its wooden box, and Z a pack of empty bottles. Measured 2026-12-27 on all rows.
+  category: paint-set
+  anyOf:
+    - codeMatches: '^9[0-9]{2}$'
+    - codeMatches: '^Z[0-9]{3}$'
+      category: hobby-auxiliary
+      role: tool

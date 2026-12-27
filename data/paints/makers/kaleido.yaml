@@ -1,0 +1,52 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+#
+# The list `Kaleido` of paints/arcturus is not used. It has the Omni Series (OM ...) too, which the maker's shop had
+# only sold in advance when this was written, and it names some paints otherwise than the maker.
+name: Kaleido ColorWorks
+maker: gaahleri
+boxesOf: [gaahleri]
+ranges:
+  Primary Colors: {type: Standard, volumeMl: 20, container: bottle}
+  Mecha Colors: {type: Standard, volumeMl: 20, container: bottle}
+  Auto Colors: {type: Standard, volumeMl: 20, container: bottle}
+  Metal Colors: {type: Metallic, volumeMl: 20, container: bottle, finish: Metallic}
+  Translucent Colors: {type: Transparent, volumeMl: 20, container: bottle}
+  Primers: {type: Primer, role: primer, volumeMl: 60, container: bottle}
+  Varnishes: {type: Varnish, role: varnish, volumeMl: 60, container: bottle}
+  Auxiliaries: {type: Technical, role: medium, volumeMl: 60, container: bottle}
+names:
+- {role: cleaner, code: '^KT103$'}
+harvest:
+  isOnlySource: true
+  shop: {source: mfr-gaahleri, titles: '(?<code>K[CMPTV]?[0-9]{3}) (?<name>.+?)(?: [0-9]+ml)?'}
+  # The finish is the word on the bottle. Of K317 to K328 it says "Gloss", also of the two called metallic gold; their
+  # pictures, numbers and price are those of the metallic colours, so they are taken for such. A pearl colour is metallic.
+  ranges:
+  - {set: Primary Colors, codes: 'K0(?:[0-2][0-9]|3[0-6])', finish: Gloss}
+  - {set: Primary Colors, codes: 'K0[34][0-9]', finish: Matte}
+  - {set: Mecha Colors, codes: 'K1[0-9]{2}', finish: Gloss}
+  - {set: Auto Colors, codes: 'K2[0-9]{2}', finish: Gloss}
+  - {set: Auto Colors, codes: 'K3[0-9]{2}', finish: Metallic}
+  - {set: Metal Colors, codes: 'KM[0-9]{3}'}
+  - {set: Translucent Colors, codes: 'KC[0-9]{3}'}
+  - {set: Primers, codes: 'KP10[1-3]', volumeMl: 60, finish: Matte}
+  - {set: Primers, codes: 'KP1[0-9]{2}', volumeMl: 60, finish: Gloss}
+  - {set: Varnishes, codes: 'KV1[0-9]{2}', volumeMl: 60}
+  - {set: Auxiliaries, codes: 'KT1[0-9]{2}', volumeMl: 60}
+  paints:
+    K113: {name: Azure Blue}
+    K303: {name: Metallic Racing Red}
+    KM002: {name: Gun Metal}
+    # The bottle, the picture and the shop's article number say "Clear", its titles "Translucent".
+    KC001: {name: Clear White}
+    KC002: {name: Clear Black}
+    KC003: {name: Clear Red}
+    KC004: {name: Clear Orange}
+    KC005: {name: Clear Yellow}
+    KC006: {name: Clear Green}
+    KC007: {name: Clear Teal}
+    KC008: {name: Clear Blue}
+    KC009: {name: Clear Purple}
+    KC010: {name: Clear Pink}
+    KC011: {name: Clear Brown}
+    KC012: {name: Clear Amber}

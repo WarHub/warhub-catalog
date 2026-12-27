@@ -1,5 +1,5 @@
-# Hand-read from the maker's own catalogue: the ranges its shop has never shown our reader, and which old
-# acrylic each 3rd Gen colour took over from. AK's other paints are read from its shop.
+# Hand-read from the maker's own catalogue and leaflets: the paints its shop does not show our reader, and which
+# old acrylic each 3rd Gen colour took over from. AK's other paints are read from its shop.
 #
 # Read by `warhub paints`. `ranges` are paints to add, by code. `replaces` maps a 3rd Gen code to
 # what the catalogue's equivalence tables print beside it under "AK old reference" (the AFV, Figure
@@ -13,6 +13,25 @@ ak-interactive:
       url: https://ak-masters.com/app/pdf/AK_Catalogue2026.pdf
       pages: '14-17, 51, 53, 56, 57, 61-63, 69, 83-85, 89, 98, 99, 101'
       read: '2026-12-23'
+    - title: 'Conversion chart, Abteilung 502 oils'
+      url: https://ak-masters.com/app/pdf/Conversion_chart_ABT502OIL.pdf
+      read: '2026-12-27'
+    - title: 'Deep Shades'
+      url: https://ak-masters.com/app/pdf/a5%20deep%20shades%20links.pdf
+      pages: '2-4'
+      read: '2026-12-27'
+    - title: 'Wargame Washes'
+      url: https://ak-masters.com/app/pdf/WARGAME_WASHES_2023.pdf
+      read: '2026-12-27'
+    - title: 'Pigments, the old shop of Abteilung 502 (pages of 2017 and 2018 in the archive)'
+      url: https://web.archive.org/web/20170512054452/http://abteilung502.com/product-category/pigments/
+      read: '2026-12-27'
+    - title: 'Primers, the shop of AK in 2019 (in the archive, like the pages of the filters and varnishes there)'
+      url: https://web.archive.org/web/20190821/https://ak-interactive.com/product-category/paints/paints-acrylics/paints-acrylics-primers/
+      read: '2026-12-27'
+    - title: 'Liquid pigments, the shop of AK in 2022 and 2024 (in the archive)'
+      url: https://web.archive.org/web/20240301/https://ak-interactive.com/product-category/paints/liquid-pigments/
+      read: '2026-12-27'
   ranges:
     # Page 56. AK prints no size; its fixer, in the same jar, is 35 ml, and so are the pigments in the shops.
     - set: Pigments
@@ -219,6 +238,211 @@ ak-interactive:
         AK1232: {name: Bloody Land}
         AK1233: {name: Sorcery Ground}
         AK1234: {name: Volcanic Earth}
+    # A black wax of the same range, "it does not have a metallic finish".
+    - set: True Metal
+      url: https://ak-interactive.com/product/true-wax-pure-black/
+      type: Standard
+      paints:
+        AK465: {name: Pure Black, metallic: false, volumeMl: 20, container: tube}
+    # AK's leaflets of two ranges for wargames that its catalogue of 2026 does not show. The shop sells some of
+    # each and has no page of the others (2026-12-27); AK does not say that it withdrew them.
+    - set: Deep Shades
+      url: https://ak-masters.com/app/pdf/a5%20deep%20shades%20links.pdf
+      paints:
+        AK13004: {name: Hazel Brown}
+        AK13005: {name: Invocation Purple}
+        AK13007: {name: Greendark}
+        AK13008: {name: Blue Moon}
+        AK13009: {name: Carmine Dawn}
+    - set: Deep Shades
+      url: https://ak-masters.com/app/pdf/a5%20deep%20shades%20links.pdf
+      status: suspected-discontinued
+      paints:
+        AK13001: {name: Black Night}
+        AK13002: {name: Pure Grime}
+        AK13003: {name: Reddish Filth}
+        AK13006: {name: Human Skin}
+        AK13010: {name: Deep Shade Medium, type: Technical}
+    - set: Wargame Wash
+      url: https://ak-masters.com/app/pdf/WARGAME_WASHES_2023.pdf
+      paints:
+        AK14209: {name: Blue Grey Wash}
+        AK14210: {name: Greyish Green Wash}
+    - set: Wargame Wash
+      url: https://ak-masters.com/app/pdf/WARGAME_WASHES_2023.pdf
+      status: suspected-discontinued
+      paints:
+        AK14201: {name: Black Wash}
+        AK14202: {name: Dark Wash}
+        AK14203: {name: Brown Wash}
+        AK14204: {name: Dark Rust Wash}
+        AK14205: {name: Extreme Rust Wash}
+        AK14206: {name: Light Rust Wash}
+        AK14207: {name: Deep Blue Wash}
+        AK14208: {name: Dark Grey Wash}
+        AK14211: {name: Green Wash}
+        AK14212: {name: Yellow Wash}
+        AK14213: {name: Violet Wash}
+        AK14214: {name: Thinner Fruit Scent, type: Technical}
+    # The oils that AK's chart from the old numbers to the new ones calls discontinued.
+    - set: Abteilung 502 Oils
+      url: https://ak-masters.com/app/pdf/Conversion_chart_ABT502OIL.pdf
+      status: discontinued
+      volumeMl: 20
+      container: tube
+      paints:
+        ABT080: {name: Brown Wash}
+        ABT090: {name: Industrial Earth}
+        ABT150: {name: Field Grey}
+        ABT180: {name: Copper Oxide Blue (Patina)}
+        ABT200: {name: Metallic Gold, type: Metallic, metallic: true}
+        ABT205: {name: Metallic Silver, type: Metallic, metallic: true}
+        ABT210: {name: Metallic Copper, type: Metallic, metallic: true}
+        ABT220: {name: Dark Brick Red}
+        ABT225: {name: Midnight Blue}
+        ABT230: {name: Blue-Green}
+        ABT245: {name: Sand Brown}
+        ABT260: {name: Patina Oxide}
+        ABT500: {name: Gundam Blue}
+        ABT520: {name: Dead Flesh}
+        ABT525: {name: Ghost Grey}
+    # An oil of the old shop of Abteilung 502 that the chart does not name; its page is in the archive. That of ABT505
+    # calls it Coagulated Blood, and by the chart it is AKABT505 Madder Carmin today, so it is not here.
+    - set: Abteilung 502 Oils
+      url: https://web.archive.org/web/20180419080326/http://abteilung502.com/product/engine-grease/
+      status: suspected-discontinued
+      volumeMl: 20
+      container: tube
+      paints:
+        ABT160: {name: Engine Grease}
+    # The pigments of that shop that AK's own does not sell. Each has its number from its page in the archive of
+    # 2017 and 2018. AK has not said that it withdrew them. The numbers with an F had no P then: ABTF611 is
+    # ABTPF611 today.
+    - set: Abteilung 502 Pigments
+      url: https://web.archive.org/web/20170512054452/http://abteilung502.com/product-category/pigments/
+      status: suspected-discontinued
+      volumeMl: 20
+      container: jar
+      paints:
+        ABTF606: {name: Plasma Burn}
+        ABTF607: {name: Metallic Silver}
+        ABTF612: {name: Brass}
+        ABTF613: {name: Copper}
+        ABTF616: {name: Marine Silver}
+        ABTF617: {name: Sulfur Yellow}
+        ABTP022: {name: Ashes White}
+        ABTP025: {name: Standard Rust}
+        ABTP026: {name: Concrete}
+        ABTP028: {name: Europe Dust}
+        ABTP031: {name: Vietnam Earth}
+        ABTP033: {name: Dark Mud}
+        ABTP034: {name: Russian Earth}
+        ABTP035: {name: Ashes Grey}
+        ABTP037: {name: Gulf War Sand}
+        ABTP039: {name: Urban Industry Dirt}
+        ABTP042: {name: Ochre Rust}
+        ABTP048: {name: Faded Moss Green}
+        ABTP049: {name: Fresh Moss Green}
+        ABTP051: {name: Light Moss Green}
+        ABTP052: {name: Bright Iron}
+        ABTP060: {name: Trench Heart}
+        ABTP230: {name: Old Rust}
+        ABTP232: {name: Dry Mud}
+        ABTP234: {name: Rubbel Dust}
+        ABTP238: {name: Brown Rust}
+        ABTP414: {name: Track Rust}
+        ABTP415: {name: Light European Earth}
+        ABTP416: {name: Fresh Rust}
+        ABTP417: {name: Desert Sand}
+    # What AK's shop sold in 2019, by its pages in the archive, and has no page for today. AK has not said that it
+    # withdrew them.
+    - set: Primer
+      url: https://web.archive.org/web/20190821/https://ak-interactive.com/product-category/paints/paints-acrylics/paints-acrylics-primers/
+      status: suspected-discontinued
+      volumeMl: 60
+      container: bottle
+      paints:
+        AK175: {name: Grey Primer}
+        AK176: {name: Dark Yellow Primer}
+        AK177: {name: White Primer}
+        AK178: {name: Black Primer}
+        AK179: {name: Russian Primer}
+        AK180: {name: Red Primer}
+        AK181: {name: Desert Sand Primer}
+        AK182: {name: Olive Drab Primer}
+        AK184: {name: Rust Primer}
+        AK185: {name: Tracks Primer}
+    - set: Weathering Effects
+      url: https://web.archive.org/web/20190821/https://ak-interactive.com/product-category/paints/paints-weathering/weathering-filters/
+      status: suspected-discontinued
+      volumeMl: 35
+      container: jar
+      paints:
+        AK3017: {name: Uniform Definition Filter Green Glaze}
+        AK3018: {name: Uniform Definition Filter Brown Glaze}
+        AK3019: {name: Uniform Definition Filter Dark Brown Glaze}
+    # The same varnishes as AK190 to AK192, in the bottle of the old acrylics.
+    - set: Auxiliary Products
+      url: https://web.archive.org/web/20190821/https://ak-interactive.com/product-category/auxiliary-products/auxiliary-products-varnish/
+      status: suspected-discontinued
+      volumeMl: 17
+      container: dropper
+      paints:
+        AK775: {name: Matte Varnish}
+        AK776: {name: Satin Varnish}
+        AK777: {name: Glossy Varnish}
+    # A spray of the shop of 2019, and two of the series for wargames, of that of 2023.
+    - set: Spray
+      url: https://web.archive.org/web/20190821/https://ak-interactive.com/product/71702/
+      status: suspected-discontinued
+      volumeMl: 150
+      container: spray
+      paints:
+        AK1022: {name: Aluminium, metallic: true}
+    - set: Spray
+      url: https://web.archive.org/web/20230601/https://ak-interactive.com/product-category/ak-spray/
+      status: suspected-discontinued
+      volumeMl: 400
+      container: spray
+      paints:
+        AK1051: {name: Blue Berets}
+        AK1055: {name: Pretorian Yellow}
+    # The rest of the two ranges of liquid pigments, by their pages of 2022 to 2024.
+    - set: Wargame Liquid Pigments
+      url: https://web.archive.org/web/2022/https://ak-interactive.com/product-category/paints/liquid-pigments/
+      status: suspected-discontinued
+      paints:
+        AK1201: {name: Acid Yellow}
+        AK1203: {name: Chaos Dirt}
+        AK1206: {name: Psychic Blue}
+        AK1207: {name: Light Rust Dust}
+        AK1208: {name: Dark Rust Dust}
+        AK1209: {name: Fire Breath}
+        AK1210: {name: Light Clay}
+        AK1212: {name: Green Oxide}
+        AK1214: {name: Medium Earth}
+        AK1215: {name: Desert Dust}
+        AK1236: {name: Green Fluor}
+        AK1237: {name: Yellow Fluor}
+        AK1238: {name: Light Orange Fluor}
+        AK1239: {name: Orange Fluor}
+        AK1240: {name: Red Fluor}
+        AK1241: {name: Pink Fluor}
+        AK1242: {name: Purple Fluor}
+        AK1243: {name: Blue Fluor}
+    - set: Liquid Pigments
+      url: https://web.archive.org/web/20240301/https://ak-interactive.com/product-category/paints/liquid-pigments/
+      status: suspected-discontinued
+      paints:
+        AK14001: {name: Standard Rust}
+        AK14002: {name: Ochre Rust}
+        AK14003: {name: Old Rust}
+        AK14004: {name: Dark Earth}
+        AK14006: {name: Concrete}
+        AK14008: {name: Vietnam Earth}
+        AK14010: {name: Ochre Earth}
+        AK14012: {name: Dry Mud}
+        AK14013: {name: Dark Mud}
   # Ranges in which the archive has paints that neither the catalogue nor AK's shop lists, though the
   # catalogue prints 566 of the 571 acrylics that shop sells (read 2026-12-23) and no set on sale there
   # names one. AK never says it withdrew them, so those paints are suspected-discontinued.

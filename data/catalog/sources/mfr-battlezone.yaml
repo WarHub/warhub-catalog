@@ -1,0 +1,55 @@
+id: mfr-battlezone
+kind: manufacturer
+makes: [coat-darmes]
+# Feeds the PAINT catalog: `warhub paints` reads these rows. Without this line `warhub products` would
+# publish every paint a second time, as a product.
+catalog: paints
+strategy: sitemap-sd-paints
+baseUrl: https://www.battlezone-miniatures.co.uk
+scope:
+  # Battlezone Miniatures has owned Coat d'Arms since July 2024. blackhat.co.uk, the shop of the owner before
+  # it, and coatdarms.com lead here. Its own figures, terrain and movement trays are not read.
+  manufacturer: Coat d'Arms
+  currency: gbp
+  # The shop has no sitemap. A shelf is one page. The shelves of brushes and empty pots (2451 to 2453) have an
+  # article each without a number, and are left out.
+  listings:
+    - https://www.battlezone-miniatures.co.uk/shop/category/159   # Fantasy Range, ink washes and varnishes too
+    - https://www.battlezone-miniatures.co.uk/shop/category/160   # Military Range
+    - https://www.battlezone-miniatures.co.uk/shop/category/2387  # WWII
+    - https://www.battlezone-miniatures.co.uk/shop/category/169   # Super Washes
+    - https://www.battlezone-miniatures.co.uk/shop/category/2446  # Brushscape
+    - https://www.battlezone-miniatures.co.uk/shop/category/2447  # Super Shader
+    - https://www.battlezone-miniatures.co.uk/shop/category/2449  # Paint Sets
+    - https://www.battlezone-miniatures.co.uk/shop/category/2448  # Triads
+  productUrl: '/shop/product/(?<id>[0-9]+)$'
+  page:
+    name: '<h3>\s*([^<]+?)\s*</h3>'
+    # The number on the pot is the end of the shop's: TWCD101 is 101 White, and CDA0401 is 401 Grass Green. The
+    # boxes have no other number than CDA0901 and CDATR01.
+    mpn: 'name="sku" type="hidden" value="(?:TWCD|CDA0(?=4))?([A-Z0-9]+)"'
+    ml: 'Pot size ([0-9]+) ?ml'
+    price: '<span>[^<]* - &#163;([0-9.]+)</span>'
+    imageUrl: 'data-big="([^"]+)"'
+    description: '<div class="product-description">(.*?)</div>'
+  contents: lines
+  # The deal of the whole range says "Fantasy 101 - 177" and names no paint.
+  contentsNot: '^(Fantasy|Military|WW2) [0-9]{3} - [0-9]{3}$'
+politeness:
+  # The site has no robots.txt.
+  rps: 0.4
+contract:
+  # 162 pots, 20 sets and deals and 25 triads on 2026-12-27.
+  minCount: 176
+  requiredFieldRates:
+    name: 1.0
+    sku: 1.0
+crossoverToProducts:
+  reason: >
+    The shop's number says what a row is: three digits are a pot, CDA09 a box of paints, CDATR a triad and
+    CDAPD a deal of several boxes' worth. Read 2026-12-27 on all rows.
+  category: paint-set
+  anyOf:
+    - codeMatches: '^CDA'
+# "901 - Starter Set", "CDATR01 - Military Green Triad", "PAINTDEAL 01 - Fantasy Deal."
+titleAdds: ['^(?:[0-9]{3}|CDATR[0-9]{2}|PAINTDEAL [0-9]{2}) - ', '\.']

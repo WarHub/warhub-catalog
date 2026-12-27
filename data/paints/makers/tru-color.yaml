@@ -1,0 +1,30 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+#
+# The maker has no shop. Its paints are those of data/paints/lists/tru-color.yaml. The list `TruColor` of
+# paints/arcturus is not used: it has 731 of them, many under names that stand a line off, and it takes no code
+# for another paint only when the names agree, so each such paint would stand here twice.
+name: Tru-Color Paint
+maker: tru-color-paint
+boxesOf: [tru-color-paint]
+ranges:
+  Air Brush Ready Paint: {type: Standard, volumeMl: 30, container: bottle}
+  Matte, Sprayable Paint: {type: Standard, volumeMl: 30, container: bottle, finish: Matte}
+  High Gloss Automobile Paints: {type: Standard, volumeMl: 30, container: bottle}
+  High Gloss Automobile Metallic & Pearlescent Paints: {type: Metallic, volumeMl: 30, container: bottle}
+  Automotive Interior Colors: {type: Standard, volumeMl: 30, container: bottle, finish: Matte}
+  Automotive Engine Colors: {type: Standard, volumeMl: 30, container: bottle, finish: Gloss}
+  Flat, Brushable Paint: {type: Standard, volumeMl: 30, container: bottle, finish: Matte}
+  Military - Naval Ships: {type: Standard, volumeMl: 30, container: bottle}
+  Military - Aircraft: {type: Standard, volumeMl: 30, container: bottle}
+  Military - Armaments: {type: Standard, volumeMl: 30, container: bottle}
+  Military - World War I Equipment: {type: Standard, volumeMl: 30, container: bottle, finish: Matte}
+  Specialty Paints for 3D Printed and Cast Resin Parts: {type: Standard, volumeMl: 30, container: bottle}
+  Spray Cans: {type: Spray, container: spray}
+names:
+- {role: varnish, code: '^TCP-(014|017|018|4001|4002)$'} # Satin, Flat, Gloss and the two clear sprays
+- {role: medium, code: '^TCP-(015|310|999)$'}
+- {role: primer, code: '^TCP-4209$'}
+- {role: colour, name: ' Medium Green$'} # no medium
+- {name: '^Kandy ', isClear: true} # "Transparent Blue"
+harvest:
+  isOnlySource: true

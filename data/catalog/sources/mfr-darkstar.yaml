@@ -1,0 +1,41 @@
+id: mfr-darkstar
+kind: manufacturer
+makes: [darkstar]
+# Feeds the PAINT catalog: `warhub paints` reads these rows. Without this line `warhub products` would
+# publish every paint a second time, as a product.
+catalog: paints
+strategy: woo-paints
+baseUrl: https://www.darkstarmini.co.uk
+scope:
+  manufacturer: Darkstar
+  categories: [single-paints, triads]
+  # `sku` is a number of the shop's own (46817). The maker's number and the barcode stand in the table
+  # below each paint.
+  codeAttribute: MPN
+  barcodeAttribute: GTIN
+  # Every box is a bundle whose page names the bottles in it. The table below a box names colours too, but
+  # that of the full set has the thinner in place of Victorian Gold (2026-12-27).
+  bundles: true
+# Stands and signs for shops, and a bundle of 200 bottles for retailers.
+excludeKeys: ['35808', '35810', '35811', '35812', '35826']
+titleAdds: ['^Darkstar: ']
+politeness:
+  # robots.txt (read 2026-12-27) forbids nothing.
+  rps: 0.4
+contract:
+  # 40 paints and 16 boxes on 2026-12-27.
+  minCount: 48
+  maxDropPct: 20
+  requiredFieldRates:
+    name: 1.0
+    # Four of the boxes have no number.
+    sku: 0.9
+    ean: 0.7
+crossoverToProducts:
+  reason: >
+    The shelf `triads` holds the boxes, of three bottles up to all forty, and nothing else. Read 2026-12-27
+    on all 56 rows.
+  category: paint-set
+  withoutCode: true
+  anyOf:
+    - hintContainsAny: {categorySlugs: [triads]}

@@ -1,0 +1,35 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+# The ranges are named as on the labels and the backs of the boxes. The shop says "Sketch Paint", and "Genesis" for Base.
+name: Cuttlefish Colors
+maker: cephalopod-studios
+boxesOf: [cephalopod-studios]
+finish: Matte
+ranges:
+  # "100% opaque"
+  Base: {type: Base, volumeMl: 22, container: dropper}
+  # "pre-thinned, semi-opaque"
+  Sketch: {type: Standard, volumeMl: 22, container: dropper}
+  # "pre-thinned, transparent"
+  Glaze: {type: Glaze, volumeMl: 22, container: dropper}
+  Mediums: {type: Technical, role: medium}
+harvest:
+  isOnlySource: true
+  shop:
+    source: mfr-cuttlefish-colors
+    # The label and the boxes print CFC-0041, and the shop has the number only in the names of its pictures.
+    pictures: '^Bottle-Single-(?<code>[0-9]{4})-'
+    codeBegins: CFC-
+  ranges:
+  - {set: Mediums, shelves: [mediums]}
+  - {set: Base, tags: [Base, Metallic], metallic: true}
+  - {set: Base, tags: [Base], metallic: false}
+  - {set: Sketch, tags: [Sketch Paint, Metallic], metallic: true}
+  - {set: Sketch, tags: [Sketch Paint], metallic: false}
+  - {set: Glaze, tags: [Glaze, Metallic], metallic: true}
+  - {set: Glaze, tags: [Glaze], metallic: false}
+  paints:
+    CFC-0004: {name: Lynsanity Lavender}
+    CFC-0143: {name: Dragon's Eye Blue}
+    # The shop files each under the other's range. The label and the boxes say this.
+    CFC-0041: {set: Sketch}
+    CFC-0094: {set: Glaze}

@@ -1,0 +1,13 @@
+id: mfr-badger-price-list
+kind: manufacturer
+makes: [badger-air-brush]
+# THE BOXED SETS IN BADGER'S LAST PRICE LIST, read by hand from the PDF, because no program reads it: number, barcode,
+# and the paints where the list or the maker's chart names them. The paints are in data/paints/lists/badger.yaml.
+catalog: paints
+strategy: none
+crossoverToProducts:
+  reason: >
+    Every row is a boxed set.
+  category: paint-set
+  anyOf:
+    - codeMatches: '.'

@@ -1,6 +1,7 @@
 # What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
 name: AK Real Color
 maker: ak-interactive
+boxesOf: [ak-interactive]
 arcturus: AKRC
 ranges:
   Real Colors - AFV: {type: Standard, volumeMl: 10, container: jar}
@@ -10,7 +11,14 @@ ranges:
   Real Colors - Standard (Dropper): {type: Standard, volumeMl: 10, container: jar}
   Real Colors - Varnish: {type: Varnish, volumeMl: 10, container: jar}
   Real Colors - Air: {type: Air, volumeMl: 10, container: jar}
+  Real Colors - Thinner: {type: Technical, role: medium, container: bottle}
 harvest:
+  shop:
+    source: mfr-ak-real-color
+  ranges: # what is not on the printed list
+  - {set: Real Colors - Standard (Dropper), codes: 'RC\d{3}', shelves: [rc-standard-en], volumeMl: 18, container: dropper}
+  - {set: Real Colors - Civil (Dropper), codes: 'RC\d{3}', shelves: [rc-civil-en], volumeMl: 18, container: dropper}
+  - {set: Real Colors - Military (Dropper), codes: 'RC\d{3}', shelves: [rc-military-en], volumeMl: 18, container: dropper}
   barcodes:
     ofProducts: true
     begin: '843(?:5568|6535|6564)'

@@ -1,0 +1,31 @@
+id: mfr-tru-color-sets
+kind: manufacturer
+makes: [tru-color-paint]
+# The boxed sets alone. The maker has no shop; its paints are in data/paints/lists/tru-color.yaml.
+catalog: paints
+strategy: set-pages
+baseUrl: https://trucolorpaint.com
+scope:
+  manufacturer: Tru-Color Paint
+  # The page of the sets lists what is in most of them. Three car sets and two of the armour stand on other pages
+  # only. The page of the sets prints 10604 twice, and the box of the first has that number: the second is 10605.
+  pages: [/tru-color-paint-sets/, /paint-sets/, /military-armaments/]
+  heading: '(?:TCP-|Stock # )?(?<code>1[0-3][0-9]0[0-9])(?::| -| –)? ?(?<name>.*?)(?: \([A-Z][a-z]+,? 20[0-9]{2}\))?(?:[:;] \$ ?[0-9.]+.*)?'
+  contents: codes
+  contentsCode: 'TCP-[0-9]{3,4}'
+  contentsAfter: '^contains'
+politeness:
+  rps: 0.4
+contract:
+  # 31 sets on 2026-12-27.
+  minCount: 26
+  maxDropPct: 30
+  requiredFieldRates:
+    name: 1.0
+    sku: 1.0
+crossoverToProducts:
+  reason: >
+    Every row is a boxed set, and its number has five digits.
+  category: paint-set
+  anyOf:
+    - codeMatches: '^1[0-3]\d0\d$'

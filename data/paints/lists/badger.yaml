@@ -1,0 +1,617 @@
+# The hobby paints of Badger Air-Brush Co., from the lists that the maker itself has printed. Its sites sell no single
+# paint any more, and minitaire.com answers no program, so the lists are read from the Internet Archive's copies.
+# The price list has every number and barcode. Where it misspells a name, the catalogue's spelling stands; and the
+# catalogue and the set 1716 call 16-77 "Light Green (1947)", where the price list has "Dark Green".
+#
+# Of the list's other paints none is for models: Air-Opaque, Spectra-Tex, Imagine Air, Woods & Water, and those for
+# skin, nails and bakers. Larger bottles of the same paint are left out, and so are the decal solutions.
+#
+# Read by `warhub paints`.
+badger:
+  source: badger-price-list
+  lists:
+    - title: Retail values with UPC, 2016
+      url: https://web.archive.org/web/20160329022652id_/http://www.badgerairbrush.com:80/PDF/2016RetailValuesWithUPC.pdf
+      pages: 44-63
+      read: '2026-12-27'
+    - title: Catalogue, 2007
+      url: https://web.archive.org/web/20100106030146id_/http://badgerairbrush.com/PDF/Catalog.pdf
+      pages: 19-21
+      read: '2026-12-27'
+    - title: Minitaire Color Information, 2022
+      url: https://web.archive.org/web/20250225165338id_/http://www.minitaire.com/Images/MinitaireFlyerColorChart%20030822sm.jpg
+      read: '2026-12-27'
+    - title: RC Air Color Chart, 2022
+      url: https://web.archive.org/web/20250521214022id_/https://www.badgerairbrush.com/PDF/RC%20Air%20Color%20Chart%2007-11-22.pdf
+      pages: 1-2
+      read: '2026-12-27'
+    - title: Stynylrez, the flyer of the first 12 tones, 2017
+      url: https://web.archive.org/web/20180106184458id_/http://www.minitaire.com:80/PDF/STYNYLREZ12ToneFlyerMSRP.pdf
+      read: '2026-12-27'
+    - title: Stynylrez, the 18 tones, a picture in the shop airbrushsale.com
+      url: https://img1.wsimg.com/isteam/ip/2df281bb-ae94-4230-a68b-4aa3641eebd9/Stynylrez18ColorSwatchSquare.jpg
+      read: '2026-12-27'
+  finishes:
+    Matte: [D6-197, 16-99, 16-119, 16-120, 16-601, 16-457, 16-458]
+    Satin: [D6-198, 16-602]
+    Gloss: [D6-199, 16-20, 16-106, 16-107, 16-108, 16-109, 16-110, 16-111, 16-112, 16-113, 16-603, 16-459]
+  ranges:
+    - set: Minitaire
+      url: https://web.archive.org/web/20250225165338id_/http://www.minitaire.com/Images/MinitaireFlyerColorChart%20030822sm.jpg
+      volumeMl: 30
+      container: bottle
+      paints:
+        D6-101: {name: Base Grey, barcode: '047459141014'}
+        D6-102: {name: Raven Black, barcode: '047459141021'}
+        D6-103: {name: Snow White, barcode: '047459141038'}
+        D6-104: {name: Skull White, barcode: '047459141045'}
+        D6-105: {name: Dusty Ground, barcode: '047459141052'}
+        D6-106: {name: Desolated Beach, barcode: '047459141069'}
+        D6-107: {name: Concrete Slab, barcode: '047459141076'}
+        D6-108: {name: Rock, barcode: '047459141083'}
+        D6-109: {name: Badger Fur, barcode: '047459141090'}
+        D6-110: {name: Charred Stone, barcode: '047459141106'}
+        D6-111: {name: Coal, barcode: '047459141113'}
+        D6-112: {name: Ancient Bone, barcode: '047459141120'}
+        D6-113: {name: Mummy, barcode: '047459141137'}
+        D6-114: {name: Earth, barcode: '047459141144'}
+        D6-115: {name: Jaundice, barcode: '047459141151'}
+        D6-116: {name: Cracked Leather, barcode: '047459141168'}
+        D6-117: {name: Bark, barcode: '047459141175'}
+        D6-118: {name: Saddle Brown, barcode: '047459141182'}
+        D6-119: {name: Muddy Brown, barcode: '047459141199'}
+        D6-120: {name: Bile, barcode: '047459141205'}
+        D6-121: {name: Irradiated Yellow, barcode: '047459141212'}
+        D6-122: {name: Craven, barcode: '047459141229'}
+        D6-123: {name: Mustard Gas, barcode: '047459141236'}
+        D6-124: {name: Amber, barcode: '047459141243'}
+        D6-125: {name: Warning Yellow, barcode: '047459141250'}
+        D6-126: {name: Pumpkin, barcode: '047459141267'}
+        D6-127: {name: Citrus Orange, barcode: '047459141274'}
+        D6-128: {name: Hazard Orange, barcode: '047459141281'}
+        D6-129: {name: Scorching Red, barcode: '047459141298'}
+        D6-130: {name: Nebula Red, barcode: '047459141304'}
+        D6-131: {name: Angelic Blood, barcode: '047459141311'}
+        D6-132: {name: Innards, barcode: '047459141328'}
+        D6-133: {name: Regal Red, barcode: '047459141335'}
+        D6-134: {name: Ecchymose, barcode: '047459141342'}
+        D6-135: {name: Demonic Skin, barcode: '047459141359'}
+        D6-136: {name: Lust Pink, barcode: '047459141366'}
+        D6-137: {name: Fairytale Flesh, barcode: '047459141373'}
+        D6-138: {name: Humanoid Flesh, barcode: '047459141380'}
+        D6-139: {name: Rugged Skin, barcode: '047459141397'}
+        D6-140: {name: Cracked Soil, barcode: '047459141403'}
+        D6-141: {name: Red Clay, barcode: '047459141410'}
+        D6-142: {name: Dark Leather, barcode: '047459141427'}
+        D6-143: {name: Blood Stain Mud, barcode: '047459141434'}
+        D6-144: {name: Sky Blue, barcode: '047459141441'}
+        D6-145: {name: Werewolf Grey, barcode: '047459141458'}
+        D6-146: {name: Troll Hide, barcode: '047459141465'}
+        D6-147: {name: Spellslinger Blue, barcode: '047459141472'}
+        D6-148: {name: Lagoon Blue, barcode: '047459141489'}
+        D6-149: {name: Nautilus Blue, barcode: '047459141496'}
+        D6-150: {name: Royal Blood, barcode: '047459141502'}
+        D6-151: {name: Fresh Grass, barcode: '047459141519'}
+        D6-152: {name: Envy Green, barcode: '047459141526'}
+        D6-153: {name: Boring Green, barcode: '047459141533'}
+        D6-154: {name: Gremlin Green, barcode: '047459141540'}
+        D6-155: {name: Orc Complexion, barcode: '047459141557'}
+        D6-156: {name: Dark Green, barcode: '047459141564'}
+        D6-157: {name: Lurking Moss, barcode: '047459141571'}
+        D6-158: {name: Pestilence Flesh, barcode: '047459141588'}
+        D6-159: {name: Rotten Wood, barcode: '047459141595'}
+        D6-160: {name: Rotted Flesh, barcode: '047459141601'}
+        D6-161: {name: Swamp Ground, barcode: '047459141618'}
+        D6-162: {name: Sewage Water, barcode: '047459141625'}
+        D6-163: {name: Chrome Silver, barcode: '047459141632', metallic: true}
+        D6-164: {name: Gun Alloy, barcode: '047459141649', metallic: true}
+        D6-165: {name: Noble Gold, barcode: '047459141656', metallic: true}
+        D6-166: {name: Antique Gold, barcode: '047459141663', metallic: true}
+        D6-167: {name: Brass Monkey, barcode: '047459141670', metallic: true}
+        D6-168: {name: Copper Coin, barcode: '047459141687', metallic: true}
+    # The lists write "Ghost Tint: Green".
+    - set: Minitaire Ghost Tint
+      url: https://web.archive.org/web/20250225165338id_/http://www.minitaire.com/Images/MinitaireFlyerColorChart%20030822sm.jpg
+      volumeMl: 30
+      container: bottle
+      paints:
+        D6-169: {name: Green, barcode: '047459141694'}
+        D6-170: {name: Yellow, barcode: '047459141700'}
+        D6-171: {name: Golden Yellow, barcode: '047459141717'}
+        D6-172: {name: Orange, barcode: '047459141724'}
+        D6-173: {name: Magenta, barcode: '047459141731'}
+        D6-174: {name: Blue, barcode: '047459141748'}
+        D6-175: {name: Purple, barcode: '047459141755'}
+        D6-176: {name: Brown, barcode: '047459141762'}
+        D6-177: {name: Midnight Blue, barcode: '047459141779'}
+        D6-178: {name: Oil Discharge, barcode: '047459141786'}
+        D6-179: {name: Fresh Blood, barcode: '047459141793'}
+        D6-180: {name: Plasma Fluid, barcode: '047459141809'}
+    # The barcode that the list prints for the Flatitive, 047459141968, has a wrong check digit.
+    - set: Minitaire Additives
+      url: https://web.archive.org/web/20160329022652id_/http://www.badgerairbrush.com:80/PDF/2016RetailValuesWithUPC.pdf
+      volumeMl: 30
+      container: bottle
+      paints:
+        D6-196: {name: Flatitive}
+        D6-197: {name: Flat Coat, barcode: '047459141977'}
+        D6-198: {name: Satin Coat, barcode: '047459141984'}
+        D6-199: {name: Gloss Coat, barcode: '047459141991'}
+        D6-200: {name: Drying Retarder, barcode: '047459142004'}
+        D6-4CL: {name: Cleaner, barcode: '047459142042', volumeMl: 120}
+    # Two barcodes have a wrong check digit: 13-130 (047459131306) and 13-146 (047458131466).
+    - set: FreakFlex
+      url: https://web.archive.org/web/20160329022652id_/http://www.badgerairbrush.com:80/PDF/2016RetailValuesWithUPC.pdf
+      volumeMl: 30
+      container: bottle
+      paints:
+        13-101: {name: Body Bag Black, barcode: '047459131015'}
+        13-102: {name: Turned Ghost White, barcode: '047459131022'}
+        13-103: {name: Grave Pallor Green, barcode: '047459131039'}
+        13-104: {name: Dried Blood Red, barcode: '047459131046'}
+        13-105: {name: Arterial Blue, barcode: '047459131053'}
+        13-106: {name: Cursed Earth, barcode: '047459131060'}
+        13-107: {name: Pale Flesh, barcode: '047459131077'}
+        13-108: {name: Bad Bruise Purple, barcode: '047459131084'}
+        13-109: {name: Suntan Flesh, barcode: '047459131091'}
+        13-110: {name: Rose Flesh, barcode: '047459131107'}
+        13-111: {name: Dead Guy Gray, barcode: '047459131114'}
+        13-112: {name: Got Ill Green, barcode: '047459131121'}
+        13-113: {name: After Midnite Blue, barcode: '047459131138'}
+        13-114: {name: Sunburn Red, barcode: '047459131145'}
+        13-115: {name: Pink Eye Burgundy, barcode: '047459131152'}
+        13-116: {name: Asphyxia Blue, barcode: '047459131169'}
+        13-117: {name: Autopsy Orange, barcode: '047459131176'}
+        13-118: {name: Hot As Hell Orange, barcode: '047459131183'}
+        13-119: {name: Gravestone Gray, barcode: '047459131190'}
+        13-120: {name: Cowards Yellow, barcode: '047459131206'}
+        13-121: {name: Nicotine Yellow, barcode: '047459131213'}
+        13-122: {name: Bleached Bone Tan, barcode: '047459131220'}
+        13-123: {name: Sour Spleen Green, barcode: '047459131237'}
+        13-124: {name: Near Black, barcode: '047459131244'}
+        13-125: {name: Mummified Brown, barcode: '047459131251'}
+        13-126: {name: Road Rash Brown, barcode: '047459131268'}
+        13-127: {name: Deep Wound Maroon, barcode: '047459131275'}
+        13-128: {name: Rotten Tooth Tan, barcode: '047459131282'}
+        13-129: {name: Gang Green, barcode: '047459131299'}
+        13-130: {name: Old Wreck Rust}
+        13-131: {name: Bloody Wooden Stake, barcode: '047459131312'}
+        13-132: {name: Black Lagoon Green, barcode: '047459131329'}
+        13-133: {name: Mossy Moor Brown, barcode: '047459131336'}
+        13-134: {name: Greenzilla, barcode: '047459131343'}
+        13-135: {name: Burnt Offering Red Orange, barcode: '047459131350'}
+        13-136: {name: Hammer Horror Red-Wet, barcode: '047459131367'}
+        13-137: {name: Poisonous Plague Yellow, barcode: '047459131374'}
+        13-138: {name: Hammer Horror Red-Dry, barcode: '047459131381'}
+        13-139: {name: Reptilicus Green, barcode: '047459131398'}
+        13-140: {name: Bewitched Blue, barcode: '047459131404'}
+        13-141: {name: Oozing Acid Yellow, barcode: '047459131411'}
+        13-142: {name: Eye of Ogre Orange, barcode: '047459131428'}
+        13-143: {name: Warlock Blue, barcode: '047459131435'}
+        13-144: {name: Cat's Eye Yellow, barcode: '047459131442'}
+        13-145: {name: Goblin Green, barcode: '047459131459'}
+        13-146: {name: Ghastly Ghoul Green}
+        13-147: {name: Wooden Stake, barcode: '047459131473'}
+        13-148: {name: Banshee's Shadow Gray, barcode: '047459131480'}
+        13-149: {name: Buried Alive Brown, barcode: '047459131497'}
+        13-150: {name: Gargoyle Gray, barcode: '047459131503'}
+        13-151: {name: Silver Bullet, barcode: '047459131510', metallic: true}
+        13-152: {name: Ripper Red, barcode: '047459131527'}
+        13-153: {name: Flaming Membrane Orange, barcode: '047459131534'}
+        13-154: {name: Jack O'Lantern Orange, barcode: '047459131541'}
+        13-155: {name: Nocturna Blue, barcode: '047459131558'}
+        13-156: {name: Nosferatu Flesh, barcode: '047459131565'}
+        13-157: {name: FrankenFlesh, barcode: '047459131572'}
+        13-158: {name: Voodoo Potion Purple, barcode: '047459131589'}
+        13-159: {name: Violent Violet, barcode: '047459131596'}
+        13-160: {name: Jezebel Pink, barcode: '047459131602'}
+    # The list writes "Teal Transparent Tint".
+    - set: FreakFlex Transparent Tint
+      url: https://web.archive.org/web/20160329022652id_/http://www.badgerairbrush.com:80/PDF/2016RetailValuesWithUPC.pdf
+      volumeMl: 30
+      container: bottle
+      paints:
+        13-191: {name: Teal, barcode: '047459131916'}
+        13-192: {name: Green, barcode: '047459131923'}
+        13-193: {name: Yellow, barcode: '047459131930'}
+        13-194: {name: Maroon, barcode: '047459131947'}
+        13-195: {name: Red, barcode: '047459131954'}
+        13-196: {name: Blue, barcode: '047459131961'}
+        13-197: {name: Purple, barcode: '047459131978'}
+        13-198: {name: Brown, barcode: '047459131985'}
+        13-199: {name: Orange, barcode: '047459131992'}
+        13-200: {name: Black, barcode: '047459132005'}
+    - set: FreakFlex SFX
+      url: https://web.archive.org/web/20160329022652id_/http://www.badgerairbrush.com:80/PDF/2016RetailValuesWithUPC.pdf
+      volumeMl: 30
+      container: bottle
+      paints:
+        13-301: {name: Pearl White, barcode: '047459133019', metallic: true}
+        13-302: {name: Pearl Silver, barcode: '047459133026', metallic: true}
+        13-303: {name: Pearl Gold, barcode: '047459133033', metallic: true}
+        13-304: {name: Pearl Bronze, barcode: '047459133040', metallic: true}
+        13-305: {name: Pearl Green, barcode: '047459133057', metallic: true}
+        13-306: {name: Pearl Red, barcode: '047459133064', metallic: true}
+        13-307: {name: Pearl Blue, barcode: '047459133071', metallic: true}
+        13-308: {name: Pearl Purple, barcode: '047459133088', metallic: true}
+        13-309: {name: Iridescent Gold, barcode: '047459133095', metallic: true}
+        13-310: {name: Iridescent Orange, barcode: '047459133101', metallic: true}
+        13-311: {name: Iridescent Red, barcode: '047459133118', metallic: true}
+        13-312: {name: Iridescent Purple, barcode: '047459133125', metallic: true}
+        13-313: {name: Iridescent Blue, barcode: '047459133132', metallic: true}
+        13-314: {name: Iridescent Green, barcode: '047459133149', metallic: true}
+    # A primer that "dries to hard flat finish (except black gloss)", in 2, 4, 16 and 32 oz. bottles.
+    - set: Stynylrez
+      url: https://img1.wsimg.com/isteam/ip/2df281bb-ae94-4230-a68b-4aa3641eebd9/Stynylrez18ColorSwatchSquare.jpg
+      volumeMl: 60
+      container: bottle
+      paints:
+        SNR-201: {name: White, barcode: '047459492017', finish: Matte}
+        SNR-202: {name: Gray, barcode: '047459492024', finish: Matte}
+        SNR-203: {name: Black, barcode: '047459492031', finish: Matte}
+        SNR-204: {name: Red Brown, barcode: '047459492048', finish: Matte}
+        SNR-205: {name: Olive Green, barcode: '047459492055', finish: Matte}
+        SNR-206: {name: Neutral, barcode: '047459492062', finish: Matte}
+    # These came later, and no list of the maker gives their numbers.
+    - set: Stynylrez
+      url: https://img1.wsimg.com/isteam/ip/2df281bb-ae94-4230-a68b-4aa3641eebd9/Stynylrez18ColorSwatchSquare.jpg
+      volumeMl: 60
+      container: bottle
+      paints:
+        - {name: Light Flesh, finish: Matte}
+        - {name: Ebony Flesh, finish: Matte}
+        - {name: Dull Pink, finish: Matte}
+        - {name: Oceanic Blue, finish: Matte}
+        - {name: Metal, metallic: true}
+        - {name: Black Gloss, finish: Gloss}
+        - {name: Bronze, metallic: true}
+        - {name: Copper, metallic: true}
+        - {name: Gold, metallic: true}
+        - {name: Terracotta, finish: Matte}
+        - {name: Pale Sage, finish: Matte}
+        - {name: Pale Mustard, finish: Matte}
+    # The catalogue draws a metallic paint in speckles. The golds of the railroads and what imitates a metal are plain there.
+    - set: ModelFlex Railroad Colors
+      url: https://web.archive.org/web/20160329022652id_/http://www.badgerairbrush.com:80/PDF/2016RetailValuesWithUPC.pdf
+      volumeMl: 30
+      container: bottle
+      paints:
+        16-01: {name: Engine Black, barcode: '047459160015'}
+        16-02: {name: Reefer White, barcode: '047459160022'}
+        16-03: {name: Grimy Black, barcode: '047459160039'}
+        16-04: {name: Reefer Gray, barcode: '047459160046'}
+        16-05: {name: Weathered Black, barcode: '047459160053'}
+        16-06: {name: Antique White, barcode: '047459160060'}
+        16-07: {name: Signal Red, barcode: '047459160077'}
+        16-08: {name: Caboose Red, barcode: '047459160084'}
+        16-09: {name: Reefer Orange, barcode: '047459160091'}
+        16-10: {name: Reefer Yellow, barcode: '047459160107'}
+        16-11: {name: Concrete Gray, barcode: '047459160114'}
+        16-12: {name: Primer Gray, barcode: '047459160121'}
+        16-13: {name: Dark Tuscan Oxide Red, barcode: '047459160138'}
+        16-14: {name: Light Tuscan Oxide Red, barcode: '047459160145'}
+        16-15: {name: Maroon Tuscan Oxide Red, barcode: '047459160152'}
+        16-16: {name: Brunswick Green, barcode: '047459160169'}
+        16-17: {name: Pullman Green, barcode: '047459160176'}
+        16-18: {name: Soo Line Maroon, barcode: '047459160183'}
+        16-19: {name: Soo Line Dulux Gold, barcode: '047459160190', metallic: false}
+        16-20: {name: Super Gloss Black, barcode: '047459160206'}
+        16-21: {name: Pennsy Green, barcode: '047459160213'}
+        16-22: {name: Pennsy Maroon, barcode: '047459160220'}
+        16-23: {name: C&NW Dark Green, barcode: '047459160237'}
+        16-24: {name: U.P. Armor Yellow, barcode: '047459160244'}
+        16-25: {name: U.P. Harbor Mist Gray, barcode: '047459160251'}
+        16-26: {name: Burlington Northern Green, barcode: '047459160268'}
+        16-27: {name: NYC Gray Dark 1, barcode: '047459160275'}
+        16-28: {name: NYC Gray Light 1, barcode: '047459160282'}
+        16-29: {name: Conrail Blue, barcode: '047459160299'}
+        16-30: {name: Sand, barcode: '047459160305'}
+        16-31: {name: Santa-Fe Red, barcode: '047459160312'}
+        16-32: {name: Santa-Fe Silver, barcode: '047459160329', metallic: true}
+        16-33: {name: Santa-Fe Yellow, barcode: '047459160336'}
+        16-34: {name: Santa-Fe Blue, barcode: '047459160343'}
+        16-35: {name: Southern Pacific Lark Light Gray, barcode: '047459160350'}
+        16-36: {name: Southern Pacific Daylight Red, barcode: '047459160367'}
+        16-37: {name: Southern Pacific Scarlet Red, barcode: '047459160374'}
+        16-38: {name: Southern Pacific Daylight Orange, barcode: '047459160381'}
+        16-39: {name: Southern Pacific Letter Gray, barcode: '047459160398'}
+        16-40: {name: Southern Pacific Lark Dark Gray, barcode: '047459160404'}
+        16-41: {name: Southern Pacific Armor Yellow, barcode: '047459160411'}
+        16-42: {name: Milwaukee Orange, barcode: '047459160428'}
+        16-43: {name: Milwaukee Maroon, barcode: '047459160435'}
+        16-44: {name: Milwaukee Gray, barcode: '047459160442'}
+        16-45: {name: Milwaukee Brown, barcode: '047459160459'}
+        16-46: {name: Southern Sylvan Green, barcode: '047459160466'}
+        16-47: {name: Light Green, barcode: '047459160473'}
+        16-48: {name: Weyerhauser Yellow Green, barcode: '047459160480'}
+        16-49: {name: CSX Blue, barcode: '047459160497'}
+        16-50: {name: Insignia Yellow, barcode: '047459160503'}
+        16-51: {name: Erie Lack. Gray, barcode: '047459160510'}
+        16-52: {name: Erie Lack. Yellow, barcode: '047459160527'}
+        16-53: {name: Erie Lack. Maroon, barcode: '047459160534'}
+        16-54: {name: Rail Box Yellow, barcode: '047459160541'}
+        16-55: {name: C&NW Old Yellow, barcode: '047459160558'}
+        16-56: {name: C&NW New Zeto Yellow, barcode: '047459160565'}
+        16-57: {name: Soo Line Red, barcode: '047459160572'}
+        16-58: {name: Amtrak Red, barcode: '047459160589'}
+        16-59: {name: Amtrak Blue, barcode: '047459160596'}
+        16-60: {name: B&M Blue, barcode: '047459160602'}
+        16-61: {name: D&R.G.W. Orange, barcode: '047459160619'}
+        16-62: {name: D&R.G.W. Gold, barcode: '047459160626', metallic: false}
+        16-63: {name: Great Northern Big Sky Blue, barcode: '047459160633'}
+        16-64: {name: GN Orange, barcode: '047459160640'}
+        16-65: {name: GN Green, barcode: '047459160657'}
+        16-66: {name: Grand Trunk Western Blue, barcode: '047459160664'}
+        16-67: {name: B&O Royal Blue, barcode: '047459160671'}
+        16-68: {name: C&O Yellow, barcode: '047459160688'}
+        16-69: {name: C&O Enchantment Blue, barcode: '047459160695'}
+        16-70: {name: CSX Gray, barcode: '047459160701'}
+        16-71: {name: Wisconsin Central Maroon, barcode: '047459160718'}
+        16-72: {name: Wisconsin Central Cream, barcode: '047459160725'}
+        16-73: {name: Illinois Central Orange, barcode: '047459160732'}
+        16-74: {name: Illinois Central Brown, barcode: '047459160749'}
+        16-75: {name: GMO Red, barcode: '047459160756'}
+        16-76: {name: D&H Blue, barcode: '047459160763'}
+        16-77: {name: Northern Pacific Light Green (1947), barcode: '047459160770'}
+        16-78: {name: Northern Pacific Yellow, barcode: '047459160787'}
+        16-79: {name: Rock Island Blue, barcode: '047459160794'}
+        16-80: {name: Katy Green, barcode: '047459160800'}
+        16-81: {name: Katy Yellow, barcode: '047459160817'}
+        16-82: {name: LN Blue, barcode: '047459160824'}
+        16-83: {name: LN Gray, barcode: '047459160831'}
+        16-84: {name: LN Yellow, barcode: '047459160848'}
+        16-85: {name: Reading Green, barcode: '047459160855'}
+        16-86: {name: Mo Pac Blue, barcode: '047459160862'}
+        16-87: {name: DM&IR Maroon, barcode: '047459160879'}
+        16-88: {name: DM&IR Yellow, barcode: '047459160886'}
+        16-89: {name: Western Pacific Orange, barcode: '047459160893'}
+        16-90: {name: Penn Central Green, barcode: '047459160909'}
+        16-151: {name: BNSF Green, barcode: '047459161517'}
+        16-152: {name: BNSF Orange, barcode: '047459161524'}
+        16-153: {name: CB&Q Chinese Red, barcode: '047459161531'}
+        16-154: {name: CB&Q Gray, barcode: '047459161548'}
+        16-155: {name: Wabash Blue, barcode: '047459161555'}
+        16-156: {name: Wabash Gray, barcode: '047459161562'}
+        16-157: {name: Frisco Orange, barcode: '047459161579'}
+        16-158: {name: CP Action Yellow, barcode: '047459161586'}
+        16-159: {name: CP Action Red, barcode: '047459161593'}
+        16-160: {name: CP Tuscan Red, barcode: '047459161609'}
+        16-161: {name: CP Yellow, barcode: '047459161616'}
+        16-162: {name: CP Gray, barcode: '047459161623'}
+        16-163: {name: 'CN Red #11', barcode: '047459161630'}
+        16-164: {name: 'CN Green #11', barcode: '047459161647'}
+        16-165: {name: 'CN Orange #10', barcode: '047459161654'}
+        16-166: {name: 'CN Yellow #11', barcode: '047459161661'}
+        16-167: {name: 'CN Gray #11', barcode: '047459161678'}
+        16-168: {name: Trailer Train Yellow, barcode: '047459161685'}
+        16-169: {name: Mo Pac Eagle Blue, barcode: '047459161692'}
+        16-170: {name: Mo Pac Eagle Roof Gray, barcode: '047459161708'}
+        16-171: {name: Mo Pac Eagle Gray, barcode: '047459161715'}
+        16-172: {name: Rust, barcode: '047459161722'}
+        16-173: {name: Mud, barcode: '047459161739'}
+        16-174: {name: Earth, barcode: '047459161746'}
+        16-175: {name: Rail Brown, barcode: '047459161753'}
+        16-176: {name: Roof Brown, barcode: '047459161760'}
+        16-177: {name: New Haven Hunter Green, barcode: '047459161777'}
+        16-178: {name: New Haven Warm Orange, barcode: '047459161784'}
+        16-179: {name: New Haven Imitation Silver, barcode: '047459161791', metallic: false}
+        16-180: {name: New Haven Pullman Green, barcode: '047459161807'}
+        16-181: {name: New Haven Imitation Gold, barcode: '047459161814', metallic: false}
+        16-182: {name: New Haven Red-Orange, barcode: '047459161821'}
+        16-183: {name: New Haven Socony Red, barcode: '047459161838'}
+        16-184: {name: Lehigh Valley Cornell Red, barcode: '047459161845'}
+        16-185: {name: SAL Pullman Green, barcode: '047459161852'}
+        16-186: {name: AC Imitation Aluminum, barcode: '047459161869', metallic: false}
+        16-187: {name: C&NW Red, barcode: '047459161876'}
+        16-188: {name: D&H Gray, barcode: '047459161883'}
+        16-189: {name: B&M Maroon, barcode: '047459161890'}
+        16-190: {name: B&O Dulux Gold, barcode: '047459161906', metallic: false}
+        16-191: {name: Pullman Harbor Mist Gray, barcode: '047459161913'}
+        16-192: {name: Western Pacific Green, barcode: '047459161920'}
+        16-193: {name: CB&Q Imitation Aluminum, barcode: '047459161937', metallic: false}
+        16-194: {name: CB&Q Red, barcode: '047459161944'}
+        16-195: {name: BNSF Silver, barcode: '047459161951', metallic: true}
+        16-196: {name: BNSF Yellow, barcode: '047459161968'}
+        16-197: {name: SP/SF Overland Light Gray, barcode: '047459161975'}
+        16-198: {name: SP/SF Overland Dark Gray, barcode: '047459161982'}
+        16-199: {name: Rock Island Maroon, barcode: '047459161999'}
+        16-200: {name: Rock Island Red, barcode: '047459162002'}
+        16-201: {name: Rock Island Aluminum White, barcode: '047459162019'}
+        16-202: {name: John Deere Yellow, barcode: '047459162026'}
+        16-203: {name: John Deere Green, barcode: '047459162033'}
+        16-204: {name: Light Flesh, barcode: '047459162040'}
+        16-205: {name: Medium Flesh, barcode: '047459162057'}
+        16-206: {name: Dark Flesh, barcode: '047459162064'}
+        16-207: {name: Atlantic Coast Line Royal Purple, barcode: '047459162071'}
+        16-208: {name: Metallic Gold, barcode: '047459162088', metallic: true}
+    - set: ModelFlex Military Colors
+      url: https://web.archive.org/web/20160329022652id_/http://www.badgerairbrush.com:80/PDF/2016RetailValuesWithUPC.pdf
+      volumeMl: 30
+      container: bottle
+      paints:
+        16-91: {name: Bomber Green - FSC 34159, barcode: '047459160916'}
+        16-92: {name: S.A.C. Bomber Green - FSC 34201, barcode: '047459160923'}
+        16-93: {name: Bomber Blue - FSC 35177, barcode: '047459160930'}
+        16-94: {name: Field Drab - FSC 30118, barcode: '047459160947'}
+        16-95: {name: Green Drab - FSC 34086, barcode: '047459160954'}
+        16-96: {name: Olive Drab - FSC 34097, barcode: '047459160961'}
+        16-97: {name: Camouflage Gray - FSC 36622, barcode: '047459160978'}
+        16-98: {name: Camouflage Brown - FSC 32015, barcode: '047459160985'}
+        16-99: {name: Flat Gull Gray - FSC 36440, barcode: '047459160992'}
+        16-100: {name: European Dark Green - FSC 34092, barcode: '047459161005'}
+        16-101: {name: Medium Field Green - FSC 34095, barcode: '047459161012'}
+        16-102: {name: Forest Green - FSC 34127, barcode: '047459161029'}
+        16-103: {name: Armor Sand - FSC 30277, barcode: '047459161036'}
+        16-104: {name: Dark Green - FSC 34079, barcode: '047459161043'}
+        16-105: {name: Medium Green - FSC 34102, barcode: '047459161050'}
+    - set: ModelFlex Automotive Colors
+      url: https://web.archive.org/web/20160329022652id_/http://www.badgerairbrush.com:80/PDF/2016RetailValuesWithUPC.pdf
+      volumeMl: 30
+      container: bottle
+      paints:
+        16-106: {name: Gloss Black, barcode: '047459161067'}
+        16-107: {name: Gloss White, barcode: '047459161074'}
+        16-108: {name: Gloss Red, barcode: '047459161081'}
+        16-109: {name: Gloss Orange, barcode: '047459161098'}
+        16-110: {name: Gloss Blue, barcode: '047459161104'}
+        16-111: {name: Gloss Green, barcode: '047459161111'}
+        16-112: {name: Gloss Yellow, barcode: '047459161128'}
+        16-113: {name: Gloss Brown, barcode: '047459161135'}
+        16-114: {name: Gloss Silver, barcode: '047459161142', metallic: true}
+        16-115: {name: Midnight Blue, barcode: '047459161159'}
+        16-116: {name: Deep Red, barcode: '047459161166'}
+        16-117: {name: Bright Orange, barcode: '047459161173'}
+        16-118: {name: Sunset Yellow, barcode: '047459161180'}
+        16-119: {name: Flat Black, barcode: '047459161197'}
+        16-120: {name: Flat White, barcode: '047459161203'}
+    - set: ModelFlex Marine Colors
+      url: https://web.archive.org/web/20160329022652id_/http://www.badgerairbrush.com:80/PDF/2016RetailValuesWithUPC.pdf
+      volumeMl: 30
+      container: bottle
+      paints:
+        16-401: {name: Anti-Fouling Red Oxide, barcode: '047459164013'}
+        16-402: {name: Navy Red, barcode: '047459164020'}
+        16-403: {name: Coast Guard Red, barcode: '047459164037'}
+        16-404: {name: Coast Guard Orange, barcode: '047459164044'}
+        16-405: {name: Deck Tan, barcode: '047459164051'}
+        16-406: {name: Navy Brown, barcode: '047459164068'}
+        16-407: {name: Quartermaster Brown, barcode: '047459164075'}
+        16-408: {name: Navy Buff, barcode: '047459164082'}
+        16-409: {name: Panama Buff, barcode: '047459164099'}
+        16-410: {name: Navy White, barcode: '047459164105'}
+        16-411: {name: Deck Green, barcode: '047459164112'}
+        16-412: {name: Hull Black, barcode: '047459164129'}
+        16-413: {name: Wrought Iron Black, barcode: '047459164136'}
+        16-414: {name: Bulwarks Red, barcode: '047459164143'}
+        16-415: {name: Caprail Green, barcode: '047459164150'}
+        16-416: {name: Midship Blue, barcode: '047459164167'}
+        16-417: {name: White, barcode: '047459164174'}
+        16-418: {name: Slate Gray, barcode: '047459164181'}
+        16-419: {name: Umber, barcode: '047459164198'}
+        16-420: {name: Yellow Ochre, barcode: '047459164204'}
+        16-421: {name: Hull Cream, barcode: '047459164211'}
+        16-422: {name: Windjammer White, barcode: '047459164228'}
+        16-423: {name: Windjammer Yellow, barcode: '047459164235'}
+        16-424: {name: Windjammer Red, barcode: '047459164242'}
+        16-425: {name: Windjammer Green, barcode: '047459164259'}
+        16-426: {name: Windjammer Blue, barcode: '047459164266'}
+        16-427: {name: Salmon Buff, barcode: '047459164273'}
+        16-428: {name: Orange Ochre, barcode: '047459164280'}
+        16-429: {name: Shipyard Rust, barcode: '047459164297'}
+        16-430: {name: Shipyard Grimy Gray, barcode: '047459164303'}
+        16-431: {name: Deck Red, barcode: '047459164310'}
+        16-432: {name: Dark Deck Gray, barcode: '047459164327'}
+        16-433: {name: Tug Light Blue, barcode: '047459164334'}
+        16-434: {name: Tug Medium Blue, barcode: '047459164341'}
+        16-435: {name: Tug Deep Blue, barcode: '047459164358'}
+        16-436: {name: Tug Light Green, barcode: '047459164365'}
+        16-437: {name: Tug Olive Green, barcode: '047459164372'}
+        16-438: {name: Tug Orange, barcode: '047459164389'}
+        16-439: {name: Tug Yellow, barcode: '047459164396'}
+        16-440: {name: Tug Light Gray, barcode: '047459164402'}
+        16-441: {name: Army Corps Engineer Buff, barcode: '047459164419'}
+        16-442: {name: Golden Yellow, barcode: '047459164426'}
+        16-443: {name: Bright Silver, barcode: '047459164433', metallic: true}
+        16-444: {name: '#5 Standard Navy Gray (1937)', barcode: '047459164440'}
+        16-445: {name: '#20 Standard Deck Gray', barcode: '047459164457'}
+        16-446: {name: '5-L Light Gray (early 1941)', barcode: '047459164464'}
+        16-447: {name: '5-O Ocean Gray (early 1941)', barcode: '047459164471'}
+        16-448: {name: '5-D Dark Gray (early 1941)', barcode: '047459164488'}
+        16-449: {name: '5-H Haze Gray (late 1941)', barcode: '047459164495'}
+        16-450: {name: '5-O Ocean Gray (late 1941)', barcode: '047459164501'}
+        16-451: {name: '5-S Sea Blue A (late 1941)', barcode: '047459164518'}
+        16-452: {name: '5-N Navy Blue (late 1941)', barcode: '047459164525'}
+        16-453: {name: Deck Blue 20B (late 1941), barcode: '047459164532'}
+        16-454: {name: '#82 Black (1943)', barcode: '047459164549'}
+        16-455: {name: '5-P Pale Gray (1943)', barcode: '047459164556'}
+        16-456: {name: '5-L Light Gray (1943)', barcode: '047459164563'}
+        16-457: {name: Dull Coat, barcode: '047459164570'}
+        16-458: {name: Matte Coat, barcode: '047459164587'}
+        16-459: {name: Gloss Coat, barcode: '047459164594'}
+        16-460: {name: Retarder, barcode: '047459164600'}
+    - set: ModelFlex Add-Ons
+      url: https://web.archive.org/web/20160329022652id_/http://www.badgerairbrush.com:80/PDF/2016RetailValuesWithUPC.pdf
+      volumeMl: 30
+      container: bottle
+      paints:
+        16-600: {name: Extender, barcode: '047459166000'}
+        16-601: {name: Clear Flat, barcode: '047459166017'}
+        16-602: {name: Clear Satin, barcode: '047459166024'}
+        16-603: {name: Clear Gloss, barcode: '047459166031'}
+        16-804: {name: Flatitive, barcode: '047459168042'}
+        16-604: {name: Cleaner, barcode: '047459166048'}
+    # For the clear bodies of radio-controlled cars. RCA-311 has a wrong check digit in the price list (047459303111), which
+    # gives the other three ranges one name, "Specialty Colors", and calls RCA-332 "Pearl Light Silver".
+    - set: RC Air Standard Colors
+      url: https://web.archive.org/web/20250521214022id_/https://www.badgerairbrush.com/PDF/RC%20Air%20Color%20Chart%2007-11-22.pdf
+      volumeMl: 60
+      container: bottle
+      paints:
+        RCA-301: {name: Brilliant Orange, barcode: '047459303016'}
+        RCA-302: {name: Really Red, barcode: '047459303023'}
+        RCA-303: {name: Funky Fuchsia, barcode: '047459303030'}
+        RCA-304: {name: Grape Ape, barcode: '047459303047'}
+        RCA-305: {name: Very Violet, barcode: '047459303054'}
+        RCA-306: {name: Margarita Green, barcode: '047459303061'}
+        RCA-307: {name: Shamrock Green, barcode: '047459303078'}
+        RCA-308: {name: GoGo Green, barcode: '047459303085'}
+        RCA-309: {name: Bomber Brown, barcode: '047459303092'}
+        RCA-310: {name: Choco Brown, barcode: '047459303108'}
+        RCA-311: {name: Super White}
+        RCA-312: {name: Super Black, barcode: '047459303122'}
+        RCA-313: {name: Slate Gray, barcode: '047459303139'}
+        RCA-314: {name: Greasy Gray, barcode: '047459303146'}
+        RCA-315: {name: True Blue, barcode: '047459303153'}
+        RCA-316: {name: Tahiti Turquoise, barcode: '047459303160'}
+        RCA-317: {name: Real Teal, barcode: '047459303177'}
+        RCA-318: {name: Pacifico, barcode: '047459303184'}
+        RCA-319: {name: Gator Green, barcode: '047459303191'}
+        RCA-320: {name: Mellow Yellow, barcode: '047459303207'}
+        RCA-321: {name: Lemon Yellow, barcode: '047459303214'}
+        RCA-322: {name: Sky Blue, barcode: '047459303221'}
+        RCA-323: {name: Beach Peach, barcode: '047459303238'}
+    - set: RC Air Neon Colors
+      url: https://web.archive.org/web/20250521214022id_/https://www.badgerairbrush.com/PDF/RC%20Air%20Color%20Chart%2007-11-22.pdf
+      volumeMl: 60
+      container: bottle
+      paints:
+        RCA-324: {name: Neon Pink, barcode: '047459303245'}
+        RCA-325: {name: Neon Lemon, barcode: '047459303252'}
+        RCA-326: {name: Neon Green, barcode: '047459303269'}
+        RCA-327: {name: Neon Orange, barcode: '047459303276'}
+        RCA-328: {name: Neon Red, barcode: '047459303283'}
+        RCA-329: {name: Neon Purple, barcode: '047459303290'}
+        RCA-330: {name: Neon Berry, barcode: '047459303306'}
+    - set: RC Air Metallic Colors
+      url: https://web.archive.org/web/20250521214022id_/https://www.badgerairbrush.com/PDF/RC%20Air%20Color%20Chart%2007-11-22.pdf
+      volumeMl: 60
+      container: bottle
+      paints:
+        RCA-331: {name: Metallic White, barcode: '047459303313', metallic: true}
+        RCA-332: {name: Metallic Light Silver, barcode: '047459303320', metallic: true}
+        RCA-333: {name: Metallic Silver, barcode: '047459303337', metallic: true}
+        RCA-334: {name: Metallic Gold, barcode: '047459303344', metallic: true}
+        RCA-335: {name: Metallic Copper, barcode: '047459303351', metallic: true}
+        RCA-336: {name: Metallic Yellow, barcode: '047459303368', metallic: true}
+        RCA-337: {name: Metallic Green, barcode: '047459303375', metallic: true}
+        RCA-338: {name: Metallic Red, barcode: '047459303382', metallic: true}
+        RCA-339: {name: Metallic Blue, barcode: '047459303399', metallic: true}
+        RCA-340: {name: Metallic Purple, barcode: '047459303405', metallic: true}
+    - set: RC Air Iridescent Colors
+      url: https://web.archive.org/web/20250521214022id_/https://www.badgerairbrush.com/PDF/RC%20Air%20Color%20Chart%2007-11-22.pdf
+      volumeMl: 60
+      container: bottle
+      paints:
+        RCA-341: {name: Iridescent Gold, barcode: '047459303412', metallic: true}
+        RCA-342: {name: Iridescent Orange, barcode: '047459303429', metallic: true}
+        RCA-343: {name: Iridescent Red, barcode: '047459303436', metallic: true}
+        RCA-344: {name: Iridescent Purple, barcode: '047459303443', metallic: true}
+        RCA-345: {name: Iridescent Blue, barcode: '047459303450', metallic: true}
+        RCA-346: {name: Iridescent Green, barcode: '047459303467', metallic: true}
+    - set: RC Air Additives
+      url: https://web.archive.org/web/20250521214022id_/https://www.badgerairbrush.com/PDF/RC%20Air%20Color%20Chart%2007-11-22.pdf
+      volumeMl: 60
+      container: bottle
+      paints:
+        RCA-347: {name: Finish Shield, barcode: '047459303474'}
+        RCA-348: {name: Airbrush Cleaner, barcode: '047459303481'}

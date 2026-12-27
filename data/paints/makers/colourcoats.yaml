@@ -1,0 +1,96 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+# The ranges are the "National Service" of each page, or the heading of the printed colour chart of 2022 where the page says
+# only "WWI", cuts the words off or misspells them.
+name: Colourcoats
+maker: resolution-hobbies
+ranges:
+  Armée de l'Air: {type: Standard, container: tin}
+  Armour of the Imperial Japanese Army: {type: Standard, container: tin}
+  Australian Army: {type: Standard, container: tin}
+  British Army: {type: Standard, container: tin}
+  British Royal Navy: {type: Standard, container: tin}
+  General Colours: {type: Standard, container: tin}
+  IJA Aircraft & IJN Aircraft: {type: Standard, container: tin}
+  Imperial Japanese Navy: {type: Standard, container: tin}
+  Israeli Self Defence Force: {type: Standard, container: tin}
+  Kriegsmarine (German Navy): {type: Standard, container: tin}
+  Luftwaffe (German Air Force): {type: Standard, container: tin}
+  Miscellaneous Modern: {type: Standard, container: tin}
+  Modern Soviet Bloc Aircraft: {type: Standard, container: tin}
+  Regia Aeronautica (Italian Air Force): {type: Standard, container: tin}
+  Regia Marina (Italian Navy): {type: Standard, container: tin}
+  Regio Esercito (Italian Army): {type: Standard, container: tin}
+  Royal Air Force (Great Britain): {type: Standard, container: tin}
+  Royal Australian Air Force: {type: Standard, container: tin}
+  Royal Netherlands Air Force: {type: Standard, container: tin}
+  Royal New Zealand Air Force: {type: Standard, container: tin}
+  Soviet Army: {type: Standard, container: tin}
+  Soviet WWII Aircraft: {type: Standard, container: tin}
+  Thinners: {type: Technical, role: medium, volumeMl: 125, container: bottle}
+  USAAF, USAF, USN & USMC: {type: Standard, container: tin}
+  United States Army: {type: Standard, container: tin}
+  United States Navy: {type: Standard, container: tin}
+  Varnishes: {type: Varnish, role: varnish}
+  WWI Aircraft: {type: Standard, container: tin}
+  WWI Allied Naval Camouflage: {type: Standard, container: tin}
+  Wehrmacht (German Army): {type: Standard, container: tin}
+names:
+  # The colour of a primer, in an enamel like all the others.
+  - {name: primer, role: colour}
+  # "a translucent blue-green coating"
+  - {code: ACJ15, type: Transparent}
+harvest:
+  isOnlySource: true
+  shop:
+    source: mfr-resolution-hobbies
+    titles: 'Colourcoats (?<code>[A-Z]+[0-9]+)(?: \([A-Z][0-9]+\))? ?-? *(?<name>.+?)(?<ended> ?- ?Discontin\w*)?|(?<name>Clearcoat-Varnish-\w+)-(?<code>CC[0-9]+)|Colourcoats (?<name>Thinners) - various sizes|(?<name>Matt RED)'
+    finishes:
+      Matt: Matte
+      MATT: Matte
+      Satin: Satin
+      Satin but can be polished to a glossy finish: Satin
+  ranges:
+  - {set: Royal Netherlands Air Force, codes: 'ACD[0-9]+', metallic: false}
+  - {set: Armée de l'Air, codes: 'ACF[0-9]+', metallic: false}
+  - {set: WWI Aircraft, codes: 'ACGW[0-9]+', metallic: false}
+  - {set: IJA Aircraft & IJN Aircraft, codes: 'ACJ[0-9]+', metallic: false}
+  - {set: Luftwaffe (German Air Force), codes: 'ACL[EW][0-9]+', metallic: false}
+  - {set: Royal New Zealand Air Force, codes: 'ACNZ[0-9]+', metallic: false}
+  - {set: Royal Australian Air Force, codes: 'ACOZ[0-9]+', metallic: false}
+  - {set: Regia Aeronautica (Italian Air Force), codes: 'ACRA[0-9]+', metallic: false}
+  - {set: Royal Air Force (Great Britain), codes: 'ACRN[0-9]+', metallic: false}
+  - {set: Modern Soviet Bloc Aircraft, codes: 'ACSM[0-9]+', metallic: false}
+  - {set: Soviet WWII Aircraft, codes: 'ACS[0-9]+', metallic: false}
+  - {set: 'USAAF, USAF, USN & USMC', codes: 'ACUS[0-9]+', metallic: false}
+  - {set: British Army, codes: 'ARB[0-9]+', metallic: false}
+  - {set: Wehrmacht (German Army), codes: 'ARG[0-9]+', metallic: false}
+  - {set: Israeli Self Defence Force, codes: 'ARI[0-9]+', metallic: false}
+  - {set: Regio Esercito (Italian Army), codes: 'ARIT[0-9]+', metallic: false}
+  - {set: Armour of the Imperial Japanese Army, codes: 'ARJ[0-9]+', metallic: false}
+  - {set: Australian Army, codes: 'AROZ[0-9]+', metallic: false}
+  - {set: Soviet Army, codes: 'ARR[0-9]+', metallic: false}
+  - {set: United States Army, codes: 'ARUS[0-9]+', metallic: false}
+  - {set: WWI Allied Naval Camouflage, codes: 'GW[0-9]+', metallic: false}
+  - {set: Imperial Japanese Navy, codes: 'IJN[0-9]+', metallic: false}
+  - {set: Kriegsmarine (German Navy), codes: 'KM[0-9]+', metallic: false}
+  - {set: Miscellaneous Modern, codes: 'M[0-9]+', metallic: false}
+  - {set: British Royal Navy, codes: 'NARN[0-9]+', metallic: false}
+  - {set: Regia Marina (Italian Navy), codes: 'RM[0-9]+', metallic: false}
+  - {set: United States Navy, codes: 'US[0-9]+', metallic: false}
+  - set: Varnishes
+    codes: 'CC[0-9]+'
+    names:
+      clearcoat-varnish-gloss: Clearcoat Varnish Gloss
+      clearcoat-varnish-matt: Clearcoat Varnish Matt
+      clearcoat-varnish-satin: Clearcoat Varnish Satin
+  - {set: General Colours, codes: 'C[0-9]+'}
+  - {set: Thinners, titles: Thinners}
+  - {set: General Colours, titles: Matt RED, names: {matt red: Matt Red}}
+  paints:
+    # Aluminium. The page of each says Matt or Satin.
+    C05: {finish: Metallic}
+    ACLW25: {finish: Metallic}
+    ACRA18: {finish: Metallic}
+    ACGW05: {name: Beige (French/USAAC)}
+    ACGW15: {name: German Green (Medium) (FS34226)}
+    ACOZ08: {volumeMl: 14} # "3ml", at the price of 14

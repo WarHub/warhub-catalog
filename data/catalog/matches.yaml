@@ -391,6 +391,10 @@ joins:
   # picture is GW's of 60030209015, and it lists the edition before that as `PREVIOUS VERSION`.
   'arc-tistaminis:/products/battletome-gloomspite-gitz-pre-order': games-workshop/60030209015
   'ret-tistaminis:battletome-gloomspite-gitz-pre-order': games-workshop/60030209015
+  # Boxes of Splash Paints to which its shop gives no number, or the name in its place (2026-12-27).
+  'mfr-splash-paints:engine-color-set': splash-paints/engine-color-set
+  'mfr-splash-paints:gtlm-amg-package': splash-paints/gtd-amg-package
+  'mfr-splash-paints:military-color-set': splash-paints/military-color-set
 # `{key of a row: correct manufacturer slug}`, for a row whose source has the wrong maker. Done
 # before all else: the row is grouped, named and published as that maker's. The bar for an entry is
 # that the item's own manufacturer, or its GS1 company prefix, says otherwise, and the entry says
@@ -540,6 +544,9 @@ rejectEans:
   # Radaddel gives Perry's Desert Rats 9780201379624. 978 is the range of book numbers, and the box is 38 plastic
   # soldiers: the shop has some book's number there (2026-12-25).
   'ret-radaddel:desert-rats-1940-1943': ['9780201379624']
+  # Gaahleri's shop gives two of its Kaleido sets one barcode. Its older sets run 12 Primary (6975834948672), 24 Primary
+  # (...689), 24 Auto (...702) and 12 Metal (...719), so the number is the 24 Primary's, not the 24 Mecha's (2026-12-27).
+  'mfr-gaahleri:24-mecha-colors-set': ['6975834948689']
   # TTCombat's own shop gives two brushes one barcode. Its Kolinsky brushes run 2 (5061024728122),
   # 1 (...139), 0 (...146), 2/0 (...153), 3/0 (...160), so the number is brush 0's, not brush 3's (2026-12-24).
   'mfr-ttcombat:kolinsky-sable-brush-3': ['5061024728146']
@@ -2970,6 +2977,8 @@ supersessions:
 # `{key of a row: the maker's code}`, for a row whose number is missing or is another product's. The row joins
 # the product with this code. The shop's own number is kept beside it, unless the code only completes it.
 reassignCodes:
+  # The other article numbers of this shop come from its software, so none is read. This one is the maker's (2026-12-27).
+  'mfr-bear-cavalry:muck-mire-trench-crusade-basing-set-copy': BC050101
   # `ASM` is the distributor's prefix, and the box has Mantic's title (2026-12-25).
   'ret-gamenerdz:/hellboy-the-board-game-the-wild-hunt-expansion': MGHB102
   # Three Osprey books that are out of print at Osprey. Its number for a book is the ISBN (2026-12-25).

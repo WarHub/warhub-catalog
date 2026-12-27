@@ -13,8 +13,7 @@ scope:
     lang: en
   # The shelves to read, by their slug (2026-07-23, with the number of products on each): paints-acrylics
   # 999 (3GEN singles and sets, washes, dense), quick-gen 112, abteilung502 119 (oils, and a few books),
-  # spray lines 25+25. The English shop has no working slug for the real colors; that range comes from
-  # AK's printed list (data/paints/lists/ak-real-color.yaml) and the list in data/paints/arcturus.
+  # spray lines 25+25. The lacquers are a brand of their own and have a source of their own, mfr-ak-real-color.
   categories:
     - paints-acrylics
     - quick-gen
@@ -33,19 +32,29 @@ scope:
     # of its own goods is what counts here.
     - xtreme-metal-paints
     - paints-weathering-single
+    # ADDED 2026-12-27, after the shop's whole range (2,915 products) was compared with the catalog: every
+    # shelf with a paint, or with a box of paints, that no shelf above has.
+    - rc-markers
+    - quick-markers-en
+    - ak-playmarkers
+    - metallic-markers
+    - glow-fluor
+    - liquid-pigments
+    - weathering-washes
+    - true-metal-paints
+    - all-weathering-sets
+    - full-range
 politeness:
   # ak-interactive.com refuses every reader that calls itself a bot with a 403, also when it only wants
   # robots.txt (2026-07-23: bot 403, curl 200, browser 200). Its robots.txt allows us (only Amazon's bots
   # are kept out), so we go by a browser's name, or we could not even read it; what it says is still
   # judged under our own name.
   uaProfile: browser
-  rps: 0.5
+  rps: 0.4
   timeoutSeconds: 60
 contract:
-  # About 1,280 places on shelves, less the products that stand on two (quick-gen and the sets are also in
-  # paints-acrylics); 2026-07-23. The floor is generous, because this source is read on demand and not on
-  # a schedule.
-  minCount: 700
+  # 1,498 products on 2026-12-27.
+  minCount: 1270
   maxDropPct: 50
   requiredFieldRates:
     name: 1.0
@@ -150,8 +159,13 @@ crossoverToProducts:
     # sweep of its shelf brings them along. AK files each under its own shelf.
     - hintContainsAny: {categorySlugs: [book]}
       category: book
-    # "DELUXE EDITION BOX": the boxes of the dense acrylics are the AKAD1xx.
-    - codeMatches: '^AKAD1\d\d$'
+    # "DELUXE EDITION BOX": the boxes of the dense acrylics are the AKAD1xx. "SPECIAL BOX RC MARKERS" and "68 REAL
+    # COLORS FOR AFV" say no more, and their numbers do.
+    - codeMatches: '^(AKAD1|AKMQ?1|RCM1|RCS)\d+$'
+    # "BURNT VEHICLES", "Trains locomotive & wagon". The shelf paints-weathering-sets has four more boxes that
+    # do not say so, but figures too.
+    - hintContainsAny: {categorySlugs: [b2b-weathering-sets]}
+    - codeMatches: '^AK(1300|7010|1126[45]|11708)$'
     - hintContainsAny: {categorySlugs: [3rd-set, paints-acrylics-sets, b2b-3gen-sets]}
     - nameMatches: '\b(SET|COLLECTION|FULL RANGE|BRIEFCASE|WOODEN BOX)\b'
     # LAST: AKPACK74 is a figure boxed with the paints for it. AK files it under both shelves, and it

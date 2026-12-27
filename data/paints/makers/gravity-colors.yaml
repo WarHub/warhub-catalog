@@ -1,0 +1,35 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+#
+# The shop's "type of finishing" is that of the clear coat that every colour needs, so it says nothing about the paint.
+name: Gravity Colors
+maker: gravity-colors
+boxesOf: [gravity-colors]
+ranges:
+  Solid Colors: {type: Standard, container: bottle}
+  # Metallic, pearl and candy.
+  Effect Colors: {type: Metallic, container: bottle}
+  Chameleon: {type: Colorshift, container: bottle}
+  Primers: {type: Primer, role: primer, container: bottle}
+  Clear Coats: {type: Varnish, role: varnish, container: bottle}
+  Detailing: {type: Technical, role: medium, container: bottle}
+names:
+- {type: Standard, name: '^Mann Filter '} # a sponsor
+- {type: Technical, role: medium, range: Clear Coats, name: '^(Activator|Additive Reducer|Matte Additive)$'}
+harvest:
+  isOnlySource: true
+  shop: {source: mfr-gravity-colors}
+  ranges:
+  - {set: Chameleon, shelves: [chameleon]}
+  - {set: Effect Colors, shelves: [effect-colors]}
+  - {set: Solid Colors, shelves: [solid-colors], metallic: false}
+  - {set: Clear Coats, shelves: [clear-coats]}
+  - {set: Primers, shelves: [primers]}
+  - {set: Detailing, codes: GC-305}
+  - {set: Effect Colors, codes: GC-2160} # on the shelf of Nissan alone
+  codes: {GC-2160-1: GC-2160} # its page and its bottle say GC-2160
+  paints:
+    # The bottle of the clear; an activator and a thinner of 10 ml are in the box.
+    GC-306: {name: Gloss Clear, set: Clear Coats, volumeMl: 30}
+    GC-314: {finish: Matte}
+    GC-306b: {name: Activator}
+    GC-306c: {name: Additive Reducer}

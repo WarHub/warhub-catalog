@@ -30,6 +30,7 @@ ranges:
   Super Chrome: {type: Metallic, volumeMl: 17, container: dropper}
   True Metal: {type: Metallic, volumeMl: 17, container: dropper}
   Xtreme Metal: {type: Metallic, volumeMl: 30, container: dropper}
+  Primer: {type: Primer, role: primer, volumeMl: 60, container: bottle}
   Primer (3rd Gen): {type: Primer, role: primer, volumeMl: 18, container: dropper}
   Spray: {type: Spray, volumeMl: 17, container: dropper}
   Abteilung 502 Pigments: {type: Technical, role: pigment, volumeMl: 17, container: dropper}
@@ -38,11 +39,16 @@ ranges:
   Pastes & Textures: {type: Technical, role: texture, container: jar}
   Wargame Terrains: {type: Technical, role: texture, volumeMl: 17, container: dropper}
   Weathering Effects: {type: Technical, volumeMl: 35, container: jar}
+  Glow Precision Fluor: {type: Technical, typeIsFixed: true, volumeMl: 30, container: jar}
+  Liquid Pigments: {type: Technical, volumeMl: 35, container: jar}
+  Wargame Liquid Pigments: {type: Technical, volumeMl: 35, container: jar}
+  Wargame Wash: {type: Wash, volumeMl: 35, container: jar}
+  Deep Shades: {type: Wash, volumeMl: 30, container: jar}
   Acrylic Wash: {type: Wash, volumeMl: 17, container: dropper}
 names:
 - {role: varnish, range: Auxiliary Products, name: '\bvarnish\b|\bgauzy agent\b|^precision antishine$'}
 - {role: medium, range: Pastes & Textures, name: '^Natural Leaves & Plants Neutral Protection$'}
-- {role: primer, range: Spray, name: '\bprimer\b|^(Cold Blood Turquoise|Cyborg Skin|Golden Armor|Green Flesh|Purple Heart|Space Robots Brown|Vampire Red)$'}
+- {role: primer, range: Spray, name: '\bprimer\b|^(Blue Berets|Cold Blood Turquoise|Cyborg Skin|Golden Armor|Green Flesh|Pretorian Yellow|Purple Heart|Space Robots Brown|Vampire Red)$'}
 - {role: primer, range: Xtreme Metal, name: '\bprimer\b'}
 harvest:
   ranges: # a shelf in capitals is what the title says behind its last dash
@@ -64,6 +70,9 @@ harvest:
   - {set: Color Punch (3rd Gen), codes: 'AK\d{3,5}', shelves: [COLOR PUNCH]}
   - {set: Acrylic Wash, codes: 'AK\d{3,5}', shelves: [acrylic-wash]}
   - {set: Xtreme Metal, codes: 'AK\d{3,5}', shelves: [xtreme-metal-paints]}
+  - {set: Glow Precision Fluor, codes: 'AK121\d{2}', shelves: [glow-fluor]}
+  - {set: Liquid Pigments, codes: 'AK140\d{2}', shelves: [liquid-pigments]}
+  - {set: Wargame Liquid Pigments, codes: 'AK12\d{2}', shelves: [liquid-pigments]}
   - {set: Weathering Effects, codes: 'AK\d{3,5}', shelves: [paints-weathering-single]}
   - {set: Standard (3rd Gen), codes: 'AK\d{3,5}', shelves: [3rd-acrylics], titles: '^(?!.*(\s[-–]|[-–]\s))|EFECTO ESCARCHA$'}
   paints:
