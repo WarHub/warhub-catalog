@@ -1363,6 +1363,27 @@ mr-paint:
         region: { x0: 0.1, y0: 0.12, x1: 0.9, y1: 0.68 } }
     - { id: card-aqua, type: item-image, set: Aqua Colors, rejectBackdrop: false, maxSpread: 255,
         region: { x0: 0.1, y0: 0.12, x1: 0.9, y1: 0.68 } }
+    # The colours for figures are brushed over grey or white. An ink fades to white from the corner where it is strongest.
+    - { id: card-figure, type: item-image, set: Aqua Colors for Figure, rejectBackdrop: false, maxSpread: 255,
+        region: { x0: 0.1, y0: 0.12, x1: 0.9, y1: 0.68 },
+        skipCodes: [MRP-F091, MRP-F092, MRP-F093, MRP-F094, MRP-F095,
+          MRP-F096, MRP-F097, MRP-F098, MRP-F099, MRP-F100] }
+    - id: card-figure-ink
+      type: item-image
+      set: Aqua Colors for Figure
+      region: { x0: 0.3, y0: 0.105, x1: 0.42, y1: 0.155 }
+      urlTemplate: '{name}'
+      spellings:
+        Smoke Ink: https://mrpaint.sk/image/catalog/F%20fada/web_swatch_MRP_F091.jpg
+        Brown Ink: https://mrpaint.sk/image/catalog/F%20fada/web_swatch_MRP_F092.jpg
+        Sepia Ink: https://mrpaint.sk/image/catalog/F%20fada/web_swatch_MRP_F093.jpg
+        Yellow Ink: https://mrpaint.sk/image/catalog/F%20fada/web_swatch_MRP_F094.jpg
+        Oxide Red Ink: https://mrpaint.sk/image/catalog/F%20fada/web_swatch_MRP_F095.jpg
+        Magenta Ink: https://mrpaint.sk/image/catalog/F%20fada/web_swatch_MRP_F096.jpg
+        Purple Ink: https://mrpaint.sk/image/catalog/F%20fada/web_swatch_MRP_F097.jpg
+        Blue Ink: https://mrpaint.sk/image/catalog/F%20fada/web_swatch_MRP_F098.jpg
+        Cyan Ink: https://mrpaint.sk/image/catalog/F%20fada/web_swatch_MRP_F099.jpg
+        Green Ink: https://mrpaint.sk/image/catalog/F%20fada/web_swatch_MRP_F100.jpg
     - { id: card-cars, type: item-image, set: Cars, rejectBackdrop: false, maxSpread: 255,
         region: { x0: 0.1, y0: 0.12, x1: 0.9, y1: 0.68 } }
     - { id: card-primer, type: item-image, set: Fine Surface Primer, rejectBackdrop: false, maxSpread: 255,
