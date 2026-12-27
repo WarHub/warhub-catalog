@@ -21,6 +21,8 @@ ranges:
   Illustration Opaque: {type: Air, volumeMl: 30, container: bottle, finish: Matte}
   Bloodline: {type: Transparent, volumeMl: 30, container: bottle, finish: Matte}
   Lifeline: {type: Transparent, volumeMl: 30, container: bottle, finish: Matte}
+  # Concentrated colours, to stir into a medium or a paint, or to use alone on paper.
+  Pure Pigments: {type: Standard, volumeMl: 60, container: bottle}
   candy2o: {type: Transparent, volumeMl: 60, container: bottle}
   AutoBorne Sealer: {type: Primer, role: primer, volumeMl: 120, container: bottle}
   Clears: {type: Varnish, role: varnish, volumeMl: 60, container: bottle}
@@ -41,7 +43,7 @@ harvest:
     # What stands before the number is the line, and so do some words behind it. "Transparent", "Fluorescent",
     # "Detail" and "Flair" are parts of the names, as its catalogue prints them.
     titles: >-
-      (?:(?:Wicked Colors|Createx Airbrush Col?ors|Createx Illustration Colors|Candy2o|AutoBorne Sealer)\s+[–-]\s*)?(?<code>W\d{3}|\d{4})\s+(?:Createx\s+)?(?:(?:Illustration|Lifeline|Bloodline|Sealer|Wicked)\s+)?(?<name>.+)
+      (?:(?:Wicked Colors|Createx Airbrush Col?ors|Createx Illustration Colors|Createx Pure Pigments|Candy2o|AutoBorne Sealer)\s+[–-]\s*)?(?<code>W\d{3}|\d{4})\s+(?:Createx\s+)?(?:(?:Illustration|Lifeline|Bloodline|Sealer|Wicked|Pure Pigment)\s+)?(?<name>.+)
   ranges:
   - {set: Wicked Fluorescent, codes: 'W0(19|2\d)|W11[89]|W21\d'}
   - {set: Wicked Detail, codes: 'W0([56]\d|7[0-6])'}
@@ -60,6 +62,7 @@ harvest:
   - {set: Reducers & Additives, codes: '40(04|08|1\d|2\d|30|40)|5092|5607|5618'}
   - {set: Illustration Opaque, codes: '50(6[89]|7\d)|564\d'}
   - {set: Illustration Colors, codes: '50\d\d'}
+  - {set: Pure Pigments, codes: '33\d\d'}
   - {set: candy2o, codes: '46\d\d'}
   - {set: AutoBorne Sealer, codes: '60\d\d'}
   - {set: Clears, codes: '405\d|560[34]|562\d'}
