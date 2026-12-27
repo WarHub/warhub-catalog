@@ -28,6 +28,11 @@ public sealed partial record PaintMaker : IJsonOnDeserialized
     /// another code has one only when somebody states it. Left out: every code.
     /// </summary>
     public string? BarcodeCodes { get; init; }
+    /// <summary>
+    /// By the letters of a code, the digits that stand for them in the barcode: with IONIC as 9, IONIC-0050 is 90050 in it. For codes
+    /// whose number alone is too short, or would be that of another paint.
+    /// </summary>
+    public IReadOnlyDictionary<string, string> BarcodeLetters { get; init; } = ReadOnlyDictionary<string, string>.Empty;
     /// <summary>The finish of a paint when its range and name say nothing. Left out for a brand whose ranges mix finishes.</summary>
     public string? Finish { get; init; }
     /// <summary>By the name of the set, without a closing "(discontinued)".</summary>
@@ -37,13 +42,20 @@ public sealed partial record PaintMaker : IJsonOnDeserialized
     public PaintMakerHarvest Harvest { get; init; } = new();
 
     /// <summary>The barcode of the paint with this code, where the maker makes them of its codes: 9001 is 09001 in it, and of 71.001 and AMIG0001 only the digits count.
-    /// Behind a dash (ATOM-20000) the number must have all five: IONIC-0050 is another paint than AMIG0050.</summary>
+    /// Behind a dash (ATOM-20000) the number must have all five, unless <see cref="BarcodeLetters"/> has the letters: IONIC-0050 is another paint than AMIG0050.</summary>
     public string? BarcodeOf(string? code)
     {
-        if (BarcodeBlock is null || NumberIn().Match(code ?? "") is not { Success: true } number) return null;
-        var body = BarcodeBlock + (number.Groups[1].Value + number.Groups[2].Value + number.Groups[3].Value).PadLeft(5, '0');
+        if (BarcodeBlock is null || (Lettered(code ?? "") ?? Number(code ?? "")) is not { } number) return null;
+        var body = BarcodeBlock + number;
         return body + Barcode.CheckDigit(body);
     }
+
+    private static string? Number(string code) =>
+        NumberIn().Match(code) is { Success: true } number ? (number.Groups[1].Value + number.Groups[2].Value + number.Groups[3].Value).PadLeft(5, '0') : null;
+
+    private string? Lettered(string code) =>
+        LettersIn().Match(code) is { Success: true } parts && BarcodeLetters.TryGetValue(parts.Groups[1].Value, out var digits) && digits.Length + parts.Groups[2].Length == 5
+            ? digits + parts.Groups[2].Value : null;
 
     /// <summary>The barcode of a paint for which nobody states one.</summary>
     public string? UnstatedBarcodeOf(string? code) => BarcodeCodes is null || (code is not null && DataPattern.Whole(BarcodeCodes).IsMatch(code)) ? BarcodeOf(code) : null;
@@ -51,6 +63,7 @@ public sealed partial record PaintMaker : IJsonOnDeserialized
     void IJsonOnDeserialized.OnDeserialized() => DataPattern.Check(BarcodeCodes);
 
     [GeneratedRegex(@"^[A-Z]*(?:([0-9]{2})\.?([0-9]{2,3})|-([0-9]{5}))\z", RegexOptions.CultureInvariant)] private static partial Regex NumberIn();
+    [GeneratedRegex(@"^([A-Z]+)-?([0-9]+)\z", RegexOptions.CultureInvariant)] private static partial Regex LettersIn();
 }
 
 public sealed record FormerBrand(DateOnly RenamedOn, string SucceededBy);

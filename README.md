@@ -238,7 +238,7 @@ with a small page made up for it.
 
 If the maker states no barcodes, `data/paints/store-sources.yaml` names shops that do, the most trusted
 first, and `warhub stores <brand>` reads them. If the barcodes are made of the maker's codes, `barcodeBlock` in
-the maker's file is enough.
+the maker's file is enough, with `barcodeLetters` where the letters of a code are digits in the barcode.
 
 ### Add a colour chart
 
