@@ -1,5 +1,6 @@
-# The two bottles in the box GC-2217, a set for the look of carbon fibre. The shop sells neither by itself; their codes
-# and names are those of the pictures on the page of the box.
+# The bottles that Gravity Colors sells in a box only: two of GC-2217, a set for the look of carbon fibre, and three of each
+# "Focus Paint Set" for interiors. "Bottles are not sold separately", say the pages of the sets, and the bottles in their
+# pictures have a label with the number and the name.
 #
 # Read by `warhub paints`. All other paints are read from the maker's shop (the source mfr-gravity-colors).
 gravity-colors:
@@ -8,6 +9,9 @@ gravity-colors:
     - title: Carbon Fiber Basecoat Box Set
       url: https://gravity-colors.com/model-car-paints/colors-by-manufacturer/lamborghini/128-08-gc-2217-carbon-fiber-basecoat-box-set/
       read: '2026-12-27'
+    - title: Interiors, the pictures of the 36 sets F-1001 to F-1036
+      url: https://gravity-colors.com/interiors/
+      read: '2026-12-27'
   ranges:
     - set: Effect Colors
       soldSeparately: false
@@ -15,3 +19,118 @@ gravity-colors:
       paints:
         GC-2217a: {name: Light Carbon Fiber Basecoat}
         GC-2217b: {name: Dark Carbon Fiber Basecoat}
+    # The bottles of the 36 "Focus Paint Sets" for interiors, as the pictures of the sets show them. Each is the light, the shade
+    # and the base colour of one leather, alcantara, fabric or carpet.
+    - set: Focus
+      url: https://gravity-colors.com/interiors/
+      soldSeparately: false
+      volumeMl: 10
+      paints:
+        F-1001a: {name: Charcoal Neutral Light}
+        F-1001b: {name: Charcoal Neutral Shade}
+        F-1001c: {name: Charcoal Neutral Basecoat}
+        F-1002a: {name: Charcoal Red Light}
+        F-1002b: {name: Charcoal Red Shade}
+        F-1002c: {name: Charcoal Red Basecoat}
+        F-1003a: {name: Charcoal Green Light}
+        F-1003b: {name: Charcoal Green Shade}
+        F-1003c: {name: Charcoal Green Basecoat}
+        F-1004a: {name: Charcoal Blue Light}
+        F-1004b: {name: Charcoal Blue Shade}
+        F-1004c: {name: Charcoal Blue Basecoat}
+        F-1005a: {name: Charcoal Orange Light}
+        F-1005b: {name: Charcoal Orange Shade}
+        F-1005c: {name: Charcoal Orange Basecoat}
+        F-1006a: {name: Ghost White Light}
+        F-1006b: {name: Ghost White Shade}
+        F-1006c: {name: Ghost White Basecoat}
+        F-1007a: {name: Anthracite Gray Light}
+        F-1007b: {name: Anthracite Gray Shade}
+        F-1007c: {name: Anthracite Gray Basecoat}
+        F-1008a: {name: Beige Tradizione Light}
+        F-1008b: {name: Beige Tradizione Shade}
+        F-1008c: {name: Beige Tradizione Basecoat}
+        F-1009a: {name: Rosso Ferrari Light}
+        F-1009b: {name: Rosso Ferrari Shade}
+        F-1009c: {name: Rosso Ferrari Basecoat}
+        F-1010a: {name: Light Cream Light}
+        F-1010b: {name: Light Cream Shade}
+        F-1010c: {name: Light Cream Basecoat}
+        F-1011a: {name: Ascot Brown Light}
+        F-1011b: {name: Ascot Brown Shade}
+        F-1011c: {name: Ascot Brown Basecoat}
+        F-1012a: {name: Adriatic Blue Light}
+        F-1012b: {name: Adriatic Blue Shade}
+        F-1012c: {name: Adriatic Blue Basecoat}
+        F-1013a: {name: British Racing Green Light}
+        F-1013b: {name: British Racing Green Shade}
+        F-1013c: {name: British Racing Green Basecoat}
+        F-1014a: {name: Chocolate Brown Light}
+        F-1014b: {name: Chocolate Brown Shade}
+        F-1014c: {name: Chocolate Brown Basecoat}
+        F-1015a: {name: Marrone Cuoio Light}
+        F-1015b: {name: Marrone Cuoio Shade}
+        F-1015c: {name: Marrone Cuoio Basecoat}
+        F-1016a: {name: Sparco Blue Light}
+        F-1016b: {name: Sparco Blue Shade}
+        F-1016c: {name: Sparco Blue Basecoat}
+        F-1017a: {name: Iroko Brown Light}
+        F-1017b: {name: Iroko Brown Shade}
+        F-1017c: {name: Iroko Brown Basecoat}
+        F-1018a: {name: Dark Beluga Light}
+        F-1018b: {name: Dark Beluga Shade}
+        F-1018c: {name: Dark Beluga Basecoat}
+        F-1019a: {name: Camel Tan Light}
+        F-1019b: {name: Camel Tan Shade}
+        F-1019c: {name: Camel Tan Basecoat}
+        F-1020a: {name: Ash Gray Light}
+        F-1020b: {name: Ash Gray Shade}
+        F-1020c: {name: Ash Gray Basecoat}
+        F-1021a: {name: Recaro Red Light}
+        F-1021b: {name: Recaro Red Shade}
+        F-1021c: {name: Recaro Red Basecoat}
+        F-1022a: {name: Blu Sterling Light}
+        F-1022b: {name: Blu Sterling Shade}
+        F-1022c: {name: Blu Sterling Basecoat}
+        F-1023a: {name: Reventón Camel Light}
+        F-1023b: {name: Reventón Camel Shade}
+        F-1023c: {name: Reventón Camel Basecoat}
+        F-1024a: {name: Italian Red Light}
+        F-1024b: {name: Italian Red Shade}
+        F-1024c: {name: Italian Red Basecoat}
+        F-1025a: {name: OMP Black Light}
+        F-1025b: {name: OMP Black Shade}
+        F-1025c: {name: OMP Black Basecoat}
+        F-1026a: {name: Bordeaux Red Light}
+        F-1026b: {name: Bordeaux Red Shade}
+        F-1026c: {name: Bordeaux Red Basecoat}
+        F-1027a: {name: Grigio Tortora Light}
+        F-1027b: {name: Grigio Tortora Shade}
+        F-1027c: {name: Grigio Tortora Basecoat}
+        F-1028a: {name: Nero Pantera Light}
+        F-1028b: {name: Nero Pantera Shade}
+        F-1028c: {name: Nero Pantera Basecoat}
+        F-1029a: {name: Natural Terracotta Light}
+        F-1029b: {name: Natural Terracotta Shade}
+        F-1029c: {name: Natural Terracotta Basecoat}
+        F-1030a: {name: Manila Cream Light}
+        F-1030b: {name: Manila Cream Shade}
+        F-1030c: {name: Manila Cream Basecoat}
+        F-1031a: {name: Cobalt Blue Light}
+        F-1031b: {name: Cobalt Blue Shade}
+        F-1031c: {name: Cobalt Blue Basecoat}
+        F-1032a: {name: Can Can Red Light}
+        F-1032b: {name: Can Can Red Shade}
+        F-1032c: {name: Can Can Red Basecoat}
+        F-1033a: {name: Sassy Green Light}
+        F-1033b: {name: Sassy Green Shade}
+        F-1033c: {name: Sassy Green Basecoat}
+        F-1034a: {name: Exuberance Orange Light}
+        F-1034b: {name: Exuberance Orange Shade}
+        F-1034c: {name: Exuberance Orange Basecoat}
+        F-1035a: {name: Marengo Gray Light}
+        F-1035b: {name: Marengo Gray Shade}
+        F-1035c: {name: Marengo Gray Basecoat}
+        F-1036a: {name: Celebrity Red Light}
+        F-1036b: {name: Celebrity Red Shade}
+        F-1036c: {name: Celebrity Red Basecoat}
