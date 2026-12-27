@@ -1,0 +1,36 @@
+id: mfr-lifecolor
+kind: manufacturer
+makes: [lifecolor]
+# Feeds the PAINT catalog: `warhub paints` reads these rows. Without this line `warhub products` would
+# publish every paint a second time, as a product.
+catalog: paints
+strategy: woo-paints
+baseUrl: https://www.astromodel.it
+scope:
+  # Astromodel of Genoa makes Lifecolor ("Made by: Astromodel Sas" on every box) and this is its shop.
+  manufacturer: Lifecolor
+  # Paints & effects and Auxiliary Products of the English side. The Italian side has every product again,
+  # under shelves of its own.
+  categories: ['638', '704']
+  # The shop puts the maker before each number: LI is Lifecolor, GA the paints of Gaahleri.
+  skus: 'LI ([A-Z0-9-]+)'
+  # A set's page lists what is in it, a line each: "UA 201 RAL 8020 Gelbbraun", "LC01 Matt White", "RE Remover".
+  contents: codes
+  contentsCode: '^(UA|LC|LPW|PG|FF|BC) ?-?([0-9]{2,4})\b|^(RE) '
+politeness:
+  rps: 0.4
+contract:
+  # 751 rows on 2026-12-27, 125 of them boxes.
+  minCount: 640
+  maxDropPct: 30
+  requiredFieldRates:
+    name: 1.0
+    # The shop states no barcode.
+    sku: 1.0
+crossoverToProducts:
+  reason: >
+    A set has letters of its own: CS, CE, CF, CT, ES, LP, MS, SMLP, SPG or XS, and two digits. A paint is
+    UA, LC, LPW, PG, FF, BC or PA. Measured 2026-12-27 on all rows, against the shop's shelf Paint Sets.
+  category: paint-set
+  anyOf:
+    - codeMatches: '^(C[SEFT]|ES|LP|MS|SMLP|SPG|XS)[0-9]'

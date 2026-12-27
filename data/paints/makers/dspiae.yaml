@@ -1,0 +1,28 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+name: DSPIAE
+maker: dspiae
+ranges:
+  Acrylic Paint Basic: {type: Standard, volumeMl: 10, container: jar}
+  Acrylic Paint Metallic: {type: Metallic, volumeMl: 10, container: jar}
+  Acrylic Paint Clear: {type: Transparent, volumeMl: 10, container: jar}
+  Acrylic Paint Fluorescent: {type: Standard, volumeMl: 10, container: jar}
+  Acrylic Surface Primer: {type: Primer, role: primer, volumeMl: 50, container: jar}
+  Lacquer Basic: {type: Standard, volumeMl: 18, container: jar}
+  Lacquer Metallic: {type: Metallic, volumeMl: 18, container: jar}
+  Lacquer Chrome Silver: {type: Metallic, volumeMl: 18, container: jar}
+  Lacquer Clear: {type: Transparent, volumeMl: 18, container: jar}
+  Lacquer Fluorescent: {type: Standard, volumeMl: 18, container: jar}
+  Lacquer Chameleon: {type: Colorshift, volumeMl: 18, container: jar}
+  Lacquer Pearl: {type: Colorshift, volumeMl: 18, container: jar}
+  Lacquer Surface Primer: {type: Primer, role: primer, volumeMl: 50, container: jar}
+  Pre-Mixed Paint Basic: {type: Standard, volumeMl: 50, container: bottle}
+  Pre-Mixed Paint Metallic: {type: Metallic, volumeMl: 50, container: bottle}
+  Pre-Mixed Paint Clear: {type: Transparent, volumeMl: 50, container: bottle}
+  Pre-Mixed Surface Primer: {type: Primer, role: primer, volumeMl: 50, container: bottle}
+  Thinners: {type: Technical, role: medium, volumeMl: 200, container: bottle}
+names:
+- {role: varnish, code: '^(AG|G)-2[68]$|^XG-90[1-3]$'}
+- {type: Technical, role: medium, code: '^(AG|G)-25$'}
+- {role: cleaner, code: '^T-0[347]$'}
+harvest:
+  isOnlySource: true

@@ -1,0 +1,30 @@
+id: mfr-gaianotes
+kind: manufacturer
+makes: [gaianotes]
+# The maker's own site. It feeds the PAINT catalog: `warhub paints` reads these rows. A row's name is the
+# Japanese one; data/paints/lists/gaianotes.yaml says what each paint is called in English. The page of a
+# box is a list of the paints in it. Thinners, putties and tools have pages of their own and are not read.
+catalog: paints
+strategy: gaianotes
+baseUrl: https://www.gaianotes.com
+scope:
+  manufacturer: gaianotes
+  index: /products/gaia-color.html
+  # The menu has a page for every series of paint. Of the other pages, those with primers, and the series that
+  # modellers worked out with the maker.
+  series: '(gaia-color_.*|g-surfacer_.*|g-primer_.*|modelers_produce_series_vol\d+)\.html'
+  chart: /products/gaia-color_chart.html
+politeness:
+  rps: 0.4
+crossoverToProducts:
+  reason: >
+    The site calls every box of paints a set (セット), and no single bottle. Measured 2026-12-27 on all rows.
+  category: paint-set
+  anyOf:
+    - nameMatches: 'セット'
+contract:
+  # 487 on 2026-12-27, 17 of them boxes.
+  minCount: 410
+  requiredFieldRates:
+    name: 1.0
+    sku: 1.0

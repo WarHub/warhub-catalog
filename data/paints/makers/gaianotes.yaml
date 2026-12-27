@@ -1,0 +1,69 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+name: Gaianotes
+maker: gaianotes
+boxesOf: [gaianotes]
+ranges:
+  Basic Color: {type: Standard, volumeMl: 15, container: jar}
+  Clear Color: {type: Transparent, volumeMl: 15, container: jar}
+  Metallic Color: {type: Metallic, volumeMl: 15, container: jar}
+  Pearl Color: {type: Metallic, volumeMl: 15, container: jar}
+  Prism Color: {type: Metallic, volumeMl: 15, container: jar}
+  Fluorescent Color: {type: Standard, volumeMl: 15, container: jar}
+  Primary Color: {type: Standard, volumeMl: 15, container: jar}
+  Flesh Color: {type: Standard, volumeMl: 15, container: jar}
+  Ex-Series: {type: Standard, volumeMl: 50, container: jar}
+  Ex-Series Spray: {type: Spray, role: varnish, volumeMl: 170, container: spray}
+  Diluted Paint: {type: Standard, volumeMl: 50, container: jar}
+  Premium: {type: Standard, volumeMl: 30, container: jar}
+  Enamel Color: {type: Standard, volumeMl: 10, container: jar}
+  Real Feel Color: {type: Standard, volumeMl: 30, container: jar}
+  Military Color: {type: Standard, volumeMl: 15, container: jar}
+  Tactical Label: {type: Standard, volumeMl: 15, container: jar}
+  Railroad Models Color: {type: Standard, volumeMl: 15, container: jar}
+  Cyber Troopers Virtual-On Color: {type: Standard, volumeMl: 15, container: jar}
+  Votoms Color: {type: Standard, volumeMl: 15, container: jar}
+  Dougram Color: {type: Standard, volumeMl: 15, container: jar}
+  Cyber Formula Color: {type: Standard, volumeMl: 15, container: jar}
+  Crusher Joe Color: {type: Standard, volumeMl: 15, container: jar}
+  Arpeggio of Blue Steel Color: {type: Standard, volumeMl: 12, container: jar}
+  MechatroWeGo Color: {type: Standard, volumeMl: 15, container: jar}
+  High School Fleet Color: {type: Standard, volumeMl: 15, container: jar}
+  Evangelion Color: {type: Standard, volumeMl: 15, container: jar}
+  Frame Arms Girl Color: {type: Standard, volumeMl: 15, container: jar}
+  Frame Music Girl Color: {type: Standard, volumeMl: 15, container: jar}
+  Eldran Color: {type: Standard, volumeMl: 15, container: jar}
+  Yusha Color: {type: Standard, volumeMl: 15, container: jar}
+  Hexa Gear Color: {type: Standard, volumeMl: 15, container: jar}
+  Sousaishojoteien × Frame Arms Girl Color: {type: Standard, volumeMl: 15, container: jar}
+  Sousaishojoteien Color: {type: Standard, volumeMl: 15, container: jar}
+  Arcanadea Color: {type: Standard, volumeMl: 15, container: jar}
+  Heavy Metal L-Gaim Color: {type: Standard, volumeMl: 15, container: jar}
+  Combat Mecha Xabungle Color: {type: Standard, volumeMl: 15, container: jar}
+  Aura Battler Dunbine Color: {type: Standard, volumeMl: 15, container: jar}
+  Metal Armor Dragonar Color: {type: Standard, volumeMl: 15, container: jar}
+  Space Runaway Ideon Color: {type: Standard, volumeMl: 50, container: jar}
+  Panzer World Galient Color: {type: Standard, volumeMl: 15, container: jar}
+  Gurren Lagann Color: {type: Standard, volumeMl: 15, container: jar}
+  Sakugan Color: {type: Standard, volumeMl: 15, container: jar}
+  NAZCA Color: {type: Standard, volumeMl: 15, container: jar}
+  NAZCA Titanomachia Color: {type: Standard, volumeMl: 15, container: jar}
+  NAZCA Enamel: {type: Wash, volumeMl: 10, container: jar}
+  NAZCA Mechanical Surfacer: {type: Primer, role: primer, volumeMl: 50, container: jar}
+  Crafta Surfacer: {type: Primer, role: primer, volumeMl: 50, container: jar}
+  Sim's Method Surfacer: {type: Primer, role: primer, volumeMl: 50, container: jar}
+  Surfacer EVO: {type: Primer, role: primer, volumeMl: 50, container: jar}
+  Surfacer EVO Spray: {type: Spray, role: primer, volumeMl: 170, container: spray}
+  Gaia Multi Primer: {type: Primer, role: primer, volumeMl: 50, container: jar}
+  G-Color: {type: Technical, role: medium, volumeMl: 250, container: bottle}
+  NAZCA Thinner: {type: Technical, role: medium, volumeMl: 250, container: bottle}
+names:
+- {role: varnish, name: '^(Ex-)?((Semi Gloss|Flat) )?Clear( Premium| for Metallic)?$|^(Ex-)?Fluorescent Clear$'}
+- {type: Primer, role: primer, code: '^GS-13$'} # a clear one
+- {role: cleaner, range: G-Color, name: ' Wash$|^Brush Clean|Remover'}
+- {isClear: true, code: '^(059|060|10[1-8]|GP-0[12356])$'} # the label or the page calls it clear
+- {type: Technical, role: medium, code: '^006$'}
+- {isClear: true, name: '^Eva Asuka Clear Orange$'}
+- {type: Technical, code: '^(GE-5[1-5]|FGE-9[89]|RF-04)$'} # for weathering, and to look like a casting
+harvest:
+  isOnlySource: true
+  shop: {source: mfr-gaianotes}

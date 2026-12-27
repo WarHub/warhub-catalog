@@ -1108,3 +1108,31 @@ manufacturers:
     # "_" or "+" in them are left out: an id cannot have these signs.
     codePattern: '(?=[0-9]*[A-Z])[A-Z0-9]+(?:-[A-Z0-9]+)*'
     vendorNames: [Warcolours, warcolours]
+
+  - slug: lifecolor
+    name: Lifecolor
+    # Paints of Astromodel of Genoa for scale models. The letters tell the range (UA201, LPW01) or that it
+    # is a set (CS01); -100 is the large bottle of the same paint. Its shop puts LI before them.
+    codePattern: '(?:UA|LC|LPW|PG|FF|BC|C[SEFT]|ES|LP|MS|SMLP|SPG|XS)\d{2,4}(?:-100)?|(?:PA|CL)(?:-100)?|RE|THL?|ATH'
+    codeStrip: [LI]
+    vendorNames: [Lifecolor, LifeColor]
+
+  - slug: gaianotes
+    name: Gaianotes
+    # Japanese maker of lacquer paints for scale models. The letters tell the series (VO-01, GE-01); the oldest
+    # series have a number alone (001). A set without letters goes by its article number (31004).
+    codePattern: '[A-Z][A-Za-z]{0,3}-?\d{1,4}[A-Za-z]?|\d{3,5}'
+    vendorNames: [Gaianotes, Gaia Notes, GaiaNotes, ガイアノーツ]
+
+  - slug: hataka
+    name: Hataka Hobby
+    # Polish maker of paints for scale models. The letter tells the line (A red, B blue, C orange, D violet, Q ink),
+    # and an S after it a boxed set.
+    codePattern: 'HTK-(?:[A-DQ]S?|W|XP)\d{2,3}[a-z]?(?:\.\d)?(?:-\d+ML)?'
+    vendorNames: [Hataka, Hataka Hobby]
+
+  - slug: dspiae
+    name: DSPIAE
+    # Chinese maker of modelling tools, with paints and markers of its own. The letters tell the range (AG, SM, XSC).
+    codePattern: '[A-Z]{1,4}-\d{1,3}'
+    vendorNames: [DSPIAE]

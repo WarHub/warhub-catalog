@@ -2133,3 +2133,299 @@ warcolours:
       grid: { cellWidth: 108.3, cellHeight: 122.8, cols: 4, rows: 1, originX: 758.5, originY: 1749.2 }
       codes: { prefix: '', list: ['049', '100', '099', '098'] }
       sample: { x0: 0.05, y0: 0.24, x1: 0.17, y1: 0.4 }
+lifecolor:
+  rps: 0.15
+  # The maker's shop has a drawn card for each colour. The colour fills it down to a white strip with the
+  # number; on a dry pigment's card the strip is at the top, and a primer's is a disc beside the bottle.
+  charts:
+    - id: basic-cards
+      type: item-image
+      set: Basic Color
+      rejectBackdrop: false # white paints
+      region: { x0: 0.10, y0: 0.10, x1: 0.90, y1: 0.60 }
+    - id: set-colour-cards
+      type: item-image
+      set: Color from Sets
+      rejectBackdrop: false
+      region: { x0: 0.10, y0: 0.10, x1: 0.90, y1: 0.60 }
+    # From clear to thick, as a wash dries.
+    - id: liquid-pigment-cards
+      type: item-image
+      set: Liquid Pigments
+      rejectBackdrop: false
+      maxSpread: 90
+      region: { x0: 0.10, y0: 0.30, x1: 0.90, y1: 0.60 }
+    - id: dry-pigment-cards
+      type: item-image
+      set: Dry Pigments
+      region: { x0: 0.10, y0: 0.35, x1: 0.90, y1: 0.95 }
+    - id: primer-discs
+      type: item-image
+      set: Primer
+      rejectBackdrop: false
+      region: { x0: 0.17, y0: 0.50, x1: 0.37, y1: 0.75 }
+    # The drawn chips of the maker's old site, as the Internet Archive has them, for the colours it no longer sells. That
+    # refuses a reader that asks for more than about fifteen a minute.
+    - id: old-chips
+      type: item-image
+      set: Mimetic Colors
+      rejectBackdrop: false
+      urlTemplate: 'https://web.archive.org/web/{name}.gif'
+      region: { x0: 0.15, y0: 0.20, x1: 0.85, y1: 0.80 }
+      spellings:
+        'Green FS 34079': 20010908083655id_/http://astromodel.it:80/cip/ua001
+        'Green FS 34102': 20010908084350id_/http://astromodel.it:80/cip/ua002
+        'Olive Drab Weathered': 20020401060421id_/http://astromodel.it:80/cip/ua003
+        'Interior Green': 20020401061116id_/http://astromodel.it:80/cip/ua004
+        'Olive Drab 41': 20020401061722id_/http://astromodel.it:80/cip/ua005
+        'Green FS 34127': 20020401063454id_/http://astromodel.it:80/cip/ua006
+        'Medium Green 42': 20010908085946id_/http://astromodel.it:80/cip/ua008
+        'Tan FS 30219': 20010908090928id_/http://astromodel.it:80/cip/ua015
+        'Dark Earth FS 30118': 20010908091659id_/http://astromodel.it:80/cip/ua016
+        'Sand FS 30277': 20010908092705id_/http://astromodel.it:80/cip/ua019
+        'Sandgrey 61-73': 20020401070909id_/http://astromodel.it:80/cip/ua020
+        'Grey FS 36622': 20010908092819id_/http://astromodel.it:80/cip/ua021
+        'Dark Grey FS 36118': 20020401072157id_/http://astromodel.it:80/cip/ua022
+        'Grey FS 36495': 20020401073122id_/http://astromodel.it:80/cip/ua023
+        'Light Gull Grey': 20010908095106id_/http://astromodel.it:80/cip/ua025
+        'Light Compass Ghost Grey': 20010908095648id_/http://astromodel.it:80/cip/ua026
+        'Dark Compass Ghost Grey': 20010908100430id_/http://astromodel.it:80/cip/ua027
+        'Grey FS 36270': 20010908101635id_/http://astromodel.it:80/cip/ua028
+        'Grey FS 36176': 20020711001317id_/http://astromodel.it:80/cip/ua029
+        'Dark Grey FS 36081': 20010908102053id_/http://astromodel.it:80/cip/ua030
+        'Dark Gull Grey': 20010908102852id_/http://astromodel.it:80/cip/ua033
+        'Light Grey': 20020401082638id_/http://astromodel.it:80/cip/ua034
+        'Sandgrey Israel ''82': 20010908103612id_/http://astromodel.it:80/cip/ua035
+        'Grey Reflectance High Low': 20010908104516id_/http://astromodel.it:80/cip/ua036
+        'Air Superiority Blue': 20020401085436id_/http://astromodel.it:80/cip/ua037
+        'Non Specular Bluegrey': 20020331100050id_/http://astromodel.it:80/cip/ua038
+        'Tan FS 34201': 20050219130222id_/http://www.astromodel.it:80/cip/ua039
+        'PBY Blue': 20020331101836id_/http://astromodel.it:80/cip/ua040
+        'Gloss Aircraft Grey': 20020331103002id_/http://astromodel.it:80/cip/ua041
+        'Chrome Yellow': 20020711005442id_/http://astromodel.it:80/cip/ua042
+        'Grey FS 16515': 20020331104917id_/http://astromodel.it:80/cip/ua043
+        'Non Specular Sea Blue': 20020331105104id_/http://astromodel.it:80/cip/ua044
+        'Non Specular Intermediate Blue': 20020411112945id_/http://astromodel.it:80/cip/ua045
+        'Neutral Grey 43': 20010908105707id_/http://astromodel.it:80/cip/ua046
+        'Glossy Sea Blue': 20020901221653id_/http://astromodel.it:80/cip/ua047
+        'Schwarzgrun RLM 70': 20010908110226id_/http://astromodel.it:80/cip/ua051
+        'Dunkelgrun RLM 71': 20010908110554id_/http://astromodel.it:80/cip/ua052
+        'Braunviolett RLM 81': 20010908111556id_/http://astromodel.it:80/cip/ua053
+        'Dunkelgrun RLM 82': 20010908111921id_/http://astromodel.it:80/cip/ua054
+        'Hellgrun RLM 25': 20010908112825id_/http://astromodel.it:80/cip/ua055
+        'Grun RLM 62': 20010908113344id_/http://astromodel.it:80/cip/ua059
+        'Grun RLM 99': 20010908114413id_/http://astromodel.it:80/cip/ua060
+        'Hellblau RLM 65': 20010908114843id_/http://astromodel.it:80/cip/ua061
+        'Hellblau RLM 78': 20020411023353id_/http://astromodel.it:80/cip/ua062
+        'Grau RLM 02': 20010908120330id_/http://astromodel.it:80/cip/ua071
+        'Dunkelgrau RLM 74': 20010908121212id_/http://astromodel.it:80/cip/ua072
+        'Grauviolett RLM 75': 20010908121724id_/http://astromodel.it:80/cip/ua073
+        'Hellgrau RLM 76': 20020604045045id_/http://astromodel.it:80/cip/ua074
+        'Field Grey': 20020331130159id_/http://astromodel.it:80/cip/ua077
+        'Dark Green FS 34077': 20020331131557id_/http://astromodel.it:80/cip/ua078
+        'Barley Grey': 20010908123009id_/http://astromodel.it:80/cip/ua079
+        'Giallo Mimetico 3': 20011220225514id_/http://astromodel.it:80/cip/ua080
+        'Sandbraun RLM 79 Var': 20020604050548id_/http://astromodel.it:80/cip/ua081
+        'German Tank Brown': 20020331134209id_/http://astromodel.it:80/cip/ua082
+        'German Medium Green': 20060508143808id_/http://www.astromodel.it/cip/ua083
+        'German Desert Yellow': 20011220225759id_/http://astromodel.it:80/cip/ua084
+        'USA Brown': 20010908130040id_/http://astromodel.it:80/cip/ua085
+        'Vert Protectif': 20010908130534id_/http://astromodel.it:80/cip/ua086
+        'Earth Brown': 20020331142254id_/http://astromodel.it:80/cip/ua087
+        'Italian Mimetic Brown 2': 20010908131016id_/http://astromodel.it:80/cip/ua088
+        'Desert Sand 49': 20010908132043id_/http://astromodel.it:80/cip/ua089
+        'Sand FS 33711': 20020331144620id_/http://astromodel.it:80/cip/ua090
+        'Dark Green': 20010908132344id_/http://astromodel.it:80/cip/ua091
+        'Dark Earth': 20010908133451id_/http://astromodel.it:80/cip/ua092
+        'Ocean Grey': 20010908134109id_/http://astromodel.it:80/cip/ua093
+        'Medium Sea Grey': 20010908134720id_/http://astromodel.it:80/cip/ua094
+        'Sky': 20010908135520id_/http://astromodel.it:80/cip/ua095
+        'Middle Stone': 20020331152813id_/http://astromodel.it:80/cip/ua097
+        'Azure Blue': 20010908140739id_/http://astromodel.it:80/cip/ua098
+        'Light Stone': 20020331153730id_/http://astromodel.it:80/cip/ua099
+        'Aermacchi Green': 20010908142124id_/http://astromodel.it:80/cip/ua106
+        'Italian Sand Light Stone': 20010908142758id_/http://astromodel.it:80/cip/ua107
+        'Grigio Mare Scuro': 20010908143053id_/http://astromodel.it:80/cip/ua108
+        'Grigio Mare Extrascuro': 20010908143508id_/http://astromodel.it:80/cip/ua109
+        'Verde Scuro': 20010908144519id_/http://astromodel.it:80/cip/ua110
+        'Verde Oliva Scuro 2': 20020331160711id_/http://astromodel.it:80/cip/ua111
+        'Nocciola Chiaro 4': 20010908145729id_/http://astromodel.it:80/cip/ua112
+        'Grigio Azzurro Chiaro 1': 20020331162739id_/http://astromodel.it:80/cip/ua113
+        'Verde Mimetico 1': 20011220233619id_/http://astromodel.it:80/cip/ua115
+        'Verde Anticorrosione': 20010908151750id_/http://astromodel.it:80/cip/ua116
+        'Grey FS 36329': 20010908152346id_/http://astromodel.it:80/cip/ua117
+        'Israeli Green': 20010908153053id_/http://astromodel.it:80/cip/ua119
+        'Light Green': 20010908153929id_/http://astromodel.it:80/cip/ua120
+        'A5 Greygreen': 20020331170612id_/http://astromodel.it:80/cip/ua124
+        'A12 Medium Brown': 20020331171505id_/http://astromodel.it:80/cip/ua125
+        'Israeli Blue': 20010908155543id_/http://astromodel.it:80/cip/ua126
+        'Lichtgrun RLM 83': 20010908160149id_/http://astromodel.it:80/cip/ua132
+        'Schwarzgrau RLM 66': 20020331174002id_/http://astromodel.it:80/cip/ua133
+        'Zinc Chrome Yellow': 20010908161410id_/http://astromodel.it:80/cip/ua134
+        'Grey FS 16231': 20020331175724id_/http://astromodel.it:80/cip/ua135
+        'Blue Aotake': 20020331180424id_/http://astromodel.it:80/cip/ua136
+        'Sandgelb RLM 79': 20010908163104id_/http://astromodel.it:80/cip/ua137
+        'Grun RLM 80 Var': 20010908163409id_/http://astromodel.it:80/cip/ua138
+        'Graublau': 20010908164155id_/http://astromodel.it:80/cip/ua139
+        'Gelb RLM 04': 20020331182737id_/http://astromodel.it:80/cip/ua140
+        'Gris Blue Clair': 20010908165845id_/http://astromodel.it:80/cip/ua141
+        'Kaki Francais': 20010908170503id_/http://astromodel.it:80/cip/ua142
+        'Terre de Sienne': 20010908171356id_/http://astromodel.it:80/cip/ua143
+        'Chamois Francais': 20020331190611id_/http://astromodel.it:80/cip/ua144
+        'Gris Blue Francais': 20010908172725id_/http://astromodel.it:80/cip/ua145
+        'Vert Pomme': 20020410191936id_/http://astromodel.it:80/cip/ua146
+gaianotes:
+  # The maker's colour chart writes the colour of each plain range into the page. It has none for the colours of
+  # the series after films and games, of which the site shows a bottle.
+  charts:
+    - { id: colour-chart, type: stated, source: mfr-gaianotes }
+hataka:
+  # The archive, which has a few of the pictures, refuses a reader that asks for more than about fifteen a minute.
+  rps: 0.2
+  charts:
+    # The shop shows every paint as a flat brush stroke on white, a white one by its outline. An ink runs from thick to thin
+    # over the whole picture, which is too uneven for the first region: it is read where it lies thick.
+    - id: brush-stroke
+      type: item-image
+      rejectBackdrop: false
+      maxSpread: 5
+      regions:
+        - &stroke { x0: 0.38, y0: 0.22, x1: 0.62, y1: 0.45 }
+        - { x0: 0.1, y0: 0.5, x1: 0.25, y1: 0.65 }
+    # Paints of which the archive has no page. A number is the same colour in every line, and drawn the same, so the stroke
+    # of another line shows it, or that of the maker's older site.
+    - id: stroke-of-the-number
+      type: item-image
+      urlTemplate: '{name}'
+      rejectBackdrop: false
+      region: *stroke
+      spellings:
+        '1945 Dunkelgelb Flash': https://web.archive.org/web/20160823052314id_/http://hataka-hobby.com/modelarstwo/uploads/2015/11/A179-244x183.png
+        '507A RN Dark Grey': https://www.hataka-hobby.com/environment/cache/images/300_300_productGfx_1908/HTK-C501-507A-RN-Dark-Grey.jpg
+        '507B RN Medium Grey': https://www.hataka-hobby.com/environment/cache/images/300_300_productGfx_1909/A502.jpg
+        'AE-9 Light Grey': https://www.hataka-hobby.com/userdata/public/gfx/1735/C127.jpg
+        'Afrika Braun (RAL 840R - 8020)': https://www.hataka-hobby.com/userdata/public/gfx/1882/C305.jpg
+        'Atlantic Grey (FS36187)': https://www.hataka-hobby.com/userdata/public/gfx/1166/A263.jpg
+        'B20 RN Medium Grey-Blue': https://www.hataka-hobby.com/environment/cache/images/300_300_productGfx_1913/A518.jpg
+        'B30 RN Medium Green-Blue': https://web.archive.org/web/20160823212410id_/http://hataka-hobby.com/modelarstwo/uploads/2016/01/A519-244x183.png
+        'B55 RN Light Green-Blue': https://web.archive.org/web/20160823212904id_/http://hataka-hobby.com/modelarstwo/uploads/2016/01/A520-244x183.png
+        'B6 RN Medium Blue': https://web.archive.org/web/20161230024549id_/http://hataka-hobby.com/modelarstwo/uploads/2016/01/A505-244x183.png
+        'BS Camouflage Beige (BS381C:389)': https://www.hataka-hobby.com/userdata/public/gfx/1165/A262.jpg
+        'BS Cherry Red (BS381C:538)': https://www.hataka-hobby.com/userdata/public/gfx/1194/A291.jpg
+        'BS Dark Earth (BS381C:450)': https://www.hataka-hobby.com/userdata/public/gfx/1783/C206.jpg
+        'BS Dark Green (BS381C:641)': https://www.hataka-hobby.com/userdata/public/gfx/284/A143.jpg
+        'BS Golden Yellow (BS381C:356)': https://www.hataka-hobby.com/userdata/public/gfx/1178/A275.jpg
+        'BS Lemon Yellow (BS381C:355)': https://www.hataka-hobby.com/userdata/public/gfx/1193/A290.jpg
+        'BS Light Admiralty Grey (BS381C:697)': https://www.hataka-hobby.com/userdata/public/gfx/1782/C205.jpg
+        'BS Light Stone (BS381C:361)': https://www.hataka-hobby.com/userdata/public/gfx/1140/A237.jpg
+        'BS Middle Brown': https://web.archive.org/web/20180905183132id_/http://hataka-hobby.com/modelarstwo/uploads/2018/01/A308-244x183.png
+        'BS Olive Green (BS381C:220)': https://www.hataka-hobby.com/userdata/public/gfx/1139/A236.jpg
+        'BS Oxford Blue (BS381C:105)': https://www.hataka-hobby.com/userdata/public/gfx/1195/A292.jpg
+        'BS PRU Blue (BS381C:636)': https://www.hataka-hobby.com/userdata/public/gfx/1110/A207.jpg
+        'BS Roundel Blue (BS381C:110)': https://www.hataka-hobby.com/userdata/public/gfx/1180/A277.jpg
+        'Black Green (RAL 6012)': https://www.hataka-hobby.com/environment/cache/images/300_300_productGfx_1129/HTK-A226-Black-Green-RAL-6012.jpg
+        'Bright Blue (FS25183)': https://www.hataka-hobby.com/userdata/public/gfx/1158/A255.jpg
+        'Buffalo Green': https://web.archive.org/web/20180905193015id_/http://hataka-hobby.com/modelarstwo/uploads/2018/01/A254-244x183.png
+        'Camouflage Black': https://web.archive.org/web/20160823042049id_/http://hataka-hobby.com/modelarstwo/uploads/2015/12/A159-244x183.png
+        'Corticene': https://web.archive.org/web/20160823052121id_/http://hataka-hobby.com/modelarstwo/uploads/2016/01/A524-244x183.png
+        'Cream (RAL 9001)': https://www.hataka-hobby.com/userdata/public/gfx/1884/C307.jpg
+        'Danish Green (SK/80)': https://www.hataka-hobby.com/userdata/public/gfx/1189/A286.jpg
+        'Dark Green-Blue': https://www.hataka-hobby.com/environment/cache/images/150_150_productGfx_1130/A227.jpg
+        'Dark Grey-Blue': https://www.hataka-hobby.com/environment/cache/images/150_150_productGfx_1186/A283.jpg
+        'Dark Olive Green (FS34096)': https://www.hataka-hobby.com/userdata/public/gfx/1594/B301.jpg
+        'Deep Ocean Blue (FS25045)': https://www.hataka-hobby.com/userdata/public/gfx/1954/C336.jpg
+        'Duck Egg Blue (FS35622)': https://www.hataka-hobby.com/environment/cache/images/300_300_productGfx_1712/C092.jpg
+        'Dutch Demo Orange (light)': https://www.hataka-hobby.com/userdata/public/gfx/1185/A282.jpg
+        'Earth Brown (FS30099)': https://www.hataka-hobby.com/userdata/public/gfx/1159/A256.jpg
+        'Earth Red (FS30117)': https://www.hataka-hobby.com/userdata/public/gfx/1116/A213.jpg
+        'Earth Yellow (FS30257)': https://www.hataka-hobby.com/environment/cache/images/150_150_productGfx_1115/A212.jpg
+        'Erdgelb (RAL 840R - 8002)': https://www.hataka-hobby.com/userdata/public/gfx/1200/A297.jpg
+        'Extra Dark Green (FS34064)': https://www.hataka-hobby.com/userdata/public/gfx/1135/A232.jpg
+        'Faded Blue-Grey (FS25530)': https://www.hataka-hobby.com/environment/cache/images/150_150_productGfx_1188/A285.jpg
+        'Fawn Brown (RAL 8007)': https://web.archive.org/web/20180905160424id_/http://hataka-hobby.com/modelarstwo/uploads/2017/08/A288-244x183.png
+        'Field Drab (FS30118, ANA 617)': https://www.hataka-hobby.com/userdata/public/gfx/1112/A209.jpg
+        'Fir Green (RAL 6009)': https://web.archive.org/web/20180905231216id_/http://hataka-hobby.com/modelarstwo/uploads/2017/11/C289-244x183.png
+        'Forest Green (FS34127)': https://www.hataka-hobby.com/userdata/public/gfx/1216/A315.jpg
+        'G20 RN Medium Green-Grey': https://web.archive.org/web/20160823080950id_/http://hataka-hobby.com/modelarstwo/uploads/2016/01/A515-244x183.png
+        'Gearbox Green': https://www.hataka-hobby.com/environment/cache/images/150_150_productGfx_326/A185.jpg
+        'German Camouflage Grey (RAL 7050 F9)': https://www.hataka-hobby.com/environment/cache/images/300_300_productGfx_232/A089.jpg
+        'Graphite Grey (RAL 7024)': https://www.hataka-hobby.com/userdata/public/gfx/1176/A273.jpg
+        'Grass Green': https://web.archive.org/web/20180905185219id_/http://hataka-hobby.com/modelarstwo/uploads/2018/02/A309-244x183.png
+        'Green (FS34258)': https://www.hataka-hobby.com/environment/cache/images/300_300_productGfx_1713/C093.jpg
+        'Green Blue (RAL 5001)': https://www.hataka-hobby.com/environment/cache/images/300_300_productGfx_1956/HTK-C337-Green-Blue-RAL-5001.jpg
+        'Green Brown (RAL 8000)': https://www.hataka-hobby.com/userdata/public/gfx/1880/C303.jpg
+        'Grey Beige (RAL 1019)': https://web.archive.org/web/20180905153848id_/http://hataka-hobby.com/modelarstwo/uploads/2017/08/A287-244x183.png
+        'Grey Beige (RAL 1040 F9)': https://www.hataka-hobby.com/environment/cache/images/150_150_productGfx_1182/A279.jpg
+        'Grey-Green (RLM74)': https://www.hataka-hobby.com/environment/cache/images/150_150_productGfx_1214/A313.jpg
+        'Gripen Grey (FS36373)': https://www.hataka-hobby.com/environment/cache/images/150_150_productGfx_1205/A302.jpg
+        'Gris Bleu Clair': https://www.hataka-hobby.com/userdata/public/gfx/238/A095.jpg
+        'Insignia Red (FS11136, ANA 509)': https://www.hataka-hobby.com/userdata/public/gfx/1796/C219.jpg
+        'Kenttävihreä (TM 1474/76)': https://www.hataka-hobby.com/userdata/public/gfx/1148/A245.jpg
+        'Khaki Grey (RAL 7008)': https://www.hataka-hobby.com/userdata/public/gfx/1881/C304.jpg
+        'Lemon Yellow (FS13655, ANA 505)': https://www.hataka-hobby.com/userdata/public/gfx/1799/C222.jpg
+        'Light Grey (RAL 7035)': https://www.hataka-hobby.com/userdata/public/gfx/332/A191.jpg
+        'Light Grey (RLM63)': https://www.hataka-hobby.com/userdata/public/gfx/1762/C167.jpg
+        'Light Olive (RAL 6040 F9)': https://web.archive.org/web/20180905135457id_/http://hataka-hobby.com/modelarstwo/uploads/2017/06/A281-244x183.png
+        'MRG Stone': https://web.archive.org/web/20180905190448id_/http://hataka-hobby.com/modelarstwo/uploads/2018/01/A253-244x183.png
+        'MS2 RN Dark Grey': https://web.archive.org/web/20160823212525id_/http://hataka-hobby.com/modelarstwo/uploads/2016/01/A507-244x183.png
+        'MS3 RN Medium Green-Grey': https://www.hataka-hobby.com/environment/cache/images/300_300_productGfx_1912/A508.jpg
+        'MS4 RN Light Grey (Warm)': https://web.archive.org/web/20160823051405id_/http://hataka-hobby.com/modelarstwo/uploads/2016/01/A509-244x183.png
+        'MS4A RN Light Grey-Green': https://web.archive.org/web/20160823071053id_/http://hataka-hobby.com/modelarstwo/uploads/2016/01/A510-244x183.png
+        'Medium Green-Blue': https://www.hataka-hobby.com/environment/cache/images/150_150_productGfx_1131/A228.jpg
+        'Medium Tan (FS33522)': https://www.hataka-hobby.com/environment/cache/images/150_150_productGfx_1198/A295.jpg
+        'Military Dark Earth': https://www.hataka-hobby.com/userdata/public/gfx/1155/A252.jpg
+        'Mustard': https://www.hataka-hobby.com/environment/cache/images/150_150_productGfx_1197/A294.jpg
+        'PB10 RN Deep Blue': https://web.archive.org/web/20160823072707id_/http://hataka-hobby.com/modelarstwo/uploads/2016/01/A521-244x183.png
+        'Pucara Light Tan': https://web.archive.org/web/20160823213200id_/http://hataka-hobby.com/modelarstwo/uploads/2015/08/A137-244x183.png
+        'Pucara Medium Blue': https://www.hataka-hobby.com/environment/cache/images/300_300_productGfx_279/A138.jpg
+        'Pucara Pale Green': https://web.archive.org/web/20160823082724id_/http://hataka-hobby.com/modelarstwo/uploads/2015/08/A136-244x183.png
+        'Quartz Grey (RAL 7039)': https://www.hataka-hobby.com/userdata/public/gfx/1151/A248.jpg
+        'RAF Anti-Flash White': https://www.hataka-hobby.com/userdata/public/gfx/1223/A322.jpg
+        'RLM72 Green': https://www.hataka-hobby.com/userdata/public/gfx/1605/B311.jpg
+        'RLM73 Green': https://www.hataka-hobby.com/userdata/public/gfx/2264/A312.png
+        'RLM83 Dark Blue': https://www.hataka-hobby.com/userdata/public/gfx/2266/A342.png
+        'RN Antifouling Red': https://www.hataka-hobby.com/environment/cache/images/150_150_productGfx_1258/A525.jpg
+        'RN Dark Mountbatten Pink': https://web.archive.org/web/20160823071255id_/http://hataka-hobby.com/modelarstwo/uploads/2016/01/A527-244x183.png
+        'RN Light Mountbatten Pink': https://web.archive.org/web/20160823212745id_/http://hataka-hobby.com/modelarstwo/uploads/2016/01/A526-244x183.png
+        'RN Western Approaches Blue': https://web.archive.org/web/20160823062530id_/http://hataka-hobby.com/modelarstwo/uploads/2016/01/A511-244x183.png
+        'RN Western Approaches Green': https://web.archive.org/web/20160823212639id_/http://hataka-hobby.com/modelarstwo/uploads/2016/01/A512-244x183.png
+        'RN White': https://web.archive.org/web/20160823212505id_/http://hataka-hobby.com/modelarstwo/uploads/2016/01/A528-244x183.png
+        'Reed Green (RAL 6013)': https://www.hataka-hobby.com/environment/cache/images/300_300_productGfx_311/HTK-A170-Reed-Green-RAL-6013.jpg
+        'S.C.C. No. 15 Olive Drab': https://www.hataka-hobby.com/userdata/public/gfx/251/A110.jpg
+        'Sable Désert IR': https://www.hataka-hobby.com/environment/cache/images/150_150_productGfx_267/A126.jpg
+        'Sand Beige (RAL 1039 F9)': https://www.hataka-hobby.com/userdata/public/gfx/1855/C278.jpg
+        'Sand Brown (FS30277)': https://www.hataka-hobby.com/userdata/public/gfx/1113/A210.jpg
+        'Sand Brown (RAL 8031 F9)': https://www.hataka-hobby.com/environment/cache/images/300_300_productGfx_1857/C280.jpg
+        'Sand Grey (FS30372)': https://www.hataka-hobby.com/userdata/public/gfx/1224/A323.jpg
+        'Semi-matt Aluminium': https://www.hataka-hobby.com/userdata/public/gfx/280/A139.jpg
+        'Semtex (early WW2)': https://web.archive.org/web/20161230015356id_/http://hataka-hobby.com/modelarstwo/uploads/2016/01/A522-244x183.png
+        'Semtex (late WW2)': https://web.archive.org/web/20160823084245id_/http://hataka-hobby.com/modelarstwo/uploads/2016/01/A523-244x183.png
+        'Signal Yellow (RAL 1003)': https://www.hataka-hobby.com/userdata/public/gfx/250/A107.jpg
+        'Silver Grey (RAL 7001)': https://www.hataka-hobby.com/userdata/public/gfx/330/A189.jpg
+        'Sky Grey-Green (FS34424, ANA 610)': https://www.hataka-hobby.com/environment/cache/images/300_300_productGfx_1137/A234.jpg
+        'Stone Yellow (FS33448)': https://www.hataka-hobby.com/userdata/public/gfx/1161/A258.jpg
+        'Sulphur Yellow (RAL 1016)': https://www.hataka-hobby.com/userdata/public/gfx/1172/A269.jpg
+        'Swedish Dk Green (326M)': https://www.hataka-hobby.com/environment/cache/images/150_150_productGfx_1225/A324.jpg
+        'Swedish Lt Green (322M)': https://www.hataka-hobby.com/environment/cache/images/150_150_productGfx_1226/A325.jpg
+        'True Blue (FS15102, ANA 501)': https://www.hataka-hobby.com/environment/cache/images/300_300_productGfx_1123/A220.jpg
+        'Turquoise Blue (RAL 5018)': https://www.hataka-hobby.com/environment/cache/images/150_150_productGfx_1230/A332.jpg
+        'Ultramarine Blue (RAL 5002)': https://www.hataka-hobby.com/userdata/public/gfx/1175/A272.jpg
+        'Uniform Brown (FS30145)': https://www.hataka-hobby.com/userdata/public/gfx/1160/A257.jpg
+        'Voodoo Grey (FS16515)': https://www.hataka-hobby.com/environment/cache/images/150_150_productGfx_1104/A201.jpg
+        'White Aluminium (RAL 9006)': https://www.hataka-hobby.com/userdata/public/gfx/1773/C190.jpg
+        'Yellow (light) rust': https://web.archive.org/web/20160823212913id_/http://hataka-hobby.com/modelarstwo/uploads/2015/08/A135-244x183.png
+        'Yellow Ochre (FS33434)': https://www.hataka-hobby.com/userdata/public/gfx/1162/A259.jpg
+    # The paints that no page shows: the capsules beside their numbers on the back of a box. The others of the box are read
+    # to compare.
+    - id: back-of-as96
+      type: grid-image
+      url: https://www.hataka-hobby.com/userdata/public/gfx/654/AS96_Back.jpg
+      grid: { originX: 1189, originY: 22, cellWidth: 92, cellHeight: 76.14, cols: 1, rows: 8 }
+      codes: { prefix: HTK-A, list: ['103', '221', '220', '264', '319', '320', '321', '265'] }
+      sample: { x0: 0.05, y0: 0.03, x1: 0.95, y1: 0.15 }
+    - id: back-of-cs96
+      type: grid-image
+      url: https://www.hataka-hobby.com/userdata/public/gfx/1082/CS96_Back.jpg
+      grid: { originX: 1188, originY: 21, cellWidth: 92, cellHeight: 76.14, cols: 1, rows: 8 }
+      codes: { prefix: HTK-C, list: ['103', '221', '220', '264', '319', '320', '321', '265'] }
+      sample: { x0: 0.05, y0: 0.03, x1: 0.95, y1: 0.15 }
