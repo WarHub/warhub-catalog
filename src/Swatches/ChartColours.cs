@@ -17,7 +17,8 @@ internal static class ChartColours
         };
         var printsNames = chart is PdfChart { AnchorNames: true } or GridImage { Codes: null, Places.Count: 0 };
         Paint? Named(string label) => brand.Paints.Named(label, set);
-        Paint? Shown(string label) => printsNames ? Named(label) : brand.Paints.WithCode(label).FirstOrDefault();
+        // Some charts print the maker's item number, where the code is the number on the label.
+        Paint? Shown(string label) => printsNames ? Named(label) : brand.Paints.WithCode(label).FirstOrDefault() ?? brand.Paints.WithSku(label).FirstOrDefault();
 
         var file = chart is PdfChart { Copy: { } copy } ? brand.Data.ChartCopy(copy) : await brand.Downloads.Chart(url, stop);
         var readings = chart switch
@@ -66,6 +67,11 @@ internal static class ChartColours
     /// <summary>Such a colour is written also for a paint that has one: nothing was measured, so nothing can have gone wrong.</summary>
     public static void TakeStated(BrandReading brand, StatedColours chart)
     {
+        if (brand.Data.MakerLists.GetValueOrDefault(brand.Slug) is { } list && list.Source == chart.Source)
+        {
+            TakeListed(brand, chart, list);
+            return;
+        }
         var rows = brand.Data.Evidence(chart.Source).Select(row => (Row: row, Hex: row.Hints["hex"].Text)).Where(stated => stated.Hex is not null).ToList();
         foreach (var (row, hex) in rows)
         {
@@ -83,5 +89,25 @@ internal static class ChartColours
                 });
         }
         brand.Log($"/{chart.Id}: {rows.Count} colours stated");
+    }
+
+    private static void TakeListed(BrandReading brand, StatedColours chart, MakerList list)
+    {
+        var stated = (from range in list.Ranges from paint in range.Paints where paint.Hex is not null select (Range: range, Paint: paint)).ToList();
+        foreach (var (range, paint) in stated)
+        {
+            var key = new PaintKey(paint.Name, range.Set, paint.Number ?? paint.Code);
+            if (brand.Paints.Meant(key) is not { } held) brand.Refuse(chart, $"{key} is no paint of the catalog");
+            else if (held.Colourless != true) brand.Add(PaintKey.Of(held), new SwatchEntry
+            {
+                Hex = Rgb.Parse(paint.Hex!).Hex,
+                Code = paint.Code,
+                Method = "stated",
+                Chart = chart.Id,
+                Source = range.Url ?? list.Lists[0].Url,
+                Confidence = Confidence.High,
+            });
+        }
+        brand.Log($"/{chart.Id}: {stated.Count} colours stated");
     }
 }

@@ -29,8 +29,8 @@ internal static partial class Humbrol
             first.Paint = first.Paint with { AdditionalItemNumbers = [.. others.Select(entry => entry.Paint.ItemNumber!)] };
             brand.Added.RemoveAll(others.Contains);
         }
-        // The shop has every paint that is still made, by its number.
-        foreach (var paint in brand.Archive.Paints.Where(paint => paint.ProductCode is not null && !brand.IsOnSale(paint)))
+        // The shop has every paint that is still made, by its number. Of the others the maker's old lists may say more.
+        foreach (var paint in brand.Archive.Paints.Where(paint => paint.ProductCode is not null && !brand.IsOnSale(paint) && !brand.Listed.Any(listed => listed.ProductCode == paint.ProductCode && listed.Set == paint.Details.Set)))
         {
             // The same number is another product in another form.
             var entry = brand.Added.Find(added => added.Paint.ProductCode == paint.ProductCode && FormOf(added.Paint.Set) == FormOf(paint.Details.Set)) ?? brand.HeldEntryOf(paint);

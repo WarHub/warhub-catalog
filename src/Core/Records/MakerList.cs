@@ -77,6 +77,10 @@ public sealed record PrintedPaint
     [JsonIgnore]
     public string? Code { get; init; }
     public required string Name { get; init; }
+    /// <summary>The number on the label, where several ranges have the same numbers and the code is the maker's item number.</summary>
+    public string? Number { get; init; }
+    /// <summary>The colour, where the maker writes it as a number.</summary>
+    public string? Hex { get; init; }
     public string? NameJa { get; init; }
     /// <summary>As a price list prints it. One with a wrong check digit counts for nothing.</summary>
     public string? Barcode { get; init; }
@@ -90,6 +94,6 @@ public sealed record PrintedPaint
     public string? Previous { get; init; }
     /// <summary>The page of the maker's shop, where its name is another.</summary>
     public string? Page { get; init; }
-    /// <summary>The maker's picture of it, where only the Internet Archive still has one.</summary>
+    /// <summary>The maker's picture of it, where no page of the shop has one any more.</summary>
     public string? ImageUrl { get; init; }
 }

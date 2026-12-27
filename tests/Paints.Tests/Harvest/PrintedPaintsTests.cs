@@ -49,6 +49,16 @@ public class PrintedPaintsTests
     }
 
     [Fact]
+    public void Where_ranges_share_their_numbers_the_item_number_tells_the_paints_apart()
+    {
+        var harvest = Read("ranges: [{set: Tins, paints: {A1: {name: Black, number: '33'}}}, {set: Pots, paints: {A2: {name: Black, number: '33'}, A3: {name: White, number: '34'}}}]",
+            "rows: {mfr-andrea: [{name: SCHWARZ, sku: A1}]}");
+        Assert.Equal([("Black", "Pots", "33", "A2"), ("White", "Pots", "34", "A3"), ("Black", "Tins", "33", "A1")],
+            harvest.Additions.Select(paint => (paint.Name, paint.Set, paint.ProductCode, paint.ItemNumber)).ToList());
+        Assert.Equal("mfr-andrea", harvest.Additions[2].Source);
+    }
+
+    [Fact]
     public void A_price_list_states_the_barcodes_too()
     {
         var harvest = Read("ranges: [{set: Colors, paints: {A1: {name: Black, barcode: '991000000018'}, A2: {name: White, barcode: '991000000011'}}}]", "rows: {mfr-andrea: [{name: BLACK, sku: A1}]}");

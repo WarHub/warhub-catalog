@@ -141,7 +141,7 @@ internal sealed class BrandReading
     /// <summary>The page's paint when its code alone gives its name and set: the maker's list prints them, or people wrote them down.</summary>
     public Addition? ByCode(Addition page)
     {
-        if (FromList(page.ProductCode) is { } listed) return page.Or(listed) with { Name = listed.Name, Set = listed.Set };
+        if (FromList(page.ProductCode) is { } listed) return page.Or(listed) with { Name = listed.Name, Set = listed.Set, ProductCode = listed.ProductCode };
         return Rules.Paints.GetValueOrDefault(page.ProductCode ?? "") is { Name: not null, Set: { } set } ? Placed(page, set) : null;
     }
 
@@ -262,7 +262,7 @@ internal sealed class BrandReading
         return code is not null && same is [var only] ? only : same.Find(paint => NameKey.Identity(paint.Name) == NameKey.Identity(name));
     }
 
-    private Addition? FromList(string? code) => code is null ? null : Listed.FirstOrDefault(paint => paint.ProductCode == code);
+    private Addition? FromList(string? code) => code is null ? null : Listed.FirstOrDefault(paint => (paint.ItemNumber ?? paint.ProductCode) == code);
 
     /// <summary>Without the picture or barcode of another paint.</summary>
     private Addition WithoutFaults(Addition page) => Rules.Paints.TryGetValue(page.ProductCode!, out var known)

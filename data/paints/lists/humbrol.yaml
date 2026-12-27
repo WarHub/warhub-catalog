@@ -1,0 +1,361 @@
+# The paints that Humbrol has sold and that its shop of today (the source mfr-humbrol) does not have any more: tins, the
+# acrylics in pots that the dropper bottles took the place of, with the railway colours, and sprays. All are from the
+# maker's own site, as the Internet Archive keeps it.
+#
+# Read by `warhub paints`. The code of each is the maker's item number, and `number` the one on the label: it means a
+# colour, and each form of paint has it again. The railway colours are RC401 to RC424 on their labels; here they have
+# the end of their item number, as the ones that the maker's boxes of today hold were published. A 50 ml tin takes the
+# colour of its number.
+#
+# The colours of the first list are read from the list itself (data/paints/swatch-sources.yaml). For the paints that it
+# lacks, the old pages write the colour as a number: `hex`. Hemp (168) has none, because every list draws it bright
+# yellow. 37 and 57 have none, because their pages show only a photograph of the tin.
+#
+# Not here: the boxes of six paints, which are products, and AD7551, a spray for structure that no page describes.
+humbrol:
+  source: humbrol-lists
+  lists:
+    - title: Wall chart, 2015, enamels and acrylics
+      url: https://web.archive.org/web/20150501043252id_/http://www.humbrol.com/media/wysiwyg/Humbrol/PDFs/New_Humbrol_Wall_Chart.pdf
+      page: http://www.humbrol.com/uk-en/humbrol-wallchart
+      pages: 1-2
+      read: '2026-12-27'
+    - title: Wall chart, 2012, with the clear enamels
+      url: https://web.archive.org/web/20121021062547id_/http://www.humbrol.com/_assets/files/Humbrol%20Wall%20Chart.pdf
+      page: http://www.humbrol.com/humbrol-wallchart
+      read: '2026-12-27'
+    - title: The maker's shop, all its enamels, 2011
+      url: 'https://web.archive.org/web/20110407020002/http://www.humbrol.com:80/humbrol-craft/paints/enamel-paints/?page=0&sortorder='
+      read: '2026-12-27'
+    - title: The maker's shop, sprays, 2013, page 1 of 8
+      url: https://web.archive.org/web/20130622041028/http://www.humbrol.com:80/shop/paints/spray-paints/
+      read: '2026-12-27'
+  ranges:
+    - set: Humbrol Enamels - Matt
+      url: https://web.archive.org/web/20150501043252id_/http://www.humbrol.com/media/wysiwyg/Humbrol/PDFs/New_Humbrol_Wall_Chart.pdf
+      status: discontinued
+      paints:
+        AA0254: {name: Duck Egg Blue, number: '23'}
+        AA0036: {name: Pastel Green, number: '36'}
+        AA0042: {name: Violet, number: '42'}
+        AA0044: {name: Pastel Blue, number: '44'}
+        AA0058: {name: Magenta, number: '58'}
+        AA0792: {name: Khaki Drill, number: '72'}
+        AA0816: {name: Linen, number: '74'}
+        AA0833: {name: Bronze Green, number: '75'}
+        AA0878: {name: Blue Grey, number: '79'}
+        AA0895: {name: Pale Yellow, number: '81'}
+        AA0919: {name: Ochre, number: '83'}
+        AA0922: {name: Mid Stone, number: '84'}
+        AA0967: {name: Steel Grey, number: '87'}
+        AA0970: {name: Deck Green, number: '88'}
+        AA0984: {name: Middle Blue, number: '89'}
+        AA0998: {name: Beige Green, number: '90'}
+        AA1002: {name: Black Green, number: '91'}
+        AA1064: {name: RAF Blue, number: '96'}
+        AA1105: {name: Red Brown, number: '100'}
+        AA1122: {name: Army Green, number: '102'}
+        AA1153: {name: Oxford Blue, number: '104'}
+        AA1167: {name: Marine Green, number: '105'}
+        AA1170: {name: Ocean Grey, number: '106'}
+        AA1208: {name: WWI Blue, number: '109'}
+        AA0111: {name: Field Grey, number: '111'}
+        AA0112: {name: Field Blue, number: '112'}
+        AA1287: {name: US Dark Green, number: '116'}
+        AA1290: {name: US Light Green, number: '117'}
+        AA1300: {name: US Tan, number: '118'}
+        AA1314: {name: Light Earth, number: '119'}
+        AA1328: {name: Light Green, number: '120'}
+        AA1523: {name: Gull Grey, number: '140'}
+        AA1568: {name: Intermediate Blue, number: '144'}
+        AA1571: {name: Medium Grey, number: '145'}
+        AA1609: {name: Radome Tan, number: '148'}
+        AA1626: {name: Forest Green, number: '150'}
+        AA1701: {name: Azure Blue, number: '157'}
+        AA1729: {name: Khaki Drab, number: '159'}
+        AA0173: {name: Track Colour, number: '173'}
+        AA6238: {name: Dark Stone, number: '187'}
+        AA7224: {name: Dark Slate Grey, number: '224'}
+        AA7225: {name: Middle Stone, number: '225'}
+        AA7226: {name: Interior Green, number: '226'}
+        AA1822: {name: PRU Blue, number: '230'}
+        AA0234: {name: Dark Flesh, number: '234'}
+        AA7237: {name: Desert Tan, number: '237'}
+        AA2240: {name: RLM 02 Grau, number: '240'}
+        AA2241: {name: RLM 70 Schwartzgrun, number: '241'}
+        AA2242: {name: RLM 71 Dunkelgrun, number: '242'}
+        AA2243: {name: RLM 72 Grun, number: '243'}
+        AA2244: {name: RLM 73 Grun, number: '244'}
+        AA2245: {name: RLM 74 Graugrun, number: '245'}
+        AA2246: {name: RLM 75 Grauviolett, number: '246'}
+        AA2247: {name: RLM 76 Lichtblau, number: '247'}
+        AA2248: {name: RLM 78 Himmelblau, number: '248'}
+        AA2249: {name: RLM 79 Sandgelb, number: '249'}
+        AA6937: {name: Desert Sand, number: '250'}
+        AA2251: {name: RLM 81 Dunkelbraun, number: '251'}
+        AA2252: {name: RLM 82 Olivgrun, number: '252'}
+        AA2253: {name: RLM 83 Dunkel-Grun, number: '253'}
+    - set: Humbrol Enamels - Matt
+      url: https://web.archive.org/web/20201024182443/https://www.humbrol.com/uk-en/37-bright-green-matt-14ml-enamel-paint.html
+      status: discontinued
+      paints:
+        AA0037: {name: Bright Green, number: '37'}
+    - set: Humbrol Enamels - Matt
+      url: https://web.archive.org/web/20191207070228/https://www.humbrol.com/uk-en/shop/paints/57-pastel-pink-matt-14ml-enamel-paint.html
+      status: discontinued
+      paints:
+        AA0057: {name: Pastel Pink, number: '57'}
+    - set: Humbrol Enamels - Satin
+      url: https://web.archive.org/web/20150501043252id_/http://www.humbrol.com/media/wysiwyg/Humbrol/PDFs/New_Humbrol_Wall_Chart.pdf
+      status: discontinued
+      paints:
+        AA0789: {name: Oak, number: '71'}
+        AA1359: {name: Extra Dark Sea Grey, number: '123'}
+        AA1376: {name: US Dark Grey, number: '125'}
+        AA1393: {name: US Medium Grey, number: '126'}
+        AA1417: {name: US Compass Grey, number: '128'}
+        AA1420: {name: US Gull Grey, number: '129'}
+        AA1451: {name: Red, number: '132'}
+        AA1465: {name: Brown, number: '133'}
+        AA1482: {name: Satin Varnish, number: '135'}
+        AA1691: {name: Dark Camouflage Grey, number: '156'}
+        AA1777: {name: Dark Green, number: '163'}
+        AA1794: {name: Medium Sea Grey, number: '165'}
+        AA1804: {name: Light Aircraft Grey, number: '166'}
+        AA1818: {name: RAF Barley Grey, number: '167'}
+        AA1821: {name: Hemp, number: '168'}
+        AA6330: {name: Dark Green, number: '195'}
+        AA6344: {name: Light Grey, number: '196'}
+    - set: Humbrol Enamels - Gloss
+      url: https://web.archive.org/web/20150501043252id_/http://www.humbrol.com/media/wysiwyg/Humbrol/PDFs/New_Humbrol_Wall_Chart.pdf
+      status: discontinued
+      paints:
+        AA0432: {name: Pale Grey, number: '40'}
+        AA0758: {name: Purple, number: '68'}
+        AA7081: {name: Fluorescent Signal Green, number: '208'}
+        AA7105: {name: Fluorescent Fire Orange, number: '209'}
+        AA0239: {name: British Racing Green, number: '239'}
+    - set: Humbrol Enamels - Metallics
+      url: https://web.archive.org/web/20150501043252id_/http://www.humbrol.com/media/wysiwyg/Humbrol/PDFs/New_Humbrol_Wall_Chart.pdf
+      status: discontinued
+      paints:
+        AA0549: {name: Green Mist, number: '50'}
+        AA0552: {name: Sunset Red, number: '51'}
+        AA0607: {name: Bronze, number: '55'}
+        AA1852: {name: Antique Bronze, number: '171'}
+    - set: Humbrol Enamels - Clear
+      url: 'https://web.archive.org/web/20110407020002/http://www.humbrol.com:80/humbrol-craft/paints/enamel-paints/?page=0&sortorder='
+      status: discontinued
+      paints:
+        AC6027: {name: Red Clear, number: '1321', hex: '#F00E0E'}
+        AC6030: {name: Orange Clear, number: '1322', hex: '#F14E23'}
+        AC6061: {name: Green Clear, number: '1325', hex: '#5F9148'}
+    - set: Humbrol Enamels (50 ml) - Gloss
+      url: 'https://web.archive.org/web/20110407020002/http://www.humbrol.com:80/humbrol-craft/paints/enamel-paints/?page=0&sortorder='
+      status: discontinued
+      paints:
+        AQ0201: {name: Orange, number: '18', hex: '#F37521'}
+        AQ0530: {name: Sea Blue, number: '47', hex: '#48B5E0'}
+    - set: Humbrol Enamels (50 ml) - Gloss
+      url: https://web.archive.org/web/20110504080040/http://www.humbrol.com:80/paints/aq0455-41-ivory-50ml-gloss-enamel-tinlet-aq0455/
+      status: discontinued
+      paints:
+        AQ0455: {name: Ivory, number: '41', hex: '#F5F2BE'}
+    - set: Humbrol Enamels (50 ml) - Satin
+      url: https://web.archive.org/web/20201130200103/https://www.humbrol.com/us-en/shop/paints/85-black-satin-50ml-enamel-paint.html
+      status: discontinued
+      paints:
+        AQ0085: {name: Coal Black, number: '85', hex: '#0A0608'}
+    - set: Humbrol Enamels (50 ml) - Satin
+      url: https://web.archive.org/web/20201027155221/https://www.humbrol.com/us-en/shop/paints/130-white-satin-50ml-enamel-paint.html
+      status: discontinued
+      paints:
+        AQ0130: {name: White, number: '130', hex: '#F3EFEE'}
+    - set: Humbrol Enamels (50 ml) - Metallics
+      url: 'https://web.archive.org/web/20110407020002/http://www.humbrol.com:80/humbrol-craft/paints/enamel-paints/?page=0&sortorder='
+      status: discontinued
+      paints:
+        AQ0012: {name: Copper, number: '12', hex: '#9A6B37'}
+        AQ0052: {name: Baltic Blue, number: '52', hex: '#006DAE'}
+        AQ0171: {name: Antique Bronze, number: '171', hex: '#966D5B'}
+    - set: Humbrol Enamels (50 ml) - Metallics
+      url: https://web.archive.org/web/20201027145744/https://www.humbrol.com/us-en/shop/paints/56-aluminium-metallic-50ml-enamel-paint.html
+      status: discontinued
+      paints:
+        AQ0056: {name: Aluminium, number: '56', hex: '#BEC9D2'}
+    - set: Humbrol Enamels (50 ml) - Metallics
+      url: https://web.archive.org/web/20200930222733/https://www.humbrol.com/uk-en/shop/paints/191-chrome-silver-metallic-50ml-enamel-paint.html
+      status: discontinued
+      paints:
+        AQ0191: {name: Chrome Silver, number: '191', hex: '#E5ECF1'}
+    - set: Humbrol Acrylics (Pot) - Matt
+      url: https://web.archive.org/web/20150501043252id_/http://www.humbrol.com/media/wysiwyg/Humbrol/PDFs/New_Humbrol_Wall_Chart.pdf
+      status: discontinued
+      container: pot
+      paints:
+        AB0001: {name: Grey Primer, number: '1'}
+        AB0024: {name: Trainer Yellow, number: '24'}
+        AB0025: {name: Blue, number: '25'}
+        AB0026: {name: Khaki, number: '26'}
+        AB0027: {name: Sea Grey, number: '27'}
+        AB0029: {name: Dark Earth, number: '29'}
+        AB0032: {name: Dark Grey, number: '32'}
+        AB0034: {name: White, number: '34'}
+        AB0049: {name: Matt Varnish, number: '49'}
+        AB0060: {name: Scarlet, number: '60'}
+        AB0062: {name: Leather, number: '62'}
+        AB0063: {name: Sand, number: '63'}
+        AB0065: {name: Aircraft Blue, number: '65'}
+        AB0066: {name: Olive Drab, number: '66'}
+        AB0067: {name: Tank Grey, number: '67'}
+        AB0070: {name: Brick Red, number: '70'}
+        AB0075: {name: Bronze Green, number: '75'}
+        AB0078: {name: Cockpit Green, number: '78'}
+        AB0079: {name: Blue Grey, number: '79'}
+        AB0081: {name: Pale Yellow, number: '81'}
+        AB0083: {name: Ochre, number: '83'}
+        AB0087: {name: Steel Grey, number: '87'}
+        AB0088: {name: Deck Green, number: '88'}
+        AB0090: {name: Beige Green, number: '90'}
+        AB0091: {name: Black Green, number: '91'}
+        AB0093: {name: Desert Yellow, number: '93'}
+        AB0094: {name: Brown Yellow, number: '94'}
+        AB0096: {name: RAF Blue, number: '96'}
+        AB0102: {name: Army Green, number: '102'}
+        AB0103: {name: Cream, number: '103'}
+        AB0104: {name: Oxford Blue, number: '104'}
+        AB0106: {name: Ocean Grey, number: '106'}
+        AB0110: {name: Natural Wood, number: '110'}
+        AB0113: {name: Rust, number: '113'}
+        AB0116: {name: US Dark Green, number: '116'}
+        AB0117: {name: US Light Green, number: '117'}
+        AB0154: {name: Insignia Yellow, number: '154'}
+        AB0155: {name: Olive Drab, number: '155'}
+        AB0160: {name: German Camouflage Red Brown, number: '160'}
+        AB0224: {name: Dark Slate Grey, number: '224'}
+        AB0225: {name: Middle Stone, number: '225'}
+        AB0226: {name: Interior Green, number: '226'}
+        AB0237: {name: Desert Tan, number: '237'}
+        AB0241: {name: RLM 70 Schwartzgrun, number: '241'}
+        AB0242: {name: RLM 71 Dunkelgrun, number: '242'}
+        AB0243: {name: RLM 72 Grun, number: '243'}
+        AB0244: {name: RLM 73 Grun, number: '244'}
+        AB0247: {name: RLM 76 Lichtblau, number: '247'}
+        AB0248: {name: RLM 78 Himmelblau, number: '248'}
+        AB0253: {name: RLM 83 Dunkel-Grun, number: '253'}
+        AB2401: {name: Dirty Black, number: '2401'}
+        AB2402: {name: Rust, number: '2402'}
+        AB2403: {name: Crimson Lake, number: '2403'}
+        AB2404: {name: Garter Blue, number: '2404'}
+        AB2405: {name: GWR/BR Green, number: '2405'}
+        AB2406: {name: Buffer Beam Red, number: '2406'}
+        AB2407: {name: BR Yellow, number: '2407'}
+        AB2408: {name: Apple Green, number: '2408'}
+        AB2409: {name: Malachite Green, number: '2409'}
+        AB2410: {name: Maunsell Green, number: '2410'}
+        AB2411: {name: Diesel Blue, number: '2411'}
+        AB2412: {name: BR Coach Roof Grey, number: '2412'}
+        AB2413: {name: Engineers Grey, number: '2413'}
+        AB2414: {name: Executive Dark Grey, number: '2414'}
+        AB2415: {name: Pullman Umber Brown, number: '2415'}
+        AB2416: {name: Pullman Cream, number: '2416'}
+        AB2417: {name: Coach Roof Off-White, number: '2417'}
+        AB2418: {name: EWS Red, number: '2418'}
+        AB2419: {name: EWS Yellow, number: '2419'}
+        AB2420: {name: Orange Lining, number: '2420'}
+        AB2421: {name: Virgin Red, number: '2421'}
+        AB2422: {name: Intercity Grey, number: '2422'}
+        AB2423: {name: Carmine, number: '2423'}
+        AB2424: {name: BR Cream, number: '2424'}
+    - set: Humbrol Acrylics (Pot) - Matt
+      url: 'https://web.archive.org/web/20111026203309/http://www.humbrol.com:80/paints/acrylic-paints/?page=0&sortorder='
+      status: discontinued
+      container: pot
+      paints:
+        AB0077: {name: Navy Blue, number: '77', hex: '#4A6777'}
+    - set: Humbrol Acrylics (Pot) - Satin
+      url: https://web.archive.org/web/20150501043252id_/http://www.humbrol.com/media/wysiwyg/Humbrol/PDFs/New_Humbrol_Wall_Chart.pdf
+      status: discontinued
+      container: pot
+      paints:
+        AB0071: {name: Oak, number: '71'}
+        AB0085: {name: Coal Black, number: '85'}
+        AB0123: {name: Extra Dark Sea Grey, number: '123'}
+        AB0125: {name: US Dark Grey, number: '125'}
+        AB0126: {name: US Medium Grey, number: '126'}
+        AB0127: {name: US Ghost Grey, number: '127'}
+        AB0128: {name: US Compass Grey, number: '128'}
+        AB0129: {name: US Gull Grey, number: '129'}
+        AB0130: {name: White, number: '130'}
+        AB0163: {name: Dark Green, number: '163'}
+        AB0164: {name: Dark Sea Grey, number: '164'}
+        AB0165: {name: Medium Sea Grey, number: '165'}
+        AB0166: {name: Light Aircraft Grey, number: '166'}
+        AB0196: {name: Light Grey, number: '196'}
+    - set: Humbrol Acrylics (Pot) - Gloss
+      url: https://web.archive.org/web/20150501043252id_/http://www.humbrol.com/media/wysiwyg/Humbrol/PDFs/New_Humbrol_Wall_Chart.pdf
+      status: discontinued
+      container: pot
+      paints:
+        AB0002: {name: Emerald, number: '2'}
+        AB0003: {name: Brunswick Green, number: '3'}
+        AB0009: {name: Tan, number: '9'}
+        AB0014: {name: French Blue, number: '14'}
+        AB0015: {name: Midnight Blue, number: '15'}
+        AB0021: {name: Black, number: '21'}
+        AB0022: {name: White, number: '22'}
+        AB0040: {name: Pale Grey, number: '40'}
+        AB0069: {name: Yellow, number: '69'}
+        AB0220: {name: Italian Red, number: '220'}
+        AB0238: {name: Arrow Red, number: '238'}
+        AB0239: {name: British Racing Green, number: '239'}
+    - set: Humbrol Acrylics (Pot) - Metallics
+      url: https://web.archive.org/web/20150501043252id_/http://www.humbrol.com/media/wysiwyg/Humbrol/PDFs/New_Humbrol_Wall_Chart.pdf
+      status: discontinued
+      container: pot
+      paints:
+        AB0016: {name: Gold, number: '16'}
+        AB0053: {name: Gunmetal, number: '53'}
+        AB0171: {name: Antique Bronze, number: '171'}
+        AB0191: {name: Chrome Silver, number: '191'}
+        AB0222: {name: Moonlight Blue, number: '222'}
+    - set: Humbrol Aerosol Sprays
+      url: https://web.archive.org/web/20130622041028/http://www.humbrol.com:80/shop/paints/spray-paints/
+      status: discontinued
+      paints:
+        AD6014: {name: French Blue, number: 'S14', hex: '#0A53A0', finish: Gloss}
+        AD6020: {name: Crimson, number: 'S20', hex: '#901824', finish: Gloss}
+        AD6052: {name: Baltic Blue, number: 'S52', hex: '#116BB0', metallic: true}
+        AD6055: {name: Bronze, number: 'S55', hex: '#B05B26', metallic: true}
+        AD6106: {name: Ocean Grey, number: 'S106', hex: '#666F54', finish: Matte}
+        AD6160: {name: German Camouflage Red Brown, number: 'S160', hex: '#592F18', finish: Matte}
+        AD6164: {name: Dark Sea Grey, number: 'S164', hex: '#70757C', finish: Satin}
+        AD6201: {name: Metallic Black, number: 'S201', hex: '#0D080B', metallic: true}
+        AD6202: {name: Fluorescent Pink, number: 'S202', hex: '#FF00FF'}
+        AD6203: {name: Fluorescent Green, number: 'S203', hex: '#00FF00'}
+        AD6204: {name: Fluorescent Yellow, number: 'S204', hex: '#FFFF00'}
+        AD6205: {name: Fluorescent Orange, number: 'S205', hex: '#FF3300'}
+        AD6210: {name: Fluorescent Blue, number: 'S210', hex: '#0099FF'}
+        AD6222: {name: Moonlight Blue, number: 'S222', hex: '#124B9A', metallic: true}
+        AD6238: {name: Arrow Red, number: 'S238', hex: '#E51938', finish: Gloss}
+        AD6239: {name: British Racing Green, number: 'S239', hex: '#004543', finish: Gloss}
+        AD6211: {name: Gold Multi-Effect Spray, hex: '#FFCC33'}
+        AD6212: {name: Red Multi-Effect Spray, hex: '#FF3333'}
+        AD6213: {name: Blue Multi-Effect Spray, hex: '#006699'}
+        AD6214: {name: Green Multi-Effect Spray, hex: '#CCCC33'}
+        AD6215: {name: Violet Multi-Effect Spray, hex: '#663399'}
+        AD7550: {name: Crystal Clear}
+        AD7700: {name: Glass Etch White}
+        AD7701: {name: Glass Etch Pink}
+        AD7702: {name: Glass Etch Blue}
+        AD7703: {name: Glass Etch Green}
+    - set: Humbrol Aerosol Sprays
+      url: https://web.archive.org/web/20140401170804/http://www.humbrol.com/shop/new-for-2014/ad6024-24-trainer-yellow-matt-150ml-acrylic-spray-paint/
+      status: discontinued
+      paints:
+        AD6024: {name: Trainer Yellow, number: 'S24', hex: '#F9BD3A', finish: Matte}
+    - set: Humbrol Aerosol Sprays
+      url: https://web.archive.org/web/20110711031608/http://www.humbrol.com:80/paints/all-paints/ad5527-1329-smoke-150ml-clear-modellers-spray/
+      status: discontinued
+      paints:
+        AD5527: {name: Smoke Clear, number: 'S1329', finish: Gloss}
