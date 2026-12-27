@@ -55,6 +55,9 @@ public class KindsTests
     [InlineData("Matt Black", "Sprays", "Colour Spray Satin")]
     [InlineData("Red Primer", "Sprays", "Primer Spray Satin")]
     [InlineData("Gold", "Glazes", "Colour Glaze Metallic")]
+    [InlineData("Brown Wash", "Markers", "Colour Marker")]
+    [InlineData("Gold", "Markers", "Colour Marker Metallic")]
+    [InlineData("Matt Varnish", "Markers", "Varnish Marker Matte")]
     [InlineData("Still Water", "Base", "Texture Standard Gloss")]
     public void Names_say_what_a_paint_is(string name, string set, string expected)
     {

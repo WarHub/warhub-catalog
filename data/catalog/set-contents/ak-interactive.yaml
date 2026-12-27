@@ -2,10 +2,10 @@
 # Correct a misprint in data/catalog/set-refs.yaml, not here.
 ak-interactive:
   counts:
-    sets: 407
-    refs: 2795
-    members: 2528
-    unresolved: 267
+    sets: 411
+    refs: 2918
+    members: 2834
+    unresolved: 84
     quantified: 0
   sets:
     ak-interactive/AK060:
@@ -5781,6 +5781,27 @@ ak-interactive:
           brand: ak-interactive
           paint: Green Glow Precision Fluor|Glow Precision Fluor
           productCode: AK12114
+    ak-interactive/AK1300:
+      name: Metallic Markers – 4 Units Set
+      brand: ak-interactive, ak-real-color
+      from: stated
+      members:
+        - ref: AK1301
+          brand: ak-interactive
+          paint: Gold|Metallic Markers
+          productCode: AK1301
+        - ref: AK1302
+          brand: ak-interactive
+          paint: Chrome|Metallic Markers
+          productCode: AK1302
+        - ref: AK1303
+          brand: ak-interactive
+          paint: Old Bronze|Metallic Markers
+          productCode: AK1303
+        - ref: AK1304
+          brand: ak-interactive
+          paint: Copper|Metallic Markers
+          productCode: AK1304
     ak-interactive/AK138:
       name: Chipping Essentials Weathering Set
       brand: ak-interactive, ak-real-color
@@ -9995,298 +10016,675 @@ ak-interactive:
       name: Heroes – Playmarker Set
       brand: ak-interactive, ak-real-color
       from: description
-      unresolved:
+      members:
         - ref: AKM008
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Dark Skin|Playmarkers
+          productCode: AKM008
         - ref: AKM021
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Desert Ochre|Playmarkers
+          productCode: AKM021
         - ref: AKM016
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Yellow|Playmarkers
+          productCode: AKM016
         - ref: AKM030
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Silver|Playmarkers
+          productCode: AKM030
         - ref: AKM018
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Red|Playmarkers
+          productCode: AKM018
         - ref: AKM019
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Light Orange|Playmarkers
+          productCode: AKM019
     ak-interactive/AKM102:
       name: Skeletons & Zombies – Playmarker Set
       brand: ak-interactive, ak-real-color
       from: description
-      unresolved:
+      members:
         - ref: AKM002
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Black|Playmarkers
+          productCode: AKM002
         - ref: AKM003
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: White|Playmarkers
+          productCode: AKM003
         - ref: AKM004
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Dirty White|Playmarkers
+          productCode: AKM004
         - ref: AKM005
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Light Grey|Playmarkers
+          productCode: AKM005
         - ref: AKM011
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Zombie Skin|Playmarkers
+          productCode: AKM011
         - ref: AKM024
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Pink|Playmarkers
+          productCode: AKM024
     ak-interactive/AKM103:
       name: Clothes & Ornaments – Playmarker Set
       brand: ak-interactive, ak-real-color
       from: description
-      unresolved:
+      members:
         - ref: AKM015
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Emerald|Playmarkers
+          productCode: AKM015
         - ref: AKM017
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Peach|Playmarkers
+          productCode: AKM017
         - ref: AKM020
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Dark Orange|Playmarkers
+          productCode: AKM020
         - ref: AKM026
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Medium Blue|Playmarkers
+          productCode: AKM026
         - ref: AKM028
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Turquoise|Playmarkers
+          productCode: AKM028
         - ref: AKM029
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Purple|Playmarkers
+          productCode: AKM029
     ak-interactive/AKM104:
       name: Orcs & Goblins – Playmarker Set
       brand: ak-interactive, ak-real-color
       from: description
-      unresolved:
+      members:
         - ref: AKM002
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Black|Playmarkers
+          productCode: AKM002
         - ref: AKM012
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Light Green|Playmarkers
+          productCode: AKM012
         - ref: AKM013
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Dark Green|Playmarkers
+          productCode: AKM013
         - ref: AKM014
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Animal Green|Playmarkers
+          productCode: AKM014
         - ref: AKM016
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Yellow|Playmarkers
+          productCode: AKM016
         - ref: AKM023
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Leather|Playmarkers
+          productCode: AKM023
     ak-interactive/AKM105:
       name: Full Metal – Playmarker Set
       brand: ak-interactive, ak-real-color
       from: description
-      unresolved:
+      members:
         - ref: AKM001
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Gun Metal|Playmarkers
+          productCode: AKM001
         - ref: AKM030
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Silver|Playmarkers
+          productCode: AKM030
         - ref: AKM031
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Gold|Playmarkers
+          productCode: AKM031
         - ref: AKM032
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Bronze|Playmarkers
+          productCode: AKM032
         - ref: AKM033
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Copper|Playmarkers
+          productCode: AKM033
         - ref: AKM034
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Brass|Playmarkers
+          productCode: AKM034
     ak-interactive/AKM106:
       name: Space Knights – Playmarker Set
       brand: ak-interactive, ak-real-color
       from: description
-      unresolved:
+      members:
         - ref: AKM001
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Gun Metal|Playmarkers
+          productCode: AKM001
         - ref: AKM018
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Red|Playmarkers
+          productCode: AKM018
         - ref: AKM025
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Ultramarine|Playmarkers
+          productCode: AKM025
         - ref: AKM027
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Sky Blue|Playmarkers
+          productCode: AKM027
         - ref: AKM030
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Silver|Playmarkers
+          productCode: AKM030
         - ref: AKM031
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Gold|Playmarkers
+          productCode: AKM031
     ak-interactive/AKM107:
       name: Skins & Flesh Tones – Playmarker Set
       brand: ak-interactive, ak-real-color
       from: description
-      unresolved:
+      members:
         - ref: AKM007
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Light Skin|Playmarkers
+          productCode: AKM007
         - ref: AKM008
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Dark Skin|Playmarkers
+          productCode: AKM008
         - ref: AKM009
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Black Skin|Playmarkers
+          productCode: AKM009
         - ref: AKM010
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Pink Skin|Playmarkers
+          productCode: AKM010
         - ref: AKM011
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Zombie Skin|Playmarkers
+          productCode: AKM011
         - ref: AKM014
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Animal Green|Playmarkers
+          productCode: AKM014
     ak-interactive/AKM108:
       name: Tools & Weapons – Playmarker Set
       brand: ak-interactive, ak-real-color
       from: description
-      unresolved:
+      members:
         - ref: AKM001
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Gun Metal|Playmarkers
+          productCode: AKM001
         - ref: AKM022
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Wood|Playmarkers
+          productCode: AKM022
         - ref: AKM023
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Leather|Playmarkers
+          productCode: AKM023
     ak-interactive/AKM109:
       name: Viscera – Playmarker Set
       brand: ak-interactive, ak-real-color
       from: description
-      unresolved:
+      members:
         - ref: AKM018
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Red|Playmarkers
+          productCode: AKM018
         - ref: AKM024
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Pink|Playmarkers
+          productCode: AKM024
         - ref: AKM029
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Purple|Playmarkers
+          productCode: AKM029
+    ak-interactive/AKM150:
+      name: Special Box Playmarkers (34 units)
+      brand: ak-interactive, ak-real-color
+      from: stated
+      members:
+        - ref: AKM001
+          brand: ak-interactive
+          paint: Gun Metal|Playmarkers
+          productCode: AKM001
+        - ref: AKM002
+          brand: ak-interactive
+          paint: Black|Playmarkers
+          productCode: AKM002
+        - ref: AKM003
+          brand: ak-interactive
+          paint: White|Playmarkers
+          productCode: AKM003
+        - ref: AKM004
+          brand: ak-interactive
+          paint: Dirty White|Playmarkers
+          productCode: AKM004
+        - ref: AKM005
+          brand: ak-interactive
+          paint: Light Grey|Playmarkers
+          productCode: AKM005
+        - ref: AKM006
+          brand: ak-interactive
+          paint: Dark Grey|Playmarkers
+          productCode: AKM006
+        - ref: AKM007
+          brand: ak-interactive
+          paint: Light Skin|Playmarkers
+          productCode: AKM007
+        - ref: AKM008
+          brand: ak-interactive
+          paint: Dark Skin|Playmarkers
+          productCode: AKM008
+        - ref: AKM009
+          brand: ak-interactive
+          paint: Black Skin|Playmarkers
+          productCode: AKM009
+        - ref: AKM010
+          brand: ak-interactive
+          paint: Pink Skin|Playmarkers
+          productCode: AKM010
+        - ref: AKM011
+          brand: ak-interactive
+          paint: Zombie Skin|Playmarkers
+          productCode: AKM011
+        - ref: AKM012
+          brand: ak-interactive
+          paint: Light Green|Playmarkers
+          productCode: AKM012
+        - ref: AKM013
+          brand: ak-interactive
+          paint: Dark Green|Playmarkers
+          productCode: AKM013
+        - ref: AKM014
+          brand: ak-interactive
+          paint: Animal Green|Playmarkers
+          productCode: AKM014
+        - ref: AKM015
+          brand: ak-interactive
+          paint: Emerald|Playmarkers
+          productCode: AKM015
+        - ref: AKM016
+          brand: ak-interactive
+          paint: Yellow|Playmarkers
+          productCode: AKM016
+        - ref: AKM017
+          brand: ak-interactive
+          paint: Peach|Playmarkers
+          productCode: AKM017
+        - ref: AKM018
+          brand: ak-interactive
+          paint: Red|Playmarkers
+          productCode: AKM018
+        - ref: AKM019
+          brand: ak-interactive
+          paint: Light Orange|Playmarkers
+          productCode: AKM019
+        - ref: AKM020
+          brand: ak-interactive
+          paint: Dark Orange|Playmarkers
+          productCode: AKM020
+        - ref: AKM021
+          brand: ak-interactive
+          paint: Desert Ochre|Playmarkers
+          productCode: AKM021
+        - ref: AKM022
+          brand: ak-interactive
+          paint: Wood|Playmarkers
+          productCode: AKM022
+        - ref: AKM023
+          brand: ak-interactive
+          paint: Leather|Playmarkers
+          productCode: AKM023
+        - ref: AKM024
+          brand: ak-interactive
+          paint: Pink|Playmarkers
+          productCode: AKM024
+        - ref: AKM025
+          brand: ak-interactive
+          paint: Ultramarine|Playmarkers
+          productCode: AKM025
+        - ref: AKM026
+          brand: ak-interactive
+          paint: Medium Blue|Playmarkers
+          productCode: AKM026
+        - ref: AKM027
+          brand: ak-interactive
+          paint: Sky Blue|Playmarkers
+          productCode: AKM027
+        - ref: AKM028
+          brand: ak-interactive
+          paint: Turquoise|Playmarkers
+          productCode: AKM028
+        - ref: AKM029
+          brand: ak-interactive
+          paint: Purple|Playmarkers
+          productCode: AKM029
+        - ref: AKM030
+          brand: ak-interactive
+          paint: Silver|Playmarkers
+          productCode: AKM030
+        - ref: AKM031
+          brand: ak-interactive
+          paint: Gold|Playmarkers
+          productCode: AKM031
+        - ref: AKM032
+          brand: ak-interactive
+          paint: Bronze|Playmarkers
+          productCode: AKM032
+        - ref: AKM033
+          brand: ak-interactive
+          paint: Copper|Playmarkers
+          productCode: AKM033
+        - ref: AKM034
+          brand: ak-interactive
+          paint: Brass|Playmarkers
+          productCode: AKM034
     ak-interactive/AKMQ101:
       name: Elves – QUICK Marker Set
       brand: ak-interactive, ak-real-color
       from: description
-      unresolved:
+      members:
         - ref: AKMQ007
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Jade Green|Quick Markers
+          productCode: AKMQ007
         - ref: AKMQ012
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Power Blue|Quick Markers
+          productCode: AKMQ012
         - ref: AKMQ019
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: White Shadow|Quick Markers
+          productCode: AKMQ019
         - ref: AKMQ026
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Human Flesh|Quick Markers
+          productCode: AKMQ026
         - ref: AKMQ031
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Leaf Green|Quick Markers
+          productCode: AKMQ031
     ak-interactive/AKMQ102:
       name: Revenant – QUICK Marker Set
       brand: ak-interactive, ak-real-color
       from: description
-      unresolved:
+      members:
         - ref: AKMQ002
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Necromancer Purple|Quick Markers
+          productCode: AKMQ002
         - ref: AKMQ011
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Ice Blue|Quick Markers
+          productCode: AKMQ011
         - ref: AKMQ020
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Strong Grey|Quick Markers
+          productCode: AKMQ020
         - ref: AKMQ021
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Black|Quick Markers
+          productCode: AKMQ021
         - ref: AKMQ030
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Vampire Flesh|Quick Markers
+          productCode: AKMQ030
     ak-interactive/AKMQ103:
       name: Humans – QUICK Marker Set
       brand: ak-interactive, ak-real-color
       from: description
-      unresolved:
+      members:
         - ref: AKMQ021
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Black|Quick Markers
+          productCode: AKMQ021
         - ref: AKMQ022
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Leather|Quick Markers
+          productCode: AKMQ022
         - ref: AKMQ023
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Orange Brown|Quick Markers
+          productCode: AKMQ023
         - ref: AKMQ026
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Human Flesh|Quick Markers
+          productCode: AKMQ026
         - ref: AKMQ027
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Bone Brown|Quick Markers
+          productCode: AKMQ027
     ak-interactive/AKMQ104:
       name: Imperial Troopers – QUICK Marker Set
       brand: ak-interactive, ak-real-color
       from: description
-      unresolved:
+      members:
         - ref: AKMQ006
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Space Yellow|Quick Markers
+          productCode: AKMQ006
         - ref: AKMQ012
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Power Blue|Quick Markers
+          productCode: AKMQ012
         - ref: AKMQ017
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Infernal Red|Quick Markers
+          productCode: AKMQ017
         - ref: AKMQ021
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Black|Quick Markers
+          productCode: AKMQ021
         - ref: AKMQ034
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Wolf Blue Grey|Quick Markers
+          productCode: AKMQ034
     ak-interactive/AKMQ105:
       name: Star Plague – QUICK Marker Set
       brand: ak-interactive, ak-real-color
       from: description
-      unresolved:
+      members:
         - ref: AKMQ019
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: White Shadow|Quick Markers
+          productCode: AKMQ019
         - ref: AKMQ021
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Black|Quick Markers
+          productCode: AKMQ021
         - ref: AKMQ025
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Reddish Flesh|Quick Markers
+          productCode: AKMQ025
         - ref: AKMQ030
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Vampire Flesh|Quick Markers
+          productCode: AKMQ030
         - ref: AKMQ032
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Night Blue|Quick Markers
+          productCode: AKMQ032
     ak-interactive/AKMQ106:
       name: Orcs – QUICK Marker Set
       brand: ak-interactive, ak-real-color
       from: description
-      unresolved:
+      members:
         - ref: AKMQ010
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Orc Flesh|Quick Markers
+          productCode: AKMQ010
         - ref: AKMQ017
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Infernal Red|Quick Markers
+          productCode: AKMQ017
         - ref: AKMQ024
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Putrid White|Quick Markers
+          productCode: AKMQ024
         - ref: AKMQ027
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Bone Brown|Quick Markers
+          productCode: AKMQ027
         - ref: AKMQ029
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Wood|Quick Markers
+          productCode: AKMQ029
     ak-interactive/AKMQ107:
       name: Dwarfs – QUICK Marker Set
       brand: ak-interactive, ak-real-color
       from: description
-      unresolved:
+      members:
         - ref: AKMQ005
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Warm Yellow|Quick Markers
+          productCode: AKMQ005
         - ref: AKMQ019
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: White Shadow|Quick Markers
+          productCode: AKMQ019
         - ref: AKMQ020
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Strong Grey|Quick Markers
+          productCode: AKMQ020
         - ref: AKMQ026
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Human Flesh|Quick Markers
+          productCode: AKMQ026
         - ref: AKMQ028
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Light Leather|Quick Markers
+          productCode: AKMQ028
     ak-interactive/AKMQ108:
       name: Goblins – QUICK Marker Set
       brand: ak-interactive, ak-real-color
       from: description
-      unresolved:
+      members:
         - ref: AKMQ004
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Bile Yellow|Quick Markers
+          productCode: AKMQ004
         - ref: AKMQ009
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Vivid Green|Quick Markers
+          productCode: AKMQ009
         - ref: AKMQ015
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Orange|Quick Markers
+          productCode: AKMQ015
         - ref: AKMQ021
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Black|Quick Markers
+          productCode: AKMQ021
         - ref: AKMQ028
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Light Leather|Quick Markers
+          productCode: AKMQ028
     ak-interactive/AKMQ109:
       name: Dragons & Beasts – QUICK Marker Set
       brand: ak-interactive, ak-real-color
       from: description
-      unresolved:
+      members:
         - ref: AKMQ001
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Space Magenta|Quick Markers
+          productCode: AKMQ001
         - ref: AKMQ003
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Demon Purple|Quick Markers
+          productCode: AKMQ003
         - ref: AKMQ013
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Turquoise Blue|Quick Markers
+          productCode: AKMQ013
         - ref: AKMQ014
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Turquoise Green|Quick Markers
+          productCode: AKMQ014
         - ref: AKMQ016
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Space Red|Quick Markers
+          productCode: AKMQ016
     ak-interactive/AKMQ110:
       name: Skeletons – QUICK Marker Set
       brand: ak-interactive, ak-real-color
       from: description
-      unresolved:
+      members:
         - ref: AKMQ019
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: White Shadow|Quick Markers
+          productCode: AKMQ019
         - ref: AKMQ022
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Leather|Quick Markers
+          productCode: AKMQ022
         - ref: AKMQ024
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Putrid White|Quick Markers
+          productCode: AKMQ024
         - ref: AKMQ027
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Bone Brown|Quick Markers
+          productCode: AKMQ027
         - ref: AKMQ033
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Desert Sand|Quick Markers
+          productCode: AKMQ033
     ak-interactive/AKMQ111:
       name: Starter Combo – QUICK Marker + 3GEN + Free Brush
       brand: ak-interactive, ak-real-color
       from: description
       members:
+        - ref: AKMQ001
+          brand: ak-interactive
+          paint: Space Magenta|Quick Markers
+          productCode: AKMQ001
+        - ref: AKMQ006
+          brand: ak-interactive
+          paint: Space Yellow|Quick Markers
+          productCode: AKMQ006
+        - ref: AKMQ012
+          brand: ak-interactive
+          paint: Power Blue|Quick Markers
+          productCode: AKMQ012
+        - ref: AKMQ017
+          brand: ak-interactive
+          paint: Infernal Red|Quick Markers
+          productCode: AKMQ017
+        - ref: AKMQ019
+          brand: ak-interactive
+          paint: White Shadow|Quick Markers
+          productCode: AKMQ019
+        - ref: AKMQ020
+          brand: ak-interactive
+          paint: Strong Grey|Quick Markers
+          productCode: AKMQ020
+        - ref: AKMQ021
+          brand: ak-interactive
+          paint: Black|Quick Markers
+          productCode: AKMQ021
+        - ref: AKMQ026
+          brand: ak-interactive
+          paint: Human Flesh|Quick Markers
+          productCode: AKMQ026
+        - ref: AKMQ031
+          brand: ak-interactive
+          paint: Leaf Green|Quick Markers
+          productCode: AKMQ031
+        - ref: AKMQ034
+          brand: ak-interactive
+          paint: Wolf Blue Grey|Quick Markers
+          productCode: AKMQ034
         - ref: AK11001
           brand: ak-interactive
           paint: White|Intense (3rd Gen)
@@ -10311,27 +10709,6 @@ ak-interactive:
           brand: ak-interactive
           paint: Gun Metal|Metallic (3rd Gen)
           productCode: AK11212
-      unresolved:
-        - ref: AKMQ001
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
-        - ref: AKMQ006
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
-        - ref: AKMQ012
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
-        - ref: AKMQ017
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
-        - ref: AKMQ019
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
-        - ref: AKMQ020
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
-        - ref: AKMQ021
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
-        - ref: AKMQ026
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
-        - ref: AKMQ031
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
-        - ref: AKMQ034
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
     ak-interactive/AKPACK74:
       name: AKPACK74 – Scottish Jacobite and Scottish Tartans Signature Set by Raúl García Latorre
       brand: ak-interactive, ak-real-color
@@ -10494,242 +10871,742 @@ ak-interactive:
       name: Tools – RC Markers Set
       brand: ak-interactive, ak-real-color
       from: description
-      unresolved:
+      members:
         - ref: RCM032
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Gun Metal|RC Markers
+          productCode: RCM032
         - ref: RCM012
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Wood Base|RC Markers
+          productCode: RCM012
         - ref: RCM007
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Brown|RC Markers
+          productCode: RCM007
     ak-interactive/RCM102:
       name: Wheels – RC Markers Set
       brand: ak-interactive, ak-real-color
       from: description
-      unresolved:
+      members:
         - ref: RCM033
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Flat Black|RC Markers
+          productCode: RCM033
         - ref: RCM001
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Rubber Black|RC Markers
+          productCode: RCM001
         - ref: RCM011
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Dark Aluminium|RC Markers
+          productCode: RCM011
     ak-interactive/RCM103:
       name: Weapons – RC Markers Set
       brand: ak-interactive, ak-real-color
       from: description
-      unresolved:
+      members:
         - ref: RCM032
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Gun Metal|RC Markers
+          productCode: RCM032
         - ref: RCM033
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Flat Black|RC Markers
+          productCode: RCM033
         - ref: RCM007
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Brown|RC Markers
+          productCode: RCM007
     ak-interactive/RCM104:
       name: Ships and Decks – RC Markers Set
       brand: ak-interactive, ak-real-color
       from: description
-      unresolved:
+      members:
         - ref: RCM009
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Deck Tan|RC Markers
+          productCode: RCM009
         - ref: RCM012
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Wood Base|RC Markers
+          productCode: RCM012
         - ref: RCM019
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: RAL 8012 Rotbraun-Red Brown|RC Markers
+          productCode: RCM019
     ak-interactive/RCM105:
       name: Chipping – RC Markers Set
       brand: ak-interactive, ak-real-color
       from: description
-      unresolved:
+      members:
         - ref: RCM010
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Aluminium|RC Markers
+          productCode: RCM010
         - ref: RCM011
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Dark Aluminium|RC Markers
+          productCode: RCM011
         - ref: RCM013
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Chipping Color|RC Markers
+          productCode: RCM013
     ak-interactive/RCM106:
       name: Tactical Markings – RC Markers Set
       brand: ak-interactive, ak-real-color
       from: description
-      unresolved:
+      members:
         - ref: RCM003
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Signal Red RAL 3020|RC Markers
+          productCode: RCM003
         - ref: RCM004
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Yellow RAL 1003|RC Markers
+          productCode: RCM004
         - ref: RCM034
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Flat White|RC Markers
+          productCode: RCM034
     ak-interactive/RCM107:
       name: German Tanks Interior Colors – RC Markers Set
       brand: ak-interactive, ak-real-color
       from: description
-      unresolved:
+      members:
         - ref: RCM014
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: RAL 1001 Elfenbein-Ivory|RC Markers
+          productCode: RCM014
         - ref: RCM016
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: RAL 7009 Hellgrau-Light Grey|RC Markers
+          productCode: RCM016
         - ref: RCM019
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: RAL 8012 Rotbraun-Red Brown|RC Markers
+          productCode: RCM019
     ak-interactive/RCM108:
       name: Late German AFV Camo Colors – RC Markers Set
       brand: ak-interactive, ak-real-color
       from: description
-      unresolved:
+      members:
         - ref: RCM015
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: RAL 6003 Olivgrün|RC Markers
+          productCode: RCM015
         - ref: RCM018
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: RAL 7028 Dunkelgelb|RC Markers
+          productCode: RCM018
         - ref: RCM020
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: RAL 8017 Rotbraun-Red Brown|RC Markers
+          productCode: RCM020
     ak-interactive/RCM109:
       name: WWII Allied Aircraft Cockpit Colors – RC Markers Set
       brand: ak-interactive, ak-real-color
       from: description
-      unresolved:
+      members:
         - ref: RCM022
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Interior Green FS 34151|RC Markers
+          productCode: RCM022
         - ref: RCM023
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: US Interior Yellow Green|RC Markers
+          productCode: RCM023
         - ref: RCM028
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: RAF Cockpit Grey-Green|RC Markers
+          productCode: RCM028
     ak-interactive/RCM110:
       name: WWII Axis Aircraft Cockpit Colors – RC Markers Set
       brand: ak-interactive, ak-real-color
       from: description
-      unresolved:
+      members:
         - ref: RCM024
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: RLM 02 Grau (1938)|RC Markers
+          productCode: RCM024
         - ref: RCM025
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: RLM 66|RC Markers
+          productCode: RCM025
         - ref: RCM029
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: IJN M3 (M) Mitsubishi Interior Green|RC Markers
+          productCode: RCM029
     ak-interactive/RCM111:
       name: WWII Axis Aircraft Squiggle Camouflage Colors – RC Markers Set
       brand: ak-interactive, ak-real-color
       from: description
-      unresolved:
+      members:
         - ref: RCM026
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: RLM 76|RC Markers
+          productCode: RCM026
         - ref: RCM027
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: RLM 79|RC Markers
+          productCode: RCM027
         - ref: RCM030
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: IJA Ao Midori Iro (Blue Green)|RC Markers
+          productCode: RCM030
     ak-interactive/RCM112:
       name: Heavy Armor – RC Markers Set
       brand: ak-interactive, ak-real-color
       from: description
-      unresolved:
+      members:
         - ref: RCM021
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Olive Drab|RC Markers
+          productCode: RCM021
         - ref: RCM023
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: US Interior Yellow Green|RC Markers
+          productCode: RCM023
         - ref: RCM032
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Gun Metal|RC Markers
+          productCode: RCM032
         - ref: RCM033
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Flat Black|RC Markers
+          productCode: RCM033
         - ref: RCM040
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Titan Green Alloy|RC Markers
+          productCode: RCM040
         - ref: RCM046
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Amphibian Green XVIII|RC Markers
+          productCode: RCM046
     ak-interactive/RCM113:
       name: Arsenal Yellow – RC Markers Set
       brand: ak-interactive, ak-real-color
       from: description
-      unresolved:
+      members:
         - ref: RCM001
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Rubber Black|RC Markers
+          productCode: RCM001
         - ref: RCM004
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Yellow RAL 1003|RC Markers
+          productCode: RCM004
         - ref: RCM033
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Flat Black|RC Markers
+          productCode: RCM033
         - ref: RCM044
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Dark Wood|RC Markers
+          productCode: RCM044
         - ref: RCM045
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Hazard Yellow|RC Markers
+          productCode: RCM045
         - ref: RCM047
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Orange Brown|RC Markers
+          productCode: RCM047
     ak-interactive/RCM114:
       name: Tactical Machine Blue – RC Markers Set
       brand: ak-interactive, ak-real-color
       from: description
-      unresolved:
+      members:
         - ref: RCM006
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Blue RAL 5001|RC Markers
+          productCode: RCM006
         - ref: RCM011
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Dark Aluminium|RC Markers
+          productCode: RCM011
         - ref: RCM041
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Plasma Blue|RC Markers
+          productCode: RCM041
         - ref: RCM042
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Dark Space Blue|RC Markers
+          productCode: RCM042
         - ref: RCM043
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Light Space Blue|RC Markers
+          productCode: RCM043
         - ref: RCM050
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Blueish Grey|RC Markers
+          productCode: RCM050
     ak-interactive/RCM115:
       name: Dark War Machines – RC Markers Set
       brand: ak-interactive, ak-real-color
       from: description
-      unresolved:
+      members:
         - ref: RCM001
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Rubber Black|RC Markers
+          productCode: RCM001
         - ref: RCM010
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Aluminium|RC Markers
+          productCode: RCM010
         - ref: RCM030
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: IJA Ao Midori Iro (Blue Green)|RC Markers
+          productCode: RCM030
         - ref: RCM033
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Flat Black|RC Markers
+          productCode: RCM033
         - ref: RCM036
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Mechanical Red|RC Markers
+          productCode: RCM036
         - ref: RCM039
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Purple|RC Markers
+          productCode: RCM039
     ak-interactive/RCM116:
       name: Alien Desert Vehicles – RC Markers Set
       brand: ak-interactive, ak-real-color
       from: description
-      unresolved:
+      members:
         - ref: RCM012
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Wood Base|RC Markers
+          productCode: RCM012
         - ref: RCM027
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: RLM 79|RC Markers
+          productCode: RCM027
         - ref: RCM033
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Flat Black|RC Markers
+          productCode: RCM033
         - ref: RCM034
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Flat White|RC Markers
+          productCode: RCM034
         - ref: RCM045
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Hazard Yellow|RC Markers
+          productCode: RCM045
         - ref: RCM047
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Orange Brown|RC Markers
+          productCode: RCM047
     ak-interactive/RCM117:
       name: Assault Mecha – RC Markers Set
       brand: ak-interactive, ak-real-color
       from: description
-      unresolved:
+      members:
         - ref: RCM003
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Signal Red RAL 3020|RC Markers
+          productCode: RCM003
         - ref: RCM033
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Flat Black|RC Markers
+          productCode: RCM033
         - ref: RCM034
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Flat White|RC Markers
+          productCode: RCM034
         - ref: RCM045
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Hazard Yellow|RC Markers
+          productCode: RCM045
         - ref: RCM048
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Tungsten Armor|RC Markers
+          productCode: RCM048
         - ref: RCM049
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Ghost Frame Grey|RC Markers
+          productCode: RCM049
     ak-interactive/RCM118:
       name: Robot Hero Colors – RC Markers Set
       brand: ak-interactive, ak-real-color
       from: description
-      unresolved:
+      members:
         - ref: RCM005
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Orange RAL 2004|RC Markers
+          productCode: RCM005
         - ref: RCM034
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Flat White|RC Markers
+          productCode: RCM034
         - ref: RCM042
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Dark Space Blue|RC Markers
+          productCode: RCM042
         - ref: RCM045
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Hazard Yellow|RC Markers
+          productCode: RCM045
         - ref: RCM049
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Ghost Frame Grey|RC Markers
+          productCode: RCM049
         - ref: RCM050
-          reason: 'no paint in brand(s) ''ak-interactive, ak-real-color'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: ak-interactive
+          paint: Blueish Grey|RC Markers
+          productCode: RCM050
+    ak-interactive/RCM150:
+      name: Special Box RC Markers – 34 units
+      brand: ak-interactive, ak-real-color
+      from: stated
+      members:
+        - ref: RCM001
+          brand: ak-interactive
+          paint: Rubber Black|RC Markers
+          productCode: RCM001
+        - ref: RCM002
+          brand: ak-interactive
+          paint: Off White|RC Markers
+          productCode: RCM002
+        - ref: RCM003
+          brand: ak-interactive
+          paint: Signal Red RAL 3020|RC Markers
+          productCode: RCM003
+        - ref: RCM004
+          brand: ak-interactive
+          paint: Yellow RAL 1003|RC Markers
+          productCode: RCM004
+        - ref: RCM005
+          brand: ak-interactive
+          paint: Orange RAL 2004|RC Markers
+          productCode: RCM005
+        - ref: RCM006
+          brand: ak-interactive
+          paint: Blue RAL 5001|RC Markers
+          productCode: RCM006
+        - ref: RCM007
+          brand: ak-interactive
+          paint: Brown|RC Markers
+          productCode: RCM007
+        - ref: RCM008
+          brand: ak-interactive
+          paint: Buff|RC Markers
+          productCode: RCM008
+        - ref: RCM009
+          brand: ak-interactive
+          paint: Deck Tan|RC Markers
+          productCode: RCM009
+        - ref: RCM010
+          brand: ak-interactive
+          paint: Aluminium|RC Markers
+          productCode: RCM010
+        - ref: RCM011
+          brand: ak-interactive
+          paint: Dark Aluminium|RC Markers
+          productCode: RCM011
+        - ref: RCM012
+          brand: ak-interactive
+          paint: Wood Base|RC Markers
+          productCode: RCM012
+        - ref: RCM013
+          brand: ak-interactive
+          paint: Chipping Color|RC Markers
+          productCode: RCM013
+        - ref: RCM014
+          brand: ak-interactive
+          paint: RAL 1001 Elfenbein-Ivory|RC Markers
+          productCode: RCM014
+        - ref: RCM015
+          brand: ak-interactive
+          paint: RAL 6003 Olivgrün|RC Markers
+          productCode: RCM015
+        - ref: RCM016
+          brand: ak-interactive
+          paint: RAL 7009 Hellgrau-Light Grey|RC Markers
+          productCode: RCM016
+        - ref: RCM017
+          brand: ak-interactive
+          paint: RAL 7021 Dunkelgrau|RC Markers
+          productCode: RCM017
+        - ref: RCM018
+          brand: ak-interactive
+          paint: RAL 7028 Dunkelgelb|RC Markers
+          productCode: RCM018
+        - ref: RCM019
+          brand: ak-interactive
+          paint: RAL 8012 Rotbraun-Red Brown|RC Markers
+          productCode: RCM019
+        - ref: RCM020
+          brand: ak-interactive
+          paint: RAL 8017 Rotbraun-Red Brown|RC Markers
+          productCode: RCM020
+        - ref: RCM021
+          brand: ak-interactive
+          paint: Olive Drab|RC Markers
+          productCode: RCM021
+        - ref: RCM022
+          brand: ak-interactive
+          paint: Interior Green FS 34151|RC Markers
+          productCode: RCM022
+        - ref: RCM023
+          brand: ak-interactive
+          paint: US Interior Yellow Green|RC Markers
+          productCode: RCM023
+        - ref: RCM024
+          brand: ak-interactive
+          paint: RLM 02 Grau (1938)|RC Markers
+          productCode: RCM024
+        - ref: RCM025
+          brand: ak-interactive
+          paint: RLM 66|RC Markers
+          productCode: RCM025
+        - ref: RCM026
+          brand: ak-interactive
+          paint: RLM 76|RC Markers
+          productCode: RCM026
+        - ref: RCM027
+          brand: ak-interactive
+          paint: RLM 79|RC Markers
+          productCode: RCM027
+        - ref: RCM028
+          brand: ak-interactive
+          paint: RAF Cockpit Grey-Green|RC Markers
+          productCode: RCM028
+        - ref: RCM029
+          brand: ak-interactive
+          paint: IJN M3 (M) Mitsubishi Interior Green|RC Markers
+          productCode: RCM029
+        - ref: RCM030
+          brand: ak-interactive
+          paint: IJA Ao Midori Iro (Blue Green)|RC Markers
+          productCode: RCM030
+        - ref: RCM031
+          brand: ak-interactive
+          paint: Russian Cockpit Turquoise|RC Markers
+          productCode: RCM031
+        - ref: RCM032
+          brand: ak-interactive
+          paint: Gun Metal|RC Markers
+          productCode: RCM032
+        - ref: RCM033
+          brand: ak-interactive
+          paint: Flat Black|RC Markers
+          productCode: RCM033
+        - ref: RCM034
+          brand: ak-interactive
+          paint: Flat White|RC Markers
+          productCode: RCM034
+    ak-interactive/RCM153:
+      name: Special Box RC Markers Full Range – 51 units
+      brand: ak-interactive, ak-real-color
+      from: stated
+      members:
+        - ref: RCM001
+          brand: ak-interactive
+          paint: Rubber Black|RC Markers
+          productCode: RCM001
+        - ref: RCM002
+          brand: ak-interactive
+          paint: Off White|RC Markers
+          productCode: RCM002
+        - ref: RCM003
+          brand: ak-interactive
+          paint: Signal Red RAL 3020|RC Markers
+          productCode: RCM003
+        - ref: RCM004
+          brand: ak-interactive
+          paint: Yellow RAL 1003|RC Markers
+          productCode: RCM004
+        - ref: RCM005
+          brand: ak-interactive
+          paint: Orange RAL 2004|RC Markers
+          productCode: RCM005
+        - ref: RCM006
+          brand: ak-interactive
+          paint: Blue RAL 5001|RC Markers
+          productCode: RCM006
+        - ref: RCM007
+          brand: ak-interactive
+          paint: Brown|RC Markers
+          productCode: RCM007
+        - ref: RCM008
+          brand: ak-interactive
+          paint: Buff|RC Markers
+          productCode: RCM008
+        - ref: RCM009
+          brand: ak-interactive
+          paint: Deck Tan|RC Markers
+          productCode: RCM009
+        - ref: RCM010
+          brand: ak-interactive
+          paint: Aluminium|RC Markers
+          productCode: RCM010
+        - ref: RCM011
+          brand: ak-interactive
+          paint: Dark Aluminium|RC Markers
+          productCode: RCM011
+        - ref: RCM012
+          brand: ak-interactive
+          paint: Wood Base|RC Markers
+          productCode: RCM012
+        - ref: RCM013
+          brand: ak-interactive
+          paint: Chipping Color|RC Markers
+          productCode: RCM013
+        - ref: RCM014
+          brand: ak-interactive
+          paint: RAL 1001 Elfenbein-Ivory|RC Markers
+          productCode: RCM014
+        - ref: RCM015
+          brand: ak-interactive
+          paint: RAL 6003 Olivgrün|RC Markers
+          productCode: RCM015
+        - ref: RCM016
+          brand: ak-interactive
+          paint: RAL 7009 Hellgrau-Light Grey|RC Markers
+          productCode: RCM016
+        - ref: RCM017
+          brand: ak-interactive
+          paint: RAL 7021 Dunkelgrau|RC Markers
+          productCode: RCM017
+        - ref: RCM018
+          brand: ak-interactive
+          paint: RAL 7028 Dunkelgelb|RC Markers
+          productCode: RCM018
+        - ref: RCM019
+          brand: ak-interactive
+          paint: RAL 8012 Rotbraun-Red Brown|RC Markers
+          productCode: RCM019
+        - ref: RCM020
+          brand: ak-interactive
+          paint: RAL 8017 Rotbraun-Red Brown|RC Markers
+          productCode: RCM020
+        - ref: RCM021
+          brand: ak-interactive
+          paint: Olive Drab|RC Markers
+          productCode: RCM021
+        - ref: RCM022
+          brand: ak-interactive
+          paint: Interior Green FS 34151|RC Markers
+          productCode: RCM022
+        - ref: RCM023
+          brand: ak-interactive
+          paint: US Interior Yellow Green|RC Markers
+          productCode: RCM023
+        - ref: RCM024
+          brand: ak-interactive
+          paint: RLM 02 Grau (1938)|RC Markers
+          productCode: RCM024
+        - ref: RCM025
+          brand: ak-interactive
+          paint: RLM 66|RC Markers
+          productCode: RCM025
+        - ref: RCM026
+          brand: ak-interactive
+          paint: RLM 76|RC Markers
+          productCode: RCM026
+        - ref: RCM027
+          brand: ak-interactive
+          paint: RLM 79|RC Markers
+          productCode: RCM027
+        - ref: RCM028
+          brand: ak-interactive
+          paint: RAF Cockpit Grey-Green|RC Markers
+          productCode: RCM028
+        - ref: RCM029
+          brand: ak-interactive
+          paint: IJN M3 (M) Mitsubishi Interior Green|RC Markers
+          productCode: RCM029
+        - ref: RCM030
+          brand: ak-interactive
+          paint: IJA Ao Midori Iro (Blue Green)|RC Markers
+          productCode: RCM030
+        - ref: RCM031
+          brand: ak-interactive
+          paint: Russian Cockpit Turquoise|RC Markers
+          productCode: RCM031
+        - ref: RCM032
+          brand: ak-interactive
+          paint: Gun Metal|RC Markers
+          productCode: RCM032
+        - ref: RCM033
+          brand: ak-interactive
+          paint: Flat Black|RC Markers
+          productCode: RCM033
+        - ref: RCM034
+          brand: ak-interactive
+          paint: Flat White|RC Markers
+          productCode: RCM034
+        - ref: RCM035
+          brand: ak-interactive
+          paint: Soft Pink|RC Markers
+          productCode: RCM035
+        - ref: RCM036
+          brand: ak-interactive
+          paint: Mechanical Red|RC Markers
+          productCode: RCM036
+        - ref: RCM037
+          brand: ak-interactive
+          paint: Neutral Flux Pink|RC Markers
+          productCode: RCM037
+        - ref: RCM038
+          brand: ak-interactive
+          paint: Cyber Acid Green|RC Markers
+          productCode: RCM038
+        - ref: RCM039
+          brand: ak-interactive
+          paint: Purple|RC Markers
+          productCode: RCM039
+        - ref: RCM040
+          brand: ak-interactive
+          paint: Titan Green Alloy|RC Markers
+          productCode: RCM040
+        - ref: RCM041
+          brand: ak-interactive
+          paint: Plasma Blue|RC Markers
+          productCode: RCM041
+        - ref: RCM042
+          brand: ak-interactive
+          paint: Dark Space Blue|RC Markers
+          productCode: RCM042
+        - ref: RCM043
+          brand: ak-interactive
+          paint: Light Space Blue|RC Markers
+          productCode: RCM043
+        - ref: RCM044
+          brand: ak-interactive
+          paint: Dark Wood|RC Markers
+          productCode: RCM044
+        - ref: RCM045
+          brand: ak-interactive
+          paint: Hazard Yellow|RC Markers
+          productCode: RCM045
+        - ref: RCM046
+          brand: ak-interactive
+          paint: Amphibian Green XVIII|RC Markers
+          productCode: RCM046
+        - ref: RCM047
+          brand: ak-interactive
+          paint: Orange Brown|RC Markers
+          productCode: RCM047
+        - ref: RCM048
+          brand: ak-interactive
+          paint: Tungsten Armor|RC Markers
+          productCode: RCM048
+        - ref: RCM049
+          brand: ak-interactive
+          paint: Ghost Frame Grey|RC Markers
+          productCode: RCM049
+        - ref: RCM050
+          brand: ak-interactive
+          paint: Blueish Grey|RC Markers
+          productCode: RCM050
+        - ref: RCM051
+          brand: ak-interactive
+          paint: Ancient Gold|RC Markers
+          productCode: RCM051
     ak-interactive/RCS101:
       name: WWII Luftwaffe Early War Colors
       brand: ak-interactive, ak-real-color

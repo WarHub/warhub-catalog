@@ -84,7 +84,8 @@ internal sealed class BrandReading
         foreach (var row in rows)
         {
             if (row.MissStreak > 0 && row.Sku is not null && listed.Contains(row.Sku)) Refuse(row, "old page of a product the shop lists at another address");
-            else if (Crossover.Of(descriptor, row.Name, row.Sku, row.Hints) is { } product)
+            // A coloured paint is one here as well, though its maker sells it beside the pots: a marker.
+            else if (Crossover.Of(descriptor, row.Name, row.Sku, row.Hints) is { } product && product.Role != Role.Colour)
             {
                 Boxes.Add(row);
                 Refuse(row, WhyProduct(product.Category));
@@ -291,7 +292,7 @@ internal sealed class BrandReading
     private static string WhyProduct(string category) => category switch
     {
         "paint-set" => "boxed set -- crosses to the product catalog",
-        "paint" => "sold beside the pots (a thinner, a cleaner, a marker) -- a product with a role, claimed by the product catalog",
+        "paint" => "sold beside the pots (a thinner, a cleaner) -- a product with a role, claimed by the product catalog",
         "hobby-auxiliary" => "a brush, a tool or glue -- crosses to the product catalog",
         "miniatures" => "a figure -- crosses to the product catalog",
         "terrain" => "scenery -- crosses to the product catalog",

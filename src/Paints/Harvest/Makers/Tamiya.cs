@@ -19,7 +19,7 @@ internal static partial class Tamiya
         {
             var title = Title().Match(page.Name);
             var paint = brand.Placed(row, page with { ProductCode = title.Groups["code"].Value });
-            if (!title.Success || paint.Set.Length == 0) return "a marker, a palette, a stick or a tool, not a paint of a range";
+            if (!title.Success || paint.Set.Length == 0) return "a palette, a stick or a tool, not a paint of a range";
             paint = paint with { Name = NameIn(title.Groups["name"].Value, brand.Rules), ItemNumber = page.ProductCode };
             return paint.Name.EndsWith("hinner", StringComparison.Ordinal) ? Thinner(paint, title.Groups["ml"]) : paint;
         });

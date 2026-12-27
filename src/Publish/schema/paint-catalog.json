@@ -81,7 +81,7 @@
         },
         "type": {
           "type": "string",
-          "description": "What kind of paint it is. An opaque colour is `Standard`, or the shelf Games Workshop files it on (`Base`, `Layer`, `Dry`, `Technical`); `Air` is thinned for an airbrush and `Spray` is an aerosol. `Metallic` and `Colorshift` are ranges of nothing else (a single metallic in a mixed range is told by `finish`). `Shade`, `Wash`, `Contrast`, `Glaze`, `Ink` and `Transparent` let what is under them show; `Contrast` covers every maker's one-coat paint (Speedpaint, Xpress Color, Quick Gen, Instant Colors, 1-Step). `Primer` and `Varnish` are bottles; a can of either is a `Spray`, told apart by `role`. Derived on every run, so it can be corrected: key on `id`, never on this."
+          "description": "What kind of paint it is. An opaque colour is `Standard`, or the shelf Games Workshop files it on (`Base`, `Layer`, `Dry`, `Technical`); `Air` is thinned for an airbrush and `Spray` is an aerosol. `Metallic` and `Colorshift` are ranges of nothing else (a single metallic in a mixed range is told by `finish`). `Shade`, `Wash`, `Contrast`, `Glaze`, `Ink` and `Transparent` let what is under them show; `Contrast` covers every maker's one-coat paint (Speedpaint, Xpress Color, Quick Gen, Instant Colors, 1-Step). `Marker` is a pen filled with paint, see-through or not. `Primer` and `Varnish` are bottles; a can or a pen of either is a `Spray` or a `Marker`, told apart by `role`. Derived on every run, so it can be corrected: key on `id`, never on this."
         },
         "finish": {
           "type": "string",

@@ -19,6 +19,11 @@ ranges:
   Pre-Mixed Paint Metallic: {type: Metallic, volumeMl: 50, container: bottle}
   Pre-Mixed Paint Clear: {type: Transparent, volumeMl: 50, container: bottle}
   Pre-Mixed Surface Primer: {type: Primer, role: primer, volumeMl: 50, container: bottle}
+  # The pages state what a pen weighs, not how much paint is in it.
+  Soft Tip Markers: {type: Marker, container: marker}
+  Metallic Color Markers: {type: Marker, container: marker}
+  Super Metallic Markers: {type: Marker, container: marker}
+  Chrome Silver Markers: {type: Marker, container: marker}
   Thinners: {type: Technical, role: medium, volumeMl: 200, container: bottle}
 names:
 - {role: varnish, code: '^(AG|G)-2[68]$|^XG-90[1-3]$'}

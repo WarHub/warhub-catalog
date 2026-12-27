@@ -58,6 +58,6 @@ expected:
   - {name: TWO SERIES, sku: C1～WC18, url: 'https://maker/8', source: mfr-mr-hobby, reason: product number is not a code range}
   - {name: a wrong last digit, sku: S01, url: 'https://other/9', source: other, reason: rejected barcode 4973028001060}
   - {name: not Japanese, sku: S1, url: 'https://other/4', source: other, reason: rejected barcode 5060843100102}
-  - {name: a code that the maker does not have, sku: C99, url: 'https://other/7', source: other, reason: 'store-only code (marker/tool/finish, or a range the catalog lacks)'}
-  - {name: a tool, sku: MT606, url: 'https://other/6', source: other, reason: 'store-only code (marker/tool/finish, or a range the catalog lacks)'}
-  - {name: an article with a barcode for its number, sku: '4973028001068', url: 'https://other/8', source: other, reason: 'store-only code (marker/tool/finish, or a range the catalog lacks)'}
+  - {name: a code that the maker does not have, sku: C99, url: 'https://other/7', source: other, reason: 'store-only code (tool/finish, or a range the catalog lacks)'}
+  - {name: a tool, sku: MT606, url: 'https://other/6', source: other, reason: 'store-only code (tool/finish, or a range the catalog lacks)'}
+  - {name: an article with a barcode for its number, sku: '4973028001068', url: 'https://other/8', source: other, reason: 'store-only code (tool/finish, or a range the catalog lacks)'}

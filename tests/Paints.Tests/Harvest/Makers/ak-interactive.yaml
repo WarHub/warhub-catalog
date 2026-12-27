@@ -9,9 +9,12 @@ harvest:
   - {set: Standard (3rd Gen), codes: 'AK\d{3,5}', shelves: [STANDARD]}
   - {set: Intense (3rd Gen), codes: 'AK\d{3,5}', shelves: [INTENSE]}
   - {set: Quick Gen, codes: 'AK\d{3,5}', shelves: [QUICK GEN COLOR]}
+  - {set: Metallic Markers, codes: 'AK13\d{2}', shelves: [metallic-markers]}
+  - {set: RC Markers, codes: 'RCM\d{3}', shelves: [rc-markers]}
   - {set: Liquid Pigments, codes: 'AK149\d{2}', shelves: [liquid-pigments], container: jar, volumeMl: 35}
   - {set: Weathering Effects, codes: 'AK\d{3,5}', shelves: [paints-weathering-single]}
   - {set: Standard (3rd Gen), codes: 'AK\d{3,5}', shelves: [3rd-acrylics], titles: '^(?!.*(\s[-–]|[-–]\s))|EFECTO ESCARCHA$'}
+  words: [RLM]
 rows:
   mfr-ak-interactive:
   - {name: WHITE – INTENSE, sku: AK11001, imageUrl: 'https://shop/picture.jpg', priceEur: 2.27, hints: {categorySlugs: [3rd-acrylics], description: 18ml}}
@@ -24,6 +27,8 @@ rows:
   - {name: RUST – STREAKING EFFECTS, sku: AK301, hints: {categorySlugs: [paints-weathering-single]}}
   - {name: LIGHT SOIL – ENAMEL LIQUID PIGMENT – PIGMENTO LÍQUIDO 35ML., sku: AK14901, hints: {categorySlugs: [paints-weathering-single, liquid-pigments]}}
   - {name: FROST BLUE WASH – WARGAME SERIES, sku: AK14951, hints: {categorySlugs: [paints-weathering-single]}}
+  - {name: METALLIC MARKER – PEWTER, sku: AK1399, hints: {categorySlugs: [metallic-markers]}}
+  - {name: RLM 99 DUSK GREY – RC MARKER, sku: RCM999, hints: {categorySlugs: [rc-markers]}}
   - {name: MEDIUM FOR QUICK GEN PAINTS (18ml), sku: AK17080, hints: {categorySlugs: [acrylics-basic-auxiliary]}}
   - {name: 'QUICK GEN COLOR GUIDE [PDF]', sku: AK17000GUIDE}
   - {name: BLOOD EFFECT, sku: AK11260, hints: {categorySlugs: [3rd-acrylics], description: 18ml}}
@@ -44,7 +49,9 @@ expected:
   - {name: Xtreme White, set: Dual Exo, productCode: AK1501, volumeMl: 60, container: bottle, sourceUrl: 'https://shop/AK1501', source: mfr-ak-interactive}
   - {name: Light Stone, set: Dual Exo Scenery, productCode: AK1571, volumeMl: 60, container: bottle, sourceUrl: 'https://shop/AK1571', source: mfr-ak-interactive}
   - {name: Light Soil, set: Liquid Pigments, productCode: AK14901, volumeMl: 35, container: jar, sourceUrl: 'https://shop/AK14901', source: mfr-ak-interactive}
+  - {name: Pewter, set: Metallic Markers, productCode: AK1399, sourceUrl: 'https://shop/AK1399', source: mfr-ak-interactive}
   - {name: Medium For Quick Gen Paints (18ml), set: Quick Gen, productCode: AK17080, volumeMl: 18, sourceUrl: 'https://shop/AK17080', source: mfr-ak-interactive}
+  - {name: RLM 99 Dusk Grey, set: RC Markers, productCode: RCM999, sourceUrl: 'https://shop/RCM999', source: mfr-ak-interactive}
   - {name: Bone Primer, set: Spray, productCode: AK1060, container: spray, sourceUrl: 'https://shop/AK1060', source: mfr-ak-interactive}
   - {name: Golden Armor, set: Spray, productCode: AK1052, volumeMl: 400, container: spray, sourceUrl: 'https://shop/AK1052', source: mfr-ak-interactive}
   - {name: Blood Effect, set: Standard (3rd Gen), productCode: AK11260, volumeMl: 18, sourceUrl: 'https://shop/AK11260', source: mfr-ak-interactive}

@@ -23,6 +23,7 @@ ranges:
   Pearlescent paints: {type: Technical, volumeMl: 17, container: dropper, finish: Satin}
   Drybrushin' paints: {type: Dry, volumeMl: 20, container: jar}
   Glow paint: {type: Technical, volumeMl: 15, container: dropper}
+  Markers: {type: Marker, container: marker}
   Limited editions: {type: Standard, volumeMl: 35}
   OSL ink: {type: Ink, volumeMl: 35, container: dropper}
   Nostalgia '88: {type: Standard, volumeMl: 17, container: dropper}
@@ -31,6 +32,7 @@ ranges:
   Nostalgia Rackham: {type: Standard, volumeMl: 17, container: dropper}
   '1914': {type: Standard, volumeMl: 17, container: dropper}
 names:
+- {range: Markers, name: '^Masking\b', role: medium}
 - {range: Drybrushin' paints, name: '\A(?:Silver|Pewter|Graphite|Light Gold|Deep Gold|Bronze|Copper)\z', finish: Metallic}
 - {range: Nostalgia '88, name: '\ASmelly Primer\z', role: primer, type: Primer}
 harvest:

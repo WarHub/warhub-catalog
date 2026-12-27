@@ -43,7 +43,7 @@ public enum StatusBasis { GwStorefront, AbsentFromGwStorefront, GwRegister, GwTr
 
 public enum HexBasis { Chart, GwTile, SvgFill, Override }
 
-public enum Container { Dropper, Jar, Pot, Bottle, Spray, Tube, Tin }
+public enum Container { Dropper, Jar, Pot, Bottle, Spray, Tube, Tin, Marker }
 
 public enum Axis { Horizontal, Vertical }
 

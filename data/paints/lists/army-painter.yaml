@@ -1,5 +1,5 @@
-# What The Army Painter says of the ranges its shop no longer sells. Its shop names the paints it does
-# sell, with their barcodes (the `mfr-armypainter` evidence), so this list holds none.
+# What The Army Painter says of the ranges its shop no longer sells, and the names of its markers. Its shop names
+# the other paints it sells, with their barcodes (the `mfr-armypainter` evidence), so this list does not hold them.
 #
 # Read by `warhub paints`.
 #
@@ -10,12 +10,83 @@
 #
 # `absent` is a range the maker's shop has no page of, and does not say it withdrew. The shop describes
 # Speedpaint 2.0 as the first range's colours in a new formula.
+#
+# The shop sells 20 of the 60 markers one by one. The others are only in its Mega Set, whose picture names all 60.
+# It prints no numbers: they are the ones the shop has for those 20 (without the P it adds), and that the product
+# catalog has for the others, from shops that sell them.
 army-painter:
   source: mfr-armypainter
   lists:
     - title: The Warpaints Fanatic Colour Conversion Chart
       url: https://thearmypainter.com/blogs/explore/the-warpaints-fanatic-colour-conversion-chart
       read: '2026-12-23'
+    - title: 'Speedpaint Marker: Mega Set (the picture "Versatile choice of colours")'
+      url: https://thearmypainter.com/products/speedpaint-marker-speedpaint-marker-mega-set-sm8004p
+      read: '2026-12-27'
+  ranges:
+    - set: Speedpaint Marker
+      url: https://thearmypainter.com/products/speedpaint-marker-speedpaint-marker-mega-set-sm8004p
+      paints:
+        SM1000: {name: Absolution Green}
+        SM1001: {name: Slaughter Red}
+        SM1002: {name: Magic Blue}
+        SM1003: {name: Fire Giant Orange}
+        SM1004: {name: Sand Golem}
+        SM1005: {name: Hardened Leather}
+        SM1007: {name: Purple Swarm}
+        SM1008: {name: Familiar Pink}
+        SM1009: {name: Moonlake Coral}
+        SM1011: {name: Desolate Brown}
+        SM1012: {name: Shamrock Green}
+        SM1013: {name: Beowulf Blue}
+        SM1014: {name: Raging Sea}
+        SM1017: {name: Polished Silver, metallic: true}
+        SM1020: {name: Grim Black}
+        SM1021: {name: Pallid Bone}
+        SM1022: {name: Orc Skin}
+        SM1023: {name: Zealot Yellow}
+        SM1024: {name: Broadsword Silver, metallic: true}
+        SM1026: {name: Hoplite Gold, metallic: true}
+        SM1027: {name: Talos Bronze, metallic: true}
+        SM1028: {name: Golden Armour, metallic: true}
+        SM1029: {name: Glittering Loot, metallic: true}
+        SM1030: {name: Enchanted Steel, metallic: true}
+        SM1031: {name: Brazen Copper, metallic: true}
+        SM1032: {name: Hoard Bronze, metallic: true}
+        SM1033: {name: Aztec Gold, metallic: true}
+        SM1034: {name: Blood Red}
+        SM1035: {name: Gravelord Grey}
+        SM1036: {name: Holy White}
+        SM1037: {name: Crusader Skin}
+        SM1038: {name: Dark Wood}
+        SM1039: {name: Runic Grey}
+        SM1040: {name: Caribbean Ocean}
+        SM1041: {name: Malignant Green}
+        SM1042: {name: Plasmatic Bolt}
+        SM1043: {name: Cloudburst Blue}
+        SM1044: {name: Periwinkle Purple}
+        SM1045: {name: Aged Hide}
+        SM1046: {name: Ghillie Dew}
+        SM1047: {name: Forest Sprite}
+        SM1048: {name: Charming Chartreuse}
+        SM1049: {name: Tyrian Navy}
+        SM1050: {name: Tidal Wave}
+        SM1051: {name: Murder Scene}
+        SM1052: {name: Maize Yellow}
+        SM1053: {name: Nuclear Sunrise}
+        SM1054: {name: Fire Drake}
+        SM1055: {name: Warrior Skin}
+        SM1056: {name: Ruddy Fur}
+        SM1057: {name: Ochre Clay}
+        SM1058: {name: Brownish Decay}
+        SM1059: {name: Maggot Skin}
+        SM1060: {name: Burnished Red}
+        SM1061: {name: Pastel Yellow}
+        SM1062: {name: Pastel Salmon}
+        SM1063: {name: Princess Pink}
+        SM1064: {name: Pastel Lavender}
+        SM1065: {name: Pastel Indigo}
+        SM1066: {name: Pastel Seafoam}
   withdrawn:
     Warpaints: Warpaints Fanatic
     Warpaints Tone: Warpaints Fanatic Wash
