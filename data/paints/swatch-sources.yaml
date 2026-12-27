@@ -1659,6 +1659,21 @@ createx:
   # black, and candy2o, which it shows over streaked silver: the colour one sees there is not the paint's alone.
   # In skipCodes are the whites that its light makes grey and 6001, that shows the bottle.
   charts:
+    # The second picture of a Pure Pigment is one flat colour. Raw Sienna has none.
+    # One picture, of a dark blue, serves for three blues, and that of Red Oxide is nearly black: those state nothing.
+    - { id: chip-pure-pigments, type: item-image, set: Pure Pigments, rejectBackdrop: false,
+        skipCodes: ['3307', '3310', '3311', '3312'],
+        region: { x0: 0.2, y0: 0.2, x1: 0.8, y1: 0.8 },
+        urlTemplate: 'https://cdn.shopify.com/s/files/1/0702/2942/6364/files/ref_{code}-{name}_F.png',
+        spellings: { Titanium White: titaniumwhite, Hansa Yellow Medium: hansayellowmedium,
+          Dairylide Yellow: dairylide_yellow, Yellow Oxide: yellowoxide, Orange: orange,
+          Naphthol Red Medium: naphthol_red_medium, Red Oxide: redoxide,
+          Naphthol Red Light: naphtholredlight, Ultramarine Blue: ultramarineblue,
+          Phthalo Blue RS: phthalobluers, Phthalo Blue GS: phthalobluegs, Prussian Blue: prussianblue,
+          Phthalo Green: phthalogreen, Quinacridone Magenta: quinacridonemagenta,
+          Carbazole Violet: carbazoleviolet, Burnt Sienna: burntSienna, Burnt Umber: burntumber,
+          Carbon Black: carbonblack, Primary Red: primaryred, Quinacridone Crimson: quinacridonecrimson,
+          Permanent Light Green: permanentlightgreen, Cerulean Blue: ceruleanblue } }
     - { id: chip-wicked-transparent, type: item-image, set: Wicked Transparent, rejectBackdrop: false,
         skipCodes: [W001],
         urlTemplate: 'https://cdn.shopify.com/s/files/1/0702/2942/6364/files/{code}.jpg',
