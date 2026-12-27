@@ -4,15 +4,14 @@ maker: ammo-mig
 boxesOf: [ammo-mig, wyrd-games]
 arcturus: Mig
 barcodeBlock: '8432074'
-barcodeLetters: {IONIC: '9', R: '1'} # the shop's pages state such barcodes
+barcodeLetters: {IONIC: '9', R: '1', F: '00'} # the shop's pages state such barcodes
 finish: Matte
-# Sizes and containers are those of AMMO's catalogue of 2023, whose pages 8 to 15 (as printed) say what each range is and comes in.
+# Sizes and containers are those of AMMO's catalogue of 2023, whose pages 8 to 15 (as printed) say what each range is and comes in,
+# and for Ionic and Rail Center those of the shop's pages.
 ranges:
   Acrylics: {type: Standard, volumeMl: 17, container: dropper}
   Acrylic Colors for Figures: {type: Standard, volumeMl: 17, container: dropper}
   Primers: {type: Primer, role: primer, volumeMl: 17, container: dropper}
-  # In dropper bottles of 20 ml, as shops say (scalemodelshop.co.uk/ammo-acrylic-paint-ranges-atom-ionic,
-  # spraygunner.com, 2026-12-26).
   Ionic Smart Colors: {type: Standard, volumeMl: 20, container: dropper}
   Ionic Smart Colors - Primers: {type: Primer, role: primer, volumeMl: 60}
   Ionic Real Heavy Metal: {type: Metallic, volumeMl: 20, container: dropper}
@@ -22,10 +21,10 @@ ranges:
   Ionic Smart Markers: {type: Marker, container: marker} # all but one have two tips, a dark and a light one
   Ionic Blood Effects: {type: Technical} # only in the sets IONIC-0920 and 0921
   ATOM: {type: Standard, volumeMl: 20, container: dropper} # the list data/paints/lists/ammo-mig.yaml
-  Ionic Smart Inks: {type: Ink}
-  Ionic Drybrush: {type: Dry}
-  Ionic Auxiliary Products: {type: Technical, role: medium, volumeMl: 20}
-  Rail Center: {type: Standard, container: dropper}
+  Ionic Smart Inks: {type: Ink, volumeMl: 17}
+  Ionic Drybrush: {type: Dry, volumeMl: 40, container: jar}
+  Ionic Auxiliary Products: {type: Technical, role: medium, volumeMl: 35, container: jar}
+  Rail Center: {type: Standard, volumeMl: 15, container: dropper}
   Rail Center - Primers: {type: Primer, role: primer, volumeMl: 60}
   Rail Center - Acrylic Washes: {type: Wash, volumeMl: 15, container: dropper}
   Rail Center - Oilbrushers: {type: Standard, typeIsFixed: true, volumeMl: 10, container: bottle}
@@ -33,7 +32,7 @@ ranges:
   Rail Center - Streaking Effects: {type: Technical, volumeMl: 35, container: jar}
   Rail Center - Nature Effects: {type: Technical, volumeMl: 35, container: jar}
   Rail Center - Pigments: {type: Technical, role: pigment, volumeMl: 35, container: jar}
-  Rail Center - Matt Shaders: {type: Transparent}
+  Rail Center - Matt Shaders: {type: Transparent, volumeMl: 17}
   Rail Center - Auxiliary Products: {type: Technical, role: medium, volumeMl: 35, container: jar}
   Cobra Motor: {type: Standard, volumeMl: 30, container: bottle} # of acrylic, for cars; its clear coat is a lacquer of two parts
   DIO Drybrush: {type: Dry, volumeMl: 40, container: jar}
