@@ -1,0 +1,24 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+#
+# INSTAR sells its colours ready mixed (Paint, Vintage, the old Alpha) and as pure pigments to mix them from (Alpha). Each comes
+# in sizes from 2 to 100 ml, so none has a size here.
+name: INSTAR
+maker: instar
+boxesOf: [instar]
+ranges:
+  Paint: {type: Standard, container: dropper}
+  # "Brings out of production colours back to life": lists/instar.yaml says which of Citadel each is.
+  Vintage: {type: Standard, container: dropper}
+  Alpha: {type: Standard, container: dropper}
+  Metallics: {type: Metallic, container: dropper}
+  # "Additives designed to be used with any metallic", or over a paint, for a colour that shifts.
+  Spectrum: {type: Colorshift, container: dropper}
+  Washes: {type: Wash, container: dropper}
+  # What makes a paint flatter, shinier, thinner, slower or metallic, and a varnish.
+  Provectus: {type: Technical, role: medium, container: dropper}
+names:
+- {role: varnish, type: Varnish, name: '^Varnish\+$'}
+# "To use alone for realistic looking metal parts or create your own metallic colours."
+- {role: colour, type: Metallic, name: '^Metal\+$'}
+harvest:
+  isOnlySource: true
