@@ -314,6 +314,160 @@ additions:
     - {name: GTD AMG Magenta, set: Automotive, soldSeparately: false}
     - {name: GTD AMG Orange, set: Automotive, soldSeparately: false}
     - {name: Apricot, set: Mecha, soldSeparately: false, status: discontinued}
+    # Paints that the shop has taken away, by their own pages as the Internet Archive has them (read 2026-12-27):
+    # https://web.archive.org/web/2026/https://www.splash-paints.com/product-page/ and the `source` of each. The shop gives
+    # the number of a withdrawn paint to a new one, so SP-009 is Titian Red today.
+    #
+    # Left out: pages that state nothing but a title, and paints that may be one the shop still sells under another name or
+    # number: Chevrolet Daytona Sunrise (SP-303), Chevrolet Nightfall Gray (SP-240), Mercedes-Benz EVA Purple (SP-131), Pearl
+    # Yellow (SP-215), Rainbow PS (PRS-08, Hologram today), Clover Chameleon (SPU-007), the 1K Pink Primer Surfacer, the
+    # Kandy Tints and the ten metal colours BR-014 to BR-024 whose names are in the range Metalizer.
+    - {name: Azure Blue, set: Automotive, productCode: SP-009, status: discontinued, volumeMl: 30, source: azure-blue}
+    - {name: Ford Competition Blue, set: Automotive, productCode: SP-009, status: discontinued, volumeMl: 30, source: ford-competition-blue}
+    - {name: Ford Competition Red, set: Automotive, productCode: SP-010, status: discontinued, volumeMl: 30, source: ford-competition-red}
+    - {name: Ford Liquid Red, set: Automotive, productCode: SP-012, status: discontinued, volumeMl: 30, source: ford-liquid-red}
+    - {name: Lotus Camel Yellow, set: Automotive, productCode: SP-020, status: discontinued, volumeMl: 30, source: camel-yellow}
+    - {name: Lamborghini Grigio Titans, set: Automotive, productCode: SP-027, status: discontinued, volumeMl: 30, source: grigio-titans}
+    - {name: Giallo Orion, set: Automotive, productCode: SP-031, status: discontinued, volumeMl: 30, source: giallo-orion-1}
+    - {name: Chevrolet Atomic Orange, set: Automotive, productCode: SP-079, status: discontinued, volumeMl: 30, source: chevrolet-atomic-orange}
+    - {name: Lamborghini Verde Themis, set: Automotive, productCode: SP-088, status: discontinued, volumeMl: 30, source: lamborghini-verde-themis}
+    - {name: Lamborghini Grigio Reventon, set: Automotive, productCode: SP-109, status: discontinued, volumeMl: 30, source: lamborghini-grigio-reventon}
+    - {name: Lamborghini Grigio Barra, set: Automotive, productCode: SP-110, status: discontinued, volumeMl: 30, source: lamborghini-grigio-barra}
+    - {name: Lamborghini Bianco Isis, set: Automotive, productCode: SP-111, status: discontinued, volumeMl: 30, source: lamborghini-bianco-isis}
+    - {name: Lamborghini Blu Hera, set: Automotive, productCode: SP-112, status: discontinued, volumeMl: 30, source: lamborghini-blu-hera}
+    - {name: Ford Velocity Blue, set: Automotive, productCode: SP-123, status: discontinued, volumeMl: 30, source: ford-velocity-blue}
+    - {name: Ford Need For Green, set: Automotive, productCode: SP-124, status: discontinued, volumeMl: 30, source: ford-need-for-green}
+    - {name: Ford Ingot Silver, set: Automotive, productCode: SP-125, status: discontinued, volumeMl: 30, source: ford-ingot-silver}
+    - {name: Ford Orange Fury, set: Automotive, productCode: SP-127, status: discontinued, volumeMl: 30, source: ford-orange-fury}
+    - {name: BMW Inka Orange, set: Automotive, productCode: SP-133, status: discontinued, volumeMl: 30, source: bmw-inka-orange}
+    - {name: Mclaren Gulf Blue Pearl, set: Automotive, productCode: SP-1362, status: discontinued, volumeMl: 30, source: mclaren-gulf-blue-pearl}
+    - {name: Mclaren Mauvine Blue, set: Automotive, productCode: SP-139, status: discontinued, volumeMl: 30, source: mclaren-mauvine-blue}
+    - {name: Honda Nord Grey, set: Automotive, productCode: SP-146, status: discontinued, volumeMl: 30, source: honda-nord-grey}
+    - {name: Lexus Liquid Platinum, set: Automotive, productCode: SP-147, status: discontinued, volumeMl: 30, source: lexus-liquid-platinum}
+    - {name: Lexus Structural Blue, set: Automotive, productCode: SP-152, status: discontinued, volumeMl: 30, source: lexus-structural-blue}
+    - {name: Lexus Nightfall, set: Automotive, productCode: SP-153, status: discontinued, volumeMl: 30, source: lexus-nightfall}
+    - {name: Mercedes Benz Alien Green, set: Automotive, productCode: SP-158, status: discontinued, volumeMl: 30, source: mercedes-benz-alien-green}
+    - {name: BMW Protonic Blue, set: Automotive, productCode: SP-184, status: discontinued, volumeMl: 30, source: bmw-protonic-blue}
+    - {name: Ford Tropical Turquoise, set: Automotive, productCode: SP-192, status: discontinued, volumeMl: 30, source: ford-tropical-turquoise}
+    - {name: Lexus Super Red V, set: Automotive, productCode: SP-206, status: discontinued, volumeMl: 30, source: lexus-super-red-v}
+    - {name: Jaguar Salsa Red, set: Automotive, productCode: SP-207, status: discontinued, volumeMl: 30, source: jaguar-salsa-red}
+    - {name: Lexus Pearl Yellow, set: Automotive, productCode: SP-215, status: discontinued, volumeMl: 30, source: lexus-pearl-yellow}
+    - {name: Chevrolet Blue Velvet Metallic, set: Automotive, productCode: SP-238, status: discontinued, volumeMl: 30, source: chevrolet-blue-velvet-metallic}
+    - {name: Chevrolet Synergy Green Metallic, set: Automotive, productCode: SP-239, status: discontinued, volumeMl: 30, source: chevrolet-synergy-green-metallic}
+    - {name: Mercedes-Benz Designo Diamond White, set: Automotive, productCode: SP-242, status: discontinued, volumeMl: 30, source: mercedes-benz-designo-diamond-white}
+    - {name: BMW Alpine White Metallic, set: Automotive, productCode: SP-246, status: discontinued, volumeMl: 30, source: bmw-alpine-white-metallic}
+    - {name: Lamborghini Bianco Canopus, set: Automotive, productCode: SP-253, status: discontinued, volumeMl: 30, source: lamborghini-bianco-canopus}
+    - {name: Lamborghini Giallo Inti, set: Automotive, productCode: SP-258, status: discontinued, volumeMl: 30, source: lamborghini-giallo-inti}
+    - {name: Mercedes Benz Designo Cardinal Red, set: Automotive, productCode: SP-265, status: discontinued, volumeMl: 30, source: mercedes-benz-designo-cardinal-red}
+    - {name: Kawasaki Trickstar Pearl White, set: Automotive, productCode: SP-266, status: discontinued, volumeMl: 30, source: kawasaki-trickstar-pearl-white}
+    - {name: BMW Daytona Violet, set: Automotive, productCode: SP-269, status: discontinued, volumeMl: 30, source: bmw-daytona-violet}
+    - {name: Audi Kemora Grey Pearl, set: Automotive, productCode: SP-270, status: discontinued, volumeMl: 30, source: audi-kemora-grey-pearl}
+    - {name: Ford Spinel Green, set: Automotive, productCode: SP-274, status: discontinued, volumeMl: 30, source: ford-spinel-green}
+    - {name: Ferrari Verde Belnhein, set: Automotive, productCode: SP-283, status: discontinued, volumeMl: 30, source: ferrari-verde-belnhein}
+    - {name: Chevrolet Light Briar Brown, set: Automotive, productCode: SP-291, status: discontinued, volumeMl: 30, source: chevrolet-light-briar-brown}
+    - {name: Chevrolet Dark Briar Brown, set: Automotive, productCode: SP-292, status: discontinued, volumeMl: 30, source: chevrolet-dark-briar-brown}
+    - {name: Ford Spirit Blue Pearl, set: Automotive, productCode: SP-314, status: discontinued, volumeMl: 30, source: ford-spirit-blue-pearl}
+    - {name: Brabham Navy, set: Automotive, productCode: SP-316, status: discontinued, volumeMl: 30, source: brabham-navy}
+    - {name: Absolute Zero, set: Automotive, productCode: SP-324, status: discontinued, volumeMl: 30, source: absolute-zero}
+    - {name: Hockenheim Silber, set: Automotive, productCode: SP-338, status: discontinued, volumeMl: 30, source: hockenheim-silber}
+    - {name: Barbatos Electric Lime, set: Barbatos Rex, productCode: BR-004, status: discontinued, source: electric-lime}
+    - {name: Barbatos Icy Azure Blue, set: Barbatos Rex, productCode: BR-005, status: discontinued, source: icy-azure-blue}
+    - {name: Barbatos GS Green, set: Barbatos Rex, productCode: BR-008, status: discontinued, source: gs-green}
+    - {name: Barbatos Bronze, set: Barbatos Rex, productCode: BR-011, status: discontinued, source: bronze}
+    - {name: Barbatos Dualistic Gold, set: Barbatos Rex, productCode: BR-012, status: discontinued, source: dualistic-gold}
+    - {name: Blonde Brass, set: Barbatos Rex, productCode: BR-019, status: discontinued, source: blonde-brass}
+    - {name: Barbatos Burnt Bronze, set: Barbatos Rex, productCode: BR-027, status: discontinued, source: burnt-bronze}
+    - {name: Barbatos Blue Velvet, set: Barbatos Rex, productCode: BR-030, status: discontinued, source: blue-velvet}
+    - {name: Barbatos Electric Lava, set: Barbatos Rex, productCode: BR-031, status: discontinued, source: electric-lava}
+    - {name: Barbatos Fireball Red, set: Barbatos Rex, productCode: BR-032, status: discontinued, source: fireball-red}
+    - {name: Brunswick Green, set: Barbatos Rex, productCode: BR-035, status: discontinued, source: brunswick-green}
+    - {name: Cerulean Teal, set: Barbatos Rex, productCode: BR-036, status: discontinued, source: cerulean-teal}
+    - {name: Lemon Chiffon, set: Barbatos Rex, productCode: BR-041, status: discontinued, source: lemon-chiffon}
+    - {name: Lavender Chalk, set: Barbatos Rex, productCode: BR-043, status: discontinued, source: lavender-chalk}
+    - {name: 1K Gloss Clear, set: Clearcoat, productCode: SP-UC4, status: discontinued, volumeMl: 30, source: 1k-gloss-clear}
+    - {name: Flash Red PS, set: Colorshift, productCode: PRS-01, status: discontinued, volumeMl: 30, source: flash-red-ps}
+    - {name: Gold Glitter PS, set: Colorshift, productCode: PRS-02, status: discontinued, volumeMl: 30, source: gold-glitter-ps}
+    - {name: Blue Glitter PS, set: Colorshift, productCode: PRS-03, status: discontinued, volumeMl: 30, source: blue-glitter-ps}
+    - {name: Bronze Shatter PS, set: Colorshift, productCode: PRS-06, status: discontinued, volumeMl: 30, source: bronze-shatter-ps}
+    - {name: Diamond Shatter PS, set: Colorshift, productCode: PRS-09, status: discontinued, volumeMl: 30, source: diamond-shatter-ps}
+    - {name: Maroon ES, set: Mecha, productCode: ES-003, status: discontinued, source: maroon-es}
+    - {name: Light Yellow ES, set: Mecha, productCode: ES-006, status: discontinued, source: light-yellow-es}
+    - {name: Bright Red ES, set: Mecha, productCode: ES-011, status: discontinued, source: bright-red-es}
+    - {name: Dark Red, set: Mecha, productCode: ES-012, status: discontinued, source: dark-red}
+    - {name: Magenta ES, set: Mecha, productCode: ES-013, status: discontinued, source: magenta-es}
+    - {name: Forest Green ES, set: Mecha, productCode: ES-015, status: discontinued, source: forest-green-es}
+    - {name: Bright Green ES, set: Mecha, productCode: ES-016, status: discontinued, source: bright-green-es}
+    - {name: Dark Blue ES, set: Mecha, productCode: ES-020, status: discontinued, source: dark-blue-es}
+    - {name: Blue ES, set: Mecha, productCode: ES-021, status: discontinued, source: blue-es}
+    - {name: Hyper Silver Metalizer, set: Metalizer, status: discontinued, source: hyper-silver-metalizer}
+    - {name: 1K Oxide Red Primer, set: Primer, productCode: SPP-009, status: discontinued, volumeMl: 60, source: 1k-oxide-red-primer}
+    - {name: Sao Paulo Yellow, set: Automotive, productCode: SP-017, status: discontinued, volumeMl: 30, source: sao-paulo-yellow}
+    - {name: Pure Metal Silver, set: Automotive, productCode: SP-034, status: discontinued, volumeMl: 30, source: pure-metal-silver}
+    - {name: Nero Nemesis, set: Automotive, productCode: SP-035, status: discontinued, volumeMl: 30, source: nero-nemesis}
+    - {name: Ferrari Avorio, set: Automotive, productCode: SP-042, status: discontinued, volumeMl: 30, source: pre-order-avorio}
+    - {name: Yamaha Deep Blue Metallic, set: Automotive, productCode: SP-066, status: discontinued, volumeMl: 30, source: pre-order-deep-blue-metallic}
+    - {name: Yamaha Anniversary Yellow, set: Automotive, productCode: SP-067, status: discontinued, volumeMl: 30, source: pre-order-anniversary-yellow}
+    - {name: Yamaha Blue White Cocktail, set: Automotive, productCode: SP-068, status: discontinued, volumeMl: 30, source: pre-order-blue-white-cocktail}
+    - {name: Yamaha Vivid Red Cocktail, set: Automotive, productCode: SP-069, status: discontinued, volumeMl: 30, source: pre-order-vivid-red-cocktail}
+    - {name: Yamaha Silver, set: Automotive, productCode: SP-070, status: discontinued, volumeMl: 30, source: pre-order-yamaha-silver}
+    - {name: Ducati Rosso, set: Automotive, productCode: SP-081, status: discontinued, volumeMl: 30, source: pre-order-ducati-rosso-1}
+    - {name: Ducati Artic White Silk, set: Automotive, productCode: SP-082, status: discontinued, volumeMl: 30, source: pre-order-artic-white-silk}
+    - {name: Porsche Leaf Green, set: Automotive, productCode: SP-091, status: discontinued, volumeMl: 30, source: porsche-leaf-green}
+    - {name: Porsche Olive Green, set: Automotive, productCode: SP-092, status: discontinued, volumeMl: 30, source: porsche-olive-green}
+    - {name: Porsche Auratium Green, set: Automotive, productCode: SP-104, status: discontinued, volumeMl: 30, source: porsche-auratium-green}
+    - {name: Sonic Grey Pearl, set: Automotive, productCode: SP-110, status: discontinued, volumeMl: 30, source: sonic-grey-pearl}
+    - {name: Porsche Royal Purple, set: Automotive, productCode: SP-116, status: discontinued, volumeMl: 30, source: porsche-royal-purple}
+    - {name: Porsche Signal Green, set: Automotive, productCode: SP-119, status: discontinued, volumeMl: 30, source: porsche-signal-green}
+    - {name: Nissan Pearl White, set: Automotive, productCode: SP-154, status: discontinued, volumeMl: 30, source: nissan-pearl-white}
+    - {name: Mercedes Benz Tomato Red, set: Automotive, productCode: SP-157, status: discontinued, volumeMl: 30, source: mercedes-benz-tomato-red}
+    - {name: Mercedes-Benz Galactic Beam, set: Automotive, productCode: SP-159, status: discontinued, volumeMl: 30, source: mercedes-benz-galactic-beam}
+    - {name: Subaru Satin White Pearl, set: Automotive, productCode: SP-200, status: discontinued, volumeMl: 30, source: subaru-satin-white-pearl}
+    - {name: Subaru Hyper Blue, set: Automotive, productCode: SP-202, status: discontinued, volumeMl: 30, source: subaru-hyper-blue}
+    - {name: Yamaha Rossi Blue Metallic, set: Automotive, productCode: SP-268, status: discontinued, volumeMl: 30, source: yamaha-rossi-blue-metallic}
+    - {name: Mercedes-Benz Iridium Silver, set: Automotive, productCode: SP-273, status: discontinued, volumeMl: 30, source: mercedes-benz-iridium-silver}
+    - {name: Porsche Golden Yellow, set: Automotive, productCode: SP-275, status: discontinued, volumeMl: 30, source: porsche-golden-yellow}
+    - {name: Porsche Newman Red, set: Automotive, productCode: SP-288, status: discontinued, volumeMl: 30, source: porsche-newman-red}
+    - {name: Rosso F1 2007, set: Automotive, productCode: SP-313, status: discontinued, volumeMl: 30, source: rosso-formula-1-2007}
+    - {name: Porsche Aquamarine Blue Metallic, set: Automotive, productCode: SP-321, status: discontinued, volumeMl: 30, source: porsche-aquamarine-blue-metallic}
+    - {name: Porsche Lago Green Metallic, set: Automotive, productCode: SP-322, status: discontinued, volumeMl: 30, source: porsche-lago-green-metallic}
+    - {name: Tungsten Silver, set: Automotive, productCode: SP-332, status: discontinued, volumeMl: 30, source: tungsten-silver}
+    - {name: Barbatos Nocturne Red, set: Barbatos Rex, productCode: BR-001, status: discontinued, source: nocturne-red}
+    - {name: Barbatos Nocturne Purple, set: Barbatos Rex, productCode: BR-002, status: discontinued, source: nocturne-purple}
+    - {name: Barbatos Misty Mauve, set: Barbatos Rex, productCode: BR-003, status: discontinued, source: misty-mauve}
+    - {name: Barbatos Orange Copper, set: Barbatos Rex, productCode: BR-006, status: discontinued, source: orange-copper}
+    - {name: Barbatos Shadow Green, set: Barbatos Rex, productCode: BR-007, status: discontinued, source: shadow-green}
+    - {name: Barbatos Nocturne Blue, set: Barbatos Rex, productCode: BR-009, status: discontinued, source: nocturne-blue}
+    - {name: Barbatos Turquoise Mist, set: Barbatos Rex, productCode: BR-010, status: discontinued, source: turquoise-mist}
+    - {name: Polished Silver, set: Barbatos Rex, productCode: BR-013, status: discontinued, source: polished-silver}
+    - {name: Barbatos Sunburst Orange, set: Barbatos Rex, productCode: BR-025, status: discontinued, source: sunburst-orange}
+    - {name: Barbatos Safron Steel, set: Barbatos Rex, productCode: BR-026, status: discontinued, source: safron-steel}
+    - {name: Barbatos Snow Steel, set: Barbatos Rex, productCode: BR-028, status: discontinued, source: snow-steel}
+    - {name: Purple Haze, set: Barbatos Rex, productCode: BR-029, status: discontinued, source: purple-haze}
+    - {name: Barbatos Solar Saffron, set: Barbatos Rex, productCode: BR-033, status: discontinued, source: solar-saffron}
+    - {name: Mystic Mint, set: Barbatos Rex, productCode: BR-034, status: discontinued, source: mystic-mint}
+    - {name: Pale Blue Dot, set: Barbatos Rex, productCode: BR-037, status: discontinued, source: pale-blue-dot}
+    - {name: Patronas Green, set: Barbatos Rex, productCode: BR-038, status: discontinued, source: patronas-green}
+    - {name: Pale Coral Pink, set: Barbatos Rex, productCode: BR-039, status: discontinued, source: pale-coral-pink}
+    - {name: Peach Puff, set: Barbatos Rex, productCode: BR-040, status: discontinued, source: peach-puff}
+    - {name: Pale Goldenrod, set: Barbatos Rex, productCode: BR-042, status: discontinued, source: pale-godenrod}
+    - {name: Pale Granny Apple, set: Barbatos Rex, productCode: BR-044, status: discontinued, source: pale-granny-apple}
+    - {name: Orange Crush PS, set: Colorshift, productCode: PRS-04, status: discontinued, volumeMl: 30, source: orange-crush-ps}
+    - {name: Violet Shimmer PS, set: Colorshift, productCode: PRS-05, status: discontinued, volumeMl: 30, source: violet-shimmer-ps}
+    - {name: Silk PS, set: Colorshift, productCode: PRS-07, status: discontinued, volumeMl: 30, source: silk-ps}
+    - {name: Sparkle Silk PS, set: Colorshift, productCode: PRS-10, status: discontinued, volumeMl: 30, source: sparkle-silk-ps}
+    - {name: Yellow Orange ES, set: Mecha, productCode: ES-001, status: discontinued, source: yellow-orange-es}
+    - {name: Yellow Green ES, set: Mecha, productCode: ES-002, status: discontinued, source: yellow-green}
+    - {name: Violet ES, set: Mecha, productCode: ES-004, status: discontinued, source: violet-es}
+    - {name: Red ES, set: Mecha, productCode: ES-005, status: discontinued, source: red-es}
+    - {name: Yellow ES, set: Mecha, productCode: ES-007, status: discontinued, source: yellow-es}
+    - {name: Orange ES, set: Mecha, productCode: ES-008, status: discontinued, source: orange-es}
+    - {name: Navy ES, set: Mecha, productCode: ES-009, status: discontinued, source: navy-es}
+    - {name: Oxide Yellow ES, set: Mecha, productCode: ES-010, status: discontinued, source: oxide-yellow-es}
+    - {name: Violet Red ES, set: Mecha, productCode: ES-014, status: discontinued, source: violet-red-es}
+    - {name: Oxide Red ES, set: Mecha, productCode: ES-017, status: discontinued, source: oxide-red-es}
+    - {name: Sky Blue ES, set: Mecha, productCode: ES-022, status: discontinued, source: sky-blue-es}
+    - {name: Pink ES, set: Mecha, productCode: ES-023, status: discontinued, source: pink-es}
+    - {name: Off White ES, set: Mecha, productCode: ES-024, status: discontinued, source: off-white-es}
   humbrol:
     # Powders named on the lids of the two boxes AV0020 and AV0021 and sold in no other way (read 2026-12-27).
     - {name: Medium Rust, set: Humbrol Weathering Powders, soldSeparately: false, source: mfr-humbrol}
@@ -3517,6 +3671,27 @@ splash-paints:
   'Fazz Grey|Itsagunpla': {isDiscontinued: true}
   'Nu Accent Grey|Itsagunpla': {isDiscontinued: true}
   'Frame Grey|Itsagunpla': {isDiscontinued: true}
+  # "Discontinued by Barbatos Rex. Replacement available", say the pages of these twenty, and which (2026-12-27).
+  Barbatos Blue Velvet|Barbatos Rex: {supersededBy: splash-paints/liquid-blue-pearl}
+  Barbatos Bronze|Barbatos Rex: {supersededBy: splash-paints/te-bronze}
+  Barbatos Burnt Bronze|Barbatos Rex: {supersededBy: splash-paints/lexus-autumn-shimmer}
+  Barbatos Dualistic Gold|Barbatos Rex: {supersededBy: splash-paints/bbs-gold}
+  Barbatos Electric Lava|Barbatos Rex: {supersededBy: splash-paints/volcano-orange}
+  Barbatos Electric Lime|Barbatos Rex: {supersededBy: splash-paints/frame-lime-green}
+  Barbatos Fireball Red|Barbatos Rex: {supersededBy: splash-paints/soul-red-crystal}
+  Barbatos Icy Azure Blue|Barbatos Rex: {supersededBy: splash-paints/blu-aegir}
+  Barbatos GS Green|Barbatos Rex: {supersededBy: splash-paints/aston-martin-appletree-green}
+  Barbatos Nocturne Red|Barbatos Rex: {supersededBy: splash-paints/pyro-red}
+  Barbatos Nocturne Purple|Barbatos Rex: {supersededBy: splash-paints/techno-violet}
+  Barbatos Misty Mauve|Barbatos Rex: {supersededBy: splash-paints/mauve-metallic}
+  Barbatos Orange Copper|Barbatos Rex: {supersededBy: splash-paints/sakhir-orange}
+  Barbatos Shadow Green|Barbatos Rex: {supersededBy: splash-paints/verde-ermes}
+  Barbatos Nocturne Blue|Barbatos Rex: {supersededBy: splash-paints/electric-blue-pearl}
+  Barbatos Turquoise Mist|Barbatos Rex: {supersededBy: splash-paints/chevrolet-misty-turquoise}
+  Barbatos Sunburst Orange|Barbatos Rex: {supersededBy: splash-paints/nissan-katsura-orange}
+  Barbatos Safron Steel|Barbatos Rex: {supersededBy: splash-paints/austin-yellow}
+  Barbatos Snow Steel|Barbatos Rex: {supersededBy: splash-paints/ceramic-metallic}
+  Barbatos Solar Saffron|Barbatos Rex: {supersededBy: splash-paints/solarbeam-yellow}
 
 tamiya:
   # --- colourless utility products (2026-08-13) ---
