@@ -1,0 +1,31 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+#
+# The maker's shop, airbrushsale.com, sells two sets of the Stynylrez primers and no single paint, and states neither a
+# number nor a barcode. So the paints are those of data/paints/lists/badger.yaml. All are made for the airbrush.
+name: Badger
+maker: badger-air-brush
+boxesOf: [badger-air-brush]
+ranges:
+  Minitaire: {type: Air, volumeMl: 30, container: bottle}
+  Minitaire Ghost Tint: {type: Transparent, typeIsFixed: true, volumeMl: 30, container: bottle}
+  Minitaire Additives: {type: Technical, volumeMl: 30, container: bottle}
+  FreakFlex: {type: Air, volumeMl: 30, container: bottle}
+  FreakFlex Transparent Tint: {type: Transparent, typeIsFixed: true, volumeMl: 30, container: bottle}
+  FreakFlex SFX: {type: Air, volumeMl: 30, container: bottle}
+  Stynylrez: {type: Primer, typeIsFixed: true, role: primer, volumeMl: 60, container: bottle}
+  ModelFlex Railroad Colors: {type: Air, volumeMl: 30, container: bottle}
+  ModelFlex Military Colors: {type: Air, volumeMl: 30, container: bottle}
+  ModelFlex Automotive Colors: {type: Air, volumeMl: 30, container: bottle}
+  ModelFlex Marine Colors: {type: Air, volumeMl: 30, container: bottle}
+  ModelFlex Add-Ons: {type: Technical, volumeMl: 30, container: bottle}
+  RC Air Standard Colors: {type: Air, volumeMl: 60, container: bottle}
+  RC Air Neon Colors: {type: Air, volumeMl: 60, container: bottle}
+  RC Air Metallic Colors: {type: Air, volumeMl: 60, container: bottle}
+  RC Air Iridescent Colors: {type: Air, volumeMl: 60, container: bottle}
+  RC Air Additives: {type: Technical, volumeMl: 60, container: bottle}
+names:
+- {role: varnish, type: Varnish, code: '^(D6-19[789]|16-60[123]|16-45[789]|RCA-347)$'}
+- {role: medium, type: Technical, code: '^(D6-196|D6-200|16-460|16-600|16-804)$'}
+- {role: cleaner, type: Technical, code: '^(D6-4CL|16-604|RCA-348)$'}
+harvest:
+  isOnlySource: true

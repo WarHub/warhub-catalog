@@ -1,0 +1,33 @@
+id: mfr-royal-talens
+kind: manufacturer
+# Feeds the PAINT catalog: `warhub paints` reads these rows. Without this line `warhub products` would
+# publish every paint a second time, as a product.
+catalog: paints
+strategy: shopify-paints
+baseUrl: https://www.royaltalens.com
+scope:
+  # The shop sells nothing itself and shows one price, 853.00, for every product (2026-12-27).
+  currency: ~
+  manufacturer: Royal Talens
+  # Royal Talens makes artists' colours of a dozen brands. Miniature painters use this ink, so only its shelf is read.
+  collections: [amsterdam-acrylic-ink]
+  # The bottles of 100 and 250 ml hold the same colours.
+  includeTitles: '\b30 ml'
+  variants: true
+  # "(105 Titanium White – 275 Primary Yellow – ... )"
+  contents: names
+  contentsCode: '\b[0-9]{3} ([^–)(\n]+?)(?= –|\))'
+politeness:
+  rps: 0.4
+contract:
+  # 85% of the 58 rows of the first run (2026-12-27).
+  minCount: 49
+  maxDropPct: 30
+  requiredFieldRates:
+    name: 1.0
+    sku: 1.0
+crossoverToProducts:
+  reason: Two sets of six bottles stand among the bottles (read 2026-12-27).
+  category: paint-set
+  anyOf:
+    - nameMatches: '\bset \| [0-9]+ x '

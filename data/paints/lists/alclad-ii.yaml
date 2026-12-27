@@ -1,0 +1,152 @@
+# Hand-read from the maker's own site: every finish that its pages of ranges name. alclad2.com, to which the pages
+# link, did not answer on 2026-12-27; lacquer.alclad2.com is the maker's second host with the same pages.
+#
+# Read by `warhub paints`. The pages state a code and a name and nothing else. The sizes are those that older pages
+# of the site state: 1 oz for the natural metal finishes and the prismatics (the order form of 2002), "1oz/30ml" and
+# "4oz/120ml" for what was new in 2011. Where no page states one, there is none here.
+#
+# The pictures of the site are marked "Do not copy without permission", so there are no colours.
+#
+# Mended: "Dur Aluminum" is Duraluminum on the maker's order form. The asterisk after "for Lexan" and the signs after
+# "Hi-Shine Plus" are no part of a name. Left out: ALC-305, which is ALC-304 in a bottle of 4 oz.
+#
+# To update: read the pages again; a range is a page.
+alclad-ii:
+  source: alclad-ii-site
+  lists:
+    - title: 'Alclad II Finishes: the page of each range'
+      url: https://lacquer.alclad2.com/regular/
+      read: '2026-12-27'
+    - title: How to use Alclad II
+      url: https://lacquer.alclad2.com/how-to/
+      read: '2026-12-27'
+    - title: 'Alclad II is proud to introduce 6 new finishes to our line-up (4 March 2011)'
+      url: https://web.archive.org/web/20141023044605/http://alclad2.com:80/alclad-ii-is-proud-to-introduce-6-new-finishes-to-our-line-up/
+      read: '2026-12-27'
+    - title: 'Alclad II Information Request Form, with the size and price of the bottles (2002)'
+      url: https://web.archive.org/web/20020806050743/http://alclad2.com:80/order.html
+      read: '2026-12-27'
+  ranges:
+    - set: Regular
+      url: https://lacquer.alclad2.com/regular/
+      volumeMl: 30
+      paints:
+        ALC-101: {name: Aluminum}
+        ALC-102: {name: Duraluminum}
+        ALC-103: {name: Dark Aluminum}
+        ALC-104: {name: Pale Burnt Metal}
+        ALC-106: {name: White Aluminum}
+        ALC-108: {name: Pale Gold}
+        ALC-110: {name: Copper}
+        ALC-111: {name: Magnesium}
+        ALC-112: {name: Steel}
+        ALC-113: {name: Jet Exhaust}
+        ALC-116: {name: Semi Matte Aluminum}
+        ALC-117: {name: Dull Aluminum}
+        ALC-120: {name: Gun Metal}
+        ALC-121: {name: Burnt Iron}
+        ALC-123: {name: Exhaust Manifold}
+        ALC-125: {name: RAF High Speed Silver}
+    - set: High Shine
+      url: https://lacquer.alclad2.com/high-shine/
+      volumeMl: 30
+      paints:
+        ALC-105: {name: Polished Aluminum}
+        ALC-107: {name: Chrome for Plastic}
+        ALC-114: {name: Chrome for Lexan}
+        ALC-115: {name: Stainless Steel}
+        ALC-118: {name: Gold Titanium}
+        ALC-119: {name: Airframe Aluminum}
+        ALC-124: {name: Black Chrome}
+    - set: High Shine
+      url: https://lacquer.alclad2.com/high-shine/
+      paints:
+        ALC-126: {name: Hi-Shine Plus} # what it is and how much is in the bottle, no page says
+    # The page had these two in January 2012 and has them no more. Nothing says that they were withdrawn.
+    - set: High Shine
+      url: https://web.archive.org/web/20120125105445/http://alclad2.com:80/finishes/high-shine/alc-109-polished-brass/
+      status: suspected-discontinued
+      volumeMl: 30
+      paints:
+        ALC-109: {name: Polished Brass}
+    - set: High Shine
+      url: https://web.archive.org/web/20120125105205/http://alclad2.com:80/finishes/high-shine/alc-122-mirrored-gold-for-lexan/
+      status: suspected-discontinued
+      volumeMl: 30
+      paints:
+        ALC-122: {name: Mirrored Gold for Lexan}
+    - set: Transparent
+      url: https://lacquer.alclad2.com/transparent/
+      paints:
+        ALC-401: {name: Red}
+        ALC-402: {name: Yellow}
+        ALC-403: {name: Blue}
+        ALC-404: {name: Green}
+        ALC-405: {name: Black/Smoke}
+    # New in March 2011. No page of a range that we have seen names it.
+    - set: Transparent
+      url: https://web.archive.org/web/20141023044605/http://alclad2.com:80/alclad-ii-is-proud-to-introduce-6-new-finishes-to-our-line-up/
+      status: suspected-discontinued
+      paints:
+        ALC-408: {name: Armoured Glass Tint, volumeMl: 30}
+    - set: Prismatic/Holomatic
+      url: https://lacquer.alclad2.com/prismatic-holomatic/
+      volumeMl: 30
+      paints:
+        ALC-205: {name: Holomatic Spectral Chrome}
+    # The page had these four in May 2012, and in December 2023 no more. The directions still name them.
+    - set: Prismatic/Holomatic
+      url: https://lacquer.alclad2.com/how-to/
+      status: suspected-discontinued
+      volumeMl: 30
+      paints:
+        ALC-201: {name: Scarabeus}
+        ALC-202: {name: Maple}
+        ALC-203: {name: Jade}
+        ALC-204: {name: Sapphire}
+    - set: Hot Metal
+      url: https://lacquer.alclad2.com/hot-metal/
+      paints:
+        ALC-411: {name: Red}
+        ALC-413: {name: Blue}
+        ALC-416: {name: Sepia}
+        ALC-417: {name: Violet}
+    - set: Aqua Klears
+      url: https://lacquer.alclad2.com/aqua-klears/
+      paints:
+        ALC-310: {name: Klear Kote Gloss}
+        ALC-311: {name: Klear Kote Light Sheen, volumeMl: 120}
+        ALC-312: {name: Klear Kote Semi-Matte, volumeMl: 120, finish: Satin}
+        ALC-313: {name: Klear Kote Matte, volumeMl: 120}
+        ALC-314: {name: Klear Kote Flat, volumeMl: 120}
+        ALC-600: {name: Aqua Gloss Clear, volumeMl: 120}
+    - set: Primers/Misc
+      url: https://lacquer.alclad2.com/primers-misc/
+      paints:
+        ALC-302: {name: Grey Primer/Micro Filler}
+        ALC-304: {name: Gloss Black Base, volumeMl: 60}
+        ALC-306: {name: White Primer/Micro Filler}
+        ALC-307: {name: Airbrush Cleaner}
+        ALC-309: {name: Black Primer/Micro Filler}
+    # The directions name it, as a primer for the high shine finishes and as the clear coat over the prismatics.
+    - set: Primers/Misc
+      url: https://lacquer.alclad2.com/how-to/
+      status: suspected-discontinued
+      paints:
+        ALC-303: {name: Clear Base}
+    - set: Candy
+      url: https://lacquer.alclad2.com/candy/
+      paints:
+        ALC-701: {name: Bright Silver Candy Base, type: Metallic, metallic: true}
+        ALC-702: {name: Candy Red Enamel}
+        ALC-703: {name: Candy Ruby Red Enamel}
+        ALC-704: {name: Candy Orange Enamel}
+        ALC-705: {name: Candy Lemon Yellow Enamel}
+        ALC-706: {name: Candy Golden Yellow Enamel}
+        ALC-707: {name: Candy Bottle Green Enamel}
+        ALC-708: {name: Candy Emerald Green Enamel}
+        ALC-709: {name: Candy Electric Blue Enamel}
+        ALC-710: {name: Candy Cobalt Blue Enamel}
+        ALC-711: {name: Candy Indigo Enamel}
+        ALC-712: {name: Candy Violet Enamel}
+        ALC-713: {name: Candy Lime Green Enamel}

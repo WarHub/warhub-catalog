@@ -1,0 +1,29 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+name: Ultracryl
+maker: alchroma
+boxesOf: [alchroma]
+finish: Matte # "ultra-matte finish (gloss < 5)"
+# Named as the maker's Big Box counts them. "Mono-pigmented" and "mixtures", its two shelves for the first,
+# are no ranges: a white and a black belong to both.
+ranges:
+  Basic Colors: {type: Standard, volumeMl: 20, container: dropper}
+  Metal Colors: {type: Metallic, volumeMl: 20, container: dropper}
+  Fluorescent Colors: {type: Standard, volumeMl: 20, container: dropper}
+  Utilities: {type: Technical, volumeMl: 20, container: dropper}
+names:
+- {role: medium, range: Utilities, name: '^(Ursuppe|Thickener)$'}
+- {isClear: true, name: ' Transparent$'}
+harvest:
+  isOnlySource: true
+  shop: {source: mfr-alchroma, titles: 'Ultracryl (?:Metal )?(?<name>.+)'} # its sheet of the metals prints "Chrome"
+  ranges:
+  - {set: Basic Colors, codes: '0[0-9]{2}-[0-9]{4}'}
+  - {set: Fluorescent Colors, codes: '6[0-9]{2}-[0-9]{4}'}
+  - {set: Metal Colors, codes: '7[0-9]{2}'}
+  - {set: Utilities, codes: '80[13579]|81[0-3]'} # 802, 804, 806 and 808 are 60 ml of 801, 803, 805 and 807
+  paints:
+    # As its German pages have the names, which it keeps newer.
+    021-2162: {name: Prussian Blue Hue}
+    042-0356: {name: Chrome Titanium Orange}
+    # As its sheets M3 and R6 print it. The shop has "Turquise".
+    030-1888: {name: Cobalt Turquoise}

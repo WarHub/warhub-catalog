@@ -1,0 +1,31 @@
+id: mfr-resolution-hobbies
+kind: manufacturer
+# Feeds the PAINT catalog: `warhub paints` reads these rows. Without this line `warhub products` would
+# publish every paint a second time, as a product.
+catalog: paints
+# Resolution Hobbies makes Colourcoats since it took the brand over from Sovereign Hobbies ("About us", read 2026-12-27).
+# Sovereign's old address still shows its pages of 2024 and belongs to somebody else now: do not read it.
+strategy: shopify-paints
+baseUrl: https://resolutionhobbies.com
+# Many paints share the contents of a tin with another, and the shop's number is then the other one's (ACOZ07 has ACRN09).
+# The maker's code stands in the title.
+skuIsListingId: true
+scope:
+  currency: gbp
+  manufacturer: Resolution Hobbies
+  # The rest of the shop is kits, etched parts and decals. "ACJ11" is a title without a name or a text, and stays out.
+  includeTitles: '^(Colourcoats |Clearcoat-Varnish-|Matt RED$)'
+  # A tin of 14, 30 or 125 ml is one paint.
+  sizeVariants: true
+  # The page of a paint has a small table.
+  facts: {finish: Finish, line: National Service}
+  # None of the six pages looked at on 2026-12-27 has a barcode.
+  skipDetails: true
+politeness:
+  rps: 0.4
+contract:
+  # 85% of the 447 rows of the first run (2026-12-27).
+  minCount: 380
+  maxDropPct: 30
+  requiredFieldRates:
+    name: 1.0

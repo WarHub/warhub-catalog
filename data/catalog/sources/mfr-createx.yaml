@@ -1,0 +1,44 @@
+id: mfr-createx
+kind: manufacturer
+makes: [createx]
+# Feeds the PAINT catalog: `warhub paints` reads these rows. Without this line `warhub products` would
+# publish every paint a second time, as a product.
+catalog: paints
+strategy: shopify-paints
+baseUrl: https://createxcolors.com
+scope:
+  currency: usd
+  vendors: [Createx Colors]
+  # A variant is a size of one paint, the smallest first, and its number ends in the size: W119-02 is W119 in 2 oz.
+  # Left out are the colours for printing, dyeing and theatre scenery (3001-3503 Monotype and Pure Pigments with
+  # their mediums, 7002-7110 Scenix), which no model is painted with, and hats and banners (48).
+  includeCodes: '(?![37]\d{3}|48\d\d-(?!A)).+'
+  # A set names its paints by code: "5050 White, 5051 Black", "W305-02 – Wicked Pearl Lime Green". Behind the list comes
+  # prose that names thinners, "with either 4011 or 4020 Automotive Reducer".
+  contents: codes
+  contentsCode: >-
+    (?<![\w-])(?:(W?\d{3,4})-\d\d(?=\s)|(W\d{3})(?=\sWicked\b)|(?:(?<=^|[,:;.&]\s*|\band\s)|(?<=^1 ?x\s))(W?\d{3,4})(?=\s+(?:[A-Z]|candy2|pearl\s))(?!\s+(?:Series|Reducers)\b))
+politeness:
+  # The barcode is only on a page of each product, and after a few pages at 0.4 the shop answers 429.
+  rps: 0.1
+contract:
+  # 85 % of 364 paints, 70 sets and 2 tools on 2026-12-27.
+  minCount: 370
+  maxDropPct: 20
+  requiredFieldRates:
+    name: 1.0
+    sku: 1.0
+# The shelf stands before the name of a set, and its number.
+titleAdds:
+  - '^.*\bPaint Sets\s+[–-]\s+'
+  - '^[A-Z]?\d{3,4}(?:-(?:\d\d|[A-Z]))?\s+'
+crossoverToProducts:
+  reason: >
+    The shop calls every box of paints a set, and nothing else. Its two other goods are caps and bottles.
+    Measured 2026-12-27 on all rows.
+  category: paint-set
+  anyOf:
+    - nameMatches: '\bSets?\b'
+    - codeMatches: '^570[12]-'
+      category: hobby-auxiliary
+      role: tool

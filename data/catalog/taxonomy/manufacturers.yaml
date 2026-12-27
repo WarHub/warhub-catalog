@@ -977,3 +977,121 @@ manufacturers:
     name: Scharff
     # German maker of artists' brushes.
     vendorNames: [Scharff, Scharff Brushes]
+
+  - slug: resolution-hobbies
+    name: Resolution Hobbies
+    # British maker of the Colourcoats enamels, after White Ensign Models and Sovereign Hobbies.
+    vendorNames: [Resolution Hobbies, Colourcoats]
+
+  - slug: cephalopod-studios
+    name: Cephalopod Studios
+    # American maker of the Cuttlefish Colors acrylics and of printed miniatures.
+    codePattern: 'CFC-\d{4}'
+    vendorNames: [Cephalopod Studios, Cuttlefish Colors]
+
+  - slug: bear-cavalry-paints
+    name: Bear Cavalry Paints
+    # American maker of acrylics for miniatures.
+    # BC050101, a box. A label of 2024 prints five digits.
+    codePattern: 'BC\d{5,6}'
+    vendorNames: [Bear Cavalry Paints, Bear Cavalry, Bear Cavalry Paint]
+
+  - slug: royal-talens
+    name: Royal Talens
+    # Dutch maker of artists' colours. Of its brands only the Amsterdam acrylic ink is in the catalog.
+    # The group, the colour's number and the transparency, 1720 803 0; a set has four digits after its group.
+    codePattern: '\d{8}'
+    vendorNames: [Royal Talens, Talens, Amsterdam]
+
+  - slug: coat-darmes
+    name: Coat d'Arms
+    # British range of acrylic paints, made by HMG Paints. Battlezone Miniatures has owned it since July
+    # 2024, and Black Hat Miniatures before that.
+    # A box has a number of its own, CDA0901, a triad CDATR01 and a deal CDAPD01. A pot has three digits.
+    codePattern: 'CDA(?:[0-9]{4}|[A-Z]{2}[0-9]{2})|[0-9]{3}'
+    vendorNames: ["Coat d'Arms", "Coat D'Armes", Coat dArms]
+
+  - slug: scale-modellers-supply
+    name: The Scale Modellers Supply
+    # Australian maker of airbrush-ready lacquers, known as SMS.
+    # The letters say the range (PL premium, PA auto, PMT metallic), or what a thing is (SET, BSET brushes).
+    codePattern: '[A-Z]{2,6}\d{2,3}[a-z]?|2KPARTB'
+    vendorNames: [The Scale Modellers Supply, Scale Modellers Supply, SMS Paints]
+
+  - slug: createx
+    name: Createx Colors
+    # American maker of airbrush paints: Createx, Wicked, Illustration Colors, candy2o and AutoBorne.
+    # An article's number ends in the size of the bottle in ounces (W119-02); a set has a letter or 00 there.
+    codePattern: 'W\d{3}(?:-\d{2})?|\d{4}(?:-(?:\d{2}|[A-Z]))?'
+    vendorNames: [Createx Colors, Createx]
+
+  - slug: tru-color-paint
+    name: Tru-Color Paint
+    # US maker of solvent paints for model railroads, ships, aircraft, armour and cars. A set has five digits.
+    codePattern: 'TCP-\d{3,5}'
+    codeRewrite:
+      - match: '(?:TCP)?(\d{3,5})'
+        replace: 'TCP-\1'
+        reason: the maker prints the number of a set with and without its letters
+    vendorNames: [Tru-Color Paint, Tru-Color, Tru Color Paint]
+
+  - slug: gaahleri
+    name: Gaahleri
+    # Chinese maker of airbrushes, and of the paints Kaleido ColorWorks. The shop's article number is the code and
+    # the name of a paint.
+    codePattern: '(?<code>K[CMPTV]?\d{3})(?:[^\d].*)?|OM\d{3}'
+    vendorNames: [Gaahleri, Kaleido Colorworks, Kaleido]
+
+  - slug: daler-rowney
+    name: Daler-Rowney
+    # UK maker of artists' colours. Its FW inks are used on miniatures.
+    codePattern: 'D\d{9}'
+    vendorNames: [Daler-Rowney, Daler Rowney]
+
+  - slug: badger-air-brush
+    name: Badger Air-Brush Co.
+    # US maker of airbrushes and of the paints Minitaire, FreakFlex, Stynylrez, ModelFlex and RC Air.
+    codePattern: 'D6-(?:\d{3}|4CL|12GT|12SS)|13-(?:\d{3}|60CS)|16-\d{2,3}|17\d\d|SNR-\d{3}|RCA-\d{3}|MAFS-84C'
+    vendorNames: [Badger Air-Brush Co., Badger Air-Brush, Badger Airbrush, Badger]
+
+  - slug: alclad
+    name: Alclad II
+    # British maker of lacquers that look like bare metal.
+    codePattern: 'ALC-\d{3}'
+    vendorNames: [Alclad II, Alclad, Alclad 2, Alclad2]
+
+  - slug: splash-paints
+    name: Splash Paints
+    # American maker of lacquers for model cars and Gunpla. The letters of a code are those of its range.
+    codePattern: '(?:SP[A-Z]?|MSO|ES|PRS)-[A-Z0-9]+(?:-[A-Z0-9]+)*|M\d{2}|IG\d{3,4}|UGN\d{4}'
+    vendorNames: [Splash Paints, Splash Paints LLC]
+
+  - slug: gravity-colors
+    name: Gravity Colors
+    # Spanish maker of lacquers for model cars. GC a paint or what goes with it, F a set for the inside of a car.
+    codePattern: '(?:GC|F)-\d{3,4}[a-zA-Z]?'
+    vendorNames: [Gravity Colors, Gravity Colors Paint]
+
+  - slug: sunin7
+    name: Sunin7
+    # Chinese maker of lacquers and water-based paints for scale models (星影模型漆). Its site is gone.
+    codePattern: '(?:[A-Z]{1,3}-?)?\d{1,3}[A-Zs]?'
+    vendorNames: [Sunin7, Sunin 7]
+
+  - slug: darkstar
+    name: Darkstar
+    # Darkstar Miniatures of Great Britain, maker of the Molten Metals. DS-DM and a number is a paint, TRIAD#
+    # and a number a box of three. The other numbers of its shop (46817) are the shop's own.
+    codePattern: 'DS-DM\d+|TRIAD-\d+|FULLSET'
+    codeRewrite:
+      - match: 'TRIAD#(\d+)'
+        replace: 'TRIAD-\1'
+        reason: an id cannot hold a number sign; `sku` keeps it
+    vendorNames: [Darkstar, Dark Star, Darkstar Miniatures, Darkstar Molten Metals]
+
+  - slug: alchroma
+    name: Alchroma
+    # German maker of the Ultracryl paints, formerly Ten01 Labs. A colour has its number and four digits more
+    # (041-0447), everything else three digits, and a pack of empty bottles a Z before them.
+    codePattern: '\d{3}(?:-\d{4})?|Z\d{3}'
+    vendorNames: [Alchroma, Alchroma GmbH, Ten01 Labs, Ultracryl]

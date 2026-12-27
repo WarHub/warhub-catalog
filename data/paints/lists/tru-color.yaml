@@ -1,0 +1,1326 @@
+# Tru-Color Paint has no shop. Its pages list its paints by code, and this is what they say. The commit message
+# says how each doubtful name was read.
+#
+# Read by `warhub paints`.
+#
+# A name is that of the page of its range. Where the page shortens it or misprints it, the name comes from the
+# maker's colour chart, its order form or the list of what is in its sets. The page of the armour splits its paints
+# by army and prints several names twice, so the prefixes IDF, RAF, RN, IJN and Israeli AF stand before the names
+# for these forces, as they do on the chart, the order form or the set.
+#
+# Not here: the codes that the pages keep free (TBA, ?), 387 and 388 ("Not Available Yet"), 642 and 643
+# ("Delayed"), the packs of paper and pipettes, and the bottles of 2 and 16 oz of the same paints.
+tru-color:
+  source: tru-color-lists
+  lists:
+    - title: "Paint: the railroad, car and brushable paints"
+      url: https://trucolorpaint.com/products/paint/
+      read: '2026-12-27'
+    - title: "Products: the matte, sprayable paints, and names that the page Paint leaves out"
+      url: https://trucolorpaint.com/products/
+      read: '2026-12-27'
+    - title: Model Automobile Colors, High Gloss and Metallic
+      url: https://trucolorpaint.com/model-automobile-colors-high-gloss-and-metallic/
+      read: '2026-12-27'
+    - title: Military – Naval Ships
+      url: https://trucolorpaint.com/military-ships/
+      read: '2026-12-27'
+    - title: Military – Aircraft
+      url: https://trucolorpaint.com/military-aircraft/
+      read: '2026-12-27'
+    - title: Military – Armor, Uniforms, Soft Skins, Figures
+      url: https://trucolorpaint.com/military-armaments/
+      read: '2026-12-27'
+    - title: Specialty Paints for 3D Printed and Cast Resin Parts and Models
+      url: https://trucolorpaint.com/specialty/
+      read: '2026-12-27'
+    - title: Spray Cans
+      url: https://trucolorpaint.com/spray-cans/
+      read: '2026-12-27'
+    - title: The color charts, linked from this page
+      url: https://trucolorpaint.com/color-charts/
+      read: '2026-12-27'
+    - title: The order forms of 2017 for railroads, structures, cars and military
+      url: https://trucolorpaint.com/wp-content/uploads/2017/12/order-form-military-only-1.pdf
+      read: '2026-12-27'
+    - title: What is in the paint sets
+      url: https://trucolorpaint.com/tru-color-paint-sets/
+      read: '2026-12-27'
+  ranges:
+    # "TCP-005 through TCP-399 Air Brush Ready Paint"
+    - set: Air Brush Ready Paint
+      url: https://trucolorpaint.com/products/paint/
+      volumeMl: 30
+      container: bottle
+      paints:
+        TCP-005: {name: White}
+        TCP-006: {name: Concrete}
+        TCP-007: {name: Primer}
+        TCP-008: {name: Graphite}
+        TCP-009: {name: Grimy Black}
+        TCP-010: {name: Black}
+        TCP-011: {name: Boxcar Brown}
+        TCP-012: {name: Chinese Red}
+        TCP-013: {name: Aluminum, metallic: true}
+        TCP-014: {name: Satin}
+        TCP-015: {name: Thinner}
+        TCP-017: {name: Flat}
+        TCP-018: {name: Gloss}
+        TCP-019: {name: Santa Fe Brown}
+        TCP-020: {name: Santa Fe Blue}
+        TCP-021: {name: Santa Fe Yellow}
+        TCP-022: {name: Santa Fe Red}
+        TCP-023: {name: CP Rail Action Green}
+        TCP-024: {name: CP Rail Action Red}
+        TCP-025: {name: Union Pacific Harbor Mist Gray}
+        TCP-026: {name: Union Pacific Armour Yellow}
+        TCP-027: {name: 'Delaware & Hudson Blue'}
+        TCP-028: {name: 'Delaware & Hudson Yellow'}
+        TCP-029: {name: 'Delaware & Hudson Grey'}
+        TCP-031: {name: 'Boston & Maine Blue'}
+        TCP-032: {name: Canadian National Orange}
+        TCP-033: {name: Canadian National Yellow}
+        TCP-034: {name: Canadian National Green}
+        TCP-035: {name: Canadian National Red/Orange}
+        TCP-036: {name: New Haven Warm Orange}
+        TCP-037: {name: 'New Haven Hunter''s Green'}
+        TCP-038: {name: New Haven 401 Green}
+        TCP-039: {name: New Haven Socony Red}
+        TCP-040: {name: New Haven Red/Orange}
+        TCP-041: {name: Guilford Grey}
+        TCP-042: {name: Guilford Orange}
+        TCP-043: {name: New York Central Jade Green}
+        TCP-044: {name: Penn Central Green}
+        TCP-045: {name: Rio Grande Aspen Gold, metallic: false}
+        TCP-046: {name: Rio Grande Orange}
+        TCP-047: {name: 'Spokane, Portland & Seattle Green'}
+        TCP-048: {name: 'Spokane, Portland & Seattle Yellow'}
+        TCP-049: {name: Great Northern Empire Builder Green}
+        TCP-050: {name: Great Northern Empire Builder Orange}
+        TCP-051: {name: Great Northern Big Sky Blue}
+        TCP-052: {name: Caboose Red}
+        TCP-053: {name: Tuscan Red}
+        TCP-054: {name: Pullman Green}
+        TCP-055: {name: Soo Line Red}
+        TCP-056: {name: Conrail Blue}
+        TCP-057: {name: Northern Pacific Dark Green}
+        TCP-058: {name: Northern Pacific Light Green}
+        TCP-059: {name: Alaska Blue}
+        TCP-060: {name: Alaska Yellow}
+        TCP-061: {name: BNSF Orange}
+        TCP-062: {name: BNSF Green}
+        TCP-063: {name: 'Boston & Maine Maroon'}
+        TCP-065: {name: Southern Pacific Lark Dark Grey}
+        TCP-066: {name: Southern Pacific Scarlet Red}
+        TCP-067: {name: Burlington Northern Cascade Green}
+        TCP-068: {name: Northern Pacific Yellow}
+        TCP-069: {name: Reefer Yellow}
+        TCP-070: {name: Reefer Orange}
+        TCP-071: {name: 'C&O/B&O Yellow'}
+        TCP-072: {name: 'C&O/B&O Blue'}
+        TCP-073: {name: Western Pacific New Orange}
+        TCP-074: {name: Western Pacific Green}
+        TCP-075: {name: Pennsylvania Brunswick Green}
+        TCP-076: {name: Rust}
+        TCP-077: {name: Silver, metallic: true}
+        TCP-078: {name: Railway Express Agency Green}
+        TCP-079: {name: Vermillion}
+        TCP-080: {name: Imitation Aluminum, metallic: true}
+        TCP-081: {name: Railbox Yellow}
+        TCP-082: {name: Rich Oxide Brown}
+        TCP-083: {name: Lehigh Valley Cornell Red}
+        TCP-084: {name: Container Blue}
+        TCP-085: {name: Gold, metallic: true}
+        TCP-086: {name: Burlington Red}
+        TCP-087: {name: 'Bangor & Aroostook Blue'}
+        TCP-088: {name: Engine Maroon}
+        TCP-089: {name: Light Imitation Gold, metallic: true}
+        TCP-090: {name: Vermont Red}
+        TCP-091: {name: United States Army Green}
+        TCP-092: {name: United States Navy Blue}
+        TCP-093: {name: Oxide Brown}
+        TCP-094: {name: VIA Rail Gray}
+        TCP-095: {name: VIA Rail Blue}
+        TCP-096: {name: VIA Rail Yellow}
+        TCP-097: {name: Montana Rail Link Gray}
+        TCP-098: {name: Montana Rail Link Blue}
+        TCP-099: {name: Western Maryland Brown}
+        TCP-100: {name: Rock Island Green}
+        TCP-101: {name: Georgia Pacific Blue}
+        TCP-102: {name: Maine Central Pine Green}
+        TCP-103: {name: Maine Central Harvest Yellow}
+        TCP-104: {name: Vermont Green}
+        TCP-105: {name: Grand Trunk Western Blue}
+        TCP-106: {name: Southern Pacific Daylight Red}
+        TCP-107: {name: Southern Pacific Daylight Orange}
+        TCP-108: {name: 'Chicago & North Western Yellow'}
+        TCP-109: {name: 'Chicago & North Western Green'}
+        TCP-110: {name: Milwaukee Road Maroon}
+        TCP-111: {name: Milwaukee Road Orange}
+        TCP-112: {name: CP Rail Action Yellow}
+        TCP-113: {name: Canadian Pacific Tuscan}
+        TCP-114: {name: 'Genesee & Wyoming Yellow'}
+        TCP-115: {name: 'Genesee & Wyoming Orange'}
+        TCP-116: {name: Wisconsin Central Gold, metallic: false}
+        TCP-117: {name: Wisconsin Central Maroon}
+        TCP-118: {name: 'Providence & Worcester Brown'}
+        TCP-119: {name: 'Providence & Worcester Orange'}
+        TCP-120: {name: Missouri Pacific Jenks Blue}
+        TCP-121: {name: Missouri Pacific Eagle Gray}
+        TCP-122: {name: Missouri Pacific Eagle Blue}
+        TCP-123: {name: Missouri Pacific Eagle Yellow}
+        TCP-124: {name: BC Rail Light Green}
+        TCP-125: {name: BC Rail Dark Green}
+        TCP-126: {name: BC Rail Red}
+        TCP-127: {name: BC Rail Blue}
+        TCP-128: {name: Southern Green}
+        TCP-129: {name: New York Central Light Gray}
+        TCP-130: {name: New York Central Dark Gray}
+        TCP-131: {name: Pennsylvania Maroon}
+        TCP-132: {name: Chicago Great Western/Soo Line Maroon}
+        TCP-133: {name: Reading Green}
+        TCP-134: {name: Southern Pacific Light Gray}
+        TCP-135: {name: Southern Pacific Olive Green}
+        TCP-136: {name: Canadian National Lettering Gray}
+        TCP-137: {name: 'Dakota, Minnesota & Eastern/Iowa, Chicago & Eastern Blue'}
+        TCP-138: {name: 'Dakota, Minnesota & Eastern/Iowa, Chicago & Eastern Yellow'}
+        TCP-139: {name: Missouri Pacific Boxcar Red}
+        TCP-140: {name: 'Chicago & North Western Zito Yellow'}
+        TCP-141: {name: Erie-Lackawanna Green}
+        TCP-142: {name: Erie-Lackawanna Gray}
+        TCP-143: {name: Erie-Lackawanna Maroon}
+        TCP-144: {name: Erie-Lackawanna Yellow}
+        TCP-145: {name: Northern Pacific 1947 Passenger Dark Green}
+        TCP-146: {name: Northern Pacific 1947 Passenger Light Green}
+        TCP-147: {name: 'Chicago & Eastern Illinois Early Blue'}
+        TCP-148: {name: 'Chicago & Eastern Illinois Orange'}
+        TCP-149: {name: 'Fort Worth & Western Blue'}
+        TCP-150: {name: 'Fort Worth & Western Yellow'}
+        TCP-151: {name: U.S. Navy Battleship Gray}
+        TCP-152: {name: U.S. Army Desert Camouflage}
+        TCP-153: {name: Southern Pacific Depot Colonial Yellow}
+        TCP-154: {name: Southern Pacific Depot Moss Green}
+        TCP-155: {name: Great Northern Glacier Green}
+        TCP-156: {name: Western Fruit Express Yellow}
+        TCP-157: {name: Soo Line Off White}
+        TCP-158: {name: Canadian Pacific Gray}
+        TCP-159: {name: 'Louisville & Nashville Blue'}
+        TCP-160: {name: 'Louisville & Nashville Gray'}
+        TCP-161: {name: 'Louisville & Nashville Yellow'}
+        TCP-162: {name: Milwaukee Road Hopper Yellow}
+        TCP-163: {name: Southern Pacific Depot Trim Brown}
+        TCP-164: {name: Erie Gray-Green}
+        TCP-165: {name: Illinois Central Brown}
+        TCP-166: {name: Rock Island Blue}
+        TCP-167: {name: Illinois Central Orange}
+        TCP-168: {name: Iron Oxide}
+        TCP-169: {name: Pan Am Blue}
+        TCP-170: {name: MBTA Purple}
+        TCP-171: {name: Weathered Black, finish: Matte}
+        TCP-172: {name: Weathered Concrete, finish: Matte}
+        TCP-173: {name: Weathered Iron Oxide, finish: Matte}
+        TCP-174: {name: Grime, finish: Matte}
+        TCP-175: {name: Sulfur, finish: Matte}
+        TCP-176: {name: Dust, finish: Matte}
+        TCP-177: {name: ART Reefer Yellow}
+        TCP-178: {name: 'Baltimore & Ohio Freight Car Brown'}
+        TCP-179: {name: 'Baltimore & Ohio Gray'}
+        TCP-180: {name: 'Union Pacific Freight Car Brown, 1947-1951'}
+        TCP-181: {name: 'Kansas City Southern Freight Car Brown, 1949-1960''s'}
+        TCP-182: {name: 'Atlantic Coast Line Freight Car Brown, 1944-1960''s'}
+        TCP-183: {name: 'Chicago & North Western Freight Car Brown, 1944-1960''s'}
+        TCP-184: {name: 'Frisco Freight Car Brown, 1944-1960''s'}
+        TCP-185: {name: 'Central of Georgia Freight Car Brown, 1944-1960''s'}
+        TCP-186: {name: 'Louisville & Nashville Freight Car Brown, 1944-1960''s'}
+        TCP-187: {name: 'Grand Trunk Western Freight Car Brown, 1944-1960''s'}
+        TCP-188: {name: 'Missouri-Kansas-Texas Freight Car Brown, 1944-1960''s'}
+        TCP-189: {name: 'Chicago & Eastern Illinois Freight Car Brown, 1944-1960''s'}
+        TCP-190: {name: 'Chicago, St. Paul, Minneapolis & Omaha Freight Car Brown, 1944-1960''s'}
+        TCP-191: {name: 'Wabash Freight Car Brown, 1944-1960''s'}
+        TCP-192: {name: 'Gulf, Mobile & Ohio Freight Car Brown, 1944-1960''s'}
+        TCP-193: {name: 'Northern Pacific Freight Car Brown, 1930-1945'}
+        TCP-194: {name: 'Baltimore & Ohio Freight Car Brown, 1947-1949'}
+        TCP-195: {name: 'Colorado & Wyoming Freight Car Brown, All Years'}
+        TCP-196: {name: 'Canadian National Freight Car Brown, 1944-1960''s'}
+        TCP-197: {name: 'Rock Island Freight Car Red, 1930-1960''s'}
+        TCP-198: {name: 'Boston & Maine Freight Car Red, 1929-1950''s'}
+        TCP-199: {name: 'Illinois Terminal Freight Car Brown, 1944-1950''s'}
+        TCP-200: {name: 'Soo Line Freight Car Red, 1949-1955'}
+        TCP-201: {name: 'Texas & New Orleans Freight Car Red, 1949-1955'}
+        TCP-202: {name: 'Kansas City Southern (Some) Freight Car Red, 1950-1960''s'}
+        TCP-203: {name: 'Maine Central Freight Car Red, 1950-1960''s'}
+        TCP-204: {name: 'Western Pacific Freight Car Red, 1940-1960''s'}
+        TCP-205: {name: 'Illinois Central Freight Car Red, 1940-1960''s'}
+        TCP-206: {name: 'Atlantic Coast Line Freight Car Red, 1940-1960''s'}
+        TCP-207: {name: 'Buffalo Creek Freight Car Red, All Years'}
+        TCP-208: {name: 'New Haven Freight Car Red, 1930-1950''s'}
+        TCP-209: {name: 'Pennsylvania Freight Car Brown, 1945-1960''s'}
+        TCP-210: {name: 'Central of New Jersey Freight Car Red, 1940-1960''s'}
+        TCP-211: {name: 'Southern Pacific Freight Car Red, 1945-1960''s'}
+        TCP-212: {name: 'Seaboard Air Line Freight Car Red, 1945-1960''s'}
+        TCP-213: {name: 'Milwaukee Road Freight Car Brown, 1930-1960''s'}
+        TCP-214: {name: 'Great Northern Freight Car Red, 1930-1945'}
+        TCP-215: {name: 'Erie Freight Car Red, 1945-1960''s'}
+        TCP-216: {name: 'Denver & Rio Grande Western Freight Car Red, 1945-1960''s'}
+        TCP-217: {name: 'Wheeling & Lake Erie Freight Car Red, 1945-1960''s'}
+        TCP-218: {name: 'Bangor & Aroostook Freight Car Red, 1945-1960''s'}
+        TCP-219: {name: 'Chesapeake & Ohio Freight Car Red, 1945-1960''s'}
+        TCP-220: {name: 'National de Mexico Freight Car Red, 1945-1960''s'}
+        TCP-221: {name: 'New York Central Freight Car Red, 1945-1960''s'}
+        TCP-222: {name: 'Alton Route Freight Car Red, 1945-1950''s'}
+        TCP-223: {name: 'Monon Freight Car Red, 1945-1960''s'}
+        TCP-224: {name: 'Southern Freight Car Red, 1940-1960''s'}
+        TCP-225: {name: Passenger Car Interior Cream}
+        TCP-226: {name: Passenger Car Interior Pink}
+        TCP-227: {name: Passenger Car Interior Light Tan}
+        TCP-228: {name: Passenger Car Interior Light Green}
+        TCP-229: {name: Passenger Car Interior Light Blue}
+        TCP-230: {name: Passenger Car Interior Dark Tan}
+        TCP-231: {name: Passenger Car Interior Dark Green}
+        TCP-232: {name: Central of New Jersey Austerity Green}
+        TCP-233: {name: Central of New Jersey Deep Sea Green}
+        TCP-234: {name: 'Indiana Harbor Belt Freight Car Red, 1940-1960''s'}
+        TCP-235: {name: 'Pittsburgh & Lake Erie Freight Car Red, 1940-1960''s'}
+        TCP-236: {name: 'Nashville, Chattanooga & St. Louis Freight Car Brown, 1938-1950''s'}
+        TCP-237: {name: 'Reading Freight Car Red, 1945-1950''s'}
+        TCP-238: {name: 'Tennessee Central Freight Car Brown, 1938-1950''s'}
+        TCP-239: {name: 'St. Louis Southwestern Freight Car Red, 1945-1960''s'}
+        TCP-240: {name: Burlington Freight Car Red}
+        TCP-241: {name: Burlington Northern Executive Green}
+        TCP-242: {name: Burlington Northern Executive Creme}
+        TCP-243: {name: 'Soo Line Freight Car Brown, 1940-1960''s'}
+        TCP-244: {name: 'Atlantic Coast Line Freight Car Red, 1936-1943'}
+        TCP-245: {name: 'Pere Marquette Freight Car Red, 1935-1948'}
+        TCP-246: {name: 'Gulf, Mobile & Northern Freight Car Red, 1935-1940'}
+        TCP-247: {name: 'Gulf, Mobile & Ohio Freight Car Red, 1940-1949'}
+        TCP-248: {name: 'Nickel Plate Road Freight Car Red, 1938-1950''s'}
+        TCP-249: {name: 'Spokane, Portland & Seattle Freight Car Brown, 1946-1960''s'}
+        TCP-250: {name: 'Lehigh Valley Freight Car Brown, 1935-1950''s'}
+        TCP-251: {name: 'Santa Fe Freight Car Brown, 1945+'}
+        TCP-252: {name: 'Virginian Freight Car Brown, 1935+'}
+        TCP-253: {name: Illinois Terminal Mandarin Orange}
+        TCP-254: {name: Illinois Terminal Terracotta Roof Brown}
+        TCP-255: {name: Santa Fe Heavyweight Green}
+        TCP-256: {name: Light Primer}
+        TCP-257: {name: Platinum Mist, finish: Matte}
+        TCP-258: {name: Northern Pacific Maintenance of Way Orange}
+        TCP-259: {name: EMD Metallic Demo Blue, metallic: true}
+        TCP-260: {name: Rock Island Maroon}
+        TCP-261: {name: Rock Island Yellow}
+        TCP-262: {name: Rock Island Red}
+        TCP-263: {name: Atlantic Coast Line Royal Purple}
+        TCP-264: {name: Atlantic Coast Line Caboose Orange}
+        TCP-265: {name: CSX Y2K Blue}
+        TCP-266: {name: CSX Y2K Gray}
+        TCP-267: {name: CSX Y2K Yellow}
+        TCP-268: {name: New York Central Pacemaker Red}
+        TCP-269: {name: New York Central Pacemaker Gray}
+        TCP-270: {name: 'Delaware & Hudson Passenger Car Blue'}
+        TCP-271: {name: 'Delaware & Hudson Passenger Car Gray'}
+        TCP-272: {name: EMD Late Demo Blue}
+        TCP-273: {name: Great Northern Dark Gray}
+        TCP-274: {name: Missouri Pacific Covered Hopper Gray}
+        TCP-275: {name: 'Chesapeake & Ohio Passenger Car Yellow'}
+        TCP-276: {name: Pennsylvania 1948+ Passenger Car Tuscan}
+        TCP-277: {name: Atlantic Coast Line Hopper Beige}
+        TCP-278: {name: Atlantic Coast Line Yellow}
+        TCP-279: {name: Atlantic Coast Line Cement Car Gray}
+        TCP-280: {name: Pacific Fruit Express Orange}
+        TCP-281: {name: Missouri-Kansas-Texas Maroon}
+        TCP-282: {name: Missouri-Kansas-Texas Red}
+        TCP-283: {name: Northern Pacific Transport Blue}
+        TCP-284: {name: Northern Pacific Transport Gray}
+        TCP-285: {name: Rio Grande Depot Buff}
+        TCP-286: {name: Armour Sand}
+        TCP-287: {name: Copper, metallic: true}
+        TCP-288: {name: Brass, metallic: true}
+        TCP-289: {name: CSX Yn3 Blue}
+        TCP-290: {name: CSX Yn3 Yellow}
+        TCP-291: {name: 'Texas & Pacific Swamp Holly Orange'}
+        TCP-292: {name: 'Chesapeake & Ohio Enchantment Blue'}
+        TCP-293: {name: 'Chicago & Eastern Illinois Late Blue'}
+        TCP-294: {name: Swift Reefer Red}
+        TCP-295: {name: Central of New Jersey Tangerine}
+        TCP-296: {name: Long Island Railroad Blue}
+        TCP-297: {name: Long Island Railroad Yellow}
+        TCP-298: {name: Long Island Railroad Gray}
+        TCP-299: {name: 'Kansas City Southern "Southern Belle" Red'}
+        TCP-300: {name: 'Kansas City Southern "Southern Belle" Yellow'}
+        TCP-301: {name: Kansas City Southern Off-White}
+        TCP-302: {name: Kansas City Southern Gray}
+        TCP-303: {name: Illinois Terminal Green}
+        TCP-304: {name: Illinois Terminal Yellow}
+        TCP-305: {name: Chessie Yellow}
+        TCP-306: {name: Chessie Blue}
+        TCP-307: {name: Chessie Red-Orange}
+        TCP-308: {name: Florida East Coast Blue}
+        TCP-309: {name: Florida East Coast Yellow}
+        TCP-310: {name: Retarder}
+        TCP-311: {name: Safety Yellow}
+        TCP-312: {name: Union Pacific Maintenance of Way Green}
+        TCP-313: {name: Safety Orange}
+        TCP-314: {name: Seaboard Coast Line Jolly Green}
+        TCP-315: {name: Seaboard Coast Line Yellow}
+        TCP-316: {name: 'Gulf, Mobile & Ohio Red'}
+        TCP-317: {name: 'Gulf, Mobile & Ohio Maroon'}
+        TCP-318: {name: Missouri-Kansas-Texas Green}
+        TCP-319: {name: Missouri-Kansas-Texas Yellow}
+        TCP-320: {name: Florida East Coast Modern Red}
+        TCP-321: {name: Florida East Coast Modern Yellow}
+        TCP-322: {name: 'Chicago, North Shore & Milwaukee Green'}
+        TCP-323: {name: 'Chicago, North Shore & Milwaukee Red'}
+        TCP-324: {name: 'Chicago, North Shore & Milwaukee Orange'}
+        TCP-325: {name: 'Chicago, North Shore & Milwaukee Maroon'}
+        TCP-326: {name: Safety International Orange}
+        TCP-327: {name: Safety Green}
+        TCP-328: {name: BMT (Brooklyn-Manhattan Transit) Green}
+        TCP-329: {name: 'Burlington Gray #1'}
+        TCP-330: {name: 'Burlington Gray #2'}
+        TCP-331: {name: 'Burlington Gray #3'}
+        TCP-332: {name: CSX Beige}
+        TCP-333: {name: Santa Fe Tarpan Gray}
+        TCP-334: {name: 'Baltimore & Ohio Bando Blue'}
+        TCP-335: {name: 'Norfolk & Western Blue'}
+        TCP-336: {name: 'Louisville & Nashville Freight Car Blue'}
+        TCP-337: {name: Seaboard Air Line Mint Green}
+        TCP-338: {name: Seaboard Air Line Dark Green}
+        TCP-339: {name: Chessie Hopper Yellow}
+        TCP-340: {name: 'Toronto, Hamilton & Buffalo Cream'}
+        TCP-342: {name: 'Brooklyn & Queens Transit Cream'}
+        TCP-343: {name: 'Brooklyn & Queens Transit Salmon'}
+        TCP-344: {name: 'Brooklyn & Queens Transit Red'}
+        TCP-345: {name: General Electric (GECX) Blue}
+        TCP-346: {name: Southern Pacific Caboose Brown}
+        TCP-347: {name: Engine Black}
+        TCP-348: {name: Weathered Gray Wood}
+        TCP-349: {name: Seasoned Brown Wood}
+        TCP-350: {name: Natural Wood}
+        TCP-351: {name: Kansas City Southern Hopper Gray}
+        TCP-352: {name: Wabash Railway Blue}
+        TCP-353: {name: 'Chicago & North Western Early Yellow'}
+        TCP-354: {name: Galvanized Steel, metallic: true}
+        TCP-355: {name: Dark Aluminum, metallic: true}
+        TCP-356: {name: Semi-Matte Aluminum, metallic: true}
+        TCP-357: {name: Burnt Iron, metallic: false}
+        TCP-358: {name: Union Pacific Leaf Brown}
+        TCP-359: {name: Weathered White}
+        TCP-360: {name: Metra Commuter North Blue}
+        TCP-361: {name: Metra Commuter North Red}
+        TCP-362: {name: Reading Yellow}
+        TCP-363: {name: 'Richmond, Fredericksburg & Potomac Blue'}
+        TCP-364: {name: 'Richmond, Fredericksburg & Potomac Gray'}
+        TCP-365: {name: Nickel Plate Road Blue}
+        TCP-366: {name: Illinois Terminal Brewster Green}
+        TCP-367: {name: 'Norfolk & Western Late Passenger Car Maroon'}
+        TCP-368: {name: Milwaukee Road Caboose Orange}
+        TCP-369: {name: Light Pink Primer}
+        TCP-370: {name: Con-Cor Tuscan}
+        TCP-371: {name: Con-Cor Pacer Blue}
+        TCP-372: {name: RTA Light Blue}
+        TCP-373: {name: 'Chicago & Eastern Orange'}
+        TCP-374: {name: 'Chicago & North Western and Monon Red'}
+        TCP-375: {name: Frisco Blue}
+        TCP-376: {name: 'Louisville & Nashville Red'}
+        TCP-377: {name: Seaboard Coast Line Red}
+        TCP-378: {name: BNSF Intermodal Brown}
+        TCP-379: {name: TTX Yellow}
+        TCP-380: {name: Central New Jersey Blue Comet Blue}
+        TCP-381: {name: Ontario Northland Dark Blue}
+        TCP-382: {name: Ontario Northland Dark Green}
+        TCP-383: {name: Ontario Northland Light Blue}
+        TCP-384: {name: Ontario Northland Yellow}
+        TCP-385: {name: Canadian Pacific Modern Red}
+        TCP-386: {name: 'Toronto, Hamilton & Buffalo Maroon'}
+        TCP-389: {name: 'Elgin, Joliet & Eastern Orange'}
+        TCP-390: {name: CP Rail Modern Freight Car Red}
+        TCP-391: {name: Amtrak Phase V Blue}
+        TCP-392: {name: Frisco Meteor Blue}
+        TCP-393: {name: ONE Container Magenta}
+        TCP-394: {name: Progress Rail Leasing Yellow}
+        TCP-395: {name: Clear Primer}
+        TCP-396: {name: Metallic Burnt Iron, metallic: true}
+        TCP-397: {name: Metallic Iron, metallic: true}
+        TCP-398: {name: 'Gulf, Mobile & Ohio Boxcar Green'}
+        TCP-399: {name: 'Akron, Canton & Youngstown Yellow'}
+        TCP-999: {name: Rejuvenator}
+        TCP-4200: {name: Coaster Dark Blue}
+        TCP-4201: {name: Coaster Teal Blue}
+        TCP-4202: {name: Coaster Gray}
+        TCP-4203: {name: Grand Trunk Western Red-Orange}
+        TCP-4204: {name: 'Bessemer & Lake Erie Orange'}
+        TCP-4205: {name: Safety Red}
+        TCP-4206: {name: Safety Blue}
+        TCP-4207: {name: 'Gulf, Mobile & Ohio Red-Orange'}
+        TCP-4208: {name: Frisco Orange}
+        TCP-4209: {name: Zinc Chromate Primer}
+        TCP-4210: {name: 'Trinity Hopper Gray #1'}
+        TCP-4211: {name: CP Rail Modern Hopper Gray}
+        TCP-4212: {name: CPKC Red (Merger Scheme)}
+        TCP-4213: {name: CPKC Yellow (Merger Scheme)}
+        TCP-4214: {name: 'White Pass & Yukon Green'}
+        TCP-4215: {name: 'White Pass & Yukon Yellow'}
+    # "Matte, Sprayable Paint"
+    - set: 'Matte, Sprayable Paint'
+      url: https://trucolorpaint.com/products/
+      volumeMl: 30
+      container: bottle
+      paints:
+        TCP-400: {name: Matte Rail Brown, finish: Matte}
+        TCP-401: {name: Matte Dirt, finish: Matte}
+        TCP-402: {name: Matte Foundation, finish: Matte}
+        TCP-403: {name: 'Matte Mud #1', finish: Matte}
+        TCP-404: {name: Matte Light Rust, finish: Matte}
+        TCP-405: {name: Matte Orange Rust, finish: Matte}
+        TCP-406: {name: Matte Dark Rust, finish: Matte}
+        TCP-407: {name: Matte Brown Rust, finish: Matte}
+        TCP-408: {name: Matte Aged Rust, finish: Matte}
+        TCP-409: {name: Matte Railroad Tie Brown, finish: Matte}
+        TCP-410: {name: Matte Roof Brown, finish: Matte}
+        TCP-411: {name: Matte Signal Red, finish: Matte}
+        TCP-412: {name: Matte Steel, finish: Matte}
+        TCP-413: {name: Matte Stucco - Light Gray, finish: Matte}
+        TCP-414: {name: Matte Stucco - Dark Gray, finish: Matte}
+        TCP-415: {name: Matte Stucco - Light Tan, finish: Matte}
+        TCP-416: {name: Matte Stucco - Dark Tan, finish: Matte}
+        TCP-417: {name: Matte Stucco - Light Gray-Blue, finish: Matte}
+        TCP-418: {name: Matte Stucco - Cream, finish: Matte}
+        TCP-419: {name: Matte Stucco - Pale Teal, finish: Matte}
+        TCP-420: {name: Matte Stucco - Teal Blue, finish: Matte}
+        TCP-421: {name: Matte Stucco - Light Brown, finish: Matte}
+        TCP-422: {name: Matte Stucco - Dark Brown, finish: Matte}
+        TCP-423: {name: Matte Stucco - Rose, finish: Matte}
+        TCP-424: {name: Matte Stucco - Mint Green, finish: Matte}
+        TCP-425: {name: 'Matte Mud #2', finish: Matte}
+        TCP-426: {name: Matte Orange/Red Brick, finish: Matte}
+        TCP-427: {name: Matte Brick - Brown-Red, finish: Matte}
+        TCP-428: {name: Matte Brick - Dark Red, finish: Matte}
+        TCP-429: {name: Matte Brick - Grimy Red, finish: Matte}
+        TCP-430: {name: Matte Brick - Aged, finish: Matte}
+        TCP-431: {name: Matte White, finish: Matte}
+        TCP-432: {name: Matte Concrete, finish: Matte}
+        TCP-433: {name: Matte Black, finish: Matte}
+        TCP-434: {name: Matte Aged Tar, finish: Matte}
+        TCP-435: {name: Matte Light Leaf Green, finish: Matte}
+        TCP-436: {name: Matte Dark Leaf Green, finish: Matte}
+        TCP-437: {name: Matte Light Brown Tree Bark, finish: Matte}
+        TCP-438: {name: Matte Dark Brown Tree Bark, finish: Matte}
+        TCP-439: {name: Matte Off-White Tree Bark, finish: Matte}
+        TCP-440: {name: Matte Light Gray Tree Bark, finish: Matte}
+        TCP-441: {name: Matte Dark Gray Tree Bark, finish: Matte}
+        TCP-442: {name: Matte Shake Roof Red, finish: Matte}
+        TCP-443: {name: Matte Ivory, finish: Matte}
+        TCP-444: {name: Matte Dark Redwood, finish: Matte}
+        TCP-445: {name: Matte Roof Lime Green, finish: Matte}
+        TCP-446: {name: Matte Desert Sand, finish: Matte}
+        TCP-447: {name: Matte Red-Orange Leaf, finish: Matte}
+        TCP-448: {name: Matte Exterior Wall - Heather Glen, finish: Matte}
+        TCP-449: {name: Matte Exterior Wall - Granada, finish: Matte}
+        TCP-450: {name: Matte Exterior Wall - Mariposa, finish: Matte}
+        TCP-451: {name: Matte Exterior Wall - Dynamo, finish: Matte}
+        TCP-452: {name: Matte Exterior Wall - Mexican Jade, finish: Matte}
+        TCP-453: {name: Matte Exterior Wall - Hacienda Talavera, finish: Matte}
+        TCP-454: {name: Matte Exterior Wall - Hopscotch, finish: Matte}
+        TCP-455: {name: Matte Exterior Wall - Salmon Pink, finish: Matte}
+        TCP-456: {name: Matte Exterior Wall - Rich Clay, finish: Matte}
+        TCP-457: {name: Matte Rust, finish: Matte}
+    # "TCP-500 through TCP-599 High Gloss Automobile Paints"
+    - set: High Gloss Automobile Paints
+      url: https://trucolorpaint.com/products/paint/
+      volumeMl: 30
+      container: bottle
+      paints:
+        TCP-500: {name: Hot Purple, finish: Gloss}
+        TCP-501: {name: Cobalt Blue, finish: Gloss}
+        TCP-502: {name: Midnight Black, finish: Gloss}
+        TCP-503: {name: Sublime Green, finish: Gloss}
+        TCP-504: {name: Powder Blue, finish: Gloss}
+        TCP-505: {name: Hot Pink, finish: Gloss}
+        TCP-506: {name: Firecracker Red, finish: Gloss}
+        TCP-507: {name: Grabber Blue, finish: Gloss}
+        TCP-508: {name: Alpine White, finish: Gloss}
+        TCP-509: {name: Sun Orange, finish: Gloss}
+        TCP-510: {name: Midnight Blue, finish: Gloss}
+        TCP-511: {name: Racing Green, finish: Gloss}
+        TCP-512: {name: Arctic White, finish: Gloss}
+        TCP-513: {name: Rally Red, finish: Gloss}
+        TCP-514: {name: Riviera Blue, finish: Gloss}
+        TCP-515: {name: Hunter Green, finish: Gloss}
+        TCP-516: {name: Glacier Green, finish: Gloss}
+        TCP-517: {name: Sienna Orange, finish: Gloss}
+        TCP-518: {name: Velocity Yellow, finish: Gloss}
+        TCP-519: {name: Sassy Grass Green, finish: Gloss}
+        TCP-520: {name: Torch Red, finish: Gloss}
+        TCP-521: {name: Victory Red, finish: Gloss}
+        TCP-522: {name: Inferno Orange, finish: Gloss}
+        TCP-523: {name: Signal Red, finish: Gloss}
+        TCP-524: {name: Chrome Yellow, finish: Gloss}
+        TCP-525: {name: Omaha Orange, finish: Gloss}
+        TCP-526: {name: Grabber Orange, finish: Gloss}
+        TCP-527: {name: Grabber Green, finish: Gloss}
+        TCP-528: {name: Grabber Yellow, finish: Gloss}
+        TCP-529: {name: Performance Red, finish: Gloss}
+        TCP-530: {name: Butternut Yellow, finish: Gloss}
+        TCP-531: {name: Vitamin C Orange, finish: Gloss}
+        TCP-532: {name: Hemi Orange, finish: Gloss}
+        TCP-533: {name: Bright Silver, finish: Gloss}
+        TCP-534: {name: School Bus Yellow, finish: Gloss}
+        TCP-535: {name: Dark Maroon, finish: Gloss}
+        TCP-536: {name: Rally Yellow, finish: Gloss}
+        TCP-537: {name: Detonator Yellow, finish: Gloss}
+        TCP-538: {name: Goldenrod Yellow, finish: Gloss}
+        TCP-539: {name: Meadowlark Yellow, finish: Gloss}
+        TCP-540: {name: Light Ivy Yellow, finish: Gloss}
+        TCP-541: {name: Pastel Blue, finish: Gloss}
+        TCP-542: {name: Calypso Coral, finish: Gloss}
+        TCP-543: {name: Bright Red, finish: Gloss}
+        TCP-544: {name: Jamaica Yellow, finish: Gloss}
+        TCP-545: {name: 1966-1979 Ford Red, finish: Gloss}
+        TCP-546: {name: Red Jewel, finish: Gloss}
+        TCP-547: {name: Kandy Cobalt Blue, finish: Gloss}
+        TCP-548: {name: Race Red, finish: Gloss}
+        TCP-549: {name: Semi-Gloss Black, finish: Satin}
+        TCP-550: {name: Sebring Red, finish: Gloss}
+        TCP-551: {name: Kandy Apple Red, finish: Gloss}
+        TCP-552: {name: Medium Cabernet, finish: Gloss}
+        TCP-553: {name: Nitro Yellow Green, finish: Gloss}
+        TCP-554: {name: Kandy Lime Green, finish: Gloss}
+        TCP-555: {name: Aqua Blue, finish: Gloss}
+        TCP-556: {name: Yukon Yellow, finish: Gloss}
+        TCP-557: {name: Kandy Sunset Orange, finish: Gloss}
+        TCP-558: {name: Kandy Chlorophyll Green, finish: Gloss}
+        TCP-559: {name: Fire Engine Greenish Yellow, finish: Gloss}
+        TCP-560: {name: Fire Engine Standard Red, finish: Gloss}
+        TCP-561: {name: Imola Rot II, finish: Gloss}
+        TCP-562: {name: Feueropal, finish: Gloss}
+        TCP-563: {name: Aquagruen, finish: Gloss}
+        TCP-564: {name: Keswick Green, finish: Gloss}
+        TCP-565: {name: Imron Pale Yellow, finish: Gloss}
+        TCP-566: {name: Military Lime Green, finish: Gloss}
+        TCP-567: {name: Forest Service Mint Green, finish: Gloss}
+        TCP-568: {name: Kandy Yellow, finish: Gloss}
+        TCP-569: {name: Wimbledon White, finish: Gloss}
+        TCP-570: {name: Porsche Guards Red, finish: Gloss}
+        TCP-571: {name: Burgundy Mist, finish: Gloss}
+    # "TCP-700 through TCP-799 High Gloss Automobile Metallic & Pearlescent Paints"
+    - set: 'High Gloss Automobile Metallic & Pearlescent Paints'
+      url: https://trucolorpaint.com/products/paint/
+      volumeMl: 30
+      container: bottle
+      paints:
+        TCP-650: {name: Cognac Pearlescent, finish: Gloss, metallic: true}
+        TCP-651: {name: Magnetitschwarz Pearlescent, finish: Gloss, metallic: true}
+        TCP-652: {name: Metallic Indigolitblau, finish: Gloss, metallic: true}
+        TCP-653: {name: Bali Blue Pearlescent, finish: Gloss, metallic: true}
+        TCP-654: {name: Caviar Pearlescent, finish: Gloss, metallic: true}
+        TCP-655: {name: Spacegrau Pearlescent, finish: Gloss, metallic: true}
+        TCP-656: {name: Platinbronze Pearlescent, finish: Gloss, metallic: true}
+        TCP-657: {name: Spectrum Blue Pearlescent, finish: Gloss, metallic: true}
+        TCP-658: {name: Emerald Green Pearlescent, finish: Gloss, metallic: true}
+        TCP-659: {name: Metallic Crystal Blue, finish: Gloss, metallic: true}
+        TCP-660: {name: Metallic British Racing Green, finish: Gloss, metallic: true}
+        TCP-661: {name: Carneolrot Pearlescent, finish: Gloss, metallic: true}
+        TCP-662: {name: Steppenbraun Pearlescent, finish: Gloss, metallic: true}
+        TCP-663: {name: Periklasgruen Pearlescent, finish: Gloss, metallic: true}
+        TCP-665: {name: Metallic Marine Blue, finish: Gloss, metallic: true}
+        TCP-666: {name: Metallic Light Gold, finish: Gloss, metallic: true}
+        TCP-668: {name: Metallic Express Brown, finish: Gloss, metallic: true}
+        TCP-700: {name: Metallic Tangerine, finish: Gloss, metallic: true}
+        TCP-701: {name: Metallic Royal Purple, finish: Gloss, metallic: true}
+        TCP-702: {name: Metallic Candy Apple Red, finish: Gloss, metallic: true}
+        TCP-703: {name: Metallic Lime Green, finish: Gloss, metallic: true}
+        TCP-704: {name: Metallic Baby Blue, finish: Gloss, metallic: true}
+        TCP-705: {name: Metallic Burgundy, finish: Gloss, metallic: true}
+        TCP-706: {name: Metallic Bright Orange, finish: Gloss, metallic: true}
+        TCP-707: {name: Metallic Navy Blue, finish: Gloss, metallic: true}
+        TCP-708: {name: Metallic Silver, finish: Gloss, metallic: true}
+        TCP-709: {name: Metallic Gold, finish: Gloss, metallic: true}
+        TCP-710: {name: Metallic Cameo White, finish: Gloss, metallic: true}
+        TCP-711: {name: Metallic Evergreen Green, finish: Gloss, metallic: true}
+        TCP-712: {name: Metallic Black, finish: Gloss, metallic: true}
+        TCP-713: {name: Metallic Dark Pewter, finish: Gloss, metallic: true}
+        TCP-714: {name: Metallic Teal Green, finish: Gloss, metallic: true}
+        TCP-715: {name: Metallic Cobalt Blue, finish: Gloss, metallic: true}
+        TCP-716: {name: Metallic Canary Yellow, finish: Gloss, metallic: true}
+        TCP-717: {name: Metallic Light Pewter, finish: Gloss, metallic: true}
+        TCP-718: {name: Metallic Violet, finish: Gloss, metallic: true}
+        TCP-719: {name: Metallic Medium Green, finish: Gloss, metallic: true}
+        TCP-720: {name: Metallic Gunmetal Gray, finish: Gloss, metallic: true}
+        TCP-721: {name: Metallic Neon Orange, finish: Gloss, metallic: true}
+        TCP-722: {name: Metallic Teal Blue, finish: Gloss, metallic: true}
+        TCP-723: {name: Metallic Crimson, finish: Gloss, metallic: true}
+        TCP-724: {name: Metallic Goldenrod Yellow, finish: Gloss, metallic: true}
+        TCP-725: {name: Metallic Crystal Red Tintcoat, finish: Gloss, metallic: true}
+        TCP-726: {name: Metallic Supersonic Blue, finish: Gloss, metallic: true}
+        TCP-727: {name: Metallic Inferno Orange, finish: Gloss, metallic: true}
+        TCP-728: {name: Metallic Cyber Gray, finish: Gloss, metallic: true}
+        TCP-729: {name: Metallic Burnt Orange, finish: Gloss, metallic: true}
+        TCP-730: {name: Metallic Copper, finish: Gloss, metallic: true}
+        TCP-731: {name: Metallic Plum Crazy, finish: Gloss, metallic: true}
+        TCP-732: {name: Metallic Bright Atlantic Blue, finish: Gloss, metallic: true}
+        TCP-733: {name: Metallic Dark Titanium, finish: Gloss, metallic: true}
+        TCP-734: {name: Metallic Laser Red, finish: Gloss, metallic: true}
+        TCP-735: {name: Electric Currant Red Poly, finish: Gloss, metallic: true}
+        TCP-736: {name: Bright Calypso Green Poly, finish: Gloss, metallic: true}
+        TCP-737: {name: Medium Quasar Blue Poly, finish: Gloss, metallic: true}
+        TCP-738: {name: Metallic Amber Gold, finish: Gloss, metallic: true}
+        TCP-739: {name: Brilliant Red Poly, finish: Gloss, metallic: true}
+        TCP-740: {name: Dark Gray (Smoke) Poly, finish: Gloss, metallic: true}
+        TCP-741: {name: Medium Shadow Blue Poly, finish: Gloss, metallic: true}
+        TCP-742: {name: Bright Regatta Blue Poly, finish: Gloss, metallic: true}
+        TCP-743: {name: Dark Charcoal Pearlcoat, finish: Gloss, metallic: true}
+        TCP-744: {name: Surf Blue Pearlcoat, finish: Gloss, metallic: true}
+        TCP-745: {name: Dark Titanium Pearlcoat, finish: Gloss, metallic: true}
+        TCP-746: {name: Deep Water Blue Pearlcoat, finish: Gloss, metallic: true}
+        TCP-747: {name: Metallic Dark Blue, finish: Gloss, metallic: true}
+        TCP-748: {name: Metallic Cordovan Red, finish: Gloss, metallic: true}
+        TCP-749: {name: Metallic Bright Turquoise, finish: Gloss, metallic: true}
+        TCP-750: {name: Metallic Viking Blue, finish: Gloss, metallic: true}
+        TCP-751: {name: Metallic Lime Green Tintcoat, finish: Gloss, metallic: true}
+        TCP-752: {name: Wildberry Pearlescent, finish: Gloss, metallic: true}
+        TCP-753: {name: Viper Emerald Green Pearlescent, finish: Gloss, metallic: true}
+        TCP-754: {name: Silver Topaz Pearlescent, finish: Gloss, metallic: true}
+        TCP-755: {name: Carbon Flash Pearlescent, finish: Gloss, metallic: true}
+        TCP-756: {name: Graphite Nightmist Poly, finish: Gloss, metallic: true}
+        TCP-757: {name: Dark Cherry Poly, finish: Gloss, metallic: true}
+        TCP-758: {name: Magnetic, finish: Gloss, metallic: true}
+        TCP-759: {name: Metallic Root Beer, finish: Gloss, metallic: true}
+        TCP-760: {name: Metallic Bronze Fire Tintcoat, finish: Gloss, metallic: true}
+        TCP-761: {name: Raspberry Pearlescent, finish: Gloss, metallic: true}
+        TCP-762: {name: Metallic Molten Orange Tintcoat, finish: Gloss, metallic: true}
+        TCP-763: {name: Black Cherry Pearlescent, finish: Gloss, metallic: true}
+        TCP-764: {name: Metallic Autumn Bronze, finish: Gloss, metallic: true}
+        TCP-765: {name: Dark Cloisonne Poly, finish: Gloss, metallic: true}
+        TCP-766: {name: Metallic Honduras Maroon, finish: Gloss, metallic: true}
+        TCP-767: {name: Solent Blue Poly, finish: Gloss, metallic: true}
+        TCP-768: {name: Sandalwood Spice Poly, finish: Gloss, metallic: true}
+        TCP-769: {name: Cayman Blue Poly, finish: Gloss, metallic: true}
+        TCP-770: {name: Burnished Brandy Pearlescent, finish: Gloss, metallic: true}
+        TCP-771: {name: Wild Strawberry Poly, finish: Gloss, metallic: true}
+        TCP-772: {name: Metallic Lunar Gray, finish: Gloss, metallic: true}
+        TCP-773: {name: Red Rock Crystal Pearlescent, finish: Gloss, metallic: true}
+        TCP-774: {name: Tin, finish: Gloss, metallic: true}
+        TCP-775: {name: Metallic Fawn Beige, finish: Gloss, metallic: true}
+        TCP-776: {name: Atlanticblau, finish: Gloss, metallic: true}
+        TCP-777: {name: Metallic Silverstone Silver, finish: Gloss, metallic: true}
+        TCP-778: {name: Interlagosblau Pearlescent, finish: Gloss, metallic: true}
+        TCP-779: {name: Indianapolis Rot Pearlescent, finish: Gloss, metallic: true}
+        TCP-780: {name: Sepang Silber Pearlescent, finish: Gloss, metallic: true}
+        TCP-781: {name: Monaco Blue Pearlescent, finish: Gloss, metallic: true}
+        TCP-782: {name: Barberarot Pearlescent, finish: Gloss, metallic: true}
+        TCP-783: {name: Tiefgruen Pearlescent, finish: Gloss, metallic: true}
+        TCP-784: {name: Montegoblau Pearlescent, finish: Gloss, metallic: true}
+        TCP-785: {name: Chili Red Pearlescent, finish: Gloss, metallic: true}
+        TCP-786: {name: Racing Green Pearlescent, finish: Gloss, metallic: true}
+        TCP-787: {name: Prism Blue Pearlescent, finish: Gloss, metallic: true}
+        TCP-788: {name: Midnight Pearlescent, finish: Gloss, metallic: true}
+        TCP-789: {name: Liquid Silver Pearlescent, finish: Gloss, metallic: true}
+        TCP-790: {name: Vienna Green Pearlescent, finish: Gloss, metallic: true}
+        TCP-791: {name: Chromitblack Pearlescent, finish: Gloss, metallic: true}
+        TCP-792: {name: Sandinbeige Pearlescent, finish: Gloss, metallic: true}
+        TCP-793: {name: Indiumgrau Pearlescent, finish: Gloss, metallic: true}
+        TCP-794: {name: Metallic Dunkelolive, finish: Gloss, metallic: true}
+        TCP-795: {name: Metallic Nordisch Gold, finish: Gloss, metallic: true}
+        TCP-796: {name: Kristallgruen Pearlescent, finish: Gloss, metallic: true}
+        TCP-797: {name: Eisblau Pearlescent, finish: Gloss, metallic: true}
+        TCP-798: {name: Yachtingblau Pearlescent, finish: Gloss, metallic: true}
+        TCP-799: {name: Metallic Macadamia, finish: Gloss, metallic: true}
+    # "AUTOMOTIVE INTERIOR COLORS – ALL MATTE FINISH"
+    - set: Automotive Interior Colors
+      url: https://trucolorpaint.com/products/paint/
+      volumeMl: 30
+      container: bottle
+      paints:
+        TCP-600: {name: Light Tan Interior, finish: Matte}
+        TCP-601: {name: Medium Tan Interior, finish: Matte}
+        TCP-602: {name: Dark Tan Interior, finish: Matte}
+        TCP-603: {name: Light Gray Interior, finish: Matte}
+        TCP-604: {name: Medium Gray Interior, finish: Matte}
+        TCP-605: {name: Light Brown Leather Interior, finish: Matte}
+        TCP-606: {name: Medium Brown Leather Interior, finish: Matte}
+        TCP-607: {name: Dark Brown Leather Interior, finish: Matte}
+        TCP-608: {name: Gold Interior, finish: Matte}
+        TCP-610: {name: Midnight Black Interior, finish: Matte}
+    # "AUTOMOTIVE ENGINE COLORS – ALL HIGH GLOSS FINISH"
+    - set: Automotive Engine Colors
+      url: https://trucolorpaint.com/products/paint/
+      volumeMl: 30
+      container: bottle
+      paints:
+        TCP-635: {name: Race Hemi Engine Orange, finish: Gloss}
+        TCP-636: {name: Street Hemi Engine Orange, finish: Gloss}
+        TCP-637: {name: Engine Green, finish: Gloss}
+        TCP-638: {name: 'Ford & GM Engine Blue', finish: Gloss}
+        TCP-639: {name: Chrysler Engine Blue, finish: Gloss}
+        TCP-640: {name: Ford Engine Red, finish: Gloss}
+        TCP-641: {name: Chevy Engine Red, finish: Gloss}
+    # "TCP-800 through TCP-875 Flat, Brushable Paint"
+    - set: 'Flat, Brushable Paint'
+      url: https://trucolorpaint.com/products/paint/
+      volumeMl: 30
+      container: bottle
+      paints:
+        TCP-800: {name: Flat White, finish: Matte}
+        TCP-801: {name: Flat Concrete, finish: Matte}
+        TCP-802: {name: Flat Dark Gray, finish: Matte}
+        TCP-803: {name: Flat Light Gray, finish: Matte}
+        TCP-804: {name: Flat Grimy Black, finish: Matte}
+        TCP-805: {name: Flat Black, finish: Matte}
+        TCP-806: {name: Flat Brown, finish: Matte}
+        TCP-807: {name: Flat Red, finish: Matte}
+        TCP-808: {name: Flat Yellow, finish: Matte}
+        TCP-809: {name: Flat Dark Green, finish: Matte}
+        TCP-810: {name: Flat Light Green, finish: Matte}
+        TCP-811: {name: Flat Aluminum, finish: Matte, metallic: true}
+        TCP-812: {name: Flat Rust, finish: Matte}
+        TCP-813: {name: Flat Dark Blue, finish: Matte}
+        TCP-814: {name: Flat Orange, finish: Matte}
+        TCP-815: {name: Flat Oxide Brown, finish: Matte}
+        TCP-816: {name: Flat Stucco Gray, finish: Matte}
+        TCP-817: {name: Flat Off-White, finish: Matte}
+        TCP-818: {name: Flat Light Tan, finish: Matte}
+        TCP-819: {name: Flat Dark Tan, finish: Matte}
+        TCP-820: {name: Flat Light Blue, finish: Matte}
+        TCP-821: {name: Flat Brick Red, finish: Matte}
+        TCP-822: {name: Flat Railroad Tie Brown, finish: Matte}
+        TCP-823: {name: Flat Roof Brown, finish: Matte}
+        TCP-824: {name: Flat Earth, finish: Matte}
+        TCP-825: {name: Flat Mud, finish: Matte}
+        TCP-826: {name: Flat Pullman Green, finish: Matte}
+        TCP-827: {name: Flat Dust, finish: Matte}
+        TCP-828: {name: Flat Imitation Aluminum, finish: Matte, metallic: true}
+        TCP-829: {name: Flat Sand, finish: Matte}
+        TCP-830: {name: Flat Rail Brown, finish: Matte}
+        TCP-831: {name: Flat Deep Brown, finish: Matte}
+        TCP-832: {name: Flat Depot Buff, finish: Matte}
+        TCP-833: {name: Flat Foundation, finish: Matte}
+        TCP-834: {name: Flat Santa Fe Blue, finish: Matte}
+        TCP-835: {name: Flat Santa Fe Yellow, finish: Matte}
+        TCP-836: {name: Flat Santa Fe Red, finish: Matte}
+        TCP-837: {name: Flat Pennsylvania Brunswick Green, finish: Matte}
+        TCP-838: {name: Flat Great Northern Empire Builder Orange, finish: Matte}
+        TCP-839: {name: Flat Great Northern Empire Builder Green, finish: Matte}
+        TCP-840: {name: Flat Flesh, finish: Matte}
+        TCP-841: {name: Flat Reefer Yellow, finish: Matte}
+        TCP-842: {name: Flat Reefer Orange, finish: Matte}
+        TCP-843: {name: Flat Union Pacific Harbor Mist Gray, finish: Matte}
+        TCP-844: {name: Flat Union Pacific Armour Yellow, finish: Matte}
+        TCP-845: {name: Flat Rio Grande Aspen Gold, finish: Matte, metallic: false}
+        TCP-846: {name: Flat Rio Grande Orange, finish: Matte}
+        TCP-847: {name: Brushable Brass, metallic: true}
+        TCP-848: {name: Brushable Copper, metallic: true}
+        TCP-849: {name: Flat U.S. Army Green, finish: Matte}
+        TCP-850: {name: Flat Safety Yellow, finish: Matte}
+        TCP-851: {name: Flat Engine Black, finish: Matte}
+        TCP-852: {name: Flat Canadian National Yellow, finish: Matte}
+        TCP-853: {name: Flat Canadian National Orange, finish: Matte}
+        TCP-854: {name: Flat Canadian National Green, finish: Matte}
+        TCP-855: {name: Flat Weathered Gray Wood, finish: Matte}
+        TCP-856: {name: Flat Seasoned Brown Wood, finish: Matte}
+        TCP-857: {name: Flat Natural Wood, finish: Matte}
+        TCP-858: {name: 'Flat Delaware & Hudson Blue', finish: Matte}
+        TCP-859: {name: Flat Grand Trunk Western Blue, finish: Matte}
+        TCP-860: {name: Flat Medium Flesh, finish: Matte}
+        TCP-861: {name: Flat Light Mocha Flesh, finish: Matte}
+        TCP-862: {name: Flat Dark Mocha Flesh, finish: Matte}
+        TCP-863: {name: Flat Tan Flesh, finish: Matte}
+        TCP-864: {name: Flat Mediterranean Flesh, finish: Matte}
+        TCP-865: {name: Flat Native American Flesh, finish: Matte}
+        TCP-866: {name: Flat Umber, finish: Matte}
+        TCP-867: {name: Flat Blackened Umber, finish: Matte}
+        TCP-868: {name: Flat Rusted Umber, finish: Matte}
+        TCP-869: {name: Flat Ash, finish: Matte}
+        TCP-870: {name: Flat Dark Mud, finish: Matte}
+        TCP-871: {name: Flat Red Mud, finish: Matte}
+        TCP-872: {name: Flat Aged Rust, finish: Matte}
+        TCP-873: {name: Flat North Europe Dust, finish: Matte}
+        TCP-874: {name: Flat East Europe Dust, finish: Matte}
+        TCP-875: {name: Flat Light Wooden Rifle Stock, finish: Matte}
+        TCP-876: {name: Flat Dark Wooden Rifle Stock, finish: Matte}
+        TCP-877: {name: Flat Warm Leather, finish: Matte}
+        TCP-878: {name: Flat Brown Leather, finish: Matte}
+        TCP-879: {name: Flat Yellow Ochre Leather, finish: Matte}
+        TCP-880: {name: Flat Chocolate Brown, finish: Matte}
+        TCP-881: {name: Flat Lime Green Stain, finish: Matte}
+        TCP-882: {name: Flat NYC MOW Light Green, finish: Matte}
+        TCP-883: {name: Flat NYC MOW Dark Green, finish: Matte}
+        TCP-884: {name: 'Flat Providence & Worcester Brown', finish: Matte}
+        TCP-885: {name: Flat Burlington Northern Green, finish: Matte}
+        TCP-886: {name: Flat Northern Pacific Light Green, finish: Matte}
+        TCP-887: {name: Flat Northern Pacific Dark Green, finish: Matte}
+        TCP-888: {name: Flat Rich Oxide Brown, finish: Matte}
+    # "Military Ships TCP-1000 to TCP-1199 Series"
+    - set: Military - Naval Ships
+      url: https://trucolorpaint.com/military-ships/
+      volumeMl: 30
+      container: bottle
+      paints:
+        TCP-1000: {name: 'Norfolk 65-A, Antifouling Red'}
+        TCP-1001: {name: 'Dull Black, #82'}
+        TCP-1002: {name: 'Navy Gray #5, 1939'}
+        TCP-1003: {name: 5-H Haze Gray}
+        TCP-1004: {name: White 5-U}
+        TCP-1005: {name: 'Light Gray 5-L, Early 1941'}
+        TCP-1006: {name: '5-O Ocean Gray, Late 1941'}
+        TCP-1007: {name: Navy Blue 5-N}
+        TCP-1008: {name: '5-S Sea Blue, Version C'}
+        TCP-1009: {name: Mahogany}
+        TCP-1010: {name: 'Deck Blue 20-B, 1942-1945'}
+        TCP-1011: {name: Cavite Blue}
+        TCP-1012: {name: '5-P Pale Gray, 1943'}
+        TCP-1013: {name: '5-L Light Gray, 1943'}
+        TCP-1014: {name: Polished Bronze}
+        TCP-1015: {name: Boot Black}
+        TCP-1016: {name: '5-B Thayer Blue, 1941'}
+        TCP-1017: {name: 'Deck Blue 20-B, 1941'}
+        TCP-1018: {name: '5-O Ocean Gray, 1941'}
+        TCP-1019: {name: Flight Deck Stain 21}
+        TCP-1020: {name: '#20 Standard Deck Gray, 1939'}
+        TCP-1021: {name: 5-D Dark Gray}
+        TCP-1022: {name: 'Norfolk 250N, Flight Deck Stain, 1941'}
+        TCP-1023: {name: 'Navy Brown 1-A, 1942'}
+        TCP-1024: {name: Mountbatten Pink}
+        TCP-1025: {name: 'Navy Brown 2-A, 1942'}
+        TCP-1026: {name: 'Navy Brown 3-A, 1942'}
+        TCP-1027: {name: 'Navy Brown 4-A, 1942'}
+        TCP-1028: {name: 'Navy Green 1-A, 1942'}
+        TCP-1029: {name: 'Navy Green 2-A, 1942'}
+        TCP-1030: {name: 'Navy Green 3-A, 1942'}
+        TCP-1031: {name: 'Navy Green 4-A, 1942'}
+        TCP-1032: {name: 'Green #1, 1944'}
+        TCP-1033: {name: 'Green #2, 1944'}
+        TCP-1034: {name: 'Green #3, 1944'}
+        TCP-1035: {name: '#4 Brown, 1944'}
+        TCP-1036: {name: '5-HG Haze Green, 1943'}
+        TCP-1037: {name: '5-NG Navy Green, 1943'}
+        TCP-1038: {name: '5-OG Ocean Green, Early 1943'}
+        TCP-1039: {name: '5-LG Light Green, 1943 Revision'}
+        TCP-1040: {name: '5-NG Navy Green, 1943 Revision'}
+        TCP-1041: {name: 20-G Deck Green}
+        TCP-1042: {name: 'FS-36270, Modern Haze Gray'}
+        TCP-1043: {name: 'FS-36173, Ocean Gray, NAVSEA'}
+        TCP-1044: {name: Flight Deck Gray}
+        TCP-1045: {name: 'FS-26008, Deck Gray'}
+        TCP-1046: {name: Teak}
+        TCP-1047: {name: 'FS-11105, Coast Guard Antifouling Red, 2015+'}
+        TCP-1048: {name: 'FS-11350, USN Modern Antifouling Red, 2011+'}
+        TCP-1052: {name: RN Pink}
+        TCP-1053: {name: 'RN Western Approaches Blue, 1941'}
+        TCP-1054: {name: 'RN Western Approaches Green, 1941'}
+        TCP-1055: {name: 'RN Semtex Cream, 1939-1941'}
+        TCP-1056: {name: 'RN Corticene, 1939-1941'}
+        TCP-1057: {name: 'RN G5, 1942+'}
+        TCP-1058: {name: 'RN G10, 1942+'}
+        TCP-1059: {name: 'RN G20, 1942+'}
+        TCP-1060: {name: 'RN G45, 1942+'}
+        TCP-1061: {name: 'RN B15, 1942+'}
+        TCP-1062: {name: 'RN B20, 1942+'}
+        TCP-1063: {name: 'RN B30, 1942+'}
+        TCP-1064: {name: 'RN B55, 1942+'}
+        TCP-1065: {name: 'RN Semtex Green, 1939-1941'}
+        TCP-1066: {name: 'RN 507A Dark Grey, 1920-1941'}
+        TCP-1067: {name: 'RN 507B Medium Grey, 1920-1941'}
+        TCP-1068: {name: 'RN 507C Light Grey, 1920-1941'}
+        TCP-1070: {name: 'RN B5 Pale Grey, 1941'}
+        TCP-1089: {name: '5-OG Ocean Green, Revision 1943'}
+        TCP-1090: {name: '5-PG Pale Green, Revision 1943'}
+        TCP-1091: {name: '5-HG Haze Green, Revision 1943'}
+        TCP-1092: {name: '#37 Light Gray 5-L, 1944-1945'}
+        TCP-1093: {name: '#27 Haze Gray 5-H, 1944-1945'}
+        TCP-1094: {name: '#17 Ocean Gray, 1944-1945'}
+        TCP-1095: {name: '#11 Outside Gray, 1944-1945'}
+        TCP-1096: {name: '#46 Outside Gray, 1944-1945'}
+        TCP-1097: {name: '5-S Sea Blue, Version A'}
+        TCP-1098: {name: '#7 Navy Gray 5-N'}
+        TCP-1099: {name: Dark Tropical Green}
+        TCP-1100: {name: Light Tropical Green}
+        TCP-1106: {name: IJN Sasebo Arsenal Gray A}
+        TCP-1107: {name: IJN Kure Arsenal Gray A}
+        TCP-1108: {name: IJN Maizuru Arsenal Gray A}
+        TCP-1109: {name: IJN Yokosuka Arsenal Gray A}
+        TCP-1110: {name: IJN Type 1 Camouflage Green}
+        TCP-1111: {name: IJN Type 2 Camouflage Green}
+        TCP-1112: {name: IJN Deck Tan}
+        TCP-1113: {name: IJN Type 21 Camouflage Green}
+        TCP-1114: {name: IJN Type 22 Camouflage Green A}
+        TCP-1115: {name: IJN Linoleum}
+        TCP-1117: {name: RAL 7037 Dunkelgrau}
+        TCP-1118: {name: RAL 7038 Hellgrau}
+        TCP-1119: {name: Mittelgrau (Medium Gray)}
+        TCP-1120: {name: 'RAL 8013 Schiffsböden Farbe Rot #5'}
+        TCP-1121: {name: Silbergrau (Silver-Gray), metallic: false}
+        TCP-1122: {name: 'Hellgrau #51'}
+    # "Aircraft TCP-1200 to TCP-1399 Series"
+    - set: Military - Aircraft
+      url: https://trucolorpaint.com/military-aircraft/
+      volumeMl: 30
+      container: bottle
+      paints:
+        TCP-1200: {name: 'FS-36320, Dark Compass Ghost Gray'}
+        TCP-1201: {name: 'FS-17875, Insignia White'}
+        TCP-1202: {name: 'FS-36375, Light Compass Ghost Gray'}
+        TCP-1203: {name: 'FS-35237, Blue Gray'}
+        TCP-1204: {name: 'FS-36440, Light Gull Gray'}
+        TCP-1205: {name: 'F-35 Radar Dispersion Gray, #1'}
+        TCP-1206: {name: 'FS-36231, Dark Gull Gray'}
+        TCP-1207: {name: 'FS-36118, Medium Gunship Gray'}
+        TCP-1208: {name: 'FS-36270, Medium Gray'}
+        TCP-1209: {name: 'FS-34102, Light Green'}
+        TCP-1210: {name: 'FS-12197, International Orange'}
+        TCP-1211: {name: 'FS-36622, Gray'}
+        TCP-1212: {name: 'FS-30219, Tan'}
+        TCP-1213: {name: 'FS-34079, Forest Green'}
+        TCP-1214: {name: F-22 Radar Dispersion Dark Compass Ghost Gray}
+        TCP-1215: {name: F-22 Radar Dispersion Light Compass Ghost Gray}
+        TCP-1216: {name: 'FS-16473, Aircraft Gray'}
+        TCP-1217: {name: 'FS-34092, Gunship Green'}
+        TCP-1218: {name: 'FS-30140, Brown'}
+        TCP-1219: {name: 'FS-36170, Camouflage Gray'}
+        TCP-1220: {name: 'F-35 Radar Dispersion Gray, #2'}
+        TCP-1221: {name: 'FS-34259, Olive Green'}
+        TCP-1222: {name: 'FS-30279, Sand'}
+        TCP-1223: {name: 'FS-34201, Bomber Tan'}
+        TCP-1224: {name: 'FS-34159, Bomber Green'}
+        TCP-1225: {name: 'F-16, Have Glass Gray'}
+        TCP-1226: {name: Titanium, metallic: true}
+        TCP-1227: {name: 'FS-36495, Light Gray'}
+        TCP-1228: {name: 'FS-35109, Light Blue'}
+        TCP-1229: {name: 'FS-35450, Air Superiority Blue'}
+        TCP-1230: {name: 'FS-35164, Intermediate Blue'}
+        TCP-1231: {name: 'ANA-623, Deep Blue-Black'}
+        TCP-1232: {name: 'ANA-606, Semi-Matte Deep Blue-Black'}
+        TCP-1233: {name: 'ANA-607, Matte Deep Blue-Black'}
+        TCP-1234: {name: 'ANA-612, Medium Green, Navy Only, All Commands'}
+        TCP-1235: {name: Aircraft Steel, metallic: true}
+        TCP-1236: {name: 'ANA-613, Olive Drab, Army Only'}
+        TCP-1237: {name: 'ANA-616, Sand, North Africa, Army Only'}
+        TCP-1238: {name: 'ANA-621, Dark Gull Gray, Navy, Atlantic Command'}
+        TCP-1239: {name: 'ANA-603, Aircraft Gray'}
+        TCP-1240: {name: 'ANA-608, Intermediate Blue'}
+        TCP-1241: {name: 'Neutral Gray, #43'}
+        TCP-1242: {name: 'Light Blue, #23'}
+        TCP-1243: {name: 'Yellow, #4'}
+        TCP-1244: {name: 'Orange-Yellow, #47'}
+        TCP-1245: {name: 'Neutral Gray, #33'}
+        TCP-1246: {name: 'ANA-610, Sky Green'}
+        TCP-1247: {name: True Blue}
+        TCP-1248: {name: 'ANA-609, Azure Blue'}
+        TCP-1249: {name: 'ANA-602, Light Gray'}
+        TCP-1250: {name: 'ANA-611, Interior Green'}
+        TCP-1251: {name: 'PC-10, Olive Drab #1'}
+        TCP-1252: {name: 'PC-10, Olive Drab #2'}
+        TCP-1253: {name: 'PC-12, Brown-Green'}
+        TCP-1254: {name: 'BC-05, Yellow Doped Linen'}
+        TCP-1255: {name: 'FR-03, Light Yellow Doped Linen'}
+        TCP-1256: {name: 'FR-04, Yellow Doped Linen'}
+        TCP-1257: {name: Red Baron Fokker Red}
+        TCP-1259: {name: 'ANA-615, Middlestone'}
+        TCP-1260: {name: 'ANA-617, Dark Earth'}
+        TCP-1261: {name: 'Dark Olive Drab #41'}
+        TCP-1262: {name: 'Medium Green, #42'}
+        TCP-1263: {name: 'Light Blue, #27'}
+        TCP-1264: {name: 'Sea Green, #28'}
+        TCP-1265: {name: 'Dark Blue, #29'}
+        TCP-1266: {name: 'Dark Green, #30'}
+        TCP-1267: {name: Willow Green}
+        TCP-1268: {name: Insignia Red}
+        TCP-1270: {name: 'FS-36628, Pinkish-White'}
+        TCP-1271: {name: 'Israeli AF FS-35622, Light Blue'}
+        TCP-1272: {name: 'Israeli AF FS-33531, Middlestone (Tan)'}
+        TCP-1273: {name: 'Israeli AF FS-34227, Medium Gray Green (Pale Green)'}
+        TCP-1274: {name: 'Israeli AF FS-30219, Brown'}
+        TCP-1275: {name: 'Israeli AF FS-34424, Sky Green'}
+        TCP-1276: {name: 'Israeli AF FS-36320, Dark Compass Ghost Gray'}
+        TCP-1277: {name: 'Israeli AF FS-36375, Light Compass Ghost Gray'}
+        TCP-1278: {name: 'Israeli AF FS-36622, Gray'}
+        TCP-1279: {name: 'Israeli AF FS-36231, Dark Gull Gray'}
+        TCP-1281: {name: RAF Dark Green}
+        TCP-1282: {name: RAF Dark Earth}
+        TCP-1283: {name: RAF Medium Sea Grey}
+        TCP-1284: {name: RAF Dark Sea Grey}
+        TCP-1285: {name: RAF Light Aircraft Grey}
+        TCP-1286: {name: RAF Azure Blue}
+        TCP-1287: {name: RAF Ocean Grey}
+        TCP-1288: {name: RAF Sky Type S}
+        TCP-1289: {name: RAF Middle Stone}
+        TCP-1290: {name: RAF Interior Grey-Green}
+        TCP-1291: {name: RAF Extra Dark Sea Grey}
+        TCP-1292: {name: RAF Dark Slate Grey}
+        TCP-1293: {name: RAF P.R.U. Blue}
+        TCP-1294: {name: RAF Light Earth}
+        TCP-1295: {name: Hellblau 65}
+        TCP-1296: {name: Schwarzgrün 70}
+        TCP-1297: {name: Dunkelgrün 71}
+        TCP-1298: {name: Graugrün 74}
+        TCP-1299: {name: Grauviolett 75}
+        TCP-1300: {name: Hellblau 78}
+        TCP-1301: {name: Braunviolett 81}
+        TCP-1302: {name: Hellgrün 82}
+        TCP-1303: {name: Dunkelgrün 83}
+        TCP-1304: {name: Sandgelb 1}
+        TCP-1305: {name: Sandgelb 2}
+        TCP-1306: {name: Olivgrün 80}
+        TCP-1307: {name: Schwarzgrau 66}
+        TCP-1308: {name: Lichtblau 76}
+        TCP-1309: {name: RLM Grau 02}
+        TCP-1310: {name: RLM Grün 72}
+        TCP-1311: {name: RLM Grün 73}
+        TCP-1312: {name: Gelb 04}
+        TCP-1313: {name: RAF Light Green}
+        TCP-1314: {name: RAF Matte Yellow}
+        TCP-1315: {name: 'FS-34097, Field Green'}
+        TCP-1316: {name: 'FS-36251, Gray (Aggressor)'}
+        TCP-1317: {name: 'FS-34086, Green (Aggressor)'}
+        TCP-1318: {name: 'FS-36081, Gray (Aggressor)'}
+        TCP-1319: {name: 'FS-36176, Dark Gray'}
+        TCP-1320: {name: 'FS-22190, Red'}
+        TCP-1321: {name: 'FS-30372, Sand'}
+        TCP-1322: {name: 'FS-30400, Yellow Sand'}
+        TCP-1323: {name: 'FS-35045, Dark Blue'}
+        TCP-1324: {name: 'FS-35414, Blue'}
+        TCP-1325: {name: 'FS-36152, Blue-Gray'}
+        TCP-1326: {name: 'FS-36307, Gray'}
+        TCP-1327: {name: 'FS-16081, Dark Gray'}
+        TCP-1328: {name: 'FS-25237, Dark Gray'}
+        TCP-1329: {name: 'FS-26492, Light Gray'}
+        TCP-1330: {name: 'FS-13538, Dark Yellow'}
+        TCP-1331: {name: 'FS-36099, Blue-Gray'}
+        TCP-1332: {name: 'FS-20400, Tan'}
+        TCP-1333: {name: 'FS-33303, Sand'}
+        TCP-1334: {name: 'FS-34031, U.S. Helo Drab'}
+        TCP-1335: {name: 'FS-37178, Aluminum, F1 Mirage', metallic: true}
+        TCP-1336: {name: 'FS-37200, Gun Metal, F1 Mirage', metallic: true}
+        TCP-1337: {name: 'FS-34093, Medium Field Green'}
+        TCP-1338: {name: 'FS-33711, U.S. Marine Corps Sand'}
+        TCP-1339: {name: 'FS-37925, White'}
+        TCP-1340: {name: 'FS-26132, Dark Gray'}
+        TCP-1341: {name: 'FS-26270, Medium Gray'}
+        TCP-1342: {name: 'FS-26373, Light Gray'}
+        TCP-1343: {name: 'FS-16440, Light Gull Gray'}
+        TCP-1344: {name: 'FS-36373, Light Gray'}
+        TCP-1345: {name: Rot 23}
+        TCP-1346: {name: Dunkelbraun 61}
+        TCP-1347: {name: Grün 62}
+        TCP-1348: {name: Hellgrau 63}
+        TCP-1349: {name: Dunkelblau 24}
+        TCP-1350: {name: Hairyokushoku (Gray Green)}
+        TCP-1351: {name: Hairanshoku (Gray-Indigo)}
+        TCP-1352: {name: Ohryuko Nana Go Shoku (Olive Brown)}
+        TCP-1353: {name: Midori Iro (Green)}
+        TCP-1354: {name: Noh Ryoku Shoku (Deep Green)}
+        TCP-1355: {name: Ao Midori Iro (Blue-Green)}
+        TCP-1356: {name: Ki Midori Iro (Yellow-Green)}
+        TCP-1357: {name: Karekusa Iro (Dry Grass)}
+        TCP-1358: {name: Cha Kasshoku (Tea Color)}
+        TCP-1359: {name: An Kasshoku (Dark Brown)}
+        TCP-1360: {name: Tsuchi Iro (Earth Color)}
+        TCP-1361: {name: 'Trainer Yellow, 14'}
+        TCP-1362: {name: Hai-iro J3 (Gray)}
+        TCP-1363: {name: Ameiro (Amber-Gray)}
+        TCP-1364: {name: 'Deep Green Black, D1'}
+        TCP-1365: {name: 'Green Black, D2'}
+        TCP-1366: {name: 'Trainer Yellow, C1'}
+        TCP-1367: {name: 'Blue-Black, Q1'}
+        TCP-1368: {name: 'Gray-Green, M1'}
+        TCP-1369: {name: 'Brown, H2'}
+        TCP-1370: {name: 'Red-Brown, A3'}
+        TCP-1371: {name: Aotake (Metallic Blue-Green), metallic: true}
+        TCP-1372: {name: 'Sumitomo, 37/N0 (Dark Brown)'}
+        TCP-1373: {name: 'Hinomaru, 10/B3 (Red)'}
+        TCP-1388: {name: 'FS-17178, Aircraft Aluminum', metallic: true}
+    # "Armor, Uniforms, Soft Skins, etc. TCP-1400 to TCP-1599 Series"
+    - set: Military - Armaments
+      url: https://trucolorpaint.com/military-armaments/
+      volumeMl: 30
+      container: bottle
+      paints:
+        TCP-1400: {name: 'Olive Drab #1, 1944-1945, All Theaters'}
+        TCP-1401: {name: 'Olive Drab #2, 1939-1941, All Theaters'}
+        TCP-1402: {name: 'Olive Drab #3, 1942-1944, All Theaters'}
+        TCP-1403: {name: 'FS-34079, MERDC Forest Green'}
+        TCP-1404: {name: 'FS-30118, MERDC Field Drab'}
+        TCP-1405: {name: 'FS-30277, MERDC Sand'}
+        TCP-1406: {name: 'FS-37078, MERDC Black'}
+        TCP-1407: {name: 'FS-34102, MERDC Dark Green'}
+        TCP-1408: {name: 'FS-30257, MERDC Earth Yellow'}
+        TCP-1409: {name: 'FS-30117, MERDC Earth Red'}
+        TCP-1410: {name: 'FS-34094, NATO Green'}
+        TCP-1411: {name: 'FS-30051, NATO Military Brown'}
+        TCP-1412: {name: 'FS-37030, NATO Black'}
+        TCP-1413: {name: 'FS-33531, Operation Iraqi Freedom (OIF) Desert Sand'}
+        TCP-1414: {name: 'FS-33446, Tan, Camouflage'}
+        TCP-1415: {name: 'FS-24533, Seafoam Green, Interior'}
+        TCP-1416: {name: 'Gun Metal Gray, Rifles and Howitzers', metallic: true}
+        TCP-1417: {name: Matte Earth}
+        TCP-1418: {name: 'FS-30371, Buff'}
+        TCP-1419: {name: 'FS-30266, Desert Yellow'}
+        TCP-1420: {name: 'FS-33448, Desert Dark Yellow'}
+        TCP-1421: {name: 'FS-33445, Deck Tan, Tops Armored Personnel Carriers'}
+        TCP-1422: {name: 'FS-34052, U.S. Marine Corps Green'}
+        TCP-1423: {name: 'Olive Drab #4, 1950-1956, Army Only, Korean War'}
+        TCP-1424: {name: 'FS-34084, Deep Green Camouflage, 1989-2007 Non-Combat Vehicles'}
+        TCP-1425: {name: 'FS-34088, Dark Green, Modern MP'}
+        TCP-1426: {name: 'FS-30279, Desert Sand'}
+        TCP-1427: {name: 'FS-37038, MERDC Black'}
+        TCP-1428: {name: 'FS-37875, MERDC Insignia White'}
+        TCP-1429: {name: 'FS-34151, MERDC Interior Green'}
+        TCP-1430: {name: 'FS-34102, MERDC Medium Green'}
+        TCP-1431: {name: 'FS-33070, Modern Olive Drab, 1968-1983'}
+        TCP-1436: {name: 'IDF Olive Drab Green, 1948'}
+        TCP-1437: {name: 'IDF Sand, 1959-1980'}
+        TCP-1438: {name: 'IDF Sand Gray, 1981-1990'}
+        TCP-1439: {name: IDF Modern Armor}
+        TCP-1440: {name: IDF Light Green}
+        TCP-1441: {name: IDF Medium Green}
+        TCP-1442: {name: IDF Dark Green}
+        TCP-1445: {name: RAL 7021 Dunkelgrau}
+        TCP-1446: {name: 'RAL 7028 Dunkelgelb #1'}
+        TCP-1447: {name: 'RAL 7028 Dunkelgelb #2'}
+        TCP-1448: {name: 'RAL 7028 Dunkelgelb #3'}
+        TCP-1449: {name: 'RAL 7028 Dunkelgelb #4'}
+        TCP-1450: {name: RAL 7008 Gray Green}
+        TCP-1451: {name: RAL 6003 Olive Green}
+        TCP-1452: {name: 'RAL 8017 Rotbraun #1'}
+        TCP-1453: {name: 'RAL 8017 Rotbraun #2'}
+        TCP-1454: {name: RAL 3049 Red Oxide Primer}
+        TCP-1455: {name: RAL 8000 Yellow Brown}
+        TCP-1456: {name: RAL 7027 Sand}
+        TCP-1457: {name: RAL 7017 Green-Brown}
+        TCP-1458: {name: Dark Brown}
+        TCP-1460: {name: Worn Canvas 306 (Portland Stone)}
+        TCP-1461: {name: Crusader Sand 363 (Light Stone)}
+        TCP-1462: {name: Tommy Gun 345 (Silver-Grey), metallic: false}
+        TCP-1463: {name: Grenadier Green 349 (Slate)}
+    # "WORLD WAR I EQUIPMENT: artillery, armor and details; all colors in this series have a matte finish"
+    - set: Military - World War I Equipment
+      url: https://trucolorpaint.com/military-armaments/
+      volumeMl: 30
+      container: bottle
+      paints:
+        TCP-1500: {name: Light Grey, finish: Matte}
+        TCP-1501: {name: Dark Green, finish: Matte}
+        TCP-1502: {name: Light Green, finish: Matte}
+        TCP-1503: {name: Medium Brown, finish: Matte}
+        TCP-1504: {name: Yellow-Brown, finish: Matte}
+        TCP-1505: {name: Dark Grey, finish: Matte}
+        TCP-1506: {name: Natural Wood, finish: Matte}
+        TCP-1507: {name: Khaki Green, finish: Matte}
+        TCP-1508: {name: Somme Red Mud, finish: Matte}
+        TCP-1509: {name: Champagne Off-White Mud, finish: Matte}
+        TCP-1510: {name: Field Grey, finish: Matte}
+        TCP-1511: {name: Bright Yellow (Hellgelbe), finish: Matte}
+        TCP-1512: {name: Sand, finish: Matte}
+        TCP-1513: {name: Red-Brown, finish: Matte}
+        TCP-1514: {name: Bright Blue (Hellblau), finish: Matte}
+        TCP-1515: {name: Rust, finish: Matte}
+        TCP-1516: {name: Dark Brown, finish: Matte}
+        TCP-1517: {name: Warm Sand Yellow, finish: Matte}
+        TCP-1518: {name: French Blue, finish: Matte}
+        TCP-1519: {name: Light Blue-Grey, finish: Matte}
+        TCP-1520: {name: Forest Green, finish: Matte}
+        TCP-1521: {name: Dark Earth, finish: Matte}
+        TCP-1522: {name: Pale Green, finish: Matte}
+        TCP-1523: {name: Deck Tan, finish: Matte}
+        TCP-1524: {name: Buff, finish: Matte}
+        TCP-1525: {name: Dark Iron, finish: Matte}
+        TCP-1526: {name: Reddish-Brown, finish: Matte}
+        TCP-1527: {name: Ochre Brown, finish: Matte}
+        TCP-1528: {name: Clay Brown, finish: Matte}
+        TCP-1529: {name: Dull Green, finish: Matte}
+        TCP-1530: {name: Steel, finish: Matte, metallic: true}
+        TCP-1531: {name: Brass, finish: Matte, metallic: true}
+        TCP-1532: {name: Gunmetal, finish: Matte, metallic: true}
+        TCP-1533: {name: Black, finish: Matte}
+    # "Specialty Paints for 3D Printed and Cast Resin Parts and Models"
+    - set: Specialty Paints for 3D Printed and Cast Resin Parts
+      url: https://trucolorpaint.com/specialty/
+      volumeMl: 30
+      container: bottle
+      paints:
+        TCP-5001: {name: 3D Medium Red}
+        TCP-5003: {name: 3D Medium Orange}
+        TCP-5005: {name: 3D Medium Yellow}
+        TCP-5008: {name: 3D Medium Green}
+        TCP-5011: {name: 3D Medium Blue}
+        TCP-5014: {name: 3D Medium Purple}
+        TCP-5016: {name: 3D White}
+        TCP-5017: {name: 3D Black}
+        TCP-5019: {name: 3D Medium Gray}
+        TCP-5022: {name: 3D Medium Sand}
+        TCP-5026: {name: 3D Medium Brown}
+        TCP-5029: {name: 3D Red-Orange}
+        TCP-5032: {name: 3D Natural Wood}
+        TCP-5037: {name: 3D Aluminum, metallic: true}
+        TCP-9005: {name: White}
+        TCP-9007: {name: Dark Primer}
+        TCP-9010: {name: Black}
+        TCP-9025: {name: Union Pacific Harbor Mist Gray}
+        TCP-9026: {name: Union Pacific Armour Yellow}
+        TCP-9067: {name: Burlington Northern Cascade Green}
+        TCP-9084: {name: Container Blue}
+        TCP-9093: {name: Oxide Brown}
+        TCP-9256: {name: Light Gray Primer}
+        TCP-9289: {name: CSX Yn3 Blue}
+        TCP-9290: {name: CSX Yn3 Yellow}
+        TCP-9299: {name: 'Kansas City Southern "Southern Belle" Red'}
+        TCP-9300: {name: 'Kansas City Southern "Southern Belle" Yellow'}
+        TCP-9360: {name: Metra Commuter North Blue}
+        TCP-9373: {name: BNSF Intermodal Brown}
+        TCP-9394: {name: Progress Rail Yellow}
+        TCP-9395: {name: Clear Primer}
+    # "What the page 'Spray Cans' lists as still in stock"
+    - set: Spray Cans
+      url: https://trucolorpaint.com/spray-cans/
+      container: spray
+      paints:
+        TCP-4003: {name: Gloss White, finish: Gloss}
+        TCP-4009: {name: Gloss Rust, finish: Gloss}
+        TCP-4011: {name: Dark Primer}
+        TCP-4012: {name: Oxide Brown}
+        TCP-4015: {name: Gloss Dark Blue, finish: Gloss}
+        TCP-4016: {name: Matte Aged Rust, finish: Matte}
+        TCP-4019: {name: Matte Earth, finish: Matte}
+        TCP-4023: {name: Matte Roof Brown, finish: Matte}
+        TCP-4025: {name: Burnt Iron, metallic: false}
+        TCP-4027: {name: Matte Mud, finish: Matte}
+        TCP-4028: {name: Gloss Dark Red, finish: Gloss}
+        TCP-4029: {name: Gloss Light Blue, finish: Gloss}
+        TCP-4033: {name: Matte Rust, finish: Matte}
+        TCP-4034: {name: Matte Steel, finish: Matte, metallic: true}
+        TCP-4036: {name: Gloss Off-White, finish: Gloss}
+        TCP-4037: {name: Matte Sand, finish: Matte}
+        TCP-4041: {name: Gloss Medium Green, finish: Gloss}
+        TCP-4042: {name: Gloss Dark Green, finish: Gloss}
+        TCP-4043: {name: Gloss Bright Yellow, finish: Gloss}
+    # "On the chart of the spray cans, and no longer on the page, which lists 'all the spray can colors still in stock'"
+    - set: Spray Cans
+      url: https://trucolorpaint.com/spray-cans/
+      container: spray
+      status: discontinued
+      paints:
+        TCP-4000: {name: Black}
+        TCP-4001: {name: High Gloss Clear, finish: Gloss}
+        TCP-4002: {name: Flat Finish, finish: Matte}
+        TCP-4004: {name: Matte Rail Brown, finish: Matte}
+        TCP-4005: {name: Matte Railroad Tie Brown, finish: Matte}
+        TCP-4006: {name: Matte Concrete, finish: Matte}
+        TCP-4007: {name: Matte Dark Red Brick, finish: Matte}
+        TCP-4008: {name: Boxcar Brown}
+        TCP-4010: {name: Light Primer}
+        TCP-4013: {name: Weathered Black}
+        TCP-4014: {name: Dust}
+        TCP-4017: {name: Pullman Green}
+        TCP-4018: {name: Reefer Yellow}
+        TCP-4020: {name: Boxcar Red}
+        TCP-4021: {name: Engine Black}
+        TCP-4022: {name: Matte Dark Rust, finish: Matte}
+        TCP-4024: {name: Antifouling Red}
+        TCP-4026: {name: Grime}
+        TCP-4030: {name: 'Olive Drab #3'}
+        TCP-4031: {name: 'FS-36270, Modern Haze Gray'}
+        TCP-4032: {name: Interior Green}
+        TCP-4035: {name: Gloss Aluminum, finish: Gloss, metallic: true}
+        TCP-4038: {name: Matte Aged Rust, finish: Matte}
+        TCP-4039: {name: Zinc Chromate}
+        TCP-4040: {name: Matte Black, finish: Matte}
+        TCP-4044: {name: Gloss Fire Engine Red, finish: Gloss}
+        TCP-4045: {name: 'Navy Gray #5, 1939'}

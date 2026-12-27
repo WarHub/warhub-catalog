@@ -1,0 +1,19 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+name: Alclad II
+maker: alclad
+ranges:
+  Regular: {type: Metallic, volumeMl: 30, container: bottle}
+  High Shine: {type: Metallic, container: bottle}
+  Transparent: {type: Transparent, container: bottle}
+  Prismatic/Holomatic: {type: Colorshift, volumeMl: 30, container: bottle}
+  # Clear tints for the colours that heat gives a metal.
+  Hot Metal: {type: Transparent, container: bottle}
+  Aqua Klears: {type: Varnish, role: varnish, container: bottle}
+  Primers/Misc: {type: Primer, role: primer, container: bottle}
+  # Enamels that the maker has sprayed over the Bright Silver Candy Base.
+  Candy: {type: Transparent, container: bottle}
+names:
+- {type: Technical, role: cleaner, name: '^Airbrush Cleaner$'}
+- {role: varnish, finish: Gloss, range: Primers/Misc, name: '^Clear Base$'}
+harvest:
+  isOnlySource: true

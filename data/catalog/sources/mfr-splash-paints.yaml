@@ -1,0 +1,37 @@
+id: mfr-splash-paints
+kind: manufacturer
+makes: [splash-paints]
+# Feeds the PAINT catalog: `warhub paints` reads these rows. Without this line `warhub products` would
+# publish every paint a second time, as a product.
+catalog: paints
+strategy: sitemap-sd-paints
+baseUrl: https://www.splash-paints.com
+scope:
+  manufacturer: Splash Paints
+  sitemaps:
+    - https://www.splash-paints.com/store-products-sitemap.xml
+  # The end of the address is all that numbers a page. One that begins with pre-order is as old as the page: the paint
+  # is sold.
+  productUrl: '/product-page/(?<id>[^/]+)$'
+  # The shelves stand in the data from which the page is drawn, once for the product it shows.
+  shelves: '(?<="categories":\[[^\]]*)"name":"([^"]*)"'
+politeness:
+  rps: 0.4
+  # A page has 1.5 MB.
+  timeoutSeconds: 60
+contract:
+  # 536 on 2026-12-27.
+  minCount: 455
+  maxDropPct: 20
+  requiredFieldRates:
+    name: 1.0
+    sku: 0.9
+crossoverToProducts:
+  reason: >
+    Boxes of several paints. The shop has no shelf for them, so their numbers and names say it. Measured 2026-12-27 on
+    all rows.
+  category: paint-set
+  withoutCode: true
+  anyOf:
+    - codeMatches: '^(SP-142|SP-UC-VVD|SPC-SET|IG1008|UGN2026|Military Color Set)$'
+    - nameMatches: '^(Engine Color Set|GTD AMG PACKAGE)$'

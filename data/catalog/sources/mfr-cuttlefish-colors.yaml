@@ -1,0 +1,37 @@
+id: mfr-cuttlefish-colors
+kind: manufacturer
+# Feeds the PAINT catalog: `warhub paints` reads these rows. Without this line `warhub products` would
+# publish every paint a second time, as a product.
+catalog: paints
+strategy: shopify-paints
+baseUrl: https://cuttlefishcolors.com
+scope:
+  currency: usd
+  # The rest of the shop is printed miniatures.
+  vendors: [Cephalopod Studios]
+  includeTypes: [Paint]
+  # The boxes and the mediums are told by their shelves. The ranges are tags.
+  collections: [boxed-sets, mediums]
+  storeWide: true
+  # "Base (100% opaque): Demon Polyp Pink, Inappropriate Plum" on most boxes, "Genie Gold — brilliant base gold" on two.
+  contents: names
+  contentsCode: '(?:^(?:Base|Sketch|Glaze) \([^)\n]*\): |(?<=^(?:Base|Sketch|Glaze) \([^)\n]*\): .*), )([^,(\n]+?)(?= \(|,|$)|^([^—:(\n]{3,40}) — [a-z]'
+  # Neither of the two pages looked at on 2026-12-27 has a barcode, and no product has a number.
+  skipDetails: true
+politeness:
+  rps: 0.4
+contract:
+  # 85% of the 165 rows of the first run (2026-12-27).
+  minCount: 140
+  maxDropPct: 30
+  requiredFieldRates:
+    name: 1.0
+crossoverToProducts:
+  reason: >
+    The shop keeps its seventeen boxes of six paints on one shelf. The box of all 144 paints and three mediums stands
+    outside it (read 2026-12-27).
+  category: paint-set
+  withoutCode: true
+  anyOf:
+    - hintContainsAny: {collections: [boxed-sets]}
+    - nameMatches: 'Full Set of Cuttlefish Colors'

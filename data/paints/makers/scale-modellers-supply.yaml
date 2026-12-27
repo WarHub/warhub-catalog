@@ -1,0 +1,75 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+name: The Scale Modellers Supply
+maker: scale-modellers-supply
+boxesOf: [scale-modellers-supply]
+ranges:
+  Premium: {type: Standard, volumeMl: 30, container: bottle}
+  Auto Colour: {type: Standard, volumeMl: 30, container: bottle}
+  Mecha Colour: {type: Standard, finish: Gloss, volumeMl: 30, container: bottle}
+  Wildlife Colour: {type: Standard, finish: Gloss, volumeMl: 30, container: bottle}
+  Tramway: {type: Standard, volumeMl: 30, container: bottle}
+  Rust: {type: Standard, volumeMl: 30, container: bottle}
+  Metallic: {type: Metallic, volumeMl: 30, container: bottle}
+  Pearl: {type: Metallic, volumeMl: 30, container: bottle}
+  Crystal: {type: Metallic, volumeMl: 30, container: bottle}
+  Colour Shift: {type: Colorshift, volumeMl: 30, container: bottle}
+  Colour Shift Extreme: {type: Colorshift, volumeMl: 30, container: bottle}
+  Holoshift: {type: Colorshift, volumeMl: 30, container: bottle}
+  Event Limited Edition: {type: Metallic, volumeMl: 30, container: bottle}
+  HyperChrome: {type: Metallic, volumeMl: 30, container: bottle}
+  Effects: {type: Technical, volumeMl: 30, container: bottle}
+  Wash: {type: Wash, volumeMl: 30, container: bottle}
+  Primer: {type: Primer, role: primer, volumeMl: 50, container: bottle}
+  Thinners & Additives: {type: Technical, role: medium, container: bottle}
+names:
+- {type: Transparent, range: Premium, name: '^Clear (?!Gloss)'}
+- {role: varnish, range: Premium, name: '^(Clear Gloss|Flat Clear|Super Clear)\b'}
+- {role: varnish, range: HyperChrome, name: '^Chrome Sealer$'}
+- {type: Colorshift, range: Event Limited Edition, code: '^SMSLTD0[78]$'} # the label: "Colour Shift Extreme"
+# The finish that the label prints: gloss, semi gloss, flat or metallic. The shop's text does not say it.
+- finish: Gloss
+  range: Premium
+  code: >-
+    ^PL(0[1-9]|1[1-9]|2[0-9]|30|37|4[0189]|5[0-36-9]|6[12356]|7[0-2]|8[89]|9[03]|11[12]|14[78]|166|17[03-5]|19[6-9]|20[0-9]|21[0-7]|22[23])$
+- {finish: Satin, range: Premium, code: '^PL(116|15[46]|163|178)$'}
+- {finish: Matte, range: Premium, code: '^PL([1-9][0-9]|1[0-9]{2}|2[0-2][0-9]|230)$'}
+- {finish: Metallic, range: Auto Colour, code: '^PA(0[1-389]|1[06]|2[058]|3[2579]|4[0189]|5[0-4])$'}
+- {finish: Gloss, range: Auto Colour, code: '^PA([0-4][0-9])$'}
+- {finish: Gloss, range: Effects, code: '^EFF0[45]$'}
+- {type: Metallic, finish: Metallic, range: Effects, code: '^EFF06$'}
+- {finish: Matte, range: Effects, code: '^EFF07$'}
+harvest:
+  isOnlySource: true
+  shop:
+    source: mfr-scale-modellers-supply
+    # The colours that a paint shifts through, the kind of engine and what an additive is are no part of its name.
+    titles: >-
+      (?:Colour Shift(?: Extreme| Chameleon)?|Holoshift) (?<name>[^(]+?) \(.+\) \d+ml|HYPERCHROME
+      \((?<name>[^)]+)\) \d+ml|Event Limited Edition Colours:
+      (?<name>.+)|(?:(?:Premium|Auto Colour|Mecha Colour|Wildlife Colour|Pearl|Metallic|Crystal|Wash|Primer|Effects)
+      )?(?<name>.+?) \d+ml(?: \(.+\)| - .*Additive)?
+    capitals: true
+  ranges:
+  - {set: Premium, codes: 'PL\d+'}
+  - {set: Auto Colour, codes: 'PA\d+'}
+  - {set: Mecha Colour, codes: 'MC\d+'}
+  - {set: Wildlife Colour, codes: 'WC\d+'}
+  - {set: Metallic, codes: 'PMT\d+'}
+  - {set: Pearl, codes: 'PRL\d+'}
+  - {set: Crystal, codes: 'CR\d+'}
+  - {set: Colour Shift Extreme, codes: 'CN\d+', titles: '^Colour Shift Extreme '}
+  - {set: Colour Shift, codes: 'CN\d+'}
+  - {set: Holoshift, codes: 'HS\d+'}
+  - {set: Event Limited Edition, codes: 'SMSLTD\d+'}
+  - {set: HyperChrome, codes: 'CHM\d+'}
+  - {set: Effects, codes: 'EFF\d+'}
+  - {set: Wash, codes: 'PLW\d+'}
+  - {set: Primer, codes: 'PLP\d+'}
+  - {set: Thinners & Additives, codes: 'PLT\d+|LVR\d+|FLX\d+|2KPARTB'}
+  paints:
+    2KPARTB: {name: Ultra Clear Coat Part B (Hardener)} # as the set of both parts prints it
+    EFF01: {name: Glow in the Dark}
+    PL90: {name: Dark Blue Grey (Modern Russian)} # as the others are written
+    PRL23: {name: Mother of Pearl}
+  words: [AN, BSC, CARC, HK, IJN, NZ, PN, PRU, RAAF, RAF, SAC, SCC, US, UV, VR, ZI, ZO]
+  misspelt: {ADMIRALITY: Admiralty, MKII: MkII, NOBELS: 'Nobel''s', O'RANGER: O'Ranger}

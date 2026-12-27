@@ -1,0 +1,30 @@
+id: mfr-daler-rowney
+kind: manufacturer
+makes: [daler-rowney]
+# Feeds the PAINT catalog: `warhub paints` reads these rows. Without this line `warhub products` would
+# publish every paint a second time, as a product.
+catalog: paints
+strategy: woo-paints
+baseUrl: https://daler-rowney.com
+scope:
+  manufacturer: Daler-Rowney
+  # The site sells nothing and has no prices. The shelf has other inks and markers too.
+  categories: [inks]
+  names: 'FW (Pearlescent )?Acrylic Ink( [A-Z][a-z]+ Set)?'
+  # A set has its number and barcode in the names of its pictures alone: "D160329007_FW_5011386126135_FRONT.jpg".
+  pictures: '(?<sku>D[0-9]{9})_FW_(?:(?<ean>[0-9]{8}|[0-9]{13})_)?'
+politeness:
+  rps: 0.4
+contract:
+  # 67 inks and 6 sets on 2026-12-27.
+  minCount: 62
+  maxDropPct: 20
+  requiredFieldRates:
+    name: 1.0
+    sku: 0.9
+crossoverToProducts:
+  reason: >
+    A set's title ends with that word, and no ink's does.
+  category: paint-set
+  anyOf:
+    - nameMatches: ' Set$'

@@ -1,0 +1,80 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+name: Createx Colors
+maker: createx
+boxesOf: [createx]
+# The series of its catalogue. "Dries semi-gloss" and "dry to a matte finish" are its technical data sheets' words.
+# 1, 2 and 4 fl. oz. are 30, 60 and 120 ml.
+ranges:
+  Wicked Transparent: {type: Transparent, volumeMl: 60, container: bottle, finish: Satin}
+  Wicked Opaque: {type: Air, volumeMl: 60, container: bottle}
+  Wicked Fluorescent: {type: Transparent, volumeMl: 60, container: bottle, finish: Satin}
+  Wicked Detail: {type: Transparent, volumeMl: 60, container: bottle, finish: Matte}
+  Wicked Pearl & Metallic: {type: Metallic, volumeMl: 60, container: bottle}
+  Wicked Pearl-Flake: {type: Metallic, volumeMl: 60, container: bottle}
+  Wicked Flair: {type: Colorshift, volumeMl: 60, container: bottle}
+  Airbrush Transparent: {type: Transparent, volumeMl: 60, container: bottle, finish: Satin}
+  Airbrush Opaque: {type: Air, volumeMl: 60, container: bottle, finish: Satin}
+  Airbrush Fluorescent: {type: Transparent, volumeMl: 60, container: bottle, finish: Satin}
+  Airbrush Pearlized: {type: Metallic, volumeMl: 60, container: bottle}
+  Airbrush Iridescent: {type: Metallic, volumeMl: 60, container: bottle}
+  Illustration Colors: {type: Transparent, volumeMl: 30, container: bottle, finish: Matte}
+  Illustration Opaque: {type: Air, volumeMl: 30, container: bottle, finish: Matte}
+  Bloodline: {type: Transparent, volumeMl: 30, container: bottle, finish: Matte}
+  Lifeline: {type: Transparent, volumeMl: 30, container: bottle, finish: Matte}
+  candy2o: {type: Transparent, volumeMl: 60, container: bottle}
+  AutoBorne Sealer: {type: Primer, role: primer, volumeMl: 120, container: bottle}
+  Clears: {type: Varnish, role: varnish, volumeMl: 60, container: bottle}
+  Reducers & Additives: {type: Technical, role: medium, volumeMl: 60, container: bottle}
+names:
+- {finish: Gloss, range: Wicked Opaque, name: '^High Gloss '}
+- {finish: Matte, range: Wicked Opaque, name: '^Opaque (Super )?Flat '}
+- {finish: Satin, range: Wicked Opaque}
+# What a series is thinned or stretched with stands on its shelf.
+- {type: Primer, role: primer, range: AutoBorne Sealer}
+- {role: medium, name: '^(Transparent|Opaque) Base$'}
+- {role: colour, name: '^Transparent Medium Gray$'}
+- {role: cleaner, range: Reducers & Additives, name: '^(Airbrush Cleaner|Restorer)$'}
+harvest:
+  isOnlySource: true
+  shop:
+    source: mfr-createx
+    # What stands before the number is the line, and so do some words behind it. "Transparent", "Fluorescent",
+    # "Detail" and "Flair" are parts of the names, as its catalogue prints them.
+    titles: >-
+      (?:(?:Wicked Colors|Createx Airbrush Col?ors|Createx Illustration Colors|Candy2o|AutoBorne Sealer)\s+[–-]\s*)?(?<code>W\d{3}|\d{4})\s+(?:Createx\s+)?(?:(?:Illustration|Lifeline|Bloodline|Sealer|Wicked)\s+)?(?<name>.+)
+  ranges:
+  - {set: Wicked Fluorescent, codes: 'W0(19|2\d)|W11[89]|W21\d'}
+  - {set: Wicked Detail, codes: 'W0([56]\d|7[0-6])'}
+  - {set: Wicked Opaque, codes: 'W0(1[78]|[389]\d)|W1\d\d'}
+  - {set: Wicked Transparent, codes: 'W0\d\d'}
+  - {set: Wicked Pearl & Metallic, codes: 'W3\d\d'}
+  - {set: Wicked Flair, codes: 'W45\d'}
+  - {set: Wicked Pearl-Flake, codes: 'W4\d\d'}
+  - {set: Airbrush Transparent, codes: '51\d\d|5601'}
+  - {set: Airbrush Opaque, codes: '52\d\d|5602'}
+  - {set: Airbrush Pearlized, codes: '53\d\d'}
+  - {set: Airbrush Fluorescent, codes: '54\d\d'}
+  - {set: Airbrush Iridescent, codes: '55\d\d'}
+  - {set: Lifeline, codes: '50(1[6-9]|2\d|30)'}
+  - {set: Bloodline, codes: '50(3[5-9]|4\d)'}
+  - {set: Reducers & Additives, codes: '40(04|08|1\d|2\d|30|40)|5092|5607|5618'}
+  - {set: Illustration Opaque, codes: '50(6[89]|7\d)|564\d'}
+  - {set: Illustration Colors, codes: '50\d\d'}
+  - {set: candy2o, codes: '46\d\d'}
+  - {set: AutoBorne Sealer, codes: '60\d\d'}
+  - {set: Clears, codes: '405\d|560[34]|562\d'}
+  paints:
+    # Three thinners have one name, and the maker tells them apart by the number.
+    '4011': {name: 4011 Reducer}
+    '4013': {name: 4013 Reducer}
+    '4021': {name: 4021 Reducer}
+    '5039': {name: Blood Red} # "Bloodline Red" in the shop, and in every list of the maker's what the bottle says
+    '5092': {name: Flexible Adhesion Promoter, volumeMl: 30}
+    '5607': {name: Retarder}
+    # Sold from 1 oz., and from 4 oz.
+    W357: {volumeMl: 30}
+    W358: {volumeMl: 30}
+    '4008': {volumeMl: 120}
+    '6001': {volumeMl: 60}
+    '6002': {volumeMl: 60}
+    '6013': {volumeMl: 60}

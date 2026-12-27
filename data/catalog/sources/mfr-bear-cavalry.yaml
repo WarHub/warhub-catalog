@@ -1,0 +1,47 @@
+id: mfr-bear-cavalry
+kind: manufacturer
+# Feeds the PAINT catalog: `warhub paints` reads these rows. Without this line `warhub products` would
+# publish every paint a second time, as a product.
+catalog: paints
+strategy: shopify-paints
+baseUrl: https://bearcavalrypaints.com
+# SQ5219782 and the like are given by the shop's software. The maker's codes (BC01003 on a label of 2024) are on no page.
+skuIsListingId: true
+scope:
+  currency: usd
+  manufacturer: Bear Cavalry Paints
+  # Most products have no type. What is left out is clothing, the gift card, the shops' rack and the mascot's figure.
+  includeTitles: '^(?!.*(?:[Ss]hirt|Hoodie|Gift Card|Rack Structure|Mech Bear))'
+  # All acrylics are one product, and so are the technical paints and the muds. The budget counts each of their variants, so
+  # that a first reading needs `--budget 100`.
+  variants: true
+  # A box names its paints, a line each.
+  contents: names
+  contentsNot: '^(?:learn more|due to|usually|normally|a portion|\*|\$)|ammo box|our original|all 4 muds|streak and grime|by lyla mev'
+politeness:
+  rps: 0.4
+contract:
+  # 85% of the 67 rows of the first run (2026-12-27).
+  minCount: 56
+  maxDropPct: 30
+  requiredFieldRates:
+    name: 1.0
+# Six boxes stood in the shop twice in December 2026, the second time at the price of a sale. The other key is a bundle of
+# three bottles that are sold singly.
+excludeKeys:
+  - elemental-essence
+  - chroma-color-cartridge
+  - chroma-color-cartridge-cool-fantasy
+  - chroma-color-cartridge-grim-dark
+  - chroma-alchemy-lyla-mev-signature-set
+  - trench-crusade
+  - mudrustgrime
+crossoverToProducts:
+  reason: >
+    The shop files only some of its boxes under "Paint Set", so the others go by name (read 2026-12-27: five boxes of eight
+    paints, two of the whole range, one with muds, pigments and bases).
+  category: paint-set
+  withoutCode: true
+  anyOf:
+    - hintEquals: {productType: Paint Set}
+    - nameMatches: '^(elemental essence|solar forge|abyssal spectrum|battle worn|cavalry crate)$|\bset$'

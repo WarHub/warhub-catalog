@@ -1,0 +1,23 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+name: Sunin7
+maker: sunin7
+ranges:
+  Basic Color: {type: Standard, container: jar}
+  Gundam Model Color: {type: Standard, container: jar}
+  Military: {type: Standard}
+  Special: {type: Standard}
+  Clear: {type: Transparent}
+  Fluorescent: {type: Standard}
+  Pearl: {type: Metallic}
+  Luminous: {type: Standard}
+  SP: {type: Standard}
+  Waterbased Spray: {type: Standard}
+  Waterbased Brush: {type: Technical, role: medium, container: dropper}
+  Thinners: {type: Technical, role: medium}
+names:
+- {role: varnish, type: Varnish, code: '^(W?00[78]|030|W018)$'}
+- {role: medium, type: Technical, code: '^W?006$'}
+- {role: cleaner, type: Technical, code: '^(TH-04s|WT-031)$'}
+- {role: medium, type: Technical, code: '^WT-'}
+harvest:
+  isOnlySource: true

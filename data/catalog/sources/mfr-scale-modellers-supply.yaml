@@ -1,0 +1,53 @@
+id: mfr-scale-modellers-supply
+kind: manufacturer
+makes: [scale-modellers-supply]
+# Feeds the PAINT catalog: `warhub paints` reads these rows. Without this line `warhub products` would
+# publish every paint a second time, as a product.
+catalog: paints
+strategy: shopify-paints
+baseUrl: https://www.scalemodeller.com.au
+scope:
+  # Australian dollars (/cart.js), which no price field is for.
+  currency: ~
+  # The shop also sells Monocure's resin putty.
+  vendors: [The Scale Modellers Supply]
+  # Every number but those of decals, a book, a medal and the masks for one kit. A paint of a new range has
+  # letters of its own, and is still read.
+  includeCodes: '(?!MD-|SMSBK|MEDAL|TNM).+'
+  # Its event colours are one product with nine colours.
+  variants: true
+  sizes: true
+  # A set names its paints, a line each: "PL125 German Red Brown", "TW01 - W Tram Green".
+  contents: codes
+  contentsCode: '^(PL\d{2,3}|PMT\d\d|CHM\d\d|TW\d\d)\b'
+politeness:
+  # The barcode is only on a page of each product, and after a few pages at 0.4 the shop answers 429.
+  rps: 0.1
+contract:
+  # 85 % of 426 paints, 32 sets and 40 tools and markers on 2026-12-27.
+  minCount: 423
+  maxDropPct: 20
+  requiredFieldRates:
+    name: 1.0
+    sku: 1.0
+crossoverToProducts:
+  reason: >
+    The maker's number says what a row is: SET and TWSET a box, MRK a marker, BSET brushes, DA an airbrush, CMT
+    glue, and the letters below a tool. Every other row is a paint. SET06, a clear coat of two parts with its
+    thinner, is a box as well. Measured 2026-12-27 on all rows.
+  category: paint-set
+  anyOf:
+    - codeMatches: '^(TW)?SET\d+[a-z]?$'
+    - codeMatches: '^(BSET|DA)\d+$'
+      category: hobby-auxiliary
+      role: applicator
+    # A marker is filed as every maker's is: a product that is paint.
+    - codeMatches: '^MRK\d+$'
+      category: paint
+      role: colour
+    - codeMatches: '^CMT\d+$'
+      category: hobby-auxiliary
+      role: build
+    - codeMatches: '^(DAA|DAP|ACC|BTL|CS|KNF|MASK|NPR|SND|STP)\d+$'
+      category: hobby-auxiliary
+      role: tool

@@ -1,0 +1,261 @@
+# Hand-made from the maker's own site as the web archive holds it: the paints of Sunin7 (星影模型漆) that its pages name
+# with a code. The site does not answer any more, and nothing says that the paints were withdrawn, so all of them are
+# suspected-discontinued.
+#
+# Read by `warhub paints`. `nameZh` is what the page prints. `name` is the maker's English where it prints one:
+# - on the colour chart of 2017: all of Basic Color, and W001 to W020, which have the same Chinese names;
+# - on a label: UG01, UG03 to UG05 and the WUG paints of the same Chinese names, WT-011, WT-031, TH-04s and X189.
+# All other names are translations, and so are the names of the ranges Clear, Fluorescent, Pearl, Special, Military,
+# Luminous and Thinners.
+#
+# The chart prints Netural for Neutral. It prints 011=J62, 012=J33 and 221=J40: the number of the same colour among the
+# military ones. The 34 before the names of SC03 and SC06 is 3/4, how flat they are. 海牛 and 大魔 are what players call
+# the Hi-Nu Gundam and the Dom.
+#
+# Left out: the larger bottles of one liquid (WT-012 to 014 beside WT-011, and so on); 081, whose name a picture covers;
+# TH-100s, a paint stripper; C1+H1, a paint and its hardener under one name; "02", whose code is cut; the paints of the
+# limited series and the primers of 2016, which have no code of their own. The archive has the first page alone of the
+# military paints (9 of 36), the clear (9 of 10) and the basic ones, which the chart has whole.
+sunin7:
+  source: sunin7-lists
+  lists:
+    - title: 星影模型漆色表, SUNIN7 COLOR LIST, Basic Color (4 November 2017)
+      url: https://web.archive.org/web/20190218134009/http://sunin7.com/index.php?a=shows&catid=12&id=1&wap=
+      read: '2026-12-27'
+    - title: 星影2016年暑期新产品, the new products of summer 2016
+      url: https://web.archive.org/web/20180816062330/http://sunin7.com/index.php?a=shows&catid=7&id=2
+      read: '2026-12-27'
+    - title: The product pages of March 2016
+      url: https://web.archive.org/web/20160326220515/http://sunin7.com/index.asp
+      read: '2026-12-27'
+  ranges:
+    - set: Basic Color
+      url: https://web.archive.org/web/20190218134009/http://sunin7.com/index.php?a=shows&catid=12&id=1&wap=
+      status: suspected-discontinued
+      paints:
+        '001': {name: Pure White, nameZh: 亮光白, finish: Gloss}
+        '002': {name: Pure Black, nameZh: 亮光黑, finish: Gloss}
+        '003': {name: Red, nameZh: 亮光红, finish: Gloss}
+        '004': {name: Blue, nameZh: 亮光蓝, finish: Gloss}
+        '005': {name: Yellow, nameZh: 亮光黄, finish: Gloss}
+        '006': {name: Flat Additive, nameZh: 消光添加剂, finish: Matte}
+        '007': {name: Clear, nameZh: 光油, finish: Gloss}
+        '008': {name: Flat Clear, nameZh: 透明消光, finish: Matte}
+        '011': {name: Flat White, nameZh: 消光白, finish: Matte}
+        '012': {name: Flat Black, nameZh: 消光黑, finish: Matte}
+        '013': {name: Bottle Green, nameZh: 亮光深绿, finish: Gloss}
+        '014': {name: Natural Brown, nameZh: 亮光红褐, finish: Gloss}
+        '015': {name: Pure Orange, nameZh: 亮光橙, finish: Gloss}
+        '016': {name: Pink, nameZh: 亮光粉红, finish: Gloss}
+        '017': {name: Violet, nameZh: 亮光深紫, finish: Gloss}
+        '018': {name: Light Green, nameZh: 亮光浅绿, finish: Gloss}
+        '019': {name: Lavender, nameZh: 亮光浅紫, finish: Gloss}
+        '021': {name: Semi Gloss White, nameZh: 半光白, finish: Satin}
+        '022': {name: Semi Gloss Black, nameZh: 半光黑, finish: Satin}
+        '023': {name: Scarlet, nameZh: 亮光猩红, finish: Gloss}
+        '024': {name: Cobalt Blue, nameZh: 亮光钴蓝, finish: Gloss}
+        '025': {name: Orange Yellow, nameZh: 亮光橙黄, finish: Gloss}
+        '030': {name: Semi Gloss Clear, nameZh: 半光泽透明, finish: Satin}
+        '031': {name: Ultimate White, nameZh: 超级白, finish: Gloss}
+        '032': {name: Ultimate Black, nameZh: 超级黑, finish: Gloss}
+        '033': {name: Primary Color Cyan, nameZh: 光泽纯色蓝, finish: Gloss}
+        '034': {name: Primary Color Magenta, nameZh: 光泽赤紫, finish: Gloss}
+        '035': {name: Primary Color Yellow, nameZh: 光泽纯色黄, finish: Gloss}
+        '036': {name: Primary Color Green, nameZh: 光泽纯色绿, finish: Gloss}
+        '037': {name: Primary Color Violet, nameZh: 光泽纯紫罗兰, finish: Gloss}
+        '051': {name: Flesh, nameZh: 肌肤色, finish: Gloss}
+        '052': {name: Notes Flesh White, nameZh: 肌肤色, finish: Gloss}
+        '053': {name: Notes Flesh Pink, nameZh: 肌肤色, finish: Gloss}
+        '054': {name: Notes Flesh Orange, nameZh: 肌肤色, finish: Gloss}
+        '061': {name: Midnight Blue Glossy Sea Blue, nameZh: 午夜蓝, finish: Gloss}
+        '062': {name: Medium Blue Intermediate Blue, nameZh: 中蓝色, finish: Gloss}
+        '063': {name: Blue Grey New, nameZh: 蓝灰, finish: Gloss}
+        '071': {name: Neutral Grey I, nameZh: 中间灰色, finish: Gloss}
+        '072': {name: Neutral Grey II, nameZh: 中间灰色, finish: Gloss}
+        '073': {name: Neutral Grey III, nameZh: 中间灰色, finish: Gloss}
+        '074': {name: Neutral Grey IV, nameZh: 中间灰色, finish: Gloss}
+        '075': {name: Neutral Grey V, nameZh: 中间灰色, finish: Gloss}
+        '221': {name: German Gray, nameZh: 德国灰, finish: Matte}
+        '222': {name: Oxide Red, nameZh: 战车防锈红}
+        '223': {name: Interior Color, nameZh: 战车车内色}
+        BS001: {name: Clear Pink, nameZh: 亮光桃红, finish: Gloss}
+        CG-21: {name: Semi Gloss Pink, nameZh: 半光粉红色, finish: Satin}
+        CG-22: {name: Semi Gloss Red, nameZh: 半光暗红色, finish: Satin}
+        CG-100: {name: Semi Gloss Grey, nameZh: 半光浅灰色, finish: Satin}
+        CG-102: {name: Extra Dark Grey, nameZh: 半光浅灰色, finish: Satin}
+    # The bottles stand in the pictures of this page.
+    - set: Gundam Model Color
+      url: https://web.archive.org/web/20190218050939/http://sunin7.com/index.php?a=shows&catid=3&id=5&wap=
+      status: suspected-discontinued
+      volumeMl: 15
+      paints:
+        UG01: {name: MS White, nameZh: 联邦白, finish: Satin}
+        UG03: {name: MS Yellow, nameZh: 联邦黄, finish: Satin}
+        UG04: {name: MS Red, nameZh: 联邦红, finish: Satin}
+        UG05: {name: U.N.T's MS Gray, nameZh: 金属灰, metallic: true, finish: Metallic}
+    # The pages of W014 and W015 say 20 ml, and so does the label of WT-011.
+    - set: Waterbased Spray
+      url: https://web.archive.org/web/20180816062330/http://sunin7.com/index.php?a=shows&catid=7&id=2
+      status: suspected-discontinued
+      volumeMl: 20
+      paints:
+        W001: {name: Pure White, nameZh: 亮光白, finish: Gloss}
+        W002: {name: Pure Black, nameZh: 亮光黑, finish: Gloss}
+        W003: {name: Red, nameZh: 亮光红, finish: Gloss}
+        W004: {name: Blue, nameZh: 亮光蓝, finish: Gloss}
+        W005: {name: Yellow, nameZh: 亮光黄, finish: Gloss}
+        W006: {name: Flat Additive, nameZh: 消光添加剂, finish: Matte}
+        W007: {name: Clear, nameZh: 透明光油, finish: Gloss}
+        W008: {name: Flat Clear, nameZh: 透明消光, finish: Matte}
+        W009: {name: Semi Gloss White, nameZh: 半光白, finish: Satin}
+        W010: {name: Semi Gloss Black, nameZh: 半光黑, finish: Satin}
+        W011: {name: Flat White, nameZh: 消光白, finish: Matte}
+        W012: {name: Flat Black, nameZh: 消光黑, finish: Matte}
+        W013: {name: Bottle Green, nameZh: 亮光深绿, finish: Gloss}
+        W014: {name: Light Green, nameZh: 亮光浅绿, finish: Gloss}
+        W015: {name: Pink, nameZh: 亮光粉红, finish: Gloss}
+        W016: {name: Violet, nameZh: 亮光深紫, finish: Gloss}
+        W017: {name: Lavender, nameZh: 亮光浅紫, finish: Gloss}
+        W018: {name: Semi Gloss Clear, nameZh: 半光泽透明, finish: Satin}
+        W019: {name: Flesh, nameZh: 肌肤色}
+        W020: {name: Neutral Grey, nameZh: 中灰色}
+        WT-011: {name: Airbrush Thinner, nameZh: 喷涂稀释液, container: dropper}
+    - set: Waterbased Spray
+      url: https://web.archive.org/web/20180816062330/http://sunin7.com/index.php?a=shows&catid=7&id=2
+      status: suspected-discontinued
+      paints:
+        W101: {name: Metallic Silver, nameZh: 金属银, metallic: true}
+        W102: {name: Champagne Gold, nameZh: 香槟金, metallic: true}
+        W103: {name: Gunmetal, nameZh: 枪铁色, metallic: true}
+        W104: {name: Starlight Silver, nameZh: 星光银, metallic: true}
+        W105: {name: Starlight Gold, nameZh: 星光金, metallic: true}
+        W106: {name: Rich Gold, nameZh: 土豪金, metallic: true}
+        WUG01: {name: MS White, nameZh: 联邦白}
+        WUG02: {name: MS Blue, nameZh: 联邦蓝}
+        WUG03: {name: MS Yellow, nameZh: 联邦黄}
+        WUG04: {name: MS Red, nameZh: 联邦红}
+        WUG05: {name: U.N.T's MS Gray, nameZh: 金属灰, metallic: true}
+        WUG06: {name: Zaku Green, nameZh: 扎古绿}
+        WUG07: {name: Zaku Dark Green, nameZh: 扎古深绿}
+        WUG08: {name: Dom Purple, nameZh: 大魔紫}
+        WUG09: {name: Zeon Gray, nameZh: 吉翁灰}
+        WUG10: {name: Char Red, nameZh: 夏亚红}
+        WUG11: {name: Char Dark Red, nameZh: 夏亚深红}
+        WUG12: {name: Sazabi Red, nameZh: 沙扎比红}
+        WUG13: {name: AEUG Blue, nameZh: 奥古蓝}
+        WUG14: {name: Hi-Nu Blue, nameZh: 海牛蓝}
+        WUG15: {name: Phantom Gray, nameZh: 幻影灰}
+        WUG16: {name: Titans Blue 1, nameZh: 泰坦斯蓝1}
+        WUG17: {name: Titans Blue 2, nameZh: 泰坦斯蓝2}
+        WS-011: {name: White Primer, nameZh: 白色补土}
+        WS-021: {name: Grey Primer, nameZh: 灰色补土}
+        WS-031: {name: Black Primer, nameZh: 黑色补土}
+        WT-021: {name: Metallic Paint Thinner, nameZh: 金属漆稀释液, metallic: false}
+        WT-031: {name: Airbrush Cleaner, nameZh: 洗笔液}
+        WT-041: {name: Flow Improver, nameZh: 流动改进液}
+    - set: Waterbased Brush
+      url: https://web.archive.org/web/20190218101356/http://sunin7.com/index.php?a=shows&catid=10&id=6
+      status: suspected-discontinued
+      volumeMl: 20
+      paints:
+        X189: {name: Matte Medium, nameZh: 哑光混合剂, finish: Matte}
+    # The lacquers of the list of 2016.
+    - set: Luminous
+      url: https://web.archive.org/web/20180816062330/http://sunin7.com/index.php?a=shows&catid=7&id=2
+      status: suspected-discontinued
+      paints:
+        N01: {name: Night Yellow Green, nameZh: 黑夜黄绿}
+        N02: {name: Night Blue Green, nameZh: 黑夜蓝绿}
+        N03: {name: Night Blue, nameZh: 黑夜蓝}
+    - set: Clear
+      url: https://web.archive.org/web/20180816062330/http://sunin7.com/index.php?a=shows&catid=7&id=2
+      status: suspected-discontinued
+      paints:
+        '082': {name: Clear Rich Gold, nameZh: 透明土豪金}
+        '083': {name: Clear Dream Purple, nameZh: 透明梦幻紫}
+        '084': {name: Clear Bright Purple Red, nameZh: 透明艳紫红}
+    - set: Military
+      url: https://web.archive.org/web/20180816062330/http://sunin7.com/index.php?a=shows&catid=7&id=2
+      status: suspected-discontinued
+      paints:
+        T001: {name: Desert Yellow, nameZh: 沙漠黄色}
+        T002: {name: Pine Needle Green, nameZh: 松叶绿色}
+        T003: {name: Blackish Green, nameZh: 墨绿色}
+        T004: {name: RAL 6031}
+        T005: {name: RAL 8027}
+        T006: {name: RAL 9021}
+    - set: Special
+      url: https://web.archive.org/web/20180816062330/http://sunin7.com/index.php?a=shows&catid=7&id=2
+      status: suspected-discontinued
+      paints:
+        S100: {name: Electroplated Purple Red, nameZh: 电镀紫红, type: Metallic}
+    # From here on the pages of March 2016. The names stand in the addresses of their pictures.
+    - set: Clear
+      url: https://web.archive.org/web/20160326222225/http://sunin7.com/list.asp?cid=17&tp=esun-div
+      status: suspected-discontinued
+      paints:
+        '041': {name: Clear Red, nameZh: 透明红}
+        041A: {name: Super Clear Red, nameZh: 超级透明红}
+        '042': {name: Clear Orange, nameZh: 透明橙}
+        '043': {name: Clear Black, nameZh: 透明黑}
+        '044': {name: Clear Blue, nameZh: 透明蓝}
+        '045': {name: Clear Yellow, nameZh: 透明黄}
+        '046': {name: Clear Brown, nameZh: 透明棕}
+        '047': {name: Clear Purple, nameZh: 透明紫}
+        '048': {name: Clear Green, nameZh: 透明绿}
+    - set: Fluorescent
+      url: https://web.archive.org/web/20160327035939/http://sunin7.com/list.asp?cid=16&tp=esun-div
+      status: suspected-discontinued
+      paints:
+        '101': {name: Fluorescent Clear Blue, nameZh: 莹光透明蓝}
+        '102': {name: Fluorescent Pink, nameZh: 萤光粉红}
+        '103': {name: Fluorescent Red, nameZh: 萤光红}
+        '104': {name: Fluorescent Green, nameZh: 荧光绿}
+        '105': {name: Fluorescent Yellow, nameZh: 莹光黄}
+        '106': {name: Fluorescent Orange, nameZh: 萤光橙}
+        '107': {name: Fluorescent Yellow Green, nameZh: 荧光黄绿}
+    - set: Pearl
+      url: https://web.archive.org/web/20160326220623/http://sunin7.com/list.asp?cid=18&tp=esun-div
+      status: suspected-discontinued
+      paints:
+        P001: {name: White Pearl, nameZh: 白珍珠}
+        P002: {name: Black Pearl, nameZh: 黑珍珠}
+        P003: {name: Blue Pearl, nameZh: 蓝珍珠}
+    - set: Special
+      url: https://web.archive.org/web/20160326221816/http://sunin7.com/list.asp?cid=15&tp=esun-div
+      status: suspected-discontinued
+      paints:
+        B1: {name: Chameleon, nameZh: 变色龙, type: Colorshift}
+        S10: {name: Starry Sky Cold Gold, nameZh: 星空冷金, type: Metallic}
+        S20: {name: Starry Sky Night Blue, nameZh: 星空夜蓝}
+        S30: {name: Starry Sky Deep Purple, nameZh: 星空沉紫}
+        S40: {name: Starry Sky Purple Red, nameZh: 星空紫红}
+        S50: {name: Stainless Steel Mirror, nameZh: 不锈钢镜面, type: Metallic}
+        S60: {name: Stainless Steel Mirror, nameZh: 不锈钢镜面, type: Metallic}
+        S70: {name: Scattered Rainbow, nameZh: 散虹}
+    - set: Military
+      url: https://web.archive.org/web/20160326215348/http://sunin7.com/list.asp?cid=4&tp=esun-div
+      status: suspected-discontinued
+      paints:
+        J-31: {name: Warship Dark Grey (US Navy), nameZh: 半光军舰暗灰（美海军舰色）, finish: Satin}
+        J-32: {name: Warship Dark Grey (Yokosuka Naval Arsenal), nameZh: 半光军舰暗灰（横须贺海军工厂色）, finish: Satin}
+        J-51: {name: Flesh, nameZh: 半光肌肤色, finish: Satin}
+        J-73: {name: Aircraft Grey, nameZh: 光泽飞机灰（美海军机色）, finish: Gloss}
+        J-305: {name: Grey FS36118, nameZh: 半光灰色FS36118（美空军迷彩色）, finish: Satin}
+        J-332: {name: Light Aircraft Grey, nameZh: 半光浅飞机灰（英空军迷彩色）, finish: Satin}
+        SC03: {name: Maizuru Naval Arsenal Colour, nameZh: 34 消光舞鹤海军工厂标准色, finish: Matte}
+        SC06: {name: Linoleum Deck Colour, nameZh: 34 消光防滑油毯色（重巡洋舰甲板色）, finish: Matte}
+    - set: SP
+      url: https://web.archive.org/web/20160326223835/http://sunin7.com/list.asp?cid=20&tp=esun-div
+      status: suspected-discontinued
+      volumeMl: 30
+      paints:
+        SP05: {name: New World Ocean Blue, nameZh: 新世界海洋蓝}
+        SP06: {name: New World Clear Ocean Blue, nameZh: 新世界透明海洋蓝}
+    - set: Thinners
+      url: https://web.archive.org/web/20160326221802/http://sunin7.com/list.asp?cid=22&tp=esun-div
+      status: suspected-discontinued
+      paints:
+        TH-01s: {name: Universal Thinner, nameZh: 通用稀释剂}
+        TH-04s: {name: Airbrush Cleaner, nameZh: 洗笔液 工具清洗剂, volumeMl: 250}
+        TH-09M: {name: Metallic Thinner, nameZh: 金属稀释剂, volumeMl: 500, metallic: false}

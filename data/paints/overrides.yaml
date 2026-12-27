@@ -297,6 +297,17 @@ additions:
       ean: '8435646515830'
       source: mfr-greenstuffworld
 
+  splash-paints:
+    # Paints that the maker sells only in a box, by the pages of the boxes, which give them no code: SP-142 Harlequin,
+    # the GTD AMG Package and UGN2026.
+    - {name: Tornado Red, set: Automotive, soldSeparately: false, volumeMl: 30}
+    - {name: Ginster Yellow, set: Automotive, soldSeparately: false, volumeMl: 30}
+    - {name: Pistachio Green, set: Automotive, soldSeparately: false, volumeMl: 30}
+    - {name: Chagall Blue, set: Automotive, soldSeparately: false, volumeMl: 30}
+    - {name: GTD AMG Purple, set: Automotive, soldSeparately: false}
+    - {name: GTD AMG Magenta, set: Automotive, soldSeparately: false}
+    - {name: GTD AMG Orange, set: Automotive, soldSeparately: false}
+    - {name: Apricot, set: Mecha, soldSeparately: false, status: discontinued}
   # The bottles Vallejo's shop does not list. Goblin Gaming and Radaddel do, by Vallejo's own code and
   # barcode, and the shop's text on every primer confirms the 60 ml size. 26.232 is 'Sandy Paste Hail
   # Caesar' to Goblin Gaming; Grim Dice, Mierce Miniatures and Squadron give it Vallejo's name, Grey Sand.
@@ -520,6 +531,10 @@ aliases:
     'Air|FS 36251 Aggressor Grey|AK2142|#75807C': 'Air|FS 36251 Agressor Grey|AK2142|#75807C'
     'Figures|Grey Green / Field Grey Lights -68-|AK3143|#787A53': 'Figures|Grey Green / Filed Grey Lights -68-|AK3143|#787A53'
     'Air (3rd Gen)|Radome & Wheel Hub Green|AK11919|#2C652E': 'Air (3rd Gen)|Radome &amp; Wheel Hub Green|AK11919|#2C652E'
+    # Named otherwise by AK's own pages; see the section of this brand below.
+    'Air|FS 36320 Dark Ghost Grey|AK2058|#757E7B': 'Air|FS 36320 Dark Ghost Green|AK2058|#757E7B'
+    'Figures|Black Grey / Black Uniform Shadow|AK3006|#2B2321': 'Figures|Black Grey / Bla Uniform|AK3006|#2B2321'
+    'Figures|Intermediate Green|AK3058|#648C45': 'Figures|Intermediate Grey|AK3058|#648C45'
     # Marked `colourless: true` in this brand's section below, which takes the stand-in hex away.
     Auxiliary (3rd Gen)|Crackle Medium|AK11236|: Auxiliary (3rd Gen)|Crackle Medium|AK11236|#ACACAC
     Auxiliary (3rd Gen)|Glaze Medium|AK11233|: Auxiliary (3rd Gen)|Glaze Medium|AK11233|#D5D5D5
@@ -1953,6 +1968,32 @@ citadel-colour:
     isDiscontinued: true
   Waywatcher Green|Glaze:
     isDiscontinued: true
+kaleido:
+  # What the rectangles on the maker's pictures show of its white paints. The reader takes them for the picture's white.
+  White|Primary Colors:
+    hex: '#FFFFFF'
+  Off White|Primary Colors:
+    hex: '#F7F1EA'
+  Cool White|Mecha Colors:
+    hex: '#F1F6FB'
+  Armor White|Mecha Colors:
+    hex: '#F2F2F2'
+  Primer White|Primers:
+    hex: '#F2F2F2'
+daler-rowney:
+  # The site states these in the names of its pictures ("D160029701_FW_50761937_FRONT.jpg"), but shows three of the
+  # paints without their number, and keeps the fourth's picture out of its page (2026-12-27).
+  Gold Imit|FW Acrylic Ink:
+    ean: '50761937'
+  Fluorescent Blue|FW Acrylic Ink:
+    ean: '50859658'
+  Hot Mama Red|FW Pearlescent Acrylic Ink:
+    ean: '50788828'
+  Sun-up Blue|FW Pearlescent Acrylic Ink:
+    ean: '50788712'
+  # The chart draws a frame round a white chip on white paper, which the chart reader takes for paper.
+  White|FW Acrylic Ink:
+    hex: '#FFFFFF'
 # --- Green Stuff World dipping inks: which pot the bare record is (2026-08-06) ------------------
 # `Papyrus Dip` was archived with the barcode, price and photo of the shop's 60 ml pot, and only its
 # size said 17. So it is the 60 ml pot, and the 17 ml one is an addition at the top of this file.
@@ -2368,6 +2409,15 @@ ak-interactive:
     name: 'Grey Green / Field Grey Lights -68-'
   'Radome &amp; Wheel Hub Green|Air (3rd Gen)':
     name: 'Radome & Wheel Hub Green'
+  # Three that the upstream list names otherwise than AK did. AK's pages of 2019 are in the archive (read 2026-12-27):
+  # ak-interactive.com/product/fs-36320-dark-ghost-grey, /ak3006-black-grey-black-uniform-shadow and
+  # /ak3058-intermediate-green, whose colour here is a green too.
+  'FS 36320 Dark Ghost Green|Air':
+    name: 'FS 36320 Dark Ghost Grey'
+  'Black Grey / Bla Uniform|Figures':
+    name: 'Black Grey / Black Uniform Shadow'
+  'Intermediate Grey|Figures':
+    name: 'Intermediate Green'
   # --- colourless utility products (2026-08-13) ---
   Crackle Medium|Auxiliary (3rd Gen):
     colourless: true   # cleared #ACACAC
@@ -3353,6 +3403,17 @@ secret-weapon-miniatures:
   Fixer|Weathering Pigments:
     colourless: true
 
+splash-paints:
+  # The shop marks the box of these eight as discontinued, and lists each of them for nothing and out of stock (2026-12-27).
+  'Feddy Off White 1|Itsagunpla': {isDiscontinued: true}
+  'Feddy Off White 2|Itsagunpla': {isDiscontinued: true}
+  'Feddy Off White 3|Itsagunpla': {isDiscontinued: true}
+  'Feddy Grey 1|Itsagunpla': {isDiscontinued: true}
+  'Feddy Grey 2|Itsagunpla': {isDiscontinued: true}
+  'Fazz Grey|Itsagunpla': {isDiscontinued: true}
+  'Nu Accent Grey|Itsagunpla': {isDiscontinued: true}
+  'Frame Grey|Itsagunpla': {isDiscontinued: true}
+
 tamiya:
   # --- colourless utility products (2026-08-13) ---
   Acrylic thinner|Acrylics Mini Gloss:
@@ -3879,3 +3940,87 @@ vallejo:
     hex: '#764D32'
   Tinny Tin|Game Color:
     hex: '#542E18'
+colourcoats:
+  # The titles have no code. The page of the red says C12, and CT125 is the article number of the bottle of 125 ml.
+  Matt Red|General Colours:
+    productCode: C12
+  Thinners|Thinners:
+    productCode: CT125
+  # The square of the maker's brochure of 2022. The shop has the picture of another green, and `swatches` cannot read the square.
+  Vert Moyen (Medium Green)|Armée de l'Air:
+    hex: '#5D5C51'
+amsterdam:
+  # The colour in which the page of the ink draws each name (2026-12-27). It agrees with the photograph of the bottle, but for
+  # Ultramarine Violet, which is drawn nearly black and left out.
+  Yellow Ochre|Acrylic Ink: {hex: '#C49720'}
+  Raw Sienna|Acrylic Ink: {hex: '#8E5C38'}
+  Naples Yellow Red Light|Acrylic Ink: {hex: '#F5E1CE'}
+  Burnt Umber|Acrylic Ink: {hex: '#513B30'}
+  Burnt Sienna|Acrylic Ink: {hex: '#892220'}
+  Ultramarine|Acrylic Ink: {hex: '#344290'}
+  King's Blue|Acrylic Ink: {hex: '#4E88A6'}
+  Turquoise Blue|Acrylic Ink: {hex: '#00AEDB'}
+  Sky Blue Light|Acrylic Ink: {hex: '#BDDDEF'}
+  Greyish Blue|Acrylic Ink: {hex: '#7B8CB8'}
+  Brilliant Blue|Acrylic Ink: {hex: '#0083AF'}
+  Phthalo Blue|Acrylic Ink: {hex: '#1362AA'}
+  Primary Cyan|Acrylic Ink: {hex: '#0077C0'}
+  Oxide Black|Acrylic Ink: {hex: '#242C21'}
+  Copper|Acrylic Ink: {hex: '#C05F4B'}
+  Bronze|Acrylic Ink: {hex: '#B1785B'}
+  Pearl Blue|Acrylic Ink: {hex: '#E6FFFF'}
+  Titanium White|Acrylic Ink: {hex: '#FFFFFF'}
+  Naples Yellow Deep|Acrylic Ink: {hex: '#F5D769'}
+  Reflex Yellow|Acrylic Ink: {hex: '#FFFF01'}
+  Reflex Orange|Acrylic Ink: {hex: '#FF6700'}
+  Azo Yellow Lemon|Acrylic Ink: {hex: '#F7EB54'}
+  Azo Yellow Deep|Acrylic Ink: {hex: '#E3A413'}
+  Primary Yellow|Acrylic Ink: {hex: '#FFED00'}
+  Azo Orange|Acrylic Ink: {hex: '#FF6600'}
+  Vermilion|Acrylic Ink: {hex: '#C63314'}
+  Pyrrole Red|Acrylic Ink: {hex: '#BC0615'}
+  Carmine|Acrylic Ink: {hex: '#9C1E32'}
+  Light Rose|Acrylic Ink: {hex: '#E3C4DD'}
+  Quinacridone Rose|Acrylic Ink: {hex: '#A31A4C'}
+  Primary Magenta|Acrylic Ink: {hex: '#B7024F'}
+  Reflex Rose|Acrylic Ink: {hex: '#FE019A'}
+  Quinacridone Rose Light|Acrylic Ink: {hex: '#D785B2'}
+  Naphthol Red Deep|Acrylic Ink: {hex: '#BD3534'}
+  Permanent Red Violet Light|Acrylic Ink: {hex: '#A52679'}
+  Emerald Green|Acrylic Ink: {hex: '#199561'}
+  Yellowish Green|Acrylic Ink: {hex: '#9DB334'}
+  Permanent Green Light|Acrylic Ink: {hex: '#448E42'}
+  Permanent Green Deep|Acrylic Ink: {hex: '#2D6A43'}
+  Olive Green Light|Acrylic Ink: {hex: '#AFAE20'}
+  Olive Green Deep|Acrylic Ink: {hex: '#45562D'}
+  Turquoise Green|Acrylic Ink: {hex: '#44A6A5'}
+  Reflex Green|Acrylic Ink: {hex: '#39FF14'}
+  Neutral Grey|Acrylic Ink: {hex: '#7F8385'}
+  Warm Grey|Acrylic Ink: {hex: '#B2AB9C'}
+  Silver|Acrylic Ink: {hex: '#8A8D80'}
+  Light Gold|Acrylic Ink: {hex: '#CBB766'}
+  Deep Gold|Acrylic Ink: {hex: '#C68657'}
+  Pewter|Acrylic Ink: {hex: '#ABAA99'}
+  Pearl White|Acrylic Ink: {hex: '#F1EEEE'}
+  Pearl Yellow|Acrylic Ink: {hex: '#F2F2CE'}
+  Pearl Red|Acrylic Ink: {hex: '#FFF2FF'}
+  Pearl Violet|Acrylic Ink: {hex: '#F2E6FF'}
+  Pearl Green|Acrylic Ink: {hex: '#CEF2DA'}
+  Graphite|Acrylic Ink: {hex: '#4D4D4F'}
+scale-modellers-supply:
+  # The label: "clear etch primer for metals".
+  Etch Primer|Primer:
+    colourless: true
+createx:
+  Transparent Sealer|AutoBorne Sealer:
+    colourless: true
+  # Read as the others are (swatch-sources.yaml), from W056_3625f325-c2b4-46f3-8246-d9c5064fc11c.jpg and W082_1.jpg:
+  # the shop's pictures of these two are not called by the number alone.
+  Detail Red Violet|Wicked Detail:
+    hex: '#32003A'
+  Opaque Pyrrole Orange|Wicked Opaque:
+    hex: '#D76700'
+badger:
+  # Its chart leaves the square white, which the reader takes for the paper.
+  Super White|RC Air Standard Colors:
+    hex: '#FFFFFF'

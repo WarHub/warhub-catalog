@@ -1,0 +1,90 @@
+# The FW inks of Daler-Rowney's catalogue of 2026. A bottle holds 29.5 ml, and 15 colours are sold in 180 ml too. The
+# chart prints the last three digits of a paint's article, and at the foot the others: "D 160 029 ***".
+#
+# Read by `warhub paints`.
+daler-rowney:
+  source: daler-rowney-catalogue
+  lists:
+    - title: Colour chart FW Acrylic Ink, catalogue 2026
+      url: https://daler-rowney.com/wp-content/uploads/2018/01/Daler-Rowney-Catalogue-2026-Colour-Chart-FW-Acrylic-Ink.pdf
+      pages: 40-41
+      read: '2026-12-27'
+  ranges:
+    # The last twelve are the "Metallic", "Fluorescent" and "Shimmering Colours" of this ink.
+    - set: FW Acrylic Ink
+      url: https://daler-rowney.com/product/fw-acrylic-ink/
+      volumeMl: 30
+      container: dropper
+      paints:
+        D160029651: {name: Lemon Yellow}
+        D160029675: {name: Process Yellow}
+        D160029607: {name: Brilliant Yellow}
+        D160029643: {name: Indian Yellow}
+        D160029687: {name: Flame Orange}
+        D160029567: {name: Scarlet}
+        D160029517: {name: Flame Red}
+        D160029513: {name: Crimson}
+        D160029412: {name: Process Magenta}
+        D160029454: {name: Velvet Violet}
+        D160029437: {name: Purple Lake}
+        D160029119: {name: Rowney Blue}
+        D160029134: {name: Prussian Blue Hue}
+        D160029127: {name: Indigo}
+        D160029120: {name: Process Cyan}
+        D160029145: {name: Turquoise}
+        D160029151: {name: Marine Blue}
+        D160029375: {name: Sap Green}
+        D160029363: {name: Olive Green}
+        D160029326: {name: Dark Green}
+        D160029335: {name: Emerald Green}
+        D160029348: {name: Light Green}
+        D160029578: {name: Peach Pink}
+        D160029663: {name: Yellow Ochre}
+        D160029667: {name: Raw Sienna}
+        D160029554: {name: Red Earth}
+        D160029222: {name: Antelope Brown}
+        D160029223: {name: Burnt Umber}
+        D160029251: {name: Sepia}
+        D160029053: {name: Cool Grey}
+        D160029065: {name: "Payne's Grey"}
+        D160029028: {name: Black}
+        D160029011: {name: White}
+        D160029702: {name: Silver Imit, metallic: true}
+        D160029701: {name: Gold Imit, metallic: true}
+        D160029681: {name: Fluorescent Yellow}
+        D160029653: {name: Fluorescent Orange}
+        D160029544: {name: Fluorescent Red}
+        D160029538: {name: Fluorescent Pink}
+        D160029100: {name: Fluorescent Blue}
+        D160029349: {name: Fluorescent Green}
+        D160029709: {name: Shimmering Gold, metallic: true}
+        D160029713: {name: Shimmering Red, metallic: true}
+        D160029711: {name: Shimmering Blue, metallic: true}
+        D160029714: {name: Shimmering Green, metallic: true}
+    - set: FW Pearlescent Acrylic Ink
+      url: https://daler-rowney.com/product/fw-pearlescent-acrylic-ink/
+      volumeMl: 30
+      container: dropper
+      paints:
+        D603201113: {name: Hot Cool Yellow}
+        D603201117: {name: Mazuma Gold}
+        D603201110: {name: Bell Bronze}
+        D603201126: {name: Autumn Gold}
+        D603201111: {name: Birdwing Copper}
+        D603201121: {name: Sun Orange}
+        D603201123: {name: Volcano Red}
+        D603201114: {name: Hot Mama Red}
+        D603201118: {name: Platinum Pink}
+        D603201120: {name: Sundown Magenta}
+        D603201116: {name: Moon Violet}
+        D603201127: {name: Dutch Blue}
+        D603201130: {name: Sky Blue}
+        D603201122: {name: Sun-up Blue}
+        D603201112: {name: Galactic Blue}
+        D603201124: {name: Waterfall Green}
+        D603201128: {name: Genesis Green}
+        D603201129: {name: Silver Moss}
+        D603201115: {name: Macaw Green}
+        D603201119: {name: Silver Pearl}
+        D603201125: {name: White Pearl}
+        D603201032: {name: Black}

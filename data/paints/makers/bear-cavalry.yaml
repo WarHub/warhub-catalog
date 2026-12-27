@@ -1,0 +1,28 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+name: Bear Cavalry Paints
+maker: bear-cavalry-paints
+boxesOf: [bear-cavalry-paints]
+ranges:
+  Acrylic Paint: {type: Standard, volumeMl: 20, container: dropper}
+  # Sold only in the box of this name.
+  Chroma Alchemy: {type: Standard, volumeMl: 20, container: dropper}
+  # "Comes in a 2 oz jar, ready to spread."
+  Mud Texture Paint: {type: Technical, role: texture, volumeMl: 59, container: jar}
+  Technical Paints: {type: Technical, volumeMl: 20, container: dropper}
+  Weathering: {type: Shade, typeIsFixed: true, volumeMl: 20, container: dropper}
+harvest:
+  isOnlySource: true
+  shop:
+    source: mfr-bear-cavalry
+    titles: '(?:(?<range>Acrylic paint|Technical paints|Mud texture paint)[^:]*: )?(?<name>.+)'
+  ranges:
+  # Iron Man is a grey and Gold Dust Woman a yellow, on the maker's colour page. The label of the coffee, the box that holds it
+  # and that page have the shorter name.
+  - set: Acrylic Paint
+    shelves: [Acrylic paint]
+    metallic: false
+    names: {your universe's ultimate cup of coffee: Ultimate Cup of Coffee}
+  - {set: Technical Paints, shelves: [Technical paints]}
+  - {set: Mud Texture Paint, shelves: [Mud texture paint]}
+  # "Black shade for weathering miniatures", "Purple, brown shade"
+  - {set: Weathering, titles: '^(black fire|whispers in the dark)$'}

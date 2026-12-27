@@ -79,6 +79,18 @@ colour-forge:
       rps: 0.3
       collections: [the-colour-forge-spray-paints]
 
+daler-rowney:
+  # The maker's site states the barcodes of a few inks only, in the names of its pictures.
+  stores:
+    # Its MPN is the maker's article, and it fills the barcode of 8 digits with zeros. It has 22 of the inks.
+    - id: rapidonline
+      platform: pages
+      baseUrl: https://www.rapidonline.com
+      # robots.txt (read 2026-12-27) keeps bots out of its checkout, its accounts and its filters only.
+      rps: 0.4
+      listings: [/daler-rowney-fw-artists-acrylic-ink-29-5ml-568874]
+      productLink: 'href="(/daler-rowney-fw-artists-acrylic-ink-29-5ml-[a-z-]+-[0-9]{2}-[0-9]{4})'
+
 ammo-mig:
   # The maker's shop refuses this bot. The store's article is a shelf number and the maker's code
   # (`3210257` is A.MIG-0257), or for ATOM the code itself (`AMMO-ATOM-20055`).

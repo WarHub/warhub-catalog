@@ -1,0 +1,38 @@
+id: mfr-gravity-colors
+kind: manufacturer
+makes: [gravity-colors]
+# Feeds the PAINT catalog: `warhub paints` reads these rows. Without this line `warhub products` would
+# publish every paint a second time, as a product.
+catalog: paints
+strategy: woo-paints
+# The maker has two shops. The robots.txt of www.gravitycolors.com refuses every robot, so that one is never
+# read. This one has a robots.txt of its own, which allows its products and its Store API.
+baseUrl: https://gravity-colors.com
+scope:
+  manufacturer: Gravity Colors
+  # Model Car Paints, Clear coats, Primers, Detailing, Interiors and Box Sets; and Nissan, which holds one paint
+  # that stands on no shelf of paints. The decals, kits, wheels and airbrushes of the shop are other makers'.
+  categories: ['169', '34', '104', '49', '139', '187', '215']
+politeness:
+  rps: 0.2
+  timeoutSeconds: 60
+contract:
+  # 1,062 on 2026-12-27: 1,008 colours, 36 sets for interiors and what goes with them.
+  minCount: 900
+  maxDropPct: 20
+  requiredFieldRates:
+    name: 1.0
+    sku: 1.0
+crossoverToProducts:
+  reason: >
+    The maker's number says what a row is: F a "Focus Paint Set", three bottles that make one leather, carpet or
+    fabric, GC-308 to GC-313 what polishes a model, and GC-2217 two basecoats with the nylon mesh for carbon fibre. A
+    colour that takes two or three bottles is no set: it has one number and one name, and its bottles are not sold
+    singly. Measured 2026-12-27 on all rows.
+  category: paint-set
+  anyOf:
+    - codeMatches: '^F-\d+$'
+    - codeMatches: '^GC-2217$'
+    - codeMatches: '^GC-3(08|09|1[0-3])$'
+      category: hobby-auxiliary
+      role: tool

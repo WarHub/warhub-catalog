@@ -1,0 +1,69 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+#
+# The ranges are the maker's shelves, as the first letters of its codes tell them. Automotive is its menu's word for the
+# shelves by the country of the car and for racing. Sizes: its page of questions says that most colours come in
+# 30 ml, primers in 60 ml and the clears of two parts in 30 ml with 10 ml of catalyst. Military and Mecha cost little more
+# than half of the others, and no page says how much is in them.
+name: Splash Paints
+maker: splash-paints
+boxesOf: [splash-paints]
+ranges:
+  Automotive: {type: Standard, container: bottle}
+  Wheels: {type: Standard, container: bottle}
+  Engine: {type: Standard, container: bottle}
+  Interior: {type: Standard, container: bottle}
+  Mecha: {type: Standard, container: bottle}
+  Itsagunpla: {type: Standard, container: bottle}
+  Military: {type: Standard, container: bottle}
+  Pastel: {type: Standard, container: bottle}
+  Kandy: {type: Transparent, container: bottle}
+  Metalizer: {type: Metallic, container: bottle}
+  Colorshift: {type: Colorshift, container: bottle}
+  Primer: {type: Primer, role: primer, container: bottle}
+  Clearcoat: {type: Varnish, role: varnish, container: bottle}
+  Accessories: {type: Technical, role: medium, container: bottle}
+names:
+- {type: Colorshift, finish: Metallic, code: '^SP-0(35|53)$'} # "Colorshift Basecoat Paint" says the page
+- {range: Clearcoat, name: '^2K Gloss Black', role: colour, type: Standard}
+- {range: Clearcoat, name: '^2K Gloss Clear (Red|Blue|Yellow)', role: colour, type: Transparent}
+- {range: Primer, name: '^Pink Sealer', role: colour, type: Standard} # "This product is not a primer"
+- {range: Kandy, name: 'Kandy Base$', type: Metallic, finish: Metallic}
+- {range: Metalizer, name: 'Black$', type: Standard}
+harvest:
+  isOnlySource: true
+  shop:
+    source: mfr-splash-paints
+    titles: '(?:SPLASH UPHOLSTERY (?<name>.+)|(?<name>.+?)\s+SPLASH ?METALIZER|(?<name>.+))'
+    capitals: true
+  words: [EVA, UNT, BBS, TE, GTLM, AMG, WR, RB, USAF, USN, IJA, IJN, RAF, ES]
+  # Their pages speak of pearl. "Scale matched flakes", which other pages say, stands on solid colours too.
+  metallics: [SP-057, SP-135, SP-228]
+  ranges:
+  - {set: Automotive, codes: 'SP-110', volumeMl: 30, metallic: false} # Pearl White, a "Solid Basecoat Paint"
+  - {set: Automotive, codes: 'SP-[0-9]{3}', volumeMl: 30, names: {phanton grey: Phantom Gray}} # two pages of one paint
+  - {set: Automotive, titles: '^Gulf Blue\z', volumeMl: 30}
+  - {set: Wheels, codes: 'SPW-[0-9]+', volumeMl: 30}
+  - {set: Engine, codes: 'SPE-[0-9]+', volumeMl: 30}
+  - {set: Interior, codes: 'SPI-[0-9]+', volumeMl: 30}
+  - {set: Mecha, codes: '(?:MSO|ES)-[0-9]+'}
+  - {set: Itsagunpla, codes: 'IG[0-9]+'}
+  - {set: Military, codes: 'M[0-9]+', names: {raf  ocean grey 2: RAF Ocean Grey 2}}
+  - {set: Pastel, codes: 'SPC-[0-9]+', volumeMl: 30}
+  - {set: Kandy, codes: 'SPK-[0-9]+', volumeMl: 30}
+  - {set: Metalizer, codes: 'SPM-13', metallic: false} # its price is that of two bottles, or of a larger one
+  - {set: Metalizer, codes: 'SPM-017', volumeMl: 30, metallic: false} # Rubber Black
+  - {set: Metalizer, codes: 'SPM-[0-9]+', volumeMl: 30}
+  - {set: Metalizer, titles: '^(?:Light|Mirror) Chrome\z', volumeMl: 30}
+  - {set: Colorshift, codes: '(?:SPU|PRS)-[0-9]+', volumeMl: 30}
+  - {set: Primer, codes: 'SPP-010'} # the Pink Sealer
+  - {set: Primer, codes: 'SPP-[0-9]+', volumeMl: 60}
+  - {set: Primer, titles: '^2K .*Primer\z', volumeMl: 60, names: {2k  white primer: 2K White Primer}}
+  - {set: Clearcoat, titles: '^2K .*(?:Clear|Gloss Black)', volumeMl: 30}
+  - {set: Accessories, codes: 'SPL-[0-9]+', volumeMl: 60}
+  codes:
+    # The shop ends two of its numbers with a point.
+    SP-015.: SP-015
+    SP-057.: SP-057
+  paints:
+    # The page names no colour. Its pictures are called "dark blue", as those of the other upholstery paints are by theirs.
+    SPI-003: {name: Dark Blue, set: Interior}

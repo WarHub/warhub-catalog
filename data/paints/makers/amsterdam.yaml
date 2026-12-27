@@ -1,0 +1,19 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+# Of all that Royal Talens makes under this name, only the ink is here: miniature painters use it.
+name: Amsterdam
+maker: royal-talens
+boxesOf: [royal-talens]
+ranges:
+  # "Stable bottle with a wide opening and dropper cap"
+  Acrylic Ink: {type: Ink, volumeMl: 30, container: bottle, hasMetallics: true}
+harvest:
+  isOnlySource: true
+  shop:
+    source: mfr-royal-talens
+    # "Gold / Deep Gold / 30 ml": a family, the colour, the size.
+    titles: 'Amsterdam Acrylic Ink Bottle 30 ml(?: B)?: [^/]+ / (?<name>.+) / 30 ml'
+  ranges:
+  - {set: Acrylic Ink}
+  paints:
+    # "17 specialty colors (metallic, pearl and reflex)": six pearls, four reflexes, and so seven metals.
+    '17208400': {finish: Metallic} # Graphite

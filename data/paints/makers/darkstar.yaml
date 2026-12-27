@@ -1,0 +1,18 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+name: Darkstar
+maker: darkstar
+boxesOf: [darkstar]
+# Every page says 17 ml, in words that the shop's list does not carry (2026-12-27).
+ranges:
+  Molten Metals: {type: Metallic, volumeMl: 17, container: dropper}
+  Precious Stones: {type: Metallic, volumeMl: 17, container: dropper} # "metallic paints in unique colours"
+  Washes: {type: Wash, volumeMl: 17, container: dropper}
+  Technical: {type: Technical, role: medium, volumeMl: 17, container: dropper}
+harvest:
+  isOnlySource: true
+  shop: {source: mfr-darkstar, titles: 'Darkstar: (?<name>.+?)(?: Wash)?'} # a label says MIDNIGHT SHROUD
+  ranges:
+  - {set: Technical, codes: 'DS-DM500'}
+  - {set: Washes, codes: 'DS-DM90[0-9]'}
+  - {set: Precious Stones, codes: 'DS-DM(551|84[1-9]|85[1-4])'}
+  - {set: Molten Metals, codes: 'DS-DM[0-9]+'}
