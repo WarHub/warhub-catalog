@@ -3,7 +3,7 @@
 #
 # Read by `warhub paints`. The pages state a code and a name and nothing else. The sizes are those that older pages
 # of the site state: 1 oz for the natural metal finishes and the prismatics (the order form of 2002), "1oz/30ml" and
-# "4oz/120ml" for what was new in 2011. Where no page states one, there is none here.
+# "4oz/120ml" for the others (the catalogue of 2011). Where none states one, there is none here.
 #
 # The pictures of the site are marked "Do not copy without permission", so there are no colours.
 #
@@ -25,6 +25,9 @@ alclad-ii:
       read: '2026-12-27'
     - title: 'Alclad II Information Request Form, with the size and price of the bottles (2002)'
       url: https://web.archive.org/web/20020806050743/http://alclad2.com:80/order.html
+      read: '2026-12-27'
+    - title: 'Alclad II Finishes, catalogue, March 2011'
+      url: https://web.archive.org/web/20110517200234/http://alclad2.com/pdf/Alclad2_finishes_catalogue_MARCH%202011.pdf
       read: '2026-12-27'
   ranges:
     - set: Regular
@@ -77,12 +80,20 @@ alclad-ii:
         ALC-122: {name: Mirrored Gold for Lexan}
     - set: Transparent
       url: https://lacquer.alclad2.com/transparent/
+      volumeMl: 30
       paints:
         ALC-401: {name: Red}
         ALC-402: {name: Yellow}
         ALC-403: {name: Blue}
         ALC-404: {name: Green}
         ALC-405: {name: Black/Smoke}
+    # The catalogue of 2011 has it as the first of the transparent colours, and the page does not.
+    - set: Transparent
+      url: https://web.archive.org/web/20110517200234/http://alclad2.com/pdf/Alclad2_finishes_catalogue_MARCH%202011.pdf
+      status: suspected-discontinued
+      volumeMl: 30
+      paints:
+        ALC-400: {name: Transparent Medium}
     # New in March 2011. No page of a range that we have seen names it.
     - set: Transparent
       url: https://web.archive.org/web/20141023044605/http://alclad2.com:80/alclad-ii-is-proud-to-introduce-6-new-finishes-to-our-line-up/
@@ -106,6 +117,7 @@ alclad-ii:
         ALC-204: {name: Sapphire}
     - set: Hot Metal
       url: https://lacquer.alclad2.com/hot-metal/
+      volumeMl: 30
       paints:
         ALC-411: {name: Red}
         ALC-413: {name: Blue}
@@ -114,7 +126,7 @@ alclad-ii:
     - set: Aqua Klears
       url: https://lacquer.alclad2.com/aqua-klears/
       paints:
-        ALC-310: {name: Klear Kote Gloss}
+        ALC-310: {name: Klear Kote Gloss, volumeMl: 120}
         ALC-311: {name: Klear Kote Light Sheen, volumeMl: 120}
         ALC-312: {name: Klear Kote Semi-Matte, volumeMl: 120, finish: Satin}
         ALC-313: {name: Klear Kote Matte, volumeMl: 120}
@@ -123,17 +135,17 @@ alclad-ii:
     - set: Primers/Misc
       url: https://lacquer.alclad2.com/primers-misc/
       paints:
-        ALC-302: {name: Grey Primer/Micro Filler}
+        ALC-302: {name: Grey Primer/Micro Filler, volumeMl: 120}
         ALC-304: {name: Gloss Black Base, volumeMl: 60}
-        ALC-306: {name: White Primer/Micro Filler}
-        ALC-307: {name: Airbrush Cleaner}
-        ALC-309: {name: Black Primer/Micro Filler}
+        ALC-306: {name: White Primer/Micro Filler, volumeMl: 120}
+        ALC-307: {name: Airbrush Cleaner, volumeMl: 120}
+        ALC-309: {name: Black Primer/Micro Filler, volumeMl: 120}
     # The directions name it, as a primer for the high shine finishes and as the clear coat over the prismatics.
     - set: Primers/Misc
       url: https://lacquer.alclad2.com/how-to/
       status: suspected-discontinued
       paints:
-        ALC-303: {name: Clear Base}
+        ALC-303: {name: Clear Base, volumeMl: 120}
     - set: Candy
       url: https://lacquer.alclad2.com/candy/
       paints:
