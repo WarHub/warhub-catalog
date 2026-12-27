@@ -21,11 +21,16 @@ ranges:
   Mystic Colors: {type: Standard, volumeMl: 17, container: dropper}
   Primers: {type: Primer, role: primer, volumeMl: 60, container: bottle}
   Soil Works: {type: Technical, volumeMl: 30, container: bottle}
+  Soil Works Pigments: {type: Technical, role: pigment, volumeMl: 35, container: jar}
+  Auxiliaries: {type: Technical, role: medium, container: bottle}
 names:
 - {role: pigment, range: Soil Works, name: '(dust|sand|mud|moss|earth)$|^dust\b'}
 harvest:
-  onlySourceOf: [Drop & Paint, Scalecolor Floww, Scalecolor Games]
+  onlySourceOf: [Drop & Paint, Scalecolor Floww, Scalecolor Games, Soil Works Pigments]
   ranges:
+  # Their shelf holds the washes, the pigments and scenery together.
+  - {set: Soil Works Pigments, codes: 'SPG-[0-9]{2}'}
+  - {set: Soil Works, codes: 'SWE-[0-9]{2}|SWA-01'}
   - {set: Scale Color Range, shelves: [scalecolor-individual]}
   - {set: Artist Range, shelves: [artist-individuales]}
   - {set: Warfront Range, shelves: [warfront-individuales]}

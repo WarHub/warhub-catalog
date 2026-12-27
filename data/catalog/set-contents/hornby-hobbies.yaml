@@ -2,10 +2,10 @@
 # Correct a misprint in data/catalog/set-refs.yaml, not here.
 hornby-hobbies:
   counts:
-    sets: 9
-    refs: 68
-    members: 54
-    unresolved: 14
+    sets: 12
+    refs: 86
+    members: 86
+    unresolved: 0
     quantified: 0
   sets:
     hornby-hobbies/AB9060:
@@ -21,49 +21,87 @@ hornby-hobbies:
           brand: humbrol
           paint: Copper|Humbrol Acrylics (Pot) - Metallics
           productCode: '12'
+        - ref: Gold
+          brand: humbrol
+          paint: Gold|Humbrol Acrylics (Pot) - Metallics
+          productCode: '16'
+          resolvedBy: statedName
+          statedName: Gold
         - ref: AB0033EP
           brand: humbrol
           paint: Black|Humbrol Acrylics (Pot) - Matt
           productCode: '33'
+        - ref: White
+          brand: humbrol
+          paint: White|Humbrol Acrylics (Pot) - Matt
+          productCode: '34'
+          resolvedBy: statedName
+          statedName: White
+        - ref: Gunmetal
+          brand: humbrol
+          paint: Gunmetal|Humbrol Acrylics (Pot) - Metallics
+          productCode: '53'
+          resolvedBy: statedName
+          statedName: Gunmetal
         - ref: AB0061EP
           brand: humbrol
           paint: Flesh|Humbrol Acrylics (Pot) - Matt
           productCode: '61'
-      unresolved:
-        - ref: AB0016
-          reason: 'no paint in brand(s) ''humbrol'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
-        - ref: AB0034
-          reason: 'no paint in brand(s) ''humbrol'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
-        - ref: AB0053
-          reason: 'no paint in brand(s) ''humbrol'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
-        - ref: AB0062
-          reason: 'no paint in brand(s) ''humbrol'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+        - ref: Leather
+          brand: humbrol
+          paint: Leather|Humbrol Acrylics (Pot) - Matt
+          productCode: '62'
+          resolvedBy: statedName
+          statedName: Leather
     hornby-hobbies/AB9061:
       name: Acrylic Landscape Set
       brand: humbrol
       from: stated
       members:
+        - ref: Sand
+          brand: humbrol
+          paint: Sand|Humbrol Acrylics (Pot) - Matt
+          productCode: '63'
+          resolvedBy: statedName
+          statedName: Sand
+        - ref: Brick Red
+          brand: humbrol
+          paint: Brick Red|Humbrol Acrylics (Pot) - Matt
+          productCode: '70'
+          resolvedBy: statedName
+          statedName: Brick Red
+        - ref: Black Green
+          brand: humbrol
+          paint: Black Green|Humbrol Acrylics (Pot) - Matt
+          productCode: '91'
+          resolvedBy: statedName
+          statedName: Black Green
         - ref: AB0099
           brand: humbrol
           paint: Lemon|Humbrol Acrylics (Pot) - Matt
           productCode: '99'
+        - ref: Rust
+          brand: humbrol
+          paint: Rust|Humbrol Acrylics (Pot) - Matt
+          productCode: '113'
+          resolvedBy: statedName
+          statedName: Rust
+        - ref: US Light Green
+          brand: humbrol
+          paint: US Light Green|Humbrol Acrylics (Pot) - Matt
+          productCode: '117'
+          resolvedBy: statedName
+          statedName: US Light Green
         - ref: AB0186EP
           brand: humbrol
           paint: Brown|Humbrol Acrylics (Pot) - Matt
           productCode: '186'
-      unresolved:
-        - ref: AB0063
-          reason: 'no paint in brand(s) ''humbrol'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
-        - ref: AB0070
-          reason: 'no paint in brand(s) ''humbrol'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
-        - ref: AB0091
-          reason: 'no paint in brand(s) ''humbrol'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
-        - ref: AB0113
-          reason: 'no paint in brand(s) ''humbrol'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
-        - ref: AB0117
-          reason: 'no paint in brand(s) ''humbrol'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
-        - ref: AB0226
-          reason: 'no paint in brand(s) ''humbrol'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+        - ref: Interior Green
+          brand: humbrol
+          paint: Interior Green|Humbrol Acrylics (Pot) - Matt
+          productCode: '226'
+          resolvedBy: statedName
+          statedName: Interior Green
     hornby-hobbies/AB9062:
       name: Steampunk Paint Pack Metallic Acrylic
       brand: humbrol
@@ -77,17 +115,28 @@ hornby-hobbies:
           brand: humbrol
           paint: Silver|Humbrol Acrylics (Pot) - Metallics
           productCode: '11'
+        - ref: Antique Bronze
+          brand: humbrol
+          paint: Antique Bronze|Humbrol Acrylics (Pot) - Metallics
+          productCode: '171'
+          resolvedBy: statedName
+          statedName: Antique Bronze
+        - ref: Gold
+          brand: humbrol
+          paint: Gold|Humbrol Acrylics (Pot) - Metallics
+          productCode: '16'
+          resolvedBy: statedName
+          statedName: Gold
+        - ref: Gunmetal
+          brand: humbrol
+          paint: Gunmetal|Humbrol Acrylics (Pot) - Metallics
+          productCode: '53'
+          resolvedBy: statedName
+          statedName: Gunmetal
         - ref: AB0052
           brand: humbrol
           paint: Baltic Blue|Humbrol Acrylics (Pot) - Metallics
           productCode: '52'
-      unresolved:
-        - ref: AB0171
-          reason: 'no paint in brand(s) ''humbrol'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
-        - ref: AB0016
-          reason: 'no paint in brand(s) ''humbrol'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
-        - ref: AB0053
-          reason: 'no paint in brand(s) ''humbrol'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
     hornby-hobbies/AB9063:
       name: Steampunk Paint Pack Gloss Acrylic
       brand: humbrol
@@ -105,6 +154,12 @@ hornby-hobbies:
           brand: humbrol
           paint: Orange|Humbrol Acrylics (Pot) - Gloss
           productCode: '18'
+        - ref: Tan
+          brand: humbrol
+          paint: Tan|Humbrol Acrylics (Pot) - Gloss
+          productCode: '9'
+          resolvedBy: statedName
+          statedName: Tan
         - ref: AB0020
           brand: humbrol
           paint: Crimson|Humbrol Acrylics (Pot) - Gloss
@@ -113,9 +168,113 @@ hornby-hobbies:
           brand: humbrol
           paint: Ivory|Humbrol Acrylics (Pot) - Gloss
           productCode: '41'
-      unresolved:
-        - ref: AB0009
-          reason: 'no paint in brand(s) ''humbrol'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+    hornby-hobbies/AB9064:
+      name: Steampunk Paint Pack Workshop Matt Acrylic
+      brand: humbrol
+      from: stated
+      members:
+        - ref: Cream
+          brand: humbrol
+          paint: Cream|Humbrol Acrylics (Pot) - Matt
+          productCode: '103'
+          resolvedBy: statedName
+          statedName: Cream
+        - ref: Orange Lining
+          brand: humbrol
+          paint: Orange Lining|Humbrol Acrylics (Pot) - Matt
+          productCode: '2420'
+          resolvedBy: statedName
+          statedName: Orange Lining
+        - ref: Sea Grey
+          brand: humbrol
+          paint: Sea Grey|Humbrol Acrylics (Pot) - Matt
+          productCode: '27'
+          resolvedBy: statedName
+          statedName: Sea Grey
+        - ref: Garter Blue
+          brand: humbrol
+          paint: Garter Blue|Humbrol Acrylics (Pot) - Matt
+          productCode: '2404'
+          resolvedBy: statedName
+          statedName: Garter Blue
+        - ref: Carmine
+          brand: humbrol
+          paint: Carmine|Humbrol Acrylics (Pot) - Matt
+          productCode: '2423'
+          resolvedBy: statedName
+          statedName: Carmine
+        - ref: Black Green
+          brand: humbrol
+          paint: Black Green|Humbrol Acrylics (Pot) - Matt
+          productCode: '91'
+          resolvedBy: statedName
+          statedName: Black Green
+    hornby-hobbies/AV0020:
+      name: Aging Powders Mixed Pack - 6x 9ml
+      brand: humbrol
+      from: stated
+      members:
+        - ref: AV0018
+          brand: humbrol
+          paint: Light Rust|Humbrol Weathering Powders
+          productCode: AV0018
+        - ref: Medium Rust
+          brand: humbrol
+          paint: Medium Rust|Humbrol Weathering Powders
+          productCode: ''
+          resolvedBy: statedName
+          statedName: Medium Rust
+        - ref: AV0019
+          brand: humbrol
+          paint: Dark Rust|Humbrol Weathering Powders
+          productCode: AV0019
+        - ref: AV0011
+          brand: humbrol
+          paint: Black|Humbrol Weathering Powders
+          productCode: AV0011
+        - ref: AV0014
+          brand: humbrol
+          paint: Smoke|Humbrol Weathering Powders
+          productCode: AV0014
+        - ref: AV0016
+          brand: humbrol
+          paint: Iron Oxide|Humbrol Weathering Powders
+          productCode: AV0016
+    hornby-hobbies/AV0021:
+      name: Weathering Powders Mixed Pack - 6x 9ml
+      brand: humbrol
+      from: stated
+      members:
+        - ref: Brown Earth
+          brand: humbrol
+          paint: Brown Earth|Humbrol Weathering Powders
+          productCode: ''
+          resolvedBy: statedName
+          statedName: Brown Earth
+        - ref: AV0017
+          brand: humbrol
+          paint: Dark Earth|Humbrol Weathering Powders
+          productCode: AV0017
+        - ref: Bright Sand
+          brand: humbrol
+          paint: Bright Sand|Humbrol Weathering Powders
+          productCode: ''
+          resolvedBy: statedName
+          statedName: Bright Sand
+        - ref: AV0012
+          brand: humbrol
+          paint: White|Humbrol Weathering Powders
+          productCode: AV0012
+        - ref: AV0013
+          brand: humbrol
+          paint: Sand|Humbrol Weathering Powders
+          productCode: AV0013
+        - ref: Texturing Powder
+          brand: humbrol
+          paint: Texturing Powder|Humbrol Weathering Powders
+          productCode: ''
+          resolvedBy: statedName
+          statedName: Texturing Powder
     hornby-hobbies/DB9061:
       name: NHS Charities Together Acrylic Dropper Bottle Paint and Brush Set
       brand: humbrol

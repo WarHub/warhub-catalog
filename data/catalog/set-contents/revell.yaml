@@ -2,11 +2,11 @@
 # Correct a misprint in data/catalog/set-refs.yaml, not here.
 revell:
   counts:
-    sets: 13
-    refs: 97
-    members: 97
+    sets: 26
+    refs: 160
+    members: 160
     unresolved: 0
-    quantified: 1
+    quantified: 12
   sets:
     revell/32201:
       name: Email Color Set - Corvette C8 Coupé (6x 14ml)
@@ -63,6 +63,197 @@ revell:
           brand: revell
           paint: Silver|Email Color - Metallic
           productCode: '32190'
+    revell/32208:
+      name: Email Color - "Stranger Things" 1985 Chevrolet K5
+      brand: revell
+      from: stated
+      members:
+        - ref: '32101'
+          brand: revell
+          paint: Clear Gloss|Email Color - Gloss
+          productCode: '32101'
+        - ref: '32104'
+          brand: revell
+          paint: White|Email Color - Gloss
+          productCode: '32104'
+        - ref: '32180'
+          brand: revell
+          paint: Mud Brown|Email Color - Gloss
+          productCode: '32180'
+        - ref: '32185'
+          brand: revell
+          paint: Brown|Email Color - Matt
+          productCode: '32185'
+        - ref: '32314'
+          brand: revell
+          paint: Beige|Email Color - Silk
+          productCode: '32314'
+        - ref: '32382'
+          brand: revell
+          paint: Wood Brown|Email Color - Silk
+          productCode: '32382'
+    revell/32209:
+      name: Email Color - Space Set (6x 14ml)
+      brand: revell
+      from: stated
+      members:
+        - ref: '32109'
+          brand: revell
+          paint: Anthracite Grey|Email Color - Matt
+          productCode: '32109'
+        - ref: '32301'
+          brand: revell
+          paint: White|Email Color - Silk
+          productCode: '32301'
+        - ref: '32302'
+          brand: revell
+          paint: Black|Email Color - Silk
+          productCode: '32302'
+        - ref: '32371'
+          brand: revell
+          paint: Light Grey|Email Color - Silk
+          productCode: '32371'
+        - ref: '32191'
+          brand: revell
+          paint: Steel|Email Color - Metallic
+          productCode: '32191'
+        - ref: '32194'
+          brand: revell
+          paint: Gold|Email Color - Metallic
+          productCode: '32194'
+    revell/32211:
+      name: Email Color - Sci-Fi Set 1 (6x 14ml)
+      brand: revell
+      from: stated
+      members:
+        - ref: '32301'
+          brand: revell
+          paint: White|Email Color - Silk
+          productCode: '32301'
+        - ref: '32302'
+          brand: revell
+          paint: Black|Email Color - Silk
+          productCode: '32302'
+        - ref: '32371'
+          brand: revell
+          paint: Light Grey|Email Color - Silk
+          productCode: '32371'
+        - ref: '32136'
+          brand: revell
+          paint: Carmine Red|Email Color - Matt
+          productCode: '32136'
+        - ref: '32137'
+          brand: revell
+          paint: Reddish Brown|Email Color - Matt
+          productCode: '32137'
+        - ref: '32176'
+          brand: revell
+          paint: USAF Light Grey|Email Color - Matt
+          productCode: '32176'
+    revell/32212:
+      name: Email Color - Sci-Fi Set 2 (6x 14ml)
+      brand: revell
+      from: stated
+      members:
+        - ref: '32106'
+          brand: revell
+          paint: Tar Black|Email Color - Matt
+          productCode: '32106'
+        - ref: '32176'
+          brand: revell
+          paint: USAF Light Grey|Email Color - Matt
+          productCode: '32176'
+        - ref: '32178'
+          brand: revell
+          paint: Tank Grey|Email Color - Matt
+          productCode: '32178'
+        - ref: '32332'
+          brand: revell
+          paint: Luminous Red|Email Color - Silk
+          productCode: '32332'
+        - ref: '32371'
+          brand: revell
+          paint: Light Grey|Email Color - Silk
+          productCode: '32371'
+        - ref: '32378'
+          brand: revell
+          paint: Dark Grey|Email Color - Silk
+          productCode: '32378'
+    revell/32214:
+      name: Email Color - General Set 2 - Gloss (6x 14ml)
+      brand: revell
+      from: stated
+      members:
+        - ref: '32101'
+          brand: revell
+          paint: Clear Gloss|Email Color - Gloss
+          productCode: '32101'
+          quantity: 3
+        - ref: '32107'
+          brand: revell
+          paint: Black|Email Color - Gloss
+          productCode: '32107'
+          quantity: 3
+    revell/32215:
+      name: Email Color - General Set 3 - Matte (6x 14ml)
+      brand: revell
+      from: stated
+      members:
+        - ref: '32105'
+          brand: revell
+          paint: White|Email Color - Matt
+          productCode: '32105'
+          quantity: 3
+        - ref: '32108'
+          brand: revell
+          paint: Black|Email Color - Matt
+          productCode: '32108'
+          quantity: 3
+    revell/32216:
+      name: Email Color - General Set 4 - Gloss-Matt (6x 14ml)
+      brand: revell
+      from: stated
+      members:
+        - ref: '32101'
+          brand: revell
+          paint: Clear Gloss|Email Color - Gloss
+          productCode: '32101'
+          quantity: 3
+        - ref: '32105'
+          brand: revell
+          paint: White|Email Color - Matt
+          productCode: '32105'
+          quantity: 3
+    revell/32217:
+      name: Email Color - General Set 5 - Gloss-Matt (6x 14ml)
+      brand: revell
+      from: stated
+      members:
+        - ref: '32107'
+          brand: revell
+          paint: Black|Email Color - Gloss
+          productCode: '32107'
+          quantity: 3
+        - ref: '32108'
+          brand: revell
+          paint: Black|Email Color - Matt
+          productCode: '32108'
+          quantity: 3
+    revell/32218:
+      name: Email Color - Gold - Silver Set (6x 14ml)
+      brand: revell
+      from: stated
+      members:
+        - ref: '32190'
+          brand: revell
+          paint: Silver|Email Color - Metallic
+          productCode: '32190'
+          quantity: 3
+        - ref: '32194'
+          brand: revell
+          paint: Gold|Email Color - Metallic
+          productCode: '32194'
+          quantity: 3
     revell/32341:
       name: '"Military Colour Set 2" Email Color Enamel 6x 14ml'
       brand: revell
@@ -179,6 +370,201 @@ revell:
           brand: revell
           paint: Silver|Email Color - Metallic
           productCode: '32190'
+    revell/36200:
+      name: Model Color - Luftwaffe WWII (8x 17ml)
+      brand: revell
+      from: stated
+      members:
+        - ref: RLM 65
+          brand: revell
+          paint: RLM 65|Model Color
+          productCode: ''
+          resolvedBy: statedName
+          statedName: RLM 65
+        - ref: RLM 70
+          brand: revell
+          paint: RLM 70|Model Color
+          productCode: ''
+          resolvedBy: statedName
+          statedName: RLM 70
+        - ref: RLM 71
+          brand: revell
+          paint: RLM 71|Model Color
+          productCode: ''
+          resolvedBy: statedName
+          statedName: RLM 71
+        - ref: RLM 74
+          brand: revell
+          paint: RLM 74|Model Color
+          productCode: ''
+          resolvedBy: statedName
+          statedName: RLM 74
+        - ref: RLM 75
+          brand: revell
+          paint: RLM 75|Model Color
+          productCode: ''
+          resolvedBy: statedName
+          statedName: RLM 75
+        - ref: RLM 76
+          brand: revell
+          paint: RLM 76|Model Color
+          productCode: ''
+          resolvedBy: statedName
+          statedName: RLM 76
+        - ref: RLM 81
+          brand: revell
+          paint: RLM 81|Model Color
+          productCode: ''
+          resolvedBy: statedName
+          statedName: RLM 81
+        - ref: RLM 82
+          brand: revell
+          paint: RLM 82|Model Color
+          productCode: ''
+          resolvedBy: statedName
+          statedName: RLM 82
+    revell/36201:
+      name: Model Color - RAF WWII (8x 17ml)
+      brand: revell
+      from: stated
+      members:
+        - ref: FS 30118
+          brand: revell
+          paint: FS 30118|Model Color
+          productCode: ''
+          resolvedBy: statedName
+          statedName: FS 30118
+        - ref: FS 34079
+          brand: revell
+          paint: FS 34079|Model Color
+          productCode: ''
+          resolvedBy: statedName
+          statedName: FS 34079
+        - ref: FS 34504
+          brand: revell
+          paint: FS 34504|Model Color
+          productCode: ''
+          resolvedBy: statedName
+          statedName: FS 34504
+        - ref: FS 30266
+          brand: revell
+          paint: FS 30266|Model Color
+          productCode: ''
+          resolvedBy: statedName
+          statedName: FS 30266
+        - ref: FS 35450
+          brand: revell
+          paint: FS 35450|Model Color
+          productCode: ''
+          resolvedBy: statedName
+          statedName: FS 35450
+        - ref: FS 36152
+          brand: revell
+          paint: FS 36152|Model Color
+          productCode: ''
+          resolvedBy: statedName
+          statedName: FS 36152
+        - ref: FS 36270
+          brand: revell
+          paint: FS 36270|Model Color
+          productCode: ''
+          resolvedBy: statedName
+          statedName: FS 36270
+        - ref: FS 34226
+          brand: revell
+          paint: FS 34226|Model Color
+          productCode: ''
+          resolvedBy: statedName
+          statedName: FS 34226
+    revell/36203:
+      name: Model Color - Modern Airliner (8x 17ml)
+      brand: revell
+      from: stated
+      members:
+        - ref: Lufthansa Old Blue
+          brand: revell
+          paint: Lufthansa Old Blue|Model Color
+          productCode: ''
+          resolvedBy: statedName
+          statedName: Lufthansa Old Blue
+        - ref: Lufthansa Yellow
+          brand: revell
+          paint: Lufthansa Yellow|Model Color
+          productCode: ''
+          resolvedBy: statedName
+          statedName: Lufthansa Yellow
+        - ref: Lufthansa Blue New Livery
+          brand: revell
+          paint: Lufthansa Blue New Livery|Model Color
+          productCode: ''
+          resolvedBy: statedName
+          statedName: Lufthansa Blue New Livery
+        - ref: British Airways Blue
+          brand: revell
+          paint: British Airways Blue|Model Color
+          productCode: ''
+          resolvedBy: statedName
+          statedName: British Airways Blue
+        - ref: White
+          brand: revell
+          paint: White|Model Color
+          productCode: ''
+          resolvedBy: statedName
+          statedName: White
+          quantity: 2
+        - ref: Aluminium
+          brand: revell
+          paint: Aluminium|Model Color
+          productCode: ''
+          resolvedBy: statedName
+          statedName: Aluminium
+        - ref: Condor Grey
+          brand: revell
+          paint: Condor Grey|Model Color
+          productCode: ''
+          resolvedBy: statedName
+          statedName: Condor Grey
+    revell/39066:
+      name: Revell "Weathering Set" (6 Coloured Pigments)
+      brand: revell
+      from: stated
+      members:
+        - ref: Mud Green
+          brand: revell
+          paint: Mud Green|Weathering Set
+          productCode: ''
+          resolvedBy: statedName
+          statedName: Mud Green
+        - ref: Dark Brown
+          brand: revell
+          paint: Dark Brown|Weathering Set
+          productCode: ''
+          resolvedBy: statedName
+          statedName: Dark Brown
+        - ref: Rust Red
+          brand: revell
+          paint: Rust Red|Weathering Set
+          productCode: ''
+          resolvedBy: statedName
+          statedName: Rust Red
+        - ref: Sand Yellow
+          brand: revell
+          paint: Sand Yellow|Weathering Set
+          productCode: ''
+          resolvedBy: statedName
+          statedName: Sand Yellow
+        - ref: Deep Black
+          brand: revell
+          paint: Deep Black|Weathering Set
+          productCode: ''
+          resolvedBy: statedName
+          statedName: Deep Black
+        - ref: Snow White
+          brand: revell
+          paint: Snow White|Weathering Set
+          productCode: ''
+          resolvedBy: statedName
+          statedName: Snow White
     revell/39071:
       name: '"Military Aircraft Set" Aqua Color Acrylic 6x 5ml'
       brand: revell

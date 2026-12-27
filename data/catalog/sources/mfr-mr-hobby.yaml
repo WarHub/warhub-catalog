@@ -48,8 +48,13 @@ contract:
     name: 1.0
     # Every live listing tile carries a products__item-code; keep margin for CMS blanks.
     sku: 0.9
-# NO crossoverToProducts, deliberately. Measured 2026-08-05 over all 134 observations: 11 title
-# hits exist, but this source is SERIES-level -- one observation covers a whole range and its
-# `sku` is the range STRING the site prints ("C1~C189", "WC01-08,14-18"), not a product identity,
-  # and one row may stand for many paints. Crossing a range row would mint a
-# product for something that is not one item, so there is nothing here to cross.
+# Boxed sets are PRODUCTS, not paints: `warhub products` takes exactly the rows picked here. Only the rows
+# whose item code is one box: this source is SERIES-level, one row covers a whole range, and its `sku` is
+# the range STRING the site prints ("C1~C189", "CS581~584"), not a product identity. The boxes without a
+# row of their own (CS581-CS584, WY04) come from the printed catalogue, in seed-curated.
+crossoverToProducts:
+  reason: >
+    Seven of the 134 rows are one boxed set each, by item code and by the maker's catalogue of 2025.
+  category: paint-set
+  anyOf:
+    - codeMatches: '^(CS551|HS30|NS30|WTS01|WY0[1-4])$'
