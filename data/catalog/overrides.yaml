@@ -7720,10 +7720,46 @@ products:
     - {code: SM1004, name: Sand Golem}
     - {code: SM1000, name: Absolution Green}
     - {code: SM1026, name: Hoplite Gold}
-  # The boxes of AMMO by Mig Jimenez, by the codes its catalogues of 2023 (products, Rail Center) and the archived pages of its
-  # shop print for each; the evidence names the page. Where the catalogue's code and the name beside it disagree, the name
-  # decided: 7103, 7178, 7179, 7219, 7225, 7240. 7243 has no contents, because its "Grey" with the code of a brown names no
-  # paint. The paints are named as the paint catalog names them.
+  # The boxes of AMMO by Mig Jimenez, by the codes that AMMO prints for each: its catalogues of 2023 (products, Rail Center), and
+  # the pages of its shop, archived or live; the evidence names the page. Where the catalogue's code and the name beside it
+  # disagree, the name decided: 7103, 7178, 7179, 7219, 7225, 7240. Where a page is short or contradicts itself, the picture of the
+  # box did: IONIC-0457, 1102, 1209, 1211, 1214, 1218, 1220, 1221, 1222. No contents have 7243 (its "Grey" with the code of a brown
+  # names no paint), IONIC-0468 (two of its names have the codes of others), 7535 and IONIC-0618 (their pages leave out one and
+  # two), and those whose pages name no codes. Four that AMMO makes for Malifaux are products of Wyrd Games, whose shop sells
+  # them under the same barcodes. Brushes and wire in a box are not listed.
+  # The paints are named as the paint catalog names them.
+  ammo-mig/AMIG0400:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG0406, name: Flesh}
+    - {code: AMIG0408, name: Faded Green}
+    - {code: AMIG0409, name: Earth}
+    - {code: AMIG0410, name: Dirt}
+    - {code: AMIG0411, name: Black}
+    - {code: AMIG0412, name: Dark Green}
+    - {code: AMIG0413, name: Dark Rust}
+    - {code: AMIG0414, name: Rust}
+    - {code: AMIG0416, name: Ochre}
+    - {code: AMIG0417, name: Blue Gray}
+    - {code: AMIG0418, name: Medium Gray}
+    - {code: AMIG0419, name: Red Brown}
+    - {code: AMIG0421, name: Water Blur}
+  ammo-mig/AMIG0401:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG0402, name: Faded Yellow}
+    - {code: AMIG0403, name: Light Green}
+    - {code: AMIG0404, name: Marine Blue}
+    - {code: AMIG0405, name: Light Blue}
+    - {code: AMIG0410, name: Dirt}
+    - {code: AMIG0411, name: Black}
+    - {code: AMIG0414, name: Rust}
+    - {code: AMIG0415, name: Khaki Green}
+    - {code: AMIG0416, name: Ochre}
+    - {code: AMIG0417, name: Blue Gray}
+    - {code: AMIG0418, name: Medium Gray}
+    - {code: AMIG0419, name: Red Brown}
+    - {code: AMIG0421, name: Water Blur}
   ammo-mig/AMIG7002:
     contentsFrom: stated
     contents:
@@ -7946,6 +7982,13 @@ products:
     - {code: F-536, name: Splinter Grey}
     - {code: F-546, name: Ochre Brown}
     - {code: F-564, name: Military Green}
+  ammo-mig/AMIG7048:
+    contentsFrom: stated
+    contents:
+    - {code: F-508, name: Brown Base FS 30108}
+    - {code: F-531, name: Light Brown}
+    - {code: F-548, name: Light Skin Tone}
+    - {code: F-562, name: Light Ochre}
   ammo-mig/AMIG7100:
     contentsFrom: stated
     contents:
@@ -9020,12 +9063,69 @@ products:
     - {code: AMIG0613, name: Light Blue}
     - {code: AMIG0614, name: Medium Blue}
     - {code: AMIG0615, name: Blue}
+  ammo-mig/AMIG7304:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG0616, name: Light Sand}
+    - {code: AMIG0619, name: Earth}
+    - {code: AMIG0620, name: Dark Sand}
+    - {code: AMIG0626, name: Light Brick}
+  ammo-mig/AMIG7305:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG0621, name: Light Metal}
+    - {code: AMIG0622, name: Gun Metal}
+    - {code: AMIG0623, name: Brass}
+    - {code: AMIG0618, name: Chipping}
+  ammo-mig/AMIG7306:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG0624, name: Faded Yellow}
+    - {code: AMIG0625, name: Light Skin}
+    - {code: AMIG0605, name: Bright Green}
+    - {code: AMIG0617, name: Medium German Yellow}
+  ammo-mig/AMIG7320:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG0755, name: Navy Grey}
+    - {code: AMIG0749, name: Night Blue}
+    - {code: AMIG0737, name: Grime}
+  ammo-mig/AMIG7321:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG0739, name: Dark Green}
+    - {code: AMIG0740, name: Military Green}
+    - {code: AMIG0743, name: Light Green}
+  ammo-mig/AMIG7322:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG0854, name: Grime}
+    - {code: AMIG0864, name: Light Olive Green}
+    - {code: AMIG0866, name: Dark Green}
+  ammo-mig/AMIG7323:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG0736, name: Dirt}
+    - {code: AMIG0737, name: Grime}
+    - {code: AMIG0756, name: Chocolate Brown}
   ammo-mig/AMIG7324:
     contentsFrom: stated
     contents:
     - {code: AMIG0850, name: Orange}
     - {code: AMIG0851, name: Light Rust}
     - {code: AMIG0869, name: Light Clay}
+  ammo-mig/AMIG7325:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG0736, name: Dirt}
+    - {code: AMIG0737, name: Grime}
+    - {code: AMIG0738, name: Starship Filth}
+  ammo-mig/AMIG7326:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG0737, name: Grime}
+    - {code: AMIG0735, name: Earth}
+    - {code: AMIG0759, name: Ash Black}
   ammo-mig/AMIG7327:
     contentsFrom: stated
     contents:
@@ -9044,6 +9144,60 @@ products:
     - {code: AMIG0861, name: Marine Blue}
     - {code: AMIG0867, name: Yellow}
     - {code: AMIG0868, name: Candy Red}
+  ammo-mig/AMIG7330:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG0743, name: Light Green}
+    - {code: AMIG0744, name: Lime Green}
+    - {code: AMIG0745, name: Bile Green}
+  ammo-mig/AMIG7331:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG0724, name: Candy Red}
+    - {code: AMIG0725, name: Blood Red}
+    - {code: AMIG0726, name: Dry Blood}
+  ammo-mig/AMIG7332:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG0728, name: Natural Flesh}
+    - {code: AMIG0732, name: Tanned Flesh}
+    - {code: AMIG0733, name: Dwarf Flesh}
+  ammo-mig/AMIG7333:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG0746, name: Turquoise}
+    - {code: AMIG0747, name: Sky Blue}
+    - {code: AMIG0750, name: Ultra Blue}
+  ammo-mig/AMIG7334:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG0727, name: Pink}
+    - {code: AMIG0751, name: Purple}
+    - {code: AMIG0752, name: Violet}
+  ammo-mig/AMIG7335:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG0738, name: Starship Filth}
+    - {code: AMIG0758, name: Satin Black}
+    - {code: AMIG0759, name: Ash Black}
+  ammo-mig/AMIG7336:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG0729, name: Beige}
+    - {code: AMIG0734, name: Sepia}
+    - {code: AMIG0756, name: Chocolate Brown}
+  ammo-mig/AMIG7337:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG0739, name: Dark Green}
+    - {code: AMIG0742, name: Goblin Green}
+    - {code: AMIG0743, name: Light Green}
+  ammo-mig/AMIG7338:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG0723, name: Light Rust}
+    - {code: AMIG0736, name: Dirt}
+    - {code: AMIG0755, name: Navy Grey}
   ammo-mig/AMIG7400:
     contentsFrom: stated
     contents:
@@ -9383,6 +9537,20 @@ products:
     - {code: AMIG3028, name: City Dark Dust}
     - {code: AMIG3029, name: Winter Soil}
     - {code: AMIG3030, name: Factory Dirt Ground}
+  ammo-mig/AMIG7457:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG1258, name: Streaking Dust}
+    - {code: AMIG1259, name: Starship Grime}
+    - {code: AMIG0857, name: Navy Grey}
+    - {code: AMIG0853, name: Dirt}
+    - {code: AMIG0046, name: Matt Black}
+    - {code: AMIG0049, name: Red}
+    - {code: AMIG0050, name: Matt White}
+    - {code: AMIG0125, name: Gold Yellow (RLM 04 Gelb)}
+    - {code: AMIG1611, name: Black Night}
+    - {code: AMIG1618, name: Deep Brown}
+    - {code: AMIG3020, name: Metal Slag}
   ammo-mig/AMIG7458:
     contentsFrom: stated
     contents:
@@ -9503,6 +9671,11 @@ products:
     - {code: AMIG3521, name: Yellow Bone}
     - {code: AMIG3525, name: Red Tile}
     - {code: AMIG3526, name: Space Purple}
+  ammo-mig/AMIG7520:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG2261, name: Clear Lacquer 2K, quantity: 2}
+    - {code: AMIG2262, name: Hardener for 2K Lacquer}
   ammo-mig/AMIG7521:
     contentsFrom: stated
     contents:
@@ -9533,12 +9706,50 @@ products:
     - {code: AMIG0357, name: Crystal Glass}
     - {code: AMIG0359, name: Orange Transparent}
     - {code: AMIG0360, name: Red Transparent}
+  ammo-mig/AMIG7527:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG2320, name: Burnt Iron}
+    - {code: AMIG2303, name: Pale Burnt Metal}
+    - {code: AMIG2421, name: Hot Metal Blue}
+    - {code: AMIG2422, name: Hot Metal Sepia}
+    - {code: AMIG2425, name: Hot Metal Burnt Carbon}
+  ammo-mig/AMIG7528:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG2319, name: Gunmetal}
+    - {code: AMIG2321, name: Engine Manifold}
+    - {code: AMIG2312, name: Jet Exhaust}
+  ammo-mig/AMIG7529:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG2318, name: Airframe Aluminium}
+    - {code: AMIG2300, name: Aluminium}
+    - {code: AMIG2310, name: Magnesium}
+  ammo-mig/AMIG7530:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG2351, name: Gloss Black Base Primer}
+    - {code: AMIG2314, name: Stainless Steel}
+    - {code: AMIG0708, name: Dark Wash}
   ammo-mig/AMIG7536:
     contentsFrom: stated
     contents:
     - {code: AMIG2356, name: White Gloss Primer}
     - {code: AMIG2355, name: Grey Gloss Primer}
     - {code: AMIG2351, name: Gloss Black Base Primer}
+  ammo-mig/AMIG7537:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG2353, name: 'Brown Primer & Microfiller'}
+    - {code: AMIG2354, name: 'Black Primer & Microfiller'}
+    - {code: AMIG2357, name: Red Oxide Primer}
+  ammo-mig/AMIG7538:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG2300, name: Aluminium}
+    - {code: AMIG2305, name: White Aluminium}
+    - {code: AMIG2315, name: Semi Matt Aluminium}
   ammo-mig/AMIG7540:
     contentsFrom: stated
     contents:
@@ -9562,6 +9773,141 @@ products:
     - {code: AMIG3518, name: Sunny Flesh}
     - {code: AMIG3519, name: Light Flesh}
     - {code: AMIG3520, name: Basic Flesh}
+  ammo-mig/AMIG7541:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG3503, name: Red}
+    - {code: AMIG3521, name: Yellow Bone}
+    - {code: AMIG3522, name: Medium Soil}
+    - {code: AMIG3523, name: Dusty Earth}
+    - {code: AMIG3524, name: Earth Clay}
+    - {code: AMIG3525, name: Red Tile}
+    - {code: AMIG3526, name: Space Purple}
+    - {code: AMIG3527, name: Marine Blue}
+    - {code: AMIG3528, name: Sky Blue}
+    - {code: AMIG3529, name: Mecha Light Green}
+    - {code: AMIG3530, name: Weed Green}
+    - {code: AMIG3531, name: Mecha Dark Green}
+    - {code: AMIG3532, name: Starship Bay Sludge}
+    - {code: AMIG3533, name: Raptor Shuttle Turquoise}
+    - {code: AMIG3534, name: Summer Soil}
+    - {code: AMIG3535, name: Gun Metal}
+    - {code: AMIG3536, name: Steel}
+    - {code: AMIG3537, name: Aluminium}
+    - {code: AMIG3538, name: Silver}
+    - {code: AMIG3539, name: Gold}
+  ammo-mig/AMIG7542:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG1250, name: Medium Brown}
+    - {code: AMIG1251, name: Cold Dirty Grey}
+    - {code: AMIG1252, name: Red Brown}
+    - {code: AMIG1253, name: Grime}
+    - {code: AMIG1254, name: Rust}
+    - {code: AMIG1255, name: Winter Grime}
+    - {code: AMIG1256, name: Green-Grey Grime}
+    - {code: AMIG1257, name: Warm Dirty Grey}
+    - {code: AMIG1258, name: Streaking Dust}
+    - {code: AMIG1259, name: Starship Grime}
+  ammo-mig/AMIG7543:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG1500, name: Brown for White}
+    - {code: AMIG1501, name: Grey for White}
+    - {code: AMIG1502, name: Dark Grey for White}
+    - {code: AMIG1503, name: Ochre for Light Sand}
+    - {code: AMIG1504, name: Brown for Desert Yellow}
+    - {code: AMIG1505, name: Grey for Yellow Sand}
+    - {code: AMIG1506, name: Brown for Dark Green}
+    - {code: AMIG1507, name: Tan for Yellow Green}
+    - {code: AMIG1508, name: Green for Grey Green}
+    - {code: AMIG1509, name: Blue for Dark Grey}
+    - {code: AMIG1510, name: Tan for 3 Tone Camo}
+    - {code: AMIG1511, name: Brown for Dark Yellow}
+  ammo-mig/AMIG7544:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG1400, name: Kursk Soil}
+    - {code: AMIG1401, name: Light Dust}
+    - {code: AMIG1402, name: Fresh Mud}
+    - {code: AMIG1403, name: Earth}
+    - {code: AMIG1404, name: North Africa Dust}
+    - {code: AMIG1405, name: Dark Mud}
+    - {code: AMIG1406, name: Damp Earth}
+    - {code: AMIG1407, name: Engine Grime}
+    - {code: AMIG1408, name: Fresh Engine Oil}
+    - {code: AMIG1409, name: Fuel Stains}
+    - {code: AMIG1410, name: Slimy Grime Dark}
+    - {code: AMIG1411, name: Slimy Grime Light}
+  ammo-mig/AMIG7545:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG1600, name: Light Grey}
+    - {code: AMIG1601, name: Medium Grey}
+    - {code: AMIG1602, name: Deep Grey}
+    - {code: AMIG1603, name: Dark Sea Blue}
+    - {code: AMIG1604, name: Pacific Dust}
+    - {code: AMIG1605, name: Dark Red Brown}
+    - {code: AMIG1606, name: Medium Tan}
+    - {code: AMIG1608, name: Dark Green Grey}
+    - {code: AMIG1611, name: Black Night}
+    - {code: AMIG1612, name: Green Brown}
+    - {code: AMIG1613, name: Blue Grey}
+    - {code: AMIG1614, name: Neutral Brown}
+    - {code: AMIG1615, name: Stone Grey for Black}
+    - {code: AMIG1616, name: Orange Brown}
+    - {code: AMIG1617, name: Blue Black}
+    - {code: AMIG1618, name: Deep Brown}
+    - {code: AMIG1619, name: Blue Dirt}
+    - {code: AMIG1620, name: Dust}
+    - {code: AMIG1621, name: Shadow for Desert Brown}
+    - {code: AMIG1622, name: Ochre for Sand Camo}
+  ammo-mig/AMIG7546:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG1000, name: Brown Wash For German Dark Yellow}
+    - {code: AMIG1001, name: Afrika Korps Wash}
+    - {code: AMIG1002, name: Tracks Wash}
+    - {code: AMIG1003, name: Interiors Wash}
+    - {code: AMIG1004, name: Light Rust Wash}
+    - {code: AMIG1005, name: Dark Brown Wash For Green Vehicles}
+    - {code: AMIG1006, name: Blue Wash For Panzer Grey}
+    - {code: AMIG1007, name: US Modern Vehicles Wash}
+    - {code: AMIG1008, name: Dark Wash}
+    - {code: AMIG1009, name: Starship Wash}
+    - {code: AMIG1010, name: Neutral Wash}
+    - {code: AMIG1011, name: Black Wash}
+  ammo-mig/AMIG7547:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG1200, name: Streaking Grime for Interiors}
+    - {code: AMIG1201, name: Streaking Grime for DAK}
+    - {code: AMIG1202, name: Streaking Grime for Panzer Grey}
+    - {code: AMIG1203, name: Streaking Grime}
+    - {code: AMIG1204, name: Streaking Rust Effects}
+    - {code: AMIG1205, name: Streaking Grime for Winter Vehicles}
+    - {code: AMIG1206, name: Dark Streaking Grime}
+    - {code: AMIG1207, name: Streaking Grime for US Modern Vehicles}
+    - {code: AMIG1208, name: Rainmarks Effects}
+    - {code: AMIG1209, name: Starship Streaking}
+  ammo-mig/AMIG7548:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG1700, name: Dry Light Soil}
+    - {code: AMIG1701, name: Thick Soil}
+    - {code: AMIG1702, name: Turned Earth}
+    - {code: AMIG1703, name: Moist Ground}
+    - {code: AMIG1704, name: Heavy Earth}
+    - {code: AMIG1705, name: Wet Mud}
+  ammo-mig/AMIG7549:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG1750, name: Dry Earth}
+    - {code: AMIG1751, name: Dry Steppe}
+    - {code: AMIG1752, name: Loose Ground}
+    - {code: AMIG1753, name: Turned Dirt}
+    - {code: AMIG1754, name: Damp Earth}
+    - {code: AMIG1755, name: Wet Ground}
   ammo-mig/AMIG7550:
     contentsFrom: stated
     contents:
@@ -9608,6 +9954,44 @@ products:
     - {code: AMIG0757, name: Bluish Black}
     - {code: AMIG0758, name: Satin Black}
     - {code: AMIG0759, name: Ash Black}
+  ammo-mig/AMIG7553:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG0092, name: Crystal Green}
+    - {code: AMIG0093, name: Crystal Red}
+    - {code: AMIG0094, name: Crystal Glass}
+    - {code: AMIG0095, name: Crystal Smoke}
+    - {code: AMIG0096, name: Crystal Periscope Green}
+    - {code: AMIG0097, name: Crystal Orange}
+    - {code: AMIG0098, name: Crystal Light Blue}
+    - {code: AMIG0099, name: Crystal Black Blue}
+  ammo-mig/AMIG7555:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG2054, name: Ultra-Matt Lucky Varnish}
+    - {code: AMIG2055, name: Matt Lucky Varnish}
+    - {code: AMIG2056, name: Satin Lucky Varnish}
+    - {code: AMIG2057, name: Glossy Lucky Varnish}
+  ammo-mig/AMIG7556:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG2240, name: Deep Oceans}
+    - {code: AMIG2241, name: Pacific Waters}
+    - {code: AMIG2242, name: Lake Waters}
+    - {code: AMIG2243, name: Wild River Waters}
+    - {code: AMIG2244, name: Slow River Waters}
+    - {code: AMIG2245, name: Clear Water}
+  ammo-mig/AMIG7557:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG2150, name: Arid Dry Ground}
+    - {code: AMIG2151, name: Dry Earth Ground}
+    - {code: AMIG2152, name: Light Earth Ground}
+    - {code: AMIG2153, name: Turned Earth Ground}
+    - {code: AMIG2154, name: Dark Mud Ground}
+    - {code: AMIG2155, name: Muddy Ground}
+    - {code: AMIG2156, name: Sand Ground}
+    - {code: AMIG2157, name: Asphalt Ground}
   ammo-mig/AMIG7559:
     contentsFrom: stated
     contents:
@@ -9645,6 +10029,16 @@ products:
     - {code: AMIG3061, name: Ochre}
     - {code: AMIG3062, name: Wet Sand}
     - {code: AMIG3063, name: Bluish Grey}
+  ammo-mig/AMIG7560:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG2022, name: One Shot Primer - White}
+    - {code: AMIG2023, name: One Shot Primer - Black}
+    - {code: AMIG2024, name: One Shot Primer - Grey}
+    - {code: AMIG2026, name: One Shot Primer - Brown Oxide}
+    - {code: AMIG2027, name: One Shot Primer - Sand Flesh}
+    - {code: AMIG2028, name: One Shot Primer - Green}
+    - {code: AMIG2041, name: One Shot Primer - Transparent}
   ammo-mig/AMIG7563:
     contentsFrom: stated
     contents:
@@ -9730,6 +10124,213 @@ products:
     - {code: AMIG1252, name: Red Brown}
     - {code: AMIG8212, name: Aqua Gloss Clear}
     - {code: AMIG2022, name: One Shot Primer - White}
+  ammo-mig/AMIG7802:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG0105, name: Washable Dust (RAL 8000)}
+    - {code: AMIG0106, name: Washable Sand (RAL 8020)}
+    - {code: AMIG1258, name: Streaking Dust}
+    - {code: AMIG1401, name: Light Dust}
+    - {code: AMIG1700, name: Dry Light Soil}
+    - {code: AMIG1701, name: Thick Soil}
+    - {code: AMIG1750, name: Dry Earth}
+    - {code: AMIG1751, name: Dry Steppe}
+    - {code: AMIG3002, name: Light Dust}
+    - {code: AMIG3012, name: Sand}
+    - {code: AMIG3523, name: Dusty Earth}
+  ammo-mig/AMIG7803:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG0024, name: Washable White Camo}
+    - {code: AMIG0050, name: Matt White}
+    - {code: AMIG1010, name: Neutral Wash}
+    - {code: AMIG1205, name: Streaking Grime for Winter Vehicles}
+    - {code: AMIG1254, name: Rust}
+    - {code: AMIG1255, name: Winter Grime}
+    - {code: AMIG1500, name: Brown for White}
+    - {code: AMIG1502, name: Dark Grey for White}
+    - {code: AMIG2011, name: Heavy Chipping Effects}
+    - {code: AMIG3501, name: White}
+  ammo-mig/AMIG7804:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG1008, name: Dark Wash}
+    - {code: AMIG0191, name: Steel}
+    - {code: AMIG0045, name: Gun Metal}
+    - {code: AMIG0187, name: Jet Exhaust Burnt Iron}
+    - {code: AMIG3510, name: Rust}
+    - {code: AMIG1253, name: Grime}
+    - {code: AMIG3001, name: Black}
+    - {code: AMIG3020, name: Metal Slag}
+    - {code: AMIG1407, name: Engine Grime}
+    - {code: AMIG1408, name: Fresh Engine Oil}
+    - {code: AMIG1409, name: Fuel Stains}
+  ammo-mig/AMIG7805:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG0040, name: Medium Rust}
+    - {code: AMIG0042, name: Old Rust}
+    - {code: AMIG1004, name: Light Rust Wash}
+    - {code: AMIG3005, name: Medium Rust}
+    - {code: AMIG3008, name: Track Rust}
+    - {code: AMIG3512, name: Dark Brown}
+    - {code: AMIG0041, name: Dark Rust}
+    - {code: AMIG1002, name: Tracks Wash}
+    - {code: AMIG1254, name: Rust}
+    - {code: AMIG3006, name: Light Rust}
+    - {code: AMIG3510, name: Rust}
+  ammo-mig/AMIG7808:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG0033, name: 'Rubber & Tires'}
+    - {code: AMIG0035, name: Dark Tracks}
+    - {code: AMIG0039, name: Light Rust}
+    - {code: AMIG0040, name: Medium Rust}
+    - {code: AMIG3021, name: Polished Metal}
+    - {code: AMIG3003, name: North Africa Dust}
+    - {code: AMIG1002, name: Tracks Wash}
+    - {code: AMIG3523, name: Dusty Earth}
+    - {code: AMIG3510, name: Rust}
+    - {code: AMIG1751, name: Dry Steppe}
+    - {code: AMIG1704, name: Heavy Earth}
+  ammo-mig/AMIG7810:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG0805, name: Medium Grey}
+    - {code: AMIG0853, name: Dirt}
+    - {code: AMIG0856, name: Light Grey}
+    - {code: AMIG0857, name: Navy Grey}
+    - {code: AMIG3501, name: White}
+    - {code: AMIG1257, name: Warm Dirty Grey}
+    - {code: AMIG3020, name: Metal Slag}
+    - {code: AMIG1203, name: Streaking Grime}
+    - {code: AMIG1602, name: Deep Grey}
+    - {code: AMIG1601, name: Medium Grey}
+    - {code: AMIG1600, name: Light Grey}
+  ammo-mig/AMIG7811:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG0822, name: Ochre}
+    - {code: AMIG3519, name: Light Flesh}
+    - {code: AMIG3528, name: Sky Blue}
+    - {code: AMIG0857, name: Navy Grey}
+    - {code: AMIG0862, name: Night Blue}
+    - {code: AMIG1619, name: Blue Dirt}
+    - {code: AMIG1601, name: Medium Grey}
+    - {code: AMIG1603, name: Dark Sea Blue}
+    - {code: AMIG1005, name: Dark Brown Wash For Green Vehicles}
+    - {code: AMIG1203, name: Streaking Grime}
+    - {code: AMIG3002, name: Light Dust}
+    - {code: AMIG2018, name: Enamel Odourless Thinner}
+  ammo-mig/AMIG7812:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG0826, name: Phthalo Green}
+    - {code: AMIG0806, name: Sky Blue}
+    - {code: AMIG0805, name: Medium Grey}
+    - {code: AMIG1613, name: Blue Grey}
+    - {code: AMIG1608, name: Dark Green Grey}
+    - {code: AMIG1612, name: Green Brown}
+    - {code: AMIG3513, name: Starship Filth}
+    - {code: AMIG3506, name: Field Green}
+    - {code: AMIG0858, name: Ash Black}
+    - {code: AMIG0853, name: Dirt}
+    - {code: AMIG1209, name: Starship Streaking}
+    - {code: AMIG3004, name: Europe Earth}
+    - {code: AMIG2018, name: Enamel Odourless Thinner}
+  ammo-mig/AMIG7813:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG0823, name: Medium Brown}
+    - {code: AMIG0737, name: Grime}
+    - {code: AMIG0759, name: Ash Black}
+    - {code: AMIG0739, name: Dark Green}
+    - {code: AMIG3512, name: Dark Brown}
+    - {code: AMIG1253, name: Grime}
+    - {code: AMIG3004, name: Europe Earth}
+    - {code: AMIG1602, name: Deep Grey}
+    - {code: AMIG1601, name: Medium Grey}
+    - {code: AMIG1615, name: Stone Grey for Black}
+    - {code: AMIG1618, name: Deep Brown}
+    - {code: AMIG2018, name: Enamel Odourless Thinner}
+  ammo-mig/AMIG7814:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG2018, name: Enamel Odourless Thinner}
+    - {code: AMIG2010, name: Scratches Effects}
+    - {code: AMIG1612, name: Green Brown}
+    - {code: AMIG1615, name: Stone Grey for Black}
+    - {code: AMIG1407, name: Engine Grime}
+    - {code: AMIG1408, name: Fresh Engine Oil}
+    - {code: AMIG3512, name: Dark Brown}
+    - {code: AMIG3015, name: Brick Dust}
+    - {code: AMIG0855, name: Starship Filth}
+    - {code: AMIG0187, name: Jet Exhaust Burnt Iron}
+  ammo-mig/AMIG7815:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG0801, name: Basalt}
+    - {code: AMIG0814, name: Olive Drab}
+    - {code: AMIG0866, name: Dark Green}
+    - {code: AMIG0855, name: Starship Filth}
+    - {code: AMIG3517, name: Buff}
+    - {code: AMIG3509, name: Medium Grey}
+    - {code: AMIG1800, name: Fresh Engine Oil}
+    - {code: AMIG1618, name: Deep Brown}
+    - {code: AMIG1602, name: Deep Grey}
+    - {code: AMIG1608, name: Dark Green Grey}
+    - {code: AMIG3011, name: Airfield Dust}
+    - {code: AMIG2018, name: Enamel Odourless Thinner}
+  ammo-mig/AMIG7816:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG1400, name: Kursk Soil}
+    - {code: AMIG3014, name: Russian Earth}
+    - {code: AMIG3002, name: Light Dust}
+    - {code: AMIG1751, name: Dry Steppe}
+    - {code: AMIG1703, name: Moist Ground}
+    - {code: AMIG1005, name: Dark Brown Wash For Green Vehicles}
+    - {code: AMIG1000, name: Brown Wash For German Dark Yellow}
+    - {code: AMIG1253, name: Grime}
+    - {code: AMIG1800, name: Fresh Engine Oil}
+    - {code: AMIG0852, name: Earth}
+    - {code: AMIG0853, name: Dirt}
+  ammo-mig/AMIG7820:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG1011, name: Black Wash}
+    - {code: AMIG1618, name: Deep Brown}
+    - {code: AMIG1253, name: Grime}
+    - {code: AMIG1257, name: Warm Dirty Grey}
+    - {code: AMIG3007, name: Dark Earth}
+    - {code: AMIG3013, name: Rubble}
+    - {code: AMIG1752, name: Loose Ground}
+    - {code: AMIG1704, name: Heavy Earth}
+    - {code: AMIG1408, name: Fresh Engine Oil}
+    - {code: AMIG2018, name: Enamel Odourless Thinner}
+  ammo-mig/AMIG7823:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG1005, name: Dark Brown Wash For Green Vehicles}
+    - {code: AMIG3509, name: Medium Grey}
+    - {code: AMIG3510, name: Rust}
+    - {code: AMIG3512, name: Dark Brown}
+    - {code: AMIG3532, name: Starship Bay Sludge}
+    - {code: AMIG1254, name: Rust}
+    - {code: AMIG1411, name: Slimy Grime Light}
+    - {code: ATOM-20064, name: Chipping}
+    - {code: AMIG2018, name: Enamel Odourless Thinner}
+    - {code: AMIG1802, name: Wet Effects}
+  ammo-mig/AMIG7834:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG2158, name: Concrete Texture}
+    - {code: AMIG0601, name: Light Grey}
+    - {code: AMIG0603, name: Basalt Grey}
+    - {code: AMIG0738, name: Starship Filth}
+    - {code: AMIG3513, name: Starship Filth}
+    - {code: AMIG0735, name: Earth}
+    - {code: AMIG0759, name: Ash Black}
   ammo-mig/AMIG7861:
     contentsFrom: stated
     contents:
@@ -9762,6 +10363,1091 @@ products:
     - {code: AMIG0345, name: Alcoa Aluminium}
     - {code: AMIG0328, name: San Marino Blue}
     - {code: AMIG0346, name: Mineral Grau}
+  ammo-mig/AMIG7865:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG0348, name: Basalt Black}
+    - {code: AMIG0347, name: Selenit Grau}
+    - {code: AMIG0346, name: Mineral Grau}
+    - {code: AMIG0345, name: Alcoa Aluminium}
+  ammo-mig/AMIG7866:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG0313, name: Rosso Corsa Racing}
+    - {code: AMIG0305, name: Giallo Modena}
+    - {code: AMIG0300, name: Pure White}
+    - {code: AMIG0341, name: Satin Black}
+    - {code: AMIG0353, name: Rosso Metallizzato}
+    - {code: AMIG0346, name: Mineral Grau}
+  ammo-mig/AMIG7867:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG0300, name: Pure White}
+    - {code: AMIG0311, name: MP4 Red}
+    - {code: AMIG0310, name: Repsol Red}
+    - {code: AMIG0339, name: Carbon Fibre}
+  ammo-mig/AMIG7868:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG0300, name: Pure White}
+    - {code: AMIG0307, name: Repsol Orange}
+    - {code: AMIG0310, name: Repsol Red}
+  ammo-mig/AMIG7869:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG0351, name: RB Pearl Blue}
+    - {code: AMIG0306, name: RB Yellow}
+    - {code: AMIG0312, name: '50''s 60''s Rosso Corsa'}
+  ammo-mig/AMIG7997:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG3512, name: Dark Brown}
+    - {code: AMIG3510, name: Rust}
+    - {code: AMIG3514, name: Earth}
+  ammo-mig/AMIG7998:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG1005, name: Dark Brown Wash For Green Vehicles}
+    - {code: AMIG1203, name: Streaking Grime}
+    - {code: AMIG1204, name: Streaking Rust Effects}
+    - {code: AMIG1208, name: Rainmarks Effects}
+    - {code: AMIG1004, name: Light Rust Wash}
+  ammo-mig/AMIG7999:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG1405, name: Dark Mud}
+    - {code: AMIG1702, name: Turned Earth}
+    - {code: AMIG1705, name: Wet Mud}
+    - {code: AMIG2155, name: Muddy Ground}
+  ammo-mig/ATOM-20600:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20163, name: Matt Black}
+    - {code: ATOM-20000, name: Matt White}
+    - {code: ATOM-20004, name: Wood}
+    - {code: ATOM-20050, name: Dark Wood}
+    - {code: ATOM-20131, name: Seal Grey}
+    - {code: ATOM-20134, name: Blue Gray}
+  ammo-mig/ATOM-20601:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20124, name: Light Gray}
+    - {code: ATOM-20135, name: Grey}
+    - {code: ATOM-20145, name: Neutral Gray}
+    - {code: ATOM-20158, name: Schwarzgrau RLM 66}
+    - {code: ATOM-20004, name: Wood}
+    - {code: ATOM-20046, name: Rotbraun RAL 8012}
+  ammo-mig/ATOM-20602:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20124, name: Light Gray}
+    - {code: ATOM-20129, name: Light Ghost Gray}
+    - {code: ATOM-20102, name: Ocean Blue}
+    - {code: ATOM-20031, name: Blood Red}
+  ammo-mig/ATOM-20603:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20134, name: Blue Gray}
+    - {code: ATOM-20146, name: Dark Grey}
+    - {code: ATOM-20160, name: Dunkelgrau RAL 7021}
+    - {code: ATOM-20102, name: Ocean Blue}
+    - {code: ATOM-20136, name: Intermediate Blue}
+    - {code: ATOM-20106, name: Navy Blue}
+  ammo-mig/ATOM-20604:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20133, name: Dark Ghost Gray}
+    - {code: ATOM-20148, name: Shadow Grey}
+    - {code: ATOM-20158, name: Schwarzgrau RLM 66}
+    - {code: ATOM-20029, name: Red}
+  ammo-mig/ATOM-20605:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20148, name: Shadow Grey}
+    - {code: ATOM-20004, name: Wood}
+    - {code: ATOM-20061, name: NATO Brown}
+    - {code: ATOM-20056, name: Burnt Brown}
+  ammo-mig/ATOM-20606:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20158, name: Schwarzgrau RLM 66}
+    - {code: ATOM-20050, name: Dark Wood}
+    - {code: ATOM-20075, name: Hellgrün / Chromate Green}
+    - {code: ATOM-20083, name: Green Base}
+    - {code: ATOM-20086, name: Duck Egg Green}
+    - {code: ATOM-20160, name: Dunkelgrau RAL 7021}
+  ammo-mig/ATOM-20607:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20124, name: Light Gray}
+    - {code: ATOM-20146, name: Dark Grey}
+    - {code: ATOM-20030, name: Imperial Red}
+    - {code: ATOM-20004, name: Wood}
+  ammo-mig/ATOM-20608:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20120, name: Baby Blue}
+    - {code: ATOM-20118, name: Sapphire Blue}
+    - {code: ATOM-20106, name: Navy Blue}
+    - {code: ATOM-20128, name: Interior Light Green}
+    - {code: ATOM-20084, name: Bright Green}
+    - {code: ATOM-20160, name: Dunkelgrau RAL 7021}
+  ammo-mig/ATOM-20681:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20000, name: Matt White}
+    - {code: ATOM-20001, name: Satin White}
+    - {code: ATOM-20002, name: Cremeweiss RAL 9001}
+    - {code: ATOM-20003, name: Midgrey}
+    - {code: ATOM-20004, name: Wood}
+    - {code: ATOM-20005, name: Dunkelgelb DG III}
+    - {code: ATOM-20006, name: German Sand Beige RAL 8031}
+    - {code: ATOM-20007, name: Desert Sand}
+    - {code: ATOM-20008, name: 'IDF Sand Grey ''73'}
+    - {code: ATOM-20009, name: US Desert Tan}
+    - {code: ATOM-20010, name: Dunkelgelb DG I}
+    - {code: ATOM-20011, name: Sand Grey}
+    - {code: ATOM-20012, name: Dunkelgelb}
+    - {code: ATOM-20013, name: Zinc Chromate Yellow}
+    - {code: ATOM-20014, name: Ochre}
+    - {code: ATOM-20015, name: Gelbbraun 8020}
+    - {code: ATOM-20016, name: Faded Yellow}
+    - {code: ATOM-20017, name: Lemon Yellow}
+    - {code: ATOM-20018, name: Yellow}
+    - {code: ATOM-20019, name: Sunny Yellow}
+    - {code: ATOM-20020, name: Gold Yellow}
+    - {code: ATOM-20021, name: Sand Yellow}
+    - {code: ATOM-20022, name: Mustard}
+    - {code: ATOM-20023, name: Light Rust}
+    - {code: ATOM-20024, name: Sandgelb RLM 79}
+    - {code: ATOM-20025, name: Khaki Green}
+    - {code: ATOM-20026, name: Bright Orange}
+    - {code: ATOM-20027, name: Orange}
+    - {code: ATOM-20028, name: Scarlet Red}
+    - {code: ATOM-20029, name: Red}
+    - {code: ATOM-20030, name: Imperial Red}
+    - {code: ATOM-20031, name: Blood Red}
+    - {code: ATOM-20032, name: Carmine}
+    - {code: ATOM-20033, name: Magenta}
+    - {code: ATOM-20034, name: Fuchsia}
+    - {code: ATOM-20035, name: Coral Pink}
+    - {code: ATOM-20036, name: Vintage Pink}
+    - {code: ATOM-20037, name: Dark Nude Pink}
+    - {code: ATOM-20038, name: Glacier Pink}
+    - {code: ATOM-20039, name: Pink Flesh}
+    - {code: ATOM-20040, name: Light Pink Flesh}
+    - {code: ATOM-20041, name: Basic Skin}
+    - {code: ATOM-20042, name: Light Skin}
+    - {code: ATOM-20043, name: Warm Skin}
+    - {code: ATOM-20044, name: Beige Pink}
+    - {code: ATOM-20045, name: Rust}
+    - {code: ATOM-20046, name: Rotbraun RAL 8012}
+    - {code: ATOM-20047, name: Dark Rust}
+    - {code: ATOM-20048, name: Clay Brown}
+    - {code: ATOM-20049, name: British Uniform}
+    - {code: ATOM-20050, name: Dark Wood}
+    - {code: ATOM-20051, name: Earth}
+    - {code: ATOM-20052, name: Earth Brown}
+    - {code: ATOM-20053, name: Red Brick}
+    - {code: ATOM-20054, name: Old Rust}
+    - {code: ATOM-20055, name: Umber Brown}
+    - {code: ATOM-20056, name: Burnt Brown}
+    - {code: ATOM-20057, name: Brown}
+    - {code: ATOM-20058, name: Leather}
+    - {code: ATOM-20059, name: Braunviolett RLM 81}
+  ammo-mig/ATOM-20682:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20060, name: Coffee Brown}
+    - {code: ATOM-20061, name: NATO Brown}
+    - {code: ATOM-20062, name: Schokobraun RAL 8017}
+    - {code: ATOM-20063, name: Black Brown}
+    - {code: ATOM-20064, name: Chipping}
+    - {code: ATOM-20065, name: Dark Olive Drab}
+    - {code: ATOM-20066, name: NATO Green}
+    - {code: ATOM-20067, name: Olivgrün (RLM 71)}
+    - {code: ATOM-20068, name: IJA Kawasaki Green}
+    - {code: ATOM-20069, name: Olive Drab}
+    - {code: ATOM-20070, name: Sinai Grey}
+    - {code: ATOM-20071, name: Russian Green 4BO}
+    - {code: ATOM-20072, name: Dark Olive Green}
+    - {code: ATOM-20073, name: Yellow Green}
+    - {code: ATOM-20074, name: Zinc Chromate Green}
+    - {code: ATOM-20075, name: Hellgrün / Chromate Green}
+    - {code: ATOM-20076, name: IJA Nakajima Green}
+    - {code: ATOM-20077, name: Dunkelgrün RLM 81}
+    - {code: ATOM-20078, name: Grau RLM 02}
+    - {code: ATOM-20079, name: Olivgrün}
+    - {code: ATOM-20080, name: Field Grey}
+    - {code: ATOM-20081, name: Resedagrün (RAL 6011)}
+    - {code: ATOM-20082, name: Pacific Green}
+    - {code: ATOM-20083, name: Green Base}
+    - {code: ATOM-20084, name: Bright Green}
+    - {code: ATOM-20085, name: Faded Green}
+    - {code: ATOM-20086, name: Duck Egg Green}
+    - {code: ATOM-20087, name: Bile Green}
+    - {code: ATOM-20088, name: Pistachio}
+    - {code: ATOM-20089, name: Lime Green}
+    - {code: ATOM-20090, name: Troll Green}
+    - {code: ATOM-20091, name: Fern Green}
+    - {code: ATOM-20092, name: Dark Green}
+    - {code: ATOM-20093, name: Forest Green}
+    - {code: ATOM-20094, name: Phthalo Green}
+    - {code: ATOM-20095, name: IJN Mitsubishi Green}
+    - {code: ATOM-20096, name: IJN Nakajima Dark Green}
+    - {code: ATOM-20097, name: Atlantic Green}
+    - {code: ATOM-20098, name: Deep Green}
+    - {code: ATOM-20099, name: Russian Green Uniform}
+    - {code: ATOM-20100, name: Green Grey}
+    - {code: ATOM-20101, name: Schwarzgrün RLM 70}
+    - {code: ATOM-20102, name: Ocean Blue}
+    - {code: ATOM-20103, name: Marine Blue}
+    - {code: ATOM-20104, name: Bluish Grey}
+    - {code: ATOM-20105, name: French Blue}
+    - {code: ATOM-20106, name: Navy Blue}
+    - {code: ATOM-20107, name: Uniform Blue}
+    - {code: ATOM-20108, name: Prussian Blue}
+    - {code: ATOM-20109, name: Deep Cyan}
+    - {code: ATOM-20110, name: Blue}
+    - {code: ATOM-20111, name: Cyan}
+    - {code: ATOM-20112, name: Bright Blue}
+    - {code: ATOM-20113, name: Green Blue}
+    - {code: ATOM-20114, name: Turquoise Green}
+    - {code: ATOM-20115, name: Jade Green}
+    - {code: ATOM-20116, name: Aquamarine}
+    - {code: ATOM-20117, name: Duck Blue}
+    - {code: ATOM-20118, name: Sapphire Blue}
+    - {code: ATOM-20119, name: Azure Blue}
+  ammo-mig/ATOM-20683:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20000, name: Matt White}
+    - {code: ATOM-20002, name: Cremeweiss RAL 9001}
+    - {code: ATOM-20003, name: Midgrey}
+    - {code: ATOM-20004, name: Wood}
+    - {code: ATOM-20005, name: Dunkelgelb DG III}
+    - {code: ATOM-20006, name: German Sand Beige RAL 8031}
+    - {code: ATOM-20007, name: Desert Sand}
+    - {code: ATOM-20008, name: 'IDF Sand Grey ''73'}
+    - {code: ATOM-20009, name: US Desert Tan}
+    - {code: ATOM-20010, name: Dunkelgelb DG I}
+    - {code: ATOM-20011, name: Sand Grey}
+    - {code: ATOM-20012, name: Dunkelgelb}
+    - {code: ATOM-20014, name: Ochre}
+    - {code: ATOM-20015, name: Gelbbraun 8020}
+    - {code: ATOM-20016, name: Faded Yellow}
+    - {code: ATOM-20018, name: Yellow}
+    - {code: ATOM-20023, name: Light Rust}
+    - {code: ATOM-20025, name: Khaki Green}
+    - {code: ATOM-20026, name: Bright Orange}
+    - {code: ATOM-20029, name: Red}
+    - {code: ATOM-20039, name: Pink Flesh}
+    - {code: ATOM-20041, name: Basic Skin}
+    - {code: ATOM-20042, name: Light Skin}
+    - {code: ATOM-20043, name: Warm Skin}
+    - {code: ATOM-20044, name: Beige Pink}
+    - {code: ATOM-20045, name: Rust}
+    - {code: ATOM-20046, name: Rotbraun RAL 8012}
+    - {code: ATOM-20047, name: Dark Rust}
+    - {code: ATOM-20048, name: Clay Brown}
+    - {code: ATOM-20049, name: British Uniform}
+    - {code: ATOM-20050, name: Dark Wood}
+    - {code: ATOM-20051, name: Earth}
+    - {code: ATOM-20052, name: Earth Brown}
+    - {code: ATOM-20053, name: Red Brick}
+    - {code: ATOM-20054, name: Old Rust}
+    - {code: ATOM-20055, name: Umber Brown}
+    - {code: ATOM-20056, name: Burnt Brown}
+    - {code: ATOM-20058, name: Leather}
+    - {code: ATOM-20060, name: Coffee Brown}
+    - {code: ATOM-20061, name: NATO Brown}
+    - {code: ATOM-20062, name: Schokobraun RAL 8017}
+    - {code: ATOM-20063, name: Black Brown}
+    - {code: ATOM-20064, name: Chipping}
+    - {code: ATOM-20065, name: Dark Olive Drab}
+    - {code: ATOM-20066, name: NATO Green}
+    - {code: ATOM-20067, name: Olivgrün (RLM 71)}
+    - {code: ATOM-20069, name: Olive Drab}
+    - {code: ATOM-20070, name: Sinai Grey}
+    - {code: ATOM-20071, name: Russian Green 4BO}
+    - {code: ATOM-20072, name: Dark Olive Green}
+    - {code: ATOM-20073, name: Yellow Green}
+    - {code: ATOM-20075, name: Hellgrün / Chromate Green}
+    - {code: ATOM-20079, name: Olivgrün}
+    - {code: ATOM-20080, name: Field Grey}
+    - {code: ATOM-20081, name: Resedagrün (RAL 6011)}
+    - {code: ATOM-20083, name: Green Base}
+    - {code: ATOM-20084, name: Bright Green}
+    - {code: ATOM-20085, name: Faded Green}
+    - {code: ATOM-20086, name: Duck Egg Green}
+    - {code: ATOM-20092, name: Dark Green}
+    - {code: ATOM-20093, name: Forest Green}
+    - {code: ATOM-20094, name: Phthalo Green}
+    - {code: ATOM-20099, name: Russian Green Uniform}
+    - {code: ATOM-20100, name: Green Grey}
+    - {code: ATOM-20101, name: Schwarzgrün RLM 70}
+    - {code: ATOM-20107, name: Uniform Blue}
+    - {code: ATOM-20110, name: Blue}
+    - {code: ATOM-20114, name: Turquoise Green}
+    - {code: ATOM-20123, name: Cold Gray}
+    - {code: ATOM-20132, name: Stone Grey}
+    - {code: ATOM-20133, name: Dark Ghost Gray}
+    - {code: ATOM-20143, name: Dust}
+    - {code: ATOM-20144, name: Zimmerit}
+    - {code: ATOM-20145, name: Neutral Gray}
+    - {code: ATOM-20146, name: Dark Grey}
+    - {code: ATOM-20149, name: Grey Brown}
+    - {code: ATOM-20159, name: 'Rubber & Tires'}
+    - {code: ATOM-20161, name: NATO Black}
+    - {code: ATOM-20163, name: Matt Black}
+    - {code: ATOM-20164, name: Silver}
+    - {code: ATOM-20165, name: Aluminum}
+    - {code: ATOM-20166, name: Steel}
+    - {code: ATOM-20167, name: Gun Metal}
+    - {code: ATOM-20172, name: Gold}
+    - {code: ATOM-20173, name: Brass}
+    - {code: ATOM-20177, name: Washable White}
+    - {code: ATOM-20178, name: Washable Dust}
+    - {code: ATOM-20179, name: Washable Sand}
+    - {code: ATOM-20500, name: Thinner and Cleaner}
+    - {code: ATOM-20501, name: Thinner and Cleaner with Retarder}
+    - {code: ATOM-20502, name: Chipping Effect}
+  ammo-mig/ATOM-20685:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20120, name: Baby Blue}
+    - {code: ATOM-20121, name: Air Superiority Blue}
+    - {code: ATOM-20122, name: Light Blue}
+    - {code: ATOM-20123, name: Cold Gray}
+    - {code: ATOM-20124, name: Light Gray}
+    - {code: ATOM-20125, name: Light Gray Green}
+    - {code: ATOM-20126, name: Hellblau RLM 78}
+    - {code: ATOM-20127, name: Hellblau RLM 65}
+    - {code: ATOM-20128, name: Interior Light Green}
+    - {code: ATOM-20129, name: Light Ghost Gray}
+    - {code: ATOM-20130, name: Pale Grey (RLM 76)}
+    - {code: ATOM-20131, name: Seal Grey}
+    - {code: ATOM-20132, name: Stone Grey}
+    - {code: ATOM-20133, name: Dark Ghost Gray}
+    - {code: ATOM-20134, name: Blue Gray}
+    - {code: ATOM-20135, name: Grey}
+    - {code: ATOM-20136, name: Intermediate Blue}
+    - {code: ATOM-20137, name: Ocean Grey}
+    - {code: ATOM-20138, name: Light Grey Green}
+    - {code: ATOM-20139, name: Nakajima Interior Green}
+    - {code: ATOM-20140, name: Sky Green}
+    - {code: ATOM-20141, name: IJN Ash Grey}
+    - {code: ATOM-20142, name: IJA Grey Green}
+    - {code: ATOM-20143, name: Dust}
+    - {code: ATOM-20144, name: Zimmerit}
+    - {code: ATOM-20145, name: Neutral Gray}
+    - {code: ATOM-20146, name: Dark Grey}
+    - {code: ATOM-20147, name: Grauviolett RLM 75}
+    - {code: ATOM-20148, name: Shadow Grey}
+    - {code: ATOM-20149, name: Grey Brown}
+    - {code: ATOM-20150, name: Violet}
+    - {code: ATOM-20151, name: Purple}
+    - {code: ATOM-20152, name: Amethyst}
+    - {code: ATOM-20153, name: Orchid}
+    - {code: ATOM-20154, name: Light Plum}
+    - {code: ATOM-20155, name: Mauve}
+    - {code: ATOM-20156, name: Putrid Flesh}
+    - {code: ATOM-20157, name: Graugrün RLM 74}
+    - {code: ATOM-20158, name: Schwarzgrau RLM 66}
+    - {code: ATOM-20159, name: 'Rubber & Tires'}
+    - {code: ATOM-20160, name: Dunkelgrau RAL 7021}
+    - {code: ATOM-20161, name: NATO Black}
+    - {code: ATOM-20162, name: Satin Black}
+    - {code: ATOM-20163, name: Matt Black}
+    - {code: ATOM-20164, name: Silver}
+    - {code: ATOM-20165, name: Aluminum}
+    - {code: ATOM-20166, name: Steel}
+    - {code: ATOM-20167, name: Gun Metal}
+    - {code: ATOM-20168, name: Metallic Black}
+    - {code: ATOM-20169, name: Burnt Iron}
+    - {code: ATOM-20170, name: Copper}
+    - {code: ATOM-20171, name: Gold Pink}
+    - {code: ATOM-20172, name: Gold}
+    - {code: ATOM-20173, name: Brass}
+    - {code: ATOM-20174, name: Metallic Red}
+    - {code: ATOM-20175, name: Aotake Green}
+    - {code: ATOM-20176, name: Aotake Blue}
+    - {code: ATOM-20177, name: Washable White}
+    - {code: ATOM-20178, name: Washable Dust}
+    - {code: ATOM-20179, name: Washable Sand}
+  ammo-mig/ATOM-20700:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20001, name: Satin White}
+    - {code: ATOM-20051, name: Earth}
+    - {code: ATOM-20074, name: Zinc Chromate Green}
+    - {code: ATOM-20077, name: Dunkelgrün RLM 81}
+    - {code: ATOM-20124, name: Light Gray}
+    - {code: ATOM-20129, name: Light Ghost Gray}
+    - {code: ATOM-20131, name: Seal Grey}
+    - {code: ATOM-20133, name: Dark Ghost Gray}
+    - {code: ATOM-20134, name: Blue Gray}
+    - {code: ATOM-20138, name: Light Grey Green}
+    - {code: ATOM-20148, name: Shadow Grey}
+    - {code: ATOM-20162, name: Satin Black}
+  ammo-mig/ATOM-20701:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20078, name: Grau RLM 02}
+    - {code: ATOM-20101, name: Schwarzgrün RLM 70}
+    - {code: ATOM-20067, name: Olivgrün (RLM 71)}
+    - {code: ATOM-20127, name: Hellblau RLM 65}
+    - {code: ATOM-20024, name: Sandgelb RLM 79}
+    - {code: ATOM-20126, name: Hellblau RLM 78}
+    - {code: ATOM-20157, name: Graugrün RLM 74}
+    - {code: ATOM-20147, name: Grauviolett RLM 75}
+    - {code: ATOM-20130, name: Pale Grey (RLM 76)}
+    - {code: ATOM-20059, name: Braunviolett RLM 81}
+    - {code: ATOM-20075, name: Hellgrün / Chromate Green}
+    - {code: ATOM-20141, name: IJN Ash Grey}
+  ammo-mig/ATOM-20702:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20164, name: Silver}
+    - {code: ATOM-20165, name: Aluminum}
+    - {code: ATOM-20166, name: Steel}
+    - {code: ATOM-20167, name: Gun Metal}
+    - {code: ATOM-20169, name: Burnt Iron}
+    - {code: ATOM-20170, name: Copper}
+    - {code: ATOM-20171, name: Gold Pink}
+    - {code: ATOM-20172, name: Gold}
+    - {code: ATOM-20173, name: Brass}
+    - {code: ATOM-20174, name: Metallic Red}
+    - {code: ATOM-20175, name: Aotake Green}
+    - {code: ATOM-20176, name: Aotake Blue}
+  ammo-mig/ATOM-20703:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20047, name: Dark Rust}
+    - {code: ATOM-20051, name: Earth}
+    - {code: ATOM-20052, name: Earth Brown}
+    - {code: ATOM-20053, name: Red Brick}
+    - {code: ATOM-20054, name: Old Rust}
+    - {code: ATOM-20055, name: Umber Brown}
+    - {code: ATOM-20056, name: Burnt Brown}
+    - {code: ATOM-20057, name: Brown}
+    - {code: ATOM-20064, name: Chipping}
+    - {code: ATOM-20063, name: Black Brown}
+    - {code: ATOM-20060, name: Coffee Brown}
+    - {code: ATOM-20058, name: Leather}
+  ammo-mig/ATOM-20704:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20002, name: Cremeweiss RAL 9001}
+    - {code: ATOM-20005, name: Dunkelgelb DG III}
+    - {code: ATOM-20010, name: Dunkelgelb DG I}
+    - {code: ATOM-20012, name: Dunkelgelb}
+    - {code: ATOM-20046, name: Rotbraun RAL 8012}
+    - {code: ATOM-20062, name: Schokobraun RAL 8017}
+    - {code: ATOM-20067, name: Olivgrün (RLM 71)}
+    - {code: ATOM-20080, name: Field Grey}
+    - {code: ATOM-20081, name: Resedagrün (RAL 6011)}
+    - {code: ATOM-20144, name: Zimmerit}
+    - {code: ATOM-20160, name: Dunkelgrau RAL 7021}
+    - {code: ATOM-20177, name: Washable White}
+  ammo-mig/ATOM-20705:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20071, name: Russian Green 4BO}
+    - {code: ATOM-20098, name: Deep Green}
+    - {code: ATOM-20092, name: Dark Green}
+    - {code: ATOM-20069, name: Olive Drab}
+    - {code: ATOM-20083, name: Green Base}
+    - {code: ATOM-20072, name: Dark Olive Green}
+    - {code: ATOM-20073, name: Yellow Green}
+    - {code: ATOM-20063, name: Black Brown}
+    - {code: ATOM-20163, name: Matt Black}
+    - {code: ATOM-20000, name: Matt White}
+    - {code: ATOM-20029, name: Red}
+    - {code: ATOM-20177, name: Washable White}
+  ammo-mig/ATOM-20706:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20000, name: Matt White}
+    - {code: ATOM-20163, name: Matt Black}
+    - {code: ATOM-20029, name: Red}
+    - {code: ATOM-20018, name: Yellow}
+    - {code: ATOM-20110, name: Blue}
+    - {code: ATOM-20033, name: Magenta}
+    - {code: ATOM-20027, name: Orange}
+    - {code: ATOM-20084, name: Bright Green}
+    - {code: ATOM-20151, name: Purple}
+    - {code: ATOM-20051, name: Earth}
+    - {code: ATOM-20055, name: Umber Brown}
+    - {code: ATOM-20041, name: Basic Skin}
+  ammo-mig/ATOM-20707:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20108, name: Prussian Blue}
+    - {code: ATOM-20150, name: Violet}
+    - {code: ATOM-20092, name: Dark Green}
+    - {code: ATOM-20022, name: Mustard}
+    - {code: ATOM-20016, name: Faded Yellow}
+    - {code: ATOM-20045, name: Rust}
+    - {code: ATOM-20032, name: Carmine}
+    - {code: ATOM-20034, name: Fuchsia}
+    - {code: ATOM-20002, name: Cremeweiss RAL 9001}
+    - {code: ATOM-20042, name: Light Skin}
+    - {code: ATOM-20058, name: Leather}
+    - {code: ATOM-20114, name: Turquoise Green}
+  ammo-mig/ATOM-20713:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20079, name: Olivgrün}
+    - {code: ATOM-20131, name: Seal Grey}
+    - {code: ATOM-20162, name: Satin Black}
+    - {code: ATOM-20165, name: Aluminum}
+    - {code: ATOM-20173, name: Brass}
+    - {code: ATOM-20176, name: Aotake Blue}
+  ammo-mig/ATOM-20714:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20023, name: Light Rust}
+    - {code: ATOM-20045, name: Rust}
+    - {code: ATOM-20047, name: Dark Rust}
+    - {code: ATOM-20058, name: Leather}
+    - {code: ATOM-20062, name: Schokobraun RAL 8017}
+    - {code: ATOM-20064, name: Chipping}
+  ammo-mig/ATOM-20715:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20065, name: Dark Olive Drab}
+    - {code: ATOM-20067, name: Olivgrün (RLM 71)}
+    - {code: ATOM-20070, name: Sinai Grey}
+    - {code: ATOM-20071, name: Russian Green 4BO}
+    - {code: ATOM-20081, name: Resedagrün (RAL 6011)}
+    - {code: ATOM-20177, name: Washable White}
+  ammo-mig/ATOM-20719:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20066, name: NATO Green}
+    - {code: ATOM-20061, name: NATO Brown}
+    - {code: ATOM-20161, name: NATO Black}
+    - {code: ATOM-20009, name: US Desert Tan}
+  ammo-mig/ATOM-20720:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20002, name: Cremeweiss RAL 9001}
+    - {code: ATOM-20012, name: Dunkelgelb}
+    - {code: ATOM-20046, name: Rotbraun RAL 8012}
+    - {code: ATOM-20062, name: Schokobraun RAL 8017}
+    - {code: ATOM-20067, name: Olivgrün (RLM 71)}
+    - {code: ATOM-20158, name: Schwarzgrau RLM 66}
+  ammo-mig/ATOM-20721:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20163, name: Matt Black}
+    - {code: ATOM-20159, name: 'Rubber & Tires'}
+    - {code: ATOM-20063, name: Black Brown}
+    - {code: ATOM-20054, name: Old Rust}
+    - {code: ATOM-20047, name: Dark Rust}
+    - {code: ATOM-20045, name: Rust}
+  ammo-mig/ATOM-20722:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20046, name: Rotbraun RAL 8012}
+    - {code: ATOM-20002, name: Cremeweiss RAL 9001}
+    - {code: ATOM-20084, name: Bright Green}
+    - {code: AMIG0096, name: Crystal Periscope Green}
+    - {code: ATOM-20160, name: Dunkelgrau RAL 7021}
+    - {code: ATOM-20058, name: Leather}
+  ammo-mig/ATOM-20723:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20004, name: Wood}
+    - {code: ATOM-20008, name: 'IDF Sand Grey ''73'}
+    - {code: ATOM-20005, name: Dunkelgelb DG III}
+    - {code: ATOM-20062, name: Schokobraun RAL 8017}
+    - {code: ATOM-20167, name: Gun Metal}
+    - {code: ATOM-20047, name: Dark Rust}
+  ammo-mig/ATOM-20724:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20045, name: Rust}
+    - {code: ATOM-20047, name: Dark Rust}
+    - {code: ATOM-20054, name: Old Rust}
+    - {code: ATOM-20063, name: Black Brown}
+  ammo-mig/ATOM-20725:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20159, name: 'Rubber & Tires'}
+    - {code: ATOM-20160, name: Dunkelgrau RAL 7021}
+    - {code: ATOM-20163, name: Matt Black}
+    - {code: ATOM-20178, name: Washable Dust}
+  ammo-mig/ATOM-20726:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20079, name: Olivgrün}
+    - {code: ATOM-20010, name: Dunkelgelb DG I}
+    - {code: ATOM-20062, name: Schokobraun RAL 8017}
+    - {code: ATOM-20177, name: Washable White}
+    - {code: ATOM-20064, name: Chipping}
+    - {code: ATOM-20006, name: German Sand Beige RAL 8031}
+  ammo-mig/ATOM-20727:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20010, name: Dunkelgelb DG I}
+    - {code: ATOM-20079, name: Olivgrün}
+    - {code: ATOM-20062, name: Schokobraun RAL 8017}
+    - {code: ATOM-20158, name: Schwarzgrau RLM 66}
+    - {code: ATOM-20177, name: Washable White}
+    - {code: ATOM-20160, name: Dunkelgrau RAL 7021}
+  ammo-mig/ATOM-20728:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20067, name: Olivgrün (RLM 71)}
+    - {code: ATOM-20081, name: Resedagrün (RAL 6011)}
+    - {code: ATOM-20062, name: Schokobraun RAL 8017}
+    - {code: ATOM-20010, name: Dunkelgelb DG I}
+    - {code: ATOM-20005, name: Dunkelgelb DG III}
+    - {code: ATOM-20046, name: Rotbraun RAL 8012}
+  ammo-mig/ATOM-20729:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20079, name: Olivgrün}
+    - {code: ATOM-20005, name: Dunkelgelb DG III}
+    - {code: ATOM-20177, name: Washable White}
+    - {code: ATOM-20145, name: Neutral Gray}
+    - {code: ATOM-20046, name: Rotbraun RAL 8012}
+    - {code: AMIG0096, name: Crystal Periscope Green}
+    - {code: ATOM-20160, name: Dunkelgrau RAL 7021}
+    - {code: ATOM-20062, name: Schokobraun RAL 8017}
+    - {code: ATOM-20144, name: Zimmerit}
+    - {code: ATOM-20012, name: Dunkelgelb}
+    - {code: ATOM-20002, name: Cremeweiss RAL 9001}
+    - {code: ATOM-20158, name: Schwarzgrau RLM 66}
+  ammo-mig/ATOM-20730:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20162, name: Satin Black}
+    - {code: ATOM-20159, name: 'Rubber & Tires'}
+    - {code: ATOM-20046, name: Rotbraun RAL 8012}
+    - {code: ATOM-20012, name: Dunkelgelb}
+    - {code: ATOM-20079, name: Olivgrün}
+    - {code: ATOM-20062, name: Schokobraun RAL 8017}
+    - {code: ATOM-20002, name: Cremeweiss RAL 9001}
+    - {code: ATOM-20173, name: Brass}
+    - {code: ATOM-20158, name: Schwarzgrau RLM 66}
+    - {code: AMIG0096, name: Crystal Periscope Green}
+    - {code: ATOM-20167, name: Gun Metal}
+    - {code: ATOM-20004, name: Wood}
+  ammo-mig/ATOM-20731:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20161, name: NATO Black}
+    - {code: ATOM-20160, name: Dunkelgrau RAL 7021}
+    - {code: ATOM-20148, name: Shadow Grey}
+    - {code: ATOM-20134, name: Blue Gray}
+  ammo-mig/ATOM-20732:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20065, name: Dark Olive Drab}
+    - {code: ATOM-20069, name: Olive Drab}
+    - {code: ATOM-20070, name: Sinai Grey}
+    - {code: ATOM-20073, name: Yellow Green}
+  ammo-mig/ATOM-20733:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20162, name: Satin Black}
+    - {code: ATOM-20168, name: Metallic Black}
+    - {code: ATOM-20167, name: Gun Metal}
+    - {code: ATOM-20058, name: Leather}
+    - {code: ATOM-20047, name: Dark Rust}
+    - {code: ATOM-20050, name: Dark Wood}
+  ammo-mig/ATOM-20734:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20010, name: Dunkelgelb DG I}
+    - {code: ATOM-20062, name: Schokobraun RAL 8017}
+    - {code: ATOM-20067, name: Olivgrün (RLM 71)}
+    - {code: ATOM-20071, name: Russian Green 4BO}
+    - {code: ATOM-20069, name: Olive Drab}
+    - {code: ATOM-20064, name: Chipping}
+  ammo-mig/ATOM-20735:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20177, name: Washable White}
+    - {code: ATOM-20163, name: Matt Black}
+    - {code: ATOM-20178, name: Washable Dust}
+    - {code: ATOM-20011, name: Sand Grey}
+    - {code: ATOM-20014, name: Ochre}
+    - {code: ATOM-20069, name: Olive Drab}
+  ammo-mig/ATOM-20736:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20008, name: 'IDF Sand Grey ''73'}
+    - {code: ATOM-20068, name: IJA Kawasaki Green}
+    - {code: ATOM-20029, name: Red}
+    - {code: ATOM-20070, name: Sinai Grey}
+    - {code: ATOM-20011, name: Sand Grey}
+    - {code: ATOM-20143, name: Dust}
+  ammo-mig/ATOM-20737:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20065, name: Dark Olive Drab}
+    - {code: ATOM-20064, name: Chipping}
+    - {code: ATOM-20159, name: 'Rubber & Tires'}
+    - {code: ATOM-20178, name: Washable Dust}
+    - {code: ATOM-20167, name: Gun Metal}
+    - {code: ATOM-20500, name: Thinner and Cleaner}
+  ammo-mig/ATOM-20738:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20160, name: Dunkelgrau RAL 7021}
+    - {code: ATOM-20006, name: German Sand Beige RAL 8031}
+    - {code: ATOM-20011, name: Sand Grey}
+    - {code: ATOM-20179, name: Washable Sand}
+  ammo-mig/ATOM-20739:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20021, name: Sand Yellow}
+    - {code: ATOM-20056, name: Burnt Brown}
+    - {code: ATOM-20083, name: Green Base}
+    - {code: ATOM-20070, name: Sinai Grey}
+  ammo-mig/ATOM-20740:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20065, name: Dark Olive Drab}
+    - {code: ATOM-20085, name: Faded Green}
+    - {code: ATOM-20071, name: Russian Green 4BO}
+    - {code: ATOM-20098, name: Deep Green}
+  ammo-mig/ATOM-20741:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20011, name: Sand Grey}
+    - {code: ATOM-20063, name: Black Brown}
+    - {code: ATOM-20071, name: Russian Green 4BO}
+    - {code: ATOM-20163, name: Matt Black}
+  ammo-mig/ATOM-20742:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20005, name: Dunkelgelb DG III}
+    - {code: ATOM-20015, name: Gelbbraun 8020}
+    - {code: ATOM-20071, name: Russian Green 4BO}
+    - {code: ATOM-20178, name: Washable Dust}
+  ammo-mig/ATOM-20743:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20081, name: Resedagrün (RAL 6011)}
+    - {code: ATOM-20012, name: Dunkelgelb}
+    - {code: ATOM-20062, name: Schokobraun RAL 8017}
+    - {code: ATOM-20046, name: Rotbraun RAL 8012}
+  ammo-mig/ATOM-20744:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20163, name: Matt Black}
+    - {code: ATOM-20061, name: NATO Brown}
+    - {code: ATOM-20009, name: US Desert Tan}
+    - {code: ATOM-20079, name: Olivgrün}
+    - {code: ATOM-20128, name: Interior Light Green}
+    - {code: ATOM-20066, name: NATO Green}
+  ammo-mig/ATOM-20745:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20049, name: British Uniform}
+    - {code: ATOM-20079, name: Olivgrün}
+    - {code: ATOM-20073, name: Yellow Green}
+    - {code: ATOM-20058, name: Leather}
+    - {code: ATOM-20162, name: Satin Black}
+    - {code: ATOM-20167, name: Gun Metal}
+    - {code: ATOM-20168, name: Metallic Black}
+    - {code: ATOM-20047, name: Dark Rust}
+    - {code: ATOM-20012, name: Dunkelgelb}
+    - {code: ATOM-20004, name: Wood}
+    - {code: ATOM-20046, name: Rotbraun RAL 8012}
+    - {code: ATOM-20080, name: Field Grey}
+  ammo-mig/ATOM-20746:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20167, name: Gun Metal}
+    - {code: ATOM-20171, name: Gold Pink}
+    - {code: ATOM-20162, name: Satin Black}
+    - {code: ATOM-20018, name: Yellow}
+    - {code: ATOM-20170, name: Copper}
+    - {code: ATOM-20067, name: Olivgrün (RLM 71)}
+  ammo-mig/ATOM-20747:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20079, name: Olivgrün}
+    - {code: ATOM-20071, name: Russian Green 4BO}
+    - {code: ATOM-20143, name: Dust}
+    - {code: ATOM-20081, name: Resedagrün (RAL 6011)}
+    - {code: ATOM-20062, name: Schokobraun RAL 8017}
+    - {code: ATOM-20177, name: Washable White}
+  ammo-mig/ATOM-20748:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20011, name: Sand Grey}
+    - {code: ATOM-20058, name: Leather}
+    - {code: ATOM-20098, name: Deep Green}
+    - {code: ATOM-20099, name: Russian Green Uniform}
+  ammo-mig/ATOM-20749:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20015, name: Gelbbraun 8020}
+    - {code: ATOM-20057, name: Brown}
+    - {code: ATOM-20077, name: Dunkelgrün RLM 81}
+    - {code: ATOM-20079, name: Olivgrün}
+    - {code: ATOM-20160, name: Dunkelgrau RAL 7021}
+    - {code: ATOM-20177, name: Washable White}
+  ammo-mig/ATOM-20750:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20016, name: Faded Yellow}
+    - {code: ATOM-20051, name: Earth}
+    - {code: ATOM-20057, name: Brown}
+    - {code: ATOM-20096, name: IJN Nakajima Dark Green}
+  ammo-mig/ATOM-20751:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20163, name: Matt Black}
+    - {code: ATOM-20051, name: Earth}
+    - {code: ATOM-20014, name: Ochre}
+    - {code: ATOM-20048, name: Clay Brown}
+    - {code: ATOM-20076, name: IJA Nakajima Green}
+    - {code: ATOM-20069, name: Olive Drab}
+  ammo-mig/ATOM-20752:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20015, name: Gelbbraun 8020}
+    - {code: ATOM-20059, name: Braunviolett RLM 81}
+    - {code: ATOM-20049, name: British Uniform}
+    - {code: ATOM-20101, name: Schwarzgrün RLM 70}
+    - {code: ATOM-20070, name: Sinai Grey}
+    - {code: ATOM-20078, name: Grau RLM 02}
+  ammo-mig/ATOM-20753:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20066, name: NATO Green}
+    - {code: ATOM-20011, name: Sand Grey}
+    - {code: ATOM-20006, name: German Sand Beige RAL 8031}
+    - {code: ATOM-20149, name: Grey Brown}
+  ammo-mig/ATOM-20754:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20080, name: Field Grey}
+    - {code: ATOM-20015, name: Gelbbraun 8020}
+    - {code: ATOM-20105, name: French Blue}
+    - {code: ATOM-20130, name: Pale Grey (RLM 76)}
+    - {code: ATOM-20052, name: Earth Brown}
+    - {code: ATOM-20076, name: IJA Nakajima Green}
+  ammo-mig/ATOM-20755:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20064, name: Chipping}
+    - {code: ATOM-20054, name: Old Rust}
+    - {code: ATOM-20046, name: Rotbraun RAL 8012}
+    - {code: ATOM-20053, name: Red Brick}
+  ammo-mig/ATOM-20756:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20007, name: Desert Sand}
+    - {code: ATOM-20021, name: Sand Yellow}
+    - {code: ATOM-20135, name: Grey}
+    - {code: ATOM-20052, name: Earth Brown}
+    - {code: ATOM-20076, name: IJA Nakajima Green}
+    - {code: ATOM-20077, name: Dunkelgrün RLM 81}
+  ammo-mig/ATOM-20757:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20160, name: Dunkelgrau RAL 7021}
+    - {code: ATOM-20056, name: Burnt Brown}
+    - {code: ATOM-20024, name: Sandgelb RLM 79}
+    - {code: ATOM-20077, name: Dunkelgrün RLM 81}
+  ammo-mig/ATOM-20759:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20007, name: Desert Sand}
+    - {code: ATOM-20051, name: Earth}
+    - {code: ATOM-20058, name: Leather}
+    - {code: ATOM-20081, name: Resedagrün (RAL 6011)}
+    - {code: ATOM-20101, name: Schwarzgrün RLM 70}
+    - {code: ATOM-20132, name: Stone Grey}
+  ammo-mig/ATOM-20760:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20073, name: Yellow Green}
+    - {code: ATOM-20008, name: 'IDF Sand Grey ''73'}
+    - {code: ATOM-20048, name: Clay Brown}
+    - {code: ATOM-20072, name: Dark Olive Green}
+    - {code: ATOM-20132, name: Stone Grey}
+    - {code: ATOM-20055, name: Umber Brown}
+  ammo-mig/ATOM-20761:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20002, name: Cremeweiss RAL 9001}
+    - {code: ATOM-20010, name: Dunkelgelb DG I}
+    - {code: ATOM-20012, name: Dunkelgelb}
+    - {code: ATOM-20025, name: Khaki Green}
+  ammo-mig/ATOM-20762:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20067, name: Olivgrün (RLM 71)}
+    - {code: ATOM-20071, name: Russian Green 4BO}
+    - {code: ATOM-20080, name: Field Grey}
+    - {code: ATOM-20141, name: IJN Ash Grey}
+  ammo-mig/ATOM-20763:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20101, name: Schwarzgrün RLM 70}
+    - {code: ATOM-20058, name: Leather}
+    - {code: ATOM-20162, name: Satin Black}
+    - {code: ATOM-20069, name: Olive Drab}
+    - {code: ATOM-20070, name: Sinai Grey}
+    - {code: ATOM-20055, name: Umber Brown}
+  ammo-mig/ATOM-20767:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20163, name: Matt Black}
+    - {code: ATOM-20083, name: Green Base}
+    - {code: ATOM-20015, name: Gelbbraun 8020}
+    - {code: ATOM-20052, name: Earth Brown}
+  ammo-mig/ATOM-20768:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20007, name: Desert Sand}
+    - {code: ATOM-20021, name: Sand Yellow}
+    - {code: ATOM-20003, name: Midgrey}
+    - {code: ATOM-20057, name: Brown}
+    - {code: ATOM-20059, name: Braunviolett RLM 81}
+    - {code: ATOM-20069, name: Olive Drab}
+  ammo-mig/ATOM-20769:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20007, name: Desert Sand}
+    - {code: ATOM-20011, name: Sand Grey}
+    - {code: ATOM-20025, name: Khaki Green}
+    - {code: ATOM-20052, name: Earth Brown}
+    - {code: ATOM-20178, name: Washable Dust}
+    - {code: ATOM-20069, name: Olive Drab}
+    - {code: ATOM-20070, name: Sinai Grey}
+    - {code: ATOM-20076, name: IJA Nakajima Green}
+    - {code: ATOM-20077, name: Dunkelgrün RLM 81}
+    - {code: ATOM-20163, name: Matt Black}
+    - {code: ATOM-20000, name: Matt White}
+    - {code: ATOM-20177, name: Washable White}
+  ammo-mig/ATOM-20801:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20102, name: Ocean Blue}
+    - {code: ATOM-20129, name: Light Ghost Gray}
+    - {code: ATOM-20134, name: Blue Gray}
+    - {code: ATOM-20146, name: Dark Grey}
+    - {code: ATOM-20148, name: Shadow Grey}
+    - {code: ATOM-20161, name: NATO Black}
+  ammo-mig/ATOM-20804:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20007, name: Desert Sand}
+    - {code: ATOM-20021, name: Sand Yellow}
+    - {code: ATOM-20024, name: Sandgelb RLM 79}
+    - {code: ATOM-20068, name: IJA Kawasaki Green}
+    - {code: ATOM-20072, name: Dark Olive Green}
+    - {code: ATOM-20081, name: Resedagrün (RAL 6011)}
+  ammo-mig/ATOM-20805:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20107, name: Uniform Blue}
+    - {code: ATOM-20108, name: Prussian Blue}
+    - {code: ATOM-20110, name: Blue}
+    - {code: ATOM-20112, name: Bright Blue}
+    - {code: ATOM-20117, name: Duck Blue}
+    - {code: ATOM-20122, name: Light Blue}
+  ammo-mig/ATOM-20806:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20028, name: Scarlet Red}
+    - {code: ATOM-20029, name: Red}
+    - {code: ATOM-20030, name: Imperial Red}
+    - {code: ATOM-20031, name: Blood Red}
+    - {code: ATOM-20032, name: Carmine}
+    - {code: ATOM-20046, name: Rotbraun RAL 8012}
+  ammo-mig/ATOM-20807:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20164, name: Silver}
+    - {code: ATOM-20165, name: Aluminum}
+    - {code: ATOM-20166, name: Steel}
+    - {code: ATOM-20167, name: Gun Metal}
+    - {code: ATOM-20168, name: Metallic Black}
+    - {code: ATOM-20169, name: Burnt Iron}
+  ammo-mig/ATOM-20808:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20123, name: Cold Gray}
+    - {code: ATOM-20132, name: Stone Grey}
+    - {code: ATOM-20135, name: Grey}
+    - {code: ATOM-20137, name: Ocean Grey}
+    - {code: ATOM-20145, name: Neutral Gray}
+    - {code: ATOM-20146, name: Dark Grey}
+  ammo-mig/ATOM-20810:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20164, name: Silver}
+    - {code: ATOM-20163, name: Matt Black}
+    - {code: ATOM-20000, name: Matt White}
+    - {code: ATOM-20028, name: Scarlet Red}
+    - {code: ATOM-20018, name: Yellow}
+    - {code: ATOM-20110, name: Blue}
+  ammo-mig/ATOM-20811:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG2042, name: Transparator Matt}
+    - {code: ATOM-20163, name: Matt Black}
+    - {code: ATOM-20000, name: Matt White}
+    - {code: ATOM-20177, name: Washable White}
+    - {code: ATOM-20002, name: Cremeweiss RAL 9001}
+    - {code: ATOM-20057, name: Brown}
+  ammo-mig/ATOM-20820:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20162, name: Satin Black}
+    - {code: ATOM-20001, name: Satin White}
+    - {code: ATOM-20018, name: Yellow}
+    - {code: ATOM-20029, name: Red}
+    - {code: ATOM-20109, name: Deep Cyan}
+    - {code: ATOM-20084, name: Bright Green}
+  ammo-mig/ATOM-20850:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20123, name: Cold Gray}
+    - {code: ATOM-20132, name: Stone Grey}
+    - {code: ATOM-20140, name: Sky Green}
+    - {code: ATOM-20142, name: IJA Grey Green}
+    - {code: ATOM-20148, name: Shadow Grey}
+    - {code: ATOM-20160, name: Dunkelgrau RAL 7021}
+  ammo-mig/ATOM-20851:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20047, name: Dark Rust}
+    - {code: ATOM-20011, name: Sand Grey}
+    - {code: ATOM-20053, name: Red Brick}
+    - {code: ATOM-20052, name: Earth Brown}
+    - {code: ATOM-20135, name: Grey}
+    - {code: ATOM-20132, name: Stone Grey}
+  ammo-mig/ATOM-20852:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20011, name: Sand Grey}
+    - {code: ATOM-20052, name: Earth Brown}
+    - {code: ATOM-20058, name: Leather}
+    - {code: ATOM-20070, name: Sinai Grey}
+    - {code: ATOM-20076, name: IJA Nakajima Green}
+    - {code: ATOM-20083, name: Green Base}
+  ammo-mig/ATOM-20853:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20055, name: Umber Brown}
+    - {code: ATOM-20045, name: Rust}
+    - {code: ATOM-20058, name: Leather}
+    - {code: ATOM-20163, name: Matt Black}
+    - {code: ATOM-20143, name: Dust}
+    - {code: ATOM-20051, name: Earth}
   ammo-mig/ATOM-20854:
     contentsFrom: stated
     contents:
@@ -9769,6 +11455,415 @@ products:
     - {code: ATOM-20050, name: Dark Wood}
     - {code: ATOM-20063, name: Black Brown}
     - {code: ATOM-20024, name: Sandgelb RLM 79}
+  ammo-mig/ATOM-20900:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20129, name: Light Ghost Gray}
+    - {code: ATOM-20148, name: Shadow Grey}
+    - {code: ATOM-20133, name: Dark Ghost Gray}
+    - {code: ATOM-20131, name: Seal Grey}
+  ammo-mig/ATOM-20901:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20057, name: Brown}
+    - {code: ATOM-20086, name: Duck Egg Green}
+    - {code: ATOM-20076, name: IJA Nakajima Green}
+    - {code: ATOM-20140, name: Sky Green}
+  ammo-mig/ATOM-20902:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20104, name: Bluish Grey}
+    - {code: ATOM-20110, name: Blue}
+    - {code: ATOM-20122, name: Light Blue}
+    - {code: ATOM-20132, name: Stone Grey}
+  ammo-mig/ATOM-20903:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20021, name: Sand Yellow}
+    - {code: ATOM-20029, name: Red}
+    - {code: ATOM-20057, name: Brown}
+    - {code: ATOM-20119, name: Azure Blue}
+  ammo-mig/ATOM-20904:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20000, name: Matt White}
+    - {code: ATOM-20130, name: Pale Grey (RLM 76)}
+    - {code: ATOM-20022, name: Mustard}
+    - {code: ATOM-20101, name: Schwarzgrün RLM 70}
+    - {code: ATOM-20147, name: Grauviolett RLM 75}
+    - {code: ATOM-20157, name: Graugrün RLM 74}
+  ammo-mig/ATOM-20905:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20076, name: IJA Nakajima Green}
+    - {code: ATOM-20135, name: Grey}
+    - {code: ATOM-20137, name: Ocean Grey}
+    - {code: ATOM-20140, name: Sky Green}
+  ammo-mig/ATOM-20906:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20071, name: Russian Green 4BO}
+    - {code: ATOM-20065, name: Dark Olive Drab}
+    - {code: ATOM-20070, name: Sinai Grey}
+    - {code: ATOM-20163, name: Matt Black}
+  ammo-mig/ATOM-20907:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20000, name: Matt White}
+    - {code: ATOM-20069, name: Olive Drab}
+    - {code: ATOM-20074, name: Zinc Chromate Green}
+    - {code: ATOM-20145, name: Neutral Gray}
+    - {code: ATOM-20163, name: Matt Black}
+    - {code: ATOM-20165, name: Aluminum}
+  ammo-mig/ATOM-20908:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20051, name: Earth}
+    - {code: ATOM-20076, name: IJA Nakajima Green}
+    - {code: ATOM-20121, name: Air Superiority Blue}
+    - {code: ATOM-20122, name: Light Blue}
+    - {code: ATOM-20134, name: Blue Gray}
+    - {code: ATOM-20166, name: Steel}
+  ammo-mig/ATOM-20909:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20104, name: Bluish Grey}
+    - {code: ATOM-20078, name: Grau RLM 02}
+    - {code: ATOM-20001, name: Satin White}
+    - {code: ATOM-20140, name: Sky Green}
+  ammo-mig/ATOM-20910:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20078, name: Grau RLM 02}
+    - {code: ATOM-20127, name: Hellblau RLM 65}
+    - {code: ATOM-20101, name: Schwarzgrün RLM 70}
+    - {code: ATOM-20067, name: Olivgrün (RLM 71)}
+  ammo-mig/ATOM-20911:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20065, name: Dark Olive Drab}
+    - {code: ATOM-20077, name: Dunkelgrün RLM 81}
+    - {code: ATOM-20075, name: Hellgrün / Chromate Green}
+    - {code: ATOM-20130, name: Pale Grey (RLM 76)}
+  ammo-mig/ATOM-20912:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20020, name: Gold Yellow}
+    - {code: ATOM-20024, name: Sandgelb RLM 79}
+    - {code: ATOM-20126, name: Hellblau RLM 78}
+    - {code: ATOM-20077, name: Dunkelgrün RLM 81}
+  ammo-mig/ATOM-20913:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20163, name: Matt Black}
+    - {code: ATOM-20130, name: Pale Grey (RLM 76)}
+    - {code: ATOM-20157, name: Graugrün RLM 74}
+    - {code: ATOM-20147, name: Grauviolett RLM 75}
+  ammo-mig/ATOM-20914:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20069, name: Olive Drab}
+    - {code: ATOM-20099, name: Russian Green Uniform}
+    - {code: ATOM-20145, name: Neutral Gray}
+    - {code: ATOM-20065, name: Dark Olive Drab}
+  ammo-mig/ATOM-20915:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20164, name: Silver}
+    - {code: ATOM-20166, name: Steel}
+    - {code: ATOM-20167, name: Gun Metal}
+    - {code: ATOM-20168, name: Metallic Black}
+  ammo-mig/ATOM-20916:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20165, name: Aluminum}
+    - {code: ATOM-20069, name: Olive Drab}
+    - {code: ATOM-20163, name: Matt Black}
+    - {code: ATOM-20000, name: Matt White}
+    - {code: ATOM-20129, name: Light Ghost Gray}
+    - {code: ATOM-20133, name: Dark Ghost Gray}
+  ammo-mig/ATOM-20917:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20015, name: Gelbbraun 8020}
+    - {code: ATOM-20051, name: Earth}
+    - {code: ATOM-20109, name: Deep Cyan}
+    - {code: ATOM-20121, name: Air Superiority Blue}
+  ammo-mig/ATOM-20918:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20129, name: Light Ghost Gray}
+    - {code: ATOM-20124, name: Light Gray}
+    - {code: ATOM-20133, name: Dark Ghost Gray}
+    - {code: ATOM-20134, name: Blue Gray}
+  ammo-mig/ATOM-20921:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20074, name: Zinc Chromate Green}
+    - {code: ATOM-20051, name: Earth}
+    - {code: ATOM-20077, name: Dunkelgrün RLM 81}
+    - {code: ATOM-20138, name: Light Grey Green}
+  ammo-mig/ATOM-20922:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20001, name: Satin White}
+    - {code: ATOM-20013, name: Zinc Chromate Yellow}
+    - {code: ATOM-20102, name: Ocean Blue}
+    - {code: ATOM-20136, name: Intermediate Blue}
+  ammo-mig/ATOM-20923:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20163, name: Matt Black}
+    - {code: ATOM-20029, name: Red}
+    - {code: ATOM-20129, name: Light Ghost Gray}
+    - {code: ATOM-20133, name: Dark Ghost Gray}
+    - {code: ATOM-20134, name: Blue Gray}
+    - {code: ATOM-20075, name: Hellgrün / Chromate Green}
+  ammo-mig/ATOM-20924:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20001, name: Satin White}
+    - {code: ATOM-20133, name: Dark Ghost Gray}
+    - {code: ATOM-20124, name: Light Gray}
+    - {code: ATOM-20134, name: Blue Gray}
+    - {code: ATOM-20102, name: Ocean Blue}
+    - {code: ATOM-20142, name: IJA Grey Green}
+  ammo-mig/ATOM-20925:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20057, name: Brown}
+    - {code: ATOM-20076, name: IJA Nakajima Green}
+    - {code: ATOM-20163, name: Matt Black}
+    - {code: ATOM-20128, name: Interior Light Green}
+    - {code: ATOM-20058, name: Leather}
+    - {code: ATOM-20129, name: Light Ghost Gray}
+  ammo-mig/ATOM-20926:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20001, name: Satin White}
+    - {code: ATOM-20123, name: Cold Gray}
+    - {code: ATOM-20131, name: Seal Grey}
+    - {code: ATOM-20142, name: IJA Grey Green}
+  ammo-mig/ATOM-20927:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20057, name: Brown}
+    - {code: ATOM-20165, name: Aluminum}
+    - {code: ATOM-20142, name: IJA Grey Green}
+    - {code: ATOM-20138, name: Light Grey Green}
+    - {code: ATOM-20068, name: IJA Kawasaki Green}
+    - {code: ATOM-20076, name: IJA Nakajima Green}
+  ammo-mig/ATOM-20928:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20163, name: Matt Black}
+    - {code: ATOM-20061, name: NATO Brown}
+    - {code: ATOM-20141, name: IJN Ash Grey}
+    - {code: ATOM-20131, name: Seal Grey}
+    - {code: ATOM-20096, name: IJN Nakajima Dark Green}
+    - {code: ATOM-20095, name: IJN Mitsubishi Green}
+  ammo-mig/ATOM-20929:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20001, name: Satin White}
+    - {code: ATOM-20076, name: IJA Nakajima Green}
+    - {code: ATOM-20165, name: Aluminum}
+    - {code: ATOM-20077, name: Dunkelgrün RLM 81}
+    - {code: ATOM-20146, name: Dark Grey}
+    - {code: ATOM-20065, name: Dark Olive Drab}
+  ammo-mig/ATOM-20930:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20001, name: Satin White}
+    - {code: ATOM-20076, name: IJA Nakajima Green}
+    - {code: ATOM-20165, name: Aluminum}
+    - {code: ATOM-20077, name: Dunkelgrün RLM 81}
+    - {code: ATOM-20146, name: Dark Grey}
+    - {code: ATOM-20065, name: Dark Olive Drab}
+  ammo-mig/ATOM-20931:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20163, name: Matt Black}
+    - {code: ATOM-20004, name: Wood}
+    - {code: ATOM-20048, name: Clay Brown}
+    - {code: ATOM-20123, name: Cold Gray}
+    - {code: ATOM-20077, name: Dunkelgrün RLM 81}
+    - {code: ATOM-20134, name: Blue Gray}
+  ammo-mig/ATOM-20934:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20006, name: German Sand Beige RAL 8031}
+    - {code: ATOM-20076, name: IJA Nakajima Green}
+    - {code: ATOM-20057, name: Brown}
+    - {code: ATOM-20011, name: Sand Grey}
+    - {code: ATOM-20074, name: Zinc Chromate Green}
+    - {code: ATOM-20121, name: Air Superiority Blue}
+  ammo-mig/ATOM-20935:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20160, name: Dunkelgrau RAL 7021}
+    - {code: ATOM-20129, name: Light Ghost Gray}
+    - {code: ATOM-20077, name: Dunkelgrün RLM 81}
+    - {code: ATOM-20075, name: Hellgrün / Chromate Green}
+    - {code: ATOM-20067, name: Olivgrün (RLM 71)}
+    - {code: ATOM-20146, name: Dark Grey}
+  ammo-mig/ATOM-20936:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20009, name: US Desert Tan}
+    - {code: ATOM-20086, name: Duck Egg Green}
+    - {code: ATOM-20121, name: Air Superiority Blue}
+    - {code: ATOM-20081, name: Resedagrün (RAL 6011)}
+    - {code: ATOM-20052, name: Earth Brown}
+    - {code: ATOM-20131, name: Seal Grey}
+  ammo-mig/ATOM-20937:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20177, name: Washable White}
+    - {code: ATOM-20001, name: Satin White}
+    - {code: ATOM-20134, name: Blue Gray}
+    - {code: ATOM-20077, name: Dunkelgrün RLM 81}
+    - {code: ATOM-20131, name: Seal Grey}
+    - {code: ATOM-20132, name: Stone Grey}
+  ammo-mig/ATOM-20938:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20009, name: US Desert Tan}
+    - {code: ATOM-20051, name: Earth}
+    - {code: ATOM-20081, name: Resedagrün (RAL 6011)}
+    - {code: ATOM-20140, name: Sky Green}
+    - {code: ATOM-20127, name: Hellblau RLM 65}
+    - {code: ATOM-20133, name: Dark Ghost Gray}
+  ammo-mig/ATOM-20939:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20176, name: Aotake Blue}
+    - {code: ATOM-20175, name: Aotake Green}
+    - {code: ATOM-20139, name: Nakajima Interior Green}
+    - {code: ATOM-20074, name: Zinc Chromate Green}
+  ammo-mig/ATOM-20940:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20055, name: Umber Brown}
+    - {code: ATOM-20072, name: Dark Olive Green}
+    - {code: ATOM-20127, name: Hellblau RLM 65}
+    - {code: ATOM-20136, name: Intermediate Blue}
+  ammo-mig/ATOM-20941:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20084, name: Bright Green}
+    - {code: ATOM-20112, name: Bright Blue}
+    - {code: ATOM-20163, name: Matt Black}
+    - {code: ATOM-20177, name: Washable White}
+  ammo-mig/ATOM-20942:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20029, name: Red}
+    - {code: ATOM-20120, name: Baby Blue}
+    - {code: ATOM-20134, name: Blue Gray}
+    - {code: ATOM-20146, name: Dark Grey}
+  ammo-mig/ATOM-20943:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20011, name: Sand Grey}
+    - {code: ATOM-20084, name: Bright Green}
+    - {code: ATOM-20120, name: Baby Blue}
+    - {code: ATOM-20146, name: Dark Grey}
+  ammo-mig/ATOM-20944:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20142, name: IJA Grey Green}
+    - {code: ATOM-20001, name: Satin White}
+    - {code: ATOM-20162, name: Satin Black}
+    - {code: ATOM-20031, name: Blood Red}
+    - {code: ATOM-20019, name: Sunny Yellow}
+    - {code: ATOM-20134, name: Blue Gray}
+    - {code: ATOM-20167, name: Gun Metal}
+    - {code: ATOM-20166, name: Steel}
+    - {code: ATOM-20069, name: Olive Drab}
+    - {code: ATOM-20169, name: Burnt Iron}
+  ammo-mig/ATOM-20947:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20008, name: 'IDF Sand Grey ''73'}
+    - {code: ATOM-20061, name: NATO Brown}
+    - {code: ATOM-20077, name: Dunkelgrün RLM 81}
+    - {code: ATOM-20127, name: Hellblau RLM 65}
+  ammo-mig/ATOM-20948:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20081, name: Resedagrün (RAL 6011)}
+    - {code: ATOM-20008, name: 'IDF Sand Grey ''73'}
+    - {code: ATOM-20077, name: Dunkelgrün RLM 81}
+    - {code: ATOM-20138, name: Light Grey Green}
+  ammo-mig/ATOM-20949:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20129, name: Light Ghost Gray}
+    - {code: ATOM-20133, name: Dark Ghost Gray}
+    - {code: ATOM-20134, name: Blue Gray}
+    - {code: ATOM-20146, name: Dark Grey}
+  ammo-mig/ATOM-20951:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20076, name: IJA Nakajima Green}
+    - {code: ATOM-20127, name: Hellblau RLM 65}
+    - {code: ATOM-20080, name: Field Grey}
+    - {code: ATOM-20063, name: Black Brown}
+  ammo-mig/ATOM-20952:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20029, name: Red}
+    - {code: ATOM-20084, name: Bright Green}
+    - {code: ATOM-20008, name: 'IDF Sand Grey ''73'}
+    - {code: ATOM-20112, name: Bright Blue}
+  ammo-mig/ATOM-20953:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20165, name: Aluminum}
+    - {code: ATOM-20099, name: Russian Green Uniform}
+    - {code: ATOM-20086, name: Duck Egg Green}
+    - {code: ATOM-20020, name: Gold Yellow}
+  ammo-mig/ATOM-20954:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20135, name: Grey}
+    - {code: ATOM-20020, name: Gold Yellow}
+    - {code: ATOM-20076, name: IJA Nakajima Green}
+    - {code: ATOM-20052, name: Earth Brown}
+    - {code: ATOM-20046, name: Rotbraun RAL 8012}
+    - {code: ATOM-20047, name: Dark Rust}
+  ammo-mig/ATOM-20955:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20020, name: Gold Yellow}
+    - {code: ATOM-20081, name: Resedagrün (RAL 6011)}
+    - {code: ATOM-20141, name: IJN Ash Grey}
+    - {code: ATOM-20051, name: Earth}
+    - {code: ATOM-20101, name: Schwarzgrün RLM 70}
+    - {code: ATOM-20047, name: Dark Rust}
+  ammo-mig/ATOM-20956:
+    contentsFrom: stated
+    contents:
+    - {code: ATOM-20138, name: Light Grey Green}
+    - {code: ATOM-20102, name: Ocean Blue}
+    - {code: ATOM-20146, name: Dark Grey}
+    - {code: ATOM-20069, name: Olive Drab}
+  ammo-mig/IONIC-0430:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0400, name: Brown Wash}
+    - {code: IONIC-0401, name: Black Wash}
+    - {code: IONIC-0402, name: Flesh Shade Wash}
+    - {code: IONIC-0403, name: Dark Green Wash}
+    - {code: IONIC-0404, name: Grey Shadow Wash}
+    - {code: IONIC-0405, name: Rust Wash}
+    - {code: IONIC-0406, name: Gory Red Wash}
+    - {code: IONIC-0407, name: Magus Purple Wash}
+    - {code: IONIC-0408, name: Murky Green Wash}
+    - {code: IONIC-0409, name: Emerald Green Wash}
+    - {code: IONIC-0410, name: Yellow Shadow Wash}
+    - {code: IONIC-0411, name: Void Blue Wash}
   ammo-mig/IONIC-0450:
     contentsFrom: stated
     contents:
@@ -9796,6 +11891,306 @@ products:
     - {code: IONIC-0112, name: Green Oxide}
     - {code: IONIC-0044, name: Peach}
     - {code: IONIC-0270, name: Big Bang Pink}
+  ammo-mig/IONIC-0452:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0081, name: Lavender}
+    - {code: IONIC-0056, name: Blood Moon Red}
+    - {code: IONIC-0060, name: Thanatos Grey}
+    - {code: IONIC-0038, name: Coral}
+    - {code: IONIC-0031, name: Salmon}
+    - {code: IONIC-0032, name: Dwarf Skin}
+    - {code: IONIC-0157, name: Demon Red}
+    - {code: IONIC-0050, name: Light Red}
+    - {code: IONIC-0064, name: Laser Pink}
+    - {code: IONIC-0041, name: Vampire Skin}
+    - {code: IONIC-0114, name: Mint Green}
+    - {code: IONIC-0029, name: Golden Flesh}
+  ammo-mig/IONIC-0453:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0001, name: White}
+    - {code: IONIC-0014, name: High Coverage Yellow}
+    - {code: IONIC-0029, name: Golden Flesh}
+    - {code: IONIC-0047, name: Blazing Orange}
+    - {code: IONIC-0053, name: Superhero Red}
+    - {code: IONIC-0069, name: Dark Magenta}
+    - {code: IONIC-0096, name: Phthalo Blue}
+    - {code: IONIC-0101, name: Prussian Blue}
+    - {code: IONIC-0124, name: Dark Green}
+    - {code: IONIC-0158, name: Dark Skin}
+    - {code: IONIC-0167, name: Steel Shadow}
+    - {code: IONIC-0172, name: Black}
+  ammo-mig/IONIC-0454:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0001, name: White}
+    - {code: IONIC-0002, name: Ivory}
+    - {code: IONIC-0005, name: Albus White}
+    - {code: IONIC-0052, name: Blood Red}
+    - {code: IONIC-0079, name: Purple}
+    - {code: IONIC-0096, name: Phthalo Blue}
+    - {code: IONIC-0099, name: Abyss Blue}
+    - {code: IONIC-0101, name: Prussian Blue}
+    - {code: IONIC-0174, name: Steel}
+    - {code: IONIC-0175, name: Silver}
+    - {code: IONIC-0179, name: Gold}
+    - {code: IONIC-0180, name: Brass}
+  ammo-mig/IONIC-0455:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0001, name: White}
+    - {code: IONIC-0032, name: Dwarf Skin}
+    - {code: IONIC-0054, name: Red}
+    - {code: IONIC-0055, name: Wine Red}
+    - {code: IONIC-0064, name: Laser Pink}
+    - {code: IONIC-0153, name: Vermin Brown}
+    - {code: IONIC-0156, name: Rust}
+    - {code: IONIC-0169, name: Neutral Grey}
+    - {code: IONIC-0172, name: Black}
+    - {code: IONIC-0173, name: Black Metal}
+    - {code: IONIC-0175, name: Silver}
+    - {code: IONIC-0176, name: Burnt Metal}
+  ammo-mig/IONIC-0456:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0382, name: White Ink}
+    - {code: IONIC-0383, name: Black Ink}
+    - {code: IONIC-0384, name: Magenta Ink}
+    - {code: IONIC-0385, name: Blue Ink}
+    - {code: IONIC-0386, name: Yellow Ink}
+    - {code: IONIC-0387, name: Red Ink}
+    - {code: IONIC-0388, name: Brown Ink}
+    - {code: IONIC-0389, name: Flesh Tone Ink}
+    - {code: IONIC-0390, name: Violet Ink}
+    - {code: IONIC-0391, name: Green Ink}
+    - {code: IONIC-0392, name: Orange Ink}
+    - {code: IONIC-0393, name: Purple Ink}
+  ammo-mig/IONIC-0457:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0015, name: Slime Yellow}
+    - {code: IONIC-0077, name: Misty Grey}
+    - {code: IONIC-0123, name: Lizard Green}
+    - {code: IONIC-0128, name: Goblin Green}
+    - {code: IONIC-0134, name: Stone Green}
+    - {code: IONIC-0135, name: Rotten Green}
+    - {code: IONIC-0140, name: Ogre Green}
+    - {code: IONIC-0169, name: Neutral Grey}
+    - {code: IONIC-0171, name: Dark Grey}
+    - {code: IONIC-0173, name: Black Metal}
+    - {code: IONIC-0175, name: Silver}
+    - {code: IONIC-0176, name: Burnt Metal}
+  ammo-mig/IONIC-0458:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0174, name: Steel}
+    - {code: IONIC-0054, name: Red}
+    - {code: IONIC-0099, name: Abyss Blue}
+    - {code: IONIC-0095, name: Ultramarine Blue}
+    - {code: IONIC-0007, name: Deck Grey}
+    - {code: IONIC-0180, name: Brass}
+    - {code: IONIC-0001, name: White}
+    - {code: IONIC-0003, name: Pearl Grey}
+    - {code: IONIC-0053, name: Superhero Red}
+    - {code: IONIC-0021, name: Golden Yellow}
+    - {code: IONIC-0019, name: Yellow}
+    - {code: IONIC-0173, name: Black Metal}
+  wyrd-games/ionic-malifaux-fated-flesh-vol-1-paint-set:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0158, name: Dark Skin}
+    - {code: IONIC-0034, name: Tanned Flesh}
+    - {code: IONIC-0035, name: Neutral Flesh}
+    - {code: IONIC-0027, name: Gnome Skin}
+    - {code: IONIC-0026, name: Elf Skin}
+    - {code: IONIC-0029, name: Golden Flesh}
+    - {code: IONIC-0040, name: Pale Skin}
+    - {code: IONIC-0161, name: Burnt Umber}
+    - {code: IONIC-0154, name: Brown}
+    - {code: IONIC-0148, name: Graveyard Earth}
+    - {code: IONIC-0149, name: Sand}
+    - {code: IONIC-0041, name: Vampire Skin}
+  wyrd-games/ionic-malifaux-gremlin-fleshtones-paint-set:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0025, name: Light Golden Flesh}
+    - {code: IONIC-0018, name: Primary Yellow}
+    - {code: IONIC-0121, name: Scaly Green}
+    - {code: IONIC-0131, name: Olive Green}
+    - {code: IONIC-0137, name: Light Olive Green}
+    - {code: IONIC-0132, name: Acid Green}
+  wyrd-games/ionic-malifaux-forged-in-malifaux-nmm-gold-silver-paint-set:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0005, name: Albus White}
+    - {code: IONIC-0003, name: Pearl Grey}
+    - {code: IONIC-0165, name: Sword Grey}
+    - {code: IONIC-0167, name: Steel Shadow}
+    - {code: IONIC-0170, name: Cold Black}
+    - {code: IONIC-0102, name: Dark Sea Blue}
+    - {code: IONIC-0160, name: Black Brown}
+    - {code: IONIC-0158, name: Dark Skin}
+    - {code: IONIC-0022, name: Bubonic Ochre}
+    - {code: IONIC-0020, name: Sun Stone}
+    - {code: IONIC-0013, name: Ice Yellow}
+    - {code: IONIC-0002, name: Ivory}
+  wyrd-games/ionic-malifaux-undead-flesh-vol-1-paint-set:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0059, name: Cardinal Purple}
+    - {code: IONIC-0042, name: Rotten Flesh}
+    - {code: IONIC-0040, name: Pale Skin}
+    - {code: IONIC-0147, name: Brown Green}
+    - {code: IONIC-0039, name: Undead Skin}
+    - {code: IONIC-0041, name: Vampire Skin}
+  ammo-mig/IONIC-0463:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0009, name: Bone}
+    - {code: IONIC-0022, name: Bubonic Ochre}
+    - {code: IONIC-0052, name: Blood Red}
+    - {code: IONIC-0073, name: Scab Red}
+    - {code: IONIC-0120, name: Black Forest}
+    - {code: IONIC-0152, name: Leather Brown}
+    - {code: IONIC-0153, name: Vermin Brown}
+    - {code: IONIC-0155, name: Light Rust}
+    - {code: IONIC-0158, name: Dark Skin}
+    - {code: IONIC-0161, name: Burnt Umber}
+    - {code: IONIC-0166, name: Admiral Grey}
+    - {code: IONIC-0170, name: Cold Black}
+  ammo-mig/IONIC-0464:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0039, name: Undead Skin}
+    - {code: IONIC-0041, name: Vampire Skin}
+    - {code: IONIC-0071, name: Magic Purple}
+    - {code: IONIC-0075, name: Warlock Purple}
+    - {code: IONIC-0104, name: Dark Turquoise}
+    - {code: IONIC-0100, name: Midnight Blue}
+    - {code: IONIC-0121, name: Scaly Green}
+    - {code: IONIC-0139, name: Camo Green}
+    - {code: IONIC-0144, name: Old Bone}
+    - {code: IONIC-0146, name: Rock Grey}
+    - {code: IONIC-0147, name: Brown Green}
+    - {code: IONIC-0173, name: Black Metal}
+  ammo-mig/IONIC-0465:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0002, name: Ivory}
+    - {code: IONIC-0026, name: Elf Skin}
+    - {code: IONIC-0032, name: Dwarf Skin}
+    - {code: IONIC-0047, name: Blazing Orange}
+    - {code: IONIC-0053, name: Superhero Red}
+    - {code: IONIC-0055, name: Wine Red}
+    - {code: IONIC-0058, name: Dark Red}
+    - {code: IONIC-0160, name: Black Brown}
+    - {code: IONIC-0174, name: Steel}
+    - {code: IONIC-0175, name: Silver}
+    - {code: IONIC-0177, name: Copper}
+    - {code: IONIC-0179, name: Gold}
+  ammo-mig/IONIC-0466:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0004, name: Fog Grey}
+    - {code: IONIC-0035, name: Neutral Flesh}
+    - {code: IONIC-0040, name: Pale Skin}
+    - {code: IONIC-0070, name: Malicious Violet}
+    - {code: IONIC-0076, name: Deep Violet}
+    - {code: IONIC-0083, name: Dead Pink}
+    - {code: IONIC-0094, name: Enchanted Blue}
+    - {code: IONIC-0097, name: Astral Blue}
+    - {code: IONIC-0102, name: Dark Sea Blue}
+    - {code: IONIC-0105, name: Storm Blue}
+    - {code: IONIC-0111, name: Verdigris}
+    - {code: IONIC-0176, name: Burnt Metal}
+  ammo-mig/IONIC-0467:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0001, name: White}
+    - {code: IONIC-0002, name: Ivory}
+    - {code: IONIC-0021, name: Golden Yellow}
+    - {code: IONIC-0053, name: Superhero Red}
+    - {code: IONIC-0085, name: Smoke Grey}
+    - {code: IONIC-0097, name: Astral Blue}
+    - {code: IONIC-0169, name: Neutral Grey}
+    - {code: IONIC-0174, name: Steel}
+    - {code: IONIC-0172, name: Black}
+    - {code: IONIC-0156, name: Rust}
+    - {code: AMIG0711, name: Black Wash}
+    - {code: AMIG0705, name: Dark Brown Wash}
+  ammo-mig/IONIC-0469:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0002, name: Ivory}
+    - {code: IONIC-0163, name: Warm Grey}
+    - {code: IONIC-0135, name: Rotten Green}
+    - {code: IONIC-0017, name: Plasma Green}
+    - {code: IONIC-0169, name: Neutral Grey}
+    - {code: IONIC-0027, name: Gnome Skin}
+    - {code: IONIC-0157, name: Demon Red}
+    - {code: IONIC-0049, name: Shadow Orange}
+    - {code: IONIC-0073, name: Scab Red}
+    - {code: IONIC-0069, name: Dark Magenta}
+    - {code: IONIC-0141, name: Dragon Green}
+    - {code: IONIC-0123, name: Lizard Green}
+  ammo-mig/IONIC-0470:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0172, name: Black}
+    - {code: IONIC-0161, name: Burnt Umber}
+    - {code: IONIC-0145, name: Dark Ochre}
+    - {code: IONIC-0147, name: Brown Green}
+    - {code: IONIC-0146, name: Rock Grey}
+    - {code: IONIC-1005, name: Olivgrün Dark RAL 6003}
+    - {code: IONIC-0148, name: Graveyard Earth}
+    - {code: IONIC-0152, name: Leather Brown}
+    - {code: IONIC-0163, name: Warm Grey}
+    - {code: IONIC-0002, name: Ivory}
+    - {code: IONIC-0058, name: Dark Red}
+    - {code: IONIC-0054, name: Red}
+  ammo-mig/IONIC-0471:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0012, name: Vanilla}
+    - {code: IONIC-0073, name: Scab Red}
+    - {code: IONIC-0032, name: Dwarf Skin}
+    - {code: IONIC-0026, name: Elf Skin}
+    - {code: IONIC-0049, name: Shadow Orange}
+    - {code: IONIC-0819, name: Burnished Metal Base}
+    - {code: IONIC-0802, name: Hollow Crown Gold Base}
+    - {code: IONIC-0800, name: Bright Silver Base}
+    - {code: IONIC-0160, name: Black Brown}
+    - {code: IONIC-0156, name: Rust}
+    - {code: IONIC-0106, name: Turquoise}
+    - {code: IONIC-0111, name: Verdigris}
+  ammo-mig/IONIC-0476:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0001, name: White}
+    - {code: IONIC-0002, name: Ivory}
+    - {code: IONIC-0026, name: Elf Skin}
+    - {code: IONIC-0030, name: Imperial Flesh}
+    - {code: IONIC-0031, name: Salmon}
+    - {code: IONIC-0033, name: Terracota}
+    - {code: IONIC-0068, name: Magenta}
+    - {code: IONIC-0087, name: Rainfall Blue}
+    - {code: IONIC-0156, name: Rust}
+    - {code: IONIC-0157, name: Demon Red}
+    - {code: IONIC-0161, name: Burnt Umber}
+    - {code: IONIC-0172, name: Black}
+  ammo-mig/IONIC-0477:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0342, name: Smart Primer Grey}
+    - {code: IONIC-0002, name: Ivory}
+    - {code: IONIC-0032, name: Dwarf Skin}
+    - {code: IONIC-0053, name: Superhero Red}
+    - {code: IONIC-0099, name: Abyss Blue}
+    - {code: IONIC-0125, name: Forest Green}
+    - {code: IONIC-0172, name: Black}
+    - {code: IONIC-0174, name: Steel}
+    - {code: IONIC-0180, name: Brass}
   ammo-mig/IONIC-0500:
     contentsFrom: stated
     contents:
@@ -9811,6 +12206,57 @@ products:
     - {code: IONIC-0119, name: Green}
     - {code: IONIC-0161, name: Burnt Umber}
     - {code: IONIC-0172, name: Black}
+  ammo-mig/IONIC-0501:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0013, name: Ice Yellow}
+    - {code: IONIC-0029, name: Golden Flesh}
+    - {code: IONIC-0084, name: Ice Blue}
+    - {code: IONIC-0101, name: Prussian Blue}
+    - {code: IONIC-0106, name: Turquoise}
+    - {code: IONIC-0117, name: Jade Green}
+    - {code: IONIC-0124, name: Dark Green}
+    - {code: IONIC-0144, name: Old Bone}
+    - {code: IONIC-0145, name: Dark Ochre}
+    - {code: IONIC-0154, name: Brown}
+    - {code: IONIC-0175, name: Silver}
+    - {code: IONIC-0179, name: Gold}
+  ammo-mig/IONIC-0502:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0077, name: Misty Grey}
+    - {code: IONIC-0085, name: Smoke Grey}
+    - {code: IONIC-0086, name: Oxford Blue}
+    - {code: IONIC-0172, name: Black}
+    - {code: IONIC-0200, name: Tornado Grey}
+    - {code: IONIC-0201, name: Deep Grey}
+  ammo-mig/IONIC-0503:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0001, name: White}
+    - {code: IONIC-0005, name: Albus White}
+    - {code: IONIC-0202, name: Polar White}
+    - {code: IONIC-0203, name: Bubble White}
+    - {code: IONIC-0204, name: Melancholic Grey}
+    - {code: IONIC-0205, name: Whale Grey}
+  ammo-mig/IONIC-0504:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0012, name: Vanilla}
+    - {code: IONIC-0014, name: High Coverage Yellow}
+    - {code: IONIC-0019, name: Yellow}
+    - {code: IONIC-0021, name: Golden Yellow}
+    - {code: IONIC-0206, name: Yellow Shadow}
+    - {code: IONIC-0207, name: Bronze Yellow}
+  ammo-mig/IONIC-0505:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0026, name: Elf Skin}
+    - {code: IONIC-0027, name: Gnome Skin}
+    - {code: IONIC-0034, name: Tanned Flesh}
+    - {code: IONIC-0035, name: Neutral Flesh}
+    - {code: IONIC-0156, name: Rust}
+    - {code: IONIC-0158, name: Dark Skin}
   ammo-mig/IONIC-0506:
     contentsFrom: stated
     contents:
@@ -9838,6 +12284,1040 @@ products:
     - {code: IONIC-0127, name: Nymph Green}
     - {code: IONIC-0130, name: Laser Green}
     - {code: IONIC-0015, name: Slime Yellow}
+  ammo-mig/IONIC-0509:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0082, name: Light Lavender}
+    - {code: IONIC-0081, name: Lavender}
+    - {code: IONIC-0080, name: Blue Violet}
+    - {code: IONIC-0078, name: Twilight Purple}
+    - {code: IONIC-0079, name: Purple}
+    - {code: IONIC-0076, name: Deep Violet}
+  ammo-mig/IONIC-0510:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0012, name: Vanilla}
+    - {code: IONIC-0032, name: Dwarf Skin}
+    - {code: IONIC-0036, name: Light Coral}
+    - {code: IONIC-0082, name: Light Lavender}
+    - {code: IONIC-0110, name: Cloud Blue}
+    - {code: IONIC-0115, name: Light Jade Green}
+  ammo-mig/IONIC-0511:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0179, name: Gold}
+    - {code: IONIC-0178, name: Bronze}
+    - {code: IONIC-0177, name: Copper}
+    - {code: IONIC-0175, name: Silver}
+    - {code: IONIC-0174, name: Steel}
+    - {code: IONIC-0173, name: Black Metal}
+  ammo-mig/IONIC-0512:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0062, name: Cold Pink}
+    - {code: IONIC-0066, name: Tentacle Pink}
+    - {code: IONIC-0067, name: Light Magenta}
+    - {code: IONIC-0068, name: Magenta}
+    - {code: IONIC-0069, name: Dark Magenta}
+    - {code: IONIC-0074, name: Dark Violet}
+  ammo-mig/IONIC-0513:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0045, name: Flame Orange}
+    - {code: IONIC-0046, name: Light Orange}
+    - {code: IONIC-0048, name: Orange}
+    - {code: IONIC-0049, name: Shadow Orange}
+    - {code: IONIC-0051, name: Devil Red}
+    - {code: IONIC-0073, name: Scab Red}
+  ammo-mig/IONIC-0515:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0001, name: White}
+    - {code: IONIC-0005, name: Albus White}
+    - {code: IONIC-0008, name: Fang Grey}
+    - {code: IONIC-0049, name: Shadow Orange}
+    - {code: IONIC-0099, name: Abyss Blue}
+    - {code: IONIC-0156, name: Rust}
+    - {code: IONIC-0158, name: Dark Skin}
+    - {code: IONIC-0162, name: Ruins Grey}
+    - {code: IONIC-0163, name: Warm Grey}
+    - {code: IONIC-0164, name: Moon Grey}
+    - {code: IONIC-0168, name: Armour Grey}
+    - {code: IONIC-0170, name: Cold Black}
+  ammo-mig/IONIC-0516:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0066, name: Tentacle Pink}
+    - {code: IONIC-0067, name: Light Magenta}
+    - {code: IONIC-0069, name: Dark Magenta}
+    - {code: IONIC-0077, name: Misty Grey}
+    - {code: IONIC-0085, name: Smoke Grey}
+    - {code: IONIC-0102, name: Dark Sea Blue}
+    - {code: IONIC-0104, name: Dark Turquoise}
+    - {code: IONIC-0108, name: Light Turquoise}
+    - {code: IONIC-0111, name: Verdigris}
+    - {code: IONIC-0174, name: Steel}
+    - {code: IONIC-0175, name: Silver}
+    - {code: IONIC-0180, name: Brass}
+  ammo-mig/IONIC-0517:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0033, name: Terracota}
+    - {code: IONIC-0054, name: Red}
+    - {code: IONIC-0058, name: Dark Red}
+    - {code: IONIC-0108, name: Light Turquoise}
+    - {code: IONIC-0112, name: Green Oxide}
+    - {code: IONIC-0143, name: Tombstone Yellow}
+    - {code: IONIC-0148, name: Graveyard Earth}
+    - {code: IONIC-0163, name: Warm Grey}
+    - {code: IONIC-0168, name: Armour Grey}
+    - {code: IONIC-0172, name: Black}
+    - {code: IONIC-0174, name: Steel}
+    - {code: IONIC-0177, name: Copper}
+  ammo-mig/IONIC-0518:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0816, name: Antique Gold Base}
+    - {code: IONIC-0836, name: Antique Gold Metallic Wash}
+    - {code: IONIC-0856, name: Antique Gold Highlight}
+    - {code: IONIC-0819, name: Burnished Metal Base}
+    - {code: IONIC-0839, name: Burnished Metal Metallic Wash}
+    - {code: IONIC-0859, name: Tarnished Metal Highlight}
+    - {code: IONIC-0096, name: Phthalo Blue}
+    - {code: IONIC-0093, name: Lightning Blue}
+    - {code: IONIC-0073, name: Scab Red}
+    - {code: IONIC-0054, name: Red}
+    - {code: IONIC-0162, name: Ruins Grey}
+    - {code: IONIC-0002, name: Ivory}
+  ammo-mig/IONIC-0519:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0017, name: Plasma Green}
+    - {code: IONIC-0131, name: Olive Green}
+    - {code: IONIC-0132, name: Acid Green}
+    - {code: IONIC-0137, name: Light Olive Green}
+    - {code: IONIC-0139, name: Camo Green}
+    - {code: IONIC-0140, name: Ogre Green}
+  ammo-mig/IONIC-0520:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0161, name: Burnt Umber}
+    - {code: IONIC-0147, name: Brown Green}
+    - {code: IONIC-0148, name: Graveyard Earth}
+    - {code: IONIC-0163, name: Warm Grey}
+    - {code: IONIC-0009, name: Bone}
+    - {code: IONIC-0002, name: Ivory}
+  ammo-mig/IONIC-0521:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0172, name: Black}
+    - {code: IONIC-0170, name: Cold Black}
+    - {code: IONIC-0102, name: Dark Sea Blue}
+    - {code: IONIC-0161, name: Burnt Umber}
+    - {code: IONIC-0154, name: Brown}
+    - {code: IONIC-0029, name: Golden Flesh}
+    - {code: IONIC-0160, name: Black Brown}
+    - {code: IONIC-0058, name: Dark Red}
+    - {code: IONIC-0046, name: Light Orange}
+    - {code: IONIC-0012, name: Vanilla}
+    - {code: IONIC-0383, name: Black Ink}
+    - {code: IONIC-0388, name: Brown Ink}
+  ammo-mig/IONIC-0522:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0170, name: Cold Black}
+    - {code: IONIC-0069, name: Dark Magenta}
+    - {code: IONIC-0055, name: Wine Red}
+    - {code: IONIC-0051, name: Devil Red}
+    - {code: IONIC-0047, name: Blazing Orange}
+    - {code: IONIC-0045, name: Flame Orange}
+    - {code: IONIC-0014, name: High Coverage Yellow}
+    - {code: IONIC-0382, name: White Ink}
+    - {code: IONIC-0386, name: Yellow Ink}
+    - {code: IONIC-0392, name: Orange Ink}
+    - {code: IONIC-0387, name: Red Ink}
+    - {code: IONIC-0390, name: Violet Ink}
+  ammo-mig/IONIC-0523:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0039, name: Undead Skin}
+    - {code: IONIC-0041, name: Vampire Skin}
+    - {code: IONIC-0077, name: Misty Grey}
+    - {code: IONIC-0083, name: Dead Pink}
+    - {code: IONIC-0085, name: Smoke Grey}
+    - {code: IONIC-0163, name: Warm Grey}
+  ammo-mig/IONIC-0524:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0145, name: Dark Ochre}
+    - {code: IONIC-0148, name: Graveyard Earth}
+    - {code: IONIC-0151, name: Mushroom Brown}
+    - {code: IONIC-0101, name: Prussian Blue}
+    - {code: IONIC-0158, name: Dark Skin}
+    - {code: IONIC-0161, name: Burnt Umber}
+  ammo-mig/IONIC-0580:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0800, name: Bright Silver Base}
+    - {code: IONIC-0820, name: Bright Silver Metallic Wash}
+    - {code: IONIC-0840, name: Bright Silver Highlight}
+  ammo-mig/IONIC-0581:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0801, name: Luminous Yellow Base}
+    - {code: IONIC-0821, name: Luminous Yellow Metallic Wash}
+    - {code: IONIC-0841, name: Luminous Yellow Highlight}
+  ammo-mig/IONIC-0582:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0802, name: Hollow Crown Gold Base}
+    - {code: IONIC-0822, name: Hollow Crown Gold Metallic Wash}
+    - {code: IONIC-0842, name: Hollow Crown Gold Highlight}
+  ammo-mig/IONIC-0583:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0803, name: Weathered Copper Base}
+    - {code: IONIC-0823, name: Weathered Copper Metallic Wash}
+    - {code: IONIC-0843, name: Weathered Copper Highlight}
+  ammo-mig/IONIC-0584:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0804, name: Molten Red Base}
+    - {code: IONIC-0824, name: Molten Red Metallic Wash}
+    - {code: IONIC-0844, name: Molten Red Highlight}
+  ammo-mig/IONIC-0585:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0805, name: Scarlet Red Base}
+    - {code: IONIC-0825, name: Scarlet Red Metallic Wash}
+    - {code: IONIC-0845, name: Scarlet Red Highlight}
+  ammo-mig/IONIC-0586:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0806, name: Deep Magenta Base}
+    - {code: IONIC-0826, name: Deep Magenta Metallic Wash}
+    - {code: IONIC-0846, name: Deep Magenta Highlight}
+  ammo-mig/IONIC-0587:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0807, name: Royal Purple Base}
+    - {code: IONIC-0827, name: Royal Purple Metallic Wash}
+    - {code: IONIC-0847, name: Royal Purple Highlight}
+  ammo-mig/IONIC-0588:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0808, name: Astral Violet Base}
+    - {code: IONIC-0828, name: Astral Violet Metallic Wash}
+    - {code: IONIC-0848, name: Astral Violet Highlight}
+  ammo-mig/IONIC-0589:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0809, name: Royal Blue Base}
+    - {code: IONIC-0829, name: Royal Blue Metallic Wash}
+    - {code: IONIC-0849, name: Royal Blue Highlight}
+  ammo-mig/IONIC-0590:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0810, name: Crystal Blue Base}
+    - {code: IONIC-0830, name: Crystal Blue Metallic Wash}
+    - {code: IONIC-0850, name: Crystal Blue Highlight}
+  ammo-mig/IONIC-0591:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0811, name: Mercury Turquoise Base}
+    - {code: IONIC-0831, name: Mercury Turquoise Metallic Wash}
+    - {code: IONIC-0851, name: Mercury Turquoise Highlight}
+  ammo-mig/IONIC-0592:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0812, name: Shimmering Green Base}
+    - {code: IONIC-0832, name: Shimmering Green Metallic Wash}
+    - {code: IONIC-0852, name: Shimmering Green Highlight}
+  ammo-mig/IONIC-0593:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0813, name: Boreal Green Base}
+    - {code: IONIC-0833, name: Boreal Green Metallic Wash}
+    - {code: IONIC-0853, name: Boreal Green Highlight}
+  ammo-mig/IONIC-0594:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0814, name: Auric Green Base}
+    - {code: IONIC-0834, name: Auric Green Metallic Wash}
+    - {code: IONIC-0854, name: Auric Green Highlight}
+  ammo-mig/IONIC-0595:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0815, name: Olive Gold Base}
+    - {code: IONIC-0835, name: Olive Gold Metallic Wash}
+    - {code: IONIC-0855, name: Olive Gold Highlight}
+  ammo-mig/IONIC-0596:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0816, name: Antique Gold Base}
+    - {code: IONIC-0836, name: Antique Gold Metallic Wash}
+    - {code: IONIC-0856, name: Antique Gold Highlight}
+  ammo-mig/IONIC-0597:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0817, name: Worn Metal Base}
+    - {code: IONIC-0837, name: Worn Metal Metallic Wash}
+    - {code: IONIC-0857, name: Worn Metal Highlight}
+  ammo-mig/IONIC-0598:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0818, name: Tarnished Metal Base}
+    - {code: IONIC-0838, name: Tarnished Metal Metallic Wash}
+    - {code: IONIC-0858, name: Burnished Metal Highlight}
+  ammo-mig/IONIC-0599:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0819, name: Burnished Metal Base}
+    - {code: IONIC-0839, name: Burnished Metal Metallic Wash}
+    - {code: IONIC-0859, name: Tarnished Metal Highlight}
+  ammo-mig/IONIC-0604:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0001, name: White}
+    - {code: IONIC-0002, name: Ivory}
+    - {code: IONIC-0003, name: Pearl Grey}
+    - {code: IONIC-0004, name: Fog Grey}
+    - {code: IONIC-0005, name: Albus White}
+    - {code: IONIC-0006, name: Zombie Green}
+    - {code: IONIC-0007, name: Deck Grey}
+    - {code: IONIC-0008, name: Fang Grey}
+    - {code: IONIC-0009, name: Bone}
+    - {code: IONIC-0010, name: Desert Sand}
+    - {code: IONIC-0011, name: Rotten Yellow}
+    - {code: IONIC-0012, name: Vanilla}
+    - {code: IONIC-0013, name: Ice Yellow}
+    - {code: IONIC-0014, name: High Coverage Yellow}
+    - {code: IONIC-0015, name: Slime Yellow}
+    - {code: IONIC-0016, name: Poison Yellow}
+    - {code: IONIC-0017, name: Plasma Green}
+    - {code: IONIC-0018, name: Primary Yellow}
+    - {code: IONIC-0019, name: Yellow}
+    - {code: IONIC-0020, name: Sun Stone}
+    - {code: IONIC-0021, name: Golden Yellow}
+    - {code: IONIC-0022, name: Bubonic Ochre}
+    - {code: IONIC-0023, name: Ochre}
+    - {code: IONIC-0024, name: Khaki}
+    - {code: IONIC-0025, name: Light Golden Flesh}
+    - {code: IONIC-0026, name: Elf Skin}
+    - {code: IONIC-0027, name: Gnome Skin}
+    - {code: IONIC-0028, name: Chibi Skin}
+    - {code: IONIC-0029, name: Golden Flesh}
+    - {code: IONIC-0030, name: Imperial Flesh}
+    - {code: IONIC-0031, name: Salmon}
+    - {code: IONIC-0032, name: Dwarf Skin}
+    - {code: IONIC-0033, name: Terracota}
+    - {code: IONIC-0034, name: Tanned Flesh}
+    - {code: IONIC-0035, name: Neutral Flesh}
+    - {code: IONIC-0036, name: Light Coral}
+    - {code: IONIC-0037, name: Old Red}
+    - {code: IONIC-0038, name: Coral}
+    - {code: IONIC-0039, name: Undead Skin}
+    - {code: IONIC-0040, name: Pale Skin}
+    - {code: IONIC-0041, name: Vampire Skin}
+    - {code: IONIC-0042, name: Rotten Flesh}
+    - {code: IONIC-0043, name: Zombie Skin}
+    - {code: IONIC-0044, name: Peach}
+    - {code: IONIC-0045, name: Flame Orange}
+    - {code: IONIC-0046, name: Light Orange}
+    - {code: IONIC-0047, name: Blazing Orange}
+    - {code: IONIC-0048, name: Orange}
+    - {code: IONIC-0049, name: Shadow Orange}
+    - {code: IONIC-0050, name: Light Red}
+    - {code: IONIC-0051, name: Devil Red}
+    - {code: IONIC-0052, name: Blood Red}
+    - {code: IONIC-0053, name: Superhero Red}
+    - {code: IONIC-0054, name: Red}
+    - {code: IONIC-0055, name: Wine Red}
+    - {code: IONIC-0056, name: Blood Moon Red}
+    - {code: IONIC-0057, name: Grape Red}
+    - {code: IONIC-0058, name: Dark Red}
+    - {code: IONIC-0059, name: Cardinal Purple}
+    - {code: IONIC-0060, name: Thanatos Grey}
+  ammo-mig/IONIC-0605:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0061, name: Dead Magenta}
+    - {code: IONIC-0062, name: Cold Pink}
+    - {code: IONIC-0063, name: Pink}
+    - {code: IONIC-0064, name: Laser Pink}
+    - {code: IONIC-0065, name: Gum Pink}
+    - {code: IONIC-0066, name: Tentacle Pink}
+    - {code: IONIC-0067, name: Light Magenta}
+    - {code: IONIC-0068, name: Magenta}
+    - {code: IONIC-0069, name: Dark Magenta}
+    - {code: IONIC-0070, name: Malicious Violet}
+    - {code: IONIC-0071, name: Magic Purple}
+    - {code: IONIC-0072, name: Octopus Purple}
+    - {code: IONIC-0073, name: Scab Red}
+    - {code: IONIC-0074, name: Dark Violet}
+    - {code: IONIC-0075, name: Warlock Purple}
+    - {code: IONIC-0076, name: Deep Violet}
+    - {code: IONIC-0077, name: Misty Grey}
+    - {code: IONIC-0078, name: Twilight Purple}
+    - {code: IONIC-0079, name: Purple}
+    - {code: IONIC-0080, name: Blue Violet}
+    - {code: IONIC-0081, name: Lavender}
+    - {code: IONIC-0082, name: Light Lavender}
+    - {code: IONIC-0083, name: Dead Pink}
+    - {code: IONIC-0084, name: Ice Blue}
+    - {code: IONIC-0085, name: Smoke Grey}
+    - {code: IONIC-0086, name: Oxford Blue}
+    - {code: IONIC-0087, name: Rainfall Blue}
+    - {code: IONIC-0088, name: Shadow Grey}
+    - {code: IONIC-0089, name: Mediterranean Blue}
+    - {code: IONIC-0090, name: Wolf Grey}
+    - {code: IONIC-0091, name: Frost Blue}
+    - {code: IONIC-0092, name: Sky Blue}
+    - {code: IONIC-0093, name: Lightning Blue}
+    - {code: IONIC-0094, name: Enchanted Blue}
+    - {code: IONIC-0095, name: Ultramarine Blue}
+    - {code: IONIC-0096, name: Phthalo Blue}
+    - {code: IONIC-0097, name: Astral Blue}
+    - {code: IONIC-0098, name: Sapphire Blue}
+    - {code: IONIC-0099, name: Abyss Blue}
+    - {code: IONIC-0100, name: Midnight Blue}
+    - {code: IONIC-0101, name: Prussian Blue}
+    - {code: IONIC-0102, name: Dark Sea Blue}
+    - {code: IONIC-0103, name: Ocean Blue}
+    - {code: IONIC-0104, name: Dark Turquoise}
+    - {code: IONIC-0105, name: Storm Blue}
+    - {code: IONIC-0106, name: Turquoise}
+    - {code: IONIC-0107, name: Seawater}
+    - {code: IONIC-0108, name: Light Turquoise}
+    - {code: IONIC-0109, name: Light Blue}
+    - {code: IONIC-0110, name: Cloud Blue}
+    - {code: IONIC-0111, name: Verdigris}
+    - {code: IONIC-0112, name: Green Oxide}
+    - {code: IONIC-0113, name: Phantom Blue}
+    - {code: IONIC-0114, name: Mint Green}
+    - {code: IONIC-0115, name: Light Jade Green}
+    - {code: IONIC-0116, name: Magic Green}
+    - {code: IONIC-0117, name: Jade Green}
+    - {code: IONIC-0118, name: Emerald Green}
+    - {code: IONIC-0119, name: Green}
+    - {code: IONIC-0120, name: Black Forest}
+  ammo-mig/IONIC-0613:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0800, name: Bright Silver Base}
+    - {code: IONIC-0801, name: Luminous Yellow Base}
+    - {code: IONIC-0802, name: Hollow Crown Gold Base}
+    - {code: IONIC-0803, name: Weathered Copper Base}
+    - {code: IONIC-0804, name: Molten Red Base}
+    - {code: IONIC-0805, name: Scarlet Red Base}
+    - {code: IONIC-0806, name: Deep Magenta Base}
+    - {code: IONIC-0807, name: Royal Purple Base}
+    - {code: IONIC-0808, name: Astral Violet Base}
+    - {code: IONIC-0809, name: Royal Blue Base}
+    - {code: IONIC-0810, name: Crystal Blue Base}
+    - {code: IONIC-0811, name: Mercury Turquoise Base}
+    - {code: IONIC-0812, name: Shimmering Green Base}
+    - {code: IONIC-0813, name: Boreal Green Base}
+    - {code: IONIC-0814, name: Auric Green Base}
+    - {code: IONIC-0815, name: Olive Gold Base}
+    - {code: IONIC-0816, name: Antique Gold Base}
+    - {code: IONIC-0817, name: Worn Metal Base}
+    - {code: IONIC-0818, name: Tarnished Metal Base}
+    - {code: IONIC-0819, name: Burnished Metal Base}
+    - {code: IONIC-0820, name: Bright Silver Metallic Wash}
+    - {code: IONIC-0821, name: Luminous Yellow Metallic Wash}
+    - {code: IONIC-0822, name: Hollow Crown Gold Metallic Wash}
+    - {code: IONIC-0823, name: Weathered Copper Metallic Wash}
+    - {code: IONIC-0824, name: Molten Red Metallic Wash}
+    - {code: IONIC-0825, name: Scarlet Red Metallic Wash}
+    - {code: IONIC-0826, name: Deep Magenta Metallic Wash}
+    - {code: IONIC-0827, name: Royal Purple Metallic Wash}
+    - {code: IONIC-0828, name: Astral Violet Metallic Wash}
+    - {code: IONIC-0829, name: Royal Blue Metallic Wash}
+    - {code: IONIC-0830, name: Crystal Blue Metallic Wash}
+    - {code: IONIC-0831, name: Mercury Turquoise Metallic Wash}
+    - {code: IONIC-0832, name: Shimmering Green Metallic Wash}
+    - {code: IONIC-0833, name: Boreal Green Metallic Wash}
+    - {code: IONIC-0834, name: Auric Green Metallic Wash}
+    - {code: IONIC-0835, name: Olive Gold Metallic Wash}
+    - {code: IONIC-0836, name: Antique Gold Metallic Wash}
+    - {code: IONIC-0837, name: Worn Metal Metallic Wash}
+    - {code: IONIC-0838, name: Tarnished Metal Metallic Wash}
+    - {code: IONIC-0839, name: Burnished Metal Metallic Wash}
+    - {code: IONIC-0840, name: Bright Silver Highlight}
+    - {code: IONIC-0841, name: Luminous Yellow Highlight}
+    - {code: IONIC-0842, name: Hollow Crown Gold Highlight}
+    - {code: IONIC-0843, name: Weathered Copper Highlight}
+    - {code: IONIC-0844, name: Molten Red Highlight}
+    - {code: IONIC-0845, name: Scarlet Red Highlight}
+    - {code: IONIC-0846, name: Deep Magenta Highlight}
+    - {code: IONIC-0847, name: Royal Purple Highlight}
+    - {code: IONIC-0848, name: Astral Violet Highlight}
+    - {code: IONIC-0849, name: Royal Blue Highlight}
+    - {code: IONIC-0850, name: Crystal Blue Highlight}
+    - {code: IONIC-0851, name: Mercury Turquoise Highlight}
+    - {code: IONIC-0852, name: Shimmering Green Highlight}
+    - {code: IONIC-0853, name: Boreal Green Highlight}
+    - {code: IONIC-0854, name: Auric Green Highlight}
+    - {code: IONIC-0855, name: Olive Gold Highlight}
+    - {code: IONIC-0856, name: Antique Gold Highlight}
+    - {code: IONIC-0857, name: Worn Metal Highlight}
+    - {code: IONIC-0858, name: Burnished Metal Highlight}
+    - {code: IONIC-0859, name: Tarnished Metal Highlight}
+  ammo-mig/IONIC-0615:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0001, name: White}
+    - {code: IONIC-0010, name: Desert Sand}
+    - {code: IONIC-0012, name: Vanilla}
+    - {code: IONIC-0014, name: High Coverage Yellow}
+    - {code: IONIC-0016, name: Poison Yellow}
+    - {code: IONIC-0021, name: Golden Yellow}
+    - {code: IONIC-0027, name: Gnome Skin}
+    - {code: IONIC-0030, name: Imperial Flesh}
+    - {code: IONIC-0031, name: Salmon}
+    - {code: IONIC-0033, name: Terracota}
+    - {code: IONIC-0034, name: Tanned Flesh}
+    - {code: IONIC-0038, name: Coral}
+    - {code: IONIC-0044, name: Peach}
+    - {code: IONIC-0046, name: Light Orange}
+    - {code: IONIC-0049, name: Shadow Orange}
+    - {code: IONIC-0053, name: Superhero Red}
+    - {code: IONIC-0056, name: Blood Moon Red}
+    - {code: IONIC-0059, name: Cardinal Purple}
+    - {code: IONIC-0060, name: Thanatos Grey}
+    - {code: IONIC-0064, name: Laser Pink}
+    - {code: IONIC-0067, name: Light Magenta}
+    - {code: IONIC-0071, name: Magic Purple}
+    - {code: IONIC-0076, name: Deep Violet}
+    - {code: IONIC-0081, name: Lavender}
+    - {code: IONIC-0084, name: Ice Blue}
+    - {code: IONIC-0088, name: Shadow Grey}
+    - {code: IONIC-0093, name: Lightning Blue}
+    - {code: IONIC-0095, name: Ultramarine Blue}
+    - {code: IONIC-0097, name: Astral Blue}
+    - {code: IONIC-0100, name: Midnight Blue}
+    - {code: IONIC-0103, name: Ocean Blue}
+    - {code: IONIC-0108, name: Light Turquoise}
+    - {code: IONIC-0112, name: Green Oxide}
+    - {code: IONIC-0116, name: Magic Green}
+    - {code: IONIC-0117, name: Jade Green}
+    - {code: IONIC-0120, name: Black Forest}
+    - {code: IONIC-0122, name: Dark Marine Green}
+    - {code: IONIC-0126, name: Orc Green}
+    - {code: IONIC-0127, name: Nymph Green}
+    - {code: IONIC-0128, name: Goblin Green}
+    - {code: IONIC-0130, name: Laser Green}
+    - {code: IONIC-0132, name: Acid Green}
+    - {code: IONIC-0134, name: Stone Green}
+    - {code: IONIC-0138, name: Frog Green}
+    - {code: IONIC-0143, name: Tombstone Yellow}
+    - {code: IONIC-0145, name: Dark Ochre}
+    - {code: IONIC-0147, name: Brown Green}
+    - {code: IONIC-0148, name: Graveyard Earth}
+    - {code: IONIC-0152, name: Leather Brown}
+    - {code: IONIC-0155, name: Light Rust}
+    - {code: IONIC-0156, name: Rust}
+    - {code: IONIC-0157, name: Demon Red}
+    - {code: IONIC-0159, name: Stonewall Grey}
+    - {code: IONIC-0172, name: Black}
+    - {code: IONIC-0174, name: Steel}
+    - {code: IONIC-0175, name: Silver}
+    - {code: IONIC-0176, name: Burnt Metal}
+    - {code: IONIC-0177, name: Copper}
+    - {code: IONIC-0178, name: Bronze}
+    - {code: IONIC-0179, name: Gold}
+  ammo-mig/IONIC-0619:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0121, name: Scaly Green}
+    - {code: IONIC-0122, name: Dark Marine Green}
+    - {code: IONIC-0123, name: Lizard Green}
+    - {code: IONIC-0124, name: Dark Green}
+    - {code: IONIC-0125, name: Forest Green}
+    - {code: IONIC-0126, name: Orc Green}
+    - {code: IONIC-0127, name: Nymph Green}
+    - {code: IONIC-0128, name: Goblin Green}
+    - {code: IONIC-0129, name: Moss Green}
+    - {code: IONIC-0130, name: Laser Green}
+    - {code: IONIC-0131, name: Olive Green}
+    - {code: IONIC-0132, name: Acid Green}
+    - {code: IONIC-0133, name: Mystic Green}
+    - {code: IONIC-0134, name: Stone Green}
+    - {code: IONIC-0135, name: Rotten Green}
+    - {code: IONIC-0136, name: Ghostly Green}
+    - {code: IONIC-0137, name: Light Olive Green}
+    - {code: IONIC-0138, name: Frog Green}
+    - {code: IONIC-0139, name: Camo Green}
+    - {code: IONIC-0140, name: Ogre Green}
+    - {code: IONIC-0141, name: Dragon Green}
+    - {code: IONIC-0142, name: Desert Yellow}
+    - {code: IONIC-0143, name: Tombstone Yellow}
+    - {code: IONIC-0144, name: Old Bone}
+    - {code: IONIC-0145, name: Dark Ochre}
+    - {code: IONIC-0146, name: Rock Grey}
+    - {code: IONIC-0147, name: Brown Green}
+    - {code: IONIC-0148, name: Graveyard Earth}
+    - {code: IONIC-0149, name: Sand}
+    - {code: IONIC-0150, name: Golden Sand}
+    - {code: IONIC-0151, name: Mushroom Brown}
+    - {code: IONIC-0152, name: Leather Brown}
+    - {code: IONIC-0153, name: Vermin Brown}
+    - {code: IONIC-0154, name: Brown}
+    - {code: IONIC-0155, name: Light Rust}
+    - {code: IONIC-0156, name: Rust}
+    - {code: IONIC-0157, name: Demon Red}
+    - {code: IONIC-0158, name: Dark Skin}
+    - {code: IONIC-0159, name: Stonewall Grey}
+    - {code: IONIC-0160, name: Black Brown}
+    - {code: IONIC-0161, name: Burnt Umber}
+    - {code: IONIC-0162, name: Ruins Grey}
+    - {code: IONIC-0163, name: Warm Grey}
+    - {code: IONIC-0164, name: Moon Grey}
+    - {code: IONIC-0165, name: Sword Grey}
+    - {code: IONIC-0166, name: Admiral Grey}
+    - {code: IONIC-0167, name: Steel Shadow}
+    - {code: IONIC-0168, name: Armour Grey}
+    - {code: IONIC-0169, name: Neutral Grey}
+    - {code: IONIC-0170, name: Cold Black}
+    - {code: IONIC-0171, name: Dark Grey}
+    - {code: IONIC-0172, name: Black}
+    - {code: IONIC-0173, name: Black Metal}
+    - {code: IONIC-0174, name: Steel}
+    - {code: IONIC-0175, name: Silver}
+    - {code: IONIC-0176, name: Burnt Metal}
+    - {code: IONIC-0177, name: Copper}
+    - {code: IONIC-0178, name: Bronze}
+    - {code: IONIC-0179, name: Gold}
+    - {code: IONIC-0180, name: Brass}
+  ammo-mig/IONIC-0650:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-1700, name: Black/Dark Grey}
+    - {code: IONIC-1701, name: Beige/White}
+    - {code: IONIC-1702, name: Forest Green/Leaf Green}
+    - {code: IONIC-1703, name: Navy Blue/Royal Blue}
+    - {code: IONIC-1704, name: Wine Red/Red}
+    - {code: IONIC-1705, name: Earthy Yellow/Yellow}
+    - {code: IONIC-1706, name: Orange Red/Orange}
+    - {code: IONIC-1707, name: Dark Purple/Purple}
+    - {code: IONIC-1708, name: Garnet Pink/Grape Fruit Pink}
+    - {code: IONIC-1709, name: Mocha/Brown}
+  ammo-mig/IONIC-0651:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-1700, name: Black/Dark Grey}
+    - {code: IONIC-1701, name: Beige/White}
+    - {code: IONIC-1702, name: Forest Green/Leaf Green}
+    - {code: IONIC-1710, name: Brown/Clay}
+    - {code: IONIC-1711, name: Orange Red/Light Orange}
+    - {code: IONIC-1712, name: Army Green/Sand Yellow}
+    - {code: IONIC-1713, name: Pale Green/Yellow Green}
+    - {code: IONIC-1714, name: Ocean Grey/Blue Grey}
+    - {code: IONIC-1715, name: Chocolate Brown/Earth}
+    - {code: IONIC-1716, name: Warm Skin/Light Skin}
+  ammo-mig/IONIC-0920:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0922, name: Dried Blood}
+    - {code: IONIC-0923, name: Fresh Blood A}
+    - {code: IONIC-0924, name: Fresh Blood B}
+    - {code: IONIC-0925, name: Sealant}
+    - {code: IONIC-0926, name: Coagulant}
+    - {code: IONIC-0927, name: Visceral Blood}
+  ammo-mig/IONIC-0921:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0928, name: Dried Green Blood}
+    - {code: IONIC-0929, name: Fresh Green Blood A}
+    - {code: IONIC-0930, name: Fresh Green Blood B}
+    - {code: IONIC-0925, name: Sealant}
+    - {code: IONIC-0931, name: Green Coagulant}
+    - {code: IONIC-0932, name: Visceral Green Blood}
+  ammo-mig/IONIC-1100:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0007, name: Deck Grey}
+    - {code: IONIC-0037, name: Old Red}
+    - {code: IONIC-0159, name: Stonewall Grey}
+    - {code: IONIC-0167, name: Steel Shadow}
+    - {code: IONIC-0170, name: Cold Black}
+    - {code: IONIC-0172, name: Black}
+  ammo-mig/IONIC-1101:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0166, name: Admiral Grey}
+    - {code: IONIC-0162, name: Ruins Grey}
+    - {code: IONIC-0146, name: Rock Grey}
+    - {code: IONIC-0170, name: Cold Black}
+    - {code: IONIC-1000, name: Field Grey}
+    - {code: IONIC-1001, name: Field Grey Shadow}
+  ammo-mig/IONIC-1102:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0166, name: Admiral Grey}
+    - {code: IONIC-1015, name: Yellow Green}
+    - {code: IONIC-0142, name: Desert Yellow}
+    - {code: IONIC-0143, name: Tombstone Yellow}
+    - {code: IONIC-0146, name: Rock Grey}
+    - {code: IONIC-0147, name: Brown Green}
+  ammo-mig/IONIC-1103:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0019, name: Yellow}
+    - {code: IONIC-0021, name: Golden Yellow}
+    - {code: IONIC-0087, name: Rainfall Blue}
+    - {code: IONIC-0088, name: Shadow Grey}
+    - {code: IONIC-0102, name: Dark Sea Blue}
+    - {code: IONIC-0170, name: Cold Black}
+  ammo-mig/IONIC-1104:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0123, name: Lizard Green}
+    - {code: IONIC-0140, name: Ogre Green}
+    - {code: IONIC-1007, name: Dunkelgelb}
+    - {code: IONIC-1011, name: Green Grey}
+    - {code: IONIC-0150, name: Golden Sand}
+    - {code: IONIC-1004, name: Schokobraun RAL 8017}
+  ammo-mig/IONIC-1105:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0142, name: Desert Yellow}
+    - {code: IONIC-1004, name: Schokobraun RAL 8017}
+    - {code: IONIC-1006, name: Dunkelgelb Dark Base}
+    - {code: IONIC-1011, name: Green Grey}
+    - {code: IONIC-1014, name: Lichen Green}
+    - {code: IONIC-1015, name: Yellow Green}
+  ammo-mig/IONIC-1106:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0141, name: Dragon Green}
+    - {code: IONIC-0142, name: Desert Yellow}
+    - {code: IONIC-0145, name: Dark Ochre}
+    - {code: IONIC-0154, name: Brown}
+    - {code: IONIC-0160, name: Black Brown}
+    - {code: IONIC-1007, name: Dunkelgelb}
+  ammo-mig/IONIC-1200:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0172, name: Black}
+    - {code: IONIC-0170, name: Cold Black}
+    - {code: IONIC-0166, name: Admiral Grey}
+    - {code: IONIC-0161, name: Burnt Umber}
+    - {code: IONIC-0148, name: Graveyard Earth}
+    - {code: IONIC-0140, name: Ogre Green}
+    - {code: IONIC-0160, name: Black Brown}
+    - {code: IONIC-0154, name: Brown}
+    - {code: IONIC-0155, name: Light Rust}
+    - {code: IONIC-0123, name: Lizard Green}
+    - {code: IONIC-0032, name: Dwarf Skin}
+    - {code: IONIC-0012, name: Vanilla}
+  ammo-mig/IONIC-1201:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-1006, name: Dunkelgelb Dark Base}
+    - {code: IONIC-1007, name: Dunkelgelb}
+    - {code: IONIC-1004, name: Schokobraun RAL 8017}
+    - {code: IONIC-1005, name: Olivgrün Dark RAL 6003}
+    - {code: IONIC-0156, name: Rust}
+    - {code: IONIC-0155, name: Light Rust}
+    - {code: IONIC-0154, name: Brown}
+    - {code: IONIC-0160, name: Black Brown}
+    - {code: IONIC-0172, name: Black}
+    - {code: IONIC-0148, name: Graveyard Earth}
+    - {code: IONIC-0173, name: Black Metal}
+    - {code: IONIC-0009, name: Bone}
+  ammo-mig/IONIC-1202:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0170, name: Cold Black}
+    - {code: IONIC-0166, name: Admiral Grey}
+    - {code: IONIC-0161, name: Burnt Umber}
+    - {code: IONIC-0143, name: Tombstone Yellow}
+    - {code: IONIC-1004, name: Schokobraun RAL 8017}
+    - {code: IONIC-1005, name: Olivgrün Dark RAL 6003}
+    - {code: IONIC-0123, name: Lizard Green}
+    - {code: IONIC-0154, name: Brown}
+    - {code: IONIC-0145, name: Dark Ochre}
+    - {code: IONIC-0160, name: Black Brown}
+    - {code: IONIC-0172, name: Black}
+    - {code: IONIC-0012, name: Vanilla}
+  ammo-mig/IONIC-1203:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0161, name: Burnt Umber}
+    - {code: IONIC-0145, name: Dark Ochre}
+    - {code: IONIC-0147, name: Brown Green}
+    - {code: IONIC-0146, name: Rock Grey}
+    - {code: IONIC-0148, name: Graveyard Earth}
+    - {code: IONIC-0154, name: Brown}
+    - {code: IONIC-0172, name: Black}
+    - {code: IONIC-0153, name: Vermin Brown}
+    - {code: IONIC-0173, name: Black Metal}
+    - {code: IONIC-0032, name: Dwarf Skin}
+    - {code: IONIC-0026, name: Elf Skin}
+    - {code: IONIC-0009, name: Bone}
+  ammo-mig/IONIC-1204:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0161, name: Burnt Umber}
+    - {code: IONIC-1006, name: Dunkelgelb Dark Base}
+    - {code: IONIC-0147, name: Brown Green}
+    - {code: IONIC-1009, name: US Olive Drab Dark Base}
+    - {code: IONIC-0146, name: Rock Grey}
+    - {code: IONIC-0049, name: Shadow Orange}
+    - {code: IONIC-0173, name: Black Metal}
+    - {code: IONIC-0160, name: Black Brown}
+    - {code: IONIC-0154, name: Brown}
+    - {code: IONIC-0032, name: Dwarf Skin}
+    - {code: IONIC-0172, name: Black}
+    - {code: IONIC-0012, name: Vanilla}
+  ammo-mig/IONIC-1205:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-1006, name: Dunkelgelb Dark Base}
+    - {code: IONIC-0148, name: Graveyard Earth}
+    - {code: IONIC-0161, name: Burnt Umber}
+    - {code: IONIC-0123, name: Lizard Green}
+    - {code: IONIC-1009, name: US Olive Drab Dark Base}
+    - {code: IONIC-0024, name: Khaki}
+    - {code: IONIC-0143, name: Tombstone Yellow}
+    - {code: IONIC-0172, name: Black}
+    - {code: IONIC-0173, name: Black Metal}
+    - {code: IONIC-0160, name: Black Brown}
+    - {code: IONIC-0156, name: Rust}
+    - {code: IONIC-0012, name: Vanilla}
+  ammo-mig/IONIC-1206:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-1010, name: US Dark Green}
+    - {code: IONIC-1011, name: Green Grey}
+    - {code: IONIC-1009, name: US Olive Drab Dark Base}
+    - {code: IONIC-0142, name: Desert Yellow}
+    - {code: IONIC-0145, name: Dark Ochre}
+    - {code: IONIC-0154, name: Brown}
+    - {code: IONIC-0123, name: Lizard Green}
+    - {code: IONIC-0024, name: Khaki}
+    - {code: IONIC-0161, name: Burnt Umber}
+    - {code: IONIC-0173, name: Black Metal}
+    - {code: IONIC-0032, name: Dwarf Skin}
+    - {code: IONIC-0009, name: Bone}
+  ammo-mig/IONIC-1207:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-1008, name: US Olive Drab Base}
+    - {code: IONIC-1009, name: US Olive Drab Dark Base}
+    - {code: IONIC-0170, name: Cold Black}
+    - {code: IONIC-0154, name: Brown}
+    - {code: IONIC-0148, name: Graveyard Earth}
+    - {code: IONIC-0142, name: Desert Yellow}
+    - {code: IONIC-0169, name: Neutral Grey}
+    - {code: IONIC-0173, name: Black Metal}
+    - {code: IONIC-0172, name: Black}
+    - {code: IONIC-0160, name: Black Brown}
+    - {code: IONIC-0156, name: Rust}
+    - {code: IONIC-0009, name: Bone}
+  ammo-mig/IONIC-1208:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0170, name: Cold Black}
+    - {code: IONIC-0166, name: Admiral Grey}
+    - {code: IONIC-0148, name: Graveyard Earth}
+    - {code: IONIC-0163, name: Warm Grey}
+    - {code: IONIC-0169, name: Neutral Grey}
+    - {code: IONIC-0164, name: Moon Grey}
+    - {code: IONIC-0002, name: Ivory}
+    - {code: ATOM-20177, name: Washable White}
+    - {code: IONIC-0154, name: Brown}
+    - {code: IONIC-0145, name: Dark Ochre}
+    - {code: IONIC-0160, name: Black Brown}
+    - {code: IONIC-0172, name: Black}
+  ammo-mig/IONIC-1209:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0009, name: Bone}
+    - {code: IONIC-0032, name: Dwarf Skin}
+    - {code: IONIC-0058, name: Dark Red}
+    - {code: IONIC-1006, name: Dunkelgelb Dark Base}
+    - {code: IONIC-0146, name: Rock Grey}
+    - {code: IONIC-0141, name: Dragon Green}
+    - {code: IONIC-0147, name: Brown Green}
+    - {code: IONIC-0145, name: Dark Ochre}
+    - {code: IONIC-0154, name: Brown}
+    - {code: IONIC-0161, name: Burnt Umber}
+    - {code: IONIC-1004, name: Schokobraun RAL 8017}
+    - {code: IONIC-0172, name: Black}
+  ammo-mig/IONIC-1210:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-1006, name: Dunkelgelb Dark Base}
+    - {code: IONIC-0143, name: Tombstone Yellow}
+    - {code: IONIC-0170, name: Cold Black}
+    - {code: IONIC-1011, name: Green Grey}
+    - {code: IONIC-0156, name: Rust}
+    - {code: IONIC-0123, name: Lizard Green}
+    - {code: IONIC-0154, name: Brown}
+    - {code: IONIC-0160, name: Black Brown}
+    - {code: IONIC-0172, name: Black}
+    - {code: IONIC-0148, name: Graveyard Earth}
+    - {code: IONIC-0173, name: Black Metal}
+    - {code: IONIC-0009, name: Bone}
+  ammo-mig/IONIC-1211:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0170, name: Cold Black}
+    - {code: IONIC-0161, name: Burnt Umber}
+    - {code: IONIC-0145, name: Dark Ochre}
+    - {code: IONIC-0143, name: Tombstone Yellow}
+    - {code: IONIC-0148, name: Graveyard Earth}
+    - {code: IONIC-0146, name: Rock Grey}
+    - {code: IONIC-0169, name: Neutral Grey}
+    - {code: IONIC-0049, name: Shadow Orange}
+    - {code: IONIC-0173, name: Black Metal}
+    - {code: IONIC-0032, name: Dwarf Skin}
+    - {code: IONIC-0172, name: Black}
+    - {code: IONIC-0009, name: Bone}
+  ammo-mig/IONIC-1212:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-1007, name: Dunkelgelb}
+    - {code: IONIC-0161, name: Burnt Umber}
+    - {code: IONIC-0123, name: Lizard Green}
+    - {code: IONIC-0141, name: Dragon Green}
+    - {code: IONIC-0169, name: Neutral Grey}
+    - {code: IONIC-0156, name: Rust}
+    - {code: IONIC-0154, name: Brown}
+    - {code: IONIC-0160, name: Black Brown}
+    - {code: IONIC-0172, name: Black}
+    - {code: IONIC-0148, name: Graveyard Earth}
+    - {code: IONIC-0173, name: Black Metal}
+    - {code: IONIC-0009, name: Bone}
+  ammo-mig/IONIC-1213:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-1013, name: Dunkelgrau RAL7021}
+    - {code: IONIC-0169, name: Neutral Grey}
+    - {code: IONIC-1007, name: Dunkelgelb}
+    - {code: IONIC-1004, name: Schokobraun RAL 8017}
+    - {code: IONIC-0156, name: Rust}
+    - {code: IONIC-0155, name: Light Rust}
+    - {code: IONIC-0154, name: Brown}
+    - {code: IONIC-0160, name: Black Brown}
+    - {code: IONIC-0172, name: Black}
+    - {code: IONIC-0148, name: Graveyard Earth}
+    - {code: IONIC-0173, name: Black Metal}
+    - {code: IONIC-0009, name: Bone}
+  ammo-mig/IONIC-1214:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0170, name: Cold Black}
+    - {code: IONIC-0146, name: Rock Grey}
+    - {code: IONIC-0141, name: Dragon Green}
+    - {code: IONIC-0173, name: Black Metal}
+    - {code: IONIC-0160, name: Black Brown}
+    - {code: IONIC-1014, name: Lichen Green}
+  ammo-mig/IONIC-1215:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0012, name: Vanilla}
+    - {code: IONIC-0043, name: Zombie Skin}
+    - {code: IONIC-0087, name: Rainfall Blue}
+    - {code: IONIC-0134, name: Stone Green}
+    - {code: IONIC-0143, name: Tombstone Yellow}
+    - {code: IONIC-0148, name: Graveyard Earth}
+    - {code: IONIC-0149, name: Sand}
+    - {code: IONIC-0159, name: Stonewall Grey}
+    - {code: IONIC-0170, name: Cold Black}
+    - {code: IONIC-0173, name: Black Metal}
+    - {code: IONIC-1005, name: Olivgrün Dark RAL 6003}
+    - {code: IONIC-1014, name: Lichen Green}
+  ammo-mig/IONIC-1216:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-1013, name: Dunkelgrau RAL7021}
+    - {code: IONIC-1016, name: Khaki Grey}
+    - {code: ATOM-20178, name: Washable Dust}
+    - {code: IONIC-1018, name: Sand Brown}
+    - {code: ATOM-20179, name: Washable Sand}
+    - {code: IONIC-0009, name: Bone}
+  ammo-mig/IONIC-1217:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-1002, name: Russian 4BO FS-34092}
+    - {code: IONIC-1003, name: Dark Russian 4BO FS-34259}
+    - {code: IONIC-1009, name: US Olive Drab Dark Base}
+    - {code: ATOM-20177, name: Washable White}
+    - {code: IONIC-0149, name: Sand}
+    - {code: IONIC-0154, name: Brown}
+    - {code: IONIC-0120, name: Black Forest}
+    - {code: IONIC-0148, name: Graveyard Earth}
+    - {code: IONIC-0002, name: Ivory}
+    - {code: IONIC-0052, name: Blood Red}
+    - {code: IONIC-0059, name: Cardinal Purple}
+    - {code: IONIC-0173, name: Black Metal}
+  ammo-mig/IONIC-1218:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0002, name: Ivory}
+    - {code: IONIC-0032, name: Dwarf Skin}
+    - {code: IONIC-0049, name: Shadow Orange}
+    - {code: IONIC-0099, name: Abyss Blue}
+    - {code: IONIC-0120, name: Black Forest}
+    - {code: IONIC-0148, name: Graveyard Earth}
+    - {code: IONIC-0161, name: Burnt Umber}
+    - {code: IONIC-0164, name: Moon Grey}
+    - {code: IONIC-0166, name: Admiral Grey}
+    - {code: IONIC-0172, name: Black}
+    - {code: IONIC-0174, name: Steel}
+    - {code: IONIC-1015, name: Yellow Green}
+  ammo-mig/IONIC-1219:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0172, name: Black}
+    - {code: IONIC-0170, name: Cold Black}
+    - {code: IONIC-0166, name: Admiral Grey}
+    - {code: IONIC-0161, name: Burnt Umber}
+    - {code: IONIC-0148, name: Graveyard Earth}
+    - {code: IONIC-0030, name: Imperial Flesh}
+    - {code: IONIC-0141, name: Dragon Green}
+    - {code: IONIC-0140, name: Ogre Green}
+    - {code: IONIC-0154, name: Brown}
+    - {code: IONIC-0145, name: Dark Ochre}
+    - {code: IONIC-0032, name: Dwarf Skin}
+    - {code: IONIC-0012, name: Vanilla}
+  ammo-mig/IONIC-1220:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0170, name: Cold Black}
+    - {code: IONIC-0160, name: Black Brown}
+    - {code: IONIC-0161, name: Burnt Umber}
+    - {code: IONIC-0147, name: Brown Green}
+    - {code: IONIC-0143, name: Tombstone Yellow}
+    - {code: IONIC-1002, name: Russian 4BO FS-34092}
+    - {code: IONIC-0166, name: Admiral Grey}
+    - {code: IONIC-0172, name: Black}
+    - {code: IONIC-0154, name: Brown}
+    - {code: IONIC-0032, name: Dwarf Skin}
+    - {code: IONIC-0173, name: Black Metal}
+    - {code: IONIC-0002, name: Ivory}
+  ammo-mig/IONIC-1221:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0142, name: Desert Yellow}
+    - {code: IONIC-0148, name: Graveyard Earth}
+    - {code: IONIC-0160, name: Black Brown}
+    - {code: IONIC-0170, name: Cold Black}
+    - {code: IONIC-1008, name: US Olive Drab Base}
+    - {code: IONIC-1009, name: US Olive Drab Dark Base}
+  ammo-mig/IONIC-1222:
+    contentsFrom: stated
+    contents:
+    - {code: IONIC-0147, name: Brown Green}
+    - {code: IONIC-0143, name: Tombstone Yellow}
+    - {code: IONIC-0043, name: Zombie Skin}
+    - {code: IONIC-1015, name: Yellow Green}
+    - {code: IONIC-0140, name: Ogre Green}
+    - {code: IONIC-0153, name: Vermin Brown}
   ammo-mig/R-1000:
     contentsFrom: stated
     contents:
@@ -9946,6 +13426,15 @@ products:
     - {code: R-0031, name: Boxcar Brown}
     - {code: R-0034, name: Pale Greenish Grey}
     - {code: R-0037, name: Signal Red}
+  ammo-mig/R-1012:
+    contentsFrom: stated
+    contents:
+    - {code: R-0001, name: Rail Brown}
+    - {code: R-0002, name: Engine Black}
+    - {code: R-0022, name: Red}
+    - {code: R-0035, name: Medium Green}
+    - {code: R-0036, name: Signal Green}
+    - {code: R-0038, name: Deep Blue Livery}
   ammo-mig/R-1013:
     contentsFrom: stated
     contents:
@@ -9982,3 +13471,189 @@ products:
     - {code: R-0010, name: Reefer Orange}
     - {code: R-0022, name: Red}
     - {code: R-0035, name: Medium Green}
+  ammo-mig/R-1017:
+    contentsFrom: stated
+    contents:
+    - {code: R-0004, name: Industrial Grey}
+    - {code: R-0019, name: Passenger Wagon Green}
+    - {code: R-0028, name: Buff}
+    - {code: R-0029, name: Red Brown}
+    - {code: R-0032, name: Medium Ash Grey}
+    - {code: R-0033, name: Dark Rust}
+  ammo-mig/R-1018:
+    contentsFrom: stated
+    contents:
+    - {code: R-0002, name: Engine Black}
+    - {code: R-0003, name: White}
+    - {code: R-0008, name: Aluminium}
+    - {code: R-0010, name: Reefer Orange}
+    - {code: R-0012, name: Signal Yellow}
+    - {code: R-0037, name: Signal Red}
+  ammo-mig/R-1019:
+    contentsFrom: stated
+    contents:
+    - {code: R-0002, name: Engine Black}
+    - {code: R-0003, name: White}
+    - {code: R-0008, name: Aluminium}
+    - {code: R-0012, name: Signal Yellow}
+    - {code: R-0030, name: Light Grey}
+    - {code: R-0037, name: Signal Red}
+  ammo-mig/R-1020:
+    contentsFrom: stated
+    contents:
+    - {code: R-0003, name: White}
+    - {code: R-0005, name: Dark Grey}
+    - {code: R-0012, name: Signal Yellow}
+    - {code: R-0021, name: Medium Blue}
+    - {code: R-0022, name: Red}
+    - {code: R-0030, name: Light Grey}
+  ammo-mig/R-1021:
+    contentsFrom: stated
+    contents:
+    - {code: R-0012, name: Signal Yellow}
+    - {code: R-0013, name: Hopper Green}
+    - {code: R-0015, name: Light Green Livery}
+    - {code: R-0023, name: Boiler Brown}
+    - {code: R-0035, name: Medium Green}
+    - {code: R-0036, name: Signal Green}
+  ammo-mig/R-1022:
+    contentsFrom: stated
+    contents:
+    - {code: R-0023, name: Boiler Brown}
+    - {code: R-0026, name: Concrete}
+    - {code: R-0027, name: Ocher Sand}
+    - {code: R-0030, name: Light Grey}
+    - {code: R-0032, name: Medium Ash Grey}
+    - {code: R-0039, name: Wagon Grey}
+  ammo-mig/R-1023:
+    contentsFrom: stated
+    contents:
+    - {code: R-0033, name: Dark Rust}
+    - {code: R-0024, name: Rust}
+    - {code: R-0021, name: Medium Blue}
+    - {code: R-0032, name: Medium Ash Grey}
+    - {code: R-0027, name: Ocher Sand}
+    - {code: R-0009, name: Tuscan}
+  ammo-mig/R-1024:
+    contentsFrom: stated
+    contents:
+    - {code: R-0002, name: Engine Black}
+    - {code: R-0003, name: White}
+    - {code: R-0007, name: Caboose Red}
+    - {code: R-0012, name: Signal Yellow}
+    - {code: R-0021, name: Medium Blue}
+    - {code: R-0034, name: Pale Greenish Grey}
+  ammo-mig/R-1025:
+    contentsFrom: stated
+    contents:
+    - {code: R-0002, name: Engine Black}
+    - {code: R-0004, name: Industrial Grey}
+    - {code: R-0032, name: Medium Ash Grey}
+    - {code: R-0003, name: White}
+    - {code: R-0008, name: Aluminium}
+    - {code: R-0012, name: Signal Yellow}
+  ammo-mig/R-1026:
+    contentsFrom: stated
+    contents:
+    - {code: R-0029, name: Red Brown}
+    - {code: R-0015, name: Light Green Livery}
+    - {code: R-0028, name: Buff}
+    - {code: R-0021, name: Medium Blue}
+    - {code: R-0022, name: Red}
+    - {code: R-0003, name: White}
+  ammo-mig/R-1027:
+    contentsFrom: stated
+    contents:
+    - {code: R-0002, name: Engine Black}
+    - {code: R-0009, name: Tuscan}
+    - {code: R-0033, name: Dark Rust}
+    - {code: R-0024, name: Rust}
+    - {code: R-0004, name: Industrial Grey}
+    - {code: R-0028, name: Buff}
+  ammo-mig/R-1028:
+    contentsFrom: stated
+    contents:
+    - {code: R-0024, name: Rust}
+    - {code: R-0033, name: Dark Rust}
+    - {code: R-0041, name: Grimy Brown}
+    - {code: R-0009, name: Tuscan}
+    - {code: R-0031, name: Boxcar Brown}
+    - {code: R-0029, name: Red Brown}
+  ammo-mig/R-1029:
+    contentsFrom: stated
+    contents:
+    - {code: R-0011, name: Reefer Yellow}
+    - {code: R-0012, name: Signal Yellow}
+    - {code: R-0002, name: Engine Black}
+    - {code: R-0004, name: Industrial Grey}
+    - {code: R-0008, name: Aluminium}
+    - {code: R-0032, name: Medium Ash Grey}
+  ammo-mig/R-1030:
+    contentsFrom: stated
+    contents:
+    - {code: R-0006, name: Sleeper Brown}
+    - {code: R-0023, name: Boiler Brown}
+    - {code: R-0026, name: Concrete}
+    - {code: R-0027, name: Ocher Sand}
+    - {code: R-0028, name: Buff}
+    - {code: R-0040, name: Cream}
+  ammo-mig/R-1031:
+    contentsFrom: stated
+    contents:
+    - {code: R-0002, name: Engine Black}
+    - {code: R-0004, name: Industrial Grey}
+    - {code: R-0012, name: Signal Yellow}
+    - {code: R-0025, name: Freight Red}
+    - {code: R-0030, name: Light Grey}
+    - {code: R-0033, name: Dark Rust}
+  ammo-mig/R-1034:
+    contentsFrom: stated
+    contents:
+    - {code: R-0024, name: Rust}
+    - {code: R-0025, name: Freight Red}
+    - {code: R-0033, name: Dark Rust}
+    - {code: R-0031, name: Boxcar Brown}
+    - {code: R-0029, name: Red Brown}
+    - {code: R-0001, name: Rail Brown}
+  ammo-mig/R-1035:
+    contentsFrom: stated
+    contents:
+    - {code: R-0026, name: Concrete}
+    - {code: R-0012, name: Signal Yellow}
+    - {code: R-0032, name: Medium Ash Grey}
+    - {code: R-0030, name: Light Grey}
+    - {code: R-0021, name: Medium Blue}
+    - {code: R-0027, name: Ocher Sand}
+  ammo-mig/R-1070:
+    contentsFrom: stated
+    contents:
+    - {code: AMIG0402, name: Faded Yellow}
+    - {code: AMIG0405, name: Light Blue}
+    - {code: AMIG0407, name: Orange}
+    - {code: AMIG0408, name: Faded Green}
+    - {code: AMIG0409, name: Earth}
+    - {code: AMIG0410, name: Dirt}
+    - {code: AMIG0411, name: Black}
+    - {code: AMIG0412, name: Dark Green}
+    - {code: AMIG0413, name: Dark Rust}
+    - {code: AMIG0414, name: Rust}
+    - {code: AMIG0418, name: Medium Gray}
+    - {code: AMIG0419, name: Red Brown}
+    - {code: AMIG0421, name: Water Blur}
+  ammo-mig/R-3000:
+    contentsFrom: stated
+    contents:
+    - {code: R-2000, name: Trackside Wash}
+    - {code: R-2001, name: Fresh Rust Wash}
+    - {code: R-2003, name: Mechanical Wash}
+    - {code: R-2207, name: Fuel Staining}
+    - {code: R-2308, name: Metal Slag}
+  ammo-mig/R-3001:
+    contentsFrom: stated
+    contents:
+    - {code: R-0023, name: Boiler Brown}
+    - {code: R-0025, name: Freight Red}
+    - {code: R-0033, name: Dark Rust}
+    - {code: R-0002, name: Engine Black}
+    - {code: R-0027, name: Ocher Sand}
+    - {code: R-0001, name: Rail Brown}
