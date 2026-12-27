@@ -7721,13 +7721,16 @@ products:
     - {code: SM1000, name: Absolution Green}
     - {code: SM1026, name: Hoplite Gold}
   # The boxes of AMMO by Mig Jimenez, by the codes that AMMO prints for each: its catalogues of 2023 (products, Rail Center), and
-  # the pages of its shop, archived or live; the evidence names the page. Where the catalogue's code and the name beside it
-  # disagree, the name decided: 7103, 7178, 7179, 7219, 7225, 7240. Where a page is short or contradicts itself, the picture of the
-  # box did: IONIC-0457, 1102, 1209, 1211, 1214, 1218, 1220, 1221, 1222. No contents have 7243 (its "Grey" with the code of a brown
-  # names no paint), IONIC-0468 (two of its names have the codes of others), 7535 and IONIC-0618 (their pages leave out one and
-  # two), and those whose pages name no codes. Four that AMMO makes for Malifaux are products of Wyrd Games, whose shop sells
-  # them under the same barcodes. Brushes and wire in a box are not listed.
-  # The paints are named as the paint catalog names them.
+  # the pages of its shop, archived or live; the evidence names the page. Where they are at odds:
+  # - the catalogue's code and the name beside it: the name decided (7103, 7178, 7179, 7219, 7225, 7240);
+  # - the page has a colour of ATOM or A-Stand in place of the catalogue's older one: the page (7430-7437, 7445, 7801);
+  # - the catalogue has the numbers of 7437 and 7443 the wrong way round;
+  # - the page is short or contradicts itself: the picture of the box (IONIC-0457, 1102, 1209, 1211, 1214, 1218, 1220-1222),
+  #   or the catalogue (7036, 7038, 7242, 7413, 7416, 7427).
+  # No contents have 7243 (its "Grey" with the code of a brown names no paint), IONIC-0468 (two of its names have the codes of
+  # others), 7535 and IONIC-0618 (their pages leave out one and two), and those whose pages name no codes. Four that AMMO makes
+  # for Malifaux are products of Wyrd Games, whose shop sells them under the same barcodes. Brushes and wire in a box are not
+  # listed. The paints are named as the paint catalog names them.
   ammo-mig/AMIG0400:
     contentsFrom: stated
     contents:
@@ -9371,53 +9374,53 @@ products:
   ammo-mig/AMIG7430:
     contentsFrom: stated
     contents:
-    - {code: AMIG0217, name: Green Slate (RLM 02)}
+    - {code: ATOM-20078, name: Grau RLM 02}
     - {code: AMIG1000, name: Brown Wash For German Dark Yellow}
     - {code: AMIG3013, name: Rubble}
   ammo-mig/AMIG7431:
     contentsFrom: stated
     contents:
-    - {code: AMIG0218, name: RLM 66 Schwartzgrau}
+    - {code: ATOM-20158, name: Schwarzgrau RLM 66}
     - {code: AMIG1602, name: Deep Grey}
     - {code: AMIG1509, name: Blue for Dark Grey}
   ammo-mig/AMIG7432:
     contentsFrom: stated
     contents:
-    - {code: AMIG0219, name: Fs 34226 (bs283) Interior Green}
+    - {code: ATOM-20128, name: Interior Light Green}
     - {code: AMIG1003, name: Interiors Wash}
     - {code: AMIG3004, name: Europe Earth}
   ammo-mig/AMIG7433:
     contentsFrom: stated
     contents:
-    - {code: AMIG0220, name: Fs 34151 Zinc Chromate Green (interior Green)}
+    - {code: ATOM-20074, name: Zinc Chromate Green}
     - {code: AMIG1005, name: Dark Brown Wash For Green Vehicles}
     - {code: AMIG1203, name: Streaking Grime}
   ammo-mig/AMIG7434:
     contentsFrom: stated
     contents:
-    - {code: AMIG0221, name: Fs 33481 Zinc Chromate Yellow}
+    - {code: ATOM-20013, name: Zinc Chromate Yellow}
     - {code: AMIG1616, name: Orange Brown}
     - {code: AMIG1407, name: Engine Grime}
   ammo-mig/AMIG7435:
     contentsFrom: stated
     contents:
-    - {code: AMIG0223, name: Interior Turquoise Green}
+    - {code: ATOM-20114, name: Turquoise Green}
     - {code: AMIG1505, name: Grey for Yellow Sand}
     - {code: AMIG1008, name: Dark Wash}
   ammo-mig/AMIG7436:
     contentsFrom: stated
     contents:
-    - {code: AMIG0205, name: Fs 26231 (bs 638)}
+    - {code: ATOM-20134, name: Blue Gray}
     - {code: AMIG1007, name: US Modern Vehicles Wash}
     - {code: AMIG1613, name: Blue Grey}
   ammo-mig/AMIG7437:
     contentsFrom: stated
     contents:
-    - {code: AMIG1000, name: Brown Wash For German Dark Yellow}
-    - {code: AMIG1203, name: Streaking Grime}
-    - {code: AMIG1510, name: Tan for 3 Tone Camo}
+    - {code: AMIG1002, name: Tracks Wash}
+    - {code: AMIG3003, name: North Africa Dust}
     - {code: AMIG1751, name: Dry Steppe}
-    - {code: AMIG3007, name: Dark Earth}
+    - {code: ATOM-20055, name: Umber Brown}
+    - {code: ATOM-20166, name: Steel}
   ammo-mig/AMIG7438:
     contentsFrom: stated
     contents:
@@ -9453,11 +9456,11 @@ products:
   ammo-mig/AMIG7443:
     contentsFrom: stated
     contents:
-    - {code: AMIG1002, name: Tracks Wash}
-    - {code: AMIG3003, name: North Africa Dust}
+    - {code: AMIG1000, name: Brown Wash For German Dark Yellow}
+    - {code: AMIG1203, name: Streaking Grime}
+    - {code: AMIG1510, name: Tan for 3 Tone Camo}
     - {code: AMIG1751, name: Dry Steppe}
-    - {code: AMIG0034, name: Rust Tracks}
-    - {code: AMIG0192, name: Polished Metal}
+    - {code: AMIG3007, name: Dark Earth}
   ammo-mig/AMIG7444:
     contentsFrom: stated
     contents:
@@ -9467,10 +9470,10 @@ products:
   ammo-mig/AMIG7445:
     contentsFrom: stated
     contents:
-    - {code: AMIG0187, name: Jet Exhaust Burnt Iron}
-    - {code: AMIG0191, name: Steel}
-    - {code: AMIG0192, name: Polished Metal}
-    - {code: AMIG0045, name: Gun Metal}
+    - {code: ATOM-20166, name: Steel}
+    - {code: ATOM-20167, name: Gun Metal}
+    - {code: ATOM-20168, name: Metallic Black}
+    - {code: ATOM-20169, name: Burnt Iron}
     - {code: AMIG1407, name: Engine Grime}
     - {code: AMIG1008, name: Dark Wash}
   ammo-mig/AMIG7446:
@@ -10122,7 +10125,7 @@ products:
     - {code: AMIG1001, name: Afrika Korps Wash}
     - {code: AMIG1618, name: Deep Brown}
     - {code: AMIG1252, name: Red Brown}
-    - {code: AMIG8212, name: Aqua Gloss Clear}
+    - {code: AMIG2503, name: Aqua Gloss Clear}
     - {code: AMIG2022, name: One Shot Primer - White}
   ammo-mig/AMIG7802:
     contentsFrom: stated
