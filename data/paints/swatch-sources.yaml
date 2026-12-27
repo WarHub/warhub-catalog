@@ -2695,3 +2695,10 @@ hataka:
       grid: { originX: 1188, originY: 21, cellWidth: 92, cellHeight: 76.14, cols: 1, rows: 8 }
       codes: { prefix: HTK-C, list: ['103', '221', '220', '264', '319', '320', '321', '265'] }
       sample: { x0: 0.05, y0: 0.03, x1: 0.95, y1: 0.15 }
+instar:
+  # INSTAR's shop showed a flat disc for each paint of its first two ranges; the Internet Archive has those of 31. The other
+  # ranges show bottles only. The shop itself answers with a check for bots, so only the archive is asked.
+  rps: 0.08
+  charts:
+    # A disc is one colour, and a very light one is a very light paint.
+    - {id: discs, type: item-image, urlPrefix: 'https://web.archive.org/', rejectBackdrop: false, region: {x0: 0.3, y0: 0.3, x1: 0.7, y1: 0.7}}
