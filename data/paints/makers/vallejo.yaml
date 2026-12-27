@@ -4,12 +4,15 @@ maker: vallejo
 boxesOf: [vallejo]
 arcturus: Vallejo
 barcodeBlock: '8429551'
+# No shop states a barcode of WizKids' D&D Prismatic Paint (92).
+barcodeCodes: '(2[6-9]|6[239]|7[0-7]|8[0145])\.[0-9]{2,3}'
 finish: Matte
 ranges:
   Arte Deco: {type: Standard, volumeMl: 60, container: dropper}
   Arte Deco Colores Fluoresecents: {type: Standard}
   Auxiliaries: {type: Standard}
   WizKids Premium Paints: {type: Standard}
+  D&D Prismatic Paint: {type: Standard, volumeMl: 8, container: dropper}
   Game Color: {type: Standard, volumeMl: 18, container: dropper}
   Mecha Color: {type: Standard, volumeMl: 18, container: dropper}
   Model Color: {type: Standard, volumeMl: 18, container: dropper}
@@ -34,6 +37,10 @@ ranges:
   Game Color Wash: {type: Wash, volumeMl: 18, container: dropper}
   Wash FX: {type: Wash, volumeMl: 35, container: dropper}
 names:
+- {role: primer, range: Auxiliaries, name: '\bGesso$'}
+- {role: medium, name: '\b(Transfer|Silk Screen|Pouring) Medium$'}
+- {role: medium, range: Auxiliaries, name: '^Medium Extender$'}
+- {role: texture, range: Auxiliaries, name: '^(Glass Beads|Mica Flakes)$'}
 - {role: primer, code: '^7[034]\.6[0-9][0-9]\Z'}
 - {role: basing, range: Diorama FX, name: '\d(\.\d+)?\s*-\s*\d(\.\d+)?\s*mm$'}
 - {role: colour, range: Game Color Special FX, name: '^Moss and Lichen$'}
@@ -55,7 +62,7 @@ harvest:
   - {set: Auxiliaries, shelves: [auxiliary-products-hobby], codes: '28\.53[012]', container: spray, volumeMl: 400}
   - {set: Auxiliaries, shelves: [auxiliary-products-hobby], codes: '26\.(190|270)', container: tube}
   - {set: Auxiliaries, shelves: [auxiliary-products-hobby], codes: '26\.233', container: jar, volumeMl: 35}
-  - {set: Auxiliaries, shelves: [auxiliary-products-hobby], codes: '26\.[238]\d\d|28\.(100|18[056]|491|53[56]|560|588|59[3489]|890|900)|71\.099', container: jar}
+  - {set: Auxiliaries, shelves: [auxiliary-products-hobby], codes: '26\.[238]\d\d|28\.(033|100|18[056]|491|53[56]|560|588|59[3489]|890|900)|71\.099', container: jar}
   - {set: Auxiliaries, shelves: [auxiliary-products-hobby], container: bottle}
   - {set: Hobby Paint, shelves: [hobby-paint]}
   - {set: Surface Primer, shelves: [primers, primers-en]}
@@ -65,12 +72,18 @@ harvest:
   - {set: Diorama FX, shelves: [diorama-fx, diorama-fx-en], codes: '26\.23[01]', container: bottle, volumeMl: 200}
   - {set: Diorama FX, shelves: [diorama-fx, diorama-fx-en], codes: '26\.[238]\d\d', container: jar, volumeMl: 200}
   - {set: Diorama FX, shelves: [diorama-fx, diorama-fx-en], container: bottle, volumeMl: 200}
-  paints: # the shop has its auxiliaries on no shelf of their own
+  paints:
+    # The shop has its auxiliaries on no shelf of their own. The maker's catalogue of 2025 has better names for some.
+    '26.478': {name: Transfer Medium, set: Auxiliaries}
+    '27.495': {name: Clear Gesso, set: Auxiliaries}
     '27.650': {name: Gloss Polyurethane Varnish 200 ml, set: Auxiliaries}
     '27.651': {name: Matt Polyurethane Varnish 200 ml, set: Auxiliaries}
     '27.652': {name: Satin Polyurethane Varnish 200 ml, set: Auxiliaries}
     '27.653': {name: Ultra Matt Polyurethane Varnish 200 ml, set: Auxiliaries}
+    '28.033': {name: Studio Gesso, set: Auxiliaries}
     '28.100': {name: White Gesso, set: Auxiliaries}
+    '28.460': {name: Pouring Medium, set: Auxiliaries}
+    '28.465': {name: Thick Pouring Medium, set: Auxiliaries}
     '28.550': {name: Satin Removable Acrylic Varnish 500 ml, set: Auxiliaries}
     '71.161': {name: Airbrush Thinner 200 ml, set: Auxiliaries}
     '71.199': {name: Airbrush Cleaner 200 ml, set: Auxiliaries}
