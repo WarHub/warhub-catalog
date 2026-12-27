@@ -1,5 +1,5 @@
-# What Lifecolor's shop does not have: the colours of its first list, which later ones took the place of, and those that only
-# a box holds.
+# What Lifecolor's shop does not have: the colours of its first list, which later ones took the place of, those that only a box
+# holds, and the filters TensoCrom, which it does not sell any more.
 #
 # The first list is the table "Comparison table and production list" of the maker's old site, as the Internet Archive has it from
 # 2003. It prints a colour, its Federal Standard number and, with an asterisk, whether that is only near. A name that it cuts
@@ -19,7 +19,33 @@ lifecolor:
     - title: WWII German Railways Colors Set 1 (XS17)
       url: https://www.astromodel.it/en/prodotto/wwii-german-railways-colors-set-1/
       read: '2026-12-27'
+    - title: The shelf Tensocrom of the maker's shop, May 2022
+      url: https://web.archive.org/web/20220528032520/https://www.astromodel.it/marchi/lifecolor/tensocrom
+      read: '2026-12-27'
+    - title: The box Leaking and Stains (MS05), October 2019
+      url: https://web.archive.org/web/20191015072804/https://www.astromodel.it/colori-acrilici-lifecolor-per-effetto-sporco-e-grasso-ms05.html
+      read: '2026-12-27'
+    - title: The box The Polish Army 1939 (XS05), June 2015
+      url: https://web.archive.org/web/20150622042756/http://www.astromodel.it/lifecolor/set/polish-uniforms-colours.html
+      read: '2026-12-27'
   ranges:
+    # "Acrylic filters for weathering". The two boxes of six, TSC01 and TSC02, held them all: smoke is matt, oil is gloss.
+    - set: TensoCrom
+      url: https://web.archive.org/web/20220528032520/https://www.astromodel.it/marchi/lifecolor/tensocrom
+      status: discontinued
+      paints:
+        TSC201: {name: Medium, type: Technical, imageUrl: 'https://web.archive.org/web/20220528032520im_/https://www.astromodel.it/media/catalog/product/cache/7/small_image/270x270/9df78eab33525d08d6e5fb8d27136e95/t/s/tsc01_1.jpg'}
+        TSC202: {name: Sand, imageUrl: 'https://web.archive.org/web/20220528032520im_/https://www.astromodel.it/media/catalog/product/cache/7/small_image/270x270/9df78eab33525d08d6e5fb8d27136e95/t/s/tsc02_1.jpg'}
+        TSC203: {name: Earth, imageUrl: 'https://web.archive.org/web/20220528032520im_/https://www.astromodel.it/media/catalog/product/cache/7/small_image/270x270/9df78eab33525d08d6e5fb8d27136e95/t/s/tsc03.jpg'}
+        TSC204: {name: Grass, imageUrl: 'https://web.archive.org/web/20220528032520im_/https://www.astromodel.it/media/catalog/product/cache/7/small_image/270x270/9df78eab33525d08d6e5fb8d27136e95/t/s/tsc04.jpg'}
+        TSC205: {name: Rust 1, imageUrl: 'https://web.archive.org/web/20220528032520im_/https://www.astromodel.it/media/catalog/product/cache/7/small_image/270x270/9df78eab33525d08d6e5fb8d27136e95/t/s/tsc05.jpg'}
+        TSC206: {name: Rust 2, imageUrl: 'https://web.archive.org/web/20220528032520im_/https://www.astromodel.it/media/catalog/product/cache/7/small_image/270x270/9df78eab33525d08d6e5fb8d27136e95/t/s/tsc06.jpg'}
+        TSC207: {name: Oil, finish: Gloss, imageUrl: 'https://web.archive.org/web/20220528032520im_/https://www.astromodel.it/media/catalog/product/cache/7/small_image/270x270/9df78eab33525d08d6e5fb8d27136e95/t/s/tsc07.jpg'}
+        TSC208: {name: Smoke, finish: Matte, imageUrl: 'https://web.archive.org/web/20220528032520im_/https://www.astromodel.it/media/catalog/product/cache/7/small_image/270x270/9df78eab33525d08d6e5fb8d27136e95/t/s/tsc08.jpg'}
+        TSC209: {name: Kerosene, imageUrl: 'https://web.archive.org/web/20220528032520im_/https://www.astromodel.it/media/catalog/product/cache/7/small_image/270x270/9df78eab33525d08d6e5fb8d27136e95/t/s/tsc09.jpg'}
+        TSC210: {name: Fuel, imageUrl: 'https://web.archive.org/web/20220528032520im_/https://www.astromodel.it/media/catalog/product/cache/7/small_image/270x270/9df78eab33525d08d6e5fb8d27136e95/t/s/tsc10.jpg'}
+        TSC211: {name: Burnt Brown, imageUrl: 'https://web.archive.org/web/20220528032520im_/https://www.astromodel.it/media/catalog/product/cache/7/small_image/270x270/9df78eab33525d08d6e5fb8d27136e95/t/s/tsc11.jpg'}
+        TSC212: {name: White Oxide, imageUrl: 'https://web.archive.org/web/20220528032520im_/https://www.astromodel.it/media/catalog/product/cache/7/small_image/270x270/9df78eab33525d08d6e5fb8d27136e95/t/s/tsc12.jpg'}
     - set: Mimetic Colors
       status: discontinued
       paints:
@@ -155,6 +181,29 @@ lifecolor:
         UA844: {name: Feuerrot RAL 3000}
         UA845: {name: Flaschengrün RAL 6007}
         UA846: {name: Braungrün RAL 6008}
+    # A limited edition for the uniforms of the Polish infantry, "matt colours". The box prints the six on its front.
+    - set: Color from Sets
+      url: https://web.archive.org/web/20150622042756/http://www.astromodel.it/lifecolor/set/polish-uniforms-colours.html
+      status: discontinued
+      soldSeparately: false
+      paints:
+        UA431: {name: Polish Uniform wz 36}
+        UA432: {name: Polish Uniform wz 19}
+        UA433: {name: Helmet Dark Green}
+        UA434: {name: Equipment Light Khaki}
+        UA435: {name: Officer's Field Uniform}
+        UA436: {name: Summer Uniform Linen}
+    # "Three half transparent colours, for effects of dirt and oil": the page names them only in Italian, used oil, dirty grease and
+    # an effect of grease, and gives no numbers. Today's shop has neither them nor their box.
+    - set: Color from Sets
+      url: https://web.archive.org/web/20191015072804/https://www.astromodel.it/colori-acrilici-lifecolor-per-effetto-sporco-e-grasso-ms05.html
+      status: discontinued
+      soldSeparately: false
+      type: Transparent
+      paints:
+        - {name: Olio Esausto}
+        - {name: Grasso Sporco}
+        - {name: Effetto Grasso}
   # new: old
   replaces:
     UA206: UA083
