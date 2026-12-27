@@ -1,6 +1,6 @@
 ## Acquisition health
 
-1 of 55 sources were not read by their latest run:
+1 of 56 sources were not read by their latest run:
 
 | source | status | run | why | recent runs |
 |---|---|---|---|---|
@@ -25,6 +25,7 @@
 | mfr-copplestone | 2026-12-26 | True | 356 | 0 | ok 2 | fetched_pages=31, products_seen=356, skipped_shelves=0, skipped_unknown_vendor=0 |
 | mfr-corvus-belli | 2026-12-27 | True | 546 | 50 | ok 14 | products_seen=536, skipped_not_ours=17 |
 | mfr-crusader | 2026-12-26 | True | 721 | 0 | ok 2 | excluded_keys=1, excluded_retracted=0, fetched_pages=139, products_seen=722, skipped_shelves=0, skipped_unknown_vendor=0 |
+| mfr-dirty-down | 2026-12-27 | True | 23 | 0 | ok 1 | details_fetched=23, products_seen=23 |
 | mfr-elriks | 2026-12-27 | True | 982 | 0 | ok 1, rate-limited 2 | barcodes_found=189, barcodes_not_taken=792, details_fetched=982, out_of_scope=3011, products_seen=3993 |
 | mfr-gamersgrass | 2026-12-27 | True | 277 | 0 | ok 3 | excluded_keys=2, products_seen=279 |
 | mfr-greenstuffworld | 2026-12-27 | True | 830 | 4 | ok 2 | details_fetched=14, products_seen=830 |

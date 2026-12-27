@@ -1136,3 +1136,9 @@ manufacturers:
     # Chinese maker of modelling tools, with paints and markers of its own. The letters tell the range (AG, SM, XSC).
     codePattern: '[A-Z]{1,4}-\d{1,3}'
     vendorNames: [DSPIAE]
+
+  - slug: dirty-down
+    name: Dirty Down
+    # British maker of effects for costumes, props and models that can be washed off again: rust, verdigris, moss.
+    codePattern: '(?:[A-Za-z]{1,3})-\d{2,3}(?:-\d{1,2})?'
+    vendorNames: [Dirty Down, DirtyDown]

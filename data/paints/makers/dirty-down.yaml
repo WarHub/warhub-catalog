@@ -1,0 +1,30 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+#
+# Effects for costumes, props and models. Almost all can be washed off or worked again with water. The pages show no colour
+# of their own, only what the effect looks like on something, so the paints have none.
+name: Dirty Down
+maker: dirty-down
+boxesOf: [dirty-down]
+ranges:
+  # "Semi-transparent sprays for ageing costumes and props". The number of a can begins with its size in ml.
+  Ageing Spray: {type: Spray, volumeMl: 400, container: spray}
+  Effect Sprays: {type: Spray, volumeMl: 400, container: spray}
+  Effects Liquids: {type: Technical, volumeMl: 25, container: pot}
+  Effects Liquids (250 ml): {type: Technical, volumeMl: 250, container: pot}
+  Gore and Snot: {type: Technical, container: pot}
+names:
+- {role: medium, name: '^Dulling / Anti-Flare Spray$'} # takes the shine off for a while
+- {role: medium, name: '^Thinner '}
+harvest:
+  isOnlySource: true
+  shop:
+    source: mfr-dirty-down
+    titles: '(?:Water Soluble Paint - )?(?<name>.+?)(?: ageing spray|(?: -| –)(?: small| large)? [0-9]+ml pot)?'
+  ranges:
+  - {set: Ageing Spray, codes: 'AS-400-[0-9]+'}
+  - {set: Effect Sprays, codes: '(?:DS|SS)-400', names: {dulling / anti-flare spray: Dulling / Anti-Flare Spray, frost and snow effect spray: Frost and Snow Effect Spray}}
+  - {set: Effects Liquids, codes: '[A-Z]{2}-25-1'}
+  - {set: Effects Liquids (250 ml), codes: '[A-Z]{2}-250-1', container: pot, names: {rust: Rust Effect, moss: Moss Effect}}
+  - {set: Gore and Snot, codes: '[gs]-15', volumeMl: 15}
+  - {set: Gore and Snot, codes: 'T-G&S-50', volumeMl: 50}
+  codes: {'T-G\u0026S-50': T-G&S-50} # as the data of its page writes the "and" sign

@@ -1,0 +1,25 @@
+id: mfr-dirty-down
+kind: manufacturer
+makes: [dirty-down]
+# Feeds the PAINT catalog: `warhub paints` reads these rows. Without this line `warhub products` would
+# publish every paint a second time, as a product.
+catalog: paints
+strategy: sitemap-sd-paints
+baseUrl: https://dirtydown.co.uk
+scope:
+  manufacturer: Dirty Down
+  sitemaps:
+    - https://dirtydown.co.uk/product-sitemap.xml
+  productUrl: '/product/(?<id>[^/]+)/$'
+  shelves: '"category":"([^"]+)"'
+  page:
+    # "RE-25-1(Box of 6)": the shop sells to shops, and names the box that it sends beside the number of the paint.
+    mpn: '"sku":"([^"(]+)'
+politeness:
+  rps: 0.4
+contract:
+  minCount: 19
+  maxDropPct: 30
+  requiredFieldRates:
+    name: 1.0
+    sku: 0.9
