@@ -403,6 +403,13 @@ vallejo:
       type: item-image
       set: Weathering FX
       region: { x0: 0.03, y0: 0.22, x1: 0.30, y1: 0.42 }
+    # WizKids shows a drop of each paint beside its bottle, lit from above.
+    - id: prismatic-drop
+      type: item-image
+      set: D&D Prismatic Paint
+      urlPrefix: https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/
+      rejectBackdrop: false
+      region: { x0: 0.15, y0: 0.38, x1: 0.35, y1: 0.50 }
 monument-pro-acryl:
   # The maker's own swatch list, from its colour chart page (monumenthobbies.com/pages/color-brochure).
   # Each paint is a flat disc 104 px wide, read at its top edge, above the name and the big letter that
