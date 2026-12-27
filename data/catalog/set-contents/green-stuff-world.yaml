@@ -2,11 +2,11 @@
 # Correct a misprint in data/catalog/set-refs.yaml, not here.
 green-stuff-world:
   counts:
-    sets: 75
-    refs: 766
-    members: 756
-    unresolved: 10
-    quantified: 367
+    sets: 79
+    refs: 808
+    members: 799
+    unresolved: 9
+    quantified: 369
   sets:
     green-stuff-world/10113:
       name: Paint Set - NMM Steel and Silver
@@ -768,6 +768,23 @@ green-stuff-world:
           resolvedBy: statedName
           statedName: Burnt Earth
           quantity: 1
+    green-stuff-world/10129:
+      name: Set Metal Filters - Interference Colours
+      brand: green-stuff-world
+      from: description
+      unresolved:
+        - ref: Blue Interference
+          reason: no paint in brand(s) 'green-stuff-world' is called 'Blue Interference'
+        - ref: Purple Interference
+          reason: no paint in brand(s) 'green-stuff-world' is called 'Purple Interference'
+        - ref: Turquoise Interference
+          reason: no paint in brand(s) 'green-stuff-world' is called 'Turquoise Interference'
+        - ref: Green Interference
+          reason: no paint in brand(s) 'green-stuff-world' is called 'Green Interference'
+        - ref: Gold Interference
+          reason: no paint in brand(s) 'green-stuff-world' is called 'Gold Interference'
+        - ref: Red Interference
+          reason: no paint in brand(s) 'green-stuff-world' is called 'Red Interference'
     green-stuff-world/10130:
       name: Paint Set - Turquoise
       brand: green-stuff-world
@@ -1672,6 +1689,13 @@ green-stuff-world:
           productCode: '1718'
           resolvedBy: correction
           quantity: 1
+        - ref: Chipping Medium
+          brand: green-stuff-world
+          paint: Chipping Medium|Auxiliary
+          productCode: '1889'
+          resolvedBy: statedName
+          statedName: Chipping Medium
+          quantity: 1
         - ref: Orange Rust
           brand: green-stuff-world
           paint: Orange Rust|Liquid Pigments
@@ -1705,9 +1729,6 @@ green-stuff-world:
           productCode: '2399'
           resolvedBy: correction
           quantity: 1
-      unresolved:
-        - ref: Chipping Medium
-          reason: no paint in brand(s) 'green-stuff-world' is called 'Chipping Medium'
     green-stuff-world/11748:
       name: Paint Set - Special Effects Vol. 2
       brand: green-stuff-world
@@ -1719,6 +1740,13 @@ green-stuff-world:
           productCode: '1890'
           resolvedBy: statedName
           statedName: Ork Blood
+          quantity: 1
+        - ref: Liquid Frost
+          brand: green-stuff-world
+          paint: Liquid Frost|Effects
+          productCode: '2117'
+          resolvedBy: statedName
+          statedName: Liquid Frost
           quantity: 1
         - ref: Desert Earth
           brand: green-stuff-world
@@ -1755,8 +1783,6 @@ green-stuff-world:
       unresolved:
         - ref: Ultraviolet Resin
           reason: no paint in brand(s) 'green-stuff-world' is called 'Ultraviolet Resin'
-        - ref: Liquid Frost
-          reason: no paint in brand(s) 'green-stuff-world' is called 'Liquid Frost'
     green-stuff-world/12063:
       name: Paint Set - Desert Mysteries
       brand: green-stuff-world
@@ -3020,6 +3046,14 @@ green-stuff-world:
           brand: green-stuff-world
           paint: Turquoise|Fluorescent
           productCode: '1776'
+        - ref: '1656'
+          brand: green-stuff-world
+          paint: Spider Serum|Spider Serum
+          productCode: '1656'
+        - ref: '1657'
+          brand: green-stuff-world
+          paint: Spider Serum Cleaner|Spider Serum
+          productCode: '1657'
         - ref: '2286'
           brand: green-stuff-world
           paint: Orange Rust|Liquid Pigments
@@ -3112,6 +3146,10 @@ green-stuff-world:
           brand: green-stuff-world
           paint: Demon Blood Effect|Effects
           productCode: '4148'
+        - ref: '2117'
+          brand: green-stuff-world
+          paint: Liquid Frost|Effects
+          productCode: '2117'
         - ref: '11947'
           brand: green-stuff-world
           paint: Black Paint 17 ml|Blackest Black
@@ -3144,20 +3182,18 @@ green-stuff-world:
           brand: green-stuff-world
           paint: Master Medium|Auxiliary
           productCode: '1746'
-      unresolved:
-        - ref: '1656'
-          reason: 'no paint in brand(s) ''green-stuff-world'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
-        - ref: '1657'
-          reason: 'no paint in brand(s) ''green-stuff-world'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
-        - ref: '2117'
-          reason: 'no paint in brand(s) ''green-stuff-world'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
         - ref: '1749'
-          reason: 'no paint in brand(s) ''green-stuff-world'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
+          brand: green-stuff-world
+          paint: Brush Retarder|Auxiliary
+          productCode: '1749'
+        - ref: '2019'
+          brand: green-stuff-world
+          paint: Water Effect 17 ml|UV Resin
+          productCode: '2019'
+      unresolved:
         - ref: '9329'
           reason: 'no paint in brand(s) ''green-stuff-world'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
         - ref: '2327'
-          reason: 'no paint in brand(s) ''green-stuff-world'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
-        - ref: '2019'
           reason: 'no paint in brand(s) ''green-stuff-world'' carries this product code -- either it has not been acquired yet (fix the source), or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever'
     green-stuff-world/12263:
       name: Acrylic Dipping Ink Mega Paint Set
@@ -3839,6 +3875,165 @@ green-stuff-world:
           productCode: '6775'
           resolvedBy: statedName
           statedName: Blood Gloops
+    green-stuff-world/6962:
+      name: Dipping Ink Marker Pack - Warm Tones
+      brand: green-stuff-world
+      from: stated
+      members:
+        - ref: '6814'
+          brand: green-stuff-world
+          paint: Seraphim Flesh Dip|Dipping Ink Markers
+          productCode: '6814'
+        - ref: '6815'
+          brand: green-stuff-world
+          paint: Nude Skin Dip|Dipping Ink Markers
+          productCode: '6815'
+        - ref: '6810'
+          brand: green-stuff-world
+          paint: Goth Skin Dip|Dipping Ink Markers
+          productCode: '6810'
+        - ref: '6811'
+          brand: green-stuff-world
+          paint: Burgundy Dip|Dipping Ink Markers
+          productCode: '6811'
+        - ref: '6791'
+          brand: green-stuff-world
+          paint: Red Cloak Dip|Dipping Ink Markers
+          productCode: '6791'
+        - ref: '6822'
+          brand: green-stuff-world
+          paint: Red Opulence Dip|Dipping Ink Markers
+          productCode: '6822'
+        - ref: '6792'
+          brand: green-stuff-world
+          paint: Garnet Purple Dip|Dipping Ink Markers
+          productCode: '6792'
+        - ref: '6805'
+          brand: green-stuff-world
+          paint: Nightshade Purple Dip|Dipping Ink Markers
+          productCode: '6805'
+        - ref: '6819'
+          brand: green-stuff-world
+          paint: Purple Vanity Dip|Dipping Ink Markers
+          productCode: '6819'
+        - ref: '6817'
+          brand: green-stuff-world
+          paint: Violet Hint Dip|Dipping Ink Markers
+          productCode: '6817'
+        - ref: '6818'
+          brand: green-stuff-world
+          paint: Morrow Purple Dip|Dipping Ink Markers
+          productCode: '6818'
+        - ref: '6793'
+          brand: green-stuff-world
+          paint: Glorious Magenta Dip|Dipping Ink Markers
+          productCode: '6793'
+    green-stuff-world/6963:
+      name: Dipping Ink Marker Pack - Cold Tones
+      brand: green-stuff-world
+      from: stated
+      members:
+        - ref: '6808'
+          brand: green-stuff-world
+          paint: Acid Green Dip|Dipping Ink Markers
+          productCode: '6808'
+        - ref: '6801'
+          brand: green-stuff-world
+          paint: Hulky Green Dip|Dipping Ink Markers
+          productCode: '6801'
+        - ref: '6800'
+          brand: green-stuff-world
+          paint: Green Ghost Dip|Dipping Ink Markers
+          productCode: '6800'
+        - ref: '6797'
+          brand: green-stuff-world
+          paint: Zombie Green Dip|Dipping Ink Markers
+          productCode: '6797'
+        - ref: '6820'
+          brand: green-stuff-world
+          paint: Green Shark Skin Dip|Dipping Ink Markers
+          productCode: '6820'
+        - ref: '6802'
+          brand: green-stuff-world
+          paint: Ork Flesh Dip|Dipping Ink Markers
+          productCode: '6802'
+        - ref: '6816'
+          brand: green-stuff-world
+          paint: Blue Glacier Dip|Dipping Ink Markers
+          productCode: '6816'
+        - ref: '6796'
+          brand: green-stuff-world
+          paint: Dusty Blue Dip|Dipping Ink Markers
+          productCode: '6796'
+        - ref: '6795'
+          brand: green-stuff-world
+          paint: Cool Blue Dip|Dipping Ink Markers
+          productCode: '6795'
+        - ref: '6804'
+          brand: green-stuff-world
+          paint: Indigo Blue Dip|Dipping Ink Markers
+          productCode: '6804'
+        - ref: '6809'
+          brand: green-stuff-world
+          paint: Turquoise Ghost Dip|Dipping Ink Markers
+          productCode: '6809'
+        - ref: '6803'
+          brand: green-stuff-world
+          paint: Azure Dip|Dipping Ink Markers
+          productCode: '6803'
+    green-stuff-world/6964:
+      name: Dipping Ink Marker Pack - Neutral Tones
+      brand: green-stuff-world
+      from: stated
+      members:
+        - ref: '6789'
+          brand: green-stuff-world
+          paint: Misted Yellow Dip|Dipping Ink Markers
+          productCode: '6789'
+        - ref: '6790'
+          brand: green-stuff-world
+          paint: Radiant Orange Dip|Dipping Ink Markers
+          productCode: '6790'
+        - ref: '6813'
+          brand: green-stuff-world
+          paint: Yellow Submarine Dip|Dipping Ink Markers
+          productCode: '6813'
+        - ref: '6788'
+          brand: green-stuff-world
+          paint: Papyrus Dip|Dipping Ink Markers
+          productCode: '6788'
+        - ref: '6807'
+          brand: green-stuff-world
+          paint: Limelight Dip|Dipping Ink Markers
+          productCode: '6807'
+        - ref: '6806'
+          brand: green-stuff-world
+          paint: Amberglow Dip|Dipping Ink Markers
+          productCode: '6806'
+        - ref: '6798'
+          brand: green-stuff-world
+          paint: Elfwood Brown Dip|Dipping Ink Markers
+          productCode: '6798'
+        - ref: '6799'
+          brand: green-stuff-world
+          paint: Skeleton Brown Dip|Dipping Ink Markers
+          productCode: '6799'
+        - ref: '6794'
+          brand: green-stuff-world
+          paint: Green Stone Dip|Dipping Ink Markers
+          productCode: '6794'
+        - ref: '6812'
+          brand: green-stuff-world
+          paint: Deep Black Dip|Dipping Ink Markers
+          productCode: '6812'
+        - ref: '6821'
+          brand: green-stuff-world
+          paint: Grey Mist Dip|Dipping Ink Markers
+          productCode: '6821'
+        - ref: '6823'
+          brand: green-stuff-world
+          paint: Skull Linen Dip|Dipping Ink Markers
+          productCode: '6823'
     green-stuff-world/9340:
       name: Chameleon Acrylic Paint Set 1
       brand: green-stuff-world

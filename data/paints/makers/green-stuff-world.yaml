@@ -15,6 +15,7 @@ ranges:
   Chameleon Colorshift Metallic: {type: Colorshift, volumeMl: 17, container: dropper}
   Chameleon Spray: {type: Colorshift, volumeMl: 400, container: spray}
   Dipping Inks: {type: Contrast, volumeMl: 17, container: dropper}
+  Dipping Ink Markers: {type: Marker, container: marker} # no page gives the size
   Dry Brush: {type: Dry, volumeMl: 17, container: dropper}
   Acrylic Inks: {type: Ink, volumeMl: 30, container: dropper}
   Intensity Ink: {type: Ink, volumeMl: 17, container: dropper}
@@ -22,6 +23,7 @@ ranges:
   Chrome: {type: Metallic, volumeMl: 17, container: dropper}
   Metallic Colors: {type: Metallic, volumeMl: 17, container: dropper}
   Chrome Spray: {type: Metallic, volumeMl: 400, container: spray}
+  Full Dip: {type: Spray, volumeMl: 400, container: spray} # a skin of vinyl that peels off again
   Gloss Surface: {type: Primer, role: primer, volumeMl: 17, container: dropper}
   Matt Surface: {type: Primer, role: primer, volumeMl: 17, container: dropper}
   Primer: {type: Primer, role: primer, volumeMl: 17, container: dropper}
@@ -39,6 +41,9 @@ ranges:
   Rust Textures: {type: Technical, role: texture, volumeMl: 17, container: dropper}
   Snow Textures: {type: Technical, role: texture, volumeMl: 17, container: dropper}
   Splash Gel: {type: Technical, role: texture, volumeMl: 17, container: dropper}
+  UV Resin: {type: Technical, role: texture, volumeMl: 30, container: bottle}
+  Spider Serum: {type: Technical, role: texture, container: bottle}
+  Dye for Resins: {type: Technical, role: pigment, volumeMl: 15, container: dropper}
   Splash Mud Textures: {type: Technical, role: texture, volumeMl: 17, container: dropper}
   Effects: {type: Technical, volumeMl: 17, container: dropper}
   Liquid Pigments: {type: Technical, volumeMl: 17, container: dropper}
@@ -48,6 +53,10 @@ ranges:
   Varnish: {type: Varnish, role: varnish, volumeMl: 17, container: dropper}
   Panel Liner: {type: Wash, volumeMl: 17, container: dropper}
   Wash Ink: {type: Wash, volumeMl: 17, container: dropper}
+names:
+- {isClear: true, range: Dipping Ink Markers}
+- {role: cleaner, name: '\b(Airbrush|Serum) Cleaner\b'}
+- {role: varnish, range: Full Dip, name: '^Transparent\b'}
 harvest:
   ranges:
   - {set: Airbrush Paints, shelves: [airbrush-paint], volumeMl: 17}
@@ -74,6 +83,18 @@ harvest:
   - {set: Auxiliary, shelves: [acrylic-medium], volumeMl: 17}
   - {set: Auxiliary, shelves: [pigment-fixer], volumeMl: 30, container: jar}
   - {set: Auxiliary, shelves: [paint-remover], volumeMl: 240}
+  - {set: Auxiliary, shelves: [acrylic-thinner], volumeMl: 60, container: bottle}
+  - {set: Auxiliary, shelves: [airbrush-cleaner], titles: ' spray ', volumeMl: 200, container: spray}
+  - {set: Auxiliary, shelves: [airbrush-cleaner], volumeMl: 60, container: bottle}
+  - {set: Auxiliary, shelves: [liquid-mask], volumeMl: 10, container: bottle}
+  - {set: Auxiliary, shelves: [acrylic-retarder, decal-solutions, chipping-and-oxidizer], volumeMl: 17}
+  - {set: Effects, shelves: [liquid-frost], volumeMl: 17}
+  - {set: Spider Serum, shelves: [spider-serum], codes: '1656', volumeMl: 10} # on its label
+  - {set: Spider Serum, shelves: [spider-serum]}
+  - {set: UV Resin, shelves: [ultraviolet-resin], volumeMl: 30}
+  - {set: Dye for Resins, shelves: [dye-for-resins], volumeMl: 15} # on the labels
+  - {set: Full Dip, shelves: [full-dip-vinyl-coating], volumeMl: 400, container: spray}
+  - {set: Dipping Ink Markers, shelves: [paint-markers]}
   - {set: Acrylic Colors, shelves: [acrylic-paints]}
   - {set: Dipping Inks, shelves: [dipping-inks], volumeMl: 60}
   - {set: Metallic Colors, shelves: [metallic-acrylic-paints]}

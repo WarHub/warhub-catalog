@@ -16,10 +16,12 @@ scope:
   # Every category of what goes on a model from a pot, a jar or a can, and the boxed sets of it. Product
   # URLs are /en/{category}/{id}-{slug}.html, and the trailing /\d+- keeps a category's own page (e.g.
   # /en/122-acrylic-paints) out of the detail queue. Left out are brushes, empty pots, racks, displays,
-  # the shop's packs of 20 (paint-packs-deals), the dipping ink markers, loose snow and glass.
+  # the shop's packs of 20 (paint-packs-deals), loose snow and glass, the filler for foam, and what is for brushes.
   # On 2026-12-23 these were 759 pages: 590 in the categories read since July, the rest in the pigments,
-  # patinas, panel liners, mediums and texture pastes, which had not been read.
-  urlInclude: '/en/(acrylic-paints|acrylic-inks|dipping-inks|metallic-acrylic-paints|chameleon-acrylic-paints|fluorescent-acrylic-paints|dry-brush-paints|chrome-paints|effect-paints|flexible-paints|liquid-pigments|acrylic-primers|varnishes|colorshift-chameleon-spray|colour-primers-spray|chrome-spray-paint|airbrush-paint|blackest-black-paint|paint-sets|auxiliary-paints|opaque-colors|panel-liner|water-soluble-patinas|weathering-powder-pigments|fluor-pigment|glow-in-the-dark-pigment|metallic-pigments|pigment-fixer|acrylic-medium|electrically-conductive-paint|paint-remover|crackle-paint|hobby-paint-spray|protective-varnish-spray|(earth|mud|rust|snow|asphalt|sand|splash-mud|martian-earth|flaming)-textures|water-gel)/\d+-'
+  # patinas, panel liners, mediums and texture pastes, which had not been read. The markers, the thinners, cleaners,
+  # retarders, masks and decal solutions, Liquid Frost, the spider serum, the UV resins and their dyes, and the vinyl cans
+  # are read since 2026-12-27.
+  urlInclude: '/en/(acrylic-paints|acrylic-inks|dipping-inks|metallic-acrylic-paints|chameleon-acrylic-paints|fluorescent-acrylic-paints|dry-brush-paints|chrome-paints|effect-paints|flexible-paints|liquid-pigments|acrylic-primers|varnishes|colorshift-chameleon-spray|colour-primers-spray|chrome-spray-paint|airbrush-paint|blackest-black-paint|paint-sets|auxiliary-paints|opaque-colors|panel-liner|water-soluble-patinas|weathering-powder-pigments|fluor-pigment|glow-in-the-dark-pigment|metallic-pigments|pigment-fixer|acrylic-medium|electrically-conductive-paint|paint-remover|crackle-paint|acrylic-thinner|acrylic-retarder|airbrush-cleaner|liquid-mask|liquid-frost|decal-solutions|chipping-and-oxidizer|paint-markers|paint|full-dip-vinyl-coating|spider-serum|ultraviolet-resin|dye-for-resins|hobby-paint-spray|protective-varnish-spray|(earth|mud|rust|snow|asphalt|sand|splash-mud|martian-earth|flaming)-textures|water-gel)/\d+-'
 politeness:
   # The site serves the bot's own user agent (759 pages at this pace on 2026-12-23 without an error),
   # and its robots.txt disallows nothing this source reads.
@@ -51,4 +53,4 @@ crossoverToProducts:
   category: paint-set
   anyOf:
     - hintEquals: {categorySlug: paint-sets}
-    - nameMatches: '\b(SET|COLLECTION|FULL RANGE|BRIEFCASE|WOODEN BOX)\b'
+    - nameMatches: '\b(SET|COLLECTION|FULL RANGE|BRIEFCASE|WOODEN BOX|MARKER PACK)\b'
