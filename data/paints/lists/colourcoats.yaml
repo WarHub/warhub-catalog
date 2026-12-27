@@ -1,9 +1,15 @@
 # Tins that Colourcoats withdrew before the brand came to its present owner, from the product pages of the shop of Sovereign
 # Hobbies, which made the paint until then, as the Internet Archive has them. The shop itself is gone.
 #
-# Of the tins RN the pages say: "This product is discontinued, superseded by our in-house primary source research and new
-# 'NARNxx' Royal Navy model paint range." They are other colours under the same names of the Admiralty. Pages that already
-# carry the new number (RN24 is NARN44, RN27 is NARN45, ARUS05 is ARUS06, ACD08 is ACD09) name no paint of their own.
+# A tin is here when that shop sold it under its own number and nobody sells it today. Of the tins RN the pages say:
+# "This product is discontinued, superseded by our in-house primary source research and new 'NARNxx' Royal Navy model paint
+# range." They are other colours under the same names of the Admiralty.
+#
+# Tins that only got a new number are no paint of their own: RN24 is NARN44, RN27 is NARN45, ARUS05 is ARUS06, ACD08 is
+# ACD09, ACLE01 and ACLE02 are ACRN37 and ACRN38, and M01 to M06, M16, M19 and M21 to M23 are now under NARN and US.
+#
+# Left out, because nobody says whether the tin of today is the same: RN07 (NARN33), RN18 (NARN25), RN19 (NARN42), RN26
+# (NARN46), ACRN12 (ACRN34), C04 Matt Aluminium and C05 Bright Silver (C05 Aluminium).
 #
 # Read by `warhub paints`. All other paints are read from the maker's shop (the source mfr-resolution-hobbies).
 colourcoats:
@@ -17,6 +23,15 @@ colourcoats:
       read: '2026-12-27'
     - title: Colourcoats ARB11, November 2019
       url: https://web.archive.org/web/20191115043311/https://www.sovereignhobbies.co.uk/products/arb11-light-stone-bs-381c-61
+      read: '2026-12-27'
+    - title: Colourcoats for ships, all tins, February 2016
+      url: https://web.archive.org/web/20160202012545/http://www.sovereignhobbies.co.uk:80/collections/colourcoats-sea.oembed
+      read: '2026-12-27'
+    - title: Colourcoats of the Royal Navy, which of them are discontinued, July 2019
+      url: https://web.archive.org/web/20190719123709/https://www.sovereignhobbies.co.uk/collections/royal-navy.oembed?page=2
+      read: '2026-12-27'
+    - title: Colourcoats for Japanese aircraft, all tins, November 2015
+      url: https://web.archive.org/web/20151127023611/http://www.sovereignhobbies.co.uk:80/collections/aircraft-of-the-imperial-japanese-navy-imperial-japanese-army.oembed
       read: '2026-12-27'
   ranges:
     - set: British Royal Navy
@@ -43,3 +58,50 @@ colourcoats:
       volumeMl: 14
       paints:
         ARB11: {name: Light Stone (BS381C 61), finish: Matte}
+    - set: British Royal Navy
+      url: https://web.archive.org/web/20160202012545/http://www.sovereignhobbies.co.uk:80/collections/colourcoats-sea.oembed
+      status: discontinued
+      volumeMl: 14
+      paints:
+        RN01: {name: AP 507A Dark Grey, finish: Matte}
+        RN02: {name: AP507B Medium Grey, finish: Matte}
+        RN03: {name: AP 507C Light Grey, finish: Matte}
+        RN04: {name: MS1 Dark Blue-Black, finish: Matte}
+        RN05: {name: MS2 Dark Grey, finish: Matte}
+        RN08: {name: Western Approaches Blue, finish: Matte}
+        RN09: {name: Western Approaches Green, finish: Matte}
+        RN10: {name: RN White (Western Approaches), finish: Matte}
+        RN14: {name: G45 Warm Light Grey, finish: Matte}
+        RN15: {name: B15 Dark Grey-Blue, finish: Matte}
+        RN16: {name: B20 Medium Grey-Blue, finish: Matte}
+        RN20: {name: B55 (Late War) Light Khaki, finish: Matte}
+        RN22: {name: G5 Extra Dark Grey, finish: Matte}
+        RN23: {name: G10 Dark Grey, finish: Matte}
+        RN25: {name: G20 Medium Grey-Green, finish: Satin}
+    - set: WWI Allied Naval Camouflage
+      url: https://web.archive.org/web/20160202012545/http://www.sovereignhobbies.co.uk:80/collections/colourcoats-sea.oembed
+      status: discontinued
+      volumeMl: 14
+      paints:
+        GW05: {name: '#5 Grey', finish: Satin}
+        GW06: {name: '#1 Grey/Green', finish: Satin}
+        GW07: {name: '#2 Grey/Green', finish: Satin}
+        GW09: {name: '#2 Green', finish: Satin}
+        GW11: {name: '#1 Yellow', finish: Satin}
+        GW12: {name: '#0 Blue/Grey', finish: Satin}
+        GW13: {name: '#1 Blue/Grey', finish: Satin}
+        GW14: {name: '#2 Blue/Grey', finish: Satin}
+        GW15: {name: '#1 Blue', finish: Matte}
+        GW17: {name: '#3 Blue', finish: Satin}
+        GW21: {name: '#3 Blue/Green', finish: Satin}
+        GW25: {name: '#2 Olive', finish: Satin}
+        GW26: {name: Standard Grey for Submarines, finish: Satin}
+    - set: IJA Aircraft & IJN Aircraft
+      url: https://web.archive.org/web/20151127023611/http://www.sovereignhobbies.co.uk:80/collections/aircraft-of-the-imperial-japanese-navy-imperial-japanese-army.oembed
+      status: discontinued
+      volumeMl: 14
+      paints:
+        ACJ02: {name: Nakajima Navy Grey, finish: Satin}
+        ACJ06: {name: Mitsubishi Navy Green, finish: Satin}
+        ACJ10: {name: Kawanishi Green, finish: Satin}
+        ACJ11: {name: Overall Light Grey, finish: Satin}
