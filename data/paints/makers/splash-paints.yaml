@@ -14,6 +14,7 @@ ranges:
   Interior: {type: Standard, container: bottle}
   Mecha: {type: Standard, container: bottle}
   Itsagunpla: {type: Standard, container: bottle}
+  Barbatos Rex: {type: Standard, container: bottle} # made for the painter of that name, no longer sold
   Military: {type: Standard, container: bottle}
   Pastel: {type: Standard, container: bottle}
   Kandy: {type: Transparent, container: bottle}
@@ -24,6 +25,7 @@ ranges:
   Accessories: {type: Technical, role: medium, container: bottle}
 names:
 - {type: Colorshift, finish: Metallic, code: '^SP-0(35|53)$'} # "Colorshift Basecoat Paint" says the page
+- {range: Colorshift, name: ' PS$', type: Transparent} # "Transparent Pearl Midcoat"
 - {range: Clearcoat, name: '^2K Gloss Black', role: colour, type: Standard}
 - {range: Clearcoat, name: '^2K Gloss Clear (Red|Blue|Yellow)', role: colour, type: Transparent}
 - {range: Primer, name: '^Pink Sealer', role: colour, type: Standard} # "This product is not a primer"
