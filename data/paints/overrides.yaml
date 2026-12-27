@@ -1330,10 +1330,6 @@ retract:
   # 89 phantom records.
   #
   # DELIBERATELY EXCLUDED, with reasons:
-  #   * coat-darmes' 5 same-name-same-hex groups (Fantasy/Military/WWII Range). No containment
-  #     signal reaches 100% and no research was done on Coat d'Armes' real range structure, so
-  #     there is no evidence for which label survives. Deleting on a coin-flip is worse than
-  #     leaving five duplicates visible.
   #   * vallejo 72.483 Viking Grey. ALREADY ADJUDICATED as two real paints sharing a GTIN after a
   #     formula correction.
   #   * army-painter WP1405. A genuine MISCODE, not a duplicate -- Brainmatter Beige is WP1406
@@ -1585,6 +1581,16 @@ retract:
     - 'Warpaints Fanatic Wash|Verdigris||#61B89B'  # -> Verdigris, WP3168P
     - 'Warpaints Air|Brethil Flesh||#C4915A'  # -> Brethil Blush, AW3421P
     - 'Warpaints Air|Bright Gold||#B48024'  # -> Metallics: Bright Gold, AW1144P
+  coat-darmes:
+    # The upstream list has seven pots under two ranges each. The maker's shop has each number once: 101 to 105
+    # in the Fantasy Range, 226 and 227 in the Military Range (battlezone-miniatures.co.uk, 2026-12-27).
+    - 'Military Range|White|101|#FFFFFF'
+    - 'Military Range|Black|102|#000000'
+    - 'Military Range|Sun Yellow|103|#FFFF00'
+    - 'Military Range|Red|104|#D83F37'
+    - 'Military Range|Orange|105|#E87651'
+    - 'World War II Range|Olive|226|#54674B'
+    - 'World War II Range|Field Grey|227|#5A6658'
   green-stuff-world:
     - 'Acrylic Inks|Acrylic Inks Set - Basic Opaque (x4)|13344|'
     - 'Acrylic Inks|Acrylic Inks Set - Basic Transparent (x4)|13348|'
@@ -1969,6 +1975,14 @@ formerIds:
     army-painter/radiation-glow-warpaints-fanatic-wash: army-painter/radiation-glow-warpaints-fanatic
     army-painter/true-blood-warpaints-fanatic-wash: army-painter/true-blood-warpaints-fanatic
     army-painter/verdigris-warpaints-fanatic-wash: army-painter/verdigris-warpaints-fanatic
+  coat-darmes:
+    coat-darmes/black-military-range: coat-darmes/black-fantasy-range
+    coat-darmes/field-grey-world-war-ii-range: coat-darmes/field-grey-military-range
+    coat-darmes/olive-world-war-ii-range: coat-darmes/olive-military-range
+    coat-darmes/orange: coat-darmes/flame-orange
+    coat-darmes/red: coat-darmes/blood-red
+    coat-darmes/sun-yellow-military-range: coat-darmes/sun-yellow-fantasy-range
+    coat-darmes/white-military-range: coat-darmes/white-fantasy-range
   green-stuff-world:
     green-stuff-world/black-green-stone-dip: green-stuff-world/green-stone-dip-60-ml
     green-stuff-world/gunmetal-grey: green-stuff-world/metallic-gun-metal-grey-paint
