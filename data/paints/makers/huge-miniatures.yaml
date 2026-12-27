@@ -1,0 +1,19 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+name: Huge Miniatures
+maker: huge-miniatures
+boxesOf: [huge-miniatures]
+ranges:
+  Model Paints: {type: Standard, volumeMl: 17, container: bottle}
+  Metallic Paints: {type: Metallic, volumeMl: 17, container: bottle}
+  # "Can also be used to speedpaint in a similar fashion to other brands contrast paints", but sold as washes.
+  Model Washes: {type: Wash, volumeMl: 17, container: bottle}
+  # "Never requires thinning." Fluorescent and metallic ones are among them.
+  Airbrush Paints: {type: Air, volumeMl: 17, container: bottle}
+  Multicolor Paints: {type: Colorshift, volumeMl: 17, container: bottle}
+  # 4 US fluid ounces.
+  Paint Additives: {type: Technical, role: medium, volumeMl: 118, container: bottle}
+names:
+# "A versatile metallic model paint", nearly white, and sold as one of the metals.
+- {role: colour, type: Metallic, name: '^Metal Medium$'}
+harvest:
+  isOnlySource: true

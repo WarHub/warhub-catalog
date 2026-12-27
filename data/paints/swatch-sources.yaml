@@ -2702,3 +2702,98 @@ instar:
   charts:
     # A disc is one colour, and a very light one is a very light paint.
     - {id: discs, type: item-image, urlPrefix: 'https://web.archive.org/', rejectBackdrop: false, region: {x0: 0.3, y0: 0.3, x1: 0.7, y1: 0.7}}
+huge-miniatures:
+  # The maker's own chart, "Paint Range & Equivalents", as the Internet Archive has it: its first column is the maker's range. Each
+  # colour stands there once for the brush (PNT) and the airbrush (AIR), "an exact color match", so each column is read for both.
+  # The metals are drawn as gradients, of which the middle tone counts. The colours that shift are not on it, nor are Orange Wash
+  # and Teal Wash, which are newer.
+  rps: 0.08
+  charts:
+    - id: basic-brush
+      type: grid-image
+      url: https://web.archive.org/web/20240531080112id_/https://hugeminis.com/documents/paint-color-chart.pdf
+      page: 1
+      grid: { originX: 47.9, originY: 202.8, cellWidth: 17, cellHeight: 21.62, cols: 1, rows: 25 }
+      skipCells: [3, 6, 16, 21, 24]
+      codes:
+        prefix: ''
+        list: [PNT176, PNT154, PNT248, PNT246, PNT247, PNT166, PNT236, PNT165, PNT164, PNT163, PNT162, PNT235, PNT161, PNT160,
+          PNT234, PNT159, PNT233, PNT158, PNT244, PNT243]
+      sample: { x0: 0.3, y0: 0.2, x1: 0.7, y1: 0.6 }
+    - id: basic-airbrush
+      type: grid-image
+      url: https://web.archive.org/web/20240531080112id_/https://hugeminis.com/documents/paint-color-chart.pdf
+      page: 1
+      grid: { originX: 47.9, originY: 202.8, cellWidth: 17, cellHeight: 21.62, cols: 1, rows: 25 }
+      codes:
+        prefix: ''
+        list: [AIR255, AIR256, AIR257, AIR258, AIR259, AIR260, AIR261, AIR262, AIR263, AIR264, AIR265, AIR266, AIR267, AIR268,
+          AIR269, AIR270, AIR271, AIR272, AIR273, AIR274, AIR275, AIR276, AIR277, AIR278, AIR279]
+      sample: { x0: 0.3, y0: 0.2, x1: 0.7, y1: 0.6 }
+    - id: more-brush
+      type: grid-image
+      url: https://web.archive.org/web/20240531080112id_/https://hugeminis.com/documents/paint-color-chart.pdf
+      page: 2
+      grid: { originX: 47.9, originY: 22.8, cellWidth: 17, cellHeight: 21.62, cols: 1, rows: 22 }
+      skipCells: [7, 8]
+      codes:
+        prefix: ''
+        list: [PNT157, PNT156, PNT155, PNT174, PNT175, PNT169, PNT168, PNT167, PNT170, PNT171, PNT245, PNT249, PNT172, PNT251,
+          PNT250, PNT173, PNT252, PNT177, PNT178, PNT179]
+      sample: { x0: 0.3, y0: 0.2, x1: 0.7, y1: 0.6 }
+    - id: more-airbrush
+      type: grid-image
+      url: https://web.archive.org/web/20240531080112id_/https://hugeminis.com/documents/paint-color-chart.pdf
+      page: 2
+      grid: { originX: 47.9, originY: 22.8, cellWidth: 17, cellHeight: 21.62, cols: 1, rows: 22 }
+      skipCells: [11, 17]
+      codes:
+        prefix: ''
+        list: [AIR280, AIR281, AIR282, AIR283, AIR284, AIR285, AIR286, AIR287, AIR288, AIR290, AIR289, AIR291, AIR292, AIR293,
+          AIR294, AIR295, AIR296, AIR297, AIR298, AIR299]
+      sample: { x0: 0.3, y0: 0.2, x1: 0.7, y1: 0.6 }
+    - id: fluorescent-brush
+      type: grid-image
+      url: https://web.archive.org/web/20240531080112id_/https://hugeminis.com/documents/paint-color-chart.pdf
+      page: 2
+      grid: { originX: 47.9, originY: 527.1, cellWidth: 17, cellHeight: 21.62, cols: 1, rows: 10 }
+      codes:
+        prefix: ''
+        list: [PNT216, PNT217, PNT218, PNT219, PNT220, PNT221, PNT222, PNT223, PNT224, PNT225]
+      sample: { x0: 0.3, y0: 0.2, x1: 0.7, y1: 0.6 }
+    - id: fluorescent-airbrush
+      type: grid-image
+      url: https://web.archive.org/web/20240531080112id_/https://hugeminis.com/documents/paint-color-chart.pdf
+      page: 2
+      grid: { originX: 47.9, originY: 527.1, cellWidth: 17, cellHeight: 21.62, cols: 1, rows: 10 }
+      codes:
+        prefix: ''
+        list: [AIR300, AIR301, AIR302, AIR303, AIR304, AIR305, AIR306, AIR307, AIR308, AIR309]
+      sample: { x0: 0.3, y0: 0.2, x1: 0.7, y1: 0.6 }
+    - id: washes
+      type: grid-image
+      url: https://web.archive.org/web/20240531080112id_/https://hugeminis.com/documents/paint-color-chart.pdf
+      page: 3
+      grid: { originX: 47.9, originY: 41.8, cellWidth: 17, cellHeight: 21.62, cols: 1, rows: 10 }
+      codes:
+        prefix: ''
+        list: [PNT188, PNT189, PNT190, PNT191, PNT214, PNT192, PNT193, PNT194, PNT215, PNT195]
+      sample: { x0: 0.3, y0: 0.2, x1: 0.7, y1: 0.6 }
+    - id: metals-brush
+      type: grid-image
+      url: https://web.archive.org/web/20240531080112id_/https://hugeminis.com/documents/paint-color-chart.pdf
+      page: 3
+      grid: { originX: 47.9, originY: 286.7, cellWidth: 17, cellHeight: 21.62, cols: 1, rows: 10 }
+      codes:
+        prefix: ''
+        list: [PNT180, PNT181, PNT182, PNT226, PNT227, PNT184, PNT183, PNT187, PNT186, PNT185]
+      sample: { x0: 0.1, y0: 0.08, x1: 0.9, y1: 0.7 }
+    - id: metals-airbrush
+      type: grid-image
+      url: https://web.archive.org/web/20240531080112id_/https://hugeminis.com/documents/paint-color-chart.pdf
+      page: 3
+      grid: { originX: 47.9, originY: 286.7, cellWidth: 17, cellHeight: 21.62, cols: 1, rows: 10 }
+      codes:
+        prefix: ''
+        list: [AIR310, AIR311, AIR312, AIR313, AIR314, AIR315, AIR316, AIR317, AIR318, AIR319]
+      sample: { x0: 0.1, y0: 0.08, x1: 0.9, y1: 0.7 }
