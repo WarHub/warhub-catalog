@@ -8,10 +8,13 @@
 # without a `url` is from the first list. Sizes, containers and types are in data/paints/makers/ammo-mig.yaml.
 #
 # Codes are spelled AMIG0001 where AMMO prints "A.MIG-0001". Where it prints "AMMO.F-501" and "AMMO.R-0001" they are F-501 and
-# R-0001: with the dash, only what `barcodeLetters` in the maker's file names gets a barcode of its code.
+# R-0001: with the dash, only what `barcodeLetters` in the maker's file names gets a barcode of its code. The sprays of Titans
+# Hobby have barcodes of their own, which are stated here. The pages of IONIC-0301 and R-0500 state the barcode of another
+# number (IONIC-0300, ATOM-20500), which is not taken.
 # One paint has one entry: the larger bottles are left out (varnishes 2050-2053, 2070 and IONIC-0370 to 0372, thinners and
 # cleaners 2017, 2019, 2043, 2059, 2060, 2264, 20510-20531 of ATOM and IONIC-0321 to 0332, textures 2100-2109, water 2200-2205).
-# So are glue, putty, masking and decal fluid, and what the maker sells but does not make.
+# So are glue, putty, masking and decal fluid, the crushed cork of "Create Cork" (8420-8439), and what the maker sells but does
+# not make: the lacquers 8202-8218 are Alclad II's.
 #
 # Not sold alone, and known from what the page of a set says is in it: the markers of Missing Link and those with two tips (each
 # is one entry, under both its colours), the blood effects, U-Rust and Winterizer.
@@ -19,6 +22,9 @@
 # Corrected against the catalogue's other pages and the labels on the bottles: F-539 is Bright Violet (the chart repeats
 # "Bright Orange") and 3532 is Starship Bay Sludge ("Starship Sludge Bay"). Corrected spellings of the shop: "Phtalo Green",
 # "Saphire Blue", "Fluor Fucsia", "Praire Soil", "Ballest Dust", "Melancholic Frey" (the set IONIC-0503 has it as Grey).
+#
+# The shop calls five streakingbrushers otherwise than the catalogue, whose names we have: Light Grime (1250), Interior Grime
+# (1251), Dark Rust (1252), Dark Grime (1256) and Filth (1257). Its "Olivgrün Dark" is 20067 of ATOM.
 #
 # Suspected-discontinued are three of the catalogue that the shop's later pages, archived whole, no longer show: 1609 and 1610
 # (280-panel-line-washes, June 2025) and 2170 (521-terraform, October 2026).
@@ -588,25 +594,25 @@ ammo-mig:
         AMIG2057: {name: Glossy Lucky Varnish, finish: Gloss}
     - set: Titans Hobby
       paints:
-        TTH100: {name: Black}
-        TTH101: {name: White}
-        TTH102: {name: Light Grey}
-        TTH103: {name: Space Blue}
-        TTH104: {name: Imperial Yellow}
-        TTH105: {name: Royal Red}
+        TTH100: {name: Black, barcode: '7426842918847'}
+        TTH101: {name: White, barcode: '7426842918854'}
+        TTH102: {name: Light Grey, barcode: '7426842918861'}
+        TTH103: {name: Space Blue, barcode: '7426842918878'}
+        TTH104: {name: Imperial Yellow, barcode: '7426842918885'}
+        TTH105: {name: Royal Red, barcode: '7426842918892'}
         TTH106: {name: Emerald Green}
-        TTH107: {name: Magic Purple}
-        TTH108: {name: Military Green}
-        TTH109: {name: Bare Metal, metallic: true}
-        TTH110: {name: Transparent Matt Varnish}
-        TTH111: {name: Desert Yellow}
-        TTH112: {name: Panzergrau}
-        TTH113: {name: Rust Base}
-        TTH114: {name: Gloss Transparent Varnish, finish: Gloss}
-        TTH115: {name: Flesh Tone}
-        TTH116: {name: Bone White}
-        TTH117: {name: Gun Metal, metallic: true}
-        TTH118: {name: Wooden Deck}
+        TTH107: {name: Magic Purple, barcode: '7426842918915'}
+        TTH108: {name: Military Green, barcode: '7426842918922'}
+        TTH109: {name: Bare Metal, metallic: true, barcode: '7426842918939'}
+        TTH110: {name: Transparent Matt Varnish, barcode: '7426842918946'}
+        TTH111: {name: Desert Yellow, barcode: '7426842919240'}
+        TTH112: {name: Panzergrau, barcode: '8055827210127'}
+        TTH113: {name: Rust Base, barcode: '7426842919516'}
+        TTH114: {name: Gloss Transparent Varnish, finish: Gloss, barcode: '7426842919523'}
+        TTH115: {name: Flesh Tone, barcode: '7426842919530'}
+        TTH116: {name: Bone White, barcode: '7426842921281'}
+        TTH117: {name: Gun Metal, metallic: true, barcode: '7426842921298'}
+        TTH118: {name: Wooden Deck, barcode: '7426842921748'}
     - set: Acrylic Textures
       paints:
         AMIG2150: {name: Arid Dry Ground}
@@ -774,7 +780,7 @@ ammo-mig:
         R-0042: {name: Flat Finish, finish: Matte}
         R-0043: {name: Satin Finish, finish: Satin}
         R-0044: {name: Glossy Finish, finish: Gloss}
-        R-0500: {name: Acrylic Thinner}
+        R-0500: {name: Acrylic Thinner, volumeMl: 35, container: jar}
     - set: Rail Center - Washes
       url: https://web.archive.org/web/20250211122649/https://www.migjimenez.com/en/562-rail-center-paints-and-products-for-trains
       paints:
@@ -953,8 +959,8 @@ ammo-mig:
     - set: Titans Hobby
       url: https://web.archive.org/web/20250619032324/https://www.migjimenez.com/en/43_titans-hobby
       paints:
-        TTH119: {name: German Field Grey}
-        TTH120: {name: US Olive Drab}
+        TTH119: {name: German Field Grey, barcode: '7426842921779'}
+        TTH120: {name: US Olive Drab, barcode: '7426842921786'}
         TTH121: {name: Transparent Satin Varnish, finish: Satin}
     - set: Cobra Motor
       url: https://web.archive.org/web/20250613165244/https://www.migjimenez.com/en/ammo-paints/13003-ammo-collections-cobra-motor-amig-7563.html
@@ -1102,7 +1108,7 @@ ammo-mig:
     - set: Ionic Auxiliary Products
       url: https://web.archive.org/web/20250713180837/https://www.migjimenez.com/en/675-ionic-auxiliary-products
       paints:
-        IONIC-0300: {name: Thinner}
+        IONIC-0300: {name: Thinner, volumeMl: 20}
         IONIC-0301: {name: Cleaner}
         IONIC-0302: {name: Thinner with Retarder}
     - set: Ionic Smart Colors
