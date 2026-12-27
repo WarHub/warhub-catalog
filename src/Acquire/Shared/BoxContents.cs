@@ -20,6 +20,7 @@ public static class BoxContents
         var (hint, found) = rule.Style switch
         {
             ContentsStyle.Codes => ("contentCodes", Codes(lines, rule.ContentsCode!)),
+            ContentsStyle.Names when rule.ContentsCode is { } pattern => ("contentNames", Codes(lines, pattern)),
             ContentsStyle.Names => ("contentNames", ShortLines(lines, rule).Where(line => !IsSentence(line.TrimEnd('"', '”'))).ToArray()),
             _ => ("contentLines", ShortLines(lines, rule).ToArray()),
         };
@@ -31,10 +32,11 @@ public static class BoxContents
         ? DataPattern.Find(boxes, ignoreCase: true).IsMatch(name)
         : Crossover.Of(source, name, sku, hints)?.Category == "paint-set";
 
+    /// <summary>A code is what the groups of the pattern hold, put together: "UA 201" is UA201.</summary>
     private static string[] Codes(IReadOnlyList<string> lines, string pattern) =>
     [
         .. DataPattern.Find($"(?m){pattern}").Matches(string.Join('\n', lines))
-            .Select(match => match.Groups.Values.Skip(1).FirstOrDefault(group => group.Length > 0)?.Value ?? match.Value)
+            .Select(match => string.Concat(match.Groups.Values.Skip(1).Select(group => group.Value)) is { Length: > 0 } code ? code : match.Value)
             .Distinct(StringComparer.Ordinal),
     ];
 

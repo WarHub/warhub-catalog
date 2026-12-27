@@ -23,11 +23,25 @@ public class ReadingTests
     {
         var harvest = Read("""
             harvest: {ranges: [{set: Colors}]}
-            rows: {mfr-andrea: [{name: BLACK!, sku: A1, priceEur: 2.5}, {name: White, sku: A2}]}
+            rows: {mfr-andrea: [{name: BLACK!, sku: A1, priceEur: 2.5}, {name: Snow  White, sku: A2}]}
             archive: [{name: Black, set: Colors, code: A1}]
             """);
         Assert.Equal((2.5m, "A1"), (harvest.Enrich["Black|Colors"].PriceEur, harvest.Enrich["Black|Colors"].Sku));
-        Assert.Equal("White", Assert.Single(harvest.Additions).Name);
+        Assert.Equal("Snow White", Assert.Single(harvest.Additions).Name);
+    }
+
+    [Theory]
+    [InlineData("skuIsListingId: true", "White:SuspectedDiscontinued")]
+    [InlineData("skuIsListingId: false", "Black:")]
+    public void A_number_of_the_shop_alone_does_not_tell_that_a_page_is_an_old_one(string numbers, string paints)
+    {
+        var harvest = Read($$"""
+            harvest: {ranges: [{set: Colors}]}
+            {{numbers}}
+            rows: {mfr-andrea: [{name: Black, sku: '1', url: 'https://shop/black'}, {name: White, sku: '1', missStreak: 1, url: 'https://shop/white'}]}
+            """);
+        Assert.EndsWith(paints, string.Join(' ', harvest.Additions.Select(paint => $"{paint.Name}:{paint.Status}")), StringComparison.Ordinal);
+        Assert.Equal(numbers.EndsWith("false", StringComparison.Ordinal), harvest.Additions.Any(paint => paint.ProductCode is not null));
     }
 
     [Theory]

@@ -76,6 +76,25 @@ public class FormerShopPotsTests
         // The shelf says the set, in two ways.
         var small = With(FormerPage(Pot, "Mauve", ["Gifts", "Paint by Type - Shade"]), FormerPage(LaterPot, "Ochre", ["Dry paints"], url: "https://a/ochre"));
         Assert.Equal(["Shade", "Dry"], new[] { Pot, LaterPot }.Select(code => small.Releases.Single(paint => paint.ProductCode == code).Set).ToList());
+        small = With(FormerPage(Pot, "Mauve", ["Glaze"]), FormerPage(LaterPot, "Mud", ["Texture"], url: "https://a/mud"));
+        Assert.Equal(["Glaze", "Technical"], new[] { Pot, LaterPot }.Select(code => small.Releases.Single(paint => paint.ProductCode == code).Set).ToList());
+    }
+
+    [Fact]
+    public void What_a_person_read_counts_like_a_page_and_its_name_comes_first()
+    {
+        var small = new SmallRoster
+        {
+            Trade = Trade, FormerShop = [FormerPage(LaterPot, "Citadel Mauv", ["Shade"])],
+            OldPots = [Read("Base", 12, (Pot, "Red")), Read("Shade", null, (LaterPot, "Mauve")), Read("Foundation (discontinued)", 12, ("99-01", "Red"), ("99-02", "Grey"), (null, "Grey"), (null, "Old Rose"))],
+        };
+        Assert.Equal([A, Pot], small.Citadel("gw:21-01/base/12ml").Skus.Select(sku => sku.Code).Order(StringComparer.Ordinal).ToList());
+        Assert.Equal("Mauve", small.Citadel($"gw:{LaterPot}/shade").Name);
+        Assert.Equal([("Red", Status.Discontinued), ("Grey", Status.Discontinued)], new[] { "99-01", "99-02" }.Select(code => small.Citadel($"gw:{code}/foundation-discontinued/12ml")).Select(old => (old.Name, old.Status)).ToList());
+        // A chart prints no codes, so its paint has its name for a number.
+        var rose = small.Citadel("gw:old-rose/foundation-discontinued/12ml");
+        Assert.Equal(("Old Rose", null, 5), (rose.Name, rose.ProductCode, small.Releases.Count(release => release.Set != "Layer")));
+        Assert.Empty(rose.Skus);
     }
 
     [Fact]

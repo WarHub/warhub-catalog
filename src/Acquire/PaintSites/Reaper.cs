@@ -22,6 +22,7 @@ public static partial class Reaper
     /// <param name="AssociatedProducts">What is in the box: paints, brushes and figures.</param>
     public sealed record Product(string Sku, string Name, int Price, int Inventory, IReadOnlyList<Image> Images, About Meta, IReadOnlyList<Part>? AssociatedProducts)
     {
+        public string? Description { get; init; }
         public IEnumerable<Part> Paints => (AssociatedProducts ?? []).Where(part => string.Equals(part.Material, "paint", StringComparison.OrdinalIgnoreCase));
     }
 
@@ -46,6 +47,8 @@ public static partial class Reaper
             }
         return new([.. listed, .. named], Full: true); // the first row of a number stays, so a paint that is only named comes last
     }
+
+    public static bool HasProducts(string html) => Data().IsMatch(html);
 
     public static IReadOnlyList<Product> Products(string html) => Data().Match(html) is { Success: true } data
         ? JsonSerializer.Deserialize<IReadOnlyList<Product>>(data.Groups[1].Value, Json.Site)!

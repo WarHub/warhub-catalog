@@ -29,7 +29,8 @@ public sealed record HarvestInputs
         Products = data.Products,
         Stores = data.Stores,
         StoreSources = data.StoreSources,
-        MakerLists = data.MakerLists,
+        // What is read by hand of a brand with a roster goes into the roster.
+        MakerLists = data.MakerLists.Where(list => !data.Rosters.ContainsKey(list.Key)).ToDictionary(StringComparer.Ordinal),
         Harvests = data.Harvests,
     };
 }
@@ -40,7 +41,10 @@ public sealed record HarvestInputs
 /// </summary>
 public static class PaintHarvest
 {
-    /// <summary>By brand, how the rows of its own shop are read. A brand without a shop has only its list and the barcodes of others.</summary>
+    /// <summary>
+    /// By brand, how the rows of its own shop are read, where the maker's file cannot say it. A brand without a shop has only
+    /// its list and the barcodes of others.
+    /// </summary>
     private static readonly IReadOnlyDictionary<string, Action<BrandReading>> Shops = new Dictionary<string, Action<BrandReading>>(StringComparer.Ordinal)
     {
         ["ak-interactive"] = AkInteractive.Read,
@@ -85,6 +89,7 @@ public static class PaintHarvest
     {
         var brand = new BrandReading(slug, inputs);
         if (Shops.TryGetValue(slug, out var read)) read(brand);
+        else if (brand.Rules.Shop is { } shop) SmallShops.Described(brand, shop);
         brand.Settle();
         brand.AddUnlisted();
         PrintedPaints.Add(brand);

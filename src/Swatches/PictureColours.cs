@@ -13,18 +13,17 @@ internal static class PictureColours
     {
         // One code may name a pot, a spray and a set of both. In the sets of the chart its first paint is meant.
         var paints = brand.Paints.Paints
-            .Where(paint => paint.ProductCode is not null)
             .Where(paint => (chart.Set is null || paint.Details.Set == chart.Set) && paint.Details.Set.StartsWith(chart.SetPrefix ?? "", StringComparison.Ordinal))
-            .DistinctBy(paint => paint.ProductCode, StringComparer.Ordinal)
+            .DistinctBy(LabelOf, StringComparer.Ordinal)
             .Where(paint => paint.Colourless != true && AddressOf(paint, chart) is not null) // the picture of a clear coat shows what is behind it
-            .ToLookup(paint => paint.Details.Hex == "" || chart.SkipCodes.Contains(paint.ProductCode, StringComparer.Ordinal));
+            .ToLookup(paint => paint.Details.Hex == "" || chart.SkipCodes.Contains(LabelOf(paint), StringComparer.Ordinal));
         var readings = new List<Reading>();
         var distances = new List<double>();
         var filled = 0;
-        var coloured = paints[false].OrderBy(paint => paint.ProductCode, StringComparer.Ordinal).Take(Compared);
-        foreach (var paint in paints[true].Concat(coloured).OrderBy(paint => paint.ProductCode, StringComparer.Ordinal))
+        var coloured = paints[false].OrderBy(LabelOf, StringComparer.Ordinal).Take(Compared);
+        foreach (var paint in paints[true].Concat(coloured).OrderBy(LabelOf, StringComparer.Ordinal))
         {
-            var (code, url) = (paint.ProductCode!, AddressOf(paint, chart)!);
+            var (code, url) = (LabelOf(paint), AddressOf(paint, chart)!);
             if (await TryRead(brand, chart, code, url, stop) is not { } reading) continue;
             readings.Add(reading);
             if (chart.SkipCodes.Contains(code, StringComparer.Ordinal)) brand.Refuse(chart, $"{code} is {reading.Colour.Hex}, but stands in skipCodes");
@@ -34,7 +33,7 @@ internal static class PictureColours
                 brand.Add(PaintKey.Of(paint), new SwatchEntry
                 {
                     Hex = reading.Colour.Hex,
-                    Code = code,
+                    Code = paint.ProductCode,
                     Method = "item-image",
                     Chart = chart.Id,
                     Source = chart.UrlTemplate is null ? "catalog imageUrl" : url,
@@ -68,9 +67,21 @@ internal static class PictureColours
         return null;
     }
 
-    private static string? AddressOf(Paint paint, ItemImage chart) => chart.UrlTemplate is { } template
-        ? template.Replace("{name}", chart.Spellings.GetValueOrDefault(paint.Name) ?? Slug.Paint(paint.Name), StringComparison.Ordinal)
-        : paint.ImageUrl;
+    /// <summary>A maker that prints no codes knows its paints by their names.</summary>
+    private static string LabelOf(Paint paint) => paint.ProductCode ?? paint.Name;
+
+    /// <summary>A template that is nothing but the name has a whole address for each paint it knows, and none for the others.</summary>
+    private static string? AddressOf(Paint paint, ItemImage chart)
+    {
+        var url = chart.UrlTemplate switch
+        {
+            null => paint.ImageUrl,
+            "{name}" => chart.Spellings.GetValueOrDefault(paint.Name),
+            var template => template.Replace("{name}", chart.Spellings.GetValueOrDefault(paint.Name) ?? Slug.Paint(paint.Name), StringComparison.Ordinal)
+                .Replace("{code}", paint.ProductCode, StringComparison.Ordinal),
+        };
+        return url?.StartsWith(chart.UrlPrefix ?? "", StringComparison.Ordinal) == true ? url : null;
+    }
 
     private static string Agreement(List<double> distances) => distances.Count == 0 ? "" : string.Create(CultureInfo.InvariantCulture,
         $": half of them within {distances.Order().ElementAt(distances.Count / 2):F1}, {100.0 * distances.Count(distance => distance <= Near) / distances.Count:F0} % within {Near}");

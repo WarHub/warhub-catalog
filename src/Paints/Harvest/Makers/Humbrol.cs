@@ -32,7 +32,8 @@ internal static partial class Humbrol
         // The shop has every paint that is still made, by its number.
         foreach (var paint in brand.Archive.Paints.Where(paint => paint.ProductCode is not null && !brand.IsOnSale(paint)))
         {
-            var entry = brand.EntryOf(paint);
+            // The same number is another product in another form.
+            var entry = brand.Added.Find(added => added.Paint.ProductCode == paint.ProductCode && FormOf(added.Paint.Set) == FormOf(paint.Details.Set)) ?? brand.HeldEntryOf(paint);
             entry.Paint = entry.Paint.Or(new() { Name = "", Set = "", ProductCode = paint.ProductCode, Status = Status.SuspectedDiscontinued, SourceUrl = "https://uk.humbrol.com", Source = "mfr-humbrol" });
         }
     }

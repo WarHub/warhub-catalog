@@ -22,7 +22,7 @@ public static partial class BoxedSets
             if (shelf.Brands.Length == 0)
                 review.Notices.Add(new("data/paints/makers", null, $"the products of {boxes.Key} state contents, and no brand's boxesOf names it"));
             else
-                files.Add(boxes.Key, Counted(new(boxes.ToDictionary(box => box.Id, box => Resolve(box, shelf, OrderFor(box, refs), refs.Corrections.GetValueOrDefault(box.Id)), StringComparer.Ordinal), StringComparer.Ordinal)));
+                files.Add(boxes.Key, Counted(new(boxes.ToDictionary(box => box.Id, box => Resolve(box, shelf, refs.Ranges.GetValueOrDefault(box.Manufacturer)?.FirstOrDefault(rule => rule.IsAbout(box)), PrintedBy(box, refs), refs.Corrections.GetValueOrDefault(box.Id)), StringComparer.Ordinal), StringComparer.Ordinal)));
         }
         return files;
     }
@@ -38,12 +38,19 @@ public static partial class BoxedSets
         };
     }
 
-    /// <summary>The ranges in which the names of a box are looked for first.</summary>
-    private static IReadOnlyList<string> OrderFor(Product box, SetRefs refs) =>
-        refs.Ranges.GetValueOrDefault(box.Manufacturer)?
-            .FirstOrDefault(range => range.NameMatches is null || DataPattern.Find(range.NameMatches, ignoreCase: true).IsMatch(box.Name))?.Order ?? [];
+    private static List<PrintedInBox> PrintedBy(Product box, SetRefs refs) =>
+        [.. refs.Printed.GetValueOrDefault(box.Manufacturer, []).Where(printed => printed.NameMatches is null || DataPattern.Find(printed.NameMatches, ignoreCase: true).IsMatch(box.Name))];
 
-    private static BoxedSet Resolve(Product box, Shelf shelf, IReadOnlyList<string> order, IReadOnlyDictionary<string, string>? corrections)
+    /// <summary>What an item is called, and the range that is printed with it.</summary>
+    private static (string? Name, string? Set) Read(string? item, IReadOnlyList<PrintedInBox> forms)
+    {
+        foreach (var form in item is null ? [] : forms)
+            if (DataPattern.Whole(form.Item, ignoreCase: true).Match(item!) is { Success: true } printed)
+                return (form.NamedAs.Replace("{name}", printed.Groups["name"].Value, StringComparison.Ordinal), form.Set);
+        return (item, null);
+    }
+
+    private static BoxedSet Resolve(Product box, Shelf shelf, RangeOrder? ranges, IReadOnlyList<PrintedInBox> forms, IReadOnlyDictionary<string, string>? corrections)
     {
         var (members, unresolved, printed) = (new List<SetMember>(), new List<UnresolvedMember>(), new HashSet<string>(StringComparer.Ordinal));
         foreach (var item in box.Contents)
@@ -51,9 +58,10 @@ public static partial class BoxedSets
             var stated = item.Code ?? item.Name!;
             // One box prints one code for two paints. The first has it, and only its name tells the second.
             var isRepeated = item.Code is not null && !printed.Add(item.Code);
-            var found = corrections?.GetValueOrDefault(stated) is { } meant ? shelf.Corrected(meant, order)
+            var (name, set) = Read(item.Name, forms);
+            var found = corrections?.GetValueOrDefault(stated) is { } meant ? shelf.Corrected(meant, ranges)
                 : item.Code is { } code && !isRepeated ? shelf.ByCode(code)
-                : shelf.ByName(item.Name, order, isRepeated);
+                : shelf.ByName(name, set, ranges, isRepeated);
 
             if (found.Hits is not [var (brand, paint)])
                 unresolved.Add(new(stated, found.Hits.Count == 0 ? found.WhenNone : shelf.WhenSeveral(found)));
@@ -87,12 +95,14 @@ public static partial class BoxedSets
             $"no paint in brand(s) '{Brands}' carries this product code -- either it has not been acquired yet (fix the source), "
             + "or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever");
 
-        public Lookup ByName(string? name, IReadOnlyList<string> order, bool isRepeated) => new(WithName(name, order), ByStatedName,
+        /// <param name="set">The only range where it can be, if the box says that.</param>
+        public Lookup ByName(string? name, string? set, RangeOrder? ranges, bool isRepeated) => new(
+            set is null ? WithName(name, ranges) : InPots(Search(paints => paints.WithName(name).Where(paint => paint.Details.Set == set)), ranges), ByStatedName,
             (isRepeated ? "this set lists the same product code more than once, and " : "")
-            + (name is null ? "no name is printed beside it" : $"no paint in brand(s) '{Brands}' is called {Quoted(name)}"));
+            + (name is null ? "no name is printed beside it" : $"no paint in brand(s) '{Brands}' is called {Quoted(name)}{(set is null ? "" : $" in {set}")}"));
 
-        public Lookup Corrected(string meant, IReadOnlyList<string> order) => new(
-            WithCode(meant) is { Count: > 0 } hits ? hits : WithName(meant, order), "correction",
+        public Lookup Corrected(string meant, RangeOrder? ranges) => new(
+            WithCode(meant) is { Count: > 0 } hits ? hits : WithName(meant, ranges), "correction",
             $"set-refs.yaml corrects this to {Quoted(meant)}, which names no paint in '{Brands}'");
 
         public string WhenSeveral(Lookup found) => $"{found.Hits.Count} paints in brand(s) '{Brands}' {(found.ResolvedBy is null ? "carry this product code" : "answer to this")}: "
@@ -108,13 +118,18 @@ public static partial class BoxedSets
         }
 
         /// <summary>Of several, those of the first range in the order that has any. Some makers print a finish after the name.</summary>
-        private IReadOnlyList<(string Brand, Paint Paint)> WithName(string? name, IReadOnlyList<string> order)
+        private IReadOnlyList<(string Brand, Paint Paint)> WithName(string? name, RangeOrder? ranges)
         {
-            var hits = Search(paints => paints.WithName(name));
+            var hits = InPots(Search(paints => paints.WithName(name)), ranges);
             if (hits.Count > 1)
-                return order.Select(range => hits.Where(hit => hit.Paint.Details.Set == range).ToList()).FirstOrDefault(within => within.Count > 0) ?? hits;
-            return hits.Count == 0 && name is not null && FinishAtEnd().Replace(name, "") is var bare && bare != name ? WithName(bare, order) : hits;
+                return (ranges?.Order ?? []).Select(range => hits.Where(hit => hit.Paint.Details.Set == range).ToList()).FirstOrDefault(within => within.Count > 0) ?? hits;
+            return hits.Count == 0 && name is not null && FinishAtEnd().Replace(name, "") is var bare && bare != name ? WithName(bare, ranges) : hits;
         }
+
+        /// <summary>Of several, those in the pots that the box has. A maker may give one paint a new pot, which is another product.</summary>
+        private static IReadOnlyList<(string Brand, Paint Paint)> InPots(IReadOnlyList<(string Brand, Paint Paint)> hits, RangeOrder? ranges) =>
+            hits.Count > 1 && ranges is { PotsMl.Count: > 0 }
+                && hits.Where(hit => ranges.PotsMl.TryGetValue(hit.Paint.Details.Set, out var size) && hit.Paint.Details.VolumeMl == size).ToList() is { Count: > 0 } inPots ? inPots : hits;
 
         private List<(string Brand, Paint Paint)> Search(Func<PaintIndex, IEnumerable<Paint>> search) =>
             [.. indexes.SelectMany(index => search(index.Paints).Select(paint => (index.Brand, paint)))];

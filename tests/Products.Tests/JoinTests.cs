@@ -157,6 +157,20 @@ public class JoinTests
         Assert.Null(small.Product.ProductCode);
     }
 
+    [Theory]
+    [InlineData("IW-001 - Knight", null, "IW-001")]
+    [InlineData("IW-001 - Knight", "IW-002", "IW-002")] // the shop's own field comes first
+    [InlineData("Knight IW-001", null, null)]
+    [InlineData("Knight", null, null)]
+    public void A_code_is_read_in_the_title_of_a_shop_that_prints_it_there(string title, string? sku, string? code)
+    {
+        var small = new Small { Rows = [Row("maker:1", title, sku)] };
+        Assert.Equal(sku, small.Product.ProductCode); // other titles only mention a code
+        small = new() { Rows = [Row("maker:1", title, sku)] };
+        small.Sources["maker"] = small.Sources["maker"] with { CodeFromTitle = "^(IW-[0-9]{3}) - " };
+        Assert.Equal(code, small.Product.ProductCode);
+    }
+
     [Fact]
     public void A_code_in_the_tags_is_a_shelf_when_it_is_a_word_or_on_several_pages()
     {

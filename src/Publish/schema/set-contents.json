@@ -20,7 +20,7 @@
     "sets": {
       "type": "object",
       "description": "Keyed by product id, exactly as published in products.json -- manufacturer casing preserved, not camelCased and not normalized.",
-      "propertyNames": { "pattern": "^[a-z0-9-]+/[A-Za-z0-9-]+$" },
+      "propertyNames": { "pattern": "^[a-z0-9-]+/[A-Za-z0-9_-]+(?:\\.[A-Za-z0-9_-]+)*$" },
       "additionalProperties": { "$ref": "#/$defs/set" }
     }
   },

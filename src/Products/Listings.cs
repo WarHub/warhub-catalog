@@ -46,7 +46,7 @@ public static partial class Listings
 
     /// <summary>
     /// The few rows of a paint shop that are products: boxed sets, brushes, thinners. One that has neither a code nor a
-    /// barcode is refused, because its name alone would found a product.
+    /// barcode is refused, because its name alone would found a product, unless the rule of the source says that it does.
     /// </summary>
     private static IEnumerable<Listing> OfPaintShop(Source source, IReadOnlyList<Observation> rows, Matches matches, Taxonomy taxonomy, Review review)
     {
@@ -55,7 +55,7 @@ public static partial class Listings
             var name = Plain(row.Name);
             if (Crossover.Of(source, name, row.Sku, row.Hints) is not { } placement) continue;
             var barcode = Core.Barcode.Canonical(row.Ean);
-            if (barcode is null && !matches.ReassignCodes.ContainsKey(row.Key) && taxonomy.Codes.Normalize(row.Manufacturer ?? "", row.Sku) is null)
+            if (!source.CrossoverToProducts!.WithoutCode && barcode is null && !matches.ReassignCodes.ContainsKey(row.Key) && taxonomy.Codes.Normalize(row.Manufacturer ?? "", row.Sku) is null)
             {
                 review.Conflicts.Add(new() { Type = $"{placement.Category}-without-identity", Source = source.Id, Key = row.Key, Sku = row.Sku, Name = name });
                 continue;
@@ -63,7 +63,7 @@ public static partial class Listings
             var hints = row.Hints.Copy();
             hints["category"] = placement.Category;
             if (placement.Role is { } role) hints["role"] = Json.WordOf(role);
-            yield return new Listing { Stated = row with { Hints = hints }, Source = source, Name = name, Maker = row.Manufacturer, Barcode = barcode };
+            yield return new Listing { Stated = row with { Hints = hints }, Source = source, Name = NameOf(row, source), Maker = row.Manufacturer, Barcode = barcode };
         }
     }
 

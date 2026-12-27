@@ -48,7 +48,7 @@ public static partial class JsonLd
         JsonElement data;
         try
         {
-            data = JsonElement.Parse(Control().Replace(block, " ")); // shops print line breaks into the middle of a text
+            data = JsonElement.Parse(Control().Replace(block, " ").TrimEnd().TrimEnd(';')); // shops print line breaks into the middle of a text, and end a block as a statement
         }
         catch (JsonException)
         {

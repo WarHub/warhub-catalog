@@ -18,15 +18,19 @@ public class PrintedPaintsTests
     [Fact]
     public void A_paint_that_the_shop_lacks_is_added()
     {
-        var harvest = Read("ranges: [{set: Colors, status: discontinued, container: jar, soldSeparately: false, paints: {A1: {name: Black, finish: Matte}, A2: {name: White, volumeMl: 60}}}]",
+        var harvest = Read("ranges: [{set: Colors, status: discontinued, container: jar, soldSeparately: false, paints: {A1: {name: Black, finish: Matte, imageUrl: 'https://archive/black.gif'}, A2: {name: White, volumeMl: 60}}}]",
             "rows: {mfr-andrea: [{name: WEISS, sku: A2, priceEur: 2, missStreak: 1}]}");
         var (black, white) = (harvest.Additions[0], harvest.Additions[1]);
         Assert.Equal(("A1", 17, Container.Jar, Status.Discontinued, "Matte", false), (black.ProductCode, black.VolumeMl, black.Container, black.Status, black.Finish, black.SoldSeparately));
-        Assert.Equal(("the-list", "https://maker/list.pdf"), (black.Source, black.SourceUrl));
+        Assert.Equal(("the-list", "https://maker/list.pdf", "https://archive/black.gif"), (black.Source, black.SourceUrl, black.ImageUrl));
         Assert.Equal(("White", "A2", 60, 2m, "mfr-andrea", null), (white.Name, white.ProductCode, white.VolumeMl, white.PriceEur, white.Source, white.SoldSeparately));
         Assert.Equal(Status.Discontinued, white.Status); // And not only suspected, because the shop's page is missing.
         Assert.Equal(2, harvest.Additions.Count);
     }
+
+    [Fact]
+    public void A_paint_that_the_makers_site_shows_only_in_a_box_is_not_sold_on_its_own() =>
+        Assert.False(Assert.Single(Read("ranges: [{set: Colors, paints: {A1: {name: Black}}}]", "rows: {mfr-andrea: [{name: SCHWARZ, sku: A1, hints: {onlyInBox: true}}]}").Additions).SoldSeparately);
 
     [Fact]
     public void A_paint_that_the_archive_has_from_the_list_stays_an_addition()
@@ -42,6 +46,13 @@ public class PrintedPaintsTests
         var harvest = Read("ranges: [{set: Blends, url: 'https://maker/blends', paints: [{name: Black}, {name: Grey}]}]", "rows: {mfr-andrea: [{name: BLACK, sku: A1}]}");
         Assert.Equal(["Grey", "BLACK"], harvest.Additions.Select(paint => paint.Name).ToList());
         Assert.Equal("https://maker/blends", harvest.Additions[0].SourceUrl);
+    }
+
+    [Fact]
+    public void A_price_list_states_the_barcodes_too()
+    {
+        var harvest = Read("ranges: [{set: Colors, paints: {A1: {name: Black, barcode: '991000000018'}, A2: {name: White, barcode: '991000000011'}}}]", "rows: {mfr-andrea: [{name: BLACK, sku: A1}]}");
+        Assert.Equal(("0991000000018", null), (harvest.Additions[0].Ean, harvest.Additions[1].Ean)); // the second has a wrong check digit
     }
 
     [Fact]

@@ -17,6 +17,7 @@ public sealed record SmallHarvest
 
     public PaintMakerHarvest Harvest { get; init; } = new();
     public string? BarcodeBlock { get; init; }
+    public bool SkuIsListingId { get; init; }
     /// <summary>By source.</summary>
     public IReadOnlyDictionary<string, IReadOnlyList<Row>> Rows { get; init; } = new Dictionary<string, IReadOnlyList<Row>>(StringComparer.Ordinal);
     public IReadOnlyList<Held> Archive { get; init; } = [];
@@ -60,7 +61,7 @@ public sealed record SmallHarvest
         var result = PaintHarvest.Run(new()
         {
             Makers = Of(new PaintMaker { Name = brand, Maker = brand, Harvest = Harvest, BarcodeBlock = BarcodeBlock }),
-            Sources = Rows.Keys.ToDictionary(source => source, _ => Shop, StringComparer.Ordinal),
+            Sources = Rows.Keys.ToDictionary(source => source, _ => Shop with { SkuIsListingId = SkuIsListingId }, StringComparer.Ordinal),
             Evidence = source => [.. Rows[source].Select(row => Seen(source, row))],
             Brands = [new() { Brand = brand, BrandSlug = brand, Source = "", License = "", Paints = [.. Archive.Select(paint => Paint(brand, paint))] }],
             Overrides = new() { Brands = Of<IReadOnlyDictionary<PaintKey, PaintOverride>>(Decided.ToDictionary(decided => PaintKey.Parse(decided.Key), decided => decided.Value)) },

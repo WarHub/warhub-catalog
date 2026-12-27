@@ -28,7 +28,8 @@ public static class PdfChartReader
     private static IEnumerable<(string Text, PointBox Box)> FindCodes(PdfPage page, string pattern)
     {
         var code = DataPattern.Whole(pattern);
-        return page.Words.Where(word => code.IsMatch(word.Text)).Select(word => (word.Text, word.Box));
+        return page.Words.Select(word => (Match: code.Match(word.Text), word.Box)).Where(word => word.Match.Success)
+            .Select(word => (word.Match.Groups["code"] is { Success: true } part ? part.Value : word.Match.Value, word.Box));
     }
 
     /// <summary>A name is several words of a line, up to the gap before the next column. It stands where its first word does.</summary>

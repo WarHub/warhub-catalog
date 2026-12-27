@@ -6,6 +6,42 @@ namespace WarHub.Catalog.Paints;
 /// <summary>The makers whose shops print the name of a paint as its title, or nearly so. The ranges stand in the maker's file.</summary>
 internal static partial class SmallShops
 {
+    /// <summary>A shop whose titles the maker's file describes. A paint without a number is found by its name in its range.</summary>
+    public static void Described(BrandReading brand, MakerShop shop)
+    {
+        brand.Find = paint => paint.ProductCode is null ? brand.Archive.Named(paint.Name, paint.Set) : brand.Archive.Numbered(paint.ProductCode, paint.Name);
+        var titles = shop.Titles is null ? null : DataPattern.Whole(shop.Titles, ignoreCase: true);
+        var pictures = shop.Pictures is null ? null : DataPattern.Find(shop.Pictures);
+        brand.Read(brand.Rows(shop.Source), (row, page) =>
+        {
+            string? range = null;
+            page = page with { Finish = shop.Finishes.GetValueOrDefault(row.Hints["finish"].Text ?? "") };
+            if (titles?.Match(page.Name) is { } title)
+            {
+                if (!title.Success) return "its title is not that of a paint";
+                range = Said(title, "range");
+                page = page with { Name = Said(title, "name") ?? page.Name, ProductCode = Said(title, "code") ?? page.ProductCode, Status = Said(title, "ended") is null ? null : Status.Discontinued };
+            }
+            if (pictures?.Match(PictureName(row)) is { Success: true } picture) page = page with { ProductCode = shop.CodeBegins + Said(picture, "code") };
+            return brand.Placed(row, shop.Capitals ? page with { Name = Titles.Capitalised(page.Name, brand.Rules) } : page, range).WithSize(row);
+        });
+
+        // A paint in two sizes, each on a page of its own, is one paint: that of the smaller bottle.
+        foreach (var bottles in brand.Added.Select(entry => entry.Paint).Where(paint => paint is { ProductCode: not null, VolumeMl: not null }).GroupBy(paint => paint.ProductCode, StringComparer.Ordinal).ToList())
+        {
+            var kept = bottles.MinBy(paint => paint.VolumeMl)!;
+            foreach (var larger in bottles.Where(paint => paint.VolumeMl > kept.VolumeMl))
+            {
+                brand.Added.RemoveAll(entry => ReferenceEquals(entry.Paint, larger));
+                brand.Refuse(kept.Name, larger.ProductCode, larger.SourceUrl, larger.Source, "a larger bottle of a paint that is here already");
+            }
+        }
+    }
+
+    private static string PictureName(Observation row) => (row.ImageUrl ?? "").Split('?')[0].Split('/')[^1];
+
+    private static string? Said(Match title, string part) => title.Groups[part] is { Success: true, Value: var text } ? text.Trim() : null;
+
     public static void Andrea(BrandReading brand) =>
         brand.Read(brand.Rows("mfr-andrea"), (row, page) => brand.Placed(row, page).WithSize(row), unplaced: _ => "no paint");
 

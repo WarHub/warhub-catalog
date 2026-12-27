@@ -1,0 +1,31 @@
+# A brand without a program of its own: its file says how the titles of its shop are read.
+harvest:
+  shop: {source: mfr-acme, titles: '(?<range>Lacquer|Pearl) (?:(?<code>[A-Z][0-9]+) )?(?<name>.+?)(?: [0-9]+ml)?(?<ended> - Ending)?', capitals: true}
+  words: [RLM]
+  ranges:
+  - {set: Pearls, shelves: [Pearl], type: Pearlescent, metallic: true}
+  - {set: Washes, shelves: [Wash], volumeMl: 15}
+  - {set: Lacquers, shelves: [Lacquer], codes: '[LP][0-9]+', volumeMl: 30, container: bottle}
+rows:
+  mfr-acme:
+  - {name: Lacquer GRAU RLM 02 30ML, sku: L1}
+  - {name: Lacquer P77 DEEP RED, sku: '123456'}
+  - {name: Pearl WHITE - ending, sku: W1, ean: '4006381333931'}
+  - {name: Lacquer SEALER, sku: X1}
+  - {name: Lacquer L2 THINNER 250ml, sku: L2-250}
+  - {name: Lacquer L2 THINNER 60ml, sku: L2-60}
+  - {name: Lacquer WASH, sku: X2, hints: {collections: [Wash]}}
+  - {name: Lacquer Set (box), sku: S1}
+  - {name: Cup, sku: C1}
+expected:
+  additions:
+  - {name: Deep Red, set: Lacquers, productCode: P77, volumeMl: 30, container: bottle, sourceUrl: 'https://shop/123456', source: mfr-acme}
+  - {name: Grau RLM 02, set: Lacquers, productCode: L1, volumeMl: 30, container: bottle, sourceUrl: 'https://shop/L1', source: mfr-acme}
+  - {name: Thinner, set: Lacquers, productCode: L2, volumeMl: 60, container: bottle, sourceUrl: 'https://shop/L2-60', source: mfr-acme}
+  - {name: White, set: Pearls, productCode: W1, ean: '4006381333931', type: Pearlescent, metallic: true, status: discontinued, sourceUrl: 'https://shop/W1', source: mfr-acme}
+  - {name: Wash, set: Washes, productCode: X2, volumeMl: 15, sourceUrl: 'https://shop/X2', source: mfr-acme}
+  candidates:
+  - {name: Thinner, sku: L2, url: 'https://shop/L2-250', source: mfr-acme, reason: a larger bottle of a paint that is here already}
+  - {name: Lacquer Set (box), sku: S1, url: 'https://shop/S1', source: mfr-acme, reason: boxed set -- crosses to the product catalog}
+  - {name: Lacquer SEALER, sku: X1, url: 'https://shop/X1', source: mfr-acme, reason: it fits no range of the brand}
+  - {name: Cup, sku: C1, url: 'https://shop/C1', source: mfr-acme, reason: its title is not that of a paint}

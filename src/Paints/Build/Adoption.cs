@@ -27,7 +27,7 @@ internal static class Adoption
         yield return new(release => [release.Paint.ReleaseKey!], Adopted);
         yield return new(Barcodes, paint => paint.Ean is { } ean ? [ean] : []);
         yield return new(Barcodes, paint => paint.AdditionalEans);
-        yield return new(release => [release.Paint.ProductCode!, .. release.Paint.Skus.Select(sku => sku.Code)], paint => paint.ProductCode is { } code ? [code] : []);
+        yield return new(release => [.. release.Paint.Skus.Select(sku => sku.Code).Prepend(release.Paint.ProductCode).OfType<string>()], paint => paint.ProductCode is { } code ? [code] : []);
         yield return new(release => [RosterBrand.InRange(release.Paint).Identity], paint => [RosterBrand.InRange(paint).Identity]);
     }
 

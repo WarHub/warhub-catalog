@@ -78,6 +78,9 @@ public sealed record PrintedPaint
     public string? Code { get; init; }
     public required string Name { get; init; }
     public string? NameJa { get; init; }
+    /// <summary>As a price list prints it. One with a wrong check digit counts for nothing.</summary>
+    public string? Barcode { get; init; }
+    public string? NameZh { get; init; }
     public int? VolumeMl { get; init; }
     public Container? Container { get; init; }
     public string? Type { get; init; }
@@ -87,4 +90,6 @@ public sealed record PrintedPaint
     public string? Previous { get; init; }
     /// <summary>The page of the maker's shop, where its name is another.</summary>
     public string? Page { get; init; }
+    /// <summary>The maker's picture of it, where only the Internet Archive still has one.</summary>
+    public string? ImageUrl { get; init; }
 }

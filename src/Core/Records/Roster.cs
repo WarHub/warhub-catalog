@@ -22,7 +22,7 @@ public sealed record Release
     public required StatusBasis StatusBasis { get; init; }
     public DateOnly? StatusDate { get; init; }
     public DateOnly? Introduced { get; init; }
-    public required string ProductCode { get; init; }
+    public string? ProductCode { get; init; }
     public string? Ean { get; init; }
     public IReadOnlyList<string> AdditionalEans { get; init; } = [];
     /// <summary>The barcodes that only shops state.</summary>

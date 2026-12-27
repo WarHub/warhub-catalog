@@ -8,6 +8,8 @@ public class CodesTests
     [InlineData("4006381333932", "4006381333932", null)] // wrong check digit
     [InlineData("036000291452", "0036000291452", "0036000291452")]
     [InlineData("96385074", "96385074", "96385074")]
+    [InlineData("0000096385074", "96385074", "96385074")]
+    [InlineData("000096385074", "96385074", "96385074")]
     [InlineData("04006381333931", "4006381333931", "4006381333931")]
     [InlineData("14006381333938", null, null)] // a case
     [InlineData("9771234567898", "9771234567898", null)] // a magazine

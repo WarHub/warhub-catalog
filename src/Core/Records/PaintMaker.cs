@@ -5,7 +5,7 @@ using System.Text.RegularExpressions;
 namespace WarHub.Catalog.Core;
 
 /// <summary><c>paints/makers/&lt;brand&gt;.yaml</c>: what people know of a paint brand and no source states.</summary>
-public sealed partial record PaintMaker
+public sealed partial record PaintMaker : IJsonOnDeserialized
 {
     public required string Name { get; init; }
     /// <summary>The manufacturer whose products hold the barcodes of this brand.</summary>
@@ -23,6 +23,11 @@ public sealed partial record PaintMaker
     /// counts before one that others state, because the maker's own rule says what is on the bottle and a shop may be wrong.
     /// </summary>
     public string? BarcodeBlock { get; init; }
+    /// <summary>
+    /// A pattern for the whole codes of which a shop has confirmed that rule. A barcode is never taken back, so a paint with
+    /// another code has one only when somebody states it. Left out: every code.
+    /// </summary>
+    public string? BarcodeCodes { get; init; }
     /// <summary>The finish of a paint when its range and name say nothing. Left out for a brand whose ranges mix finishes.</summary>
     public string? Finish { get; init; }
     /// <summary>By the name of the set, without a closing "(discontinued)".</summary>
@@ -31,15 +36,21 @@ public sealed partial record PaintMaker
     public IReadOnlyList<PaintHint> Names { get; init; } = [];
     public PaintMakerHarvest Harvest { get; init; } = new();
 
-    /// <summary>The barcode of the paint with this code, where the maker makes them of its codes: 9001 is 09001 in it, and of 71.001 and AMIG0001 only the digits count.</summary>
+    /// <summary>The barcode of the paint with this code, where the maker makes them of its codes: 9001 is 09001 in it, and of 71.001 and AMIG0001 only the digits count.
+    /// Behind a dash (ATOM-20000) the number must have all five: IONIC-0050 is another paint than AMIG0050.</summary>
     public string? BarcodeOf(string? code)
     {
         if (BarcodeBlock is null || NumberIn().Match(code ?? "") is not { Success: true } number) return null;
-        var body = BarcodeBlock + (number.Groups[1].Value + number.Groups[2].Value).PadLeft(5, '0');
+        var body = BarcodeBlock + (number.Groups[1].Value + number.Groups[2].Value + number.Groups[3].Value).PadLeft(5, '0');
         return body + Barcode.CheckDigit(body);
     }
 
-    [GeneratedRegex(@"^[A-Z]*([0-9]{2})\.?([0-9]{2,3})\z", RegexOptions.CultureInvariant)] private static partial Regex NumberIn();
+    /// <summary>The barcode of a paint for which nobody states one.</summary>
+    public string? UnstatedBarcodeOf(string? code) => BarcodeCodes is null || (code is not null && DataPattern.Whole(BarcodeCodes).IsMatch(code)) ? BarcodeOf(code) : null;
+
+    void IJsonOnDeserialized.OnDeserialized() => DataPattern.Check(BarcodeCodes);
+
+    [GeneratedRegex(@"^[A-Z]*(?:([0-9]{2})\.?([0-9]{2,3})|-([0-9]{5}))\z", RegexOptions.CultureInvariant)] private static partial Regex NumberIn();
 }
 
 public sealed record FormerBrand(DateOnly RenamedOn, string SucceededBy);

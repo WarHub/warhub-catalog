@@ -13,6 +13,8 @@ public sealed record PaintMakerHarvest
     public bool IsOnlySource { get; init; }
     /// <summary>The ranges of which that is true, where it is not true of the whole brand.</summary>
     public IReadOnlyList<string> OnlySourceOf { get; init; } = [];
+    /// <summary>The maker's own shop, when a pattern is all it takes to read its titles.</summary>
+    public MakerShop? Shop { get; init; }
     /// <summary>The ranges a row of a shop can belong to. The first that fits counts.</summary>
     public IReadOnlyList<ShopRange> Ranges { get; init; } = [];
     /// <summary>By code, what we know better than the page of a paint.</summary>
@@ -28,12 +30,43 @@ public sealed record PaintMakerHarvest
     public BarcodeRule? Barcodes { get; init; }
 }
 
+/// <summary>
+/// How the titles of a maker's shop are read. The number of the shop is the maker's code, unless the title says it or the
+/// source has <see cref="Source.SkuIsListingId"/>.
+/// </summary>
+public sealed record MakerShop : IJsonOnDeserialized
+{
+    public required string Source { get; init; }
+    /// <summary>
+    /// A pattern for the whole title of a paint, in capitals or not. Its group <c>name</c> is the name, <c>code</c> the code,
+    /// <c>range</c> counts as a shelf, and where <c>ended</c> fits, the maker says that it makes the paint no more. A title that
+    /// does not fit is no paint. Left out: the title is the name.
+    /// </summary>
+    public string? Titles { get; init; }
+    /// <summary>The titles are written in capitals, and the names are not.</summary>
+    public bool Capitals { get; init; }
+    /// <summary>A pattern for something in the file name of the picture, where only that tells the code: its group <c>code</c>.</summary>
+    public string? Pictures { get; init; }
+    /// <summary>What the maker prints before the code that the picture tells.</summary>
+    public string CodeBegins { get; init; } = "";
+    /// <summary>By what the shop says of the finish, in the hint <c>finish</c>, our word for it.</summary>
+    public IReadOnlyDictionary<string, string> Finishes { get; init; } = ReadOnlyDictionary<string, string>.Empty;
+
+    void IJsonOnDeserialized.OnDeserialized()
+    {
+        DataPattern.Check(Titles);
+        DataPattern.Check(Pictures);
+    }
+}
+
 /// <summary>A range, by the signs that a row of it carries: all that are given must fit. Without any it takes every row.</summary>
 public sealed record ShopRange : IJsonOnDeserialized
 {
     public required string Set { get; init; }
     /// <summary>One of these is among the shelves that the row stands on.</summary>
     public IReadOnlyList<string> Shelves { get; init; } = [];
+    /// <summary>All of these are among the tags of the row.</summary>
+    public IReadOnlyList<string> Tags { get; init; } = [];
     /// <summary>A pattern for the whole code.</summary>
     public string? Codes { get; init; }
     /// <summary>A pattern that the title has somewhere, in capitals or not.</summary>
@@ -48,6 +81,8 @@ public sealed record ShopRange : IJsonOnDeserialized
     public bool Picture { get; init; } = true;
     /// <summary>By the name in small letters that a shop prints, the name of the paint.</summary>
     public IReadOnlyDictionary<string, string> Names { get; init; } = ReadOnlyDictionary<string, string>.Empty;
+    /// <summary>How a name that is not among <see cref="Names"/> is written where the shop leaves the range out of it: <c>Metallic {name}</c>.</summary>
+    public string NamedAs { get; init; } = "{name}";
 
     void IJsonOnDeserialized.OnDeserialized()
     {

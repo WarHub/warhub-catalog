@@ -14,6 +14,8 @@ internal sealed class SmallRoster
     /// <summary>The pages of Games Workshop's shop.</summary>
     public Observation[] Shop { get; init; } = [];
     public Observation[] FormerShop { get; init; } = [];
+    /// <summary>What a person read of the old pots.</summary>
+    public PrintedRange[] OldPots { get; init; } = [];
     public Observation[] OtherShops { get; init; } = [];
     public StoreItem[] Shelf { get; init; } = [];
     public Dictionary<string, IReadOnlyList<string>> RejectEans { get; init; } = new(StringComparer.Ordinal);
@@ -25,6 +27,7 @@ internal sealed class SmallRoster
         Register = Register,
         RejectEans = RejectEans,
         Makers = new Dictionary<string, PaintMaker>(StringComparer.Ordinal) { ["citadel-colour"] = new() { Name = "Citadel Colour", Maker = "games-workshop" }, ["warhammer-colour"] = new() { Name = "Warhammer Colour", Maker = "games-workshop" } },
+        OldPots = new() { Source = "former-shops", Lists = [], Ranges = OldPots },
         Shelf = new() { Stores = new Dictionary<string, StoreSnapshot>(StringComparer.Ordinal), Items = Shelf },
     });
 
@@ -70,6 +73,10 @@ internal sealed class SmallRoster
     /// <summary>A page of the shop that Games Workshop had before.</summary>
     public static Observation FormerPage(string code, string name, string[]? shelves = null, int? ml = null, string url = "https://a/pot") =>
         Seen($"arc-gw-webstore:{name} {code} {url}", name, code, null, new() { ["shelves"] = shelves, ["volumeMl"] = ml }) with { Url = url };
+
+    /// <summary>A range that a person read, with a code and a name for each pot.</summary>
+    public static PrintedRange Read(string set, int? ml, params (string? Code, string Name)[] pots) =>
+        new() { Set = set, VolumeMl = ml, Paints = [.. pots.Select(pot => new PrintedPaint { Code = pot.Code, Name = pot.Name })] };
 
     /// <summary>A row of another shop.</summary>
     public static Observation Sold(string shop, string name, string? ean, string? sku = null) => Seen($"{shop}:{name}", name, sku, ean, new());

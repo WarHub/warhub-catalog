@@ -9,6 +9,7 @@ public class JsonLdTests
     [InlineData("""[{"@type":"Shop","name":"s"},{"@type":["Thing","Product"],"name":"a"}]""", "a")]
     [InlineData("""{"@graph":[{"@type":"Product","name":"a"},{"@type":"Product","name":"b"}]}""", "a b")]
     [InlineData("{\"@type\":\"Product\",\"name\":\"a\nb\tc\"}", "a b c")] // shops print line breaks into a text
+    [InlineData("""{"@type":"Product","name":"a"}; """, "a")] // and end the block as a statement
     [InlineData("""{"@type":"Product",,}""", "")]
     public void A_block_is_a_node_or_a_list_or_a_graph(string block, string names) =>
         Assert.Equal(names, string.Join(' ', JsonLd.Products(Page("not json", block)).Select(product => JsonLd.Text(product, "name"))));

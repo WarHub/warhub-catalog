@@ -123,7 +123,7 @@ internal static class ListedBrand
         var range = Kinds.RangeOf(brand.Maker, paint);
         // A paint that is only sold in a box has no barcode, and one that got another label left its number to that.
         var hasOwn = paint.SoldSeparately != false && draft.Decision?.SupersededBy is null;
-        var ean = (hasOwn ? brand.Maker.BarcodeOf(paint.ProductCode) : null) ?? paint.Ean ?? entry?.Ean;
+        var ean = (hasOwn ? brand.Maker.UnstatedBarcodeOf(paint.ProductCode) : null) ?? paint.Ean ?? entry?.Ean;
         // The maker's page says what is in the pot, then the list, then the range.
         var contents = new NetContents(entry?.VolumeMl, entry?.WeightG, entry?.Container)
             .Over(NetContents.Of(paint.Details).Over(new(range?.VolumeMl, null, range?.Container)));

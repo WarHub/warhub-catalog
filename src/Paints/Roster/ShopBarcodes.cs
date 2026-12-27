@@ -113,6 +113,8 @@ internal static partial class ShopBarcodes
         }
         if (Sizes.PotsMl(title) is { Count: > 0 } sizes) fits = [.. fits.Where(pot => pot.SizeMl is { } size && sizes.Contains(size))];
         if (fits.Count > 1 && PaintSets.Labelled(title) is { } set) fits = [.. fits.Where(pot => pot.Set == set)];
+        // The short code is the trade files', so where the title leaves two pots, it means the one that they have.
+        if (fits.Count > 1 && fits.Any(pot => pot.Codes.Count > 0)) fits = [.. fits.Where(pot => pot.Codes.Count > 0)];
         return fits is [var one] ? one : $"{fits.Count} releases have this name, size, set and age";
     }
 

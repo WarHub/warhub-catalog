@@ -101,15 +101,38 @@ public class ListingsTests
         {
             Rows =
             [
-                Row("paints:1", "Red &amp; Blue Set", "IW-001"), Row("paints:2", "Green Set", ean: Ean(2)), Row("paints:3", "Black Set", "3", NoBarcode), Row("paints:4", "White Set", "4"), Row("paints:5", "Red", "IW-005"),
+                Row("paints:1", "12 - Red &amp; Blue Set", "IW-001"), Row("paints:2", "Green Set", ean: Ean(2)), Row("paints:3", "Black Set", "3", NoBarcode), Row("paints:4", "White Set", "4"), Row("paints:5", "Red", "IW-005"),
                 Row("maker:1", "Knight", "IW-009"),
             ],
             Matches = "reassignCodes: {'paints:4': IW-004}",
         };
-        small.Sources["paints"] = small.Sources["paints"] with { CrossoverToProducts = Yaml.Parse<CrossoverRule>("{reason: sets, category: paint-set, anyOf: [{nameMatches: Set, role: colour}]}", "rule") };
+        small.Sources["paints"] = small.Sources["paints"] with { CrossoverToProducts = Yaml.Parse<CrossoverRule>("{reason: sets, category: paint-set, anyOf: [{nameMatches: Set, role: colour}]}", "rule"), TitleAdds = ["^[0-9]+ - "] };
         Assert.Equal(["iron/IW-001: paints:1", "iron/IW-004: paints:4", "iron/IW-009: maker:1", "iron/green-set: paints:2"], small.Groups);
         Assert.Equal(("Red & Blue Set", "paint-set", Role.Colour, Basis.Stated), (small["iron/IW-001"].Name, small["iron/IW-001"].Category, small["iron/IW-001"].Role, small["iron/IW-001"].RoleBasis));
         Assert.Equal(["{'type':'paint-set-without-identity','source':'paints','key':'paints:3','sku':'3','name':'Black Set'}"], small.Remarks);
+    }
+
+    [Fact]
+    public void A_paint_shop_that_numbers_only_some_sets_may_name_the_others()
+    {
+        var small = new Small { Rows = [Row("paints:1", "Red Set", "IW-001"), Row("paints:2", "Black Set"), Row("maker:1", "Knight", "IW-009")] };
+        small.Sources["paints"] = small.Sources["paints"] with { CrossoverToProducts = Yaml.Parse<CrossoverRule>("{reason: sets, category: paint-set, withoutCode: true, anyOf: [{nameMatches: Set}]}", "rule") };
+        Assert.Equal(["iron/IW-001: paints:1", "iron/IW-009: maker:1", "iron/black-set: paints:2"], small.Groups);
+        Assert.Empty(small.Remarks);
+    }
+
+    [Fact]
+    public void A_paint_shop_that_numbers_no_box_has_them_by_name()
+    {
+        var small = new Small { Rows = [Row("paints:1", "Red Set (with brush)"), Row("paints:2", "IW-002 - Blue Set"), Row("paints:3", "Red"), Row("maker:1", "Knight", "IW-009")] };
+        small.Sources["paints"] = small.Sources["paints"] with
+        {
+            CodeFromTitle = "^(IW-[0-9]{3}) - ", TitleAdds = ["^IW-[0-9]{3} - ", @"\s+\(with brush\)"],
+            CrossoverToProducts = Yaml.Parse<CrossoverRule>("{reason: sets, category: paint-set, withoutCode: true, anyOf: [{nameMatches: Set}]}", "rule"),
+        };
+        Assert.Equal(["iron/IW-002: paints:2", "iron/IW-009: maker:1", "iron/red-set: paints:1"], small.Groups);
+        Assert.Equal(("Blue Set", "Red Set"), (small["iron/IW-002"].Name, small["iron/red-set"].Name));
+        Assert.Empty(small.Remarks);
     }
 
     [Fact]

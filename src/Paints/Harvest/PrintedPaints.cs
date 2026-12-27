@@ -14,6 +14,7 @@ internal static class PrintedPaints
                 Name = paint.Name,
                 Set = range.Set,
                 ProductCode = paint.Code,
+                Ean = Barcode.Canonical(paint.Barcode),
                 Status = range.Status,
                 SourceUrl = range.Url ?? PageOf(brand.List!),
                 Source = brand.List!.Source,
@@ -23,6 +24,7 @@ internal static class PrintedPaints
                 Finish = paint.Finish,
                 Metallic = paint.Metallic,
                 SoldSeparately = range.SoldSeparately,
+                ImageUrl = paint.ImageUrl,
             }, range.Set)];
 
     /// <summary>Where a reader finds the list: the list itself, or the page that shows it when it is a picture.</summary>

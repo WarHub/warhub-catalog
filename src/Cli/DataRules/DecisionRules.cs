@@ -58,7 +58,7 @@ public static class DecisionRules
         }
         var ranges = data.Brands.SelectMany(brand => brand.Paints).Select(paint => paint.Details.Set).ToHashSet(StringComparer.Ordinal);
         foreach (var (maker, orders) in data.SetRefs.Ranges)
-            foreach (var range in orders.SelectMany(order => order.Order).Distinct(StringComparer.Ordinal).Where(range => !ranges.Contains(range)))
+            foreach (var range in orders.SelectMany(order => order.Order.Concat(order.PotsMl.Keys)).Distinct(StringComparer.Ordinal).Where(range => !ranges.Contains(range)))
                 yield return new(File, null, $"ranges: {maker}: no paint is in the range '{range}'");
     }
 }

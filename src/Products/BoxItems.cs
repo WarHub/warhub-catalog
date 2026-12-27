@@ -15,7 +15,7 @@ internal static partial class BoxItems
         if (rows.Hint("contentSkus").Texts is { Count: > 0 } codes) return ([.. codes.Select(code => new BoxItem { Code = code })], ContentsFrom.Stated);
         if (InProse(description ?? "") is { Count: > 0 } listed) return (listed, ContentsFrom.Description);
         if (InLines(rows.Hint("contentLines").Texts) is { Count: > 0 } lines) return (lines, ContentsFrom.Description);
-        if (rows.Hint("contentNames").Texts is { Count: > 1 } names) return ([.. names.Select(item => new BoxItem { Name = Pigments().Replace(item, "") })], ContentsFrom.Description);
+        if (rows.Hint("contentNames").Texts is { Count: > 1 } names) return ([.. names.Select(Named)], ContentsFrom.Description);
         if (rows.Hint("contentCodes").Texts is { Count: > 0 } found) return ([.. found.Select(code => new BoxItem { Code = code })], ContentsFrom.Description);
         // A case of one paint has the number of the single pot, without its ending.
         if (sku is not null && Case().IsMatch(sku.Trim()) && PackOf().IsMatch(name)) return ([new BoxItem { Code = $"{sku.Trim()}-S" }], ContentsFrom.Sku);
@@ -32,9 +32,9 @@ internal static partial class BoxItems
         var blocks = LanguageBlock().Matches(description);
         var english = blocks.Count > 1 ? description[..blocks[1].Index] : description;
         var lines = LineEnd().Replace(ListItem().Replace(english, "\n- "), "\n").Split('\n').Select(line => Html.Decode(Tag().Replace(line, "")).Trim());
-        // What a box does not hold is listed in the same way, below such a line.
+        // What a box does not hold is listed in the same way, below such a line. "Box not included" is no such line.
         var items = lines.TakeWhile(line => !NotInTheBox().IsMatch(line)).Select(line => AkItem().Match(line)).Where(item => item.Success)
-            .Select(item => new BoxItem { Code = item.Groups["code"].Value, Name = item.Groups["name"].Value.Trim(), Quantity = Count(item.Groups["count"]) }).ToList();
+            .Select(item => new BoxItem { Code = item.Groups["code"].Value, Name = item.Groups["name"].Success ? item.Groups["name"].Value.Trim() : null, Quantity = Count(item.Groups["count"]) }).ToList();
         return items.DistinctBy(item => item.Code, StringComparer.Ordinal).Count() > 1 ? items : [];
     }
 
@@ -63,6 +63,13 @@ internal static partial class BoxItems
         return name.Length > 0 && (item.Code is not null || item.Quantity > 0) ? item : null;
     }
 
+    private static BoxItem Named(string printed)
+    {
+        var line = printed.StartsWith("- ", StringComparison.Ordinal) ? printed[2..] : printed;
+        var count = CountFirst().Match(line);
+        return new() { Name = Pigments().Replace(line[count.Length..], ""), Quantity = Count(count.Groups[1]) };
+    }
+
     private static int? Count(Group digits) => digits.Success ? int.Parse(digits.Value, CultureInfo.InvariantCulture) : null;
 
     private const RegexOptions AnyCase = RegexOptions.CultureInvariant | RegexOptions.IgnoreCase;
@@ -71,8 +78,8 @@ internal static partial class BoxItems
     [GeneratedRegex(@"<li\b[^>]*>", AnyCase)] private static partial Regex ListItem();
     [GeneratedRegex(@"</(?:li|p|ul|ol|div|h[1-6])\s*>|<br\s*/?>", AnyCase)] private static partial Regex LineEnd();
     [GeneratedRegex("<[^>]+>", RegexOptions.CultureInvariant)] private static partial Regex Tag();
-    [GeneratedRegex(@"not\s+included|no\s+incluid|optional\s+material", AnyCase)] private static partial Regex NotInTheBox();
-    [GeneratedRegex(@"^[-*•]\s*(?:(?<count>[0-9]+)\s*[xX×]\s*)?(?<code>AK[0-9]{3,6})(?:\s*[,;:\-–—]\s*|\s+)(?<name>\S.*)\z", RegexOptions.CultureInvariant)] private static partial Regex AkItem();
+    [GeneratedRegex(@"(?<!\bbox\s+)not\s+included|no\s+incluid|optional\s+material", AnyCase)] private static partial Regex NotInTheBox();
+    [GeneratedRegex(@"^[-*•]\s*(?:(?<count>[0-9]+)\s*[xX×]\s*)?(?<code>(?:AK(?:ABT|AD|G|MQ?)?|ABT(?:PF?)?|RCM?)[0-9]{2,6})(?:(?:\s*[,;:\-–—]\s*|\s+)(?<name>\S.*))?\z", RegexOptions.CultureInvariant)] private static partial Regex AkItem();
 
     // "Contains 6x 17ml", "8 x 18 ml/0.6 fl oz", "Ref. 26.235": how many of what size, or the number of the box itself.
     [GeneratedRegex(@"[0-9]\s?[xX×]\s?[0-9]+\s?ml|^ref\.?\s*[0-9.]+\z", AnyCase)] private static partial Regex AboutTheBox();

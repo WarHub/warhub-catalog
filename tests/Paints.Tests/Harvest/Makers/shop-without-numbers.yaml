@@ -1,0 +1,23 @@
+# A shop that gives its paints no number: they are found by their name in their range. It leaves the range out of
+# the names, and we do not.
+harvest:
+  shop: {source: mfr-acme, titles: '.+: (?<name>.+)', capitals: true}
+  ranges:
+  - {set: Metals, shelves: [METALLIC paints], namedAs: 'Metallic {name}', names: {sand: Metallic Beige}}
+  - {set: Colours, shelves: [paints]}
+rows:
+  mfr-acme:
+  - {name: 'METALLIC paints: red-gold', url: 'https://shop/1', hints: {line: METALLIC paints}}
+  - {name: 'METALLIC paints: tin', url: 'https://shop/2', hints: {line: METALLIC paints}}
+  - {name: 'METALLIC paints: sand', url: 'https://shop/3', hints: {line: METALLIC paints}}
+  - {name: 'paints: tin', url: 'https://shop/4', hints: {line: paints}}
+archive:
+- {name: Metallic Red Gold, set: Metals}
+- {name: Metallic Tin, set: Colours}
+expected:
+  enrich:
+    Metallic Red Gold|Metals: {sourceUrl: 'https://shop/1', source: mfr-acme}
+  additions:
+  - {name: Tin, set: Colours, sourceUrl: 'https://shop/4', source: mfr-acme}
+  - {name: Metallic Beige, set: Metals, sourceUrl: 'https://shop/3', source: mfr-acme}
+  - {name: Metallic Tin, set: Metals, sourceUrl: 'https://shop/2', source: mfr-acme}
