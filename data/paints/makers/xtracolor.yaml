@@ -1,0 +1,10 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+name: Xtracolor
+maker: hannants
+ranges:
+  Xtracolor: {type: Standard, volumeMl: 14, container: tin}
+names:
+# "Use with base colour to give pearlescent finish."
+- {type: Transparent, role: colour, name: '^Mica [12]$'}
+harvest:
+  isOnlySource: true
