@@ -1,0 +1,114 @@
+# Paints that Tamiya has withdrawn, from the catalogue on its Japanese site as the Internet Archive kept it. The names there
+# are English words written in Japanese letters.
+#
+# The page of 2004 shows two polycarbonate paints that the one of 2005 lacks, PC-3 and PC-7. An item number of that range is
+# 82000 and the number of the paint, as the thirteen of 2005 show. PC-10, PC-13, PC-15, PC-16 and PC-18 to PC-20 are on
+# neither page.
+#
+# The pages draw each paint as a hexagon of one flat colour (img/<item number>.gif beside the page), and the paint has that
+# colour here. Those of PC-3 and PC-7 are not in the archive.
+#
+# Read by `warhub paints`. All other paints are read from the maker's shop (the source mfr-tamiya).
+tamiya:
+  source: tamiya-catalogue
+  lists:
+    - title: Tamiya Color for polycarbonate, 2004
+      url: https://web.archive.org/web/20040409012631/http://www.tamiya.com:80/japan/products/list/pc.htm
+      read: '2026-12-27'
+    - title: Tamiya Color for polycarbonate, 2005
+      url: https://web.archive.org/web/20051125064801/http://tamiya.com:80/japan/products/list/polycarbonate_paint/kit82001.htm
+      read: '2026-12-27'
+  ranges:
+    # "For brushing and for airbrushing."
+    - set: Polycarbonate Paint
+      status: discontinued
+      paints:
+        82001: {name: White, number: PC-1, hex: '#FFFFFF'}
+        82002: {name: Red, number: PC-2, hex: '#FF0000'}
+        82003: {name: Light blue, number: PC-3}
+        82004: {name: Blue, number: PC-4, hex: '#0C2C84'}
+        82005: {name: Black, number: PC-5, hex: '#333333'}
+        82006: {name: Yellow, number: PC-6, hex: '#FFE600'}
+        82007: {name: Orange, number: PC-7}
+        82008: {name: Light green, number: PC-8, hex: '#66B821'}
+        82009: {name: Green, number: PC-9, hex: '#183512'}
+        82011: {name: Pink, number: PC-11, hex: '#F781BF'}
+        82012: {name: Silver, number: PC-12, hex: '#C2C8CA', metallic: true}
+        82014: {name: Copper, number: PC-14, hex: '#CC5102', metallic: true}
+        82017: {name: Metallic green, number: PC-17, hex: '#1A862D', metallic: true}
+        82021: {name: Park green, number: PC-21, hex: '#1A9431'}
+        82026: {name: Engine coating agent, number: PC-26, type: Varnish}
+    # "Paint for polycarbonate with the touch of a marker."
+    - set: Polycarbonate Markers
+      url: https://web.archive.org/web/20051123204209/http://www.tamiya.com:80/japan/products/list/polycarbonate_marker/kit88001.htm
+      status: discontinued
+      paints:
+        88001: {name: White, number: PM-1, hex: '#FFFFFF'}
+        88012: {name: Silver, number: PM-12, hex: '#C2C8CA', metallic: true}
+    # The shop still has the other six: X-1, X-2, X-7, X-11, X-12 and XF-1.
+    - set: Paint Markers
+      url: https://web.archive.org/web/20051123200609/http://www.tamiya.com:80/japan/products/list/paintmarker_gloss/kit89001.htm
+      status: discontinued
+      paints:
+        89003: {name: Royal blue, number: X-3, hex: '#1D2D53'}
+        89005: {name: Green, number: X-5, hex: '#00441B'}
+        89006: {name: Orange, number: X-6, hex: '#FF7F00'}
+        89008: {name: Lemon yellow, number: X-8, hex: '#FFE600'}
+    - set: Paint Markers
+      url: https://web.archive.org/web/20051123195534/http://www.tamiya.com:80/japan/products/list/paintmarker_flat/kit89301.htm
+      status: discontinued
+      paints:
+        89315: {name: Flat flesh, number: XF-15, hex: '#FDCDA1'}
+        89356: {name: Metallic grey, number: XF-56, hex: '#5C6264', metallic: true}
+    - set: Mini 4WD Markers
+      url: https://web.archive.org/web/20051123192917/http://www.tamiya.com:80/japan/products/list/mini4wd_marker/kit89201.htm
+      status: discontinued
+      paints:
+        89201: {name: White, number: MP-1, hex: '#E6E6E6'}
+        89202: {name: Red, number: MP-2, hex: '#FF0000'}
+        89203: {name: Blue, number: MP-3, hex: '#075393'}
+        89204: {name: Black, number: MP-4, hex: '#000000'}
+        89205: {name: Yellow, number: MP-5, hex: '#FFCC00'}
+        89206: {name: Green, number: MP-6, hex: '#008837'}
+        89207: {name: Silver, number: MP-7, hex: '#787878', metallic: true}
+        89208: {name: Gold, number: MP-8, hex: '#7A5E2B', metallic: true}
+        89209: {name: Fluorescent red, number: MP-9, hex: '#FE1B0E'}
+        89210: {name: Fluorescent orange, number: MP-10, hex: '#FE6612'}
+        89211: {name: Fluorescent yellow, number: MP-11, hex: '#FFF200'}
+        89212: {name: Fluorescent pink, number: MP-12, hex: '#F33699'}
+    # For the bodies of the Mini 4WD PRO, which are polycarbonate.
+    - set: Mini 4WD PRO Markers
+      url: https://web.archive.org/web/20060221181445/http://www.tamiya.com:80/japan/products/list/mini4pro_marker/kit89101.htm
+      status: discontinued
+      paints:
+        89101: {name: Black, number: TP-1, hex: '#221816'}
+        89102: {name: Red, number: TP-2, hex: '#E40011'}
+        89103: {name: Blue, number: TP-3, hex: '#0069B5'}
+        89104: {name: Yellow, number: TP-4, hex: '#FEE101'}
+        89105: {name: Green, number: TP-5, hex: '#009043'}
+        89106: {name: Purple, number: TP-6, hex: '#6355A2'}
+    - set: Mini 4WD Spray
+      url: https://web.archive.org/web/20051123190751/http://www.tamiya.com:80/japan/products/list/mini4wd_spray/kit85301.htm
+      status: discontinued
+      paints:
+        85301: {name: Bright gold, number: MS-1, hex: '#E6AB02', metallic: true}
+        85302: {name: Bright silver, number: MS-2, hex: '#999999', metallic: true}
+        85303: {name: Bright red, number: MS-3, hex: '#FF0000'}
+        85304: {name: Mach blue, number: MS-4, hex: '#094891'}
+        85305: {name: Metallic gray, number: MS-5, hex: '#33332E', metallic: true}
+        85306: {name: Metallic purple, number: MS-6, hex: '#331C89', metallic: true}
+        85307: {name: Super white, number: MS-7, hex: '#FFFFFF'}
+        85308: {name: Fluorescent red, number: MS-8, hex: '#FF1A00'}
+        85309: {name: Fluorescent orange, number: MS-9, hex: '#FD5A22'}
+        85310: {name: Fluorescent yellow, number: MS-10, hex: '#FFF200'}
+        85311: {name: Fluorescent green, number: MS-11, hex: '#8CC919'}
+        85312: {name: Fluorescent pink, number: MS-12, hex: '#F21E8C'}
+    # A powder of resin, "for effects that are hard to get with a paint": snow, leaves, desert, mud.
+    - set: Scenic Spray
+      url: https://web.archive.org/web/20051107205756/http://www.tamiya.com:80/japan/products/list/scenic_spray/kit85501.htm
+      status: discontinued
+      paints:
+        85501: {name: Snow white, number: TD-1, hex: '#E6E6E6'}
+        85502: {name: Leaf green, number: TD-2, hex: '#45A828'}
+        85503: {name: Sand yellow, number: TD-3, hex: '#CFBB46'}
+        85504: {name: Dark gray, number: TD-4, hex: '#83969A'}
