@@ -996,9 +996,10 @@ products:
     categoryBasis: mapped
     packaging: single
     status: current
-    availability: out_of_stock
+    availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 25.0
+    priceEur: 31.45
     url: https://store.warlordgames.com/products/oathmark-battle-of-the-lost-age
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/BP1725OathmarkBattleoftheLostAge.jpg?v=1660840819
     description: |-
@@ -1009,6 +1010,7 @@ products:
       - legacy-catalog:warlord-games/bolt-action/general/oathmark-battle-of-the-lost-age
       - mfr-warlord-store:oathmark-battle-of-the-lost-age
       - ret-gamenerdz:/oathmark-rpg-battles-of-the-lost-age
+      - ret-radaddel:oathmark-battles-of-the-lost-age
   - id: osprey-games/9781472834591
     name: 'Frostgrave: Perilous Dark'
     manufacturer: osprey-games
@@ -1250,7 +1252,7 @@ products:
     productCode: '9781472837004'
     sku: OSPOAK003
     ean: '9781472837004'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     gameSystems:
       - oathmark
     gameSystemsBasis: code
@@ -1260,17 +1262,21 @@ products:
     category: book
     categoryBasis: code
     status: current
+    availability: out_of_stock
     firstSeen: '2026-12-25'
+    priceEur: 18.95
     url: https://www.gamenerdz.com/oathmark-rpg-oathbreakers
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/122878-oathmark-oathbreakers-op-oat03-1.webp?v=1781199572
     evidence:
       - ret-gamenerdz:/oathmark-rpg-oathbreakers
+      - ret-radaddel:oathmark-oathbreakers
   - id: osprey-games/9781472837042
     name: 'Oathmark: Battlesworn'
     manufacturer: osprey-games
     productCode: '9781472837042'
     sku: OSPOAK002
     ean: '9781472837042'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     gameSystems:
       - oathmark
     gameSystemsBasis: code
@@ -1280,10 +1286,14 @@ products:
     category: book
     categoryBasis: code
     status: current
+    availability: out_of_stock
     firstSeen: '2026-12-25'
+    priceEur: 18.95
     url: https://www.gamenerdz.com/oathmark-rpg-battlesworn
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/122879-oathmark-battlesworn-op-oat02-1.webp?v=1781199573
     evidence:
       - ret-gamenerdz:/oathmark-rpg-battlesworn
+      - ret-radaddel:oathmark-battlesworn
   - id: osprey-games/9781472837318
     name: 'Undaunted: North Africa'
     manufacturer: osprey-games
@@ -1924,7 +1934,7 @@ products:
     productCode: '9781472847690'
     sku: OSPOAK004
     ean: '9781472847690'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     gameSystems:
       - oathmark
     gameSystemsBasis: code
@@ -1934,10 +1944,14 @@ products:
     category: book
     categoryBasis: code
     status: current
+    availability: in_stock
     firstSeen: '2026-12-25'
+    priceEur: 18.95
     url: https://www.gamenerdz.com/oathmark-rpg-bane-of-kings
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/122877-oathmark-bane-of-kings-op-oat04-1.webp?v=1781199570
     evidence:
       - ret-gamenerdz:/oathmark-rpg-bane-of-kings
+      - ret-radaddel:oathmark-bane-of-kings
   - id: osprey-games/9781472847720
     name: 'Stargrave: The Last Prospector'
     manufacturer: osprey-games
@@ -4146,6 +4160,86 @@ products:
     imageUrl: https://www.northstarfigures.com/product-images/15871/lg/1.webp
     evidence:
       - mfr-northstar:15871
+  - id: osprey-games/dwarf-light-infantry
+    name: Dwarf Light Infantry
+    manufacturer: osprey-games
+    ean: '9781472897503'
+    eanConfidence: provisional
+    gameSystemsBasis: unknown
+    settingsBasis: unknown
+    categoryBasis: unknown
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-27'
+    priceEur: 30.0
+    url: https://radaddel.de/products/dwarf-light-infantry
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/128976-dwarf-light-infantry-oakp103-1.webp?v=1781212696
+    evidence:
+      - ret-radaddel:dwarf-light-infantry
+  - id: osprey-games/elf-cavalry
+    name: Elf Cavalry
+    manufacturer: osprey-games
+    ean: '9781472897732'
+    eanConfidence: provisional
+    gameSystemsBasis: unknown
+    settingsBasis: unknown
+    categoryBasis: unknown
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-27'
+    priceEur: 30.0
+    url: https://radaddel.de/products/elf-cavalry
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/128975-elf-cavalry-oakp303-1.webp?v=1781212693
+    evidence:
+      - ret-radaddel:elf-cavalry
+  - id: osprey-games/goblin-slaves
+    name: Goblin Slaves
+    manufacturer: osprey-games
+    ean: '9781472897510'
+    eanConfidence: provisional
+    gameSystemsBasis: unknown
+    settingsBasis: unknown
+    categoryBasis: unknown
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-27'
+    priceEur: 30.0
+    url: https://radaddel.de/products/goblin-slaves
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/128974-goblin-slaves-oakp203-1.webp?v=1781212691
+    evidence:
+      - ret-radaddel:goblin-slaves
+  - id: osprey-games/goblin-wolf-riders
+    name: Goblin Wolf Riders
+    manufacturer: osprey-games
+    ean: '9781472897459'
+    eanConfidence: provisional
+    gameSystemsBasis: unknown
+    settingsBasis: unknown
+    categoryBasis: unknown
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-27'
+    priceEur: 30.0
+    url: https://radaddel.de/products/goblin-wolf-riders
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/128973-goblin-wolf-riders-oakp202-1.webp?v=1781212689
+    evidence:
+      - ret-radaddel:goblin-wolf-riders
+  - id: osprey-games/human-light-infantry
+    name: Human Light Infantry
+    manufacturer: osprey-games
+    ean: '9781472897756'
+    eanConfidence: provisional
+    gameSystemsBasis: unknown
+    settingsBasis: unknown
+    categoryBasis: unknown
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-27'
+    priceEur: 30.0
+    url: https://radaddel.de/products/human-light-infantry
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/128972-human-light-infantry-oakp403-1.webp?v=1781212687
+    evidence:
+      - ret-radaddel:human-light-infantry
   - id: osprey-games/judge-dredd-helter-skelter
     name: 'Judge Dredd: Helter Skelter'
     manufacturer: osprey-games
@@ -4176,3 +4270,19 @@ products:
     url: https://www.gamenerdz.com/judge-dredd-helter-skelter-the-dark-judges-expansion
     evidence:
       - ret-gamenerdz:/judge-dredd-helter-skelter-the-dark-judges-expansion
+  - id: osprey-games/orc-infantry
+    name: Orc Infantry
+    manufacturer: osprey-games
+    ean: '9781472897527'
+    eanConfidence: provisional
+    gameSystemsBasis: unknown
+    settingsBasis: unknown
+    categoryBasis: unknown
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-27'
+    priceEur: 30.0
+    url: https://radaddel.de/products/orc-infantry
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/128977-orc-infantry-oakp204-1.webp?v=1781212697
+    evidence:
+      - ret-radaddel:orc-infantry

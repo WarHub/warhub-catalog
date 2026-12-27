@@ -1,4 +1,43 @@
 conflicts:
+  - type: sku-group-ean-conflict
+    source: ret-radaddel
+    sku: '131282'
+    keys:
+      - ret-radaddel:/lorien-elf-commanders-lotr-good
+      - ret-radaddel:lorien-elf-commanders-lotr-good
+    eans:
+      - '5011921245789'
+      - '5011921911820'
+  - type: cross-manufacturer-ean
+    ean: '5060917994705'
+    keys:
+      - legacy-catalog:warlord-games/bolt-action/british/british-bolt-action-dice-bag
+      - ret-tistaminis:british-bolt-action-dice-bag
+  - type: cross-manufacturer-ean
+    ean: '9781472897503'
+    keys:
+      - legacy-catalog:warlord-games/bolt-action/general/dwarf-light-infantry
+      - ret-radaddel:dwarf-light-infantry
+  - type: cross-manufacturer-ean
+    ean: '9781472897459'
+    keys:
+      - legacy-catalog:warlord-games/bolt-action/general/goblin-wolf-rider
+      - ret-radaddel:goblin-wolf-riders
+  - type: cross-manufacturer-ean
+    ean: '9781472897732'
+    keys:
+      - legacy-catalog:warlord-games/bolt-action/general/oathmark-elf-cavalry
+      - ret-radaddel:elf-cavalry
+  - type: cross-manufacturer-ean
+    ean: '9781472897510'
+    keys:
+      - legacy-catalog:warlord-games/bolt-action/general/oathmark-goblin-slaves
+      - ret-radaddel:goblin-slaves
+  - type: cross-manufacturer-ean
+    ean: '9781472897527'
+    keys:
+      - legacy-catalog:warlord-games/bolt-action/general/orc-infantry
+      - ret-radaddel:orc-infantry
   - type: multi-code-entity
     manufacturer: osprey-games
     codes:
@@ -44,3 +83,64 @@ conflicts:
       - mfr-northstar:19120
       - mfr-osprey:9781472869173
       - ret-gamenerdz:/stargrave-rpg-death-vector
+  - type: multi-code-entity
+    manufacturer: wargames-atlantic
+    codes:
+      - WAAPW002
+      - WAAPW003
+    keys:
+      - mfr-northstar:19869
+      - mfr-northstar:21043
+      - ret-tistaminis:wargames-atlantic-monstrous-mutations
+      - ret-tistaminis:wargames-atlantic-sorcerers-spoils
+  - type: ean-mismatch
+    entity: warlord-games/WGB-LSS-04
+    chosen: '0602008465203'
+    assertions:
+      - ean: '0602008465203'
+        sources:
+          - ret-tistaminis
+      - ean: '5060200846520'
+        sources:
+          - mfr-warlord-store
+  - type: ean-mismatch
+    entity: warlord-games/WGB-RI-05
+    chosen: '5060393701118'
+    assertions:
+      - ean: '5060393700760'
+        sources:
+          - mfr-warlord-store
+      - ean: '5060393701118'
+        sources:
+          - legacy-catalog
+          - ret-radaddel
+  - type: ean-shared
+    ean: '9781472897503'
+    entities:
+      - north-star-military-figures/OAKP103
+      - osprey-games/dwarf-light-infantry
+  - type: ean-shared
+    ean: '9781472897459'
+    entities:
+      - north-star-military-figures/OAKP202
+      - osprey-games/goblin-wolf-riders
+  - type: ean-shared
+    ean: '9781472897510'
+    entities:
+      - north-star-military-figures/OAKP203
+      - osprey-games/goblin-slaves
+  - type: ean-shared
+    ean: '9781472897527'
+    entities:
+      - north-star-military-figures/OAKP204
+      - osprey-games/orc-infantry
+  - type: ean-shared
+    ean: '9781472897732'
+    entities:
+      - north-star-military-figures/OAKP303
+      - osprey-games/elf-cavalry
+  - type: ean-shared
+    ean: '5060917994705'
+    entities:
+      - wargames-atlantic/british-bolt-action-dice-bag
+      - warlord-games/408901001
