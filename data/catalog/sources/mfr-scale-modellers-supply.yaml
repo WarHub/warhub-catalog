@@ -41,7 +41,7 @@ crossoverToProducts:
     - codeMatches: '^(BSET|DA)\d+$'
       category: hobby-auxiliary
       role: applicator
-    # A marker is filed as every maker's is: a product that is paint.
+    # A marker is a product that is paint, and a paint of its brand as well.
     - codeMatches: '^MRK\d+$'
       category: paint
       role: colour

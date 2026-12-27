@@ -17,6 +17,7 @@ ranges:
   Aircraft Spray: {type: Spray, volumeMl: 100, container: spray}
   Polycarbonate Spray: {type: Spray, volumeMl: 100, container: spray}
   Tamiya Spray: {type: Spray, volumeMl: 100, container: spray}
+  Paint Markers: {type: Marker, container: marker}
   Primer Spray: {type: Spray, role: primer, volumeMl: 10, container: jar}
   Diorama Texture Paint: {type: Technical, role: texture, volumeMl: 10, container: jar}
   Painting & Finishing: {type: Technical, volumeMl: 10, container: jar}
@@ -39,6 +40,7 @@ harvest:
   - {set: Tamiya Spray, shelves: [Spray], codes: 'TS-.*'}
   - {set: Aircraft Spray, shelves: [Aircraft], codes: 'AS-.*'}
   - {set: Polycarbonate Spray, shelves: [Polycarbonate], codes: 'PS-.*'}
+  - {set: Paint Markers, shelves: [Paint Markers], codes: '(?:X|XF)-.*'}
   - {set: Decoration Color, shelves: [Decoration], codes: '[DX]-.*'}
   words: [IJN, IJA, JGSDF, RAF, DAK, NATO, RLM, J.N., J.A., Luftwaffe, Kure, Sasebo, Maizuru, Yokosuka, Arsenal, Hawaii]
   paints: # titles that a rule does not read, and pages that no list of the shop has

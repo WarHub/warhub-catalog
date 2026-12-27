@@ -7,13 +7,10 @@ strategy: mr-hobby
 baseUrl: https://www.mr-hobby.com
 scope:
   manufacturer: Mr Hobby
-  # Paint/finish categories only (ids + display labels verified against the live category nav,
-  # 2026-07-24). Deliberately excludes the marker categories (5 GUNDAM MARKER / COLOR,
-  # 7 Mr. HOBBY MARKER) and the tools/materials trees (10-29) -- bottled/sprayed colour,
-  # thinner and finish products only, matching data/paints scope. Detail pages here are
-  # SERIES-level (one page covers e.g. all of Mr.COLOR C1~C189) or single products; the site
-  # publishes no per-colour pages, no JAN/EAN and no hex chips anywhere (live-probed
-  # 2026-07-24, EN+JA) -- `warhub paints` only reads from them which codes are the maker's own.
+  # Paint, finish and marker categories only (ids and labels as the site's menu has them, read 2026-07-24 and
+  # 2026-12-27). Left out are the tools and materials (10-29), and category 7, "Mr. HOBBY MARKER", whose page is
+  # empty. A page here is of a SERIES (one covers all of Mr.COLOR C1~C189) or of one product. The site has no page
+  # for each colour, no JAN/EAN and no colours, so `warhub paints` only reads from it which codes are the maker's.
   categories:
     - id: 1
       label: Mr. COLOR # 41 series/products across 3 pages (2026-07-24)
@@ -23,6 +20,8 @@ scope:
       label: ACRYSION # 11
     - id: 4
       label: WEATHERING / DECORATION # 15
+    - id: 5
+      label: GUNDAM MARKER / COLOR # the markers, their sets, and Gundam Color, which other categories have too
     - id: 6
       label: COLLABORATION PAINT # 9, mostly cross-listed with the base ranges
     - id: 8
@@ -51,10 +50,10 @@ contract:
 # Boxed sets are PRODUCTS, not paints: `warhub products` takes exactly the rows picked here. Only the rows
 # whose item code is one box: this source is SERIES-level, one row covers a whole range, and its `sku` is
 # the range STRING the site prints ("C1~C189", "CS581~584"), not a product identity. The boxes without a
-# row of their own (CS581-CS584, WY04) come from the printed catalogue, in seed-curated.
+# row of their own (CS581-CS584, WY04, XGMS100, XGMS200, CMS01) come from the printed lists, in seed-curated.
 crossoverToProducts:
   reason: >
-    Seven of the 134 rows are one boxed set each, by item code and by the maker's catalogue of 2025.
+    These rows are one boxed set each, by item code and by the maker's catalogue of 2025: jars, tubes and markers.
   category: paint-set
   anyOf:
-    - codeMatches: '^(CS551|HS30|NS30|WTS01|WY0[1-4])$'
+    - codeMatches: '^(CS551|HS30|NS30|WTS01|WY0[1-4]|GMS1[0-9]{2}|TMS0[12]|PSMS0[12])$'

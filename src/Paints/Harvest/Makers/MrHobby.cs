@@ -34,7 +34,7 @@ internal static partial class MrHobby
             var code = Canonical(brand.Rules.Codes.GetValueOrDefault(number, number));
             var entry = added.GetValueOrDefault(code);
             var paint = entry is null ? InArchive(brand, code, site.ContainsKey(code)) : null;
-            if (entry is null && paint is null) Refuse(site.ContainsKey(code) ? "manufacturer range not in catalog" : "store-only code (marker/tool/finish, or a range the catalog lacks)");
+            if (entry is null && paint is null) Refuse(site.ContainsKey(code) ? "manufacturer range not in catalog" : "store-only code (tool/finish, or a range the catalog lacks)");
             else if (Barcode.Canonical(item.Ean)?.StartsWith("4973028", StringComparison.Ordinal) != true) Refuse($"rejected barcode {item.Ean}");
             else if (paint is null) AddBarcode(entry!, item.Ean);
             else

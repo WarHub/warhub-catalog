@@ -73,11 +73,28 @@ ranges:
   Gundam Assemble Color Shade: {type: Wash, volumeMl: 10, container: jar}
   Mr Weathering Color: {type: Wash, volumeMl: 10, container: jar}
   Mr Weathering Color Filter Liquid: {type: Wash, volumeMl: 10, container: jar}
+  # No page gives the size of a marker.
+  Gundam Marker: {type: Marker, container: marker}
+  Gundam Marker EX: {type: Marker, container: marker}
+  Gundam Marker Panel Lining: {type: Marker, container: marker}
+  Gundam Marker Real Touch: {type: Marker, container: marker}
+  Mr Hobby Marker: {type: Marker, container: marker}
+  30 Minutes Missions Marker: {type: Marker, container: marker}
+  Plannosaurus Marker: {type: Marker, container: marker}
 names:
+- {role: varnish, range: Gundam Marker, name: '^Clear (Gloss|Matt)$'}
+- {role: cleaner, range: Gundam Marker, name: '^Erasure Marker\b'}
+- {role: medium, name: '^Shade Off Marker$'}
+# They run into the lines or are wiped off again, and let the paint under them show.
+- {isClear: true, range: Gundam Marker Panel Lining}
+- {isClear: true, range: Gundam Marker Real Touch}
+- {isClear: true, range: Plannosaurus Marker}
+- {isClear: true, range: Mr Hobby Marker, code: '^CM10[1-3]$'}
+- {isClear: true, range: 30 Minutes Missions Marker, code: '^TM12$'}
 - {role: varnish, name: '^(GGX|Super) Clear (III )?UV Cut\b|^Smooth Pearl Coat$'}
 - {role: medium, name: '^Gold Pearl Base$'}
 - {role: texture, range: Yakumo, name: ' Mud$'}
 - {role: pigment, range: Yakumo, name: '^(Europe Dust|Dry Earth|Light Dust|Earth & Grime)$'}
 - {isClear: true, name: '^smoke(\s+(gr[ae]y|blue))?$'}
 harvest:
-  codes: {NH06: NF06, GNZT104: T104, GNZT108: T108, GNZT117: T117}
+  codes: {GZN/GM01: GM01, GNZ/GM301: GM301, GNZ/GM302: GM302, NH06: NF06, GNZT104: T104, GNZT108: T108, GNZT117: T117}

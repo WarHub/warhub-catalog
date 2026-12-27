@@ -78,6 +78,7 @@ internal sealed class Small
             Oils: {type: Standard, typeIsFixed: true}
             Primers: {type: Primer, role: primer}
             Sprays: {type: Spray, finish: Satin}
+            Markers: {type: Marker, container: marker}
             Covers: {type: Base}
             Grounds: {type: Technical}
             Shifts: {type: Colorshift}

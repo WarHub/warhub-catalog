@@ -44,8 +44,14 @@ ranges:
   Wargame Liquid Pigments: {type: Technical, volumeMl: 35, container: jar}
   Wargame Wash: {type: Wash, volumeMl: 35, container: jar}
   Deep Shades: {type: Wash, volumeMl: 30, container: jar}
+  # Pens with a brush tip or a fine tip, filled with paint. AK gives a size for the first only.
+  Playmarkers: {type: Marker, volumeMl: 5, container: marker}
+  Quick Markers: {type: Marker, container: marker}
+  RC Markers: {type: Marker, container: marker}
+  Metallic Markers: {type: Marker, container: marker}
   Acrylic Wash: {type: Wash, volumeMl: 17, container: dropper}
 names:
+- {isClear: true, range: Quick Markers}
 - {role: varnish, range: Auxiliary Products, name: '\bvarnish\b|\bgauzy agent\b|^precision antishine$'}
 - {role: medium, range: Pastes & Textures, name: '^Natural Leaves & Plants Neutral Protection$'}
 - {role: primer, range: Spray, name: '\bprimer\b|^(Blue Berets|Cold Blood Turquoise|Cyborg Skin|Golden Armor|Green Flesh|Pretorian Yellow|Purple Heart|Space Robots Brown|Vampire Red)$'}
@@ -70,6 +76,10 @@ harvest:
   - {set: Color Punch (3rd Gen), codes: 'AK\d{3,5}', shelves: [COLOR PUNCH]}
   - {set: Acrylic Wash, codes: 'AK\d{3,5}', shelves: [acrylic-wash]}
   - {set: Xtreme Metal, codes: 'AK\d{3,5}', shelves: [xtreme-metal-paints]}
+  - {set: Playmarkers, codes: 'AKM\d{3}', shelves: [ak-playmarkers]}
+  - {set: Quick Markers, codes: 'AKMQ\d{3}', shelves: [quick-markers-en]}
+  - {set: RC Markers, codes: 'RCM\d{3}', shelves: [rc-markers]}
+  - {set: Metallic Markers, codes: 'AK13\d{2}', shelves: [metallic-markers]}
   - {set: Glow Precision Fluor, codes: 'AK121\d{2}', shelves: [glow-fluor]}
   - {set: Liquid Pigments, codes: 'AK140\d{2}', shelves: [liquid-pigments]}
   - {set: Wargame Liquid Pigments, codes: 'AK12\d{2}', shelves: [liquid-pigments]}
@@ -80,9 +90,9 @@ harvest:
     AK262: {name: Red Brown Filter (filter For Wood)}
     AKAD051: {container: bottle}
     AKAD052: {container: bottle}
-  words: [NCC]
+  words: [NCC, RAL, RLM, FS, RAF, US, IJN, IJA, XVIII]
   misspelt: {30ML: 30ml, 100ML: 100ml}
   barcodes:
     ofProducts: true
     begin: '843(?:5568|6535|6564)'
-    article: '(?:AKI-)?(AK(?!I-).+|ABT.+)'
+    article: '(?:AKI-)?(AK(?!I-).+|ABT.+|RCM.+)'

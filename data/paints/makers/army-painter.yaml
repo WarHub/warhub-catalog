@@ -17,6 +17,7 @@ ranges:
   Skin Tones Paint Set: {type: Standard, volumeMl: 18, container: dropper}
   Warpaints: {type: Standard, volumeMl: 18, container: dropper}
   Warpaints Fanatic: {type: Standard, volumeMl: 18, container: dropper}
+  Speedpaint Marker: {type: Marker, container: marker}
   Warpaints Historical: {type: Standard, volumeMl: 18, container: dropper}
   Warpaints Air: {type: Air, volumeMl: 18, container: dropper}
   Speedpaint Set: {type: Contrast, volumeMl: 18, container: dropper, hasMetallics: true}
@@ -33,12 +34,14 @@ ranges:
   Warpaints Tone: {type: Wash, volumeMl: 18, container: dropper}
   Warpaints Wash: {type: Wash, volumeMl: 18, container: dropper}
 names:
+- {isClear: true, range: Speedpaint Marker}
 - {type: Wash, range: John Blanche Masterclass, name: '^(Warm Skin Shade|Grimdark Shadow|Voodoo Shade|Pine Hollow Shade|Nightroot Shade|Grove Hollow Shade|Vineroot Shade)$'}
 - {type: Contrast, range: John Blanche Masterclass, name: '^(Bloodmoon Red|Turnbull Turquoise)$'}
 - {type: Technical, range: John Blanche Masterclass, name: '^Grim Rust$'}
 - {type: Wash, range: Warpaints Historical, name: '^(Black Tone|Brown Tone|Military Shade|Warm Skin Tone|Soft Tone)$'}
 - {type: Technical, range: Warpaints Historical, name: '^Rust$'}
 harvest:
+  barcodes: {ofProducts: true} # the shop sells most of the markers in its Mega Set only
   ranges: # the shelf is what the title says before the name
   - {set: Warpaints Fanatic, shelves: [warpaints fanatic, warpaints fanatic effects, warpaints fanatic metallic]}
   - {set: Warpaints Fanatic Wash, shelves: [warpaints fanatic wash]}

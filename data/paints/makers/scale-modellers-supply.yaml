@@ -17,6 +17,7 @@ ranges:
   Holoshift: {type: Colorshift, volumeMl: 30, container: bottle}
   Event Limited Edition: {type: Metallic, volumeMl: 30, container: bottle}
   HyperChrome: {type: Metallic, volumeMl: 30, container: bottle}
+  HyperChrome Marker: {type: Marker, container: marker}
   Effects: {type: Technical, volumeMl: 30, container: bottle}
   Wash: {type: Wash, volumeMl: 30, container: bottle}
   Primer: {type: Primer, role: primer, volumeMl: 50, container: bottle}
@@ -62,6 +63,7 @@ harvest:
   - {set: Holoshift, codes: 'HS\d+'}
   - {set: Event Limited Edition, codes: 'SMSLTD\d+'}
   - {set: HyperChrome, codes: 'CHM\d+'}
+  - {set: HyperChrome Marker, codes: 'MRK\d+'}
   - {set: Effects, codes: 'EFF\d+'}
   - {set: Wash, codes: 'PLW\d+'}
   - {set: Primer, codes: 'PLP\d+'}
@@ -69,6 +71,10 @@ harvest:
   paints:
     2KPARTB: {name: Ultra Clear Coat Part B (Hardener)} # as the set of both parts prints it
     EFF01: {name: Glow in the Dark}
+    MRK01: {name: Bright Silver 0.5 mm, set: HyperChrome Marker} # the same paint in a pen with a thin or a thick tip
+    MRK02: {name: Bright Gold 0.5 mm, set: HyperChrome Marker}
+    MRK03: {name: Bright Silver 3 mm, set: HyperChrome Marker}
+    MRK04: {name: Bright Gold 3 mm, set: HyperChrome Marker}
     PL90: {name: Dark Blue Grey (Modern Russian)} # as the others are written
     PRL23: {name: Mother of Pearl}
   words: [AN, BSC, CARC, HK, IJN, NZ, PN, PRU, RAAF, RAF, SAC, SCC, US, UV, VR, ZI, ZO]

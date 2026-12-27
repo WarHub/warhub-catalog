@@ -62,7 +62,7 @@ internal static partial class Kinds
 
     private static string TypeOf(Paint paint, PaintRange range, Role role, bool isMetallic, IReadOnlyList<PaintHint> hints)
     {
-        if (range.TypeIsFixed || range.Type == "Spray") return range.Type;
+        if (range.TypeIsFixed || range.Type is "Spray" or "Marker") return range.Type;
         if (role == Role.Primer) return "Primer";
         if (role == Role.Varnish) return "Varnish";
         if (role != Role.Colour || isMetallic) return range.Type;

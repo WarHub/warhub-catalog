@@ -51,7 +51,10 @@ internal static partial class CodeBarcodes
             }
             if (product.AdditionalEans.Prepend(product.Ean!).Where(ean => Barcode.Canonical(ean) is not null).ToList() is not [var first, .. var others]) return;
             var known = entry ?? brand.EntryOf(paint!);
-            known.Paint = known.Paint.Or(new() { Name = "", Set = "", SourceUrl = product.Url ?? "", Source = product.Id }) with { ProductCode = code, Ean = first, AdditionalEans = others, EanFrom = product.Id };
+            // The maker's own rules may have found one before. That one stays the first.
+            if (known.Paint.Ean is { } found) known.Paint = known.Paint with { AdditionalEans = [.. known.Paint.AdditionalEans.Union(others.Prepend(first), StringComparer.Ordinal).Where(ean => ean != found)] };
+            else
+                known.Paint = known.Paint.Or(new() { Name = "", Set = "", SourceUrl = product.Url ?? "", Source = product.Id }) with { ProductCode = code, Ean = first, AdditionalEans = others, EanFrom = product.Id };
         }
     }
 

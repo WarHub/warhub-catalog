@@ -1,4 +1,4 @@
-# Hand-made from the maker's own site: every paint of DSPIAE, read off the colour cards.
+# Hand-made from the maker's own site: every paint and paint marker of DSPIAE, read off the colour cards.
 #
 # Read by `warhub paints`. The product pages are pictures with Chinese text, so nothing on them can be read by a
 # program. `nameZh` is what the colour card prints. `name` is the maker's English where a bottle in the pictures
@@ -11,11 +11,12 @@
 # Green, as G-6 does; its own Chinese name is the one of AG-21, which prints Leaf Green. 铁红 and 铁黄 (iron red, iron
 # yellow) are no metallics, though the labels say Metallic Red and Metallic Yellow.
 #
-# Left out: the 43 paint markers (MK, MKM, MKF, MKA, MKS and MKC) and the refill CR-10, because the catalog has no
-# markers of any maker yet; the 500 ml bottles of the thinners; the eraser pen, the putties and the pen that stiffens joints. The site tells of one box, SM-1 to SM-10 with SPM-1 and
+# Left out: MKC-02 and MKC-03, the marker MKC-01 with a finer tip; the 500 ml bottles of the thinners; the eraser
+# pen, the putties and the pen that stiffens joints. The site tells of one box, SM-1 to SM-10 with SPM-1 and
 # EP-1, without a name or a number of its own.
 #
-# The colour cards show a glossy figure painted with each paint, which is no even colour, so the paints have none.
+# The colour cards show a glossy figure painted with each paint, which is no even colour. Only the soft tip markers
+# have flat fields (data/paints/swatch-sources.yaml).
 #
 # To update: read the pages of the paints on the site again; a new paint has a new page or stands on a colour card.
 dspiae:
@@ -328,6 +329,62 @@ dspiae:
         XPS-03: {name: 'Matt Black', nameZh: '哑黑水补土'}
         XPS-04: {name: 'Gloss Black', nameZh: '亮黑水补土'}
         XPS-05: {name: 'Pink', nameZh: '粉色水补土'}
+    - set: Soft Tip Markers
+      url: https://www.dspiae.com/productinfo/1028605.html
+      paints:
+        MK-01: {name: 'Black', nameZh: '黑色'}
+        MK-02: {name: 'White', nameZh: '白色'}
+        MK-03: {name: 'Grey', nameZh: '灰色'}
+        MK-04: {name: 'Mecha Red', nameZh: '机甲红'}
+        MK-05: {name: 'Mecha Blue', nameZh: '机甲蓝'}
+        MK-06: {name: 'Mecha Green', nameZh: '机甲绿'}
+        MK-07: {name: 'Mecha Yellow', nameZh: '机甲黄'}
+        MK-08: {name: 'Mecha Grey', nameZh: '机甲灰'}
+        MK-09: {name: 'Purple', nameZh: '紫色'}
+        MK-10: {name: 'Pink', nameZh: '粉色'}
+        MK-11: {name: 'Sky Blue', nameZh: '天蓝色'}
+        MK-12: {name: 'Armour Green', nameZh: '装甲绿'}
+        MKM-01: {name: 'Metallic Black', nameZh: '金属黑', metallic: true}
+        MKM-02: {name: 'Metallic Silver', nameZh: '金属银', metallic: true}
+        MKM-03: {name: 'Metallic Red', nameZh: '金属红', metallic: true}
+        MKM-04: {name: 'Metallic Blue', nameZh: '金属蓝', metallic: true}
+        MKM-05: {name: 'Metallic Green', nameZh: '金属绿', metallic: true}
+        MKM-06: {name: 'Metallic Yellow', nameZh: '金属黄', metallic: true}
+        MKM-07: {name: 'Gunmetal', nameZh: '枪灰色', metallic: true}
+        MKM-08: {name: 'Metallic Purple', nameZh: '金属紫', metallic: true}
+        MKM-09: {name: 'Elegant Gold', nameZh: '雅金', metallic: true}
+        MKM-10: {name: 'Gilded Gold', nameZh: '鎏金', metallic: true}
+        MKF-01: {name: 'Fluorescent Green', nameZh: '荧光绿'}
+        MKF-02: {name: 'Fluorescent Red', nameZh: '荧光红'}
+        MKF-03: {name: 'Fluorescent Yellow', nameZh: '荧光黄'}
+        MKF-06: {name: 'Fluorescent Orange', nameZh: '荧光橙'}
+        MKF-07: {name: 'Fluorescent Pink', nameZh: '荧光粉'}
+    - set: Metallic Color Markers
+      url: https://www.dspiae.com/productinfo/1109785.html
+      paints:
+        MKA-01: {name: 'Red', nameZh: '金属红', metallic: true}
+        MKA-02: {name: 'Orange', nameZh: '金属橙', metallic: true}
+        MKA-03: {name: 'Yellow', nameZh: '金属黄', metallic: true}
+        MKA-04: {name: 'Yellow Green', nameZh: '金属黄绿', metallic: true}
+        MKA-05: {name: 'Green', nameZh: '金属绿', metallic: true}
+        MKA-06: {name: 'Cyan', nameZh: '金属青', metallic: true}
+        MKA-07: {name: 'Blue', nameZh: '金属蓝', metallic: true}
+        MKA-08: {name: 'Purple', nameZh: '金属紫', metallic: true}
+        MKA-09: {name: 'Magenta', nameZh: '金属紫红', metallic: true}
+        MKA-10: {name: 'Knight Gold', nameZh: '骑士金', metallic: true}
+        MKA-11: {name: 'Silver', nameZh: '金属银', metallic: true}
+        MKA-12: {name: 'Bronze', nameZh: '古铜色', metallic: true}
+    - set: Super Metallic Markers
+      url: https://www.dspiae.com/productinfo/1092754.html
+      paints:
+        MKS-01: {name: 'Chrome Silver', nameZh: '电镀银', metallic: true}
+        MKS-02: {name: 'Titanium Gold', nameZh: '钛金色', metallic: true}
+        MKS-03: {name: 'Champagne Gold', nameZh: '香槟金', metallic: true}
+    - set: Chrome Silver Markers
+      url: https://www.dspiae.com/productinfo/1028601.html
+      paints:
+        MKC-01: {name: 'Chrome Silver', nameZh: '电镀银', metallic: true}
+        CR-10: {name: 'Chrome Silver Refill', nameZh: '电镀银马克笔补充液', volumeMl: 10, container: dropper, type: Metallic}
     - set: Thinners
       url: https://www.dspiae.com/productinfo/1029414.html
       volumeMl: 200

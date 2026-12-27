@@ -4,7 +4,7 @@ namespace WarHub.Catalog.Paints.Tests;
 
 /// <summary>
 /// One brand of a few paints: the rows of its shops, what the archive has, and its lists. What a test does not say is
-/// empty. In every shop a title that ends with "(box)" is a boxed set.
+/// empty. In every shop a title that ends with "(box)" is a boxed set, and one with "(pen)" a colour sold beside the pots.
 /// </summary>
 public sealed record SmallHarvest
 {
@@ -12,7 +12,7 @@ public sealed record SmallHarvest
     private static readonly Source Shop = new()
     {
         Id = "shop", Kind = SourceKind.Manufacturer, Strategy = "none",
-        CrossoverToProducts = new() { Reason = "", Category = "paint-set", AnyOf = [new() { NameMatches = @"\(box\)$" }] },
+        CrossoverToProducts = new() { Reason = "", Category = "paint-set", AnyOf = [new() { NameMatches = @"\(box\)$" }, new() { NameMatches = @"\(pen\)$", Category = "paint", Role = Role.Colour }] },
     };
 
     public PaintMakerHarvest Harvest { get; init; } = new();

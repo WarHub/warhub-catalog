@@ -5,6 +5,7 @@ harvest:
   - {set: Warpaints Air, shelves: [warpaints air]}
   - {set: Speedpaint Set 2.0, shelves: [speedpaint]}
   - {set: Warpaints Primer, shelves: [colour primer]}
+  - {set: Speedpaint Marker, shelves: [speedpaint marker]}
   paints:
     AW2002P: {set: Warpaints Air}
 rows:
@@ -14,6 +15,8 @@ rows:
   - {name: 'Airbrush Cleaner, 100 ml', sku: AW2002P}
   - {name: 'Colour Primer: Alien Purple', sku: CP3019S}
   - {name: 'Shadow Set: Alien Purple', sku: WP1128P}
+  - {name: 'Speedpaint Marker: Blood Red', sku: SM1034P}
+  - {name: 'Speedpaint Marker: Mega Set', sku: SM8001P}
   - {name: Airbrush Resupply Kit, sku: BNDL112}
   - {name: Hobby Starter Brush Set, sku: TL5067P}
   - {name: 'Speedpaint: Rack', sku: WP2999C}
@@ -34,11 +37,13 @@ expected:
     Matt White|Warpaints: {ean: '5713799110205', additionalEans: ['2561102111110']}
     White Primer|Warpaints Primer: {ean: '5713799110205', additionalEans: ['2561102111110']}
   additions:
+  - {name: Blood Red, set: Speedpaint Marker, productCode: SM1034, sourceUrl: 'https://shop/SM1034P', source: mfr-armypainter}
   - {name: Brazen Copper, set: Speedpaint Set 2.0, productCode: WP2073P, metallic: true, sourceUrl: 'https://shop/WP2073P', source: mfr-armypainter}
   - {name: 'Airbrush Cleaner, 100 ml', set: Warpaints Air, productCode: AW2002P, volumeMl: 100, container: bottle, sourceUrl: 'https://shop/AW2002P', source: mfr-armypainter}
   candidates:
   - {name: 'Shadow Set: Alien Purple', sku: WP1128P, url: 'https://shop/WP1128P', source: mfr-armypainter, reason: no range the catalog knows}
   - {name: Hobby Starter Brush Set, sku: TL5067P, url: 'https://shop/TL5067P', source: mfr-armypainter, reason: not a single pot of paint}
+  - {name: 'Speedpaint Marker: Mega Set', sku: SM8001P, url: 'https://shop/SM8001P', source: mfr-armypainter, reason: not a single pot of paint}
   - {name: 'Speedpaint: Rack', sku: WP2999C, url: 'https://shop/WP2999C', source: mfr-armypainter, reason: not a single pot of paint}
   - {name: Matt Black, sku: AP-WP1101, url: 'https://other/3', source: other, reason: rejected barcode 5713799110205}
   - {name: a wrong last digit, sku: AP-WP1103, url: 'https://other/4', source: other, reason: rejected barcode 5713799110305}

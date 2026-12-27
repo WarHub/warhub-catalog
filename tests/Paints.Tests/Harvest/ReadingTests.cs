@@ -44,6 +44,17 @@ public class ReadingTests
         Assert.Equal(numbers.EndsWith("false", StringComparison.Ordinal), harvest.Additions.Any(paint => paint.ProductCode is not null));
     }
 
+    [Fact]
+    public void A_colour_sold_beside_the_pots_is_a_product_and_a_paint_too()
+    {
+        var harvest = Read("""
+            harvest: {ranges: [{set: Colors}]}
+            rows: {mfr-andrea: [{name: Black (pen), sku: A1}, {name: Six flesh tones (box), sku: B1}]}
+            """);
+        Assert.Equal("Black (pen)", Assert.Single(harvest.Additions).Name);
+        Assert.Equal("Six flesh tones (box)", Assert.Single(harvest.Candidates).Name);
+    }
+
     [Theory]
     [InlineData("isOnlySource: true")]
     [InlineData("onlySourceOf: [Colors]")]

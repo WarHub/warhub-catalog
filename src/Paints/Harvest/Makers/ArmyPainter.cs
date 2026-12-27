@@ -18,7 +18,7 @@ internal static partial class ArmyPainter
             var paint = brand.Placed(row, page, title.Groups["range"].Value.Trim().ToLowerInvariant()).WithSize(row);
             var isMetallic = row.Hints["tags"].Texts.Append(row.Name).Any(word => word.Contains("metallic", StringComparison.OrdinalIgnoreCase));
             return paint with { Name = title.Groups["name"].Value.Trim(), Metallic = isMetallic ? true : null };
-        }, unplaced: _ => "no range the catalog knows");
+        }, code: number => number.StartsWith("SM", StringComparison.Ordinal) ? number.TrimEnd('P') : number, unplaced: _ => "no range the catalog knows");
     }
 
     /// <summary>What shops state of the first Warpaints. Their paints are looked up by the number in the barcode, because the shops' own numbers are not the maker's.</summary>
@@ -39,9 +39,10 @@ internal static partial class ArmyPainter
         foreach (var (code, barcodes) in byCode)
             foreach (var paint in brand.Archive.WithCode(code))
                 CodeBarcodes.State(brand, paint, [.. barcodes.OrderBy(barcode => barcode.StartsWith("256", StringComparison.Ordinal))]);
+        CodeBarcodes.Add(brand);
     }
 
-    [GeneratedRegex(@"^(?:WP|AW|CP|GM|QS)[0-9]{4}[PS]?\z", RegexOptions.CultureInvariant)] private static partial Regex SinglePot();
+    [GeneratedRegex(@"^(?:(?:WP|AW|CP|GM|QS)[0-9]{4}|SM1[0-9]{3})[PS]?\z", RegexOptions.CultureInvariant)] private static partial Regex SinglePot();
     [GeneratedRegex(@"^(?:(?<range>[^:]+):|(?<range>[^,:]+),(?! [0-9]))?(?<name>.+)\z", RegexOptions.CultureInvariant)] private static partial Regex Title();
     [GeneratedRegex(@"^(?:256(?<1>[0-9]{4})11111|5713799(?<1>[0-9]{4})[0-9])[0-9]\z", RegexOptions.CultureInvariant)] private static partial Regex WarpaintBarcode();
     [GeneratedRegex(@"WP[0-9]{4}\z", RegexOptions.CultureInvariant)] private static partial Regex Warpaint();

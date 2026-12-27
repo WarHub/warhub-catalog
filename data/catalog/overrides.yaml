@@ -7170,3 +7170,327 @@ products:
   hataka/HTK-DS04:
     contentsFrom: stated
     contents: [{code: HTK-D023}, {code: HTK-D020}, {code: HTK-D021}, {code: HTK-D022}]
+  # AK's boxes of all markers of a range. https://ak-masters.com/app/pdf/RC_MARKERS_34_COLORS.pdf lists those of RCM150. The page
+  # of AK1300 names its four in lines that our reader does not take for a list.
+  ak-interactive/AK1300:
+    contentsFrom: stated
+    contents: [{code: AK1301}, {code: AK1302}, {code: AK1303}, {code: AK1304}]
+  ak-interactive/AKM150:
+    contentsFrom: stated
+    contents: [
+      {code: AKM001}, {code: AKM002}, {code: AKM003}, {code: AKM004}, {code: AKM005}, {code: AKM006}, {code: AKM007},
+      {code: AKM008}, {code: AKM009}, {code: AKM010}, {code: AKM011}, {code: AKM012}, {code: AKM013}, {code: AKM014},
+      {code: AKM015}, {code: AKM016}, {code: AKM017}, {code: AKM018}, {code: AKM019}, {code: AKM020}, {code: AKM021},
+      {code: AKM022}, {code: AKM023}, {code: AKM024}, {code: AKM025}, {code: AKM026}, {code: AKM027}, {code: AKM028},
+      {code: AKM029}, {code: AKM030}, {code: AKM031}, {code: AKM032}, {code: AKM033}, {code: AKM034}
+    ]
+  ak-interactive/RCM150:
+    contentsFrom: stated
+    contents: [
+      {code: RCM001}, {code: RCM002}, {code: RCM003}, {code: RCM004}, {code: RCM005}, {code: RCM006}, {code: RCM007},
+      {code: RCM008}, {code: RCM009}, {code: RCM010}, {code: RCM011}, {code: RCM012}, {code: RCM013}, {code: RCM014},
+      {code: RCM015}, {code: RCM016}, {code: RCM017}, {code: RCM018}, {code: RCM019}, {code: RCM020}, {code: RCM021},
+      {code: RCM022}, {code: RCM023}, {code: RCM024}, {code: RCM025}, {code: RCM026}, {code: RCM027}, {code: RCM028},
+      {code: RCM029}, {code: RCM030}, {code: RCM031}, {code: RCM032}, {code: RCM033}, {code: RCM034}
+    ]
+  ak-interactive/RCM153:
+    contentsFrom: stated
+    contents: [
+      {code: RCM001}, {code: RCM002}, {code: RCM003}, {code: RCM004}, {code: RCM005}, {code: RCM006}, {code: RCM007},
+      {code: RCM008}, {code: RCM009}, {code: RCM010}, {code: RCM011}, {code: RCM012}, {code: RCM013}, {code: RCM014},
+      {code: RCM015}, {code: RCM016}, {code: RCM017}, {code: RCM018}, {code: RCM019}, {code: RCM020}, {code: RCM021},
+      {code: RCM022}, {code: RCM023}, {code: RCM024}, {code: RCM025}, {code: RCM026}, {code: RCM027}, {code: RCM028},
+      {code: RCM029}, {code: RCM030}, {code: RCM031}, {code: RCM032}, {code: RCM033}, {code: RCM034}, {code: RCM035},
+      {code: RCM036}, {code: RCM037}, {code: RCM038}, {code: RCM039}, {code: RCM040}, {code: RCM041}, {code: RCM042},
+      {code: RCM043}, {code: RCM044}, {code: RCM045}, {code: RCM046}, {code: RCM047}, {code: RCM048}, {code: RCM049},
+      {code: RCM050}, {code: RCM051}
+    ]
+  # Mr Hobby's boxes of markers, as its colour lists print them (Mr. Hobby Color list, English, and the Japanese one of
+  # 2026, www.mr-hobby.com, read 2026-12-27). The site shortens some names and misspells Marker in two.
+  mr-hobby/GMS105:
+    name: Gundam Marker Basic Set
+    contentsFrom: stated
+    contents:
+    - {code: GM06, name: Gundam Blue}
+    - {code: GM07, name: Gundam Red}
+    - {code: GM08, name: Gundam Yellow}
+    - {code: GM11, name: Gundam White}
+    - {code: GM21, name: Gray (Brush Type)}
+    - {code: GM22, name: Gundam Gun Metallic}
+  mr-hobby/GMS108:
+    name: Gundam Marker Zeon Marker Set
+    contentsFrom: stated
+    contents:
+    - {code: GM34, name: Char Pink}
+    - {code: GM35, name: Char Red}
+    - {code: GM36, name: Zaku Dark Green}
+    - {code: GM37, name: Zaku Light Green}
+    - {code: GM38, name: Phantom Grey}
+    - {code: GM39, name: Zeon Grey}
+  mr-hobby/GMS109:
+    name: Gundam Marker Gundam Seed Basic Set
+    contentsFrom: stated
+    contents:
+    - {code: GM40, name: Seed Red}
+    - {code: GM41, name: Seed Yellow}
+    - {code: GM42, name: Seed White}
+    - {code: GM43, name: Seed Blue}
+    - {code: GM44, name: Seed Grey}
+    - {code: GM45, name: Seed Dark Blue}
+  mr-hobby/GMS110:
+    name: Gundam Marker Fine Edge Set 1
+    contentsFrom: stated
+    contents:
+    - {code: GM46, name: Gundam Red (Fine Edge)}
+    - {code: GM47, name: Gundam Yellow (Fine Edge)}
+    - {code: GM48, name: Gundam Black (Fine Edge)}
+    - {code: GM184, name: Gundam New White (Fine Edge)}
+    - {code: GM50, name: Gundam Fluorescent Pink (Fine Edge)}
+    - {code: GM51, name: Gundam Metallic Green (Fine Edge)}
+  mr-hobby/GMS112:
+    name: Real Touch Marker Set 1
+    contentsFrom: stated
+    contents:
+    - {code: GM401, name: Real Touch Gray 1}
+    - {code: GM402, name: Real Touch Gray 2}
+    - {code: GM403, name: Real Touch Blue 1}
+    - {code: GM404, name: Real Touch Red 1}
+    - {code: GM405, name: Real Touch Orange 1}
+    - {code: GM400, name: Shade Off Marker}
+  mr-hobby/GMS113:
+    name: Real Touch Marker Set 2
+    contentsFrom: stated
+    contents:
+    - {code: GM406, name: Real Touch Gray 3}
+    - {code: GM407, name: Real Touch Brown 1}
+    - {code: GM408, name: Real Touch Green 1}
+    - {code: GM409, name: Real Touch Yellow 1}
+    - {code: GM410, name: Real Touch Pink 1}
+    - {code: GM400, name: Shade Off Marker}
+  mr-hobby/GMS121:
+    name: Gundam Metallic Marker Set
+    contentsFrom: stated
+    contents:
+    - {code: GM151, name: Metallic Gold}
+    - {code: GM152, name: Metallic Silver}
+    - {code: GM153, name: Metallic Blue}
+    - {code: GM154, name: Metallic Green}
+    - {code: GM155, name: Metallic Red}
+    - {code: GM20, name: Black (Brush Type)}
+  mr-hobby/GMS122:
+    name: Gundam Pouring Inking Pen Set
+    contentsFrom: stated
+    contents:
+    - {code: GM302, name: Gray (Pour Type)}
+    - {code: GM303, name: Brown (Pour Type)}
+    - {code: GM311, name: Blue 1 (Pour Type)}
+    - {code: GM312, name: Orange 1 (Pour Type)}
+    - {code: GM313, name: Olive (Pour Type)}
+    - {code: GM300, name: Erasure Marker}
+  mr-hobby/GMS124:
+    name: Gundam Marker Advanced Set
+    contentsFrom: stated
+    contents:
+    - {code: GM166, name: Gundam New White}
+    - {code: GM167, name: Gundam Red Gold}
+    - {code: GM168, name: Gundam Light Blue}
+    - {code: GM169, name: Gundam Purple}
+    - {code: GM170, name: Titans Blue}
+    - {code: GM171, name: Char Pink 2}
+  mr-hobby/GMS125:
+    name: Gundam Metallic Marker Set 2
+    contentsFrom: stated
+    contents:
+    - {code: GM172, name: Metallic Black}
+    - {code: GM173, name: Metallic Dark Blue}
+    - {code: GM174, name: Metallic Yellow Green}
+    - {code: GM175, name: Metallic Orange}
+    - {code: GM176, name: Metallic Pink}
+    - {code: GM177, name: Shine Silver}
+  mr-hobby/GMS126:
+    name: Gundam Marker Fine Edge Set 2
+    contentsFrom: stated
+    contents:
+    - {code: GM178, name: Gundam Gold (Fine Edge)}
+    - {code: GM179, name: Shine Silver (Fine Edge)}
+    - {code: GM180, name: Gun Metallic (Fine Edge)}
+    - {code: GM181, name: Royal Metallic Red (Fine Edge)}
+    - {code: GM182, name: Cosmo Metallic Blue (Fine Edge)}
+    - {code: GM183, name: Gundam Mecha Grey (Fine Edge)}
+  mr-hobby/GMS127:
+    name: Gundam Marker MSV Set
+    contentsFrom: stated
+    contents:
+    - {code: GM185, name: MSV Dark Yellow}
+    - {code: GM186, name: MSV Red Brown}
+    - {code: GM187, name: MSV Dark Green}
+    - {code: GM188, name: MSV Light Blue}
+    - {code: GM189, name: MSV Brown Green}
+    - {code: GM190, name: MSV Dark Grey}
+  mr-hobby/XGMS100:
+    name: 'Gundam Marker EX Plated Silver & EX Gold 2 Types Set'
+    contentsFrom: stated
+    contents:
+    - {code: XGM100, name: Gundam Plated Silver}
+    - {code: XGM07, name: White Gold}
+    - {code: XGM08, name: Yellow Gold}
+  mr-hobby/XGMS200:
+    name: Gundam Marker EX Holographic Marker 3 Color Set
+    contentsFrom: stated
+    contents:
+    - {code: XGM203, name: MEPE Holographic Yellow}
+    - {code: XGM204, name: Wing of Light Holographic Blue}
+    - {code: XGM205, name: Psycho-Frame Holographic Green}
+  mr-hobby/CMS01:
+    name: Mr. Hobby Marker Metallic Set
+    contentsFrom: stated
+    contents:
+    - {code: CM01, name: Gold}
+    - {code: CM02, name: Silver}
+    - {code: CM03, name: Copper}
+    - {code: CM04, name: Gun Metallic}
+    - {code: CM05, name: Burnt Iron}
+    - {code: CM100, name: Shade Off Marker}
+  mr-hobby/TMS01:
+    name: 30 Minutes Missions Marker Set for Weapons and Frame
+    contentsFrom: stated
+    contents:
+    - {code: TM01, name: 30MM Frame Gray}
+    - {code: TM02, name: 30MM Gold (Ultra Fine Tip)}
+    - {code: TM03, name: 30MM Silver (Ultra Fine Tip)}
+    - {code: TM04, name: 30MM Gun Metal}
+    - {code: TM05, name: 30MM Metallic Green (Ultra Fine Tip)}
+    - {code: TM06, name: 30MM Black}
+  mr-hobby/TMS02:
+    name: 30 Minutes Missions Marker Basic Set
+    contentsFrom: stated
+    contents:
+    - {code: TM07, name: 30MM White}
+    - {code: TM08, name: 30MM Blue Purple}
+    - {code: TM09, name: 30MM Green}
+    - {code: TM10, name: 30MM Dark Khaki Green}
+    - {code: TM11, name: 30MM Dark Grey}
+    - {code: TM12, name: 30MM Pouring Pen}
+  mr-hobby/PSMS01:
+    name: Plannosaurus Marker Tyrannosaurus Set
+    contentsFrom: stated
+    contents:
+    - {code: PSM01, name: Plannosaurus Black}
+    - {code: PSM02, name: Plannosaurus Green}
+    - {code: PSM03, name: Plannosaurus Red}
+  mr-hobby/PSMS02:
+    name: 'Plannosaurus Marker Triceratops / Stegosaurus Set'
+    contentsFrom: stated
+    contents:
+    - {code: PSM04, name: Plannosaurus Brown}
+    - {code: PSM05, name: Plannosaurus Yellow}
+    - {code: PSM06, name: Plannosaurus Blue}
+  # The Army Painter's boxes of markers: the texts and the pictures of the maker's product pages, read 2026-12-27.
+  army-painter/SM8001:
+    contentsFrom: stated
+    contents:
+    - {code: SM1002, name: Magic Blue}
+    - {code: SM1003, name: Fire Giant Orange}
+    - {code: SM1005, name: Hardened Leather}
+    - {code: SM1020, name: Grim Black}
+    - {code: SM1021, name: Pallid Bone}
+    - {code: SM1022, name: Orc Skin}
+    - {code: SM1023, name: Zealot Yellow}
+    - {code: SM1035, name: Gravelord Grey}
+    - {code: SM1034, name: Blood Red}
+    - {code: SM1017, name: Polished Silver}
+  army-painter/SM8002:
+    contentsFrom: stated
+    contents:
+    - {code: SM1030, name: Enchanted Steel}
+    - {code: SM1024, name: Broadsword Silver}
+    - {code: SM1017, name: Polished Silver}
+    - {code: SM1032, name: Hoard Bronze}
+    - {code: SM1028, name: Golden Armour}
+    - {code: SM1031, name: Brazen Copper}
+    - {code: SM1027, name: Talos Bronze}
+    - {code: SM1026, name: Hoplite Gold}
+    - {code: SM1029, name: Glittering Loot}
+    - {code: SM1033, name: Aztec Gold}
+  army-painter/SM8003:
+    contentsFrom: stated
+    contents:
+    - {code: SM1022, name: Orc Skin}
+    - {code: SM1023, name: Zealot Yellow}
+    - {code: SM1034, name: Blood Red}
+  army-painter/SM8004:
+    contentsFrom: stated
+    contents:
+    - {code: SM1020, name: Grim Black}
+    - {code: SM1035, name: Gravelord Grey}
+    - {code: SM1039, name: Runic Grey}
+    - {code: SM1043, name: Cloudburst Blue}
+    - {code: SM1036, name: Holy White}
+    - {code: SM1021, name: Pallid Bone}
+    - {code: SM1038, name: Dark Wood}
+    - {code: SM1060, name: Burnished Red}
+    - {code: SM1013, name: Beowulf Blue}
+    - {code: SM1050, name: Tidal Wave}
+    - {code: SM1002, name: Magic Blue}
+    - {code: SM1049, name: Tyrian Navy}
+    - {code: SM1004, name: Sand Golem}
+    - {code: SM1005, name: Hardened Leather}
+    - {code: SM1056, name: Ruddy Fur}
+    - {code: SM1014, name: Raging Sea}
+    - {code: SM1040, name: Caribbean Ocean}
+    - {code: SM1042, name: Plasmatic Bolt}
+    - {code: SM1000, name: Absolution Green}
+    - {code: SM1022, name: Orc Skin}
+    - {code: SM1012, name: Shamrock Green}
+    - {code: SM1046, name: Ghillie Dew}
+    - {code: SM1047, name: Forest Sprite}
+    - {code: SM1007, name: Purple Swarm}
+    - {code: SM1044, name: Periwinkle Purple}
+    - {code: SM1051, name: Murder Scene}
+    - {code: SM1009, name: Moonlake Coral}
+    - {code: SM1008, name: Familiar Pink}
+    - {code: SM1041, name: Malignant Green}
+    - {code: SM1048, name: Charming Chartreuse}
+    - {code: SM1053, name: Nuclear Sunrise}
+    - {code: SM1003, name: Fire Giant Orange}
+    - {code: SM1001, name: Slaughter Red}
+    - {code: SM1034, name: Blood Red}
+    - {code: SM1058, name: Brownish Decay}
+    - {code: SM1011, name: Desolate Brown}
+    - {code: SM1057, name: Ochre Clay}
+    - {code: SM1059, name: Maggot Skin}
+    - {code: SM1045, name: Aged Hide}
+    - {code: SM1054, name: Fire Drake}
+    - {code: SM1055, name: Warrior Skin}
+    - {code: SM1037, name: Crusader Skin}
+    - {code: SM1023, name: Zealot Yellow}
+    - {code: SM1052, name: Maize Yellow}
+    - {code: SM1061, name: Pastel Yellow}
+    - {code: SM1064, name: Pastel Lavender}
+    - {code: SM1063, name: Princess Pink}
+    - {code: SM1065, name: Pastel Indigo}
+    - {code: SM1066, name: Pastel Seafoam}
+    - {code: SM1062, name: Pastel Salmon}
+    - {code: SM1030, name: Enchanted Steel}
+    - {code: SM1024, name: Broadsword Silver}
+    - {code: SM1017, name: Polished Silver}
+    - {code: SM1032, name: Hoard Bronze}
+    - {code: SM1028, name: Golden Armour}
+    - {code: SM1031, name: Brazen Copper}
+    - {code: SM1027, name: Talos Bronze}
+    - {code: SM1026, name: Hoplite Gold}
+    - {code: SM1029, name: Glittering Loot}
+    - {code: SM1033, name: Aztec Gold}
+  army-painter/BNDL212:
+    contentsFrom: stated
+    contents:
+    - {code: SM1036, name: Holy White}
+    - {code: SM1040, name: Caribbean Ocean}
+    - {code: SM1039, name: Runic Grey}
+    - {code: SM1037, name: Crusader Skin}
+    - {code: SM1038, name: Dark Wood}
+    - {code: SM1007, name: Purple Swarm}
+    - {code: SM1008, name: Familiar Pink}
+    - {code: SM1004, name: Sand Golem}
+    - {code: SM1000, name: Absolution Green}
+    - {code: SM1026, name: Hoplite Gold}
