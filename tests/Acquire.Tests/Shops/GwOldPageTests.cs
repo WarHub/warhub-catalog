@@ -18,7 +18,10 @@ public class GwOldPageTests
 
     private static string Record(string attributes) => $$$"""<script>gw.page = [{"attributes":{"product.title":["Other"]}},{"@type":"RecordDetail","record":{"attributes":{ {{{attributes}}} } } }];</script>""";
 
-    private static string? Read(string html) => GwOldPage.Read(html) is not { } product ? null
+    private static readonly Source Shop = Yaml.Parse<Source>("{id: shop, kind: archive, strategy: s}", "f");
+    private static readonly Source Boxes = Yaml.Parse<Source>("{id: boxes, kind: archive, strategy: s, scope: {contents: names, contentsOf: tank, contentsNot: brush}}", "f");
+
+    private static string? Read(string html) => GwOldPage.Read(html, Shop) is not { } product ? null
         : string.Create(CultureInfo.InvariantCulture, $"{product.Sku ?? "?"} {product.Name} £{product.Prices.Gbp} {JsonSerializer.Serialize(product.Hints, Json.Strict)}");
 
     [Theory]
@@ -88,4 +91,19 @@ public class GwOldPageTests
     [InlineData("Our primer, in a handy 400 ml can", 400)]
     [InlineData("Thin it with 5ml of water", null)]
     public void The_text_says_what_a_pot_holds(string text, int? size) => Assert.Equal($"? Tank £ {(size is null ? "{}" : $"{{\"volumeMl\":{size}}}")}", Read(Own(text)));
+
+    [Theory]
+    [InlineData("<p>Two paints are included:</p><p>Red<br/>Blue</p>", "Red,Blue")]
+    [InlineData("All for a tank. This collection includes: 1 Red, 2 Dark&nbsp;Blue , 1&nbsp;‘Grey,1 Black and 1 Large Brush. It's non-toxic, and safe.", "1x Red,2x Dark Blue,1x ‘Grey,1x Black")]
+    [InlineData("The best - red, blue and more. It includes three paints - Red, Blue, and Green.", "Red,Blue,Green")]
+    [InlineData("All you need, which includes Red, Blue and Green.", "Red,Blue,Green")]
+    [InlineData("This set contains:<br>1 pot of Red<br>2 pots of Blue<br>1 Brush", "1x Red,2x Blue")]
+    [InlineData("For your tank: big, green and mean.", "")]
+    public void A_box_says_what_is_in_it_on_lines_or_in_a_sentence(string text, string paints)
+    {
+        var markup = Own($"""<div class="test-description"><h3>About</h3><div class="content">{text}</div></div><div class="content">Red<br>Blue</div>""");
+        var script = $$"""{{Id}}{{Detail("\"skuId\":\"99100000001\",\"productName\":\"Tank\"")}}<script>x = {"productInfoDescription": {{JsonSerializer.Serialize(text)}}};</script>""";
+        Assert.All([markup, script], html => Assert.Equal(paints, string.Join(',', GwOldPage.Read(html, Boxes)!.Hints["contentNames"].Texts)));
+        Assert.Empty(GwOldPage.Read(markup, Shop)!.Hints["contentNames"].Texts);
+    }
 }

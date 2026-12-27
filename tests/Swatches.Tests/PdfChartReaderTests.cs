@@ -33,6 +33,14 @@ public class PdfChartReaderTests
     }
 
     [Fact]
+    public void A_label_may_hold_more_than_the_code()
+    {
+        var pdf = new TestPdf().Page().Box(Red, 70, 20, 20, 20).Text("A01:", 100, 20).Box(Green, 70, 60, 20, 20).Text("A02", 100, 60);
+        var reading = Assert.Single(PdfChartReader.Read(pdf.ToBytes(), Chart with { Pages = [0], CodePattern = "(?<code>A[0-9]+):" }, NoNames));
+        Assert.Equal(("A01", Red), (reading.Label, reading.Colour));
+    }
+
+    [Fact]
     public void A_label_beside_the_paper_has_no_chip_whatever_is_printed_in_a_corner_of_the_page()
     {
         var pdf = new TestPdf().Page().Box(Black, 0, 0, 20, 20).Box(Black, 0, 199.5, 400, 0.5).Box(new Rgb(250, 250, 250), 70, 60, 20, 20).Text("A01", 100, 60);

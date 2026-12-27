@@ -29,6 +29,7 @@ internal sealed class BrandReading
     private readonly List<Candidate> candidates = [];
     private readonly HashSet<string> onSale = new(StringComparer.Ordinal);
     private readonly HashSet<(string? Url, string? Number)> dropped = [];
+    private readonly HashSet<string?> droppedPages = new(StringComparer.Ordinal);
 
     public BrandReading(string slug, HarvestInputs inputs)
     {
@@ -77,7 +78,8 @@ internal sealed class BrandReading
     {
         if (!inputs.Sources.TryGetValue(source, out var descriptor)) throw new DataException(DataFolder.SourceFile(source), null, "the harvest reads this source, and it has no descriptor");
         var rows = inputs.Evidence(source).Where(among ?? (_ => true)).ToList();
-        var listed = rows.Where(row => row.MissStreak == 0).Select(row => row.Sku).OfType<string>().ToHashSet(StringComparer.Ordinal);
+        var isNumbered = !descriptor.SkuIsListingId;
+        var listed = rows.Where(row => isNumbered && row.MissStreak == 0).Select(row => row.Sku).OfType<string>().ToHashSet(StringComparer.Ordinal);
         var paints = new List<Observation>();
         foreach (var row in rows)
         {
@@ -87,9 +89,11 @@ internal sealed class BrandReading
                 Boxes.Add(row);
                 Refuse(row, WhyProduct(product.Category));
             }
-            else paints.Add(row);
+            else paints.Add(isNumbered ? row : row with { Sku = null });
         }
-        dropped.UnionWith(paints.Where(row => row.MissStreak > 0).Select(row => (row.Url, row.Sku?.TrimStart('0'))));
+        var gone = paints.Where(row => row.MissStreak > 0).ToList();
+        if (isNumbered) dropped.UnionWith(gone.Select(row => (row.Url, row.Sku?.TrimStart('0'))));
+        else droppedPages.UnionWith(gone.Select(row => row.Url));
         return paints;
     }
 
@@ -126,7 +130,7 @@ internal sealed class BrandReading
     public Addition Placed(Observation row, Addition page, string? label = null)
     {
         var shelves = row.Shelves().Append(label).ToHashSet(StringComparer.Ordinal);
-        return page.In(Rules.Ranges.FirstOrDefault(range => (range.Shelves.Count == 0 || range.Shelves.Any(shelves.Contains)) && Fits(range, page.ProductCode)
+        return page.In(Rules.Ranges.FirstOrDefault(range => (range.Shelves.Count == 0 || range.Shelves.Any(shelves.Contains)) && range.Tags.All(row.HasTag) && Fits(range, page.ProductCode)
             && (range.Titles is null || DataPattern.Find(range.Titles, ignoreCase: true).IsMatch(row.Name))));
     }
 
@@ -206,9 +210,11 @@ internal sealed class BrandReading
     }
 
     /// <summary>What the harvest says of a paint so far: its addition, or else its entry, a new one if need be.</summary>
-    public Entry EntryOf(Paint paint)
+    public Entry EntryOf(Paint paint) => AddedWith(paint.ProductCode) ?? HeldEntryOf(paint);
+
+    /// <summary>The entry of a paint of the archive, a new one if need be.</summary>
+    public Entry HeldEntryOf(Paint paint)
     {
-        if (AddedWith(paint.ProductCode) is { } addition) return addition;
         var key = KeyOf(paint);
         if (!Known.TryGetValue(key, out var entry)) Known.Add(key, entry = new(new() { Name = paint.Name, Set = paint.Details.Set, SourceUrl = "", Source = "" }));
         return entry;
@@ -218,12 +224,13 @@ internal sealed class BrandReading
 
     /// <summary>
     /// A paint whose page the shop lists no more may be gone. Seen only where the shop's number is the maker's code: it is
-    /// the page and the number together that tell which paint of a page with many it is.
+    /// the page and the number together that tell which paint of a page with many it is. A number of the shop alone tells
+    /// nothing, and there each page has one paint.
     /// </summary>
     public void SuspectDropped()
     {
         foreach (var entry in Added.Concat(Known.Values))
-            if (dropped.Contains((entry.Paint.SourceUrl, entry.Paint.ProductCode?.TrimStart('0')))) entry.Paint = entry.Paint with { Status = entry.Paint.Status ?? Status.SuspectedDiscontinued };
+            if (dropped.Contains((entry.Paint.SourceUrl, entry.Paint.ProductCode?.TrimStart('0'))) || droppedPages.Contains(entry.Paint.SourceUrl)) entry.Paint = entry.Paint with { Status = entry.Paint.Status ?? Status.SuspectedDiscontinued };
     }
 
     public HarvestFile ToFile() => new()

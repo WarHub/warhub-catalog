@@ -44,7 +44,7 @@ public sealed record ShopifyProduct
 {
     private const string OneVariant = "?variant=";
 
-    /// <summary>The shop's own id, and the end of the address. An article of <see cref="Articles"/> adds the number of its variant.</summary>
+    /// <summary>The shop's own id, and the end of the address. An article of its own adds the number of its variant.</summary>
     public required string Handle { get; init; }
     public required string Title { get; init; }
     public string? Vendor { get; init; }
@@ -73,15 +73,19 @@ public sealed record ShopifyProduct
     public IEnumerable<ShopifyProduct> Articles()
     {
         var coded = Variants.Where(variant => !string.IsNullOrEmpty(variant.Sku)).ToList();
-        if (coded.DistinctBy(variant => variant.Sku, StringComparer.Ordinal).Count() < 2) return [this];
-        return coded.Select(variant => this with
-        {
-            Handle = $"{Handle}{OneVariant}{variant.Id}",
-            Title = $"{Title}: {variant.Title}",
-            Variants = [variant],
-            Images = variant.FeaturedImage is { } picture ? [picture] : Images,
-        });
+        return coded.DistinctBy(variant => variant.Sku, StringComparer.Ordinal).Count() < 2 ? [this] : coded.Select(Article);
     }
+
+    /// <summary>The product as its variants, for one that is known to be sold in colours: some shops number only a part of them.</summary>
+    public IEnumerable<ShopifyProduct> Colours() => Variants.Count < 2 ? [this] : Variants.Select(Article);
+
+    private ShopifyProduct Article(ShopifyVariant variant) => this with
+    {
+        Handle = $"{Handle}{OneVariant}{variant.Id}",
+        Title = $"{Title}: {variant.Title}",
+        Variants = [variant],
+        Images = variant.FeaturedImage is { } picture ? [picture] : Images,
+    };
 
     /// <summary>The page this is read from, and which of its variants is meant, if not any.</summary>
     public (string Page, string? Variant) Place => Handle.Split(OneVariant) is [var page, var variant] ? (page, variant) : (Handle, null);

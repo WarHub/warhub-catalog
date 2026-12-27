@@ -16,7 +16,7 @@ public static partial class GwOldPage
     private static readonly string[] BeforeShopName = [" | ", " – ", " — ", " - "];
 
     /// <summary>Null when the page shows no product, or offers several under one name.</summary>
-    public static ArchivedProduct? Read(string html)
+    public static ArchivedProduct? Read(string html, Source source)
     {
         var page = OwnId().Match(html);
         var product = DataOf(html) switch
@@ -37,7 +37,19 @@ public static partial class GwOldPage
         }
         var size = Size().Match(html);
         if (size.Success) product.Hints["volumeMl"] = int.Parse(size.Groups["ml"].Value, CultureInfo.InvariantCulture);
+        BoxContents.AddTo(product.Hints, source, name, code, Description(html));
         return product with { Name = name.EndsWith(AllLanguages, StringComparison.Ordinal) ? name[..^AllLanguages.Length] : name, Sku = code };
+    }
+
+    /// <summary>
+    /// What it says of the product. A box has its paints on lines of their own, or all in one sentence, "It includes: 1 Red,
+    /// 2 Blue and 1 Green." That sentence is broken up here into such lines.
+    /// </summary>
+    private static string Description(string html)
+    {
+        var text = InScript().Match(html) is { Success: true } script ? JsonElement.Parse(script.Groups["text"].Value).GetString()! : InMarkup().Match(html).Groups["text"].Value;
+        var lines = Enumeration().Replace(text, list => $":<br>{BetweenItems().Replace(list.Groups["items"].Value, "<br>")}<br>");
+        return CountOfItem().Replace(lines, "${count}x ");
     }
 
     /// <summary>Until 2017 all is in the markup.</summary>
@@ -169,5 +181,11 @@ public static partial class GwOldPage
     [GeneratedRegex(@"\A[0-9]{11}\z", RegexOptions.CultureInvariant)] private static partial Regex Code();
     [GeneratedRegex(@"\s*\((?:19|20)[0-9]{2}\)", RegexOptions.CultureInvariant)] private static partial Regex Year();
     [GeneratedRegex("[A-Z]", RegexOptions.CultureInvariant)] private static partial Regex Capital();
+    [GeneratedRegex(@"""productInfoDescription""\s*:\s*(?<text>""(?:[^""\\]|\\.)*"")", RegexOptions.CultureInvariant)] private static partial Regex InScript();
+    [GeneratedRegex("""test-description">.*?<div class="content">(?<text>.*?)</div>""", RegexOptions.CultureInvariant | RegexOptions.Singleline)] private static partial Regex InMarkup();
+    [GeneratedRegex(@"(?:(?<=\b(?:includ(?:es|ing)|are|paints?))\s?[:-]|(?<=\bwhich includes))\s+(?<items>[^<.:]+,[^<.:]+)\.", RegexOptions.CultureInvariant)] private static partial Regex Enumeration();
+    [GeneratedRegex(@"\s*,\s*(?:and\s+)?|\s+and\s+", RegexOptions.CultureInvariant)] private static partial Regex BetweenItems();
+    // "1 Red", "1 pot of Red".
+    [GeneratedRegex(@"(?<=(?:>|\n)\s*)(?<count>[0-9]{1,2})(?:\s|&nbsp;)+(?:pots? of )?(?=[‘’']?\p{Lu})", RegexOptions.CultureInvariant)] private static partial Regex CountOfItem();
     [GeneratedRegex(@"\b(?:pot|can|tub) contains (?<ml>[0-9]+)\s?ml\b|\bin a handy (?<ml>[0-9]+)\s?ml\b", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase)] private static partial Regex Size();
 }

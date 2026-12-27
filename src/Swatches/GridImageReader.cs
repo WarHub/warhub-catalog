@@ -3,7 +3,7 @@ using WarHub.Catalog.Core;
 
 namespace WarHub.Catalog.Swatches;
 
-/// <summary>Reads a chart drawn as a regular grid. Its codes are part of the picture, so a cell's place says which paint it is.</summary>
+/// <summary>Reads a chart whose codes are part of the picture, so a cell's place says which paint it is.</summary>
 public static class GridImageReader
 {
     private const double BlankSpread = 4; // a real cell has printed text, so an even one is paper
@@ -11,10 +11,18 @@ public static class GridImageReader
     public static IReadOnlyList<Reading> Read(byte[] file, GridImage chart)
     {
         var image = chart.Page is { } page ? Pdfium.ReadPage(file, page).Image : RgbImage.Decode(file);
+        if (chart.Places.Count > 0) return [.. chart.Places.Select(place => ReadCell(image, chart, place.Value, place.Key)).OfType<Reading>()];
+
         var places = Enumerable.Range(0, chart.Grid.Rows * chart.Grid.Cols).Where(place => !chart.SkipCells.Contains(place));
 
         // A cell without a colour still uses up its label, or every later paint would get its neighbour's colour.
-        return [.. places.Zip(LabelsOf(chart), (place, label) => ReadCell(image, chart, place, label)).OfType<Reading>()];
+        return [.. places.Zip(LabelsOf(chart), (place, label) => ReadCell(image, chart, CornerOf(place), label)).OfType<Reading>()];
+
+        Corner CornerOf(int place)
+        {
+            var (row, column) = Math.DivRem(place, chart.Grid.Cols);
+            return new(chart.Grid.OriginX + column * chart.Grid.CellWidth, chart.Grid.OriginY + row * chart.Grid.CellHeight);
+        }
     }
 
     private static IEnumerable<string> LabelsOf(GridImage chart)
@@ -25,12 +33,11 @@ public static class GridImageReader
         return numbers.Select(number => codes.Prefix + number);
     }
 
-    private static Reading? ReadCell(RgbImage image, GridImage chart, int place, string label)
+    private static Reading? ReadCell(RgbImage image, GridImage chart, Corner corner, string label)
     {
         var scale = chart.Page is null ? 1 : PdfPage.PixelsPerPoint;
-        var (row, column) = Math.DivRem(place, chart.Grid.Cols);
         var (width, height) = (chart.Grid.CellWidth * scale, chart.Grid.CellHeight * scale);
-        var (left, top) = (chart.Grid.OriginX * scale + column * width, chart.Grid.OriginY * scale + row * height);
+        var (left, top) = (corner.X * scale, corner.Y * scale);
 
         // Edges are rounded only here, because cells are seldom whole pixels wide.
         PixelBox Part(double x0, double y0, double x1, double y1) =>

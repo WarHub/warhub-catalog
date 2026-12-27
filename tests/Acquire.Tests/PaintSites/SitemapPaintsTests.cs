@@ -57,6 +57,36 @@ public class SitemapPaintsTests
         Assert.Equal("""{"category":"paint","categorySlug":"inks","contentCodes":["X-1","X-2"],"ml":17}""", JsonSerializer.Serialize(row.Hints, Json.Strict));
     }
 
+    [Fact]
+    public void A_shop_that_says_everything_in_its_data_needs_no_text_beside_it()
+    {
+        var source = Shop("""scope: {manufacturer: acme, shelves: '(?<="shelves":\[[^\]]*)"name":"([^"]*)"', contents: codes, contentsCode: 'X-[0-9]', contentsOf: Set}""");
+        var row = RowOf("""
+            <script type="application/ld+json">{"@type":"Product","name":"Set","sku":"S1","description":"X-1, X-2 Content: 30 ml","image":[{"@type":"ImageObject","contentUrl":"/1.jpg"},{"contentUrl":"/2.jpg"}]}</script>
+            {"shelves":[{"id":2,"name":"Reds "},{"id":1,"name":"All"},{"id":3,"name":"All"},{"name":""}],"name":"Set"}
+            """, source)!;
+        Assert.Equal("/1.jpg", row.ImageUrl);
+        Assert.Equal("""{"category":"paint","categorySlug":"inks","contentCodes":["X-1","X-2"],"ml":30,"shelves":["All","Reds"]}""", JsonSerializer.Serialize(row.Hints, Json.Strict));
+    }
+
+    [Fact]
+    public void A_pattern_finds_what_the_data_leaves_out()
+    {
+        var source = Shop("""scope: {manufacturer: acme, page: {ml: '>([0-9]+)ml<', hex: 'background:(#[0-9a-f]{6})'}}""");
+        var row = RowOf("""<b style="background:#f2cd7d"></b><i>20ml</i><script type="application/ld+json">{"@type":"Product","name":"Sand","sku":"A1","offers":{"price":4,"priceCurrency":"EUR"}}</script>""", source)!;
+        Assert.Equal(("Sand", "A1", new Prices(Eur: 4m)), (row.Name, row.Sku, row.Prices));
+        Assert.Equal("""{"category":"paint","categorySlug":"inks","hex":"#F2CD7D","ml":20}""", JsonSerializer.Serialize(row.Hints, Json.Strict));
+    }
+
+    [Fact]
+    public void A_page_of_one_product_in_several_forms_becomes_a_row_for_each()
+    {
+        var source = Shop("scope: {manufacturer: acme}");
+        const string page = """<script type="application/ld+json">{"@type":"ProductGroup","name":"Box","hasVariant":[{"@type":"Product","name":"Box (wood)","sku":"9"},{"@type":"Product","name":"Box (card)","sku":"10","gtin":"5012345678900"},{"@type":"Product","name":"Box"}]}</script>""";
+        var rows = SitemapPaints.ToRows(new("7", "/7", null), SitemapPaints.FactsOf(page, new("7", "/7", null), Options(source), source)!, "acme");
+        Assert.Equal([("7", "Box (wood)", "9", null), ("7-10", "Box (card)", "10", "5012345678900")], rows.Select(row => (row.Id, row.Name, row.Sku!, row.Ean)));
+    }
+
     [Theory]
     [InlineData("urlInclude: shop", "https://shop.test/en/inks/8-b.html?a=1#top", "8", "inks")]
     [InlineData("productUrl: '-(?<id>[a-z0-9]+)$'", "https://shop.test/products/paint-a55105#top", "a55105", null)]

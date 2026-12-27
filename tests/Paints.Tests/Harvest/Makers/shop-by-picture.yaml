@@ -1,0 +1,24 @@
+# A brand whose shop has the code only in the names of its pictures, the range in its tags and the finish in its text.
+skuIsListingId: true
+harvest:
+  shop: {source: mfr-acme, pictures: '^Bottle-(?<code>[0-9]{4})-', codeBegins: AC-, finishes: {Matt: Matte}}
+  paints: {AC-0003: {set: Glaze}}
+  ranges:
+  - {set: Base, tags: [Base, Metallic], metallic: true, volumeMl: 22}
+  - {set: Base, tags: [Base], volumeMl: 22}
+  - {set: Glaze, tags: [Glaze]}
+rows:
+  mfr-acme:
+  - {name: Red, sku: SQ1, imageUrl: 'https://cdn/files/Bottle-0001-RED.jpg?v=1', hints: {tags: [Base], finish: Matt}}
+  - {name: Gold, sku: SQ2, imageUrl: 'https://cdn/files/Bottle-0002-GOLD.jpg', hints: {tags: [Metallic, Base], finish: Shiny}}
+  - {name: Smoke, sku: SQ3, imageUrl: 'https://cdn/files/Bottle-0003-SMOKE.jpg', hints: {tags: [Base]}}
+  - {name: Water, sku: SQ4, imageUrl: 'https://cdn/files/Water-0004-.jpg', hints: {tags: [Glaze]}}
+  - {name: Mug, sku: SQ5, hints: {tags: [Metallic]}}
+expected:
+  additions:
+  - {name: Gold, set: Base, productCode: AC-0002, metallic: true, volumeMl: 22, imageUrl: 'https://cdn/files/Bottle-0002-GOLD.jpg', sourceUrl: 'https://shop/SQ2', source: mfr-acme}
+  - {name: Red, set: Base, productCode: AC-0001, finish: Matte, volumeMl: 22, imageUrl: 'https://cdn/files/Bottle-0001-RED.jpg?v=1', sourceUrl: 'https://shop/SQ1', source: mfr-acme}
+  - {name: Smoke, set: Glaze, productCode: AC-0003, volumeMl: 22, imageUrl: 'https://cdn/files/Bottle-0003-SMOKE.jpg', sourceUrl: 'https://shop/SQ3', source: mfr-acme}
+  - {name: Water, set: Glaze, imageUrl: 'https://cdn/files/Water-0004-.jpg', sourceUrl: 'https://shop/SQ4', source: mfr-acme}
+  candidates:
+  - {name: Mug, url: 'https://shop/SQ5', source: mfr-acme, reason: it fits no range of the brand}

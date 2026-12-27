@@ -1,5 +1,5 @@
 # One number is in every form, and the finish parts each form into sets. The droppers follow the older pots, two pots of one
-# number are one paint, and a number of the archive that the shop has no more is suspected.
+# number are one paint, and a number of the archive that the shop has no more is suspected, in its form alone.
 harvest:
   onlySourceOf: [Humbrol Enamel Washes, Humbrol Auxiliaries]
   ranges:
@@ -35,11 +35,13 @@ archive:
 - {name: Silver, set: Humbrol Acrylics - Metallics, code: '11'}
 - {name: Brass, set: Humbrol Acrylics - Metallics, code: '54'}
 - {name: Beige Green, set: Humbrol Aerosol Sprays - Matt, code: S90}
+- {name: Sea Blue, set: Humbrol Enamels - Gloss, code: '47'}
 expected:
   enrich:
     Beige Green|Humbrol Aerosol Sprays - Matt: {sku: S90, sourceUrl: 'https://shop/AD6090', source: mfr-humbrol, itemNumber: AD6090, finish: Matte, volumeMl: 150, container: spray}
     Brass|Humbrol Acrylics - Metallics: {sku: '54', status: suspected-discontinued, sourceUrl: 'https://uk.humbrol.com', source: mfr-humbrol}
     Gloss Varnish|Humbrol Acrylics - Gloss: {sku: '35', sourceUrl: 'https://shop/DB0035', source: mfr-humbrol, itemNumber: DB0035, finish: Gloss, volumeMl: 14, container: dropper}
+    Sea Blue|Humbrol Enamels - Gloss: {sku: '47', status: suspected-discontinued, sourceUrl: 'https://uk.humbrol.com', source: mfr-humbrol}
     Silver|Humbrol Acrylics - Metallics: {sku: '11', imageUrl: 'https://shop/picture.jpg', sourceUrl: 'https://shop/DB0011', source: mfr-humbrol, priceGbp: 2.89, itemNumber: DB0011, metallic: true, volumeMl: 14, container: dropper}
   additions:
   - {name: Gloss Varnish, set: Humbrol Acrylics (Pot) - Gloss, productCode: '35', sourceUrl: 'https://shop/AB0035', source: mfr-humbrol, itemNumber: AB0035, finish: Gloss, volumeMl: 14, container: pot, status: discontinued, supersededBy: humbrol/Gloss Varnish, additionalItemNumbers: [AB0035EP]}

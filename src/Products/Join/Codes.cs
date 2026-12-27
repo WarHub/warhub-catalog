@@ -11,14 +11,18 @@ internal static partial class Codes
     [
         .. rows.AsParallel().AsOrdered().Select(row =>
         {
-            var isNoCode = row.Source.SkuIsListingId || matches.RejectCodes.Contains(row.Stated.Key, StringComparer.Ordinal);
-            var filed = isNoCode ? null : codes.Normalize(row.Maker!, row.Stated.Sku);
+            var isRejected = matches.RejectCodes.Contains(row.Stated.Key, StringComparer.Ordinal);
+            var filed = isRejected ? null : codes.Normalize(row.Maker!, row.Source.SkuIsListingId ? null : row.Stated.Sku) ?? InTitle(row, codes);
             var given = matches.ReassignCodes.GetValueOrDefault(row.Stated.Key);
             // The shop's own number is kept beside that of the person, unless the person only completed it.
             var isCompleted = given is not null && (filed is null || given.StartsWith(filed, StringComparison.Ordinal));
             return row with { Code = given ?? filed, FiledCode = isCompleted ? given : filed };
         }),
     ];
+
+    private static string? InTitle(Listing row, MakerCodes codes) =>
+        row.Source.CodeFromTitle is { } pattern && DataPattern.Find(pattern).Match(row.Stated.Name ?? "") is { Success: true } title
+            ? codes.Normalize(row.Maker!, title.Groups[1].Value) : null;
 
     /// <summary>
     /// Gives a row without a stated code the one that stands in its pack number, the name of its picture, its tags or its

@@ -116,8 +116,7 @@ public sealed class SwatchRunTests : IDisposable
             $"name: Gone, productCode: A3, imageUrl: 'http://maker.test/gone', {Details("Enamel Flat", "")}",
             $"name: Page, productCode: A4, imageUrl: 'http://maker.test/page', {Details("Enamel Flat", "")}",
             $"name: Clear, productCode: A5, colourless: true, imageUrl: 'http://maker.test/red', {Details("Enamel Flat", "")}",
-            $"name: Unseen, productCode: A6, {Details("Enamel Flat", "")}",
-            $"name: No Code, imageUrl: 'http://maker.test/red', {Details("Enamel Flat", "")}");
+            $"name: Unseen, productCode: A6, {Details("Enamel Flat", "")}");
         AddPictures();
         shop.Files["http://maker.test/page"] = "<html>"u8.ToArray();
         Charts($"{{id: tins, {ByPicture}, {sets}, skipCodes: [A2]}}");
@@ -133,6 +132,18 @@ public sealed class SwatchRunTests : IDisposable
     }
 
     [Fact]
+    public async Task A_paint_without_a_code_goes_by_its_name()
+    {
+        shop.WriteBrand("acme", $"name: Rust, imageUrl: 'http://maker.test/red', {Details("Base", "")}", $"name: Moss, imageUrl: 'http://maker.test/green', {Details("Base", "")}");
+        AddPictures();
+        Charts($"{{id: strokes, {ByPicture}, skipCodes: [Moss]}}");
+        await shop.Run();
+        var (key, entry) = Assert.Single(shop.Swatches("acme"));
+        Assert.Equal(("Rust|Base|", Red.Hex, null), (key, entry.Hex, entry.Code));
+        Assert.Contains("strokes: Moss is #00783C, but stands in skipCodes", shop.Log, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public async Task A_picture_may_be_found_by_the_paints_name()
     {
         shop.WriteBrand("acme", $"name: Blood Red!, productCode: A1, {Details("Base", "")}", $"name: Dissenter, productCode: A2, {Details("Base", "")}");
@@ -142,6 +153,39 @@ public sealed class SwatchRunTests : IDisposable
         Charts("{id: chips, type: item-image, urlTemplate: 'http://maker.test/{name}.png', region: {}, spellings: {Dissenter: disseneter}}");
         await shop.Run();
         Assert.Equal([(Red.Hex, "http://maker.test/blood-red.png"), (Green.Hex, "http://maker.test/disseneter.png")], shop.Swatches("acme").Values.Select(entry => (entry.Hex!, entry.Source!)));
+    }
+
+    [Fact]
+    public async Task A_picture_may_be_found_by_the_paints_number()
+    {
+        shop.WriteBrand("acme", $"name: Red, productCode: A1, imageUrl: 'http://maker.test/bottle', {Details("Base", "")}");
+        AddPictures();
+        shop.Files["http://maker.test/A1.jpg"] = shop.Files["http://maker.test/red"];
+        Charts("{id: chips, type: item-image, urlTemplate: 'http://maker.test/{code}.jpg', region: {}}");
+        await shop.Run();
+        Assert.Equal((Red.Hex, "http://maker.test/A1.jpg"), (Assert.Single(shop.Swatches("acme")).Value.Hex, shop.Swatches("acme").Values.Single().Source));
+    }
+
+    [Fact]
+    public async Task A_picture_at_another_address_than_the_chart_allows_is_not_asked_for()
+    {
+        shop.WriteBrand("acme", $"name: Old, productCode: A1, imageUrl: 'http://maker.test/red', {Details("Base", "")}", $"name: New, productCode: A2, imageUrl: 'http://refuses.test/green', {Details("Base", "")}");
+        AddPictures();
+        Charts($"{{id: tins, {ByPicture}, urlPrefix: 'http://maker.test/'}}");
+        await shop.Run();
+        Assert.Equal(["http://maker.test/red"], shop.Asked);
+        Assert.Equal("Old|Base|A1", Assert.Single(shop.Swatches("acme")).Key);
+    }
+
+    [Fact]
+    public async Task A_picture_of_which_the_whole_address_is_given_is_only_looked_for_with_the_paints_that_have_one()
+    {
+        shop.WriteBrand("acme", $"name: Red, productCode: A1, {Details("Air", "")}", $"name: Red, productCode: B1, {Details("Base", "")}", $"name: Green, productCode: A2, {Details("Air", "")}");
+        AddPictures();
+        Charts("{id: chips, type: item-image, urlTemplate: '{name}', region: {}, spellings: {Red: 'http://maker.test/red'}}");
+        await shop.Run();
+        Assert.Equal([("Red|Air|A1", Red.Hex), ("Red|Base|B1", Red.Hex)], shop.Swatches("acme").Select(entry => (entry.Key, entry.Value.Hex!)));
+        Assert.All(shop.Asked, url => Assert.Equal("http://maker.test/red", url));
     }
 
     [Fact]
@@ -180,6 +224,23 @@ public sealed class SwatchRunTests : IDisposable
         var (key, entry) = Assert.Single(shop.Swatches("acme"));
         Assert.Equal(("One|Base|A1", "#AABBCC", "http://maker.test/1", "stated", Confidence.High), (key, entry.Hex, entry.Source, entry.Method, entry.Confidence));
         Assert.Contains("1 readings not usable" + Environment.NewLine + "  list: A3 is no paint of the catalog", shop.Log, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task A_colour_stated_without_a_code_is_that_of_the_paint_which_the_harvest_found_on_the_page()
+    {
+        shop.WriteBrand("acme", $"name: One, {Details("Base", "")}", $"name: Two, {Details("Inks", "")}", $"name: Three, {Details("Base", "")}", $"name: Four, {Details("Base", "")}");
+        static string Row(int id, string name) => $$"""{"archived":false,"extractor":"x","firstSeen":"2026-01-01","hints":{"hex":"#aabbcc"},"key":"mfr-acme:{{id}}","lastSeen":"2026-01-01","missStreak":0,"name":"{{name}}","url":"http://maker.test/{{id}}"}""" + "\n";
+        shop.Write("evidence/products/mfr-acme/observations.jsonl", Row(1, "RANGE: ONE") + Row(2, "RANGE: TWO") + Row(3, "RANGE: BOTH") + Row(4, "SET"));
+        shop.Write("paints/harvest/acme.yaml", """
+            acme:
+              enrich: {One|Base: {sourceUrl: 'http://maker.test/1'}, Two|Inks: {sourceUrl: 'http://maker.test/2'}}
+              additions: [{name: Three, set: Base, sourceUrl: 'http://maker.test/3', source: mfr-acme}, {name: Four, set: Base, sourceUrl: 'http://maker.test/3', source: mfr-acme}]
+            """);
+        Charts("{id: list, type: stated, source: mfr-acme, sets: [Base]}");
+        await shop.Run(offline: true);
+        Assert.Equal(("One|Base|", "#AABBCC"), (Assert.Single(shop.Swatches("acme")).Key, shop.Swatches("acme")["One|Base|"].Hex));
+        Assert.Contains("  list: RANGE: BOTH is no paint of the catalog", shop.Log, StringComparison.Ordinal);
     }
 
     [Fact]

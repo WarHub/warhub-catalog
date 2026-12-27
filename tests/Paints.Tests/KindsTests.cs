@@ -35,6 +35,7 @@ public class KindsTests
     [InlineData("Steel Legion Drab", "Base", "Colour Standard")]
     [InlineData("Steel Primer", "Base", "Colour Standard")]
     [InlineData("Titanium White", "Base", "Colour Standard")]
+    [InlineData("Titanium Buff", "Base", "Colour Standard")]
     [InlineData("Non-Metallic Gold", "Base", "Colour Standard")]
     [InlineData("Metallic Red", "Base", "Colour Standard Metallic")]
     [InlineData("Red", "Metals", "Colour Metallic Metallic")]

@@ -10,7 +10,7 @@ internal static partial class MakerFacts
     /// <summary>Where the page is, what it shows and costs, and its barcode if that is one. The name is the title as it stands.</summary>
     public static Addition Page(this Observation row) => new()
     {
-        Name = Html.Decode(row.Name).Trim(),
+        Name = Html.Spaced(Html.Decode(row.Name)),
         Set = "",
         ProductCode = string.IsNullOrEmpty(row.Sku) ? null : row.Sku,
         SourceUrl = row.Url ?? "",
@@ -21,6 +21,7 @@ internal static partial class MakerFacts
         PriceEur = row.PriceEur > 0 ? row.PriceEur : null,
         PriceGbp = row.PriceGbp > 0 ? row.PriceGbp : null,
         PriceUsd = row.PriceUsd > 0 ? row.PriceUsd : null,
+        SoldSeparately = row.Hints["onlyInBox"].IsTrue ? false : null,
     };
 
     /// <summary>Every shelf that a shop puts the row on, whatever it calls them.</summary>
@@ -33,7 +34,7 @@ internal static partial class MakerFacts
     public static Addition In(this Addition paint, ShopRange? range) => range is null ? paint : paint with
     {
         Set = range.Set,
-        Name = range.Names.GetValueOrDefault(paint.Name.ToLowerInvariant(), paint.Name),
+        Name = range.Names.GetValueOrDefault(paint.Name.ToLowerInvariant()) ?? range.NamedAs.Replace("{name}", paint.Name, StringComparison.Ordinal),
         VolumeMl = paint.VolumeMl ?? range.VolumeMl,
         Container = paint.Container ?? range.Container,
         Type = paint.Type ?? range.Type,

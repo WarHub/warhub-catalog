@@ -12,6 +12,8 @@ public sealed record RosterInputs
     public required IReadOnlyDictionary<string, PaintMaker> Makers { get; init; }
     /// <summary>What shops still have of the old pots.</summary>
     public StoreFile? Shelf { get; init; }
+    /// <summary>What a person read of the old pots in the former shops: the names of their pictures, an order form.</summary>
+    public MakerList? OldPots { get; init; }
 
     public static RosterInputs From(DataFolder data) => new()
     {
@@ -20,6 +22,7 @@ public sealed record RosterInputs
         RejectEans = data.Matches.RejectEans,
         Makers = data.PaintMakers,
         Shelf = data.Stores.GetValueOrDefault(GwRoster.Citadel),
+        OldPots = data.MakerLists.GetValueOrDefault(GwRoster.Citadel),
     };
 
     internal IReadOnlyList<Observation> RowsOf(string source) => Evidence.GetValueOrDefault(source) ?? [];
@@ -39,7 +42,7 @@ public sealed record RosterResult(IReadOnlyDictionary<string, RosterFile> Roster
 /// </summary>
 public static class GwRoster
 {
-    internal const string Trade = "mfr-gw-trade", Storefront = "mfr-gw-webstore-paints", FormerShop = "arc-gw-webstore";
+    internal const string Trade = "mfr-gw-trade", Storefront = "mfr-gw-webstore-paints", FormerShop = "arc-gw-webstore", FormerShopGuides = "arc-gw-webstore-guides";
     internal const string Citadel = "citadel-colour", Warhammer = "warhammer-colour";
 
     public static RosterResult Run(RosterInputs inputs)
@@ -54,7 +57,7 @@ public static class GwRoster
         Releases.DateByLaunch(pots);
         Releases.WithdrawWhatFormsLeaveOut(pots);
         Names.Give(pots);
-        FormerShopPots.AddTo(pots, inputs.RowsOf(FormerShop), refused);
+        FormerShopPots.AddTo(pots, inputs.RowsOf(FormerShop).Concat(inputs.RowsOf(FormerShopGuides)), inputs.OldPots, refused);
         ShopBarcodes.AddTo(pots, codes, inputs, refused);
 
         var firstReading = inputs.RowsOf(Storefront).Min(row => (DateOnly?)row.FirstSeen);
@@ -90,7 +93,7 @@ public static class GwRoster
             StatusBasis = status.Basis,
             StatusDate = status.Date,
             Introduced = pot.Introduced,
-            ProductCode = pot.MainCode?.Number ?? pot.FormerShopCodes.Max(StringComparer.Ordinal)!,
+            ProductCode = pot.MainCode?.Number ?? pot.FormerShopCodes.Max(StringComparer.Ordinal),
             Ean = ean,
             AdditionalEans = [.. barcodes.Where(barcode => barcode != ean).Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal)],
             ShopBarcodes = [.. pot.ShopBarcodes.Select(barcode => new ShopBarcode(barcode.Key, barcode.Value))],

@@ -34,8 +34,10 @@ public class BoxContentsTests
     [Theory]
     [InlineData("contents: codes, contentsCode: '^(\\d{3})\\b|no\\. (\\d{3})'", "contentCodes", "101,102,103")]
     [InlineData("contents: codes, contentsCode: '\\d{3}'", "contentCodes", "101,102,103")]
+    [InlineData("contents: codes, contentsCode: '(1)0([1-3])'", "contentCodes", "11,12,13")]
     [InlineData("contents: lines", "contentLines", "101 Red,102.,no. 103,101 again")]
     [InlineData("contents: names", "contentNames", "101 Red,no. 103,101 again")]
+    [InlineData("contents: names, contentsCode: '101 (\\w+)'", "contentNames", "Red,again")] // a line says more than the name
     public void Codes_names_and_lines_are_kept_apart(string scope, string hint, string found)
     {
         var shop = Read($"{{id: a, kind: retailer, strategy: s, scope: {{{scope}, contentsOf: box}}}}");

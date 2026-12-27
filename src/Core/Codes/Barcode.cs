@@ -12,19 +12,20 @@ public static class Barcode
 
     /// <summary>
     /// The number as 8 or 13 digits, or null when it is none. Spaces and hyphens may stand in it. Of 14 digits only a unit's
-    /// number, which begins with 0, is a barcode; the others are cases.
+    /// number, which begins with 0, is a barcode; the others are cases. One of 8 digits may be filled up with zeros.
     /// </summary>
     public static string? Normalize(string? printed)
     {
         var digits = string.Concat((printed ?? "").Where(letter => letter is not (' ' or '-')));
         if (digits.Any(letter => !char.IsAsciiDigit(letter)) || digits.All(letter => letter == '0')) return null;
-        return digits.Length switch
+        var barcode = digits.Length switch
         {
             8 or 13 => digits,
             12 => "0" + digits,
             14 when digits[0] == '0' => digits[1..],
             _ => null,
         };
+        return barcode?.Length == 13 && barcode.StartsWith("00000", StringComparison.Ordinal) ? barcode[5..] : barcode;
     }
 
     /// <summary>A barcode we would publish: normalised, with the right check digit. 977 is a magazine, whose issues share it.</summary>

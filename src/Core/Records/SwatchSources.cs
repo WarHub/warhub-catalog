@@ -55,6 +55,7 @@ public sealed record PdfChart : Chart, IJsonOnDeserialized
     public string? Copy { get; init; }
     /// <summary>Counted from 0.</summary>
     public IReadOnlyList<int> Pages { get; init; } = [0];
+    /// <summary>A pattern for the whole word that labels a chip. Its group <c>code</c> is the code, where the chart prints more.</summary>
     public string? CodePattern { get; init; }
     /// <summary>The chips are labelled with the names of the paints of <see cref="Set"/>.</summary>
     public bool AnchorNames { get; init; }
@@ -90,6 +91,11 @@ public sealed record GridImage : Chart
     public required Grid Grid { get; init; }
     public CellCodes? Codes { get; init; }
     public IReadOnlyList<string> Names { get; init; } = [];
+    /// <summary>
+    /// For a chart whose chips stand in no regular order: by code, the top left corner of the cell. The grid then says only how
+    /// large a cell is.
+    /// </summary>
+    public IReadOnlyDictionary<string, Corner> Places { get; init; } = ReadOnlyDictionary<string, Corner>.Empty;
     /// <summary>Places in reading order, counted from 0, that show no paint.</summary>
     public IReadOnlyList<int> SkipCells { get; init; } = [];
     public string? Set { get; init; }
@@ -98,7 +104,9 @@ public sealed record GridImage : Chart
     public int? GradientStops { get; init; }
 }
 
-public sealed record Grid(double CellWidth, double CellHeight, int Cols, int Rows, double OriginX = 0, double OriginY = 0);
+public sealed record Grid(double CellWidth, double CellHeight, int Cols = 1, int Rows = 1, double OriginX = 0, double OriginY = 0);
+
+public sealed record Corner(double X, double Y);
 
 /// <summary>Codes in the order of the cells: a list, or numbers from <paramref name="Start"/> on.</summary>
 public sealed record CellCodes(string Prefix, IReadOnlyList<string>? List = null, int Start = 0, int Pad = 0, int? MaxCount = null);
@@ -109,9 +117,11 @@ public sealed record Region(double X0 = 0.1, double Y0 = 0.1, double X1 = 0.9, d
 /// <summary>One picture for each paint.</summary>
 public sealed record ItemImage : Chart
 {
-    /// <summary>Where the pictures are, with the paint's name for <c>{name}</c>. Left out: at the address that the catalog has for each.</summary>
+    /// <summary>Where the pictures are, with the paint's name for <c>{name}</c> or its number for <c>{code}</c>. Left out: at the address that the catalog has for each.</summary>
     public string? UrlTemplate { get; init; }
-    /// <summary>By name, how the address spells it.</summary>
+    /// <summary>What the address of a picture has to begin with, so that a site that does not want us is never asked.</summary>
+    public string? UrlPrefix { get; init; }
+    /// <summary>By name, how the address spells it. With the template <c>{name}</c>, the address of each paint that is read.</summary>
     public IReadOnlyDictionary<string, string> Spellings { get; init; } = ReadOnlyDictionary<string, string>.Empty;
     /// <summary>Where on the picture the colour is.</summary>
     public Region? Region { get; init; }
@@ -120,7 +130,7 @@ public sealed record ItemImage : Chart
     public string? Set { get; init; }
     /// <summary>What the names of the sets begin with, for a chart of several.</summary>
     public string? SetPrefix { get; init; }
-    /// <summary>Paints whose picture shows another colour than theirs. It is on the sheet, but they do not get it.</summary>
+    /// <summary>Paints, by name where they have no code, whose picture shows another colour than theirs. It is on the sheet, but they do not get it.</summary>
     public IReadOnlyList<string> SkipCodes { get; init; } = [];
     /// <summary>Refuses a region that is as white as a studio's backdrop, because it missed the paint. Off where a paint may be that white.</summary>
     public bool RejectBackdrop { get; init; } = true;
@@ -132,6 +142,8 @@ public sealed record ItemImage : Chart
 public sealed record StatedColours : Chart
 {
     public required string Source { get; init; }
+    /// <summary>Only the paints of these ranges, where the maker shows a stand-in for the others. Left out: all.</summary>
+    public IReadOnlyList<string> Sets { get; init; } = [];
 }
 
 /// <summary>The tiles of Games Workshop's shop for the releases of the brand's roster, checked against colours we know before they fill one.</summary>

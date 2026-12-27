@@ -96,5 +96,5 @@ internal static class TileColours
 
     /// <summary>The article number under which it is sold now, else the last one.</summary>
     public static string CodeOf(Release release) =>
-        release.Skus.Where(sku => sku.Listed == true).Select(sku => sku.Code).Order(StringComparer.Ordinal).FirstOrDefault() ?? release.ProductCode;
+        release.Skus.Where(sku => sku.Listed == true).Select(sku => sku.Code).Order(StringComparer.Ordinal).FirstOrDefault() ?? release.ProductCode!; // what has a picture has a code
 }

@@ -1,3 +1,5 @@
+using System.Collections.ObjectModel;
+using System.Globalization;
 using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
 using WarHub.Catalog.Core;
@@ -7,8 +9,8 @@ namespace WarHub.Catalog.Acquire;
 /// <summary>Paint makers' own shops made with Shopify. Names, types, tags and shelves are kept as the shop has them; which range a paint belongs to is read out of them later.</summary>
 public static partial class ShopifyPaints
 {
-    /// <param name="Currency">Of every price; the list does not say.</param>
-    public sealed record Options(Currency Currency) : IJsonOnDeserialized
+    /// <param name="Currency">Of every price; the list does not say. Null for one we have no field for; the prices then are none.</param>
+    public sealed record Options(Currency? Currency) : IJsonOnDeserialized
     {
         /// <summary>What stands before every path where the shop has several languages: <c>/en</c>.</summary>
         public string PathPrefix { get; init; } = "";
@@ -28,17 +30,30 @@ public static partial class ShopifyPaints
         public IReadOnlyList<string> IncludeTags { get; init; } = [];
         /// <summary>A pattern for the whole number of a paint, where the shop files its paints under no type.</summary>
         public string? IncludeCodes { get; init; }
+        /// <summary>A pattern for something in the titles that are read, where neither type nor tag tells a paint from a shirt.</summary>
+        public string? IncludeTitles { get; init; }
+        /// <summary>A product is sold in several colours, and each is an article of its own.</summary>
+        public bool Variants { get; init; }
+        /// <summary>A product is sold in several sizes. The smallest is the paint, and its number and price count.</summary>
+        public bool SizeVariants { get; init; }
+        /// <summary>By the hint that keeps it, the line of the text after which a fact stands: <c>{finish: Finish}</c>.</summary>
+        public IReadOnlyDictionary<string, string> Facts { get; init; } = ReadOnlyDictionary<string, string>.Empty;
         /// <summary>The titles and texts print sizes.</summary>
         public bool Sizes { get; init; }
         /// <summary>The shop states no barcodes, so no product's page is read.</summary>
         public bool SkipDetails { get; init; }
 
-        void IJsonOnDeserialized.OnDeserialized() => DataPattern.Check(IncludeCodes);
+        void IJsonOnDeserialized.OnDeserialized()
+        {
+            DataPattern.Check(IncludeCodes);
+            DataPattern.Check(IncludeTitles);
+        }
 
         public bool Takes(ShopifyProduct product) =>
             (Vendors.Count == 0 || Vendors.Contains(product.Vendor, StringComparer.OrdinalIgnoreCase))
             && ((IncludeTypes.Count == 0 && IncludeTags.Count == 0) || IncludeTypes.Contains(product.ProductType, StringComparer.Ordinal) || product.Tags.Intersect(IncludeTags, StringComparer.Ordinal).Any())
-            && (IncludeCodes is null || DataPattern.Whole(IncludeCodes).IsMatch(product.Sku ?? ""));
+            && (IncludeCodes is null || DataPattern.Whole(IncludeCodes).IsMatch(product.Sku ?? ""))
+            && (IncludeTitles is null || DataPattern.Find(IncludeTitles).IsMatch(product.Title));
     }
 
     /// <param name="Shelves">The shelves of our scope that hold it.</param>
@@ -73,7 +88,7 @@ public static partial class ShopifyPaints
         foreach (var shelf in options.Collections.Cast<string?>().Concat(options.Collections.Count == 0 || options.StoreWide ? [null] : []))
         {
             var (products, isWhole) = await ShopifyShop.List(site, $"{options.PathPrefix}{(shelf is null ? "" : $"/collections/{shelf}")}/products.json", stop);
-            found.AddRange(products.Select(product => (product, shelf)));
+            found.AddRange(products.SelectMany(product => options.Variants ? product.Colours() : [options.SizeVariants ? WithSmallestFirst(product) : product]).Select(product => (product, shelf)));
             whole &= isWhole;
         }
         return ([.. found.GroupBy(entry => entry.Product.Handle, StringComparer.Ordinal)
@@ -91,7 +106,9 @@ public static partial class ShopifyPaints
             ["collections"] = item.Shelves,
             ["grams"] = product.First is { Grams: > 0 } variant ? variant.Grams : null,
             ["sizes"] = options.Sizes ? SizesIn(product) : [],
+            ["ml"] = options.SizeVariants ? Millilitres(product.First) : null,
         };
+        foreach (var (hint, label) in options.Facts) hints[hint] = Fact(product.Description, label);
         BoxContents.AddTo(hints, source, product.Title, product.Sku, product.Description);
         return new(product.Handle, product.Title)
         {
@@ -101,10 +118,17 @@ public static partial class ShopifyPaints
             Ean = barcode,
             ImageUrl = product.Picture,
             Availability = product.Availability,
-            Prices = Prices.Of(options.Currency, product.First?.ListPrice),
+            Prices = options.Currency is { } currency ? Prices.Of(currency, product.First?.ListPrice) : default,
             Hints = hints,
         };
     }
+
+    private static ShopifyProduct WithSmallestFirst(ShopifyProduct product) => product with { Variants = [.. product.Variants.OrderBy(variant => Millilitres(variant) ?? int.MaxValue)] };
+
+    private static int? Millilitres(ShopifyVariant? variant) => VariantSize().Match(variant?.Title ?? "") is { Success: true } size ? int.Parse(size.Groups[1].ValueSpan, CultureInfo.InvariantCulture) : null;
+
+    private static string? Fact(string? text, string label) =>
+        Html.Lines(text ?? "").Where(line => line.Length > 0).SkipWhile(line => !line.TrimEnd(':').Equals(label, StringComparison.OrdinalIgnoreCase)).ElementAtOrDefault(1);
 
     /// <summary>Every size that the title and then the text print, written as <c>18 ml</c> or <c>8 x 18 ml</c>.</summary>
     private static string[] SizesIn(ShopifyProduct product) =>
@@ -115,5 +139,6 @@ public static partial class ShopifyPaints
     ];
 
     [GeneratedRegex("<[^>]+>", RegexOptions.CultureInvariant)] private static partial Regex Tag();
+    [GeneratedRegex(@"^([0-9]{1,4})\s?ml\z", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase)] private static partial Regex VariantSize();
     [GeneratedRegex(@"\b(?:([0-9]{1,3})\s?x\s?)?([0-9]{1,4})\s?(ml|g)\b", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase)] private static partial Regex Size();
 }

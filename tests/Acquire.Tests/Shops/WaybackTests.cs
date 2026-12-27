@@ -46,6 +46,47 @@ public class WaybackTests
         Assert.Equal((new DateOnly(2026, 3, 1), "shopify-jsonld@1", 2), (cursor.AskedOn, cursor.Reader, cursor.Pages.Count));
     }
 
+    [Fact]
+    public async Task A_page_may_have_had_several_addresses_and_its_picture_may_still_be_at_the_shop()
+    {
+        using var folder = new TestFolder();
+        folder.Write("catalog/taxonomy/manufacturers.yaml", "manufacturers: [{slug: acme, name: Acme, vendorNames: [Acme Games]}]");
+        var source = Shop(@"extractor: shoper, everyCapture: true, manufacturer: Acme Games, servesPictures: true, pageNumber: '^/p/[^/]+/(\d+)$'");
+        var site = new Site(new Map<string>
+        {
+            [Index + "&showNumPages=true"] = "1\n",
+            [Index + "&output=json&fl=original,timestamp,statuscode&page=0"] =
+                """[["original","timestamp","statuscode"],["http://old.test/p/tank/7","20200101000000","200"],["http://old.test/p/big-tank/7","20210101000000","200"]]""",
+            ["/web/20210101000000id_/http://old.test/p/big-tank/7"] = """<h1 itemprop="name">Big Tank</h1><link itemprop="image" href="/gfx/7.jpg" />""",
+        });
+        var sweep = await Wayback.Read(new(source, site.Client(), folder.Data, new(2026, 3, 1)), Stop);
+        Assert.Equal(("7", "Big Tank", "http://old.test/gfx/7.jpg"), sweep.Rows.Select(row => (row.Id, row.Name, row.ImageUrl)).Single());
+    }
+
+    [Fact]
+    public async Task What_has_no_page_of_its_own_is_read_where_the_shop_shows_it()
+    {
+        static string Tile(string title, int number) => $"""<div data-product-id="{number}" data-category="Tanks" class="product"><a href="/p/tank-{number}/{number}" title="{title}"></a></div>""";
+        using var folder = new TestFolder();
+        folder.Write("catalog/taxonomy/manufacturers.yaml", "manufacturers: [{slug: acme, name: Acme, vendorNames: [Acme Games]}]");
+        var source = Shop(@"extractor: shoper, everyCapture: true, manufacturer: Acme Games, urlInclude: '/p/', pageNumber: '^/p/[^/]+/(\d+)$', shownCode: '^(T\d+)', cdxShelves: [old.test/c/*], shelfInclude: '/c/tanks$'");
+        var site = new Site(new Map<string>
+        {
+            [Index + "&showNumPages=true"] = "1\n",
+            [Index + "&output=json&fl=original,timestamp,statuscode&page=0"] =
+                """[["original","timestamp","statuscode"],["http://old.test/p/tank-1/1","20200101000000","200"],["http://old.test/p/tank-2/2","20200101000000","200"]]""",
+            ["/cdx/search/cdx?url=old.test%2Fc%2F%2A&showNumPages=true"] = "1\n",
+            ["/cdx/search/cdx?url=old.test%2Fc%2F%2A&output=json&fl=original,timestamp,statuscode&page=0"] =
+                """[["original","timestamp","statuscode"],["http://old.test/c/tanks","20210101000000","200"],["http://old.test/c/tanks?sort=1","20210101000000","200"]]""",
+            ["/web/20200101000000id_/http://old.test/p/tank-1/1"] = """<h1 itemprop="name">T1 Own Page</h1><meta itemprop="sku" content="T9_2020">""" + Tile("T3 Old Name", 3),
+            ["/web/20210101000000id_/http://old.test/c/tanks"] = Tile("T1 Tile", 1) + Tile("T2 Lost Page", 2) + Tile("T3 New Name", 3) + Tile("No Number", 4),
+        });
+        var sweep = await Wayback.Read(new(source, site.Client(), folder.Data, new(2026, 3, 1)), Stop);
+        Assert.Equal([("1", "T1 Own Page", "T1", "20200101000000"), ("T2", "T2 Lost Page", "T2", "20210101000000"), ("T3", "T3 New Name", "T3", "20210101000000")],
+            sweep.Rows.Select(row => (row.Id, row.Name, row.Sku, row.Hints["archiveTimestamp"].Text)));
+        Assert.Empty(sweep.Misread!);
+    }
+
     [Theory]
     [InlineData("", 29, 0)]
     [InlineData("", 30, 1)]
@@ -67,6 +108,38 @@ public class WaybackTests
         var site = new Site(new Map<string> { [Index + "&showNumPages=true"] = "0\n" });
         var sweep = await Wayback.Read(new(Shop("extractor: shopify-jsonld"), site.Client(), folder.Data, new(2026, 3, 1)), Stop);
         Assert.Equal((0, 1), (sweep.Rows.Count, site.Asked.Count));
+    }
+
+    [Fact]
+    public async Task A_page_of_several_products_gives_a_row_for_each_and_the_last_page_counts()
+    {
+        static string Guide(params int[] pots) => $$"""[{"bundles":[{"paints":[{{string.Join(',', pots.Select(pot => $$"""{"id":"9910000000{{pot}}","title":"Red {{pot}}","productTitle":"Citadel Base"}"""))}}]}]}]""";
+        var (sweep, _) = await Read($"{Copy("/a")}, {Copy("/b")}, {Copy("/c")}", new()
+        {
+            ["/web/20200101000000id_/http://old.test/a"] = Guide(1, 2), ["/web/20200101000000id_/http://old.test/b"] = Guide(2, 3), ["/web/20200101000000id_/http://old.test/c"] = Guide(),
+        }, extractor: "gw-paint-guides, manufacturer: Acme, potsMl: {Base: 12}");
+        Assert.Equal(["99100000001 /a", "99100000002 /b", "99100000003 /b"], sweep.Rows.Select(row => $"{row.Id} {new Uri(row.Url!).AbsolutePath}").ToList());
+        Assert.Empty(sweep.Misread!);
+    }
+
+    [Theory]
+    [InlineData(null, 2)]
+    [InlineData("'20050101000000/p': '20050101000000', '20090101000000/p': '20090101000000'", 0)]
+    [InlineData("'20090101000000/p': '20090101000000'", 2)] // or the older copy would have the last word
+    public async Task Copies_that_a_person_chose_are_read_without_the_index_and_the_newest_counts(string? read, int asked)
+    {
+        using var folder = new TestFolder();
+        folder.Write("catalog/taxonomy/manufacturers.yaml", "manufacturers: [{slug: acme, name: Acme, vendorNames: []}]");
+        if (read is not null) folder.Write("evidence/products/old/cursor.yaml", $"reader: reaper-paints@1\nread: {{{read}}}");
+        var source = Yaml.Parse<Source>($"{{id: old, kind: archive, strategy: s, baseUrl: '{Site.Address}', scope: {{extractor: reaper-paints, manufacturer: Acme, copies: ['20090101000000 http://old.test/p', '20050101000000 http://old.test/p']}}}}", "f");
+        var site = new Site(new Map<string>
+        {
+            ["/web/20050101000000id_/http://old.test/p"] = "<img alt=\"9001: RED\"><img alt=\"9002: BLUE\">", ["/web/20090101000000id_/http://old.test/p"] = "<img alt=\"09001: Red\">",
+        });
+        var sweep = await Wayback.Read(new(source, site.Client(), folder.Data, new(2026, 3, 1)), Stop);
+        Assert.Equal(asked, site.Asked.Count);
+        if (asked > 0) Assert.Equal(["09001 Red 20090101000000", "09002 BLUE 20050101000000"], sweep.Rows.Select(row => $"{row.Id} {row.Name} {row.Hints["archiveTimestamp"].Text}").Order(StringComparer.Ordinal).ToList());
+        Assert.Equal(2, ((Wayback.Index)sweep.Cursor!).Read.Count);
     }
 
     [Theory]

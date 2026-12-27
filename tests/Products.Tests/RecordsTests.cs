@@ -305,12 +305,14 @@ public class RecordsTests
     [InlineData("{contentLines: [1x Red], contentNames: ['PBK7, PR83:1, PB15.3 – Sepia', Ochre – Series 3 (PBR 48)]}", ContentsFrom.Description, "Sepia | Ochre")]
     [InlineData("{contentNames: [Red], contentCodes: [C, D]}", ContentsFrom.Description, "C | D")]
     [InlineData("{contentNames: [Red, Blue], contentCodes: [C, D]}", ContentsFrom.Description, "Red | Blue")]
+    [InlineData("{contentNames: [2x Red, '- Blue', '- 3x Green']}", ContentsFrom.Description, "2 Red | Blue | 3 Green")]
     [InlineData("{contentLines: [1x Red, 1x Blue], description: '- AK11001 White<br>- AK11002 Black'}", ContentsFrom.Description, "AK11001 White | AK11002 Black")]
     [InlineData("{description: '<ul><li>2x AK11001 - White</li><li>AK11001: White &amp; more</li><li><b>1 x AK11002 Black</b></li></ul><p>Not included:</p>- AK11003 Red'}", ContentsFrom.Description,
         "2 AK11001 White | AK11001 White & more | 1 AK11002 Black")]
     [InlineData("{description: '<span class=\"collapseomatic\">x</span><br>- AK11001 White<br>- AK11002 Black<span class=\"collapseomatic\">x</span><br>- AK11001 Blanco'}", ContentsFrom.Description, "AK11001 White | AK11002 Black")]
     [InlineData("{description: '- AK11001 White<br>- AK11002 Black<br>No incluidos:<br>- AK11003 Red'}", ContentsFrom.Description, "AK11001 White | AK11002 Black")]
     [InlineData("{description: '- AK11001 White<br>- AK11002 Black<br>Optional material:<br>- AK11003 Red'}", ContentsFrom.Description, "AK11001 White | AK11002 Black")]
+    [InlineData("{description: 'Box not included.<br>- RC960 &#8211; Dark Green<br>- AKABT015 Shadow Brown<br>- AKMQ007 JADE<br>- AKG02'}", ContentsFrom.Description, "RC960 Dark Green | AKABT015 Shadow Brown | AKMQ007 JADE | AKG02")]
     [InlineData("{description: '- AK11001 White<br>- AK11001 White'}", null, "")] // one code alone is a hint at another product
     public void What_a_box_holds_is_told_in_one_of_five_ways(string hints, ContentsFrom? from, string items)
     {

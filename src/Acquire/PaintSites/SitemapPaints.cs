@@ -22,22 +22,25 @@ public static partial class SitemapPaints
         public string UrlInclude { get; init; } = "";
         /// <summary>A pattern for the address of a product. Its group <c>id</c> is the shop's number for it, <c>category</c> its shelf.</summary>
         public string ProductUrl { get; init; } = @"/(?<category>[^/]+)/(?<id>[0-9]+)-[^/]+\.html$";
-        /// <summary>Where a page states a fact, for a shop without data for search engines.</summary>
+        /// <summary>A pattern that finds each shelf that the page says its product stands on, in its first group.</summary>
+        public string? Shelves { get; init; }
+        /// <summary>Where a page states a fact that its data for search engines leaves out.</summary>
         public Patterns? Page { get; init; }
         /// <summary>Of the price that <see cref="Page"/> finds.</summary>
         public Currency? Currency { get; init; }
 
         void IJsonOnDeserialized.OnDeserialized()
         {
-            if (Page is not null && Currency is null) throw new JsonException("page finds a price, and no currency says of which money");
-            foreach (var pattern in (string?[])[UrlInclude, ProductUrl, Page?.Name, Page?.Mpn, Page?.Ml, Page?.Price, Page?.ImageUrl, Page?.Description]) DataPattern.Check(pattern);
+            if (Page?.Price is not null && Currency is null) throw new JsonException("page finds a price, and no currency says of which money");
+            foreach (var pattern in (string?[])[UrlInclude, ProductUrl, Shelves, Page?.Name, Page?.Mpn, Page?.Ml, Page?.Price, Page?.ImageUrl, Page?.Description, Page?.Hex]) DataPattern.Check(pattern);
         }
     }
 
     /// <summary>For each fact a pattern with the fact in its first group.</summary>
     /// <param name="Mpn">The maker's number.</param>
     /// <param name="Description">The text that lists what a box holds.</param>
-    public sealed record Patterns(string Name, string Mpn, string Ml, string Price, string ImageUrl, string Description);
+    /// <param name="Hex">The colour, as a number.</param>
+    public sealed record Patterns(string? Name = null, string? Mpn = null, string? Ml = null, string? Price = null, string? ImageUrl = null, string? Description = null, string? Hex = null);
 
     /// <summary>What a product's page says.</summary>
     public sealed record Facts : IPageFacts
@@ -54,8 +57,12 @@ public static partial class SitemapPaints
         public string? Availability { get; init; }
         public string? ImageUrl { get; init; }
         public int? Ml { get; init; }
+        public IReadOnlyList<string> Shelves { get; init; } = [];
+        public string? Hex { get; init; }
         public IReadOnlyList<string> ContentLines { get; init; } = [];
         public IReadOnlyList<string> ContentCodes { get; init; } = [];
+        /// <summary>The same product in its other forms, each with a code of its own.</summary>
+        public IReadOnlyList<Facts> Variants { get; init; } = [];
         public int? DetailMisses { get; init; }
 
         [JsonIgnore] public string? Sku => Mpn ?? Reference;
@@ -78,7 +85,7 @@ public static partial class SitemapPaints
         var counts = new Tally { ["products_seen"] = products.Count };
         var pages = await run.Cursor<PagesReadOnce<Facts>>().ReadDue(run, products.ToDictionary(product => product.Key, product => product.Value.Url, StringComparer.Ordinal), counts,
             (id, html) => FactsOf(html, products[id], options, run.Source), stop);
-        var rows = products.Values.Select(product => pages.Of(product.Id) is { } facts ? ToRow(product, facts, maker) : null).OfType<Row>();
+        var rows = products.Values.SelectMany(product => pages.Of(product.Id) is { } facts ? ToRows(product, facts, maker) : []);
         return new([.. rows], Full: pages.Due(products.Keys).Count == 0) { Cursor = pages, Counts = counts };
     }
 
@@ -104,49 +111,72 @@ public static partial class SitemapPaints
     /// <summary>Null when the page names no product. What a box holds is decided here, because the page is not kept.</summary>
     public static Facts? FactsOf(string html, Product product, Options options, Source source)
     {
-        var (facts, description) = options.Page is { } page ? ByPatterns(html, page, options.Currency!.Value, source.BaseUrl!) : ByData(html);
+        var (facts, description) = ByData(html);
+        if (options.Page is { } page) (facts, description) = ByPatterns(html, page, options.Currency, source.BaseUrl!, facts, description);
         if (facts.Name is null) return null;
-        var hints = HintsOf(product);
+        if (options.Shelves is { } shelves) facts = facts with { Shelves = [.. DataPattern.Find(shelves).Matches(html).Select(shelf => Html.Trimmed(shelf.Groups[1].Value)).OfType<string>().Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal)] };
+        var hints = HintsOf(product, facts);
         BoxContents.AddTo(hints, source, facts.Name, facts.Sku, description);
         return facts with { ContentLines = hints["contentLines"].Texts, ContentCodes = hints["contentCodes"].Texts };
     }
 
-    private static (Facts, string Description) ByPatterns(string html, Patterns page, Currency currency, string baseUrl)
+    private static (Facts, string Description) ByPatterns(string html, Patterns page, Currency? currency, string baseUrl, Facts facts, string description)
     {
-        string Found(string pattern) => DataPattern.Find($"(?s){pattern}").Match(html).Groups[1].Value;
-        string? Said(string pattern) => Html.Trimmed(Found(pattern));
-        return (new()
+        string? Found(string? pattern) => pattern is null ? null : DataPattern.Find($"(?s){pattern}").Match(html).Groups[1].Value;
+        string? Said(string? pattern) => Html.Trimmed(Found(pattern));
+        return (facts with
         {
-            Name = Said(page.Name),
-            Mpn = Said(page.Mpn),
-            Ml = Said(page.Ml) is { } size ? int.Parse(size, CultureInfo.InvariantCulture) : null,
-            Prices = Prices.Of(currency, Prices.Printed(Said(page.Price))),
-            ImageUrl = Said(page.ImageUrl) is { } picture ? Links.Whole(picture, baseUrl) : null,
-        }, Found(page.Description));
+            Name = Said(page.Name) ?? facts.Name,
+            Mpn = Said(page.Mpn) ?? facts.Mpn,
+            Ml = Said(page.Ml) is { } size ? int.Parse(size, CultureInfo.InvariantCulture) : facts.Ml,
+            Prices = page.Price is null ? facts.Prices : Prices.Of(currency!.Value, Prices.Printed(Said(page.Price))),
+            ImageUrl = Said(page.ImageUrl) is { } picture ? Links.Whole(picture, baseUrl) : facts.ImageUrl,
+            Hex = Said(page.Hex),
+        }, Found(page.Description) ?? description);
     }
 
     private static (Facts, string Description) ByData(string html)
     {
-        var description = Description().Match(html).Groups[1].Value;
-        if (JsonLd.Products(html) is not [var product, ..]) return (new(), description);
+        var text = Description().Match(html).Groups[1].Value;
+        if (JsonLd.Products(html) is [var product, ..])
+        {
+            var description = text.Length > 0 ? text : JsonLd.Text(product, "description") ?? "";
+            return (ByData(product) with
+            {
+                Mpn = Html.Trimmed(Code().Match(html).Groups[1].Value),
+                Ml = Html.Lines(description).Select(line => Number(Content().Match(line))).FirstOrDefault(size => size is not null),
+            }, description);
+        }
+        Facts[] forms = [.. JsonLd.Nodes(html, "ProductGroup").Take(1).SelectMany(group => JsonLd.Items(group, "hasVariant")).Where(form => form.ValueKind == JsonValueKind.Object).Select(ByData)];
+        return (forms is [var first, .. var others] ? first with { Variants = others } : new(), text);
+    }
+
+    private static Facts ByData(JsonElement product)
+    {
         var offer = JsonLd.Items(product, "offers").FirstOrDefault(product); // without an offer there is no price in either
-        return (new()
+        return new()
         {
             Name = JsonLd.Text(product, "name"),
-            Mpn = Html.Trimmed(Code().Match(html).Groups[1].Value),
             Reference = JsonLd.Text(product, "sku"),
             Ean = Barcode.Digits(JsonLd.Barcode(product)),
             Prices = Prices.Parse(JsonLd.Text(offer, "priceCurrency")) is { } currency ? Prices.Of(currency, Prices.Printed(JsonLd.Text(offer, "price"))) : default,
             Availability = JsonLd.Text(offer, "availability") is { } state ? Capital().Replace(state.Split('/')[^1], "_$0").ToLowerInvariant() : null, // "https://schema.org/InStock"
-            ImageUrl = JsonLd.Items(product, "image").Select(picture => picture.GetString()).FirstOrDefault(),
-            Ml = Html.Lines(description).Select(line => Number(Content().Match(line))).FirstOrDefault(size => size is not null),
-        }, description);
+            ImageUrl = JsonLd.Items(product, "image").Select(picture => picture.ValueKind == JsonValueKind.Object ? JsonLd.Text(picture, "contentUrl") : picture.GetString()).FirstOrDefault(),
+        };
     }
+
+    /// <summary>The product, and each of its other forms under its number and its own code.</summary>
+    public static IEnumerable<Row> ToRows(Product product, Facts facts, string maker) =>
+    [
+        ToRow(product, facts, maker),
+        .. facts.Variants.Where(form => form is { Name: not null, Sku: not null }).Select(form => ToRow(product with { Id = $"{product.Id}-{form.Sku}" }, form, maker)),
+    ];
 
     public static Row ToRow(Product product, Facts facts, string maker)
     {
-        var hints = HintsOf(product);
+        var hints = HintsOf(product, facts);
         hints["ml"] = Number(Size().Match(facts.Name!)) ?? facts.Ml;
+        hints["hex"] = Colour.Hex(facts.Hex);
         hints["reference"] = facts.Reference == facts.Sku ? null : facts.Reference;
         hints["contentLines"] = facts.ContentLines.ToArray();
         hints["contentCodes"] = facts.ContentCodes.ToArray();
@@ -163,7 +193,7 @@ public static partial class SitemapPaints
         };
     }
 
-    private static Hints HintsOf(Product product) => new() { ["category"] = "paint", ["categorySlug"] = product.Shelf };
+    private static Hints HintsOf(Product product, Facts facts) => new() { ["category"] = "paint", ["categorySlug"] = product.Shelf, ["shelves"] = facts.Shelves.ToArray() };
 
     private static int? Number(Match found) => found.Success ? int.Parse(found.Groups[1].Value, CultureInfo.InvariantCulture) : null;
 

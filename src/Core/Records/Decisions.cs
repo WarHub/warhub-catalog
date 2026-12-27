@@ -1,3 +1,4 @@
+using System.Collections.ObjectModel;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
@@ -97,6 +98,8 @@ public sealed record SetRefs
 {
     /// <summary>By maker, the ranges in which the names in its boxes are looked for. The first entry that fits the box counts.</summary>
     public required IReadOnlyDictionary<string, IReadOnlyList<RangeOrder>> Ranges { get; init; }
+    /// <summary>By maker, how its boxes print a paint together with its range. The first entry that fits the box and the whole name counts.</summary>
+    public IReadOnlyDictionary<string, IReadOnlyList<PrintedInBox>> Printed { get; init; } = ReadOnlyDictionary<string, IReadOnlyList<PrintedInBox>>.Empty;
     /// <summary>By the id of a box, the code or name it prints and the one it means.</summary>
     [JsonPropertyName("setRefs")]
     public required IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>> Corrections { get; init; }
@@ -106,9 +109,41 @@ public sealed record RangeOrder : IJsonOnDeserialized
 {
     /// <summary>Left out: every box.</summary>
     public string? NameMatches { get; init; }
-    public required IReadOnlyList<string> Order { get; init; }
+    /// <summary>A pattern for the whole code of a box, where boxes of one name differ. Left out: every box.</summary>
+    public string? CodeMatches { get; init; }
+    /// <summary>
+    /// The ranges of which the box has pots, each with what a pot holds in millilitres. Of several paints of one name only those
+    /// count. Left out: all.
+    /// </summary>
+    public IReadOnlyDictionary<string, int> PotsMl { get; init; } = ReadOnlyDictionary<string, int>.Empty;
+    public IReadOnlyList<string> Order { get; init; } = [];
 
-    void IJsonOnDeserialized.OnDeserialized() => DataPattern.Check(NameMatches);
+    void IJsonOnDeserialized.OnDeserialized()
+    {
+        DataPattern.Check(NameMatches);
+        DataPattern.Check(CodeMatches);
+        if (Order.Count + PotsMl.Count == 0) throw new JsonException("a rule about ranges needs order or potsMl");
+    }
+
+    public bool IsAbout(Product box) => (NameMatches is null || DataPattern.Find(NameMatches, ignoreCase: true).IsMatch(box.Name))
+        && (CodeMatches is null || (box.ProductCode is { } code && DataPattern.Whole(CodeMatches).IsMatch(code)));
+}
+
+public sealed record PrintedInBox : IJsonOnDeserialized
+{
+    /// <summary>Left out: every box.</summary>
+    public string? NameMatches { get; init; }
+    /// <summary>A pattern for all that the box prints. Its group <c>name</c> is the name of the paint.</summary>
+    public required string Item { get; init; }
+    public required string Set { get; init; }
+    /// <summary>How we write that name in the range.</summary>
+    public string NamedAs { get; init; } = "{name}";
+
+    void IJsonOnDeserialized.OnDeserialized()
+    {
+        DataPattern.Check(NameMatches);
+        DataPattern.Check(Item);
+    }
 }
 
 /// <summary><c>catalog/retained-eans.yaml</c>: by product id, published barcodes that no source states any more.</summary>

@@ -34,7 +34,10 @@ public static class Readers
         new("tamiya", "tamiya@1", typeof(Tamiya.Options), Tamiya.Read),
         new("mr-hobby", "mr-hobby@1", typeof(MrHobby.Options), MrHobby.Read, Queue: _ => true),
         new("italeri-colours", "italeri-colours@1", typeof(ItaleriColours.Options), ItaleriColours.Read),
+        new("gaianotes", "gaianotes@1", typeof(Gaianotes.Options), Gaianotes.Read),
         new("trans-atlantis", "trans-atlantis@1", typeof(TransAtlantis.Options), TransAtlantis.Read),
+        new("set-pages", "set-pages@1", typeof(SetPages.Options), SetPages.Read),
+        new("warcolours", "warcolours@1", typeof(Warcolours.Options), Warcolours.Read),
     ];
 
     public static Reader? Named(string strategy) => All.FirstOrDefault(reader => reader.Strategy == strategy);

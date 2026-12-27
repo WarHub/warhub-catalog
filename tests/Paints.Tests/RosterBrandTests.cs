@@ -359,7 +359,7 @@ public class RosterBrandTests
             Published =
             [
                 WasReleased($"{known}/large", large.Name, "n1/24ml", "99100000002") with { Details = Was("", "", hex: "#FF0000").Details },
-                .. largest.Select(release => WasReleased("new/largest", "Red", release.ReleaseKey, release.ProductCode) with { Details = Was("", "", hex: "#EE0000").Details }),
+                .. largest.Select(release => WasReleased("new/largest", "Red", release.ReleaseKey, release.ProductCode!) with { Details = Was("", "", hex: "#EE0000").Details }),
             ],
         };
         Assert.Equal(expected, small.Paints.Single(paint => paint.ReleaseKey == "n1/12ml").Details.Hex);

@@ -41,6 +41,13 @@ public class GridImageReaderTests
         Assert.Equal("B007 #0000C8, B008 #3200C8", Show(GridImageReader.Read(Picture(), Chart with { Codes = new("B", Start: 7, Pad: 3, MaxCount: 2) })));
 
     [Fact]
+    public void Chips_in_no_order_are_read_where_a_person_found_them()
+    {
+        var places = new Dictionary<string, Corner>(StringComparer.Ordinal) { ["B2"] = new(30, 25), ["B1"] = new(10, 5) };
+        Assert.Equal("B2 #3264C8, B1 #0000C8", Show(GridImageReader.Read(Picture(), Chart with { Codes = null, Grid = new(20, 20), Places = places })));
+    }
+
+    [Fact]
     public void A_cell_beyond_the_picture_is_left_out() => Assert.Equal("A1 #0000C8, A4 #0064C8", Show(GridImageReader.Read(Picture(width: 50), Chart)));
 
     [Fact]

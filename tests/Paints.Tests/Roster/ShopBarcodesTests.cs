@@ -77,6 +77,16 @@ public class ShopBarcodesTests
         Assert.Null(Place(Named("Red")));
     }
 
+    [Theory]
+    [InlineData("Air: Red", 24)]
+    [InlineData("Air: Red 24ml", 24)]
+    [InlineData("Air: Red 12ml", 12)]
+    public void A_title_without_a_size_means_the_pot_that_the_trade_files_have(string title, int ml)
+    {
+        var small = new SmallRoster { Trade = [Row(Old, "AIR: RED (24ML)")], FormerShop = [FormerPage("99189900001", "Air: Red (12ml)")], OtherShops = [Sold("shop", title, Ean(1), "21-01")] };
+        Assert.Equal((2, FormattableString.Invariant($"citadel-colour gw:21-01/air/{ml}ml")), (small.Releases.Count, Place(small)));
+    }
+
     [Fact]
     public void The_shops_that_state_a_barcode_are_named_and_the_highest_is_the_newest_pot()
     {

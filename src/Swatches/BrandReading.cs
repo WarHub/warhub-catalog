@@ -19,6 +19,18 @@ public sealed class BrandReading(string slug, DataFolder data, Downloads downloa
     /// <summary>What earlier runs have written.</summary>
     public IReadOnlyDictionary<string, SwatchEntry> Committed { get; } = data.Swatches.GetValueOrDefault(slug) ?? new Dictionary<string, SwatchEntry>(StringComparer.Ordinal);
 
+    /// <summary>The paint that the harvest found on this page, for a shop without numbers.</summary>
+    public Paint? OnPage(string? url) => url is not null && Pages.TryGetValue(url, out var paint) ? paint : null;
+
+    private Dictionary<string, Paint> Pages => field ??= PagesOf(data.Harvests.GetValueOrDefault(slug) ?? new());
+
+    private Dictionary<string, Paint> PagesOf(HarvestFile harvest) =>
+        harvest.Enrich.Select(known => (Url: known.Value.SourceUrl, Key: PaintKey.Parse(known.Key)))
+            .Concat(harvest.Additions.Select(paint => (Url: (string?)paint.SourceUrl, Key: new PaintKey(paint.Name, paint.Set, paint.ProductCode))))
+            .Where(paint => paint.Url is not null && Paints.Meant(paint.Key) is not null)
+            .GroupBy(paint => paint.Url!, StringComparer.Ordinal).Where(page => page.Count() == 1) // several on one page: it does not say which
+            .ToDictionary(page => page.Key, page => Paints.Meant(page.Single().Key)!, StringComparer.Ordinal);
+
     public void Log(string line) => log.WriteLine($"{slug}{line}");
 
     /// <summary>Notes a reading or a file that gave no colour.</summary>

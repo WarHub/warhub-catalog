@@ -15,7 +15,7 @@ internal static class ChartColours
             GridImage grid => (grid.Url, grid.Set, "grid-image"),
             _ => throw new ArgumentException($"{chart.Id} is no chart of many paints", nameof(chart)),
         };
-        var printsNames = chart is PdfChart { AnchorNames: true } or GridImage { Codes: null };
+        var printsNames = chart is PdfChart { AnchorNames: true } or GridImage { Codes: null, Places.Count: 0 };
         Paint? Named(string label) => brand.Paints.Named(label, set);
         Paint? Shown(string label) => printsNames ? Named(label) : brand.Paints.WithCode(label).FirstOrDefault();
 
@@ -69,9 +69,9 @@ internal static class ChartColours
         var rows = brand.Data.Evidence(chart.Source).Select(row => (Row: row, Hex: row.Hints["hex"].Text)).Where(stated => stated.Hex is not null).ToList();
         foreach (var (row, hex) in rows)
         {
-            var paint = brand.Paints.WithCode(row.Sku).FirstOrDefault();
-            if (paint is null) brand.Refuse(chart, $"{row.Sku} is no paint of the catalog");
-            else if (paint.Colourless != true)
+            var paint = row.Sku is null ? brand.OnPage(row.Url) : brand.Paints.WithCode(row.Sku).FirstOrDefault();
+            if (paint is null) brand.Refuse(chart, $"{row.Sku ?? row.Name} is no paint of the catalog");
+            else if (paint.Colourless != true && (chart.Sets.Count == 0 || chart.Sets.Contains(paint.Details.Set, StringComparer.Ordinal)))
                 brand.Add(PaintKey.Of(paint), new SwatchEntry
                 {
                     Hex = Rgb.Parse(hex!).Hex,

@@ -44,6 +44,8 @@ public sealed record Source : IJsonOnDeserialized
     public IReadOnlyDictionary<string, string> MakerByVendor { get; init; } = ReadOnlyDictionary<string, string>.Empty;
     /// <summary>The hint that holds the maker's code, where <c>sku</c> does not.</summary>
     public string? CodeFromHint { get; init; }
+    /// <summary>A pattern whose first group is the maker's code, where the shop prints it in the title and leaves <c>sku</c> empty.</summary>
+    public string? CodeFromTitle { get; init; }
     public bool CodeFromImageName { get; init; }
 
     /// <summary>How its pages list what a box holds, if they do. These settings of the scope are the same for every reader.</summary>
@@ -75,7 +77,7 @@ public sealed record Source : IJsonOnDeserialized
         if (StaleFields.Except(fields, StringComparer.Ordinal).FirstOrDefault() is { } unknown) throw new JsonException($"staleFields: a product has no {unknown}");
         var contents = new JsonObject(Scope.Where(entry => IsAboutContents(entry.Key)).Select(entry => KeyValuePair.Create(entry.Key, entry.Value?.DeepClone())));
         if (contents.Count > 0) Contents = contents.Deserialize<ContentsRule>(Json.Strict);
-        foreach (var pattern in (string?[])[Contents?.ContentsCode, Contents?.ContentsAfter, Contents?.ContentsNot, Contents?.ContentsOf, .. TitleAdds, .. MakerBySku.Keys]) DataPattern.Check(pattern);
+        foreach (var pattern in (string?[])[Contents?.ContentsCode, Contents?.ContentsAfter, Contents?.ContentsNot, Contents?.ContentsOf, .. TitleAdds, .. MakerBySku.Keys, CodeFromTitle]) DataPattern.Check(pattern);
     }
 
     private static bool IsAboutContents(string name) => name.StartsWith("contents", StringComparison.Ordinal);
@@ -121,6 +123,11 @@ public sealed record CrossoverRule : IJsonOnDeserialized
     public required string Category { get; init; }
     public required IReadOnlyList<Clause> AnyOf { get; init; }
     public IReadOnlyList<Clause> NoneOf { get; init; } = [];
+    /// <summary>
+    /// The maker's own shop gives some of its boxes no number, and their names are its own. In any other shop a name alone
+    /// founds no product, because each writes it differently.
+    /// </summary>
+    public bool WithoutCode { get; init; }
 
     void IJsonOnDeserialized.OnDeserialized()
     {
@@ -134,7 +141,7 @@ public sealed record ContentsRule
 {
     [JsonPropertyName("contents")]
     public required ContentsStyle Style { get; init; }
-    /// <summary>The pattern of a code, for <see cref="ContentsStyle.Codes"/>.</summary>
+    /// <summary>The pattern of a code, for <see cref="ContentsStyle.Codes"/>. For names, that of a name, where a line holds several or says more.</summary>
     public string? ContentsCode { get; init; }
     /// <summary>The line after which the list begins, on pages with other lists of short lines.</summary>
     public string? ContentsAfter { get; init; }

@@ -21,6 +21,7 @@ internal static partial class AkInteractive
     [GeneratedRegex(@"^AK[0-9]{3,5}\z", RegexOptions.CultureInvariant)] private static partial Regex SinglePot();
     [GeneratedRegex(@"\s[-–]\s|\s[-–]|[-–]\s", RegexOptions.CultureInvariant | RegexOptions.RightToLeft)] private static partial Regex LastDash();
     [GeneratedRegex(@"^DUAL EXO(?: SCENERY)?\s*[–-]?\s*[0-9]+[AB]\s*[–-]\s*|\s*60\s?ml\.?\z|\s+PIGMENT\z|(?:\s+COLOR|\s+[–-]\s+QUICK GEN)?\s+SPRAY\z"
-        + @"|\s*[–-]\s*(?:ARTISTIC DENSE ACRYLIC COLOR|AK GOUACHE|STANDARD|METALLIC|INTENSE|PASTEL|INK|QUICK GEN COLOR|COLOR PUNCH|ACRYLIC WASH|EFECTO ESCARCHA|EFECTO HIERRO|EFECTO BRONCE|AGENTE OXIDANTE)\z",
+        + @"|\s*[–-]\s*(?:ARTISTIC DENSE ACRYLIC COLOR|AK GOUACHE|STANDARD|METALLIC|INTENSE|PASTEL|INK|QUICK GEN COLOR|COLOR PUNCH|ACRYLIC WASH|EFECTO ESCARCHA|EFECTO HIERRO|EFECTO BRONCE|AGENTE OXIDANTE"
+        + @"|WARGAME SERIES|ENAMEL LIQUID PIGMENT\s*[–-].*)\z",
         RegexOptions.CultureInvariant | RegexOptions.IgnoreCase)] private static partial Regex Around();
 }

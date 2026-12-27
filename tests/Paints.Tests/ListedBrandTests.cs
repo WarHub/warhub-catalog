@@ -447,6 +447,7 @@ public class ListedBrandTests
     [InlineData("10001", "9900000100018")]
     [InlineData("1001", "9900000010010")]
     [InlineData("AMIG1001", "9900000010010")]
+    [InlineData("X-10001", "9900000100018")]
     [InlineData("X-1001", null)]
     [InlineData("100010", null)]
     public void Where_barcodes_are_made_of_codes_a_paint_has_its_own_before_any_that_a_shop_states(string code, string? barcode)
@@ -455,6 +456,17 @@ public class ListedBrandTests
         Assert.Equal(barcode, small.Paint.Ean);
         Assert.Null(new Small { Upstream = small.Upstream }.Paint.Ean);
         Assert.Equal(barcode ?? "9900000000028", new Small { Maker = small.Maker, Upstream = small.Upstream, Enrich = $"{{Red|Base: {{ean: '9900000000028', source: mfr-acme, sourceUrl: https://a}}}}" }.Paint.Ean);
+    }
+
+    [Fact]
+    public void Where_no_shop_confirms_the_rule_a_paint_has_only_a_barcode_that_somebody_states()
+    {
+        var small = new Small
+        {
+            Maker = "barcodeBlock: '9900000'\nbarcodeCodes: '0?1[0-9]{3}'", Upstream = ["Red|1001|Base|#FF0000", "Blue|21001|Base|#0000FF", "Pink|21002|Base|#FF00FF", "Grey||Base|#888888"],
+            Enrich = "{Pink|Base: {ean: '9900000210027', source: mfr-acme, sourceUrl: https://a}}",
+        };
+        Assert.Equal(("9900000010010", null, "9900000210027", null), (small["acme/red"].Ean, small["acme/blue"].Ean, small["acme/pink"].Ean, small["acme/grey"].Ean));
     }
 
     [Fact]

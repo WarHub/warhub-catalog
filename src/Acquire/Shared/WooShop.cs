@@ -22,6 +22,19 @@ public static class WooShop
             if (found.Count < (shortPageEnds ? PageSize : 1)) return [.. products.DistinctBy(product => product.Id)];
         }
     }
+
+    /// <summary>The page of a product. Some shops send us from it to itself with a mark of our country behind it, <c>?v=</c>, and answer only there.</summary>
+    public static async Task<string> Page(SiteClient site, string address, CancellationToken stop)
+    {
+        try
+        {
+            return await site.GetText(address, stop);
+        }
+        catch (FetchException moved) when (moved.Location?.StartsWith($"{address}?", StringComparison.Ordinal) == true)
+        {
+            return await site.GetText(moved.Location, stop);
+        }
+    }
 }
 
 public sealed record WooProduct
@@ -29,6 +42,8 @@ public sealed record WooProduct
     public required long Id { get; init; }
     /// <summary>With entities in it.</summary>
     public required string Name { get; init; }
+    /// <summary>What kind of product the shop makes of it: <c>simple</c>, or that of a plugin.</summary>
+    public string? Type { get; init; }
     public string? Permalink { get; init; }
     public string? Sku { get; init; }
     /// <summary>What the shop put into the field for a barcode.</summary>
@@ -43,6 +58,10 @@ public sealed record WooProduct
     public IReadOnlyList<WooImage> Images { get; init => field = value ?? []; } = [];
     public IReadOnlyList<WooCategory> Categories { get; init => field = value ?? []; } = [];
     public IReadOnlyList<WooVariation> Variations { get; init => field = value ?? []; } = [];
+    public IReadOnlyList<WooAttribute> Attributes { get; init => field = value ?? []; } = [];
+
+    /// <summary>What the shop says under a heading of its own, when that is one thing.</summary>
+    public string? Said(string? heading) => heading is not null && Attributes.FirstOrDefault(attribute => attribute.Name == heading)?.Terms is [{ Name: { Length: > 0 } text }] ? text : null;
 
     public string? Picture => Images.Count > 0 ? Images[0].Src : null;
 
@@ -70,6 +89,12 @@ public sealed record WooPrices
 public sealed record WooImage(string? Src);
 
 public sealed record WooCategory(string? Slug);
+
+/// <summary>One line of the table below a product, such as its brand or its colours.</summary>
+public sealed record WooAttribute(string? Name, IReadOnlyList<WooAttribute.Term>? Terms)
+{
+    public sealed record Term(string? Name);
+}
 
 /// <summary>One way to buy a product, such as a colour, and what is chosen then.</summary>
 public sealed record WooVariation(long Id, IReadOnlyList<WooVariation.Choice>? Attributes)

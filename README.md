@@ -228,9 +228,10 @@ with a small page made up for it.
      a range otherwise than the maker, `arcturusSets:` says so.
    - A colour list that the maker prints: read it into `data/paints/lists/<brand>.yaml`. Its `source` is
      the name under which a paint says that it is from this list.
-   - The maker's shop: add it as a source with `catalog: paints`. How its rows become paints is a small
-     method in `src/Paints/Harvest/Makers`, named in the table of
-     [PaintHarvest.cs](src/Paints/Harvest/PaintHarvest.cs), with a test case in
+   - The maker's shop: add it as a source with `catalog: paints`. `shop:` under `harvest:` in the maker's file names
+     it, with a pattern for its titles. Where a pattern is not enough, a small method in
+     `src/Paints/Harvest/Makers` reads the rows. It is named in the table of
+     [PaintHarvest.cs](src/Paints/Harvest/PaintHarvest.cs), and has a test case in
      `tests/Paints.Tests/Harvest/Makers/<brand>.yaml`.
 3. Run `warhub paints` and look at `data/paints/harvest/<brand>.yaml`. It lists under `candidates` what it
    could not place, and why.

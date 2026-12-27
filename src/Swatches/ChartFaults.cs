@@ -15,7 +15,7 @@ public static class ChartFaults
 
     private static IEnumerable<string> Of(Chart chart) => chart switch
     {
-        PdfChart { AnchorNames: true, Set: null } or GridImage { Codes: null, Set: null } => ["a chart that prints names needs a set, because two ranges may share a name"],
+        PdfChart { AnchorNames: true, Set: null } or GridImage { Codes: null, Places.Count: 0, Set: null } => ["a chart that prints names needs a set, because two ranges may share a name"],
         GridImage { Codes: { List: null, MaxCount: null } } => ["codes need a list or a maxCount"],
         PdfChart { AnchorNames: false, CodePattern: null } => ["needs codePattern or anchorNames"],
         GwTiles tiles => Calibration.FindFaults(tiles),
