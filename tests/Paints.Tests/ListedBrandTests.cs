@@ -458,6 +458,16 @@ public class ListedBrandTests
         Assert.Equal(barcode ?? "9900000000028", new Small { Maker = small.Maker, Upstream = small.Upstream, Enrich = $"{{Red|Base: {{ean: '9900000000028', source: mfr-acme, sourceUrl: https://a}}}}" }.Paint.Ean);
     }
 
+    [Theory]
+    [InlineData("X-1001", "9900000910013")]
+    [InlineData("YY501", "9900000805012")]
+    [InlineData("X-10001", "9900000100018")]
+    [InlineData("X-501", null)]
+    [InlineData("Z-1001", null)]
+    [InlineData("AMIG1001", "9900000010010")]
+    public void The_letters_of_a_code_can_be_digits_in_its_barcode(string code, string? barcode) =>
+        Assert.Equal(barcode, new Small { Maker = "barcodeBlock: '9900000'\nbarcodeLetters: {X: '9', YY: '80'}", Upstream = [$"Red|{code}|Base|#FF0000"] }.Paint.Ean);
+
     [Fact]
     public void Where_no_shop_confirms_the_rule_a_paint_has_only_a_barcode_that_somebody_states()
     {

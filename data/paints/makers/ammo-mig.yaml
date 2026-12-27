@@ -4,6 +4,7 @@ maker: ammo-mig
 boxesOf: [ammo-mig]
 arcturus: Mig
 barcodeBlock: '8432074'
+barcodeLetters: {IONIC: '9', R: '1'} # the shop's pages state such barcodes
 finish: Matte
 # Sizes and containers are those of AMMO's catalogue of 2023, whose pages 8 to 15 (as printed) say what each range is and comes in.
 ranges:
@@ -14,12 +15,20 @@ ranges:
   # spraygunner.com, 2026-12-26).
   Ionic Smart Colors: {type: Standard, volumeMl: 20, container: dropper}
   Ionic Smart Colors - Primers: {type: Primer, role: primer, volumeMl: 60}
-  Ionic Real Heavy Metal: {type: Metallic}
+  Ionic Real Heavy Metal: {type: Metallic, volumeMl: 20, container: dropper}
+  Ionic Smart Washes: {type: Wash, volumeMl: 20, container: dropper}
+  Ionic Smart Varnishes: {type: Varnish, role: varnish, volumeMl: 20, container: dropper}
+  Ionic Smart Pigments: {type: Technical, role: pigment, volumeMl: 35, container: jar}
+  Ionic Smart Markers: {type: Marker, container: marker} # all but one have two tips, a dark and a light one
+  Ionic Blood Effects: {type: Technical} # only in the sets IONIC-0920 and 0921
   ATOM: {type: Standard, volumeMl: 20, container: dropper} # the list data/paints/lists/ammo-mig.yaml
   Ionic Smart Inks: {type: Ink}
   Ionic Drybrush: {type: Dry}
   Ionic Auxiliary Products: {type: Technical, role: medium, volumeMl: 20}
   Rail Center: {type: Standard, container: dropper}
+  Rail Center - Primers: {type: Primer, role: primer, volumeMl: 60}
+  Rail Center - Acrylic Washes: {type: Wash, volumeMl: 15, container: dropper}
+  Rail Center - Oilbrushers: {type: Standard, typeIsFixed: true, volumeMl: 10, container: bottle}
   Rail Center - Washes: {type: Wash, volumeMl: 35, container: jar} # of enamel, as are the next two
   Rail Center - Streaking Effects: {type: Technical, volumeMl: 35, container: jar}
   Rail Center - Nature Effects: {type: Technical, volumeMl: 35, container: jar}
@@ -48,9 +57,11 @@ ranges:
   Lucky Varnish: {type: Varnish, role: varnish, volumeMl: 17, container: dropper}
   Titans Hobby: {type: Spray, role: primer, volumeMl: 400, container: spray}
   Acrylic Textures: {type: Technical, role: texture, volumeMl: 100, container: jar}
+  Acrylic Pastes: {type: Technical, role: texture, volumeMl: 20, container: tube}
   Terraform: {type: Technical, role: texture, volumeMl: 100, container: jar}
   Quake Crackle: {type: Technical, role: texture, volumeMl: 40, container: jar}
   Acrylic Water: {type: Technical, role: texture, volumeMl: 100, container: jar, finish: Gloss}
+  Missing Link: {type: Marker, container: marker, finish: Satin} # "semi-matte" water colours, only in sets
   Winterizer: {type: Technical, role: texture, container: jar} # only in boxes, as 7458
   U-Rust: {type: Technical} # only in the set 7460: iron or copper in it, which the two reactors make rust
   Plasticator: {type: Primer, role: primer, volumeMl: 40} # goes on card, wood and plaster before the paint
@@ -59,6 +70,7 @@ names:
 - {role: colour, range: Primers, name: '^red primer\s+(base|dark base|light base|high\s*lights?|shadow|shine)\b'}
 - {role: colour, range: Oilbrushers, name: '^red primer$'}
 - {role: pigment, range: Pigments, name: '^primer red$'}
+- {role: pigment, range: Ionic Smart Pigments, name: '^red oxide primer$'}
 - {role: primer, range: A-Stand, name: '\bprimer\b'}
 - {role: varnish, range: A-Stand, name: '^(klear kote|aqua gloss clear)\b'}
 - {role: varnish, range: Rail Center, name: ' finish$'}
@@ -68,7 +80,11 @@ names:
 - {role: varnish, range: Auxiliary Products, name: '^hard rock$'}
 - {role: medium, range: ATOM, name: '^chipping effect$'}
 - {role: medium, range: Pigments, name: '^remover$'}
+- {role: medium, range: Ionic Smart Pigments, name: '^pigment (fixer|remover)$'}
+- {role: medium, range: Ionic Blood Effects, name: '^sealant$'}
+- {role: medium, range: Missing Link, name: '^water blur$'}
 - {role: medium, range: U-Rust, name: '^rust reactor '}
 - {isClear: true, range: Acrylics, name: '^Crystal '}
+- {isClear: true, range: Missing Link}
 harvest:
   barcodes: {article: '(?:\d{3}(?=\d{4}$)|AMMO-AMIG|AMMO-ATOM-)(\d+)'}

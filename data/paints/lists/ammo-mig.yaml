@@ -1,21 +1,24 @@
-# Hand-read from AMMO's own printed word: its catalogue of 2023, its guides and charts, and the archived pages of its shop.
-# Each was read in its copy of the Internet Archive: the shop's pages and one leaflet from www.migjimenez.com, both parts of the
-# catalogue from zaratren.com, which holds them and shows itself to browsers only. The addresses below say when each was
-# archived. The chart of ATOM was read at www.promodelism.ro. The robots.txt of www.migjimenez.com (read 2026-12-27) turns
-# crawlers away that gather for AI, and keeps all others out of its cart, accounts and search only: warhub-catalog-bot may read it.
+# Hand-read from AMMO's own word: its catalogue of 2023, its guides and charts, and the pages of its shop.
+# An address of web.archive.org was read in that copy: both parts of the catalogue from zaratren.com, which holds them and shows
+# itself to browsers only, and pages of www.migjimenez.com. What those lack was read at www.migjimenez.com itself, on the page of
+# each product: its robots.txt keeps warhub-catalog-bot out of the cart, the accounts and the search only. The chart of ATOM was
+# read at www.promodelism.ro.
 #
 # Read by `warhub paints`. Every paint here is added to the brand. The names are the English ones, in our capitals. A range
 # without a `url` is from the first list. Sizes, containers and types are in data/paints/makers/ammo-mig.yaml.
 #
 # Codes are spelled AMIG0001 where AMMO prints "A.MIG-0001". Where it prints "AMMO.F-501" and "AMMO.R-0001" they are F-501 and
-# R-0001: the dash keeps them out of the rule for barcodes, for no shop confirms that rule for them.
-# One paint has one entry: the larger bottles are left out (varnishes 2050-2053, thinners and cleaners 2017, 2019, 2043, 2059,
-# 2060, 20510-20531 of ATOM and IONIC-0321, textures 2100-2109, water 2200-2205). So are glue, putty, masking and decal fluid,
-# and what the maker sells but does not make.
+# R-0001: with the dash, only what `barcodeLetters` in the maker's file names gets a barcode of its code.
+# One paint has one entry: the larger bottles are left out (varnishes 2050-2053, 2070 and IONIC-0370 to 0372, thinners and
+# cleaners 2017, 2019, 2043, 2059, 2060, 2264, 20510-20531 of ATOM and IONIC-0321 to 0332, textures 2100-2109, water 2200-2205).
+# So are glue, putty, masking and decal fluid, and what the maker sells but does not make.
+#
+# Not sold alone, and known from what the page of a set says is in it: the markers of Missing Link and those with two tips (each
+# is one entry, under both its colours), the blood effects, U-Rust and Winterizer.
 #
 # Corrected against the catalogue's other pages and the labels on the bottles: F-539 is Bright Violet (the chart repeats
 # "Bright Orange") and 3532 is Starship Bay Sludge ("Starship Sludge Bay"). Corrected spellings of the shop: "Phtalo Green",
-# "Saphire Blue", "Fluor Fucsia", "Praire Soil", "Ballest Dust".
+# "Saphire Blue", "Fluor Fucsia", "Praire Soil", "Ballest Dust", "Melancholic Frey" (the set IONIC-0503 has it as Grey).
 #
 # Suspected-discontinued are three of the catalogue that the shop's later pages, archived whole, no longer show: 1609 and 1610
 # (280-panel-line-washes, June 2025) and 2170 (521-terraform, October 2026).
@@ -93,6 +96,42 @@ ammo-mig:
       read: '2026-12-27'
     - title: 'Ionic Auxiliary Products, a page of AMMO''s shop'
       url: https://web.archive.org/web/20250713180837/https://www.migjimenez.com/en/675-ionic-auxiliary-products
+      read: '2026-12-27'
+    - title: 'Ionic Smart Colors, a page of AMMO''s shop'
+      url: https://www.migjimenez.com/en/790-ionic-smart-colors
+      read: '2026-12-27'
+    - title: 'Real Heavy Metal Paints, a page of AMMO''s shop'
+      url: https://www.migjimenez.com/en/784-real-heavy-metal-paints
+      read: '2026-12-27'
+    - title: 'Ionic Effects & Weathering, a page of AMMO''s shop'
+      url: https://www.migjimenez.com/en/802-ionic-effects-weathering
+      read: '2026-12-27'
+    - title: 'Ionic Auxiliary Products, a page of AMMO''s shop'
+      url: https://www.migjimenez.com/en/732-ionic-auxiliary-products
+      read: '2026-12-27'
+    - title: 'Ionic Smart Pigments, a page of AMMO''s shop'
+      url: https://www.migjimenez.com/en/794-ionic-smart-pigments
+      read: '2026-12-27'
+    - title: 'Rail Center Paints & Products, a page of AMMO''s shop'
+      url: https://www.migjimenez.com/en/608-rail-center-paints-products
+      read: '2026-12-27'
+    - title: 'Titans Hobby, a page of AMMO''s shop'
+      url: https://www.migjimenez.com/en/43_titans-hobby
+      read: '2026-12-27'
+    - title: 'Missing Link Tanks Set, a page of AMMO''s shop'
+      url: https://www.migjimenez.com/en/new-releases/12839-missing-link-tanks-set-amig-0400.html
+      read: '2026-12-27'
+    - title: 'Chrome Marker, a page of AMMO''s shop'
+      url: https://www.migjimenez.com/en/ionic-smart-colors/13916-chrome-marker-0-7mm-ionic-0577.html
+      read: '2026-12-27'
+    - title: '2-Easy Ionic Smart Markers Vol. 1, a page of AMMO''s shop'
+      url: https://www.migjimenez.com/en/new-releases/14147-2-easy-ionic-smart-makers-vol-1-ionic-0650.html
+      read: '2026-12-27'
+    - title: 'Blood Effects Set, a page of AMMO''s shop'
+      url: https://www.migjimenez.com/en/new-releases/14149-blood-effects-set-ionic-0920.html
+      read: '2026-12-27'
+    - title: 'Textures, a page of AMMO''s shop'
+      url: https://www.migjimenez.com/en/324-textures
       read: '2026-12-27'
   ranges:
     - set: Acrylics
@@ -1066,6 +1105,232 @@ ammo-mig:
         IONIC-0300: {name: Thinner}
         IONIC-0301: {name: Cleaner}
         IONIC-0302: {name: Thinner with Retarder}
+    - set: Ionic Smart Colors
+      url: https://www.migjimenez.com/en/790-ionic-smart-colors
+      paints:
+        IONIC-0200: {name: Tornado Grey}
+        IONIC-0201: {name: Deep Grey}
+        IONIC-0202: {name: Polar White}
+        IONIC-0203: {name: Bubble White}
+        IONIC-0204: {name: Melancholic Grey}
+        IONIC-0205: {name: Whale Grey}
+        IONIC-0206: {name: Yellow Shadow}
+        IONIC-0207: {name: Bronze Yellow}
+        IONIC-1000: {name: Field Grey}
+        IONIC-1001: {name: Field Grey Shadow}
+        IONIC-1002: {name: Russian 4BO FS-34092}
+        IONIC-1003: {name: Dark Russian 4BO FS-34259}
+        IONIC-1004: {name: Schokobraun RAL 8017}
+        IONIC-1005: {name: Olivgrün Dark RAL 6003}
+        IONIC-1006: {name: Dunkelgelb Dark Base}
+        IONIC-1007: {name: Dunkelgelb}
+        IONIC-1008: {name: US Olive Drab Base}
+        IONIC-1009: {name: US Olive Drab Dark Base}
+        IONIC-1010: {name: US Dark Green}
+        IONIC-1011: {name: Green Grey}
+        IONIC-1012: {name: Dark Green Grey}
+        IONIC-1013: {name: Dunkelgrau RAL7021}
+        IONIC-1014: {name: Lichen Green}
+        IONIC-1015: {name: Yellow Green}
+        IONIC-1016: {name: Khaki Grey}
+        IONIC-1018: {name: Sand Brown}
+    - set: Ionic Real Heavy Metal
+      url: https://www.migjimenez.com/en/784-real-heavy-metal-paints
+      paints:
+        IONIC-0800: {name: Bright Silver Base}
+        IONIC-0801: {name: Luminous Yellow Base}
+        IONIC-0802: {name: Hollow Crown Gold Base}
+        IONIC-0803: {name: Weathered Copper Base}
+        IONIC-0804: {name: Molten Red Base}
+        IONIC-0805: {name: Scarlet Red Base}
+        IONIC-0806: {name: Deep Magenta Base}
+        IONIC-0807: {name: Royal Purple Base}
+        IONIC-0808: {name: Astral Violet Base}
+        IONIC-0809: {name: Royal Blue Base}
+        IONIC-0810: {name: Crystal Blue Base}
+        IONIC-0811: {name: Mercury Turquoise Base}
+        IONIC-0812: {name: Shimmering Green Base}
+        IONIC-0813: {name: Boreal Green Base}
+        IONIC-0814: {name: Auric Green Base}
+        IONIC-0815: {name: Olive Gold Base}
+        IONIC-0816: {name: Antique Gold Base}
+        IONIC-0817: {name: Worn Metal Base}
+        IONIC-0818: {name: Tarnished Metal Base}
+        IONIC-0819: {name: Burnished Metal Base}
+    - set: Ionic Real Heavy Metal
+      url: https://www.migjimenez.com/en/784-real-heavy-metal-paints
+      type: Wash
+      paints:
+        IONIC-0820: {name: Bright Silver Metallic Wash}
+        IONIC-0821: {name: Luminous Yellow Metallic Wash}
+        IONIC-0822: {name: Hollow Crown Gold Metallic Wash}
+        IONIC-0823: {name: Weathered Copper Metallic Wash}
+        IONIC-0824: {name: Molten Red Metallic Wash}
+        IONIC-0825: {name: Scarlet Red Metallic Wash}
+        IONIC-0826: {name: Deep Magenta Metallic Wash}
+        IONIC-0827: {name: Royal Purple Metallic Wash}
+    - set: Ionic Smart Washes
+      url: https://www.migjimenez.com/en/802-ionic-effects-weathering
+      paints:
+        IONIC-0400: {name: Brown Wash}
+        IONIC-0401: {name: Black Wash}
+        IONIC-0402: {name: Flesh Shade Wash}
+        IONIC-0403: {name: Dark Green Wash}
+        IONIC-0404: {name: Grey Shadow Wash}
+        IONIC-0405: {name: Rust Wash}
+        IONIC-0406: {name: Gory Red Wash}
+        IONIC-0407: {name: Magus Purple Wash}
+        IONIC-0408: {name: Murky Green Wash}
+        IONIC-0409: {name: Emerald Green Wash}
+        IONIC-0410: {name: Yellow Shadow Wash}
+        IONIC-0411: {name: Void Blue Wash}
+    - set: Ionic Smart Varnishes
+      url: https://www.migjimenez.com/en/732-ionic-auxiliary-products
+      paints:
+        IONIC-0373: {name: Smart Varnish Matte, finish: Matte}
+        IONIC-0374: {name: Smart Varnish Satin, finish: Satin}
+        IONIC-0375: {name: Smart Varnish Gloss, finish: Gloss}
+    - set: Ionic Smart Pigments
+      url: https://www.migjimenez.com/en/794-ionic-smart-pigments
+      paints:
+        IONIC-1351: {name: Pigment Fixer}
+        IONIC-1352: {name: Pigment Remover}
+        IONIC-1353: {name: Gun Metal, metallic: true}
+        IONIC-1354: {name: Polished Metal, metallic: true}
+        IONIC-1355: {name: Silver, metallic: true}
+        IONIC-1356: {name: Copper, metallic: true}
+        IONIC-1357: {name: Gold, metallic: true}
+        IONIC-1358: {name: Fluorescent Green}
+        IONIC-1359: {name: Fluorescent Orange}
+        IONIC-1360: {name: Fluorescent Yellow}
+        IONIC-1361: {name: Magenta}
+        IONIC-1362: {name: Yellow}
+        IONIC-1363: {name: Cyan}
+        IONIC-1364: {name: Lush Green}
+        IONIC-1365: {name: Dank Green}
+        IONIC-1366: {name: Pure White}
+        IONIC-1367: {name: Black Smoke}
+        IONIC-1368: {name: Muddy Brown}
+        IONIC-1369: {name: Bluish Ash}
+        IONIC-1370: {name: True Red}
+        IONIC-1371: {name: Red Oxide Primer}
+        IONIC-1372: {name: Dark Iron Oxide}
+        IONIC-1373: {name: Fresh Rust}
+        IONIC-1374: {name: War-torn Earth}
+        IONIC-1375: {name: Neutral Ground}
+        IONIC-1376: {name: Battlefield Dust}
+        IONIC-1377: {name: Desert Dust}
+    - set: Rail Center - Primers
+      url: https://www.migjimenez.com/en/608-rail-center-paints-products
+      paints:
+        R-0450: {name: White}
+        R-0451: {name: Black}
+        R-0452: {name: Grey}
+        R-0453: {name: Brown Oxide}
+        R-0454: {name: Sand}
+        R-0455: {name: Transparent}
+    - set: Rail Center - Acrylic Washes
+      url: https://www.migjimenez.com/en/608-rail-center-paints-products
+      paints:
+        R-2450: {name: Brown Wash}
+        R-2451: {name: Light Rust Wash}
+        R-2452: {name: Brown Wash for Sand}
+        R-2453: {name: Ochre Wash}
+        R-2454: {name: Mechanical Dirt Wash}
+        R-2455: {name: Neutral Grey Wash}
+        R-2456: {name: Blue Wash}
+        R-2457: {name: Dark Wash}
+        R-2458: {name: Dust Wash}
+        R-2459: {name: Interior Wash}
+    - set: Rail Center - Oilbrushers
+      url: https://www.migjimenez.com/en/608-rail-center-paints-products
+      paints:
+        R-2600: {name: Black}
+        R-2601: {name: White}
+        R-2602: {name: Deep Green}
+        R-2603: {name: Dark Earth}
+        R-2604: {name: Rust}
+        R-2605: {name: Sleeper Brown}
+        R-2606: {name: Dry Earth}
+        R-2607: {name: Deep Blue}
+        R-2608: {name: Grease Black}
+        R-2609: {name: Bare Metal, metallic: true}
+    - set: Titans Hobby
+      url: https://www.migjimenez.com/en/43_titans-hobby
+      paints:
+        TTH122: {name: NATO Brown, barcode: '8055827210226'}
+        TTH123: {name: NATO Black, barcode: '8055827210233'}
+        TTH124: {name: NATO Green, barcode: '8055827210240'}
+        TTH125: {name: Gunship Grey FS 36118, barcode: '8055827210257'}
+    - set: Missing Link
+      url: https://www.migjimenez.com/en/new-releases/12839-missing-link-tanks-set-amig-0400.html
+      soldSeparately: false
+      paints:
+        AMIG0402: {name: Faded Yellow}
+        AMIG0403: {name: Light Green}
+        AMIG0404: {name: Marine Blue}
+        AMIG0405: {name: Light Blue}
+        AMIG0406: {name: Flesh}
+        AMIG0408: {name: Faded Green}
+        AMIG0409: {name: Earth}
+        AMIG0410: {name: Dirt}
+        AMIG0411: {name: Black}
+        AMIG0412: {name: Dark Green}
+        AMIG0413: {name: Dark Rust}
+        AMIG0414: {name: Rust}
+        AMIG0415: {name: Khaki Green}
+        AMIG0416: {name: Ochre}
+        AMIG0417: {name: Blue Gray}
+        AMIG0418: {name: Medium Gray}
+        AMIG0419: {name: Red Brown}
+        AMIG0421: {name: Water Blur, type: Technical}
+    - set: Ionic Smart Markers
+      url: https://www.migjimenez.com/en/ionic-smart-colors/13916-chrome-marker-0-7mm-ionic-0577.html
+      paints:
+        IONIC-0577: {name: Chrome Marker, metallic: true, finish: Gloss}
+    - set: Ionic Smart Markers
+      url: https://www.migjimenez.com/en/new-releases/14147-2-easy-ionic-smart-makers-vol-1-ionic-0650.html
+      soldSeparately: false
+      paints:
+        IONIC-1700: {name: Black/Dark Grey}
+        IONIC-1701: {name: Beige/White}
+        IONIC-1702: {name: Forest Green/Leaf Green}
+        IONIC-1703: {name: Navy Blue/Royal Blue}
+        IONIC-1704: {name: Wine Red/Red}
+        IONIC-1705: {name: Earthy Yellow/Yellow}
+        IONIC-1706: {name: Orange Red/Orange}
+        IONIC-1707: {name: Dark Purple/Purple}
+        IONIC-1708: {name: Garnet Pink/Grape Fruit Pink}
+        IONIC-1709: {name: Mocha/Brown}
+        IONIC-1710: {name: Brown/Clay}
+        IONIC-1711: {name: Orange Red/Light Orange}
+        IONIC-1712: {name: Army Green/Sand Yellow}
+        IONIC-1713: {name: Pale Green/Yellow Green}
+        IONIC-1714: {name: Ocean Grey/Blue Grey}
+        IONIC-1715: {name: Chocolate Brown/Earth}
+        IONIC-1716: {name: Warm Skin/Light Skin}
+    - set: Ionic Blood Effects
+      url: https://www.migjimenez.com/en/new-releases/14149-blood-effects-set-ionic-0920.html
+      soldSeparately: false
+      paints:
+        IONIC-0922: {name: Dried Blood}
+        IONIC-0923: {name: Fresh Blood A}
+        IONIC-0924: {name: Fresh Blood B}
+        IONIC-0925: {name: Sealant}
+        IONIC-0926: {name: Coagulant, volumeMl: 30}
+        IONIC-0927: {name: Visceral Blood, volumeMl: 35}
+        IONIC-0928: {name: Dried Green Blood}
+        IONIC-0929: {name: Fresh Green Blood A}
+        IONIC-0930: {name: Fresh Green Blood B}
+        IONIC-0931: {name: Green Coagulant, volumeMl: 30}
+        IONIC-0932: {name: Visceral Green Blood, volumeMl: 35}
+    - set: Acrylic Pastes
+      url: https://www.migjimenez.com/en/324-textures
+      paints:
+        AMIG2033: {name: Anti-Slip Paste Sand}
+        AMIG2034: {name: Anti-Slip Paste Black}
+        AMIG2035: {name: Anti-Slip Paste Brown}
+        AMIG2063: {name: ArmorFx Cast Texture}
     - set: ATOM
       url: https://www.promodelism.ro/wp-content/uploads/2024/10/ATOM-conversion-chart.pdf
       volumeMl: 20
