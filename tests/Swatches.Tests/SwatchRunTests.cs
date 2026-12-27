@@ -33,6 +33,15 @@ public sealed class SwatchRunTests : IDisposable
     }
 
     [Fact]
+    public async Task A_chart_may_print_the_makers_item_numbers()
+    {
+        shop.WriteBrand("acme", $"name: One, productCode: '1', skus: [{{code: A1}}], {Details("Tins", "")}", $"name: One, productCode: '1', skus: [{{code: A2}}], {Details("Pots", "")}");
+        Charts($"{{id: cells, {TwoCells}, codes: {{prefix: A, start: 1, maxCount: 2}}}}");
+        Assert.Equal(0, await shop.Run());
+        Assert.Equal([("One|Pots|1", "#00783C"), ("One|Tins|1", Red.Hex)], shop.Swatches("acme").Select(swatch => (swatch.Key, swatch.Value.Hex)));
+    }
+
+    [Fact]
     public async Task A_clear_coat_and_a_paint_of_another_set_take_no_colour()
     {
         shop.WriteBrand("acme", $"name: Varnish, productCode: A1, colourless: true, {Details("Base", "")}", $"name: Two, productCode: A2, {Details("Spray", "")}");
@@ -224,6 +233,26 @@ public sealed class SwatchRunTests : IDisposable
         var (key, entry) = Assert.Single(shop.Swatches("acme"));
         Assert.Equal(("One|Base|A1", "#AABBCC", "http://maker.test/1", "stated", Confidence.High), (key, entry.Hex, entry.Source, entry.Method, entry.Confidence));
         Assert.Contains("1 readings not usable" + Environment.NewLine + "  list: A3 is no paint of the catalog", shop.Log, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task A_list_of_the_maker_can_state_the_colours()
+    {
+        shop.WriteBrand("acme", $"name: One, productCode: '1', {Details("Tins", "")}", $"name: One, productCode: '1', {Details("Pots", "")}", $"name: Varnish, productCode: '2', colourless: true, {Details("Tins", "")}");
+        shop.Write("paints/lists/acme.yaml", """
+            acme:
+              source: acme-list
+              lists: [{title: List, url: 'http://maker.test/list', read: 2026-01-01}]
+              ranges:
+                - {set: Tins, paints: {T1: {name: One, number: '1', hex: '#aabbcc'}, T2: {name: Varnish, number: '2', hex: '#aabbcc'}, T3: {name: Gone, hex: '#aabbcc'}}}
+                - {set: Pots, paints: {P1: {name: One, number: '1'}}}
+
+            """);
+        Charts("{id: list, type: stated, source: acme-list}");
+        Assert.Equal(0, await shop.Run(offline: true));
+        var (key, entry) = Assert.Single(shop.Swatches("acme"));
+        Assert.Equal(("One|Tins|1", "#AABBCC", "T1", "http://maker.test/list", "stated"), (key, entry.Hex, entry.Code, entry.Source, entry.Method));
+        Assert.Contains("  list: Gone|Tins|T3 is no paint of the catalog", shop.Log, StringComparison.Ordinal);
     }
 
     [Fact]

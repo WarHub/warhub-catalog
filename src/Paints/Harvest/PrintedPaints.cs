@@ -13,7 +13,8 @@ internal static class PrintedPaints
             {
                 Name = paint.Name,
                 Set = range.Set,
-                ProductCode = paint.Code,
+                ProductCode = paint.Number ?? paint.Code,
+                ItemNumber = paint.Number is null ? null : paint.Code,
                 Ean = Barcode.Canonical(paint.Barcode),
                 Status = range.Status,
                 SourceUrl = range.Url ?? PageOf(brand.List!),
@@ -31,13 +32,13 @@ internal static class PrintedPaints
     private static string PageOf(MakerList list) => list.Lists[0] is { Page: { } page } picture && picture.Url.EndsWith(".png", StringComparison.Ordinal) ? page : list.Lists[0].Url;
 
     /// <summary>
-    /// Adds the paints that the maker's shop does not have: by their code, or by their name where the maker prints no codes.
+    /// Adds the paints that the maker's shop does not have: by their code or item number, or by their name where the maker prints neither.
     /// </summary>
     public static void Add(BrandReading brand)
     {
         var names = brand.Added.Select(entry => NameKey.Identity(entry.Paint.Name)).ToHashSet(StringComparer.Ordinal);
         foreach (var paint in brand.Listed)
-            if (paint.ProductCode is { } code ? brand.AddedWith(code) is null : !names.Contains(NameKey.Identity(paint.Name))) brand.Add(paint);
+            if (paint.ItemNumber is { } item ? !brand.Added.Any(entry => entry.Paint.ItemNumber == item) : paint.ProductCode is { } code ? brand.AddedWith(code) is null : !names.Contains(NameKey.Identity(paint.Name))) brand.Add(paint);
     }
 
     /// <summary>

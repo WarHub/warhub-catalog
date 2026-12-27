@@ -22,7 +22,8 @@
 # - type: pdf-cells -- a PDF drawn as a table of cells: the chip's size in points, and the label is
 #   what is printed to its left. `barePrefix` names the pages that print bare numbers,
 #   and `badge` the colour of the NEW badge that covers a corner of some chips.
-# - type: stated -- no picture: the rows of a source (`source`) state the colour as a number (`hints.hex`).
+# - type: stated -- no picture: the rows of a source (`source`) state the colour as a number (`hints.hex`), or
+#   the paints of the maker's list with that `source` do (`hex`).
 # - type: gw-tiles -- the tiles of Games Workshop's shop; see over `citadel-colour:`.
 # A pdf-chart may name a `copy` in data/paints/charts/. It is read in place of `url`, for a chart that
 # its maker has taken from the site.
@@ -538,6 +539,16 @@ humbrol:
   # The washes are photographed through their glass and have no splash.
   rps: 1.5
   charts:
+    # The wall chart of 2015: a flat chip over each item number. It has the tins and pots that the shop sells no more.
+    # Of those that it lacks, data/paints/lists/humbrol.yaml has the colours that the old pages write as numbers.
+    - id: wall-chart-2015
+      url: https://web.archive.org/web/20150501043252id_/http://www.humbrol.com/media/wysiwyg/Humbrol/PDFs/New_Humbrol_Wall_Chart.pdf
+      copy: Humbrol-Wall-Chart_2015.pdf
+      # Not Hemp (168), whose chip is a bright yellow, and not Coach Roof Off-White, whose chip has no ink.
+      codePattern: '(?!AA1821|AB0168|AB2417)A[AB]\d{4}'
+      pages: [0, 1]
+      sample: { dx: 2, dy: -20, width: 20, height: 12 }
+    - { id: old-pages, type: stated, source: humbrol-lists }
     - id: droppers
       type: item-image
       setPrefix: 'Humbrol Acrylics - '

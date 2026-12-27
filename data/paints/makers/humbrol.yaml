@@ -13,13 +13,15 @@ ranges:
   Humbrol Enamels - Gloss: {type: Standard, volumeMl: 14, container: tin}
   Humbrol Enamels - Matt: {type: Standard, volumeMl: 14, container: tin}
   Humbrol Enamels - Satin: {type: Standard, volumeMl: 14, container: tin}
-  Humbrol Enamels (50 ml) - Gloss: {type: Standard, volumeMl: 14, container: tin}
-  Humbrol Enamels (50 ml) - Matt: {type: Standard, volumeMl: 14, container: tin}
+  Humbrol Enamels - Clear: {type: Transparent, volumeMl: 14, container: tin}
+  Humbrol Enamels (50 ml) - Gloss: {type: Standard, volumeMl: 50, container: tin}
+  Humbrol Enamels (50 ml) - Matt: {type: Standard, volumeMl: 50, container: tin}
   Humbrol Acrylics - Metallics: {type: Metallic, volumeMl: 14, container: dropper}
   Humbrol Acrylics (Pot) - Metallics: {type: Metallic, volumeMl: 14, container: tin}
   Humbrol Enamels - Metal Cote: {type: Metallic, volumeMl: 14, container: tin}
   Humbrol Enamels - Metallics: {type: Metallic, volumeMl: 14, container: tin}
-  Humbrol Enamels (50 ml) - Metallics: {type: Metallic, volumeMl: 14, container: tin}
+  Humbrol Enamels (50 ml) - Satin: {type: Standard, volumeMl: 50, container: tin}
+  Humbrol Enamels (50 ml) - Metallics: {type: Metallic, volumeMl: 50, container: tin}
   Humbrol Aerosol Sprays: {type: Spray, volumeMl: 150, container: spray}
   Humbrol Aerosol Sprays - Matt: {type: Spray, volumeMl: 150, container: spray}
   Humbrol Aerosol Sprays - Satin: {type: Spray, volumeMl: 150, container: spray}
@@ -29,6 +31,7 @@ ranges:
   Humbrol Enamel Washes: {type: Wash, volumeMl: 14, container: tin}
 names:
 - {role: varnish, range: Humbrol Auxiliaries, name: ' Model Cote$'}
+- {role: varnish, range: Humbrol Aerosol Sprays, name: '^Crystal Clear$'}
 harvest:
   onlySourceOf: [Humbrol Enamel Washes, Humbrol Weathering Powders, Humbrol Auxiliaries]
   ranges:
