@@ -1,0 +1,42 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+name: Hataka Hobby
+maker: hataka
+boxesOf: [hataka]
+# The boxes say "optimised for airbrush" (red and ink), "optimised for brush" (blue), "lacquer based formula" (orange),
+# "pigmented for figure painting" (violet), and on all a dropper bottle of 17 ml.
+ranges:
+  Red Line: {type: Air, volumeMl: 17, container: dropper}
+  Blue Line: {type: Standard, volumeMl: 17, container: dropper}
+  Orange Line: {type: Standard, volumeMl: 17, container: dropper}
+  Violet Line: {type: Standard, volumeMl: 17, container: dropper}
+  Acrylic Inks: {type: Ink, volumeMl: 17, container: dropper}
+  Acrylic Auxiliary Products: {type: Technical, role: medium}
+  Auxiliary Products (Orange Line): {type: Varnish, role: varnish, container: dropper}
+names:
+- {type: Metallic, finish: Metallic, code: '^HTK-[ABC](003|078|106|108|109|139|190|903)$'} # silver, aluminium, gunmetal, gold, copper, blue
+- {type: Wash, role: colour, code: '^HTK-W'}
+- {type: Technical, role: medium, code: '^HTK-XP03$'}
+harvest:
+  isOnlySource: true
+  # The number is taken from the title: that beside it is now and then another paint's, or has a time behind it.
+  shop: {source: arc-hataka, titles: '(?P<code>HTK-[A-Z]+[0-9]+)(?:-10ml)? +(?P<name>.+?)(?: \(Met\))?(?: [0-9]+ ?ml)?'}
+  ranges:
+  - {set: Red Line, codes: 'HTK-A[0-9]{3}', volumeMl: 17}
+  - {set: Blue Line, codes: 'HTK-B[0-9]{3}', volumeMl: 17}
+  - {set: Orange Line, codes: 'HTK-C[0-9]{3}', volumeMl: 17}
+  - {set: Violet Line, codes: 'HTK-D[0-9]{3}', volumeMl: 17}
+  - {set: Acrylic Inks, codes: 'HTK-Q[0-9]{3}'}
+  - {set: Acrylic Auxiliary Products, codes: 'HTK-(W[0-9]{3}|XP02)', volumeMl: 17, container: dropper}
+  - {set: Acrylic Auxiliary Products, codes: 'HTK-XP01'}
+  - {set: Auxiliary Products (Orange Line), codes: 'HTK-XP0[3-9]'}
+  paints:
+    HTK-XP01: {name: Acrylic Thinner}
+    # Misspelt in the shop.
+    HTK-A126: {name: Sable Désert IR}
+    HTK-C126: {name: Sable Désert IR}
+    HTK-B079: {name: Brun Foncé}
+    HTK-A217: {name: 'BS Light Aircraft Grey (BS381C:627)'}
+    HTK-A270: {name: Pearl Opal Green (RAL 6036)}
+    HTK-A300: {name: Anthracite Grey (RAL 7016)}
+    HTK-A332: {name: Turquoise Blue (RAL 5018)}
+    HTK-C332: {name: Turquoise Blue (RAL 5018)}

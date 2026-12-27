@@ -1,0 +1,43 @@
+id: arc-hataka
+kind: archive
+makes: [hataka]
+# The shop of Hataka Hobby itself (hataka-hobby.com, made with Shoper). It answers every page with "Store
+# blocked" (2026-12-27), so its pages are read from the Internet Archive, each as it was last. It feeds the PAINT
+# catalog: `warhub paints` reads these rows. A box links to the paints in it.
+catalog: paints
+strategy: cdx-archive
+baseUrl: https://web.archive.org
+scope:
+  cdxUrlPattern: hataka-hobby.com/en_US/p/*
+  # A product and no form to recommend it. The name in the address changed with the product's.
+  urlInclude: '/en_US/p/(?!mail/|q/)[^/]+/\d+$'
+  pageNumber: '^/en_US/p/[^/]+/(\d+)$'
+  everyCapture: true
+  # Paints and boxes without an archived page of their own stand on the shelves, and the paints also beside their boxes.
+  # The number in a title is right where the page's own field has another paint's, or one with a time behind it.
+  cdxShelves: [hataka-hobby.com/en_US/c/*]
+  shelfInclude: '/en_US/c/(?!APPAREL|Other-|[^/]*PROMO)[^/]+/\d+(/\d+)?(/(full|default))?(/\d+)?$'
+  shownCode: '^(HTK-[A-Z]+\d\S*)'
+  # The archive has few of its pictures. The shop still serves them.
+  servesPictures: true
+  extractor: shoper
+  manufacturer: Hataka Hobby
+  # Of what a box is shown with, the paints. The others are the same box in another line, and a thinner.
+  contents: codes
+  contentsOf: '^HTK-[A-Z]S\d'
+  contentsCode: '^(HTK-[ABCQW]\d{3})\b'
+titleAdds: ['^HTK-\S+\s+']
+politeness:
+  # The archive refuses a reader that asks for more than about fifteen pages a minute.
+  rps: 0.15
+  timeoutSeconds: 60
+crossoverToProducts:
+  reason: >
+    The number of a boxed set has an S after the letter of its line (HTK-AS01), and that of a single paint has not.
+  category: paint-set
+  anyOf:
+    - codeMatches: '^HTK-[A-Z]S\d'
+contract:
+  # Of 1,265 on 2026-12-27.
+  minCount: 1075
+  maxDropPct: 30

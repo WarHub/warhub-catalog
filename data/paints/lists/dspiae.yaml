@@ -1,0 +1,343 @@
+# Hand-made from the maker's own site: every paint of DSPIAE, read off the colour cards.
+#
+# Read by `warhub paints`. The product pages are pictures with Chinese text, so nothing on them can be read by a
+# program. `nameZh` is what the colour card prints. `name` is the maker's English where a bottle in the pictures
+# shows it: all of AG, ASM, ASC, AF, APS, G, SM, SC, CP, PP, PS, SPM, XPS and T, and of the pre-mixed paints
+# XG-002, 004, 005, 102, 103, 107, 201 to 203, 301 to 303, 402 to 404 and 502, XSM-001, 002, 007, 101, 103, 104, 106 to
+# 108, XSC-001, 101, 102, 202, 203, 301, 402, 403, 601 to 603 and 901. The others are translations, with the same words
+# where the maker has them: 雅金 is Elegant Gold on XSM-108, 电镀银 is Chrome Silver on its markers.
+#
+# Mended: the labels print Flourescent for Fluorescent, Si-Fi for Sci-Fi and Midninght for Midnight. G-21 prints
+# Green, as G-6 does; its own Chinese name is the one of AG-21, which prints Leaf Green. 铁红 and 铁黄 (iron red, iron
+# yellow) are no metallics, though the labels say Metallic Red and Metallic Yellow.
+#
+# Left out: the 43 paint markers (MK, MKM, MKF, MKA, MKS and MKC) and the refill CR-10, because the catalog has no
+# markers of any maker yet; the 500 ml bottles of the thinners; the eraser pen, the putties and the pen that stiffens joints. The site tells of one box, SM-1 to SM-10 with SPM-1 and
+# EP-1, without a name or a number of its own.
+#
+# The colour cards show a glossy figure painted with each paint, which is no even colour, so the paints have none.
+#
+# To update: read the pages of the paints on the site again; a new paint has a new page or stands on a colour card.
+dspiae:
+  source: dspiae-lists
+  lists:
+    - title: The colour cards on the product pages of the maker's site
+      url: https://www.dspiae.com/
+      read: '2026-12-27'
+  ranges:
+    - set: Acrylic Paint Basic
+      url: https://www.dspiae.com/productinfo/1028552.html
+      volumeMl: 10
+      container: jar
+      paints:
+        AG-01: {name: 'White', nameZh: '白'}
+        AG-02: {name: 'Black', nameZh: '黑'}
+        AG-03: {name: 'Red', nameZh: '红'}
+        AG-04: {name: 'Yellow', nameZh: '黄'}
+        AG-05: {name: 'Blue', nameZh: '蓝'}
+        AG-06: {name: 'Green', nameZh: '绿'}
+        AG-07: {name: 'Orange', nameZh: '橙'}
+        AG-08: {name: 'Purple', nameZh: '紫'}
+        AG-09: {name: 'Sky Blue', nameZh: '天蓝色'}
+        AG-10: {name: 'Zest Yellow', nameZh: '柠檬黄'}
+        AG-11: {name: 'Amber Orange', nameZh: '橙黄'}
+        AG-12: {name: 'Flat Black', nameZh: '消光黑'}
+        AG-13: {name: 'Flat White', nameZh: '消光白'}
+        AG-14: {name: 'Bright Red', nameZh: '亮红'}
+        AG-15: {name: 'Tangerine Red', nameZh: '橙红'}
+        AG-16: {name: 'China Red', nameZh: '中国红'}
+        AG-17: {name: 'Grey', nameZh: '中灰色'}
+        AG-18: {name: 'Metallic Red', nameZh: '铁红', metallic: false}
+        AG-19: {name: 'Metallic Yellow', nameZh: '铁黄', metallic: false}
+        AG-20: {name: 'Bright Blue', nameZh: '亮蓝'}
+        AG-21: {name: 'Leaf Green', nameZh: '草绿'}
+        AG-22: {name: 'Brown', nameZh: '棕色'}
+        AG-23: {name: 'Peach Red', nameZh: '桃红'}
+        AG-24: {name: 'Chrome Yellow', nameZh: '铬黄'}
+        AG-25: {name: 'Flat Additive', nameZh: '强消光'}
+        AG-26: {name: 'Gloss Clear', nameZh: '光泽透明'}
+        AG-28: {name: 'Flat Clear', nameZh: '消光透明'}
+    - set: Acrylic Paint Metallic
+      url: https://www.dspiae.com/productinfo/1028561.html
+      volumeMl: 10
+      container: jar
+      paints:
+        ASM-01: {name: 'Stainless Steel', nameZh: '不锈钢色'}
+        ASM-02: {name: 'Champagne Gold', nameZh: '香槟金'}
+        ASM-03: {name: 'Champagne Silver', nameZh: '香槟银'}
+        ASM-04: {name: 'Titanium Gold', nameZh: '钛金色'}
+        ASM-05: {name: 'Rose Gold', nameZh: '玫瑰金'}
+        ASM-06: {name: 'Turquoise Gold', nameZh: '青金色'}
+        ASM-07: {name: 'Bronze', nameZh: '古铜色'}
+        ASM-08: {name: 'Dark Steel', nameZh: '暗钢'}
+        ASM-09: {name: 'Black Iron', nameZh: '黑铁'}
+        ASM-10: {name: 'White Aluminum', nameZh: '白铝'}
+    - set: Acrylic Paint Clear
+      url: https://www.dspiae.com/productinfo/1028558.html
+      volumeMl: 10
+      container: jar
+      paints:
+        ASC-01: {name: 'Clear Red', nameZh: '透明红'}
+        ASC-02: {name: 'Clear Yellow', nameZh: '透明黄'}
+        ASC-03: {name: 'Clear Blue', nameZh: '透明蓝'}
+        ASC-04: {name: 'Clear Green', nameZh: '透明绿'}
+        ASC-05: {name: 'Clear Purple', nameZh: '透明紫'}
+        ASC-06: {name: 'Clear Orange', nameZh: '透明橙'}
+        ASC-07: {name: 'Clear Black', nameZh: '透明黑'}
+    - set: Acrylic Paint Fluorescent
+      url: https://www.dspiae.com/productinfo/1028549.html
+      volumeMl: 10
+      container: jar
+      paints:
+        AF-01: {name: 'Fluorescent Red', nameZh: '荧光红'}
+        AF-02: {name: 'Fluorescent Orange', nameZh: '荧光橙'}
+        AF-03: {name: 'Fluorescent Yellow', nameZh: '荧光黄'}
+        AF-04: {name: 'Fluorescent Green', nameZh: '荧光绿'}
+        AF-05: {name: 'Fluorescent Blue', nameZh: '荧光蓝'}
+        AF-06: {name: 'Fluorescent Pink', nameZh: '荧光粉'}
+        AF-07: {name: 'Fluorescent Amber', nameZh: '荧光橙黄'}
+    - set: Acrylic Surface Primer
+      url: https://www.dspiae.com/productinfo/1028555.html
+      volumeMl: 50
+      container: jar
+      paints:
+        APS-01: {name: 'Surface Primer Black', nameZh: '亮黑'}
+        APS-02: {name: 'Surface Primer White', nameZh: '白色'}
+        APS-03: {name: 'Surface Primer Grey', nameZh: '灰色'}
+    - set: Lacquer Basic
+      url: https://www.dspiae.com/productinfo/1028585.html
+      volumeMl: 18
+      container: jar
+      paints:
+        G-1: {name: 'White', nameZh: '白'}
+        G-2: {name: 'Black', nameZh: '黑'}
+        G-3: {name: 'Red', nameZh: '红'}
+        G-4: {name: 'Yellow', nameZh: '黄'}
+        G-5: {name: 'Blue', nameZh: '蓝'}
+        G-6: {name: 'Green', nameZh: '绿'}
+        G-7: {name: 'Orange', nameZh: '橙'}
+        G-8: {name: 'Purple', nameZh: '紫'}
+        G-9: {name: 'Sky Blue', nameZh: '天蓝色'}
+        G-10: {name: 'Zest Yellow', nameZh: '柠檬黄'}
+        G-11: {name: 'Amber Orange', nameZh: '橙黄'}
+        G-12: {name: 'Flat Black', nameZh: '消光黑'}
+        G-13: {name: 'Flat White', nameZh: '消光白'}
+        G-14: {name: 'Bright Red', nameZh: '亮红'}
+        G-15: {name: 'Tangerine Red', nameZh: '橙红'}
+        G-16: {name: 'China Red', nameZh: '中国红'}
+        G-17: {name: 'Grey', nameZh: '中灰色'}
+        G-18: {name: 'Metallic Red', nameZh: '铁红', metallic: false}
+        G-19: {name: 'Metallic Yellow', nameZh: '铁黄', metallic: false}
+        G-20: {name: 'Bright Blue', nameZh: '亮蓝'}
+        G-21: {name: 'Leaf Green', nameZh: '草绿'}
+        G-22: {name: 'Brown', nameZh: '棕色'}
+        G-23: {name: 'Peach Red', nameZh: '桃红'}
+        G-24: {name: 'Chrome Yellow', nameZh: '铬黄'}
+        G-25: {name: 'Flat Additive', nameZh: '消光添加剂'}
+        G-26: {name: 'Gloss Clear', nameZh: '光泽透明'}
+        G-28: {name: 'Flat Clear', nameZh: '消光透明'}
+        SPM-2: {name: 'Super Black', nameZh: '超级黑'}
+    - set: Lacquer Metallic
+      url: https://www.dspiae.com/productinfo/1028595.html
+      volumeMl: 18
+      container: jar
+      paints:
+        SM-1: {name: 'Stainless Steel', nameZh: '不锈钢色'}
+        SM-2: {name: 'Champagne Gold', nameZh: '香槟金'}
+        SM-3: {name: 'Champagne Silver', nameZh: '香槟银'}
+        SM-4: {name: 'Titanium Gold', nameZh: '钛金色'}
+        SM-5: {name: 'Rose Gold', nameZh: '玫瑰金'}
+        SM-6: {name: 'Turquoise Gold', nameZh: '青金色'}
+        SM-7: {name: 'Bronze', nameZh: '古铜色'}
+        SM-8: {name: 'Dark Steel', nameZh: '暗钢'}
+        SM-9: {name: 'Black Iron', nameZh: '黑铁'}
+        SM-10: {name: 'White Aluminum', nameZh: '白铝'}
+        SPM-1: {name: 'Super Silver', nameZh: '超级银'}
+    - set: Lacquer Chrome Silver
+      url: https://www.dspiae.com/productinfo/1028596.html
+      volumeMl: 18
+      container: jar
+      paints:
+        EP-01: {name: 'Chrome Silver', nameZh: '电镀银'}
+    - set: Lacquer Clear
+      url: https://www.dspiae.com/productinfo/1028593.html
+      volumeMl: 18
+      container: jar
+      paints:
+        SC-1: {name: 'Clear Red', nameZh: '透明红'}
+        SC-2: {name: 'Clear Yellow', nameZh: '透明黄'}
+        SC-3: {name: 'Clear Blue', nameZh: '透明蓝'}
+        SC-4: {name: 'Clear Green', nameZh: '透明绿'}
+        SC-5: {name: 'Clear Purple', nameZh: '透明紫'}
+        SC-6: {name: 'Clear Orange', nameZh: '透明橙'}
+        SC-7: {name: 'Clear Black', nameZh: '透明黑'}
+    - set: Lacquer Fluorescent
+      url: https://www.dspiae.com/productinfo/1028576.html
+      volumeMl: 18
+      container: jar
+      paints:
+        F-1: {name: 'Fluorescent Red', nameZh: '荧光红'}
+        F-2: {name: 'Fluorescent Orange', nameZh: '荧光橙'}
+        F-3: {name: 'Fluorescent Yellow', nameZh: '荧光黄'}
+        F-4: {name: 'Fluorescent Green', nameZh: '荧光绿'}
+        F-5: {name: 'Fluorescent Blue', nameZh: '荧光蓝'}
+        F-6: {name: 'Fluorescent Pink', nameZh: '荧光粉'}
+        F-7: {name: 'Fluorescent Amber', nameZh: '荧光橙黄'}
+        F-8: {name: 'Fluorescent White', nameZh: '荧光白'}
+    - set: Lacquer Chameleon
+      url: https://www.dspiae.com/productinfo/1028573.html
+      volumeMl: 18
+      container: jar
+      paints:
+        CP-1: {name: 'Magical Magenta', nameZh: '闪电紫'}
+        CP-2: {name: 'Alluring Ruby', nameZh: '竞技紫'}
+        CP-3: {name: 'Mystic Violet', nameZh: '神秘紫'}
+        CP-4: {name: 'Elegant Emerald', nameZh: '紫夜青'}
+        CP-5: {name: 'Dark Amethyst', nameZh: '尼斯湖紫'}
+        CP-6: {name: 'Midnight Red', nameZh: '暗夜红'}
+        CP-7: {name: 'Cosmic Blue', nameZh: '浩瀚蓝'}
+        CP-8: {name: 'Void Purple', nameZh: '紫罗兰棕'}
+        CP-9: {name: 'Tiger''s Eye', nameZh: '虎瞳色'}
+        CP-10: {name: 'Devil Green', nameZh: '魔焰绿'}
+        CP-11: {name: 'Hellfire Gold', nameZh: '魔焰金'}
+        CP-12: {name: 'Lucky Shamrock', nameZh: '魔焰青'}
+        CP-13: {name: 'Electric Blue', nameZh: '电光蓝'}
+        CP-14: {name: 'Rocky Brown', nameZh: '洛基棕'}
+        CP-15: {name: 'Regal Gold', nameZh: '魔界金'}
+        CP-16: {name: 'Galactic Purple', nameZh: '银河系'}
+    - set: Lacquer Pearl
+      url: https://www.dspiae.com/productinfo/1028588.html
+      volumeMl: 18
+      container: jar
+      paints:
+        PP-01: {name: 'Twilight Blue', nameZh: '暮色蓝'}
+        PP-02: {name: 'Prism Purple', nameZh: '珍珠紫'}
+        PP-03: {name: 'Mirage Brown', nameZh: '魔幻棕'}
+        PP-04: {name: 'Ocean''s Eye', nameZh: '深海之瞳'}
+        PP-05: {name: 'Devil''s Emerald', nameZh: '羽衣甘蓝'}
+    - set: Lacquer Surface Primer
+      url: https://www.dspiae.com/productinfo/1028599.html
+      volumeMl: 50
+      container: jar
+      paints:
+        PS-01: {name: 'Surface Primer Black', nameZh: '黑色'}
+        PS-02: {name: 'Surface Primer White', nameZh: '白色'}
+        PS-03: {name: 'Surface Primer Grey', nameZh: '灰色'}
+    - set: Pre-Mixed Paint Basic
+      url: https://www.dspiae.com/productinfo/1519046.html
+      volumeMl: 50
+      container: bottle
+      paints:
+        XG-001: {name: 'Ultra White', nameZh: '超级白'}
+        XG-002: {name: 'Ultra Black', nameZh: '超级黑'}
+        XG-003: {name: 'Sci-Fi White I', nameZh: '科幻白I'}
+        XG-004: {name: 'Sci-Fi White II', nameZh: '科幻白II'}
+        XG-005: {name: 'Sci-Fi White III', nameZh: '科幻白III'}
+        XG-006: {name: 'Mechanical Grey', nameZh: '机械灰'}
+        XG-007: {name: 'Mechanical Dark Grey', nameZh: '机械深灰'}
+        XG-008: {name: 'Mechanical Light Grey I', nameZh: '机械浅灰I'}
+        XG-009: {name: 'Mechanical Light Grey II', nameZh: '机械浅灰II'}
+        XG-101: {name: 'Mecha Red I', nameZh: '机甲红I'}
+        XG-102: {name: 'Mecha Red II', nameZh: '机甲红II'}
+        XG-103: {name: 'Mecha Red III', nameZh: '机甲红III'}
+        XG-104: {name: 'Mecha Red IV', nameZh: '机甲红IV'}
+        XG-105: {name: 'Carmine Red I', nameZh: '胭脂红I'}
+        XG-106: {name: 'Carmine Red II', nameZh: '胭脂红II'}
+        XG-107: {name: 'Carmine Red III', nameZh: '胭脂红III'}
+        XG-201: {name: 'Mecha Yellow', nameZh: '机甲黄I'}
+        XG-202: {name: 'Orange Yellow I', nameZh: '橙黄I'}
+        XG-203: {name: 'Orange Yellow II', nameZh: '橙黄II'}
+        XG-204: {name: 'Orange Yellow III', nameZh: '橙黄III'}
+        XG-301: {name: 'True Green I', nameZh: '真实绿I'}
+        XG-302: {name: 'True Green II', nameZh: '真实绿II'}
+        XG-303: {name: 'True Green III', nameZh: '真实绿III'}
+        XG-304: {name: 'True Green IV', nameZh: '真实绿IV'}
+        XG-305: {name: 'Teal I', nameZh: '青绿I'}
+        XG-306: {name: 'Teal II', nameZh: '青绿II'}
+        XG-401: {name: 'Designer''s Blue I', nameZh: '设计师蓝I'}
+        XG-402: {name: 'Designer''s Blue II', nameZh: '设计师蓝II'}
+        XG-403: {name: 'Designer''s Blue III', nameZh: '设计师蓝III'}
+        XG-404: {name: 'Universe Blue I', nameZh: '宇宙蓝I'}
+        XG-405: {name: 'Universe Blue II', nameZh: '宇宙蓝II'}
+        XG-406: {name: 'Deep Blue I', nameZh: '深蓝I'}
+        XG-407: {name: 'Deep Blue II', nameZh: '深蓝II'}
+        XG-408: {name: 'Blue Black', nameZh: '蓝黑'}
+        XG-501: {name: 'Mecha Violet I', nameZh: '机甲紫I'}
+        XG-502: {name: 'Mecha Violet II', nameZh: '机甲紫II'}
+        XG-503: {name: 'Mecha Violet III', nameZh: '机甲紫III'}
+        XG-901: {name: 'Gloss Protective Varnish', nameZh: '光泽保护漆'}
+        XG-902: {name: 'Semi-Gloss Protective Varnish', nameZh: '半光保护漆'}
+        XG-903: {name: 'Matt Protective Varnish', nameZh: '消光保护漆'}
+    - set: Pre-Mixed Paint Metallic
+      url: https://www.dspiae.com/productinfo/3629427.html
+      volumeMl: 50
+      container: bottle
+      paints:
+        XSM-001: {name: 'Metallic Red', nameZh: '金属红'}
+        XSM-002: {name: 'Metallic Crimson', nameZh: '金属暗红'}
+        XSM-003: {name: 'Metallic Emerald', nameZh: '金属翠绿'}
+        XSM-004: {name: 'Metallic Teal', nameZh: '金属青绿'}
+        XSM-005: {name: 'Metallic Ocean Blue', nameZh: '金属海蓝'}
+        XSM-006: {name: 'Metallic Blue', nameZh: '金属蓝'}
+        XSM-007: {name: 'Metallic Deep Space Blue', nameZh: '金属深空蓝'}
+        XSM-008: {name: 'Metallic Purple', nameZh: '金属紫'}
+        XSM-101: {name: 'Shimmering Gold', nameZh: '星砂金'}
+        XSM-102: {name: 'Gilded Gold', nameZh: '鎏金'}
+        XSM-103: {name: 'Champagne Gold', nameZh: '香槟金'}
+        XSM-104: {name: 'Shimmering Copper', nameZh: '星砂铜'}
+        XSM-105: {name: 'Titanium Gold', nameZh: '钛金'}
+        XSM-106: {name: 'Brownish Gold', nameZh: '茶金'}
+        XSM-107: {name: 'Burnt Gold', nameZh: '灼烧金'}
+        XSM-108: {name: 'Elegant Gold', nameZh: '雅金'}
+        XSM-201: {name: 'Shimmering Champagne Silver', nameZh: '星砂香槟银'}
+        XSM-202: {name: 'Silver', nameZh: '银'}
+        XSM-203: {name: 'Dark Steel', nameZh: '暗钢'}
+        XSM-204: {name: 'Black Iron', nameZh: '黑铁'}
+        XSM-205: {name: 'Meteoric Iron', nameZh: '陨铁'}
+        XSM-206: {name: 'Burnt Iron', nameZh: '烧铁'}
+    - set: Pre-Mixed Paint Clear
+      url: https://www.dspiae.com/productinfo/3739208.html
+      volumeMl: 50
+      container: bottle
+      paints:
+        XSC-001: {name: 'Clear White', nameZh: '透明白'}
+        XSC-002: {name: 'Clear Black', nameZh: '透明黑'}
+        XSC-101: {name: 'Clear Red', nameZh: '透明红'}
+        XSC-102: {name: 'Clear Crimson', nameZh: '透明殷红'}
+        XSC-103: {name: 'Clear Electric Pink', nameZh: '透明电光粉'}
+        XSC-201: {name: 'Clear Orange', nameZh: '透明橙'}
+        XSC-202: {name: 'Clear Mandarin', nameZh: '透明橙黄'}
+        XSC-203: {name: 'Clear Yellow', nameZh: '透明黄'}
+        XSC-204: {name: 'Clear Lemon Yellow', nameZh: '透明柠檬黄'}
+        XSC-301: {name: 'Clear Green', nameZh: '透明绿'}
+        XSC-401: {name: 'Clear Ice Blue', nameZh: '透明冰蓝'}
+        XSC-402: {name: 'Clear Blue', nameZh: '透明蓝'}
+        XSC-403: {name: 'Clear Turquoise', nameZh: '透明青蓝'}
+        XSC-501: {name: 'Clear Purple', nameZh: '透明紫'}
+        XSC-601: {name: 'Clear Amber', nameZh: '透明琥珀'}
+        XSC-602: {name: 'Clear Caramel', nameZh: '透明焦糖'}
+        XSC-603: {name: 'Clear Smoke', nameZh: '透明烟熏'}
+        XSC-901: {name: 'Clear Pearl', nameZh: '透明珍珠', metallic: true}
+    - set: Pre-Mixed Surface Primer
+      url: https://www.dspiae.com/productinfo/3749602.html
+      volumeMl: 50
+      container: bottle
+      paints:
+        XPS-01: {name: 'White', nameZh: '白色水补土'}
+        XPS-02: {name: 'Gray', nameZh: '灰色水补土'}
+        XPS-03: {name: 'Matt Black', nameZh: '哑黑水补土'}
+        XPS-04: {name: 'Gloss Black', nameZh: '亮黑水补土'}
+        XPS-05: {name: 'Pink', nameZh: '粉色水补土'}
+    - set: Thinners
+      url: https://www.dspiae.com/productinfo/1029414.html
+      volumeMl: 200
+      container: bottle
+      paints:
+        T-01: {name: 'Standard Use Paint Thinner', nameZh: '标准型稀释剂'}
+        T-02: {name: 'Professional Use Paint Thinner', nameZh: '专业型稀释剂'}
+        T-03: {name: 'Tools Cleaner', nameZh: '涂装工具清洗液'}
+        T-04: {name: 'Paint Stripper', nameZh: '涂层清除液'}
+        T-05: {name: 'Thinner for Metallic Paint', nameZh: '金属漆稀释剂', metallic: false}
+        T-06: {name: 'Leveling Thinner', nameZh: '缓干稀释剂'}
+        T-07: {name: 'Universal Tools Cleaner', nameZh: '油水通用洗笔液'}
+        T-08: {name: 'Enamel Thinner', nameZh: '珐琅漆稀释剂'}

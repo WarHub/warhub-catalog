@@ -2761,6 +2761,15 @@ italeri:
   Thinner for Brush Colors|Acrylic Paint:
     colourless: true
 
+lifecolor:
+  # --- the shop says that one colour replaced two, and `replaces` in lists/lifecolor.yaml has room for one (2026-12-27) ---
+  Gelb RLM 04|Mimetic Colors:
+    supersededBy: lifecolor/c1-yellow
+  Barley Grey|Mimetic Colors:
+    supersededBy: lifecolor/barley-grey-bs381c-626
+  Glossy Sea Blue|Mimetic Colors:
+    supersededBy: lifecolor/ns-sea-blue-fs-35042
+
 mr-paint:
   # --- clear coats, an additive, thinners and a cleaner have no colour (2026-12-24) ---
   Aqua Thinner & Cleaner|Auxiliaries:

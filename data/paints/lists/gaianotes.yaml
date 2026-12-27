@@ -1,0 +1,840 @@
+# Hand-made from the maker's own pages and catalogues: every paint of Gaianotes, with its English name.
+#
+# Read by `warhub paints`. The site (the source mfr-gaianotes) prints Japanese names only. `nameJa` is what it
+# prints. `name` is the maker's English: of its English catalogue (2013), or of the label, as the pictures in the
+# catalogue of 2026 show it (Ex, DP, GP, GE, Evangelion, Virtual-On, MechatroWeGo, Frame Arms Girl, L-Gaim,
+# Dragonar, Ideon, NAZCA, 038 to 040, 049 to 054, 110, 126, 134 to 139, 215 to 219). Where the maker prints no
+# English it is a translation; for most series that only means English words that stand in Japanese letters.
+# Real translations: 211 and 212, High School Fleet, Frame Music Girl, Sousaishojoteien, Gurren Lagann,
+# FGE, RF-04, GP-07, NTC-03, NP001 to NP005 and the thinners T-07M, T-12 and T-13M. The labels and the catalogue
+# print Fresh for the flesh of Frame Arms Girl and GS-05; it is mended here. A colour that only a box has is called
+# after its figure, because three boxes hold a colour named Hair.
+#
+# `finish`: 光沢 is Gloss, 半光沢, 半艶 and 7分光沢 Satin, つや消し and 3分艶 Matte, メタリック and パール Metallic. A paint
+# without one has none printed: the clear colours, and those that glow in the dark. A range is named as its
+# page is in English. 生産終了 in front of a name is `status: discontinued`, and so is what only an old catalogue has.
+# 30005 and 30006 are the article numbers of what was Ex-05 and Ex-06 before two other paints took these numbers.
+#
+# Left out: WML-01 and WML-02, large bottles of WM-01 and WM-04; the larger bottles of the thinners; the washes
+# for resin and plastic kits; the spray paint for costumes (gaianotes.cos).
+#
+# To update: `warhub acquire --source mfr-gaianotes`, then `warhub paints`. A paint that is new stands among the
+# candidates of data/paints/harvest/gaianotes.yaml until it is named here.
+gaianotes:
+  source: gaianotes-lists
+  lists:
+    - title: The pages of the series on the maker's site
+      url: https://www.gaianotes.com/products/gaia-color.html
+      read: '2026-12-27'
+    - title: General catalog of gaianotes (2013, in English)
+      url: https://www.gaianotes.com/products/img/catalog/gaianotes_generalcatalog_201302.pdf
+      read: '2026-12-27'
+    - title: ガイアノーツカタログ 2017-2018
+      url: https://www.gaianotes.com/products/img/catalog/gaianotes_catalog_2017-2018.pdf
+      read: '2026-12-27'
+    - title: ガイアノーツ、ドットコスカタログ 2026-2027
+      url: https://www.gaianotes.com/products/img/catalog/gaianotes_dotcos_catalog_2026-2027.pdf
+      read: '2026-12-27'
+  ranges:
+    - set: Basic Color
+      url: https://www.gaianotes.com/products/gaia-color_basic.html
+      volumeMl: 15
+      paints:
+        '001': {name: 'Pure White', nameJa: 'ピュアホワイト', finish: Gloss}
+        '002': {name: 'Pure Black', nameJa: 'ピュアブラック', finish: Gloss}
+        '003': {name: 'Bright Red', nameJa: 'ブライトレッド', finish: Gloss}
+        '004': {name: 'Ultra Blue', nameJa: 'ウルトラブルー', finish: Gloss}
+        '005': {name: 'Sunshine Yellow', nameJa: 'サンシャインイエロー', finish: Gloss}
+        '011': {name: 'Flat White', nameJa: 'フラットホワイト', finish: Matte}
+        '012': {name: 'Flat Black', nameJa: 'フラットブラック', finish: Matte}
+        '013': {name: 'Viridian Green', nameJa: 'ビリジアングリーン', finish: Gloss}
+        '014': {name: 'Natural Brown', nameJa: 'ナチュラルブラウン', finish: Gloss}
+        '015': {name: 'Pure Orange', nameJa: 'ピュアオレンジ', finish: Gloss}
+        '016': {name: 'Brilliant Pink', nameJa: 'ブリリアントピンク', finish: Gloss}
+        '017': {name: 'Purple Violet', nameJa: 'パープルヴァイオレット', finish: Gloss}
+        '018': {name: 'Emerald Green', nameJa: 'エメラルドグリーン', finish: Gloss}
+        '019': {name: 'Lavender', nameJa: 'ラベンダー', finish: Gloss}
+        '023': {name: 'Scarlet', nameJa: 'スカーレット', finish: Gloss}
+        '024': {name: 'Cobalt Blue', nameJa: 'コバルトブルー', finish: Gloss}
+        '025': {name: 'Orange Yellow', nameJa: '橙黄色', finish: Gloss}
+        '031': {name: 'Ultimate White', nameJa: 'アルティメットホワイト', finish: Gloss}
+        '032': {name: 'Ultimate Black', nameJa: 'アルティメットブラック', finish: Gloss}
+        '071': {name: 'Neutral Grey I', nameJa: 'ニュートラルグレーI', finish: Gloss}
+        '072': {name: 'Neutral Grey II', nameJa: 'ニュートラルグレーII', finish: Gloss}
+        '073': {name: 'Neutral Grey III', nameJa: 'ニュートラルグレーIII', finish: Gloss}
+        '074': {name: 'Neutral Grey IV', nameJa: 'ニュートラルグレーIV', finish: Gloss}
+        '075': {name: 'Neutral Grey V', nameJa: 'ニュートラルグレーV', finish: Gloss}
+    - set: Basic Color
+      url: https://www.gaianotes.com/products/gaia-color_basic.html
+      volumeMl: 15
+      status: discontinued
+      paints:
+        '021': {name: 'Semi Gloss White', nameJa: 'セミグロスホワイト', finish: Satin}
+        '022': {name: 'Semi Gloss Black', nameJa: 'セミグロスブラック', finish: Satin}
+        '061': {name: 'Midnight Blue', nameJa: 'ミッドナイトブルー', finish: Gloss}
+        '062': {name: 'Medium Blue', nameJa: 'ミディアムブルー', finish: Satin}
+        '063': {name: 'Blue Grey', nameJa: 'ブルーグレー', finish: Satin}
+    - set: Clear Color
+      url: https://www.gaianotes.com/products/gaia-color_clear.html
+      volumeMl: 15
+      paints:
+        '006': {name: 'Flat Base', nameJa: 'フラットベース'}
+        '007': {name: 'Clear', nameJa: 'クリアー', finish: Gloss}
+        '008': {name: 'Flat Clear', nameJa: 'フラットクリアー', finish: Matte}
+        '041': {name: 'Clear Red', nameJa: 'クリアーレッド'}
+        '042': {name: 'Clear Orange', nameJa: 'クリアーオレンジ'}
+        '043': {name: 'Clear Black', nameJa: 'クリアーブラック'}
+        '044': {name: 'Clear Blue', nameJa: 'クリアーブルー'}
+        '045': {name: 'Clear Yellow', nameJa: 'クリアーイエロー'}
+        '046': {name: 'Clear Brown', nameJa: 'クリアーブラウン'}
+        '047': {name: 'Clear Purple', nameJa: 'クリアーパープル'}
+        '048': {name: 'Clear Green', nameJa: 'クリアーグリーン'}
+        '049': {name: 'Clear Pink', nameJa: 'クリアーピンク'}
+        '050': {name: 'Clear White', nameJa: 'クリアーホワイト'}
+    - set: Clear Color
+      url: https://www.gaianotes.com/products/gaia-color_clear.html
+      volumeMl: 15
+      status: discontinued
+      paints:
+        '030': {name: 'Semi Gloss Clear', nameJa: 'セミグロスクリアー', finish: Satin}
+    - set: Metallic Color
+      url: https://www.gaianotes.com/products/gaia-color_metallic.html
+      volumeMl: 15
+      paints:
+        '009': {name: 'Bright Silver', nameJa: 'ブライトシルバー', finish: Metallic}
+        '010': {name: 'Bright Gold', nameJa: 'ブライトゴールド', finish: Metallic}
+        '020': {name: 'Gun Metal', nameJa: 'ガンメタル', finish: Metallic}
+        '038': {name: 'Primary Metallic Red', nameJa: 'プライマリーメタリックレッド', finish: Metallic}
+        '039': {name: 'Primary Metallic Blue', nameJa: 'プライマリーメタリックブルー', finish: Metallic}
+        '040': {name: 'Primary Metallic Yellow', nameJa: 'プライマリーメタリックイエロー', finish: Metallic}
+        '121': {name: 'Star Bright Silver', nameJa: 'スターブライト シルバー', finish: Metallic}
+        '122': {name: 'Star Bright Gold', nameJa: 'スターブライト ゴールド', finish: Metallic}
+        '123': {name: 'Star Bright Duralumin', nameJa: 'スターブライトジュラルミン', finish: Metallic}
+        '124': {name: 'Star Bright Brass', nameJa: 'スターブライト ブラス', finish: Metallic}
+        '125': {name: 'Star Bright Iron', nameJa: 'スターブライト アイアン', finish: Metallic}
+        '126': {name: 'Star Bright Champagne Gold', nameJa: 'スターブライト シャンパンゴールド', finish: Metallic}
+    - set: Pearl Color
+      url: https://www.gaianotes.com/products/gaia-color_pearl.html
+      volumeMl: 15
+      paints:
+        '131': {name: 'Pearl Silver', nameJa: 'パールシルバー', finish: Metallic}
+        '132': {name: 'Pearl Gold', nameJa: 'パールゴールド', finish: Metallic}
+        '133': {name: 'Pearl Copper', nameJa: 'パールカッパー', finish: Metallic}
+    - set: Prism Color
+      url: https://www.gaianotes.com/products/gaia-color_prism.html
+      volumeMl: 15
+      status: discontinued
+      paints:
+        '134': {name: 'Prism Purple Green', nameJa: 'プリズム パープルグリーン', finish: Metallic}
+        '135': {name: 'Prism Blue Green', nameJa: 'プリズム ブルーグリーン', finish: Metallic}
+        '136': {name: 'Prism Magenta Gold', nameJa: 'プリズム マゼンタゴールド', finish: Metallic}
+        '137': {name: 'Prism Pastel Turquoise Blue Yellow', nameJa: 'プリズム パステル ターコイズブルーイエロー', finish: Metallic}
+        '138': {name: 'Prism Pastel Cherry Pink Blue', nameJa: 'プリズム パステル チェリーピンクブルー', finish: Metallic}
+        '139': {name: 'Prism Pastel Mint Green Blue', nameJa: 'プリズム パステル ミントグリーンブルー', finish: Metallic}
+    - set: Fluorescent Color
+      url: https://www.gaianotes.com/products/gaia-color_fluorescence.html
+      volumeMl: 15
+      paints:
+        '101': {name: 'Fluorescent Blue', nameJa: '蛍光ブルー', finish: Gloss}
+        '102': {name: 'Fluorescent Pink', nameJa: '蛍光ピンク', finish: Gloss}
+        '103': {name: 'Fluorescent Red', nameJa: '蛍光レッド', finish: Gloss}
+        '104': {name: 'Fluorescent Green', nameJa: '蛍光グリーン', finish: Gloss}
+        '105': {name: 'Fluorescent Yellow', nameJa: '蛍光イエロー', finish: Gloss}
+        '106': {name: 'Fluorescent Orange', nameJa: '蛍光オレンジ', finish: Gloss}
+        '107': {name: 'Fluorescent Yellow Green', nameJa: '蛍光イエローグリーン', finish: Gloss}
+        '108': {name: 'Fluorescent Blue Green', nameJa: '蛍光ブルーグリーン', finish: Gloss}
+        '110': {name: 'Fluorescent Clear', nameJa: '蛍光クリアー', finish: Gloss}
+    - set: Primary Color
+      url: https://www.gaianotes.com/products/gaia-color_primary.html
+      volumeMl: 15
+      paints:
+        '033': {name: 'Primary Color Cyan', nameJa: '純色シアン', finish: Gloss}
+        '034': {name: 'Primary Color Magenta', nameJa: '純色マゼンタ', finish: Gloss}
+        '035': {name: 'Primary Color Yellow', nameJa: '純色イエロー', finish: Gloss}
+        '036': {name: 'Primary Color Green', nameJa: '純色グリーン', finish: Gloss}
+        '037': {name: 'Primary Color Violet', nameJa: '純色バイオレット', finish: Gloss}
+    - set: Flesh Color
+      url: https://www.gaianotes.com/products/gaia-color_flesh.html
+      volumeMl: 15
+      paints:
+        '051': {name: 'Notes Flesh', nameJa: 'ノーツフレッシュ', finish: Gloss}
+        '052': {name: 'Notes Flesh White', nameJa: 'ノーツフレッシュホワイト', finish: Gloss}
+        '053': {name: 'Notes Flesh Pink', nameJa: 'ノーツフレッシュピンク', finish: Gloss}
+        '054': {name: 'Notes Flesh Orange', nameJa: 'ノーツフレッシュオレンジ', finish: Gloss}
+        '059': {name: 'Surfacer Less Flesh Pink', nameJa: 'サフレスフレッシュピンク', finish: Gloss}
+        '060': {name: 'Surfacer Less Flesh Orange', nameJa: 'サフレスフレッシュオレンジ', finish: Gloss}
+    - set: Ex-Series
+      url: https://www.gaianotes.com/products/gaia-color_ex.html
+      volumeMl: 50
+      paints:
+        Ex-01: {name: 'Ex-White', nameJa: 'Ex-ホワイト', finish: Gloss}
+        Ex-02: {name: 'Ex-Black', nameJa: 'Ex-ブラック', finish: Gloss}
+        Ex-03: {name: 'Ex-Clear', nameJa: 'Ex-クリアー', finish: Gloss}
+        Ex-04: {name: 'Ex-Flat Clear', nameJa: 'Ex-フラットクリアー', finish: Matte}
+        Ex-05: {name: 'Ex-Flat White', nameJa: 'Ex-フラットホワイト', finish: Matte}
+        Ex-06: {name: 'Ex-Flat Black', nameJa: 'Ex-フラットブラック', finish: Matte}
+        Ex-07: {name: 'Ex-Silver', nameJa: 'Ex-シルバー', finish: Metallic}
+        Ex-08: {name: 'Ex-Gold', nameJa: 'Ex-ゴールド', finish: Metallic}
+        Ex-09: {name: 'Ex-Semi Gloss Clear Premium', nameJa: 'Ex-セミグロスクリアー プレミアム', finish: Satin}
+        Ex-10: {name: 'Ex-Flat Clear Premium', nameJa: 'Ex-フラットクリアー プレミアム', finish: Matte}
+    - set: Ex-Series Spray
+      url: https://www.gaianotes.com/products/gaia-color_exspray.html
+      volumeMl: 170
+      container: spray
+      paints:
+        EXS-03: {name: 'Ex-Clear', nameJa: 'Ex-クリアースプレー', finish: Gloss}
+        EXS-04: {name: 'Ex-Flat Clear', nameJa: 'Ex-フラットクリアースプレー', finish: Matte}
+    - set: Diluted Paint
+      url: https://www.gaianotes.com/products/gaia-color_dp.html
+      volumeMl: 50
+      paints:
+        DP-01: {name: 'Piano Black', nameJa: 'ピアノブラック', finish: Gloss}
+        DP-02: {name: 'Clear for Metallic', nameJa: 'メタリック用クリアー', finish: Gloss}
+    - set: Premium
+      url: https://www.gaianotes.com/products/gaia-color_premium.html
+      volumeMl: 30
+      paints:
+        GP-02: {name: 'Premium Red', nameJa: 'プレミアムレッド'}
+        GP-02p: {name: 'Pearl Premium Red', nameJa: 'パールプレミアムレッド'}
+        GP-04: {name: 'Premium Glass Pearl', nameJa: 'プレミアムガラスパール'}
+        GP-05: {name: 'Ultramarine Blue', nameJa: 'ウルトラマリンブルー'}
+        GP-05p: {name: 'Pearl Ultramarine Blue', nameJa: 'パールウルトラマリンブルー'}
+        GP-06: {name: 'Clear Ultramarine Blue', nameJa: 'クリアーウルトラマリンブルー'}
+        GP-07: {name: 'Premium Plated Silver', nameJa: 'プレミアムメッキシルバー'}
+        GP-08: {name: 'Premium Mirror Chrome', nameJa: 'プレミアムミラークローム'}
+        GP-09: {name: 'Prism Blue Black', nameJa: 'プリズムブルーブラック'}
+        GP-10: {name: 'Premium Titanium Silver', nameJa: 'プレミアムチタンシルバー'}
+        GP-11: {name: 'Premium Bullion Gold', nameJa: 'プレミアムブリオンゴールド'}
+    - set: Premium
+      url: https://www.gaianotes.com/products/gaia-color_premium.html
+      volumeMl: 30
+      status: discontinued
+      paints:
+        GP-01: {name: 'Ultramarine Blue', nameJa: 'ウルトラマリンブルー'}
+        GP-03: {name: 'Ultramarine Blue 2', nameJa: 'ウルトラマリンブルー2'}
+    - set: Enamel Color
+      url: https://www.gaianotes.com/products/gaia-color_enamel.html
+      volumeMl: 10
+      paints:
+        GE-01: {name: 'White', nameJa: 'ホワイト', finish: Gloss}
+        GE-02: {name: 'Black', nameJa: 'ブラック', finish: Gloss}
+        GE-03: {name: 'Cyan', nameJa: 'シアン', finish: Gloss}
+        GE-04: {name: 'Magenta', nameJa: 'マゼンタ', finish: Gloss}
+        GE-05: {name: 'Yellow', nameJa: 'イエロー', finish: Gloss}
+        GE-06: {name: 'Fluorescent Blue', nameJa: '蛍光ブルー', finish: Satin}
+        GE-07: {name: 'Fluorescent Red', nameJa: '蛍光レッド', finish: Satin}
+        GE-08: {name: 'Fluorescent Yellow', nameJa: '蛍光イエロー', finish: Satin}
+        GE-09: {name: 'Fluorescent Pink', nameJa: '蛍光ピンク', finish: Satin}
+        GE-10: {name: 'Fluorescent Green', nameJa: '蛍光グリーン', finish: Satin}
+        GE-51: {name: 'Red Rust', nameJa: '赤サビ', finish: Matte}
+        GE-52: {name: 'Yellow Rust', nameJa: '黄サビ', finish: Matte}
+        GE-53: {name: 'Soot', nameJa: '煤(すす)', finish: Matte}
+        GE-54: {name: 'Oil', nameJa: 'オイル', finish: Gloss}
+        GE-55: {name: 'Dust', nameJa: '埃(ほこり)', finish: Matte}
+    - set: Real Feel Color
+      url: https://www.gaianotes.com/products/gaia-color_realfeel.html
+      volumeMl: 30
+      status: discontinued
+      paints:
+        '30051': {name: 'Real Iron Black', nameJa: 'リアルアイアンブラック'}
+        '30052': {name: 'Real Iron Silver', nameJa: 'リアルアイアンシルバー'}
+        '30053': {name: 'Graphite Black', nameJa: 'グラファイトブラック'}
+        RF-04: {name: 'Cast Texture (White)', nameJa: '鋳造表現塗料 (ホワイト)'}
+    - set: Military Color
+      url: https://www.gaianotes.com/products/gaia-color_military.html
+      volumeMl: 15
+      paints:
+        '201': {name: 'Dark Yellow 1', nameJa: 'ドゥンケルゲルプ(1)', finish: Satin}
+        '202': {name: 'Olive Green', nameJa: 'オリーフグリュン', finish: Satin}
+        '203': {name: 'Red Brown', nameJa: 'ロートブラウン', finish: Satin}
+        '204': {name: 'Dark Yellow 2', nameJa: 'ドゥンケルゲルプ(2)', finish: Satin}
+        '213': {name: 'Kairyoku Syoku for 1/144', nameJa: '灰緑色', finish: Satin}
+        '214': {name: 'Anryoku Syoku for 1/144', nameJa: '暗緑色', finish: Satin}
+        '221': {name: 'German Grey', nameJa: 'ジャーマングレー', finish: Satin}
+        '222': {name: 'Oxide Red', nameJa: 'オキサイドレッド', finish: Satin}
+        '223': {name: 'Interior Color', nameJa: 'インテリアカラー', finish: Satin}
+    - set: Military Color
+      url: https://www.gaianotes.com/products/gaia-color_military.html
+      volumeMl: 15
+      status: discontinued
+      paints:
+        '026': {name: 'Light Green', nameJa: 'ライトグリーン', finish: Satin}
+        '027': {name: 'Dark Green', nameJa: 'ダークグリーン', finish: Satin}
+        '028': {name: 'Stone Green', nameJa: 'ストーングリーン', finish: Satin}
+        '215': {name: 'Dark Green FS34079', nameJa: 'FS34079 ダークグリーン', finish: Satin}
+        '216': {name: 'Green FS34102', nameJa: 'FS34102 グリーン', finish: Satin}
+        '217': {name: 'Tan FS30219', nameJa: 'FS30219 タン', finish: Satin}
+        '218': {name: 'Gray FS36622', nameJa: 'FS36622 グレー', finish: Satin}
+        '219': {name: 'Light Gull Gray FS36440', nameJa: 'FS36440 ライトガルグレー', finish: Satin}
+    - set: Military Color
+      url: https://www.gaianotes.com/products/gaia-color_military.html
+      volumeMl: 15
+      soldSeparately: false
+      paints:
+        '205': {name: 'Yellow Brown', nameJa: 'ゲルプブラウン', finish: Satin}
+        '206': {name: 'Grey Green', nameJa: 'グラウグリュン', finish: Satin}
+        '207': {name: 'Brown', nameJa: 'ブラウン', finish: Satin}
+        '208': {name: 'Grey', nameJa: 'グラウ', finish: Satin}
+        '211': {name: 'Kairyoku Syoku', nameJa: '灰緑色 (かいりょくしょく)', finish: Satin}
+        '212': {name: 'Midori Iro', nameJa: '緑色 (みどりいろ)', finish: Satin}
+    - set: Tactical Label
+      url: https://www.gaianotes.com/products/gaia-color_tactical_label.html
+      volumeMl: 15
+      paints:
+        TL-001: {name: 'NATO Green', nameJa: 'NATOグリーン', finish: Satin}
+        TL-002: {name: 'NATO Brown', nameJa: 'NATOブラウン', finish: Satin}
+        TL-003: {name: 'NATO Black', nameJa: 'NATOブラック', finish: Satin}
+        TL-004: {name: 'Light Gray FS36251', nameJa: 'ライトグレーFS36251', finish: Satin}
+        TL-005: {name: 'Dark Gray FS36176', nameJa: 'ダークグレーFS36176', finish: Satin}
+    - set: Railroad Models Color
+      url: https://www.gaianotes.com/products/gaia-color_railroad.html
+      volumeMl: 15
+      paints:
+        '1000': {name: 'Stainless Silver', nameJa: 'ステンレスシルバー', finish: Metallic}
+        '1001': {name: 'Light Stainless Silver', nameJa: 'ライトステンレスシルバー', finish: Metallic}
+        '1002': {name: 'Dark Stainless Silver', nameJa: 'ダークステンレスシルバー', finish: Metallic}
+        '1003': {name: 'Ao 15-go', nameJa: '青15号', finish: Satin}
+        '1004': {name: 'Budou Color 2-go', nameJa: 'ぶどう色2号', finish: Satin}
+        '1005': {name: 'Nezumi Color 1-go', nameJa: 'ねずみ色1号', finish: Satin}
+        '1006': {name: 'Haiiro 9-go', nameJa: '灰色9号', finish: Satin}
+        '1007': {name: 'Dark Grey', nameJa: 'ダークグレー', finish: Satin}
+        '1008': {name: 'Cream 1-go', nameJa: 'クリーム1号', finish: Satin}
+        '1009': {name: 'Rose Pink', nameJa: 'ローズピンク', finish: Satin}
+        '1010': {name: 'Budou Color 1-go', nameJa: 'ぶどう色1号', finish: Satin}
+        '1011': {name: 'Kuro', nameJa: '黒', finish: Satin}
+        '1012': {name: 'Red Rust', nameJa: '赤サビ', finish: Satin}
+        '1013': {name: 'Yellow Rust', nameJa: '黄サビ', finish: Satin}
+        '1021': {name: 'Container Blue', nameJa: 'コンテナブルー', finish: Satin}
+        '1022': {name: 'Container Red', nameJa: 'コンテナレッド', finish: Satin}
+        '1023': {name: 'Meitetsu Scarlet', nameJa: '名鉄スカーレット', finish: Satin}
+        '1024': {name: 'Seibu 101-kei Yellow', nameJa: '西武101系イエロー', finish: Satin}
+        '1025': {name: 'Seibu 2000-kei Yellow', nameJa: '西武2000系イエロー', finish: Satin}
+        '1026': {name: 'Seibu Beige', nameJa: '西武ベージュ', finish: Satin}
+        '1027': {name: 'Seibu Red', nameJa: '西武レッド', finish: Satin}
+    - set: Cyber Troopers Virtual-On Color
+      url: https://www.gaianotes.com/products/gaia-color_virtual-on_color.html
+      volumeMl: 15
+      paints:
+        VO-01: {name: 'Warm White', nameJa: 'ウォームホワイト', finish: Gloss}
+        VO-02: {name: 'Ice Cobalt Blue', nameJa: 'アイスコバルトブルー', finish: Satin}
+        VO-03: {name: 'Vivid Orange', nameJa: 'ビビッドオレンジ', finish: Gloss}
+        VO-04: {name: 'Frame Metallic (1)', nameJa: 'フレームメタリック(1)', finish: Metallic}
+        VO-06: {name: 'Rose Bright Red', nameJa: 'ローズブライトレッド', finish: Gloss}
+        VO-07: {name: 'Rose Deep Red', nameJa: 'ローズディープレッド', finish: Gloss}
+        VO-08: {name: 'Marz Deep Blue', nameJa: 'マーズディープブルー', finish: Gloss}
+        VO-09: {name: 'Marz Dark Blue', nameJa: 'マーズダークブルー', finish: Gloss}
+        VO-10: {name: 'Marz Light Gray', nameJa: 'マーズライトグレー', finish: Gloss}
+        VO-13: {name: 'Coral Pink', nameJa: 'コーラルピンク', finish: Gloss}
+        VO-14: {name: 'Coral Orange', nameJa: 'コーラルオレンジ', finish: Gloss}
+        VO-15: {name: 'Frame Metallic (2)', nameJa: 'フレームメタリック(2)', finish: Metallic}
+        VO-24: {name: 'Myzr Pink', nameJa: 'マイザーピンク', finish: Gloss}
+        VO-25: {name: 'Myzr Purple', nameJa: 'マイザーパープル', finish: Gloss}
+        VO-26: {name: 'Homura Shu', nameJa: '焔朱', finish: Gloss}
+        VO-27: {name: 'Homura Azuki', nameJa: '焔小豆', finish: Gloss}
+        VO-30: {name: 'Blade Silver', nameJa: 'ブレードシルバー', finish: Metallic}
+        VO-31: {name: 'Cold White', nameJa: 'コールドホワイト', finish: Gloss}
+        VO-33: {name: 'Mild Orange', nameJa: 'マイルドオレンジ', finish: Gloss}
+        VO-34: {name: 'Bright Royal Blue', nameJa: 'ブライトロイヤルブルー', finish: Gloss}
+        VO-39: {name: 'Kaze Ao', nameJa: '風蒼', finish: Gloss}
+        VO-40: {name: 'Kaze Gunjo', nameJa: '風群青', finish: Gloss}
+        VO-41: {name: 'Victory Gold', nameJa: 'ヴィクトリーゴールド', finish: Metallic}
+        VO-42: {name: 'Victory Brown Gold', nameJa: 'ヴィクトリーブラウンゴールド', finish: Metallic}
+        VO-43: {name: 'Reddish Warm White', nameJa: 'レディッシュ ウォームホワイト', finish: Gloss}
+        VO-101: {name: 'Pearl Cold White', nameJa: 'パールコールドホワイト', finish: Metallic}
+        VO-102: {name: 'Pearl Vivid Orange', nameJa: 'パールビビッドオレンジ', finish: Metallic}
+        VO-103: {name: 'Pearl Rose Deep Red', nameJa: 'パールローズディープレッド', finish: Metallic}
+        VO-104: {name: 'Pearl Marz Dark Blue', nameJa: 'パールマーズダークブルー', finish: Metallic}
+        VO-105: {name: 'Pearl Marz Light Gray', nameJa: 'パールマーズライトグレー', finish: Metallic}
+    - set: Votoms Color
+      url: https://www.gaianotes.com/products/gaia-color_votoms_color.html
+      volumeMl: 15
+      paints:
+        AT-01: {name: 'Green', nameJa: 'グリーン', finish: Gloss}
+        AT-02: {name: 'Light Green', nameJa: 'ライトグリーン', finish: Gloss}
+        AT-03: {name: 'Blue Gray', nameJa: 'ブルーグレー', finish: Gloss}
+        AT-04: {name: 'Purple Gray', nameJa: 'パープルグレー', finish: Gloss}
+        AT-05: {name: 'Dark Blue', nameJa: 'ダークブルー', finish: Gloss}
+        AT-06: {name: 'Blue', nameJa: 'ブルー', finish: Gloss}
+        AT-07: {name: 'Pale Green', nameJa: 'ペールグリーン', finish: Gloss}
+        AT-08: {name: 'Light Blue', nameJa: 'ライトブルー', finish: Gloss}
+        AT-09: {name: 'Fog Blue', nameJa: 'フォグブルー', finish: Gloss}
+        AT-10: {name: 'Purple', nameJa: 'パープル', finish: Gloss}
+        AT-11: {name: 'Ice Green', nameJa: 'アイスグリーン', finish: Gloss}
+        AT-12: {name: 'Bordeaux', nameJa: 'ボルドー', finish: Gloss}
+        AT-13: {name: 'Orange', nameJa: 'オレンジ', finish: Gloss}
+        AT-14: {name: 'Leather Brown', nameJa: 'レザーブラウン', finish: Gloss}
+        AT-15: {name: 'Cobalt Green', nameJa: 'コバルトグリーン', finish: Gloss}
+        AT-16: {name: 'Blood Red', nameJa: 'ブラッドレッド', finish: Gloss}
+        AT-17: {name: 'White Gray', nameJa: 'ホワイトグレー', finish: Gloss}
+        AT-18: {name: 'Dark Violet', nameJa: 'ダークバイオレット', finish: Gloss}
+        AT-19: {name: 'Carmine', nameJa: 'カーマイン', finish: Gloss}
+        AT-20: {name: 'Orange Yellow', nameJa: 'オレンジイエロー', finish: Gloss}
+        AT-21: {name: 'Rose Pink', nameJa: 'ローズピンク', finish: Gloss}
+        AT-22: {name: 'Navy Blue', nameJa: 'ネービーブルー', finish: Gloss}
+        AT-23: {name: 'Penki Red', nameJa: 'ペンキレッド', finish: Gloss}
+        AT-24: {name: 'Amber', nameJa: 'アンバー', finish: Gloss}
+        AT-25: {name: 'Shadow Black', nameJa: 'シャドウブラック', finish: Gloss}
+        AT-26: {name: 'Slate Black', nameJa: 'スレートブラック', finish: Gloss}
+        AT-27: {name: 'Steel Black', nameJa: 'スチールブラック', finish: Gloss}
+    - set: Votoms Color
+      url: https://www.gaianotes.com/products/gaia-color_votoms_color.html
+      volumeMl: 15
+      soldSeparately: false
+      paints:
+        'AT-α': {name: 'Blood Red', nameJa: 'ブラッドレッド'}
+    - set: Dougram Color
+      url: https://www.gaianotes.com/products/gaia-color_dougram_color.html
+      volumeMl: 15
+      paints:
+        CB-01: {name: 'Iron Blue', nameJa: 'アイアンブルー', finish: Gloss}
+        CB-02: {name: 'Red', nameJa: 'レッド', finish: Gloss}
+        CB-03: {name: 'Light Gray', nameJa: 'ライトグレー', finish: Gloss}
+        CB-04: {name: 'Gray Green', nameJa: 'グレーグリーン', finish: Gloss}
+        CB-05: {name: 'Gray', nameJa: 'グレー', finish: Gloss}
+        CB-06: {name: 'Light Blue Gray', nameJa: 'ライトブルーグレー', finish: Gloss}
+        CB-07: {name: 'Light Gray Green', nameJa: 'ライトグレーグリーン', finish: Gloss}
+        CB-08: {name: 'Dark Green', nameJa: 'ダークグリーン', finish: Gloss}
+        CB-09: {name: 'Light Brown', nameJa: 'ライトブラウン', finish: Gloss}
+        CB-10: {name: 'Cocoa Brown', nameJa: 'ココアブラウン', finish: Gloss}
+        CB-11: {name: 'Gray Violet', nameJa: 'グレーバイオレット', finish: Gloss}
+        CB-12: {name: 'Dark Green (2)', nameJa: 'ダークグリーン(2)', finish: Gloss}
+        CB-13: {name: 'Khaki', nameJa: 'カーキ', finish: Gloss}
+        CB-14: {name: 'Light Khaki', nameJa: 'ライトカーキ', finish: Gloss}
+        CB-15: {name: 'Cobalt Blue', nameJa: 'コバルトブルー', finish: Gloss}
+        CB-16: {name: 'Dark Purple', nameJa: 'ダークパープル', finish: Gloss}
+        CB-17: {name: 'Moss Green', nameJa: 'モスグリーン', finish: Gloss}
+        CB-18: {name: 'Lavender', nameJa: 'ラベンダー', finish: Gloss}
+        CB-19: {name: 'Desert Yellow', nameJa: 'デザートイエロー', finish: Gloss}
+        CB-20: {name: 'Mahogany', nameJa: 'マホガニー', finish: Gloss}
+        CB-21: {name: 'Dark Red', nameJa: 'ダークレッド', finish: Gloss}
+        CB-22: {name: 'Blue White', nameJa: 'ブルーホワイト', finish: Gloss}
+        CB-23: {name: 'Brown', nameJa: 'ブラウン', finish: Gloss}
+        CB-24: {name: 'Moss Purple', nameJa: 'モスパープル', finish: Gloss}
+        CB-25: {name: 'Desert Orange', nameJa: 'デザートオレンジ', finish: Gloss}
+    - set: Cyber Formula Color
+      url: https://www.gaianotes.com/products/gaia-color_cyberformula_color.html
+      volumeMl: 15
+      paints:
+        CM-01: {name: 'White', nameJa: 'ホワイト', finish: Gloss}
+        CM-02: {name: 'Signal Red', nameJa: 'シグナルレッド', finish: Gloss}
+        CM-03: {name: 'Chassis Gray', nameJa: 'シャーシグレー', finish: Gloss}
+        CM-04: {name: 'Tire Black', nameJa: 'タイヤブラック', finish: Gloss}
+        CM-05: {name: 'Green White', nameJa: 'グリーンホワイト', finish: Gloss}
+        CM-06: {name: 'Crimson Red', nameJa: 'クリムゾンレッド', finish: Gloss}
+        CM-07: {name: 'Sky Blue', nameJa: 'スカイブルー', finish: Gloss}
+        CM-08: {name: 'Cobalt Blue (2)', nameJa: 'コバルトブルー(2)', finish: Gloss}
+        CM-09: {name: 'Lilac Pink', nameJa: 'ライラックピンク', finish: Gloss}
+        CM-10: {name: 'Pink', nameJa: 'ピンク', finish: Gloss}
+        CM-11: {name: 'Cream Yellow', nameJa: 'クリームイエロー', finish: Gloss}
+        CM-12: {name: 'Violet', nameJa: 'バイオレット', finish: Gloss}
+    - set: Crusher Joe Color
+      url: https://www.gaianotes.com/products/gaia-color_crusherjoe_color.html
+      volumeMl: 15
+      paints:
+        CJ-01: {name: 'Sea Blue', nameJa: 'シーブルー', finish: Gloss}
+        CJ-02: {name: 'Medium Red', nameJa: 'ミディアムレッド', finish: Gloss}
+        CJ-03: {name: 'Dark Gray', nameJa: 'ダークグレー', finish: Gloss}
+    - set: Arpeggio of Blue Steel Color
+      url: https://www.gaianotes.com/products/gaia-color_arpeggio_color.html
+      volumeMl: 12
+      paints:
+        AR-01: {name: 'Luminous Blue', nameJa: 'ルミナスブルー'}
+        AR-07: {name: 'Luminous Orange', nameJa: 'ルミナスオレンジ'}
+        AR-08: {name: 'Luminous White Premium', nameJa: 'ルミナスホワイトプレミアム'}
+    - set: Arpeggio of Blue Steel Color
+      url: https://www.gaianotes.com/products/gaia-color_arpeggio_color.html
+      volumeMl: 12
+      status: discontinued
+      paints:
+        AR-02: {name: 'Luminous Red', nameJa: 'ルミナスレッド'}
+        AR-03: {name: 'Luminous Yellow', nameJa: 'ルミナスイエロー'}
+        AR-04: {name: 'Luminous Green', nameJa: 'ルミナスグリーン'}
+        AR-05: {name: 'Luminous Purple', nameJa: 'ルミナスパープル'}
+        AR-06: {name: 'Luminous Pink', nameJa: 'ルミナスピンク'}
+    - set: MechatroWeGo Color
+      url: https://www.gaianotes.com/products/gaia-color_wego_color.html
+      volumeMl: 15
+      paints:
+        WG-01: {name: 'Light Green', nameJa: 'うすみどり', finish: Gloss}
+        WG-02: {name: 'Light Blue', nameJa: 'みずいろ', finish: Gloss}
+        WG-03: {name: 'Ivory', nameJa: 'あいぼりー', finish: Gloss}
+        WG-04: {name: 'Light Orange', nameJa: 'らいとおれんじ', finish: Gloss}
+        WG-05: {name: 'Pink', nameJa: 'ぴんく', finish: Gloss}
+        WG-06: {name: 'Lemon', nameJa: 'れもん', finish: Gloss}
+        WG-07: {name: 'Ash', nameJa: 'あっしゅ', finish: Gloss}
+        WG-08: {name: 'Maroon', nameJa: 'まるーん', finish: Gloss}
+    - set: High School Fleet Color
+      url: https://www.gaianotes.com/products/gaia-color_highschool-fleet_color.html
+      volumeMl: 15
+      status: discontinued
+      paints:
+        HF-001: {name: 'Harekaze Hull', nameJa: '晴風船体色', finish: Satin}
+        HF-002: {name: 'Harekaze Bottom', nameJa: '晴風船底色', finish: Satin}
+        HF-003: {name: 'Harekaze Deck (Linoleum)', nameJa: '晴風甲板色(リノリウム)', finish: Satin}
+        HF-004: {name: 'Harekaze Line (Red)', nameJa: '晴風ライン色(赤)', finish: Satin}
+    - set: Evangelion Color
+      url: https://www.gaianotes.com/products/gaia-color_evangelion_color.html
+      volumeMl: 15
+      paints:
+        EV-01: {name: 'Eva Purple', nameJa: 'エヴァパープル', finish: Gloss}
+        EV-02: {name: 'Eva Green', nameJa: 'エヴァグリーン', finish: Matte}
+        EV-03: {name: 'Eva Night Purple', nameJa: 'エヴァナイトパープル', finish: Gloss}
+        EV-04: {name: 'Eva Neon Green', nameJa: 'エヴァネオングリーン'}
+        EV-05: {name: 'Eva Orange Yellow', nameJa: 'エヴァオレンジイエロー', finish: Gloss}
+        EV-06: {name: 'Eva Red', nameJa: 'エヴァレッド', finish: Gloss}
+        EV-07: {name: 'Eva Yellow', nameJa: 'エヴァイエロー', finish: Gloss}
+        EV-08: {name: 'Eva Orange', nameJa: 'エヴァオレンジ', finish: Gloss}
+        EV-09: {name: 'Eva Purple Gray', nameJa: 'エヴァパープルグレー', finish: Gloss}
+        EV-10: {name: 'Eva Dark Gray', nameJa: 'エヴァダークグレー', finish: Gloss}
+        EV-11: {name: 'Eva Proto Yellow', nameJa: 'エヴァプロトイエロー', finish: Gloss}
+        EV-12: {name: 'Eva Pink', nameJa: 'エヴァピンク', finish: Gloss}
+        EV-13: {name: 'Eva Dark Purple', nameJa: 'エヴァダークパープル', finish: Gloss}
+        EV-14: {name: 'Eva Dark Blue', nameJa: 'エヴァダークブルー', finish: Gloss}
+        EV-15: {name: 'Eva Vermilion', nameJa: 'エヴァヴァーミリオン', finish: Gloss}
+        EV-16: {name: 'Eva Mari Pink', nameJa: 'エヴァ マリピンク', finish: Metallic}
+        EV-17: {name: 'Eva Mari Brown', nameJa: 'エヴァ マリブラウン', finish: Gloss}
+        EV-18: {name: 'Eva Asuka Red', nameJa: 'エヴァ アスカレッド', finish: Gloss}
+        EV-19: {name: 'Eva Asuka Orange', nameJa: 'エヴァ アスカオレンジ', finish: Gloss}
+        EV-20: {name: 'Eva Rei White', nameJa: 'エヴァ レイホワイト', finish: Gloss}
+        EV-21: {name: 'Eva Rei Light Blue', nameJa: 'エヴァ レイライトブルー', finish: Gloss}
+        EV-22: {name: 'Eva White', nameJa: 'エヴァ ホワイト', finish: Gloss}
+        EV-23: {name: 'Eva Light Green', nameJa: 'エヴァ ライトグリーン', finish: Gloss}
+        EV-24: {name: 'Eva Dark Green', nameJa: 'エヴァ ダークグリーン', finish: Gloss}
+        EV-25: {name: 'Eva Proto Blue TV Ver.', nameJa: 'エヴァ プロトブルー TV ver.', finish: Gloss}
+        EV-26: {name: 'Eva Purple TV Ver.', nameJa: 'エヴァ パープル TV ver.', finish: Gloss}
+        EV-27: {name: 'Eva Red TV Ver.', nameJa: 'エヴァ レッド TV ver.', finish: Gloss}
+    - set: Evangelion Color
+      url: https://www.gaianotes.com/products/gaia-color_evangelion_color.html
+      volumeMl: 15
+      soldSeparately: false
+      paints:
+        - {name: 'Eva Mari Blue', nameJa: 'ブルー', finish: Metallic}
+        - {name: 'Eva Mari Green', nameJa: 'グリーン', finish: Metallic}
+        - {name: 'Eva Asuka Clear Orange', nameJa: 'クリアーオレンジ', finish: Gloss}
+        - {name: 'Eva Asuka Fluorescent Green', nameJa: '蛍光グリーン', finish: Matte}
+        - {name: 'Eva Rei Dark Blue', nameJa: 'ダークブルー', finish: Gloss}
+        - {name: 'Eva Rei Blue', nameJa: 'ブルー', finish: Gloss}
+    - set: Frame Arms Girl Color
+      url: https://www.gaianotes.com/products/gaia-color_framearmsgirl_color.html
+      volumeMl: 15
+      paints:
+        FG-01: {name: 'Plastic Flesh', nameJa: 'プラスチックフレッシュ', finish: Satin}
+        FG-02: {name: 'Base Flesh', nameJa: 'ベースフレッシュ', finish: Satin}
+        FG-03: {name: 'Shadow Flesh', nameJa: 'シャドウフレッシュ', finish: Satin}
+        FG-04: {name: 'Armor Gray', nameJa: 'アーマーグレー', finish: Satin}
+        FG-05: {name: 'Inner Black', nameJa: 'インナーブラック', finish: Satin}
+        FG-06: {name: 'Platinum Blond Base', nameJa: 'プラチナブロンドベース', finish: Satin}
+        FG-07: {name: 'Platinum Blond Shadow', nameJa: 'プラチナブロンドシャドウ', finish: Satin}
+        FG-08: {name: 'Blond Base', nameJa: 'ブロンドベース', finish: Satin}
+        FG-09: {name: 'Blond Shadow', nameJa: 'ブロンドシャドウ', finish: Satin}
+        FG-10: {name: 'White Flesh', nameJa: 'ホワイトフレッシュ', finish: Satin}
+        FG-11: {name: 'Plastic Brown Flesh', nameJa: 'プラスチックブラウンフレッシュ', finish: Satin}
+        FG-12: {name: 'Gourai Armor Brown', nameJa: '轟雷装甲ブラウン', finish: Satin}
+        FG-13: {name: 'Stylet Armor Blue', nameJa: 'スティレット装甲ブルー', finish: Satin}
+        FGE-98: {name: 'Rusty Brown', nameJa: 'ラスティ ブラウン', volumeMl: 10, finish: Matte}
+        FGE-99: {name: 'Streaking Gray', nameJa: 'ストレーキング グレー', volumeMl: 10, finish: Matte}
+    - set: Frame Music Girl Color
+      url: https://www.gaianotes.com/products/gaia-color_framemusicgirl_color.html
+      volumeMl: 15
+      paints:
+        FM-01: {name: 'Miku Green', nameJa: 'ミクグリーン', finish: Gloss}
+        FM-02: {name: 'Miku Hair Shadow', nameJa: 'ミクヘアシャドウ', finish: Gloss}
+        FM-03: {name: 'Miku Body Shadow', nameJa: 'ミクボディシャドウ', finish: Gloss}
+        FM-04: {name: 'Miku White', nameJa: 'ミクホワイト', finish: Gloss}
+        FM-05: {name: 'Sakura Miku Hair Pink', nameJa: '桜ミクヘアピンク', finish: Satin}
+        FM-06: {name: 'Sakura Miku Body Pink', nameJa: '桜ミクボディピンク', finish: Satin}
+        FM-07: {name: 'Snow Miku Hair Blue', nameJa: '雪ミクヘアブルー', finish: Satin}
+        FM-08: {name: 'Snow Miku Body Blue', nameJa: '雪ミクボディブルー', finish: Satin}
+        FM-09: {name: 'Snow Miku Silver', nameJa: '雪ミクシルバー', finish: Satin}
+    - set: Eldran Color
+      url: https://www.gaianotes.com/products/gaia-color_eldran.html
+      volumeMl: 15
+      paints:
+        EL-01: {name: 'Lemon Yellow', nameJa: 'レモンイエロー', finish: Gloss}
+        EL-02: {name: 'Lilac', nameJa: 'ライラック', finish: Gloss}
+        EL-03: {name: 'Eldran Gold', nameJa: 'エルドランゴールド', finish: Metallic}
+    - set: Yusha Color
+      url: https://www.gaianotes.com/products/gaia-color_yusha.html
+      volumeMl: 15
+      paints:
+        BR-01: {name: 'Brave Black', nameJa: 'ブレイブブラック', finish: Gloss}
+        BR-02: {name: 'Shine Yellow', nameJa: 'シャインイエロー', finish: Gloss}
+        BR-03: {name: 'Ivory White', nameJa: 'アイボリーホワイト', finish: Gloss}
+        BR-04: {name: 'Golden Yellow', nameJa: 'ゴールデンイエロー', finish: Gloss}
+        BR-05: {name: 'Pale Blue', nameJa: 'ペールブルー', finish: Gloss}
+    - set: Hexa Gear Color
+      url: https://www.gaianotes.com/products/gaia-color_hexagear_color.html
+      volumeMl: 15
+      paints:
+        HG-01: {name: 'Hexa White', nameJa: 'ヘキサホワイト', finish: Satin}
+        HG-02: {name: 'Hexa Violet', nameJa: 'ヘキサバイオレット', finish: Satin}
+        HG-03: {name: 'Hexa Frame Gunmetal', nameJa: 'ヘキサフレームガンメタル', finish: Metallic}
+        HG-04: {name: 'Hexa Dark Green', nameJa: 'ヘキサダークグリーン', finish: Satin}
+        HG-05: {name: 'Hexa Desert Yellow', nameJa: 'ヘキサデザートイエロー', finish: Satin}
+        HG-06: {name: 'Hexa Red', nameJa: 'ヘキサレッド', finish: Satin}
+        HG-07: {name: 'Hexa Blue', nameJa: 'ヘキサブルー', finish: Satin}
+        HG-08: {name: 'Hexa Black', nameJa: 'ヘキサブラック', finish: Satin}
+        HG-09: {name: 'Hexa Gray', nameJa: 'ヘキサグレー', finish: Satin}
+    - set: Sousaishojoteien × Frame Arms Girl Color
+      url: https://www.gaianotes.com/products/gaia-color_sousaishojoteien_framearmsgirl_color.html
+      volumeMl: 15
+      paints:
+        SSFG-01: {name: 'Ao Gennai Brown', nameJa: '源内 あお・ブラウン', finish: Satin}
+        SSFG-02: {name: 'Wakaba Girls'' High School Navy', nameJa: '若葉女子校・紺', finish: Satin}
+        SSFG-03: {name: 'Wakaba Girls'' High School Light Purple', nameJa: '若葉女子校・薄紫', finish: Satin}
+        SSFG-04: {name: 'Wakaba Girls'' High School Monochrome Beige', nameJa: '若葉女子校・モノクロームベージュ', finish: Satin}
+        SSFG-05: {name: 'Mukiko Kotobuki Green', nameJa: '寿 武希子・グリーン', finish: Satin}
+    - set: Sousaishojoteien Color
+      url: https://www.gaianotes.com/products/gaia-color_sousaishojoteien_color.html
+      volumeMl: 15
+      soldSeparately: false
+      paints:
+        - {name: 'Madoka Yuki Sailor Uniform', nameJa: 'セーラー服(夏服・冬服共通)', finish: Satin}
+        - {name: 'Madoka Yuki Cardigan', nameJa: 'カーディガン', finish: Satin}
+        - {name: 'Madoka Yuki Hair', nameJa: '髪の毛', finish: Satin}
+        - {name: 'Madoka Yuki Summer Sailor Uniform and Socks', nameJa: 'セーラー服(夏服)靴下(夏服)', finish: Satin}
+        - {name: 'Koyomi Takanashi Blazer', nameJa: 'ブレザー', finish: Satin}
+        - {name: 'Koyomi Takanashi Skirt', nameJa: 'スカート', finish: Satin}
+        - {name: 'Koyomi Takanashi Hair', nameJa: '髪の毛', finish: Satin}
+        - {name: 'Koyomi Takanashi Summer Shirt', nameJa: 'シャツ(夏服)', finish: Satin}
+        - {name: 'Ritsuka Saeki Shirt and Petticoat', nameJa: 'シャツ、ペチコート', finish: Satin}
+        - {name: 'Ritsuka Saeki Uniform', nameJa: '制服', finish: Satin}
+        - {name: 'Ritsuka Saeki Hair', nameJa: '髪の毛', finish: Satin}
+        - {name: 'Ritsuka Saeki Knee Socks', nameJa: 'ニーソックス', finish: Satin}
+    - set: Arcanadea Color
+      url: https://www.gaianotes.com/products/gaia-color_arcanadea_color.html
+      volumeMl: 15
+      paints:
+        AD-01: {name: 'Arcana Brown', nameJa: 'アルカナ ブラウン', finish: Gloss}
+        AD-02: {name: 'Arcana White', nameJa: 'アルカナ ホワイト', finish: Metallic}
+        AD-03: {name: 'Arcana Gold', nameJa: 'アルカナ ゴールド', finish: Metallic}
+        AD-04: {name: 'Arcana Dark Blue', nameJa: 'アルカナ ダークブルー', finish: Gloss}
+        AD-05: {name: 'Arcana Silver', nameJa: 'アルカナ シルバー', finish: Metallic}
+        AD-06: {name: 'Arcana Metallic Purple', nameJa: 'アルカナ メタリックパープル', finish: Metallic}
+        AD-07: {name: 'Arcana Metallic Blue', nameJa: 'アルカナ メタリックブルー', finish: Metallic}
+        AD-08: {name: 'Arcana Pink Gold', nameJa: 'アルカナ ピンクゴールド', finish: Metallic}
+    - set: Heavy Metal L-Gaim Color
+      url: https://www.gaianotes.com/products/gaia-color_lgaim_color.html
+      volumeMl: 15
+      paints:
+        HM-01: {name: 'Heavy White', nameJa: 'ヘビーホワイト', finish: Gloss}
+        HM-02: {name: 'Heavy Light Brown', nameJa: 'ヘビーライトブラウン', finish: Gloss}
+        HM-03: {name: 'Heavy Dark Gray', nameJa: 'ヘビーダークグレー', finish: Gloss}
+        HM-04: {name: 'Heavy Light Gray', nameJa: 'ヘビーライトグレー', finish: Gloss}
+        HM-05: {name: 'Heavy Orange', nameJa: 'ヘビーオレンジ', finish: Gloss}
+        HM-06: {name: 'Heavy Blue Gray', nameJa: 'ヘビーブルーグレー', finish: Gloss}
+        HM-07: {name: 'Heavy Dark Purple', nameJa: 'ヘビーダークパープル', finish: Gloss}
+    - set: Combat Mecha Xabungle Color
+      url: https://www.gaianotes.com/products/gaia-color_xabungle.html
+      volumeMl: 15
+      paints:
+        WM-01: {name: 'Walker Blue 1', nameJa: 'ウォーカーブルー1', finish: Gloss}
+        WM-02: {name: 'Walker Blue 2', nameJa: 'ウォーカーブルー2', finish: Gloss}
+        WM-03: {name: 'Walker White', nameJa: 'ウォーカーホワイト', finish: Gloss}
+        WM-04: {name: 'Walker Green', nameJa: 'ウォーカーグリーン', finish: Gloss}
+        WM-05: {name: 'Walker Dark Blue', nameJa: 'ウォーカーダークブルー', finish: Gloss}
+        WM-06: {name: 'Walker Red', nameJa: 'ウォーカーレッド', finish: Gloss}
+        WM-07: {name: 'Walker Dark Green', nameJa: 'ウォーカーダークグリーン', finish: Gloss}
+        WM-08: {name: 'Walker Orange Yellow', nameJa: 'ウォーカーオレンジイエロー', finish: Gloss}
+    - set: Aura Battler Dunbine Color
+      url: https://www.gaianotes.com/products/gaia-color_dunbine.html
+      volumeMl: 15
+      paints:
+        AM-01: {name: 'Aura Purple 1', nameJa: 'オーラパープル1', finish: Gloss}
+        AM-02: {name: 'Aura Purple 2', nameJa: 'オーラパープル2', finish: Gloss}
+        AM-03: {name: 'Aura Dark Blue', nameJa: 'オーラダークブルー', finish: Gloss}
+        AM-04: {name: 'Aura Green 1', nameJa: 'オーラグリーン1', finish: Gloss}
+        AM-05: {name: 'Aura Green 2', nameJa: 'オーラグリーン2', finish: Gloss}
+        AM-06: {name: 'Aura Pale Blue', nameJa: 'オーラペールブルー', finish: Gloss}
+        AM-07: {name: 'Aura Blue', nameJa: 'オーラブルー', finish: Gloss}
+        AML-01: {name: 'Aura Pearl Pale Blue', nameJa: 'オーラパールペールブルー', finish: Metallic}
+        AML-02: {name: 'Aura Pearl Silver', nameJa: 'オーラパールシルバー', finish: Metallic}
+        AML-03: {name: 'Aura Pearl White', nameJa: 'オーラパールホワイト', finish: Metallic}
+    - set: Metal Armor Dragonar Color
+      url: https://www.gaianotes.com/products/gaia-color_dragonar_color.html
+      volumeMl: 15
+      paints:
+        MA-01: {name: 'Dragonar White', nameJa: 'ドラグナーホワイト', finish: Gloss}
+        MA-02: {name: 'Dragonar Blue', nameJa: 'ドラグナーブルー', finish: Gloss}
+        MA-03: {name: 'Dragonar Red', nameJa: 'ドラグナーレッド', finish: Gloss}
+        MA-04: {name: 'Dragonar Yellow', nameJa: 'ドラグナーイエロー', finish: Gloss}
+        MA-05: {name: 'Dragonar Gray', nameJa: 'ドラグナーグレー', finish: Gloss}
+    - set: Space Runaway Ideon Color
+      url: https://www.gaianotes.com/products/gaia-color_ideon_color.html
+      volumeMl: 50
+      paints:
+        ID-01: {name: 'Ide Original Red', nameJa: 'イデ オリジナル レッド', finish: Gloss}
+        ID-02: {name: 'Ide Arrange Red', nameJa: 'イデ アレンジ レッド', finish: Gloss}
+    - set: Panzer World Galient Color
+      url: https://www.gaianotes.com/products/gaia-color_galient.html
+      volumeMl: 15
+      paints:
+        PB-01: {name: 'Panzer Red (1)', nameJa: 'パンツァーレッド(1)', finish: Gloss}
+        PB-02: {name: 'Panzer Red (2)', nameJa: 'パンツァーレッド(2)', finish: Gloss}
+        PBL-01: {name: 'Metallic Panzer Red', nameJa: 'メタリック パンツァーレッド', finish: Metallic}
+    - set: Gurren Lagann Color
+      url: https://www.gaianotes.com/products/gaia-color_gurrenlagann.html
+      volumeMl: 15
+      status: discontinued
+      soldSeparately: false
+      paints:
+        - {name: 'Gurren Lagann Red', nameJa: 'グレンラガンレッド', finish: Gloss}
+        - {name: 'Gurren Lagann Yellow', nameJa: 'グレンラガンイエロー', finish: Satin}
+        - {name: 'Gurren Lagann Gray', nameJa: 'グレンラガングレー', finish: Satin}
+        - {name: 'Gurren Lagann Joint Gray', nameJa: 'グレンラガン関節グレー', finish: Satin}
+        - {name: 'King Kittan Yellow', nameJa: 'キングキタンイエロー', finish: Gloss}
+        - {name: 'King Kittan Pink', nameJa: 'キングキタンピンク', finish: Satin}
+        - {name: 'Enki Blue', nameJa: 'エンキブルー', finish: Gloss}
+        - {name: 'Dayakkaiser Blue', nameJa: 'ダヤッカイザーブルー', finish: Satin}
+        - {name: 'Yoko Flesh', nameJa: 'ヨーコフレッシュ', finish: Satin}
+        - {name: 'Yoko Flesh Shadow', nameJa: 'ヨーコフレッシュシャドー', finish: Satin}
+        - {name: 'Yoko Hair Color', nameJa: 'ヨーコヘアカラー', finish: Satin}
+        - {name: 'Yoko Pink', nameJa: 'ヨーコピンク', finish: Matte}
+    - set: Sakugan Color
+      url: https://www.gaianotes.com/products/gaia-color_sakugan_color.html
+      volumeMl: 15
+      soldSeparately: false
+      paints:
+        - {name: 'Big Tony Sky Blue', nameJa: 'スカイブルー', finish: Gloss}
+        - {name: 'Big Tony White', nameJa: 'ホワイト', finish: Gloss}
+        - {name: 'Big Tony Light Gray', nameJa: 'ライトグレー', finish: Gloss}
+        - {name: 'Big Tony Mecha Gray', nameJa: 'メカグレー', finish: Gloss}
+    - set: NAZCA Color
+      url: https://www.gaianotes.com/products/modelers_produce_series_vol1.html
+      volumeMl: 15
+      paints:
+        NC-001: {name: 'Steel White', nameJa: 'スチールホワイト', finish: Gloss}
+        NC-002: {name: 'Frost Mat Black', nameJa: 'フロストマットブラック', finish: Matte}
+        NC-003: {name: 'Flame Red', nameJa: 'フレイムレッド', finish: Gloss}
+        NC-004: {name: 'Million Blue', nameJa: 'ミリオンブルー', finish: Gloss}
+        NC-005: {name: 'Warm Light Gray', nameJa: 'ウォームライトグレー', finish: Satin}
+        NC-006: {name: 'Blue Fog White', nameJa: 'ブルーフォグホワイト', finish: Satin}
+        NC-007: {name: 'Joint Gray', nameJa: 'ジョイントグレー', finish: Satin}
+        NC-008: {name: 'Neutral White', nameJa: 'ニュートラルホワイト', finish: Gloss}
+        NC-009: {name: 'Cobalt Violet', nameJa: 'コバルトバイオレット', finish: Gloss}
+        NC-010: {name: 'Mandarin Orange', nameJa: 'マンダリンオレンジ', finish: Gloss}
+        NC-011: {name: 'Flat Silver', nameJa: 'フラットシルバー', finish: Metallic}
+        NC-012: {name: 'Deep Khaki', nameJa: 'ディープカーキ', finish: Gloss}
+        NC-013: {name: 'Blast Khaki', nameJa: 'ブラストカーキ', finish: Gloss}
+        NC-014: {name: 'Mandarin Yellow', nameJa: 'マンダリンイエロー', finish: Gloss}
+        NC-015: {name: 'Dark Bluish Purple', nameJa: 'ダークブルーイッシュパープル', finish: Gloss}
+        NC-016: {name: 'Deep Crimson', nameJa: 'ディープクリムゾン', finish: Gloss}
+        NC-017: {name: 'CSM (Cold Steel Metallic)', nameJa: 'CSM(コールドスチールメタリック)', finish: Metallic}
+    - set: NAZCA Titanomachia Color
+      url: https://www.gaianotes.com/products/modelers_produce_series_vol1.html
+      volumeMl: 15
+      paints:
+        NTC-01: {name: 'Hound Black', nameJa: 'ハウンドブラック'}
+        NTC-02: {name: 'Hound Silver', nameJa: 'ハウンドシルバー', finish: Metallic}
+        NTC-03: {name: 'Stein Gray Pearl', nameJa: 'シュタイングレーパール', finish: Metallic}
+        NTC-04: {name: 'Pure Pearl White', nameJa: 'ピュアパールホワイト', finish: Metallic}
+        NTC-05: {name: 'Imperial Green', nameJa: 'インペリアルグリーン', finish: Gloss}
+    - set: NAZCA Enamel
+      url: https://www.gaianotes.com/products/modelers_produce_series_vol1.html
+      volumeMl: 10
+      paints:
+        NE-001: {name: 'Dent Gray', nameJa: 'デントグレー'}
+        NE-002: {name: 'Shadow Brown', nameJa: 'シャドウブラウン'}
+        NE-003: {name: 'Pinpoint Silver', nameJa: 'ピンポイントシルバー'}
+    - set: NAZCA Mechanical Surfacer
+      url: https://www.gaianotes.com/products/modelers_produce_series_vol1.html
+      volumeMl: 50
+      paints:
+        NP001: {name: 'Heavy', nameJa: 'メカサフ へヴィ'}
+        NP002: {name: 'Light', nameJa: 'メカサフ ライト'}
+        NP004: {name: 'Pink', nameJa: 'ピンクサフ'}
+        NP005: {name: 'Super Heavy', nameJa: 'メカサフ スーパーヘヴィ'}
+    - set: Crafta Surfacer
+      url: https://www.gaianotes.com/products/modelers_produce_series_vol2.html
+      volumeMl: 50
+      paints:
+        CC-01: {name: 'Light Gray', nameJa: 'クラフタサーフェイサーライトグレー'}
+    - set: Sim's Method Surfacer
+      url: https://www.gaianotes.com/products/modelers_produce_series_vol3.html
+      volumeMl: 50
+      paints:
+        S1: {name: 'Oxide Metal', nameJa: 'オキサイドメタル', metallic: false}
+    - set: Surfacer EVO
+      url: https://www.gaianotes.com/products/g-surfacer_evo.html
+      volumeMl: 50
+      paints:
+        GS-01: {name: 'Grey', nameJa: 'サーフェイサーエヴォ'}
+        GS-02: {name: 'White', nameJa: 'サーフェイサーエヴォ ホワイト'}
+        GS-03: {name: 'Black', nameJa: 'サーフェイサーエヴォ ブラック'}
+        GS-04: {name: 'Oxide Red', nameJa: 'サーフェイサーエヴォ オキサイドレッド'}
+        GS-05: {name: 'Flesh', nameJa: 'サーフェイサーエヴォ フレッシュ'}
+        GS-06: {name: 'Silver', nameJa: 'サーフェイサーエヴォ シルバー'}
+        GS-07: {name: 'Pastel Pink', nameJa: 'サーフェイサーエヴォ パステルピンク'}
+        GS-08: {name: 'Sky Blue', nameJa: 'サーフェイサーエヴォ スカイブルー'}
+        GS-09: {name: 'Lemon Yellow', nameJa: 'サーフェイサーエヴォ レモンイエロー'}
+        GS-10: {name: 'Gunmetal', nameJa: 'サーフェイサーエヴォ ガンメタ'}
+        GS-11: {name: 'Purple', nameJa: 'サーフェイサーエヴォ パープル'}
+        GS-12: {name: 'Gold', nameJa: 'サーフェイサーエヴォ ゴールド'}
+        GS-13: {name: 'Clear', nameJa: 'サーフェイサーエヴォ クリアー'}
+    - set: Surfacer EVO Spray
+      url: https://www.gaianotes.com/products/g-surfacer_evospray.html
+      volumeMl: 170
+      container: spray
+      paints:
+        GSSR-01: {name: 'Grey', nameJa: 'サーフェイサーエヴォ スプレー グレー'}
+        GSS-02: {name: 'White', nameJa: 'サーフェイサーエヴォ スプレー ホワイト'}
+        GSS-03: {name: 'Black', nameJa: 'サーフェイサーエヴォ スプレー ブラック'}
+    - set: Gaia Multi Primer
+      url: https://www.gaianotes.com/products/g-primer_p01.html
+      volumeMl: 50
+      paints:
+        P-01a: {name: 'Gaia Multi Primer Advance', nameJa: 'ガイアマルチプライマーアドバンス'}
+    - set: G-Color
+      url: https://www.gaianotes.com/products/g-color.html
+      volumeMl: 250
+      container: bottle
+      paints:
+        T-01S: {name: 'Gaia-Color Thinner', nameJa: 'ガイアカラー薄め液'}
+        T-02M: {name: 'Acrylic Thinner', nameJa: 'アクリル溶剤', volumeMl: 500}
+        T-04S: {name: 'Tool Wash', nameJa: 'ツールウォッシュ'}
+        T-05S: {name: 'Enamel Thinner', nameJa: 'エナメル系溶剤'}
+        T-06M: {name: 'Brush Master', nameJa: 'ブラシマスター', volumeMl: 500}
+        T-07M: {name: 'Moderate Plus', nameJa: 'モデレイト プラス', volumeMl: 500}
+        T-09M: {name: 'Metallic Master', nameJa: 'メタリックマスター', volumeMl: 500, metallic: false}
+        T-10s: {name: 'Brush Clean & Rinse', nameJa: 'ブラシクリリン'}
+        T-11r: {name: 'Gaia Paint Remover R', nameJa: 'ガイアペイントリムーバーR'}
+        T-12: {name: 'Quick-Drying Enamel Thinner', nameJa: '速乾性エナメル系溶剤', volumeMl: 50}
+        T-13M: {name: 'Mild Tool Wash', nameJa: 'マイルドツールウォッシュ', volumeMl: 500}
+    - set: G-Color
+      url: https://www.gaianotes.com/products/g-color.html
+      volumeMl: 250
+      container: bottle
+      status: discontinued
+      paints:
+        T-08s: {name: 'Retarder MAX', nameJa: 'リターダーMAX'}
+    - set: Ex-Series
+      url: https://www.gaianotes.com/products/img/catalog/gaianotes_generalcatalog_201302.pdf
+      volumeMl: 50
+      status: discontinued
+      paints:
+        '30005': {name: 'Ex-Flesh', finish: Gloss}
+        '30006': {name: 'Ex-Fluorescent Clear', finish: Gloss}
+    - set: Surfacer EVO Spray
+      url: https://www.gaianotes.com/products/img/catalog/gaianotes_generalcatalog_201302.pdf
+      volumeMl: 200
+      container: spray
+      status: discontinued
+      paints:
+        GSS-01: {name: 'Grey'}
+        GSS-04: {name: 'Pink'}
+        GSS-05: {name: 'Grey Blue'}
+        GSS-06: {name: 'Yellow'}
+        GSS-07: {name: 'Flesh'}
+        GSS-08: {name: 'Dark Grey'}
+    - set: Gaia Multi Primer
+      url: https://www.gaianotes.com/products/img/catalog/gaianotes_catalog_2017-2018.pdf
+      volumeMl: 50
+      status: discontinued
+      paints:
+        P-01: {name: 'Gaia Multi Primer', nameJa: 'ガイアマルチプライマー'}
+    - set: NAZCA Thinner
+      url: https://www.gaianotes.com/products/modelers_produce_series_vol1.html
+      volumeMl: 250
+      container: bottle
+      paints:
+        NP003S: {name: 'Pro-Use Thinner', nameJa: 'プロユースシンナー'}
