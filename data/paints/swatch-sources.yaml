@@ -270,6 +270,30 @@ army-painter:
       grid: { originX: 132.9, originY: 415, cellWidth: 190.3, cellHeight: 315.3, cols: 7, rows: 3 }
       codes: { prefix: SM, list: ['1013', '1050', '1002', '1049', '1004', '1005', '1056', '1007', '1044', '1051', '1009', '1008', '1041', '1048', '1045', '1054', '1055', '1037', '1023', '1052', '1061'] }
       sample: { x0: 0.42, y0: 0.09, x1: 0.58, y1: 0.17 }
+    # The picture of each box shows its bottles in two rows. Each acrylic paint of the front row is read on its label,
+    # above the name. The labels of the back row stand in the shade: the primer is #514A47 there, and #737373 in front.
+    # Two of these paints had a colour already, Carnelian Skin and Topaz Skin, and the labels are 7 and 17 off.
+    - id: gamemaster-adventure-starter
+      type: grid-image
+      url: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/GM1008P_4.jpg?v=1750957882
+      set: GameMaster Paint Set
+      grid: { originX: 81.8, originY: 1456, cellWidth: 228.5, cellHeight: 195, cols: 5, rows: 1 }
+      names: [Kraken Blue, Orc Grey, Rosy Skin, Elven Green, Angelic Yellow]
+      sample: { x0: 0.39, y0: 0.17, x1: 0.61, y1: 0.29 }
+    - id: gamemaster-wandering-monsters
+      type: grid-image
+      url: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/GM1009P_4.jpg?v=1764665214
+      set: GameMaster Paint Set
+      grid: { originX: 88.7, originY: 1456, cellWidth: 226.6, cellHeight: 195, cols: 5, rows: 1 }
+      names: [Mutant Purple, Dungeon Fungus, Gorgon Skin, Lycanthrope Grey, Phantasmal Illusion]
+      sample: { x0: 0.39, y0: 0.17, x1: 0.61, y1: 0.29 }
+    - id: gamemaster-wilderness-adventures
+      type: grid-image
+      url: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/GM1010P_4.jpg?v=1750957882
+      set: GameMaster Paint Set
+      grid: { originX: 541.9, originY: 1456, cellWidth: 226.6, cellHeight: 195, cols: 3, rows: 1 }
+      names: [Fire Dragon, Dryad Green, Hobgoblin Yellow]
+      sample: { x0: 0.39, y0: 0.17, x1: 0.61, y1: 0.29 }
     - id: fanatic-bottles
       type: item-image
       set: Warpaints Fanatic
