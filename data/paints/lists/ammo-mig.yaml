@@ -1,25 +1,1073 @@
-# Hand-read from AMMO's own chart "ATOM conversion chart" (made 2024-10-02, 6 pages), which prints the code and the
-# name of every ATOM paint. AMMO's shop answers no reader, so the copy of a distributor was read.
+# Hand-read from AMMO's own printed word: its catalogue of 2023, its guides and charts, and the archived pages of its shop.
+# Each was read in its copy of the Internet Archive: the shop's pages and one leaflet from www.migjimenez.com, both parts of the
+# catalogue from zaratren.com, which holds them and shows itself to browsers only. The addresses below say when each was
+# archived. The chart of ATOM was read at www.promodelism.ro. The robots.txt of www.migjimenez.com (read 2026-12-27) turns
+# crawlers away that gather for AI, and keeps all others out of its cart, accounts and search only: warhub-catalog-bot may read it.
 #
-# Read by `warhub paints`. Every paint here is added to the brand. The names are the English ones, in our capitals.
-# Corrected: "Fucsia", "Phtalo Green" and "Schwartzgrün RLM 70". The chart paints a gleam over the cells of 20164 to
-# 20176: those are the metallics. Colours are not here: they are sampled from the same pages
-# (data/paints/swatch-sources.yaml), and barcodes are made of the codes, as a shop confirms for all but two (20178, 20500).
+# Read by `warhub paints`. Every paint here is added to the brand. The names are the English ones, in our capitals. A range
+# without a `url` is from the first list. Sizes, containers and types are in data/paints/makers/ammo-mig.yaml.
 #
-# Shops also sell a thinner with retarder (20501) and a chipping effect (20502). The chart does not have them, and what
-# only a shop names stays out. Beside each paint the chart prints what comes near it (AMMO's older acrylics, Mr Hobby,
+# Codes are spelled AMIG0001 where AMMO prints "A.MIG-0001". Where it prints "AMMO.F-501" and "AMMO.R-0001" they are F-501 and
+# R-0001: the dash keeps them out of the rule for barcodes, for no shop confirms that rule for them.
+# One paint has one entry: the larger bottles are left out (varnishes 2050-2053, thinners and cleaners 2017, 2019, 2043, 2059,
+# 2060, 20510-20531 of ATOM and IONIC-0321, textures 2100-2109, water 2200-2205). So are glue, putty, masking and decal fluid,
+# and what the maker sells but does not make.
+#
+# Corrected against the catalogue's other pages and the labels on the bottles: F-539 is Bright Violet (the chart repeats
+# "Bright Orange") and 3532 is Starship Bay Sludge ("Starship Sludge Bay"). Corrected spellings of the shop: "Phtalo Green",
+# "Saphire Blue", "Fluor Fucsia", "Praire Soil", "Ballest Dust".
+#
+# Suspected-discontinued are three of the catalogue that the shop's later pages, archived whole, no longer show: 1609 and 1610
+# (280-panel-line-washes, June 2025) and 2170 (521-terraform, October 2026).
+#
+# ATOM: corrected "Fucsia", "Phtalo Green" and "Schwartzgrün RLM 70". The chart paints a gleam over the cells of 20164 to
+# 20176: those are the metallics. Beside each paint the chart prints what comes near it (AMMO's older acrylics, Mr Hobby,
 # Tamiya, Vallejo; RAL, RLM, FS and BS numbers). We have no place for that.
 #
-# To update: find a newer chart of AMMO's, add what is new, and never take a paint out because a newer chart dropped it.
+# To update: find a newer catalogue or chart of AMMO's, add what is new, and never take a paint out because a newer one dropped it.
 ammo-mig:
-  source: ammo-atom-chart
+  source: ammo-lists
   lists:
+    - title: 'AMMO Catalogue 2023, AMMO Products'
+      url: https://web.archive.org/web/20240718140719/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+      pages: '8-100'
+      read: '2026-12-27'
     - title: 'ATOM Conversion Chart (AMMO by Mig Jimenez, October 2024)'
       url: https://www.promodelism.ro/wp-content/uploads/2024/10/ATOM-conversion-chart.pdf
       pages: '1-3'
       read: '2026-12-27'
+    - title: 'AMMO Catalogue 2023, AMMO Rail Center'
+      url: https://web.archive.org/web/20240718225045/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Rail-Center_compressed.pdf
+      pages: '4-6'
+      read: '2026-12-27'
+    - title: 'Ionic Smart Colors, a page of AMMO''s shop'
+      url: https://web.archive.org/web/20261013221017/https://www.migjimenez.com/en/790-ionic-smart-colors
+      read: '2026-12-27'
+    - title: 'Ionic Real Heavy Metal, a page of AMMO''s shop'
+      url: https://web.archive.org/web/20260924052850/https://www.migjimenez.com/en/782-ionic-real-heavy-metal
+      read: '2026-12-27'
+    - title: 'Rail Center - Paints and Products for Trains, a page of AMMO''s shop'
+      url: https://web.archive.org/web/20250211122649/https://www.migjimenez.com/en/562-rail-center-paints-and-products-for-trains
+      read: '2026-12-27'
+    - title: 'Shader Set Rust, with a view of other products, a page of AMMO''s shop'
+      url: https://web.archive.org/web/20250713181055/https://www.migjimenez.com/en/ammo-paints/9145-shader-set-rust-amig-7324.html
+      read: '2026-12-27'
+    - title: 'Rail Center Paints & Products, a page of AMMO''s shop'
+      url: https://web.archive.org/web/20250524001335/https://www.migjimenez.com/en/608-rail-center-paints-products
+      read: '2026-12-27'
+    - title: 'Shaders, a page of AMMO''s shop'
+      url: https://web.archive.org/web/20250619024259/https://www.migjimenez.com/en/241-shaders
+      read: '2026-12-27'
+    - title: 'DIO Drybrush, a page of AMMO''s shop'
+      url: https://web.archive.org/web/20261015074827/https://www.migjimenez.com/en/240-dio-drybrush
+      read: '2026-12-27'
+    - title: 'AMMO Collections: Pigments Vol.2, a page of AMMO''s shop'
+      url: https://web.archive.org/web/20250613005057/https://www.migjimenez.com/en/ammo-paints/12292-ammo-collections-pigments-vol2-amig-7559.html
+      read: '2026-12-27'
+    - title: 'AMMO Wargaming Universe, a page of AMMO''s shop'
+      url: https://web.archive.org/web/20250316024008/https://www.migjimenez.com/en/547-ammo-wargaming-universe
+      read: '2026-12-27'
+    - title: 'Titans Hobby, a page of AMMO''s shop'
+      url: https://web.archive.org/web/20250619032324/https://www.migjimenez.com/en/43_titans-hobby
+      read: '2026-12-27'
+    - title: 'AMMO Collections: Cobra Motor, a page of AMMO''s shop'
+      url: https://web.archive.org/web/20250613165244/https://www.migjimenez.com/en/ammo-paints/13003-ammo-collections-cobra-motor-amig-7563.html
+      read: '2026-12-27'
+    - title: 'ATOM Auxiliary Products, a page of AMMO''s shop'
+      url: https://web.archive.org/web/20261015102606/https://www.migjimenez.com/en/661-atom-auxiliary-products
+      read: '2026-12-27'
+    - title: 'Varnishes, a page of AMMO''s shop'
+      url: https://web.archive.org/web/20261013222958/https://www.migjimenez.com/en/320-varnishes
+      read: '2026-12-27'
+    - title: 'Ionic Smart Inks, a page of AMMO''s shop'
+      url: https://web.archive.org/web/20261014201953/https://www.migjimenez.com/en/798-ionic-smart-inks
+      read: '2026-12-27'
+    - title: 'Ionic NMM Gold Set, a page of AMMO''s shop'
+      url: https://web.archive.org/web/20250613163723/https://www.migjimenez.com/en/ammo-paints/12866-ionic-nmm-gold-arnau-lazaro-set-prueba-ionic-0450.html
+      read: '2026-12-27'
+    - title: 'Ionic Intergalactic Paint Set, a page of AMMO''s shop'
+      url: https://web.archive.org/web/20250613172209/https://www.migjimenez.com/en/ammo-paints/12873-ionic-intergalactic-paint-neko-galaxy-set-ionic-0451.html
+      read: '2026-12-27'
+    - title: 'Ionic Smart Colors, with Ionic Drybrush, a page of AMMO''s shop'
+      url: https://web.archive.org/web/20260426175714/https://www.migjimenez.com/en/729-ionic-smart-colors
+      read: '2026-12-27'
+    - title: 'Ionic Auxiliary Products, a page of AMMO''s shop'
+      url: https://web.archive.org/web/20250713180837/https://www.migjimenez.com/en/675-ionic-auxiliary-products
+      read: '2026-12-27'
   ranges:
+    - set: Acrylics
+      paints:
+        AMIG0090: {name: Satin Varnish, finish: Satin}
+        AMIG0091: {name: Glossy Varnish, finish: Gloss}
+        AMIG0257: {name: Azure Blue}
+        AMIG0258: {name: IJA Grey Green}
+        AMIG0259: {name: IJA Light Grey Green}
+        AMIG0260: {name: IJA Kawasaki Green}
+        AMIG0261: {name: IJA Nakajima Green}
+        AMIG0262: {name: IJN Ash Grey}
+        AMIG0263: {name: IJN Medium Grey}
+        AMIG0264: {name: IJN Nakajima Dark Green}
+        AMIG0265: {name: IJN Mitsubishi Green}
+        AMIG0266: {name: RLM 63 Hellgrau}
+        AMIG0267: {name: Aotake Blue, metallic: true}
+        AMIG0268: {name: Aotake Green, metallic: true}
+        AMIG0269: {name: Nakajima Interior Green}
+        AMIG0270: {name: Mitsubishi Interior Green}
+        AMIG0271: {name: FS 35450 Air Superiority Blue}
+        AMIG0272: {name: Giallo Mimetico 4}
+        AMIG0273: {name: Verde Anticorrosione}
+        AMIG0274: {name: Marrone Mimetico}
+        AMIG0275: {name: Giallo Mimetico 3}
+        AMIG0276: {name: Dark Olive Green 2}
+        AMIG0277: {name: FS 34159 Green Grey}
+        AMIG0278: {name: NATO Black}
+    - set: Acrylic Colors for Figures
+      paints:
+        F-500: {name: Retarder}
+        F-501: {name: White for Figures}
+        F-502: {name: Outlining Black}
+        F-503: {name: Dark Olive Green FS 34130}
+        F-504: {name: Yellow Green FS 34259}
+        F-505: {name: Pale Yellow Green FS 33481}
+        F-506: {name: Medium Russian Green FS 34092}
+        F-507: {name: Matt Earth FS 34088}
+        F-508: {name: Brown Base FS 30108}
+        F-509: {name: Uniform Green Base FS 34128}
+        F-510: {name: Uniform Sand Yellow FS 32555}
+        F-511: {name: Light Sand FS 33727}
+        F-512: {name: Field Grey FS 34159}
+        F-513: {name: Field Grey Highlight FS 34414}
+        F-514: {name: Field Grey Shadow FS 34086}
+        F-515: {name: Mid Grey FS 36357}
+        F-516: {name: Light Grey FS 35630}
+        F-517: {name: Pale Gold Yellow}
+        F-518: {name: Marine Blue}
+        F-519: {name: Sapphire Blue}
+        F-520: {name: Deep Cobalt Blue}
+        F-521: {name: Grey Light Brown}
+        F-522: {name: Slate Grey}
+        F-523: {name: Uniform Blue}
+        F-524: {name: Light Sky Blue}
+        F-525: {name: Medium Blue}
+        F-526: {name: Cyan}
+        F-527: {name: Pure Red}
+        F-528: {name: Pure Green}
+        F-529: {name: Pure Yellow}
+        F-530: {name: Bluish Grey}
+        F-531: {name: Light Brown}
+        F-532: {name: Red Brown}
+        F-533: {name: Dark Brown}
+        F-534: {name: Olive Green}
+        F-535: {name: Italian Green Camo}
+        F-536: {name: Splinter Grey}
+        F-537: {name: Sunny Skintone}
+        F-538: {name: Bright Orange}
+        F-539: {name: Bright Violet}
+        F-540: {name: Magenta}
+        F-541: {name: Rust Ochre}
+        F-542: {name: Phthalo Green}
+        F-543: {name: Green Blue}
+        F-544: {name: Pacific Green}
+        F-545: {name: British Brown}
+        F-546: {name: Ochre Brown}
+        F-547: {name: Pale Earth}
+        F-548: {name: Light Skin Tone}
+        F-549: {name: Basic Skin Tone}
+        F-550: {name: Warm Skin Tone}
+        F-551: {name: Burnt Sand}
+        F-552: {name: Red Leather}
+        F-553: {name: Burnt Brown Red}
+        F-554: {name: Khaki Green}
+        F-555: {name: Lime Green}
+        F-556: {name: Dark Green}
+        F-557: {name: Brown Orange}
+        F-558: {name: Beige Pink}
+        F-559: {name: Orange Rust}
+        F-560: {name: Khaki Grey}
+        F-561: {name: Green Violet}
+        F-562: {name: Light Ochre}
+        F-563: {name: Buff}
+        F-564: {name: Military Green}
+    - set: DIO Drybrush
+      paints:
+        AMIG0600: {name: White}
+        AMIG0601: {name: Light Grey}
+        AMIG0602: {name: Medium Grey}
+        AMIG0603: {name: Basalt Grey}
+        AMIG0604: {name: Panzer Grey}
+        AMIG0605: {name: Bright Green}
+        AMIG0606: {name: Medium Green}
+        AMIG0607: {name: Green}
+        AMIG0608: {name: Light Olive Green}
+        AMIG0609: {name: Medium Olive Green}
+        AMIG0610: {name: Light Rust}
+        AMIG0611: {name: Medium Rust}
+        AMIG0612: {name: Rust}
+        AMIG0613: {name: Light Blue}
+        AMIG0614: {name: Medium Blue}
+        AMIG0615: {name: Blue}
+        AMIG0616: {name: Light Sand}
+        AMIG0617: {name: Medium German Yellow}
+        AMIG0618: {name: Chipping}
+        AMIG0619: {name: Earth}
+        AMIG0620: {name: Dark Sand}
+        AMIG0621: {name: Light Metal, metallic: true}
+        AMIG0622: {name: Gun Metal, metallic: true}
+        AMIG0623: {name: Brass, metallic: true}
+        AMIG0624: {name: Faded Yellow}
+        AMIG0625: {name: Light Skin}
+        AMIG0626: {name: Light Brick}
+    - set: Shaders
+      paints:
+        AMIG0850: {name: Orange}
+        AMIG0851: {name: Light Rust}
+        AMIG0852: {name: Earth}
+        AMIG0853: {name: Dirt}
+        AMIG0854: {name: Grime}
+        AMIG0855: {name: Starship Filth}
+        AMIG0856: {name: Light Grey}
+        AMIG0857: {name: Navy Grey}
+        AMIG0858: {name: Ash Black}
+        AMIG0859: {name: Violet}
+        AMIG0860: {name: Sky Blue}
+        AMIG0861: {name: Marine Blue}
+        AMIG0862: {name: Night Blue}
+        AMIG0863: {name: Light Green}
+        AMIG0864: {name: Light Olive Green}
+        AMIG0865: {name: Military Green}
+        AMIG0866: {name: Dark Green}
+        AMIG0867: {name: Yellow}
+        AMIG0868: {name: Candy Red}
+        AMIG0869: {name: Light Clay}
+    - set: Acrylic Washes
+      paints:
+        AMIG0700: {name: Brown Wash for Dark Yellow}
+        AMIG0701: {name: Afrika Korps Wash}
+        AMIG0702: {name: Tracks Wash}
+        AMIG0703: {name: Interiors Wash}
+        AMIG0704: {name: Light Rust Wash}
+        AMIG0705: {name: Dark Brown Wash}
+        AMIG0706: {name: Blue Wash}
+        AMIG0707: {name: Brown Wash for Sand}
+        AMIG0708: {name: Dark Wash}
+        AMIG0709: {name: Starship Wash}
+        AMIG0710: {name: Neutral Grey Wash}
+        AMIG0711: {name: Black Wash}
+        AMIG0712: {name: Ochre Wash}
+        AMIG0713: {name: Dust Wash}
+        AMIG0714: {name: Deep Grey Wash}
+    - set: Acrylic Filters
+      paints:
+        AMIG0800: {name: Dirt}
+        AMIG0801: {name: Basalt}
+        AMIG0802: {name: Night Black}
+        AMIG0803: {name: Dark Blue}
+        AMIG0804: {name: Starship Filth}
+        AMIG0805: {name: Medium Grey}
+        AMIG0806: {name: Sky Blue}
+        AMIG0807: {name: French Blue}
+        AMIG0808: {name: Marine Blue}
+        AMIG0809: {name: Turquoise}
+        AMIG0810: {name: Bright Green}
+        AMIG0811: {name: Yellow Green}
+        AMIG0812: {name: Khaki Green}
+        AMIG0813: {name: Military Green}
+        AMIG0814: {name: Olive Drab}
+        AMIG0815: {name: Green Black}
+        AMIG0816: {name: Sand}
+        AMIG0817: {name: Red}
+        AMIG0818: {name: Orange}
+        AMIG0819: {name: Violet}
+        AMIG0820: {name: Clay}
+        AMIG0821: {name: Rust}
+        AMIG0822: {name: Ochre}
+        AMIG0823: {name: Medium Brown}
+        AMIG0824: {name: Tan}
+        AMIG0825: {name: Yellow}
+        AMIG0826: {name: Phthalo Green}
+        AMIG0827: {name: Light Gray}
+        AMIG0828: {name: Sand Grey}
+        AMIG0829: {name: Pale Blue}
+    - set: Primers
+      paints:
+        AMIG2041: {name: One Shot Primer - Transparent, volumeMl: 60, container: bottle}
+    - set: Filters
+      paints:
+        AMIG1500: {name: Brown for White}
+        AMIG1501: {name: Grey for White}
+        AMIG1502: {name: Dark Grey for White}
+        AMIG1503: {name: Ochre for Light Sand}
+        AMIG1504: {name: Brown for Desert Yellow}
+        AMIG1505: {name: Grey for Yellow Sand}
+        AMIG1506: {name: Brown for Dark Green}
+        AMIG1507: {name: Tan for Yellow Green}
+        AMIG1508: {name: Green for Grey Green}
+        AMIG1509: {name: Blue for Dark Grey}
+        AMIG1510: {name: Tan for 3 Tone Camo}
+        AMIG1511: {name: Brown for Dark Yellow}
+    - set: Panel Line Washes
+      paints:
+        AMIG1600: {name: Light Grey}
+        AMIG1601: {name: Medium Grey}
+        AMIG1602: {name: Deep Grey}
+        AMIG1603: {name: Dark Sea Blue}
+        AMIG1604: {name: Pacific Dust}
+        AMIG1605: {name: Dark Red Brown}
+        AMIG1606: {name: Medium Tan}
+        AMIG1607: {name: Sky Grey}
+        AMIG1608: {name: Dark Green Grey}
+        AMIG1611: {name: Black Night}
+        AMIG1612: {name: Green Brown}
+        AMIG1613: {name: Blue Grey}
+        AMIG1614: {name: Neutral Brown}
+        AMIG1615: {name: Stone Grey for Black}
+        AMIG1616: {name: Orange Brown}
+        AMIG1617: {name: Blue Black}
+        AMIG1618: {name: Deep Brown}
+        AMIG1619: {name: Blue Dirt}
+        AMIG1620: {name: Dust}
+        AMIG1621: {name: Shadow for Desert Brown}
+        AMIG1622: {name: Ochre for Sand Camo}
+    - set: Panel Line Washes
+      status: suspected-discontinued
+      paints:
+        AMIG1609: {name: Storm Grey}
+        AMIG1610: {name: Tan Grey}
+    - set: Streaking Effects
+      paints:
+        AMIG1200: {name: Streaking Grime for Interiors}
+        AMIG1201: {name: Streaking Grime for DAK}
+        AMIG1202: {name: Streaking Grime for Panzer Grey}
+        AMIG1203: {name: Streaking Grime}
+        AMIG1204: {name: Streaking Rust Effects}
+        AMIG1205: {name: Streaking Grime for Winter Vehicles}
+        AMIG1206: {name: Dark Streaking Grime}
+        AMIG1207: {name: Streaking Grime for US Modern Vehicles}
+        AMIG1208: {name: Rainmarks Effects}
+        AMIG1209: {name: Starship Streaking}
+    - set: Streakingbrushers
+      paints:
+        AMIG1250: {name: Medium Brown}
+        AMIG1251: {name: Cold Dirty Grey}
+        AMIG1252: {name: Red Brown}
+        AMIG1253: {name: Grime}
+        AMIG1254: {name: Rust}
+        AMIG1255: {name: Winter Grime}
+        AMIG1256: {name: Green-Grey Grime}
+        AMIG1257: {name: Warm Dirty Grey}
+        AMIG1258: {name: Streaking Dust}
+        AMIG1259: {name: Starship Grime}
+    - set: Nature Effects
+      paints:
+        AMIG1400: {name: Kursk Soil}
+        AMIG1401: {name: Light Dust}
+        AMIG1402: {name: Fresh Mud}
+        AMIG1403: {name: Earth}
+        AMIG1404: {name: North Africa Dust}
+        AMIG1405: {name: Dark Mud}
+        AMIG1406: {name: Damp Earth}
+        AMIG1407: {name: Engine Grime}
+        AMIG1408: {name: Fresh Engine Oil}
+        AMIG1409: {name: Fuel Stains, finish: Satin}
+        AMIG1410: {name: Slimy Grime Dark}
+        AMIG1411: {name: Slimy Grime Light}
+    - set: Effects Brushers
+      paints:
+        AMIG1800: {name: Fresh Engine Oil}
+        AMIG1801: {name: Fuel Stains}
+        AMIG1802: {name: Wet Effects}
+    - set: Splashes
+      paints:
+        AMIG1750: {name: Dry Earth}
+        AMIG1751: {name: Dry Steppe}
+        AMIG1752: {name: Loose Ground}
+        AMIG1753: {name: Turned Dirt}
+        AMIG1754: {name: Damp Earth}
+        AMIG1755: {name: Wet Ground}
+    - set: Heavy Mud
+      paints:
+        AMIG1700: {name: Dry Light Soil}
+        AMIG1701: {name: Thick Soil}
+        AMIG1702: {name: Turned Earth}
+        AMIG1703: {name: Moist Ground}
+        AMIG1704: {name: Heavy Earth}
+        AMIG1705: {name: Wet Mud}
+    - set: Oilbrushers
+      paints:
+        AMIG3500: {name: Black}
+        AMIG3501: {name: White}
+        AMIG3502: {name: AMMO Yellow}
+        AMIG3503: {name: Red}
+        AMIG3504: {name: Dark Blue}
+        AMIG3505: {name: Olive Green}
+        AMIG3506: {name: Field Green}
+        AMIG3507: {name: Dark Green}
+        AMIG3508: {name: Dark Mud}
+        AMIG3509: {name: Medium Grey}
+        AMIG3510: {name: Rust}
+        AMIG3511: {name: Red Primer}
+        AMIG3512: {name: Dark Brown}
+        AMIG3513: {name: Starship Filth}
+        AMIG3514: {name: Earth}
+        AMIG3515: {name: Ochre}
+        AMIG3516: {name: Dust}
+        AMIG3517: {name: Buff}
+        AMIG3518: {name: Sunny Flesh}
+        AMIG3519: {name: Light Flesh}
+        AMIG3520: {name: Basic Flesh}
+        AMIG3521: {name: Yellow Bone}
+        AMIG3522: {name: Medium Soil}
+        AMIG3523: {name: Dusty Earth}
+        AMIG3524: {name: Earth Clay}
+        AMIG3525: {name: Red Tile}
+        AMIG3526: {name: Space Purple}
+        AMIG3527: {name: Marine Blue}
+        AMIG3528: {name: Sky Blue}
+        AMIG3529: {name: Mecha Light Green}
+        AMIG3530: {name: Weed Green}
+        AMIG3531: {name: Mecha Dark Green}
+        AMIG3532: {name: Starship Bay Sludge}
+        AMIG3533: {name: Raptor Shuttle Turquoise}
+        AMIG3534: {name: Summer Soil}
+        AMIG3535: {name: Gun Metal, metallic: true}
+        AMIG3536: {name: Steel, metallic: true}
+        AMIG3537: {name: Aluminium, metallic: true}
+        AMIG3538: {name: Silver, metallic: true}
+        AMIG3539: {name: Gold, metallic: true}
+    - set: Pigments
+      paints:
+        AMIG3000: {name: Pigment Fixer}
+        AMIG3001: {name: Black}
+        AMIG3002: {name: Light Dust}
+        AMIG3003: {name: North Africa Dust}
+        AMIG3004: {name: Europe Earth}
+        AMIG3005: {name: Medium Rust}
+        AMIG3006: {name: Light Rust}
+        AMIG3007: {name: Dark Earth}
+        AMIG3008: {name: Track Rust}
+        AMIG3009: {name: Gun Metal, metallic: true}
+        AMIG3010: {name: Concrete}
+        AMIG3011: {name: Airfield Dust}
+        AMIG3012: {name: Sand}
+        AMIG3013: {name: Rubble}
+        AMIG3014: {name: Russian Earth}
+        AMIG3015: {name: Brick Dust}
+        AMIG3016: {name: White}
+        AMIG3017: {name: Primer Red}
+        AMIG3018: {name: Middle East Dust}
+        AMIG3019: {name: Army Green}
+        AMIG3020: {name: Metal Slag, metallic: false}
+        AMIG3021: {name: Polished Metal, metallic: true}
+        AMIG3022: {name: Vietnam Earth}
+        AMIG3023: {name: Sinai Dust}
+        AMIG3024: {name: Negev Sand}
+        AMIG3025: {name: Syrian Ground}
+        AMIG3026: {name: Golan Earth}
+        AMIG3027: {name: Farm Dark Earth}
+        AMIG3028: {name: City Dark Dust}
+        AMIG3029: {name: Winter Soil}
+        AMIG3030: {name: Factory Dirt Ground}
+    - set: A-Stand
+      paints:
+        AMIG2300: {name: Aluminium}
+        AMIG2301: {name: Duraluminium}
+        AMIG2302: {name: Dark Aluminium}
+        AMIG2303: {name: Pale Burnt Metal}
+        AMIG2304: {name: Polished Aluminium}
+        AMIG2305: {name: White Aluminium}
+        AMIG2306: {name: Chrome for Plastic}
+        AMIG2307: {name: Pale Gold}
+        AMIG2308: {name: Polished Brass}
+        AMIG2309: {name: Copper}
+        AMIG2310: {name: Magnesium}
+        AMIG2311: {name: Steel}
+        AMIG2312: {name: Jet Exhaust}
+        AMIG2313: {name: Chrome for Lexan}
+        AMIG2314: {name: Stainless Steel}
+        AMIG2315: {name: Semi Matt Aluminium}
+        AMIG2316: {name: Dull Aluminium}
+        AMIG2317: {name: Gold Titanium}
+        AMIG2318: {name: Airframe Aluminium}
+        AMIG2319: {name: Gunmetal}
+        AMIG2320: {name: Burnt Iron}
+        AMIG2321: {name: Engine Manifold}
+        AMIG2322: {name: Black Chrome}
+        AMIG2323: {name: High Speed Silver}
+        AMIG2324: {name: High-Shine Plus Aluminium}
+        AMIG2325: {name: Holomatic Chrome}
+        AMIG2350: {name: 'Grey Primer & Microfiller'}
+        AMIG2351: {name: Gloss Black Base Primer}
+        AMIG2352: {name: 'White Primer & Microfiller'}
+        AMIG2353: {name: 'Brown Primer & Microfiller'}
+        AMIG2354: {name: 'Black Primer & Microfiller'}
+        AMIG2355: {name: Grey Gloss Primer}
+        AMIG2356: {name: White Gloss Primer}
+        AMIG2357: {name: Red Oxide Primer}
+        AMIG2450: {name: Bright Silver Candy Base}
+    - set: A-Stand
+      type: Transparent
+      paints:
+        AMIG2401: {name: Transparent Red, metallic: false, finish: Gloss}
+        AMIG2402: {name: Transparent Yellow, metallic: false, finish: Gloss}
+        AMIG2403: {name: Transparent Blue, metallic: false, finish: Gloss}
+        AMIG2404: {name: Transparent Green, metallic: false, finish: Gloss}
+        AMIG2405: {name: Transparent Smoke, metallic: false, finish: Gloss}
+        AMIG2406: {name: Armoured Glass, metallic: false, finish: Gloss}
+        AMIG2420: {name: Hot Metal Red, metallic: false}
+        AMIG2421: {name: Hot Metal Blue, metallic: false}
+        AMIG2422: {name: Hot Metal Sepia, metallic: false}
+        AMIG2423: {name: Hot Metal Violet, metallic: false}
+        AMIG2424: {name: Hot Metal Carbon, metallic: false}
+        AMIG2425: {name: Hot Metal Burnt Carbon, metallic: false}
+        AMIG2451: {name: Candy Red, metallic: false}
+        AMIG2452: {name: Candy Ruby Red, metallic: false}
+        AMIG2453: {name: Candy Orange, metallic: false}
+        AMIG2454: {name: Candy Lemon Yellow, metallic: false}
+        AMIG2455: {name: Candy Golden Yellow, metallic: false}
+        AMIG2456: {name: Candy Bottle Green, metallic: false}
+        AMIG2457: {name: Candy Emerald Green, metallic: false}
+        AMIG2458: {name: Candy Electric Blue, metallic: false}
+        AMIG2459: {name: Candy Cobalt Blue, metallic: false}
+        AMIG2460: {name: Candy Indigo, metallic: false}
+        AMIG2461: {name: Candy Violet, metallic: false}
+    - set: A-Stand
+      type: Technical
+      paints:
+        AMIG2013: {name: Airbrush Cleaner}
+        AMIG2400: {name: Transparent Medium}
+    - set: A-Stand
+      paints:
+        AMIG2500: {name: Klear Kote Gloss, finish: Gloss}
+        AMIG2501: {name: Klear Kote Satin, finish: Satin}
+        AMIG2502: {name: Klear Kote Flat, finish: Matte}
+        AMIG2503: {name: Aqua Gloss Clear, finish: Gloss}
+    - set: Lucky Varnish
+      paints:
+        AMIG2054: {name: Ultra-Matt Lucky Varnish, finish: Matte}
+        AMIG2055: {name: Matt Lucky Varnish, finish: Matte}
+        AMIG2056: {name: Satin Lucky Varnish, finish: Satin}
+        AMIG2057: {name: Glossy Lucky Varnish, finish: Gloss}
+    - set: Titans Hobby
+      paints:
+        TTH100: {name: Black}
+        TTH101: {name: White}
+        TTH102: {name: Light Grey}
+        TTH103: {name: Space Blue}
+        TTH104: {name: Imperial Yellow}
+        TTH105: {name: Royal Red}
+        TTH106: {name: Emerald Green}
+        TTH107: {name: Magic Purple}
+        TTH108: {name: Military Green}
+        TTH109: {name: Bare Metal, metallic: true}
+        TTH110: {name: Transparent Matt Varnish}
+        TTH111: {name: Desert Yellow}
+        TTH112: {name: Panzergrau}
+        TTH113: {name: Rust Base}
+        TTH114: {name: Gloss Transparent Varnish, finish: Gloss}
+        TTH115: {name: Flesh Tone}
+        TTH116: {name: Bone White}
+        TTH117: {name: Gun Metal, metallic: true}
+        TTH118: {name: Wooden Deck}
+    - set: Acrylic Textures
+      paints:
+        AMIG2150: {name: Arid Dry Ground}
+        AMIG2151: {name: Dry Earth Ground}
+        AMIG2152: {name: Light Earth Ground, finish: Satin}
+        AMIG2153: {name: Turned Earth Ground, finish: Satin}
+        AMIG2154: {name: Dark Mud Ground, finish: Gloss}
+        AMIG2155: {name: Muddy Ground, finish: Gloss}
+        AMIG2156: {name: Sand Ground}
+        AMIG2157: {name: Asphalt Ground}
+        AMIG2158: {name: Concrete Texture}
+        AMIG2159: {name: Vietnam Earth}
+    - set: Terraform
+      paints:
+        AMIG2171: {name: Clay}
+        AMIG2172: {name: Asphalt}
+        AMIG2173: {name: Beach Sand}
+        AMIG2174: {name: River Sand}
+        AMIG2175: {name: Pacific Sand}
+        AMIG2176: {name: Wet Sand}
+        AMIG2177: {name: Ballast}
+        AMIG2178: {name: Road Sand}
+        AMIG2179: {name: Concrete}
+        AMIG2180: {name: Wall Whitewashing}
+    - set: Terraform
+      status: suspected-discontinued
+      paints:
+        AMIG2170: {name: Thin Concrete}
+    - set: Quake Crackle
+      paints:
+        AMIG2182: {name: Crackle Base}
+        AMIG2183: {name: Old Blacktop}
+        AMIG2184: {name: Scorched Sand}
+        AMIG2185: {name: Baked Earth}
+        AMIG2186: {name: Dry Season Clay}
+    - set: Acrylic Water
+      paints:
+        AMIG2240: {name: Deep Oceans}
+        AMIG2241: {name: Pacific Waters}
+        AMIG2242: {name: Lake Waters}
+        AMIG2243: {name: Wild River Waters}
+        AMIG2244: {name: Slow River Waters}
+        AMIG2245: {name: Clear Water}
+    - set: U-Rust
+      soldSeparately: false
+      paints:
+        AMIG2250: {name: Powdered Oxide}
+        AMIG2251: {name: Deep Oxide}
+        AMIG2252: {name: Black Oxide}
+        AMIG2253: {name: Black Oxide Transparent}
+        AMIG2254: {name: Rust Oxide Patina}
+        AMIG2255: {name: Copper Blue Patina}
+        AMIG2256: {name: Oxide Grime}
+        AMIG2257: {name: Rust Reactor Type 1}
+        AMIG2258: {name: Rust Reactor Type 2}
+    - set: Winterizer
+      soldSeparately: false
+      paints:
+        AMIG2080: {name: Powder Snow, volumeMl: 60}
+        AMIG2081: {name: Wet Snow, volumeMl: 40}
+        AMIG2082: {name: Snow Binder, volumeMl: 100}
+    - set: Plasticator
+      paints:
+        AMIG2075: {name: Plasticator Thin}
+        AMIG2076: {name: Plasticator Thick}
+    - set: Auxiliary Products
+      paints:
+        AMIG2000: {name: Acrylic Thinner, volumeMl: 60}
+        AMIG2001: {name: Cleaner, volumeMl: 100}
+        AMIG2016: {name: Transparator, volumeMl: 17, container: dropper}
+        AMIG2042: {name: Transparator Matt, volumeMl: 17, container: dropper}
+        AMIG2018: {name: Enamel Odourless Thinner, volumeMl: 35, container: jar}
+        AMIG2010: {name: Scratches Effects, volumeMl: 35, container: jar}
+        AMIG2011: {name: Heavy Chipping Effects, volumeMl: 35, container: jar}
+        AMIG2015: {name: Wet Effects, volumeMl: 35, container: jar}
+    - set: Ionic Smart Colors - Primers
+      url: https://web.archive.org/web/20261013221017/https://www.migjimenez.com/en/790-ionic-smart-colors
+      paints:
+        IONIC-0343: {name: Smart Primer Red}
+        IONIC-0344: {name: Smart Primer Blue}
+        IONIC-0345: {name: Smart Primer Yellow}
+    - set: Ionic Real Heavy Metal
+      url: https://web.archive.org/web/20260924052850/https://www.migjimenez.com/en/782-ionic-real-heavy-metal
+      type: Wash
+      paints:
+        IONIC-0828: {name: Astral Violet Metallic Wash}
+        IONIC-0829: {name: Royal Blue Metallic Wash}
+        IONIC-0830: {name: Crystal Blue Metallic Wash}
+        IONIC-0831: {name: Mercury Turquoise Metallic Wash}
+        IONIC-0832: {name: Shimmering Green Metallic Wash}
+        IONIC-0833: {name: Boreal Green Metallic Wash}
+        IONIC-0834: {name: Auric Green Metallic Wash}
+        IONIC-0835: {name: Olive Gold Metallic Wash}
+        IONIC-0836: {name: Antique Gold Metallic Wash}
+        IONIC-0837: {name: Worn Metal Metallic Wash}
+        IONIC-0838: {name: Tarnished Metal Metallic Wash}
+        IONIC-0839: {name: Burnished Metal Metallic Wash}
+    - set: Ionic Real Heavy Metal
+      url: https://web.archive.org/web/20260924052850/https://www.migjimenez.com/en/782-ionic-real-heavy-metal
+      paints:
+        IONIC-0840: {name: Bright Silver Highlight}
+        IONIC-0841: {name: Luminous Yellow Highlight}
+        IONIC-0842: {name: Hollow Crown Gold Highlight}
+        IONIC-0843: {name: Weathered Copper Highlight}
+        IONIC-0844: {name: Molten Red Highlight}
+        IONIC-0845: {name: Scarlet Red Highlight}
+        IONIC-0846: {name: Deep Magenta Highlight}
+        IONIC-0847: {name: Royal Purple Highlight}
+        IONIC-0848: {name: Astral Violet Highlight}
+        IONIC-0849: {name: Royal Blue Highlight}
+        IONIC-0850: {name: Crystal Blue Highlight}
+        IONIC-0851: {name: Mercury Turquoise Highlight}
+        IONIC-0852: {name: Shimmering Green Highlight}
+        IONIC-0853: {name: Boreal Green Highlight}
+        IONIC-0854: {name: Auric Green Highlight}
+        IONIC-0855: {name: Olive Gold Highlight}
+        IONIC-0856: {name: Antique Gold Highlight}
+        IONIC-0857: {name: Worn Metal Highlight}
+        IONIC-0858: {name: Burnished Metal Highlight}
+        IONIC-0859: {name: Tarnished Metal Highlight}
+    - set: Rail Center
+      url: https://web.archive.org/web/20240718225045/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Rail-Center_compressed.pdf
+      paints:
+        R-0001: {name: Rail Brown}
+        R-0002: {name: Engine Black}
+        R-0003: {name: White}
+        R-0004: {name: Industrial Grey}
+        R-0005: {name: Dark Grey}
+        R-0006: {name: Sleeper Brown}
+        R-0007: {name: Caboose Red}
+        R-0008: {name: Aluminium, metallic: true}
+        R-0009: {name: Tuscan}
+        R-0010: {name: Reefer Orange}
+        R-0011: {name: Reefer Yellow}
+        R-0012: {name: Signal Yellow}
+        R-0013: {name: Hopper Green}
+        R-0014: {name: Deep Green}
+        R-0015: {name: Light Green Livery}
+        R-0016: {name: Light Olive}
+        R-0017: {name: Pullman Green}
+        R-0018: {name: Jade Green}
+        R-0019: {name: Passenger Wagon Green}
+        R-0020: {name: Dark Blue}
+        R-0021: {name: Medium Blue}
+        R-0022: {name: Red}
+        R-0023: {name: Boiler Brown}
+        R-0024: {name: Rust}
+        R-0025: {name: Freight Red}
+        R-0026: {name: Concrete}
+        R-0027: {name: Ocher Sand}
+        R-0028: {name: Buff}
+        R-0029: {name: Red Brown}
+        R-0030: {name: Light Grey}
+        R-0031: {name: Boxcar Brown}
+        R-0032: {name: Medium Ash Grey}
+        R-0033: {name: Dark Rust}
+        R-0034: {name: Pale Greenish Grey}
+        R-0035: {name: Medium Green}
+        R-0036: {name: Signal Green}
+        R-0037: {name: Signal Red}
+        R-0038: {name: Deep Blue Livery}
+        R-0039: {name: Wagon Grey}
+        R-0040: {name: Cream}
+        R-0041: {name: Grimy Brown}
+        R-0042: {name: Flat Finish, finish: Matte}
+        R-0043: {name: Satin Finish, finish: Satin}
+        R-0044: {name: Glossy Finish, finish: Gloss}
+        R-0500: {name: Acrylic Thinner}
+    - set: Rail Center - Washes
+      url: https://web.archive.org/web/20250211122649/https://www.migjimenez.com/en/562-rail-center-paints-and-products-for-trains
+      paints:
+        R-2001: {name: Fresh Rust Wash}
+        R-2002: {name: Soil Wash}
+        R-2003: {name: Mechanical Wash}
+        R-2004: {name: Aged Wash}
+        R-2005: {name: Soot Wash}
+    - set: Rail Center - Washes
+      url: https://web.archive.org/web/20250713181055/https://www.migjimenez.com/en/ammo-paints/9145-shader-set-rust-amig-7324.html
+      paints:
+        R-2000: {name: Trackside Wash}
+    - set: Rail Center - Streaking Effects
+      url: https://web.archive.org/web/20250211122649/https://www.migjimenez.com/en/562-rail-center-paints-and-products-for-trains
+      paints:
+        R-2100: {name: Old Streaking Dust}
+        R-2101: {name: Streaking Grime}
+        R-2102: {name: Streaking Rust}
+        R-2103: {name: Industrial Streaking Grime}
+        R-2104: {name: Fresh Streaking Dust}
+        R-2105: {name: Mechanical Streaking}
+    - set: Rail Center - Nature Effects
+      url: https://web.archive.org/web/20250211122649/https://www.migjimenez.com/en/562-rail-center-paints-and-products-for-trains
+      paints:
+        R-2200: {name: Prairie Soil}
+        R-2201: {name: Fresh Dust}
+        R-2202: {name: Bare Earth}
+        R-2203: {name: Desert Dust}
+        R-2204: {name: Dark Soil}
+        R-2205: {name: Locomotive Grime}
+        R-2206: {name: Fresh Oil Staining}
+        R-2207: {name: Fuel Staining}
+    - set: Rail Center - Pigments
+      url: https://web.archive.org/web/20250211122649/https://www.migjimenez.com/en/562-rail-center-paints-and-products-for-trains
+      paints:
+        R-2300: {name: Soot Black}
+        R-2301: {name: Ballast Dust}
+        R-2302: {name: Medium Earth}
+        R-2303: {name: Deep Rust}
+        R-2304: {name: Fresh Rust}
+        R-2305: {name: Rural Soil}
+        R-2306: {name: Trackside Rust}
+        R-2307: {name: Polished Metal, metallic: true}
+        R-2308: {name: Metal Slag, metallic: false}
+        R-2309: {name: Industrial Dark Dust}
+    - set: Rail Center - Matt Shaders
+      url: https://web.archive.org/web/20250524001335/https://www.migjimenez.com/en/608-rail-center-paints-products
+      paints:
+        R-2400: {name: Grime}
+        R-2401: {name: Deep Grey}
+        R-2402: {name: Light Rust}
+        R-2403: {name: Ash Black}
+        R-2404: {name: Engine Filth}
+        R-2405: {name: Dirt}
+        R-2406: {name: Earth}
+        R-2407: {name: Light Clay}
+        R-2408: {name: Dark Green}
+        R-2409: {name: Light Grey}
+    - set: Rail Center - Auxiliary Products
+      url: https://web.archive.org/web/20250211122649/https://www.migjimenez.com/en/562-rail-center-paints-and-products-for-trains
+      paints:
+        R-2500: {name: Enamel Odourless Thinner}
+        R-2505: {name: Scratches Effects}
+    - set: Matt Shaders
+      url: https://web.archive.org/web/20250619024259/https://www.migjimenez.com/en/241-shaders
+      paints:
+        AMIG0720: {name: Light Yellow}
+        AMIG0721: {name: Yellow}
+        AMIG0722: {name: Orange}
+        AMIG0723: {name: Light Rust}
+        AMIG0724: {name: Candy Red}
+        AMIG0725: {name: Blood Red}
+        AMIG0726: {name: Dry Blood}
+        AMIG0727: {name: Pink}
+        AMIG0728: {name: Natural Flesh}
+        AMIG0729: {name: Beige}
+        AMIG0730: {name: Light Clay}
+        AMIG0731: {name: Hazelnut}
+        AMIG0732: {name: Tanned Flesh}
+        AMIG0733: {name: Dwarf Flesh}
+        AMIG0734: {name: Sepia}
+        AMIG0735: {name: Earth}
+        AMIG0736: {name: Dirt}
+        AMIG0737: {name: Grime}
+        AMIG0738: {name: Starship Filth}
+        AMIG0739: {name: Dark Green}
+        AMIG0740: {name: Military Green}
+        AMIG0741: {name: Light Olive Drab}
+        AMIG0742: {name: Goblin Green}
+        AMIG0743: {name: Light Green}
+        AMIG0744: {name: Lime Green}
+        AMIG0745: {name: Bile Green}
+        AMIG0746: {name: Turquoise}
+        AMIG0747: {name: Sky Blue}
+        AMIG0748: {name: Marine Blue}
+        AMIG0749: {name: Night Blue}
+        AMIG0750: {name: Ultra Blue}
+        AMIG0751: {name: Purple}
+        AMIG0752: {name: Violet}
+        AMIG0753: {name: Light Lilac Grey}
+        AMIG0754: {name: Light Grey}
+        AMIG0755: {name: Navy Grey}
+        AMIG0756: {name: Chocolate Brown}
+        AMIG0757: {name: Bluish Black}
+        AMIG0758: {name: Satin Black, finish: Satin}
+        AMIG0759: {name: Ash Black}
+    - set: DIO Drybrush
+      url: https://web.archive.org/web/20261015074827/https://www.migjimenez.com/en/240-dio-drybrush
+      paints:
+        AMIG0627: {name: Bright Gold, metallic: true}
+        AMIG0628: {name: Aluminium, metallic: true}
+        AMIG0629: {name: Copper, metallic: true}
+        AMIG0630: {name: Sapphire Blue}
+        AMIG0631: {name: Turquoise}
+        AMIG0632: {name: Putrid Green}
+        AMIG0633: {name: Pure Green}
+        AMIG0634: {name: Light Khaki Green}
+        AMIG0635: {name: Flesh}
+        AMIG0636: {name: Light Flesh}
+        AMIG0637: {name: Bright Orange}
+        AMIG0638: {name: Light Orange}
+        AMIG0639: {name: Sunny Yellow}
+        AMIG0640: {name: Ice Yellow}
+        AMIG0641: {name: Dark Blue}
+        AMIG0642: {name: Vivid Pink}
+        AMIG0643: {name: Red}
+        AMIG0644: {name: Magenta}
+        AMIG0645: {name: Purple}
+        AMIG0646: {name: Lilac}
+        AMIG0647: {name: Emerald Green}
+        AMIG0648: {name: Clean Bone}
+        AMIG0649: {name: Fluor White}
+        AMIG0650: {name: Lime Green}
+        AMIG0651: {name: Leather Brown}
+        AMIG0652: {name: Dark Brown}
+        AMIG0653: {name: Black Brown}
+    - set: Pigments
+      url: https://web.archive.org/web/20250613005057/https://www.migjimenez.com/en/ammo-paints/12292-ammo-collections-pigments-vol2-amig-7559.html
+      paints:
+        AMIG3032: {name: Fluor Yellow}
+        AMIG3033: {name: Fluor Green}
+        AMIG3034: {name: Fluor Orange}
+        AMIG3035: {name: Fluor Coral Red}
+        AMIG3036: {name: Fluor Pink}
+        AMIG3037: {name: Fluor Fuchsia}
+        AMIG3038: {name: Fluor Violet}
+        AMIG3039: {name: Fluor Blue}
+        AMIG3040: {name: Chrome, metallic: true}
+        AMIG3041: {name: NASCAR White}
+        AMIG3042: {name: Gold, metallic: true}
+        AMIG3043: {name: Brass, metallic: true}
+        AMIG3044: {name: Copper, metallic: true}
+        AMIG3045: {name: Silver, metallic: true}
+        AMIG3046: {name: Metallic Blue, metallic: true}
+        AMIG3047: {name: Metallic Red, metallic: true}
+        AMIG3048: {name: Metallic Green, metallic: true}
+        AMIG3049: {name: Metallic Violet, metallic: true}
+        AMIG3050: {name: Sky Blue}
+        AMIG3051: {name: Cyan}
+        AMIG3052: {name: Carbonized Black}
+        AMIG3053: {name: Lime Green}
+        AMIG3054: {name: Pure Green}
+        AMIG3055: {name: Dark Forest Green}
+        AMIG3056: {name: Pure Red}
+        AMIG3057: {name: Bright Orange}
+        AMIG3058: {name: Magenta}
+        AMIG3059: {name: Yellow}
+        AMIG3060: {name: Chocolate Brown}
+        AMIG3061: {name: Ochre}
+        AMIG3062: {name: Wet Sand}
+        AMIG3063: {name: Bluish Grey}
+    - set: Pigments
+      url: https://web.archive.org/web/20250316024008/https://www.migjimenez.com/en/547-ammo-wargaming-universe
+      paints:
+        AMIG3031: {name: Remover}
+    - set: Titans Hobby
+      url: https://web.archive.org/web/20250619032324/https://www.migjimenez.com/en/43_titans-hobby
+      paints:
+        TTH119: {name: German Field Grey}
+        TTH120: {name: US Olive Drab}
+        TTH121: {name: Transparent Satin Varnish, finish: Satin}
+    - set: Cobra Motor
+      url: https://web.archive.org/web/20250613165244/https://www.migjimenez.com/en/ammo-paints/13003-ammo-collections-cobra-motor-amig-7563.html
+      paints:
+        AMIG0300: {name: Pure White}
+        AMIG0301: {name: Off White}
+        AMIG0302: {name: Beige Leather}
+        AMIG0303: {name: Pale Yellow}
+        AMIG0304: {name: Racing Yellow}
+        AMIG0305: {name: Giallo Modena}
+        AMIG0306: {name: RB Yellow}
+        AMIG0307: {name: Repsol Orange}
+        AMIG0308: {name: Gulf Orange}
+        AMIG0309: {name: Jagermeister Orange}
+        AMIG0310: {name: Repsol Red}
+        AMIG0311: {name: MP4 Red}
+        AMIG0312: {name: '50''s 60''s Rosso Corsa'}
+        AMIG0313: {name: Rosso Corsa Racing}
+        AMIG0314: {name: Phoenix Red}
+        AMIG0315: {name: Red Wine}
+        AMIG0316: {name: Exhaust Pipes}
+        AMIG0317: {name: Wood}
+        AMIG0318: {name: Reddish Leather}
+        AMIG0319: {name: Brown Leather}
+        AMIG0320: {name: Saturn Green}
+        AMIG0321: {name: Oriental Green}
+        AMIG0322: {name: Spinel Green}
+        AMIG0323: {name: British Racing Green}
+        AMIG0324: {name: British Racing Dark Green}
+        AMIG0325: {name: Phthalo Green}
+        AMIG0326: {name: Vaillant Green}
+        AMIG0327: {name: Rob Walker Blue}
+        AMIG0328: {name: San Marino Blue}
+        AMIG0329: {name: Tyrrell Blue}
+        AMIG0330: {name: Blue Canvas}
+        AMIG0331: {name: Williams Blue}
+        AMIG0332: {name: Medium Blue}
+        AMIG0333: {name: Performance Blue}
+        AMIG0334: {name: Gulf Blue}
+        AMIG0335: {name: Frost Grey}
+        AMIG0336: {name: Ocean Grey}
+        AMIG0337: {name: Graphite Grey}
+        AMIG0338: {name: Rubber}
+        AMIG0339: {name: Carbon Fibre}
+        AMIG0340: {name: Matt Black, finish: Matte}
+        AMIG0341: {name: Satin Black, finish: Satin}
+        AMIG0342: {name: Black Gloss Primer, type: Primer, finish: Gloss}
+        AMIG0343: {name: Chrome Effect for Black Gloss, metallic: true}
+        AMIG0344: {name: Grigio Thalasse, metallic: true}
+        AMIG0345: {name: Alcoa Aluminium, metallic: true}
+        AMIG0346: {name: Mineral Grau, metallic: true}
+        AMIG0347: {name: Selenit Grau, metallic: true}
+        AMIG0348: {name: Basalt Black, metallic: true}
+        AMIG0349: {name: Metallic Turquoise, metallic: true}
+        AMIG0350: {name: Guardsman Blue, metallic: true}
+        AMIG0351: {name: RB Pearl Blue, metallic: true}
+        AMIG0352: {name: Racing Purple, metallic: true}
+        AMIG0353: {name: Rosso Metallizzato, metallic: true}
+        AMIG0354: {name: Classic Copper, metallic: true}
+        AMIG0355: {name: BBS Gold, metallic: true}
+        AMIG0356: {name: Copper Brown Metallic, metallic: true}
+        AMIG0357: {name: Crystal Glass, type: Transparent, finish: Gloss}
+        AMIG0358: {name: Yellow Transparent, type: Transparent, finish: Gloss}
+        AMIG0359: {name: Orange Transparent, type: Transparent, finish: Gloss}
+        AMIG0360: {name: Red Transparent, type: Transparent, finish: Gloss}
+        AMIG0361: {name: Smoke Transparent, type: Transparent, finish: Gloss}
+    - set: Cobra Motor
+      url: https://web.archive.org/web/20250613165244/https://www.migjimenez.com/en/ammo-paints/13003-ammo-collections-cobra-motor-amig-7563.html
+      type: Technical
+      paints:
+        AMIG2260: {name: Acrylic Thinner}
+        AMIG2262: {name: Hardener for 2K Lacquer}
+        AMIG2263: {name: 'Cleaner & Thinner for 2K Clear Lacquer'}
+    - set: Cobra Motor
+      url: https://web.archive.org/web/20250613165244/https://www.migjimenez.com/en/ammo-paints/13003-ammo-collections-cobra-motor-amig-7563.html
+      type: Varnish
+      paints:
+        AMIG2261: {name: Clear Lacquer 2K, finish: Gloss}
     - set: ATOM
+      url: https://web.archive.org/web/20261015102606/https://www.migjimenez.com/en/661-atom-auxiliary-products
+      type: Technical
+      paints:
+        ATOM-20501: {name: Thinner and Cleaner with Retarder}
+        ATOM-20502: {name: Chipping Effect}
+    - set: Auxiliary Products
+      url: https://web.archive.org/web/20261013222958/https://www.migjimenez.com/en/320-varnishes
+      type: Varnish
+      paints:
+        AMIG2071: {name: Hard Rock, volumeMl: 20, finish: Gloss}
+    - set: Ionic Smart Inks
+      url: https://web.archive.org/web/20261014201953/https://www.migjimenez.com/en/798-ionic-smart-inks
+      paints:
+        IONIC-0382: {name: White Ink}
+        IONIC-0383: {name: Black Ink}
+        IONIC-0384: {name: Magenta Ink}
+        IONIC-0385: {name: Blue Ink}
+        IONIC-0386: {name: Yellow Ink}
+        IONIC-0387: {name: Red Ink}
+        IONIC-0388: {name: Brown Ink}
+        IONIC-0389: {name: Flesh Tone Ink}
+        IONIC-0390: {name: Violet Ink}
+        IONIC-0391: {name: Green Ink}
+        IONIC-0392: {name: Orange Ink}
+        IONIC-0393: {name: Purple Ink}
+    - set: Ionic Smart Inks
+      url: https://web.archive.org/web/20250613163723/https://www.migjimenez.com/en/ammo-paints/12866-ionic-nmm-gold-arnau-lazaro-set-prueba-ionic-0450.html
+      paints:
+        IONIC-0380: {name: Mahogany Ink, volumeMl: 17}
+        IONIC-0381: {name: Maple Ink, volumeMl: 17}
+    - set: Ionic Smart Colors
+      url: https://web.archive.org/web/20250613172209/https://www.migjimenez.com/en/ammo-paints/12873-ionic-intergalactic-paint-neko-galaxy-set-ionic-0451.html
+      soldSeparately: false
+      paints:
+        IONIC-0270: {name: Big Bang Pink}
+    - set: Ionic Drybrush
+      url: https://web.archive.org/web/20260426175714/https://www.migjimenez.com/en/729-ionic-smart-colors
+      paints:
+        IONIC-1395: {name: Pure White}
+        IONIC-1396: {name: Pale Grey}
+        IONIC-1397: {name: Light Green}
+        IONIC-1398: {name: Fresh Rust}
+        IONIC-1399: {name: Sky Blue}
+        IONIC-1400: {name: Pale Sand}
+        IONIC-1401: {name: Brown Oxide}
+        IONIC-1402: {name: Groundwork}
+        IONIC-1403: {name: Light Silver, metallic: true}
+        IONIC-1404: {name: Gun Metal, metallic: true}
+        IONIC-1405: {name: Pale Flesh}
+        IONIC-1406: {name: Shimmering Gold, metallic: true}
+        IONIC-1407: {name: Copper, metallic: true}
+        IONIC-1408: {name: Sapphire Blue}
+        IONIC-1409: {name: Bright Turquoise}
+        IONIC-1410: {name: True Green}
+        IONIC-1411: {name: Rosy Flesh}
+        IONIC-1412: {name: Vivid Orange}
+        IONIC-1413: {name: Vivid Yellow}
+        IONIC-1414: {name: Cold Yellow}
+        IONIC-1415: {name: Intense Pink}
+        IONIC-1416: {name: Red}
+        IONIC-1417: {name: Magenta}
+        IONIC-1418: {name: Lilac}
+        IONIC-1419: {name: Bleached Bone}
+        IONIC-1420: {name: Bright Green}
+        IONIC-1421: {name: Leather Brown}
+    - set: Ionic Auxiliary Products
+      url: https://web.archive.org/web/20250713180837/https://www.migjimenez.com/en/675-ionic-auxiliary-products
+      paints:
+        IONIC-0300: {name: Thinner}
+        IONIC-0301: {name: Cleaner}
+        IONIC-0302: {name: Thinner with Retarder}
+    - set: ATOM
+      url: https://www.promodelism.ro/wp-content/uploads/2024/10/ATOM-conversion-chart.pdf
       volumeMl: 20
       container: dropper
       paints:

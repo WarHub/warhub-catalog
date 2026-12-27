@@ -2104,6 +2104,93 @@ ammo-mig:
       pages: [0, 1, 2]
       set: ATOM
       sample: { dx: 182, dy: -1.2, width: 56, height: 11, inset: 0 }
+    # AMMO's catalogue of 2023, in the copy of data/paints/lists/ammo-mig.yaml: the bars of the chart of figure colours.
+    # F-501 is bare paper. The chart has no paint above F-553.
+    - id: catalogue-2023-figures-left
+      type: grid-image
+      url: &catalogue-2023 https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+      page: 41
+      set: Acrylic Colors for Figures
+      grid: {originX: 36.5, originY: 505.4, cellWidth: 253.9, cellHeight: 11.58, cols: 1, rows: 25}
+      codes: {prefix: F-, start: 502, pad: 3, maxCount: 25}
+      sample: &bar {x0: 0.8, y0: 0.25, x1: 0.96, y1: 0.75}
+    - id: catalogue-2023-figures-right
+      type: grid-image
+      url: *catalogue-2023
+      page: 41
+      set: Acrylic Colors for Figures
+      grid: {originX: 303.8, originY: 482.4, cellWidth: 253.9, cellHeight: 11.66, cols: 1, rows: 27}
+      codes: {prefix: F-, start: 527, pad: 3, maxCount: 27}
+      sample: *bar
+    # A disc for each spray. Left out: the two metals and the two varnishes.
+    - id: catalogue-2023-titans-hobby
+      type: grid-image
+      url: *catalogue-2023
+      page: 22
+      set: Titans Hobby
+      grid: {cellWidth: 43.2, cellHeight: 72}
+      sample: {x0: 0.32, y0: 0.16, x1: 0.68, y1: 0.37}
+      places: {
+        TTH100: {x: 93.6, y: 686.4}, TTH101: {x: 136.8, y: 686.4}, TTH102: {x: 183.4, y: 686.4},
+        TTH103: {x: 229.9, y: 686.4}, TTH104: {x: 277.4, y: 686.4}, TTH105: {x: 325, y: 686.4},
+        TTH106: {x: 373.4, y: 686.4}, TTH107: {x: 423.4, y: 686.4}, TTH108: {x: 474.2, y: 686.4},
+        TTH111: {x: 136.8, y: 741.1}, TTH112: {x: 183.4, y: 741.1}, TTH113: {x: 229.9, y: 741.1},
+        TTH115: {x: 325, y: 741.1}, TTH116: {x: 373.4, y: 741.1}, TTH118: {x: 470.4, y: 741.1}
+      }
+    # Beside each oil colour a triangle of it, drawn even but for its edges. Those of the streaking brushers, drawn alike,
+    # differ from the plain chips of the leaflet below by 12 at most. Left out: the white, and the metals, which shade.
+    - id: catalogue-2023-oilbrushers-1
+      type: grid-image
+      url: *catalogue-2023
+      page: 62
+      set: Oilbrushers
+      grid: {cellWidth: 139.2, cellHeight: 100.8}
+      sample: &triangle {x0: 0.838, y0: 0.814, x1: 0.886, y1: 0.881}
+      places: {
+        AMIG3500: {x: 24, y: 79.6}, AMIG3502: {x: 418.1, y: 79.6}, AMIG3503: {x: 24, y: 184.6},
+        AMIG3504: {x: 218.9, y: 184.6}, AMIG3505: {x: 418.1, y: 184.6}, AMIG3506: {x: 24, y: 289.6},
+        AMIG3507: {x: 218.9, y: 289.6}, AMIG3508: {x: 418.1, y: 289.6}, AMIG3509: {x: 24, y: 394.6},
+        AMIG3510: {x: 218.9, y: 394.6}, AMIG3511: {x: 418.1, y: 394.6}, AMIG3512: {x: 24, y: 501.6},
+        AMIG3513: {x: 218.9, y: 501.6}, AMIG3514: {x: 418.1, y: 501.6}, AMIG3515: {x: 24, y: 605.6},
+        AMIG3516: {x: 218.9, y: 605.6}, AMIG3517: {x: 418.1, y: 605.6}, AMIG3518: {x: 24, y: 710.6},
+        AMIG3519: {x: 218.9, y: 710.6}, AMIG3520: {x: 418.1, y: 710.6}
+      }
+    - id: catalogue-2023-oilbrushers-2
+      type: grid-image
+      url: *catalogue-2023
+      page: 63
+      set: Oilbrushers
+      grid: {cellWidth: 139.2, cellHeight: 100.8}
+      sample: *triangle
+      places: {
+        AMIG3521: {x: 55.2, y: 81.6}, AMIG3522: {x: 219.8, y: 81.6}, AMIG3523: {x: 413.8, y: 81.6},
+        AMIG3524: {x: 55.2, y: 184.6}, AMIG3525: {x: 219.8, y: 184.6}, AMIG3526: {x: 413.8, y: 184.6},
+        AMIG3527: {x: 55.2, y: 289.6}, AMIG3528: {x: 219.8, y: 289.6}, AMIG3529: {x: 413.8, y: 289.6},
+        AMIG3530: {x: 55.2, y: 394.6}, AMIG3531: {x: 219.8, y: 394.6}, AMIG3532: {x: 413.8, y: 394.6},
+        AMIG3533: {x: 55.2, y: 501.6}, AMIG3534: {x: 219.8, y: 501.6}
+      }
+    # The leaflet of weathering products has a plain chip for each streaking brusher. The chips of its pigments,
+    # washes and filters run from thick to thin.
+    - id: leaflet-weathering-streakingbrushers
+      url: https://web.archive.org/web/20211015143248id_/https://www.migjimenez.com/img/cms/PDF/AMMO-Leaflet_Weathering.pdf
+      codePattern: 'AMIG125[0-9]'
+      pages: [1]
+      set: Streakingbrushers
+      sample: {dx: 78, dy: 0, width: 12, height: 8, inset: 0.1}
+    # AMMO's catalogue of the railway colours has a disc beside each bottle, a little darker at the lower right. Left out: the
+    # white, the aluminium and the varnishes. Its older guide shows the disc of R-0026 for R-0023 too.
+    - id: rail-center-2023
+      url: &rail-center https://web.archive.org/web/20240718225045id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Rail-Center_compressed.pdf
+      codePattern: 'AMMO\.(?<code>R-00(?:0[24-79]|[123][0-9]|4[01]))'
+      pages: [6, 7]
+      set: Rail Center
+      sample: {dx: 1, dy: 76, width: 12, height: 10, inset: 0}
+    - id: rail-center-2023-first
+      url: *rail-center
+      codePattern: 'AMMO\.(?<code>R-0001)'
+      pages: [5]
+      set: Rail Center
+      sample: {dx: 12, dy: 113, width: 12, height: 10, inset: 0}
 reaper:
   # Reaper's old site showed each paint as a square in its colour with the name on it. The Internet Archive has the
   # squares of whole lines; of the colours withdrawn before 2011 it has only the chart of February 2009, where
