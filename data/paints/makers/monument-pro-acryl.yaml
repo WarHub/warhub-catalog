@@ -14,11 +14,13 @@ ranges:
   Monument Pro Acrylic Primer: {type: Primer, role: primer, volumeMl: 22, container: dropper}
   Pro Acryl Spray: {type: Spray, role: primer, volumeMl: 22, container: dropper}
   Pro Acryl Mediums: {type: Technical, role: medium, volumeMl: 22, container: dropper}
+  Pro Acryl Basing Textures: {type: Technical, role: texture, volumeMl: 120, container: tube}
   Pro Acryl Weathering Pigments: {type: Technical, role: pigment, volumeMl: 22, container: dropper}
   Monument Pro Acrylic Wash: {type: Wash, volumeMl: 22, container: dropper}
 harvest:
   ranges:
   - {set: Monument Pro Acrylic Primer, shelves: [Primers]}
+  - {set: Pro Acryl Basing Textures, shelves: [Basing Textures]}
   - {set: Pro Acryl Mediums, shelves: [Paint Mediums]}
   - {set: Pro Acryl Spray, shelves: [Spray Paints], container: spray}
   - {set: Pro Acryl 1-Step, codes: 'MPA-5.*'}
@@ -26,3 +28,12 @@ harvest:
   - {set: Monument Pro Signature Series, codes: 'MPA-S.*'}
   - {set: Pro Acryl Expert Acrylics, codes: 'MEA-.*', container: tube}
   - {set: Pro Acryl Weathering Pigments, codes: 'MWP-.*', container: bottle}
+  paints: # their titles end in how coarse they are, in capitals, and in the size
+    MPA-T01: {name: Grey Earth Fine, set: Pro Acryl Basing Textures}
+    MPA-T02: {name: Grey Earth Coarse, set: Pro Acryl Basing Textures}
+    MPA-T03: {name: Red Earth Fine, set: Pro Acryl Basing Textures}
+    MPA-T04: {name: Golden Earth Fine, set: Pro Acryl Basing Textures}
+    MPA-T05: {name: Concrete Extra Fine, set: Pro Acryl Basing Textures}
+    MPA-T06: {name: Snow Ultra Fine, set: Pro Acryl Basing Textures}
+    MPA-T07: {name: Brown Earth Fine, set: Pro Acryl Basing Textures}
+    MPA-T08: {name: Brown Earth Coarse, set: Pro Acryl Basing Textures}

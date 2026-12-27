@@ -11,13 +11,14 @@ scope:
   # monumenthobbies.com is multi-vendor (Mesko Pinsel, Printify merch, ...): only Monument's own
   # products are in scope for the paint harvest. Tri Art is the firm that fills two of its ranges, and
   # the shop names it as the vendor of those (22 Expert Acrylics and 9 weathering pigments, all titled
-  # and labelled as Monument's, 2026-12-23). It sells nothing else of Tri Art's.
-  vendors: [Monument Hobbies, Tri Art]
+  # and labelled as Monument's, 2026-12-23). It sells nothing else of Tri Art's. Legendary Play is named the same way
+  # for the 8 Pro Acryl Basing Textures, and for nothing else (2026-12-27).
+  vendors: [Monument Hobbies, Tri Art, Legendary Play]
   manufacturer: Monument Hobbies
   # Live probe 2026-07-23: 333 products; paint-relevant types below (179 Paint Singles,
   # 21 Paint Sets, 5 Paint Mediums, 10 Primers, 4 Spray Paints). Sets kept as evidence
   # (set EANs are real retail EANs); they are told from the single pots below.
-  includeTypes: [Paint Singles, Paint Sets, Paint Mediums, Primers, Spray Paints]
+  includeTypes: [Paint Singles, Paint Sets, Paint Mediums, Primers, Spray Paints, Basing Textures]
   # The pigments and one paint set have no product type; nor have 27 busts, cards and patches.
   includeTags: [weathering pigments, Paint Sets]
   sizes: true

@@ -2,6 +2,10 @@
 # sells no single bottle of them, and its pages name none in words. Which paints a box holds is in
 # data/catalog/overrides.yaml.
 #
+# The primers, cans and pastes at the end were single products of its former shop, which the Internet Archive holds. The
+# shop of 2026 has none of them. The codes of the bottled primers were SCPR-004 and so on there: they stand here as
+# PR-004, like PR-001 to PR-003, which the catalog had before. No page says how much a paste's pot holds.
+#
 # Read by `warhub paints`. No colour is here. The maker paints each Prism Effect over white and over black, and the
 # two differ as two paints do. The bottles of Mystic Colors are drawn: that of Leo Gold is green.
 #
@@ -11,6 +15,9 @@ scale75:
   lists:
     - title: The pictures of the boxes in the maker's shop, one bottle a paint
       url: https://scale75.com/products/boreal-lightscool-colors
+      read: '2026-12-27'
+    - title: The pages of its former shop for primers, cans and pastes, 2017 to 2024
+      url: https://web.archive.org/web/20230608163201/https://scale75.com/en/weathering-scale-lands/894-summer-ground.html
       read: '2026-12-27'
   ranges:
     - set: Prism Effect
@@ -51,3 +58,60 @@ scale75:
       soldSeparately: false
       paints:
         - {name: Leo Gold}
+    - set: Primers
+      url: https://web.archive.org/web/20210513162308/https://scale75.com/en/primers/1037-ice-charm.html
+      status: suspected-discontinued
+      paints:
+        PR-004: {name: Ice Charm}
+        PR-005: {name: Bone Charm}
+        PR-006: {name: Holy Charm}
+        PR-007: {name: Surface Primer Sand}
+        PR-008: {name: Surface Primer Olive}
+        PR-009: {name: Surface Primer Hull Red}
+    # Of each colour the smallest can. The page of the white one names the small black one and its code too.
+    - set: Spray Primers
+      url: https://web.archive.org/web/20230923151428/https://scale75.com/en/accessories/216-primer-spray-white-150-ml.html
+      status: suspected-discontinued
+      paints:
+        SSPS-001: {name: Primer Spray White}
+        SSPS-002: {name: Primer Spray Black}
+        SSPS-004: {name: Spray Primer Ice Charm}
+        SSPS-005: {name: Spray Primer Bone Charm}
+        SSPS-006: {name: Spray Primer Holy Charm}
+    # Only the address of its page is left, among the other cans of this one.
+    - set: Spray Primers
+      url: https://web.archive.org/web/20231201001529/https://scale75.com/en/accessories/214-primer-spray-black-400-ml.html
+      status: suspected-discontinued
+      volumeMl: 400
+      paints:
+        - {name: Primer Spray Grey}
+    - set: Acrylic Pastes
+      url: https://web.archive.org/web/20170127121816/http://scale75.com:80/en/pastes-primers-fixer-and-thinner/219-acrylic-paste-flat.html
+      status: suspected-discontinued
+      paints:
+        SAP-01: {name: Acrylic Paste Flat}
+        SAP-002: {name: Acrylic Paste Medium}
+        SAP-003: {name: Acrylic Paste Rough}
+    - set: Acrylic Pastes
+      url: https://web.archive.org/web/20230923144559/https://scale75.com/en/weathering-scale-lands/892-spring-soil.html
+      status: suspected-discontinued
+      paints:
+        SAP-004: {name: Spring Soil}
+        SAP-005: {name: Dry Soil}
+        SAP-006: {name: Summer Ground}
+        SAP-007: {name: Autumn Ground}
+        SAP-008: {name: Soiled Snow}
+        SAP-009: {name: Winter Ground}
+    - set: Acrylic Pastes
+      url: https://web.archive.org/web/20240724163453/https://scale75.com/en/weathering-scale/1388-asphalt.html
+      status: suspected-discontinued
+      paints:
+        SAP-010: {name: Asphalt}
+        SAP-012: {name: Jungle Soil}
+        SAP-013: {name: Fresh Snow}
+    # "Acrylic-based product to simulate mud by adding pigments".
+    - set: Auxiliaries
+      url: https://web.archive.org/web/20230923135940/https://scale75.com/en/weathering-scale-lands/756-mud-effect.html
+      status: suspected-discontinued
+      paints:
+        SR-01P: {name: Mud Effect}
