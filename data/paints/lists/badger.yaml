@@ -31,6 +31,13 @@ badger:
     - title: Stynylrez, the 18 tones, a picture in the shop airbrushsale.com
       url: https://img1.wsimg.com/isteam/ip/2df281bb-ae94-4230-a68b-4aa3641eebd9/Stynylrez18ColorSwatchSquare.jpg
       read: '2026-12-27'
+    - title: Metalsmith, the instructions of 2018
+      url: https://web.archive.org/web/20181125164823id_/http://www.badgerairbrush.com:80/PDF/Metalsmith%20Instructions%20043018.pdf
+      pages: 1-3
+      read: '2026-12-27'
+    - title: Metalsmith, common metals, mixes and recipes, 2018
+      url: https://web.archive.org/web/20181125164828id_/http://www.badgerairbrush.com:80/PDF/MetalsmithMixesRecipes-%20NEWONES.pdf
+      read: '2026-12-27'
   finishes:
     Matte: [D6-197, 16-99, 16-119, 16-120, 16-601, 16-457, 16-458]
     Satin: [D6-198, 16-602]
@@ -615,3 +622,17 @@ badger:
       paints:
         RCA-347: {name: Finish Shield, barcode: '047459303474'}
         RCA-348: {name: Airbrush Cleaner, barcode: '047459303481'}
+    # Two papers of the maker name them, without a number, a size or a colour.
+    - set: Metalsmith
+      url: https://web.archive.org/web/20181125164823id_/http://www.badgerairbrush.com:80/PDF/Metalsmith%20Instructions%20043018.pdf
+      container: bottle
+      paints:
+        - {name: Metal-Look, metallic: true}
+        - {name: Gold Ore, type: Transparent} # "essentially translucent colors"
+        - {name: Bronze Copper Ore, type: Transparent}
+        - {name: Carbon Iron Ore, type: Transparent}
+        - {name: Blue Ore, type: Transparent}
+        - {name: Red Ore, type: Transparent}
+        - {name: New Aging Base}
+        - {name: Old Aging Base}
+        - {name: Ancient Aging Base}
