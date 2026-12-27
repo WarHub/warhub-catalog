@@ -1,0 +1,37 @@
+id: mfr-foundry
+kind: manufacturer
+# Read for its boxes: every row crosses into the product catalog, and the paints themselves come from
+# the brand's list. A triad's page sells its three pots singly too, without a number of their own.
+catalog: paints
+strategy: shopify-paints
+baseUrl: https://www.wargamesfoundry.com
+scope:
+  # /cart.js says "GBP" (2026-12-27).
+  currency: gbp
+  manufacturer: Wargames Foundry
+  # The rest of the shop is miniatures, books and brushes.
+  collections: [paint, paint-sets]
+  # The shelves also hold a lid, a book, and the whole range as one offer; those have no type or another.
+  includeTypes: [paint]
+  # No article has a barcode (products.json, 2026-12-27).
+  skipDetails: true
+politeness:
+  rps: 0.4
+codeFromTitle: '^(COL[0-9]{3}) - '
+titleAdds:
+  - '^COL[0-9]{3} - '
+  - '\s+\(includes basic brush set & free Kevin the Painter model\)'
+  - '\s+With Free Pirate Jester'
+contract:
+  # 137 on 2026-12-27: 119 triads and 18 sets.
+  minCount: 116
+  maxDropPct: 30
+  requiredFieldRates:
+    name: 1.0
+crossoverToProducts:
+  reason: A triad is three pots under one number, a set is twelve triads. Both are boxes, not paints.
+  category: paint-set
+  withoutCode: true
+  anyOf:
+    - nameMatches: '^COL[0-9]{3} - '
+    - nameMatches: '\b(Paint Set|Tryout Pack)\b'

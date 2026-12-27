@@ -832,6 +832,11 @@ manufacturers:
     # (Pro Acryl 1-Step 501) -> EAN-13 zero-padded prefix.
     gs1Prefixes: ['0655368']
     vendorNames: [Monument Hobbies]
+  - slug: foundry
+    name: Wargames Foundry
+    # Its triads of paint: the shop prints the number in the title (COL001 - Lemon). The pots are 1A, 1B, 1C.
+    codePattern: 'COL\d{3}'
+    vendorNames: [Wargames Foundry]
   - slug: turbo-dork
     name: Turbo Dork
     # The shop writes `_1` after the number for one piece, and `_3`, `_6` or `_R` for a pack sold to shops.
@@ -901,8 +906,9 @@ manufacturers:
     # 16 share one SC numbering), SDP 128 (Drop & Paint), SART 84 (Artist), SW 64 (Warfront),
     # SIN 48 (Instant), SFG 48 (Fantasy & Games), SCG 48 (Scalecolor Games), SFL 24 (Flow),
     # SFX 8 (FX Fluor), SFLOW 5 (Floww oils), SSE 2 (Prism effect sets). SZ75 (Zodiac minis)
-    # deliberately NOT matched -- not paint.
-    codePattern: '(SFLOW|SART|SCG|SDP|SFG|SFL|SFX|SIN|SSE|SC|SW)-?\d{2,3}'
+    # deliberately NOT matched -- not paint. SSAR, SSS, SBA and SPGPACK are sets, SPG the Soilworks
+    # pigments, SWE and SWA its washes and mediums (2026-12-27).
+    codePattern: '(SFLOW|SART|SSAR|SPGPACK|SCG|SDP|SFG|SFL|SFX|SIN|SSE|SSS|SBA|SPG|SWE|SWA|SC|SW)-?\d{2,3}'
     # No gs1Prefixes: the store publishes no barcodes at all (variant barcode null store-wide,
     # live-verified 2026-07-24) -- add one only once a real Scale75 EAN is observed somewhere.
     # Live store vendor string is 'SCALE75 - HOBBIES & GAMES' (all caps, 2026-07-24); matching

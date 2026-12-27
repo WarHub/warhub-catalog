@@ -16,11 +16,16 @@ ranges:
   Email Color - Matt: {type: Standard, volumeMl: 14, container: tin}
   Email Color - Silk: {type: Standard, volumeMl: 14, container: tin}
   Auxiliaries: {type: Technical}
+  Model Color: {type: Standard, volumeMl: 18, container: dropper, finish: Matte}
+  Weathering Set: {type: Technical, role: pigment, container: pot}
 names:
 - {role: varnish, name: '^(Clear Gloss|Clear Matt|Spray Color Metallic Finisher)$'}
 - {role: primer, range: Auxiliaries, name: '^(Aqua Color Basic|Basic Color)$'}
 - {role: cleaner, range: Auxiliaries, name: '^(Airbrush Clean|Aqua Color Clean|Painta Clean)$'}
 - {role: medium, range: Auxiliaries, name: '^(Aqua Color Mix|Color Mix|Color Stop|Decal Soft)$'}
+- {finish: Gloss, range: Model Color, name: '^(Lufthansa Old Blue|Lufthansa Blue New Livery|British Airways Blue)$'}
+- {finish: Satin, range: Model Color, name: '^White$'}
+- {type: Metallic, finish: Metallic, range: Model Color, name: '^Aluminium$'}
 harvest:
   isOnlySource: true
   ranges:
