@@ -5,6 +5,15 @@
 # A tile of Games Workshop's shop has a `hex` only where data/review/swatches/<brand>-gw-tiles-calibration.yaml
 # says that such tiles can be trusted, and where no other colour is known.
 ammo-mig:
+  AMMO Yellow|Oilbrushers|AMIG3502:
+    hex: '#FEC41F'
+    code: AMIG3502
+    method: grid-image
+    chart: catalogue-2023-oilbrushers-1
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 62
+    confidence: high
   Air Superiority Blue|ATOM|ATOM-20121:
     hex: '#9CCBDB'
     code: ATOM-20121
@@ -86,6 +95,24 @@ ammo-mig:
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 1
     confidence: medium
+  Basic Flesh|Oilbrushers|AMIG3520:
+    hex: '#F4CCAA'
+    code: AMIG3520
+    method: grid-image
+    chart: catalogue-2023-oilbrushers-1
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 62
+    confidence: high
+  Basic Skin Tone|Acrylic Colors for Figures|F-549:
+    hex: '#D8ACA0'
+    code: F-549
+    method: grid-image
+    chart: catalogue-2023-figures-right
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 41
+    confidence: high
   Basic Skin|ATOM|ATOM-20041:
     hex: '#FEC7B7'
     code: ATOM-20041
@@ -122,6 +149,24 @@ ammo-mig:
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 1
     confidence: high
+  Black|Oilbrushers|AMIG3500:
+    hex: '#0D0A0F'
+    code: AMIG3500
+    method: grid-image
+    chart: catalogue-2023-oilbrushers-1
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 62
+    confidence: high
+  Black|Titans Hobby|TTH100:
+    hex: '#05060A'
+    code: TTH100
+    method: grid-image
+    chart: catalogue-2023-titans-hobby
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 22
+    confidence: high
   Blood Red|ATOM|ATOM-20031:
     hex: '#D12B24'
     code: ATOM-20031
@@ -157,6 +202,42 @@ ammo-mig:
     source: https://www.promodelism.ro/wp-content/uploads/2024/10/ATOM-conversion-chart.pdf
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 1
+    confidence: high
+  Bluish Grey|Acrylic Colors for Figures|F-530:
+    hex: '#506166'
+    code: F-530
+    method: grid-image
+    chart: catalogue-2023-figures-right
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 41
+    confidence: high
+  Boiler Brown|Rail Center|R-0023:
+    hex: '#67382E'
+    code: R-0023
+    method: pdf-chart
+    chart: rail-center-2023
+    source: https://web.archive.org/web/20240718225045id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Rail-Center_compressed.pdf
+    sourceSha256: 871d84b7d6cd4aca5ae735c6c54767152e42b6cb128aa928ec4722a2d4e9e109
+    page: 6
+    confidence: high
+  Bone White|Titans Hobby|TTH116:
+    hex: '#E3D8AB'
+    code: TTH116
+    method: grid-image
+    chart: catalogue-2023-titans-hobby
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 22
+    confidence: high
+  Boxcar Brown|Rail Center|R-0031:
+    hex: '#A9362C'
+    code: R-0031
+    method: pdf-chart
+    chart: rail-center-2023
+    source: https://web.archive.org/web/20240718225045id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Rail-Center_compressed.pdf
+    sourceSha256: 871d84b7d6cd4aca5ae735c6c54767152e42b6cb128aa928ec4722a2d4e9e109
+    page: 7
     confidence: high
   Brass|ATOM|ATOM-20173:
     hex: '#C2A47E'
@@ -203,6 +284,33 @@ ammo-mig:
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 0
     confidence: medium
+  Bright Orange|Acrylic Colors for Figures|F-538:
+    hex: '#D39246'
+    code: F-538
+    method: grid-image
+    chart: catalogue-2023-figures-right
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 41
+    confidence: high
+  Bright Violet|Acrylic Colors for Figures|F-539:
+    hex: '#75658C'
+    code: F-539
+    method: grid-image
+    chart: catalogue-2023-figures-right
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 41
+    confidence: high
+  British Brown|Acrylic Colors for Figures|F-545:
+    hex: '#7D6939'
+    code: F-545
+    method: grid-image
+    chart: catalogue-2023-figures-right
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 41
+    confidence: high
   British Uniform|ATOM|ATOM-20049:
     hex: '#A27F09'
     code: ATOM-20049
@@ -211,6 +319,15 @@ ammo-mig:
     source: https://www.promodelism.ro/wp-content/uploads/2024/10/ATOM-conversion-chart.pdf
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 0
+    confidence: high
+  Brown Base FS 30108|Acrylic Colors for Figures|F-508:
+    hex: '#4F2A1B'
+    code: F-508
+    method: grid-image
+    chart: catalogue-2023-figures-left
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 41
     confidence: high
   Brown|ATOM|ATOM-20057:
     hex: '#673B29'
@@ -221,6 +338,33 @@ ammo-mig:
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 0
     confidence: medium
+  Buff|Oilbrushers|AMIG3517:
+    hex: '#CBB27D'
+    code: AMIG3517
+    method: grid-image
+    chart: catalogue-2023-oilbrushers-1
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 62
+    confidence: high
+  Buff|Rail Center|R-0028:
+    hex: '#B4B592'
+    code: R-0028
+    method: pdf-chart
+    chart: rail-center-2023
+    source: https://web.archive.org/web/20240718225045id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Rail-Center_compressed.pdf
+    sourceSha256: 871d84b7d6cd4aca5ae735c6c54767152e42b6cb128aa928ec4722a2d4e9e109
+    page: 7
+    confidence: high
+  Burnt Brown Red|Acrylic Colors for Figures|F-553:
+    hex: '#2A1919'
+    code: F-553
+    method: grid-image
+    chart: catalogue-2023-figures-right
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 41
+    confidence: high
   Burnt Brown|ATOM|ATOM-20056:
     hex: '#472A00'
     code: ATOM-20056
@@ -239,6 +383,24 @@ ammo-mig:
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 2
     confidence: medium
+  Burnt Sand|Acrylic Colors for Figures|F-551:
+    hex: '#7A5432'
+    code: F-551
+    method: grid-image
+    chart: catalogue-2023-figures-right
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 41
+    confidence: high
+  Caboose Red|Rail Center|R-0007:
+    hex: '#E24B51'
+    code: R-0007
+    method: pdf-chart
+    chart: rail-center-2023
+    source: https://web.archive.org/web/20240718225045id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Rail-Center_compressed.pdf
+    sourceSha256: 871d84b7d6cd4aca5ae735c6c54767152e42b6cb128aa928ec4722a2d4e9e109
+    page: 6
+    confidence: high
   Carmine|ATOM|ATOM-20032:
     hex: '#BE2718'
     code: ATOM-20032
@@ -275,6 +437,15 @@ ammo-mig:
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 0
     confidence: medium
+  Cold Dirty Grey|Streakingbrushers|AMIG1251:
+    hex: '#65665B'
+    code: AMIG1251
+    method: pdf-chart
+    chart: leaflet-weathering-streakingbrushers
+    source: https://web.archive.org/web/20211015143248id_/https://www.migjimenez.com/img/cms/PDF/AMMO-Leaflet_Weathering.pdf
+    sourceSha256: 4c89cbf14528ef350c7f2fb706fb08ec38023c6b4c1796bca28c43a254851ad0
+    page: 1
+    confidence: high
   Cold Gray|ATOM|ATOM-20123:
     hex: '#DDDDDD'
     code: ATOM-20123
@@ -284,6 +455,15 @@ ammo-mig:
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 2
     confidence: medium
+  Concrete|Rail Center|R-0026:
+    hex: '#8E9294'
+    code: R-0026
+    method: pdf-chart
+    chart: rail-center-2023
+    source: https://web.archive.org/web/20240718225045id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Rail-Center_compressed.pdf
+    sourceSha256: 871d84b7d6cd4aca5ae735c6c54767152e42b6cb128aa928ec4722a2d4e9e109
+    page: 6
+    confidence: high
   Copper|ATOM|ATOM-20170:
     hex: '#D76126'
     code: ATOM-20170
@@ -302,6 +482,15 @@ ammo-mig:
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 0
     confidence: medium
+  Cream|Rail Center|R-0040:
+    hex: '#ECE8C1'
+    code: R-0040
+    method: pdf-chart
+    chart: rail-center-2023
+    source: https://web.archive.org/web/20240718225045id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Rail-Center_compressed.pdf
+    sourceSha256: 871d84b7d6cd4aca5ae735c6c54767152e42b6cb128aa928ec4722a2d4e9e109
+    page: 7
+    confidence: high
   Cremeweiss RAL 9001|ATOM|ATOM-20002:
     hex: '#F6F1C5'
     code: ATOM-20002
@@ -320,6 +509,51 @@ ammo-mig:
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 1
     confidence: medium
+  Cyan|Acrylic Colors for Figures|F-526:
+    hex: '#1C8BBB'
+    code: F-526
+    method: grid-image
+    chart: catalogue-2023-figures-left
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 41
+    confidence: high
+  Dark Blue|Oilbrushers|AMIG3504:
+    hex: '#25418D'
+    code: AMIG3504
+    method: grid-image
+    chart: catalogue-2023-oilbrushers-1
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 62
+    confidence: high
+  Dark Blue|Rail Center|R-0020:
+    hex: '#344365'
+    code: R-0020
+    method: pdf-chart
+    chart: rail-center-2023
+    source: https://web.archive.org/web/20240718225045id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Rail-Center_compressed.pdf
+    sourceSha256: 871d84b7d6cd4aca5ae735c6c54767152e42b6cb128aa928ec4722a2d4e9e109
+    page: 6
+    confidence: high
+  Dark Brown|Acrylic Colors for Figures|F-533:
+    hex: '#2C1C1B'
+    code: F-533
+    method: grid-image
+    chart: catalogue-2023-figures-right
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 41
+    confidence: high
+  Dark Brown|Oilbrushers|AMIG3512:
+    hex: '#431016'
+    code: AMIG3512
+    method: grid-image
+    chart: catalogue-2023-oilbrushers-1
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 62
+    confidence: high
   Dark Ghost Gray|ATOM|ATOM-20133:
     hex: '#818685'
     code: ATOM-20133
@@ -338,6 +572,15 @@ ammo-mig:
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 1
     confidence: high
+  Dark Green|Oilbrushers|AMIG3507:
+    hex: '#243625'
+    code: AMIG3507
+    method: grid-image
+    chart: catalogue-2023-oilbrushers-1
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 62
+    confidence: high
   Dark Grey|ATOM|ATOM-20146:
     hex: '#696D77'
     code: ATOM-20146
@@ -347,6 +590,24 @@ ammo-mig:
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 2
     confidence: medium
+  Dark Grey|Rail Center|R-0005:
+    hex: '#2C2F3E'
+    code: R-0005
+    method: pdf-chart
+    chart: rail-center-2023
+    source: https://web.archive.org/web/20240718225045id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Rail-Center_compressed.pdf
+    sourceSha256: 871d84b7d6cd4aca5ae735c6c54767152e42b6cb128aa928ec4722a2d4e9e109
+    page: 6
+    confidence: high
+  Dark Mud|Oilbrushers|AMIG3508:
+    hex: '#724025'
+    code: AMIG3508
+    method: grid-image
+    chart: catalogue-2023-oilbrushers-1
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 62
+    confidence: high
   Dark Nude Pink|ATOM|ATOM-20037:
     hex: '#CA8F90'
     code: ATOM-20037
@@ -365,6 +626,15 @@ ammo-mig:
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 1
     confidence: medium
+  Dark Olive Green FS 34130|Acrylic Colors for Figures|F-503:
+    hex: '#4D5F46'
+    code: F-503
+    method: grid-image
+    chart: catalogue-2023-figures-left
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 41
+    confidence: high
   Dark Olive Green|ATOM|ATOM-20072:
     hex: '#6A6709'
     code: ATOM-20072
@@ -383,6 +653,15 @@ ammo-mig:
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 0
     confidence: medium
+  Dark Rust|Rail Center|R-0033:
+    hex: '#A2453F'
+    code: R-0033
+    method: pdf-chart
+    chart: rail-center-2023
+    source: https://web.archive.org/web/20240718225045id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Rail-Center_compressed.pdf
+    sourceSha256: 871d84b7d6cd4aca5ae735c6c54767152e42b6cb128aa928ec4722a2d4e9e109
+    page: 7
+    confidence: high
   Dark Wood|ATOM|ATOM-20050:
     hex: '#795E3C'
     code: ATOM-20050
@@ -391,6 +670,24 @@ ammo-mig:
     source: https://www.promodelism.ro/wp-content/uploads/2024/10/ATOM-conversion-chart.pdf
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 0
+    confidence: high
+  Deep Blue Livery|Rail Center|R-0038:
+    hex: '#10639B'
+    code: R-0038
+    method: pdf-chart
+    chart: rail-center-2023
+    source: https://web.archive.org/web/20240718225045id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Rail-Center_compressed.pdf
+    sourceSha256: 871d84b7d6cd4aca5ae735c6c54767152e42b6cb128aa928ec4722a2d4e9e109
+    page: 7
+    confidence: high
+  Deep Cobalt Blue|Acrylic Colors for Figures|F-520:
+    hex: '#6584BB'
+    code: F-520
+    method: grid-image
+    chart: catalogue-2023-figures-left
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 41
     confidence: high
   Deep Cyan|ATOM|ATOM-20109:
     hex: '#00A0E3'
@@ -410,6 +707,15 @@ ammo-mig:
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 1
     confidence: high
+  Deep Green|Rail Center|R-0014:
+    hex: '#3B6F56'
+    code: R-0014
+    method: pdf-chart
+    chart: rail-center-2023
+    source: https://web.archive.org/web/20240718225045id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Rail-Center_compressed.pdf
+    sourceSha256: 871d84b7d6cd4aca5ae735c6c54767152e42b6cb128aa928ec4722a2d4e9e109
+    page: 6
+    confidence: high
   Desert Sand|ATOM|ATOM-20007:
     hex: '#D6B77F'
     code: ATOM-20007
@@ -419,6 +725,15 @@ ammo-mig:
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 0
     confidence: medium
+  Desert Yellow|Titans Hobby|TTH111:
+    hex: '#8C702F'
+    code: TTH111
+    method: grid-image
+    chart: catalogue-2023-titans-hobby
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 22
+    confidence: high
   Duck Blue|ATOM|ATOM-20117:
     hex: '#007B9A'
     code: ATOM-20117
@@ -482,6 +797,15 @@ ammo-mig:
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 1
     confidence: medium
+  Dusty Earth|Oilbrushers|AMIG3523:
+    hex: '#AD967F'
+    code: AMIG3523
+    method: grid-image
+    chart: catalogue-2023-oilbrushers-2
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 63
+    confidence: high
   Dust|ATOM|ATOM-20143:
     hex: '#A59879'
     code: ATOM-20143
@@ -490,6 +814,15 @@ ammo-mig:
     source: https://www.promodelism.ro/wp-content/uploads/2024/10/ATOM-conversion-chart.pdf
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 2
+    confidence: high
+  Dust|Oilbrushers|AMIG3516:
+    hex: '#C39B66'
+    code: AMIG3516
+    method: grid-image
+    chart: catalogue-2023-oilbrushers-1
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 62
     confidence: high
   Earth Brown|ATOM|ATOM-20052:
     hex: '#A24C27'
@@ -500,6 +833,15 @@ ammo-mig:
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 0
     confidence: high
+  Earth Clay|Oilbrushers|AMIG3524:
+    hex: '#6B3421'
+    code: AMIG3524
+    method: grid-image
+    chart: catalogue-2023-oilbrushers-2
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 63
+    confidence: high
   Earth|ATOM|ATOM-20051:
     hex: '#8E613C'
     code: ATOM-20051
@@ -508,6 +850,33 @@ ammo-mig:
     source: https://www.promodelism.ro/wp-content/uploads/2024/10/ATOM-conversion-chart.pdf
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 0
+    confidence: high
+  Earth|Oilbrushers|AMIG3514:
+    hex: '#964E2D'
+    code: AMIG3514
+    method: grid-image
+    chart: catalogue-2023-oilbrushers-1
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 62
+    confidence: high
+  Emerald Green|Titans Hobby|TTH106:
+    hex: '#113E1D'
+    code: TTH106
+    method: grid-image
+    chart: catalogue-2023-titans-hobby
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 22
+    confidence: high
+  Engine Black|Rail Center|R-0002:
+    hex: '#0E0A11'
+    code: R-0002
+    method: pdf-chart
+    chart: rail-center-2023
+    source: https://web.archive.org/web/20240718225045id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Rail-Center_compressed.pdf
+    sourceSha256: 871d84b7d6cd4aca5ae735c6c54767152e42b6cb128aa928ec4722a2d4e9e109
+    page: 6
     confidence: high
   Faded Green|ATOM|ATOM-20085:
     hex: '#AECB85'
@@ -536,6 +905,42 @@ ammo-mig:
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 1
     confidence: high
+  Field Green|Oilbrushers|AMIG3506:
+    hex: '#3D4225'
+    code: AMIG3506
+    method: grid-image
+    chart: catalogue-2023-oilbrushers-1
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 62
+    confidence: high
+  Field Grey FS 34159|Acrylic Colors for Figures|F-512:
+    hex: '#556557'
+    code: F-512
+    method: grid-image
+    chart: catalogue-2023-figures-left
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 41
+    confidence: high
+  Field Grey Highlight FS 34414|Acrylic Colors for Figures|F-513:
+    hex: '#6C8770'
+    code: F-513
+    method: grid-image
+    chart: catalogue-2023-figures-left
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 41
+    confidence: high
+  Field Grey Shadow FS 34086|Acrylic Colors for Figures|F-514:
+    hex: '#3D493C'
+    code: F-514
+    method: grid-image
+    chart: catalogue-2023-figures-left
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 41
+    confidence: high
   Field Grey|ATOM|ATOM-20080:
     hex: '#617862'
     code: ATOM-20080
@@ -544,6 +949,15 @@ ammo-mig:
     source: https://www.promodelism.ro/wp-content/uploads/2024/10/ATOM-conversion-chart.pdf
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 1
+    confidence: high
+  Flesh Tone|Titans Hobby|TTH115:
+    hex: '#F4B0A0'
+    code: TTH115
+    method: grid-image
+    chart: catalogue-2023-titans-hobby
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 22
     confidence: high
   Forest Green|ATOM|ATOM-20093:
     hex: '#005B36'
@@ -554,6 +968,15 @@ ammo-mig:
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 1
     confidence: medium
+  Freight Red|Rail Center|R-0025:
+    hex: '#A2422C'
+    code: R-0025
+    method: pdf-chart
+    chart: rail-center-2023
+    source: https://web.archive.org/web/20240718225045id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Rail-Center_compressed.pdf
+    sourceSha256: 871d84b7d6cd4aca5ae735c6c54767152e42b6cb128aa928ec4722a2d4e9e109
+    page: 6
+    confidence: high
   French Blue|ATOM|ATOM-20105:
     hex: '#006B7A'
     code: ATOM-20105
@@ -671,6 +1094,15 @@ ammo-mig:
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 1
     confidence: high
+  Green Blue|Acrylic Colors for Figures|F-543:
+    hex: '#3E8EA0'
+    code: F-543
+    method: grid-image
+    chart: catalogue-2023-figures-right
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 41
+    confidence: high
   Green Grey|ATOM|ATOM-20100:
     hex: '#476A63'
     code: ATOM-20100
@@ -678,6 +1110,15 @@ ammo-mig:
     chart: atom-conversion-chart
     source: https://www.promodelism.ro/wp-content/uploads/2024/10/ATOM-conversion-chart.pdf
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
+    page: 1
+    confidence: high
+  Green-Grey Grime|Streakingbrushers|AMIG1256:
+    hex: '#2A3A2A'
+    code: AMIG1256
+    method: pdf-chart
+    chart: leaflet-weathering-streakingbrushers
+    source: https://web.archive.org/web/20211015143248id_/https://www.migjimenez.com/img/cms/PDF/AMMO-Leaflet_Weathering.pdf
+    sourceSha256: 4c89cbf14528ef350c7f2fb706fb08ec38023c6b4c1796bca28c43a254851ad0
     page: 1
     confidence: high
   Grey Brown|ATOM|ATOM-20149:
@@ -689,6 +1130,15 @@ ammo-mig:
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 2
     confidence: medium
+  Grey Light Brown|Acrylic Colors for Figures|F-521:
+    hex: '#888080'
+    code: F-521
+    method: grid-image
+    chart: catalogue-2023-figures-left
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 41
+    confidence: high
   Grey|ATOM|ATOM-20135:
     hex: '#8F9399'
     code: ATOM-20135
@@ -698,6 +1148,24 @@ ammo-mig:
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 2
     confidence: medium
+  Grime|Streakingbrushers|AMIG1253:
+    hex: '#6B2D18'
+    code: AMIG1253
+    method: pdf-chart
+    chart: leaflet-weathering-streakingbrushers
+    source: https://web.archive.org/web/20211015143248id_/https://www.migjimenez.com/img/cms/PDF/AMMO-Leaflet_Weathering.pdf
+    sourceSha256: 4c89cbf14528ef350c7f2fb706fb08ec38023c6b4c1796bca28c43a254851ad0
+    page: 1
+    confidence: high
+  Grimy Brown|Rail Center|R-0041:
+    hex: '#40231F'
+    code: R-0041
+    method: pdf-chart
+    chart: rail-center-2023
+    source: https://web.archive.org/web/20240718225045id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Rail-Center_compressed.pdf
+    sourceSha256: 871d84b7d6cd4aca5ae735c6c54767152e42b6cb128aa928ec4722a2d4e9e109
+    page: 7
+    confidence: high
   Gun Metal|ATOM|ATOM-20167:
     hex: '#858585'
     code: ATOM-20167
@@ -734,6 +1202,15 @@ ammo-mig:
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 1
     confidence: medium
+  Hopper Green|Rail Center|R-0013:
+    hex: '#5F6A61'
+    code: R-0013
+    method: pdf-chart
+    chart: rail-center-2023
+    source: https://web.archive.org/web/20240718225045id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Rail-Center_compressed.pdf
+    sourceSha256: 871d84b7d6cd4aca5ae735c6c54767152e42b6cb128aa928ec4722a2d4e9e109
+    page: 6
+    confidence: high
   IDF Sand Grey '73|ATOM|ATOM-20008:
     hex: '#C5B08C'
     code: ATOM-20008
@@ -806,6 +1283,24 @@ ammo-mig:
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 0
     confidence: medium
+  Imperial Yellow|Titans Hobby|TTH104:
+    hex: '#E5AE2E'
+    code: TTH104
+    method: grid-image
+    chart: catalogue-2023-titans-hobby
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 22
+    confidence: high
+  Industrial Grey|Rail Center|R-0004:
+    hex: '#73767C'
+    code: R-0004
+    method: pdf-chart
+    chart: rail-center-2023
+    source: https://web.archive.org/web/20240718225045id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Rail-Center_compressed.pdf
+    sourceSha256: 871d84b7d6cd4aca5ae735c6c54767152e42b6cb128aa928ec4722a2d4e9e109
+    page: 6
+    confidence: high
   Interior Light Green|ATOM|ATOM-20128:
     hex: '#8EAB92'
     code: ATOM-20128
@@ -824,6 +1319,15 @@ ammo-mig:
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 2
     confidence: medium
+  Italian Green Camo|Acrylic Colors for Figures|F-535:
+    hex: '#2B3E35'
+    code: F-535
+    method: grid-image
+    chart: catalogue-2023-figures-right
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 41
+    confidence: high
   Jade Green|ATOM|ATOM-20115:
     hex: '#00B9AD'
     code: ATOM-20115
@@ -833,6 +1337,15 @@ ammo-mig:
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 1
     confidence: medium
+  Jade Green|Rail Center|R-0018:
+    hex: '#00AC9A'
+    code: R-0018
+    method: pdf-chart
+    chart: rail-center-2023
+    source: https://web.archive.org/web/20240718225045id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Rail-Center_compressed.pdf
+    sourceSha256: 871d84b7d6cd4aca5ae735c6c54767152e42b6cb128aa928ec4722a2d4e9e109
+    page: 6
+    confidence: high
   Khaki Green|ATOM|ATOM-20025:
     hex: '#CAC677'
     code: ATOM-20025
@@ -869,6 +1382,24 @@ ammo-mig:
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 2
     confidence: medium
+  Light Brown|Acrylic Colors for Figures|F-531:
+    hex: '#80694A'
+    code: F-531
+    method: grid-image
+    chart: catalogue-2023-figures-right
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 41
+    confidence: high
+  Light Flesh|Oilbrushers|AMIG3519:
+    hex: '#F1D8C4'
+    code: AMIG3519
+    method: grid-image
+    chart: catalogue-2023-oilbrushers-1
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 62
+    confidence: high
   Light Ghost Gray|ATOM|ATOM-20129:
     hex: '#ABC4C6'
     code: ATOM-20129
@@ -896,6 +1427,24 @@ ammo-mig:
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 2
     confidence: medium
+  Light Green Livery|Rail Center|R-0015:
+    hex: '#497043'
+    code: R-0015
+    method: pdf-chart
+    chart: rail-center-2023
+    source: https://web.archive.org/web/20240718225045id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Rail-Center_compressed.pdf
+    sourceSha256: 871d84b7d6cd4aca5ae735c6c54767152e42b6cb128aa928ec4722a2d4e9e109
+    page: 6
+    confidence: high
+  Light Grey FS 35630|Acrylic Colors for Figures|F-516:
+    hex: '#C3C4C0'
+    code: F-516
+    method: grid-image
+    chart: catalogue-2023-figures-left
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 41
+    confidence: high
   Light Grey Green|ATOM|ATOM-20138:
     hex: '#6D9A9A'
     code: ATOM-20138
@@ -905,6 +1454,33 @@ ammo-mig:
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 2
     confidence: medium
+  Light Grey|Rail Center|R-0030:
+    hex: '#C4C4C4'
+    code: R-0030
+    method: pdf-chart
+    chart: rail-center-2023
+    source: https://web.archive.org/web/20240718225045id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Rail-Center_compressed.pdf
+    sourceSha256: 871d84b7d6cd4aca5ae735c6c54767152e42b6cb128aa928ec4722a2d4e9e109
+    page: 7
+    confidence: high
+  Light Grey|Titans Hobby|TTH102:
+    hex: '#95989A'
+    code: TTH102
+    method: grid-image
+    chart: catalogue-2023-titans-hobby
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 22
+    confidence: high
+  Light Olive|Rail Center|R-0016:
+    hex: '#658147'
+    code: R-0016
+    method: pdf-chart
+    chart: rail-center-2023
+    source: https://web.archive.org/web/20240718225045id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Rail-Center_compressed.pdf
+    sourceSha256: 871d84b7d6cd4aca5ae735c6c54767152e42b6cb128aa928ec4722a2d4e9e109
+    page: 6
+    confidence: high
   Light Pink Flesh|ATOM|ATOM-20040:
     hex: '#FFE3D9'
     code: ATOM-20040
@@ -932,6 +1508,24 @@ ammo-mig:
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 0
     confidence: medium
+  Light Sand FS 33727|Acrylic Colors for Figures|F-511:
+    hex: '#B69D8E'
+    code: F-511
+    method: grid-image
+    chart: catalogue-2023-figures-left
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 41
+    confidence: high
+  Light Skin Tone|Acrylic Colors for Figures|F-548:
+    hex: '#D9C0A7'
+    code: F-548
+    method: grid-image
+    chart: catalogue-2023-figures-right
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 41
+    confidence: high
   Light Skin|ATOM|ATOM-20042:
     hex: '#F3D2B6'
     code: ATOM-20042
@@ -941,6 +1535,15 @@ ammo-mig:
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 0
     confidence: medium
+  Light Sky Blue|Acrylic Colors for Figures|F-524:
+    hex: '#74BADA'
+    code: F-524
+    method: grid-image
+    chart: catalogue-2023-figures-left
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 41
+    confidence: high
   Lime Green|ATOM|ATOM-20089:
     hex: '#CCE31D'
     code: ATOM-20089
@@ -959,6 +1562,24 @@ ammo-mig:
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 0
     confidence: medium
+  Magenta|Acrylic Colors for Figures|F-540:
+    hex: '#A55283'
+    code: F-540
+    method: grid-image
+    chart: catalogue-2023-figures-right
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 41
+    confidence: high
+  Magic Purple|Titans Hobby|TTH107:
+    hex: '#6C51A0'
+    code: TTH107
+    method: grid-image
+    chart: catalogue-2023-titans-hobby
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 22
+    confidence: high
   Marine Blue|ATOM|ATOM-20103:
     hex: '#00385C'
     code: ATOM-20103
@@ -967,6 +1588,24 @@ ammo-mig:
     source: https://www.promodelism.ro/wp-content/uploads/2024/10/ATOM-conversion-chart.pdf
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 1
+    confidence: high
+  Marine Blue|Acrylic Colors for Figures|F-518:
+    hex: '#043655'
+    code: F-518
+    method: grid-image
+    chart: catalogue-2023-figures-left
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 41
+    confidence: high
+  Marine Blue|Oilbrushers|AMIG3527:
+    hex: '#2D4775'
+    code: AMIG3527
+    method: grid-image
+    chart: catalogue-2023-oilbrushers-2
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 63
     confidence: high
   Matt Black|ATOM|ATOM-20163:
     hex: '#131313'
@@ -977,6 +1616,15 @@ ammo-mig:
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 2
     confidence: medium
+  Matt Earth FS 34088|Acrylic Colors for Figures|F-507:
+    hex: '#453F36'
+    code: F-507
+    method: grid-image
+    chart: catalogue-2023-figures-left
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 41
+    confidence: high
   Mauve|ATOM|ATOM-20155:
     hex: '#958AB3'
     code: ATOM-20155
@@ -985,6 +1633,96 @@ ammo-mig:
     source: https://www.promodelism.ro/wp-content/uploads/2024/10/ATOM-conversion-chart.pdf
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 2
+    confidence: high
+  Mecha Dark Green|Oilbrushers|AMIG3531:
+    hex: '#063633'
+    code: AMIG3531
+    method: grid-image
+    chart: catalogue-2023-oilbrushers-2
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 63
+    confidence: high
+  Mecha Light Green|Oilbrushers|AMIG3529:
+    hex: '#26966B'
+    code: AMIG3529
+    method: grid-image
+    chart: catalogue-2023-oilbrushers-2
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 63
+    confidence: high
+  Medium Ash Grey|Rail Center|R-0032:
+    hex: '#56595F'
+    code: R-0032
+    method: pdf-chart
+    chart: rail-center-2023
+    source: https://web.archive.org/web/20240718225045id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Rail-Center_compressed.pdf
+    sourceSha256: 871d84b7d6cd4aca5ae735c6c54767152e42b6cb128aa928ec4722a2d4e9e109
+    page: 7
+    confidence: high
+  Medium Blue|Acrylic Colors for Figures|F-525:
+    hex: '#5278B1'
+    code: F-525
+    method: grid-image
+    chart: catalogue-2023-figures-left
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 41
+    confidence: high
+  Medium Blue|Rail Center|R-0021:
+    hex: '#1569A0'
+    code: R-0021
+    method: pdf-chart
+    chart: rail-center-2023
+    source: https://web.archive.org/web/20240718225045id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Rail-Center_compressed.pdf
+    sourceSha256: 871d84b7d6cd4aca5ae735c6c54767152e42b6cb128aa928ec4722a2d4e9e109
+    page: 6
+    confidence: high
+  Medium Brown|Streakingbrushers|AMIG1250:
+    hex: '#774539'
+    code: AMIG1250
+    method: pdf-chart
+    chart: leaflet-weathering-streakingbrushers
+    source: https://web.archive.org/web/20211015143248id_/https://www.migjimenez.com/img/cms/PDF/AMMO-Leaflet_Weathering.pdf
+    sourceSha256: 4c89cbf14528ef350c7f2fb706fb08ec38023c6b4c1796bca28c43a254851ad0
+    page: 1
+    confidence: high
+  Medium Green|Rail Center|R-0035:
+    hex: '#04633B'
+    code: R-0035
+    method: pdf-chart
+    chart: rail-center-2023
+    source: https://web.archive.org/web/20240718225045id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Rail-Center_compressed.pdf
+    sourceSha256: 871d84b7d6cd4aca5ae735c6c54767152e42b6cb128aa928ec4722a2d4e9e109
+    page: 7
+    confidence: high
+  Medium Grey|Oilbrushers|AMIG3509:
+    hex: '#A5A6A8'
+    code: AMIG3509
+    method: grid-image
+    chart: catalogue-2023-oilbrushers-1
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 62
+    confidence: high
+  Medium Russian Green FS 34092|Acrylic Colors for Figures|F-506:
+    hex: '#29483F'
+    code: F-506
+    method: grid-image
+    chart: catalogue-2023-figures-left
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 41
+    confidence: high
+  Medium Soil|Oilbrushers|AMIG3522:
+    hex: '#9A7B52'
+    code: AMIG3522
+    method: grid-image
+    chart: catalogue-2023-oilbrushers-2
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 63
     confidence: high
   Metallic Black|ATOM|ATOM-20168:
     hex: '#10100C'
@@ -1004,6 +1742,15 @@ ammo-mig:
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 2
     confidence: medium
+  Mid Grey FS 36357|Acrylic Colors for Figures|F-515:
+    hex: '#777D77'
+    code: F-515
+    method: grid-image
+    chart: catalogue-2023-figures-left
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 41
+    confidence: high
   Midgrey|ATOM|ATOM-20003:
     hex: '#B1ABA6'
     code: ATOM-20003
@@ -1012,6 +1759,15 @@ ammo-mig:
     source: https://www.promodelism.ro/wp-content/uploads/2024/10/ATOM-conversion-chart.pdf
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 0
+    confidence: high
+  Military Green|Titans Hobby|TTH108:
+    hex: '#38401A'
+    code: TTH108
+    method: grid-image
+    chart: catalogue-2023-titans-hobby
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 22
     confidence: high
   Mustard|ATOM|ATOM-20022:
     hex: '#ECB050'
@@ -1094,6 +1850,24 @@ ammo-mig:
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 2
     confidence: medium
+  Ocher Sand|Rail Center|R-0027:
+    hex: '#A9845A'
+    code: R-0027
+    method: pdf-chart
+    chart: rail-center-2023
+    source: https://web.archive.org/web/20240718225045id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Rail-Center_compressed.pdf
+    sourceSha256: 871d84b7d6cd4aca5ae735c6c54767152e42b6cb128aa928ec4722a2d4e9e109
+    page: 7
+    confidence: high
+  Ochre Brown|Acrylic Colors for Figures|F-546:
+    hex: '#8A8658'
+    code: F-546
+    method: grid-image
+    chart: catalogue-2023-figures-right
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 41
+    confidence: high
   Ochre|ATOM|ATOM-20014:
     hex: '#C5BB98'
     code: ATOM-20014
@@ -1103,6 +1877,15 @@ ammo-mig:
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 0
     confidence: medium
+  Ochre|Oilbrushers|AMIG3515:
+    hex: '#D7722B'
+    code: AMIG3515
+    method: grid-image
+    chart: catalogue-2023-oilbrushers-1
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 62
+    confidence: high
   Old Rust|ATOM|ATOM-20054:
     hex: '#8B5237'
     code: ATOM-20054
@@ -1121,6 +1904,24 @@ ammo-mig:
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 1
     confidence: medium
+  Olive Green|Acrylic Colors for Figures|F-534:
+    hex: '#4B5F45'
+    code: F-534
+    method: grid-image
+    chart: catalogue-2023-figures-right
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 41
+    confidence: high
+  Olive Green|Oilbrushers|AMIG3505:
+    hex: '#4C733D'
+    code: AMIG3505
+    method: grid-image
+    chart: catalogue-2023-oilbrushers-1
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 62
+    confidence: high
   Olivgrün (RLM 71)|ATOM|ATOM-20067:
     hex: '#374327'
     code: ATOM-20067
@@ -1157,6 +1958,15 @@ ammo-mig:
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 2
     confidence: high
+  Outlining Black|Acrylic Colors for Figures|F-502:
+    hex: '#231F20'
+    code: F-502
+    method: grid-image
+    chart: catalogue-2023-figures-left
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 41
+    confidence: high
   Pacific Green|ATOM|ATOM-20082:
     hex: '#96B963'
     code: ATOM-20082
@@ -1166,6 +1976,42 @@ ammo-mig:
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 1
     confidence: medium
+  Pacific Green|Acrylic Colors for Figures|F-544:
+    hex: '#8CA568'
+    code: F-544
+    method: grid-image
+    chart: catalogue-2023-figures-right
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 41
+    confidence: high
+  Pale Earth|Acrylic Colors for Figures|F-547:
+    hex: '#726044'
+    code: F-547
+    method: grid-image
+    chart: catalogue-2023-figures-right
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 41
+    confidence: high
+  Pale Gold Yellow|Acrylic Colors for Figures|F-517:
+    hex: '#D6C556'
+    code: F-517
+    method: grid-image
+    chart: catalogue-2023-figures-left
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 41
+    confidence: high
+  Pale Greenish Grey|Rail Center|R-0034:
+    hex: '#B7B598'
+    code: R-0034
+    method: pdf-chart
+    chart: rail-center-2023
+    source: https://web.archive.org/web/20240718225045id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Rail-Center_compressed.pdf
+    sourceSha256: 871d84b7d6cd4aca5ae735c6c54767152e42b6cb128aa928ec4722a2d4e9e109
+    page: 7
+    confidence: high
   Pale Grey (RLM 76)|ATOM|ATOM-20130:
     hex: '#AFCAC4'
     code: ATOM-20130
@@ -1175,6 +2021,33 @@ ammo-mig:
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 2
     confidence: medium
+  Pale Yellow Green FS 33481|Acrylic Colors for Figures|F-505:
+    hex: '#9F8C54'
+    code: F-505
+    method: grid-image
+    chart: catalogue-2023-figures-left
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 41
+    confidence: high
+  Panzergrau|Titans Hobby|TTH112:
+    hex: '#3B4044'
+    code: TTH112
+    method: grid-image
+    chart: catalogue-2023-titans-hobby
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 22
+    confidence: high
+  Passenger Wagon Green|Rail Center|R-0019:
+    hex: '#658F75'
+    code: R-0019
+    method: pdf-chart
+    chart: rail-center-2023
+    source: https://web.archive.org/web/20240718225045id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Rail-Center_compressed.pdf
+    sourceSha256: 871d84b7d6cd4aca5ae735c6c54767152e42b6cb128aa928ec4722a2d4e9e109
+    page: 6
+    confidence: high
   Phthalo Green|ATOM|ATOM-20094:
     hex: '#305943'
     code: ATOM-20094
@@ -1183,6 +2056,15 @@ ammo-mig:
     source: https://www.promodelism.ro/wp-content/uploads/2024/10/ATOM-conversion-chart.pdf
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 1
+    confidence: high
+  Phthalo Green|Acrylic Colors for Figures|F-542:
+    hex: '#324D3F'
+    code: F-542
+    method: grid-image
+    chart: catalogue-2023-figures-right
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 41
     confidence: high
   Pink Flesh|ATOM|ATOM-20039:
     hex: '#FFCBCC'
@@ -1211,6 +2093,42 @@ ammo-mig:
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 1
     confidence: medium
+  Pullman Green|Rail Center|R-0017:
+    hex: '#35422D'
+    code: R-0017
+    method: pdf-chart
+    chart: rail-center-2023
+    source: https://web.archive.org/web/20240718225045id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Rail-Center_compressed.pdf
+    sourceSha256: 871d84b7d6cd4aca5ae735c6c54767152e42b6cb128aa928ec4722a2d4e9e109
+    page: 6
+    confidence: high
+  Pure Green|Acrylic Colors for Figures|F-528:
+    hex: '#67B454'
+    code: F-528
+    method: grid-image
+    chart: catalogue-2023-figures-right
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 41
+    confidence: high
+  Pure Red|Acrylic Colors for Figures|F-527:
+    hex: '#EE2E2F'
+    code: F-527
+    method: grid-image
+    chart: catalogue-2023-figures-right
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 41
+    confidence: high
+  Pure Yellow|Acrylic Colors for Figures|F-529:
+    hex: '#F1BC2C'
+    code: F-529
+    method: grid-image
+    chart: catalogue-2023-figures-right
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 41
+    confidence: high
   Purple|ATOM|ATOM-20151:
     hex: '#B15FAD'
     code: ATOM-20151
@@ -1229,6 +2147,24 @@ ammo-mig:
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 2
     confidence: medium
+  Rail Brown|Rail Center|R-0001:
+    hex: '#6B5139'
+    code: R-0001
+    method: pdf-chart
+    chart: rail-center-2023-first
+    source: https://web.archive.org/web/20240718225045id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Rail-Center_compressed.pdf
+    sourceSha256: 871d84b7d6cd4aca5ae735c6c54767152e42b6cb128aa928ec4722a2d4e9e109
+    page: 5
+    confidence: high
+  Raptor Shuttle Turquoise|Oilbrushers|AMIG3533:
+    hex: '#0D2C3A'
+    code: AMIG3533
+    method: grid-image
+    chart: catalogue-2023-oilbrushers-2
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 63
+    confidence: high
   Red Brick|ATOM|ATOM-20053:
     hex: '#A04314'
     code: ATOM-20053
@@ -1237,6 +2173,60 @@ ammo-mig:
     source: https://www.promodelism.ro/wp-content/uploads/2024/10/ATOM-conversion-chart.pdf
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 0
+    confidence: high
+  Red Brown|Acrylic Colors for Figures|F-532:
+    hex: '#644236'
+    code: F-532
+    method: grid-image
+    chart: catalogue-2023-figures-right
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 41
+    confidence: high
+  Red Brown|Rail Center|R-0029:
+    hex: '#822923'
+    code: R-0029
+    method: pdf-chart
+    chart: rail-center-2023
+    source: https://web.archive.org/web/20240718225045id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Rail-Center_compressed.pdf
+    sourceSha256: 871d84b7d6cd4aca5ae735c6c54767152e42b6cb128aa928ec4722a2d4e9e109
+    page: 7
+    confidence: high
+  Red Brown|Streakingbrushers|AMIG1252:
+    hex: '#3B1B19'
+    code: AMIG1252
+    method: pdf-chart
+    chart: leaflet-weathering-streakingbrushers
+    source: https://web.archive.org/web/20211015143248id_/https://www.migjimenez.com/img/cms/PDF/AMMO-Leaflet_Weathering.pdf
+    sourceSha256: 4c89cbf14528ef350c7f2fb706fb08ec38023c6b4c1796bca28c43a254851ad0
+    page: 1
+    confidence: high
+  Red Leather|Acrylic Colors for Figures|F-552:
+    hex: '#633523'
+    code: F-552
+    method: grid-image
+    chart: catalogue-2023-figures-right
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 41
+    confidence: high
+  Red Primer|Oilbrushers|AMIG3511:
+    hex: '#C9473B'
+    code: AMIG3511
+    method: grid-image
+    chart: catalogue-2023-oilbrushers-1
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 62
+    confidence: high
+  Red Tile|Oilbrushers|AMIG3525:
+    hex: '#B54936'
+    code: AMIG3525
+    method: grid-image
+    chart: catalogue-2023-oilbrushers-2
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 63
     confidence: high
   Red|ATOM|ATOM-20029:
     hex: '#FF1F02'
@@ -1247,6 +2237,42 @@ ammo-mig:
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 0
     confidence: medium
+  Red|Oilbrushers|AMIG3503:
+    hex: '#D82328'
+    code: AMIG3503
+    method: grid-image
+    chart: catalogue-2023-oilbrushers-1
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 62
+    confidence: high
+  Red|Rail Center|R-0022:
+    hex: '#DC2531'
+    code: R-0022
+    method: pdf-chart
+    chart: rail-center-2023
+    source: https://web.archive.org/web/20240718225045id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Rail-Center_compressed.pdf
+    sourceSha256: 871d84b7d6cd4aca5ae735c6c54767152e42b6cb128aa928ec4722a2d4e9e109
+    page: 6
+    confidence: high
+  Reefer Orange|Rail Center|R-0010:
+    hex: '#F5863D'
+    code: R-0010
+    method: pdf-chart
+    chart: rail-center-2023
+    source: https://web.archive.org/web/20240718225045id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Rail-Center_compressed.pdf
+    sourceSha256: 871d84b7d6cd4aca5ae735c6c54767152e42b6cb128aa928ec4722a2d4e9e109
+    page: 6
+    confidence: high
+  Reefer Yellow|Rail Center|R-0011:
+    hex: '#E5C87C'
+    code: R-0011
+    method: pdf-chart
+    chart: rail-center-2023
+    source: https://web.archive.org/web/20240718225045id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Rail-Center_compressed.pdf
+    sourceSha256: 871d84b7d6cd4aca5ae735c6c54767152e42b6cb128aa928ec4722a2d4e9e109
+    page: 6
+    confidence: high
   Resedagrün (RAL 6011)|ATOM|ATOM-20081:
     hex: '#5E843C'
     code: ATOM-20081
@@ -1265,6 +2291,15 @@ ammo-mig:
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 0
     confidence: medium
+  Royal Red|Titans Hobby|TTH105:
+    hex: '#9B1B21'
+    code: TTH105
+    method: grid-image
+    chart: catalogue-2023-titans-hobby
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 22
+    confidence: high
   Rubber & Tires|ATOM|ATOM-20159:
     hex: '#4E3D46'
     code: ATOM-20159
@@ -1292,6 +2327,24 @@ ammo-mig:
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 1
     confidence: high
+  Rust Base|Titans Hobby|TTH113:
+    hex: '#4F0608'
+    code: TTH113
+    method: grid-image
+    chart: catalogue-2023-titans-hobby
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 22
+    confidence: high
+  Rust Ochre|Acrylic Colors for Figures|F-541:
+    hex: '#9A6B48'
+    code: F-541
+    method: grid-image
+    chart: catalogue-2023-figures-right
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 41
+    confidence: high
   Rust|ATOM|ATOM-20045:
     hex: '#DA5D2F'
     code: ATOM-20045
@@ -1301,6 +2354,33 @@ ammo-mig:
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 0
     confidence: medium
+  Rust|Oilbrushers|AMIG3510:
+    hex: '#912827'
+    code: AMIG3510
+    method: grid-image
+    chart: catalogue-2023-oilbrushers-1
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 62
+    confidence: high
+  Rust|Rail Center|R-0024:
+    hex: '#CB6843'
+    code: R-0024
+    method: pdf-chart
+    chart: rail-center-2023
+    source: https://web.archive.org/web/20240718225045id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Rail-Center_compressed.pdf
+    sourceSha256: 871d84b7d6cd4aca5ae735c6c54767152e42b6cb128aa928ec4722a2d4e9e109
+    page: 6
+    confidence: high
+  Rust|Streakingbrushers|AMIG1254:
+    hex: '#98382D'
+    code: AMIG1254
+    method: pdf-chart
+    chart: leaflet-weathering-streakingbrushers
+    source: https://web.archive.org/web/20211015143248id_/https://www.migjimenez.com/img/cms/PDF/AMMO-Leaflet_Weathering.pdf
+    sourceSha256: 4c89cbf14528ef350c7f2fb706fb08ec38023c6b4c1796bca28c43a254851ad0
+    page: 1
+    confidence: high
   Sand Grey|ATOM|ATOM-20011:
     hex: '#96854E'
     code: ATOM-20011
@@ -1337,6 +2417,15 @@ ammo-mig:
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 1
     confidence: medium
+  Sapphire Blue|Acrylic Colors for Figures|F-519:
+    hex: '#A9BEDF'
+    code: F-519
+    method: grid-image
+    chart: catalogue-2023-figures-left
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 41
+    confidence: high
   Satin Black|ATOM|ATOM-20162:
     hex: '#151515'
     code: ATOM-20162
@@ -1400,6 +2489,33 @@ ammo-mig:
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 2
     confidence: medium
+  Signal Green|Rail Center|R-0036:
+    hex: '#01974C'
+    code: R-0036
+    method: pdf-chart
+    chart: rail-center-2023
+    source: https://web.archive.org/web/20240718225045id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Rail-Center_compressed.pdf
+    sourceSha256: 871d84b7d6cd4aca5ae735c6c54767152e42b6cb128aa928ec4722a2d4e9e109
+    page: 7
+    confidence: high
+  Signal Red|Rail Center|R-0037:
+    hex: '#E02B2A'
+    code: R-0037
+    method: pdf-chart
+    chart: rail-center-2023
+    source: https://web.archive.org/web/20240718225045id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Rail-Center_compressed.pdf
+    sourceSha256: 871d84b7d6cd4aca5ae735c6c54767152e42b6cb128aa928ec4722a2d4e9e109
+    page: 7
+    confidence: high
+  Signal Yellow|Rail Center|R-0012:
+    hex: '#FCBC28'
+    code: R-0012
+    method: pdf-chart
+    chart: rail-center-2023
+    source: https://web.archive.org/web/20240718225045id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Rail-Center_compressed.pdf
+    sourceSha256: 871d84b7d6cd4aca5ae735c6c54767152e42b6cb128aa928ec4722a2d4e9e109
+    page: 6
+    confidence: high
   Silver|ATOM|ATOM-20164:
     hex: '#C4C6C6'
     code: ATOM-20164
@@ -1418,6 +2534,15 @@ ammo-mig:
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 1
     confidence: high
+  Sky Blue|Oilbrushers|AMIG3528:
+    hex: '#0C7BA1'
+    code: AMIG3528
+    method: grid-image
+    chart: catalogue-2023-oilbrushers-2
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 63
+    confidence: high
   Sky Green|ATOM|ATOM-20140:
     hex: '#AABEA6'
     code: ATOM-20140
@@ -1427,6 +2552,78 @@ ammo-mig:
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 2
     confidence: medium
+  Slate Grey|Acrylic Colors for Figures|F-522:
+    hex: '#4E5150'
+    code: F-522
+    method: grid-image
+    chart: catalogue-2023-figures-left
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 41
+    confidence: high
+  Sleeper Brown|Rail Center|R-0006:
+    hex: '#61473A'
+    code: R-0006
+    method: pdf-chart
+    chart: rail-center-2023
+    source: https://web.archive.org/web/20240718225045id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Rail-Center_compressed.pdf
+    sourceSha256: 871d84b7d6cd4aca5ae735c6c54767152e42b6cb128aa928ec4722a2d4e9e109
+    page: 6
+    confidence: high
+  Space Blue|Titans Hobby|TTH103:
+    hex: '#2B5980'
+    code: TTH103
+    method: grid-image
+    chart: catalogue-2023-titans-hobby
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 22
+    confidence: high
+  Space Purple|Oilbrushers|AMIG3526:
+    hex: '#412141'
+    code: AMIG3526
+    method: grid-image
+    chart: catalogue-2023-oilbrushers-2
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 63
+    confidence: high
+  Splinter Grey|Acrylic Colors for Figures|F-536:
+    hex: '#9E9B7F'
+    code: F-536
+    method: grid-image
+    chart: catalogue-2023-figures-right
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 41
+    confidence: high
+  Starship Bay Sludge|Oilbrushers|AMIG3532:
+    hex: '#261814'
+    code: AMIG3532
+    method: grid-image
+    chart: catalogue-2023-oilbrushers-2
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 63
+    confidence: high
+  Starship Filth|Oilbrushers|AMIG3513:
+    hex: '#3C3A32'
+    code: AMIG3513
+    method: grid-image
+    chart: catalogue-2023-oilbrushers-1
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 62
+    confidence: high
+  Starship Grime|Streakingbrushers|AMIG1259:
+    hex: '#434F44'
+    code: AMIG1259
+    method: pdf-chart
+    chart: leaflet-weathering-streakingbrushers
+    source: https://web.archive.org/web/20211015143248id_/https://www.migjimenez.com/img/cms/PDF/AMMO-Leaflet_Weathering.pdf
+    sourceSha256: 4c89cbf14528ef350c7f2fb706fb08ec38023c6b4c1796bca28c43a254851ad0
+    page: 1
+    confidence: high
   Steel|ATOM|ATOM-20166:
     hex: '#C3C3C3'
     code: ATOM-20166
@@ -1445,6 +2642,42 @@ ammo-mig:
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 2
     confidence: medium
+  Streaking Dust|Streakingbrushers|AMIG1258:
+    hex: '#D8CAB0'
+    code: AMIG1258
+    method: pdf-chart
+    chart: leaflet-weathering-streakingbrushers
+    source: https://web.archive.org/web/20211015143248id_/https://www.migjimenez.com/img/cms/PDF/AMMO-Leaflet_Weathering.pdf
+    sourceSha256: 4c89cbf14528ef350c7f2fb706fb08ec38023c6b4c1796bca28c43a254851ad0
+    page: 1
+    confidence: high
+  Summer Soil|Oilbrushers|AMIG3534:
+    hex: '#A9803E'
+    code: AMIG3534
+    method: grid-image
+    chart: catalogue-2023-oilbrushers-2
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 63
+    confidence: high
+  Sunny Flesh|Oilbrushers|AMIG3518:
+    hex: '#F1CC8C'
+    code: AMIG3518
+    method: grid-image
+    chart: catalogue-2023-oilbrushers-1
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 62
+    confidence: high
+  Sunny Skintone|Acrylic Colors for Figures|F-537:
+    hex: '#9C8D64'
+    code: F-537
+    method: grid-image
+    chart: catalogue-2023-figures-right
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 41
+    confidence: high
   Sunny Yellow|ATOM|ATOM-20019:
     hex: '#FFDE00'
     code: ATOM-20019
@@ -1471,6 +2704,15 @@ ammo-mig:
     source: https://www.promodelism.ro/wp-content/uploads/2024/10/ATOM-conversion-chart.pdf
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 1
+    confidence: high
+  Tuscan|Rail Center|R-0009:
+    hex: '#754144'
+    code: R-0009
+    method: pdf-chart
+    chart: rail-center-2023
+    source: https://web.archive.org/web/20240718225045id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Rail-Center_compressed.pdf
+    sourceSha256: 871d84b7d6cd4aca5ae735c6c54767152e42b6cb128aa928ec4722a2d4e9e109
+    page: 6
     confidence: high
   US Desert Tan|ATOM|ATOM-20009:
     hex: '#D8B28C'
@@ -1499,6 +2741,33 @@ ammo-mig:
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 1
     confidence: high
+  Uniform Blue|Acrylic Colors for Figures|F-523:
+    hex: '#29659C'
+    code: F-523
+    method: grid-image
+    chart: catalogue-2023-figures-left
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 41
+    confidence: high
+  Uniform Green Base FS 34128|Acrylic Colors for Figures|F-509:
+    hex: '#1A4E35'
+    code: F-509
+    method: grid-image
+    chart: catalogue-2023-figures-left
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 41
+    confidence: high
+  Uniform Sand Yellow FS 32555|Acrylic Colors for Figures|F-510:
+    hex: '#BA8663'
+    code: F-510
+    method: grid-image
+    chart: catalogue-2023-figures-left
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 41
+    confidence: high
   Vintage Pink|ATOM|ATOM-20036:
     hex: '#CC606A'
     code: ATOM-20036
@@ -1516,6 +2785,33 @@ ammo-mig:
     source: https://www.promodelism.ro/wp-content/uploads/2024/10/ATOM-conversion-chart.pdf
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 2
+    confidence: high
+  Wagon Grey|Rail Center|R-0039:
+    hex: '#9BA4A0'
+    code: R-0039
+    method: pdf-chart
+    chart: rail-center-2023
+    source: https://web.archive.org/web/20240718225045id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Rail-Center_compressed.pdf
+    sourceSha256: 871d84b7d6cd4aca5ae735c6c54767152e42b6cb128aa928ec4722a2d4e9e109
+    page: 7
+    confidence: high
+  Warm Dirty Grey|Streakingbrushers|AMIG1257:
+    hex: '#3F5053'
+    code: AMIG1257
+    method: pdf-chart
+    chart: leaflet-weathering-streakingbrushers
+    source: https://web.archive.org/web/20211015143248id_/https://www.migjimenez.com/img/cms/PDF/AMMO-Leaflet_Weathering.pdf
+    sourceSha256: 4c89cbf14528ef350c7f2fb706fb08ec38023c6b4c1796bca28c43a254851ad0
+    page: 1
+    confidence: high
+  Warm Skin Tone|Acrylic Colors for Figures|F-550:
+    hex: '#AF846F'
+    code: F-550
+    method: grid-image
+    chart: catalogue-2023-figures-right
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 41
     confidence: high
   Warm Skin|ATOM|ATOM-20043:
     hex: '#CC9A7D'
@@ -1544,6 +2840,42 @@ ammo-mig:
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 2
     confidence: medium
+  Weed Green|Oilbrushers|AMIG3530:
+    hex: '#2B884D'
+    code: AMIG3530
+    method: grid-image
+    chart: catalogue-2023-oilbrushers-2
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 63
+    confidence: high
+  White|Titans Hobby|TTH101:
+    hex: '#E9E9E1'
+    code: TTH101
+    method: grid-image
+    chart: catalogue-2023-titans-hobby
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 22
+    confidence: high
+  Winter Grime|Streakingbrushers|AMIG1255:
+    hex: '#394141'
+    code: AMIG1255
+    method: pdf-chart
+    chart: leaflet-weathering-streakingbrushers
+    source: https://web.archive.org/web/20211015143248id_/https://www.migjimenez.com/img/cms/PDF/AMMO-Leaflet_Weathering.pdf
+    sourceSha256: 4c89cbf14528ef350c7f2fb706fb08ec38023c6b4c1796bca28c43a254851ad0
+    page: 1
+    confidence: high
+  Wooden Deck|Titans Hobby|TTH118:
+    hex: '#6C6753'
+    code: TTH118
+    method: grid-image
+    chart: catalogue-2023-titans-hobby
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 22
+    confidence: high
   Wood|ATOM|ATOM-20004:
     hex: '#CCB494'
     code: ATOM-20004
@@ -1553,6 +2885,24 @@ ammo-mig:
     sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
     page: 0
     confidence: medium
+  Yellow Bone|Oilbrushers|AMIG3521:
+    hex: '#FDEECA'
+    code: AMIG3521
+    method: grid-image
+    chart: catalogue-2023-oilbrushers-2
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 63
+    confidence: high
+  Yellow Green FS 34259|Acrylic Colors for Figures|F-504:
+    hex: '#778037'
+    code: F-504
+    method: grid-image
+    chart: catalogue-2023-figures-left
+    source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
+    sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
+    page: 41
+    confidence: high
   Yellow Green|ATOM|ATOM-20073:
     hex: '#8D9225'
     code: ATOM-20073
