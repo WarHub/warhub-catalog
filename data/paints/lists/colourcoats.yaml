@@ -1,0 +1,45 @@
+# Tins that Colourcoats withdrew before the brand came to its present owner, from the product pages of the shop of Sovereign
+# Hobbies, which made the paint until then, as the Internet Archive has them. The shop itself is gone.
+#
+# Of the tins RN the pages say: "This product is discontinued, superseded by our in-house primary source research and new
+# 'NARNxx' Royal Navy model paint range." They are other colours under the same names of the Admiralty. Pages that already
+# carry the new number (RN24 is NARN44, RN27 is NARN45, ARUS05 is ARUS06, ACD08 is ACD09) name no paint of their own.
+#
+# Read by `warhub paints`. All other paints are read from the maker's shop (the source mfr-resolution-hobbies).
+colourcoats:
+  source: sovereign-hobbies
+  lists:
+    - title: Colourcoats RN06 and the other tins RN, October 2019
+      url: https://web.archive.org/web/20191022013935/https://www.sovereignhobbies.co.uk/products/rn06-ms3-medium-greensih-grey
+      read: '2026-12-27'
+    - title: Colourcoats ACS16, September 2020
+      url: https://web.archive.org/web/20200921182030/https://www.sovereignhobbies.co.uk/products/acs16-all-dark-brown
+      read: '2026-12-27'
+    - title: Colourcoats ARB11, November 2019
+      url: https://web.archive.org/web/20191115043311/https://www.sovereignhobbies.co.uk/products/arb11-light-stone-bs-381c-61
+      read: '2026-12-27'
+  ranges:
+    - set: British Royal Navy
+      url: https://web.archive.org/web/20191022013935/https://www.sovereignhobbies.co.uk/products/rn06-ms3-medium-greensih-grey
+      status: discontinued
+      volumeMl: 14
+      paints:
+        RN06: {name: MS3 Medium Greenish Grey, finish: Matte}
+        RN11: {name: B6 Medium Blue, finish: Matte}
+        RN12: {name: MS4 Warm Light Grey, finish: Matte}
+        RN13: {name: MS4a Light Grey Green, finish: Matte}
+        RN17: {name: B55 (1943) Light Greenish-Blue, finish: Matte}
+        RN21: {name: B30 Medium Grey-Green, finish: Matte}
+    - set: Soviet WWII Aircraft
+      url: https://web.archive.org/web/20200921182030/https://www.sovereignhobbies.co.uk/products/acs16-all-dark-brown
+      status: discontinued
+      volumeMl: 14
+      paints:
+        ACS16: {name: A.II Dark Brown, finish: Satin}
+    # The page says "Replaced by ARB01".
+    - set: British Army
+      url: https://web.archive.org/web/20191115043311/https://www.sovereignhobbies.co.uk/products/arb11-light-stone-bs-381c-61
+      status: discontinued
+      volumeMl: 14
+      paints:
+        ARB11: {name: Light Stone (BS381C 61), finish: Matte}
