@@ -14,6 +14,13 @@
 # The shop sells 20 of the 60 markers one by one. The others are only in its Mega Set, whose picture names all 60.
 # It prints no numbers: they are the ones the shop has for those 20 (without the P it adds), and that the product
 # catalog has for the others, from shops that sell them.
+#
+# Three GameMaster sets hold "15 x 18 ml Warpaints Fanatic paints" with labels of their own, and the
+# picture of each names all 15. Seven names are those of Warpaints Fanatic paints, and those are the same paint
+# (data/catalog/overrides.yaml, `contents`). The other names the maker uses for no single bottle, and says of none
+# which Fanatic colour it is, so each is a paint of these boxes. The cap tells the kind, as the label says: white
+# acrylic, black metallic, red wash, green effect. Rosy Skin of the Adventure Starter is in data/paints/overrides.yaml,
+# `additions`: without a code it would be taken for the Rosy Skin that the shop sells (Warpaints Historical, WP4035P).
 army-painter:
   source: mfr-armypainter
   lists:
@@ -23,7 +30,81 @@ army-painter:
     - title: 'Speedpaint Marker: Mega Set (the picture "Versatile choice of colours")'
       url: https://thearmypainter.com/products/speedpaint-marker-speedpaint-marker-mega-set-sm8004p
       read: '2026-12-27'
+    - title: 'GameMaster: Adventure Starter Role-playing Paint Set (the picture of the bottles)'
+      url: https://thearmypainter.com/products/gamemaster-gamemaster-adventure-starter-role-playing-paint-set-gm1008p
+      read: '2026-12-27'
+    - title: 'GameMaster: Wandering Monsters Role-playing Paint Set (the picture of the bottles)'
+      url: https://thearmypainter.com/products/gamemaster-gamemaster-wandering-monsters-role-playing-paint-set-gm1009p
+      read: '2026-12-27'
+    - title: 'GameMaster: Wilderness Adventures Role-playing Paint Set (the picture of the bottles)'
+      url: https://thearmypainter.com/products/gamemaster-gamemaster-wilderness-adventures-role-playing-paint-set-gm1010p
+      read: '2026-12-27'
+    - title: 'GameMaster: Dungeons & Cavern Core Set (its contents, and the pictures GM1001P_2 and GM1001P_5)'
+      url: https://thearmypainter.com/products/gamemaster-gamemaster-dungeons-cavern-core-set-gm1001p
+      read: '2026-12-27'
   ranges:
+    - set: GameMaster Paint Set
+      url: https://thearmypainter.com/products/gamemaster-gamemaster-adventure-starter-role-playing-paint-set-gm1008p
+      soldSeparately: false
+      paints:
+        - {name: Chaotic Black}
+        - {name: Lawful White}
+        - {name: Soft Leather}
+        - {name: Neutral Red}
+        - {name: Wildfire Orange}
+        - {name: Fresh Blood, type: Technical}
+        - {name: Kraken Blue}
+        - {name: Orc Grey}
+        - {name: Elven Green}
+        - {name: Angelic Yellow}
+        - {name: Dwarf Gold, metallic: true}
+    - set: GameMaster Paint Set
+      url: https://thearmypainter.com/products/gamemaster-gamemaster-wandering-monsters-role-playing-paint-set-gm1009p
+      soldSeparately: false
+      paints:
+        - {name: Rigid Leather}
+        - {name: Magi Missile}
+        - {name: Skeleton Bones}
+        - {name: Zombie Flesh}
+        - {name: Warlock Hex}
+        - {name: Copper Coin, metallic: true}
+        - {name: Mutant Purple}
+        - {name: Dungeon Fungus}
+        - {name: Gorgon Skin}
+        - {name: Lycanthrope Grey}
+        - {name: Phantasmal Illusion}
+        - {name: Cursed Weapon, metallic: true}
+        - {name: True Rust, type: Technical}
+    - set: GameMaster Paint Set
+      url: https://thearmypainter.com/products/gamemaster-gamemaster-wilderness-adventures-role-playing-paint-set-gm1010p
+      soldSeparately: false
+      paints:
+        - {name: Bear Brown}
+        - {name: Polymorph Green}
+        - {name: Poisoned Leaf}
+        - {name: Aesir Gem}
+        - {name: Wyrm Blood}
+        - {name: Swamp Tone, type: Wash}
+        - {name: Fire Dragon}
+        - {name: Dryad Green}
+        - {name: Hobgoblin Yellow}
+        - {name: Meteorite Metal, metallic: true}
+        - {name: Cauldron Ooze, type: Technical}
+    # Seven bottles of 18 ml and two of 50 ml. The names of the seven are those of two pictures of the box, a photograph
+    # and a row of bottles. A third picture is an older drawing: six bottles, three of them with other names.
+    - set: GameMaster Paint Set
+      url: https://thearmypainter.com/products/gamemaster-gamemaster-dungeons-cavern-core-set-gm1001p
+      soldSeparately: false
+      paints:
+        - {name: Dungeon Base, volumeMl: 50}
+        - {name: Cavern Base, volumeMl: 50}
+        - {name: Brink Black}
+        - {name: Dungeon Highlights}
+        - {name: Dungeon Effects}
+        - {name: Cavern Highlights}
+        - {name: Cavern Effects}
+        - {name: Grotto Slime}
+        - {name: Subterrain Wash, type: Wash}
     - set: Speedpaint Marker
       url: https://thearmypainter.com/products/speedpaint-marker-speedpaint-marker-mega-set-sm8004p
       paints:

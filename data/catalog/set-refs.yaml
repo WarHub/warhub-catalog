@@ -43,6 +43,9 @@ ranges:
     - potsMl: *large
       order: [Technical]
   army-painter:
+    # Zombie Flesh, Kraken Blue and others are names of older ranges too.
+    - nameMatches: '\bRole-playing Paint Set\b'
+      order: [GameMaster Paint Set]
     # The names of the first Speedpaint are those of 2.0 too, and only the old starter set prints no code.
     - order: [Speedpaint Set]
   green-stuff-world:
