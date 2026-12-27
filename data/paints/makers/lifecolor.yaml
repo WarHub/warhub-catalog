@@ -2,12 +2,12 @@
 name: Lifecolor
 maker: lifecolor
 boxesOf: [lifecolor]
-finish: Matte
 ranges: # as the maker prints them on its picture of each colour, and for the rest its shelf
   Basic Color: {type: Standard, volumeMl: 22, container: jar}
   Color from Sets: {type: Standard, volumeMl: 22, container: jar}
   Mimetic Colors: {type: Standard} # of its first list, which states no size
   Liquid Pigments: {type: Wash, volumeMl: 22, container: jar}
+  TensoCrom: {type: Wash, volumeMl: 22, container: jar}
   Dry Pigments: {type: Technical, role: pigment, volumeMl: 22, container: jar}
   Primer: {type: Primer, role: primer, volumeMl: 22, container: jar}
   Complements: {type: Varnish, role: varnish, volumeMl: 22, container: jar}
@@ -23,6 +23,9 @@ names:
 # Tinted glue for flock.
 - {type: Technical, role: texture, code: '^FF[0-9]+$'}
 - {role: cleaner, code: '^CL'}
+- {role: medium, code: '^TSC201$'} # the base without a colour, to mix one's own
+# The filters, which say it of two only, and the grease effects without a number are no part of that shop.
+- {finish: Matte, code: '^(?!TSC).'}
 harvest:
   isOnlySource: true
   shop: {source: mfr-lifecolor, titles: '(?:Lifecolor )?(?P<name>.+?)(?: (?:22|100)ml)?'}

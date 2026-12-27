@@ -2279,6 +2279,12 @@ lifecolor:
       rejectBackdrop: false
       maxSpread: 90
       region: { x0: 0.10, y0: 0.30, x1: 0.90, y1: 0.60 }
+    # The cards of the filters, from clear to thick too.
+    - id: filter-cards
+      type: item-image
+      set: TensoCrom
+      rejectBackdrop: false
+      region: { x0: 0.45, y0: 0.85, x1: 0.95, y1: 0.98 }
     - id: dry-pigment-cards
       type: item-image
       set: Dry Pigments
@@ -2288,6 +2294,14 @@ lifecolor:
       set: Primer
       rejectBackdrop: false
       region: { x0: 0.17, y0: 0.50, x1: 0.37, y1: 0.75 }
+    # The front of a box that is no longer sold prints a chip of each of its six colours.
+    - id: polish-army-box
+      type: grid-image
+      url: https://web.archive.org/web/2015im_/http://www.astromodel.it/media/catalog/product/cache/1/image/5e06319eda06f020e43594a9c230972d/x/s/xs05_3.jpg
+      set: Color from Sets
+      grid: { originX: 47.5, originY: 7, cellWidth: 32.3, cellHeight: 13, cols: 6, rows: 1 }
+      codes: { prefix: UA, start: 431, maxCount: 6 }
+      sample: { x0: 0.25, y0: 0.25, x1: 0.75, y1: 0.80 }
     # The drawn chips of the maker's old site, as the Internet Archive has them, for the colours it no longer sells. That
     # refuses a reader that asks for more than about fifteen a minute.
     - id: old-chips
