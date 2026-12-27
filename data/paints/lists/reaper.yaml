@@ -1,0 +1,491 @@
+# What Reaper sold once and its site lists no more, as its own archived pages name it, each with the code of
+# the bottle: whole lines (the first Pro Paints, the new ones of 2008, the MSP HD), the colours of CAV, and
+# withdrawn colours of the Master Series, with those that only a boxed set had. The paints that its site has are
+# not repeated here: those come from the evidence of mfr-reaper.
+#
+# Where a colour kept its page under a new name, the last name counts. The pictures are the swatches of those
+# pages. "Old Favorites" are the triads in which Reaper brought six withdrawn colours back under new codes.
+#
+# Read by `warhub paints`.
+reaper:
+  source: reaper-archived-site
+  lists:
+    - title: Master Series Paints, as the site had them from December 2005 to February 2011
+      url: https://web.archive.org/web/20090602234411/http://www.reapermini.com/Paints/master
+      read: '2026-12-27'
+    - title: Master Series Core Colors, with those of CAV, from May 2011 to February 2018
+      url: https://web.archive.org/web/20120502035802/http://www.reapermini.com/Paints/corecolors
+      read: '2026-12-27'
+    - title: Master Series HD, from May 2011 to January 2018
+      url: https://web.archive.org/web/20180108032645/http://www.reapermini.com/Paints/hd
+      read: '2026-12-27'
+    - title: The boxed sets, from November 2019 to April 2024
+      url: https://web.archive.org/web/20220607145456/https://www.reapermini.com/paints/paint-sets
+      read: '2026-12-27'
+    - title: Pro Paints, from December 2005 to January 2011
+      url: https://web.archive.org/web/20070624152334/http://www.reapermini.com/Paints/pro
+      read: '2026-12-27'
+    - title: The colour chart of the new Pro Paints, form 00023 of March 2008
+      url: https://web.archive.org/web/20150122210824/http://www.reapermini.com/misc/ppcolorchart.pdf
+      read: '2026-12-27'
+  replaces:
+    '9247': '9182' # Saffron Sunset, triad 09783 Old Favorites I
+    '9248': '9145' # Moth Green
+    '9249': '9190' # Sandy Brown
+    '9268': '9179' # Volcano Brown, triad 09790 Old Favorites II
+    '9269': '9152' # Military Blue
+    '9270': '9166' # Shadow Green
+  ranges:
+    - set: Master Series Paints Core Colors
+      url: https://web.archive.org/web/20090602234411/http://www.reapermini.com/Paints/master
+      status: discontinued
+      paints:
+        '9079': {name: Deep Amethyst}
+        '9080': {name: Indigo Sky}
+        '9081': {name: Pale Indigo}
+        '9112': {name: Red Liner}
+        '9113': {name: Green Liner}
+        '9114': {name: Violet Liner}
+        '9118': {name: Dusky Grape}
+        '9119': {name: Bruise Purple}
+        '9120': {name: Faded Purple}
+        '9130': {name: Clear Orange, type: Transparent}
+        '9131': {name: Clear Viridian, type: Transparent}
+        '9132': {name: Clear Plum, type: Transparent}
+        '9139': {name: Antique Rose}
+        '9140': {name: Blushing Rose}
+        '9141': {name: Porcelain Rose}
+        '9145': {name: Moth Green}
+        '9146': {name: Spring Green}
+        '9147': {name: Luminous Green}
+        '9151': {name: Steely Blue}
+        '9152': {name: Military Blue}
+        '9153': {name: Weathered Blue}
+        '9154': {name: Dune Shadow}
+        '9155': {name: Desert Khaki}
+        '9156': {name: Desert Sand}
+        '9166': {name: Shadow Green}
+        '9167': {name: Field Green}
+        '9169': {name: Muddy Clay}
+        '9170': {name: Terracotta Clay}
+        '9171': {name: Fired Clay}
+        '9172': {name: Stormcover Grey}
+        '9173': {name: Coldstone Grey}
+        '9174': {name: Icy Grey}
+        '9178': {name: Cinder Brown}
+        '9179': {name: Volcano Brown}
+        '9180': {name: Ashen Brown}
+        '9181': {name: Bright Coral}
+        '9182': {name: Saffron Sunset}
+        '9183': {name: Cloud Pink}
+        '9184': {name: Serpentine Shadow}
+        '9185': {name: Reptus Green}
+        '9186': {name: Scaly Highlight}
+        '9190': {name: Sandy Brown}
+        '9191': {name: Sandy Tan}
+        '9192': {name: Sandy Yellow}
+        '9193': {name: Stormy Sea}
+        '9194': {name: Clouded Sea}
+        '9195': {name: Sea Foam}
+        '9202': {name: Troll Shadow}
+        '9203': {name: Gnoll Flesh}
+        '9204': {name: Halforc Highlight}
+        '9211': {name: Green Ink}
+        '9212': {name: Blue Ink}
+        '9213': {name: Purple Ink}
+        '9651': {name: Hallowed Orange}
+    - set: Master Series Paints Core Colors
+      url: https://web.archive.org/web/20160114110236/http://www.reapermini.com/Paints/corecolors
+      status: discontinued
+      # The colours of the game CAV: Strike Operations, which the page of the Core Colors had at its end.
+      paints:
+        '61101': {name: Terra Nova Tundra (HD), imageUrl: 'https://web.archive.org/web/20120509101649id_/http://www.reapermini.com/products/61101_g_thumb_1.jpg'}
+        '61102': {name: MacAllen Brown, imageUrl: 'https://web.archive.org/web/20120509101631id_/http://www.reapermini.com/products/61102_g_thumb_1.jpg'}
+        '61103': {name: Redrider Crimson, imageUrl: 'https://web.archive.org/web/20120509101639id_/http://www.reapermini.com/products/61103_g_thumb_1.jpg'}
+        '61104': {name: Dune Shadow, imageUrl: 'https://web.archive.org/web/20120509101527id_/http://www.reapermini.com/products/61104_g_thumb_1.jpg'}
+        '61105': {name: Mekong Moss (HD), imageUrl: 'https://web.archive.org/web/20120509101437id_/http://www.reapermini.com/products/61105_g_thumb_1.jpg'}
+        '61106': {name: Giant Fern, imageUrl: 'https://web.archive.org/web/20120509101540id_/http://www.reapermini.com/products/61106_g_thumb_1.jpg'}
+        '61107': {name: Okavango Swamp, imageUrl: 'https://web.archive.org/web/20120509101551id_/http://www.reapermini.com/products/61107_g_thumb_1.jpg'}
+        '61108': {name: Republique Red, imageUrl: 'https://web.archive.org/web/20120509101159id_/http://www.reapermini.com/products/61108_g_thumb_1.jpg'}
+        '61109': {name: Armadillo Tusk (HD), imageUrl: 'https://web.archive.org/web/20120509101138id_/http://www.reapermini.com/products/61109_g_thumb_1.jpg'}
+        '61110': {name: White Sand, imageUrl: 'https://web.archive.org/web/20120509100541id_/http://www.reapermini.com/products/61110_g_thumb_1.jpg'}
+        '61111': {name: Paxton Red, imageUrl: 'https://web.archive.org/web/20120509100425id_/http://www.reapermini.com/products/61111_g_thumb_1.jpg'}
+        '61112': {name: War Paint Red, imageUrl: 'https://web.archive.org/web/20120509100314id_/http://www.reapermini.com/products/61112_g_thumb_1.jpg'}
+        '61113': {name: Arthurian Blue (HD), imageUrl: 'https://web.archive.org/web/20120509100324id_/http://www.reapermini.com/products/61113_g_thumb_1.jpg'}
+        '61114': {name: Blue Crescent, imageUrl: 'https://web.archive.org/web/20120509100107id_/http://www.reapermini.com/products/61114_g_thumb_1.jpg'}
+        '61115': {name: Atlantean Aqua, imageUrl: 'https://web.archive.org/web/20120509095906id_/http://www.reapermini.com/products/61115_g_thumb_1.jpg'}
+        '61116': {name: Coated Armor, imageUrl: 'https://web.archive.org/web/20120509100115id_/http://www.reapermini.com/products/61116_g_thumb_1.jpg'}
+        '61117': {name: Factory White, imageUrl: 'https://web.archive.org/web/20120509100123id_/http://www.reapermini.com/products/61117_g_thumb_1.jpg'}
+        '61118': {name: GREL Flesh, imageUrl: 'https://web.archive.org/web/20120509100747id_/http://www.reapermini.com/products/61118_g_thumb_1.jpg'}
+        '61119': {name: Afterburn Grey, imageUrl: 'https://web.archive.org/web/20120509100602id_/http://www.reapermini.com/products/61119_g_thumb_1.jpg'}
+        '61120': {name: Hazard Yellow (HD), imageUrl: 'https://web.archive.org/web/20120509094816id_/http://www.reapermini.com/products/61120_g_thumb_1.jpg'}
+        '61121': {name: R.A.M. Black (HD), imageUrl: 'https://web.archive.org/web/20120509094654id_/http://www.reapermini.com/products/61121_g_thumb_1.jpg'}
+        '61122': {name: Durasheet Alloy, imageUrl: 'https://web.archive.org/web/20120509094628id_/http://www.reapermini.com/products/61122_g_thumb_1.jpg'}
+        '61123': {name: Skunkworks Gunmetal, imageUrl: 'https://web.archive.org/web/20120509094637id_/http://www.reapermini.com/products/61123_g_thumb_1.jpg'}
+        '61124': {name: Beacon Yellow, imageUrl: 'https://web.archive.org/web/20120509094353id_/http://www.reapermini.com/products/61124_g_thumb_1.jpg'}
+        '61125': {name: Fallout Grey, imageUrl: 'https://web.archive.org/web/20120509094333id_/http://www.reapermini.com/products/61125_g_thumb_1.jpg'}
+        '61126': {name: Ash Grey, imageUrl: 'https://web.archive.org/web/20120509094430id_/http://www.reapermini.com/products/61126_g_thumb_1.jpg'}
+        '61127': {name: Waveform Aquamarine, imageUrl: 'https://web.archive.org/web/20120509094520id_/http://www.reapermini.com/products/61127_g_thumb_1.jpg'}
+        '61128': {name: Gamma Shielding Gold, imageUrl: 'https://web.archive.org/web/20120509094210id_/http://www.reapermini.com/products/61128_g_thumb_1.jpg'}
+        '61129': {name: Coalition Blue, imageUrl: 'https://web.archive.org/web/20120509094154id_/http://www.reapermini.com/products/61129_g_thumb_1.jpg'}
+        '61130': {name: 'Cat''s Eye Base', imageUrl: 'https://web.archive.org/web/20120509095321id_/http://www.reapermini.com/products/61130_g_thumb_1.jpg'}
+        '61131': {name: Red Dust, imageUrl: 'https://web.archive.org/web/20120509095133id_/http://www.reapermini.com/products/61131_g_thumb_1.jpg'}
+        '61132': {name: Drillbit Metal, imageUrl: 'https://web.archive.org/web/20120509095053id_/http://www.reapermini.com/products/61132_g_thumb_1.jpg'}
+    # Paints that only a boxed set had, from the text on the page of the sets. ReaperCon Commemorative Colors Set
+    # #2 (09983), whose 09608 our catalog has already.
+    - set: Master Series Paints Core Colors
+      url: https://web.archive.org/web/20220607145456/https://www.reapermini.com/paints/paint-sets
+      status: discontinued
+      soldSeparately: false
+      paints:
+        '9605': {name: Clear Orange, type: Transparent}
+        '9606': {name: Clear Phthalo Green, type: Transparent}
+        '9607': {name: Clear Phthalo Blue, type: Transparent}
+        '9652': {name: Sophie Silver, finish: Metallic}
+        '9660': {name: Powderburn Brown}
+        '9661': {name: Pirate Gold, finish: Metallic}
+        '9662': {name: Clouded Sea}
+        '9668': {name: Cactus Flower}
+        '9676': {name: Frontier Blue}
+        '9677': {name: Rich Green}
+        '9679': {name: Drow Nipple Pink}
+    # The RVE 2021 MSP Paint Set, whose number (09984) another set has today, and whose 29107 our catalog has.
+    - set: Master Series Paints Core Colors
+      url: https://web.archive.org/web/20220607145456/https://www.reapermini.com/paints/paint-sets
+      status: discontinued
+      soldSeparately: false
+      paints:
+        '29104': {name: Rodi Soil}
+        '29105': {name: Skysmog}
+        '29106': {name: Ion Soot}
+        '29108': {name: Carbon Scoring}
+        '29109': {name: Hardsuit Blue}
+        '29110': {name: Mantis Grey}
+        '29111': {name: Deflector Shield}
+        '29112': {name: Viceroy Crimson}
+        '29113': {name: Synth Flesh}
+        '29114': {name: Roogtarki Flesh}
+        '29115': {name: Radiation Burn}
+    # The Fast Palettes Darkreach Colors (09911), Gloom and Grave (09912) and Dungeon Dwellers Adventure (09913):
+    # "exclusive to this FastPalette and not available separately".
+    - set: Master Series Paints Core Colors
+      url: https://web.archive.org/web/20220607145456/https://www.reapermini.com/paints/paint-sets
+      status: discontinued
+      soldSeparately: false
+      paints:
+        '29128': {name: Goggler Green}
+        '29129': {name: Drow Skin}
+        '29130': {name: Bathalian Mauve}
+        '29131': {name: Troglodyte Tan}
+        '29132': {name: Darkreach Shadows}
+        '29133': {name: Burnished Platinum, finish: Metallic}
+        '29134': {name: Necromancer Purple}
+        '29135': {name: Wraithsteel Metallic, finish: Metallic}
+        '29136': {name: Death Knight Black}
+        '29137': {name: Vampire Pallor}
+        '29138': {name: Gnawed Bone}
+        '29139': {name: Grave Gloom}
+        '29140': {name: Basilisk Green}
+        '29141': {name: Rogue Shadow}
+        '29142': {name: Hobgoblin Blue}
+        '29143': {name: Griffon Golden Brown}
+        '29144': {name: Torchlight}
+        '29145': {name: Forge Glow Metallic, finish: Metallic}
+    # The Holiday Paint Set (09969) and the Dragon Colors Paint Set (09917), which the site still had in August 2026.
+    - set: Master Series Paints Core Colors
+      url: https://web.archive.org/web/20240417213924/https://www.reapermini.com/paints/paint-sets
+      soldSeparately: false
+      paints:
+        '9610': {name: Graham Cracker}
+        '9611': {name: Toasted Marshmallow}
+        '9612': {name: Chocolate Bar}
+        '9613': {name: Cranberry Red}
+        '9614': {name: Angelic Gold, finish: Metallic}
+        '9615': {name: Spruce Green}
+        '9616': {name: Dreidel Blue}
+        '29170': {name: Wyrm Red}
+        '29171': {name: Dragon Brass, finish: Metallic}
+        '29172': {name: Dragon Silver, finish: Metallic}
+        '29173': {name: Dragon Horn}
+        '29174': {name: Dragon Belly}
+    - set: Master Series Paints High Density
+      url: https://web.archive.org/web/20180108032645/http://www.reapermini.com/Paints/hd
+      status: discontinued
+      paints:
+        '29801': {name: HD Crimson Red, imageUrl: 'https://web.archive.org/web/20111107154713id_/http://www.reapermini.com/products/29801_w_1.jpg'}
+        '29802': {name: HD Brilliant Red, imageUrl: 'https://web.archive.org/web/20111107160544id_/http://www.reapermini.com/products/29802_w_1.jpg'}
+        '29803': {name: HD Entrail Pink, imageUrl: 'https://web.archive.org/web/20111107145355id_/http://www.reapermini.com/products/29803_w_1.jpg'}
+        '29804': {name: HD Rusty Red, imageUrl: 'https://web.archive.org/web/20111107142155id_/http://www.reapermini.com/products/29804_w_1.jpg'}
+        '29805': {name: HD Burning Orange, imageUrl: 'https://web.archive.org/web/20111107115821id_/http://www.reapermini.com/products/29805_w_1.jpg'}
+        '29806': {name: HD Fireball Orange, imageUrl: 'https://web.archive.org/web/20111107110306id_/http://www.reapermini.com/products/29806_w_1.jpg'}
+        '29807': {name: HD Mustard Yellow, imageUrl: 'https://web.archive.org/web/20111107141049id_/http://www.reapermini.com/products/29807_w_1.jpg'}
+        '29808': {name: HD Golden Yellow, imageUrl: 'https://web.archive.org/web/20111107161601id_/http://www.reapermini.com/products/29808_w_1.jpg'}
+        '29809': {name: HD Pale Saffron, imageUrl: 'https://web.archive.org/web/20111107155903id_/http://www.reapermini.com/products/29809_w_1.jpg'}
+        '29810': {name: HD Mossy Green, imageUrl: 'https://web.archive.org/web/20111107141250id_/http://www.reapermini.com/products/29810_w_1.jpg'}
+        '29811': {name: HD Turf Green, imageUrl: 'https://web.archive.org/web/20111107151830id_/http://www.reapermini.com/products/29811_w_1.jpg'}
+        '29812': {name: HD Meadow Green, imageUrl: 'https://web.archive.org/web/20111107161903id_/http://www.reapermini.com/products/29812_w_1.jpg'}
+        '29813': {name: HD Bright Turquoise, imageUrl: 'https://web.archive.org/web/20111107160049id_/http://www.reapermini.com/products/29813_w_1.jpg'}
+        '29814': {name: HD Ice Blue, imageUrl: 'https://web.archive.org/web/20111107115304id_/http://www.reapermini.com/products/29814_w_1.jpg'}
+        '29816': {name: HD Solid Blue, imageUrl: 'https://web.archive.org/web/20111107153121id_/http://www.reapermini.com/products/29816_w_1.jpg'}
+        '29817': {name: HD Winter Blue, imageUrl: 'https://web.archive.org/web/20111107105835id_/http://www.reapermini.com/products/29817_w_1.jpg'}
+        '29818': {name: HD Nightsky Blue, imageUrl: 'https://web.archive.org/web/20111107155438id_/http://www.reapermini.com/products/29818_w_1.jpg'}
+        '29819': {name: HD Twilight Purple, imageUrl: 'https://web.archive.org/web/20111107115548id_/http://www.reapermini.com/products/29819_w_1.jpg'}
+        '29820': {name: HD Gem Purple, imageUrl: 'https://web.archive.org/web/20111107155811id_/http://www.reapermini.com/products/29820_w_1.jpg'}
+        '29821': {name: HD Sunburn Flesh, imageUrl: 'https://web.archive.org/web/20111107161608id_/http://www.reapermini.com/products/29821_w_1.jpg'}
+        '29822': {name: HD Suntan Flesh, imageUrl: 'https://web.archive.org/web/20111107151638id_/http://www.reapermini.com/products/29822_w_1.jpg'}
+        '29823': {name: HD Caucasian Flesh, imageUrl: 'https://web.archive.org/web/20111107153901id_/http://www.reapermini.com/products/29823_w_1.jpg'}
+        '29824': {name: HD Maiden Flesh, imageUrl: 'https://web.archive.org/web/20111107152606id_/http://www.reapermini.com/products/29824_w_1.jpg'}
+        '29825': {name: HD Tusk Ivory, imageUrl: 'https://web.archive.org/web/20111107154857id_/http://www.reapermini.com/products/29825_w_1.jpg'}
+        '29826': {name: HD Desert Tan, imageUrl: 'https://web.archive.org/web/20111107161025id_/http://www.reapermini.com/products/29826_w_1.jpg'}
+        '29827': {name: HD Griffon Tan, imageUrl: 'https://web.archive.org/web/20111107120809id_/http://www.reapermini.com/products/29827_w_1.jpg'}
+        '29828': {name: HD Woodland Brown, imageUrl: 'https://web.archive.org/web/20111107154719id_/http://www.reapermini.com/products/29828_w_1.jpg'}
+        '29829': {name: HD Golden Brown, imageUrl: 'https://web.archive.org/web/20111107152510id_/http://www.reapermini.com/products/29829_w_1.jpg'}
+        '29830': {name: HD Ruddy Brown, imageUrl: 'https://web.archive.org/web/20111107115628id_/http://www.reapermini.com/products/29830_w_1.jpg'}
+        '29831': {name: HD Ashen Brown, imageUrl: 'https://web.archive.org/web/20111107155428id_/http://www.reapermini.com/products/29831_w_1.jpg'}
+        '29832': {name: HD Concrete Grey, imageUrl: 'https://web.archive.org/web/20111107140720id_/http://www.reapermini.com/products/29832_w_1.jpg'}
+        '29833': {name: HD Ash Grey, imageUrl: 'https://web.archive.org/web/20111107135010id_/http://www.reapermini.com/products/29833_w_1.jpg'}
+        '29834': {name: HD Field Grey, imageUrl: 'https://web.archive.org/web/20111107154522id_/http://www.reapermini.com/products/29834_w_1.jpg'}
+        '29835': {name: HD Dirty Grey, imageUrl: 'https://web.archive.org/web/20111107152147id_/http://www.reapermini.com/products/29835_w_1.jpg'}
+        '29836': {name: HD Military Grey, imageUrl: 'https://web.archive.org/web/20111107161907id_/http://www.reapermini.com/products/29836_w_1.jpg'}
+        '29837': {name: HD Armor Grey, imageUrl: 'https://web.archive.org/web/20111107160319id_/http://www.reapermini.com/products/29837_w_1.jpg'}
+        '29838': {name: HD Stained Olive, imageUrl: 'https://web.archive.org/web/20111107110706id_/http://www.reapermini.com/products/29838_w_1.jpg'}
+        '29839': {name: HD Maroon Red, imageUrl: 'https://web.archive.org/web/20160202211104id_/http://www.reapermini.com/products/29839_w_1.jpg'}
+        '29840': {name: HD Garnet Red, imageUrl: 'https://web.archive.org/web/20160202215620id_/http://www.reapermini.com/products/29840_w_1.jpg'}
+        '29841': {name: HD Witchcraft Purple, imageUrl: 'https://web.archive.org/web/20160202212005id_/http://www.reapermini.com/products/29841_w_1.jpg'}
+        '29842': {name: HD Solid White, imageUrl: 'https://web.archive.org/web/20160202160806id_/http://www.reapermini.com/products/29842_w_1.jpg'}
+        '29843': {name: HD Solid Black, imageUrl: 'https://web.archive.org/web/20160202145507id_/http://www.reapermini.com/products/29843_w_1.jpg'}
+        '29844': {name: HD Blue Flame, imageUrl: 'https://web.archive.org/web/20160202211128id_/http://www.reapermini.com/products/29844_w_1.jpg'}
+        '29845': {name: HD Gilded Yellow, imageUrl: 'https://web.archive.org/web/20160202205652id_/http://www.reapermini.com/products/29845_w_1.jpg'}
+        '29846': {name: HD Spruce Green, imageUrl: 'https://web.archive.org/web/20160203150508id_/http://www.reapermini.com/products/29846_w_1.jpg'}
+        '29847': {name: HD Rich Indigo, imageUrl: 'https://web.archive.org/web/20160202214404id_/http://www.reapermini.com/products/29847_w_1.jpg'}
+        '29848': {name: HD Jungle Camo, imageUrl: 'https://web.archive.org/web/20160202205749id_/http://www.reapermini.com/products/29848_w_1.jpg'}
+        '29849': {name: HD Umber Brown, imageUrl: 'https://web.archive.org/web/20160202212043id_/http://www.reapermini.com/products/29849_w_1.jpg'}
+        '29850': {name: HD Elfin Flesh, imageUrl: 'https://web.archive.org/web/20160202211630id_/http://www.reapermini.com/products/29850_w_1.jpg'}
+        '29851': {name: HD Tropical Aqua, imageUrl: 'https://web.archive.org/web/20170109210910id_/http://www.reapermini.com/products/29851_g_1.jpg'}
+        '29852': {name: HD Dwarven Flesh, imageUrl: 'https://web.archive.org/web/20170109213455id_/http://www.reapermini.com/products/29852_w_1.jpg'}
+        '29853': {name: HD Rosy Pink, imageUrl: 'https://web.archive.org/web/20170109083243id_/http://www.reapermini.com/products/29853_g_1.jpg'}
+        '29854': {name: HD Arctic Grey, imageUrl: 'https://web.archive.org/web/20170109053122id_/http://www.reapermini.com/products/29854_g_1.jpg'}
+    - set: Pro Paints 2008
+      url: https://web.archive.org/web/20110127195017/http://www.reapermini.com/Paints/pro
+      status: discontinued
+      paints:
+        '19001': {name: Crimson Red, imageUrl: 'https://web.archive.org/web/20110513164918id_/http://www.reapermini.com/products/19001.gif'}
+        '19002': {name: Blood Red, imageUrl: 'https://web.archive.org/web/20110513164918id_/http://www.reapermini.com/products/19002.gif'}
+        '19003': {name: Bright Red, imageUrl: 'https://web.archive.org/web/20110513164918id_/http://www.reapermini.com/products/19003.gif'}
+        '19004': {name: Firehawk Red, imageUrl: 'https://web.archive.org/web/20110513164918id_/http://www.reapermini.com/products/19004.gif'}
+        '19005': {name: Deadrose Red, imageUrl: 'https://web.archive.org/web/20110513164918id_/http://www.reapermini.com/products/19005.gif'}
+        '19006': {name: Entrail Pink, imageUrl: 'https://web.archive.org/web/20110513164918id_/http://www.reapermini.com/products/19006.gif'}
+        '19007': {name: Rusty Red, imageUrl: 'https://web.archive.org/web/20110513164918id_/http://www.reapermini.com/products/19007.gif'}
+        '19008': {name: Salamander Orange, imageUrl: 'https://web.archive.org/web/20110513164918id_/http://www.reapermini.com/products/19008.gif'}
+        '19009': {name: Fireball Orange, imageUrl: 'https://web.archive.org/web/20110513164918id_/http://www.reapermini.com/products/19009.gif'}
+        '19010': {name: Candleflame Orange, imageUrl: 'https://web.archive.org/web/20110513164919id_/http://www.reapermini.com/products/19010.gif'}
+        '19011': {name: Burning Orange, imageUrl: 'https://web.archive.org/web/20110513164919id_/http://www.reapermini.com/products/19011.gif'}
+        '19012': {name: Autumn Orange, imageUrl: 'https://web.archive.org/web/20110513164919id_/http://www.reapermini.com/products/19012.gif'}
+        '19013': {name: Deep Yellow, imageUrl: 'https://web.archive.org/web/20110513164919id_/http://www.reapermini.com/products/19013.gif'}
+        '19014': {name: Sunlight Yellow, imageUrl: 'https://web.archive.org/web/20110513164919id_/http://www.reapermini.com/products/19014.gif'}
+        '19015': {name: Pale Yellow, imageUrl: 'https://web.archive.org/web/20110513164919id_/http://www.reapermini.com/products/19015.gif'}
+        '19016': {name: Goldenrod Yellow, imageUrl: 'https://web.archive.org/web/20110513164919id_/http://www.reapermini.com/products/19016.gif'}
+        '19017': {name: Desert Yellow, imageUrl: 'https://web.archive.org/web/20110513164919id_/http://www.reapermini.com/products/19017.gif'}
+        '19018': {name: Turf Green, imageUrl: 'https://web.archive.org/web/20110513164919id_/http://www.reapermini.com/products/19018.gif'}
+        '19019': {name: Elven Green, imageUrl: 'https://web.archive.org/web/20110513164919id_/http://www.reapermini.com/products/19019.gif'}
+        '19020': {name: Kilt Green, imageUrl: 'https://web.archive.org/web/20110513164919id_/http://www.reapermini.com/products/19020.gif'}
+        '19021': {name: Emerald Green, imageUrl: 'https://web.archive.org/web/20110513164919id_/http://www.reapermini.com/products/19021.gif'}
+        '19022': {name: Poison Green, imageUrl: 'https://web.archive.org/web/20110513164919id_/http://www.reapermini.com/products/19022.gif'}
+        '19023': {name: Catseye Green, imageUrl: 'https://web.archive.org/web/20110513164919id_/http://www.reapermini.com/products/19023.gif'}
+        '19024': {name: Olive Green, imageUrl: 'https://web.archive.org/web/20110513164919id_/http://www.reapermini.com/products/19024.gif'}
+        '19025': {name: Troll Olive, imageUrl: 'https://web.archive.org/web/20110513164919id_/http://www.reapermini.com/products/19025.gif'}
+        '19026': {name: Greyed Olive, imageUrl: 'https://web.archive.org/web/20110513164919id_/http://www.reapermini.com/products/19026.gif'}
+        '19027': {name: Stained Olive, imageUrl: 'https://web.archive.org/web/20110513164920id_/http://www.reapermini.com/products/19027.gif'}
+        '19028': {name: Yellow Olive, imageUrl: 'https://web.archive.org/web/20110513164920id_/http://www.reapermini.com/products/19028.gif'}
+        '19029': {name: Bleached Olive, imageUrl: 'https://web.archive.org/web/20110513164920id_/http://www.reapermini.com/products/19029.gif'}
+        '19030': {name: Ivy Green, imageUrl: 'https://web.archive.org/web/20110513164920id_/http://www.reapermini.com/products/19030.gif'}
+        '19031': {name: Mossy Green, imageUrl: 'https://web.archive.org/web/20110513164920id_/http://www.reapermini.com/products/19031.gif'}
+        '19032': {name: Exotic Turquoise, imageUrl: 'https://web.archive.org/web/20110513164920id_/http://www.reapermini.com/products/19032.gif'}
+        '19033': {name: Deepwater Blue, imageUrl: 'https://web.archive.org/web/20110513164920id_/http://www.reapermini.com/products/19033.gif'}
+        '19034': {name: Ocean Blue, imageUrl: 'https://web.archive.org/web/20110513164920id_/http://www.reapermini.com/products/19034.gif'}
+        '19035': {name: Bright Blue, imageUrl: 'https://web.archive.org/web/20110513164920id_/http://www.reapermini.com/products/19035.gif'}
+        '19036': {name: Dragon Blue, imageUrl: 'https://web.archive.org/web/20110513164920id_/http://www.reapermini.com/products/19036.gif'}
+        '19037': {name: Icy Blue, imageUrl: 'https://web.archive.org/web/20110513164920id_/http://www.reapermini.com/products/19037.gif'}
+        '19038': {name: Winter Blue, imageUrl: 'https://web.archive.org/web/20110513164920id_/http://www.reapermini.com/products/19038.gif'}
+        '19039': {name: Somber Blue, imageUrl: 'https://web.archive.org/web/20110513164920id_/http://www.reapermini.com/products/19039.gif'}
+        '19040': {name: Solid Blue, imageUrl: 'https://web.archive.org/web/20110513164920id_/http://www.reapermini.com/products/19040.gif'}
+        '19041': {name: Uniform Blue, imageUrl: 'https://web.archive.org/web/20110513164920id_/http://www.reapermini.com/products/19041.gif'}
+        '19042': {name: Nightsky Blue, imageUrl: 'https://web.archive.org/web/20110513164921id_/http://www.reapermini.com/products/19042.gif'}
+        '19043': {name: Moody Indigo, imageUrl: 'https://web.archive.org/web/20110513164920id_/http://www.reapermini.com/products/19043.gif'}
+        '19044': {name: Wicked Purple, imageUrl: 'https://web.archive.org/web/20110513164920id_/http://www.reapermini.com/products/19044.gif'}
+        '19045': {name: Twilight Purple, imageUrl: 'https://web.archive.org/web/20110513164921id_/http://www.reapermini.com/products/19045.gif'}
+        '19046': {name: Imperial Purple, imageUrl: 'https://web.archive.org/web/20110513164920id_/http://www.reapermini.com/products/19046.gif'}
+        '19047': {name: Sunset Purple, imageUrl: 'https://web.archive.org/web/20110513164920id_/http://www.reapermini.com/products/19047.gif'}
+        '19048': {name: Brutal Purple, imageUrl: 'https://web.archive.org/web/20110513164921id_/http://www.reapermini.com/products/19048.gif'}
+        '19049': {name: Soft Purple, imageUrl: 'https://web.archive.org/web/20110513164921id_/http://www.reapermini.com/products/19049.gif'}
+        '19050': {name: Gemstone Purple, imageUrl: 'https://web.archive.org/web/20110513164921id_/http://www.reapermini.com/products/19050.gif'}
+        '19051': {name: Desert Tan, imageUrl: 'https://web.archive.org/web/20110513164921id_/http://www.reapermini.com/products/19051.gif'}
+        '19052': {name: Leather Tan, imageUrl: 'https://web.archive.org/web/20110513164921id_/http://www.reapermini.com/products/19052.gif'}
+        '19053': {name: Shield Brown, imageUrl: 'https://web.archive.org/web/20110513164922id_/http://www.reapermini.com/products/19053.gif'}
+        '19054': {name: Woodland Brown, imageUrl: 'https://web.archive.org/web/20110513164921id_/http://www.reapermini.com/products/19054.gif'}
+        '19055': {name: Oiled Leather, imageUrl: 'https://web.archive.org/web/20110513164921id_/http://www.reapermini.com/products/19055.gif'}
+        '19056': {name: Volcano Brown, imageUrl: 'https://web.archive.org/web/20110513164921id_/http://www.reapermini.com/products/19056.gif'}
+        '19057': {name: Chestnut Brown, imageUrl: 'https://web.archive.org/web/20110513164921id_/http://www.reapermini.com/products/19057.gif'}
+        '19058': {name: Walnut Brown, imageUrl: 'https://web.archive.org/web/20110513164922id_/http://www.reapermini.com/products/19058.gif'}
+        '19059': {name: Sable Brown, imageUrl: 'https://web.archive.org/web/20110513164922id_/http://www.reapermini.com/products/19059.gif'}
+        '19060': {name: Golden Brown, imageUrl: 'https://web.archive.org/web/20110513164922id_/http://www.reapermini.com/products/19060.gif'}
+        '19061': {name: Weathered Brown, imageUrl: 'https://web.archive.org/web/20110513164922id_/http://www.reapermini.com/products/19061.gif'}
+        '19062': {name: Rusted Brown, imageUrl: 'https://web.archive.org/web/20110513164922id_/http://www.reapermini.com/products/19062.gif'}
+        '19063': {name: Ruddy Brown, imageUrl: 'https://web.archive.org/web/20110513164922id_/http://www.reapermini.com/products/19063.gif'}
+        '19064': {name: Umber Brown, imageUrl: 'https://web.archive.org/web/20110513164922id_/http://www.reapermini.com/products/19064.gif'}
+        '19065': {name: Uniform Brown, imageUrl: 'https://web.archive.org/web/20110513164922id_/http://www.reapermini.com/products/19065.gif'}
+        '19066': {name: Faded Brown, imageUrl: 'https://web.archive.org/web/20110513164923id_/http://www.reapermini.com/products/19066.gif'}
+        '19067': {name: Blushing Flesh, imageUrl: 'https://web.archive.org/web/20110513164922id_/http://www.reapermini.com/products/19067.gif'}
+        '19068': {name: Sunburn Flesh, imageUrl: 'https://web.archive.org/web/20110513164922id_/http://www.reapermini.com/products/19068.gif'}
+        '19069': {name: Suntan Flesh, imageUrl: 'https://web.archive.org/web/20110513164922id_/http://www.reapermini.com/products/19069.gif'}
+        '19070': {name: Caucasian Flesh, imageUrl: 'https://web.archive.org/web/20110513164922id_/http://www.reapermini.com/products/19070.gif'}
+        '19071': {name: Maiden Flesh, imageUrl: 'https://web.archive.org/web/20110513164923id_/http://www.reapermini.com/products/19071.gif'}
+        '19072': {name: Golden Flesh, imageUrl: 'https://web.archive.org/web/20110513164923id_/http://www.reapermini.com/products/19072.gif'}
+        '19073': {name: Olive Flesh, imageUrl: 'https://web.archive.org/web/20110513164922id_/http://www.reapermini.com/products/19073.gif'}
+        '19074': {name: Elf Flesh, imageUrl: 'https://web.archive.org/web/20110513164923id_/http://www.reapermini.com/products/19074.gif'}
+        '19075': {name: Dwarf Flesh, imageUrl: 'https://web.archive.org/web/20110513164923id_/http://www.reapermini.com/products/19075.gif'}
+        '19076': {name: Dark Flesh, imageUrl: 'https://web.archive.org/web/20110513164923id_/http://www.reapermini.com/products/19076.gif'}
+        '19077': {name: Dragon White, imageUrl: 'https://web.archive.org/web/20110513164923id_/http://www.reapermini.com/products/19077.gif'}
+        '19078': {name: Linen White, imageUrl: 'https://web.archive.org/web/20110513164923id_/http://www.reapermini.com/products/19078.gif'}
+        '19079': {name: Leather White, imageUrl: 'https://web.archive.org/web/20110513164924id_/http://www.reapermini.com/products/19079.gif'}
+        '19080': {name: Spectral White, imageUrl: 'https://web.archive.org/web/20110513164924id_/http://www.reapermini.com/products/19080.gif'}
+        '19081': {name: Tusk Ivory, imageUrl: 'https://web.archive.org/web/20110513164924id_/http://www.reapermini.com/products/19081.gif'}
+        '19082': {name: Granite Grey, imageUrl: 'https://web.archive.org/web/20110513164924id_/http://www.reapermini.com/products/19082.gif'}
+        '19083': {name: Ash Grey, imageUrl: 'https://web.archive.org/web/20110513164924id_/http://www.reapermini.com/products/19083.gif'}
+        '19084': {name: Armor Grey, imageUrl: 'https://web.archive.org/web/20110513164924id_/http://www.reapermini.com/products/19084.gif'}
+        '19085': {name: Field Grey, imageUrl: 'https://web.archive.org/web/20110513164924id_/http://www.reapermini.com/products/19085.gif'}
+        '19086': {name: Soiled Grey, imageUrl: 'https://web.archive.org/web/20110513164924id_/http://www.reapermini.com/products/19086.gif'}
+        '19087': {name: Military Grey, imageUrl: 'https://web.archive.org/web/20110513164924id_/http://www.reapermini.com/products/19087.gif'}
+        '19088': {name: Neutral Grey, imageUrl: 'https://web.archive.org/web/20110513164924id_/http://www.reapermini.com/products/19088.gif'}
+        '19089': {name: Dragon Black, imageUrl: 'https://web.archive.org/web/20110513164924id_/http://www.reapermini.com/products/19089.gif'}
+        '19090': {name: Nightmare Black, imageUrl: 'https://web.archive.org/web/20110513164924id_/http://www.reapermini.com/products/19090.gif'}
+        '19091': {name: Blood Black, imageUrl: 'https://web.archive.org/web/20110513164924id_/http://www.reapermini.com/products/19091.gif'}
+        '19092': {name: Slime Black, imageUrl: 'https://web.archive.org/web/20110513164924id_/http://www.reapermini.com/products/19092.gif'}
+        '19093': {name: Faded Black, imageUrl: 'https://web.archive.org/web/20110513164924id_/http://www.reapermini.com/products/19093.gif'}
+        '19094': {name: Dragon Gold, type: Metallic, imageUrl: 'https://web.archive.org/web/20110513164925id_/http://www.reapermini.com/products/19094.gif'}
+        '19095': {name: Bright Gold, type: Metallic, imageUrl: 'https://web.archive.org/web/20110513164924id_/http://www.reapermini.com/products/19095.gif'}
+        '19096': {name: Plate Steel, type: Metallic, imageUrl: 'https://web.archive.org/web/20110513164924id_/http://www.reapermini.com/products/19096.gif'}
+        '19097': {name: Armor Steel, type: Metallic, imageUrl: 'https://web.archive.org/web/20110513164924id_/http://www.reapermini.com/products/19097.gif'}
+        '19098': {name: True Silver, type: Metallic, imageUrl: 'https://web.archive.org/web/20110513164924id_/http://www.reapermini.com/products/19098.gif'}
+        '19099': {name: Bright Copper, type: Metallic, imageUrl: 'https://web.archive.org/web/20110513164925id_/http://www.reapermini.com/products/19099.gif'}
+        '19100': {name: Gun Metal, type: Metallic, imageUrl: 'https://web.archive.org/web/20110513164925id_/http://www.reapermini.com/products/19100.gif'}
+        '19101': {name: Red Steel, type: Metallic, imageUrl: 'https://web.archive.org/web/20110513164925id_/http://www.reapermini.com/products/19101.gif'}
+        '19102': {name: Green Steel, type: Metallic, imageUrl: 'https://web.archive.org/web/20110513164925id_/http://www.reapermini.com/products/19102.gif'}
+        '19103': {name: Blue Steel, type: Metallic, imageUrl: 'https://web.archive.org/web/20110513164925id_/http://www.reapermini.com/products/19103.gif'}
+        '19104': {name: Moon Silver, type: Metallic, imageUrl: 'https://web.archive.org/web/20110513164925id_/http://www.reapermini.com/products/19104.gif'}
+        '19105': {name: Brown Ink, type: Ink, imageUrl: 'https://web.archive.org/web/20110513164925id_/http://www.reapermini.com/products/19105.gif'}
+        '19106': {name: Flesh Ink, type: Ink, imageUrl: 'https://web.archive.org/web/20110513164925id_/http://www.reapermini.com/products/19106.gif'}
+        '19107': {name: Black Ink, type: Ink, imageUrl: 'https://web.archive.org/web/20110513164925id_/http://www.reapermini.com/products/19107.gif'}
+        '19108': {name: White Primer, imageUrl: 'https://web.archive.org/web/20110513164925id_/http://www.reapermini.com/products/19108.gif'}
+    - set: Pro Paints
+      url: https://web.archive.org/web/20070624152334/http://www.reapermini.com/Paints/pro
+      status: discontinued
+      paints:
+        '8001': {name: Blood Red, imageUrl: 'https://web.archive.org/web/20150205212403id_/http://www.reapermini.com/products/8001.gif'}
+        '8002': {name: Firehawk Red, imageUrl: 'https://web.archive.org/web/20150205212403id_/http://www.reapermini.com/products/8002.gif'}
+        '8003': {name: Dragon Red, imageUrl: 'https://web.archive.org/web/20150205212403id_/http://www.reapermini.com/products/8003.gif'}
+        '8004': {name: Ember Orange, imageUrl: 'https://web.archive.org/web/20150205212403id_/http://www.reapermini.com/products/8004.gif'}
+        '8005': {name: Desert Gold, imageUrl: 'https://web.archive.org/web/20150205212403id_/http://www.reapermini.com/products/8005.gif'}
+        '8006': {name: Spring Yellow, imageUrl: 'https://web.archive.org/web/20150205212403id_/http://www.reapermini.com/products/8006.gif'}
+        '8007': {name: Sunlight, imageUrl: 'https://web.archive.org/web/20150205212404id_/http://www.reapermini.com/products/8007.gif'}
+        '8008': {name: Elven Green, imageUrl: 'https://web.archive.org/web/20150205212404id_/http://www.reapermini.com/products/8008.gif'}
+        '8009': {name: Kilt Green, imageUrl: 'https://web.archive.org/web/20150205212405id_/http://www.reapermini.com/products/8009.gif'}
+        '8010': {name: Emerald, imageUrl: 'https://web.archive.org/web/20150205212404id_/http://www.reapermini.com/products/8010.gif'}
+        '8011': {name: Plains, imageUrl: 'https://web.archive.org/web/20150205212404id_/http://www.reapermini.com/products/8011.gif'}
+        '8012': {name: Breonne Navy Blue, imageUrl: 'https://web.archive.org/web/20150205212404id_/http://www.reapermini.com/products/8012.gif'}
+        '8013': {name: Night Sky, imageUrl: 'https://web.archive.org/web/20150205212404id_/http://www.reapermini.com/products/8013.gif'}
+        '8014': {name: Dragon Blue, imageUrl: 'https://web.archive.org/web/20150205212404id_/http://www.reapermini.com/products/8014.gif'}
+        '8015': {name: Ice Blue, imageUrl: 'https://web.archive.org/web/20150205212404id_/http://www.reapermini.com/products/8015.gif'}
+        '8016': {name: Dark Purple, imageUrl: 'https://web.archive.org/web/20150205212404id_/http://www.reapermini.com/products/8016.gif'}
+        '8017': {name: Liche Purple, imageUrl: 'https://web.archive.org/web/20150205212404id_/http://www.reapermini.com/products/8017.gif'}
+        '8018': {name: Rose Quartz, imageUrl: 'https://web.archive.org/web/20150205212404id_/http://www.reapermini.com/products/8018.gif'}
+        '8019': {name: Armor Gray, imageUrl: 'https://web.archive.org/web/20150205212404id_/http://www.reapermini.com/products/8019.gif'}
+        '8020': {name: Ash Gray, imageUrl: 'https://web.archive.org/web/20150205212405id_/http://www.reapermini.com/products/8020.gif'}
+        '8021': {name: Granite, imageUrl: 'https://web.archive.org/web/20150205212404id_/http://www.reapermini.com/products/8021.gif'}
+        '8022': {name: Dove Gray, imageUrl: 'https://web.archive.org/web/20150205212404id_/http://www.reapermini.com/products/8022.gif'}
+        '8023': {name: Walnut, imageUrl: 'https://web.archive.org/web/20150205212404id_/http://www.reapermini.com/products/8023.gif'}
+        '8024': {name: Woodland Brown, imageUrl: 'https://web.archive.org/web/20150205212405id_/http://www.reapermini.com/products/8024.gif'}
+        '8025': {name: Volcano Brown, imageUrl: 'https://web.archive.org/web/20150205212405id_/http://www.reapermini.com/products/8025.gif'}
+        '8026': {name: Chestnut, imageUrl: 'https://web.archive.org/web/20150205212405id_/http://www.reapermini.com/products/8026.gif'}
+        '8027': {name: Hill Giant Brown, imageUrl: 'https://web.archive.org/web/20150205212405id_/http://www.reapermini.com/products/8027.gif'}
+        '8028': {name: Buckskin, imageUrl: 'https://web.archive.org/web/20150205212405id_/http://www.reapermini.com/products/8028.gif'}
+        '8029': {name: Caucasian Flesh, imageUrl: 'https://web.archive.org/web/20150205212405id_/http://www.reapermini.com/products/8029.gif'}
+        '8030': {name: Fair Maiden, imageUrl: 'https://web.archive.org/web/20150205212405id_/http://www.reapermini.com/products/8030.gif'}
+        '8031': {name: Ruddy Flesh, imageUrl: 'https://web.archive.org/web/20150205212406id_/http://www.reapermini.com/products/8031.gif'}
+        '8032': {name: Dwarf Flesh, imageUrl: 'https://web.archive.org/web/20150205212406id_/http://www.reapermini.com/products/8032.gif'}
+        '8033': {name: Orc Flesh, imageUrl: 'https://web.archive.org/web/20150205212406id_/http://www.reapermini.com/products/8033.gif'}
+        '8034': {name: Ghoul Gray, imageUrl: 'https://web.archive.org/web/20150205212406id_/http://www.reapermini.com/products/8034.gif'}
+        '8035': {name: Olive, imageUrl: 'https://web.archive.org/web/20150205212406id_/http://www.reapermini.com/products/8035.gif'}
+        '8036': {name: Bloodstone, imageUrl: 'https://web.archive.org/web/20150205212406id_/http://www.reapermini.com/products/8036.gif'}
+        '8037': {name: Sea Foam, imageUrl: 'https://web.archive.org/web/20150205212406id_/http://www.reapermini.com/products/8037.gif'}
+        '8038': {name: Ivory, imageUrl: 'https://web.archive.org/web/20150205212406id_/http://www.reapermini.com/products/8038.gif'}
+        '8039': {name: White Leather, imageUrl: 'https://web.archive.org/web/20150205212406id_/http://www.reapermini.com/products/8039.gif'}
+        '8040': {name: Linen White, imageUrl: 'https://web.archive.org/web/20150205212406id_/http://www.reapermini.com/products/8040.gif'}
+        '8041': {name: Dragon White, imageUrl: 'https://web.archive.org/web/20150205212406id_/http://www.reapermini.com/products/8041.gif'}
+        '8042': {name: Dragon Black, imageUrl: 'https://web.archive.org/web/20150205212407id_/http://www.reapermini.com/products/8042.gif'}
+        '8043': {name: Oiled Leather, imageUrl: 'https://web.archive.org/web/20150205212406id_/http://www.reapermini.com/products/8043.gif'}
+        '8044': {name: Slate, imageUrl: 'https://web.archive.org/web/20150205212406id_/http://www.reapermini.com/products/8044.gif'}
+        '8045': {name: Pink, imageUrl: 'https://web.archive.org/web/20150205212406id_/http://www.reapermini.com/products/8045.gif'}
+        '8046': {name: Maroon, imageUrl: 'https://web.archive.org/web/20150205212407id_/http://www.reapermini.com/products/8046.gif'}
+        '8047': {name: Slime, imageUrl: 'https://web.archive.org/web/20150205212406id_/http://www.reapermini.com/products/8047.gif'}
+        '8048': {name: Aged Red Brick, imageUrl: 'https://web.archive.org/web/20150205212406id_/http://www.reapermini.com/products/8048.gif'}
+        '8049': {name: Troll Flesh, imageUrl: 'https://web.archive.org/web/20150205212406id_/http://www.reapermini.com/products/8049.gif'}
+        '8050': {name: Hawkwood, imageUrl: 'https://web.archive.org/web/20150205212407id_/http://www.reapermini.com/products/8050.gif'}
+        '8051': {name: Ocean Blue, imageUrl: 'https://web.archive.org/web/20150205212407id_/http://www.reapermini.com/products/8051.gif'}
+        '8052': {name: Stone Gray, imageUrl: 'https://web.archive.org/web/20150205212407id_/http://www.reapermini.com/products/8052.gif'}
+        '8053': {name: Amethyst, imageUrl: 'https://web.archive.org/web/20150205212407id_/http://www.reapermini.com/products/8053.gif'}
+        '8054': {name: Burnt Orange, imageUrl: 'https://web.archive.org/web/20150205212407id_/http://www.reapermini.com/products/8054.gif'}
+        '8055': {name: Gloss Black, imageUrl: 'https://web.archive.org/web/20150205212407id_/http://www.reapermini.com/products/8055.gif'}
+        '8056': {name: Gnoll Flesh, imageUrl: 'https://web.archive.org/web/20150205212407id_/http://www.reapermini.com/products/8056.gif'}
+        '8057': {name: Sage, imageUrl: 'https://web.archive.org/web/20150205212407id_/http://www.reapermini.com/products/8057.gif'}
+        '8058': {name: Pine, imageUrl: 'https://web.archive.org/web/20150205212407id_/http://www.reapermini.com/products/8058.gif'}
+        '8059': {name: Mold, imageUrl: 'https://web.archive.org/web/20150205212407id_/http://www.reapermini.com/products/8059.gif'}
+        '8060': {name: Moss, imageUrl: 'https://web.archive.org/web/20150205212408id_/http://www.reapermini.com/products/8060.gif'}
+        '8061': {name: Astral Blue, imageUrl: 'https://web.archive.org/web/20150205212408id_/http://www.reapermini.com/products/8061.gif'}
+        '8062': {name: Pegasus Blue, imageUrl: 'https://web.archive.org/web/20150205212408id_/http://www.reapermini.com/products/8062.gif'}
+        '8063': {name: Glacier Blue, imageUrl: 'https://web.archive.org/web/20150205212408id_/http://www.reapermini.com/products/8063.gif'}
+        '8064': {name: Fairy Blush, imageUrl: 'https://web.archive.org/web/20150205212408id_/http://www.reapermini.com/products/8064.gif'}
+        '8065': {name: Elderberry, imageUrl: 'https://web.archive.org/web/20150205212408id_/http://www.reapermini.com/products/8065.gif'}
+        '8066': {name: Rust, imageUrl: 'https://web.archive.org/web/20150205212408id_/http://www.reapermini.com/products/8066.gif'}
+        '8067': {name: Shield Brown, imageUrl: 'https://web.archive.org/web/20150205212408id_/http://www.reapermini.com/products/8067.gif'}
+        '8068': {name: Blue-Black, imageUrl: 'https://web.archive.org/web/20150205212408id_/http://www.reapermini.com/products/8068.gif'}
+        '8069': {name: Bright Blue, imageUrl: 'https://web.archive.org/web/20150205212408id_/http://www.reapermini.com/products/8069.gif'}
+        '8070': {name: Bright Red, imageUrl: 'https://web.archive.org/web/20150205212408id_/http://www.reapermini.com/products/8070.gif'}
+        '8071': {name: Bright Orange, imageUrl: 'https://web.archive.org/web/20150205212408id_/http://www.reapermini.com/products/8071.gif'}
+        '8072': {name: Griffon Tan, imageUrl: 'https://web.archive.org/web/20150205212408id_/http://www.reapermini.com/products/8072.gif'}
+        '8073': {name: White Brush-On Primer, imageUrl: 'https://web.archive.org/web/20150205212408id_/http://www.reapermini.com/products/8073.gif'}
+        '8074': {name: Gloss Finish, imageUrl: 'https://web.archive.org/web/20150205212408id_/http://www.reapermini.com/products/8074.gif'}
+        '8101': {name: Steel Plate Metallic, type: Metallic, imageUrl: 'https://web.archive.org/web/20150205212408id_/http://www.reapermini.com/products/8101.gif'}
+        '8102': {name: True Silver Metallic, type: Metallic, imageUrl: 'https://web.archive.org/web/20150205212408id_/http://www.reapermini.com/products/8102.gif'}
+        '8103': {name: Dragon Gold Metallic, type: Metallic, imageUrl: 'https://web.archive.org/web/20150205212408id_/http://www.reapermini.com/products/8103.gif'}
+        '8104': {name: Bright Gold Metallic, type: Metallic, imageUrl: 'https://web.archive.org/web/20150205212408id_/http://www.reapermini.com/products/8104.gif'}
+        '8105': {name: Brass Metallic, type: Metallic, imageUrl: 'https://web.archive.org/web/20150205212408id_/http://www.reapermini.com/products/8105.gif'}
+        '8106': {name: Copper Metallic, type: Metallic, imageUrl: 'https://web.archive.org/web/20150205212408id_/http://www.reapermini.com/products/8106.gif'}
+        '8107': {name: Blue Steel Metallic, type: Metallic, imageUrl: 'https://web.archive.org/web/20150205212408id_/http://www.reapermini.com/products/8107.gif'}
+        '8108': {name: Green Steel Metallic, type: Metallic, imageUrl: 'https://web.archive.org/web/20150205212408id_/http://www.reapermini.com/products/8108.gif'}
+        '8109': {name: Fire Glow Metallic, type: Metallic, imageUrl: 'https://web.archive.org/web/20150205212409id_/http://www.reapermini.com/products/8109.gif'}
+        '8110': {name: Red Steel Metallic, type: Metallic, imageUrl: 'https://web.archive.org/web/20150205212409id_/http://www.reapermini.com/products/8110.gif'}
+        '8111': {name: Gun Metal, type: Metallic, imageUrl: 'https://web.archive.org/web/20150205212409id_/http://www.reapermini.com/products/8111.gif'}
+        '8112': {name: Pewter, type: Metallic, imageUrl: 'https://web.archive.org/web/20150205212409id_/http://www.reapermini.com/products/8112.gif'}
+        '8113': {name: Purple Steel, type: Metallic, imageUrl: 'https://web.archive.org/web/20150205212409id_/http://www.reapermini.com/products/8113.gif'}
+        '8201': {name: Ruby Red Ink, type: Ink, imageUrl: 'https://web.archive.org/web/20150205212409id_/http://www.reapermini.com/products/8201.gif'}
+        '8202': {name: Emerald Green Ink, type: Ink, imageUrl: 'https://web.archive.org/web/20150205212409id_/http://www.reapermini.com/products/8202.gif'}
+        '8203': {name: Sapphire Blue Ink, type: Ink, imageUrl: 'https://web.archive.org/web/20150205212409id_/http://www.reapermini.com/products/8203.gif'}
+        '8204': {name: Lemon Yellow Ink, type: Ink, imageUrl: 'https://web.archive.org/web/20150205212409id_/http://www.reapermini.com/products/8204.gif'}
+        '8205': {name: Flesh Shading Ink, type: Ink, imageUrl: 'https://web.archive.org/web/20150205212409id_/http://www.reapermini.com/products/8205.gif'}
+        '8206': {name: Wood Shading Ink, type: Ink, imageUrl: 'https://web.archive.org/web/20150205212409id_/http://www.reapermini.com/products/8206.gif'}
+        '8207': {name: Black Ink Wash, type: Wash, imageUrl: 'https://web.archive.org/web/20150205212409id_/http://www.reapermini.com/products/8207.gif'}
+        '8208': {name: Ink Extender (Clear), imageUrl: 'https://web.archive.org/web/20150205212409id_/http://www.reapermini.com/products/8208.gif'}
+        '8209': {name: Purple Ink, type: Ink, imageUrl: 'https://web.archive.org/web/20150205212409id_/http://www.reapermini.com/products/8209.gif'}
+        '8301': {name: Pearl White, imageUrl: 'https://web.archive.org/web/20150205212409id_/http://www.reapermini.com/products/8301.gif'}
+        '8302': {name: Conch Pink, imageUrl: 'https://web.archive.org/web/20150205212410id_/http://www.reapermini.com/products/8302.gif'}
+        '8303': {name: Gold Silk, imageUrl: 'https://web.archive.org/web/20150205212409id_/http://www.reapermini.com/products/8303.gif'}
+        '8304': {name: Mandarin Orange, imageUrl: 'https://web.archive.org/web/20150205212409id_/http://www.reapermini.com/products/8304.gif'}
+        '8305': {name: Coral, imageUrl: 'https://web.archive.org/web/20150205212410id_/http://www.reapermini.com/products/8305.gif'}
+        '8306': {name: Rose Petal, imageUrl: 'https://web.archive.org/web/20150205212409id_/http://www.reapermini.com/products/8306.gif'}
+        '8307': {name: Orchid, imageUrl: 'https://web.archive.org/web/20150205212409id_/http://www.reapermini.com/products/8307.gif'}
+        '8308': {name: Mint Green, imageUrl: 'https://web.archive.org/web/20150205212409id_/http://www.reapermini.com/products/8308.gif'}
+        '8309': {name: Aqua Green, imageUrl: 'https://web.archive.org/web/20150205212409id_/http://www.reapermini.com/products/8309.gif'}
+        '8310': {name: Cornflower, imageUrl: 'https://web.archive.org/web/20150205212409id_/http://www.reapermini.com/products/8310.gif'}
+        '8311': {name: Frost, imageUrl: 'https://web.archive.org/web/20150205212410id_/http://www.reapermini.com/products/8311.gif'}
+        '8312': {name: Lavender, imageUrl: 'https://web.archive.org/web/20150205212410id_/http://www.reapermini.com/products/8312.gif'}

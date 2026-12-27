@@ -8,6 +8,31 @@ source: Games Workshop trade and storefront evidence (data/paints/rosters)
 license: Scraped
 paints:
   - name: Abaddon Black
+    id: citadel-colour/abaddon-black-air-99189958015
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:28-15/air/12ml
+    lineage: gw:28-15
+    productCode: '99189958015'
+    skus:
+      - code: '99189958015'
+    supersededBy: citadel-colour/abaddon-black-air
+    details:
+      set: Air
+      r: 0
+      g: 0
+      b: 0
+      hex: '#000000'
+      colourFamily: Black
+      volumeMl: 12
+      container: pot
+      type: Air
+      finish: Matte
+  - name: Abaddon Black
     id: citadel-colour/abaddon-black-air
     category: paint
     status: suspected-discontinued
@@ -25,6 +50,8 @@ paints:
       - code: '99189958067'
       - code: '99189958145'
         ean: '5011921182848'
+    supersedes:
+      - citadel-colour/abaddon-black-air-99189958015
     supersededBy: warhammer-colour/abaddon-black-air
     details:
       set: Air
@@ -34,6 +61,31 @@ paints:
       hex: '#000000'
       colourFamily: Black
       volumeMl: 24
+      container: pot
+      type: Air
+      finish: Matte
+  - name: Administratum Grey
+    id: citadel-colour/administratum-grey-air-99189958044
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:28-44/air/12ml
+    lineage: gw:28-44
+    productCode: '99189958044'
+    skus:
+      - code: '99189958044'
+    supersededBy: citadel-colour/administratum-grey-air
+    details:
+      set: Air
+      r: 143
+      g: 150
+      b: 144
+      hex: '#8F9690'
+      colourFamily: Grey
+      volumeMl: 12
       container: pot
       type: Air
       finish: Matte
@@ -57,6 +109,8 @@ paints:
       - code: '99189958096'
       - code: '99189958174'
         ean: '5011921183340'
+    supersedes:
+      - citadel-colour/administratum-grey-air-99189958044
     supersededBy: warhammer-colour/administratum-grey-air
     details:
       set: Air
@@ -66,6 +120,31 @@ paints:
       hex: '#8F9690'
       colourFamily: Grey
       volumeMl: 24
+      container: pot
+      type: Air
+      finish: Matte
+  - name: Air Caste Thinner
+    id: citadel-colour/air-caste-thinner-air
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    colourless: true
+    role: medium
+    firstSeen: '2026-12-27'
+    releaseKey: gw:28-34/air/12ml
+    lineage: gw:28-34
+    productCode: '99189958034'
+    skus:
+      - code: '99189958034'
+    supersededBy: citadel-colour/air-caste-thinner
+    details:
+      set: Air
+      r: 0
+      g: 0
+      b: 0
+      hex: ''
+      volumeMl: 12
       container: pot
       type: Air
       finish: Matte
@@ -92,6 +171,8 @@ paints:
       - code: '99189958164'
         ean: '5011921183159'
         introduced: '2022-06-13'
+    supersedes:
+      - citadel-colour/air-caste-thinner-air
     supersededBy: warhammer-colour/air-caste-thinner
     details:
       set: Air
@@ -138,6 +219,31 @@ paints:
       type: Air
       finish: Matte
   - name: Averland Sunset
+    id: citadel-colour/averland-sunset-air-99189958001
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:28-01/air/12ml
+    lineage: gw:28-01
+    productCode: '99189958001'
+    skus:
+      - code: '99189958001'
+    supersededBy: citadel-colour/averland-sunset-air
+    details:
+      set: Air
+      r: 251
+      g: 184
+      b: 28
+      hex: '#FBB81C'
+      colourFamily: Yellow
+      volumeMl: 12
+      container: pot
+      type: Air
+      finish: Matte
+  - name: Averland Sunset
     id: citadel-colour/averland-sunset-air
     category: paint
     status: suspected-discontinued
@@ -159,6 +265,8 @@ paints:
       - code: '99189958131'
         ean: '5011921182596'
         introduced: '2022-06-13'
+    supersedes:
+      - citadel-colour/averland-sunset-air-99189958001
     supersededBy: warhammer-colour/averland-sunset-air
     details:
       set: Air
@@ -168,6 +276,30 @@ paints:
       hex: '#FBB81C'
       colourFamily: Yellow
       volumeMl: 24
+      container: pot
+      type: Air
+      finish: Matte
+  - name: Balor Brown
+    id: citadel-colour/balor-brown-air-99189958040
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:28-40/air/12ml
+    lineage: gw:28-40
+    productCode: '99189958040'
+    skus:
+      - code: '99189958040'
+    supersededBy: citadel-colour/balor-brown-air
+    details:
+      set: Air
+      r: 135
+      g: 84
+      b: 8
+      hex: '#875408'
+      volumeMl: 12
       container: pot
       type: Air
       finish: Matte
@@ -187,6 +319,8 @@ paints:
     skus:
       - code: '99189958092'
         withdrawn: '2022-06-13'
+    supersedes:
+      - citadel-colour/balor-brown-air-99189958040
     details:
       set: Air
       r: 135
@@ -197,6 +331,31 @@ paints:
       container: pot
       type: Air
       finish: Matte
+  - name: Balthasar Gold
+    id: citadel-colour/balthasar-gold-air-99189958017
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:28-17/air/12ml
+    lineage: gw:28-17
+    productCode: '99189958017'
+    skus:
+      - code: '99189958017'
+    supersededBy: citadel-colour/balthasar-gold-air
+    details:
+      set: Air
+      r: 167
+      g: 115
+      b: 83
+      hex: '#A77353'
+      colourFamily: Gold
+      volumeMl: 12
+      container: pot
+      type: Air
+      finish: Metallic
   - name: Balthasar Gold
     id: citadel-colour/balthasar-gold-air
     category: paint
@@ -219,6 +378,8 @@ paints:
       - code: '99189958147'
         ean: '5011921182862'
         introduced: '2022-05-30'
+    supersedes:
+      - citadel-colour/balthasar-gold-air-99189958017
     supersededBy: warhammer-colour/balthasar-gold-air
     details:
       set: Air
@@ -231,6 +392,31 @@ paints:
       container: pot
       type: Air
       finish: Metallic
+  - name: Baneblade Brown
+    id: citadel-colour/baneblade-brown-air-99189958042
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:28-42/air/12ml
+    lineage: gw:28-42
+    productCode: '99189958042'
+    skus:
+      - code: '99189958042'
+    supersededBy: citadel-colour/baneblade-brown-air
+    details:
+      set: Air
+      r: 143
+      g: 124
+      b: 104
+      hex: '#8F7C68'
+      colourFamily: Brown
+      volumeMl: 12
+      container: pot
+      type: Air
+      finish: Matte
   - name: Baneblade Brown
     id: citadel-colour/baneblade-brown-air
     category: paint
@@ -251,6 +437,8 @@ paints:
       - code: '99189958094'
       - code: '99189958172'
         ean: '5011921183326'
+    supersedes:
+      - citadel-colour/baneblade-brown-air-99189958042
     supersededBy: warhammer-colour/baneblade-brown-air
     details:
       set: Air
@@ -260,6 +448,30 @@ paints:
       hex: '#8F7C68'
       colourFamily: Brown
       volumeMl: 24
+      container: pot
+      type: Air
+      finish: Matte
+  - name: Caledor Sky
+    id: citadel-colour/caledor-sky-air-99189958006
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:28-06/air/12ml
+    lineage: gw:28-06
+    productCode: '99189958006'
+    skus:
+      - code: '99189958006'
+    supersededBy: citadel-colour/caledor-sky-air
+    details:
+      set: Air
+      r: 54
+      g: 102
+      b: 153
+      hex: '#366699'
+      volumeMl: 12
       container: pot
       type: Air
       finish: Matte
@@ -279,6 +491,8 @@ paints:
     skus:
       - code: '99189958058'
         withdrawn: '2022-06-13'
+    supersedes:
+      - citadel-colour/caledor-sky-air-99189958006
     details:
       set: Air
       r: 54
@@ -286,6 +500,30 @@ paints:
       b: 153
       hex: '#366699'
       volumeMl: 24
+      container: pot
+      type: Air
+      finish: Matte
+  - name: Calgar Blue
+    id: citadel-colour/calgar-blue-air-99189958024
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:28-24/air/12ml
+    lineage: gw:28-24
+    productCode: '99189958024'
+    skus:
+      - code: '99189958024'
+    supersededBy: citadel-colour/calgar-blue-air
+    details:
+      set: Air
+      r: 42
+      g: 73
+      b: 127
+      hex: '#2A497F'
+      volumeMl: 12
       container: pot
       type: Air
       finish: Matte
@@ -305,6 +543,8 @@ paints:
     skus:
       - code: '99189958076'
         withdrawn: '2022-06-13'
+    supersedes:
+      - citadel-colour/calgar-blue-air-99189958024
     details:
       set: Air
       r: 42
@@ -312,6 +552,31 @@ paints:
       b: 127
       hex: '#2A497F'
       volumeMl: 24
+      container: pot
+      type: Air
+      finish: Matte
+  - name: Caliban Green
+    id: citadel-colour/caliban-green-air-99189958007
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:28-07/air/12ml
+    lineage: gw:28-07
+    productCode: '99189958007'
+    skus:
+      - code: '99189958007'
+    supersededBy: citadel-colour/caliban-green-air
+    details:
+      set: Air
+      r: 0
+      g: 61
+      b: 21
+      hex: '#003D15'
+      colourFamily: Green
+      volumeMl: 12
       container: pot
       type: Air
       finish: Matte
@@ -337,6 +602,8 @@ paints:
       - code: '99189958137'
         ean: '5011921182763'
         introduced: '2022-05-16'
+    supersedes:
+      - citadel-colour/caliban-green-air-99189958007
     supersededBy: warhammer-colour/caliban-green-air
     details:
       set: Air
@@ -382,6 +649,31 @@ paints:
       type: Air
       finish: Matte
   - name: Castellan Green
+    id: citadel-colour/castellan-green-air-99189958008
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:28-08/air/12ml
+    lineage: gw:28-08
+    productCode: '99189958008'
+    skus:
+      - code: '99189958008'
+    supersededBy: citadel-colour/castellan-green-air
+    details:
+      set: Air
+      r: 38
+      g: 71
+      b: 21
+      hex: '#264715'
+      colourFamily: Green
+      volumeMl: 12
+      container: pot
+      type: Air
+      finish: Matte
+  - name: Castellan Green
     id: citadel-colour/castellan-green-air
     category: paint
     status: suspected-discontinued
@@ -403,6 +695,8 @@ paints:
       - code: '99189958138'
         ean: '5011921182770'
         introduced: '2022-06-13'
+    supersedes:
+      - citadel-colour/castellan-green-air-99189958008
     supersededBy: warhammer-colour/castellan-green-air
     details:
       set: Air
@@ -528,6 +822,31 @@ paints:
       type: Air
       finish: Matte
   - name: Dawnstone
+    id: citadel-colour/dawnstone-air-99189958043
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:28-43/air/12ml
+    lineage: gw:28-43
+    productCode: '99189958043'
+    skus:
+      - code: '99189958043'
+    supersededBy: citadel-colour/dawnstone-air
+    details:
+      set: Air
+      r: 105
+      g: 112
+      b: 104
+      hex: '#697068'
+      colourFamily: Grey
+      volumeMl: 12
+      container: pot
+      type: Air
+      finish: Matte
+  - name: Dawnstone
     id: citadel-colour/dawnstone-air
     category: paint
     status: suspected-discontinued
@@ -549,6 +868,8 @@ paints:
       - code: '99189958173'
         ean: '5011921183333'
         introduced: '2022-06-20'
+    supersedes:
+      - citadel-colour/dawnstone-air-99189958043
     supersededBy: warhammer-colour/dawnstone-air
     details:
       set: Air
@@ -588,6 +909,30 @@ paints:
       type: Air
       finish: Matte
   - name: Deathclaw Brown
+    id: citadel-colour/deathclaw-brown-air-99189958038
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:28-38/air/12ml
+    lineage: gw:28-38
+    productCode: '99189958038'
+    skus:
+      - code: '99189958038'
+    supersededBy: citadel-colour/deathclaw-brown-air
+    details:
+      set: Air
+      r: 175
+      g: 99
+      b: 79
+      hex: '#AF634F'
+      volumeMl: 12
+      container: pot
+      type: Air
+      finish: Matte
+  - name: Deathclaw Brown
     id: citadel-colour/deathclaw-brown-air
     category: paint
     status: discontinued
@@ -603,6 +948,8 @@ paints:
     skus:
       - code: '99189958090'
         withdrawn: '2022-06-13'
+    supersedes:
+      - citadel-colour/deathclaw-brown-air-99189958038
     details:
       set: Air
       r: 175
@@ -640,6 +987,31 @@ paints:
       type: Air
       finish: Matte
   - name: Deathworld Forest
+    id: citadel-colour/deathworld-forest-air-99189958009
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:28-09/air/12ml
+    lineage: gw:28-09
+    productCode: '99189958009'
+    skus:
+      - code: '99189958009'
+    supersededBy: citadel-colour/deathworld-forest-air
+    details:
+      set: Air
+      r: 85
+      g: 98
+      b: 41
+      hex: '#556229'
+      colourFamily: Green
+      volumeMl: 12
+      container: pot
+      type: Air
+      finish: Matte
+  - name: Deathworld Forest
     id: citadel-colour/deathworld-forest-air
     category: paint
     status: suspected-discontinued
@@ -661,6 +1033,8 @@ paints:
       - code: '99189958139'
         ean: '5011921182787'
         introduced: '2022-06-20'
+    supersedes:
+      - citadel-colour/deathworld-forest-air-99189958009
     supersededBy: warhammer-colour/deathworld-forest-air
     details:
       set: Air
@@ -670,6 +1044,30 @@ paints:
       hex: '#556229'
       colourFamily: Green
       volumeMl: 24
+      container: pot
+      type: Air
+      finish: Matte
+  - name: Dryad Bark
+    id: citadel-colour/dryad-bark-air-99189958013
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:28-13/air/12ml
+    lineage: gw:28-13
+    productCode: '99189958013'
+    skus:
+      - code: '99189958013'
+    supersededBy: citadel-colour/dryad-bark-air
+    details:
+      set: Air
+      r: 43
+      g: 42
+      b: 36
+      hex: '#2B2A24'
+      volumeMl: 12
       container: pot
       type: Air
       finish: Matte
@@ -689,6 +1087,8 @@ paints:
     skus:
       - code: '99189958065'
         withdrawn: '2022-06-13'
+    supersedes:
+      - citadel-colour/dryad-bark-air-99189958013
     details:
       set: Air
       r: 43
@@ -732,6 +1132,31 @@ paints:
       type: Air
       finish: Matte
   - name: Elysian Green
+    id: citadel-colour/elysian-green-air-99189958031
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:28-31/air/12ml
+    lineage: gw:28-31
+    productCode: '99189958031'
+    skus:
+      - code: '99189958031'
+    supersededBy: citadel-colour/elysian-green-air
+    details:
+      set: Air
+      r: 107
+      g: 140
+      b: 55
+      hex: '#6B8C37'
+      colourFamily: Green
+      volumeMl: 12
+      container: pot
+      type: Air
+      finish: Matte
+  - name: Elysian Green
     id: citadel-colour/elysian-green-air
     category: paint
     status: suspected-discontinued
@@ -753,6 +1178,8 @@ paints:
       - code: '99189958161'
         ean: '5011921183081'
         introduced: '2022-06-20'
+    supersedes:
+      - citadel-colour/elysian-green-air-99189958031
     supersededBy: warhammer-colour/elysian-green-air
     details:
       set: Air
@@ -762,6 +1189,31 @@ paints:
       hex: '#6B8C37'
       colourFamily: Green
       volumeMl: 24
+      container: pot
+      type: Air
+      finish: Matte
+  - name: Evil Sunz Scarlet
+    id: citadel-colour/evil-sunz-scarlet-air-99189958022
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:28-22/air/12ml
+    lineage: gw:28-22
+    productCode: '99189958022'
+    skus:
+      - code: '99189958022'
+    supersededBy: citadel-colour/evil-sunz-scarlet-air
+    details:
+      set: Air
+      r: 192
+      g: 20
+      b: 17
+      hex: '#C01411'
+      colourFamily: Red
+      volumeMl: 12
       container: pot
       type: Air
       finish: Matte
@@ -787,6 +1239,8 @@ paints:
       - code: '99189958152'
         ean: '5011921182916'
         introduced: '2022-06-13'
+    supersedes:
+      - citadel-colour/evil-sunz-scarlet-air-99189958022
     supersededBy: warhammer-colour/evil-sunz-scarlet-air
     details:
       set: Air
@@ -796,6 +1250,31 @@ paints:
       hex: '#C01411'
       colourFamily: Red
       volumeMl: 24
+      container: pot
+      type: Air
+      finish: Matte
+  - name: Fenrisian Grey
+    id: citadel-colour/fenrisian-grey-air-99189958051
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:28-51/air/12ml
+    lineage: gw:28-51
+    productCode: '99189958051'
+    skus:
+      - code: '99189958051'
+    supersededBy: citadel-colour/fenrisian-grey-air
+    details:
+      set: Air
+      r: 109
+      g: 148
+      b: 179
+      hex: '#6D94B3'
+      colourFamily: Grey
+      volumeMl: 12
       container: pot
       type: Air
       finish: Matte
@@ -821,6 +1300,8 @@ paints:
       - code: '99189958181'
         ean: '5011921183449'
         introduced: '2022-06-13'
+    supersedes:
+      - citadel-colour/fenrisian-grey-air-99189958051
     supersededBy: warhammer-colour/fenrisian-grey-air
     details:
       set: Air
@@ -830,6 +1311,31 @@ paints:
       hex: '#6D94B3'
       colourFamily: Grey
       volumeMl: 24
+      container: pot
+      type: Air
+      finish: Matte
+  - name: Flash Gitz Yellow
+    id: citadel-colour/flash-gitz-yellow-air-99189958020
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:28-20/air/12ml
+    lineage: gw:28-20
+    productCode: '99189958020'
+    skus:
+      - code: '99189958020'
+    supersededBy: citadel-colour/flash-gitz-yellow-air
+    details:
+      set: Air
+      r: 255
+      g: 243
+      b: 0
+      hex: '#FFF300'
+      colourFamily: Yellow
+      volumeMl: 12
       container: pot
       type: Air
       finish: Matte
@@ -855,6 +1361,8 @@ paints:
       - code: '99189958150'
         ean: '5011921182893'
         introduced: '2022-06-13'
+    supersedes:
+      - citadel-colour/flash-gitz-yellow-air-99189958020
     supersededBy: warhammer-colour/flash-gitz-yellow-air
     details:
       set: Air
@@ -894,6 +1402,30 @@ paints:
       type: Air
       finish: Matte
   - name: Genestealer Purple
+    id: citadel-colour/genestealer-purple-air-99189958023
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:28-23/air/12ml
+    lineage: gw:28-23
+    productCode: '99189958023'
+    skus:
+      - code: '99189958023'
+    supersededBy: citadel-colour/genestealer-purple-air
+    details:
+      set: Air
+      r: 118
+      g: 88
+      b: 165
+      hex: '#7658A5'
+      volumeMl: 12
+      container: pot
+      type: Air
+      finish: Matte
+  - name: Genestealer Purple
     id: citadel-colour/genestealer-purple-air
     category: paint
     status: discontinued
@@ -909,6 +1441,8 @@ paints:
     skus:
       - code: '99189958075'
         withdrawn: '2022-06-13'
+    supersedes:
+      - citadel-colour/genestealer-purple-air-99189958023
     details:
       set: Air
       r: 118
@@ -978,6 +1512,30 @@ paints:
       type: Air
       finish: Metallic
   - name: Ironbreaker
+    id: citadel-colour/ironbreaker-air-99189958047
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:28-47/air/12ml
+    lineage: gw:28-47
+    productCode: '99189958047'
+    skus:
+      - code: '99189958047'
+    supersededBy: citadel-colour/ironbreaker-air
+    details:
+      set: Air
+      r: 137
+      g: 144
+      b: 146
+      hex: '#899092'
+      volumeMl: 12
+      container: pot
+      type: Air
+      finish: Metallic
+  - name: Ironbreaker
     id: citadel-colour/ironbreaker-air
     category: paint
     status: discontinued
@@ -993,6 +1551,8 @@ paints:
     skus:
       - code: '99189958099'
         withdrawn: '2022-06-13'
+    supersedes:
+      - citadel-colour/ironbreaker-air-99189958047
     details:
       set: Air
       r: 137
@@ -1030,6 +1590,31 @@ paints:
       type: Air
       finish: Matte
   - name: Kantor Blue
+    id: citadel-colour/kantor-blue-air-99189958004
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:28-04/air/12ml
+    lineage: gw:28-04
+    productCode: '99189958004'
+    skus:
+      - code: '99189958004'
+    supersededBy: citadel-colour/kantor-blue-air
+    details:
+      set: Air
+      r: 2
+      g: 19
+      b: 78
+      hex: '#02134E'
+      colourFamily: Blue
+      volumeMl: 12
+      container: pot
+      type: Air
+      finish: Matte
+  - name: Kantor Blue
     id: citadel-colour/kantor-blue-air
     category: paint
     status: suspected-discontinued
@@ -1051,6 +1636,8 @@ paints:
       - code: '99189958134'
         ean: '5011921182671'
         introduced: '2022-04-19'
+    supersedes:
+      - citadel-colour/kantor-blue-air-99189958004
     supersededBy: warhammer-colour/kantor-blue-air
     details:
       set: Air
@@ -1060,6 +1647,30 @@ paints:
       hex: '#02134E'
       colourFamily: Blue
       volumeMl: 24
+      container: pot
+      type: Air
+      finish: Matte
+  - name: Karak Stone
+    id: citadel-colour/karak-stone-air-99189958036
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:28-36/air/12ml
+    lineage: gw:28-36
+    productCode: '99189958036'
+    skus:
+      - code: '99189958036'
+    supersededBy: citadel-colour/karak-stone-air
+    details:
+      set: Air
+      r: 183
+      g: 148
+      b: 92
+      hex: '#B7945C'
+      volumeMl: 12
       container: pot
       type: Air
       finish: Matte
@@ -1079,6 +1690,8 @@ paints:
     skus:
       - code: '99189958088'
         withdrawn: '2022-06-13'
+    supersedes:
+      - citadel-colour/karak-stone-air-99189958036
     details:
       set: Air
       r: 183
@@ -1086,6 +1699,31 @@ paints:
       b: 92
       hex: '#B7945C'
       volumeMl: 24
+      container: pot
+      type: Air
+      finish: Matte
+  - name: Khorne Red
+    id: citadel-colour/khorne-red-air-99189958003
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:28-03/air/12ml
+    lineage: gw:28-03
+    productCode: '99189958003'
+    skus:
+      - code: '99189958003'
+    supersededBy: citadel-colour/khorne-red-air
+    details:
+      set: Air
+      r: 101
+      g: 0
+      b: 1
+      hex: '#650001'
+      colourFamily: Red
+      volumeMl: 12
       container: pot
       type: Air
       finish: Matte
@@ -1109,6 +1747,8 @@ paints:
       - code: '99189958133'
         ean: '5011921182640'
         introduced: '2022-04-19'
+    supersedes:
+      - citadel-colour/khorne-red-air-99189958003
     supersededBy: warhammer-colour/khorne-red-air
     details:
       set: Air
@@ -1118,6 +1758,31 @@ paints:
       hex: '#650001'
       colourFamily: Red
       volumeMl: 24
+      container: pot
+      type: Air
+      finish: Matte
+  - name: Kislev Flesh
+    id: citadel-colour/kislev-flesh-air-99189958037
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:28-37/air/12ml
+    lineage: gw:28-37
+    productCode: '99189958037'
+    skus:
+      - code: '99189958037'
+    supersededBy: citadel-colour/kislev-flesh-air
+    details:
+      set: Air
+      r: 209
+      g: 165
+      b: 112
+      hex: '#D1A570'
+      colourFamily: Flesh
+      volumeMl: 12
       container: pot
       type: Air
       finish: Matte
@@ -1143,6 +1808,8 @@ paints:
       - code: '99189958167'
         ean: '5011921183197'
         introduced: '2022-06-13'
+    supersedes:
+      - citadel-colour/kislev-flesh-air-99189958037
     supersededBy: warhammer-colour/kislev-flesh-air
     details:
       set: Air
@@ -1155,6 +1822,31 @@ paints:
       container: pot
       type: Air
       finish: Matte
+  - name: Leadbelcher
+    id: citadel-colour/leadbelcher-air-99189958016
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:28-16/air/12ml
+    lineage: gw:28-16
+    productCode: '99189958016'
+    skus:
+      - code: '99189958016'
+    supersededBy: citadel-colour/leadbelcher-air
+    details:
+      set: Air
+      r: 150
+      g: 150
+      b: 150
+      hex: '#969696'
+      colourFamily: Silver
+      volumeMl: 12
+      container: pot
+      type: Air
+      finish: Metallic
   - name: Leadbelcher
     id: citadel-colour/leadbelcher-air
     category: paint
@@ -1177,6 +1869,8 @@ paints:
       - code: '99189958146'
         ean: '5011921182855'
         introduced: '2022-06-20'
+    supersedes:
+      - citadel-colour/leadbelcher-air-99189958016
     supersededBy: warhammer-colour/leadbelcher-air
     details:
       set: Air
@@ -1189,6 +1883,31 @@ paints:
       container: pot
       type: Air
       finish: Metallic
+  - name: Lothern Blue
+    id: citadel-colour/lothern-blue-air-99189958025
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:28-25/air/12ml
+    lineage: gw:28-25
+    productCode: '99189958025'
+    skus:
+      - code: '99189958025'
+    supersededBy: citadel-colour/lothern-blue-air
+    details:
+      set: Air
+      r: 44
+      g: 155
+      b: 204
+      hex: '#2C9BCC'
+      colourFamily: Blue
+      volumeMl: 12
+      container: pot
+      type: Air
+      finish: Matte
   - name: Lothern Blue
     id: citadel-colour/lothern-blue-air
     category: paint
@@ -1209,6 +1928,8 @@ paints:
       - code: '99189958077'
       - code: '99189958155'
         ean: '5011921182947'
+    supersedes:
+      - citadel-colour/lothern-blue-air-99189958025
     supersededBy: warhammer-colour/lothern-blue-air
     details:
       set: Air
@@ -1248,6 +1969,31 @@ paints:
       type: Air
       finish: Matte
   - name: Macragge Blue
+    id: citadel-colour/macragge-blue-air-99189958005
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:28-05/air/12ml
+    lineage: gw:28-05
+    productCode: '99189958005'
+    skus:
+      - code: '99189958005'
+    supersededBy: citadel-colour/macragge-blue-air
+    details:
+      set: Air
+      r: 15
+      g: 61
+      b: 124
+      hex: '#0F3D7C'
+      colourFamily: Blue
+      volumeMl: 12
+      container: pot
+      type: Air
+      finish: Matte
+  - name: Macragge Blue
     id: citadel-colour/macragge-blue-air
     category: paint
     status: suspected-discontinued
@@ -1269,6 +2015,8 @@ paints:
       - code: '99189958135'
         ean: '5011921182725'
         introduced: '2022-06-20'
+    supersedes:
+      - citadel-colour/macragge-blue-air-99189958005
     supersededBy: warhammer-colour/macragge-blue-air
     details:
       set: Air
@@ -1278,6 +2026,31 @@ paints:
       hex: '#0F3D7C'
       colourFamily: Blue
       volumeMl: 24
+      container: pot
+      type: Air
+      finish: Matte
+  - name: Mechanicus Standard Grey
+    id: citadel-colour/mechanicus-standard-grey-air-99189958014
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:28-14/air/12ml
+    lineage: gw:28-14
+    productCode: '99189958014'
+    skus:
+      - code: '99189958014'
+    supersededBy: citadel-colour/mechanicus-standard-grey-air
+    details:
+      set: Air
+      r: 57
+      g: 72
+      b: 74
+      hex: '#39484A'
+      colourFamily: Grey
+      volumeMl: 12
       container: pot
       type: Air
       finish: Matte
@@ -1303,6 +2076,8 @@ paints:
       - code: '99189958144'
         ean: '5011921182831'
         introduced: '2022-04-19'
+    supersedes:
+      - citadel-colour/mechanicus-standard-grey-air-99189958014
     supersededBy: warhammer-colour/mechanicus-standard-grey-air
     details:
       set: Air
@@ -1312,6 +2087,31 @@ paints:
       hex: '#39484A'
       colourFamily: Grey
       volumeMl: 24
+      container: pot
+      type: Air
+      finish: Matte
+  - name: Mephiston Red
+    id: citadel-colour/mephiston-red-air-99189958002
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:28-02/air/12ml
+    lineage: gw:28-02
+    productCode: '99189958002'
+    skus:
+      - code: '99189958002'
+    supersededBy: citadel-colour/mephiston-red-air
+    details:
+      set: Air
+      r: 150
+      g: 12
+      b: 9
+      hex: '#960C09'
+      colourFamily: Red
+      volumeMl: 12
       container: pot
       type: Air
       finish: Matte
@@ -1335,6 +2135,8 @@ paints:
       - code: '99189958054'
       - code: '99189958132'
         ean: '5011921182626'
+    supersedes:
+      - citadel-colour/mephiston-red-air-99189958002
     supersededBy: warhammer-colour/mephiston-red-air
     details:
       set: Air
@@ -1344,6 +2146,31 @@ paints:
       hex: '#960C09'
       colourFamily: Red
       volumeMl: 24
+      container: pot
+      type: Air
+      finish: Matte
+  - name: Moot Green
+    id: citadel-colour/moot-green-air-99189958028
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:28-28/air/12ml
+    lineage: gw:28-28
+    productCode: '99189958028'
+    skus:
+      - code: '99189958028'
+    supersededBy: citadel-colour/moot-green-air
+    details:
+      set: Air
+      r: 61
+      g: 175
+      b: 68
+      hex: '#3DAF44'
+      colourFamily: Green
+      volumeMl: 12
       container: pot
       type: Air
       finish: Matte
@@ -1369,6 +2196,8 @@ paints:
       - code: '99189958158'
         ean: '5011921183029'
         introduced: '2022-06-20'
+    supersedes:
+      - citadel-colour/moot-green-air-99189958028
     supersededBy: warhammer-colour/moot-green-air
     details:
       set: Air
@@ -1414,6 +2243,31 @@ paints:
       type: Air
       finish: Matte
   - name: Mournfang Brown
+    id: citadel-colour/mournfang-brown-air-99189958011
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:28-11/air/12ml
+    lineage: gw:28-11
+    productCode: '99189958011'
+    skus:
+      - code: '99189958011'
+    supersededBy: citadel-colour/mournfang-brown-air
+    details:
+      set: Air
+      r: 73
+      g: 15
+      b: 6
+      hex: '#490F06'
+      colourFamily: Brown
+      volumeMl: 12
+      container: pot
+      type: Air
+      finish: Matte
+  - name: Mournfang Brown
     id: citadel-colour/mournfang-brown-air
     category: paint
     status: suspected-discontinued
@@ -1435,6 +2289,8 @@ paints:
       - code: '99189958141'
         ean: '5011921182800'
         introduced: '2022-05-30'
+    supersedes:
+      - citadel-colour/mournfang-brown-air-99189958011
     supersededBy: warhammer-colour/mournfang-brown-air
     details:
       set: Air
@@ -1508,6 +2364,31 @@ paints:
       type: Air
       finish: Matte
   - name: Ogryn Camo
+    id: citadel-colour/ogryn-camo-air-99189958032
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:28-32/air/12ml
+    lineage: gw:28-32
+    productCode: '99189958032'
+    skus:
+      - code: '99189958032'
+    supersededBy: citadel-colour/ogryn-camo-air
+    details:
+      set: Air
+      r: 150
+      g: 166
+      b: 72
+      hex: '#96A648'
+      colourFamily: Green
+      volumeMl: 12
+      container: pot
+      type: Air
+      finish: Matte
+  - name: Ogryn Camo
     id: citadel-colour/ogryn-camo-air
     category: paint
     status: suspected-discontinued
@@ -1529,6 +2410,8 @@ paints:
       - code: '99189958162'
         ean: '5011921183098'
         introduced: '2022-05-30'
+    supersedes:
+      - citadel-colour/ogryn-camo-air-99189958032
     supersededBy: warhammer-colour/ogryn-camo-air
     details:
       set: Air
@@ -1636,6 +2519,30 @@ paints:
       type: Air
       finish: Matte
   - name: Relictor Gold
+    id: citadel-colour/relictor-gold-air
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:28-49/air/12ml
+    lineage: gw:28-49
+    productCode: '99189958049'
+    skus:
+      - code: '99189958049'
+    supersededBy: citadel-colour/relictor-gold
+    details:
+      set: Air
+      r: 234
+      g: 197
+      b: 143
+      hex: '#EAC58F'
+      volumeMl: 12
+      container: pot
+      type: Air
+      finish: Metallic
+  - name: Relictor Gold
     id: citadel-colour/relictor-gold
     category: paint
     status: discontinued
@@ -1651,6 +2558,8 @@ paints:
     skus:
       - code: '99189958101'
         withdrawn: '2022-06-13'
+    supersedes:
+      - citadel-colour/relictor-gold-air
     details:
       set: Air
       r: 234
@@ -1658,6 +2567,31 @@ paints:
       b: 143
       hex: '#EAC58F'
       volumeMl: 24
+      container: pot
+      type: Air
+      finish: Metallic
+  - name: Runefang Steel
+    id: citadel-colour/runefang-steel-air-99189958048
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:28-48/air/12ml
+    lineage: gw:28-48
+    productCode: '99189958048'
+    skus:
+      - code: '99189958048'
+    supersededBy: citadel-colour/runefang-steel-air
+    details:
+      set: Air
+      r: 194
+      g: 200
+      b: 204
+      hex: '#C2C8CC'
+      colourFamily: Silver
+      volumeMl: 12
       container: pot
       type: Air
       finish: Metallic
@@ -1681,6 +2615,8 @@ paints:
       - code: '99189958100'
       - code: '99189958178'
         ean: '5011921183401'
+    supersedes:
+      - citadel-colour/runefang-steel-air-99189958048
     supersededBy: warhammer-colour/runefang-steel-air
     details:
       set: Air
@@ -1693,6 +2629,31 @@ paints:
       container: pot
       type: Air
       finish: Metallic
+  - name: Russ Grey
+    id: citadel-colour/russ-grey-air-99189958050
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:28-50/air/12ml
+    lineage: gw:28-50
+    productCode: '99189958050'
+    skus:
+      - code: '99189958050'
+    supersededBy: citadel-colour/russ-grey-air
+    details:
+      set: Air
+      r: 80
+      g: 112
+      b: 133
+      hex: '#507085'
+      colourFamily: Grey
+      volumeMl: 12
+      container: pot
+      type: Air
+      finish: Matte
   - name: Russ Grey
     id: citadel-colour/russ-grey-air
     category: paint
@@ -1713,6 +2674,8 @@ paints:
       - code: '99189958102'
       - code: '99189958180'
         ean: '5011921183425'
+    supersedes:
+      - citadel-colour/russ-grey-air-99189958050
     supersededBy: warhammer-colour/russ-grey-air
     details:
       set: Air
@@ -1778,6 +2741,30 @@ paints:
       type: Air
       finish: Matte
   - name: Steel Legion Drab
+    id: citadel-colour/steel-legion-drab-air-99189958018
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:28-18/air/12ml
+    lineage: gw:28-18
+    productCode: '99189958018'
+    skus:
+      - code: '99189958018'
+    supersededBy: citadel-colour/steel-legion-drab-air
+    details:
+      set: Air
+      r: 88
+      g: 78
+      b: 45
+      hex: '#584E2D'
+      volumeMl: 12
+      container: pot
+      type: Air
+      finish: Matte
+  - name: Steel Legion Drab
     id: citadel-colour/steel-legion-drab-air
     category: paint
     status: discontinued
@@ -1793,6 +2780,8 @@ paints:
     skus:
       - code: '99189958070'
         withdrawn: '2022-06-13'
+    supersedes:
+      - citadel-colour/steel-legion-drab-air-99189958018
     details:
       set: Air
       r: 88
@@ -1800,6 +2789,30 @@ paints:
       b: 45
       hex: '#584E2D'
       volumeMl: 24
+      container: pot
+      type: Air
+      finish: Matte
+  - name: Straken Green
+    id: citadel-colour/straken-green-air-99189958030
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:28-30/air/12ml
+    lineage: gw:28-30
+    productCode: '99189958030'
+    skus:
+      - code: '99189958030'
+    supersededBy: citadel-colour/straken-green-air
+    details:
+      set: Air
+      r: 89
+      g: 127
+      b: 28
+      hex: '#597F1C'
+      volumeMl: 12
       container: pot
       type: Air
       finish: Matte
@@ -1819,6 +2832,8 @@ paints:
     skus:
       - code: '99189958082'
         withdrawn: '2022-06-13'
+    supersedes:
+      - citadel-colour/straken-green-air-99189958030
     details:
       set: Air
       r: 89
@@ -1826,6 +2841,30 @@ paints:
       b: 28
       hex: '#597F1C'
       volumeMl: 24
+      container: pot
+      type: Air
+      finish: Matte
+  - name: Sybarite Green
+    id: citadel-colour/sybarite-green-air-99189958027
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:28-27/air/12ml
+    lineage: gw:28-27
+    productCode: '99189958027'
+    skus:
+      - code: '99189958027'
+    supersededBy: citadel-colour/sybarite-green-air
+    details:
+      set: Air
+      r: 23
+      g: 161
+      b: 102
+      hex: '#17A166'
+      volumeMl: 12
       container: pot
       type: Air
       finish: Matte
@@ -1845,6 +2884,8 @@ paints:
     skus:
       - code: '99189958079'
         withdrawn: '2022-06-13'
+    supersedes:
+      - citadel-colour/sybarite-green-air-99189958027
     details:
       set: Air
       r: 23
@@ -1852,6 +2893,30 @@ paints:
       b: 102
       hex: '#17A166'
       volumeMl: 24
+      container: pot
+      type: Air
+      finish: Matte
+  - name: Tallarn Sand
+    id: citadel-colour/tallarn-sand-air-99189958035
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:28-35/air/12ml
+    lineage: gw:28-35
+    productCode: '99189958035'
+    skus:
+      - code: '99189958035'
+    supersededBy: citadel-colour/tallarn-sand-air
+    details:
+      set: Air
+      r: 160
+      g: 116
+      b: 9
+      hex: '#A07409'
+      volumeMl: 12
       container: pot
       type: Air
       finish: Matte
@@ -1873,6 +2938,8 @@ paints:
       - code: '99189958087'
       - code: '99189958165'
         ean: '5011921183166'
+    supersedes:
+      - citadel-colour/tallarn-sand-air-99189958035
     details:
       set: Air
       r: 160
@@ -1880,6 +2947,30 @@ paints:
       b: 9
       hex: '#A07409'
       volumeMl: 24
+      container: pot
+      type: Air
+      finish: Matte
+  - name: Tau Light Ochre
+    id: citadel-colour/tau-light-ochre-air-99189958039
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:28-39/air/12ml
+    lineage: gw:28-39
+    productCode: '99189958039'
+    skus:
+      - code: '99189958039'
+    supersededBy: citadel-colour/tau-light-ochre-air
+    details:
+      set: Air
+      r: 188
+      g: 107
+      b: 16
+      hex: '#BC6B10'
+      volumeMl: 12
       container: pot
       type: Air
       finish: Matte
@@ -1899,6 +2990,8 @@ paints:
     skus:
       - code: '99189958091'
         withdrawn: '2022-06-13'
+    supersedes:
+      - citadel-colour/tau-light-ochre-air-99189958039
     details:
       set: Air
       r: 188
@@ -1906,6 +2999,31 @@ paints:
       b: 16
       hex: '#BC6B10'
       volumeMl: 24
+      container: pot
+      type: Air
+      finish: Matte
+  - name: Temple Guard Blue
+    id: citadel-colour/temple-guard-blue-air-99189958026
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:28-26/air/12ml
+    lineage: gw:28-26
+    productCode: '99189958026'
+    skus:
+      - code: '99189958026'
+    supersededBy: citadel-colour/temple-guard-blue-air
+    details:
+      set: Air
+      r: 35
+      g: 148
+      b: 137
+      hex: '#239489'
+      colourFamily: Blue
+      volumeMl: 12
       container: pot
       type: Air
       finish: Matte
@@ -1929,6 +3047,8 @@ paints:
       - code: '99189958078'
       - code: '99189958156'
         ean: '5011921182961'
+    supersedes:
+      - citadel-colour/temple-guard-blue-air-99189958026
     supersededBy: warhammer-colour/temple-guard-blue-air
     details:
       set: Air
@@ -1938,6 +3058,30 @@ paints:
       hex: '#239489'
       colourFamily: Blue
       volumeMl: 24
+      container: pot
+      type: Air
+      finish: Matte
+  - name: Terminatus Stone
+    id: citadel-colour/terminatus-stone-air-99189958052
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:28-52/air/12ml
+    lineage: gw:28-52
+    productCode: '99189958052'
+    skus:
+      - code: '99189958052'
+    supersededBy: citadel-colour/terminatus-stone-air
+    details:
+      set: Air
+      r: 200
+      g: 183
+      b: 157
+      hex: '#C8B79D'
+      volumeMl: 12
       container: pot
       type: Air
       finish: Matte
@@ -1957,6 +3101,8 @@ paints:
     skus:
       - code: '99189958104'
         withdrawn: '2022-06-13'
+    supersedes:
+      - citadel-colour/terminatus-stone-air-99189958052
     details:
       set: Air
       r: 200
@@ -2002,6 +3148,31 @@ paints:
       type: Air
       finish: Metallic
   - name: The Fang
+    id: citadel-colour/the-fang-air-99189958019
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:28-19/air/12ml
+    lineage: gw:28-19
+    productCode: '99189958019'
+    skus:
+      - code: '99189958019'
+    supersededBy: citadel-colour/the-fang-air
+    details:
+      set: Air
+      r: 64
+      g: 91
+      b: 113
+      hex: '#405B71'
+      colourFamily: Grey
+      volumeMl: 12
+      container: pot
+      type: Air
+      finish: Matte
+  - name: The Fang
     id: citadel-colour/the-fang-air
     category: paint
     status: suspected-discontinued
@@ -2024,6 +3195,8 @@ paints:
       - code: '99189958149'
         ean: '5011921182886'
         introduced: '2022-04-19'
+    supersedes:
+      - citadel-colour/the-fang-air-99189958019
     supersededBy: warhammer-colour/the-fang-air
     details:
       set: Air
@@ -2033,6 +3206,31 @@ paints:
       hex: '#405B71'
       colourFamily: Grey
       volumeMl: 24
+      container: pot
+      type: Air
+      finish: Matte
+  - name: Troll Slayer Orange
+    id: citadel-colour/troll-slayer-orange-air-99189958021
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:28-21/air/12ml
+    lineage: gw:28-21
+    productCode: '99189958021'
+    skus:
+      - code: '99189958021'
+    supersededBy: citadel-colour/troll-slayer-orange-air
+    details:
+      set: Air
+      r: 241
+      g: 108
+      b: 35
+      hex: '#F16C23'
+      colourFamily: Orange
+      volumeMl: 12
       container: pot
       type: Air
       finish: Matte
@@ -2058,6 +3256,8 @@ paints:
       - code: '99189958151'
         ean: '5011921183876'
         introduced: '2022-06-13'
+    supersedes:
+      - citadel-colour/troll-slayer-orange-air-99189958021
     supersededBy: warhammer-colour/troll-slayer-orange-air
     details:
       set: Air
@@ -2067,6 +3267,30 @@ paints:
       hex: '#F16C23'
       colourFamily: Orange
       volumeMl: 24
+      container: pot
+      type: Air
+      finish: Matte
+  - name: Tuskgor Fur
+    id: citadel-colour/tuskgor-fur-air-99189958041
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:28-41/air/12ml
+    lineage: gw:28-41
+    productCode: '99189958041'
+    skus:
+      - code: '99189958041'
+    supersededBy: citadel-colour/tuskgor-fur-air
+    details:
+      set: Air
+      r: 134
+      g: 50
+      b: 49
+      hex: '#863231'
+      volumeMl: 12
       container: pot
       type: Air
       finish: Matte
@@ -2086,6 +3310,8 @@ paints:
     skus:
       - code: '99189958093'
         withdrawn: '2022-06-13'
+    supersedes:
+      - citadel-colour/tuskgor-fur-air-99189958041
     details:
       set: Air
       r: 134
@@ -2131,6 +3357,31 @@ paints:
       type: Air
       finish: Matte
   - name: Ulthuan Grey
+    id: citadel-colour/ulthuan-grey-air-99189958045
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:28-45/air/12ml
+    lineage: gw:28-45
+    productCode: '99189958045'
+    skus:
+      - code: '99189958045'
+    supersededBy: citadel-colour/ulthuan-grey-air
+    details:
+      set: Air
+      r: 196
+      g: 221
+      b: 213
+      hex: '#C4DDD5'
+      colourFamily: Grey
+      volumeMl: 12
+      container: pot
+      type: Air
+      finish: Matte
+  - name: Ulthuan Grey
     id: citadel-colour/ulthuan-grey-air
     category: paint
     status: suspected-discontinued
@@ -2152,6 +3403,8 @@ paints:
       - code: '99189958175'
         ean: '5011921183364'
         introduced: '2022-06-20'
+    supersedes:
+      - citadel-colour/ulthuan-grey-air-99189958045
     supersededBy: warhammer-colour/ulthuan-grey-air
     details:
       set: Air
@@ -2161,6 +3414,31 @@ paints:
       hex: '#C4DDD5'
       colourFamily: Grey
       volumeMl: 24
+      container: pot
+      type: Air
+      finish: Matte
+  - name: Ushabti Bone
+    id: citadel-colour/ushabti-bone-air-99189958033
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:28-33/air/12ml
+    lineage: gw:28-33
+    productCode: '99189958033'
+    skus:
+      - code: '99189958033'
+    supersededBy: citadel-colour/ushabti-bone-air
+    details:
+      set: Air
+      r: 171
+      g: 161
+      b: 115
+      hex: '#ABA173'
+      colourFamily: Bone
+      volumeMl: 12
       container: pot
       type: Air
       finish: Matte
@@ -2186,6 +3464,8 @@ paints:
       - code: '99189958163'
         ean: '5011921183104'
         introduced: '2022-06-13'
+    supersedes:
+      - citadel-colour/ushabti-bone-air-99189958033
     supersededBy: warhammer-colour/ushabti-bone-air
     details:
       set: Air
@@ -2253,6 +3533,30 @@ paints:
       type: Air
       finish: Matte
   - name: Warboss Green
+    id: citadel-colour/warboss-green-air-99189958029
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:28-29/air/12ml
+    lineage: gw:28-29
+    productCode: '99189958029'
+    skus:
+      - code: '99189958029'
+    supersededBy: citadel-colour/warboss-green-air
+    details:
+      set: Air
+      r: 49
+      g: 126
+      b: 87
+      hex: '#317E57'
+      volumeMl: 12
+      container: pot
+      type: Air
+      finish: Matte
+  - name: Warboss Green
     id: citadel-colour/warboss-green-air
     category: paint
     status: discontinued
@@ -2268,6 +3572,8 @@ paints:
     skus:
       - code: '99189958081'
         withdrawn: '2022-06-13'
+    supersedes:
+      - citadel-colour/warboss-green-air-99189958029
     details:
       set: Air
       r: 49
@@ -2275,6 +3581,31 @@ paints:
       b: 87
       hex: '#317E57'
       volumeMl: 24
+      container: pot
+      type: Air
+      finish: Matte
+  - name: White Scar
+    id: citadel-colour/white-scar-air-99189958046
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:28-46/air/12ml
+    lineage: gw:28-46
+    productCode: '99189958046'
+    skus:
+      - code: '99189958046'
+    supersededBy: citadel-colour/white-scar-air
+    details:
+      set: Air
+      r: 255
+      g: 255
+      b: 255
+      hex: '#FFFFFF'
+      colourFamily: White
+      volumeMl: 12
       container: pot
       type: Air
       finish: Matte
@@ -2300,6 +3631,8 @@ paints:
       - code: '99189958176'
         ean: '5011921183371'
         introduced: '2022-06-20'
+    supersedes:
+      - citadel-colour/white-scar-air-99189958046
     supersededBy: warhammer-colour/white-scar-air
     details:
       set: Air
@@ -2339,6 +3672,30 @@ paints:
       type: Air
       finish: Matte
   - name: XV-88
+    id: citadel-colour/xv-88-air-99189958012
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:28-12/air/12ml
+    lineage: gw:28-12
+    productCode: '99189958012'
+    skus:
+      - code: '99189958012'
+    supersededBy: citadel-colour/xv-88-air
+    details:
+      set: Air
+      r: 108
+      g: 72
+      b: 17
+      hex: '#6C4811'
+      volumeMl: 12
+      container: pot
+      type: Air
+      finish: Matte
+  - name: XV-88
     id: citadel-colour/xv-88-air
     category: paint
     status: discontinued
@@ -2354,6 +3711,8 @@ paints:
     skus:
       - code: '99189958064'
         withdrawn: '2022-06-13'
+    supersedes:
+      - citadel-colour/xv-88-air-99189958012
     details:
       set: Air
       r: 108
@@ -2361,6 +3720,31 @@ paints:
       b: 17
       hex: '#6C4811'
       volumeMl: 24
+      container: pot
+      type: Air
+      finish: Matte
+  - name: Zandri Dust
+    id: citadel-colour/zandri-dust-air-99189958010
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:28-10/air/12ml
+    lineage: gw:28-10
+    productCode: '99189958010'
+    skus:
+      - code: '99189958010'
+    supersededBy: citadel-colour/zandri-dust-air
+    details:
+      set: Air
+      r: 152
+      g: 142
+      b: 86
+      hex: '#988E56'
+      colourFamily: Brown
+      volumeMl: 12
       container: pot
       type: Air
       finish: Matte
@@ -2384,6 +3768,8 @@ paints:
       - code: '99189958140'
         ean: '5011921182794'
         introduced: '2022-05-30'
+    supersedes:
+      - citadel-colour/zandri-dust-air-99189958010
     supersededBy: warhammer-colour/zandri-dust-air
     details:
       set: Air
@@ -2480,6 +3866,7 @@ paints:
     productCode: '99189950253'
     ean: '5011921188192'
     skus:
+      - code: '99189950029'
       - code: '99189950130'
         withdrawn: '2022-06-13'
       - code: '99189950253'
@@ -2731,6 +4118,29 @@ paints:
       b: 163
       hex: '#8BA3A3'
       colourFamily: Grey
+      volumeMl: 12
+      container: pot
+      type: Base
+      finish: Matte
+  - name: Ceramite White
+    id: citadel-colour/ceramite-white
+    category: paint
+    status: discontinued
+    statusBasis: gw-trade
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:99189950034/base/12ml
+    lineage: gw:99189950034
+    productCode: '99189950034'
+    skus:
+      - code: '99189950034'
+    details:
+      set: Base
+      r: 0
+      g: 0
+      b: 0
+      hex: ''
       volumeMl: 12
       container: pot
       type: Base
@@ -7953,9 +9363,15 @@ paints:
     id: citadel-colour/bad-moon-yellow
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-11/foundation-discontinued/12ml
+    lineage: gw:61-11
+    productCode: 61-11
+    skus:
+      - code: 61-11
     details:
       set: Foundation (discontinued)
       r: 255
@@ -7987,9 +9403,15 @@ paints:
     id: citadel-colour/bestial-brown
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-13/foundation-discontinued/12ml
+    lineage: gw:61-13
+    productCode: 61-13
+    skus:
+      - code: 61-13
     details:
       set: Foundation (discontinued)
       r: 123
@@ -8021,9 +9443,15 @@ paints:
     id: citadel-colour/black-ink
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-75/foundation-discontinued/12ml
+    lineage: gw:61-75
+    productCode: 61-75
+    skus:
+      - code: 61-75
     details:
       set: Foundation (discontinued)
       r: 0
@@ -8038,9 +9466,16 @@ paints:
     id: citadel-colour/blazing-orange
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-07/foundation-discontinued/12ml
+    lineage: gw:61-07
+    productCode: '99189999104'
+    skus:
+      - code: 61-07
+      - code: '99189999104'
     details:
       set: Foundation (discontinued)
       r: 230
@@ -8055,9 +9490,16 @@ paints:
     id: citadel-colour/bleached-bone
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-17/foundation-discontinued/12ml
+    lineage: gw:61-17
+    productCode: '99189999114'
+    skus:
+      - code: 61-17
+      - code: '99189999114'
     details:
       set: Foundation (discontinued)
       r: 238
@@ -8072,9 +9514,16 @@ paints:
     id: citadel-colour/blood-red
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-06/foundation-discontinued/12ml
+    lineage: gw:61-06
+    productCode: '99189999103'
+    skus:
+      - code: 61-06
+      - code: '99189999103'
     details:
       set: Foundation (discontinued)
       r: 210
@@ -8085,13 +9534,41 @@ paints:
       container: pot
       type: Base
       finish: Matte
+  - name: Blue Ink
+    id: citadel-colour/blue-ink
+    category: paint
+    status: discontinued
+    statusBasis: gw-trade
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:61-71/foundation-discontinued
+    lineage: gw:61-71
+    productCode: 61-71
+    skus:
+      - code: 61-71
+    details:
+      set: Foundation (discontinued)
+      r: 0
+      g: 0
+      b: 0
+      hex: ''
+      container: pot
+      type: Ink
+      finish: Matte
   - name: Boltgun Metal
     id: citadel-colour/boltgun-metal
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-57/foundation-discontinued/12ml
+    lineage: gw:61-57
+    productCode: 61-57
+    skus:
+      - code: 61-57
     details:
       set: Foundation (discontinued)
       r: 136
@@ -8106,9 +9583,15 @@ paints:
     id: citadel-colour/brazen-brass
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-61/foundation-discontinued/12ml
+    lineage: gw:61-61
+    productCode: 61-61
+    skus:
+      - code: 61-61
     details:
       set: Foundation (discontinued)
       r: 150
@@ -8123,9 +9606,15 @@ paints:
     id: citadel-colour/bronzed-flesh
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-22/foundation-discontinued/12ml
+    lineage: gw:61-22
+    productCode: 61-22
+    skus:
+      - code: 61-22
     details:
       set: Foundation (discontinued)
       r: 236
@@ -8136,13 +9625,42 @@ paints:
       container: pot
       type: Base
       finish: Matte
+  - name: Brown Ink
+    id: citadel-colour/brown-ink
+    category: paint
+    status: discontinued
+    statusBasis: gw-trade
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:61-68/foundation-discontinued
+    lineage: gw:61-68
+    productCode: 61-68
+    skus:
+      - code: 61-68
+    details:
+      set: Foundation (discontinued)
+      r: 0
+      g: 0
+      b: 0
+      hex: ''
+      container: pot
+      type: Ink
+      finish: Matte
   - name: Bubonic Brown
     id: citadel-colour/bubonic-brown
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-15/foundation-discontinued/12ml
+    lineage: gw:61-15
+    productCode: '99189999112'
+    skus:
+      - code: 61-15
+      - code: '99189999112'
     details:
       set: Foundation (discontinued)
       r: 184
@@ -8157,9 +9675,15 @@ paints:
     id: citadel-colour/burnished-gold
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-62/foundation-discontinued/12ml
+    lineage: gw:61-62
+    productCode: 61-62
+    skus:
+      - code: 61-62
     details:
       set: Foundation (discontinued)
       r: 224
@@ -8191,9 +9715,15 @@ paints:
     id: citadel-colour/camo-green
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-44/foundation-discontinued/12ml
+    lineage: gw:61-44
+    productCode: 61-44
+    skus:
+      - code: 61-44
     details:
       set: Foundation (discontinued)
       r: 135
@@ -8208,9 +9738,15 @@ paints:
     id: citadel-colour/catachan-green
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-84/foundation-discontinued/12ml
+    lineage: gw:61-84
+    productCode: 61-84
+    skus:
+      - code: 61-84
     details:
       set: Foundation (discontinued)
       r: 69
@@ -8225,9 +9761,16 @@ paints:
     id: citadel-colour/chainmail
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-56/foundation-discontinued/12ml
+    lineage: gw:61-56
+    productCode: '99189999153'
+    skus:
+      - code: 61-56
+      - code: '99189999153'
     details:
       set: Foundation (discontinued)
       r: 142
@@ -8242,9 +9785,16 @@ paints:
     id: citadel-colour/chaos-black-foundation-discontinued
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-51/foundation-discontinued/12ml
+    lineage: gw:61-51
+    productCode: '99189999148'
+    skus:
+      - code: 61-51
+      - code: '99189999148'
     details:
       set: Foundation (discontinued)
       r: 0
@@ -8272,13 +9822,42 @@ paints:
       container: pot
       type: Base
       finish: Matte
+  - name: Chestnut Ink
+    id: citadel-colour/chestnut-ink
+    category: paint
+    status: discontinued
+    statusBasis: gw-trade
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:61-69/foundation-discontinued
+    lineage: gw:61-69
+    productCode: 61-69
+    skus:
+      - code: 61-69
+    details:
+      set: Foundation (discontinued)
+      r: 0
+      g: 0
+      b: 0
+      hex: ''
+      container: pot
+      type: Ink
+      finish: Matte
   - name: Codex Grey
     id: citadel-colour/codex-grey
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-52/foundation-discontinued/12ml
+    lineage: gw:61-52
+    productCode: '99189999149'
+    skus:
+      - code: 61-52
+      - code: '99189999149'
     details:
       set: Foundation (discontinued)
       r: 128
@@ -8310,9 +9889,15 @@ paints:
     id: citadel-colour/dark-angels-green-foundation-discontinued
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-38/foundation-discontinued/12ml
+    lineage: gw:61-38
+    productCode: 61-38
+    skus:
+      - code: 61-38
     details:
       set: Foundation (discontinued)
       r: 25
@@ -8327,9 +9912,15 @@ paints:
     id: citadel-colour/dark-flesh
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-18/foundation-discontinued/12ml
+    lineage: gw:61-18
+    productCode: 61-18
+    skus:
+      - code: 61-18
     details:
       set: Foundation (discontinued)
       r: 104
@@ -8344,9 +9935,15 @@ paints:
     id: citadel-colour/dark-green-ink
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-74/foundation-discontinued/12ml
+    lineage: gw:61-74
+    productCode: 61-74
+    skus:
+      - code: 61-74
     details:
       set: Foundation (discontinued)
       r: 16
@@ -8361,9 +9958,15 @@ paints:
     id: citadel-colour/desert-yellow
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-83/foundation-discontinued/12ml
+    lineage: gw:61-83
+    productCode: 61-83
+    skus:
+      - code: 61-83
     details:
       set: Foundation (discontinued)
       r: 156
@@ -8395,9 +9998,15 @@ paints:
     id: citadel-colour/dwarf-bronze
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-60/foundation-discontinued/12ml
+    lineage: gw:61-60
+    productCode: 61-60
+    skus:
+      - code: 61-60
     details:
       set: Foundation (discontinued)
       r: 162
@@ -8412,9 +10021,16 @@ paints:
     id: citadel-colour/dwarf-flesh
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-21/foundation-discontinued/12ml
+    lineage: gw:61-21
+    productCode: '99189999118'
+    skus:
+      - code: 61-21
+      - code: '99189999118'
     details:
       set: Foundation (discontinued)
       r: 218
@@ -8429,9 +10045,15 @@ paints:
     id: citadel-colour/elf-flesh
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-23/foundation-discontinued/12ml
+    lineage: gw:61-23
+    productCode: 61-23
+    skus:
+      - code: 61-23
     details:
       set: Foundation (discontinued)
       r: 237
@@ -8446,9 +10068,16 @@ paints:
     id: citadel-colour/enchanted-blue
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-34/foundation-discontinued/12ml
+    lineage: gw:61-34
+    productCode: '99189999131'
+    skus:
+      - code: 61-34
+      - code: '99189999131'
     details:
       set: Foundation (discontinued)
       r: 0
@@ -8480,9 +10109,15 @@ paints:
     id: citadel-colour/fiery-orange
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-08/foundation-discontinued/12ml
+    lineage: gw:61-08
+    productCode: 61-08
+    skus:
+      - code: 61-08
     details:
       set: Foundation (discontinued)
       r: 244
@@ -8497,9 +10132,15 @@ paints:
     id: citadel-colour/fortress-grey
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-53/foundation-discontinued/12ml
+    lineage: gw:61-53
+    productCode: 61-53
+    skus:
+      - code: 61-53
     details:
       set: Foundation (discontinued)
       r: 188
@@ -8531,9 +10172,15 @@ paints:
     id: citadel-colour/goblin-green
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-42/foundation-discontinued/12ml
+    lineage: gw:61-42
+    productCode: 61-42
+    skus:
+      - code: 61-42
     details:
       set: Foundation (discontinued)
       r: 61
@@ -8548,9 +10195,15 @@ paints:
     id: citadel-colour/golden-yellow
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-09/foundation-discontinued/12ml
+    lineage: gw:61-09
+    productCode: 61-09
+    skus:
+      - code: 61-09
     details:
       set: Foundation (discontinued)
       r: 255
@@ -8565,9 +10218,15 @@ paints:
     id: citadel-colour/graveyard-earth
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-81/foundation-discontinued/12ml
+    lineage: gw:61-81
+    productCode: 61-81
+    skus:
+      - code: 61-81
     details:
       set: Foundation (discontinued)
       r: 102
@@ -8599,9 +10258,15 @@ paints:
     id: citadel-colour/hawk-turquoise
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-37/foundation-discontinued/12ml
+    lineage: gw:61-37
+    productCode: 61-37
+    skus:
+      - code: 61-37
     details:
       set: Foundation (discontinued)
       r: 0
@@ -8616,9 +10281,15 @@ paints:
     id: citadel-colour/hormagaunt-purple
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:99189999194/foundation-discontinued/12ml
+    lineage: gw:99189999194
+    productCode: '99189999194'
+    skus:
+      - code: '99189999194'
     details:
       set: Foundation (discontinued)
       r: 84
@@ -8633,9 +10304,16 @@ paints:
     id: citadel-colour/ice-blue
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-36/foundation-discontinued/12ml
+    lineage: gw:61-36
+    productCode: '99189999133'
+    skus:
+      - code: 61-36
+      - code: '99189999133'
     details:
       set: Foundation (discontinued)
       r: 129
@@ -8667,9 +10345,15 @@ paints:
     id: citadel-colour/iyanden-darksun
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:99189999192/foundation-discontinued/12ml
+    lineage: gw:99189999192
+    productCode: '99189999192'
+    skus:
+      - code: '99189999192'
     details:
       set: Foundation (discontinued)
       r: 173
@@ -8786,9 +10470,16 @@ paints:
     id: citadel-colour/liche-purple
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-27/foundation-discontinued/12ml
+    lineage: gw:61-27
+    productCode: '99189999124'
+    skus:
+      - code: 61-27
+      - code: '99189999124'
     details:
       set: Foundation (discontinued)
       r: 44
@@ -8837,9 +10528,15 @@ paints:
     id: citadel-colour/magenta-ink
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-65/foundation-discontinued/12ml
+    lineage: gw:61-65
+    productCode: 61-65
+    skus:
+      - code: 61-65
     details:
       set: Foundation (discontinued)
       r: 222
@@ -8854,9 +10551,15 @@ paints:
     id: citadel-colour/mechrite-red
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:99189999187/foundation-discontinued/12ml
+    lineage: gw:99189999187
+    productCode: '99189999187'
+    skus:
+      - code: '99189999187'
     details:
       set: Foundation (discontinued)
       r: 168
@@ -8871,9 +10574,15 @@ paints:
     id: citadel-colour/midnight-blue
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-30/foundation-discontinued/12ml
+    lineage: gw:61-30
+    productCode: 61-30
+    skus:
+      - code: 61-30
     details:
       set: Foundation (discontinued)
       r: 0
@@ -8888,9 +10597,15 @@ paints:
     id: citadel-colour/mithril-silver
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-55/foundation-discontinued/12ml
+    lineage: gw:61-55
+    productCode: 61-55
+    skus:
+      - code: 61-55
     details:
       set: Foundation (discontinued)
       r: 183
@@ -8905,9 +10620,15 @@ paints:
     id: citadel-colour/mordian-blue
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:99189999195/foundation-discontinued/12ml
+    lineage: gw:99189999195
+    productCode: '99189999195'
+    skus:
+      - code: '99189999195'
     details:
       set: Foundation (discontinued)
       r: 36
@@ -8990,9 +10711,15 @@ paints:
     id: citadel-colour/purple-ink
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-70/foundation-discontinued/12ml
+    lineage: gw:61-70
+    productCode: 61-70
+    skus:
+      - code: 61-70
     details:
       set: Foundation (discontinued)
       r: 132
@@ -9007,9 +10734,16 @@ paints:
     id: citadel-colour/red-gore
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-05/foundation-discontinued/12ml
+    lineage: gw:61-05
+    productCode: '99189999102'
+    skus:
+      - code: 61-05
+      - code: '99189999102'
     details:
       set: Foundation (discontinued)
       r: 157
@@ -9020,13 +10754,41 @@ paints:
       container: pot
       type: Base
       finish: Matte
+  - name: Red Ink
+    id: citadel-colour/red-ink
+    category: paint
+    status: discontinued
+    statusBasis: gw-trade
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:61-64/foundation-discontinued
+    lineage: gw:61-64
+    productCode: 61-64
+    skus:
+      - code: 61-64
+    details:
+      set: Foundation (discontinued)
+      r: 0
+      g: 0
+      b: 0
+      hex: ''
+      container: pot
+      type: Ink
+      finish: Matte
   - name: Regal Blue
     id: citadel-colour/regal-blue
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-32/foundation-discontinued/12ml
+    lineage: gw:61-32
+    productCode: 61-32
+    skus:
+      - code: 61-32
     details:
       set: Foundation (discontinued)
       r: 0
@@ -9041,9 +10803,15 @@ paints:
     id: citadel-colour/rotting-flesh
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-43/foundation-discontinued/12ml
+    lineage: gw:61-43
+    productCode: 61-43
+    skus:
+      - code: 61-43
     details:
       set: Foundation (discontinued)
       r: 184
@@ -9058,9 +10826,15 @@ paints:
     id: citadel-colour/scab-red
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-04/foundation-discontinued/12ml
+    lineage: gw:61-04
+    productCode: 61-04
+    skus:
+      - code: 61-04
     details:
       set: Foundation (discontinued)
       r: 144
@@ -9075,9 +10849,15 @@ paints:
     id: citadel-colour/scaly-green
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-45/foundation-discontinued/12ml
+    lineage: gw:61-45
+    productCode: 61-45
+    skus:
+      - code: 61-45
     details:
       set: Foundation (discontinued)
       r: 0
@@ -9092,9 +10872,16 @@ paints:
     id: citadel-colour/scorched-brown
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-12/foundation-discontinued/12ml
+    lineage: gw:61-12
+    productCode: '99189999109'
+    skus:
+      - code: 61-12
+      - code: '99189999109'
     details:
       set: Foundation (discontinued)
       r: 90
@@ -9109,9 +10896,15 @@ paints:
     id: citadel-colour/scorpion-green
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-40/foundation-discontinued/12ml
+    lineage: gw:61-40
+    productCode: 61-40
+    skus:
+      - code: 61-40
     details:
       set: Foundation (discontinued)
       r: 101
@@ -9126,9 +10919,15 @@ paints:
     id: citadel-colour/shadow-grey
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-48/foundation-discontinued/12ml
+    lineage: gw:61-48
+    productCode: 61-48
+    skus:
+      - code: 61-48
     details:
       set: Foundation (discontinued)
       r: 16
@@ -9143,9 +10942,16 @@ paints:
     id: citadel-colour/shining-gold
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-63/foundation-discontinued/12ml
+    lineage: gw:61-63
+    productCode: '99189999160'
+    skus:
+      - code: 61-63
+      - code: '99189999160'
     details:
       set: Foundation (discontinued)
       r: 239
@@ -9160,9 +10966,16 @@ paints:
     id: citadel-colour/skull-white
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-54/foundation-discontinued/12ml
+    lineage: gw:61-54
+    productCode: '99189999151'
+    skus:
+      - code: 61-54
+      - code: '99189999151'
     details:
       set: Foundation (discontinued)
       r: 255
@@ -9177,9 +10990,16 @@ paints:
     id: citadel-colour/snakebite-leather-foundation-discontinued
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-14/foundation-discontinued/12ml
+    lineage: gw:61-14
+    productCode: '99189999111'
+    skus:
+      - code: 61-14
+      - code: '99189999111'
     details:
       set: Foundation (discontinued)
       r: 140
@@ -9194,9 +11014,15 @@ paints:
     id: citadel-colour/snot-green
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-39/foundation-discontinued/12ml
+    lineage: gw:61-39
+    productCode: 61-39
+    skus:
+      - code: 61-39
     details:
       set: Foundation (discontinued)
       r: 0
@@ -9211,9 +11037,15 @@ paints:
     id: citadel-colour/space-wolves-grey-foundation-discontinued
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-49/foundation-discontinued/12ml
+    lineage: gw:61-49
+    productCode: 61-49
+    skus:
+      - code: 61-49
     details:
       set: Foundation (discontinued)
       r: 145
@@ -9245,9 +11077,16 @@ paints:
     id: citadel-colour/sunburst-yellow
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-10/foundation-discontinued/12ml
+    lineage: gw:61-10
+    productCode: '99189999107'
+    skus:
+      - code: 61-10
+      - code: '99189999107'
     details:
       set: Foundation (discontinued)
       r: 255
@@ -9262,9 +11101,15 @@ paints:
     id: citadel-colour/tallarn-flesh
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:99189999193/foundation-discontinued/12ml
+    lineage: gw:99189999193
+    productCode: '99189999193'
+    skus:
+      - code: '99189999193'
     details:
       set: Foundation (discontinued)
       r: 178
@@ -9279,9 +11124,15 @@ paints:
     id: citadel-colour/tanned-flesh
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-79/foundation-discontinued/12ml
+    lineage: gw:61-79
+    productCode: 61-79
+    skus:
+      - code: 61-79
     details:
       set: Foundation (discontinued)
       r: 169
@@ -9313,9 +11164,15 @@ paints:
     id: citadel-colour/tentacle-pink
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-29/foundation-discontinued/12ml
+    lineage: gw:61-29
+    productCode: 61-29
+    skus:
+      - code: 61-29
     details:
       set: Foundation (discontinued)
       r: 220
@@ -9330,9 +11187,15 @@ paints:
     id: citadel-colour/terracotta
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-80/foundation-discontinued/12ml
+    lineage: gw:61-80
+    productCode: 61-80
+    skus:
+      - code: 61-80
     details:
       set: Foundation (discontinued)
       r: 121
@@ -9347,9 +11210,16 @@ paints:
     id: citadel-colour/tin-bitz
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-58/foundation-discontinued/12ml
+    lineage: gw:61-58
+    productCode: '99189999155'
+    skus:
+      - code: 61-58
+      - code: '99189999155'
     details:
       set: Foundation (discontinued)
       r: 71
@@ -9364,9 +11234,16 @@ paints:
     id: citadel-colour/ultramarine-blue
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-33/foundation-discontinued/12ml
+    lineage: gw:61-33
+    productCode: '99189999130'
+    skus:
+      - code: 61-33
+      - code: '99189999130'
     details:
       set: Foundation (discontinued)
       r: 0
@@ -9377,13 +11254,43 @@ paints:
       container: pot
       type: Base
       finish: Matte
+  - name: Varnish
+    id: citadel-colour/varnish
+    category: paint
+    status: discontinued
+    statusBasis: gw-trade
+    availability: out_of_stock
+    colourless: true
+    role: varnish
+    firstSeen: '2026-12-27'
+    releaseKey: gw:61-85/foundation-discontinued
+    lineage: gw:61-85
+    productCode: 61-85
+    skus:
+      - code: 61-85
+    details:
+      set: Foundation (discontinued)
+      r: 0
+      g: 0
+      b: 0
+      hex: ''
+      container: pot
+      type: Varnish
+      finish: Matte
   - name: Vermin Brown
     id: citadel-colour/vermin-brown
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-19/foundation-discontinued/12ml
+    lineage: gw:61-19
+    productCode: '99189999116'
+    skus:
+      - code: 61-19
+      - code: '99189999116'
     details:
       set: Foundation (discontinued)
       r: 132
@@ -9432,9 +11339,16 @@ paints:
     id: citadel-colour/vomit-brown
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-16/foundation-discontinued/12ml
+    lineage: gw:61-16
+    productCode: '99189999113'
+    skus:
+      - code: 61-16
+      - code: '99189999113'
     details:
       set: Foundation (discontinued)
       r: 206
@@ -9449,9 +11363,16 @@ paints:
     id: citadel-colour/warlock-purple
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-28/foundation-discontinued/12ml
+    lineage: gw:61-28
+    productCode: '99189999125'
+    skus:
+      - code: 61-28
+      - code: '99189999125'
     details:
       set: Foundation (discontinued)
       r: 164
@@ -9461,6 +11382,28 @@ paints:
       volumeMl: 12
       container: pot
       type: Base
+      finish: Matte
+  - name: Yellow Ink
+    id: citadel-colour/yellow-ink
+    category: paint
+    status: discontinued
+    statusBasis: gw-trade
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:61-67/foundation-discontinued
+    lineage: gw:61-67
+    productCode: 61-67
+    skus:
+      - code: 61-67
+    details:
+      set: Foundation (discontinued)
+      r: 0
+      g: 0
+      b: 0
+      hex: ''
+      container: pot
+      type: Ink
       finish: Matte
   - name: Smelly Primer
     id: citadel-colour/smelly-primer
@@ -9511,9 +11454,15 @@ paints:
     id: citadel-colour/badab-black-wash
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:99189999211/foundation-wash-discontinued
+    lineage: gw:99189999211
+    productCode: '99189999211'
+    skus:
+      - code: '99189999211'
     details:
       set: Foundation Wash (discontinued)
       r: 0
@@ -9526,9 +11475,15 @@ paints:
     id: citadel-colour/devlan-mud-wash
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:99189999214/foundation-wash-discontinued
+    lineage: gw:99189999214
+    productCode: '99189999214'
+    skus:
+      - code: '99189999214'
     details:
       set: Foundation Wash (discontinued)
       r: 57
@@ -9571,9 +11526,15 @@ paints:
     id: citadel-colour/leviathan-purple-wash
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:99189999216/foundation-wash-discontinued
+    lineage: gw:99189999216
+    productCode: '99189999216'
+    skus:
+      - code: '99189999216'
     details:
       set: Foundation Wash (discontinued)
       r: 132
@@ -9597,14 +11558,37 @@ paints:
       hex: '#CE8C42'
       type: Wash
       finish: Matte
+  - name: Thraka Green Wash
+    id: citadel-colour/thraka-green-wash
+    category: paint
+    status: discontinued
+    statusBasis: gw-trade
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:thraka-green-wash/foundation-wash-discontinued
+    lineage: gw:thraka-green-wash
+    details:
+      set: Foundation Wash (discontinued)
+      r: 0
+      g: 0
+      b: 0
+      hex: ''
+      type: Wash
+      finish: Matte
   - name: Bloodletter
     id: citadel-colour/bloodletter
     category: paint
     status: discontinued
-    statusBasis: override
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:99189954002/glaze/12ml
+    lineage: gw:99189954002
+    productCode: '99189954002'
+    skus:
+      - code: '99189954002'
     details:
       set: Glaze
       r: 243
@@ -9619,10 +11603,15 @@ paints:
     id: citadel-colour/guilliman-blue
     category: paint
     status: discontinued
-    statusBasis: override
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:99189954003/glaze/12ml
+    lineage: gw:99189954003
+    productCode: '99189954003'
+    skus:
+      - code: '99189954003'
     details:
       set: Glaze
       r: 47
@@ -9637,10 +11626,15 @@ paints:
     id: citadel-colour/lamenters-yellow
     category: paint
     status: discontinued
-    statusBasis: override
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:99189954001/glaze/12ml
+    lineage: gw:99189954001
+    productCode: '99189954001'
+    skus:
+      - code: '99189954001'
     details:
       set: Glaze
       r: 255
@@ -9655,10 +11649,15 @@ paints:
     id: citadel-colour/waywatcher-green
     category: paint
     status: discontinued
-    statusBasis: override
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:99189954004/glaze/12ml
+    lineage: gw:99189954004
+    productCode: '99189954004'
+    skus:
+      - code: '99189954004'
     details:
       set: Glaze
       r: 109
@@ -9843,6 +11842,7 @@ paints:
         ean: '5011921187515'
         introduced: '2022-04-19'
         withdrawn: '2026-03-09'
+      - code: '99189957002'
     supersededBy: warhammer-colour/baharroth-blue
     details:
       set: Layer
@@ -10000,6 +12000,7 @@ paints:
         ean: '5011921187560'
         introduced: '2022-06-13'
         withdrawn: '2026-03-16'
+      - code: '99189957008'
     supersededBy: warhammer-colour/blue-horror
     details:
       set: Layer
@@ -10283,6 +12284,7 @@ paints:
         ean: '5011921187546'
         introduced: '2022-05-16'
         withdrawn: '2026-03-09'
+      - code: '99189957006'
     supersededBy: warhammer-colour/dechala-lilac
     details:
       set: Layer
@@ -10379,6 +12381,7 @@ paints:
         ean: '5011921187522'
         introduced: '2022-04-11'
         withdrawn: '2026-03-09'
+      - code: '99189957003'
     supersededBy: warhammer-colour/dorn-yellow
     details:
       set: Layer
@@ -10669,6 +12672,7 @@ paints:
         ean: '5011921187539'
         introduced: '2022-05-16'
         withdrawn: '2026-03-30'
+      - code: '99189957004'
     supersededBy: warhammer-colour/fulgrim-pink
     details:
       set: Layer
@@ -10731,6 +12735,7 @@ paints:
         ean: '5011921187508'
         introduced: '2022-04-19'
         withdrawn: '2026-04-13'
+      - code: '99189957001'
     supersededBy: warhammer-colour/gauss-blaster-green
     details:
       set: Layer
@@ -10857,6 +12862,7 @@ paints:
     additionalEans:
       - '5011921118823'
     skus:
+      - code: '99189951063'
       - code: '99189951116'
         withdrawn: '2022-05-30'
       - code: '99189951295'
@@ -11121,6 +13127,7 @@ paints:
         ean: '5011921187553'
         introduced: '2022-06-20'
         withdrawn: '2026-05-29'
+      - code: '99189957007'
     supersededBy: warhammer-colour/krieg-khaki
     details:
       set: Layer
@@ -11249,6 +13256,7 @@ paints:
         ean: '5011921187577'
         introduced: '2022-06-20'
         withdrawn: '2026-05-29'
+      - code: '99189957009'
     supersededBy: warhammer-colour/lugganath-orange
     details:
       set: Layer
@@ -11487,10 +13495,11 @@ paints:
     availability: out_of_stock
     role: colour
     firstSeen: '2026-12-23'
-    releaseKey: gw:99189951117/layer/12ml
-    lineage: gw:99189951117
+    releaseKey: gw:99189951066/layer/12ml
+    lineage: gw:99189951066
     productCode: '99189951117'
     skus:
+      - code: '99189951066'
       - code: '99189951117'
     details:
       set: Layer
@@ -12666,6 +14675,30 @@ paints:
       type: Shade
       finish: Gloss
   - name: Agrax Earthshade
+    id: citadel-colour/agrax-earthshade-shade-99189953011
+    category: paint
+    status: discontinued
+    statusBasis: gw-trade
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:24-15/shade/12ml
+    lineage: gw:24-15
+    productCode: '99189953011'
+    skus:
+      - code: '99189953011'
+    details:
+      set: Shade
+      r: 169
+      g: 157
+      b: 141
+      hex: '#A99D8D'
+      colourFamily: Brown
+      volumeMl: 12
+      container: pot
+      type: Shade
+      finish: Matte
+  - name: Agrax Earthshade
     id: citadel-colour/agrax-earthshade-shade
     category: paint
     status: discontinued
@@ -12735,6 +14768,30 @@ paints:
             hex: '#3E3E25'
       colourFamily: Brown
       volumeMl: 18
+      container: pot
+      type: Shade
+      finish: Matte
+  - name: Athonian Camoshade
+    id: citadel-colour/athonian-camoshade-shade-99189953008
+    category: paint
+    status: discontinued
+    statusBasis: gw-trade
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:24-21/shade/12ml
+    lineage: gw:24-21
+    productCode: '99189953008'
+    skus:
+      - code: '99189953008'
+    details:
+      set: Shade
+      r: 182
+      g: 183
+      b: 136
+      hex: '#B6B788'
+      colourFamily: Green
+      volumeMl: 12
       container: pot
       type: Shade
       finish: Matte
@@ -12854,6 +14911,30 @@ paints:
       container: pot
       type: Shade
       finish: Matte
+  - name: Biel-tan Green
+    id: citadel-colour/biel-tan-green-shade-99189953007
+    category: paint
+    status: discontinued
+    statusBasis: gw-trade
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:24-19/shade/12ml
+    lineage: gw:24-19
+    productCode: '99189953007'
+    skus:
+      - code: '99189953007'
+    details:
+      set: Shade
+      r: 125
+      g: 165
+      b: 122
+      hex: '#7DA57A'
+      colourFamily: Green
+      volumeMl: 12
+      container: pot
+      type: Shade
+      finish: Matte
   - name: Biel-Tan Green
     id: citadel-colour/biel-tan-green-shade
     category: paint
@@ -12924,6 +15005,30 @@ paints:
             hex: '#117245'
       colourFamily: Green
       volumeMl: 18
+      container: pot
+      type: Shade
+      finish: Matte
+  - name: Carroburg Crimson
+    id: citadel-colour/carroburg-crimson-shade-99189953003
+    category: paint
+    status: discontinued
+    statusBasis: gw-trade
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:24-13/shade/12ml
+    lineage: gw:24-13
+    productCode: '99189953003'
+    skus:
+      - code: '99189953003'
+    details:
+      set: Shade
+      r: 190
+      g: 128
+      b: 164
+      hex: '#BE80A4'
+      colourFamily: Red
+      volumeMl: 12
       container: pot
       type: Shade
       finish: Matte
@@ -13001,6 +15106,30 @@ paints:
       type: Shade
       finish: Matte
   - name: Casandora Yellow
+    id: citadel-colour/casandora-yellow-shade-99189953001
+    category: paint
+    status: discontinued
+    statusBasis: gw-trade
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:24-18/shade/12ml
+    lineage: gw:24-18
+    productCode: '99189953001'
+    skus:
+      - code: '99189953001'
+    details:
+      set: Shade
+      r: 245
+      g: 204
+      b: 146
+      hex: '#F5CC92'
+      colourFamily: Yellow
+      volumeMl: 12
+      container: pot
+      type: Shade
+      finish: Matte
+  - name: Casandora Yellow
     id: citadel-colour/casandora-yellow-shade
     category: paint
     status: discontinued
@@ -13072,6 +15201,30 @@ paints:
             hex: '#B38C25'
       colourFamily: Yellow
       volumeMl: 18
+      container: pot
+      type: Shade
+      finish: Matte
+  - name: Coelia Greenshade
+    id: citadel-colour/coelia-greenshade-shade-99189953006
+    category: paint
+    status: discontinued
+    statusBasis: gw-trade
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:24-22/shade/12ml
+    lineage: gw:24-22
+    productCode: '99189953006'
+    skus:
+      - code: '99189953006'
+    details:
+      set: Shade
+      r: 27
+      g: 143
+      b: 133
+      hex: '#1B8F85'
+      colourFamily: Green
+      volumeMl: 12
       container: pot
       type: Shade
       finish: Matte
@@ -13173,6 +15326,30 @@ paints:
       type: Shade
       finish: Gloss
   - name: Drakenhof Nightshade
+    id: citadel-colour/drakenhof-nightshade-shade-99189953005
+    category: paint
+    status: discontinued
+    statusBasis: gw-trade
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:24-17/shade/12ml
+    lineage: gw:24-17
+    productCode: '99189953005'
+    skus:
+      - code: '99189953005'
+    details:
+      set: Shade
+      r: 161
+      g: 165
+      b: 175
+      hex: '#A1A5AF'
+      colourFamily: Blue
+      volumeMl: 12
+      container: pot
+      type: Shade
+      finish: Matte
+  - name: Drakenhof Nightshade
     id: citadel-colour/drakenhof-nightshade-shade
     category: paint
     status: discontinued
@@ -13241,6 +15418,30 @@ paints:
             hex: '#134776'
       colourFamily: Blue
       volumeMl: 18
+      container: pot
+      type: Shade
+      finish: Matte
+  - name: Druchii Violet
+    id: citadel-colour/druchii-violet-shade-99189953004
+    category: paint
+    status: discontinued
+    statusBasis: gw-trade
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:24-16/shade/12ml
+    lineage: gw:24-16
+    productCode: '99189953004'
+    skus:
+      - code: '99189953004'
+    details:
+      set: Shade
+      r: 143
+      g: 101
+      b: 146
+      hex: '#8F6592'
+      colourFamily: Purple
+      volumeMl: 12
       container: pot
       type: Shade
       finish: Matte
@@ -13502,6 +15703,30 @@ paints:
       type: Shade
       finish: Gloss
   - name: Nuln Oil
+    id: citadel-colour/nuln-oil-shade-99189953013
+    category: paint
+    status: discontinued
+    statusBasis: gw-trade
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:24-14/shade/12ml
+    lineage: gw:24-14
+    productCode: '99189953013'
+    skus:
+      - code: '99189953013'
+    details:
+      set: Shade
+      r: 158
+      g: 154
+      b: 152
+      hex: '#9E9A98'
+      colourFamily: Black
+      volumeMl: 12
+      container: pot
+      type: Shade
+      finish: Matte
+  - name: Nuln Oil
     id: citadel-colour/nuln-oil-shade
     category: paint
     status: discontinued
@@ -13644,6 +15869,30 @@ paints:
       type: Shade
       finish: Gloss
   - name: Reikland Fleshshade
+    id: citadel-colour/reikland-fleshshade-shade-99189953010
+    category: paint
+    status: discontinued
+    statusBasis: gw-trade
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:24-24/shade/12ml
+    lineage: gw:24-24
+    productCode: '99189953010'
+    skus:
+      - code: '99189953010'
+    details:
+      set: Shade
+      r: 190
+      g: 154
+      b: 128
+      hex: '#BE9A80'
+      colourFamily: Flesh
+      volumeMl: 12
+      container: pot
+      type: Shade
+      finish: Matte
+  - name: Reikland Fleshshade
     id: citadel-colour/reikland-fleshshade-shade
     category: paint
     status: discontinued
@@ -13715,6 +15964,30 @@ paints:
             hex: '#8A2E21'
       colourFamily: Flesh
       volumeMl: 18
+      container: pot
+      type: Shade
+      finish: Matte
+  - name: Seraphim Sepia
+    id: citadel-colour/seraphim-sepia-shade-99189953009
+    category: paint
+    status: discontinued
+    statusBasis: gw-trade
+    availability: out_of_stock
+    role: colour
+    firstSeen: '2026-12-27'
+    releaseKey: gw:24-23/shade/12ml
+    lineage: gw:24-23
+    productCode: '99189953009'
+    skus:
+      - code: '99189953009'
+    details:
+      set: Shade
+      r: 174
+      g: 129
+      b: 88
+      hex: '#AE8158'
+      colourFamily: Brown
+      volumeMl: 12
       container: pot
       type: Shade
       finish: Matte
@@ -14884,6 +17157,31 @@ paints:
       type: Technical
       finish: Matte
   - name: Ardcoat Gloss Varnish
+    id: citadel-colour/ardcoat-gloss-varnish-technical
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    colourless: true
+    role: varnish
+    firstSeen: '2026-12-27'
+    releaseKey: gw:27-03/technical/12ml
+    lineage: gw:27-03
+    productCode: '99189956003'
+    skus:
+      - code: '99189956003'
+    supersededBy: citadel-colour/ardcoat
+    details:
+      set: Technical
+      r: 0
+      g: 0
+      b: 0
+      hex: ''
+      volumeMl: 12
+      container: pot
+      type: Technical
+      finish: Gloss
+  - name: Ardcoat Gloss Varnish
     id: citadel-colour/ardcoat
     category: paint
     status: discontinued
@@ -14906,6 +17204,8 @@ paints:
         ean: '5011921193066'
         introduced: '2022-06-13'
         withdrawn: '2026-08-14'
+    supersedes:
+      - citadel-colour/ardcoat-gloss-varnish-technical
     supersededBy: warhammer-colour/ardcoat-gloss-varnish
     details:
       set: Technical
@@ -14947,6 +17247,31 @@ paints:
       type: Technical
       finish: Matte
   - name: Armageddon Dust
+    id: citadel-colour/armageddon-dust-technical
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    role: texture
+    firstSeen: '2026-12-27'
+    releaseKey: gw:27-28/technical/12ml
+    lineage: gw:27-28
+    productCode: '99189955002'
+    skus:
+      - code: '99189955002'
+    supersededBy: citadel-colour/armageddon-dust
+    details:
+      set: Technical
+      r: 210
+      g: 173
+      b: 0
+      hex: '#D2AD00'
+      colourFamily: Brown
+      volumeMl: 12
+      container: pot
+      type: Technical
+      finish: Matte
+  - name: Armageddon Dust
     id: citadel-colour/armageddon-dust
     category: paint
     status: discontinued
@@ -14965,6 +17290,8 @@ paints:
       - code: '99189956074'
         ean: '5011921193004'
         withdrawn: '2026-08-21'
+    supersedes:
+      - citadel-colour/armageddon-dust-technical
     supersededBy: warhammer-colour/armageddon-dust
     details:
       set: Technical
@@ -15007,6 +17334,31 @@ paints:
       type: Technical
       finish: Matte
   - name: Astrogranite
+    id: citadel-colour/astrogranite-technical
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    role: texture
+    firstSeen: '2026-12-27'
+    releaseKey: gw:27-30/technical/12ml
+    lineage: gw:27-30
+    productCode: '99189955001'
+    skus:
+      - code: '99189955001'
+    supersededBy: citadel-colour/astrogranite
+    details:
+      set: Technical
+      r: 118
+      g: 118
+      b: 117
+      hex: '#767675'
+      colourFamily: Grey
+      volumeMl: 12
+      container: pot
+      type: Technical
+      finish: Matte
+  - name: Astrogranite
     id: citadel-colour/astrogranite
     category: paint
     status: discontinued
@@ -15027,6 +17379,8 @@ paints:
         ean: '5011921193028'
         introduced: '2022-06-20'
         withdrawn: '2026-09-04'
+    supersedes:
+      - citadel-colour/astrogranite-technical
     supersededBy: warhammer-colour/astrogranite
     details:
       set: Technical
@@ -15036,6 +17390,29 @@ paints:
       hex: '#767675'
       colourFamily: Grey
       volumeMl: 24
+      container: pot
+      type: Technical
+      finish: Matte
+  - name: Blackfire Earth
+    id: citadel-colour/blackfire-earth
+    category: paint
+    status: discontinued
+    statusBasis: gw-trade
+    availability: out_of_stock
+    role: texture
+    firstSeen: '2026-12-27'
+    releaseKey: gw:99189955005/technical/12ml
+    lineage: gw:99189955005
+    productCode: '99189955005'
+    skus:
+      - code: '99189955005'
+    details:
+      set: Technical
+      r: 0
+      g: 0
+      b: 0
+      hex: ''
+      volumeMl: 12
       container: pot
       type: Technical
       finish: Matte
@@ -15131,6 +17508,29 @@ paints:
       container: pot
       type: Technical
       finish: Matte
+  - name: Imperial Primer
+    id: citadel-colour/imperial-primer
+    category: paint
+    status: discontinued
+    statusBasis: gw-trade
+    availability: out_of_stock
+    role: primer
+    firstSeen: '2026-12-27'
+    releaseKey: gw:99189956001/technical/12ml
+    lineage: gw:99189956001
+    productCode: '99189956001'
+    skus:
+      - code: '99189956001'
+    details:
+      set: Technical
+      r: 0
+      g: 0
+      b: 0
+      hex: ''
+      volumeMl: 12
+      container: pot
+      type: Technical
+      finish: Matte
   - name: Lahmian Medium
     id: citadel-colour/lahmian-medium-technical
     category: paint
@@ -15189,6 +17589,52 @@ paints:
       b: 0
       hex: ''
       volumeMl: 24
+      container: pot
+      type: Technical
+      finish: Matte
+  - name: Liquid Green Stuff
+    id: citadel-colour/liquid-green-stuff
+    category: paint
+    status: discontinued
+    statusBasis: gw-trade
+    availability: out_of_stock
+    role: build
+    firstSeen: '2026-12-27'
+    releaseKey: gw:99189956004/technical/12ml
+    lineage: gw:99189956004
+    productCode: '99189956004'
+    skus:
+      - code: '99189956004'
+    details:
+      set: Technical
+      r: 0
+      g: 0
+      b: 0
+      hex: ''
+      volumeMl: 12
+      container: pot
+      type: Technical
+      finish: Matte
+  - name: Lustrian Undergrowth
+    id: citadel-colour/lustrian-undergrowth
+    category: paint
+    status: discontinued
+    statusBasis: gw-trade
+    availability: out_of_stock
+    role: texture
+    firstSeen: '2026-12-27'
+    releaseKey: gw:99189955003/technical/12ml
+    lineage: gw:99189955003
+    productCode: '99189955003'
+    skus:
+      - code: '99189955003'
+    details:
+      set: Technical
+      r: 0
+      g: 0
+      b: 0
+      hex: ''
+      volumeMl: 12
       container: pot
       type: Technical
       finish: Matte
@@ -15312,6 +17758,29 @@ paints:
       b: 20
       hex: '#171314'
       volumeMl: 24
+      container: pot
+      type: Technical
+      finish: Matte
+  - name: Mourn Mountain Snow
+    id: citadel-colour/mourn-mountain-snow
+    category: paint
+    status: discontinued
+    statusBasis: gw-trade
+    availability: out_of_stock
+    role: texture
+    firstSeen: '2026-12-27'
+    releaseKey: gw:99189955004/technical/12ml
+    lineage: gw:99189955004
+    productCode: '99189955004'
+    skus:
+      - code: '99189955004'
+    details:
+      set: Technical
+      r: 0
+      g: 0
+      b: 0
+      hex: ''
+      volumeMl: 12
       container: pot
       type: Technical
       finish: Matte
@@ -15497,6 +17966,31 @@ paints:
       type: Technical
       finish: Matte
   - name: Stirland Mud
+    id: citadel-colour/stirland-mud-technical
+    category: paint
+    status: discontinued
+    statusBasis: superseded
+    availability: out_of_stock
+    role: texture
+    firstSeen: '2026-12-27'
+    releaseKey: gw:27-26/technical/12ml
+    lineage: gw:27-26
+    productCode: '99189955006'
+    skus:
+      - code: '99189955006'
+    supersededBy: citadel-colour/stirland-mud
+    details:
+      set: Technical
+      r: 72
+      g: 43
+      b: 0
+      hex: '#482B00'
+      colourFamily: Brown
+      volumeMl: 12
+      container: pot
+      type: Technical
+      finish: Matte
+  - name: Stirland Mud
     id: citadel-colour/stirland-mud
     category: paint
     status: discontinued
@@ -15512,12 +18006,15 @@ paints:
     additionalEans:
       - '5011921121250'
     skus:
+      - code: '99189955010'
       - code: '99189956042'
         withdrawn: '2022-06-20'
       - code: '99189956072'
         ean: '5011921192984'
         introduced: '2022-06-20'
         withdrawn: '2026-07-24'
+    supersedes:
+      - citadel-colour/stirland-mud-technical
     supersededBy: warhammer-colour/stirland-mud
     details:
       set: Technical

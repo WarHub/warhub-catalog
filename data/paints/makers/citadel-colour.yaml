@@ -1,6 +1,7 @@
 # What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
 name: Citadel Colour
 maker: games-workshop
+boxesOf: [games-workshop]
 former:
   renamedOn: '2026-03-06'
   succeededBy: warhammer-colour
@@ -20,5 +21,9 @@ ranges:
   Technical: {type: Technical, typeIsFixed: true, container: pot}
   Foundation Wash: {type: Wash, typeIsFixed: true}
 names:
-- {role: texture, range: Technical, name: '^(agrellan|armageddon|astrogranite|stirland|mordant earth|valhallan blizzard|martian iron|lustrian undergrowth)'}
+- {role: texture, range: Technical, name: '^(agrellan|armageddon|astrogranite|stirland|mordant earth|valhallan blizzard|martian iron|lustrian undergrowth|blackfire earth|mourn mountain snow)'}
+- {role: primer, range: Technical, name: '^Imperial Primer$'}
+- {role: build, range: Technical, name: '^Liquid Green Stuff$'}
+- {type: Ink, range: Foundation, name: ' Ink$'}
+- {type: Varnish, role: varnish, range: Foundation, name: '^Varnish$'}
 - {isClear: true, finish: Gloss, name: '^(Soulstone Blue|Spiritstone Red|Waystone Green)$'}

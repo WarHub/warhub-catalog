@@ -1,0 +1,32 @@
+id: arc-gw-webstore-guides
+kind: archive
+# Feeds the PAINT catalog: `warhub products` puts its pots into the rosters of data/paints/rosters/.
+catalog: paints
+strategy: cdx-archive
+baseUrl: https://web.archive.org
+makes: [games-workshop]
+scope:
+  # In GW's webstore of 2014 to 2016 the page of a model asked for its paint guide at this address: which paints
+  # to use for each colour, with their codes. The Internet Archive has some of the answers. They
+  # name pots that had no page of their own, such as the Shades in 12 ml and the Glazes.
+  cdxUrlPattern: www.games-workshop.com/en-GB/catalog/fragments/paintDropsJSON.jsp*
+  urlInclude: '[?&]productId=prod\w+'
+  pageParam: productId
+  extractor: gw-paint-guides
+  manufacturer: Games Workshop
+  # Only the pots of 2015 have their size in the name. For the others the page of the whole range said it, such as
+  # /en-GB/Citadel-Glaze on 2014-10-12: "One pot contains 12ml of glaze paint".
+  potsMl: {Base: 12, Layer: 12, Shade: 12, Dry: 12, Glaze: 12, Texture: 12, Technical: 12}
+  # The shop is gone, so its index does not grow.
+  reEnumerateAfterDays: 365
+# Once all is read, nothing new comes. A person has it read.
+schedule: {budget: 200}
+politeness:
+  # The archive refuses a reader that asks for more than about fifteen pages a minute.
+  rps: 0.15
+  timeoutSeconds: 60
+contract:
+  minCount: 0
+  maxDropPct: 30
+  requiredFieldRates:
+    sku: 1.0

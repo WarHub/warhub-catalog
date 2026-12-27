@@ -1,0 +1,100 @@
+id: mfr-warcolours
+kind: manufacturer
+makes: [warcolours]
+# Feeds the PAINT catalog: `warhub paints` reads these rows. Without this line `warhub products` would
+# publish every paint a second time, as a product.
+catalog: paints
+strategy: warcolours
+baseUrl: https://www.warcolours.com
+# The pages of Citadel paints and of old figures that the shop resells are in lists of their own, which
+# are not read.
+excludeKeys:
+  - '201' # GRAVY: what is left over from the other paints, another colour each time, and free with an order
+  - '340' # a subscription
+  - '367' # and three more gift vouchers
+  - '368'
+  - '369'
+  - '370'
+scope:
+  manufacturer: warcolours
+  currency: eur
+  # The shop files its own products under three brands: warcolours, nostalgia and 1914.
+  lists:
+    - /index.php?route=product/manufacturer/info&manufacturer_id=11&limit=200
+    - /index.php?route=product/manufacturer/info&manufacturer_id=12&limit=200
+    - /index.php?route=product/manufacturer/info&manufacturer_id=16&limit=200
+  choices: 'colour|nostalgia|\bset\z|\Atechnical\z|metal medium'
+  noChoice: '\A(?:all|full|set of) '
+  # "01 bronzed flesh '88", "skull white 83301"
+  code: '\A[0-9]{2}(?= )|(?<= )[0-9]{5}\z'
+  swatchWords:
+    transparent: ''
+    glaze: ''
+    shade: ''
+    fluor: ''
+    metallic: ''
+    ink: ''
+    lt: light
+    turq: turquoise
+    gr: green
+  boxes:
+    # "A set of 8 bottles consisting of 5 gradients of a single hue, a transparent paint of the same hue,
+    # white and black."
+    '65': ['{choice} 1', '{choice} 2', '{choice} 3', '{choice} 4', '{choice} 5', '{choice} (Transparent)', White, Black]
+    # "A set of 20 bottles consisting of the selected tone (tone number 1, 2, 3, 4 or 5) of each hue, plus
+    # white and black."
+    '75': ['orange {number}', 'red {number}', 'brown {number}', 'ochre {number}', 'yellow {number}', 'olive {number}', 'green {number}',
+      'emerald {number}', 'turquoise {number}', 'blue {number}', 'marine {number}', 'violet {number}', 'purple {number}', 'pink {number}',
+      'flesh {number}', 'cool grey {number}', 'warm grey {number}', 'blue grey {number}', White, Black]
+    # "A set of 5 bottles consisting of the 5 gradients of a single hue."
+    '132': ['{choice} 1', '{choice} 2', '{choice} 3', '{choice} 4', '{choice} 5']
+    # "White, the ONECOAT base, the 5 LAYER tones, the Shade, the INKredible ink, then Black."
+    '162': [White (ONECOAT), '{choice} (ONECOAT)', '{choice} 1', '{choice} 2', '{choice} 3', '{choice} 4', '{choice} 5', '{choice} shade (Shades)',
+      '{choice} (INKredible)', Black (ONECOAT)]
+    # The page shows each of the five twice.
+    '309': [White, Yellow, Magenta, Cyan, Black]
+    # The six sets of the 1914 range tell a story around the names.
+    '326': [No Man's Land, Pitted Iron, Shell Khaki, Black Mass, Antioch White]
+    '333': [Martyr's Robe, Vellum of Sin, Sanctified Steel, Relic Gold, Trench Foot]
+    '336': [Coagulated Sorrow, Oxidized Prayer, Blessed Oil, Scorched Timber, Iron Lung]
+    '335': [Heretic's Bruise, Blasphemous Copper, Rotting Faith, Putrid Ichor, Fresh Stigmata]
+    '338': [Trench Ghost, Mustard Gas, Corroded Litany, Void Soul, Ash of the Innocent]
+    '337': [Hellfire Glow, Silt of the Somme, Desiccated Bone, Midnight Mass, Smog of War]
+politeness:
+  rps: 0.35
+contract:
+  # About 85 % of the 745 rows of 2026-12-27.
+  minCount: 630
+  maxDropPct: 20
+  requiredFieldRates:
+    name: 1.0
+    priceEur: 0.99
+crossoverToProducts:
+  reason: >
+    The boxed sets, and what is sold beside the paints: brushes, empty bottles and tools; mediums, thinners,
+    varnishes and cleaners; markers; and the larger bottles of a paint. The first clause that fits decides,
+    so a set of bottles with a brush comes before the brushes.
+  category: paint-set
+  # Where one page offers several boxes, the choice between them is all that tells them apart.
+  withoutCode: true
+  anyOf:
+    - nameMatches: '[0-9] (?:bottles|colours)\b' # "12 bottles + brush"
+    - nameMatches: '\bBrush(?: Set of [0-9]| \(|\z)|Airbrush Kit|\A(?:Empty Dropper Bottles|Plastic Funnel|Paint Transfer Set|Glass Agitators)|airbrush nozzle|steel brushes|packing screwdriver'
+      category: hobby-auxiliary
+      role: applicator
+    - nameMatches: '\bGlue Marker\z'
+      category: hobby-auxiliary
+      role: build
+    - nameMatches: '\bCleaner\b'
+      category: paint
+      role: cleaner
+    - nameMatches: '\bVarnish\b'
+      category: paint
+      role: varnish
+    - nameMatches: '\b(?:Medium|Thinner|Retarder|Surfactant|Water 250 ml)\b|\bMasking Marker\b'
+      category: paint
+      role: medium
+    - nameMatches: '\AGoblin Green Paint Marker|\AMixing (?:White|Black)|Goblin Green Paint - 35 ml\z'
+      category: paint
+      role: colour
+    - nameMatches: '\b(?:sets?|kit|core|complete)\b|\bBlind Scavenger\b|\btester\b'

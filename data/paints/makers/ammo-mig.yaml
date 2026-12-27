@@ -11,6 +11,7 @@ ranges:
   # spraygunner.com, 2026-12-26). Nobody states the size of the three primers.
   Ionic Smart Colors: {type: Standard, volumeMl: 20, container: dropper}
   Ionic Smart Colors - Primers: {type: Primer, role: primer}
+  ATOM: {type: Standard, volumeMl: 20, container: dropper} # the list data/paints/lists/ammo-mig.yaml
   Washes: {type: Wash, volumeMl: 35, container: jar}
 names:
 - {role: colour, range: Primers, name: '^red primer\s+(base|dark base|light base|high\s*lights?|shadow|shine)\b'}

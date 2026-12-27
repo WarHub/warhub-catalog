@@ -1,0 +1,64 @@
+id: arc-reaper
+kind: archive
+catalog: paints
+strategy: cdx-archive
+baseUrl: https://web.archive.org
+# The site was Reaper's own, so what nobody lists any more is discontinued by its maker's word.
+makes: [reaper]
+scope:
+  extractor: reaper-paints
+  manufacturer: Reaper
+  # Reaper's own pages of its Master Series, as the Internet Archive has them. mfr-reaper reads the same site as it is
+  # today; the triads and boxes named here are those that it lists no more, or whose paints it does not name. Until
+  # 2018 the page /Paints/master had them all; the later pages have the paints of a set. The site's robots.txt shuts
+  # out AI crawlers today, so no copy younger than April 2024 was taken.
+  copies:
+    - 20061229160405 http://www.reapermini.com/Paints/master
+    - 20080916140602 http://www.reapermini.com/Paints/master
+    - 20090602234411 http://www.reapermini.com/Paints/master
+    - 20091223201416 http://www.reapermini.com/Paints/master
+    - 20100328050738 http://www.reapermini.com/Paints/master
+    - 20101002161413 http://www.reapermini.com/Paints/master
+    - 20110209121721 http://www.reapermini.com/Paints/master
+    - 20191115175348 https://www.reapermini.com/paints/master-series-paints-triads
+    - 20210305160844 https://www.reapermini.com/paints/master-series-paints-triads
+    - 20230122171736 https://www.reapermini.com/paints/master-series-paints-triads
+    - 20191115181430 https://www.reapermini.com/paints/paint-sets
+    - 20191220084016 https://www.reapermini.com/paints/paint-sets
+    - 20200515065230 https://www.reapermini.com/paints/paint-sets
+    - 20201024102350 https://www.reapermini.com/paints/paint-sets
+    - 20210131131020 https://www.reapermini.com/paints/paint-sets
+    - 20210301144447 https://www.reapermini.com/paints/paint-sets
+    - 20210516195625 https://www.reapermini.com/paints/paint-sets
+    - 20210803220544 https://www.reapermini.com/paints/paint-sets
+    - 20211120213539 https://www.reapermini.com/paints/paint-sets
+    - 20220222115558 https://www.reapermini.com/paints/paint-sets
+    - 20220526025725 https://www.reapermini.com/paints/paint-sets
+    - 20220607145456 https://www.reapermini.com/paints/paint-sets
+    - 20230122171736 https://www.reapermini.com/paints/paint-sets
+    - 20230328125639 https://www.reapermini.com/paints/paint-sets
+    - 20230404170420 https://www.reapermini.com/paints/paint-sets
+    - 20230510082457 https://www.reapermini.com/paints/paint-sets
+    - 20230604083319 https://www.reapermini.com/paints/paint-sets
+    - 20230924105202 https://www.reapermini.com/paints/paint-sets
+    - 20231012212127 https://www.reapermini.com/paints/paint-sets
+    - 20231128121957 https://www.reapermini.com/paints/paint-sets
+    - 20240417213924 https://www.reapermini.com/paints/paint-sets
+# A copy never changes, so each is read once, and only when a person has the source read.
+schedule: {budget: 50}
+politeness:
+  # The archive refuses a reader that asks for more than about fifteen pages a minute.
+  rps: 0.15
+  timeoutSeconds: 60
+contract:
+  minCount: 0
+  maxDropPct: 30
+  requiredFieldRates:
+    sku: 1.0
+# The single paints of these pages that Reaper withdrew are in data/paints/lists/reaper.yaml, read by hand, because
+# their colours, kinds and successors are more than the pages say.
+crossoverToProducts:
+  reason: Reaper numbers its triads from 09701, its kits 089xx and its other boxes 0990x, 0994x to 0998x and 95xxx.
+  category: paint-set
+  anyOf:
+    - codeMatches: '\A(?:09[789]|089|95)[0-9]+\z'

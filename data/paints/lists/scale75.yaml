@@ -1,0 +1,53 @@
+# What Scale75 sells in boxes only and names on the bottles of the boxes' pictures. Its shop (the source mfr-scale75)
+# sells no single bottle of them, and its pages name none in words. Which paints a box holds is in
+# data/catalog/overrides.yaml.
+#
+# Read by `warhub paints`. No colour is here. The maker paints each Prism Effect over white and over black, and the
+# two differ as two paints do. The bottles of Mystic Colors are drawn: that of Leo Gold is green.
+#
+# To update: 21 of the 24 Mystic Colors have no name yet. Look for a picture of the maker's that shows their labels.
+scale75:
+  source: scale75-boxes
+  lists:
+    - title: The pictures of the boxes in the maker's shop, one bottle a paint
+      url: https://scale75.com/products/boreal-lightscool-colors
+      read: '2026-12-27'
+  ranges:
+    - set: Prism Effect
+      url: https://scale75.com/products/boreal-lightscool-colors
+      soldSeparately: false
+      paints:
+        SPE-01: {name: Golden Moon}
+        SPE-02: {name: Blue Sand}
+        SPE-03: {name: Green Pearl}
+        SPE-04: {name: Pink Nacre}
+        SPE-05: {name: Boreal Beetle}
+        SPE-06: {name: Emerald Dimension}
+        SPE-07: {name: Green Sun}
+        SPE-08: {name: Dead Star}
+    - set: Prism Effect
+      url: https://scale75.com/products/solar-flareswarm-colors
+      soldSeparately: false
+      paints:
+        SPE-09: {name: Golden Coral}
+        SPE-10: {name: Copper Fire}
+        SPE-11: {name: Purple Quasar}
+        SPE-12: {name: Solar Sand}
+        SPE-13: {name: Silver Sun}
+        SPE-14: {name: Violet Sunset}
+        SPE-15: {name: Metallic Rose}
+        SPE-16: {name: Sulfur Ore}
+    # The box shows three of its 24 bottles from the front. It says "super-matt, metallic, fluor, inks" and not which
+    # paint is which.
+    - set: Mystic Colors
+      url: https://scale75.com/products/celestial-vault
+      soldSeparately: false
+      paints:
+        SMC-01: {name: Virgo White}
+        SMC-06: {name: Gemini Blue}
+    # The number of this one is too small to read in the picture, 19 or near it.
+    - set: Mystic Colors
+      url: https://scale75.com/products/celestial-vault
+      soldSeparately: false
+      paints:
+        - {name: Leo Gold}

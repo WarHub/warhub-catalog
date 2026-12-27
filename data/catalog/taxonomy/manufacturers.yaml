@@ -1095,3 +1095,10 @@ manufacturers:
     # (041-0447), everything else three digits, and a pack of empty bottles a Z before them.
     codePattern: '\d{3}(?:-\d{4})?|Z\d{3}'
     vendorNames: [Alchroma, Alchroma GmbH, Ten01 Labs, Ultracryl]
+
+  - slug: warcolours
+    name: Warcolours
+    # Maker of paints in Cyprus. Its shop's "Product Code" is letters for the range and what is in it (WMLTS15). The ones with
+    # "_" or "+" in them are left out: an id cannot have these signs.
+    codePattern: '(?=[0-9]*[A-Z])[A-Z0-9]+(?:-[A-Z0-9]+)*'
+    vendorNames: [Warcolours, warcolours]
