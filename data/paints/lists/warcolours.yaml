@@ -1,0 +1,153 @@
+# Hand-authored: the paints that Warcolours sells in sets only. Its shop (mfr-warcolours) has a page for each set, and none
+# for the single paint. The names and numbers are those of the pages, the metallic ones are marked there.
+# src/Core/Records/MakerList.cs says what each key means. Where paints of its shop went out of the range, the shop just
+# does not list them any more.
+warcolours:
+  source: warcolours-sets
+  lists:
+    - title: Nostalgia Rackham Complete Set (100 colours)
+      url: https://www.warcolours.com/index.php?route=product/product&product_id=312
+      read: 2026-12-27
+    - title: The six sets of the 1914 range (products 326, 333 and 335 to 338)
+      url: https://www.warcolours.com/index.php?route=product/manufacturer/info&manufacturer_id=16
+      read: 2026-12-27
+  ranges:
+    # The paints of the French game company Rackham, which closed: 001 to 050 as it sold them, 051 to 100 as it had planned.
+    - set: Nostalgia Rackham
+      url: https://www.warcolours.com/index.php?route=product/product&product_id=312
+      soldSeparately: false
+      paints:
+        '001': {name: Eternal White}
+        '002': {name: Accursed Black}
+        '003': {name: Abyssal Blue}
+        '004': {name: Ephren Blue}
+        '005': {name: Migol Blue}
+        '006': {name: Divine Purple}
+        '007': {name: Wizard Blue}
+        '008': {name: Sacred Blue}
+        '009': {name: Glacier Blue}
+        '010': {name: Patino Green}
+        '011': {name: Dead Flesh}
+        '012': {name: Precious Blue}
+        '013': {name: Antique Green}
+        '014': {name: Quithayran Green}
+        '015': {name: Mystic Green}
+        '016': {name: Chasm Green}
+        '017': {name: Avagddu Green}
+        '018': {name: Disha Green}
+        '019': {name: Chitin Green}
+        '020': {name: Dirty Leather}
+        '021': {name: Beastly Leather}
+        '022': {name: Soil of Avagddu}
+        '023': {name: Kallienne Yellow}
+        '024': {name: Syhar Soil}
+        '025': {name: Forgotten Gold}
+        '026': {name: Parchment Yellow}
+        '027': {name: Elven Flesh}
+        '028': {name: Cadwe Skin}
+        '029': {name: Tanned Skin}
+        '030': {name: Craggy Skin}
+        '031': {name: Pearly Flesh}
+        '032': {name: Pink Flesh}
+        '033': {name: Fiend Flesh}
+        '034': {name: Natural Leather}
+        '035': {name: Arkavia Red}
+        '036': {name: Rackham Red}
+        '037': {name: Fusion Red}
+        '038': {name: 'Merin''s Fire'}
+        '039': {name: Royal Yellow}
+        '040': {name: Lahn Yellow}
+        '041': {name: Noesis White}
+        '042': {name: Wildcat Grey}
+        '043': {name: Sharp Grey}
+        '044': {name: Steel Grey}
+        '045': {name: Grey of Darkness}
+        '046': {name: Celestial Pink}
+        '047': {name: Alchemical Yellow}
+        '048': {name: Luminescent Green}
+        '049': {name: Polished Silver, metallic: true}
+        '050': {name: Mutant Flesh}
+        '051': {name: Sea Blue}
+        '052': {name: Solhim Blue}
+        '053': {name: Dark Sky}
+        '054': {name: Alahan Turquoise}
+        '055': {name: Cynwall Turquoise}
+        '056': {name: Palladin Turquoise}
+        '057': {name: Aarklash Green}
+        '058': {name: Jade Green}
+        '059': {name: Fern Green}
+        '060': {name: Khidarym Green}
+        '061': {name: Leaf Green}
+        '062': {name: Toxic Green}
+        '063': {name: Larva Green}
+        '064': {name: Alahan Flesh}
+        '065': {name: Alahan Yellow}
+        '066': {name: Sand Yellow}
+        '067': {name: Golden Yellow}
+        '068': {name: Bright Yellow}
+        '069': {name: White Yellow}
+        '070': {name: Kelt Orange}
+        '071': {name: Sessair Orange}
+        '072': {name: Tir-Na-Bor Orange}
+        '073': {name: Toxic Red}
+        '074': {name: Bright Red}
+        '075': {name: Yllia Pink}
+        '076': {name: Vile-Tis Pink}
+        '077': {name: No-Dan-Kar Purple}
+        '078': {name: Tir-Na-Bor Purple}
+        '079': {name: Sessair Purple}
+        '080': {name: Bran-O-Kor Purple}
+        '081': {name: Akkylannie Violet}
+        '082': {name: Yllia Violet}
+        '083': {name: Nefara Violet}
+        '084': {name: Acheron Violet}
+        '085': {name: Acheron Grey}
+        '086': {name: Kamahru Grey}
+        '087': {name: Sessair Grey}
+        '088': {name: No-Dan-Kar Grey}
+        '089': {name: Abyss Grey}
+        '090': {name: Stone Grey}
+        '091': {name: Ash Grey}
+        '092': {name: Wolfen Grey}
+        '093': {name: Akkylannie Grey}
+        '094': {name: Bran-O-Kor Grey}
+        '095': {name: Kelt Grey}
+        '096': {name: Luminescent Pink}
+        '097': {name: Alchemical Orange}
+        '098': {name: Copper, metallic: true}
+        '099': {name: Bright Gold, metallic: true}
+        '100': {name: Chainmail, metallic: true}
+    - set: '1914'
+      url: https://www.warcolours.com/index.php?route=product/manufacturer/info&manufacturer_id=16
+      soldSeparately: false
+      paints:
+        - {name: 'No Man''s Land'}
+        - {name: Pitted Iron, metallic: true}
+        - {name: Shell Khaki}
+        - {name: Black Mass}
+        - {name: Antioch White}
+        - {name: 'Martyr''s Robe'}
+        - {name: Vellum of Sin}
+        - {name: Sanctified Steel, metallic: true}
+        - {name: Relic Gold, metallic: true}
+        - {name: Trench Foot}
+        - {name: Coagulated Sorrow}
+        - {name: Oxidized Prayer}
+        - {name: Blessed Oil}
+        - {name: Scorched Timber}
+        - {name: Iron Lung}
+        - {name: 'Heretic''s Bruise'}
+        - {name: Blasphemous Copper, metallic: true}
+        - {name: Rotting Faith}
+        - {name: Putrid Ichor}
+        - {name: Fresh Stigmata}
+        - {name: Trench Ghost}
+        - {name: Mustard Gas}
+        - {name: Corroded Litany}
+        - {name: Void Soul}
+        - {name: Ash of the Innocent}
+        - {name: Hellfire Glow}
+        - {name: Silt of the Somme}
+        - {name: Desiccated Bone}
+        - {name: Midnight Mass}
+        - {name: Smog of War}

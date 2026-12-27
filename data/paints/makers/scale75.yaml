@@ -1,6 +1,7 @@
 # What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
 name: Scale75
 maker: scale75
+boxesOf: [scale75]
 arcturus: Scale75
 finish: Matte
 ranges:
@@ -15,6 +16,9 @@ ranges:
   Instant Colors Range: {type: Contrast, volumeMl: 17, container: dropper}
   Inktensity Range: {type: Ink, volumeMl: 17, container: dropper}
   Metal N Alchemy Range: {type: Metallic, volumeMl: 17, container: dropper}
+  # Sold in boxes only: the list data/paints/lists/scale75.yaml. The shops state the size.
+  Prism Effect: {type: Colorshift, volumeMl: 17, container: dropper}
+  Mystic Colors: {type: Standard, volumeMl: 17, container: dropper}
   Primers: {type: Primer, role: primer, volumeMl: 60, container: bottle}
   Soil Works: {type: Technical, volumeMl: 30, container: bottle}
 names:

@@ -1,0 +1,228 @@
+# What Games Workshop's former shops say of its pots beside their pages. Most of it is in the names of the pictures: a code,
+# and often a range and a paint ("99189955005_TEXTURE2016BlackfireEarth01.jpg"). The shop had them from 2010 to 2019, and the
+# index of the Internet Archive has their addresses, also of those that it did not keep. Only codes that no page and no
+# paint guide of the shop has are here. The rest is an order form of 2003 and a chart in White Dwarf.
+#
+# Read by `warhub products` into the roster of the brand, data/paints/rosters/citadel-colour.yaml, and not by the harvest. The
+# names are written as the paint is called in the catalog, because the pictures misspell some ("CeremiteWhite") and cut others.
+citadel-colour:
+  source: gw-former-shops
+  lists:
+    - title: The addresses of the shop's pictures from 2010 to 2013
+      url: https://web.archive.org/cdx/search/cdx?url=www.games-workshop.com/MEDIA_CustomProductCatalog/*&filter=urlkey:.*99(18|20)99.*
+      read: '2026-12-27'
+    - title: The addresses of the shop's pictures from 2014 to 2019
+      url: https://web.archive.org/cdx/search/cdx?url=www.games-workshop.com/resources/catalog/product/600x620/991899*
+      read: '2026-12-27'
+    - title: Citadel Air Complete Set, with its paints in the order of their codes
+      url: https://web.archive.org/web/20151231134037/http://www.games-workshop.com:80/en-GB/Citadel-Air-Complete-Set
+      read: '2026-12-27'
+    - title: The Citadel Colour Paint Range, the order form of GW's store in the United States in December 2003
+      url: https://web.archive.org/web/20031223145911/http://store.us.games-workshop.com:80/storefront/store.us?Cookie=&imgsize=&code=yes&do=Odd&odd=Paint_Form
+      read: '2026-12-27'
+    - title: Citadel Farbtabelle, a chart of the whole range, in the painting guide on the new washes of White Dwarf 151 in German
+      url: https://web.archive.org/web/20110521025734/http://www.games-workshop.com:80/MEDIA_CustomProductCatalog/m220618a_Citadel_Washes
+      page: '95'
+      read: '2026-12-27'
+  ranges:
+    # The pages of the ranges say: "One pot contains 12ml."
+    - set: Base
+      volumeMl: 12
+      paints:
+        '99189950034': {name: Ceramite White}
+    # 99189955xxx was the range Texture, which became a part of the Technical one.
+    - set: Technical
+      volumeMl: 12
+      paints:
+        '99189955001': {name: Astrogranite}
+        '99189955002': {name: Armageddon Dust}
+        '99189955003': {name: Lustrian Undergrowth}
+        '99189955004': {name: Mourn Mountain Snow}
+        '99189955005': {name: Blackfire Earth}
+        '99189956001': {name: Imperial Primer}
+        '99189956003': {name: Ardcoat Gloss Varnish}
+        '99189956004': {name: Liquid Green Stuff}
+    # In pots of 24 ml since October 2016.
+    - set: Technical
+      volumeMl: 24
+      paints:
+        '99189955010': {name: Stirland Mud}
+    # These were the range Edge, with codes of its own, before they became layer paints.
+    - set: Layer
+      volumeMl: 12
+      paints:
+        '99189957001': {name: Gauss Blaster Green}
+        '99189957002': {name: Baharroth Blue}
+        '99189957003': {name: Dorn Yellow}
+        '99189957004': {name: Fulgrim Pink}
+        '99189957006': {name: Dechala Lilac}
+        '99189957007': {name: Krieg Khaki}
+        '99189957008': {name: Blue Horror}
+        '99189957009': {name: Lugganath Orange}
+    # The first Citadel Air: "ready-thinned and usable straight from the 12ml pot".
+    - set: Air
+      volumeMl: 12
+      paints:
+        '99189958001': {name: Averland Sunset}
+        '99189958002': {name: Mephiston Red}
+        '99189958003': {name: Khorne Red}
+        '99189958004': {name: Kantor Blue}
+        '99189958005': {name: Macragge Blue}
+        '99189958006': {name: Caledor Sky}
+        '99189958007': {name: Caliban Green}
+        '99189958008': {name: Castellan Green}
+        '99189958009': {name: Deathworld Forest}
+        '99189958010': {name: Zandri Dust}
+        '99189958011': {name: Mournfang Brown}
+        '99189958012': {name: XV-88}
+        '99189958013': {name: Dryad Bark}
+        '99189958014': {name: Mechanicus Standard Grey}
+        '99189958015': {name: Abaddon Black}
+        '99189958016': {name: Leadbelcher}
+        '99189958017': {name: Balthasar Gold}
+        '99189958018': {name: Steel Legion Drab}
+        '99189958019': {name: The Fang}
+        '99189958020': {name: Flash Gitz Yellow}
+        '99189958021': {name: Troll Slayer Orange}
+        '99189958022': {name: Evil Sunz Scarlet}
+        '99189958023': {name: Genestealer Purple}
+        '99189958024': {name: Calgar Blue}
+        '99189958025': {name: Lothern Blue}
+        '99189958026': {name: Temple Guard Blue}
+        '99189958027': {name: Sybarite Green}
+        '99189958028': {name: Moot Green}
+        '99189958029': {name: Warboss Green}
+        '99189958030': {name: Straken Green}
+        '99189958031': {name: Elysian Green}
+        '99189958032': {name: Ogryn Camo}
+        '99189958033': {name: Ushabti Bone}
+        '99189958034': {name: Air Caste Thinner}
+        '99189958035': {name: Tallarn Sand}
+        '99189958036': {name: Karak Stone}
+        '99189958037': {name: Kislev Flesh}
+        '99189958038': {name: Deathclaw Brown}
+        '99189958039': {name: Tau Light Ochre}
+        '99189958040': {name: Balor Brown}
+        '99189958041': {name: Tuskgor Fur}
+        '99189958042': {name: Baneblade Brown}
+        '99189958043': {name: Dawnstone}
+        '99189958044': {name: Administratum Grey}
+        '99189958045': {name: Ulthuan Grey}
+        '99189958046': {name: White Scar}
+        '99189958047': {name: Ironbreaker}
+        '99189958048': {name: Runefang Steel}
+        '99189958049': {name: Relictor Gold}
+        '99189958050': {name: Russ Grey}
+        '99189958051': {name: Fenrisian Grey}
+        '99189958052': {name: Terminatus Stone}
+    # The range before 2012: to GW all of these were Citadel Colour. The sets have the names that the list of
+    # miniature-paints gave them, and the 12 ml of a pot are its word, too. GW's store of 2003 had the short codes and the
+    # pictures of 2010 to 2012 the long ones. Kommando Khaki (61-82) is left out: two paints of the catalog are called so.
+    - set: Foundation (discontinued)
+      volumeMl: 12
+      paints:
+        '61-04': {name: Scab Red}
+        '61-05': {name: Red Gore}
+        '61-06': {name: Blood Red}
+        '61-07': {name: Blazing Orange}
+        '61-08': {name: Fiery Orange}
+        '61-09': {name: Golden Yellow}
+        '61-10': {name: Sunburst Yellow}
+        '61-11': {name: Bad Moon Yellow}
+        '61-12': {name: Scorched Brown}
+        '61-13': {name: Bestial Brown}
+        '61-14': {name: Snakebite Leather}
+        '61-15': {name: Bubonic Brown}
+        '61-16': {name: Vomit Brown}
+        '61-17': {name: Bleached Bone}
+        '61-18': {name: Dark Flesh}
+        '61-19': {name: Vermin Brown}
+        '61-21': {name: Dwarf Flesh}
+        '61-22': {name: Bronzed Flesh}
+        '61-23': {name: Elf Flesh}
+        '61-27': {name: Liche Purple}
+        '61-28': {name: Warlock Purple}
+        '61-29': {name: Tentacle Pink}
+        '61-30': {name: Midnight Blue}
+        '61-32': {name: Regal Blue}
+        '61-33': {name: Ultramarine Blue}
+        '61-34': {name: Enchanted Blue}
+        '61-36': {name: Ice Blue}
+        '61-37': {name: Hawk Turquoise}
+        '61-38': {name: Dark Angels Green}
+        '61-39': {name: Snot Green}
+        '61-40': {name: Scorpion Green}
+        '61-42': {name: Goblin Green}
+        '61-43': {name: Rotting Flesh}
+        '61-44': {name: Camo Green}
+        '61-45': {name: Scaly Green}
+        '61-48': {name: Shadow Grey}
+        '61-49': {name: Space Wolves Grey}
+        '61-51': {name: Chaos Black}
+        '61-52': {name: Codex Grey}
+        '61-53': {name: Fortress Grey}
+        '61-54': {name: Skull White}
+        '61-55': {name: Mithril Silver}
+        '61-56': {name: Chainmail}
+        '61-57': {name: Boltgun Metal}
+        '61-58': {name: Tin Bitz}
+        '61-60': {name: Dwarf Bronze}
+        '61-61': {name: Brazen Brass}
+        '61-62': {name: Burnished Gold}
+        '61-63': {name: Shining Gold}
+        '61-65': {name: Magenta Ink}
+        '61-70': {name: Purple Ink}
+        '61-74': {name: Dark Green Ink}
+        '61-75': {name: Black Ink}
+        '61-79': {name: Tanned Flesh}
+        '61-80': {name: Terracotta}
+        '61-81': {name: Graveyard Earth}
+        '61-83': {name: Desert Yellow}
+        '61-84': {name: Catachan Green}
+        '99189999102': {name: Red Gore}
+        '99189999103': {name: Blood Red}
+        '99189999104': {name: Blazing Orange}
+        '99189999107': {name: Sunburst Yellow}
+        '99189999109': {name: Scorched Brown}
+        '99189999111': {name: Snakebite Leather}
+        '99189999112': {name: Bubonic Brown}
+        '99189999113': {name: Vomit Brown}
+        '99189999114': {name: Bleached Bone}
+        '99189999116': {name: Vermin Brown}
+        '99189999118': {name: Dwarf Flesh}
+        '99189999124': {name: Liche Purple}
+        '99189999125': {name: Warlock Purple}
+        '99189999130': {name: Ultramarine Blue}
+        '99189999131': {name: Enchanted Blue}
+        '99189999133': {name: Ice Blue}
+        '99189999148': {name: Chaos Black}
+        '99189999149': {name: Codex Grey}
+        '99189999151': {name: Skull White}
+        '99189999153': {name: Chainmail}
+        '99189999155': {name: Tin Bitz}
+        '99189999160': {name: Shining Gold}
+        '99189999187': {name: Mechrite Red}
+        '99189999192': {name: Iyanden Darksun}
+        '99189999193': {name: Tallarn Flesh}
+        '99189999194': {name: Hormagaunt Purple}
+        '99189999195': {name: Mordian Blue}
+    # Of the 66 paints of that store only these six were not in the catalog. A seventh, Flesh Ink (61-76), is left out,
+    # because it may be the Flesh Wash that is.
+    - set: Foundation (discontinued)
+      paints:
+        '61-64': {name: Red Ink}
+        '61-67': {name: Yellow Ink}
+        '61-68': {name: Brown Ink}
+        '61-69': {name: Chestnut Ink}
+        '61-71': {name: Blue Ink}
+        '61-85': {name: Varnish}
+    - set: Foundation Wash (discontinued)
+      paints:
+        '99189999211': {name: Badab Black Wash}
+        '99189999214': {name: Devlan Mud Wash}
+        '99189999216': {name: Leviathan Purple Wash}
+    # The one paint of the chart in White Dwarf that was not in the catalog. The chart has no codes. Its Gloss Varnish is left
+    # out, because it may be the Varnish of 2003.
+    - set: Foundation Wash (discontinued)
+      paints:
+        - {name: Thraka Green Wash}

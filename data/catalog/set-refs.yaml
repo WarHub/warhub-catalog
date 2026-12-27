@@ -3,9 +3,45 @@
 # (data/catalog/set-contents/). An entry is worth nothing without the evidence beside it, so state it
 # in a comment.
 
-# Which range a bare name means, where a maker gives one name to paints of several: the first rule whose
-# `nameMatches` fits the box's name, and of its `order` the first range that has the name.
+# Which paint a bare name means, where a maker has several of one name: the first rule whose `nameMatches` fits the
+# box's name and whose `codeMatches` its whole code. Of those paints only the ones count that `potsMl` names, by their
+# range and what the pot holds, and of the ranges left the first in `order`. What is still several stays unresolved.
 ranges:
+  games-workshop:
+    # Its Shades and most Technical paints had pots of 12 ml first and of 24 ml later, which are products of their own,
+    # and many names are those of an Air paint too. Read 2026-12-27 (arc-gw-webstore-sets).
+    # 1. The bundles of June 2019 print the range and the size with each name.
+    - codeMatches: '99029(?:950001|951002|953001|958002|960001|999157)'
+      potsMl: {Base: 12, Layer: 12, Shade: 24, Air: 24, Contrast: 18, Technical: 24}
+    # 2. "26 x 12ml Layer paints", "15 Shade paints are included, in 24ml pots": no Dry paint among them.
+    - codeMatches: '9917999903[56]'
+      potsMl: {Base: 12, Layer: 12, Shade: 24, Technical: 24}
+    # 3. Bundles and boxes from before GW's shop put the Shades into 24 ml, between 1 and 16 November 2015. There were 15
+    # Dry paints then, as the page of the Ultimate Paint Set (99179999020) says, and none had the name of a Layer paint,
+    # so such a name is the Layer paint. 99179999030 of 2016 lists the same pots as 99179999026.
+    - codeMatches: '6002999900[45]|99020207011|99029915016|990299990[0-7][0-9]|9902999908[01]'
+      potsMl: &small {Base: 12, Layer: 12, Dry: 12, Shade: 12, Technical: 12}
+      order: [Layer]
+    - codeMatches: '99170[12]99011|99171499012|9917995[0-3]00[12]|991799990(?:19|26|30)'
+      potsMl: *small
+      order: [Layer]
+    - nameMatches: '\A(?:bone|flesh|gold|steel|tanned flesh|ultramarines) paint collections?\z'
+      potsMl: *small
+      order: [Layer]
+    # 4. Later boxes with pots of their own, of 12 ml or of 3 ml. A name of both a Layer and a Dry paint stays open
+    # where the box does not say which. Of the names that a Contrast paint has too, it was the Technical paint: the
+    # first Contrast paints came in June 2019.
+    - codeMatches: '99179951003'
+      order: [Layer]
+    - codeMatches: '(?:99|60)17[0-9]{7}'
+      potsMl: *small
+      order: [Technical]
+    # 5. Later bundles of single pots.
+    - nameMatches: '\blayer(?:ing)?\b'
+      potsMl: &large {Base: 12, Layer: 12, Dry: 12, Shade: 24, Technical: 12}
+      order: [Layer, Technical]
+    - potsMl: *large
+      order: [Technical]
   green-stuff-world:
     # Air Formula repeats the names of the acrylic colours and the fluorescent paints (2026), and its boxes
     # say "Airbrush". The older boxes print an acrylic colour's name and nothing else, and their pages call
@@ -23,12 +59,111 @@ ranges:
     # Nine paints share their name with a spray can, and a box of bottles holds no can.
     - order: [Paints, Auxiliaries]
 
+# How a maker prints a paint together with its range, or leaves the range out because the box is of one range:
+# every entry whose `nameMatches` fits the box's name counts there, and of those the first whose `item` is the
+# whole text. `namedAs` is how our name is made of the printed one. A paint is looked for in that `set` alone.
+printed:
+  games-workshop:
+    # "Base: Death Korps Drab (12ml)", "Dawnstone (Layer)", "Nuln Oil (24ml)" (2017 to 2019).
+    - {item: 'Base: (?<name>.+) \([0-9]+ml\)', set: Base}
+    - {item: 'Layer: (?<name>.+) \([0-9]+ml\)', set: Layer}
+    - {item: 'Shade: (?<name>.+) \([0-9]+ml\)', set: Shade}
+    - {item: 'Air: (?<name>.+) \([0-9]+ml\)', set: Air}
+    - {item: 'Contrast: (?<name>.+) \([0-9]+ml\)', set: Contrast}
+    - {item: 'Technical: (?<name>.+) \([0-9]+ml\)', set: Technical}
+    - {item: '(?<name>.+) \(Layer\)', set: Layer}
+    - {item: '(?<name>.+) \(24ml\)', set: Shade}
+    # It became a Base paint later. In June 2019 the shop still called it "Layer: Runelord Brass".
+    - {item: '(?<name>Runelord Brass)', set: Layer}
+  warcolours:
+    # Its shop's names of the single paints leave the range out too, and so do its boxes. Where a box mixes
+    # ranges, the range stands behind the name, in several spellings (2026-12-27).
+    - {nameMatches: "\\bNostalgia '88\\b", item: '(?<name>.+)', set: Nostalgia '88}
+    - {nameMatches: "\\bNostalgia '94\\b", item: '(?<name>.+)', set: Nostalgia '94}
+    # "048 Luminescent Green (Fluorescent)"
+    - {nameMatches: '\bRackham\b', item: '[0-9]{3} (?<name>.+?)(?: \([\p{L}]+\))?', set: Nostalgia Rackham}
+    - {nameMatches: '\A1914 ', item: '(?<name>.+)', set: '1914'}
+    - {item: '(?<name>.+) \(ONECOAT\)|OneCoat (?<name>.+) \(Basecoat\)', set: One-coat paints, namedAs: 'One-coat {name}'}
+    - {item: '(?:Layer )?(?<name>.+) \(Layers?\)', set: Layer paints}
+    - {item: '(?:Metallic )?(?<name>.+) \(Metallics?\)', set: Metallic paints, namedAs: 'Metallic {name}'}
+    - {item: '(?:INKredible )?(?<name>.+) \((?:INKredible|Ink)\)', set: INKredible inks}
+    - {item: '(?<name>.+?)(?: Shade)? \(Shades\)', set: Shade paints, namedAs: '{name} Shade'}
+    - {item: '(?<name>.+?)(?: Glaze)? \(Glazes\)', set: Glazing paints, namedAs: '{name} Glaze'}
+    - {item: '(?:Transparent )?(?<name>.+) \(Transparent\)', set: Transparent paints, namedAs: 'Transparent {name}'}
+    - {item: '(?:Antithesis )?(?<name>.+) \(Antithesis\)', set: Antithesis paints}
+    - {item: 'Fluor (?<name>.+?)(?: \(Fluorescent\))?', set: Fluorescent paints, namedAs: 'Fluorescent {name}'}
+    - {item: "Nostalgia '94 (?<name>.+) \\(Nostalgia\\)", set: Nostalgia '94}
+    - {item: 'Pearl (?<name>.+)', set: Pearlescent paints, namedAs: 'Pearl {name}'}
+    - {nameMatches: '\bMETALLIC\b', item: '(?<name>[^(]+)', set: Metallic paints, namedAs: 'Metallic {name}'}
+    - {nameMatches: '\bONECOAT\b', item: '(?<name>[^(]+)', set: One-coat paints, namedAs: 'One-coat {name}'}
+    - {nameMatches: '\bTRANSPARENT\b', item: '(?<name>[^(]+)', set: Transparent paints, namedAs: 'Transparent {name}'}
+    - {nameMatches: '\bLAYER\b|\bHue Starter Kit\b', item: '(?<name>[^(]+)', set: Layer paints}
+    - {nameMatches: '\bSHADE\b', item: '(?<name>[^(]+)', set: Shade paints, namedAs: '{name} Shade'}
+    - {nameMatches: '\bGLAZE\b', item: '(?<name>[^(]+)', set: Glazing paints, namedAs: '{name} Glaze'}
+    - {nameMatches: '\bANTITHESIS\b', item: '(?<name>[^(]+)', set: Antithesis paints}
+    - {nameMatches: '\bINKREDIBLE\b', item: '(?<name>[^(]+)', set: INKredible inks}
+
 # What a manufacturer misprinted in its OWN list: {product id: {printed code or name: real code}}, or
 # the paint's name where the maker gives it no code. A correction is stated by a person, never
 # derived, and it holds for its one box: the same string can be a slip in one box and a real code in
 # another. The product's `contents` keeps what the maker printed, and the member in
 # data/catalog/set-contents/ carries the correction as `resolvedBy: correction`.
 setRefs:
+  # Games Workshop's shop named the paints of its bundles by hand (arc-gw-webstore-sets). Where GW has one paint only
+  # that a misspelt name can mean, it is that paint.
+  games-workshop/99020207011:
+    Abbadon Black: Abaddon Black
+    Barrahoth Blue: Baharroth Blue
+  games-workshop/99020218035:
+    # The same twenty names as in 99029999071 of July 2015, when there was no Dry paint called Dawnstone.
+    Dawnstone: '99189951049'
+  games-workshop/99029950001:
+    'Base: Catachan Fleshtone (12ml)': '99189950170'  # Its page says Catachan Flesh today.
+  games-workshop/99029958002:
+    'Air: Caste Thinner (24ml)': '99189958086'
+    'Air: Mortarion Green (24ml)': '99189958109'
+  games-workshop/99029999049:
+    Reikland Fleshtone: Reikland Fleshshade  # Cadian Fleshtone is in the box too.
+  games-workshop/99029999053:
+    Lamentors Yellow: Lamenters Yellow
+  games-workshop/99029999058:
+    ‘Ardcoat: '99189956003'
+  games-workshop/99029999062:
+    the new Technical paint Martian Ironearth: Martian Ironearth
+  games-workshop/99029999075:
+    Ogryn Green: Ogryn Camo
+    Lamentors Yellow: Lamenters Yellow
+    Athionian Camo Shade: Athonian Camoshade
+  games-workshop/99029999107:
+    Retributor Gold: Retributor Armour
+  games-workshop/99029999126:
+    Administorum Grey: Administratum Grey
+  games-workshop/99029999127:
+    Celestral Grey: Celestra Grey
+  games-workshop/99029999131:
+    Elysian Green (24ml): Elysian Green  # A Layer paint, which had no such pot.
+  games-workshop/99029999134:
+    Retributor Gold: Retributor Armour
+    Baharoth Blue: Baharroth Blue
+  games-workshop/99029999135:
+    Skanblight Dinge: Skavenblight Dinge
+  games-workshop/99029999140:
+    Ceremite White: Ceramite White
+  games-workshop/99029999150:
+    ’Ardcoat: '99189956003'  # One of "24 high-quality Citadel paints in 12ml pots".
+  games-workshop/99029999157:
+    'Base: Catachan Fleshtone (12ml)': '99189950170'
+    'Air: Mortarion Green (24ml)': '99189958109'
+    "Technical: 'Ardcoat (24ml)": '99189956050'
+    'Technical: Stormshield (24ml)': '99189956052'
+  games-workshop/99170102002:
+    Armageddon Dust for adding texture to your bases: Armageddon Dust
+  games-workshop/99179951001:
+    Aldorf Guard Blue: Altdorf Guard Blue
+  games-workshop/99179951002:
+    Aldorf Guard Blue: Altdorf Guard Blue
+  games-workshop/99179999036:
+    Skragg Brown: Skrag Brown
   ak-interactive/AK11781:
     # "GERMAN PANZERGRENADIER DIVISION, EUROPE - WARGAME STARTER SET - 10 COLORS" lists
     # `AK111424 Grey Green`. There is no AK111424; AK11424 is "GREY GREEN - FIGURES", which AK's
@@ -195,3 +330,13 @@ setRefs:
     '5213': '5212'
   createx/5820-02:
     '5213': '5212'
+  # Warcolours' hue starter kits hold "the INKredible ink" of the hue and do not name it. The page shows its colour, and that
+  # is to the digit the colour of one ink of the range (2026-12-27).
+  warcolours/warcolours-hue-starter-kit-10-bottles-2-brushes-blue:
+    blue (INKredible): Phthalo Blue
+  warcolours/warcolours-hue-starter-kit-10-bottles-2-brushes-green:
+    green (INKredible): Sap Green
+  warcolours/warcolours-hue-starter-kit-10-bottles-2-brushes-purple:
+    purple (INKredible): Purple Violet
+  warcolours/warcolours-hue-starter-kit-10-bottles-2-brushes-red:
+    red (INKredible): Scarlet

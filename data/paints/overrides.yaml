@@ -511,6 +511,33 @@ additions:
       ean: '8429551736008'
       volumeMl: 60
       packaging: bottle
+  # Two ranges that Warcolours sold once, from its own pages of then. "Warcolours inks are made with a base of
+  # shellac": the INKredible inks, which stand at the same address today, are acrylic and other colours.
+  warcolours:
+    - {name: Lemon, set: Inks, status: discontinued, source: 'https://web.archive.org/web/20170522182616/http://www.warcolours.com:80/index.php?route=product/product&product_id=125'}
+    - {name: Yellow, set: Inks, status: discontinued, source: 'https://web.archive.org/web/20170522182616/http://www.warcolours.com:80/index.php?route=product/product&product_id=125'}
+    - {name: Orange, set: Inks, status: discontinued, source: 'https://web.archive.org/web/20170522182616/http://www.warcolours.com:80/index.php?route=product/product&product_id=125'}
+    - {name: Red-Orange, set: Inks, status: discontinued, source: 'https://web.archive.org/web/20170522182616/http://www.warcolours.com:80/index.php?route=product/product&product_id=125'}
+    - {name: Red, set: Inks, status: discontinued, source: 'https://web.archive.org/web/20170522182616/http://www.warcolours.com:80/index.php?route=product/product&product_id=125'}
+    - {name: Magenta, set: Inks, status: discontinued, source: 'https://web.archive.org/web/20170522182616/http://www.warcolours.com:80/index.php?route=product/product&product_id=125'}
+    - {name: Purple, set: Inks, status: discontinued, source: 'https://web.archive.org/web/20170522182616/http://www.warcolours.com:80/index.php?route=product/product&product_id=125'}
+    - {name: Violet, set: Inks, status: discontinued, source: 'https://web.archive.org/web/20170522182616/http://www.warcolours.com:80/index.php?route=product/product&product_id=125'}
+    - {name: Marine, set: Inks, status: discontinued, source: 'https://web.archive.org/web/20170522182616/http://www.warcolours.com:80/index.php?route=product/product&product_id=125'}
+    - {name: Blue, set: Inks, status: discontinued, source: 'https://web.archive.org/web/20170522182616/http://www.warcolours.com:80/index.php?route=product/product&product_id=125'}
+    - {name: Dark Blue, set: Inks, status: discontinued, source: 'https://web.archive.org/web/20170522182616/http://www.warcolours.com:80/index.php?route=product/product&product_id=125'}
+    - {name: Turquoise, set: Inks, status: discontinued, source: 'https://web.archive.org/web/20170522182616/http://www.warcolours.com:80/index.php?route=product/product&product_id=125'}
+    - {name: Light Green, set: Inks, status: discontinued, source: 'https://web.archive.org/web/20170522182616/http://www.warcolours.com:80/index.php?route=product/product&product_id=125'}
+    - {name: Green, set: Inks, status: discontinued, source: 'https://web.archive.org/web/20170522182616/http://www.warcolours.com:80/index.php?route=product/product&product_id=125'}
+    - {name: Dark Green, set: Inks, status: discontinued, source: 'https://web.archive.org/web/20170522182616/http://www.warcolours.com:80/index.php?route=product/product&product_id=125'}
+    - {name: Emerald, set: Inks, status: discontinued, source: 'https://web.archive.org/web/20170522182616/http://www.warcolours.com:80/index.php?route=product/product&product_id=125'}
+    - {name: Chestnut, set: Inks, status: discontinued, source: 'https://web.archive.org/web/20170522182616/http://www.warcolours.com:80/index.php?route=product/product&product_id=125'}
+    - {name: Brown, set: Inks, status: discontinued, source: 'https://web.archive.org/web/20170522182616/http://www.warcolours.com:80/index.php?route=product/product&product_id=125'}
+    - {name: Black, set: Inks, status: discontinued, source: 'https://web.archive.org/web/20170522182616/http://www.warcolours.com:80/index.php?route=product/product&product_id=125'}
+    - {name: Black Pigment, set: Powder pigments, status: discontinued, source: 'https://web.archive.org/web/20160913023433/http://www.warcolours.com/index.php?route=product/product&product_id=108'}
+    - {name: Brown Pigment, set: Powder pigments, status: discontinued, source: 'https://web.archive.org/web/20160913023433/http://www.warcolours.com/index.php?route=product/product&product_id=108'}
+    - {name: Brick Red Pigment, set: Powder pigments, status: discontinued, source: 'https://web.archive.org/web/20160913023433/http://www.warcolours.com/index.php?route=product/product&product_id=108'}
+    - {name: Sand Pigment, set: Powder pigments, status: discontinued, source: 'https://web.archive.org/web/20160913023433/http://www.warcolours.com/index.php?route=product/product&product_id=108'}
+    - {name: Yellow Pigment, set: Powder pigments, status: discontinued, source: 'https://web.archive.org/web/20160913023433/http://www.warcolours.com/index.php?route=product/product&product_id=108'}
 
 # Renames. `{Set}|{Name}|{ProductCode}|{Hex}` (NOT the `{Name}|{Set}` grammar of the field
 # overrides below), NEW key -> OLD key. Capitals, spaces and quotes at the ends do not count, and
@@ -1025,6 +1052,12 @@ aliases:
     'Humbrol Acrylics - Satin|Satin Varnish|135|': 'Humbrol Acrylics - Gloss|Satin Varnish|135|'
     'Humbrol Acrylics - Matt|Mediterranean Blue|48|#328AB0': 'Humbrol Acrylics - Gloss|Mediterranean Blue|48|#328AB0'
     'Humbrol Acrylics - Gloss|Brunswick Green|3|#213C1D': 'Humbrol Acrylics - Matt|Brunswick Green|3|#213C1D'
+  warcolours:
+    # Moved into the range that the maker sells them in, in this brand's section below.
+    'Fluorescent paints|Fluorescent Green||#8EFF00': 'Layer paints|Fluorescent Green||#8EFF00'
+    'Fluorescent paints|Fluorescent Orange||#FFBE00': 'Layer paints|Fluorescent Orange||#FFBE00'
+    'Fluorescent paints|Fluorescent Pink||#FE00A4': 'Layer paints|Fluorescent Pink||#FE00A4'
+    'Fluorescent paints|Fluorescent Yellow||#E9FF00': 'Layer paints|Fluorescent Yellow||#E9FF00'
   ammo-mig:
     # An ampersand left as HTML.
     'Acrylics|Rubber & Tires|AMIG0033|#3D383C': 'Acrylics|Rubber &amp; Tires|AMIG0033|#3D383C'
@@ -3327,6 +3360,10 @@ reaper:
     colourless: true   # cleared #FFFFFF
   Wash Medium|Master Series Paints Core Colors:
     colourless: true   # cleared #FFFFFF
+  Gloss Finish|Pro Paints:
+    colourless: true
+  Ink Extender (Clear)|Pro Paints:
+    colourless: true
   # Reaper sells 09444 as Tawny Flesh, and shops that stock it say that some bottles still read Scholar
   # Flesh (reapermini.com and twentysidedstore.com, read 2026-12-23). The archive's 9444b is the name
   # of the picture. Paired alias in `aliases:` above.
@@ -4024,3 +4061,17 @@ badger:
   # Its chart leaves the square white, which the reader takes for the paper.
   Super White|RC Air Standard Colors:
     hex: '#FFFFFF'
+
+warcolours:
+  # The list of miniature-paints has the first four fluorescent paints among the layer paints. The maker has them as a
+  # range of their own: alone in September 2016, beside three later ones today (its product 85). Paired aliases above.
+  Fluorescent Green|Layer paints: {set: Fluorescent paints}
+  Fluorescent Orange|Layer paints: {set: Fluorescent paints}
+  Fluorescent Pink|Layer paints: {set: Fluorescent paints}
+  Fluorescent Yellow|Layer paints: {set: Fluorescent paints}
+  # Sold by weight.
+  Black Pigment|Powder pigments: {weightG: 20}
+  Brown Pigment|Powder pigments: {weightG: 20}
+  Brick Red Pigment|Powder pigments: {weightG: 20}
+  Sand Pigment|Powder pigments: {weightG: 20}
+  Yellow Pigment|Powder pigments: {weightG: 20}

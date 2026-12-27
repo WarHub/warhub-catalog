@@ -168,17 +168,23 @@ read again. If no shop lists it, a new source has to: see [the README](../README
 
 ## Boxed sets of paints
 
-Both are parts of [data/catalog/set-refs.yaml](../data/catalog/set-refs.yaml). They mend what stands under
+All three are parts of [data/catalog/set-refs.yaml](../data/catalog/set-refs.yaml). They mend what stands under
 `unresolved` in `data/catalog/set-contents/`. Run `warhub paints` after a change.
 
 ### The maker misprinted a code or name in the list of the box
 
 `setRefs`: the id of the box, what it prints, and what it means. The right code must name exactly one paint.
 
-### A name stands for paints of several ranges
+### A name stands for several paints
 
-`ranges`: the maker, and the order in which its ranges are searched. The maker's own pages must say which range
-its boxes hold.
+`ranges`: the maker, and the order in which its ranges are searched. Where one paint had several pots, `potsMl`
+says of which ranges the box has pots and how large they are. A rule may hold only for boxes of a certain name or
+code. The maker's own pages must say what its boxes hold. Where they do not, leave the name unresolved.
+
+### A box prints the range beside the name, or not at all
+
+`printed`: the maker, and the forms in which its boxes print a paint. A form may hold only for boxes of a
+certain name, and it says which range is meant and how our name is made of the printed one.
 
 ## Paints
 
@@ -232,6 +238,13 @@ paint that somebody has researched and no source lists goes under `additions`.
 `citadel-colour` and `warhammer-colour` are made from `data/paints/rosters/`, one row per release. The rosters
 are made from evidence and never edited. An entry in `data/paints/overrides.yaml` may name such a paint by any
 name it has had. It cannot change the name, range or code.
+
+### An old paint of Citadel Colour is missing
+
+A withdrawn paint comes into the roster from the archived pages and paint guides of Games Workshop's former
+shop (`arc-gw-webstore`, `arc-gw-webstore-guides`). What Games Workshop states elsewhere, such as in the name
+of a picture or on an order form, goes into `data/paints/lists/citadel-colour.yaml`: the code, the name, the
+range, and the size if it says one. Run `warhub products` and then `warhub paints`.
 
 ### A release "is no published paint, but … could be it"
 
