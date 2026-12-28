@@ -2068,9 +2068,20 @@ daler-rowney:
       set: Adigraf Block Printing Oil
       sample: { dx: -87.3, dy: -5, width: 19, height: 24, inset: 0.15 }
 winsor-newton:
-  # Both acrylics have a printed chart with flat chips in rows, which shops keep. That of Galeria writes Flesh Tint for what is
-  # Pale Rose Blush today, with the same number.
+  # Both acrylics and the drawing inks have a printed chart with flat chips in rows, which shops keep. That of Galeria writes
+  # Flesh Tint for what is Pale Rose Blush today, with the same number. The inks are without their gold and silver.
   charts:
+    - id: drawing-ink
+      type: grid-image
+      url: https://cdn.shopify.com/s/files/1/2714/2506/files/WN_Drawing_ink_Chart_WoW.pdf
+      page: 0
+      set: Drawing Ink
+      grid: { originX: 135.6, originY: 170.6, cellWidth: 42.5, cellHeight: 90.3, cols: 8, rows: 4 }
+      skipCells: [23, 24, 26, 27, 28, 29, 30, 31]
+      names: [Canary Yellow, Sunshine Yellow, Orange, Vermilion, Scarlet, Carmine, Crimson, Deep Red, Purple, Violet,
+              Ultramarine, Blue, Cobalt, Brilliant Green, Viridian, Emerald, Apple Green, Burnt Sienna, Brick Red,
+              Nut Brown, Peat Brown, Black Indian Ink, Liquid Indian Ink, White]
+      sample: { x0: 0.15, y0: 0.1, x1: 0.45, y1: 0.55 }
     - id: galeria-left
       type: grid-image
       url: https://artsavingsclub.co.za/wp-content/uploads/2020/09/Winsor-and-Newton-Galeria-Acrylic-Colour-Chart.pdf
@@ -4492,3 +4503,4 @@ avante-art:
 pebeo:
   # The flat colours of the charts in Pébéo's catalogue of 2025, stated in data/paints/lists/pebeo.yaml.
   charts: [{id: colour-list, type: stated, source: pebeo-catalogue-2025}]
+      sample: { x0: 0.1, y0: 0.08, x1: 0.9, y1: 0.7 }

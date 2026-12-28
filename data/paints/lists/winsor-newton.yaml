@@ -21,6 +21,9 @@ winsor-newton:
     - title: Colour chart of Professional Acrylic, 80 colours, the maker's print of about 2013, kept by a shop
       url: https://denisbeauxarts.com/img/cms/W&N%20ACRYLIQUE%20EF%20NUANCIER.pdf
       read: '2026-12-28'
+    - title: Colour chart of the Drawing Inks, the maker's print, kept by a shop
+      url: https://cdn.shopify.com/s/files/1/2714/2506/files/WN_Drawing_ink_Chart_WoW.pdf
+      read: '2026-12-28'
     - title: Codes of Galeria, shop Stationerie
       url: https://stationerie.co.in/products/winsor-newton-galeria-acrylic-colour-60ml
       read: '2026-12-28'
@@ -236,6 +239,16 @@ winsor-newton:
         '1005123': {name: Canary Yellow, number: '123', barcode: '094376899900', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/094376899900-W_N_DRAWING_INK_CANARY_YELLOW_SWATCH_For_Office_Print.jpg?v=1763556482}
         '1005754': {name: Liquid Indian Ink, number: '754', barcode: '094376954180', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/094376954180-W_N_DRAWING_INK_LIQUID_INDIAN_INK_NON-WATERPROOF_SWATCH_For_Office_Print.jpg?v=1763558440}
         '1005702': {name: White, number: '702', barcode: '094376899993', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/094376899993-W_N_DRAWING_INK_WHITE_ON_BLACK_SWATCH_For_Office_Print.jpg?v=1762440775}
+    # On the maker's printed chart, but at neither the maker nor a shop today. Its number is 203, but a number that another
+    # range has too cannot stand without a code.
+    - set: Drawing Ink
+      url: https://cdn.shopify.com/s/files/1/2714/2506/files/WN_Drawing_ink_Chart_WoW.pdf
+      statedBy: maker-print
+      status: suspected-discontinued
+      volumeMl: 14
+      container: bottle
+      paints:
+        - {name: Crimson}
     # No one was found who states the codes of these.
     - set: Drawing Ink
       url: https://www.winsornewton.com/products/drawing-ink-carmine
