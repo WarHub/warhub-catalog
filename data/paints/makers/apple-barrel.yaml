@@ -1,0 +1,33 @@
+# Apple Barrel, the craft acrylics of Plaid Enterprises. Its shop and its safety data sheets are read by hand:
+# ../lists/apple-barrel.yaml.
+name: Apple Barrel
+maker: plaid
+madeFor: craft
+# Plaid's bottles have the item number in their barcode, with noughts before it: read on eleven bottles of four of its brands. The
+# cans and the pens were not seen.
+barcodeBlock: '0028995'
+barcodeCodes: '26[0-9]{2}|44[67][0-9]|(134|448)[0-9]{2}|(17|2[0-2]|99)[0-9]{3}'
+ranges:
+  Colors: {type: Standard, volumeMl: 59, container: bottle, finish: Matte}
+  Gloss: {type: Standard, volumeMl: 59, container: bottle, finish: Gloss}
+  Multi-Surface Satin: {type: Standard, volumeMl: 59, container: bottle, finish: Satin}
+  # They shine in the dark.
+  Glow-in-the-Dark: {type: Technical, volumeMl: 59, container: bottle, finish: Matte}
+  # Thinned for pouring.
+  Ready Pour: {type: Standard, container: bottle, finish: Satin}
+  Mediums: {type: Technical, role: medium, container: bottle}
+  # Cans of 5.5 oz by weight.
+  Matte Spray: {type: Spray, container: spray, finish: Matte}
+  Gloss Spray: {type: Spray, container: spray, finish: Gloss}
+  Oil-Based Paint Pen Ultra Fine Tip: {type: Marker, container: marker, finish: Gloss}
+  Oil-Based Paint Pen Fine Tip: {type: Marker, container: marker, finish: Gloss}
+  Oil-Based Paint Pen Medium Tip: {type: Marker, container: marker, finish: Gloss}
+  Oil-Based Paint Pen Chisel Tip: {type: Marker, container: marker, finish: Gloss}
+  Water-Based Paint Pen Ultra Fine Tip: {type: Marker, container: marker}
+  Water-Based Paint Pen Fine Tip: {type: Marker, container: marker}
+  Water-Based Paint Pen Medium Tip: {type: Marker, container: marker}
+  Water-Based Paint Pen Chisel Tip: {type: Marker, container: marker}
+names:
+- {type: Technical, range: Gloss, name: 'Glitter$'}
+- {type: Technical, range: Ready Pour, name: 'Glitter$'}
+harvest: {isOnlySource: true}

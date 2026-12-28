@@ -48,7 +48,7 @@ public sealed partial record PaintMaker : IJsonOnDeserialized
     public IReadOnlyList<PaintHint> Names { get; init; } = [];
     public PaintMakerHarvest Harvest { get; init; } = new();
 
-    /// <summary>The barcode of the paint with this code, where the maker makes them of its codes: 9001 is 09001 in it, and of 71.001 and AMIG0001 only the digits count.
+    /// <summary>The barcode of the paint with this code, where the maker makes them of its codes: 9001 is 09001 in it, 434 is 00434, and of 71.001 and AMIG0001 only the digits count.
     /// Behind a dash (ATOM-20000) the number must have all five, unless <see cref="BarcodeLetters"/> has the letters: IONIC-0050 is another paint than AMIG0050.</summary>
     public string? BarcodeOf(string? code)
     {
@@ -58,7 +58,7 @@ public sealed partial record PaintMaker : IJsonOnDeserialized
     }
 
     private static string? Number(string code) =>
-        NumberIn().Match(code) is { Success: true } number ? (number.Groups[1].Value + number.Groups[2].Value + number.Groups[3].Value).PadLeft(5, '0') : null;
+        NumberIn().Match(code) is { Success: true } number ? (number.Groups[1].Value + number.Groups[2].Value + number.Groups[3].Value + number.Groups[4].Value).PadLeft(5, '0') : null;
 
     private string? Lettered(string code) =>
         LettersIn().Match(code) is { Success: true } parts && BarcodeLetters.TryGetValue(parts.Groups[1].Value, out var digits) && digits.Length + parts.Groups[2].Length == 5
@@ -69,7 +69,7 @@ public sealed partial record PaintMaker : IJsonOnDeserialized
 
     void IJsonOnDeserialized.OnDeserialized() => DataPattern.Check(BarcodeCodes);
 
-    [GeneratedRegex(@"^[A-Z]*(?:([0-9]{2})\.?([0-9]{2,3})|-([0-9]{5}))\z", RegexOptions.CultureInvariant)] private static partial Regex NumberIn();
+    [GeneratedRegex(@"^(?:[A-Z]*(?:([0-9]{2})\.?([0-9]{2,3})|-([0-9]{5}))|([0-9]{3}))\z", RegexOptions.CultureInvariant)] private static partial Regex NumberIn();
     [GeneratedRegex(@"^([A-Z]+)-?([0-9]+)\z", RegexOptions.CultureInvariant)] private static partial Regex LettersIn();
 }
 

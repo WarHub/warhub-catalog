@@ -1,0 +1,526 @@
+# The paints of Apple Barrel, the craft paint of Plaid Enterprises: what the maker's shop sells, and what the lists of item
+# numbers in its safety data sheets have besides. The sheets are of 2 June 2022 and later. What only they have is not in the
+# shop any more (2026-12-28), so it is discontinued.
+#
+# The maker writes 20504E on the bottle's label and in the shop and 20504 into the barcode; E, EX and CA say for which country the
+# bottle was packed. A colour in several sizes is one paint, with the number of the smallest bottle that the shop has.
+# Paints of 8 and 16 oz with a colour of their own stand here with that size.
+apple-barrel:
+  source: apple-barrel-shop
+  lists:
+    - title: Apple Barrel in the shop of Plaid
+      url: https://plaidonline.com/brands/apple-barrel
+      read: '2026-12-28'
+    - title: 'Safety data sheet, Apple Barrel Matte Acrylic'
+      url: https://plaidonline.com/media/safety-data-sheets/AppleBarrel/AB_MATTE/APPLE-BARREL-MATTE-Acrylic_DUKE-SDS_20200-700_6-2-22.pdf
+      read: '2026-12-28'
+    - title: 'Safety data sheet, Apple Barrel Gloss'
+      url: https://plaidonline.com/media/safety-data-sheets/AppleBarrel/AB_GLOSS/APPLE-BARREL-Gloss-60-skus_DUKE-SDS_20300-600_6-2-22.pdf
+      read: '2026-12-28'
+    - title: 'Safety data sheet, Apple Barrel Multi-Surface'
+      url: https://plaidonline.com/media/safety-data-sheets/AppleBarrel/AB_MULTI_SURFACE/APPLE-BARREL-Multi-Surface_DUKE-SDS_BLACKLABEL_6-2-22.pdf
+      read: '2026-12-28'
+    - title: 'Safety data sheet, Apple Barrel Ready Pour'
+      url: https://plaidonline.com/media/safety-data-sheets/AppleBarrel/AB_POURING/AB-Pouring_DUKE-SDS_8-21-23.pdf
+      read: '2026-12-28'
+  ranges:
+    - set: Colors
+      paints:
+        '2605': {name: Crimson, volumeMl: 236}
+        '2608': {name: Country Tan, volumeMl: 236}
+        '2616': {name: True Navy, volumeMl: 236}
+        '4470': {name: Elephant Gray}
+        '4471': {name: Beige}
+        '4476': {name: Country Gray, volumeMl: 236}
+        '13424': {name: Peachy Pink}
+        '13425': {name: Orange Sherbert}
+        '13427': {name: Dark Blue Gray}
+        '13428': {name: Light Lavender}
+        '13429': {name: Green Turquoise}
+        '20210': {name: Turquoise}
+        '20216': {name: Fuchsia}
+        '20218': {name: Mango}
+        '20223': {name: Pool Blue}
+        '20225': {name: Bright Blue}
+        '20247': {name: Caribbean}
+        '20251': {name: Pink Parfait}
+        '20254': {name: Diva Pink}
+        '20255': {name: Cool Blue}
+        '20258': {name: Melted Chocolate}
+        '20407': {name: Hunter Green, volumeMl: 236}
+        '20487': {name: Neon Pink}
+        '20488': {name: Neon Red}
+        '20489': {name: Neon Orange}
+        '20490': {name: Neon Yellow}
+        '20491': {name: Neon Green}
+        '20492': {name: Neon Blue}
+        '20493': {name: Neon Purple}
+        '20501': {name: Bright Red}
+        '20502': {name: Yellow}
+        '20503': {name: White}
+        '20504': {name: Black}
+        '20505': {name: Antique White}
+        '20512': {name: Burnt Umber}
+        '20513': {name: Bright Yellow}
+        '20520': {name: Lavender}
+        '20521': {name: Nutmeg Brown}
+        '20523': {name: Kelly Green}
+        '20529': {name: Christmas Green}
+        '20558': {name: Territorial Beige}
+        '20562': {name: Laguna}
+        '20576': {name: Toffee}
+        '20577': {name: Barn Red}
+        '20578': {name: Chocolate Bar}
+        '20580': {name: Pewter Gray}
+        '20586': {name: Canary Yellow}
+        '20587': {name: Spring Green}
+        '20588': {name: Pumpkin Orange}
+        '20589': {name: Harvest Orange}
+        '20590': {name: Cardinal Crimson}
+        '20591': {name: Bright Magenta}
+        '20592': {name: Tapestry Wine}
+        '20593': {name: Wild Iris}
+        '20594': {name: Royal Violet}
+        '20595': {name: Concord Grape}
+        '20596': {name: Cobalt Hue}
+        '20598': {name: Green Clover}
+        '20740': {name: Parakeet}
+        '20741': {name: Cloudless}
+        '20751': {name: Regency Blue}
+        '20756': {name: English Ivy Green}
+        '20760': {name: 'King''s Gold', metallic: false}
+        '20761': {name: Pure Gold}
+        '20764': {name: Apricot}
+        '20771': {name: Too Blue}
+        '20773': {name: English Navy}
+        '20774': {name: Aquamarine}
+        '20782': {name: Misty White}
+        '20784': {name: Red Apple}
+        '21129': {name: Brown Oxide, volumeMl: 473}
+        '21186': {name: Golden Sunset}
+        '21341': {name: Tropic Orange}
+        '21342': {name: Caterpillar}
+        '21353': {name: Mountain Blue}
+        '21377': {name: Snowflake}
+        '21379': {name: Pink Polish}
+        '21381': {name: Sweet Potato}
+        '21384': {name: Sunny Day}
+        '21386': {name: Arbor Green}
+        '21390': {name: Khaki}
+        '21392': {name: Granite Gray}
+        '21463': {name: Antique Parchment}
+        '21464': {name: Cameo Pink}
+        '21465': {name: Candy Pink}
+        '21467': {name: Tuscan Red}
+        '21468': {name: Flamenco Red}
+        '21469': {name: Flag Red}
+        '21473': {name: Pale Daffodil}
+        '21474': {name: Yellow Flame}
+        '21478': {name: Holly Branch}
+        '21479': {name: New Shamrock}
+        '21480': {name: Lime Sherbert}
+        '21481': {name: Key West}
+        '21482': {name: Bimini Blue}
+        '21485': {name: Blue Bonnet}
+        '21486': {name: Purple Iris}
+        '21487': {name: Velvet Crush}
+        '21488': {name: Purple Pansy}
+        '21489': {name: Lite Mocha}
+        '21490': {name: Pavement}
+        '21884': {name: Snow White}
+        '21886': {name: Blue Cotton}
+        '21887': {name: Tuscan Teal}
+        '21888': {name: Sunkissed Peach}
+        '21889': {name: Pink Eraser}
+        '21892': {name: Award Blue}
+        '21893': {name: Lavender Sachet}
+        '99259': {name: Flamingo Coral}
+        '99262': {name: Aqua Sky}
+        '99263': {name: Blue Kazoo}
+    - set: Colors
+      status: discontinued
+      paints:
+        '4469': {name: Green Machine}
+        '4473': {name: Teal Treat}
+        '20203': {name: Light Peach}
+        '20204': {name: Wild Berry}
+        '20205': {name: Hot Pink}
+        '20206': {name: Light Orchid}
+        '20207': {name: Red Violet}
+        '20209': {name: Light Periwinkle}
+        '20211': {name: Light Leaf Green}
+        '20215': {name: Bubble Gum}
+        '20217': {name: Geranium Red}
+        '20219': {name: Banana}
+        '20220': {name: Green Apple}
+        '20221': {name: Kiwi}
+        '20222': {name: Sea Green}
+        '20224': {name: Carolina Blue}
+        '20226': {name: Petunia Purple}
+        '20227': {name: Blue Iris}
+        '20240': {name: Forget Me Not}
+        '20241': {name: 'It''s A Boy'}
+        '20242': {name: 'It''s A Girl'}
+        '20243': {name: Pretty In Pink}
+        '20244': {name: Honeysuckle}
+        '20245': {name: Lavender Sherbert}
+        '20246': {name: Plum Kiss}
+        '20253': {name: Limeade}
+        '20506': {name: Antique Gold, metallic: false}
+        '20507': {name: Avocado}
+        '20509': {name: English Lace}
+        '20514': {name: Flesh}
+        '20515': {name: Burnt Sienna}
+        '20516': {name: Ivory}
+        '20517': {name: Galaxy Blue}
+        '20519': {name: Clay Brick}
+        '20522': {name: Dutch Blue}
+        '20524': {name: Golden Brown}
+        '20525': {name: Berry Red}
+        '20528': {name: Leaf Green}
+        '20530': {name: Wedgewood Green}
+        '20531': {name: Terra Cotta}
+        '20532': {name: Maroon}
+        '20534': {name: Straw}
+        '20535': {name: Light Pink}
+        '20536': {name: Parchment}
+        '20538': {name: Forest Green}
+        '20539': {name: Georgia Clay}
+        '20540': {name: Real Spice}
+        '20541': {name: Woodland Green}
+        '20542': {name: Pineapple}
+        '20543': {name: Buttercup}
+        '20544': {name: Deep Sea Blue}
+        '20545': {name: Scotch Blue}
+        '20546': {name: Indian Red}
+        '20547': {name: Tan}
+        '20548': {name: Viking Blue}
+        '20549': {name: Midnight Blue}
+        '20552': {name: Rock Grey}
+        '20553': {name: Boston Blue}
+        '20554': {name: Blue Mist}
+        '20555': {name: Burgundy Rose}
+        '20556': {name: Medium Flesh}
+        '20559': {name: Lilac Dust}
+        '20560': {name: Dusty Mauve}
+        '20561': {name: Orange}
+        '20563': {name: Liberty Blue}
+        '20564': {name: Dark Night}
+        '20565': {name: Powder Blue}
+        '20566': {name: Blue Stoneware}
+        '20567': {name: Military Blue}
+        '20568': {name: Sage Green}
+        '20569': {name: Salem Green}
+        '20570': {name: Rose Bouquet}
+        '20571': {name: Apple Pink}
+        '20572': {name: Indiana Rose}
+        '20573': {name: Victoria Rose}
+        '20574': {name: English Rose}
+        '20575': {name: Sandstone}
+        '20579': {name: Iron Grey}
+        '20581': {name: Fresh Apricot}
+        '20582': {name: Creamy Peach}
+        '20583': {name: Victorian Green}
+        '20584': {name: Lemon Chiffon}
+        '20585': {name: Satin Cream}
+        '20752': {name: Mystic Teal}
+        '20753': {name: Viridian Green}
+        '20755': {name: Vineyard Green}
+        '20757': {name: Meadow Green}
+        '20758': {name: Azalea Blush}
+        '20759': {name: Poppy Red}
+        '20762': {name: Pure Silver}
+        '20763': {name: Pure Bronze}
+        '20765': {name: Cinnamon Apple}
+        '20766': {name: Cranberry}
+        '20767': {name: Valentine Pink}
+        '20768': {name: Petal Pink}
+        '20769': {name: Periwinkle Blue}
+        '20770': {name: Sky Blue}
+        '20772': {name: Night Sky}
+        '20775': {name: True Teal}
+        '20777': {name: Goose Feather}
+        '20779': {name: Caramel Candy}
+        '20780': {name: Twill}
+        '20781': {name: Dolphin Gray}
+        '20783': {name: Pastel Pink}
+        '20785': {name: Burgundy}
+        '20786': {name: Lavender Lace}
+        '20791': {name: Victorian Red}
+        '20881': {name: Mandarin Orange}
+        '20882': {name: Sunlight}
+        '20883': {name: Practically Green}
+        '20884': {name: Spinnaker Blue}
+        '20885': {name: Lullaby Lavender}
+        '21051': {name: Papaya}
+        '21176': {name: Grape Jam}
+        '21177': {name: Summer Sunset}
+        '21178': {name: Blueberry}
+        '21179': {name: Haystack}
+        '21180': {name: Strawberry}
+        '21185': {name: Parrot Blue}
+        '21337': {name: Piggy Pink}
+        '21338': {name: Punk Pink}
+        '21340': {name: Coral}
+        '21343': {name: Light Ivy Green}
+        '21344': {name: Camouflage}
+        '21345': {name: Dark Forest Green}
+        '21346': {name: Pale Green}
+        '21347': {name: Wintergreen}
+        '21348': {name: Reef Blue}
+        '21349': {name: Crystal Blue}
+        '21376': {name: Dogwood Blossom}
+        '21378': {name: Vanilla Ice Cream}
+        '21388': {name: Lilac Mist}
+        '21389': {name: Ecru}
+        '21391': {name: Chestnut}
+        '21466': {name: Honeysuckle Pink}
+        '21470': {name: Ripe Tomato}
+        '21471': {name: Spiced Carrot}
+        '21472': {name: Jack-O-Lantern}
+        '21475': {name: Lime Float}
+        '21476': {name: Lime Tree}
+        '21477': {name: Palm Leaf}
+        '21483': {name: China Blue}
+        '21484': {name: Admiral Blue}
+        '21885': {name: Jet Black}
+        '21890': {name: Crisp Green}
+        '21891': {name: Marsh Green}
+        '21894': {name: Mosaic Blue}
+        '99264': {name: Blueberry Frost}
+    - set: Gloss
+      paints:
+        '13434': {name: Tangerine Cream}
+        '13438': {name: Green Turquoise}
+        '17588': {name: Peri-Blue}
+        '17589': {name: Rich Magenta}
+        '17591': {name: Coral Pink}
+        '20286': {name: Mint Crush}
+        '20346': {name: Pure Pink}
+        '20348': {name: Tropical Blue}
+        '20353': {name: Real Navy}
+        '20354': {name: Real Brown}
+        '20360': {name: Light Yellow}
+        '20361': {name: Bright Green}
+        '20366': {name: Dark Gray}
+        '20621': {name: White}
+        '20624': {name: Dolphin Gray}
+        '20625': {name: Deep Purple}
+        '20631': {name: Pink Blush}
+        '20636': {name: Real Red}
+        '20637': {name: Hot Rod Red}
+        '20645': {name: Real Yellow}
+        '20651': {name: Real Green}
+        '20660': {name: Real Blue}
+        '20662': {name: Black}
+        '20663': {name: Beachcomber Beige}
+        '20748': {name: Pumpkin Orange, volumeMl: 236}
+        '21063': {name: Antique White, volumeMl: 236}
+        '21093': {name: Tangelo}
+        '21359': {name: New Shamrock}
+        '21393': {name: Fruit Punch}
+        '21397': {name: Bahama Blue}
+    - set: Gloss
+      status: discontinued
+      paints:
+        '13435': {name: Lime Tree}
+        '13436': {name: Flag Red}
+        '13437': {name: Peachy Pink}
+        '13439': {name: Light Lavender}
+        '17336': {name: Candy Mix}
+        '17339': {name: Tart Apple}
+        '17341': {name: Forest Green}
+        '17342': {name: Azure}
+        '17343': {name: Mountain Mint}
+        '17345': {name: Coffee Bean}
+        '17613': {name: Ice Glitter}
+        '17614': {name: Red Glitter}
+        '17615': {name: Peridot Glitter}
+        '17616': {name: Emerald Glitter}
+        '17617': {name: Gold Glitter}
+        '17618': {name: Silver Glitter}
+        '20264': {name: Hot Ember}
+        '20265': {name: Crushed Curry}
+        '20287': {name: Moody Blue}
+        '20288': {name: Grape Freeze}
+        '20289': {name: Charming Pink}
+        '20290': {name: Fiesta}
+        '20364': {name: Light Blue}
+        '20627': {name: Purple Velvet}
+        '20646': {name: Dandelion Yellow}
+        '20652': {name: Spring Green}
+        '21362': {name: Cobalt Hue}
+        '21395': {name: Golden Yellow}
+    - set: Multi-Surface Satin
+      paints:
+        '13442': {name: Orange Cream}
+        '13444': {name: Granite Gray}
+        '13445': {name: Green Turquoise}
+        '21955': {name: Toasted Marshmallow}
+        '21956': {name: Princess Pink}
+        '21958': {name: Candy Apple}
+        '21959': {name: Spiced Berry}
+        '21961': {name: Outrageous Orange}
+        '21963': {name: Peach}
+        '21964': {name: Lemon}
+        '21965': {name: Sunbeam}
+        '21966': {name: Golden Yellow}
+        '21968': {name: True Green}
+        '21970': {name: Mountain Forest}
+        '21972': {name: Acapulco}
+        '21973': {name: Summer Sky}
+        '21974': {name: Electric Blue}
+        '21975': {name: Primary Blue}
+        '21976': {name: Deep Navy}
+        '21977': {name: Wisteria}
+        '21978': {name: Princess Purple}
+        '21979': {name: Wild Grapes}
+        '21980': {name: Warm Buff}
+        '21981': {name: Classic Caramel}
+        '21983': {name: Timeless Gray}
+        '21984': {name: Dark Granite}
+        '21985': {name: Black}
+        '44844': {name: Light Pink}
+        '44848': {name: Milk Chocolate}
+    - set: Multi-Surface Satin
+      status: discontinued
+      paints:
+        '21957': {name: Paradise Pink}
+        '21971': {name: Atlantis}
+        '21982': {name: Chocolate Sprinkle}
+        '22461': {name: White}
+        '44845': {name: Light Yellow}
+    - set: Glow-in-the-Dark
+      paints:
+        '20483': {name: Pink}
+        '20485': {name: Yellow}
+        '20486': {name: Green}
+    - set: Glow-in-the-Dark
+      status: discontinued
+      paints:
+        '20484': {name: Orange}
+    - set: Ready Pour
+      paints:
+        '22328': {name: White, volumeMl: 236}
+        '22331': {name: Red, volumeMl: 236}
+        '22338': {name: Tide Blue, volumeMl: 236}
+        '22347': {name: Black, volumeMl: 236}
+    - set: Ready Pour
+      status: discontinued
+      paints:
+        '13452': {name: Pink}
+        '13453': {name: Fuchsia}
+        '13454': {name: Coral}
+        '13457': {name: Yellow}
+        '13458': {name: Lemon-Lime}
+        '13481': {name: Light Turquoise}
+        '13482': {name: Light Blue}
+        '13484': {name: Purple}
+        '13485': {name: Beige}
+        '22299': {name: Gold Metallic, volumeMl: 236}
+        '22335': {name: Sour Apple, volumeMl: 236}
+        '22340': {name: Bright Blue, volumeMl: 236}
+        '22352': {name: Hologram Glitter, volumeMl: 236}
+        '22353': {name: Gold Glitter, volumeMl: 236}
+        '22356': {name: Silver Glitter, volumeMl: 236}
+    - set: Mediums
+      paints:
+        '44839': {name: Pouring Medium, volumeMl: 236}
+    - set: Matte Spray
+      paints:
+        '13723': {name: White}
+        '13724': {name: Pink Parfait}
+        '13725': {name: Diva Pink}
+        '13726': {name: Bright Red}
+        '13727': {name: Pumpkin Orange}
+        '13728': {name: Bright Yellow}
+        '13729': {name: Spring Green}
+        '13730': {name: Christmas Green}
+        '13731': {name: Caribbean}
+        '13732': {name: Bright Blue}
+        '13733': {name: Purple Iris}
+        '13734': {name: Lite Mocha}
+        '13735': {name: Nutmeg Brown}
+        '13736': {name: Elephant Gray}
+        '13737': {name: Black}
+    - set: Gloss Spray
+      paints:
+        '13719': {name: White}
+        '13720': {name: Black}
+    - set: Oil-Based Paint Pen Chisel Tip
+      paints:
+        '5482': {name: White}
+        '5486': {name: Red}
+        '5498': {name: Black}
+        '5598': {name: Gold}
+    - set: Oil-Based Paint Pen Fine Tip
+      paints:
+        '5480': {name: White}
+        '5484': {name: Red}
+        '5488': {name: Yellow}
+        '5491': {name: Blue}
+        '5496': {name: Black}
+        '5596': {name: Gold}
+        '6075': {name: Silver}
+    - set: Oil-Based Paint Pen Medium Tip
+      paints:
+        '5481': {name: White}
+        '5485': {name: Red}
+        '5487': {name: Orange}
+        '5489': {name: Yellow}
+        '5490': {name: Green}
+        '5492': {name: Blue}
+        '5493': {name: Purple}
+        '5494': {name: Brown}
+        '5497': {name: Black}
+        '5597': {name: Gold}
+        '6076': {name: Silver}
+        '6077': {name: Pink}
+        '6078': {name: Turquoise}
+        '6223': {name: Lime Green}
+        '6224': {name: Light Blue}
+    - set: Oil-Based Paint Pen Ultra Fine Tip
+      paints:
+        '5479': {name: White}
+        '5495': {name: Black}
+        '5499': {name: Gold}
+        '5599': {name: Silver}
+    - set: Water-Based Paint Pen Medium Tip
+      paints:
+        '6602': {name: White}
+        '6604': {name: Red}
+        '6605': {name: Orange}
+        '6606': {name: Yellow}
+        '6607': {name: Green}
+        '6609': {name: Blue}
+        '6611': {name: Brown}
+        '6612': {name: Black}
+        '6613': {name: Neon Pink}
+        '6614': {name: Neon Blue}
+        '6615': {name: Gold}
+        '6616': {name: Silver}
+        '6635': {name: Purple}
+        '6636': {name: Neon Orange}
+    - set: Water-Based Paint Pen Chisel Tip
+      paints:
+        '6617': {name: White}
+        '6618': {name: Red}
+        '6619': {name: Black}
+        '6620': {name: Gold}
+    - set: Water-Based Paint Pen Fine Tip
+      paints:
+        '6621': {name: White}
+        '6622': {name: Red}
+        '6623': {name: Yellow}
+        '6624': {name: Blue}
+        '6626': {name: Black}
+        '6627': {name: Gold}
+        '6628': {name: Silver}
+        '6637': {name: Neon Pink}
+    - set: Water-Based Paint Pen Ultra Fine Tip
+      paints:
+        '6629': {name: White}
+        '6630': {name: Black}
+        '6631': {name: Gold}
+        '6632': {name: Silver}
+        '6638': {name: Red}
