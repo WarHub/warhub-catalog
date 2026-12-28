@@ -5,28 +5,29 @@ name: Darwi
 maker: darwi
 madeFor: craft
 ranges:
-  Acrylique For You: {type: Standard, volumeMl: 75, container: tube, finish: Satin, madeFor: art}
-  Acrylique Opaque: {type: Standard, volumeMl: 80, container: bottle, finish: Matte}
-  Acrylique Brillante: {type: Standard, container: bottle, volumeMl: 80, finish: Gloss}
-  Acrylique Nacrée: {type: Metallic, volumeMl: 80, container: bottle}
-  Acrylique Métallique: {type: Metallic, volumeMl: 80, container: bottle}
-  Acrylique Phosphorescente: {type: Technical, volumeMl: 80, container: bottle, role: colour}
+  For You Acrylic: {type: Standard, volumeMl: 75, container: tube, finish: Satin, madeFor: art}
+  Universal Acrylic Paint Opaque: {type: Standard, volumeMl: 80, container: bottle, finish: Matte}
+  Universal Acrylic Paint Gloss: {type: Standard, container: bottle, volumeMl: 80, finish: Gloss}
+  Universal Acrylic Paint Pearlescent: {type: Metallic, volumeMl: 80, container: bottle}
+  Universal Acrylic Paint Metallic: {type: Metallic, volumeMl: 80, container: bottle}
+  Universal Acrylic Paint Phosphorescent: {type: Technical, volumeMl: 80, container: bottle, role: colour}
   Marbel: {type: Marker, container: marker}
-  Verre: {type: Transparent, volumeMl: 30, container: jar, finish: Gloss}
-  Céramique à Froid: {type: Standard, volumeMl: 50, finish: Gloss}
-  Céramique à Froid Marqueur: {type: Marker, container: marker, finish: Gloss}
-  Contour 3D: {type: Technical, volumeMl: 30, role: colour}
-  Cuir: {type: Standard, volumeMl: 50, finish: Matte, madeFor: leather}
-  Cuir Marqueur: {type: Marker, container: marker, finish: Matte, madeFor: leather}
-  Encres à Dessiner: {type: Ink, container: bottle, madeFor: art}
-  Textile Opaque: {type: Fabric, volumeMl: 50, madeFor: fabric}
-  Textile Nacrée: {type: Fabric, volumeMl: 50, madeFor: fabric}
-  Textile Métallique: {type: Fabric, volumeMl: 50, madeFor: fabric}
-  Textile Fluorescente: {type: Fabric, volumeMl: 50, madeFor: fabric}
-  Textile Marqueur: {type: Marker, container: marker, madeFor: fabric}
-  Textile Marqueur Pailletée: {type: Marker, container: marker, madeFor: fabric}
+  Glass Paint: {type: Transparent, volumeMl: 30, container: jar, finish: Gloss}
+  Ceramic Paint: {type: Standard, volumeMl: 50, finish: Gloss}
+  Ceramic Paint Marker: {type: Marker, container: marker, finish: Gloss}
+  '3D Contour Paint': {type: Technical, volumeMl: 30, role: colour}
+  Leather Paint: {type: Standard, volumeMl: 50, finish: Matte, madeFor: leather}
+  Leather Paint Marker: {type: Marker, container: marker, finish: Matte, madeFor: leather}
+  Drawing Inks: {type: Ink, container: bottle, madeFor: art}
+  Textile Paint Opaque: {type: Fabric, volumeMl: 50, madeFor: fabric}
+  Textile Paint Pearlescent: {type: Fabric, volumeMl: 50, madeFor: fabric}
+  Textile Paint Metallic: {type: Fabric, volumeMl: 50, madeFor: fabric}
+  Textile Paint Fluorescent: {type: Fabric, volumeMl: 50, madeFor: fabric}
+  Textile Paint Marker: {type: Marker, container: marker, madeFor: fabric}
+  Textile Paint Marker Glitter: {type: Marker, container: marker, madeFor: fabric}
+  Auxiliaries: {type: Varnish, role: varnish, volumeMl: 30, container: bottle}
 names:
-- {role: medium, name: '^(médium|agent opacifiant)$'}
-- {role: medium, name: '^diluant$'}
+- {role: medium, name: '^(medium|opacifying agent)$'}
+- {role: medium, name: '^thinner$'}
 harvest:
   isOnlySource: true
