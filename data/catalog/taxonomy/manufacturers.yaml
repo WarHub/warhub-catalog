@@ -1281,3 +1281,8 @@ manufacturers:
     name: Liquitex
     # American maker of artists' acrylics, part of Colart.
     vendorNames: [Liquitex]
+  - slug: jumpwind
+    name: Jumpwind
+    # Chinese maker of lacquers for models (匠域). Neo Color has a number alone, every other range its letters before it.
+    codePattern: '(?:[A-Z]{2})?\d{2,3}P?'
+    vendorNames: [Jumpwind, 匠域]

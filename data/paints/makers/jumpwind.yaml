@@ -1,0 +1,20 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+name: Jumpwind
+maker: jumpwind
+ranges:
+  Neo Color: {type: Standard, container: jar}
+  Meka Color: {type: Standard, container: jar}
+  Extra Metal: {type: Metallic, container: jar}
+  Prime Metal: {type: Metallic, container: jar}
+  # Pearls, to be sprayed over white or black.
+  Glaze Color: {type: Metallic, typeIsFixed: true, container: jar}
+  Pura Color: {type: Transparent, container: jar}
+  # Pure colours for mixing, and the greys.
+  Core Color: {type: Standard, container: jar}
+  Primers: {type: Primer, role: primer, container: bottle}
+  Thinners: {type: Technical, role: medium, container: bottle}
+names:
+- {range: Neo Color, role: varnish, type: Varnish, code: '^01[0-2]$'}
+- {range: Thinners, role: cleaner, type: Technical, code: '^CT0[38]$'}
+harvest:
+  isOnlySource: true
