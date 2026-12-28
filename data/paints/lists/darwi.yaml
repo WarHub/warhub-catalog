@@ -1,0 +1,385 @@
+# The paints of Darwi, a brand of the group Clairefontaine Rhodia, as its site shows them, in French: a page per kind of
+# paint, with the number and name of each colour in each finish, and the sizes and markers it comes in.
+# The numbers are those of the colours, which are the same in every range; the site states no article numbers but in the
+# pictures of the artists' acrylic, and no barcodes. A colour that comes both in a pot and as a marker is a paint of
+# each range.
+# Colours are measured on the flat pictures of the artists' acrylic and of the Marbel markers. The pictures of the
+# others are brush strokes, light and dark within one, so these have none.
+# Left out: the ways and tips of a marker, sets, and the cleaner.
+#
+# Read by `warhub paints`.
+darwi:
+  source: darwi-site
+  lists:
+    - title: 'Darwi, the pages of its paints'
+      url: https://darwi.com/peinture-acrylique/
+      read: '2026-12-28'
+  ranges:
+    - set: Acrylique For You
+      url: https://darwi.com/peinture-acrylique-etude/
+      paints:
+        DF5150075100C: {name: Noir de fumée, number: '100', hex: '#252525'}
+        DF5150075150C: {name: Gris neutre, number: '150', hex: '#717173'}
+        DF5150075010C: {name: Blanc de titane, number: '010', hex: '#E6E6E8'}
+        DF5150075015C: {name: Ivoire, number: '015', hex: '#E9E2D4'}
+        DF5150075717C: {name: Jaune primaire, number: '717', hex: '#E3CC30'}
+        DF5150075718C: {name: Jaune indien, number: '718', hex: '#E5A424'}
+        DF5150075753C: {name: Vermillon Pyrrolo, number: '753', hex: '#CC5F2B'}
+        DF5150075455C: {name: Rouge de pyrrole, number: '455', hex: '#BA342C'}
+        DF5150075433C: {name: Magenta primaire, number: '433'}
+        DF5150075472C: {name: Quinacridone rose, number: '472', hex: '#D7AECC'}
+        DF5150075901C: {name: Violet clair, number: '901', hex: '#433177'}
+        DF5150075245C: {name: Bleu primaire, number: '245'}
+        DF5150075256C: {name: Bleu outremer, number: '256'}
+        DF5150075204C: {name: Bleu de Sèvres, number: '204', hex: '#034FA6'}
+        DF5150075280C: {name: Bleu turquoise, number: '280', hex: '#018AA6'}
+        DF5150075607C: {name: Vert Jaune, number: '607', hex: '#8BBD3E'}
+        DF5150075613C: {name: Vert permanent foncé, number: '613', hex: '#0D472E'}
+        DF5150075650C: {name: Vert phtalo, number: '650'}
+        DF5150075830C: {name: Brun Vandijck, number: '830', hex: '#3C3230'}
+        DF5150075747C: {name: Ocre jaune, number: '747', hex: '#B78731'}
+    - set: Acrylique Opaque
+      url: https://darwi.com/peinture-acrylique/
+      paints:
+        '010': {name: Blanc}
+        '015': {name: Ivoire}
+        '100': {name: Noir}
+        '156': {name: Béton}
+        '215': {name: Bleu}
+        '223': {name: Bleu gris}
+        '236': {name: Bleu foncé}
+        '243': {name: Lavande}
+        '256': {name: Bleu outremer}
+        '261': {name: Indigo}
+        '262': {name: Bleu de Prusse}
+        '280': {name: Bleu lagon}
+        '411': {name: Lie de vin}
+        '420': {name: Carmin}
+        '425': {name: Nude}
+        '460': {name: Magenta}
+        '475': {name: Rose}
+        '476': {name: Rose bonbon}
+        '483': {name: Vieux rose}
+        '490': {name: Vermillon}
+        '611': {name: Vert prairie}
+        '620': {name: Vert émeraude}
+        '623': {name: Vert tropical}
+        '626': {name: Vert sapin}
+        '640': {name: Vert menthe}
+        '659': {name: Vert pastel}
+        '662': {name: Vert kaki}
+        '716': {name: Jaune citron}
+        '720': {name: Jaune soleil}
+        '746': {name: Ocre}
+        '752': {name: Orange}
+        '801': {name: Chocolat}
+        '805': {name: Marron foncé}
+        '842': {name: 'Sienne brûlée'}
+        '900': {name: Violet}
+        '931': {name: Lilas}
+        '933': {name: Glycine}
+        '959': {name: Prune}
+    - set: Acrylique Brillante
+      url: https://darwi.com/peinture-acrylique/
+      paints:
+        '010': {name: Blanc}
+        '100': {name: Noir}
+        '215': {name: Bleu}
+        '256': {name: Bleu outremer}
+        '420': {name: Carmin, volumeMl: 250}
+        '475': {name: Rose, volumeMl: 250}
+        '490': {name: Vermillon}
+        '611': {name: Vert prairie}
+        '626': {name: Vert sapin}
+        '720': {name: Jaune soleil}
+        '752': {name: Orange, volumeMl: 250}
+        '805': {name: Marron foncé}
+        '900': {name: Violet}
+    - set: Acrylique Nacrée
+      url: https://darwi.com/peinture-acrylique/
+      paints:
+        '085': {name: Blanc nacré, metallic: true}
+        '100': {name: Noir, metallic: true}
+        '200': {name: Bleu nacré, metallic: true}
+        '400': {name: Rouge nacré, metallic: true}
+        '475': {name: Rose, metallic: true}
+        '600': {name: Vert nacré, metallic: true}
+        '751': {name: "Jaune d'or", metallic: true}
+        '931': {name: Lilas, metallic: true}
+    - set: Acrylique Métallique
+      url: https://darwi.com/peinture-acrylique/
+      paints:
+        '050': {name: Or, metallic: true}
+        '057': {name: Cuivre, metallic: true}
+        '058': {name: Bronze, metallic: true}
+        '080': {name: Argent, metallic: true}
+    - set: Acrylique Phosphorescente
+      url: https://darwi.com/peinture-acrylique/
+      paints:
+        '024': {name: Lueur de nuit}
+    - set: Marbel
+      url: https://darwi.com/marqueurs-marbel-couleurs/
+      paints:
+        '010': {name: Blanc, hex: '#E6E7E9'}
+        '740': {name: Popcorn, hex: '#F6D178'}
+        '720': {name: Jaune soleil, hex: '#F4DD39'}
+        '754': {name: Mangue, hex: '#F99C34'}
+        '752': {name: Orange, hex: '#F37137'}
+        '425': {name: Nude, hex: '#E7B7A9'}
+        '430': {name: Taupe, hex: '#A89E92'}
+        '746': {name: Ocre, hex: '#C78936'}
+        '440': {name: Terracotta, hex: '#A23741'}
+        '803': {name: Noisette, hex: '#8B6455'}
+        '801': {name: Chocolat, hex: '#473126'}
+        '490': {name: Vermillon, hex: '#E33333'}
+        '480': {name: Coquelicot, hex: '#CC293A'}
+        '420': {name: Carmin, hex: '#E84B82'}
+        '411': {name: Lie de vin, hex: '#831A43'}
+        '479': {name: Rose tendre, hex: '#F6B2C1'}
+        '476': {name: Rose bonbon, hex: '#DCADCD'}
+        '477': {name: Rose blush, hex: '#D58292'}
+        '475': {name: Rose, hex: '#DE71AB'}
+        '905': {name: Magenta, hex: '#A7246A'}
+        '932': {name: Lilas clair, hex: '#B897C6'}
+        '900': {name: Violet, hex: '#423996'}
+        '910': {name: Muscat, hex: '#722873'}
+        '230': {name: Bleu glacé, hex: '#82D0E4'}
+        '223': {name: Bleu gris, hex: '#5487B2'}
+        '215': {name: Bleu, hex: '#1296D4'}
+        '246': {name: Cyan, hex: '#01A7E1'}
+        '260': {name: Turquoise, hex: '#0DB1BD'}
+        '258': {name: Bleu saphir, hex: '#1D3B6F'}
+        '628': {name: Menthe douce, hex: '#A6D5DB'}
+        '636': {name: Argile verte, hex: '#8DA686'}
+        '646': {name: Vert fenouil, hex: '#A8D383'}
+        '610': {name: Vert paon, hex: '#056F63'}
+        '611': {name: Vert prairie, hex: '#67BD58'}
+        '616': {name: Vert sauterelle, hex: '#4AA150'}
+        '685': {name: Vert olive, hex: '#333E20'}
+        '680': {name: Vert jungle, hex: '#004533'}
+        '159': {name: Ciment, hex: '#7C8486'}
+        '158': {name: Anthracite, hex: '#3B5262'}
+        '100': {name: Noir, hex: '#020202'}
+        '050': {name: Or, metallic: true}
+        '080': {name: Argent, metallic: true}
+        '060': {name: Vert métallisé, metallic: true}
+        '070': {name: Bleu métallisé, metallic: true}
+        '040': {name: Rose métallisé, metallic: true}
+        '090': {name: Noir métallisé, metallic: true}
+        '488': {name: Rose Néon, hex: '#E25AA2'}
+        '618': {name: Vert Néon, hex: '#5BBB59'}
+        '708': {name: Jaune Néon, hex: '#F7E730'}
+        '768': {name: Orange Néon, hex: '#E9903E'}
+    - set: Verre
+      url: https://darwi.com/peinture-verre/
+      paints:
+        '010': {name: Blanc}
+        '100': {name: Noir}
+        '215': {name: Bleu}
+        '236': {name: Bleu foncé}
+        '420': {name: Carmin}
+        '490': {name: Vermillon}
+        '600': {name: Vert}
+        '700': {name: Jaune}
+        '752': {name: Orange}
+        '800': {name: Marron}
+        '900': {name: Violet}
+    - set: Verre
+      url: https://darwi.com/peinture-verre/
+      paints:
+        - {name: Médium, type: Technical}
+        - {name: Diluant, type: Technical}
+    - set: Céramique à Froid
+      url: https://darwi.com/peinture-ceramique/
+      paints:
+        '010': {name: Blanc}
+        '050': {name: Or, metallic: true}
+        '080': {name: Argent, metallic: true}
+        '100': {name: Noir}
+        '215': {name: Bleu}
+        '236': {name: Bleu foncé}
+        '280': {name: Bleu lagon}
+        '420': {name: Carmin}
+        '470': {name: Rouge cerise}
+        '475': {name: Rose}
+        '490': {name: Vermillon}
+        '611': {name: Vert prairie}
+        '626': {name: Vert sapin}
+        '642': {name: Vert bouteille}
+        '720': {name: Jaune soleil}
+        '752': {name: Orange}
+        '805': {name: Marron foncé}
+        '900': {name: Violet}
+    - set: Céramique à Froid
+      url: https://darwi.com/peinture-ceramique/
+      paints:
+        - {name: Médium, type: Technical}
+    - set: Céramique à Froid Marqueur
+      url: https://darwi.com/peinture-ceramique/
+      paints:
+        '010': {name: Blanc}
+        '050': {name: Or, metallic: true}
+        '080': {name: Argent, metallic: true}
+        '100': {name: Noir}
+        '215': {name: Bleu}
+        '236': {name: Bleu foncé}
+        '420': {name: Carmin}
+        '475': {name: Rose}
+        '490': {name: Vermillon}
+        '626': {name: Vert sapin}
+        '642': {name: Vert bouteille}
+        '720': {name: Jaune soleil}
+        '752': {name: Orange}
+        '805': {name: Marron foncé}
+        '900': {name: Violet}
+    - set: Contour 3D
+      url: https://darwi.com/peinture-contour/
+      paints:
+        '050': {name: Or, metallic: true}
+        '080': {name: Argent, metallic: true}
+        '100': {name: Noir}
+    - set: Cuir
+      url: https://darwi.com/peinture-cuir/
+      paints:
+        '010': {name: Blanc}
+        '050': {name: Or, metallic: true}
+        '080': {name: Argent, metallic: true}
+        '100': {name: Noir}
+        '151': {name: Gris souris}
+        '215': {name: Bleu}
+        '425': {name: Nude}
+        '475': {name: Rose}
+        '490': {name: Vermillon}
+        '601': {name: Vert anis}
+        '626': {name: Vert sapin}
+        '720': {name: Jaune soleil}
+        '752': {name: Orange}
+        '810': {name: Cacao}
+        '900': {name: Violet}
+    - set: Cuir Marqueur
+      url: https://darwi.com/peinture-cuir/
+      paints:
+        '010': {name: Blanc}
+        '050': {name: Or, metallic: true}
+        '080': {name: Argent, metallic: true}
+        '100': {name: Noir}
+        '151': {name: Gris souris}
+        '215': {name: Bleu}
+        '425': {name: Nude}
+        '475': {name: Rose}
+        '490': {name: Vermillon}
+        '601': {name: Vert anis}
+        '626': {name: Vert sapin}
+        '720': {name: Jaune soleil}
+        '752': {name: Orange}
+        '810': {name: Cacao}
+        '900': {name: Violet}
+    - set: Encres à Dessiner
+      url: https://darwi.com/encres-a-dessiner/
+      paints:
+        '010': {name: Blanc}
+        '050': {name: Or, metallic: true}
+        '080': {name: Argent, metallic: true}
+        '100': {name: Noir}
+        '214': {name: Bleu clair}
+        '256': {name: Bleu outremer}
+        '460': {name: Magenta}
+        '490': {name: Vermillon}
+        '611': {name: Vert prairie}
+        '626': {name: Vert sapin}
+        '700': {name: Jaune}
+        '752': {name: Orange}
+        '835': {name: Sépia}
+        '900': {name: Violet}
+    - set: Textile Opaque
+      url: https://darwi.com/peinture-textile/
+      paints:
+        '010': {name: Blanc}
+        '100': {name: Noir}
+        '150': {name: Gris clair}
+        '162': {name: Zinc}
+        '203': {name: Bleu canard}
+        '214': {name: Bleu clair}
+        '215': {name: Bleu}
+        '236': {name: Bleu foncé}
+        '239': {name: Bleu navy}
+        '256': {name: Bleu outremer}
+        '280': {name: Bleu lagon}
+        '420': {name: Carmin}
+        '470': {name: Rouge cerise}
+        '475': {name: Rose}
+        '490': {name: Vermillon}
+        '611': {name: Vert prairie}
+        '626': {name: Vert sapin}
+        '640': {name: Vert menthe}
+        '643': {name: Vert avocat}
+        '662': {name: Vert kaki}
+        '720': {name: Jaune soleil}
+        '751': {name: "Jaune d'or"}
+        '752': {name: Orange}
+        '802': {name: Châtaigne}
+        '805': {name: Marron foncé}
+        '900': {name: Violet}
+        '922': {name: Rubis}
+        '931': {name: Lilas}
+    - set: Textile Nacrée
+      url: https://darwi.com/peinture-textile/
+      paints:
+        '085': {name: Blanc nacré, metallic: true}
+        '495': {name: Rose nacré, metallic: true}
+        '695': {name: Emeraude nacré, metallic: true}
+        '995': {name: Violet nacré, metallic: true}
+    - set: Textile Métallique
+      url: https://darwi.com/peinture-textile/
+      paints:
+        '050': {name: Or, metallic: true}
+        '057': {name: Cuivre, metallic: true}
+        '080': {name: Argent, metallic: true}
+    - set: Textile Fluorescente
+      url: https://darwi.com/peinture-textile/
+      paints:
+        '478': {name: Rose Fluo}
+        '627': {name: Vert Fluo}
+        '723': {name: Jaune Fluo}
+        '763': {name: Orange Fluo}
+    - set: Textile Opaque
+      url: https://darwi.com/peinture-textile/
+      paints:
+        - {name: Agent Opacifiant, type: Technical}
+    - set: Textile Marqueur
+      url: https://darwi.com/peinture-textile/
+      paints:
+        '010': {name: Blanc}
+        '100': {name: Noir}
+        '215': {name: Bleu}
+        '236': {name: Bleu foncé}
+        '425': {name: Nude}
+        '475': {name: Rose}
+        '490': {name: Vermillon}
+        '611': {name: Vert prairie}
+        '626': {name: Vert sapin}
+        '700': {name: Jaune}
+        '752': {name: Orange}
+        '805': {name: Marron foncé}
+        '900': {name: Violet}
+        '922': {name: Rubis}
+        '050': {name: Or, metallic: true}
+        '080': {name: Argent, metallic: true}
+    - set: Textile Marqueur Pailletée
+      url: https://darwi.com/peinture-textile/
+      paints:
+        '050': {name: Or, metallic: true}
+        '057': {name: Cuivre, metallic: true}
+        '080': {name: Argent, metallic: true}
+        '100': {name: Noir, metallic: true}
+        '200': {name: Bleu nacré, metallic: true}
+        '420': {name: Carmin, metallic: true}
+        '475': {name: Rose, metallic: true}
+        '490': {name: Vermillon, metallic: true}
+        '611': {name: Vert prairie, metallic: true}
+        '626': {name: Vert sapin, metallic: true}
+        '676': {name: Turquoise, metallic: true}
+        '700': {name: Jaune, metallic: true}
+        '752': {name: Orange, metallic: true}
+        '900': {name: Violet, metallic: true}
+        '931': {name: Lilas, metallic: true}

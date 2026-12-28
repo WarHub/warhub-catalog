@@ -1,0 +1,32 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+#
+# Belgian name for modelling clays and craft paints, today of the group Clairefontaine Rhodia.
+name: Darwi
+maker: darwi
+madeFor: craft
+ranges:
+  Acrylique For You: {type: Standard, volumeMl: 75, container: tube, finish: Satin, madeFor: art}
+  Acrylique Opaque: {type: Standard, volumeMl: 80, container: bottle, finish: Matte}
+  Acrylique Brillante: {type: Standard, container: bottle, volumeMl: 80, finish: Gloss}
+  Acrylique Nacrée: {type: Metallic, volumeMl: 80, container: bottle}
+  Acrylique Métallique: {type: Metallic, volumeMl: 80, container: bottle}
+  Acrylique Phosphorescente: {type: Technical, volumeMl: 80, container: bottle, role: colour}
+  Marbel: {type: Marker, container: marker}
+  Verre: {type: Transparent, volumeMl: 30, container: jar, finish: Gloss}
+  Céramique à Froid: {type: Standard, volumeMl: 50, finish: Gloss}
+  Céramique à Froid Marqueur: {type: Marker, container: marker, finish: Gloss}
+  Contour 3D: {type: Technical, volumeMl: 30, role: colour}
+  Cuir: {type: Standard, volumeMl: 50, finish: Matte, madeFor: leather}
+  Cuir Marqueur: {type: Marker, container: marker, finish: Matte, madeFor: leather}
+  Encres à Dessiner: {type: Ink, container: bottle, madeFor: art}
+  Textile Opaque: {type: Fabric, volumeMl: 50, madeFor: fabric}
+  Textile Nacrée: {type: Fabric, volumeMl: 50, madeFor: fabric}
+  Textile Métallique: {type: Fabric, volumeMl: 50, madeFor: fabric}
+  Textile Fluorescente: {type: Fabric, volumeMl: 50, madeFor: fabric}
+  Textile Marqueur: {type: Marker, container: marker, madeFor: fabric}
+  Textile Marqueur Pailletée: {type: Marker, container: marker, madeFor: fabric}
+names:
+- {role: medium, name: '^(médium|agent opacifiant)$'}
+- {role: medium, name: '^diluant$'}
+harvest:
+  isOnlySource: true
