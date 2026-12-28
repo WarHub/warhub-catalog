@@ -12,6 +12,12 @@ internal static class Swatches
         return paint with { Details = details with { Gradient = details.Gradient ?? swatch.Gradient } };
     }
 
+    /// <summary>The paint, of which the kind is known, with the colour of its maker's own chart where that counts before the list's.</summary>
+    public static Paint OfMaker(Brand brand, Paint paint) =>
+        paint.Details is { Hex.Length: > 0, HexBasis: null } && brand.Swatches.GetValueOrDefault(PaintKey.Of(paint)) is { Hex: { } hex } swatch
+        && brand.Maker.ChartsBeforeList.Contains(swatch.Chart, StringComparer.Ordinal) && paint.Details.Finish != Kinds.Metallic && !Kinds.IsSeeThrough(brand.Maker, paint)
+            ? paint with { Details = paint.Details.Coloured(hex, BasisOf(swatch.Method)) } : paint;
+
     private static HexBasis BasisOf(string method) => method switch
     {
         "gw-tile" => HexBasis.GwTile,
