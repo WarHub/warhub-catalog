@@ -1,0 +1,665 @@
+# The paints of Marabu, Tamm, as its site shows them in English: a page per range, with the number, name and article
+# number of each colour in each size.
+# A paint has the article number and content of its smallest size; a marker that comes with several tips those of the
+# tip that has all colours. The three last digits of an article number are the maker's number of the colour, which is
+# the same in all ranges.
+# Colours are those that the pages state as numbers behind the names. Metallic and glitter paints have none, nor have
+# two whose number is plainly another colour's. The English pages leave eight names in German, which are given in
+# English.
+# Left out: glues, varnishes that glue napkins, the medium that transfers photographs, sets, and the ranges sold only as
+# sets, whose colours no page names (Textil Neon and Metallic, Porcelain & Glass Matt, markers for textile, glass and
+# craft, KiDS craft and T-shirt paint).
+#
+# Read by `warhub paints`.
+marabu:
+  source: marabu-site
+  lists:
+    - title: 'Marabu Creative Colours, the pages of the ranges'
+      url: https://www.marabu.com/creative-productfamily/marabu-artist-12200
+      read: '2026-12-28'
+  ranges:
+    - set: Artist Acryl
+      url: https://www.marabu.com/creative-productfamily/marabu-artist-12200
+      paints:
+        '12200055919': {name: Primary Yellow, hex: '#FFE778'}
+        '12200055921': {name: Cadmium Yellow Deep, hex: '#FAB300'}
+        '12200055936': {name: Vermilion, hex: '#D84035'}
+        '12200055911': {name: Carmine Red, hex: '#CA2D3D'}
+        '12200055951': {name: Permanent Violet, hex: '#2B2F66'}
+        '12200055958': {name: Ultramarine Blue, hex: '#243B77'}
+        '12200055953': {name: Phthalo Blue, hex: '#3A4664'}
+        '12200055914': {name: Primary Magenta, hex: '#C13E65'}
+        '12200055956': {name: Primary Cyan, hex: '#006BA5'}
+        '12200055964': {name: Phthalo Green Light, hex: '#008466'}
+        '12200055960': {name: Light Green, hex: '#009C5D'}
+        '12200055928': {name: Light Ochre, hex: '#D28E4A'}
+        '12200055941': {name: Raw Siena, hex: '#B37043'}
+        '12200055948': {name: Burnt Umber, hex: '#5C4941'}
+        '12200055970': {name: Titanium White, hex: '#FDFDFD'}
+        '12200055974': {name: Carbon Black, hex: '#36302F'}
+        '12200055082': {name: Silver, metallic: true}
+        '12200055084': {name: Gold, metallic: true}
+        '12200002918': {name: Lemon Yellow, hex: '#FFED94', volumeMl: 75}
+        '12200002917': {name: Azo Yellow, hex: '#FFD214', volumeMl: 75}
+        '12200002924': {name: Indian Yellow, hex: '#F6A20E', volumeMl: 75}
+        '12200002925': {name: Brilliant Orange, hex: '#F08243', volumeMl: 75}
+        '12200002922': {name: Red Orange, hex: '#E95430', volumeMl: 75}
+        '12200002927': {name: Permanent Orange, hex: '#E8472D', volumeMl: 75}
+        '12200002937': {name: Cadmium Red Middle, hex: '#BA3128', volumeMl: 75}
+        '12200002912': {name: Alizarin Red, hex: '#B52F42', volumeMl: 75}
+        '12200002934': {name: Naphthol Red Deep, hex: '#AC4042', volumeMl: 75}
+        '12200002904': {name: Permanent Red Violet, hex: '#A63F65', volumeMl: 75}
+        '12200002905': {name: Purple Magenta, hex: '#BC4C7F', volumeMl: 75}
+        '12200002939': {name: Mauve, hex: '#552C74', volumeMl: 75}
+        '12200002935': {name: Lilac, hex: '#AD84BA', volumeMl: 75}
+        '12200002950': {name: Brilliant Violet, hex: '#493D8E', volumeMl: 75}
+        '12200002957': {name: Royal Blue, hex: '#4275B6', volumeMl: 75}
+        '12200002954': {name: Cobalt Blue, hex: '#005AA2', volumeMl: 75}
+        '12200002993': {name: Prussian Blue, hex: '#433F48', volumeMl: 75}
+        '12200002994': {name: Indigo, hex: '#214357', volumeMl: 75}
+        '12200002952': {name: Cerulean Blue, hex: '#1E628E', volumeMl: 75}
+        '12200002998': {name: Turquoise Blue, hex: '#006675', volumeMl: 75}
+        '12200002996': {name: Dark Aquamarine, hex: '#29675C', volumeMl: 75}
+        '12200002969': {name: Permanent Green Deep, hex: '#3C504A', volumeMl: 75}
+        '12200002976': {name: Phthalo Green Deep, hex: '#006B55', volumeMl: 75}
+        '12200002961': {name: Leaf Green, hex: '#007B4D', volumeMl: 75}
+        '12200002968': {name: Olive Green Deep, hex: '#61662C', volumeMl: 75}
+        '12200002962': {name: Olive Green, hex: '#8C812F', volumeMl: 75}
+        '12200002942': {name: Sand, hex: '#D7C7B6', volumeMl: 75}
+        '12200002971': {name: Ivory, hex: '#FFE9C0', volumeMl: 75}
+        '12200002940': {name: Yellow Ochre, hex: '#D98E32', volumeMl: 75}
+        '12200002903': {name: Skin Tint, hex: '#DFA97B', volumeMl: 75}
+        '12200002929': {name: Flesh, hex: '#FCD3B0', volumeMl: 75}
+        '12200002908': {name: Terracotta, hex: '#9F5645', volumeMl: 75}
+        '12200002944': {name: English Red, hex: '#84453A', volumeMl: 75}
+        '12200002946': {name: Burnt Sienna, hex: '#6A5047', volumeMl: 75}
+        '12200002945': {name: Van Dyke Brown, hex: '#5A4F44', volumeMl: 75}
+        '12200002943': {name: Raw Umber, hex: '#685549', volumeMl: 75}
+        '12200002979': {name: Neutral Grey, hex: '#67696C', volumeMl: 75}
+        '12200002972': {name: Mineral White, hex: '#F7F4EE', volumeMl: 75}
+        '12200002902': {name: Buff Titanium Light, hex: '#FDFCF8', volumeMl: 75}
+        '12200002973': {name: Black Iron Oxide, hex: '#3D3536', volumeMl: 75}
+        '12200002087': {name: Copper, metallic: true, volumeMl: 75}
+    - set: Acryl Color
+      url: https://www.marabu.com/creative-productfamily/marabu-acryl-12010
+      paints:
+        '12010050271': {name: Ivory, hex: '#FFFBE8'}
+        '12010050021': {name: Medium Yellow, hex: '#FECA2B'}
+        '12010050013': {name: Orange, hex: '#EF7D43'}
+        '12010050006': {name: Vermilion, hex: '#E53725'}
+        '12010050031': {name: Cherry Red, hex: '#C92234'}
+        '12010050032': {name: Carmine Red, hex: '#B22941'}
+        '12010050038': {name: Ruby Red, hex: '#952323'}
+        '12010050014': {name: Magenta, hex: '#BB2D7E'}
+        '12010050033': {name: Pink, hex: '#E070A8'}
+        '12010050007': {name: Lavender, hex: '#A498C9'}
+        '12010050251': {name: Violet, hex: '#463B70'}
+        '12010050053': {name: Dark Blue, hex: '#183B6B'}
+        '12010050055': {name: Dark Ultramarine, hex: '#274896'}
+        '12010050056': {name: Cyan, hex: '#007190'}
+        '12010050090': {name: Light Blue, hex: '#47C1F0'}
+        '12010050067': {name: Rich Green, hex: '#007553'}
+        '12010050075': {name: Fir Green, hex: '#003D31'}
+        '12010050282': {name: Leaf Green, hex: '#80BB33'}
+        '12010050079': {name: Dark Grey, hex: '#545D61'}
+        '12010050042': {name: Sand, hex: '#F6EBCC'}
+        '12010050283': {name: Ochre, hex: '#DF8F20'}
+        '12010050040': {name: Medium Brown, hex: '#654640'}
+        '12010050045': {name: Dark Brown, hex: '#48382E'}
+        '12010050070': {name: White, hex: '#F7F5ED'}
+        '12010050073': {name: Black, hex: '#262727'}
+        '12010050582': {name: Glitter-Silver, metallic: true}
+        '12010050584': {name: Glitter-Gold, metallic: true}
+        '12010050082': {name: Silver, metallic: true}
+        '12010050084': {name: Gold, metallic: true}
+        '12010050770': {name: Metallic-White, metallic: true}
+        '12010050792': {name: Metallic-Petrol, metallic: true}
+        '12010050750': {name: Metallic-Violet, metallic: true}
+        '12010050748': {name: Metallic-Taupe, metallic: true}
+        '12010050772': {name: Metallic-Anthracite, metallic: true}
+        '12010025019': {name: Yellow, hex: '#FFD41F', volumeMl: 225}
+    - set: Acrylic Mediums
+      url: https://www.marabu.com/creative-productfamily/
+      paints:
+        '12250025808': {name: Gesso White, volumeMl: 225, type: Primer, container: jar}
+        '12030050101': {name: Acryl Gel Gloss, volumeMl: 100, finish: Gloss, container: tube}
+        '12280025103': {name: Structure Gel, volumeMl: 225, finish: Gloss, container: jar}
+        '12270025070': {name: Modelling Paste White, volumeMl: 225, container: jar}
+        '12260025809': {name: Structure Paste Fine Sand, volumeMl: 225, container: jar}
+        '12260025814': {name: Structure Paste Coarse Sand, volumeMl: 225, container: jar}
+        '12020050070': {name: Acrylic Paste White, volumeMl: 100, container: tube}
+        '12020050082': {name: Acrylic Paste Silver, volumeMl: 100, container: tube, metallic: true}
+        '12020050084': {name: Acrylic Paste Gold, volumeMl: 100, container: tube, metallic: true}
+        '12020050809': {name: Acrylic Paste Fine Sand, volumeMl: 100, container: tube}
+        '12300013856': {name: Protective Varnish, volumeMl: 250, type: Varnish}
+        '12320013885': {name: Pouring Fluid, volumeMl: 250}
+    - set: Yono Acrylic Marker
+      url: https://www.marabu.com/creative-productfamily/marabu-yono-acrylic-12400
+      paints:
+        '12400103019': {name: Yellow, hex: '#FFD628'}
+        '12400103029': {name: Rosé Beige, hex: '#FDE2C8'}
+        '12400103013': {name: Orange, hex: '#EE751E'}
+        '12400103125': {name: Cherry, hex: '#E73C3A'}
+        '12400103033': {name: Rose Pink, hex: '#F095A7'}
+        '12400103014': {name: Magenta}
+        '12400101084': {name: Gold, metallic: true}
+        '12400103226': {name: Pastel Lilac, hex: '#CAB5D9'}
+        '12400103251': {name: Violet, hex: '#584184'}
+        '12400103256': {name: Pastel Blue, hex: '#6FB2E2'}
+        '12400103053': {name: Dark Blue, hex: '#1D5CA6'}
+        '12400103255': {name: Aquamarine, hex: '#98CAE2'}
+        '12400103998': {name: Turquoise Blue, hex: '#248F9D'}
+        '12400103159': {name: Mistletoe, hex: '#729A94'}
+        '12400103061': {name: Reseda, hex: '#53AF3B'}
+        '12400103067': {name: Rich Green, hex: '#008D6A'}
+        '12400103285': {name: Brown, hex: '#7B4948'}
+        '12400103987': {name: Warm Grey Light, hex: '#C9BCB2'}
+        '12400103078': {name: Grey, hex: '#ACAFAF'}
+        '12400103079': {name: Dark Grey, hex: '#5E6263'}
+        '12400103070': {name: White, hex: '#F5F4F3'}
+        '12400103073': {name: Black, hex: '#2B2B2A'}
+        '12400103082': {name: Silver, metallic: true}
+        '12400103734': {name: Rose Gold, metallic: true}
+        '12400103321': {name: Neon-Yellow, hex: '#F4E539'}
+        '12400103324': {name: Neon-Orange, hex: '#F0801C'}
+        '12400103334': {name: Neon-Pink, hex: '#E60C80'}
+        '12400103365': {name: Neon-Green, hex: '#B0CC3F'}
+    - set: Decormatt
+      url: https://www.marabu.com/creative-productfamily/marabu-14010
+      paints:
+        '14010039271': {name: Ivory, hex: '#FFFBE8'}
+        '14010039029': {name: Rosé Beige, hex: '#F2C69E'}
+        '14010039019': {name: Yellow, hex: '#FFD41F'}
+        '14010039021': {name: Medium Yellow, hex: '#FECA2B'}
+        '14010039013': {name: Orange, hex: '#F39245'}
+        '14010039031': {name: Cherry Red, hex: '#C92234'}
+        '14010039032': {name: Carmine Red, hex: '#B22941'}
+        '14010039231': {name: Wild Rose, hex: '#F8C8D1'}
+        '14010039033': {name: Pink, hex: '#E070A8'}
+        '14010039014': {name: Magenta, hex: '#BB2D7E'}
+        '14010039007': {name: Lavender, hex: '#A48DC2'}
+        '14010039090': {name: Light Blue, hex: '#00AAD8'}
+        '14010039095': {name: Azure Blue, hex: '#006E98'}
+        '14010039053': {name: Dark Blue, hex: '#183B6B'}
+        '14010039290': {name: Turquoise, hex: '#006C73'}
+        '14010039066': {name: Yellow Green, hex: '#25A740'}
+        '14010039067': {name: Rich Green, hex: '#007F5B'}
+        '14010039075': {name: Fir Green, hex: '#003D31'}
+        '14010039065': {name: Olive Green, hex: '#31663B'}
+        '14010039047': {name: Light Brown, hex: '#784932'}
+        '14010039040': {name: Medium Brown, hex: '#644640'}
+        '14010039045': {name: Dark Brown, hex: '#48382E'}
+        '14010039278': {name: Light Grey, hex: '#868585'}
+        '14010039079': {name: Dark Grey, hex: '#485156'}
+        '14010039070': {name: White, hex: '#F7F5E9'}
+        '14010039073': {name: Black, hex: '#262727'}
+        '14010039782': {name: Metallic-Silver, metallic: true}
+        '14010039784': {name: Metallic-Gold, metallic: true}
+    - set: Decorlack
+      url: https://www.marabu.com/creative-productfamily/marabu-11300
+      paints:
+        '11300039271': {name: Ivory, hex: '#FFF4DD'}
+        '11300039021': {name: Medium Yellow, hex: '#FCC400'}
+        '11300039013': {name: Orange, hex: '#EA5A22'}
+        '11300039031': {name: Cherry Red, hex: '#B82322'}
+        '11300039014': {name: Magenta, hex: '#C92F87'}
+        '11300039090': {name: Light Blue, hex: '#00B6E8'}
+        '11300039052': {name: Medium Blue, hex: '#253D7C'}
+        '11300039062': {name: Light Green, hex: '#00A256'}
+        '11300039067': {name: Rich Green, hex: '#007A57'}
+        '11300039040': {name: Medium Brown, hex: '#663F2F'}
+        '11300039070': {name: White, hex: '#FFFEF8'}
+        '11300039073': {name: Black, hex: '#212425'}
+        '11300039782': {name: Metallic-Silver, metallic: true}
+        '11300039784': {name: Metallic-Gold, metallic: true}
+        '11300005100': {name: Clear, volumeMl: 50, type: Varnish}
+    - set: Do It Craft Paint
+      url: https://www.marabu.com/creative-productfamily/marabu-do-it-craft-12760
+      paints:
+        '12760076022': {name: Pastel Yellow, hex: '#FFF29E'}
+        '12760076220': {name: Sunshine Yellow, hex: '#FFEFA0'}
+        '12760076225': {name: Tangerine, hex: '#FDC529'}
+        '12760076013': {name: Orange, hex: '#EC6A20'}
+        '12760076212': {name: Flamingo, hex: '#EB5C6B'}
+        '12760076006': {name: Vermilion, hex: '#E95323'}
+        '12760076031': {name: Cherry Red, hex: '#D42124'}
+        '12760076032': {name: Carmine Red, hex: '#A02138'}
+        '12760076223': {name: Blackberry, hex: '#972132'}
+        '12760076005': {name: Raspberry, hex: '#D13E7D'}
+        '12760076227': {name: Pastel Pink, hex: '#E0A2C8'}
+        '12760076033': {name: Rose Pink, hex: '#D85197'}
+        '12760076037': {name: Plum, hex: '#36398A'}
+        '12760076007': {name: Lavender, hex: '#CDAAD0'}
+        '12760076256': {name: Pastel Blue, hex: '#97D6F7'}
+        '12760076095': {name: Azure Blue, hex: '#009ACA'}
+        '12760076052': {name: Medium Blue, hex: '#005896'}
+        '12760076293': {name: Night Blue, hex: '#313C76'}
+        '12760076091': {name: Caribbean, hex: '#75C8D9'}
+        '12760076255': {name: Aquamarine, hex: '#90D0D4'}
+        '12760076150': {name: Turquoise, hex: '#00A7BA'}
+        '12760076068': {name: Dark Green, hex: '#003D31'}
+        '12760076153': {name: Mint, hex: '#008B5F'}
+        '12760076065': {name: Olive Green, hex: '#006C32'}
+        '12760076154': {name: Lime, hex: '#B0CB2F'}
+        '12760076042': {name: Sand, hex: '#FFE4AD'}
+        '12760076161': {name: Cocoa, hex: '#673A1E'}
+        '12760076179': {name: Graphite, hex: '#515B5F'}
+        '12760076169': {name: Stone Grey, hex: '#B4B5B3'}
+        '12760076070': {name: White, hex: '#FFFDF3'}
+        '12760076073': {name: Black, hex: '#1E2728'}
+        '12760076082': {name: Silver, metallic: true}
+        '12760076084': {name: Gold, metallic: true}
+    - set: Do It Colorspray Satin Matt
+      url: https://www.marabu.com/creative-productfamily/marabu-do-it-colorspray-satin-21070
+      paints:
+        '21070006022': {name: Pastel Yellow, hex: '#FFF29E'}
+        '21070006220': {name: Sunshine Yellow, hex: '#FFEFA0'}
+        '21070006225': {name: Tangerine, hex: '#FDC529'}
+        '21070006013': {name: Orange, hex: '#EC6A20'}
+        '21070006212': {name: Flamingo, hex: '#EB5C6B'}
+        '21070006006': {name: Vermilion, hex: '#E42625'}
+        '21070006031': {name: Cherry Red, hex: '#D42124'}
+        '21070006032': {name: Carmine Red, hex: '#A02138'}
+        '21070006223': {name: Blackberry, hex: '#972132'}
+        '21070006005': {name: Raspberry, hex: '#D13E7D'}
+        '21070006227': {name: Pastel Pink, hex: '#E0A2C8'}
+        '21070006033': {name: Rose Pink, hex: '#D85197'}
+        '21070006037': {name: Plum, hex: '#36398A'}
+        '21070006007': {name: Lavender, hex: '#CDAAD0'}
+        '21070006256': {name: Pastel Blue, hex: '#97D6F7'}
+        '21070006095': {name: Azure Blue, hex: '#009ACA'}
+        '21070006052': {name: Medium Blue, hex: '#005896'}
+        '21070006293': {name: Night Blue, hex: '#313C76'}
+        '21070006091': {name: Caribbean, hex: '#75C8D9'}
+        '21070006255': {name: Aquamarine, hex: '#90D0D4'}
+        '21070006150': {name: Turquoise, hex: '#00A7BA'}
+        '21070006068': {name: Dark Green, hex: '#003D31'}
+        '21070006153': {name: Mint, hex: '#008B5F'}
+        '21070006065': {name: Olive Green, hex: '#006C32'}
+        '21070006154': {name: Lime, hex: '#B0CB2F'}
+        '21070006042': {name: Sand, hex: '#FFE4AD'}
+        '21070006161': {name: Cocoa, hex: '#673A1E'}
+        '21070006179': {name: Graphite, hex: '#515B5F'}
+        '21070006169': {name: Stone Grey, hex: '#B4B5B3'}
+        '21070006070': {name: White, hex: '#FFFDF3'}
+        '21070006073': {name: Black, hex: '#1E2728'}
+    - set: Do It Colorspray Neon
+      url: https://www.marabu.com/creative-productfamily/marabu-do-it-colorspray-21071
+      paints:
+        '21071006321': {name: Neon-Yellow, hex: '#FBE800'}
+        '21071006324': {name: Neon-Orange, hex: '#E74724'}
+        '21071006334': {name: Neon-Pink, hex: '#E61370'}
+    - set: Do It Colorspray Gloss
+      url: https://www.marabu.com/creative-productfamily/marabu-do-it-colorspray-21072
+      paints:
+        '21072006471': {name: Gloss-White, hex: '#FFFEFA'}
+        '21072006472': {name: Gloss-Black, hex: '#20211F'}
+    - set: Do It Colorspray High Gloss
+      url: https://www.marabu.com/creative-productfamily/marabu-do-it-colorspray-high-21073
+      paints:
+        '21073006482': {name: High Gloss-Silver, metallic: true}
+        '21073006484': {name: High Gloss-Gold, metallic: true}
+    - set: Do It Colorspray Metallic
+      url: https://www.marabu.com/creative-productfamily/marabu-do-it-colorspray-21074
+      paints:
+        '21074006782': {name: Metallic-Silver, metallic: true}
+        '21074006784': {name: Metallic-Gold, metallic: true}
+        '21074006786': {name: Metallic-Red Gold, metallic: true}
+        '21074006787': {name: Metallic-Copper, metallic: true}
+    - set: Do It Colorspray Chalkboard
+      url: https://www.marabu.com/creative-productfamily/marabu-do-it-colorspray-21079
+      paints:
+        '21079006875': {name: Chalkboard Black, hex: '#272827'}
+    - set: Colorado Gold
+      url: https://www.marabu.com/creative-productfamily/marabu-colorado-gold-metallic-effect-12640
+      paints:
+        '12640005784': {name: Metallic-Gold, metallic: true}
+        '12640005786': {name: Metallic-Red Gold, metallic: true}
+        '12640005793': {name: Antique Gold, metallic: true}
+        '12640005787': {name: Metallic-Copper, metallic: true}
+        '12640005794': {name: Antique Copper, metallic: true}
+        '12640005732': {name: Metallic-Red, metallic: true}
+        '12640005734': {name: Rose Gold, metallic: true}
+        '12640005733': {name: Metallic-Pink, metallic: true}
+        '12640005764': {name: Silver Blue, metallic: true}
+        '12640005792': {name: Metallic-Petrol, metallic: true}
+        '12640005761': {name: Silver Green, metallic: true}
+        '12640005769': {name: Metallic-Green Gold, metallic: true}
+        '12640005768': {name: Metallic-Dark Green, metallic: true}
+        '12640005798': {name: White Gold, metallic: true}
+        '12640005782': {name: Metallic-Silver, metallic: true}
+        '12640005796': {name: Platinum, metallic: true}
+        '12640005795': {name: Paladium, metallic: true}
+        '12640005772': {name: Metallic-Anthracite, metallic: true}
+    - set: Vegas Glitter
+      url: https://www.marabu.com/creative-productfamily/marabu-vegas-glitter-glitter-12690
+      paints:
+        '12690005533': {name: Glitter-Pink, metallic: true}
+        '12690005551': {name: Glitter-Violet, metallic: true}
+        '12690005598': {name: Glitter-Aqua Blue, metallic: true}
+        '12690005594': {name: Glitter-Sapphire, metallic: true}
+        '12690005561': {name: Glitter-Kiwi, metallic: true}
+        '12690005567': {name: Glitter-Green, metallic: true}
+        '12690005582': {name: Glitter-Silver, metallic: true}
+        '12690005584': {name: Glitter-Gold, metallic: true}
+        '12690005593': {name: Glitter-Copper, metallic: true}
+    - set: New York Neon
+      url: https://www.marabu.com/creative-productfamily/marabu-new-york-12660
+      paints:
+        '12660050321': {name: Neon-Yellow, hex: '#FFED94'}
+        '12660050324': {name: Neon-Orange, hex: '#F0801C'}
+        '12660050334': {name: Neon-Pink, hex: '#E60C80'}
+        '12660050355': {name: Neon Blue, hex: '#00ABDA'}
+        '12660050365': {name: Neon-Green, hex: '#97C22C'}
+    - set: Effect Paints
+      url: https://www.marabu.com/creative-productfamily/
+      paints:
+        '12730074322': {name: Glow-in-the-dark Yellow, volumeMl: 200, container: jar}
+        '12750025875': {name: Chalkboard Black, volumeMl: 225, type: Standard, finish: Matte, container: jar}
+        '12740025815': {name: Magnetic Primer, volumeMl: 225, type: Primer, container: jar}
+    - set: Varnishes and Mediums
+      url: https://www.marabu.com/creative-productfamily/
+      paints:
+        '11350005000': {name: Aqua Varnish Clear, volumeMl: 50, type: Varnish, finish: Gloss}
+        '11360005000': {name: Aqua Varnish Matt, volumeMl: 50, type: Varnish, finish: Matte}
+        '11370005000': {name: Aqua Varnish Satin-Finish, volumeMl: 50, type: Varnish, finish: Satin}
+        '11080005000': {name: Matt Varnish, volumeMl: 50, type: Varnish, finish: Matte}
+        '11400005840': {name: Crackle Medium, volumeMl: 50}
+    - set: Porcelain & Glass Glossy
+      url: https://www.marabu.com/creative-productfamily/marabu-porcelain-amp-glass-11150
+      paints:
+        '11150039220': {name: Sunshine Yellow, hex: '#FFD104'}
+        '11150039013': {name: Orange, hex: '#EE751E'}
+        '11150039125': {name: Cherry, hex: '#E41E33'}
+        '11150039133': {name: Rose Pink, hex: '#F18FAA'}
+        '11150039131': {name: Raspberry, hex: '#E60C80'}
+        '11150039251': {name: Violet, hex: '#4A3286'}
+        '11150039090': {name: Light Blue, hex: '#47C1F0'}
+        '11150039057': {name: Gentian, hex: '#00689C'}
+        '11150039061': {name: Reseda, hex: '#DADC33'}
+        '11150039158': {name: Apple, hex: '#14A861'}
+        '11150039070': {name: White, hex: '#F4F4F4'}
+        '11150039073': {name: Black, hex: '#2B2B2A'}
+        '11150039782': {name: Metallic-Silver, metallic: true}
+        '11150039784': {name: Metallic-Gold, metallic: true}
+    - set: Porcelain & Glas Painter
+      url: https://www.marabu.com/creative-productfamily/marabu-porcelain-amp-glas-painter-01230
+      paints:
+        '01230031220': {name: Sunshine Yellow, hex: '#FFD104'}
+        '01230031225': {name: Tangerine, hex: '#F0802D'}
+        '01230031125': {name: Cherry, hex: '#E41E33'}
+        '01230031005': {name: Raspberry, hex: '#D56EA8'}
+        '01230031251': {name: Violet, hex: '#473A8B'}
+        '01230031142': {name: Gentian, hex: '#00689C'}
+        '01230031293': {name: Night Blue, hex: '#262C58'}
+        '01230031158': {name: Apple, hex: '#7EBC5D'}
+        '01230031070': {name: White, hex: '#F7F5ED'}
+        '01230031073': {name: Black, hex: '#2B2B2A'}
+        '01230031082': {name: Silver, metallic: true}
+        '01230031084': {name: Gold, metallic: true}
+    - set: Deco Painter
+      url: https://www.marabu.com/creative-productfamily/marabu-deco-painter-01220
+      paints:
+        '01220034220': {name: Sunshine Yellow, hex: '#FFE670'}
+        '01220034225': {name: Tangerine, hex: '#F28F35'}
+        '01220034125': {name: Cherry, hex: '#E14943'}
+        '01220034033': {name: Rose Pink, hex: '#DC6399'}
+        '01220034039': {name: Aubergine, hex: '#552856'}
+        '01220034143': {name: Lapis, hex: '#334779'}
+        '01220034255': {name: Aquamarine, hex: '#3CB4C8'}
+        '01220034061': {name: Reseda, hex: '#6DBB7D'}
+        '01220034070': {name: White, hex: '#F4F4F4'}
+        '01220034073': {name: Black, hex: '#2B2B2A'}
+        '01220034082': {name: Silver, metallic: true}
+        '01220034084': {name: Gold, metallic: true}
+    - set: Brilliant Painter
+      url: https://www.marabu.com/creative-productfamily/marabu-brilliant-painter-01210
+      paints:
+        '01210031220': {name: Sunshine Yellow, hex: '#FFD104'}
+        '01210031225': {name: Tangerine, hex: '#F18A19'}
+        '01210031125': {name: Cherry, hex: '#C82936'}
+        '01210031033': {name: Rose Pink, hex: '#E991BC'}
+        '01210031143': {name: Lapis, hex: '#3E3370'}
+        '01210031141': {name: Sky-Blue, hex: '#96CBEF'}
+        '01210031255': {name: Aquamarine, hex: '#55BDBE'}
+        '01210031155': {name: Kiwi, hex: '#37AC5B'}
+        '01210031061': {name: Reseda, hex: '#B8CE1D'}
+        '01210031295': {name: Cocoa, hex: '#4E3522'}
+        '01210031070': {name: White, hex: '#F4F4F4'}
+        '01210031073': {name: Black, hex: '#2B2B2A'}
+        '01210031082': {name: Silver, metallic: true}
+        '01210031084': {name: Gold, metallic: true}
+    - set: Relief Paste
+      url: https://www.marabu.com/creative-productfamily/marabu-relief-13070
+      paints:
+        '13070009070': {name: White}
+        '13070009073': {name: Black}
+        '13070009782': {name: Metallic-Silver, metallic: true}
+        '13070009784': {name: Metallic-Gold, metallic: true}
+    - set: Window Color Fun & Fancy
+      url: https://www.marabu.com/creative-productfamily/marabu-window-color-fun-amp-fancy-04060
+      paints:
+        '04060004019': {name: Yellow, hex: '#FECD00'}
+        '04060004013': {name: Orange, hex: '#F0842D'}
+        '04060004031': {name: Cherry Red, hex: '#E62F39'}
+        '04060004038': {name: Ruby Red, hex: '#C7293E'}
+        '04060004005': {name: Raspberry, hex: '#E61175'}
+        '04060004095': {name: Azure Blue, hex: '#008CB4'}
+        '04060004055': {name: Dark Ultramarine, hex: '#0C54A0'}
+        '04060004062': {name: Light Green, hex: '#55B04D'}
+        '04060004067': {name: Rich Green, hex: '#008D65'}
+        '04060004047': {name: Light Brown, hex: '#BC6833'}
+        '04060004070': {name: White, hex: '#F4F4F4'}
+        '04060004173': {name: Black, hex: '#2B2B2A'}
+        '04060004101': {name: Crystal Clear}
+        '04060004073': {name: Contour Black, hex: '#2B2B2A'}
+    - set: Pearl Pen
+      url: https://www.marabu.com/creative-productfamily/marabu-pearl-18090
+      paints:
+        '18090009531': {name: Shimmer-Red, metallic: true}
+        '18090009572': {name: Shimmer-Mother-of-Pearl, metallic: true}
+        '18090009581': {name: Shimmer-Silver, metallic: true}
+        '18090009583': {name: Shimmer-Gold, metallic: true}
+    - set: Glitter Pen
+      url: https://www.marabu.com/creative-productfamily/marabu-glitter-pen-18030g
+      paints:
+        '18030009519': {name: Glitter-Yellow, metallic: true}
+        '18030009538': {name: Glitter-Ruby, metallic: true}
+        '18030009533': {name: Glitter-Pink, metallic: true}
+        '18030009507': {name: Glitter-Lavender, metallic: true}
+        '18030009594': {name: Glitter-Sapphire, metallic: true}
+        '18030009561': {name: Glitter-Kiwi, metallic: true}
+        '18030009592': {name: Glitter-Petrol, metallic: true}
+        '18030009579': {name: Glitter-Graphite, metallic: true}
+        '18030009570': {name: Glitter-White, metallic: true}
+        '18030009582': {name: Glitter-Silver, metallic: true}
+        '18030009584': {name: Glitter-Gold, metallic: true}
+        '18030009586': {name: Glitter-Red Gold, metallic: true}
+    - set: Pluster Pen
+      url: https://www.marabu.com/creative-productfamily/marabu-glitter-pen-pluster-pen-18030p
+      paints:
+        '18030009621': {name: '3D-Medium Yellow', hex: '#FBBF00'}
+        '18030009638': {name: '3D-Ruby Red', hex: '#B82B4F'}
+        '18030009652': {name: '3D-Medium Blue', hex: '#1D4C95'}
+        '18030009662': {name: '3D-Light Green', hex: '#14A861'}
+        '18030009670': {name: '3D-White', hex: '#F6F6F6'}
+        '18030009673': {name: '3D-Black', hex: '#2B2B2A'}
+    - set: Easy Marble
+      url: https://www.marabu.com/creative-productfamily/marabu-easy-13050
+      paints:
+        '13050039020': {name: Lemon, hex: '#FFED94'}
+        '13050039021': {name: Medium Yellow, hex: '#FAB631'}
+        '13050039013': {name: Orange, hex: '#EB6121'}
+        '13050039031': {name: Cherry Red, hex: '#E41F25'}
+        '13050039014': {name: Magenta, hex: '#D2418F'}
+        '13050039007': {name: Lavender, hex: '#868BB8'}
+        '13050039055': {name: Dark Ultramarine, hex: '#005292'}
+        '13050039098': {name: Turquoise Blue, hex: '#00807D'}
+        '13050039062': {name: Light Green, hex: '#00A247'}
+        '13050039070': {name: White, hex: '#FFFFFF'}
+        '13050039073': {name: Black, hex: '#222322'}
+        '13050039101': {name: Crystal Clear}
+        '13050039082': {name: Silver, metallic: true}
+        '13050039084': {name: Gold, metallic: true}
+    - set: KiDS Little Artist
+      url: https://www.marabu.com/creative-productfamily/marabu-kids-little-artist-03050
+      paints:
+        '03050002029': {name: Rosé Beige, hex: '#FCDED7'}
+        '03050002019': {name: Yellow, hex: '#FFEE99'}
+        '03050002013': {name: Orange, hex: '#EF7C35'}
+        '03050002232': {name: Red, hex: '#E73C3A'}
+        '03050002033': {name: Rose Pink, hex: '#D93E8E'}
+        '03050002251': {name: Violet, hex: '#604284'}
+        '03050002253': {name: Blue, hex: '#0077AB'}
+        '03050002053': {name: Dark Blue, hex: '#1A509C'}
+        '03050002267': {name: Green, hex: '#00A45D'}
+        '03050002045': {name: Dark Brown, hex: '#6C504A'}
+        '03050002070': {name: White, hex: '#FFFFFF'}
+        '03050002073': {name: Black, hex: '#2B2B2A'}
+        '03050002082': {name: Silver, metallic: true}
+        '03050002084': {name: Gold, metallic: true}
+    - set: KiDS Finger Paint
+      url: https://www.marabu.com/creative-productfamily/marabu-kids-finger-paint-03030
+      paints:
+        '03030050019': {name: Yellow, hex: '#FFEF9D'}
+        '03030050013': {name: Orange, hex: '#F08243'}
+        '03030050232': {name: Red, hex: '#EA565E'}
+        '03030050033': {name: Rose Pink, hex: '#E65799'}
+        '03030050251': {name: Violet, hex: '#8670AF'}
+        '03030050253': {name: Blue, hex: '#0077AB'}
+        '03030050267': {name: Green, hex: '#71B85A'}
+        '03030050285': {name: Brown, hex: '#875937'}
+        '03030050070': {name: White, hex: '#F9F6EB'}
+        '03030050073': {name: Black, hex: '#282A26'}
+        '03030050782': {name: Metallic-Silver, metallic: true}
+        '03030050784': {name: Metallic-Gold, metallic: true}
+        '03030050733': {name: Metallic-Pink, metallic: true}
+        '03030050752': {name: Metallic-Blue, metallic: true}
+    - set: Candle Pen
+      url: https://www.marabu.com/creative-productfamily/marabu-candle-18050
+      paints:
+        '18050009019': {name: Yellow, hex: '#FFEFA1'}
+        '18050009031': {name: Cherry Red, hex: '#D13955'}
+        '18050009133': {name: Rose Pink, hex: '#E692BD'}
+        '18050009211': {name: Purple, hex: '#BB2D7E'}
+        '18050009090': {name: Light Blue, hex: '#41C0F0'}
+        '18050009052': {name: Medium Blue, hex: '#005DA2'}
+        '18050009216': {name: Green, hex: '#007553'}
+        '18050009070': {name: White, hex: '#F7F5ED'}
+        '18050009073': {name: Black, hex: '#212425'}
+        '18050009782': {name: Metallic-Silver, metallic: true}
+        '18050009784': {name: Metallic-Gold, metallic: true}
+    - set: Textil
+      url: https://www.marabu.com/creative-productfamily/marabu-17160
+      paints:
+        '17160039019': {name: Yellow, hex: '#FFE36A'}
+        '17160039021': {name: Medium Yellow, hex: '#FAB500'}
+        '17160039232': {name: Red, hex: '#E63534'}
+        '17160039031': {name: Cherry Red, hex: '#DE1E56'}
+        '17160039236': {name: Light Pink, hex: '#F1AAC8'}
+        '17160039014': {name: Magenta, hex: '#CA3D7F'}
+        '17160039005': {name: Raspberry, hex: '#CA3D7F'}
+        '17160039035': {name: Lilac, hex: '#B2B2DA'}
+        '17160039090': {name: Light Blue, hex: '#85D0F5'}
+        '17160039052': {name: Medium Blue, hex: '#00649B'}
+        '17160039053': {name: Dark Blue, hex: '#26448C'}
+        '17160039297': {name: Aqua Green, hex: '#00AEA0'}
+        '17160039062': {name: Light Green, hex: '#009C5D'}
+        '17160039068': {name: Dark Green, hex: '#005A49'}
+        '17160039045': {name: Dark Brown, hex: '#5D3E37'}
+        '17160039070': {name: White, hex: '#FFFFFF'}
+        '17160039073': {name: Black, hex: '#242525'}
+        '17160005013': {name: Orange, hex: '#EE7633', volumeMl: 50}
+    - set: Textil Plus
+      url: https://www.marabu.com/creative-productfamily/marabu-textil-17150
+      paints:
+        '17150005020': {name: Lemon, hex: '#FEED4B'}
+        '17150005021': {name: Medium Yellow, hex: '#FCC000'}
+        '17150005023': {name: Red Orange, hex: '#E95323'}
+        '17150005030': {name: Light Vermilion, hex: '#E73C35'}
+        '17150005032': {name: Carmine Red, hex: '#C22135'}
+        '17150005005': {name: Raspberry, hex: '#C83F84'}
+        '17150005051': {name: Dark Violet, hex: '#3A3286'}
+        '17150005090': {name: Light Blue, hex: '#00AAD8'}
+        '17150005055': {name: Dark Ultramarine, hex: '#0C54A0'}
+        '17150005061': {name: Reseda, hex: '#8EBB2E'}
+        '17150005015': {name: French Green, hex: '#009167'}
+        '17150005046': {name: Medium Brown, hex: '#7B4241'}
+        '17150005070': {name: White, hex: '#FFFFFF'}
+        '17150005073': {name: Black, hex: '#2B2B2A'}
+    - set: Fashion Spray
+      url: https://www.marabu.com/creative-productfamily/marabu-fashion-17190
+      paints:
+        '17190050220': {name: Sunshine Yellow, hex: '#FFE46C'}
+        '17190050225': {name: Tangerine, hex: '#EA5D22'}
+        '17190050232': {name: Red, hex: '#CE243A'}
+        '17190050033': {name: Pink, hex: '#E35699'}
+        '17190050005': {name: Raspberry, hex: '#B92962'}
+        '17190050037': {name: Plum, hex: '#625387'}
+        '17190050141': {name: Sky-Blue, hex: '#37B1E6'}
+        '17190050258': {name: Marine Blue, hex: '#114D90'}
+        '17190050091': {name: Caribbean, hex: '#00AEC6'}
+        '17190050158': {name: Apple, hex: '#00A974'}
+        '17190050061': {name: Reseda, hex: '#92C02E'}
+        '17190050073': {name: Black, hex: '#444343'}
+    - set: Sock Stop
+      url: https://www.marabu.com/creative-productfamily/marabu-sock-17220
+      paints:
+        '17220106232': {name: Red, hex: '#E41F25'}
+        '17220106090': {name: Light Blue}
+        '17220106061': {name: Reseda, hex: '#95B230'}
+        '17220106078': {name: Grey, hex: '#AFB1B2'}
+        '17220106070': {name: White, hex: '#FFFFFF'}
+        '17220106073': {name: Black, hex: '#2B2B2A'}
+    - set: Tie Dye Ink
+      url: https://www.marabu.com/creative-productfamily/marabu-tie-dye-17300
+      paints:
+        '17300004218': {name: Pastel Yellow}
+    - set: Textil Painter
+      url: https://www.marabu.com/creative-productfamily/marabu-textil-painter-2-4-mm-01170
+      paints:
+        '01170003019': {name: Yellow, hex: '#FFEF9D'}
+        '01170003013': {name: Orange, hex: '#EE7431'}
+        '01170003031': {name: Cherry Red, hex: '#E14454'}
+        '01170003005': {name: Raspberry, hex: '#E02D78'}
+        '01170003251': {name: Violet, hex: '#543B8C'}
+        '01170003095': {name: Azure Blue, hex: '#006FA0'}
+        '01170003053': {name: Dark Blue, hex: '#263770'}
+        '01170003062': {name: Light Green, hex: '#00A256'}
+        '01170003067': {name: Rich Green, hex: '#008058'}
+        '01170003046': {name: Medium Brown, hex: '#80544E'}
+        '01170003078': {name: Grey, hex: '#949591'}
+        '01170003073': {name: Black, hex: '#2B2B2A'}
+    - set: Textil Painter Plus
+      url: https://www.marabu.com/creative-productfamily/marabu-textil-painter-plus-3-mm-01180
+      paints:
+        '01180003019': {name: Yellow, hex: '#FFEF9D'}
+        '01180003013': {name: Orange, hex: '#F28F35'}
+        '01180003031': {name: Cherry Red, hex: '#E14454'}
+        '01180003033': {name: Rose Pink, hex: '#DC6399'}
+        '01180003090': {name: Light Blue, hex: '#00A9DC'}
+        '01180003053': {name: Dark Blue, hex: '#263770'}
+        '01180003068': {name: Dark Green, hex: '#00817B'}
+        '01180003046': {name: Medium Brown, hex: '#7A5645'}
+        '01180003070': {name: White, hex: '#F4F4F4'}
+        '01180003782': {name: Metallic-Silver, metallic: true}
+        '01180003784': {name: Metallic-Gold, metallic: true}
+    - set: Textil Print
+      url: https://www.marabu.com/creative-productfamily/marabu-textil-17030
+      paints:
+        '17030050919': {name: Primary Yellow, hex: '#FFE36A'}
+        '17030050913': {name: Pyrrole Red, hex: '#EA5052'}
+        '17030050914': {name: Primary Magenta, hex: '#CA3D7F'}
+        '17030050956': {name: Primary Cyan, hex: '#006BA5'}
+        '17030050960': {name: Light Green, hex: '#78BA55'}
+        '17030050970': {name: Titanium White, hex: '#F9F7F9'}
+        '17030050974': {name: Carbon Black, hex: '#222221'}
+    - set: Aqua Lino Printing Colour
+      url: https://www.marabu.com/creative-productfamily/marabu-aqua-lino-printing-15100
+      paints:
+        '15100013021': {name: Medium Yellow, hex: '#FCC400'}
+        '15100013032': {name: Carmine Red, hex: '#D71F3D'}
+        '15100013052': {name: Medium Blue, hex: '#006B9D'}
+        '15100013097': {name: Blue Green, hex: '#00886E'}
+        '15100013070': {name: White, hex: '#F7F5ED'}
+        '15100013073': {name: Black, hex: '#212425'}
