@@ -1358,3 +1358,9 @@ manufacturers:
     # American shop for tools and supplies of model makers, with paints of its own. Vallejo filled the older ones, MicroLux.
     codePattern: '(?:29|88|91)\d{3}[KP]?'
     vendorNames: [Micro-Mark, MicroMark, MicroLux]
+
+  - slug: testors
+    name: Testors
+    # American maker of paints for models since 1929, of Rust-Oleum since 1984. Floquil, Pactra and Aztek were brands of it.
+    codePattern: '\d{4,6}A?'
+    vendorNames: [Testors, Testor, Testor Corp., Model Master, Floquil, Pactra, Aztek]
