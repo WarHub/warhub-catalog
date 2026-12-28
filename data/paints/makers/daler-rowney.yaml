@@ -1,13 +1,30 @@
 # What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
 #
-# Of this maker of artists' colours only the FW inks are read, which miniature painters use. The chart of the maker's
-# catalogue (data/paints/lists/daler-rowney.yaml) has them all; its site shows five without their number.
+# The charts of the maker's catalogue (data/paints/lists/daler-rowney.yaml) have all its acrylics and inks; its site shows
+# five of the FW inks without their number. Miniature painters use the FW inks, but they are made for artists.
 name: Daler-Rowney
 maker: daler-rowney
 boxesOf: [daler-rowney]
+madeFor: art
 ranges:
   FW Acrylic Ink: {type: Ink, volumeMl: 30, container: dropper}
   FW Pearlescent Acrylic Ink: {type: Ink, volumeMl: 30, container: dropper, finish: Metallic}
+  System3 Original Acrylic: {type: Standard, volumeMl: 59, container: tube}
+  System3 Heavy Body Acrylic: {type: Standard, volumeMl: 59, container: tube}
+  System3 Fluid Acrylic: {type: Standard, volumeMl: 30, container: dropper}
+  System3 Acrylic Ink: {type: Ink, volumeMl: 30, container: dropper}
+  Cryla: {type: Standard, volumeMl: 75, container: tube}
+  Graduate Acrylic: {type: Standard, volumeMl: 120, container: tube}
+  Simply Acrylic: {type: Standard, volumeMl: 75, container: tube}
+  System3 Screen Printing Acrylic: {type: Screen Ink, volumeMl: 250, container: pot, madeFor: print}
+  System3 Textile Screen Printing Acrylic: {type: Screen Ink, volumeMl: 250, container: pot, madeFor: fabric}
+  Adigraf Block Printing Water Soluble: {type: Screen Ink, volumeMl: 59, container: tube, madeFor: print}
+  Adigraf Block Printing Oil: {type: Screen Ink, volumeMl: 250, container: tin, madeFor: print}
+  Calli Calligraphy Ink: {type: Ink, volumeMl: 30, container: bottle}
+  Drawing Inks: {type: Ink, volumeMl: 28, container: bottle}
+  Acrylic Mediums and Primers: {type: Technical, role: medium}
+names:
+- {range: Acrylic Mediums and Primers, name: '\bGesso\b', role: primer, type: Primer}
 harvest:
   isOnlySource: true
   barcodes: {begin: '50[78]|5011386', article: '(D[0-9]{9})'}

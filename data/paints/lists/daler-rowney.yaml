@@ -1,5 +1,12 @@
-# The FW inks of Daler-Rowney's catalogue of 2026. A bottle holds 29.5 ml, and 15 colours are sold in 180 ml too. The
-# chart prints the last three digits of a paint's article, and at the foot the others: "D 160 029 ***".
+# The acrylics and inks of Daler-Rowney's catalogue of 2026. A chart prints the last three digits of a paint's article, and
+# at the foot the others: "D 160 029 ***". Sizes are those of the smallest that is sold: the FW inks and the fluid acrylics
+# hold 29.5 ml. What the charts do not have (printing inks, Calli, mediums, primers, varnishes) is on the maker's site.
+#
+# The barcodes of System3 Original, Fluid and Screen Printing, of Graduate, and of 35 FW inks are those that the shop
+# artemiranda.com states with the maker's article of the same size: it agrees with all 32 that we had of the FW inks. The maker itself shows a barcode in the names of a few pictures
+# only; nobody was found who states those of Cryla, System3 Heavy Body, System3 Acrylic Ink and Simply.
+# Left out: Simply Acrylic Markers and other colours that come in sets only; gouache, watercolour and oil colours; Acrylic
+# Gesso, which the site shows with the number of the black gesso; the epoxy resin and its hardener.
 #
 # Read by `warhub paints`.
 daler-rowney:
@@ -9,6 +16,40 @@ daler-rowney:
       url: https://daler-rowney.com/wp-content/uploads/2018/01/Daler-Rowney-Catalogue-2026-Colour-Chart-FW-Acrylic-Ink.pdf
       pages: 40-41
       read: '2026-12-27'
+    - title: Colour chart System3 Soft Body Acrylic, catalogue 2026
+      url: https://daler-rowney.com/wp-content/uploads/2018/01/Daler-Rowney-Catalogue-2026-Colour-Chart-System3-Soft-Body-Acrylic.pdf
+      pages: 14-15
+      read: '2026-12-28'
+    - title: Colour chart System3 Heavy Body Acrylic, catalogue 2026
+      url: https://daler-rowney.com/wp-content/uploads/2018/01/Daler-Rowney-Catalogue-2026-Colour-Chart-System3-Heavy-Body-Acrylic.pdf
+      read: '2026-12-28'
+    - title: Colour chart System3 Fluid Acrylic, catalogue 2026
+      url: https://daler-rowney.com/wp-content/uploads/2018/01/Daler-Rowney-Catalogue-2026-Colour-Chart-System3-Fluid-Acrylic.pdf
+      read: '2026-12-28'
+    - title: Colour chart System3 Acrylic Ink, catalogue 2026
+      url: https://daler-rowney.com/wp-content/uploads/2018/01/Daler-Rowney-Catalogue-2026-Colour-Chart-System3-Acrylic-Ink.pdf
+      read: '2026-12-28'
+    - title: Colour chart Cryla Heavy Body Acrylic, catalogue 2026
+      url: https://daler-rowney.com/wp-content/uploads/2018/01/Daler-Rowney-Catalogue-2026-Colour-Chart-Cryla-Heavy-Body-Acrylic.pdf
+      pages: 150-151
+      read: '2026-12-28'
+    - title: Colour chart Graduate Acrylic, catalogue 2026
+      url: https://daler-rowney.com/wp-content/uploads/2018/01/Daler-Rowney-Catalogue-2026-Colour-Chart-Graduate-Acrylic.pdf
+      pages: 88-89
+      read: '2026-12-28'
+    - title: Colour chart Simply Acrylic, catalogue 2026
+      url: https://daler-rowney.com/wp-content/uploads/2018/01/Daler-Rowney-Catalogue-2026-Colour-Chart-Simply-Acrylic.pdf
+      read: '2026-12-28'
+    - title: Colour chart Adigraf Block Printing Oil, catalogue 2026
+      url: https://daler-rowney.com/wp-content/uploads/2018/01/Daler-Rowney-Catalogue-2026-Colour-Chart-Adigraf-Block-Printing-Oil.pdf
+      pages: 142
+      read: '2026-12-28'
+    - title: Inks, mediums, primers and varnishes on the maker's site
+      url: https://daler-rowney.com/wp-json/wc/store/v1/products
+      read: '2026-12-28'
+    - title: Barcodes, shop Artemiranda
+      url: https://www.artemiranda.com/gb/daler-rowney-system-3-original-acrylic-paint/5954
+      read: '2026-12-28'
   ranges:
     # The last twelve are the "Metallic", "Fluorescent" and "Shimmering Colours" of this ink.
     - set: FW Acrylic Ink
@@ -18,31 +59,31 @@ daler-rowney:
       paints:
         D160029651: {name: Lemon Yellow}
         D160029675: {name: Process Yellow}
-        D160029607: {name: Brilliant Yellow}
-        D160029643: {name: Indian Yellow}
-        D160029687: {name: Flame Orange}
+        D160029607: {name: Brilliant Yellow, barcode: '5011386023656'}
+        D160029643: {name: Indian Yellow, barcode: '50761678'}
+        D160029687: {name: Flame Orange, barcode: '50761685'}
         D160029567: {name: Scarlet}
         D160029517: {name: Flame Red}
         D160029513: {name: Crimson}
         D160029412: {name: Process Magenta}
         D160029454: {name: Velvet Violet}
         D160029437: {name: Purple Lake}
-        D160029119: {name: Rowney Blue}
-        D160029134: {name: Prussian Blue Hue}
+        D160029119: {name: Rowney Blue, barcode: '50761746'}
+        D160029134: {name: Prussian Blue Hue, barcode: '50761739'}
         D160029127: {name: Indigo}
         D160029120: {name: Process Cyan}
         D160029145: {name: Turquoise}
-        D160029151: {name: Marine Blue}
+        D160029151: {name: Marine Blue, barcode: '50761784'}
         D160029375: {name: Sap Green}
         D160029363: {name: Olive Green}
-        D160029326: {name: Dark Green}
+        D160029326: {name: Dark Green, barcode: '5011386023823'}
         D160029335: {name: Emerald Green}
-        D160029348: {name: Light Green}
-        D160029578: {name: Peach Pink}
-        D160029663: {name: Yellow Ochre}
+        D160029348: {name: Light Green, barcode: '50761821'}
+        D160029578: {name: Peach Pink, barcode: '50761838'}
+        D160029663: {name: Yellow Ochre, barcode: '50761845'}
         D160029667: {name: Raw Sienna}
-        D160029554: {name: Red Earth}
-        D160029222: {name: Antelope Brown}
+        D160029554: {name: Red Earth, barcode: '50761876'}
+        D160029222: {name: Antelope Brown, barcode: '50761869'}
         D160029223: {name: Burnt Umber}
         D160029251: {name: Sepia}
         D160029053: {name: Cool Grey}
@@ -51,40 +92,516 @@ daler-rowney:
         D160029011: {name: White}
         D160029702: {name: Silver Imit, metallic: true}
         D160029701: {name: Gold Imit, metallic: true}
-        D160029681: {name: Fluorescent Yellow}
-        D160029653: {name: Fluorescent Orange}
-        D160029544: {name: Fluorescent Red}
+        D160029681: {name: Fluorescent Yellow, barcode: '50859634'}
+        D160029653: {name: Fluorescent Orange, barcode: '50859665'}
+        D160029544: {name: Fluorescent Red, barcode: '50859627'}
         D160029538: {name: Fluorescent Pink}
         D160029100: {name: Fluorescent Blue}
-        D160029349: {name: Fluorescent Green}
-        D160029709: {name: Shimmering Gold, metallic: true}
+        D160029349: {name: Fluorescent Green, barcode: '50859641'}
+        D160029709: {name: Shimmering Gold, metallic: true, barcode: '5011386023991'}
         D160029713: {name: Shimmering Red, metallic: true}
-        D160029711: {name: Shimmering Blue, metallic: true}
-        D160029714: {name: Shimmering Green, metallic: true}
+        D160029711: {name: Shimmering Blue, metallic: true, barcode: '5011386023960'}
+        D160029714: {name: Shimmering Green, metallic: true, barcode: '5011386023984'}
     - set: FW Pearlescent Acrylic Ink
       url: https://daler-rowney.com/product/fw-pearlescent-acrylic-ink/
       volumeMl: 30
       container: dropper
       paints:
-        D603201113: {name: Hot Cool Yellow}
+        D603201113: {name: Hot Cool Yellow, barcode: '50788668'}
         D603201117: {name: Mazuma Gold}
-        D603201110: {name: Bell Bronze}
-        D603201126: {name: Autumn Gold}
-        D603201111: {name: Birdwing Copper}
-        D603201121: {name: Sun Orange}
-        D603201123: {name: Volcano Red}
+        D603201110: {name: Bell Bronze, barcode: '50788651'}
+        D603201126: {name: Autumn Gold, barcode: '50788804'}
+        D603201111: {name: Birdwing Copper, barcode: '50788767'}
+        D603201121: {name: Sun Orange, barcode: '50788811'}
+        D603201123: {name: Volcano Red, barcode: '50788835'}
         D603201114: {name: Hot Mama Red}
         D603201118: {name: Platinum Pink}
-        D603201120: {name: Sundown Magenta}
-        D603201116: {name: Moon Violet}
-        D603201127: {name: Dutch Blue}
-        D603201130: {name: Sky Blue}
+        D603201120: {name: Sundown Magenta, barcode: '50788774'}
+        D603201116: {name: Moon Violet, barcode: '50788699'}
+        D603201127: {name: Dutch Blue, barcode: '50788750'}
+        D603201130: {name: Sky Blue, barcode: '50788743'}
         D603201122: {name: Sun-up Blue}
-        D603201112: {name: Galactic Blue}
-        D603201124: {name: Waterfall Green}
-        D603201128: {name: Genesis Green}
+        D603201112: {name: Galactic Blue, barcode: '50788705'}
+        D603201124: {name: Waterfall Green, barcode: '50788729'}
+        D603201128: {name: Genesis Green, barcode: '50788798'}
         D603201129: {name: Silver Moss}
-        D603201115: {name: Macaw Green}
-        D603201119: {name: Silver Pearl}
+        D603201115: {name: Macaw Green, barcode: '50788736'}
+        D603201119: {name: Silver Pearl, barcode: '50788637'}
         D603201125: {name: White Pearl}
-        D603201032: {name: Black}
+        D603201032: {name: Black, barcode: '5011386024011'}
+    - set: System3 Original Acrylic
+      url: https://daler-rowney.com/product/system3-original-acrylic-paint/
+      volumeMl: 59
+      container: tube
+      paints:
+        D129059100: {name: Fluorescent Blue, barcode: '5011386109015'}
+        D129059110: {name: Cobalt Blue Hue, barcode: '5011386105840'}
+        D129059112: {name: Coeruleum Blue Hue, barcode: '5011386105857'}
+        D129059114: {name: Wedgewood, barcode: '5011386109008'}
+        D129059120: {name: Process Cyan, barcode: '5011386105864'}
+        D129059123: {name: Ultramarine, barcode: '5011386105833'}
+        D129059134: {name: Prussian Blue Hue, barcode: '5011386105819'}
+        D129059142: {name: Phthalo Blue, barcode: '5011386105826'}
+        D129059154: {name: Phthalo Turquoise, barcode: '5011386105871'}
+        D129059221: {name: Burnt Sienna, barcode: '5011386105949'}
+        D129059223: {name: Burnt Umber, barcode: '5011386105956'}
+        D129059230: {name: Copper Imit, barcode: '5011386108988', metallic: true}
+        D129059247: {name: Raw Umber, barcode: '5011386105963'}
+        D129059335: {name: Emerald, barcode: '5011386108896'}
+        D129059349: {name: Fluorescent Green, barcode: '5011386109053'}
+        D129059352: {name: 'Hooker''s Green', barcode: '5011386108919'}
+        D129059355: {name: Leaf Green, barcode: '5011386105888'}
+        D129059361: {name: Phthalo Green, barcode: '5011386108889'}
+        D129059367: {name: Oxide of Chromium Green, barcode: '5011386108926'}
+        D129059368: {name: Pale Olive Green, barcode: '5011386108902'}
+        D129059375: {name: Sap Green, barcode: '5011386105895'}
+        D129059408: {name: Deep Violet, barcode: '5011386108872'}
+        D129059412: {name: Process Magenta, barcode: '5011386105802'}
+        D129059418: {name: Velvet Purple, barcode: '5011386108995'}
+        D129059433: {name: Purple, barcode: '5011386105932'}
+        D129059503: {name: Cadmium Red Hue, barcode: '5011386105772'}
+        D129059504: {name: Cadmium Red Deep Hue, barcode: '5011386105789'}
+        D129059511: {name: Cadmium Scarlet Hue, barcode: '5011386108858'}
+        D129059513: {name: Crimson, barcode: '5011386105796'}
+        D129059538: {name: Fluorescent Pink, barcode: '5011386106038'}
+        D129059544: {name: Fluorescent Red, barcode: '5011386109046'}
+        D129059578: {name: Peach Pink, barcode: '5011386105918'}
+        D129059588: {name: Vermilion Hue, barcode: '5011386108865'}
+        D129059618: {name: Cadmium Yellow Deep Hue, barcode: '5011386108834'}
+        D129059619: {name: Cadmium Orange Hue, barcode: '5011386105758'}
+        D129059620: {name: Cadmium Yellow Hue, barcode: '5011386105765'}
+        D129059634: {name: Naples Yellow, barcode: '5011386108933'}
+        D129059638: {name: Cadmium Orange Light Hue, barcode: '5011386108841'}
+        D129059651: {name: Lemon Yellow, barcode: '5011386105741'}
+        D129059653: {name: Fluorescent Orange, barcode: '5011386109039'}
+        D129059663: {name: Yellow Ochre, barcode: '5011386105925'}
+        D129059667: {name: Raw Sienna, barcode: '5011386108940'}
+        D129059675: {name: Process Yellow, barcode: '5011386108827'}
+        D129059681: {name: Fluorescent Yellow, barcode: '5011386109022'}
+        D129059702: {name: Silver Imit, barcode: '5011386106014', metallic: true}
+        D129059707: {name: Rich Gold Imit, barcode: '5011386108971', metallic: true}
+        D129059708: {name: Pale Gold Imit, barcode: '5011386106021', metallic: true}
+        D129059078: {name: Warm Grey, barcode: '5011386108964'}
+        D129059065: {name: 'Payne''s Grey', barcode: '5011386108957'}
+        D129059036: {name: Mars Black, barcode: '5011386105970'}
+        D129059040: {name: Process Black, barcode: '5011386105987'}
+        D129059024: {name: Buff Titanium, barcode: '5011386105901'}
+        D129059006: {name: Zinc Mixing White, barcode: '5011386105994'}
+        D129059009: {name: Titanium White, barcode: '5011386106007'}
+    - set: System3 Heavy Body Acrylic
+      url: https://daler-rowney.com/product/system3-heavy-body-acrylic-paint/
+      volumeMl: 59
+      container: tube
+      paints:
+        D140059110: {name: Cobalt Blue Hue}
+        D140059112: {name: Coeruleum Blue Hue}
+        D140059120: {name: Process Cyan}
+        D140059123: {name: Ultramarine}
+        D140059134: {name: Prussian Blue Hue}
+        D140059154: {name: Phthalo Turquoise}
+        D140059221: {name: Burnt Sienna}
+        D140059223: {name: Burnt Umber}
+        D140059247: {name: Raw Umber}
+        D140059361: {name: Phthalo Green}
+        D140059375: {name: Sap Green}
+        D140059408: {name: Deep Violet}
+        D140059412: {name: Process Magenta}
+        D140059503: {name: Cadmium Red Hue}
+        D140059504: {name: Cadmium Red Deep Hue}
+        D140059513: {name: Crimson}
+        D140059578: {name: Peach Pink}
+        D140059618: {name: Cadmium Yellow Deep Hue}
+        D140059619: {name: Cadmium Orange Hue}
+        D140059620: {name: Cadmium Yellow Hue}
+        D140059651: {name: Lemon Yellow}
+        D140059663: {name: Yellow Ochre}
+        D140059065: {name: 'Payne''s Grey'}
+        D140059036: {name: Mars Black}
+        D140059040: {name: Process Black}
+        D140059006: {name: Zinc Mixing White}
+        D140059009: {name: Titanium White}
+    - set: System3 Fluid Acrylic
+      url: https://daler-rowney.com/product/system3-fluid-acrylic-paint/
+      volumeMl: 30
+      container: dropper
+      paints:
+        D139029110: {name: Cobalt Blue Hue, barcode: '5011386126975'}
+        D139029112: {name: Coeruleum Blue Hue, barcode: '5011386126982'}
+        D139029123: {name: Ultramarine, barcode: '5011386126968'}
+        D139029134: {name: Prussian Blue Hue, barcode: '5011386126944'}
+        D139029142: {name: Phthalo Blue, barcode: '5011386126951'}
+        D139029154: {name: Phthalo Turquoise, barcode: '5011386126999'}
+        D139029221: {name: Burnt Sienna, barcode: '5011386127040'}
+        D139029223: {name: Burnt Umber, barcode: '5011386127057'}
+        D139029247: {name: Raw Umber, barcode: '5011386127064'}
+        D139029361: {name: Phthalo Green, barcode: '5011386127002'}
+        D139029375: {name: Sap Green, barcode: '5011386127019'}
+        D139029412: {name: Process Magenta, barcode: '5011386126920'}
+        D139029433: {name: Purple, barcode: '5011386126937'}
+        D139029503: {name: Cadmium Red Hue, barcode: '5011386126890'}
+        D139029504: {name: Cadmium Red Deep Hue, barcode: '5011386126906'}
+        D139029513: {name: Crimson, barcode: '5011386126913'}
+        D139029578: {name: Peach Pink, barcode: '5011386127026'}
+        D139029619: {name: Cadmium Orange Hue, barcode: '5011386126883'}
+        D139029620: {name: Cadmium Yellow Hue, barcode: '5011386126876'}
+        D139029651: {name: Lemon Yellow, barcode: '5011386126869'}
+        D139029663: {name: Yellow Ochre, barcode: '5011386127033'}
+        D139029702: {name: Silver Imit, barcode: '5011386127118', metallic: true}
+        D139029708: {name: Pale Gold Imit, barcode: '5011386127125', metallic: true}
+        D139029065: {name: 'Payne''s Grey', barcode: '5011386127071'}
+        D139029036: {name: Mars Black, barcode: '5011386127088'}
+        D139029006: {name: Zinc Mixing White, barcode: '5011386127095'}
+        D139029009: {name: Titanium White, barcode: '5011386127101'}
+    - set: System3 Acrylic Ink
+      url: https://daler-rowney.com/product/system3-acrylic-ink/
+      volumeMl: 30
+      container: dropper
+      paints:
+        D161029100: {name: Fluorescent Blue}
+        D161029112: {name: Coeruleum Blue Hue}
+        D161029123: {name: Ultramarine}
+        D161029142: {name: Phthalo Blue}
+        D161029154: {name: Phthalo Turquoise}
+        D161029221: {name: Burnt Sienna}
+        D161029223: {name: Burnt Umber}
+        D161029349: {name: Fluorescent Green}
+        D161029361: {name: Phthalo Green}
+        D161029375: {name: Sap Green}
+        D161029433: {name: Purple}
+        D161029503: {name: Cadmium Red Hue}
+        D161029504: {name: Cadmium Red Deep Hue}
+        D161029513: {name: Crimson}
+        D161029538: {name: Fluorescent Pink}
+        D161029544: {name: Fluorescent Red}
+        D161029578: {name: Peach Pink}
+        D161029618: {name: Cadmium Yellow Deep Hue}
+        D161029619: {name: Cadmium Orange Hue}
+        D161029620: {name: Cadmium Yellow Hue}
+        D161029651: {name: Lemon Yellow}
+        D161029663: {name: Yellow Ochre}
+        D161029681: {name: Fluorescent Yellow}
+        D161029701: {name: Gold Imit, metallic: true}
+        D161029702: {name: Silver Imit, metallic: true}
+        D161029065: {name: 'Payne''s Grey'}
+        D161029036: {name: Mars Black}
+        D161029009: {name: Titanium White}
+    - set: Cryla
+      url: https://daler-rowney.com/product/cryla-artists-acrylic-paint/
+      volumeMl: 75
+      container: tube
+      paints:
+        D125075106: {name: Azure Blue}
+        D125075109: {name: Cobalt Blue}
+        D125075111: {name: Coeruleum}
+        D125075120: {name: Primary Cyan}
+        D125075121: {name: Manganese Blue Hue}
+        D125075123: {name: Ultramarine}
+        D125075126: {name: Ultramarine Blue Green}
+        D125075127: {name: Indigo Hue}
+        D125075134: {name: Prussian Blue Hue}
+        D125075139: {name: Phthalo Blue Red Shade}
+        D125075140: {name: Phthalo Blue Green Shade}
+        D125075153: {name: Cobalt Turquoise Hue}
+        D125075154: {name: Phthalo Turquoise}
+        D125075160: {name: Cobalt Chromite Blue Red Shade}
+        D125075161: {name: Cobalt Chromite Blue Green Shade}
+        D125075216: {name: Quinacridone Burnt Orange}
+        D125075221: {name: Burnt Sienna}
+        D125075223: {name: Burnt Umber}
+        D125075230: {name: Copper Imit, metallic: true}
+        D125075247: {name: Raw Umber}
+        D125075264: {name: Vandyke Brown Hue}
+        D125075308: {name: Bright Green}
+        D125075323: {name: Cobalt Chromite Green}
+        D125075352: {name: 'Hooker''s Green'}
+        D125075361: {name: Phthalo Green}
+        D125075367: {name: Chromium Oxide Green}
+        D125075368: {name: Pale Olive Green}
+        D125075371: {name: Rowney Emerald}
+        D125075375: {name: Sap Green}
+        D125075379: {name: Terre Verte Hue}
+        D125075388: {name: Yellow Green}
+        D125075406: {name: Cobalt Violet Hue}
+        D125075408: {name: Deep Violet}
+        D125075410: {name: Quinacridone Deep Purple}
+        D125075414: {name: Quinacridone Magenta}
+        D125075419: {name: Ultramarine Violet}
+        D125075421: {name: Primary Magenta}
+        D125075429: {name: Quinacridone Violet}
+        D125075430: {name: Permanent Violet}
+        D125075432: {name: Quinacridone Maroon}
+        D125075501: {name: Cadmium Red}
+        D125075502: {name: Cadmium Red Deep}
+        D125075507: {name: Cadmium Scarlet}
+        D125075508: {name: Carmine Hue}
+        D125075512: {name: Napthol Crimson}
+        D125075519: {name: Rich Transparent Red Oxide}
+        D125075522: {name: Perinone Orange}
+        D125075524: {name: Pyrrole Red}
+        D125075525: {name: Crimson Alizarin Hue}
+        D125075527: {name: Light Red Oxide}
+        D125075528: {name: Quinacridone Yellow Red}
+        D125075537: {name: Permanent Rose}
+        D125075578: {name: Peach Pink}
+        D125075583: {name: Venetian Red}
+        D125075585: {name: Pyrrole Scarlet}
+        D125075588: {name: Vermilion Hue}
+        D125075611: {name: Cadmium Yellow Pale}
+        D125075612: {name: Cadmium Yellow}
+        D125075613: {name: Cadmium Yellow Deep}
+        D125075615: {name: Cadmium Orange}
+        D125075629: {name: Bismuth Yellow}
+        D125075632: {name: Golden Yellow}
+        D125075635: {name: Naples Yellow Hue}
+        D125075637: {name: Nickel Titanium Yellow}
+        D125075641: {name: Golden Ochre}
+        D125075643: {name: Indian Yellow Hue}
+        D125075651: {name: Lemon Yellow}
+        D125075663: {name: Yellow Ochre}
+        D125075667: {name: Raw Sienna}
+        D125075671: {name: Permanent Yellow}
+        D125075675: {name: Primary Yellow}
+        D125075686: {name: Benzimidazolone Orange}
+        D125075702: {name: Silver Imit, metallic: true}
+        D125075703: {name: Pewter Imit, metallic: true}
+        D125075704: {name: Bronze Imit, metallic: true}
+        D125075707: {name: Rich Gold Imit, metallic: true}
+        D125075708: {name: Pale Gold Imit, metallic: true}
+        D125075716: {name: Metallic Black Imit, metallic: true}
+        D125075717: {name: Metallic White Imit, metallic: true}
+        D125075064: {name: Middle Grey}
+        D125075065: {name: 'Payne''s Grey'}
+        D125075034: {name: Ivory Black}
+        D125075035: {name: Carbon Black}
+        D125075036: {name: Mars Black}
+        D125075024: {name: Buff Titanium}
+        D125075009: {name: Titanium White}
+        D125075001: {name: Zinc White}
+    - set: Graduate Acrylic
+      url: https://daler-rowney.com/product/graduate-acrylic-paint/
+      volumeMl: 120
+      container: tube
+      paints:
+        D123120110: {name: Cobalt Blue Hue, barcode: '5011386062686'}
+        D123120123: {name: Ultramarine, barcode: '5011386020600'}
+        D123120127: {name: Indigo, barcode: '5011386062679'}
+        D123120130: {name: Coeruleum Blue Hue, barcode: '5011386020525'}
+        D123120143: {name: Phthalo Blue, barcode: '5011386020587'}
+        D123120154: {name: Phthalo Turquoise, barcode: '5011386062709'}
+        D123120159: {name: Primary Blue, barcode: '5011386062693'}
+        D123120201: {name: Burnt Sienna, barcode: '5011386020488'}
+        D123120225: {name: Burnt Umber, barcode: '5011386020495'}
+        D123120247: {name: Raw Umber, barcode: '5011386077628'}
+        D123120335: {name: Emerald, barcode: '5011386020549'}
+        D123120343: {name: 'Hooker''s Green', barcode: '5011386020556'}
+        D123120355: {name: Leaf Green, barcode: '5011386062716'}
+        D123120375: {name: Sap Green, barcode: '5011386062723'}
+        D123120386: {name: Phthalo Green, barcode: '5011386020594'}
+        D123120433: {name: Purple, barcode: '5011386077635'}
+        D123120450: {name: Violet, barcode: '5011386020624'}
+        D123120500: {name: Cadmium Red Hue, barcode: '5011386020501'}
+        D123120504: {name: Cadmium Red Deep Hue, barcode: '5011386077642'}
+        D123120537: {name: Permanent Rose, barcode: '5011386062662'}
+        D123120540: {name: Primary Red, barcode: '5011386062655'}
+        D123120542: {name: Crimson, barcode: '5011386020532'}
+        D123120573: {name: Peach Pink, barcode: '5011386062747'}
+        D123120583: {name: Venetian Red, barcode: '5011386062761'}
+        D123120588: {name: Vermilion Hue, barcode: '5011386020617'}
+        D123120603: {name: Primary Yellow, barcode: '5011386062624'}
+        D123120605: {name: Cadmium Yellow Hue, barcode: '5011386020518'}
+        D123120618: {name: Cadmium Yellow Deep Hue, barcode: '5011386062631'}
+        D123120619: {name: Cadmium Orange Hue, barcode: '5011386062648'}
+        D123120634: {name: Naples Yellow, barcode: '5011386062754'}
+        D123120651: {name: Lemon Yellow, barcode: '5011386020563'}
+        D123120690: {name: Yellow Ochre, barcode: '5011386020648'}
+        D123120701: {name: Gold Imit, barcode: '5011386020655', metallic: true}
+        D123120702: {name: Silver Imit, barcode: '5011386020662', metallic: true}
+        D123120718: {name: Metallic Blue, barcode: '5011386077581', metallic: true}
+        D123120719: {name: Metallic Green, barcode: '5011386077598', metallic: true}
+        D123120720: {name: Metallic Red, barcode: '5011386077567', metallic: true}
+        D123120721: {name: Metallic Brown, barcode: '5011386077604', metallic: true}
+        D123120722: {name: Metallic Pink, barcode: '5011386077574', metallic: true}
+        D123120723: {name: Metallic Yellow, barcode: '5011386077550', metallic: true}
+        D123120024: {name: Buff Titanium, barcode: '5011386062730'}
+        D123120032: {name: Pearl Black, barcode: '5011386062785', metallic: true}
+        D123120020: {name: Pearl White, barcode: '5011386062792', metallic: true}
+        D123120084: {name: Neutral Grey, barcode: '5011386062778'}
+        D123120065: {name: 'Payne''s Grey', barcode: '5011386020570'}
+        D123120026: {name: Black, barcode: '5011386020471'}
+        D123120006: {name: Mixing White, barcode: '5011386077611'}
+        D123120011: {name: Titanium White, barcode: '5011386020631'}
+    - set: Simply Acrylic
+      url: https://daler-rowney.com/product/simply-acrylic-paint/
+      volumeMl: 75
+      container: tube
+      paints:
+        D126075123: {name: Ultramarine}
+        D126075128: {name: Light Blue}
+        D126075142: {name: Dark Blue}
+        D126075205: {name: Brown}
+        D126075213: {name: Light Brown}
+        D126075220: {name: Peach Pink}
+        D126075247: {name: Raw Umber}
+        D126075348: {name: Light Green}
+        D126075349: {name: Neon Green}
+        D126075355: {name: Leaf Green}
+        D126075386: {name: Dark Green}
+        D126075391: {name: Medium Green}
+        D126075409: {name: Magenta}
+        D126075433: {name: Purple}
+        D126075450: {name: Violet}
+        D126075513: {name: Crimson}
+        D126075538: {name: Neon Pink}
+        D126075544: {name: Neon Red}
+        D126075547: {name: Brilliant Red}
+        D126075567: {name: Scarlet}
+        D126075598: {name: Glow in the Dark}
+        D126075618: {name: Deep Yellow}
+        D126075651: {name: Lemon Yellow}
+        D126075653: {name: Neon Orange}
+        D126075660: {name: Orange}
+        D126075663: {name: Yellow Ochre}
+        D126075675: {name: Primary Yellow}
+        D126075681: {name: Neon Yellow}
+        D126075684: {name: Medium Yellow}
+        D126075701: {name: Gold Imit, metallic: true}
+        D126075702: {name: Silver Imit, metallic: true}
+        D126075026: {name: Black}
+        D126075011: {name: White}
+        D126075020: {name: Cream}
+    # The site shows three to five colours of the next two without their number; it is the one of the same colour in the
+    # maker's other ranges, and artemiranda.com states it.
+    - set: System3 Screen Printing Acrylic
+      url: https://daler-rowney.com/product/system3-acrylic-screen-printing-ink/
+      volumeMl: 250
+      container: pot
+      paints:
+        D141250110: {name: Cobalt Blue Hue, barcode: '5011386124001'}
+        D141250112: {name: Coeruleum Blue Hue, barcode: '5011386124018'}
+        D141250120: {name: Process Cyan, barcode: '5011386123899'}
+        D141250123: {name: Ultramarine, barcode: '5011386123998'}
+        D141250221: {name: Burnt Sienna, barcode: '5011386124056'}
+        D141250223: {name: Burnt Umber, barcode: '5011386124063'}
+        D141250355: {name: Leaf Green, barcode: '5011386124025'}
+        D141250408: {name: Deep Violet, barcode: '5011386123981'}
+        D141250412: {name: Process Magenta, barcode: '5011386123905'}
+        D141250503: {name: Cadmium Red Hue, barcode: '5011386123967'}
+        D141250513: {name: Crimson, barcode: '5011386123974'}
+        D141250538: {name: Fluorescent Pink, barcode: '5011386124124'}
+        D141250544: {name: Fluorescent Red, barcode: '5011386124117'}
+        D141250578: {name: Peach Pink, barcode: '5011386124032'}
+        D141250618: {name: Cadmium Yellow Deep Hue, barcode: '5011386123943'}
+        D141250619: {name: Cadmium Orange Hue, barcode: '5011386123950'}
+        D141250620: {name: Cadmium Yellow Hue, barcode: '5011386123936'}
+        D141250663: {name: Yellow Ochre, barcode: '5011386124049'}
+        D141250675: {name: Process Yellow, barcode: '5011386123912'}
+        D141250681: {name: Fluorescent Yellow, barcode: '5011386124100'}
+        D141250702: {name: Silver Imit, barcode: '5011386124094', metallic: true}
+        D141250708: {name: Pale Gold Imit, barcode: '5011386124087', metallic: true}
+        D141250036: {name: Mars Black, barcode: '5011386124070'}
+        D141250009: {name: Titanium White, barcode: '5011386123929'}
+    - set: System3 Textile Screen Printing Acrylic
+      url: https://daler-rowney.com/product/system3-textile-acrylic-screen-printing-ink/
+      volumeMl: 250
+      container: pot
+      paints:
+        D142250120: {name: Process Cyan, barcode: '5011386123806'}
+        D142250123: {name: Ultramarine, barcode: '5011386123875'}
+        D142250223: {name: Burnt Umber, barcode: '5011386123844'}
+        D142250355: {name: Leaf Green, barcode: '5011386123837'}
+        D142250412: {name: Process Magenta, barcode: '5011386123790'}
+        D142250503: {name: Cadmium Red Hue, barcode: '5011386123820'}
+        D142250620: {name: Cadmium Yellow Hue, barcode: '5011386123813'}
+        D142250675: {name: Process Yellow, barcode: '5011386123783'}
+        D142250702: {name: Silver Imit, barcode: '5011386123868', metallic: true}
+        D142250708: {name: Pale Gold Imit, barcode: '5011386123851', metallic: true}
+        D142250009: {name: Titanium White, barcode: '5011386123882'}
+        D142250036: {name: Mars Black, barcode: '5011386123776'}
+    - set: Adigraf Block Printing Water Soluble
+      url: https://daler-rowney.com/product/adigraf-block-printing-water-soluble-ink/
+      volumeMl: 59
+      container: tube
+      paints:
+        D185059100: {name: Brilliant Blue}
+        D185059123: {name: Fluorescent Blue}
+        D185059135: {name: Prussian Blue}
+        D185059145: {name: Turquoise}
+        D185059221: {name: Burnt Sienna}
+        D185059247: {name: Raw Umber}
+        D185059309: {name: Brilliant Green}
+        D185059355: {name: Leaf Green}
+        D185059409: {name: Magenta}
+        D185059450: {name: Violet}
+        D185059513: {name: Crimson}
+        D185059538: {name: Fluorescent Pink}
+        D185059544: {name: Fluorescent Red}
+        D185059547: {name: Brilliant Red}
+        D185059607: {name: Brilliant Yellow}
+        D185059618: {name: Deep Yellow}
+        D185059660: {name: Orange}
+        D185059663: {name: Yellow Ochre}
+        D185059681: {name: Fluorescent Yellow}
+        D185059701: {name: Gold, metallic: true}
+        D185059702: {name: Silver, metallic: true}
+        D185059011: {name: White}
+        D185059065: {name: Grey}
+        D185059026: {name: Black}
+    # Their own chart lists them: Adigraf Block Printing Oil, page 142.
+    - set: Adigraf Block Printing Oil
+      volumeMl: 250
+      container: tin
+      paints:
+        D186252100: {name: Blue}
+        D186252547: {name: Brilliant Red}
+        D186252607: {name: Brilliant Yellow}
+        D186252011: {name: White}
+        D186252026: {name: Black}
+    - set: Calli Calligraphy Ink
+      url: https://daler-rowney.com/product/calli-calligraphy-ink/
+      volumeMl: 30
+      container: bottle
+      paints:
+        D604301073: {name: Scarlet}
+        D604301010: {name: Jet Black}
+        D604301031: {name: Green}
+        D604301013: {name: Burgundy}
+        D604301012: {name: Brown}
+        D604301011: {name: Blue}
+    # One colour each; the number stands in the name of the picture, and so do the barcodes of all that follow.
+    - set: Drawing Inks
+      container: bottle
+      paints:
+        D164029028: {name: Simply Black India Ink, barcode: '50807444', volumeMl: 30}
+        D144028028: {name: Kandahar Drawing Ink, barcode: '50630509', volumeMl: 28}
+        D137028003: {name: Luma Ink, barcode: '50864799', volumeMl: 28}
+        D137028004: {name: Pro Ink, barcode: '50864775', volumeMl: 28}
+    # The primers, varnishes and mediums of the site. The three digits in the middle of a number are the millilitres; where they are not, the size is left away.
+    - set: Acrylic Mediums and Primers
+      url: https://daler-rowney.com/product-category/mediums/
+      paints:
+        D127100012: {name: System3 White Gesso Primer, barcode: '5011385917789', volumeMl: 1000, container: pot, type: Primer}
+        D128250013: {name: System3 Black Gesso Primer, barcode: '5011386012155', volumeMl: 250, container: pot, type: Primer}
+        D129500012: {name: Simply White Gesso Primer, barcode: '5011386021904', volumeMl: 500, container: pot, type: Primer}
+        D122301006: {name: Graduate Gesso, barcode: '5011386072944', container: pot, type: Primer}
+        D128075007: {name: System3 Matt Soluble Varnish, barcode: '5011386012308', volumeMl: 75, container: bottle, type: Varnish}
+        D128075004: {name: System3 Gloss Soluble Varnish, barcode: '5011386012285', volumeMl: 75, container: bottle, type: Varnish}
+        D128250014: {name: System3 Matt Glaze Medium, barcode: '5011386012261', volumeMl: 250}
+        D128250019: {name: System3 Gloss Glaze Medium, barcode: '5011386012247', volumeMl: 250}
+        D128250017: {name: System3 Texture Paste, barcode: '5011386011998', volumeMl: 250}
+        D128075008: {name: System3 Flow Enhancer, barcode: '5011386012070', volumeMl: 75, container: bottle}
+        D128100001: {name: System3 Fluid Pouring Medium, barcode: '5011386129259', volumeMl: 1000, container: bottle}
+        D160018001: {name: System3 Silicone Oil, barcode: '5011386129235', container: bottle}
+        D126250002: {name: Simply Matt Medium, barcode: '5011386094939', volumeMl: 250, container: tube}
+        D126250004: {name: Simply Gloss Medium, barcode: '5011386094946', volumeMl: 250, container: tube}
+        D126250900: {name: Simply Mother of Pearl Medium, barcode: '5011386106519', volumeMl: 250, container: tube}
+        D126250901: {name: Simply Texture Medium, barcode: '5011386106410', volumeMl: 250, container: tube}
+        D126750101: {name: Simply Pouring Medium, barcode: '5011386126036', volumeMl: 750, container: bottle}
+        D160750001: {name: FW Acrylic Ink Pouring Medium, barcode: '5011386124537', volumeMl: 750, container: bottle}
+        D127250011: {name: System3 Screen Printing Medium, barcode: '5011386027746', volumeMl: 250, container: pot}
+        D128237022: {name: System3 Textile Screen Printing Medium, barcode: '5011385929355', volumeMl: 237, container: pot}
+        D128007020: {name: System3 Screen Drawing Fluid, barcode: '5011385929324', container: pot}
+        D127237021: {name: System3 Removable Screen Block, barcode: '5011386091174', volumeMl: 237, container: pot}
+        D127250033: {name: System3 Screen Printing Liquid Retarder, barcode: '5011386091211', volumeMl: 250, container: bottle}
+        D182250001: {name: Adigraf Block Printing Drier, barcode: '5011386126838', volumeMl: 250}
+        D182250002: {name: Adigraf Block Printing Oil Medium, barcode: '5011386126845', volumeMl: 250}
+        D182250003: {name: Adigraf Block Printing Acrylic Medium, barcode: '5011386126852', volumeMl: 250}
