@@ -1,0 +1,56 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+#
+# The American spray paint, since 1947. Only its cans for hobby, craft and home are here, with its pens and small bottles.
+# The site of the maker is the source (data/paints/lists/krylon.yaml).
+name: Krylon
+maker: krylon
+boxesOf: [krylon]
+madeFor: craft
+ranges:
+  COLORmaxx Paint + Primer: {type: Spray, container: spray}
+  COLORmaxx Metallic: {type: Spray, container: spray, finish: Metallic}
+  COLORmaxx Primer: {type: Spray, role: primer, container: spray}
+  COLORmaxx Acrylic Crystal Clear: {type: Spray, role: varnish, container: spray}
+  Fusion All-In-One: {type: Spray, container: spray}
+  Fusion All-In-One Metallic: {type: Spray, container: spray, finish: Metallic}
+  Fusion All-In-One Hammered: {type: Spray, container: spray, finish: Metallic}
+  Fusion All-In-One Textured: {type: Spray, container: spray}
+  Fusion All-In-One Clear: {type: Spray, role: varnish, container: spray}
+  Classic: {type: Spray, container: spray}
+  Harmony: {type: Spray, container: spray}
+  Short Cuts: {type: Spray, container: spray}
+  Short Cuts Brush-On Paint: {type: Standard, volumeMl: 30, container: jar}
+  Short Cuts Paint Pens: {type: Marker, volumeMl: 10, container: marker}
+  Leafing Pens: {type: Marker, volumeMl: 10, container: marker, finish: Metallic}
+  Décor Selects Paint + Primer: {type: Spray, container: spray}
+  Chalky Finish Paint: {type: Spray, container: spray}
+  Metallic: {type: Spray, container: spray, finish: Metallic}
+  Premium Metallic: {type: Spray, container: spray, finish: Metallic}
+  Premium Foil Metallic: {type: Spray, container: spray, finish: Metallic}
+  Shimmer Metallic: {type: Spray, container: spray, finish: Metallic}
+  Color Morph: {type: Spray, container: spray}
+  Glitter Blast: {type: Spray, container: spray}
+  Glitter Shimmer Spray: {type: Spray, container: spray}
+  Neon: {type: Spray, container: spray}
+  Glowz: {type: Spray, container: spray}
+  Marbelizing Spray: {type: Spray, container: spray}
+  Coarse Stone Textured Finish: {type: Spray, container: spray}
+  Stained Glass Paint: {type: Spray, container: spray}
+  Sea Glass Finish: {type: Spray, container: spray}
+  Frosted Glass Finish: {type: Spray, container: spray}
+  Looking Glass Paint: {type: Spray, container: spray}
+  Chalkboard Paint: {type: Spray, container: spray}
+  Dry Erase Paint: {type: Spray, container: spray}
+  Fluorescent Paint: {type: Spray, container: spray}
+  Camouflage Paint: {type: Spray, container: spray}
+  Metallic Paint: {type: Spray, container: spray, finish: Metallic}
+  Lacquer Spray: {type: Spray, container: spray}
+  Primers: {type: Spray, role: primer, container: spray}
+  Clear Coatings: {type: Spray, role: varnish, container: spray}
+names:
+- {range: Short Cuts, name: '^clear$', role: varnish}
+- {range: Décor Selects Paint + Primer, name: 'clear$', role: varnish}
+- {range: Lacquer Spray, name: '^clear$', role: varnish}
+- {range: Marbelizing Spray, name: '.', role: colour}
+harvest:
+  isOnlySource: true
