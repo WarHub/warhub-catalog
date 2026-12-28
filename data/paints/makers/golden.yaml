@@ -1,0 +1,36 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+#
+# The American maker of artists' acrylics, whose site states every item. Its paints, gels, mediums and varnishes are in
+# data/paints/lists/golden.yaml; its oils (Williamsburg) and watercolours (QoR) are brands of their own and not here.
+name: GOLDEN
+maker: golden-artist-colors
+boxesOf: [golden-artist-colors]
+madeFor: art
+ranges:
+  Heavy Body Acrylics: {type: Standard, volumeMl: 59, container: tube}
+  Fluid Acrylics: {type: Standard, volumeMl: 30, container: bottle}
+  # "For use with drawing tools, airbrush and spraying, and pen & ink". It took the place of the Airbrush Colors in 2013.
+  High Flow Acrylics: {type: Air, volumeMl: 30, container: bottle}
+  OPEN Slow-Drying Acrylics: {type: Standard, volumeMl: 59, container: tube}
+  SoFlat Matte Acrylics: {type: Standard, volumeMl: 59, container: jar, finish: Matte}
+  # Made to order for conservators, and thinned with spirits. The site states neither item nor size.
+  Mineral Spirit Acrylic Color: {type: Standard}
+  Matte Acrylics: {type: Standard, finish: Matte}
+  Matte Fluid Acrylics: {type: Standard, finish: Matte, container: bottle}
+  # Gels to mix with colour. The pastes among them, and the gels with grains in them, give a texture.
+  Gel & Paste Mediums: {type: Technical, role: medium, volumeMl: 237, container: jar}
+  Gesso & Grounds: {type: Primer, role: primer, volumeMl: 237, container: jar}
+  Fluid Mediums: {type: Technical, role: medium, volumeMl: 237, container: bottle}
+  Additives: {type: Technical, role: medium, volumeMl: 118, container: bottle}
+  Varnishes & Top Coats: {type: Varnish, role: varnish, container: bottle}
+  # What it sells to those who make or restore something themselves.
+  Custom Products: {type: Technical, role: medium, volumeMl: 237, container: bottle}
+names:
+- {role: texture, range: Gel & Paste Mediums, name: '\bpaste\b|\bpumice\b|\bglass bead\b|\bgranular\b'}
+- {role: medium, range: Gel & Paste Mediums, name: '\bgel\b'}
+- {role: medium, type: Technical, range: Varnishes & Top Coats, name: '^MSA Solvent$'}
+- {role: medium, range: Custom Products, name: '^Silkscreen Fabric Gel$'}
+- {role: varnish, range: Custom Products, name: '^Porcelain Restoration Glaze\b'}
+- {role: primer, range: Gesso & Grounds, name: '\b(ground|gesso)\b'}
+harvest:
+  isOnlySource: true

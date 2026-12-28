@@ -3377,3 +3377,7 @@ angelus:
       urlPrefix: https://angelusbrand.com/cdn/shop/files/ab-sw-
       regions: [{ x0: 0.25, y0: 0.25, x1: 0.75, y1: 0.75 }]
       rejectBackdrop: false
+golden:
+  # Numbers of the maker's own site and of its booklet, as data/paints/lists/golden.yaml says.
+  charts:
+    - { id: colour-list, type: stated, source: golden-site }
