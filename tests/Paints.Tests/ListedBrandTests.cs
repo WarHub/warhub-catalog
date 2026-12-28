@@ -546,6 +546,21 @@ public class ListedBrandTests
     }
 
     [Fact]
+    public void A_chart_that_people_trust_counts_before_the_list_for_a_paint_that_covers()
+    {
+        const string Rest = "method: pdf-chart, source: s, confidence: high";
+        var small = new Small
+        {
+            Maker = "chartsBeforeList: [own, gone]", Upstream = ["Red|A1|Base|#FF0000", "Blue|A2|Base|#0000FF", "Red Wash|A3|Base|#880000", "Gold|A4|Base|#CCAA00", "Pink|A5|Base|#FF00FF"],
+            Overrides = "{acme: {Pink|Base: {hex: '#FF11FF'}}}",
+            Swatches = $"{{Red|Base|A1: {{hex: '#EE0000', chart: own, {Rest}}}, Blue|Base|A2: {{hex: '#0000EE', chart: other, {Rest}}}, Red Wash|Base|A3: {{hex: '#770000', chart: own, {Rest}}}, Gold|Base|A4: {{hex: '#BB9900', chart: own, {Rest}}}, Pink|Base|A5: {{hex: '#EE00EE', chart: own, {Rest}}}}}",
+        };
+        Assert.Equal(("#EE0000", HexBasis.Chart), (small["acme/red"].Details.Hex, small["acme/red"].Details.HexBasis));
+        Assert.Equal(["#0000FF", "#880000", "#CCAA00", "#FF11FF"], (string[])[.. new[] { "acme/blue", "acme/red-wash", "acme/gold", "acme/pink" }.Select(id => small[id].Details.Hex)]);
+        Assert.Equal(["data/paints/makers/acme.yaml: chartsBeforeList: no colour was read off the chart 'gone'"], small.Notices);
+    }
+
+    [Fact]
     public void A_row_that_cannot_be_read_is_told_and_its_paint_stays()
     {
         string[] unreadable = ["|Blue|A2|Base|1|2||", "|Green|A3|Base|1|2|3|`#00FF0`|", "|Grey|A4|Base|1|2|x|`#888888`|"];

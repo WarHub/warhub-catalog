@@ -70,7 +70,8 @@ Commands write these. Do not edit them:
 - `hexBasis` says how a colour was read: `chart`, `gw-tile` and `svg-fill` (Games Workshop's pictures), or
   `override` when a person set it. `shop` and `community` mark a colour that only a shop or a hobbyist states: it
   fills an empty one, never of a metallic or see-through paint, and any colour of the maker takes its place. It is
-  absent for a colour that a list states.
+  absent for a colour that a list states. The list counts before a chart, but for the charts
+  that `chartsBeforeList` in the maker's file names.
 - `statedBy` marks a paint that neither its maker nor the upstream list names: `maker-print` (the maker's print in
   other hands, such as an importer's list), `shop` (a shop that states the maker's code or barcode, or two shops that
   agree on name and range) or `community` (two hobby lists that agree on code and name). It goes when the maker names it.
