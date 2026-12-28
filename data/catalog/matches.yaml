@@ -29,8 +29,7 @@ joins:
   # One page of the maker's shop that the old import and today's reader have under two titles, and without a
   # number. The old id does not move when the title changes again (2026-12-25).
   'mfr-cmon:a-song-of-ice-fire-tactics-cmon-play': cmon/a-song-of-ice-fire-tactics-cmon-play
-  'mfr-cmon:frozen-shore-bear-riders': cmon/free-folk-frozen-shore-bear-riders
-  'legacy-catalog:cmon/asoiaf/stark/stark-sworn-swords': cmon/CMN0056
+  'mfr-cmon:frozen-shore-bear-riders': cmon/CMNSIF414
   'mfr-wyrd-store:outcast-t-shirt': wyrd-games/outcast-t-shirt
   'mfr-wyrd-store:red-guild-t-shirt': wyrd-games/guild-t-shirt
   'mfr-wyrd-store:tos-abyssinia-t-shirt': wyrd-games/tos-abyssinia-t-shirt
@@ -132,11 +131,11 @@ joins:
   'legacy-catalog:cmon/asoiaf/stark/stark-tully-sworn-shields': cmon/CMNSIF105
   'mfr-cmon:tully-sworn-shields': cmon/CMNSIF105
   'mfr-cmon:karstark-spearmen': cmon/CMNSIF114
-  'legacy-catalog:cmon/asoiaf/lannister/lannister-crossbowmen': cmon/CMNSIF1206
-  'mfr-cmon:lannister-crossbowmen': cmon/CMNSIF1206
-  'legacy-catalog:cmon/asoiaf/neutral/neutral-stormcrow-archers': cmon/CMNSIF1512
-  'mfr-cmon:stormcrow-archers': cmon/CMNSIF1512
-  'mfr-cmon:martell-heroes-box-1': cmon/CMNSIF1709
+  'legacy-catalog:cmon/asoiaf/lannister/lannister-crossbowmen': cmon/CMNSIF206
+  'mfr-cmon:lannister-crossbowmen': cmon/CMNSIF206
+  'legacy-catalog:cmon/asoiaf/neutral/neutral-stormcrow-archers': cmon/CMNSIF512
+  'mfr-cmon:stormcrow-archers': cmon/CMNSIF512
+  'mfr-cmon:martell-heroes-box-1': cmon/CMNSIF709
   'mfr-cmon:lannister-guardsmen': cmon/CMNSIF201
   'mfr-cmon:lannister-halberdiers': cmon/CMNSIF202
   'mfr-cmon:pyromancers': cmon/CMNSIF204
@@ -231,6 +230,68 @@ joins:
   'mfr-cmon:trudvang-legends-wildland': cmon/CMNTRD003
   'mfr-cmon:trudvang-legends-darkwoods': cmon/CMNTRD004
   'mfr-cmon:teen-titans-go-mayhem': cmon/CMNTTG001
+  # The same boxes in CMON Play's list, which has a number for each and leaves the army out of the name. A
+  # second barcode is another printing: ten boxes have two under one number, such as SIF211 and SIF511. Each
+  # army has one box of attachments, and Bolton one of heroes (2026-12-28).
+  'legacy-catalog:cmon/asoiaf/stark/stark-sworn-swords': cmon/CMNSIF101
+  'mfr-cmon:stark-sworn-swords': cmon/CMNSIF101
+  'legacy-catalog:cmon/asoiaf/stark/stark-crannogman-trackers': cmon/CMNSIF107
+  'mfr-cmon:crannogman-trackers': cmon/CMNSIF107
+  'legacy-catalog:cmon/asoiaf/stark/stark-tully-cavaliers': cmon/CMNSIF108
+  'mfr-cmon:tully-cavaliers': cmon/CMNSIF108
+  'legacy-catalog:cmon/asoiaf/stark/stark-mormont-she-bears': cmon/CMNSIF111
+  'mfr-cmon:mormont-she-bears': cmon/CMNSIF111
+  'legacy-catalog:cmon/asoiaf/lannister/lannister-the-mountains-men': cmon/CMNSIF203
+  'mfr-cmon:the-mountains-men': cmon/CMNSIF203
+  'legacy-catalog:cmon/asoiaf/lannister/lannister-knights-of-casterly-rock': cmon/CMNSIF205
+  'mfr-cmon:knights-of-casterly-rock': cmon/CMNSIF205
+  'legacy-catalog:cmon/asoiaf/lannister/lannister-the-warriors-sons': cmon/CMNSIF207
+  'mfr-cmon:the-warriors-sons': cmon/CMNSIF207
+  'legacy-catalog:cmon/asoiaf/lannister/lannister-casterly-rock-honor-guards': cmon/CMNSIF213
+  'mfr-cmon:casterly-rock-honor-guards': cmon/CMNSIF213
+  'mfr-cmon:ranger-trackers': cmon/CMNSIF302
+  'mfr-cmon:veterans-of-the-watch': cmon/CMNSIF303
+  'mfr-cmon:builder-scorpion-crew': cmon/CMNSIF306
+  'mfr-cmon:builder-stone-thrower': cmon/CMNSIF307
+  'mfr-cmon:conscripts': cmon/CMNSIF308
+  'mfr-cmon:shadow-tower-spearmen': cmon/CMNSIF313
+  'mfr-cmon:nights-watch-attachments-1': cmon/CMNSIF316
+  'legacy-catalog:cmon/asoiaf/free-folk/free-folk-harmas-vanguard': cmon/CMNSIF419
+  'mfr-cmon:free-folk-harmas-vanguard': cmon/CMNSIF419
+  'legacy-catalog:cmon/asoiaf/bolton/bolton-heroes-1': cmon/CMNSIF506
+  'mfr-cmon:bolton-heroes-1': cmon/CMNSIF506
+  'legacy-catalog:cmon/asoiaf/neutral/neutral-hedge-knights': cmon/CMNSIF507
+  'mfr-cmon:hedge-knights': cmon/CMNSIF507
+  'legacy-catalog:cmon/asoiaf/neutral/neutral-bloody-mummer-skirmishers': cmon/CMNSIF508
+  'mfr-cmon:bloody-mummer-skirmishers': cmon/CMNSIF508
+  'legacy-catalog:cmon/asoiaf/neutral/neutral-golden-company-swordsmen': cmon/CMNSIF516
+  'mfr-cmon:golden-company-swordsmen': cmon/CMNSIF516
+  'legacy-catalog:cmon/asoiaf/neutral/neutral-golden-company-war-elephants': cmon/CMNSIF518
+  'mfr-cmon:golden-company-war-elephants': cmon/CMNSIF518
+  'legacy-catalog:cmon/asoiaf/targaryen/targaryen-unsullied-pikemen': cmon/CMNSIF606
+  'mfr-cmon:unsullied-pikemen': cmon/CMNSIF606
+  'legacy-catalog:cmon/asoiaf/targaryen/targaryen-mother-of-dragons': cmon/CMNSIF608
+  'mfr-cmon:mother-of-dragons': cmon/CMNSIF608
+  'legacy-catalog:cmon/asoiaf/martell/martell-sunspear-royal-guard': cmon/CMNSIF704
+  'mfr-cmon:sunspear-royal-guard': cmon/CMNSIF704
+  'legacy-catalog:cmon/asoiaf/baratheon/baratheon-champions-of-the-stag': cmon/CMNSIF804
+  'mfr-cmon:champions-of-the-stag': cmon/CMNSIF804
+  'legacy-catalog:cmon/asoiaf/baratheon/baratheon-rose-knights': cmon/CMNSIF811
+  'mfr-cmon:rose-knights': cmon/CMNSIF811
+  'legacy-catalog:cmon/asoiaf/baratheon/baratheon-riders-of-highgarden': cmon/CMNSIF813
+  'mfr-cmon:riders-of-highgarden': cmon/CMNSIF813
+  'legacy-catalog:cmon/asoiaf/baratheon/baratheon-attachments-1': cmon/CMNSIF816
+  'mfr-cmon:baratheon-attachments-1': cmon/CMNSIF816
+  'legacy-catalog:cmon/asoiaf/baratheon/baratheon-crownland-scouts': cmon/CMNSIF818
+  'mfr-cmon:baratheon-crownland-scouts': cmon/CMNSIF818
+  'legacy-catalog:cmon/asoiaf/greyjoy/greyjoy-ironmakers': cmon/CMNSIF903
+  'mfr-cmon:ironmakers': cmon/CMNSIF903
+  'legacy-catalog:cmon/asoiaf/greyjoy/greyjoy-silenced-men': cmon/CMNSIF908
+  'mfr-cmon:silenced-men': cmon/CMNSIF908
+  # CMON's page of a box that Asmodee lists for shops, by the title and line (2026-12-28).
+  'mfr-cmon:cyberpunk-2077-gangs-of-night-city-families-and-outcasts-expansion': cmon/CMNCPG002
+  'mfr-cmon:enter-the-spider-verse': cmon/CMNMUN003
+  'mfr-cmon:blue-team': cmon/CMNMUN012
   # The two markers that complete the Super Secret set, in the old shop and in the one that sells them now
   # (2026-12-25).
   'arc-secret-weapon:/index.php?products_id=751': secret-weapon-miniatures/objective-markers-super-secret-40mm-5-and-6
@@ -530,6 +591,12 @@ reassignManufacturer:
 # item's own manufacturer gives it another barcode, or the number is another product's, by its
 # prefix or by its place among the maker's numbers. That two sources disagree is not enough.
 rejectEans:
+  # CMON Play gives Sworn Swords the barcode of Outriders, whose number is SIF102 in its list and at Game Nerdz.
+  # Entoyment has the one before it, 889696005564, for Sworn Swords (2026-12-28).
+  'mfr-cmon-play:sif-stark-sworn-swords': ['889696005571']
+  # Asmodee's twelve digits for the X-Men dice are CMON's 889696 with zeros in front and the end cut off
+  # (2026-12-28).
+  'ret-asmodee:marvel-multiverse-rpg-x-men-dice-set': ['008896960187']
   # Elrik's Hobbies gives two paints one barcode five times. Secret Weapon's barcodes count up with the paint's
   # number, one by one (A036 ...49537, A038 ...49539; A049 ...49550, A051 ...49552), so each belongs to the
   # other paint of its pair, and these five are without one (2026-12-25).
@@ -3351,7 +3418,7 @@ preferEans:
   # Four A Song of Ice & Fire boxes with a barcode per printing: shops list both under one number. The first is
   # the one CMON's distributor in Canada lists (shop.asmodee.ca/en/sif105, sif206, sif405, sif604, 2026-12-25).
   cmon/CMNSIF105: '0889696008039'
-  cmon/CMNSIF1206: '0889696008121'
+  cmon/CMNSIF206: '0889696008121'
   cmon/CMNSIF405: '0889696016676'
   cmon/CMNSIF604: '0889696013262'
   # --- WHAT THE MAKER PRINTS NOW (2026-12-23) ---------------------------------------------------
@@ -3546,6 +3613,13 @@ rejectCodes:
 # Osprey's titles: the code is the ISBN, and shops order a title by North Star's number for it, `BP` and four
 #   digits. Each pair is one title by its name, and by its barcode where a shop states both.
 codeAliases:
+  # A 1 before the number is a later printing of the same box. Asmodee's Canadian shop has Crossbowmen's barcode
+  # under SIF206, Martell's heroes have one barcode under both, and Archers' is the one after the second barcode
+  # of SIF511. CMN0056 is Radaddel's tag for Sworn Swords (2026-12-28).
+  cmon/CMN0056: cmon/CMNSIF101
+  cmon/CMNSIF1206: cmon/CMNSIF206
+  cmon/CMNSIF1512: cmon/CMNSIF512
+  cmon/CMNSIF1709: cmon/CMNSIF709
   # North Star's number of a Modiphius book and Modiphius's own, by the title (2026-12-25).
   modiphius/BP1785: modiphius/MUH052345
   modiphius/BP1865: modiphius/MUH095V001

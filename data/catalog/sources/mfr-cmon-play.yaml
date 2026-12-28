@@ -9,7 +9,9 @@ scope:
   manufacturer: CMON
   currency: usd
 titleAdds: ['^SIF: ']
-schedule: {group: B}
+# It leaves the army out of the name where www.cmon.com says it: `Ranger Trackers` for `Night's Watch: Ranger Trackers`.
+staleFields: [name]
+schedule: {group: B, budget: 300}
 politeness:
   rps: 0.5
 contract:

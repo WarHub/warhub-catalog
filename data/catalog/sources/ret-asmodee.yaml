@@ -8,7 +8,9 @@ scope:
   vendors: [CMON Global Limited]
   manufacturer: CMON
   currency: usd
-schedule: {group: B}
+# It shortens names that Game Nerdz gives in full, such as `Zombicide: White Death TMNT Time Crash`.
+staleFields: [name]
+schedule: {group: B, budget: 300}
 politeness:
   rps: 0.5
 contract:
