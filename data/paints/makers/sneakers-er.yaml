@@ -1,0 +1,18 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+#
+# The shop calls the paint "light matt". Of the additives, the softener makes it a fabric paint, the hardener holds it on
+# hard surfaces, and the deglazer takes the old finish off before painting.
+name: Sneakers ER
+maker: sneakers-er
+madeFor: leather
+ranges:
+  Premium Sneaker Painter: {type: Standard, volumeMl: 30, container: bottle, finish: Matte}
+  Custom Paint Marker Pen: {type: Marker, container: marker}
+  Midsole Marker Pen: {type: Marker, container: marker}
+  Sneaker Painter Finishers and Additives: {type: Technical, container: bottle}
+names:
+- {range: Sneaker Painter Finishers and Additives, name: '^Finisher', type: Varnish, role: varnish}
+- {range: Sneaker Painter Finishers and Additives, name: '^(Softener|Hardener|Thinner)', role: medium}
+- {range: Sneaker Painter Finishers and Additives, name: '^Deglazer', role: cleaner}
+harvest:
+  isOnlySource: true
