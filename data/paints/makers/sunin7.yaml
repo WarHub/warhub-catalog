@@ -3,6 +3,11 @@ name: Sunin7
 maker: sunin7
 ranges:
   Basic Color: {type: Standard, container: jar}
+  EX Basic Color: {type: Standard, container: jar}
+  EX Metal Color: {type: Metallic, container: jar}
+  Metal Color: {type: Metallic, container: jar}
+  Super Metal Color: {type: Metallic, container: jar}
+  Highlight Series: {type: Metallic, container: jar}
   Gundam Model Color: {type: Standard, container: jar}
   Military: {type: Standard}
   Special: {type: Standard}
@@ -11,13 +16,22 @@ ranges:
   Pearl: {type: Metallic}
   Luminous: {type: Standard}
   SP: {type: Standard}
+  Protect Coating: {type: Varnish, role: varnish}
+  Surface Color: {type: Primer, role: primer}
+  # To be run into the lines of a model.
+  Panel Line Accent Color: {type: Wash}
   Waterbased Spray: {type: Standard}
-  Waterbased Brush: {type: Technical, role: medium, container: dropper}
+  Waterbased Clear: {type: Transparent}
+  Waterbased Brush: {type: Standard, container: dropper}
+  Super Metal Brush: {type: Metallic, container: dropper}
+  Pure Color: {type: Standard, container: dropper}
+  Science Fiction Color: {type: Standard, container: dropper}
   Thinners: {type: Technical, role: medium}
 names:
-- {role: varnish, type: Varnish, code: '^(W?00[78]|030|W018)$'}
-- {role: medium, type: Technical, code: '^W?006$'}
+- {role: varnish, type: Varnish, code: '^(W?00[78]|030|W018|EX0[34]|J-182)$'}
+- {role: medium, type: Technical, code: '^(W?006|X189)$'}
 - {role: cleaner, type: Technical, code: '^(TH-04s|WT-031)$'}
 - {role: medium, type: Technical, code: '^WT-'}
+- {type: Wash, code: '^TWB001$'}
 harvest:
   isOnlySource: true

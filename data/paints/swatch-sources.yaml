@@ -2093,6 +2093,8 @@ sunin7:
       skipCells: [5, 6, 7, 17]
       # The code is printed in the upper left corner of the patch.
       sample: { x0: 0.6, y0: 0.33, x1: 0.82, y1: 0.5 }
+    # The flat chips on the later charts, measured in the middle: data/paints/lists/sunin7.yaml.
+    - {id: colour-list, type: stated, source: sunin7-lists}
 darkstar:
   rps: 0.4
   charts:
