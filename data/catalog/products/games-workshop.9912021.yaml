@@ -1379,11 +1379,13 @@ products:
     availability: in_stock
     firstSeen: '2026-07-13'
     priceGbp: 77.34
+    priceCad: 148.75
     url: https://www.goblingaming.co.uk/products/vanguard-lumineth-realm-lords
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/https___trade.games-workshop.com_assets_2024_06_TR-99120210062-70-11-SpearheadLuminethRealmLords.jpg?v=1718008306
     evidence:
       - mfr-gw-trade:99120210062
       - ret-goblingaming:vanguard-lumineth-realm-lords
+      - ret-tistaminis:vanguard-lumineth-realm-lords
   - id: games-workshop/99120210063
     name: 'Regiments of Renown: Sigil Convocation'
     manufacturer: games-workshop
@@ -3743,7 +3745,6 @@ products:
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 25.0
-    priceEur: 43.5
     url: https://www.warhammer.com/en-GB/shop/Ogor-Mawtribes-Tyrant-2020
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120213022_OMTyrant01.jpg
     description: |-
@@ -3757,7 +3758,6 @@ products:
       - mfr-gw-algolia:prod4380141-99120213022
       - mfr-gw-trade:99120213022
       - ret-goblingaming:ogor-mawtribes-tyrant
-      - ret-radaddel:ogor-mawtribes-tyrant
   - id: games-workshop/99120213023
     name: Ogre Mawtribes Meatgrinder Warglutt
     manufacturer: games-workshop
@@ -4285,8 +4285,9 @@ products:
     categoryBasis: mapped
     status: current
     availability: in_stock
-    firstSeen: '2026-08-22'
+    firstSeen: '2026-08-21'
     priceGbp: 49.5
+    priceEur: 64.0
     priceCad: 83.3
     url: https://www.warhammer.com/en-GB/shop/ogor-mawtribes-maulbeast-raiders-2026
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120213042_OgorMawtribesMaulbeastCavalry01.jpg
@@ -4297,6 +4298,7 @@ products:
       - ret-gamenerdz:/warhammer-age-of-sigmar-ogor-mawtribes-maulbeast-raiders-cavalry
       - ret-gamenerdz:/warhammer-age-of-sigmar-ogor-mawtribes-maulbeast-raiders-cavalry-preorder
       - ret-goblingaming:ogor-mawtribes-maulbeast-raiders
+      - ret-radaddel:ogor-mawtribes-maulbeast-raiders-maulbeast-cavalry
       - ret-tistaminis:ogor-mawtribes-maulbeast-raiders-pre-order
   - id: games-workshop/99120213043
     name: Morga the Mighty – Overtyrant
@@ -4331,39 +4333,6 @@ products:
       - ret-goblingaming:ogor-mawtribes-morga-the-mighty
       - ret-radaddel:ogor-mawtribes-morga-the-mighty
       - ret-tistaminis:ogor-mawtribes-morga-the-mighty-pre-order
-  - id: games-workshop/99120213044
-    name: Cleavers
-    manufacturer: games-workshop
-    productCode: '99120213044'
-    sku: '99120213044'
-    ean: '5011921266906'
-    eanConfidence: confirmed
-    gameSystems:
-      - age-of-sigmar
-    faction: ogor-mawtribes
-    gameSystemsBasis: stated
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
-    category: miniatures
-    categoryBasis: mapped
-    status: current
-    availability: out_of_stock
-    firstSeen: '2026-08-21'
-    priceGbp: 37.5
-    priceEur: 42.0
-    priceCad: 63.75
-    url: https://www.warhammer.com/en-GB/shop/ogor-mawtribes-cleavers-2026
-    imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120213044_OgorMawtribesCleavers01.jpg
-    evidence:
-      - mfr-gw-algolia:P-257266-99120213044
-      - mfr-gw-algolia:P-257267-99120213044
-      - mfr-gw-trade:99120213044
-      - ret-gamenerdz:/warhammer-age-of-sigmar-ogor-mawtribes-cleavers-gutseers
-      - ret-gamenerdz:/warhammer-age-of-sigmar-ogor-mawtribes-cleavers-gutseers-preorder
-      - ret-goblingaming:ogor-mawtribes-cleavers
-      - ret-radaddel:ogor-mawtribes-butcher
-      - ret-tistaminis:ogor-mawtribes-cleavers-pre-order
   - id: games-workshop/99120213045
     name: Hunters with Sabrefangs
     manufacturer: games-workshop
@@ -4434,7 +4403,9 @@ products:
     productCode: '99120213047'
     sku: '99120213047'
     ean: '5011921267149'
-    eanConfidence: confirmed
+    eanConfidence: conflicted
+    additionalEans:
+      - '5011921266906'
     gameSystems:
       - age-of-sigmar
     faction: ogor-mawtribes
@@ -4446,18 +4417,28 @@ products:
     categoryBasis: mapped
     status: current
     availability: out_of_stock
-    firstSeen: '2026-08-22'
+    firstSeen: '2026-08-21'
     priceGbp: 32.5
+    priceEur: 42.0
     priceCad: 54.4
     url: https://www.warhammer.com/en-GB/shop/ogor-mawtribes-butcher-2026
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120213047_OgorMawtribesButcher01.jpg
     evidence:
       - mfr-gw-algolia:P-257200-99120213047
+      - mfr-gw-algolia:P-257266-99120213044
+      - mfr-gw-algolia:P-257267-99120213044
+      - mfr-gw-trade:99120213044
       - mfr-gw-trade:99120213047
       - ret-gamenerdz:/warhammer-age-of-sigmar-ogor-mawtribes-butcher
       - ret-gamenerdz:/warhammer-age-of-sigmar-ogor-mawtribes-butcher-preorder
+      - ret-gamenerdz:/warhammer-age-of-sigmar-ogor-mawtribes-cleavers-gutseers
+      - ret-gamenerdz:/warhammer-age-of-sigmar-ogor-mawtribes-cleavers-gutseers-preorder
       - ret-goblingaming:ogor-mawtribes-butcher
+      - ret-goblingaming:ogor-mawtribes-cleavers
+      - ret-radaddel:ogor-mawtribes-butcher
+      - ret-radaddel:ogor-mawtribes-cleavers-gutseers
       - ret-tistaminis:ogor-mawtribes-butcher-pre-order
+      - ret-tistaminis:ogor-mawtribes-cleavers-pre-order
   - id: games-workshop/99120213048
     name: Redd the Maw – High Slaughtermaster
     manufacturer: games-workshop

@@ -5567,12 +5567,14 @@ products:
     availability: in_stock
     firstSeen: '2026-07-13'
     priceGbp: 20.5
+    priceEur: 25.0
     url: https://www.warhammer.com/en-GB/shop/Rotbringers-Gutrot-Spume
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99070201008_GutrotSprume01.jpg
     evidence:
       - mfr-gw-algolia:prod2940184-99120201240
       - mfr-gw-trade:99120201240
       - ret-goblingaming:rotbringers-gutrot-spume
+      - ret-radaddel:nurgle-rotbringers-gutrot-spume
   - id: games-workshop/99120201246
     name: Blood Warriors
     manufacturer: games-workshop
@@ -15417,22 +15419,18 @@ products:
     gameSystems:
       - age-of-sigmar
     faction: nighthaunt
-    gameSystemsBasis: mapped
+    gameSystemsBasis: code
     settings:
       - age-of-sigmar
     settingsBasis: derived
     category: miniatures
     categoryBasis: code
     status: discontinued
-    availability: in_stock
     firstSeen: '2026-07-13'
-    priceEur: 47.5
     url: https://www.radaddel.de/nighthaunt-reikenor-the-grimhailer
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/118566-nighthaunt-reikenor-the-grimhailer-99120207233-1.webp?v=1781193069
     evidence:
       - mfr-gw-trade:99120207119
       - ret-radaddel:/nighthaunt-reikenor-the-grimhailer
-      - ret-radaddel:nighthaunt-reikenor-the-grimhailer
   - id: games-workshop/99120207120
     name: 'Nighthaunt: Chainrasps'
     manufacturer: games-workshop
@@ -18581,6 +18579,7 @@ products:
     availability: out_of_stock
     firstSeen: '2026-07-07'
     priceGbp: 30.0
+    priceEur: 47.5
     url: https://www.warhammer.com/en-GB/shop/Etb-Nighthaunt-Reikenor-The-Grimhailer-2018
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120207119_ReikenorGrimhailerLead.jpg
     description: |-
@@ -18595,6 +18594,7 @@ products:
       - mfr-gw-trade:99120207233
       - ret-gamenerdz:/warhammer-age-of-sigmar-nighthaunt-reikenor-the-grimhailer
       - ret-goblingaming:etb-reikenor-the-grimhailer
+      - ret-radaddel:nighthaunt-reikenor-the-grimhailer
   - id: games-workshop/99120207234
     name: Deadwalker Zombies
     manufacturer: games-workshop
