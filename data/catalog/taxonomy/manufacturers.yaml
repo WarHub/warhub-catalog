@@ -1404,3 +1404,9 @@ manufacturers:
     # Holbein Art Materials, Osaka: artists' colours. Barcodes begin with 4900669, then the item number.
     codePattern: '(A[CFIMU]?|D|EP|H[MT]|M|WM)\d{3}'
     vendorNames: [Holbein, Holbein Art Materials]
+
+  - slug: avante-art
+    name: Avante Art
+    # The own brand of the shop Scale 75 USA: paints, pigments, brushes and figures.
+    codePattern: 'A(?:F?C\d{2}(?:SS)?|VAPG\d{2})'
+    vendorNames: [Avante Art, Avante-Art]
