@@ -1,0 +1,24 @@
+# Craft Smart, the craft paints of the American shop chain Michaels, that Plaid Enterprises packed. Plaid's safety data sheets, and
+# what shops say, are read by hand: ../lists/craft-smart.yaml.
+name: Craft Smart
+maker: plaid
+madeFor: craft
+ranges:
+  # Michaels sells it as satin.
+  Acrylic Paint: {type: Standard, volumeMl: 59, container: bottle, finish: Satin}
+  # Michaels sells it in 2 oz.
+  Multi-Surface Premium Satin: {type: Standard, volumeMl: 59, container: bottle, finish: Satin}
+  Multi-Surface Premium Metallic: {type: Metallic, container: bottle}
+  # Glitter in a clear medium.
+  Multi-Surface Premium Glitter: {type: Technical, typeIsFixed: true, container: bottle}
+  Premium Chalk Paint: {type: Standard, finish: Matte}
+  Premium Chalkboard Paint: {type: Standard, finish: Matte}
+  Premium Gilding: {type: Metallic}
+  Multi-Surface Gel Stain: {type: Dye}
+  Premium Wax: {type: Wax}
+  Varnishes: {type: Varnish, role: varnish, finish: Matte}
+names:
+- {type: Metallic, range: Acrylic Paint, name: '^(Bright )?Gold$|^Silver$'}
+- {type: Metallic, range: Premium Chalk Paint, name: '^Metallic '}
+- {role: varnish, range: Premium Wax, name: '^Clear$'}
+harvest: {isOnlySource: true}
