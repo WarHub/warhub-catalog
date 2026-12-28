@@ -1,0 +1,35 @@
+id: mfr-heller
+kind: manufacturer
+makes: [heller]
+# Feeds the PAINT catalog: `warhub paints` reads these rows. Without this line `warhub products` would
+# publish every paint a second time, as a product.
+catalog: paints
+strategy: shopify-paints
+baseUrl: https://heller.fr
+scope:
+  currency: eur
+  pathPrefix: /en
+  # The shelf has the paints of Humbrol and Revell too.
+  collections: [farben]
+  vendors: [Heller]
+  includeTitles: '^Acrylic Colour '
+  # "Acrylic Paint 011 Silver Metallic"
+  contents: names
+  contentsCode: '(?<=^Acrylic Paint [0-9]{3} ).+'
+  # No page of it states a barcode.
+  skipDetails: true
+politeness:
+  rps: 0.3
+contract:
+  # 85 % of 73 on 2026-12-28.
+  minCount: 62
+  maxDropPct: 20
+  requiredFieldRates:
+    name: 1.0
+    sku: 1.0
+crossoverToProducts:
+  reason: >
+    The shop calls its boxes of six paints sets, and no single paint. Measured 2026-12-28 on all rows.
+  category: paint-set
+  anyOf:
+    - nameMatches: '^Acrylic Colour Set '

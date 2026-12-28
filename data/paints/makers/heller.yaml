@@ -1,0 +1,28 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+#
+# Acrylics of the maker of plastic kits. Most have the numbers, names and finishes that Humbrol's have. The item number is the
+# number of the colour after a 9.
+name: Heller
+maker: heller
+boxesOf: [heller]
+# 3279510 09034 5 is 034 White Matt. Pages of a shop and of a market give six barcodes, and all are made so (2026-12-28).
+barcodeBlock: '3279510'
+barcodeCodes: '9[0-9]{3}'
+ranges:
+  Acrylic: {type: Standard, volumeMl: 12, container: pot}
+names:
+- {role: varnish, name: '^Varnish |^Clear Poly '}
+- {finish: Matte, name: ' Matt$'}
+- {finish: Satin, name: ' Satin$'}
+- {finish: Gloss, name: ' Gloss$'}
+- {finish: Metallic, name: ' Metallic$'}
+- {type: Transparent, name: ' Transparent$'}
+harvest:
+  isOnlySource: true
+  shop:
+    source: mfr-heller
+    titles: 'Acrylic Colour (?!Set )[0-9]{3} (?<name>.+)'
+  ranges:
+  - {set: Acrylic, codes: '9[0-9]{3}'}
+  paints:
+    '9096': {name: RAF Blue Matt} # "Raf Blue Matt"
