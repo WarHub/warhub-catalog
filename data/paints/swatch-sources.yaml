@@ -4504,6 +4504,48 @@ pebeo:
   # The flat colours of the charts in Pébéo's catalogue of 2025, stated in data/paints/lists/pebeo.yaml.
   charts: [{id: colour-list, type: stated, source: pebeo-catalogue-2025}]
       sample: { x0: 0.1, y0: 0.08, x1: 0.9, y1: 0.7 }
+titan-arts:
+  # The maker's chart of the extra fine acrylics is painted daubs in rows. Its last row has the three metals, shown as a
+  # gradient, and stays out. The strokes of Aqua Arts are on a chart of their own, less even at their right end.
+  charts:
+    - id: extra-fine
+      type: grid-image
+      url: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
+      page: 0
+      set: Extra Fine Acrylic
+      grid: { originX: 31, originY: 86.4, cellWidth: 112.6, cellHeight: 109.8, cols: 10, rows: 6 }
+      skipCells: [55, 56, 57, 58, 59]
+      names: [Titan White, Zinc White, Naples Yellow, Cadmium Yellow Lemon, Titan Yellow Lemon,
+              Cadmium Yellow Light, Titan Yellow Medium, Cadmium Yellow Medium, Royal Yellow, Raw Sienna,
+              Burnt Sienna, English Red Deep, Naples Yellow Reddish, Cadmium Yellow Deep, Indian Yellow,
+              Cadmium Yellow Orange, Titan Yellow Orange, Vermilion, Cadmium Red Light, Titan Red Scarlet,
+              Cadmium Red Medium, Oxide Brown, Burnt Umber, Raw Umber, Naphthol Red, Titan Red Deep,
+              Cadmium Red Deep, Carmine Red Permanent, Titan Rose, Madder Carmine Solid Deep, Magenta,
+              Titan Violet, Ultramarine Deep, "Payne's Grey", Ivory Black, Oxide Black, Ultramarine Light,
+              Cobalt Blue Deep, Royal Blue, Cyan Blue, Sky-Blue, Turquoise Blue, Titan Blue, Prussian Blue,
+              Titan Green Deep, Lamp Black, Sap Green, Viridian, Titan Green Light, Olive Green,
+              Burnt Cinnabar Green, Cinnabar Green, Yellow Ochre, Mars Yellow, Gold Ochre Transparent]
+      sample: { x0: 0.39, y0: 0.36, x1: 0.6, y1: 0.6 }
+    - id: aqua-arts
+      type: grid-image
+      url: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Carta_color_AquaArts.pdf?v=1759323765
+      page: 1
+      set: Aqua Arts
+      grid: { originX: 632, originY: 70, cellWidth: 118, cellHeight: 46.3, cols: 3, rows: 9 }
+      names: [White, Primary Yellow, Banana Yellow, Orange, Vermilion, Magenta, Fuchsia, Pale Pink, Violet,
+              Marine Blue, Ultramarine Blue, Cyan Blue, Alba Blue, Turquoise Blue, Grass Green, Pine Green,
+              Olive Green, Pistachio Green, Chocolate, Brown, English Red, Tobacco Brown, Ochre, Nude,
+              Ivory, Black, Silver Grey]
+      sample: { x0: 0.12, y0: 0.15, x1: 0.5, y1: 0.4 }
+    - id: aqua-arts-pastel
+      type: grid-image
+      url: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Carta_color_AquaArts.pdf?v=1759323765
+      page: 1
+      set: Aqua Arts
+      grid: { originX: 632, originY: 673.5, cellWidth: 118, cellHeight: 46.3, cols: 3, rows: 3 }
+      skipCells: [8]
+      names: [Cotton White, Sweet Vanilla, Sand Beige, Pastel Pink, Dusty Pink, Dusty Blue, Dusty Green, Deep Taupe]
+      sample: { x0: 0.12, y0: 0.15, x1: 0.5, y1: 0.4 }
 atelier:
   # On each chart a stroke begins full and ends thin; the full part is read. The metals are left out: a print cannot show them.
   # Free Flow has a picture for each colour instead.
