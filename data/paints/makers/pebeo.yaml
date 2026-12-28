@@ -1,0 +1,92 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+#
+# French maker of artists', craft and fabric paints: Pébéo, Gémenos. Gédéo is its name for gilding, casting and resin.
+name: Pébéo
+maker: pebeo
+madeFor: craft
+ranges:
+  Origin Acrylics: {type: Standard, volumeMl: 60, container: tube, finish: Matte, madeFor: art}
+  Studio Acrylics: {type: Standard, volumeMl: 100, container: tube, finish: Satin, madeFor: art}
+  Artist Acrylics: {type: Standard, volumeMl: 37, container: tube, finish: Satin, madeFor: art}
+  Mat Pub: {type: Standard, volumeMl: 140, container: jar, finish: Matte, madeFor: art}
+  Pop Art Acrylic: {type: Standard, volumeMl: 700, container: jar, madeFor: art}
+  Pouring Experience: {type: Standard, volumeMl: 118, container: bottle, finish: Gloss, madeFor: art}
+  Acrylic Marker: {type: Marker, container: marker}
+  '4Artist Marker': {type: Marker, container: marker, finish: Gloss, madeFor: art}
+  Colorex Ink: {type: Ink, volumeMl: 45, container: bottle, madeFor: art}
+  Colorex Marker: {type: Marker, container: marker, madeFor: art}
+  Deco Matt: {type: Standard, volumeMl: 45, container: jar, finish: Matte}
+  Deco Glossy: {type: Standard, volumeMl: 45, container: jar, finish: Gloss}
+  Deco Pearlescent: {type: Metallic, volumeMl: 45, container: jar}
+  Deco Outdoor: {type: Standard, volumeMl: 45, container: jar}
+  DecoCraft: {type: Standard}
+  DecoCrème: {type: Standard, volumeMl: 120, container: bottle, finish: Matte}
+  Decospray: {type: Spray, volumeMl: 100, container: spray}
+  Deco 3D: {type: Technical, volumeMl: 20, container: tube, role: colour}
+  Acrylic Paint Matt: {type: Standard, volumeMl: 59, container: bottle, finish: Matte}
+  Acrylic Paint Glossy: {type: Standard, volumeMl: 59, container: bottle, finish: Gloss}
+  Acrylic Paint Pearlescent: {type: Metallic, volumeMl: 59, container: bottle}
+  Vitrail: {type: Transparent, volumeMl: 45, container: jar, finish: Gloss}
+  Vitrea 160: {type: Transparent, volumeMl: 45, container: jar}
+  Vitrea 160 Outliner: {type: Technical, volumeMl: 20, container: tube, role: colour}
+  Vitrea 160 Brilliant Marker: {type: Marker, container: marker, finish: Gloss}
+  Vitrea 160 Frosted Marker: {type: Marker, container: marker, finish: Matte}
+  Porcelaine 150: {type: Standard, volumeMl: 45, container: jar, finish: Gloss}
+  Porcelaine 150 Outliner: {type: Technical, volumeMl: 20, container: tube, role: colour}
+  Porcelaine 150 Marker: {type: Marker, container: marker, finish: Gloss}
+  Ceramic: {type: Standard, volumeMl: 45, container: jar, finish: Gloss}
+  Setacolor Opaque: {type: Fabric, volumeMl: 45, container: jar, madeFor: fabric}
+  Fantasy Prisme: {type: Technical, volumeMl: 45, container: jar, role: colour}
+  Fantasy Moon: {type: Technical, volumeMl: 45, container: jar, role: colour}
+  Marbling: {type: Technical, volumeMl: 45, container: bottle, role: colour}
+  Gédéo Fluid Pigment: {type: Technical, volumeMl: 20, container: bottle, role: pigment}
+  "Arti'Stick": {type: Transparent, volumeMl: 75, container: bottle}
+  Acrylcolor: {type: Standard, volumeMl: 150, container: bottle, finish: Gloss}
+  Glitter Paint: {type: Technical, volumeMl: 150, container: bottle, role: colour}
+  Glitter Gel: {type: Technical, volumeMl: 250, container: bottle, role: colour}
+  Linocut Ink: {type: Screen Ink, volumeMl: 80, container: tube, madeFor: print}
+  Setacolor Light Fabrics: {type: Fabric, volumeMl: 45, container: jar, madeFor: fabric}
+  Setacolor Light Fabrics Glitter: {type: Fabric, volumeMl: 45, container: jar, madeFor: fabric}
+  Setacolor Opaque Suede-Effect: {type: Fabric, volumeMl: 45, container: jar, madeFor: fabric}
+  Setacolor Leather: {type: Standard, volumeMl: 45, container: jar, madeFor: leather}
+  Setacolor Leather Marker: {type: Marker, container: marker, madeFor: leather}
+  "Setacolor 3D Brod'Line": {type: Fabric, volumeMl: 20, container: tube, madeFor: fabric}
+  Setacolor 3D Shiny: {type: Fabric, volumeMl: 20, container: tube, madeFor: fabric}
+  Setacolor 3D Metallic Effect: {type: Fabric, volumeMl: 20, container: tube, madeFor: fabric}
+  Setacolor 3D Glitter Effect: {type: Fabric, volumeMl: 20, container: tube, madeFor: fabric}
+  "Setacolor 3D Brod'Perle": {type: Fabric, volumeMl: 20, container: tube, madeFor: fabric}
+  Setasilk: {type: Fabric, volumeMl: 45, container: bottle, madeFor: fabric}
+  Setasilk Gutta: {type: Fabric, volumeMl: 20, container: tube, madeFor: fabric}
+  '7A Marker Light Fabrics': {type: Marker, container: marker, madeFor: fabric}
+  '7A Marker Opaque': {type: Marker, container: marker, madeFor: fabric}
+  '7A Spray': {type: Spray, volumeMl: 100, container: spray, madeFor: fabric}
+  Cerne Relief: {type: Technical, volumeMl: 20, container: tube, role: colour}
+  Origin Acrylics Auxiliaries: {type: Technical, role: medium, volumeMl: 225, madeFor: art}
+  Studio Acrylics Auxiliaries: {type: Technical, role: medium, volumeMl: 100, madeFor: art}
+  Ultimate Pouring Medium: {type: Technical, role: medium, volumeMl: 250, madeFor: art}
+  Artist Acrylics Auxiliaries: {type: Technical, role: medium, volumeMl: 75, madeFor: art}
+  Linocut Auxiliaries: {type: Technical, role: medium, volumeMl: 80, madeFor: print}
+  Graphic Art Auxiliaries: {type: Technical, role: medium, volumeMl: 45, madeFor: art}
+  Setacolor Auxiliaries: {type: Technical, role: medium, volumeMl: 45, madeFor: fabric}
+  Setacolor Leather Auxiliaries: {type: Technical, role: medium, volumeMl: 110, madeFor: leather}
+  Setasilk Auxiliaries: {type: Technical, role: medium, volumeMl: 45, madeFor: fabric}
+  Deco Auxiliaries: {type: Technical, role: medium, volumeMl: 75}
+  Deco Chalkboard and Magnetic Colour: {type: Standard, volumeMl: 250, finish: Matte}
+  Deco Gilding to Paint: {type: Metallic, volumeMl: 75}
+  Decospray Effect: {type: Spray, volumeMl: 200, container: spray}
+  DecoCrème Auxiliaries: {type: Technical, role: medium, volumeMl: 120}
+  Vitrail Auxiliaries: {type: Technical, role: medium, volumeMl: 45}
+  Vitrea 160 Auxiliaries: {type: Technical, role: medium, volumeMl: 45}
+  Porcelaine 150 Auxiliaries: {type: Technical, role: medium, volumeMl: 45}
+  Acrylcolor Auxiliaries: {type: Technical, role: medium, volumeMl: 500}
+  Gédéo Gilding Wax: {type: Wax, volumeMl: 30, container: jar, role: colour}
+  Gédéo Liquid Gilding: {type: Metallic, volumeMl: 30, container: jar}
+  Gédéo Varnishes: {type: Varnish, finish: Gloss}
+names:
+- {role: medium, code: '^(147001)\z'}
+- {role: texture, code: '^(818663|818673|818753|818723|818733|818743|524129|831115|524400|525002|525012|525022|525032|521900|521800|522700|523400|522500|522300|391016)\z'}
+- {role: colour, code: '^(349000|349100|089401|089402|089404)\z'}
+- {role: primer, code: '^(295651|818603|818613|818623|524110|524111|523250|523850|094010|094011|089406|089407)\z'}
+- {role: varnish, code: '^(204419|818683|818763|818693|520100|520400|520150|520230|520225|520235|417601|580721|295655|295656|094201|094202|094203|094012|094013)\z'}
+harvest:
+  isOnlySource: true
