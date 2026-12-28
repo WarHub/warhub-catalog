@@ -1,0 +1,57 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+#
+# Paints, inks, pastes and mediums of Ranger Ink for paper craft, those of its artists (Tim Holtz, Dylusions, Dina Wakley,
+# Simon Hurley) with them. Its shop is the source (data/paints/lists/ranger-ink.yaml).
+name: Ranger Ink
+maker: ranger-ink
+boxesOf: [ranger-ink]
+madeFor: craft
+ranges:
+  Distress Paint: {type: Standard, volumeMl: 29, container: bottle, finish: Matte, hasMetallics: true}
+  Distress Paint Dabber: {type: Standard, volumeMl: 29, container: bottle, finish: Matte}
+  Distress Oxide Ink: {type: Dye, volumeMl: 15, container: bottle, finish: Matte}
+  Distress Ink: {type: Dye, volumeMl: 15, container: bottle}
+  Distress Spray Stain: {type: Dye, volumeMl: 59, container: spray, hasMetallics: true}
+  Distress Oxide Spray: {type: Dye, volumeMl: 59, container: spray, finish: Matte}
+  Distress Spritz: {type: Dye, volumeMl: 29, container: spray, finish: Metallic} # pearl pigment in a clear base
+  Distress Mica Stain: {type: Dye, container: spray, finish: Metallic} # pearl pigment
+  Distress Crackle Paint: {type: Technical, volumeMl: 89, container: jar, finish: Gloss}
+  Distress Crackle Paste: {type: Technical, role: texture, volumeMl: 89, container: jar}
+  Distress Texture Paste: {type: Technical, role: texture, volumeMl: 89, container: jar}
+  Distress Grit-Paste: {type: Technical, role: texture, volumeMl: 89, container: jar}
+  Distress Mediums: {type: Technical, role: medium}
+  Dylusions Paint: {type: Standard, volumeMl: 29, container: bottle}
+  Dylusions Shimmer Paint: {type: Metallic, volumeMl: 29, container: bottle}
+  Dylusions Ink Spray: {type: Dye, volumeMl: 59, container: spray}
+  Dylusions Shimmer Spray: {type: Dye, volumeMl: 29, container: spray, finish: Metallic}
+  Dina Wakley Media Acrylic Paint: {type: Standard, volumeMl: 29, container: bottle, madeFor: art, hasMetallics: true}
+  Dina Wakley Media Gloss: {type: Standard, volumeMl: 59, container: dropper, finish: Gloss, madeFor: art}
+  Dina Wakley Media Gloss Spray: {type: Standard, volumeMl: 56, container: spray, finish: Gloss, madeFor: art}
+  Dina Wakley Media Mediums: {type: Technical, role: medium, volumeMl: 29, madeFor: art}
+  Liquid Pearls: {type: Metallic, volumeMl: 15, container: bottle}
+  Alcohol Ink: {type: Dye, volumeMl: 15, container: bottle}
+  Alcohol Ink Alloys: {type: Dye, volumeMl: 15, container: bottle, finish: Metallic}
+  Alcohol Ink Mixatives: {type: Dye, volumeMl: 15, container: bottle, finish: Metallic}
+  Alcohol Pearls: {type: Dye, volumeMl: 15, container: bottle, finish: Metallic}
+  Alcohol Neon: {type: Dye, volumeMl: 15, container: bottle}
+  Simon Hurley create. Lunar Paste: {type: Metallic, volumeMl: 59, container: jar}
+  Simon Hurley create. Neon Lunar Paste: {type: Metallic, volumeMl: 59, container: jar}
+  Simon Hurley create. Solar Paste: {type: Colorshift, volumeMl: 59, container: jar}
+  Simon Hurley create. Astro Paste: {type: Technical, volumeMl: 59, container: jar} # glitter in a clear paste
+  Simon Hurley create. Stellar Paste: {type: Technical, volumeMl: 59, container: jar}
+  Simon Hurley create. Solar Spray: {type: Colorshift, volumeMl: 29, container: spray}
+  Perfect Pearls: {type: Technical, role: pigment, volumeMl: 7, container: jar, finish: Metallic}
+  ICE Resin Tint: {type: Dye, volumeMl: 15, container: bottle} # colours resin
+  Ranger Mediums: {type: Technical, role: medium}
+names:
+- {name: '^pumice stone$', role: colour} # a colour, no pumice
+- {range: Alcohol Ink Mixatives, name: '^snow cap$', finish: Matte} # white
+- {range: Distress Crackle Paint, name: '^translucent$', role: texture}
+- {range: Distress Mediums, name: 'liquid tinsel', role: texture}
+- {range: Distress Mediums, name: 'wax|glaze', type: Wax}
+- {range: Distress Mediums, name: '^foundry wax', role: colour, finish: Metallic}
+- {range: Dina Wakley Media Mediums, name: 'gesso', role: primer, type: Primer}
+- {range: Dina Wakley Media Gloss Spray, name: '^clear$', role: varnish, type: Varnish, isClear: true}
+- {range: Ranger Mediums, name: 'paste', role: texture}
+harvest:
+  isOnlySource: true
