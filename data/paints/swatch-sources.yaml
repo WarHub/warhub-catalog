@@ -3043,3 +3043,7 @@ molotow:
         '327047': { x: 576, y: 95.4 }, '327048': { x: 576, y: 106.3 }, '327228': { x: 576, y: 117.3 }, '327229': { x: 576, y: 139.1 }, 
         '327049': { x: 576, y: 163.9 }, '327004': { x: 576, y: 314.8 }, '327170': { x: 576, y: 336.6 }, '327181': { x: 576, y: 361.4 } }
       sample: { x0: 0.05, y0: 0.15, x1: 0.95, y1: 0.85 }
+tarrago:
+  # The shop states the colours as numbers.
+  charts:
+    - { id: colour-list, type: stated, source: tarrago-site }
