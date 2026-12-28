@@ -1,0 +1,16 @@
+# Waverly Inspirations, the chalk paint that Plaid Enterprises makes for Walmart. Plaid's safety data sheets are read by hand:
+# ../lists/waverly-inspirations.yaml.
+name: Waverly Inspirations
+maker: plaid
+madeFor: craft
+# Plaid's bottles have the item number in their barcode, as in folkart.yaml. The E behind the number is not in it.
+barcodeBlock: '0028995'
+ranges:
+  Chalk Paint: {type: Standard, typeIsFixed: true, container: bottle, finish: Matte}
+  Chalk Paint Wax: {type: Wax, finish: Matte}
+  # The maker calls it semi-gloss.
+  Super Premium Semi-Gloss: {type: Standard, typeIsFixed: true, volumeMl: 59, container: bottle, finish: Satin}
+  Metallic Multi-Surface: {type: Metallic, volumeMl: 59, container: bottle}
+names:
+- {role: varnish, range: Chalk Paint Wax, name: '^Clear$'}
+harvest: {isOnlySource: true}

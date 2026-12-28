@@ -1,0 +1,152 @@
+# The chalk paints of Waverly Inspirations, that Plaid Enterprises makes and only Walmart sells. Plaid's shop does not have
+# them, so they are read in its safety data sheets for chalk paints (December 2021) and waxes (January 2022), which list the
+# item numbers of several brands. Which of them are Waverly's, the names tell, and the E behind the number. Walmart sells the
+# paints still, but which colours it has now was not seen, so none is marked as withdrawn.
+#
+# A colour has up to three numbers, one for each size. Those from 60678 to 60729 are of 8 oz and those from 60746 to 60761 of
+# 16 oz, as listings of Plaid and Walmart with number and size say (60683, 60720, 60746). The third row, 60734 to 60742 and
+# 60882 to 60901, has just the colours that Walmart sells in 2 oz too. The number of the smallest bottle stands here. For
+# numbers from 44630 on and from 61000 on no number was found with its size. Pink Cloud, Pink Sky, Dusk and Nimbus have only
+# one, and Walmart sells them in 8 oz.
+#
+# Bermuda and Curry are in no sheet; Walmart lists them as chalk paints in 8 oz.
+#
+# The page of Plaid's shop that had the semi-gloss paints is gone, but a rock painter shows it in her post of January 2017,
+# with all 54 names and a flat field in the colour of each. It has no numbers. Walmart does not have them in stock any more,
+# so they may be withdrawn. Of the metallic paints only the two are here that Walmart names. There was a glitter paint too, of
+# which only numbers were found.
+waverly-inspirations:
+  source: waverly-inspirations-lists
+  lists:
+    - title: 'Safety data sheet of Plaid for chalk paints, December 2021'
+      url: https://plaidonline.com/media/safety-data-sheets/ArtMinds/AM-CHALK-paints_DUKE-SDS_DECOR_12-9-21.pdf
+      read: '2026-12-28'
+    - title: 'Safety data sheet of Plaid for waxes, January 2022'
+      url: https://plaidonline.com/media/safety-data-sheets/ArtMinds/AM-WAX_DUKE-SDS_WB-WAX_1-12-22.pdf
+      read: '2026-12-28'
+    - title: Waverly Inspirations at Plaid
+      url: https://plaidonline.com/waverly
+      read: '2026-12-28'
+    - title: 'The semi-gloss paints on a page of Plaid, shown in a post of January 2017'
+      url: https://paintingrocks.blogspot.com/2017/01/how-waverly-semi-gloss-paints-performed.html
+      read: '2026-12-28'
+    - title: 'Waverly Inspirations Moonstone Metallic Multi-Surface Acrylic Paint, at Walmart'
+      url: https://www.walmart.com/ip/126911201
+      read: '2026-12-28'
+  ranges:
+    - set: Chalk Paint
+      paints:
+        '44630': {name: Merlot}
+        '44631': {name: Scallion}
+        '44632': {name: Malachite}
+        '44633': {name: Steel, metallic: false}
+        '44860': {name: Fawn}
+        '44861': {name: Nimbus, volumeMl: 236}
+        '60679': {name: Plaster, volumeMl: 236}
+        '60704': {name: Fern, volumeMl: 236}
+        '60721': {name: Crystal, volumeMl: 236}
+        '60736': {name: White, volumeMl: 59}
+        '60738': {name: Ivory, volumeMl: 59}
+        '60739': {name: Cashew, volumeMl: 59}
+        '60740': {name: Ballet Slipper, volumeMl: 59}
+        '60742': {name: Crimson, volumeMl: 59}
+        '60748': {name: Rhubarb, volumeMl: 473}
+        '60882': {name: Lacquer, volumeMl: 59}
+        '60883': {name: Pumpkin, volumeMl: 59}
+        '60884': {name: Maize, volumeMl: 59}
+        '60885': {name: Celery, volumeMl: 59}
+        '60887': {name: Pool, volumeMl: 59}
+        '60888': {name: Agave, volumeMl: 59}
+        '60889': {name: Lagoon, volumeMl: 59}
+        '60890': {name: Peacock, volumeMl: 59}
+        '60891': {name: Ocean, volumeMl: 59}
+        '60892': {name: Lavender, volumeMl: 59}
+        '60893': {name: Hazelnut, volumeMl: 59}
+        '60894': {name: Truffle, volumeMl: 59}
+        '60895': {name: Silver Lining, volumeMl: 59, metallic: false}
+        '60896': {name: Mineral, volumeMl: 59}
+        '60897': {name: Elephant, volumeMl: 59}
+        '60898': {name: Ink, volumeMl: 59}
+        '60901': {name: Moss, volumeMl: 59}
+        '61000': {name: Night Sky}
+        '61010': {name: Sandstone}
+        '61163': {name: Pink Cloud, volumeMl: 236}
+        '61164': {name: Pink Sky, volumeMl: 236}
+        '61168': {name: Dusk, volumeMl: 236}
+        '61180': {name: Sage}
+    - set: Chalk Paint Wax
+      paints:
+        '60678': {name: Clear, volumeMl: 236}
+        '60734': {name: Antique, volumeMl: 59}
+        '60735': {name: White, volumeMl: 59}
+    - set: Chalk Paint
+      statedBy: shop
+      volumeMl: 236
+      paints:
+        - {name: Bermuda}
+        - {name: Curry}
+    - set: Super Premium Semi-Gloss
+      status: suspected-discontinued
+      url: https://paintingrocks.blogspot.com/2017/01/how-waverly-semi-gloss-paints-performed.html
+      paints:
+        - {name: Agave}
+        - {name: Capri}
+        - {name: Coral}
+        - {name: Curry}
+        - {name: Ballet Slipper}
+        - {name: Cashew}
+        - {name: Cornflower}
+        - {name: Elephant}
+        - {name: Bermuda}
+        - {name: Celery}
+        - {name: Crimson}
+        - {name: Evergreen}
+        - {name: Blossom}
+        - {name: Chocolate}
+        - {name: Crocus}
+        - {name: Fern}
+        - {name: Bubble Gum}
+        - {name: Cobalt Hue}
+        - {name: Crystal}
+        - {name: Fuchsia}
+        - {name: Grass}
+        - {name: Jasper}
+        - {name: Lemon Curd}
+        - {name: Moss}
+        - {name: Hazelnut}
+        - {name: Kelly}
+        - {name: Lemon Lime}
+        - {name: Ocean}
+        - {name: Ink}
+        - {name: Lacquer}
+        - {name: Lemon Peel}
+        - {name: Orchid}
+        - {name: Iris}
+        - {name: Lagoon}
+        - {name: Maize}
+        - {name: Peacock}
+        - {name: Ivory}
+        - {name: Lavender}
+        - {name: Mineral}
+        - {name: Persimmon}
+        - {name: Plaster}
+        - {name: Rhubarb}
+        - {name: Tangerine}
+        - {name: Plum}
+        - {name: Silver Lining, metallic: false}
+        - {name: Truffle}
+        - {name: Pool}
+        - {name: Sky}
+        - {name: Violet}
+        - {name: Poppy}
+        - {name: Steel, metallic: false}
+        - {name: White}
+        - {name: Pumpkin}
+        - {name: Sunshine}
+    - set: Metallic Multi-Surface
+      status: suspected-discontinued
+      statedBy: shop
+      url: https://www.walmart.com/ip/126911201
+      paints:
+        - {name: Moonstone}
+        - {name: Silver}
