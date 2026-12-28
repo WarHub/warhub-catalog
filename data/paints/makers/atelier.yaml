@@ -1,0 +1,20 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+#
+# The artists' acrylics of Chroma of Australia: Interactive, which water makes workable again, the thin Free Flow, and A2 for
+# students.
+name: Atelier
+maker: chroma
+boxesOf: [chroma]
+madeFor: art
+ranges:
+  Atelier Interactive: {type: Standard, volumeMl: 80, container: tube, hasMetallics: true}
+  Atelier Free Flow: {type: Standard, volumeMl: 60, container: bottle}
+  Atelier A2: {type: Standard, volumeMl: 120, container: tube, hasMetallics: true}
+  Atelier Drawing Ink: {type: Ink, volumeMl: 250, container: bottle}
+  Atelier Mediums: {type: Technical, role: medium}
+names:
+- {range: Atelier Mediums, name: '\bGesso\b', role: primer, type: Primer}
+- {range: Atelier Mediums, name: '^(A2 )?(Gloss|Matte|Satin) Varnish$', role: varnish, type: Varnish}
+- {range: Atelier Mediums, name: 'Paste', role: texture}
+- {range: Atelier Mediums, name: '^Unlocking Formula$', role: cleaner}
+harvest: {isOnlySource: true}

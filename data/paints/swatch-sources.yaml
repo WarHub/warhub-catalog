@@ -4504,3 +4504,63 @@ pebeo:
   # The flat colours of the charts in Pébéo's catalogue of 2025, stated in data/paints/lists/pebeo.yaml.
   charts: [{id: colour-list, type: stated, source: pebeo-catalogue-2025}]
       sample: { x0: 0.1, y0: 0.08, x1: 0.9, y1: 0.7 }
+atelier:
+  # On each chart a stroke begins full and ends thin; the full part is read. The metals are left out: a print cannot show them.
+  # Free Flow has a picture for each colour instead.
+  charts:
+    - id: interactive-2021
+      type: grid-image
+      url: https://chromaonline.com/atelieracrylic/wp-content/uploads/sites/2/2021/11/Atelier-Interactive-Color-Chart-2021-1-Page.pdf
+      page: 0
+      set: Atelier Interactive
+      grid: { originX: 23.13, originY: 92.51, cellWidth: 83.93, cellHeight: 73.34, cols: 9, rows: 10 }
+      skipCells: [0, 1, 81, 82, 83, 84, 85, 86, 87, 88, 89]
+      names: [Titanium White, Tinting White, Naples Yellow, Cadmium Yellow Light, Arylamide Yellow Light,
+              Cadmium Yellow Medium, Transparent Yellow, India Yellow, Arylamide Yellow Deep,
+              Cadmium Yellow Deep, Jaune Brillant, Naples Yellow Reddish, Orange, Cadmium Orange,
+              Transparent Perinone Orange, Red Gold, Vermilion, Transparent Red Oxide, Burnt Sienna,
+              Light Red Ochre, Cadmium Red Light, Napthol Red Light, Cadmium Red Medium, Pyrrole Red,
+              Crimson, Napthol Crimson, Permanent Alizarine, Permanent Brown Madder, Brilliant Magenta,
+              Quinacridone Magenta, Quinacridone Red Violet, Brilliant Violet, Dioxazine Purple, Purple,
+              Paynes Grey, French Ultramarine Blue, Pacific Blue, Cobalt Blue Hue, Cobalt Blue,
+              Pthalo Blue Red Shade, Pthalo Blue, Prussian Blue Hue, Cerulean Blue, Cerulean Blue Hue,
+              Pthalo Turquoise, Cobalt Turquoise Light, Cobalt Turquoise Light Hue, Pthalo Green,
+              Terre Verte, Chromium Green Oxide, Forest Green, Cobalt Green Hue, Permanent Sap Green,
+              Permanent Green Light, Olive Green, Green Gold, Yellow Ochre, Raw Sienna Dark,
+              India Red Oxide, Mars Violet, Burnt Umber, Raw Umber Yellowish, Raw Umber, Brown Black,
+              Red Black, Mars Black, Carbon Black, Green Black, Blue Black, Toning Grey Mid,
+              Toning Grey Yellowish, Toning Grey Pinkish, Pastel Aquamarine, Pastel Arctic Blue,
+              Pastel Coral, Pastel Lemon, Pastel Lilac, Pastel Mist, Pastel Pink]
+      sample: { x0: 0.1, y0: 0.15, x1: 0.4, y1: 0.45 }
+    - id: a2-2020
+      type: grid-image
+      url: https://chromaonline.com/atelieracrylic/wp-content/uploads/sites/2/2020/04/Atelier-A2-Color-Chart-USA-V.-2020.pdf
+      page: 1
+      set: Atelier A2
+      grid: { originX: 13.44, originY: 42.24, cellWidth: 109.92, cellHeight: 88.32, cols: 7, rows: 6 }
+      skipCells: [5, 6, 24, 36, 37, 38, 39, 40, 41]
+      names: [Titanium White, Unbleached Titanium, Toning Pink, Cadmium Yellow Light Hue,
+              Cadmium Yellow Medium Hue, India Yellow, Cadmium Yellow Deep Hue, Red Gold,
+              Cadmium Orange Hue, Cadmium Scarlet Hue, Cadmium Red Medium Hue, Alizarine Crimson,
+              Brilliant Magenta, Quinacridone Red Violet, Brilliant Violet, Dioxazine Purple,
+              Ultramarine Blue, Pthalo Blue, Cobalt Blue Hue, Cerulean Blue Hue,
+              Cobalt Turquoise Light Hue, Pthalo Green, Permanent Sap Green, Permanent Green Deep,
+              Green Light, Green Oxide, Olive Green, Yellow Oxide, Raw Sienna, India Red Oxide,
+              Burnt Sienna, Raw Umber, Burnt Umber]
+      sample: { x0: 0.3, y0: 0.12, x1: 0.65, y1: 0.3 }
+    # These four thin out at once, so only their upper edge is full.
+    - id: a2-2020-thin
+      type: grid-image
+      url: https://chromaonline.com/atelieracrylic/wp-content/uploads/sites/2/2020/04/Atelier-A2-Color-Chart-USA-V.-2020.pdf
+      page: 1
+      set: Atelier A2
+      grid: { originX: 13.44, originY: 42.24, cellWidth: 109.92, cellHeight: 88.32, cols: 7, rows: 6 }
+      skipCells: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 39, 40, 41]
+      names: [Hookers Green, Paynes Grey, Ivory Black, Mars Black]
+      sample: { x0: 0.22, y0: 0.07, x1: 0.42, y1: 0.13 }
+    - id: free-flow-pictures
+      type: item-image
+      set: Atelier Free Flow
+      urlPrefix: https://chromaonline.com/
+      region: { x0: 0.1, y0: 0.3, x1: 0.28, y1: 0.6 }
+      rejectBackdrop: false # white paints
