@@ -4,7 +4,8 @@
 # - Epoch Story Toy (Malaysia), which shows the maker's charts and labels (`statedBy: maker-print`).
 #
 # A paint that one of the shops sells today has no status. Every other one is suspected-discontinued: nothing says that it was
-# withdrawn. A barcode of the shop counts when it begins with the 69 of China, is right, and stands at one paint alone.
+# withdrawn. A barcode of the shop counts when it begins with the 69 of China, is right, and stands at one paint alone. Those of
+# 021, 045 and 048 end in 105, 052 and 073, the numbers of other paints, and are left out.
 #
 # Read by `warhub paints`. `nameZh` is what the page prints. `name` is the maker's English where it prints one:
 # - on the colour chart of 2017: all of Basic Color, and W001 to W020, which have the same Chinese names;
@@ -52,15 +53,15 @@ sunin7:
         '002': {name: Pure Black, nameZh: 亮光黑, finish: Gloss, barcode: '6992311240029'}
         '003': {name: Red, nameZh: 亮光红, finish: Gloss, barcode: '6992311240036'}
         '004': {name: Blue, nameZh: 亮光蓝, finish: Gloss, barcode: '6992311240043'}
-        '005': {name: Yellow, nameZh: 亮光黄, finish: Gloss}
-        '007': {name: Clear, nameZh: 光油, finish: Gloss}
+        '005': {name: Yellow, nameZh: 亮光黄, finish: Gloss, barcode: '6992311240050'}
+        '007': {name: Clear, nameZh: 光油, finish: Gloss, barcode: '6992311240074'}
         '008': {name: Flat Clear, nameZh: 透明消光, finish: Matte}
         '011': {name: Flat White, nameZh: 消光白, finish: Matte}
         '012': {name: Flat Black, nameZh: 消光黑, finish: Matte}
-        '013': {name: Bottle Green, nameZh: 亮光深绿, finish: Gloss}
+        '013': {name: Bottle Green, nameZh: 亮光深绿, finish: Gloss, barcode: '6992311240135'}
         '014': {name: Natural Brown, nameZh: 亮光红褐, finish: Gloss}
         '015': {name: Pure Orange, nameZh: 亮光橙, finish: Gloss}
-        '016': {name: Pink, nameZh: 亮光粉红, finish: Gloss}
+        '016': {name: Pink, nameZh: 亮光粉红, finish: Gloss, barcode: '6992311240166'}
         '017': {name: Violet, nameZh: 亮光深紫, finish: Gloss, barcode: '6992311240173'}
         '018': {name: Light Green, nameZh: 亮光浅绿, finish: Gloss}
         '019': {name: Lavender, nameZh: 亮光浅紫, finish: Gloss, barcode: '6992311240197'}
@@ -78,19 +79,19 @@ sunin7:
         '036': {name: Primary Color Green, nameZh: 光泽纯色绿, finish: Gloss}
         '037': {name: Primary Color Violet, nameZh: 光泽纯紫罗兰, finish: Gloss}
         '051': {name: Flesh, nameZh: 肌肤色, finish: Gloss}
-        '052': {name: Notes Flesh White, nameZh: 肌肤色, finish: Gloss}
+        '052': {name: Notes Flesh White, nameZh: 肌肤色, finish: Gloss, barcode: '6992311241132'}
         '053': {name: Notes Flesh Pink, nameZh: 肌肤色, finish: Gloss}
         '054': {name: Notes Flesh Orange, nameZh: 肌肤色, finish: Gloss}
-        '061': {name: Midnight Blue Glossy Sea Blue, nameZh: 午夜蓝, finish: Gloss}
+        '061': {name: Midnight Blue Glossy Sea Blue, nameZh: 午夜蓝, finish: Gloss, barcode: '6992311240616'}
         '062': {name: Medium Blue Intermediate Blue, nameZh: 中蓝色, finish: Gloss, barcode: '6992311240623'}
         '063': {name: Blue Grey New, nameZh: 蓝灰, finish: Gloss}
         '071': {name: Neutral Grey I, nameZh: 中间灰色, finish: Gloss}
         '072': {name: Neutral Grey II, nameZh: 中间灰色, finish: Gloss}
         '073': {name: Neutral Grey III, nameZh: 中间灰色, finish: Gloss}
         '074': {name: Neutral Grey IV, nameZh: 中间灰色, finish: Gloss}
-        '075': {name: Neutral Grey V, nameZh: 中间灰色, finish: Gloss}
+        '075': {name: Neutral Grey V, nameZh: 中间灰色, finish: Gloss, barcode: '6992311240753'}
         '221': {name: German Gray, nameZh: 德国灰, finish: Matte}
-        '222': {name: Oxide Red, nameZh: 战车防锈红}
+        '222': {name: Oxide Red, nameZh: 战车防锈红, barcode: '6992311242221'}
         '223': {name: Interior Color, nameZh: 战车车内色}
         BS001: {name: Clear Pink, nameZh: 亮光桃红, finish: Gloss, barcode: '6992311250011'}
         CG-21: {name: Semi Gloss Pink, nameZh: 半光粉红色, finish: Satin}
@@ -213,12 +214,12 @@ sunin7:
       url: https://web.archive.org/web/20160326222225/http://sunin7.com/list.asp?cid=17&tp=esun-div
       status: suspected-discontinued
       paints:
-        '041': {name: Clear Red, nameZh: 透明红}
-        041A: {name: Super Clear Red, nameZh: 超级透明红}
+        '041': {name: Clear Red, nameZh: 透明红, barcode: '6992311240418'}
+        041A: {name: Super Clear Red, nameZh: 超级透明红, barcode: '6992311241415'}
         '042': {name: Clear Orange, nameZh: 透明橙, barcode: '6992311240425'}
         '043': {name: Clear Black, nameZh: 透明黑}
         '044': {name: Clear Blue, nameZh: 透明蓝}
-        '045': {name: Clear Yellow, nameZh: 透明黄, barcode: '6992311240524'}
+        '045': {name: Clear Yellow, nameZh: 透明黄}
         '046': {name: Clear Brown, nameZh: 透明棕}
         '047': {name: Clear Purple, nameZh: 透明紫}
         '048': {name: Clear Green, nameZh: 透明绿}
@@ -227,11 +228,11 @@ sunin7:
       status: suspected-discontinued
       paints:
         '101': {name: Fluorescent Clear Blue, nameZh: 莹光透明蓝, barcode: '6992311241019'}
-        '102': {name: Fluorescent Pink, nameZh: 萤光粉红}
+        '102': {name: Fluorescent Pink, nameZh: 萤光粉红, barcode: '6992311241026'}
         '103': {name: Fluorescent Red, nameZh: 萤光红}
         '104': {name: Fluorescent Green, nameZh: 荧光绿, barcode: '6992311241040'}
         '105': {name: Fluorescent Yellow, nameZh: 莹光黄}
-        '106': {name: Fluorescent Orange, nameZh: 萤光橙}
+        '106': {name: Fluorescent Orange, nameZh: 萤光橙, barcode: '6992311241064'}
         '107': {name: Fluorescent Yellow Green, nameZh: 荧光黄绿}
     - set: Pearl
       url: https://web.archive.org/web/20160326220623/http://sunin7.com/list.asp?cid=18&tp=esun-div
@@ -309,11 +310,11 @@ sunin7:
         '020': {name: Gunmetal, barcode: '6992310793175'}
         '121': {name: Star Light Silver, barcode: '6992311241217'}
         '122': {name: Star Light Gold, barcode: '6992311241224'}
-        '123': {name: Star Light Aluminum}
-        '124': {name: Noble Gold}
+        '123': {name: Star Light Aluminum, barcode: '6992311241231'}
+        '124': {name: Noble Gold, barcode: '6992311241248'}
         '125': {name: Star Bright Iron}
-        '1000': {name: Stainless Silver}
-        '1001': {name: Light Stainless Silver}
+        '1000': {name: Stainless Silver, barcode: '6992311111282'}
+        '1001': {name: Light Stainless Silver, barcode: '6992311111305'}
         '1002': {name: Deep Stainless Steel}
         E1: {name: Highlight Silver, barcode: '6992310793106'}
         E2: {name: Glint Silver, barcode: '6992310793120'}
@@ -334,7 +335,7 @@ sunin7:
       url: https://www.usagundamstore.com/collections/sunin
       status: suspected-discontinued
       paints:
-        EX01: {name: Pure White}
+        EX01: {name: Pure White, barcode: '6992311241156'}
         EX02: {name: Pure Black}
         EX03: {name: Clear}
         EX04: {name: Flat Clear, finish: Matte}
@@ -347,7 +348,7 @@ sunin7:
       url: https://www.usagundamstore.com/collections/sunin
       status: suspected-discontinued
       paints:
-        EX11: {name: Highlight Silver}
+        EX11: {name: Highlight Silver, barcode: '6992311241330'}
         EX12: {name: Star Light Gold, barcode: '6992311241347'}
     - set: Highlight Series
       statedBy: shop
@@ -408,7 +409,7 @@ sunin7:
         UG09: {name: 'Zeon''s MS Gray', barcode: '6992310795094'}
         UG10: {name: 'MS Char''s Pink'}
         UG11: {name: 'MS Char''s Red', barcode: '6992310795117'}
-        UG12: {name: MS Sazabi Red}
+        UG12: {name: MS Sazabi Red, barcode: '6992310795124'}
         UG13: {name: AEUG MS Blue}
         UG14: {name: MS Light Blue, barcode: '6992310795148'}
         UG15: {name: MS Phantom Gray}
@@ -436,7 +437,7 @@ sunin7:
         T021: {name: RAL6003 German Olive Green, volumeMl: 30}
         T022: {name: RAL8017 Chocolate Brown, barcode: '6992311260225'}
         T023: {name: RAL7028 German Dark Yellow}
-        T024: {name: RAL6013 German Olive Green}
+        T024: {name: RAL6013 German Olive Green, barcode: '6992311260249'}
         T025: {name: YG1247 PLA Yellow Green, barcode: '6992311260256'}
         T026: {name: DG0730 PLA Dark Green, barcode: '6992311260263'}
         T027: {name: YE2344 PLA Yellow Earth, barcode: '6992311260270'}
@@ -447,14 +448,14 @@ sunin7:
         T032: {name: '6K Earth Red', barcode: '6992311260324'}
         J-19: {name: Sandy Brown}
         J-25: {name: Dark Sea Gray}
-        J-39: {name: Dark Yellow}
+        J-39: {name: Dark Yellow, barcode: '6992311260393'}
         J-40: {name: German Gray}
         J-41: {name: Red Brown}
         J-44: {name: Tan}
         J-52: {name: Field Gray 2}
         J-55: {name: Khaki}
         J-70: {name: Dark Green}
-        J-135: {name: Russian Green 1}
+        J-135: {name: Russian Green 1, barcode: '6992311261352'}
         J-136: {name: Russian Green 2}
         J-137: {name: Tire Black}
         J-183: {name: Super Clear Gray Tone}
@@ -462,17 +463,17 @@ sunin7:
         J-303: {name: Green FS34102}
         J-309: {name: Green FS34079}
         J-313: {name: Yellow FS33531}
-        J-340: {name: Field Green FS34097}
+        J-340: {name: Field Green FS34097, barcode: '6992311263400'}
         JXF-52: {name: Earth}
         JXF-55: {name: Deck Tan}
         JXF-57: {name: Buff}
         JXF-58: {name: Olive Green}
-        JXF-59: {name: Desert Yellow}
+        JXF-59: {name: Desert Yellow, barcode: '6992311230594'}
         JXF-60: {name: Dark Yellow}
         JXF-61: {name: Dark Green}
         JXF-62: {name: Olive Drab}
         JXF-64: {name: Red Brown}
-        JXF-65: {name: Field Grey}
+        JXF-65: {name: Field Grey, barcode: '6992311230655'}
         JXF-70: {name: Dark Green 2 (IJN)}
         JXF-72: {name: Brown (JGSDF)}
         JXF-73: {name: Dark Green (JGSDF)}
@@ -502,7 +503,7 @@ sunin7:
         J-29: {name: Hull Red, barcode: '6992311270552'}
         J-33: {name: Flat Black, finish: Matte}
         J-34: {name: Sky Blue}
-        J-57: {name: Metallic Blue Green, metallic: true}
+        J-57: {name: Metallic Blue Green, metallic: true, barcode: '6992311260577'}
         J-58: {name: Orange Yellow}
         J-61: {name: Burnt Iron, metallic: true, barcode: '6992311260614'}
         J-74: {name: Air Superiority Blue, barcode: '6992311260744'}
@@ -512,7 +513,7 @@ sunin7:
         J-78: {name: Metallic Black Primary, metallic: true}
         J-80: {name: Cobalt Blue}
         J-182: {name: Flat Clear, finish: Matte}
-        J-308: {name: Gray FS36375}
+        J-308: {name: Gray FS36375, barcode: '6992311263080'}
         J-337: {name: Grayish Blue FS35237}
         JXF-54: {name: Dark Sea Grey}
         JXF-56: {name: Metallic Grey, metallic: true, barcode: '6992311230563'}
@@ -551,7 +552,7 @@ sunin7:
         XC-05: {name: Sapphire Blue, barcode: '6992311210053'}
         XC-06: {name: Tourmaline Green, barcode: '6992311210060'}
         XC-07: {name: Turquoise Green, barcode: '6992311210077'}
-        XC-08: {name: Moonstone Pearl, barcode: '6992311210084'}
+        XC-08: {name: Moonstone Pearl}
     - set: Special
       statedBy: shop
       url: https://www.usagundamstore.com/collections/sunin
@@ -576,7 +577,7 @@ sunin7:
         - {name: Surfacer 1000}
         - {name: Surfacer 1000 Black}
         - {name: Surfacer 1000 White, barcode: '6992311210107'}
-        - {name: Surfacer 1000 Silvery}
+        - {name: Surfacer 1000 Silvery, barcode: '6992311210121'}
         - {name: Surfacer 1000 Clear}
         - {name: Metal Surfacer 1000 Gray}
         - {name: Surfacer Oxide Red}
