@@ -3020,3 +3020,26 @@ sneakarts:
   # The shop states the colours as numbers.
   charts:
     - { id: colour-list, type: stated, source: sneakarts-site }
+molotow:
+  # The shop states the colours as numbers. The colours of PREMIUM that it has no more are bars on the older chart, read here by
+  # their article number and the place of the bar on the page, in points. Its transparent paints are gradients and are left out.
+  charts:
+    - { id: colour-list, type: stated, source: molotow-shop }
+    - id: premium-chart
+      type: grid-image
+      url: https://granjow.net/doc/spray/molotow_premium_colorchart_a4_e.pdf
+      page: 0
+      set: PREMIUM
+      grid: { cellWidth: 74, cellHeight: 10.9 }
+      places: { '327002': { x: 38.9, y: 139.1 }, '327187': { x: 38.9, y: 328.1 }, '327008': { x: 38.9, y: 349.9 }, '327242': { x: 38.9, y: 371.7 }, 
+        '327116': { x: 38.9, y: 444.2 }, '327134': { x: 38.9, y: 455.1 }, '327190': { x: 38.9, y: 502.2 }, '327194': { x: 173.2, y: 114.3 }, 
+        '327196': { x: 173.2, y: 171.8 }, '327089': { x: 173.2, y: 193.7 }, '327036': { x: 173.2, y: 394.7 }, '327206': { x: 173.2, y: 449.2 }, 
+        '327039': { x: 173.2, y: 474 }, '327040': { x: 173.2, y: 485 }, '327141': { x: 173.2, y: 495.9 }, '327140': { x: 173.2, y: 510.3 }, 
+        '327204': { x: 173.2, y: 521.2 }, '327127': { x: 173.2, y: 532.1 }, '327207': { x: 173.2, y: 546 }, '327208': { x: 173.2, y: 556.9 }, 
+        '327038': { x: 307.5, y: 70.6 }, '327028': { x: 307.5, y: 303.9 }, '327019': { x: 307.5, y: 328.7 }, '327017': { x: 307.5, y: 422.5 }, 
+        '327108': { x: 307.5, y: 433.4 }, '327023': { x: 307.5, y: 444.3 }, '327218': { x: 307.5, y: 546.1 }, '327240': { x: 441.7, y: 81.5 }, 
+        '327037': { x: 441.7, y: 128.6 }, '327070': { x: 441.7, y: 164.9 }, '327131': { x: 441.7, y: 255.6 }, '327058': { x: 441.7, y: 342.2 }, 
+        '327063': { x: 441.7, y: 353.1 }, '327051': { x: 441.7, y: 523.9 }, '327146': { x: 441.7, y: 556.7 }, '327128': { x: 576, y: 81.5 }, 
+        '327047': { x: 576, y: 95.4 }, '327048': { x: 576, y: 106.3 }, '327228': { x: 576, y: 117.3 }, '327229': { x: 576, y: 139.1 }, 
+        '327049': { x: 576, y: 163.9 }, '327004': { x: 576, y: 314.8 }, '327170': { x: 576, y: 336.6 }, '327181': { x: 576, y: 361.4 } }
+      sample: { x0: 0.05, y0: 0.15, x1: 0.95, y1: 0.85 }

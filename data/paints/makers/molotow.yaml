@@ -1,0 +1,35 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+#
+# The finishes are those of the shop's pages: ONE4ALL is matt, PREMIUM semi-matt, BURNER and URBAN FINE-ART EFFECT
+# high-gloss, FLAME and COVERSALL WATER-BASED matt.
+name: Molotow
+maker: molotow
+madeFor: art
+ranges:
+  ONE4ALL: {type: Standard, volumeMl: 30, container: bottle, finish: Matte}
+  ONE4ALL Marker: {type: Marker, container: marker, finish: Matte}
+  PREMIUM: {type: Spray, volumeMl: 400, container: spray, finish: Satin}
+  URBAN FINE-ART: {type: Spray, volumeMl: 400, container: spray}
+  COVERSALL WATER-BASED: {type: Spray, volumeMl: 400, container: spray, finish: Matte}
+  COVERSALL COLOR: {type: Spray, volumeMl: 400, container: spray}
+  COVERSALL Bitumen: {type: Spray, volumeMl: 600, container: spray}
+  FLAME Blue: {type: Spray, volumeMl: 400, container: spray, finish: Matte}
+  FLAME Orange: {type: Spray, volumeMl: 400, container: spray, finish: Matte}
+  FLAME Booster: {type: Spray, volumeMl: 500, container: spray, finish: Matte}
+  FLAME Orange Lightning: {type: Spray, volumeMl: 600, container: spray}
+  BURNER: {type: Spray, container: spray, finish: Gloss}
+  BURNER Marker: {type: Marker, container: marker}
+  PERMANENT PAINT: {type: Standard, volumeMl: 200, container: bottle}
+  PERMANENT PAINT Marker: {type: Marker, container: marker}
+  CHALK MARKER: {type: Marker, container: marker}
+  CHALK MARKER Refill: {type: Standard, volumeMl: 30, container: bottle}
+  LIQUID CHROME: {type: Metallic, volumeMl: 30, container: bottle}
+  LIQUID CHROME Marker: {type: Marker, container: marker}
+names:
+- {range: PREMIUM, name: '^Clear Coat', role: varnish}
+- {range: PREMIUM, name: 'Transparent$', isClear: true}
+- {range: FLAME Blue, name: '^Transparent', isClear: true}
+- {range: URBAN FINE-ART, name: 'Varnish', role: varnish}
+- {range: URBAN FINE-ART, name: '^(Styrofoam Primer|Special Primer|Filler)', role: primer}
+harvest:
+  isOnlySource: true
