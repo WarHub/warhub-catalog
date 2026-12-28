@@ -45,6 +45,7 @@ internal static class SmallCatalog
         ["paints/makers/warhammer-colour.yaml"] = "{name: Warhammer Colour, maker: games-workshop, ranges: {Base: {type: Base}}}\n",
         ["paints/arcturus/Acme.md"] = "|Name|Code|Set|R|G|B|Hex|\n|---|---|---|---|---|---|---|\n|Red|A1|Base|255|0|0|`#FF0000`|\n",
         ["paints/overrides.yaml"] = "acme: {}\n",
+        ["paints/standards.yaml"] = "{}\n",
     };
 
     private static readonly Lazy<IReadOnlyDictionary<string, string>> Built = new(Build);

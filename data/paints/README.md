@@ -17,6 +17,7 @@ People write these:
 | `lists/<brand>.yaml` | a colour list that the maker prints, read by hand or by a script for this one time. Where the maker's own word cannot be had, what others say of its paints, marked with `statedBy`. That of Citadel Colour has the old pots that Games Workshop's former shops show elsewhere than on a product's page, and goes into the roster |
 | `brand-order.yaml` | all brands. Of two paints that are equally close to a colour, the brand that stands first wins |
 | `swatch-sources.yaml` | the charts and pictures from which colours are read |
+| `standards.yaml` | the colours of the standards (FS 595, RAL …) whose numbers makers put into the names of paints |
 | `charts/` | charts that their maker has taken from its site, unchanged. They are the maker's work, kept as the source of what we say from them; `swatch-sources.yaml` says where each is from, and `overrides.yaml` for the two that no program reads |
 | `store-sources.yaml` | the shops from which barcodes are read, for brands whose maker states none, the most trusted shop first |
 
@@ -68,7 +69,8 @@ Commands write these. Do not edit them:
 - An empty `hex` means that nobody knows the colour. `colourless: true` means that there is none, as with a
   varnish.
 - `hexBasis` says how a colour was read: `chart`, `gw-tile` and `svg-fill` (Games Workshop's pictures), or
-  `override` when a person set it. `shop` and `community` mark a colour that only a shop or a hobbyist states: it
+  `override` when a person set it. `standard` marks the colour of a standard whose number the paint's name states,
+  where neither its maker nor the list shows one. `shop` and `community` mark a colour that only a shop or a hobbyist states: it
   fills an empty one, never of a metallic or see-through paint, and any colour of the maker takes its place. It is
   absent for a colour that a list states. The list counts before a chart, but for the charts
   that `chartsBeforeList` in the maker's file names.

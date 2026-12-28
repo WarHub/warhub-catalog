@@ -20,6 +20,7 @@ internal sealed class Small
     public string Enrich { get; init; } = "{}";
     public string Additions { get; init; } = "[]";
     public string Swatches { get; init; } = "{}";
+    public string Standards { get; init; } = "{}";
     /// <summary>The whole of <c>overrides.yaml</c>.</summary>
     public string Overrides { get; init; } = "{}";
     public Paint[] Published { get; init; } = [];
@@ -54,6 +55,7 @@ internal sealed class Small
             .ToDictionary(roster => roster.Item1, roster => new RosterFile { Brand = roster.Item1, BrandSlug = roster.Item1, Releases = roster.Item2! }, StringComparer.Ordinal),
         Harvests = Yaml.Parse<Dictionary<string, HarvestFile>>($"acme:\n  enrich: {Indented(Enrich)}\n  additions: {Indented(Additions)}", "harvest"),
         Swatches = Yaml.Parse<Dictionary<string, IReadOnlyDictionary<string, SwatchEntry>>>($"acme: {Indented(Swatches)}", "swatches"),
+        Standards = Yaml.Parse<Dictionary<string, ColourStandard>>(Standards, "standards.yaml"),
         Overrides = Yaml.Parse<PaintOverrides>(Overrides, "overrides.yaml"),
         Archive = [.. Published.GroupBy(paint => paint.Id.Split('/')[0], StringComparer.Ordinal).Select(brand => new BrandFile { Brand = brand.Key, BrandSlug = brand.Key, Source = "", License = "", RetiredIds = brand.Key == "acme" ? RetiredIds : [], Paints = [.. brand] })],
         Liveness = Liveness,

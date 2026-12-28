@@ -32,6 +32,7 @@ internal sealed class Brand
     public IReadOnlyDictionary<PaintKey, Enrichment> Entries { get; }
     public IReadOnlyDictionary<PaintKey, SwatchEntry> Swatches { get; }
 
+    public IEnumerable<ColourStandard> Standards => inputs.Standards.Values;
     public RosterFile? Roster => inputs.Rosters.GetValueOrDefault(Slug);
     public HarvestFile Harvest => inputs.Harvests.GetValueOrDefault(Slug) ?? new();
     public string? UpstreamList => Maker.Arcturus is { } name ? inputs.Arcturus.GetValueOrDefault(name) : null;

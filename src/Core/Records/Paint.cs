@@ -70,9 +70,9 @@ public sealed record PaintDetails
     /// <summary><c>#RRGGBB</c>, or empty when nobody knows the colour or there is none.</summary>
     public required string Hex { get; init; }
     public HexBasis? HexBasis { get; init; }
-    /// <summary>The colour is missing, or only others than the maker state it. A colour of the maker takes its place.</summary>
+    /// <summary>The colour is missing, or neither the maker nor the list shows it. A colour of the maker takes its place.</summary>
     [JsonIgnore]
-    public bool WantsColour => Hex.Length == 0 || HexBasis is Core.HexBasis.Shop or Core.HexBasis.Community;
+    public bool WantsColour => Hex.Length == 0 || HexBasis is Core.HexBasis.Standard or Core.HexBasis.Shop or Core.HexBasis.Community;
     public Gradient? Gradient { get; init; }
     public string? ColourFamily { get; init; }
     public string? ColourGroup { get; init; }

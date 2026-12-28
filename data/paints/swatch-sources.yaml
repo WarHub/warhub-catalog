@@ -313,6 +313,12 @@ army-painter:
       # verification (39/39 crops match, reviewed 2026-07-24).
       regions:
         - { x0: 0.50, y0: 0.515, x1: 0.55, y1: 0.542 }
+    # The label shows a flat hexagon of the colour, read between its tip and the name.
+    - id: historical-bottles
+      type: item-image
+      set: Warpaints Historical
+      regions:
+        - { x0: 0.475, y0: 0.52, x1: 0.535, y1: 0.55 }
     - id: primer-spray-caps
       type: item-image
       set: Warpaints Primer
@@ -942,6 +948,15 @@ scale75:
       y0: 0.86
       x1: 0.57
       y1: 0.92
+  # The band on the tube, below the code.
+  - id: tube-floww
+    type: item-image
+    set: Scalecolor Floww
+    regions:
+    - x0: 0.46
+      y0: 0.69
+      x1: 0.54
+      y1: 0.715
   - id: dropper-warfront
     type: item-image
     set: Warfront Range
@@ -2532,7 +2547,8 @@ lifecolor:
         'Vert Pomme': 20020410191936id_/http://astromodel.it:80/cip/ua146
 gaianotes:
   # The maker's colour chart writes the colour of each plain range into the page. It has none for the colours of
-  # the series after films and games, of which the site shows a bottle.
+  # the series after films and games, of which the site shows a bottle. Those pictures are not read: cap and glass
+  # are far darker than the colours that the chart states, half of 40 by more than 57 (tried 2026-12-28).
   charts:
     - { id: colour-chart, type: stated, source: mfr-gaianotes }
 dspiae:
