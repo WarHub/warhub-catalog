@@ -8,8 +8,12 @@
 # by army and prints several names twice, so the prefixes IDF, RAF, RN, IJN and Israeli AF stand before the names
 # for these forces, as they do on the chart, the order form or the set.
 #
-# Not here: the codes that the pages keep free (TBA, ?), 387 and 388 ("Not Available Yet"), 642 and 643
-# ("Delayed"), the packs of paper and pipettes, and the bottles of 2 and 16 oz of the same paints.
+# Not here: the codes that the pages keep free (TBA, ?), 642 and 643 ("Delayed"), the packs of paper and pipettes, and the
+# bottles of 2 and 16 oz of the same paints.
+#
+# Walthers, the largest dealer of the brand, sells 29 more, some newer than the maker's pages (387 and 388 were "Not Available
+# Yet" there). They stand in ranges of their own, `statedBy: shop`. Its 9378 BNSF Intermodal Brown is 9373 here: the maker's
+# page has it under that number, although the other paints of its range have the number of the same colour after a 9.
 tru-color:
   source: tru-color-lists
   lists:
@@ -46,6 +50,9 @@ tru-color:
     - title: What is in the paint sets
       url: https://trucolorpaint.com/tru-color-paint-sets/
       read: '2026-12-27'
+    - title: Walthers, shelf Paint & Paint Supplies, the paints of Tru-Color Paint
+      url: https://walthers.com/collections/paint-paint-supplies
+      read: '2026-12-28'
   ranges:
     # "TCP-005 through TCP-399 Air Brush Ready Paint"
     - set: Air Brush Ready Paint
@@ -1324,3 +1331,53 @@ tru-color:
         TCP-4040: {name: Matte Black, finish: Matte}
         TCP-4044: {name: Gloss Fire Engine Red, finish: Gloss}
         TCP-4045: {name: 'Navy Gray #5, 1939'}
+    # What only Walthers states.
+    - set: Air Brush Ready Paint
+      statedBy: shop
+      url: https://walthers.com/collections/paint-paint-supplies
+      paints:
+        TCP-341: {name: New Brunswick Southern Green}
+        TCP-387: {name: GO Transit Dark Green}
+        TCP-388: {name: GO Transit Light Green}
+        TCP-4216: {name: CPKC Hydrogen Repower Green}
+        TCP-4217: {name: CPKC Hydrogen Repower Gray}
+        TCP-4218: {name: CPKC Hydrogen Repower Light Blue}
+        TCP-4219: {name: 'Minnesota, Dakota & Western Freight Car Brown'}
+        TCP-4220: {name: Lehigh Valley Boxcar Green}
+    - set: 'Matte, Sprayable Paint'
+      statedBy: shop
+      url: https://walthers.com/collections/paint-paint-supplies
+      paints:
+        TCP-458: {name: Matte Grimy Black, finish: Matte}
+    - set: Military - Naval Ships
+      statedBy: shop
+      url: https://walthers.com/collections/paint-paint-supplies
+      paints:
+        TCP-1049: {name: 6-GY Motor Torpedo Boat Green}
+    - set: Military - Aircraft
+      statedBy: shop
+      url: https://walthers.com/collections/paint-paint-supplies
+      paints:
+        TCP-1378: {name: Orange Yellow}
+        TCP-1379: {name: Lemon Yellow}
+        TCP-1381: {name: 'Insignia White, Saratoga'}
+        TCP-1382: {name: 'Insignia Black, Wasp'}
+        TCP-1383: {name: 'Insignia Red, Yorktown'}
+        TCP-1384: {name: 'Willow Green, Ranger'}
+    - set: Specialty Paints for 3D Printed and Cast Resin Parts
+      statedBy: shop
+      url: https://walthers.com/collections/paint-paint-supplies
+      paints:
+        TCP-5000: {name: 3D Light Red}
+        TCP-5006: {name: 3D Dark Yellow}
+        TCP-5012: {name: 3D Dark Blue}
+        TCP-5015: {name: 3D Dark Purple}
+        TCP-5021: {name: 3D Light Sand}
+        TCP-5025: {name: 3D Light Tan}
+        TCP-5033: {name: 3D Seasoned Wood}
+        TCP-5034: {name: 3D Deep Maroon}
+        TCP-9116: {name: Wisconsin Central Gold, metallic: false}
+        TCP-9311: {name: Safety Yellow}
+        TCP-9313: {name: Safety Orange}
+        TCP-9326: {name: Safety International Orange}
+        TCP-9327: {name: Safety Green}
