@@ -45,6 +45,7 @@ public sealed record PublishedPaint
     public required string Brand { get; init; }
     public required string Category { get; init; }
     public required Role Role { get; init; }
+    public MadeFor? MadeFor { get; init; }
     public required string Range { get; init; }
     public required string Name { get; init; }
     public IReadOnlyList<string> FormerNames { get; init; } = [];

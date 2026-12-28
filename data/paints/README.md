@@ -62,6 +62,9 @@ Commands write these. Do not edit them:
   which paint it was.
 - `role` says what the thing is for: a colour, a primer, a varnish, a medium and so on.
   [categories.yaml](../catalog/taxonomy/categories.yaml) defines the words.
+- `madeFor` says what its maker sells it for where that is not models and miniatures: `art`, `craft`, `fabric`,
+  `leather`, `body`, `print`. It comes from the maker's file. Such a paint stands in only for its like among the
+  equivalents, so that a painter of miniatures is not sent to a tube of artists' colour.
 - An empty `hex` means that nobody knows the colour. `colourless: true` means that there is none, as with a
   varnish.
 - `hexBasis` says how a colour was read: `chart`, `gw-tile` and `svg-fill` (Games Workshop's pictures), or

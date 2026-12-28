@@ -34,6 +34,8 @@ public sealed record Paint
     /// <summary>Only ever true. It tells a medium or varnish from a paint whose colour nobody knows yet.</summary>
     public bool? Colourless { get; init; }
     public required Role Role { get; init; }
+    /// <summary>Left out for models and miniatures.</summary>
+    public MadeFor? MadeFor { get; init; }
     public required DateOnly FirstSeen { get; init; }
     public DateOnly? Introduced { get; init; }
     /// <summary>One release of a paint of Games Workshop, which sells several under one name and set.</summary>

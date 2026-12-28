@@ -76,6 +76,18 @@ public class EquivalencesTests
     }
 
     [Fact]
+    public void A_paint_for_artists_stands_in_only_for_another_and_a_dye_for_nothing()
+    {
+        static BrandFile For(string slug, MadeFor? use, string type = "Standard") => With(Of(slug, ("Grey", Grey)), paint => paint with { MadeFor = use, Details = paint.Details with { Type = type } });
+        var both = With(Of("both", ("Grey", AlmostGrey), ("Oil", Grey)), paint => paint with { MadeFor = paint.Name == "Oil" ? MadeFor.Art : null });
+        var found = Run(For("a", null), For("b", MadeFor.Art), both, For("c", MadeFor.Craft), For("dye", null, "Dye"));
+        Assert.Equal(["both/Grey 0.75 Close"], found["a/Grey"]);
+        Assert.Equal(["a/Grey 0 Close", "both/Oil 0 Close"], found["b/Grey"]);
+        Assert.Equal(["a/Grey 0 Close", "both/Grey 0.75 Close"], found["c/Grey"]);
+        Assert.False(found.ContainsKey("dye/Grey"));
+    }
+
+    [Fact]
     public void A_paint_under_a_new_label_is_no_substitute_for_itself()
     {
         var found = Run(With(Of("a", ("Grey", Grey), ("Other", Grey)), paint => paint with { Lineage = paint.Name == "Grey" ? "n1" : null }), With(Of("b", ("Grey", Grey)), paint => paint with { Lineage = "n1" }));

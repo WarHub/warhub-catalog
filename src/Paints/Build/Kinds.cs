@@ -38,6 +38,7 @@ internal static partial class Kinds
         return paint with
         {
             Role = role,
+            MadeFor = range.MadeFor ?? maker.MadeFor,
             Colourless = colourless,
             Details = details with
             {
@@ -60,9 +61,12 @@ internal static partial class Kinds
     public static bool IsSeeThrough(PaintMaker maker, Paint paint) =>
         SeeThrough.Contains(paint.Details.Type) || IsClear(paint, maker.Names.Where(hint => Fits(hint, paint)));
 
+    /// <summary>A colour that soaks in, is worn or is fired looks as what it is put on, so it stands in for no paint.</summary>
+    public static bool HasEquivalents(Paint paint) => paint.Details.Type is not ("Dye" or "Wax" or "Face Paint" or "Ceramic Glaze");
+
     private static string TypeOf(Paint paint, PaintRange range, Role role, bool isMetallic, IReadOnlyList<PaintHint> hints)
     {
-        if (range.TypeIsFixed || range.Type is "Spray" or "Marker") return range.Type;
+        if (range.TypeIsFixed || range.Type is "Spray" or "Marker" or "Fabric" or "Screen Ink" or "Dye" or "Wax" or "Face Paint" or "Rubber Coating" or "Ceramic Glaze") return range.Type;
         if (role == Role.Primer) return "Primer";
         if (role == Role.Varnish) return "Varnish";
         if (role != Role.Colour || isMetallic) return range.Type;

@@ -31,6 +31,9 @@ public enum Basis
     Unknown,
 }
 
+/// <summary>What its maker sells a paint for, where that is not models and miniatures.</summary>
+public enum MadeFor { Art, Craft, Fabric, Leather, Body, Print }
+
 public enum EanConfidence { Confirmed, Provisional, Conflicted }
 
 /// <summary>How surely a colour was read. High: off an even surface. Medium: off a texture or a gradient, of which the middle colour was taken.</summary>

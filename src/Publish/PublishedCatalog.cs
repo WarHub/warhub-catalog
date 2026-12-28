@@ -104,6 +104,7 @@ public sealed record PublishedCatalog
         Brand = brand,
         Category = paint.Category,
         Role = paint.Role,
+        MadeFor = paint.MadeFor,
         Range = paint.Details.Set,
         Name = paint.Name,
         FormerNames = paint.FormerNames,
