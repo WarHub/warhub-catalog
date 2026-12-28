@@ -1,0 +1,877 @@
+# The spray cans, markers and acrylic paints of Montana-Cans, Heidelberg. Its shop states for each colour the code, the
+# order number, the barcode, the colour as a number and the size; the key here is the order number. Where the shop repeats the
+# barcode of the first colour on others, or gives one with a wrong check digit, the paint has none here. A colour that comes in
+# several sizes stands once: BLACK as the can of 400 ml (there are also 50, 150 and 600 ml), the acrylic paint as the bottle of
+# 25 ml (also 180 ml), the acrylic marker as the one with the 2 mm tip (also 0.7, 15, 30 and 50 mm).
+# The catalogue of 2023 has colours that the shop sells no more. WHITE has ended; its chart is from a dealer's site.
+# Left out: the BOLD and PERMANENT markers (a black alcohol ink), and cans of known colours in an artist's design.
+#
+# Read by `warhub paints`.
+montana-cans:
+  source: montana-cans-site
+  lists:
+    - title: 'Shop of Montana-Cans, a page for each range'
+      url: https://www.montana-cans.com/
+      read: '2026-12-28'
+    - title: 'Montana ACRYLIC catalogue 2023, with the colours of Montana GOLD (a dealer keeps this copy)'
+      url: https://cdn.shopify.com/s/files/1/2228/7429/files/MONTANA-ACRYLIC-CATALOGUE-2023.pdf
+      read: '2026-12-28'
+    - title: 'Montana WHITE 400 ml, colour chart (a dealer keeps this copy)'
+      url: https://color1.ru/upload/files/image/catalog/montana/Colorchart_Montana_WHITE_web.pdf
+      read: '2026-12-28'
+  ranges:
+    - set: BLACK
+      url: https://www.montana-cans.com/Montana-BLACK-400ml/263507
+      volumeMl: 400
+      container: spray
+      paints:
+        '289941': {name: "Smash137's Potato", number: 'BLK 1005', barcode: '4048500289941', hex: '#F4E593'}
+        '263453': {name: Easter Yellow, number: 'BLK 1010', barcode: '4048500263453', hex: '#FFE668'}
+        '263460': {name: Kicking Yellow, number: 'BLK 1025', barcode: '4048500263460', hex: '#FFDA15'}
+        '263477': {name: Yellow, number: 'BLK 1030', barcode: '4048500263477', hex: '#FCC000'}
+        '263484': {name: Melon Yellow, number: 'BLK 1045', barcode: '4048500263484', hex: '#F59E01'}
+        '263491': {name: Topaz, number: 'BLK 1050', barcode: '4048500263491', hex: '#D37E0A'}
+        '263507': {name: Hazle, number: 'BLK 1060', barcode: '4048500263507', hex: '#A34C2E'}
+        '386312': {name: Pecan Nut, number: 'BLK 1070', barcode: '4048500386312', hex: '#6F2F23'}
+        '263514': {name: Maroon, number: 'BLK 1080', barcode: '4048500263514', hex: '#612316'}
+        '386329': {name: Indian Spice, number: 'BLK 1110', barcode: '4048500386329', hex: '#E0A600'}
+        '386336': {name: Masala, number: 'BLK 1120', barcode: '4048500386336', hex: '#B69822'}
+        '386350': {name: Delhi, number: 'BLK 1130', barcode: '4048500386350', hex: '#A18114'}
+        '386398': {name: Bombay, number: 'BLK 1140', barcode: '4048500386398', hex: '#6F592A'}
+        '321337': {name: Juice, number: 'BLK 2060', barcode: '4048500321337', hex: '#F49F24'}
+        '263668': {name: Clockwork Orange, number: 'BLK 2070', barcode: '4048500263668', hex: '#EF800D'}
+        '263682': {name: Pure Orange, number: 'BLK 2075', barcode: '4048500263682', hex: '#EA640C'}
+        '263699': {name: Halloween, number: 'BLK 2085', barcode: '4048500263699', hex: '#E85011'}
+        '263705': {name: Code Red, number: 'BLK 2093', barcode: '4048500263705', hex: '#E3001B'}
+        '321344': {name: Tomorrow, number: 'BLK 2110', barcode: '4048500321344', hex: '#F08C48'}
+        '289965': {name: "Atom's Megablast", number: 'BLK 2120', barcode: '4048500289965', hex: '#EB6A27'}
+        '263712': {name: Fire Rose, number: 'BLK 3020', barcode: '4048500263712', hex: '#C4091C'}
+        '263729': {name: Cardinal, number: 'BLK 3062', barcode: '4048500263729', hex: '#6D0827'}
+        '351945': {name: Merlot, number: 'BLK 3065', barcode: '4048500351945', hex: '#3F2224'}
+        '263736': {name: Cherry, number: 'BLK 3070', barcode: '4048500263736', hex: '#331028'}
+        '263743': {name: Winegum, number: 'BLK 3080', barcode: '4048500263743', hex: '#510029'}
+        '263781': {name: Miss Piggy, number: 'BLK 3100', barcode: '4048500263781', hex: '#F5B8C5'}
+        '263798': {name: Pink Cadillac, number: 'BLK 3120', barcode: '4048500263798', hex: '#EF8EB0'}
+        '263804': {name: Pink Panther, number: 'BLK 3130', barcode: '4048500263804', hex: '#E7478A'}
+        '263828': {name: Punk Pink, number: 'BLK 3145', barcode: '4048500263828', hex: '#C1005E'}
+        '386404': {name: Beast, number: 'BLK 3148', barcode: '4048500386404', hex: '#E94190'}
+        '351952': {name: Freak, number: 'BLK 3150', barcode: '4048500351952', hex: '#AA0073'}
+        '263835': {name: Purple Rain, number: 'BLK 3155', barcode: '4048500263835', hex: '#981569'}
+        '351969': {name: Good Times, number: 'BLK 3160', barcode: '4048500351969', hex: '#AD0F6C'}
+        '351976': {name: Imperator, number: 'BLK 3170', barcode: '4048500351976', hex: '#7E154E'}
+        '263637': {name: Cocktail, number: 'BLK 3200', barcode: '4048500263637', hex: '#F7C0B7'}
+        '263644': {name: Mr. Crab, number: 'BLK 3220', barcode: '4048500263644', hex: '#F29A84'}
+        '263651': {name: Sushi, number: 'BLK 3240', barcode: '4048500263651', hex: '#EE8363'}
+        '386411': {name: Patpong, number: 'BLK 3305', barcode: '4048500386411', hex: '#F3A7B1'}
+        '263774': {name: Pink Lemonade, number: 'BLK 3310', barcode: '4048500263774', hex: '#EB727B'}
+        '263767': {name: Lollipop, number: 'BLK 3320', barcode: '4048500263767', hex: '#E74963'}
+        '263750': {name: Bloody Mary, number: 'BLK 3330', barcode: '4048500263750', hex: '#BA0F3E'}
+        '351983': {name: Illusion, number: 'BLK 3920', barcode: '4048500351983', hex: '#A8438F'}
+        '351990': {name: Magic, number: 'BLK 3940', barcode: '4048500351990', hex: '#9D197E'}
+        '352003': {name: Bubble Bath, number: 'BLK 3995', barcode: '4048500352003', hex: '#C59FC6'}
+        '263842': {name: Ms. Jackson, number: 'BLK 4000', barcode: '4048500263842', hex: '#B68FBC'}
+        '263859': {name: Monster, number: 'BLK 4020', barcode: '4048500263859', hex: '#8C4A91'}
+        '263866': {name: Pimp Violet, number: 'BLK 4040', barcode: '4048500263866', hex: '#6D2C7E'}
+        '263873': {name: Galaxy, number: 'BLK 4060', barcode: '4048500263873', hex: '#511B57'}
+        '263927': {name: Lavender, number: 'BLK 4115', barcode: '4048500263927', hex: '#B1A0CA'}
+        '263910': {name: Blue Velvet, number: 'BLK 4130', barcode: '4048500263910', hex: '#A98DBD'}
+        '263903': {name: Royal Purple, number: 'BLK 4155', barcode: '4048500263903', hex: '#62579B'}
+        '263897': {name: Wizard, number: 'BLK 4160', barcode: '4048500263897', hex: '#554189'}
+        '263880': {name: Universe, number: 'BLK 4182', barcode: '4048500263880', hex: '#0C0940'}
+        '264214': {name: Gut, number: 'BLK 4210', barcode: '4048500264214', hex: '#AA959C'}
+        '264221': {name: Kidney, number: 'BLK 4230', barcode: '4048500264221', hex: '#836976'}
+        '264245': {name: Liver, number: 'BLK 4250', barcode: '4048500264245', hex: '#664B5C'}
+        '352010': {name: Dummy, number: 'BLK 4260', barcode: '4048500352010', hex: '#DBB4C6'}
+        '352034': {name: Plum, number: 'BLK 4280', barcode: '4048500352034', hex: '#986D81'}
+        '352041': {name: Amethyst, number: 'BLK 4290', barcode: '4048500352041', hex: '#5B2C40'}
+        '321351': {name: Edelgard, number: 'BLK 4310', barcode: '4048500321351', hex: '#CDD2DB'}
+        '321368': {name: Brunhilde, number: 'BLK 4320', barcode: '4048500321368', hex: '#A2B0CE'}
+        '321375': {name: Waltraut, number: 'BLK 4330', barcode: '4048500321375', hex: '#6F89BC'}
+        '321399': {name: Irmgard, number: 'BLK 4340', barcode: '4048500321399', hex: '#4D599A'}
+        '263972': {name: Baby Blue, number: 'BLK 5020', barcode: '4048500263972', hex: '#6BC8E7'}
+        '263965': {name: Light Blue, number: 'BLK 5030', barcode: '4048500263965', hex: '#00A2D3'}
+        '263958': {name: Horizon, number: 'BLK 5070', barcode: '4048500263958', hex: '#0070B8'}
+        '263941': {name: Royal Blue, number: 'BLK 5077', barcode: '4048500263941', hex: '#054B90'}
+        '264023': {name: Ultramarine, number: 'BLK 5080', barcode: '4048500264023', hex: '#00326D'}
+        '263934': {name: Dark Indigo, number: 'BLK 5092', barcode: '4048500263934', hex: '#00173A'}
+        '264283': {name: Dove, number: 'BLK 5125', barcode: '4048500264283', hex: '#AEC2C0'}
+        '264290': {name: Seal, number: 'BLK 5140', barcode: '4048500264290', hex: '#52676C'}
+        '264306': {name: Space, number: 'BLK 5160', barcode: '4048500264306', hex: '#364958'}
+        '386428': {name: Trout, number: 'BLK 5180', barcode: '4048500386428', hex: '#98B0C6'}
+        '386435': {name: Marlin, number: 'BLK 5185', barcode: '4048500386435', hex: '#577492'}
+        '386442': {name: Whale, number: 'BLK 5190', barcode: '4048500386442', hex: '#264B68'}
+        '263989': {name: Ice Blue, number: 'BLK 5200', barcode: '4048500263989', hex: '#C9E0F2'}
+        '263996': {name: Lenor, number: 'BLK 5210', barcode: '4048500263996', hex: '#97C4E1'}
+        '264009': {name: Blue Lagoon, number: 'BLK 5230', barcode: '4048500264009', hex: '#5F97C6'}
+        '264016': {name: Knock Out Blue, number: 'BLK 5250', barcode: '4048500264016', hex: '#00579E'}
+        '352058': {name: Sorrento Blue, number: 'BLK 5270', barcode: '4048500352058', hex: '#24327D'}
+        '263552': {name: Pistachio, number: 'BLK 6000', barcode: '4048500263552', hex: '#E3DE2A'}
+        '263569': {name: Acid, number: 'BLK 6005', barcode: '4048500263569', hex: '#C9D215'}
+        '263576': {name: Slimer, number: 'BLK 6010', barcode: '4048500263576', hex: '#A9C707'}
+        '321405': {name: Oasis, number: 'BLK 6012', barcode: '4048500321405', hex: '#A1A324'}
+        '321412': {name: Spring, number: 'BLK 6013', barcode: '4048500321412', hex: '#CBD56C'}
+        '263583': {name: Wild Lime, number: 'BLK 6015', barcode: '4048500263583', hex: '#B5CC22'}
+        '263590': {name: Irish Green, number: 'BLK 6045', barcode: '4048500263590', hex: '#51AB27'}
+        '263606': {name: Boston, number: 'BLK 6055', barcode: '4048500263606', hex: '#008132'}
+        '263613': {name: Celtic, number: 'BLK 6060', barcode: '4048500263613', hex: '#025A27'}
+        '386459': {name: Banknote, number: 'BLK 6065', barcode: '4048500386459', hex: '#003613'}
+        '263620': {name: TAG Green, number: 'BLK 6070', barcode: '4048500263620', hex: '#003C1A'}
+        '352065': {name: Hippie, number: 'BLK 6075', barcode: '4048500352065', hex: '#28C842'}
+        '352072': {name: Mescaline, number: 'BLK 6080', barcode: '4048500352072', hex: '#29B419'}
+        '352089': {name: Woodstock, number: 'BLK 6090', barcode: '4048500352089', hex: '#25900C'}
+        '386466': {name: Plant, number: 'BLK 6095', barcode: '4048500386466', hex: '#00752D'}
+        '264078': {name: Tiffany, number: 'BLK 6110', barcode: '4048500264078', hex: '#91D1DA'}
+        '264061': {name: Cool Cologne, number: 'BLK 6130', barcode: '4048500264061', hex: '#4AADC4'}
+        '264054': {name: Mermaid, number: 'BLK 6150', barcode: '4048500264054', hex: '#0086A1'}
+        '264030': {name: Neptune, number: 'BLK 6170', barcode: '4048500264030', hex: '#013C4A'}
+        '386473': {name: Riffs, number: 'BLK 6175', barcode: '4048500386473', hex: '#002A32'}
+        '352096': {name: Drops, number: 'BLK 6180', barcode: '4048500352096', hex: '#6BDBCF'}
+        '352102': {name: Nappies, number: 'BLK 6190', barcode: '4048500352102', hex: '#3DC6AC'}
+        '352119': {name: Surgery, number: 'BLK 6195', barcode: '4048500352119', hex: '#0C8E76'}
+        '264085': {name: E2E Green, number: 'BLK 6210', barcode: '4048500264085', hex: '#9AC776'}
+        '264092': {name: Revolt Green, number: 'BLK 6220', barcode: '4048500264092', hex: '#50AE58'}
+        '264108': {name: Atlantis, number: 'BLK 6240', barcode: '4048500264108', hex: '#007F64'}
+        '321443': {name: Olymp, number: 'BLK 6310', barcode: '4048500321443', hex: '#C7DBC8'}
+        '321450': {name: Hope, number: 'BLK 6320', barcode: '4048500321450', hex: '#B0D7BE'}
+        '321467': {name: Patina, number: 'BLK 6330', barcode: '4048500321467', hex: '#64B699'}
+        '386480': {name: Copper Green, number: 'BLK 6340', barcode: '4048500386480', hex: '#007764', metallic: false}
+        '321498': {name: Trabi, number: 'BLK 6410', barcode: '4048500321498', hex: '#D1D5BC'}
+        '321504': {name: Beetle, number: 'BLK 6420', barcode: '4048500321504', hex: '#BEC695'}
+        '321511': {name: Reseda, number: 'BLK 6430', barcode: '4048500321511', hex: '#A3AC7C'}
+        '321535': {name: Fog, number: 'BLK 6510', barcode: '4048500321535', hex: '#A5B29C'}
+        '321566': {name: Mist, number: 'BLK 6520', barcode: '4048500321566', hex: '#778B7B'}
+        '321573': {name: Storm, number: 'BLK 6530', barcode: '4048500321573', hex: '#4C6043'}
+        '321580': {name: Bamboo, number: 'BLK 6610', barcode: '4048500321580', hex: '#D1C782'}
+        '321597': {name: Hemp, number: 'BLK 6620', barcode: '4048500321597', hex: '#A3903F'}
+        '386497': {name: Boa, number: 'BLK 6625', barcode: '4048500386497', hex: '#8F8534'}
+        '321603': {name: Pan, number: 'BLK 6630', barcode: '4048500321603', hex: '#705A39'}
+        '263545': {name: Pear Green, number: 'BLK 6710', barcode: '4048500263545', hex: '#BAB526'}
+        '263538': {name: Lost Island, number: 'BLK 6720', barcode: '4048500263538', hex: '#718428'}
+        '386503': {name: Troops, number: 'BLK 6725', barcode: '4048500386503', hex: '#565B21'}
+        '263521': {name: Toad, number: 'BLK 6730', barcode: '4048500263521', hex: '#28401C'}
+        '321627': {name: Face, number: 'BLK 6905', barcode: '4048500321627', hex: '#D6D1AF'}
+        '264276': {name: Hannibal, number: 'BLK 6910', barcode: '4048500264276', hex: '#A2A682'}
+        '264269': {name: Murdock, number: 'BLK 6920', barcode: '4048500264269', hex: '#808460'}
+        '264252': {name: B.A. Bosko, number: 'BLK 6930', barcode: '4048500264252', hex: '#3F3E2A'}
+        '264344': {name: Jaws, number: 'BLK 7010', barcode: '4048500264344', hex: '#EEF1E6'}
+        '264337': {name: Mouse, number: 'BLK 7030', barcode: '4048500264337', hex: '#C7C8B8'}
+        '264320': {name: Shark, number: 'BLK 7050', barcode: '4048500264320', hex: '#999A92'}
+        '264313': {name: Rhino, number: 'BLK 7070', barcode: '4048500264313', hex: '#5E6460'}
+        '321634': {name: Ant, number: 'BLK 7080', barcode: '4048500321634', hex: '#48403D'}
+        '321641': {name: Gambetta, number: 'BLK 7110', barcode: '4048500321641', hex: '#C7BBA8'}
+        '321665': {name: Lennox, number: 'BLK 7120', barcode: '4048500321665', hex: '#9D9283'}
+        '321672': {name: Lambrate, number: 'BLK 7130', barcode: '4048500321672', hex: '#7D7268'}
+        '321689': {name: Industriilor, number: 'BLK 7140', barcode: '4048500321689', hex: '#524038'}
+        '321702': {name: Houdini, number: 'BLK 7210', barcode: '4048500321702', hex: '#A69FA2'}
+        '321719': {name: Morpheus, number: 'BLK 7220', barcode: '4048500321719', hex: '#847C82'}
+        '321726': {name: Nostradamus, number: 'BLK 7230', barcode: '4048500321726', hex: '#57515A'}
+        '352126': {name: Ghetto, number: 'BLK 7320', barcode: '4048500352126', hex: '#A89E9F'}
+        '352133': {name: Dumbo, number: 'BLK 7340', barcode: '4048500352133', hex: '#645B5C'}
+        '352140': {name: Slate, number: 'BLK 7360', barcode: '4048500352140', hex: '#352C2D'}
+        '264139': {name: Ivory, number: 'BLK 8000', barcode: '4048500264139', hex: '#F2E8C4'}
+        '264115': {name: Sand, number: 'BLK 8010', barcode: '4048500264115', hex: '#B89247'}
+        '264122': {name: Beige, number: 'BLK 8020', barcode: '4048500264122', hex: '#D9B980'}
+        '264153': {name: Iced Coffee, number: 'BLK 8030', barcode: '4048500264153', hex: '#DAAC92'}
+        '264160': {name: Cremino, number: 'BLK 8040', barcode: '4048500264160', hex: '#CB916C'}
+        '264177': {name: Frappé, number: 'BLK 8050', barcode: '4048500264177', hex: '#B27A59'}
+        '264184': {name: Chocolate, number: 'BLK 8060', barcode: '4048500264184', hex: '#7C5035'}
+        '264191': {name: Jawa, number: 'BLK 8070', barcode: '4048500264191', hex: '#49201A'}
+        '264207': {name: Rust, number: 'BLK 8080', barcode: '4048500264207', hex: '#902C2E'}
+        '321764': {name: Arabian, number: 'BLK 8110', barcode: '4048500321764', hex: '#C2A875'}
+        '321788': {name: Gobi, number: 'BLK 8120', barcode: '4048500321788', hex: '#AB9269'}
+        '321795': {name: Syrian, number: 'BLK 8130', barcode: '4048500321795', hex: '#90754F'}
+        '321801': {name: After, number: 'BLK 8210', barcode: '4048500321801', hex: '#9F6B5A'}
+        '352157': {name: Snail, number: 'BLK 8220', barcode: '4048500352157', hex: '#F5AC8C'}
+        '352164': {name: Koi, number: 'BLK 8230', barcode: '4048500352164', hex: '#DF5105'}
+        '352171': {name: Falling, number: 'BLK 8240', barcode: '4048500352171', hex: '#B94709'}
+        '352188': {name: Candy Bar, number: 'BLK 8250', barcode: '4048500352188', hex: '#5B2607'}
+        '386510': {name: Mud, number: 'BLK 8260', barcode: '4048500386510', hex: '#512320'}
+        '264368': {name: Black, number: 'BLK 9001', barcode: '4048500264368', hex: '#030506'}
+        '321818': {name: Snow White, number: 'BLK 9100', barcode: '4048500321818', hex: '#FFFFFF'}
+        '264351': {name: White, number: 'BLK 9105', barcode: '4048500264351', hex: '#FBFCF6'}
+        '264412': {name: Power Yellow, number: 'P1000', barcode: '4048500264412', hex: '#FBB601'}
+        '352195': {name: Power Orange, number: 'P2000', barcode: '4048500352195', hex: '#DF4008'}
+        '264405': {name: Power Red, number: 'P3000', barcode: '4048500264405', hex: '#AF1201'}
+        '264757': {name: Power Pink, number: 'P4000', barcode: '4048500264757', hex: '#C4397D'}
+        '265372': {name: Power Violet, number: 'P4100', barcode: '4048500265372', hex: '#2A0A4D'}
+        '264436': {name: Power Blue, number: 'P5000', barcode: '4048500264436', hex: '#003084'}
+        '264429': {name: Power Green, number: 'P6000', barcode: '4048500264429', hex: '#458F04'}
+        '264399': {name: True Yellow, number: 'BLK TR 1000', barcode: '4048500264399', hex: '#F9E900'}
+        '352201': {name: 'True Yellow 50%', number: 'BLK TR 1010', barcode: '4048500352201', hex: '#FFF562'}
+        '264382': {name: True Magenta, number: 'BLK TR 4000', barcode: '4048500264382', hex: '#E51175'}
+        '352218': {name: 'True Magenta 50%', number: 'BLK TR 4010', barcode: '4048500352218', hex: '#E75D98'}
+        '264375': {name: True Cyan, number: 'BLK TR 5000', barcode: '4048500264375', hex: '#00B8D2'}
+        '352225': {name: 'True Cyan 50%', number: 'BLK TR 5010', barcode: '4048500352225', hex: '#86CEDC'}
+        '272080': {name: Outline Silver, barcode: '4048500272080', hex: '#C0C0C0', metallic: true}
+        '264764': {name: Silverchrome, barcode: '4048500264764', hex: '#999999', metallic: true}
+        '272073': {name: Copperchrome, barcode: '4048500272073', hex: '#806031', metallic: true}
+        '295607': {name: Goldchrome, barcode: '4048500295607', hex: '#826107', metallic: true}
+        '352232': {name: Infra Yellow, number: 'IN 1000', barcode: '4048500352232', hex: '#FDFD0B'}
+        '352249': {name: Infra Orange, number: 'IN 2000', hex: '#FD5F00'}
+        '352256': {name: Infra Red, number: 'IN 3000', hex: '#FF0000'}
+        '352263': {name: Infra Pink, number: 'IN 4000', hex: '#EA27C2'}
+        '352300': {name: Infra Violet, number: 'IN 4500', hex: '#CC33FF'}
+        '352317': {name: Infra Green, number: 'IN 6000', hex: '#25F54E'}
+        '416200': {name: Whiteout}
+    - set: BLACK Spider
+      url: https://www.montana-cans.com/Montana-BLACK-SPIDER-150ml/325489
+      volumeMl: 150
+      container: spray
+      paints:
+        '325489': {name: Black, barcode: '4048500325489', hex: '#000000'}
+    - set: GOLD
+      url: https://www.montana-cans.com/Montana-GOLD-400ml-Colors/284502
+      volumeMl: 400
+      container: spray
+      paints:
+        '283895': {name: Vanilla, number: 'G1000', barcode: '4048500283895', hex: '#FFEE9B'}
+        '283918': {name: Easter Yellow, number: 'G1010', barcode: '4048500283918', hex: '#FFE363'}
+        '283925': {name: Citrus, number: 'G1020', barcode: '4048500283925', hex: '#FFD900'}
+        '283932': {name: Banana, number: 'G1030', barcode: '4048500283932', hex: '#EABF00'}
+        '283949': {name: Asia, number: 'G1040', barcode: '4048500283949', hex: '#E5BF00'}
+        '283956': {name: Curry, number: 'G1050', barcode: '4048500283956', hex: '#C6A018'}
+        '283963': {name: Mustard, number: 'G1060', barcode: '4048500283963', hex: '#A98715'}
+        '283970': {name: Everglade, number: 'G1080', barcode: '4048500283970', hex: '#7E6430'}
+        '283987': {name: Butta, number: 'G1100', barcode: '4048500283987', hex: '#FDF07A'}
+        '283994': {name: Brimstone, number: 'G1110', barcode: '4048500283994', hex: '#F4E600'}
+        '284007': {name: Banana Joe, number: 'G1120', hex: '#DDCF1E'}
+        '284014': {name: Pepperoni Mild, number: 'G1130', barcode: '4048500284014', hex: '#BBB62F'}
+        '284021': {name: Pepperoni Hot, number: 'G1140', barcode: '4048500284021', hex: '#8B812F'}
+        '284038': {name: Reed, number: 'G1150', barcode: '4048500284038', hex: '#625E25'}
+        '284045': {name: Nato, number: 'G1170', barcode: '4048500284045', hex: '#46432B'}
+        '284052': {name: Military Green, number: 'G1180', barcode: '4048500284052', hex: '#252A22'}
+        '284069': {name: Pudding, number: 'G1200', barcode: '4048500284069', hex: '#FFDD70'}
+        '284076': {name: Yellow Submarine, number: 'G1210', barcode: '4048500284076', hex: '#FECC33'}
+        '284083': {name: Yellow Cab, number: 'G1220', barcode: '4048500284083', hex: '#FBB800'}
+        '284090': {name: Yolk, number: 'G1230', barcode: '4048500284090', hex: '#F6A000'}
+        '284106': {name: Golden Yellow, number: 'G1240', barcode: '4048500284106', hex: '#EB8904'}
+        '284113': {name: Terra, number: 'G1250', barcode: '4048500284113', hex: '#C87620'}
+        '284120': {name: Mushroom, number: 'G1260', barcode: '4048500284120', hex: '#523B1C'}
+        '284137': {name: Bone, number: 'G1400', barcode: '4048500284137', hex: '#F7EAD9'}
+        '284144': {name: Latte, number: 'G1410', barcode: '4048500284144', hex: '#F6E2C9'}
+        '284151': {name: Cappuccino, number: 'G1420', barcode: '4048500284151', hex: '#ECC6A8'}
+        '284168': {name: Make-Up, number: 'G1430', barcode: '4048500284168', hex: '#DAAC92'}
+        '284175': {name: Toffee, number: 'G1440', barcode: '4048500284175', hex: '#CD926E'}
+        '284182': {name: Hot Chocolate, number: 'G1450', barcode: '4048500284182', hex: '#885845'}
+        '284199': {name: Palish Brown, number: 'G1470', barcode: '4048500284199', hex: '#6E4E34'}
+        '284205': {name: White Orange, number: 'G2000', barcode: '4048500284205', hex: '#FBE9CF'}
+        '284212': {name: Orange Ice, number: 'G2010', barcode: '4048500284212', hex: '#FEE9D9'}
+        '284229': {name: Creme Orange, number: 'G2020', barcode: '4048500284229', hex: '#F9C173'}
+        '284236': {name: Blast Orange, number: 'G2030', barcode: '4048500284236', hex: '#F4A34A'}
+        '284243': {name: Scampi, number: 'G2040', barcode: '4048500284243', hex: '#F29530'}
+        '284250': {name: Orangina, number: 'G2050', barcode: '4048500284250', hex: '#F08217'}
+        '284267': {name: Capri, number: 'G2060', barcode: '4048500284267', hex: '#EE7412'}
+        '284274': {name: Orange, number: 'G2070', barcode: '4048500284274', hex: '#EC6415'}
+        '284281': {name: Pure Orange, number: 'G2080', barcode: '4048500284281', hex: '#EA5818'}
+        '284298': {name: Red Orange, number: 'G2090', barcode: '4048500284298', hex: '#E43E1D'}
+        '284304': {name: Blood Orange, number: 'G2095', barcode: '4048500284304', hex: '#DC0824'}
+        '284311': {name: Lychee, number: 'G3000', barcode: '4048500284311', hex: '#F7BFC1'}
+        '284328': {name: Bazooka Joe, number: 'G3010', barcode: '4048500284328', hex: '#ED8798'}
+        '284335': {name: Strawberry, number: 'G3020', barcode: '4048500284335', hex: '#E73C4E'}
+        '284342': {name: Raspberry, number: 'G3030', barcode: '4048500284342', hex: '#D6053E'}
+        '284359': {name: Ketchup, number: 'G3040', barcode: '4048500284359', hex: '#BA1829'}
+        '284366': {name: Brick, number: 'G3050', barcode: '4048500284366', hex: '#971C24'}
+        '284373': {name: Royal Red, number: 'G3060', barcode: '4048500284373', hex: '#721E23'}
+        '284380': {name: Purple Red, number: 'G3070', barcode: '4048500284380', hex: '#5B181C'}
+        '284397': {name: Black Red, number: 'G3080', barcode: '4048500284397', hex: '#3E1511'}
+        '284403': {name: Vampirella, number: 'G3085', barcode: '4048500284403', hex: '#271619'}
+        '284410': {name: Frozen Strawberry, number: 'G3100', barcode: '4048500284410', hex: '#F9D2DB'}
+        '284427': {name: Frozen Raspberry, number: 'G3110', barcode: '4048500284427', hex: '#EFA9C2'}
+        '284434': {name: Pink Pink, number: 'G3130', barcode: '4048500284434', hex: '#D84389'}
+        '284441': {name: Cherry Blossom, number: 'G3150', barcode: '4048500284441', hex: '#8E135F'}
+        '284458': {name: Pale Pink, number: 'G4000', barcode: '4048500284458', hex: '#E1C3CC'}
+        '284465': {name: Mortadella, number: 'G4010', barcode: '4048500284465', hex: '#D1A3AD'}
+        '284472': {name: Dusty Pink, number: 'G4020', barcode: '4048500284472', hex: '#99536A'}
+        '284489': {name: Ancient Pink, number: 'G4030', barcode: '4048500284489', hex: '#824150'}
+        '284496': {name: Powder Pink, number: 'G4040', barcode: '4048500284496', hex: '#792B3E'}
+        '284502': {name: White Lilac, number: 'G4100', barcode: '4048500284502', hex: '#D2C1DD'}
+        '284519': {name: Light Lilac, number: 'G4110', barcode: '4048500284519', hex: '#A999C6'}
+        '284526': {name: Teen Spirit, number: 'G4130', barcode: '4048500284526', hex: '#7C6EAC'}
+        '284533': {name: Lavender, number: 'G4150', barcode: '4048500284533', hex: '#55428A'}
+        '284540': {name: Gonzo, number: 'G4160', barcode: '4048500284540', hex: '#39377E'}
+        '284571': {name: Blue Velvet, number: 'G4170', barcode: '4048500284571', hex: '#2C3068'}
+        '284595': {name: Welsh, number: 'G4180', barcode: '4048500284595', hex: '#1D1938'}
+        '284601': {name: Cassis, number: 'G4190', barcode: '4048500284601', hex: '#10182A'}
+        '284618': {name: Crocus, number: 'G4200', barcode: '4048500284618', hex: '#CDB7D5'}
+        '284625': {name: Viola, number: 'G4210', barcode: '4048500284625', hex: '#B08EBD'}
+        '284649': {name: Sweet Dream, number: 'G4220', barcode: '4048500284649', hex: '#8E4D91'}
+        '284656': {name: Valerie, number: 'G4230', barcode: '4048500284656', hex: '#6F317F'}
+        '284670': {name: Lakers, number: 'G4240', barcode: '4048500284670', hex: '#522158'}
+        '284687': {name: Deep Purple, number: 'G4250', barcode: '4048500284687', hex: '#5C3154'}
+        '284700': {name: Black Purple, number: 'G4260', barcode: '4048500284700', hex: '#321440'}
+        '284717': {name: Flipper, number: 'G5000', barcode: '4048500284717', hex: '#CCE8F0'}
+        '284731': {name: Fresh Blue, number: 'G5010', barcode: '4048500284731', hex: '#A3D7E8'}
+        '284823': {name: Baby Blue, number: 'G5020', barcode: '4048500284823', hex: '#6FC8E6'}
+        '284830': {name: Bermuda, number: 'G5030', barcode: '4048500284830', hex: '#00AFD8'}
+        '284847': {name: Light Blue, number: 'G5040', barcode: '4048500284847', hex: '#00A1D1'}
+        '284854': {name: Sky Blue, number: 'G5050', barcode: '4048500284854', hex: '#008CC7'}
+        '284861': {name: Blue Magic, number: 'G5060', barcode: '4048500284861', hex: '#006EAD'}
+        '284878': {name: Signal Blue, number: 'G5075', barcode: '4048500284878', hex: '#005089'}
+        '284885': {name: Ultramarine, number: 'G5080', barcode: '4048500284885', hex: '#003A6F'}
+        '284892': {name: Blue Note, number: 'G5085', barcode: '4048500284892', hex: '#003457'}
+        '284908': {name: Nautilus, number: 'G5090', barcode: '4048500284908', hex: '#0C2337'}
+        '284915': {name: Polar Blue, number: 'G5100', barcode: '4048500284915', hex: '#D8EDED'}
+        '284922': {name: Summit, number: 'G5105', barcode: '4048500284922', hex: '#B9E0EA'}
+        '284960': {name: Himalaya, number: 'G5110', barcode: '4048500284960', hex: '#8ACADC'}
+        '284977': {name: Mt. Everest, number: 'G5120', barcode: '4048500284977', hex: '#60A1B8'}
+        '284984': {name: Mt. Fuji, number: 'G5140', barcode: '4048500284984', hex: '#477283'}
+        '284991': {name: Fjord, number: 'G5150', barcode: '4048500284991', hex: '#255162'}
+        '285004': {name: Deep Sea, number: 'G5160', barcode: '4048500285004', hex: '#0B353F'}
+        '285011': {name: Navy, number: 'G5170', barcode: '4048500285011', hex: '#062331'}
+        '285028': {name: Venom, number: 'G6000', barcode: '4048500285028', hex: '#E5EECE'}
+        '285035': {name: Linden Green, number: 'G6010', barcode: '4048500285035', hex: '#C5DDA8'}
+        '285042': {name: Green Apple, number: 'G6020', barcode: '4048500285042', hex: '#A3C96D'}
+        '285059': {name: Lime, number: 'G6030', barcode: '4048500285059', hex: '#ADC70B'}
+        '285066': {name: Lawn Green, number: 'G6040', barcode: '4048500285066', hex: '#7EB125'}
+        '285073': {name: Greenery, number: 'G6050', barcode: '4048500285073', hex: '#008332'}
+        '285080': {name: Fern Green, number: 'G6060', barcode: '4048500285080', hex: '#006030'}
+        '285097': {name: Smaragd Green, number: 'G6070', barcode: '4048500285097', hex: '#005129'}
+        '285103': {name: Jungle Green, number: 'G6080', barcode: '4048500285103', hex: '#003B24'}
+        '285110': {name: Deep Forest, number: 'G6090', barcode: '4048500285110', hex: '#00301F'}
+        '285127': {name: Liberty, number: 'G6100', barcode: '4048500285127', hex: '#EEF5E3'}
+        '285134': {name: Malachite Light, number: 'G6120', barcode: '4048500285134', hex: '#AFD8C1'}
+        '285141': {name: Malachite, number: 'G6130', barcode: '4048500285141', hex: '#65B79A'}
+        '285158': {name: Malachite Dark, number: 'G6150', barcode: '4048500285158', hex: '#3A8469'}
+        '285165': {name: Pine, number: 'G6160', barcode: '4048500285165', hex: '#006D58'}
+        '285172': {name: Venice, number: 'G6200', barcode: '4048500285172', hex: '#E5F1E6'}
+        '285189': {name: CAN2 Cool Candy, number: 'G6210', barcode: '4048500285189', hex: '#C1E2E0'}
+        '285196': {name: Pool, number: 'G6230', barcode: '4048500285196', hex: '#93D1D9'}
+        '285202': {name: Dolphins, number: 'G6250', barcode: '4048500285202', hex: '#50ADC5'}
+        '285219': {name: Aqua, number: 'G6260', barcode: '4048500285219', hex: '#0086A2'}
+        '285226': {name: Reef, number: 'G6270', barcode: '4048500285226', hex: '#006275'}
+        '285233': {name: Petrol, number: 'G6280', barcode: '4048500285233', hex: '#00363F'}
+        '285240': {name: Pebble, number: 'G7000', barcode: '4048500285240', hex: '#F1EFEA'}
+        '285257': {name: Marble, number: 'G7010', barcode: '4048500285257', hex: '#E1E2E2'}
+        '285264': {name: Wall, number: 'G7020', barcode: '4048500285264', hex: '#C6C7C6'}
+        '285271': {name: Iron Curtain, number: 'G7030', barcode: '4048500285271', hex: '#ACAAA3', metallic: false}
+        '285288': {name: Roof, number: 'G7050', barcode: '4048500285288', hex: '#7C7E7C'}
+        '285295': {name: Gravel, number: 'G7060', barcode: '4048500285295', hex: '#626969'}
+        '285318': {name: Stealth, number: 'G7070', barcode: '4048500285318', hex: '#313C3F'}
+        '285332': {name: Coke, number: 'G7090', barcode: '4048500285332', hex: '#0E1514'}
+        '492747': {name: Dolomite, number: 'G7210', hex: '#F2EEE7'}
+        '492754': {name: Ceramic, number: 'G7220', hex: '#E8E4DB'}
+        '492761': {name: Buzzard, number: 'G7230', hex: '#D5D3CA'}
+        '492778': {name: Yosemite, number: 'G7240', hex: '#DAD7C9'}
+        '492785': {name: Asphalt, number: 'G7250', hex: '#A09F9A'}
+        '492792': {name: Meteorite, number: 'G7260', hex: '#76726B'}
+        '492808': {name: Basalt, number: 'G7270', hex: '#55524D'}
+        '285349': {name: Elm, number: 'G8000', barcode: '4048500285349', hex: '#F7F0CE'}
+        '285363': {name: Sahara Yellow, number: 'G8010', barcode: '4048500285363', hex: '#E5D49C'}
+        '285394': {name: Sahara Beige, number: 'G8020', barcode: '4048500285394', hex: '#DABA7F'}
+        '285400': {name: Duck Season, number: 'G8040', barcode: '4048500285400', hex: '#B29260'}
+        '285417': {name: Salmon, number: 'G8070', barcode: '4048500285417', hex: '#F3A68C'}
+        '285424': {name: Dirty Apricot, number: 'G8080', barcode: '4048500285424', hex: '#D78366'}
+        '285448': {name: Aubergine, number: 'G8085', barcode: '4048500285448', hex: '#351E1F'}
+        '285455': {name: Nougat, number: 'G8090', barcode: '4048500285455', hex: '#B77452'}
+        '285462': {name: Orange Brown, number: 'G8100', barcode: '4048500285462', hex: '#7D3924'}
+        '285479': {name: Rusto Coat, number: 'G8110', barcode: '4048500285479', hex: '#912B2F'}
+        '285486': {name: Wine Red, number: 'G8115', barcode: '4048500285486', hex: '#3E161B'}
+        '285493': {name: Cacao, number: 'G8120', barcode: '4048500285493', hex: '#54311F'}
+        '285509': {name: Anthracite, number: 'G8145', barcode: '4048500285509', hex: '#192120'}
+        '285516': {name: Concrete, number: 'G8150', barcode: '4048500285516', hex: '#353028'}
+        '285523': {name: Lip, number: 'G8170', barcode: '4048500285523', hex: '#934D54'}
+        '285530': {name: Paris, number: 'G8175', barcode: '4048500285530', hex: '#CBB5BF'}
+        '285547': {name: Brain, number: 'G8180', barcode: '4048500285547', hex: '#D6C4BF'}
+        '285554': {name: Flesh, number: 'G8190', barcode: '4048500285554', hex: '#D5BFB9'}
+        '285561': {name: '100% Yellow', number: 'P1000', hex: '#FFEE00'}
+        '285578': {name: '100% Cyan', number: 'P2000', barcode: '4048500285578', hex: '#00AEC7'}
+        '285585': {name: '100% Magenta', number: 'P3000', barcode: '4048500285585', hex: '#D00065'}
+        '283604': {name: Shrimp Pastel, number: 'CL2100', barcode: '4048500283604', hex: '#F8BDB2'}
+        '283611': {name: Shrimp, number: 'CL2120', barcode: '4048500283611', hex: '#F29C86'}
+        '283628': {name: Shrimp Dark, number: 'CL2130', barcode: '4048500283628', hex: '#EF8464'}
+        '283635': {name: Louie Lilac, number: 'CL4300', barcode: '4048500283635', hex: '#1E2357'}
+        '283642': {name: Denim Light, number: 'CL5200', barcode: '4048500283642', hex: '#C9E1F3'}
+        '283659': {name: Denim, number: 'CL5210', barcode: '4048500283659', hex: '#99C6E3'}
+        '283666': {name: Denim Stonewashed, number: 'CL5220', barcode: '4048500283666', hex: '#6598C6'}
+        '283680': {name: Poison Pastel, number: 'CL6300', barcode: '4048500283680', hex: '#EEE436'}
+        '283697': {name: Poison Light, number: 'CL6310', barcode: '4048500283697', hex: '#E4E028'}
+        '283703': {name: Poison, number: 'CL6320', barcode: '4048500283703', hex: '#C8D215'}
+        '283710': {name: Poison Dark, number: 'CL6330', barcode: '4048500283710', hex: '#ADC70B'}
+        '283727': {name: Olive Green, number: 'CL6340', barcode: '4048500283727', hex: '#494F1F'}
+        '283734': {name: Manila Light, number: 'CL6400', barcode: '4048500283734', hex: '#A7A97A'}
+        '283741': {name: Manila Green, number: 'CL6410', barcode: '4048500283741', hex: '#838663'}
+        '283758': {name: Manila Dark, number: 'CL6420', barcode: '4048500283758', hex: '#46412C'}
+        '283765': {name: Sand, number: 'CL8300', barcode: '4048500283765', hex: '#B89247'}
+        '283796': {name: Hazelnut, number: 'CL8310', barcode: '4048500283796', hex: '#80441E'}
+        '283802': {name: Chestnut, number: 'CL8320', barcode: '4048500283802', hex: '#4E1A1B'}
+        '285592': {name: Shock Yellow Light, number: 'S1000', barcode: '4048500285592', hex: '#FFDE09'}
+        '285608': {name: Shock Yellow, number: 'S1010', barcode: '4048500285608', hex: '#FCBC00'}
+        '285615': {name: Shock Orange Light, number: 'S2000', barcode: '4048500285615', hex: '#EF7D0A'}
+        '285622': {name: Shock Orange, number: 'S2010', barcode: '4048500285622', hex: '#EA5B18'}
+        '285639': {name: Shock Orange Dark, number: 'S2020', barcode: '4048500285639', hex: '#E6301D'}
+        '285646': {name: Shock Red, number: 'S3000', barcode: '4048500285646', hex: '#CB0D1F'}
+        '285653': {name: Shock KENT Blood Red, number: 'S3020', barcode: '4048500285653', hex: '#AF151A'}
+        '285660': {name: Shock Pink Light, number: 'S4000', barcode: '4048500285660', hex: '#E888B2'}
+        '285677': {name: Shock Pink, number: 'S4010', barcode: '4048500285677', hex: '#C73475'}
+        '285684': {name: Shock Lilac, number: 'S4220', barcode: '4048500285684', hex: '#312C66'}
+        '285691': {name: Shock Blue Light, number: 'S5000', barcode: '4048500285691', hex: '#7FC5D3'}
+        '285707': {name: Shock Blue, number: 'S5010', barcode: '4048500285707', hex: '#004D91'}
+        '285714': {name: Shock Blue Dark, number: 'S5020', barcode: '4048500285714', hex: '#05356C'}
+        '285721': {name: Shock Green Light, number: 'S6000', barcode: '4048500285721', hex: '#7EB627'}
+        '285738': {name: Shock Green, number: 'S6010', barcode: '4048500285738', hex: '#007A37'}
+        '285745': {name: Shock Green Dark, number: 'S6020', barcode: '4048500285745', hex: '#00612F'}
+        '285752': {name: Shock Brown Light, number: 'S8000', barcode: '4048500285752', hex: '#B1592A'}
+        '285769': {name: Shock Brown, number: 'S8010', barcode: '4048500285769', hex: '#5A3121'}
+        '285776': {name: Shock Brown Dark, number: 'S8020', barcode: '4048500285776', hex: '#312111'}
+        '285783': {name: Shock Black, number: 'S9000', barcode: '4048500285783', hex: '#0C0C0A'}
+        '285790': {name: Shock White, number: 'S9100', barcode: '4048500285790', hex: '#FFFFFF'}
+        '285806': {name: Shock White Cream, number: 'S9110', barcode: '4048500285806', hex: '#F8F5E9'}
+        '285820': {name: Shock White Pure, number: 'S9120', barcode: '4048500285820', hex: '#FFFFFF'}
+        '419331': {name: Transparent Yellow Cab, number: 'T1220', hex: '#FFD571'}
+        '419362': {name: Transparent Ketchup, number: 'T3040', hex: '#B80D25'}
+        '419379': {name: Transparent Cherry Blossom, number: 'T3150', hex: '#8C0B5E'}
+        '419393': {name: Transparent Ultramarine, number: 'T5080', hex: '#2569B1'}
+        '419423': {name: Transparent Olive Green, number: 'T6340', hex: '#6C753F'}
+        '419430': {name: Transparent Gravel, number: 'T7060', hex: '#8C9393'}
+        '419461': {name: Transparent Hazelnut, number: 'T8310', hex: '#905C3B'}
+        '285899': {name: Transparent Black, number: 'T9000', hex: '#030201'}
+        '285905': {name: Transparent White, number: 'T9100', hex: '#E7E2E2'}
+        '283819': {name: Flash Yellow, number: 'F1000', barcode: '4048500283819', hex: '#F7FF73'}
+        '283826': {name: Power Orange, number: 'F2000', barcode: '4048500283826', hex: '#FF7545'}
+        '283833': {name: Fire Red, number: 'F3000', barcode: '4048500283833', hex: '#FE0001'}
+        '283840': {name: Gleaming Pink, number: 'F4000', hex: '#FF00FF'}
+        '283864': {name: Flame Blue, number: 'F5000', barcode: '4048500283864', hex: '#00AFFF'}
+        '283888': {name: Acid Green, number: 'F6000', barcode: '4048500283888', hex: '#4EF684'}
+        '521409': {name: Active Cyan, number: 'F6200', hex: '#00FEF5'}
+        '439537': {name: Disco White, number: 'F9100', barcode: '4048500439537', hex: '#F7FCFF'}
+        '285929': {name: Silver Matt, number: 'M1100', hex: '#9B9B9B', metallic: true}
+        '369759': {name: Gold Matt, number: 'M3010', hex: '#806E44', metallic: true}
+        '285912': {name: Silverchrome, number: 'M1000', barcode: '4048500285912', metallic: true}
+        '285936': {name: Copperchrome, number: 'M2000', hex: '#996633', metallic: true}
+        '285943': {name: Goldchrome, number: 'M3000', hex: '#AF9A6A', metallic: true}
+    # In the catalogue of 2023, and no more in the shop.
+    - set: GOLD
+      url: https://cdn.shopify.com/s/files/1/2228/7429/files/MONTANA-ACRYLIC-CATALOGUE-2023.pdf
+      volumeMl: 400
+      container: spray
+      status: suspected-discontinued
+      statedBy: maker-print
+      paints:
+        T1440: {name: Transparent Toffee}
+        T2090: {name: Transparent Red Orange}
+        T4260: {name: Transparent Black Purple}
+        T6070: {name: Transparent Smaragd Green}
+        T6270: {name: Transparent Reef}
+        T8020: {name: Transparent Sahara Beige}
+        T8110: {name: Transparent Rusto Coat}
+        T8320: {name: Transparent Chestnut}
+    - set: BLUE
+      url: https://www.montana-cans.com/Montana-BLUE-400ml-Colors/105428M
+      volumeMl: 400
+      container: spray
+      paints:
+        '105428': {name: Sorbet, number: 'BLU 1005', hex: '#FFF3B2'}
+        '105434': {name: Stuart Yellow, number: 'BLU 1020', hex: '#FFE611'}
+        '105435': {name: Mango Tango, number: 'BLU 1030', hex: '#F4C123'}
+        '105436': {name: Corny, number: 'BLU 1040', hex: '#E89D18'}
+        '105437': {name: Korma, number: 'BLU 1060', hex: '#CB7E36'}
+        '105438': {name: Soft Bloom, number: 'BLU 2120', hex: '#F7BBB0'}
+        '105439': {name: Poppy, number: 'BLU 2130', hex: '#F4A09D'}
+        '105440': {name: Slushy, number: 'BLU 2140', hex: '#EE7064'}
+        '105441': {name: Groove Orange, number: 'BLU 2150', hex: '#EA542D'}
+        '105442': {name: Autumn Leaf, number: 'BLU 2170', hex: '#9C4937'}
+        '105443': {name: Clockwork Orange, number: 'BLU 2240', hex: '#F08208'}
+        '105444': {name: Pure Orange, number: 'BLU 2260', hex: '#E9640B'}
+        '105445': {name: Blood Orange, number: 'BLU 2290', hex: '#DF3924'}
+        '105446': {name: Bulls Red, number: 'BLU 3005', hex: '#DA0F23'}
+        '105447': {name: Salsa, number: 'BLU 3020', hex: '#B7283D'}
+        '105448': {name: Noble Red, number: 'BLU 3030', hex: '#811F28'}
+        '105449': {name: Cabernet, number: 'BLU 3060', hex: '#541112'}
+        '105450': {name: Cosmopolitan, number: 'BLU 3140', hex: '#E14E73'}
+        '105451': {name: Powder Blush, number: 'BLU 3210', hex: '#EFC9DD'}
+        '105452': {name: Daft Pink, number: 'BLU 3220', hex: '#EDA9C0'}
+        '105453': {name: Kirby, number: 'BLU 3230', hex: '#E57CAF'}
+        '105454': {name: Flirt, number: 'BLU 3240', hex: '#D14A94'}
+        '105455': {name: Purple Fantasy, number: 'BLU 3250', hex: '#AF3477'}
+        '105456': {name: Cherry Blossom, number: 'BLU 3260', hex: '#8B195E'}
+        '105457': {name: White Lilac, number: 'BLU 4105', hex: '#D2C1DD'}
+        '105458': {name: Light Lilac, number: 'BLU 4120', hex: '#A99AC7'}
+        '105459': {name: Teen Spirit, number: 'BLU 4140', hex: '#7C6EAD'}
+        '105460': {name: Blue Velvet, number: 'BLU 4150', hex: '#362D69'}
+        '105461': {name: Crocus, number: 'BLU 4205', hex: '#CDB7D4'}
+        '105462': {name: Viola, number: 'BLU 4220', hex: '#AC86B7'}
+        '105463': {name: Valerie, number: 'BLU 4250', hex: '#6F3180'}
+        '105464': {name: Chilled Blue, number: 'BLU 5010', hex: '#ACD6EF'}
+        '105465': {name: Blue Diamond, number: 'BLU 5020', hex: '#68AEE1'}
+        '105466': {name: Morpho, number: 'BLU 5030', hex: '#377EC2'}
+        '105467': {name: Sky Blue, number: 'BLU 5040', hex: '#008CC8'}
+        '105468': {name: Blue Tang, number: 'BLU 5050', hex: '#215FAA'}
+        '105469': {name: Shock Blue, number: 'BLU 5060', hex: '#074C91'}
+        '105471': {name: Space Jam, number: 'BLU 5070', hex: '#2D3E64'}
+        '105472': {name: Sardinia, number: 'BLU 5310', hex: '#71D7E2'}
+        '105473': {name: Surf, number: 'BLU 5320', hex: '#00C2CC'}
+        '105474': {name: Grotto, number: 'BLU 5340', hex: '#0C7E92'}
+        '105475': {name: Teal, number: 'BLU 5350', hex: '#37626D'}
+        '105476': {name: Polar Light, number: 'BLU 5410', hex: '#ACEAE1'}
+        '105477': {name: Shining Mint, number: 'BLU 5420', hex: '#6BD6CE'}
+        '105478': {name: Miami, number: 'BLU 5440', hex: '#04AEB2'}
+        '105479': {name: Adriatic Blue, number: 'BLU 5460', hex: '#057277'}
+        '105480': {name: Petrol, number: 'BLU 5470', hex: '#063E44'}
+        '105481': {name: Mamba, number: 'BLU 6010', hex: '#C4EA71'}
+        '105482': {name: Frogger, number: 'BLU 6020', hex: '#9ED342'}
+        '105483': {name: Midsummer, number: 'BLU 6030', hex: '#5AAD25'}
+        '105484': {name: Juicy Grass, number: 'BLU 6040', hex: '#2E7C2E'}
+        '105485': {name: Woodland, number: 'BLU 6060', hex: '#395941'}
+        '105486': {name: Smaragd Green, number: 'BLU 6070', hex: '#0D4A26'}
+        '105487': {name: Yellogree, number: 'BLU 6110', hex: '#CFD83E'}
+        '105488': {name: Pomelo, number: 'BLU 6130', hex: '#C8BB59'}
+        '105489': {name: Pepperoni Hot, number: 'BLU 6150', hex: '#8C852F'}
+        '105490': {name: Pebble, number: 'BLU 7005', hex: '#F1EFEA'}
+        '105491': {name: Sports Grey, number: 'BLU 7010', hex: '#E0E2E2'}
+        '105492': {name: Grey Parrot, number: 'BLU 7020', hex: '#BFBFC2'}
+        '105493': {name: Megalodon, number: 'BLU 7030', hex: '#8F8F92'}
+        '105494': {name: Tunnel Grey, number: 'BLU 7040', hex: '#68696A'}
+        '105495': {name: Dungeon, number: 'BLU 7050', hex: '#474A50'}
+        '105496': {name: Anthracite, number: 'BLU 7080', hex: '#192120'}
+        '105497': {name: Buzzard, number: 'BLU 7120', hex: '#D7D5CB'}
+        '105498': {name: Asphalt, number: 'BLU 7130', hex: '#A19F9A'}
+        '105499': {name: Basalt, number: 'BLU 7160', hex: '#55524C'}
+        '105500': {name: Ivory, number: 'BLU 8005', hex: '#F6ECCA'}
+        '105501': {name: Beige, number: 'BLU 8025', hex: '#DAB781'}
+        '105502': {name: Sand, number: 'BLU 8030', hex: '#C6985B'}
+        '105503': {name: Duck Season, number: 'BLU 8040', hex: '#AB9276'}
+        '105504': {name: Doughy, number: 'BLU 8110', hex: '#EFD3BF'}
+        '105505': {name: Coffee Creme, number: 'BLU 8120', hex: '#DBB7A1'}
+        '105506': {name: Caramelo, number: 'BLU 8130', hex: '#CA957A'}
+        '105507': {name: Brownies, number: 'BLU 8140', hex: '#784A3A'}
+        '105508': {name: Bittersweet, number: 'BLU 8150', hex: '#4B3225'}
+        '105509': {name: Black, number: 'BLU 9000', hex: '#000000'}
+        '105510': {name: White, number: 'BLU 9100', hex: '#FFFFFF'}
+        '105511': {name: Fluor Yellow, number: 'BLU F1000', hex: '#F7FF72'}
+        '105512': {name: Fluor Orange, number: 'BLU F2000', hex: '#FE7545'}
+        '105513': {name: Fluor Red, number: 'BLU F3000', hex: '#FE0000'}
+        '105514': {name: Fluor Pink, number: 'BLU F4000', hex: '#FF00FF'}
+        '105515': {name: Fluor Green, number: 'BLU F6000', hex: '#4FF684'}
+    - set: Ultra Wide
+      url: https://www.montana-cans.com/Montana-ULTRA-WIDE-750ml/486968
+      volumeMl: 750
+      container: spray
+      paints:
+        '520464': {name: Kicking Yellow, barcode: '4048500520464', hex: '#FFDA15'}
+        '100378': {name: Halloween, hex: '#E85011'}
+        '383632': {name: Red, barcode: '4048500383632', hex: '#CB031C'}
+        '486968': {name: Royal Purple, barcode: '4048500486968', hex: '#62579B'}
+        '533464': {name: Light Blue, barcode: '4048500533464', hex: '#00A2D3'}
+        '383625': {name: Blue, barcode: '4048500383625', hex: '#004C91'}
+        '533457': {name: Power Green, barcode: '4048500533457', hex: '#68B028'}
+        '486951': {name: Nappies, barcode: '4048500486951', hex: '#3DC6AC'}
+        '100377': {name: Shark, hex: '#999A92'}
+        '346774': {name: Black, barcode: '4048500346774', hex: '#000000'}
+        '520471': {name: Snow White, barcode: '4048500520471', hex: '#FFFFFF'}
+        '344459': {name: Silverchrome, barcode: '4048500344459', hex: '#8D8D8D', metallic: true}
+    - set: Silverchrome
+      url: https://www.montana-cans.com/Montana-SILVERCHROME-600ml/256905
+      volumeMl: 600
+      container: spray
+      paints:
+        '256905': {name: Silverchrome, metallic: true}
+    - set: Tarblack
+      url: https://www.montana-cans.com/Montana-TARBLACK-500ml/257377
+      volumeMl: 500
+      container: spray
+      paints:
+        '257377': {name: Tarblack}
+        '401435': {name: Blackout Tarblack, volumeMl: 400}
+    - set: Chalk
+      url: https://www.montana-cans.com/Montana-CHALK-400ml/376238
+      volumeMl: 400
+      container: spray
+      paints:
+        '376085': {name: Yellow, number: 'CH 1050', barcode: '4048500376085', hex: '#FFDF00'}
+        '376092': {name: Orange, number: 'CH 2010', barcode: '4048500376092', hex: '#FF5A00'}
+        '376115': {name: Red, number: 'CH 3000', barcode: '4048500376115', hex: '#E22118'}
+        '376122': {name: Pink, number: 'CH 4050', barcode: '4048500376122', hex: '#EE28E7'}
+        '376139': {name: Violet, number: 'CH 4150', barcode: '4048500376139', hex: '#A046E6'}
+        '376153': {name: Blue, number: 'CH 5050', barcode: '4048500376153', hex: '#3147C8'}
+        '376177': {name: Green, number: 'CH 6050', barcode: '4048500376177', hex: '#29C425'}
+        '376184': {name: Turquoise, number: 'CH 6120', barcode: '4048500376184', hex: '#00A0AB'}
+        '376221': {name: Black, number: 'CH 9000', barcode: '4048500376221', hex: '#030506'}
+        '376238': {name: White, number: 'CH 9100', barcode: '4048500376238', hex: '#FFFFFF'}
+    - set: Concrete
+      url: https://www.montana-cans.com/Montana-CONCRETE-400ml/100255M
+      volumeMl: 400
+      container: spray
+      paints:
+        '100255': {name: City Hall, number: 'ECO7010'}
+        '100256': {name: Empire, number: 'ECO7120'}
+        '100257': {name: Pantheon, number: 'ECO7150'}
+    - set: Crackle
+      url: https://www.montana-cans.com/Montana-CRACKLE-400ml/418495
+      volumeMl: 400
+      container: spray
+      paints:
+        '104259': {name: Yellow Cab, number: 'EC1220'}
+        '104260': {name: Begonia Pink, number: 'EC3010'}
+        '104261': {name: Rich Lilac, number: 'EC4130'}
+        '418440': {name: Gentian Blue, number: 'EC5010', barcode: '4048500418440'}
+        '104262': {name: Blue Denim, number: 'EC5220'}
+        '418457': {name: Patina Green, number: 'EC6000', barcode: '4048500418457', hex: '#3C7460'}
+        '418464': {name: Squirrel Grey, number: 'EC7000', barcode: '4048500418464', hex: '#7A888E'}
+        '418471': {name: Copper Brown, number: 'EC8004', barcode: '4048500418471', hex: '#8D4931', metallic: false}
+        '418488': {name: Pure White, number: 'EC9010', barcode: '4048500418488', hex: '#FFFFFF'}
+        '418495': {name: Traffic Black, number: 'EC9017', barcode: '4048500418495', hex: '#2A292A'}
+    - set: Glitter
+      url: https://www.montana-cans.com/Montana-GLITTER-400ml/495175
+      volumeMl: 400
+      container: spray
+      paints:
+        '495175': {name: Cosmos, barcode: '4048500495175', hex: '#06AEDB', metallic: true}
+        '415425': {name: Silver, barcode: '4048500415425', metallic: true}
+        '495083': {name: X-Mas Red, barcode: '4048500495083', hex: '#990D1A', metallic: true}
+        '495106': {name: Amethyst, barcode: '4048500495106', hex: '#5917A4', metallic: true}
+        '495076': {name: Dusty Gold, barcode: '4048500495076', hex: '#FDD784', metallic: true}
+        '463051': {name: Hologram, metallic: true}
+    - set: Granit
+      url: https://www.montana-cans.com/Montana-GRANIT-400ml/415388
+      volumeMl: 400
+      container: spray
+      paints:
+        '415388': {name: Light Grey, number: 'EG7000', barcode: '4048500415388'}
+        '415395': {name: Grey, number: 'EG7050', barcode: '4048500415395', hex: '#5E5E5E'}
+        '415418': {name: Brown, number: 'EG8000', barcode: '4048500415418', hex: '#8B4513'}
+        '415401': {name: Black, number: 'EG9000', barcode: '4048500415401', hex: '#000000'}
+    - set: Marble
+      url: https://www.montana-cans.com/Montana-MARBLE-400ml/415357
+      volumeMl: 400
+      container: spray
+      paints:
+        '100092': {name: Yellow, number: 'EM1000', hex: '#FFD800'}
+        '493935': {name: Red, number: 'EM3000', hex: '#FE2E2E'}
+        '493942': {name: Blue, number: 'EM5000', hex: '#0174DF'}
+        '522826': {name: Pastel Green, number: 'EM6100'}
+        '100093': {name: Grey, number: 'EM7000', hex: '#808080'}
+        '415357': {name: Black, number: 'EM9000', barcode: '4048500415357', hex: '#000000'}
+        '415364': {name: White, number: 'EM9100'}
+        '508134': {name: Gold, number: 'EMGOLD', barcode: '4048500508134', hex: '#B59757', metallic: true}
+        '415371': {name: Silver, number: 'EMSILVER', barcode: '4048500415371', hex: '#C0C0C0', metallic: true}
+        '100091': {name: Copper, number: 'EMCOP', hex: '#B87333', metallic: true}
+    - set: Metallic
+      url: https://www.montana-cans.com/Montana-METALLIC-400ml/448683
+      volumeMl: 400
+      container: spray
+      paints:
+        '494130': {name: Titanium, number: 'EMC1010', hex: '#B2B3B7', metallic: true}
+        '494123': {name: Aztec Gold, number: 'EMC1030', hex: '#C39953', metallic: true}
+        '448683': {name: Gold, number: 'EMC1050', barcode: '4048500448683', metallic: true}
+        '448690': {name: Champagner, number: 'EMC2010', hex: '#F7E7CE', metallic: true}
+        '448706': {name: Copper, number: 'EMC2050', hex: '#B87333', metallic: true}
+        '473043': {name: Red, number: 'EMC3020', hex: '#FF0000', metallic: true}
+        '473050': {name: Rosé, number: 'EMC3110', hex: '#EEB4B4', metallic: true}
+        '473067': {name: Plum, number: 'EMC4230', hex: '#7A378B', metallic: true}
+        '448713': {name: Ice Blue, number: 'EMC5030', hex: '#D4F0FF', metallic: true}
+        '494116': {name: Avocado Green, number: 'EMC6040', hex: '#71A871', metallic: true}
+        '448720': {name: Tennessee, number: 'EMC6210', hex: '#2FD1DB', metallic: true}
+        '448737': {name: Caribbean, number: 'EMC6250', hex: '#46AEB2', metallic: true}
+        '448744': {name: Silver, number: 'EMC7010', hex: '#D3D3D3', metallic: true}
+        '448751': {name: Graphit, number: 'EMC7060', hex: '#A19E99', metallic: true}
+        '448768': {name: Black, number: 'EMC9000', hex: '#000000', metallic: true}
+    - set: Nightglow
+      url: https://www.montana-cans.com/Montana-NIGHTGLOW-400ml/448485
+      volumeMl: 400
+      container: spray
+      paints:
+        '448485': {name: Luminescent Green, number: 'NG1000', barcode: '4048500448485', hex: '#AEF6C4'}
+        '448492': {name: Luminescent Orange, number: 'NG2000', barcode: '4048500448492', hex: '#FFCE5E'}
+    - set: Rust
+      url: https://www.montana-cans.com/Montana-RUST-400ml/532573M
+      volumeMl: 400
+      container: spray
+      paints:
+        '532573': {name: Orange Brown, number: 'ER8000', barcode: '4048500532573'}
+        '532580': {name: Brown, number: 'ER8100'}
+    - set: Stencil Spray
+      url: https://www.montana-cans.com/Montana-STENCIL-Spray-400ml/472725M
+      volumeMl: 400
+      container: spray
+      paints:
+        '472732': {name: Black, number: 'Stencil 9000', hex: '#000000'}
+        '472725': {name: White, number: 'Stencil 9100', hex: '#FFFFFF'}
+    - set: Effect Sprays
+      url: https://www.montana-cans.com/Montana-Texture-400ml/415432
+      volumeMl: 400
+      container: spray
+      paints:
+        '415432': {name: Texture}
+        '449826': {name: UV-Effect Transparent, finish: Satin}
+        '477041': {name: Vintage, finish: Satin}
+    - set: Varnish
+      url: https://www.montana-cans.com/Montana-VARNISH-400ml/376375
+      volumeMl: 400
+      container: spray
+      paints:
+        '376351': {name: Varnish Gloss, number: 'T1000', barcode: '4048500376351'}
+        '376368': {name: Varnish Semi-Gloss, number: 'T1005', barcode: '4048500376368'}
+        '376375': {name: Varnish Matte, number: 'T1010', barcode: '4048500376375'}
+    - set: Primer
+      url: https://www.montana-cans.com/Montana-PRIMER-400ml-Universal/376313
+      volumeMl: 400
+      container: spray
+      paints:
+        '376313': {name: Universal Primer, finish: Satin}
+        '376337': {name: Polystyrene Primer, finish: Matte}
+        '376344': {name: Plastic Primer, finish: Satin}
+        '376320': {name: Metal Primer, finish: Matte, metallic: false}
+        '518089': {name: Aluminium Primer, number: 'T2450', finish: Matte}
+    - set: Acrylic Paint
+      url: https://www.montana-cans.com/Montana-ACRYLIC-PAINT-Refill-25ml/346507
+      volumeMl: 25
+      container: bottle
+      paints:
+        '323522': {name: Shock Yellow Light, number: 'S1000', barcode: '4048500323522', hex: '#FFDE09'}
+        '323546': {name: Shock Orange Light, number: 'S2000', barcode: '4048500323546', hex: '#EF7D0A'}
+        '323553': {name: Shock Orange, number: 'S2010', barcode: '4048500323553', hex: '#EA5B18'}
+        '323577': {name: Shock Red, number: 'S3000', barcode: '4048500323577', hex: '#CB0D1F'}
+        '323584': {name: Shock KENT Blood Red, number: 'S3020', barcode: '4048500323584', hex: '#AF151A'}
+        '323614': {name: Shock Lilac, number: 'S4220', barcode: '4048500323614', hex: '#312C66'}
+        '323621': {name: Shock Blue Light, number: 'S5000', barcode: '4048500323621', hex: '#7FC5D3'}
+        '323669': {name: Shock Green, number: 'S6010', barcode: '4048500323669', hex: '#007A37'}
+        '323676': {name: Shock Green Dark, number: 'S6020', barcode: '4048500323676', hex: '#00612F'}
+        '323683': {name: Shock Brown Light, number: 'S8000', barcode: '4048500323683', hex: '#B1592A'}
+        '323706': {name: Shock Brown Dark, number: 'S8020', barcode: '4048500323706', hex: '#312111'}
+        '323713': {name: Shock Black, number: 'S9000', barcode: '4048500323713', hex: '#0C0C0A'}
+        '323720': {name: Shock White Pure, number: 'S9120', barcode: '4048500323720', hex: '#FFFFFF'}
+        '346491': {name: Royal Red, number: '3060', barcode: '4048500346491', hex: '#721D23'}
+        '346507': {name: Malachite Light, number: '6120', barcode: '4048500346507', hex: '#AFD8C1'}
+        '323744': {name: Iron Curtain, number: '7030', barcode: '4048500323744', hex: '#ACAAA3', metallic: false}
+        '323751': {name: Gravel, number: '7060', barcode: '4048500323751', hex: '#626969'}
+        '346460': {name: '100% Cyan', barcode: '4048500346460', hex: '#00AEC7'}
+        '371578': {name: Gold Matt, barcode: '4048500371578', hex: '#826107', metallic: true}
+        '371585': {name: Copper Matt, barcode: '4048500371585', hex: '#806031', metallic: true}
+        '323737': {name: Silver Matt, barcode: '4048500323737', hex: '#999999', metallic: true}
+        '346415': {name: Flash Yellow, number: 'F1000', barcode: '4048500346415', hex: '#F7FF73'}
+        '346453': {name: Power Orange, number: 'F2000', barcode: '4048500346453', hex: '#FF7545'}
+        '346422': {name: Fire Red, number: 'F3000', barcode: '4048500346422', hex: '#FE0001'}
+        '323775': {name: Shock Yellow, number: 'S1010', barcode: '4048500323775', hex: '#FCBC00', volumeMl: 180}
+        '323874': {name: Shock Pink Light, number: 'S4000', barcode: '4048500323874', hex: '#E888B2', volumeMl: 180}
+        '323935': {name: Shock Green Light, number: 'S6000', barcode: '4048500323935', hex: '#7EB627', volumeMl: 180}
+        '323973': {name: Shock Brown, number: 'S8010', barcode: '4048500323973', hex: '#5A3121', volumeMl: 180}
+        '357992': {name: Varnish Gloss, finish: Gloss, volumeMl: 180}
+    # In the catalogue of 2023, and no more in the shop.
+    - set: Acrylic Paint
+      url: https://cdn.shopify.com/s/files/1/2228/7429/files/MONTANA-ACRYLIC-CATALOGUE-2023.pdf
+      volumeMl: 25
+      container: bottle
+      status: suspected-discontinued
+      statedBy: maker-print
+      paints:
+        - {name: Shock Orange Dark}
+        - {name: Shock Pink}
+        - {name: Shock Blue}
+        - {name: Shock Blue Dark}
+        - {name: Make-Up}
+        - {name: Sahara Beige}
+        - {name: Gleaming Pink}
+        - {name: Acid Green}
+    - set: Acrylic Marker
+      url: https://www.montana-cans.com/Montana-ACRYLIC-Marker-2mm-Fine/323072
+      container: marker
+      paints:
+        '322839': {name: Shock Yellow, number: 'S1010', hex: '#FCBC00'}
+        '322846': {name: Shock Orange Light, number: 'S2000', barcode: '4048500322846', hex: '#EF7D0A'}
+        '322860': {name: Shock Orange Dark, number: 'S2020', barcode: '4048500322860', hex: '#E6301D'}
+        '322877': {name: Shock Red, number: 'S3000', hex: '#CB0D1F'}
+        '322990': {name: Shock Blue Dark, number: 'S5020', barcode: '4048500322990', hex: '#05356C'}
+        '323010': {name: Shock Green Light, number: 'S6000', barcode: '4048500323010', hex: '#7EB627'}
+        '323072': {name: Shock Black, number: 'S9000', barcode: '4048500323072', hex: '#0C0C0A'}
+        '323089': {name: Shock White Pure, number: 'S9120', barcode: '4048500323089', hex: '#FFFFFF'}
+        '346385': {name: Make-Up, barcode: '4048500346385', hex: '#DAAD92'}
+        '346408': {name: Malachite Light, barcode: '4048500346408', hex: '#AFD8C1'}
+        '323102': {name: Iron Curtain, barcode: '4048500323102', hex: '#ACAAA3', metallic: false}
+        '346392': {name: Royal Red, barcode: '4048500346392', hex: '#721D23'}
+        '346378': {name: Sahara Beige, barcode: '4048500346378', hex: '#DABA7F'}
+        '346293': {name: Flash Yellow, number: 'F1000', hex: '#F7FF73'}
+        '346354': {name: Power Orange, number: 'F2000', hex: '#FF7545'}
+        '346309': {name: Fire Red, number: 'F3000', hex: '#FE0001'}
+        '371486': {name: Copper Matt, barcode: '4048500371486', hex: '#8D4931', metallic: true}
+        '371479': {name: Gold Matt, barcode: '4048500371479', hex: '#826107', metallic: true}
+        '323126': {name: Shock Yellow Light, number: 'S1000', barcode: '4048500323126', hex: '#FFDE09'}
+        '323188': {name: Shock KENT Blood Red, number: 'S3020', hex: '#AF151A'}
+        '323225': {name: Shock Blue Light, number: 'S5000', hex: '#7FC5D3'}
+        '323232': {name: Shock Blue, number: 'S5010', hex: '#004D91'}
+        '323355': {name: Shock Green, number: 'S6010', hex: '#007A37'}
+        '323461': {name: Gravel, number: '7060', barcode: '4048500323461', hex: '#626969'}
+        '323379': {name: Shock Brown Light, number: 'S8000', barcode: '4048500323379', hex: '#B1592A'}
+        '323386': {name: Shock Brown, number: 'S8010', barcode: '4048500323386', hex: '#5A3121'}
+        '323393': {name: Shock Brown Dark, number: 'S8020', barcode: '4048500323393', hex: '#312111'}
+        '322730': {name: Shock Pink Light, number: 'S4000', barcode: '4048500322730', hex: '#E888B2'}
+        '322747': {name: Shock Lilac, number: 'S4220', barcode: '4048500322747', hex: '#312C66'}
+    # In the catalogue of 2023, and no more in the shop.
+    - set: Acrylic Marker
+      url: https://cdn.shopify.com/s/files/1/2228/7429/files/MONTANA-ACRYLIC-CATALOGUE-2023.pdf
+      container: marker
+      status: suspected-discontinued
+      statedBy: maker-print
+      paints:
+        - {name: Shock Orange}
+        - {name: Shock Pink}
+        - {name: Shock Green Dark}
+        - {name: Gleaming Pink}
+        - {name: Acid Green}
+        - {name: '100% Cyan'}
+        - {name: Silver Matt, metallic: true}
+    # The maker's chart, which a dealer keeps. The maker says that it has ended this range.
+    - set: WHITE
+      url: https://color1.ru/upload/files/image/catalog/montana/Colorchart_Montana_WHITE_web.pdf
+      volumeMl: 400
+      container: spray
+      status: discontinued
+      statedBy: maker-print
+      paints:
+        '1020': {name: Saffron}
+        '5060': {name: Bavaria Blue}
+        '1050': {name: Ochre}
+        '5080': {name: Night Blue}
+        '1110': {name: Desert}
+        '5250': {name: Monaco}
+        '1130': {name: Malaria}
+        '6015': {name: Viper}
+        '1160': {name: Wild Willy}
+        '6020': {name: Caipirinha}
+        '1270': {name: King Kong}
+        '6040': {name: Grass Green}
+        '1300': {name: Brasil}
+        '6050': {name: Cactus}
+        '1310': {name: Sunflower}
+        '6080': {name: Greenblack}
+        '2060': {name: Bright Orange}
+        '6100': {name: Sea Breeze}
+        '2070': {name: Campari Orange}
+        '6110': {name: Soap}
+        '2080': {name: Sunset}
+        '6160': {name: New Wave}
+        '3010': {name: Chili}
+        '6220': {name: Wave}
+        '3090': {name: Redblack}
+        '6270': {name: Dark Wave}
+        '3140': {name: Hot Lips}
+        '6320': {name: Nemo}
+        '3320': {name: Pig}
+        '6340': {name: Tropicana}
+        '3350': {name: Lotus}
+        '7020': {name: Ice Bear}
+        '3360': {name: Fuchsia}
+        '7050': {name: Street}
+        '4020': {name: Oldie}
+        '7070': {name: B-52}
+        '4040': {name: Phantom}
+        '8020': {name: Rattle Snake}
+        '4105': {name: Sweet Violet}
+        '8030': {name: Fall}
+        '4140': {name: Lounge}
+        '8050': {name: Squirrel}
+        '4150': {name: "King's Purple"}
+        '8130': {name: Plaster}
+        '4230': {name: Kidney Beans}
+        '9000': {name: Black}
+        '5020': {name: Arctica}
+        '9100': {name: Ancient White}
+        '5030': {name: Light Blue}
+        '5040': {name: Heaven}
+    - set: WHITE
+      url: https://color1.ru/upload/files/image/catalog/montana/Colorchart_Montana_WHITE_web.pdf
+      volumeMl: 400
+      container: spray
+      status: discontinued
+      statedBy: maker-print
+      paints:
+        - {name: Silver, metallic: true}

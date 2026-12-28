@@ -3005,3 +3005,14 @@ delta-ceramcoat:
                '2072', '2585', '2006', '2053', '2023', '2109', '2425', '2424', '2022', '2453',
                '2657', '2090', '2440', '2057', '2452', '2543', '2542', '2436', '2512']
       sample: *delta
+montana-cans:
+  # The shop states the colours as numbers. WHITE, which has ended, has a bar of its colour on the maker's chart; the bar of
+  # its silver is a gradient and is left out.
+  charts:
+    - { id: colour-list, type: stated, source: montana-cans-site }
+    - id: white-chart
+      url: https://color1.ru/upload/files/image/catalog/montana/Colorchart_Montana_WHITE_web.pdf
+      codePattern: '[1-9][0-9]{3}'
+      pages: [2]
+      set: WHITE
+      sample: { dx: -50, dy: -1, width: 40, height: 7 }

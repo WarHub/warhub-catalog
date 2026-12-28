@@ -1,0 +1,34 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+#
+# The finish of a range is the "gloss level" of its page. The colours that the maker calls transparent let the ground show.
+name: Montana Cans
+maker: montana-cans
+madeFor: art
+ranges:
+  BLACK: {type: Spray, volumeMl: 400, container: spray, finish: Matte}
+  BLACK Spider: {type: Spray, volumeMl: 150, container: spray}
+  GOLD: {type: Spray, volumeMl: 400, container: spray, finish: Satin}
+  WHITE: {type: Spray, volumeMl: 400, container: spray, finish: Gloss}
+  BLUE: {type: Spray, volumeMl: 400, container: spray, finish: Matte}
+  Ultra Wide: {type: Spray, volumeMl: 750, container: spray, finish: Satin}
+  Silverchrome: {type: Spray, volumeMl: 600, container: spray}
+  Tarblack: {type: Spray, volumeMl: 500, container: spray, finish: Matte}
+  Chalk: {type: Spray, volumeMl: 400, container: spray, finish: Matte}
+  Concrete: {type: Spray, volumeMl: 400, container: spray}
+  Crackle: {type: Spray, volumeMl: 400, container: spray, finish: Matte}
+  Glitter: {type: Spray, volumeMl: 400, container: spray}
+  Granit: {type: Spray, volumeMl: 400, container: spray, finish: Matte}
+  Marble: {type: Spray, volumeMl: 400, container: spray, finish: Matte}
+  Metallic: {type: Spray, volumeMl: 400, container: spray}
+  Nightglow: {type: Spray, volumeMl: 400, container: spray, finish: Matte}
+  Rust: {type: Spray, volumeMl: 400, container: spray}
+  Stencil Spray: {type: Spray, volumeMl: 400, container: spray, finish: Matte}
+  Effect Sprays: {type: Spray, volumeMl: 400, container: spray}
+  Varnish: {type: Spray, role: varnish, volumeMl: 400, container: spray}
+  Primer: {type: Spray, role: primer, volumeMl: 400, container: spray}
+  Acrylic Paint: {type: Standard, volumeMl: 25, container: bottle, finish: Matte}
+  Acrylic Marker: {type: Marker, container: marker, finish: Matte}
+names:
+- {range: GOLD, name: '^Transparent', isClear: true}
+harvest:
+  isOnlySource: true
