@@ -1,0 +1,610 @@
+# The acrylics of H. Schmincke & Co., Erkrath, as its site shows them: one card per colour with number, name and
+# containers. A number is the first five digits of the article, which has three more for the size.
+# The line of artists' acrylics was renewed in 2025. What was before is on the page "archive PRIMAcryl", with a brochure
+# and a chart of 12/2020. The new line has many of its numbers again, for paints made otherwise, so old and new are
+# ranges of their own. So are the fluid ones: the maker sells them as "Fluid", and calls them identical in colour.
+# Colours: the renewed line has a flat coat of each colour, half on black and half on white; the white half is measured.
+# The old line is measured on its chart, without the 16 whose strip is too streaky. Metals have none. The cards of AERO
+# COLOR show a varnished shape, those of AKADEMIE a stroke on canvas and those of College a thick stroke: no colours.
+# Left out: brush cleaners and fixatives for drawings; oils, watercolours, gouache and pigments. The site states no
+# barcodes.
+#
+# Read by `warhub paints`.
+schmincke:
+  source: schmincke-colour-charts
+  lists:
+    - title: 'AERO COLOR Professional, colour chart'
+      url: https://www.schmincke.de/en/products/acryl/aero-color-professional
+      read: '2026-12-28'
+    - title: 'PRIMAcryl Professional, colour chart'
+      url: https://www.schmincke.de/en/products/acryl/primacryl
+      read: '2026-12-28'
+    - title: 'PRIMAcryl before 2025, archive page with brochure and chart of 12/2020'
+      url: https://www.schmincke.de/en/products/acryl/primacryl/archive-primacryl
+      read: '2026-12-28'
+    - title: 'AKADEMIE Acryl color, colour chart'
+      url: https://www.schmincke.de/en/products/acryl/akademier-acryl-color
+      read: '2026-12-28'
+    - title: 'College Acrylic, colour chart'
+      url: https://www.schmincke.de/en/products/acryl/colleger-acrylic
+      read: '2026-12-28'
+    - title: 'Mediums for acrylics, and the page of each'
+      url: https://www.schmincke.de/en/products/mediums/acrylic-mediums
+      read: '2026-12-28'
+  ranges:
+    # 28022 to 28072 are its "Candy Colours", 28821 to 28869 its "Total Cover" and 28900 to 28917 its effect colours.
+    - set: AERO COLOR Professional
+      url: https://www.schmincke.de/en/products/acryl/aero-color-professional
+      volumeMl: 28
+      container: dropper
+      paints:
+        '28022': {name: Sunflower Yellow, type: Transparent}
+        '28024': {name: Sunbeam Yellow, type: Transparent}
+        '28026': {name: Yellow-Gold, type: Transparent}
+        '28030': {name: Poppy Red, type: Transparent}
+        '28033': {name: Flame Red, type: Transparent}
+        '28036': {name: Wine Red, type: Transparent}
+        '28041': {name: Sky Blue, type: Transparent}
+        '28064': {name: Teak Brown, type: Transparent}
+        '28072': {name: Smoke Black, type: Transparent}
+        '28100': {name: Transparent White}
+        '28101': {name: Supra White Opaque}
+        '28200': {name: Titanium Yellow Green Shade}
+        '28201': {name: Lemon Yellow}
+        '28202': {name: Primary Yellow}
+        '28203': {name: Indian Yellow}
+        '28204': {name: Cadmium Orange Hue}
+        '28205': {name: Red Orange}
+        '28300': {name: Scarlet}
+        '28301': {name: Red Madder Dark}
+        '28302': {name: Carmine}
+        '28304': {name: Primary Magenta}
+        '28305': {name: Violet}
+        '28306': {name: Brilliant Red}
+        '28400': {name: Indigo}
+        '28401': {name: Prussian Blue}
+        '28402': {name: Ultramarine}
+        '28403': {name: Sapphire Blue}
+        '28404': {name: Cobalt Blue}
+        '28405': {name: Primary Blue Cyan}
+        '28406': {name: Turquoise Blue}
+        '28500': {name: Phthalo Green}
+        '28501': {name: Brilliant Green}
+        '28502': {name: Permanent Green}
+        '28503': {name: Olive Green}
+        '28504': {name: Chromium Oxide Green Brilliant}
+        '28600': {name: Gold Ochre}
+        '28601': {name: Sienna}
+        '28602': {name: Brown Brazil}
+        '28603': {name: Sepia}
+        '28604': {name: Burnt Sienna}
+        '28605': {name: Terra Rossa Light}
+        '28606': {name: Dark Brown}
+        '28700': {name: Pale Grey}
+        '28701': {name: Neutral Grey}
+        '28702': {name: Black}
+        '28821': {name: Brilliant Yellow}
+        '28826': {name: Naphtol Orange}
+        '28831': {name: Cadmium Red Hue}
+        '28833': {name: Ruby Red}
+        '28838': {name: Dioxazine Violet}
+        '28841': {name: Phthalo Blue}
+        '28843': {name: Dark Blue}
+        '28847': {name: Phthalo Turquoise}
+        '28851': {name: Phthalo Green Yellow Shade}
+        '28858': {name: Chromium Oxide Green}
+        '28867': {name: English Red}
+        '28869': {name: Vandyke Brown}
+        '28900': {name: Aero Shine Silver, metallic: true}
+        '28901': {name: Aero Shine Gold, metallic: true}
+        '28903': {name: Aero Metallic Red, metallic: true}
+        '28904': {name: Aero Metallic Blue, metallic: true}
+        '28905': {name: Aero Metallic Green, metallic: true}
+        '28906': {name: Aero Metallic Brilliant Silver, metallic: true}
+        '28909': {name: Aero Vision Silver-Violet, type: Colorshift, metallic: true}
+        '28910': {name: Aero Vision Gold-Red, type: Colorshift, metallic: true}
+        '28911': {name: Aero Vision Space, type: Colorshift, metallic: true}
+        '28915': {name: Aero Metallic Brilliant Gold, metallic: true}
+        '28916': {name: Aero Metallic Brilliant Bronze, metallic: true}
+        '28917': {name: Aero Metallic Bright Maroon, metallic: true}
+    # 65 of the 90 come in 35 ml, the others from 60 ml.
+    - set: PRIMAcryl Professional
+      url: https://www.schmincke.de/en/products/acryl/primacryl
+      volumeMl: 35
+      container: tube
+      paints:
+        '13100': {name: Zinc White, hex: '#F7F5F6'}
+        '13101': {name: Titanium White, hex: '#F8F7F5'}
+        '13104': {name: Zircon Mixing White, hex: '#F0EDE5', volumeMl: 60}
+        '13106': {name: Buff Titanium, hex: '#D7C59B', volumeMl: 60}
+        '13202': {name: Ivory, hex: '#E1C88F'}
+        '13203': {name: Medieval Yellow, hex: '#F0EEA3', volumeMl: 60}
+        '13205': {name: Hansa Yellow Lemon, hex: '#FFEB00'}
+        '13206': {name: Bismuth Yellow, hex: '#FFEB00', volumeMl: 60}
+        '13207': {name: Cadmium Yellow Light, hex: '#FFE500'}
+        '13233': {name: Cadmium Yellow Light Hue, hex: '#FFDF00', volumeMl: 60}
+        '13209': {name: Brilliant Yellow, hex: '#FECE00', volumeMl: 60}
+        '13211': {name: Cadmium Yellow Medium, hex: '#FEC800'}
+        '13234': {name: Cadmium Yellow Medium Hue, hex: '#FEC900', volumeMl: 60}
+        '13212': {name: Indian Yellow, hex: '#F69E00'}
+        '13213': {name: Cadmium Yellow Deep, hex: '#F48F00'}
+        '13237': {name: Cadmium Yellow Deep Hue, hex: '#F8AA07', volumeMl: 60}
+        '13235': {name: Titanium Gold Yellow, hex: '#FABA37', volumeMl: 60}
+        '13214': {name: Cadmium Orange, hex: '#EF6C01'}
+        '13238': {name: Cadmium Orange Hue, hex: '#F17A00', volumeMl: 60}
+        '13215': {name: Brilliant Orange, hex: '#EC5100'}
+        '13216': {name: Pyrrole Orange, hex: '#EA4104', volumeMl: 60}
+        '13317': {name: Cadmium Red Light, hex: '#E82A0A'}
+        '13343': {name: Cadmium Red Light Hue, hex: '#E5230B', volumeMl: 60}
+        '13318': {name: Vermilion Red, hex: '#E4000D'}
+        '13319': {name: Quinacridone Red Orange, hex: '#CC1D2A', volumeMl: 60}
+        '13320': {name: Cadmium Red Medium, hex: '#D41D33'}
+        '13344': {name: Cadmium Red Medium Hue, hex: '#D60213', volumeMl: 60}
+        '13322': {name: Cadmium Red Deep, hex: '#AE0A12'}
+        '13346': {name: Cadmium Red Deep Hue, hex: '#BC1E2D', volumeMl: 60}
+        '13345': {name: Pyrrole Red, hex: '#D4252C', volumeMl: 60}
+        '13323': {name: Pyrrole Red Dark, hex: '#B11D2B'}
+        '13324': {name: Alizarine Crimson Hue, hex: '#7A0715'}
+        '13325': {name: Quinacridone Red, hex: '#B50328'}
+        '13326': {name: Quinacridone Magenta, hex: '#A8003B'}
+        '13328': {name: Quinacridone Violet, hex: '#820528'}
+        '13327': {name: Magenta, hex: '#CE4B93'}
+        '13329': {name: Blue Violet, hex: '#38246C'}
+        '13334': {name: Manganese Violet Hue, hex: '#672263', volumeMl: 60}
+        '13335': {name: Violet Deep, hex: '#363145', volumeMl: 60}
+        '13431': {name: Indigo, hex: '#101941'}
+        '13432': {name: Anthraquinone Blue, hex: '#141542', volumeMl: 60}
+        '13433': {name: Ultramarine Blue, hex: '#23358C'}
+        '13434': {name: Cobalt Blue Deep, hex: '#242673', volumeMl: 60}
+        '13435': {name: Cobalt Blue Light, hex: '#0054A2'}
+        '13436': {name: Royal Blue, hex: '#5B9ED3'}
+        '13437': {name: Oriental Blue, hex: '#1B317C'}
+        '13439': {name: Phthalo Blue Cyan, hex: '#0F3B85'}
+        '13440': {name: Prussian Blue, hex: '#0F162B'}
+        '13453': {name: Manganese Cerulean Blue, hex: '#0059A1'}
+        '13454': {name: Cerulean Blue, hex: '#0085BD'}
+        '13455': {name: Phthalo Turquoise, hex: '#004A5E', volumeMl: 60}
+        '13456': {name: Cobalt Teal, hex: '#00A2B8'}
+        '13457': {name: Aquamarine, hex: '#004B51'}
+        '13561': {name: Cobalt Green Deep, hex: '#004D38'}
+        '13562': {name: Chromium Oxide Green Brilliant, hex: '#006D52'}
+        '13563': {name: Phthalo Green Blue, hex: '#003C2A'}
+        '13564': {name: Phthalo Green Yellow, hex: '#006737', volumeMl: 60}
+        '13565': {name: Cobalt Green Light, hex: '#00844D'}
+        '13566': {name: Olive Green, hex: '#55883B'}
+        '13567': {name: Permanent Green, hex: '#00A044'}
+        '13568': {name: Vanadium Green, hex: '#4DA338'}
+        '13569': {name: Yellow Green, hex: '#C8B000'}
+        '13570': {name: Sap Green, hex: '#013210'}
+        '13571': {name: Natural Green Earth, hex: '#B19237'}
+        '13573': {name: Chromium Oxide Green, hex: '#3E7639', volumeMl: 60}
+        '13574': {name: May Green, hex: '#BBD02F', volumeMl: 60}
+        '13659': {name: Burnt Ochre Light, hex: '#E1A37A'}
+        '13672': {name: Naples Yellow, hex: '#FBD361'}
+        '13673': {name: Titanium Gold Ochre, hex: '#F8A500', volumeMl: 60}
+        '13674': {name: Nickel Azo Yellow, hex: '#E8A600', volumeMl: 60}
+        '13675': {name: Yellow Ochre, hex: '#C57600'}
+        '13677': {name: Raw Umber, hex: '#AA6000'}
+        '13678': {name: Sienna, hex: '#8F4E00'}
+        '13679': {name: Burnt Sienna, hex: '#982700'}
+        '13682': {name: Transparent Brown Oxide, hex: '#5C2100', volumeMl: 60}
+        '13683': {name: Mars Brown, hex: '#693300'}
+        '13684': {name: Natural Burnt Umber, hex: '#4F2A01'}
+        '13685': {name: Vandyke Brown, hex: '#391E02'}
+        '13788': {name: Light Grey, hex: '#9D9182'}
+        '13789': {name: Neutral Grey, hex: '#3E3628', volumeMl: 60}
+        '13790': {name: "Schmincke Payne's Grey", hex: '#111E15'}
+        '13791': {name: Perylene Black Green, hex: '#151304', volumeMl: 60}
+        '13792': {name: Ivory Black, hex: '#061400', volumeMl: 60}
+        '13796': {name: Mars Black, hex: '#000C00'}
+        '13797': {name: Carbon Black, hex: '#020F01'}
+        '13895': {name: Silver, metallic: true}
+        '13896': {name: Classic Gold, metallic: true}
+        '13897': {name: Antique Gold, metallic: true}
+        '13898': {name: Renaissance Gold, metallic: true}
+        '13899': {name: Rose Gold, metallic: true}
+    - set: PRIMAcryl Professional Fluid
+      url: https://www.schmincke.de/en/products/acryl/primacryl
+      volumeMl: 250
+      container: bottle
+      paints:
+        '13100': {name: Zinc White, hex: '#F7F5F6'}
+        '13101': {name: Titanium White, hex: '#F8F7F5'}
+        '13106': {name: Buff Titanium, hex: '#D7C59B'}
+        '13202': {name: Ivory, hex: '#E1C88F'}
+        '13205': {name: Hansa Yellow Lemon, hex: '#FFEB00'}
+        '13207': {name: Cadmium Yellow Light, hex: '#FFE500'}
+        '13211': {name: Cadmium Yellow Medium, hex: '#FEC800'}
+        '13212': {name: Indian Yellow, hex: '#F69E00'}
+        '13235': {name: Titanium Gold Yellow, hex: '#FABA37'}
+        '13214': {name: Cadmium Orange, hex: '#EF6C01'}
+        '13215': {name: Brilliant Orange, hex: '#EC5100'}
+        '13317': {name: Cadmium Red Light, hex: '#E82A0A'}
+        '13318': {name: Vermilion Red, hex: '#E4000D'}
+        '13320': {name: Cadmium Red Medium, hex: '#D41D33'}
+        '13345': {name: Pyrrole Red, hex: '#D4252C'}
+        '13324': {name: Alizarine Crimson Hue, hex: '#7A0715'}
+        '13326': {name: Quinacridone Magenta, hex: '#A8003B'}
+        '13327': {name: Magenta, hex: '#CE4B93'}
+        '13334': {name: Manganese Violet Hue, hex: '#672263'}
+        '13431': {name: Indigo, hex: '#101941'}
+        '13433': {name: Ultramarine Blue, hex: '#23358C'}
+        '13435': {name: Cobalt Blue Light, hex: '#0054A2'}
+        '13436': {name: Royal Blue, hex: '#5B9ED3'}
+        '13439': {name: Phthalo Blue Cyan, hex: '#0F3B85'}
+        '13440': {name: Prussian Blue, hex: '#0F162B'}
+        '13454': {name: Cerulean Blue, hex: '#0085BD'}
+        '13456': {name: Cobalt Teal, hex: '#00A2B8'}
+        '13457': {name: Aquamarine, hex: '#004B51'}
+        '13566': {name: Olive Green, hex: '#55883B'}
+        '13567': {name: Permanent Green, hex: '#00A044'}
+        '13568': {name: Vanadium Green, hex: '#4DA338'}
+        '13570': {name: Sap Green, hex: '#013210'}
+        '13574': {name: May Green, hex: '#BBD02F'}
+        '13659': {name: Burnt Ochre Light, hex: '#E1A37A'}
+        '13672': {name: Naples Yellow, hex: '#FBD361'}
+        '13675': {name: Yellow Ochre, hex: '#C57600'}
+        '13677': {name: Raw Umber, hex: '#AA6000'}
+        '13679': {name: Burnt Sienna, hex: '#982700'}
+        '13683': {name: Mars Brown, hex: '#693300'}
+        '13684': {name: Natural Burnt Umber, hex: '#4F2A01'}
+        '13685': {name: Vandyke Brown, hex: '#391E02'}
+        '13788': {name: Light Grey, hex: '#9D9182'}
+        '13796': {name: Mars Black, hex: '#000C00'}
+        '13797': {name: Carbon Black, hex: '#020F01'}
+        '13895': {name: Silver, metallic: true}
+        '13896': {name: Classic Gold, metallic: true}
+        '13897': {name: Antique Gold, metallic: true}
+        '13898': {name: Renaissance Gold, metallic: true}
+    - set: PRIMAcryl
+      url: https://www.schmincke.de/en/products/acryl/primacryl/archive-primacryl
+      status: discontinued
+      volumeMl: 35
+      container: tube
+      paints:
+        '13100': {name: Zinc White, hex: '#F9F9F2'}
+        '13101': {name: Titanium White, hex: '#FAFBF4'}
+        '13102': {name: Heavy Body White, hex: '#FAF9EF'}
+        '13203': {name: Medieval Yellow, hex: '#F8F3B5'}
+        '13204': {name: Titanium Yellow Green Shade, hex: '#F3EB73'}
+        '13205': {name: Lemon Yellow, hex: '#F9E41A'}
+        '13206': {name: Vanadium Yellow Light, hex: '#FBE91A'}
+        '13207': {name: Cadmium Yellow Light, hex: '#FAE116'}
+        '13208': {name: Titanium Yellow, hex: '#FFD501'}
+        '13209': {name: Brilliant Yellow}
+        '13210': {name: Vanadium Yellow Deep, hex: '#FED300'}
+        '13211': {name: Cadmium Yellow Medium, hex: '#FEDA00'}
+        '13212': {name: Indian Yellow, hex: '#F49807'}
+        '13213': {name: Cadmium Yellow Deep, hex: '#F59B03'}
+        '13214': {name: Cadmium Orange, hex: '#EC6907'}
+        '13215': {name: Brilliant Orange, hex: '#E9540E'}
+        '13216': {name: Transparent Orange}
+        '13317': {name: Cadmium Red Light, hex: '#E42F12'}
+        '13318': {name: Vermilion Red, hex: '#DB2012'}
+        '13319': {name: Madder Brilliant, hex: '#BE1013'}
+        '13320': {name: Cadmium Red Medium, hex: '#CC0D19'}
+        '13321': {name: Carmine, hex: '#BC0F27'}
+        '13322': {name: Cadmium Red Deep, hex: '#A50E2B'}
+        '13323': {name: Ruby, hex: '#9E1119'}
+        '13324': {name: Alizarine Crimson Hue, hex: '#60091B'}
+        '13325': {name: Quinacridone Red, hex: '#AA101F'}
+        '13326': {name: Quinacridone Magenta, hex: '#850A37'}
+        '13327': {name: Magenta, hex: '#C7579B'}
+        '13328': {name: Quinacridone Violet, hex: '#810739'}
+        '13329': {name: Blue Violet, hex: '#4D4283'}
+        '13330': {name: Transparent Violet, hex: '#17121D'}
+        '13431': {name: Indigo}
+        '13432': {name: Delft Blue}
+        '13433': {name: Ultramarine Blue}
+        '13434': {name: Cobalt Blue Deep, hex: '#242A6A'}
+        '13435': {name: Cobalt Blue Light, hex: '#32338A'}
+        '13436': {name: Royal Blue, hex: '#729ED4'}
+        '13437': {name: Oriental Blue, hex: '#323F88'}
+        '13438': {name: Phthalo Blue Red Shade}
+        '13439': {name: Phthalo Blue Cyan}
+        '13440': {name: Prussian Blue}
+        '13453': {name: Manganese Cerulean Blue, hex: '#0067AB'}
+        '13454': {name: Cerulean Blue, hex: '#0086A8'}
+        '13455': {name: Phthalo Turquoise}
+        '13456': {name: Cobalt Turquoise, hex: '#00A5B5'}
+        '13457': {name: Aquamarine, hex: '#006370'}
+        '13561': {name: Turmaline Green, hex: '#015034'}
+        '13562': {name: Chromium Oxide Green Brilliant, hex: '#005740'}
+        '13563': {name: Phthalo Green Blue Shade}
+        '13564': {name: Phthalo Green Yellow Shade, hex: '#0D2F20'}
+        '13565': {name: Oriental Green, hex: '#0A7E3E'}
+        '13566': {name: Olive Green, hex: '#50792A'}
+        '13567': {name: Permanent Green Light, hex: '#009E45'}
+        '13568': {name: Vanadium Green, hex: '#58A443'}
+        '13569': {name: Yellowish Green, hex: '#C2AB04'}
+        '13570': {name: Sap Green}
+        '13571': {name: Natural Green Earth, hex: '#695831'}
+        '13672': {name: Naples Yellow Light, hex: '#FDCD56'}
+        '13673': {name: Naples Yellow Deep, hex: '#F2B147'}
+        '13674': {name: Transparent Golden Yellow}
+        '13675': {name: Light Ochre, hex: '#B37303'}
+        '13676': {name: Iron Oxide Yellow, hex: '#B97D18'}
+        '13677': {name: Raw Umber, hex: '#6A4820'}
+        '13678': {name: Sienna, hex: '#915B26'}
+        '13679': {name: Burnt Sienna}
+        '13680': {name: Red Iron Oxide, hex: '#8E3A17'}
+        '13681': {name: Madder Brown}
+        '13682': {name: Transparent Brown Oxide}
+        '13683': {name: Brown Iron Oxide, hex: '#694129'}
+        '13684': {name: Natural Burnt Umber, hex: '#492F23'}
+        '13685': {name: Vandyke Brown}
+        '13786': {name: Ivory, hex: '#E5CE95'}
+        '13787': {name: Burnt Ochre Light, hex: '#E5A97C'}
+        '13788': {name: Pale Grey, hex: '#9B978B'}
+        '13789': {name: Neutral Grey, hex: '#3C3C2D'}
+        '13790': {name: "Schmincke Payne's Grey", hex: '#141718'}
+        '13791': {name: Atrament Black, hex: '#161313'}
+        '13792': {name: Ivory Black, hex: '#161818'}
+        '13793': {name: Black, hex: '#141616'}
+        '13895': {name: Silver, metallic: true}
+        '13896': {name: Classic Gold, metallic: true}
+        '13897': {name: Antique Gold, metallic: true}
+        '13898': {name: Renaissance Gold, metallic: true}
+        '13899': {name: Rose Gold, metallic: true}
+    - set: PRIMAcryl Fluid
+      url: https://www.schmincke.de/en/products/acryl/primacryl/archive-primacryl
+      status: discontinued
+      volumeMl: 250
+      container: bottle
+      paints:
+        '13101': {name: Titanium White, hex: '#FAFBF4'}
+        '13205': {name: Lemon Yellow, hex: '#F9E41A'}
+        '13207': {name: Cadmium Yellow Light, hex: '#FAE116'}
+        '13211': {name: Cadmium Yellow Medium, hex: '#FEDA00'}
+        '13212': {name: Indian Yellow, hex: '#F49807'}
+        '13214': {name: Cadmium Orange, hex: '#EC6907'}
+        '13317': {name: Cadmium Red Light, hex: '#E42F12'}
+        '13318': {name: Vermilion Red, hex: '#DB2012'}
+        '13320': {name: Cadmium Red Medium, hex: '#CC0D19'}
+        '13321': {name: Carmine, hex: '#BC0F27'}
+        '13322': {name: Cadmium Red Deep, hex: '#A50E2B'}
+        '13324': {name: Alizarine Crimson Hue, hex: '#60091B'}
+        '13326': {name: Quinacridone Magenta, hex: '#850A37'}
+        '13330': {name: Transparent Violet, hex: '#17121D'}
+        '13431': {name: Indigo}
+        '13433': {name: Ultramarine Blue}
+        '13435': {name: Cobalt Blue Light, hex: '#32338A'}
+        '13436': {name: Royal Blue, hex: '#729ED4'}
+        '13439': {name: Phthalo Blue Cyan}
+        '13440': {name: Prussian Blue}
+        '13454': {name: Cerulean Blue, hex: '#0086A8'}
+        '13456': {name: Cobalt Turquoise, hex: '#00A5B5'}
+        '13457': {name: Aquamarine, hex: '#006370'}
+        '13563': {name: Phthalo Green Blue Shade}
+        '13567': {name: Permanent Green Light, hex: '#009E45'}
+        '13570': {name: Sap Green}
+        '13673': {name: Naples Yellow Deep, hex: '#F2B147'}
+        '13675': {name: Light Ochre, hex: '#B37303'}
+        '13678': {name: Sienna, hex: '#915B26'}
+        '13679': {name: Burnt Sienna}
+        '13684': {name: Natural Burnt Umber, hex: '#492F23'}
+        '13685': {name: Vandyke Brown}
+        '13786': {name: Ivory, hex: '#E5CE95'}
+        '13793': {name: Black, hex: '#141616'}
+        '13895': {name: Silver, metallic: true}
+        '13896': {name: Classic Gold, metallic: true}
+    - set: AKADEMIE Acryl color
+      url: https://www.schmincke.de/en/products/acryl/akademier-acryl-color
+      volumeMl: 60
+      container: tube
+      paints:
+        '23111': {name: Titanium White}
+        '23113': {name: Buff Titanium Light}
+        '23115': {name: Mineral White}
+        '23221': {name: Ivory}
+        '23222': {name: Lemon Yellow}
+        '23223': {name: Cadmium Yellow Hue}
+        '23224': {name: Primary Yellow}
+        '23225': {name: Chrome Yellow Hue}
+        '23226': {name: Indian Yellow}
+        '23227': {name: Cadmium Orange Hue}
+        '23228': {name: Cadmium Yellow Hue Deep}
+        '23230': {name: Orange}
+        '23331': {name: Naples Yellow Light}
+        '23333': {name: Vermilion Red}
+        '23335': {name: Cadmium Red Hue}
+        '23340': {name: Carmine Red}
+        '23341': {name: Cadmium Red Hue Dark}
+        '23343': {name: Alizarin Crimson Hue}
+        '23344': {name: Primary Magenta}
+        '23348': {name: Lilac}
+        '23440': {name: Brilliant Violet}
+        '23441': {name: Royal Blue}
+        '23442': {name: Ultramarine Blue}
+        '23443': {name: Cobalt Blue Hue Deep}
+        '23444': {name: Indigo}
+        '23446': {name: Primary Blue Cyan}
+        '23447': {name: Prussian Blue}
+        '23448': {name: Phthalo Blue}
+        '23449': {name: Cerulean Blue}
+        '23450': {name: Turquoise}
+        '23551': {name: Phthalo Green}
+        '23552': {name: Leaf Green}
+        '23553': {name: Phthalo Green Light}
+        '23554': {name: Permanent Green}
+        '23557': {name: May Green}
+        '23558': {name: Olive Green}
+        '23560': {name: Sap Green}
+        '23655': {name: Raw Sienna}
+        '23656': {name: Raw Umber Light}
+        '23657': {name: Pebble Grey}
+        '23658': {name: "Payne's Grey"}
+        '23659': {name: Naples Yellow}
+        '23660': {name: Buff Titanium Deep}
+        '23661': {name: Yellow Ochre}
+        '23662': {name: Sand Reddish}
+        '23663': {name: Terracotta}
+        '23665': {name: Burnt Sienna}
+        '23667': {name: Raw Umber}
+        '23668': {name: Vandyke Brown}
+        '23669': {name: Burnt Umber}
+        '23770': {name: Mars Black}
+        '23771': {name: Lamp Black}
+        '23800': {name: Silver, metallic: true}
+        '23801': {name: Gold, metallic: true}
+        '23802': {name: Copper, metallic: true}
+        '23806': {name: Graphite, metallic: true}
+        '23840': {name: Fluorescent White}
+        '23845': {name: Neon Yellow}
+        '23850': {name: Neon Orange}
+        '23855': {name: Neon Pink}
+    # The page says of each colour whether it comes as ink too.
+    - set: AKADEMIE Acryl color Ink
+      url: https://www.schmincke.de/en/products/acryl/akademier-acryl-color
+      volumeMl: 50
+      container: dropper
+      paints:
+        '23111': {name: Titanium White}
+        '23113': {name: Buff Titanium Light}
+        '23221': {name: Ivory}
+        '23222': {name: Lemon Yellow}
+        '23223': {name: Cadmium Yellow Hue}
+        '23224': {name: Primary Yellow}
+        '23225': {name: Chrome Yellow Hue}
+        '23226': {name: Indian Yellow}
+        '23227': {name: Cadmium Orange Hue}
+        '23230': {name: Orange}
+        '23333': {name: Vermilion Red}
+        '23335': {name: Cadmium Red Hue}
+        '23340': {name: Carmine Red}
+        '23341': {name: Cadmium Red Hue Dark}
+        '23343': {name: Alizarin Crimson Hue}
+        '23344': {name: Primary Magenta}
+        '23440': {name: Brilliant Violet}
+        '23441': {name: Royal Blue}
+        '23442': {name: Ultramarine Blue}
+        '23443': {name: Cobalt Blue Hue Deep}
+        '23444': {name: Indigo}
+        '23446': {name: Primary Blue Cyan}
+        '23447': {name: Prussian Blue}
+        '23449': {name: Cerulean Blue}
+        '23450': {name: Turquoise}
+        '23551': {name: Phthalo Green}
+        '23552': {name: Leaf Green}
+        '23557': {name: May Green}
+        '23660': {name: Buff Titanium Deep}
+        '23661': {name: Yellow Ochre}
+        '23663': {name: Terracotta}
+        '23668': {name: Vandyke Brown}
+        '23669': {name: Burnt Umber}
+        '23771': {name: Lamp Black}
+        '23800': {name: Silver, metallic: true}
+        '23801': {name: Gold, metallic: true}
+    # The text of the page speaks of 36 colours, its list and its chart have 30.
+    - set: College Acrylic
+      url: https://www.schmincke.de/en/products/acryl/colleger-acrylic
+      volumeMl: 75
+      container: tube
+      paints:
+        '33100': {name: White}
+        '33200': {name: Ivory}
+        '33220': {name: College Yellow}
+        '33230': {name: Indian Yellow}
+        '33240': {name: Orange}
+        '33300': {name: Vermilion Red}
+        '33310': {name: Permanent Red}
+        '33320': {name: Carmine Red}
+        '33340': {name: Bordeaux}
+        '33350': {name: College Magenta}
+        '33360': {name: Lavender}
+        '33370': {name: Violet}
+        '33400': {name: Indigo}
+        '33410': {name: Ultramarine Blue}
+        '33420': {name: Cobalt Blue Hue}
+        '33430': {name: College Cyan}
+        '33440': {name: Azure Blue Light}
+        '33460': {name: Turquoise}
+        '33510': {name: May Green}
+        '33515': {name: Olive Green}
+        '33520': {name: Leaf Green}
+        '33530': {name: Emerald Green}
+        '33600': {name: Sahara}
+        '33610': {name: Ochre}
+        '33620': {name: Medium Brown}
+        '33630': {name: Deep Brown}
+        '33650': {name: Beige Reddish}
+        '33700': {name: Stone Grey}
+        '33710': {name: Black}
+        '33810': {name: Gold, metallic: true}
+    - set: AERO COLOR Mediums
+      url: https://www.schmincke.de/en/products/mediums/aero-mediums
+      container: bottle
+      paints:
+        '50601': {name: Aero Grund Primer, volumeMl: 125}
+        '50602': {name: Aero Medium Thinning Agent, volumeMl: 125}
+        '50603': {name: Aero Tex Textile Medium, volumeMl: 28}
+        '50604': {name: Aero Lack Glossy Sealing Coat, volumeMl: 125, finish: Gloss}
+        '50606': {name: Aero Clean Rapid, volumeMl: 125}
+        '50607': {name: Aero Retarder, volumeMl: 28}
+        '50608': {name: Aero Metallic Medium, volumeMl: 28}
+        '50610': {name: Aero Final Lacquer Glossy, volumeMl: 125, finish: Gloss}
+        '50611': {name: Aero Final Lacquer Matt, volumeMl: 125, finish: Matte}
+    - set: Acrylic Mediums
+      url: https://www.schmincke.de/en/products/mediums/acrylic-mediums
+      paints:
+        '50510': {name: Size and Pre-Primer, volumeMl: 500}
+        '50512': {name: Primer 1 Strongly Absorbent, volumeMl: 500}
+        '50514': {name: Primer 2 Slightly Absorbent, volumeMl: 500}
+        '50516': {name: Transparent Primer, volumeMl: 500}
+        '50518': {name: Gesso, volumeMl: 250}
+        '50520': {name: Heavy Body Gel Glossy, volumeMl: 300}
+        '50521': {name: Heavy Body Gel Satin-Glossy, volumeMl: 300}
+        '50522': {name: Heavy Body Gel Matt, volumeMl: 300}
+        '50523': {name: Soft Gel Glossy, volumeMl: 300}
+        '50535': {name: Golden Flakes Gel, volumeMl: 60}
+        '50536': {name: Wax Gel, volumeMl: 250}
+        '50538': {name: Diamond Gel, volumeMl: 250}
+        '50541': {name: Modelling Paste Fine, volumeMl: 300}
+        '50542': {name: Modelling Paste Coarse, volumeMl: 300}
+        '50543': {name: Structuring Paste, volumeMl: 300}
+        '50545': {name: Crackling Paste, volumeMl: 300}
+        '50546': {name: Pouring Medium, volumeMl: 250}
+        '50547': {name: Pouring Medium S, volumeMl: 500}
+        '50550': {name: Acrylic Painting Medium, volumeMl: 60}
+        '50552': {name: Fluid Medium Glossy, volumeMl: 60}
+        '50553': {name: Fluid Medium Semi-Mat, volumeMl: 60}
+        '50555': {name: Acrylic Binder, volumeMl: 60}
+        '50556': {name: Retarder, volumeMl: 60}
+        '50557': {name: Acrylic Thickener, volumeMl: 60}
+        '50558': {name: Acrylic Matting Agent, volumeMl: 250}
+        '50559': {name: Super Retarder, volumeMl: 60}
+        '50560': {name: Special Painting Gel, volumeMl: 300}
+        '50562': {name: Screen-Printing Medium, volumeMl: 500}
+        '50565': {name: Acryl Binder, volumeMl: 250}
+        '50567': {name: Acrylic Medium, volumeMl: 250}
+        '50840': {name: Acrylic Binder Ready to Use, volumeMl: 200}
+        '50570': {name: Varnish Glossy Waterborne, volumeMl: 60, finish: Gloss}
+        '50574': {name: Varnish Matte Waterborne, volumeMl: 60, finish: Matte}
+        '50585': {name: Acrylic Varnish Glossy, volumeMl: 60, finish: Gloss}
+        '50588': {name: Acrylic Varnish Matt, volumeMl: 60, finish: Matte}
+        '50586': {name: Gloss Lacquer, volumeMl: 60, finish: Gloss}
+        '50587': {name: Acrylic Lacquer Satin-Glossy, volumeMl: 250, finish: Satin}
+        '50044': {name: Universal Varnish Satin-Matt, volumeMl: 60, finish: Satin}
+        '50580': {name: Gloss Varnish Spray, volumeMl: 300, container: spray, finish: Gloss}
+        '50582': {name: Neutral Varnish Spray, volumeMl: 300, container: spray}
+        '50584': {name: Matt Varnish Spray, volumeMl: 300, container: spray, finish: Matte}
+        '50590': {name: Universal Varnish Glossy Spray, volumeMl: 150, container: spray, finish: Gloss}
+        '50592': {name: Universal Varnish Satin-Matt Spray, volumeMl: 150, container: spray, finish: Satin}
+        '50594': {name: Universal Varnish Matt Spray, volumeMl: 150, container: spray, finish: Matte}
+    # In the brochure of 12/2020, and no longer among the mediums.
+    - set: Acrylic Mediums
+      url: https://www.schmincke.de/en/products/acryl/primacryl/archive-primacryl
+      status: discontinued
+      paints:
+        '50519': {name: White Primer, volumeMl: 1000}
+        '50533': {name: Mineral Flakes Gel, volumeMl: 300}
+    - set: College Mediums
+      url: https://www.schmincke.de/en/products/mediums/acrylic-mediums
+      container: tube
+      paints:
+        '53005': {name: Gloss Gel, volumeMl: 200}
+        '53010': {name: Matt Gel, volumeMl: 200}
+        '53015': {name: Modelling Paste, volumeMl: 200}
+        '53020': {name: Structuring Paste, volumeMl: 200}
+        '53025': {name: Retarder, volumeMl: 200}
+        '53040': {name: Gesso-Primer, volumeMl: 750, container: jar}

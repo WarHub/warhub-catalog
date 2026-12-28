@@ -1,0 +1,25 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+#
+# German maker of artists' colours. Of its acrylics the liquid AERO COLOR is an airbrush colour that modellers use too.
+name: Schmincke
+maker: schmincke
+madeFor: art
+ranges:
+  AERO COLOR Professional: {type: Ink, volumeMl: 28, container: dropper}
+  PRIMAcryl Professional: {type: Standard, volumeMl: 35, container: tube}
+  PRIMAcryl Professional Fluid: {type: Standard, volumeMl: 250, container: bottle}
+  PRIMAcryl: {type: Standard, volumeMl: 35, container: tube, isClosed: true}
+  PRIMAcryl Fluid: {type: Standard, volumeMl: 250, container: bottle, isClosed: true}
+  AKADEMIE Acryl color: {type: Standard, volumeMl: 60, container: tube}
+  AKADEMIE Acryl color Ink: {type: Ink, volumeMl: 50, container: dropper}
+  College Acrylic: {type: Standard, volumeMl: 75, container: tube, finish: Matte}
+  AERO COLOR Mediums: {type: Technical, role: medium}
+  Acrylic Mediums: {type: Technical, role: medium}
+  College Mediums: {type: Technical, role: medium}
+names:
+- {role: varnish, name: '\b(varnish|lack|lacquer)\b'}
+- {role: primer, name: '\b(primer|gesso)\b'}
+- {role: texture, name: '\bpaste\b'}
+- {role: cleaner, name: '\bclean\b'}
+harvest:
+  isOnlySource: true

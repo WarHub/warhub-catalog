@@ -1369,3 +1369,8 @@ manufacturers:
     name: Alpha 6 Corporation
     # American maker of enamels and acrylics for sign writers and pinstripers, in Detroit.
     vendorNames: [Alpha 6, Alpha6, Alpha 6 Corporation]
+  - slug: schmincke
+    name: Schmincke
+    # German maker of artists' colours: H. Schmincke & Co., Erkrath. Eight digits are the article with its size.
+    codePattern: '\d{5}(?:\d{3})?'
+    vendorNames: [Schmincke, Schmincke Horadam]
