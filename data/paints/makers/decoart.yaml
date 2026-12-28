@@ -1,0 +1,101 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+#
+# The paints of DecoArt, an American maker of craft paint since 1985. Its shop, its catalogue and its colour charts are the
+# source (data/paints/lists/decoart.yaml).
+name: DecoArt
+maker: decoart
+boxesOf: [decoart]
+madeFor: craft
+ranges:
+  Americana Acrylics: {type: Standard, volumeMl: 59, container: bottle, finish: Matte}
+  Dazzling Metallics: {type: Metallic, volumeMl: 59, container: bottle}
+  Americana Neon Lights: {type: Standard, volumeMl: 59, container: bottle}
+  Americana Neons: {type: Standard, volumeMl: 59, container: bottle}
+  Americana Glow: {type: Technical, volumeMl: 59, container: bottle}
+  Americana Multi-Surface Satin: {type: Standard, volumeMl: 59, container: bottle, finish: Satin, hasMetallics: true}
+  Americana Pearls: {type: Metallic, volumeMl: 59, container: bottle}
+  Americana Gloss Enamels: {type: Standard, volumeMl: 59, container: bottle, finish: Gloss, hasMetallics: true}
+  Americana Enchanted: {type: Colorshift, volumeMl: 59, container: bottle}
+  Americana Enchanted Shimmer: {type: Colorshift, volumeMl: 59, container: bottle}
+  Americana Flex: {type: Standard, container: bottle, madeFor: fabric} # "for denim, leather, and more"
+  Crafter's Acrylic: {type: Standard, volumeMl: 59, container: bottle, finish: Matte, hasMetallics: true}
+  Crafter's Acrylic Black Light Neon: {type: Standard, container: bottle}
+  Crafter's Acrylic Satin: {type: Standard, volumeMl: 59, container: bottle, finish: Satin}
+  Crafter's Acrylic Multi-Surface: {type: Standard, volumeMl: 59, container: bottle, hasMetallics: true}
+  Crafter's Acrylic Wood Stain: {type: Dye, container: bottle}
+  Patio Paint Outdoor: {type: Standard, volumeMl: 59, container: bottle}
+  Black Light Neon: {type: Standard, volumeMl: 59, container: bottle}
+  Extreme Sheen: {type: Metallic, volumeMl: 59, container: bottle}
+  Galaxy Glitter: {type: Technical, volumeMl: 59, container: bottle}
+  Glamour Dust Glitter Paint: {type: Technical, volumeMl: 59, container: bottle}
+  Craft Twinkles: {type: Technical, volumeMl: 59, container: bottle}
+  Holographic Illusions: {type: Technical, volumeMl: 59, container: bottle}
+  Media Fluid Acrylics: {type: Standard, volumeMl: 30, container: bottle, madeFor: art, hasMetallics: true}
+  Media Antiquing Creams: {type: Wash, volumeMl: 30, container: bottle, madeFor: art}
+  Media Mediums: {type: Technical, role: medium, madeFor: art}
+  Traditions: {type: Standard, madeFor: art}
+  Traditions Mediums: {type: Technical, role: medium, madeFor: art}
+  Student Acrylics: {type: Standard, volumeMl: 1893, madeFor: art}
+  Impasto: {type: Standard, madeFor: art}
+  Wax Effects: {type: Transparent, volumeMl: 118, madeFor: art}
+  Fluid Art: {type: Standard, volumeMl: 237, container: bottle, madeFor: art, hasMetallics: true}
+  Designer Series: {type: Standard, volumeMl: 532}
+  Small Batch: {type: Standard, volumeMl: 118, hasMetallics: true}
+  DecoEARTH: {type: Standard, volumeMl: 59, container: bottle}
+  Americana Decor Chalky Finish: {type: Standard, volumeMl: 59, container: bottle, finish: Matte}
+  Americana Decor Outdoor Living: {type: Standard, volumeMl: 59, container: bottle, hasMetallics: true}
+  Americana Decor Curb Appeal: {type: Standard}
+  Americana Decor Satin Enamels: {type: Standard, volumeMl: 237, finish: Satin}
+  Americana Decor Metallics: {type: Metallic, volumeMl: 237}
+  Americana Decor Matte Metallics: {type: Metallic, volumeMl: 237}
+  Americana Decor Texture Metallics: {type: Metallic, volumeMl: 237}
+  Matte Metallics: {type: Metallic, volumeMl: 59, container: bottle}
+  Vintage Effect Wash: {type: Wash, volumeMl: 59, container: bottle, hasMetallics: true}
+  Silk: {type: Standard, volumeMl: 59, container: bottle, finish: Satin}
+  Suede: {type: Technical, volumeMl: 59, container: bottle, finish: Matte}
+  Stylin: {type: Standard, volumeMl: 59, container: bottle, madeFor: leather, hasMetallics: true}
+  Patent Leather: {type: Standard, volumeMl: 59, container: bottle, finish: Gloss, madeFor: leather}
+  Glass Paint: {type: Standard, volumeMl: 59, container: bottle, finish: Gloss, hasMetallics: true}
+  Stained Glass Paint: {type: Transparent, volumeMl: 59, container: bottle, finish: Gloss, hasMetallics: true}
+  Transparent Glass Paint Markers: {type: Marker, container: marker, hasMetallics: true}
+  Opaque Glass Paint Markers: {type: Marker, container: marker, hasMetallics: true}
+  Thrift Flip Multi-Surface: {type: Standard, container: bottle, hasMetallics: true}
+  Thrift Flip Textile: {type: Fabric, container: bottle, madeFor: fabric, hasMetallics: true}
+  Peel & Stick: {type: Technical}
+  Your Home Cabinet & Decor: {type: Standard, volumeMl: 237}
+  Bloom Texture: {type: Technical}
+  Love, Color Eye Candy: {type: Standard, volumeMl: 59, container: bottle, hasMetallics: true}
+  Love, Color 3D Acrylic Writers: {type: Technical, container: bottle}
+  Love, Color Neon Confetti Glitter: {type: Technical, container: bottle}
+  Love, Color 3D Jelly Drops: {type: Technical, container: bottle}
+  Love, Color: {type: Technical}
+  Tempera Powder: {type: Standard}
+  SoSoft Fabric Acrylics: {type: Fabric, volumeMl: 30, container: bottle, madeFor: fabric}
+  SoSoft Metallics: {type: Fabric, volumeMl: 59, container: bottle, madeFor: fabric, finish: Metallic}
+  SoSoft Glitters: {type: Fabric, volumeMl: 59, container: bottle, madeFor: fabric}
+  Metallic Lustre: {type: Wax, volumeMl: 30, container: jar, finish: Metallic}
+  Americana Gel Stain: {type: Dye, volumeMl: 59, container: bottle}
+  Creme Wax: {type: Wax, volumeMl: 237}
+  Water Marbling Paint: {type: Technical, container: bottle}
+  Elegant Finish: {type: Metallic}
+  Texture Fierro: {type: Technical, volumeMl: 296, container: jar}
+  Paintable Texture: {type: Technical, role: texture, volumeMl: 296, container: jar}
+  Varnishes: {type: Varnish, role: varnish}
+  Mediums: {type: Technical, role: medium}
+  Specialty Paints: {type: Technical}
+names:
+- {range: Media Mediums, name: 'varnish', role: varnish, type: Varnish}
+- {range: Media Mediums, name: 'gesso', role: primer, type: Primer}
+- {range: Media Mediums, name: 'paste|crackle paint', role: texture}
+- {range: Media Mediums, name: 'cleaner', role: cleaner}
+- {range: Traditions Mediums, name: 'varnish', role: varnish, type: Varnish}
+- {range: Traditions Mediums, name: 'gesso|sealer', role: primer, type: Primer}
+- {range: Traditions Mediums, name: 'paste', role: texture}
+- {range: Paintable Texture, name: 'gesso|sealer', role: primer, type: Primer}
+- {range: Varnishes, name: 'stain & odor blocker', role: primer, type: Primer}
+- {range: Suede, name: 'varnish', role: varnish, type: Varnish}
+- {range: Stained Glass Paint, name: 'leading|clear texture', type: Technical}
+- {range: Creme Wax, name: '^(americana decor )?clear', isClear: true}
+- {range: Specialty Paints, name: 'dimensional effects|snow-tex|snow writer', role: texture}
+harvest:
+  isOnlySource: true
