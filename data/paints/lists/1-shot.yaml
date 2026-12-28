@@ -1,0 +1,169 @@
+# 1 Shot, sign painters' enamels since 1948, now of PPG. The page of the brand has a table of every item, the withdrawn too; a file of
+# August 2026 has what is sold and in which sizes, and the product guide of 2019 says what each range is.
+#
+# The guide's Art & Poster Colors have no numbers anywhere: 3000 to 3099 are given to them, for every other range has its own.
+# Fast Dry Gold Size (4008) is a glue for gold leaf, Splash (4704700Z) is nowhere explained: both are left out.
+1-shot:
+  source: 1-shot-table-2026
+  lists:
+  - title: 1 Shot, products and discontinued product codes
+    url: https://www.ppg.com/en-US/refinish/1-shot
+    read: '2026-12-28'
+  - title: 1 Shot Available sizes, 08/2026
+    url: https://assets-eu-01.kc-usercontent.com:443/cce44467-0106-013b-6c0b-26132a361492/9bd80af5-f4de-44cf-98bb-f980657433d1/1-shot-available-sizes_08_2026.pdf
+    page: https://www.ppg.com/en-US/refinish/1-shot
+    read: '2026-12-28'
+  - title: 1 Shot Product Guide, 1S502 9/19
+    url: https://assets-eu-01.kc-usercontent.com:443/cce44467-0106-013b-6c0b-26132a361492/96fbc893-be0c-46e8-ae41-9c0b7157b7b6/1S502-1shot-product-guide.pdf
+    page: https://www.ppg.com/en-US/refinish/1-shot
+    read: '2026-12-28'
+  ranges:
+  - set: Lettering Enamels
+    paints:
+      100L: {name: Vermillion}
+      101L: {name: Lettering White}
+      102L: {name: Fire Red}
+      103L: {name: Polar White}
+      104L: {name: Bright Red}
+      106L: {name: Kool Crimson}
+      108L: {name: Maroon}
+      109L: {name: Metallic Gold, metallic: true}
+      110L: {name: Metallic Copper, metallic: true}
+      111L: {name: Metallic Brass, metallic: true}
+      114L: {name: Medium Brown}
+      115L: {name: Dark Brown}
+      116L: {name: Ivory}
+      117L: {name: Tan}
+      118L: {name: Chamois}
+      120L: {name: Coral}
+      124L: {name: Orange}
+      130L: {name: Primrose Yellow}
+      132L: {name: Lemon Yellow}
+      134L: {name: Chrome Yellow}
+      141L: {name: Sublime Green}
+      142L: {name: Emerald Green}
+      143L: {name: Process Green}
+      144L: {name: Medium Green}
+      148L: {name: Dark Green}
+      149L: {name: Aqua}
+      150L: {name: Blue Green}
+      151L: {name: Robin Egg Blue}
+      152L: {name: Light Blue}
+      153L: {name: Process Blue}
+      154L: {name: Peacock Blue}
+      155L: {name: Reflex Blue}
+      156L: {name: Brilliant Blue}
+      157L: {name: Kansas City Teal}
+      158L: {name: Dark Blue}
+      160L: {name: Violet}
+      161L: {name: Proper Purple}
+      162L: {name: Purple}
+      163L: {name: Magenta}
+      164L: {name: Dark Magenta}
+      165L: {name: Rubine Red}
+      168L: {name: Salmon Pink}
+      191L: {name: Imitation Gold, metallic: false}
+      193L: {name: Metallic Silver, metallic: true}
+      195L: {name: Medium Gray}
+      199L: {name: Lettering Black}
+  - set: Fluorescent Colors
+    status: discontinued
+    paints:
+      200F: {name: Chartreuse}
+      202F: {name: Orange}
+      203F: {name: Red Orange}
+      204F: {name: Red}
+      206F: {name: Pink}
+      208F: {name: Blue}
+      209F: {name: Green}
+  - set: Pearlescent Enamels
+    status: discontinued
+    paints:
+      900P: {name: Vermillion}
+      904P: {name: Bright Red}
+      930P: {name: Primrose Yellow}
+      943P: {name: Process Green}
+      948P: {name: Dark Green}
+      950P: {name: Blue Green}
+      953P: {name: Process Blue}
+      955P: {name: Reflex Blue}
+      962P: {name: Purple}
+      964P: {name: Dark Magenta}
+  - set: Chromatic Bulletin Colors
+    status: discontinued
+    paints:
+      '4010021': {name: Black}
+      4010021F: {name: Flat Black}
+      '4010101': {name: White}
+      4010101SW: {name: Super White}
+      '4010102': {name: Fire Red}
+      '4010104': {name: Bright Red}
+      '4010106': {name: Carmine}
+      '4010108': {name: Maroon}
+      '4010114': {name: Medium Brown}
+      '4010115': {name: Dark Brown}
+      '4010116': {name: Ivory}
+      '4010124': {name: Orange}
+      '4010130': {name: Primrose Yellow}
+      '4010132': {name: Lemon Yellow}
+      '4010134': {name: Chrome Yellow}
+      '4010140': {name: Light Green}
+      '4010142': {name: Emerald Green}
+      '4010144': {name: Medium Green}
+      '4010148': {name: Dark Green}
+      '4010152': {name: Light Blue}
+      '4010153': {name: Process Blue}
+      '4010156': {name: Brilliant Blue}
+      '4010158': {name: Dark Blue}
+      '4010162': {name: Purple}
+      '4010163': {name: Magenta}
+      '4010166': {name: Reflex Blue}
+      '4010195': {name: Medium Gray}
+  - set: Chromatic Background Enamels
+    status: discontinued
+    paints:
+      '4108101': {name: White}
+      4117101HP: {name: High Performance White}
+      4117101SP: {name: 'High Performance White - Special (Roller)'}
+  - set: Art & Poster Colors
+    status: discontinued
+    paints:
+      '3099': {name: Black}
+      ZZ3000: {name: White}
+      ZZ3002: {name: Chrome Yellow}
+      ZZ3005: {name: Bright Red}
+      ZZ3007: {name: Purple}
+      ZZ3016: {name: Ultra Blue}
+  - set: 'Primers, Clears & Mediums'
+    paints:
+      '4001': {name: Tinting Black, volumeMl: 237}
+      '4002': {name: Tinting White, volumeMl: 237}
+      '4003': {name: 'Sign Restoring Clear, Gloss', type: Varnish, volumeMl: 946}
+      '4005': {name: 'Speed Dry UV Acrylic Clear, Gloss', type: Varnish, volumeMl: 946}
+      4005AA: {name: 'Speed Dry UV Acrylic Clear Aerosol, Gloss', type: Varnish, container: spray}
+      220F: {name: Fluorescent UV Topcoat Clear, type: Varnish, volumeMl: 946}
+      '4331030': {name: Graphiguard Matte Clear, type: Varnish, volumeMl: 946}
+      '4403101': {name: Metal & Wood Primer White, type: Primer, volumeMl: 946, metallic: false}
+      '4411008': {name: Universal White Primer, type: Primer, volumeMl: 946}
+      '4420101': {name: Fast Dry Block Out White, type: Primer}
+      '4420602': {name: High Viscosity Block Out White, type: Primer, volumeMl: 946}
+      '4331010': {name: 'Ti-Cote Clear Primer Barrier Coat, Gloss', type: Primer, volumeMl: 946}
+      ZZ5005: {name: Metal Bond, type: Primer, volumeMl: 946, metallic: false}
+      ZZ5006: {name: 2.1 Epoxy Primer Gray, type: Primer, volumeMl: 946}
+      ZZ5007: {name: 2.1 Epoxy Primer Gray Hardener, volumeMl: 237}
+      '4007': {name: Hardener, volumeMl: 237}
+      '4329500': {name: Clear Flattening Paste, volumeMl: 946}
+      D406: {name: 'Smith''s Cream Painting Medium', volumeMl: 946}
+      '4004': {name: Brush Cleaner}
+      ZZ6000: {name: Chromaflo Flow Enhancer, volumeMl: 946}
+      ZZ6001: {name: Low Temp Reducer, volumeMl: 946}
+      ZZ6002: {name: High Temp Reducer, volumeMl: 946}
+  - set: 'Primers, Clears & Mediums'
+    status: discontinued
+    paints:
+      '4016': {name: 'Anti-Graffiti Clear Gloss, Part A', type: Varnish}
+      '4018': {name: 'Anti-Graffiti Clear Matte, Part A', type: Varnish}
+      '4020': {name: 'Anti-Graffiti Clear, Part B'}
+      '4411010': {name: White High Build Primer, type: Primer}
+      '5004': {name: Vinyl Primer, type: Primer}
+      D303: {name: Multipblock High Hide Vinyl Primer & Gesso, type: Primer}

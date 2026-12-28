@@ -3514,3 +3514,11 @@ scalecoat:
         'Lehigh Valley Cornell Red #2': https://cdn.shopify.com/s/files/1/0659/2105/6856/files/2199.png?width=300
         MBTA Purple: https://cdn.shopify.com/s/files/1/0659/2105/6856/files/2167.png?width=300
         Wabash Blue: https://cdn.shopify.com/s/files/1/0659/2105/6856/files/2170.png?width=300
+1-shot:
+  charts:
+  # Each chip stands above its label. The four metallics are photographs of a shine.
+  - id: lettering-colour-card
+    url: https://assets-eu-01.kc-usercontent.com:443/cce44467-0106-013b-6c0b-26132a361492/fd811035-bb1d-4c31-aeb5-f4c9e57c7b28/1-shot-lettering-colorcard.pdf
+    pages: [0]
+    codePattern: '(?!109|110|111|193)[0-9]{3}L'
+    sample: { dx: 5, dy: -22, width: 60, height: 16 }
