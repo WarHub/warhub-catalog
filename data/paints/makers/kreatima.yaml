@@ -1,0 +1,16 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+#
+# Own brand of the Swedish artists' shop Kreatima, which belongs to Panduro.
+name: Kreatima
+maker: kreatima
+madeFor: art
+ranges:
+  Acrylic: {type: Standard, volumeMl: 120, container: tube}
+  Acrylic Mediums: {type: Technical, volumeMl: 250, role: medium}
+  Liquid Metallic: {type: Metallic, volumeMl: 30, container: bottle}
+names:
+- {role: varnish, name: '\bvarnish\b'}
+- {role: primer, name: '\bgesso\b'}
+- {role: texture, name: '\bpaste\b'}
+harvest:
+  isOnlySource: true
