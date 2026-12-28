@@ -1,0 +1,607 @@
+# The acrylics, inks, markers and acrylic mediums of Winsor & Newton, as its shop has them. The shop has names, sizes and
+# barcodes (its article is the barcode), but no code: those are what three shops state with the same barcode. A code is a
+# number of the range and size and the number of the colour, which the label shows: 2120434 is colour 434 of Galeria, 60 ml.
+# The number of a Promarker (Y417) is on the marker.
+# The maker's printed chart of Galeria, which a shop keeps, has 60 colours. Its Flesh Tint is Pale Rose Blush today (257), and
+# it gives Process Yellow the number 537, where the shop's code ends in 527.
+#
+# Left out: oil, gouache and watercolour, among them Promarker Watercolour; varnishes and mediums for oil; sets, bundles.
+# Chalk markers, Winsor & Newton's older acrylics (Finity) and the first Galeria are not in any page that was read.
+#
+# Read by `warhub paints`.
+winsor-newton:
+  source: winsor-newton-shop
+  lists:
+    - title: Products of the shop, pages 1 to 7
+      url: https://www.winsornewton.com/products.json
+      read: '2026-12-28'
+    - title: Colour chart of Galeria Acrylic, the maker's print of about 2020, kept by a shop
+      url: https://artsavingsclub.co.za/wp-content/uploads/2020/09/Winsor-and-Newton-Galeria-Acrylic-Colour-Chart.pdf
+      read: '2026-12-28'
+    - title: Colour chart of Professional Acrylic, 80 colours, the maker's print of about 2013, kept by a shop
+      url: https://denisbeauxarts.com/img/cms/W&N%20ACRYLIQUE%20EF%20NUANCIER.pdf
+      read: '2026-12-28'
+    - title: Codes of Galeria, shop Stationerie
+      url: https://stationerie.co.in/products/winsor-newton-galeria-acrylic-colour-60ml
+      read: '2026-12-28'
+    - title: Codes of Professional Acrylic, shop Art Discount, a page for each of four series
+      url: https://artdiscount.co.uk/products/winsor-newton-professional-acrylic-60ml-series-1
+      read: '2026-12-28'
+    - title: Codes of the inks, markers and mediums, shop Artemiranda
+      url: https://www.artemiranda.com/gb/winsor-newton-drawing-ink/1105
+      read: '2026-12-28'
+  ranges:
+    - set: Galeria Acrylic
+      url: https://www.winsornewton.com/products/galeria-acrylic-payne-s-gray
+      volumeMl: 60
+      container: tube
+      paints:
+        '2120465': {name: 'Payne''s Gray', number: '465', barcode: '094376899450', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/8816_0c63bacd-8f1f-45bf-84a3-d042669e59a7.jpg?v=1721326103}
+        '2120283': {name: Gold, number: '283', barcode: '094376899399', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3063_05c8d1bf-8d76-4784-a289-ab3075529d23.jpg?v=1721326104}
+        '2120422': {name: Naples Yellow, number: '422', barcode: '094376899481', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3071_faa74bae-d500-4921-a92b-7c6e3a9803d7.jpg?v=1721326104}
+        '2120346': {name: Lemon Yellow, number: '346', barcode: '094376899498', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3068_08e74254-72c5-4ad6-972b-6b2c0a59a882.jpg?v=1721326104}
+        '2120617': {name: Silver, number: '617', barcode: '094376899412', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3096_e864b814-315b-434c-a3d9-e439e9b43d79.jpg?v=1721326105}
+        '2120331': {name: Ivory Black, number: '331', barcode: '094376899504', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3066_f7cc0d0e-03f9-47e6-b803-07025df73581.jpg?v=1721326104}
+        '2120599': {name: Sap Green, number: '599', barcode: '094376899467', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3095_9a07e39d-3500-4c27-aace-ef68e76922b2.jpg?v=1721326104}
+        '2120311': {name: 'Hooker''s Green', number: '311', barcode: '094376912517', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3065_cc07f71e-8e3c-445a-9a11-9114c2dfa3ea.jpg?v=1721326103}
+        '2120074': {name: Burnt Sienna, number: '074', barcode: '094376913873', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3051_186191a9-938c-4d31-af3d-1718367b5a05.jpg?v=1721326107}
+        '2120090': {name: Cadmium Orange Hue, number: '090', barcode: '094376913897', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3053_fc7c8fc6-e1a5-4598-9290-a8e01866dc9f.jpg?v=1721326107}
+        '2120138': {name: Cerulean Blue Hue, number: '138', barcode: '094376913941', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3058_12be5898-71f2-4b2c-84a0-6e5ec1e800de.jpg?v=1721326107}
+        '2120076': {name: Burnt Umber, number: '076', barcode: '094376913880', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3052_1fa4848b-0f67-45b6-b253-d0939c186a64.jpg?v=1721326107}
+        '2120386': {name: Mars Black, number: '386', barcode: '094376913972', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3069_209faf79-9c95-4402-8dee-a053d31a0829.jpg?v=1721326107}
+        '2120115': {name: Cadmium Yellow Deep Hue, number: '115', barcode: '094376913927', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3055_5f75bcd4-7b7d-4cf6-a145-7f031deb4c85.jpg?v=1721326107}
+        '2120095': {name: Cadmium Red Hue, number: '095', barcode: '094376913903', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3054_d2e4379d-03dd-49a1-b8c0-245fe4b3a3bd.jpg?v=1721326106}
+        '2120203': {name: Crimson, number: '203', barcode: '094376913965', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3061_05bd0c44-3657-4d57-8c02-37d4b323860f.jpg?v=1721326107}
+        '2120120': {name: Cadmium Yellow Medium Hue, number: '120', barcode: '094376913934', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3056_58979044-45e9-4911-81ac-1b267537c53c.jpg?v=1721326107}
+        '2120179': {name: Cobalt Blue Hue, number: '179', barcode: '094376913958', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3059_9d5d0521-ea75-4c8b-9db8-c31cf771258e.jpg?v=1721326107}
+        '2120482': {name: Permanent Green Deep, number: '482', barcode: '094376913989', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3081_3bea007b-a218-45e3-818e-aa5bf89e8393.jpg?v=1721326107}
+        '2120483': {name: Permanent Green Light, number: '483', barcode: '094376913996', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3082_ac5efc52-f296-48f1-af07-696ab43b46dd.jpg?v=1721326107}
+        '2120484': {name: Permanent Green Middle, number: '484', barcode: '094376914009', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3083_5d9b948d-450d-4157-b1ea-d2eec1a29cfa.jpg?v=1721326107}
+        '2120114': {name: Cadmium Yellow Pale Hue, number: '114', barcode: '094376913910', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3057_5b49f476-7605-431e-9501-6124f8bbef85.jpg?v=1721326107}
+        '2120552': {name: Raw Sienna, number: '552', barcode: '094376914047', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3093_d0932357-9552-4dfb-9cfd-fe923361052e.jpg?v=1721326106}
+        '2120502': {name: Permanent Rose, number: '502', barcode: '094376914023', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3085_ed60bbc4-02f9-4e5f-b06e-1c016987b6f6.jpg?v=1721326107}
+        '2120488': {name: Permanent Magenta, number: '488', barcode: '094376914016', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3084_e1829115-7da8-4303-a11c-31aeedc7a984.jpg?v=1721326107}
+        '2120728': {name: Winsor Violet, number: '728', barcode: '094376914108', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3103_2c5fb3da-a3cc-4ac5-9ced-1e279dc03cff.jpg?v=1721326103}
+        '2120522': {name: Phthalo Green, number: '522', barcode: '094376914030', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3086_e991ee12-b2cd-4915-bef9-33461c4bd73b.jpg?v=1721326107}
+        '2120660': {name: Ultramarine, number: '660', barcode: '094376914078', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3099_7fd8a4f1-e315-4f46-a9ca-fa98c25616ea.jpg?v=1721326103}
+        '2120682': {name: Vermilion Hue, number: '682', barcode: '094376914085', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3101_9e78b1e9-a6ce-49f9-a2c2-b994696fb62c.jpg?v=1721326104}
+        '2120644': {name: Titanium White, number: '644', barcode: '094376914061', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3097_50d0419d-9775-4838-9237-0aab2f222d50.jpg?v=1721326107}
+        '2120744': {name: Yellow Ochre, number: '744', barcode: '094376914115', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3104_93dab3ae-92f0-4ba1-a999-10f818043851.jpg?v=1721326103}
+        '2120554': {name: Raw Umber, number: '554', barcode: '094376914054', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3094_185fce00-a95f-42c9-86f6-abc00eeb2e0a.jpg?v=1721326107}
+        '2120706': {name: Winsor Blue, number: '706', barcode: '094376914092', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3102_0274e9fd-ec12-42ab-96bc-c39f2634d20f.jpg?v=1721326104}
+        '2120448': {name: Opera Rose, number: '448', barcode: '094376971491', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3073_d6297360-35fb-49ee-af50-eaa6219a8eaa.jpg?v=1721326108}
+        '2120444': {name: Pale Violet, number: '444', barcode: '094376971545', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3078_c9ee419d-a908-49cc-b095-b4bdfa9820a6.jpg?v=1721326108}
+        '2120294': {name: Green Gold, number: '294', barcode: '094376971507', metallic: false, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3064_fe0c5402-a300-4451-9187-d380d5fc10f0.jpg?v=1721326108}
+        '2120446': {name: Powder Blue, number: '446', barcode: '094376971552', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3087_2d222e05-60d6-4f4e-a941-5f7861319202.jpg?v=1721326108}
+        '2120075': {name: Burgundy, number: '075', barcode: '094376971538', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3049_531a500d-1d8f-45f5-a537-21be76bcb839.jpg?v=1721326108}
+        '2120434': {name: Pale Lemon, number: '434', barcode: '094376971521', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3074_a5b5743e-8e39-48a4-903b-8273488f5189.jpg?v=1721326109}
+        '2120232': {name: Deep Turquoise, number: '232', barcode: '094376971576', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3062_c6dea2d4-91f7-46d3-a0b1-0a719e81e7db.jpg?v=1721326108}
+        '2120435': {name: Pale Olive, number: '435', barcode: '094376971569', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3075_239a635c-115e-4421-bb62-6f5fdfa94b0e.jpg?v=1721326108}
+        '2120437': {name: Pale Terracotta, number: '437', barcode: '094376971583', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3076_8e6cd6d5-1bb6-4d9a-b3fa-a07e102e1928.jpg?v=1721326108}
+        '2120653': {name: Transparent Yellow, number: '653', barcode: '094376971514', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3098_e5f0b1b1-4b42-4f2d-9b17-ca0e96087611.jpg?v=1721326108}
+        '2120438': {name: Pale Umber, number: '438', barcode: '094376971590', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3077_453b383a-8866-4e17-bfbe-dea355d107b5.jpg?v=1721326108}
+        '2120447': {name: Olive Green, number: '447', barcode: '094376971620', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3072_467047a1-26cd-4c39-8baa-53f33067a71e.jpg?v=1721326108}
+        '2120214': {name: Copper, number: '214', barcode: '094376971637', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3060_816ebcb1-8506-42e5-8d7e-8f81092c151b.jpg?v=1721326108}
+        '2120541': {name: Prussian Blue Hue, number: '541', barcode: '094376972283', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/6959_f9f0f3dc-f5f2-481c-8cc2-b02b8f965ece.jpg?v=1721326108}
+        '2120415': {name: Mixing White, number: '415', barcode: '094376971606', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3070_1757bb0a-f41c-4293-ae58-fcdcf978ee76.jpg?v=1721326108}
+        '2120060': {name: Buff Titanium, number: '060', barcode: '094376985528', metallic: false, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3048_3bfde7f2-8baa-4ca6-b39e-7ec0a89acf26.jpg?v=1721326108}
+        '2120553': {name: Raw Sienna Opaque, number: '553', barcode: '094376985535', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3092_e32c06ff-35b8-42be-9add-b20e1460c6df.jpg?v=1721326109}
+        '2120676': {name: Vandyke Brown, number: '676', barcode: '094376985559', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3100_a3096e01-31b6-419c-a04a-c34d21e988af.jpg?v=1721326109}
+        '2120077': {name: Burnt Sienna Opaque, number: '077', barcode: '094376985542', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3050_9f1d76ea-81f0-4e8b-9c96-842ddcf22973.jpg?v=1721326108}
+        '2120337': {name: Lamp Black, number: '337', barcode: '094376985566', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3067_56c3dc9b-be94-4f67-8b45-4b96d0e37524.jpg?v=1721326109}
+        '2120466': {name: Permanent Alizarin Crimson, number: '466', barcode: '094376985504', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3080_420e8154-05b1-4817-a701-9de3c309af06.jpg?v=1721326109}
+        '2120257': {name: Pale Rose Blush, number: '257', barcode: '884955029954', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7637_de9305b4-17fd-4fe0-8783-f8050c2f6cef.jpg?v=1721326110}
+        '2120516': {name: Phthalo Blue, number: '516', barcode: '884955029992', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7638_01d7fb2e-f4b7-4098-9b67-6ae99188d9f5.jpg?v=1721326110}
+        '2120564': {name: Red Ochre, number: '564', barcode: '884955030035', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7639_d7eef1b9-a499-4986-a185-7b7c0d13a174.jpg?v=1721326110}
+    # No one was found who states the codes of these.
+    - set: Galeria Acrylic
+      url: https://www.winsornewton.com/products/galeria-acrylic-payne-s-gray
+      volumeMl: 60
+      container: tube
+      paints:
+        - {name: Fluorescent Green, barcode: '884955099896', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/150345.jpg?v=1770628706}
+        - {name: Fluorescent Blue, barcode: '884955099902', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/150347.jpg?v=1770628653}
+        - {name: Fluorescent Pink, barcode: '884955099889', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/150346.jpg?v=1770628590}
+        - {name: Fluorescent Red, barcode: '884955099919', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/150350.jpg?v=1770628527}
+        - {name: Fluorescent Orange, barcode: '884955099872', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/150348.jpg?v=1770628461}
+        - {name: Fluorescent Yellow, barcode: '884955099865', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/150349.jpg?v=1770628284}
+    # On the maker's printed chart, but no longer in its shop. Another shop states codes and barcodes.
+    - set: Galeria Acrylic
+      url: https://artsavingsclub.co.za/wp-content/uploads/2020/09/Winsor-and-Newton-Galeria-Acrylic-Colour-Chart.pdf
+      status: suspected-discontinued
+      volumeMl: 60
+      container: tube
+      paints:
+        '2120527': {name: Process Yellow, number: '537', barcode: '094376899511'}
+        '2120533': {name: Process Magenta, number: '533', barcode: '094376899535'}
+        '2120535': {name: Process Cyan, number: '535', barcode: '094376899528'}
+    - set: Professional Acrylic
+      url: https://www.winsornewton.com/products/professional-acrylic-cadmium-orange
+      volumeMl: 60
+      container: tube
+      paints:
+        '2320664': {name: Ultramarine Blue, number: '664', barcode: '5012572011617', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3157_04044cc1-f3c8-448b-be83-1a17c0862134.jpg?v=1721326108}
+        '2320744': {name: Yellow Ochre, number: '744', barcode: '5012572011624', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3159_2495d2be-7500-46d8-a65c-cbff8929ac84.jpg?v=1721326109}
+        '2320644': {name: Titanium White, number: '644', barcode: '5012572011594', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7772_b30956a2-049b-4d3c-a5c3-0468323df5ce.jpg?v=1721326109}
+        '2320557': {name: Raw Umber Light, number: '557', barcode: '094376990690', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3156_dca58d52-3756-4d10-9fd0-f91c44849e28.jpg?v=1721326104}
+        '2320537': {name: 'Potter''s Pink', number: '537', barcode: '094376990676', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3152_7341aea1-33b3-4ecb-a5b9-e16569087deb.jpg?v=1721326104}
+        '2320624': {name: Silver No.2, number: '624', barcode: '094376990706', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7770_b1c369f5-b2dc-41cc-b07a-42b29aa30d19.jpg?v=1721326104}
+        '2320074': {name: Burnt Sienna, number: '074', barcode: '5012572010955', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7721_05d4cc27-b055-447e-9da7-05bd16faef36.jpg?v=1721326104}
+        '2320691': {name: Violet Iron Oxide, number: '691', barcode: '094376990720', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7774_6de5aa5d-90a5-4209-891c-3653dd98d9a1.jpg?v=1721326104}
+        '2320737': {name: Yellow Iron Oxide, number: '737', barcode: '094376990737', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7775_0c04e193-f2db-4c93-bfd0-4e7172cb2c90.jpg?v=1721326104}
+        '2320311': {name: 'Hooker''s Green', number: '311', barcode: '5012572011204', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7741_b3343cb8-55a0-4a39-a1c9-eefd97030f65.jpg?v=1721326104}
+        '2320331': {name: Ivory Black, number: '331', barcode: '5012572011235', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7744_2616340f-f56f-460a-93a3-7fa72fee0b3f.jpg?v=1721326104}
+        '2320229': {name: Dioxazine Purple, number: '229', barcode: '5012572011150', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3142_4793a937-415a-4296-9f35-a9cca49d09fc.jpg?v=1721326104}
+        '2320139': {name: Cerulean Blue Hue, number: '139', barcode: '5012572011051', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7732_9dcae4eb-cf87-45dc-810a-cac09191b7e8.jpg?v=1721326104}
+        '2320076': {name: Burnt Umber, number: '076', barcode: '5012572010948', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7722_8393f3ee-216e-4431-9a33-c43a555b8a42.jpg?v=1721326104}
+        '2320423': {name: Naphthol Red Medium, number: '423', barcode: '5012572011341', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7751_8a408a9b-e554-4b65-aeb2-d6f66d8b255d.jpg?v=1721326104}
+        '2320415': {name: Mixing White, number: '415', barcode: '5012572011303', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7747_07eb8020-74aa-4bb1-a442-6a452ce06cd7.jpg?v=1721326104}
+        '2320447': {name: Olive Green, number: '447', barcode: '5012572011358', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7752_23c81a9a-0f05-49c0-a19c-5079fe5edcab.jpg?v=1721326105}
+        '2320386': {name: Mars Black, number: '386', barcode: '5012572011259', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7746_ba5e1700-8c6a-4e52-94f0-c4a6fb9617ed.jpg?v=1721326104}
+        '2320283': {name: Gold, number: '283', barcode: '5012572011174', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7739_cefa0b72-e295-4f99-a05a-56e21ec3465a.jpg?v=1721326104}
+        '2320422': {name: Naples Yellow, number: '422', barcode: '5012572011327', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7749_d1f48d04-7896-4057-8885-5ea6b45bdfc3.jpg?v=1721326105}
+        '2320217': {name: 'Davy''s Gray', number: '217', barcode: '5012572011136', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3141_82367f7f-d8ac-4dac-854e-b291db01bf73.jpg?v=1721326104}
+        '2320503': {name: Permanent Sap Green, number: '503', barcode: '5012572011396', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7754_68212061-0f0d-4b7f-89fd-14bd76e40544.jpg?v=1721326105}
+        '2320465': {name: 'Payne''s Gray', number: '465', barcode: '5012572011365', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7753_7a7beca7-0355-44dd-aea7-f434e226a4f3.jpg?v=1721326106}
+        '2320502': {name: Permanent Rose, number: '502', barcode: '5012572011389', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3148_1d285a72-3e79-4933-bd0f-8b4d9c53156c.jpg?v=1721326105}
+        '2320550': {name: Quinacridone Violet, number: '550', barcode: '5012572011501', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7765_03c2cd0b-a77c-4923-9e3f-610840235493.jpg?v=1721326105}
+        '2320514': {name: Phthalo Blue (Red Shade), number: '514', barcode: '5012572011426', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7759_704b2227-600f-44bf-aa9d-5c4650370bda.jpg?v=1721326106}
+        '2320552': {name: Raw Sienna, number: '552', barcode: '5012572011549', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7766_37a6c1b7-dcb3-4827-a782-4901b0da7dd3.jpg?v=1721326105}
+        '2320060': {name: Buff Titanium, number: '060', barcode: '5012572010931', metallic: false, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7720_3fe7b20f-1545-4005-a095-7fc9f4808eaa.jpg?v=1721326104}
+        '2320617': {name: Silver, number: '617', barcode: '5012572011587', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7771_aef7c0a6-a515-401a-9962-f1fe1d709987.jpg?v=1721326106}
+        '2320554': {name: Raw Umber, number: '554', barcode: '5012572011556', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7767_842725d0-1b15-4e69-9d10-ccbc1b9340a1.jpg?v=1721326105}
+        '2320515': {name: Phthalo Blue (Green Shade), number: '515', barcode: '5012572011433', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7758_f3da371e-0567-4605-a64a-f88689b6d848.jpg?v=1721326105}
+        '2320672': {name: Ultramarine Violet, number: '672', barcode: '094376990713', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3158_2ed11ee6-be9e-4ef6-8100-fdc381252006.jpg?v=1721326105}
+        '2320466': {name: Permanent Alizarin Crimson, number: '466', barcode: '5012572011372', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3147_355b67e9-ade3-4c72-8f70-7fa5f5287ef4.jpg?v=1721326105}
+        '2320019': {name: Azo Yellow Medium, number: '019', barcode: '5012572010894', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7718_762ab076-fe52-44d1-89d3-774c570dd190.jpg?v=1721326106}
+        '2320292': {name: Graphite Grey, number: '292', barcode: '5012572011198', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7740_f25a81f2-2416-4ad2-affd-e9bb4c7e4009.jpg?v=1721326106}
+        '2320014': {name: Antique Gold, number: '014', barcode: '5012572010887', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7716_1e0a850a-9aad-4ccd-8376-dbf0c681f025.jpg?v=1721326106}
+        '2320025': {name: Bismuth Yellow, number: '025', barcode: '5012572010924', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7719_af4335bb-875d-47dd-9443-72a150f1c329.jpg?v=1721326106}
+        '2320321': {name: Indanthrene Blue, number: '321', barcode: '5012572011211', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7742_4a0df8d4-0abf-4743-9bc7-56d2b4dbe846.jpg?v=1721326106}
+        '2320421': {name: Naphthol Red Light, number: '421', barcode: '5012572011310', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7750_443bec33-421f-4988-88cc-9ee1d8475593.jpg?v=1721326106}
+        '2320346': {name: Lemon Yellow, number: '346', barcode: '5012572011242', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3145_29d2c434-20e6-45bc-a7f2-4686fcccc5d7.jpg?v=1721326107}
+        '2320285': {name: Gold Ochre, number: '285', barcode: '5012572011181', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3143_5f160304-fa71-4ecd-9242-6955883654aa.jpg?v=1721326106}
+        '2320425': {name: Naples Yellow Deep, number: '425', barcode: '5012572011334', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7748_f9375009-a35b-42db-9f2e-d37818a68a1c.jpg?v=1721326104}
+        '2320521': {name: Phthalo Green (Yellow Shade), number: '521', barcode: '5012572011440', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3150_930601fe-41c9-4760-a219-8d9840290bb4.jpg?v=1721326104}
+        '2320330': {name: Iridescent White, number: '330', barcode: '5012572011228', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7743_2c265900-fcd5-4cd7-ab5e-a7c32c4f6560.jpg?v=1721326106}
+        '2320162': {name: Chromium Oxide Green, number: '162', barcode: '5012572011068', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7733_f72ec97f-5c7b-4f56-8386-11a5184f0893.jpg?v=1721326106}
+        '2320536': {name: Pyrrole Red Light, number: '536', barcode: '5012572011488', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7762_22685bb1-f9a8-40cc-947f-8dbe973e3434.jpg?v=1721326104}
+        '2320526': {name: Phthalo Turquoise, number: '526', barcode: '5012572011464', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3151_dd3cefbf-0242-44b6-8301-7aaca636d8d1.jpg?v=1721326104}
+        '2320547': {name: Quinacridone Gold, number: '547', barcode: '5012572011525', metallic: false, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3153_4ba9098d-8bdb-4576-8a11-d5e31d15c3e9.jpg?v=1721326105}
+        '2320522': {name: Phthalo Green (Blue Shade), number: '522', barcode: '5012572011457', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7613_3b4a1644-2237-4375-ad0e-84dc6eb0a56d.jpg?v=1738032561}
+        '2320549': {name: Quinacridone Burnt Orange, number: '549', barcode: '5012572011518', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7764_efc53c2d-3fa4-4d59-8f83-ccfc2ba735e9.jpg?v=1721326104}
+        '2320534': {name: Pyrrole Red, number: '534', barcode: '5012572011471', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7763_3f0d78ce-053b-4a15-aab9-9eda51098841.jpg?v=1721326104}
+        '2320573': {name: Renaissance Gold, number: '573', barcode: '5012572011570', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7769_da808ce7-1acb-43cf-b50a-eaae093e8889.jpg?v=1721326104}
+        '2320545': {name: Quinacridone Magenta, number: '545', barcode: '5012572011532', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3154_bf22bb4a-1313-4216-b161-9d7ae70815cd.jpg?v=1721326105}
+        '2320560': {name: Red Iron Oxide, number: '560', barcode: '5012572011563', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7768_e6a318cd-aeb8-45c3-831d-4d975a3d3e98.jpg?v=1721326104}
+        '2320548': {name: Quinacridone Red, number: '548', barcode: '5012572011495', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3155_2b0cc342-e2e1-4abe-935e-6b0854c431fb.jpg?v=1721326104}
+        '2320039': {name: Azo Yellow Deep, number: '039', barcode: '094376990577', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7717_e6a54955-2833-4bbb-8315-5616773e1305.jpg?v=1721326109}
+        '2320294': {name: Green Gold, number: '294', barcode: '094376990614', metallic: false, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3144_ff0a2881-a178-4a7d-bade-440d2a1e06a5.jpg?v=1721326109}
+        '2320130': {name: Cerulean Blue Chromium, number: '130', barcode: '094376990584', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7731_a26b1ec1-6572-423c-9d33-99964afd342a.jpg?v=1721326109}
+        '2320362': {name: Light Red, number: '362', barcode: '094376990621', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7745_ec13e00a-28ca-4edf-9d75-870ad2844bc4.jpg?v=1721326109}
+        '2320460': {name: Perylene Green, number: '460', barcode: '094376990645', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7755_cd8fff30-6170-477d-9877-021ff8ff7c38.jpg?v=1721326109}
+        '2320519': {name: Pyrrole Orange, number: '519', barcode: '094376990683', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7761_1babe130-a7b4-4e9d-90ca-621862a8043c.jpg?v=1721326117}
+        '2320178': {name: Cobalt Blue, number: '178', barcode: '5012572011075', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3140_ac8a5d51-f255-49eb-9312-d7e56be63d44.jpg?v=1721326117}
+    # No one was found who states the codes of these; the number is on the printed chart. Of the cadmiums, cobalts and Nickel Azo
+    # Yellow a shop has another tube, with another code and barcode (88404xx, 8849550889xx).
+    - set: Professional Acrylic
+      url: https://www.winsornewton.com/products/professional-acrylic-cadmium-orange
+      volumeMl: 60
+      container: tube
+      paints:
+        - {name: Cerulean Blue, number: '137', barcode: '5012572011044', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3139_009a9207-376e-4675-ade5-6cd33634f786.jpg?v=1721326106}
+        - {name: Perylene Red, number: '464', barcode: '5012572011419', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7756_a0a439af-fec4-4715-b06a-ba66820880e9.jpg?v=1721326104}
+        - {name: Perylene Violet, number: '470', barcode: '094376990669', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7757_8093b1cf-f1cc-4b1f-a3a7-68b69bd1199d.jpg?v=1721326109}
+        - {name: Perylene Maroon, number: '507', barcode: '094376990652', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3149_aa52703e-d6b9-4279-866a-077cf82cf732.jpg?v=1721326109}
+        - {name: Cobalt Green, number: '184', barcode: '094376990591', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7736_02a1fee9-ea9c-4589-bebd-1fe354701005.jpg?v=1721326117}
+        - {name: Nickel Azo Yellow, number: '439', barcode: '094376990638', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/3146_6dc03b19-0d85-4d34-b061-800cf7c16c25.jpg?v=1721326117}
+        - {name: Cadmium Orange, number: '089', barcode: '5012572010986', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7724_263b4a34-1dd2-44ad-8050-5f549b93a925.jpg?v=1721326117}
+        - {name: Cadmium Red Light, number: '100', barcode: '5012572010993', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7726_9c7e8397-5609-4259-af21-1b175ee19025.jpg?v=1721326117}
+        - {name: Cadmium Red Medium, number: '099', barcode: '5012572011006', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7727_fc752e57-3dea-4668-a620-8f23f7157843.jpg?v=1721326117}
+        - {name: Cadmium Yellow Deep, number: '111', barcode: '5012572011037', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7728_ae03a259-cd7e-4d40-a532-1e94be702edf.jpg?v=1721326117}
+        - {name: Cobalt Turquoise Light, number: '191', barcode: '094376990607', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7737_90c22e28-912e-407d-833d-2789536d5127.jpg?v=1721326117}
+        - {name: Cadmium Yellow Light, number: '113', barcode: '5012572011013', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7729_ec0f927b-1d57-41a4-bffb-c77f2f012d3b.jpg?v=1721326117}
+        - {name: Cobalt Blue Deep, number: '180', barcode: '5012572011082', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7734_fa6686dc-9613-4806-923f-35abe6a1c90d.jpg?v=1721326117}
+        - {name: Cadmium Red Deep, number: '097', barcode: '5012572010979', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7725_565cf8bf-f4f3-4d18-91ff-000d32982ab9.jpg?v=1721326117}
+        - {name: Cobalt Green Deep, number: '185', barcode: '5012572011099', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7735_e6051bca-480d-4c1f-8355-42eb8dbad31c.jpg?v=1721326117}
+        - {name: Cobalt Turquoise, number: '190', barcode: '5012572011112', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7738_ba9b5980-903d-4907-90a8-6794fb958ab1.jpg?v=1721326117}
+        - {name: Cadmium Yellow Medium, number: '116', barcode: '5012572011020', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7730_d4f0c3e6-dad2-4907-bd01-4a0bc86ccf83.jpg?v=1721326117}
+        - {name: Cadmium Lemon, number: '086', barcode: '5012572010962', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7723_d0889ca2-bd38-4bb9-b809-a5d607ac2255.jpg?v=1721326117}
+    - set: Drawing Ink
+      url: https://www.winsornewton.com/products/drawing-ink-carmine
+      volumeMl: 14
+      container: bottle
+      paints:
+        '1005127': {name: Carmine, number: '127', barcode: '094376896442', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/094376896442-W_N_DRAWING_INK_CARMINE_SWATCH_For_Office_Print.jpg?v=1763556911}
+        '1005030': {name: Black Indian Ink, number: '030', barcode: '094376905311', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/094376905311-W_N_DRAWING_INK_BLACK_INDIAN_INK_SWATCH_For_Office_Print.jpg?v=1763558113}
+        '1005227': {name: Deep Red, number: '227', barcode: '094376896374', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/094376896374-W_N_DRAWING_INK_DEEP_RED_SWATCH_1_For_Office_Print.jpg?v=1763556877}
+        '1005449': {name: Orange, number: '449', barcode: '094376896381', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/094376896381-W_N_DRAWING_INK_ORANGE_SWATCH_For_Office_Print.jpg?v=1763556731}
+        '1005542': {name: Purple, number: '542', barcode: '094376896398', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/094376896398-W_N_DRAWING_INK_PURPLE_SWATCH_For_Office_Print.jpg?v=1763556972}
+        '1005680': {name: Vermilion, number: '680', barcode: '094376896411', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/094376896411-W_N_DRAWING_INK_VERMILION_SWATCH_For_Office_Print.jpg?v=1763556765}
+        '1005601': {name: Scarlet, number: '601', barcode: '094376896404', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/094376896404-W_N_DRAWING_INK_SCARLET_SWATCH_For_Office_Print.jpg?v=1763556802}
+        '1005688': {name: Violet, number: '688', barcode: '094376896435', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/094376896435-W_N_DRAWING_INK_VIOLET_SWATCH_For_Office_Print.jpg?v=1763557026}
+        '1005040': {name: Brick Red, number: '040', barcode: '094376896367', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/094376896367-W_N_DRAWING_INK_BRICK_RED_SWATCH_For_Office_Print.jpg?v=1763557423}
+        '1005660': {name: Ultramarine, number: '660', barcode: '094376896428', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/094376896428-W_N_DRAWING_INK_ULTRAMARINE_SWATCH_For_Office_Print.jpg?v=1763557058}
+        '1005011': {name: Apple Green, number: '011', barcode: '094376899870', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/094376899870-W_N_DRAWING_INK_APPLE_GREEN_SWATCH_For_Office_Print.jpg?v=1763557315}
+        '1005283': {name: Gold, number: '283', barcode: '094376899948', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/094376899948-W_N_DRAWING_INK_GOLD_SWATCH_For_Office_Print.jpg?v=1763556688}
+        '1005235': {name: Emerald, number: '235', barcode: '094376899924', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/094376899924-W_N_DRAWING_INK_EMERALD_SWATCH_For_Office_Print.jpg?v=1763557281}
+        '1005176': {name: Cobalt, number: '176', barcode: '094376899917', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/094376899917-W_N_DRAWING_INK_COBALT_SWATCH_For_Office_Print.jpg?v=1763557170}
+        '1005633': {name: Sunshine Yellow, number: '633', barcode: '094376899979', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/094376899979-W_N_DRAWING_INK_SUNSHINE_YELLOW_SWATCH_For_Office_Print.jpg?v=1763556520}
+        '1005032': {name: Blue, number: '032', barcode: '094376899887', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/094376899887-W_N_DRAWING_INK_BLUE_SWATCH_For_Office_Print.jpg?v=1763557102}
+        '1005046': {name: Brilliant Green, number: '046', barcode: '094376899894', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/094376899894-W_N_DRAWING_INK_BRILLIANT_GREEN_SWATCH_For_Office_Print.jpg?v=1763557208}
+        '1005441': {name: Nut Brown, number: '441', barcode: '094376896473', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/094376896473-W_N_DRAWING_INK_NUT_BROWN_SWATCH_For_Office_Print.jpg?v=1763557468}
+        '1005074': {name: Burnt Sienna, number: '074', barcode: '094376896466', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/094376896466-W_N_DRAWING_INK_BURNT_SIENNA_SWATCH_For_Office_Print.jpg?v=1763557361}
+        '1005692': {name: Viridian, number: '692', barcode: '094376899986', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/094376899986-W_N_DRAWING_INK_VIRIDIAN_SWATCH_For_Office_Print.jpg?v=1763557239}
+        '1005469': {name: Peat Brown, number: '469', barcode: '094376899955', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/094376899955-W_N_DRAWING_INK_PEAT_BROWN_SWATCH_For_Office_Print.jpg?v=1763557496}
+        '1005123': {name: Canary Yellow, number: '123', barcode: '094376899900', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/094376899900-W_N_DRAWING_INK_CANARY_YELLOW_SWATCH_For_Office_Print.jpg?v=1763556482}
+        '1005754': {name: Liquid Indian Ink, number: '754', barcode: '094376954180', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/094376954180-W_N_DRAWING_INK_LIQUID_INDIAN_INK_NON-WATERPROOF_SWATCH_For_Office_Print.jpg?v=1763558440}
+        '1005702': {name: White, number: '702', barcode: '094376899993', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/094376899993-W_N_DRAWING_INK_WHITE_ON_BLACK_SWATCH_For_Office_Print.jpg?v=1762440775}
+    # No one was found who states the codes of these.
+    - set: Drawing Ink
+      url: https://www.winsornewton.com/products/drawing-ink-carmine
+      volumeMl: 14
+      container: bottle
+      paints:
+        - {name: Silver, barcode: '094376899962', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/884955090404-W_N_DRAWING_INK_SILVER_SWATCH_For_Office_Print.jpg?v=1763556583}
+    - set: Calligraphy Ink
+      volumeMl: 30
+      container: bottle
+      paints:
+        '1111203': {name: Crimson, number: '203', barcode: '094376907186', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7652_5820b9ef-121e-4976-9acd-10f790bbcc30.jpg?v=1721326101}
+        '1111730': {name: Winsor Yellow, number: '730', barcode: '094376907162', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7663_f0e2424d-729b-4070-8d70-0944f555c97a.jpg?v=1721326101}
+        '1111345': {name: Lemon Yellow, number: '345', barcode: '094376907155', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7657_a6e70181-1583-4494-8644-9deedc25ae25.jpg?v=1721326102}
+        '1111350': {name: Light Blue, number: '350', barcode: '094376907209', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7658_3c895f5d-5226-4032-95f0-662036481c29.jpg?v=1721326102}
+        '1111688': {name: Violet, number: '688', barcode: '094376907193', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7662_6f92bee2-2913-442e-8bb1-c82e5afdda55.jpg?v=1721326101}
+        '1111341': {name: Leaf Green, number: '341', barcode: '094376907223', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7656_d3ec0a65-2d67-4754-b460-0ebeb27b2306.jpg?v=1721326102}
+        '1111601': {name: Scarlet, number: '601', barcode: '094376907179', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7660_af27dc22-d7d9-46fb-acde-f03ee4877fcb.jpg?v=1721326101}
+        '1111609': {name: Sepia, number: '609', barcode: '094376907261', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7661_8d3aa6ef-8da7-4a95-a304-61efbb6d27ee.jpg?v=1721326102}
+        '1111289': {name: Green, number: '289', barcode: '094376907278', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7654_193c743d-1b31-4cf8-b848-981cf753c560.jpg?v=1721326101}
+        '1111030': {name: Black, number: '030', barcode: '094376907285', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7650_5193ddbf-1ebd-4756-a5f3-7ef052fc3042.jpg?v=1721326102}
+        '1110617': {name: Silver, number: '617', barcode: '094376907308', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/12182_8af39ad9-68ea-4b07-939f-20b2afd6096f.jpg?v=1721326102}
+        '1111317': {name: Indian Red, number: '317', barcode: '094376907254', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7655_24f67530-784e-42aa-a2f5-245ecfd00a6d.jpg?v=1721326101}
+        '1111222': {name: Dark Blue, number: '222', barcode: '094376907216', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7653_5fde38fb-f64a-41cd-a927-91acaa0c26d0.jpg?v=1721326101}
+        '1111744': {name: Yellow Ochre, number: '744', barcode: '094376907247', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7664_389ebc99-c453-4c60-b4e6-8d6c2cb55c06.jpg?v=1721326102}
+        '1111034': {name: Blue Black, number: '034', barcode: '094376907230', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7651_01a716f8-754b-456e-91f1-bb52a21f07eb.jpg?v=1721326102}
+        '1110283': {name: Gold, number: '283', barcode: '094376907292', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/12184_883b48f1-1f64-4144-b7de-53f77d34444c.jpg?v=1721326102}
+        '1110702': {name: White, number: '702', barcode: '094376907322', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/12183_921eaf16-bbc8-4c68-9200-355c41c360e7.jpg?v=1721326102}
+        '1110030': {name: Matt Black, number: '030', barcode: '094376907315', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/7659_127db183-f031-4cf4-87d7-636abe69d923.jpg?v=1721326102}
+    - set: Promarker
+      container: marker
+      paints:
+        '0203213': {name: Cocoa, number: 'O535', barcode: '884955041369', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77582_7bd9af1a-4193-4075-a993-22ec370985f3.jpg?v=1742490397}
+        '0203160': {name: Cool Grey 2, number: 'CG2', barcode: '884955041390', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77585_70359113-4a80-4c3c-b5e5-6ff6bbb6b031.jpg?v=1742490383}
+        '0203161': {name: Cool Grey 1, number: 'CG1', barcode: '884955041383', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/85895.jpg?v=1742490385}
+        '0203344': {name: Cocktail Pink, number: 'R438', barcode: '884955041352', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77581_e067b5b3-f72c-46b5-a183-359df0cf70d2.jpg?v=1742490399}
+        '0203157': {name: Cool Grey 5, number: 'CG5', barcode: '884955041420', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77588_0ac1a8f7-7bac-40f3-8fcc-41818ed593f1.jpg?v=1742490376}
+        '0203158': {name: Cool Grey 4, number: 'CG4', barcode: '884955041413', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77587_73cce446-fd3c-4df3-99e7-df7ee9bf50ec.jpg?v=1742490378}
+        '0203159': {name: Cool Grey 3, number: 'CG3', barcode: '884955041406', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77586_224a39d0-84c4-44da-a856-cafa8b4cdd8b.jpg?v=1742490381}
+        '0203238': {name: Cornflower, number: 'B617', barcode: '884955041444', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77590_32048419-ee8b-489e-84d7-be2cbd2c6964.jpg?v=1742490313}
+        '0203204': {name: Cool Aqua, number: 'C429', barcode: '884955041376', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77583_f08acb00-5d68-45ee-a106-ad9e28bbab1b.jpg?v=1742490392}
+        '0203203': {name: Crimson, number: 'R445', barcode: '884955041451', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77591_542e0fc8-aa65-463d-be64-cb9942259c54.jpg?v=1742490316}
+        '0203268': {name: Duck Egg, number: 'C528', barcode: '884955041482', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77594_e74748bb-5fd0-4b98-ad51-e32f648cce63.jpg?v=1742490076}
+        '0203352': {name: Denim Blue, number: 'C917', barcode: '884955041475', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77593_a3ad7f37-a024-4911-a487-f38fb1f71bf9.jpg?v=1742490326}
+        '0203200': {name: Dusky Pink, number: 'O518', barcode: '884955041499', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77595_87e24cbf-c2a3-4620-be8d-8ba29e49a486.jpg?v=1742490073}
+        '0203351': {name: Cyan, number: 'C847', barcode: '884955041468', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77592_0d201251-3f78-429c-937a-fce8b031ec0c.jpg?v=1742490320}
+        '0203017': {name: Coral, number: 'R937', barcode: '884955041437', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77589_bb9924c5-5350-4062-8665-6978064223a9.jpg?v=1742490311}
+        '0203068': {name: Forest Green, number: 'G356', barcode: '884955041529', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77599_376e79d0-5e99-4777-8ab7-40bfad94cc2a.jpg?v=1742490062}
+        '0203353': {name: Dusky Rose, number: 'R327', barcode: '884955041505', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77596_9fb0a4a9-b0a6-4558-b71f-259aed8fa46f.jpg?v=1742490070}
+        '0203235': {name: Emerald, number: 'G657', barcode: '884955041512', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77597_7aaf30f2-743f-448c-808b-f076cef5f808.jpg?v=1742490068}
+        '0203355': {name: French Navy, number: 'B445', barcode: '884955041536', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77600_2a721ec5-af65-4deb-b5a7-e1834c5e9ade.jpg?v=1742490059}
+        '0203287': {name: Ginger, number: 'O136', barcode: '884955041550', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77602_9bf555cf-ccff-4135-b99f-24a6fb5f5557.jpg?v=1742490053}
+        '0203356': {name: Fuchsia Pink, number: 'M137', barcode: '884955041543', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77601_516cc926-d325-4d9c-ae7e-d11e8cf55e64.jpg?v=1742490056}
+        '0203243': {name: Holly, number: 'G724', barcode: '884955041611', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77609_b1fe18a9-1784-40fc-8773-6e04bbc0ee37.jpg?v=1742490030}
+        '0203253': {name: Grass, number: 'G457', barcode: '884955041574', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77604_2ec5e031-8bbb-4c92-93d0-6dba21e5182c.jpg?v=1742490048}
+        '0203105': {name: Henna, number: 'O225', barcode: '884955041604', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77607_3c9a65f5-4a1c-4a27-87ea-dff3f3f7726d.jpg?v=1742490038}
+        '0203358': {name: Hot Pink, number: 'R365', barcode: '884955041635', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77611_3b77239c-ce5d-4416-885b-0d40db415a0d.jpg?v=1742490025}
+        '0203357': {name: Honeycomb, number: 'O547', barcode: '884955041628', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77610_f7119a65-6e5c-4051-9837-df605cba9208.jpg?v=1742490028}
+        '0203283': {name: Gold, number: 'O555', barcode: '884955041567', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77603_66757d95-5879-4292-b4ee-5419a8d6b44f.jpg?v=1742490051}
+        '0203276': {name: Grey Green, number: 'G917', barcode: '884955041598', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77606_2fb0ae70-5e23-4e2c-ad15-0a1db0bc3504.jpg?v=1742490043}
+        '0203289': {name: Green, number: 'G847', barcode: '884955041581', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77605_e8889ccf-7e2b-4929-81f2-dd42b82f6f3b.jpg?v=1742490045}
+        '0203182': {name: Ice Grey 2, number: 'IG2', barcode: '884955041659', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/85999.jpg?v=1742489907}
+        '0203279': {name: Ice Grey 3, number: 'IG3', barcode: '884955041666', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77614_0a07d160-1f26-475b-a7c2-bb988b60357b.jpg?v=1742489905}
+        '0203208': {name: Ice Grey 1, number: 'IG1', barcode: '884955041642', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77612_99b517b3-54e3-4595-9f8d-d72fe55ac33b.jpg?v=1742489909}
+        '0203295': {name: Ice Grey 4, number: 'IG4', barcode: '884955041673', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/86007.jpg?v=1742489902}
+        '0203341': {name: Leaf Green, number: 'G258', barcode: '884955041734', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77621_7a3fbb9f-648f-4580-9457-6576b7e76143.jpg?v=1742489883}
+        '0203031': {name: Lavender, number: 'V518', barcode: '884955041727', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77620_4b0f68c2-635f-45b0-9838-0cbaea075cca.jpg?v=1742489886}
+        '0203259': {name: Ice Grey 5, number: 'IG5', barcode: '884955041680', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/884955041680-WN_PROMARKER_ICE_GREY_5_COMPOSITE_884955041680_85cc5d0f-456d-461c-a8b1-1e850d39c807.jpg?v=1742489900}
+        '0203206': {name: Lemon, number: 'Y747', barcode: '884955041741', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77622_9304ebbc-d7ca-48a7-95b1-ed062e8e9c0c.jpg?v=1742489880}
+        '0203228': {name: Lush Green, number: 'G756', barcode: '884955041796', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77627_3020aacc-3f22-49e8-95cf-b325f0ac1908.jpg?v=1742489765}
+        '0203226': {name: Lilac, number: 'V327', barcode: '884955041758', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77623_4fa0bcf1-8bd4-4fa3-9f5e-596d1a786a68.jpg?v=1742489871}
+        '0203219': {name: Khaki, number: 'Y616', barcode: '884955041710', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77619_452b8c56-896e-4561-bf9b-05e4598b3398.jpg?v=1742489888}
+        '0203181': {name: Lipstick Red, number: 'R576', barcode: '884955041789', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77626_3001639f-16e0-4b94-a0b9-dabf7f16482b.jpg?v=1742489767}
+        '0203169': {name: Indigo Blue, number: 'V234', barcode: '884955041697', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77617_5fe1401c-5626-4ff4-8fb4-c37392e307a8.jpg?v=1742489893}
+        '0203071': {name: Lime Green, number: 'G178', barcode: '884955041765', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77624_756a285f-8256-45c4-81ed-438b71dcc5af.jpg?v=1742489868}
+        '0203269': {name: Lime Zest, number: 'G159', barcode: '884955041772', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77625_c93fbd4e-8bb4-444f-ae39-1d9f83b3cc5e.jpg?v=1742489865}
+        '0203240': {name: Marine, number: 'C446', barcode: '884955041833', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77631_df65b180-f0f5-4eaf-83b6-586205afc854.jpg?v=1742489755}
+        '0203359': {name: Magenta, number: 'M865', barcode: '884955041802', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77628_6612687b-2d0d-48af-98ce-da044b47665a.jpg?v=1742489762}
+        '0203175': {name: Maroon, number: 'M544', barcode: '884955041840', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77632_1b3b5408-a9b1-4df0-8a71-1bc49b1b7cf0.jpg?v=1742489753}
+        '0203215': {name: Meadow Green, number: 'G339', barcode: '884955041864', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77634_da401d18-042c-4958-84ea-173fd3b2fe36.jpg?v=1742489743}
+        '0203271': {name: Mango, number: 'O248', barcode: '884955041826', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77630_9f1c7719-e4b0-4377-8aad-15db4fbaaa58.jpg?v=1742489758}
+        '0203281': {name: Marsh Green, number: 'G136', barcode: '884955041857', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77633_330ffe96-b547-430b-bbca-535aacb437b4.jpg?v=1742489748}
+        '0203239': {name: Mandarin, number: 'O277', barcode: '884955041819', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77629_7cac3467-3430-4120-9e3e-645b8b4edb8e.jpg?v=1742489760}
+        '0203401': {name: Midnight Blue, number: 'B624', barcode: '884955041871', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77635_23bfa2aa-dc85-462f-bb53-aa9bb8b83591.jpg?v=1742489739}
+        '0203223': {name: Mint Green, number: 'G637', barcode: '884955041888', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77636_a3b3b20e-34a5-4556-82e0-7f6fb17150f0.jpg?v=1742489337}
+        '0203449': {name: Orange, number: 'R866', barcode: '884955041949', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77642_af44899f-8f1c-499d-93ea-c6b11e12e021.jpg?v=1742489312}
+        '0203361': {name: Moss, number: 'Y334', barcode: '884955041895', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77637_89ae9ed6-6be2-405c-8030-08f89bc14c0f.jpg?v=1742489330}
+        '0203278': {name: Oatmeal, number: 'O628', barcode: '884955041925', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77640_2c785a80-29ee-4d03-ac26-5bc716d7b5d5.jpg?v=1742489317}
+        '0203301': {name: Mustard, number: 'O948', barcode: '884955041918', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77639_3057c6f1-93b9-4e9e-861c-829f891de02c.jpg?v=1742489323}
+        '0203363': {name: Mulberry, number: 'V865', barcode: '884955041901', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77638_ecf3e48d-2beb-4b18-ac5e-09829848d55a.jpg?v=1742489326}
+        '0203177': {name: Ivory, number: 'Y418', barcode: '884955041703', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77618_92eb901d-1f57-42dd-ac60-b59bd9c9c22c.jpg?v=1742489891}
+        '0203447': {name: Olive Green, number: 'Y724', barcode: '884955041932', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77641_ab45affd-a61f-4aa5-96a2-6bfc86fd6642.jpg?v=1742489315}
+        '0203220': {name: Pale Pink, number: 'R519', barcode: '884955041963', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77645_e9aa055c-5d0c-42dd-84cf-4cee2494e7ff.jpg?v=1742489301}
+        '0203221': {name: Pastel Beige, number: 'Y717', barcode: '884955041970', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77646_e32ca1c8-3c4c-4ce4-9485-63a5ea777460.jpg?v=1742489298}
+        '0203364': {name: Orchid, number: 'V528', barcode: '884955041956', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77643_6212a757-f2d0-41ae-88ae-7e8a09ed2b47.jpg?v=1742489310}
+        '0203365': {name: Pastel Blue, number: 'C719', barcode: '884955041987', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77647_fcf77abc-3a65-4322-9dd0-8ae28ba17d54.jpg?v=1742489237}
+        '0203270': {name: Peach, number: 'O148', barcode: '884955042021', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77651_a2073335-1527-4187-988c-cf091ce678d1.jpg?v=1742489225}
+        '0203244': {name: Pine, number: 'G635', barcode: '884955042052', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77656_11a769bf-6b5e-4b42-b481-62d2b8efa10c.jpg?v=1742489210}
+        '0203064': {name: Petrol Blue, number: 'C824', barcode: '884955042045', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77655_943bf34e-870b-4fa3-b858-3da3198ff98b.jpg?v=1742489213}
+        '0203274': {name: Pastel Green, number: 'G829', barcode: '884955041994', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77648_e7ae14e6-f2e8-477b-87b5-e2c8c9090eca.jpg?v=1742489234}
+        '0203202': {name: Poppy, number: 'R565', barcode: '884955042083', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77659_3ec067c2-83b5-4f35-a4b6-1ef7a9374a60.jpg?v=1742489200}
+        '0203297': {name: Pear Green, number: 'Y635', barcode: '884955042038', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77652_a1966d3a-8fdf-4f68-951e-c0361cf72645.jpg?v=1742489222}
+        '0203197': {name: Plum, number: 'V735', barcode: '884955042076', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77658_aefa87e9-f723-4a0d-9d26-d51e8c05628c.jpg?v=1742489203}
+        '0203233': {name: Pastel Pink, number: 'R738', barcode: '884955042007', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77649_b27c319b-3632-490a-b008-2bb1f9f90530.jpg?v=1742489231}
+        '0203366': {name: Powder Blue, number: 'B119', barcode: '884955042090', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77660_cd1d0d99-2e59-41bb-9ff4-c8826ac1954b.jpg?v=1742489197}
+        '0203225': {name: Pumpkin, number: 'O467', barcode: '884955042120', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77664_fe7e9f12-9fff-4c85-916f-5cfbf3d4676a.jpg?v=1742489121}
+        '0203288': {name: Pastel Yellow, number: 'O949', barcode: '884955042014', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77650_dde368ee-8930-4109-beb3-0347e28fd956.jpg?v=1742489228}
+        '0203542': {name: Purple, number: 'V546', barcode: '884955042137', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77665_662239dd-d768-4d0b-a7fa-830a6fd22a37.jpg?v=1742489119}
+        '0203552': {name: Raw Sienna, number: 'O646', barcode: '884955042151', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77667_00108094-19ba-445d-a8eb-30378983dfc2.jpg?v=1742489113}
+        '0203300': {name: Putty, number: 'O618', barcode: '884955042144', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77666_954072e4-4d2b-436f-a90c-6d2c750c0588.jpg?v=1742489116}
+        '0203174': {name: Sandstone, number: 'O928', barcode: '884955042229', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77675_51c4b79f-61e7-4717-8c09-11d625be8776.jpg?v=1742489092}
+        '0203170': {name: Ruby, number: 'R455', barcode: '884955042199', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77671_43d82740-11dc-45e3-ba42-b04a0df8321e.jpg?v=1742489103}
+        '0203291': {name: Saffron, number: 'O739', barcode: '884955042205', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77673_95f32f75-1249-4b78-83b3-b80d3346c040.jpg?v=1742489097}
+        '0203302': {name: Prussian, number: 'V464', barcode: '884955042113', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77663_f642b5b4-efe7-499e-a5e9-46f92aad2a1f.jpg?v=1742489124}
+        '0203209': {name: Red, number: 'R666', barcode: '884955042168', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77668_8deb20f1-a690-4032-9b18-e9663fd7ca97.jpg?v=1742489110}
+        '0203045': {name: Royal Blue, number: 'V264', barcode: '884955042182', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77670_f141f381-bce1-44ce-a3ab-b5cff6e640ed.jpg?v=1742489105}
+        '0203186': {name: Satin, number: 'Y129', barcode: '884955042236', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77676_98944da5-e6d4-479f-ae05-8c59043ba0e3.jpg?v=1742489089}
+        '0203303': {name: Shale, number: 'R215', barcode: '884955042243', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77677_83202cef-4f90-4919-9283-5ffda2ab7270.jpg?v=1742489087}
+        '0203293': {name: Slate, number: 'V715', barcode: '884955042267', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77679_50b81f4d-ef29-4f82-a211-32d3c941d714.jpg?v=1742489081}
+        '0203168': {name: Rose Pink, number: 'M727', barcode: '884955042175', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77669_f0f9deff-60fb-4425-9578-11f6a10c03bb.jpg?v=1742489108}
+        '0203275': {name: Soft Green, number: 'G817', barcode: '884955042274', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77680_0e1c6c8d-3cb2-4268-b46f-408aebc6888c.jpg?v=1742489078}
+        '0203367': {name: Salmon Pink, number: 'R547', barcode: '884955042212', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77674_c1c51ca0-5aad-4976-b846-14a7189b0a74.jpg?v=1742489094}
+        '0203299': {name: Spice, number: 'O346', barcode: '884955042304', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77683_09b34916-6e3a-429e-bc78-270b92411794.jpg?v=1742489007}
+        '0203621': {name: Sky Blue, number: 'B137', barcode: '884955042250', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77678_a4a5ad7e-e0b9-4777-b723-28e2e4bbf1ae.jpg?v=1742489084}
+        '0203368': {name: Soft Lime, number: 'Y828', barcode: '884955042281', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77681_0033ed0d-5a82-4eb1-b3d2-1df645afc632.jpg?v=1742489073}
+        '0203370': {name: Soft Peach, number: 'O138', barcode: '884955042298', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77682_e73364a0-f71e-4147-ac48-f238eacafb76.jpg?v=1742489009}
+        '0203262': {name: Primrose, number: 'Y919', barcode: '884955042106', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77662_d8423165-2eda-4e93-a2eb-77e337ef5a39.jpg?v=1742489189}
+        '0203260': {name: Tea Green, number: 'G619', barcode: '884955042342', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77688_54f05738-a902-49d3-8f2f-986cc486dc5f.jpg?v=1742488993}
+        '0203277': {name: Sunkissed Pink, number: 'O228', barcode: '884955042328', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77686_dc6279bf-a808-43c6-9d6a-1c44ff5c1106.jpg?v=1742488999}
+        '0203248': {name: Pink Carnation, number: 'M328', barcode: '884955042069', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77657_03ee6cde-d50f-44ea-8cbe-c6052b0938ce.jpg?v=1742489205}
+        '0203236': {name: Tan, number: 'O528', barcode: '884955042335', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77687_db10ff4e-1806-4a12-a283-e2f53798d79c.jpg?v=1742488996}
+        '0203224': {name: Sunflower, number: 'Y156', barcode: '884955042311', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77685_48ac671e-17cd-40d7-a88b-85c088435b8e.jpg?v=1742489001}
+        '203623': {name: Lemon Chiffon, number: 'O129', barcode: '884955079898', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/92374_d6a8f7e1-0425-45fa-a064-1292af73733a.jpg?v=1742489877}
+        '203622': {name: Misty Rose, number: 'R729', barcode: '884955079881', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/92386_0d1b9a31-912c-431d-aa26-3b2a64cc31c0.jpg?v=1742489333}
+        '203627': {name: Wheat, number: 'Y229', barcode: '884955079935', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/92402_8b25b294-121e-4db6-8384-cd14f571f98f.jpg?v=1742488928}
+        '203629': {name: Linen, number: 'Y119', barcode: '884955079959', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/92382_e45ffb05-4113-4903-bcf3-fcde59f057fa.jpg?v=1742489770}
+        '203628': {name: Pale Cream, number: 'Y219', barcode: '884955079942', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/92394_60f02eec-6440-4569-b61f-4aabe600cd2f.jpg?v=1742489304}
+        '203624': {name: Pink Camellia, number: 'O629', barcode: '884955079904', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/92398_727020a7-4a2b-4520-b212-8bf6131ec4b8.jpg?v=1742489208}
+        '203625': {name: Bisque, number: 'Y428', barcode: '884955079911', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/92342_9bd2426e-1daf-4dc1-9000-9e9d782850dc.jpg?v=1742490302}
+        '203626': {name: Muted Pink, number: 'O829', barcode: '884955079928', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/92390_6e60ac62-0b08-4670-bad2-9697626ca105.jpg?v=1742489320}
+        '203633': {name: Cedar Brown, number: 'O235', barcode: '884955079997', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/92350_9bd6f946-d6c3-49e6-9ec7-e9890721af3f.jpg?v=1742490474}
+        '203630': {name: Antique White, number: 'O919', barcode: '884955079966', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/92338_6c88058f-131f-4c47-9393-75e7d54f6eb8.jpg?v=1742490478}
+        '203632': {name: Chocolate, number: 'O234', barcode: '884955079980', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/92354_a2942c2d-d6dc-45b9-80c6-a683b5019b50.jpg?v=1742490408}
+        '203631': {name: Burnt Mahogany, number: 'O224', barcode: '884955079973', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/92346_6d2e83ee-4f69-476c-8551-9a2c5609553a.jpg?v=1742490445}
+        '203634': {name: Light Pecan, number: 'O237', barcode: '884955080009', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/92378_a9cadf52-3abe-4102-a3ca-fe97adb976be.jpg?v=1742489874}
+        '203635': {name: Hazelnut, number: 'O534', barcode: '884955080016', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/92370_7512f471-f2e2-4171-8cfa-e4744836fe58.jpg?v=1742490040}
+        '203636': {name: Coffee, number: 'O523', barcode: '884955080023', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/92358_4f6ffc4b-4409-4de1-bf46-a68e144fad27.jpg?v=1742490395}
+        '203637': {name: Deep Mocha, number: 'O423', barcode: '884955080030', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/92362_b013bc4d-d20a-4d45-8172-d4227721e7ab.jpg?v=1742490324}
+        '0203282': {name: Terracotta, number: 'O335', barcode: '884955042359', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77689_add24252-52fb-40c9-a697-be06f84ce4c5.jpg?v=1742488991}
+        '0203688': {name: Violet, number: 'V245', barcode: '884955042410', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77696_573503dc-651c-463a-a196-afcf8b1dc279.jpg?v=1742488965}
+        '0203371': {name: True Blue, number: 'B555', barcode: '884955042366', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77690_9af72788-e1c8-43b2-b355-ea280a44ea68.jpg?v=1742488988}
+        '0203251': {name: Umber, number: 'O615', barcode: '884955042397', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77693_0547908a-a27d-42b5-a009-da959062a534.jpg?v=1742488981}
+        '0203134': {name: Warm Grey 1, number: 'WG01', barcode: '884955042434', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77698_1bdc5794-6113-4bc8-a3b3-856491241ee2.jpg?v=1742488954}
+        '0203654': {name: Turquoise, number: 'C247', barcode: '884955042380', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77692_169aa5ce-4ade-451b-8170-bda9c9119021.jpg?v=1742488983}
+        '0203131': {name: Warm Grey 4, number: 'WG04', barcode: '884955042465', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77701_40e7756b-d706-4b45-99f6-96519a690857.jpg?v=1742488947}
+        '0203133': {name: Warm Grey 2, number: 'WG02', barcode: '884955042441', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77699_a8beda73-794d-4372-86f7-cb3d9dd4e7db.jpg?v=1742488952}
+        '0203132': {name: Warm Grey 3, number: 'WG03', barcode: '884955042458', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77700_b431dd28-7eab-4b49-b9a0-4f36601a0d80.jpg?v=1742488949}
+        '0203252': {name: Walnut, number: 'O124', barcode: '884955042427', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77697_2a0746fd-9975-476d-8060-4e6bfbb70bf6.jpg?v=1742488962}
+        '0203129': {name: Warm Grey 5, number: 'WG05', barcode: '884955042472', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/86062.jpg?v=1742488944}
+        '0203284': {name: Vanilla, number: 'O929', barcode: '884955042403', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77694_90772638-1d40-4180-bda5-9ccdb5a25ebf.jpg?v=1742488978}
+        '0203254': {name: Tulip Yellow, number: 'Y337', barcode: '884955042373', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77691_4e95d9b5-5d80-4f00-a810-cd84667c9543.jpg?v=1742488986}
+        '0203173': {name: Yellow, number: 'Y657', barcode: '884955042489', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77703_99ae3ee8-8cff-429a-b98b-9de63ad05004.jpg?v=1742488923}
+        '0203000': {name: Cadet Blue, number: 'B336', barcode: '884955071281', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77567_b917b994-f66a-45d2-ba2c-7e699eebb8fd.jpg?v=1742490414}
+        '0203001': {name: Champagne, number: 'Y217', barcode: '884955071298', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77575_b12e57a2-2cb1-43a0-b978-08a166243483.jpg?v=1742490411}
+        '0203002': {name: Cloud Blue, number: 'B318', barcode: '884955071304', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77579_e51ed0bc-d602-4c3d-87bf-44588a6e5bcb.jpg?v=1742490401}
+        '0203004': {name: Firebrick, number: 'R735', barcode: '884955071328', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77598_c4653767-892a-42ac-be8f-99c21a9e7907.jpg?v=1742490064}
+        '0203007': {name: Praline, number: 'O837', barcode: '884955071359', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77661_0b4558a4-6ac5-4960-9bb6-c569669ca271.jpg?v=1742489195}
+        '0203005': {name: Pebble Blue, number: 'C217', barcode: '884955071335', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77653_ba6dd6ac-8b8d-47e2-b53a-c364681d7946.jpg?v=1742489219}
+        '0203014': {name: Pale Blossom, number: 'M419', barcode: '884955071427', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77644_2e24e63c-af36-4fbc-8edf-0d863a6ae2eb.jpg?v=1742489307}
+        '0203021': {name: Verdigris, number: 'C426', barcode: '884955071489', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77695_efaf3933-9190-4225-97bc-a6b3aec7633e.jpg?v=1742488976}
+        '0203008': {name: Saddle Brown, number: 'O345', barcode: '884955071366', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77672_25423fc9-4210-462b-bf32-c9afe768e63a.jpg?v=1742489100}
+        '0203016': {name: Pesto, number: 'Y923', barcode: '884955071441', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77654_e53c16fb-55f4-4f7d-b3f3-42ec9e4cc730.jpg?v=1742489216}
+        '203381': {name: Cool Grey 6, number: 'CG6', barcode: '884955073773', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/85918.jpg?v=1742490305}
+        '203372': {name: Warm Grey 0, number: 'WG0', barcode: '884955073681', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/86041.jpg?v=1742488960}
+        '203374': {name: Warm Grey 7, number: 'WG7', barcode: '884955073704', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/86070.jpg?v=1742488932}
+        '203369': {name: Warm Grey 00, number: 'WG00', barcode: '884955073674', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/86040.jpg?v=1742488957}
+        '0203011': {name: Herb Green, number: 'Y524', barcode: '884955071397', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77608_e11c9254-3f42-4d21-9936-2aa23e78f70c.jpg?v=1742490033}
+        '203378': {name: Ice Grey 7, number: 'IG7', barcode: '884955073742', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/884955073742-WNPROMARKERICEGREY7_COMPOSITE_884955073742_7ce4bec5-b845-4ace-9610-ecfc1bd237ba.jpg?v=1742489895}
+        '203380': {name: Cool Grey 0, number: 'CG0', barcode: '884955073766', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/85890.jpg?v=1742490389}
+        '203377': {name: Ice Grey 6, number: 'IG6', barcode: '884955073735', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/86015.jpg?v=1742489897}
+        '203373': {name: Warm Grey 6, number: 'WG6', barcode: '884955073698', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/86066.jpg?v=1742488941}
+        '203379': {name: Cool Grey 00, number: 'CG00', barcode: '884955073759', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/85889.jpg?v=1742490387}
+        '203376': {name: Ice Grey 0, number: 'IG0', barcode: '884955073728', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/85990.jpg?v=1742489917}
+        '0203018': {name: Storm Cloud, number: 'BG05', barcode: '884955071458', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77684_cb512a3f-1780-424c-9552-62884553dceb.jpg?v=1742489004}
+        '203382': {name: Cool Grey 7, number: 'CG7', barcode: '884955073780', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/85925.jpg?v=1742490307}
+        '203375': {name: Ice Grey 00, number: 'IG00', barcode: '884955073711', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/85989.jpg?v=1742489912}
+        '203383': {name: Blue Black, number: 'XBB', barcode: '884955073797', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/85883.jpg?v=1742490441}
+        '0203189': {name: Aegean, number: 'B146', barcode: '884955041017', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77516_e0018b93-4931-4e2a-b08f-a2f879018cd5.jpg?v=1742488011}
+        '0203195': {name: Amber, number: 'O567', barcode: '884955041031', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77520_1a918922-4490-467b-9226-f390442ac4f4.jpg?v=1740660332}
+        '0203210': {name: Apple, number: 'G338', barcode: '884955041062', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77526_425afb09-8e58-4d08-9de4-52f5bc490f50.jpg?v=1740660329}
+        '0203256': {name: Antique Pink, number: 'R346', barcode: '884955041055', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77524_402a6721-d263-44f1-9bf6-f687e716f863.jpg?v=1740660326}
+        '0203264': {name: Arctic Blue, number: 'B138', barcode: '884955041086', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77531_da55dc5e-24d4-4d50-842a-b31e9e8b00a7.jpg?v=1740660321}
+        '0203216': {name: Almond, number: 'O819', barcode: '884955041024', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77518_5fdef5a6-25b1-4c02-90fa-63ce4b9a1704.jpg?v=1740660324}
+        '0203167': {name: Amethyst, number: 'V626', barcode: '884955041048', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77522_db0ae7d3-dd0b-4e16-9158-9e78f0ef4034.jpg?v=1740660318}
+        '0203290': {name: Aubergine, number: 'V524', barcode: '884955041093', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77533_bcbc1c67-d919-40c6-891b-4dd6e91b2b42.jpg?v=1742487905}
+        '0203255': {name: Apricot, number: 'O538', barcode: '884955041079', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77529_98f54957-61b8-4b47-a738-f0f8596c74e6.jpg?v=1740660309}
+        '0203030': {name: Black, number: 'XB', barcode: '884955041130', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77541_cb36d316-f46b-41ac-bb9b-194a27b20e64.jpg?v=1742488009}
+        '0203340': {name: Blossom, number: 'M428', barcode: '884955041154', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77545_689b7161-da2b-41cd-a183-2ed160f317a8.jpg?v=1740660275}
+        '0203339': {name: Blender, barcode: '884955041147', type: Technical, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/884955041147-WN_PROMARKER_BLENDER_COMPOSITE_884955041147..jpg?v=1743997867}
+        '0203234': {name: Blue Pearl, number: 'B528', barcode: '884955041161', metallic: false, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77547_10dbdbf0-9d07-4b19-aca1-139b0d26c1f3.jpg?v=1740660273}
+        '0203054': {name: Azure, number: 'B346', barcode: '884955041109', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77535_b071b1eb-3f3b-4120-909d-df3d4e4c4704.jpg?v=1740660267}
+        '0203171': {name: Berry Red, number: 'R665', barcode: '884955041123', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77539_17809931-3d20-45f9-92b7-0b1bbdaad30d.jpg?v=1740660270}
+        '0203172': {name: Blush, number: 'O729', barcode: '884955041185', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77551_a134f5f4-bad2-4391-93a6-2cb87948bd99.jpg?v=1740660264}
+        '0203247': {name: Bluebell, number: 'V127', barcode: '884955041178', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77549_b84e3a2a-375b-4385-80b8-8a7043e7d7d7.jpg?v=1740660244}
+        '0203212': {name: Baby Pink, number: 'R228', barcode: '884955041116', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77537_ec3c29ce-019e-4f94-9302-04c7b521dde6.jpg?v=1740660260}
+        '0203075': {name: Burgundy, number: 'R424', barcode: '884955041215', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77557_b29c17da-5003-42c4-8798-fe12bcc281b9.jpg?v=1740660242}
+        '0203092': {name: Burnt Orange, number: 'R946', barcode: '884955041222', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77559_45916ac9-4c00-4bf6-a37e-6a46c2480e41.jpg?v=1740660239}
+        '0203051': {name: Bright Orange, number: 'O177', barcode: '884955041208', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77555_d46a5bda-a75f-4803-a904-63a7224c3e02.jpg?v=1740660237}
+        '0203078': {name: Buttercup, number: 'Y417', barcode: '884955041253', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77565_d7845ed6-d5c0-41f2-aa3f-59903be78214.jpg?v=1740660228}
+        '0203166': {name: Canary, number: 'Y367', barcode: '884955041260', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77569_11b6733d-d804-4685-ae4c-21be8d5e4112.jpg?v=1740660233}
+        '0203069': {name: Bright Green, number: 'G267', barcode: '884955041192', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77553_04f839a1-a83c-449e-b6e3-ff3301be450b.jpg?v=1740660222}
+        '0203272': {name: Caramel, number: 'O727', barcode: '884955041277', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77571_731efa98-47f7-41cd-ab82-3896d46351a5.jpg?v=1740660201}
+        '0203076': {name: Burnt Umber, number: 'R646', barcode: '884955041246', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77563_d1585703-2c83-4466-9159-435e2f7d2960.jpg?v=1740660204}
+        '0203127': {name: Carmine, number: 'R156', barcode: '884955041291', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77573_42448a97-e726-4eeb-9e76-b90096a7fe2a.jpg?v=1740660197}
+        '0203198': {name: China Blue, number: 'B736', barcode: '884955041321', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77577_de11f4e6-a6ce-4ab2-87ef-4348b0c5cbf1.jpg?v=1740660190}
+        '0203342': {name: Chestnut, number: 'R934', barcode: '884955041314', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77576_52a82c21-7ff6-43a0-89ba-f4e15c38f49f.jpg?v=1740660194}
+        '0203273': {name: Cardinal Red, number: 'R244', barcode: '884955041284', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77572_22b98f7f-91f5-4996-a13e-3c73dc038592.jpg?v=1740660187}
+        '0203199': {name: Cinnamon, number: 'O427', barcode: '884955041338', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77578_3d00fe20-193e-46cf-b344-81aa210bacec.jpg?v=1740660172}
+        '0203218': {name: Cerise, number: 'M647', barcode: '884955041307', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77574_a7d1cf0e-34fd-4d3a-91b3-a0bb4061e03e.jpg?v=1740660179}
+        '0203074': {name: Burnt Sienna, number: 'O324', barcode: '884955041239', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77561_6853d051-1acd-4bd7-afaa-6165e32afd30.jpg?v=1740660167}
+        '0203178': {name: Cobalt Blue, number: 'B637', barcode: '884955041345', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77580_42cfb972-cc60-4528-8439-385cc69537b9.jpg?v=1740660163}
+    # No one was found who states the codes of these.
+    - set: Promarker Brush
+      container: marker
+      paints:
+        - {name: Soft Lime, barcode: '884955047347', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/78052_fe0cb004-d917-4f1e-b6bd-37eab5a3bfec.jpg?v=1742488006}
+        - {name: Black, barcode: '884955042496', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/884955042496-WN_PROMARKER_BRUSH_BLACK_COMPOSITE_e90e8a0f-8c50-4b48-995c-a3bb50a94472.jpg?v=1742488440}
+        - {name: Blender, barcode: '884955042502', type: Technical, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77961_73aa881f-13d5-4ccd-a4c3-9c7f55e96da1.jpg?v=1745521128}
+        - {name: China Blue, barcode: '884955042533', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77979_b24e93de-0fea-4c56-abf4-7ea209eb6f1b.jpg?v=1742488511}
+        - {name: Cool Aqua, barcode: '884955042588', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77988_175b64bf-9b7f-437c-8bc4-1a104edb75bd.jpg?v=1742488503}
+        - {name: Indigo Blue, barcode: '884955042519', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/78008_27645045-5955-4031-877d-a5ba72a77418.jpg?v=1742488275}
+        - {name: Sky Blue, barcode: '884955042557', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/78051_9e37354e-e0fa-4a6f-af72-86356f24f4da.jpg?v=1742488147}
+        - {name: Turquoise, barcode: '884955042564', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/78055_1e9999b2-593c-4b0b-969c-c1261dc80971.jpg?v=1740658931}
+        - {name: Cool Grey 1, barcode: '884955042595', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77990_0938daa6-0ae2-4431-a3d5-f9d1dbc01d24.jpg?v=1742488354}
+        - {name: Cyan, barcode: '884955042540', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77998_d352ccb3-6052-4ec1-976f-3dae3d9994b2.jpg?v=1742488341}
+        - {name: Burnt Sienna, barcode: '884955042663', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77970_bd9cbbc1-9281-4254-9061-57f18464a762.jpg?v=1742488840}
+        - {name: Mint Green, barcode: '884955042571', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/78020_bd6aa5fd-4c5d-4df2-95ca-78b0fe307bb5.jpg?v=1742488192}
+        - {name: Cool Grey 3, barcode: '884955042618', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77993_6dd7a62b-adfc-40a4-95c9-21746a8c4c9e.jpg?v=1742488349}
+        - {name: Burnt Orange, barcode: '884955042649', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77967_bbe438c7-d25c-4d95-a57c-a3b61d8f5f2e.jpg?v=1742488843}
+        - {name: Cool Grey 4, barcode: '884955042625', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77995_7386c8f0-70bf-4f29-be68-ebfa4407f18b.jpg?v=1742488346}
+        - {name: Henna, barcode: '884955042656', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/78007_d525bb3e-805a-4d12-8331-2e615313fe43.jpg?v=1742488327}
+        - {name: Cool Grey 2, barcode: '884955042601', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77991_7a877a59-b5fe-4c3c-82f2-9d4cb608f9dd.jpg?v=1742488351}
+        - {name: Cocoa, barcode: '884955042670', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77986_1e3084c4-cd17-43db-a20c-d02338eb36bd.jpg?v=1742488499}
+        - {name: Dusky Pink, barcode: '884955042700', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77999_7046e3be-ef9c-4fac-83a1-cf4d240190d5.jpg?v=1742488338}
+        - {name: Cool Grey 5, barcode: '884955042632', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77996_2ecca16c-dab4-4f18-b64c-acc5001fe7ba.jpg?v=1742488343}
+        - {name: Cinnamon, barcode: '884955042717', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77982_1f785e19-7d54-4e57-ae53-e46cb6cacac5.jpg?v=1742488509}
+        - {name: Satin, barcode: '884955042748', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/78049_330d782f-1ddf-4f30-930f-608661211c0c.jpg?v=1742488150}
+        - {name: Putty, barcode: '884955042724', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/78037_7a2312a6-8941-478b-8514-7d299747ed1a.jpg?v=1742488168}
+        - {name: Almond, barcode: '884955042755', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77943_5ddf68e5-b6aa-49db-8d4e-890e9f167460.jpg?v=1742488408}
+        - {name: Lush Green, barcode: '884955042694', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/78014_cc0c47c2-4695-4460-9a14-714bbfb18fc5.jpg?v=1742488264}
+        - {name: Blush, barcode: '884955042731', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77963_7d579a76-53b4-472d-a489-86679620be8e.jpg?v=1742488443}
+        - {name: Sandstone, barcode: '884955042687', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/78048_6fa004f7-7cd4-42c4-b51f-3c09d66eec28.jpg?v=1742488153}
+        - {name: Champagne, barcode: '884955042762', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77978_69a3e897-84f0-45d9-988a-f41bd66d58be.jpg?v=1742488513}
+        - {name: Royal Blue, barcode: '884955042526', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/78041_2291de27-2fa8-4562-9833-eb45ff4e0fc0.jpg?v=1742488161}
+        - {name: Bright Orange, barcode: '884955042786', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77966_a13a837c-b72f-42e8-a037-fcef2a4da211.jpg?v=1742488846}
+        - {name: Ruby, barcode: '884955042816', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/78044_b90a2a9d-2edf-426a-927c-b5b879232478.jpg?v=1742488158}
+        - {name: Berry Red, barcode: '884955042793', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/884955042793-WN_PROMARKER_BRUSH_BERRY_RED_COMPOSITE_884955069073_b5acc0a4-7fbc-4c4a-aa6b-7eb6accf21cf.jpg?v=1742488437}
+        - {name: Pebble Blue, barcode: '884955042878', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/78025_bc00a896-549f-4bfe-ba4f-41d4861734f9.jpg?v=1742488183}
+        - {name: Firebrick, barcode: '884955042885', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/78002_b8cd7aa3-b788-418a-9cb6-700e7022c77a.jpg?v=1742488334}
+        - {name: Carmine, barcode: '884955042830', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77973_5e4afc13-474c-42ed-a5f1-840b1881888a.jpg?v=1742488836}
+        - {name: Pumpkin, barcode: '884955042779', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/78034_e402d06d-b5b7-4254-b72c-4ce02bffce0c.jpg?v=1742488176}
+        - {name: Maroon, barcode: '884955042854', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/78017_70f5df78-917e-46ce-b9f1-cdac2fe71f81.jpg?v=1742488257}
+        - {name: Rose Pink, barcode: '884955042847', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/78040_83a1fb26-2fd9-40c5-be73-89b1f381928a.jpg?v=1742488163}
+        - {name: Wild Orchid, barcode: '884955042908', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/78065_c4f0efaf-17e7-4ffa-a391-6820dd1ec9f7.jpg?v=1742488047}
+        - {name: Magenta, barcode: '884955042892', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/78016_3ea6b4dc-1823-4815-9431-2428aa46f716.jpg?v=1742488261}
+        - {name: Plum, barcode: '884955042861', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/78028_6fa0f96b-470a-45dc-a8c4-db93e5487ba9.jpg?v=1742488181}
+        - {name: Pink Pearl, barcode: '884955042922', metallic: false, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/78027_61ff1e80-ac53-4830-a568-ff52df3e2a2d.jpg?v=1740658760}
+        - {name: Egyptian Blue, barcode: '884955042953', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/78001_af9f4956-08e9-44ca-a772-3862f0028ab8.jpg?v=1742488336}
+        - {name: Red, barcode: '884955042946', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/78038_0d57ef1f-010d-4a0d-99e7-4e22f26ddb51.jpg?v=1740660139}
+        - {name: Purple, barcode: '884955042939', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/78035_035a296e-2f16-435d-ac33-43b3932cdad6.jpg?v=1740658924}
+        - {name: Saddle Brown, barcode: '884955042991', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/78045_f4a8ab4c-9485-4088-be0b-d1e4408d23be.jpg?v=1742488156}
+        - {name: Cloud Blue, barcode: '884955042984', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77984_192a668b-8d39-4072-81a4-bf646c03cbc2.jpg?v=1742488497}
+        - {name: Praline, barcode: '884955043004', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/78031_24a49e7e-443a-4b71-a3fa-c5b3ffeac9b3.jpg?v=1740658921}
+        - {name: Ocean Teal, barcode: '884955042960', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/78022_9c2854e5-10f1-42fa-8f65-d082e69612dd.jpg?v=1742488189}
+        - {name: Amethyst, barcode: '884955043011', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77946_8a367163-4e4b-4921-90a7-4f4a15bc31fa.jpg?v=1740658927}
+        - {name: Warm Grey 2, barcode: '884955043042', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/78059_a4c76a29-65ac-435a-b2a5-c47eb5df3b1f.jpg?v=1742488058}
+        - {name: Lilac, barcode: '884955043028', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/78011_942efa35-c329-4710-8e11-f17f7a4b847b.jpg?v=1742488270}
+        - {name: Warm Grey 4, barcode: '884955043066', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/78062_d88d6033-41cb-4199-a7c7-7e2fd8346328.jpg?v=1742488052}
+        - {name: Warm Grey 5, barcode: '884955043073', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/78063_a6ea6a6b-0fdb-4e83-be13-985cfc58a397.jpg?v=1742488050}
+        - {name: Warm Grey 1, barcode: '884955043035', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/78057_bd260fe0-f048-4a3a-b1a0-7a69c95dd2f1.jpg?v=1742488061}
+        - {name: Yellow, barcode: '884955043103', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/78066_c2717e16-f432-46fb-ad85-49ed740639e7.jpg?v=1742488034}
+        - {name: Lemon, barcode: '884955043097', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/78010_6ca4c22c-0089-4602-8988-fa5d657d668d.jpg?v=1742488272}
+        - {name: Bright Green, barcode: '884955043158', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77964_0ec674f5-85b7-4994-9721-7f8aecf75572.jpg?v=1742488448}
+        - {name: Lime Green, barcode: '884955043165', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/78013_5019468f-0c65-4820-b28d-5a95e0929343.jpg?v=1742488267}
+        - {name: Amber, barcode: '884955043202', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77944_7edcfa73-5382-449b-922c-772ed1c22e2b.jpg?v=1742488410}
+        - {name: Grass, barcode: '884955043141', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/78005_8e85f54d-6a77-43e0-9211-5a5474b701c8.jpg?v=1742488329}
+        - {name: Forest Green, barcode: '884955043134', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/78004_cb1ffa53-74ff-4f1d-9529-0baa6f16e6ea.jpg?v=1742488331}
+        - {name: Apple, barcode: '884955043189', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77947_e2c2f8b9-effd-4f2b-b573-8a9cf30ed811.jpg?v=1742488412}
+        - {name: Warm Grey 3, barcode: '884955043059', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/78060_b662c24d-a4e1-494d-ab62-b23433724faa.jpg?v=1742488055}
+        - {name: Cerise, barcode: '884955042915', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77975_62abd24d-1b30-4fe4-9c20-bbcf87f36105.jpg?v=1742488584}
+        - {name: Canary, barcode: '884955043110', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77971_7ff3615c-8105-4ac2-a155-f18b68e9439d.jpg?v=1742488838}
+        - {name: Meadow Green, barcode: '884955043196', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/78019_06a92781-7b21-47c3-9e09-8776722ceb28.jpg?v=1742488201}
+        - {name: Azure, barcode: '884955064948', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77950_8e80e4b9-9385-4326-b5c5-c62dec5be549.jpg?v=1742488432}
+        - {name: Poppy Red, barcode: '884955069080', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/78030_5e1e2d9f-cc07-494c-bb59-6665ec89277f.jpg?v=1742488178}
+        - {name: Apricot, barcode: '884955069073', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/884955069073-WNPROMARKERBRUSHAPRICOT_COMPOSITE_884955071496..webp?v=1744001090}
+        - {name: Sunflower, barcode: '884955043127', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/78054_38e85f81-9228-4e92-8e41-11aa1f745e48.jpg?v=1740658929}
+        - {name: Pale Pink, barcode: '884955042823', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/78023_2307bb24-513a-4722-9c23-eae420e3712d.jpg?v=1742488186}
+    - set: Promarker Neon
+      container: marker
+      paints:
+        '0205404': {name: Radiant Orange, barcode: '884955069110', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77467_b480f816-9c39-4bc8-9b28-ccca71ed753c.jpg?v=1742488016}
+        '0205403': {name: Luminous Yellow, barcode: '884955069103', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77465_60eb12e2-50d4-423c-9d6a-b68530c71823.jpg?v=1742488019}
+        '0205407': {name: Volt Blue, barcode: '884955069141', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77471_cafe250c-9b5a-4747-8a5e-7988b9510439.jpg?v=1742487939}
+        '0205406': {name: Electric Pink, barcode: '884955069134', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77461_086ffd94-dd8e-446e-91f8-85d69d843bbc.jpg?v=1742488024}
+        '0205405': {name: Spark Red, barcode: '884955069127', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77469_44edb02f-6990-434b-9eb6-3f998cf37ed0.jpg?v=1742488014}
+        '0205408': {name: Glowing Green, barcode: '884955069158', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77463_5a00a64e-4a0f-4455-9fca-c40f99bac6ad.jpg?v=1742488022}
+    - set: Promarker Metallic
+      container: marker
+      paints:
+        '206696': {name: Violet, barcode: '884955071007', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/89668_a5f6bd07-9ef5-40f5-ac28-593fe1d73f4a.jpg?v=1742488097}
+        '206695': {name: Blue, barcode: '884955070994', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/89674_d4759b1e-bd0c-404b-8a4b-dc0b36998733.jpg?v=1721326114}
+        '206694': {name: Green, barcode: '884955070987', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/89672_36608694-a43f-48a7-bc17-04edf3d3988a.jpg?v=1742488143}
+        '0206689': {name: Gold, barcode: '884955069165', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77419_f87105cc-37ac-477b-92f6-2eb2108b6e35.jpg?v=1742488032}
+        '0206690': {name: Red Gold, barcode: '884955069172', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77421_f8fdf9b8-a6a4-4ea6-a816-fe36c0722506.jpg?v=1742488029}
+        '0206691': {name: Silver, barcode: '884955069189', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/77423_243c1e3d-7d06-4a72-b24d-65276ed325c8.jpg?v=1742488026}
+    # The site has no codes.
+    - set: Galeria Acrylic Mediums
+      paints:
+        - {name: Varnish Remover, barcode: '094376968750', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/11484_8cee4113-be47-46b4-81d1-5d607d93c2be.jpg?v=1757476598}
+        - {name: Binder, barcode: '094376969696', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/11160_3fbde5eb-77d2-444a-94af-919bf38f766a.jpg?v=1757474122}
+        - {name: Large Grain Gel, barcode: '094376968774', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/11174_b3ba85ea-aa1b-4e90-905f-a30998d1604f.jpg?v=1757473963}
+        - {name: Screen Printing Medium, barcode: '094376892529', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/11162_d3bf9fd8-1b95-4c32-82a1-8f2fc5014a01.jpg?v=1757473563}
+        - {name: Black Gesso Primer, barcode: '094376969139', type: Primer, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/11161_f5972dbe-7787-44d0-9e79-8283f529444c.jpg?v=1757456655}
+        - {name: White Gesso Primer, barcode: '094376885507', volumeMl: 1000, type: Primer, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/11163_40bcf4ab-62de-4214-93ba-c1f03b440b9a.jpg?v=1757449200}
+        - {name: Matt Varnish, barcode: '094376968736', volumeMl: 75, type: Varnish, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/12159_b4bfedae-80cd-4d84-a547-18b1bc52faf0.jpg?v=1757453308}
+        - {name: Sand Texture Gel, barcode: '094376968798', volumeMl: 250, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/11157_0d6af59f-a5e1-4e45-9d3a-0467aedc3c51.jpg?v=1757452547}
+        - {name: Satin Varnish, barcode: '094376968743', volumeMl: 75, type: Varnish, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/11485_50c354df-e509-46d8-a9c1-0dfdd07838d8.jpg?v=1757453249}
+        - {name: Gloss Varnish, barcode: '094376968729', volumeMl: 75, type: Varnish, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/11487_fb038ce2-7b79-44bf-9101-a664c7919738.jpg?v=1757453130}
+        - {name: Flexible Modelling Paste, barcode: '094376968859', volumeMl: 250, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/11156_14de2c94-65ac-4e56-bb8f-1f0d08361d55.jpg?v=1757450722}
+        - {name: Structure Gel, barcode: '094376968835', volumeMl: 250, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/10962_517bc8ac-976e-430e-980d-bf9597340dab.jpg?v=1757452710}
+        - {name: Heavy Carvable Modelling Paste, barcode: '094376968842', volumeMl: 250, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/11171_6c7d3ded-a9bc-451d-b8b0-3c322c0e40af.jpg?v=1757450969}
+        - {name: Black Lava Texture Gel, barcode: '094376968804', volumeMl: 250, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/11164_7ea1c3c5-668a-443f-8b1d-c52c3bbfa4d9.jpg?v=1757452590}
+        - {name: Heavy Structure Gel, barcode: '094376968828', volumeMl: 250, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/11172_2176df5b-b7fb-4666-92b6-bd3292d49fd7.jpg?v=1757452459}
+        - {name: Glass Beads Texture Gel, barcode: '094376968811', volumeMl: 250, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/11168_eef32638-fbeb-45fb-8a51-6ef8ba6744e8.jpg?v=1757450882}
+        - {name: Fluid Retarder, barcode: '094376968897', volumeMl: 250, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/11167_84b96f6f-e97a-4f4c-8cdf-c817f7743c22.jpg?v=1757449246}
+        - {name: Flow Improver, barcode: '094376968903', volumeMl: 250, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/11166_1bc93742-723c-483b-b057-1350bee96a2b.jpg?v=1757428151}
+        - {name: Matt Medium, barcode: '094376968910', volumeMl: 250, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/11140_d6dcb4b2-a267-4f1c-ab54-e46ca787cd76.jpg?v=1757450835}
+        - {name: Extender, barcode: '094376968880', volumeMl: 250, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/11165_c1c252e5-98d4-4d90-8f01-7d2a02951722.jpg?v=1757449274}
+        - {name: Iridescent Medium, barcode: '094376968866', volumeMl: 250, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/11173_2db40d3f-3de0-4884-87ca-b9c47c8a519f.jpg?v=1757452516}
+        - {name: Gloss Medium, barcode: '094376968873', volumeMl: 250, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/11169_bbcedaca-5770-43db-aeb1-c03036c5cfac.jpg?v=1757450334}
+    - set: Professional Acrylic Mediums
+      paints:
+        '3040859': {name: Clear Gesso Primer, number: '130', barcode: '094376860573', volumeMl: 225, type: Primer, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/11148_4158e3c1-85df-4deb-b6c0-bc5df2357c54.jpg?v=1757440129}
+        '3030929': {name: Gloss UV Varnish, number: '537', barcode: '884955001677', volumeMl: 125, type: Varnish, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/11144_efa7f7aa-169e-4f4a-b3a9-594fe569bff5.jpg?v=1757448128}
+        '3040914': {name: Gloss Gel, number: '294', barcode: '884955001745', volumeMl: 237, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/10968_5cc616f1-233a-4b02-9942-1fc08596e737.jpg?v=1757446548}
+        '3030930': {name: Matt UV Varnish, number: '557', barcode: '884955001684', volumeMl: 125, type: Varnish, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/11145_e850dd4f-6d29-4f69-9ba3-61c554cee462.jpg?v=1757449045}
+        '3030931': {name: Satin UV Varnish, number: '519', barcode: '884955001691', volumeMl: 125, type: Varnish, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/11146_6028d24b-ea78-479b-a799-3bb43bd179aa.jpg?v=1757448855}
+        '3030937': {name: Flow Improver, number: '507', barcode: '884955001738', volumeMl: 125, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/10963_63203e94-0be0-4c7f-9ec2-97624ae3977f.jpg?v=1757440197}
+        '3030932': {name: Slow Drying Medium, number: '470', barcode: '884955001707', volumeMl: 125, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/10978_35404070-36e9-46d6-a69f-2133f7275025.jpg?v=1757440494}
+        '3040915': {name: Matt Gel, number: '439', barcode: '884955001752', volumeMl: 237, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/10972_3c081f91-7904-48ba-958b-a4ba2caa90e8.jpg?v=1757447815}
+        '3030934': {name: Glazing Medium, number: '184', barcode: '884955001721', volumeMl: 125, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/128982_7ea9542e-be6c-4530-b15c-475f19b27fef.jpg?v=1757440659}
+        '3040917': {name: Modelling Paste, number: '460', barcode: '884955001769', volumeMl: 237, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/10976_1bf399a2-27a5-410c-b72d-576140c8db87.jpg?v=1757446490}
+        '3040935': {name: Gloss Medium, number: '191', barcode: '884955001837', volumeMl: 250, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/10970_5f1975df-7b02-446d-b31c-21cf00dff82e.jpg?v=1757446123}
+        '3040920': {name: White Gesso Primer, number: '039', barcode: '884955001776', volumeMl: 225, type: Primer, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/11152_036d25d4-9d7b-4a95-8a3f-a24c827d9b82.jpg?v=1757428809}
+        '3040936': {name: Matt Medium, number: '362', barcode: '884955001844', volumeMl: 250, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/10974_36864b28-70bf-490d-a6fe-260f0534d843.jpg?v=1757446278}
+    # The site has no codes.
+    - set: Professional Acrylic Mediums
+      paints:
+        - {name: Varnish Remover, barcode: '884955001714', volumeMl: 125, imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/11147_2231d42e-f8f0-47e5-9af4-79fc909d2174.jpg?v=1757449113}
+    # Each is in the shop twice, for two countries; this is the first of them.
+    - set: Varnish Sprays
+      volumeMl: 400
+      container: spray
+      paints:
+        - {name: Professional Gloss Varnish, barcode: '884955002407', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/12236_ed672f59-bb07-48aa-93e3-456e5bc912ec.jpg?v=1757371033}
+        - {name: Professional Satin Varnish, barcode: '884955002346', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/12242_f645abac-3689-4b4f-8ab6-acccef5464c7.jpg?v=1757371076}
+        - {name: Professional Matt Varnish, barcode: '884955002285', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/12238_cc19f602-0231-4d08-a929-be0d13b4337b.jpg?v=1757371150}
+        - {name: General Purpose High Gloss Varnish, barcode: '884955002445', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/12244_ace14aa8-674f-4b1f-ae49-70eb00a8abba.jpg?v=1757371324}
+        - {name: General Purpose Matt Varnish, barcode: '884955002360', imageUrl: https://cdn.shopify.com/s/files/1/0670/6275/9573/files/12246_f021a528-dd4f-4e97-9754-7296f5943def.jpg?v=1757371422}

@@ -2067,6 +2067,63 @@ daler-rowney:
       anchorNames: true
       set: Adigraf Block Printing Oil
       sample: { dx: -87.3, dy: -5, width: 19, height: 24, inset: 0.15 }
+winsor-newton:
+  # Both acrylics have a printed chart with flat chips in rows, which shops keep. That of Galeria writes Flesh Tint for what is
+  # Pale Rose Blush today, with the same number.
+  charts:
+    - id: galeria-left
+      type: grid-image
+      url: https://artsavingsclub.co.za/wp-content/uploads/2020/09/Winsor-and-Newton-Galeria-Acrylic-Colour-Chart.pdf
+      page: 1
+      set: Galeria Acrylic
+      grid: { originX: 36, originY: 34.5, cellWidth: 41.94, cellHeight: 134.2, cols: 12, rows: 3 }
+      names: [Pale Lemon, Lemon Yellow, Cadmium Yellow Pale Hue, Transparent Yellow, Cadmium Yellow Medium Hue,
+              Cadmium Yellow Deep Hue, Pale Rose Blush, Cadmium Orange Hue, Vermilion Hue, Cadmium Red Hue,
+              Crimson, Permanent Alizarin Crimson, Phthalo Blue, Pale Olive, Sap Green, Olive Green,
+              "Hooker's Green", Permanent Green Light, Permanent Green Middle, Permanent Green Deep, Phthalo Green,
+              Deep Turquoise, Green Gold, Buff Titanium, "Payne's Gray", Ivory Black, Lamp Black, Mars Black,
+              Mixing White, Titanium White, Gold, Copper, Silver, Process Yellow, Process Magenta, Process Cyan]
+      sample: { x0: 0.2, y0: 0.1, x1: 0.7, y1: 0.55 }
+    - id: galeria-right
+      type: grid-image
+      url: https://artsavingsclub.co.za/wp-content/uploads/2020/09/Winsor-and-Newton-Galeria-Acrylic-Colour-Chart.pdf
+      page: 1
+      set: Galeria Acrylic
+      grid: { originX: 582.8, originY: 34.5, cellWidth: 41.94, cellHeight: 134.2, cols: 12, rows: 2 }
+      names: [Permanent Rose, Opera Rose, Permanent Magenta, Burgundy, Pale Violet, Winsor Violet, Ultramarine,
+              Powder Blue, Cobalt Blue Hue, Cerulean Blue Hue, Winsor Blue, Prussian Blue Hue, Naples Yellow,
+              Yellow Ochre, Raw Sienna Opaque, Raw Sienna, Burnt Sienna, Burnt Sienna Opaque, Pale Terracotta,
+              Red Ochre, Burnt Umber, Pale Umber, Raw Umber, Vandyke Brown]
+      sample: { x0: 0.2, y0: 0.1, x1: 0.7, y1: 0.55 }
+    - id: professional-left
+      type: grid-image
+      url: https://denisbeauxarts.com/img/cms/W&N%20ACRYLIQUE%20EF%20NUANCIER.pdf
+      page: 1
+      set: Professional Acrylic
+      grid: { originX: 35.5, originY: 34.5, cellWidth: 41.98, cellHeight: 129.1, cols: 12, rows: 4 }
+      names: [Lemon Yellow, Cadmium Lemon, Bismuth Yellow, Cadmium Yellow Light, Nickel Azo Yellow, Azo Yellow Medium,
+              Cadmium Yellow Medium, Cadmium Yellow Deep, Azo Yellow Deep, Cadmium Orange, Pyrrole Orange,
+              Cadmium Red Light, Quinacridone Magenta, Perylene Violet, Dioxazine Purple, Ultramarine Violet,
+              Indanthrene Blue, Ultramarine Blue, Cobalt Blue Deep, Cobalt Blue, Phthalo Blue (Red Shade),
+              Phthalo Blue (Green Shade), Cerulean Blue, Cerulean Blue Chromium, Olive Green, Green Gold,
+              Buff Titanium, Naples Yellow, Naples Yellow Deep, Yellow Ochre, Yellow Iron Oxide, Gold Ochre,
+              Quinacridone Gold, Raw Sienna, Burnt Sienna, "Potter's Pink", Mixing White, Titanium White,
+              Iridescent White, Silver, Silver No.2, Gold, Renaissance Gold, Antique Gold]
+      sample: { x0: 0.2, y0: 0.1, x1: 0.7, y1: 0.55 }
+    - id: professional-right
+      type: grid-image
+      url: https://denisbeauxarts.com/img/cms/W&N%20ACRYLIQUE%20EF%20NUANCIER.pdf
+      page: 1
+      set: Professional Acrylic
+      grid: { originX: 582.4, originY: 34.5, cellWidth: 41.98, cellHeight: 129.1, cols: 12, rows: 3 }
+      names: [Pyrrole Red Light, Cadmium Red Medium, Naphthol Red Light, Pyrrole Red, Cadmium Red Deep,
+              Quinacridone Red, Perylene Red, Naphthol Red Medium, Permanent Rose, Permanent Alizarin Crimson,
+              Perylene Maroon, Quinacridone Violet, Cerulean Blue Hue, Cobalt Turquoise Light, Cobalt Turquoise,
+              Phthalo Turquoise, Phthalo Green (Blue Shade), Phthalo Green (Yellow Shade), Cobalt Green,
+              Cobalt Green Deep, Chromium Oxide Green, "Hooker's Green", Perylene Green, Permanent Sap Green,
+              Light Red, Red Iron Oxide, Quinacridone Burnt Orange, Violet Iron Oxide, Raw Umber Light, Raw Umber,
+              Burnt Umber, "Davy's Gray", Graphite Grey, "Payne's Gray", Ivory Black, Mars Black]
+      sample: { x0: 0.2, y0: 0.1, x1: 0.7, y1: 0.55 }
 badger:
   # The charts of the lists in data/paints/lists/badger.yaml. All are prints in four colours, so what they cannot show is left
   # out: metallic, iridescent and neon paints. So is Midnight Blue (D6-177), which the chart shows in the brown of Muddy

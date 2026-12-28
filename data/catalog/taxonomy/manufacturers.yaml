@@ -1009,9 +1009,11 @@ manufacturers:
 
   - slug: royal-talens
     name: Royal Talens
-    # Dutch maker of artists' colours. Of its brands only the Amsterdam acrylic ink is in the catalog.
-    # The group, the colour's number and the transparency, 1720 803 0; a set has four digits after its group.
-    codePattern: '\d{8}'
+    # Dutch maker of artists' colours, of the brands Amsterdam, Rembrandt, Van Gogh, Talens Art Creation, and of Titan Arts
+    # and Goya, which were Industrias Titan's. An article begins with the range and the size.
+    # The group, the colour's number and the transparency, 1720 803 0; a set has four digits after its group. Talens Art
+    # Creation has 9 digits or 3511224M, Titan Arts 195000410 or 19M000115.
+    codePattern: '[0-9]{8,9}|[0-9]{7}M|[0-9]{2}M[0-9]{6}'
     vendorNames: [Royal Talens, Talens, Amsterdam]
 
   - slug: coat-darmes
@@ -1416,3 +1418,7 @@ manufacturers:
     # Artists' and craft paints: Origin, Studio and Artist Acrylics, Deco, Vitrail, Vitrea, Setacolor, Colorex; Gédéo.
     codePattern: '\d{6}'
     vendorNames: [Pébéo, Pebeo, PEBEO, PÉBÉO]
+  - slug: winsor-newton
+    name: Winsor & Newton
+    # British maker of artists' colours.
+    vendorNames: [Winsor & Newton, Winsor and Newton]
