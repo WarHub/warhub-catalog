@@ -45,9 +45,51 @@ ranges:
   Textil Painter Plus: {type: Marker, container: marker, madeFor: fabric}
   Textil Print: {type: Screen Ink, volumeMl: 100, madeFor: fabric}
   Aqua Lino Printing Colour: {type: Screen Ink, volumeMl: 250, madeFor: print}
+  Acryl Mousse: {type: Technical, volumeMl: 100, role: colour, madeFor: art}
+  Art Spray: {type: Spray, volumeMl: 50, container: bottle, madeFor: art}
+  Artist Spray Paint: {type: Spray, volumeMl: 400, container: spray, madeFor: art}
+  Aqua Ink: {type: Ink, volumeMl: 15, madeFor: art}
+  Alcohol Ink: {type: Dye, volumeMl: 20, container: bottle, madeFor: art}
+  Permanent Marker Graphix: {type: Marker, container: marker, madeFor: art}
+  Decor Soft: {type: Standard, volumeMl: 50, finish: Matte}
+  Green Water-Based Alkyd Paint: {type: Standard, volumeMl: 100}
+  Tafel Chalkboard Paint: {type: Standard, volumeMl: 225, finish: Matte}
+  London Chalkboard: {type: Standard, volumeMl: 100, finish: Matte}
+  Chalky Chic Chalk Paint: {type: Standard, volumeMl: 100, finish: Matte}
+  Chalky Chic Chalk Spray Paint: {type: Spray, volumeMl: 400, container: spray, finish: Matte}
+  Chalky Chic Mediums: {type: Technical, role: medium}
+  Do It Colorspray Glitter: {type: Spray, volumeMl: 150, container: spray}
+  Do It Colorspray Pearl: {type: Spray, volumeMl: 150, container: spray}
+  Do It Colorspray Reflecting Steel: {type: Spray, volumeMl: 150, container: spray}
+  Do It Colorspray Antique Steel: {type: Spray, volumeMl: 150, container: spray}
+  Yukon Gold Cream: {type: Metallic, volumeMl: 50}
+  Venice Pearl: {type: Metallic, volumeMl: 100}
+  Scandinavian Glaze: {type: Glaze, volumeMl: 50}
+  Iceland Crackle: {type: Technical, volumeMl: 50, role: colour}
+  Himalaya Stone: {type: Technical, volumeMl: 100, role: colour}
+  Porcelain: {type: Standard, volumeMl: 15, container: jar, finish: Gloss}
+  Porcelain & Glass Matt: {type: Standard, volumeMl: 15, container: jar, finish: Matte}
+  Glas Art: {type: Transparent, volumeMl: 15, finish: Gloss}
+  Glas: {type: Transparent, volumeMl: 15}
+  Metallic Liner: {type: Technical, volumeMl: 25, container: bottle, role: colour}
+  Dot Pen: {type: Technical, volumeMl: 25, container: bottle, role: colour}
+  KiDS Craft Paint: {type: Standard, volumeMl: 80}
+  KiDS Glitter Magic: {type: Technical, volumeMl: 25, role: colour}
+  Textil Neon: {type: Fabric, volumeMl: 15, container: jar, madeFor: fabric}
+  Textil Metallic: {type: Fabric, volumeMl: 15, container: jar, madeFor: fabric}
+  Textil Aquarelle: {type: Fabric, volumeMl: 15, madeFor: fabric}
+  Fashion Shimmer: {type: Fabric, volumeMl: 100, container: bottle, madeFor: fabric}
+  Textil Design: {type: Fabric, volumeMl: 150, container: spray, madeFor: fabric}
+  Textil Painter Glitter: {type: Marker, container: marker, madeFor: fabric}
+  Fashion Liner: {type: Fabric, volumeMl: 25, madeFor: fabric}
+  Textil Neon Liner: {type: Fabric, volumeMl: 25, madeFor: fabric}
+  Silk: {type: Fabric, volumeMl: 50, madeFor: fabric}
+  Easy Color: {type: Dye, madeFor: fabric}
+  Fashion Color: {type: Dye, madeFor: fabric}
 names:
 - {role: varnish, name: '\bvarnish\b'}
 - {role: primer, name: '\b(gesso|primer)\b'}
+- {role: medium, name: '\b(extender|fixing agent|white blender|crackled medium)\b'}
 - {role: texture, name: '\b(paste|gel)\b'}
 harvest:
   isOnlySource: true

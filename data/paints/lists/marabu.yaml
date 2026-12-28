@@ -6,9 +6,11 @@
 # Colours are those that the pages state as numbers behind the names. Metallic and glitter paints have none, nor have
 # two whose number is plainly another colour's. The English pages leave eight names in German, which are given in
 # English.
-# Left out: glues, varnishes that glue napkins, the medium that transfers photographs, sets, and the ranges sold only as
-# sets, whose colours no page names (Textil Neon and Metallic, Porcelain & Glass Matt, markers for textile, glass and
-# craft, KiDS craft and T-shirt paint).
+# Left out: glues, varnishes that glue napkins, the medium that transfers photographs, sets, and three ranges sold only
+# as sets, whose colours no page names (textile, glass and craft markers for children).
+# The former site had a page for each colour and size, and the address holds the range, the name, both numbers and the
+# size: the Internet Archive lists 11,500 of these addresses, saved from 2018 to 2026. What they have and the present
+# pages do not is suspected to be gone. They state no colours.
 #
 # Read by `warhub paints`.
 marabu:
@@ -16,6 +18,9 @@ marabu:
   lists:
     - title: 'Marabu Creative Colours, the pages of the ranges'
       url: https://www.marabu.com/creative-productfamily/marabu-artist-12200
+      read: '2026-12-28'
+    - title: 'Marabu Creative Colours, the products of its former site in the Internet Archive'
+      url: https://web.archive.org/web/2023*/www.marabu-creative.com/en/products/*
       read: '2026-12-28'
   ranges:
     - set: Artist Acryl
@@ -365,6 +370,9 @@ marabu:
         '11370005000': {name: Aqua Varnish Satin-Finish, volumeMl: 50, type: Varnish, finish: Satin}
         '11080005000': {name: Matt Varnish, volumeMl: 50, type: Varnish, finish: Matte}
         '11400005840': {name: Crackle Medium, volumeMl: 50}
+        '23111006857': {name: Clear Varnish Spray, volumeMl: 150, type: Varnish, finish: Gloss, container: spray}
+        '23111006850': {name: Matt Varnish Spray, volumeMl: 150, type: Varnish, finish: Matte, container: spray}
+        '23111006858': {name: Satin Matt Varnish Spray, volumeMl: 150, type: Varnish, finish: Satin, container: spray}
     - set: Porcelain & Glass Glossy
       url: https://www.marabu.com/creative-productfamily/marabu-porcelain-amp-glass-11150
       paints:
@@ -663,3 +671,924 @@ marabu:
         '15100013097': {name: Blue Green, hex: '#00886E'}
         '15100013070': {name: White, hex: '#F7F5ED'}
         '15100013073': {name: Black, hex: '#212425'}
+    - set: Acrylic Mediums
+      url: https://web.archive.org/web/2023/https://www.marabu-creative.com/en/products/
+      status: suspected-discontinued
+      paints:
+        '12030050102': {name: Acryl Gel Matt, volumeMl: 100, finish: Matte, container: tube}
+        '12280025102': {name: Structure Gel Matt, volumeMl: 225, finish: Matte, container: jar}
+        '12020050811': {name: Acrylic Paste Fine Sand Soft, volumeMl: 100, container: tube}
+        '12040050808': {name: Acryl Gesso White, volumeMl: 100, type: Primer}
+        '12040050812': {name: Acryl Gesso Black, volumeMl: 100, type: Primer}
+        '12040050806': {name: Acryl Thickener, volumeMl: 100}
+        '12290013859': {name: Thinner, volumeMl: 250}
+        '12290013860': {name: Matt Medium, volumeMl: 250, finish: Matte}
+        '12290013861': {name: Glossy Medium, volumeMl: 250, finish: Gloss}
+        '12290025806': {name: Thickener, volumeMl: 225}
+        '12290025807': {name: Drying Inhibitor, volumeMl: 225}
+    - set: Acryl Mousse
+      url: https://web.archive.org/web/20190721212522/https://www.marabu-creative.com/en/products/art/marabu-acryl-mousse-lavender-007-100-ml-12050050007/
+      status: suspected-discontinued
+      paints:
+        '12050050007': {name: Lavender}
+        '12050050033': {name: Pink}
+        '12050050035': {name: Lilac}
+        '12050050091': {name: Caribbean}
+        '12050050278': {name: Light Grey}
+    - set: Art Spray
+      url: https://web.archive.org/web/20220528002948/https://www.marabu-creative.com/en/products/tokio-girl-for-your-art-journal/marabu-art-spray-raspberry-005-50-ml-12090005005/
+      status: suspected-discontinued
+      paints:
+        '12090005005': {name: Raspberry}
+        '12090005007': {name: Lavender}
+        '12090005020': {name: Lemon}
+        '12090005023': {name: Red Orange}
+        '12090005031': {name: Cherry Red}
+        '12090005034': {name: Bordeaux}
+        '12090005037': {name: Plum}
+        '12090005039': {name: Aubergine}
+        '12090005041': {name: Khaki}
+        '12090005057': {name: Gentian}
+        '12090005061': {name: Reseda}
+        '12090005073': {name: Black}
+        '12090005078': {name: Grey}
+        '12090005082': {name: Silver, metallic: true}
+        '12090005084': {name: Gold, metallic: true}
+        '12090005091': {name: Caribbean}
+        '12090005092': {name: Petrol}
+        '12090005123': {name: Chilli}
+        '12090005141': {name: Sky-Blue}
+        '12090005153': {name: Mint}
+        '12090005158': {name: Apple}
+        '12090005212': {name: Flamingo}
+        '12090005220': {name: Sunshine Yellow}
+        '12090005225': {name: Tangerine}
+        '12090005255': {name: Aquamarine}
+        '12090005295': {name: Cocoa}
+    - set: Artist Spray Paint
+      url: https://web.archive.org/web/20220126113646/https://www.marabu-creative.com/en/products/artist-paints/marabu-artist-spray-paint-antique-silver-781-400-ml-21100018781/
+      status: suspected-discontinued
+      paints:
+        '21100018781': {name: Antique Silver, metallic: true}
+        '21100018793': {name: Antique Gold, metallic: true}
+        '21100018794': {name: Antique Copper, metallic: true}
+        '21100018904': {name: Permanent Red Violet}
+        '21100018905': {name: Purple Magenta}
+        '21100018908': {name: Terracotta}
+        '21100018911': {name: Carmine Red}
+        '21100018912': {name: Alizarin Red}
+        '21100018914': {name: Primary Magenta}
+        '21100018917': {name: Azo Yellow}
+        '21100018919': {name: Primary Yellow}
+        '21100018921': {name: Cadmium Yellow Deep}
+        '21100018922': {name: Red Orange}
+        '21100018924': {name: Indian Yellow}
+        '21100018925': {name: Brilliant Orange}
+        '21100018929': {name: Flesh}
+        '21100018935': {name: Lilac}
+        '21100018936': {name: Vermilion}
+        '21100018937': {name: Cadmium Red Middle}
+        '21100018939': {name: Mauve}
+        '21100018940': {name: Yellow Ochre}
+        '21100018941': {name: Raw Siena}
+        '21100018942': {name: Sand}
+        '21100018943': {name: Raw Umber}
+        '21100018944': {name: English Red}
+        '21100018945': {name: Vandyke Brown}
+        '21100018950': {name: Brilliant Violet}
+        '21100018951': {name: Permanent Violet}
+        '21100018953': {name: Phthalo Blue}
+        '21100018954': {name: Cobalt Blue}
+        '21100018956': {name: Primary Cyan}
+        '21100018957': {name: Royal Blue}
+        '21100018958': {name: Ultramarine Blue}
+        '21100018960': {name: Light Green}
+        '21100018962': {name: Olive Green Light}
+        '21100018964': {name: Phthalo Green Light}
+        '21100018968': {name: Olive Green Deep}
+        '21100018969': {name: Permanent Green Deep}
+        '21100018970': {name: Titanium White}
+        '21100018971': {name: Ivory}
+        '21100018972': {name: Mineral White}
+        '21100018973': {name: Black Iron Oxide}
+        '21100018974': {name: Carbon Black}
+        '21100018976': {name: Phthalo Green Deep}
+        '21100018979': {name: Neutral Grey}
+        '21100018980': {name: "Payne's Grey"}
+        '21100018994': {name: Indigo}
+        '21100018998': {name: Turquoise Blue}
+    - set: Aqua Ink
+      url: https://web.archive.org/web/20221128043550/https://www.marabu-creative.com/en/products/mixed-media-dragon-fruit/marabu-aqua-ink-vermilion-006-15-ml-12130039006/
+      status: suspected-discontinued
+      paints:
+        '12130039006': {name: Vermilion}
+        '12130039013': {name: Orange}
+        '12130039014': {name: Magenta}
+        '12130039020': {name: Lemon}
+        '12130039032': {name: Carmine Red}
+        '12130039045': {name: Dark Brown}
+        '12130039051': {name: Dark Violet}
+        '12130039055': {name: Dark Ultramarine}
+        '12130039056': {name: Cyan}
+        '12130039061': {name: Reseda}
+        '12130039073': {name: Black}
+        '12130039092': {name: Petrol}
+        '12130039153': {name: Mint}
+        '12130039220': {name: Sunshine Yellow}
+    - set: Alcohol Ink
+      url: https://web.archive.org/web/20250216162630/https://www.marabu-creative.com/en/products/masking-mit-marabu-alcohol-ink/marabu-alcohol-ink-magenta-014-20-ml-12160059014/
+      status: suspected-discontinued
+      paints:
+        '12160059014': {name: Magenta}
+        '12160059020': {name: Lemon}
+        '12160059023': {name: Red Orange}
+        '12160059031': {name: Cherry Red}
+        '12160059034': {name: Bordeaux}
+        '12160059057': {name: Gentian}
+        '12160059065': {name: Olive Green}
+        '12160059073': {name: Black}
+        '12160059081': {name: Amethyst}
+        '12160059091': {name: Caribbean}
+        '12160059158': {name: Apple}
+        '12160059285': {name: Brown}
+        '12160059297': {name: Aqua Green}
+        '12160059321': {name: Neon-Yellow}
+        '12160059324': {name: Neon-Orange}
+        '12160059334': {name: Neon-Pink}
+        '12160059365': {name: Neon-Green}
+        '12160059511': {name: Diamond}
+        '12160059782': {name: Metallic-Silver, metallic: true}
+        '12160059784': {name: Metallic-Gold, metallic: true}
+        '12160059789': {name: Metallic-Bronze, metallic: true}
+        '12160059810': {name: Extender, type: Technical}
+    - set: Permanent Marker Graphix
+      url: https://web.archive.org/web/20220526143930/https://www.marabu-creative.com/en/products/meine-kleine-hexe/marabu-permanent-marker-graphix-orange-013-01470003013/
+      status: suspected-discontinued
+      paints:
+        '01470003013': {name: Orange}
+        '01470003019': {name: Yellow}
+        '01470003020': {name: Lemon}
+        '01470003029': {name: Rosé Beige}
+        '01470003031': {name: Cherry Red}
+        '01470003042': {name: Sand}
+        '01470003052': {name: Medium Blue}
+        '01470003055': {name: Dark Ultramarine}
+        '01470003068': {name: Dark Green}
+        '01470003073': {name: Black}
+        '01470003090': {name: Light Blue}
+        '01470003123': {name: Chilli}
+        '01470003131': {name: Raspberry}
+        '01470003132': {name: Pink Candy}
+        '01470003133': {name: Rose Pink}
+        '01470003139': {name: Plum}
+        '01470003145': {name: Smoky Blue}
+        '01470003154': {name: Lime}
+        '01470003156': {name: Jade}
+        '01470003163': {name: Cinnamon}
+        '01470003169': {name: Stone Grey}
+        '01470003179': {name: Graphite}
+        '01470003225': {name: Tangerine}
+        '01470003226': {name: Pastel Lilac}
+        '01470003247': {name: Beige}
+        '01470003278': {name: Light Grey}
+        '01470003295': {name: Cocoa}
+        '01470003297': {name: Aqua Green}
+    - set: Decormatt
+      url: https://web.archive.org/web/20220627024931/https://www.marabu-creative.com/en/products/tokio-girl-for-your-art-journal/marabu-decormatt-acryl-garnet-red-004-15-ml-14010039004/
+      status: suspected-discontinued
+      paints:
+        '14010039004': {name: Garnet Red}
+        '14010039020': {name: Lemon}
+        '14010039030': {name: Light Vermilion}
+        '14010039034': {name: Bordeaux}
+        '14010039042': {name: Sand}
+        '14010039051': {name: Dark Violet}
+        '14010039052': {name: Medium Blue}
+        '14010039055': {name: Dark Ultramarine}
+        '14010039056': {name: Cyan}
+        '14010039061': {name: Reseda}
+        '14010039062': {name: Light Green}
+        '14010039091': {name: Caribbean}
+        '14010039247': {name: Beige}
+        '14010039787': {name: Metallic-Copper, metallic: true}
+    - set: Decorlack
+      url: https://web.archive.org/web/20250714032725/https://www.marabu-creative.com/en/products/fashion-textil/marabu-decorlack-acryl-yellow-019-15-ml-11300039019/
+      status: suspected-discontinued
+      paints:
+        '11300039019': {name: Yellow}
+        '11300039029': {name: Rosé Beige}
+        '11300039032': {name: Carmine Red}
+        '11300039033': {name: Pink}
+        '11300039045': {name: Dark Brown}
+        '11300039051': {name: Dark Violet}
+        '11300039053': {name: Dark Blue}
+        '11300039056': {name: Cyan}
+        '11300039075': {name: Pine Green}
+        '11300039078': {name: Grey}
+        '11300039095': {name: Azure Blue}
+        '11300039230': {name: Geranium}
+        '11300039290': {name: Turquoise}
+        '11300039787': {name: Metallic-Copper, metallic: true}
+    - set: Decor Soft
+      url: https://web.archive.org/web/20230203105313/https://www.marabu-creative.com/en/products/beton-fotohalter-mit-marabu-new-york-neon/marabu-decor-soft-acrylic-soft-paint-lemon-020-50-ml-14020005020/
+      status: suspected-discontinued
+      paints:
+        '14020005020': {name: Lemon}
+        '14020005036': {name: Coral Red}
+    - set: Green Water-Based Alkyd Paint
+      url: https://web.archive.org/web/20230201084824/https://www.marabu-creative.com/en/products/creative/marabu-green-water-based-alkyd-paint-raspberry-005-100-ml-14500050005/
+      status: suspected-discontinued
+      paints:
+        '14500050005': {name: Raspberry}
+        '14500050013': {name: Orange}
+        '14500050018': {name: Bright Red}
+        '14500050021': {name: Medium Yellow}
+        '14500050025': {name: Apricot}
+        '14500050031': {name: Cherry Red}
+        '14500050062': {name: Light Green}
+        '14500050068': {name: Dark Green}
+        '14500050072': {name: Cream White}
+        '14500050073': {name: Black}
+        '14500050095': {name: Azure Blue}
+        '14500050159': {name: Mistletoe}
+        '14500050161': {name: Cocoa}
+        '14500050169': {name: Stone Grey}
+        '14500050174': {name: Slate}
+        '14500050220': {name: Sunshine Yellow}
+        '14500050226': {name: Pastel Lilac}
+        '14500050227': {name: Pastel Pink}
+        '14500050246': {name: Cream Beige}
+        '14500050251': {name: Violet}
+        '14500050256': {name: Pastel Blue}
+        '14500050293': {name: Night Blue}
+        '14500050782': {name: Metallic-Silver, metallic: true}
+        '14500050784': {name: Metallic-Gold, metallic: true}
+    - set: Tafel Chalkboard Paint
+      url: https://web.archive.org/web/20221208193444/https://www.marabu-creative.com/en/products/beton-fotohalter-mit-marabu-new-york-neon/marabu-tafel-bordeaux-129-225-ml-02590025129/
+      status: suspected-discontinued
+      paints:
+        '02590025129': {name: Bordeaux}
+        '02590025132': {name: Pink Candy}
+        '02590025141': {name: Sky-Blue}
+        '02590025161': {name: Cocoa}
+        '02590025175': {name: Ebony}
+        '02590025179': {name: Graphite}
+    - set: London Chalkboard
+      url: https://web.archive.org/web/20211204065831/https://www.marabu-creative.com/en/products/beton-fotohalter-mit-marabu-new-york-neon/marabu-london-chalkboard-blackboard-paint-chilli-123-100-ml-12680050123/
+      status: suspected-discontinued
+      paints:
+        '12680050123': {name: Chilli}
+        '12680050131': {name: Raspberry}
+        '12680050179': {name: Graphite}
+        '12680050868': {name: Chalkboard Green}
+        '12680050875': {name: Chalkboard Black}
+        '12680050990': {name: Blue Grey Deep}
+    - set: Chalky Chic Chalk Paint
+      url: https://web.archive.org/web/20220122110423/https://www.marabu-creative.com/en/products/beton-fotohalter-mit-marabu-new-york-neon/marabu-chalky-chic-chalk-paint-pastel-yellow-112-100-ml-02610050112/
+      status: suspected-discontinued
+      paints:
+        '02610050112': {name: Pastel Yellow}
+        '02610050113': {name: Vanilla}
+        '02610050114': {name: Ginger}
+        '02610050120': {name: Salmon}
+        '02610050121': {name: Saffron}
+        '02610050134': {name: Powder Pink}
+        '02610050135': {name: Antique Violet}
+        '02610050140': {name: Grey Blue}
+        '02610050144': {name: Light Blue}
+        '02610050145': {name: Smoky Blue}
+        '02610050148': {name: Lagoon}
+        '02610050159': {name: Mistletoe}
+        '02610050161': {name: Cocoa}
+        '02610050169': {name: Stone Grey}
+        '02610050171': {name: Edelweiss}
+        '02610050174': {name: Slate}
+        '02610050175': {name: Ebony}
+    - set: Chalky Chic Chalk Spray Paint
+      url: https://web.archive.org/web/20211204075610/https://www.marabu-creative.com/en/products/beton-fotohalter-mit-marabu-new-york-neon/marabu-chalky-chic-chalk-spray-paint-pastel-yellow-112-400-ml-02630018112/
+      status: suspected-discontinued
+      paints:
+        '02630018112': {name: Pastel Yellow}
+        '02630018120': {name: Salmon}
+        '02630018134': {name: Powder Pink}
+        '02630018135': {name: Antique Violet}
+        '02630018148': {name: Lagoon}
+        '02630018159': {name: Mistletoe}
+        '02630018169': {name: Stone Grey}
+        '02630018171': {name: Edelweiss}
+        '02630018175': {name: Ebony}
+    - set: Chalky Chic Mediums
+      url: https://web.archive.org/web/2023/https://www.marabu-creative.com/en/products/
+      status: suspected-discontinued
+      paints:
+        '02620025866': {name: Primer, volumeMl: 225, type: Primer}
+        '02620025840': {name: Crackle Medium, volumeMl: 225}
+        '02620025850': {name: Matt Varnish, volumeMl: 225, type: Varnish, finish: Matte}
+        '02620025851': {name: Soft-Matt Varnish, volumeMl: 225, type: Varnish, finish: Matte}
+        '02620025854': {name: Protective Wax Patina White, volumeMl: 225, type: Wax}
+        '02620025855': {name: Protective Wax Transparent, volumeMl: 225, type: Wax}
+        '02630018850': {name: Matt Varnish Spray, volumeMl: 400, type: Varnish, finish: Matte, container: spray}
+    - set: Do It Colorspray Satin Matt
+      url: https://web.archive.org/web/20251007153315/https://www.marabu-creative.com/en/products/craft-decoration/marabu-do-it-colorspray-satin-matt-amethyst-081-150-ml-21070006081/
+      status: suspected-discontinued
+      paints:
+        '21070006081': {name: Amethyst}
+        '21070006120': {name: Salmon}
+        '21070006140': {name: Grey Blue}
+        '21070006142': {name: Gentian}
+    - set: Do It Colorspray Neon
+      url: https://web.archive.org/web/20251109162140/https://www.marabu-creative.com/en/products/craft-decoration/marabu-do-it-colorspray-neon-neon-blue-355-150-ml-21071006355/
+      status: suspected-discontinued
+      paints:
+        '21071006355': {name: Neon Blue}
+    - set: Do It Colorspray Glitter
+      url: https://web.archive.org/web/20260418032906/https://www.marabu-creative.com/en/products/creative/marabu-do-it-colorspray-glitter-glitter-silver-582-150-ml-21075006582/
+      status: suspected-discontinued
+      paints:
+        '21075006582': {name: Glitter-Silver, metallic: true}
+    - set: Do It Colorspray Pearl
+      url: https://web.archive.org/web/20251009083500/https://www.marabu-creative.com/en/products/craft-decoration/marabu-do-it-colorspray-pearl-pearl-rose-233-150-ml-21076006233/
+      status: suspected-discontinued
+      paints:
+        '21076006233': {name: Pearl Rose, metallic: true}
+    - set: Do It Colorspray Reflecting Steel
+      url: https://web.archive.org/web/20251007153526/https://www.marabu-creative.com/en/products/craft-decoration/marabu-do-it-colorspray-reflecting-steel-reflecting-green-566-150-ml-21077006566/
+      status: suspected-discontinued
+      paints:
+        '21077006566': {name: Reflecting Green, metallic: true}
+    - set: Do It Colorspray Antique Steel
+      url: https://web.archive.org/web/20251009080708/https://www.marabu-creative.com/en/products/creative/marabu-do-it-colorspray-antique-steel-antique-graphite-780-150-ml-21078006780/
+      status: suspected-discontinued
+      paints:
+        '21078006780': {name: Antique Graphite, metallic: true}
+    - set: Colorado Gold
+      url: https://web.archive.org/web/20230204154758/https://www.marabu-creative.com/en/products/beton-fotohalter-mit-marabu-new-york-neon/marabu-colorado-gold-metallic-effect-paint-metallic-orange-713-50-ml-12640005713/
+      status: suspected-discontinued
+      paints:
+        '12640005713': {name: Metallic-Orange, metallic: true}
+        '12640005735': {name: Metallic-Magenta, metallic: true}
+        '12640005753': {name: Metallic-Light Blue, metallic: true}
+        '12640005756': {name: Silver Lilac, metallic: true}
+        '12640005758': {name: Metallic-Turquoise, metallic: true}
+        '12640005762': {name: Metallic-Light Green, metallic: true}
+        '12640005781': {name: Antique Silver, metallic: true}
+        '12640005797': {name: Metallic-Zinc, metallic: true}
+        '12640005799': {name: Metallic-Satin, metallic: true}
+    - set: Yukon Gold Cream
+      url: https://web.archive.org/web/20220127013714/https://www.marabu-creative.com/en/products/beton-fotohalter-mit-marabu-new-york-neon/marabu-yukon-gold-cream-metallic-effect-cream-metallic-pink-733-50-ml-12650005733/
+      status: suspected-discontinued
+      paints:
+        '12650005733': {name: Metallic-Pink, metallic: true}
+        '12650005734': {name: Rose Gold, metallic: true}
+        '12650005735': {name: Metallic-Magenta, metallic: true}
+        '12650005753': {name: Metallic-Light Blue, metallic: true}
+        '12650005758': {name: Metallic-Turquoise, metallic: true}
+        '12650005782': {name: Metallic-Silver, metallic: true}
+        '12650005784': {name: Metallic-Gold, metallic: true}
+        '12650005787': {name: Metallic-Copper, metallic: true}
+        '12650005795': {name: Paladium, metallic: true}
+    - set: Venice Pearl
+      url: https://web.archive.org/web/20221128061030/https://www.marabu-creative.com/en/products/beton-fotohalter-mit-marabu-new-york-neon/marabu-venice-pearl-acrylic-pearlescent-paint-pearl-rose-740-100-ml-12600050740/
+      status: suspected-discontinued
+      paints:
+        '12600050740': {name: Pearl Rose, metallic: true}
+        '12600050749': {name: Pearl Lilac, metallic: true}
+        '12600050751': {name: Pearl Blue, metallic: true}
+        '12600050763': {name: Pearl Green, metallic: true}
+        '12600050771': {name: Pearl White, metallic: true}
+        '12600050775': {name: Pearl Grey, metallic: true}
+    - set: Scandinavian Glaze
+      url: https://web.archive.org/web/20220118093301/https://www.marabu-creative.com/en/products/beton-fotohalter-mit-marabu-new-york-neon/marabu-scandinavian-glaze-acrylic-wood-glaze-chilli-123-50-ml-12610005123/
+      status: suspected-discontinued
+      paints:
+        '12610005123': {name: Chilli}
+        '12610005131': {name: Raspberry}
+        '12610005140': {name: Grey Blue}
+        '12610005144': {name: Light Blue}
+        '12610005159': {name: Mistletoe}
+        '12610005169': {name: Stone Grey}
+        '12610005171': {name: Edelweiss}
+        '12610005179': {name: Graphite}
+        '12610005264': {name: Pistachio}
+        '12610005520': {name: Shimmer-Lemon, metallic: true}
+        '12610005531': {name: Shimmer-Red, metallic: true}
+        '12610005534': {name: Shimmer-Rose Pink, metallic: true}
+        '12610005536': {name: Shimmer-Pink, metallic: true}
+        '12610005560': {name: Shimmer-Reseda, metallic: true}
+        '12610005581': {name: Shimmer-Silver, metallic: true}
+        '12610005583': {name: Shimmer-Gold, metallic: true}
+        '12610005596': {name: Shimmer-Lilac, metallic: true}
+        '12610005597': {name: Shimmer-Brilliant Blue, metallic: true}
+    - set: Iceland Crackle
+      url: https://web.archive.org/web/20220707162654/https://www.marabu-creative.com/en/products/beton-fotohalter-mit-marabu-new-york-neon/marabu-iceland-crackle-crackled-paint-pastel-yellow-112-50-ml-12620005112/
+      status: suspected-discontinued
+      paints:
+        '12620005112': {name: Pastel Yellow}
+        '12620005129': {name: Bordeaux}
+        '12620005134': {name: Powder Pink}
+        '12620005148': {name: Lagoon}
+        '12620005159': {name: Mistletoe}
+        '12620005161': {name: Cocoa}
+        '12620005171': {name: Edelweiss}
+        '12620005177': {name: Slate Grey}
+    - set: Iceland Crackle
+      url: https://web.archive.org/web/20211204073726/https://www.marabu-creative.com/en/products/beton-fotohalter-mit-marabu-new-york-neon/marabu-iceland-crackle-crackled-medium-clear-400-50-ml-12620005400/
+      status: suspected-discontinued
+      paints:
+        '12620005400': {name: Crackled Medium Clear, type: Technical}
+    - set: Himalaya Stone
+      url: https://web.archive.org/web/20221128045437/https://www.marabu-creative.com/en/products/beton-fotohalter-mit-marabu-new-york-neon/marabu-himalaya-stone-stone-effect-paste-sandstone-127-100-ml-12630050127/
+      status: suspected-discontinued
+      paints:
+        '12630050127': {name: Sandstone}
+        '12630050136': {name: Granite}
+        '12630050167': {name: Light Concrete}
+        '12630050168': {name: Dark Concrete}
+        '12630050169': {name: Stone Grey}
+        '12630050179': {name: Graphite}
+    - set: Varnishes and Mediums
+      url: https://web.archive.org/web/2023/https://www.marabu-creative.com/en/products/
+      status: suspected-discontinued
+      paints:
+        '11060005000': {name: Gloss Varnish, volumeMl: 50, type: Varnish, finish: Gloss}
+        '11400005841': {name: Textile Medium, volumeMl: 50}
+        '11400005842': {name: Porcelain Medium, volumeMl: 50}
+        '23110006892': {name: Universal Primer Spray, volumeMl: 150, type: Primer, container: spray}
+    - set: Porcelain
+      url: https://web.archive.org/web/20210927072506/https://www.marabu-creative.com/en/products/porcelain-glass/marabu-porcelain-orange-013-15-ml-11050039013/
+      status: suspected-discontinued
+      paints:
+        '11050039013': {name: Orange}
+        '11050039057': {name: Gentian}
+        '11050039061': {name: Reseda}
+        '11050039070': {name: White}
+        '11050039073': {name: Black}
+        '11050039090': {name: Light Blue}
+        '11050039092': {name: Petrol}
+        '11050039125': {name: Cherry}
+        '11050039131': {name: Raspberry}
+        '11050039133': {name: Rose Pink}
+        '11050039153': {name: Mint}
+        '11050039158': {name: Apple}
+        '11050039220': {name: Sunshine Yellow}
+        '11050039223': {name: Blackberry}
+        '11050039251': {name: Violet}
+        '11050039271': {name: Ivory}
+        '11050039293': {name: Night Blue}
+        '11050039295': {name: Cocoa}
+        '11050039532': {name: Glitter-Red, metallic: true}
+        '11050039533': {name: Glitter-Pink, metallic: true}
+        '11050039555': {name: Glitter-Blue, metallic: true}
+        '11050039570': {name: Glitter-White, metallic: true}
+        '11050039582': {name: Glitter-Silver, metallic: true}
+        '11050039584': {name: Glitter-Gold, metallic: true}
+        '11050039782': {name: Metallic-Silver, metallic: true}
+        '11050039784': {name: Metallic-Gold, metallic: true}
+    - set: Porcelain & Glass Matt
+      url: https://web.archive.org/web/20250918064530/https://www.marabu-creative.com/en/products/tasse-mit-bunten-strichen-und-marabu-porcelain-glass/marabu-porcelain-glass-matt-orange-013-15-ml-11160039013/
+      status: suspected-discontinued
+      paints:
+        '11160039013': {name: Orange}
+        '11160039061': {name: Reseda}
+        '11160039090': {name: Light Blue}
+        '11160039133': {name: Rose Pink}
+        '11160039220': {name: Sunshine Yellow}
+    - set: Porcelain & Glas Painter
+      url: https://web.archive.org/web/20220526013717/https://www.marabu-creative.com/en/products/porcelain-glass/marabu-porcelain-glas-painter-rose-pink-033-1-2-mm-01230031033/
+      status: suspected-discontinued
+      paints:
+        '01230031033': {name: Rose Pink}
+        '01230031061': {name: Reseda}
+        '01230031087': {name: Copper, metallic: true}
+        '01230031295': {name: Cocoa}
+        '01230031507': {name: Glitter-Lavender, metallic: true}
+        '01230031532': {name: Glitter-Red, metallic: true}
+        '01230031533': {name: Glitter-Pink, metallic: true}
+        '01230031563': {name: Glitter-Peridot, metallic: true}
+        '01230031582': {name: Glitter-Silver, metallic: true}
+        '01230031584': {name: Glitter-Gold, metallic: true}
+        '01230031594': {name: Glitter-Sapphire, metallic: true}
+        '01230031732': {name: Metallic-Red, metallic: true}
+        '01230031752': {name: Metallic-Blue, metallic: true}
+        '01230031767': {name: Metallic-Green, metallic: true}
+        '01230031770': {name: Metallic-White, metallic: true}
+        '01230031792': {name: Metallic-Petrol, metallic: true}
+    - set: Deco Painter
+      url: https://web.archive.org/web/20220629220901/https://www.marabu-creative.com/en/products/tokio-girl-for-your-art-journal/marabu-deco-painter-grey-078-1-2-mm-01220031078/
+      status: suspected-discontinued
+      paints:
+        '01220031078': {name: Grey}
+        '01220034087': {name: Copper, metallic: true}
+        '01220031153': {name: Mint}
+        '01220031226': {name: Pastel Lilac}
+        '01220031256': {name: Pastel Blue}
+        '01220031295': {name: Cocoa}
+    - set: Brilliant Painter
+      url: https://web.archive.org/web/20220817013355/https://www.marabu-creative.com/en/products/painted-stones-with-decorlack/marabu-brilliant-painter-lavender-007-1-2-mm-01210031007/
+      status: suspected-discontinued
+      paints:
+        '01210031007': {name: Lavender}
+        '01210031080': {name: Smoky Quartz}
+        '01210031081': {name: Amethyst}
+        '01210008087': {name: Copper, metallic: true}
+        '01210031153': {name: Mint}
+        '01210031163': {name: Cinnamon}
+        '01210008293': {name: Night Blue}
+        '01210008733': {name: Metallic-Pink, metallic: true}
+        '01210031750': {name: Metallic-Violet, metallic: true}
+        '01210008752': {name: Metallic-Blue, metallic: true}
+        '01210031767': {name: Metallic-Green, metallic: true}
+    - set: Glas Art
+      url: https://web.archive.org/web/20211018005758/https://www.marabu-creative.com/en/products/porcelain-glass/marabu-glas-art-clear-400-15-ml-13020039400/
+      status: suspected-discontinued
+      paints:
+        '13020039400': {name: Clear}
+        '13020039407': {name: Dark Green}
+        '13020039420': {name: Yellow}
+        '13020039421': {name: Lemon}
+        '13020039422': {name: Yellow Orange}
+        '13020039432': {name: Carmine Red}
+        '13020039436': {name: Vermilion}
+        '13020039440': {name: Brown}
+        '13020039450': {name: Violet}
+        '13020039455': {name: Dark Ultramarine}
+        '13020039463': {name: Light Green}
+        '13020039470': {name: White}
+        '13020039473': {name: Black}
+        '13020039498': {name: Turquoise}
+    - set: Glas
+      url: https://web.archive.org/web/20231129183209/https://www.marabu-creative.com/en/products/painter-liner/marabu-glas-pink-033-15-ml-13060039033/
+      status: suspected-discontinued
+      paints:
+        '13060039033': {name: Pink}
+    - set: Window Color Fun & Fancy
+      url: https://web.archive.org/web/20220528072758/https://www.marabu-creative.com/en/products/meine-kleine-hexe/marabu-window-color-fun-fancy-lavender-007-80-ml-04060004007/
+      status: suspected-discontinued
+      paints:
+        '04060004007': {name: Lavender}
+        '04060004029': {name: Rosé Beige}
+        '04060004045': {name: Dark Brown}
+        '04060004046': {name: Medium Brown}
+        '04060004061': {name: Reseda}
+        '04060004082': {name: Outline Silver}
+        '04060004084': {name: Outline Gold}
+        '04060004098': {name: Turquoise}
+        '04060004182': {name: Silver, metallic: true}
+        '04060004183': {name: Gold, metallic: true}
+        '04060004236': {name: Light Pink}
+        '04060004251': {name: Violet}
+        '04060004291': {name: Arctic}
+        '04060004582': {name: Glitter-Silver, metallic: true}
+        '04060004584': {name: Glitter-Gold, metallic: true}
+        '04060004589': {name: Glitter-Ice, metallic: true}
+        '04060004870': {name: Outline White}
+        '04060004872': {name: Glow-in-the-dark Yellow}
+        '04060004873': {name: Soft Outline Black}
+    - set: Relief Paste
+      url: https://web.archive.org/web/20220526012207/https://www.marabu-creative.com/en/products/porcelain-glass/marabu-relief-paste-glitter-gold-584-20-ml-13070007584/
+      status: suspected-discontinued
+      paints:
+        '13070007584': {name: Glitter-Gold, metallic: true, volumeMl: 20}
+    - set: Pearl Pen
+      url: https://web.archive.org/web/20250123214356/https://www.marabu-creative.com/en/products/small-vase-and-tea-light-holder-with-marabu-pearl-pen/marabu-pearl-pen-shimmer-rose-pink-534-25-ml-18090009534/
+      status: suspected-discontinued
+      paints:
+        '18090009534': {name: Shimmer-Rose Pink, metallic: true}
+        '18090009574': {name: Shimmer-Black, metallic: true}
+    - set: Glitter Pen
+      url: https://web.archive.org/web/20211129060130/https://www.marabu-creative.com/en/products/creative/marabu-glitter-liner-glitter-tangerine-525-25-ml-18030009525/
+      status: suspected-discontinued
+      paints:
+        '18030009525': {name: Glitter-Tangerine, metallic: true}
+        '18030009539': {name: Glitter-Amethyst, metallic: true}
+        '18030009540': {name: Glitter-Nougat, metallic: true}
+        '18030009545': {name: Glitter-Espresso, metallic: true}
+        '18030009565': {name: Glitter-Olive, metallic: true}
+        '18030009571': {name: Glitter-Champagne, metallic: true}
+    - set: Pluster Pen
+      url: https://web.archive.org/web/20211208184041/https://www.marabu-creative.com/en/products/creative/marabu-3d-liner-3d-orange-613-25-ml-18030009613/
+      status: suspected-discontinued
+      paints:
+        '18030009613': {name: '3D-Orange'}
+        '18030009620': {name: '3D-Lemon'}
+        '18030009622': {name: '3D-Pastel Yellow'}
+        '18030009627': {name: '3D-Pastel Pink'}
+        '18030009631': {name: '3D-Cherry Red'}
+        '18030009633': {name: '3D-Rose Pink'}
+        '18030009635': {name: '3D-Pastel Lilac'}
+        '18030009646': {name: '3D-Medium Brown'}
+        '18030009667': {name: '3D-Rich Green'}
+        '18030009672': {name: '3D-Glow-in-the-dark Yellow'}
+        '18030009678': {name: '3D-Grey'}
+        '18030009691': {name: '3D-Pastel Blue'}
+    - set: Metallic Liner
+      url: https://web.archive.org/web/20211208183043/https://www.marabu-creative.com/en/products/creative/marabu-metallic-liner-metallic-orange-713-25-ml-18030009713/
+      status: suspected-discontinued
+      paints:
+        '18030009713': {name: Metallic-Orange, metallic: true}
+        '18030009719': {name: Metallic-Yellow, metallic: true}
+        '18030009732': {name: Metallic-Red, metallic: true}
+        '18030009733': {name: Metallic-Pink, metallic: true}
+        '18030009746': {name: Metallic-Brown, metallic: true}
+        '18030009747': {name: Metallic-Taupe, metallic: true}
+        '18030009750': {name: Metallic-Violet, metallic: true}
+        '18030009752': {name: Metallic-Blue, metallic: true}
+        '18030009762': {name: Metallic-Light Green, metallic: true}
+        '18030009765': {name: Metallic-Olive, metallic: true}
+        '18030009768': {name: Metallic-Dark Green, metallic: true}
+        '18030009770': {name: Metallic-White, metallic: true}
+        '18030009779': {name: Metallic-Graphite, metallic: true}
+        '18030009782': {name: Metallic-Silver, metallic: true}
+        '18030009784': {name: Metallic-Gold, metallic: true}
+        '18030009787': {name: Metallic-Copper, metallic: true}
+        '18030009790': {name: Metallic-Light Blue, metallic: true}
+        '18030009792': {name: Metallic-Petrol, metallic: true}
+    - set: Dot Pen
+      url: https://web.archive.org/web/20250802232010/https://www.marabu-creative.com/en/products/mandala-shorts-mit-marabu-dot-pen/marabu-dot-pen-orange-013-25-ml-18010009013/
+      status: suspected-discontinued
+      paints:
+        '18010009013': {name: Orange}
+        '18010009014': {name: Magenta}
+        '18010009019': {name: Yellow}
+        '18010009030': {name: Light Vermilion}
+        '18010009040': {name: Medium Brown}
+        '18010009052': {name: Medium Blue}
+        '18010009066': {name: Yellow Green}
+        '18010009067': {name: Rich Green}
+        '18010009070': {name: White}
+        '18010009073': {name: Black}
+        '18010009090': {name: Light Blue}
+        '18010009278': {name: Light Grey}
+    - set: Easy Marble
+      url: https://web.archive.org/web/20250325015743/https://www.marabu-creative.com/en/products/marble-coasters/marabu-easy-marble-rose-pink-033-15-ml-13050039033/
+      status: suspected-discontinued
+      paints:
+        '13050039033': {name: Rose Pink}
+        '13050039038': {name: Ruby Red}
+        '13050039039': {name: Aubergine}
+        '13050039049': {name: Cappuccino}
+        '13050039061': {name: Reseda}
+        '13050039067': {name: Rich Green}
+        '13050039081': {name: Amethyst}
+        '13050039090': {name: Light Blue}
+        '13050039095': {name: Azure Blue}
+        '13050039223': {name: Blackberry}
+        '13050039235': {name: Violet Pink}
+        '13050039254': {name: Dark Denim}
+        '13050039261': {name: Seaweed}
+        '13050039279': {name: Anthracite}
+        '13050039297': {name: Aqua Green}
+        '13050039734': {name: Rose Gold, metallic: true}
+    - set: Candle Pen
+      url: https://web.archive.org/web/20240615064343/https://www.marabu-creative.com/en/products/sommer-flower-kerze-mit-marabu-candle-liner/marabu-candle-pen-medium-brown-040-25-ml-18050009040/
+      status: suspected-discontinued
+      paints:
+        '18050009040': {name: Medium Brown}
+        '18050009538': {name: Glitter-Ruby, metallic: true}
+        '18050009582': {name: Glitter-Silver, metallic: true}
+        '18050009584': {name: Glitter-Gold, metallic: true}
+        '18050009590': {name: Glitter-Opal, metallic: true}
+        '18050009594': {name: Glitter-Sapphire, metallic: true}
+    - set: KiDS Craft Paint
+      url: https://web.archive.org/web/20211209014220/https://www.marabu-creative.com/en/products/paints-for-kids/marabu-kids-craft-paint-orange-013-80-ml-03040004013/
+      status: suspected-discontinued
+      paints:
+        '03040004013': {name: Orange}
+        '03040004014': {name: Magenta}
+        '03040004019': {name: Yellow}
+        '03040004029': {name: Rosé Beige}
+        '03040004031': {name: Cherry Red}
+        '03040004045': {name: Dark Brown}
+        '03040004067': {name: Rich Green}
+        '03040004070': {name: White}
+        '03040004073': {name: Black}
+        '03040004095': {name: Azure Blue}
+        '03040004251': {name: Violet}
+    - set: KiDS Glitter Magic
+      url: https://web.archive.org/web/20250216143359/https://www.marabu-creative.com/en/products/porcelain-and-glas/marabu-kids-glitter-magic-glitter-silver-582-25-ml-03100059582/
+      status: suspected-discontinued
+      paints:
+        '03100059582': {name: Glitter-Silver, metallic: true}
+        '03100059584': {name: Glitter-Gold, metallic: true}
+    - set: Textil
+      url: https://web.archive.org/web/20230204145123/https://www.marabu-creative.com/en/products/fashion-textile/marabu-textil-carmine-red-032-15-ml-17160039032/
+      status: suspected-discontinued
+      paints:
+        '17160039032': {name: Carmine Red}
+        '17160039034': {name: Bordeaux}
+        '17160039036': {name: Coral Red}
+        '17160039051': {name: Dark Violet}
+        '17160039061': {name: Reseda}
+        '17160039078': {name: Grey}
+        '17160039091': {name: Caribbean}
+    - set: Textil Plus
+      url: https://web.archive.org/web/20250711151507/https://www.marabu-creative.com/en/products/fashion-textil/marabu-textil-plus-grey-078-50-ml-17150005078/
+      status: suspected-discontinued
+      paints:
+        '17150005078': {name: Grey}
+        '17150005091': {name: Caribbean}
+    - set: Textil Neon
+      url: https://web.archive.org/web/20230527235324/https://www.marabu-creative.com/en/products/fashion-textil/marabu-textil-neon-neon-yellow-321-15-ml-17110039321/
+      status: suspected-discontinued
+      paints:
+        '17110039321': {name: Neon-Yellow}
+        '17110039324': {name: Neon-Orange}
+        '17110039334': {name: Neon-Pink}
+        '17110039365': {name: Neon-Green}
+    - set: Textil Metallic
+      url: https://web.archive.org/web/20240713093914/https://www.marabu-creative.com/en/products/fashion-textil/marabu-textil-metallic-rose-gold-734-15-ml-17140039734/
+      status: suspected-discontinued
+      paints:
+        '17140039734': {name: Rose Gold, metallic: true}
+        '17140039782': {name: Metallic-Silver, metallic: true}
+        '17140039784': {name: Metallic-Gold, metallic: true}
+    - set: Textil Aquarelle
+      url: https://web.archive.org/web/20220817010623/https://www.marabu-creative.com/en/products/fabric-gift-packaging-with-marabu-textil-print/marabu-textil-aquarelle-magenta-014-15-ml-17090039014/
+      status: suspected-discontinued
+      paints:
+        '17090039014': {name: Magenta}
+        '17090039020': {name: Lemon}
+        '17090039031': {name: Cherry Red}
+        '17090039056': {name: Cyan}
+        '17090039061': {name: Reseda}
+        '17090039073': {name: Black}
+    - set: Fashion Spray
+      url: https://web.archive.org/web/20210515175654/https://www.marabu-creative.com/en/products/komfort-zone/marabu-fashion-spray-lemon-020-100-ml-17190050020/
+      status: suspected-discontinued
+      paints:
+        '17190050020': {name: Lemon}
+        '17190050023': {name: Red Orange}
+        '17190050034': {name: Bordeaux}
+        '17190050039': {name: Aubergine}
+        '17190050078': {name: Grey}
+        '17190050092': {name: Petrol}
+        '17190050153': {name: Mint}
+        '17190050212': {name: Flamingo}
+        '17190050293': {name: Night Blue}
+        '17190050295': {name: Cocoa}
+    - set: Fashion Shimmer
+      url: https://web.archive.org/web/20230203135515/https://www.marabu-creative.com/en/products/schuhbeutel-mit-marabu-textil-painter/marabu-fashion-shimmer-shimmer-lemon-520-100-ml-17180050520/
+      status: suspected-discontinued
+      paints:
+        '17180050520': {name: Shimmer-Lemon, metallic: true}
+        '17180050524': {name: Shimmer-Apricot, metallic: true}
+        '17180050531': {name: Shimmer-Red, metallic: true}
+        '17180050534': {name: Shimmer-Rose Pink, metallic: true}
+        '17180050560': {name: Shimmer-Reseda, metallic: true}
+        '17180050581': {name: Shimmer-Silver, metallic: true}
+        '17180050583': {name: Shimmer-Gold, metallic: true}
+        '17180050585': {name: Shimmer-Copper, metallic: true}
+        '17180050595': {name: Shimmer-Sky Blue, metallic: true}
+        '17180050596': {name: Shimmer-Lilac, metallic: true}
+        '17180050599': {name: Shimmer-Aquamarine, metallic: true}
+    - set: Textil Design
+      url: https://web.archive.org/web/20230202012058/https://www.marabu-creative.com/en/products/fabric-gift-packaging-with-marabu-textil-print/marabu-textil-design-raspberry-005-150-ml-17240006005/
+      status: suspected-discontinued
+      paints:
+        '17240006005': {name: Raspberry}
+        '17240006031': {name: Cherry Red}
+        '17240006070': {name: White}
+        '17240006073': {name: Black}
+        '17240006091': {name: Caribbean}
+        '17240006142': {name: Gentian}
+        '17240006153': {name: Mint}
+        '17240006179': {name: Graphite}
+        '17240006220': {name: Sunshine Yellow}
+        '17240006321': {name: Neon-Yellow}
+        '17240006324': {name: Neon-Orange}
+        '17240006334': {name: Neon-Pink}
+        '17240006365': {name: Neon-Green}
+        '17240006782': {name: Metallic-Silver, metallic: true}
+        '17240006784': {name: Metallic-Gold, metallic: true}
+        '17240006875': {name: Chalkboard Black}
+    - set: Sock Stop
+      url: https://web.archive.org/web/20221128222324/https://www.marabu-creative.com/en/products/fashion-textile/marabu-sock-stop-raspberry-005-90-ml-17220106005/
+      status: suspected-discontinued
+      paints:
+        '17220106005': {name: Raspberry}
+    - set: Textil Painter
+      url: https://web.archive.org/web/20240715144403/https://www.marabu-creative.com/en/products/fashion-textile/marabu-textil-painter-lemon-020-1-2-mm-01160003020/
+      status: suspected-discontinued
+      paints:
+        '01160003020': {name: Lemon}
+        '01160003029': {name: Rosé Beige}
+    - set: Textil Painter Plus
+      url: https://web.archive.org/web/20240715140221/https://www.marabu-creative.com/en/products/fashion-textile/marabu-textil-painter-plus-light-green-062-3-mm-01180003062/
+      status: suspected-discontinued
+      paints:
+        '01180003062': {name: Light Green}
+        '01180003073': {name: Black}
+        '01180003787': {name: Copper, metallic: true}
+    - set: Textil Painter Glitter
+      url: https://web.archive.org/web/20250711091831/https://www.marabu-creative.com/en/products/fashion-textil/marabu-textil-painter-glitter-glitter-yellow-519-3-mm-01190003519/
+      status: suspected-discontinued
+      paints:
+        '01190003519': {name: Glitter-Yellow, metallic: true}
+        '01190003523': {name: Glitter-Orange, metallic: true}
+        '01190003532': {name: Glitter-Red, metallic: true}
+        '01190003533': {name: Glitter-Pink, metallic: true}
+        '01190003537': {name: Glitter-Lilac, metallic: true}
+        '01190003546': {name: Glitter-Brown, metallic: true}
+        '01190003551': {name: Glitter-Violet, metallic: true}
+        '01190003555': {name: Glitter-Blue, metallic: true}
+        '01190003567': {name: Glitter-Green, metallic: true}
+        '01190003573': {name: Glitter-Black, metallic: true}
+        '01190003582': {name: Glitter-Silver, metallic: true}
+        '01190003584': {name: Glitter-Gold, metallic: true}
+        '01190003592': {name: Glitter-Petrol, metallic: true}
+    - set: Fashion Liner
+      url: https://web.archive.org/web/20221202142059/https://www.marabu-creative.com/en/products/fabric-gift-packaging-with-marabu-textil-print/marabu-fashion-liner-white-070-25-ml-18040009070/
+      status: suspected-discontinued
+      paints:
+        '18040009070': {name: White}
+        '18040009073': {name: Black}
+        '18040009232': {name: Red}
+        '18040009505': {name: Shimmer-Raspberry, metallic: true}
+        '18040009572': {name: Shimmer-Mother-of-Pearl, metallic: true}
+        '18040009574': {name: Shimmer-Black, metallic: true}
+        '18040009580': {name: Shimmer-Rose Gold, metallic: true}
+        '18040009581': {name: Shimmer-Silver, metallic: true}
+        '18040009583': {name: Shimmer-Gold, metallic: true}
+        '18040009585': {name: Shimmer-Copper, metallic: true}
+    - set: Textil Neon Liner
+      url: https://web.archive.org/web/20230205012432/https://www.marabu-creative.com/en/products/fashion-textile/marabu-textil-neon-liner-neon-yellow-321-25-ml-18080009321/
+      status: suspected-discontinued
+      paints:
+        '18080009321': {name: Neon-Yellow}
+        '18080009324': {name: Neon-Orange}
+        '18080009334': {name: Neon-Pink}
+        '18080009365': {name: Neon-Green}
+    - set: Silk
+      url: https://web.archive.org/web/20240805025905/https://www.marabu-creative.com/en/products/schuhbeutel-mit-marabu-textil-painter/marabu-silk-raspberry-005-50-ml-17800005005/
+      status: suspected-discontinued
+      paints:
+        '17800005005': {name: Raspberry}
+        '17800005007': {name: Lavender}
+        '17800013019': {name: Yellow, volumeMl: 250}
+        '17800005021': {name: Medium Yellow}
+        '17800005031': {name: Cherry Red}
+        '17800005032': {name: Carmine Red}
+        '17800005033': {name: Pink}
+        '17800005037': {name: Plum}
+        '17800005046': {name: Medium Brown}
+        '17800005052': {name: Medium Blue}
+        '17800005073': {name: Black}
+        '17800005096': {name: Emerald}
+        '17800005202': {name: White Blender}
+        '17800005225': {name: Tangerine}
+        '17800005255': {name: Aquamarine}
+        '17800005282': {name: Leaf Green}
+        '17800005291': {name: Arctic}
+    - set: Easy Color
+      url: https://web.archive.org/web/20230208104412/https://www.marabu-creative.com/en/products/fabric-gift-packaging-with-marabu-textil-print/marabu-easy-color-yellow-020-25-g-17350022020/
+      status: suspected-discontinued
+      paints:
+        '17350022020': {name: Yellow}
+        '17350022023': {name: Red Orange}
+        '17350022031': {name: Scarlet Red}
+        '17350022032': {name: Carmine Red}
+        '17350022034': {name: Bordeaux}
+        '17350022038': {name: Ruby Red}
+        '17350022046': {name: Medium Brown}
+        '17350022053': {name: Dark Blue}
+        '17350022055': {name: Dark Ultramarine}
+        '17350022064': {name: May Green}
+        '17350022067': {name: Rich Green}
+        '17350022068': {name: Dark Green}
+        '17350022073': {name: Black}
+        '17350022095': {name: Azure Blue}
+        '17350022098': {name: Turquoise}
+        '17350022225': {name: Tangerine}
+        '17350022236': {name: Light Pink}
+        '17350022251': {name: Violet}
+        '17350022264': {name: Pistachio}
+        '17350022265': {name: Olive}
+    - set: Easy Color
+      url: https://web.archive.org/web/2023/https://www.marabu-creative.com/en/products/
+      status: suspected-discontinued
+      paints:
+        '17370022000': {name: Fixing Agent, volumeMl: 25, type: Technical}
+    - set: Fashion Color
+      url: https://web.archive.org/web/20220812021717/https://www.marabu-creative.com/en/products/schuhbeutel-mit-marabu-textil-painter/marabu-fashion-color-orient-red-009-17400023009/
+      status: suspected-discontinued
+      paints:
+        '17400023009': {name: Orient Red}
+        '17400023021': {name: Medium Yellow}
+        '17400023031': {name: Cherry Red}
+        '17400023033': {name: Rose Pink}
+        '17400023037': {name: Plum}
+        '17400023038': {name: Ruby Red}
+        '17400023045': {name: Dark Brown}
+        '17400023053': {name: Dark Blue}
+        '17400023055': {name: Dark Ultramarine}
+        '17400023057': {name: Gentian}
+        '17400023058': {name: Jeans Blue}
+        '17400023068': {name: Dark Green}
+        '17400023073': {name: Black}
+        '17400023074': {name: Anthracite}
+        '17400023078': {name: Grey}
+        '17400023090': {name: Light Blue}
+        '17400023091': {name: Caribbean}
+        '17400023095': {name: Azure Blue}
+        '17400023264': {name: Pistachio}
+        '17400023281': {name: Lime Green}
