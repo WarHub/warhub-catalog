@@ -866,8 +866,9 @@ manufacturers:
     vendorNames: [Tamiya]
   - slug: trans-atlantis-games
     name: Trans Atlantis Games
-    # Its product guide numbers a bottle 10001, and shops number the Dark Arts set 35001.
-    codePattern: '\d{5}'
+    # Its product guide numbers a bottle 10001, and shops number the Dark Arts set 35001. The set that the academy packs
+    # is DRPA055.
+    codePattern: '\d{5}|DRPA\d{3}'
     codeStrip: [TRA]
     gs1Prefixes: ['506095192']
     vendorNames: [Trans Atlantis Games, Two Thin Coats]

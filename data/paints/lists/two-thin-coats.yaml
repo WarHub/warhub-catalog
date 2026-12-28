@@ -2,9 +2,13 @@
 # in 2025 and its product guide does not list yet. The maker sells them as a set and announces the
 # single bottles for later, so no code or barcode of one is known.
 #
-# Read by `warhub paints`, which adds each to the brand. Colours are not here: they are sampled from
-# the same chart (data/paints/swatch-sources.yaml). When the guide lists these paints, delete this
-# file.
+# And from the shop of the Duncan Rhodes Painting Academy, whose range it is: the nine effects paints. They were extras of
+# the three crowdfunding campaigns, and the guide has none of them. That shop states name and code. The barcodes are those
+# that Alphaspel, a shop in Sweden, states for the same codes (Vampire Thirst and Zombie Gore it does not sell).
+#
+# Read by `warhub paints`, which adds each to the brand. The colours of The Dark Arts are not here: they are sampled from
+# the same chart (data/paints/swatch-sources.yaml). The shop shows no flat colour of an effect. When the guide lists
+# these paints, delete them here.
 two-thin-coats:
   source: two-thin-coats-chart
   lists:
@@ -12,6 +16,12 @@ two-thin-coats:
       url: https://transatlantisgames.com/wp-content/uploads/2025/09/Dark-Arts-Swatch-v2.png
       page: https://transatlantisgames.com/two-thin-coats/darkarts/
       read: '2026-12-23'
+    - title: 'DRPA Exclusives (the academy''s shop)'
+      url: https://store.duncanrhodes.com/collections/drpa-exclusives
+      read: '2026-12-28'
+    - title: Two Thin Coats by Duncan Rhodes, Alphaspel (barcodes)
+      url: https://www.alphaspel.se/4469-two-thin-coats-by-duncan-rhodes/
+      read: '2026-12-28'
   ranges:
     # "21 Acrylics ..., 3 grubby metallics, and 6 acrylic inks", in the order of the chart.
     - set: Dark Arts
@@ -46,3 +56,15 @@ two-thin-coats:
         - {name: Tobacco Ink, type: Ink}
         - {name: Black Ink, type: Ink}
         - {name: White Ink, type: Ink}
+    - set: Effects
+      url: 'https://store.duncanrhodes.com/products/effects-paint-bundle'
+      paints:
+        '10501': {name: Vampire Thirst}
+        '10502': {name: Zombie Gore}
+        '10503': {name: Spirit Medium, barcode: '5060951920623'}
+        '10504': {name: Desert Rust, barcode: '5060951921248'}
+        '10505': {name: Iron Oxide, barcode: '5060951921255'}
+        '10506': {name: Verdigris, barcode: '5060951921262'}
+        '10507': {name: Toxic Goo, barcode: '5060951921873'}
+        '10508': {name: Troll Blood, barcode: '5060951921880'}
+        '10509': {name: Light Verdigris, barcode: '5060951921897'}
