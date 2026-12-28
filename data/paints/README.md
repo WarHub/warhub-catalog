@@ -14,7 +14,7 @@ People write these:
 |---|---|
 | `overrides.yaml` | decisions about single paints; its top explains every section |
 | `makers/<brand>.yaml` | what is known of a brand: its ranges, with the size, container and type of their paints, and how the maker's shop is read |
-| `lists/<brand>.yaml` | a colour list that the maker prints, read by hand. That of Citadel Colour has the old pots that Games Workshop's former shops show elsewhere than on a product's page, and goes into the roster |
+| `lists/<brand>.yaml` | a colour list that the maker prints, read by hand or by a script for this one time. Where the maker's own word cannot be had, what others say of its paints, marked with `statedBy`. That of Citadel Colour has the old pots that Games Workshop's former shops show elsewhere than on a product's page, and goes into the roster |
 | `brand-order.yaml` | all brands. Of two paints that are equally close to a colour, the brand that stands first wins |
 | `swatch-sources.yaml` | the charts and pictures from which colours are read |
 | `charts/` | charts that their maker has taken from its site, unchanged. They are the maker's work, kept as the source of what we say from them; `swatch-sources.yaml` says where each is from, and `overrides.yaml` for the two that no program reads |
@@ -65,7 +65,12 @@ Commands write these. Do not edit them:
 - An empty `hex` means that nobody knows the colour. `colourless: true` means that there is none, as with a
   varnish.
 - `hexBasis` says how a colour was read: `chart`, `gw-tile` and `svg-fill` (Games Workshop's pictures), or
-  `override` when a person set it. It is absent for a colour that a list states.
+  `override` when a person set it. `shop` and `community` mark a colour that only a shop or a hobbyist states: it
+  fills an empty one, never of a metallic or see-through paint, and any colour of the maker takes its place. It is
+  absent for a colour that a list states.
+- `statedBy` marks a paint that neither its maker nor the upstream list names: `maker-print` (the maker's print in
+  other hands, such as an importer's list), `shop` (a shop that states the maker's code or barcode, or two shops that
+  agree on name and range) or `community` (two hobby lists that agree on code and name). It goes when the maker names it.
 - A paint never leaves its file because it is no longer sold. Only `retract` in `overrides.yaml` takes one
   out.
 
@@ -78,8 +83,8 @@ maker's own shop or printed list has are added. What is missing in one place is 
 
 | value | from |
 |---|---|
-| name, range, code | the list; else the maker's shop or printed list. A shop that sells other makers' paints never adds one |
-| colour | the list or the maker; else a chart. What was published stays when no source states a colour any more |
+| name, range, code | the list; else the maker's shop or printed list. A shop that sells other makers' paints never adds one by itself: only a person does, in `lists/`, with `statedBy`, where the maker's word cannot be had |
+| colour | the list or the maker; else a chart; else a shop or a hobbyist. What was published stays when no source states a colour any more |
 | size and container | the paint's own page; else its range in the maker's file |
 | type, finish, role | the maker; else the paint's name and its range in the maker's file |
 | barcode | the paint's code, where the maker's file has a `barcodeBlock` (Vallejo, AMMO and Reaper make their barcodes of their codes); else the maker's shop; else other shops, by the maker's code; for some brands the product with the same code |

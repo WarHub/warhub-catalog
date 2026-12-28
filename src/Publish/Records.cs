@@ -72,6 +72,7 @@ public sealed record PublishedPaint
     public required Status Status { get; init; }
     public StatusBasis? StatusBasis { get; init; }
     public DateOnly? StatusDate { get; init; }
+    public StatedBy? StatedBy { get; init; }
     public DateOnly? Introduced { get; init; }
     public required string Availability { get; init; }
     public bool? SoldSeparately { get; init; }

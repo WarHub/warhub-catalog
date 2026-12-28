@@ -15,11 +15,9 @@ scope:
   # and by `warhub paints`.
   includeTypes: [Paint, Spray, '']
 politeness:
-  # The shop answers a reader that calls itself a bot with 429 on /products.json, however slowly it asks
-  # (2026-07-23: bot 429, browser 200, the same again after a pause). So we go by a browser's name, at the
-  # usual pace, and only on demand, not on a schedule.
-  uaProfile: browser
-  rps: 0.5
+  # The shop answers our name, but /products.json only for about four pages at the usual pace, then with 429
+  # (2026-12-27). So it is asked slowly, and only on demand, not on a schedule.
+  rps: 0.05
 contract:
   # About 85% of what there was: 794 products of these types on 2026-07-23
   # (487+33+274). 794 * 0.85 = 674.9 -> 670.

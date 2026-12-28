@@ -26,6 +26,8 @@ public sealed record Paint
     public required Status Status { get; init; }
     public StatusBasis? StatusBasis { get; init; }
     public DateOnly? StatusDate { get; init; }
+    /// <summary>Left out where the maker, or the list that the brand is built from, names the paint.</summary>
+    public StatedBy? StatedBy { get; init; }
     public required string Availability { get; init; }
     /// <summary>Only ever false: the paint comes in a set and not alone.</summary>
     public bool? SoldSeparately { get; init; }
@@ -66,6 +68,9 @@ public sealed record PaintDetails
     /// <summary><c>#RRGGBB</c>, or empty when nobody knows the colour or there is none.</summary>
     public required string Hex { get; init; }
     public HexBasis? HexBasis { get; init; }
+    /// <summary>The colour is missing, or only others than the maker state it. A colour of the maker takes its place.</summary>
+    [JsonIgnore]
+    public bool WantsColour => Hex.Length == 0 || HexBasis is Core.HexBasis.Shop or Core.HexBasis.Community;
     public Gradient? Gradient { get; init; }
     public string? ColourFamily { get; init; }
     public string? ColourGroup { get; init; }

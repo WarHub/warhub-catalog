@@ -66,6 +66,7 @@ public sealed record Addition
     public bool? Metallic { get; init; }
     public bool? SoldSeparately { get; init; }
     public string? SupersededBy { get; init; }
+    public StatedBy? StatedBy { get; init; }
 }
 
 /// <summary>A row that became no paint, and why, for a person to look at.</summary>

@@ -59,8 +59,8 @@
         },
         "hex": { "type": "string", "pattern": "^#[0-9a-f]{6}$" },
         "hexBasis": {
-          "enum": ["gw-tile", "svg-fill", "chart", "override"],
-          "description": "Where `hex` came from, when the catalog recorded it: `gw-tile` (sampled from the manufacturer's storefront tile), `svg-fill` (the fill a vector storefront tile declares), `chart` (another swatch chart the catalog read) or `override` (set by hand after research). Absent when unknown -- a hex taken from the upstream paint list states no basis -- and whenever `hex` is absent."
+          "enum": ["gw-tile", "svg-fill", "chart", "override", "shop", "community"],
+          "description": "Where `hex` came from, when the catalog recorded it: `gw-tile` (sampled from the manufacturer's storefront tile), `svg-fill` (the fill a vector storefront tile declares), `chart` (another swatch chart the catalog read, or a colour the manufacturer states as a number), `override` (set by hand after research), or `shop` or `community` (stated by a shop or a hobbyist, not by the manufacturer: an approximation, used only where nothing better is known). Absent when unknown -- a hex taken from the upstream paint list states no basis -- and whenever `hex` is absent."
         },
         "gradient": {
           "$ref": "#/$defs/gradient",
@@ -120,6 +120,10 @@
         "statusBasis": {
           "enum": ["gw-storefront", "gw-register", "gw-trade", "gw-code-map", "superseded", "absent-from-gw-storefront", "override"],
           "description": "The evidence that decided `status`. Only a brand built from the manufacturer's own evidence carries it (the GW roster brands); absent elsewhere."
+        },
+        "statedBy": {
+          "enum": ["maker-print", "shop", "community"],
+          "description": "Who says that this paint exists, when the manufacturer's own word could not be had: `maker-print` (the manufacturer's print in other hands, such as an importer's list), `shop` (a shop that states the manufacturer's code or barcode, or two that agree) or `community` (hobby lists that agree). Absent when the manufacturer, or the upstream paint list, names it."
         },
         "statusDate": {
           "type": "string",

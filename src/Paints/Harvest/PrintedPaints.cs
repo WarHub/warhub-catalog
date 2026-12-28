@@ -26,6 +26,7 @@ internal static class PrintedPaints
                 Metallic = paint.Metallic,
                 SoldSeparately = range.SoldSeparately,
                 ImageUrl = paint.ImageUrl,
+                StatedBy = paint.StatedBy ?? range.StatedBy,
             }, range.Set)];
 
     /// <summary>Where a reader finds the list: the list itself, or the page that shows it when it is a picture.</summary>

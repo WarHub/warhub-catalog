@@ -4,7 +4,10 @@ using System.Text.Json.Serialization;
 
 namespace WarHub.Catalog.Core;
 
-/// <summary><c>paints/lists/&lt;slug&gt;.yaml</c>, under the brand's slug: a colour list that the maker prints, read by a person.</summary>
+/// <summary>
+/// <c>paints/lists/&lt;slug&gt;.yaml</c>, under the brand's slug: a colour list that the maker prints, read by a person. What only
+/// others say of its paints stands here too, and <see cref="PrintedRange.StatedBy"/> marks it.
+/// </summary>
 public sealed record MakerList
 {
     /// <summary>What it is called where it is the source of a paint.</summary>
@@ -50,6 +53,10 @@ public sealed record PrintedList
 public sealed record PrintedRange
 {
     public required string Set { get; init; }
+    /// <summary>Left out: the maker itself.</summary>
+    public StatedBy? StatedBy { get; init; }
+    /// <summary>Who states the colours, where that is somebody else.</summary>
+    public StatedBy? HexStatedBy { get; init; }
     public string? Url { get; init; }
     public string? Type { get; init; }
     public Status? Status { get; init; }
@@ -81,6 +88,9 @@ public sealed record PrintedPaint
     public string? Number { get; init; }
     /// <summary>The colour, where the maker writes it as a number.</summary>
     public string? Hex { get; init; }
+    /// <summary>As with the range, for one paint of it.</summary>
+    public StatedBy? StatedBy { get; init; }
+    public StatedBy? HexStatedBy { get; init; }
     public string? NameJa { get; init; }
     /// <summary>As a price list prints it. One with a wrong check digit counts for nothing.</summary>
     public string? Barcode { get; init; }

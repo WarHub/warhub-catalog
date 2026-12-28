@@ -131,6 +131,7 @@ public sealed record PublishedCatalog
         Status = paint.Status,
         StatusBasis = paint.StatusBasis,
         StatusDate = paint.StatusDate,
+        StatedBy = paint.StatedBy,
         Introduced = paint.Introduced,
         Availability = paint.Availability,
         SoldSeparately = paint.SoldSeparately,

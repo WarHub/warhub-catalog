@@ -6,6 +6,8 @@ namespace WarHub.Catalog.Swatches;
 /// <summary>Colours from a chart of many paints, and from the rows of a source that states them.</summary>
 internal static class ChartColours
 {
+    private const string Stated = "stated";
+
     public static async Task Read(BrandReading brand, Chart chart, CancellationToken stop)
     {
         var (url, set, method) = chart switch
@@ -34,7 +36,7 @@ internal static class ChartColours
         {
             var paint = Shown(reading.Label);
             if (paint is null || (set is not null && paint.Details.Set != set)) brand.Refuse(chart, $"{reading.Label} {reading.Colour.Hex} is no paint of this set");
-            else if (paint.Details.Hex != "")
+            else if (!paint.Details.WantsColour)
             {
                 compared++;
                 if (Rgb.Parse(paint.Details.Hex) != reading.Colour) brand.Differ(chart, paint, reading.Colour);
@@ -58,7 +60,7 @@ internal static class ChartColours
         }
         // A maker's whole list repeats hundreds of paints that have their colour from elsewhere. They would hide the others.
         bool HasItsColourFromElsewhere(Reading reading) =>
-            Shown(reading.Label) is { Details.Hex: not "" } paint && !brand.Committed.ContainsKey(PaintKey.Of(paint).ToString());
+            Shown(reading.Label) is { Details.WantsColour: false } paint && !brand.Committed.ContainsKey(PaintKey.Of(paint).ToString());
         var shown = readings.Where(reading => chart is not PdfCells || !HasItsColourFromElsewhere(reading)).ToList();
         if (shown.Count > 0) brand.AddSheet(chart, ContactSheet.Of(shown, fullSize: chart is GridImage));
         brand.Log($"/{chart.Id}: {readings.Count} readings, {filled} for paints without a colour, {compared} compared");
@@ -82,7 +84,7 @@ internal static class ChartColours
                 {
                     Hex = Rgb.Parse(hex!).Hex,
                     Code = row.Sku,
-                    Method = "stated",
+                    Method = Stated,
                     Chart = chart.Id,
                     Source = row.Url,
                     Confidence = Confidence.High,
@@ -96,13 +98,15 @@ internal static class ChartColours
         var stated = (from range in list.Ranges from paint in range.Paints where paint.Hex is not null select (Range: range, Paint: paint)).ToList();
         foreach (var (range, paint) in stated)
         {
+            var method = MethodOf(paint.HexStatedBy ?? range.HexStatedBy ?? paint.StatedBy ?? range.StatedBy);
             var key = new PaintKey(paint.Name, range.Set, paint.Number ?? paint.Code);
             if (brand.Paints.Meant(key) is not { } held) brand.Refuse(chart, $"{key} is no paint of the catalog");
+            else if (method != Stated && !IsOneColour(held)) brand.Refuse(chart, $"{key} is metallic or lets light through: only its maker can say how it looks");
             else if (held.Colourless != true) brand.Add(PaintKey.Of(held), new SwatchEntry
             {
                 Hex = Rgb.Parse(paint.Hex!).Hex,
                 Code = paint.Code,
-                Method = "stated",
+                Method = method,
                 Chart = chart.Id,
                 Source = range.Url ?? list.Lists[0].Url,
                 Confidence = Confidence.High,
@@ -110,4 +114,14 @@ internal static class ChartColours
         }
         brand.Log($"/{chart.Id}: {stated.Count} colours stated");
     }
+
+    private static string MethodOf(StatedBy? who) => who switch
+    {
+        StatedBy.Shop => "stated-by-shop",
+        StatedBy.Community => "stated-by-community",
+        _ => Stated,
+    };
+
+    private static bool IsOneColour(Paint paint) =>
+        paint.Details.Finish != "Metallic" && paint.Details.Type is not ("Metallic" or "Colorshift" or "Wash" or "Shade" or "Ink" or "Glaze" or "Contrast" or "Transparent");
 }

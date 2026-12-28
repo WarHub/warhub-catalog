@@ -256,6 +256,23 @@ public sealed class SwatchRunTests : IDisposable
     }
 
     [Fact]
+    public async Task A_colour_that_only_a_shop_states_says_so_and_a_metallic_paint_takes_none()
+    {
+        shop.WriteBrand("acme", $"name: One, productCode: '1', {Details("Tins", "")}", $"name: Two, productCode: '2', {Details("Tins", "")}", $"name: Gold, productCode: '3', {Details("Tins", "").Replace("type: x", "type: Metallic", StringComparison.Ordinal)}");
+        shop.Write("paints/lists/acme.yaml", """
+            acme:
+              source: acme-list
+              lists: [{title: List, url: 'http://maker.test/list', read: 2026-01-01}]
+              ranges: [{set: Tins, hexStatedBy: shop, paints: {'1': {name: One, hex: '#aabbcc'}, '2': {name: Two, hex: '#aabbcc', hexStatedBy: community}, '3': {name: Gold, hex: '#aabbcc'}}}]
+
+            """);
+        Charts("{id: list, type: stated, source: acme-list}");
+        Assert.Equal(0, await shop.Run(offline: true));
+        Assert.Equal([("One|Tins|1", "stated-by-shop"), ("Two|Tins|2", "stated-by-community")], shop.Swatches("acme").Select(entry => (entry.Key, entry.Value.Method)).ToList());
+        Assert.Contains("  list: Gold|Tins|3 is metallic or lets light through", shop.Log, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public async Task A_colour_stated_without_a_code_is_that_of_the_paint_which_the_harvest_found_on_the_page()
     {
         shop.WriteBrand("acme", $"name: One, {Details("Base", "")}", $"name: Two, {Details("Inks", "")}", $"name: Three, {Details("Base", "")}", $"name: Four, {Details("Base", "")}");
