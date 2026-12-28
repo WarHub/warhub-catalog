@@ -31,6 +31,9 @@ public enum Basis
     Unknown,
 }
 
+/// <summary>What its maker sells a paint for, where that is not models and miniatures.</summary>
+public enum MadeFor { Art, Craft, Fabric, Leather, Body, Print }
+
 public enum EanConfidence { Confirmed, Provisional, Conflicted }
 
 /// <summary>How surely a colour was read. High: off an even surface. Medium: off a texture or a gradient, of which the middle colour was taken.</summary>
@@ -41,7 +44,14 @@ public enum ContentsFrom { Stated, Description, Sku }
 /// <summary>Why a paint has the status it has. Only paints of Games Workshop, or decided by hand, say so.</summary>
 public enum StatusBasis { GwStorefront, AbsentFromGwStorefront, GwRegister, GwTrade, GwCodeMap, Superseded, Override }
 
-public enum HexBasis { Chart, GwTile, SvgFill, Override }
+/// <summary>Where a colour comes from. <c>Shop</c> and <c>Community</c> are the word of others than the maker: any colour of the maker takes their place.</summary>
+public enum HexBasis { Chart, GwTile, SvgFill, Override, Shop, Community }
+
+/// <summary>
+/// Who says that a paint exists, where its maker's own word cannot be had: the maker's print in other hands, such as an
+/// importer's list; a shop that states the maker's code or barcode; or hobby lists that agree.
+/// </summary>
+public enum StatedBy { MakerPrint, Shop, Community }
 
 public enum Container { Dropper, Jar, Pot, Bottle, Spray, Tube, Tin, Marker }
 
@@ -57,7 +67,8 @@ public enum Tier { Close, Substitute }
 /// <summary>How the reading of a source ended.</summary>
 public enum ReadStatus { Ok, RateLimited, Blocked, OutOfTime, ContractViolation, Error }
 
-public enum UserAgent { Bot, Browser }
+/// <summary>Which of our names a site is asked under. Each says who we are. The first is for all sites that do not refuse it.</summary>
+public enum UserAgent { Bot, Plain, Compatible }
 
 /// <summary>How a page lists what a box holds: codes in running text, names line by line, or lines with both.</summary>
 public enum ContentsStyle { Codes, Names, Lines }

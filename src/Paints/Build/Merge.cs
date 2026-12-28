@@ -76,13 +76,20 @@ internal static class DetailsExtensions
         return details with { Hex = hex, R = r, G = g, B = b, HexBasis = basis };
     }
 
-    /// <summary>With the colour of another record of the same paint where it lacks one, and with where that has it from where they agree.</summary>
-    public static PaintDetails ColouredBy(this PaintDetails details, PaintDetails other) =>
-        (details.Hex.Length > 0 && details.Hex != other.Hex ? details : details.Coloured(other.Hex, details.HexBasis ?? other.HexBasis)) with
+    /// <summary>
+    /// With the colour of another record of the same paint where it lacks one, or has only the word of a shop or a hobbyist, and
+    /// with where that has it from where they agree.
+    /// </summary>
+    public static PaintDetails ColouredBy(this PaintDetails details, PaintDetails other)
+    {
+        var isOthers = details.Hex.Length == 0 || details.Hex == other.Hex || (details.WantsColour && !other.WantsColour);
+        var basis = details.Hex != other.Hex || other.WantsColour ? null : other.HexBasis;
+        return (isOthers ? details.Coloured(other.Hex, details.Hex == other.Hex ? details.HexBasis ?? basis : other.HexBasis) : details) with
         {
             Gradient = details.Gradient ?? other.Gradient,
             ColourFamily = details.ColourFamily ?? other.ColourFamily,
         };
+    }
 
     public static PaintDetails WithoutColour(this PaintDetails details) => details.Coloured("", null) with { Gradient = null };
 }

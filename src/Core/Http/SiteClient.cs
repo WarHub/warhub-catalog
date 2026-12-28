@@ -13,8 +13,10 @@ namespace WarHub.Catalog.Core;
 public sealed class SiteClient(HttpMessageHandler web, TimeProvider time, string baseUrl = "") : IDisposable
 {
     public const string Bot = "warhub-catalog-bot/1.0 (+https://github.com/WarHub/warhub-catalog)";
-    /// <summary>For the few sites that refuse every other name. robots.txt is still judged under ours.</summary>
-    public const string Browser = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36";
+    /// <summary>For a site that refuses every name with the word "bot". robots.txt is judged under the first name all the same.</summary>
+    public const string Plain = "warhub-catalog/1.0 (+https://github.com/WarHub/warhub-catalog)";
+    /// <summary>For a site that wants the form that browsers and search engines use. No name of ours is a browser's.</summary>
+    public const string Compatible = "Mozilla/5.0 (compatible; warhub-catalog/1.0; +https://github.com/WarHub/warhub-catalog)";
 
     private const int Tries = 3;
     private static readonly TimeSpan LongestThrottle = TimeSpan.FromSeconds(120), AllThrottles = TimeSpan.FromSeconds(900);
@@ -52,7 +54,12 @@ public sealed class SiteClient(HttpMessageHandler web, TimeProvider time, string
     {
         RequestsPerSecond = (double)manners.Rps,
         Patience = waits ? TimeSpan.FromSeconds(manners.TimeoutSeconds) : Timeout.InfiniteTimeSpan, // a slow disk is no silent site
-        UserAgent = manners.UaProfile == Core.UserAgent.Browser ? Browser : Bot,
+        UserAgent = manners.UaProfile switch
+        {
+            Core.UserAgent.Plain => Plain,
+            Core.UserAgent.Compatible => Compatible,
+            _ => Bot,
+        },
         TimeLimit = timeLimit,
         Waits = waits,
     };

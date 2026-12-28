@@ -45,11 +45,9 @@ scope:
     - all-weathering-sets
     - full-range
 politeness:
-  # ak-interactive.com refuses every reader that calls itself a bot with a 403, also when it only wants
-  # robots.txt (2026-07-23: bot 403, curl 200, browser 200). Its robots.txt allows us (only Amazon's bots
-  # are kept out), so we go by a browser's name, or we could not even read it; what it says is still
-  # judged under our own name.
-  uaProfile: browser
+  # The shop answers all our names with a check for browsers, also for robots.txt (2026-12-28), and we get around
+  # none. So this reader fails until the shop lets it in, and the evidence stays that of the last reading. What is
+  # newer than that is read from the archived pages and AK's catalogues (ak-masters.com) into paints/lists/.
   rps: 0.4
   timeoutSeconds: 60
 contract:

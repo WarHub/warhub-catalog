@@ -33,6 +33,8 @@ public sealed partial record PaintMaker : IJsonOnDeserialized
     /// whose number alone is too short, or would be that of another paint.
     /// </summary>
     public IReadOnlyDictionary<string, string> BarcodeLetters { get; init; } = ReadOnlyDictionary<string, string>.Empty;
+    /// <summary>What the paints are sold for. Left out: models and miniatures.</summary>
+    public MadeFor? MadeFor { get; init; }
     /// <summary>The finish of a paint when its range and name say nothing. Left out for a brand whose ranges mix finishes.</summary>
     public string? Finish { get; init; }
     /// <summary>By the name of the set, without a closing "(discontinued)".</summary>
@@ -75,6 +77,8 @@ public sealed record PaintRange
     /// <summary>The names say nothing about the type: a "Wash" among oil colours is one.</summary>
     public bool TypeIsFixed { get; init; }
     public Role Role { get; init; } = Role.Colour;
+    /// <summary>Where it is not what the brand is for.</summary>
+    public MadeFor? MadeFor { get; init; }
     public int? VolumeMl { get; init; }
     public Container? Container { get; init; }
     public string? Finish { get; init; }

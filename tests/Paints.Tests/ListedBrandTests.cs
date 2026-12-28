@@ -395,6 +395,44 @@ public class ListedBrandTests
         Assert.Equal(Yaml.Write(published), Yaml.Write(new Small { Additions = "[{name: Red, set: Base, productCode: A1, source: mfr-acme, sourceUrl: https://a}]", Published = [published] }.Paint));
     }
 
+    [Fact]
+    public void Who_else_states_a_paint_is_told_until_the_maker_does()
+    {
+        const string Rest = "set: Base, productCode: A1, source: the-list, sourceUrl: https://a";
+        var red = new Small { Additions = $"[{{name: Red, {Rest}, statedBy: shop}}]" }.Paint;
+        Assert.Equal(StatedBy.Shop, red.StatedBy);
+        Assert.Null(new Small { Additions = $"[{{name: Red, {Rest}}}]", Published = [red] }.Paint.StatedBy);
+        Assert.Null(new Small { Upstream = ["Red|A1|Base|#FF0000"], Additions = $"[{{name: Red, {Rest}, statedBy: shop}}]" }.Paint.StatedBy);
+    }
+
+    [Theory]
+    [InlineData("#112233", HexBasis.Chart, "#112233", HexBasis.Chart)] // the maker's stays
+    [InlineData("#112233", null, "#112233", null)]
+    [InlineData("#112233", HexBasis.Community, "#EE0000", HexBasis.Shop)]
+    [InlineData("", null, "#EE0000", HexBasis.Shop)]
+    public void A_colour_of_a_shop_fills_an_empty_one_and_changes_none_of_the_maker(string was, HexBasis? wasBasis, string hex, HexBasis? basis)
+    {
+        var red = Was("acme/red", "Red", code: "A1", hex: was);
+        var small = new Small
+        {
+            Additions = "[{name: Red, set: Base, productCode: A1, source: the-list, sourceUrl: https://a}]",
+            Published = [red with { Details = red.Details with { HexBasis = wasBasis } }],
+            Swatches = "{Red|Base|A1: {hex: '#EE0000', method: stated-by-shop, chart: c, source: s, confidence: high}}",
+        };
+        Assert.Equal((hex, basis), (small.Paint.Details.Hex, small.Paint.Details.HexBasis));
+    }
+
+    [Fact]
+    public void A_colour_of_the_list_takes_the_place_of_a_shops()
+    {
+        var red = Was("acme/red", "Red", code: "A1", hex: "#FF0000");
+        foreach (var listed in (string[])["#FF0000", "#FF0001"])
+        {
+            var details = new Small { Upstream = [$"Red|A1|Base|{listed}"], Published = [red with { Details = red.Details with { HexBasis = HexBasis.Shop } }] }.Paint.Details;
+            Assert.Equal((listed, null), (details.Hex, details.HexBasis));
+        }
+    }
+
     [Theory]
     [InlineData("#FF0000", "#FF0000", HexBasis.Chart)]
     [InlineData("#FF0001", "#FF0001", null)]

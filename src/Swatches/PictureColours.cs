@@ -16,7 +16,7 @@ internal static class PictureColours
             .Where(paint => (chart.Set is null || paint.Details.Set == chart.Set) && paint.Details.Set.StartsWith(chart.SetPrefix ?? "", StringComparison.Ordinal))
             .DistinctBy(LabelOf, StringComparer.Ordinal)
             .Where(paint => paint.Colourless != true && AddressOf(paint, chart) is not null) // the picture of a clear coat shows what is behind it
-            .ToLookup(paint => paint.Details.Hex == "" || chart.SkipCodes.Contains(LabelOf(paint), StringComparer.Ordinal));
+            .ToLookup(paint => paint.Details.WantsColour || chart.SkipCodes.Contains(LabelOf(paint), StringComparer.Ordinal));
         var readings = new List<Reading>();
         var distances = new List<double>();
         var filled = 0;
@@ -27,7 +27,7 @@ internal static class PictureColours
             if (await TryRead(brand, chart, code, url, stop) is not { } reading) continue;
             readings.Add(reading);
             if (chart.SkipCodes.Contains(code, StringComparer.Ordinal)) brand.Refuse(chart, $"{code} is {reading.Colour.Hex}, but stands in skipCodes");
-            else if (paint.Details.Hex == "")
+            else if (paint.Details.WantsColour)
             {
                 filled++;
                 brand.Add(PaintKey.Of(paint), new SwatchEntry

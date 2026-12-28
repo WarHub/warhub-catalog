@@ -324,13 +324,13 @@ public class RecordsTests
     public void What_a_chart_leaves_out_is_as_with_most()
     {
         var brand = Yaml.Parse<BrandCharts>("""
-            uaProfile: browser
+            uaProfile: compatible
             charts:
             - {id: page, url: u, sample: {dx: 1, dy: 2, width: 3, height: 4}}
             - {id: cells, type: grid-image, url: u, grid: {cellWidth: 1, cellHeight: 1, cols: 1, rows: 1}, codes: {prefix: A}, sample: {}}
             - {id: pictures, type: item-image}
             """, "f");
-        Assert.Equal((UserAgent.Browser, 0.2m, 120), (brand.Politeness.UaProfile, brand.Politeness.Rps, brand.Politeness.TimeoutSeconds));
+        Assert.Equal((UserAgent.Compatible, 0.2m, 120), (brand.Politeness.UaProfile, brand.Politeness.Rps, brand.Politeness.TimeoutSeconds));
         Assert.Equal(0, Assert.Single(Assert.IsType<PdfChart>(brand.Charts[0]).Pages));
         var cells = Assert.IsType<GridImage>(brand.Charts[1]);
         Assert.Equal((0, 0, 0, 0), (cells.Grid.OriginX, cells.Grid.OriginY, cells.Codes!.Start, cells.Codes.Pad));
