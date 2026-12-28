@@ -1,0 +1,11 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+#
+# The metallic wax of AMACO, from the shops that sell it (data/paints/lists/amaco.yaml).
+name: AMACO
+maker: amaco
+boxesOf: [amaco]
+madeFor: craft
+ranges:
+  Rub 'n Buff: {type: Wax, volumeMl: 15, container: tube, hasMetallics: true}
+harvest:
+  isOnlySource: true

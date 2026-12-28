@@ -1,0 +1,32 @@
+# AMACO, American maker of clay and glazes, and of Rub 'n Buff, a metallic wax in tubes.
+#
+# The maker's site has no page of the wax any more, so the shop of Opus Art Supplies states what is here: the number that the
+# maker gives a tube, which is part of its barcode too, and the barcode. Eckersley's of Australia lists eight of the nine
+# colours under the same names, without Spanish Copper.
+#
+# Left out: glazes, which are fired and no paint.
+#
+# Read by `warhub paints`.
+amaco:
+  source: amaco-list
+  lists:
+    - title: 'Rub ''n Buff at Opus Art Supplies'
+      url: https://opusartsupplies.com/products/amaco-rub-n-buff-finishes
+      read: '2026-12-29'
+    - title: 'Rub ''n Buff at Eckersley''s'
+      url: https://www.eckersleys.com.au/products/rub-n-buff
+      read: '2026-12-29'
+  ranges:
+    - set: 'Rub ''n Buff'
+      url: https://opusartsupplies.com/products/amaco-rub-n-buff-finishes
+      statedBy: shop
+      paints:
+        '76361A': {name: Gold Leaf, barcode: '039672763616', finish: Metallic}
+        '76362B': {name: Antique Gold, barcode: '039672763623', finish: Metallic, imageUrl: 'https://cdn.shopify.com/s/files/1/0633/9736/3943/files/AO76362B_swatch.png'}
+        '76368H': {name: Spanish Copper, barcode: '039672763685', finish: Metallic, imageUrl: 'https://cdn.shopify.com/s/files/1/0633/9736/3943/files/AO76368H_swatch_1.png'}
+        '76369J': {name: Ebony, barcode: '039672763692', imageUrl: 'https://cdn.shopify.com/s/files/1/0633/9736/3943/files/AO76369J_swatch.png'}
+        '76370K': {name: Silver Leaf, barcode: '039672763708', finish: Metallic, imageUrl: 'https://cdn.shopify.com/s/files/1/0633/9736/3943/files/AO76370K_swatch.png'}
+        '76371L': {name: Grecian Gold, barcode: '039672763715', finish: Metallic, imageUrl: 'https://cdn.shopify.com/s/files/1/0633/9736/3943/files/AO76371L_swatch.png'}
+        '76372M': {name: Autumn Gold, barcode: '039672763722', finish: Metallic, imageUrl: 'https://cdn.shopify.com/s/files/1/0633/9736/3943/files/AO76372M_swatch.png'}
+        '76379X': {name: European Gold, barcode: '039672763791', finish: Metallic, imageUrl: 'https://cdn.shopify.com/s/files/1/0633/9736/3943/files/AO76379X_swatch.png'}
+        '76380A': {name: Pewter, barcode: '039672763807', finish: Metallic, imageUrl: 'https://cdn.shopify.com/s/files/1/0633/9736/3943/files/AO76380A_swatch.png'}
