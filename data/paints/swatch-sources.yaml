@@ -2164,6 +2164,56 @@ amsterdam:
     - id: colour-list
       type: stated
       source: royal-talens-shop
+talens-art-creation:
+  # Two of its ranges have a chart in hands other than the maker's. The older chart of the acrylic tubes has flat chips; its
+  # Greenish Yellow is printed as the green beside it, and its silver is nearly white. The newer has painted strokes with the
+  # name upon them, whose blues come out too strong: only what neither the older one nor Amsterdam has is read from it.
+  charts:
+    - id: acrylic-colour
+      type: grid-image
+      url: https://www.tegne.no/content/uploads/synced_documents/Fargekart-Art-Creation-akrylmaling-01098xxx.pdf
+      page: 0
+      set: Acrylic Colour
+      grid: { originX: 36.5, originY: 78, cellWidth: 53.6, cellHeight: 50.9, cols: 9, rows: 5 }
+      skipCells: [4, 36]
+      names: [Titanium White, Titanium Buff Deep, Naples Yellow Deep, Naples Yellow Red Light, Azo Yellow Lemon,
+              Primary Yellow, Azo Yellow Deep, Azo Orange, Naphthol Red Light, Naphthol Red Medium, Carmine,
+              Primary Magenta, Permanent Red Violet Light, Permanent Red Violet, Permanent Blue Violet, Greyish Blue,
+              Ultramarine, "Cobalt Blue (Ultramarine)", Primary Cyan, Phthalo Blue, Brilliant Blue, Turquoise Green,
+              Yellowish Green, Permanent Green Light, Emerald Green, Permanent Green Deep, Viridian, Sap Green,
+              Yellow Ochre, Raw Sienna, Burnt Sienna, Burnt Umber, Vandyke Brown, Neutral Grey, Ivory Black, Gold]
+      sample: { x0: 0.28, y0: 0.1, x1: 0.65, y1: 0.28 }
+    - id: acrylic-colour-strokes
+      type: grid-image
+      url: https://www.schleiper.com/newsletter_generator/394/8870101M%20TAC%20Leaflet%20Acrylic%20NL.pdf
+      page: 1
+      set: Acrylic Colour
+      grid: { cellWidth: 125, cellHeight: 23 }
+      places: {
+        '3511226M': {x: 16.9, y: 215.0}, '3511357M': {x: 146.5, y: 179.0}, '3511382M': {x: 146.9, y: 71.0},
+        '3511390M': {x: 146.1, y: 107.0}, '3511410M': {x: 572.8, y: 179.0}, '3511436M': {x: 572.8, y: 35.0},
+        '3511563M': {x: 298.2, y: 323.0}, '3511579M': {x: 146.6, y: 395.0}, '3511580M': {x: 297.5, y: 35.0},
+        '3511584M': {x: 146.6, y: 359.0}, '3511648M': {x: 427.5, y: 323.0}, '3511652M': {x: 427.5, y: 359.0},
+        '3511666M': {x: 427.5, y: 287.0}, '3511673M': {x: 297.5, y: 431.0}, '3511678M': {x: 297.5, y: 395.0},
+        '3511730M': {x: 572.7, y: 287.0}, '3511833M': {x: 702.8, y: 179.0}
+      }
+      sample: { x0: 0.5, y0: 0.15, x1: 0.75, y1: 0.85 }
+    - id: indoor-outdoor
+      type: grid-image
+      url: https://cdn.abicart.com/shop/ws68/73268/art29/167941729-8b8c2d-88423004_tac_leaflet_indooroutdoor-eng_zndrsnij.pdf
+      page: 0
+      set: Indoor & Outdoor
+      grid: { originX: 14.5, originY: 60, cellWidth: 138, cellHeight: 36.1, cols: 4, rows: 10 }
+      names: [Pure White, Cotton White, Antique White, Sand Beige, Pastel Yellow, Sweet Vanilla, Sunny Yellow,
+              Warm Orange, Powerful Red, Intense Carmine, Soft Magenta, Pastel Pink, Dusty Pink, Dusty Violet,
+              Misty Mauve, Stunning Violet, Royal Blue, Petrol Blue, Turquoise Blue, Pastel Blue, Dusty Blue,
+              Sage Green, Sea Green, Dusty Green, Moss Green, Brilliant Green, Sap Green, Olive Green, Creamy Caramel,
+              Rusty Red, Terracotta Red, Earthly Brown, Warm Taupe, Deep Taupe, Dusty Grey, Neutral Grey,
+              Elegant Black]
+      sample: { x0: 0.05, y0: 0.15, x1: 0.15, y1: 0.55 }
+    - id: colour-list
+      type: stated
+      source: royal-talens-shop
 badger:
   # The charts of the lists in data/paints/lists/badger.yaml. All are prints in four colours, so what they cannot show is left
   # out: metallic, iridescent and neon paints. So is Midnight Blue (D6-177), which the chart shows in the brown of Muddy

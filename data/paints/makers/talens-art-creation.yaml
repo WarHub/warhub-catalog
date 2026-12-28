@@ -1,0 +1,29 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+#
+# Royal Talens sells this brand to hobbyists, schools and beginners.
+name: Talens Art Creation
+maker: royal-talens
+boxesOf: [royal-talens]
+madeFor: craft
+ranges:
+  Acrylic Colour: {type: Standard, volumeMl: 75, container: tube, hasMetallics: true, madeFor: art}
+  Indoor & Outdoor: {type: Standard, volumeMl: 50, container: bottle, hasMetallics: true}
+  Glass & Porcelain Opaque: {type: Standard, volumeMl: 30, container: bottle, hasMetallics: true}
+  Glass & Porcelain Transparent: {type: Transparent, volumeMl: 30, container: bottle, hasMetallics: true}
+  Glass Relief Liner: {type: Standard, volumeMl: 28, container: bottle, hasMetallics: true}
+  Effect Liner: {type: Standard, volumeMl: 28, container: bottle, hasMetallics: true}
+  Metallic: {type: Metallic, volumeMl: 30, container: bottle, finish: Metallic}
+  Vintage Chalk: {type: Standard, volumeMl: 100, container: jar}
+  Blackboard: {type: Standard, volumeMl: 250, container: jar}
+  # A coloured paste that dries like concrete.
+  Beton Paste: {type: Technical, role: texture, volumeMl: 100, container: jar}
+  Textile: {type: Fabric, volumeMl: 50, container: bottle, hasMetallics: true, madeFor: fabric}
+  Textile Opaque: {type: Fabric, volumeMl: 50, container: bottle, madeFor: fabric}
+  Textile Silk: {type: Fabric, volumeMl: 50, container: bottle, madeFor: fabric}
+  # An ink for printing from lino.
+  Lino Colour: {type: Screen Ink, volumeMl: 250, container: jar, madeFor: print}
+  Auxiliaries: {type: Technical, role: medium}
+names:
+- {range: Auxiliaries, name: '\bGesso\b', role: primer}
+- {range: Auxiliaries, name: '\bLacquer\b', role: varnish}
+harvest: {isOnlySource: true}
