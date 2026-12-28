@@ -2,49 +2,31 @@ manufacturer: games-workshop
 products:
   - id: games-workshop/99120143001
     name: Blade Champion
-    manufacturer: games-workshop
     productCode: '99120143001'
-    sku: '99120143001'
     ean: '5011921272495'
     eanConfidence: confirmed
-    supersedes:
-      - games-workshop/99070108010
-    gameSystems:
-      - warhammer-40k
+    supersedes: [games-workshop/99070108010]
+    gameSystems: [warhammer-40k]
     faction: adeptus-custodes
-    gameSystemsBasis: stated
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
     category: miniatures
-    categoryBasis: mapped
+    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: out_of_stock
     firstSeen: '2026-08-22'
     priceGbp: 29.0
     url: https://www.warhammer.com/en-GB/shop/adeptus-custodes-blade-champion-2022
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99070108010_ACBladeChampionLead.jpg
-    evidence:
-      - mfr-gw-algolia:prod4920184-99120143001
-      - mfr-gw-trade:99120143001
+    evidence: [mfr-gw-algolia:prod4920184-99120143001, mfr-gw-trade:99120143001]
   - id: games-workshop/99120143002
     name: Captain-General Trajann Valoris
-    manufacturer: games-workshop
     productCode: '99120143002'
-    sku: '99120143002'
     ean: '5011921272501'
     eanConfidence: confirmed
-    supersedes:
-      - games-workshop/99120108076
-    gameSystems:
-      - warhammer-40k
+    supersedes: [games-workshop/99120108076]
+    gameSystems: [warhammer-40k]
     faction: adeptus-custodes
-    gameSystemsBasis: stated
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
     category: miniatures
-    categoryBasis: mapped
+    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: out_of_stock
     firstSeen: '2026-07-13'
@@ -57,20 +39,13 @@ products:
       - ret-gamenerdz:/warhammer-40k-adeptus-custodes-captain-general-trajann-valoris
   - id: games-workshop/99120143014
     name: 'Combat Patrol: Adeptus Custodes'
-    manufacturer: games-workshop
     productCode: '99120143014'
-    sku: '99120143014'
     ean: '5011921275236'
     eanConfidence: confirmed
-    gameSystems:
-      - warhammer-40k
+    gameSystems: [warhammer-40k]
     faction: adeptus-custodes
-    gameSystemsBasis: stated
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
     category: miniatures
-    categoryBasis: mapped
+    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: out_of_stock
     firstSeen: '2026-10-04'
@@ -87,424 +62,247 @@ products:
       - ret-tistaminis:combat-patrol-adeptus-custodes-pre-order
   - id: games-workshop/99120199005
     name: Basilica Administratum
-    manufacturer: games-workshop
     productCode: '99120199005'
-    sku: '99120199005'
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-11-14'
     priceGbp: 20.0
     url: https://web.archive.org/web/20141104010251/http://www.games-workshop.com:80/en-GB/Basilica-Administratum
-    evidence:
-      - arc-gw-webstore:/en-GB/Basilica-Administratum
+    evidence: [arc-gw-webstore:/en-GB/Basilica-Administratum]
   - id: games-workshop/99120199006
     name: Imperial Sector
-    manufacturer: games-workshop
     productCode: '99120199006'
-    sku: '99120199006'
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-23'
     priceGbp: 70.0
     url: https://web.archive.org/web/20140715180220/http://www.games-workshop.com:80/en-GB/Imperial-Sector
-    evidence:
-      - arc-gw-webstore:/en-GB/Imperial-Sector
+    evidence: [arc-gw-webstore:/en-GB/Imperial-Sector]
   - id: games-workshop/99120199008
     name: Sanctum Imperialis
-    manufacturer: games-workshop
     productCode: '99120199008'
-    sku: '99120199008'
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-23'
     priceGbp: 20.0
     url: https://web.archive.org/web/20140802151933/http://www.games-workshop.com:80/en-GB/Sanctum-Imperialis
-    evidence:
-      - arc-gw-webstore:/en-GB/Sanctum-Imperialis
+    evidence: [arc-gw-webstore:/en-GB/Sanctum-Imperialis]
   - id: games-workshop/99120199009
     name: Manufactorum
-    manufacturer: games-workshop
     productCode: '99120199009'
-    sku: '99120199009'
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-23'
     priceGbp: 20.0
     url: https://web.archive.org/web/20140802151928/http://www.games-workshop.com:80/en-GB/Manufactorum
-    evidence:
-      - arc-gw-webstore:/en-GB/Manufactorum
+    evidence: [arc-gw-webstore:/en-GB/Manufactorum]
   - id: games-workshop/99120199014
     name: Shrine of The Aquila
-    manufacturer: games-workshop
     productCode: '99120199014'
-    sku: '99120199014'
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-23'
     priceGbp: 25.0
     url: https://web.archive.org/web/20150723003309/http://www.games-workshop.com:80/en-GB/Shrine-of-The-Aquila;jsessionid=80E7F45CA11998DC6D55E407D97D0FE1?
-    evidence:
-      - arc-gw-webstore:/en-GB/Shrine-of-The-Aquila
+    evidence: [arc-gw-webstore:/en-GB/Shrine-of-The-Aquila]
   - id: games-workshop/99120199015
     name: Aegis Defence Line
-    manufacturer: games-workshop
     productCode: '99120199015'
-    sku: '99120199015'
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: classified
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: classified, category: code}
     status: discontinued
     firstSeen: '2026-07-13'
     priceGbp: 18.0
     url: https://web.archive.org/web/20141006074800/http://www.games-workshop.com:80/en-GB/Aegis-Defence-Line
-    evidence:
-      - arc-gw-webstore:/en-GB/Aegis-Defence-Line
+    evidence: [arc-gw-webstore:/en-GB/Aegis-Defence-Line]
   - id: games-workshop/99120199016
     name: Skyshield Landing Pad
-    manufacturer: games-workshop
     productCode: '99120199016'
-    sku: '99120199016'
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-23'
     priceGbp: 30.0
     url: https://web.archive.org/web/20140414034419/http://www.games-workshop.com:80/en-GB/Skyshield-Landing-Pad
-    evidence:
-      - arc-gw-webstore:/en-GB/Skyshield-Landing-Pad
+    evidence: [arc-gw-webstore:/en-GB/Skyshield-Landing-Pad]
   - id: games-workshop/99120199023
     name: Honoured Imperium
-    manufacturer: games-workshop
     productCode: '99120199023'
-    sku: '99120199023'
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-23'
     priceGbp: 18.0
     url: https://web.archive.org/web/20140729225813/http://www.games-workshop.com:80/en-GB/Honoured-Imperium
-    evidence:
-      - arc-gw-webstore:/en-GB/Honoured-Imperium
+    evidence: [arc-gw-webstore:/en-GB/Honoured-Imperium]
   - id: games-workshop/99120199026
     name: Wall of Martyrs - Imperial Defence Line
-    manufacturer: games-workshop
     productCode: '99120199026'
-    sku: '99120199026'
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-23'
     priceGbp: 25.0
     url: https://web.archive.org/web/20160111220821/http://www.games-workshop.com:80/en-GB/Wall-of-Martyrs-Imperial-Defence-Line;jsessionid=7225B36C08706F7B79146C28C828EEC9?
-    evidence:
-      - arc-gw-webstore:/en-GB/Wall-of-Martyrs-Imperial-Defence-Line
+    evidence: [arc-gw-webstore:/en-GB/Wall-of-Martyrs-Imperial-Defence-Line]
   - id: games-workshop/99120199027
     name: Wall of Martyrs - Imperial Defence Emplacement
-    manufacturer: games-workshop
     productCode: '99120199027'
-    sku: '99120199027'
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-23'
     priceGbp: 18.0
     url: https://web.archive.org/web/20140421030050/http://www.games-workshop.com:80/en-GB/Wall-of-Martyrs-Imperial-Defence-Emplacement
-    evidence:
-      - arc-gw-webstore:/en-GB/Wall-of-Martyrs-Imperial-Defence-Emplacement
+    evidence: [arc-gw-webstore:/en-GB/Wall-of-Martyrs-Imperial-Defence-Emplacement]
   - id: games-workshop/99120199028
     name: Wall of Martyrs - Imperial Bunker
-    manufacturer: games-workshop
     productCode: '99120199028'
-    sku: '99120199028'
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-23'
     priceGbp: 20.0
     url: https://web.archive.org/web/20140414034455/http://www.games-workshop.com:80/en-GB/Wall-of-Martyrs-Imperial-Bunker
-    evidence:
-      - arc-gw-webstore:/en-GB/Wall-of-Martyrs-Imperial-Bunker
+    evidence: [arc-gw-webstore:/en-GB/Wall-of-Martyrs-Imperial-Bunker]
   - id: games-workshop/99120199029
     name: 'Wall of Martyrs: Vengeance Weapon Battery'
-    manufacturer: games-workshop
     productCode: '99120199029'
-    sku: '99120199029'
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-23'
     priceGbp: 30.0
     url: https://web.archive.org/web/20140414034506/http://www.games-workshop.com:80/en-GB/Wall-of-Martyrs-Vengeance-Weapon-Battery
-    evidence:
-      - arc-gw-webstore:/en-GB/Wall-of-Martyrs-Vengeance-Weapon-Battery
+    evidence: [arc-gw-webstore:/en-GB/Wall-of-Martyrs-Vengeance-Weapon-Battery]
   - id: games-workshop/99120199030
     name: 'Wall of Martyrs: Firestorm Redoubt'
-    manufacturer: games-workshop
     productCode: '99120199030'
-    sku: '99120199030'
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-23'
     priceGbp: 40.0
     url: https://web.archive.org/web/20140414034449/http://www.games-workshop.com:80/en-GB/Wall-of-Martyrs-Firestorm-Redoubt
-    evidence:
-      - arc-gw-webstore:/en-GB/Wall-of-Martyrs-Firestorm-Redoubt
+    evidence: [arc-gw-webstore:/en-GB/Wall-of-Martyrs-Firestorm-Redoubt]
   - id: games-workshop/99120199031
     name: 'Wall of Martyrs: Aquila Strongpoint'
-    manufacturer: games-workshop
     productCode: '99120199031'
-    sku: '99120199031'
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-23'
     priceGbp: 70.0
     url: https://web.archive.org/web/20140422221809/http://www.games-workshop.com:80/en-GB/Wall-of-Martyrs-Aquila-Strongpoint
-    evidence:
-      - arc-gw-webstore:/en-GB/Wall-of-Martyrs-Aquila-Strongpoint
+    evidence: [arc-gw-webstore:/en-GB/Wall-of-Martyrs-Aquila-Strongpoint]
   - id: games-workshop/99120199032
     name: Wall of Martyrs - Tempestus Firebase
-    manufacturer: games-workshop
     productCode: '99120199032'
-    sku: '99120199032'
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-23'
     priceGbp: 150.0
     url: https://web.archive.org/web/20140414034500/http://www.games-workshop.com:80/en-GB/Wall-of-Martyrs-Tempestus-Firebase
-    evidence:
-      - arc-gw-webstore:/en-GB/Wall-of-Martyrs-Tempestus-Firebase
+    evidence: [arc-gw-webstore:/en-GB/Wall-of-Martyrs-Tempestus-Firebase]
   - id: games-workshop/99120199033
     name: Plasma Obliterator
-    manufacturer: games-workshop
     productCode: '99120199033'
-    sku: '99120199033'
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-23'
     priceGbp: 50.0
     url: https://web.archive.org/web/20150411064109/http://www.games-workshop.com/en-GB/Plasma-Obliterator
-    evidence:
-      - arc-gw-webstore:/en-GB/Plasma-Obliterator
+    evidence: [arc-gw-webstore:/en-GB/Plasma-Obliterator]
   - id: games-workshop/99120199034
     name: Promethium Relay Pipes
-    manufacturer: games-workshop
     productCode: '99120199034'
-    sku: '99120199034'
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-23'
     priceGbp: 22.5
     url: https://web.archive.org/web/20150416023304/http://www.games-workshop.com:80/en-GB/Promethium-Relay-Pipes
-    evidence:
-      - arc-gw-webstore:/en-GB/Promethium-Relay-Pipes
+    evidence: [arc-gw-webstore:/en-GB/Promethium-Relay-Pipes]
   - id: games-workshop/99120199035
     name: Quake Cannon Craters
-    manufacturer: games-workshop
     productCode: '99120199035'
-    sku: '99120199035'
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-23'
     priceGbp: 22.5
     url: https://web.archive.org/web/20141006074605/http://www.games-workshop.com:80/en-GB/Quake-Cannon-Craters
-    evidence:
-      - arc-gw-webstore:/en-GB/Quake-Cannon-Craters
+    evidence: [arc-gw-webstore:/en-GB/Quake-Cannon-Craters]
   - id: games-workshop/99120199036
     name: Relicos Militarum
-    manufacturer: games-workshop
     productCode: '99120199036'
-    sku: '99120199036'
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-23'
     priceGbp: 150.0
     url: https://web.archive.org/web/20151121212435/http://www.games-workshop.com/en-GB/Relicos-Militarum
-    evidence:
-      - arc-gw-webstore:/en-GB/Relicos-Militarum
+    evidence: [arc-gw-webstore:/en-GB/Relicos-Militarum]
   - id: games-workshop/99120199037
     name: Void Shield Generator
-    manufacturer: games-workshop
     productCode: '99120199037'
-    sku: '99120199037'
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-23'
     priceGbp: 60.0
     url: https://web.archive.org/web/20160907191008/https://www.games-workshop.com/en-GB/Voidshield-Generator-2016
-    evidence:
-      - arc-gw-webstore:/en-GB/Voidshield-Generator-2016
+    evidence: [arc-gw-webstore:/en-GB/Voidshield-Generator-2016]
   - id: games-workshop/99120199038
     name: Munitorium Armoured Containers
-    manufacturer: games-workshop
     productCode: '99120199038'
-    sku: '99120199038'
     ean: '5011921073238'
     eanConfidence: confirmed
     supersededBy: games-workshop/99120199092
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-07-23'
     priceGbp: 32.5
     url: https://web.archive.org/web/20191022135825/https://www.games-workshop.com/en-GB/Munitorum-Armoured-Containers?_requestid=3508644
-    evidence:
-      - arc-gw-webstore:/en-GB/Munitorum-Armoured-Containers
-      - mfr-gw-trade:99120199038
+    evidence: [arc-gw-webstore:/en-GB/Munitorum-Armoured-Containers, mfr-gw-trade:99120199038]
   - id: games-workshop/99120199039
     name: 'Sector Imperialis: 32mm Round Bases'
-    manufacturer: games-workshop
     productCode: '99120199039'
-    sku: '99120199039'
     ean: '5011921073153'
     eanConfidence: confirmed
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: classified
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: hobby-auxiliary
-    categoryBasis: mapped
     role: basing
-    roleBasis: mapped
+    basis: {gameSystems: classified, category: mapped, role: mapped}
     status: discontinued
     availability: in_stock
     firstSeen: '2026-07-13'
@@ -518,21 +316,13 @@ products:
       - ret-goblingaming:sector-imperialis-32mm-round-base-s
   - id: games-workshop/99120199040
     name: 'Sector Imperialis: 25 & 40mm Round Bases'
-    manufacturer: games-workshop
     productCode: '99120199040'
-    sku: '99120199040'
     ean: '5011921073160'
     eanConfidence: confirmed
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: hobby-auxiliary
-    categoryBasis: code
     role: basing
-    roleBasis: code
+    basis: {gameSystems: code, category: code, role: code}
     status: discontinued
     firstSeen: '2026-07-13'
     priceGbp: 20.0
@@ -543,86 +333,51 @@ products:
       - ret-radaddel:/sector-imperialis-25mm-and-40mm-round-bases
   - id: games-workshop/99120199041
     name: 'S/Imperialis: 60mm RD+75/90mm Oval Bases'
-    manufacturer: games-workshop
     productCode: '99120199041'
-    sku: '99120199041'
     ean: '5011921073177'
     eanConfidence: confirmed
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: hobby-auxiliary
-    categoryBasis: code
     role: basing
-    roleBasis: code
+    basis: {gameSystems: code, category: code, role: code}
     status: discontinued
     firstSeen: '2026-07-23'
     priceGbp: 20.0
     url: https://web.archive.org/web/20160528095327/https://www.games-workshop.com/en-GB/Sector-Imperialis-65-75-90MM-Oval-Bases
-    evidence:
-      - arc-gw-webstore:/en-GB/Sector-Imperialis-65-75-90MM-Oval-Bases
-      - mfr-gw-trade:99120199041
+    evidence: [arc-gw-webstore:/en-GB/Sector-Imperialis-65-75-90MM-Oval-Bases, mfr-gw-trade:99120199041]
   - id: games-workshop/99120199042
     name: 'Sector Imperialis: Large Base Detail Kit'
-    manufacturer: games-workshop
     productCode: '99120199042'
-    sku: '99120199042'
     ean: '5011921073184'
     eanConfidence: confirmed
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: hobby-auxiliary
-    categoryBasis: code
     role: basing
-    roleBasis: code
+    basis: {gameSystems: code, category: code, role: code}
     status: discontinued
     firstSeen: '2026-07-23'
     priceGbp: 20.0
     url: https://web.archive.org/web/20160528095719/https://www.games-workshop.com/en-GB/Sector-Imperialis-Large-Base-Detail-Kit
-    evidence:
-      - arc-gw-webstore:/en-GB/Sector-Imperialis-Large-Base-Detail-Kit
-      - mfr-gw-trade:99120199042
+    evidence: [arc-gw-webstore:/en-GB/Sector-Imperialis-Large-Base-Detail-Kit, mfr-gw-trade:99120199042]
   - id: games-workshop/99120199043
     name: Deathworld Forest
-    manufacturer: games-workshop
     productCode: '99120199043'
-    sku: '99120199043'
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-12'
     priceGbp: 80.0
     url: https://web.archive.org/web/20170217203514/https://www.games-workshop.com/en-GB/Deathworld-Forest
-    evidence:
-      - arc-gw-webstore:/en-GB/Deathworld-Forest
+    evidence: [arc-gw-webstore:/en-GB/Deathworld-Forest]
   - id: games-workshop/99120199044
     name: 'S/Mechanicus: Thermic Plasma Regulators'
-    manufacturer: games-workshop
     productCode: '99120199044'
-    sku: '99120199044'
     ean: '5011921079780'
     eanConfidence: confirmed
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: classified
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: classified, category: code}
     status: discontinued
     firstSeen: '2026-07-13'
     priceGbp: 15.0
@@ -633,40 +388,24 @@ products:
       - ret-gamenerdz:/warhammer-40k-sector-mechanicus-thermic-plasma-regulators
   - id: games-workshop/99120199045
     name: Haemotrope Reactor
-    manufacturer: games-workshop
     productCode: '99120199045'
-    sku: '99120199045'
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-23'
     priceGbp: 25.0
     url: https://web.archive.org/web/20161109040612/https://www.games-workshop.com/en-GB/Haemotrope-reactors
-    evidence:
-      - arc-gw-webstore:/en-GB/Haemotrope-reactors
+    evidence: [arc-gw-webstore:/en-GB/Haemotrope-reactors]
   - id: games-workshop/99120199046
     name: 'Warhammer 40000: Hero Bases'
-    manufacturer: games-workshop
     productCode: '99120199046'
-    sku: '99120199046'
     ean: '5011921079865'
     eanConfidence: confirmed
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: hobby-auxiliary
-    categoryBasis: code
     role: basing
-    roleBasis: code
+    basis: {gameSystems: code, category: code, role: code}
     status: discontinued
     firstSeen: '2026-07-13'
     priceGbp: 20.0
@@ -678,116 +417,68 @@ products:
       - ret-gamenerdz:/warhammer-40k-hero-bases
   - id: games-workshop/99120199047
     name: Imperial Bastion
-    manufacturer: games-workshop
     productCode: '99120199047'
-    sku: '99120199047'
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-23'
     priceGbp: 30.0
     url: https://web.archive.org/web/20191018142820/https://www.games-workshop.com/en-GB/Imperial-Bastion?_requestid=1579517
-    evidence:
-      - arc-gw-webstore:/en-GB/Imperial-Bastion
+    evidence: [arc-gw-webstore:/en-GB/Imperial-Bastion]
   - id: games-workshop/99120199049
     name: Sector Mechanicus Ferratonic Furnace
-    manufacturer: games-workshop
     productCode: '99120199049'
-    sku: '99120199049'
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-23'
     priceGbp: 30.0
     url: https://web.archive.org/web/20170503220035/https://www.games-workshop.com/en-GB/Sector-Mechanicum-Ferratonic-Furnace?_requestid=966696
-    evidence:
-      - arc-gw-webstore:/en-GB/Sector-Mechanicum-Ferratonic-Furnace
+    evidence: [arc-gw-webstore:/en-GB/Sector-Mechanicum-Ferratonic-Furnace]
   - id: games-workshop/99120199050
     name: Sector Mechanicus Alchomite Stack
-    manufacturer: games-workshop
     productCode: '99120199050'
-    sku: '99120199050'
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-23'
     priceGbp: 30.0
     url: https://web.archive.org/web/20170414161608/https://www.games-workshop.com/en-GB/Sector-Mechanicum-Alchomite-Stack
-    evidence:
-      - arc-gw-webstore:/en-GB/Sector-Mechanicum-Alchomite-Stack
+    evidence: [arc-gw-webstore:/en-GB/Sector-Mechanicum-Alchomite-Stack]
   - id: games-workshop/99120199051
     name: Sector Mechanicus Ferratonic Incinerator
-    manufacturer: games-workshop
     productCode: '99120199051'
-    sku: '99120199051'
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-23'
     priceGbp: 35.0
     url: https://web.archive.org/web/20170504212526/https://www.games-workshop.com/en-GB/Sector-Mechanicum-Ferratonic-Incinerator-2017
-    evidence:
-      - arc-gw-webstore:/en-GB/Sector-Mechanicum-Ferratonic-Incinerator-2017
+    evidence: [arc-gw-webstore:/en-GB/Sector-Mechanicum-Ferratonic-Incinerator-2017]
   - id: games-workshop/99120199053
     name: Sector Mechanicus Galvanic Magnavent
-    manufacturer: games-workshop
     productCode: '99120199053'
-    sku: '99120199053'
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-23'
     priceGbp: 45.0
     url: https://web.archive.org/web/20170413165613/https://www.games-workshop.com/en-GB/Sector-Mechanicum-Galvanic-Magnavent
-    evidence:
-      - arc-gw-webstore:/en-GB/Sector-Mechanicum-Galvanic-Magnavent
+    evidence: [arc-gw-webstore:/en-GB/Sector-Mechanicum-Galvanic-Magnavent]
   - id: games-workshop/99120199055
     name: 'Sector Mechanicus: Industrial Bases'
-    manufacturer: games-workshop
     productCode: '99120199055'
-    sku: '99120199055'
     ean: '5011921084579'
     eanConfidence: confirmed
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: classified
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: hobby-auxiliary
-    categoryBasis: mapped
     role: basing
-    roleBasis: mapped
+    basis: {gameSystems: classified, category: mapped, role: mapped}
     status: discontinued
     availability: in_stock
     firstSeen: '2026-07-13'
@@ -802,20 +493,12 @@ products:
       - ret-tistaminis:warhammer-sector-mechanicus-bases
   - id: games-workshop/99120199056
     name: Sector Imperialis Ruins
-    manufacturer: games-workshop
     productCode: '99120199056'
-    sku: '99120199056'
     ean: '5011921089772'
     eanConfidence: confirmed
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: stated
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
@@ -823,12 +506,6 @@ products:
     priceEur: 43.0
     url: https://www.warhammer.com/en-GB/shop/Sector-Imperialis-Ruins-2018
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120199056_SectorImperialisRuins01.jpg
-    description: |-
-      A detailed, striking scenery set, these ruins are a modular plastic kit entirely compatible with others across the Sector Imperialis and Sector Mechanicus ranges. Combine as many kits as you like to create enormous, evocative multi-level environments perfect for games of Warhammer 40,000!
-
-      The Sector Imperialis Ruins are a set of 4 sections, designed to evoke a city destroyed by brutal warfare. They are what remains of splendid, towering gothic architecture – tall window arches, fluted columns and many, many skulls adorn the walls, with vents, air processing units and pipework giving the kit a used, industrial feeling. Each ruins’ floor section has been designed to leave plenty of space for gaming in – larger miniatures fit easily within. All the fittings are of the same dimensions as those in the Sector Mechanicus range, meaning adding these to your existing scenery setup will be simple.
-
-      This kit comes as 24 plastic components.
     evidence:
       - arc-gw-webstore:/en-GB/Sector-Imperialis-Ruins-2018
       - legacy-catalog:games-workshop/warhammer-40k/terrain/sector-imperialis-ruins
@@ -840,124 +517,73 @@ products:
       - ret-radaddel:sector-imperialis-ruins
   - id: games-workshop/99120199057
     name: Sector Imperialis Administratum
-    manufacturer: games-workshop
     productCode: '99120199057'
-    sku: '99120199057'
     ean: '5011921089789'
     eanConfidence: confirmed
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-07-23'
     priceGbp: 30.0
     url: https://web.archive.org/web/20180727194600/https://www.games-workshop.com/en-GB/Sector-Imperialis-Administratum-2018
-    evidence:
-      - arc-gw-webstore:/en-GB/Sector-Imperialis-Administratum-2018
-      - mfr-gw-trade:99120199057
+    evidence: [arc-gw-webstore:/en-GB/Sector-Imperialis-Administratum-2018, mfr-gw-trade:99120199057]
   - id: games-workshop/99120199058
     name: 'Sector Imperialis: Manufactorum'
-    manufacturer: games-workshop
     productCode: '99120199058'
-    sku: '99120199058'
     ean: '5011921089796'
     eanConfidence: confirmed
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-07-23'
     priceGbp: 37.5
     url: https://web.archive.org/web/20190118005001/https://www.games-workshop.com/en-GB/Sector-Imperialis-Manufactorum-2019
-    evidence:
-      - arc-gw-webstore:/en-GB/Sector-Imperialis-Manufactorum-2019
-      - mfr-gw-trade:99120199058
+    evidence: [arc-gw-webstore:/en-GB/Sector-Imperialis-Manufactorum-2019, mfr-gw-trade:99120199058]
   - id: games-workshop/99120199059
     name: Sector Imperialis Sanctum
-    manufacturer: games-workshop
     productCode: '99120199059'
-    sku: '99120199059'
     ean: '5011921089802'
     eanConfidence: confirmed
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-07-23'
     priceGbp: 45.0
     url: https://web.archive.org/web/20180727225430/https://www.games-workshop.com/en-GB/Sector-Imperialis-Sanctum-2018
-    evidence:
-      - arc-gw-webstore:/en-GB/Sector-Imperialis-Sanctum-2018
-      - mfr-gw-trade:99120199059
+    evidence: [arc-gw-webstore:/en-GB/Sector-Imperialis-Sanctum-2018, mfr-gw-trade:99120199059]
   - id: games-workshop/99120199063
     name: Thermic Plasma Conduits
-    manufacturer: games-workshop
     productCode: '99120199063'
-    sku: '99120199063'
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-23'
     priceGbp: 22.5
     url: https://web.archive.org/web/20171117073200/https://www.games-workshop.com/en-GB/Warhammer-40000-Thermic-Plasma-Conduits-2017
-    evidence:
-      - arc-gw-webstore:/en-GB/Warhammer-40000-Thermic-Plasma-Conduits-2017
+    evidence: [arc-gw-webstore:/en-GB/Warhammer-40000-Thermic-Plasma-Conduits-2017]
   - id: games-workshop/99120199065
     name: 'Warhammer 40000: STC Ryza-Pattern Ruins'
-    manufacturer: games-workshop
     productCode: '99120199065'
-    sku: '99120199065'
     ean: '5011921095469'
     eanConfidence: confirmed
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-07-23'
-    evidence:
-      - mfr-gw-trade:99120199065
+    evidence: [mfr-gw-trade:99120199065]
   - id: games-workshop/99120199066
     name: Sector Mechanicus Sacristan Forgeshrine
-    manufacturer: games-workshop
     productCode: '99120199066'
-    sku: '99120199066'
     ean: '5011921098606'
     eanConfidence: confirmed
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: stated
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: out_of_stock
     firstSeen: '2026-07-07'
@@ -965,17 +591,6 @@ products:
     priceEur: 53.0
     url: https://www.warhammer.com/en-GB/shop/Sector-Mechanicus-Sacristan-Forgeshrine-new
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120199066_Forgeshrine01.jpg
-    description: |-
-      Deployed at the forefront of battle, a Sacristan Forgeshrine forms a vital support hub for knightly lances. Vital rituals are carried out here, the Forgeshrine’s Auto-Sacristan offering repairs, refuelling and reloading of shieldbreaker missiles as Noble pilots require.
-
-      This multi-part plastic kit contains the components necessary to assemble a Sacristan Forgeshrine – a Sector Mechanicus scenery piece that confers advantages to Imperial Knights in battle. Compatible with all other Sector Mechanicus scenery sets, making it as modular and expandable as you like, it comprises 4 frames of Sector Mechanicus components:
-
-      - A Sacristan Forgeshrine frame, including a control point with space for 2 fusion batteries, which can be placed in the control point and removed at will, an operating console featuring keyboard and screen, 2 pipes, a welder arm, a toolbox and fire extinguisher;
-      - A floor frame, including 2 floor sections, 6 connecting plates, 4 end plates and a skull-shaped crane which can hang down from any section;
-      - A leg frame, with 4 sets of supporting legs, 4 sets of pipes which can be added below the floor sections, 2 ladders and a winch;
-      - A tank frame, featuring the central tank structure and 2 chimney stacks, with 7 pipe end caps and a short section of curved piping.
-
-      This kit is supplied as 54 components. Rules for use in games of Warhammer 40,000 can be found in Codex: Imperial Knights.
     evidence:
       - arc-gw-webstore:/en-GB/Sector-Mechanicus-Sacristan-Forgeshrine-new
       - legacy-catalog:games-workshop/warhammer-40k/terrain/sector-mechanicus-sacristan-forgeshrine
@@ -984,160 +599,94 @@ products:
       - ret-radaddel:sector-mechanicus-sacristan-forgeshrine
   - id: games-workshop/99120199067
     name: Sector Imperialis Basilicanum
-    manufacturer: games-workshop
     productCode: '99120199067'
-    sku: '99120199067'
     ean: '5011921100866'
     eanConfidence: confirmed
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-07-23'
     priceGbp: 60.0
     url: https://web.archive.org/web/20180727225500/https://www.games-workshop.com/en-GB/Sector-Imperialis-Basilicanum-2018
-    evidence:
-      - arc-gw-webstore:/en-GB/Sector-Imperialis-Basilicanum-2018
-      - mfr-gw-trade:99120199067
+    evidence: [arc-gw-webstore:/en-GB/Sector-Imperialis-Basilicanum-2018, mfr-gw-trade:99120199067]
   - id: games-workshop/99120199068
     name: Thermic Plasma Nexus
-    manufacturer: games-workshop
     productCode: '99120199068'
-    sku: '99120199068'
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-23'
     priceGbp: 125.0
     url: https://web.archive.org/web/20181109201100/https://www.games-workshop.com/en-GB/Warhammer-40000-Thermic-Plasma-Nexus-2018
-    evidence:
-      - arc-gw-webstore:/en-GB/Warhammer-40000-Thermic-Plasma-Nexus-2018
+    evidence: [arc-gw-webstore:/en-GB/Warhammer-40000-Thermic-Plasma-Nexus-2018]
   - id: games-workshop/99120199069
     name: Sector Mechanicus Munitorum Munitions Hub
-    manufacturer: games-workshop
     productCode: '99120199069'
-    sku: '99120199069'
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-23'
     priceGbp: 125.0
     url: https://web.archive.org/web/20181109202700/https://www.games-workshop.com/en-GB/Warhammer-40000-Munitorum-Munitions-Hub-2018
-    evidence:
-      - arc-gw-webstore:/en-GB/Warhammer-40000-Munitorum-Munitions-Hub-2018
+    evidence: [arc-gw-webstore:/en-GB/Warhammer-40000-Munitorum-Munitions-Hub-2018]
   - id: games-workshop/99120199071
     name: 'Sector Mechanicus: Derelict Factorum'
-    manufacturer: games-workshop
     productCode: '99120199071'
-    sku: '99120199071'
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-23'
     priceGbp: 60.0
     url: https://web.archive.org/web/20181109195400/https://www.games-workshop.com/en-GB/Warhammer-40000-Derelict-Factorum-2018
-    evidence:
-      - arc-gw-webstore:/en-GB/Warhammer-40000-Derelict-Factorum-2018
+    evidence: [arc-gw-webstore:/en-GB/Warhammer-40000-Derelict-Factorum-2018]
   - id: games-workshop/99120199072
     name: Sector Mechanicus Tectonic Fragdrill
-    manufacturer: games-workshop
     productCode: '99120199072'
-    sku: '99120199072'
     ean: '5011921113620'
     eanConfidence: confirmed
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-07-23'
     priceGbp: 35.0
     url: https://web.archive.org/web/20190208020000/https://www.games-workshop.com/en-GB/Sector-Mechanicus-Tectonic-Fragdrill-2019
-    evidence:
-      - arc-gw-webstore:/en-GB/Sector-Mechanicus-Tectonic-Fragdrill-2019
-      - mfr-gw-trade:99120199072
+    evidence: [arc-gw-webstore:/en-GB/Sector-Mechanicus-Tectonic-Fragdrill-2019, mfr-gw-trade:99120199072]
   - id: games-workshop/99120199073
     name: Daemonifuge Ephrael Stern & Kyganil
-    manufacturer: games-workshop
     productCode: '99120199073'
-    sku: '99120199073'
     ean: '5011921135783'
     eanConfidence: confirmed
     supersededBy: games-workshop/99120108065
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: classified
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: classified, category: code}
     status: discontinued
     firstSeen: '2026-07-23'
-    evidence:
-      - mfr-gw-trade:99120199073
+    evidence: [mfr-gw-trade:99120199073]
   - id: games-workshop/99120199075
     name: 'Command Edtn: Battlefield Expansion Set'
-    manufacturer: games-workshop
     productCode: '99120199075'
-    sku: '99120199075'
     ean: '5011921144129'
     eanConfidence: confirmed
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-07-23'
-    evidence:
-      - mfr-gw-trade:99120199075
+    evidence: [mfr-gw-trade:99120199075]
   - id: games-workshop/99120199076
     name: 'Battlezone: Manufactorum – Sanctum Administratus'
-    manufacturer: games-workshop
     productCode: '99120199076'
-    sku: '99120199076'
     ean: '5011921144136'
     eanConfidence: confirmed
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: stated
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
@@ -1146,12 +695,6 @@ products:
     priceCad: 113.05
     url: https://www.warhammer.com/en-GB/shop/Battlezone-Manufactorum-Sanctum-Administratus-2020
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120199076_SanctumAdministratusLead.jpg
-    description: |-
-      The Manufactorum – Sanctum Administratus set provides a piece of immersive, thematic terrain with which to populate your Warhammer 40,000 battlefields. It comprises a tall, three-storey ruin and a smaller piece of ruined wall, making up the remains of an imposing Administratum building.
-
-      This multipart plastic terrain set includes the components to build:
-
-      **- 1x Sanctum Administratus** \(a large building made up of two constituent ruined pieces of terrain\)
     evidence:
       - legacy-catalog:games-workshop/warhammer-40k/terrain/battlezone-manufactorum-sanctum-administratus
       - mfr-gw-algolia:prod4530273-99120199076
@@ -1163,100 +706,58 @@ products:
       - ret-tistaminis:warhammer-b-zone-manufact-sanctum-administratus
   - id: games-workshop/99120199077
     name: 'B/Z Manuf.: Sub-Cloister & Storage Fane'
-    manufacturer: games-workshop
     productCode: '99120199077'
-    sku: '99120199077'
     ean: '5011921144143'
     eanConfidence: confirmed
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: current
     firstSeen: '2026-07-23'
-    evidence:
-      - mfr-gw-trade:99120199077
+    evidence: [mfr-gw-trade:99120199077]
   - id: games-workshop/99120199078
     name: 'Battlezone Manufactorum: Conservators'
-    manufacturer: games-workshop
     productCode: '99120199078'
-    sku: '99120199078'
     ean: '5011921144150'
     eanConfidence: confirmed
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: classified
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: classified, category: code}
     status: discontinued
     firstSeen: '2026-07-13'
     url: https://www.gamenerdz.com/warhammer-40k-battlezone-manufactorum-conservators
-    evidence:
-      - mfr-gw-trade:99120199078
-      - ret-gamenerdz:/warhammer-40k-battlezone-manufactorum-conservators
+    evidence: [mfr-gw-trade:99120199078, ret-gamenerdz:/warhammer-40k-battlezone-manufactorum-conservators]
   - id: games-workshop/99120199079
     name: Battlezone Mechanicus Galvanic Magnavent
-    manufacturer: games-workshop
     productCode: '99120199079'
-    sku: '99120199079'
     ean: '5011921144167'
     eanConfidence: confirmed
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-07-23'
-    evidence:
-      - mfr-gw-trade:99120199079
+    evidence: [mfr-gw-trade:99120199079]
   - id: games-workshop/99120199080
     name: Battlezone Mechanicus Ferratonic Furnace
-    manufacturer: games-workshop
     productCode: '99120199080'
-    sku: '99120199080'
     ean: '5011921144174'
     eanConfidence: confirmed
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: classified
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: classified, category: code}
     status: discontinued
     firstSeen: '2026-07-13'
     url: https://www.gamenerdz.com/warhammer-40k-battlezone-mechanicus-ferratonic-furnace
-    evidence:
-      - mfr-gw-trade:99120199080
-      - ret-gamenerdz:/warhammer-40k-battlezone-mechanicus-ferratonic-furnace
+    evidence: [mfr-gw-trade:99120199080, ret-gamenerdz:/warhammer-40k-battlezone-mechanicus-ferratonic-furnace]
   - id: games-workshop/99120199082
     name: 'Killzone Upgrade: Compound Siege'
-    manufacturer: games-workshop
     productCode: '99120199082'
-    sku: '99120199082'
     ean: '5011921144198'
     eanConfidence: confirmed
-    gameSystems:
-      - kill-team
-    gameSystemsBasis: override
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [kill-team]
     category: terrain
-    categoryBasis: code
-    packaging: single
+    basis: {gameSystems: override, category: code}
     status: current
     availability: out_of_stock
     firstSeen: '2026-07-07'
@@ -1264,17 +765,6 @@ products:
     priceCad: 78.0
     url: https://www.warhammer.com/en-GB/shop/killzone-upgrade-compound-siege-2025
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120199082_KillzoneUpgradeCompoundSiege1.jpg
-    description: |-
-      Fortified bunkers are a common sight in the cities of the Imperium – defensible hardpoints standing long after the surrounding buildings have been brought to ruin. They form a natural strategic asset to small strike forces, often becoming the centre of any conflict.
-
-      This multipart plastic kit builds 14 modular terrain pieces for use in your games of Kill Team. They have been designed to integrate with the terrain in Killzone: Volkus, available separately, and are ideal for adding new strategic and narrative options to your fast-paced tactical games.
-
-      **Contents:**
-      – 2x Large bunkers
-      – 6x Fire steps
-      – 6x Stockade walls
-
-      This kit comprises 32 plastic components. These miniatures require assembly and are supplied unpainted – we recommend using Citadel Plastic Glue and Citadel Colour paints.
     evidence:
       - legacy-catalog:games-workshop/warhammer-40k/kill-team/killzone-upgrade-compound-siege
       - legacy-catalog:games-workshop/warhammer-40k/kill-team/killzone-upgrade-compound-siege-2
@@ -1282,117 +772,68 @@ products:
       - ret-tistaminis:killzone-upgrade-compound-siege-pre-order
   - id: games-workshop/99120199086
     name: 'Killzone: Munitorum Hub'
-    manufacturer: games-workshop
     productCode: '99120199086'
-    sku: '99120199086'
     ean: '5011921146086'
     eanConfidence: confirmed
-    gameSystems:
-      - kill-team
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [kill-team]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-07-23'
-    evidence:
-      - mfr-gw-trade:99120199086
+    evidence: [mfr-gw-trade:99120199086]
   - id: games-workshop/99120199087
     name: 'Killzone: Sector Mechanicus'
-    manufacturer: games-workshop
     productCode: '99120199087'
-    sku: '99120199087'
     ean: '5011921146093'
     eanConfidence: confirmed
-    gameSystems:
-      - kill-team
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [kill-team]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-07-23'
-    evidence:
-      - mfr-gw-trade:99120199087
+    evidence: [mfr-gw-trade:99120199087]
   - id: games-workshop/99120199088
     name: 'Killzone: Sector Fronteris'
-    manufacturer: games-workshop
     productCode: '99120199088'
-    sku: '99120199088'
     ean: '5011921146109'
     eanConfidence: confirmed
-    gameSystems:
-      - kill-team
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [kill-team]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-07-23'
-    evidence:
-      - mfr-gw-trade:99120199088
+    evidence: [mfr-gw-trade:99120199088]
   - id: games-workshop/99120199089
     name: 'Killzone: Chalnath'
-    manufacturer: games-workshop
     productCode: '99120199089'
-    sku: '99120199089'
     ean: '5011921152421'
     eanConfidence: confirmed
-    gameSystems:
-      - kill-team
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [kill-team]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-07-23'
-    evidence:
-      - mfr-gw-trade:99120199089
+    evidence: [mfr-gw-trade:99120199089]
   - id: games-workshop/99120199091
     name: Armies of Vengeance
-    manufacturer: games-workshop
     productCode: '99120199091'
-    sku: '99120199091'
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-23'
     priceGbp: 85.0
     url: https://web.archive.org/web/20191228050000/https://www.games-workshop.com/en-GB/Dark-Vengeance-Boxed-Set-MTO-2019
-    evidence:
-      - arc-gw-webstore:/en-GB/Dark-Vengeance-Boxed-Set-MTO-2019
+    evidence: [arc-gw-webstore:/en-GB/Dark-Vengeance-Boxed-Set-MTO-2019]
   - id: games-workshop/99120199092
     name: 'Battlezone: Manufactorum – Munitorum Armoured Containers'
-    manufacturer: games-workshop
     productCode: '99120199092'
-    sku: '99120199092'
     ean: '5011921155132'
     eanConfidence: confirmed
-    supersedes:
-      - games-workshop/99120199038
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: stated
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    supersedes: [games-workshop/99120199038]
+    gameSystems: [warhammer-40k]
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
@@ -1400,14 +841,6 @@ products:
     priceEur: 53.0
     url: https://www.warhammer.com/en-GB/shop/Battlezone-Manufactorum-Munitorum-Armoured-Containers-2020
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120199092_ArmouredContainersLead.jpg
-    description: |-
-      The perfect purchase for anyone looking to put some variety on to their Warhammer 40,000 gaming table, the Munitorum Armoured Containers set is a versatile, easy to assemble collection of scenery pieces. They can be freely stacked and arranged in any way you please – use them as cover, break lines of sight, and to add chokepoints and strategic interest to your games of Warhammer 40,000!
-
-      **This multipart plastic terrain set includes the components to build:**
-
-      - 3x Munitorum Armoured Containers
-      - 9x Promethium barrels
-      - 12x Supply crates
     evidence:
       - legacy-catalog:games-workshop/warhammer-40k/terrain/battlezone-manufactorum-munitorum-armoured-containers
       - mfr-gw-algolia:prod4530276-99120199092
@@ -1418,124 +851,73 @@ products:
       - ret-radaddel:battlezone-manufactorum-munitorum-armoured-containers
   - id: games-workshop/99120199093
     name: 'Battlezone: Fronteris Nachmund'
-    manufacturer: games-workshop
     productCode: '99120199093'
-    sku: '99120199093'
     ean: '5011921166060'
     eanConfidence: confirmed
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-07-23'
-    evidence:
-      - mfr-gw-trade:99120199093
+    evidence: [mfr-gw-trade:99120199093]
   - id: games-workshop/99120199094
     name: B/Z Fronteris:STC Hab-Bunker & Stockades
-    manufacturer: games-workshop
     productCode: '99120199094'
-    sku: '99120199094'
     ean: '5011921171453'
     eanConfidence: confirmed
     supersededBy: games-workshop/99120199098
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: classified
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: classified, category: code}
     status: discontinued
     firstSeen: '2026-07-13'
     url: https://www.gamenerdz.com/warhammer-40k-battlezone-fronteris-stc-hab-bunker-stockades
-    evidence:
-      - mfr-gw-trade:99120199094
-      - ret-gamenerdz:/warhammer-40k-battlezone-fronteris-stc-hab-bunker-stockades
+    evidence: [mfr-gw-trade:99120199094, ret-gamenerdz:/warhammer-40k-battlezone-fronteris-stc-hab-bunker-stockades]
   - id: games-workshop/99120199095
     name: 'B/Z Fronteris: Vox-Antenna/Auspex Shrine'
-    manufacturer: games-workshop
     productCode: '99120199095'
-    sku: '99120199095'
     ean: '5011921171460'
     eanConfidence: confirmed
     supersededBy: games-workshop/99120199099
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-07-23'
-    evidence:
-      - mfr-gw-trade:99120199095
+    evidence: [mfr-gw-trade:99120199095]
   - id: games-workshop/99120199096
     name: 'Battlezone Fronteris: Landing Pad'
-    manufacturer: games-workshop
     productCode: '99120199096'
-    sku: '99120199096'
     ean: '5011921171477'
     eanConfidence: confirmed
     supersededBy: games-workshop/99120199100
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-07-23'
-    evidence:
-      - mfr-gw-trade:99120199096
+    evidence: [mfr-gw-trade:99120199096]
   - id: games-workshop/99120199097
     name: 'Warhammer 40000: Void War Bases'
-    manufacturer: games-workshop
     productCode: '99120199097'
-    sku: '99120199097'
     ean: '5011921172009'
     eanConfidence: confirmed
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: hobby-auxiliary
-    categoryBasis: code
     role: basing
-    roleBasis: code
+    basis: {gameSystems: code, category: code, role: code}
     status: current
     firstSeen: '2026-07-23'
-    evidence:
-      - mfr-gw-trade:99120199097
+    evidence: [mfr-gw-trade:99120199097]
   - id: games-workshop/99120199098
     name: 'Battlezone: Fronteris – STC Hab-Bunker and Stockades'
-    manufacturer: games-workshop
     productCode: '99120199098'
-    sku: '99120199098'
     ean: '5011921177592'
     eanConfidence: confirmed
-    supersedes:
-      - games-workshop/99120199094
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: stated
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    supersedes: [games-workshop/99120199094]
+    gameSystems: [warhammer-40k]
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
@@ -1544,14 +926,6 @@ products:
     priceCad: 99.45
     url: https://www.warhammer.com/en-GB/shop/battlezone-fronteris-stc-hab-bunker-and-stockades-2022
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120199094_BZFHabBunkerandStockadesLead.jpg
-    description: |-
-      Build an immersive battlefield and wage war on a hotly contested frontier world with terrain pieces representing rugged Imperial structures – such as the STC Hab-bunker and Stockades. These armoured structures are an everyday sight amongst the brutal architecture of an Imperial border world, but become a vital source of cover when war envelops the planet. The STC Hab-bunker is particularly well-suited to sheltering fighters from the hazardous atmospheric conditions common to the frontier.
-
-      Suggested terrain traits and additional Narrative Play abilities for these terrain pieces can be found in War Zone Nachmund: Vigilus Alone, adding further strategic depth to your games.
-
-      This kit is comprised of 38 plastic components, with which you can assemble one STC Hab-bunker, one Stockade with doors, and three Stockades. The modular nature of the kit allows for a variety of other build options – such as a one long Stockade wall integrated into the STC Hab-bunker, or an enclosed Stockade fort.
-
-      These miniatures are supplied unpainted and require assembly – we recommend using Citadel Plastic Glue and Citadel paints.
     evidence:
       - legacy-catalog:games-workshop/warhammer-40k/terrain/battlezone-fronteris-stc-hab-bunker-and-stockades
       - mfr-gw-algolia:prod4890133-99120199098
@@ -1561,22 +935,13 @@ products:
       - ret-tistaminis:battle-zone-fronteris-stc-hab-bunker-stockades-pre-order
   - id: games-workshop/99120199099
     name: 'Battlezone: Fronteris – Vox-Antenna and Auspex Shrine'
-    manufacturer: games-workshop
     productCode: '99120199099'
-    sku: '99120199099'
     ean: '5011921177608'
     eanConfidence: confirmed
-    supersedes:
-      - games-workshop/99120199095
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: stated
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    supersedes: [games-workshop/99120199095]
+    gameSystems: [warhammer-40k]
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
@@ -1584,14 +949,6 @@ products:
     priceEur: 66.0
     url: https://www.warhammer.com/en-GB/shop/battlezone-fronteris-vox-antenna-and-auspex-shrine-2022
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120199095_BZFVoxAntennaandAuspexShrineLead.jpg
-    description: |-
-      Build an immersive battlefield and wage war on a hotly contested frontier world with terrain pieces representing rugged Imperial structures – such as a Vox-Antenna and Auspex Shrine. These robust arrays are a vital source of communication for frontier worlds, and are easily repurposed by the forces that fight over them – whether they bolster their spirits by downloading propaganda from an Auspex Shrine, or coordinate a devastating assault with the help of a Vox-Antenna broadcast.
-
-      Suggested terrain traits and additional Narrative Play abilities for these terrain pieces can be found in War Zone Nachmund: Vigilus Alone, adding further strategic depth to your games.
-
-      This kit is comprised of 36 plastic components, with which you can assemble one Vox-Antenna and one Auspex Shrine.
-
-      These miniatures are supplied unpainted and require assembly – we recommend using Citadel Plastic Glue and Citadel paints.
     evidence:
       - legacy-catalog:games-workshop/warhammer-40k/terrain/battlezone-fronteris-vox-antenna-and-auspex-shrine
       - mfr-gw-algolia:prod4890134-99120199099
@@ -1601,22 +958,13 @@ products:
       - ret-radaddel:battlezone-fronteris-vox-antenna-and-auspex-shrine
   - id: games-workshop/99120199100
     name: 'Battlezone: Fronteris – Landing Pad'
-    manufacturer: games-workshop
     productCode: '99120199100'
-    sku: '99120199100'
     ean: '5011921177615'
     eanConfidence: confirmed
-    supersedes:
-      - games-workshop/99120199096
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: stated
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    supersedes: [games-workshop/99120199096]
+    gameSystems: [warhammer-40k]
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
@@ -1624,14 +972,6 @@ products:
     priceEur: 66.0
     url: https://www.warhammer.com/en-GB/shop/battlezone-fronteris-landing-pad-2022
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120199096_BZFronterisLandingPadLead.jpg
-    description: |-
-      Build an immersive battlefield and wage war on a hotly contested frontier world with terrain pieces representing rugged Imperial structures – such as the Landing Pad. An aeronautical access point and cargo hold in times of peace, when border worlds become battlegrounds this large structure acts as a vital logistics hub, allowing beleaguered troops to resupply in the heat of combat.
-
-      Suggested terrain traits and additional Narrative Play abilities for this terrain piece can be found in War Zone Nachmund: Vigilus Alone, adding further strategic depth to your games.
-
-      This kit is comprised of 11 plastic components, with which you can assemble one Landing Pad.
-
-      This miniature is supplied unpainted and requires assembly – we recommend using Citadel Plastic Glue and Citadel paints.
     evidence:
       - legacy-catalog:games-workshop/warhammer-40k/terrain/battlezone-fronteris-landing-pad
       - mfr-gw-algolia:prod4890135-99120199100
@@ -1641,39 +981,23 @@ products:
       - ret-radaddel:battlezone-fronteris-landing-pad
   - id: games-workshop/99120199101
     name: 'Killzone: Moroch'
-    manufacturer: games-workshop
     productCode: '99120199101'
-    sku: '99120199101'
     ean: '5011921178155'
     eanConfidence: confirmed
-    gameSystems:
-      - kill-team
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [kill-team]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-07-23'
-    evidence:
-      - mfr-gw-trade:99120199101
+    evidence: [mfr-gw-trade:99120199101]
   - id: games-workshop/99120199105
     name: Warhammer 40,000 Boarding Actions Terrain Set
-    manufacturer: games-workshop
     productCode: '99120199105'
-    sku: '99120199105'
     ean: '5011921182565'
     eanConfidence: confirmed
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: stated
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: terrain
-    categoryBasis: stated
-    packaging: single
+    basis: {gameSystems: stated, category: stated}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
@@ -1682,27 +1006,6 @@ products:
     priceCad: 238.0
     url: https://www.warhammer.com/en-GB/shop/40k-boarding-actions-terrain-set-2022
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120199105_WH40KBoardingActionsTerrainSet01.jpg
-    description: |-
-      Boarding Actions introduces rules for tightly-fought games of Warhammer 40,000 that recreate oppressive assaults on the claustrophobic confines of voidcraft and space hulks. It's a fresh way to play Warhammer 40,000 using your existing collections.
-
-      This hugely modular Boarding Actions Terrain Set includes everything you need to set up this pulse-pounding game mode, including detailed corridor walls, hatchway doors that can open and close mid-game, and loads of pillars to connect them all, plus two double-sided gaming boards to bring your battlefield to life. The box includes two full sets of Gallowdark terrain, which you can combine and arrange in a huge variety of ways to build a dense and deadly environment.
-
-      **This box includes:**
-      - 2x 704mm by 607mm foldable card gaming boards, printed with a different design on each side
-      - 2x Gallowdark modular terrain sets, comprising a total of:
-      – 8x Short Walls with Hatchway and Pillars \(2 different designs\)
-      – 4x Short Walls with Hatchway
-      – 4x Long Walls with Hatchway and Pillars
-      – 4x Long Walls with Hatchway
-      – 4x Long Walls with Pillars
-      – 4x Long Walls
-      – 4x Short Walls
-      – 32x Pillars
-      – 4x Wall Ends
-
-      These miniatures are supplied unpainted and require assembly – we recommend using Citadel Plastic Glue and Citadel Colour paints.
-
-      Rules for playing Boarding Action games of Warhammer 40,000 are found in the Boarding Actions supplement.
     evidence:
       - arc-wargameportal:/products/boarding-actions-terrain-set
       - legacy-catalog:games-workshop/warhammer-40k/ways-to-play/warhammer-40-000-boarding-actions-terrain-set
@@ -1715,58 +1018,34 @@ products:
       - ret-tistaminis:warhammer-40k-boarding-actions-terrain-set
   - id: games-workshop/99120199110
     name: 'Killzone: Bheta-Decima'
-    manufacturer: games-workshop
     productCode: '99120199110'
-    sku: '99120199110'
     ean: '5011921215188'
     eanConfidence: confirmed
-    gameSystems:
-      - kill-team
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [kill-team]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-07-23'
-    evidence:
-      - mfr-gw-trade:99120199110
+    evidence: [mfr-gw-trade:99120199110]
   - id: games-workshop/99120199121
     name: Kill Team Upgrade Equipment Pack
-    manufacturer: games-workshop
     productCode: '99120199121'
-    sku: '99120199121'
     ean: '5011921227266'
     eanConfidence: confirmed
-    gameSystems:
-      - kill-team
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [kill-team]
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-07-23'
-    evidence:
-      - mfr-gw-trade:99120199121
+    evidence: [mfr-gw-trade:99120199121]
   - id: games-workshop/99120199129
     name: 'Killzone: Volkus'
-    manufacturer: games-workshop
     productCode: '99120199129'
-    sku: '99120199129'
     ean: '5011921229444'
     eanConfidence: confirmed
-    gameSystems:
-      - kill-team
-    gameSystemsBasis: override
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [kill-team]
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: override, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
@@ -1774,19 +1053,6 @@ products:
     priceEur: 115.0
     url: https://www.warhammer.com/en-GB/shop/killzone-volkus-2024
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120199129_KTKZVolkus1.jpg
-    description: |-
-      Volkus is a large and mineral-rich world, home to sprawling hive cities, mining and logging complexes, and vast manufacturing facilities that produce vital materials required across the Imperium. Now, teams of elite operatives clash in the rubble-strewn hive streets, and Imperial forces attempt to secure crucial objectives from alien invaders.
-
-      This set includes a game board and a multipart plastic kit that builds 14 terrain pieces to create Killzone: Volkus – an urban battlefield to enhance games of Kill Team. Featuring ruined buildings and structures of various sizes alongside strongholds for cover, and themed rubble scatter terrain, the kit recreates the ruined, multi-leveled industrial complexes of Volkus, and supports vertical play.
-
-      **This kit contains:**
-      – 1x 30" by 22" double-sided game board
-      – 2x Buildings
-      – 8x Scatter terrain pieces
-      – 2x Large ruins
-      – 2x Small ruins
-
-      This kit contains 35 plastic components. The terrain pieces are supplied unassembled and unpainted. We recommend using Citadel Plastic Glue and Citadel Colour paints.
     evidence:
       - legacy-catalog:games-workshop/warhammer-40k/kill-team/killzone-volkus
       - legacy-catalog:games-workshop/warhammer-40k/kill-team/killzone-volkus-2
@@ -1798,43 +1064,18 @@ products:
       - ret-radaddel:kill-team-killzone-volkus
   - id: games-workshop/99120199130
     name: 'Killzone: Gallowdark'
-    manufacturer: games-workshop
     productCode: '99120199130'
-    sku: '99120199130'
     ean: '5011921229789'
     eanConfidence: confirmed
-    gameSystems:
-      - kill-team
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [kill-team]
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: code, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 82.5
     url: https://www.warhammer.com/en-GB/shop/killzone-gallowdark-2024
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120199130_KTGallowdark01.jpg
-    description: |-
-      The *Gallowdark* is a derelict space hulk – a conglomeration of ships pressed together over many centuries, filled with buckled corridors, bulkheads, and jagged metal. Filled with technology, relics, or the mysteries of the past, small teams of warriors will often cross paths with enemy operatives in the twisted corridors.
-
-      This set includes a game board, and a multipart plastic kit that builds 34 pieces of terrain to create Killzone: Gallowdark to enhance your games of Kill Team. This Killzone features a claustrophobic twist of corridors and small rooms that restrict lines of sight, encouraging close, tense games. Each side of the game board features different art – combined with modular corridors and pillars, so you'll never have to fight on the same table twice.
-
-      **This kit contains:**
-      - 1x 606mm x 703mm double-sided game board
-      - 16x Pillars
-      - 4x Wall Ends
-      - 4x Short Walls with Hatchway and Pillars
-      - 2x Short Walls
-      - 2x Short Walls with Hatchway
-      - 2x Long Walls with Pillars
-      - 2x Long Walls with Hatchway
-      - 2x Long Walls
-
-      This kit contains 108 plastic components. These miniatures are supplied unassembled and unpainted – we recommend using Citadel Plastic Glue and Citadel Colour paints.
     evidence:
       - legacy-catalog:games-workshop/other-games/kill-team/killzone-gallowdark
       - mfr-gw-algolia:P-189766-99120199130
@@ -1842,21 +1083,13 @@ products:
       - ret-goblingaming:killzone-gallowdark
   - id: games-workshop/99120199131
     name: Battlefield Trophies
-    manufacturer: games-workshop
     productCode: '99120199131'
-    sku: '99120199131'
     ean: '5011921248209'
     eanConfidence: confirmed
     supersededBy: games-workshop/99120199154
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: stated
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: terrain
-    categoryBasis: stated
-    packaging: single
+    basis: {gameSystems: stated, category: stated}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
@@ -1864,46 +1097,6 @@ products:
     priceEur: 27.6
     url: https://www.warhammer.com/en-GB/shop/warhammer-40000-battlefield-trophies-2025
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120199131_WH40KBattlefieldTrophies1.jpg
-    description: |-
-      **“Only in Death Does Duty End”**
-
-      The claiming of war trophies by victorious forces has been commonplace for millennia. While in centuries past, these souvenirs may have taken the form of flags, art, weapons, or other trinkets, in the grim darkness of the 41st Millennium, the spoils of war are much more macabre.
-
-      Customise your miniatures with the contents of this morbid kit, featuring a huge variety of components that can be added to bases or used as narrative elements. This collection includes skulls – human, alien, and other – as well as severed heads, some still wearing the helmets of their previous owner. Also included are other grim tokens such as parts of servo skulls, and an – almost – complete fallen Space Marine.
-
-      **Contains 288 plastic components:**
-      – 1x crushed Space Marine base topper
-      – 1x Adeptus Custodes helmeted head
-      – 2x Death Guard helmeted heads
-      – 2x Chaos Terminator helmeted heads
-      – 2x Vespid Stingwing heads
-      – 2x bird skulls
-      – 3x Terminator helmets
-      – 3x Thousand Sons helmeted heads
-      – 3x World Eaters helmeted heads
-      – 3x Ur-ghul skulls
-      – 4x large creature skulls
-      – 4x horned animal skulls
-      – 4x Ork jaws
-      – 5x Genestealer Cult mutated skulls
-      – 5x Ork Gretchin skulls
-      – 5x Adeptus Arbites helmeted heads
-      – 5x Kroot heads
-      – 6x T'au Fire Warrior helmeted heads
-      – 6x Aeldari helmeted heads
-      – 6x Chaos Space Marine helmeted heads
-      – 8x Adepta Sororitas helmeted heads
-      – 10x Tyranid heads
-      – 12x Space Marine helmeted heads
-      – 12x T'au Empire skulls
-      – 15x Ork skulls
-      – 16x Servo Skull components
-      – 23x Astra Militarum helmeted heads
-      – 25x mutated human skulls
-      – 40x human skulls
-      – 55x damaged human skulls
-
-      The plastic components in this kit are designed to be used alongside other Warhammer 40,000 kits, available separately. They require assembly and are unpainted – we recommend using Citadel Plastic Glue and Citadel Colour paints.
     evidence:
       - arc-wargameportal:/products/battlefield-trophies
       - legacy-catalog:games-workshop/warhammer-40k/terrain/battlefield-trophies
@@ -1915,20 +1108,12 @@ products:
       - ret-radaddel:warhammer-40-000-schlachtfeldtrophaen-deutsch
   - id: games-workshop/99120199132
     name: 'Killzone: Bheta-Decima'
-    manufacturer: games-workshop
     productCode: '99120199132'
-    sku: '99120199132'
     ean: '5011921230136'
     eanConfidence: confirmed
-    gameSystems:
-      - kill-team
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [kill-team]
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: code, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
@@ -1936,19 +1121,6 @@ products:
     priceCad: 152.0
     url: https://www.warhammer.com/en-GB/shop/killzone-bheta-decima-2024
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120199132_KTKillzoneBhetaDecima01.jpg
-    description: |-
-      The toxic seas of Bheta-Decima are deadly, but they contain the remains of a vital facility containing relics and technology that could turn the tide of war. Teams of elite operatives clash over the exposed gantries, contending with the hungry depths as much as the enemy.
-
-      This set includes a game board, and a multipart plastic kit that builds nine pieces of terrain to create Killzone: Beta-Decima to enhance your games of Kill Team. Featuring highly restricted movement, multiple vertical planes, and open lines of sight, this brutal Killzone will test you in ways no other will. Each side of the game board gives you a different basic setup – combined with the modular Sector Mechanicus terrain, you'll never have to fight on the same table twice.
-
-      **This kit contains:**
-      - 1x 30" by 22" double-sided game board
-      - 1x Ferratonic Furnace
-      - 2x Large Gantries
-      - 2x Small Gantries
-      - 4x Medium Gantries
-
-      This kit contains 76 plastic components. These miniatures are supplied unassembled and unpainted – we recommend using Citadel Plastic Glue and Citadel Colour paints.
     evidence:
       - legacy-catalog:games-workshop/other-games/kill-team/killzone-bheta-decima
       - mfr-gw-algolia:P-189767-99120199132
@@ -1957,21 +1129,13 @@ products:
       - ret-tistaminis:killzone-bheta-decima
   - id: games-workshop/99120199133
     name: 'Warhammer 40000: Void War Bases'
-    manufacturer: games-workshop
     productCode: '99120199133'
-    sku: '99120199133'
     ean: '5011921232949'
     eanConfidence: confirmed
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: mapped
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: hobby-auxiliary
-    categoryBasis: mapped
     role: basing
-    roleBasis: mapped
+    basis: {gameSystems: mapped, category: mapped, role: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-13'
@@ -1986,20 +1150,12 @@ products:
       - ret-tistaminis:warhammer-40000-void-war-bases
   - id: games-workshop/99120199136
     name: 'Killzone: Tomb World'
-    manufacturer: games-workshop
     productCode: '99120199136'
-    sku: '99120199136'
     ean: '5011921248766'
     eanConfidence: confirmed
-    gameSystems:
-      - kill-team
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [kill-team]
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: code, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
@@ -2008,30 +1164,6 @@ products:
     priceCad: 174.25
     url: https://www.warhammer.com/en-GB/shop/killzone-tomb-world-2025
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120199136_KTKillZoneNecronTombWorld01.jpg
-    description: |-
-      The Tomb Worlds of the Necrons are eternal mausoleums composed of strange xenos machinery. Within their labyrinthine corridors, you'll find teleport pads, deactivated Necron warriors, and a great many sarcophagi containing dormant Necrons and their constructs.
-
-      This multipart plastic kit builds 25 modular terrain pieces for use in your games of Kill Team. They have been designed to accommodate a dizzying variety of configurations. Together, they represent the twisting corridors of a Necron Tomb World – ideal for playing close-quarters games of Kill Team. You'll also find a double-sided game board measuring 606mm by 703mm, the standard size for a game of Kill Team.
-
-      **Contents:**
-      – 1x Double-sided Tomb World game board
-      – 2x Short walls with hatchway and pillars
-      – 2x Long walls with hatchway and pillars
-      – 2x Long walls with hatchway
-      – 2x Long walls with breach point
-      – 2x Short walls with breach point
-      – 2x Short walls
-      – 2x Short walls with pillars
-      – 2x Long walls with pillars
-      – 16x Pillars
-      – 2x Wall ends
-      – 1x Sarcophagus
-      – 2x Teleport pads
-      – 4x Debris pieces
-
-      This kit comprises 74 plastic components. These terrain pieces require assembly and are supplied unpainted – we recommend using Citadel Plastic Glue and Citadel Colour paints.
-
-      Rules for using this Killzone in your games of Kill Team can be downloaded for free from the Warhammer Community website.
     evidence:
       - legacy-catalog:games-workshop/other-games/kill-team/killzone-tomb-world
       - mfr-gw-algolia:P-232091-99120199136
@@ -2043,19 +1175,12 @@ products:
       - ret-tistaminis:killzone-tomb-world-pre-order
   - id: games-workshop/99120199137
     name: Ambull
-    manufacturer: games-workshop
     productCode: '99120199137'
-    sku: '99120199137'
     ean: '5011921252947'
     eanConfidence: confirmed
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: miniatures
-    categoryBasis: mapped
+    basis: {gameSystems: code, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-13'
@@ -2073,19 +1198,12 @@ products:
       - ret-tistaminis:kill-team-ambull
   - id: games-workshop/99120199138
     name: The Archivist
-    manufacturer: games-workshop
     productCode: '99120199138'
-    sku: '99120199138'
     ean: '5011921252954'
     eanConfidence: confirmed
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: miniatures
-    categoryBasis: mapped
+    basis: {gameSystems: code, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-13'
@@ -2103,20 +1221,12 @@ products:
       - ret-tistaminis:kill-team-the-archivist
   - id: games-workshop/99120199144
     name: 'Battlezone: Manufactorum – Sub-Cloister and Storage Fane'
-    manufacturer: games-workshop
     productCode: '99120199144'
-    sku: '99120199144'
     ean: '5011921263462'
     eanConfidence: confirmed
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: stated
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
@@ -2124,16 +1234,6 @@ products:
     priceCad: 83.0
     url: https://www.warhammer.com/en-GB/shop/battlezone-manufactorum-storage-fane-and-sub-cloister-2025
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120199144_BattlezoneManufactorumStorageFaneandSubCloister1.jpg
-    description: |-
-      The battlefields of the 41st Millennium are filled with the ruins of buildings, hulks of strange machines, and dangerous remnants of toxic structures. The soldiers of this benighted time are thankful for them nonetheless, providing scraps of cover to shield their advance as they duck and dodge between crumbling masonry, ruptured pipes, and rusted gears.
-
-      This multipart plastic kit builds a Sub-Cloister and Storage Fane, a piece of thematic battlefield terrain for your games of Warhammer 40,000. It's fully compatible with the modular Battlezone: Manufactorum range, meaning it will fit right in with the rest of your collection, while adding interest and focus.
-
-      The kit includes thick walls, heavy metal doors, barred windows, and second-floor vantage points on two of the pieces. This kit builds two large corners, and two small corners, perfect for marking out the shape of two small buildings, or one larger footprint.
-
-      This kit comprises 13 plastic components. These push-fit miniatures can be assembled without glue, and are supplied unpainted – we recommend using Citadel Colour paints.
-
-      Terrain rules can be found in the *Warhammer 40,000 Core Book*, which is available separately.
     evidence:
       - legacy-catalog:games-workshop/warhammer-40k/terrain/battlezone-manufactorum-sub-cloister-and-storage-fane
       - mfr-gw-algolia:P-216506-99120199144
@@ -2142,20 +1242,12 @@ products:
       - ret-tistaminis:battlezone-manufactorum-storage-fane-sub-cloister
   - id: games-workshop/99120199145
     name: 'Battlezone: Manufactorum – Thermoexchanger Shrine'
-    manufacturer: games-workshop
     productCode: '99120199145'
-    sku: '99120199145'
     ean: '5011921263479'
     eanConfidence: confirmed
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: stated
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
@@ -2163,16 +1255,6 @@ products:
     priceCad: 53.0
     url: https://www.warhammer.com/en-GB/shop/battlezone-manufactorum-thermoexchanger-shrine-2025
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120199145_BattlezoneManufactorumThermoexchangeShrine1.jpg
-    description: |-
-      The battlefields of the 41st Millennium are filled with the ruins of buildings, hulks of strange machines, and dangerous remnants of toxic structures. The soldiers of this benighted time are thankful for them nonetheless, providing scraps of cover to shield their advance as they duck and dodge between crumbling masonry, ruptured pipes, and rusted gears.
-
-      This multipart plastic kit builds a Thermoexchanger Shrine, a piece of thematic battlefield terrain for your games of Warhammer 40,000. It's fully compatible with the modular Battlezone: Manufactorum range, meaning it will fit right in with the rest of your collection, while adding interest and focus.
-
-      The Thermoexchanger Shrine stands at 135mm tall, and includes interesting details and features that hint to its purpose, such as the manual operating wheel, heavily battle-damaged tank, and pressure gauges.
-
-      This kit comprises 11 plastic components. This miniature requires assembly and is supplied unpainted – we recommend using Citadel Plastic Glue and Citadel Colour paints.
-
-      Terrain rules can be found in the *Warhammer 40,000 Core Book*, which is available separately.
     evidence:
       - legacy-catalog:games-workshop/warhammer-40k/terrain/battlezone-manufactorum-thermoexchanger-shrine
       - mfr-gw-algolia:P-216507-99120199145
@@ -2181,20 +1263,12 @@ products:
       - ret-tistaminis:battlezone-manufactorum-thermoexchanger-shrine
   - id: games-workshop/99120199146
     name: 'Battlezone: Manufactorum – Autochoral Transmitter'
-    manufacturer: games-workshop
     productCode: '99120199146'
-    sku: '99120199146'
     ean: '5011921263486'
     eanConfidence: confirmed
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: stated
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
@@ -2202,16 +1276,6 @@ products:
     priceCad: 53.0
     url: https://www.warhammer.com/en-GB/shop/battlezone-manufactorum-autochoral-transmitter-2025
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120199146_BattlezoneManufactorumAutochoralTransmitter1.jpg
-    description: |-
-      The battlefields of the 41st Millennium are filled with the ruins of buildings, hulks of strange machines, and dangerous remnants of toxic structures. The soldiers of this benighted time are thankful for them nonetheless, providing scraps of cover to shield their advance as they duck and dodge between crumbling masonry, ruptured pipes, and rusted gears.
-
-      This multipart plastic kit builds an Autochoral Transmitter, a piece of thematic battlefield terrain for your games of Warhammer 40,000. It's fully compatible with the modular Battlezone: Manufactorum range, meaning it will fit right in with the rest of your collection, while adding interest and focus.
-
-      The Autochoral Transmitter stands at 165mm tall, and includes interesting details and features that hint at its purpose, such as the tech-priest like statue, bank of power cells, loads of skulls, and internal wires and contacts behind the decorative elements.
-
-      This kit comprises 7 plastic components. This miniature requires assembly and is supplied unpainted – we recommend using Citadel Plastic Glue and Citadel Colour paints.
-
-      Terrain rules can be found in the *Warhammer 40,000 Core Book*, which is available separately.
     evidence:
       - legacy-catalog:games-workshop/warhammer-40k/terrain/battlezone-manufactorum-autochoral-transmitter
       - mfr-gw-algolia:P-216509-99120199146
@@ -2220,72 +1284,30 @@ products:
       - ret-tistaminis:battlezone-manufactorum-autochoral-transmitter
   - id: games-workshop/99120199151
     name: 'Boarding Actions Terrain Set: Tomb World'
-    manufacturer: games-workshop
     productCode: '99120199151'
-    sku: '99120199151'
     ean: '5011921265442'
     eanConfidence: confirmed
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: stated
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: terrain
-    categoryBasis: stated
-    packaging: single
+    basis: {gameSystems: stated, category: stated}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 155.0
     url: https://www.warhammer.com/en-GB/shop/boarding-actions-terrain-set-tomb-world-2026
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120199151_BoardingActionsTerrainSetTombWorld01.jpg
-    description: |-
-      The tomb worlds of the Necrons hide sprawling underground complexes filled with labyrinthian corridors, slumbering xenos, and bizarre technology. Only the bravest warriors attempt to breach them, and rarely do they return unscathed.
-
-      This multipart plastic kit builds 50 modular Necron-themed terrain pieces for use in your games of Warhammer 40,000. They have been designed to accommodate a dizzying variety of configurations. Together, they represent the twisting corridors of a Necron tomb world – ideal for playing close-quarters Boarding Actions games.
-
-      **Contents:**
-      – 4x Short walls with hatchway and pillars
-      – 4x Long walls with hatchway and pillars
-      – 4x Long walls with hatchway
-      – 4x Long walls with breach point
-      – 4x Short walls with breach point
-      – 4x Short walls
-      – 4x Short walls with pillars
-      – 4x Long walls with pillars
-      – 32x Pillars
-      – 4x Wall ends
-      – 2x Sarcophagi
-      – 4x Translocator daises
-      – 8x Debris pieces
-      – 2x Double-sided Tomb World game boards, each measuring 606mm by 703mm
-
-      This kit comprises 148 plastic components. These miniatures require assembly and are supplied unpainted – we recommend using Citadel Plastic Glue and Citadel Colour paints.
-
-      You'll need a copy of *Warhammer 40,000: Boarding Actions* or *500 Worlds: Titus – The Battle for Unity Begins*, both available separately, to make full use of this terrain set.
-
-      This terrain set is only available while stocks last.
     evidence:
       - legacy-catalog:games-workshop/warhammer-40k/ways-to-play/boarding-actions-terrain-set-tomb-world
       - mfr-gw-trade:99120199151
       - ret-goblingaming:boarding-actions-terrain-set-tomb-world
   - id: games-workshop/99120199152
     name: 'Kill Team: Equipment Pack'
-    manufacturer: games-workshop
     productCode: '99120199152'
-    sku: '99120199152'
     ean: '5011921265459'
     eanConfidence: confirmed
-    gameSystems:
-      - kill-team
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [kill-team]
     category: game-accessory
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: code, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
@@ -2294,30 +1316,6 @@ products:
     priceCad: 49.3
     url: https://www.warhammer.com/en-GB/shop/kill-team-upgrade-equipment-pack-2024
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120199121_KTUpgradeEquipmentPack01.jpg
-    description: |-
-      In the swirl of combat between elite operatives, any advantage makes the difference between glorious success and ignominious failure. A perfectly-timed pop of concealing smoke, a piece of heavy cover that deflects an enemy barrage, or a handy ladder that allows you to get the drop on a well-dug-in sniper – a savvy kill team will adapt to changing battlefield conditions to seize the initiative.
-
-      This multipart plastic kit builds a crucial set of accessories to enhance your games with universal equipment available to every kill team. From advanced comms and razor wire, to caches of ammo, barricades, grenades, and even ladders, these tools can give a vital edge over your foes. Every piece of equipment you give to your operatives gives you new tactical options to exploit for a surprising advantage.
-
-      **This kit contains 30 accessories including:**
-      - 2x Ladders
-      - 2x Collapsed Ladders
-      - 2x Light Barricades
-      - 2x Heavy Barricades
-      - 2x Razor Wires
-      - 2x Smoke Grenades
-      - 2x Smoke Grenades –activated
-      - 2x Portable Barricades
-      - 2x Mines
-      - 2x Comms Devices
-      - 2x Ammo Caches
-      - 2x Krak Grenades
-      - 2x Stun Grenades
-      - 2x Frag Grenades
-      - 1x 6" Range Marker
-      - 1x 3" Range Marker
-
-      This set comprises 30 plastic components and is supplied unpainted – we recommend using Citadel Colour paints.
     evidence:
       - legacy-catalog:games-workshop/other-games/kill-team/kill-team-equipment-pack
       - mfr-gw-algolia:P-189764-99120199152
@@ -2329,21 +1327,13 @@ products:
       - ret-tistaminis:kill-team-upgrade-equipment-pack
   - id: games-workshop/99120199154
     name: Battlefield Trophies
-    manufacturer: games-workshop
     productCode: '99120199154'
-    sku: '99120199154'
     ean: '5011921269723'
     eanConfidence: confirmed
-    supersedes:
-      - games-workshop/99120199131
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: stated
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    supersedes: [games-workshop/99120199131]
+    gameSystems: [warhammer-40k]
     category: terrain
-    categoryBasis: mapped
+    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-13'
@@ -2357,43 +1347,27 @@ products:
       - ret-tistaminis:warhammer-40000-battlefield-trophies-pre-order
   - id: games-workshop/99120199155
     name: 'Battlefield Armageddon: Manufactorum Ruins'
-    manufacturer: games-workshop
     productCode: '99120199155'
-    sku: '99120199155'
     ean: '5011921272594'
     eanConfidence: provisional
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: stated
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: terrain
-    categoryBasis: mapped
+    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: out_of_stock
     firstSeen: '2026-08-22'
     priceGbp: 63.0
     url: https://www.warhammer.com/en-GB/shop/battlefield-armageddon-manufactorum-ruins-2026
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120199155_ManufactorumRuins1.jpg
-    evidence:
-      - mfr-gw-algolia:P-255563-99120199155
-      - ret-goblingaming:battlefield-armageddon-manufactorum-ruins
+    evidence: [mfr-gw-algolia:P-255563-99120199155, ret-goblingaming:battlefield-armageddon-manufactorum-ruins]
   - id: games-workshop/99120199156
     name: 'Battlefield Armageddon: Galvanic Network'
-    manufacturer: games-workshop
     productCode: '99120199156'
-    sku: '99120199156'
     ean: '5011921272600'
     eanConfidence: confirmed
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: stated
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: terrain
-    categoryBasis: mapped
+    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-08-22'
@@ -2407,19 +1381,12 @@ products:
       - ret-tistaminis:battlefield-armageddon-galvanic-network
   - id: games-workshop/99120199157
     name: 'Battlefield Armageddon: Capacitor Cluster'
-    manufacturer: games-workshop
     productCode: '99120199157'
-    sku: '99120199157'
     ean: '5011921272617'
     eanConfidence: confirmed
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: stated
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: terrain
-    categoryBasis: mapped
+    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-08-22'
@@ -2433,19 +1400,12 @@ products:
       - ret-tistaminis:battlefield-armageddon-capacitor-cluster
   - id: games-workshop/99120199167
     name: 'Battlefields: Armageddon – Pre Painted'
-    manufacturer: games-workshop
     productCode: '99120199167'
-    sku: '99120199167'
     ean: '5011921274116'
     eanConfidence: confirmed
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: stated
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: terrain
-    categoryBasis: mapped
+    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: out_of_stock
     firstSeen: '2026-10-18'
@@ -2462,19 +1422,12 @@ products:
       - ret-tistaminis:warhammer-40k-battlefields-armageddon-pre-order
   - id: games-workshop/99120199169
     name: Combat Patrol Terrain Set Battlezone
-    manufacturer: games-workshop
     productCode: '99120199169'
-    sku: '99120199169'
     ean: '5011921274604'
     eanConfidence: confirmed
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: stated
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: terrain
-    categoryBasis: mapped
+    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-08-21'

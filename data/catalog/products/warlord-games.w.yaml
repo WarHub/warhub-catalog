@@ -2,18 +2,11 @@ manufacturer: warlord-games
 products:
   - id: warlord-games/WATERLOO-BRITISHBUNDLE01-NEW
     name: 'Black Powder Epic Battles: Waterloo British Starter Bundle'
-    manufacturer: warlord-games
     productCode: WATERLOO-BRITISHBUNDLE01-NEW
-    sku: WATERLOO-BRITISHBUNDLE01-NEW
-    gameSystems:
-      - epic-black-powder
+    gameSystems: [epic-black-powder]
     faction: british
-    gameSystemsBasis: code
-    settings:
-      - horse-and-musket
-    settingsBasis: derived
     category: miniatures
-    categoryBasis: mapped
+    basis: {gameSystems: code, category: mapped}
     packaging: box
     status: current
     availability: in_stock
@@ -21,36 +14,16 @@ products:
     priceGbp: 183.0
     url: https://store.warlordgames.com/products/black-powder-epic-battles-waterloo-british-starter-bundle
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/WATERLOO-BRITISHBUNDLE01.jpg?v=1643644210
-    description: |-
-      Sunday, 18 June 1815; on an unassuming rain-soaked field in Belgium; two great generals of the age finally met in battle. The climactic clash of the Hundred Days campaign wrought the end of around twenty years of continuous warfare on the continent, and with it an end to the reign of Napoleon. The Battle of Waterloo, arguably the most famous battle in all military history, provides more than a fitting subject for our second foray into the 'Epic' scale of wargaming. Black Powder Epic Battles: Waterloo is here.
-
-      This bundle contains one of each of the British releases for the game, ensuring you’ll have plenty of troops to attain victory on the field of Waterloo.
-
-      **Bundle Contains:**
-
-      - Black Powder Epic Battles: Waterloo - British Starter Set
-      - Black Powder Epic Battles: Waterloo - British Infantry Brigade
-      - Black Powder Epic Battles: Waterloo - British Light Cavalry Brigade
-      - Black Powder Epic Battles: Waterloo - British Heavy Cavalry Brigade
-
-      *Models supplied unassembled and unpainted*
     evidence:
       - legacy-catalog:warlord-games/bolt-action/british/black-powder-epic-battles-waterloo-british-starter-bundle
       - mfr-warlord-store:black-powder-epic-battles-waterloo-british-starter-bundle
   - id: warlord-games/WATERLOO-FRENCHBUNDLE01-NEW
     name: 'Black Powder Epic Battles: Waterloo French Starter Bundle'
-    manufacturer: warlord-games
     productCode: WATERLOO-FRENCHBUNDLE01-NEW
-    sku: WATERLOO-FRENCHBUNDLE01-NEW
-    gameSystems:
-      - epic-black-powder
+    gameSystems: [epic-black-powder]
     faction: french
-    gameSystemsBasis: code
-    settings:
-      - horse-and-musket
-    settingsBasis: derived
     category: miniatures
-    categoryBasis: mapped
+    basis: {gameSystems: code, category: mapped}
     packaging: box
     status: current
     availability: in_stock
@@ -58,85 +31,40 @@ products:
     priceGbp: 183.0
     url: https://store.warlordgames.com/products/black-powder-epic-battles-waterloo-french-starter-bundle
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/WATERLOO-FRENCHBUNDLE01.jpg?v=1643647654
-    description: |-
-      Sunday, 18 June 1815; on an unassuming rain-soaked field in Belgium; two great generals of the age finally met in battle. The climactic clash of the Hundred Days campaign wrought the end of around twenty years of continuous warfare on the continent, and with it an end to the reign of Napoleon. The Battle of Waterloo, arguably the most famous battle in all military history, provides more than a fitting subject for our second foray into the 'Epic' scale of wargaming. Black Powder Epic Battles: Waterloo is here.
-
-      This bundle contains one of each of the French releases for the game, ensuring you’ll have plenty of troops with which to try and circumvent history on the tabletop and strive for victory for Napoleon.
-
-      **Bundle Contains:**
-
-      - Black Powder Epic Battles: Waterloo - French Starter Set
-      - Black Powder Epic Battles: Waterloo - French Infantry Brigade
-      - Black Powder Epic Battles: Waterloo - French Light Cavalry Brigade
-      - Black Powder Epic Battles: Waterloo - French Heavy Cavalry Brigade
-
-      *Models supplied unassembled and unpainted*
     evidence:
       - legacy-catalog:warlord-games/bolt-action/french/black-powder-epic-battles-waterloo-french-starter-bundle
       - mfr-warlord-store:black-powder-epic-battles-waterloo-french-starter-bundle
   - id: warlord-games/WHP-001
     name: European Weapons & Warfare 1618-1648
-    manufacturer: warlord-games
     productCode: WHP-001
-    sku: WHP-001
-    gameSystems:
-      - pike-and-shotte
-    gameSystemsBasis: stated
-    settings:
-      - pike-and-shot
-    settingsBasis: derived
+    gameSystems: [pike-and-shotte]
     category: book
-    categoryBasis: code
-    packaging: single
+    basis: {gameSystems: stated, category: code}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 25.0
     url: https://store.warlordgames.com/products/european-weapons-warfare-1618-1648
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/European-Weapons-and-Warfare-cover.jpg?v=1575566088
-    description: |-
-      Eduard Wagner's classic study of warfare during the Thirty Years' War covers the people, uniforms and lives of soldiers from generals to muleteers. Winged Hussar has faithfully edited this edition with the history enthusiast in mind.
-
-      Softback book, 296 pages.
-    evidence:
-      - legacy-catalog:warlord-games/pike-and-shotte/general/european-weapons-warfare-1618-1648
+    evidence: [legacy-catalog:warlord-games/pike-and-shotte/general/european-weapons-warfare-1618-1648]
   - id: warlord-games/WP3073
     name: 'Warpaints Fanatic: Brigandine Brown'
-    manufacturer: warlord-games
     productCode: WP3073
-    sku: WP3073
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: paint
-    categoryBasis: code
     role: colour
-    roleBasis: code
-    packaging: single
+    basis: {gameSystems: not-applicable, category: code, role: code}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 3.1
     url: https://store.warlordgames.com/products/warpaints-fanatic-brigandine-brown
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/files/WP3073-BrigandineBrown-Acrylics-1copy.jpg?v=1712940251
-    description: |-
-      Designed to deliver unsurpassed coverage while being incredibly easy-to-use, featuring intense pigmentation, and in a Flexible Colour Triad system – Warpaints Fanatic is the new gold standard for miniature paints.
-
-      Warpaints Fanatic is a high-quality acrylic paint for models and miniatures and features an insanely pigment-dense formulation set in a premium resin base with proprietary stabilizers to ensure smooth, effortless application. It is easy enough for a beginner to use, fast enough for a gamer, yet capable enough for the best painters in the world.
-
-      Whether you’re working in rich, dark, bright, vibrant, light, or pale colours - each paint is individually tuned to maximize coverage and for consistent brush feel. This pigment rich paint can be thinned to extreme levels of transparency for advanced techniques, or applied right over a miniature for effortless coverage, helping you Get More Time for Gaming!
-
-      The 18 ml no-spill dropper bottles have our innovative dropper cap system which allows you to dispense the exact amount of paint you need without constantly opening the lid. The ergonomic design also prevents wastage and ensures your paints don't dry out. Ideal for wargamers who demand precision and convenience.
-    evidence:
-      - legacy-catalog:warlord-games/bolt-action/general/warpaints-fanatic-brigandine-brown
+    evidence: [legacy-catalog:warlord-games/bolt-action/general/warpaints-fanatic-brigandine-brown]
   - id: warlord-games/WP8022
     name: Warpaints Complete Wargamers Paint Set (Ltd Ed)
-    manufacturer: warlord-games
     productCode: WP8022
-    sku: WP8022
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: paint-set
-    categoryBasis: override
+    basis: {gameSystems: not-applicable, category: override}
     packaging: set
     status: current
     availability: in_stock
@@ -144,31 +72,12 @@ products:
     priceGbp: 336.0
     url: https://store.warlordgames.com/products/warpaints-complete-wargamers-paint-set-ltd-ed
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/WP8022_1280_1-600x600.png?v=1575566465
-    description: |-
-      The Complete Wargamers Paint Set includes every colour from The Army Painters new fantastic range. As a serious wargamer and painter you will get EVERYTHING in this box you will ever need in order to paint any type of army, no-matter the size of the miniature or genre.
-
-      The Warpaints are creamy and highly pigmented with astonishing blending capabilities, the washes cover perfectly and the metallics are quite possibly the best in the industry.
-
-      There are also 9 Effect Paints for anything from Glistening Blood to Wet Mud, Dry Rust or for example Disgusting Slime!
-
-      This set offers massive saving and even includes 5 of the most popular Wargamer brushes absolutely free!
-
-      Includes:
-
-      - 124 Warpaints; 96 Acrylic Warpaints, 8 Metallic Warpaints, 11 Quickshade Washes and 9 Effects Warpaints,
-      - 5 Wargamer Brushes
-      - 1 The Army Painter Painting Guide
-    evidence:
-      - legacy-catalog:warlord-games/bolt-action/general/warpaints-complete-wargamers-paint-set-ltd-ed
+    evidence: [legacy-catalog:warlord-games/bolt-action/general/warpaints-complete-wargamers-paint-set-ltd-ed]
   - id: warlord-games/WP8054
     name: Speedpaint Starter Set
-    manufacturer: warlord-games
     productCode: WP8054
-    sku: WP8054
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: paint-set
-    categoryBasis: code
+    basis: {gameSystems: not-applicable, category: code}
     packaging: starter
     status: current
     availability: in_stock
@@ -176,36 +85,12 @@ products:
     priceGbp: 35.0
     url: https://store.warlordgames.com/products/speedpaint-starter-set
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/WP8054SpeedpaintStarterSet1.jpg?v=1644502302
-    description: |-
-      The all-in-one Warpaint Speedpaint is truly a one-coat painting solution. In the Speedpaint Starter Set you’ll find all the basic colours you need to begin painting beautiful tabletop-quality miniatures in no time. Simply apply one rich coat of Speedpaint directly over a primed miniature and you are done!
-
-      All of the colours are using tried and true high-quality heavy pigments. Combined with an innovative resin medium solution that flows perfectly over your miniatures creates an unparalleled painting solution to help you get more time for gaming.
-
-      Box Contains:
-
-      - 10x 18 ml Speedpaints
-       - Zealot Yellow
-       - Fire Giant Orange
-       - Blood Red
-       - Hive Dweller Purple
-       - Highlord Blue
-       - Orc Skin
-       - Pallid Bone
-       - Crusader Skin
-       - Hardened Leather
-       - Gravelord Grey
-      - 1x FREE Brush
-    evidence:
-      - legacy-catalog:warlord-games/bolt-action/general/speedpaint-starter-set
+    evidence: [legacy-catalog:warlord-games/bolt-action/general/speedpaint-starter-set]
   - id: warlord-games/WP8070
     name: 'Warpaints Fanatic: Complete Set'
-    manufacturer: warlord-games
     productCode: WP8070
-    sku: WP8070
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: paint-set
-    categoryBasis: code
+    basis: {gameSystems: not-applicable, category: code}
     packaging: box
     status: current
     availability: in_stock
@@ -213,66 +98,30 @@ products:
     priceGbp: 605.0
     url: https://store.warlordgames.com/products/warpaints-fanatic-complete-set
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/files/WP8070WarpaintsFanaticCompleteSet01.jpg?v=1708028872
-    description: |-
-      Get ready to take your miniature painting to the next level!
-
-      You wanted paint that covers easily; with smooth, rich pigmentation; better consistency; with a wide range of vibrant colours – and now, here it is!
-
-      Designed to deliver unsurpassed coverage while being incredibly easy-to-use, featuring intense pigmentation, and in a Flexible Colour Triad system – Warpaints Fanatic is the new gold standard for miniature paints.
-
-      Warpaints Fanatic is a high-quality acrylic paint for models and miniatures and features an insanely pigment-dense formulation set in a premium resin base with proprietary stabilizers to ensure smooth, effortless application. It is easy enough for a beginner to use, fast enough for a gamer, yet capable enough for the best painters in the world.
-
-      Whether you’re working in rich, dark, bright, vibrant, light, or pale colours - each paint is individually tuned to maximize coverage and for consistent brush feel. This pigment rich paint can be thinned to extreme levels of transparency for advanced techniques, or applied right over a miniature for effortless coverage, helping you Get More Time for Gaming!
-
-      The Warpaints Fanatic Complete Paint Set truly lives up to its name. Inside, you will find everything you could ever want and dream of when it comes to miniature painting, no matter the size of the miniature or wargaming system. It is the ultimate collection for even the most fanatic hobbyist.
-
-      The 18 ml no-spill dropper bottles have our innovative dropper cap system which allows you to dispense the exact amount of paint you need without constantly opening the lid. The ergonomic design also prevents wastage and ensures your paints don't dry out. Ideal for wargamers who demand precision and convenience.
-
-      Inside, you will find every paint in the Fanatic range: 162 acrylic colours, 18 Skin Tones, 18 Metallic Paints, 18 Effect paints, and 18 Washes – in total 216 paints.
-
-      Also included in the limited edition Warpaints Fanatic Complete Paint Set is a Painting Guide and 4 brushes – **FREE**.
-    evidence:
-      - legacy-catalog:warlord-games/bolt-action/general/warpaints-fanatic-complete-set
+    evidence: [legacy-catalog:warlord-games/bolt-action/general/warpaints-fanatic-complete-set]
   - id: warlord-games/WW013
     name: Panzernest
-    manufacturer: warlord-games
     productCode: WW013
-    sku: WW013
-    gameSystemsBasis: setting
-    settings:
-      - world-war-two
-    settingsBasis: code
+    settings: [world-war-two]
     category: miniatures
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: setting, settings: code, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 11.0
     url: https://store.warlordgames.com/products/panzernest
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/ww013-panzernest-a.jpg?v=1575565765
-    description: |-
-      These fortified and pre-fabricated machine gun posts were used all over the European Theatre and along the Russian Front especially in and around Germany. Most often they were brought into place by horse and cart and they could be bad news for any Allied or Russian patrols which happened to run across them under camouflage.
-
-      *Models supplied unassembled and unpainted*
-    evidence:
-      - legacy-catalog:warlord-games/bolt-action/general/panzernest
-      - mfr-warlord-store:panzernest
+    evidence: [legacy-catalog:warlord-games/bolt-action/general/panzernest, mfr-warlord-store:panzernest]
   - id: warlord-games/waterloo-la-belle-alliance
     name: Waterloo La Belle Alliance
-    manufacturer: warlord-games
     sku: H003
-    gameSystemsBasis: setting
-    settings:
-      - horse-and-musket
-    settingsBasis: code
+    settings: [horse-and-musket]
     category: terrain
-    categoryBasis: mapped
+    basis: {gameSystems: setting, settings: code, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-13'
     priceCad: 40.0
     url: https://tistaminis.com/products/waterloo-la-belle-alliance
     imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/files/H003-1.webp?v=1760231584
-    evidence:
-      - ret-tistaminis:waterloo-la-belle-alliance
+    evidence: [ret-tistaminis:waterloo-la-belle-alliance]
