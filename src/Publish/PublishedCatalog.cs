@@ -73,7 +73,7 @@ public sealed record PublishedCatalog
         AdditionalCodes = product.AdditionalCodes,
         Name = product.Name,
         GameSystems = [.. product.GameSystems.Select(game => words.Games[game].Label)],
-        Settings = [.. product.Settings.Select(setting => words.Settings[setting])],
+        Settings = [.. words.SettingsOf(product).Select(setting => words.Settings[setting])],
         Faction = product.Faction is null ? null : words.Factions[product.Faction],
         Category = product.Category,
         Role = product.Role,

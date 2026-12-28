@@ -14,13 +14,11 @@ public sealed partial class Membership(Taxonomy taxonomy)
     /// <summary>The word for all games without one of their own places nothing.</summary>
     public bool HasGame(Product product) => product.GameSystems.Any(game => !taxonomy.Games[game].CatchAll);
 
-    public IReadOnlyList<string> SettingsOf(IEnumerable<string> games) => Join.Sorted(games.Select(game => taxonomy.Games[game].Setting).OfType<string>());
-
     public Product Settle(Product product)
     {
         if (HasGame(product))
         {
-            var settings = SettingsOf(product.GameSystems);
+            var settings = taxonomy.SettingsOf(product.GameSystems);
             return product.SettingsBasis == Basis.Override ? product
                 : product with { Settings = settings, SettingsBasis = settings.Count > 0 ? Basis.Derived : Basis.NotApplicable };
         }

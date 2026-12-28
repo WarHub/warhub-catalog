@@ -345,10 +345,10 @@ public class RecordsTests
         Assert.Equal("""
             id: m/1
             name: m/1
-            manufacturer: m
             ean: '07'
             eanConfidence: confirmed
-            categoryBasis: paint-barcode
+            basis:
+              category: paint-barcode
             status: suspected-discontinued
             firstSeen: '2026-01-01'
             priceGbp: 12.0

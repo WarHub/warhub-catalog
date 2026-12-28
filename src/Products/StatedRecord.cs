@@ -17,13 +17,13 @@ internal sealed partial record StatedRecord(Product Product, Remark? BarcodeDoub
         var rows = new Statements(entity.Members);
         var barcodes = BarcodeChoice.Of(entity, code, preferred);
         var (status, isOffEveryShelf) = Lifecycle.Of(entity.Members);
-        var (name, sku) = (NameOf(rows), SkuOf(rows, code));
+        var (name, sku) = (NameOf(rows), code is null ? SkuOf(rows) : null);
         var (category, description, role) = (rows.Hint("category").Text, rows.Hint("description").Text, rows.Hint("role").Text);
         var (games, gamesBasis) = GamesOf(rows, taxonomy);
-        var (contents, contentsFrom) = BoxItems.Of(rows, description, sku, name);
+        var (contents, contentsFrom) = BoxItems.Of(rows, description, code ?? sku, name);
         var product = new Product
         {
-            Id = entity.Id, Name = name, Manufacturer = entity.Members[0].Maker!, ProductCode = code, Sku = sku,
+            Id = entity.Id, Name = name, ProductCode = code, Sku = sku,
             Ean = barcodes.Primary, EanConfidence = barcodes.Confidence, AdditionalEans = barcodes.Others,
             AdditionalCodes = Join.Sorted(entity.Members.Select(row => row.OtherCode).OfType<string>()),
             GameSystems = games, GameSystemsBasis = gamesBasis,
@@ -32,11 +32,11 @@ internal sealed partial record StatedRecord(Product Product, Remark? BarcodeDoub
             Role = role is null ? null : Json.ReadWord<Role>(role), RoleBasis = role is null ? null : Basis.Stated,
             Packaging = rows.Hint("packaging").Text, Quantity = (int?)rows.Hint("quantity").Number,
             VolumeMl = (int?)rows.Hint("volumeMl").Number, WeightG = (int?)rows.Hint("weightG").Number,
-            Status = status, Availability = isOffEveryShelf ? "unknown" : rows.First("availability", row => row.Stated.Availability is { Length: > 0 } stock ? stock : null),
+            Status = status, Availability = isOffEveryShelf ? null : rows.First("availability", row => row.Stated.Availability is { Length: > 0 } and not "unknown" ? row.Stated.Availability : null),
             FirstSeen = entity.Members.Min(row => row.Stated.FirstSeen),
             PriceGbp = Price("priceGbp", row => row.PriceGbp), PriceUsd = Price("priceUsd", row => row.PriceUsd),
             PriceEur = Price("priceEur", row => row.PriceEur), PriceCad = Price("priceCad", row => row.PriceCad),
-            Url = rows.First("url", UrlOf), ImageUrl = rows.First("imageUrl", PictureOf), Description = description,
+            Url = rows.First("url", UrlOf), ImageUrl = rows.First("imageUrl", PictureOf),
             Contents = contents, ContentsFrom = contentsFrom,
             Evidence = Join.Sorted(entity.Members.Select(row => row.Stated.Key)),
         };
@@ -68,20 +68,9 @@ internal sealed partial record StatedRecord(Product Product, Remark? BarcodeDoub
         static string Letters(string name) => string.Concat(name.ToLowerInvariant().Where(char.IsLetterOrDigit));
     }
 
-    /// <summary>
-    /// The number a shop sells it under: one that holds the maker's code before any other, and none that is filed under
-    /// another code. The number of a shop's page is nobody's number for the product, unless it holds the code.
-    /// </summary>
-    private static string? SkuOf(Statements rows, string? code)
-    {
-        var numbers = rows.For("sku").Where(row => code is null || row.FiledCode is null || row.FiledCode == code)
-            .Where(row => row.Stated.Sku is { Length: > 0 } sku && !NoNumber().IsMatch(sku)).ToList();
-        return (numbers.Find(HoldsCode) ?? numbers.Find(row => !row.Source.SkuIsListingId))?.Stated.Sku;
-
-        bool HoldsCode(Listing row) => code is not null && Squashed(row.Stated.Sku!).Contains(Squashed(code), StringComparison.Ordinal);
-
-        static string Squashed(string text) => string.Concat(text.ToUpperInvariant().Where(char.IsAsciiLetterOrDigit));
-    }
+    /// <summary>The number a shop sells it under. That of a shop's page is nobody's number for the product.</summary>
+    private static string? SkuOf(Statements rows) =>
+        rows.For("sku").Where(row => !row.Source.SkuIsListingId).Select(row => row.Stated.Sku).FirstOrDefault(sku => sku is { Length: > 0 } && !NoNumber().IsMatch(sku));
 
     /// <summary>The game that a row states, or else the one that the shelf of a price list stands for.</summary>
     private static (IReadOnlyList<string> Games, Basis? Basis) GamesOf(Statements rows, Taxonomy taxonomy)

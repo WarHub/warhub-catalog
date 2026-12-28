@@ -70,10 +70,10 @@ public sealed class DataFolderTests : IDisposable
     [Fact]
     public void A_product_stands_once_and_in_its_makers_file()
     {
-        Product("m", "m/1");
+        Product("m", "m/1", "me/1");
         Product("m.1", "m/1");
         Write("catalog/products/n.yaml", "manufacturer: x\nproducts: []\n");
-        Assert.Equal(["data/catalog/products/n.yaml: the products are those of 'x', not what the file's name says", "data/catalog/products/m.1.yaml: m/1 stands twice"],
+        Assert.Equal(["data/catalog/products/n.yaml: the products are those of 'x', not what the file's name says", "data/catalog/products/m.yaml: me/1 is no product of 'm'", "data/catalog/products/m.1.yaml: m/1 stands twice"],
             Assert.Throws<DataException>(() => new DataFolder(root).Products).Problems.Select(problem => problem.ToString()).ToList());
     }
 

@@ -10,7 +10,7 @@ internal static class Some
     };
 
     public static Product Product(string id) =>
-        new() { Id = id, Name = id, Manufacturer = id.Split('/')[0], Status = Status.Current, FirstSeen = new(2026, 1, 1), Evidence = ["s:1"] };
+        new() { Id = id, Name = id, Status = Status.Current, FirstSeen = new(2026, 1, 1), Evidence = ["s:1"] };
 
     public static BrandFile Brand(string slug, params Paint[] paints) => new() { Brand = slug, BrandSlug = slug, Source = "s", License = "l", Paints = paints };
 }

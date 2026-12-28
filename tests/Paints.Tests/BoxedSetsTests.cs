@@ -90,7 +90,7 @@ public class BoxedSetsTests
     public void Boxes_of_a_maker_that_no_brand_names_are_told()
     {
         var review = new Review();
-        Assert.Empty(Run([Box("other/1", "{code: '7'}") with { Manufacturer = "other" }], review));
+        Assert.Empty(Run([Box("other/1", "{code: '7'}")], review));
         Assert.Equal("the products of other state contents, and no brand's boxesOf names it", Assert.Single(review.Notices).Message);
     }
 
@@ -105,7 +105,7 @@ public class BoxedSetsTests
 
     private static Product Box(string id, string items) => new()
     {
-        Id = id, Name = "Box of Inks", Manufacturer = "acme-works", Status = Status.Current, FirstSeen = Yesterday, Evidence = [], Contents = Yaml.Parse<IReadOnlyList<BoxItem>>($"[{items}]", "contents"),
+        Id = id, Name = "Box of Inks", Status = Status.Current, FirstSeen = Yesterday, Evidence = [], Contents = Yaml.Parse<IReadOnlyList<BoxItem>>($"[{items}]", "contents"),
     };
 
     private static IReadOnlyDictionary<string, BoxedSet> Run(Product[] boxes, Review? review = null, Paint? other = null) => BoxedSets.Run(

@@ -90,7 +90,7 @@ the site has changed or broken, and nothing of it is stored.
 `products` finds the rows that are one product: those of one maker with the same code or the same barcode.
 Then it chooses each field from the most trusted row that states it: a person, then the maker, then shops,
 then archives. What a product is, and which game and army it is for, comes from the shops' shelves, the
-maker's codes and at last the name. The fields that end in `Basis` say which. Where rows contradict each other
+maker's codes and at last the name. A product's `basis` says which. Where rows contradict each other
 and nothing decides, it guesses nothing and writes the case to `data/review/`.
 
 `paints` starts from the paint archive in `data/paints/brands/` and adds what is new. It never drops a paint.
@@ -126,7 +126,7 @@ Such a trial does everything but push and release: it uploads what it would have
 | `data/catalog/sources/` | the sources: address, reader, pace, schedule |
 | `data/catalog/taxonomy/`, `mappings/` | makers, games, armies and categories, and what the shops call them |
 | `data/catalog/*.yaml` | what people decided about products |
-| `data/catalog/products/` | the products, a file per maker, or several for a big one |
+| `data/catalog/products/` | the products, a file per maker, or several for a big one. What follows from another file is left out: the settings of a product's game are in `taxonomy/`, the shop's text is in the evidence |
 | `data/paints/` | the paint half, with a [README](data/paints/README.md) of its own |
 | `data/review/` | what the commands could not decide, for people to look at |
 | `data/state/` | how the last runs went |

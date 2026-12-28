@@ -59,7 +59,7 @@ internal sealed class Places(Taxonomy taxonomy, Membership membership, ProductOv
         var proposed = Join.Sorted(claim.SelectMany(answer => answer.Clause.Settings));
         if (membership.HasGame(product))
         {
-            var derived = membership.SettingsOf(product.GameSystems);
+            var derived = taxonomy.SettingsOf(product.GameSystems);
             if (derived.Count > 0 && proposed.Except(derived, StringComparer.Ordinal).Any())
                 subject.Report("setting-disagreement", $"the games say {string.Join('+', derived)}; {Why(claim)} says {string.Join('+', proposed)}");
             return product;

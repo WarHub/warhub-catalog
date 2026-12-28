@@ -14,12 +14,12 @@ public class RecordsTests
             [
                 Row("shop:1", "Shop's name", "IW-001") with { PriceGbp = 3, PriceUsd = 4, ImageUrl = "shop.jpg", Url = "https://shop", Availability = "in_stock" },
                 Row("maker:1", "Name", "IW-001", seen: "2020-05-01/2020-12-31") with { PriceGbp = 5, ImageUrl = "", Url = "", Availability = "", Hints = new() { ["category"] = "miniatures", ["volumeMl"] = 17, ["packaging"] = "box" } },
-                Row("store:1", "Name of a page", "IW-001") with { PriceGbp = 2, Url = "https://store", Hints = new() { ["description"] = "Words", ["volumeMl"] = 18, ["quantity"] = 3, ["weightG"] = 12 } },
+                Row("store:1", "Name of a page", "IW-001") with { PriceGbp = 2, Url = "https://store", Hints = new() { ["volumeMl"] = 18, ["quantity"] = 3, ["weightG"] = 12 } },
             ],
         };
         var product = small.Product;
         Assert.Equal(("Name", 5m, 4m, "shop.jpg", "https://shop", "in_stock"), (product.Name, product.PriceGbp, product.PriceUsd, product.ImageUrl, product.Url, product.Availability));
-        Assert.Equal(("miniatures", Basis.Stated, "box", 3, 17, 12, "Words"), (product.Category, product.CategoryBasis, product.Packaging, product.Quantity, product.VolumeMl, product.WeightG, product.Description));
+        Assert.Equal(("miniatures", Basis.Stated, "box", 3, 17, 12), (product.Category, product.CategoryBasis, product.Packaging, product.Quantity, product.VolumeMl, product.WeightG));
         Assert.Equal((new DateOnly(2020, 1, 1), "IW-001"), (product.FirstSeen, product.ProductCode));
         Assert.Equal(["maker:1", "shop:1", "store:1"], product.Evidence);
     }
@@ -58,20 +58,19 @@ public class RecordsTests
     }
 
     [Theory]
-    [InlineData("shop:1", "IW 001", "store:1", "ABC", "IW 001")]
-    [InlineData("shop:1", "ABC", "store:1", "x-iw.001", "x-iw.001")] // the one that holds the code
-    [InlineData("shop:1", "BUNDLE-BUNDLE", "store:1", "ABC", "BUNDLE-BUNDLE")] // more than the word
-    [InlineData("shop:1", "IW-002", "store:1", "ABC", "ABC")] // filed under another product's code
-    [InlineData("shop:1", "ABC", "store:1", "BUNDLE", "ABC")]
+    [InlineData("shop:1", "ABC", "store:1", "DEF", "ABC")]
+    [InlineData("shop:1", "BUNDLE-BUNDLE", "store:1", "DEF", "BUNDLE-BUNDLE")] // more than the word
+    [InlineData("shop:1", "BUNDLE", "store:1", "DEF", "DEF")]
     [InlineData("shop:1", "Bundle", "store:1", "0123abcd-0123-0123-0123-0123456789ab", null)]
     [InlineData("shop:1", "", "pages:1", "12345", null)] // a page's number
-    [InlineData("shop:1", "", "pages:1", "12IW00145", "12IW00145")]
-    public void A_number_is_the_one_the_product_is_sold_under(string key, string sku, string otherKey, string otherSku, string? shown)
+    [InlineData("shop:1", "ABC", "maker:1", "IW-001", null)] // the maker's code is enough
+    public void A_product_without_a_code_has_the_number_it_is_sold_under(string key, string sku, string otherKey, string otherSku, string? shown)
     {
-        var small = new Small { Rows = [Row("person:1", "Knight", ean: Ean(1)), Row(key, "Knight", sku, Ean(1)), Row(otherKey, "Knight", otherSku, Ean(1))], Matches = "reassignCodes: {'person:1': IW-001}" };
+        var small = new Small { Rows = [Row(key, "Knight", sku, Ean(1)), Row(otherKey, "Knight", otherSku, Ean(1))] };
         small.Sources["pages"] = small.Sources["shop"] with { Id = "pages", SkuIsListingId = true };
-        Assert.Equal(("IW-001", shown), (small.Product.ProductCode, small.Product.Sku));
+        Assert.Equal((otherSku == "IW-001" ? otherSku : null, shown), (small.Product.ProductCode, small.Product.Sku));
     }
+
 
     [Theory]
     [InlineData("Not An Item")]
@@ -226,19 +225,19 @@ public class RecordsTests
     [InlineData("shop:discontinued", Status.SuspectedDiscontinued, "in_stock")] // a shop cannot say that for the maker
     [InlineData("maker:discontinued shop", Status.Discontinued, "in_stock")]
     [InlineData("maker:gone shop", Status.SuspectedDiscontinued, "in_stock")] // only the maker has dropped it
-    [InlineData("maker:gone shop:gone", Status.SuspectedDiscontinued, "unknown")]
-    [InlineData("maker:down", Status.SuspectedDiscontinued, "unknown")]
+    [InlineData("maker:gone shop:gone", Status.SuspectedDiscontinued, null)]
+    [InlineData("maker:down", Status.SuspectedDiscontinued, null)]
     [InlineData("maker:archived shop", Status.Discontinued, "in_stock")]
-    [InlineData("shop:archived", Status.SuspectedDiscontinued, "unknown")]
-    [InlineData("shop:archived numbers", Status.SuspectedDiscontinued, "unknown")]
+    [InlineData("shop:archived", Status.SuspectedDiscontinued, null)]
+    [InlineData("shop:archived numbers", Status.SuspectedDiscontinued, null)]
     [InlineData("old:archived", Status.Discontinued, "in_stock")] // an archive of the maker's own shop
     [InlineData("person", Status.Current, "in_stock")]
-    [InlineData("person maker:gone", Status.SuspectedDiscontinued, "unknown")] // no person has it on a shelf
-    [InlineData("numbers maker:gone", Status.SuspectedDiscontinued, "unknown")]
+    [InlineData("person maker:gone", Status.SuspectedDiscontinued, null)] // no person has it on a shelf
+    [InlineData("numbers maker:gone", Status.SuspectedDiscontinued, null)]
     [InlineData("shop:retired", Status.Current, "in_stock")] // only a person's word is that
     [InlineData("person:retired maker", Status.Discontinued, "in_stock")]
     [InlineData("person:discontinued", Status.Discontinued, "in_stock")]
-    public void The_maker_decides_whether_a_product_is_still_made(string rows, Status status, string availability)
+    public void The_maker_decides_whether_a_product_is_still_made(string rows, Status status, string? availability)
     {
         var small = new Small
         {
@@ -260,7 +259,6 @@ public class RecordsTests
     [InlineData("{faction: elves}", "guessed", Basis.Classified, "elves")]
     public void A_game_is_stated_or_mapped_or_guessed(string hints, string game, Basis basis, string? faction)
     {
-        const string Guess = "decidedBy: m, model: m, inputHash: h, date: '2020-01-01'";
         var small = new Small
         {
             Rows =
@@ -269,9 +267,9 @@ public class RecordsTests
                 Row("shop:4", "Rook", "IW-004", hints: "{faction: general}"), Row("store:4", "Rook", "IW-004", hints: "{faction: elves}"),
             ],
             Guesses = $$"""
-                iron/IW-001: {gameSystem: guessed, faction: orcs, {{Guess}}}
-                iron/squire-sold-out: {gameSystem: guessed, faction: general, {{Guess}}}
-                iron/page-sold-out: {gameSystem: guessed, faction: null, {{Guess}}}
+                iron/IW-001: {gameSystem: guessed, faction: orcs}
+                iron/squire-sold-out: {gameSystem: guessed, faction: general}
+                iron/page-sold-out: {gameSystem: guessed, faction: null}
                 """,
         };
         Assert.Equal((game, basis, faction), (small["iron/IW-001"].GameSystems.Single(), small["iron/IW-001"].GameSystemsBasis, small["iron/IW-001"].Faction));
@@ -284,13 +282,12 @@ public class RecordsTests
     [Fact]
     public void A_guess_is_that_of_the_id_first_and_a_shelf_that_of_its_shop()
     {
-        const string Guess = "decidedBy: m, model: m, inputHash: h, date: '2020-01-01'";
         var small = new Small
         {
             Rows = [Row("shop:1", "Cook (Sold Out)"), Row("store:1", "Ox", hints: "{tradeCategory: WAR}")],
             Guesses = $$"""
-                iron/cook: {gameSystem: war, faction: null, {{Guess}}}
-                iron/cook-sold-out: {gameSystem: guessed, faction: null, {{Guess}}}
+                iron/cook: {gameSystem: war, faction: null}
+                iron/cook-sold-out: {gameSystem: guessed, faction: null}
                 """,
         };
         Assert.Equal("war", small["iron/cook"].GameSystems.Single());
@@ -345,7 +342,7 @@ public class RecordsTests
                   iron/IW-002: {additionalEans: [], role: tool}
                   iron/IW-004: {name: Nobody}
                 """,
-            Guesses = "iron/IW-001: {gameSystem: guessed, faction: orcs, decidedBy: m, model: m, inputHash: h, date: '2020-01-01'}", // no guess fills what a person emptied
+            Guesses = "iron/IW-001: {gameSystem: guessed, faction: orcs}", // no guess fills what a person emptied
         };
         Assert.Equal(["iron/IW-001: maker:1 shop:1", "iron/IW-002: shop:2"], small.Groups);
         var knight = small["iron/IW-001"];
