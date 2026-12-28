@@ -1,0 +1,11 @@
+# Fabric Creations, the paints of Plaid Enterprises for cloth. Its shop and its safety data sheet are read by hand:
+# ../lists/fabric-creations.yaml.
+name: Fabric Creations
+maker: plaid
+madeFor: fabric
+# Plaid's bottles have the item number in their barcode, as in folkart.yaml.
+barcodeBlock: '0028995'
+ranges:
+  Soft Fabric Inks: {type: Fabric, volumeMl: 59, container: bottle, finish: Satin}
+  Soft Fabric Inks Glitter: {type: Fabric, volumeMl: 59, container: bottle}
+harvest: {isOnlySource: true}
