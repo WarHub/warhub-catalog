@@ -1,0 +1,27 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+#
+# Liquid inks and mediums of Tsukineko for paper and cloth, from the site of Imagine Crafts, which sells them
+# (data/paints/lists/tsukineko.yaml).
+name: Tsukineko
+maker: tsukineko
+boxesOf: [tsukineko]
+madeFor: craft
+ranges:
+  All-Purpose Ink: {type: Dye, madeFor: fabric, volumeMl: 15, container: bottle}
+  All-Purpose Ink Metallics: {type: Dye, madeFor: fabric, volumeMl: 15, container: bottle, finish: Metallic}
+  Radiant Neon: {type: Dye, volumeMl: 15, container: bottle}
+  Fireworks!: {type: Dye, volumeMl: 15, container: spray, finish: Metallic} # shimmer in every colour
+  irRESISTible: {type: Technical, hasMetallics: true} # raised colour
+  Walnut Ink: {type: Dye, volumeMl: 8, container: spray}
+  GlazOn: {type: Technical, role: varnish, volumeMl: 15, container: bottle}
+  GooseBumps: {type: Technical, role: texture, volumeMl: 59, container: spray}
+  Creative Medium: {type: Technical, role: texture, volumeMl: 59, container: jar}
+  StazOn Studio Glaze: {type: Transparent, container: bottle}
+names:
+- {range: irRESISTible, name: '^(clear|shimmer)$', role: texture}
+- {range: irRESISTible, name: '^(gold|silver|bronze)$', finish: Metallic}
+- {range: GlazOn, name: '^matte$', finish: Matte}
+- {range: GooseBumps, name: '^matte$', finish: Matte}
+- {range: StazOn Studio Glaze, name: '^metallic', finish: Metallic}
+harvest:
+  isOnlySource: true
