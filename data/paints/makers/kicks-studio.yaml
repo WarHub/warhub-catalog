@@ -1,0 +1,14 @@
+# Kicks Studio, the flexible acrylics of Plaid Enterprises for shoes. Its shop and its safety data sheet are read by hand:
+# ../lists/kicks-studio.yaml.
+name: Kicks Studio
+maker: plaid
+madeFor: leather
+# Plaid's bottles have the item number in their barcode, as in folkart.yaml.
+barcodeBlock: '0028995'
+ranges:
+  Flexible Acrylic Paint: {type: Standard, volumeMl: 59, container: bottle, finish: Satin}
+  Finishes: {type: Varnish, role: varnish, volumeMl: 59, container: bottle}
+names:
+- {type: Technical, range: Flexible Acrylic Paint, name: ' Glitter$|^Glow In The Dark$'}
+- {type: Metallic, range: Flexible Acrylic Paint, name: '^Metallic '}
+harvest: {isOnlySource: true}
