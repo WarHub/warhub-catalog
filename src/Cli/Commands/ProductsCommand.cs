@@ -24,7 +24,6 @@ internal static class ProductsCommand
         output.AddRosters(rosters.GetAwaiter().GetResult());
         output.AddProducts(made);
         output.AddCategorizeReport(made);
-        output.AddSetContents(BoxedSets.Run(made.Products, data.Brands, data.PaintMakers, data.SetRefs, made.Review));
         var changed = output.Save();
 
         foreach (var notice in made.Review.Notices) console.WriteLine(notice);

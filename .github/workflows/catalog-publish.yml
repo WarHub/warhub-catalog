@@ -6,13 +6,14 @@ name: Publish Catalog
 on:
   push:
     branches: [main]
-    # What the published files are made from (PublishInputs). A change of anything else changes none of them.
+    # What the published files are made from (ReleaseInputs). A change of anything else changes none of them.
     paths:
       - 'data/catalog/products/**'
-      - 'data/catalog/set-contents/**'
+      - 'data/catalog/set-refs.yaml'
       - 'data/catalog/taxonomy/**'
       - 'data/paints/brands/**'
-      - 'data/paints/equivalences.yaml'
+      - 'data/paints/brand-order.yaml'
+      - 'data/paints/makers/**'
   workflow_dispatch:
     inputs:
       dry-run:

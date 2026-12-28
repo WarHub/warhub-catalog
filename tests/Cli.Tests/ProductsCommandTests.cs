@@ -11,8 +11,8 @@ public sealed class ProductsCommandTests : IDisposable
     [Fact]
     public void All_that_follows_from_the_evidence_is_written_and_a_file_nobody_makes_goes()
     {
-        string[] made = ["catalog/products/iron.yaml", "catalog/set-contents/iron.yaml", "paints/rosters/warhammer-colour.yaml", "review/categorize.yaml", "review/rehomed.yaml", "review/supersession-proposals.yaml"];
-        string[] gone = ["catalog/products/gone.yaml", "catalog/set-contents/gone.yaml", "paints/rosters/gone.yaml"];
+        string[] made = ["catalog/products/iron.yaml", "paints/rosters/warhammer-colour.yaml", "review/categorize.yaml", "review/rehomed.yaml", "review/supersession-proposals.yaml"];
+        string[] gone = ["catalog/products/gone.yaml", "paints/rosters/gone.yaml"];
         foreach (var file in made) repository.Delete(file);
         foreach (var file in gone) repository.Write(file, "{}\n");
         repository.Change("catalog/overrides.yaml", "products: {}", "products: {iron/9: {name: Nobody}}");

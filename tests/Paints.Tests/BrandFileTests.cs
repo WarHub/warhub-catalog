@@ -32,11 +32,4 @@ public class BrandFileTests
         Assert.Equal(["acme/a", "acme/b", "acme/c", "acme/d", "acme/e"], small.Catalog.Brands[0].Paints.Select(paint => paint.Id).ToList());
         Assert.Equal(["n2/12ml", "n3/12ml", "n1/12ml"], small.Catalog.Brands[1].Paints.Select(paint => paint.ReleaseKey).ToList());
     }
-
-    [Fact]
-    public void The_list_of_brands_says_which_have_codes()
-    {
-        var small = new Small { Upstream = ["Red||Base|#FF0000"], New = [Release("n1/12ml", "Red")] };
-        Assert.Equal([new("Acme", "acme", HasProductCodes: false), new ManifestBrand("New", "new", HasProductCodes: true)], PaintBuild.ManifestOf(small.Catalog.Brands).Brands);
-    }
 }

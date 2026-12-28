@@ -117,20 +117,27 @@ public static class Documents
                 catalog.Brands.Select(part => new IndexEntry(part.Brand.Key, part.Brand.Label, part.Paints.Count, BrandFile(part.Brand), Status: part.Brand.Status,
                     RenamedOn: part.Brand.RenamedOn, SucceededBy: part.Brand.SucceededBy, Predecessors: part.Brand.Predecessors))),
             New("barcodes.json", "barcode-index") with { Counts = catalog.Barcodes.Counts, Barcodes = catalog.Barcodes.Holders },
-            New("set-contents.json", "set-contents") with { Counts = catalog.Sets.Counts, Sets = catalog.Sets.Sets },
+            New("set-contents.json", "set-contents") with { Counts = CountsOf(catalog.Sets), Sets = catalog.Sets },
         ];
     }
 
     public static Manifest ManifestOf(PublishedCatalog catalog, IEnumerable<ManifestEntry> files, Provenance provenance) => new(
         SchemaVersion, "manifest", provenance.Version, provenance.GeneratedAt, provenance.GitCommit, OriginOf(provenance, null),
         Counts(("products", catalog.Products.Count), ("paints", catalog.Paints.Count), ("barcodes", catalog.Barcodes.Holders.Count),
-            ("crossCatalogBarcodes", catalog.Barcodes.InBoth), ("sets", catalog.Sets.Sets.Count), ("setMembers", catalog.Sets.Members)),
+            ("crossCatalogBarcodes", catalog.Barcodes.InBoth), ("sets", catalog.Sets.Count), ("setMembers", catalog.Sets.Values.Sum(set => set.Members.Count))),
         [.. files]);
 
     private static Origin OriginOf(Provenance provenance, string? path) => new(
         provenance.Repo,
         provenance.ReleaseTag is { } tag ? new(tag, $"https://github.com/{provenance.Repo}/releases/tag/{tag}") : null,
         provenance.PageBaseUrl is { } page && path is not null ? $"{page}/{path}" : provenance.PageBaseUrl);
+
+    private static Dictionary<string, int> CountsOf(IReadOnlyDictionary<string, PublishedSet> sets)
+    {
+        var (members, unresolved) = (sets.Values.SelectMany(set => set.Members).ToList(), sets.Values.Sum(set => set.Unresolved.Count));
+        return Counts(("sets", sets.Count), ("refs", members.Count + unresolved), ("members", members.Count), ("paints", members.DistinctBy(member => member.PaintId, StringComparer.Ordinal).Count()),
+            ("unresolved", unresolved), ("unresolvedAtPublish", 0)); // None since the sets are made with the release, but the format has it.
+    }
 
     private static int Current(IEnumerable<PublishedProduct> products) => products.Count(product => product.SupersededBy is null);
 

@@ -32,12 +32,10 @@ public static class Integrate
         Stage("products", () =>
         {
             var made = ProductBuild.Run(ProductInputs.Of(data));
-            var boxes = BoxedSets.Run(made.Products, data.Brands, data.PaintMakers, data.SetRefs, made.Review);
             Save(files =>
             {
                 files.AddProducts(made);
                 files.AddCategorizeReport(made);
-                files.AddSetContents(boxes);
             });
             night.Products = made;
             night.Coverage = Coverage.Report(made.Products, data.Brands, data.AllEvidence);

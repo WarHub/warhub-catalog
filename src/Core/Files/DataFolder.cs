@@ -22,10 +22,7 @@ public sealed class DataFolder(string root)
     public const string HarvestFolder = "paints/harvest";
     public const string SwatchesFolder = "paints/swatches";
     public const string StoresFolder = "paints/stores";
-    public const string SetContentsFolder = "catalog/set-contents";
     public const string SwatchReviewFolder = "review/swatches";
-    public const string EquivalencesFile = "paints/equivalences.yaml";
-    public const string PaintManifestFile = "paints/manifest.yaml";
     public const string PaintLivenessFile = "state/paint-liveness.yaml";
     public const string SourceHealthFile = "state/source-health.yaml";
     public const string HealthReportFile = "review/acquisition-health.md";
@@ -90,9 +87,6 @@ public sealed class DataFolder(string root)
 
     public IReadOnlyDictionary<string, MakerList> MakerLists => field ??= UnderSlug<MakerList>("paints/lists");
 
-    /// <summary>By maker.</summary>
-    public IReadOnlyDictionary<string, SetContentsFile> SetContents => field ??= UnderSlug<SetContentsFile>(SetContentsFolder);
-
     public Matches Matches => field ??= Read<Matches>(MatchesFile);
 
     public ProductOverrides ProductOverrides => field ??= Read<ProductOverrides>(ProductOverridesFile);
@@ -133,8 +127,6 @@ public sealed class DataFolder(string root)
     public HealthFile SourceHealth => field ??= Read<HealthFile>(SourceHealthFile);
 
     public LivenessFile PaintLiveness => field ??= Read<LivenessFile>(PaintLivenessFile);
-
-    public EquivalencesFile Equivalences => field ??= Read<EquivalencesFile>(EquivalencesFile);
 
     public static string SourceFile(string source) => $"catalog/sources/{source}.yaml";
 

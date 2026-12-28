@@ -111,9 +111,7 @@ public class EquivalencesTests
     private static Dictionary<string, IReadOnlyList<string>> Run(params BrandFile[] brands)
     {
         var makers = brands.ToDictionary(brand => brand.BrandSlug, brand => Makers()["acme"], StringComparer.Ordinal);
-        var file = Equivalences.Run(brands, makers);
-        Assert.Equal(file.TotalEntries, file.Equivalences.Count);
-        return file.Equivalences.ToDictionary(entry => $"{entry.Source.BrandSlug}/{entry.Source.Name}",
-            IReadOnlyList<string> (entry) => [.. entry.Matches.Select(match => FormattableString.Invariant($"{match.Paint.BrandSlug}/{match.Paint.Name} {match.DeltaE} {match.Tier}"))], StringComparer.Ordinal);
+        return Equivalences.Run(brands, makers).GroupBy(pair => pair.Paint, StringComparer.Ordinal)
+            .ToDictionary(paint => paint.Key, IReadOnlyList<string> (paint) => [.. paint.Select(pair => FormattableString.Invariant($"{pair.Other} {pair.DeltaE} {pair.Tier}"))], StringComparer.Ordinal);
     }
 }

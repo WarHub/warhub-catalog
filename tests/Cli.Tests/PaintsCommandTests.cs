@@ -13,14 +13,13 @@ public sealed class PaintsCommandTests : IDisposable
     [Fact]
     public void The_brands_and_all_that_follows_from_them_are_written_and_a_second_run_changes_nothing()
     {
-        string[] made = [Acme, "paints/brands/warhammer-colour.yaml", "paints/equivalences.yaml", "paints/manifest.yaml", "catalog/set-contents/iron.yaml"];
+        string[] made = [Acme, "paints/brands/warhammer-colour.yaml"];
         foreach (var file in made) repository.Delete(file);
-        repository.Write("catalog/set-contents/gone.yaml", "{}\n");
         repository.Write("state/paint-liveness.yaml", "{schemaVersion: 1, sources: {}, records: {}}\n");
 
         Assert.Equal(0, repository.Warhub("paints --body @body.md").Code);
         Assert.Equal("push=true\n", repository.SaidToWorkflow);
-        Assert.Contains("2 paints of 2 brands, 0 with an equivalent, 1 members of 1 boxed sets", repository.Read("../body.md"), StringComparison.Ordinal);
+        Assert.Contains("2 paints of 2 brands; 3 files changed; 1 boxed sets hold 1 of them, and 0 that were not found", repository.Read("../body.md"), StringComparison.Ordinal);
         Assert.Contains($"**Run:** {Repository.RunUrl}", repository.Read("../body.md"), StringComparison.Ordinal);
         Assert.Equal(SmallCatalog.Files, repository.Files);
 

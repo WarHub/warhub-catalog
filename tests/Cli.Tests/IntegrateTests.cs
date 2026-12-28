@@ -31,7 +31,7 @@ public sealed class IntegrateTests : IDisposable
     public void Tonights_evidence_and_the_unmerged_one_become_products()
     {
         LastNight();
-        string[] made = ["paints/rosters/warhammer-colour.yaml", "catalog/set-contents/iron.yaml", "review/categorize.yaml"];
+        string[] made = ["paints/rosters/warhammer-colour.yaml", "review/categorize.yaml"];
         foreach (var file in made) repository.Delete(file);
         Job("cut-off", "maker", "");
         repository.Delete("../artifacts/cut-off/state/source-health.yaml");

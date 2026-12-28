@@ -1,0 +1,12 @@
+using WarHub.Catalog.Core;
+using WarHub.Catalog.Paints;
+using WarHub.Catalog.Publish;
+
+namespace WarHub.Catalog.Cli;
+
+/// <summary>What a release is made from: the committed files, and what follows from them alone. That is made here and never stored.</summary>
+internal static class ReleaseInputs
+{
+    public static PublishInputs Of(DataFolder data, Review review) => new(
+        data.Products, data.Brands, BoxedSets.Run(data.Products, data.Brands, data.PaintMakers, data.SetRefs, review), Equivalences.Run(data.Brands, data.PaintMakers), data.Taxonomy);
+}
