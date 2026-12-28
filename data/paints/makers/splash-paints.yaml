@@ -2,8 +2,9 @@
 #
 # The ranges are the maker's shelves, as the first letters of its codes tell them. Automotive is its menu's word for the
 # shelves by the country of the car and for racing. Sizes: its page of questions says that most colours come in
-# 30 ml, primers in 60 ml and the clears of two parts in 30 ml with 10 ml of catalyst. Military and Mecha cost little more
-# than half of the others, and no page says how much is in them.
+# 30 ml, primers in 60 ml and the clears of two parts in 30 ml with 10 ml of catalyst. All Mecha paints come in 30 ml by
+# the word of a dealer (lascalemodel.com, read 2026-12-28). Military costs little more than half of the others, and no
+# page says how much is in it.
 name: Splash Paints
 maker: splash-paints
 boxesOf: [splash-paints]
@@ -12,7 +13,7 @@ ranges:
   Wheels: {type: Standard, container: bottle}
   Engine: {type: Standard, container: bottle}
   Interior: {type: Standard, container: bottle}
-  Mecha: {type: Standard, container: bottle}
+  Mecha: {type: Standard, volumeMl: 30, container: bottle}
   Itsagunpla: {type: Standard, container: bottle}
   Barbatos Rex: {type: Standard, container: bottle} # made for the painter of that name, no longer sold
   Military: {type: Standard, container: bottle}
