@@ -1,0 +1,27 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+#
+# The dye is for suede and nubuck and lets the ground show. The luminous paint is translucent, says its page.
+name: SneakArts
+maker: sneakarts
+madeFor: leather
+ranges:
+  SneakArts Paint: {type: Standard, volumeMl: 30, container: bottle}
+  Sneaker Paints: {type: Standard, volumeMl: 30, container: bottle}
+  Neon Paint: {type: Standard, volumeMl: 30, container: bottle}
+  Metallic Paint: {type: Metallic, volumeMl: 30, container: bottle}
+  Chameleon Paint: {type: Colorshift, volumeMl: 30, container: bottle}
+  Luminous Paint: {type: Technical, container: bottle}
+  Thermochromic Paint: {type: Technical, volumeMl: 30, container: bottle}
+  UV Paint Sun Reactive: {type: Technical, volumeMl: 30, container: bottle}
+  Leather Goods Paint: {type: Standard, volumeMl: 30, container: bottle}
+  Primers and Finishers: {type: Technical, container: bottle}
+  Marker: {type: Marker, container: marker}
+  SneakArts Dye: {type: Dye, volumeMl: 30, container: bottle}
+names:
+- {range: Luminous Paint, isClear: true}
+- {range: Primers and Finishers, name: 'Primer', type: Primer, role: primer}
+- {range: Primers and Finishers, name: '^Matte Finisher', type: Varnish, role: varnish, finish: Matte}
+- {range: Primers and Finishers, name: '^Gloss Finisher', type: Varnish, role: varnish, finish: Gloss}
+- {range: Primers and Finishers, name: '^Leather Deglazer', role: cleaner}
+harvest:
+  isOnlySource: true

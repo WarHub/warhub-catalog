@@ -1,0 +1,305 @@
+# The paints of SneakArts, France, for leather, sneakers and cloth. Its shop has a page for each range and states the colour
+# of most as a number, and for a part a barcode. It has no codes. A barcode that the shop gives to two colours is left out.
+# For the metallic, light-reactive and heat-reactive paints the shop shows the numbers of the plain colours; those are left out.
+# A colour in several sizes stands once, as the bottle of 30 ml. "Tim" is in the list of the bottles of 500 ml only.
+# The marker comes with a tip of 3 mm and one of 0.7 mm, with the same ten colours. Left out: an empty pen for water, sets.
+#
+# Read by `warhub paints`.
+sneakarts:
+  source: sneakarts-site
+  lists:
+    - title: 'Shop of SneakArts, a page for each range'
+      url: https://sneakarts.com/en/
+      read: '2026-12-28'
+  ranges:
+    - set: SneakArts Paint
+      url: https://sneakarts.com/en/paint/standard-color.html
+      volumeMl: 30
+      container: bottle
+      paints:
+        - {name: Black, hex: '#000000'}
+        - {name: Dark Grey, barcode: '3666554001268', hex: '#717171'}
+        - {name: Grey, barcode: '3666554001312', hex: '#A7AAAB'}
+        - {name: Light Grey, barcode: '3666554000629', hex: '#D6D7D7'}
+        - {name: White, barcode: '3666554001046', hex: '#FFFFFF'}
+        - {name: Off White, hex: '#F5F3ED'}
+        - {name: White Ivory, hex: '#FCF9E7'}
+        - {name: Beige, barcode: '3666554000513', hex: '#EBDAB2'}
+        - {name: Sand, barcode: '3666554000681', hex: '#E1CB78'}
+        - {name: Cream Yellow, barcode: '3666554000742', hex: '#FFFBB4'}
+        - {name: Pale Yellow, barcode: '3666554000643', hex: '#FFF96E'}
+        - {name: Yellow, barcode: '3666554000193', hex: '#FFE81F'}
+        - {name: Peach, barcode: '3666554000537', hex: '#FFDEA2'}
+        - {name: Pumpkin, hex: '#FDB527'}
+        - {name: Pale Orange, barcode: '3666554000711', hex: '#FFAE62'}
+        - {name: Orange, barcode: '3666554000223', hex: '#FF8800'}
+        - {name: Coral, barcode: '3666554000551', hex: '#FC876F'}
+        - {name: Skin, barcode: '3666554000810', hex: '#FFD3C7'}
+        - {name: Baby Pink, hex: '#FFE5EF'}
+        - {name: Pale Pink, barcode: '3666554000520', hex: '#FFBCD2'}
+        - {name: Pink, barcode: '3666554000230', hex: '#FF8DA7'}
+        - {name: Fire Red, hex: '#F42912'}
+        - {name: Red, barcode: '3666554000179', hex: '#DF0202'}
+        - {name: Bordeaux, barcode: '3666554000797', hex: '#900729'}
+        - {name: Raspberry, barcode: '3666554000650', hex: '#E23464'}
+        - {name: Grape, barcode: '3666554001213', hex: '#7D2C5F'}
+        - {name: Magenta, barcode: '3666554000636', hex: '#B21364'}
+        - {name: Fuchsia, barcode: '3666554001206', hex: '#FF4CCA'}
+        - {name: Bubble Gum, hex: '#FEAFFF'}
+        - {name: Cream Pink, barcode: '3666554000506', hex: '#FFDCFF'}
+        - {name: Mauve, barcode: '3666554001220', hex: '#DF7EE7'}
+        - {name: Plum, hex: '#C841D6'}
+        - {name: Purple Haze, hex: '#A253FF'}
+        - {name: Purple, barcode: '3666554000278', hex: '#4F0E9B'}
+        - {name: Indigo, barcode: '3666554000827', hex: '#9063E9'}
+        - {name: Pale Purple, barcode: '3666554000728', hex: '#CAABFF'}
+        - {name: Lilac, hex: '#EBD8FF'}
+        - {name: Sky, hex: '#D8ECFF'}
+        - {name: Pale Blue, barcode: '3666554000766', hex: '#90D1FF'}
+        - {name: Electric Blue, barcode: '3666554000698', hex: '#40A1FF'}
+        - {name: Blue, barcode: '3666554000162', hex: '#0552C9'}
+        - {name: Royal Blue, barcode: '3666554001251', hex: '#392DC3'}
+        - {name: Marine, barcode: '3666554000568', hex: '#194493'}
+        - {name: Navy, barcode: '3666554000773', hex: '#214A68'}
+        - {name: Ocean, hex: '#2191D1'}
+        - {name: Cyan, barcode: '3666554000612', hex: '#59D3FA'}
+        - {name: Lagoon, barcode: '3666554001237', hex: '#A4F1FF'}
+        - {name: Turquoise, barcode: '3666554000803', hex: '#0490AC'}
+        - {name: Pine Green, barcode: '3666554000605', hex: '#14443C'}
+        - {name: Green, barcode: '3666554000186', hex: '#076729'}
+        - {name: Emerald, barcode: '3666554001244', hex: '#6AE0B8'}
+        - {name: Mint, barcode: '3666554000575', hex: '#BAFFDF'}
+        - {name: Apple, barcode: '3666554000599', hex: '#64BC2B'}
+        - {name: Pale Green, barcode: '3666554000759', hex: '#B8F269'}
+        - {name: Lemon, barcode: '3666554000674', hex: '#E3F236'}
+        - {name: Olive, barcode: '3666554000582', hex: '#636E41'}
+        - {name: Khaki, hex: '#948741'}
+        - {name: Camel, barcode: '3666554000704', hex: '#B08726'}
+        - {name: Brown, barcode: '3666554000209', hex: '#60381C'}
+        - {name: Chocolate, barcode: '3666554000544', hex: '#875533'}
+        - {name: Tan, hex: '#A0553A'}
+        - {name: Sepia, barcode: '3666554000780', hex: '#B26C16'}
+        - {name: Vachetta, hex: '#EFDFCF'}
+        - {name: Cream, barcode: '3666554000667', hex: '#E9C9B3'}
+        - {name: Taupe, barcode: '3666554000735', hex: '#908976'}
+    - set: Sneaker Paints
+      url: https://sneakarts.com/en/paint/artist-paint-pro.html
+      volumeMl: 30
+      container: bottle
+      paints:
+        - {name: Aqua, hex: '#26CDEA'}
+        - {name: Canary, hex: '#FFF099'}
+        - {name: Canyon Purple}
+        - {name: Cement Grey, hex: '#EEEEEE'}
+        - {name: Chicago Red, hex: '#C40B13'}
+        - {name: Green Glow, hex: '#61FFB6'}
+        - {name: Gym Green, hex: '#04D360'}
+        - {name: Hot Pink, hex: '#FF109F'}
+        - {name: Infrared, hex: '#FF5A41'}
+        - {name: Joker, hex: '#A1FF39'}
+        - {name: Lemonade, hex: '#FFD51E'}
+        - {name: Matcha, hex: '#859331'}
+        - {name: Medium Olive, hex: '#817F5E'}
+        - {name: Miami, hex: '#19E5E1'}
+        - {name: Midnight Blue, hex: '#281A65'}
+        - {name: Military Blue, hex: '#1D79E4'}
+        - {name: Mocha, hex: '#826D5C'}
+        - {name: Pumpkin}
+        - {name: Rookie, hex: '#E1A867'}
+        - {name: Royal Blue, hex: '#262698'}
+        - {name: Shadow Grey, hex: '#B3ACA8'}
+        - {name: Thunder Yellow, hex: '#FFE868'}
+        - {name: Tim, hex: '#F3C858', volumeMl: 500}
+        - {name: Total Orange, hex: '#FF7200'}
+        - {name: True Blue, hex: '#0060B2'}
+        - {name: University Blue, hex: '#97C6FF'}
+        - {name: Vanilla, hex: '#FDEBBA'}
+        - {name: Volt, hex: '#E5FF00'}
+    - set: Neon Paint
+      url: https://sneakarts.com/en/neon-paint-leather-fabric/fluorescent-paint.html
+      volumeMl: 30
+      container: bottle
+      paints:
+        - {name: Neon Blue, hex: '#0157FF'}
+        - {name: Neon Cyan, hex: '#23DCFF'}
+        - {name: Neon Green, hex: '#07FF37'}
+        - {name: Neon Yellow, hex: '#F7FF09'}
+        - {name: Neon Orange, hex: '#FF9008'}
+        - {name: Neon Red, hex: '#FF3D05'}
+        - {name: Neon Pink, hex: '#FF20A3'}
+        - {name: Neon Magenta, hex: '#FF20F5'}
+        - {name: Neon Purple, hex: '#C400F1'}
+        - {name: Neon White, hex: '#FFFFFD'}
+    - set: Metallic Paint
+      url: https://sneakarts.com/en/metallic-paint-leather-fabric/metallic-paint.html
+      volumeMl: 30
+      container: bottle
+      paints:
+        - {name: Dark Silver}
+        - {name: Light Silver}
+        - {name: White Silver}
+        - {name: Gold, barcode: '3666554000872'}
+        - {name: Bronze, barcode: '3666554000858'}
+        - {name: Metallic Orange, metallic: true}
+        - {name: Metallic Pink, metallic: true}
+        - {name: Metallic Red, metallic: true}
+        - {name: Metallic Purple, metallic: true}
+        - {name: Metallic Blue, metallic: true}
+        - {name: Metallic Green, metallic: true}
+    - set: Chameleon Paint
+      url: https://sneakarts.com/en/chameleon-paint-leather-fabric/chameleon.html
+      volumeMl: 30
+      container: bottle
+      type: Colorshift
+      paints:
+        - {name: Blue / Purple}
+        - {name: Blue / Green / Purple}
+        - {name: Pink / Green}
+        - {name: Green / Blue}
+        - {name: Blue / Red}
+        - {name: Green / Red / Blue}
+        - {name: Green / Orange}
+        - {name: Yellow / Red / Green}
+        - {name: Yellow / Green}
+        - {name: Cyan / Grey}
+        - {name: Holographic Paint}
+    - set: Luminous Paint
+      url: https://sneakarts.com/en/glow-in-the-dark-paint/luminous-glow-paint.html
+      container: bottle
+      paints:
+        - {name: Glow Green}
+        - {name: Glow Light Blue}
+    - set: Thermochromic Paint
+      url: https://sneakarts.com/en/thermochromic-paint/thermochromic-paint.html
+      volumeMl: 30
+      container: bottle
+      paints:
+        - {name: Thermochromic Black 17°C}
+        - {name: Thermochromic Yellow 17°C}
+        - {name: Thermochromic Red 17°C}
+        - {name: Thermochromic Purple 17°C}
+        - {name: Thermochromic Blue 17°C}
+        - {name: Thermochromic Black 31°C}
+        - {name: Thermochromic Yellow 31°C}
+        - {name: Thermochromic Red 31°C}
+        - {name: Thermochromic Purple 31°C}
+        - {name: Thermochromic Blue 31°C}
+    - set: UV Paint Sun Reactive
+      url: https://sneakarts.com/en/sun-reactive-paint/sneakers-paint-uv-sun.html
+      volumeMl: 30
+      container: bottle
+      paints:
+        - {name: UV Black, barcode: '3666554000995'}
+        - {name: UV Yellow, barcode: '3666554000988'}
+        - {name: UV Orange, barcode: '3666554000971'}
+        - {name: UV Pink, barcode: '3666554001008'}
+        - {name: UV Red, barcode: '3666554001022'}
+        - {name: UV Purple, barcode: '3666554000964'}
+        - {name: UV Blue, barcode: '3666554000957'}
+        - {name: UV Green, barcode: '3666554001015'}
+        - {name: UV Lemon}
+    - set: Leather Goods Paint
+      url: https://sneakarts.com/en/paint/leather-goods-black-paint.html
+      volumeMl: 30
+      container: bottle
+      paints:
+        - {name: Black}
+    - set: Primers and Finishers
+      url: https://sneakarts.com/en/top-coats/matte-finisher.html
+      container: bottle
+      paints:
+        - {name: Fabric Primer White, volumeMl: 30}
+        - {name: Matte Finisher, barcode: '3666554001039', volumeMl: 30}
+        - {name: Gloss Finisher, barcode: '3666554000148', volumeMl: 30}
+        - {name: Leather Deglazer, volumeMl: 100}
+    - set: Marker
+      url: https://sneakarts.com/en/markers/marker-leather-pen.html
+      container: marker
+      type: Marker
+      paints:
+        - {name: Black, hex: '#000000'}
+        - {name: Yellow, hex: '#FFE81F'}
+        - {name: Orange, hex: '#FF8800'}
+        - {name: Red, hex: '#DF0202'}
+        - {name: Magenta, hex: '#B21364'}
+        - {name: Purple, hex: '#4F0E9B'}
+        - {name: Blue, hex: '#0552C9'}
+        - {name: Cyan, hex: '#59D3FA'}
+        - {name: Green, hex: '#076729'}
+        - {name: Brown, hex: '#60381C'}
+        - {name: Precision Marker Black}
+    - set: SneakArts Dye
+      url: https://sneakarts.com/en/dye-clothes-shoes/dye-sneakarts.html
+      volumeMl: 30
+      container: bottle
+      type: Dye
+      paints:
+        - {name: Black, hex: '#000000'}
+        - {name: Dark Grey, hex: '#717171'}
+        - {name: Grey, hex: '#A7AAAB'}
+        - {name: Light Grey, hex: '#D6D7D7'}
+        - {name: White, hex: '#FFFFFF'}
+        - {name: Off White, hex: '#F5F3ED'}
+        - {name: White Ivory, hex: '#FCF9E7'}
+        - {name: Beige, hex: '#EBDAB2'}
+        - {name: Sand, hex: '#E1CB78'}
+        - {name: Cream Yellow, hex: '#FFFBB4'}
+        - {name: Pale Yellow, hex: '#FFF96E'}
+        - {name: Yellow, hex: '#FFE81F'}
+        - {name: Peach, hex: '#FFDEA2'}
+        - {name: Pale Orange, hex: '#FFAE62'}
+        - {name: Orange, hex: '#FF8800'}
+        - {name: Coral, hex: '#FC876F'}
+        - {name: Skin, hex: '#FFD3C7'}
+        - {name: Pale Pink, hex: '#FFBCD2'}
+        - {name: Pink, hex: '#FF8DA7'}
+        - {name: Red, hex: '#DF0202'}
+        - {name: Bordeaux, hex: '#900729'}
+        - {name: Raspberry, hex: '#E23464'}
+        - {name: Grape, hex: '#7D2C5F'}
+        - {name: Magenta, hex: '#B21364'}
+        - {name: Fuchsia, hex: '#FF4CCA'}
+        - {name: Cream Pink, hex: '#FFDCFF'}
+        - {name: Mauve, hex: '#DF7EE7'}
+        - {name: Purple, hex: '#4F0E9B'}
+        - {name: Indigo, hex: '#9063E9'}
+        - {name: Pale Purple, hex: '#CAABFF'}
+        - {name: Lilac, hex: '#EBD8FF'}
+        - {name: Pale Blue, hex: '#90D1FF'}
+        - {name: Electric Blue, hex: '#40A1FF'}
+        - {name: Blue, hex: '#0552C9'}
+        - {name: Royal Blue, hex: '#392DC3'}
+        - {name: Marine, hex: '#194493'}
+        - {name: Navy, hex: '#214A68'}
+        - {name: Cyan, hex: '#59D3FA'}
+        - {name: Lagoon, hex: '#A4F1FF'}
+        - {name: Turquoise, hex: '#0490AC'}
+        - {name: Pine Green, hex: '#14443C'}
+        - {name: Green, hex: '#076729'}
+        - {name: Emerald, hex: '#6AE0B8'}
+        - {name: Mint, hex: '#BAFFDF'}
+        - {name: Apple, hex: '#64BC2B'}
+        - {name: Pale Green, hex: '#B8F269'}
+        - {name: Lemon, hex: '#E3F236'}
+        - {name: Olive, hex: '#636E41'}
+        - {name: Camel, hex: '#B08726'}
+        - {name: Brown, hex: '#60381C'}
+        - {name: Chocolate, hex: '#875533'}
+        - {name: Sepia, hex: '#B26C16'}
+        - {name: Cream, hex: '#E9C9B3'}
+        - {name: Taupe, hex: '#908976'}
+        - {name: Canyon Purple}
+        - {name: Chicago Red, hex: '#C40B13'}
+        - {name: Gym Green, hex: '#04D360'}
+        - {name: Matcha, hex: '#859331'}
+        - {name: Medium Olive, hex: '#817F5E'}
+        - {name: Midnight Blue, hex: '#281A65'}
+        - {name: Military Blue, hex: '#1D79E4'}
+        - {name: Mocha, hex: '#826D5C'}
+        - {name: Pumpkin}
+        - {name: Royal Blue (Sneaker Paints), hex: '#262698'}
+        - {name: Shadow Grey, hex: '#B3ACA8'}
+        - {name: Thunder Yellow, hex: '#FFE868'}
+        - {name: Total Orange, hex: '#FF7200'}
+        - {name: University Blue, hex: '#97C6FF'}
+        - {name: Canary, hex: '#FFF099'}
