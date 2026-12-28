@@ -3150,3 +3150,67 @@ jacquard:
       regions: [{ x0: 0.25, y0: 0.25, x1: 0.75, y1: 0.75 }]
       maxSpread: 15
       rejectBackdrop: false
+giardini:
+  # The colour chart of the shop: an even field for each colour, which holds for the edge paints alike. It is not read for the leather
+  # dyes, which have the same numbers, because a dye takes its colour from the leather too.
+  charts:
+    - id: standard-colours
+      type: grid-image
+      url: https://cdn.shopify.com/s/files/1/0691/6866/0795/files/GIARDINI_Color_Chart.png?v=1747295719
+      grid: { cellWidth: 192, cellHeight: 95 }
+      places: { MXE410P-B030-G0010: { x: 2666, y: 161 }, MXM054P-B030-G0010: { x: 2666, y: 161 },
+        DULL2023-B030-G0010: { x: 2666, y: 161 }, MXM3809-B030-G0010: { x: 2666, y: 161 },
+        MXE410P-B030-G0002: { x: 2666, y: 271 }, MXM054P-B030-G0002: { x: 2666, y: 271 },
+        DULL2023-B030-G0002: { x: 2666, y: 271 }, MXM3809-B030-G0002: { x: 2666, y: 271 },
+        MXE410P-B030-G0026: { x: 2666, y: 381 }, MXM054P-B030-G0026: { x: 2666, y: 381 },
+        DULL2023-B030-G0026: { x: 2666, y: 381 }, MXM3809-B030-G0026: { x: 2666, y: 381 },
+        MXM3809-B030-G0029: { x: 2666, y: 492 }, MXE410P-B030-G0058: { x: 2666, y: 602 },
+        MXM054P-B030-G0058: { x: 2666, y: 602 }, DULL2023-B030-G0058: { x: 2666, y: 602 },
+        MXM3809-B030-G0058: { x: 2666, y: 602 }, MXE410P-B030-G0080: { x: 2666, y: 712 },
+        MXM054P-B030-G0080: { x: 2666, y: 712 }, DULL2023-B030-G0080: { x: 2666, y: 712 },
+        MXM3809-B030-G0080: { x: 2666, y: 712 }, MXM3809-B030-G0083: { x: 2666, y: 822 },
+        MXE410P-B030-G0014: { x: 2666, y: 932 }, MXM054P-B030-G0014: { x: 2666, y: 932 },
+        DULL2023-B030-G0014: { x: 2666, y: 932 }, MXM3809-B030-G0014: { x: 2666, y: 932 },
+        MXM3809-B030-G0012: { x: 2666, y: 1043 }, MXE410P-B030-G0061: { x: 2921, y: 271 },
+        MXM054P-B030-G0061: { x: 2921, y: 271 }, DULL2023-B030-G0061: { x: 2921, y: 271 },
+        MXM3809-B030-G0061: { x: 2921, y: 271 }, MXE410P-B125-G0071: { x: 2921, y: 381 },
+        MXM054P-B125-G0071: { x: 2921, y: 381 }, DULL2023-B030-G0071: { x: 2921, y: 381 },
+        MXM3809-B030-G0071: { x: 2921, y: 381 }, MXE410P-B030-G0085: { x: 2921, y: 492 },
+        MXM054P-B030-G0085: { x: 2921, y: 492 }, DULL2023-B030-G0085: { x: 2921, y: 492 },
+        MXM3809-B030-G0085: { x: 2921, y: 492 }, MXE410P-B030-G0069: { x: 2921, y: 602 },
+        MXM054P-B030-G0069: { x: 2921, y: 602 }, DULL2023-B030-G0069: { x: 2921, y: 602 },
+        MXM3809-B030-G0069: { x: 2921, y: 602 }, MXE410P-B030-G0059: { x: 2921, y: 712 },
+        MXM054P-B030-G0059: { x: 2921, y: 712 }, DULL2023-B030-G0059: { x: 2921, y: 712 },
+        MXM3809-B030-G0059: { x: 2921, y: 712 }, MXE410P-B030-G0024: { x: 2921, y: 822 },
+        MXM054P-B030-G0024: { x: 2921, y: 822 }, DULL2023-B030-G0024: { x: 2921, y: 822 },
+        MXM3809-B030-G0024: { x: 2921, y: 822 }, MXM054P-B030-G0098: { x: 2921, y: 932 },
+        DULL2023-B030-G0098: { x: 2921, y: 932 }, MXM3809-B030-G0098: { x: 2921, y: 932 },
+        MXE410P-B030-G0011: { x: 2921, y: 1043 }, MXM054P-B030-G0011: { x: 2921, y: 1043 },
+        DULL2023-B030-G0011: { x: 2921, y: 1043 }, MXM3809-B030-G0011: { x: 2921, y: 1043 } }
+      sample: { x0: 0.15, y0: 0.15, x1: 0.85, y1: 0.7 }
+    - id: basic-mixed-colours
+      type: grid-image
+      url: https://cdn.shopify.com/s/files/1/0691/6866/0795/files/GIARDINI_Color_Chart.png?v=1747295719
+      set: Basic Edge Paint
+      grid: { originX: 50, originY: 160, cellWidth: 262.2, cellHeight: 110.2, cols: 10, rows: 10 }
+      names: [G1001, G1011, G1021, G1031, G1041, G1051, G1061, G1071, G1081, G1091, G1002, G1012, G1022, G1032, G1042,
+        G1052, G1062, G1072, G1082, G1092, G1003, G1013, G1023, G1033, G1043, G1053, G1063, G1073, G1083, G1093, G1004,
+        G1014, G1024, G1034, G1044, G1054, G1064, G1074, G1084, G1094, G1005, G1015, G1025, G1035, G1045, G1055, G1065,
+        G1075, G1085, G1095, G1006, G1016, G1026, G1036, G1046, G1056, G1066, G1076, G1086, G1096, G1007, G1017, G1027,
+        G1037, G1047, G1057, G1067, G1077, G1087, G1097, G1008, G1018, G1028, G1038, G1048, G1058, G1068, G1078, G1088,
+        G1098, G1009, G1019, G1029, G1039, G1049, G1059, G1069, G1079, G1089, G1099, G1010, G1020, G1030, G1040, G1050,
+        G1060, G1070, G1080, G1090, G1100]
+      sample: { x0: 0.1, y0: 0.15, x1: 0.6, y1: 0.6 }
+    - id: dense-mixed-colours
+      type: grid-image
+      url: https://cdn.shopify.com/s/files/1/0691/6866/0795/files/GIARDINI_Color_Chart.png?v=1747295719
+      set: Dense Edge Paint
+      grid: { originX: 50, originY: 160, cellWidth: 262.2, cellHeight: 110.2, cols: 10, rows: 10 }
+      names: [G1001, G1011, G1021, G1031, G1041, G1051, G1061, G1071, G1081, G1091, G1002, G1012, G1022, G1032, G1042,
+        G1052, G1062, G1072, G1082, G1092, G1003, G1013, G1023, G1033, G1043, G1053, G1063, G1073, G1083, G1093, G1004,
+        G1014, G1024, G1034, G1044, G1054, G1064, G1074, G1084, G1094, G1005, G1015, G1025, G1035, G1045, G1055, G1065,
+        G1075, G1085, G1095, G1006, G1016, G1026, G1036, G1046, G1056, G1066, G1076, G1086, G1096, G1007, G1017, G1027,
+        G1037, G1047, G1057, G1067, G1077, G1087, G1097, G1008, G1018, G1028, G1038, G1048, G1058, G1068, G1078, G1088,
+        G1098, G1009, G1019, G1029, G1039, G1049, G1059, G1069, G1079, G1089, G1099, G1010, G1020, G1030, G1040, G1050,
+        G1060, G1070, G1080, G1090, G1100]
+      sample: { x0: 0.1, y0: 0.15, x1: 0.6, y1: 0.6 }
