@@ -1,0 +1,20 @@
+id: ret-asmodee
+kind: retailer
+# The web shop of CMON's distributor in the USA: the board games of CMON, with the maker's codes and barcodes. It sells
+# other makers' games too; only CMON's are read.
+strategy: shopify
+baseUrl: https://store.asmodee.com
+scope:
+  vendors: [CMON Global Limited]
+  manufacturer: CMON
+  currency: usd
+schedule: {group: B}
+politeness:
+  rps: 0.5
+contract:
+  # 65 on 2026-12-28.
+  minCount: 55
+  maxDropPct: 30
+  requiredFieldRates:
+    name: 1.0
+    sku: 1.0

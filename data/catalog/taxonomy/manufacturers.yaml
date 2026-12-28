@@ -48,6 +48,10 @@ manufacturers:
   - slug: cmon
     name: CMON
     codePattern: 'CMN[A-Z0-9]+'
+    codeRewrite:
+      - match: '(?!CMN)([A-Z]{2,3})-?([A-Z]{0,3}\d{2,4}[A-Z]?)'
+        replace: 'CMN\1\2'
+        reason: CMON's own shop and Asmodee leave out the `CMN` that every other source writes (`SIF502`, `ZCD-PR05`), 222 rows on 2026-12-28
     vendorNames: [CMON, Cool Mini or Not]
   - slug: corvus-belli
     name: Corvus Belli

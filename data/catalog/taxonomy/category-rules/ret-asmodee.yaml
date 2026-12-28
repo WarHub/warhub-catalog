@@ -1,0 +1,53 @@
+source: ret-asmodee
+reason: >-
+  Only CMON's products are read here, and the shop's type names the board game that each belongs to. All 65 titles were
+  read on 2026-12-28. The two `Narrator Bundle` of the Marvel Multiverse RPG are left open: no page says what is in them.
+clauses:
+  - nameMatches: '\bDice\b|\b2D Mini Pack\b'
+    category: game-accessory
+  - nameMatches: '\bArt Book\b|\bRPG Mission Compendium\b'
+    category: book
+  - hintEquals: {productType: 'Ankh: Gods of Egypt'}
+    category: board-game
+  - hintEquals: {productType: 'Blood Rage'}
+    category: board-game
+  - hintEquals: {productType: 'Bloodborne'}
+    category: board-game
+  - hintEquals: {productType: 'CMON'}
+    category: board-game
+  - hintEquals: {productType: 'CMON Small Fmt'}
+    category: board-game
+  - hintEquals: {productType: 'Cthulhu'}
+    category: board-game
+  - hintEquals: {productType: 'Cthulhu: Death May Die'}
+    category: board-game
+  - hintEquals: {productType: 'Cyberpunk 2077'}
+    category: board-game
+  - hintEquals: {productType: 'DC United'}
+    category: board-game
+  - hintEquals: {productType: 'Dune: War for Arrakis'}
+    category: board-game
+  - hintEquals: {productType: 'Marvel United CMON'}
+    category: board-game
+  - hintEquals: {productType: 'Marvel Zombies'}
+    category: board-game
+  - hintEquals: {productType: 'Massive Darkness 2'}
+    category: board-game
+  - hintEquals: {productType: 'Metal Gear Solid'}
+    category: board-game
+  - hintEquals: {productType: 'Modern Art'}
+    category: board-game
+  - hintEquals: {productType: 'Mordred'}
+    category: board-game
+  - hintEquals: {productType: 'Munchkin Dungeon'}
+    category: board-game
+  - hintEquals: {productType: 'Rising Sun'}
+    category: board-game
+  - hintEquals: {productType: 'Zombicide - ANA'}
+    category: board-game
+  - hintEquals: {productType: 'Zombicide - CMON'}
+    category: board-game
+  - hintEquals: {productType: 'Zombicide 2nd Ed - ANA'}
+    category: board-game
+  - hintEquals: {productType: 'Zombicide 2nd Ed - CMON'}
+    category: board-game

@@ -1,0 +1,21 @@
+id: mfr-cmon-play
+kind: manufacturer
+makes: [cmon]
+# CMON's own web shop for A Song of Ice & Fire. www.cmon.com, which mfr-cmon.yaml reads, lets in only a browser one
+# can see and states neither codes nor barcodes; this shop states both, to any reader (2026-12-28).
+strategy: shopify
+baseUrl: https://cmon-play-us.com
+scope:
+  manufacturer: CMON
+  currency: usd
+titleAdds: ['^SIF: ']
+schedule: {group: B}
+politeness:
+  rps: 0.5
+contract:
+  # 157 on 2026-12-28.
+  minCount: 133
+  maxDropPct: 30
+  requiredFieldRates:
+    name: 1.0
+    sku: 1.0
