@@ -1,0 +1,548 @@
+# Viva Decor, German maker of paint for craft, best known for the wax Inka-Gold.
+#
+# The catalogue shows every colour with its number of nine digits, its size and a swatch. The product pages of the shop have
+# the same number, the name in English and the barcode. The size is the smallest that has a number of its own.
+#
+# A colour where the catalogue shows the paint as flat colour: acrylics, chalk paints, blob paints and window colours. No
+# colour for waxes, metals, pearls, glitters and pens, which it shows as strokes and photographs. No barcode where the shop
+# gives one and the same to several colours.
+#
+# Left out: wall paints, finger paints for children, glues, loose glitter, sets, and a paint for vinyl that comes as one item
+# of many colours.
+#
+# Read by `warhub paints`.
+viva-decor:
+  source: viva-decor-site
+  lists:
+    - title: Viva Decor catalogue 2026
+      url: https://www.viva-decor.com/media/pdf/50/24/48/Katalog_2026_web.pdf
+      read: '2026-12-28'
+    - title: The product pages of viva-decor.com
+      url: https://www.viva-decor.com/en/paints-texture-paste/
+      read: '2026-12-28'
+  ranges:
+    - set: Inka-Gold
+      url: https://www.viva-decor.com/en/paints-texture-paste/
+      volumeMl: 62
+      container: jar
+      paints:
+        '120490136': {name: Gold, barcode: '4042972612191', imageUrl: 'https://www.viva-decor.com/media/image/07/a2/26/1204_farbfaecher_fuer_20variantenixEeyioe0EGom.jpg'}
+        '120490236': {name: Silver, barcode: '4042972612207', imageUrl: 'https://www.viva-decor.com/media/image/cb/0e/61/120490236.jpg'}
+        '120490336': {name: Copper, barcode: '4042972612214', imageUrl: 'https://www.viva-decor.com/media/image/96/ae/98/120490336.jpg'}
+        '120490436': {name: Platinum, barcode: '4042972612221', imageUrl: 'https://www.viva-decor.com/media/image/30/f5/97/120490436.jpg'}
+        '120490636': {name: Greeny Yellow, barcode: '4042972612245', imageUrl: 'https://www.viva-decor.com/media/image/f5/f9/90/120490636.jpg'}
+        '120490736': {name: Orange, barcode: '4042972612252', imageUrl: 'https://www.viva-decor.com/media/image/5c/a1/e7/120490736.jpg'}
+        '120490836': {name: Violet, barcode: '4042972612269', imageUrl: 'https://www.viva-decor.com/media/image/ff/7f/ef/120490836.jpg'}
+        '120490936': {name: Old Silver, barcode: '4042972612276', imageUrl: 'https://www.viva-decor.com/media/image/51/1e/26/120490936h16NJFQbq3zHj.jpg'}
+        '120491036': {name: Graphite, barcode: '4042972612283', imageUrl: 'https://www.viva-decor.com/media/image/3a/8f/9a/120491036.jpg'}
+        '120491436': {name: Steel Blue, barcode: '4042972612320', imageUrl: 'https://www.viva-decor.com/media/image/9a/2c/23/120491436.jpg'}
+        '120491536': {name: Lava Red, barcode: '4042972612337', imageUrl: 'https://www.viva-decor.com/media/image/ce/3f/9c/120491536.jpg'}
+        '120491836': {name: Old Gold, barcode: '4042972612368', imageUrl: 'https://www.viva-decor.com/media/image/2a/42/04/120491836.jpg'}
+        '120492136': {name: Emerald, barcode: '4042972612405', imageUrl: 'https://www.viva-decor.com/media/image/b9/12/e2/120492136fAi5rZJHlKNBE.jpg'}
+        '120492236': {name: Turquoise, barcode: '4042972612375', imageUrl: 'https://www.viva-decor.com/media/image/a9/64/26/120492236.jpg'}
+        '120492336': {name: Magenta, barcode: '4042972612412', imageUrl: 'https://www.viva-decor.com/media/image/80/86/87/120492336.jpg'}
+        '120492636': {name: Rose Quartz, barcode: '4042972616960', imageUrl: 'https://www.viva-decor.com/media/image/52/fa/a5/120492636.jpg'}
+        '120493136': {name: Apricot, barcode: '4042972612535', imageUrl: 'https://www.viva-decor.com/media/image/0a/de/93/120493136.jpg'}
+        '120493336': {name: Mint Green, barcode: '4042972612559', imageUrl: 'https://www.viva-decor.com/media/image/94/89/e5/120493336.jpg'}
+        '120493536': {name: Brown Gold, barcode: '4042972612481', imageUrl: 'https://www.viva-decor.com/media/image/eb/66/4f/120493536.jpg'}
+        '120494936': {name: Petrol, imageUrl: 'https://www.viva-decor.com/media/image/93/85/6d/120494936.jpg'}
+    - set: Inka-Gold Premium
+      url: https://www.viva-decor.com/en/paints-texture-paste/
+      container: tube
+      paints:
+        '123590170': {name: Gold, barcode: '4042972141899', imageUrl: 'https://www.viva-decor.com/media/image/f4/90/ec/123590170.jpg'}
+        '123590270': {name: Silver, barcode: '4042972141905', imageUrl: 'https://www.viva-decor.com/media/image/f7/56/f4/123590270.jpg'}
+        '123590370': {name: Copper, barcode: '4042972141912', imageUrl: 'https://www.viva-decor.com/media/image/bd/d1/1d/123590370.jpg'}
+        '123590470': {name: Platinum, barcode: '4042972141936', imageUrl: 'https://www.viva-decor.com/media/image/8c/22/b7/123590470.jpg'}
+        '123590570': {name: Bronze, barcode: '4042972141929', imageUrl: 'https://www.viva-decor.com/media/image/98/28/a9/123590570.jpg'}
+        '123590670': {name: Old Silver, barcode: '4042972141967', imageUrl: 'https://www.viva-decor.com/media/image/6a/62/62/123590670.jpg'}
+        '123590770': {name: Rose Gold, barcode: '4042972141950', imageUrl: 'https://www.viva-decor.com/media/image/f5/f6/18/123590770.jpg'}
+        '123590870': {name: Old Gold, barcode: '4042972141943', imageUrl: 'https://www.viva-decor.com/media/image/62/05/bf/123590870.jpg'}
+    - set: Maya Gold
+      url: https://www.viva-decor.com/en/paints-texture-paste/
+      volumeMl: 45
+      container: jar
+      paints:
+        '123210234': {name: Champagne}
+        '123240134': {name: Fire Red, barcode: '4042972142643', imageUrl: 'https://www.viva-decor.com/media/image/f6/23/5b/123240134.jpg'}
+        '123240234': {name: Rose, barcode: '4042972142650', imageUrl: 'https://www.viva-decor.com/media/image/0d/82/c6/123240234.jpg'}
+        '123240334': {name: Magenta, barcode: '4042972142667', imageUrl: 'https://www.viva-decor.com/media/image/5c/38/e8/123240334.jpg'}
+        '123240534': {name: Bordeaux, barcode: '4042972144890', imageUrl: 'https://www.viva-decor.com/media/image/c9/e7/06/123240534.jpg'}
+        '123245034': {name: Cacao, barcode: '4042972142674', imageUrl: 'https://www.viva-decor.com/media/image/8b/90/9b/123245034.jpg'}
+        '123245134': {name: Cappuccino}
+        '123250034': {name: Violet, barcode: '4042972142698', imageUrl: 'https://www.viva-decor.com/media/image/e6/6d/8b/123250034.jpg'}
+        '123260034': {name: Blue, barcode: '4042972142728', imageUrl: 'https://www.viva-decor.com/media/image/03/8d/66/123260034.jpg'}
+        '123260334': {name: Ice Blue, barcode: '4042972142735', imageUrl: 'https://www.viva-decor.com/media/image/4c/76/93/123260334.jpg'}
+        '123265034': {name: Turquoise, barcode: '4042972142742', imageUrl: 'https://www.viva-decor.com/media/image/32/db/59/123265034.jpg'}
+        '123270134': {name: Emerald, barcode: '4042972142759', imageUrl: 'https://www.viva-decor.com/media/image/fb/5a/22/123270134.jpg'}
+        '123270234': {name: Apple Green, barcode: '4042972142766', imageUrl: 'https://www.viva-decor.com/media/image/f2/26/02/123270234.jpg'}
+        '123270434': {name: Petrol, barcode: '4042972142773', imageUrl: 'https://www.viva-decor.com/media/image/23/e0/07/maya_Gold_farbfaecher-fuer-varianten.jpg'}
+        '123270634': {name: Avocado, barcode: '4042972142780', imageUrl: 'https://www.viva-decor.com/media/image/63/g0/82/123270634.jpg'}
+        '123280034': {name: Haematite, barcode: '4042972142797', imageUrl: 'https://www.viva-decor.com/media/image/6b/87/69/123280034.jpg'}
+        '123280134': {name: Grey, barcode: '4042972142803', imageUrl: 'https://www.viva-decor.com/media/image/c5/cf/b3/123280134.jpg'}
+        '123290134': {name: Silver}
+        '123290234': {name: Gold, barcode: '4042972142827', imageUrl: 'https://www.viva-decor.com/media/image/bf/8c/b7/MayaGold_gold.jpg'}
+        '123290334': {name: Bronze, barcode: '4042972142834', imageUrl: 'https://www.viva-decor.com/media/image/0d/a9/4e/123290334.jpg'}
+        '123290534': {name: Old Gold}
+        '123290634': {name: Orange Gold, barcode: '4042972142858', imageUrl: 'https://www.viva-decor.com/media/image/a8/b2/13/123290634.jpg'}
+        '123290934': {name: Rose Gold}
+        '123291034': {name: Copper, barcode: '4042972142872', imageUrl: 'https://www.viva-decor.com/media/image/c9/33/49/123291034.jpg'}
+        '123291334': {name: Yellowgold, imageUrl: 'https://www.viva-decor.com/media/image/18/86/4d/MayaGold_Gelbgold.jpg'}
+    - set: Acrylic Paint
+      url: https://www.viva-decor.com/en/paints-texture-paste/
+      volumeMl: 82
+      container: bottle
+      paints:
+        '125910013': {name: White, barcode: '4042972145316', imageUrl: 'https://www.viva-decor.com/media/image/3f/7e/26/1259_farbfaecher_fuer_variantensh5Cha56loe9x.jpg'}
+        '125910213': {name: Beige, barcode: '4042972145323', hex: '#EBD4B0', imageUrl: 'https://www.viva-decor.com/media/image/67/45/54/125910213CKeoNlCc9soIi.jpg'}
+        '125920013': {name: Yellow, barcode: '4042972145330', hex: '#FCE904', imageUrl: 'https://www.viva-decor.com/media/image/b3/c8/38/1259200139fG09wR5DDnQJ.jpg'}
+        '125920113': {name: Mustard, barcode: '4042972145347', hex: '#CC9E24', imageUrl: 'https://www.viva-decor.com/media/image/9b/5c/4f/125920113MDR3DzHbUayAg.jpg'}
+        '125920213': {name: Yellow Orange, barcode: '4042972145354', hex: '#FBB703', imageUrl: 'https://www.viva-decor.com/media/image/f6/49/4a/125920213ASoiH8yXluWNG.jpg'}
+        '125930013': {name: Orange, barcode: '4042972145361', hex: '#FF6620', imageUrl: 'https://www.viva-decor.com/media/image/17/36/c3/125930013wUPYQHooBrAKj.jpg'}
+        '125940013': {name: Red, barcode: '4042972145378', hex: '#F80721', imageUrl: 'https://www.viva-decor.com/media/image/fa/41/9e/125940013ZF9HJPTQoKkCb.jpg'}
+        '125940113': {name: Carmine Red, barcode: '4042972145385', hex: '#B32A27', imageUrl: 'https://www.viva-decor.com/media/image/6f/38/7e/125940113kFt87MzSTg5jr.jpg'}
+        '125940213': {name: Bordeaux, barcode: '4042972145392', hex: '#753138', imageUrl: 'https://www.viva-decor.com/media/image/36/fb/5c/125940213khf3NJHgX8yCa.jpg'}
+        '125940313': {name: Rose, barcode: '4042972145408', hex: '#FCA8B9', imageUrl: 'https://www.viva-decor.com/media/image/7d/da/6f/125940313Qr5SgQrjYQrs9.jpg'}
+        '125940413': {name: Pink, barcode: '4042972145415', hex: '#DF4589', imageUrl: 'https://www.viva-decor.com/media/image/1e/2a/66/125940413Y8YVlfMpErrR7.jpg'}
+        '125945013': {name: Middle Brown, barcode: '4042972145422', hex: '#634030', imageUrl: 'https://www.viva-decor.com/media/image/3c/32/33/1259450139YwOynXhE6cif.jpg'}
+        '125945113': {name: Nature, barcode: '4042972145439', hex: '#F0B8A0', imageUrl: 'https://www.viva-decor.com/media/image/71/b7/05/125945113LNGV7qiOGaF0L.jpg'}
+        '125945213': {name: Umbra, barcode: '4042972145446', hex: '#503629', imageUrl: 'https://www.viva-decor.com/media/image/3a/90/a1/125945213Qviu00Fl4mrh5.jpg'}
+        '125950013': {name: Violet, barcode: '4042972145453', hex: '#38316F', imageUrl: 'https://www.viva-decor.com/media/image/f0/7e/5d/125950013UnlN6T8wUmfYA.jpg'}
+        '125960013': {name: Blue, barcode: '4042972145460', hex: '#014B9F', imageUrl: 'https://www.viva-decor.com/media/image/7f/4a/99/125960013oQ7KCrah4b7NF.jpg'}
+        '125960113': {name: Middle Blue, barcode: '4042972145477', hex: '#69B1EB', imageUrl: 'https://www.viva-decor.com/media/image/52/8e/58/125960113rTLjlA56VORwd.jpg'}
+        '125960213': {name: Night Blue, barcode: '4042972145484', hex: '#063958', imageUrl: 'https://www.viva-decor.com/media/image/94/59/9c/125960213GpGORXwcq09LE.jpg'}
+        '125965013': {name: Turquoise, hex: '#82B6AA'}
+        '125970013': {name: Green, barcode: '4042972145507', hex: '#068751', imageUrl: 'https://www.viva-decor.com/media/image/c8/01/cb/125970013SnFKWhhJD2ajB.jpg'}
+        '125970113': {name: Pea Green, barcode: '4042972145514', hex: '#9AB141', imageUrl: 'https://www.viva-decor.com/media/image/52/7f/6b/125970113jSkX3jdU3G9Gh.jpg'}
+        '125970213': {name: Dark Green, barcode: '4042972145521', hex: '#084B46', imageUrl: 'https://www.viva-decor.com/media/image/3f/c1/d4/125970213ZmSLurAlMtgNc.jpg'}
+        '125970313': {name: Petrol, barcode: '4042972145538', hex: '#22747E', imageUrl: 'https://www.viva-decor.com/media/image/55/32/1b/125970313mpzrEy6WISrd6.jpg'}
+        '125980013': {name: Black, barcode: '4042972145545', hex: '#1A1F1E', imageUrl: 'https://www.viva-decor.com/media/image/74/20/a0/125980013szKKAdtJh7NP1.jpg'}
+    - set: Metallic Acrylic Paint
+      url: https://www.viva-decor.com/en/paints-texture-paste/
+      volumeMl: 250
+      container: bottle
+      paints:
+        '128020109': {name: Cream, barcode: '4042972186388', imageUrl: 'https://www.viva-decor.com/media/image/d2/c6/37/Metallic-Acrylfarbe-_Creme_201kLXiao0USUm8n.jpg'}
+        '128040109': {name: Rose, barcode: '4042972186395', imageUrl: 'https://www.viva-decor.com/media/image/45/b3/12/Metallic-Acrylfarbe-_Rose_401tGr8N4mNncTq8.jpg'}
+        '128040209': {name: Rosewood, barcode: '4042972186401', imageUrl: 'https://www.viva-decor.com/media/image/e3/6d/b2/Metallic-Acrylfarbe-_Rosenholz_402RIxT4JxAmYRG6.jpg'}
+        '128045109': {name: Nude, barcode: '4042972186418', imageUrl: 'https://www.viva-decor.com/media/image/63/30/46/Metallic-Acrylfarbe-_Nude_451hvpGHxvF0Hcnt.jpg'}
+        '128050109': {name: Lilac, barcode: '4042972186425', imageUrl: 'https://www.viva-decor.com/media/image/8b/44/ed/Metallic-Acrylfarbe-_Flieder_-501.jpg'}
+        '128050209': {name: Mauve, barcode: '4042972186432', imageUrl: 'https://www.viva-decor.com/media/image/da/aa/6c/Metallic-Acrylfarbe-_Mauve_502bUohPQJW5I9Sz.jpg'}
+        '128060109': {name: Sky Blue, barcode: '4042972186449', imageUrl: 'https://www.viva-decor.com/media/image/4f/b6/92/Metallic-Acrylfarbe-_Himmelblau_6014e0mNECOyxEwr.jpg'}
+        '128060209': {name: Blue-Grey, imageUrl: 'https://www.viva-decor.com/media/image/24/51/96/Metallic-Acrylfarbe-_Graublau_602dDROBnjMN2qw6.jpg'}
+        '128070109': {name: Pistachio, barcode: '4042972186463', imageUrl: 'https://www.viva-decor.com/media/image/8d/af/0a/Metallic-Acrylfarbe-_Pistazie_702.jpg'}
+        '128070209': {name: Light Green, barcode: '4042972186470', imageUrl: 'https://www.viva-decor.com/media/image/c6/9d/b5/Metallic-Acrylfarbe-_Pistazie_7011ACq90N2Wg8tT.jpg'}
+        '128070309': {name: Taupe, barcode: '4042972186487', imageUrl: 'https://www.viva-decor.com/media/image/73/7e/ab/Metallic-Acrylfarbe-_Taupe_703klqDuw99J4e8R.jpg'}
+        '128090109': {name: Silver, barcode: '4042972186494', imageUrl: 'https://www.viva-decor.com/media/image/82/ff/00/SilbersGjnoFXvyofom.jpg'}
+        '128090209': {name: Silver Gray, barcode: '4042972186500', imageUrl: 'https://www.viva-decor.com/media/image/bd/53/a5/SilbergraujaxhX0y6Epe6Z.jpg'}
+        '128090309': {name: Gold, imageUrl: 'https://www.viva-decor.com/media/image/42/23/cf/VD_Metallic-Acrylfarbe_Produkt-farbkreise.jpg'}
+        '128090409': {name: Champagne-Gold, imageUrl: 'https://www.viva-decor.com/media/image/d4/ea/bd/Metallic-Acrylfarbe-_Champagner-gold_904.jpg'}
+        '128090509': {name: Bronze, imageUrl: 'https://www.viva-decor.com/media/image/b6/2b/de/Metallic-Acrylfarbe-_Bronze.jpg'}
+        '128090609': {name: Copper, imageUrl: 'https://www.viva-decor.com/media/image/18/82/d3/metalic-farbe-kupfer.jpg'}
+        '128090709': {name: Anthracite, barcode: '4042972186555', imageUrl: 'https://www.viva-decor.com/media/image/8b/7f/5d/AnthrazitmAQNVfUOpfBrI.jpg'}
+        '128090809': {name: Mother-Of-Pearl, imageUrl: 'https://www.viva-decor.com/media/image/40/f1/84/Metallic-Acrylfarbe-_Perlmutt_908eTnDcmhIBqqOW.jpg'}
+        '128090909': {name: Red-Gold, barcode: '4042972186579', imageUrl: 'https://www.viva-decor.com/media/image/dd/dc/9d/Metallic-Acrylfarbe-_Rot-Gold_909.jpg'}
+    - set: Chalk Paint
+      url: https://www.viva-decor.com/en/paints-texture-paste/
+      volumeMl: 250
+      container: jar
+      paints:
+        '124010050': {name: Arctic Snow, imageUrl: 'https://www.viva-decor.com/media/image/75/d0/93/1_Chalk-Paint__Shop-Startbild_mit-Farbkreisen.jpg'}
+        '124010150': {name: White Chocolate, barcode: '4042972184391', hex: '#FFFFF4', imageUrl: 'https://www.viva-decor.com/media/image/31/52/e8/Chalk-Paint_White-Chocolate_124010150vvggeToApe4G0.jpg'}
+        '124020050': {name: Melted Vanilla, barcode: '4042972133429', hex: '#FFFEA6', imageUrl: 'https://www.viva-decor.com/media/image/cc/9b/4f/Chalk-Paint_Melted-Vanilla_124020050Iaeh5xzpVRLLd.jpg'}
+        '124020150': {name: Spring Queen, barcode: '4042972184414', hex: '#FFFA22', imageUrl: 'https://www.viva-decor.com/media/image/e7/45/da/Chalk-Paint_Spring-Queen_124020150QaZK8iR6d0O5F.jpg'}
+        '124030150': {name: Peach Melba, barcode: '4042972143299', hex: '#FEE8BD', imageUrl: 'https://www.viva-decor.com/media/image/aa/30/11/Chalk-Paint__Pfirsich-Melba_124030150PgnYwRPD0lL2P.jpg'}
+        '124040050': {name: Poppy Red, barcode: '4042972184438', hex: '#EC273E', imageUrl: 'https://www.viva-decor.com/media/image/22/15/b1/Chalk-Paint__Poppy-Red_124040050.jpg'}
+        '124040150': {name: Powder Pink, barcode: '4042972143312', hex: '#DCBEBC', imageUrl: 'https://www.viva-decor.com/media/image/56/c5/ae/Chalk-Paint__Powder-Pink_124040150.jpg'}
+        '124040250': {name: Coral Reef, hex: '#FE8575', imageUrl: 'https://www.viva-decor.com/media/image/72/2f/68/Chalk-Paint_Coral-Reef_124040250NhuWjlKmksh5N.jpg'}
+        '124040350': {name: Purple Night, barcode: '4042972184469', hex: '#BF4085', imageUrl: 'https://www.viva-decor.com/media/image/2c/d5/1f/Chalk-Paint__Purple-Night_124040350.jpg'}
+        '124040550': {name: Lavender Mood, barcode: '4042972184476', hex: '#A14D8A', imageUrl: 'https://www.viva-decor.com/media/image/0e/d0/2b/Chalk-Paint__Lavender-Mood_124040550.jpg'}
+        '124040650': {name: Skin Blush, hex: '#B97C79', imageUrl: 'https://www.viva-decor.com/media/image/c1/16/8d/Chalk-Paint_Skin-Blush_124040650G14qjZr37RNDF.jpg'}
+        '124040750': {name: Rosewood Dream, hex: '#947778', imageUrl: 'https://www.viva-decor.com/media/image/41/0c/7a/Chalk-Paint_Rosewood-Dream_124040750INoV6mH3ToVS3.jpg'}
+        '124040850': {name: Rust Red, hex: '#844752', imageUrl: 'https://www.viva-decor.com/media/image/1c/97/37/Chalk-Paint_Rust-Red_1240408502RJ4RYHvJ4NQx.jpg'}
+        '124045250': {name: Forest Camouflage, barcode: '4042972184513', hex: '#736A61', imageUrl: 'https://www.viva-decor.com/media/image/e2/3f/b2/Chalk-Paint__Forest-Camouflage-_124045250.jpg'}
+        '124050150': {name: Violet Melody, barcode: '4042972184520', hex: '#ECE3EB', imageUrl: 'https://www.viva-decor.com/media/image/46/74/3f/Chalk-Paint__Violet-Melody_124050150.jpg'}
+        '124060150': {name: Misty Forest, barcode: '4042972143275', hex: '#AECDD2', imageUrl: 'https://www.viva-decor.com/media/image/23/6c/5c/Chalk-Paint__Misty-Forest_124060150.jpg'}
+        '124060250': {name: Dove Wing, barcode: '4042972133283', hex: '#7190A1', imageUrl: 'https://www.viva-decor.com/media/image/32/86/d3/Chalk-Paint__Dove-Wing_124060250.jpg'}
+        '124060350': {name: Blue Feather, barcode: '4042972184551', hex: '#164A80', imageUrl: 'https://www.viva-decor.com/media/image/69/c7/67/Chalk-Paint__Blue-Feather_124060350.jpg'}
+        '124070150': {name: Soft Mint, barcode: '4042972143305', hex: '#B7E2DA', imageUrl: 'https://www.viva-decor.com/media/image/4a/81/92/Chalk-Paint_Soft-Mint_124070150U0qBWfZ3hwfYs.jpg'}
+        '124070250': {name: Sea Soul, barcode: '4042972184575', hex: '#0299A9', imageUrl: 'https://www.viva-decor.com/media/image/6b/41/20/Chalk-Paint__Sea-Soul_124070250.jpg'}
+        '124070350': {name: Sunlight Green, barcode: '4042972133290', hex: '#D1DABB', imageUrl: 'https://www.viva-decor.com/media/image/05/b1/18/Chalk-Paint_Sunlight-Green_124070350Sc0xGHHErLarj.jpg'}
+        '124070450': {name: Smoky Blue, barcode: '4042972184599', hex: '#2D798E', imageUrl: 'https://www.viva-decor.com/media/image/d2/cf/df/Chalk-Paint_Smoky-Blue_124070450.jpg'}
+        '124070850': {name: Green Memories, hex: '#709784', imageUrl: 'https://www.viva-decor.com/media/image/f8/59/25/Chalk-Paint_Green-Memories_124070850szT5UxKyfBs2l.jpg'}
+        '124070950': {name: Misty Green, hex: '#5C746B', imageUrl: 'https://www.viva-decor.com/media/image/20/8a/60/Chalk-Paint_Misty-Green_124070950duhPe8n1OvH6m.jpg'}
+        '124071050': {name: Green Petrol, barcode: '4042972184629', hex: '#295D61', imageUrl: 'https://www.viva-decor.com/media/image/b6/1b/e6/Chalk-Paint_GreenPetrol_124071050.jpg'}
+        '124080050': {name: Carbon Black, barcode: '4042972184698', hex: '#121A1C', imageUrl: 'https://www.viva-decor.com/media/image/67/84/cc/Chalk-Paint_Carbon-Black_124080050.jpg'}
+        '124080150': {name: Silver Moon, barcode: '4042972143282', hex: '#D1D7D1', imageUrl: 'https://www.viva-decor.com/media/image/5c/c2/06/Chalk-Paint_Silver-Moon_124080150.jpg'}
+        '124080250': {name: Shadow Grey, barcode: '4042972133306', hex: '#60696C', imageUrl: 'https://www.viva-decor.com/media/image/d4/b0/c8/Chalk-Paint_ShadowGrey_124080250.jpg'}
+        '124080350': {name: Midnight Sky, barcode: '4042972184650', hex: '#394345', imageUrl: 'https://www.viva-decor.com/media/image/3c/a6/1f/Chalk-Paint_MidnightSky_124080350.jpg'}
+        '124080450': {name: Warm Taupe, barcode: '4042972184667', hex: '#AC9B8C', imageUrl: 'https://www.viva-decor.com/media/image/6b/c3/f7/Chalk-Paint_Warm-Taupe_124080450.jpg'}
+        '124080550': {name: Granite Stone, hex: '#9D9BA1', imageUrl: 'https://www.viva-decor.com/media/image/b6/e1/fa/Chalk-Paint_Grau6BUJoAaSZfsJG.jpg'}
+        '124080950': {name: Platinum Grey, barcode: '4042972184681', hex: '#989C9B', imageUrl: 'https://www.viva-decor.com/media/image/61/98/a5/Chalk-Paint_Platinum-Grey_124080950.jpg'}
+    - set: Blob Paint
+      url: https://www.viva-decor.com/en/paints-texture-paste/
+      volumeMl: 90
+      container: bottle
+      paints:
+        '131910010': {name: White, barcode: '4042972167721', imageUrl: 'https://www.viva-decor.com/media/image/33/0a/aa/blob-paint-tube-mit-farbkreisen.jpg'}
+        '131910210': {name: Cream, hex: '#FFEBBB', imageUrl: 'https://www.viva-decor.com/media/image/6f/d4/02/131910210_BlobPaint_Pastell_Creme_90ml.jpg'}
+        '131920010': {name: Yellow, barcode: '4042972167745', hex: '#EBD200', imageUrl: 'https://www.viva-decor.com/media/image/a8/6e/87/131920010_BlobPaint_gelb_1.jpg'}
+        '131920110': {name: Curry, hex: '#E4C34D', imageUrl: 'https://www.viva-decor.com/media/image/89/2a/61/131920110_BlobPaint_Pastell_Curry_90ml.jpg'}
+        '131930010': {name: Orange, barcode: '4042972167769', hex: '#F06000', imageUrl: 'https://www.viva-decor.com/media/image/4a/3d/93/131930010_BlobPaint_orange_1.jpg'}
+        '131940010': {name: Red, barcode: '4042972167783', hex: '#BD0122', imageUrl: 'https://www.viva-decor.com/media/image/a2/17/57/131940010_BlobPaint_rot_1.jpg'}
+        '131940110': {name: Rose, barcode: '4042972167806', hex: '#F688E3', imageUrl: 'https://www.viva-decor.com/media/image/86/ff/a5/131940110_BlobPaint_rosa_1.jpg'}
+        '131940210': {name: Magenta, barcode: '4042972167820', hex: '#9F055E', imageUrl: 'https://www.viva-decor.com/media/image/3b/9d/c7/131940210_BlobPaint_magenta_1.jpg'}
+        '131940310': {name: Rosewood, hex: '#E3B4BA', imageUrl: 'https://www.viva-decor.com/media/image/f9/ec/9b/131940310_BlobPaint_Pastell_Rosenholz_90ml.jpg'}
+        '131945110': {name: Taupe, hex: '#A89E9D', imageUrl: 'https://www.viva-decor.com/media/image/1d/e6/22/131945110_BlobPaint_Pastell_Taupe_90ml.jpg'}
+        '131950010': {name: Violet, barcode: '4042972167844', hex: '#25034E', imageUrl: 'https://www.viva-decor.com/media/image/5e/cc/6e/131950010_BlobPaint_violett_1.jpg'}
+        '131950110': {name: Purple, barcode: '4042972167868', hex: '#7908B0', imageUrl: 'https://www.viva-decor.com/media/image/d2/5c/8d/131950110_BlobPaint_lila_1.jpg'}
+        '131960010': {name: Blue, barcode: '4042972167882', hex: '#031F5A', imageUrl: 'https://www.viva-decor.com/media/image/a4/69/b8/131960010_BlobPaint_blau_1.jpg'}
+        '131960110': {name: Light Blue, barcode: '4042972167905', hex: '#132CAC', imageUrl: 'https://www.viva-decor.com/media/image/54/f8/3c/131960110_BlobPaint_hellblau_1.jpg'}
+        '131960210': {name: Nordic Blue, hex: '#99BED1', imageUrl: 'https://www.viva-decor.com/media/image/d9/03/63/131960210_BlobPaint_Pastell_NordischBlau_90ml.jpg'}
+        '131965010': {name: Turquoise, barcode: '4042972167929', hex: '#0B6C6D', imageUrl: 'https://www.viva-decor.com/media/image/9b/f9/5a/131965010_BlobPaint_tuerkis_1EFSIVwf8gGJVg.jpg'}
+        '131970010': {name: Green, barcode: '4042972167943', hex: '#006327', imageUrl: 'https://www.viva-decor.com/media/image/7b/3d/f7/131970010_BlobPaint_gruen_1.jpg'}
+        '131970110': {name: Light Green, barcode: '4042972167967', hex: '#6F9F1B', imageUrl: 'https://www.viva-decor.com/media/image/25/05/9d/131970110_BlobPaint_hellgruen_1.jpg'}
+        '131970210': {name: Petrol, barcode: '4042972167981', hex: '#074646', imageUrl: 'https://www.viva-decor.com/media/image/26/fa/92/131970210_BlobPaint_petrol_1.jpg'}
+        '131970310': {name: Sage, imageUrl: 'https://www.viva-decor.com/media/image/5b/78/78/131970310_BlobPaint_Pastell_Salbei_90ml.jpg'}
+        '131980010': {name: Black, barcode: '4042972168001', hex: '#000000', imageUrl: 'https://www.viva-decor.com/media/image/74/60/32/131980010_BlobPaint_schwarz_1.jpg'}
+        '131980110': {name: Grey, barcode: '4042972168025', hex: '#898381', imageUrl: 'https://www.viva-decor.com/media/image/a5/a1/62/131980110_BlobPaint_grau_1.jpg'}
+    - set: Blob Paint Metallic
+      url: https://www.viva-decor.com/en/paints-texture-paste/
+      volumeMl: 90
+      container: bottle
+      paints:
+        '131990110': {name: Silver, barcode: '4042972172701', imageUrl: 'https://www.viva-decor.com/media/image/bf/0b/a7/1319901_BlobPaint_metallic_silber.jpg'}
+        '131990210': {name: Gold, barcode: '4042972172756', imageUrl: 'https://www.viva-decor.com/media/image/b4/30/bf/13199_BlobPaint_Metallic_Hauptbild_farbvarianten_90ml.jpg'}
+        '131990310': {name: Champagne, barcode: '4042972172749', imageUrl: 'https://www.viva-decor.com/media/image/56/ce/f0/1319903_BlobPaint_metallic_champagner.jpg'}
+        '131990410': {name: Rosegold, barcode: '4042972172718', imageUrl: 'https://www.viva-decor.com/media/image/07/0e/52/1319904_BlobPaint_metallic_rosegold.jpg'}
+        '131990510': {name: Copper, imageUrl: 'https://www.viva-decor.com/media/image/a3/0d/18/1319905_BlobPaint_metallic_kupfer.jpg'}
+        '131990610': {name: Steel, imageUrl: 'https://www.viva-decor.com/media/image/d9/20/d7/1319906_BlobPaint_metallic_stahl.jpg'}
+    - set: Blob Paint Glitter
+      url: https://www.viva-decor.com/en/paints-texture-paste/
+      volumeMl: 90
+      container: bottle
+      paints:
+        '131992010': {name: Gold, barcode: '4042972172596', imageUrl: 'https://www.viva-decor.com/media/image/db/3a/89/13199_BlobPaint_Glitter_Hauptbild_farbvarianten_90ml.jpg'}
+        '131992110': {name: Silver, barcode: '4042972172602', imageUrl: 'https://www.viva-decor.com/media/image/9e/d8/9d/1319921_BlobPaint_Glitter_silber.jpg'}
+        '131992210': {name: Hologram}
+        '131992310': {name: Bronze, barcode: '4042972172619', imageUrl: 'https://www.viva-decor.com/media/image/a1/21/6d/1319923_BlobPaint_Glitter_bronze.jpg'}
+        '131992410': {name: Copper, barcode: '4042972172633', imageUrl: 'https://www.viva-decor.com/media/image/c1/52/7f/1319924_BlobPaint_Glitter_kupfer.jpg'}
+        '131992510': {name: Rosegold, barcode: '4042972172626', imageUrl: 'https://www.viva-decor.com/media/image/e4/84/cc/1319925_BlobPaint_Glitter_rosegold.jpg'}
+    - set: Pouring All in One
+      url: https://www.viva-decor.com/en/paints-texture-paste/
+      volumeMl: 90
+      container: bottle
+      paints:
+        '131710013': {name: White, imageUrl: 'https://www.viva-decor.com/media/image/d7/g0/53/1317_Pouring_AllinOne_Farbvariantenh3g7mZoTzqnLy.jpg'}
+        '131710113': {name: Beige, barcode: '4042972178260', imageUrl: 'https://www.viva-decor.com/media/image/25/81/7f/131710113_Pouring_AllinOne_BeigeN7Phn3xI6Ac85.jpg'}
+        '131720013': {name: Yellow, barcode: '4042972178277', imageUrl: 'https://www.viva-decor.com/media/image/79/a7/67/131720013_Pouring_AllinOne_GelbJf5fQWCXJAc0C.jpg'}
+        '131720213': {name: Yellow Orange, barcode: '4042972178284', imageUrl: 'https://www.viva-decor.com/media/image/15/86/fc/131720213_Pouring_AllinOne_GelborangeV6ECVE34wmkVR.jpg'}
+        '131730013': {name: Orange, barcode: '4042972178291', imageUrl: 'https://www.viva-decor.com/media/image/f0/77/76/131730013_Pouring_AllinOne_OrangeN7vzwpMUQHOKj.jpg'}
+        '131740013': {name: Red, barcode: '4042972178307', imageUrl: 'https://www.viva-decor.com/media/image/15/6f/0d/131740013_Pouring_AllinOne_RotXq9OLnC9XghQJ.jpg'}
+        '131740113': {name: Pink, barcode: '4042972178314', imageUrl: 'https://www.viva-decor.com/media/image/b3/65/b5/131740113_Pouring_AllinOne_PinkgwPavbWvsmV7L.jpg'}
+        '131740213': {name: Rose, barcode: '4042972178321', imageUrl: 'https://www.viva-decor.com/media/image/cf/68/30/131740213_Pouring_AllinOne_RosevHg5jC6MIo6RV.jpg'}
+        '131750013': {name: Purple, barcode: '4042972178338', imageUrl: 'https://www.viva-decor.com/media/image/99/b6/03/131750013_Pouring_AllinOne_LilaEBe66ws38zi8q.jpg'}
+        '131760013': {name: Blue, imageUrl: 'https://www.viva-decor.com/media/image/7c/b2/cd/131760013_Pouring_AllinOne_BlauCk2e8GHwV6mxu.jpg'}
+        '131760113': {name: Night Blue, barcode: '4042972178352', imageUrl: 'https://www.viva-decor.com/media/image/1e/f5/9c/131760113_Pouring_AllinOne_Nachtblau2LmQ8SAdfSeS5.jpg'}
+        '131760213': {name: Middle Blue, barcode: '4042972178369', imageUrl: 'https://www.viva-decor.com/media/image/41/a7/46/131760213_Pouring_AllinOne_MittelblauI6y7gAROIkqqt.jpg'}
+        '131765013': {name: Turquoise}
+        '131770013': {name: Green, imageUrl: 'https://www.viva-decor.com/media/image/92/9c/ae/131770013_Pouring_AllinOne_GruenEac5kNY0owPLN.jpg'}
+        '131770113': {name: Petrol, barcode: '4042972178390', imageUrl: 'https://www.viva-decor.com/media/image/fa/ed/b2/131770113_Pouring_AllinOne_PetrolEkdte62TsZffd.jpg'}
+        '131770313': {name: Pea Green, barcode: '4042972178406', imageUrl: 'https://www.viva-decor.com/media/image/fd/5e/2a/131770313_Pouring_AllinOne_Maigruenfv6zSQrG7QC8l.jpg'}
+        '131780013': {name: Black, barcode: '4042972178413', imageUrl: 'https://www.viva-decor.com/media/image/ca/9c/2b/131780013_Pouring_AllinOne_SchwarzvGpNMKsx8THUY.jpg'}
+        '131780113': {name: Grey, barcode: '4042972178420', imageUrl: 'https://www.viva-decor.com/media/image/d7/8b/2a/131780113_Pouring_AllinOne_GraunNQmjPt120Dab.jpg'}
+    - set: ZEN Pen
+      url: https://www.viva-decor.com/en/paints-texture-paste/
+      volumeMl: 28
+      container: bottle
+      paints:
+        '115810101': {name: Snow, barcode: '4042972138882', imageUrl: 'https://www.viva-decor.com/media/image/7c/9e/b7/1158_farbfaecher_fuer_variantennOuD83uFQuU1m.jpg'}
+        '115810201': {name: Shell, barcode: '4042972138899', imageUrl: 'https://www.viva-decor.com/media/image/b2/67/9a/115810201.jpg'}
+        '115820101': {name: Sun, barcode: '4042972138905', imageUrl: 'https://www.viva-decor.com/media/image/99/69/ec/115820101.jpg'}
+        '115820201': {name: Searose, barcode: '4042972138912', imageUrl: 'https://www.viva-decor.com/media/image/47/4c/2f/115820201.jpg'}
+        '115830001': {name: Mango, barcode: '4042972138929', imageUrl: 'https://www.viva-decor.com/media/image/db/19/0c/115830001.jpg'}
+        '115840001': {name: Poppy, barcode: '4042972138936', imageUrl: 'https://www.viva-decor.com/media/image/32/d5/f3/115840001.jpg'}
+        '115840901': {name: Dahlia, barcode: '4042972138943', imageUrl: 'https://www.viva-decor.com/media/image/89/19/77/115840901.jpg'}
+        '115850001': {name: Viola, barcode: '4042972138950', imageUrl: 'https://www.viva-decor.com/media/image/e4/30/10/115850001.jpg'}
+        '115850101': {name: Lotus, barcode: '4042972138967', imageUrl: 'https://www.viva-decor.com/media/image/df/69/9f/115850101.jpg'}
+        '115850601': {name: Orchid, barcode: '4042972138974', imageUrl: 'https://www.viva-decor.com/media/image/a7/c3/d7/115850601.jpg'}
+        '115860001': {name: Lapis Lazuli, barcode: '4042972138981', imageUrl: 'https://www.viva-decor.com/media/image/a1/7b/36/115860001.jpg'}
+        '115860101': {name: Aqua, barcode: '4042972138998', imageUrl: 'https://www.viva-decor.com/media/image/03/5a/77/115860101.jpg'}
+        '115865001': {name: Lagoon, barcode: '4042972139001', imageUrl: 'https://www.viva-decor.com/media/image/44/46/a5/115865001.jpg'}
+        '115870001': {name: Grass, barcode: '4042972139018', imageUrl: 'https://www.viva-decor.com/media/image/77/98/68/115870001.jpg'}
+        '115870101': {name: Mint, barcode: '4042972139025', imageUrl: 'https://www.viva-decor.com/media/image/9a/5b/4c/115870101.jpg'}
+        '115870201': {name: Emerald, barcode: '4042972139032', imageUrl: 'https://www.viva-decor.com/media/image/73/fc/13/115870201.jpg'}
+        '115870501': {name: Bamboo, barcode: '4042972139049', imageUrl: 'https://www.viva-decor.com/media/image/c7/77/ca/115870501.jpg'}
+        '115880001': {name: Night, barcode: '4042972139056', imageUrl: 'https://www.viva-decor.com/media/image/1b/23/21/115880001FO5kMN6Ivy0Zy.jpg'}
+        '115890501': {name: Silver Luster, barcode: '4042972139063', imageUrl: 'https://www.viva-decor.com/media/image/1a/33/bf/115890501.jpg'}
+    - set: Pearl-Pen
+      url: https://www.viva-decor.com/en/paints-texture-paste/
+      volumeMl: 28
+      container: bottle
+      paints:
+        '116200101': {name: Transparent, barcode: '4042972162597', imageUrl: 'https://www.viva-decor.com/media/image/7c/17/6e/1162_farbfaecher_fuer_varianten.jpg'}
+        '116210101': {name: Ice White, barcode: '4042972162009', imageUrl: 'https://www.viva-decor.com/media/image/72/b2/16/116210101.jpg'}
+        '116210201': {name: Cream, barcode: '4042972162016', imageUrl: 'https://www.viva-decor.com/media/image/dc/12/bb/116210201.jpg'}
+        '116220101': {name: Sun Yellow, barcode: '4042972162092', imageUrl: 'https://www.viva-decor.com/media/image/1f/0d/37/116220101.jpg'}
+        '116220201': {name: Pastel Yellow, barcode: '4042972162054', imageUrl: 'https://www.viva-decor.com/media/image/b7/e4/5e/116220201.jpg'}
+        '116230001': {name: Orange, barcode: '4042972162269', imageUrl: 'https://www.viva-decor.com/media/image/b5/09/5f/116230001.jpg'}
+        '116240001': {name: Red, barcode: '4042972162276', imageUrl: 'https://www.viva-decor.com/media/image/1a/08/a0/116240001.jpg'}
+        '116240901': {name: Pearl Pink, barcode: '4042972162658', imageUrl: 'https://www.viva-decor.com/media/image/68/70/1e/116240901.jpg'}
+        '116250001': {name: Violet, barcode: '4042972162108', imageUrl: 'https://www.viva-decor.com/media/image/a3/bc/99/116250001.jpg'}
+        '116250101': {name: Lilac, barcode: '4042972162146', imageUrl: 'https://www.viva-decor.com/media/image/e8/2c/ec/116250101iO6SXS86CuVpe.jpg'}
+        '116250601': {name: Magenta}
+        '116260001': {name: Blue, barcode: '4042972162283', imageUrl: 'https://www.viva-decor.com/media/image/72/41/87/116260001.jpg'}
+        '116260101': {name: Light Blue, barcode: '4042972162139', imageUrl: 'https://www.viva-decor.com/media/image/d8/c1/be/116260101.jpg'}
+        '116265001': {name: Turquoise, barcode: '4042972162290', imageUrl: 'https://www.viva-decor.com/media/image/93/20/2e/116265001.jpg'}
+        '116270001': {name: Green, barcode: '4042972162115', imageUrl: 'https://www.viva-decor.com/media/image/30/81/54/116270001.jpg'}
+        '116270101': {name: Light Green, barcode: '4042972162122', imageUrl: 'https://www.viva-decor.com/media/image/eb/85/71/116270101.jpg'}
+        '116270201': {name: Emerald, barcode: '4042972162528', imageUrl: 'https://www.viva-decor.com/media/image/53/25/b6/116270201.jpg'}
+        '116270501': {name: Kiwi, barcode: '4042972162566', imageUrl: 'https://www.viva-decor.com/media/image/96/93/6d/116270501.jpg'}
+        '116280001': {name: Black, barcode: '4042972162306', imageUrl: 'https://www.viva-decor.com/media/image/99/d4/bb/116280001.jpg'}
+        '116290101': {name: Gold, barcode: '4042972162160', imageUrl: 'https://www.viva-decor.com/media/image/19/a7/4d/116290101.jpg'}
+        '116290201': {name: Silver, barcode: '4042972162177', imageUrl: 'https://www.viva-decor.com/media/image/92/a3/ab/116290201.jpg'}
+        '116290301': {name: Bronze, barcode: '4042972162191', imageUrl: 'https://www.viva-decor.com/media/image/77/f2/24/116290301.jpg'}
+        '116290401': {name: Copper, barcode: '4042972162184', imageUrl: 'https://www.viva-decor.com/media/image/eb/0b/05/116290401.jpg'}
+        '116290501': {name: Silver Chrome, barcode: '4042972162313', imageUrl: 'https://www.viva-decor.com/media/image/7a/6d/18/116290501.jpg'}
+    - set: German Glitter
+      url: https://www.viva-decor.com/en/paints-texture-paste/
+      volumeMl: 28
+      container: bottle
+      paints:
+        '122810101': {name: Champagne}
+        '122840101': {name: Chili Red, barcode: '4042972166519', imageUrl: 'https://www.viva-decor.com/media/image/78/22/0c/German_Glitter_Rot.jpg'}
+        '122850001': {name: Violet, barcode: '4042972166526', imageUrl: 'https://www.viva-decor.com/media/image/b6/66/5e/German_Glitter_Violet.jpg'}
+        '122850101': {name: Fuchsia, barcode: '4042972166533', imageUrl: 'https://www.viva-decor.com/media/image/60/74/a8/German_Glitter_Fuchsia.jpg'}
+        '122860201': {name: Azure Blue, barcode: '4042972166557', imageUrl: 'https://www.viva-decor.com/media/image/09/0c/63/1228_farbfaecher_fuer_varianten.jpg'}
+        '122870101': {name: Pea Green, barcode: '4042972166564', imageUrl: 'https://www.viva-decor.com/media/image/15/42/a7/German_Glitter_Maigruenroni3D7Dc2p2h.jpg'}
+        '122870201': {name: Emerald, barcode: '4042972166571', imageUrl: 'https://www.viva-decor.com/media/image/36/aa/2d/German_Glitter_Smaragd.jpg'}
+        '122890101': {name: Gold, barcode: '4042972166588', imageUrl: 'https://www.viva-decor.com/media/image/c1/2d/d4/German_Glitter_Gold.jpg'}
+        '122890201': {name: Silver, barcode: '4042972166595', imageUrl: 'https://www.viva-decor.com/media/image/34/54/44/German_Glitter_Silber.jpg'}
+        '122890301': {name: Hologram, barcode: '4042972166601', imageUrl: 'https://www.viva-decor.com/media/image/51/d4/9e/German_Glitter_Hologramm.jpg'}
+        '122890401': {name: Copper, barcode: '4042972166618', imageUrl: 'https://www.viva-decor.com/media/image/0f/91/b3/German_Glitter_Kupfer.jpg'}
+    - set: '3D Stamp- and Paperpaint'
+      url: https://www.viva-decor.com/en/paints-texture-paste/
+      volumeMl: 50
+      container: jar
+      paints:
+        '119300036': {name: Transparent, barcode: '4042972611842', imageUrl: 'https://www.viva-decor.com/media/image/17/aa/b9/119300036.jpg'}
+        '119310036': {name: White, barcode: '4042972617677', imageUrl: 'https://www.viva-decor.com/media/image/8c/g0/43/119310036.jpg'}
+        '119380036': {name: Black, barcode: '4042972208202', imageUrl: 'https://www.viva-decor.com/media/image/4c/a4/e0/119380036.jpg'}
+        '119390136': {name: Gold, barcode: '4042972617660', imageUrl: 'https://www.viva-decor.com/media/image/0f/fd/2f/119390136.jpg'}
+        '119390236': {name: Silver, barcode: '4042972617684', imageUrl: 'https://www.viva-decor.com/media/image/b8/a0/7b/119390236.jpg'}
+        '119390436': {name: Copper, barcode: '4042972617691', imageUrl: 'https://www.viva-decor.com/media/image/29/f7/e9/119390436.jpg'}
+        '119390536': {name: Walnutbrown Metallic, barcode: '4042972617707', imageUrl: 'https://www.viva-decor.com/media/image/19/c5/f0/119390536.jpg'}
+        '119390636': {name: Moss Green Metallic, barcode: '4042972617714', imageUrl: 'https://www.viva-decor.com/media/image/d2/c8/8b/119390636.jpg'}
+        '119390736': {name: Lime Green Metallic, barcode: '4042972617721', imageUrl: 'https://www.viva-decor.com/media/image/b7/60/66/119390736.jpg'}
+        '119390836': {name: Light Blue Metallic, barcode: '4042972617738', imageUrl: 'https://www.viva-decor.com/media/image/6a/74/56/119390836.jpg'}
+        '119390936': {name: Turquoise Metallic, barcode: '4042972611811', imageUrl: 'https://www.viva-decor.com/media/image/16/cd/5d/119390936.jpg'}
+        '119391036': {name: Rose Metallic, barcode: '4042972617745', imageUrl: 'https://www.viva-decor.com/media/image/6a/25/f6/119391036.jpg'}
+        '119391136': {name: Violet Metallic, barcode: '4042972617752', imageUrl: 'https://www.viva-decor.com/media/image/39/79/a9/119391136.jpg'}
+        '119391236': {name: Carmine Metallic}
+        '119391336': {name: Grassgreen Metallic, barcode: '4042972611804', imageUrl: 'https://www.viva-decor.com/media/image/e3/dd/de/119391336.jpg'}
+        '119391436': {name: Magenta Metallic, barcode: '4042972611835', imageUrl: 'https://www.viva-decor.com/media/image/57/9b/89/119391436.jpg'}
+        '119391536': {name: Steel Metallic, barcode: '4042972611828', imageUrl: 'https://www.viva-decor.com/media/image/a0/00/11/119391536PXuOOJqzvYSFc.jpg'}
+        '119391636': {name: Silvergold Metallic, imageUrl: 'https://www.viva-decor.com/media/image/cb/0f/be/119391636.jpg'}
+        '119391736': {name: Light Gold, imageUrl: 'https://www.viva-decor.com/media/image/2c/54/38/1193_farbfaecher_fuer_varianten.jpg'}
+    - set: Crackling-Color
+      url: https://www.viva-decor.com/en/paints-texture-paste/
+      volumeMl: 250
+      container: jar
+      paints:
+        '112200050': {name: Transparent, barcode: '4042972127886', imageUrl: 'https://www.viva-decor.com/media/image/f4/2f/e3/1122_varianten_farbfaecher.jpg'}
+        '112210050': {name: White, barcode: '4042972128197', imageUrl: 'https://www.viva-decor.com/media/image/bf/e9/84/112210050_weiss.jpg'}
+        '112280050': {name: Black, barcode: '4042972128432', imageUrl: 'https://www.viva-decor.com/media/image/28/9f/12/112280050_schwarz.jpg'}
+        '112290350': {name: Gold, barcode: '4042972128074', imageUrl: 'https://www.viva-decor.com/media/image/31/7a/9b/112290350_gold.jpg'}
+        '112290450': {name: Silver, barcode: '4042972128081', imageUrl: 'https://www.viva-decor.com/media/image/c3/a4/ff/112290450_silber.jpg'}
+        '112290550': {name: Bronze, barcode: '4042972128111', imageUrl: 'https://www.viva-decor.com/media/image/34/00/04/112290550_bronze.jpg'}
+    - set: Window Color
+      url: https://www.viva-decor.com/en/paints-texture-paste/
+      volumeMl: 80
+      container: bottle
+      paints:
+        '126300012': {name: Transparent, barcode: '4042972178673', imageUrl: 'https://www.viva-decor.com/media/image/ca/0f/a9/window-color-allefarben.jpg'}
+        '126310012': {name: Snow White, barcode: '4042972171995', hex: '#FBF9F6', imageUrl: 'https://www.viva-decor.com/media/image/27/83/2a/126310012_window_color_schneeweissFQhYlSnUOo8Tr.jpg'}
+        '126310112': {name: Wool White, hex: '#FBF8EC', imageUrl: 'https://www.viva-decor.com/media/image/31/97/39/126310112_window_color_wollweissULR6tfl9kU4wg.jpg'}
+        '126310212': {name: Honey Yellow, barcode: '4042972171872', hex: '#FFEAA9', imageUrl: 'https://www.viva-decor.com/media/image/a3/93/59/126310212_window_color_honiggelbmy2i5IFstuiOi.jpg'}
+        '126320012': {name: Lemon Yellow, barcode: '4042972178703', hex: '#FFDB00', imageUrl: 'https://www.viva-decor.com/media/image/a7/b9/b6/126320012_window_color_zitronengelbBoIMQqfuUkKb5.jpg'}
+        '126320112': {name: Sunny Yellow, barcode: '4042972171889', hex: '#FFE500', imageUrl: 'https://www.viva-decor.com/media/image/85/60/ea/126320112_window_color_sonnengelbPnKJe89T6lVo3.jpg'}
+        '126330212': {name: Orange, barcode: '4042972178710', hex: '#E0580A', imageUrl: 'https://www.viva-decor.com/media/image/c0/5e/bc/1263_30212_window_color_orangeYso5x8OrhLFRE.jpg'}
+        '126330312': {name: Skin, hex: '#DA9A6E', imageUrl: 'https://www.viva-decor.com/media/image/47/bd/1d/126330312_window_color_hautvz46OlAbqs8z8.jpg'}
+        '126340012': {name: Fire Red, barcode: '4042972178727', hex: '#B8240A', imageUrl: 'https://www.viva-decor.com/media/image/f5/7d/ba/126340012_window_color_feuerrot0RVlIdzM5RsLd.jpg'}
+        '126340112': {name: Carmine Red, barcode: '4042972171896', hex: '#BA0F18', imageUrl: 'https://www.viva-decor.com/media/image/d1/ce/ec/126340112_window_color_karminrotgi1yzqnF3kiza.jpg'}
+        '126340212': {name: Dusty Pink, barcode: '4042972171469', hex: '#E4D4D5', imageUrl: 'https://www.viva-decor.com/media/image/b2/83/66/126340212_window_color_altrosahEVg3rxau7vWh.jpg'}
+        '126345012': {name: Chocolate Brown, barcode: '4042972178734', hex: '#6F4537', imageUrl: 'https://www.viva-decor.com/media/image/bc/d8/36/126345012_window_color_schokobraunL1skMrckgK0Ir.jpg'}
+        '126345112': {name: Mocha, barcode: '4042972178741', hex: '#513C32', imageUrl: 'https://www.viva-decor.com/media/image/cd/7e/30/126345112_window_color_moccaEDVBHE6g0Qxud.jpg'}
+        '126345212': {name: Walnut Brown, barcode: '4042972171476', hex: '#B0966A', imageUrl: 'https://www.viva-decor.com/media/image/84/2a/37/126345212_window_color_walnusseqhPJSe5sN4pc.jpg'}
+        '126350112': {name: Rose, barcode: '4042972171902', imageUrl: 'https://www.viva-decor.com/media/image/75/db/cb/126350112_window_color_pinkzk4wiZx70t1GA.jpg'}
+        '126350212': {name: Berry, barcode: '4042972178758', imageUrl: 'https://www.viva-decor.com/media/image/9a/f0/8f/126350212_window_color_beeredd35nCbFib7Yp.jpg'}
+        '126350612': {name: Lilac, barcode: '4042972171919', hex: '#886FB0', imageUrl: 'https://www.viva-decor.com/media/image/dd/94/2c/126350612_window_color_fliederMP3NX5MJxethK.jpg'}
+        '126360212': {name: Sky Blue, hex: '#34BEEB', imageUrl: 'https://www.viva-decor.com/media/image/f8/e4/1d/126360212_window_color_himmelblauJP13WETs6GjpG.jpg'}
+        '126360312': {name: Ocean Blue, barcode: '4042972171926', hex: '#0091CE', imageUrl: 'https://www.viva-decor.com/media/image/b6/f8/c0/126360312_window_color_ozeanblauY0a2lpyTLXEQR.jpg'}
+        '126360512': {name: Powder Blue, barcode: '4042972171483', hex: '#9DC4D5', imageUrl: 'https://www.viva-decor.com/media/image/b2/20/d2/126360512_window_color_taubenblau.jpg'}
+        '126360712': {name: Azure Blue, hex: '#293174', imageUrl: 'https://www.viva-decor.com/media/image/12/1e/c8/126360712_window_color_azurblauKYpAAG1MWdxJA.jpg'}
+        '126365212': {name: Emerald, barcode: '4042972178819', hex: '#008B70', imageUrl: 'https://www.viva-decor.com/media/image/6a/51/3a/126365212_window_color_smaragt6BAqtt0uFFmbH.jpg'}
+        '126370112': {name: Grass Green, barcode: '4042972171933', hex: '#A1C96C', imageUrl: 'https://www.viva-decor.com/media/image/f1/d6/b2/126370112_window_color_grasgruenSOyreWBKBcWQm.jpg'}
+        '126370212': {name: Pea Green, barcode: '4042972171940', hex: '#52AF32', imageUrl: 'https://www.viva-decor.com/media/image/62/b1/d3/126370212_window_color_maigrueneJCvN5NR1QGge.jpg'}
+        '126370412': {name: Mint Green, barcode: '4042972171490', hex: '#9BC2AE', imageUrl: 'https://www.viva-decor.com/media/image/79/f0/03/126370412_window_color_mintgruenXb1C4Fyk7TbCl.jpg'}
+        '126380212': {name: Anthracite, hex: '#929191', imageUrl: 'https://www.viva-decor.com/media/image/0c/4b/2c/126380212_window_color_anthrazitsvWYhTyToPUfN.jpg'}
+        '126380312': {name: Black, barcode: '4042972178840', hex: '#262722', imageUrl: 'https://www.viva-decor.com/media/image/28/d8/81/126380312_window_color_schwarzZyOJBTKtMQwtd.jpg'}
+        '126390112': {name: Silver, barcode: '4042972178857', imageUrl: 'https://www.viva-decor.com/media/image/50/c6/e5/126390112_window_color_silberrzodAS4y5tkak.jpg'}
+        '126390212': {name: Gold, barcode: '4042972178864', imageUrl: 'https://www.viva-decor.com/media/image/9a/41/4d/126390212_window_color_goldmmZD8BCfOsK4Y.jpg'}
+        '126391112': {name: Glitter Silver, barcode: '4042972178888', imageUrl: 'https://www.viva-decor.com/media/image/82/98/db/126391112_window_color_Glitter_Silber5MCk2GnHvcjlR.jpg'}
+        '126391212': {name: Glitter Gold, barcode: '4042972178895', imageUrl: 'https://www.viva-decor.com/media/image/0e/c5/0c/126391212_window_color_Glitter_GoldmiOOzygqKliGs.jpg'}
+        '126391312': {name: Glitter Hologram, barcode: '4042972178994', imageUrl: 'https://www.viva-decor.com/media/image/94/8f/f0/window-color-glitter-hologramm.jpg'}
+    - set: Window Color Outline Paint
+      url: https://www.viva-decor.com/en/paints-texture-paste/
+      volumeMl: 80
+      container: bottle
+      paints:
+        '126300112': {name: Transparent, barcode: '4042972178680', imageUrl: 'https://www.viva-decor.com/media/image/49/3f/d2/1263_WindowColorKONTUR_90ml.jpg'}
+        '126310312': {name: White, barcode: '4042972178697', imageUrl: 'https://www.viva-decor.com/media/image/81/dc/3b/126310312_WindowColorKONTUR_90ml_WeissZXzswVHcW8Pi7.jpg'}
+        '126380112': {name: Black, barcode: '4042972171957', imageUrl: 'https://www.viva-decor.com/media/image/c7/44/6e/126380112_WindowColorKONTUR_90ml_SchwarzEubHfA1DXKIvM.jpg'}
+        '126390312': {name: Silver, barcode: '4042972175900', imageUrl: 'https://www.viva-decor.com/media/image/f3/c0/79/126390312_WindowColorKONTUR_90ml_SilberEnPj40PKBRBOK.jpg'}
+        '126390512': {name: Gold, barcode: '4042972178871', imageUrl: 'https://www.viva-decor.com/media/image/6d/c8/46/126390512_WindowColorKONTUR_90ml_GoldrVyzBnANdxJRhh.jpg'}
+    - set: Satiné Matt-Glass
+      url: https://www.viva-decor.com/en/paints-texture-paste/
+      volumeMl: 82
+      container: bottle
+      paints:
+        '114910013': {name: Opaque, barcode: '4042972142315', imageUrl: 'https://www.viva-decor.com/media/image/85/93/5a/1149_farbfaecher_fuer_varianten.jpg'}
+        '114910113': {name: White, barcode: '4042972142322', imageUrl: 'https://www.viva-decor.com/media/image/c3/8e/4f/114910113.jpg'}
+        '114990113': {name: Gold}
+        '114990213': {name: Silver}
+        '114990513': {name: Mother Of Pearl, barcode: '4042972117368', imageUrl: 'https://www.viva-decor.com/media/image/71/05/df/114990513.jpg'}
+    - set: Modeling-Cream
+      url: https://www.viva-decor.com/en/paints-texture-paste/
+      volumeMl: 250
+      container: jar
+      paints:
+        '117010150': {name: Champagne, barcode: '4042972175320', imageUrl: 'https://www.viva-decor.com/media/image/98/7b/b4/1170_farbfaecher_fuer_variantenSLktsk7POpdAU.jpg'}
+        '117010250': {name: Mother Of Pearl, barcode: '4042972170875', imageUrl: 'https://www.viva-decor.com/media/image/d8/4d/20/117010250.jpg'}
+        '117090150': {name: Gold}
+        '117090250': {name: Silver, barcode: '4042972170578', imageUrl: 'https://www.viva-decor.com/media/image/4d/b0/56/117090250.jpg'}
+        '117090350': {name: Bronze}
+        '117090450': {name: Copper, barcode: '4042972170677', imageUrl: 'https://www.viva-decor.com/media/image/56/aa/0d/117090450.jpg'}
+    - set: Candle Wax Pen
+      url: https://www.viva-decor.com/en/paints-texture-paste/
+      volumeMl: 28
+      container: bottle
+      paints:
+        '318010001': {name: White, imageUrl: 'https://www.viva-decor.com/media/image/f7/3f/54/3180_candle_wachs_pen_farben_1yei4kdd8Ye8FQ.jpg'}
+        '318010101': {name: Champagne, barcode: '4042972180966', imageUrl: 'https://www.viva-decor.com/media/image/ef/97/30/Candle_Wachs_Pen_Champagner.jpg'}
+        '318020001': {name: Yellow, barcode: '4042972180065', imageUrl: 'https://www.viva-decor.com/media/image/d8/de/26/Candle_Wachs_Pen_Gelb.jpg'}
+        '318020101': {name: Pastel Yellow, barcode: '4042972185473', imageUrl: 'https://www.viva-decor.com/media/image/83/4c/1b/Candle-Wachs-Pen_Pastellgelb.jpg'}
+        '318030001': {name: Orange, imageUrl: 'https://www.viva-decor.com/media/image/bf/0d/c0/Candle_Wachs_Pen_Orange.jpg'}
+        '318030101': {name: Peach, imageUrl: 'https://www.viva-decor.com/media/image/be/72/c8/Candle-Wachs-Pen_Pfirsich_014dKFFonrxMtUm.jpg'}
+        '318030201': {name: Salmon, imageUrl: 'https://www.viva-decor.com/media/image/4e/bf/a7/Candle-Wachs-Pen_Lachs_01.jpg'}
+        '318040001': {name: Red, barcode: '4042972180201', imageUrl: 'https://www.viva-decor.com/media/image/b8/e5/33/Candle_Wachs_Pen_Rot_2.jpg'}
+        '318040201': {name: Fuchsia, barcode: '4042972180027', imageUrl: 'https://www.viva-decor.com/media/image/a2/e2/97/Candle_Wachs_Pen_Fuchsia.jpg'}
+        '318040301': {name: Pastel Pink, barcode: '4042972185466', imageUrl: 'https://www.viva-decor.com/media/image/f9/59/8b/Candle-Wachs-Pen_Pastellrosa.jpg'}
+        '318050101': {name: Lilac, imageUrl: 'https://www.viva-decor.com/media/image/f0/d6/ef/Candle_Wachs_Pen_Lila.jpg'}
+        '318050201': {name: Violet, barcode: '4042972180034', imageUrl: 'https://www.viva-decor.com/media/image/30/6f/87/Candle_Wachs_Pen_Violet.jpg'}
+        '318050301': {name: Pastel Purple, barcode: '4042972185497', imageUrl: 'https://www.viva-decor.com/media/image/38/5e/1f/Candle-Wachs-Pen_PastellLila.jpg'}
+        '318060001': {name: Blue, barcode: '4042972180164', imageUrl: 'https://www.viva-decor.com/media/image/44/d8/87/Candle_Wachs_Pen_Blau_2.jpg'}
+        '318060101': {name: Light Blue, imageUrl: 'https://www.viva-decor.com/media/image/39/1d/90/Candle_Wachs_Pen_HellblauTXJO6cBu9xsBm.jpg'}
+        '318060201': {name: Middle Blue, imageUrl: 'https://www.viva-decor.com/media/image/00/ba/81/Candle_Wachs_Pen_Mittelblau.jpg'}
+        '318060301': {name: Pastel Blue, imageUrl: 'https://www.viva-decor.com/media/image/00/b1/15/Candle-Wachs-Pen_Pastellblau.jpg'}
+        '318060401': {name: Smoky Blue, imageUrl: 'https://www.viva-decor.com/media/image/0a/25/4c/Candle-Wachs-Pen_Rauchblau.jpg'}
+        '318065001': {name: Turquoise, imageUrl: 'https://www.viva-decor.com/media/image/05/f1/62/Candle_Wachs_Pen_Tuerkis.jpg'}
+        '318065101': {name: Pastel Turquoise, imageUrl: 'https://www.viva-decor.com/media/image/ab/f6/02/Candle-Wachs-Pen_Pastelltuerkis.jpg'}
+        '318070001': {name: Green, barcode: '4042972180119', imageUrl: 'https://www.viva-decor.com/media/image/32/56/b0/Candle_Wachs_Pen_GruenZEu4CT5gswkEE.jpg'}
+        '318070101': {name: Limegreen, barcode: '4042972180768', imageUrl: 'https://www.viva-decor.com/media/image/10/32/0b/Candle_Wachs_Pen_LindgruenD5g31KGMAhCmm.jpg'}
+        '318070501': {name: Sage, imageUrl: 'https://www.viva-decor.com/media/image/b0/eb/81/Candle-Wachs-Pen_Salbei.jpg'}
+        '318070601': {name: Pastel Green, imageUrl: 'https://www.viva-decor.com/media/image/33/49/88/Candle-Wachs-Pen_Pastellgruen.jpg'}
+        '318080001': {name: Black}
+        '318080101': {name: Medium Gray, imageUrl: 'https://www.viva-decor.com/media/image/04/c8/85/Candle-Wachs-Pen_Mittelgrau.jpg'}
+        '318090101': {name: Gold, barcode: '4042972180317', imageUrl: 'https://www.viva-decor.com/media/image/f3/0c/1c/Candle_Wachs_Pen_Gold.jpg'}
+        '318090201': {name: Silver, barcode: '4042972180362', imageUrl: 'https://www.viva-decor.com/media/image/6c/33/4c/Candle_Wachs_Pen_Silber.jpg'}
+        '318090301': {name: Bronze, imageUrl: 'https://www.viva-decor.com/media/image/e2/66/a2/Candle-Wachs-Pen_Bronze.jpg'}
+        '318090401': {name: Copper, imageUrl: 'https://www.viva-decor.com/media/image/f9/67/d6/Candle_Wachs_Pen_KupferBlVr1YWdGnLqh.jpg'}
+        '318091001': {name: Silver Glitter, barcode: '4042972148614', imageUrl: 'https://www.viva-decor.com/media/image/60/48/3e/Candle_Wachs_Pen_Silber-Glitter.jpg'}
+        '318091101': {name: Gold Glitter, barcode: '4042972148621', imageUrl: 'https://www.viva-decor.com/media/image/46/9e/1e/Candle_Wachs_Pen_Golb-Glitter.jpg'}
+    - set: Fabric Dye
+      url: https://www.viva-decor.com/en/paints-texture-paste/
+      volumeMl: 80
+      container: bottle
+      paints:
+        '133020010': {name: Yellow}
+        '133030010': {name: Orange, imageUrl: 'https://www.viva-decor.com/media/image/87/1c/bc/1330_300_10_Textilfarbe_90ml_Orange_Stoff.jpg'}
+        '133040010': {name: Red, imageUrl: 'https://www.viva-decor.com/media/image/56/d1/30/1330_400_10_Textilfarbe_90ml_Rot_Stoff.jpg'}
+        '133040210': {name: Pink}
+        '133040310': {name: Coral, imageUrl: 'https://www.viva-decor.com/media/image/8a/94/f3/1330_403_10_Textilfarbe_90ml_Koralle_Stoff.jpg'}
+        '133045010': {name: Brown, imageUrl: 'https://www.viva-decor.com/media/image/ef/de/2c/1330_450_10_Textilfarbe_90ml_Braun_Stoff.jpg'}
+        '133050010': {name: Violet, imageUrl: 'https://www.viva-decor.com/media/image/67/8b/b7/1330_500_10_Textilfarbe_90ml_Violet_Stoff.jpg'}
+        '133060010': {name: Blue, imageUrl: 'https://www.viva-decor.com/media/image/d9/37/17/1330_600_10_Textilfarbe_90ml_Blau_Stoff.jpg'}
+        '133065010': {name: Turquoise, imageUrl: 'https://www.viva-decor.com/media/image/0e/32/a4/1330_650_10_Textilfarbe_90ml_Tuerkis_Stoff.jpg'}
+        '133070110': {name: Dark Green}
+        '133070210': {name: May Green, imageUrl: 'https://www.viva-decor.com/media/image/dd/d7/58/1330_702_10_Textilfarbe_90ml_Maigruen_Stoff.jpg'}
+        '133070310': {name: Khaki, imageUrl: 'https://www.viva-decor.com/media/image/16/ee/61/1330_703_10_Textilfarbe_90ml_Khak_Stoffi.jpg'}
+        '133070410': {name: Petrol, imageUrl: 'https://www.viva-decor.com/media/image/b9/82/44/1330_704_10_Textilfarbe_90ml_Petrol_Stoff.jpg'}
+        '133080010': {name: Black, imageUrl: 'https://www.viva-decor.com/media/image/81/63/d8/1330_Textilfarbe_alle_Farben.jpg'}
+    - set: ABS Sock-Stop
+      url: https://www.viva-decor.com/en/paints-texture-paste/
+      volumeMl: 82
+      container: bottle
+      paints:
+        '121800010': {name: Transparent, barcode: '4042972150310', imageUrl: 'https://www.viva-decor.com/media/image/d1/78/8a/1218_farbfaecher_fuer_varianten.jpg'}
+        '121810010': {name: White, barcode: '4042972620257', imageUrl: 'https://www.viva-decor.com/media/image/4d/71/14/121810010.jpg'}
+        '121820010': {name: Yellow, barcode: '4042972620288', imageUrl: 'https://www.viva-decor.com/media/image/b5/45/b1/01_-Sock-Stop_Antirutsch__Gelb.jpg'}
+        '121840010': {name: Red, barcode: '4042972620318', imageUrl: 'https://www.viva-decor.com/media/image/50/55/46/121840010.jpg'}
+        '121840110': {name: Pink, imageUrl: 'https://www.viva-decor.com/media/image/2e/80/ab/121840110.jpg'}
+        '121860010': {name: Light Blue, barcode: '4042972620325', imageUrl: 'https://www.viva-decor.com/media/image/80/b3/1f/121860010.jpg'}
+        '121870010': {name: Light Green, barcode: '4042972620295', imageUrl: 'https://www.viva-decor.com/media/image/4e/bd/f0/121870010.jpg'}
+        '121880010': {name: Pearl Grey, barcode: '4042972620301', imageUrl: 'https://www.viva-decor.com/media/image/f5/04/ab/121880010.jpg'}
+        '121880110': {name: Black, barcode: '4042972620332', imageUrl: 'https://www.viva-decor.com/media/image/ed/c7/d1/121880110.jpg'}
+    - set: Effect Pastes
+      url: https://www.viva-decor.com/en/paints-texture-paste/
+      paints:
+        '113910050': {name: Ice Effect White, barcode: '4042972134648', imageUrl: 'https://www.viva-decor.com/media/image/57/f8/e6/113910050_Eis_Effekt_Gel_weiss_1.jpg', volumeMl: 250, container: jar}
+        '113990550': {name: Ice Effect Hologram, volumeMl: 250, container: jar}
+        '117110150': {name: Artline Texture-Paste White, barcode: '4042972171025', imageUrl: 'https://www.viva-decor.com/media/image/e3/45/e8/Struktur-Paste-Koernig.jpg', volumeMl: 250, container: jar}
+        '117510010': {name: '3D Snow White', barcode: '4042972174507', imageUrl: 'https://www.viva-decor.com/media/image/2b/95/65/117510010.jpg', volumeMl: 82, container: bottle}
+        '117510050': {name: Texture Paste Fine White, barcode: '4042972186708', imageUrl: 'https://www.viva-decor.com/media/image/5c/a5/e7/Strukturpaste_Fein_450g.jpg', container: jar}
+        '117810050': {name: Texture Paste Creamy White, barcode: '4042972171766', imageUrl: 'https://www.viva-decor.com/media/image/30/80/c8/Strukturpaste_premium_cremig_250ml.jpg', volumeMl: 250, container: jar}
+        '118380150': {name: Concrete Effect Paste Grey, volumeMl: 250, container: jar}
+        '118380288': {name: Concrete Effect Paste Anthracite, imageUrl: 'https://www.viva-decor.com/media/image/ee/d5/83/118380288_betonpaste_anthrazit.jpg', volumeMl: 1000, container: jar}
+        '118510048': {name: Ceramic Effect Paste Antique White, barcode: '4042972130534', imageUrl: 'https://www.viva-decor.com/media/image/75/ed/5d/118510048.jpg', volumeMl: 150, container: jar}
+        '118580048': {name: Ceramic Effect Paste Black, barcode: '4042972131531', imageUrl: 'https://www.viva-decor.com/media/image/dd/84/af/118580048.jpg', volumeMl: 150, container: jar}
+        '119545088': {name: Rust Structure Paste Rust Brown, imageUrl: 'https://www.viva-decor.com/media/image/18/38/eb/1195_Roststruktur_Paste_startbildvmN5f98svNNDW.jpg', volumeMl: 1000}
+        '119545288': {name: Rust Structure Paste Rust Orange, imageUrl: 'https://www.viva-decor.com/media/image/0e/c6/d4/119545288_Roststruktur_Paste_rost_orange.jpg', volumeMl: 1000}
+        '119710288': {name: Stone Paste Cream, imageUrl: 'https://www.viva-decor.com/media/image/c5/fb/b8/1197_artline_steinpaste_startbild.jpg', volumeMl: 1000}
+        '119710388': {name: Stone Paste Antique White, volumeMl: 1000}
+        '119745388': {name: Stone Paste Sepia, volumeMl: 1000}
+        '125380150': {name: Slate Paste, barcode: '4042972151065', imageUrl: 'https://www.viva-decor.com/media/image/53/b5/57/125380150_schieferpaste_1.jpg', volumeMl: 250, container: jar}
+    - set: Effect Paints and Mediums
+      url: https://www.viva-decor.com/en/paints-texture-paste/
+      paints:
+        '112100250': {name: Antique-Crackle Medium, barcode: '4042972124908', imageUrl: 'https://www.viva-decor.com/media/image/92/cd/b8/112100250_Antik_Lack.jpg', volumeMl: 250, container: jar}
+        '114100050': {name: Crystal-Gel Transparent, barcode: '4042972175528', imageUrl: 'https://www.viva-decor.com/media/image/c1/28/29/Kristall-Gel.jpg', volumeMl: 250, container: jar}
+        '114100150': {name: Crystal-Gel Hologram, barcode: '4042972175535', imageUrl: 'https://www.viva-decor.com/media/image/5c/d1/49/114100150_Kristall_Gel_holo_2.jpg', volumeMl: 250, container: jar}
+        '114400001': {name: Glass-Effect-Gel Crystal Clear, volumeMl: 28, container: bottle}
+        '118410001': {name: Concrete Glaze Light, volumeMl: 28, container: bottle}
+        '118480001': {name: Concrete Glaze Dark, volumeMl: 28, container: bottle}
+        '1271800102': {name: Blackboard Paint Black, barcode: '4042972170295', imageUrl: 'https://www.viva-decor.com/media/image/fa/a2/4f/Viva-Tafelfarbe_schwarz_Dose.jpg', volumeMl: 750, container: tin}
+        '131300023': {name: Pouring Medium, volumeMl: 500, container: bottle}
+        '131400018': {name: Pouring Medium Fluid, barcode: '4042972150181', imageUrl: 'https://www.viva-decor.com/media/image/35/03/c3/131400018_pouring_fluid_500ml.jpg', volumeMl: 500, container: bottle}
+    - set: Primers and Varnishes
+      url: https://www.viva-decor.com/en/paints-texture-paste/
+      paints:
+        '112100013': {name: Varnish Semi-Gloss, volumeMl: 82, container: bottle}
+        '112100113': {name: Varnish Gloss, volumeMl: 82, container: bottle}
+        '112100310': {name: '3D-Varnish', barcode: '4042972127244', imageUrl: 'https://www.viva-decor.com/media/image/7f/5e/e8/1121_003_10.jpg', volumeMl: 82, container: bottle}
+        '112104034': {name: Premium Clear Coat Gloss, barcode: '4042972121716', imageUrl: 'https://www.viva-decor.com/media/image/5d/38/88/112104034.jpg', volumeMl: 50}
+        '112104134': {name: Premium Clear Coat Matt, barcode: '4042972121723', imageUrl: 'https://www.viva-decor.com/media/image/34/8e/fe/112104134.jpg', volumeMl: 50}
+        '120400034': {name: Inka-Lack, barcode: '4042972612078', imageUrl: 'https://www.viva-decor.com/media/image/6e/b7/d7/120400034_Inka_Lack.jpg', volumeMl: 45, container: jar}
+        '130700150': {name: Chalk Paint Sealer, volumeMl: 250, container: jar}
+        '130800050': {name: Chalk Paint Primer, barcode: '4042972184704', imageUrl: 'https://www.viva-decor.com/media/image/5f/1e/33/1308_Sperrgrund_ChalkPaintsDUXWlTQ6DLqa.jpg', volumeMl: 250, container: jar}
+        '150200050': {name: Universal Primer, barcode: '4042972146252', imageUrl: 'https://www.viva-decor.com/media/image/f4/05/3f/150200050.jpg', volumeMl: 250}
+    - set: Rusty
+      url: https://www.viva-decor.com/en/paints-texture-paste/
+      paints:
+        '119545048': {name: Rust, barcode: '4042972207205', imageUrl: 'https://www.viva-decor.com/media/image/da/54/83/1195_farbfaecher_fuer_varianten.jpg', volumeMl: 150, container: jar}
+        '119545248': {name: Rust Orange, volumeMl: 150, container: jar}
+    - set: Rusty Patina
+      url: https://www.viva-decor.com/en/paints-texture-paste/
+      paints:
+        '112990336': {name: Oxyd, barcode: '4042972116446', imageUrl: 'https://www.viva-decor.com/media/image/1e/ee/9b/1129_farbfaecher_fuer_variantenjmWQUeLBVtb19.jpg', volumeMl: 50, container: bottle}
+        '112990636': {name: Copper Rust, barcode: '4042972111977', imageUrl: 'https://www.viva-decor.com/media/image/bc/c3/3b/112990636.jpg', volumeMl: 50, container: bottle}
