@@ -2591,6 +2591,8 @@ dspiae:
       grid: { originX: 127.2, originY: 1217.7, cellWidth: 303.7, cellHeight: 200, cols: 2, rows: 1 }
       codes: { prefix: MKM-, list: ['09', '10'] }
       sample: { x0: 0.44, y0: 0.40, x1: 0.56, y1: 0.60 }
+    # The pens of Racing Miku 2026, measured in the middle of their chips: data/paints/lists/dspiae.yaml.
+    - {id: colour-list, type: stated, source: dspiae-lists}
 
 hataka:
   # The archive, which has a few of the pictures, refuses a reader that asks for more than about fifteen a minute.

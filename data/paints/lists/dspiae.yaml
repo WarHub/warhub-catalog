@@ -18,6 +18,10 @@
 # The colour cards show a glossy figure painted with each paint, which is no even colour. Only the soft tip markers
 # have flat fields (data/paints/swatch-sources.yaml).
 #
+# The last three ranges are paints made with others (Racing Miku 2026, and NAZCA), which the maker's site does not have yet. A
+# shop in Malaysia shows the maker's pictures of them. The names are those of the labels, except that of XG-108: its label
+# shows only the end, "...ach" (Peach), so it has the name of the shop, which is also that of the pen MK-13.
+#
 # To update: read the pages of the paints on the site again; a new paint has a new page or stands on a colour card.
 dspiae:
   source: dspiae-lists
@@ -25,6 +29,9 @@ dspiae:
     - title: The colour cards on the product pages of the maker's site
       url: https://www.dspiae.com/
       read: '2026-12-27'
+    - title: DSPIAE pages of MyGunpla Hobby Store, with the maker's pictures
+      url: https://www.mghobby.com.my/product/dspiae-soft-tip-acrylic-marker-racing-miku-2026-ver
+      read: '2026-12-28'
   ranges:
     - set: Acrylic Paint Basic
       url: https://www.dspiae.com/productinfo/1028552.html
@@ -398,3 +405,31 @@ dspiae:
         T-06: {name: 'Leveling Thinner', nameZh: '缓干稀释剂'}
         T-07: {name: 'Universal Tools Cleaner', nameZh: '油水通用洗笔液'}
         T-08: {name: 'Enamel Thinner', nameZh: '珐琅漆稀释剂'}
+    - set: Pre-Mixed Paint Basic
+      statedBy: maker-print
+      url: https://www.mghobby.com.my/product/dspiae-xg-series-pre-mixed-acrylic-paints-gsr2026-ver
+      volumeMl: 50
+      container: bottle
+      paints:
+        XG-108: {name: 'Racing Pink', nameZh: '竞速桃红'}
+        XG-205: {name: 'Coral Orange', nameZh: '珊瑚橙'}
+        XG-307: {name: 'Racing Miku Green 2026 Ver.', nameZh: '赛车未来绿 Ver.2026'}
+        XG-409: {name: 'Midnight Blue', nameZh: '午夜蓝'}
+    - set: Pre-Mixed Paint Metallic
+      statedBy: maker-print
+      url: https://www.mghobby.com.my/product/dspiae-nazca-pre-thinned-water-based-metallic-paints-series
+      volumeMl: 50
+      container: bottle
+      paints:
+        XSM-009: {name: 'Pearl Metallic Red', nameZh: '珍珠金属红', nameJa: 'パールメタリックレッド'}
+        XSM-207: {name: 'Matt Metallic Gray', nameZh: '哑光金属灰', nameJa: 'マットメタリックグレー'}
+        XSM-208: {name: 'Cold Steel Metallic', nameZh: '金属冷灰', nameJa: 'コールドスチールメタリック'}
+    # The pictures show a flat chip of each.
+    - set: Soft Tip Markers
+      statedBy: maker-print
+      url: https://www.mghobby.com.my/product/dspiae-soft-tip-acrylic-marker-racing-miku-2026-ver
+      paints:
+        MK-13: {name: 'Racing Pink', nameZh: '竞速桃红', nameJa: 'レーシングピンク', hex: '#E83063'}
+        MK-14: {name: 'Coral Orange', nameZh: '珊瑚橙', nameJa: 'コーラルオレンジ', hex: '#E08839'}
+        MK-15: {name: 'Racing Miku Green 2026 Ver.', nameZh: '赛车未来绿 Ver.2026', nameJa: 'レーシングミクグリーン 2026Ver.', hex: '#52B8C6'}
+        MK-16: {name: 'Midnight Blue', nameZh: '午夜蓝', nameJa: 'ミッドナイトブルー', hex: '#304454'}
