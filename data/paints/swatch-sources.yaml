@@ -426,6 +426,38 @@ vallejo:
       type: item-image
       set: Weathering FX
       region: { x0: 0.03, y0: 0.22, x1: 0.30, y1: 0.42 }
+    # The artists' ranges. Fluid's corner has the colours of its printed chart (CC343), and Textile's is as flat.
+    - id: fluid-acrylic-corner
+      type: item-image
+      set: Fluid Acrylic
+      rejectBackdrop: false
+      region: { x0: 0.03, y0: 0.22, x1: 0.30, y1: 0.42 }
+    - id: textile-color-corner
+      type: item-image
+      set: Textile Color
+      rejectBackdrop: false
+      skipCodes: ['40.074', '40.082', '40.570'] # glow, a medium and a pearl, which it all shows as white
+      region: { x0: 0.03, y0: 0.22, x1: 0.30, y1: 0.42 }
+    # Its corner runs from the full colour at the left edge to white.
+    - id: liquid-watercolor-corner
+      type: item-image
+      set: Liquid Watercolor
+      rejectBackdrop: false
+      region: { x0: 0.0, y0: 0.22, x1: 0.06, y1: 0.42 }
+    # These two have a photo of thick strokes in the corner, with light and shadow, so the band on the label is read:
+    # Artist's above the three small squares in it, which show how opaque the paint is.
+    - id: artist-acrylic-label
+      type: item-image
+      set: Artist Acrylic
+      rejectBackdrop: false
+      skipCodes: ['17.427'] # a bottle, and no band at this place
+      region: { x0: 0.60, y0: 0.526, x1: 0.69, y1: 0.535 }
+    - id: studio-acrylic-label
+      type: item-image
+      set: Studio Acrylic
+      rejectBackdrop: false
+      skipCodes: ['22.011', '22.041', '22.941'] # whites, which come out grey in the shade of the bottle
+      region: { x0: 0.59, y0: 0.634, x1: 0.63, y1: 0.655 } # its right half has the light on it
     # WizKids shows a drop of each paint beside its bottle, lit from above.
     - id: prismatic-drop
       type: item-image

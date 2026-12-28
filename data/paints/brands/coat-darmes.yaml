@@ -3,6 +3,14 @@ brand: Coat D'Armes
 brandSlug: coat-darmes
 source: Arcturus5404/miniature-paints
 license: MIT
+retiredIds:
+  - coat-darmes/black-military-range
+  - coat-darmes/field-grey-world-war-ii-range
+  - coat-darmes/olive-world-war-ii-range
+  - coat-darmes/orange
+  - coat-darmes/red
+  - coat-darmes/sun-yellow-military-range
+  - coat-darmes/white-military-range
 paints:
   - name: Dark Earth
     id: coat-darmes/dark-earth-brushscape-range
@@ -637,6 +645,8 @@ paints:
     availability: unknown
     role: colour
     firstSeen: '2026-07-10'
+    formerIds:
+      - coat-darmes/black-military-range
     productCode: '102'
     imageUrl: https://www.battlezone-miniatures.co.uk/images/full/3155.jpg
     priceGbp: 3.2
@@ -657,6 +667,8 @@ paints:
     availability: unknown
     role: colour
     firstSeen: '2026-07-10'
+    formerIds:
+      - coat-darmes/red
     productCode: '104'
     imageUrl: https://www.battlezone-miniatures.co.uk/images/full/3157.jpg
     priceGbp: 3.2
@@ -1057,6 +1069,8 @@ paints:
     availability: unknown
     role: colour
     firstSeen: '2026-07-10'
+    formerIds:
+      - coat-darmes/orange
     productCode: '105'
     imageUrl: https://www.battlezone-miniatures.co.uk/images/full/3158.jpg
     priceGbp: 3.2
@@ -1559,6 +1573,8 @@ paints:
     availability: unknown
     role: colour
     firstSeen: '2026-07-10'
+    formerIds:
+      - coat-darmes/sun-yellow-military-range
     productCode: '103'
     imageUrl: https://www.battlezone-miniatures.co.uk/images/full/3156.jpg
     priceGbp: 3.2
@@ -1699,6 +1715,8 @@ paints:
     availability: unknown
     role: colour
     firstSeen: '2026-07-10'
+    formerIds:
+      - coat-darmes/white-military-range
     productCode: '101'
     imageUrl: https://www.battlezone-miniatures.co.uk/images/full/3154.jpg
     priceGbp: 3.2
@@ -1748,24 +1766,6 @@ paints:
       g: 156
       b: 241
       hex: '#2F9CF1'
-      volumeMl: 18
-      container: pot
-      type: Standard
-      finish: Matte
-  - name: Black
-    id: coat-darmes/black-military-range
-    category: paint
-    status: current
-    availability: unknown
-    role: colour
-    firstSeen: '2026-07-10'
-    productCode: '102'
-    details:
-      set: Military Range
-      r: 0
-      g: 0
-      b: 0
-      hex: '#000000'
       volumeMl: 18
       container: pot
       type: Standard
@@ -1997,6 +1997,8 @@ paints:
     availability: unknown
     role: colour
     firstSeen: '2026-07-10'
+    formerIds:
+      - coat-darmes/field-grey-world-war-ii-range
     productCode: '227'
     imageUrl: https://www.battlezone-miniatures.co.uk/images/full/3251.jpg
     priceGbp: 3.2
@@ -2297,6 +2299,8 @@ paints:
     availability: unknown
     role: colour
     firstSeen: '2026-07-10'
+    formerIds:
+      - coat-darmes/olive-world-war-ii-range
     productCode: '226'
     imageUrl: https://www.battlezone-miniatures.co.uk/images/full/3250.jpg
     priceGbp: 3.2
@@ -2306,24 +2310,6 @@ paints:
       g: 103
       b: 75
       hex: '#54674B'
-      volumeMl: 18
-      container: pot
-      type: Standard
-      finish: Matte
-  - name: Orange
-    id: coat-darmes/orange
-    category: paint
-    status: current
-    availability: unknown
-    role: colour
-    firstSeen: '2026-07-10'
-    productCode: '105'
-    details:
-      set: Military Range
-      r: 232
-      g: 118
-      b: 81
-      hex: '#E87651'
       volumeMl: 18
       container: pot
       type: Standard
@@ -2364,24 +2350,6 @@ paints:
       g: 75
       b: 109
       hex: '#C74B6D'
-      volumeMl: 18
-      container: pot
-      type: Standard
-      finish: Matte
-  - name: Red
-    id: coat-darmes/red
-    category: paint
-    status: current
-    availability: unknown
-    role: colour
-    firstSeen: '2026-07-10'
-    productCode: '104'
-    details:
-      set: Military Range
-      r: 216
-      g: 63
-      b: 55
-      hex: '#D83F37'
       volumeMl: 18
       container: pot
       type: Standard
@@ -2447,24 +2415,6 @@ paints:
       container: pot
       type: Standard
       finish: Metallic
-  - name: Sun Yellow
-    id: coat-darmes/sun-yellow-military-range
-    category: paint
-    status: current
-    availability: unknown
-    role: colour
-    firstSeen: '2026-07-10'
-    productCode: '103'
-    details:
-      set: Military Range
-      r: 255
-      g: 255
-      b: 0
-      hex: '#FFFF00'
-      volumeMl: 18
-      container: pot
-      type: Standard
-      finish: Matte
   - name: Suntanned Flesh
     id: coat-darmes/suntanned-flesh
     category: paint
@@ -2501,24 +2451,6 @@ paints:
       g: 224
       b: 183
       hex: '#D9E0B7'
-      volumeMl: 18
-      container: pot
-      type: Standard
-      finish: Matte
-  - name: White
-    id: coat-darmes/white-military-range
-    category: paint
-    status: current
-    availability: unknown
-    role: colour
-    firstSeen: '2026-07-10'
-    productCode: '101'
-    details:
-      set: Military Range
-      r: 255
-      g: 255
-      b: 255
-      hex: '#FFFFFF'
       volumeMl: 18
       container: pot
       type: Standard
@@ -2860,24 +2792,6 @@ paints:
       container: pot
       type: Standard
       finish: Matte
-  - name: Field Grey
-    id: coat-darmes/field-grey-world-war-ii-range
-    category: paint
-    status: current
-    availability: unknown
-    role: colour
-    firstSeen: '2026-07-10'
-    productCode: '227'
-    details:
-      set: World War II Range
-      r: 90
-      g: 102
-      b: 88
-      hex: '#5A6658'
-      volumeMl: 18
-      container: pot
-      type: Standard
-      finish: Matte
   - name: Forest Green
     id: coat-darmes/forest-green
     category: paint
@@ -3054,24 +2968,6 @@ paints:
       g: 87
       b: 68
       hex: '#545744'
-      volumeMl: 18
-      container: pot
-      type: Standard
-      finish: Matte
-  - name: Olive
-    id: coat-darmes/olive-world-war-ii-range
-    category: paint
-    status: current
-    availability: unknown
-    role: colour
-    firstSeen: '2026-07-10'
-    productCode: '226'
-    details:
-      set: World War II Range
-      r: 84
-      g: 103
-      b: 75
-      hex: '#54674B'
       volumeMl: 18
       container: pot
       type: Standard

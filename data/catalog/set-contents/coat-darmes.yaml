@@ -4,8 +4,8 @@ coat-darmes:
   counts:
     sets: 41
     refs: 233
-    members: 209
-    unresolved: 24
+    members: 233
+    unresolved: 0
     quantified: 0
   sets:
     coat-darmes/CDA0901:
@@ -13,6 +13,26 @@ coat-darmes:
       brand: coat-darmes
       from: description
       members:
+        - ref: '101'
+          brand: coat-darmes
+          paint: White|Fantasy Range
+          productCode: '101'
+        - ref: '102'
+          brand: coat-darmes
+          paint: Black|Fantasy Range
+          productCode: '102'
+        - ref: '103'
+          brand: coat-darmes
+          paint: Sun Yellow|Fantasy Range
+          productCode: '103'
+        - ref: '104'
+          brand: coat-darmes
+          paint: Blood Red|Fantasy Range
+          productCode: '104'
+        - ref: '105'
+          brand: coat-darmes
+          paint: Flame Orange|Fantasy Range
+          productCode: '105'
         - ref: '207'
           brand: coat-darmes
           paint: Dark Blue|Military Range
@@ -33,22 +53,19 @@ coat-darmes:
           brand: coat-darmes
           paint: Leather Brown|Military Range
           productCode: '217'
-      unresolved:
-        - ref: '101'
-          reason: '2 paints in brand(s) ''coat-darmes'' carry this product code: coat-darmes/White|Fantasy Range, coat-darmes/White|Military Range'
-        - ref: '102'
-          reason: '2 paints in brand(s) ''coat-darmes'' carry this product code: coat-darmes/Black|Fantasy Range, coat-darmes/Black|Military Range'
-        - ref: '103'
-          reason: '2 paints in brand(s) ''coat-darmes'' carry this product code: coat-darmes/Sun Yellow|Fantasy Range, coat-darmes/Sun Yellow|Military Range'
-        - ref: '104'
-          reason: '2 paints in brand(s) ''coat-darmes'' carry this product code: coat-darmes/Blood Red|Fantasy Range, coat-darmes/Red|Military Range'
-        - ref: '105'
-          reason: '2 paints in brand(s) ''coat-darmes'' carry this product code: coat-darmes/Flame Orange|Fantasy Range, coat-darmes/Orange|Military Range'
     coat-darmes/CDA0902:
       name: Horse Tone Set
       brand: coat-darmes
       from: description
       members:
+        - ref: '101'
+          brand: coat-darmes
+          paint: White|Fantasy Range
+          productCode: '101'
+        - ref: '102'
+          brand: coat-darmes
+          paint: Black|Fantasy Range
+          productCode: '102'
         - ref: '211'
           brand: coat-darmes
           paint: Light Grey|Military Range
@@ -81,16 +98,15 @@ coat-darmes:
           brand: coat-darmes
           paint: Horse Tone – Grey|Military Range
           productCode: '236'
-      unresolved:
-        - ref: '101'
-          reason: '2 paints in brand(s) ''coat-darmes'' carry this product code: coat-darmes/White|Fantasy Range, coat-darmes/White|Military Range'
-        - ref: '102'
-          reason: '2 paints in brand(s) ''coat-darmes'' carry this product code: coat-darmes/Black|Fantasy Range, coat-darmes/Black|Military Range'
     coat-darmes/CDA0903:
       name: Ancient Set
       brand: coat-darmes
       from: description
       members:
+        - ref: '101'
+          brand: coat-darmes
+          paint: White|Fantasy Range
+          productCode: '101'
         - ref: '120'
           brand: coat-darmes
           paint: Hairy Brown|Fantasy Range
@@ -127,14 +143,19 @@ coat-darmes:
           brand: coat-darmes
           paint: Linen|Military Range
           productCode: '233'
-      unresolved:
-        - ref: '101'
-          reason: '2 paints in brand(s) ''coat-darmes'' carry this product code: coat-darmes/White|Fantasy Range, coat-darmes/White|Military Range'
     coat-darmes/CDA0904:
       name: Medieval Set
       brand: coat-darmes
       from: description
       members:
+        - ref: '102'
+          brand: coat-darmes
+          paint: Black|Fantasy Range
+          productCode: '102'
+        - ref: '104'
+          brand: coat-darmes
+          paint: Blood Red|Fantasy Range
+          productCode: '104'
         - ref: '109'
           brand: coat-darmes
           paint: Chainmail|Fantasy Range
@@ -167,16 +188,15 @@ coat-darmes:
           brand: coat-darmes
           paint: Linen|Military Range
           productCode: '233'
-      unresolved:
-        - ref: '102'
-          reason: '2 paints in brand(s) ''coat-darmes'' carry this product code: coat-darmes/Black|Fantasy Range, coat-darmes/Black|Military Range'
-        - ref: '104'
-          reason: '2 paints in brand(s) ''coat-darmes'' carry this product code: coat-darmes/Blood Red|Fantasy Range, coat-darmes/Red|Military Range'
     coat-darmes/CDA0905:
       name: ACW Set
       brand: coat-darmes
       from: description
       members:
+        - ref: '102'
+          brand: coat-darmes
+          paint: Black|Fantasy Range
+          productCode: '102'
         - ref: '206'
           brand: coat-darmes
           paint: Light Blue|Military Range
@@ -213,14 +233,19 @@ coat-darmes:
           brand: coat-darmes
           paint: Mid Grey|Military Range
           productCode: '231'
-      unresolved:
-        - ref: '102'
-          reason: '2 paints in brand(s) ''coat-darmes'' carry this product code: coat-darmes/Black|Fantasy Range, coat-darmes/Black|Military Range'
     coat-darmes/CDA0906:
       name: WWII - German
       brand: coat-darmes
       from: description
       members:
+        - ref: '102'
+          brand: coat-darmes
+          paint: Black|Fantasy Range
+          productCode: '102'
+        - ref: '227'
+          brand: coat-darmes
+          paint: Field Grey|Military Range
+          productCode: '227'
         - ref: '503'
           brand: coat-darmes
           paint: Military Green|World War II Range
@@ -253,11 +278,6 @@ coat-darmes:
           brand: coat-darmes
           paint: Slate Grey|World War II Range
           productCode: '533'
-      unresolved:
-        - ref: '102'
-          reason: '2 paints in brand(s) ''coat-darmes'' carry this product code: coat-darmes/Black|Fantasy Range, coat-darmes/Black|Military Range'
-        - ref: '227'
-          reason: '2 paints in brand(s) ''coat-darmes'' carry this product code: coat-darmes/Field Grey|Military Range, coat-darmes/Field Grey|World War II Range'
     coat-darmes/CDA0907:
       name: WWII - British
       brand: coat-darmes
@@ -488,6 +508,10 @@ coat-darmes:
       brand: coat-darmes
       from: description
       members:
+        - ref: '101'
+          brand: coat-darmes
+          paint: White|Fantasy Range
+          productCode: '101'
         - ref: '106'
           brand: coat-darmes
           paint: Enchanted Silver|Fantasy Range
@@ -524,14 +548,19 @@ coat-darmes:
           brand: coat-darmes
           paint: Hawk Turquoise|Fantasy Range
           productCode: '165'
-      unresolved:
-        - ref: '101'
-          reason: '2 paints in brand(s) ''coat-darmes'' carry this product code: coat-darmes/White|Fantasy Range, coat-darmes/White|Military Range'
     coat-darmes/CDA0913:
       name: Fantasy - Undead
       brand: coat-darmes
       from: description
       members:
+        - ref: '101'
+          brand: coat-darmes
+          paint: White|Fantasy Range
+          productCode: '101'
+        - ref: '102'
+          brand: coat-darmes
+          paint: Black|Fantasy Range
+          productCode: '102'
         - ref: '112'
           brand: coat-darmes
           paint: Bone|Fantasy Range
@@ -564,16 +593,23 @@ coat-darmes:
           brand: coat-darmes
           paint: Nauseous Blue|Fantasy Range
           productCode: '162'
-      unresolved:
-        - ref: '101'
-          reason: '2 paints in brand(s) ''coat-darmes'' carry this product code: coat-darmes/White|Fantasy Range, coat-darmes/White|Military Range'
-        - ref: '102'
-          reason: '2 paints in brand(s) ''coat-darmes'' carry this product code: coat-darmes/Black|Fantasy Range, coat-darmes/Black|Military Range'
     coat-darmes/CDA0914:
       name: SF Marine
       brand: coat-darmes
       from: description
       members:
+        - ref: '101'
+          brand: coat-darmes
+          paint: White|Fantasy Range
+          productCode: '101'
+        - ref: '102'
+          brand: coat-darmes
+          paint: Black|Fantasy Range
+          productCode: '102'
+        - ref: '103'
+          brand: coat-darmes
+          paint: Sun Yellow|Fantasy Range
+          productCode: '103'
         - ref: '142'
           brand: coat-darmes
           paint: Gun Metal|Fantasy Range
@@ -602,13 +638,6 @@ coat-darmes:
           brand: coat-darmes
           paint: Leprous Brown|Fantasy Range
           productCode: '156'
-      unresolved:
-        - ref: '101'
-          reason: '2 paints in brand(s) ''coat-darmes'' carry this product code: coat-darmes/White|Fantasy Range, coat-darmes/White|Military Range'
-        - ref: '102'
-          reason: '2 paints in brand(s) ''coat-darmes'' carry this product code: coat-darmes/Black|Fantasy Range, coat-darmes/Black|Military Range'
-        - ref: '103'
-          reason: '2 paints in brand(s) ''coat-darmes'' carry this product code: coat-darmes/Sun Yellow|Fantasy Range, coat-darmes/Sun Yellow|Military Range'
     coat-darmes/CDAPD05:
       name: Special Inks Offer
       brand: coat-darmes
@@ -738,9 +767,10 @@ coat-darmes:
           brand: coat-darmes
           paint: Light Grey|Military Range
           productCode: '211'
-      unresolved:
         - ref: '101'
-          reason: '2 paints in brand(s) ''coat-darmes'' carry this product code: coat-darmes/White|Fantasy Range, coat-darmes/White|Military Range'
+          brand: coat-darmes
+          paint: White|Fantasy Range
+          productCode: '101'
     coat-darmes/CDATR04:
       name: Yellow Triad
       brand: coat-darmes
@@ -754,9 +784,10 @@ coat-darmes:
           brand: coat-darmes
           paint: Golden Yellow|Fantasy Range
           productCode: '159'
-      unresolved:
         - ref: '103'
-          reason: '2 paints in brand(s) ''coat-darmes'' carry this product code: coat-darmes/Sun Yellow|Fantasy Range, coat-darmes/Sun Yellow|Military Range'
+          brand: coat-darmes
+          paint: Sun Yellow|Fantasy Range
+          productCode: '103'
     coat-darmes/CDATR05:
       name: Green-Grey Triad
       brand: coat-darmes
@@ -770,14 +801,19 @@ coat-darmes:
           brand: coat-darmes
           paint: Green Grey|World War II Range
           productCode: '505'
-      unresolved:
         - ref: '227'
-          reason: '2 paints in brand(s) ''coat-darmes'' carry this product code: coat-darmes/Field Grey|Military Range, coat-darmes/Field Grey|World War II Range'
+          brand: coat-darmes
+          paint: Field Grey|Military Range
+          productCode: '227'
     coat-darmes/CDATR06:
       name: Black Triad
       brand: coat-darmes
       from: description
       members:
+        - ref: '102'
+          brand: coat-darmes
+          paint: Black|Fantasy Range
+          productCode: '102'
         - ref: '516'
           brand: coat-darmes
           paint: Iron Grey|World War II Range
@@ -786,9 +822,6 @@ coat-darmes:
           brand: coat-darmes
           paint: Dark Grey|Military Range
           productCode: '212'
-      unresolved:
-        - ref: '102'
-          reason: '2 paints in brand(s) ''coat-darmes'' carry this product code: coat-darmes/Black|Fantasy Range, coat-darmes/Black|Military Range'
     coat-darmes/CDATR07:
       name: Blue Grey Triad
       brand: coat-darmes
@@ -883,13 +916,14 @@ coat-darmes:
           brand: coat-darmes
           paint: Olive Drab|World War II Range
           productCode: '508'
+        - ref: '226'
+          brand: coat-darmes
+          paint: Olive|Military Range
+          productCode: '226'
         - ref: '230'
           brand: coat-darmes
           paint: Camouflage Green|Military Range
           productCode: '230'
-      unresolved:
-        - ref: '226'
-          reason: '2 paints in brand(s) ''coat-darmes'' carry this product code: coat-darmes/Olive|Military Range, coat-darmes/Olive|World War II Range'
     coat-darmes/CDATR13:
       name: Bone Triad
       brand: coat-darmes
