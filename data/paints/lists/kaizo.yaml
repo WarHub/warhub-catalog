@@ -1,0 +1,389 @@
+# Hand-made with a script from the shop of Robot Kai (Hayward, California), whose own brand Kaizo is: the maker's word.
+# Read by `warhub paints`.
+#
+# The barcodes of the shop are left out: they are made up (9780201379013 and the numbers after it, which belong to books).
+# The pictures show a bottle and a painted figure, no flat colour, save those of Mizu: `hex` is the middle of the flat chip on them.
+#
+# Corrected after the other ranges: Sliver (KMP-01) is Silver, Maimstone Red (KWC-07) Malmstone Red.
+#
+# Left out: T-03, a paint stripper; the bundles, which the shop puts together itself and gives no number.
+kaizo:
+  source: kaizo-shop
+  lists:
+    - title: The Kaizo shelf of Robot Kai
+      url: https://robotkai.com/collections/kaizo-paint
+      read: '2026-12-28'
+  ranges:
+    # The label prints the code, the name and the size, such as KCP-13, Red 05.
+    - set: Kaizo Color
+      url: https://robotkai.com/products/kaizo-color-white-01
+      volumeMl: 30
+      paints:
+        KCP-01: {name: White 01}
+        KCP-02: {name: White 02}
+        KCP-03: {name: White 03}
+        KCP-04: {name: White 04}
+        KCP-05: {name: White 05}
+        KCP-06: {name: White 06}
+        KCP-07: {name: White 07}
+        KCP-08: {name: White 08}
+        KCP-09: {name: Red 01}
+        KCP-10: {name: Red 02}
+        KCP-11: {name: Red 03}
+        KCP-12: {name: Red 04}
+        KCP-13: {name: Red 05}
+        KCP-14: {name: Red 06}
+        KCP-15: {name: Red 07}
+        KCP-16: {name: Yellow 01}
+        KCP-17: {name: Yellow 02}
+        KCP-18: {name: Yellow 03}
+        KCP-19: {name: Yellow 04}
+        KCP-20: {name: Yellow 05}
+        KCP-21: {name: Yellow 06}
+        KCP-22: {name: Yellow 07}
+        KCP-23: {name: Orange 01}
+        KCP-24: {name: Orange 02}
+        KCP-25: {name: Orange 03}
+        KCP-26: {name: Orange 04}
+        KCP-27: {name: Orange 05}
+        KCP-28: {name: Pure Blue 01}
+        KCP-29: {name: Pure Blue 02}
+        KCP-30: {name: Pure Blue 03}
+        KCP-31: {name: Pure Blue 04}
+        KCP-32: {name: Pure Blue 05}
+        KCP-33: {name: Pure Blue 06}
+        KCP-34: {name: Pure Blue 07}
+        KCP-35: {name: Pure Blue 08}
+        KCP-36: {name: Pure Blue 09}
+        KCP-37: {name: Pure Blue 10}
+        KCP-38: {name: Pure Blue 11}
+        KCP-39: {name: Pure Blue 12}
+        KCP-40: {name: Pure Blue 13}
+        KCP-41: {name: Mecha Blue 01}
+        KCP-42: {name: Mecha Blue 02}
+        KCP-43: {name: Mecha Blue 03}
+        KCP-44: {name: Mecha Blue 04}
+        KCP-45: {name: Mecha Blue 05}
+        KCP-46: {name: Mecha Blue 06}
+        KCP-47: {name: Dark Blue 01}
+        KCP-48: {name: Dark Blue 02}
+        KCP-49: {name: Dark Blue 03}
+        KCP-50: {name: Dark Blue 04}
+        KCP-51: {name: Purple 01}
+        KCP-52: {name: Purple 02}
+        KCP-53: {name: Purple 03}
+        KCP-54: {name: Gray 01}
+        KCP-55: {name: Gray 02}
+        KCP-56: {name: Gray 03}
+        KCP-57: {name: Gray 04}
+        KCP-58: {name: Gray 05}
+        KCP-59: {name: Gray 06}
+        KCP-60: {name: Gray 07}
+        KCP-61: {name: Gray 08}
+        KCP-62: {name: Gray 09}
+        KCP-63: {name: Gray 10}
+        KCP-64: {name: Warm Gray 01}
+        KCP-65: {name: Warm Gray 02}
+        KCP-66: {name: Warm Gray 03}
+        KCP-67: {name: Warm Gray 04}
+        KCP-68: {name: Green 01}
+        KCP-69: {name: Green 02}
+        KCP-70: {name: Green 03}
+        KCP-71: {name: Green 04}
+        KCP-72: {name: Green 05}
+        KCP-73: {name: Green 06}
+        KCP-74: {name: Green 07}
+        KCP-75: {name: Green 08}
+        KCP-76: {name: Green 09}
+        KCP-77: {name: Green 10}
+        KCP-78: {name: Green 11}
+        KCP-79: {name: Green 12}
+        KCP-80: {name: Green 13}
+        KCP-81: {name: Green 14}
+        KCP-82: {name: Black 01}
+        KCP-83: {name: Black 02}
+        KCP-84: {name: Black 03}
+        KCP-85: {name: Black 04}
+        KCP-86: {name: Black 05}
+    - set: Surfacer
+      url: https://robotkai.com/products/kaizo-gray-surfacer
+      volumeMl: 60
+      container: jar
+      paints:
+        KP-01: {name: Gray Surfacer, finish: Matte}
+        KP-02: {name: White Surfacer, finish: Matte}
+        KP-03: {name: Dark Gray Surfacer, finish: Matte}
+        KP-04: {name: Pink Surfacer, finish: Matte}
+        KP-05: {name: Black Surfacer, finish: Matte}
+    # Pre-thinned, for the airbrush. Tagged as coming: the shop has never had one.
+    - set: Pre-thinned Surfacer
+      url: https://robotkai.com/collections/kaizo-paint
+      status: upcoming
+      volumeMl: 100
+      paints:
+        - {name: White Surfacer, finish: Matte}
+        - {name: Gray Surfacer, finish: Matte}
+        - {name: Pink Surfacer, finish: Matte}
+        - {name: Dark Gray Surfacer, finish: Matte}
+        - {name: Black Surfacer, finish: Matte}
+    # The labels have numbers of the topcoats.
+    - set: Pre-thinned Surfacer
+      url: https://robotkai.com/collections/kaizo-paint
+      volumeMl: 100
+      paints:
+        KTC-03: {name: Gloss Surfacer, finish: Gloss}
+        KTC-04: {name: Multi Primer}
+    # The first ranges, of 2024, made with another shop as the clear colours are, and still sold beside the later ones.
+    - set: Barbatos Rex Surfacer
+      url: https://robotkai.com/products/pm-04-kaizo-color-pink-surfacer-kaizo%C2%AE-x-barbatos-rex
+      volumeMl: 30
+      container: jar
+      paints:
+        PM-01: {name: Gray Surfacer, finish: Matte}
+        PM-02: {name: White Surfacer, finish: Matte}
+        PM-03: {name: Dark Gray Surfacer, finish: Matte}
+        PM-04: {name: Pink Surfacer, finish: Matte}
+        PM-05: {name: Black Surfacer, finish: Matte}
+    - set: Barbatos Rex Metallic Color
+      url: https://robotkai.com/products/mc-01-kaizo-color-silver-kaizo%C2%AE-x-barbatos-rex
+      volumeMl: 30
+      container: jar
+      paints:
+        MC-01: {name: Silver}
+        MC-02: {name: Metallic Grey}
+        MC-03: {name: Starlight Gold}
+        MC-04: {name: Champagne Gold}
+        MC-05: {name: Burnt Iron}
+        MC-06: {name: Black Iron}
+        MC-07: {name: Glacial Blue Ice}
+        MC-08: {name: Seafoam Steel}
+        MC-09: {name: Coral Alloy}
+        MC-10: {name: Flamingo Alloy}
+        MC-11: {name: Steel Salmon}
+        MC-12: {name: Lithium Lilac}
+    - set: Mecha Color
+      url: https://robotkai.com/products/kmc-01-kaizo-mecha-white
+      volumeMl: 100
+      paints:
+        KMC-01: {name: Mecha White}
+        KMC-02: {name: Mecha Black}
+        KMC-03: {name: Mecha Red}
+        KMC-04: {name: Mecha Flaming Red}
+        KMC-05: {name: Mecha Wine Red}
+        KMC-06: {name: Mecha Pink}
+        KMC-07: {name: Mecha Sakura Pink}
+        KMC-08: {name: Mecha Purple}
+        KMC-09: {name: Mecha Orange}
+        KMC-10: {name: Mecha Yellow}
+        KMC-11: {name: Mecha Light Green}
+        KMC-12: {name: Mecha Dark Green}
+        KMC-13: {name: Mecha Olive Green}
+        KMC-14: {name: Mecha Azure}
+        KMC-15: {name: Mecha Blue}
+        KMC-16: {name: Mecha Cobalt Blue}
+        KMC-17: {name: Mecha Storm Blue}
+        KMC-18: {name: Mecha Night Blue}
+    - set: Metallic Color
+      url: https://robotkai.com/products/kmp-01-kaizo-sliver
+      volumeMl: 50
+      paints:
+        KMP-01: {name: Silver}
+        KMP-02: {name: Metallic Grey}
+        KMP-03: {name: Starlight Gold}
+        KMP-04: {name: Champagne Gold}
+        KMP-05: {name: Burnt Iron}
+        KMP-06: {name: Black Iron}
+        KMP-07: {name: Metallic Blue}
+        KMP-08: {name: Metallic Green}
+        KMP-09: {name: Metallic Pink}
+        KMP-10: {name: Metallic Rose Pink}
+        KMP-11: {name: Metallic Red}
+        KMP-12: {name: Metallic Purple}
+    - set: Real Metallic
+      url: https://robotkai.com/collections/kaizo-paint
+      volumeMl: 50
+      paints:
+        KRM-01: {name: Star Bright Silver}
+        KRM-02: {name: Aluminium}
+        KRM-03: {name: Tungsten Steel}
+        KRM-04: {name: Titanium}
+        KRM-05: {name: Bright Silver}
+        KRM-06: {name: Star Bright Gold}
+        KRM-07: {name: Bright Gold}
+        KRM-08: {name: Light Gold}
+        KRM-09: {name: Champagne Gold}
+        KRM-10: {name: Green Gold}
+        KRM-11: {name: Titanium Gold}
+        KRM-12: {name: Rose Gold}
+        KRM-13: {name: Copper}
+        KRM-14: {name: Gold Copper}
+        KRM-15: {name: Red Copper}
+        KRM-16: {name: Brown Iron}
+        KRM-17: {name: Black Metal}
+        KRM-18: {name: Gunmetal}
+    - set: Clear Fluorescent
+      url: https://robotkai.com/collections/kaizo-paint
+      volumeMl: 100
+      paints:
+        CF-01: {name: Clear Fluorescent Red}
+        CF-02: {name: Clear Fluorescent Blue}
+        CF-03: {name: Clear Fluorescent Green}
+        CF-04: {name: Clear Fluorescent Violet}
+        CF-05: {name: Clear Fluorescent Orange}
+        CF-06: {name: Clear Fluorescent Yellow}
+    # Without a number on the label.
+    - set: Clear Fluorescent
+      url: https://robotkai.com/collections/kaizo-paint
+      volumeMl: 100
+      paints:
+        - {name: Clear Luminous Green}
+    # Made with another shop, whose name the label shows too.
+    - set: Clear Color
+      url: https://robotkai.com/collections/kaizo-paint
+      volumeMl: 30
+      paints:
+        CC-01: {name: Clear Sky Blue}
+        CC-02: {name: Clear Sapphire Blue}
+        CC-03: {name: Clear Light Green}
+        CC-04: {name: Clear Dark Forest}
+        CC-05: {name: Clear Sunshine Yellow}
+        CC-06: {name: Clear Violet}
+        CC-07: {name: Clear Tangerine}
+        CC-08: {name: Clear Ruby Red}
+        CC-09: {name: Clear Blood Red}
+        CC-10: {name: Clear Sienna Brown}
+    # A black ground, the chrome on it, and varnishes that colour the chrome.
+    - set: Chrome
+      url: https://robotkai.com/collections/kaizo-paint
+      volumeMl: 100
+      paints:
+        KM-01: {name: Mirror Chrome, type: Metallic, finish: Metallic}
+        KM-02: {name: Super Black, type: Standard, finish: Gloss}
+        KM-03: {name: Chrome Varnish, type: Varnish, finish: Gloss}
+        KM-04: {name: Clear Gold Varnish}
+        KM-05: {name: Clear Champagne Gold Varnish}
+        KM-06: {name: Clear Rose Gold Varnish}
+        KM-07: {name: Clear Darth Vader Varnish}
+        KM-08: {name: Clear Twilight Blue Varnish}
+        KM-09: {name: Clear Power Red Varnish}
+        KM-10: {name: Clear Jade Varnish}
+        KM-11: {name: Clear Starry Blue Varnish}
+        KM-12: {name: Clear Violet Varnish}
+        KM-13: {name: Clear Pumpkin Varnish}
+        KM-14: {name: Clear Royal Blue Varnish}
+        KM-15: {name: Clear Vivid Red Varnish}
+        KM-16: {name: Clear Real Gold Varnish}
+        KM-17: {name: Clear Crimson Varnish}
+        KM-18: {name: Clear Forest Varnish}
+    # Without a number on the label.
+    - set: Chrome
+      url: https://robotkai.com/collections/kaizo-paint
+      volumeMl: 100
+      paints:
+        - {name: Titanium White, type: Metallic, finish: Metallic}
+    # Without a number on the label.
+    - set: Pre-thinned Color
+      url: https://robotkai.com/collections/kaizo-paint
+      volumeMl: 100
+      paints:
+        - {name: Super White High Brightness}
+    - set: Topcoats
+      url: https://robotkai.com/collections/kaizo-paint
+      volumeMl: 100
+      paints:
+        KTC-01: {name: Matt Topcoat, finish: Matte}
+        KTC-02: {name: Gloss Topcoat, finish: Gloss}
+    # The shop takes orders of none yet: every one is tagged as coming. The picture of each shows a flat chip of its colour.
+    - set: Mizu
+      url: https://robotkai.com/collections/kaizo-paint
+      status: upcoming
+      volumeMl: 18
+      paints:
+        KWC-01: {name: Cool White, finish: Gloss, hex: '#D8E2E4'}
+        KWC-02: {name: Bright Red, finish: Gloss, hex: '#E71020'}
+        KWC-03: {name: Bright Yellow, finish: Gloss, hex: '#E5B93C'}
+        KWC-04: {name: Bright Blue, finish: Gloss, hex: '#3F58B5'}
+        KWC-05: {name: Trick Green, finish: Gloss, hex: '#1E7F85'}
+        KWC-06: {name: Hibiscus Purple, finish: Gloss, hex: '#AE98D8'}
+        KWC-07: {name: Malmstone Red, finish: Gloss, hex: '#DC7A6D'}
+        KWC-08: {name: Bordeaux Red, finish: Gloss, hex: '#802C43'}
+        KWC-09: {name: Phantom Gray, finish: Gloss, hex: '#3D464D'}
+        KWC-10: {name: Stone Green, finish: Gloss, hex: '#51A0A7'}
+        KWC-11: {name: Sandy White, finish: Gloss, hex: '#D6D8CD'}
+        KWC-12: {name: Olive Green, finish: Gloss, hex: '#A0B2A4'}
+        KWC-13: {name: Deep Olive Green, finish: Gloss, hex: '#526458'}
+        KWC-14: {name: Night Blue, finish: Gloss, hex: '#4F607E'}
+        KWC-15: {name: Shine Blue, finish: Gloss, hex: '#406BDE'}
+        KWC-16: {name: Madder Red, finish: Gloss, hex: '#CB4053'}
+        KWC-17: {name: Ice Cobalt, finish: Gloss, hex: '#589EF4'}
+        KWC-18: {name: Emerald Green, finish: Gloss, hex: '#51DFC5'}
+        KWC-19: {name: Coral Orange, finish: Gloss, hex: '#F18C54'}
+        KWC-20: {name: Coral Pink, finish: Gloss, hex: '#F2898D'}
+        KWC-21: {name: Scarlet Red, finish: Gloss, hex: '#F15942'}
+        KWC-22: {name: Light Ultramarine, finish: Gloss, hex: '#8AB1F2'}
+        KWC-23: {name: Kerria Orange, finish: Gloss, hex: '#F2A730'}
+        KWC-24: {name: Mint Green, finish: Gloss, hex: '#6FDFEB'}
+        KWC-25: {name: Sakura Pink, finish: Gloss, hex: '#F1A5A9'}
+        KWC-26: {name: Wine Red, finish: Gloss, hex: '#911C2E'}
+        KWC-27: {name: Chestnut Red, finish: Gloss, hex: '#AF383C'}
+        KWC-28: {name: Storm Blue, finish: Gloss, hex: '#35629D'}
+        KWC-29: {name: Storm Purple, finish: Gloss, hex: '#7E769D'}
+        KWC-30: {name: Storm Gray, finish: Gloss, hex: '#5E676E'}
+        KWC-31: {name: Ghost White, finish: Gloss, hex: '#C2C8D6'}
+        KWC-32: {name: Flame Red, finish: Gloss, hex: '#DB2D24'}
+        KWC-33: {name: Light Orange, finish: Gloss, hex: '#EB8F60'}
+        KWC-34: {name: Aqua Blue, finish: Gloss, hex: '#8FBCDD'}
+        KWC-35: {name: Khaki, finish: Gloss, hex: '#B09874'}
+        KWC-36: {name: Berry Red, finish: Gloss, hex: '#E95F5D'}
+        KWC-37: {name: Berry Purple, finish: Gloss, hex: '#56344C'}
+        KWC-38: {name: Primrose Yellow, finish: Gloss, hex: '#EECA76'}
+        KWC-39: {name: Volcanic Ash, finish: Gloss, hex: '#B9B9B9'}
+        KWC-40: {name: Fern Green, finish: Gloss, hex: '#2D5C3A'}
+        KWC-41: {name: Device White, finish: Gloss, hex: '#D4DFDB'}
+        KWC-42: {name: Device Yellow, finish: Gloss, hex: '#DAD5B5'}
+        KWC-43: {name: Device Gray, finish: Gloss, hex: '#A8A9A1'}
+        KWC-44: {name: Device Blue, finish: Gloss, hex: '#A6CECD'}
+        KWC-45: {name: Structure Gray, finish: Gloss, hex: '#4A4A4A'}
+        KWC-46: {name: Space White, finish: Gloss, hex: '#D4D4D4'}
+        KWC-47: {name: Air Superiority Blue, finish: Gloss, hex: '#97B9C5'}
+        KWC-48: {name: Haze Blue, finish: Gloss, hex: '#466E92'}
+        KWC-49: {name: Dark Night Purple, finish: Gloss, hex: '#5A576C'}
+        KWC-50: {name: Midnight Blue, finish: Gloss, hex: '#2E3841'}
+    - set: Mizu
+      url: https://robotkai.com/collections/kaizo-paint
+      status: upcoming
+      volumeMl: 100
+      paints:
+        - {name: Flat Base}
+        - {name: Water Base Thinner}
+    - set: Thinners
+      url: https://robotkai.com/collections/kaizo-paint
+      volumeMl: 500
+      paints:
+        T-01: {name: Lacquer Thinner}
+        TS-01: {name: Leveling Lacquer Thinner}
+        T-02: {name: Tool Wash}
+    - set: Metallic Mecha Marker
+      url: https://robotkai.com/collections/kaizo-paint
+      paints:
+        ST-01: {name: Slate Silver}
+        ST-02: {name: Pure Gold}
+        ST-03: {name: Copper Russet}
+        ST-04: {name: Ash Grey}
+        ST-05: {name: Moss Green}
+        ST-06: {name: Indian Red}
+        ST-07: {name: Grape}
+        ST-08: {name: Mulberry Pink}
+        ST-09: {name: Yale Blue}
+    - set: Mecha Marker
+      url: https://robotkai.com/collections/kaizo-paint
+      paints:
+        MT-01: {name: Mecha White}
+        MT-02: {name: Mecha Black}
+        MT-03: {name: Mecha Red}
+        MT-04: {name: Mecha Pink}
+        MT-05: {name: Mecha Cobalt Blue}
+        MT-06: {name: Mecha Night Blue}
+        MT-07: {name: Mecha Orange}
+        MT-08: {name: Mecha Light Green}
+        MT-09: {name: Mecha Olive Green}

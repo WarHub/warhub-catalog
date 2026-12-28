@@ -1292,3 +1292,9 @@ manufacturers:
     # Chinese maker of paints and tools for models (喵匠). A lacquer has a number alone, a water-based one a W before it.
     codePattern: '(?:[A-Z]{1,3}-?)?\d{2,3}'
     vendorNames: [Hobby Mio, HobbyMio, 喵匠]
+
+  - slug: kaizo
+    name: Kaizo
+    # The paints and tools for models of the American shop Robot Kai. The letters tell the range (KCP-01, KMC-01).
+    codePattern: '[A-Z]{1,3}-?\d{2}'
+    vendorNames: [Kaizo, Kaizo Mizu]
