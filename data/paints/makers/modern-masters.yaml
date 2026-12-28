@@ -1,0 +1,30 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+#
+# An American maker of metallic paints for furniture, walls and decoration, and of paints with real metal in them that
+# rust and grow a patina. Its site and its catalogue of 2015 are the source (data/paints/lists/modern-masters.yaml).
+name: Modern Masters
+maker: modern-masters
+boxesOf: [modern-masters]
+madeFor: craft
+ranges:
+  Metallic Paint Collection: {type: Metallic, volumeMl: 177, container: jar}
+  Matte Metallic Paint Collection: {type: Metallic, volumeMl: 177, container: jar}
+  Exterior Metallic Paint: {type: Metallic, volumeMl: 946, container: tin}
+  Metallic Paint Primer: {type: Primer, role: primer, volumeMl: 946, container: tin}
+  Metal Effects: {type: Technical, volumeMl: 177, container: jar}
+  Theme Paint: {type: Standard, volumeMl: 946, container: tin}
+  Wildfire Visible Fluorescent Paint: {type: Standard, volumeMl: 177, container: jar}
+  # White or clear by day, coloured under black light.
+  Wildfire Invisible Fluorescent Paint: {type: Technical, volumeMl: 177, container: jar}
+  Wildfire Invisible Clear Color: {type: Technical, volumeMl: 118, container: jar}
+  JWR Artist's Acrylics: {type: Standard, volumeMl: 3785, container: tin, finish: Matte, madeFor: art}
+  MasterClear: {type: Varnish, role: varnish, volumeMl: 946, container: tin}
+  Decorative Painter's Products: {type: Technical, role: medium, volumeMl: 946, container: tin}
+names:
+- {range: Metal Effects, name: 'primer', role: primer}
+- {range: Metal Effects, name: 'solution|activator', role: medium}
+- {range: Metal Effects, name: 'permacoat', role: varnish}
+- {range: Decorative Painter's Products, name: 'varnish', role: varnish}
+- {range: Wildfire Invisible Clear Color, name: 'leveler', role: medium}
+harvest:
+  isOnlySource: true

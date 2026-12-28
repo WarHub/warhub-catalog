@@ -2844,3 +2844,7 @@ huge-miniatures:
         prefix: ''
         list: [AIR310, AIR311, AIR312, AIR313, AIR314, AIR315, AIR316, AIR317, AIR318, AIR319]
       sample: { x0: 0.1, y0: 0.08, x1: 0.9, y1: 0.7 }
+modern-masters:
+  # The even swatches of the maker's site and of its catalogue; data/paints/lists/modern-masters.yaml says which.
+  charts:
+    - { id: colour-list, type: stated, source: modern-masters-site }
