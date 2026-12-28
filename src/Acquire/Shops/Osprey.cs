@@ -105,7 +105,7 @@ public static partial class Osprey
             Sku = address.Isbn,
             Ean = Barcode.Normalize(facts.GetValueOrDefault("ISBN")),
             Prices = new(Gbp: price.Success ? decimal.Parse(price.Groups[1].Value, NumberStyles.Number, CultureInfo.InvariantCulture) : null),
-            // One that can be ordered before it is out is in stock too; "published" has the day.
+            // One that can be ordered before it is out is in stock too; the release date tells.
             Availability = Row.Stock(Stock().Match(html).Groups[1].Value switch { "in-stock" => true, "out-of-stock" => false, _ => null }),
             ImageUrl = picture.Success ? Html.Decode(picture.Groups[1].Value) : null,
             Hints = new()
@@ -114,7 +114,7 @@ public static partial class Osprey
                 ["format"] = facts["Format"],
                 ["series"] = series,
                 ["subtitle"] = Html.Collapsed(heading.Groups[2].Value, "") is { Length: > 0 } subtitle ? subtitle : null,
-                ["published"] = facts.GetValueOrDefault("Published") is { Length: > 0 } day ? $"{DateOnly.ParseExact(day, "d MMM yyyy", CultureInfo.InvariantCulture):yyyy-MM-dd}" : null,
+                ["releaseDate"] = facts.GetValueOrDefault("Published") is { Length: > 0 } day ? $"{DateOnly.ParseExact(day, "d MMM yyyy", CultureInfo.InvariantCulture):yyyy-MM-dd}" : null,
             },
         };
     }

@@ -18,6 +18,8 @@ public static class TradeProducts
     public static IReadOnlyList<Row> Of(IReadOnlyList<TradeRow> rows, IReadOnlyList<RegisterEvent> events, string maker)
     {
         var withdrawn = Register.Withdrawn(events);
+        var added = events.Where(line => line.Event == RegisterEventKind.Insert).GroupBy(line => line.UnitCode, StringComparer.Ordinal)
+            .ToDictionary(lines => lines.Key, lines => lines.Min(line => line.Date), StringComparer.Ordinal);
         var lines = rows.Where(row => row.Code is not null && row.Name is not null).Select(ToLine).OfType<Line>().ToList();
         // Where the old barcode is not known, the register repeats some other one. A real one belonged to a single code.
         var fillers = lines.Where(line => line.OldEan is not null).GroupBy(line => line.OldEan!, line => line.OldCode, StringComparer.Ordinal)
@@ -35,6 +37,12 @@ public static class TradeProducts
             var predecessors = Predecessors(ordered, fillers);
             var prices = Prices(ordered);
             var relisted = ordered.Where(line => line.Row.Kind.Group == SheetGroup.Listing).Max(line => line.Row.InForce);
+            var hints = HintsOf(ordered, first.IsRebuilt, prices, predecessors);
+            var isWithdrawn = withdrawn.TryGetValue(about.Key, out var day) && !(relisted > day);
+            hints["listedDate"] = added.TryGetValue(about.Key, out var since) ? Day(since) : null;
+            hints["withdrawnDate"] = isWithdrawn ? Day(day) : null;
+            // The register keeps what was made once, also when it is not said to be withdrawn.
+            hints["registerOnly"] = !isWithdrawn && ordered.TrueForAll(line => line.Row.Kind.Group is SheetGroup.Register or SheetGroup.Reference) ? true : default(Hint);
             var product = new Row(about.Key, first.Row.Name!)
             {
                 Manufacturer = maker,
@@ -42,8 +50,8 @@ public static class TradeProducts
                 Ean = first.Ean,
                 Prices = new(Gbp: prices.TryGetValue("GBP", out var pounds) ? pounds : null, Eur: prices.TryGetValue("EUR", out var euros) ? euros : null),
                 // A list of the same day was written before the withdrawal.
-                Archived = withdrawn.TryGetValue(about.Key, out var day) && !(relisted > day),
-                Hints = HintsOf(ordered, first.IsRebuilt, prices, predecessors),
+                Archived = isWithdrawn,
+                Hints = hints,
             };
             products.Add(product.Id, product);
             successors.AddRange(predecessors.Select(old => (old, product)));
@@ -83,7 +91,7 @@ public static class TradeProducts
             ["sheets"] = lines.Select(line => line.Row.Sheet.Trim()).Distinct(StringComparer.Ordinal).ToArray(),
             ["volumeMl"] = First(line => PotMl(line.Row.Size) ?? PotMl(line.Row.Name)),
             ["packQuantity"] = First(line => line.Row.PackQuantity),
-            ["releaseDate"] = First(line => line.Row.Released)?.ToString("O", CultureInfo.InvariantCulture),
+            ["releaseDate"] = First(line => line.Row.Released) is { } released ? Day(released) : null,
             ["packCode"] = First(line => line.Pack),
             ["caseGtin"] = First(line => line.Case),
             ["eanCheckDigit"] = isRebuilt ? "rebuilt" : null,
@@ -91,6 +99,8 @@ public static class TradeProducts
             ["supersedes"] = predecessors.Count > 0 ? Hint.Of(predecessors) : default,
         };
     }
+
+    private static string Day(DateOnly day) => day.ToString("O", CultureInfo.InvariantCulture);
 
     private static int? PotMl(string? text) => Sizes.PotsMl(text ?? "") is [var size, ..] ? size : null;
 
@@ -117,6 +127,6 @@ public static class TradeProducts
         Ean = old.Ean,
         Extractor = "gw-trade-sheets-lineage",
         Archived = true,
-        Hints = new() { ["lineageDerived"] = true, ["retiredOn"] = old.ChangedOn?.ToString("O", CultureInfo.InvariantCulture) },
+        Hints = new() { ["lineageDerived"] = true, ["withdrawnDate"] = old.ChangedOn is { } day ? Day(day) : null },
     };
 }

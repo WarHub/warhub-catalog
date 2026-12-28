@@ -39,21 +39,10 @@ public class ListingsTests
     public void A_barcode_that_no_till_reads_is_none() => Assert.Null(new Small { Rows = [Row("shop:1", "Knight", "IW-001", NoBarcode)] }.Product.Ean);
 
     [Fact]
-    public void The_price_and_stock_of_a_damaged_copy_are_not_the_products()
+    public void The_stock_of_a_damaged_copy_is_not_the_products()
     {
-        var product = new Small { Rows = [Row("shop:1", "Knight (Ding and Dent)", "IW-001") with { PriceGbp = 5, Availability = "in_stock" }] }.Product;
-        Assert.Null(product.PriceGbp);
-        Assert.Null(product.Availability);
-    }
-
-    [Theory]
-    [InlineData("shop:1", "out_of_stock", null)]
-    [InlineData("shop:1", "in_stock", 0)] // a file to print, for free
-    [InlineData("maker:1", "out_of_stock", 0)]
-    public void A_shop_that_has_none_and_asks_nothing_states_no_price(string key, string availability, int? price)
-    {
-        var product = new Small { Rows = [Row(key, "Knight", "IW-001") with { PriceGbp = 0, PriceUsd = 0, PriceEur = 0, PriceCad = 0, Availability = availability }] }.Product;
-        Assert.Equal([price, price, price, price], [(int?)product.PriceGbp, (int?)product.PriceUsd, (int?)product.PriceEur, (int?)product.PriceCad]);
+        var product = new Small { Rows = [Row("shop:1", "Knight (Ding and Dent)", "IW-001") with { Availability = "in_stock" }] }.Product;
+        Assert.Equal(("Knight", null), (product.Name, product.Availability));
     }
 
     [Fact]

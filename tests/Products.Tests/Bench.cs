@@ -10,7 +10,7 @@ internal sealed class Bench
 {
     public static readonly Product Found = new()
     {
-        Id = "iron/1", Name = "Box", Status = Status.Current, FirstSeen = new(2026, 1, 1), Evidence = [],
+        Id = "iron/1", Name = "Box", Status = Status.Current, Evidence = [],
         CategoryBasis = Basis.Unknown, GameSystemsBasis = Basis.Unknown, SettingsBasis = Basis.Unknown,
     };
 

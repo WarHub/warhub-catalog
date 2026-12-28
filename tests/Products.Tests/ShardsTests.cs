@@ -28,6 +28,6 @@ public class ShardsTests
 
     private static IEnumerable<Product> Some(string beginning, int count) => Enumerable.Range(0, count).Select(number => new Product
     {
-        Id = $"{beginning}{number:0000}", Name = "x", Status = Status.Current, FirstSeen = default, Evidence = [],
+        Id = $"{beginning}{number:0000}", Name = "x", Status = Status.Current, Evidence = [],
     });
 }

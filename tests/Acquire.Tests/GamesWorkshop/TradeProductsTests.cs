@@ -139,10 +139,21 @@ public class TradeProductsTests
     {
         var products = Products(Change(B, 2, A, 1, Day));
         Assert.Equal(new Row(A, "KNIGHTS") { Manufacturer = "gw", Sku = A, Ean = Ean(1), Archived = true, Extractor = "gw-trade-sheets-lineage", Hints = products[1].Hints }, products[1]);
-        Assert.Equal("""{"lineageDerived":true,"retiredOn":"2026-09-14"}""", Hints(products[1]));
+        Assert.Equal("""{"lineageDerived":true,"withdrawnDate":"2026-09-14"}""", Hints(products[1]));
 
         Assert.Single(Products(Change(B, 2, "9910000001", 1))); // no whole code
         Assert.Equal($"{B} {C}", string.Join(' ', Products(Change(B, 2, A, 1), Change(C, 3, A, 1)).Select(row => row.Id))); // which of the two?
         Assert.Equal("ONE", Products(Change(B, 2, A, 1), Row(TradeRange, A, "ONE") with { Barcode = Ean(1) }).Single(row => row.Id == A).Name); // it has a row
+    }
+
+    [Fact]
+    public void The_register_says_when_a_code_came_and_went_and_not_that_it_is_sold()
+    {
+        RegisterEvent On(RegisterEventKind kind, string code, int day) => new() { Event = kind, UnitCode = code, Date = new(2026, 9, day), Workbook = "w" };
+        string Said(params TradeRow[] rows) => Hints(TradeProducts.Of(rows, [On(RegisterEventKind.Insert, A, 7), On(RegisterEventKind.Insert, A, 1), On(RegisterEventKind.Insert, B, 1), On(RegisterEventKind.Delete, B, 14)], "gw").Single());
+        var (known, listed) = (Row(RegisterInsert, A) with { Barcode = Ean(1) }, Row(TradeRange, A) with { Barcode = Ean(1) });
+        Assert.Equal("""{"listedDate":"2026-09-01","registerOnly":true,"sheets":["register-insert"]}""", Said(known));
+        Assert.Equal("""{"listedDate":"2026-09-01","sheets":["register-insert","trade-range"]}""", Said(known, listed));
+        Assert.Equal("""{"listedDate":"2026-09-01","sheets":["register-delete"],"withdrawnDate":"2026-09-14"}""", Said(Row(RegisterDelete, B) with { Barcode = Ean(2) }));
     }
 }

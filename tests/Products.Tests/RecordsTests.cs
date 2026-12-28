@@ -1,3 +1,5 @@
+using System.Globalization;
+using System.Text.RegularExpressions;
 using WarHub.Catalog.Core;
 using static WarHub.Catalog.Products.Tests.Small;
 
@@ -12,15 +14,15 @@ public class RecordsTests
         {
             Rows =
             [
-                Row("shop:1", "Shop's name", "IW-001") with { PriceGbp = 3, PriceUsd = 4, ImageUrl = "shop.jpg", Url = "https://shop", Availability = "in_stock" },
-                Row("maker:1", "Name", "IW-001", seen: "2020-05-01/2020-12-31") with { PriceGbp = 5, ImageUrl = "", Url = "", Availability = "", Hints = new() { ["category"] = "miniatures", ["volumeMl"] = 17, ["packaging"] = "box" } },
-                Row("store:1", "Name of a page", "IW-001") with { PriceGbp = 2, Url = "https://store", Hints = new() { ["volumeMl"] = 18, ["quantity"] = 3, ["weightG"] = 12 } },
+                Row("shop:1", "Shop's name", "IW-001") with { ImageUrl = "shop.jpg", Url = "https://shop", Availability = "in_stock" },
+                Row("maker:1", "Name", "IW-001", seen: "2020-05-01/2020-12-31") with { ImageUrl = "", Url = "", Availability = "", Hints = new() { ["category"] = "miniatures", ["volumeMl"] = 17, ["packaging"] = "box" } },
+                Row("store:1", "Name of a page", "IW-001") with { Url = "https://store", Hints = new() { ["volumeMl"] = 18, ["quantity"] = 3, ["weightG"] = 12 } },
             ],
         };
         var product = small.Product;
-        Assert.Equal(("Name", 5m, 4m, "shop.jpg", "https://shop", "in_stock"), (product.Name, product.PriceGbp, product.PriceUsd, product.ImageUrl, product.Url, product.Availability));
+        Assert.Equal(("Name", "shop.jpg", "https://shop", "in_stock"), (product.Name, product.ImageUrl, product.Url, product.Availability));
         Assert.Equal(("miniatures", Basis.Stated, "box", 3, 17, 12), (product.Category, product.CategoryBasis, product.Packaging, product.Quantity, product.VolumeMl, product.WeightG));
-        Assert.Equal((new DateOnly(2020, 1, 1), "IW-001"), (product.FirstSeen, product.ProductCode));
+        Assert.Equal("IW-001", product.ProductCode);
         Assert.Equal(["maker:1", "shop:1", "store:1"], product.Evidence);
     }
 
@@ -31,15 +33,15 @@ public class RecordsTests
         {
             Rows =
             [
-                Row("maker:1", "Gone", "IW-001", hints: "{pageGone: true}") with { PriceGbp = 1, Url = "https://gone", Availability = "in_stock" }, Row("maker:2", "Here", "IW-001") with { PriceGbp = 2, Url = "https://missed", MissStreak = 3, Availability = "in_stock" },
+                Row("maker:1", "Gone", "IW-001", hints: "{pageGone: true}") with { Url = "https://gone", Availability = "in_stock" }, Row("maker:2", "Here", "IW-001") with { Url = "https://missed", MissStreak = 3, Availability = "in_stock" },
                 Row("shop:0-sca_clone_freegift", "Copy", "IW-001") with { Url = "https://copy", Availability = "in_stock" },
-                Row("shop:1", "Shop", "IW-001", hints: "{gameSystem: war}") with { PriceGbp = 3, Url = "https://shop", Availability = "out_of_stock" }, Row("person:1", "Import", "IW-001", hints: "{gameSystem: other}") with { PriceGbp = 4, PriceUsd = 4 },
+                Row("shop:1", "Shop", "IW-001", hints: "{gameSystem: war}") with { Url = "https://shop", Availability = "out_of_stock" }, Row("person:1", "Import", "IW-001", hints: "{gameSystem: other}"),
                 Row("maker:3", "Squire", "IW-002") with { Url = "https://missed", MissStreak = 3 }, Row("person:2", "Squire", "IW-002") with { Url = "https://import" },
             ],
         };
-        small.Sources["person"] = small.Sources["person"] with { StaleFields = ["priceGbp", "priceUsd", "name", "gameSystems", "url"] };
+        small.Sources["person"] = small.Sources["person"] with { StaleFields = ["name", "gameSystems", "url"] };
         var knight = small["iron/IW-001"];
-        Assert.Equal(("Here", 2m, 4m), (knight.Name, knight.PriceGbp, knight.PriceUsd));
+        Assert.Equal("Here", knight.Name);
         // A link should open, whoever has it. That of an old import is older still.
         Assert.Equal(("https://shop", "out_of_stock", "https://missed"), (knight.Url, knight.Availability, small["iron/IW-002"].Url));
         Assert.Equal(["war"], knight.GameSystems.ToList());
@@ -107,13 +109,89 @@ public class RecordsTests
     }
 
     [Theory]
-    [InlineData(false, "https://web.archive.org/web/20190102030405/https://maker/1", 5)]
-    [InlineData(true, "https://shop/1", null)] // too old a price for what is sold today
-    public void A_page_from_the_web_archive_is_linked_there(bool isSold, string url, int? price)
+    [InlineData(false, "https://web.archive.org/web/20190102030405/https://maker/1")]
+    [InlineData(true, "https://shop/1")]
+    public void A_page_from_the_web_archive_is_linked_there(bool isSold, string url)
     {
-        var archived = Row("archive:1", "Knight", "IW-001", hints: "{archiveTimestamp: '20190102030405'}") with { Url = "https://maker/1", PriceGbp = 5 };
-        var product = new Small { Rows = isSold ? [archived, Row("shop:1", "Knight", "IW-001") with { Url = "https://shop/1" }] : [archived] }.Product;
-        Assert.Equal((url, price), (product.Url, (int?)product.PriceGbp));
+        var archived = Row("archive:1", "Knight", "IW-001", hints: "{archiveTimestamp: '20190102030405'}") with { Url = "https://maker/1" };
+        Assert.Equal(url, new Small { Rows = isSold ? [archived, Row("shop:1", "Knight", "IW-001") with { Url = "https://shop/1" }] : [archived] }.Product.Url);
+    }
+
+    [Theory]
+    [InlineData("shop:3", null)] // what a shop asks is its own affair
+    [InlineData("shop:3 maker:5", "5 on 2020-01-01")]
+    [InlineData("maker:6:2020-04-01", "6 on 2020-04-01")] // it asked something else before
+    [InlineData("maker:gone:5 maker:6", "6 on 2020-01-01")] // of two pages the one that was there last
+    [InlineData("old:5", "5 on 2019-01-02")]
+    [InlineData("old:5 maker:0", "5 on 2019-01-02")] // a shop without a price for it says 0
+    [InlineData("old:5 maker:6", "6 on 2020-01-01")]
+    [InlineData("person:7", null)]
+    [InlineData("person:7:maker", "7 on 2020-01-01")] // an import from the maker's shop
+    [InlineData("person:7:shop", null)]
+    [InlineData("person:7:maker maker:gone:5", "7 on 2020-01-01")]
+    public void The_price_is_the_makers_and_has_its_day(string rows, string? expected)
+    {
+        var small = new Small
+        {
+            Rows =
+            [
+                .. rows.Split(' ').Select(row => row.Split(':')).Select((row, number) => Row($"{row[0]}:{number}", "Knight", "IW-001", hints: row[0] == "old" ? "{archiveTimestamp: '20190102030405'}" : "{}", seen: row[1] == "gone" ? "2019-01-01/2020-03-01" : "2020-01-01/2020-12-31")
+                    with { PriceGbp = decimal.Parse(row[1] == "gone" ? row[2] : row[1], CultureInfo.InvariantCulture), Url = row.ElementAtOrDefault(2) is "maker" or "shop" ? $"https://{row[2]}.test/a" : "https://elsewhere.test/a", PriceSince = row.ElementAtOrDefault(2) is ['2', ..] day ? DateOnly.Parse(day, CultureInfo.InvariantCulture) : null }),
+            ],
+        };
+        small.Sources["old"] = small.Sources["archive"] with { Id = "old", Makes = ["iron"] };
+        foreach (var id in (string[])["maker", "shop"]) small.Sources[id] = small.Sources[id] with { BaseUrl = $"https://{id}.test" };
+        var product = small.Product;
+        Assert.Equal(expected, product.PriceGbp is null && product.PriceDate is null ? null : $"{product.PriceGbp:0} on {product.PriceDate:yyyy-MM-dd}");
+    }
+
+    [Theory]
+    [InlineData("iron", "oak", null)] // what the maker's shop resells
+    [InlineData("oak", "iron", 7)]
+    public void Whose_price_it_is_follows_from_the_corrected_maker(string stated, string corrected, int? price)
+    {
+        foreach (var source in (string[])["maker", "person"])
+        {
+            var small = new Small { Rows = [Row($"{source}:1", "Barn", maker: stated) with { PriceGbp = 7, Url = "https://maker.test/a" }], Matches = $"reassignManufacturer: {{'{source}:1': {corrected}}}" };
+            small.Sources["maker"] = small.Sources["maker"] with { BaseUrl = "https://maker.test" };
+            Assert.Equal((corrected, price), (small.Product.Manufacturer, small.Product.PriceGbp));
+        }
+    }
+
+    [Theory]
+    [InlineData("maker{releaseDate: 2020-05-02} shop{listedDate: 2020-04-20}", "released 2020-05-02")]
+    [InlineData("maker{releaseDate: 2020-05-02} shop{listedDate: 2020-02-20}", "listed 2020-02-20")] // it was there long before
+    [InlineData("shop{releaseDate: 2020-05-02}", "")] // a shop does not know
+    [InlineData("shop{listedDate: 2020-02-20} old{archiveTimestamp: '20190102030405'}", "listed 2019-01-02")]
+    [InlineData("old{launchDate: 2018-12-29, archiveTimestamp: '20190102030405'}", "released 2018-12-29 last 2019-01-02")]
+    [InlineData("old{launchDate: 2019-01-12, archiveTimestamp: '20190102030405'}", "released 2019-01-12")] // the copy shows a pre-order
+    [InlineData("shop:missed{}", "last 2020-12-31")]
+    [InlineData("shop:missed{} store{}", "")] // one still has it
+    [InlineData("shop{pageGone: true}", "")] // the shop's list still has it, so nobody knows since when
+    [InlineData("person{}", "")] // it was written down that day
+    [InlineData("person:copy{}", "listed 2016-05-04 last 2016-05-04")] // the address of a copy says its day
+    [InlineData("person:catalogue{}", "listed 2016-05-04")] // which was printed, and sells nothing
+    [InlineData("maker{registerOnly: true, listedDate: 2020-02-20}", "listed 2020-02-20")] // a list of what exists sells nothing
+    [InlineData("shop{listedDate: 2020-11-20}", "listed 2020-07-01")] // the page was put back; we had seen it before
+    [InlineData("maker:archived{withdrawnDate: 2020-03-01} shop:missed{}", "last 2020-12-31 withdrawn 2020-03-01")]
+    [InlineData("maker:archived{withdrawnDate: 2018-03-01} old{archiveTimestamp: '20190102030405'}", "listed 2019-01-02 last 2019-01-02")] // the maker had it long after
+    [InlineData("maker:archived{withdrawnDate: 2018-03-01} shop{listedDate: 2019-05-06}", "withdrawn 2018-03-01")] // no beginning after the end
+    [InlineData("maker:archived{withdrawnDate: 2020-03-01} store:maker{}", "")] // it is back
+    public void A_product_says_when_it_came_and_went(string rows, string expected)
+    {
+        var small = new Small
+        {
+            Rows =
+            [
+                .. Regex.Matches(rows, @"([a-z]+)(:[a-z]+)?(\{[^}]*\})").Select((row, number) => Row($"{row.Groups[1]}:{number}", "Knight", "IW-001", Ean(1), hints: row.Groups[3].Value, seen: "2020-07-01/2020-12-31")
+                    with { Url = row.Groups[2].Value switch { ":copy" => "https://web.archive.org/web/20160504000000/https://page.test", ":catalogue" => "https://web.archive.org/web/20160504000000/https://page.test/all.PDF", _ => "https://page.test" }, MissStreak = row.Groups[2].Value == ":missed" ? 3 : 0, Archived = row.Groups[2].Value == ":archived" || row.Groups[1].Value == "old" }),
+            ],
+        };
+        small.Sources["old"] = small.Sources["archive"] with { Id = "old", Makes = ["iron"] };
+        if (rows.Contains(":maker", StringComparison.Ordinal)) small.Sources["store"] = small.Sources["store"] with { Kind = SourceKind.Manufacturer };
+        var product = small.Product;
+        Assert.Equal(expected, string.Join(' ', new[] { ("released", product.ReleaseDate), ("listed", product.FirstListed), ("last", product.LastListed), ("withdrawn", product.WithdrawnDate) }
+            .Where(said => said.Item2 is not null).Select(said => $"{said.Item1} {said.Item2:yyyy-MM-dd}")));
     }
 
     [Theory]
@@ -220,36 +298,41 @@ public class RecordsTests
     }
 
     [Theory]
-    [InlineData("maker", Status.Current, "in_stock")]
-    [InlineData("shop", Status.Current, "in_stock")]
-    [InlineData("shop:discontinued", Status.SuspectedDiscontinued, "in_stock")] // a shop cannot say that for the maker
-    [InlineData("maker:discontinued shop", Status.Discontinued, "in_stock")]
-    [InlineData("maker:gone shop", Status.SuspectedDiscontinued, "in_stock")] // only the maker has dropped it
-    [InlineData("maker:gone shop:gone", Status.SuspectedDiscontinued, null)]
-    [InlineData("maker:down", Status.SuspectedDiscontinued, null)]
-    [InlineData("maker:archived shop", Status.Discontinued, "in_stock")]
-    [InlineData("shop:archived", Status.SuspectedDiscontinued, null)]
-    [InlineData("shop:archived numbers", Status.SuspectedDiscontinued, null)]
-    [InlineData("old:archived", Status.Discontinued, "in_stock")] // an archive of the maker's own shop
-    [InlineData("person", Status.Current, "in_stock")]
-    [InlineData("person maker:gone", Status.SuspectedDiscontinued, null)] // no person has it on a shelf
-    [InlineData("numbers maker:gone", Status.SuspectedDiscontinued, null)]
-    [InlineData("shop:retired", Status.Current, "in_stock")] // only a person's word is that
-    [InlineData("person:retired maker", Status.Discontinued, "in_stock")]
-    [InlineData("person:discontinued", Status.Discontinued, "in_stock")]
-    public void The_maker_decides_whether_a_product_is_still_made(string rows, Status status, string? availability)
+    [InlineData("maker", Status.Current, Witness.Maker, "in_stock")]
+    [InlineData("shop", Status.Current, Witness.Retailer, "in_stock")]
+    [InlineData("shop:discontinued", Status.SuspectedDiscontinued, Witness.Dropped, "in_stock")] // a shop cannot say that for the maker
+    [InlineData("maker:discontinued shop", Status.Discontinued, Witness.Maker, "in_stock")]
+    [InlineData("maker:gone shop", Status.SuspectedDiscontinued, Witness.Dropped, "in_stock")] // only the maker has dropped it
+    [InlineData("maker:gone shop:gone", Status.SuspectedDiscontinued, Witness.Dropped, null)]
+    [InlineData("maker:down", Status.SuspectedDiscontinued, Witness.Dropped, null)]
+    [InlineData("maker:archived shop", Status.Discontinued, Witness.Maker, "in_stock")]
+    [InlineData("maker:register", Status.SuspectedDiscontinued, Witness.Unverified, null)] // it was made once
+    [InlineData("maker:register shop", Status.Current, Witness.Retailer, "in_stock")]
+    [InlineData("maker:register shop:archived", Status.SuspectedDiscontinued, Witness.Unverified, null)]
+    [InlineData("shop:archived", Status.SuspectedDiscontinued, Witness.Archive, null)]
+    [InlineData("shop:archived numbers", Status.SuspectedDiscontinued, Witness.Archive, null)]
+    [InlineData("old:archived", Status.Discontinued, Witness.Archive, null)] // an archive of the maker's own shop
+    [InlineData("person", Status.SuspectedDiscontinued, Witness.Unverified, null)] // no person has it on a shelf
+    [InlineData("person:elsewhere", Status.Current, Witness.Unverified, null)] // but may have seen it where no source looks
+    [InlineData("person:elsewhere maker:gone", Status.SuspectedDiscontinued, Witness.Dropped, null)]
+    [InlineData("person maker:gone", Status.SuspectedDiscontinued, Witness.Dropped, null)]
+    [InlineData("numbers maker:gone", Status.SuspectedDiscontinued, Witness.Dropped, null)]
+    [InlineData("shop:retired", Status.Current, Witness.Retailer, "in_stock")] // only a person's word is that
+    [InlineData("person:retired maker", Status.Discontinued, Witness.Override, "in_stock")]
+    [InlineData("person:discontinued", Status.Discontinued, Witness.Maker, null)]
+    public void The_maker_decides_whether_a_product_is_still_made(string rows, Status status, Witness basis, string? availability)
     {
         var small = new Small
         {
             Rows =
             [
                 .. rows.Split(' ').Select(row => row.Split(':')).Select(row => (Source: row[0], Says: row.Length > 1 ? row[1] : "")).Select(row =>
-                    Row($"{row.Source}:1", row.Says == "discontinued" ? "Knight - discontinued" : "Knight (sold out)", "IW-001", Ean(1), hints: row.Says == "retired" ? "{status: discontinued}" : row.Says == "down" ? "{pageGone: true}" : "{}")
-                        with { Archived = row.Says == "archived", MissStreak = row.Says == "gone" ? 3 : 2, Availability = "in_stock" }),
+                    Row($"{row.Source}:1", row.Says == "discontinued" ? "Knight - discontinued" : "Knight (sold out)", "IW-001", Ean(1), hints: row.Says == "retired" ? "{status: discontinued}" : row.Says == "down" ? "{pageGone: true}" : row.Says == "register" ? "{registerOnly: true}" : "{}")
+                        with { Archived = row.Says == "archived", MissStreak = row.Says == "gone" ? 3 : 2, Availability = "in_stock", Url = row.Says == "elsewhere" ? "https://elsewhere.test/a" : null }),
             ],
         };
         small.Sources["old"] = small.Sources["archive"] with { Id = "old", Makes = ["iron"] };
-        Assert.Equal((status, availability), (small.Product.Status, small.Product.Availability));
+        Assert.Equal((status, basis, availability), (small.Product.Status, small.Product.StatusBasis, small.Product.Availability));
     }
 
     [Theory]

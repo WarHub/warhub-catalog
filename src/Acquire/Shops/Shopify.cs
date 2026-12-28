@@ -59,6 +59,7 @@ public static class Shopify
             ["tags"] = product.Tags.Order(StringComparer.Ordinal).ToArray(),
             ["gameSystem"] = mapping.GameSystem.GetValueOrDefault(type),
             ["category"] = mapping.Category.GetValueOrDefault(type),
+            ["listedDate"] = product.ListedOn,
         };
         BoxContents.AddTo(hints, source, product.Title, product.Sku, product.Description);
         return new(product.Handle, product.Title)

@@ -18,13 +18,16 @@ public static partial class Listings
     {
         DataException.ThrowIfAny([.. evidence.Keys.Where(id => !sources.ContainsKey(id))
             .Select(id => new Problem($"data/{DataFolder.EvidencePath(id, DataFolder.Observations)}", null, $"there is no data/{DataFolder.SourceFile(id)}"))]);
+        var shops = sources.Values.Where(source => HostOf(source.BaseUrl) is not null).ToLookup(source => HostOf(source.BaseUrl)!, StringComparer.OrdinalIgnoreCase);
         var listings = evidence.SelectMany(source => sources[source.Key].Catalog == Core.Catalog.Products
             ? OfShop(sources[source.Key], source.Value, taxonomy)
             : OfPaintShop(sources[source.Key], source.Value, matches, taxonomy, review)).ToList();
         if (listings.TrueForAll(listing => listing.Source.Catalog != Core.Catalog.Products))
             throw new DataException("data/evidence/products", null, "no source of products has a row, and without evidence there is no catalog");
-        return Spelling.WithoutCapitals(listings, evidence.Values);
+        return Spelling.WithoutCapitals([.. listings.Select(listing => listing.Speaker == SourceKind.Curated && HostOf(listing.Stated.Url) is { } host ? listing with { ReadAt = [.. shops[host]] } : listing)], evidence.Values);
     }
+
+    private static string? HostOf(string? address) => Uri.TryCreate(address, UriKind.Absolute, out var url) ? url.Host : null;
 
     private static IEnumerable<Listing> OfShop(Source source, IReadOnlyList<Observation> rows, Taxonomy taxonomy)
     {
@@ -101,19 +104,12 @@ public static partial class Listings
 
     private static (Observation Row, string Name) Resold(Observation row, string name)
     {
-        // The price and the stock of a damaged item are its own, and not the product's.
-        if (Damaged().IsMatch(name)) return (WithoutPrices(row) with { Availability = null }, Damaged().Replace(name, ""));
-        // A price of 0 is a gift when the thing is there, and an empty field when it is not.
-        return (row.Availability == "out_of_stock" ? WithoutZeros(row) : row, InEnglish().Replace(name, "(English)"));
+        // The stock of a damaged item is its own, and not the product's.
+        if (Damaged().IsMatch(name)) return (row with { Availability = null }, Damaged().Replace(name, ""));
+        return (row, InEnglish().Replace(name, "(English)"));
     }
 
     private static Observation WithoutPrices(Observation row) => row with { PriceGbp = null, PriceUsd = null, PriceEur = null, PriceCad = null };
-
-    private static Observation WithoutZeros(Observation row) => row with
-    {
-        PriceGbp = row.PriceGbp == 0 ? null : row.PriceGbp, PriceUsd = row.PriceUsd == 0 ? null : row.PriceUsd,
-        PriceEur = row.PriceEur == 0 ? null : row.PriceEur, PriceCad = row.PriceCad == 0 ? null : row.PriceCad,
-    };
 
     /// <summary>
     /// How a thing sells comes and goes while the product stays, and a product without a code is known by its name. Only

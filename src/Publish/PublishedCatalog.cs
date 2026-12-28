@@ -95,6 +95,12 @@ public sealed record PublishedCatalog
         SupersededBy = product.SupersededBy,
         BundleOf = product.BundleOf,
         PaintIds = barcodes.PaintsWith(product.Barcodes),
+        StatusBasis = product.StatusBasis,
+        ReleaseDate = product.ReleaseDate,
+        FirstListed = product.FirstListed,
+        LastListed = product.LastListed,
+        WithdrawnDate = product.WithdrawnDate,
+        PriceDate = product.PriceDate,
     };
 
     private static PublishedPaint Publish(Paint paint, string brand, IEnumerable<Equivalent> lookalikes, Barcodes barcodes) => new()

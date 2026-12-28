@@ -43,13 +43,13 @@ public class ShopifyTests
     {
         var product = Product("""
             {"handle":"tank","title":" Tank\u202f","vendor":"Acme","product_type":"Kit","tags":["b","A"],"body_html":"Hull<br>Gun","images":[{"src":"/1.jpg"},{"src":"/2.jpg"}],
-             "variants":[{"id":1,"sku":"X 1","price":"12.50","available":false},{"id":2,"sku":"X 1","price":"9","available":true}]}
+             "created_at":"2019-03-01T10:00:00+01:00","published_at":"2019-04-01T00:30:00+01:00","variants":[{"id":1,"sku":"X 1","price":"12.50","available":false},{"id":2,"sku":"X 1","price":"9","available":true}]}
             """);
         var mapping = new Mapping { GameSystem = new Map<string> { ["Kit"] = "war" }, Category = new Map<string> { ["Kit"] = "vehicle" } };
         var row = Shopify.ToRow(Assert.Single(product.Articles()), "acme", "501", Currency.Usd, mapping, Shop);
         Assert.Equal(("tank", " Tank\u202f", "https://shop.test/products/tank", "acme", "X 1", "501"), (row.Id, row.Name, row.Url, row.Manufacturer, row.Sku, row.Ean));
         Assert.Equal((new Prices(Usd: 12.5m), "/1.jpg", "in_stock"), (row.Prices, row.ImageUrl, row.Availability));
-        Assert.Equal("""{"category":"vehicle","contentNames":["Hull","Gun"],"gameSystem":"war","productType":"Kit","tags":["A","b"],"vendor":"Acme"}""", JsonSerializer.Serialize(row.Hints, Json.Strict));
+        Assert.Equal("""{"category":"vehicle","contentNames":["Hull","Gun"],"gameSystem":"war","listedDate":"2019-04-01","productType":"Kit","tags":["A","b"],"vendor":"Acme"}""", JsonSerializer.Serialize(row.Hints, Json.Strict));
     }
 
     [Fact]

@@ -5,33 +5,43 @@ namespace WarHub.Catalog.Products;
 /// <summary>Whether a product is still made. The maker decides; a shop that stops selling it says nothing about that.</summary>
 internal static class Lifecycle
 {
-    /// <returns>The status, and whether every shop that had it has dropped it.</returns>
-    public static (Status Status, bool IsOffEveryShelf) Of(IReadOnlyList<Listing> members)
+    public static (Status Status, Witness Basis) Of(IReadOnlyList<Listing> members)
     {
         // A person said so.
         var decided = members.Where(row => row.Speaker == SourceKind.Curated).Select(row => row.Stated.Hints["status"].Text).FirstOrDefault(status => status is not null);
-        if (decided == "discontinued") return (Status.Discontinued, false);
+        if (decided == "discontinued") return (Status.Discontinued, Witness.Override);
 
         // The maker sells it.
-        var shops = members.Where(row => !row.Stated.Archived && row.Speaker is not (SourceKind.Curated or SourceKind.BarcodeDb)).ToList();
-        var listed = shops.Where(row => !Statements.IsGone(row) && !row.SaysDiscontinued).ToList();
-        if (listed.Exists(SpeaksAsMaker)) return (Status.Current, false);
+        var listed = members.Where(row => IsOnSale(row) && !row.SaysDiscontinued).ToList();
+        if (listed.Exists(SpeaksAsMaker)) return (Status.Current, Witness.Maker);
 
         // The maker's shop is left with an old page of it, or the maker or a person wrote it into the name.
         var isOldAtMaker = members.Any(row => SpeaksAsMaker(row) && row.Stated.Archived);
         var isSaid = members.Any(row => row.SaysDiscontinued && row.Speaker is (SourceKind.Manufacturer or SourceKind.Curated));
-        if (isOldAtMaker || isSaid) return (Status.Discontinued, false);
+        if (isOldAtMaker || isSaid) return (Status.Discontinued, Witness.Maker);
 
         // Nothing but old pages. Those of the maker's own shop tell that it is gone, those of others only that they have it no more.
-        if (members.All(row => row.Stated.Archived || row.Speaker == SourceKind.BarcodeDb))
-            return members.Any(row => row.Source.IsMakersOwn(row.Maker)) ? (Status.Discontinued, false) : (Status.SuspectedDiscontinued, true);
+        if (members.All(row => row.Stated.Archived || row.Speaker == SourceKind.BarcodeDb) && members.Any(row => row.Stated.Archived))
+            return (members.Any(row => row.Source.IsMakersOwn(row.Maker)) ? Status.Discontinued : Status.SuspectedDiscontinued, Witness.Archive);
 
-        // No shop was asked about it, or shops sell it and the maker's own is not among our sources.
-        if (shops.Count == 0 || (listed.Count > 0 && !members.Any(SpeaksAsMaker))) return (Status.Current, false);
+        // Shops sell it, and the maker's own did not have it or is not among our sources.
+        var shops = members.Where(IsOfShop).ToList();
+        if (listed.Count > 0 && !shops.Exists(SpeaksAsMaker)) return (Status.Current, Witness.Retailer);
 
-        // The maker has it no more, or nobody has.
-        return (Status.SuspectedDiscontinued, shops.TrueForAll(Statements.IsGone));
+        // A person saw it for sale on a site that no source reads, so none can tell when it is gone.
+        if (shops.Count == 0 && members.Any(row => row.Speaker == SourceKind.Curated && row.ReadAt.Count == 0 && row.Stated.Url is not null && row.CopiedOn is null))
+            return (Status.Current, Witness.Unverified);
+
+        // The maker has it no more, or nobody has. Or no shop was asked about it.
+        return (Status.SuspectedDiscontinued, shops.Count > 0 ? Witness.Dropped : Witness.Unverified);
 
         static bool SpeaksAsMaker(Listing row) => row.Speaker == SourceKind.Manufacturer;
     }
+
+    /// <summary>A shop has it today.</summary>
+    public static bool IsOnSale(Listing row) => IsOfShop(row) && !Statements.IsGone(row);
+
+    /// <summary>A list of all that was ever made is not a shop's, nor is what a person wrote down.</summary>
+    private static bool IsOfShop(Listing row) =>
+        !row.Stated.Archived && row.Speaker is not (SourceKind.Curated or SourceKind.BarcodeDb) && row.Stated.Hints["registerOnly"].IsNone;
 }

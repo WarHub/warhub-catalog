@@ -20,6 +20,8 @@ public sealed record Observation
     public decimal? PriceUsd { get; init; }
     public decimal? PriceEur { get; init; }
     public decimal? PriceCad { get; init; }
+    /// <summary>Since when the site asks these prices, where that is later than <see cref="FirstSeen"/>.</summary>
+    public DateOnly? PriceSince { get; init; }
     public string? Url { get; init; }
     public string? ImageUrl { get; init; }
     public Hints Hints { get; init; } = new();

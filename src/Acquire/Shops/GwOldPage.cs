@@ -158,12 +158,16 @@ public static partial class GwOldPage
     private static string? TextOrNull(string text) => text.Length > 0 ? text : null;
 
     /// <summary>Written as 17/10/2015, and in the end as milliseconds since 1970.</summary>
-    private static string? DayOf(string? stated) => stated switch
+    private static string? DayOf(string? stated)
     {
-        null => null,
-        _ when long.TryParse(stated, NumberStyles.None, CultureInfo.InvariantCulture, out var milliseconds) => $"{DateTimeOffset.FromUnixTimeMilliseconds(milliseconds):yyyy-MM-dd}",
-        _ => $"{DateOnly.ParseExact(stated, "d/M/yyyy", CultureInfo.InvariantCulture):yyyy-MM-dd}",
-    };
+        if (stated is null) return null;
+        var day = long.TryParse(stated, NumberStyles.None, CultureInfo.InvariantCulture, out var milliseconds)
+            ? DateOnly.FromDateTime(DateTimeOffset.FromUnixTimeMilliseconds(milliseconds).UtcDateTime) : DateOnly.ParseExact(stated, "d/M/yyyy", CultureInfo.InvariantCulture);
+        return day == NobodysDay ? null : $"{day:yyyy-MM-dd}";
+    }
+
+    /// <summary>What the shop had where nobody had entered a day.</summary>
+    private static readonly DateOnly NobodysDay = new(1975, 1, 1);
 
     // With "multi_sku" the page lets one choose, among the Dry paints or the languages of a book.
     [GeneratedRegex(@"\btest-page-prod-tmpl_(?<choice>multi_sku_)?product-(?<own>prod\w+)", RegexOptions.CultureInvariant)] private static partial Regex OwnId();

@@ -16,7 +16,9 @@ internal sealed partial record StatedRecord(Product Product, Remark? BarcodeDoub
         var code = entity.Members.Any(row => row.Code == ending) ? ending : null;
         var rows = new Statements(entity.Members);
         var barcodes = BarcodeChoice.Of(entity, code, preferred);
-        var (status, isOffEveryShelf) = Lifecycle.Of(entity.Members);
+        var (status, statusBasis) = Lifecycle.Of(entity.Members);
+        // The newest one. That of an old copy is the last one known of what is sold no longer.
+        var priced = rows.For("priceGbp").Where(row => row.IsAtMaker && PricesOf(row).Any(price => price > 0)).OrderByDescending(row => row.LastShown).FirstOrDefault();
         var (name, sku) = (NameOf(rows), code is null ? SkuOf(rows) : null);
         var (category, description, role) = (rows.Hint("category").Text, rows.Hint("description").Text, rows.Hint("role").Text);
         var (games, gamesBasis) = GamesOf(rows, taxonomy);
@@ -32,19 +34,20 @@ internal sealed partial record StatedRecord(Product Product, Remark? BarcodeDoub
             Role = role is null ? null : Json.ReadWord<Role>(role), RoleBasis = role is null ? null : Basis.Stated,
             Packaging = rows.Hint("packaging").Text, Quantity = (int?)rows.Hint("quantity").Number,
             VolumeMl = (int?)rows.Hint("volumeMl").Number, WeightG = (int?)rows.Hint("weightG").Number,
-            Status = status, Availability = isOffEveryShelf ? null : rows.First("availability", row => row.Stated.Availability is { Length: > 0 } and not "unknown" ? row.Stated.Availability : null),
-            FirstSeen = entity.Members.Min(row => row.Stated.FirstSeen),
-            PriceGbp = Price("priceGbp", row => row.PriceGbp), PriceUsd = Price("priceUsd", row => row.PriceUsd),
-            PriceEur = Price("priceEur", row => row.PriceEur), PriceCad = Price("priceCad", row => row.PriceCad),
+            Status = status, StatusBasis = statusBasis,
+            Availability = rows.First("availability", row => Lifecycle.IsOnSale(row) && row.Stated.Availability is { Length: > 0 } and not "unknown" ? row.Stated.Availability : null),
+            PriceGbp = Price(priced?.Stated.PriceGbp), PriceUsd = Price(priced?.Stated.PriceUsd), PriceEur = Price(priced?.Stated.PriceEur), PriceCad = Price(priced?.Stated.PriceCad),
+            PriceDate = priced is null ? null : priced.CopiedOn ?? priced.Stated.PriceSince ?? priced.Stated.FirstSeen,
             Url = rows.First("url", UrlOf), ImageUrl = rows.First("imageUrl", PictureOf),
             Contents = contents, ContentsFrom = contentsFrom,
             Evidence = Join.Sorted(entity.Members.Select(row => row.Stated.Key)),
         };
-        return new(product, barcodes.Doubt);
+        return new(Dates.AddTo(product, entity.Members), barcodes.Doubt);
 
-        // A price in the web archive is the last one of what is sold no longer, and an old one of what is.
-        decimal? Price(string field, Func<Observation, decimal?> price) =>
-            rows.First(field, row => status == Status.Current && ArchivedAt(row) is not null ? null : price(row.Stated));
+        static decimal?[] PricesOf(Listing row) => [row.Stated.PriceGbp, row.Stated.PriceUsd, row.Stated.PriceEur, row.Stated.PriceCad];
+
+        // A shop that has no price for an item says 0.
+        static decimal? Price(decimal? amount) => amount > 0 ? amount : null;
     }
 
     /// <summary>

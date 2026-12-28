@@ -92,8 +92,9 @@ the site has changed or broken, and nothing of it is stored.
 `products` finds the rows that are one product: those of one maker with the same code or the same barcode.
 Then it chooses each field from the most trusted row that states it: a person, then the maker, then shops,
 then archives. What a product is, and which game and army it is for, comes from the shops' shelves, the
-maker's codes and at last the name. A product's `basis` says which. Where rows contradict each other
-and nothing decides, it guesses nothing and writes the case to `data/review/`.
+maker's codes and at last the name. A product's `basis` says which, and who tells its status. A price is the
+maker's own and has its date; what a shop asks for another maker's product is left in the evidence. Where rows
+contradict each other and nothing decides, it guesses nothing and writes the case to `data/review/`.
 
 `paints` starts from the paint archive in `data/paints/brands/` and adds what is new. It never drops a paint.
 [data/paints/README.md](data/paints/README.md) says where names, colours, sizes and barcodes come from.

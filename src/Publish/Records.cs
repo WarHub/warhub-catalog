@@ -36,6 +36,12 @@ public sealed record PublishedProduct
     public string? SupersededBy { get; init; }
     public string? BundleOf { get; init; }
     public IReadOnlyList<string> PaintIds { get; init; } = [];
+    public Witness? StatusBasis { get; init; }
+    public DateOnly? ReleaseDate { get; init; }
+    public DateOnly? FirstListed { get; init; }
+    public DateOnly? LastListed { get; init; }
+    public DateOnly? WithdrawnDate { get; init; }
+    public DateOnly? PriceDate { get; init; }
 }
 
 public sealed record PublishedPaint

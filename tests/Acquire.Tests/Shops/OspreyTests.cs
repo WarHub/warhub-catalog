@@ -27,7 +27,7 @@ public class OspreyTests
         var row = Osprey.ToRow(new("ice", Isbn(1)), Page(1, "Hardback", series: "Cold"), "acme", "https://shop.test");
         Assert.Equal((Isbn(1), "Ice & Snow", "https://shop.test" + Path("ice", 1), "acme", Isbn(1), Isbn(1)), (row.Id, row.Name, row.Url, row.Manufacturer, row.Sku, row.Ean));
         Assert.Equal((new Prices(Gbp: 1025), "in_stock", "/a&b.jpg"), (row.Prices, row.Availability, row.ImageUrl));
-        Assert.Equal("""{"format":"Hardback","published":"2026-10-08","series":"Cold","subtitle":"In the ‘City’","vendor":"Cold"}""", JsonSerializer.Serialize(row.Hints, Json.Strict));
+        Assert.Equal("""{"format":"Hardback","releaseDate":"2026-10-08","series":"Cold","subtitle":"In the ‘City’","vendor":"Cold"}""", JsonSerializer.Serialize(row.Hints, Json.Strict));
     }
 
     [Theory]
