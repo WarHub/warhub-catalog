@@ -1,0 +1,47 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+#
+# The American maker of artists' acrylics, whose shop states every article with its barcode, and whose leaflets state the number
+# and the colour of each paint. All of it, with what older catalogues had, is in data/paints/lists/liquitex.yaml.
+name: Liquitex
+maker: liquitex
+boxesOf: [liquitex]
+madeFor: art
+ranges:
+  Professional Heavy Body Acrylic: {type: Standard, volumeMl: 59, container: tube, finish: Satin}
+  Professional Soft Body Acrylic: {type: Standard, volumeMl: 59, container: bottle, finish: Satin}
+  Professional Acrylic Gouache: {type: Standard, volumeMl: 59, container: bottle, finish: Matte}
+  Professional Acrylic Ink: {type: Ink, volumeMl: 30, container: bottle, finish: Satin}
+  # One paint in two nibs, 2 and 15 mm. The size of the narrow one is the paint's here.
+  Professional Acrylic Marker: {type: Marker, container: marker, finish: Satin}
+  Professional Spray Paint: {type: Spray, volumeMl: 400, container: spray, finish: Matte}
+  Basics Acrylic: {type: Standard, volumeMl: 22, container: tube, finish: Satin}
+  Basics Acrylic Fluid: {type: Standard, volumeMl: 118, container: bottle, finish: Satin}
+  Bio-Based Heavy Acrylic: {type: Standard, volumeMl: 75, container: tube}
+  # A marker of its own beside the Acrylic Marker, with names and no numbers.
+  Liquitex Marker: {type: Marker, container: marker}
+  # Twelve paints made with the artist Stuart Semple.
+  Substance: {type: Standard, volumeMl: 59, container: tube}
+  # Withdrawn: the thickest of the three bodies of 2005, a flat Basics, an enamel for glass and pottery, and a glitter paint.
+  Super Heavy Body: {type: Standard, volumeMl: 237, container: jar, finish: Satin}
+  Basics Matt: {type: Standard, volumeMl: 75, container: tube, finish: Matte}
+  Glossies: {type: Standard, volumeMl: 59, container: jar, finish: Gloss}
+  Liquigems: {type: Metallic, volumeMl: 59, container: bottle}
+  Professional Gesso: {type: Primer, role: primer, volumeMl: 237, container: jar}
+  Professional Fluid Mediums: {type: Technical, role: medium, volumeMl: 237, container: bottle}
+  Professional Gels & Pastes: {type: Technical, role: medium, volumeMl: 237, container: jar}
+  # Mediums that give the paint sand, glass, fibres or a metal, or make it stick to cloth and glass.
+  Professional Effects Mediums: {type: Technical, role: medium, volumeMl: 237, container: jar}
+  Professional Additives: {type: Technical, role: medium, volumeMl: 118, container: bottle}
+  Professional Varnish: {type: Varnish, role: varnish, volumeMl: 237, container: bottle}
+  Basics Mediums: {type: Technical, role: medium, volumeMl: 250, container: jar}
+  Bio-Based Mediums: {type: Technical, role: medium, volumeMl: 250, container: jar}
+names:
+- {role: cleaner, type: Technical, name: '^(Pen|Cap) Cleaner$'}
+- {role: primer, type: Primer, range: Basics Mediums, name: '^Gesso$'}
+- {role: varnish, type: Varnish, range: Basics Mediums, name: '\bVarnish$'}
+- {role: texture, range: Professional Gels & Pastes, name: '\bModeling Paste$'}
+- {role: texture, range: Basics Mediums, name: '\bModeling Paste$|^Coarse Texture\b'}
+- {role: texture, range: Professional Effects Mediums, name: '^(Ceramic Stucco|Natural Sand|Glass Beads|Crackle Paste|Resin Sand|Blended Fibers|Black Lava|White Opaque Flakes)$'}
+- {role: medium, range: Professional Effects Mediums, name: '\bMetallic Medium$'}
+harvest:
+  isOnlySource: true
