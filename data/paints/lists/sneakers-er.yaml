@@ -2,7 +2,8 @@
 # writes the names in capitals. It states no code, and what it gives as a barcode is a number of its own, so there is neither.
 # Its pictures are photos of bottles, which show no colour that could be measured.
 # A colour in several sizes stands once, as the bottle of 30 ml; Cream comes in 100 ml only.
-# Left out: brushes, packs, and the pens that dye suede.
+# The Redyer dyes for suede and nubuck come as a bottle and as a pen that the bottle refills.
+# Left out: brushes and packs.
 #
 # Read by `warhub paints`.
 sneakers-er:
@@ -182,3 +183,26 @@ sneakers-er:
         - {name: Hardener, volumeMl: 100, imageUrl: "https://cdn.shopify.com/s/files/1/0620/0389/products/SneakersER_2000x2000_Hardener_100ml.jpg"}
         - {name: Thinner, volumeMl: 100, imageUrl: "https://cdn.shopify.com/s/files/1/0620/0389/products/SneakersER_2000x2000_Thinner_100ml.jpg"}
         - {name: Deglazer, volumeMl: 125, imageUrl: "https://cdn.shopify.com/s/files/1/0620/0389/products/SneakersER_2000x2000_Deglazer_125ml.jpg"}
+    - set: Redyer Suede and Nubuck Dye
+      url: https://www.sneakerser.com/collections/redyer-suede-pen
+      volumeMl: 100
+      container: bottle
+      type: Dye
+      paints:
+        - {name: Black, imageUrl: "https://cdn.shopify.com/s/files/1/0620/0389/files/sneakerser_redyer_suede_and_nubuck_restoration_dye_100ml_bottle_black.jpg"}
+        - {name: Blue, imageUrl: "https://cdn.shopify.com/s/files/1/0620/0389/files/sneakerser_redyer_suede_and_nubuck_restoration_dye_100ml_bottle_blue.jpg"}
+        - {name: Brown, imageUrl: "https://cdn.shopify.com/s/files/1/0620/0389/files/sneakerser_redyer_suede_and_nubuck_restoration_dye_100ml_bottle_brown.jpg"}
+        - {name: Burgundy, imageUrl: "https://cdn.shopify.com/s/files/1/0620/0389/files/sneakerser_redyer_suede_and_nubuck_restoration_dye_100ml_bottle_burgundy.jpg"}
+        - {name: Green, imageUrl: "https://cdn.shopify.com/s/files/1/0620/0389/files/sneakerser_redyer_suede_and_nubuck_restoration_dye_100ml_bottle_green.jpg"}
+        - {name: Red, imageUrl: "https://cdn.shopify.com/s/files/1/0620/0389/files/sneakerser_redyer_suede_and_nubuck_restoration_dye_100ml_bottle_red.jpg"}
+    - set: Redyer Suede and Nubuck Dye Marker Pen
+      url: https://www.sneakerser.com/collections/redyer-suede-pen
+      container: marker
+      type: Marker
+      paints:
+        - {name: Black, imageUrl: "https://cdn.shopify.com/s/files/1/0620/0389/files/sneakerser_redyer_suede_and_nubuck_restoration_dye_marker_pen_black.jpg"}
+        - {name: Blue, imageUrl: "https://cdn.shopify.com/s/files/1/0620/0389/files/sneakerser_redyer_suede_and_nubuck_restoration_dye_marker_pen_blue.jpg"}
+        - {name: Brown, imageUrl: "https://cdn.shopify.com/s/files/1/0620/0389/files/sneakerser_redyer_suede_and_nubuck_restoration_dye_marker_pen_brown.jpg"}
+        - {name: Burgundy, imageUrl: "https://cdn.shopify.com/s/files/1/0620/0389/files/sneakerser_redyer_suede_and_nubuck_restoration_dye_marker_pen_burgundy.jpg"}
+        - {name: Green, imageUrl: "https://cdn.shopify.com/s/files/1/0620/0389/files/sneakerser_redyer_suede_and_nubuck_restoration_dye_marker_pen_green.jpg"}
+        - {name: Red, imageUrl: "https://cdn.shopify.com/s/files/1/0620/0389/files/sneakerser_redyer_suede_and_nubuck_restoration_dye_marker_pen_red.jpg"}
