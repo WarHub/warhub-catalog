@@ -29,6 +29,13 @@ public class PrintedPaintsTests
     }
 
     [Fact]
+    public void A_list_says_which_of_its_paints_only_others_than_the_maker_name()
+    {
+        var harvest = Read("ranges: [{set: Colors, statedBy: maker-print, paints: {A1: {name: Black}, A2: {name: White, statedBy: shop}}}, {set: Inks, paints: {B1: {name: Red}}}]");
+        Assert.Equal([("Black", StatedBy.MakerPrint), ("White", StatedBy.Shop), ("Red", null)], harvest.Additions.Select(paint => (paint.Name, paint.StatedBy)).ToList());
+    }
+
+    [Fact]
     public void A_paint_that_the_makers_site_shows_only_in_a_box_is_not_sold_on_its_own() =>
         Assert.False(Assert.Single(Read("ranges: [{set: Colors, paints: {A1: {name: Black}}}]", "rows: {mfr-andrea: [{name: SCHWARZ, sku: A1, hints: {onlyInBox: true}}]}").Additions).SoldSeparately);
 

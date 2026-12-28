@@ -1,3 +1,4 @@
+using System.Collections.ObjectModel;
 using WarHub.Catalog.Core;
 
 namespace WarHub.Catalog.Paints;
@@ -13,6 +14,7 @@ public sealed record PaintInputs
     public required IReadOnlyDictionary<string, RosterFile> Rosters { get; init; }
     public required IReadOnlyDictionary<string, HarvestFile> Harvests { get; init; }
     public required IReadOnlyDictionary<string, IReadOnlyDictionary<string, SwatchEntry>> Swatches { get; init; }
+    public IReadOnlyDictionary<string, ColourStandard> Standards { get; init; } = ReadOnlyDictionary<string, ColourStandard>.Empty;
     public required PaintOverrides Overrides { get; init; }
     /// <summary>The catalog as it was published. No paint ever leaves it, and it alone knows the ids.</summary>
     public required IReadOnlyList<BrandFile> Archive { get; init; }
@@ -27,6 +29,7 @@ public sealed record PaintInputs
         Rosters = data.Rosters,
         Harvests = data.Harvests,
         Swatches = data.Swatches,
+        Standards = data.ColourStandards,
         Overrides = data.PaintOverrides,
         Archive = data.Brands,
     };

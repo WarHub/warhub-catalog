@@ -168,6 +168,7 @@ internal static class ListedBrand
         PriceUsd = addition.PriceUsd,
         PriceEur = addition.PriceEur,
         SupersededBy = addition.SupersededBy,
+        StatedBy = addition.StatedBy,
     };
 
     private static Paint ToPaint(PaintAddition addition) => Draft.Blank(addition.Name, addition.Set, addition.ProductCode, new(addition.VolumeMl, null, addition.Packaging)) with

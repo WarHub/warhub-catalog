@@ -16,6 +16,11 @@ public sealed partial record PaintMaker : IJsonOnDeserialized
     public string? Arcturus { get; init; }
     /// <summary>The sets that this list calls otherwise than we do, and our name of each. Decisions on their paints go by ours.</summary>
     public IReadOnlyDictionary<string, string> ArcturusSets { get; init; } = ReadOnlyDictionary<string, string>.Empty;
+    /// <summary>
+    /// The charts of the maker, by their ids in <c>swatch-sources.yaml</c>, that count before the colour of that list: for a paint
+    /// that covers. A metal, a wash or an ink looks in print as it does nowhere else, so there the list stays.
+    /// </summary>
+    public IReadOnlyList<string> ChartsBeforeList { get; init; } = [];
     /// <summary>For a brand that goes on under another name.</summary>
     public FormerBrand? Former { get; init; }
     /// <summary>
@@ -33,6 +38,8 @@ public sealed partial record PaintMaker : IJsonOnDeserialized
     /// whose number alone is too short, or would be that of another paint.
     /// </summary>
     public IReadOnlyDictionary<string, string> BarcodeLetters { get; init; } = ReadOnlyDictionary<string, string>.Empty;
+    /// <summary>What the paints are sold for. Left out: models and miniatures.</summary>
+    public MadeFor? MadeFor { get; init; }
     /// <summary>The finish of a paint when its range and name say nothing. Left out for a brand whose ranges mix finishes.</summary>
     public string? Finish { get; init; }
     /// <summary>By the name of the set, without a closing "(discontinued)".</summary>
@@ -75,6 +82,8 @@ public sealed record PaintRange
     /// <summary>The names say nothing about the type: a "Wash" among oil colours is one.</summary>
     public bool TypeIsFixed { get; init; }
     public Role Role { get; init; } = Role.Colour;
+    /// <summary>Where it is not what the brand is for.</summary>
+    public MadeFor? MadeFor { get; init; }
     public int? VolumeMl { get; init; }
     public Container? Container { get; init; }
     public string? Finish { get; init; }

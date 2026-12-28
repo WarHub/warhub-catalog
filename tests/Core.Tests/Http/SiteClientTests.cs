@@ -122,11 +122,11 @@ public class SiteClientTests
     public async Task A_descriptor_says_the_pace_the_patience_and_the_name()
     {
         var shop = new Shop("silent 200 200 200");
-        var client = SiteClient.For(shop, shop.Time, "https://shop.test", new() { Rps = 0.1m, TimeoutSeconds = 5, UaProfile = UserAgent.Browser }, timeLimit: TimeSpan.FromSeconds(25));
+        var client = SiteClient.For(shop, shop.Time, "https://shop.test", new() { Rps = 0.1m, TimeoutSeconds = 5, UaProfile = UserAgent.Plain }, timeLimit: TimeSpan.FromSeconds(25));
         await shop.Run(client.GetText("/a", Stop));
         await shop.Run(client.GetText("/b", Stop));
         Assert.Equal([0, 10, 20], shop.Starts);
-        Assert.Equal(SiteClient.Browser, shop.AskedAs);
+        Assert.Equal(SiteClient.Plain, shop.AskedAs);
         await Assert.ThrowsAsync<FetchException>(() => shop.Run(client.GetText("/c", Stop)));
 
         // One that says nothing: thirty seconds of patience, and a request every two seconds.

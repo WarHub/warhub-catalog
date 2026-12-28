@@ -45,7 +45,7 @@ internal static partial class Vallejo
     {
         if (page.ProductCode is not { } code) return "bundle of products sold on their own, without a code";
         var paint = brand.Placed(row, page);
-        if (paint.Set.Length == 0) return "artists' line, no miniature paint";
+        if (paint.Set.Length == 0) return "a larger size of an artists' paint, or no paint of a range";
         // The large bottles have numbers of their own, with the last digits of the usual one.
         string? small = code.StartsWith("74.6", StringComparison.Ordinal) ? "70.6" : code.StartsWith("63.0", StringComparison.Ordinal) ? "62.0" : null;
         if (small is null) return paint with { Name = AroundName().Replace(page.Name, "").Replace('’', '\'').Replace(" ink", " Ink", StringComparison.Ordinal) };

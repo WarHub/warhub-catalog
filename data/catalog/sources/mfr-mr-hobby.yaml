@@ -34,7 +34,7 @@ politeness:
   # robots.txt is `User-agent: * / Disallow:` (empty disallow = everything allowed, no
   # Crawl-delay) and the canonical bot UA is served byte-identical HTML to a browser UA
   # (both live-verified 2026-07-24; CloudFront-fronted, no bot wall, Laravel session cookies
-  # set but never required) -- so no uaProfile/ignoreRobots overrides are needed here.
+  # set but never required) -- so no ignoreRobots override is needed here.
   # A full reading is ~11 listing pages + ~130 series-detail pages at 0.5 rps -> ~5
   # minutes, and each detail page is read ONCE and then remembered in the source's cursor.yaml (see
   # docs/research/2026-07-23-paint-manufacturer-harvest-design.md).

@@ -2,7 +2,10 @@ using WarHub.Catalog.Core;
 
 namespace WarHub.Catalog.Paints;
 
-/// <summary>For each paint, the nearest of other brands by colour. A person takes one when the other is not to be had.</summary>
+/// <summary>
+/// For each paint, the nearest of other brands by colour. A person takes one when the other is not to be had, so what is not
+/// made for models stands in only for its like.
+/// </summary>
 public static class Equivalences
 {
     private const double Close = 5, Substitute = 10;
@@ -18,10 +21,10 @@ public static class Equivalences
     /// <param name="brands">In the order that decides between paints that are equally near.</param>
     public static EquivalencesFile Run(IReadOnlyList<BrandFile> brands, IReadOnlyDictionary<string, PaintMaker> makers)
     {
-        var candidates = brands.Select(brand => brand.Paints.Where(paint => paint is { Details.Hex.Length: > 0, Colourless: not true }).OrderBy(paint => PaintKey.Of(paint).WithColour(paint.Details.Hex), StringComparer.Ordinal)
+        var candidates = brands.Select(brand => brand.Paints.Where(paint => paint is { Details.Hex.Length: > 0, Colourless: not true } && Kinds.HasEquivalents(paint)).OrderBy(paint => PaintKey.Of(paint).WithColour(paint.Details.Hex), StringComparer.Ordinal)
             .Select((paint, place) => new Candidate(brand, paint, KindOf(makers[brand.BrandSlug], paint), Colour.ToLab(paint.Details.Hex), place)).ToArray()).ToArray();
         // A wash is no substitute for a paint that covers, so each kind of a brand is a list of its own, from dark to light.
-        var lists = candidates.SelectMany(brand => brand.GroupBy(paint => paint.Kind)).Select(alike => alike.OrderBy(paint => paint.Colour.L).ToArray()).ToArray();
+        var lists = candidates.SelectMany(brand => brand.GroupBy(paint => (paint.Kind, paint.Paint.MadeFor))).Select(alike => alike.OrderBy(paint => paint.Colour.L).ToArray()).ToArray();
         var all = candidates.SelectMany(brand => brand).ToArray();
         var found = new Equivalence?[all.Length];
         Parallel.For(0, all.Length, index => found[index] = Nearest(all[index], lists));
@@ -31,8 +34,8 @@ public static class Equivalences
 
     private static Equivalence? Nearest(Candidate source, Candidate[][] lists)
     {
-        var matches = lists.Where(list => list[0].Kind == source.Kind && list[0].Brand != source.Brand).Select(list => NearestOf(list, source)).OfType<(Candidate Paint, double Distance)>()
-            .OrderBy(match => match.Distance).Take(MostBrands)
+        var matches = lists.Where(list => list[0].Kind == source.Kind && list[0].Brand != source.Brand && (list[0].Paint.MadeFor is null || list[0].Paint.MadeFor == source.Paint.MadeFor)).Select(list => NearestOf(list, source)).OfType<(Candidate Paint, double Distance)>()
+            .OrderBy(match => match.Distance).DistinctBy(match => match.Paint.Brand).Take(MostBrands)
             .Select(match => new ColourMatch(RefTo(match.Paint), Math.Round(match.Distance, 2), match.Distance <= Close ? Tier.Close : Tier.Substitute)).ToList();
         return matches.Count == 0 ? null : new(RefTo(source), matches);
     }

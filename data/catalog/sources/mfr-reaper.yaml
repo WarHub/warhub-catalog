@@ -34,7 +34,7 @@ politeness:
   # them, so that does not bind us (src/Core/Http/Robots.cs). So NO `ignoreRobots`: if the site ever narrows
   # its `*` group or names us, we stop. The shop's /search/* tree is never read.
   #
-  # No `uaProfile: browser` either: a reader that calls itself a bot gets the same page as a browser
+  # The shop answers our own name: a reader that calls itself a bot gets the same page as a browser
   # (2026-08-05, /paints/master-series-paints-core-colors: bot 200, browser 200).
   rps: 0.5
 contract:

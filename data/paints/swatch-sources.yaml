@@ -50,7 +50,6 @@ ak-real-color:
       pages: [38]
       sample: { dx: -38, dy: 4, width: 6, height: 21 }
 ak-interactive:
-  uaProfile: browser # same WAF as mfr-ak-interactive (bot UAs 403'd)
   charts:
     - id: quickgen-dossier
       url: https://ak-masters.com/app/pdf/Dossier_QuickGen_AK.pdf
@@ -314,6 +313,12 @@ army-painter:
       # verification (39/39 crops match, reviewed 2026-07-24).
       regions:
         - { x0: 0.50, y0: 0.515, x1: 0.55, y1: 0.542 }
+    # The label shows a flat hexagon of the colour, read between its tip and the name.
+    - id: historical-bottles
+      type: item-image
+      set: Warpaints Historical
+      regions:
+        - { x0: 0.475, y0: 0.52, x1: 0.535, y1: 0.55 }
     - id: primer-spray-caps
       type: item-image
       set: Warpaints Primer
@@ -427,6 +432,38 @@ vallejo:
       type: item-image
       set: Weathering FX
       region: { x0: 0.03, y0: 0.22, x1: 0.30, y1: 0.42 }
+    # The artists' ranges. Fluid's corner has the colours of its printed chart (CC343), and Textile's is as flat.
+    - id: fluid-acrylic-corner
+      type: item-image
+      set: Fluid Acrylic
+      rejectBackdrop: false
+      region: { x0: 0.03, y0: 0.22, x1: 0.30, y1: 0.42 }
+    - id: textile-color-corner
+      type: item-image
+      set: Textile Color
+      rejectBackdrop: false
+      skipCodes: ['40.074', '40.082', '40.570'] # glow, a medium and a pearl, which it all shows as white
+      region: { x0: 0.03, y0: 0.22, x1: 0.30, y1: 0.42 }
+    # Its corner runs from the full colour at the left edge to white.
+    - id: liquid-watercolor-corner
+      type: item-image
+      set: Liquid Watercolor
+      rejectBackdrop: false
+      region: { x0: 0.0, y0: 0.22, x1: 0.06, y1: 0.42 }
+    # These two have a photo of thick strokes in the corner, with light and shadow, so the band on the label is read:
+    # Artist's above the three small squares in it, which show how opaque the paint is.
+    - id: artist-acrylic-label
+      type: item-image
+      set: Artist Acrylic
+      rejectBackdrop: false
+      skipCodes: ['17.427'] # a bottle, and no band at this place
+      region: { x0: 0.60, y0: 0.526, x1: 0.69, y1: 0.535 }
+    - id: studio-acrylic-label
+      type: item-image
+      set: Studio Acrylic
+      rejectBackdrop: false
+      skipCodes: ['22.011', '22.041', '22.941'] # whites, which come out grey in the shade of the bottle
+      region: { x0: 0.59, y0: 0.634, x1: 0.63, y1: 0.655 } # its right half has the light on it
     # WizKids shows a drop of each paint beside its bottle, lit from above.
     - id: prismatic-drop
       type: item-image
@@ -911,6 +948,15 @@ scale75:
       y0: 0.86
       x1: 0.57
       y1: 0.92
+  # The band on the tube, below the code.
+  - id: tube-floww
+    type: item-image
+    set: Scalecolor Floww
+    regions:
+    - x0: 0.46
+      y0: 0.69
+      x1: 0.54
+      y1: 0.715
   - id: dropper-warfront
     type: item-image
     set: Warfront Range
@@ -2501,7 +2547,8 @@ lifecolor:
         'Vert Pomme': 20020410191936id_/http://astromodel.it:80/cip/ua146
 gaianotes:
   # The maker's colour chart writes the colour of each plain range into the page. It has none for the colours of
-  # the series after films and games, of which the site shows a bottle.
+  # the series after films and games, of which the site shows a bottle. Those pictures are not read: cap and glass
+  # are far darker than the colours that the chart states, half of 40 by more than 57 (tried 2026-12-28).
   charts:
     - { id: colour-chart, type: stated, source: mfr-gaianotes }
 dspiae:

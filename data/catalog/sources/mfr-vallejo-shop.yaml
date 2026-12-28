@@ -66,7 +66,7 @@ crossoverToProducts:
     the rest: 75xxx are books, 90xxx airbrushes and their parts, B brushes, T tools, SC tufts, and
     260xx are bottles, pipettes and racks. The order matters: a brush set says SET, so the numbers
     come first. What `noneOf` keeps out reaches neither catalog: the shop's own bundles, which are
-    several products at one price without a code, and the boxes of its artists' acrylics.
+    several products at one price without a code.
   category: paint-set
   anyOf:
     - codeMatches: '^75\d{3}$'
@@ -89,4 +89,3 @@ crossoverToProducts:
     - nameMatches: '\b(SETS?|CASE|MALET[IÍ]N)\b'
   noneOf:
     - hintContainsAny: {collections: [packs]}
-    - codeMatches: '^2[12]\d{3}$'

@@ -109,6 +109,7 @@ public sealed class DataFolder(string root)
     public PaintOverrides PaintOverrides => field ??= Read<PaintOverrides>("paints/overrides.yaml");
 
     /// <summary>By brand.</summary>
+    public IReadOnlyDictionary<string, ColourStandard> ColourStandards => field ??= Read<IReadOnlyDictionary<string, ColourStandard>>("paints/standards.yaml");
     public IReadOnlyDictionary<string, BrandCharts> SwatchSources => field ??= Read<IReadOnlyDictionary<string, BrandCharts>>("paints/swatch-sources.yaml");
 
     /// <summary>A maker's chart that we keep, because its site has it no more.</summary>

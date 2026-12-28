@@ -395,6 +395,44 @@ public class ListedBrandTests
         Assert.Equal(Yaml.Write(published), Yaml.Write(new Small { Additions = "[{name: Red, set: Base, productCode: A1, source: mfr-acme, sourceUrl: https://a}]", Published = [published] }.Paint));
     }
 
+    [Fact]
+    public void Who_else_states_a_paint_is_told_until_the_maker_does()
+    {
+        const string Rest = "set: Base, productCode: A1, source: the-list, sourceUrl: https://a";
+        var red = new Small { Additions = $"[{{name: Red, {Rest}, statedBy: shop}}]" }.Paint;
+        Assert.Equal(StatedBy.Shop, red.StatedBy);
+        Assert.Null(new Small { Additions = $"[{{name: Red, {Rest}}}]", Published = [red] }.Paint.StatedBy);
+        Assert.Null(new Small { Upstream = ["Red|A1|Base|#FF0000"], Additions = $"[{{name: Red, {Rest}, statedBy: shop}}]" }.Paint.StatedBy);
+    }
+
+    [Theory]
+    [InlineData("#112233", HexBasis.Chart, "#112233", HexBasis.Chart)] // the maker's stays
+    [InlineData("#112233", null, "#112233", null)]
+    [InlineData("#112233", HexBasis.Community, "#EE0000", HexBasis.Shop)]
+    [InlineData("", null, "#EE0000", HexBasis.Shop)]
+    public void A_colour_of_a_shop_fills_an_empty_one_and_changes_none_of_the_maker(string was, HexBasis? wasBasis, string hex, HexBasis? basis)
+    {
+        var red = Was("acme/red", "Red", code: "A1", hex: was);
+        var small = new Small
+        {
+            Additions = "[{name: Red, set: Base, productCode: A1, source: the-list, sourceUrl: https://a}]",
+            Published = [red with { Details = red.Details with { HexBasis = wasBasis } }],
+            Swatches = "{Red|Base|A1: {hex: '#EE0000', method: stated-by-shop, chart: c, source: s, confidence: high}}",
+        };
+        Assert.Equal((hex, basis), (small.Paint.Details.Hex, small.Paint.Details.HexBasis));
+    }
+
+    [Fact]
+    public void A_colour_of_the_list_takes_the_place_of_a_shops()
+    {
+        var red = Was("acme/red", "Red", code: "A1", hex: "#FF0000");
+        foreach (var listed in (string[])["#FF0000", "#FF0001"])
+        {
+            var details = new Small { Upstream = [$"Red|A1|Base|{listed}"], Published = [red with { Details = red.Details with { HexBasis = HexBasis.Shop } }] }.Paint.Details;
+            Assert.Equal((listed, null), (details.Hex, details.HexBasis));
+        }
+    }
+
     [Theory]
     [InlineData("#FF0000", "#FF0000", HexBasis.Chart)]
     [InlineData("#FF0001", "#FF0001", null)]
@@ -505,6 +543,36 @@ public class ListedBrandTests
         Assert.Equal(("#0000EE", HexBasis.SvgFill, 238), (small["acme/blue"].Details.Hex, small["acme/blue"].Details.HexBasis, small["acme/blue"].Details.B));
         Assert.Equal("#00FF00", small["acme/green"].Details.Hex);
         Assert.Equal(HexBasis.Chart, small["acme/pink"].Details.HexBasis);
+    }
+
+    [Fact]
+    public void A_chart_that_people_trust_counts_before_the_list_for_a_paint_that_covers()
+    {
+        const string Rest = "method: pdf-chart, source: s, confidence: high";
+        var small = new Small
+        {
+            Maker = "chartsBeforeList: [own, gone]", Upstream = ["Red|A1|Base|#FF0000", "Blue|A2|Base|#0000FF", "Red Wash|A3|Base|#880000", "Gold|A4|Base|#CCAA00", "Pink|A5|Base|#FF00FF"],
+            Overrides = "{acme: {Pink|Base: {hex: '#FF11FF'}}}",
+            Swatches = $"{{Red|Base|A1: {{hex: '#EE0000', chart: own, {Rest}}}, Blue|Base|A2: {{hex: '#0000EE', chart: other, {Rest}}}, Red Wash|Base|A3: {{hex: '#770000', chart: own, {Rest}}}, Gold|Base|A4: {{hex: '#BB9900', chart: own, {Rest}}}, Pink|Base|A5: {{hex: '#EE00EE', chart: own, {Rest}}}}}",
+        };
+        Assert.Equal(("#EE0000", HexBasis.Chart), (small["acme/red"].Details.Hex, small["acme/red"].Details.HexBasis));
+        Assert.Equal(["#0000FF", "#880000", "#CCAA00", "#FF11FF"], (string[])[.. new[] { "acme/blue", "acme/red-wash", "acme/gold", "acme/pink" }.Select(id => small[id].Details.Hex)]);
+        Assert.Equal(["data/paints/makers/acme.yaml: chartsBeforeList: no colour was read off the chart 'gone'"], small.Notices);
+    }
+
+    [Fact]
+    public void The_number_of_a_standard_in_the_name_says_the_colour_where_nobody_shows_it()
+    {
+        const string Rest = "set: Base, source: mfr-acme, sourceUrl: https://a";
+        string[] names = ["FS16375 Ghost Grey", "Grey (RAL 7021)", "Grey FS36375 / FS36320", "FS99999 Grey", "Steel FS36375", "FS36375 Wash", "FS 36320 Shown", "FS36320 Shop"];
+        var small = new Small
+        {
+            Additions = $"[{string.Join(", ", names.Select(name => $"{{name: {name}, {Rest}}}"))}]",
+            Standards = @"{FS: {title: t, source: u, number: 'FS ?([0-9]{5})', sheens: ['3', '1'], colours: {'36375': '#9BA3AA', '36320': '#777F86'}}, RAL: {title: t, source: u, number: 'RAL ?([0-9]{4})', colours: {'7021': '#2E3234'}}}",
+            Swatches = "{FS 36320 Shown|Base: {hex: '#70787F', method: pdf-chart, chart: c}, FS36320 Shop|Base: {hex: '#111111', method: stated-by-shop, chart: c}}",
+        };
+        var hexes = names.Select(name => small.Paints.Single(paint => paint.Name == name).Details).Select(details => $"{details.Hex} {details.HexBasis}").ToList();
+        Assert.Equal(["#9BA3AA Standard", "#2E3234 Standard", " ", " ", " ", " ", "#70787F Chart", "#777F86 Standard"], hexes);
     }
 
     [Fact]

@@ -3,13 +3,19 @@ name: Vallejo
 maker: vallejo
 boxesOf: [vallejo]
 arcturus: Vallejo
+chartsBeforeList: [cc329-model-color]
 barcodeBlock: '8429551'
-# No shop states a barcode of WizKids' D&D Prismatic Paint (92).
+# No shop states a barcode of the artists' ranges (16, 22, 33, 40, 68), nor of WizKids' D&D Prismatic Paint (92).
 barcodeCodes: '(2[6-9]|6[239]|7[0-7]|8[0145])\.[0-9]{2,3}'
 finish: Matte
 ranges:
   Arte Deco: {type: Standard, volumeMl: 60, container: dropper}
   Arte Deco Colores Fluoresecents: {type: Standard}
+  Artist Acrylic: {type: Standard, volumeMl: 60, container: tube, finish: Satin, madeFor: art}
+  Fluid Acrylic: {type: Standard, volumeMl: 100, container: bottle, finish: Satin, madeFor: art}
+  Liquid Watercolor: {type: Ink, typeIsFixed: true, volumeMl: 32, container: dropper, madeFor: art}
+  Studio Acrylic: {type: Standard, volumeMl: 200, container: bottle, finish: Satin, madeFor: art}
+  Textile Color: {type: Fabric, volumeMl: 60, container: bottle, madeFor: fabric}
   Auxiliaries: {type: Standard}
   WizKids Premium Paints: {type: Standard}
   D&D Prismatic Paint: {type: Standard, volumeMl: 8, container: dropper}
@@ -46,7 +52,16 @@ names:
 - {role: colour, range: Game Color Special FX, name: '^Moss and Lichen$'}
 - {role: texture, range: Weathering FX, name: '\b(mud|snow|grass|moss|texture)\b'}
 harvest:
+  metallics: ['16.507'] # Graphite, which the chart of the range has among its metallics
   ranges:
+  # An artists' paint has a number for each size, with the first two digits its own: the one read here is the smallest
+  # that the shop sells by itself.
+  - {set: Artist Acrylic, codes: '17\.427'} # Primary Yellow, which the shop has in no tube
+  - {set: Artist Acrylic, codes: '16\.[0-9]{3}'}
+  - {set: Studio Acrylic, codes: '22\.(?!99)[0-9]{3}'}
+  - {set: Liquid Watercolor, codes: '33\.[0-9]{3}'}
+  - {set: Textile Color, codes: '40\.[0-9]{3}'}
+  - {set: Fluid Acrylic, codes: '68\.[0-9]{3}'}
   - {set: Squidmar Color, shelves: [squidmar-color]}
   - {set: True Metallic Metal, shelves: [true-metallic-metal, true-metallic-metal-en]}
   - {set: Game Air, shelves: [game-air, game-air-en]}
@@ -73,6 +88,18 @@ harvest:
   - {set: Diorama FX, shelves: [diorama-fx, diorama-fx-en], codes: '26\.[238]\d\d', container: jar, volumeMl: 200}
   - {set: Diorama FX, shelves: [diorama-fx, diorama-fx-en], container: bottle, volumeMl: 200}
   paints:
+    # The shop shortens these names, and the maker's colour chart has them in full.
+    '16.515': {name: Primrose Cadmium Yellow, set: Artist Acrylic}
+    '16.517': {name: Cadmium Yellow Medium, set: Artist Acrylic}
+    '16.606': {name: Quinacridone Red Magenta, set: Artist Acrylic}
+    '16.615': {name: Quinacridone Pale Red, set: Artist Acrylic}
+    '16.805': {name: Cadmium Red Medium, set: Artist Acrylic}
+    '16.806': {name: Cadmium Red Light, set: Artist Acrylic}
+    '16.824': {name: Quinacridone Burnt Orange, set: Artist Acrylic}
+    '17.427': {name: Primary Yellow, set: Artist Acrylic}
+    # The finish is not that of the range.
+    '16.808': {name: Cobalt Blue Chrome, set: Artist Acrylic, finish: Satin} # the pigment, and no chrome
+    '22.027': {name: Gloss Medium, set: Studio Acrylic, finish: Gloss}
     # The shop has its auxiliaries on no shelf of their own. The maker's catalogue of 2025 has better names for some.
     '26.478': {name: Transfer Medium, set: Auxiliaries}
     '27.495': {name: Clear Gesso, set: Auxiliaries}
