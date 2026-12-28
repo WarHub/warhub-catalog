@@ -1,0 +1,748 @@
+# The paints, inks and dyes of Jacquard Products (Rupert, Gibbon & Spider), Healdsburg. Its site has a page for each range with a
+# swatch of every colour, and its shop states the item number, the size and the barcode. The key is the item number of the
+# smallest size that the shop has, and `number` is what the label shows.
+# The swatches are even fields of the colour (for the markers a drawn stroke in it), except those of the metallics, the powders, the basic dyes and the ice dyes. For
+# iDye Poly 455 the site shows the swatch of another dye. White and clear paints have a stand-in there; for the clear ones it is left out.
+# Tee Juice has three tips; the broad one is the only that comes in all colours, so its item numbers stand here.
+# Left out: stamp pads and their refills, resists, chemicals that fix or remove dye, cochineal (dried insects), the glue Lumiere 3D
+# Clear, sets, and the overstock with another label.
+#
+# Read by `warhub paints`.
+jacquard:
+  source: jacquard-site
+  lists:
+    - title: 'Jacquard Products, a page for each range with its swatches'
+      url: https://www.jacquardproducts.com/paints-inks
+      read: '2026-12-28'
+    - title: Shop of Jacquard Products
+      url: https://store.jacquardproducts.com/
+      read: '2026-12-28'
+  ranges:
+    - set: Lumiere
+      url: https://store.jacquardproducts.com/products/lumiere
+      volumeMl: 67
+      container: bottle
+      type: Metallic
+      paints:
+        JAC1533: {name: Rose Gold, number: '533', barcode: '0743772030966', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/products/Lumiere-533-Rose-Gold.jpg"}
+        JAC1534: {name: Jupiter, number: '534', barcode: '0743772000419', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/534_Jupiter_5a41ad2b-1c02-4f16-a9f0-7ef53580d775.png"}
+        JAC1535: {name: Mercury, number: '535', barcode: '0743772000426', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/535_Mercury_d692917e-aab6-4b22-b3aa-e0faa51e5fc5.png"}
+        JAC1536: {name: Neptune, number: '536', barcode: '0743772000433', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/536_Neptune_212d4530-8dd3-4243-afb9-f649d19603b1.png"}
+        JAC1537: {name: Saturn, number: '537', barcode: '0743772000440', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/537_Saturn_e3e1d882-7828-4e37-bc20-fa75676ec889.png"}
+        JAC1538: {name: Galaxy, number: '538', barcode: '0743772002185', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/538_Galaxy_d3e3af93-6859-4136-a9d1-d053bb939343.png"}
+        JAC1539: {name: Blueshift Green, number: '539', barcode: '0743772002192', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/539_Blueshift_Green_d16538f5-6038-4b7e-99be-cef132c06ec9.png"}
+        JAC1540: {name: Solar Yellow, number: '540', barcode: '0743772002208', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/540_Solar_Yellow_c94fe8ad-390f-462e-a495-b76b44c34f4c.png"}
+        JAC1542: {name: Citrine, number: '542', barcode: '0743772154204', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/Lumiere-542-Citrine.jpg"}
+        JAC1543: {name: Burnt Orange, number: '543', barcode: '0743772154303', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/products/Lumiere-543-Burnt-Orange.jpg"}
+        JAC1544: {name: Crimson, number: '544', barcode: '0743772154402', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/products/Lumiere-544-Crimson.jpg"}
+        JAC1545: {name: Burgundy, number: '545', barcode: '0743772154501', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/products/Lumiere-545-Burgundy.jpg"}
+        JAC1546: {name: Grape, number: '546', barcode: '0743772154600', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/products/Lumiere-546-Grape.jpg"}
+        JAC1547: {name: Indigo, number: '547', barcode: '0743772154709', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/products/Lumiere-547-Indigo.jpg"}
+        JAC1548: {name: Old Brass, number: '548', barcode: '0743772154808', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/products/Lumiere-548-Old-Brass.jpg"}
+        JAC1549: {name: Metallic Rust, number: '549', barcode: '0743772154907', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/products/Lumiere-549-Metallic-Rust.jpg"}
+        JAC1550: {name: True Gold, number: '550', barcode: '0743772155003', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/products/Lumiere-550-True-Gold.jpg"}
+        JAC1551: {name: Pewter, number: '551', barcode: '0743772155102', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/products/Lumiere-551-Pewter.jpg"}
+        JAC1552: {name: Bright Gold, number: '552', barcode: '0743772155201', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/products/Lumiere-552-Bright-Gold.jpg"}
+        JAC1553: {name: Brass, number: '553', barcode: '0743772155300', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/products/Lumiere-553-Brass.jpg"}
+        JAC1554: {name: Sunset Gold, number: '554', barcode: '0743772155409', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/products/Lumiere-554-Sunset-Gold.jpg"}
+        JAC1555: {name: Halo Pink Gold, number: '555', barcode: '0743772155508', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/products/Lumiere-555-Halo-Pink-Gold.jpg"}
+        JAC1556: {name: Halo Blue Gold, number: '556', barcode: '0743772155607', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/products/Lumiere-556-Halo-Blue-Gold.jpg"}
+        JAC1557: {name: Halo Violet Gold, number: '557', barcode: '0743772155706', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/products/Lumiere-557-Halo-Violet-Gold.jpg"}
+        JAC1561: {name: Metallic Gold, number: '561', barcode: '0743772156109', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/products/Lumiere-561-Metallic-Gold.jpg"}
+        JAC1562: {name: Metallic Olive Green, number: '562', barcode: '0743772156208', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/products/Lumiere-562-Metallic-Olive-Green.jpg"}
+        JAC1563: {name: Metallic Silver, number: '563', barcode: '0743772156307', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/products/Lumiere-563-Metallic-Silver.jpg"}
+        JAC1564: {name: Metallic Copper, number: '564', barcode: '0743772156406', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JAC1564_Lumiere_Metallic_Copper_2-25floz_3D.png"}
+        JAC1565: {name: Metallic Bronze, number: '565', barcode: '0743772156505', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/products/Lumiere-565-Metallic-Bronze.jpg"}
+        JAC1566: {name: Metallic Russet, number: '566', barcode: '0743772156604', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/products/Lumiere-566-Metallic-Russet.jpg"}
+        JAC1567: {name: Super Sparkle, number: '567', barcode: '0743772156703', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/products/Lumiere-567-Super-Sparkle.jpg"}
+        JAC1568: {name: Pearlescent White, number: '568', barcode: '0743772156802', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/products/Lumiere-568-Pearlescent-White.jpg"}
+        JAC1569: {name: Pearlescent Violet, number: '569', barcode: '0743772156901', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/products/Lumiere-569-Pearlescent-Violet.jpg"}
+        JAC1570: {name: Pearlescent Blue, number: '570', barcode: '0743772157007', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/products/Lumiere-570-Pearlescent-Blue.jpg"}
+        JAC1571: {name: Pearlescent Turquoise, number: '571', barcode: '0743772157106', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/products/Lumiere-571-Pearlescent-Turquoise.jpg"}
+        JAC1572: {name: Pearlescent Emerald, number: '572', barcode: '0743772157205', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/products/Lumiere-572-Pearlescent-Emerald.jpg"}
+        JAC1573: {name: Pearlescent Magenta, number: '573', barcode: '0743772157304', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/products/Lumiere-573-Pearlescent-Magenta.jpg"}
+        JAC1574: {name: Hi-Lite Red, number: '574', barcode: '0743772157403', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/products/Lumiere-574-Hi-Lite-Red.jpg"}
+        JAC1575: {name: Hi-Lite Violet, number: '575', barcode: '0743772157502', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/products/Lumiere-575-Hi-Lite-Violet.jpg"}
+        JAC1576: {name: Hi-Lite Blue, number: '576', barcode: '0743772157601', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/products/Lumiere-576-Hi-Lite-Blue.jpg"}
+    - set: Neopaque
+      url: https://store.jacquardproducts.com/products/neopaque
+      volumeMl: 67
+      container: bottle
+      paints:
+        JAC1450: {name: Volt, number: '450', barcode: '0743772031659', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527720612437-RT5B4K2J9V3QG3601EXH/NEO-450_Sneaker-Series-Volt.jpg"}
+        JAC1451: {name: Miami, number: '451', barcode: '0743772031666', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527720612447-1JA10AGFQWXL9W5NNH68/NEO-451_Sneaker-Series-Miami.jpg"}
+        JAC1452: {name: Gamma Blue, number: '452', barcode: '0743772031673', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527720613219-I0EVT14LO6FGZYZHX0UP/NEO-452_Sneaker-Series-Gamma-Blue.jpg"}
+        JAC1453: {name: Military Green, number: '453', barcode: '0743772031680', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527720613254-9XV8XCCYXCA7NSL51EUP/NEO-453_Sneaker-Series-Military-Green.jpg"}
+        JAC1454: {name: Fire Red, number: '454', barcode: '0743772031697', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527720613991-LZOBH805OBEEOXKJPXYF/NEO-454_Sneaker-Series-Fire-Red.jpg"}
+        JAC1455: {name: Navy, number: '455', barcode: '0743772031703', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527720614254-59KECS5GWXHYGD5Z1JIN/NEO-455_Sneaker-Series-Navy.jpg"}
+        JAC1456: {name: Tanned Leather, number: '456', barcode: '0743772031710', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527720617708-ULH6KW7HHQQ264NV5S94/NEO-456_Sneaker-Series-Tanned-Leather.jpg"}
+        JAC1457: {name: Concrete Grey, number: '457', barcode: '0743772031727', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527720617748-7XQSQURXQOLKI4M5FGFS/NEO-457_Sneaker-Series-Concrete-Grey.jpg"}
+        JAC1580: {name: Yellow, number: '580', barcode: '0743772158004', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527720208863-71Z1HBFBLD9VLO3CN5OI/NEO-580-Yellow.jpg"}
+        JAC1581: {name: Golden Yellow, number: '581', barcode: '0743772158103', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527720208942-U2Z2FSHD3BTKVZB8KCFQ/NEO-581-Golden-Yellow.jpg"}
+        JAC1582: {name: Magenta, number: '582', barcode: '0743772158202', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527720209678-3KKOJTQN10A2HQG6Y88X/NEO-582-Magenta.jpg"}
+        JAC1583: {name: Red, number: '583', barcode: '0743772158301', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527720209714-T5J4ODV8SWMJKIM0G5X7/NEO-583-Red.jpg"}
+        JAC1584: {name: Blue, number: '584', barcode: '0743772158400', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527720210361-224YGCR7XE5JBRVAA5UU/NEO-584-Blue.jpg"}
+        JAC1585: {name: Turquoise, number: '585', barcode: '0743772158509', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527720210374-5WPUQXC3KIWFOMUERZ43/NEO-585-Turquoise.jpg"}
+        JAC1586: {name: Violet, number: '586', barcode: '0743772158608', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527720210862-YH3MGI0AHCNOPNJT7KQE/NEO-586-Violet.jpg"}
+        JAC1587: {name: Green, number: '587', barcode: '0743772158707', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527720210896-LE3NTDGPV24C40OMJL6A/NEO-587-Green.jpg"}
+        JAC1588: {name: Black, number: '588', barcode: '0743772158806', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527720211529-O5DY2UNXNU6HF0ENWXVR/NEO-588-Black.jpg"}
+        JAC1589: {name: White, number: '589', barcode: '0743772158905', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1528145078270-ZT6FCTFMLJDB1O2CWLXC/white-swatch-w-keyline.jpg"}
+        JAC1590: {name: Ochre, number: '590', barcode: '0743772159001', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527720211961-GTDRHGWMT6WSHIIOBJ3Z/NEO-590-Ochre.jpg"}
+        JAC1591: {name: Russet, number: '591', barcode: '0743772159100', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527720212056-9QVL1K3EXYD82UCGR6BF/NEO-591-Russet.jpg"}
+        JAC1592: {name: Brown, number: '592', barcode: '0743772159209', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527720212275-7YB3IDZE3M36AMS0D3PZ/NEO-592-Brown.jpg"}
+        JAC1579: {name: Flowable Extender, number: '579', barcode: '0743772157908', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JAC1579_Neopaque-Flowable-Extender-RGB.jpg"}
+    - set: Airbrush Color
+      url: https://store.jacquardproducts.com/products/airbrush-color
+      volumeMl: 118
+      container: bottle
+      paints:
+        JAB2100: {name: Transparent Yellow, number: '100', barcode: '0743772210023', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527718340418-ZLHWQXQZ21BXWT4838JC/JA_JAB100_Transparent-yellow.jpg"}
+        JAB2101: {name: Transparent Red, number: '101', barcode: '0743772210146', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527718340483-JVYJ57UVTIRUITRRWEK8/JA_JAB101_Transparent-red.jpg"}
+        JAB2102: {name: Transparent Blue, number: '102', barcode: '0743772210252', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527718341199-EJ42IUFJ7UKVKO9II9YD/JA_JAB102_Transparent-blue.jpg"}
+        JAB2103: {name: Transparent Green, number: '103', barcode: '0743772210320', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527718341214-1PBVB8KOEZXTWDMQKY8K/JA_JAB103_Transparent-green.jpg"}
+        JAB2104: {name: Transparent Violet, number: '104', barcode: '0743772210429', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527718341761-VC7F73NDX37PTC3X4ABH/JA_JAB104_Transparent-violet.jpg"}
+        JAB2105: {name: Transparent Brown, number: '105', barcode: '0743772210542', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527718341781-M9WCH6EL4WG8BLK7K5SD/JA_JAB105_Transparent-sepia.jpg"}
+        JAB2106: {name: Transparent Black, number: '106', barcode: '0743772210634', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527718342389-8IWRWF1EAEXOPH14U4XV/JA_JAB106_Transparent-black.jpg"}
+        JAB2107: {name: Transparent White, number: '107', barcode: '0743772210733', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JAB2107_Airbrush_Color_Transparent_White_4floz_3D.png"}
+        JAB2150: {name: Clear Extender Medium, number: '150', barcode: '0743772031123', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JAB2150_Airbrush_Color_Clear_Extender_Medium_4floz_3D.png"}
+        JAB2200: {name: Opaque Yellow, number: '200', barcode: '0743772220022', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527718479594-ZZHO8SOK14ZI9J7A8D03/JA_JAB200_Opaque-yellow.jpg"}
+        JAB2201: {name: Opaque Red, number: '201', barcode: '0743772220145', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527718479596-N5HSVY8L8G3KUYKJJ5J5/JA_JAB201_Opaque-red.jpg"}
+        JAB2202: {name: Opaque Blue, number: '202', barcode: '0743772220220', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527718480290-XLT5557LM0R79HYDXSDF/JA_JAB202_Opaque-blue.jpg"}
+        JAB2203: {name: Opaque Green, number: '203', barcode: '0743772220329', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527718480357-0C220S1ZGWA2XJZDPCSF/JA_JAB203_Opaque-green.jpg"}
+        JAB2204: {name: Opaque Violet, number: '204', barcode: '0743772220428', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527718481065-YLYP3SAOJ4F63IWZ3MXT/JA_JAB204_Opaque-violet.jpg"}
+        JAB2205: {name: Opaque Sepia, number: '205', barcode: '0743772220510', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527718481064-9E0MPL9DEU21MWJZQXGC/JA_JAB205_Opaque-sepia.jpg"}
+        JAB2206: {name: Opaque Black, number: '206', barcode: '0743772220626', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527718481760-PPCL08JJDP5MW0RQ3CUH/JA_JAB206_Opaque-black.jpg"}
+        JAB2207: {name: Opaque White, number: '207', barcode: '0743772220718', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1528143994279-VL2Z1B4J15OV1S3SDHUN/white-swatch-w-keyline.jpg"}
+        JAB2300: {name: Metallic Yellow, number: '300', barcode: '0743772230038', metallic: true, imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JAB2300_Airbrush_Color_Metallic_Yellow_4floz_3D.png"}
+        JAB2301: {name: Metallic Red, number: '301', barcode: '0743772230137', metallic: true, imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JAB2301_Airbrush_Color_Metallic_Red_4floz_3D.png"}
+        JAB2302: {name: Metallic Blue, number: '302', barcode: '0743772230229', metallic: true, imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JAB2302_Airbrush_Color_Metallic_Blue_4floz_3D.png"}
+        JAB2303: {name: Metallic True Gold, number: '303', barcode: '0743772230311', metallic: true, imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JAB2303_Airbrush_Color_Metallic_True_Gold_4floz_3D.png"}
+        JAB2304: {name: Metallic Solar Gold, number: '304', barcode: '0743772230410', metallic: true, imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JAB2304_Airbrush_Color_Metallic_Solar_Gold_4floz_3D.png"}
+        JAB2305: {name: Metallic Silver, number: '305', barcode: '0743772230519', metallic: true, imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JAB2305_Airbrush_Color_Metallic_Silver_4floz_3D.png"}
+        JAB2306: {name: Metallic Copper, number: '306', barcode: '0743772230618', metallic: true, imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JAB2306_Airbrush_Color_Metallic_Copper_4floz_3D.png"}
+        JAB2307: {name: Metallic White, number: '307', barcode: '0743772230717', metallic: true, imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JAB2307_Airbrush_Color_Metallic_White_4floz_3D.png"}
+        JAB2400: {name: Fluorescent Yellow, number: '400', barcode: '0743772022084', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527718877981-SWJ14SFDHOO7PXNFLJNI/JA_JAB400_Fluorescent-yellow.jpg"}
+        JAB2401: {name: Fluorescent Hot Pink, number: '401', barcode: '0743772022091', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527718878044-A4UF7VVQ2R1OVJZ2BO2K/JA_JAB401_Fluorescent-Hot-Pink.jpg"}
+        JAB2402: {name: Fluorescent Blue, number: '402', barcode: '0743772022107', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527718878760-JUZY7DL36939GHLXW4OK/JA_JAB402_Fluorescent-Electric-Blue.jpg"}
+        JAB2403: {name: Fluorescent Green, number: '403', barcode: '0743772022114', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527718878802-DBY276DS82GRMO2E8VVP/JA_JAB403_Fluorescent-Green.jpg"}
+        JAB2404: {name: Fluorescent Violet, number: '404', barcode: '0743772022121', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527718879462-I2STDA2OW3INP1XKMC6B/JA_JAB404_Fluorescent-Violet.jpg"}
+        JAB2405: {name: Fluorescent Orange, number: '405', barcode: '0743772022138', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527718879484-8Y81BK1SF63MA2CKDS7S/JA_JAB405_Fluorescent-Orange.jpg"}
+        JAB2406: {name: Fluorescent Raspberry, number: '406', barcode: '0743772022145', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527718880216-7SJ7GTZJICOX0IUG3MWS/JA_JAB406_Fluorescent-Raspberry.jpg"}
+        JAB2407: {name: Fluorescent Sunburst, number: '407', barcode: '0743772022152', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527718880215-22MIX7S6NBAEHRU53VUW/JA_JAB407_Fluorescent-Sunburst.jpg"}
+        JAB2408: {name: Fluorescent Red, number: '408', barcode: '0743772030959', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527718880857-7MJPTKACT63MRNSZRPD6/JA_JAB408_Fluorescent-Red.jpg"}
+        JAB2450: {name: Volt, number: '450', barcode: '0743772031734', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527718729095-6IB9OUU0HGS91DXDS43N/JAB450_Sneaker-Series-Volt.jpg"}
+        JAB2451: {name: Miami, number: '451', barcode: '0743772031741', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527718729173-CWWBTT3GP7FPVDDMDILJ/JAB451_Sneaker-Series-Miami.jpg"}
+        JAB2452: {name: Gamma Blue, number: '452', barcode: '0743772031758', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527718729579-9VNXEPPZ4Q52R5JHNRPX/JAB452_Sneaker-Series-Gamma-Blue.jpg"}
+        JAB2453: {name: Military Green, number: '453', barcode: '0743772031765', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527718730024-G9MZOMRQJL3BKA8OV25H/JAB453_Sneaker-Series-Military-Green.jpg"}
+        JAB2454: {name: Fire Red, number: '454', barcode: '0743772031772', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527718730094-S650JC6HPHILTWWFOI62/JAB454_Sneaker-Series-Fire-Red.jpg"}
+        JAB2455: {name: Navy, number: '455', barcode: '0743772031789', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527718730774-L912YM7ART5ETHIQ4W8Q/JAB455_Sneaker-Series-Navy.jpg"}
+        JAB2456: {name: Tanned Leather, number: '456', barcode: '0743772031796', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527718730782-LJQLEPYDLBCBPPXYIGS3/JAB456_Sneaker-Series-Tanned-Leather.jpg"}
+        JAB2457: {name: Concrete Grey, number: '457', barcode: '0743772031802', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527718731171-5DXOWKL4OA3I5CM3KXJ6/JAB457_Sneaker-Series-Concrete-Grey.jpg"}
+        JAB2500: {name: Bright Yellow, number: '500', barcode: '0743772022169', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1787678647171-6ZLSMK9OAYHXT0N1X4L3/JAB500_Bright-yellow.jpg"}
+        JAB2505: {name: Bright Orange, number: '505', barcode: '0743772022213', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527719015931-MJUUL452ZF4YFN9HRDB0/JA_JAB505_Bright-Orange.jpg"}
+        JAB2000: {name: Clear Varnish, barcode: '0743772200062', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JAB2000_Airbrush_Clear_Varnish_4floz_3D.png"}
+    - set: Pearl Ex Powdered Pigments
+      url: https://store.jacquardproducts.com/products/pearl-ex-powdered-pigments
+      container: jar
+      paints:
+        JPXU630: {name: Citrine, number: '630', barcode: '0743772029021', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JPXU630_Pearl_Ex_Citrine_3g_3D.png"}
+        JPXU631: {name: Scarlet, number: '631', barcode: '0743772029038', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JPXU631_Pearl_Ex_Scarlet_3g_3D.png"}
+        JPXU632: {name: Magenta, number: '632', barcode: '0743772029045', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JPXU632_Pearl_Ex_Magenta_3g_3D.png"}
+        JPXU633: {name: Shimmer Violet, number: '633', barcode: '0743772029052', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JPXU633_Pearl_Ex_Shimmer_Violet_3g_3D.png"}
+        JPXU634: {name: Sapphire Blue, number: '634', barcode: '0743772029069', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JPXU634_Pearl_Ex_Sapphire_Blue_3g_3D.png"}
+        JPXU635: {name: Apple Green, number: '635', barcode: '0743772029076', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JPXU635_Pearl_Ex_Apple_Green_3g_3D.png"}
+        JPXU636: {name: Emerald, number: '636', barcode: '0743772029083', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JPXU636_Pearl_Ex_Emerald_3g_3D.png"}
+        JPXU637: {name: Dark Brown, number: '637', barcode: '0743772029090', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JPXU637_Pearl_Ex_Dark_Brown_3g_3D.png"}
+        JPXU640: {name: Carbon Black, number: '640', barcode: '0743772021681', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JPXU640_Pearl_Ex_Carbon_Black_3g_3D.png"}
+        JPXU641: {name: Pumpkin Orange, number: '641', barcode: '0743772021698', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JPXU641_Pearl_Ex_Pumpkin_Orange_3g_3D.png"}
+        JPXU642: {name: Salmon Pink, number: '642', barcode: '0743772021704', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JPXU642_Pearl_Ex_Salmon_Pink_3g_3D.png"}
+        JPXU643: {name: Pink Gold, number: '643', barcode: '0743772021711', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JPXU643_Pearl_Ex_Pink_Gold_3g_3D.png"}
+        JPXU644: {name: Reflex Violet, number: '644', barcode: '0743772021728', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JPXU644_Pearl_Ex_Reflex_Violet_3g_3D.png"}
+        JPXU645: {name: Grey Lavender, number: '645', barcode: '0743772021735', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JPXU645_Pearl_Ex_Grey_Lavender_3g_3D.png"}
+        JPXU646: {name: Mink, number: '646', barcode: '0743772021742', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JPXU646_Pearl_Ex_Mink_3g_3D.png"}
+        JPXU647: {name: Sky Blue, number: '647', barcode: '0743772021759', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JPXU647_Pearl_Ex_Sky_Blue_3g_3D.png"}
+        JPXU649: {name: Magic White, number: '649', barcode: '0743772006497', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JPXU649_Pearl_Ex_Magic_White_3g_3D.png"}
+        JPXU650: {name: Micropearl, number: '650', barcode: '0743772021766', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JPXU650_Pearl_Ex_Micropearl_3g_3D.png"}
+        JPXU651: {name: Pearl White, number: '651', barcode: '0743772021773', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JPXU651_Pearl_Ex_Pearl_White_3g_3D.png"}
+        JPXU652: {name: Macropearl, number: '652', barcode: '0743772021780', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JPXU652_Pearl_Ex_Macropearl_3g_3D.png"}
+        JPXU653: {name: Red Russet, number: '653', barcode: '0743772021797', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JPXU653_Pearl_Ex_Red_Russet_3g_3D.png"}
+        JPXU654: {name: Super Russet, number: '654', barcode: '0743772021803', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JPXU654_Pearl_Ex_Super_Russet_3g_3D.png"}
+        JPXU655: {name: Super Copper, number: '655', barcode: '0743772021810', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JPXU655_Pearl_Ex_Super_Copper_3g_3D.png"}
+        JPXU656: {name: Brilliant Gold, number: '656', barcode: '0743772021827', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JPXU656_Pearl_Ex_Brilliant_Gold_3g_3D.png"}
+        JPXU657: {name: Sparkle Gold, number: '657', barcode: '0743772021834', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JPXU657_Pearl_Ex_Sparkle_Gold_3g_3D.png"}
+        JPXU658: {name: Aztec Gold, number: '658', barcode: '0743772021841', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JPXU658_Pearl_Ex_Aztec_Gold_3g_3D.png"}
+        JPXU659: {name: Antique Gold, number: '659', barcode: '0743772021858', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JPXU659_Pearl_Ex_Antique_Gold_3g_3D.png"}
+        JPXU660: {name: Antique Bronze, number: '660', barcode: '0743772021865', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JPXU660_Pearl_Ex_Antique_Bronze_3g_3D.png"}
+        JPXU661: {name: Antique Copper, number: '661', barcode: '0743772021872', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JPXU661_Pearl_Ex_Antique_Copper_3g_3D.png"}
+        JPXU662: {name: Antique Silver, number: '662', barcode: '0743772021889', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JPXU662_Pearl_Ex_Antique_Silver_3g_3D.png"}
+        JPXU663: {name: Silver, number: '663', barcode: '0743772021896', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JPXU663_Pearl_Ex_Silver_3g_3D.png"}
+        JPXU664: {name: Super Bronze, number: '664', barcode: '0743772021902', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JPXU664_Pearl_Ex_Super_Bronze_3g_3D.png"}
+        JPXU665: {name: Sunset Gold, number: '665', barcode: '0743772021919', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JPXU665_Pearl_Ex_Sunset_Gold_3g_3D.png"}
+        JPXU670: {name: Interference Red, number: '670', barcode: '0743772021926', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JPXU670_Pearl_Ex_Interference_Red_3g_3D.png"}
+        JPXU671: {name: Interference Blue, number: '671', barcode: '0743772021933', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JPXU671_Pearl_Ex_Interference_Blue_3g_3D.png"}
+        JPXU672: {name: Interference Green, number: '672', barcode: '0743772021940', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JPXU672_Pearl_Ex_Interference_Green_3g_3D.png"}
+        JPXU673: {name: Interference Violet, number: '673', barcode: '0743772021957', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JPXU673_Pearl_Ex_Interference_Violet_3g_3D.png"}
+        JPXU674: {name: Interference Gold, number: '674', barcode: '0743772021964', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JPXU674_Pearl_Ex_Interference_Gold_3g_3D.png"}
+        JPXU680: {name: Duo Red-Blue, number: '680', barcode: '0743772021971', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JPXU680_Pearl_Ex_Duo_Red_Blue_3g_3D.png"}
+        JPXU681: {name: Duo Blue-Green, number: '681', barcode: '0743772031321', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JPXU681_Pearl_Ex_Duo_Blue_Green_3g_3D.png"}
+        JPXU682: {name: Duo Green-Yellow, number: '682', barcode: '0743772034353', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JPXU682_Pearl_Ex_Duo_Green_Yellow_3g_3D.png"}
+        JPXU683: {name: Bright Yellow, number: '683', barcode: '0743772022008', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JPXU683_Pearl_Ex_Bright_Yellow_3g_3D.png"}
+        JPXU684: {name: Flamingo Pink, number: '684', barcode: '0743772022015', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JPXU684_Pearl_Ex_Flamingo_Pink_3g_3D.png"}
+        JPXU686: {name: Turquoise, number: '686', barcode: '0743772022039', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JPXU686_Pearl_Ex_Turquoise_3g_3D.png"}
+        JPXU687: {name: True Blue, number: '687', barcode: '0743772022046', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JPXU687_Pearl_Ex_True_Blue_3g_3D.png"}
+        JPXU688: {name: Misty Lavender, number: '688', barcode: '0743772022053', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JPXU688_Pearl_Ex_Misty_Lavender_3g_3D.png"}
+        JPXU689: {name: Blue Russet, number: '689', barcode: '0743772022060', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JPXU689_Pearl_Ex_Blue_Russet_3g_3D.png"}
+        JPXU690: {name: Knox Gold, number: '690', barcode: '0743772034360', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JPXU690_Pearl_Ex_Knox_Gold_3g_3D.png"}
+        JPXU691: {name: Solar Gold, number: '691', barcode: '0743772026020', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JPXU691_Pearl_Ex_Solar_Gold_3g_3D.png"}
+        JPXU693: {name: Duo Violet-Brass, number: '693', barcode: '0743772027201', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JPXU693_Pearl_Ex_Duo_Violet_Brass_3g_3D.png"}
+        JPXU694: {name: Rose Gold, number: '694', barcode: '0743772030805', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JPXU694_Pearl_Ex_Rose_Gold_3g_3D.png"}
+        JPXU695: {name: Duo Aqua-Blue, number: '695', barcode: '0743772034377', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JPXU695_Pearl_Ex_Duo_Aqua_Blue_3g_3D.png"}
+        JPXU696: {name: Duo Blue-Purple, number: '696', barcode: '0743772034384', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JPXU696_Pearl_Ex_Duo_Blue_Purple_3g_3D.png"}
+        JPXU697: {name: Hot Copper, number: '697', barcode: '0743772034391', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JPXU697_Pearl_Ex_Hot_Copper_3g_3D.png"}
+        JPXU698: {name: Teal, number: '698', barcode: '0743772006503', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JPXU698_Pearl_Ex_Teal_3g_3D.png"}
+    - set: Textile Color
+      url: https://store.jacquardproducts.com/products/textile-color
+      volumeMl: 67
+      container: bottle
+      type: Fabric
+      paints:
+        JAC1100: {name: Colorless Extender, number: '100', barcode: '0743772110002', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JAC1100_Textile_Color_Colorless_Extender_2.25oz_3D.png"}
+        JAC1101: {name: Yellow, number: '101', barcode: '0743772110101', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527804035755-WD9UU0090YJQQJ5T39CS/JA_JTC101_yellow.jpg"}
+        JAC1102: {name: Goldenrod, number: '102', barcode: '0743772110200', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527804036505-F7MKIHG43D8SQ94KFEL8/JA_JTC102_goldenrod.jpg"}
+        JAC1103: {name: Orange, number: '103', barcode: '0743772110309', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527804036514-ECW2WFI8BCINEXQ2UBUR/JA_JTC103_orange.jpg"}
+        JAC1104: {name: Pink, number: '104', barcode: '0743772110408', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527804037018-IVYBWS230UV0QNPSX0GC/JA_JTC104_pink.jpg"}
+        JAC1105: {name: Scarlet, number: '105', barcode: '0743772110507', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527804037031-4VKBWNIQL56GXQWB6N6D/JA_JTC105_scarlet.jpg"}
+        JAC1106: {name: True Red, number: '106', barcode: '0743772110606', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527804037839-CS5CYCD4WO3RH7VKV7XP/JA_JTC106_truered.jpg"}
+        JAC1107: {name: Ruby Red, number: '107', barcode: '0743772110705', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527804037852-IX7VMJD8NEOI51NZKTY2/JA_JTC107_rubyred.jpg"}
+        JAC1109: {name: Maroon, number: '109', barcode: '0743772110903', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527804038250-XDKV7LR927JE532SZYZ7/JA_JTC109_maroon.jpg"}
+        JAC1110: {name: Violet, number: '110', barcode: '0743772111009', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527804038368-XKQFYZS4VBUUJR2VW1L6/JA_JTC110_violet.jpg"}
+        JAC1111: {name: Sky Blue, number: '111', barcode: '0743772111108', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527804038995-HDGTYXV4W1SKLE41HG62/JA_JTC111_skyblue.jpg"}
+        JAC1112: {name: Sapphire Blue, number: '112', barcode: '0743772111207', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527804039021-PZY2T0VN906A5B6J7HCP/JA_JTC112_sapphireblue.jpg"}
+        JAC1113: {name: Navy, number: '113', barcode: '0743772111306', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527804039413-LCYCXIX6OID36OXXG9Q1/JA_JTC113_navyblue.jpg"}
+        JAC1114: {name: Turquoise, number: '114', barcode: '0743772111405', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527804039561-8J51OM811CUB1UTPSQ9O/JA_JTC114_turquoise.jpg"}
+        JAC1116: {name: Apple Green, number: '116', barcode: '0743772111603', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527804039928-RV4SHDBXA5ZHWV5AKK3I/JA_JTC116_applegreen.jpg"}
+        JAC1117: {name: Emerald Green, number: '117', barcode: '0743772111702', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527804040255-9S2U0XSYKS65N70IATFO/JA_JTC117_emeraldgreen.jpg"}
+        JAC1118: {name: Olive Green, number: '118', barcode: '0743772111801', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527804040372-IBEPTWT6B2W9FYD0LPUF/JA_JTC118_olivegreen.jpg"}
+        JAC1120: {name: Brown, number: '120', barcode: '0743772112006', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527804040790-ERFUH5OGQT04LVDFJY28/JA_JTC120_brown.jpg"}
+        JAC1122: {name: Black, number: '122', barcode: '0743772112204', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527804040995-IG8EVXTAS3I8FLWGUTWI/JA_JTC122_black.jpg"}
+        JAC1123: {name: White, number: '123', barcode: '0743772112303', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1528145385240-MU58V3PWO2CYXE4UJ6TM/white-swatch-w-keyline.jpg"}
+        JAC1124: {name: Yellow Ochre, number: '124', barcode: '0743772112419', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527804041384-XFN7TKNOB7HX3O28I8G0/JA_JTC124_yellowochre.jpg"}
+        JAC1125: {name: Periwinkle, number: '125', barcode: '0743772112501', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527804041950-OCL02TIHXZNQXLZ5B7MF/JA_JTC125_periwinkle.jpg"}
+        JAC1126: {name: Spruce, number: '126', barcode: '0743772112617', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527804041961-6IR3JX2KTF95Q1RDCUWS/JA_JTC126_spruce.jpg"}
+        JAC1127: {name: Russet, number: '127', barcode: '0743772112709', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527804042571-9THH6NH1BPF6X5Y4EYDG/JA_JTC127_russet.jpg"}
+        JAC1130: {name: Raw Sienna, number: '130', barcode: '0743772027782', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527804042612-LJXDOWYTYZVLWO0NCVYI/JA_JTC130+Raw+Sienna.jpg"}
+        JAC1131: {name: Burnt Sienna, number: '131', barcode: '0743772027799', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527804043113-161XDMB8KFZEUK0VEXXE/JA_JTC131+Burnt+Sienna.jpg"}
+        JAC1132: {name: Mars Red, number: '132', barcode: '0743772027805', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527804043129-L98OAIPCKF2NTUFR21YJ/JA_JTC132+Mars+Red.jpg"}
+        JAC1133: {name: Raw Umber, number: '133', barcode: '0743772027812', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527804043598-4KVWH7K4HDD6D1BDD4DY/JA_JTC133+Raw+Umber.jpg"}
+        JAC1134: {name: Burnt Umber, number: '134', barcode: '0743772027829', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527804043613-2VWPY05ZZPYX3VTNOPUU/JA_JTC134+Burnt+Umber.jpg"}
+        JAC1135: {name: Brown Ochre, number: '135', barcode: '0743772027836', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527804044274-1LMF6LL1TSAG8ZKWUJL6/JA_JTC135+Brown+Ochre.jpg"}
+        JAC1136: {name: Terre Verte, number: '136', barcode: '0743772027843', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527804044281-NY63SWI1F09FPFXC10AL/JA_JTC136+Terre+Verte.jpg"}
+        JAC1137: {name: Neutral Grey, number: '137', barcode: '0743772027850', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527804044669-UIF8Q614RX8VNYJHG5Q4/JA_JTC137+Neutral+Grey.jpg"}
+        JAC1151: {name: Fluorescent Yellow, number: '151', barcode: '0743772115106', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527804044793-JKNTG1CZ995R9U3253WB/JA_JTC151_fluoresyellow.jpg"}
+        JAC1152: {name: Fluorescent Orange, number: '152', barcode: '0743772115205', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527804045069-M33N4IGDLJXHHM0X48C5/JA_JTC152_fluoresorange.jpg"}
+        JAC1153: {name: Fluorescent Pink, number: '153', barcode: '0743772115304', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527804045086-7J6XVQ6HL34ZYG698QOQ/JA_JTC153_fluorespink.jpg"}
+        JAC1154: {name: Fluorescent Red, number: '154', barcode: '0743772115403', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527804045706-TNEYXQ065K49EI92VZX6/JA_JTC154_fluoresred.jpg"}
+        JAC1155: {name: Fluorescent Blue, number: '155', barcode: '0743772115502', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527804045728-5SSHMOZY7W89BA6OSQI4/JA_JTC155_fluoresblue.jpg"}
+        JAC1156: {name: Fluorescent Green, number: '156', barcode: '0743772115601', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527804046583-UPIBNC9Q6F3Y6XK1Y1B0/JA_JTC156_fluoresgreen.jpg"}
+        JAC1157: {name: Fluorescent Violet, number: '157', barcode: '0743772115700', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527804046596-MY7CCZFUIKQ8CMN7MZ4M/JA_JTC157_fluoresviolet.jpg"}
+        JAC1220: {name: Super Opaque White, number: '220', barcode: '0743772122005', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1528145418638-066C03ZDB2TR994TKOD5/white-swatch-w-keyline.jpg"}
+    - set: Dye-Na-Flow
+      url: https://store.jacquardproducts.com/products/dye-na-flow
+      volumeMl: 67
+      container: bottle
+      type: Fabric
+      paints:
+        JAC1801: {name: Sun Yellow, number: '801', barcode: '0743772180104', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527721257259-9L0TZ5P6QEWEH2OP73Z8/JA_DNF801_sunyellow.jpg"}
+        JAC1802: {name: Golden Yellow, number: '802', barcode: '0743772180203', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527721257351-Q5W6QN7XB9MYL0DIFEH4/JA_DNF802_goldyellow.jpg"}
+        JAC1803: {name: Bright Orange, number: '803', barcode: '0743772180302', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527721258044-RE6WGDFVNPOOZBSUJ8ZB/JA_DNF803_brightorange.jpg"}
+        JAC1804: {name: Salmon, number: '804', barcode: '0743772180401', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527721258051-R0V7L9OWU0SMPA0F0QC2/JA_DNF804_salmon.jpg"}
+        JAC1805: {name: Scarlet, number: '805', barcode: '0743772180500', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527721258500-56SU24V1JCJJGHAE28XG/JA_DNF805_scarlet.jpg"}
+        JAC1806: {name: Brilliant Red, number: '806', barcode: '0743772180609', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527721258541-EYFXPQWQA2V3VXEOBHNJ/JA_DNF806_brilliantred.jpg"}
+        JAC1807: {name: Cranberry Red, number: '807', barcode: '0743772180708', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527721259180-O4LV5WYLI0352ASF2NYY/JA_DNF807_cranberryred.jpg"}
+        JAC1808: {name: Hot Fuchsia, number: '808', barcode: '0743772180807', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527721259193-CMT71XB8JKLFPENMTNW4/JA_DNF808_hotfushia.jpg"}
+        JAC1809: {name: Magenta, number: '809', barcode: '0743772180906', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527721259715-U3F7U6PAXRCSE2IOP8NN/JA_DNF809_magenta.jpg"}
+        JAC1810: {name: Claret, number: '810', barcode: '0743772181002', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527721259726-4Y47JCQTG4W7N0O77Q7T/JA_DNF810_claret.jpg"}
+        JAC1811: {name: Violet, number: '811', barcode: '0743772181101', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527721260193-QDOKR7QOSYYNDVJOMTTJ/JA_DNF811_violet.jpg"}
+        JAC1812: {name: Periwinkle, number: '812', barcode: '0743772181200', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527721260215-90JRV4KAFI1Z7C5X8E4X/JA_DNF812_periwinkle.jpg"}
+        JAC1813: {name: Turquoise, number: '813', barcode: '0743772181309', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527721260575-TUAWXS6WFCSLJSZ6KC47/JA_DNF813_turquoise.jpg"}
+        JAC1814: {name: Azure Blue, number: '814', barcode: '0743772181408', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527721260684-718VOV2DLQK13A1XAIKT/JA_DNF814_azureblue.jpg"}
+        JAC1815: {name: Cerulean Blue, number: '815', barcode: '0743772181507', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527721261012-81LYG9AEOIBWS0A9027C/JA_DNF815_ceruleanblue.jpg"}
+        JAC1816: {name: Midnight Blue, number: '816', barcode: '0743772181606', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527721261165-3W8YK34Q97C1IG8YLUWA/JA_DNF816_midnightblue.jpg"}
+        JAC1817: {name: Teal, number: '817', barcode: '0743772181705', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527721261452-5HTAWI0OGHQVKBN3GHQC/JA_DNF817_teal.jpg"}
+        JAC1818: {name: Chartreuse, number: '818', barcode: '0743772181804', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527721261602-PXV2KK3Y4H1Y7L658UXM/JA_DNF818_chartreuse.jpg"}
+        JAC1819: {name: Bright Green, number: '819', barcode: '0743772181903', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527721261980-HUADE0CC7X36MBBRTEBT/JA_DNF819_brightgreen.jpg"}
+        JAC1820: {name: Emerald Green, number: '820', barcode: '0743772182009', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527721262057-CXMA0CJLSY8GVU0UZD8W/JA_DNF820_emeraldgreen.jpg"}
+        JAC1821: {name: Brass, number: '821', barcode: '0743772182108', metallic: false, imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527721262417-UNNKZEVGG4V0U3D3Y6K6/JA_DNF821_brass.jpg"}
+        JAC1822: {name: Sulphur Green, number: '822', barcode: '0743772182207', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527721262604-X5DGLXFUCEE4ZDTMQT5A/JA_DNF822_sulphorgreen.jpg"}
+        JAC1823: {name: Ecru, number: '823', barcode: '0743772182306', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527721265702-SWSVTF3UPWAOXSAMYMEL/JA_DNF823_ecru.jpg"}
+        JAC1824: {name: Ochre, number: '824', barcode: '0743772182405', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527721265719-XZE203Q17FSTRBS3RXR3/JA_DNF824_ochre.jpg"}
+        JAC1825: {name: Brick, number: '825', barcode: '0743772182504', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527721266290-VVEKDP04UYLCA4GVED9I/JA_DNF825_brick.jpg"}
+        JAC1826: {name: Brown, number: '826', barcode: '0743772182603', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527721266422-ORO8LSJL4PW96VUITCWU/JA_DNF826_brown.jpg"}
+        JAC1827: {name: Burnt Umber, number: '827', barcode: '0743772182702', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527721266819-3CPRLMWCLAPBGCVH6REI/JA_DNF827_burntumber.jpg"}
+        JAC1828: {name: Pewter, number: '828', barcode: '0743772182801', metallic: false, imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527721266938-CP5AU9Z9K7ZEB6LTFATE/JA_DNF828_pewter.jpg"}
+        JAC1829: {name: Black, number: '829', barcode: '0743772182900', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527721267493-LJ3AUIN7KF64ZALFUA1A/JA_DNF829_black.jpg"}
+        JAC1830: {name: White, number: '830', barcode: '0743772183006', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1528144537239-QZ07C8912EWSKKQOU5MA/white-swatch-w-keyline.jpg"}
+    - set: Marbling Color
+      url: https://store.jacquardproducts.com/products/marbling-color
+      volumeMl: 59
+      container: bottle
+      paints:
+        JMA1101: {name: Yellow, number: '101', barcode: '0743772030676', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527804750941-BVOBY57Z9TE4EM7T87Y4/JMA1101_Marbling-2-oz_yellow.png"}
+        JMA1102: {name: Orange, number: '102', barcode: '0743772030683', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527804750929-RACKHMVHS99X5CIW7E7I/JMA1102_Marbling-2-oz_orange.png"}
+        JMA1103: {name: Red, number: '103', barcode: '0743772030690', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527804751757-KNNZS4XY8KT50JZ6289U/JMA1103_Marbling-2-oz_red.png"}
+        JMA1104: {name: Violet, number: '104', barcode: '0743772030706', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527804751673-K2II77B25BBC39PRSMKH/JMA1104_Marbling-2-oz_violet.png"}
+        JMA1105: {name: Blue, number: '105', barcode: '0743772030713', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527804752169-N0M7GVBRH2089Z6PPU4M/JMA1105_Marbling-2-oz_blue.png"}
+        JMA1106: {name: Turquoise, number: '106', barcode: '0743772030720', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527804752362-25UIK2JIL817COB6ZIM3/JMA1106_Marbling-2-oz_turquoise.png"}
+        JMA1107: {name: Green, number: '107', barcode: '0743772030737', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527804753044-W4LIBOYNXGU5OA2J026C/JMA1107_Marbling-2-oz_green.png"}
+        JMA1109: {name: White, number: '109', barcode: '0743772030744', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1528144941545-HEYAJ6IP81MKRBMWYNA2/white-swatch-w-keyline.jpg"}
+        JMA1110: {name: Black, number: '110', barcode: '0743772030751', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527804753412-UN8KTB3NWO4WB7Q38GIX/JMA1110_Marbling-2-oz_black.png"}
+        JMA1200: {name: Synthetic Gall, number: '200', barcode: '0743772030768', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/Marbling-Color-200-Synthetic-Gall_8f243e16-8008-4515-bf94-2e3c14e43e49.jpg"}
+    - set: Piñata Alcohol Ink
+      url: https://store.jacquardproducts.com/products/pinata-alcohol-ink
+      volumeMl: 15
+      container: bottle
+      type: Dye
+      paints:
+        JFC1002: {name: Sunbright Yellow, number: '002', barcode: '0743772100218', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1554140052306-D0BCRRIYRJF7K9ZVL2TE/Pinata_002-Sunbright-Yellow.jpg"}
+        JFC1003: {name: Tangerine, number: '003', barcode: '0743772100317', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1554140052314-HD4M1BPFNZ6V8EXDQTMJ/Pinata_003-Tangerine.jpg"}
+        JFC1004: {name: Golden Yellow, number: '004', barcode: '0743772033899', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1561750953976-TANHHO0833D5BTQKIZW3/Pinata_004-Golden-Yellow.jpg"}
+        JFC1005: {name: Calabaza Orange, number: '005', barcode: '0743772100522', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1554140052425-N8N0E02UTP1I2FA4WMEO/Pinata_005-Calabaza-Orange.jpg"}
+        JFC1006: {name: Pink, number: '006', barcode: '0743772033356', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1561750953991-SF25HNXU2HRF3V2T7G1I/Pinata_006-Pink.jpg"}
+        JFC1007: {name: Santa Fe Red, number: '007', barcode: '0743772100713', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1554227023173-B4I3U3LUQ6YDHN7JKMM7/Pinata_007-Santa-Fe-Red.jpg"}
+        JFC1008: {name: Coral, number: '008', barcode: '0743772033905', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1561750954259-7XVS3QRXRKZK9JC4CXCD/Pinata_008-Coral.jpg"}
+        JFC1009: {name: Chili Pepper, number: '009', barcode: '0743772100928', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1554140338408-JHUM4VOMJFKB5RU65COC/Pinata_009-Chili-Pepper.jpg"}
+        JFC1011: {name: Señorita Magenta, number: '011', barcode: '0743772101123', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1554140052759-U1C23TF9JEI6VVZJL4PB/Pinata_011-Senorita-Magenta.jpg"}
+        JFC1013: {name: Passion Purple, number: '013', barcode: '0743772101307', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1554140052895-9YRE8DCWB7Q2W0HVUE4S/Pinata_013-Passion-Purple.jpg"}
+        JFC1015: {name: Sangria, number: '015', barcode: '0743772101536', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1554140052921-1915HERA7VHNKNF3TBZD/Pinata_015-Sangria.jpg"}
+        JFC1016: {name: Blue-Violet, number: '016', barcode: '0743772033363', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1561750954314-FKTFG9R8O9PQQ58T0W92/Pinata_016-Blue-Violet.jpg"}
+        JFC1017: {name: Sapphire Blue, number: '017', barcode: '0743772101710', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1554140053036-IHDPUGOFWR6NXO1ZHEL6/Pinata_017-Sapphire-Blue.jpg"}
+        JFC1019: {name: Baja Blue, number: '019', barcode: '0743772101918', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1554140053131-SBJLDV4BF2AUMNE2O0QI/Pinata_019-Baja-Blue.jpg"}
+        JFC1020: {name: Teal, number: '020', barcode: '0743772033370', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1561750954825-XPGPW8Q01AYUULN977DI/Pinata_020-Teal.jpg"}
+        JFC1021: {name: Lime Green, number: '021', barcode: '0743772102120', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1554140053162-5ZMYSFDW7TN3QW1WXSV3/Pinata_021-Lime-Green.jpg"}
+        JFC1022: {name: Aqua, number: '022', barcode: '0743772102304', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1649782112287-U5R4BC0N1ALR9C04WX52/Pinata_022+Aqua.jpg"}
+        JFC1023: {name: Rainforest Green, number: '023', barcode: '0743772438311', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1554140053260-LNYJOFZ6RXO5H2EE3BRI/Pinata_023-Rainforest-Green.jpg"}
+        JFC1025: {name: Burro Brown, number: '025', barcode: '0743772102502', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1554140053296-CDR1896KWTJEHC3O88JN/Pinata_025-Burro-Brown.jpg"}
+        JFC1027: {name: Havana Brown, number: '027', barcode: '0743772102700', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1554140053399-FC3LM60NOUPW4TTVIR2Q/Pinata_027-Havana-Brown.jpg"}
+        JFC1029: {name: Shadow Grey, number: '029', barcode: '0743772102908', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1554140053435-UY3TYZBP0Y1SIE5G26O0/Pinata_029-Shadow-Grey.jpg"}
+        JFC1030: {name: Blanco Blanco, number: '030', barcode: '0743772103042', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1528145202420-41D7SVF72LI3ODUYP1SM/white-swatch-w-keyline.jpg"}
+        JFC1031: {name: Mantilla Black, number: '031', barcode: '0743772103110', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1553282723567-QTBFTUKWUGE9R7NUSW78/Pinata_031-Mantilla-Black.jpg"}
+        JFC1032: {name: Rich Gold, number: '032', barcode: '0743772027102', metallic: true, imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JFC1032_Pinata_Alcohol_Ink_Rich_Gold_0-5floz_3D.png"}
+        JFC1033: {name: Silver, number: '033', barcode: '0743772027119', metallic: true, imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JFC1033_Pinata_Alcohol_Ink_Silver_0-5floz_3D.png"}
+        JFC1034: {name: Copper, number: '034', barcode: '0743772032076', metallic: true, imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JFC1034_Pinata_Alcohol_Ink_Copper_0-5floz_3D.png"}
+        JFC1035: {name: Brass, number: '035', barcode: '0743772032083', metallic: true, imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JFC1035_Pinata_Alcohol_Ink_Brass_0-5floz_3D.png"}
+        JFC1036: {name: Pearl, number: '036', barcode: '0743772032243', metallic: true, imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JFC1036_Pinata_Alcohol_Ink_Pearl_0-5floz_3D.png"}
+        JFC1037: {name: Opal, number: '037', metallic: true, imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JFC1037_Pinata_Alcohol_Ink_Opal_0-5floz_3D.png"}
+        JFC1039: {name: Rose Gold, number: '039', barcode: '0743772005452', metallic: true, imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JFC1039_Pinata_Alcohol_Ink_Rose_Gold_0-5floz_3D.png"}
+        JFC1040: {name: Bronze, number: '040', barcode: '0743772005469', metallic: true, imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JFC1040_Pinata_Alcohol_Ink_Bronze_0-5floz_3D.png"}
+        JFC1041: {name: Gold Leaf, number: '041', barcode: '0743772005476', metallic: true, imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JFC1041_Pinata_Alcohol_Ink_Gold_Leaf_0-5floz_3D.png"}
+        JFC1001: {name: Claro Extender, number: '001', barcode: '0743772100119', volumeMl: 30, imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JFC1001-Pinata-Claro-Extender-1oz_CMYK.jpg"}
+        JFC2002: {name: High Gloss Varnish, barcode: '0743772438267', finish: Gloss, volumeMl: 118, imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/products/JFC2002_Pinata_High_Gloss_Varnish_4oz_rgb.jpg"}
+        JFC1000: {name: Clean Up Solution, volumeMl: 30, imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JFC1000-Pinata-Clean-Up-Solution-1oz_CMYK.jpg"}
+    - set: Tee Juice Fabric Art Marker
+      url: https://www.jacquardproducts.com/tee-juice-fabric-markers
+      container: marker
+      type: Marker
+      paints:
+        PEN0001: {name: Yellow, number: '001', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527808503989-7ALYFYOLEK0312SGBCWG/JA_PEN001_goldyellow.jpg"}
+        PEN0002: {name: Orange, number: '002', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527808504008-635R36FG31W9TP4ZQHXK/JA_PEN002_orange.jpg"}
+        PEN0003: {name: Red, number: '003', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527808504534-JQ1V8F8EYJLYHNF12LLR/JA_PEN003_red.jpg"}
+        PEN0004: {name: Purple, number: '004', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527808504882-2M1U763I0JCAV0MXMVWP/JA_PEN004_purple.jpg"}
+        PEN0005: {name: Blue, number: '005', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527808505182-0VAMJZLTGZPU6UB5A99M/JA_PEN005_blue.jpg"}
+        PEN0006: {name: Green, number: '006', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527808505315-MBC64PQU9MJEV65XX88U/JA_PEN006_green.jpg"}
+        PEN0007: {name: Brown, number: '007', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527808505971-Q1JPZ54XJVAWKAJC1UYP/JA_PEN007_brown.jpg"}
+        PEN0008: {name: Black, number: '008', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527808506064-E7KVQUC27CXSVO05V5LK/JA_PEN008_black.jpg"}
+        PEN0009: {name: Goldenrod, number: '009', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527808506364-F5OUJPIIKF6X7QIPMR9U/JA_PEN009_goldenrod.jpg"}
+        PEN0010: {name: Tangerine, number: '010', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527808506575-DP4PKB362077Q3AS7Z1Z/JA_PEN010_tangerine.jpg"}
+        PEN0011: {name: Pink, number: '011', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527808506940-M8ER66WFLOHIMYD3S6P5/JA_PEN011_pink.jpg"}
+        PEN0012: {name: Lilac, number: '012', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527808507088-EMPZZS1DHENM2J4WWRHF/JA_PEN012_lilac.jpg"}
+        PEN0013: {name: Sky Blue, number: '013', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527808507503-2C1ASRDLC2NCY1YJAEZG/JA_PEN013_skyblue.jpg"}
+        PEN0014: {name: Spring Green, number: '014', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527808507730-UX4JJ4NL05OSZ21RMXXH/JA_PEN014_springgreen.jpg"}
+        PEN0015: {name: Tan, number: '015', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527808508248-YVAT9J28FT6O3GUJDW7B/JA_PEN015_tan.jpg"}
+        PEN0016: {name: Grey, number: '016', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527808508300-PTFEU6NJA6XR0K7D1P8P/JA_PEN016_grey.jpg"}
+    - set: Professional Screen Ink
+      url: https://store.jacquardproducts.com/products/professional-screen-ink
+      volumeMl: 118
+      container: jar
+      type: Screen Ink
+      paints:
+        JSI1100: {name: Colorless Extender, number: '100', barcode: '0743772020585', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/products/JSI-100-Colorless-Extender.jpg"}
+        JSI1101: {name: Yellow, number: '101', barcode: '0743772020592', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527805413965-1R86SP9H5SEZ42TGM8NE/JA_JSI101_yellow.jpg"}
+        JSI1102: {name: Golden Yellow, number: '102', barcode: '0743772020608', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527805414438-C0FMAZNNN1RLVNLT46N1/JA_JSI102_goldyellow.jpg"}
+        JSI1103: {name: Orange, number: '103', barcode: '0743772020615', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527805414496-YWNVBMKZM87JOIBX7D1K/JA_JSI103_orange.jpg"}
+        JSI1104: {name: Red, number: '104', barcode: '0743772020622', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527805414822-IP3U41U6ERAMI47YXYZ9/JA_JSI104_red.jpg"}
+        JSI3105: {name: Bright Red, number: '105', barcode: '0743772020875', volumeMl: 473, imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527805415387-8W65JEUTK1KYJQ81X9HH/JA_JSI105_brightred.jpg"}
+        JSI3106: {name: Scarlet, number: '106', barcode: '0743772020882', volumeMl: 473, imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527805415406-UF5PI81NQXG3RZRQTT9J/JA_JSI106_scarlet.jpg"}
+        JSI1107: {name: Magenta, number: '107', barcode: '0743772020653', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527805415946-QGB2EO0BVCOYGK2ZAQ40/JA_JSI107_magenta.jpg"}
+        JSI1108: {name: Violet, number: '108', barcode: '0743772020660', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527805415956-NSHU0DDCR4EUTGYWBZ2K/JA_JSI108_violet.jpg"}
+        JSI1109: {name: Sky Blue, number: '109', barcode: '0743772020677', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527805416498-YKT5CUP50UUI6KGKR4L0/JA_JSI109_skyblue.jpg"}
+        JSI1110: {name: Royal Blue, number: '110', barcode: '0743772020684', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527805416495-B0O1AANZTWPRTSK9RAA9/JA_JSI110_royalblue.jpg"}
+        JSI1111: {name: Blue, number: '111', barcode: '0743772020691', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527805417007-G1TTDPJG0ZC539GZ4T0K/JA_JSI111_blue.jpg"}
+        JSI1112: {name: Navy, number: '112', barcode: '0743772020707', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527805417071-KLSGK3TIRE4XCHNHFBHX/JA_JSI112_navy.jpg"}
+        JSI1113: {name: Turquoise, number: '113', barcode: '0743772020714', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527805417348-3OOP6AHTTIZM936OUP4E/JA_JSI113_turquoise.jpg"}
+        JSI1114: {name: Yellow Green, number: '114', barcode: '0743772020721', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527805417704-SI62W29BRS06D3JPVY30/JA_JSI114_yellowgreen.jpg"}
+        JSI1115: {name: Green, number: '115', barcode: '0743772020738', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527805417902-2E8K3GIM9SOGR3XWUSY6/JA_JSI115_green.jpg"}
+        JSI1116: {name: Brown, number: '116', barcode: '0743772020745', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527805418180-C7AZM611AOP5EWVBXEZW/JA_JSI116_brown.jpg"}
+        JSI1117: {name: Black, number: '117', barcode: '0743772020752', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527805418322-2SPV37HE7C2E8PIA6TVF/JA_JSI117_black.jpg"}
+        JSI1118: {name: White, number: '118', barcode: '0743772020769', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1528144710612-SZJTGER0HZ2E5F32JSE2/white-swatch-w-keyline.jpg"}
+        JSI1119: {name: Super Opaque White, number: '119', barcode: '0743772020776', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1528144746677-FSN359LUPNXW7IU179F6/white-swatch-w-keyline.jpg"}
+        JSI1120: {name: Gold, number: '120', barcode: '0743772020783', metallic: true, imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/products/JSI-120-Gold_777d67bf-348d-4ceb-821f-ea34c4893bf5.jpg"}
+        JSI1121: {name: Solar Gold, number: '121', barcode: '0743772020790', metallic: true, imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/products/JSI-121-Solar-Gold_d1deea8f-5835-4790-a993-bd672cdd5c47.jpg"}
+        JSI1122: {name: Silver, number: '122', barcode: '0743772020806', metallic: true, imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/products/JSI-122-Silver_62e866fb-acef-4a9f-abda-bab96960d898.jpg"}
+        JSI1123: {name: Copper, number: '123', barcode: '0743772020813', metallic: true, imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/products/JSI-123-Copper_9bcf5423-6117-45b2-835f-0f9832366f7e.jpg"}
+        JSI1124: {name: Opaque Yellow, number: '124', barcode: '0743772023548', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527805420701-RNWSY96LQ71IY3HXCCZE/JA_JSI124_opaqueyellow.jpg"}
+        JSI1125: {name: Opaque Orange, number: '125', barcode: '0743772023555', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527805420820-BEATB16TMOVIYFWRSX63/JA_JSI125_opaqueorange.jpg"}
+        JSI1126: {name: Opaque Red, number: '126', barcode: '0743772023562', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527805421197-RYUPPC3O0P4ER0UJYRUU/JA_JSI126_opaquered.jpg"}
+        JSI1127: {name: Opaque Violet, number: '127', barcode: '0743772023579', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527805421211-N9RE5YWOTZPNP6G74IJP/JA_JSI127_opaqueviolet.jpg"}
+        JSI1128: {name: Opaque Blue, number: '128', barcode: '0743772023586', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527805421966-KXTD71GTL4VRI6G3TVXQ/JA_JSI128_opaqueblue.jpg"}
+        JSI1129: {name: Opaque Green, number: '129', barcode: '0743772023593', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527805421976-2RA8T4WUZXS3PHXMJRGZ/JA_JSI129_opaquegreen.jpg"}
+        JSI1131: {name: Opaque Brown, number: '131', barcode: '0743772026556', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527805422408-T2YCBFCOLBMMFNTBOZS6/JA_JSI131_opaquebrown.jpg"}
+        JSI1132: {name: Opaque Navy, number: '132', barcode: '0743772026563', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527805422423-0HJH3TW1JOZLFFH90JE1/JA_JSI132_opaquenavy.jpg"}
+        JSI1133: {name: Opaque Rubine, number: '133', barcode: '0743772026570', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527805422768-CF93MWHJ4P4H9RRY29VZ/JA_JSI133_opaquerubine.jpg"}
+        JSI1134: {name: Opaque Ochre, number: '134', barcode: '0743772026587', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527805422789-IS5TWXY93VX7ENML5DKK/JA_JSI134_opaqueochre.jpg"}
+        JSI1140: {name: Process Yellow, number: '140', barcode: '0743772023722', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527805423147-1DSZE5QF2U4YWJFVXR97/JA_JSI140_processyellow.jpg"}
+        JSI1141: {name: Process Magenta, number: '141', barcode: '0743772023739', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527805423185-NQBOZCKMOH1KZSPV936I/JA_JSI141_processmagenta.jpg"}
+        JSI1142: {name: Process Cyan, number: '142', barcode: '0743772023746', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527805423625-ESGN6ZRDFRVIT3VU2O6B/JA_JSI142_processcyan.jpg"}
+        JSI4200: {name: Opaque Base, number: '200', barcode: '0743772004189', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JSI4200_Opaque_Base_3D.png"}
+    - set: Versatex Screen Ink
+      url: https://store.jacquardproducts.com/products/versatex-screen-ink
+      volumeMl: 473
+      container: jar
+      type: Screen Ink
+      paints:
+        VPI3300: {name: Colorless Extender, number: '300', barcode: '0743772330004', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/products/JSI-100-Colorless-Extender_b325d5f3-f3a3-44a5-affa-c72871a0985a.jpg"}
+        VPI3301: {name: Yellow, number: '301', barcode: '0743772330103', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527806534358-3LGQI4JF7UPZV8P184F2/JA_VPI301_yellow.jpg"}
+        VPI3302: {name: Golden Yellow, number: '302', barcode: '0743772330202', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527806534875-3EQRMM3DA8SFJPVFE549/JA_VPI302_goldenyellow.jpg"}
+        VPI3303: {name: Orange, number: '303', barcode: '0743772330301', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527806534889-W1YF78M3AP917ARIHEHO/JA_VPI303_orange.jpg"}
+        VPI3304: {name: Scarlet, number: '304', barcode: '0743772330400', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527806535383-HEF4C7DIOSYAR69OXA62/JA_VPI304_scarlet.jpg"}
+        VPI3305: {name: Red, number: '305', barcode: '0743772330509', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527806535426-5FVDW8IE6TK1NTTTU68K/JA_VPI305_red.jpg"}
+        VPI3306: {name: Bright Red, number: '306', barcode: '0743772330608', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527806535763-O19N1CV9A58TYCUO1I1Y/JA_VPI306_brightred.jpg"}
+        VPI3308: {name: Rubine, number: '308', barcode: '0743772330806', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527806535882-QEA3V970YJ2VEPPKIPFJ/JA_VPI308_rubiine.jpg"}
+        VPI3309: {name: Magenta, number: '309', barcode: '0743772330905', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527806536607-B00Q7QTR06EVHD5RTQ7T/JA_VPI309_magenta.jpg"}
+        VPI3311: {name: Ochre, number: '311', barcode: '0743772331100', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527806536640-UVKM8WSGS44E8X9ISACI/JA_VPI311_ochre.jpg"}
+        VPI2313: {name: Umber, number: '313', volumeMl: 118, imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527806537327-NYSOJ34T30XLEY87L51H/JA_VPI313_umber.jpg"}
+        VPI3314: {name: Brown, number: '314', barcode: '0743772331407', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527806537331-277WNTR8UMKIBHR22PVH/JA_VPI314_brown.jpg"}
+        VPI3315: {name: Yellow Green, number: '315', barcode: '0743772331506', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527806538014-YHM0PG9J6IY75ZFI3IDN/JA_VPI315_yellowgrn.jpg"}
+        VPI3316: {name: Green, number: '316', barcode: '0743772331605', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527806538023-YV86M1FXO886EWI06E6N/JA_VPI316_green.jpg"}
+        VPI3319: {name: Turquoise, number: '319', barcode: '0743772331902', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527806538340-528Z2UGWZDPUF7IYFWP9/JA_VPI319_turquoise.jpg"}
+        VPI3320: {name: Sky Blue, number: '320', barcode: '0743772332008', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527806538433-QSNOO8AM3MW5486F234H/JA_VPI320_skyblue.jpg"}
+        VPI3321: {name: Blue, number: '321', barcode: '0743772332107', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527806538809-JEPUW9EOY285I4P9C60E/JA_VPI321_blue.jpg"}
+        VPI3322: {name: Royal Blue, number: '322', barcode: '0743772332206', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527806539024-Q1Y2C1S2DU4PMD8M4KLA/JA_VPI322_royalblue.jpg"}
+        VPI3324: {name: Ultra Blue, number: '324', barcode: '0743772332404', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527806539163-1WLRT379Q90JNDCDE2SL/JA_VPI324_ultrablue.jpg"}
+        VPI3326: {name: Navy, number: '326', barcode: '0743772332602', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527806539457-UR26PA42VGWTIM70DSKP/JA_VPI326_navyblue.jpg"}
+        VPI3327: {name: Violet, number: '327', barcode: '0743772332701', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527806539514-OUE3P1I6QIE7SQVS5QBI/JA_VPI327_violet.jpg"}
+        VPI2328: {name: Black, number: '328', barcode: '0743772232803', volumeMl: 118, imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527806540026-L56PVHX0X4GUJOKWE1DG/JA_VPI328_black.jpg"}
+        VPI3329: {name: White, number: '329', barcode: '0743772332909', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1528145566538-MTE7H1JDJ9ERRRWYAVLS/white-swatch-w-keyline.jpg"}
+        VPI3330: {name: Silver Lace, number: '330', barcode: '0743772333005', metallic: true, imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/products/330-Silver-Lace.jpg"}
+        VPI3331: {name: Gold, number: '331', barcode: '0743772333104', metallic: true, imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/products/331-Gold.jpg"}
+        VPI3332: {name: Bronze, number: '332', barcode: '0743772333203', metallic: true, imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/products/332-Bronze.jpg"}
+        VPI3333: {name: Copper, number: '333', barcode: '0743772333302', metallic: true, imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/products/333-Copper.jpg"}
+        VPI3338: {name: Fluorescent Yellow, number: '338', barcode: '0743772333807', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527806541524-R0PGPBXF8I78UW7FO1KS/JA_VPI338_fluoresyellow.jpg"}
+        VPI3339: {name: Fluorescent Blue, number: '339', barcode: '0743772333906', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527806542063-531MGTVTVCSOTVTBW9HB/JA_VPI339_fluoresblue.jpg"}
+        VPI3343: {name: Hot Pink, number: '343', barcode: '0743772334316', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527806542097-6BKIUUFW64CC9PF5ZYBY/JA_VPI343_hotpink.jpg"}
+        VPI3345: {name: Opaque White, number: '345', barcode: '0743772334514', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1528145597107-2OSERF01DVARWODLSR4U/white-swatch-w-keyline.jpg"}
+        VPI2346: {name: Super Opaque White, number: '346', barcode: '0743772234616', volumeMl: 118, imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1528145618373-A3GDK6DIYWA3ZVKSSNP8/white-swatch-w-keyline.jpg"}
+        VPI3347: {name: Pearl, number: '347', barcode: '0743772334712', metallic: true, imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/products/347-Pearl.jpg"}
+    - set: Silk Colors Green Label
+      url: https://store.jacquardproducts.com/products/silk-colors-green-label
+      volumeMl: 60
+      container: bottle
+      type: Dye
+      paints:
+        JAC1701: {name: Citron, number: '701', barcode: '0743772170105', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1578525537472-FP3VNXFJQ3Y2WOBBU09G/JA_JSC701_citron.jpg"}
+        JAC1703: {name: Yellow, number: '703', barcode: '0743772170303', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1578525537538-5YWDNNDQ09LG4CFT9BN6/JA_JSC703_yellow.jpg"}
+        JAC1706: {name: Apricot, number: '706', barcode: '0743772170600', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1578525537822-BA0MLWEK3MEDBXFGDBRC/JA_JSC706_apricot.jpg"}
+        JAC1710: {name: Poppy Red, number: '710', barcode: '0743772171003', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1578525537902-2NW47380UFSMB3P5FA43/JA_JSC710_poppy-red.jpg"}
+        JAC1712: {name: Scarlet, number: '712', barcode: '0743772171201', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1578525538109-XCXW5JSM0CWML6DZ8T7M/JA_JSC712_scarlet.jpg"}
+        JAC1714: {name: Carmine Red, number: '714', barcode: '0743772171409', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1578525538214-VH0JHU0ZBJD9M98FIKI7/JA_JSC714_carmine-red.jpg"}
+        JAC1715: {name: Magenta, number: '715', barcode: '0743772171508', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1578525538511-XW4B873QKSWPJ979394E/JA_JSC715_magenta.jpg"}
+        JAC1717: {name: Digital, number: '717', barcode: '0743772171706', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1578525538540-CZ7CDZYWHC8OZEMI55GI/JA_JSC717_digital.jpg"}
+        JAC1718: {name: Purple, number: '718', barcode: '0743772171805', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1578525538827-FXV3Y93VJNZ9944MZPLB/JA_JSC718_purple.jpg"}
+        JAC1721: {name: Night Blue, number: '721', barcode: '0743772172109', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1578525538844-RVK8X3210BPNUKKN7GGV/JA_JSC721_night-blue.jpg"}
+        JAC1722: {name: Royal Blue, number: '722', barcode: '0743772172208', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1578525539195-E1SKS4S1MQ0SE3X1AUN5/JA_JSC722_royal-blue.jpg"}
+        JAC1723: {name: Sapphire Blue, number: '723', barcode: '0743772172307', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1578525539250-W8H0JBPXPDQV0IYA4QYG/JA_JSC723_sapphire-blue.jpg"}
+        JAC1725: {name: Cyan, number: '725', barcode: '0743772172505', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1578525539491-47LWEX9SEIO9VO6D8WF1/JA_JSC725_cyan.jpg"}
+        JAC1730: {name: Turquoise, number: '730', barcode: '0743772173007', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1578525539579-QXJXPHZR2FWSPHF9JTR1/JA_JSC730_turquoise.jpg"}
+        JAC1732: {name: Marine Green, number: '732', barcode: '0743772173205', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1578525539826-YRFMPW61KE79CBZR6OUI/JA_JSC732_marine-green.jpg"}
+        JAC1735: {name: Kelly Green, number: '735', barcode: '0743772173502', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1578525539970-GXDQE6FN9TUULOMXU7JM/JA_JSC735_kelly-green.jpg"}
+        JAC1736: {name: Viridian Green, number: '736', barcode: '0743772173601', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1578525540143-MH133LID0JDY1O5U7A66/JA_JSC736_viridian-green.jpg"}
+        JAC1745: {name: Brown Sienna, number: '745', barcode: '0743772174509', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1578525540293-49TCLAJGTF3KBB58M73U/JA_JSC745_brown-sienna.jpg"}
+        JAC1750: {name: Chocolate Brown, number: '750', barcode: '0743772175001', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1578525540649-RIVL0FOX21PW3L41P9HI/JA_JSC750_chocolate-brown.jpg"}
+        JAC1759: {name: Black, number: '759', barcode: '0743772175902', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1578525540728-08JV0QOYXWF7MWSH5LQS/JA_JSC759_black.jpg"}
+    - set: Silk Colors Red Label
+      url: https://store.jacquardproducts.com/products/silk-colors-red-label
+      volumeMl: 250
+      container: bottle
+      type: Dye
+      paints:
+        RED2701: {name: Citron, number: '701', barcode: '0743772270119', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1578525537472-FP3VNXFJQ3Y2WOBBU09G/JA_JSC701_citron.jpg"}
+        RED2703: {name: Yellow, number: '703', barcode: '0743772270317', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1578525537538-5YWDNNDQ09LG4CFT9BN6/JA_JSC703_yellow.jpg"}
+        RED2706: {name: Apricot, number: '706', barcode: '0743772270614', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1578525537822-BA0MLWEK3MEDBXFGDBRC/JA_JSC706_apricot.jpg"}
+        RED2710: {name: Poppy Red, number: '710', barcode: '0743772271017', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1578525537902-2NW47380UFSMB3P5FA43/JA_JSC710_poppy-red.jpg"}
+        RED2712: {name: Scarlet, number: '712', barcode: '0743772271215', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1578525538109-XCXW5JSM0CWML6DZ8T7M/JA_JSC712_scarlet.jpg"}
+        RED2714: {name: Carmine Red, number: '714', barcode: '0743772271413', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1578525538214-VH0JHU0ZBJD9M98FIKI7/JA_JSC714_carmine-red.jpg"}
+        RED2715: {name: Magenta, number: '715', barcode: '0743772271512', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1578525538511-XW4B873QKSWPJ979394E/JA_JSC715_magenta.jpg"}
+        RED2717: {name: Digital, number: '717', barcode: '0743772271710', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1578525538540-CZ7CDZYWHC8OZEMI55GI/JA_JSC717_digital.jpg"}
+        RED2718: {name: Purple, number: '718', barcode: '0743772271819', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1578525538827-FXV3Y93VJNZ9944MZPLB/JA_JSC718_purple.jpg"}
+        RED2721: {name: Night Blue, number: '721', barcode: '0743772272120', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1578525538844-RVK8X3210BPNUKKN7GGV/JA_JSC721_night-blue.jpg"}
+        RED2722: {name: Royal Blue, number: '722', barcode: '0743772272212', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1578525539195-E1SKS4S1MQ0SE3X1AUN5/JA_JSC722_royal-blue.jpg"}
+        RED2723: {name: Sapphire Blue, number: '723', barcode: '0743772272328', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1578525539250-W8H0JBPXPDQV0IYA4QYG/JA_JSC723_sapphire-blue.jpg"}
+        RED2725: {name: Cyan, number: '725', barcode: '0743772272519', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1578525539491-47LWEX9SEIO9VO6D8WF1/JA_JSC725_cyan.jpg"}
+        RED2730: {name: Turquoise, number: '730', barcode: '0743772273011', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1578525539579-QXJXPHZR2FWSPHF9JTR1/JA_JSC730_turquoise.jpg"}
+        RED2732: {name: Marine Green, number: '732', barcode: '0743772273219', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1578525539826-YRFMPW61KE79CBZR6OUI/JA_JSC732_marine-green.jpg"}
+        RED2735: {name: Kelly Green, number: '735', barcode: '0743772273516', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1578525539970-GXDQE6FN9TUULOMXU7JM/JA_JSC735_kelly-green.jpg"}
+        RED2736: {name: Viridian Green, number: '736', barcode: '0743772273615', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1578525540143-MH133LID0JDY1O5U7A66/JA_JSC736_viridian-green.jpg"}
+        RED2745: {name: Brown Sienna, number: '745', barcode: '0743772274513', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1578525540293-49TCLAJGTF3KBB58M73U/JA_JSC745_brown-sienna.jpg"}
+        RED2750: {name: Chocolate Brown, number: '750', barcode: '0743772275015', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1578525540649-RIVL0FOX21PW3L41P9HI/JA_JSC750_chocolate-brown.jpg"}
+        RED2759: {name: Black, number: '759', barcode: '0743772275916', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1578525540728-08JV0QOYXWF7MWSH5LQS/JA_JSC759_black.jpg"}
+    - set: Procion MX
+      url: https://store.jacquardproducts.com/products/procion-mx
+      container: jar
+      type: Dye
+      paints:
+        PMX1004: {name: Lemon Yellow, number: '004', barcode: '0743772100409', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527011809664-0PQJUNNNYAFAT78PMROG/JA_PMX004_lemonyellow.jpg"}
+        PMX1010: {name: Golden Yellow, number: '010', barcode: '0743772101000', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527011809754-EEXY7JTXU4XVBFCUEYHF/JA_PMX010_goldenyellow.jpg"}
+        PMX1011: {name: Antique Gold, number: '011', barcode: '0743772101116', metallic: false, imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527011810201-SFX27KZM3G458RO7WPT6/JA_PMX011_anitquegold.jpg"}
+        PMX1016: {name: Rust Orange, number: '016', barcode: '0743772101604', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527011810256-ITKNVLIM8H0YYVVM22ZY/JA_PMX016_rustorange.jpg"}
+        PMX1020: {name: Brilliant Orange, number: '020', barcode: '0743772102007', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527011810908-JEKWP45CCSPVMW627O2H/JA_PMX020_brilliantorange.jpg"}
+        PMX1028: {name: Bright Scarlet, number: '028', barcode: '0743772102809', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527011810902-H5PRYHE4RJP8RMO3MQ6B/JA_PMX028_brightscarlet.jpg"}
+        PMX1030: {name: Fire Engine Red, number: '030', barcode: '0743772103004', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527011811709-HPXPE9ZPHV1LTVUIM5C1/JA_PMX030_fireenginered.jpg"}
+        PMX1032: {name: Carmine Red, number: '032', barcode: '0743772103202', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527011811739-RG2O51B8KMMF8T3Q2QFE/JA_PMX032_carminered.jpg"}
+        PMX1034: {name: Magenta, number: '034', barcode: '0743772103400', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527011812286-ZS26WS25LCWRWT3B56JR/JA_PMX034_magenta.jpg"}
+        PMX1035: {name: Hot Pink, number: '035', barcode: '0743772103509', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527011812305-VY1WNUPFPDUO97KHHB9C/JA_PMX035_hotpink.jpg"}
+        PMX1040: {name: Fuchsia, number: '040', barcode: '0743772104001', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527011812796-YH6YQZC6A7UGRL36AJMZ/JA_PMX040_fuchsia.jpg"}
+        PMX1042: {name: Raspberry, number: '042', barcode: '0743772104209', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527011812844-L5PLSH50D3AK9GXOAK61/JA_PMX042_rasberry.jpg"}
+        PMX1050: {name: Deep Purple, number: '050', barcode: '0743772105008', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1603830929973-ABAJ33GRZKZOOZD8LPS9/050-Deep-Purple%231.jpg"}
+        PMX1058: {name: Marine Violet, number: '058', barcode: '0743772105800', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527011813566-5XUI6WTOPDYE1Y5YH0P7/JA_PMX058_marineviolet.jpg"}
+        PMX1068: {name: Turquoise, number: '068', barcode: '0743772106807', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527011813798-IL6TULAK4LXOMGLOEO52/JA_PMX068_turquoise.jpg"}
+        PMX1069: {name: Aquamarine, number: '069', barcode: '0743772106906', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1603830881971-6PJNMH90CEGBZERYACYO/JA_PMX069_aquamarine.jpg"}
+        PMX1070: {name: Cerulean Blue, number: '070', barcode: '0743772107002', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527011814333-7KRCVKCA3T61TUMZ2NK8/JA_PMX070_cerulean.jpg"}
+        PMX1071: {name: Teal, number: '071', barcode: '0743772107101', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527011814523-DTVRJQ0PN07OOJ6LCJXB/JA_PMX071_teal.jpg"}
+        PMX1072: {name: Medium Blue, number: '072', barcode: '0743772107200', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527011814788-PM7EVYINUXI3396Z5UGA/JA_PMX072_mediumblue.jpg"}
+        PMX1076: {name: Cobalt Blue, number: '076', barcode: '0743772107606', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527011815170-N6G9NI6QIAYL7QWLJJ5W/JA_PMX076_cobaltblue.jpg"}
+        PMX1078: {name: Navy, number: '078', barcode: '0743772107804', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527011815317-TZR01KBJ8Z8Q1XUF3JB2/JA_PMX078_navyblue.jpg"}
+        PMX1079: {name: Midnight Blue, number: '079', barcode: '0743772107903', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527011815773-V3NRJSUW4QD343E99Z3A/JA_PMX079_midnightblue.jpg"}
+        PMX1086: {name: Forest Green, number: '086', barcode: '0743772108603', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527011815807-BFEDADNXJQ11EKFOEVEX/JA_PMX086_forestgreen.jpg"}
+        PMX1094: {name: Emerald Green, number: '094', barcode: '0743772109402', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527011816232-AZED35HUYRMZSSDQP7K5/JA_PMX094_emeraldgrn.jpg"}
+        PMX1097: {name: Bright Green, number: '097', barcode: '0743772109709', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527011816685-6XVGFNV30H1HMAAA1YMV/JA_PMX097_brightgreen.jpg"}
+        PMX1105: {name: Olive Green, number: '105', barcode: '0743772110514', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527011816708-I0MSYR159DBPGG63Q3MT/JA_PMX105_olivegreen.jpg"}
+        PMX1106: {name: Bronze, number: '106', barcode: '0743772110613', metallic: false, imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527011817483-3DLUOWE2XM8ORDZ3Z3SU/JA_PMX106_bronze.jpg"}
+        PMX1107: {name: Avocado, number: '107', barcode: '0743772110712', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527011817496-DI6QFWFAZNPVFVSDQHP5/JA_PMX107_avacado.jpg"}
+        PMX1119: {name: Chocolate Brown, number: '119', barcode: '0743772111900', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527011817863-VILECVNMI224P6FI9C2Y/JA_PMX119_chbrown.jpg"}
+        PMX1124: {name: Burgundy, number: '124', barcode: '0743772112402', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527011817953-F5UUCCF67U7M7IJA2N2H/JA_PMX124_burgundy.jpg"}
+        PMX1126: {name: Brown Rose, number: '126', barcode: '0743772112600', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527011818230-8TCN9AXI8VFMM6S5IO2Q/JA_PMX126_brownrose.jpg"}
+        PMX1128: {name: Warm Black, number: '128', barcode: '0743772112808', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527011818396-MS7E0YUMOZWYM9MVS0U3/JA_PMX128_warmblack.jpg"}
+        PMX1150: {name: Jet Black, number: '150', barcode: '0743772115007', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527011818554-VQ5XUGP9M43LLZWV8T14/JA_PMX150_jetblack.jpg"}
+        PMX1170: {name: Ecru, number: '170', barcode: '0743772117001', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527011818901-GIFS4SUTG403XJFQN4PM/JA_PMX170_ecru.jpg"}
+        PMX1180: {name: Peach, number: '180', barcode: '0743772118008', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527011818919-RI0WTT1IIHWCUJNGUUXR/JA_PMX180_peach.jpg"}
+        PMX1184: {name: Bubble Gum, number: '184', barcode: '0743772118404', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527011819783-3SQM4WPO3SDZJJMPV7G5/JA_PMX184_bubblegum.jpg"}
+        PMX1192: {name: Lilac, number: '192', barcode: '0743772119203', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527011819824-EETNKPZFA4UVAVIGDKTD/JA_PMX192_lilac.jpg"}
+        PMX1199: {name: Ice Blue, number: '199', barcode: '0743772119906', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527011820312-85TJJ44IVEKZLI893E40/JA_PMX199_iceblue.jpg"}
+        PMX1201: {name: "Robin's Egg Blue", number: '201', barcode: '0743772120117', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527011820352-ZCULMEGRY4UQTRH5A44D/JA_PMX201_robinseggblue.jpg"}
+        PMX1210: {name: Pale Aqua, number: '210', barcode: '0743772121015', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1603830850670-O1Z8LNAL4REZGJCH62ZW/JA_PMX210_paleaqua.jpg"}
+        PMX1211: {name: Neutral Grey, number: '211', barcode: '0743772030829', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527011820878-2VSL0WUDPBQ7WAYGOYJW/JA_PMX211_neutralgrey.jpg"}
+        PMX1231: {name: Violet, number: '231', barcode: '0743772123118', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527011822012-C5K7LXDERWNB0JN2LIVD/JA_PMX231_violet.jpg"}
+        PMX1232: {name: Bright Blue, number: '232', barcode: '0743772123217', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527011822028-H6N7S73EFGTLZ43ET6NY/JA_PMX232_brightblue.jpg"}
+    - set: Procion MX Ice Dye
+      url: https://store.jacquardproducts.com/products/procion-mx-ice-dye-colors
+      container: jar
+      type: Dye
+      paints:
+        PMX1301: {name: Spumoni, number: '301', barcode: '0743772006428', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/301meteorite.png"}
+        PMX1302: {name: Nebula, number: '302', barcode: '0743772006435', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/302Nebula.png"}
+        PMX1303: {name: Rainforest, number: '303', barcode: '0743772006442', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/303meteorite.png"}
+        PMX1304: {name: Meteorite, number: '304', barcode: '0743772006459', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/304meteorite.png"}
+        PMX1305: {name: Poinsettia, number: '305', barcode: '0743772006466', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/305Poinsettia_7e81586a-c42c-4161-8436-ab6a39568dad.png"}
+        PMX1307: {name: Black Opal, number: '307', barcode: '0743772006480', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/307BlackOpal.png"}
+    - set: Acid Dye
+      url: https://store.jacquardproducts.com/products/acid-dye
+      container: jar
+      type: Dye
+      paints:
+        JAC1600: {name: Ecru, number: '600', barcode: '0743772160007', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1526943889340-9TRPD9XGFX9WRHORUITF/JA_Acid600_ecru.jpg"}
+        JAC1601: {name: Sun Yellow, number: '601', barcode: '0743772160106', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1526943889429-DUBYUR5XPZOOHRPOBP8N/JA_Acid601_yellowsun.jpg"}
+        JAC1602: {name: Bright Yellow, number: '602', barcode: '0743772160205', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1526943890075-4P98PO8R7C5M55XW52V1/JA_Acid602_brightyellow.jpg"}
+        JAC1603: {name: Golden Yellow, number: '603', barcode: '0743772160304', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1526943890098-UDZQG99AVIVS57A7ZAUO/JA_Acid603_goldenyellow.jpg"}
+        JAC1604: {name: Burnt Orange, number: '604', barcode: '0743772160403', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1526943891014-YJ3M486LJCB7WE5Y4M77/JA_Acid604_burntorange.jpg"}
+        JAC1605: {name: Pumpkin Orange, number: '605', barcode: '0743772160502', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1526943891041-2Z9L7XVA1034BHO1DRPP/JA_Acid605_pumpkin.jpg"}
+        JAC1606: {name: Deep Orange, number: '606', barcode: '0743772160601', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1526943891649-685HT4YU56289TM02MWS/JA_Acid606_deeporange.jpg"}
+        JAC1607: {name: Salmon, number: '607', barcode: '0743772160700', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1526943891663-HAIAHZUPBIG27D7J2KNR/JA_Acid607_salmon.jpg"}
+        JAC1608: {name: Pink, number: '608', barcode: '0743772160809', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1526943892124-8ZQEBSJIPKGN0KZWV19J/JA_Acid608_pink.jpg"}
+        JAC1609: {name: Scarlet, number: '609', barcode: '0743772160908', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1526943892312-CLLE2E19N5RFWC3338OF/JA_Acid609_scarlet.jpg"}
+        JAC1610: {name: Burgundy, number: '610', barcode: '0743772161004', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1526943892492-1AUS2WSB07OUH1QSJVDA/JA_Acid610_burgundy.jpg"}
+        JAC1611: {name: Vermillion, number: '611', barcode: '0743772161103', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1526943892864-7W6OWMGMCNWUUF6GNLU8/JA_Acid611_vermillion.jpg"}
+        JAC1612: {name: Lilac, number: '612', barcode: '0743772161202', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1526943892937-AX2B3UFAHWGDSKFWF77W/JA_Acid612_lilac.jpg"}
+        JAC1613: {name: Purple, number: '613', barcode: '0743772161301', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1526943893393-98C54E4UYWJ7ZTCV5GQE/JA_Acid613_purple.jpg"}
+        JAC1614: {name: Violet, number: '614', barcode: '0743772161400', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1526943893509-88HA79OV7RXNMYBUBUGW/JA_Acid614_violet.jpg"}
+        JAC1615: {name: Periwinkle, number: '615', barcode: '0743772161509', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1526943893782-WUET1XGVAYC1TJ5H5CY0/JA_Acid615_periwinkle.jpg"}
+        JAC1616: {name: Russet, number: '616', barcode: '0743772161608', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1526943893960-9Q7Q3I5LTDG1CT9B0HB3/JA_Acid616_russet.jpg"}
+        JAC1617: {name: Cherry Red, number: '617', barcode: '0743772161707', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1526943894215-XVP915DG1IVXQG4DM5UX/JA_Acid617_cherryred.jpg"}
+        JAC1618: {name: Fire Red, number: '618', barcode: '0743772161806', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1526943894494-6H2IOFEDZR2CYU8L7TX3/JA_Acid618_firered.jpg"}
+        JAC1619: {name: Crimson, number: '619', barcode: '0743772161905', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1526943894642-8IMI4RKVJ463XZXWF3A4/JA_Acid619_crimson.jpg"}
+        JAC1620: {name: Hot Fuchsia, number: '620', barcode: '0743772162001', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1526943895034-ZBI6KPOWQ9FNEWDUK1SQ/JA_Acid620_hotfuchsia.jpg"}
+        JAC1621: {name: Sky Blue, number: '621', barcode: '0743772162100', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1526943895165-FWBDYB4RM0PW8JPIB5D6/JA_Acid621_skyblue.jpg"}
+        JAC1622: {name: Sapphire Blue, number: '622', barcode: '0743772162209', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1526943895753-0M5OPN0QDMVK33SU0TI9/JA_Acid622_sapphireblue.jpg"}
+        JAC1623: {name: Brilliant Blue, number: '623', barcode: '0743772162308', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1526943895836-H7U9YIU0SCAPI60Y7IV0/JA_Acid623_brilliantblue.jpg"}
+        JAC1624: {name: Turquoise, number: '624', barcode: '0743772162407', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1526943896362-0L2YS99Q2ZS46J3L34V4/JA_Acid624_turquoise.jpg"}
+        JAC1625: {name: Royal Blue, number: '625', barcode: '0743772162506', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1526943896563-I9CDMGFTIDFF6F00YP4M/JA_Acid625_royalblue.jpg"}
+        JAC1626: {name: Navy Blue, number: '626', barcode: '0743772162605', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1526943897051-ZHWHVM611EBA034Z8W13/JA_Acid626_navyblue.jpg"}
+        JAC1627: {name: Kelly Green, number: '627', barcode: '0743772162704', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1526943897150-087IXAEZKBLH710RYT58/JA_Acid627_kellygreen.jpg"}
+        JAC1628: {name: Chartreuse, number: '628', barcode: '0743772162803', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1526943897979-KA3J9BHN6BCIXNBKV4A7/JA_Acid628_chartreuse.jpg"}
+        JAC1629: {name: Emerald, number: '629', barcode: '0743772162902', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1526943898073-L6B24J3AZSQD4D94ESMV/JA_Acid629_emerald.jpg"}
+        JAC1630: {name: Spruce, number: '630', barcode: '0743772163008', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1526943898298-5GW70VF09W1GOSZM003Y/JA_Acid630_spruce.jpg"}
+        JAC1631: {name: Teal, number: '631', barcode: '0743772163107', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1526943898415-HEEVH0D62F7KDHR4QGNO/JA_Acid631_teal.jpg"}
+        JAC1632: {name: Chestnut, number: '632', barcode: '0743772163206', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1657220382940-ASMO70A5LYM7KGN6RZ9M/JA_Acid632_chestnut.jpg"}
+        JAC1633: {name: Aztec Gold, number: '633', barcode: '0743772163305', metallic: false, imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1526943899127-PW7CN8Y1KR7EXAB4ZP70/JA_Acid633_aztecgold.jpg"}
+        JAC1634: {name: Olive, number: '634', barcode: '0743772163404', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1526943899198-WXEVC8HDQ618D1CI5N23/JA_Acid634_olive.jpg"}
+        JAC1635: {name: Brown, number: '635', barcode: '0743772163503', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1526943899681-V11HO5VJI2KAJ7BBLM3A/JA_Acid635_brown.jpg"}
+        JAC1636: {name: Gold Ochre, number: '636', barcode: '0743772163602', metallic: false, imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1526943899775-IWGS85IHOOYJZWZWXV1T/JA_Acid636_goldochre.jpg"}
+        JAC1637: {name: Gun Metal, number: '637', barcode: '0743772163701', metallic: false, imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1526943900120-RMWTNR4NFZL42SMDYBPX/JA_Acid637_gunmetal.jpg"}
+        JAC1638: {name: Silver Grey, number: '638', barcode: '0743772163800', metallic: false, imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1526943900193-XD8ZRZB1PE3DDPQJB1O6/JA_Acid638_silvergrey.jpg"}
+        JAC1639: {name: Jet Black, number: '639', barcode: '0743772163909', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1526943900504-O6Z1TP44859G64P1DBDR/JA_Acid639_jetblack.jpg"}
+        JAC1640: {name: Fluorescent Yellow, number: '640', barcode: '0743772000310', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1679601374667-LQVYG4Q80AS38OR5T3LC/JA_Acid640_FluorescentYellow.jpg"}
+        JAC1641: {name: Fluorescent Orange, number: '641', barcode: '0743772000327', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1679601374669-3TUKQIW1QEUC21W8DLOI/JA_Acid641_FluorescentOrange.jpg"}
+        JAC1642: {name: Fluorescent Red, number: '642', barcode: '0743772000334', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1679601375260-RT3EHHR9RD503R7UB09Q/JA_Acid642_FluorescentRed.jpg"}
+        JAC1643: {name: Magenta, number: '643', barcode: '0743772000341', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1679601375372-COG5IQF3DNHSBU4VAJWT/JA_Acid643_Magenta.jpg"}
+        JAC1644: {name: Vivid Violet, number: '644', barcode: '0743772000358', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1679601375958-P7N3S0IGF1RR73NH5D7E/JA_Acid644_VividViolet.jpg"}
+        JAC1645: {name: Blacklight Blue, number: '645', barcode: '0743772000365', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1679601376209-CMPM1C57TVEI2QD5S9GL/JA_Acid645_BlacklightBlue.jpg"}
+        JAC1646: {name: Crocodile Green, number: '646', barcode: '0743772000372', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1679601376675-DWLFAOQ5CNDMF3TOAS8E/JA_Acid646_CrocodileGreen.jpg"}
+        JAC1647: {name: Aqua Tropic, number: '647', barcode: '0743772000389', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1679601376968-RI23D3BOPJKCBDQGLA4I/JA_Acid647_AquaTropic.jpg"}
+    - set: Super Fast Acid Dye for Wool
+      url: https://store.jacquardproducts.com/products/super-fast-acid-dye-for-wool
+      container: jar
+      type: Dye
+      paints:
+        JWD3001: {name: Yellow, number: '001', barcode: '0743772025863', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/products/Super-Fast-001-Yellow.jpg"}
+        JWD3002: {name: Orange, number: '002', barcode: '0743772025870', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/products/Super-Fast-002-Orange.jpg"}
+        JWD3004: {name: Violet, number: '004', barcode: '0743772025894', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/products/Super-Fast-004-Violet.jpg"}
+        JWD3005: {name: Blue, number: '005', barcode: '0743772025900', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/products/Super-Fast-005-Blue.jpg"}
+    - set: iDye Natural
+      url: https://store.jacquardproducts.com/products/idye-for-natural-fabrics
+      type: Dye
+      paints:
+        JID1402: {name: Ecru, number: '402', barcode: '0743772022589', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527002282509-3YJQLPT6F5SJ2AK948UR/JA_JID402_ecru.jpg"}
+        JID1403: {name: Sun Yellow, number: '403', barcode: '0743772022596', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527002282599-UEP3SAV2MDSKZ2SEQ0JI/JA_JID403_sunyellow.jpg"}
+        JID1404: {name: Bright Yellow, number: '404', barcode: '0743772022602', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527002283429-9VCMSJ3CHT92HLAPOCMR/JA_JID404_brightyellow.jpg"}
+        JID1405: {name: Fluorescent Yellow, number: '405', barcode: '0743772022619', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527002283447-2K1NEQ2MGV4MVSCPZIS8/JA_JID405_fluoresyellow.jpg"}
+        JID1406: {name: Golden Yellow, number: '406', barcode: '0743772022626', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527002283981-6KGI1BPUYL7V3YOSMR7C/JA_JID406_goldyellow.jpg"}
+        JID1407: {name: Pumpkin, number: '407', barcode: '0743772022633', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527002283988-ZKI0IUKOPH4C8N0QBDXT/JA_JID407_pumpkin.jpg"}
+        JID1408: {name: Deep Orange, number: '408', barcode: '0743772022640', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527002284631-23NFXUAPFL2WAERTZKKP/JA_JID408_deeporange.jpg"}
+        JID1409: {name: Pink, number: '409', barcode: '0743772022657', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527002284643-HRF9MJK5PR9KIPLE8DO8/JA_JID409_pink.jpg"}
+        JID1410: {name: Scarlet, number: '410', barcode: '0743772022664', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527002285001-IT6ZQYUY2OIDCTMKMNMH/JA_JID410_scarlet.jpg"}
+        JID1411: {name: True Red, number: '411', barcode: '0743772022671', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527002285076-NH877HZGPRW6TKFTXH0L/JA_JID411_truered.jpg"}
+        JID1412: {name: Fire Red, number: '412', barcode: '0743772022688', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527002285442-OSSXBY9SCN68QI60JCPS/JA_JID412_firered.jpg"}
+        JID1413: {name: Crimson, number: '413', barcode: '0743772022695', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527002285606-KJ4565CKVOQMQ67IVUQV/JA_JID413_crimson.jpg"}
+        JID1414: {name: Lilac, number: '414', barcode: '0743772022701', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527002285872-LPTKH2WMJZTJE4N9M3BH/JA_JID414_lilac.jpg"}
+        JID1415: {name: Violet, number: '415', barcode: '0743772022718', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527002286112-JGXK92D5ELR9AN9M6LUF/JA_JID415_violet.jpg"}
+        JID1416: {name: Purple, number: '416', barcode: '0743772022725', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527002286267-MF97R75C1AEW4LV7YUKQ/JA_JID416_purple.jpg"}
+        JID1417: {name: Brilliant Blue, number: '417', barcode: '0743772022732', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527002286827-SWKTJPCSYRRH3XIGOK74/JA_JID417_brilliantblue.jpg"}
+        JID1418: {name: Turquoise, number: '418', barcode: '0743772022749', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527002287155-1ZQ88QWLY7LY041CCL66/JA_JID418_turquoise.jpg"}
+        JID1419: {name: Royal Blue, number: '419', barcode: '0743772022756', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527002287239-E56A5YY51HENOH892W9K/JA_JID419_royalblue.jpg"}
+        JID1420: {name: Navy, number: '420', barcode: '0743772022763', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527002287939-JYENIJU34NVZZMBX6NUH/JA_JID420_navy.jpg"}
+        JID1421: {name: Kelly Green, number: '421', barcode: '0743772022770', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527002287965-9M87X8VMNT1Z5SJUUJGG/JA_JID421_kellygreen.jpg"}
+        JID1422: {name: Chartreuse, number: '422', barcode: '0743772022787', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527002288311-2Q9WGAXCW48TI3QD9RQR/JA_JID422_chartreuse.jpg"}
+        JID1423: {name: Emerald, number: '423', barcode: '0743772022794', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527002288639-FVLE86HDLFBFLC7OEOLS/JA_JID423_emerald.jpg"}
+        JID1424: {name: Chestnut, number: '424', barcode: '0743772022800', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527002288725-HDVB6MOTBIAPVPNKZ0IJ/JA_JID424_chestnut.jpg"}
+        JID1425: {name: Aztec Gold, number: '425', barcode: '0743772022817', metallic: false, imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527002289137-96OC1CGDU88QIRAOE3VL/JA_JID425_aztecgold.jpg"}
+        JID1426: {name: Olive, number: '426', barcode: '0743772022824', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527002289254-89T9J740UYXPRKPUDGW9/JA_JID426_olive.jpg"}
+        JID1427: {name: Brown, number: '427', barcode: '0743772022831', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527002289687-Z1QFTZZJJAYSNY09EP8E/JA_JID427_brown.jpg"}
+        JID1428: {name: Gold Ochre, number: '428', barcode: '0743772022848', metallic: false, imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527002289801-84OVV5PQY6G0H2JP6B5J/JA_JID428_goldochre.jpg"}
+        JID1429: {name: Gun Metal, number: '429', barcode: '0743772022855', metallic: false, imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527002290630-T1EUBYUZOCL7QJV3GXG4/JA_JID429_gunmetal.jpg"}
+        JID1430: {name: Silver Grey, number: '430', barcode: '0743772022862', metallic: false, imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527002290714-5NNCHHM6ISCC74LZO79F/JA_JID430_silvergrey.jpg"}
+        JID1431: {name: Black, number: '431', barcode: '0743772022879', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527002291091-IWWB4UFHJPLTK8US44U9/JA_JID431_black.jpg"}
+    - set: iDye Poly
+      url: https://store.jacquardproducts.com/products/idye-poly
+      type: Dye
+      paints:
+        JID1447: {name: Yellow, number: '447', barcode: '0743772022886', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1528142609305-63WIOZS2HWWD6DE0ZEVW/JA_JID447_poly-yellow.jpg"}
+        JID1448: {name: Orange, number: '448', barcode: '0743772022893', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1528142609369-85DYJECUHL2RRADO49NK/JA_JID448_poly-orange.jpg"}
+        JID1449: {name: Red, number: '449', barcode: '0743772022909', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1528142610127-2L5S0C4DDQ3CUCV1T3HE/JA_JID449_poly-red.jpg"}
+        JID1450: {name: Violet, number: '450', barcode: '0743772022916', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1528142610156-9SC1QQNKLOE4F60DVO2B/JA_JID450_poly-violet.jpg"}
+        JID1451: {name: Blue, number: '451', barcode: '0743772022923', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1528142610643-CKAI4KOS4MF05DRFYPRD/JA_JID451_poly-blue.jpg"}
+        JID1452: {name: Green, number: '452', barcode: '0743772022930', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1528142610658-NF6PREENZ73Y4TTV4LOP/JA_JID452_poly-green.jpg"}
+        JID1453: {name: Brown, number: '453', barcode: '0743772022947', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1528142611565-3V8TYHMX9UT7TCF1ALI4/JA_JID453_poly-brown.jpg"}
+        JID1454: {name: Black, number: '454', barcode: '0743772022954', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1528142611641-E6EIIZN00IJJIUHRBHBQ/JA_JID454_poly-black.jpg"}
+        JID1455: {name: Golden Yellow, number: '455', barcode: '0743772027652', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JID1455_iDye_Poly_Golden_Yellow_Envelope.png"}
+        JID1456: {name: Pink, number: '456', barcode: '0743772027669', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1528142612200-VJ87XVYX0UEZQQ36RJDF/JA_JID1456_poly-pink.jpg"}
+        JID1457: {name: Crimson, number: '457', barcode: '0743772027676', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1528142612222-IMLQSW7642K8LL4SOLMC/JA_JID1457_poly-crimson.jpg"}
+        JID1458: {name: Lilac, number: '458', barcode: '0743772027683', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1528142612678-BPXM9LW6CEXZIM7SP549/JA_JID1458_poly-lilac.jpg"}
+        JID1459: {name: Turquoise, number: '459', barcode: '0743772027690', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1528142612918-6SZC9NM8VRXRA1766OFI/JA_JID1459_poly-turquoise.jpg"}
+        JID1460: {name: Kelly Green, number: '460', barcode: '0743772027706', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1528142613272-JRV6G2V6HUDK74V1204N/JA_JID1460_poly-kellygreen.jpg"}
+        JID1461: {name: Gun Metal, number: '461', barcode: '0743772027713', metallic: false, imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1528142613517-4FL6FAK7V8SI23K4HHN1/JA_JID1461_poly-gunmetal.jpg"}
+        JID1462: {name: Silver Grey, number: '462', barcode: '0743772027720', metallic: false, imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1528142613753-NWC2FRYHIWD0N5MXCJ81/JA_JID1462_poly-silvergrey.jpg"}
+        JID1463: {name: Neon Yellow, number: '463', barcode: '0743772005278', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1772748369233-63HW5JRVZN30MR6DJGZQ/JA_JID1463_poly-neoyellow.jpg"}
+        JID1465: {name: Neon Pink, number: '465', barcode: '0743772005292', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1772748337704-2QMJA42KQ5JBHJGQBB17/JA_JID1465_poly-neopink.jpg"}
+        JID1466: {name: Neon Green, number: '466', barcode: '0743772005308', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1772748762831-YUCIKONG8XAW1ZF2X2TW/JA_JID1466_poly-neogreen.jpg"}
+        JID1467: {name: Magenta, number: '467', barcode: '0743772005315', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1772748250324-7H28JBZEKZ5EZBR8BSO3/JA_JID1467_poly-magenta.jpg"}
+        JID1468: {name: Berry, number: '468', barcode: '0743772005322', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1772748202561-2CX39ZL3L29AK3CD0QJU/JA_JID1468_poly-berry.jpg"}
+        JID1469: {name: Navy, number: '469', barcode: '0743772005339', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1772748762833-6X2A7F26LZIC7LI8W41W/JA_JID1469_poly-navy.jpg"}
+        JID1470: {name: Teal, number: '470', barcode: '0743772005346', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1772748273851-99FZUXAHAWKCRZUE3RE9/JA_JID1470_poly-teal.jpg"}
+        JID1472: {name: Aqua, number: '472', barcode: '0743772005353', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1772748763727-OKUHHG9L86IYVLW15S0O/JA_JID1472_poly-aqua.jpg"}
+    - set: Basic Dye
+      url: https://store.jacquardproducts.com/products/basic-dye
+      container: jar
+      type: Dye
+      paints:
+        JBD1001: {name: Yellow, number: '001', barcode: '0743772031352', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JBD1001_Basic_Dye_Yellow_3D.png"}
+        JBD1003: {name: Golden Yellow, number: '003', barcode: '0743772031543', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JBD1003_Basic_Dye_Golden_Yellow_3D.png"}
+        JBD1005: {name: Orange, number: '005', barcode: '0743772031369', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JBD1005_Basic_Dye_Orange_3D.png"}
+        JBD1007: {name: Pink, number: '007', barcode: '0743772031550', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JBD1007_Basic_Dye_Pink_3D.png"}
+        JBD1009: {name: Red, number: '009', barcode: '0743772031376', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JBD1009_Basic_Dye_Red_3D.png"}
+        JBD1011: {name: Purple, number: '011', barcode: '0743772031383', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JBD1011_Basic_Dye_Purple_3D.png"}
+        JBD1013: {name: Crystal Violet, number: '013', barcode: '0743772031567', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JBD1013_Basic_Dye_Crystal_Violet_3D.png"}
+        JBD1015: {name: Blue, number: '015', barcode: '0743772031390', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JBD1015_Basic_Dye_Blue_3D.png"}
+        JBD1017: {name: Turquoise, number: '017', barcode: '0743772031574', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JBD1017_Basic_Dye_Turquoise_3D.png"}
+        JBD1019: {name: Malachite, number: '019', barcode: '0743772031581', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JBD1019_Basic_Dye_Malachite_3D.png"}
+        JBD1021: {name: Green, number: '021', barcode: '0743772031406', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JBD1021_Basic_Dye_Green_3D.png"}
+        JBD1023: {name: Brown, number: '023', barcode: '0743772031413', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JBD1023_Basic_Dye_Brown_3D.png"}
+        JBD1025: {name: Black, number: '025', barcode: '0743772031420', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JBD1025_Basic_Dye_Black_3D.png"}
+    - set: SolarFast
+      url: https://store.jacquardproducts.com/products/solarfast
+      volumeMl: 118
+      container: bottle
+      type: Dye
+      paints:
+        JSD1100: {name: Golden Yellow, number: '100', barcode: '0743772028635', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527013058896-9H8BQ8RDEJ7JGY1QUAL2/100_GoldenYellow.jpg"}
+        JSD1101: {name: Orange, number: '101', barcode: '0743772028642', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527013058979-10M98JADQV2OIJK6UZXV/101_Orange.jpg"}
+        JSD1102: {name: Burnt Orange, number: '102', barcode: '0743772028659', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527013198666-8T3JJU7GYWLXDPJDS8VG/102_BurntOrange.jpg"}
+        JSD1103: {name: Scarlet, number: '103', barcode: '0743772028666', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527013059568-XNHYRNIE0RLCA8KZRQ56/103_Scarlet.jpg"}
+        JSD1104: {name: Red, number: '104', barcode: '0743772028673', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527013060280-FR48Z8RWLCQAXJ1L3UUO/104_Red.jpg"}
+        JSD1105: {name: Violet, number: '105', barcode: '0743772028680', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527013060287-Z4TO4MWA1G7G7R1ML5GB/105_Violet.jpg"}
+        JSD1106: {name: Purple, number: '106', barcode: '0743772028697', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527013060813-DKLF22J7GP8U4MMF5YLE/106_Purple.jpg"}
+        JSD1107: {name: Blue, number: '107', barcode: '0743772028703', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527013060822-CJQZN1ISGACWWTRQX7L6/107_Blue.jpg"}
+        JSD1108: {name: Teal, number: '108', barcode: '0743772028710', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527013061348-6FM6Z9U16EUAMU74VO6S/108_Teal.jpg"}
+        JSD1109: {name: Green, number: '109', barcode: '0743772028727', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527013061366-87PCG9REDKJUMG9FSYVD/109_Green.jpg"}
+        JSD1110: {name: Avocado, number: '110', barcode: '0743772028734', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527013062001-1KSEW2DX0O3F19VTT5LW/110_Avacado.jpg"}
+        JSD1111: {name: Sepia, number: '111', barcode: '0743772028741', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527013062004-HEI0KQUXW2M5K15PYXX8/111_Sepia.jpg"}
+        JSD1112: {name: Brown, number: '112', barcode: '0743772028758', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527013062611-J2K7UIFZDY6LSUB63JM8/112_Brown.jpg"}
+        JSD1113: {name: Black, number: '113', barcode: '0743772028994', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527013062622-0QYXS2XBM90MPPP3XGRJ/113_Black.jpg"}
+    - set: Concentrated Vinyl Sulphon
+      url: https://store.jacquardproducts.com/products/concentrated-vinyl-sulphon
+      volumeMl: 237
+      container: bottle
+      type: Dye
+      status: discontinued
+      paints:
+        CVS2601: {name: Golden Yellow, number: '601', barcode: '0743772023289', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527634136651-ZBVKRIUH9ZKWI2A7SEPP/CVS2601+Golden+Yellow.jpg"}
+        CVS2603: {name: Magenta, number: '603', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527634137331-8XN4GOV2V57KULXJ4R3Z/CVS2603+Magenta.jpg"}
+        CVS2604: {name: Bordeaux, number: '604', barcode: '0743772023319', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527634138092-YW04YSI36H9KOZF4FE3B/CVS2604+Bordeaux.jpg"}
+        CVS2606: {name: Blue, number: '606', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527634138918-FIDSI08BWYE0SLUBNHNN/CVS2606+Blue.jpg"}
+        CVS3607: {name: Navy, number: '607', barcode: '0743772023432', volumeMl: 946, imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527634139056-HFJG4CDERUWQSKZHA0RW/CVS2607+Navy.jpg"}
+    - set: Jeanie Denim Dye
+      url: https://store.jacquardproducts.com/products/jeanie-denim-dye
+      type: Dye
+      paints:
+        JJD1010: {name: Chestnut, number: '010', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JJD1010_Chestnut_Jeanie_2.jpg"}
+        JJD1011: {name: Black, number: '011', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JJD1011_Black_Jeanie_e271609f-90b1-4d30-822d-d788d3b78da6.jpg"}
+    - set: Indigo
+      url: https://store.jacquardproducts.com/products/indigo
+      type: Dye
+      paints:
+        JAC1698: {name: Indigo, barcode: '0743772024873', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/products/indigo-075oz.jpg"}
+    - set: Mediums and Varnishes
+      url: https://www.jacquardproducts.com/varnishes-mediums
+      paints:
+        JAC1649: {name: Pearl Ex Varnish, barcode: '0743772164906', metallic: false, volumeMl: 67, imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JAC1649_PearlEx-Varnish_2-25-oz-RGB.jpg"}
+        JACU648: {name: Gum Arabic, barcode: '0743772030799', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JACU648-GumArabic-2.25oz_CMYK.jpg"}
+        CHM2200: {name: Fabric Sculpting Medium, barcode: '0743772027256', volumeMl: 473, imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/products/fabric-sculpting-medium.jpg"}
+        '9901522': {name: Encaustic Medium, barcode: '0743772024095', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/products/Encaustic-Medium-1lb.jpg"}
+        VDW0010: {name: "Dorland's Wax", barcode: '0743772000464', volumeMl: 30, container: jar, imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/products/VDW0010-Dorlands-Wax-1oz_RGB.jpg"}

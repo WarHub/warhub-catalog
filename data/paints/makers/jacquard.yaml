@@ -1,0 +1,41 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+#
+# Dye-Na-Flow is a thin acrylic paint that its maker sells as fabric paint, though it stains like a dye. The Silk Colors are dyes.
+# Pearl Ex and the powdered dyes are sold by weight, so they have no volume.
+name: Jacquard
+maker: jacquard
+madeFor: craft
+ranges:
+  Lumiere: {type: Metallic, volumeMl: 67, container: bottle}
+  Neopaque: {type: Standard, volumeMl: 67, container: bottle}
+  Airbrush Color: {type: Air, volumeMl: 118, container: bottle}
+  Pearl Ex Powdered Pigments: {type: Technical, role: pigment, container: jar, finish: Metallic}
+  Textile Color: {type: Fabric, madeFor: fabric, volumeMl: 67, container: bottle}
+  Dye-Na-Flow: {type: Fabric, madeFor: fabric, volumeMl: 67, container: bottle}
+  Marbling Color: {type: Standard, volumeMl: 59, container: bottle}
+  Piñata Alcohol Ink: {type: Dye, volumeMl: 15, container: bottle}
+  Tee Juice Fabric Art Marker: {type: Marker, madeFor: fabric, container: marker}
+  Professional Screen Ink: {type: Screen Ink, madeFor: print, volumeMl: 118, container: jar}
+  Versatex Screen Ink: {type: Screen Ink, madeFor: print, volumeMl: 473, container: jar}
+  Silk Colors Green Label: {type: Dye, madeFor: fabric, volumeMl: 60, container: bottle}
+  Silk Colors Red Label: {type: Dye, madeFor: fabric, volumeMl: 250, container: bottle}
+  Procion MX: {type: Dye, madeFor: fabric, container: jar}
+  Procion MX Ice Dye: {type: Dye, madeFor: fabric, container: jar}
+  Acid Dye: {type: Dye, madeFor: fabric, container: jar}
+  Super Fast Acid Dye for Wool: {type: Dye, madeFor: fabric, container: jar}
+  iDye Natural: {type: Dye, madeFor: fabric}
+  iDye Poly: {type: Dye, madeFor: fabric}
+  Basic Dye: {type: Dye, madeFor: fabric, container: jar}
+  SolarFast: {type: Dye, madeFor: fabric, volumeMl: 118, container: bottle}
+  Concentrated Vinyl Sulphon: {type: Dye, madeFor: fabric, volumeMl: 237, container: bottle}
+  Jeanie Denim Dye: {type: Dye, madeFor: fabric}
+  Indigo: {type: Dye, madeFor: fabric}
+  Mediums and Varnishes: {type: Technical, role: medium}
+names:
+- {name: 'Extender', role: medium}
+- {name: '^Synthetic Gall', role: medium}
+- {name: '^Opaque Base$', role: medium}
+- {name: 'Varnish$', role: varnish}
+- {name: '^Clean Up Solution$', role: cleaner}
+harvest:
+  isOnlySource: true

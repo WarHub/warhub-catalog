@@ -3047,3 +3047,106 @@ tarrago:
   # The shop states the colours as numbers.
   charts:
     - { id: colour-list, type: stated, source: tarrago-site }
+jacquard:
+  # The site's page of each range has an even field of every colour. The list has its address as the picture of those paints alone.
+  # Of the paints with one number a chart reads the first only, so the ranges whose numbers another range has too have their own.
+  charts:
+    - id: swatches
+      type: item-image
+      urlPrefix: https://images.squarespace-cdn.com/
+      # The second place is for the markers, for which it has the same drawn stroke in each colour.
+      regions: [{ x0: 0.25, y0: 0.25, x1: 0.75, y1: 0.75 }, { x0: 0.18, y0: 0.15, x1: 0.31, y1: 0.35 }]
+      maxSpread: 15
+      rejectBackdrop: false
+    - id: neopaque
+      type: item-image
+      set: Neopaque
+      urlPrefix: https://images.squarespace-cdn.com/
+      regions: [{ x0: 0.25, y0: 0.25, x1: 0.75, y1: 0.75 }]
+      maxSpread: 15
+      rejectBackdrop: false
+    - id: textile-color
+      type: item-image
+      set: Textile Color
+      urlPrefix: https://images.squarespace-cdn.com/
+      regions: [{ x0: 0.25, y0: 0.25, x1: 0.75, y1: 0.75 }]
+      maxSpread: 15
+      rejectBackdrop: false
+    - id: marbling-color
+      type: item-image
+      set: Marbling Color
+      urlPrefix: https://images.squarespace-cdn.com/
+      regions: [{ x0: 0.25, y0: 0.25, x1: 0.75, y1: 0.75 }]
+      maxSpread: 15
+      rejectBackdrop: false
+    - id: pinata-alcohol-ink
+      type: item-image
+      set: Piñata Alcohol Ink
+      urlPrefix: https://images.squarespace-cdn.com/
+      regions: [{ x0: 0.25, y0: 0.25, x1: 0.75, y1: 0.75 }]
+      maxSpread: 15
+      rejectBackdrop: false
+    - id: tee-juice-fabric-art-marker
+      type: item-image
+      set: Tee Juice Fabric Art Marker
+      urlPrefix: https://images.squarespace-cdn.com/
+      # The second place is for the markers, for which it has the same drawn stroke in each colour.
+      regions: [{ x0: 0.25, y0: 0.25, x1: 0.75, y1: 0.75 }, { x0: 0.18, y0: 0.15, x1: 0.31, y1: 0.35 }]
+      maxSpread: 15
+      rejectBackdrop: false
+    - id: professional-screen-ink
+      type: item-image
+      set: Professional Screen Ink
+      urlPrefix: https://images.squarespace-cdn.com/
+      regions: [{ x0: 0.25, y0: 0.25, x1: 0.75, y1: 0.75 }]
+      maxSpread: 15
+      rejectBackdrop: false
+    - id: versatex-screen-ink
+      type: item-image
+      set: Versatex Screen Ink
+      urlPrefix: https://images.squarespace-cdn.com/
+      regions: [{ x0: 0.25, y0: 0.25, x1: 0.75, y1: 0.75 }]
+      maxSpread: 15
+      rejectBackdrop: false
+    - id: silk-colors-red-label
+      type: item-image
+      set: Silk Colors Red Label
+      urlPrefix: https://images.squarespace-cdn.com/
+      regions: [{ x0: 0.25, y0: 0.25, x1: 0.75, y1: 0.75 }]
+      maxSpread: 15
+      rejectBackdrop: false
+    - id: procion-mx
+      type: item-image
+      set: Procion MX
+      urlPrefix: https://images.squarespace-cdn.com/
+      regions: [{ x0: 0.25, y0: 0.25, x1: 0.75, y1: 0.75 }]
+      maxSpread: 15
+      rejectBackdrop: false
+    - id: idye-natural
+      type: item-image
+      set: iDye Natural
+      urlPrefix: https://images.squarespace-cdn.com/
+      regions: [{ x0: 0.25, y0: 0.25, x1: 0.75, y1: 0.75 }]
+      maxSpread: 15
+      rejectBackdrop: false
+    - id: idye-poly
+      type: item-image
+      set: iDye Poly
+      urlPrefix: https://images.squarespace-cdn.com/
+      regions: [{ x0: 0.25, y0: 0.25, x1: 0.75, y1: 0.75 }]
+      maxSpread: 15
+      rejectBackdrop: false
+    - id: solarfast
+      type: item-image
+      set: SolarFast
+      urlPrefix: https://images.squarespace-cdn.com/
+      regions: [{ x0: 0.25, y0: 0.25, x1: 0.75, y1: 0.75 }]
+      maxSpread: 15
+      rejectBackdrop: false
+    - id: concentrated-vinyl-sulphon
+      type: item-image
+      set: Concentrated Vinyl Sulphon
+      urlPrefix: https://images.squarespace-cdn.com/
+      regions: [{ x0: 0.25, y0: 0.25, x1: 0.75, y1: 0.75 }]
+      maxSpread: 15
+      rejectBackdrop: false
