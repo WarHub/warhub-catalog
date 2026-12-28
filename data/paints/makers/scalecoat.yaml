@@ -1,0 +1,41 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+#
+# Scalecoat I is an enamel for metal and wood, II one for plastic. Both have the same colours under the same last digits.
+# The label has the number alone; the shop writes SMZ before it.
+name: Scalecoat
+maker: scalecoat
+# 821761 02032 4 is Scalecoat II 2032. Eleven pages of the shop, of both ranges and every finish, say it so (2026-12-28).
+# The paints that only the chart of 2018 has are left out: nobody states what their maker of then printed on them.
+barcodeBlock: '821761'
+barcodeCodes: '(?![12](?:056|17[67]))[12][0-9]{3,4}'
+# "All Scalecoat paints dry with a gloss finish unless specified."
+ranges:
+  Scalecoat I: {type: Standard, finish: Gloss, volumeMl: 30, container: jar}
+  Scalecoat II: {type: Standard, finish: Gloss, volumeMl: 30, container: jar}
+  Restoration Colors: {type: Standard, finish: Gloss, volumeMl: 30, container: jar}
+  Thinners & Removers: {type: Technical, typeIsFixed: true, role: medium}
+names:
+- {finish: Gloss, name: 'Harvest Gold|Aspen Gold|Gunmetal'} # the chart marks its metallics, and not these
+- {role: primer, finish: Matte, name: '^Gray Primer$'}
+- {role: varnish, name: ' Clear$'}
+- {role: medium, name: 'Thinner$'}
+- {role: cleaner, name: 'Remover'}
+- {role: primer, name: '^Sanding Sealer$'} # for wood
+harvest:
+  isOnlySource: true
+  shop:
+    source: mfr-scalecoat
+    titles: 'Scalecoat (?<range>II?) (?<name>.+?)(?: \(Metallic\))?(?: Coat)?(?: 1oz)? - (?<code>[0-9]{4,5})'
+  ranges:
+  - {set: Scalecoat I, shelves: [I]}
+  - {set: Scalecoat II, shelves: [II]}
+  metallics: ['1003', '1023', '1047', '1121', '1131', '1142', '2003', '2023', '2047', '2121', '2131', '2142']
+  paints:
+    '10501': {name: Scalecoat I Thinner, set: Thinners & Removers}
+    '20501': {name: Scalecoat II Thinner, set: Thinners & Removers}
+    '1020': {name: MOW Gray}
+    '1039': {name: Amtrak Heritage Blue (Phase III)}
+    '2039': {name: Amtrak Heritage Blue (Phase III)}
+    '2149': {name: Canadian Pacific Freight Car Red} # "Canadian PacificR"
+    '19020': {name: Flat MOW Gray}
+    '29020': {name: Flat MOW Gray}
