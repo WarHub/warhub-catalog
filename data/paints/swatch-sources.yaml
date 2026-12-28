@@ -4564,3 +4564,97 @@ atelier:
       urlPrefix: https://chromaonline.com/
       region: { x0: 0.1, y0: 0.3, x1: 0.28, y1: 0.6 }
       rejectBackdrop: false # white paints
+jo-sonja:
+  # The charts of today, and that of 2020 for what is gone. The metals are left out of them. The iridescent colours have none:
+  # each is one thing over white and another over black.
+  charts:
+    - id: matte-flow-2025
+      type: grid-image
+      url: https://cdn.shopify.com/s/files/1/2673/9992/files/Jo_Sonja_Color_Chart_2025_-_Matte_Flow_Acrylic.pdf?v=1743015862
+      page: 0
+      set: Matte Flow
+      grid: { originX: 20.16, originY: 63.36, cellWidth: 72.34, cellHeight: 69.22, cols: 8, rows: 10 }
+      skipCells: [77, 78, 79]
+      names: [Titanium White, Warm White, Naples Yellow Hue, Yellow Light, Arylide Yellow, Yellow Deep,
+              Yellow Orange, India Yellow, Turners Yellow, Yellow Oxide, Raw Sienna, Gold Oxide, Red Earth,
+              Norwegian Orange, Jaune Brillant, Pyrrole Orange, Vermilion, Pyrrole Red Orange, Rose Pink,
+              Pyrrole Red, Napthol Red Light, Brown Madder, Napthol Crimson, Permanent Alizarine, Burgundy,
+              India Red Oxide, Plum Pink, Purple Madder, Red Violet, Brilliant Magenta,
+              Transparent Magenta, Amethyst, Brilliant Violet, Dioxazine Purple, Pacific Blue, Blue Violet,
+              Storm Blue, French Blue, Sapphire, Cobalt Blue Hue, Ultramarine Blue, Ultramarine Blue Deep,
+              Pthalo Blue, Prussian Blue Hue, Paynes Grey, Pthalo Turquoise, Cerulean Blue Hue,
+              Colony Blue, Aqua, Celadon, Antique Green, Jade, Green Oxide, Teal Green, Pthalo Green,
+              Brilliant Green, Yellow Green, Sap Green, Pine Green, Hookers Green, Moss Green, Citrine,
+              Olive Green, Black Umber, Raw Umber, Burnt Umber, Brown Earth, Burnt Sienna,
+              Mid Value Cool Beige, Mid Value Warm Beige, Bisque, Unbleached Titanium, Opal, Smoked Pearl,
+              Mid Value Grey, Mars Black, Carbon Black]
+      sample: { x0: 0.1, y0: 0.12, x1: 0.38, y1: 0.38 }
+    - id: green-light-2020
+      type: grid-image
+      url: https://chromaonline.com/jo-sonja/wp-content/uploads/sites/7/2020/11/Jo-Sonja-Color-Chart-USA-V.2020_LR.pdf
+      page: 0
+      set: Matte Flow
+      grid: { originX: 525.6, originY: 72, cellWidth: 76.8, cellHeight: 43.2, cols: 1, rows: 1 }
+      names: [Green Light]
+      sample: { x0: 0.08, y0: 0.2, x1: 0.25, y1: 0.5 }
+    - id: color-trends
+      type: grid-image
+      url: https://www.foamatelier.nl/wp-content/uploads/2026/08/Jo_Sonja_Color_Chart_2025_-_Color_Trends_LR.pdf
+      page: 0
+      set: Color Trends
+      grid: { originX: 69.6, originY: 67.2, cellWidth: 81.02, cellHeight: 77.62, cols: 6, rows: 9 }
+      skipCells: [48, 49, 52, 53]
+      names: [Soft White, Island Sand, Primrose, Tendril, Golden Grain, Sunflower, Tiger Lily, Marigold,
+              Antique Brass, Mustard Seed, Poppy, Geranium, Red Maple, Rosewood, Mulled Rose, Russet,
+              Claret Rose, Thistle, Wild Grape, Blackberry, Azure, Sky Blue, Sea Swirl, Cornflower,
+              Harbour Blue, Galaxy Blue, Deep Pond, Blue Lagoon, Stillwater, Raindrop, "Tingel's Pond",
+              Sea Grass, Seedlings, Shamrock, Vines, Tarragon, Forest Green, Tree Frog Green, Leaf, Vellum,
+              Linen, Oakmoss, Willow, Espresso, Chestnut, Cashmere, Husk, Woodsmoke, Mouse, Charcoal]
+      sample: { x0: 0.12, y0: 0.12, x1: 0.72, y1: 0.38 }
+    - id: background-clear-2020
+      type: grid-image
+      url: https://chromaonline.com/jo-sonja/wp-content/uploads/sites/7/2020/11/Jo-Sonja-Color-Chart-USA-V.2020_LR.pdf
+      page: 1
+      set: Background Colours
+      grid: { originX: 165.6, originY: 150.72, cellWidth: 70.08, cellHeight: 43.87, cols: 2, rows: 6 }
+      skipCells: [0, 2, 3, 4, 5, 6, 7, 9, 11]
+      names: [Wood Violet, Desert Dawn, Lilac]
+      sample: { x0: 0.18, y0: 0.05, x1: 0.8, y1: 0.15 }
+    - id: background-classic-2020
+      type: grid-image
+      url: https://chromaonline.com/jo-sonja/wp-content/uploads/sites/7/2020/11/Jo-Sonja-Color-Chart-USA-V.2020_LR.pdf
+      page: 1
+      set: Background Colours
+      grid: { originX: 323.04, originY: 150.72, cellWidth: 70.08, cellHeight: 43.87, cols: 2, rows: 6 }
+      skipCells: [0, 1, 2, 3, 4, 6, 8, 9, 10, 11]
+      names: [Wild Rose, Deep Plum]
+      sample: { x0: 0.18, y0: 0.05, x1: 0.8, y1: 0.15 }
+    - id: background-autumn-2020
+      type: grid-image
+      url: https://chromaonline.com/jo-sonja/wp-content/uploads/sites/7/2020/11/Jo-Sonja-Color-Chart-USA-V.2020_LR.pdf
+      page: 1
+      set: Background Colours
+      grid: { originX: 481.44, originY: 150.72, cellWidth: 70.08, cellHeight: 43.87, cols: 2, rows: 6 }
+      skipCells: [0, 1, 2, 3, 4, 9, 10]
+      names: [Purple Shadows, Nectar, Grasshopper, Scarlet Runner, Nut Brown]
+      sample: { x0: 0.18, y0: 0.05, x1: 0.8, y1: 0.15 }
+    - id: background-vintage-2020
+      type: grid-image
+      url: https://chromaonline.com/jo-sonja/wp-content/uploads/sites/7/2020/11/Jo-Sonja-Color-Chart-USA-V.2020_LR.pdf
+      page: 1
+      set: Background Colours
+      grid: { originX: 638.4, originY: 150.72, cellWidth: 70.08, cellHeight: 43.87, cols: 2, rows: 6 }
+      skipCells: [0, 1, 2, 3, 4, 5, 6, 8, 10, 11]
+      names: [Cobblestone, Olive Branch]
+      sample: { x0: 0.18, y0: 0.05, x1: 0.8, y1: 0.15 }
+    - id: premium-metallic-pictures
+      type: item-image
+      set: Premium Metallic
+      urlPrefix: https://chromaonline.com/
+      region: { x0: 0.2, y0: 0.3, x1: 0.6, y1: 0.65 }
+    # The left half is over white, the right one over black.
+    - id: premium-pearlescent-pictures
+      type: item-image
+      set: Premium Pearlescent
+      urlPrefix: https://chromaonline.com/
+      region: { x0: 0.12, y0: 0.3, x1: 0.36, y1: 0.65 }
