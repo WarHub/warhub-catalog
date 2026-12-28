@@ -1,0 +1,15 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+#
+# The acrylics of Chroma for schools. Its tempera and washable paint are not here.
+name: Chromacryl
+maker: chroma
+boxesOf: [chroma]
+madeFor: craft
+ranges:
+  Chromacryl: {type: Standard, volumeMl: 75, container: tube, hasMetallics: true}
+  Chromacryl Fluid: {type: Standard, volumeMl: 60, container: bottle}
+  Acrylic Essentials: {type: Standard, volumeMl: 200, container: tube}
+  Mediums: {type: Technical, role: medium}
+names:
+- {range: Mediums, name: 'Texture Paste', role: texture}
+harvest: {isOnlySource: true}

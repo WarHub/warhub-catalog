@@ -4658,3 +4658,39 @@ jo-sonja:
       set: Premium Pearlescent
       urlPrefix: https://chromaonline.com/
       region: { x0: 0.12, y0: 0.3, x1: 0.36, y1: 0.65 }
+chromacryl:
+  # The charts have chips in four columns. What is not on them has a picture.
+  charts:
+    - id: chart-2020
+      type: grid-image
+      url: https://chromaonline.com/chroma-educational/wp-content/uploads/sites/3/2020/05/2020-Chromacryl-Color-Chart-LR.pdf
+      page: 0
+      set: Chromacryl
+      grid: { originX: 12.48, originY: 77.28, cellWidth: 60.96, cellHeight: 58.22, cols: 4, rows: 8 }
+      skipCells: [22, 23, 31]
+      names: [White, Natural Beige, Cool Yellow, Warm Yellow, Yellow Oxide, Orange Vermilion, Cool Red,
+              Warm Red, Red Oxide, Magenta, Violet, Cool Blue, Cobalt Blue Hue, Warm Blue, Turquoise,
+              Green Light, Green Deep, Raw Sienna, Burnt Sienna, Raw Umber, Burnt Umber, Black,
+              Neon Yellow, Neon Orange, Neon Pink, Neon Violet, Neon Blue, Neon Green, Block Out White]
+      sample: { x0: 0.12, y0: 0.1, x1: 0.4, y1: 0.3 }
+    - id: essentials-2020
+      type: grid-image
+      url: https://chromaonline.com/chroma-educational/wp-content/uploads/sites/3/2020/05/2020-Chromacryl-Acrylic-Essentials-Color-Chart-LR.pdf
+      page: 0
+      set: Acrylic Essentials
+      grid: { originX: 12.48, originY: 201.6, cellWidth: 60.96, cellHeight: 66.72, cols: 4, rows: 5 }
+      names: [White, Cool Yellow, Warm Yellow, Orange, Cool Red, Warm Red, Red Oxide, Magenta, Purple,
+              Cool Blue, Warm Blue, Cobalt Blue, Green, Green Deep, Raw Sienna, Burnt Sienna, Raw Umber,
+              Burnt Umber, Black, Block Out White]
+      sample: { x0: 0.12, y0: 0.12, x1: 0.4, y1: 0.28 }
+    - id: pictures
+      type: item-image
+      set: Chromacryl
+      urlPrefix: https://chromaonline.com/
+      region: { x0: 0.15, y0: 0.3, x1: 0.4, y1: 0.65 }
+    - id: fluid-pictures
+      type: item-image
+      set: Chromacryl Fluid
+      urlPrefix: https://chromaonline.com/
+      region: { x0: 0.25, y0: 0.3, x1: 0.65, y1: 0.65 }
+      rejectBackdrop: false # white paints
