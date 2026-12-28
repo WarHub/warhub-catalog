@@ -11,10 +11,10 @@
 # are slips: 2040 is 2042, 2550 is 2650, 2113 is 2133, 2164 is 2614, 2575 is 2075 and 2914 is 2606, as its names and the
 # charts say.
 #
-# Barcodes: Delta printed 017158, the number of the chart, a 2 for 2 oz and the check digit; on bottles with a number from
-# 2646 on there is 017158, the number with five digits and the check digit. Read on bottles in the pictures of Plaid's shop
-# and in three other shops. Colours that were withdrawn before the chart of 2007, metallics of the old numbers and other sizes
-# were not seen, so they have none.
+# Barcodes: Delta printed 017158, the number of the chart, a 2 for 2 oz and the check digit, as eleven bottles in the pictures
+# of Plaid's shop show (2019 to 2530). Glitter Explosion and the bottles from 4000 on have 017158, the number with five digits
+# and the check digit (03086, 03087 and 04870 there). No bottle with a number from 2646 to 2899 was seen, nor metallics of the
+# old numbers, other sizes and colours that were withdrawn before the chart of 2007, so these have no barcode.
 #
 # The colours: where Plaid's shop has a flat flower in the paint's colour, it is that one. The rest is read in the charts of
 # 2007 and 2010. The page of 2007 has a number for each colour too, but that is the mix of the four printing inks without a
@@ -47,7 +47,7 @@ delta-ceramcoat:
       url: https://web.archive.org/web/20090319221619id_/http://deltacreative.com:80/uploads/media/documents/CMC_Color_Chart_0407.pdf
       read: '2026-12-28'
     - title: 'Ceramcoat Color Chart, a page of Delta''s site in 2007'
-      url: https://web.archive.org/web/20070516224049id_/http://www.deltacreative.com:80/Paint/Ceramcoat/CmcColorChart.asp
+      url: https://web.archive.org/web/20070516224049id_/http://www.deltacreative.com:80/Paint/Ceramcoat/techniques/CmcColorChart.asp
       read: '2026-12-28'
     - title: 'Color Comparison Chart, Delta Discontinued Colors, October 2003'
       url: https://web.archive.org/web/20120813033659id_/http://deltacreative.com:80/uploads/media/documents/Color%20Comparison%20Chart-%20Delta%20Discontinued_1003.pdf
@@ -126,10 +126,10 @@ delta-ceramcoat:
         '02590': {name: Passion, barcode: '0017158259020'}
         '02601': {name: Pearl Finish}
         '02604': {name: Metallic 14K Gold}
-        '02650': {name: Tahiti Blue, barcode: '0017158026509'}
-        '02675': {name: Sea Foam, barcode: '0017158026752'}
-        '02699': {name: Black Pearl, barcode: '0017158026998'}
-        '02711': {name: Salmon, barcode: '0017158027117'}
+        '02650': {name: Tahiti Blue}
+        '02675': {name: Sea Foam}
+        '02699': {name: Black Pearl}
+        '02711': {name: Salmon}
         '04081': {name: Waterfall, barcode: '0017158040819'}
         '04082': {name: Jute, barcode: '0017158040826'}
         '04870': {name: Calypso Coral, barcode: '0017158048709'}
@@ -364,62 +364,62 @@ delta-ceramcoat:
         '02622': {name: Fuchsia Pearl}
         '02623': {name: Violet Pearl}
         '02624': {name: Metallic Pale Gold}
-        '02646': {name: Pop Pink, barcode: '0017158026462'}
-        '02647': {name: Gecko, barcode: '0017158026479'}
-        '02648': {name: Citrus, barcode: '0017158026486'}
-        '02649': {name: OJ, barcode: '0017158026493'}
-        '02652': {name: Orange Pop, barcode: '0017158026523'}
-        '02653': {name: Metallic Platinum, barcode: '0017158026530'}
-        '02654': {name: Enchanted, barcode: '0017158026547'}
-        '02655': {name: Blissful Blue, barcode: '0017158026554'}
-        '02656': {name: Spa Blue, barcode: '0017158026561'}
-        '02657': {name: Bamboo, barcode: '0017158026578'}
-        '02658': {name: 'Think Pink!', barcode: '0017158026585'}
-        '02659': {name: Hope, barcode: '0017158026592'}
-        '02660': {name: Sweet Pea, barcode: '0017158026608'}
-        '02661': {name: Red, barcode: '0017158026615'}
-        '02662': {name: Green, barcode: '0017158026622'}
-        '02663': {name: Pansy, barcode: '0017158026639'}
-        '02664': {name: Hello Yellow, barcode: '0017158026646'}
-        '02668': {name: Bubble Gum, barcode: '0017158026684'}
-        '02671': {name: Sunkissed Coral, barcode: '0017158026714'}
-        '02672': {name: Key Lime, barcode: '0017158026721'}
-        '02674': {name: Ginger Spice, barcode: '0017158026745'}
-        '02676': {name: North Sea, barcode: '0017158026769'}
-        '02677': {name: Sunset Blush, barcode: '0017158026776'}
-        '02678': {name: Deep Sea Coral, barcode: '0017158026783'}
-        '02679': {name: Metallic Almond, barcode: '0017158026790'}
-        '02681': {name: Young Wheat, barcode: '0017158026813'}
-        '02682': {name: Metallic Aluminum, barcode: '0017158026820'}
-        '02683': {name: Lavender Haze, barcode: '0017158026837'}
-        '02686': {name: Merlot, barcode: '0017158026868'}
-        '02687': {name: Old Gold, barcode: '0017158026875', metallic: false}
-        '02690': {name: Canteloupe, barcode: '0017158026905'}
-        '02691': {name: Watermelon, barcode: '0017158026912'}
-        '02692': {name: Orange Soda, barcode: '0017158026929'}
-        '02693': {name: Grape Fizz, barcode: '0017158026936'}
-        '02694': {name: Tree Frog, barcode: '0017158026943'}
-        '02695': {name: Mermaid Blue, barcode: '0017158026950'}
-        '02712': {name: Pomegranate, barcode: '0017158027124'}
-        '02713': {name: Tibetan Sunset, barcode: '0017158027131'}
-        '02714': {name: Curry Powder, barcode: '0017158027148'}
-        '02715': {name: Sunshine, barcode: '0017158027155'}
-        '02716': {name: Parsley, barcode: '0017158027162'}
-        '02717': {name: Sprout, barcode: '0017158027179'}
-        '02718': {name: Khaki, barcode: '0017158027186'}
-        '02719': {name: Purple Heather, barcode: '0017158027193'}
-        '02720': {name: Indigo, barcode: '0017158027209'}
-        '02721': {name: Cableknit Grey, barcode: '0017158027216'}
-        '02722': {name: Peaches-N-Cream, barcode: '0017158027223'}
-        '02723': {name: Deep Taupe, barcode: '0017158027230'}
-        '02724': {name: Frosted Cranapple, barcode: '0017158027247'}
-        '02725': {name: Soft Cornflower, barcode: '0017158027254'}
-        '02726': {name: Festival Pink, barcode: '0017158027261'}
-        '02727': {name: Electric Lime, barcode: '0017158027278'}
-        '02728': {name: Lake, barcode: '0017158027285'}
-        '02729': {name: Ranchero, barcode: '0017158027292'}
-        '02730': {name: Iguana, barcode: '0017158027308'}
-        '02731': {name: Midnight Green, barcode: '0017158027315'}
+        '02646': {name: Pop Pink}
+        '02647': {name: Gecko}
+        '02648': {name: Citrus}
+        '02649': {name: OJ}
+        '02652': {name: Orange Pop}
+        '02653': {name: Metallic Platinum}
+        '02654': {name: Enchanted}
+        '02655': {name: Blissful Blue}
+        '02656': {name: Spa Blue}
+        '02657': {name: Bamboo}
+        '02658': {name: 'Think Pink!'}
+        '02659': {name: Hope}
+        '02660': {name: Sweet Pea}
+        '02661': {name: Red}
+        '02662': {name: Green}
+        '02663': {name: Pansy}
+        '02664': {name: Hello Yellow}
+        '02668': {name: Bubble Gum}
+        '02671': {name: Sunkissed Coral}
+        '02672': {name: Key Lime}
+        '02674': {name: Ginger Spice}
+        '02676': {name: North Sea}
+        '02677': {name: Sunset Blush}
+        '02678': {name: Deep Sea Coral}
+        '02679': {name: Metallic Almond}
+        '02681': {name: Young Wheat}
+        '02682': {name: Metallic Aluminum}
+        '02683': {name: Lavender Haze}
+        '02686': {name: Merlot}
+        '02687': {name: Old Gold, metallic: false}
+        '02690': {name: Canteloupe}
+        '02691': {name: Watermelon}
+        '02692': {name: Orange Soda}
+        '02693': {name: Grape Fizz}
+        '02694': {name: Tree Frog}
+        '02695': {name: Mermaid Blue}
+        '02712': {name: Pomegranate}
+        '02713': {name: Tibetan Sunset}
+        '02714': {name: Curry Powder}
+        '02715': {name: Sunshine}
+        '02716': {name: Parsley}
+        '02717': {name: Sprout}
+        '02718': {name: Khaki}
+        '02719': {name: Purple Heather}
+        '02720': {name: Indigo}
+        '02721': {name: Cableknit Grey}
+        '02722': {name: Peaches-N-Cream}
+        '02723': {name: Deep Taupe}
+        '02724': {name: Frosted Cranapple}
+        '02725': {name: Soft Cornflower}
+        '02726': {name: Festival Pink}
+        '02727': {name: Electric Lime}
+        '02728': {name: Lake}
+        '02729': {name: Ranchero}
+        '02730': {name: Iguana}
+        '02731': {name: Midnight Green}
         '02909': {name: Metallic Classic Gold}
         '02910': {name: Metallic Antique Gold}
         '02911': {name: Metallic Deep Silver}
