@@ -11,7 +11,7 @@ ak-interactive:
   lists:
     - title: 'AK Interactive Catalogue 2026'
       url: https://ak-masters.com/app/pdf/AK_Catalogue2026.pdf
-      pages: '14-17, 51, 53, 56, 57, 61-63, 69, 83-85, 89, 98, 99, 101'
+      pages: '14-17, 51, 53, 56, 57, 61-63, 69, 80, 81, 83-85, 89, 91, 98, 99, 101'
       read: '2026-12-23'
     - title: 'Conversion chart, Abteilung 502 oils'
       url: https://ak-masters.com/app/pdf/Conversion_chart_ABT502OIL.pdf
@@ -446,6 +446,56 @@ ak-interactive:
   # Ranges in which the archive has paints that neither the catalogue nor AK's shop lists, though the
   # catalogue prints 566 of the 571 acrylics that shop sells (read 2026-12-23) and no set on sale there
   # names one. AK never says it withdrew them, so those paints are suspected-discontinued.
+    # Page 80: pencils of "semi-greasy paint" that water dissolves. The page shows photographs of them, no flat colours.
+    # Page 81 has their sets (data/catalog/overrides.yaml, `contents`).
+    - set: Weathering Pencils
+      paints:
+        AK10001: {name: Black}
+        AK10002: {name: Rubber}
+        AK10003: {name: Smoke}
+        AK10004: {name: White}
+        AK10005: {name: Dirty White}
+        AK10006: {name: Olive Green}
+        AK10007: {name: Light Green}
+        AK10008: {name: Dark Green}
+        AK10009: {name: Sand}
+        AK10010: {name: Sepia}
+        AK10011: {name: Light Rust}
+        AK10012: {name: Medium Rust}
+        AK10013: {name: Dark Rust}
+        AK10014: {name: Strong Ocher}
+        AK10015: {name: Vivid Orange}
+        AK10016: {name: Light Chipping for Wood}
+        AK10017: {name: Dark Chipping for Wood}
+        AK10018: {name: Gun Metal (Graphite)}
+        AK10019: {name: Chipping Color}
+        AK10020: {name: Red Primer}
+        AK10021: {name: Green Blue}
+        AK10022: {name: Dark Blue}
+        AK10023: {name: Light Blue}
+        AK10024: {name: Dark Grey}
+        AK10025: {name: Neutral Grey}
+        AK10026: {name: Dust / Rainmarks}
+        AK10027: {name: Concrete Marks}
+        AK10028: {name: Earth Brown}
+        AK10029: {name: Buff}
+        AK10030: {name: Streaking Dirt}
+        AK10031: {name: Red}
+        AK10032: {name: Yellow}
+        AK10033: {name: Aluminum, metallic: true}
+        AK10034: {name: Gold, metallic: true}
+        AK10035: {name: Dark Aluminum, metallic: true}
+        AK10036: {name: Bronze, metallic: true}
+        AK10037: {name: Copper, metallic: true}
+    # Page 91, "Mossy & Lichen Texture (35ml)".
+    - set: Pastes & Textures
+      volumeMl: 35
+      container: jar
+      paints:
+        AK8259: {name: Vivid Green Mossy Texture}
+        AK8260: {name: Green Mossy Texture}
+        AK8261: {name: Yellow Lichen}
+        AK8262: {name: Red Brown Lichen}
   absent:
     - AFV
     - Air
