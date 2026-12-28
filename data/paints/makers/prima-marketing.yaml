@@ -1,0 +1,37 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+#
+# The paints, pastes and waxes of Prima Marketing, for mixed media, scrapbooks and furniture. Its two shops are the source
+# (data/paints/lists/prima-marketing.yaml).
+name: Prima Marketing
+maker: prima-marketing
+boxesOf: [prima-marketing]
+madeFor: craft
+ranges:
+  Art Alchemy Metallique: {type: Metallic, volumeMl: 50, container: jar}
+  Art Alchemy Sparks: {type: Standard, volumeMl: 50, container: jar}
+  Art Alchemy Opal Magic: {type: Colorshift, volumeMl: 50, container: jar}
+  Art Alchemy Liquid Acrylic: {type: Standard, volumeMl: 30, container: bottle}
+  Color Chronicles Acrylic Paint: {type: Standard, volumeMl: 59, container: bottle, finish: Matte}
+  Redesign Metallic Sheen Acrylic Paint: {type: Metallic, volumeMl: 100, container: jar}
+  Redesign Chalk Paste: {type: Standard, volumeMl: 100, container: jar, finish: Matte}
+  Chalkboard Paint: {type: Standard, volumeMl: 250, container: jar, finish: Matte}
+  Art Basics: {type: Technical, role: medium, container: jar}
+  Art Extravagance Texture Paste: {type: Technical, role: texture, volumeMl: 250, container: jar}
+  Art Extravagance Rust Paste: {type: Technical, role: texture, volumeMl: 250, container: jar}
+  Art Extravagance Icing Paste: {type: Technical, role: texture, volumeMl: 120, container: jar}
+  Art Extravagance Jewel Texture Paste: {type: Technical, role: texture, volumeMl: 100, container: jar}
+  Art Extravagance Effect Paste: {type: Technical, role: texture, volumeMl: 100, container: jar}
+  Art Ingredients Mica: {type: Technical, role: pigment, container: jar}
+  Art Alchemy Metallique Wax: {type: Wax, volumeMl: 20, container: tube, finish: Metallic}
+  Art Alchemy Matte Wax: {type: Wax, volumeMl: 20, container: tube, finish: Matte}
+  Art Alchemy Opal Magic Wax: {type: Wax, volumeMl: 20, container: tube}
+  Art Alchemy Antique Brilliance Wax: {type: Wax, volumeMl: 20, container: tube, finish: Metallic}
+  Art Alchemy Antiquing Wax: {type: Wax, volumeMl: 20, container: tube}
+  Redesign Decor Wax: {type: Wax, volumeMl: 50, container: tube, finish: Metallic}
+names:
+- {range: Art Basics, name: 'gesso', role: primer, type: Primer}
+- {range: Art Basics, name: 'paste', role: texture}
+- {name: 'fluid medium', role: medium, type: Technical, isClear: true}
+- {name: 'sculpture medium', role: texture}
+harvest:
+  isOnlySource: true
