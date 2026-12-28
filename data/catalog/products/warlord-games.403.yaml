@@ -1019,6 +1019,27 @@ products:
     url: https://web.archive.org/web/20221129233014/https://tistaminis.com/products/bolt-action-csm-stanley-hollis-vc-ltd-edition-miniature-new
     evidence:
       - arc-tistaminis:/products/bolt-action-csm-stanley-hollis-vc-ltd-edition-miniature-new
+  - id: warlord-games/403010011
+    name: Advent Miniature - Mein Kamerad
+    manufacturer: warlord-games
+    productCode: '403010011'
+    sku: '403010011'
+    gameSystems:
+      - bolt-action
+    gameSystemsBasis: code
+    settings:
+      - world-war-two
+    settingsBasis: derived
+    category: miniatures
+    categoryBasis: mapped
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-28'
+    priceGbp: 10.0
+    url: https://store.warlordgames.com/products/advent-miniature-mein-kamerad
+    imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/files/4thMeinKamerad.jpg?v=1795705418
+    evidence:
+      - mfr-warlord-store:advent-miniature-mein-kamerad
   - id: warlord-games/403011001
     name: British Northover Projector
     manufacturer: warlord-games
@@ -1339,6 +1360,7 @@ products:
     firstSeen: '2026-07-07'
     priceGbp: 19.0
     priceEur: 23.0
+    priceCad: 35.01
     url: https://store.warlordgames.com/products/8th-army-2-pounder-atg
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/403011012-8th-Army-2-pounder-ATG1.jpg?v=1665431289
     description: |-
@@ -1356,6 +1378,7 @@ products:
       - ret-goblingaming:8th-army-2-pounder-anti-tank-gun
       - ret-radaddel:/8th-army-2-pounder-anti-tank-gun
       - ret-radaddel:8th-army-2-pounder-anti-tank-gun
+      - ret-tistaminis:bolt-action-british-8th-army-2-pounder-atg-new
   - id: warlord-games/403011019
     name: 8th Army 6 pounder ATG
     manufacturer: warlord-games
@@ -1378,6 +1401,7 @@ products:
     firstSeen: '2026-07-07'
     priceGbp: 19.0
     priceEur: 23.0
+    priceCad: 35.0
     url: https://store.warlordgames.com/products/8th-army-6-pounder-atg
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/403011019_8thArmy6-pdrATG01.jpg?v=1665431366
     description: |-
@@ -1394,6 +1418,7 @@ products:
       - ret-goblingaming:8th-army-6-pounder
       - ret-radaddel:/8th-army-6-pounder-atg
       - ret-radaddel:8th-army-6-pounder-atg
+      - ret-tistaminis:bolt-action-british-8th-army-6-pounder-atg-new
   - id: warlord-games/403011024
     name: British Army 5.5 inch Howitzer (Late War)
     manufacturer: warlord-games
@@ -1672,6 +1697,27 @@ products:
     evidence:
       - legacy-catalog:warlord-games/bolt-action/british/british-airborne-characters
       - mfr-warlord-store:british-airborne-characters
+  - id: warlord-games/403011105
+    name: Advent Miniature - Red Devil - Battlefield Angel
+    manufacturer: warlord-games
+    productCode: '403011105'
+    sku: '403011105'
+    gameSystems:
+      - bolt-action
+    gameSystemsBasis: code
+    settings:
+      - world-war-two
+    settingsBasis: derived
+    category: miniatures
+    categoryBasis: mapped
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-28'
+    priceGbp: 10.0
+    url: https://store.warlordgames.com/products/advent-miniature-red-devil-battlefield-angel
+    imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/files/12thBritishParawithDennisOnFront.jpg?v=1795712759
+    evidence:
+      - mfr-warlord-store:advent-miniature-red-devil-battlefield-angel
   - id: warlord-games/403011106
     name: British Airborne drop canisters
     manufacturer: warlord-games
@@ -3140,6 +3186,7 @@ products:
     firstSeen: '2026-07-07'
     priceGbp: 19.0
     priceEur: 23.0
+    priceCad: 35.0
     url: https://store.warlordgames.com/products/afrika-korps-pak-36-light-anti-tank-gun
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/403012028_AfrikaKorpsPaK3601.jpg?v=1665431461
     description: |-
@@ -3156,6 +3203,7 @@ products:
       - mfr-warlord-store:afrika-korps-pak-36-light-anti-tank-gun
       - ret-radaddel:/afrika-korps-pak-36-light-anti-tank-gun
       - ret-radaddel:afrika-korps-pak-36-light-anti-tank-gun
+      - ret-tistaminis:bolt-action-german-afrika-korps-pak-36-light-anti-tank-gun-new
   - id: warlord-games/403012029
     name: Afrika Korps LeFH 18 10.5cm medium artillery
     manufacturer: warlord-games
@@ -3163,6 +3211,8 @@ products:
     sku: 403012029K
     ean: '5060917992077'
     eanConfidence: confirmed
+    additionalEans:
+      - '5060572502161'
     gameSystems:
       - bolt-action
     faction: german
@@ -3177,6 +3227,8 @@ products:
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 26.5
+    priceEur: 32.0
+    priceCad: 49.0
     url: https://store.warlordgames.com/products/afrika-korps-lefh-18-10-5cm-medium-artillery
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/403012029_AfrikaKorpsLefh18howitzer01.jpg?v=1575566921
     description: |-
@@ -3194,6 +3246,9 @@ products:
       - legacy-catalog:warlord-games/bolt-action/german/afrika-korps-lefh-18-10-5cm-medium-artillery
       - mfr-warlord-store:afrika-korps-lefh-18-10-5cm-medium-artillery
       - ret-goblingaming:afrika-korps-lefh-18-105cm-medium-artillery
+      - ret-radaddel:/afrika-korps-lefh-18-10.5cm-medium-artillery
+      - ret-radaddel:afrika-korps-lefh-18-10-5cm-medium-artillery
+      - ret-tistaminis:bolt-action-german-afrika-korps-lefh-18-10-5cm-medium-artillery-new
   - id: warlord-games/403012030
     name: Afrika Korps 2cm Flak 38
     manufacturer: warlord-games
@@ -4167,6 +4222,26 @@ products:
     evidence:
       - legacy-catalog:warlord-games/bolt-action/general/soldier-of-fortune-008-last-rites-captain-john-s-maloney
       - mfr-warlord-store:soldier-of-fortune-008-last-rites-captain-john-s-maloney
+  - id: warlord-games/403013112A
+    name: Advent Miniature - Last Rites
+    manufacturer: warlord-games
+    productCode: 403013112A
+    sku: 403013112A
+    gameSystems:
+      - bolt-action
+    gameSystemsBasis: code
+    settings:
+      - world-war-two
+    settingsBasis: derived
+    categoryBasis: unknown
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-28'
+    priceGbp: 10.0
+    url: https://store.warlordgames.com/products/advent-miniature-last-rites
+    imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/files/24thlastrites.png?v=1795792888
+    evidence:
+      - mfr-warlord-store:advent-miniature-last-rites
   - id: warlord-games/403013113
     name: 'Soldier of Fortune 011: Hang Tough! (1st Lt Richard Winters)'
     manufacturer: warlord-games
@@ -6359,7 +6434,7 @@ products:
     categoryBasis: mapped
     packaging: single
     status: current
-    availability: in_stock
+    availability: out_of_stock
     firstSeen: '2026-07-07'
     priceGbp: 7.25
     priceCad: 22.0
@@ -7504,6 +7579,27 @@ products:
     evidence:
       - legacy-catalog:warlord-games/bolt-action/polish/polish-10th-motorized-brigade-motorcycle-combination
       - mfr-warlord-store:polish-10th-motorized-brigade-motorcycle-combination
+  - id: warlord-games/403017620
+    name: Advent Miniature - Wojtek the Bear
+    manufacturer: warlord-games
+    productCode: '403017620'
+    sku: '403017620'
+    gameSystems:
+      - bolt-action
+    gameSystemsBasis: code
+    settings:
+      - world-war-two
+    settingsBasis: derived
+    category: miniatures
+    categoryBasis: mapped
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-28'
+    priceGbp: 6.0
+    url: https://store.warlordgames.com/products/advent-miniature-wojtek-the-bear
+    imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/files/20thWojtektheBear.png?v=1795786475
+    evidence:
+      - mfr-warlord-store:advent-miniature-wojtek-the-bear
   - id: warlord-games/403018004
     name: 'Korean War: British Medium Mortar Team (Summer)'
     manufacturer: warlord-games
@@ -7847,6 +7943,48 @@ products:
     evidence:
       - legacy-catalog:warlord-games/bolt-action/general/korean-war-north-korean-kpa-heavy-mortar-team
       - mfr-warlord-store:korean-war-north-korean-kpa-heavy-mortar-team-1
+  - id: warlord-games/403019904
+    name: Advent Miniature - Hauptsturmfuhrer “Schmeisser” Schmitt
+    manufacturer: warlord-games
+    productCode: '403019904'
+    sku: '403019904'
+    gameSystems:
+      - bolt-action
+    gameSystemsBasis: code
+    settings:
+      - world-war-two
+    settingsBasis: derived
+    category: miniatures
+    categoryBasis: mapped
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-28'
+    priceGbp: 6.0
+    url: https://store.warlordgames.com/products/advent-miniature-hauptsturmfuhrer-schmeisser-schmitt
+    imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/files/6thHauptsturmfuhrer_Schmeisser_SchmittfromTankWar_BoltAction.png?v=1795705690
+    evidence:
+      - mfr-warlord-store:advent-miniature-hauptsturmfuhrer-schmeisser-schmitt
+  - id: warlord-games/403019911
+    name: Advent Miniature - Winston Churchill
+    manufacturer: warlord-games
+    productCode: '403019911'
+    sku: '403019911'
+    gameSystems:
+      - bolt-action
+    gameSystemsBasis: code
+    settings:
+      - world-war-two
+    settingsBasis: derived
+    category: miniatures
+    categoryBasis: mapped
+    status: current
+    availability: in_stock
+    firstSeen: '2026-12-28'
+    priceGbp: 6.0
+    url: https://store.warlordgames.com/products/advent-miniature-winston-churchill
+    imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/files/10thChurchillFront.jpg?v=1795708242
+    evidence:
+      - mfr-warlord-store:advent-miniature-winston-churchill
   - id: warlord-games/403019921
     name: Soldier of Fortune 32 - 'Paddy' Mayne, SAS Hero
     manufacturer: warlord-games

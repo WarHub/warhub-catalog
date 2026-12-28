@@ -93,6 +93,27 @@ conflicts:
       - mfr-northstar:21043
       - ret-tistaminis:wargames-atlantic-monstrous-mutations
       - ret-tistaminis:wargames-atlantic-sorcerers-spoils
+  - type: unresolved-forced-join
+    key: ret-radaddel:ogor-mawtribes-butcher
+    target: games-workshop/99120213044
+  - type: ean-mismatch
+    entity: games-workshop/99120213047
+    chosen: '5011921267149'
+    assertions:
+      - ean: '5011921266906'
+        sources:
+          - mfr-gw-trade
+          - ret-gamenerdz
+          - ret-goblingaming
+          - ret-radaddel
+          - ret-tistaminis
+      - ean: '5011921267149'
+        sources:
+          - mfr-gw-trade
+          - ret-gamenerdz
+          - ret-goblingaming
+          - ret-radaddel
+          - ret-tistaminis
   - type: ean-mismatch
     entity: warlord-games/WGB-LSS-04
     chosen: '0602008465203'

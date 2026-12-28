@@ -1,40 +1,40 @@
 summary:
-  products: 51724
-  undecided: 544
+  products: 52355
+  undecided: 859
   byBasis:
-    code: 18872
-    lexicon: 222
-    mapped: 27571
+    code: 18885
+    lexicon: 335
+    mapped: 27657
     override: 107
-    paint-barcode: 431
+    paint-barcode: 535
     stated: 3977
-    unknown: 544
-  decidedThisRun: 47096
+    unknown: 859
+  decidedThisRun: 47412
   gameSystemsByBasis:
     classified: 443
-    code: 8536
-    mapped: 6794
-    not-applicable: 16111
+    code: 8542
+    mapped: 6856
+    not-applicable: 16409
     override: 145
     setting: 8045
-    stated: 9624
-    unknown: 2026
+    stated: 9623
+    unknown: 2292
   settingsByBasis:
     code: 4686
-    derived: 25536
+    derived: 25603
     mapped: 3280
-    not-applicable: 16182
+    not-applicable: 16480
     override: 3
-    unknown: 2037
+    unknown: 2303
   rolesByBasis:
-    code: 1737
-    lexicon: 28
-    mapped: 3835
-    none: 40665
+    code: 1736
+    lexicon: 54
+    mapped: 3838
+    none: 40996
     override: 64
-    paint-archive: 3536
+    paint-archive: 3719
     stated: 400
-    unknown: 1459
+    unknown: 1548
 conflicts:
   - entity: ak-interactive/AK011
     type: paint-barcode-vs-taxonomy
@@ -63,6 +63,264 @@ conflicts:
   - entity: games-workshop/99700199045
     type: category-disagreement
     detail: 'retailer: ret-goblingaming=game-accessory; ret-tistaminis=terrain -- a tie, left to the code and name rungs'
+  - entity: green-stuff-world/green-stuff-world-auxiliary-acrylic-thinner-240-ml
+    type: paint-barcode-vs-taxonomy
+    detail: the paint catalog publishes this barcode, but ret-tistaminis tags~Green Stuff World Supplies,Green Stuff World Other says hobby-auxiliary
+  - entity: green-stuff-world/green-stuff-world-auxiliary-acrylic-thinner-240-ml
+    type: role-category-mismatch
+    detail: hobby-auxiliary with role medium (paint-archive)
+  - entity: green-stuff-world/green-stuff-world-auxiliary-acrylic-thinner-60ml
+    type: paint-barcode-vs-taxonomy
+    detail: the paint catalog publishes this barcode, but ret-tistaminis tags~Green Stuff World Supplies,Green Stuff World Other says hobby-auxiliary
+  - entity: green-stuff-world/green-stuff-world-auxiliary-acrylic-thinner-60ml
+    type: role-category-mismatch
+    detail: hobby-auxiliary with role medium (paint-archive)
+  - entity: green-stuff-world/green-stuff-world-auxiliary-airbrush-cleaner-240ml
+    type: paint-barcode-vs-taxonomy
+    detail: the paint catalog publishes this barcode, but ret-tistaminis tags~Green Stuff World Supplies,Green Stuff World Other says hobby-auxiliary
+  - entity: green-stuff-world/green-stuff-world-auxiliary-airbrush-cleaner-240ml
+    type: role-category-mismatch
+    detail: hobby-auxiliary with role cleaner (paint-archive)
+  - entity: green-stuff-world/green-stuff-world-auxiliary-airbrush-cleaner-60ml
+    type: paint-barcode-vs-taxonomy
+    detail: the paint catalog publishes this barcode, but ret-tistaminis tags~Green Stuff World Supplies,Green Stuff World Other says hobby-auxiliary
+  - entity: green-stuff-world/green-stuff-world-auxiliary-airbrush-cleaner-60ml
+    type: role-category-mismatch
+    detail: hobby-auxiliary with role cleaner (paint-archive)
+  - entity: green-stuff-world/green-stuff-world-auxiliary-airbrush-retarder-60ml
+    type: paint-barcode-vs-taxonomy
+    detail: the paint catalog publishes this barcode, but ret-tistaminis tags~Green Stuff World Supplies,Green Stuff World Other says hobby-auxiliary
+  - entity: green-stuff-world/green-stuff-world-auxiliary-airbrush-retarder-60ml
+    type: role-category-mismatch
+    detail: hobby-auxiliary with role medium (paint-archive)
+  - entity: green-stuff-world/green-stuff-world-auxiliary-bile-effect
+    type: paint-barcode-vs-taxonomy
+    detail: the paint catalog publishes this barcode, but ret-tistaminis tags~Green Stuff World Supplies,Green Stuff World Other says hobby-auxiliary
+  - entity: green-stuff-world/green-stuff-world-auxiliary-bile-effect
+    type: role-category-mismatch
+    detail: hobby-auxiliary with role colour (paint-archive)
+  - entity: green-stuff-world/green-stuff-world-auxiliary-brush-retarder-17ml
+    type: paint-barcode-vs-taxonomy
+    detail: the paint catalog publishes this barcode, but ret-tistaminis tags~Green Stuff World Supplies,Green Stuff World Other says hobby-auxiliary
+  - entity: green-stuff-world/green-stuff-world-auxiliary-brush-retarder-17ml
+    type: role-category-mismatch
+    detail: hobby-auxiliary with role medium (paint-archive)
+  - entity: green-stuff-world/green-stuff-world-auxiliary-brush-soap-cleaner-and-preserver
+    type: role-category-mismatch
+    detail: hobby-auxiliary with role cleaner (lexicon)
+  - entity: green-stuff-world/green-stuff-world-auxiliary-chipping-medium-weathering-and-scratches
+    type: paint-barcode-vs-taxonomy
+    detail: the paint catalog publishes this barcode, but ret-tistaminis tags~Green Stuff World Supplies,Green Stuff World Other says hobby-auxiliary
+  - entity: green-stuff-world/green-stuff-world-auxiliary-chipping-medium-weathering-and-scratches
+    type: role-category-mismatch
+    detail: hobby-auxiliary with role medium (paint-archive)
+  - entity: green-stuff-world/green-stuff-world-auxiliary-coagulated-blood
+    type: paint-barcode-vs-taxonomy
+    detail: the paint catalog publishes this barcode, but ret-tistaminis tags~Green Stuff World Supplies,Green Stuff World Other says hobby-auxiliary
+  - entity: green-stuff-world/green-stuff-world-auxiliary-coagulated-blood
+    type: role-category-mismatch
+    detail: hobby-auxiliary with role colour (paint-archive)
+  - entity: green-stuff-world/green-stuff-world-auxiliary-conductive-paint
+    type: paint-barcode-vs-taxonomy
+    detail: the paint catalog publishes this barcode, but ret-tistaminis tags~Green Stuff World Supplies,Green Stuff World Other says hobby-auxiliary
+  - entity: green-stuff-world/green-stuff-world-auxiliary-conductive-paint
+    type: role-category-mismatch
+    detail: hobby-auxiliary with role colour (paint-archive)
+  - entity: green-stuff-world/green-stuff-world-auxiliary-crackle-paint-badlands-60ml
+    type: paint-barcode-vs-taxonomy
+    detail: the paint catalog publishes this barcode, but ret-tistaminis tags~Green Stuff World Supplies,Green Stuff World Other says hobby-auxiliary
+  - entity: green-stuff-world/green-stuff-world-auxiliary-crackle-paint-badlands-60ml
+    type: role-category-mismatch
+    detail: hobby-auxiliary with role texture (paint-archive)
+  - entity: green-stuff-world/green-stuff-world-auxiliary-crackle-paint-martian-earth-60ml
+    type: paint-barcode-vs-taxonomy
+    detail: the paint catalog publishes this barcode, but ret-tistaminis tags~Green Stuff World Supplies,Green Stuff World Other says hobby-auxiliary
+  - entity: green-stuff-world/green-stuff-world-auxiliary-crackle-paint-martian-earth-60ml
+    type: role-category-mismatch
+    detail: hobby-auxiliary with role texture (paint-archive)
+  - entity: green-stuff-world/green-stuff-world-auxiliary-crackle-paint-mojave-mudcrack-60ml
+    type: paint-barcode-vs-taxonomy
+    detail: the paint catalog publishes this barcode, but ret-tistaminis tags~Green Stuff World Supplies,Green Stuff World Other says hobby-auxiliary
+  - entity: green-stuff-world/green-stuff-world-auxiliary-crackle-paint-mojave-mudcrack-60ml
+    type: role-category-mismatch
+    detail: hobby-auxiliary with role texture (paint-archive)
+  - entity: green-stuff-world/green-stuff-world-auxiliary-decal-fixer
+    type: paint-barcode-vs-taxonomy
+    detail: the paint catalog publishes this barcode, but ret-tistaminis tags~Green Stuff World Supplies,Green Stuff World Other says hobby-auxiliary
+  - entity: green-stuff-world/green-stuff-world-auxiliary-decal-fixer
+    type: role-category-mismatch
+    detail: hobby-auxiliary with role medium (paint-archive)
+  - entity: green-stuff-world/green-stuff-world-auxiliary-decal-softener
+    type: paint-barcode-vs-taxonomy
+    detail: the paint catalog publishes this barcode, but ret-tistaminis tags~Green Stuff World Supplies,Green Stuff World Other says hobby-auxiliary
+  - entity: green-stuff-world/green-stuff-world-auxiliary-decal-softener
+    type: role-category-mismatch
+    detail: hobby-auxiliary with role medium (paint-archive)
+  - entity: green-stuff-world/green-stuff-world-auxiliary-dye-for-resins-black
+    type: paint-barcode-vs-taxonomy
+    detail: the paint catalog publishes this barcode, but ret-tistaminis tags~Green Stuff World Supplies,Green Stuff World Other says hobby-auxiliary
+  - entity: green-stuff-world/green-stuff-world-auxiliary-dye-for-resins-black
+    type: role-category-mismatch
+    detail: hobby-auxiliary with role pigment (paint-archive)
+  - entity: green-stuff-world/green-stuff-world-auxiliary-dye-for-resins-blue
+    type: paint-barcode-vs-taxonomy
+    detail: the paint catalog publishes this barcode, but ret-tistaminis tags~Green Stuff World Supplies,Green Stuff World Other says hobby-auxiliary
+  - entity: green-stuff-world/green-stuff-world-auxiliary-dye-for-resins-blue
+    type: role-category-mismatch
+    detail: hobby-auxiliary with role pigment (paint-archive)
+  - entity: green-stuff-world/green-stuff-world-auxiliary-dye-for-resins-green
+    type: paint-barcode-vs-taxonomy
+    detail: the paint catalog publishes this barcode, but ret-tistaminis tags~Green Stuff World Supplies,Green Stuff World Other says hobby-auxiliary
+  - entity: green-stuff-world/green-stuff-world-auxiliary-dye-for-resins-green
+    type: role-category-mismatch
+    detail: hobby-auxiliary with role pigment (paint-archive)
+  - entity: green-stuff-world/green-stuff-world-auxiliary-dye-for-resins-magenta
+    type: paint-barcode-vs-taxonomy
+    detail: the paint catalog publishes this barcode, but ret-tistaminis tags~Green Stuff World Supplies,Green Stuff World Other says hobby-auxiliary
+  - entity: green-stuff-world/green-stuff-world-auxiliary-dye-for-resins-magenta
+    type: role-category-mismatch
+    detail: hobby-auxiliary with role pigment (paint-archive)
+  - entity: green-stuff-world/green-stuff-world-auxiliary-dye-for-resins-red
+    type: paint-barcode-vs-taxonomy
+    detail: the paint catalog publishes this barcode, but ret-tistaminis tags~Green Stuff World Supplies,Green Stuff World Other says hobby-auxiliary
+  - entity: green-stuff-world/green-stuff-world-auxiliary-dye-for-resins-red
+    type: role-category-mismatch
+    detail: hobby-auxiliary with role pigment (paint-archive)
+  - entity: green-stuff-world/green-stuff-world-auxiliary-dye-for-resins-yellow
+    type: paint-barcode-vs-taxonomy
+    detail: the paint catalog publishes this barcode, but ret-tistaminis tags~Green Stuff World Supplies,Green Stuff World Other says hobby-auxiliary
+  - entity: green-stuff-world/green-stuff-world-auxiliary-dye-for-resins-yellow
+    type: role-category-mismatch
+    detail: hobby-auxiliary with role pigment (paint-archive)
+  - entity: green-stuff-world/green-stuff-world-auxiliary-gloss-surface-primer-60ml-black
+    type: paint-barcode-vs-taxonomy
+    detail: the paint catalog publishes this barcode, but ret-tistaminis tags~Green Stuff World Supplies,Green Stuff World Other says hobby-auxiliary
+  - entity: green-stuff-world/green-stuff-world-auxiliary-gloss-surface-primer-60ml-black
+    type: role-category-mismatch
+    detail: hobby-auxiliary with role primer (paint-archive)
+  - entity: green-stuff-world/green-stuff-world-auxiliary-holographic-paint
+    type: paint-barcode-vs-taxonomy
+    detail: the paint catalog publishes this barcode, but ret-tistaminis tags~Green Stuff World Supplies,Green Stuff World Other says hobby-auxiliary
+  - entity: green-stuff-world/green-stuff-world-auxiliary-holographic-paint
+    type: role-category-mismatch
+    detail: hobby-auxiliary with role colour (paint-archive)
+  - entity: green-stuff-world/green-stuff-world-auxiliary-liquid-frost
+    type: paint-barcode-vs-taxonomy
+    detail: the paint catalog publishes this barcode, but ret-tistaminis tags~Green Stuff World Supplies,Green Stuff World Other says hobby-auxiliary
+  - entity: green-stuff-world/green-stuff-world-auxiliary-liquid-frost
+    type: role-category-mismatch
+    detail: hobby-auxiliary with role colour (paint-archive)
+  - entity: green-stuff-world/green-stuff-world-auxiliary-liquid-mask
+    type: paint-barcode-vs-taxonomy
+    detail: the paint catalog publishes this barcode, but ret-tistaminis tags~Green Stuff World Supplies,Green Stuff World Other says hobby-auxiliary
+  - entity: green-stuff-world/green-stuff-world-auxiliary-liquid-mask
+    type: role-category-mismatch
+    detail: hobby-auxiliary with role medium (paint-archive)
+  - entity: green-stuff-world/green-stuff-world-auxiliary-master-medium
+    type: paint-barcode-vs-taxonomy
+    detail: the paint catalog publishes this barcode, but ret-tistaminis tags~Green Stuff World Supplies,Green Stuff World Other says hobby-auxiliary
+  - entity: green-stuff-world/green-stuff-world-auxiliary-master-medium
+    type: role-category-mismatch
+    detail: hobby-auxiliary with role medium (paint-archive)
+  - entity: green-stuff-world/green-stuff-world-auxiliary-master-medium-60ml
+    type: paint-barcode-vs-taxonomy
+    detail: the paint catalog publishes this barcode, but ret-tistaminis tags~Green Stuff World Supplies,Green Stuff World Other says hobby-auxiliary
+  - entity: green-stuff-world/green-stuff-world-auxiliary-master-medium-60ml
+    type: role-category-mismatch
+    detail: hobby-auxiliary with role medium (paint-archive)
+  - entity: green-stuff-world/green-stuff-world-auxiliary-matt-surface-primer-60ml-black
+    type: paint-barcode-vs-taxonomy
+    detail: the paint catalog publishes this barcode, but ret-tistaminis tags~Green Stuff World Supplies,Green Stuff World Other says hobby-auxiliary
+  - entity: green-stuff-world/green-stuff-world-auxiliary-matt-surface-primer-60ml-black
+    type: role-category-mismatch
+    detail: hobby-auxiliary with role primer (paint-archive)
+  - entity: green-stuff-world/green-stuff-world-auxiliary-matt-surface-primer-60ml-green
+    type: role-category-mismatch
+    detail: hobby-auxiliary with role primer (lexicon)
+  - entity: green-stuff-world/green-stuff-world-auxiliary-matt-surface-primer-60ml-grey
+    type: paint-barcode-vs-taxonomy
+    detail: the paint catalog publishes this barcode, but ret-tistaminis tags~Green Stuff World Supplies,Green Stuff World Other says hobby-auxiliary
+  - entity: green-stuff-world/green-stuff-world-auxiliary-matt-surface-primer-60ml-grey
+    type: role-category-mismatch
+    detail: hobby-auxiliary with role primer (paint-archive)
+  - entity: green-stuff-world/green-stuff-world-auxiliary-matt-surface-primer-60ml-red
+    type: paint-barcode-vs-taxonomy
+    detail: the paint catalog publishes this barcode, but ret-tistaminis tags~Green Stuff World Supplies,Green Stuff World Other says hobby-auxiliary
+  - entity: green-stuff-world/green-stuff-world-auxiliary-matt-surface-primer-60ml-red
+    type: role-category-mismatch
+    detail: hobby-auxiliary with role primer (paint-archive)
+  - entity: green-stuff-world/green-stuff-world-auxiliary-matt-surface-primer-60ml-white
+    type: paint-barcode-vs-taxonomy
+    detail: the paint catalog publishes this barcode, but ret-tistaminis tags~Green Stuff World Supplies,Green Stuff World Other says hobby-auxiliary
+  - entity: green-stuff-world/green-stuff-world-auxiliary-matt-surface-primer-60ml-white
+    type: role-category-mismatch
+    detail: hobby-auxiliary with role primer (paint-archive)
+  - entity: green-stuff-world/green-stuff-world-auxiliary-mud-effect
+    type: paint-barcode-vs-taxonomy
+    detail: the paint catalog publishes this barcode, but ret-tistaminis tags~Green Stuff World Supplies,Green Stuff World Other says hobby-auxiliary
+  - entity: green-stuff-world/green-stuff-world-auxiliary-mud-effect
+    type: role-category-mismatch
+    detail: hobby-auxiliary with role medium (paint-archive)
+  - entity: green-stuff-world/green-stuff-world-auxiliary-ork-blood
+    type: paint-barcode-vs-taxonomy
+    detail: the paint catalog publishes this barcode, but ret-tistaminis tags~Green Stuff World Supplies,Green Stuff World Other says hobby-auxiliary
+  - entity: green-stuff-world/green-stuff-world-auxiliary-ork-blood
+    type: role-category-mismatch
+    detail: hobby-auxiliary with role colour (paint-archive)
+  - entity: green-stuff-world/green-stuff-world-auxiliary-oxidizer-17ml
+    type: paint-barcode-vs-taxonomy
+    detail: the paint catalog publishes this barcode, but ret-tistaminis tags~Green Stuff World Supplies,Green Stuff World Other says hobby-auxiliary
+  - entity: green-stuff-world/green-stuff-world-auxiliary-oxidizer-17ml
+    type: role-category-mismatch
+    detail: hobby-auxiliary with role medium (paint-archive)
+  - entity: green-stuff-world/green-stuff-world-auxiliary-paint-remover-240-ml
+    type: paint-barcode-vs-taxonomy
+    detail: the paint catalog publishes this barcode, but ret-tistaminis tags~Green Stuff World Supplies,Green Stuff World Other says hobby-auxiliary
+  - entity: green-stuff-world/green-stuff-world-auxiliary-paint-remover-240-ml
+    type: role-category-mismatch
+    detail: hobby-auxiliary with role cleaner (paint-archive)
+  - entity: green-stuff-world/green-stuff-world-auxiliary-pigment-fixer
+    type: paint-barcode-vs-taxonomy
+    detail: the paint catalog publishes this barcode, but ret-tistaminis tags~Green Stuff World Supplies,Green Stuff World Other says hobby-auxiliary
+  - entity: green-stuff-world/green-stuff-world-auxiliary-pigment-fixer
+    type: role-category-mismatch
+    detail: hobby-auxiliary with role medium (paint-archive)
+  - entity: green-stuff-world/green-stuff-world-auxiliary-spider-serum
+    type: paint-barcode-vs-taxonomy
+    detail: the paint catalog publishes this barcode, but ret-tistaminis tags~Green Stuff World Supplies,Green Stuff World Other says hobby-auxiliary
+  - entity: green-stuff-world/green-stuff-world-auxiliary-spider-serum
+    type: role-category-mismatch
+    detail: hobby-auxiliary with role texture (paint-archive)
+  - entity: green-stuff-world/green-stuff-world-auxiliary-spider-serum-cleaner
+    type: paint-barcode-vs-taxonomy
+    detail: the paint catalog publishes this barcode, but ret-tistaminis tags~Green Stuff World Supplies,Green Stuff World Other says hobby-auxiliary
+  - entity: green-stuff-world/green-stuff-world-auxiliary-spider-serum-cleaner
+    type: role-category-mismatch
+    detail: hobby-auxiliary with role cleaner (paint-archive)
+  - entity: green-stuff-world/green-stuff-world-auxiliary-splash-gel-water-effect
+    type: paint-barcode-vs-taxonomy
+    detail: the paint catalog publishes this barcode, but ret-tistaminis tags~Green Stuff World Supplies,Green Stuff World Other says hobby-auxiliary
+  - entity: green-stuff-world/green-stuff-world-auxiliary-splash-gel-water-effect
+    type: role-category-mismatch
+    detail: hobby-auxiliary with role texture (paint-archive)
+  - entity: green-stuff-world/green-stuff-world-auxiliary-true-blood
+    type: paint-barcode-vs-taxonomy
+    detail: the paint catalog publishes this barcode, but ret-tistaminis tags~Green Stuff World Supplies,Green Stuff World Other says hobby-auxiliary
+  - entity: green-stuff-world/green-stuff-world-auxiliary-true-blood
+    type: role-category-mismatch
+    detail: hobby-auxiliary with role colour (paint-archive)
+  - entity: green-stuff-world/green-stuff-world-auxiliary-uv-resin-30ml-water-effect
+    type: paint-barcode-vs-taxonomy
+    detail: the paint catalog publishes this barcode, but ret-tistaminis tags~Green Stuff World Supplies,Green Stuff World Other says hobby-auxiliary
+  - entity: green-stuff-world/green-stuff-world-auxiliary-uv-resin-30ml-water-effect
+    type: role-category-mismatch
+    detail: hobby-auxiliary with role texture (paint-archive)
+  - entity: green-stuff-world/green-stuff-world-auxiliary-vomit-effect
+    type: paint-barcode-vs-taxonomy
+    detail: the paint catalog publishes this barcode, but ret-tistaminis tags~Green Stuff World Supplies,Green Stuff World Other says hobby-auxiliary
+  - entity: green-stuff-world/green-stuff-world-auxiliary-vomit-effect
+    type: role-category-mismatch
+    detail: hobby-auxiliary with role colour (paint-archive)
   - entity: mantic-games/KSWO105
     type: category-disagreement
     detail: 'manufacturer: mfr-manticgames=board-game; mfr-manticgames=game-accessory -- a tie, left to the code and name rungs'
@@ -133,28 +391,36 @@ unmapped:
     - value: vendor=Guild Ball
       wouldDecide: 1
   mfr-warlord-store:
+    - value: tags=eu
+      wouldDecide: 14
+    - value: tags=us
+      wouldDecide: 14
     - value: tags=over-10
       wouldDecide: 12
-    - value: tags=eu
-      wouldDecide: 11
-    - value: tags=us
-      wouldDecide: 11
     - value: vendor=Warlord Games - web exclusive
-      wouldDecide: 9
+      wouldDecide: 12
     - value: productType=No Discount Codes
-      wouldDecide: 8
+      wouldDecide: 11
     - value: tags=1226
-      wouldDecide: 8
+      wouldDecide: 11
     - value: tags=1226-week-4
       wouldDecide: 8
     - value: tags=mystery-box
       wouldDecide: 8
     - value: tags=preorder
       wouldDecide: 8
+    - value: tags=bolt-action
+      wouldDecide: 4
     - value: tags=sale-birthday19
       wouldDecide: 4
     - value: tags=sale-xmas26
       wouldDecide: 4
+    - value: tags=advent2026
+      wouldDecide: 3
+    - value: tags=under-10
+      wouldDecide: 3
+    - value: tags=warlord-resin
+      wouldDecide: 3
     - value: vendor=Warlord Games
       wouldDecide: 3
     - value: productType=Bundle
@@ -165,7 +431,7 @@ unmapped:
       wouldDecide: 2
     - value: tags=black-powder
       wouldDecide: 2
-    - value: tags=bolt-action
+    - value: tags=hail-caesar
       wouldDecide: 2
     - value: tags=perfect-present
       wouldDecide: 2
@@ -182,8 +448,6 @@ unmapped:
     - value: tags=blood-red-skies
       wouldDecide: 1
     - value: tags=gaming-equipment
-      wouldDecide: 1
-    - value: tags=hail-caesar
       wouldDecide: 1
     - value: tags=konflikt-47
       wouldDecide: 1
@@ -203,10 +467,20 @@ unmapped:
     - value: vendor=Wyrd Miniatures - Online Store
       wouldDecide: 1
   ret-radaddel:
+    - value: tags=Gaahleri
+      wouldDecide: 199
+    - value: vendor=Gaahleri
+      wouldDecide: 199
+    - value: tags=Airbrush Zubehör & Ersatzteile
+      wouldDecide: 169
     - value: tags=Archon Studio
       wouldDecide: 61
     - value: vendor=Archon Studio
       wouldDecide: 61
+    - value: tags=Corvus Belli
+      wouldDecide: 42
+    - value: vendor=Corvus Belli
+      wouldDecide: 42
     - value: tags=Dungeons & Lasers Terrain
       wouldDecide: 27
     - value: tags=Fantasy Spiele
@@ -217,7 +491,17 @@ unmapped:
       wouldDecide: 24
     - value: vendor=Micro Art Studio
       wouldDecide: 24
+    - value: tags=Gaahleri Colors
+      wouldDecide: 23
+    - value: tags=Yu Jing
+      wouldDecide: 11
+    - value: tags=Airbrush Kompressor
+      wouldDecide: 7
     - value: tags=Fantasy Gelände
+      wouldDecide: 7
+    - value: tags=NA2
+      wouldDecide: 7
+    - value: tags=Nomads
       wouldDecide: 7
     - value: tags=Trench Crusade
       wouldDecide: 7
@@ -227,63 +511,45 @@ unmapped:
       wouldDecide: 6
     - value: vendor=Osprey Publishing
       wouldDecide: 6
+    - value: tags=Combined Army
+      wouldDecide: 5
     - value: tags=SciFi Gelände
       wouldDecide: 5
+    - value: tags=Ariadna
+      wouldDecide: 4
     - value: tags=Christmas Sale
       wouldDecide: 4
+    - value: tags=Games Workshop
+      wouldDecide: 4
+    - value: tags=PanOceania
+      wouldDecide: 4
+    - value: vendor=Games Workshop
+      wouldDecide: 4
+    - value: tags=Neuheiten Miniaturen
+      wouldDecide: 3
+    - value: tags=Pre-Order
+      wouldDecide: 3
     - value: tags=Deuslair
       wouldDecide: 2
-    - value: tags=Neuheiten Miniaturen
+    - value: tags=HH Legiones Astartes
       wouldDecide: 2
+    - value: tags=O-12
+      wouldDecide: 2
+    - value: tags=ALEPH
+      wouldDecide: 1
     - value: tags=Dungeons & Lasers Miniaturen
       wouldDecide: 1
-    - value: tags=OAKP103
+    - value: tags=HH Grundboxen und Regelbücher
       wouldDecide: 1
-    - value: tags=OAKP202
+    - value: tags=Haqqislam
       wouldDecide: 1
-    - value: tags=OAKP203
+    - value: tags=JSA
       wouldDecide: 1
-    - value: tags=OAKP204
-      wouldDecide: 1
-    - value: tags=OAKP303
-      wouldDecide: 1
-    - value: tags=OAKP403
-      wouldDecide: 1
-    - value: tags=PCP002
-      wouldDecide: 1
-    - value: tags=PCP003
-      wouldDecide: 1
-    - value: tags=PCP004
-      wouldDecide: 1
-    - value: tags=PCP005
-      wouldDecide: 1
-    - value: tags=PCP006
-      wouldDecide: 1
-    - value: tags=PCP007
-      wouldDecide: 1
-    - value: tags=PCP008
-      wouldDecide: 1
-    - value: tags=PCP009
-      wouldDecide: 1
-    - value: tags=PCP010
-      wouldDecide: 1
-    - value: tags=PCP011
-      wouldDecide: 1
-    - value: tags=PCP012
-      wouldDecide: 1
-    - value: tags=PCP013
-      wouldDecide: 1
-    - value: tags=PCP014
-      wouldDecide: 1
-    - value: tags=PCP015
-      wouldDecide: 1
-    - value: tags=PCP016
-      wouldDecide: 1
-    - value: tags=PCP017
-      wouldDecide: 1
-    - value: tags=PCP018
+    - value: tags=Neuheiten Games Workshop
       wouldDecide: 1
   ret-sceneryworkshop:
+    - value: vendor=Gaahleri
+      wouldDecide: 25
     - value: vendor=Juweela
       wouldDecide: 19
     - value: vendor=Raphael
@@ -305,6 +571,8 @@ unmapped:
       wouldDecide: 52
     - value: tags=Imperium Immortalis
       wouldDecide: 30
+    - value: vendor=Huge Miniatures
+      wouldDecide: 26
     - value: vendor=Pulp Figures
       wouldDecide: 26
     - value: tags=Pulp Figures
@@ -313,6 +581,16 @@ unmapped:
       wouldDecide: 24
     - value: tags=Imperium Desertum
       wouldDecide: 22
+    - value: productType=Toys & Hobbies:Models & Kits:Tools, Supplies & Engines:Paints
+      wouldDecide: 21
+    - value: tags=GSW Inks
+      wouldDecide: 21
+    - value: tags=Green Stuff World
+      wouldDecide: 21
+    - value: vendor=Green Stuff World
+      wouldDecide: 21
+    - value: tags=Basing Materials
+      wouldDecide: 16
     - value: tags=Human Kingdoms
       wouldDecide: 16
     - value: tags=Orcs
@@ -321,7 +599,13 @@ unmapped:
       wouldDecide: 11
     - value: tags=Forest Goblins
       wouldDecide: 10
+    - value: tags=Huge Miniatures
+      wouldDecide: 10
+    - value: tags=Not Sorted
+      wouldDecide: 10
     - value: tags=Araves
+      wouldDecide: 9
+    - value: vendor=Dirty Down
       wouldDecide: 9
     - value: vendor=Wargames Atlantic
       wouldDecide: 9
@@ -331,6 +615,8 @@ unmapped:
       wouldDecide: 8
     - value: tags=BGG
       wouldDecide: 5
+    - value: tags=Dirty Down
+      wouldDecide: 5
     - value: tags=Dracantropii
       wouldDecide: 5
     - value: tags=Wargames Atlantic
@@ -339,25 +625,15 @@ unmapped:
       wouldDecide: 5
     - value: tags=Fallout
       wouldDecide: 4
+    - value: vendor=GW-OOP
+      wouldDecide: 4
+    - value: tags=Paint Brushes
+      wouldDecide: 3
+    - value: productType=Toys & Hobbies:Games:Miniatures, War Games:Warhammer:Warhammer 40K:40K Miniatures
+      wouldDecide: 2
+    - value: productType=Toys & Hobbies:Games:Miniatures, War Games:Warhammer:Warhammer Fantasy Battle:WFB Miniatures
+      wouldDecide: 2
     - value: tags=Barons War
       wouldDecide: 2
-    - value: tags=Amazon
-      wouldDecide: 1
-    - value: tags=Bases
-      wouldDecide: 1
-    - value: tags=Book
-      wouldDecide: 1
-    - value: tags=Fallout Factions
-      wouldDecide: 1
-    - value: tags=Horus Heresy
-      wouldDecide: 1
-    - value: tags=Not Sorted
-      wouldDecide: 1
-    - value: tags=Rules & Supplements
-      wouldDecide: 1
-    - value: tags=Wargames Illustrated
-      wouldDecide: 1
-    - value: tags=warhammer preorder
-      wouldDecide: 1
-    - value: vendor=GW-LOCAL
-      wouldDecide: 1
+    - value: tags=Special effects
+      wouldDecide: 2
