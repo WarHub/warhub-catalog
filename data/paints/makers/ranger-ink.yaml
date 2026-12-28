@@ -41,6 +41,7 @@ ranges:
   Simon Hurley create. Stellar Paste: {type: Technical, volumeMl: 59, container: jar}
   Simon Hurley create. Solar Spray: {type: Colorshift, volumeMl: 29, container: spray}
   Perfect Pearls: {type: Technical, role: pigment, volumeMl: 7, container: jar, finish: Metallic}
+  Enamel Accents: {type: Standard, container: bottle, finish: Gloss}
   ICE Resin Tint: {type: Dye, volumeMl: 15, container: bottle} # colours resin
   Ranger Mediums: {type: Technical, role: medium}
 names:
@@ -52,6 +53,7 @@ names:
 - {range: Distress Mediums, name: '^foundry wax', role: colour, finish: Metallic}
 - {range: Dina Wakley Media Mediums, name: 'gesso', role: primer, type: Primer}
 - {range: Dina Wakley Media Gloss Spray, name: '^clear$', role: varnish, type: Varnish, isClear: true}
+- {range: Simon Hurley create. Stellar Paste, name: '^crystal clear$', isClear: true}
 - {range: Ranger Mediums, name: 'paste', role: texture}
 harvest:
   isOnlySource: true
