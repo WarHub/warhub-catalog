@@ -19,7 +19,7 @@ public sealed class IntegrateTests : IDisposable
     private void LastNight()
     {
         repository.Git("checkout", "--quiet", "-b", "bot");
-        repository.Write(string.Format(null, Rows, "weekly"), SmallCatalog.Row("weekly:1", "Void Rules", "1001", null) + SmallCatalog.Row("weekly:2", "Dark Book", "1003", null));
+        repository.Write(string.Format(null, Rows, "weekly"), SmallCatalog.Head("weekly") + SmallCatalog.Row("1", "Void Rules", "1001", null) + SmallCatalog.Row("2", "Dark Book", "1003", null));
         repository.Write("state/source-health.yaml", string.Format(null, Health, "weekly", "2026-01-02"));
         repository.Commit("last night");
         repository.Git("checkout", "--quiet", "main");
@@ -36,7 +36,7 @@ public sealed class IntegrateTests : IDisposable
         Job("cut-off", "maker", "");
         repository.Delete("../artifacts/cut-off/state/source-health.yaml");
         Environment.SetEnvironmentVariable("READING", "cancelled");
-        Job("A", "shop", repository.Read(string.Format(null, Rows, "shop")) + SmallCatalog.Row("shop:4", "Light Book", "1004", null));
+        Job("A", "shop", repository.Read(string.Format(null, Rows, "shop")) + SmallCatalog.Row("4", "Light Book", "1004", null));
         var night = Integrate("bot");
 
         Assert.True(night.Code == 0, night.Body);
@@ -70,7 +70,7 @@ public sealed class IntegrateTests : IDisposable
     [Fact]
     public void A_later_stage_that_fails_does_not_cost_the_evidence()
     {
-        Job("A", "shop", SmallCatalog.Row("shop:4", "Light Book", "1004", null));
+        Job("A", "shop", SmallCatalog.Head("shop") + SmallCatalog.Row("4", "Light Book", "1004", null));
         repository.Write("catalog/matches.yaml", "{}\n");
         var before = repository.Read("catalog/products/iron.yaml");
         var night = Integrate("origin/bot");

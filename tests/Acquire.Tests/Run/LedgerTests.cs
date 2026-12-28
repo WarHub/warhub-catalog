@@ -42,7 +42,7 @@ public class LedgerTests
     {
         using var folder = new TestFolder();
         folder.Write("evidence/products/shop/side.jsonl/in the way", "");
-        Assert.ThrowsAny<SystemException>(() => Ledger.Save(folder.Data.Root, "shop", [], new([], Full: true) { SideFiles = new Map<string> { ["side.jsonl"] = "x" } }, new()));
+        Assert.ThrowsAny<SystemException>(() => Ledger.Save(folder.Data.Root, new("shop", Today, "s@2"), [], new([], Full: true) { SideFiles = new Map<string> { ["side.jsonl"] = "x" }, Cursor = new { page = 1 } }));
         Assert.NotNull(folder.Read("evidence/products/shop/observations.jsonl"));
         Assert.Null(folder.Read("evidence/products/shop/cursor.yaml"));
     }

@@ -17,7 +17,7 @@ public sealed class ProductsCommandTests : IDisposable
         foreach (var file in gone) repository.Write(file, "{}\n");
         repository.Change("catalog/overrides.yaml", "products: {}", "products: {iron/9: {name: Nobody}}");
         const string Rows = "evidence/products/weekly/observations.jsonl";
-        repository.Write(Rows, repository.Read(Rows) + SmallCatalog.Row("weekly:9", "Unknown", "9", null).Replace("\"iron\"", "null", StringComparison.Ordinal));
+        repository.Write(Rows, repository.Read(Rows) + SmallCatalog.Row("9", "Unknown", "9", null).Replace("\"iron\"", "null", StringComparison.Ordinal));
 
         var (code, said) = repository.Warhub("products");
         Assert.Equal(0, code); // also with a row that nobody can place

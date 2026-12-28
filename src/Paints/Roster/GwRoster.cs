@@ -48,7 +48,7 @@ public static class GwRoster
     public static RosterResult Run(RosterInputs inputs)
     {
         if (inputs.RowsOf(Trade).Count == 0)
-            throw new DataException(DataFolder.EvidenceFile(Trade, "observations.jsonl"), null, "there is no row, and without the trade files there is no roster");
+            throw new DataException(DataFolder.EvidencePath(Trade, DataFolder.Observations), null, "there is no row, and without the trade files there is no roster");
 
         var refused = new SortedSet<string>(StringComparer.Ordinal);
         var codes = Codes.Read(inputs, refused);

@@ -30,8 +30,8 @@ public sealed class AcquireTests : IDisposable
     public void A_group_is_read_from_a_recording_and_handed_on()
     {
         Assert.Equal(0, repository.Warhub("acquire --group R --replay @tape --record @asked --artifact @part").Code);
-        Assert.Contains("\"key\":\"net:tank\"", repository.Read(Rows), StringComparison.Ordinal);
-        Assert.Contains($"last_run_date: '{SmallCatalog.Day}'", repository.Read(Cursor), StringComparison.Ordinal);
+        Assert.StartsWith($$"""{"source":"net","lastRead":"{{SmallCatalog.Day}}",""", repository.Read(Rows), StringComparison.Ordinal);
+        Assert.Contains("\n{\"id\":\"tank\"", repository.Read(Rows), StringComparison.Ordinal);
         Assert.Equal(3, File.ReadLines(repository.Beside("asked/net/exchanges.jsonl")).Count());
         foreach (var file in (string[])[Rows, Cursor, Health]) Assert.Equal(repository.Read(file), File.ReadAllText(repository.Beside($"part/{file}")));
         Assert.False(Path.Exists(repository.Beside("part/catalog")));

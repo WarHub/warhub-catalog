@@ -56,8 +56,7 @@ public static partial class Json
     public static T ReadWord<T>(string word) where T : struct, Enum => JsonSerializer.SerializeToElement(word).Deserialize<T>(Strict);
 
     /// <summary>
-    /// The same JSON with the keys of every map in order, at every depth. So hints and cursors stand in their files; a
-    /// cursor is sorted when the notes of the runner are in it.
+    /// The same JSON with the keys of every map in order, at every depth. So hints and cursors stand in their files.
     /// </summary>
     public static JsonNode? Sorted(JsonNode? value) => value switch
     {
@@ -72,5 +71,6 @@ public static partial class Json
         foreach (var property in type.Properties.Where(property => !property.IsRequired && property.AssociatedParameter is null or { HasDefaultValue: true }))
             if (property.PropertyType != typeof(string) && property.PropertyType.IsAssignableTo(typeof(IEnumerable)))
                 property.ShouldSerialize = (_, value) => value is IEnumerable list && list.GetEnumerator().MoveNext();
+            else if (property.PropertyType == typeof(Hints)) property.ShouldSerialize = (_, value) => value is Hints hints && hints.Names.Any();
     }
 }

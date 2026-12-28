@@ -1,3 +1,4 @@
+using System.Buffers;
 using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
@@ -6,110 +7,147 @@ namespace WarHub.Catalog.Core;
 
 /// <summary>
 /// Lays JSON out as YAML: one entry a line, lists indented under their key, and quotes only where a reader would take a
-/// plain text for something else. The layout is the one Python's PyYAML gives, in which the files were first written.
+/// plain text for something else. The layout is the one Python's PyYAML gives, in which the files were first written; a
+/// dense file has short lists and maps on one line instead.
 /// </summary>
 internal static partial class YamlWriter
 {
     /// <summary>A longer key stands on a line of its own, behind a question mark.</summary>
     private const int LongestKey = 122;
+    /// <summary>What a dense file has on one line at the most, the key not counted.</summary>
+    private const int LongestLine = 120;
 
-    public static string Write(ReadOnlySpan<byte> json)
+    /// <summary>They end a plain text inside <c>[...]</c> and <c>{...}</c>.</summary>
+    private static readonly SearchValues<char> Dividers = SearchValues.Create(",[]{}");
+
+    /// <param name="dense">A list or map that holds no other, and is short enough, stands on one line.</param>
+    public static string Write(ReadOnlySpan<byte> json, bool dense = false)
     {
         var text = new StringBuilder();
         var reader = new Utf8JsonReader(json);
         reader.Read();
-        Value(ref reader, text, indent: 0, compact: false);
+        new Layout(text, dense).Value(ref reader, indent: 0, compact: false);
         if (text.Length > 2 && text[^2] == '\n') text.Append("...\n"); // the empty lines before it belong to the last text
         return text.ToString(1, text.Length - 1); // without the space or line break that would divide it from a key
     }
 
-    /// <summary>
-    /// Writes what follows a key or a dash. The entries of a map or list are indented by <paramref name="indent"/>; when
-    /// <paramref name="compact"/>, behind a dash, the first of them stands on the same line.
-    /// </summary>
-    private static void Value(ref Utf8JsonReader json, StringBuilder text, int indent, bool compact)
+    private readonly record struct Layout(StringBuilder Text, bool IsDense)
     {
-        switch (json.TokenType)
+        /// <summary>
+        /// Writes what follows a key or a dash. The entries of a map or list are indented by <paramref name="indent"/>; when
+        /// <paramref name="compact"/>, behind a dash, the first of them stands on the same line.
+        /// </summary>
+        public void Value(ref Utf8JsonReader json, int indent, bool compact)
         {
-            case JsonTokenType.StartObject: Map(ref json, text, indent, compact); break;
-            case JsonTokenType.StartArray: List(ref json, text, indent, compact); break;
-            case JsonTokenType.String: Text(json.GetString()!, text, indent); break;
-            default: text.Append(' ').Append(Encoding.UTF8.GetString(json.ValueSpan)).Append('\n'); break;
-        }
-    }
-
-    private static void Map(ref Utf8JsonReader json, StringBuilder text, int indent, bool compact)
-    {
-        var first = true;
-        while (json.Read() && json.TokenType != JsonTokenType.EndObject)
-        {
-            StartEntry(text, indent, first, compact);
-            first = false;
-            var key = json.GetString()!;
-            json.Read();
-            if (key.Length is > 0 and <= LongestKey && !key.Contains('\n', StringComparison.Ordinal))
+            if (IsDense && indent > 0 && OnOneLine(ref json) is { } line)
             {
-                text.Append(Scalar(key, isKey: true)).Append(':');
-                Value(ref json, text, indent + 2, compact: false);
-                continue;
+                Text.Append(' ').Append(line).Append('\n');
+                return;
             }
-            text.Append('?');
-            Text(key, text, indent + 2);
-            text.Append(' ', indent).Append(':');
-            Value(ref json, text, indent + 2, compact: true);
+            switch (json.TokenType)
+            {
+                case JsonTokenType.StartObject: Map(ref json, indent, compact); break;
+                case JsonTokenType.StartArray: List(ref json, indent, compact); break;
+                case JsonTokenType.String: Words(json.GetString()!, indent); break;
+                default: Text.Append(' ').Append(Encoding.UTF8.GetString(json.ValueSpan)).Append('\n'); break;
+            }
         }
-        if (first) text.Append(" {}\n");
+
+        private void Map(ref Utf8JsonReader json, int indent, bool compact)
+        {
+            var first = true;
+            while (json.Read() && json.TokenType != JsonTokenType.EndObject)
+            {
+                StartEntry(indent, first, compact);
+                first = false;
+                var key = json.GetString()!;
+                json.Read();
+                if (key.Length is > 0 and <= LongestKey && !key.Contains('\n', StringComparison.Ordinal))
+                {
+                    Text.Append(Scalar(key, isKey: true)).Append(':');
+                    Value(ref json, indent + 2, compact: false);
+                    continue;
+                }
+                Text.Append('?');
+                Words(key, indent + 2);
+                Text.Append(' ', indent).Append(':');
+                Value(ref json, indent + 2, compact: true);
+            }
+            if (first) Text.Append(" {}\n");
+        }
+
+        private void List(ref Utf8JsonReader json, int indent, bool compact)
+        {
+            var first = true;
+            while (json.Read() && json.TokenType != JsonTokenType.EndArray)
+            {
+                StartEntry(indent, first, compact);
+                first = false;
+                Text.Append('-');
+                Value(ref json, indent + 2, compact: true);
+            }
+            if (first) Text.Append(" []\n");
+        }
+
+        private void StartEntry(int indent, bool first, bool compact)
+        {
+            if (first && compact)
+            {
+                Text.Append(' ');
+                return;
+            }
+            if (first) Text.Append('\n');
+            Text.Append(' ', indent);
+        }
+
+        private void Words(string value, int indent)
+        {
+            if (!value.Contains('\n', StringComparison.Ordinal) || value[^1] == ' ' || value.Contains(" \n", StringComparison.Ordinal) || Unprintable().IsMatch(value))
+            {
+                Text.Append(' ').Append(Scalar(value)).Append('\n');
+                return;
+            }
+            Text.Append(" |");
+            if (value[0] is ' ' or '\n') Text.Append('2'); // the depth, which the first line does not show
+            if (value[^1] != '\n') Text.Append('-');
+            else if (value.Length == 1 || value[^2] == '\n') Text.Append('+');
+            Text.Append('\n');
+            foreach (var line in (value[^1] == '\n' ? value[..^1] : value).Split('\n'))
+            {
+                if (line.Length > 0) Text.Append(' ', indent).Append(line);
+                Text.Append('\n');
+            }
+        }
     }
 
-    private static void List(ref Utf8JsonReader json, StringBuilder text, int indent, bool compact)
+    /// <summary>A list or map with nothing in it but plain values, as <c>[a, b]</c> or <c>{a: b}</c>. Null, and nothing is read, when it is not that or too long.</summary>
+    private static string? OnOneLine(ref Utf8JsonReader json)
     {
-        var first = true;
-        while (json.Read() && json.TokenType != JsonTokenType.EndArray)
+        if (json.TokenType is not (JsonTokenType.StartObject or JsonTokenType.StartArray)) return null;
+        var ahead = json;
+        var isMap = json.TokenType == JsonTokenType.StartObject;
+        var line = new StringBuilder(isMap ? "{" : "[");
+        var isAfterKey = false;
+        while (ahead.Read() && ahead.TokenType is not (JsonTokenType.EndObject or JsonTokenType.EndArray))
         {
-            StartEntry(text, indent, first, compact);
-            first = false;
-            text.Append('-');
-            Value(ref json, text, indent + 2, compact: true);
+            if (ahead.TokenType is JsonTokenType.StartObject or JsonTokenType.StartArray) return null;
+            if (!isAfterKey && line.Length > 1) line.Append(", ");
+            isAfterKey = ahead.TokenType == JsonTokenType.PropertyName;
+            line.Append(ahead.TokenType is JsonTokenType.String or JsonTokenType.PropertyName ? Scalar(ahead.GetString()!, isKey: isAfterKey, isOnOneLine: true) : Encoding.UTF8.GetString(ahead.ValueSpan));
+            if (isAfterKey) line.Append(": ");
+            if (line.Length >= LongestLine) return null;
         }
-        if (first) text.Append(" []\n");
+        json = ahead;
+        return line.Append(isMap ? '}' : ']').ToString();
     }
 
-    private static void StartEntry(StringBuilder text, int indent, bool first, bool compact)
-    {
-        if (first && compact)
-        {
-            text.Append(' ');
-            return;
-        }
-        if (first) text.Append('\n');
-        text.Append(' ', indent);
-    }
-
-    private static void Text(string value, StringBuilder text, int indent)
-    {
-        if (!value.Contains('\n', StringComparison.Ordinal) || value[^1] == ' ' || value.Contains(" \n", StringComparison.Ordinal) || Unprintable().IsMatch(value))
-        {
-            text.Append(' ').Append(Scalar(value)).Append('\n');
-            return;
-        }
-        text.Append(" |");
-        if (value[0] is ' ' or '\n') text.Append('2'); // the depth, which the first line does not show
-        if (value[^1] != '\n') text.Append('-');
-        else if (value.Length == 1 || value[^2] == '\n') text.Append('+');
-        text.Append('\n');
-        foreach (var line in (value[^1] == '\n' ? value[..^1] : value).Split('\n'))
-        {
-            if (line.Length > 0) text.Append(' ', indent).Append(line);
-            text.Append('\n');
-        }
-    }
-
-    private static string Scalar(string value, bool isKey = false)
+    private static string Scalar(string value, bool isKey = false, bool isOnOneLine = false)
     {
         if (value.Contains('\n', StringComparison.Ordinal) || Unprintable().IsMatch(value)) return DoubleQuoted(value);
         // YamlDotNet does not find the end of a plain key with " *" in it.
         var isMisread = isKey && value.Contains(" *", StringComparison.Ordinal);
-        if (value.Length > 0 && !isMisread && !NotPlain().IsMatch(value) && !NotText().IsMatch(value)) return value;
+        var isDivider = isOnOneLine && value.AsSpan().ContainsAny(Dividers);
+        if (value.Length > 0 && !isMisread && !isDivider && !NotPlain().IsMatch(value) && !NotText().IsMatch(value)) return value;
         return $"'{value.Replace("'", "''", StringComparison.Ordinal)}'";
     }
 

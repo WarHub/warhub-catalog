@@ -123,7 +123,7 @@ public sealed class CheckTests : IDisposable
     public void A_barcode_under_the_wrong_code_makes_one_product_of_two()
     {
         // The maker has both, each with a barcode of its own, and the shop gives the first one that of the second.
-        repository.Write("evidence/products/maker/observations.jsonl", SmallCatalog.Row("maker:1", "Void Rules", "1001", SmallCatalog.BookBarcode) + SmallCatalog.Row("maker:2", "Dark Tome", "1006", SmallCatalog.OtherBarcode));
+        repository.Write("evidence/products/maker/observations.jsonl", SmallCatalog.Head("maker") + SmallCatalog.Row("1", "Void Rules", "1001", SmallCatalog.BookBarcode) + SmallCatalog.Row("2", "Dark Tome", "1006", SmallCatalog.OtherBarcode));
         repository.Change(Rows, SmallCatalog.BookBarcode, SmallCatalog.OtherBarcode);
         Assert.Contains("shop:1 has the code of iron/1001 and the barcode 9900000000035, which the maker gives to iron/1006, and iron/1006 has no record because of it. Write the key under rejectEans", Errors(), StringComparison.Ordinal);
         // As one product after another they are kept apart, and both have their record.
@@ -252,7 +252,7 @@ public sealed class CheckTests : IDisposable
     [Fact]
     public void A_release_that_changes_its_key_leaves_the_paint_to_the_other_bot()
     {
-        repository.Write("evidence/products/mfr-gw-trade/observations.jsonl", SmallCatalog.Row("mfr-gw-trade:1", "B: AMBER 12ML ROW X6", "99100000002", null, """{"sscCode":"21-02","volumeMl":12}""", "games-workshop"));
+        repository.Write("evidence/products/mfr-gw-trade/observations.jsonl", SmallCatalog.Head("mfr-gw-trade") + SmallCatalog.Row("1", "B: AMBER 12ML ROW X6", "99100000002", null, """{"sscCode":"21-02","volumeMl":12}""", "games-workshop"));
         Assert.Equal(0, repository.Warhub("products").Code);
         var report = Report();
         Assert.Contains("data/paints/brands/warhammer-colour.yaml: warhammer-colour/orange is release 'gw:21-01/base/12ml'", string.Join('\n', report.Notices), StringComparison.Ordinal);

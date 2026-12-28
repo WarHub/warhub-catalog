@@ -10,8 +10,8 @@ silence it.
 ## How to go about it
 
 1. Look at what the sources say. Search `data/evidence/products/*/observations.jsonl` for the code, the
-   barcode or the name. Each line is a row. Its `key`, such as `mfr-ttcombat:100-inner-sleeves`, is the name
-   that a decision calls it by. A product is called by its id, `<maker>/<code>`.
+   barcode or the name. Each line but the first is a row. A decision calls it by its key, the source and the
+   row's `id`: `mfr-ttcombat:100-inner-sleeves`. A product is called by its id, `<maker>/<code>`.
 2. Say in advance what the entry will change: which records, barcodes and remarks.
 3. Write the entry, and the evidence for it in a comment beside it. An entry without evidence is worth
    nothing to the next person.

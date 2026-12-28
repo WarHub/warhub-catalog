@@ -17,7 +17,7 @@ public static partial class Listings
         Matches matches, Taxonomy taxonomy, Review review)
     {
         DataException.ThrowIfAny([.. evidence.Keys.Where(id => !sources.ContainsKey(id))
-            .Select(id => new Problem($"data/{DataFolder.EvidenceFile(id, "observations.jsonl")}", null, $"there is no data/{DataFolder.SourceFile(id)}"))]);
+            .Select(id => new Problem($"data/{DataFolder.EvidencePath(id, DataFolder.Observations)}", null, $"there is no data/{DataFolder.SourceFile(id)}"))]);
         var listings = evidence.SelectMany(source => sources[source.Key].Catalog == Core.Catalog.Products
             ? OfShop(sources[source.Key], source.Value, taxonomy)
             : OfPaintShop(sources[source.Key], source.Value, matches, taxonomy, review)).ToList();

@@ -58,7 +58,7 @@ public static class Runner
         try
         {
             stored = data.Evidence(source.Id);
-            var notes = data.Cursor<RunNotes>(source.Id);
+            var lastFullCount = data.LastReading(source.Id)?.LastFullCount;
             using var site = SiteClient.For(settings.Connect(errand), time, source.BaseUrl ?? "", source.Politeness, limit, settings.Waits);
             var delay = source.Politeness.IgnoreRobots ? null : await site.ObeyRobots(stop);
             var sweep = await errand.Reader.Read(new(source, site, data, settings.Today) { Budget = errand.Budget, FromSnapshot = settings.FromSnapshot }, stop);
@@ -66,9 +66,9 @@ public static class Runner
             var rows = read.Where(row => !source.ExcludeKeys.Contains(row.Id, StringComparer.Ordinal)).ToList();
 
             // Nothing is written before this, so a bad reading can fail to refresh what we hold but never damage it.
-            if (Contract.Broken(source, rows, sweep.Full, notes.LastGoodCount) is { } fault) return Failed(ReadStatus.ContractViolation, fault);
+            if (Contract.Broken(source, rows, sweep.Full, lastFullCount) is { } fault) return Failed(ReadStatus.ContractViolation, fault);
             var folded = Ledger.Fold(source, errand.Reader.Extractor, settings.Today, stored, sweep with { Rows = rows });
-            Ledger.Save(data.Root, source.Id, folded.Rows, sweep, new() { LastRunDate = settings.Today, LastGoodCount = sweep.Full ? rows.Count : notes.LastGoodCount });
+            Ledger.Save(data.Root, new(source.Id, settings.Today, errand.Reader.Extractor, sweep.Full ? rows.Count : lastFullCount), folded.Rows, sweep);
 
             var counts = new SortedDictionary<string, double>(StringComparer.Ordinal)
             {
