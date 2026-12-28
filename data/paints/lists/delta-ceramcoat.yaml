@@ -1,0 +1,623 @@
+# The paints of Delta Ceramcoat. Delta sold them until Plaid Enterprises bought the brand; since then they are in Plaid's
+# shop. What only older lists have is not in the shop any more (2026-12-28), so it is discontinued. The older lists are the
+# item numbers of Plaid's safety data sheets (2017 to 2022), Delta's charts of 2007 and 2010, the colour page of its site in
+# 2007, which marks the colours that were withdrawn before, and its list of discontinued colours of October 2003, which has
+# names without numbers.
+#
+# Delta's chart prints 2506 and Plaid's shop 02506, which is the number here. A bottle of 8 oz has an 8 behind it (025068).
+# Plaid gave the flesh tones other names under the same numbers: Fleshtone (2019) is Rosy Beige now, AC Flesh (2085) Natural
+# Beige, Medium Flesh (2126) Tawny Medium, Dark Flesh (2127) Tawny, Santa's Flesh (2472) Tawny Light and Flesh Tan (2035)
+# Golden Vanilla. Laguna Blue (2418) was Avalon Blue on the page of 2007, as 2417 was. Six numbers of the safety data sheet
+# are slips: 2040 is 2042, 2550 is 2650, 2113 is 2133, 2164 is 2614, 2575 is 2075 and 2914 is 2606, as its names and the
+# charts say.
+#
+# Barcodes: Delta printed 017158, the number of the chart, a 2 for 2 oz and the check digit; on bottles with a number from
+# 2646 on there is 017158, the number with five digits and the check digit. Read on bottles in the pictures of Plaid's shop
+# and in three other shops. Colours that were withdrawn before the chart of 2007, metallics of the old numbers and other sizes
+# were not seen, so they have none.
+#
+# The colours: where Plaid's shop has a flat flower in the paint's colour, it is that one. The rest is read in the charts of
+# 2007 and 2010. The page of 2007 has a number for each colour too, but that is the mix of the four printing inks without a
+# conversion, and far from the printed charts, so it is not used.
+delta-ceramcoat:
+  source: delta-ceramcoat-lists
+  lists:
+    - title: Delta Ceramcoat in the shop of Plaid
+      url: https://plaidonline.com/brands/delta-ceramcoat
+      read: '2026-12-28'
+    - title: 'Safety data sheet, Delta Ceramcoat'
+      url: https://plaidonline.com/media/safety-data-sheets/Delta/DELTA_CERAMCOAT/DLT-CMC-PAINT_DUKE-SDS_ALPHA_12-03-21.pdf
+      read: '2026-12-28'
+    - title: 'Safety data sheet, Delta Ceramcoat Multi-Surface'
+      url: https://plaidonline.com/media/safety-data-sheets/Delta/DELTA_CERAMCOAT_MULTI_SURFACE/DLT-CMC-Multi-Surface_DUKE-SDS_BLACKLABEL_2-22-22.pdf
+      read: '2026-12-28'
+    - title: 'Safety data sheet, Delta Ceramcoat Chalk Paint'
+      url: https://plaidonline.com/media/safety-data-sheets/Delta/DELTA_CERAMCOAT_CHALK/DLT-CMC-Chalk-26-skus_DUKE-SDS_DECOR_6-7-21.pdf
+      read: '2026-12-28'
+    - title: 'Safety data sheet, Delta Ceramcoat Select Multi-Surface'
+      url: https://plaidonline.com/media/safety-data-sheets/Delta/DELTA_CERAMCOAT_SELECT_MULTI-SURFACE_SPECIALTY/DLT-SELECT-Mlt-Sfc-Specialty_DUKE-SDS_4000s_2-8-22.pdf
+      read: '2026-12-28'
+    - title: 'Safety data sheet, Delta Ceramcoat for Dollar Tree'
+      url: https://plaidonline.com/media/safety-data-sheets/Delta/DELTA_CERAMCOAT_DOLLAR_TREE/DELTA-CERAMCOAT-FOR-DOLLAR-TREE_DUKE_SDS_4-18-24.pdf
+      read: '2026-12-28'
+    - title: 'Ceramcoat Color Chart, March 2010'
+      url: https://web.archive.org/web/20110904114718id_/http://www.deltacreative.com:80/uploads/media/documents/Ceramcoat_Color_Chart_0411.pdf
+      read: '2026-12-28'
+    - title: 'Ceramcoat Color Chart, April 2007'
+      url: https://web.archive.org/web/20090319221619id_/http://deltacreative.com:80/uploads/media/documents/CMC_Color_Chart_0407.pdf
+      read: '2026-12-28'
+    - title: 'Ceramcoat Color Chart, a page of Delta''s site in 2007'
+      url: https://web.archive.org/web/20070516224049id_/http://www.deltacreative.com:80/Paint/Ceramcoat/CmcColorChart.asp
+      read: '2026-12-28'
+    - title: 'Color Comparison Chart, Delta Discontinued Colors, October 2003'
+      url: https://web.archive.org/web/20120813033659id_/http://deltacreative.com:80/uploads/media/documents/Color%20Comparison%20Chart-%20Delta%20Discontinued_1003.pdf
+      read: '2026-12-28'
+  ranges:
+    - set: Acrylic Paint
+      paints:
+        '02001': {name: Antique White, barcode: '0017158200121'}
+        '02002': {name: Antique Gold, barcode: '0017158200220', metallic: false}
+        '02005': {name: Pale Yellow, barcode: '0017158200527'}
+        '02009': {name: Seminole Green, barcode: '0017158200923'}
+        '02010': {name: Forest Green, barcode: '0017158201029'}
+        '02012': {name: Turquoise, barcode: '0017158201227'}
+        '02015': {name: Purple, barcode: '0017158201524'}
+        '02019': {name: Rosy Beige, barcode: '0017158201920'}
+        '02025': {name: Burnt Umber, barcode: '0017158202521'}
+        '02027': {name: Bright Yellow, barcode: '0017158202729'}
+        '02036': {name: Ivory, barcode: '0017158203627'}
+        '02037': {name: Blue Heaven, barcode: '0017158203726'}
+        '02041': {name: Bittersweet Orange, barcode: '0017158204129'}
+        '02042': {name: Pumpkin, barcode: '0017158204228'}
+        '02043': {name: Tangerine, barcode: '0017158204327'}
+        '02049': {name: Spice Brown, barcode: '0017158204921'}
+        '02053': {name: Dark Brown, barcode: '0017158205324'}
+        '02055': {name: Autumn Brown, barcode: '0017158205522'}
+        '02057': {name: Quaker Grey, barcode: '0017158205720'}
+        '02059': {name: Blue Jay, barcode: '0017158205928'}
+        '02064': {name: Sunbright Yellow, barcode: '0017158206420'}
+        '02067': {name: Leaf Green, barcode: '0017158206727'}
+        '02068': {name: Christmas Green, barcode: '0017158206826'}
+        '02070': {name: Wedgwood Green, barcode: '0017158207021'}
+        '02071': {name: Terra Cotta, barcode: '0017158207120'}
+        '02074': {name: Ocean Reef Blue, barcode: '0017158207427'}
+        '02083': {name: Fire Red, barcode: '0017158208325'}
+        '02084': {name: Lisa Pink, barcode: '0017158208424'}
+        '02085': {name: Natural Beige, barcode: '0017158208523'}
+        '02088': {name: Pretty Pink, barcode: '0017158208820'}
+        '02089': {name: Navy Blue, barcode: '0017158208929'}
+        '02090': {name: Hippo Grey, barcode: '0017158209025'}
+        '02091': {name: GP Purple, barcode: '0017158209124'}
+        '02107': {name: Tompte Red, barcode: '0017158210724'}
+        '02114': {name: Midnight Blue, barcode: '0017158211424'}
+        '02126': {name: Tawny Medium, barcode: '0017158212629'}
+        '02131': {name: Nightfall Blue, barcode: '0017158213121'}
+        '02401': {name: Light Ivory, barcode: '0017158240127'}
+        '02402': {name: Sandstone, barcode: '0017158240226'}
+        '02411': {name: Raw Sienna, barcode: '0017158241124'}
+        '02412': {name: Empire Gold, barcode: '0017158241223', metallic: false}
+        '02418': {name: Laguna Blue, barcode: '0017158241827'}
+        '02424': {name: Bambi Brown, barcode: '0017158242428'}
+        '02425': {name: Territorial Beige, barcode: '0017158242527'}
+        '02436': {name: Charcoal, barcode: '0017158243623'}
+        '02440': {name: Bridgeport Grey, barcode: '0017158244026'}
+        '02449': {name: Hydrangea Pink, barcode: '0017158244927'}
+        '02459': {name: Crocus Yellow, barcode: '0017158245924'}
+        '02471': {name: Hunter Green, barcode: '0017158247126'}
+        '02477': {name: Denim Blue, barcode: '0017158247720'}
+        '02481': {name: Fuchsia, barcode: '0017158248123'}
+        '02489': {name: Lime Green, barcode: '0017158248925'}
+        '02490': {name: Barn Red, barcode: '0017158249021'}
+        '02492': {name: Oyster White, barcode: '0017158249229'}
+        '02502': {name: Phthalo Blue, barcode: '0017158250225'}
+        '02503': {name: Bright Red, barcode: '0017158250324'}
+        '02504': {name: Yellow, barcode: '0017158250423'}
+        '02505': {name: White, barcode: '0017158250522'}
+        '02506': {name: Black, barcode: '0017158250621'}
+        '02507': {name: Opaque Red, barcode: '0017158250720'}
+        '02530': {name: Caribbean Blue, barcode: '0017158253028'}
+        '02535': {name: Dark Foliage Green, barcode: '0017158253523'}
+        '02536': {name: Medium Foliage Green, barcode: '0017158253622'}
+        '02537': {name: Light Foliage Green, barcode: '0017158253721'}
+        '02543': {name: Rain Grey, barcode: '0017158254322'}
+        '02586': {name: Lime Sorbet, barcode: '0017158258627'}
+        '02587': {name: Paradise, barcode: '0017158258726'}
+        '02589': {name: Mediterranean, barcode: '0017158258924'}
+        '02590': {name: Passion, barcode: '0017158259020'}
+        '02601': {name: Pearl Finish}
+        '02604': {name: Metallic 14K Gold}
+        '02650': {name: Tahiti Blue, barcode: '0017158026509'}
+        '02675': {name: Sea Foam, barcode: '0017158026752'}
+        '02699': {name: Black Pearl, barcode: '0017158026998'}
+        '02711': {name: Salmon, barcode: '0017158027117'}
+        '04081': {name: Waterfall, barcode: '0017158040819'}
+        '04082': {name: Jute, barcode: '0017158040826'}
+        '04870': {name: Calypso Coral, barcode: '0017158048709'}
+    - set: Acrylic Paint
+      status: discontinued
+      paints:
+        '02004': {name: Luscious Lemon, barcode: '0017158200428'}
+        '02006': {name: Avocado, barcode: '0017158200626'}
+        '02007': {name: Vibrant Green}
+        '02008': {name: Green Isle, barcode: '0017158200824'}
+        '02011': {name: Chrome Green Light}
+        '02013': {name: Blue Danube, barcode: '0017158201326'}
+        '02016': {name: Lavender Lace}
+        '02017': {name: 'Queen Anne''s Lace'}
+        '02018': {name: Indian Rose}
+        '02020': {name: Red Iron Oxide, barcode: '0017158202026'}
+        '02021': {name: Dark Chocolate, barcode: '0017158202125'}
+        '02022': {name: Light Chocolate, barcode: '0017158202224'}
+        '02023': {name: Brown Iron Oxide, barcode: '0017158202323'}
+        '02024': {name: Walnut, barcode: '0017158202422'}
+        '02026': {name: Orange}
+        '02029': {name: Caucasian Flesh}
+        '02030': {name: Burnt Sienna, barcode: '0017158203023'}
+        '02033': {name: Dresden Flesh}
+        '02035': {name: Golden Vanilla, barcode: '0017158203528'}
+        '02038': {name: Ultra Blue, barcode: '0017158203825'}
+        '02044': {name: Coral, barcode: '0017158204426'}
+        '02045': {name: Fiesta Pink}
+        '02046': {name: Adobe Red, barcode: '0017158204624'}
+        '02047': {name: Lavender, barcode: '0017158204723'}
+        '02048': {name: Grape}
+        '02050': {name: Mocha Brown, barcode: '0017158205027'}
+        '02051': {name: Copen Blue, barcode: '0017158205126'}
+        '02052': {name: Kelly Green, barcode: '0017158205225'}
+        '02054': {name: Golden Brown, barcode: '0017158205423'}
+        '02056': {name: Berry Red, barcode: '0017158205621'}
+        '02058': {name: Colonial Blue}
+        '02060': {name: Lilac, barcode: '0017158206024'}
+        '02061': {name: Pink Angel}
+        '02062': {name: Maple Sugar Tan, barcode: '0017158206222'}
+        '02063': {name: Spice Tan, barcode: '0017158206321'}
+        '02065': {name: Apple Green, barcode: '0017158206529'}
+        '02069': {name: Wedgwood Blue, barcode: '0017158206925'}
+        '02072': {name: Lima Green, barcode: '0017158207229'}
+        '02075': {name: Maroon, barcode: '0017158207526'}
+        '02076': {name: Crimson, barcode: '0017158207625'}
+        '02077': {name: Cardinal Red, barcode: '0017158207724'}
+        '02078': {name: Straw, barcode: '0017158207823'}
+        '02082': {name: Fleshtone Base}
+        '02086': {name: Toffee Brown, barcode: '0017158208622'}
+        '02092': {name: Old Parchment, barcode: '0017158209223'}
+        '02093': {name: Pigskin}
+        '02094': {name: Hammered Iron, metallic: false}
+        '02095': {name: English Yew Green, barcode: '0017158209520'}
+        '02096': {name: Dark Forest Green, barcode: '0017158209629'}
+        '02097': {name: Georgia Clay, barcode: '0017158209728'}
+        '02098': {name: Tomato Spice, barcode: '0017158209827'}
+        '02099': {name: Salem Green}
+        '02100': {name: Woodland Night Green, barcode: '0017158210021'}
+        '02101': {name: Pineapple Yellow}
+        '02102': {name: Butter Yellow, barcode: '0017158210229'}
+        '02104': {name: Fjord Blue}
+        '02106': {name: Bonnie Blue}
+        '02108': {name: Palomino Tan}
+        '02109': {name: Brown Velvet, barcode: '0017158210922'}
+        '02110': {name: Boston Fern}
+        '02111': {name: Norsk Blue}
+        '02112': {name: Cloudberry Tan}
+        '02115': {name: Cosmos Blue}
+        '02116': {name: Black Green, barcode: '0017158211622'}
+        '02118': {name: Lichen Grey}
+        '02120': {name: Gamal Green, barcode: '0017158212025'}
+        '02121': {name: Salem Blue}
+        '02122': {name: Blue Haze}
+        '02123': {name: Burgundy Rose, barcode: '0017158212322'}
+        '02124': {name: Manganese Blue, barcode: '0017158212421'}
+        '02127': {name: Tawny, barcode: '0017158212728'}
+        '02128': {name: Dusty Purple}
+        '02129': {name: Gypsy Rose}
+        '02130': {name: Sweetheart Blush}
+        '02132': {name: Bouquet Pink}
+        '02133': {name: Cape Cod Blue, barcode: '0017158213329'}
+        '02400': {name: Blue Mist}
+        '02403': {name: Lilac Dusk}
+        '02404': {name: Rouge}
+        '02405': {name: Dusty Mauve}
+        '02406': {name: Mendocino Red, barcode: '0017158240622'}
+        '02407': {name: Candy Bar Brown, barcode: '0017158240721'}
+        '02408': {name: Napthol Crimson, barcode: '0017158240820'}
+        '02409': {name: Napthol Red Light, barcode: '0017158240929'}
+        '02413': {name: Prussian Blue}
+        '02414': {name: Dark Night Blue, barcode: '0017158241421'}
+        '02415': {name: Heritage Blue}
+        '02416': {name: Liberty Blue, barcode: '0017158241629'}
+        '02417': {name: Avalon Blue}
+        '02419': {name: Deep River Green, barcode: '0017158241926'}
+        '02420': {name: Dark Jungle Green}
+        '02421': {name: Jubilee Green, barcode: '0017158242121'}
+        '02422': {name: Leprechaun}
+        '02426': {name: Cadet Grey}
+        '02428': {name: Cayenne}
+        '02430': {name: Rosetta Pink}
+        '02432': {name: Normandy Rose}
+        '02433': {name: Island Coral}
+        '02434': {name: Vintage Wine}
+        '02435': {name: Trail Tan, barcode: '0017158243524'}
+        '02437': {name: Rose Mist}
+        '02438': {name: Adriatic Blue}
+        '02439': {name: Alpine Green}
+        '02441': {name: Misty Mauve}
+        '02442': {name: Stonewedge Green, barcode: '0017158244224'}
+        '02443': {name: Napa Wine}
+        '02444': {name: Desert Sun Orange}
+        '02445': {name: Green Sea, barcode: '0017158244521'}
+        '02446': {name: Sonoma Wine}
+        '02447': {name: Village Green, barcode: '0017158244729'}
+        '02448': {name: Custard, barcode: '0017158244828'}
+        '02450': {name: Rose Cloud}
+        '02451': {name: Tropic Bay Blue, barcode: '0017158245122'}
+        '02452': {name: Drizzle Grey, barcode: '0017158245221'}
+        '02453': {name: Wild Rice, barcode: '0017158245320'}
+        '02454': {name: Western Sunset Yellow}
+        '02455': {name: Blue Wisp}
+        '02456': {name: Dusty Plum}
+        '02457': {name: Dolphin Grey, barcode: '0017158245726'}
+        '02460': {name: Putty}
+        '02461': {name: Pink Frosting}
+        '02462': {name: Rainforest Green}
+        '02463': {name: Cactus Green, barcode: '0017158246327'}
+        '02464': {name: Sachet Pink}
+        '02465': {name: Tide Pool Blue}
+        '02466': {name: Dunes Beige, barcode: '0017158246624'}
+        '02467': {name: Wisteria}
+        '02469': {name: Antique Rose, barcode: '0017158246921'}
+        '02472': {name: Tawny Light, barcode: '0017158247225'}
+        '02474': {name: Pink Quartz, barcode: '0017158247423'}
+        '02475': {name: Jade Green}
+        '02478': {name: Periwinkle Blue, barcode: '0017158247829'}
+        '02479': {name: Deep Coral}
+        '02480': {name: Persimmon}
+        '02482': {name: Emerald Green}
+        '02483': {name: Azure Blue, barcode: '0017158248321'}
+        '02484': {name: Black Cherry, barcode: '0017158248420'}
+        '02485': {name: Wild Rose, barcode: '0017158248529'}
+        '02486': {name: Eggplant, barcode: '0017158248628'}
+        '02487': {name: Magnolia White, barcode: '0017158248727'}
+        '02488': {name: Mudstone, barcode: '0017158248826'}
+        '02493': {name: Olive Yellow}
+        '02495': {name: Cinnamon, barcode: '0017158249526'}
+        '02496': {name: Santa Fe Rose}
+        '02501': {name: Phthalo Green}
+        '02508': {name: Opaque Blue, barcode: '0017158250829'}
+        '02509': {name: Opaque Yellow, barcode: '0017158250928'}
+        '02510': {name: Royal Fuchsia, barcode: '0017158251024'}
+        '02511': {name: Mulberry}
+        '02512': {name: 'Payne''s Grey', barcode: '0017158251222'}
+        '02513': {name: Blueberry, barcode: '0017158251321'}
+        '02514': {name: Chambray Blue, barcode: '0017158251420'}
+        '02515': {name: Soft Grey}
+        '02516': {name: Calypso Orange, barcode: '0017158251628'}
+        '02517': {name: Spring Green, barcode: '0017158251727'}
+        '02518': {name: Bahama Purple}
+        '02519': {name: Dark Goldenrod, barcode: '0017158251925'}
+        '02520': {name: Raspberry}
+        '02521': {name: Rose Petal Pink}
+        '02522': {name: Purple Dusk, barcode: '0017158252229'}
+        '02523': {name: Butter Cream, barcode: '0017158252328'}
+        '02524': {name: Williamsburg Blue, barcode: '0017158252427'}
+        '02525': {name: Pink Parfait}
+        '02526': {name: Pine Green, barcode: '0017158252625'}
+        '02527': {name: Dark Burnt Umber, barcode: '0017158252724'}
+        '02528': {name: Blue Lagoon, barcode: '0017158252823'}
+        '02531': {name: Light Timberline Green, barcode: '0017158253127'}
+        '02533': {name: Timberline Green, barcode: '0017158253325'}
+        '02534': {name: Silver Pine, metallic: false}
+        '02538': {name: Chocolate Cherry, barcode: '0017158253820'}
+        '02539': {name: Eggshell White, barcode: '0017158253929'}
+        '02540': {name: Metallic Pewter}
+        '02541': {name: Seashell White, barcode: '0017158254124'}
+        '02542': {name: Storm Grey, barcode: '0017158254223'}
+        '02544': {name: Cornsilk Yellow}
+        '02545': {name: Blue Storm}
+        '02546': {name: Raw Linen}
+        '02547': {name: Cadet Blue}
+        '02548': {name: Purple Smoke}
+        '02549': {name: Sea Grass}
+        '02550': {name: Oasis Green}
+        '02551': {name: 'Rhythm ''N Blue', barcode: '0017158255121'}
+        '02552': {name: Moroccan Red, barcode: '0017158255220'}
+        '02553': {name: Mello Yellow, barcode: '0017158255329'}
+        '02554': {name: Poppy Orange, barcode: '0017158255428'}
+        '02555': {name: Peachy Keen}
+        '02558': {name: Truly Teal}
+        '02559': {name: Magenta, barcode: '0017158255923'}
+        '02560': {name: Royal Plum, barcode: '0017158256029'}
+        '02562': {name: Blue Velvet, barcode: '0017158256227'}
+        '02564': {name: Tuscan Red}
+        '02565': {name: 'Touch O'' Pink', barcode: '0017158256524'}
+        '02566': {name: Pink Silk}
+        '02567': {name: Chamomile}
+        '02568': {name: Lemon Grass}
+        '02569': {name: Eucalyptus, barcode: '0017158256920'}
+        '02570': {name: Moss Green, barcode: '0017158257026'}
+        '02571': {name: Light Victorian Teal}
+        '02572': {name: Medium Victorian Teal}
+        '02573': {name: Dark Victorian Teal, barcode: '0017158257323'}
+        '02574': {name: Coastline Blue, barcode: '0017158257422'}
+        '02575': {name: Bungalow Blue}
+        '02576': {name: Pale Lilac, barcode: '0017158257620'}
+        '02577': {name: Deep Lilac, barcode: '0017158257729'}
+        '02578': {name: Rooster Red, barcode: '0017158257828'}
+        '02579': {name: Peony, barcode: '0017158257927'}
+        '02580': {name: Candlelight}
+        '02581': {name: Roman Stucco, barcode: '0017158258122'}
+        '02582': {name: Latte, barcode: '0017158258221'}
+        '02583': {name: Espresso, barcode: '0017158258320'}
+        '02584': {name: Green Tea, barcode: '0017158258429'}
+        '02585': {name: Cricket, barcode: '0017158258528'}
+        '02588': {name: Blue Bayou, barcode: '0017158258825'}
+        '02591': {name: Amethyst, barcode: '0017158259129'}
+        '02600': {name: Metallic Gold}
+        '02602': {name: Metallic Kim Gold}
+        '02603': {name: Metallic Silver}
+        '02605': {name: Metallic Red Copper}
+        '02606': {name: Metallic Bronze}
+        '02607': {name: Metallic Copper}
+        '02609': {name: Bobby Blue Pearl}
+        '02612': {name: Pinkie Pearl}
+        '02614': {name: Aqua Cool Pearl}
+        '02615': {name: Sunshine Pearl}
+        '02617': {name: Orange Pearl}
+        '02622': {name: Fuchsia Pearl}
+        '02623': {name: Violet Pearl}
+        '02624': {name: Metallic Pale Gold}
+        '02646': {name: Pop Pink, barcode: '0017158026462'}
+        '02647': {name: Gecko, barcode: '0017158026479'}
+        '02648': {name: Citrus, barcode: '0017158026486'}
+        '02649': {name: OJ, barcode: '0017158026493'}
+        '02652': {name: Orange Pop, barcode: '0017158026523'}
+        '02653': {name: Metallic Platinum, barcode: '0017158026530'}
+        '02654': {name: Enchanted, barcode: '0017158026547'}
+        '02655': {name: Blissful Blue, barcode: '0017158026554'}
+        '02656': {name: Spa Blue, barcode: '0017158026561'}
+        '02657': {name: Bamboo, barcode: '0017158026578'}
+        '02658': {name: 'Think Pink!', barcode: '0017158026585'}
+        '02659': {name: Hope, barcode: '0017158026592'}
+        '02660': {name: Sweet Pea, barcode: '0017158026608'}
+        '02661': {name: Red, barcode: '0017158026615'}
+        '02662': {name: Green, barcode: '0017158026622'}
+        '02663': {name: Pansy, barcode: '0017158026639'}
+        '02664': {name: Hello Yellow, barcode: '0017158026646'}
+        '02668': {name: Bubble Gum, barcode: '0017158026684'}
+        '02671': {name: Sunkissed Coral, barcode: '0017158026714'}
+        '02672': {name: Key Lime, barcode: '0017158026721'}
+        '02674': {name: Ginger Spice, barcode: '0017158026745'}
+        '02676': {name: North Sea, barcode: '0017158026769'}
+        '02677': {name: Sunset Blush, barcode: '0017158026776'}
+        '02678': {name: Deep Sea Coral, barcode: '0017158026783'}
+        '02679': {name: Metallic Almond, barcode: '0017158026790'}
+        '02681': {name: Young Wheat, barcode: '0017158026813'}
+        '02682': {name: Metallic Aluminum, barcode: '0017158026820'}
+        '02683': {name: Lavender Haze, barcode: '0017158026837'}
+        '02686': {name: Merlot, barcode: '0017158026868'}
+        '02687': {name: Old Gold, barcode: '0017158026875', metallic: false}
+        '02690': {name: Canteloupe, barcode: '0017158026905'}
+        '02691': {name: Watermelon, barcode: '0017158026912'}
+        '02692': {name: Orange Soda, barcode: '0017158026929'}
+        '02693': {name: Grape Fizz, barcode: '0017158026936'}
+        '02694': {name: Tree Frog, barcode: '0017158026943'}
+        '02695': {name: Mermaid Blue, barcode: '0017158026950'}
+        '02712': {name: Pomegranate, barcode: '0017158027124'}
+        '02713': {name: Tibetan Sunset, barcode: '0017158027131'}
+        '02714': {name: Curry Powder, barcode: '0017158027148'}
+        '02715': {name: Sunshine, barcode: '0017158027155'}
+        '02716': {name: Parsley, barcode: '0017158027162'}
+        '02717': {name: Sprout, barcode: '0017158027179'}
+        '02718': {name: Khaki, barcode: '0017158027186'}
+        '02719': {name: Purple Heather, barcode: '0017158027193'}
+        '02720': {name: Indigo, barcode: '0017158027209'}
+        '02721': {name: Cableknit Grey, barcode: '0017158027216'}
+        '02722': {name: Peaches-N-Cream, barcode: '0017158027223'}
+        '02723': {name: Deep Taupe, barcode: '0017158027230'}
+        '02724': {name: Frosted Cranapple, barcode: '0017158027247'}
+        '02725': {name: Soft Cornflower, barcode: '0017158027254'}
+        '02726': {name: Festival Pink, barcode: '0017158027261'}
+        '02727': {name: Electric Lime, barcode: '0017158027278'}
+        '02728': {name: Lake, barcode: '0017158027285'}
+        '02729': {name: Ranchero, barcode: '0017158027292'}
+        '02730': {name: Iguana, barcode: '0017158027308'}
+        '02731': {name: Midnight Green, barcode: '0017158027315'}
+        '02909': {name: Metallic Classic Gold}
+        '02910': {name: Metallic Antique Gold}
+        '02911': {name: Metallic Deep Silver}
+        '02912': {name: Metallic Tiger Eye}
+        '02913': {name: Metallic Rose Gold}
+        '03045': {name: Daylight}
+        '03046': {name: Pink Seashell}
+        '03047': {name: Soft Periwinkle}
+        '03048': {name: Velvet Teal}
+        '03188': {name: Sea Moss}
+        '03189': {name: Sweet Blush}
+        '03198': {name: Moonlight Rose}
+        '03199': {name: Amber Glow}
+        '03204': {name: Blue Beauty}
+        '04080': {name: Sand Dune}
+        '04083': {name: Fountain Blue}
+        '04084': {name: Celebration Red}
+        '04085': {name: Ink Blot}
+        '04086': {name: Herb Garden}
+        '04087': {name: Exotic Bloom}
+        '04088': {name: Chic Pink}
+        '04089': {name: Lost Lagoon}
+        '04119': {name: Pink Salt}
+        '04871': {name: Palmetto}
+        '04872': {name: Surfboard}
+        '04913': {name: Candid Coral}
+        '04916': {name: Lotus Blossom}
+        '04919': {name: Boysenberry}
+        '04920': {name: Exotic Orchid}
+        '026998': {name: Metallic Pink Gold}
+    - set: Multi-Surface
+      status: discontinued
+      paints:
+        '04000': {name: White}
+        '04001': {name: Ivory}
+        '04004': {name: Passion Red}
+        '04005': {name: Fire Red}
+        '04006': {name: Barn Red}
+        '04011': {name: Sunset}
+        '04017': {name: Jubilee Green}
+        '04018': {name: Evergreen}
+        '04021': {name: Seafoam}
+        '04023': {name: Meridian Blue}
+        '04025': {name: Classic Blue}
+        '04026': {name: Navy Blue}
+        '04038': {name: Charcoal}
+        '04039': {name: Black}
+        '04076': {name: Shocking Pink}
+        '04079': {name: Vibrant Violet}
+    - set: Select Multi-Surface
+      status: discontinued
+      paints:
+        '03034': {name: Flash Metallic Pink}
+        '03035': {name: Flash Metallic Green}
+        '03036': {name: Flash Metallic Aqua}
+        '03037': {name: Flash Metallic Blue}
+        '03039': {name: Flash Metallic Purple}
+        '04104': {name: Blue Metallic}
+        '04105': {name: Navy Metallic}
+        '04106': {name: Purple Metallic}
+        '04108': {name: Bright Gold Metallic}
+        '04111': {name: Rose Gold Metallic}
+        '04112': {name: Silver Metallic}
+        '04113': {name: Gunmetal Metallic}
+        '04114': {name: Black Pearl}
+        '04116': {name: Chunky Silver Glitter}
+        '04117': {name: Chunky Fiesta Glitter}
+        '04118': {name: Chunky Disco Glitter}
+    - set: Chalk Paint
+      status: discontinued
+      paints:
+        '04040': {name: White Lace}
+        '04041': {name: Whipped Cream}
+        '04042': {name: Raven}
+        '04043': {name: Dark Molasses}
+        '04044': {name: Carob}
+        '04046': {name: Faded Thistle}
+        '04047': {name: Navy}
+        '04048': {name: Dusty Denim}
+        '04049': {name: London Stone}
+        '04050': {name: Biscotti}
+        '04051': {name: Oyster Shell}
+        '04052': {name: Cadet Gray}
+        '04053': {name: Basil}
+        '04054': {name: Spanish Moss}
+        '04056': {name: Cameo Rose}
+        '04058': {name: Persimmon}
+        '04059': {name: Light Chambray}
+        '04060': {name: Blue Lake}
+        '04061': {name: Cool Mint}
+        '04062': {name: Lichen}
+        '04063': {name: Faded Teal}
+        '04064': {name: Dragonfly}
+        '04065': {name: Dark Cherry}
+        '04066': {name: Regal Red}
+        '04067': {name: Marigold}
+        '04074': {name: Colonial Teal}
+    - set: Acrylic Paint for Dollar Tree
+      status: discontinued
+      paints:
+        '04146': {name: Metallic Dark Purple}
+        '04147': {name: Metallic Blackout}
+        '04284': {name: Tulip Pink}
+        '04285': {name: Fresh Mint}
+        '04286': {name: Spring Waters}
+        '04287': {name: Fresh Lavender}
+        '04288': {name: Sunshine}
+        '04289': {name: Iridescent}
+        '04290': {name: Charm Pink}
+        '04291': {name: Onyx}
+        '04292': {name: Sweetheart Pink}
+        '04293': {name: Love Red}
+        '04294': {name: Passion Purple}
+        '04295': {name: Party Pink}
+        '04779': {name: Metallic Pumpkin}
+        '04780': {name: Metallic Lime Green}
+        '04781': {name: Glitter Orange}
+        '04783': {name: Glow In The Dark Yellow}
+        '04784': {name: Glow In The Dark Orange}
+        '04785': {name: Glow In The Dark Green}
+        '04786': {name: Glow In The Dark Purple}
+        '04805': {name: Glitter Violet}
+        '04823': {name: Festive Gold Metallic}
+        '04824': {name: Silver Bell Metallic}
+        '04825': {name: Gold Crown Glitter}
+        '04826': {name: Starry Silver Glitter}
+        '04827': {name: Sparkling Red Glitter}
+        '04828': {name: Holiday Green Metallic}
+    - set: Glitter
+      status: discontinued
+      paints:
+        '03002': {name: Pink}
+        '03007': {name: Blue}
+        '03008': {name: Purple}
+    - set: Glitter Explosion
+      paints:
+        '03086': {name: Clear Hologram, barcode: '0017158030865'}
+        '03087': {name: Silver, barcode: '0017158030872'}
+        '03088': {name: Gold, barcode: '0017158030889'}
+        '03089': {name: Princess, barcode: '0017158030896'}
+        '03093': {name: Tropical, barcode: '0017158030933'}
+        '03095': {name: Kaleidoscope, barcode: '0017158030957'}
+    - set: Cosmo Glaze
+      status: discontinued
+      paints:
+        '04092': {name: Red-Violet-Blue}
+        '04093': {name: Violet-Blue-Green}
+        '04095': {name: Green-Gold-Red}
+    - set: Mediums
+      status: discontinued
+      paints:
+        '07005': {name: All Purpose Sealer}
+        '07012': {name: Sparkle Glaze}
+        '10300': {name: Textile Medium}
+    - set: Varnishes
+      paints:
+        '070028': {name: Gloss Interior/Exterior Varnish, volumeMl: 236}
+        '070038': {name: Satin Interior/Exterior Varnish, volumeMl: 236}
+    - set: Varnishes
+      status: discontinued
+      paints:
+        '07007': {name: Satin Interior Varnish}
+    - set: Acrylic Paint
+      status: discontinued
+      paints:
+        - {name: Aquamarine}
+        - {name: Blaze}
+        - {name: Blue Spruce}
+        - {name: C F Native Flesh}
+        - {name: Celery}
+        - {name: Citron}
+        - {name: Dark Cloud}
+        - {name: Dark Olive}
+        - {name: E & E Flesh}
+        - {name: Flesh Pink}
+        - {name: Fruit Punch}
+        - {name: Glacier Blue}
+        - {name: Glo Green}
+        - {name: Hallingdal Red}
+        - {name: Heritage Green}
+        - {name: Ice Storm Violet}
+        - {name: Light Sage}
+        - {name: Light Jade Green}
+        - {name: Mallard}
+        - {name: Marshmallow}
+        - {name: Mexicana}
+        - {name: Mustard}
+        - {name: Mustard Seed}
+        - {name: Native Flesh}
+        - {name: Nectar Coral}
+        - {name: Oaktone}
+        - {name: Ocean Mist Blue}
+        - {name: Palace Flesh}
+        - {name: Pale Mint Green}
+        - {name: Phthalo Crimson}
+        - {name: Pink}
+        - {name: Red Tile}
+        - {name: Statue Craft Flesh}
+        - {name: Taupe}
+        - {name: Violet Ice}
+        - {name: Vivid Green}

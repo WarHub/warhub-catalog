@@ -1,0 +1,28 @@
+# Ceramcoat, the craft acrylics of Delta, that Plaid Enterprises makes since it bought the brand. Plaid's shop and safety data
+# sheets and Delta's own charts are read by hand: ../lists/delta-ceramcoat.yaml.
+name: Delta Ceramcoat
+maker: plaid
+madeFor: craft
+ranges:
+  Acrylic Paint: {type: Standard, volumeMl: 59, container: bottle, finish: Matte}
+  Multi-Surface: {type: Standard, volumeMl: 59, container: bottle, finish: Satin}
+  Select Multi-Surface: {type: Metallic, volumeMl: 59, container: bottle}
+  # Ultra-matte, for furniture.
+  Chalk Paint: {type: Standard, volumeMl: 236, container: bottle, finish: Matte}
+  # The basic colours that Plaid packed for Dollar Tree.
+  Acrylic Paint for Dollar Tree: {type: Standard, container: bottle}
+  # Glitter in a clear medium.
+  Glitter: {type: Technical, typeIsFixed: true, volumeMl: 59, container: bottle}
+  Glitter Explosion: {type: Technical, typeIsFixed: true, volumeMl: 59, container: bottle}
+  # Clear with a shine that changes with the angle.
+  Cosmo Glaze: {type: Colorshift, container: bottle}
+  Mediums: {type: Technical, role: medium, container: bottle}
+  Varnishes: {type: Varnish, role: varnish, container: bottle}
+names:
+- {type: Metallic, range: Acrylic Paint, name: '^Metallic |[^k] Pearl$|^Pearl Finish$|^Black Pearl$'}
+- {type: Technical, range: Select Multi-Surface, name: 'Glitter$'}
+- {type: Metallic, range: Acrylic Paint for Dollar Tree, name: 'Metallic\b|^Iridescent$'}
+- {type: Technical, range: Acrylic Paint for Dollar Tree, name: 'Glitter\b|^Glow In The Dark '}
+- {role: varnish, type: Varnish, range: Mediums, name: 'Sealer$'}
+- {role: colour, range: Acrylic Paint, name: '^Putty$'}
+harvest: {isOnlySource: true}
