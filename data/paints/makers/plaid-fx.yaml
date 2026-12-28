@@ -1,0 +1,12 @@
+# Plaid FX, the flexible acrylics of Plaid Enterprises for costumes and props of foam. Its shop and its safety data sheets are read
+# by hand: ../lists/plaid-fx.yaml.
+name: Plaid FX
+maker: plaid
+madeFor: craft
+# Plaid's bottles have the item number in their barcode, as in folkart.yaml.
+barcodeBlock: '0028995'
+ranges:
+  Smooth Satin: {type: Standard, volumeMl: 59, container: bottle, finish: Satin}
+names:
+- {type: Metallic, range: Smooth Satin, name: "^Fool's Gold$"}
+harvest: {isOnlySource: true}
