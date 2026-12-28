@@ -1,0 +1,17 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+#
+# Paint with ground metal in it, and the solutions that let it rust or grow a patina, of Triangle Coatings. Shops are the source
+# (data/paints/lists/sophisticated-finishes.yaml).
+name: Sophisticated Finishes
+maker: sophisticated-finishes
+boxesOf: [sophisticated-finishes]
+madeFor: craft
+ranges:
+  Metallic Surfacers: {type: Metallic, volumeMl: 118, container: bottle, finish: Metallic}
+  Antiquing Solutions: {type: Technical, volumeMl: 118, container: bottle}
+  Primers: {type: Primer, role: primer, volumeMl: 118, container: bottle}
+names:
+- {range: Antiquing Solutions, name: '^patina|rust', role: medium} # it colours nothing itself
+- {range: Antiquing Solutions, name: 'tint$', type: Wash}
+harvest:
+  isOnlySource: true
