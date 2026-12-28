@@ -1,11 +1,25 @@
 # What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
-# Of all that Royal Talens makes under this name, only the ink is here: miniature painters use it.
+#
+# The acrylics that Royal Talens makes for artists. The ink is read by the program, all else is in data/paints/lists/amsterdam.yaml.
 name: Amsterdam
 maker: royal-talens
 boxesOf: [royal-talens]
+madeFor: art
 ranges:
   # "Stable bottle with a wide opening and dropper cap"
   Acrylic Ink: {type: Ink, volumeMl: 30, container: bottle, hasMetallics: true}
+  Standard Series Acrylic: {type: Standard, volumeMl: 20, container: tube, hasMetallics: true}
+  Expert Series Acrylic: {type: Standard, volumeMl: 75, container: tube}
+  Spray Paint: {type: Spray, volumeMl: 400, container: spray, hasMetallics: true}
+  Acrylic Marker: {type: Marker, container: marker, hasMetallics: true}
+  Relief Paint: {type: Standard, volumeMl: 20, container: tube, hasMetallics: true}
+  Auxiliaries: {type: Technical, role: medium}
+names:
+- {range: Auxiliaries, name: '\bGesso\b', role: primer, type: Primer}
+- {range: Auxiliaries, name: '\b(?:Varnish|Lacquer)\b', role: varnish, type: Varnish}
+- {range: Auxiliaries, name: '\b(?:Paste|Pumice)\b', role: texture}
+- {range: Auxiliaries, name: '\bTransfer\b', role: medium}
+- {range: Auxiliaries, name: '\bRemover\b', role: cleaner}
 harvest:
   isOnlySource: true
   shop:
