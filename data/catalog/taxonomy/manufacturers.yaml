@@ -1398,3 +1398,9 @@ manufacturers:
     # Modelling clays and craft paints, a brand of the group Clairefontaine Rhodia.
     codePattern: '(DF\d{10}C|\d{3})'
     vendorNames: [Darwi]
+
+  - slug: holbein
+    name: Holbein
+    # Holbein Art Materials, Osaka: artists' colours. Barcodes begin with 4900669, then the item number.
+    codePattern: '(A[CFIMU]?|D|EP|H[MT]|M|WM)\d{3}'
+    vendorNames: [Holbein, Holbein Art Materials]
