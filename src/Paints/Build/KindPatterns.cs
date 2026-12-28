@@ -87,7 +87,7 @@ internal static partial class Kinds
     private static partial Regex Metal();
 
     [GeneratedRegex("""
-        \bNMM\b | \bnon[-\ ]metallic\b | \bfor\ chrome\b | \btitanium\ (white|gr[ea]y|buff)\b | \bunbleached\ titanium\b | \bzinc\b | \bred\ iron\b
+        \bNMM\b | \bnon[-\ ]metallic\b | \bfor\ chrome\b | \btitanium\ (white|gr[ea]y|buff)\b | \b(buff|unbleached)\ titanium\b | \bzinc\b | \bred\ iron\b
         """, AnyCase)]
     private static partial Regex NotTheMetal();
 

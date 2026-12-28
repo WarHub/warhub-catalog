@@ -66,6 +66,15 @@ public class PrintedPaintsTests
     }
 
     [Fact]
+    public void A_number_that_the_list_has_in_two_ranges_is_two_paints()
+    {
+        const string List = "ranges: [{set: Tubes, paints: {A1: {name: Black}}}, {set: Fluids, paints: {A1: {name: Black}, A2: {name: White}}}]";
+        Assert.Equal([("Black", "Fluids", "A1"), ("White", "Fluids", "A2"), ("Black", "Tubes", "A1")], Read(List).Additions.Select(paint => (paint.Name, paint.Set, paint.ProductCode)).ToList());
+        // The shop's page has the number too, and nothing tells which of the two it means: the first of the list.
+        Assert.Equal([("White", "the-list"), ("Black", "mfr-andrea")], Read(List, "rows: {mfr-andrea: [{name: SCHWARZ, sku: A1}]}").Additions.Select(paint => (paint.Name, paint.Source)).ToList());
+    }
+
+    [Fact]
     public void A_price_list_states_the_barcodes_too()
     {
         var harvest = Read("ranges: [{set: Colors, paints: {A1: {name: Black, barcode: '991000000018'}, A2: {name: White, barcode: '991000000011'}}}]", "rows: {mfr-andrea: [{name: BLACK, sku: A1}]}");
