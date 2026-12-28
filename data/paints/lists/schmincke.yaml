@@ -1,5 +1,5 @@
-# The acrylics of H. Schmincke & Co., Erkrath, as its site shows them: one card per colour with number, name and
-# containers. A number is the first five digits of the article, which has three more for the size.
+# The acrylics and linoprint inks of H. Schmincke & Co., Erkrath, as its site shows them: one card per colour with
+# number, name and containers. A number is the first five digits of the article, which has three more for the size.
 # The line of artists' acrylics was renewed in 2025. What was before is on the page "archive PRIMAcryl", with a brochure
 # and a chart of 12/2020. The new line has many of its numbers again, for paints made otherwise, so old and new are
 # ranges of their own. So are the fluid ones: the maker sells them as "Fluid", and calls them identical in colour.
@@ -608,3 +608,57 @@ schmincke:
         '53020': {name: Structuring Paste, volumeMl: 200}
         '53025': {name: Retarder, volumeMl: 200}
         '53040': {name: Gesso-Primer, volumeMl: 750, container: jar}
+    # A relief printing ink. Each colour is shown as a print, of which the plain ground is measured.
+    - set: aqua-LINOLDRUCK
+      url: https://www.schmincke.de/en/products/linol-print/aqua-linoprint
+      volumeMl: 35
+      container: tube
+      paints:
+        '19100': {name: Titanium White, hex: '#FDF9F6'}
+        '19210': {name: Permanent Yellow, hex: '#FFE300'}
+        '19220': {name: Indian Yellow, hex: '#F28D01'}
+        '19320': {name: Vermilion Red, hex: '#E51A26'}
+        '19325': {name: Carmine Red, hex: '#BE1125'}
+        '19330': {name: Magenta, hex: '#9D1561'}
+        '19430': {name: Ultramarine, hex: '#2F358C'}
+        '19435': {name: Prussian Blue, hex: '#193A80'}
+        '19440': {name: Cyan, hex: '#0072BA'}
+        '19520': {name: Permanent Green, hex: '#009C41'}
+        '19530': {name: Chromium Oxide Green Hue, hex: '#396E40'}
+        '19610': {name: Yellow Ochre, hex: '#EFB35A'}
+        '19620': {name: Burnt Sienna, hex: '#873720'}
+        '19630': {name: Sepia Brown, hex: '#573C31'}
+        '19735': {name: Ivory Black, hex: '#1A1112'}
+        '19810': {name: Silver, metallic: true}
+        '19820': {name: Gold, metallic: true}
+        '19830': {name: Copper, metallic: true}
+    - set: College Linol
+      url: https://www.schmincke.de/en/products/linol-print/college-linol
+      volumeMl: 75
+      container: tube
+      paints:
+        '39100': {name: White, hex: '#F7F7F7'}
+        '39200': {name: Light Yellow, hex: '#FFF700'}
+        '39220': {name: College Yellow, hex: '#FFEB00'}
+        '39250': {name: Yellow Orange, hex: '#F8AC00'}
+        '39300': {name: Red, hex: '#E52E13'}
+        '39350': {name: Dark Red, hex: '#D60E34'}
+        '39380': {name: College Magenta, hex: '#CD017A'}
+        '39400': {name: Blue}
+        '39450': {name: Dark Blue, hex: '#213A6A'}
+        '39480': {name: College Cyan, hex: '#0075BC'}
+        '39520': {name: Deep Green, hex: '#008162'}
+        '39550': {name: Green, hex: '#1DA63D'}
+        '39700': {name: Black, hex: '#272725'}
+        '39840': {name: Neon Yellow}
+        '39850': {name: Neon Orange}
+        '39870': {name: Neon Magenta}
+    - set: Linoprint Mediums
+      url: https://www.schmincke.de/en/products/mediums/linoprint-mediums
+      paints:
+        '50850': {name: Linoprint Binder Ready to Use, volumeMl: 120}
+        '50900': {name: Lino Pearl, volumeMl: 35, metallic: false}
+        '50901': {name: Lino Gloss, volumeMl: 35}
+        '50902': {name: Lino Glaze, volumeMl: 35}
+        '50903': {name: Lino Clean, volumeMl: 125}
+        '50906': {name: Lino Retarder, volumeMl: 120}
