@@ -3203,7 +3203,8 @@ products:
   # are those on the bottles, the labels or the colour card in the page's pictures. Where a page's list and its picture
   # differ (SSE-034, 035, 047, 067, 068, 070, 072), the list repeats another box's and the picture counts. Not stated:
   # the Paint Retarder of SSE-056 and SSAR-016 and the Chipping Soft of SSE-057, which the shop does not sell. Without
-  # contents: SBA-001 (18 paints, 6 shown), SSE-108 (24 paints without a name), SPGPACK-001 (text and picture differ).
+  # contents: SBA-001 (18 paints, 6 shown), SPGPACK-001 (text and picture differ). SSE-108 shows 25 bottles without their
+  # names, which are from two lists of hobbyists (data/paints/lists/scale75.yaml).
   scale75/SFLOW-001:
     contentsFrom: stated
     contents: [
@@ -3921,6 +3922,34 @@ products:
       {code: SPE-09, name: Golden Coral}, {code: SPE-10, name: Copper Fire}, {code: SPE-11, name: Purple Quasar},
       {code: SPE-12, name: Solar Sand}, {code: SPE-13, name: Silver Sun}, {code: SPE-14, name: Violet Sunset},
       {code: SPE-15, name: Metallic Rose}, {code: SPE-16, name: Sulfur Ore}]
+  scale75/SSE-108:
+    contentsFrom: stated
+    contents:
+    - {code: SMC-01, name: Virgo White}
+    - {code: SMC-02, name: Black Hole}
+    - {code: SMC-03, name: Solar Yellow}
+    - {code: SMC-04, name: Juno Green}
+    - {code: SMC-05, name: Taurus Emerald}
+    - {code: SMC-06, name: Gemini Blue}
+    - {code: SMC-07, name: Aquarius Azure}
+    - {code: SMC-08, name: Scorpio Ultramarine}
+    - {code: SMC-09, name: Aries Red}
+    - {code: SMC-10, name: Crater Orange}
+    - {code: SMC-11, name: Sagittarius Fuchsia}
+    - {code: SMC-12, name: Jupiter Brown}
+    - {code: SMC-13, name: Ophiuchus}
+    - {code: SMC-14, name: Capricorn Brown}
+    - {code: SMC-15, name: Ceres Olive}
+    - {code: SMC-16, name: Libra Sand}
+    - {code: SMC-17, name: Comet Graphite}
+    - {code: SMC-18, name: Silver Moon}
+    - {code: SMC-19, name: Leo Gold}
+    - {code: SMC-20, name: Astral Magenta}
+    - {code: SMC-21, name: Cancer Turquoise}
+    - {code: SMC-22, name: Meteor Orange}
+    - {code: SMC-23, name: Pisces Cyan}
+    - {code: SMC-24, name: Vesta Coral}
+    - {code: SMC-25, name: Asteroid Fire}
   scale75/SSE-082:
     contentsFrom: stated
     contents: [

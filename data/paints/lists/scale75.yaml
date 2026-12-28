@@ -4,18 +4,36 @@
 #
 # The primers, cans and pastes at the end were single products of its former shop, which the Internet Archive holds. The
 # shop of 2026 has none of them. The codes of the bottled primers were SCPR-004 and so on there: they stand here as
-# PR-004, like PR-001 to PR-003, which the catalog had before. No page says how much a paste's pot holds.
+# PR-004, like PR-001 to PR-003, which the catalog had before. Shops state 100 ml for the pot of a paste.
 #
 # Read by `warhub paints`. No colour is here. The maker paints each Prism Effect over white and over black, and the
 # two differ as two paints do. The bottles of Mystic Colors are drawn: that of Leo Gold is green.
 #
-# To update: 21 of the 24 Mystic Colors have no name yet. Look for a picture of the maker's that shows their labels.
+# Of the Mystic Colors the maker shows three names. The other 22 are from two lists of hobbyists that agree on every number
+# and name. The maker's picture of the open box has 25 bottles, whose colours follow that list but for 19 and 21, while the
+# shops speak of 24. A picture that shows the labels would settle both. PaintStash gives colours too, but takes them from the
+# drawn bottles: its Virgo White is a grey. They stay out.
 scale75:
   source: scale75-boxes
   lists:
     - title: The pictures of the boxes in the maker's shop, one bottle a paint
       url: https://scale75.com/products/boreal-lightscool-colors
       read: '2026-12-27'
+    - title: Mystic Colors in PaintStash, a list of hobbyists
+      url: https://paint-stash.com/paints/scale75-mystic-colors
+      read: '2026-12-28'
+    - title: Mystic Colors in Brush & Wargames, a list of hobbyists
+      url: https://brushandwargames.com/en/paints/scale75-mystic-colors
+      read: '2026-12-28'
+    - title: The American shop of Scale75, pastes
+      url: https://scale75usa.com/products/acrylic-paste-life-on-mars
+      read: '2026-12-28'
+    - title: Soil Works at El Greco Miniatures, a British shop
+      url: https://www.elgrecominiatures.co.uk/collections/scale75-soil-works
+      read: '2026-12-28'
+    - title: Soil Works at Vanaheim, a Polish shop
+      url: https://vanaheim.pl/en/2242-soil-works
+      read: '2026-12-28'
     - title: The pages of its former shop for primers, cans and pastes, 2017 to 2024
       url: https://web.archive.org/web/20230608163201/https://scale75.com/en/weathering-scale-lands/894-summer-ground.html
       read: '2026-12-27'
@@ -44,20 +62,44 @@ scale75:
         SPE-14: {name: Violet Sunset}
         SPE-15: {name: Metallic Rose}
         SPE-16: {name: Sulfur Ore}
-    # The box shows three of its 24 bottles from the front. It says "super-matt, metallic, fluor, inks" and not which
-    # paint is which.
+    # The front of the box shows three of its bottles. The number of Leo Gold is too small to read there: 19 or near it. The
+    # lists say 19.
     - set: Mystic Colors
-      url: https://scale75.com/products/celestial-vault
+      url: 'https://scale75.com/products/celestial-vault'
       soldSeparately: false
       paints:
         SMC-01: {name: Virgo White}
         SMC-06: {name: Gemini Blue}
-    # The number of this one is too small to read in the picture, 19 or near it.
+        SMC-19: {name: Leo Gold, type: Metallic}
+    # The box says "super-matt, metallic, fluor, inks" and not which paint is which. PaintStash files 17 to 19 as metallic and
+    # 20 to 22 as washes, and those are the inks here.
     - set: Mystic Colors
-      url: https://scale75.com/products/celestial-vault
+      url: 'https://paint-stash.com/paints/scale75-mystic-colors'
+      statedBy: community
       soldSeparately: false
       paints:
-        - {name: Leo Gold}
+        SMC-02: {name: Black Hole}
+        SMC-03: {name: Solar Yellow}
+        SMC-04: {name: Juno Green}
+        SMC-05: {name: Taurus Emerald}
+        SMC-07: {name: Aquarius Azure}
+        SMC-08: {name: Scorpio Ultramarine}
+        SMC-09: {name: Aries Red}
+        SMC-10: {name: Crater Orange}
+        SMC-11: {name: Sagittarius Fuchsia}
+        SMC-12: {name: Jupiter Brown}
+        SMC-13: {name: Ophiuchus}
+        SMC-14: {name: Capricorn Brown}
+        SMC-15: {name: Ceres Olive}
+        SMC-16: {name: Libra Sand}
+        SMC-17: {name: Comet Graphite, type: Metallic, finish: Metallic}
+        SMC-18: {name: Silver Moon, type: Metallic}
+        SMC-20: {name: Astral Magenta, type: Ink}
+        SMC-21: {name: Cancer Turquoise, type: Ink}
+        SMC-22: {name: Meteor Orange, type: Ink}
+        SMC-23: {name: Pisces Cyan}
+        SMC-24: {name: Vesta Coral}
+        SMC-25: {name: Asteroid Fire}
     - set: Primers
       url: https://web.archive.org/web/20210513162308/https://scale75.com/en/primers/1037-ice-charm.html
       status: suspected-discontinued
@@ -109,6 +151,32 @@ scale75:
         SAP-010: {name: Asphalt}
         SAP-012: {name: Jungle Soil}
         SAP-013: {name: Fresh Snow}
+    # Of these no page of the former shop is left. The American shop sells them by these codes. The barcode of Concrete is
+    # from two shops, The Outpost and Vanaheim.
+    - set: Acrylic Pastes
+      url: 'https://scale75usa.com/products/acrylic-paste-life-on-mars'
+      statedBy: shop
+      status: suspected-discontinued
+      paints:
+        SAP-011: {name: Concrete, barcode: '8435635305909'}
+        SAP-014: {name: Life on Mars}
+        SAP-015: {name: Pandora Blue}
+        SAP-016: {name: Purple Suns}
+    # A clear fluid that stands for water. El Greco Miniatures and Vanaheim sell it by this code, in 60 ml.
+    - set: Soil Works
+      url: 'https://www.elgrecominiatures.co.uk/products/water-and-puddles'
+      statedBy: shop
+      status: suspected-discontinued
+      volumeMl: 60
+      paints:
+        SWA-02: {name: Water and Puddles}
+    # Vanaheim states the code and the barcode.
+    - set: Auxiliaries
+      url: 'https://vanaheim.pl/en/scale75/39934-scale-75-soilworks-pigments-fixer-sfp-01p.html'
+      statedBy: shop
+      status: suspected-discontinued
+      paints:
+        SFP-01P: {name: Pigments Fixer, barcode: '8412548263106'}
     # "Acrylic-based product to simulate mud by adding pigments".
     - set: Auxiliaries
       url: https://web.archive.org/web/20230923135940/https://scale75.com/en/weathering-scale-lands/756-mud-effect.html
