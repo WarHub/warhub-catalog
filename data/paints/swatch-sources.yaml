@@ -3214,3 +3214,54 @@ giardini:
         G1098, G1009, G1019, G1029, G1039, G1049, G1059, G1069, G1079, G1089, G1099, G1010, G1020, G1030, G1040, G1050,
         G1060, G1070, G1080, G1090, G1100]
       sample: { x0: 0.1, y0: 0.15, x1: 0.6, y1: 0.6 }
+fiebings:
+  # Leather that was dyed with each colour, on the charts of the site's Color Guide. The places are those of the names below them. The
+  # chart calls Low VOC Show Brown "Show Tan" and English Bridle "Engish Brown". The antique finishes and stains show the leather below.
+  charts:
+    - id: pro-chart
+      type: grid-image
+      url: https://fiebing.com/wp-content/uploads/2026/03/2026_PRO.jpg
+      grid: { cellWidth: 85, cellHeight: 37 }
+      places: { LDYE68P004Z: { x: 338, y: 92 }, LDYE71P004Z: { x: 440, y: 92 }, LDYE72P004Z: { x: 545, y: 92 },
+        LDYE73P004Z: { x: 650, y: 92 }, LDYE76P004Z: { x: 338, y: 176 }, LDYE79P004Z: { x: 440, y: 176 },
+        LDYE29P004Z: { x: 545, y: 176 }, LDYE28P004Z: { x: 650, y: 176 }, LDYE35P004Z: { x: 338, y: 260 },
+        LDYE30P004Z: { x: 440, y: 260 }, LDYE27P004Z: { x: 545, y: 260 }, LDYE22P004Z: { x: 650, y: 260 },
+        LDYE25P004Z: { x: 338, y: 344 }, LDYE16P004Z: { x: 440, y: 344 }, LDYE20P004Z: { x: 545, y: 344 },
+        LDYE17P004Z: { x: 650, y: 344 }, LDYE33P004Z: { x: 338, y: 428 }, LDYE51P004Z: { x: 440, y: 428 },
+        LDYE18P004Z: { x: 545, y: 428 }, LDYE81P004Z: { x: 650, y: 428 }, LDYE45P004Z: { x: 338, y: 512 },
+        LDYE42P004Z: { x: 440, y: 512 }, LDYE47P004Z: { x: 545, y: 512 }, LDYE13P004Z: { x: 650, y: 512 },
+        LDYE06P004Z: { x: 338, y: 596 }, LDYE10P004Z: { x: 440, y: 596 }, LDYE60P004Z: { x: 545, y: 596 },
+        LDYE01P004Z: { x: 650, y: 596 }, LDPR68P004Z: { x: 338, y: 748 }, LDPR79P004Z: { x: 440, y: 748 },
+        LDPR30P004Z: { x: 545, y: 748 }, LDPR28P004Z: { x: 650, y: 748 }, LDPR32P004Z: { x: 338, y: 819 },
+        LDPR25P004Z: { x: 440, y: 819 }, LDPR16P004Z: { x: 545, y: 819 }, LDPR19P004Z: { x: 650, y: 819 },
+        LDPR23P004Z: { x: 338, y: 890 }, LDPR21P004Z: { x: 440, y: 890 }, LDPR24P004Z: { x: 545, y: 890 },
+        LDPR33P004Z: { x: 650, y: 890 }, LDPR81P004Z: { x: 338, y: 961 }, LDPR42P004Z: { x: 440, y: 961 },
+        LDPR11P004Z: { x: 545, y: 961 }, LDPR01P004Z: { x: 650, y: 961 }, LDPR44P004Z: { x: 338, y: 1035 },
+        LDPR08P004Z: { x: 440, y: 1035 }, LDPR67P004Z: { x: 545, y: 1035 }, LDPR72P004Z: { x: 650, y: 1035 },
+        LDPR55P004Z: { x: 338, y: 1106 } }
+      sample: { x0: 0.12, y0: 0.2, x1: 0.88, y1: 0.8 }
+    - id: water-chart
+      type: grid-image
+      url: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
+      grid: { cellWidth: 132, cellHeight: 56 }
+      places: { ACRD68P002Z: { x: 543, y: 114 }, ACRD51P002Z: { x: 703, y: 114 }, ACRD81P002Z: { x: 866, y: 114 },
+        ACRD42P002Z: { x: 1026, y: 114 }, ACRD13P002Z: { x: 543, y: 202 }, ACRD06P002Z: { x: 703, y: 202 },
+        ACRD07P002Z: { x: 866, y: 202 }, ACRD27P002Z: { x: 1026, y: 202 }, ACRD28P002Z: { x: 543, y: 290 },
+        ACRD01P002Z: { x: 703, y: 290 }, ACRD97P002Z: { x: 866, y: 290 }, LCLR68P004Z: { x: 543, y: 414 },
+        LCLR79P004Z: { x: 703, y: 414 }, LCLR35P004Z: { x: 866, y: 414 }, LCLR30P004Z: { x: 1026, y: 414 },
+        LCLR28P004Z: { x: 543, y: 504 }, LCLR27P004Z: { x: 703, y: 504 }, LCLR25P004Z: { x: 866, y: 504 },
+        LCLR19P004Z: { x: 1026, y: 504 }, LCLR81P004Z: { x: 543, y: 594 }, LCLR42P004Z: { x: 703, y: 594 },
+        LCLR11P004Z: { x: 866, y: 594 }, LCLR01P004Z: { x: 1026, y: 594 }, LCLR33P004Z: { x: 543, y: 689 },
+        LCLR32P004Z: { x: 703, y: 689 }, LCLR23P004Z: { x: 866, y: 689 }, LCLR24P004Z: { x: 1026, y: 689 },
+        LCLR21P004Z: { x: 543, y: 779 }, LCLR16P004Z: { x: 703, y: 779 }, LDYI68P004Z: { x: 543, y: 891 },
+        LDYI28P004Z: { x: 703, y: 891 }, LDYI27P004Z: { x: 866, y: 891 }, LDYI20P004Z: { x: 1026, y: 891 },
+        LDYI81P004Z: { x: 543, y: 977 }, LDYI42P004Z: { x: 703, y: 977 }, LDYI07P004Z: { x: 866, y: 977 },
+        LDYI01P004Z: { x: 1026, y: 977 }, LDYI47P004Z: { x: 543, y: 1067 }, LDYI65P004Z: { x: 703, y: 1067 },
+        LDYI13P004Z: { x: 866, y: 1067 }, LDYI22P004Z: { x: 1026, y: 1067 }, LDYI16P004Z: { x: 543, y: 1154 },
+        LDYI60P004Z: { x: 703, y: 1154 }, LDYI71P004Z: { x: 866, y: 1154 }, LDYI51P004Z: { x: 1026, y: 1154 },
+        LDYI10P004Z: { x: 543, y: 1240 }, LDYI29P004Z: { x: 703, y: 1240 }, LDYI79P004Z: { x: 866, y: 1240 },
+        LDYI18P004Z: { x: 1026, y: 1240 }, LDYI25P004Z: { x: 543, y: 1326 }, LDYI45P004Z: { x: 703, y: 1326 },
+        LDYI44P004Z: { x: 866, y: 1326 }, LDYI72P004Z: { x: 1026, y: 1326 }, LDYI35P004Z: { x: 543, y: 1412 },
+        LDYI30P004Z: { x: 703, y: 1412 }, LDYI73P004Z: { x: 866, y: 1412 }, LDYI33P004Z: { x: 1026, y: 1412 },
+        LDYI17P004Z: { x: 543, y: 1498 } }
+      sample: { x0: 0.12, y0: 0.2, x1: 0.88, y1: 0.8 }
