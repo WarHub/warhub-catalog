@@ -561,6 +561,21 @@ public class ListedBrandTests
     }
 
     [Fact]
+    public void The_number_of_a_standard_in_the_name_says_the_colour_where_nobody_shows_it()
+    {
+        const string Rest = "set: Base, source: mfr-acme, sourceUrl: https://a";
+        string[] names = ["FS16375 Ghost Grey", "Grey (RAL 7021)", "Grey FS36375 / FS36320", "FS99999 Grey", "Steel FS36375", "FS36375 Wash", "FS 36320 Shown", "FS36320 Shop"];
+        var small = new Small
+        {
+            Additions = $"[{string.Join(", ", names.Select(name => $"{{name: {name}, {Rest}}}"))}]",
+            Standards = @"{FS: {title: t, source: u, number: 'FS ?([0-9]{5})', sheens: ['3', '1'], colours: {'36375': '#9BA3AA', '36320': '#777F86'}}, RAL: {title: t, source: u, number: 'RAL ?([0-9]{4})', colours: {'7021': '#2E3234'}}}",
+            Swatches = "{FS 36320 Shown|Base: {hex: '#70787F', method: pdf-chart, chart: c}, FS36320 Shop|Base: {hex: '#111111', method: stated-by-shop, chart: c}}",
+        };
+        var hexes = names.Select(name => small.Paints.Single(paint => paint.Name == name).Details).Select(details => $"{details.Hex} {details.HexBasis}").ToList();
+        Assert.Equal(["#9BA3AA Standard", "#2E3234 Standard", " ", " ", " ", " ", "#70787F Chart", "#777F86 Standard"], hexes);
+    }
+
+    [Fact]
     public void A_row_that_cannot_be_read_is_told_and_its_paint_stays()
     {
         string[] unreadable = ["|Blue|A2|Base|1|2||", "|Green|A3|Base|1|2|3|`#00FF0`|", "|Grey|A4|Base|1|2|x|`#888888`|"];

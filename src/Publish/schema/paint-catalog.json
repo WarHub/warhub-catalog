@@ -63,8 +63,8 @@
         },
         "hex": { "type": "string", "pattern": "^#[0-9a-f]{6}$" },
         "hexBasis": {
-          "enum": ["gw-tile", "svg-fill", "chart", "override", "shop", "community"],
-          "description": "Where `hex` came from, when the catalog recorded it: `gw-tile` (sampled from the manufacturer's storefront tile), `svg-fill` (the fill a vector storefront tile declares), `chart` (another swatch chart the catalog read, or a colour the manufacturer states as a number), `override` (set by hand after research), or `shop` or `community` (stated by a shop or a hobbyist, not by the manufacturer: an approximation, used only where nothing better is known). Absent when unknown -- a hex taken from the upstream paint list states no basis -- and whenever `hex` is absent."
+          "enum": ["gw-tile", "svg-fill", "chart", "override", "standard", "shop", "community"],
+          "description": "Where `hex` came from, when the catalog recorded it: `gw-tile` (sampled from the manufacturer's storefront tile), `svg-fill` (the fill a vector storefront tile declares), `chart` (another swatch chart the catalog read, or a colour the manufacturer states as a number), `override` (set by hand after research), `standard` (the name of the paint states the number of a colour standard such as FS 595, RAL or BS 381C, and this is the colour of that standard), or `shop` or `community` (stated by a shop or a hobbyist, not by the manufacturer: an approximation, used only where nothing better is known). Absent when unknown -- a hex taken from the upstream paint list states no basis -- and whenever `hex` is absent."
         },
         "gradient": {
           "$ref": "#/$defs/gradient",

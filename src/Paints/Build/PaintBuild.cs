@@ -67,7 +67,7 @@ public static class PaintBuild
             brand.Note($"data/paints/makers/{brand.Slug}.yaml has no range '{set}', so its paints count as Standard and have no size");
         foreach (var chart in brand.Maker.ChartsBeforeList.Except(brand.Swatches.Values.Select(swatch => swatch.Chart), StringComparer.Ordinal))
             brand.Note($"data/paints/makers/{brand.Slug}.yaml: chartsBeforeList: no colour was read off the chart '{chart}'");
-        return [.. drafts.Select(draft => draft with { Paint = Swatches.OfMaker(brand, Kinds.Decide(brand.Maker, draft.Paint, facts.KindOf(draft.Paint), draft.Decision?.Role)) })];
+        return [.. drafts.Select(draft => draft with { Paint = Swatches.ColourCovering(brand, Kinds.Decide(brand.Maker, draft.Paint, facts.KindOf(draft.Paint), draft.Decision?.Role)) })];
     }
 
     private static BrandFile WithSuccessor(FormerBrand? former, BrandFile brand, IReadOnlyList<BrandFile> all) =>

@@ -12,11 +12,23 @@ internal static class Swatches
         return paint with { Details = details with { Gradient = details.Gradient ?? swatch.Gradient } };
     }
 
-    /// <summary>The paint, of which the kind is known, with the colour of its maker's own chart where that counts before the list's.</summary>
-    public static Paint OfMaker(Brand brand, Paint paint) =>
+    /// <summary>
+    /// What can only be told of a paint that covers, once its kind is known: its maker's own chart may count before the list,
+    /// and where nobody shows a colour, the number of a standard in its name says it.
+    /// </summary>
+    public static Paint ColourCovering(Brand brand, Paint paint)
+    {
+        if (paint.Role != Role.Colour || paint.Details.Finish == Kinds.Metallic || Kinds.IsSeeThrough(brand.Maker, paint)) return paint;
+        return (OfMaker(brand, paint) ?? OfStandard(brand, paint)) is var (hex, basis) ? paint with { Details = paint.Details.Coloured(hex, basis) } : paint;
+    }
+
+    private static (string Hex, HexBasis Basis)? OfMaker(Brand brand, Paint paint) =>
         paint.Details is { Hex.Length: > 0, HexBasis: null } && brand.Swatches.GetValueOrDefault(PaintKey.Of(paint)) is { Hex: { } hex } swatch
-        && brand.Maker.ChartsBeforeList.Contains(swatch.Chart, StringComparer.Ordinal) && paint.Details.Finish != Kinds.Metallic && !Kinds.IsSeeThrough(brand.Maker, paint)
-            ? paint with { Details = paint.Details.Coloured(hex, BasisOf(swatch.Method)) } : paint;
+        && brand.Maker.ChartsBeforeList.Contains(swatch.Chart, StringComparer.Ordinal) ? (hex, BasisOf(swatch.Method)) : null;
+
+    private static (string Hex, HexBasis Basis)? OfStandard(Brand brand, Paint paint) =>
+        paint.Details.WantsColour && brand.Standards.Select(standard => standard.ColourIn(paint.Name)).OfType<string>().Distinct(StringComparer.Ordinal).ToList() is [var hex]
+            ? (hex, HexBasis.Standard) : null;
 
     private static HexBasis BasisOf(string method) => method switch
     {

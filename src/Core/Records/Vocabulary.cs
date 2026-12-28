@@ -44,8 +44,11 @@ public enum ContentsFrom { Stated, Description, Sku }
 /// <summary>Why a paint has the status it has. Only paints of Games Workshop, or decided by hand, say so.</summary>
 public enum StatusBasis { GwStorefront, AbsentFromGwStorefront, GwRegister, GwTrade, GwCodeMap, Superseded, Override }
 
-/// <summary>Where a colour comes from. <c>Shop</c> and <c>Community</c> are the word of others than the maker: any colour of the maker takes their place.</summary>
-public enum HexBasis { Chart, GwTile, SvgFill, Override, Shop, Community }
+/// <summary>
+/// Where a colour comes from. <c>Standard</c>: the paint's name has the number of a colour standard. <c>Shop</c> and
+/// <c>Community</c> are the word of others than the maker. Any colour of the maker takes the place of these three.
+/// </summary>
+public enum HexBasis { Chart, GwTile, SvgFill, Override, Standard, Shop, Community }
 
 /// <summary>
 /// Who says that a paint exists, where its maker's own word cannot be had: the maker's print in other hands, such as an
