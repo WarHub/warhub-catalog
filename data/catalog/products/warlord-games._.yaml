@@ -10972,7 +10972,6 @@ products:
     name: MiG Alley! Foam Insert
     productCode: MIGBOXFOAM001
     gameSystems: [blood-red-skies]
-    faction: soviet
     category: hobby-auxiliary
     role: tool
     status: suspected-discontinued
@@ -13791,12 +13790,12 @@ products:
     name: Altar Gantry
     sku: AD04
     range: ABC Warriors
-    gameSystems: [gates-of-antares]
+    gameSystems: [abc-warriors]
     category: terrain
     materials: [mdf]
     status: current
     availability: in_stock
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: code, gameSystems: override}
     priceGbp: 17.5
     priceDate: '2026-12-25'
     url: https://store.warlordgames.com/products/altar-gantry
@@ -14116,7 +14115,7 @@ products:
     name: Konflikt ’47
     ean: '9781472815682'
     eanConfidence: confirmed
-    range: Bolt Action
+    range: Konflikt '47
     gameSystems: [konflikt-47]
     category: book
     status: current
@@ -14132,7 +14131,7 @@ products:
     name: 'Konflikt ’47: Resurgence'
     ean: '9781472826503'
     eanConfidence: confirmed
-    range: Bolt Action
+    range: Konflikt '47
     gameSystems: [konflikt-47]
     category: book
     status: current

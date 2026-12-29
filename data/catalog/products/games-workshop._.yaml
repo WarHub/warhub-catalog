@@ -1391,7 +1391,7 @@ products:
     faction: space-marines
     category: game-accessory
     status: current
-    basis: {status: edition, category: mapped, gameSystems: override}
+    basis: {status: edition, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15050101024]
   - id: games-workshop/15050101028
     name: 'Command Pack: Space Marines (Chinese)'
@@ -1417,10 +1417,10 @@ products:
     variantOf: games-workshop/60050102019
     language: zh
     gameSystems: [kill-team]
-    faction: chaos-space-marines
+    faction: armies-of-chaos
     category: game-accessory
     status: current
-    basis: {status: edition, category: mapped, gameSystems: override}
+    basis: {status: edition, category: mapped, gameSystems: code}
     evidence: [mfr-gw-trade:15050102019]
   - id: games-workshop/15050102023
     name: 'Kill Team Datacards: Nemesis Claw (Chinese)'
@@ -1431,10 +1431,10 @@ products:
     variantOf: games-workshop/60050102023
     language: zh
     gameSystems: [kill-team]
-    faction: chaos-space-marines
+    faction: armies-of-chaos
     category: game-accessory
     status: current
-    basis: {status: edition, category: mapped, gameSystems: override}
+    basis: {status: edition, category: mapped, gameSystems: code}
     evidence: [mfr-gw-trade:15050102023]
   - id: games-workshop/15050102024
     name: 'Kill Team Datacards: Chaos Cult (Chinese)'
@@ -1445,10 +1445,10 @@ products:
     variantOf: games-workshop/60050102024
     language: zh
     gameSystems: [kill-team]
-    faction: chaos-space-marines
+    faction: armies-of-chaos
     category: game-accessory
     status: suspected-discontinued
-    basis: {status: unverified, category: mapped, gameSystems: override}
+    basis: {status: unverified, category: mapped, gameSystems: code}
     evidence: [mfr-gw-trade:15050102024]
   - id: games-workshop/15050102025
     name: 'Kill Team Datacards: Murderwing (Chinese)'
@@ -1477,7 +1477,7 @@ products:
     faction: orks
     category: game-accessory
     status: current
-    basis: {status: edition, category: mapped, gameSystems: override}
+    basis: {status: edition, category: mapped, gameSystems: code}
     evidence: [mfr-gw-trade:15050103005]
   - id: games-workshop/15050103007
     name: 'Command Pack: Orks (Chinese)'
@@ -1506,7 +1506,7 @@ products:
     faction: astra-militarum
     category: game-accessory
     status: current
-    basis: {status: edition, category: mapped, gameSystems: override}
+    basis: {status: edition, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15050105003]
   - id: games-workshop/15050105005
     name: 'Kill Team Datacards: Ratlings (Chinese)'
@@ -1520,7 +1520,7 @@ products:
     faction: astra-militarum
     category: game-accessory
     status: current
-    basis: {status: edition, category: mapped, gameSystems: override}
+    basis: {status: edition, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15050105005]
   - id: games-workshop/15050105007
     name: 'Kill Team Datacards: Kasrkin (Chinese)'
@@ -1534,7 +1534,7 @@ products:
     faction: astra-militarum
     category: game-accessory
     status: suspected-discontinued
-    basis: {status: unverified, category: mapped, gameSystems: override}
+    basis: {status: unverified, category: mapped, gameSystems: code}
     evidence: [mfr-gw-trade:15050105007]
   - id: games-workshop/15050106004
     name: 'Kill Team Datacards: Raveners (Chinese)'
@@ -1548,7 +1548,7 @@ products:
     faction: tyranids
     category: game-accessory
     status: suspected-discontinued
-    basis: {status: unverified, category: mapped, gameSystems: override}
+    basis: {status: unverified, category: mapped, gameSystems: code}
     evidence: [mfr-gw-trade:15050106004]
   - id: games-workshop/15050108015
     name: 'Kill Team Datacards: Imp Navy Breachers (Chinese)'
@@ -1619,7 +1619,7 @@ products:
     faction: deathwatch
     category: game-accessory
     status: suspected-discontinued
-    basis: {status: unverified, category: mapped, gameSystems: override}
+    basis: {status: unverified, category: mapped, gameSystems: code}
     evidence: [mfr-gw-trade:15050109003]
   - id: games-workshop/15050112005
     name: 'Kill Team Datacards: Hand of the Archon (Chinese)'
@@ -1647,7 +1647,7 @@ products:
     faction: drukhari
     category: game-accessory
     status: current
-    basis: {status: edition, category: mapped, gameSystems: override}
+    basis: {status: edition, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15050112006]
   - id: games-workshop/15050113004
     name: 'Kill Team Datacards: Vespid Stingwings (Chinese)'
@@ -1661,7 +1661,7 @@ products:
     faction: tau-empire
     category: game-accessory
     status: current
-    basis: {status: edition, category: mapped, gameSystems: override}
+    basis: {status: edition, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15050113004]
   - id: games-workshop/15050116004
     name: 'Kill Team Datacards: Battleclade (Chinese)'
@@ -1675,7 +1675,7 @@ products:
     faction: adeptus-mechanicus
     category: game-accessory
     status: suspected-discontinued
-    basis: {status: unverified, category: mapped, gameSystems: override}
+    basis: {status: unverified, category: mapped, gameSystems: code}
     evidence: [mfr-gw-trade:15050116004]
   - id: games-workshop/15050143001
     name: 'Command Pack: Adeptus Custodes (Chinese)'
@@ -1703,7 +1703,7 @@ products:
     gameSystems: [kill-team]
     category: game-accessory
     status: current
-    basis: {status: maker, category: mapped, gameSystems: override}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15050199060]
   - id: games-workshop/15050199061
     name: 'Warhammer 40,000: Chapter Approved Mission Deck (Chinese)'
@@ -4280,7 +4280,7 @@ products:
     category: game-accessory
     status: current
     availability: out_of_stock
-    basis: {status: retailer, category: lexicon, gameSystems: override}
+    basis: {status: retailer, category: lexicon, gameSystems: code}
     url: https://tistaminis.com/products/kill-team-datacards-novitiates-pre-order
     imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/files/games-workshop-kill-team-datacards-novitiates-engl.jpg?v=1760398544
     evidence: [ret-tistaminis:kill-team-datacards-novitiates-pre-order]
