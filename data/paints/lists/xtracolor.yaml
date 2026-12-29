@@ -4,7 +4,8 @@
 # The pages are of 2004 to 2021, and the archive has none of a list. So a number may be missing here because nobody kept its page.
 # Discontinued is what the shop itself had put under "Discontinued". Of the others only the page says that they were sold then.
 #
-# A finish stands only where the page says "this is matt not gloss" or the name says matt. The first digit of an FS number is the
+# A finish stands where the page says "this is matt not gloss" or the name says matt, and otherwise where the dealer Super-Hobby
+# states it. The first digit of an FS number is the
 # finish of the standard's own colour chip, not of the paint.
 #
 # X225 and X226 "was previously sold as" X211 and X212, so those two are no paints of their own.
@@ -27,147 +28,156 @@ xtracolor:
     - title: Xtracolor X401, a page of Hannants' shop, December 2004
       url: https://web.archive.org/web/20041215204224/http://www.hannants.co.uk/search/?FULL=X401
       read: '2026-12-27'
+    - title: Xtracolor on the shelf of Flash Aviation Shop
+      url: https://www.flashie.nl/A/xtracolor.html
+      read: '2026-12-28'
+    - title: Xtracolor on the shelf of Super-Hobby, with the finish of each paint
+      url: https://www.super-hobby.com/catalog/Xtracolor.html
+      read: '2026-12-28'
+    - title: Urban's Colour Reference Charts, Xtracolor, IPMS Stockholm
+      url: https://www.ipmsstockholm.se/home/urbans-colour-reference-charts-part-ii/urbans-colour-reference-charts-xtracolor/
+      read: '2026-12-28'
   replaces: {X225: X211, X226: X212}
   ranges:
     - set: Xtracolor
       paints:
-        X001: {name: RAF Dark Green BS241}
-        X002: {name: RAF Dark Earth BS450}
-        X003: {name: RAF Medium Sea Grey BS637}
-        X004: {name: RAF Dark Sea Grey BS638}
-        X005: {name: RAF Extra Dark Sea Grey BS640}
-        X006: {name: RAF Ocean Grey}
-        X007: {name: RAF Sky BS210}
-        X008: {name: RAF PRU Blue BS636}
-        X009: {name: RAF Middle Stone}
+        X001: {name: RAF Dark Green BS241, finish: Gloss}
+        X002: {name: RAF Dark Earth BS450, finish: Gloss}
+        X003: {name: RAF Medium Sea Grey BS637, finish: Gloss}
+        X004: {name: RAF Dark Sea Grey BS638, finish: Gloss}
+        X005: {name: RAF Extra Dark Sea Grey BS640, finish: Gloss}
+        X006: {name: RAF Ocean Grey, finish: Gloss}
+        X007: {name: RAF Sky BS210, finish: Gloss}
+        X008: {name: RAF PRU Blue BS636, finish: Gloss}
+        X009: {name: RAF Middle Stone, finish: Gloss}
         X010: {name: A/C Grey/Green (Matt) BS283, finish: Matte}
-        X011: {name: RAF Trainer Yellow}
-        X012: {name: Night Black (21) BS642}
+        X011: {name: RAF Trainer Yellow, finish: Gloss}
+        X012: {name: Night Black (21) BS642, finish: Gloss}
         X013: {name: RAF Blue/Grey BS633}
-        X014: {name: Red Arrows Red BS537}
-        X015: {name: RAF Light Aircraft Grey BS627}
+        X014: {name: Red Arrows Red BS537, finish: Gloss}
+        X015: {name: RAF Light Aircraft Grey BS627, finish: Gloss}
         X016: {name: RAF Hemp 10B-21}
-        X017: {name: RAF Camouflage (Barley) Grey BS626}
-        X018: {name: NATO Green BS285}
-        X019: {name: RAF Rescue Yellow BS256}
+        X017: {name: RAF Camouflage (Barley) Grey BS626, finish: Gloss}
+        X018: {name: NATO Green BS285, finish: Matte}
+        X019: {name: RAF Rescue Yellow BS256, finish: Gloss}
         X020: {name: NIVO}
-        X021: {name: RFC Doped Natural Fabric}
-        X022: {name: RFC PC 10 Khaki}
+        X021: {name: RFC Doped Natural Fabric, finish: Gloss}
+        X022: {name: RFC PC 10 Khaki, finish: Gloss}
         X023: {name: BS105 Oxford Blue}
         X024: {name: RAF Lichen Green 12-B-25}
         X025: {name: RAF Dark Slate Grey}
-        X026: {name: RAF Azure Blue}
+        X026: {name: RAF Azure Blue, finish: Gloss}
         X027: {name: British Army Helo Olive BS220}
-        X028: {name: R.N. Helio Olive Drab BS298}
+        X028: {name: R.N. Helio Olive Drab BS298, finish: Gloss}
         X029: {name: RAF Light Stone BS361}
-        X030: {name: Roundel Blue BS110}
-        X031: {name: Post Office Red BS538}
-        X032: {name: RAF Desert Pink Gulf War}
-        X034: {name: RAF PRU Pink}
+        X030: {name: Roundel Blue BS110, finish: Gloss}
+        X031: {name: Post Office Red BS538, finish: Gloss}
+        X032: {name: RAF Desert Pink Gulf War, finish: Gloss}
+        X034: {name: RAF PRU Pink, finish: Gloss}
         X036: {name: RAF Dk Camouflage Grey BS629}
         X037: {name: RAF Light Slate Grey}
         X038: {name: RAF High Speed Silver, metallic: true}
         X040: {name: RAF Anti-Flash Pale Roundel Red BS454}
-        X042: {name: FAA Sky Grey}
-        X046: {name: Three Squadron Typhoon Green}
-        X101: {name: FS10118 Earth}
-        X102: {name: FS10219 Tan Vietnam scheme}
+        X042: {name: FAA Sky Grey, finish: Gloss}
+        X046: {name: Three Squadron Typhoon Green, finish: Gloss}
+        X101: {name: FS10118 Earth, finish: Gloss}
+        X102: {name: FS10219 Tan Vietnam scheme, finish: Gloss}
         X103: {name: FS11136 Insignia Red}
-        X104: {name: FS12197 International Orange}
-        X105: {name: FS13531 Sand}
-        X106: {name: FS13538 Insignia Yellow}
-        X107: {name: FS13613 Radome Tan}
-        X108: {name: FS13655 Blue Angels Yellow}
+        X104: {name: FS12197 International Orange, finish: Gloss}
+        X105: {name: FS13531 Sand, finish: Gloss}
+        X106: {name: FS13538 Insignia Yellow, finish: Gloss}
+        X107: {name: FS13613 Radome Tan, finish: Gloss}
+        X108: {name: FS13655 Blue Angels Yellow, finish: Gloss}
         X109: {name: FS14052 Marine Corps Green}
-        X110: {name: FS14079 Forest Green Vietnam}
-        X111: {name: FS14087 Olive Drab}
+        X110: {name: FS14079 Forest Green Vietnam, finish: Gloss}
+        X111: {name: FS14087 Olive Drab, finish: Gloss}
         X112: {name: ANA 613 Olive Drab}
         X113: {name: Faded Olive Drab}
-        X114: {name: FS14092 Medium Green}
+        X114: {name: FS14092 Medium Green, finish: Gloss}
         X115: {name: FS14097 Field Green}
-        X116: {name: FS14102 Green}
+        X116: {name: FS14102 Green, finish: Gloss}
         X117: {name: FS34151 Interior Green (Matt), finish: Matte}
-        X118: {name: FS14159 SAC Blue/Green}
+        X118: {name: FS14159 SAC Blue/Green, finish: Gloss}
         X119: {name: FS14201 SAC Tan/Green}
         X120: {name: FS14258 Green}
-        X121: {name: FS15042 Gloss Sea Blue}
-        X122: {name: FS15044 Insignia Blue}
-        X123: {name: FS15050 Blue Angels Blue}
+        X121: {name: FS15042 Gloss Sea Blue, finish: Gloss}
+        X122: {name: FS15044 Insignia Blue, finish: Gloss}
+        X123: {name: FS15050 Blue Angels Blue, finish: Gloss}
         X124: {name: FS15109 Blue}
-        X125: {name: FS15164 Intermediate Blue}
+        X125: {name: FS15164 Intermediate Blue, finish: Gloss}
         X126: {name: FS15237 Dark Blue/Grey}
         X127: {name: FS15414 Blue}
-        X128: {name: FS16076 Engine Grey}
+        X128: {name: FS16076 Engine Grey, finish: Gloss}
         X129: {name: FS16081 Dark Grey}
-        X130: {name: FS16118 Gunship Grey}
+        X130: {name: FS16118 Gunship Grey, finish: Gloss}
         X131: {name: FS16231 Dark Gull Grey}
-        X132: {name: FS16251 Medium Grey}
-        X133: {name: FS16270 Neutral Grey}
-        X135: {name: FS16320 Dark Compass Grey}
-        X136: {name: FS16375 Light Compass Grey}
-        X137: {name: FS16440 Light Gull Grey}
-        X138: {name: FS16473 ADC Grey}
+        X132: {name: FS16251 Medium Grey, finish: Gloss}
+        X133: {name: FS16270 Neutral Grey, finish: Gloss}
+        X135: {name: FS16320 Dark Compass Grey, finish: Gloss}
+        X136: {name: FS16375 Light Compass Grey, finish: Gloss}
+        X137: {name: FS16440 Light Gull Grey, finish: Gloss}
+        X138: {name: FS16473 ADC Grey, finish: Gloss}
         X139: {name: FS16495 Light Grey}
-        X140: {name: FS16622 Light Grey}
-        X141: {name: FS17875 White}
+        X140: {name: FS16622 Light Grey, finish: Gloss}
+        X141: {name: FS17875 White, finish: Gloss}
         X142: {name: FS17178 Aluminium, metallic: true}
         X143: {name: FS16314 Flint Grey}
         X145: {name: FS10400 Tan}
         X147: {name: FS16492 Light Grey}
         X148: {name: FS14227 Israeli Green}
-        X149: {name: FS15622 Israeli Pale Blue}
-        X150: {name: FS16515 Canadian Voodoo Grey}
+        X149: {name: FS15622 Israeli Pale Blue, finish: Gloss}
+        X150: {name: FS16515 Canadian Voodoo Grey, finish: Gloss}
         X151: {name: FS14187/ANA 503 Willow Green}
-        X152: {name: FS15102/ANA 501 True Blue}
-        X153: {name: FS14031 US Army Helo Drab}
+        X152: {name: FS15102/ANA 501 True Blue, finish: Gloss}
+        X153: {name: FS14031 US Army Helo Drab, finish: Gloss}
         X157: {name: FS16176 Dark Grey}
-        X158: {name: FS16173 Air Mobility Command Grey}
-        X159: {name: F-15 Interior Blue/Grey}
-        X160: {name: FS15190 Synthetic Haze Blue}
+        X158: {name: FS16173 Air Mobility Command Grey, finish: Gloss}
+        X159: {name: F-15 Interior Blue/Grey, finish: Matte}
+        X160: {name: FS15190 Synthetic Haze Blue, finish: Gloss}
         X162: {name: FS35189 Blue Grey}
-        X163: {name: Blue Angels F/A-18 Blue 1999}
-        X164: {name: BAC7070 Presidential Flight Dark Blue}
+        X163: {name: Blue Angels F/A-18 Blue 1999, finish: Gloss}
+        X164: {name: BAC7070 Presidential Flight Dark Blue, finish: Gloss}
         X165: {name: BAC7071 Presidential Flight Light Blue}
         X166: {name: FS14424 Israeli Lockheed-Martin F-16 Green}
         X201: {name: RLM 02 Grau}
-        X202: {name: RLM 65 Hellblau}
+        X202: {name: RLM 65 Hellblau, finish: Gloss}
         X203: {name: RLM 66 Schwarzgrau, finish: Matte}
-        X204: {name: RLM 70 Schwarzgrun}
-        X205: {name: RLM 71 Dunkelgrun}
-        X206: {name: RLM 74 Graugrun}
+        X204: {name: RLM 70 Schwarzgrun, finish: Gloss}
+        X205: {name: RLM 71 Dunkelgrun, finish: Gloss}
+        X206: {name: RLM 74 Graugrun, finish: Gloss}
         X207: {name: RLM 75 Grauviolett}
-        X208: {name: RLM 76 Lichtblau}
-        X209: {name: RLM 79 Sandgelb}
-        X210: {name: RLM 81 Brunviolett}
+        X208: {name: RLM 76 Lichtblau, finish: Gloss}
+        X209: {name: RLM 79 Sandgelb, finish: Gloss}
+        X210: {name: RLM 81 Brunviolett, finish: Gloss}
         X213: {name: RLM 04 Gelb}
-        X214: {name: RLM 78 Hellblau}
-        X215: {name: RLM 80 Grun}
+        X214: {name: RLM 78 Hellblau, finish: Gloss}
+        X215: {name: RLM 80 Grun, finish: Gloss}
         X216: {name: RLM 01 Silver, metallic: true}
-        X217: {name: RLM 23 Rot}
-        X218: {name: RLM 24 Dunkelblau}
-        X219: {name: RLM 61 Dunkelbraun}
-        X220: {name: RLM 62 Grun}
+        X217: {name: RLM 23 Rot, finish: Gloss}
+        X218: {name: RLM 24 Dunkelblau, finish: Gloss}
+        X219: {name: RLM 61 Dunkelbraun, finish: Gloss}
+        X220: {name: RLM 62 Grun, finish: Gloss}
         X221: {name: RLM 63 Lichtgrau}
         X222: {name: RLM 72 Grun}
-        X223: {name: RLM 73 Grun}
-        X224: {name: RLM 79a Sand Braun}
-        X225: {name: RLM 82 Hellgrun}
-        X226: {name: RLM 83 Dunkelgrun}
-        X241: {name: WWI Topside Green}
-        X242: {name: WWI Topside Purple}
-        X243: {name: WWI Underside Blue}
-        X251: {name: RAL 6014 Gelboliv}
+        X223: {name: RLM 73 Grun, finish: Gloss}
+        X224: {name: RLM 79a Sand Braun, finish: Gloss}
+        X225: {name: RLM 82 Hellgrun, finish: Gloss}
+        X226: {name: RLM 83 Dunkelgrun, finish: Gloss}
+        X241: {name: WWI Topside Green, finish: Gloss}
+        X242: {name: WWI Topside Purple, finish: Gloss}
+        X243: {name: WWI Underside Blue, finish: Gloss}
+        X251: {name: RAL 6014 Gelboliv, finish: Gloss}
         X252: {name: RAL 9001 Weissaluminium, metallic: true}
-        X253: {name: RAL 2005 Leuchtorange}
-        X254: {name: RAL 7012 Basaltgrau}
+        X253: {name: RAL 2005 Leuchtorange, finish: Gloss}
+        X254: {name: RAL 7012 Basaltgrau, finish: Gloss}
         X255: {name: RAL 7001 Silbergrau}
         X256: {name: RAL 7009 Grungrau}
         X257: {name: RAL 7030 Steingrau}
-        X258: {name: RAL 7037 Staubgrau}
-        X259: {name: RAL 7039 Quarzgrau}
+        X258: {name: RAL 7037 Staubgrau, finish: Gloss}
+        X259: {name: RAL 7039 Quarzgrau, finish: Gloss}
         X260: {name: RAL 7035 Lichtgrau}
         X261: {name: RAL 6003 Light Green}
-        X262: {name: RAL 7021 Dark Grey}
+        X262: {name: RAL 7021 Dark Grey, finish: Gloss}
         X263: {name: RAL 7023 Dark Grey}
         X264: {name: RAL 5008 Graublau}
         X301: {name: Boeing Grey}
@@ -177,13 +187,13 @@ xtracolor:
         X305: {name: S.W. Airlines Desert Gold, metallic: false}
         X306: {name: British Midland Blue}
         X307: {name: Aer Lingus Green}
-        X308: {name: Korean Air Blue}
+        X308: {name: Korean Air Blue, finish: Gloss}
         X309: {name: Asiana Airlines Warm Grey}
         X311: {name: Aer Lingus Green New Scheme}
         X312: {name: KLM Bright Blue 1996}
         X314: {name: Broadmoor Light Peach.}
         X315: {name: Broadmoor Bordeaux Red.}
-        X316: {name: The Simpsons Yellow}
+        X316: {name: The Simpsons Yellow, finish: Gloss}
         X317: {name: Thrifty Blue.}
         X318: {name: Security Service Blue}
         X319: {name: Crested Butte Purple}
@@ -197,7 +207,7 @@ xtracolor:
         X336: {name: British Midland Blue 1997}
         X337: {name: British Midland Grey 1997}
         X338: {name: SAS Light Grey 1999}
-        X339: {name: SAS Red/Orange}
+        X339: {name: SAS Red/Orange, finish: Gloss}
         X340: {name: Northwest Red}
         X341: {name: Northwest Grey}
         X342: {name: United Dark Blue}
@@ -207,8 +217,8 @@ xtracolor:
         X349: {name: FedEx Purple 1999}
         X351: {name: Japanese Army Green}
         X352: {name: Japanese Army Grey}
-        X353: {name: Imperial Japanese Navy/IJN Green}
-        X354: {name: Imperial Japanese Navy/IJN Grey}
+        X353: {name: Imperial Japanese Navy/IJN Green, finish: Gloss}
+        X354: {name: Imperial Japanese Navy/IJN Grey, finish: Gloss}
         X355: {name: Interior Metallic Blue, metallic: true}
         X357: {name: US Airways Dark Blue}
         X358: {name: US Airways Grey}
@@ -220,14 +230,14 @@ xtracolor:
         X364: {name: Southwest Airlines Canyon Blue}
         X365: {name: Air Tran Blue/Green}
         X366: {name: Air Tran Tan}
-        X367: {name: Virgin Atlantic Grey}
+        X367: {name: Virgin Atlantic Grey, finish: Gloss}
         X368: {name: Mica 1}
         X369: {name: Mica 2}
         X374: {name: Frecce Tricolori Dark Blue}
-        X377: {name: Bleu de Mirage}
+        X377: {name: Bleu de Mirage, finish: Gloss}
         X378: {name: Gris Aluminium, metallic: true}
-        X395: {name: Mirage 2000 Light Blue Grey}
-        X396: {name: Mirage 2000 Dark Blue Grey}
+        X395: {name: Mirage 2000 Light Blue Grey, finish: Gloss}
+        X396: {name: Mirage 2000 Dark Blue Grey, finish: Gloss}
         X401: {name: Canvas Tan, finish: Matte}
         X402: {name: Olive, finish: Matte}
         X403: {name: Interior Grey, finish: Matte}
@@ -241,22 +251,22 @@ xtracolor:
         X501: {name: Silver, metallic: true}
         X502: {name: Natural Steel, metallic: true}
         X503: {name: Oily Steel, metallic: true}
-        X504: {name: Exhaust}
-        X505: {name: Tyre/Tire Black}
+        X504: {name: Exhaust, finish: Matte}
+        X505: {name: Tyre/Tire Black, finish: Matte}
         X506: {name: Gunmetal, metallic: true}
         X508: {name: Burnt Iron, metallic: true}
         X601: {name: Sukhoi Su-27 Flanker Medium Blue}
         X603: {name: Sukhoi Su-27 Flanker Blue/Grey}
-        X611: {name: MiG-29 Grey Green}
-        X612: {name: MiG-29 Grey}
+        X611: {name: MiG-29 Grey Green, finish: Gloss}
+        X612: {name: MiG-29 Grey, finish: Gloss}
         X627: {name: Grey Nose Cone/Di-Electric Panels}
         X628: {name: Soviet Wheel Hub Green}
-        X629: {name: Soviet Interior Blue/Green}
-        X800: {name: RAL 7021 Schwartzgrau}
-        X801: {name: RAL 8002 Signalbraun}
-        X802: {name: RAL 7016 Anthracitgrau}
-        X803: {name: RAL 8000 Grunbraun}
-        X804: {name: RAL 7008 Khakibraun}
+        X629: {name: Soviet Interior Blue/Green, finish: Matte}
+        X800: {name: RAL 7021 Schwartzgrau, finish: Gloss}
+        X801: {name: RAL 8002 Signalbraun, finish: Gloss}
+        X802: {name: RAL 7016 Anthracitgrau, finish: Gloss}
+        X803: {name: RAL 8000 Grunbraun, finish: Gloss}
+        X804: {name: RAL 7008 Khakibraun, finish: Gloss}
         X805: {name: Dunkelgelb}
         X806: {name: RAL 6003 Olivgrun}
         X807: {name: RAL 8017 Schokoladebraun}
@@ -278,10 +288,106 @@ xtracolor:
       status: discontinued
       paints:
         X134: {name: FS16307 Grey}
-        X146: {name: FS15183 Bright Blue}
+        X146: {name: FS15183 Bright Blue, finish: Gloss}
         X379: {name: F.A.R. Chamois}
-        X391: {name: Vert Fonce}
+        X391: {name: Vert Fonce, finish: Gloss}
         X392: {name: Vert Fonce 2}
         X608: {name: Mil Mi-28 Dark Green}
         X617: {name: 'MiG-29 Tan, Czech colour'}
         X620: {name: 'MiG-29 Lt.Green, Czech'}
+    # The archive has no page of these. Two dealers have them on their shelves.
+    - set: Xtracolor
+      statedBy: shop
+      url: https://www.flashie.nl/A/xtracolor.html
+      paints:
+        X039: {name: RAF Anti-Flash Pale Roundel Blue BS172, finish: Gloss}
+        X044: {name: RAF WWII Roundel Red, finish: Gloss}
+        X045: {name: RAF WWII Roundel Blue, finish: Gloss}
+        X047: {name: RAF Light Mediterranean Blue, finish: Gloss}
+        X048: {name: RAF Dark Mediterranean Blue, finish: Gloss}
+        X049: {name: RAF Light Earth, finish: Gloss}
+        X154: {name: B-52 Dark Drab}
+        X161: {name: FS28913 Fluorescent Red/Orange USN Trainers}
+        X265: {name: RAL 8008 Olivbraun, finish: Gloss}
+        X266: {name: RAL 7044 Seidengrau}
+        X313: {name: City Bird Green}
+        X326: {name: DN9530 Sand Kuwait A-4KU}
+        X335: {name: Sabena Blue}
+        X343: {name: United Grey}
+        X370: {name: Helvetic Magenta}
+        X375: {name: OTAN Gris Vert Foncé}
+        X381: {name: WWII FAF Vert Emaillite}
+        X389: {name: WWII FAF Gris Bleu Clair}
+        X393: {name: WWII FAF Bleu de Nuit}
+        X394: {name: WWII FAF Chamois}
+        X500: {name: Duralumin, metallic: true}
+        X550: {name: BEA Blue 1960}
+        X551: {name: BEA Grey 1960, finish: Gloss}
+        X552: {name: BEA Red 1960}
+        X553: {name: Air Canada Boeing 777 Blue}
+        X554: {name: British Caledonian Yellow, finish: Gloss}
+        X555: {name: 'Thomson''s Light Blue'}
+        X556: {name: 'Thomson''s Dark Blue'}
+        X602: {name: Sukhoi Su-27 Flanker Pale Blue}
+        X604: {name: Mil Mi-24 Stone}
+        X605: {name: Mil Mi-24 Dark Grey/Green}
+        X618: {name: 'MiG-29 Dark Green, Czech'}
+        XDBB: {name: Matt Base Coat Light Gull Grey, type: Primer, finish: Matte, volumeMl: 75, container: bottle}
+        XDSS: {name: Satin Varnish, type: Varnish, finish: Satin, volumeMl: 75, container: bottle}
+    # Only the chart that the plastic modellers of Stockholm keep names these. No dealer that we read has them any more.
+    - set: Xtracolor
+      statedBy: community
+      status: suspected-discontinued
+      url: https://www.ipmsstockholm.se/home/urbans-colour-reference-charts-part-ii/urbans-colour-reference-charts-xtracolor/
+      paints:
+        X033: {name: 'RAF Mixed Green, 31 Squadron'}
+        X035: {name: RAF PRU Mauve}
+        X041: {name: 'Deep Cream BS353, Llanbedr drones'}
+        X144: {name: FS14086 Dark Green}
+        X155: {name: FS14091 Dark Green}
+        X310: {name: VASP Blue}
+        X320: {name: Air Canada Teal Green}
+        X325: {name: DN9529 Light Grey Kuwait A-4KU}
+        X327: {name: DN9531 Brown Kuwait A-4KU}
+        X328: {name: Light Tan Abu Dhabi Hawk Mk.63}
+        X371: {name: KLM Pale Grey 2004}
+        X376: {name: OTAN Gris Bleu Foncé}
+        X380: {name: FAR Sable}
+        X382: {name: WWII FAF Chocolat}
+        X383: {name: WWII FAF Vert Tableau}
+        X384: {name: WWII FAF Kaki}
+        X385: {name: WWII FAF Vert}
+        X386: {name: WWII FAF Ombre Calcinée}
+        X387: {name: WWII FAF Terre de Sienne}
+        X388: {name: WWII FAF Gris Bleu Foncé}
+        X390: {name: WWII FAF Gris Foncé}
+        X507: {name: Gold, metallic: true}
+        X606: {name: Mil Mi-24 Blue}
+        X607: {name: Mil Mi-28 Light Grey Green}
+        X609: {name: Mil Mi-28 Tan}
+        X610: {name: Mil Mi-28 Sand}
+        X613: {name: 'MiG-29 Tan, East German'}
+        X614: {name: 'MiG-29 Brown, East German'}
+        X615: {name: 'MiG-29 Light Green, East German'}
+        X616: {name: 'MiG-29 Dark Green, East German'}
+        X619: {name: 'MiG-23/29 Red/Brown, Czech'}
+        X622: {name: 'MiG-23 Dark Green, Czech'}
+        X623: {name: 'MiG-23 Green, Czech'}
+        X624: {name: 'MiG-23 Tan, Czech'}
+        X625: {name: 'MiG-29 Grey/Blue, Czech undersurface'}
+        X626: {name: 'MiG-23 Light Blue, Czech undersurface rear'}
+        X701: {name: Ilmavoimat Oliivin Vihreä (Olive Green)}
+        X702: {name: Ilmavoimat Vaalean Harmaa 1934-1944 (Light Grey)}
+        X703: {name: Ilmavoimat Kans.tunn. Sininen (National Marking Blue)}
+        X704: {name: Ilmavoimat Musta 1940-1948 (Black)}
+        X705: {name: Ilmavoimat Harjoituskoneoranssi (Trainer Orange)}
+        X706: {name: Ilmavoimat Keltainen (Yellow)}
+        X707: {name: Ilmavoimat Vaalean Sininen 1942-1954 (Light Blue)}
+        X708: {name: Ilmavoimat Tummanruskea 1980- (Dark Brown)}
+        X709: {name: Ilmavoimat Pronssin Vihreä 1980- (Bronze Green)}
+        X710: {name: Ilmavoimat Vaalean Harmaa (Light Grey)}
+        X775: {name: Swedish Air Force Olivgrön 328}
+        X776: {name: Swedish Air Force Mörkblå 438}
+        X777: {name: Swedish Air Force Blågrå 058}
+        XDFF: {name: Flat Varnish, type: Varnish, finish: Matte, volumeMl: 75, container: bottle}
+        XDTT: {name: Enamel Thinners, type: Technical, volumeMl: 70, container: bottle}

@@ -19,6 +19,9 @@ xtracrylix:
     - title: Xtracrylix XA1203, a page of Hannants' shop, August 2014
       url: https://web.archive.org/web/20140821193825/http://www.hannants.co.uk/product/XA1203
       read: '2026-12-27'
+    - title: Xtracrylix on the shelf of Flash Aviation Shop
+      url: https://www.flashie.nl/A/xtracrylix.html
+      read: '2026-12-28'
   replaces: {XA1226: XA1212, XA1225: XA1211}
   ranges:
     - set: Xtracrylix
@@ -110,3 +113,10 @@ xtracrylix:
         XA1816: {name: British Khaki Drab}
         XA1817: {name: British Dark Earth}
         XA1818: {name: German Tank Interior Cream}
+    # The archive has no page of these. A dealer has them on its shelf.
+    - set: Xtracrylix
+      statedBy: shop
+      url: https://www.flashie.nl/A/xtracrylix.html
+      paints:
+        XA1050: {name: RAL 3003 Ruby Red}
+        XA1800: {name: RAL 7021 Panzer Grey}
