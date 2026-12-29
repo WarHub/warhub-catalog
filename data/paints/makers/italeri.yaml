@@ -15,6 +15,7 @@ harvest:
   - {set: Acrylic Paint, shelves: [G], finish: Gloss}
   - {set: Acrylic Paint, shelves: [MF, MG], metallic: true}
   - {set: Acrylic Paint, codes: '\d{4}AP'}
+  barcodes: {begin: 8001283, article: '(\d{4}AP)'}
   paints: # misprinted on the page
     4640AP: {name: Marrone Mimetico 1}
     4714AP: {name: Insignia Red}

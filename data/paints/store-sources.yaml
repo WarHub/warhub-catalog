@@ -117,6 +117,17 @@ gaianotes:
       onPage: >-
         \\"name\\":\\"Gaianotes [^"\\]*(?:(?<=[ -])(?<sku>(?:EX|EV|NC|NTC|EL|GP|PB|WM)-\d+|T-\d+[smL])|(?<=[^A-Z]-)(?<sku>\d{3})(?= )) ?(?<name>[^"\\]*)\\",(?:(?!\\"name\\":).)*?\\"sku\\":\\"(?<ean>\d{13})\\"
 
+italeri:
+  # The maker's shop states no barcode.
+  stores:
+    # Its number is `ital`, `it`, `i` or nothing and the maker's.
+    - id: 1001hobbies
+      platform: pages
+      baseUrl: https://www.1001hobbies.fr
+      rps: 0.3
+      sitemaps: *1001hobbies
+      inAddress: '/\d+-italeri-(?:it(?:al)?|i)?(?<sku>\d{4}ap)-(?<name>.*)-(?<ean>\d{8,14})\.html$'
+
 mr-hobby:
   # mr-hobby.com is series-level ("Mr.COLOR C1~C189" is ONE page) and carries no JAN/EAN, no
   # per-colour page and no hex chip anywhere, EN or JA (live-probed 2026-07-24; see
