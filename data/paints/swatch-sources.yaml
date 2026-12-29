@@ -2305,8 +2305,9 @@ van-gogh:
     - {id: colour-list, type: stated, source: royal-talens-shop}
 badger:
   # The charts of the lists in data/paints/lists/badger.yaml. All are prints in four colours, so what they cannot show is left
-  # out: metallic, iridescent and neon paints. So is Midnight Blue (D6-177), which the chart shows in the brown of Muddy
-  # Brown. The coats have no sample.
+  # out: neon paints, and the metals of Minitaire and Modelflex, which have one yellow for two golds and one drawn grain for every
+  # silver. So is Midnight Blue (D6-177), which the chart shows in the brown of Muddy Brown. The metals and iridescents of RC Air
+  # have a flat field each. The coats have no sample.
   # Stynylrez has no colours: its two charts, of 2017 and of today, show Olive Green, Neutral and Ebony Flesh otherwise.
   charts:
     # The chart of Minitaire has two columns of 42 rows. A cell begins in the names, because a dark chip in its black frame
@@ -2351,6 +2352,17 @@ badger:
       codePattern: 'RCA-3([01]\d|2[0-3])'
       pages: [1]
       sample: { dx: -4, dy: -36, width: 30, height: 20 }
+    # By place, because the page has the codes in its table too. Metallic Light Silver (332) is left out: its field is the white of the
+    # paper.
+    - id: rc-air-2022-metals
+      type: grid-image
+      url: https://web.archive.org/web/20250521214022id_/https://www.badgerairbrush.com/PDF/RC%20Air%20Color%20Chart%2007-11-22.pdf
+      page: 1
+      grid: { cellWidth: 45.5, cellHeight: 29 }
+      places: { RCA-331: { x: 420.3, y: 397 }, RCA-333: { x: 541, y: 397 }, RCA-334: { x: 601.4, y: 397 }, RCA-335: { x: 661.6, y: 397 }, RCA-336: { x: 723.1, y: 397 },
+        RCA-337: { x: 420.3, y: 449.9 }, RCA-338: { x: 480.5, y: 449.9 }, RCA-339: { x: 541, y: 449.9 }, RCA-340: { x: 601.4, y: 449.9 }, RCA-341: { x: 420.3, y: 526.9 },
+        RCA-342: { x: 480.5, y: 526.9 }, RCA-343: { x: 541, y: 526.9 }, RCA-344: { x: 601.4, y: 526.9 }, RCA-345: { x: 661.6, y: 526.9 }, RCA-346: { x: 723.1, y: 526.9 } }
+      sample: { x0: 0.2, y0: 0.2, x1: 0.8, y1: 0.8 }
 sunin7:
   # The maker's site is gone, so both charts are read from the web archive. Each patch is one flat tone. 015, an orange, is
   # printed in the red of 003, and the clear ones have no colour: these cells are skipped, and their codes not listed.
