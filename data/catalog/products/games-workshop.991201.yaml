@@ -9,11 +9,11 @@ products:
     gameSystems: [warhammer-40k]
     faction: adeptus-custodes
     category: miniatures
-    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: out_of_stock
-    firstSeen: '2026-08-22'
+    basis: {status: maker, category: mapped, gameSystems: stated}
     priceGbp: 29.0
+    priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/adeptus-custodes-blade-champion-2022
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99070108010_ACBladeChampionLead.jpg
     evidence: [mfr-gw-algolia:prod4920184-99120143001, mfr-gw-trade:99120143001]
@@ -26,11 +26,11 @@ products:
     gameSystems: [warhammer-40k]
     faction: adeptus-custodes
     category: miniatures
-    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: out_of_stock
-    firstSeen: '2026-07-13'
+    basis: {status: maker, category: mapped, gameSystems: stated}
     priceGbp: 29.5
+    priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/Captain-general-Trajann-Valoris-2018
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120108012_GeneralTrajannValoris01.jpg
     evidence:
@@ -45,13 +45,12 @@ products:
     gameSystems: [warhammer-40k]
     faction: adeptus-custodes
     category: miniatures
-    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: out_of_stock
-    firstSeen: '2026-10-04'
+    basis: {status: maker, category: mapped, gameSystems: stated}
+    releaseDate: '2026-10-17'
     priceGbp: 109.0
-    priceEur: 139.0
-    priceCad: 180.2
+    priceDate: '2026-10-04'
     url: https://www.warhammer.com/en-GB/shop/combat-patrol-adeptus-custodes-2026
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120143014_AdeptusCustodesCombatPatrol01.jpg
     evidence:
@@ -65,10 +64,12 @@ products:
     productCode: '99120199005'
     gameSystems: [warhammer-40k]
     category: terrain
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-11-14'
+    basis: {status: archive, category: code, gameSystems: code}
+    firstListed: '2014-11-04'
+    lastListed: '2014-11-04'
     priceGbp: 20.0
+    priceDate: '2014-11-04'
     url: https://web.archive.org/web/20141104010251/http://www.games-workshop.com:80/en-GB/Basilica-Administratum
     evidence: [arc-gw-webstore:/en-GB/Basilica-Administratum]
   - id: games-workshop/99120199006
@@ -76,10 +77,12 @@ products:
     productCode: '99120199006'
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    firstListed: '2014-07-15'
+    lastListed: '2014-07-15'
     priceGbp: 70.0
+    priceDate: '2014-07-15'
     url: https://web.archive.org/web/20140715180220/http://www.games-workshop.com:80/en-GB/Imperial-Sector
     evidence: [arc-gw-webstore:/en-GB/Imperial-Sector]
   - id: games-workshop/99120199008
@@ -87,10 +90,12 @@ products:
     productCode: '99120199008'
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    firstListed: '2014-08-02'
+    lastListed: '2014-08-02'
     priceGbp: 20.0
+    priceDate: '2014-08-02'
     url: https://web.archive.org/web/20140802151933/http://www.games-workshop.com:80/en-GB/Sanctum-Imperialis
     evidence: [arc-gw-webstore:/en-GB/Sanctum-Imperialis]
   - id: games-workshop/99120199009
@@ -98,10 +103,12 @@ products:
     productCode: '99120199009'
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    firstListed: '2014-08-02'
+    lastListed: '2014-08-02'
     priceGbp: 20.0
+    priceDate: '2014-08-02'
     url: https://web.archive.org/web/20140802151928/http://www.games-workshop.com:80/en-GB/Manufactorum
     evidence: [arc-gw-webstore:/en-GB/Manufactorum]
   - id: games-workshop/99120199014
@@ -109,10 +116,12 @@ products:
     productCode: '99120199014'
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    firstListed: '2015-07-23'
+    lastListed: '2015-07-23'
     priceGbp: 25.0
+    priceDate: '2015-07-23'
     url: https://web.archive.org/web/20150723003309/http://www.games-workshop.com:80/en-GB/Shrine-of-The-Aquila;jsessionid=80E7F45CA11998DC6D55E407D97D0FE1?
     evidence: [arc-gw-webstore:/en-GB/Shrine-of-The-Aquila]
   - id: games-workshop/99120199015
@@ -120,10 +129,12 @@ products:
     productCode: '99120199015'
     gameSystems: [warhammer-40k]
     category: terrain
-    basis: {gameSystems: classified, category: code}
     status: discontinued
-    firstSeen: '2026-07-13'
+    basis: {status: archive, category: code, gameSystems: classified}
+    firstListed: '2014-10-06'
+    lastListed: '2014-10-06'
     priceGbp: 18.0
+    priceDate: '2014-10-06'
     url: https://web.archive.org/web/20141006074800/http://www.games-workshop.com:80/en-GB/Aegis-Defence-Line
     evidence: [arc-gw-webstore:/en-GB/Aegis-Defence-Line]
   - id: games-workshop/99120199016
@@ -131,10 +142,12 @@ products:
     productCode: '99120199016'
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    firstListed: '2014-04-14'
+    lastListed: '2014-04-14'
     priceGbp: 30.0
+    priceDate: '2014-04-14'
     url: https://web.archive.org/web/20140414034419/http://www.games-workshop.com:80/en-GB/Skyshield-Landing-Pad
     evidence: [arc-gw-webstore:/en-GB/Skyshield-Landing-Pad]
   - id: games-workshop/99120199023
@@ -142,10 +155,12 @@ products:
     productCode: '99120199023'
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    firstListed: '2014-07-29'
+    lastListed: '2014-07-29'
     priceGbp: 18.0
+    priceDate: '2014-07-29'
     url: https://web.archive.org/web/20140729225813/http://www.games-workshop.com:80/en-GB/Honoured-Imperium
     evidence: [arc-gw-webstore:/en-GB/Honoured-Imperium]
   - id: games-workshop/99120199026
@@ -153,10 +168,12 @@ products:
     productCode: '99120199026'
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    firstListed: '2016-01-11'
+    lastListed: '2016-01-11'
     priceGbp: 25.0
+    priceDate: '2016-01-11'
     url: https://web.archive.org/web/20160111220821/http://www.games-workshop.com:80/en-GB/Wall-of-Martyrs-Imperial-Defence-Line;jsessionid=7225B36C08706F7B79146C28C828EEC9?
     evidence: [arc-gw-webstore:/en-GB/Wall-of-Martyrs-Imperial-Defence-Line]
   - id: games-workshop/99120199027
@@ -164,10 +181,12 @@ products:
     productCode: '99120199027'
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    firstListed: '2014-04-21'
+    lastListed: '2014-04-21'
     priceGbp: 18.0
+    priceDate: '2014-04-21'
     url: https://web.archive.org/web/20140421030050/http://www.games-workshop.com:80/en-GB/Wall-of-Martyrs-Imperial-Defence-Emplacement
     evidence: [arc-gw-webstore:/en-GB/Wall-of-Martyrs-Imperial-Defence-Emplacement]
   - id: games-workshop/99120199028
@@ -175,10 +194,12 @@ products:
     productCode: '99120199028'
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    firstListed: '2014-04-14'
+    lastListed: '2014-04-14'
     priceGbp: 20.0
+    priceDate: '2014-04-14'
     url: https://web.archive.org/web/20140414034455/http://www.games-workshop.com:80/en-GB/Wall-of-Martyrs-Imperial-Bunker
     evidence: [arc-gw-webstore:/en-GB/Wall-of-Martyrs-Imperial-Bunker]
   - id: games-workshop/99120199029
@@ -186,10 +207,12 @@ products:
     productCode: '99120199029'
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    firstListed: '2014-04-14'
+    lastListed: '2014-04-14'
     priceGbp: 30.0
+    priceDate: '2014-04-14'
     url: https://web.archive.org/web/20140414034506/http://www.games-workshop.com:80/en-GB/Wall-of-Martyrs-Vengeance-Weapon-Battery
     evidence: [arc-gw-webstore:/en-GB/Wall-of-Martyrs-Vengeance-Weapon-Battery]
   - id: games-workshop/99120199030
@@ -197,10 +220,12 @@ products:
     productCode: '99120199030'
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    firstListed: '2014-04-14'
+    lastListed: '2014-04-14'
     priceGbp: 40.0
+    priceDate: '2014-04-14'
     url: https://web.archive.org/web/20140414034449/http://www.games-workshop.com:80/en-GB/Wall-of-Martyrs-Firestorm-Redoubt
     evidence: [arc-gw-webstore:/en-GB/Wall-of-Martyrs-Firestorm-Redoubt]
   - id: games-workshop/99120199031
@@ -208,10 +233,12 @@ products:
     productCode: '99120199031'
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    firstListed: '2014-04-22'
+    lastListed: '2014-04-22'
     priceGbp: 70.0
+    priceDate: '2014-04-22'
     url: https://web.archive.org/web/20140422221809/http://www.games-workshop.com:80/en-GB/Wall-of-Martyrs-Aquila-Strongpoint
     evidence: [arc-gw-webstore:/en-GB/Wall-of-Martyrs-Aquila-Strongpoint]
   - id: games-workshop/99120199032
@@ -219,10 +246,12 @@ products:
     productCode: '99120199032'
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    firstListed: '2014-04-14'
+    lastListed: '2014-04-14'
     priceGbp: 150.0
+    priceDate: '2014-04-14'
     url: https://web.archive.org/web/20140414034500/http://www.games-workshop.com:80/en-GB/Wall-of-Martyrs-Tempestus-Firebase
     evidence: [arc-gw-webstore:/en-GB/Wall-of-Martyrs-Tempestus-Firebase]
   - id: games-workshop/99120199033
@@ -230,10 +259,12 @@ products:
     productCode: '99120199033'
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    firstListed: '2015-04-11'
+    lastListed: '2015-04-11'
     priceGbp: 50.0
+    priceDate: '2015-04-11'
     url: https://web.archive.org/web/20150411064109/http://www.games-workshop.com/en-GB/Plasma-Obliterator
     evidence: [arc-gw-webstore:/en-GB/Plasma-Obliterator]
   - id: games-workshop/99120199034
@@ -241,10 +272,12 @@ products:
     productCode: '99120199034'
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    firstListed: '2015-04-16'
+    lastListed: '2015-04-16'
     priceGbp: 22.5
+    priceDate: '2015-04-16'
     url: https://web.archive.org/web/20150416023304/http://www.games-workshop.com:80/en-GB/Promethium-Relay-Pipes
     evidence: [arc-gw-webstore:/en-GB/Promethium-Relay-Pipes]
   - id: games-workshop/99120199035
@@ -252,10 +285,12 @@ products:
     productCode: '99120199035'
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    firstListed: '2014-10-06'
+    lastListed: '2014-10-06'
     priceGbp: 22.5
+    priceDate: '2014-10-06'
     url: https://web.archive.org/web/20141006074605/http://www.games-workshop.com:80/en-GB/Quake-Cannon-Craters
     evidence: [arc-gw-webstore:/en-GB/Quake-Cannon-Craters]
   - id: games-workshop/99120199036
@@ -263,10 +298,12 @@ products:
     productCode: '99120199036'
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    firstListed: '2015-11-21'
+    lastListed: '2015-11-21'
     priceGbp: 150.0
+    priceDate: '2015-11-21'
     url: https://web.archive.org/web/20151121212435/http://www.games-workshop.com/en-GB/Relicos-Militarum
     evidence: [arc-gw-webstore:/en-GB/Relicos-Militarum]
   - id: games-workshop/99120199037
@@ -274,10 +311,12 @@ products:
     productCode: '99120199037'
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    firstListed: '2016-09-07'
+    lastListed: '2016-09-07'
     priceGbp: 60.0
+    priceDate: '2016-09-07'
     url: https://web.archive.org/web/20160907191008/https://www.games-workshop.com/en-GB/Voidshield-Generator-2016
     evidence: [arc-gw-webstore:/en-GB/Voidshield-Generator-2016]
   - id: games-workshop/99120199038
@@ -288,10 +327,13 @@ products:
     supersededBy: games-workshop/99120199092
     gameSystems: [warhammer-40k]
     category: terrain
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    releaseDate: '2016-06-11'
+    lastListed: '2019-10-22'
+    withdrawnDate: '2020-10-05'
     priceGbp: 32.5
+    priceDate: '2019-10-22'
     url: https://web.archive.org/web/20191022135825/https://www.games-workshop.com/en-GB/Munitorum-Armoured-Containers?_requestid=3508644
     evidence: [arc-gw-webstore:/en-GB/Munitorum-Armoured-Containers, mfr-gw-trade:99120199038]
   - id: games-workshop/99120199039
@@ -302,11 +344,13 @@ products:
     gameSystems: [warhammer-40k]
     category: hobby-auxiliary
     role: basing
-    basis: {gameSystems: classified, category: mapped, role: mapped}
     status: discontinued
     availability: in_stock
-    firstSeen: '2026-07-13'
-    priceGbp: 25.65
+    basis: {status: maker, category: mapped, role: mapped, gameSystems: classified}
+    firstListed: '2016-05-28'
+    withdrawnDate: '2026-01-05'
+    priceGbp: 20.0
+    priceDate: '2016-05-28'
     url: https://www.gamenerdz.com/warhammer-40k-sector-imperialis-32mm-round-bases
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/products/gwxxxx-sector-imperialis-32mm-bases.jpg?v=1560791685
     evidence:
@@ -322,10 +366,12 @@ products:
     gameSystems: [warhammer-40k]
     category: hobby-auxiliary
     role: basing
-    basis: {gameSystems: code, category: code, role: code}
     status: discontinued
-    firstSeen: '2026-07-13'
+    basis: {status: maker, category: code, role: code, gameSystems: code}
+    firstListed: '2016-05-28'
+    withdrawnDate: '2026-02-09'
     priceGbp: 20.0
+    priceDate: '2016-05-28'
     url: https://www.radaddel.de/sector-imperialis-25mm-and-40mm-round-bases
     evidence:
       - arc-gw-webstore:/en-GB/Sector-Imperialis-25-40MM-Round-Bases
@@ -339,10 +385,13 @@ products:
     gameSystems: [warhammer-40k]
     category: hobby-auxiliary
     role: basing
-    basis: {gameSystems: code, category: code, role: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, role: code, gameSystems: code}
+    firstListed: '2016-05-28'
+    lastListed: '2016-05-28'
+    withdrawnDate: '2024-04-08'
     priceGbp: 20.0
+    priceDate: '2016-05-28'
     url: https://web.archive.org/web/20160528095327/https://www.games-workshop.com/en-GB/Sector-Imperialis-65-75-90MM-Oval-Bases
     evidence: [arc-gw-webstore:/en-GB/Sector-Imperialis-65-75-90MM-Oval-Bases, mfr-gw-trade:99120199041]
   - id: games-workshop/99120199042
@@ -353,10 +402,13 @@ products:
     gameSystems: [warhammer-40k]
     category: hobby-auxiliary
     role: basing
-    basis: {gameSystems: code, category: code, role: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, role: code, gameSystems: code}
+    firstListed: '2016-05-28'
+    lastListed: '2016-05-28'
+    withdrawnDate: '2022-05-02'
     priceGbp: 20.0
+    priceDate: '2016-05-28'
     url: https://web.archive.org/web/20160528095719/https://www.games-workshop.com/en-GB/Sector-Imperialis-Large-Base-Detail-Kit
     evidence: [arc-gw-webstore:/en-GB/Sector-Imperialis-Large-Base-Detail-Kit, mfr-gw-trade:99120199042]
   - id: games-workshop/99120199043
@@ -364,10 +416,12 @@ products:
     productCode: '99120199043'
     gameSystems: [warhammer-40k]
     category: terrain
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-12'
+    basis: {status: archive, category: code, gameSystems: code}
+    firstListed: '2017-02-17'
+    lastListed: '2017-02-17'
     priceGbp: 80.0
+    priceDate: '2017-02-17'
     url: https://web.archive.org/web/20170217203514/https://www.games-workshop.com/en-GB/Deathworld-Forest
     evidence: [arc-gw-webstore:/en-GB/Deathworld-Forest]
   - id: games-workshop/99120199044
@@ -377,10 +431,12 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-40k]
     category: terrain
-    basis: {gameSystems: classified, category: code}
     status: discontinued
-    firstSeen: '2026-07-13'
+    basis: {status: maker, category: code, gameSystems: classified}
+    releaseDate: '2017-11-24'
+    withdrawnDate: '2022-05-02'
     priceGbp: 15.0
+    priceDate: '2017-11-21'
     url: https://www.gamenerdz.com/warhammer-40k-sector-mechanicus-thermic-plasma-regulators
     evidence:
       - arc-gw-webstore:/en-GB/Warhammer-40000-thermic-Plasma-Regulators-2017
@@ -391,10 +447,12 @@ products:
     productCode: '99120199045'
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    firstListed: '2016-11-09'
+    lastListed: '2016-11-09'
     priceGbp: 25.0
+    priceDate: '2016-11-09'
     url: https://web.archive.org/web/20161109040612/https://www.games-workshop.com/en-GB/Haemotrope-reactors
     evidence: [arc-gw-webstore:/en-GB/Haemotrope-reactors]
   - id: games-workshop/99120199046
@@ -405,10 +463,12 @@ products:
     gameSystems: [warhammer-40k]
     category: hobby-auxiliary
     role: basing
-    basis: {gameSystems: code, category: code, role: code}
     status: discontinued
-    firstSeen: '2026-07-13'
+    basis: {status: maker, category: code, role: code, gameSystems: code}
+    firstListed: '2016-11-11'
+    withdrawnDate: '2022-04-25'
     priceGbp: 20.0
+    priceDate: '2016-11-11'
     url: https://www.gamenerdz.com/warhammer-40k-hero-bases
     evidence:
       - arc-goblingaming:/products/warhammer-40000-hero-base-s
@@ -420,10 +480,12 @@ products:
     productCode: '99120199047'
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    releaseDate: '2009-07-04'
+    lastListed: '2019-10-18'
     priceGbp: 30.0
+    priceDate: '2019-10-18'
     url: https://web.archive.org/web/20191018142820/https://www.games-workshop.com/en-GB/Imperial-Bastion?_requestid=1579517
     evidence: [arc-gw-webstore:/en-GB/Imperial-Bastion]
   - id: games-workshop/99120199049
@@ -431,10 +493,12 @@ products:
     productCode: '99120199049'
     gameSystems: [warhammer-40k]
     category: terrain
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    firstListed: '2017-05-03'
+    lastListed: '2017-05-03'
     priceGbp: 30.0
+    priceDate: '2017-05-03'
     url: https://web.archive.org/web/20170503220035/https://www.games-workshop.com/en-GB/Sector-Mechanicum-Ferratonic-Furnace?_requestid=966696
     evidence: [arc-gw-webstore:/en-GB/Sector-Mechanicum-Ferratonic-Furnace]
   - id: games-workshop/99120199050
@@ -442,10 +506,12 @@ products:
     productCode: '99120199050'
     gameSystems: [warhammer-40k]
     category: terrain
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    firstListed: '2017-04-14'
+    lastListed: '2017-04-14'
     priceGbp: 30.0
+    priceDate: '2017-04-14'
     url: https://web.archive.org/web/20170414161608/https://www.games-workshop.com/en-GB/Sector-Mechanicum-Alchomite-Stack
     evidence: [arc-gw-webstore:/en-GB/Sector-Mechanicum-Alchomite-Stack]
   - id: games-workshop/99120199051
@@ -453,10 +519,12 @@ products:
     productCode: '99120199051'
     gameSystems: [warhammer-40k]
     category: terrain
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    firstListed: '2017-05-04'
+    lastListed: '2017-05-04'
     priceGbp: 35.0
+    priceDate: '2017-05-04'
     url: https://web.archive.org/web/20170504212526/https://www.games-workshop.com/en-GB/Sector-Mechanicum-Ferratonic-Incinerator-2017
     evidence: [arc-gw-webstore:/en-GB/Sector-Mechanicum-Ferratonic-Incinerator-2017]
   - id: games-workshop/99120199053
@@ -464,10 +532,12 @@ products:
     productCode: '99120199053'
     gameSystems: [warhammer-40k]
     category: terrain
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    firstListed: '2017-04-13'
+    lastListed: '2017-04-13'
     priceGbp: 45.0
+    priceDate: '2017-04-13'
     url: https://web.archive.org/web/20170413165613/https://www.games-workshop.com/en-GB/Sector-Mechanicum-Galvanic-Magnavent
     evidence: [arc-gw-webstore:/en-GB/Sector-Mechanicum-Galvanic-Magnavent]
   - id: games-workshop/99120199055
@@ -478,12 +548,13 @@ products:
     gameSystems: [warhammer-40k]
     category: hobby-auxiliary
     role: basing
-    basis: {gameSystems: classified, category: mapped, role: mapped}
     status: discontinued
     availability: in_stock
-    firstSeen: '2026-07-13'
-    priceGbp: 24.3
-    priceCad: 45.9
+    basis: {status: maker, category: mapped, role: mapped, gameSystems: classified}
+    firstListed: '2017-05-02'
+    withdrawnDate: '2026-01-19'
+    priceGbp: 20.0
+    priceDate: '2017-05-02'
     url: https://www.goblingaming.co.uk/products/sector-mechanicus-industrial-bases
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/products/sector-mechanicus-52-mixed-bases-warhammer-40k-gam.jpg?v=1560799179
     evidence:
@@ -498,12 +569,12 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-40k]
     category: terrain
-    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: in_stock
-    firstSeen: '2026-07-07'
+    basis: {status: maker, category: mapped, gameSystems: stated}
+    releaseDate: '2018-07-28'
     priceGbp: 33.5
-    priceEur: 43.0
+    priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/Sector-Imperialis-Ruins-2018
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120199056_SectorImperialisRuins01.jpg
     evidence:
@@ -522,10 +593,12 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-40k]
     category: terrain
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    releaseDate: '2018-07-28'
+    withdrawnDate: '2021-03-22'
     priceGbp: 30.0
+    priceDate: '2018-07-27'
     url: https://web.archive.org/web/20180727194600/https://www.games-workshop.com/en-GB/Sector-Imperialis-Administratum-2018
     evidence: [arc-gw-webstore:/en-GB/Sector-Imperialis-Administratum-2018, mfr-gw-trade:99120199057]
   - id: games-workshop/99120199058
@@ -535,10 +608,12 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-40k]
     category: terrain
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    releaseDate: '2019-01-19'
+    withdrawnDate: '2021-02-08'
     priceGbp: 37.5
+    priceDate: '2019-01-18'
     url: https://web.archive.org/web/20190118005001/https://www.games-workshop.com/en-GB/Sector-Imperialis-Manufactorum-2019
     evidence: [arc-gw-webstore:/en-GB/Sector-Imperialis-Manufactorum-2019, mfr-gw-trade:99120199058]
   - id: games-workshop/99120199059
@@ -548,10 +623,12 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-40k]
     category: terrain
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    releaseDate: '2018-07-28'
+    withdrawnDate: '2021-02-22'
     priceGbp: 45.0
+    priceDate: '2018-07-27'
     url: https://web.archive.org/web/20180727225430/https://www.games-workshop.com/en-GB/Sector-Imperialis-Sanctum-2018
     evidence: [arc-gw-webstore:/en-GB/Sector-Imperialis-Sanctum-2018, mfr-gw-trade:99120199059]
   - id: games-workshop/99120199063
@@ -559,10 +636,11 @@ products:
     productCode: '99120199063'
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    releaseDate: '2017-11-24'
     priceGbp: 22.5
+    priceDate: '2017-11-17'
     url: https://web.archive.org/web/20171117073200/https://www.games-workshop.com/en-GB/Warhammer-40000-Thermic-Plasma-Conduits-2017
     evidence: [arc-gw-webstore:/en-GB/Warhammer-40000-Thermic-Plasma-Conduits-2017]
   - id: games-workshop/99120199065
@@ -572,9 +650,9 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-40k]
     category: terrain
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    withdrawnDate: '2020-09-21'
     evidence: [mfr-gw-trade:99120199065]
   - id: games-workshop/99120199066
     name: Sector Mechanicus Sacristan Forgeshrine
@@ -583,12 +661,12 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-40k]
     category: terrain
-    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: out_of_stock
-    firstSeen: '2026-07-07'
+    basis: {status: maker, category: mapped, gameSystems: stated}
+    releaseDate: '2018-06-09'
     priceGbp: 41.5
-    priceEur: 53.0
+    priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/Sector-Mechanicus-Sacristan-Forgeshrine-new
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120199066_Forgeshrine01.jpg
     evidence:
@@ -604,10 +682,12 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-40k]
     category: terrain
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    releaseDate: '2018-07-28'
+    withdrawnDate: '2020-09-21'
     priceGbp: 60.0
+    priceDate: '2018-07-27'
     url: https://web.archive.org/web/20180727225500/https://www.games-workshop.com/en-GB/Sector-Imperialis-Basilicanum-2018
     evidence: [arc-gw-webstore:/en-GB/Sector-Imperialis-Basilicanum-2018, mfr-gw-trade:99120199067]
   - id: games-workshop/99120199068
@@ -615,10 +695,11 @@ products:
     productCode: '99120199068'
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    releaseDate: '2018-11-10'
     priceGbp: 125.0
+    priceDate: '2018-11-09'
     url: https://web.archive.org/web/20181109201100/https://www.games-workshop.com/en-GB/Warhammer-40000-Thermic-Plasma-Nexus-2018
     evidence: [arc-gw-webstore:/en-GB/Warhammer-40000-Thermic-Plasma-Nexus-2018]
   - id: games-workshop/99120199069
@@ -626,10 +707,11 @@ products:
     productCode: '99120199069'
     gameSystems: [warhammer-40k]
     category: terrain
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    releaseDate: '2018-11-10'
     priceGbp: 125.0
+    priceDate: '2018-11-09'
     url: https://web.archive.org/web/20181109202700/https://www.games-workshop.com/en-GB/Warhammer-40000-Munitorum-Munitions-Hub-2018
     evidence: [arc-gw-webstore:/en-GB/Warhammer-40000-Munitorum-Munitions-Hub-2018]
   - id: games-workshop/99120199071
@@ -637,10 +719,11 @@ products:
     productCode: '99120199071'
     gameSystems: [warhammer-40k]
     category: terrain
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    releaseDate: '2018-11-10'
     priceGbp: 60.0
+    priceDate: '2018-11-09'
     url: https://web.archive.org/web/20181109195400/https://www.games-workshop.com/en-GB/Warhammer-40000-Derelict-Factorum-2018
     evidence: [arc-gw-webstore:/en-GB/Warhammer-40000-Derelict-Factorum-2018]
   - id: games-workshop/99120199072
@@ -650,10 +733,12 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-40k]
     category: terrain
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    releaseDate: '2019-02-09'
+    withdrawnDate: '2021-11-01'
     priceGbp: 35.0
+    priceDate: '2019-02-08'
     url: https://web.archive.org/web/20190208020000/https://www.games-workshop.com/en-GB/Sector-Mechanicus-Tectonic-Fragdrill-2019
     evidence: [arc-gw-webstore:/en-GB/Sector-Mechanicus-Tectonic-Fragdrill-2019, mfr-gw-trade:99120199072]
   - id: games-workshop/99120199073
@@ -664,9 +749,9 @@ products:
     supersededBy: games-workshop/99120108065
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: classified, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: classified}
+    withdrawnDate: '2022-02-28'
     evidence: [mfr-gw-trade:99120199073]
   - id: games-workshop/99120199075
     name: 'Command Edtn: Battlefield Expansion Set'
@@ -675,9 +760,9 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-40k]
     category: terrain
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    withdrawnDate: '2023-06-26'
     evidence: [mfr-gw-trade:99120199075]
   - id: games-workshop/99120199076
     name: 'Battlezone: Manufactorum – Sanctum Administratus'
@@ -686,13 +771,12 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-40k]
     category: terrain
-    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: in_stock
-    firstSeen: '2026-07-07'
+    basis: {status: maker, category: mapped, gameSystems: stated}
+    firstListed: '2020-09-21'
     priceGbp: 67.0
-    priceEur: 87.0
-    priceCad: 113.05
+    priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/Battlezone-Manufactorum-Sanctum-Administratus-2020
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120199076_SanctumAdministratusLead.jpg
     evidence:
@@ -711,9 +795,9 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-40k]
     category: terrain
-    basis: {gameSystems: code, category: code}
-    status: current
-    firstSeen: '2026-07-23'
+    status: suspected-discontinued
+    basis: {status: unverified, category: code, gameSystems: code}
+    firstListed: '2020-09-21'
     evidence: [mfr-gw-trade:99120199077]
   - id: games-workshop/99120199078
     name: 'Battlezone Manufactorum: Conservators'
@@ -722,9 +806,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-40k]
     category: terrain
-    basis: {gameSystems: classified, category: code}
     status: discontinued
-    firstSeen: '2026-07-13'
+    basis: {status: maker, category: code, gameSystems: classified}
+    firstListed: '2020-09-21'
+    withdrawnDate: '2022-05-02'
     url: https://www.gamenerdz.com/warhammer-40k-battlezone-manufactorum-conservators
     evidence: [mfr-gw-trade:99120199078, ret-gamenerdz:/warhammer-40k-battlezone-manufactorum-conservators]
   - id: games-workshop/99120199079
@@ -734,9 +819,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-40k]
     category: terrain
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2021-07-26'
+    withdrawnDate: '2025-01-20'
     evidence: [mfr-gw-trade:99120199079]
   - id: games-workshop/99120199080
     name: Battlezone Mechanicus Ferratonic Furnace
@@ -745,9 +831,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-40k]
     category: terrain
-    basis: {gameSystems: classified, category: code}
     status: discontinued
-    firstSeen: '2026-07-13'
+    basis: {status: maker, category: code, gameSystems: classified}
+    firstListed: '2021-07-26'
+    withdrawnDate: '2022-05-02'
     url: https://www.gamenerdz.com/warhammer-40k-battlezone-mechanicus-ferratonic-furnace
     evidence: [mfr-gw-trade:99120199080, ret-gamenerdz:/warhammer-40k-battlezone-mechanicus-ferratonic-furnace]
   - id: games-workshop/99120199082
@@ -757,12 +844,11 @@ products:
     eanConfidence: confirmed
     gameSystems: [kill-team]
     category: terrain
-    basis: {gameSystems: override, category: code}
     status: current
     availability: out_of_stock
-    firstSeen: '2026-07-07'
+    basis: {status: maker, category: code, gameSystems: override}
     priceGbp: 38.5
-    priceCad: 78.0
+    priceDate: '2026-07-23'
     url: https://www.warhammer.com/en-GB/shop/killzone-upgrade-compound-siege-2025
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120199082_KillzoneUpgradeCompoundSiege1.jpg
     evidence:
@@ -777,9 +863,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [kill-team]
     category: terrain
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2021-02-15'
+    withdrawnDate: '2021-07-19'
     evidence: [mfr-gw-trade:99120199086]
   - id: games-workshop/99120199087
     name: 'Killzone: Sector Mechanicus'
@@ -788,9 +875,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [kill-team]
     category: terrain
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2021-02-15'
+    withdrawnDate: '2021-07-19'
     evidence: [mfr-gw-trade:99120199087]
   - id: games-workshop/99120199088
     name: 'Killzone: Sector Fronteris'
@@ -799,9 +887,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [kill-team]
     category: terrain
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2021-02-15'
+    withdrawnDate: '2021-07-19'
     evidence: [mfr-gw-trade:99120199088]
   - id: games-workshop/99120199089
     name: 'Killzone: Chalnath'
@@ -810,19 +899,22 @@ products:
     eanConfidence: confirmed
     gameSystems: [kill-team]
     category: terrain
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2022-03-07'
+    withdrawnDate: '2022-12-12'
     evidence: [mfr-gw-trade:99120199089]
   - id: games-workshop/99120199091
     name: Armies of Vengeance
     productCode: '99120199091'
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    releaseDate: '2019-12-25'
+    lastListed: '2019-12-28'
     priceGbp: 85.0
+    priceDate: '2019-12-28'
     url: https://web.archive.org/web/20191228050000/https://www.games-workshop.com/en-GB/Dark-Vengeance-Boxed-Set-MTO-2019
     evidence: [arc-gw-webstore:/en-GB/Dark-Vengeance-Boxed-Set-MTO-2019]
   - id: games-workshop/99120199092
@@ -833,12 +925,12 @@ products:
     supersedes: [games-workshop/99120199038]
     gameSystems: [warhammer-40k]
     category: terrain
-    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: in_stock
-    firstSeen: '2026-07-07'
+    basis: {status: maker, category: mapped, gameSystems: stated}
+    firstListed: '2020-09-21'
     priceGbp: 41.5
-    priceEur: 53.0
+    priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/Battlezone-Manufactorum-Munitorum-Armoured-Containers-2020
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120199092_ArmouredContainersLead.jpg
     evidence:
@@ -856,9 +948,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-40k]
     category: terrain
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2022-03-28'
+    withdrawnDate: '2025-01-06'
     evidence: [mfr-gw-trade:99120199093]
   - id: games-workshop/99120199094
     name: B/Z Fronteris:STC Hab-Bunker & Stockades
@@ -868,9 +961,10 @@ products:
     supersededBy: games-workshop/99120199098
     gameSystems: [warhammer-40k]
     category: terrain
-    basis: {gameSystems: classified, category: code}
     status: discontinued
-    firstSeen: '2026-07-13'
+    basis: {status: maker, category: code, gameSystems: classified}
+    firstListed: '2022-03-28'
+    withdrawnDate: '2024-01-22'
     url: https://www.gamenerdz.com/warhammer-40k-battlezone-fronteris-stc-hab-bunker-stockades
     evidence: [mfr-gw-trade:99120199094, ret-gamenerdz:/warhammer-40k-battlezone-fronteris-stc-hab-bunker-stockades]
   - id: games-workshop/99120199095
@@ -881,9 +975,10 @@ products:
     supersededBy: games-workshop/99120199099
     gameSystems: [warhammer-40k]
     category: terrain
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2022-03-28'
+    withdrawnDate: '2024-01-22'
     evidence: [mfr-gw-trade:99120199095]
   - id: games-workshop/99120199096
     name: 'Battlezone Fronteris: Landing Pad'
@@ -893,9 +988,10 @@ products:
     supersededBy: games-workshop/99120199100
     gameSystems: [warhammer-40k]
     category: terrain
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2022-03-28'
+    withdrawnDate: '2023-12-18'
     evidence: [mfr-gw-trade:99120199096]
   - id: games-workshop/99120199097
     name: 'Warhammer 40000: Void War Bases'
@@ -905,9 +1001,9 @@ products:
     gameSystems: [warhammer-40k]
     category: hobby-auxiliary
     role: basing
-    basis: {gameSystems: code, category: code, role: code}
-    status: current
-    firstSeen: '2026-07-23'
+    status: suspected-discontinued
+    basis: {status: unverified, category: code, role: code, gameSystems: code}
+    firstListed: '2023-02-06'
     evidence: [mfr-gw-trade:99120199097]
   - id: games-workshop/99120199098
     name: 'Battlezone: Fronteris – STC Hab-Bunker and Stockades'
@@ -917,13 +1013,12 @@ products:
     supersedes: [games-workshop/99120199094]
     gameSystems: [warhammer-40k]
     category: terrain
-    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: in_stock
-    firstSeen: '2026-07-07'
+    basis: {status: maker, category: mapped, gameSystems: stated}
+    firstListed: '2023-12-18'
     priceGbp: 59.0
-    priceEur: 77.0
-    priceCad: 99.45
+    priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/battlezone-fronteris-stc-hab-bunker-and-stockades-2022
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120199094_BZFHabBunkerandStockadesLead.jpg
     evidence:
@@ -941,12 +1036,12 @@ products:
     supersedes: [games-workshop/99120199095]
     gameSystems: [warhammer-40k]
     category: terrain
-    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: in_stock
-    firstSeen: '2026-07-07'
+    basis: {status: maker, category: mapped, gameSystems: stated}
+    firstListed: '2024-01-08'
     priceGbp: 51.0
-    priceEur: 66.0
+    priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/battlezone-fronteris-vox-antenna-and-auspex-shrine-2022
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120199095_BZFVoxAntennaandAuspexShrineLead.jpg
     evidence:
@@ -964,12 +1059,12 @@ products:
     supersedes: [games-workshop/99120199096]
     gameSystems: [warhammer-40k]
     category: terrain
-    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: in_stock
-    firstSeen: '2026-07-07'
+    basis: {status: maker, category: mapped, gameSystems: stated}
+    firstListed: '2023-12-18'
     priceGbp: 51.0
-    priceEur: 66.0
+    priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/battlezone-fronteris-landing-pad-2022
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120199096_BZFronterisLandingPadLead.jpg
     evidence:
@@ -986,9 +1081,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [kill-team]
     category: terrain
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2022-08-29'
+    withdrawnDate: '2023-08-07'
     evidence: [mfr-gw-trade:99120199101]
   - id: games-workshop/99120199105
     name: Warhammer 40,000 Boarding Actions Terrain Set
@@ -997,13 +1093,12 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-40k]
     category: terrain
-    basis: {gameSystems: stated, category: stated}
     status: current
     availability: in_stock
-    firstSeen: '2026-07-07'
+    basis: {status: maker, category: stated, gameSystems: stated}
+    firstListed: '2023-01-02'
     priceGbp: 140.0
-    priceEur: 180.0
-    priceCad: 238.0
+    priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/40k-boarding-actions-terrain-set-2022
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120199105_WH40KBoardingActionsTerrainSet01.jpg
     evidence:
@@ -1023,9 +1118,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [kill-team]
     category: terrain
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2023-12-11'
+    withdrawnDate: '2024-08-26'
     evidence: [mfr-gw-trade:99120199110]
   - id: games-workshop/99120199121
     name: Kill Team Upgrade Equipment Pack
@@ -1034,9 +1130,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [kill-team]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2024-09-16'
+    withdrawnDate: '2025-04-28'
     evidence: [mfr-gw-trade:99120199121]
   - id: games-workshop/99120199129
     name: 'Killzone: Volkus'
@@ -1045,12 +1142,12 @@ products:
     eanConfidence: confirmed
     gameSystems: [kill-team]
     category: terrain
-    basis: {gameSystems: override, category: mapped}
     status: current
     availability: in_stock
-    firstSeen: '2026-07-07'
+    basis: {status: maker, category: mapped, gameSystems: override}
+    firstListed: '2024-12-02'
     priceGbp: 88.0
-    priceEur: 115.0
+    priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/killzone-volkus-2024
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120199129_KTKZVolkus1.jpg
     evidence:
@@ -1069,11 +1166,11 @@ products:
     eanConfidence: confirmed
     gameSystems: [kill-team]
     category: terrain
-    basis: {gameSystems: code, category: mapped}
     status: current
     availability: in_stock
-    firstSeen: '2026-07-07'
+    basis: {status: maker, category: mapped, gameSystems: code}
     priceGbp: 82.5
+    priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/killzone-gallowdark-2024
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120199130_KTGallowdark01.jpg
     evidence:
@@ -1089,12 +1186,12 @@ products:
     supersededBy: games-workshop/99120199154
     gameSystems: [warhammer-40k]
     category: terrain
-    basis: {gameSystems: stated, category: stated}
     status: current
     availability: in_stock
-    firstSeen: '2026-07-07'
+    basis: {status: maker, category: stated, gameSystems: stated}
+    firstListed: '2025-01-06'
     priceGbp: 26.0
-    priceEur: 27.6
+    priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/warhammer-40000-battlefield-trophies-2025
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120199131_WH40KBattlefieldTrophies1.jpg
     evidence:
@@ -1113,12 +1210,11 @@ products:
     eanConfidence: confirmed
     gameSystems: [kill-team]
     category: terrain
-    basis: {gameSystems: code, category: mapped}
     status: current
     availability: in_stock
-    firstSeen: '2026-07-07'
+    basis: {status: maker, category: mapped, gameSystems: code}
     priceGbp: 82.5
-    priceCad: 152.0
+    priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/killzone-bheta-decima-2024
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120199132_KTKillzoneBhetaDecima01.jpg
     evidence:
@@ -1135,12 +1231,9 @@ products:
     gameSystems: [warhammer-40k]
     category: hobby-auxiliary
     role: basing
-    basis: {gameSystems: mapped, category: mapped, role: mapped}
     status: current
     availability: in_stock
-    firstSeen: '2026-07-13'
-    priceGbp: 20.8
-    priceCad: 45.9
+    basis: {status: maker, category: mapped, role: mapped, gameSystems: mapped}
     url: https://www.gamenerdz.com/warhammer-40k-boarding-actions-void-war-bases
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/products/TR-66-72-99120199097-VoidWarBases.jpg?v=1676045351
     evidence:
@@ -1155,13 +1248,12 @@ products:
     eanConfidence: confirmed
     gameSystems: [kill-team]
     category: terrain
-    basis: {gameSystems: code, category: mapped}
     status: current
     availability: in_stock
-    firstSeen: '2026-07-07'
+    basis: {status: maker, category: mapped, gameSystems: code}
+    firstListed: '2025-11-03'
     priceGbp: 102.5
-    priceEur: 135.0
-    priceCad: 174.25
+    priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/killzone-tomb-world-2025
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120199136_KTKillZoneNecronTombWorld01.jpg
     evidence:
@@ -1180,13 +1272,11 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: mapped}
     status: current
     availability: in_stock
-    firstSeen: '2026-07-13'
+    basis: {status: maker, category: mapped, gameSystems: code}
     priceGbp: 29.5
-    priceEur: 38.5
-    priceCad: 57.0
+    priceDate: '2026-07-13'
     url: https://www.warhammer.com/en-GB/shop/kill-team-ambull-2026
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120199137_AMBULL1.jpg
     evidence:
@@ -1203,13 +1293,11 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: mapped}
     status: current
     availability: in_stock
-    firstSeen: '2026-07-13'
+    basis: {status: maker, category: mapped, gameSystems: code}
     priceGbp: 29.5
-    priceEur: 38.5
-    priceCad: 57.0
+    priceDate: '2026-07-13'
     url: https://www.warhammer.com/en-GB/shop/kill-team-the-archivist-2026
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120199138_ARCHIVIST1.jpg
     evidence:
@@ -1226,12 +1314,11 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-40k]
     category: terrain
-    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: in_stock
-    firstSeen: '2026-07-07'
+    basis: {status: maker, category: mapped, gameSystems: stated}
     priceGbp: 44.0
-    priceCad: 83.0
+    priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/battlezone-manufactorum-storage-fane-and-sub-cloister-2025
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120199144_BattlezoneManufactorumStorageFaneandSubCloister1.jpg
     evidence:
@@ -1247,12 +1334,11 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-40k]
     category: terrain
-    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: in_stock
-    firstSeen: '2026-07-07'
+    basis: {status: maker, category: mapped, gameSystems: stated}
     priceGbp: 27.0
-    priceCad: 53.0
+    priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/battlezone-manufactorum-thermoexchanger-shrine-2025
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120199145_BattlezoneManufactorumThermoexchangeShrine1.jpg
     evidence:
@@ -1268,12 +1354,11 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-40k]
     category: terrain
-    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: in_stock
-    firstSeen: '2026-07-07'
+    basis: {status: maker, category: mapped, gameSystems: stated}
     priceGbp: 27.0
-    priceCad: 53.0
+    priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/battlezone-manufactorum-autochoral-transmitter-2025
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120199146_BattlezoneManufactorumAutochoralTransmitter1.jpg
     evidence:
@@ -1289,11 +1374,11 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-40k]
     category: terrain
-    basis: {gameSystems: stated, category: stated}
     status: current
     availability: in_stock
-    firstSeen: '2026-07-07'
+    basis: {status: maker, category: stated, gameSystems: stated}
     priceGbp: 155.0
+    priceDate: '2026-07-23'
     url: https://www.warhammer.com/en-GB/shop/boarding-actions-terrain-set-tomb-world-2026
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120199151_BoardingActionsTerrainSetTombWorld01.jpg
     evidence:
@@ -1307,13 +1392,12 @@ products:
     eanConfidence: confirmed
     gameSystems: [kill-team]
     category: game-accessory
-    basis: {gameSystems: code, category: mapped}
     status: current
     availability: in_stock
-    firstSeen: '2026-07-07'
+    basis: {status: maker, category: mapped, gameSystems: code}
+    firstListed: '2025-09-22'
     priceGbp: 30.0
-    priceEur: 38.5
-    priceCad: 49.3
+    priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/kill-team-upgrade-equipment-pack-2024
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120199121_KTUpgradeEquipmentPack01.jpg
     evidence:
@@ -1333,12 +1417,11 @@ products:
     supersedes: [games-workshop/99120199131]
     gameSystems: [warhammer-40k]
     category: terrain
-    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: in_stock
-    firstSeen: '2026-07-13'
+    basis: {status: maker, category: mapped, gameSystems: stated}
     priceGbp: 26.0
-    priceCad: 45.05
+    priceDate: '2026-11-04'
     url: https://www.warhammer.com/en-GB/shop/warhammer-40000-battlefield-trophies-2025
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120199131_WH40KBattlefieldTrophies1.jpg
     evidence:
@@ -1352,11 +1435,11 @@ products:
     eanConfidence: provisional
     gameSystems: [warhammer-40k]
     category: terrain
-    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: out_of_stock
-    firstSeen: '2026-08-22'
+    basis: {status: maker, category: mapped, gameSystems: stated}
     priceGbp: 63.0
+    priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/battlefield-armageddon-manufactorum-ruins-2026
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120199155_ManufactorumRuins1.jpg
     evidence: [mfr-gw-algolia:P-255563-99120199155, ret-goblingaming:battlefield-armageddon-manufactorum-ruins]
@@ -1367,12 +1450,11 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-40k]
     category: terrain
-    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: in_stock
-    firstSeen: '2026-08-22'
+    basis: {status: maker, category: mapped, gameSystems: stated}
     priceGbp: 47.0
-    priceCad: 90.0
+    priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/battlefield-armageddon-galvanic-network-2026
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120199156_GalvanicNetwork1.jpg
     evidence:
@@ -1386,12 +1468,11 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-40k]
     category: terrain
-    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: in_stock
-    firstSeen: '2026-08-22'
+    basis: {status: maker, category: mapped, gameSystems: stated}
     priceGbp: 47.0
-    priceCad: 90.0
+    priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/battlefield-armageddon-capacitor-cluster-2026
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120199157_CapacitorCluster1.jpg
     evidence:
@@ -1405,13 +1486,12 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-40k]
     category: terrain
-    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: out_of_stock
-    firstSeen: '2026-10-18'
+    basis: {status: maker, category: mapped, gameSystems: stated}
+    releaseDate: '2026-10-31'
     priceGbp: 250.0
-    priceEur: 320.0
-    priceCad: 403.75
+    priceDate: '2026-10-18'
     url: https://www.gamenerdz.com/warhammer-40k-battlefields-armageddon
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120199167_BattlefieldsArmageddon01.jpg
     evidence:
@@ -1427,13 +1507,12 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-40k]
     category: terrain
-    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: in_stock
-    firstSeen: '2026-08-21'
+    basis: {status: maker, category: mapped, gameSystems: stated}
+    releaseDate: '2026-08-08'
     priceGbp: 109.0
-    priceEur: 139.0
-    priceCad: 180.2
+    priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/combat-patrol-battlezone-2026
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120199169_CombatPatrolBattlezone1.jpg
     evidence:
