@@ -34,6 +34,9 @@ public enum Basis
 /// <summary>What its maker sells a paint for, where that is not models and miniatures.</summary>
 public enum MadeFor { Art, Craft, Fabric, Leather, Body, Print }
 
+/// <summary>What people paint with a brand for models and miniatures.</summary>
+public enum Hobby { Miniatures, ScaleModels, Railways }
+
 /// <summary>Who tells whether a product is still sold.</summary>
 public enum Witness
 {

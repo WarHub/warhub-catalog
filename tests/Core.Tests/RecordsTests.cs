@@ -54,6 +54,12 @@ public class RecordsTests
         Assert.Equal("""{"m":[{"hex":"z","pos":1.0}]}""", Json(hints));
     }
 
+    [Theory]
+    [InlineData("website: acme.example", "website: 'acme.example' is no address")]
+    [InlineData("madeFor: art, hobbies: [miniatures]", "a brand has madeFor or hobbies, not both")]
+    public void What_a_brand_is_for_and_where_it_is_found_is_checked(string facts, string fault) =>
+        Assert.Contains(fault, Assert.Throws<DataException>(() => Yaml.Parse<PaintMaker>($"{{name: Acme, maker: acme, {facts}}}", "acme.yaml")).Message, StringComparison.Ordinal);
+
     [Fact]
     public void Stored_hints_change_only_in_a_copy()
     {

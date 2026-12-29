@@ -228,6 +228,16 @@
       "properties": {
         "key": { "type": "string", "pattern": "^[a-z0-9-]+$", "description": "The brand slug: the partition key, and the prefix of every one of its paint ids." },
         "label": { "type": "string" },
+        "rank": { "type": "integer", "minimum": 1, "description": "The place of the brand among all, by how much people paint with it: 1 is the most used. Rough among the small brands. The brands themselves stand by key." },
+        "website": { "type": "string", "description": "The site of the manufacturer, or of the company it left the brand to. Absent when it has none any more, or none that answers." },
+        "madeFor": { "enum": ["art", "craft", "fabric", "leather", "body", "print"], "description": "What the brand is sold for, when that is not models and miniatures. Single ranges may differ: see a paint's `madeFor`." },
+        "hobbies": {
+          "type": "array",
+          "items": { "enum": ["miniatures", "scale-models", "railways"] },
+          "minItems": 1,
+          "uniqueItems": true,
+          "description": "For a brand of models and miniatures: `miniatures` are figures and wargames, `scale-models` aircraft, vehicles, ships and Gunpla, `railways` model railways. The first is what most of its paints are for."
+        },
         "status": {
           "enum": ["current", "former"],
           "description": "`former`: a label the manufacturer retired (Citadel Colour became Warhammer Colour). Its paints stay published under their own ids; `succeededBy` names the brand that replaced it."
