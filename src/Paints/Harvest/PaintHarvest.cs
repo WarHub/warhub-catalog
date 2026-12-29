@@ -59,7 +59,6 @@ public static class PaintHarvest
         ["kimera-kolors"] = Kimera.Read,
         ["mission-models"] = MissionModels.Read,
         ["monument-pro-acryl"] = Monument.Read,
-        ["mr-hobby"] = MrHobby.Read,
         ["mr-paint"] = MrPaint.Read,
         ["p3"] = SmallShops.P3,
         ["reaper"] = SmallShops.Reaper,
@@ -100,6 +99,7 @@ public static class PaintHarvest
         brand.AddUnlisted();
         PrintedPaints.Add(brand);
         PrintedPaints.MarkGone(brand);
+        PrintedPaints.GiveFinishes(brand);
         Barcodes.GetValueOrDefault(slug, CodeBarcodes.Add)(brand);
         brand.SuspectDropped();
         return brand.ToFile();

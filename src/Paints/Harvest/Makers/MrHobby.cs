@@ -10,18 +10,6 @@ namespace WarHub.Catalog.Paints;
 /// </summary>
 internal static partial class MrHobby
 {
-    /// <summary>The colour list tells the finish of paints that the archive has.</summary>
-    public static void Read(BrandReading brand)
-    {
-        if (brand.List is not { } list) return;
-        foreach (var (finish, codes) in list.Finishes)
-            foreach (var paint in codes.SelectMany(brand.Archive.WithCode))
-            {
-                var entry = brand.EntryOf(paint);
-                entry.Paint = entry.Paint with { ProductCode = paint.ProductCode, Finish = finish, SourceUrl = list.Lists[0].Url, Source = list.Source };
-            }
-    }
-
     public static void AddBarcodes(BrandReading brand)
     {
         var added = brand.Added.ToDictionary(entry => Canonical(entry.Paint.ProductCode!), StringComparer.Ordinal);
