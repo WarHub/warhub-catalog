@@ -2250,6 +2250,8 @@ reaper:
   # Its own sites, images.reapermini.com too, ask such readers as us to stay away (robots.txt), so only the archive is asked.
   rps: 0.15
   charts:
+    # What Reaper's page of MSP Remastered and Talon Games' of the CAV Ultra-Colors show as flat swatches.
+    - {id: colour-list, type: stated, source: reaper-archived-site}
     # A white square is a white paint. A metallic or pearly one runs from light to dark, so those paints get no colour.
     - {id: squares-hd, type: item-image, urlPrefix: 'https://web.archive.org/', set: Master Series Paints High Density, rejectBackdrop: false,
        regions: &strips [{x0: 0.1, y0: 0.86, x1: 0.9, y1: 0.95}, {x0: 0.1, y0: 0.05, x1: 0.9, y1: 0.12}]}
