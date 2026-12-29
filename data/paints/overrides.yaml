@@ -16,10 +16,12 @@
 #
 #   additions:     <brand-slug> -> list of ADDED paints (name, set, productCode, ean, soldSeparately,
 #                  volumeMl, packaging, status, source). For records a maintainer researched that NO
-#                  upstream source supplies, on a brand without a roster. Distinct from data/paints/harvest/*.yaml `additions:`, which `warhub
-#                  paints` writes from what makers and shops list.
-#   aliases:       <brand-slug> -> {the key a paint has now: the key it was archived under}. Says
-#                  that the two are one paint, which keeps its id and its history.
+#                  upstream source supplies, on a brand without a roster. Distinct from the `additions:` of
+#                  data/paints/harvest/, which `warhub paints` writes from what makers and shops list.
+#   aliases:       <brand-slug> -> {the key a paint has now: the key it was archived under}, both
+#                  `{Set}|{Name}|{ProductCode}|{Hex}`. Says that the two are one paint, which keeps
+#                  its id and its history. The hex does not count here. An entry is needed where neither
+#                  the name as it is now nor the name as the source spells it is the archived one.
 #   retract:       <brand-slug> -> [key] (drop from the archive)
 #   formerIds:     <brand-slug> -> {retired id: id of the paint it was}. Every id in a brand file's
 #                  `retiredIds` has an entry; `~` where it named something that is no paint.
@@ -29,6 +31,11 @@
 #                  release key or one the roster no longer carries. Key it by id when two records
 #                  share a name and set. A release folded into another leaves its record nothing to
 #                  be: retract it by its release identity (`retract:` 'release:<key>') instead.
+#
+# KEEP THIS FILE SMALL. An entry goes as soon as it changes nothing: an alias and an adoption once the
+# brand's file has the paint under its new name or release, a correction once the source has it right,
+# an addition once a source lists the paint. Many paints with one fault are a rule of the maker's file
+# (data/paints/makers/), and what a maker prints about its range belongs in data/paints/lists/.
 #
 # On a brand built from a roster, a `{Name}|{Set}` key also names a record by a name it has had
 # (formerNames), because GW's spelling replaces the archive's; two keys naming one record fail the
@@ -135,174 +142,12 @@ additions:
       set: Standard (3rd Gen)
       productCode: AK11388
 
-  # --- Green Stuff World dipping inks: the 17 ml pot of 31 colours (2026-08-06) ---------------
-  # The shop sells each colour in 17 ml and in 60 ml, with a code, a barcode and a price each.
-  # Upstream's one record per colour is the 60 ml pot, and these are the other. Each entry comes from
-  # the shop's row for its code. The harvest finds each pot by its size, and brings its price and its
-  # picture, so neither is repeated here.
   army-painter:
     # On the picture of the box GM1008. The other paints of the three GameMaster sets are in lists/army-painter.yaml.
     - name: Rosy Skin
       set: GameMaster Paint Set
       soldSeparately: false
       source: https://thearmypainter.com/products/gamemaster-gamemaster-adventure-starter-role-playing-paint-set-gm1008p
-  green-stuff-world:
-    - name: Acid Green Dip 17 ml
-      set: Dipping Inks
-      productCode: '4234'
-      ean: '8435646515946'
-      source: mfr-greenstuffworld
-    - name: Amberglow Dip 17 ml
-      set: Dipping Inks
-      productCode: '4232'
-      ean: '8435646515922'
-      source: mfr-greenstuffworld
-    - name: Azure Dip 17 ml
-      set: Dipping Inks
-      productCode: '4229'
-      ean: '8435646515892'
-      source: mfr-greenstuffworld
-    - name: Blue Glacier Dip 17 ml
-      set: Dipping Inks
-      productCode: '4242'
-      ean: '8435646516028'
-      source: mfr-greenstuffworld
-    - name: Burgundy Dip 17 ml
-      set: Dipping Inks
-      productCode: '4237'
-      ean: '8435646515977'
-      source: mfr-greenstuffworld
-    - name: Cool Blue Dip 17 ml
-      set: Dipping Inks
-      productCode: '4221'
-      ean: '8435646515816'
-      source: mfr-greenstuffworld
-    - name: Deep Black Dip 17 ml
-      set: Dipping Inks
-      productCode: '4238'
-      ean: '8435646515984'
-      source: mfr-greenstuffworld
-    - name: Dusty Blue Dip 17 ml
-      set: Dipping Inks
-      productCode: '4222'
-      ean: '8435646515823'
-      source: mfr-greenstuffworld
-    - name: Elfwood Brown Dip 17 ml
-      set: Dipping Inks
-      productCode: '4224'
-      ean: '8435646515847'
-      source: mfr-greenstuffworld
-    - name: Garnet Purple Dip 17 ml
-      set: Dipping Inks
-      productCode: '4218'
-      ean: '8435646515786'
-      source: mfr-greenstuffworld
-    - name: Glorious Magenta Dip 17 ml
-      set: Dipping Inks
-      productCode: '4219'
-      ean: '8435646515793'
-      source: mfr-greenstuffworld
-    - name: Goth Skin Dip 17 ml
-      set: Dipping Inks
-      productCode: '4236'
-      ean: '8435646515960'
-      source: mfr-greenstuffworld
-    - name: Green Ghost Dip 17 ml
-      set: Dipping Inks
-      productCode: '4226'
-      ean: '8435646515861'
-      source: mfr-greenstuffworld
-    - name: Green Shark Skin Dip 17 ml
-      set: Dipping Inks
-      productCode: '4246'
-      ean: '8435646516066'
-      source: mfr-greenstuffworld
-    - name: Grey Mist Dip 17 ml
-      set: Dipping Inks
-      productCode: '4247'
-      ean: '8435646516073'
-      source: mfr-greenstuffworld
-    - name: Hulky Green Dip 17 ml
-      set: Dipping Inks
-      productCode: '4227'
-      ean: '8435646515878'
-      source: mfr-greenstuffworld
-    - name: Limelight Dip 17 ml
-      set: Dipping Inks
-      productCode: '4233'
-      ean: '8435646515939'
-      source: mfr-greenstuffworld
-    - name: Misted Yellow Dip 17 ml
-      set: Dipping Inks
-      productCode: '4215'
-      ean: '8435646515755'
-      source: mfr-greenstuffworld
-    - name: Morrow Purple Dip 17 ml
-      set: Dipping Inks
-      productCode: '4244'
-      ean: '8435646516042'
-      source: mfr-greenstuffworld
-    - name: Ork Flesh Dip 17 ml
-      set: Dipping Inks
-      productCode: '4228'
-      ean: '8435646515885'
-      source: mfr-greenstuffworld
-    - name: Papyrus Dip 17 ml
-      set: Dipping Inks
-      productCode: '4214'
-      ean: '8435646515748'
-      source: mfr-greenstuffworld
-    - name: Purple Vanity Dip 17 ml
-      set: Dipping Inks
-      productCode: '4245'
-      ean: '8435646516059'
-      source: mfr-greenstuffworld
-    - name: Radiant Orange Dip 17 ml
-      set: Dipping Inks
-      productCode: '4216'
-      ean: '8435646515762'
-      source: mfr-greenstuffworld
-    - name: Red Cloak Dip 17 ml
-      set: Dipping Inks
-      productCode: '4217'
-      ean: '8435646515779'
-      source: mfr-greenstuffworld
-    - name: Red Opulence Dip 17 ml
-      set: Dipping Inks
-      productCode: '4248'
-      ean: '8435646516080'
-      source: mfr-greenstuffworld
-    - name: Seraphim Flesh Dip 17 ml
-      set: Dipping Inks
-      productCode: '4240'
-      ean: '8435646516004'
-      source: mfr-greenstuffworld
-    - name: Skeleton Brown Dip 17 ml
-      set: Dipping Inks
-      productCode: '4225'
-      ean: '8435646515854'
-      source: mfr-greenstuffworld
-    - name: Turquoise Ghost Dip 17 ml
-      set: Dipping Inks
-      productCode: '4235'
-      ean: '8435646515953'
-      source: mfr-greenstuffworld
-    - name: Violet Hint Dip 17 ml
-      set: Dipping Inks
-      productCode: '4243'
-      ean: '8435646516035'
-      source: mfr-greenstuffworld
-    - name: Yellow Submarine Dip 17 ml
-      set: Dipping Inks
-      productCode: '4239'
-      ean: '8435646515991'
-      source: mfr-greenstuffworld
-    - name: Zombie Dip 17 ml
-      set: Dipping Inks
-      productCode: '4223'
-      ean: '8435646515830'
-      source: mfr-greenstuffworld
-
   splash-paints:
     # Paints that the maker sells only in a box, by the pages of the boxes, which give them no code: SP-142 Harlequin,
     # the GTD AMG Package and UGN2026.
@@ -743,567 +588,8 @@ additions:
     - {name: Sand Pigment, set: Powder pigments, status: discontinued, source: 'https://web.archive.org/web/20160913023433/http://www.warcolours.com/index.php?route=product/product&product_id=108'}
     - {name: Yellow Pigment, set: Powder pigments, status: discontinued, source: 'https://web.archive.org/web/20160913023433/http://www.warcolours.com/index.php?route=product/product&product_id=108'}
 
-# Renames. `{Set}|{Name}|{ProductCode}|{Hex}` (NOT the `{Name}|{Set}` grammar of the field
-# overrides below), NEW key -> OLD key. Capitals, spaces and quotes at the ends do not count, and
-# neither does the hex: a change of colour alone needs no entry.
-#
-# A paint finds its archived record by set, name and code, first as they are now and then as its
-# source spells them, so a name corrected in this file finds it too. An entry is needed where
-# neither fits: the source itself changed the spelling, or the archive holds a third one. Without
-# it the paint is taken for a new one and stands beside its old record.
-aliases:
-  ak-interactive:
-    # Names broken upstream: a search-and-replace that put AK into Hairyokushoku, slips of the
-    # keyboard, and an ampersand left as HTML.
-    'Air|Hairyokushoku (grey-green)|AK2261|#A7A898': 'Air|HairAKyokushoku (grey-green)|AK2261|#A7A898'
-    'Air|Hairanshoku (grey Indigo)|AK2262|#485B59': 'Air|HairAKanshoku (grey Indigo)|AK2262|#485B59'
-    'Air|Q1 Anti-glare Blue-black|AK2066|#151716': 'Air|Q1 Anti-glare Blue-blacl|AK2066|#151716'
-    'Air|M3 (n) Nakajima Interior Green|AK2068|#4A4A30': 'Air|M3 (n) Kakajima Interior Green|AK2068|#4A4A30'
-    'Air|FS 36251 Aggressor Grey|AK2142|#75807C': 'Air|FS 36251 Agressor Grey|AK2142|#75807C'
-    'Figures|Grey Green / Field Grey Lights -68-|AK3143|#787A53': 'Figures|Grey Green / Filed Grey Lights -68-|AK3143|#787A53'
-    'Air (3rd Gen)|Radome & Wheel Hub Green|AK11919|#2C652E': 'Air (3rd Gen)|Radome &amp; Wheel Hub Green|AK11919|#2C652E'
-    # Named otherwise by AK's own pages; see the section of this brand below.
-    'Air|FS 36320 Dark Ghost Grey|AK2058|#757E7B': 'Air|FS 36320 Dark Ghost Green|AK2058|#757E7B'
-    'Figures|Black Grey / Black Uniform Shadow|AK3006|#2B2321': 'Figures|Black Grey / Bla Uniform|AK3006|#2B2321'
-    'Figures|Intermediate Green|AK3058|#648C45': 'Figures|Intermediate Grey|AK3058|#648C45'
-    # Marked `colourless: true` in this brand's section below, which takes the stand-in hex away.
-    Auxiliary (3rd Gen)|Crackle Medium|AK11236|: Auxiliary (3rd Gen)|Crackle Medium|AK11236|#ACACAC
-    Auxiliary (3rd Gen)|Glaze Medium|AK11233|: Auxiliary (3rd Gen)|Glaze Medium|AK11233|#D5D5D5
-    Auxiliary (3rd Gen)|Gloss Medium|AK11235|: Auxiliary (3rd Gen)|Gloss Medium|AK11235|#D9D9D9
-    Auxiliary (3rd Gen)|Matte Medium|AK11234|: Auxiliary (3rd Gen)|Matte Medium|AK11234|#AFAFAF
-    Auxiliary (3rd Gen)|Metal Medium|AK11232|: Auxiliary (3rd Gen)|Metal Medium|AK11232|#E0E0E0
-    Auxiliary (3rd Gen)|Retarder|AK11231|: Auxiliary (3rd Gen)|Retarder|AK11231|#D5D5D5
-    Figures|Glaze Medium -90-|AK3085|: Figures|Glaze Medium -90-|AK3085|#B7B7B7
-    Primer (3rd Gen)|Varnish Gloss|AK11239|: Primer (3rd Gen)|Varnish Gloss|AK11239|#FEFEFE
-    Primer (3rd Gen)|Varnish Matt|AK11237|: Primer (3rd Gen)|Varnish Matt|AK11237|#DADBE1
-    Primer (3rd Gen)|Varnish Satin|AK11238|: Primer (3rd Gen)|Varnish Satin|AK11238|#F5F6F8
-    # AK's store titles two washes 'oif & oef – us vehicles wash' (AK121) and 'OIF & OEF – US
-    # Vehicles Streaking Effects' (AK123). Until 2026-08-11 both were published as `Oif & Oef`,
-    # because what follows the last dash of a title is most often the name of the range.
-    'Weathering Effects|Oif & Oef – Us Vehicles Wash|AK121|': 'Weathering Effects|Oif & Oef|AK121|'
-    'Weathering Effects|Oif & Oef – Us Vehicles Streaking Effects|AK123|': 'Weathering Effects|Oif & Oef|AK123|'
-  army-painter:
-    # Marked `colourless: true` in this brand's section below, which takes the stand-in hex away.
-    Skin Tones Paint Set|Warpaints Mixing Medium||: Skin Tones Paint Set|Warpaints Mixing Medium||#EFF1F0
-    Speedpaint Set 2.0|Speedpaint Medium|WP2000P|: Speedpaint Set 2.0|Speedpaint Medium||#F3F0EB
-    Speedpaint Set|Speedpaint Medium||: Speedpaint Set|Speedpaint Medium||#EFEFEF
-    Warpaints Fanatic Wash|Wash Medium|WP3216P|: Warpaints Fanatic Wash|Wash Medium||#B1B3B4
-    Warpaints Fanatic|Gloss Varnish|WP3173P|: Warpaints Fanatic|Gloss Varnish|WP3173P|#D8D6D0
-    Warpaints Fanatic|Matt Varnish|WP3174P|: Warpaints Fanatic|Matt Varnish|WP3174P|#D7D6D1
-    Warpaints Fanatic|Warpaints Retarder|WP3172P|: Warpaints Fanatic|Warpaints Retarder|WP3172P|#D6D3CC
-    Warpaints Fanatic|Warpaints Stabilizer|WP3171P|: Warpaints Fanatic|Warpaints Stabilizer|WP3171P|#D8D6D1
-    Warpaints Primer|Aegis Suit Satin Varnish|CP3027|: Warpaints Primer|Aegis Suit Satin Varnish|CP3027|#F4F7F7
-    Warpaints Primer|Anti-Shine Matt Varnish|CP3003|: Warpaints Primer|Anti-Shine Matt Varnish|CP3003|#F0F0F0
-    Warpaints Wash|Anti-Shine Matt Varnish|WP1103|: Warpaints Wash|Anti-Shine Matt Varnish|WP1103|#F0F0F0
-    Warpaints Wash|Quickshade Wash Mixing Medium|WP1474|: Warpaints Wash|Quickshade Wash Mixing Medium|WP1474|#EEEFEF
-    Warpaints|Gloss Varnish|WP1473|: Warpaints|Gloss Varnish|WP1473|#F7F7F7
-    Warpaints|Warpaints Mixing Medium|WP1475|: Warpaints|Warpaints Mixing Medium|WP1475|#EFEFEF
-    # Pairs with the `productCode: WP1406` override in the army-painter section below, which states
-    # the evidence.
-    Warpaints|Brainmatter Beige|WP1406|#F1F2E2: Warpaints|Brainmatter Beige|WP1405|#F1F2E2
-    Warpaints Primer|Uniform Grey|CP3010|#545D62: Warpaints Primer|Uniform Grey|WP1118P|#545D62
-    # Names corrected 2026-12-23 (see the brand section).
-    'Warpaints Air|Bright Gold|AW1144P|#B48024': 'Warpaints Air|Metallics: Bright Gold|AW1144P|'
-    'Speedpaint Set|Malignant Green||#B2B886': 'Speedpaint Set|Malignent Green||#B2B886'
-  p3:
-    # Pairs with the `name:` and `productCode:` overrides in the p3 section below. The archive held
-    # this one under the corrected name already, and without its code.
-    Privateer Press Formula P3|Trollblood Highlight|93070|#BBB4A2: Privateer Press Formula P3|Trollblood Highlight||#BBB4A2
-    # THE 92 PIP CODES. Each pairs with a `productCode:` (and for six of them a `hex:`) in the p3
-    # section at the end of this file. `'Jack Bone` stands here without its apostrophe, which does
-    # not count in a key.
-    Privateer Press Formula P3|Jack Bone|93064|#D6D3AA: Privateer Press Formula P3|Jack Bone||#D6D3AA
-    Privateer Press Formula P3|Amethyst Rose|93211|#642317: Privateer Press Formula P3|Amethyst Rose||#481306
-    Privateer Press Formula P3|Arcane Blue|93049|#7ACFD9: Privateer Press Formula P3|Arcane Blue||#7ACFD9
-    Privateer Press Formula P3 Wash|Armor Wash|93012|#879284: Privateer Press Formula P3 Wash|Armor Wash||#879284
-    Privateer Press Formula P3|Asheth Grey|93130|#2A2524: Privateer Press Formula P3|Asheth Grey||#2A2524
-    Privateer Press Formula P3|Bad Bruise|93142|#33283A: Privateer Press Formula P3|Bad Bruise||#33283A
-    Privateer Press Formula P3|Bastion Grey|93068|#777965: Privateer Press Formula P3|Bastion Grey||#777965
-    Privateer Press Formula P3|Battledress Green|93060|#757131: Privateer Press Formula P3|Battledress Green||#757131
-    Privateer Press Formula P3|Battlefield Brown|93027|#32261D: Privateer Press Formula P3|Battlefield Brown||#32261D
-    Privateer Press Formula P3|Beast Hide|93056|#AF9369: Privateer Press Formula P3|Beast Hide||#AF9369
-    Privateer Press Formula P3|Beaten Purple|93051|#552A72: Privateer Press Formula P3|Beaten Purple||#552A72
-    Privateer Press Formula P3|Blazing Ink|93159|#EEAA58: Privateer Press Formula P3|Blazing Ink||#EEAA58
-    Privateer Press Formula P3|Blighted Gold|93081|#8B9742: Privateer Press Formula P3|Blighted Gold||#8B9742
-    Privateer Press Formula P3|Bloodstone|93029|#9E4923: Privateer Press Formula P3|Bloodstone||#9E4923
-    Privateer Press Formula P3|Bloodtracker Brown|93030|#A56A28: Privateer Press Formula P3|Bloodtracker Brown||#A56A28
-    Privateer Press Formula P3|Blue Ink|93016|#3B5BA1: Privateer Press Formula P3|Blue Ink||#3B5BA1
-    Privateer Press Formula P3|Bog Moss|93141|#878241: Privateer Press Formula P3|Bog Moss||#80703C
-    Privateer Press Formula P3|Bogrin Brown|93139|#92653C: Privateer Press Formula P3|Bogrin Brown||#92653C
-    Privateer Press Formula P3|Boiler Black|93172|#5D5A55: Privateer Press Formula P3|Boiler Black||#5D5A55
-    Privateer Press Formula P3|Bootstrap Leather|93031|#946839: Privateer Press Formula P3|Bootstrap Leather||#946839
-    Privateer Press Formula P3|Brass Balls|93082|#FAF8D2: Privateer Press Formula P3|Brass Balls||#FAF8D2
-    Privateer Press Formula P3|Brown Ink|93017|#744439: Privateer Press Formula P3|Brown Ink||#744439
-    Privateer Press Formula P3|Carnal Pink|93054|#F9E0EA: Privateer Press Formula P3|Carnal Pink||#F9E0EA
-    Privateer Press Formula P3 Wash|Caspian Flesh Wash|93162|#A49881: Privateer Press Formula P3 Wash|Caspian Flesh Wash||#A49881
-    Privateer Press Formula P3|Coal Black|93046|#005A61: Privateer Press Formula P3|Coal Black||#005A61
-    Privateer Press Formula P3|Cold Steel|93075|#BFCACE: Privateer Press Formula P3|Cold Steel||#BFCACE
-    Privateer Press Formula P3|Cryx Bane Base|93067|#313A25: Privateer Press Formula P3|Cryx Bane Base||#313A25
-    Privateer Press Formula P3|Cryx Bane Highlight|93069|#908E7C: Privateer Press Formula P3|Cryx Bane Highlight||#908E7C
-    Privateer Press Formula P3|Cygnar Blue Base|93041|#124B9A: Privateer Press Formula P3|Cygnar Blue Base||#124B9A
-    Privateer Press Formula P3|Cygnar Blue Highlight|93042|#2C75BB: Privateer Press Formula P3|Cygnar Blue Highlight||#2C75BB
-    Privateer Press Formula P3|Cygnus Yellow|93025|#F7E52D: Privateer Press Formula P3|Cygnus Yellow||#F7E52D
-    Privateer Press Formula P3|Deathless Metal|93169|#503528: Privateer Press Formula P3|Deathless Metal||#503528
-    Privateer Press Formula P3|Eldritch|93149|#007B5C: Privateer Press Formula P3|Eldritch||#35795E
-    Privateer Press Formula P3|Ember Orange|93023|#DF8A29: Privateer Press Formula P3|Ember Orange||#EE2C24
-    Privateer Press Formula P3|Exile Blue|93040|#203467: Privateer Press Formula P3|Exile Blue||#203467
-    Privateer Press Formula P3 Wash|Flesh Wash|93011|#CCB19D: Privateer Press Formula P3 Wash|Flesh Wash||#CCB19D
-    Privateer Press Formula P3|Frostbite|93045|#E6EFF5: Privateer Press Formula P3|Frostbite||#E6EFF5
-    Privateer Press Formula P3|Galvanized Steel|93176|#B5BCB2: Privateer Press Formula P3|Galvanized Steel||#B5BCB2
-    Privateer Press Formula P3|Gnarls Green|93034|#0D6232: Privateer Press Formula P3|Gnarls Green||#0D6232
-    Privateer Press Formula P3|Gravedigger Denim|93129|#4A5456: Privateer Press Formula P3|Gravedigger Denim||#4A5456
-    Privateer Press Formula P3|Greatcoat Grey|93043|#4E5861: Privateer Press Formula P3|Greatcoat Grey||#4E5861
-    Privateer Press Formula P3|Green Ink|93015|#129959: Privateer Press Formula P3|Green Ink||#129959
-    Privateer Press Formula P3|Gun Corps Brown|93061|#927D47: Privateer Press Formula P3|Gun Corps Brown||#927D47
-    Privateer Press Formula P3|Hammerfall Khaki|93032|#C7BF97: Privateer Press Formula P3|Hammerfall Khaki||#C7BF97
-    Privateer Press Formula P3|Heartfire|93024|#F4AF46: Privateer Press Formula P3|Heartfire||#F4AF46
-    Privateer Press Formula P3|Idrian Flesh|93055|#9B5E37: Privateer Press Formula P3|Idrian Flesh||#9B5E37
-    Privateer Press Formula P3|Inferno Orange|93147|#F2642F: Privateer Press Formula P3|Inferno Orange||#E16E41
-    Privateer Press Formula P3|Iosan Green|93035|#23A652: Privateer Press Formula P3|Iosan Green||#23A652
-    Privateer Press Formula P3|Ironhull Grey|93044|#8E959A: Privateer Press Formula P3|Ironhull Grey||#8E959A
-    Privateer Press Formula P3|Khador Red Base|93021|#EE2C24: Privateer Press Formula P3|Khador Red Base||#EE2C24
-    Privateer Press Formula P3|Khador Red Highlight|93022|#F09042: Privateer Press Formula P3|Khador Red Highlight||#F09042
-    Privateer Press Formula P3|Khardic Flesh|93057|#C87A5A: Privateer Press Formula P3|Khardic Flesh||#C87A5A
-    Privateer Press Formula P3 Wash|Kossite Flesh Wash|93161|#AA9883: Privateer Press Formula P3 Wash|Kossite Flesh Wash||#AA9883
-    Privateer Press Formula P3|Mage Hunter Green|93126|#596453: Privateer Press Formula P3|Mage Hunter Green||#596453
-    Privateer Press Formula P3|Meaty Ochre|93138|#BB7F30: Privateer Press Formula P3|Meaty Ochre||#B28240
-    Privateer Press Formula P3|Menoth White Base|93065|#EFECBA: Privateer Press Formula P3|Menoth White Base||#EFECBA
-    Privateer Press Formula P3|Menoth White Highlight|93066|#F2F1DC: Privateer Press Formula P3|Menoth White Highlight||#F2F1DC
-    Privateer Press Formula P3|Meredius Blue|93048|#00AFB8: Privateer Press Formula P3|Meredius Blue||#00AFB8
-    Privateer Press Formula P3|Midlund Flesh|93058|#EEA883: Privateer Press Formula P3|Midlund Flesh||#EEA883
-    Privateer Press Formula P3|Moldy Ochre|93063|#DCB43D: Privateer Press Formula P3|Moldy Ochre||#DCB43D
-    Privateer Press Formula P3|Molten Bronze|93078|#CB8C57: Privateer Press Formula P3|Molten Bronze||#CB8C57
-    Privateer Press Formula P3|Morrow White|93073|#FFFCFD: Privateer Press Formula P3|Morrow White||#FFFCFD
-    Privateer Press Formula P3 Wash|Muddy Wash|93163|#8A7F6E: Privateer Press Formula P3 Wash|Muddy Wash||#8A7F6E
-    Privateer Press Formula P3|Murderous Magenta|93052|#A91F5E: Privateer Press Formula P3|Murderous Magenta||#A91F5E
-    Privateer Press Formula P3|Necrotite Green|93039|#7FC246: Privateer Press Formula P3|Necrotite Green||#7FC246
-    Privateer Press Formula P3|Ordic Olive|93036|#6E7E36: Privateer Press Formula P3|Ordic Olive||#6E7E36
-    Privateer Press Formula P3|Orgoth Bronze|93171|#6D6346: Privateer Press Formula P3|Orgoth Bronze||#6D6346
-    Privateer Press Formula P3|Pig Iron|93074|#797979: Privateer Press Formula P3|Pig Iron||#797979
-    Privateer Press Formula P3|Piggy Purple Ink|93209|#6E5D7E: Privateer Press Formula P3|Piggy Purple Ink||#6E5D7E
-    Privateer Press Formula P3|Quick Silver|93076|#D7D9E0: Privateer Press Formula P3|Quick Silver||#D7D9E0
-    Privateer Press Formula P3|Radiant Platinum|93077|#C0C0AE: Privateer Press Formula P3|Radiant Platinum||#C0C0AE
-    Privateer Press Formula P3|Red Ink|93013|#E9543A: Privateer Press Formula P3|Red Ink||#E9543A
-    Privateer Press Formula P3|Rhulic Gold|93079|#F7D259: Privateer Press Formula P3|Rhulic Gold||#F7D259
-    Privateer Press Formula P3|Rucksack Tan|93062|#B2953D: Privateer Press Formula P3|Rucksack Tan||#B2953D
-    Privateer Press Formula P3|Ryn Flesh|93059|#F8E2D1: Privateer Press Formula P3|Ryn Flesh||#F8E2D1
-    Privateer Press Formula P3|Sanguine Base|93019|#6B160F: Privateer Press Formula P3|Sanguine Base||#6B160F
-    Privateer Press Formula P3|Sanguine Highlight|93053|#C64958: Privateer Press Formula P3|Sanguine Highlight||#C64958
-    Privateer Press Formula P3|Sickly Skin|93132|#E8E6BD: Privateer Press Formula P3|Sickly Skin||#E8E6BD
-    Privateer Press Formula P3|Skorne Red|93020|#B12024: Privateer Press Formula P3|Skorne Red||#B12024
-    Privateer Press Formula P3|Solid Gold|93080|#F8F39F: Privateer Press Formula P3|Solid Gold||#F8F39F
-    Privateer Press Formula P3|Sulfuric Yellow|93026|#F0D133: Privateer Press Formula P3|Sulfuric Yellow||#F0D133
-    Privateer Press Formula P3|Thamar Black|93072|#000000: Privateer Press Formula P3|Thamar Black||#000000
-    Privateer Press Formula P3|Thornwood Green|93033|#65644B: Privateer Press Formula P3|Thornwood Green||#65644B
-    Privateer Press Formula P3|Thrall Flesh|93071|#CFD7AC: Privateer Press Formula P3|Thrall Flesh||#CFD7AC
-    Privateer Press Formula P3|Traitor Green|93037|#808F65: Privateer Press Formula P3|Traitor Green||#808F65
-    Privateer Press Formula P3|Trollblood Base|93047|#178799: Privateer Press Formula P3|Trollblood Base||#178799
-    Privateer Press Formula P3|Turquoise Ink|93018|#006669: Privateer Press Formula P3|Turquoise Ink||#006669
-    Privateer Press Formula P3|Umbral Umber|93028|#240600: Privateer Press Formula P3|Umbral Umber||#240600
-    Privateer Press Formula P3|Underbelly Blue|93050|#C0D4D9: Privateer Press Formula P3|Underbelly Blue||#C0D4D9
-    Privateer Press Formula P3|Wurm Green|93038|#8FBE40: Privateer Press Formula P3|Wurm Green||#8FBE40
-    Privateer Press Formula P3|Yellow Ink|93014|#FBE734: Privateer Press Formula P3|Yellow Ink||#FBE734
-  green-stuff-world:
-    'Fluorescent|Violet|1706|#CC35B6': 'Fluorescent|Violet|1706|#BE68E3'
-    'Fluorescent|Yellow-orange|1702|#FF9D01': 'Fluorescent|Yellow-orange|1702|#F89D68'
-    # The shop sells most dipping inks in 17 ml and in 60 ml, each pot with a code, a barcode and a
-    # price of its own, and names the size at the front of the title. Until 2026-08-05 the size was
-    # cut off, which left two records called `Green Stone Dip`. `Nightshade Purple Dip` is the 17 ml
-    # pot; the shop spells its 60 ml one "Nightsahde", a typo.
-    'Dipping Inks|Green Stone Dip 60 ml|3487|#3E4639': 'Dipping Inks|Green Stone Dip|3487|'
-    'Dipping Inks|Green Stone Dip 17 ml|4220|#4B5345': 'Dipping Inks|Green Stone Dip|4220|#4B5345'
-    'Dipping Inks|Nightshade Purple Dip 17 ml|4231|#533968': 'Dipping Inks|Nightshade Purple Dip|4231|#533968'
-
-    # Names corrected 2026-12-23 (see the brand section).
-    'Metallic Colors|Gunmetal Grey|1860|#AEB0AE': 'Metallic Colors|Metallic Gun metal grey paint|1860|#AEB0AE'
-    'Primer|Matt Black Primer 240ml|4689|#1A1A1A': 'Primer|Matt Black Primer 240ml - Black|4689|'
-    'Dipping Inks|Nightshade Purple Dip|3498|#472D5A': 'Dipping Inks|Nightsahde Purple Dip||#472D5A'
-
-    # The shop's titles begin with "Maxx Darth", the name of the range, which was cut off as if it were the maker's.
-    'Blackest Black|Maxx Darth Black Paint 17 ml|11947|#0D0D0D': 'Blackest Black|Black Paint 17 ml|11947|#0D0D0D'
-    'Blackest Black|Maxx Darth Paint 60 ml|12020|#191919': 'Blackest Black|Paint 60 ml|12020|#191919'
-  vallejo:
-    # Marked `colourless: true` in this brand's section below, which takes the stand-in hex away.
-    Game Air|Bone White|76.034|#D4C9A9: Game Air|Bone White|76.034|#BEA374
-    Game Color|Bone White|72.034|#D4C9A9: Game Color|Bone White|72.034|#BEA374
-    Arte Deco|Crackle Medium|84.160|: Arte Deco|Crackle Medium|84.160|#F8F5E5
-    Arte Deco|Gloss Varnish|84.154|: Arte Deco|Gloss Varnish|84.154|#E5E5E5
-    Arte Deco|Matt Varnish|84.155|: Arte Deco|Matt Varnish|84.155|#DCDCDC
-    Arte Deco|Pearl Medium|84.158|: Arte Deco|Pearl Medium|84.158|#C2C2C2
-    Arte Deco|Satin Varnish|84.169|: Arte Deco|Satin Varnish|84.169|#FFFFFF
-    Arte Deco|Textile Medium|84.159|: Arte Deco|Textile Medium|84.159|#ECECEC
-    Mecha Color|Mecha Gloss Varnish|69.701|: Mecha Color|Mecha Gloss Varnish|69.701|#FFFFFF
-    Mecha Color|Mecha Matt Varnish|69.702|: Mecha Color|Mecha Matt Varnish|69.702|#FFFFFF
-    Mecha Color|Mecha Satin Varnish|69.703|: Mecha Color|Mecha Satin Varnish|69.703|#FFFFFF
-    Metal Color|Gloss Metal Varnish|77.657|: Metal Color|Gloss Metal Varnish|77.657|#FFFFFF
-    Premium Airbrush Color|Cleaner|62.067|: Premium Airbrush Color|Cleaner|62.067|#FFFFFF
-    Premium Airbrush Color|Clear Base|62.068|: Premium Airbrush Color|Clear Base|62.068|#FFFFFF
-    Premium Airbrush Color|Gloss Varnish|62.064|: Premium Airbrush Color|Gloss Varnish|62.064|#FFFFFF
-    Premium Airbrush Color|Matt Varnish|62.062|: Premium Airbrush Color|Matt Varnish|62.062|#FFFFFF
-    Premium Airbrush Color|Metallic Medium|62.041|: Premium Airbrush Color|Metallic Medium|62.041|#FAF7F0
-    Premium Airbrush Color|Reducer|62.066|: Premium Airbrush Color|Reducer|62.066|#FFFFFF
-    Premium Airbrush Color|Retarder|62.065|: Premium Airbrush Color|Retarder|62.065|#FFFFFF
-    Premium Airbrush Color|Satin Varnish|62.063|: Premium Airbrush Color|Satin Varnish|62.063|#FFFFFF
-    # A medium has no colour (2026-09-02); these two pair with the brand section below.
-    Weathering FX|Wet Effects|73.828|: Weathering FX|Wet Effects|73.828|#BDBAA7
-    Xpress Color|Medium Xpress|72.448|: Xpress Color|Medium Xpress|72.448|#FFFBF8
-    # Names and metallic colours as Vallejo's charts give them (2026-12-23); see this brand's section.
-    'Surface Primer|Ultramarine Blue|70.625|#333657': 'Surface Primer|Ultramarine|70.625|#333657'
-    'Model Color|Gloss Black|70.861|#241E1E': 'Model Color|Glossy Black|70.861|#241E1E'
-    'Model Color|Light Green Grey|70.971|#B5B6AE': 'Model Color|Green Grey|70.971|#B5B6AE'
-    'Game Color Special FX|Fresh Blood|72.601|#F27466': 'Game Color Special FX|Flesh Blood|72.601|#F27466'
-    'Game Color Special FX|Green Rust|72.605|#8CC5B2': 'Game Color Special FX|Green Rush|72.605|#8CC5B2'
-    'Pigment FX|Dark Yellow Ochre|73.103|#8C5F3C': 'Pigment FX|Dark Yellow Ocre|73.103|#8C5F3C'
-    'Game Color Wash|Violet Wash|73.209|#886CA7': 'Game Color|Violeta Wash|73.209|#886CA7'
-    'Game Color Wash|Yellow Wash|73.208|#E9E85C': 'Game Color|Yellow Wash|73.208|#E9E85C'
-    'Premium Airbrush Color|Metallic Yellow|62.042|#E7A638': 'Premium Airbrush Color|Metallic Yellow|62.042|#FBEDD3'
-    'Premium Airbrush Color|Metallic Orange|62.043|#EE7360': 'Premium Airbrush Color|Metallic Orange|62.043|#F6DEDA'
-    'Premium Airbrush Color|Metallic Red|62.044|#C14E5F': 'Premium Airbrush Color|Metallic Red|62.044|#F0D3D5'
-    'Premium Airbrush Color|Metallic Violet|62.045|#715087': 'Premium Airbrush Color|Metallic Violet|62.045|#DBD7EE'
-    'Premium Airbrush Color|Metallic Blue|62.046|#276BA5': 'Premium Airbrush Color|Metallic Blue|62.046|#D0D7E9'
-    'Premium Airbrush Color|Metallic Green|62.047|#419566': 'Premium Airbrush Color|Metallic Green|62.047|#DBEBE1'
-    'Premium Airbrush Color|Silver|62.048|#B9B7B5': 'Premium Airbrush Color|Silver|62.048|#ECECEE'
-    'Premium Airbrush Color|Gold|62.049|#E09A3A': 'Premium Airbrush Color|Gold|62.049|#F0E3D2'
-    'Premium Airbrush Color|Copper|62.050|#B36536': 'Premium Airbrush Color|Copper|62.050|#E9DBD2'
-    'Premium Airbrush Color|Steel|62.051|#8F919C': 'Premium Airbrush Color|Steel|62.051|#DFDFDF'
-    'Premium Airbrush Color|Gunmetal|62.052|#4A4B50': 'Premium Airbrush Color|Gunmetal|62.052|#D1CFD2'
-    'Premium Airbrush Color|Metallic Black|62.053|#2A2824': 'Premium Airbrush Color|Metallic Black|62.053|#BEBABB'
-    'Liquid Gold|Silver|70.790|#D4DADF': 'Liquid Gold|Silver|70.790|#F5F6F8'
-    'Liquid Gold|Gold|70.791|#B4A088': 'Liquid Gold|Gold|70.791|#EEE6E3'
-    'Liquid Gold|Old Gold|70.792|#C6B31C': 'Liquid Gold|Old Gold|70.792|#F2ECCA'
-    'Liquid Gold|Rich Gold|70.793|#AC8427': 'Liquid Gold|Rich Gold|70.793|#E9DEC2'
-    'Liquid Gold|Red Gold|70.794|#CB9011': 'Liquid Gold|Red Gold|70.794|#F3E2C8'
-    'Liquid Gold|Green Gold|70.795|#8E7528': 'Liquid Gold|Green Gold|70.795|#E3D8C4'
-    'Liquid Gold|White Gold|70.796|#DFE0E2': 'Liquid Gold|White Gold|70.796|#F6F6F6'
-    'Liquid Gold|Copper|70.797|#9D4523': 'Liquid Gold|Copper|70.797|#E7CFC5'
-    'Game Color|Silver|72.052|#B3B9BA': 'Game Color|Silver|72.052|#EBEDEC'
-    'Game Color|Chainmail|72.053|#969CA2': 'Game Color|Chainmail|72.053|#E4E5E9'
-    'Game Color|Dark Gunmetal|72.054|#6F7074': 'Game Color|Dark Gunmetal|72.054|#DADADA'
-    'Game Color|Polished Gold|72.055|#E7B721': 'Game Color|Polished Gold|72.055|#F8ECC2'
-    'Game Color|Glorious Gold|72.056|#D58727': 'Game Color|Glorious Gold|72.056|#F4E3C5'
-    'Game Color|Bright Bronze|72.057|#A55B0C': 'Game Color|Bright Bronze|72.057|#E7D5BF'
-    'Game Color|Brassy Brass|72.058|#AD653A': 'Game Color|Brassy Brass|72.058|#E9D7CB'
-    'Game Color|Hammered Copper|72.059|#764D32': 'Game Color|Hammered Copper|72.059|#DCCFC7'
-    'Game Color|Tinny Tin|72.060|#542E18': 'Game Color|Tinny Tin|72.060|#D5C7C6'
-  tamiya:
-    # Marked `colourless: true` in this brand's section below, which takes the stand-in hex away.
-    Acrylics Mini Flat|Flat clear|XF-86|: Acrylics Mini Flat|Flat clear|XF-86|#FFFFFF
-    Acrylics Mini Gloss|Acrylic thinner|X-20A|: Acrylics Mini Gloss|Acrylic thinner|X-20A|#FFFFFF
-    Acrylics Mini Gloss|Clear|X-22|: Acrylics Mini Gloss|Clear|X-22|#FFFFFF
-    Acrylics Mini Gloss|Flat base|X-21|: Acrylics Mini Gloss|Flat base|X-21|#FFFFFF
-    Acrylics Mini Gloss|Semi-gloss clear|X-35|: Acrylics Mini Gloss|Semi-gloss clear|X-35|#FFFFFF
-    Lacquer Paint|Clear|LP-9|: Lacquer Paint|Clear|LP-9|#FFFFFF
-    Lacquer Paint|Flat base|LP-22|: Lacquer Paint|Flat base|LP-22|#FFFFFE
-    Lacquer Paint|Flat clear|LP-23|: Lacquer Paint|Flat clear|LP-23|#9DB3BF
-    Lacquer Paint|Lacquer thinner|LP-10|: Lacquer Paint|Lacquer thinner|LP-10|#FFFFFF
-    Lacquer Paint|Semi-gloss clear|LP-24|: Lacquer Paint|Semi gloss clear|LP-24|
-    Tamiya Spray|Clear|TS-13|: Tamiya Spray|Clear|TS-13|#FFFFFF
-    Tamiya Spray|Flat clear|TS-80|: Tamiya Spray|Flat clear|TS-80|#FFFFFF
-    Tamiya Spray|Semi-gloss clear|TS-79|: Tamiya Spray|Semi gloss clear|TS-79|
-    # A varnish has no colour (2026-09-02); these two pair with the brand section below.
-    Lacquer Paint|Pearl clear|LP-49|: Lacquer Paint|Pearl clear|LP-49|#F7F9F8
-    Tamiya Spray|Pearl clear|TS-65|: Tamiya Spray|Pearl clear|TS-65|#E6E6CF
-    # Names and colours as the maker's own lists give them (2026-12-23); see this brand's section below.
-    'Acrylics Mini Flat|Deep green|XF-26|#004731': 'Acrylics Mini Flat|Deep green|XF-26|#2E1F09'
-    'Acrylics Mini Flat|Dark green 2 (IJN)|XF-70|#00250F': 'Acrylics Mini Flat|Dark green 2|XF-70|#00250F'
-    'Acrylics Mini Flat|Dark green 2 (RAF)|XF-81|#365535': 'Acrylics Mini Flat|Dark green 2 (RAF)|XF-81|#FFFFFF'
-    'Acrylics Mini Flat|Ocean gray 2 (RAF)|XF-82|#6C8C99': 'Acrylics Mini Flat|Ocean gray 2 (RAF)|XF-82|#FFFFFF'
-    'Acrylics Mini Flat|Medium sea gray 2 (RAF)|XF-83|#AABFBA': 'Acrylics Mini Flat|Medium sea gray 2 (RAF)|XF-83|#FFFFFF'
-    'Acrylics Mini Flat|Dark iron|XF-84|#514434': 'Acrylics Mini Flat|Dark iron|XF-84|#FFFFFF'
-    'Acrylics Mini Flat|Rubber black|XF-85|#231816': 'Acrylics Mini Flat|Rubber black|XF-85|#FFFFFF'
-    'Acrylics Mini Flat|IJN gray (Maizuru Arsenal)|XF-87|#7D8085': 'Acrylics Mini Flat|IJN gray (Maizuru Arsenal)|XF-87|#FFFFFF'
-    'Acrylics Mini Flat|Dark yellow 2|XF-88|#C1AF4D': 'Acrylics Mini Flat|Dark yellow 2|XF-88|#FFFFFF'
-    'Acrylics Mini Flat|Dark green 2|XF-89|#5C8462': 'Acrylics Mini Flat|Dark green 2|XF-89|#FFFFFF'
-    'Acrylics Mini Flat|Red brown 2|XF-90|#4F3832': 'Acrylics Mini Flat|Red brown 2|XF-90|#FFFFFF'
-    'Acrylics Mini Flat|IJN gray (Yokosuka Arsenal)|XF-91|#636C75': 'Acrylics Mini Flat|IJN gray (Yokosuka Arsenal)|XF-91|#FFFFFF'
-    'Acrylics Mini Gloss|Semi-gloss black|X-18|#333333': 'Acrylics Mini Gloss|Semi gloss black|X-18|#333333'
-    'Aircraft Spray|Dark green (IJN)|AS-1|#113915': 'Aircraft Spray|Dark green|AS-1|#113915'
-    'Aircraft Spray|Light gray (IJN)|AS-2|#A3AA96': 'Aircraft Spray|Light gray|AS-2|#A3AA96'
-    'Aircraft Spray|Gray green (Luftwaffe)|AS-3|#253A2E': 'Aircraft Spray|Gray green|AS-3|#253A2E'
-    'Aircraft Spray|Gray violet (Luftwaffe)|AS-4|#405367': 'Aircraft Spray|Gray violet|AS-4|#405367'
-    'Aircraft Spray|Light blue (Luftwaffe)|AS-5|#99C2B5': 'Aircraft Spray|Light blue|AS-5|#99C2B5'
-    'Aircraft Spray|Dark green (RAF)|AS-9|#2E4814': 'Aircraft Spray|Dark green|AS-9|#2E4814'
-    'Aircraft Spray|Ocean grey (RAF)|AS-10|#525A5F': 'Aircraft Spray|Ocean gray|AS-10|#525A5F'
-    'Aircraft Spray|Medium sea grey (RAF)|AS-11|#8F9D87': 'Aircraft Spray|Medium sea gray|AS-11|#8F9D87'
-    'Aircraft Spray|Dark green 2 (RAF)|AS-30|#355533': 'Aircraft Spray|Dark green 2|AS-30|#355533'
-    'Aircraft Spray|Ocean gray 2 (RAF)|AS-31|#6C8C99': 'Aircraft Spray|Ocean gray 2|AS-31|#6C8C99'
-    'Aircraft Spray|Medium sea gray 2 (RAF)|AS-32|#AABEB9': 'Aircraft Spray|Medium sea gray 2|AS-32|#AABEB9'
-    'Lacquer Paint|Semi-gloss black|LP-5|#040000': 'Lacquer Paint|Semi gloss black|LP-5|#040000'
-    'Lacquer Paint|IJN gray (Kure Arsenal)|LP-12|#717B85': 'Lacquer Paint|IJN gray<br>(Kure Arsenal)|LP-12|#717B85'
-    'Lacquer Paint|IJN gray (Sasebo Arsenal)|LP-13|#535760': 'Lacquer Paint|IJN gray<br>(Sasebo Arsenal)|LP-13|#535760'
-    'Lacquer Paint|IJN gray (Maizuru Arsenal)|LP-14|#7D8087': 'Lacquer Paint|IJN gray<br>(Maizuru Arsenal)|LP-14|#7D8087'
-    'Lacquer Paint|IJN gray (Yokosuka Arsenal)|LP-15|#646B75': 'Lacquer Paint|IJN gray<br>(Yokosuka Arsenal)|LP-15|#646B75'
-    'Lacquer Paint|Linoleum deck brown|LP-17|#564A3A': 'Lacquer Paint|Linoleum deck brown.jpeg|LP-17|#564A3A'
-    'Lacquer Paint|Dull red|LP-18|#7B4538': 'Lacquer Paint|Dull red.jpeg|LP-18|#7B4538'
-    'Lacquer Paint|Dark green (JGSDF)|LP-26|#3D593F': 'Lacquer Paint|Dark green (JGSDF).jpeg|LP-26|#3D593F'
-    'Lacquer Paint|Clear red|LP-52|#E40031': 'Lacquer Paint|Clear red|LP-52|#E5007F'
-    'Lacquer Paint|Light brown (DAK 1942)|LP-77|#E5B36E': 'Lacquer Paint|Light brown (DAK 1941)|LP-77|#E5B36E'
-    'Tamiya Spray|Semi-gloss black|TS-29|#333333': 'Tamiya Spray|Semi gloss black|TS-29|#333333'
-    'Tamiya Spray|IJN gray (Sasebo Arsenal)|TS-67|#686D71': 'Tamiya Spray|IJN graySasebo Arsenal|TS-67|#686D71'
-    'Tamiya Spray|Clear red|TS-74|#F20233': 'Tamiya Spray|Clear red|TS-74|#F0027F'
-    'Tamiya Spray|Field gray|TS-78|#4F6C56': 'Tamiya Spray|Field grey|TS-78|#4F6C56'
-    'Tamiya Spray|Dark green (JGSDF)|TS-91|#136040': 'Tamiya Spray|Dark green (JGSDF)|TS-91|#FFFFFF'
-    'Tamiya Spray|Metallic orange|TS-92|#E27A01': 'Tamiya Spray|Metallic orange|TS-92|#FFFFFF'
-    'Tamiya Spray|Pure blue|TS-93|#015EAB': 'Tamiya Spray|Pure blue|TS-93|#FFFFFF'
-    'Tamiya Spray|Metallic gray|TS-94|#55504A': 'Tamiya Spray|Metallic gray|TS-94|#FFFFFF'
-    'Tamiya Spray|Pure metallic red|TS-95|#D70029': 'Tamiya Spray|Pure metallic red|TS-95|#FFFFFF'
-    'Tamiya Spray|Fluorescent orange|TS-96|#E88915': 'Tamiya Spray|Fluorescent orange|TS-96|#FFFFFF'
-    'Tamiya Spray|Pearl yellow|TS-97|#F6E146': 'Tamiya Spray|Pearl yellow|TS-97|#FFFFFF'
-    'Tamiya Spray|Pure orange|TS-98|#E38E00': 'Tamiya Spray|Pure orange|TS-98|#FFFFFF'
-    'Tamiya Spray|IJN gray (Maizuru Arsenal)|TS-99|#7D8085': 'Tamiya Spray|IJN gray (Maizuru Arsenal)|TS-99|#FFFFFF'
-    'Tamiya Spray|Semi-gloss bright gun metal|TS-100|#707F86': 'Tamiya Spray|Semi-gloss bright gun metal|TS-100|#FFFFFF'
-  two-thin-coats:
-    # The maker's product guide, which the brand is built from, against the spellings and the one
-    # colour the archive had from a third party (see this brand's section below).
-    Acrylic|Barbarian Brawn|10025|#8F5F55: Acrylic|Barbarian Brown||#8F5F55
-    Acrylic|Bitz O' Tin|10174|#7E6D62: Acrylic|Bitz O Tin||#7E6D62
-    Acrylic|Carcharodon Grey|10023|#959597: Acrylic|Chacharodon Grey||#959597
-    Acrylic|Dragon's Gold|10044|#CDA052: Acrylic|Dragons Gold||#CDA052
-    Acrylic|Emperor's Purple|10166|#64526C: Acrylic|Emperors Purple||#64526C
-    Acrylic|Flesh Wash|10057|#916F59: Acrylic|Flash Wash||#916F59
-    Acrylic|Gung-ho Green|10080|#A8A264: Acrylic|GungHo Green||#A8A264
-    Acrylic|Sorcerer's Cloak|10017|#79588D: Acrylic|Sorcerors Cloak||#79588D
-    Acrylic|Boar Hide|10029|#694238: Acrylic|Boar Hide||#4D1A16
-  scale75:
-    # Marked `colourless: true` in this brand's section below, which takes the stand-in hex away.
-    Soil Works|Medium Wet|SWA-01|: Soil Works|Medium Wet||#FFFFFF
-    Soil Works|Odorless Thinner||: Soil Works|Odorless Thinner||#DFDFDF
-    # Pairs with the `Titanium Gray|Warfront Range` name override in this file's `scale75:` section,
-    # which states the evidence.
-    'Warfront Range|Titanium Grey|SW-40|#41342B': 'Warfront Range|Titanium Gray||#41342B'
-    # Names corrected 2026-12-23 (see the brand section).
-    'Metal N Alchemy Range|Thrash Metal|SC-64|#544943': 'Metal N Alchemy Range|Trash Metal|SC-64|'
-  reaper:
-    # Until 2026-12-29 the names and numbers were those of hobbyists' lists. These are Reaper's own; see lists/reaper.yaml.
-    'MSP Remastered|Scorched Metal|26184|': 'MSP Remastered|Scorched Metal|26167|'
-    'MSP Remastered|Old Bronze|26167|': 'MSP Remastered|Old Bronze|26168|'
-    'MSP Remastered|Dragon Bronze|26168|': 'MSP Remastered|Dragon Bronze|26169|'
-    'MSP Remastered|Tarnished Brass|26169|': 'MSP Remastered|Tarnished Brass|26170|'
-    'MSP Remastered|Dragon Gold|26170|': 'MSP Remastered|Dragon Gold|26171|'
-    'MSP Remastered|New Gold|26171|': 'MSP Remastered|New Gold|26172|'
-    'MSP Remastered|Radiant Electrum|26172|': 'MSP Remastered|Radiant Electrum|26173|'
-    'MSP Remastered|Reliquary Gold|26173|': 'MSP Remastered|Reliquary Gold|26174|'
-    'MSP Remastered|Adamantium Black|26174|': 'MSP Remastered|Adamantium Black|26175|'
-    'MSP Remastered|Blackened Steel|26175|': 'MSP Remastered|Blackened Steel|26176|'
-    'MSP Remastered|Gunmetal Blue|26176|': 'MSP Remastered|Gunmetal Blue|26177|'
-    'MSP Remastered|Skeleton Key|26177|': 'MSP Remastered|Skeleton Key|26178|'
-    'MSP Remastered|Tarnished Steel|26178|': 'MSP Remastered|Tarnished Steel|26179|'
-    'MSP Remastered|Rivet Steel|26179|': 'MSP Remastered|Rivet Steel|26180|'
-    'MSP Remastered|Honed Steel|26180|': 'MSP Remastered|Honed Steel|26181|'
-    'MSP Remastered|True Silver|26181|': 'MSP Remastered|True Silver|26182|'
-    'MSP Remastered|Polished Silver|26182|': 'MSP Remastered|Polished Silver|26183|'
-    'MSP Remastered|Pearl White|26183|': 'MSP Remastered|Pearl White|26184|'
-    'MSP Remastered|Twilight Shadow|26084|': 'MSP Remastered|Twilight Shadows|26084|'
-    'MSP Remastered|Snow Shadow|26085|#7089BA': 'MSP Remastered|Snow Shadows|26085|#7089BA'
-    'MSP Remastered|Metallic Medium – Gold|26196|': 'MSP Remastered|Gold Metallic Medium|26196|'
-    'MSP Remastered|Metallic Medium – Silver|26197|': 'MSP Remastered|Silver Metallic Medium|26197|'
-    'MSP Remastered|Metallic Medium – White|26198|': 'MSP Remastered|White Metallic Medium|26198|'
-    'MSP Remastered|Metallic Medium – Red|26199|': 'MSP Remastered|Red Metallic Medium|26199|'
-    'MSP Remastered|Metallic Medium – Blue|26200|': 'MSP Remastered|Blue Metallic Medium|26200|'
-    # The archive took the code off the name of the picture (see the brand section).
-    'Master Series Paints Bones|Tawny Flesh|9444|#E4B895': 'Master Series Paints Bones|Tawny Flesh|9444b|#E4B895'
-    # Marked `colourless: true` in this brand's section below, which takes the stand-in hex away.
-    Master Series Paints Core Colors|Anti-Shine Additive|9215|: Master Series Paints Core Colors|Anti-Shine Additive|9215|#FFFFFF
-    Master Series Paints Core Colors|Brush-on Sealer|9107|: Master Series Paints Core Colors|Brush-on Sealer|9107|#FFFFFF
-    Master Series Paints Core Colors|Drying Retarder|9216|: Master Series Paints Core Colors|Drying Retarder|9216|#FFFFFF
-    Master Series Paints Core Colors|Flow Improver|9106|: Master Series Paints Core Colors|Flow Improver|9106|#FFFFFF
-    Master Series Paints Core Colors|Gloss Sealer|9298|: Master Series Paints Core Colors|Gloss Sealer|9298|#FFFFFF
-    Master Series Paints Core Colors|Wash Medium|9300|: Master Series Paints Core Colors|Wash Medium|9300|#FFFFFF
-  mr-hobby:
-    # Marked `colourless: true` in this brand's section below, which takes the stand-in hex away.
-    Acrysion|Clear|N30|: Acrysion|Clear|N30|#FFFFFF
-    Acrysion|Flat Base|N40|: Acrysion|Flat Base|N40|#FFFFFF
-    Acrysion|Flat Clear|N20|: Acrysion|Flat Clear|N20|#FFFFFF
-    Aqueous Hobby Color|Clear|H30|: Aqueous Hobby Color|Clear|H30|#FFFFFF
-    Aqueous Hobby Color|Flat Base|H40|: Aqueous Hobby Color|Flat Base|H40|#FFFFFF
-    Aqueous Hobby Color|Flat Clear|H20|: Aqueous Hobby Color|Flat Clear|H20|#FFFFFF
-    Mr Color GX|Super Clear III|GX100|: Mr Color GX|Super Clear III|GX100|#FFFFFF
-    Mr Color Spray|Clear|SP46|: Mr Color Spray|Clear|SP46|#FFFFFF
-    Mr Color Spray|Flat Clear|SP30|: Mr Color Spray|Flat Clear|SP30|#FFFFFF
-    Mr Color|Clear|46|: Mr Color|Clear|46|#FFFFFF
-    Mr Color|Flat Base Rough|188|: Mr Color|Flat Base Rough|188|#FFFFFF
-    Mr Color|Flat Base Smooth|189|: Mr Color|Flat Base Smooth|189|#FFFFFF
-    Mr Color|Flat Base|30|: Mr Color|Flat Base|30|#FFFFFF
-    Mr Color|Flat Clear|182|: Mr Color|Flat Clear|182|#FFFFFF
-    Mr Color|Semi-gloss Super Clear|181|: Mr Color|Semi-gloss Super Clear|181|#FFFFFF
-    Mr Color|Super Clear Gray Tone|183|: Mr Color|Super Clear Gray Tone|183|#F5F7F7
-    # A varnish has no colour (2026-09-02); this one pairs with the brand section below.
-    Mr Color GX|Super Smooth Clear|GX114|: Mr Color GX|Super Smooth Clear|GX114|#DCDDDD
-    # Every Gundam colour's name moves back by one code (see the brand section), with its hex.
-    'Gundam Color for Builders|RX-78 Yellow|UG21|#F9B700': 'Gundam Color Spray|RX-78 Yellow|SG1|#F1F7FA'
-    'Gundam Color Spray|MS White|SG1|#F1F7FA': 'Gundam Color Spray|MS White|SG2|#00489B'
-    'Gundam Color Spray|MS Blue|SG2|#00489B': 'Gundam Color Spray|MS Blue|SG3|#FAC000'
-    'Gundam Color Spray|MS Yellow|SG3|#FAC000': 'Gundam Color Spray|MS Yellow|SG4|#C92220'
-    'Gundam Color Spray|MS Red|SG4|#C92220': 'Gundam Color Spray|MS Red|SG5|#323232'
-    'Gundam Color Spray|U.N.T.''s MS Gray|SG5|#323232': 'Gundam Color Spray|U.N.T''.s MS Gray|SG6|#8EAF8C'
-    'Gundam Color Spray|MS Green|SG6|#8EAF8C': 'Gundam Color Spray|MS Green|SG7|#426A4E'
-    'Gundam Color Spray|MS Deep Green|SG7|#426A4E': 'Gundam Color Spray|MS Deep Green|SG8|#A688BD'
-    'Gundam Color Spray|MS Purple|SG8|#A688BD': 'Gundam Color Spray|MS Purple|SG9|#585B69'
-    'Gundam Color Spray|Zeon''s MS Gray|SG9|#585B69': 'Gundam Color Spray|Zeon''s MS Gray|SG10|#DD6B69'
-    'Gundam Color Spray|MS Char''s Pink|SG10|#DD6B69': 'Gundam Color Spray|MS Char''s Pink|SG11|#862544'
-    'Gundam Color Spray|MS Char''s Red|SG11|#862544': 'Gundam Color Spray|MS Char''s Red|SG12|#D0121B'
-    'Gundam Color Spray|MS Sazabi Red|SG12|#D0121B': 'Gundam Color Spray|MS Sazabi Red|SG13|#003E97'
-    'Gundam Color Spray|A.E.U.G.''s MS Blue|SG13|#003E97': 'Gundam Color Spray|A.E.U.G''.s MS Blue|SG14|#427BBF'
-    'Gundam Color Spray|MS Light Blue|SG14|#427BBF': 'Gundam Color Spray|MS Light Blue|SG15|#000011'
-    'Mr Color Gundam Color|MS Titans Blue 2|UG17|#020758': 'Gundam Color for Builders|MS Titans Blue 2|UG18|#DEEFE0'
-    'Gundam Color for Builders|RX-78 White|UG18|#DEEFE0': 'Gundam Color for Builders|RX-78 White|UG19|#0098D6'
-    'Gundam Color for Builders|RX-78 Blue|UG19|#0098D6': 'Gundam Color for Builders|RX-78 Blue|UG20|#E72D1C'
-    'Gundam Color for Builders|RX-78 Red|UG20|#E72D1C': 'Gundam Color for Builders|RX-78 Red|UG21|#F9B700'
-    'Mr Color Gundam Color|MS White|UG1|#F1F7FA': 'Mr Color Gundam Color|MS White|UG2|#00489B'
-    'Mr Color Gundam Color|MS Blue|UG2|#00489B': 'Mr Color Gundam Color|MS Blue|UG3|#FAC000'
-    'Mr Color Gundam Color|MS Yellow|UG3|#FAC000': 'Mr Color Gundam Color|MS Yellow|UG4|#C92220'
-    'Mr Color Gundam Color|MS Red|UG4|#C92220': 'Mr Color Gundam Color|MS Red|UG5|#323232'
-    'Mr Color Gundam Color|U.N.T.''s MS Gray|UG5|#323232': 'Mr Color Gundam Color|U.N.T''.s MS Gray|UG6|#8EAF8C'
-    'Mr Color Gundam Color|MS Green|UG6|#8EAF8C': 'Mr Color Gundam Color|MS Green|UG7|#426A4E'
-    'Mr Color Gundam Color|MS Deep Green|UG7|#426A4E': 'Mr Color Gundam Color|MS Deep Green|UG8|#A688BD'
-    'Mr Color Gundam Color|MS Purple|UG8|#A688BD': 'Mr Color Gundam Color|MS Purple|UG9|#585B69'
-    'Mr Color Gundam Color|Zeon''s MS Gray|UG9|#585B69': 'Mr Color Gundam Color|Zeon''s MS Gray|UG10|#DD6B69'
-    'Mr Color Gundam Color|MS Char''s Pink|UG10|#DD6B69': 'Mr Color Gundam Color|MS Char''s Pink|UG11|#862544'
-    'Mr Color Gundam Color|MS Char''s Red|UG11|#862544': 'Mr Color Gundam Color|MS Char''s Red|UG12|#D0121B'
-    'Mr Color Gundam Color|MS Sazabi Red|UG12|#D0121B': 'Mr Color Gundam Color|MS Sazabi Red|UG13|#003E97'
-    'Mr Color Gundam Color|A.E.U.G.''s MS Blue|UG13|#003E97': 'Mr Color Gundam Color|A.E.U.G''.s MS Blue|UG14|#427BBF'
-    'Mr Color Gundam Color|MS Light Blue|UG14|#427BBF': 'Mr Color Gundam Color|MS Light Blue|UG15|#000011'
-    'Mr Color Gundam Color|MS Phantom Gray|UG15|#000011': 'Mr Color Gundam Color|MS Phantom Gray|UG16|#080118'
-    'Mr Color Gundam Color|MS Titans Blue 1|UG16|#080118': 'Mr Color Gundam Color|MS Titans Blue 1|UG17|#020758'
-    # Codes and a hex the maker's list corrects.
-    'Mr Color|IJN Gray (Mitsubishi)|35|#A6BBC7': 'Mr Color|IJN Gray (Mitsubishi)|35|#000000'
-    'Mr Color Lascivus|White Peach|CL01|#FBD7BE': 'Mr Color Lascivus|White Peach|SM211|#FBD7BE'
-    'Mr Color Lascivus|Cocoa Milk|CL02|#A98071': 'Mr Color Lascivus|Cocoa Milk|SM212|#A98071'
-    'Mr Color Lascivus|Clear Pale Red|CL03|#FACFC7': 'Mr Color Lascivus|Clear Pale Red|SM213|#FACFC7'
-    'Mr Color Lascivus|Clear Pale Orange|CL04|#FBD3A0': 'Mr Color Lascivus|Clear Pale Orange|SM214|#FBD3A0'
-    'Mr Color Lascivus|Clear Pale Brown|CL05|#F4A26A': 'Mr Color Lascivus|Clear Pale Brown|SM215|#F4A26A'
-    # Names corrected against the maker's list.
-    'Acrysion|Dark Gray (1)|N82|#909694': 'Acrysion|Darkgray (1)|N82|#909694'
-    'Acrysion|Dark Gray (2)|N83|#3A555A': 'Acrysion|Darkgray (2)|N83|#3A555A'
-    'Aqueous Hobby Color|Clear Green|H94|#009944': 'Aqueous Hobby Color|Glear Green|H94|#009944'
-    'Aqueous Hobby Color|Blue FS15044|H326|#1F3134': 'Aqueous Hobby Color|Blue Fs15044 A|H326|#1F3134'
-    'Aqueous Hobby Color|Red FS11136|H327|#A22327': 'Aqueous Hobby Color|Red Fs11136 A|H327|#A22327'
-    'Aqueous Hobby Color|Blue FS15050|H328|#1E3042': 'Aqueous Hobby Color|Blue Fs15050 A|H328|#1E3042'
-    'Aqueous Hobby Color|Yellow FS13538|H329|#F6A800': 'Aqueous Hobby Color|Yellow Fs13538 A|H329|#F6A800'
-    'Aqueous Hobby Color|Dark Green BS381C/641|H330|#193737': 'Aqueous Hobby Color|Dark Green Bs381c/641 A|H330|#193737'
-    'Aqueous Hobby Color|Dark Seagray BS381C/638|H331|#0A3F43': 'Aqueous Hobby Color|Dark Seagray Bs381c/638 A|H331|#0A3F43'
-    'Aqueous Hobby Color|Light Aircraft Gray BS381C/627|H332|#5B918B': 'Aqueous Hobby Color|Light Aircraft Gray Bs381c/627 A|H332|#5B918B'
-    'Aqueous Hobby Color|Extra Dark Seagray BS381C/640|H333|#0C3E45': 'Aqueous Hobby Color|Extra Dark Seagray Bs381c/640 A|H333|#0C3E45'
-    'Aqueous Hobby Color|Barley Gray BS4800/18B21|H334|#4D919A': 'Aqueous Hobby Color|Barley Gray Bs4800/18b21 A|H334|#4D919A'
-    'Aqueous Hobby Color|Medium Seagray BS381C/637|H335|#365D55': 'Aqueous Hobby Color|Medium Seagray Bs381c/637 A|H335|#365D55'
-    'Aqueous Hobby Color|Hemp BS4800/10B21|H336|#4D8452': 'Aqueous Hobby Color|Hemp Bs4800/10b21 A|H336|#4D8452'
-    'Aqueous Hobby Color|Grayish Blue FS35237|H337|#006E5B': 'Aqueous Hobby Color|Grayish Blue Fs35237 A|H337|#006E5B'
-    'Aqueous Hobby Color|Light Gray FS36495|H338|#BECFC4': 'Aqueous Hobby Color|Light Gray Fs36495 A|H338|#BECFC4'
-    'Aqueous Hobby Color|Engine Gray FS16081|H339|#18373A': 'Aqueous Hobby Color|Engine Gray Fs16081 A|H339|#18373A'
-    'Aqueous Hobby Color|Field Green FS34097|H340|#074239': 'Aqueous Hobby Color|Field Green Fs34097 A|H340|#074239'
-    'Aqueous Hobby Color|Dark Gray|H401|#113C41': 'Aqueous Hobby Color|Dark Gray T|H401|#113C41'
-    'Aqueous Hobby Color|Green Brown|H402|#BF9D5A': 'Aqueous Hobby Color|Green Brown T|H402|#BF9D5A'
-    'Aqueous Hobby Color|Chocolate Brown|H406|#492F32': 'Aqueous Hobby Color|Chocolate Brown T|H406|#492F32'
-    'Aqueous Hobby Color|RLM66 Black Gray|H416|#1F1E1D': 'Aqueous Hobby Color|RLM66 Black Gray A|H416|#1F1E1D'
-    'Aqueous Hobby Color|RLM76 Light Blue|H417|#C6DEE4': 'Aqueous Hobby Color|RLM76 Light Blue A|H417|#C6DEE4'
-    'Aqueous Hobby Color|RLM78 Light Blue|H418|#78AEC6': 'Aqueous Hobby Color|RLM78 Light Blue A|H418|#78AEC6'
-    'Aqueous Hobby Color|RLM80 Olive Green|H420|#4C5635': 'Aqueous Hobby Color|RLM80 Olive Green A|H420|#4C5635'
-    'Aqueous Hobby Color|RLM81 Brown Violet|H421|#4B5649': 'Aqueous Hobby Color|RLM81 Brown Violet A|H421|#4B5649'
-    'Aqueous Hobby Color|RLM82 Light Green|H422|#407038': 'Aqueous Hobby Color|RLM82 Light Green A|H422|#407038'
-    'Aqueous Hobby Color|RLM83 Dark Green|H423|#15614E': 'Aqueous Hobby Color|RLM83 Dark Green A|H423|#15614E'
-    'Mr Color|Phthalo Cyanine Blue|322|#193451': 'Mr Color|Phthalo Cyanne Blue|322|#193451'
-    'Mr Color|Light Aircraft Gray BS381C 627|332|#9DA399': 'Mr Color|Lightircraft Gray Bs381c 627|332|#9DA399'
-    'Mr Color|Gloss Seablue FS15042|365|#00001C': 'Mr Color|Gloss Seablue Fs151042|365|#00001C'
-    'Mr Color|Red (IJN Aircraft Marking)|385|#B6000D': 'Mr Color|Red (IJNircraftmarking)|385|#B6000D'
-    'Mr Color|Russian Aircraft Blue II|393|#000001': 'Mr Color|Russianircraft Blueii|393|#000001'
-    'Mr Color|IDF Gray 1 (-1981 Sinai)|528|#C9B384': 'Mr Color|IDF Grau 1 (-1981 Shinai)|528|#C9B384'
-    'Mr Color|IDF Gray 2 (-1981 Golan)|529|#877E69': 'Mr Color|IDF Gray2 (-1981 Golan)|529|#877E69'
-    'Mr Color|IDF Gray 3 (Modern)|530|#7C7358': 'Mr Color|IDF Gray3 (Modern)|530|#7C7358'
-    'Mr Color|IJN Type21 Camouflage Color|604|#527D3F': 'Mr Color|IJN Type21 Camoflage Color|604|#527D3F'
-    'Mr Color|IJN Type22 Camouflage Color|605|#85AF6C': 'Mr Color|IJN Type22 Camoflage Color|605|#85AF6C'
-    'Mr Color Spray|Japanese Naval Arsenal Color Kure|SJ01|#6C7B83': 'Mr Color Spray|Japanese Navalrsenal Color Kure|SJ01|#6C7B83'
-    'Mr Color Spray|Japanese Naval Arsenal Color Sasebo|SJ02|#514F4F': 'Mr Color Spray|Japanese Navalrsenal Color Sasebo|SJ02|#514F4F'
-    # Colours the maker's lists correct (see the brand section).
-    "Acrysion|Steel|N18|#534C4A": "Acrysion|Steel|N18|#000000"
-    "Aqueous Hobby Color|Steel|H18|#736C6A": "Aqueous Hobby Color|Steel|H18|#000000"
-    "Acrysion|Metal Black|N28|#3B4247": "Acrysion|Metal Black|N28|#000000"
-    "Aqueous Hobby Color|Metal Black|H28|#5D686E": "Aqueous Hobby Color|Metal Black|H28|#000000"
-    "Acrysion|Tire Black|N77|#4B4C4D": "Acrysion|Tire Black|N77|#000000"
-    "Aqueous Hobby Color|Tire Black|H77|#474A4E": "Aqueous Hobby Color|Tire Black|H77|#000000"
-    "Mr Color|Tire Black|137|#4B4C4D": "Mr Color|Tire Black|137|#000000"
-    "Aqueous Hobby Color|Midnight Blue|H55|#1D1933": "Aqueous Hobby Color|Midnight Blue|H55|#000000"
-    "Aqueous Hobby Color|Green FS34092|H302|#3A5B58": "Aqueous Hobby Color|Green FS34092|H302|#004540"
-    "Aqueous Hobby Color|Gray FS36320|H307|#698890": "Aqueous Hobby Color|Gray FS36320|H307|#2B848C"
-  monument-pro-acryl:
-    # Marked `colourless: true` in this brand's section below, which takes the stand-in hex away.
-    Monument Pro Acrylic Paints|Metallic Medium|033|: Monument Pro Acrylic Paints|Metallic Medium|033|#D3D4CC
-    # Paired with the `set:` overrides in this brand's section below.
-    Monument Pro Signature Series|AdeptiCon Spray-Team Red Oxide|S37|#863531: Monument Pro Acrylic Primer|AdeptiCon Spray-Team Red Oxide|S37|#863531
-    Monument Pro Signature Series|AdeptiCon Spray-Team Orange Oxide|S38|#804C31: Monument Pro Acrylic Primer|AdeptiCon Spray-Team Orange Oxide|S38|#804C31
-    Monument Pro Signature Series|AdeptiCon Spray-Team Satin Black|S39|#131212: Monument Pro Acrylic Primer|AdeptiCon Spray-Team Satin Black|S39|#131212
-    Monument Pro Signature Series|AdeptiCon Spray-Team Drab Brown|S40|#4E3E28: Monument Pro Acrylic Primer|AdeptiCon Spray-Team Drab Brown|S40|#4E3E28
-    Monument Pro Signature Series|AdeptiCon Spray-Team Bright Shadow Flesh|S41|#F79B7D: Monument Pro Acrylic Primer|AdeptiCon Spray-Team Bright Shadow Flesh|S41|#F79B7D
-    Monument Pro Signature Series|AdeptiCon Spray-Team Magnesium|S42|#463D2F: Monument Pro Acrylic Primer|AdeptiCon Spray-Team Magnesium|S42|#463D2F
-    # ... and the 21 colours read from the maker's swatch list.
-    Monument Pro Acrylic Paints|Copper|027|#925C38: Monument Pro Acrylic Paints|Copper|027|#AE7849
-    Monument Pro Acrylic Paints|Bronze|032|#5E4936: Monument Pro Acrylic Paints|Bronze|032|#78685B
-    Monument Pro Acrylic Paints|Transparent Green|048|#154C36: Monument Pro Acrylic Paints|Transparent Green|048|#082930
-    Monument Pro Acrylic Paints|Transparent Yellow|049|#9E9933: Monument Pro Acrylic Paints|Transparent Yellow|049|#E6B802
-    Monument Pro Acrylic Paints|Transparent Orange|050|#A67332: Monument Pro Acrylic Paints|Transparent Orange|050|#A22207
-    Monument Pro Acrylic Paints|Transparent Purple|051|#392A53: Monument Pro Acrylic Paints|Transparent Purple|051|#16172B
-    Monument Pro Acrylic Paints|Turquoise|054|#15A2B4: Monument Pro Acrylic Paints|Turquoise|054|#75F1F1
-    Monument Pro Acrylic Paints|Grey Blue|055|#7FA2C0: Monument Pro Acrylic Paints|Grey Blue|055|#BCE3F2
-    Monument Pro Acrylic Paints|Blue Black|056|#40474F: Monument Pro Acrylic Paints|Blue Black|056|#517283
-    Monument Pro Acrylic Paints|Black Green|057|#38413C: Monument Pro Acrylic Paints|Black Green|057|#3F5F50
-    Monument Pro Acrylic Paints|Bright Pale Green|058|#BCDECE: Monument Pro Acrylic Paints|Bright Pale Green|058|#D8F4E8
-    Monument Pro Acrylic Paints|Burnt Sienna|059|#753323: Monument Pro Acrylic Paints|Burnt Sienna|059|#AD4E32
-    Monument Pro Acrylic Paints|Pale Yellow|060|#FDF2B0: Monument Pro Acrylic Paints|Pale Yellow|060|#E8E7D2
-    Monument Pro Acrylic Paints|Dark Golden Brown|062|#5F481C: Monument Pro Acrylic Paints|Dark Golden Brown|062|#A58F56
-    Monument Pro Acrylic Paints|Faded Plum|063|#A18CB7: Monument Pro Acrylic Paints|Faded Plum|063|#C8B5D5
-    Monument Pro Acrylic Paints|Transparent White|064|#D3CFD0: Monument Pro Acrylic Paints|Transparent White|064|#F5F5F5
-    Monument Pro Signature Series|Vince Venturella Dark Yellow Green|S06|#55593E: Monument Pro Signature Series|Vince Venturella Dark Yellow Green|S06|#6A7546
-    Monument Pro Signature Series|Ninjon Red Grey|S12|#725E60: Monument Pro Signature Series|Ninjon Red Grey|S12|#837876
-    Monument Pro Signature Series|Flameon Dark Green Brown|S25|#403020: Monument Pro Signature Series|Flameon Dark Green Brown|S25|#614529
-    Monument Pro Signature Series|Flameon Dark Orange Brown|S26|#61462B: Monument Pro Signature Series|Flameon Dark Orange Brown|S26|#8D5C25
-    Monument Pro Signature Series|Flameon Orange Brown|S27|#8E5C27: Monument Pro Signature Series|Flameon Orange Brown|S27|#805F3E
-  mission-models:
-    # Marked `colourless: true` in this brand's section below, which takes the stand-in hex away.
-    Mission Models Primer|Clear Primer (Transparent)|MMS-007|: Mission Models Primer|Clear Primer (Transparent)|MMS-007|#FFFFFF
-    Mission Models|Transparent Medium|MMW-004|: Mission Models|Transparent Medium|MMW-004|#FFFFFF
-  humbrol:
-    # Marked `colourless: true` in this brand's section below, which takes the stand-in hex away.
-    Humbrol Acrylics - Gloss|Gloss Varnish|35|: Humbrol Acrylics - Gloss|Gloss Varnish|35|#FFFFFF
-    # The names and the ranges the maker's shop gives (this brand's section below).
-    'Humbrol Acrylics - Gloss|Bright Red|19|#D80D20': 'Humbrol Acrylics - Gloss|Red|19|#D80D20'
-    'Humbrol Acrylics - Gloss|Fluorescent Fire Orange|209|#E0181B': 'Humbrol Acrylics - Gloss|Fire Orange|209|#E0181B'
-    'Humbrol Acrylics - Matt|Violet|42|#CDA9CF': 'Humbrol Acrylics - Matt|Pastel Violet|42|#CDA9CF'
-    'Humbrol Acrylics - Matt|Pastel Pink|57|#EFAEB4': 'Humbrol Acrylics - Matt|Pink|57|#EFAEB4'
-    'Humbrol Acrylics - Matt|Olive Drab|155|#525123': 'Humbrol Acrylics - Matt|Matt Olive Drab|155|#525123'
-    'Humbrol Acrylics - Matt|Tank Grey|67|#2B3A3D': 'Humbrol Acrylics - Matt|Matt Tank Grey|67|#2B3A3D'
-    'Humbrol Acrylics - Matt|Grey Primer|1|#575B5A': 'Humbrol Acrylics - Matt|Primer|1|#575B5A'
-    'Humbrol Aerosol Sprays|Grey Primer|S1|#525D57': 'Humbrol Aerosol Sprays|Primer|S1|#525D57'
-    'Humbrol Aerosol Sprays|Bright Red|S19|#DE1D2E': 'Humbrol Aerosol Sprays|Red|S19|#DE1D2E'
-    'Humbrol Aerosol Sprays|Dark Earth|S29|#7B614E': 'Humbrol Aerosol Sprays|Dark Brown|S29|#ECDBCB'
-    'Humbrol Aerosol Sprays|White Matt|S34|#FFFFFF': 'Humbrol Aerosol Sprays|White Matt|S34|#323232'
-    'Humbrol Aerosol Sprays|Light Grey|S64|#999CA3': 'Humbrol Aerosol Sprays|Grey|S64|#999CA3'
-    'Humbrol Aerosol Sprays|Olive Green|S86|#665C40': 'Humbrol Aerosol Sprays|Light Olive|S86|#665C40'
-    'Humbrol Aerosol Sprays|Italian Red|S220|#C32025': 'Humbrol Aerosol Sprays|Italian Racing Red|S220|#C32025'
-    'Humbrol Acrylics - Satin|Dark Camouflage Grey|156|#827773': 'Humbrol Acrylics - Gloss|Dark Camouflage Grey Satin|156|#827773'
-    'Humbrol Acrylics - Satin|Dark Green|163|#232B13': 'Humbrol Acrylics - Gloss|Dark Green|163|#232B13'
-    'Humbrol Acrylics - Satin|Extra Dark Sea Grey|123|#6E6D75': 'Humbrol Acrylics - Gloss|Extra Dark Sea Grey|123|#6E6D75'
-    'Humbrol Acrylics - Satin|Signal Red|174|#D32C19': 'Humbrol Acrylics - Gloss|Signal Red|174|#D32C19'
-    'Humbrol Acrylics - Satin|White|130|#FFFFFF': 'Humbrol Acrylics - Gloss|White|130|#FFFFFF'
-    'Humbrol Acrylics - Satin|Satin Varnish|135|': 'Humbrol Acrylics - Gloss|Satin Varnish|135|'
-    'Humbrol Acrylics - Matt|Mediterranean Blue|48|#328AB0': 'Humbrol Acrylics - Gloss|Mediterranean Blue|48|#328AB0'
-    'Humbrol Acrylics - Gloss|Brunswick Green|3|#213C1D': 'Humbrol Acrylics - Matt|Brunswick Green|3|#213C1D'
-  warcolours:
-    # Moved into the range that the maker sells them in, in this brand's section below.
-    'Fluorescent paints|Fluorescent Green||#8EFF00': 'Layer paints|Fluorescent Green||#8EFF00'
-    'Fluorescent paints|Fluorescent Orange||#FFBE00': 'Layer paints|Fluorescent Orange||#FFBE00'
-    'Fluorescent paints|Fluorescent Pink||#FE00A4': 'Layer paints|Fluorescent Pink||#FE00A4'
-    'Fluorescent paints|Fluorescent Yellow||#E9FF00': 'Layer paints|Fluorescent Yellow||#E9FF00'
-  ammo-mig:
-    # An ampersand left as HTML.
-    'Acrylics|Rubber & Tires|AMIG0033|#3D383C': 'Acrylics|Rubber &amp; Tires|AMIG0033|#3D383C'
-    # Marked `colourless: true` in this brand's section below, which takes the stand-in hex away.
-    Acrylics|Matt Varnish|AMIG0089|: Acrylics|Matt Varnish|AMIG0089|#FEFEFE
-  ak-real-color:
-    # Marked `colourless: true` in this brand's section below, which takes the stand-in hex away.
-    Real Colors - Standard|Flat Varnish|RC500|: Real Colors - Standard|Flat Varnish|RC500|#F0F0F0
-    Real Colors - Standard|Gloss Varnish|RC502|: Real Colors - Standard|Gloss Varnish|RC502|#E5E5E5
-    Real Colors - Standard|Satin Varnish|RC501|: Real Colors - Standard|Satin Varnish|RC501|#DCDCDC
 retract:
-  # Each is a key `{Set}|{Name}|{ProductCode}|{Hex}`, the grammar of `aliases:` above. Capitals,
+  # Each is a key `{Set}|{Name}|{ProductCode}|{Hex}`, not the `{Name}|{Set}` of the fields below. Capitals,
   # spaces and quotes at the ends do not count. Everything else must be exact, the hex included: the
   # ` - ` separators, the `(x4)` suffixes, and the trailing pipe an empty hex leaves. This is the
   # ONLY thing that takes an archived record out, and it also keeps out a row of upstream's that has
@@ -1610,10 +896,6 @@ retract:
     - 'Warpaints Fanatic Wash|True Blood||#8D0422'  # -> True Blood, WP3165P
     - 'Warpaints Fanatic Wash|Verdigris||#61B89B'  # -> Verdigris, WP3168P
     - 'Warpaints Air|Brethil Flesh||#C4915A'  # -> Brethil Blush, AW3421P
-    - 'Warpaints Air|Bright Gold||#B48024'  # -> Metallics: Bright Gold, AW1144P
-  citadel-colour:
-    # One pot, 61-82, of which the upstream list had two colours. The one that stays is the khaki of its name.
-    - 'Foundation (discontinued)|Kommando Khaki||#9B8C7B'
   coat-darmes:
     # The upstream list has seven pots under two ranges each. The maker's shop has each number once: 101 to 105
     # in the Fantasy Range, 226 and 227 in the Military Range (battlezone-miniatures.co.uk, 2026-12-27).
@@ -1625,30 +907,6 @@ retract:
     - 'World War II Range|Olive|226|#54674B'
     - 'World War II Range|Field Grey|227|#5A6658'
   green-stuff-world:
-    - 'Acrylic Inks|Acrylic Inks Set - Basic Opaque (x4)|13344|'
-    - 'Acrylic Inks|Acrylic Inks Set - Basic Transparent (x4)|13348|'
-    - 'Acrylic Inks|Acrylic Inks Set - Fluor (x4)|13347|'
-    - 'Acrylic Inks|Acrylic Inks Set - Opaque Nature (x4)|13345|'
-    - 'Acrylic Inks|Acrylic Inks Set - Sunset Opaque (x4)|13346|'
-    - 'Acrylic Inks|Acrylic Inks Set - Transparent Fire (x4)|13351|'
-    - 'Acrylic Inks|Acrylic Inks Set - Transparent Nature (x4)|13349|'
-    - 'Acrylic Inks|Acrylic Inks Set - Transparent Shades (x4)|13350|'
-    # `Set 1/2/3` are the names as ARCHIVED, not abbreviations: the range's name had been cut off
-    # "Chameleon Acrylic Paint Set 1". The products keep the full store titles.
-    - 'Chameleon Colorshift Metallic|Set 1|9340|'
-    - 'Chameleon Colorshift Metallic|Set 2|9341|'
-    - 'Chameleon Colorshift Metallic|Set 3|9349|'
-    - 'Chrome|Paint Set - Chrome|10133|'
-    - 'Dipping Inks|Paint Set - Dipping collection 01|11693|'
-    - 'Dipping Inks|Paint Set - Dipping collection 02|11694|'
-    - 'Fluorescent|Set x8 Fluor Paints|9353|'
-    - 'Metallic Colors|Vivid Metallic Paints Set|10132|'
-    # The same, uglier: "Metallic Paints Set - Colours" lost its "Metallic Paint" and
-    # kept the orphaned "s". These three keys are correct AS WRITTEN -- "fixing" them makes the
-    # retraction silently miss, and the three records stay in the archive.
-    - 'Metallic Colors|s Set - Colours|9912|'
-    - 'Metallic Colors|s Set - Gold|9911|'
-    - 'Metallic Colors|s Set - Silver|9910|'
     # --- `Fluor Metallic` is no range of Green Stuff World (2026-08-06) --------------------------
     # It is upstream's heading for the maker's ordinary `Fluor Paint` line, so all nine records
     # under it are duplicates of a `Fluorescent` one. The shop has exactly ONE fluorescent category
@@ -1698,190 +956,15 @@ retract:
     # --- seven paints published twice (2026-12-23) ------------------------------------------------
     # Upstream's surface primers are the shop's 60 ml primers, its gunmetal is 1860, and its `Black
     # Green Stone Dip` is 3487, whose shop address still says that. The maker's record stays.
-    - 'Metallic Colors|Gunmetal Grey||#ACB1B7'  # -> Metallic Gun metal grey paint, 1860
     - 'Dipping Inks|Black Green Stone Dip||#3E4639'  # -> Green Stone Dip 60 ml, 3487
     - 'Matt Surface|Primer Black||#1A1A1A'  # -> Matt Black Primer 60ml, 1740
     - 'Matt Surface|Primer Grey||#CCCCCC'  # -> Matt Grey Primer 60ml, 1742
     - 'Matt Surface|Primer Red||#882A1E'  # -> Matt Red Primer 60ml, 1888
     - 'Matt Surface|Primer White||#FDFDFD'  # -> Matt White Primer 60ml, 1741
     - 'Gloss Surface|Primer Black||#202020'  # -> Gloss Black Primer 60ml, 1743
-  reaper:
-    # Double-quoted rather than single: a single-quoted YAML scalar would need `Sophie''s`, which
-    # reads like a typo in the one entry that can least afford to look like one. The set has no
-    # barcode, neither here nor as the product reaper/09985.
-    - "Master Series Paints Core Colors|Sophie's Mystery Paint Set|9985|"
-  # --- P3: two apparent duplicate pairs, TWO DIFFERENT FAULTS (2026-08-13) -----------------------
-  # data/paints/brands/p3.yaml carried two near-duplicate pairs, both inherited verbatim from
-  # upstream P3.md rather than introduced here:
-  #
-  #   'Jack Bone   #D6D3AA (214,211,170)  vs  Jack Bone         #D6D3AE (214,211,174)   d =  4.0
-  #   Battledress Green #757131           vs  Battle Dress Green #5E4E14                d = 50.9
-  #
-  # BOTH ARE RESOLVED BY A SOURCE THAT ADJUDICATES THE LEGACY RANGE ON ITS OWN TERMS: Privateer
-  # Press's own Formula P3 Mixing Guide, April 2022, which predates the Steamforged relaunch
-  # entirely (home.privateerpress.com/wp-content/uploads/2022/05/P3-Mixing-Guide-Web_2022_v1.pdf --
-  # same four-column BASE/SHADE/HIGHLIGHT/+HIGHLIGHT layout, name-labelled chips). Extracted the
-  # same way as the relaunch guide and measured against this archive: 78 of our 130 legacy names
-  # get a chip, and they agree at a MEDIAN OF 2.6 dRGB with 88% inside 10. That is not an
-  # independent opinion about the colours, it is the same data seen twice -- which is exactly what
-  # makes its verdict on these four rows worth acting on.
-  #
-  # `Battle Dress Green` IS NOT A LEGACY PAINT. It is the RELAUNCHED one, mis-filed upstream into
-  # the legacy set, and three things say so together:
-  #   * COLOUR. #5E4E14 sits d=5.5 from Steamforged's chip for the relaunched Battle Dress Green
-  #     (#5C4F19) and d=50.5 from Privateer Press's for Battledress Green (#747131). Its twin
-  #     #757131 is the mirror image -- d=1.0 from Privateer Press, d=48.5 from Steamforged. The
-  #     two guides disagree about this colour by 48.0, so each row matches one range and not the
-  #     other. (The question here is which RANGE a row was transcribed from, and the two ranges'
-  #     own charts answer it.)
-  #   * SPELLING. Privateer Press printed `Battledress Green`, one word, PIP 93060 -- its own guide
-  #     plus six independent retailer listings (Wayland, Amazon, Dark Elf Dice, Combat Company,
-  #     Over the Brick, Paizo), none of which lists a second green under either spelling. Two words
-  #     is Steamforged's spelling, used on all 110 of its store listings.
-  #   * DATE. Upstream P3.md at b180abb8 (2022-05-15, pre-relaunch) holds `Battledress Green` and
-  #     no `Battle Dress Green` at all; the two-word row appears only after the 2025-03-27 rewrite
-  #     that regenerated every paint file in that repo.
-  # So this row is retracted rather than kept as a duplicate -- and NOTHING IS LOST, because the
-  # paint it describes is published as `Battle Dress Green|P3 Paints` (SFP3-N143-S, #5C4F19, ean
-  # 5061060701639), which is its correct home.
-  #
-  # `Jack Bone` IS the transcription twin -- the mission-models MMP-096 shape the exclusion list
-  # above describes, "a transcription artefact rather than a category re-listing". Both rows are
-  # the LEGACY colour (d=1.0 and d=4.1 from Privateer Press's #D7D3AA) and both are ~115 from the
-  # relaunched Jack Bone, so unlike the pair above this is one pot written down twice. Both also
-  # predate the relaunch: b180abb8 already carries them. The apostrophe form survives because
-  # Privateer Press's own guide prints `'Jack Bone` -- an elision of *warjack* -- and because
-  # corruption runs one way, a leading `'` being the text-literal marker every spreadsheet eats on
-  # export and nothing plausibly adds. Nothing is lost here either: no code, no barcode, and a
-  # colour 4 units from the survivor's.
-  #
-  # The guide is a chart of data/paints/swatch-sources.yaml (`pp-mixing-guide-2022-04`), so `warhub
-  # swatches p3` repeats the measurement.
-  #
-  # --- P3: the legacy range Privateer Press SHIPPED is 92 paints (2026-08-13) --------------------
-  # `Battle Dress Green` above was not one mistake, it was the one that happened to leave a TWIN.
-  # Upstream regenerated every paints/*.md on 2025-03-27 (Arcturus5404/miniature-paints 22791a68)
-  # and 37 further rows entered the legacy set that had never been in it. Only that one collided
-  # with an existing name, which is why only that one was visible.
-  #
-  # THE SHIPPED RANGE'S SIZE IS ATTESTED THREE TIMES, AND THE ATTESTATIONS AGREE:
-  #   * Privateer Press's FORMULA P3 PAINT LINE sheet, April 2022 -- 92 entries, each with a name,
-  #     a PIP code and a chip
-  #     (home.privateerpress.com/wp-content/uploads/2022/05/P3-Paint-Line-Web_2022_v2.pdf);
-  #   * its 2013 predecessor, Formula P3 Paint Reference Sheet -- 72 entries, PIP 93011-93082
-  #     CONTIGUOUS, no gaps (kept, see below). The line grew 72 -> 92 and was never larger;
-  #   * upstream's OWN pre-relaunch file at b180abb8 (2022-05-15) -- the same 92 names.
-  # Cross-tabulated against this archive: 91 records are in both 2022 sources, 1 is in the upstream
-  # file under a misspelling the line sheet corrects (`Trollblod Highlight`, renamed in the `p3:`
-  # section below -- genuine legacy, NOT a 2025 arrival), 0 are on the sheet but not upstream, and
-  # 37 are in neither. Retracting exactly those 37 leaves exactly the 92.
-  #
-  # WHERE THE 37 CAME FROM. Privateer Press published a 130-swatch chart in November 2019
-  # (kept, see below) announcing an expanded line,
-  # its legend splitting FIRST RUN PAINTS from NEW PAINTS. The line was sold to Steamforged before
-  # most of the NEW ones shipped: they are on no line sheet, carry no PIP code, and were never
-  # buyable from Privateer Press. Named on that chart and among the 37 below: Arcantrik Green,
-  # Bile Thrall, Blindwater Green, Copper Pipe, Greylord, Immortal Black, Lyossan Flesh, Mud Rut,
-  # Pyg Grey, Riven Green, Runeshot, Sinari Skin, Troll Tongue, Voltaic Blue. So these rows are
-  # not junk and not a copy of a rival's catalogue -- they are Privateer Press's own announcements
-  # for paints it never released, and a catalogue of products is the wrong place for them.
-  #
-  # THE SHEET OF 2013 AND THE CHART OF 2019 ARE KEPT in data/paints/charts/, because Privateer Press has
-  # taken both from its site (404 on 2026-12-26). No program reads them, and no colour is taken from them.
-  #   * P3-Paint-Reference-Sheet_2013.pdf shows that the range had 72 paints before it had 92.
-  #     http://privateerpress.com/files/Formula%20P3%20Paint%20Reference%20Sheet.pdf
-  #     https://web.archive.org/web/20130821154240id_/http://privateerpress.com/files/Formula%20P3%20Paint%20Reference%20Sheet.pdf
-  #     SHA-256 d02382c752d9628bf3d4af6203795225f51fecba531b06a6c00599f29db7891a
-  #   * P3-Announced-Paints_2019-11.jpg is where the 37 rows came from.
-  #     https://home.privateerpress.com/wp-content/uploads/2019/11/paints.jpg
-  #     https://web.archive.org/web/20250827220711id_/https://home.privateerpress.com/wp-content/uploads/2019/11/paints.jpg
-  #     SHA-256 c7472a9f08e426728641f3978fd33816ea4130aa8626710f022e7534f9ab46a6
-  #
-  # THE COLOURS SAY THE SAME THING FROM THE OTHER SIDE. Steamforged shipped many of the colours
-  # Privateer Press had announced, so these rows sit far closer to Steamforged's chips than a real
-  # Privateer-Press-to-Steamforged pair ever does:
-  #
-  #     genuine legacy (in both 2022 sources), n=64   median d = 54.7   5% within 15
-  #     rows added by the 2025 rewrite,        n=34   median d = 10.7  71% within 15
-  #
-  # 54.7 is the reformulation offset between two real ranges; 10.7 is the same colour twice. Each
-  # `#` below records that row's own distance to the relaunched paint it duplicates. (The five tagged
-  # `render-derived` -- Drake Grey 126.6, Devout White 102.3, Riven Green 94.6, Icy Yellow 87.4,
-  # Sanguine Shadow 39.1 -- sit closer to the store's product RENDER than to any chart. Still 2025
-  # arrivals.)
-  #
-  # ONE ROW IS NOT CORROBORATED BY ITS COLOUR: Arcantrik Green, d=60.6, above BOTH medians and the
-  # only one of the five largest distances with no render to explain it. Naming it rather than
-  # letting the tagged list stand in for "the worst", because it is the row where this block's
-  # colour argument does not hold. It is retracted on attestation alone, which is the primary
-  # evidence anyway: named on the 2019 NEW PAINTS chart above, absent from the 2022 line sheet and
-  # absent from upstream before the rewrite. The colour statistic is corroboration, not the case.
-  #
-  # NOTHING IS LOST. Every one of the 34 names a paint that is published properly, in its own
-  # set, with its manufacturer code, barcode, price and chart colour.
-  #
-  # THE LAST THREE ARE RESOLVED BY PRIVATEER PRESS ITSELF, not by inference:
-  #   * `Hoksune Red` was never a product. Its own announcement carries the correction --
-  #     "Note: Hoksune Red has been renamed Amethyst Rose since the creation of the line"
-  #     (home.privateerpress.com/2019/11/28/happy-thanksgiving-from-the-privateer-press-studio/).
-  #     It shipped as `Amethyst Rose`, PIP 93211, which this archive already holds.
-  #   * `Meridius Blue` is `Meredius Blue`, PIP 93048 -- one paint whose maker spelled it both
-  #     ways (the 2019 chart says MERIDIUS, the 2013 and 2022 line sheets say Meredius). The
-  #     coded, twice-attested spelling stays; the chart spelling goes.
-  #   * `Bleached Blue` is attested NOWHERE -- not on the 2013 sheet (whose codes are contiguous,
-  #     so there is no slot for it), not on the 2019 chart (checked by reading the alphabetical
-  #     run BILE THRALL -> BLAZING INK -> BLIGHTED GOLD -> BLINDWATER GREEN), not on the 2022
-  #     sheet, not upstream pre-relaunch, not in the relaunch, and at no retailer. Its hex
-  #     #877A68 is a khaki-grey, which is not a blue of any description.
-  #
-  # ONE CORRECTION TO THE BLOCK ABOVE, recorded rather than quietly fixed: it says two words is
-  # "Steamforged's spelling" for Battle Dress Green. Privateer Press's own 2019 chart also prints
-  # BATTLE DRESS GREEN, so the spelling argument there is weaker than stated. The COLOUR argument
-  # that decided it is untouched -- d=5.5 to Steamforged's chip against d=50.5 to Privateer
-  # Press's -- and the 2019 chart is now the likelier origin of that row too.
   p3:
-    - 'Privateer Press Formula P3|Battle Dress Green||#5E4E14'
+    # The list has this colour twice, 4 units apart. The mixing guide of April 2022 prints it `'Jack Bone`, which stays.
     - 'Privateer Press Formula P3|Jack Bone||#D6D3AE'
-    # The 34, alphabetical. `d=` is the distance from this row's hex to the relaunched
-    # record of the same name -- the measurement that says it is a copy of that, not a legacy pot.
-    - 'Privateer Press Formula P3|Arcantrik Green||#547E5B'      # d=60.6
-    - 'Privateer Press Formula P3|Bane Grey||#564F3D'            # d=11.8
-    - 'Privateer Press Formula P3|Basilisk Brown||#76412B'       # d=10.5
-    - 'Privateer Press Formula P3|Bile Thrall||#6A4E16'          # d=9.9
-    - 'Privateer Press Formula P3|Blindwater Green||#2A271A'     # d=17.7
-    - 'Privateer Press Formula P3|Broken Brick||#A53331'         # d=11.8
-    - 'Privateer Press Formula P3|Bronze Badge||#954A02'         # d=28.4
-    - 'Privateer Press Formula P3|Copper Pipe||#745738'          # d=7.5
-    - 'Privateer Press Formula P3|Cryx Green||#2C281B'           # d=10.2
-    - 'Privateer Press Formula P3|Devout White||#B3A998'         # d=102.3 (render-derived)
-    - 'Privateer Press Formula P3|Drake Grey||#8D8581'           # d=126.6 (render-derived)
-    - 'Privateer Press Formula P3|Eldritch Green||#21573B'       # d=7.0
-    - 'Privateer Press Formula P3|Greylord||#48453D'             # d=8.1
-    - 'Privateer Press Formula P3|Icy Yellow||#C7B378'           # d=87.4 (render-derived)
-    - 'Privateer Press Formula P3|Immortal Black||#30281F'       # d=12.7
-    - 'Privateer Press Formula P3|Kapitan Red||#D07B3A'          # d=10.0
-    - 'Privateer Press Formula P3|Lyossan Flesh||#AC8454'        # d=5.5
-    - 'Privateer Press Formula P3|Mouldy Ochre||#B0830E'         # d=25.5
-    - 'Privateer Press Formula P3|Mud Rut||#674D2D'              # d=6.7
-    - 'Privateer Press Formula P3|Pyg Grey||#5F6156'             # d=7.1
-    - 'Privateer Press Formula P3|Rhok Hide||#35211C'            # d=11.9
-    - 'Privateer Press Formula P3|Riven Green||#99AB90'          # d=94.6 (render-derived)
-    - 'Privateer Press Formula P3|Royal Violet||#553D55'         # d=4.1
-    - 'Privateer Press Formula P3|Ruddy Blush||#AB3737'          # d=12.4
-    - 'Privateer Press Formula P3|Runeshot||#2E728B'             # d=4.5
-    - 'Privateer Press Formula P3|Sanguine Shadow||#541A0E'      # d=39.1 (render-derived)
-    - 'Privateer Press Formula P3|Sinari Skin||#4B2B1F'          # d=12.8
-    - 'Privateer Press Formula P3|Skorne Flesh||#9D6327'         # d=10.3
-    - 'Privateer Press Formula P3|Stormguard Blue||#285C8A'      # d=15.6
-    - 'Privateer Press Formula P3|Sul Red||#4A2518'              # d=10.5
-    - 'Privateer Press Formula P3|Tharn Flesh||#7A5131'          # d=8.7
-    - 'Privateer Press Formula P3|Troll Tongue||#B65E77'         # d=4.2
-    - 'Privateer Press Formula P3|Trollblood Blue||#1F6A77'      # d=11.0
-    - 'Privateer Press Formula P3|Voltaic Blue||#7AA0AB'         # d=5.2
-    # The three the relaunch cannot speak for, resolved by Privateer Press's own words above.
-    - 'Privateer Press Formula P3|Bleached Blue||#877A68'        # attested nowhere at all
-    - 'Privateer Press Formula P3|Hoksune Red||#4B2015'          # renamed to Amethyst Rose, 93211
-    - 'Privateer Press Formula P3|Meridius Blue||#1F9095'        # = Meredius Blue, PIP 93048
   scale75:
     # --- SEVEN ARTIST RANGE PAINTS PUBLISHED TWICE, ONCE UNDER A MISSPELLING (2026-08-14) --------
     #
@@ -1984,18 +1067,9 @@ retract:
     - 'Fantasy & Games Range|Airnrhod Blue||#39398F'  # -> Arianrhod Blue, SFG-29
     - 'Fantasy & Games Range|Chink Orange||#B2621B'  # -> Vulcan Orange, SFG-37
     - 'Inktensity Range|Inktense Chesnut||#803C15'  # -> Inktense Chestnut, SC-81
-    - 'Metal N Alchemy Range|Thrash Metal||#544943'  # -> Trash Metal, SC-64
   mission-models:
     # Upstream has MMP-096 twice, one of them with a double space in its name and a hex 2 units off.
     - 'Mission Models|Grey Blue Cockpit  / Camo Modern Russian Jets|MMP-096|#6299C4'
-  duncan:
-    # One glaze under the range names of 2001 and of 2018, with the same name and number but for the CR of the younger.
-    - 'Crystaltone Glazes|Dalmatian|20075|'  # -> CR20075
-    - 'Crystaltone Glazes|Blueberry Ice|20088|'  # -> CR20088
-    - 'Crystaltone Glazes|Raspberry Ice|20089|'  # -> CR20089
-    - 'Crystaltone Glazes|Harvest Time|20091|'  # -> CR20091
-    - 'Crystaltone Glazes|Blue Enamelware|20095|'  # -> CR20095
-
 formerIds:
   # The paints published twice, under `retract:` above: the id each second copy had, and the paint it was.
   army-painter:
@@ -2083,19 +1157,6 @@ formerIds:
     scale75/ss-camo-yellow-sand: scale75/camo-yellow-sand
     scale75/thrash-metal: scale75/trash-metal
 
-adopt:
-  citadel-colour:
-    # --- GW's trade register cuts a description short (2022-06-13 withdrawals) -------------------
-    # A release GW sells no more is named from its register description, and the register's
-    # description field cuts long names: data/snapshots/mfr-gw-trade/sheets.jsonl has SS 28-62 as
-    # 'AIR: SIGISMUND YELLOW CL (24ML) (6-PACK)' (code 99189958112) and SS 24-28 as
-    # 'SHADE: CRYPTEK ARMOURSHADE (18ML) (6-PK)' (code 99189953038), both withdrawn 2022-06-13.
-    # Each is the only release of its lineage, in the archived record's set and pot size, and the
-    # archived records carry no barcode or code to adopt them by, so `warhub paints` stops
-    # until these say which record each release is.
-    Sigismund Yellow Clear|Air: gw:28-62/air/24ml
-    Cryptek Armourshade Gloss|Shade: gw:24-28/shade/18ml
-
 # Paint overrides: `{brand-slug}` -> `{Name}|{Set}` -> fields.
 # An entry here beats the size and container of the range (data/paints/makers/) and, for a brand
 # built from a roster, the roster (data/paints/rosters/). Keep every entry cited -- these are
@@ -2135,18 +1196,12 @@ army-painter:
     productCode: CP3010
 
   # --- colourless utility products (2026-08-13) ---
-  Aegis Suit Satin Varnish, 100 ml|Warpaints Air:
-    colourless: true
   Aegis Suit Satin Varnish|Warpaints Primer:
     colourless: true   # cleared #F4F7F7
   Anti-Shine Matt Varnish|Warpaints Primer:
     colourless: true   # cleared #F0F0F0
   Anti-Shine Matt Varnish|Warpaints Wash:
     colourless: true   # cleared #F0F0F0
-  Anti-shine Varnish, 100 ml|Warpaints Air:
-    colourless: true
-  Gloss Varnish, 100 ml|Warpaints Air:
-    colourless: true
   Gloss Varnish|Warpaints:
     colourless: true   # cleared #F7F7F7
   Gloss Varnish|Warpaints Fanatic:
@@ -2175,7 +1230,6 @@ army-painter:
     hex: '#C4915A'
   'Metallics: Bright Gold|Warpaints Air':
     name: Bright Gold
-    hex: '#B48024'
   'Malignent Green|Speedpaint Set':
     name: Malignant Green
 
@@ -2234,39 +1288,10 @@ citadel-colour:
   White Scar|Spray:
     hex: '#FFFFFF'
 
-  # --- colourless utility products (2026-08-13) ---
-  Ardcoat Gloss Varnish|Technical:
-    colourless: true   # cleared #F9F9F9
-  Air Caste Thinner|Air:
-    colourless: true   # cleared #F9F9F9
   # The airbrush cleaner (gw:28-54/air/250ml, 99189999405, discontinued 2020-09-28) has no
   # storefront row to show it carries no colour, so the roster cannot say so.
-  Cleaner|Air:
-    colourless: true
-  Contrast Medium|Technical:
-    colourless: true   # cleared #F9F9F9
-  Lahmian Medium|Technical:
-    colourless: true   # cleared #F9F9F9
-  Munitorum Varnish|Spray:
-    colourless: true   # cleared #FAFAFA
   Purity Seal|Spray:
-    colourless: true
     role: varnish
-  Stormshield Satin Varnish|Technical:
-    colourless: true   # cleared #F9F9F9
-  # --- the Glazes, withdrawn in 2019 (decided 2026-12-23) ---
-  # GW's evidence starts after the range ended, so no release covers these four and the roster can
-  # only say they are not on the storefront. GW dropped every Glaze when Contrast launched in June
-  # 2019: https://spikeybits.com/2019/05/complete-list-of-contrast-new-discontinued-citadel-paints.html
-  # (2019-05-30) and https://boardgamegeek.com/thread/2215717 report it independently.
-  Bloodletter|Glaze:
-    isDiscontinued: true
-  Guilliman Blue|Glaze:
-    isDiscontinued: true
-  Lamenters Yellow|Glaze:
-    isDiscontinued: true
-  Waywatcher Green|Glaze:
-    isDiscontinued: true
 kaleido:
   # What the rectangles on the maker's pictures show of its white paints. The reader takes them for the picture's white.
   White|Primary Colors:
@@ -2282,8 +1307,6 @@ kaleido:
 daler-rowney:
   # The site states these in the names of its pictures ("D160029701_FW_50761937_FRONT.jpg"), but shows three of the
   # paints without their number, and keeps the fourth's picture out of its page (2026-12-27).
-  Gold Imit|FW Acrylic Ink:
-    ean: '50761937'
   Fluorescent Blue|FW Acrylic Ink:
     ean: '50859658'
   Hot Mama Red|FW Pearlescent Acrylic Ink:
@@ -2328,7 +1351,7 @@ daler-rowney:
     hex: '#DD2E39'
 # --- Green Stuff World dipping inks: which pot the bare record is (2026-08-06) ------------------
 # `Papyrus Dip` was archived with the barcode, price and photo of the shop's 60 ml pot, and only its
-# size said 17. So it is the 60 ml pot, and the 17 ml one is an addition at the top of this file.
+# size said 17. So it is the 60 ml pot, and the 17 ml one comes from the shop.
 # The names stay as they are: upstream lists the bare one.
 # One size for the whole range cannot hold for this set, nor for Primer, Varnish and Blackest Black,
 # whose sizes are stated per paint at the end of this section. The other sizes are those of the
@@ -2338,7 +1361,6 @@ green-stuff-world:
     hex: '#3E4639'
   Nightsahde Purple Dip|Dipping Inks:
     name: Nightshade Purple Dip
-    productCode: '3498'
   # The colours are those of data/paints/swatches/, where the two stand under the names without "Maxx Darth".
   Black Paint 17 ml|Blackest Black:
     name: Maxx Darth Black Paint 17 ml
@@ -2346,7 +1368,7 @@ green-stuff-world:
   Paint 60 ml|Blackest Black:
     name: Maxx Darth Paint 60 ml
     hex: '#191919'
-  # The colours of the pots added at the top of this file.
+  # The colours of the 17 ml pots.
   Acid Green Dip 17 ml|Dipping Inks:
     hex: '#455C0E'
   Amberglow Dip 17 ml|Dipping Inks:
@@ -2426,16 +1448,6 @@ green-stuff-world:
     hex: '#1A1A1A'
   Matt White Primer 240ml|Primer:
     hex: '#FDFDFD'
-  Chrome Clear Coat 60 ml|Varnish:
-    colourless: true
-  Gloss Varnish 60ml|Varnish:
-    colourless: true
-  Maxx Matt Varnish 60ml - Ultra Matte Varnish|Varnish:
-    colourless: true
-  Satin Varnish 60ml|Varnish:
-    colourless: true
-  Flexible varnish 240ml|Varnish:
-    colourless: true
   # Sold by weight, which the shop prints in the title or on the label alone. A weight also clears
   # the range's volume and container.
   Foam Primer and Coat - Black 250gr|Primer:
@@ -2454,30 +1466,11 @@ green-stuff-world:
   Chrome Paint|Chrome:
     hex: '#FCFDFF'
 
-# --- P3: one upstream misspelling, corrected against Privateer Press's own line sheet ----------
-# `Trollblod Highlight` is missing an `o`. Privateer Press's FORMULA P3 PAINT LINE sheet (April
-# 2022, home.privateerpress.com/wp-content/uploads/2022/05/P3-Paint-Line-Web_2022_v2.pdf) prints
-# `Trollblood Highlight`, PIP 93070, and its chip is #BBB4A2 -- byte-identical to this record's
-# hex, so the sheet is naming THIS pot and not some other. Corroborated by retailers listing
-# 93070 under the same spelling, and by the archive's own neighbours `Trollblood Base` and
-# `Trollblood Blue`, which spell the word in full.
-#
-# It is also the ONLY name this pair of Privateer Press documents corrects. Their Mixing Guide
-# disagrees with the archive on two more -- `Bootstrap Brown` against our `Bootstrap Leather`,
-# `Sulphuric Yellow` against our `Sulfuric Yellow` -- and in both cases the ARCHIVE is right and
-# the guide is the one with the typo: the line sheet prints `Bootstrap Leather` (PIP 93031) and
-# `Sulfuric Yellow` (PIP 93026), and it also carries `Battlefiled Brown` for Battlefield Brown.
-# Three typos in the guide against one in the archive, which is why names are taken from the line
-# sheet and only colours from the guide.
-#
-# The key below stays the MISSPELLING for as long as upstream has it: a key names the paint as its
-# source does, and rewriting it to the corrected name would silently disable the correction.
-#
 # --- P3: the 92 PIP codes, from Privateer Press's own line sheet ------------------------------
 # Every legacy record gains the code its maker printed for it. Source: FORMULA P3 PAINT LINE,
 # April 2022 (home.privateerpress.com/wp-content/uploads/2022/05/P3-Paint-Line-Web_2022_v2.pdf),
 # one page, 92 entries, each a name + `PIP #####` + a chip. It matches this archive's 92 records
-# exactly, as a set, in both directions -- which is the same fact the retraction above rests on.
+# exactly, as a set, in both directions.
 # Corroborated where it overlaps the 2013 reference sheet (72 codes, 93011-93082 contiguous) and
 # by retailers quoting the same codes (93060 Battledress Green, 93065/93066 Menoth White
 # Base/Highlight, 93031 Bootstrap Leather, 93070 Trollblood Highlight).
@@ -2499,31 +1492,9 @@ green-stuff-world:
 # "chart beats archive" pass would have corrupted. `Ember Orange` is the clearest of the six: the
 # archive holds #EE2C24, a red, where both documents say #DF8A29 -- which is what the name says.
   # --- colourless utility products (2026-08-13) ---
-  Clear Matt Varnish|Spray Varnish:
-    colourless: true
-  Gloss Varnish|Spray Varnish:
-    colourless: true
-  Master Medium|Auxiliary:
-    colourless: true
-  Master Medium 60 ml|Auxiliary:
-    colourless: true
-  Mud Effect Medium|Mud Textures:
-    colourless: true
-  Paint Remover|Auxiliary:
-    colourless: true
-  Pigment Fixer|Auxiliary:
-    colourless: true
   Water Effect|Splash Gel:
     colourless: true
   Water Effect Transparent 250 ml|Splash Gel:
-    colourless: true
-  Chrome Clear Coat 17 ml|Varnish:
-    colourless: true
-  Gloss Varnish 17ml|Varnish:
-    colourless: true
-  Maxx Matt Varnish 17ml - Ultra Matte Varnish|Varnish:
-    colourless: true
-  Satin Varnish 17ml|Varnish:
     colourless: true
 
   # --- names and colours, 2026-12-23: what the retracted twins knew, and one paint in two sizes ---
@@ -2532,12 +1503,6 @@ green-stuff-world:
     hex: '#AEB0AE'
 
 p3:
-  Trollblod Highlight|Privateer Press Formula P3:
-    # Keyed on the MISSPELLING, and the code lives here with the name for the same reason:
-    # a second entry keyed `Trollblood Highlight|...` would match nothing and the record would stay
-    # uncoded.
-    name: Trollblood Highlight
-    productCode: '93070'
   "'Jack Bone|Privateer Press Formula P3":
     productCode: '93064'
   Amethyst Rose|Privateer Press Formula P3:
@@ -2727,10 +1692,6 @@ p3:
   Yellow Ink|Privateer Press Formula P3:
     productCode: '93014'
 
-  # --- colourless utility products (2026-08-13) ---
-  Mixing Medium|P3 Paints:
-    colourless: true
-
 ak-interactive:
   # Names broken upstream: a search-and-replace that put AK into Hairyokushoku, slips of the
   # keyboard, and an ampersand left as HTML.
@@ -2791,10 +1752,8 @@ ak-interactive:
   # The acrylic effects among the enamel jars come in droppers: 35 ml of the two metals, 18 ml of
   # their catalyst (below), as the shops that sell them print (read on 2026-12-23).
   Iron Effect|Weathering Effects:
-    volumeMl: 35
     packaging: dropper
   Bronze Effect|Weathering Effects:
-    volumeMl: 35
     packaging: dropper
 
   # AK's page titles the can "PANZERGREY DUNKEL GRAB COLOR SPRAY", a slip for Dunkelgrau, the
@@ -2809,7 +1768,6 @@ ak-interactive:
   # AK11268 is the catalyst brushed over the Iron Effect and Bronze Effect paints (AK11266/7) to
   # oxidise them -- a clear liquid, diluted with water, that deposits nothing of its own.
   Oxidizing Agent|Weathering Effects:
-    colourless: true
     volumeMl: 18
     packaging: dropper
 
@@ -2821,19 +1779,12 @@ ak-real-color:
     colourless: true   # cleared #E5E5E5
   Satin Varnish|Real Colors - Standard:
     colourless: true   # cleared #DCDCDC
-  Flat Varnish|Real Colors - Standard (Dropper):
-    colourless: true
-  Gloss Varnish|Real Colors - Standard (Dropper):
-    colourless: true
-  Satin Varnish|Real Colors - Standard (Dropper):
-    colourless: true
   # The catalogue draws both as a white square in a frame, which the sampler cannot tell from paper.
   Flat White RAL 9003|Real Colors - Standard (Dropper):
     hex: '#FFFFFF'
   Solid White|Real Colors - Civil (Dropper):
     hex: '#FFFFFF'
   Super Gloss Finish 1K|Real Colors - Varnish:
-    colourless: true
     role: varnish
 
 ammo-mig:
@@ -2953,8 +1904,6 @@ humbrol:
     hex: '#FFFFFF'
 
 kimera-kolors:
-  Satin Medium|Kimera Kolors Pure Pigments:
-    colourless: true
   # The list goes by the maker's shop and we by its charts. data/paints/makers/kimera-kolors.yaml says the same of the shop.
   Soft Green|Kimera Kolors Massimiliano Richiero Signature Set:
     name: Pastel Green
@@ -2967,50 +1916,6 @@ kimera-kolors:
   Yellow|Velvet Inks:
     name: Cold Yellow
 
-revell:
-  # --- clear coats, thinners, cleaners and what goes with decals and masks have no colour (2026-12-24) ---
-  Airbrush Clean|Auxiliaries:
-    colourless: true
-  Aqua Color Clean|Auxiliaries:
-    colourless: true
-  Aqua Color Mix|Auxiliaries:
-    colourless: true
-  Clear Gloss|Aqua Color - Gloss:
-    colourless: true
-  Clear Gloss|Email Color - Gloss:
-    colourless: true
-  Clear Gloss|Spray Color - Gloss:
-    colourless: true
-  Clear Matt|Aqua Color - Matt:
-    colourless: true
-  Clear Matt|Email Color - Matt:
-    colourless: true
-  Clear Matt|Spray Color - Matt:
-    colourless: true
-  Color Mix|Auxiliaries:
-    colourless: true
-  Color Stop|Auxiliaries:
-    colourless: true
-  Decal Soft|Auxiliaries:
-    colourless: true
-  Paint Remover|Auxiliaries:
-    colourless: true
-  Painta Clean|Auxiliaries:
-    colourless: true
-  Spray Color Metallic Finisher|Auxiliaries:
-    colourless: true
-
-italeri:
-  # --- the clear coats and the thinner have no colour: the list's dot is a grey for all four (2026-12-24) ---
-  Flat Clear Acryl|Acrylic Paint:
-    colourless: true
-  Gloss Clear Acryl|Acrylic Paint:
-    colourless: true
-  Semi Gloss Clear Acryl|Acrylic Paint:
-    colourless: true
-  Thinner for Brush Colors|Acrylic Paint:
-    colourless: true
-
 lifecolor:
   # --- the shop says that one colour replaced two, and `replaces` in lists/lifecolor.yaml has room for one (2026-12-27) ---
   Gelb RLM 04|Mimetic Colors:
@@ -3022,37 +1927,8 @@ lifecolor:
 
 mr-paint:
   # --- clear coats, an additive, thinners and a cleaner have no colour (2026-12-24) ---
-  Aqua Thinner & Cleaner|Auxiliaries:
-    colourless: true
   Exhaust Soot|Clear:
     hex: '#474747'   # the two bands of it on the grey of its card
-  Flat Base|Lacquer:
-    colourless: true
-  HAVE Glass|Lacquer:
-    colourless: true
-  MR. Degreaser|Auxiliaries:
-    colourless: true
-  MR. Thinner Slow Dry|Auxiliaries:
-    colourless: true
-  MR. Thinner|Auxiliaries:
-    colourless: true
-  Super Clear Gloss|Lacquer:
-    colourless: true
-  Super Clear Matt|Lacquer:
-    colourless: true
-  Super Clear Semigloss|Lacquer:
-    colourless: true
-  Super Clear Semimatt|Lacquer:
-    colourless: true
-
-andrea-color:
-  # --- what seals or thins has no colour (2026-12-24) ---
-  Airbrush Medium|Andrea Color:
-    colourless: true
-  Gloss Varnish|Andrea Color:
-    colourless: true
-  Matte Varnish|Andrea Color:
-    colourless: true
 
 mission-models:
   # --- colourless utility products (2026-08-13) ---
@@ -3060,39 +1936,6 @@ mission-models:
     colourless: true   # cleared #FFFFFF
   Transparent Medium|Mission Models:
     colourless: true   # cleared #FFFFFF
-  Clear|Mission Models RC:
-    colourless: true
-  Flat Clear Coat|Mission Models Additives:
-    colourless: true
-  Gloss Clear Coat|Mission Models Additives:
-    colourless: true
-  Semi Gloss Clear Coat|Mission Models Additives:
-    colourless: true
-  Polyurethane Mix Additive|Mission Models Additives:
-    colourless: true
-  Thinner / Airbrush Cleaner 2 oz|Mission Models Additives:
-    colourless: true
-  Thinner / Airbrush Cleaner 4 oz|Mission Models Additives:
-    colourless: true
-
-ttcombat:
-  # --- what thins, seals or cleans has no colour (2026-12-24) ---
-  Airbrush Cleaner|Auxiliaries:
-    colourless: true
-  Airbrush Flow Improver|Auxiliaries:
-    colourless: true
-  Airbrush Thinner|Auxiliaries:
-    colourless: true
-  Glaze Medium|Auxiliaries:
-    colourless: true
-  Gloss Varnish|Auxiliaries:
-    colourless: true
-  Matt Varnish|Auxiliaries:
-    colourless: true
-  Thinning Medium|Auxiliaries:
-    colourless: true
-  Matt Varnish|Spray Primers:
-    colourless: true
 
 monument-pro-acryl:
   # --- the AdeptiCon set is paint, not primer (2026-12-23) ---
@@ -3202,7 +2045,7 @@ mr-hobby:
 
   # --- a varnish must say that it has no colour (2026-09-02) -----------------------------------
   # GX114 Super Smooth Clear (Flat) is the fluororesin flat clear that succeeded C182; the chart's
-  # #DCDDDD is the grey of a matt swatch, not a colour. Paired alias in `aliases:` above.
+  # #DCDDDD is the grey of a matt swatch, not a colour.
   Super Smooth Clear|Mr Color GX:
     colourless: true   # cleared #DCDDDD
 
@@ -3217,150 +2060,113 @@ mr-hobby:
     set: Gundam Color for Builders
     productCode: UG21
     hex: '#F9B700'
-    ean: '4973028736182'
-    volumeMl: 10
-    packaging: jar
   'MS White|Gundam Color Spray':
     productCode: SG1
     hex: '#F1F7FA'
-    ean: '4973028935011'
   'MS Blue|Gundam Color Spray':
     productCode: SG2
     hex: '#00489B'
-    ean: '4973028935028'
   'MS Yellow|Gundam Color Spray':
     productCode: SG3
     hex: '#FAC000'
-    ean: '4973028935035'
   'MS Red|Gundam Color Spray':
     productCode: SG4
     hex: '#C92220'
-    ean: '4973028935042'
   'U.N.T''.s MS Gray|Gundam Color Spray':
     name: 'U.N.T.''s MS Gray'
     productCode: SG5
     hex: '#323232'
-    ean: '4973028935059'
   'MS Green|Gundam Color Spray':
     productCode: SG6
     hex: '#8EAF8C'
-    ean: '4973028935066'
   'MS Deep Green|Gundam Color Spray':
     productCode: SG7
     hex: '#426A4E'
-    ean: '4973028935073'
   'MS Purple|Gundam Color Spray':
     productCode: SG8
     hex: '#A688BD'
-    ean: '4973028935080'
   'Zeon''s MS Gray|Gundam Color Spray':
     productCode: SG9
     hex: '#585B69'
-    ean: '4973028935097'
   'MS Char''s Pink|Gundam Color Spray':
     productCode: SG10
     hex: '#DD6B69'
-    ean: '4973028935103'
   'MS Char''s Red|Gundam Color Spray':
     productCode: SG11
     hex: '#862544'
-    ean: '4973028935110'
   'MS Sazabi Red|Gundam Color Spray':
     productCode: SG12
     hex: '#D0121B'
-    ean: '4973028935127'
   'A.E.U.G''.s MS Blue|Gundam Color Spray':
     name: 'A.E.U.G.''s MS Blue'
     productCode: SG13
     hex: '#003E97'
-    ean: '4973028935134'
   'MS Light Blue|Gundam Color Spray':
     productCode: SG14
     hex: '#427BBF'
-    ean: '4973028033861'
   'MS Titans Blue 2|Gundam Color for Builders':
     set: Mr Color Gundam Color
     productCode: UG17
     hex: '#020758'
-    ean: '4973028112023'
   'RX-78 White|Gundam Color for Builders':
     productCode: UG18
     hex: '#DEEFE0'
-    ean: '4973028736151'
   'RX-78 Blue|Gundam Color for Builders':
     productCode: UG19
     hex: '#0098D6'
-    ean: '4973028736168'
   'RX-78 Red|Gundam Color for Builders':
     productCode: UG20
     hex: '#E72D1C'
-    ean: '4973028736175'
   'MS White|Mr Color Gundam Color':
     productCode: UG1
     hex: '#F1F7FA'
-    ean: '4973028935653'
   'MS Blue|Mr Color Gundam Color':
     productCode: UG2
     hex: '#00489B'
-    ean: '4973028935660'
   'MS Yellow|Mr Color Gundam Color':
     productCode: UG3
     hex: '#FAC000'
-    ean: '4973028935677'
   'MS Red|Mr Color Gundam Color':
     productCode: UG4
     hex: '#C92220'
-    ean: '4973028935684'
   'U.N.T''.s MS Gray|Mr Color Gundam Color':
     name: 'U.N.T.''s MS Gray'
     productCode: UG5
     hex: '#323232'
-    ean: '4973028935691'
   'MS Green|Mr Color Gundam Color':
     productCode: UG6
     hex: '#8EAF8C'
-    ean: '4973028935707'
   'MS Deep Green|Mr Color Gundam Color':
     productCode: UG7
     hex: '#426A4E'
-    ean: '4973028935714'
   'MS Purple|Mr Color Gundam Color':
     productCode: UG8
     hex: '#A688BD'
-    ean: '4973028935721'
   'Zeon''s MS Gray|Mr Color Gundam Color':
     productCode: UG9
     hex: '#585B69'
-    ean: '4973028935738'
   'MS Char''s Pink|Mr Color Gundam Color':
     productCode: UG10
     hex: '#DD6B69'
-    ean: '4973028935745'
   'MS Char''s Red|Mr Color Gundam Color':
     productCode: UG11
     hex: '#862544'
-    ean: '4973028935752'
   'MS Sazabi Red|Mr Color Gundam Color':
     productCode: UG12
     hex: '#D0121B'
-    ean: '4973028935769'
   'A.E.U.G''.s MS Blue|Mr Color Gundam Color':
     name: 'A.E.U.G.''s MS Blue'
     productCode: UG13
     hex: '#003E97'
-    ean: '4973028935776'
   'MS Light Blue|Mr Color Gundam Color':
     productCode: UG14
     hex: '#427BBF'
-    ean: '4973028033847'
   'MS Phantom Gray|Mr Color Gundam Color':
     productCode: UG15
     hex: '#000011'
-    ean: '4973028033854'
   'MS Titans Blue 1|Mr Color Gundam Color':
     productCode: UG16
     hex: '#080118'
-    ean: '4973028112016'
 
   # --- codes and a colour the maker's list corrects (2026-12-23) ------------------------------
   # The Lascivus skin colours are CL01 to CL05. Upstream files them under SM211 to SM215, and SM211
@@ -3370,21 +2176,16 @@ mr-hobby:
     hex: '#A6BBC7'
   'White Peach|Mr Color Lascivus':
     productCode: CL01
-    ean: '4973028736885'
   'Cocoa Milk|Mr Color Lascivus':
     productCode: CL02
-    ean: '4973028736892'
   'Clear Pale Red|Mr Color Lascivus':
     productCode: CL03
-    ean: '4973028719901'
     volumeMl: 10
   'Clear Pale Orange|Mr Color Lascivus':
     productCode: CL04
-    ean: '4973028719918'
     volumeMl: 10
   'Clear Pale Brown|Mr Color Lascivus':
     productCode: CL05
-    ean: '4973028719925'
     volumeMl: 10
 
   # --- names (2026-12-23) ---------------------------------------------------------------------
@@ -3683,13 +2484,9 @@ reaper:
     colourless: true   # cleared #FFFFFF
   Wash Medium|Master Series Paints Core Colors:
     colourless: true   # cleared #FFFFFF
-  Gloss Finish|Pro Paints:
-    colourless: true
-  Ink Extender (Clear)|Pro Paints:
-    colourless: true
   # Reaper sells 09444 as Tawny Flesh, and shops that stock it say that some bottles still read Scholar
   # Flesh (reapermini.com and twentysidedstore.com, read 2026-12-23). The archive's 9444b is the name
-  # of the picture. Paired alias in `aliases:` above.
+  # of the picture.
   Scholar Flesh|Master Series Paints Bones:
     isDiscontinued: true
     supersededBy: reaper/tawny-flesh
@@ -3756,12 +2553,6 @@ scale75:
   # --- names and colours, 2026-12-23: what the retracted twins knew, and one paint in two sizes ---
   'Trash Metal|Metal N Alchemy Range':
     name: Thrash Metal
-    hex: '#544943'
-
-secret-weapon-miniatures:
-  # The liquid that holds the pigments in place.
-  Fixer|Weathering Pigments:
-    colourless: true
 
 splash-paints:
   'Midnight Purple Ii|Automotive': {name: Midnight Purple II}
@@ -3832,7 +2623,6 @@ tamiya:
   # LP-49 and TS-65 Pearl Clear are clear coats carrying pearl flake, applied over a base colour
   # for a pearlescent finish -- the same kind of product as Green Stuff World's Chrome Clear
   # Coat, flagged the same way. The two chart hexes are the sheen of the flake, not a colour.
-  # Paired aliases in `aliases:` above.
   Pearl clear|Lacquer Paint:
     colourless: true   # cleared #F7F9F8
   Pearl clear|Tamiya Spray:
@@ -3944,59 +2734,11 @@ tamiya:
   Semi-gloss bright gun metal|Tamiya Spray:
     hex: '#707F86'   # the archive had #FFFFFF
 
-  # Clear coats, thinners and other fluids of the ranges the archive did not have.
-  Acrylic thinner|Acrylics Gloss:
-    colourless: true
-  Clear|Acrylics Gloss:
-    colourless: true
-  Flat base|Acrylics Gloss:
-    colourless: true
-  Acrylic thinner|Decoration Color:
-    colourless: true
-  Acrylic thinner 40 ml|Acrylics Mini Gloss:
-    colourless: true
-  Acrylic thinner 250 ml|Acrylics Mini Gloss:
-    colourless: true
-  Airbrush cleaner 250 ml|Painting & Finishing:
-    colourless: true
-  Clear|Enamels Gloss:
-    colourless: true
-  Enamel thinner|Enamels Gloss:
-    colourless: true
-  Enamel thinner 250 ml|Enamels Gloss:
-    colourless: true
-  Enamel thinner 40 ml|Enamels Gloss:
-    colourless: true
-  Flat base|Enamels Gloss:
-    colourless: true
-  Chipping liquid|Painting & Finishing:
-    colourless: true
-  Gloss coating varnish|Painting & Finishing:
-    colourless: true
-  Lacquer thinner (retarder type) 250 ml|Painting & Finishing:
-    colourless: true
-  Lacquer thinner 250 ml|Painting & Finishing:
-    colourless: true
-  Paint remover|Painting & Finishing:
-    colourless: true
-  Paint retarder (acrylic)|Painting & Finishing:
-    colourless: true
-  Paint retarder (lacquer)|Painting & Finishing:
-    colourless: true
-  Flat clear|Polycarbonate Spray:
-    colourless: true
-  Pearl clear|Polycarbonate Spray:
-    colourless: true
-
 two-thin-coats:
   # The mid tone of its triad, and mid brown on the maker's Wave 1 chart. The maker's 180-paint chart
   # and product guide show Berserker Red's swatch in its place, which the archive had.
   Boar Hide|Acrylic:
     hex: '#694238'
-  Gloss Varnish|Acrylic:
-    colourless: true
-  Satin Varnish|Acrylic:
-    colourless: true
 
 vallejo:
   # The gloss black primer for metallics is the one Surface Primer Vallejo sells at 32 ml.
@@ -4085,70 +2827,20 @@ vallejo:
     hex: '#FFFFFF'
 
   # --- colourless utility products (2026-08-13) ---
-  Acrylic Gloss Spray Varnish|Auxiliaries:
-    colourless: true
-  Acrylic Matt Spray Varnish|Auxiliaries:
-    colourless: true
-  Acrylic Satin Spray Varnish|Auxiliaries:
-    colourless: true
-  Airbrush Cleaner|Auxiliaries:
-    colourless: true
-  Airbrush Flow Improver|Auxiliaries:
-    colourless: true
-  Airbrush Thinner|Auxiliaries:
-    colourless: true
-  Brush Cleaner|Auxiliaries:
-    colourless: true
-  Brush Restorer|Auxiliaries:
-    colourless: true
-  Chipping Medium|Auxiliaries:
-    colourless: true
   Cleaner|Premium Airbrush Color:
     colourless: true   # cleared #FFFFFF
   Clear Base|Premium Airbrush Color:
     colourless: true   # cleared #FFFFFF
   Crackle Medium|Arte Deco:
     colourless: true   # cleared #F8F5E5
-  Crackle Medium|Auxiliaries:
-    colourless: true
-  Decal Fix|Auxiliaries:
-    colourless: true
-  Decal Softener|Auxiliaries:
-    colourless: true
-  Gel Medium|Auxiliaries:
-    colourless: true
-  Glaze Medium|Auxiliaries:
-    colourless: true
-  Gloss Fluid Medium|Auxiliaries:
-    colourless: true
-  Gloss Glaze Medium|Auxiliaries:
-    colourless: true
-  Gloss Medium|Auxiliaries:
-    colourless: true
   Gloss Metal Varnish|Metal Color:
     colourless: true   # cleared #FFFFFF
-  Gloss Removable Acrylic Varnish|Auxiliaries:
-    colourless: true
   Gloss Varnish|Arte Deco:
     colourless: true   # cleared #E5E5E5
-  Gloss Varnish|Auxiliaries:
-    colourless: true
   Gloss Varnish|Premium Airbrush Color:
     colourless: true   # cleared #FFFFFF
-  Liquid Mask|Auxiliaries:
-    colourless: true
-  Matt Base|Auxiliaries:
-    colourless: true
-  Matt Fluid Medium|Auxiliaries:
-    colourless: true
-  Matt Medium|Auxiliaries:
-    colourless: true
-  Matt Removable Acrylic Varnish|Auxiliaries:
-    colourless: true
   Matt Varnish|Arte Deco:
     colourless: true   # cleared #DCDCDC
-  Matt Varnish|Auxiliaries:
-    colourless: true
   Matt Varnish|Premium Airbrush Color:
     colourless: true   # cleared #FFFFFF
   Mecha Gloss Varnish|Mecha Color:
@@ -4157,50 +2849,26 @@ vallejo:
     colourless: true   # cleared #FFFFFF
   Mecha Satin Varnish|Mecha Color:
     colourless: true   # cleared #FFFFFF
-  Metal Medium|Auxiliaries:
-    colourless: true
   Metallic Medium|Premium Airbrush Color:
     colourless: true   # cleared #FAF7F0
   Pearl Medium|Arte Deco:
     colourless: true   # cleared #C2C2C2
-  Pearl Medium|Auxiliaries:
-    colourless: true
-  Pigment Binder|Auxiliaries:
-    colourless: true
   Reducer|Premium Airbrush Color:
     colourless: true   # cleared #FFFFFF
-  Retarder Medium|Auxiliaries:
-    colourless: true
   Retarder|Premium Airbrush Color:
     colourless: true   # cleared #FFFFFF
-  Satin Fluid Medium|Auxiliaries:
-    colourless: true
-  Satin Medium|Auxiliaries:
-    colourless: true
-  Satin Removable Acrylic Varnish|Auxiliaries:
-    colourless: true
   Satin Varnish|Arte Deco:
     colourless: true   # cleared #FFFFFF
-  Satin Varnish|Auxiliaries:
-    colourless: true
   Satin Varnish|Premium Airbrush Color:
     colourless: true   # cleared #FFFFFF
-  Silicone Oil Cell Medium|Auxiliaries:
-    colourless: true
-  Terrain Fixer|Diorama FX:
-    colourless: true
   Textile Medium|Arte Deco:
     colourless: true   # cleared #ECECEC
-  Textile Medium|Auxiliaries:
-    colourless: true
-  Thinner Medium|Auxiliaries:
-    colourless: true
 
   # --- a medium must say that it has no colour (2026-09-02) ------------------------------------
   # 72.448 is the Xpress Medium, sold beside the Xpress Colors to thin them and to make new shades
   # (Vallejo's own words), which the chart lists as "Medium Xpress" with a #FFFBF8 stand-in.
   # 73.828 Wet Effects is the transparent gloss medium of the Weathering FX range; its #BDBAA7 is
-  # the grey of a chart swatch with nothing to show. Paired aliases in `aliases:` above.
+  # the grey of a chart swatch with nothing to show.
   Medium Xpress|Xpress Color:
     colourless: true   # cleared #FFFBF8
   Wet Effects|Weathering FX:
@@ -4209,36 +2877,6 @@ vallejo:
   # Sizes and set-only bottles from the catalogue of 2026.
   Dead White|WizKids Premium Paints:
     hex: '#FFFFFF'  # the square of its colour, p. 62
-  Gloss Varnish|WizKids Premium Paints:
-    colourless: true
-  Matt Varnish|WizKids Premium Paints:
-    colourless: true
-  Gloss Metal Varnish 60 ml|Metal Color:
-    colourless: true
-  Liquid Mask 85 ml|Auxiliaries:
-    colourless: true
-  Gloss Varnish 60 ml|Auxiliaries:
-    colourless: true
-  Matt Varnish 60 ml|Auxiliaries:
-    colourless: true
-  Satin Varnish 60 ml|Auxiliaries:
-    colourless: true
-  Ultra Matt Polyurethane Varnish 60 ml|Auxiliaries:
-    colourless: true
-  Gloss Varnish 500 ml|Auxiliaries:
-    colourless: true
-  Matt Varnish 500 ml|Auxiliaries:
-    colourless: true
-  Satin Varnish 500 ml|Auxiliaries:
-    colourless: true
-  Ultra Matt Polyurethane Varnish 500 ml|Auxiliaries:
-    colourless: true
-  Gloss Polyurethane Varnish 500 ml|Auxiliaries:
-    colourless: true
-  Matt Polyurethane Varnish 500 ml|Auxiliaries:
-    colourless: true
-  Satin Polyurethane Varnish 500 ml|Auxiliaries:
-    colourless: true
 
   # Names as Vallejo's charts print them: the catalogue of 2026, and CC329 for Model Color, where
   # 70.971 shared its name with 70.886.
@@ -4416,7 +3054,7 @@ badger:
 
 warcolours:
   # The list of miniature-paints has the first four fluorescent paints among the layer paints. The maker has them as a
-  # range of their own: alone in September 2016, beside three later ones today (its product 85). Paired aliases above.
+  # range of their own: alone in September 2016, beside three later ones today (its product 85).
   Fluorescent Green|Layer paints: {set: Fluorescent paints}
   Fluorescent Orange|Layer paints: {set: Fluorescent paints}
   Fluorescent Pink|Layer paints: {set: Fluorescent paints}
@@ -4470,23 +3108,6 @@ hobby-mio:
   Green|Soft Touch Marker: {additionalEans: ['6972852118933']}
   Purple|Soft Touch Marker: {additionalEans: ['6972852118964']}
   Light Skin Tone|Soft Touch Marker: {additionalEans: ['6972852118971']}
-
-apple-barrel:
-  # Until 2026-12-29 these thirteen had the colour behind the bottle on a picture that the shop shows for each paint. Now they
-  # have that of their own apple; see lists/apple-barrel.yaml.
-  'Dark Blue Gray|Colors|13427': {wrongHex: '#E72EBA'}
-  'Green Turquoise|Colors|13429': {wrongHex: '#E72EBA'}
-  'Mango|Colors|20218': {wrongHex: '#E72EBA'}
-  'Caribbean|Colors|20247': {wrongHex: '#E72EBA'}
-  'Pink Parfait|Colors|20251': {wrongHex: '#E72EBA'}
-  'Diva Pink|Colors|20254': {wrongHex: '#E72EBA'}
-  'Cool Blue|Colors|20255': {wrongHex: '#E72EBA'}
-  'Melted Chocolate|Colors|20258': {wrongHex: '#E72EBA'}
-  'Regency Blue|Colors|20751': {wrongHex: '#E62DB9'}
-  'Red Apple|Colors|20784': {wrongHex: '#E62DB9'}
-  'Flamingo Coral|Colors|99259': {wrongHex: '#E72EBA'}
-  'Aqua Sky|Colors|99262': {wrongHex: '#E72EBA'}
-  'Blue Kazoo|Colors|99263': {wrongHex: '#E72EBA'}
 
 gaianotes:
   # Its page has white for this gold, as if nobody had filled it in (2026-12-27).
