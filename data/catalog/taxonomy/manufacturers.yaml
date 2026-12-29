@@ -33,29 +33,16 @@ manufacturers:
     # are regional editions and paint sets (measured 2026-12-23).
     # `50119219` is left out: GW went back to it. `5011921999170` replaced `5011921085293` in 2020.
     barcodesRise: '5011921[0-8]'
-    # GW-Local: tistaminis.com vendors its new GW stock this way (case does not matter, so one
-    # spelling also covers GW-LOCAL). Seen 2026-07-13.
-    # GW-Web / GW-OOP: same store, same convention, found by paging through all of
-    # tistaminis.com/products.json on 2026-07-13. Confirmed by product sample: "GW-Web" skus are raw
-    # GS1 5011921xxxxxx barcodes (e.g. sku 5011921221493, "High Elves Ellyrian Reavers"); "GW-OOP"
-    # titles are GW lines (Chaos Space Marines, Blood Bowl, Middle-earth SBG).
+    # GW-Local, GW-Web and GW-OOP are how tistaminis.com names GW as the vendor (read 2026-07-13). The skus of GW-Web
+    # are GW barcodes (5011921221493, "High Elves Ellyrian Reavers"), and the titles of GW-OOP are GW lines. Case does
+    # not matter.
     vendorNames: [Games Workshop, Warhammer, Citadel, Forge World, GW-Local, GW-Web, GW-OOP]
   - slug: atomic-mass-games
     name: Atomic Mass Games
-    # UP TO FOUR LETTERS stand before the digits: `AMGSWQ102` is of Atomic Mass's largest current
-    # range, `SWQ`, and a pattern with one letter for the range reads only `AMGP1`. Measured
-    # 2026-08-27: 258 of 1,169 observations have a code with that one, 794 with this. The rest are
-    # `ret-radaddel` house numbers (340, all 6 digits, correctly left alone).
-    #
-    # `AMG` is in codeStrip because it is a STORE prefix, not a range prefix -- gamenerdz
-    # writes `AMGMCP21` for what legacy writes `MCP21`. The trailing `[A-Z]*` sits OUTSIDE the named
-    # group so a language/edition letter does not mint a second code.
-    #
-    # `FFG` IS DELIBERATELY NOT STRIPPED, and that was measured rather than assumed. Fantasy Flight
-    # numbered the Marvel Crisis Protocol range `MSG07` where Atomic Mass numbers it `CP07`; the two
-    # are the same product and share a barcode. Stripping `FFG` gives the old row the code `MSG07`, which
-    # fuses it with `CP07` and costs one of the two codes. Left unstripped, `FFGMSG07` is no code at all
-    # and the row joins by barcode -- one record, the AMG code, no loss.
+    # Up to four letters stand before the digits (`SWQ102`). `AMG` is a shop's prefix: gamenerdz writes `AMGMCP21` for
+    # `MCP21`. A letter behind the digits is a language or an edition and no part of the code.
+    # `FFG` must not be stripped. Fantasy Flight numbered `MSG07` what Atomic Mass numbers `CP07`, with the same
+    # barcode (2026-08-27). The old row joins by that barcode. With `MSG07` as its code, one of the two would be lost.
     codePattern: '(?P<code>[A-Z]{2,4}\d+)[A-Z]*'
     codeStrip: [AMG]
     vendorNames: [Atomic Mass Games]
@@ -69,20 +56,10 @@ manufacturers:
     vendorNames: [CMON, Cool Mini or Not]
   - slug: corvus-belli
     name: Corvus Belli
-    # THE NAMED GROUP IS THE POINT. Corvus Belli's own SKU is a 6-digit code optionally followed by a
-    # 4-digit suffix -- `280873` and `280873-0990` are the same product -- and 405 of its 794 codes appear
-    # BOTH ways across the sources here. Matching both as distinct codes would split 405 products; refusing
-    # the suffixed form would drop most of the corpus, since `mfr-corvus-belli` writes 231 of its 298 rows
-    # suffixed. `(?P<code>...)` names the part that is the identity, and only that becomes the code.
-    #
-    # The second branch covers the lettered ranges the same stores use (`CBARI23`, `WW20009-0073`,
-    # `GGB-DBR25`). `CVB` is in codeStrip beside `COR`: it is `ret-gamenerdz`'s house prefix on 874
-    # rows. Measured 2026-08-27: 2,024 of 2,116 observations have a code.
-    #
-    # THE LETTERED BRANCH DROPS THE SAME SUFFIX THE NUMERIC ONE DOES: `WW01001-0006` (goblingaming)
-    # and `WW01001` (gamenerdz) are one Warcrow box, and with the suffix 32 boxes had two codes and two
-    # records each (2026-09-02). The lazy quantifier and the optional group are what leave the suffix out
-    # of the named group.
+    # Its own number has six digits, and four more may follow for the same product (`280873-0990`): 405 of its 794
+    # codes appear both ways (2026-08-27). So only the named groups are the code. The lettered numbers do the same:
+    # `WW01001-0006` at Goblin Gaming and `WW01001` at gamenerdz are one Warcrow box (2026-09-02). `CVB` is
+    # gamenerdz's prefix.
     codePattern: '(?P<code>\d{6})(-\d{4})?|(?P<lettered>[A-Z]{2,4}[A-Z0-9-]*?\d{2,})(-\d{4})?'
     codeStrip: [COR, CVB]
     codeRewrite:
@@ -95,19 +72,13 @@ manufacturers:
     vendorNames: [Corvus Belli]
   - slug: mantic-games
     name: Mantic Games
-    # `MGKWD22-1` and the ten digits of `7718010001` are both Mantic's own: 110 and 143 codes in its
-    # shop on 2026-12-23, each with one product behind it. `MGWO101-DEU` is a German edition, and
-    # `-SIG` a signed one. `RH_` are the
-    # Jim Henson games of River Horse, which Mantic now publishes.
+    # `MGKWD22-1` and the ten digits of `7718010001` are both Mantic's own: 110 and 143 codes in its shop on
+    # 2026-12-23, each with one product behind it. `MGWO101-DEU` is a German edition, and `-SIG` a signed one. `RH_`
+    # are the Jim Henson games of River Horse, which Mantic now publishes.
     codePattern: '([A-Z]{2,10}\d{2,6}[A-Z]*|MGDB2M\d{3}|\d{10})(-(\d{1,2}|DEU|ESP|FRA?|ITA|SIG))?|RH_[A-Z]{3}_\d{3}'
-    # TWO RETAILER SPELLINGS OF MANTIC'S OWN `MG` PREFIX, both from `ret-gamenerdz` and neither
-    # ever written by Mantic. Measured 2026-09-02: `MAN…` and `MGC…` appear on 0 of 1,993 rows from
-    # manticgames.com and 0 of 1,463 legacy rows, and 92 + 20 times on gamenerdz -- `MANKWR407` is
-    # `MGKWR407`, `MGCKWR401` is `MGKWR401`. `MGC` LOOKED LIKE AN EDITION MARKER and is not: the
-    # "Kings of War 2nd Edition" in gamenerdz's titles is its own labelling, and for the 8 pairs
-    # where it says "Regiment" against Mantic's "Troop", Mantic's own page URL and image still say
-    # `regiment` -- the page was renamed, the box and its barcode were not. Every one of the 112
-    # pairs shares a barcode with the `MG` row it stands for.
+    # Mantic itself never writes `MAN` or `MGC`: they are on 0 of 1,993 rows of manticgames.com and on 112 of
+    # gamenerdz, each with the barcode of the `MG` row it stands for (2026-09-02). `MGC` is no mark of an edition,
+    # though gamenerdz's titles say "Kings of War 2nd Edition".
     codeRewrite:
       - match: 'MAN([A-Z]+\d.*)'
         replace: 'MG\1'
@@ -130,14 +101,9 @@ manufacturers:
     name: Steamforged Games
     # `DIGI-GT-PDF6` is a download from its own two shops, 145 of them on 2026-12-23.
     codePattern: 'SF[A-Z0-9-]+|DIGI-[A-Z0-9-]+'
-    # `ret-gamenerdz` WRITES A COMPANY PREFIX STEAMFORGED DOES NOT USE. Steamforged numbers its
-    # ranges `SF` + line + `-` + number -- `SFGT-023` (Godtear), `SFIK-MER320` (Iron Kingdoms),
-    # `SFEE-012` (Epic Encounters) -- and gamenerdz writes `SFG` + line + number with no hyphen:
-    # `SFGGT023`, `SFGIKMER320`, `SFGEE012`. Its `SFGT` is SF+GT, not SFG+T. 132 pairs, every one
-    # sharing a barcode with the maker's row; the 24 Godtear pairs read differently only because
-    # gamenerdz names the champion and followers where Steamforged names the expansion.
-    # gamenerdz writes the same prefix three ways -- `SFGGT023`, `SFGGT-023` and, on the Warmachine
-    # range, `SFSF-IKCRX055` for the maker's `SFIK-CRX055` -- and one rewrite per shape covers them.
+    # Steamforged writes `SF`, the line, a hyphen and the number: `SFGT-023` (Godtear), `SFIK-MER320` (Iron Kingdoms),
+    # `SFEE-012` (Epic Encounters). Gamenerdz writes `SFGGT023` or `SFGGT-023`, and `SFSF-IKCRX055` for the Warmachine
+    # box `SFIK-CRX055`. Each of the 132 pairs has the same barcode, also the 24 of Godtear whose names differ.
     codeRewrite:
       - match: 'SFG([A-Z]{2})([A-Z]*)-?(\d.*)'
         replace: 'SF\1-\2\3'
@@ -148,73 +114,25 @@ manufacturers:
       - match: 'SF([A-Z]{2})-(\d{2})'
         replace: 'SF\1-0\2'
         reason: the maker zero-pads to three digits on every code; one gamenerdz row (`SFGGT-20`) did not
-    # Steamforged tags vendor per in-house game line rather than by company name, and since
-    # 2026-08 those lines are split across TWO of its own Shopify stores -- mfr-steamforged
-    # (steamforged.com) and mfr-warmachine (warmachine.gg). One vendorNames list spans both: a
-    # vendor string means the same brand whichever store serves it, and the store split is a
-    # fact about sources, not about who makes the product.
-    #
-    # Guild Ball, Godtear and Epic Encounters (+ the "Local Legends" variant) are Steamforged's own
-    # game lines.
-    #
-    # Warmachine, Iron Kingdoms and Formula P3 are all brands Steamforged BOUGHT outright from
-    # Privateer Press in 2024 and now owns, and warmachine.gg carries all three together as one
-    # in-house catalogue, so they are attributed here. Live probe 2026-08-12: 361 Warmachine, 222 P3
-    # Paints, 25 Iron Kingdoms, 1 app-subscriber variant. All 222 P3 skus match codePattern above (the
-    # range was re-coded to SF* after the acquisition), so they resolve like any other product.
-    #
-    # The store's genuinely-licensed board-game/RPG tags (Dark Souls, Elden Ring, Monster Hunter, ...)
-    # are NOT here: they are third-party IP that Steamforged only publishes.
-    #
-    # "Steamforged Games - Tradeshow" is deliberately NOT here despite naming the company: all
-    # 4 products under it (both stores) are Baron of Dice accessories -- skus BOD001-BOD003,
-    # 0 of 4 matching codePattern -- i.e. another maker's goods on a Steamforged booth.
-    # See docs/research/2026-08-12-steamforged-warmachine-store-split.md.
+    # Its two shops, steamforged.com and warmachine.gg, name the game line as the vendor. It bought Warmachine, Iron
+    # Kingdoms and Formula P3 from Privateer Press in 2024, and all 222 P3 numbers fit the pattern (2026-08-12). Left
+    # out are games it only publishes under licence (Dark Souls, Elden Ring, Monster Hunter), and "Steamforged Games -
+    # Tradeshow", whose 4 products are Baron of Dice's (`BOD001`). See
+    # docs/research/2026-08-12-steamforged-warmachine-store-split.md.
     vendorNames: [Steamforged Games, Steamforged, Warmachine, 'Warmachine (app subscribers only)', Guild Ball, Godtear, Epic Encounters, 'Epic Encounters: Local Legends', Iron Kingdoms, P3 Paints]
   - slug: warlord-games
     name: Warlord Games
-    # A TRAILING `K` IS WARLORD'S OWN STORE SPELLING, NOT A PRODUCT: `403011012K` and `WGB-BI-35K`
-    # on 89 store rows and the frozen import, `403011012` and `WGB-BI-35` on every retailer.
-    # Measured 2026-09-02, the store carries NO pair of codes differing only by the `K`, so the
-    # named groups leave it out and 31 published records stop holding two spellings of one code.
-    # A DIGITAL EDITION IS THE MAKER'S OWN DISTINCT CODE: the store writes `401011001_PDF` and
-    # `401011001_eBook` for the downloads of a print book (28 rows, 2026-09-02), and until the
-    # suffix was part of the identity those rows published under name slugs.
+    # A `K` at the end is a spelling of Warlord's own shop (`403011012K`, `WGB-BI-35K`). Retailers leave it out, and
+    # no two codes of the shop differ by it alone (2026-09-02), so it is no part of the code. `401011001_PDF` and
+    # `401011001_eBook` are codes of their own, for the downloads of a printed book.
     codePattern: '(?P<num>[0-9]{9,12}(?:_(?:PDF|EBOOK))?)K?(-[0-9]{1,2})?|(?P<alpha>(?=[A-Z0-9-]*[A-Z])[A-Z0-9-]{5,}?)K?'
     # gamenerdz's house prefix on the maker's numeric codes (`WLG502412005`), 2 rows
     codeStrip: [WLG]
-    # Warlord-BLISTER / Warlord-WEB: tistaminis.com's brand-format tagging convention (same pattern as
-    # GW-Local/GW-Web/GW-OOP above) for Warlord Games stock, found by paging through all of
-    # tistaminis.com/products.json on 2026-07-13; "Warlord-BLISTER" alone was 77 products in a
-    # 1,500-product sample. Confirmed by product sample: titles/skus are Warlord Games lines (Hail Caesar
-    # sku WGH-IR-22, Bolt Action sku WGB-RI-130).
-    #
-    # THE OTHER EIGHT STRINGS WERE MEASURED OFF THE STORE ITSELF, 2026-09-01, by paging
-    # store.warlordgames.com/products.json (5,892 products, 44 distinct vendor strings). A row whose
-    # vendor this file does not know is NOT STORED: `warhub acquire` counts it as
-    # `skipped_unknown_vendor` and goes on. So every string below was 100% absent from the
-    # live evidence while the products themselves stood in the catalog off the frozen legacy import.
-    #
-    # `Warlord Games - web exclusive` (107), `Warlord Games Ltd` (2) -- the store's own label
-    # variants. Nothing to decide; they were simply unlisted.
-    #
-    # `Skytrex` (145) + `Warlord Games/Skytrex` (32) -- Skytrex Ltd of Loughborough, which Warlord
-    # ACQUIRED in November 2020 and runs as a sister company. This is the same call the top of this
-    # file already makes for Citadel and Forge World: a wholly-owned brand is its parent's. Half
-    # the range carries Warlord's own 9-digit numbering (`408800045 Bolt Action Objective Marker
-    # Set - Great Britain`) and half carries Skytrex's (`GABIONS01`, `OTT02`), which is what a
-    # subsidiary looks like mid-absorption and is not a reason to split it out.
-    #
-    # `War World Scenics` (28) -- a supplier, not a brand, and the SKU says so: every row carries a
-    # Warlord 9-digit code, and the static-grass tubs are Warlord's own `Battlefields & Basing`
-    # range ("from War World Scenics", in Warlord's copy). The vendor field names who manufactured
-    # it; the product is Warlord's. The store's four `Playmats.eu` mats are the same case, but
-    # that company also sells under its own name elsewhere, so it has its own entry below and the
-    # four rows are named in matches.yaml `reassignManufacturer`.
-    #
-    # `Wargames Factory` (9) -- the US plastics company behind the Saxon Fyrd and Numidian sprues.
-    # It stopped trading between 2016 and 2019 and Warlord, its exclusive distributor since 2016,
-    # has held and modified the tooling since; 8 of the 9 rows carry Warlord's numbering.
+    # Warlord-BLISTER and Warlord-WEB are names of tistaminis.com (read 2026-07-13), the others of Warlord's own shop
+    # (read 2026-09-01). Skytrex of Loughborough is Warlord's since November 2020, although half its numbers are its
+    # own (`GABIONS01`). War World Scenics only supplies: all 28 rows have a Warlord number. Wargames Factory stopped
+    # trading between 2016 and 2019. Warlord has its tooling, and 8 of 9 rows have Warlord's numbers. The four mats of
+    # Playmats.eu are in matches.yaml (`reassignManufacturer`).
     vendorNames: [Warlord Games, Warlord-BLISTER, Warlord-WEB, 'Warlord Games - web exclusive',
                   Warlord Games Ltd, Skytrex, 'Warlord Games/Skytrex', War World Scenics,
                   Wargames Factory]
@@ -224,52 +142,20 @@ manufacturers:
     # sizes of The Other Side, and `-SO` a special order. Its other endings are shirt sizes, gifts and
     # the two ways to pre-order one game.
     codePattern: 'WYR[A-Z]*\d+[A-Z ]*(-([A-K]|SO))?'
-    # giveusyourmoneypleasethankyou-wyrd.com (own Shopify store, probed 2026-07-13) uses these 5
-    # vendor tag variants across its ~707 products (518 "Wyrd Miniatures - Online Store", 185
-    # "Wyrd", 2 "Wyrd Games", 1 "Wyrd Miniatures", 1 "WYRD - PROMO") -- all the same company's
-    # own catalog, no other vendor observed.
+    # Its own shop, giveusyourmoneypleasethankyou-wyrd.com, names itself in these five ways, and no other maker (read
+    # 2026-07-13).
     vendorNames: [Wyrd Games, Wyrd Miniatures, Wyrd, 'Wyrd Miniatures - Online Store', 'WYRD - PROMO']
-  # --- Brands Warlord Games RESELLS on its own webstore -------------------------------------------
-  #
-  # WHY THEY ARE HERE AND NOT UNDER `warlord-games`. store.warlordgames.com is a shop as well as a
-  # manufacturer's site, and 1,012 of its 5,892 products are somebody else's -- measured 2026-09-01
-  # off its own `products.json`. Every one of those products was ALREADY IN THIS CATALOG, filed
-  # under `warlord-games`, because the frozen legacy import took the manufacturer from the path it
-  # scraped (`warlord-games/<game>/<faction>/<slug>`) and had no other answer available. Naming the
-  # vendor here does not add a product; it moves one that is already published to the company that
-  # made it (`manufacturerIsShelf` in the import's source file, sources/legacy-catalog.yaml).
-  #
-  # NONE OF THESE IMPLIES A HARVEST. A manufacturer entry is an identity, not a source: `reaper`
-  # has stood here for months with its products arriving from one retailer. What an entry buys is
-  # that `T510C` publishes as `sarissa-precision/T510C` rather than as a Warlord product, and that
-  # the store's own `product_type` -- `Terrain`, `Bases`, `Basing`, `Rules & Books`, `Paint Pen` --
-  # reaches the record at all.
-  #
-  # THE LINE BETWEEN THIS BLOCK AND THE EIGHT STRINGS ADDED TO `warlord-games` ABOVE IS THE PRODUCT
-  # CODE. A supplier whose output ships under Warlord's numbering and a Warlord range name is
-  # making Warlord's product; a company whose own article numbers are on the box is making its own.
-  # The codes below are all the second kind.
-  #
-  # THE LONG TAIL IS DELIBERATELY LEFT UNMAPPED: 14 vendor strings carrying one product each, plus
-  # `Freesia Enterprise Ltd` (13), `Dave Taylor` (18), `Shaggy Dog` (5), `Tabletop Workshop` (6),
-  # `4Ground` (2) and `Gripping Beast` (4) which ARE mapped below because their ranges are coherent
-  # and coded. The singletons include a model shop (`HANNANTS`), a magnet supplier
-  # (`First4magnets`) and several one-off resales; each would be a manufacturer entry for one
-  # record, and they stay where they are -- which changes nothing about them, since that is where
-  # they already are.
+  # Warlord Games' shop also sells other makers' goods: 1,012 of its 5,892 products (2026-09-01). The number says
+  # whose a product is. With the maker's own article number it is the maker's, and with Warlord's number and range
+  # name it is Warlord's. Vendors with a single product there have no entry (`HANNANTS`, a model shop, or
+  # `First4magnets`), and their products stay under `warlord-games`.
   - slug: sarissa-precision
     name: Sarissa Precision
-    # 329 products, the largest third-party range on the store and the reason this block exists.
-    # Laser-cut MDF terrain, 15mm and 28mm, sold across eight letter series that the catalog had
-    # filed as Warlord product codes: `T` Rome/ancients, `M` North American and ACW, `J` Dark Ages,
-    # `L` English timber-framed, `K` Pacific, `N` WWII North-West Europe, `B` feudal Japan AND
-    # acrylic bases, `R0xx` armoured trains. Sarissa Precision Limited (company 08421922, Langley
-    # Mill) is independent -- no acquisition; it also cuts to order for other companies, which is
-    # why a few of its rows carry a Warlord code and stay uncoded here.
-    #
-    # THE PATTERN REQUIRES A LETTER, and that is what keeps Warlord's own numbering out: the six
-    # rows on this vendor carrying a 9-digit Warlord code (`409913015 US LCVP Landing Craft`) are
-    # Warlord products Sarissa cut, and an all-digit code must not become a Sarissa identity.
+    # An independent firm of Langley Mill. Laser-cut MDF terrain in 15mm and 28mm: `T` is Rome, `M` North America, `J`
+    # the Dark Ages, `L` English timber-framed, `K` the Pacific, `N` North-West Europe in WWII, `B` feudal Japan and
+    # acrylic bases, `R0xx` armoured trains.
+    # A code must have a letter: the six rows with nine digits (`409913015 US LCVP Landing Craft`) are Warlord's
+    # products, cut by Sarissa.
     codePattern: '(?=[A-Z0-9_-]*[A-Z])[A-Z0-9][A-Z0-9_-]{2,}'
     codeRewrite:
       - match: '(G\d{3})/(\d\d)/(\d\d)'
@@ -281,12 +167,10 @@ manufacturers:
     vendorNames: [Sarissa, 'Warlord Games/Sarrisa', Sarissa Precision]
   - slug: north-star-military-figures
     name: North Star Military Figures
-    # Nottingham; makes the figures for Osprey Games' titles (`FGV`/`FGA` Frostgrave, `OAK` Oathmark, `SGV`
-    # Stargrave, `TSB` The Silver Bayonet, `DRAC` Dracula's America) and for its own ranges of the wars of
-    # 1672 to 1936. OSPREY IS NOT THE MANUFACTURER: it publishes the rulebooks, North Star makes the figures,
-    # and a catalog that recorded the publisher would be wrong about every box.
-    #
-    # `BP` and four digits numbers a book of any publisher in North Star's shop, and other shops use it too.
+    # Of Nottingham. It makes the figures for Osprey Games' titles (`FGV`/`FGA` Frostgrave, `OAK` Oathmark, `SGV`
+    # Stargrave, `TSB` The Silver Bayonet, `DRAC` Dracula's America), whose rulebooks Osprey only publishes, and
+    # ranges of its own for the wars of 1672 to 1936. `BP` and four digits numbers a book of any publisher in its
+    # shop, and other shops use it too.
     codePattern: '[A-Z]{2,10}\d{1,4}[A-Z]{0,4}|BJC-(\d{4}|DEAL\d)|[A-Z]+-NS-\d|TLD-ZA|(FG|HJ|SG|TSB|MT|NSA|CELT|DOTRP|DANE|SANTA|OTSS|DICE|WOA)[A-Z]*'
     codeRewrite:
       - match: '([A-Z]+)\(NS\)(\d)'
@@ -559,13 +443,9 @@ manufacturers:
     vendorNames: [Osprey Games, Osprey Publishing]
   - slug: playmats-eu
     name: Playmats.eu
-    # Polish maker of neoprene gaming mats, dice trays and flat terrain, GS1 5905794 and 5907737.
-    # 104 rows on ret-radaddel from 2026-12-16, all under those two prefixes where they carry a
-    # barcode, and filed as Warlord's until 2026-12-23 because the vendor string was mapped off
-    # Warlord's store alone.
-    #
-    # THE NUMBER IS THE DESIGN, THE LETTERS ARE THE SIZE: `A014-R2` and `GWM014-R2` are both Swamp,
-    # `A021-R2` and `C021-R` both Treasure Land. `T0xx` is flat terrain, `DT0xx` a dice tray.
+    # Polish maker of neoprene gaming mats, dice trays and flat terrain. The number is the design and the letters are
+    # the size: `A014-R2` and `GWM014-R2` are both Swamp. `T0xx` is flat terrain, `DT0xx` a dice tray. The barcodes at
+    # Radaddel all begin with 5905794 or 5907737 (104 rows, 2026-12-16).
     codePattern: '[A-Z]{1,3}\d{3}(?:-(?:R2?|F))?|TOKEN\d'
     gs1Prefixes: ['5905794', '5907737']
     vendorNames: [Playmats.eu]
@@ -582,13 +462,10 @@ manufacturers:
     vendorNames: [Italeri]
   - slug: micro-art-studio
     name: Micro Art Studio
-    # A letter for the kind and five digits: `B` resin bases, `D` Discworld miniatures, `H` cut and printed
-    # HDF, `P` acrylic tokens and gauges, `T` resin scenery, `W` Wolsung; `XX` are bundles, `PCP` and `PTT`
-    # panels and trays for Infinity, `DX` painted miniatures, `HHEX` hexagonal bases.
-    #
-    # FIVE DIGITS, NOT THREE, AND THE WIDTH IS LOAD-BEARING. Sarissa numbers its Waterloo buildings
-    # `H003`-`H008` (La Belle Alliance, Hougoumont, La Haye Sainte) on the same letter. Keying on
-    # the letter alone would hand one company's buildings to the other.
+    # A letter for the kind and five digits: `B` resin bases, `D` Discworld miniatures, `H` cut and printed HDF, `P`
+    # acrylic tokens and gauges, `T` resin scenery, `W` Wolsung. `XX` are bundles, `PCP` and `PTT` panels and trays
+    # for Infinity, `DX` painted miniatures, `HHEX` hexagonal bases. Fewer digits must not match: `H003` to `H008` are
+    # Sarissa's Waterloo buildings.
     codePattern: '[BDHPTW]\d{5}|XD\d{5}|DX\d{4}|HHEX\d{2}|PCPX\d{2,3}|P(CP|TT)\d{3}|PCP0MU|T[BCM][GO]\d{3}|H?XX\d{3,4}|[A-Z]{2,}BUNDLE'
     codeRewrite:
       - match: 'MAS([A-Z]\d{5})'
@@ -597,25 +474,17 @@ manufacturers:
     vendorNames: [Micro Art Studio]
   - slug: renedra
     name: Renedra
-    # 37 products: injection-moulded plastic bases and terrain kits. Renedra also tools for Perry,
-    # North Star and Warlord themselves, so the same caution as Sarissa applies -- what is recorded
-    # here is the range Renedra sells under its own name and numbers `REN-*`, `RN*` or by object
-    # (`BARFENCE`, `GRAVES2`, `PICKETFENCE`).
-    #
-    # `RD-*` IS NOT RENEDRA'S. It appears on one shop only (ret-radaddel, 18 tags, 2026-12-16), and
-    # there the palisade Warlord's store numbers `REN-PALISADE` is `RD-FEN-PL`.
+    # Plastic bases and terrain kits that Renedra sells under its own name, numbered `REN-*`, `RN*` or by the object
+    # (`BARFENCE`, `GRAVES2`). It also tools for Perry, North Star and Warlord. `RD-*` is not its number: only
+    # Radaddel writes it (2026-12-16), and the palisade `REN-PALISADE` of Warlord's shop is `RD-FEN-PL` there.
     codePattern: '(?!RD-)(?=[A-Z0-9_-]*[A-Z])[A-Z0-9][A-Z0-9_-]{2,}'
     vendorNames: [Renedra]
   - slug: perry-miniatures
     name: Perry Miniatures
-    # Alan and Michael Perry's own company; 28mm historical metal and plastic. Half the numbers carry a
-    # space (`ACW 120`, `BH 90-BRIG`), which is why the class here is wider than the others.
-    #
-    # ONE NUMBER, SEVERAL SPELLINGS. `PM-AO60` is Perry's `AO60` with the shop's own prefix on it,
-    # and both the shop's zero padding (`PM-BH080`, `PM-ACW002`) and the hyphen or space that one
-    # listing in ten puts between letters and number (`RPB-3`, `VLW 1`) are typing. Measured
-    # 2026-12-23: 37 radaddel tags carry the prefix, no other source writes it, and every one whose
-    # number Warlord's store also lists names the same box.
+    # Alan and Michael Perry's own company, 28mm historical metal and plastic. Half the numbers have a space (`ACW
+    # 120`, `BH 90-BRIG`). Radaddel puts `PM-` before them and pads with zeros (`PM-AO60` is `AO60`, `PM-BH080`), and
+    # one listing in ten has a hyphen or space of its own (`RPB-3`, `VLW 1`). Every one that Warlord's shop lists too
+    # is the same box (2026-12-23).
     codeRewrite:
       - match: 'PM-(?:WG-)?(.+)'
         replace: '\1'
@@ -630,37 +499,27 @@ manufacturers:
     vendorNames: [Perry Miniatures]
   - slug: hornby-hobbies
     name: Hornby Hobbies
-    # 35 products under THREE vendor strings, and they are one company: Hornby Hobbies Ltd bought
-    # Humbrol and Airfix in 2006 and still owns both. Splitting them would put `A06014 Heinkel He111
-    # P-2` and `AV0014 Weathering Powder Smoke` under different manufacturers for no reason a
-    # consumer would recognise.
-    #
-    # `R7xxx` (Hornby model-railway scenic trees) is the range that made this necessary: it shares
-    # the letter `R` with Sarissa's armoured-train series `R001`-`R034`, and the four-digit width
-    # separates them exactly as `H` separates Micro Art Studio from Sarissa above. Humbrol's own numbers
-    # are DB for a dropper and A with a letter for all else; `P1xxx` are its colour charts and `M7239` a
-    # history of the firm.
+    # Hornby Hobbies Ltd bought Humbrol and Airfix in 2006 and still owns both. `R7xxx` are Hornby's model trees. The
+    # four digits must stay, because `R001` to `R034` are Sarissa's armoured trains. Humbrol's numbers are DB for a
+    # dropper and A with a letter for all else. `P1xxx` are its colour charts, and `M7239` is a history of the firm.
     codePattern: '(?:DB|A[0-9A-Z])\d{4}[A-Z]?|[RM]7\d{3}|P1\d{3}'
     vendorNames: [Hornby, Humbrol, Airfix]
   - slug: freesia-enterprise
     name: Freesia Enterprise
-    # 13 products, all `FEPT*`: the Paint Tamer brush range, handmade in Japan. Freesia is also The
-    # Army Painter's Japanese distributor, which is not what these rows are -- Paint Tamer is
-    # Freesia's own brand.
+    # All are `FEPT*`: Paint Tamer, its own brand of brushes, handmade in Japan. It is also The Army Painter's
+    # distributor there.
     codePattern: 'FEPT[A-Z0-9]*'
     vendorNames: [Freesia Enterprise Ltd, Freesia Enterprise]
   - slug: dave-taylor-miniatures
     name: Dave Taylor Miniatures
-    # 18 products: self-published hobby art books (`THE ART OF...` volumes, `28 Collected`). 16 of
-    # the 18 are numbered by ISBN-13 and two by the imprint's own `DTM` code, so the pattern takes
-    # both. An ISBN is a real product code for a book and the right identity to publish under.
+    # Hobby art books that it publishes itself (`THE ART OF...`, `28 Collected`): 16 of 18 are numbered by the ISBN,
+    # which is a book's right code, and two by its own `DTM`.
     codePattern: '97[89]\d{10}|DTM\d+'
     vendorNames: [Dave Taylor, Dave Taylor Miniatures]
   - slug: shaggy-dog-publishing
     name: Shaggy Dog Publishing
-    # 5 products: `Talking Miniatures` and `The Stuff of Legends`, ISBN-numbered, with signed
-    # editions carrying a suffix on the same ISBN. Founded by Warlord's John Stallard PERSONALLY,
-    # which is not the same thing as Warlord owning it -- unlike Skytrex above, so it is separate.
+    # `Talking Miniatures` and `The Stuff of Legends`, numbered by the ISBN, with letters behind it for a signed
+    # edition. Warlord's John Stallard founded it himself, so it is not Warlord's.
     codePattern: '97[89]\d{10}[A-Z]*|SOLTM'
     vendorNames: [Shaggy Dog, Shaggy Dog Publishing]
   - slug: tabletop-workshop
@@ -676,9 +535,7 @@ manufacturers:
     vendorNames: [Gamers Grass, GamersGrass]
   - slug: four-ground
     name: 4Ground
-    # 2 products, `28S-WAW-*`: pre-painted laser-cut MDF. 4Ground Publishing ceased trading in 2022
-    # and the range continues through a sister company, which is exactly the case OBJECTIVES 1
-    # exists for -- a closure never removes data.
+    # Pre-painted laser-cut MDF. 4Ground Publishing ceased trading in 2022, and a sister company continues the range.
     codePattern: '\d{2}[A-Z]-[A-Z]{2,4}-\d+'
     vendorNames: [4Ground, Four Ground]
   - slug: gripping-beast
@@ -688,10 +545,8 @@ manufacturers:
     vendorNames: [Gripping Beast]
   - slug: wargames-illustrated
     name: Wargames Illustrated
-    # `WI4xx`: single print issues of the monthly magazine, which Warlord's store files under the
-    # non-taxonomy product type `No Discount Codes`. A magazine issue is a `book` in this catalog's
-    # vocabulary and belongs to no game system.
-    # `GIM` are the figures given with the magazine, `NMTB` and `BZ` Never Mind the Billhooks, `THG` Thalassa.
+    # `WI` and three digits is an issue of the monthly magazine, a `book` that belongs to no game system. `GIM` are
+    # the figures given with it, `NMTB` and `BZ` Never Mind the Billhooks, `THG` Thalassa.
     codePattern: 'WI\d{3}|GIM\d{3}|NMTB\d{3}|[BD]Z\d{2}|AT\d{3}|THG\d{3}(-ENG)?'
     codeRewrite:
       - match: 'A&T(\d{3})'
@@ -701,43 +556,23 @@ manufacturers:
         replace: 'WI\1'
         reason: tistaminis since issue 461, whose title gives the same number
     vendorNames: [Wargames Illustrated]
-  # --- A brand Wyrd Games RESELLS on its own webstore ----------------------------------------------
   - slug: plast-craft-games
     name: Plast Craft Games
-    # 18 products, `MF0xx`: foamed-PVC terrain sold as officially designed for Malifaux. Wyrd's
-    # store lists them under the vendor `Plastcraft` and numbers them `WYRMF0xx`.
-    #
-    # NOT `wyrd-games`, by the product-code line drawn above. The `WYR` is Wyrd's: other shops
-    # list the same boxes as `PCGMF018` and `PCGMF022` with Plast Craft Games as the maker, and
-    # the maker's number is in the barcode, `8435423185` + `18` + check digit on MF018 (12 of the
-    # store's 13 EAN-13s, read 2026-12-21; `rejectEans` in matches.yaml has the thirteenth).
-    #
-    # THE PATTERN TAKES THIS ONE RANGE. Plast Craft made terrain for other games too, and no source
-    # here has shown how it numbers those; such a row publishes under a slug, not a guessed code.
+    # Foamed-PVC terrain for Malifaux, which Wyrd's shop sells as `WYRMF0xx`. It is not Wyrd's: other shops list the
+    # same boxes as `PCGMF018` with Plast Craft Games as the maker, and that number is in the barcode (`8435423185`,
+    # `18`, check digit, read 2026-12-21). The pattern takes this range alone, because no source shows how its terrain
+    # for other games is numbered.
     codePattern: 'PCGMF\d{3}'
     codeRewrite:
       - match: 'WYR(MF\d{3})'
         replace: 'PCG\1'
         reason: Wyrd's own store, 18 rows, and gamenerdz, 2 rows; `WYR` is the reseller's prefix
     vendorNames: [Plastcraft]
-  # --- Paint manufacturers (paint harvest sources; see
-  # docs/research/2026-07-23-paint-manufacturer-harvest-design.md) ---
   - slug: vallejo
     name: Vallejo
-    # FIVE DIGITS, AND `VAL` STRIPPED, because the dotted form alone matches NOTHING that reaches the
-    # product catalog. Vallejo prints its codes as `70.886`, but no source here writes them that way:
-    # `ret-goblingaming` says `VAL70886` (1,201 rows) or bare `70886` (10), and `mfr-vallejo` says
-    # `71282`. Measured 2026-08-27: with the dotted form alone 0 of 2,295 Vallejo rows had a code, so
-    # every one of the 2,270 published Vallejo products was a slug of some shop's title. That is what
-    # fused `vallejo/green-grey-18ml-model-colour` -- two DIFFERENT paints, 70886 and 70971, that one
-    # retailer happens to name identically.
-    #
-    # `\d{5}` cannot swallow a shop's house number here: `ret-radaddel` numbers its Vallejo listings
-    # 6 digits (1,084 of 1,084 measured), so they stay uncoded, which is correct -- they are
-    # radaddel's numbers, not Vallejo's.
-    #
-    # `B06006`, `T11001` and `SC403` are its brushes, tools and tufts (its own shop, 2026-12-23), and
-    # `ST-CAM001` a stencil (Radaddel, 21 of them).
+    # Vallejo prints `70.886`, but its shop writes `71282`, and Goblin Gaming `VAL70886` or `70886`. A house number of
+    # Radaddel has six digits and must not match (1,084 of 1,084, 2026-08-27). `B06006`, `T11001` and `SC403` are its
+    # brushes, tools and tufts (its own shop, 2026-12-23), and `ST-CAM001` a stencil (Radaddel, 21 of them).
     codePattern: '\d{2}\.\d{3}|\d{5}|[BT]\d{5}|SC\d{3}|ST-[A-Z]+\d{3}'
     codeRewrite:
       - match: '(\d{3})'
@@ -749,44 +584,14 @@ manufacturers:
     vendorNames: [Vallejo, Acrylicos Vallejo, Vallejo Colors, AV]
   - slug: ak-interactive
     name: AK Interactive
-    # THE LETTER PREFIXES ARE WHOLE PRODUCT FAMILIES. With `AK`, `RC` and `ABT` alone 1,094 of the
-    # 1,253 rows of AK's own site have a code, and 153 of the 159 others are families whose article numbers
-    # carry a longer prefix -- AKABT (69 rows, the Abteilung 502 oils), AKAD (48, Artistic Dense acrylics),
-    # ABTP (15) and ABTPF (3, pigments), AKG (14, gouaches), AKPACK (4, signature bundles).
-    # ak-interactive.com publishes no barcode anywhere, so a row whose sku is no code has no addressable
-    # identity at all: 32 of those rows are picked by `crossoverToProducts` and would be refused as
-    # conflicts.yaml's `paint-set-without-identity` and `hobby-auxiliary-without-identity`, the
-    # AKABT111/112/113 thinners among them.
-    #
-    # WIDEN BY PREFIX, NEVER BY WHAT FOLLOWS THE DIGITS. Measured 2026-08-26 over the committed
-    # evidence, both shapes:
-    #
-    #   loosen the TRAILING letters  `(AK|RC|ABT)\s?\d{1,5}[A-Z]*...`
-    #       codes 1,099 of 1,253 -- and reads the range set `AK 3G RANGE AFV`, whose spaces are
-    #       taken out first, as `AK` + `3` + `GRANGEAFV`.
-    #   list the PREFIXES (as here)
-    #       codes 1,247 of 1,253.
-    #
-    # ENUMERATED RATHER THAN `AK[A-Z]*`, which measures identically (1,247 of 1,253) but would code
-    # any future letter salad this source ships.
-    #
-    # Goblin Gaming writes `-SINGLE` behind the code of a single pot (`AK11152+AC0-SINGLE`,
-    # `AK17001-SINGLE`, `AKM014-SINGLE`), which the rewrite below takes off again. All 316 of those
-    # that AK's own site also lists name the same paint there (2026-12-23).
-    #
-    # The prefixes after `AKG` are read from the shops: `AKM`/`AKMQ` playmarkers and quick markers,
-    # `AKB` brushes, `AKBIT` drill bits, `AKMAGNET` magnets, `AKORG` organisers, `AKFA-` Fine Art
-    # airbrushes, `RCM`/`RCS` Real Colors markers and sprays.
-    #
-    # THE FIVE RANGE SETS HAVE A SKU IN WORDS, the only ones of the 1,253 with a space, and it is the
-    # maker's own article number and not a shop's title: /product/3gen-afv-full-range/
-    # publishes `SKU: AK 3G RANGE AFV`, price 220,00 EUR, "80 colors in total", 8kg, shipped in one
-    # 50x35x33cm box (2026-08-27). Without its spaces it is the code, so the id is
-    # `ak-interactive/AK3GRANGEAFV` and stays when the title changes.
-    # THE PATTERN NAMES THE TWO FAMILIES OF THEM ON PURPOSE: `[A-Z0-9]*RANGE[A-Z0-9]*` also
-    # matches a shop TITLE -- "3GEN AFV Series Full Range" without its spaces is
-    # `3GENAFVSERIESFULLRANGE` and would become a product code.
+    # The letters tell the family: `AKABT` oils, `AKAD` dense acrylics, `ABTP`/`ABTPF` pigments, `AKG` gouaches,
+    # `AKM`/`AKMQ` markers, `AKB` brushes, `AKBIT` drill bits, `AKFA-` airbrushes, `RCM`/`RCS` markers and sprays. Add
+    # a new family by its letters, and do not loosen what follows the digits.
+    # The full range sets have words as their number on AK's own page (`SKU: AK 3G RANGE AFV`, 2026-08-27), read
+    # without the spaces. Any text with RANGE would let in a shop's title (`3GENAFVSERIESFULLRANGE`).
     codePattern: '(AKABT|AKAD|AKPACK|AKG|AKMAGNET|AKMQ|AKM|AKBIT|AKB|AKORG|AK|ABTPF|ABTP|ABT|RC[MS]?)\s?\d{1,6}[A-Z]?(-[A-Z0-9]+)?|AKFA-\d{3}[A-Z]{0,2}|AK3GRANGE[A-Z]+|RANGEAKAD'
+    # All 316 `-SINGLE` rows whose code AK's own site lists too name the same paint there (`AK17001-SINGLE`,
+    # 2026-12-23).
     codeRewrite:
       - match: '(AK[A-Z]*\d+)(?:\+AC\d+)?-SINGLE'
         replace: '\1'
@@ -802,49 +607,23 @@ manufacturers:
     vendorNames: [Andrea Miniatures, Andrea Color]
   - slug: army-painter
     name: The Army Painter
-    # BNDL numbers thearmypainter.com's bundles (BNDL212/224/230), outside the range prefixes; they are
-    # the boxed sets that cross into the product catalog (mfr-armypainter.yaml crossoverToProducts).
-    # Codes 48 of the 49 selected sets (2026-08-05). The last uncoded row is 75005 "D&D Undead Paint Set";
-    # left as a name slug rather than widening further to chase one row.
-    #
-    # TL AND BR ARE THE TOOLS AND BRUSHES. Their rows reach the product catalog from `legacy-catalog`
-    # and from retailers who stock them, and the pattern decides whether the record gets a product code or
-    # a slug of somebody's shop title: `army-painter/TL5034` or `army-painter/hobby-knife`,
-    # `army-painter/BR7003` or `army-painter/basecoating-brush` (46 records, measured 2026-08-26). Two
-    # slugs that were separate records are one by their code.
-    #
-    # `(-[A-Z0-9]+)?` is deliberately NOT appended to this alternative, unlike ak-interactive's:
-    # measured both ways, it changes nothing here, and leaving it off keeps a retailer's variant suffix out
-    # of Army Painter's article numbers.
-    #
-    # `AP` BEFORE THE CODE IS THE SHOPS' PREFIX for the brand (Goblin Gaming's `APWP8114` is
-    # `WP8114`); 152 records had no code for it on 2026-12-23, two of them beside the coded record
-    # of the same product. GL (glue), PS (spare parts) and ME (merchandise) joined the tools' group
-    # the same day, when the maker's own rows for them started to cross.
-    # Radaddel writes `AP-WP2007` (676 listings) and tistaminis `ARMYP-SM8003`.
+    # `BNDL` numbers the bundles of its own shop (`BNDL212`). TL, BR, GL, PS and ME are tools, brushes, glue, spare
+    # parts and merchandise (`TL5034`, `BR7003`). Shops put the brand before the code: `APWP8114` at Goblin Gaming,
+    # `AP-WP2007` at Radaddel, `ARMYP-SM8003` at tistaminis. An ending with a hyphen would be a retailer's and must
+    # not match. 75005, "D&D Undead Paint Set", stays without a code.
     codeStrip: [ARMYP-, AP-, AP, TAP]
-    # A TRAILING `P` IS A SPELLING AND EVERY OTHER TRAILING LETTER IS A PRODUCT, measured
-    # 2026-09-02 on thearmypainter.com's own rows: `WP8057P` is `WP8057` (689 rows carry the `P`,
-    # the frozen import and Warlord's store write it without), while `GM1010C` is the Combo and
-    # `…S` the Satin, each with a barcode of its own. So the named groups keep any letter but `P`,
-    # and the `P?` outside them is what the group leaves behind. 20 published records held both
-    # spellings before this.
+    # A `P` at the end is only a spelling: `WP8057P` in the maker's shop is `WP8057` elsewhere. Any other letter is a
+    # product with a barcode of its own: `GM1010C` is the Combo, and `S` the Satin (2026-09-02).
     codePattern: '(?P<paint>(WP|AW|CP|SM|GM|QS|BF|ST)\d{4}[A-OQ-Z]?)P?|(?P<bundle>BNDL\d{3,4})|(?P<tool>(TL|BR|GL|PS|ME)\d{4}[A-OQ-Z]?)P?'
-    # EAN 5713799314009 observed live on thearmypainter.com variant barcode (Warpaints
-    # Fanatic: Moldy Wine, WP3140P) -> GS1 Denmark company prefix.
+    # 5713799314009 is Warpaints Fanatic: Moldy Wine (WP3140P) on thearmypainter.com.
     gs1Prefixes: ['5713799']
-    # thearmypainter.com (own Shopify store, probed 2026-07-23) tags every product with
-    # vendor "The Army Painter (B2C)".
+    # Its own shop writes "The Army Painter (B2C)" as the vendor of every product (read 2026-07-23).
     vendorNames: [The Army Painter, 'The Army Painter (B2C)', Army Painter]
   - slug: monument-hobbies
     name: Monument Hobbies
-    # A boxed set has a SECOND hyphen (MPA-SET-ACON), so what follows the prefix may hold hyphens; the
-    # sets cross into the product catalog (mfr-monument.yaml crossoverToProducts) and all 21 have a
-    # code (2026-08-05). The store also ships AMP- (AMP Colors) and MEA- prefixes.
-    #
-    # `MPAM`, `MPAP` and `MPAR` are its mediums, its airbrush and brush-on primers, and its spray cans
-    # (its own shop, 19 products on 2026-12-23).
-    # `MWP` are its weathering pigments.
+    # What follows the prefix may hold hyphens (`MPA-SET-ACON`, a boxed set). `AMP-` are AMP Colors, `MWP` weathering
+    # pigments. `MPAM`, `MPAP` and `MPAR` are its mediums, its airbrush and brush-on primers, and its spray cans (its
+    # own shop, 2026-12-23).
     codePattern: '(MPA[A-Z]?|AMP|MEA|MWP)-[A-Z0-9-]+'
     codeStrip: [MMH-]
     codeRewrite:
@@ -854,8 +633,7 @@ manufacturers:
       - match: 'AMP-SET-00(\d)'
         replace: 'AMP-SET-\1'
         reason: Radaddel writes the two AMP Colors sets with three digits, Monument's own shop with one
-    # UPC-12 655368409059 observed live on monumenthobbies.com variant barcode
-    # (Pro Acryl 1-Step 501) -> EAN-13 zero-padded prefix.
+    # UPC 655368409059, with a zero before it, is Pro Acryl 1-Step 501 on monumenthobbies.com.
     gs1Prefixes: ['0655368']
     vendorNames: [Monument Hobbies]
   - slug: foundry
@@ -870,13 +648,11 @@ manufacturers:
     vendorNames: [Turbo Dork, TurboDork]
   - slug: mr-hobby
     name: Mr Hobby
-    # Item codes are a 1-4 letter line prefix + 1-4 digits (+ rare letter suffix): C74, H55,
-    # N32, GX112, SMS1, SP2, XC01, CMC04, SF284, B601, WTT111, PSMS01... (live site + catalog
-    # brand data, 2026-07-24). Letters optional because the catalog's Mr Color / Mr Metal
-    # Color productCodes are stored as bare digits ('74', '218') with the C prefix implied.
+    # One to four letters for the line and one to four digits: C74, H55, GX112, SMS1, CMC04, WTT111, PSMS01 (its site,
+    # 2026-07-24). The letters may be missing, because the paint catalog has the numbers of Mr Color and Mr Metal
+    # Color without the C (`74`, `218`).
     codePattern: '[A-Z]{0,4}\d{1,4}[A-Z]?'
-    # No gs1Prefixes on purpose: mr-hobby.com publishes no JAN/EAN anywhere (live-probed
-    # 2026-07-24 across EN+JA detail pages, no ld+json/gtin either) -- nothing verified to pin.
+    # No gs1Prefixes: mr-hobby.com states no barcode anywhere (read 2026-07-24).
     vendorNames: [Mr Hobby, GSI Creos, Mr. Hobby]
   - slug: tamiya
     name: Tamiya
@@ -896,20 +672,16 @@ manufacturers:
     vendorNames: [Trans Atlantis Games, Two Thin Coats]
   - slug: green-stuff-world
     name: Green Stuff World
-    # mpn numbers off product-page microdata: a paint has three or four digits (3220 Wonka Violet), a
-    # boxed set five. The sets cross into the product catalog (mfr-greenstuffworld.yaml
-    # crossoverToProducts), and all 69 have a code; over ALL 477 committed GSW observations the pattern
-    # yields 477 DISTINCT codes with zero collisions (2026-08-05).
+    # A paint has three or four digits (3220 Wonka Violet), a boxed set five. No two of the 477 products have the same
+    # number (2026-08-05).
     codePattern: '\d{3,5}'
-    # Three GS1 prefixes observed across the full 477-product snapshot 2026-07-24:
-    # 8435646 (241), 8436574 (217), 8436554 (19 -- the Chameleon line + 1 fluor).
+    # Of the 477 products 241 have a barcode with the first, 217 with the second and 19 with the third (2026-07-24).
     gs1Prefixes: ['8435646', '8436574', '8436554']
     vendorNames: [Green Stuff World, GSW]
   - slug: reaper
     name: Reaper
-    # 5-digit skus straight off reapermini.com's embedded line-page data (09001 Red Brick,
-    # 29237 UV Reactive, 08906 LTPK). No gs1Prefixes: no EAN/UPC appears anywhere in the
-    # site's data (live-mapped 2026-07-24) -- add one only once a real barcode is observed.
+    # Five digits on reapermini.com: 09001 Red Brick, 29237 UV Reactive. No gs1Prefixes: the site states no barcode
+    # (read 2026-07-24).
     codePattern: '\d{5}'
     codeRewrite:
       - match: '(\d{4})'
@@ -928,18 +700,13 @@ manufacturers:
     vendorNames: [Revell]
   - slug: scale75
     name: Scale75
-    # Verified against the mfr-scale75 snapshot's full sku inventory (2026-07-24, 562/562
-    # skus match 'PREFIX-\d{2,3}'): SC 103 (Scalecolor 63 + Metal N' Alchemy 24 + Inktensity
-    # 16 share one SC numbering), SDP 128 (Drop & Paint), SART 84 (Artist), SW 64 (Warfront),
-    # SIN 48 (Instant), SFG 48 (Fantasy & Games), SCG 48 (Scalecolor Games), SFL 24 (Flow),
-    # SFX 8 (FX Fluor), SFLOW 5 (Floww oils), SSE 2 (Prism effect sets). SZ75 (Zodiac minis)
-    # deliberately NOT matched -- not paint. SSAR, SSS, SBA and SPGPACK are sets, SPG the Soilworks
-    # pigments, SWE and SWA its washes and mediums (2026-12-27).
+    # SC is Scalecolor, Metal N' Alchemy and Inktensity, SDP Drop & Paint, SART Artist, SW Warfront, SIN Instant, SFG
+    # Fantasy & Games, SCG Scalecolor Games, SFL Flow, SFX FX Fluor, SFLOW Floww oils, SSE Prism effect sets
+    # (2026-07-24). SSAR, SSS, SBA and SPGPACK are sets, SPG the Soilworks pigments, SWE and SWA washes and mediums
+    # (2026-12-27). SZ75 must not match: its Zodiac miniatures are no paint.
     codePattern: '(SFLOW|SART|SSAR|SPGPACK|SCG|SDP|SFG|SFL|SFX|SIN|SSE|SSS|SBA|SPG|SWE|SWA|SC|SW)-?\d{2,3}'
-    # No gs1Prefixes: the store publishes no barcodes at all (variant barcode null store-wide,
-    # live-verified 2026-07-24) -- add one only once a real Scale75 EAN is observed somewhere.
-    # Live store vendor string is 'SCALE75 - HOBBIES & GAMES' (all caps, 2026-07-24); matching
-    # is casefolded so the mixed-case spelling below also covers it.
+    # No gs1Prefixes: its shop states no barcode (read 2026-07-24). It writes 'SCALE75 - HOBBIES & GAMES', and case
+    # does not matter here.
     vendorNames: ['SCALE75 - Hobbies & Games', 'Scale75', 'SCALE75']
   - slug: pegaso-models
     name: Pegaso Models
@@ -978,12 +745,11 @@ manufacturers:
 
   - slug: secret-weapon-miniatures
     name: Secret Weapon Miniatures
-    # American maker of resin bases, scenery, washes, weathering pigments and paints. Its shop closed in
-    # August 2021, and Elrik's Hobbies has owned the range since 2023.
-    # Bases have the letters of the edge (B, RL), the theme and the shape, then the size and the piece
-    # (BTW2501); a set of paints has the numbers of all of them (A007-A008-A009). Walls (WFSEC) and
-    # dungeon tiles (SWMFS) have letters only. Elrik's Hobbies' packs of bases have the size, the theme,
-    # the piece and how many there are (RE50mm-FS-A-1).
+    # American maker of resin bases, scenery, washes, weathering pigments and paints. Its shop closed in August 2021,
+    # and Elrik's Hobbies has owned the range since 2023.
+    # A base has letters for the edge, the theme and the shape, then the size and the piece (`BTW2501`), a set of
+    # paints the numbers of all (`A007-A008-A009`). Walls (`WFSEC`) and dungeon tiles (`SWMFS`) have letters only.
+    # Elrik's Hobbies' packs of bases have the size, the theme, the piece and how many there are (`RE50mm-FS-A-1`).
     codePattern: '[A-Z]{2,5}\d{2,5}|A\d{2,3}(?:-A\d{2,3})*|W\d{3}|AYB[A-Z]{2,3}(?:\d{2})?|BRMWB|W(?:FS|RT|SY|US)[A-Z]{1,2}|SW[A-Z][A-Z0-9]{1,2}|TSRAN8|TS\d{4}A|(?:RE?|OV-)\d+(?:\.\d+)?(?:x\d+)?mm(?:-[A-Z]+){1,3}-\d+'
     vendorNames: [Secret Weapon Miniatures, Secret Weapon]
 
@@ -1133,8 +899,8 @@ manufacturers:
 
   - slug: warcolours
     name: Warcolours
-    # Maker of paints in Cyprus. Its shop's "Product Code" is letters for the range and what is in it (WMLTS15). The ones with
-    # "_" or "+" in them are left out: an id cannot have these signs.
+    # Maker of paints in Cyprus. Its shop's "Product Code" is letters for the range and what is in it (WMLTS15). The
+    # ones with "_" or "+" in them are left out: an id cannot have these signs.
     codePattern: '(?=[0-9]*[A-Z])[A-Z0-9]+(?:-[A-Z0-9]+)*'
     vendorNames: [Warcolours, warcolours]
 
@@ -1174,7 +940,7 @@ manufacturers:
 
   - slug: ammo-mig
     name: AMMO by Mig Jimenez
-    # Spanish maker of paints and weathering products for scale models. It prints A.MIG-7100; the paint catalog writes AMIG7100.
+    # Spanish maker of paints and weathering products for scale models. It prints A.MIG-7100, we write AMIG7100.
     codePattern: 'AMIG\d{4}|(?:ATOM|IONIC)-\d{4,5}|[FR]-\d{3,4}|TTH\d{3}'
     vendorNames: [AMMO by Mig Jimenez, AMMO by Mig, Ammo Mig]
 
@@ -1196,7 +962,7 @@ manufacturers:
 
   - slug: modern-masters
     name: Modern Masters
-    # American maker of metallic paints for furniture, walls and decoration, and of paints that rust and grow a patina.
+    # American maker of metallic paints for furniture and walls, and of paints that rust and grow a patina.
     vendorNames: [Modern Masters]
 
   - slug: krylon
@@ -1226,7 +992,8 @@ manufacturers:
 
   - slug: ranger-ink
     name: Ranger Ink
-    # American maker of paints, inks and pastes for paper craft, with the ranges of Tim Holtz, Dylusions, Dina Wakley and Simon Hurley.
+    # American maker of paints, inks and pastes for paper craft, with the ranges of Tim Holtz, Dylusions, Dina Wakley
+    # and Simon Hurley.
     vendorNames: [Ranger, Ranger Ink]
 
   - slug: tsukineko
@@ -1246,12 +1013,13 @@ manufacturers:
 
   - slug: american-crafts
     name: American Crafts
-    # American maker of supplies for paper craft: the pouring paints Color Pour, and paints of Vicki Boutin and Heidi Swapp.
+    # American maker of paper craft supplies: the pouring paints Color Pour, paints of Vicki Boutin and Heidi Swapp.
     vendorNames: [American Crafts]
   - slug: plaid
     name: Plaid Enterprises
-    # American maker of craft paints: FolkArt, Apple Barrel, Delta Ceramcoat (since it bought Delta), Gallery Glass and others, and
-    # of Mod Podge. Its paints for Walmart (Waverly Inspirations), Michaels and Dollar Tree have the names of those shops.
+    # American maker of craft paints: FolkArt, Apple Barrel, Delta Ceramcoat (since it bought Delta), Gallery Glass
+    # and others, and of Mod Podge. Its paints for Walmart (Waverly Inspirations), Michaels and Dollar Tree have the
+    # names of those shops.
     vendorNames: [Plaid Enterprises, Plaid, FolkArt, Apple Barrel, Delta Ceramcoat, Gallery Glass, Waverly Inspirations, Plaid FX, Kicks Studio]
   - slug: montana-cans
     name: Montana Cans
@@ -1280,7 +1048,8 @@ manufacturers:
 
   - slug: jacquard
     name: Jacquard
-    # Jacquard Products, a trade name of Rupert, Gibbon & Spider, Healdsburg, California. Paints and dyes for cloth, leather and craft.
+    # Jacquard Products, a trade name of Rupert, Gibbon & Spider, Healdsburg, California. Paints and dyes for cloth,
+    # leather and craft.
     vendorNames: [Jacquard, Jacquard Products]
 
   - slug: giardini
@@ -1308,13 +1077,13 @@ manufacturers:
     vendorNames: [Liquitex]
   - slug: jumpwind
     name: Jumpwind
-    # Chinese maker of lacquers for models (匠域). Neo Color has a number alone, every other range its letters before it.
+    # Chinese maker of lacquers for models (匠域). Neo Color has a number alone, every other range letters before it.
     codePattern: '(?:[A-Z]{2})?\d{2,3}P?'
     vendorNames: [Jumpwind, 匠域]
 
   - slug: hobby-mio
     name: Hobby Mio
-    # Chinese maker of paints and tools for models (喵匠). A lacquer has a number alone, a water-based one a W before it.
+    # Chinese maker of paints and tools for models (喵匠). A lacquer has a number alone, a water-based one a W first.
     codePattern: '(?:[A-Z]{1,3}-?)?\d{2,3}'
     vendorNames: [Hobby Mio, HobbyMio, 喵匠]
 

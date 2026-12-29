@@ -1,30 +1,14 @@
-# What people decided about which rows are one product, where the rows do not say it themselves.
-# Read by `warhub products`. A row is named by its key, `<source id>:<key>`, and a product by its id,
-# `<maker>/<code>`, or `<maker>/<name>` where it has no code. `joins` maps the key of a row to the id
-# of the product it belongs to; `supersessions` LINKS two products that both keep their own record;
-# the comment over each other part says what that one is. After editing, run `warhub products`, then
-# `warhub check`, which also says whether a published barcode is gone.
-# Which map a symptom calls for, and each one's evidence bar: docs/adjudication.md.
-#
-# Note: a JOIN names the id that the joined record HAS IN THE END. That is the first code among its
-# rows, the most believed source first (curated, manufacturer, retailer, archive, barcode-db), so a
-# few entries below point at the OTHER side's id, the one with the higher-priority evidence. An entry
-# whose row ends elsewhere is reported in data/review/conflicts.yaml as `unresolved-forced-join`.
-# `supersessions` has no such quirk: nothing merges, so both ids are exactly as written and the
-# direction is the real one (retired -> current).
-#
-# JOIN or SUPERSESSION?
-#   * `joins` -- the two sides are ONE product record: an archive/duplicate page, a listing with no
-#     code of its own, a second store page for the same SKU. Nothing is destroyed by merging them.
-#   * `supersessions` -- the two sides are one product across TWO product codes (a re-code, a
-#     repackaging, a new edition of the same box). Folding those destroys a real product code and
-#     usually a real barcode, and people own the old box for decades: both records are kept and
-#     linked instead. A declared pair is also KEPT APART where a shared barcode would merge it
-#     again (every GW pair below is bridged by a retailer still listing the
-#     retired code while carrying the current barcode).
-# Do NOT link a pair whose CONTENTS differ -- a material change (metal -> resin), a roster/content
-# change, an edition-content change, or a premium/limited-variant line make them DISTINCT products
-# with no lineage at all.
+# What people decided about which rows are one product, where the rows do not say it themselves. Read by
+# `warhub products`. After editing, run that and then `warhub check`. docs/adjudication.md says which part mends what,
+# and what must be true before you write an entry.
+# A row is named by its key, `<source id>:<key>`, and a product by its id, `<maker>/<code>`, or `<maker>/<name>` where
+# it has no code.
+# `joins` gives the key of a row and the id that its product has in the end. That is the first code among its rows,
+# the most believed source first (curated, manufacturer, retailer, archive, barcode-db). A row that ends elsewhere is
+# in data/review/conflicts.yaml as `unresolved-forced-join`.
+# Join what is one article: an archived page, a listing without a code, a second page. A new code, package or edition
+# of a product is linked under `supersessions` instead: both records stay, also where they share a barcode. Boxes with
+# different contents are neither joined nor linked.
 joins:
   # Pages of shops without the maker's number, for the box that has the same name in other words, the same price and
   # days, and a barcode that fits: Games Workshop's rise with time (2026-12-29).
@@ -128,11 +112,10 @@ joins:
   'ret-radaddel:yara-haddad-ap-marksman-rifle': corvus-belli/281417
   'ret-radaddel:zeta-unit-tag': corvus-belli/282008
   'ret-radaddel:zoe-pi-well-special-clockmakers-team-engineer-amp-remote': corvus-belli/280594
-  # CMON's own pages and the old catalog give no number. Game Nerdz's title, line and barcode say which box a
-  # page is for (2026-12-25). `1` is `I` and `#1`; a Card Update Pack of 2021 is the page's Faction Pack, by the
-  # barcode of two of them. The four Bolton boxes have a page as Neutral, whose numbers they carry, and one since
-  # 2024 as Bolton, with the same picture. Only a page for one edition is here: where Marvel United has a
-  # Kickstarter and a shop edition and Game Nerdz has the first alone, the page has no number.
+  # CMON's own pages and the old catalog give no number. Game Nerdz's title, line and barcode say which box a page is
+  # for (2026-12-25). A Card Update Pack of 2021 is the page's Faction Pack, by the barcode of two of them. The four
+  # Bolton boxes have a page as Neutral, whose numbers they carry, and one since 2024 as Bolton, with the same
+  # picture. Pages of Marvel United are left out where it has two editions and Game Nerdz only Kickstarter's.
   'mfr-cmon:chalice-dungeon': cmon/CMNBBE002
   'mfr-cmon:hunters-dream': cmon/CMNBBE003
   'mfr-cmon:forsaken-cainhurst-castle': cmon/CMNBBE004
@@ -258,8 +241,7 @@ joins:
   'mfr-cmon:cyberpunk-2077-gangs-of-night-city-families-and-outcasts-expansion': cmon/CMNCPG002
   'mfr-cmon:enter-the-spider-verse': cmon/CMNMUN003
   'mfr-cmon:blue-team': cmon/CMNMUN012
-  # The two markers that complete the Super Secret set, in the old shop and in the one that sells them now
-  # (2026-12-25).
+  # The old shop's page of the two markers that complete the Super Secret set (2026-12-25).
   'arc-secret-weapon:/index.php?products_id=751': secret-weapon-miniatures/objective-markers-super-secret-40mm-5-and-6
   # Other publishers' books in Perry's shop, which gives them no number of their own: the same titles at Warlord's
   # list prices, and Renedra's barn (2026-12-25).
@@ -293,10 +275,8 @@ joins:
   # GW has sold three sets of dice as ORKS DICE. This listing names none of them; its picture is GW's own
   # file 99220103009_OrksDice02.jpg, uploaded for the wave of August 2026 (2026-12-23).
   'ret-tistaminis:warhammer-40000-orks-dice-pre-order': games-workshop/99220103009
-  # Two brushes Goblin Gaming numbers after one release and scans as another (2026-12-23). GW made one
-  # glaze brush, 99199999079, and that is what the listing's barcode says; its article number is the
-  # Shade Brush Small that took the glaze brush's place at 63-30. The other has the name and article
-  # number of the Citadel Small Base Brush and the barcode of the brush that came after it.
+  # Goblin Gaming numbers this brush as the Shade Brush Small, which took the glaze brush's place at 63-30. GW made
+  # one glaze brush, 99199999079, and that is what the listing's barcode says (2026-12-23).
   'ret-goblingaming:synthetic-glaze-brush': games-workshop/99199999079
   # Radaddel tags Army Painter's replacement tips for its paint markers SM8006. The maker's shop sells
   # them as PS6084, and SM8006 nowhere (2026-12-23).
@@ -310,137 +290,46 @@ joins:
   'ret-radaddel:kerosine-leaks-and-stains-15': ak-interactive/AK2039
   'ret-radaddel:army-painter-wargamer-brush-vehicle-terrain': army-painter/BR7011
   'ret-radaddel:army-painter-wargamer-masterclass-brush': army-painter/BR7017
-  # --- THE TWO ARCHIVE CAPTURES (2026-08-27) ---------------------------------------------------
-  # wargameportal.com is an `archive` source, so its rows are point-in-time captures with no
-  # barcode. Both captures are recent (archiveTimestamp 2025-05-21 and 2025-10-06) and the site is
-  # still live and still selling both items, so its current pages are usable corroboration -- with
-  # the caveat that a shop can change what sits at a URL, which is why neither ruling rests on the
-  # page alone.
-  #
-  # ARCANE RUINS. The competing records are `99122799001` (current, barcode, filed by legacy under
-  # the-old-world/scenery, stocked by three retailers) and `99129999003` (discontinued, NO barcode,
-  # known only from one archived GW webstore page, and sitting in GW's `9999` placeholder range).
-  # The live page describes a Warhammer: The Old World terrain kit -- obelisk, arches, columns, 55
-  # components -- and the capture postdates The Old World's launch.
+  # The shop's page describes a terrain kit of The Old World with 55 components, which is 99122799001 (2026-08-27).
+  # The other Arcane Ruins, 99129999003, is discontinued and known only from one archived page of GW's webstore.
   'arc-wargameportal:/products/arcane-ruins': games-workshop/99122799001
-  # CHAOS WARRIORS, and here the shop's own shelf label is wrong while its components are right.
-  # The capture carries sku `83-06`, which is GW's SS Code, and only two of the four candidates
-  # have it: 99120201047 and 99120201131. That alone eliminates the two Warhammer: The Old World
-  # codes (SS Codes 08-07 and 08-21) -- even though the live page files the product under "The Old
-  # World / Warriors of Chaos". The page's own description settles which is right and contradicts
-  # its own label: "10 Chaos Warriors ... 97 plastic components ... 10x Citadel 32mm ROUND Bases".
-  # Round bases are Age of Sigmar; The Old World kit is ranked on squares. Between the two
-  # Slaves to Darkness codes, 99120201047 is discontinued and 99120201131 is current and already
-  # carries radaddel and gamenerdz listings, and the shop was actively listing this in 2025-10.
-  #
-  # A SHOP'S CATEGORY IS A SHELF, NOT A CLAIM ABOUT THE PRODUCT -- the same thing that put Army
-  # Painter tools under `warlord-games` two layers down.
+  # The archived page has GW's number 83-06, which only 99120201047 and 99120201131 have. The first is discontinued,
+  # and the shop still listed the box in 2025-10. It stands under The Old World there, but its text says 32mm round
+  # bases, which are Age of Sigmar's (2026-08-27).
   'arc-wargameportal:/products/chaos-warriors': games-workshop/99120201131
-  # --- `ambiguous-join` SETTLED FROM THE SHOP'S OWN BARCODE (8 rows, 2026-08-27) ---------------
-  # Each is a `ret-radaddel` listing with no product code and no barcode IN THE LEDGER, whose name
-  # matches two coded entities -- so neither is picked, and the row would found a product named
-  # after the German shop title. The nightly acquisition reads the listings' own pages a few at a
-  # time and had not come to these, but the shop already publishes the answer: radaddel.de is a
-  # Shopify store and `/products/<handle>.json` carries the variant barcode. Read 2026-08-27, one
-  # request per handle:
-  #
-  #   speedpaint-most-wanted-set-2-0        5713799806009
-  #   chaos-space-marines-raptors-1         5011921273355
-  #   legiones-astartes-mkiv-tactical-squad 5011921266753
-  #   ogor-mawtribes-butcher                5011921266906
-  #   ogor-mawtribes-ironguts               5011921266876
-  #   warriors-of-chaos-chaos-warriors      5011921266920
-  #   star-wars-legion-at-st-walker         841333134983
-  #   star-wars-legion-range-troopers       841333134754
-  #
-  # Every one of those is already a published product's confirmed primary here, so the join states
-  # only WHICH entity the listing belongs to -- no barcode is invented, and the value will arrive in
-  # the ledger on its own when the handle's page is read, at which point these become no-ops.
-  #
-  # SEVEN LAND ON A NAME CANDIDATE. THE EIGHTH REFUTES THE NAME, which is the reason not to settle
-  # this family by picking between the candidates: `ogor-mawtribes-butcher` scans as 5011921266906,
-  # which is `games-workshop/99120213044` -- GW's own catalogue calls that kit "Cleavers/Gutseers"
-  # and it is neither candidate. The shop names it for one of the two units it builds.
+  # Radaddel's listings without a number, whose names fit two products each. The barcodes on the shop's own pages
+  # decide: 5011921266906, 5011921266920, 841333134983 and 841333134754 (read 2026-08-27). The first is that of GW's
+  # "Cleavers/Gutseers" kit, which the shop names for one of the two units it builds.
   'ret-radaddel:ogor-mawtribes-butcher': games-workshop/99120213044
   'ret-radaddel:warriors-of-chaos-chaos-warriors': games-workshop/99122701018
   'ret-radaddel:/star-wars-legion-at-st-walker': atomic-mass-games/SWQ10
   'ret-radaddel:/star-wars-legion-range-troopers': atomic-mass-games/SWQ89
-  # WARLORD'S "-copy" PAGES ARE NOT DUPLICATES of the page they were copied from. Measured
-  # 2026-09-02: 4 of the store's 7 `-copy` pages carry a DIFFERENT sku from their base page and are
-  # the plain product -- the base page is the web-only "with special miniature" bundle.
-  # `germania-hail-caesar-supplement-copy` (WGH-006) and
-  # `hail-caesar-age-of-bronze-supplement-copy` (101010002) are therefore declared under `bundles`
-  # below, as the component of 109910007 and 109910010 respectively.
+  # Warlord's pages that end in `-copy` are not duplicates: 4 of 7 have another number and are the plain product, and
+  # the page they were copied from is the web offer with a special miniature (2026-09-02). Two of them, WGH-006 and
+  # 101010002, are therefore under `bundles` below.
   'mfr-warlord-store:hail-caesar-rulebook-spanish-language-richard-i-the-lionheart-special-figure': warlord-games/101010004SP
-  # --- `ambiguous-join` adjudications, 2026-08-26 ------------------------------------------------
-  # Each of these is a listing with no product code and no barcode whose name slug matches two or
-  # more coded entities under one manufacturer, so none is picked, and the row would found a
-  # product named after the shop's own title. The four below are the ones some OTHER field of the
-  # SAME listing decides. The eight that nothing decides are left as conflicts on purpose, with
-  # their reasons recorded under `ambiguous-join, DELIBERATELY LEFT` at the end of this file --
-  # guessing one would publish a price and a stock level against the wrong box.
-  #
-  # This store's own sku IS the product code, with a store suffix that is not taken off by itself
-  # (`-EN` and `-DING` are). `60220599003` is a real published GW code, and the listing's
-  # `hints.tags` independently carry the bare string "OLD". The competing candidate `60050599005`
-  # is the one the NAME matches -- a name is marketing text and a code is an identifier, and this
-  # store publishes exactly one Orlock Gang Tactics Cards page, so there is no second listing the
-  # code could belong to.
+  # The shop's own number is GW's 60220599003 with a suffix, and the listing is tagged "OLD". The name fits
+  # 60050599005, but the shop has only this one page of Orlock Gang Tactics Cards (2026-08-26).
   'ret-goblingaming:necromunda-orlock-gang-tactics-cards-old': games-workshop/60220599003
-  # RADADDEL'S SECOND LISTING OF A NAME, TWICE (2026-12-23). Neither row has a barcode or a tagged
-  # code, and each has a twin that has one.
-  #   * Yadu Troops: the other listing is tagged 280899-1271, so this one is the older 280864. Its
-  #     article number, 137595, was entered between those of 280863 and 280868.
-  #   * Intercessor Squad: the other listing (117349) is tagged 99120101309, the 2020 box. This one
-  #     (136820) came with the shop's new arrivals of 2026-12-16, and 99120101496 is the new box.
+  # Radaddel's second listing of this name, without a barcode or a number. The other (117349) is tagged 99120101309,
+  # the 2020 box. This one (136820) came with the new arrivals of 2026-12-16, and 99120101496 is the new box
+  # (2026-12-23).
   'ret-radaddel:space-marines-intercessor-squad-1': games-workshop/99120101496
-  # Article 129886 is live in this store's CURRENT generation and
-  # already resolves onto 99122701005, so article 136605 is a second, distinct article and the
-  # remaining candidate is 99122701019.
+  # Radaddel has two articles of this name. 129886 is 99122701005, so this one, 136605, is the other box (2026-08-26).
   'ret-radaddel:warriors-of-chaos-chaos-knights-1': games-workshop/99122701019
-  # Same shape: article 133518 is live in the current generation and already resolves onto
-  # 99120599109 (Palanite Enforcer Weapons & Upgrades), so article 132807 is the other one --
-  # 99120599079, the discontinued Necromunda: Enforcer Weapons & Upgrades.
-  # THREE PAGES ARCHIVED ON 2023-03-28 whose name two editions share. The other edition of each came
-  # out in 2025 or 2026, so the page is not about it.
+  # Three pages archived on 2023-03-28 whose name two editions share. The other edition of each came out in 2025 or
+  # 2026, so the page is not about it.
   'arc-tistaminis:/products/battletome-blades-of-khorne': games-workshop/60030201013
   'arc-tistaminis:/products/battletome-hedonites-of-slaanesh': games-workshop/60030201024
   'arc-tistaminis:/products/age-of-sigmar-hedonites-of-slaanesh-dice': games-workshop/99220201029
-  # GLOOMSPITE GITZ'S THREE BATTLETOMES. The shop's own number for this listing was `89-63-2025`, its
-  # picture is GW's of 60030209015, and it lists the edition before that as `PREVIOUS VERSION`.
+  # Gloomspite Gitz has three battletomes. The shop's own number for this listing was `89-63-2025`, its picture is
+  # GW's of 60030209015, and it lists the edition before that as `PREVIOUS VERSION`.
   'arc-tistaminis:/products/battletome-gloomspite-gitz-pre-order': games-workshop/60030209015
   'ret-tistaminis:battletome-gloomspite-gitz-pre-order': games-workshop/60030209015
-  # Boxes of Splash Paints to which its shop gives no number, or the name in its place (2026-12-27).
-# `{key of a row: correct manufacturer slug}`, for a row whose source has the wrong maker. Done
-# before all else: the row is grouped, named and published as that maker's. The bar for an entry is
-# that the item's own manufacturer, or its GS1 company prefix, says otherwise, and the entry says
-# which.
-#
-# THIRTEEN OF THE ENTRIES ARE ONE DEFECT, MEASURED 2026-08-26 (AK Interactive and Army Painter
-# below). A wargame store's catalogue filed somebody else's hobby accessory under the store's own
-# brand, and the catalog believed it. Every one of them raised BOTH a `cross-manufacturer-ean` and
-# an `ean-shared` conflict, because the real manufacturer's own entity for the same item already
-# existed and already held the same barcode.
-#
-# THE EVIDENCE IS THE GS1 COMPANY PREFIX PLUS THE ITEM'S OWN MANUFACTURER, and both are in this
-# repo. Over the published catalog, primary barcodes only: prefix 5713799 holds 657 products, 649
-# army-painter and 8 warlord-games; prefix 8435568 holds 907, 902 ak-interactive and 5
-# warlord-games. The minorities are exactly those thirteen. Warlord's own ranges (5060917, 584
-# products) are 100% clean in the other direction, so this is not Warlord sharing a prefix.
-# And Warlord's OWN STORE sells these same items and attributes every one of them to Army Painter
-# or AK Interactive in its Shopify `vendor` field (`mfr-warlord-store:sculpting-tools`,
-# `:miniature-model-magnets`, `:warpaints-fanatic-world-war-ii-*-paint-set`, ...).
-#
-# WHERE THE WRONG ANSWER CAME FROM. Eleven are `legacy-catalog`, the import of the old catalog,
-# whose manufacturer IS the path the record was filed under: a record under
-# `warlord-games/bolt-action/general/` is attributed to Warlord by construction, with nothing
-# anywhere in the row claiming Warlord made it. Three are `ret-tistaminis`, whose Shopify `vendor`
-# on the Army Painter WWII paint sets literally reads "Warlord Games"; this was predicted three
-# weeks before it happened, in `data/catalog/sources/mfr-armypainter.yaml`, naming these exact
-# three barcodes and these exact three ids.
-#
-# NOT USED AS EVIDENCE: any of these records' own url slugs or image filenames.
 
+# The key of a row whose source has the wrong maker, and the right maker. This is done before all else: the row is
+# grouped, named and published as that maker's. The item's own manufacturer, or the first digits of its barcode, must
+# say so, and the entry says which.
 reassignManufacturer:
   # `Spectre – Out of Time`, a supplement for Spectre: Operations that Perry's shop sells.
   'mfr-perry:183886': spectre-miniatures
@@ -497,19 +386,17 @@ reassignManufacturer:
   'legacy-catalog:warlord-games/bolt-action/general/us-army-winter-paint-bundle': warlord-games
   'mfr-warlord-store:blitzkrieg-german-paint-bundle': warlord-games
   'legacy-catalog:warlord-games/bolt-action/german/blitzkrieg-german-paint-bundle': warlord-games
-  # AK Interactive 3rd-gen varnishes and playmarkers. GS1 8435568.
+  # AK Interactive's varnishes and playmarkers, which Warlord resells and the old import files under Warlord. Their
+  # barcodes begin with AK's 8435568, and Warlord's own store names AK as the vendor (2026-08-26).
   'legacy-catalog:warlord-games/bolt-action/general/matt-varnish-100-ml': ak-interactive
   'legacy-catalog:warlord-games/bolt-action/general/satin-varnish-100-ml': ak-interactive
   'legacy-catalog:warlord-games/bolt-action/general/gloss-varnish-100-ml-3gen': ak-interactive
   'legacy-catalog:warlord-games/bolt-action/general/ultra-matte-varnish-100-ml': ak-interactive
   'legacy-catalog:warlord-games/bolt-action/general/animal-green-playmarker': ak-interactive
-  # Army Painter tools and brushes. GS1 5713799.
+  # The Army Painter's tools and brushes, in the same way: its barcodes begin with 5713799 (2026-08-26).
   'legacy-catalog:warlord-games/bolt-action/general/sculpting-tools': army-painter
   'legacy-catalog:warlord-games/bolt-action/general/miniature-model-magnets': army-painter
   'legacy-catalog:warlord-games/bolt-action/general/small-drybrush': army-painter
-  # The same legacy path, same GS1 prefix, but no army-painter twin exists yet so these two raise
-  # no conflict today. They are the identical defect and are corrected with their siblings rather
-  # than left to surface as a conflict the next time an Army Painter harvest reaches them.
   'legacy-catalog:warlord-games/bolt-action/general/large-drybrush': army-painter
   'legacy-catalog:warlord-games/bolt-action/general/kolinsky-masterclass-brush': army-painter
   # Army Painter Warpaints Fanatic WWII sets, sold through Warlord and vendored "Warlord Games".
@@ -517,20 +404,9 @@ reassignManufacturer:
   'ret-tistaminis:ww2-american-paint-set': army-painter
   'ret-tistaminis:ww2-german-paint-set': army-painter
   'ret-tistaminis:ww2-british-paint-set': army-painter
-  # --- MICRO ART STUDIO'S NORMANDY TERRAIN, AS A RETAILER SEES IT (18 rows, 2026-09-01) --------
-  # `ret-tistaminis` tags these `Warlord-WEB` (one is `Warlord Games`), which is that store's own
-  # brand-format convention and means it bought them from Warlord. Warlord resells them; Micro Art
-  # Studio of Gdynia makes them, and three independent things say so: Warlord's OWN store names
-  # the vendor `Micro Art Studio` on the same pages, the article numbers are Micro Art's `H00xxx`
-  # range, and the barcodes are `59076525xxxxx` -- GS1 prefix 590, Poland. That is the bar this
-  # list sets, met three ways.
-  #
-  # WHY A HAND LIST AND NOT A RULE. `manufacturerIsShelf` in sources/legacy-catalog.yaml fixes this
-  # shape automatically where the two sources name the SAME URL, which is how the 781 Army Painter
-  # and AK Interactive rows on Warlord's own store were corrected. A third-party retailer has its
-  # own URLs, so nothing links its row to the page that knows the vendor. Measured over the whole
-  # catalog after the Warlord vendor mapping: these 18 are the ONLY products left carrying one
-  # product code under two manufacturers, so the list is complete and stays short.
+  # Micro Art Studio's Normandy terrain, which Tistaminis buys from Warlord and tags as Warlord's. Warlord's own store
+  # names Micro Art Studio as the vendor, the numbers are of its H00xxx range, and the barcodes begin with 590, Poland
+  # (2026-09-01).
   'ret-tistaminis:bolt-action-pre-painted-wwii-normandy-coach-house-with': micro-art-studio  # H00161 Coach House with Chicken Coop
   'ret-tistaminis:bolt-action-pre-painted-wwii-normandy-cowshed': micro-art-studio  # H00159 Cowshed
   'ret-tistaminis:bolt-action-pre-painted-wwii-normandy-farmhouse': micro-art-studio  # H00157 Farmhouse
@@ -549,11 +425,9 @@ reassignManufacturer:
   'ret-tistaminis:warlord-games-mdf-terrain-ww2-normandy-townhouse-3-prepainted': micro-art-studio  # H00127 Townhouse 3
   'ret-tistaminis:warlord-games-mdf-terrain-ww2-normandy-wall-with-gate-high-prepainted': micro-art-studio  # H00134 Wall with Gate (high)
   'ret-tistaminis:warlord-games-mdf-terrain-ww2-normandy-wall-with-gate-low-prepainted': micro-art-studio  # H00133 Wall with Gate (low)
-
-  # --- PLAST CRAFT'S MALIFAUX TERRAIN, AS A RETAILER SEES IT (2 rows, 2026-12-21) ---------------
-  # Same shape again: gamenerdz files both under Wyrd Games, whose store resells them. Wyrd's own
-  # store names the vendor `Plastcraft` on the same two products, with the same barcodes, and
-  # those are Plast Craft's: its number for each is inside it (8435423185 | 18 | 8).
+  # Plast Craft's Malifaux terrain, which Game Nerdz files under Wyrd Games, whose store resells it. That store names
+  # the vendor `Plastcraft`, with the same barcodes, and those hold Plast Craft's number: 8435423185 18 8
+  # (2026-12-21).
   'ret-gamenerdz:/malifaux-downtown-building-color-edition': plast-craft-games  # PCGMF018 Downtown Building
   'ret-gamenerdz:/malifaux-the-tower-colored': plast-craft-games  # PCGMF019 The Tower
 
@@ -584,8 +458,9 @@ rejectEans:
   # Radaddel gives Perry's Desert Rats 9780201379624. 978 is the range of book numbers, and the box is 38 plastic
   # soldiers: the shop has some book's number there (2026-12-25).
   'ret-radaddel:desert-rats-1940-1943': ['9780201379624']
-  # Gaahleri's shop gives two of its Kaleido sets one barcode. Its older sets run 12 Primary (6975834948672), 24 Primary
-  # (...689), 24 Auto (...702) and 12 Metal (...719), so the number is the 24 Primary's, not the 24 Mecha's (2026-12-27).
+  # Gaahleri's shop gives two of its Kaleido sets one barcode. Its older sets run 12 Primary (6975834948672), 24
+  # Primary (...689), 24 Auto (...702) and 12 Metal (...719), so the number is the 24 Primary's, not the 24 Mecha's
+  # (2026-12-27).
   'mfr-gaahleri:24-mecha-colors-set': ['6975834948689']
   # TTCombat's own shop gives two brushes one barcode. Its Kolinsky brushes run 2 (5061024728122),
   # 1 (...139), 0 (...146), 2/0 (...153), 3/0 (...160), so the number is brush 0's, not brush 3's (2026-12-24).
@@ -594,534 +469,252 @@ rejectEans:
   # number goblingaming gives T04002, 8429551930482, is between the steel rule's (T15003) and the
   # pick-up tool's: it is the mould line remover's, T15004, which the shop lists with it too.
   'ret-goblingaming:flexisander-dual-grit-90x19x12mm': ['8429551930482']
-  # --- FIVE LISTINGS WITH ANOTHER PRODUCT'S BARCODE (2026-12-23) -------------------------------
-  # The plastic DM-40 Molot (452010803, listed 2026-12-18) was made from the page of the resin one
-  # (452410807, May 2026) and kept its barcode. 5060917998284 sits among Warlord's numbers for the
-  # summer of 2026, so it is the resin kit's.
+  # The plastic DM-40 Molot (452010803, listed 2026-12-18) was made from the page of the resin one (452410807, May
+  # 2026) and kept its barcode, which sits among Warlord's numbers for the summer of 2026 (2026-12-23).
   'mfr-warlord-store:konflikt-47-soviet-bloc-dm-40-molot-medium-walker': ['5060917998284']
-  # The 2026 Old Umbrey battlegroup box is SFIK-KDR386. gamenerdz sells it as "(Revised)" with
-  # 5061060704463, in sequence with its neighbours (384 ...4432, 387 ...4449, 388 ...4487, 389
-  # ...4494). warmachine.gg still shows the 2024 box's number, which is SFIK-KDR210's.
+  # The 2026 Old Umbrey battlegroup box is SFIK-KDR386. Game Nerdz sells it as "(Revised)" with 5061060704463, among
+  # its neighbours' (384 ...4432, 387 ...4449, 388 ...4487). warmachine.gg still shows the number of the 2024 box,
+  # SFIK-KDR210 (2026-12-23).
   'mfr-warmachine:warmachine-khador-old-umbrey-battlegroup-box': ['5060453699959']
-  # Wyrd's Crooligans reprint (WYR2049) carries Miss Tique's number. The Crooligans box is
-  # 813856013274, in one run with WYR2050 to WYR2052.
+  # Wyrd's Crooligans reprint (WYR2049) carries Miss Tique's number. The Crooligans box is 813856013274, in one run
+  # with WYR2050 to WYR2052 (2026-12-23).
   'mfr-wyrd-store:malifaux-classics-crooligans-3-pack': ['812152034051']
-  # Miss Feasance (WYR21331LE, delisted) carries the number before WYR21512's ...531, which is
-  # WYR21513's, Salty Seadevil.
+  # Miss Feasance (WYR21331LE, delisted) carries the number before WYR21512's ...531, which is that of WYR21513, Salty
+  # Seadevil (2026-12-23).
   'mfr-wyrd-store:miss-feasance': ['812152031524']
-  # The listing's own handle says it: `copy-of-limited-edition-draugr`. The number dates from 2015,
-  # when Miss Anne Thrope was a GenCon exclusive, and WYR21520 is Miss Anne Thrope.
+  # The page is a copy, as its address says. The number dates from 2015, when Miss Anne Thrope was a GenCon exclusive,
+  # and WYR21520 is Miss Anne Thrope (2026-12-23).
   'mfr-wyrd-store:copy-of-limited-edition-draugr': ['813856015957']
-  # THE MATT VARNISH WITH THE SATIN VARNISH'S BARCODE (2026-12-17). When Warlord's store moved its
-  # Army Painter sprays to the maker's barcodes, it put 5713799302716 on Anti-shine Matt Varnish
-  # (CP3003). That is CP3027's, Aegis Suit Satin Varnish: mfr-armypainter and three retailers have it
-  # there, and the same four have 5713799300316 on CP3003. Army Painter's number carries the code,
-  # 57137993 | 003 | 16 for CP3003 and 57137993 | 027 | 16 for CP3027. Believed, it joined the two
-  # varnishes into one record and CP3003 stopped existing.
+  # Warlord's store puts this barcode on Anti-shine Matt Varnish (CP3003). Army Painter's barcodes hold the code,
+  # 57137993 027 16, so it is that of CP3027, Aegis Suit Satin Varnish. The maker and three retailers have it there,
+  # and 5713799300316 on CP3003 (2026-12-17).
   'mfr-warlord-store:anti-shine-matt-varnish-spray': ['5713799302716']
-  # CIRCUS STAGE WITH CIRCUS ENTRANCE'S BARCODE (2026-12-21). Wyrd's store has 8435423185126 on
-  # both. Plast Craft's number carries the code, 8435423185 | 12 | 6, so it is PCGMF012's, Circus
-  # Entrance; PCGMF011, Circus Stage, would be 8435423185119, which no source states. The store's
-  # other eleven EAN-13s for the range all agree with their own code.
+  # Wyrd's store has this barcode on Circus Stage (PCGMF011) and Circus Entrance (PCGMF012). Plast Craft's barcodes
+  # hold its code, 8435423185 12 6, so it is the Entrance's. The Stage's would be 8435423185119, which no source
+  # states (2026-12-21).
   'mfr-wyrd-store:circus-stage': ['8435423185126']
-  # TWO PRODUCTS WITH A NEIGHBOUR'S BARCODE (2026-12-23), found when their shops' spellings of the
-  # code began to be read. Warlord's store gives AK's Deep Green (AK11142) 8435568303799, which Goblin
-  # Gaming and Radaddel both have on Dark Green (AK11146); both have ...3751 on Deep Green, four
-  # numbers lower like the code. tistaminis gives two Reaper figures 762486071355, whose middle is
-  # 07135, Daehana Drithirien's code; Ryelle Rainheather is 07124.
+  # Warlord's store gives AK's Deep Green (AK11142) the barcode that Goblin Gaming and Radaddel have on Dark Green
+  # (AK11146). Both have ...3751 on Deep Green, four lower like the code (2026-12-23).
   'mfr-warlord-store:deep-green-17ml': ['8435568303799']
   'legacy-catalog:warlord-games/bolt-action/general/deep-green-17ml': ['8435568303799']
+  # Tistaminis gives two Reaper figures this barcode. Its middle, 07135, is Daehana Drithirien's code, and Ryelle
+  # Rainheather is 07124 (2026-12-23).
   'ret-tistaminis:reaper-miniatures-ryelle-rainheather-elf-bard-alternate-sculpt': ['762486071355']
-  #
-  # --- WHAT THE `multi-code-entity` REPORT FOUND (2026-09-02) ---------------------------------
-  # A record that holds two of the maker's own codes is reported in data/review/conflicts.yaml.
-  # There were 56, every one read against the ledger and the web the same day. Thirty are one cause
-  # -- Warlord's web bundle sharing the book's ISBN -- and are declared under `bundles`; seven are
-  # one product under two codes and are declared under `codeAliases`. The rest are these, each
-  # meeting this list's bar: the maker's own assignment, the ISBN registry, or the arithmetic of a
-  # barcode block the maker allocates in sequence.
-  #
-  # A DIGITAL EDITION CARRYING THE PRINT ISBN. The registry names the print edition (Osprey's
-  # 9781472836670 is the printed Korea supplement; the Korea ebook is 9781472836656), Warlord's
-  # own D-Day rows put the US Sector e-edition's number on the British & Canadian one (the B&C
-  # listing's text even says "focuses on the conflicts of the US Sector" -- a cloned page), the
-  # Festung Europa PDF and Mantic's Clash of Kings PDF quote their print books.
+  # The ISBN registry has this as the printed Korea supplement. The ebook is 9781472836656 (2026-09-02).
   'legacy-catalog:warlord-games/bolt-action/british/digital-bolt-action-korea-supplement-ebook': ['9781472836670']
+  # The British & Canadian D-Day files have the ISBNs of the US Sector's, from a copied page (2026-09-02).
   'mfr-warlord-store:digital-d-day-british-canadian-sector-campaign-book-pdf': ['9781472839060']
   'mfr-warlord-store:digital-d-day-british-canadian-sector-campaign-book-e-book': ['9781472839077']
+  # The Festung Europa PDF and Mantic's Clash of Kings PDF have the ISBNs of their print books (2026-09-02).
   'mfr-warlord-store:digital-konflikt-47-festung-europa-pdf': ['9781915319272']
   'mfr-manticgames:489096': ['9781911516552']
-  #
-  # ONE BARCODE ON TWO DISTINCT PRODUCTS IN ONE STORE'S OWN LISTINGS, decided by the block: the
-  # Hungarian tanks descend by code (405107405 -> ...993425, 405107404 -> ...993432, so ...993449
-  # is 405107403's, the Toldi); the D10 block is contiguous (31 Blue ...9651, 32 Red ...9668, 33
-  # White ...9675), so Purple and Brown copied Red's; Mantic's Worms Standard edition is
-  # ...983327 at Asmodee UK and the Collector's box is ...983334; Frostgrave Demons is
-  # 9781472897565 (meeplemart, and the frozen import) while Warlord's page copied Wizards';
-  # tistaminis gives both Norman command packs ...5902 and the block (103013314 -> ...5889) puts
-  # it on 316; Warlord's Desert Fox bundle is a `-copy` of the Desert Rats page and kept its
-  # barcode; two starter-army EXPANSION bundles carry the Continental Army starter's barcode and
-  # one the Peninsular starter's; the 3-figure Macedonian pack carries the 8-figure box's; and
-  # Mantic's metal Gladewalker Druid (MGVAF201, listing 20609) carries the barcode of the 2026
-  # resin one (MGKWN206), which sits in the 4E block (...988155 Chieftain, ...988162 Centaur).
+  # The Hungarian tanks count down: 405107405 has ...993425 and 405107404 ...993432, so ...993449 is that of
+  # 405107403, the Toldi (2026-09-02).
   'mfr-warlord-store:41m-turan-ii-medium-tank': ['5060917993449']
+  # Warlord's D10 run 31 Blue ...9651, 32 Red ...9668, 33 White ...9675. Purple and Brown have Red's (2026-09-02).
   'mfr-warlord-store:purple-dice-d10': ['5060200849668']
   'mfr-warlord-store:brown-dice-d10': ['5060200849668']
+  # Mantic's Worms Standard edition has this barcode at Asmodee UK, the Collector's box ...983334 (2026-09-02).
   'mfr-manticgames:487743': ['5060924983327']
+  # Frostgrave Demons is 9781472897565 at Meeplemart and in the old import. Warlord's page has Wizards' (2026-09-02).
   'mfr-warlord-store:frostgrave-demons': ['9781472897428']
+  # Tistaminis gives both Norman command packs this barcode. 103013314 has ...5889, so it is 103013316's (2026-09-02).
   'ret-tistaminis:hail-caesar-norman-unarmoured-cavalry-command': ['5060572505902']
+  # Warlord's Desert Fox bundle was copied from the page of the Desert Rats and kept its barcode (2026-09-02).
   'mfr-warlord-store:bolt-action-starter-set-gentlemans-war-desert-rats-bundle-copy': ['5060917995283']
+  # Two expansion bundles have the barcode of the Continental Army starter, the third that of the Peninsular starter
+  # (2026-09-02).
   'mfr-warlord-store:blitzkrieg-german-starter-army-expansion-set': ['5060393702467']
   'mfr-warlord-store:napleonic-french-starter-army-expansion-set': ['5060393702467']
   'legacy-catalog:warlord-games/bolt-action/british/napleonic-british-starter-army-expansion-set': ['5060393708469']
+  # The pack of 3 Macedonians has the barcode of the box of 8 (2026-09-02).
   'legacy-catalog:warlord-games/hail-caesar/general/macedonian-companion-cavalry': ['5060393701903']
+  # Mantic's metal Gladewalker Druid (MGVAF201) has the barcode of the resin one of 2026 (MGKWN206), which is in one
+  # run with ...988155 Chieftain and ...988162 Centaur (2026-09-02).
   'mfr-manticgames:20609': ['5060924988148']
-  #
-  # A RESELLER'S ROW CARRYING ANOTHER PRODUCT'S BARCODE: goblingaming's Vital Intelligence card
-  # packs carry the tank forces' barcodes (Warlord, the import, tistaminis and goblingaming's own
-  # tank-force rows agree on those); tistaminis' Forge Father Reinforcement Pack (a Kickstarter
-  # code, KSEWF101, in its own block ...987226/...987233) carries the Hrungnir's; goblingaming
-  # re-listed the Ogor Mawtribes dice under the 2026 code 99220213005 keeping the 2019 barcode
-  # that GW's trade sheet assigns to 99220213003 (The Outpost gives 005 = 5011921274062 -- a
-  # `supersessions` entry follows once the trade sheet carries it).
+  # Goblin Gaming's Vital Intelligence cards have the barcodes of the tank forces, by Warlord, the old import,
+  # Tistaminis and the shop's own rows of those (2026-09-02).
   'ret-goblingaming:achtung-panzer-vital-intelligence-soviet-cards': ['5060917992947']
   'ret-goblingaming:achtung-panzer-vital-intelligence-us-cards': ['5060917992954']
+  # Tistaminis' Forge Father Reinforcement Pack is KSEWF101, in a run of its own (...987226, ...987233), and has the
+  # Hrungnir's barcode (2026-09-02).
   'ret-tistaminis:epic-warpath-forge-father-reinforcement-pack': ['5060924986021']
+  # Goblin Gaming lists the Ogor Mawtribes dice of 2026, 99220213005, with the barcode of 2019, which GW's trade sheet
+  # has on 99220213003. The Outpost and GW's register have 5011921274062 for the new ones (2026-09-02).
   'ret-goblingaming:age-of-sigmar-ogor-mawtribes-dice': ['5011921165988']
-  #
-  # RADADDEL QUOTES THE WEB BUNDLE'S OWN BARCODE ON ITS LISTING OF THE PLAIN PRODUCT. Its article
-  # tag names the plain code (WG-BP005, 481010002, 402610008 -- `codeFromHint`), its title is the
-  # plain title, and a web-only bundle is not something a reseller stocks; the barcode is the one
-  # Warlord's page for the bundle shows (Zulu! 5060200845752, Iron Coffins 5060917994958, the
-  # Desert Rats bundle 5060917995283), which the store assigned to the bundle beside the book's
-  # ISBN. The tag places the listing; the bundle's barcode on it is disbelieved, and stays the
-  # bundle's.
+  # Radaddel sells the plain products, by its titles and tags (WG-BP005, 481010002, 402610008), and a reseller does
+  # not stock a web offer. The barcodes are those that Warlord's store gives to its web offers of Zulu!, Iron Coffins
+  # and the Desert Rats (2026-09-02).
   'ret-radaddel:/zulu': ['5060200845752']
   'ret-radaddel:/iron-coffins-achtung-panzer-supplement-englisch': ['5060917994958']
   'ret-radaddel:/a-gentleman-s-war-englisch': ['5060917995283']
   'ret-radaddel:a-gentlemans-war-englisch': ['5060917995283']
-
-  # --- TWO KONFLIKT '47 DICE BAGS A RE-CODE LEFT BEHIND (2026-09-01) --------------------------
-  # `ret-tistaminis` lists these under Warlord's OLD codes `458900601` and `458901201` while
-  # carrying the barcodes `5060917996464` and `5060917996488` -- and Warlord's own store, freshly
-  # harvested, now gives those two barcodes to `452600603` and `452601203`. The store also gives
-  # `458900601` and `458901201` barcodes of their own (`...996518`, `...996532`), so both sides
-  # are attested and neither record is lost; what was wrong was one row holding both.
-  #
-  # THE MAKER'S OWN ROW IS THE EVIDENCE, which is the bar this list sets, and the repo's standing
-  # rule decides the direction: a shop's catalogue number goes stale across a re-code while the
-  # barcode identifies the box, so the retailer's row is placed by ITS barcode and the stale
-  # value is the one disbelieved.
+  # Tistaminis lists these under Warlord's old codes 458900601 and 458901201, with the barcodes that Warlord's store
+  # gives to the new ones, 452600603 and 452601203. The store has ...996518 and ...996532 on the old ones
+  # (2026-09-01).
   'ret-tistaminis:konflikt-47-british-commonwealth-dice-bag': ['5060917996464']
   'ret-tistaminis:konflikt-47-empire-of-japan-dice-bag': ['5060917996488']
-
-  # --- FIVE VALUES THE WEB DISPROVED (2026-08-27) ----------------------------------------------
-  # Each is DECLARED in data/catalog/withdrawn-eans.yaml, which carries the evidence per row and is
-  # what lets the barcode guard accept the removal instead of calling it a loss. Four are
-  # reseller-minted Walmart GTINs `legacy-catalog` hung on Atomic Mass products -- three of them
-  # provably the barcode of a DIFFERENT, older product (CP02, SWL51, SWL53) -- against primaries
-  # that Asmodee UK, Atomic Mass's own trade arm, confirms. The fifth is the thirteenth row of the
-  # Normandy MDF terrain block whose other twelve are corrected above.
+  # The old import has a reseller's barcodes on four products of Atomic Mass. Three are those of older products (CP02,
+  # SWL51, SWL53), and Asmodee UK confirms another one for each of the four. The evidence is in
+  # data/catalog/withdrawn-eans.yaml, which tells `warhub check` that they are gone (2026-08-27).
   'legacy-catalog:atomic-mass-games/marvel-crisis-protocol/general/dice-pack': ['0763473697909']
   'legacy-catalog:atomic-mass-games/star-wars-legion/general/upgrade-card-pack': ['0764538221565']
   'legacy-catalog:atomic-mass-games/star-wars-legion/general/rebel-troopers': ['0764563147281']
   'legacy-catalog:atomic-mass-games/star-wars-legion/general/din-djarin-and-grogu': ['0925453755058']
+  # The low wall H00133 has a barcode from the run of Warlord's basing tubs, like the other Normandy terrain below. No
+  # other product has it, so withdrawn-eans.yaml names it too (2026-08-27).
   'legacy-catalog:warlord-games/bolt-action/general/pre-painted-ww2-normandy-walls-with-gate-low': ['5060917992084']
-  # THE SIXTH, AND THE ONLY ONE WHERE OWNERSHIP IS GENUINELY UNKNOWN. Mantic asserts 5060924988162
-  # for BOTH MGVAF202 (Vanguard Centaur Chief) and MGKWN208 (Kings of War Centaur Chief) -- the
-  # same shape as Warlord's Rift Dice, but with no third source to outvote it: Mantic publishes no
-  # barcodes on its own site (checked 2026-08-27, `sku` and no GTIN in its JSON-LD) and a web
-  # search surfaced no listing carrying this value. It may even be correct -- one sculpt sold under
-  # two range codes can legitimately share a barcode, as Warlord's Armies of the United States ISBN
-  # does. What is NOT tenable is the two products being one record. `ret-gamenerdz` gives MGVAF202
-  # its own 5060469664040, so rejecting the duplicate from THAT side splits them while leaving each
-  # code a barcode some source attests and losing nothing. Which of the two Mantic meant is still
-  # open; a harvest that ever publishes a barcode will settle it.
+  # Mantic gives this barcode to MGVAF202 (Vanguard Centaur Chief) and MGKWN208 (Kings of War Centaur Chief), and
+  # nothing says which it means. Game Nerdz gives MGVAF202 its own 5060469664040, so rejecting it here leaves each of
+  # the two with a barcode. Mantic's site shows none (checked 2026-08-27).
   'mfr-manticgames:20610': ['5060924988162']
-  # --- THE LAST FUSIONS THE WIDER CODE COVERAGE MADE VISIBLE (5 rows, 2026-08-27) --------------
-  # Once Vallejo, Corvus Belli and Atomic Mass had real codes, the catalog-wide test for a fused
-  # record became answerable: an entity holding two UNRELATED codes AND two barcodes. There are 16,
-  # and these five are the ones where a source's barcode contradicts the code its own name backs.
-  # Three are the manufacturer's own store getting it wrong and being outvoted by everyone else,
-  # which is the same shape as the Rift Dice.
-  #
-  # ONE OF THE FIVE IS GONE (2026-09-02): `'mfr-manticgames:474732': ['5060924987080']`, the Coral
-  # Giant. Its fusion partner was gamenerdz's `MANKWR407`, which the `codeRewrite` on Mantic's
-  # register now reads as the same code -- so there was never a second product, only a second
-  # generation: ...987080 sits in Mantic's 2026 4E block (...987073 Trident King, ...987097
-  # Halfling Ej Squadron) and ...983860 in the 2023 Trident block (...983853 R208, ...983877
-  # R408). Both are real, the maker's live value is primary by manufacturer authority, and the
-  # older one stays in `additionalEans`.
+  # The name of each of these four rows fits its code, and the barcode is another product's. Two are from makers' own
+  # stores, which all other sources contradict (2026-08-27).
   'legacy-catalog:warlord-games/bolt-action/british/humber-mk-ii-iv-armoured-car': ['5060917990653']
   'mfr-manticgames:499623': ['5060924985475']
   'mfr-warlord-store:blitzkrieg-early-war-german-army': ['5060200846780']
   'ret-tistaminis:is-2-heavy-tank-2025': ['5060393705819']
-  # --- WHAT THE WIDENED CODE PATTERNS EXPOSED (5 rows, 2026-08-27) -----------------------------
-  # Giving Vallejo, Corvus Belli and Atomic Mass real product codes turned name-slug collisions
-  # into ordinary code-anchored records, and left exactly eight entities holding two unrelated
-  # codes. Five are a wrong barcode; two are a wrong code (see reassignCodes); one is below.
-  #
-  # VALLEJO PROVES ITSELF. A Vallejo EAN is `8429551` + the 5-digit code + a check digit. Measured
-  # over every Vallejo observation carrying both: 1,050 of 1,056 obey it. Of the six that do not,
-  # two are books with real ISBNs, one is a malformed value that collides with nothing, and these
-  # three are a barcode that encodes a DIFFERENT Vallejo code -- which is what fused them.
+  # A Vallejo barcode is 8429551, the 5-digit code and a check digit, in 1,050 of 1,056 rows. These three hold the
+  # code of another product (2026-08-27).
   'ret-goblingaming:model-air-grey-violet': ['8429551712590']                     # encodes 71259, row is 71128
   'ret-goblingaming:vallejo-weathering-effects-40ml-black-splash-mud': ['8429551738088']   # encodes 73808, row is 73806
   'ret-goblingaming:vallejo-weathering-effects-40ml-light-brown-splash-mud': ['8429551738057'] # encodes 73805, row is 73804
-  # ARC TROOPERS was re-coded SWL70 -> SWQ133 and `legacy-catalog` carries the OLD barcode on the
-  # NEW code, fusing the two. `ret-gamenerdz` gives SWQ133 its own 0841333133788, so rejecting the
-  # stale value leaves both codes standing with a barcode each.
+  # Arc Troopers was SWL70 and is now SWQ133. The old import has the old barcode on the new code, and Game Nerdz gives
+  # SWQ133 its own 0841333133788 (2026-08-27).
   'legacy-catalog:atomic-mass-games/star-wars-legion/general/arc-troopers': ['0764563786985']
-  # THE ONE BARCODE THAT BELONGS TO NEITHER PRODUCT. `legacy-catalog` put 0144329993091 on BOTH the
-  # Star Wars: Legion Core Set (SWL01) and the Clone Wars Core Set (SWL44), and no other source
-  # knows either product. Its GS1 prefix is 014432, which matches nothing in this catalog -- Atomic
-  # Mass and Fantasy Flight both publish under 0841333 (359 products, 100%). Looked up 2026-08-27
-  # across several independent retail listings: SWL01 is 0841333104436 and SWL44 is 0841333109202,
-  # so the published value is neither. It is rejected from the SWL01 row only, which splits the two
-  # records while leaving the value published on SWL44 exactly where it has been since the original
-  # legacy migration (`git log -S 0144329993091` -> 8797654) -- this repo does not drop a barcode it
-  # has published. The two real UPCs are recorded here rather than injected: they came from the web,
-  # not from a source in the ledger, and evidence is the truth here (OBJECTIVES 5). A harvest that
-  # observes them will correct both records on its own.
+  # The old import has this barcode on both core sets, SWL01 and SWL44, and no other source has it. Shops have
+  # 0841333104436 and 0841333109202 for them (looked up 2026-08-27). SWL44 keeps it, because it was published.
   'legacy-catalog:atomic-mass-games/star-wars-legion/general/star-wars-legion-core-set': ['0144329993091']
-  #
-  # --- THE SIX THE LEDGER ALONE COULD NOT SETTLE (8 rows, 2026-08-27) --------------------------
-  #
-  # These were recorded as undecidable when the fused entities were split, on the grounds that the
-  # MAKER's own code-to-barcode map was not a clean bijection. That test was too narrow: it asked
-  # only whether one source could settle it, and never asked whether the sources AGREE. All six
-  # resolve on a cross-source count, and in two of them it is the manufacturer that is wrong.
-  #
-  # VERIFIED AGAINST THE LIVE STORES 2026-08-27, because "the maker is wrong" is a claim that has
-  # to survive the obvious objection that our copy of its data is stale. It is not stale --
-  # store.warlordgames.com serves these today, `updated_at` 2026-08-27:
-  #     452610003 Rift Dice Green => 5060917996914
-  #     452610002 Rift Dice Grey  => 5060917996914
-  #     452610004 Rift Dice Red   => 5060917996914     <- one barcode, three products
-  #     452600605 Humber Armoured Car MK VII => 5060917997751
-  #     402615803 P40 medium tank            => 5060917997751     <- one barcode, two products
-  # A re-harvest reproduces the error exactly; it is upstream, and correcting it here is the only
-  # way. Mantic was checked the same way: manticgames.com publishes `sku` and NO barcode at all
-  # (no GTIN in its JSON-LD), so nothing new can arrive from there either.
-  #
-  # RIFT DICE. Warlord gives all three colours the Red dice's barcode. `legacy-catalog`,
-  # `ret-goblingaming` and `ret-tistaminis` independently agree on the real mapping -- Green
-  # 5060917996907, Grey 5060917996587, Red 5060917996914 -- so the maker is outvoted 3-1 on the two
-  # it gets wrong and corroborated 4-0 on the one it gets right. Only the two wrong rows are here.
+  # Warlord's store has one barcode for its green, grey and red Rift Dice (read 2026-08-27). The old import, Goblin
+  # Gaming and Tistaminis agree on 5060917996907 for Green, 5060917996587 for Grey, and this one for Red.
   'mfr-warlord-store:konflikt-47-rift-dice-green': ['5060917996914']
   'mfr-warlord-store:konflikt-47-rift-dice-grey': ['5060917996914']
-  # HUMBER vs P40. Same shape: Warlord puts 5060917997751 on both. `ret-goblingaming` corroborates
-  # it for the Humber, nothing corroborates it for the P40, and `ret-tistaminis` gives the P40 its
-  # own 5060917999298. The tank keeps a single-source barcode, so it publishes `provisional` -- the
-  # right admission, and better than a tank filed as an armoured car.
+  # Warlord's store has this barcode on the P40 and on the Humber armoured car (read 2026-08-27). Goblin Gaming has it
+  # on the Humber too, and Tistaminis gives the P40 its own 5060917999298.
   'mfr-warlord-store:p40-medium-tank': ['5060917997751']
-  # MANTIC ARMADA. `ret-tistaminis` stamps 5060924982320 on all three -- Seas of Dread, the Scenery
-  # Pack and Sea Monsters. `legacy-catalog` maps them apart (5060924982306 / 5060924982320 /
-  # 9781911516507) and `ret-goblingaming` corroborates the Seas of Dread ISBN, so tistaminis is the
-  # copy-paste and only its two wrong rows are rejected; the one it gets right stays.
+  # Tistaminis has this barcode on three products of Armada, and it is right for Sea Monsters alone. The old import
+  # has three separate barcodes, and Goblin Gaming agrees on the ISBN of Seas of Dread (2026-08-27).
   'ret-tistaminis:mantic-armada-seas-of-dread-book': ['5060924982320']
   'ret-tistaminis:mantic-armada-scenery-pack-fantasy-terrain': ['5060924982320']
-  # ARMIES OF THE UNITED STATES. 9781472863874 is the ISBN of the BOOK (openlibrary.org: "Bolt
-  # Action: Armies of the United States, Third Edition", Warlord Games / Peter Dennis, Bloomsbury,
-  # 2025, 112pp), and Warlord sells a book+figure bundle under 4099300010 carrying that same ISBN;
-  # `bundles` below keeps it on the book (401013001, the code of Warlord's own `401013001_eBook`).
-  # `ret-goblingaming` hangs 5060917994545 on the plain book, and Warlord's own store gives that
-  # barcode to 403411002, the Soldier of Fortune 22 figure (Carton de Wiart), in the same block as
-  # its Soldier of Fortune 20 (5060917994552) -- the INVASION AMERIKA shape below, a figure's
-  # barcode on a book. Believed, it joins the book's retailer rows to the figure and the book's
-  # record disappears. The book keeps the ISBN, which `ret-tistaminis` and `ret-radaddel` assert.
+  # The barcode is that of a figure, Soldier of Fortune 22 (403411002), in Warlord's own store, next to Soldier of
+  # Fortune 20 (5060917994552). The book has the ISBN 9781472863874, also at Tistaminis and Radaddel (2026-08-27).
   'ret-goblingaming:armies-of-the-united-states-book-bolt-action': ['5060917994545']
-  # INVASION AMERIKA is a rulebook. `ret-goblingaming` gave it the Ghost Attack Infantry's barcode,
-  # which Warlord's own store and `ret-tistaminis` both assign to 452011205; tistaminis gives the
-  # book 9781915319258, an ISBN in Warlord's own 978-1-915319 publisher range.
+  # The barcode is the Ghost Attack Infantry's (452011205) in Warlord's own store and at Tistaminis. Invasion Amerika
+  # is a rulebook, 9781915319258 at Tistaminis, an ISBN of Warlord's range 978-1-915319 (2026-08-27).
   'ret-goblingaming:invasion-amerika-konflikt-47': ['5060917998949']
-  # SILENT STRIKE. 0812152032309 is Lords of War's, asserted by Wyrd's own store plus legacy and
-  # two retailers; `ret-goblingaming` also hung it on WYR23727. Wyrd no longer lists Silent Strike
-  # at all (checked 2026-08-27), so its only remaining barcode is `ret-gamenerdz`'s UPC-A
-  # 812152031753 and the record publishes `provisional`.
+  # The barcode is Lords of War's in Wyrd's own store, the old import and two retailers. Silent Strike is WYR23727,
+  # which Wyrd no longer lists (checked 2026-08-27). Game Nerdz gives it 812152031753.
   'ret-goblingaming:ten-thunders-silent-strike': ['0812152032309']
-  #
-  # --- THE SAME DEFECT OUTSIDE `ean-mismatch` (8 rows, 2026-08-27) -----------------------------
-  # A fused entity only raises `ean-mismatch` when the members end up disagreeing about the
-  # barcode; where the wrong barcode is the only one on the record it fuses just as silently and
-  # reports nothing. These eight were found by asking of every record whether the maker itself tells
-  # two of its codes apart. Same bar as above: the maker separates the two codes cleanly, and the
-  # row's own NAME matches the maker's name for the row's code.
-  #   'Black Powder Napoleonic Wars 1789-1815 Napoleonic Portuguese Line ' is coded WGN-PO-01 (the maker agrees) but carries
-  #   5060572501348, which the maker gives to 402012009 'Puma\xa0Sd.Kfz 234/2 Armoured Car'.
+  # From here to the barcode of the Biophagus, the name of each row fits its own code at the maker, and the maker has
+  # the barcode on another product, where it stays. Where both codes have one name, the row is under `reassignCodes`.
+
+  # This is WGN-PO-01. The maker has the barcode on 402012009, Puma Sd.Kfz 234/2 Armoured Car (2026-08-27).
   'arc-tistaminis:/products/black-powder-napoleonic-wars-1789-1815-napoleonic-portuguese-line-infantry-new': ['5060572501348']
-  #   'Bolt Action Australian Independent Commando Section New - 40221120' is coded 402211202 (the maker agrees) but carries
-  #   5060393707387, which the maker gives to 402215001 'Australian Jungle Division infantry sect'.
+  # This is 402211202. The maker has the barcode on 402215001, Australian Jungle Division infantry (2026-08-27).
   'arc-tistaminis:/products/bolt-action-australian-independent-commando-section-new-402211202': ['5060393707387']
-  #   'Natal Native Contingent Regiment' is coded 302014602 (the maker agrees) but carries
-  #   5060393706472, which the maker gives to 302014604 'Unmarried Zulu Impi'.
+  # This is 302014602. The maker has the barcode on 302014604, Unmarried Zulu Impi (2026-08-27).
   'legacy-catalog:warlord-games/bolt-action/general/natal-native-contingent-regiment': ['5060393706472']
-  #   'Vagrantsong: Fool’s Gold – Bonus Scenario' is coded WYR11602 (the maker agrees) but carries
-  #   0812152034167, which the maker gives to WYR11604 'Vagrantsong: Hide Yourself Away (Fox Sis'.
+  # This is WYR11602. The maker has the barcode on WYR11604, Vagrantsong: Hide Yourself Away (2026-08-27).
   'legacy-catalog:wyrd-games/malifaux/general/vagrantsong-fools-gold-bonus-scenario': ['0812152034167']
-  #   'Basotho Calvary' is coded WYR40152 (the maker agrees) but carries
-  #   0812152030220, which the maker gives to WYR40156 'The Other Side: Electrocutioners'.
+  # This is WYR40152. The maker has the barcode on WYR40156, The Other Side: Electrocutioners (2026-08-27).
   'legacy-catalog:wyrd-games/the-other-side/abyssinia/basotho-calvary': ['0812152030220']
-  #   "King's Empire Fate Deck" is coded WYR40007 (the maker agrees) but carries
-  #   0812152030091, which the maker gives to WYR40106 'The Other Side: South Wales Borderers'.
+  # This is WYR40007. The maker has the barcode on WYR40106, The Other Side: South Wales Borderers (2026-08-27).
   'legacy-catalog:wyrd-games/the-other-side/kings-empire/king-s-empire-fate-deck': ['0812152030091']
-  #   'Blades of Khorne Claws of Karanak' is coded 99120201247 (the maker agrees) but carries
-  #   5011921182114, which the maker gives to 99120201148 'WARCRY: CLAWS OF KARANAK'.
+  # This is 99120201247. The maker has the barcode on 99120201148, Warcry: Claws of Karanak (2026-08-27).
   'ret-goblingaming:blades-of-khorne-claws-of-karanak': ['5011921182114']
-  #   'Black Powder Napoleonic French Voltigeurs Skirmishing New' is coded WGN-FR-37 (the maker agrees) but carries
-  #   5060200848272, which the maker gives to WG-D6-33 '30 Red D6 (10mm)'.
+  # This is WGN-FR-37. The maker has the barcode on WG-D6-33, 30 Red D6 (10mm) (2026-08-27).
   'ret-tistaminis:black-powder-napoleonic-french-voltigeurs-skirmishing-new': ['5060200848272']
-  # --- ONE BARCODE ON THE WRONG ROW, TWENTY TIMES OVER (35 rows, 2026-08-27) -------------------
-  #
-  # Rows of one maker with one barcode are one product, so a single barcode written against the
-  # wrong product code does not just publish a wrong number -- it FUSES the two products into one
-  # record and the loser stops existing. 25 `ean-mismatch` entities held more than one product code
-  # that way, 76 codes in 25 records; `warlord-games/403205802` alone held nine.
-  #
-  # HOW EACH ONE WAS DECIDED, and the first answer was wrong. The repo's standing rule is that a
-  # barcode beats a SKU for identity (`supersession-stale-code` re-homing rests on it), so the
-  # obvious reading is "the code went stale, move the row to the barcode's owner". Measured against
-  # the makers' own product NAMES, that is backwards for this population: in 35 of the 41 candidate
-  # rows the row's name matches what the maker calls the row's OWN code, and matches nothing about
-  # the barcode's owner. The rule only holds where the SKU is a lister's catalogue number going
-  # stale across a re-code; here the SKU is right and the barcode is the typo.
-  #
-  # THE TWO SHAPES, both visible in the data rather than assumed:
-  #   * one barcode stamped across MANY of a source's own rows -- `ret-tistaminis` put
-  #     5060917997539 (Italian Paracadutisti platoon commanders) on nine correctly-named,
-  #     correctly-coded Bolt Action items;
-  #   * a barcode column shifted by one -- `legacy-catalog`'s five Blood Red Skies aces each carry
-  #     the NEXT ace's barcode, every name matching its own code at similarity 1.0.
-  #
-  # NOTHING IS DROPPED: every rejected value is the maker's own primary for the maker's own other
-  # code, so it publishes there instead of here.
-  #
-  # SIX CANDIDATE ROWS ARE DELIBERATELY NOT HERE -- the GW re-code pairs (Salamanders / Imperial
-  # Fists Primaris Upgrades, Ministorum Priest with Vindictor, Master Lazarus) and Egyptian
-  # Archers, where BOTH codes carry the same product name, so the name cannot discriminate and the
-  # row is the ordinary "retailer lists the old code with the current barcode" shape. Those are
-  # placed by their barcode, under `reassignCodes`.
-  #
-  # games-workshop/99120101190: 1 row(s) from seed-curated.
-  #   'Intercessors' is coded 99120101190 (the maker agrees) but carries
-  #   5011921142439, which the maker gives to 99120101314 'SPACE MARINES ASSAULT SQUAD'.
+  # This is 99120101190. The maker has the barcode on 99120101314, Space Marines Assault Squad (2026-08-27).
   'seed-curated:games-workshop/intercessors': ['5011921142439']
-  #
-  # games-workshop/99120101329: 1 row(s) from ret-goblingaming.
-  #   'Ultramarines Chief Librarian Tigurius' is coded 99120101254 (the maker agrees) but carries
-  #   5011921142583, which the maker gives to 99120101329 'Chief Librarian Tigurius'.
+  # This is 99120101254. The maker has the barcode on 99120101329, Chief Librarian Tigurius (2026-08-27).
   'ret-goblingaming:ultramarines-chief-librarian-tigurius': ['5011921142583']
-  #
-  # games-workshop/99120117019: 1 row(s) from ret-goblingaming.
-  #   'Genestealer Cults Acolyte Hybrids' is coded 99120117003 (the maker agrees) but carries
-  #   5011921171934, which the maker gives to 99120117019 'Acolyte Hybrids'.
+  # This is 99120117003. The maker has the barcode on 99120117019, Acolyte Hybrids (2026-08-27).
   'ret-goblingaming:genestealer-cults-acolyte-hybrids': ['5011921171934']
-  #
-  # steamforged-games/SFEE-LL005: 1 row(s) from legacy-catalog.
-  #   'Epic Encounters: Swamp of the Hydra' is coded SFEE-005 (the maker agrees) but carries
-  #   5060453697184, which the maker gives to SFEE-LL005 'Epic Encounters: Local Legends - Bat Demon ('.
+  # This is SFEE-005. The maker has the barcode on SFEE-LL005, Local Legends - Bat Demon (2026-08-27).
   'legacy-catalog:steamforged-games/epic-encounters/general/epic-encounters-swamp-of-the-hydra': ['5060453697184']
-  #
-  # warlord-games/112010004: 1 row(s) from ret-tistaminis.
-  #   'Hail Caesar Arthurian Knights' is coded 103013220 (the maker agrees) but carries
-  #   5060917993111, which the maker gives to 112010004 'Hail Caesar Epic Battles: Republican Roman d'.
+  # This is 103013220. The maker has the barcode on 112010004, a box of Hail Caesar Epic Battles (2026-08-27).
   'ret-tistaminis:hail-caesar-arthurian-knights': ['5060917993111']
-  #
-  # warlord-games/302011002: 3 row(s) from arc-tistaminis, ret-goblingaming.
-  #   'Black Powder Napoleonic Wars 1789-1815  British Union Brigade Cava' is coded 302011002 (the maker agrees) but carries
-  #   5060393707929, which the maker gives to 302012501 'Prussian Landwehr regiment 1813-1815'.
+  # This is 302011002. The maker has the barcode on 302012501, Prussian Landwehr regiment 1813-1815 (2026-08-27).
   'arc-tistaminis:/products/black-powder-napoleonic-wars-1789-1815-british-union-brigade-cavalry-new': ['5060393707929']
-  #   'Bolt Action German\tSd.Kfz 251/10 ausf D (3.7mm Pak) Half Track New' is coded 402012013 (the maker agrees) but carries
-  #   5060393706267, which the maker gives to 302011002 'British Union Brigade'.
+  # This is 402012013. The maker has the barcode on 302011002, British Union Brigade (2026-08-27).
   'arc-tistaminis:/products/bolt-action-german-sd-kfz-251-10-ausf-d-3-7mm-pak-half-track-new': ['5060393706267']
-  #   'Sd.Kfz 251/10 ausf D Half Track - German Army' is coded 402012013 (the maker agrees) but carries
-  #   5060393706267, which the maker gives to 302011002 'British Union Brigade'.
   'ret-goblingaming:sdkfz-251-10-ausf-d-37mm-pak-half-track': ['5060393706267']
-  #
-  # warlord-games/403205802: 7 row(s) from ret-tistaminis.
-  #   'Bolt Action Cross of Iron - German Grenadiers starter army' is coded 402012011 (the maker agrees) but carries
-  #   5060917997539, which the maker gives to 403205802 'Italian Paracadutisti platoon commanders'.
+  # Tistaminis has the barcode of the Italian Paracadutisti platoon commanders (403205802) on many other boxes of Bolt
+  # Action. The names of these seven fit their own codes in Warlord's store (2026-08-27).
   'ret-tistaminis:bolt-action-cross-of-iron-german-grenadiers-starter-army': ['5060917997539']
-  #   'Bolt Action German Pak 40 anti-tank gun (plastic)' is coded 402012057 (the maker agrees) but carries
-  #   5060917997539, which the maker gives to 403205802 'Italian Paracadutisti platoon commanders'.
   'ret-tistaminis:bolt-action-german-pak-40-anti-tank-gun-plastic': ['5060917997539']
-  #   'Bolt Action Soviet Naval Brigade anti-tank rifle team' is coded 403214011 (the maker agrees) but carries
-  #   5060917997539, which the maker gives to 403205802 'Italian Paracadutisti platoon commanders'.
   'ret-tistaminis:bolt-action-soviet-naval-brigade-anti-tank-rifle-team': ['5060917997539']
-  #   'Bolt Action Soviet Naval Brigade forward observer team' is coded 403214010 (the maker agrees) but carries
-  #   5060917997539, which the maker gives to 403205802 'Italian Paracadutisti platoon commanders'.
   'ret-tistaminis:bolt-action-soviet-naval-brigade-forward-observer-team': ['5060917997539']
-  #   'Bolt Action Soviet Naval Brigade medium mortar team' is coded 403214014 (the maker agrees) but carries
-  #   5060917997539, which the maker gives to 403205802 'Italian Paracadutisti platoon commanders'.
   'ret-tistaminis:bolt-action-soviet-naval-brigade-medium-mortar-team': ['5060917997539']
-  #   'Bolt Action Soviet Naval Brigade ‘Tank Hunters’ anti-tank team' is coded 403214012 (the maker agrees) but carries
-  #   5060917997539, which the maker gives to 403205802 'Italian Paracadutisti platoon commanders'.
   'ret-tistaminis:bolt-action-soviet-naval-brigade-tank-hunters-anti-tank-team': ['5060917997539']
-  #   'Bolt Action Soviet Naval Brigade weapon teams' is coded 402414007 (the maker agrees) but carries
-  #   5060917997539, which the maker gives to 403205802 'Italian Paracadutisti platoon commanders'.
   'ret-tistaminis:bolt-action-soviet-naval-brigade-weapon-teams': ['5060917997539']
-  #
-  # warlord-games/452010405: 1 row(s) from ret-tistaminis.
-  #   'Konflikt 47 Linebacker Jump Walker' is coded 452010403 (the maker agrees) but carries
-  #   5060917996259, which the maker gives to 452010405 "Konflikt '47 United States Starter Army".
+  # This is 452010403. The maker has the barcode on 452010405, Konflikt '47 United States Starter Army (2026-08-27).
   'ret-tistaminis:konflikt-47-linebacker-jump-walker': ['5060917996259']
-  #
-  # warlord-games/452011205: 3 row(s) from ret-goblingaming.
-  #   "Empire of Japan Ghost Warriors Infantry Squad - Konflikt '47" is coded 452011205 (the maker agrees) but carries
-  #   5060917999175, which the maker gives to 452011208 "Konflikt '47 Ghost Infiltration Platoon".
+  # This is 452011205. The maker has the barcode on 452011208, Konflikt '47 Ghost Infiltration Platoon (2026-08-27).
   'ret-goblingaming:empire-of-japan-ghost-warriors-infantry-squad-konflikt-47': ['5060917999175']
-  #   "Ghost Infiltrator Platoon - Konflikt '47" is coded 452011208 (the maker agrees) but carries
-  #   5060917998956, which the maker gives to 452011206 "Konflikt '47 Kimura Tadaaki, Scourge of the ".
+  # This is 452011208. The maker has the barcode on 452011206, Kimura Tadaaki (2026-08-27).
   'ret-goblingaming:ghost-infiltrator-platoon-konflikt-47': ['5060917998956']
-  #   "Kimura Tadaaki, Scourge of the Spirit Realm - Konflikt '47" is coded 452011206 (the maker agrees) but carries
-  #   5060917998925, which the maker gives to 452010406 "Konflikt '47 'Slammer' Samuels, The First Pa".
+  # This is 452011206. The maker has the barcode on 452010406, 'Slammer' Samuels (2026-08-27).
   'ret-goblingaming:tadaaki-kimura-scourge-of-the-spirit-realm-konflikt-47': ['5060917998925']
-  #
-  # warlord-games/772012008: 5 row(s) from legacy-catalog.
-  #   "'Pick' Pickard (Mosquito)" is coded 772012008 (the maker agrees) but carries
-  #   5060572501560, which the maker gives to 772012007 'Witold Urbanowicz (Hurricane)'.
+  # The old import has another ace's barcode on each of five aces of Blood Red Skies. Warlord has ...501546 on Bader
+  # (772012005), ...501553 on Johnson (772212006), ...501560 on Urbanowicz (772012007), ...501577 on Pickard
+  # (772012008) and ...502345 on Priller (772012016), and each name fits its own code (2026-08-27).
   'legacy-catalog:warlord-games/blood-red-skies/british/pick-pickard-mosquito': ['5060572501560']
-  #   'Douglas Bader (Hurricane)' is coded 772012005 (the maker agrees) but carries
-  #   5060572501553, which the maker gives to 772212006 'Johnny Johnson (Spitfire)'.
   'legacy-catalog:warlord-games/blood-red-skies/general/douglas-bader-hurricane': ['5060572501553']
-  #   "Fw 190 Ace: 'Pips' Priller" is coded 772012016 (the maker agrees) but carries
-  #   5060572501546, which the maker gives to 772012005 'Douglas Bader (Hurricane)'.
   'legacy-catalog:warlord-games/blood-red-skies/general/fw-190-ace-pips-priller': ['5060572501546']
-  #   'Johnny Johnson (Spitfire)' is coded 772212006 (the maker agrees) but carries
-  #   5060572501577, which the maker gives to 772012008 "'Pick' Pickard (Mosquito)".
   'legacy-catalog:warlord-games/blood-red-skies/general/johnny-johnson-spitfire': ['5060572501577']
-  #   'Witold Urbanowicz (Hurricane)' is coded 772012007 (the maker agrees) but carries
-  #   5060572502345, which the maker gives to 772012016 "Fw 190 Ace: 'Pips' Priller".
   'legacy-catalog:warlord-games/blood-red-skies/general/witold-urbanowicz-hurricane': ['5060572502345']
-  #
-  # warlord-games/WGB-PI-23: 1 row(s) from ret-tistaminis.
-  #   'Bolt Action Polish Army Wz.30 MMG Team New' is coded WGB-PI-24 (the maker agrees) but carries
-  #   5060200849590, which the maker gives to WGB-PI-23 'Polish Army cavalrymen'.
+  # This is WGB-PI-24. The maker has the barcode on WGB-PI-23, Polish Army cavalrymen (2026-08-27).
   'ret-tistaminis:bolt-action-polish-army-wz-30-mmg-team': ['5060200849590']
-  #
-  # wyrd-games/WYR40157: 1 row(s) from legacy-catalog.
-  #   'Steel Legion' is coded WYR40153 (the maker agrees) but carries
-  #   0812152030237, which the maker gives to WYR40157 'The Other Side: Mechanized Infantry'.
+  # The old import has the barcodes of other boxes of The Other Side on these ten. Wyrd has them, in this order, on
+  # Mechanized Infantry (WYR40157), Karkinoi (40202), Striped Skulkers (40212), The Warped (40253), three times
+  # Immolated Rhino (40262), Devouring Eel (40213), Raving Madman (40259) and Doomseekers (40256) (2026-08-27).
   'legacy-catalog:wyrd-games/the-other-side/abyssinia/steel-legion': ['0812152030237']
-  #
-  # wyrd-games/WYR40162: 2 row(s) from legacy-catalog.
-  #   'Marauder' is coded WYR40162 (the maker agrees) but carries
-  #   0812152030305, which the maker gives to WYR40202 'The Other Side: Karkinoi'.
   'legacy-catalog:wyrd-games/the-other-side/abyssinia/marauder': ['0812152030305']
-  #   'Karkinoi' is coded WYR40202 (the maker agrees) but carries
-  #   0812152030404, which the maker gives to WYR40212 'The Other Side: Striped Skulkers'.
   'legacy-catalog:wyrd-games/the-other-side/gibbering-hordes/karkinoi': ['0812152030404']
-  #
-  # wyrd-games/WYR40207: 6 row(s) from legacy-catalog.
-  #   'Horomatangi' is coded WYR40207 (the maker agrees) but carries
-  #   0812152030435, which the maker gives to WYR40253 'The Other Side: The Warped'.
   'legacy-catalog:wyrd-games/the-other-side/cult-of-the-burning-man/horomatangi': ['0812152030435']
-  #   'Raving Madman' is coded WYR40259 (the maker agrees) but carries
-  #   0812152030534, which the maker gives to WYR40262 'The Other Side: Immolated Rhino'.
   'legacy-catalog:wyrd-games/the-other-side/cult-of-the-burning-man/raving-madman': ['0812152030534']
-  #   'Stalking Portals' is coded WYR40252 (the maker agrees) but carries
-  #   0812152030534, which the maker gives to WYR40262 'The Other Side: Immolated Rhino'.
   'legacy-catalog:wyrd-games/the-other-side/cult-of-the-burning-man/stalking-portals': ['0812152030534']
-  #   'The Warped' is coded WYR40253 (the maker agrees) but carries
-  #   0812152030534, which the maker gives to WYR40262 'The Other Side: Immolated Rhino'.
   'legacy-catalog:wyrd-games/the-other-side/cult-of-the-burning-man/the-warped': ['0812152030534']
-  #   'Armored Whelks' is coded WYR40203 (the maker agrees) but carries
-  #   0812152030411, which the maker gives to WYR40213 'The Other Side: Devouring Eel'.
   'legacy-catalog:wyrd-games/the-other-side/gibbering-hordes/armored-whelks': ['0812152030411']
-  #   'Devouring Eel' is coded WYR40213 (the maker agrees) but carries
-  #   0812152030503, which the maker gives to WYR40259 'The Other Side: Raving Madman'.
   'legacy-catalog:wyrd-games/the-other-side/gibbering-hordes/devouring-eel': ['0812152030503']
-  #
-  # wyrd-games/WYR40256: 1 row(s) from legacy-catalog.
-  #   'Egg Clutch' is coded WYR40210 (the maker agrees) but carries
-  #   0812152030473, which the maker gives to WYR40256 'The Other Side: Doomseekers'.
   'legacy-catalog:wyrd-games/the-other-side/gibbering-hordes/egg-clutch': ['0812152030473']
-  # ONE STORE PUT A GAMES WORKSHOP BARCODE ON A WARLORD BOX, and the catalog published it as that
-  # box's confirmed alternate barcode. `5011921171835` is GENESTEALER CULTS: BIOPHAGUS: Games
-  # Workshop's own trade sheet asserts it under GW code 99070117012 (`mfr-gw-trade:99070117012`),
-  # with an explicit `hints.supersedes` naming the barcode it replaced (5011921110988, 2021-11-29),
-  # and `ret-goblingaming`, `legacy-catalog` and an `arc-wargameportal` capture keyed on GW's own
-  # SS Code 51-44 all agree. Prefix 5011921 holds 6,309 published products and 6,309 of them are
-  # games-workshop -- this is the single exception in the whole range.
-  #
-  # The Warlord side is contradicted by Warlord. `mfr-warlord-store:italian-paracadutisti-weapons-
-  # teams` -- Warlord's own store, same sku 402215810 -- says `5060917991070`, as do
-  # `ret-goblingaming` and `legacy-catalog`; 5060917 holds 584 published products, all Warlord.
-  # Only this one tistaminis row says otherwise, and its ten neighbouring Italian Paracadutisti
-  # rows in the same file all carry 5060917 barcodes.
-  #
-  # NOTHING ELSE CATCHES IT. This row carries the CORRECT Warlord sku alongside the wrong barcode,
-  # so without this entry the GW barcode is taken for a retired version of this Warlord product and
-  # published as `confirmed`. The GS1 prefix, which would have caught it, is not looked at.
+  # The barcode is that of Genestealer Cults: Biophagus, 99070117012, in GW's trade sheet and at three other sources.
+  # Warlord's own store has 5060917991070 on this box (402215810), as do Goblin Gaming and the old import.
   'ret-tistaminis:bolt-action-italian-paracadutisti-weapons-team': ['5011921171835']
-  # --- A BACKFILL ITS OWN NAMED SOURCE NO LONGER AGREES WITH (17 rows, 2026-08-26) --------------
-  #
-  # `legacy-catalog` did not observe most of its barcodes: 5,281 of its rows carry a
-  # `hints.eanSource` naming the SHOP the value was backfilled from, and for 3,001 of those the
-  # shop still says the same thing today. The 17 below are rows where it does not -- and where
-  # GW's own trade sheet independently says the value belongs to a DIFFERENT code of GW's, while
-  # giving this row's code a different barcode. Both signals had to agree for an entry to be here;
-  # the intersection is what makes it a mis-filing rather than a repackaging (a repackaging shows
-  # up as the SAME code gaining a new barcode, not as a barcode that is another code's primary).
-  #
-  # WHAT IT COST. Rows of one maker with one barcode are one product, so the two codes fuse and
-  # eight real GW products had no record of their own -- 99120108083, 99120201066, 99120201114,
-  # 99120205057, 99120207131, 99120209116, 99120299063, 99120599047 -- and three of the fusions
-  # additionally re-homed a curated row onto the wrong side of a declared supersession, which is
-  # how `games-workshop/99120209100` came to publish as "Boingrot Bounderz" when no GW source calls
-  # that code anything but GLOOMSPITE GITZ SQUIG HOPPERS.
-  #
-  # NOTHING IS DROPPED. Every rejected value is GW's own primary for GW's own other code, so it
-  # publishes there instead of here. Re-derive the whole set by joining `legacy-catalog`'s
-  # `hints.eanSource` against that shop's current evidence and intersecting with the manufacturer's
-  # own (code -> ean) map.
-  # 5011921133901 is 99120299063's per GW's trade sheet; GW gives 99120299088 5011921177806, and so does goblingaming today.
+  # The old import took these barcodes from shops, and the shop has another one on the same box today. GW's trade
+  # sheet has each on another product, where it stays (2026-08-26).
+
+  # It is 99120299063's by GW's trade sheet. This one, 99120299088, has 5011921177806 there and at Goblin Gaming.
   'legacy-catalog:games-workshop/age-of-sigmar/grand-alliance-chaos/chaos-gargant': ['5011921133901']
   'legacy-catalog:games-workshop/age-of-sigmar/grand-alliance-destruction/mancrusher-gargant': ['5011921133901']
   'legacy-catalog:games-workshop/age-of-sigmar/race/aleguzzler-gargant': ['5011921133901']
-  # 5011921079964 is 99120201066's per GW's trade sheet; GW gives 99120201215 5011921252923, and so does goblingaming today.
+  # It is 99120201066's by GW's trade sheet. This one, 99120201215, has 5011921252923 there and at Goblin Gaming.
   'legacy-catalog:games-workshop/age-of-sigmar/grand-alliance-chaos/goreblade-warband': ['5011921079964']
-  # 5011921139521 is 99120201114's per GW's trade sheet; GW gives 99120201253 5011921261017, and so does goblingaming today.
+  # It is 99120201114's by GW's trade sheet. This one, 99120201253, has 5011921261017 there and at Goblin Gaming.
   'legacy-catalog:games-workshop/age-of-sigmar/grand-alliance-chaos/jade-obelisk': ['5011921139521']
   'legacy-catalog:games-workshop/age-of-sigmar/grand-alliance-chaos/jade-obelisk-2': ['5011921139521']
-  # 5011921204281 is 99070207021's per GW's trade sheet; GW gives 99120207208 5011921254668, and so does goblingaming today.
+  # It is 99070207021's by GW's trade sheet. This one, 99120207208, has 5011921254668 there and at Goblin Gaming.
   'legacy-catalog:games-workshop/age-of-sigmar/grand-alliance-death/mortisan-boneshaper': ['5011921204281']
-  # 5011921170241 is 99120209100's per GW's trade sheet; GW gives 99120209152 5011921256891, and so does goblingaming today.
+  # It is 99120209100's by GW's trade sheet. This one, 99120209152, has 5011921256891 there and at Goblin Gaming.
   'legacy-catalog:games-workshop/age-of-sigmar/grand-alliance-destruction/boingrot-bounderz': ['5011921170241']
   'legacy-catalog:games-workshop/age-of-sigmar/grand-alliance-destruction/squig-hoppers': ['5011921170241']
-  # 5011921201495 is 99120209116's per GW's trade sheet; GW gives 99120209158 5011921261420, and so does goblingaming today.
+  # It is 99120209116's by GW's trade sheet. This one, 99120209158, has 5011921261420 there and at Goblin Gaming.
   'legacy-catalog:games-workshop/age-of-sigmar/grand-alliance-destruction/monsta-killaz': ['5011921201495']
   'legacy-catalog:games-workshop/age-of-sigmar/grand-alliance-destruction/monsta-killaz-2': ['5011921201495']
-  # 5011921201471 is 99120205057's per GW's trade sheet; GW gives 99120205083 5011921261437, and so does goblingaming today.
+  # It is 99120205057's by GW's trade sheet. This one, 99120205083, has 5011921261437 there and at Goblin Gaming.
   'legacy-catalog:games-workshop/age-of-sigmar/grand-alliance-order/vulkyn-flameseekers': ['5011921201471']
   'legacy-catalog:games-workshop/age-of-sigmar/grand-alliance-order/vulkyn-flameseekers-2': ['5011921201471']
-  # 5011921182121 is 99120207131's per GW's trade sheet; GW gives 99120207248 5011921261444, and so does goblingaming today.
+  # It is 99120207131's by GW's trade sheet. This one, 99120207248, has 5011921261444 there and at Goblin Gaming.
   'legacy-catalog:games-workshop/other-games/grand-alliance-death/askurgan-trueblades': ['5011921182121']
   'legacy-catalog:games-workshop/other-games/grand-alliance-death/askurgan-trueblades-2': ['5011921182121']
-  # 5011921176939 is 99120599047's per GW's trade sheet; GW gives 99120599051 5011921176953, and so does goblingaming today.
+  # It is 99120599047's by GW's trade sheet. This one, 99120599051, has 5011921176953 there and at Goblin Gaming.
   'legacy-catalog:games-workshop/other-games/necromunda/thatos-pattern-platforms-walkways': ['5011921176939']
-  # 5011921180998 is 99120108083's per GW's trade sheet; GW gives 99120108113 5011921236336, and so does goblingaming today.
+  # It is 99120108083's by GW's trade sheet. This one, 99120108113, has 5011921236336 there and at Goblin Gaming.
   'legacy-catalog:games-workshop/warhammer-40k/armies-of-the-imperium/rogue-trader-entourage-and-voidsmen-at-arms': ['5011921180998']
-  # TWELVE MDF TERRAIN PIECES WERE WEARING TWELVE TUBS OF BASING MATERIAL'S BARCODES, and a shared
-  # barcode makes one record of two products of a maker. Without these entries
-  # `warlord-games/849110025` publishes as "Battlefields & Basing: Desert Sand (180ml)" with the
-  # WW2 Normandy high Wall with Gate folded into it, and the wall has no record.
-  #
-  # THE BLOCK IS CONTIGUOUS AND THE ERROR IS LOCALISED. Every `H001xx` legacy row carries
-  # `hints.eanSource: shopify:flipsidegaming.com` -- the barcode is a BACKFILL from a third-party
-  # shop, not from Warlord. For H00123-H00134 that backfill landed on `5060917992xxx`; for every
-  # other H001 row that has a barcode at all (H00158, H00159, H00161, H00162, H00192, H00193) it
-  # landed on `5907652xxxxx` and agrees with `ret-tistaminis` exactly, 6 of 6. So legacy's H001
-  # barcodes are normally right and this is a bounded run of 12, not a systematic disagreement.
-  #
-  # WHICH SIDE IS WRONG, WITHOUT GUESSING. Each rejected value is ALREADY the confirmed primary of
-  # a different published product in this catalog, independently asserted there by legacy AND
-  # ret-tistaminis AND (for several) ret-radaddel: 5060917992091 is 849110025 Desert Sand,
-  # 5060917992213 is 849110014 Spring 2mm Static Grass, and so on through the block. One barcode
-  # cannot be two products, and the terrain has its own: `ret-tistaminis` gives each of these 12
-  # skus a `5907652…` value, the prefix all 34 MDF-terrain observations in the ledger use and that
-  # nothing else in the catalog uses. Sequence is not the argument -- the independent claim on the
-  # other product is.
+  # The old import took barcodes for H00123 to H00134 from flipsidegaming.com that belong to Warlord's tubs of basing
+  # material, such as 5060917992091, Desert Sand (849110025). The import itself and Tistaminis have them there too.
+  # Tistaminis gives each piece of this terrain its own barcode, which begins with 5907652.
   'legacy-catalog:warlord-games/bolt-action/general/pre-painted-ww2-normandy-cafe': ['5060917992213']
   'legacy-catalog:warlord-games/bolt-action/general/pre-painted-ww2-normandy-restaurant': ['5060917992220']
   'legacy-catalog:warlord-games/bolt-action/general/pre-painted-ww2-normandy-townhouse-1': ['5060917992237']
@@ -1133,154 +726,81 @@ rejectEans:
   'legacy-catalog:warlord-games/bolt-action/general/pre-painted-ww2-normandy-garage-with-petrol-station': ['5060917992169']
   'legacy-catalog:warlord-games/bolt-action/general/pre-painted-ww2-normandy-church': ['5060917992176']
   'legacy-catalog:warlord-games/bolt-action/general/pre-painted-ww2-normandy-walls-with-gate-high': ['5060917992091']
-  #
-  # THE THIRTEENTH ROW OF THE BLOCK IS UNDER "FIVE VALUES THE WEB DISPROVED" ABOVE.
-  # `…pre-painted-ww2-normandy-walls-with-gate-low` (H00133) carries `5060917992084`, which is the
-  # same mistake -- but that value is claimed by NOTHING else in the catalog (there is no published
-  # `849110024`), and this repo published it as H00133's confirmed primary in every release from
-  # v2026.7.13 to v2026.8.25.2 (`git log -S 5060917992084 -- data/catalog/products/`). So its
-  # removal is declared in withdrawn-eans.yaml as well. --- EIGHT BARCODES THAT FUSE TWO UNRELATED
-  # PRODUCTS (2026-09-01) ---------------------------- THE TEST WAS RUN OVER THE WHOLE CATALOG, not
-  # one manufacturer: an entity holding two product codes that are not spelling variants of each
-  # other, bridged by a barcode both codes claim. There are 341, and 333 of them are legitimate --
-  # a re-code (`MGCKWR401` is Mantic's 2nd-edition number for `MGKWR401`), an edition suffix
-  # (`WGB-BI-35` / `WGB-BI-35K`), or a book and the book-plus-miniature bundle sharing an ISBN.
-  # These eight are the ones where the two names describe different things, found by ranking all
-  # 341 on how far apart their members' names are and reading down from the bottom.
-  #
-  # EACH IS DECIDED BY THE BARCODE'S OWN NEIGHBOURHOOD, not by counting sources. A manufacturer
-  # allocates barcodes in blocks that follow its product numbering, so the question "which code
-  # does this value belong to" has an arithmetic answer: look at what the codes on either side of
-  # the contested value are. That is evidence about the VALUE, which is the bar this list sets.
-  #
-  # M24 CHAFFEE vs GERMANIC COMMAND. `5060200844311` is claimed for `402413003` (a Bolt Action
-  # tank) and `WGH-GT-22` (a Hail Caesar command pack). `WGH-GT-21` carries `5060200844328` -- 17
-  # away -- and the rest of the `WGH-GT` block sits between `…842478` and `…843529`. `402413003`'s
-  # own siblings are all `50603937…` and `50609179…`, nowhere near. The tank's claim comes from the
-  # frozen import and from a DUPLICATED store listing (`…m24-chaffee-us-light-tank-1`).
+  # This barcode is beside that of WGH-GT-21 (...844328), so it belongs to WGH-GT-22, a Hail Caesar command pack. The
+  # other tanks near 402413003 have 50603937... and 50609179... (2026-09-01).
   'legacy-catalog:warlord-games/bolt-action/british/m24-chaffee-us-light-tank': ['5060200844311']
   'mfr-warlord-store:m24-chaffee-us-light-tank-1': ['5060200844311']
-  # SWISS PIKEMEN vs THE PaK 38. `5060200849064` sits 311 from `WGB-AK-23` and 318 from
-  # `WGB-AK-22`; `203006004`'s own block is `50603937072…`. Warlord's own store is the one holding
-  # it wrong here, which is the same shape as the Rift Dice above -- a store row, not a trade row.
+  # This barcode is near those of WGB-AK-22 and WGB-AK-23, so it is the PaK 38's. The pikemen's own run (203006004) is
+  # 50603937072... (2026-09-01).
   'mfr-warlord-store:italian-wars-swiss-pikemen-at-order': ['5060200849064']
-  # THE ACHTUNG PANZER CARD PACKS vs THE TANK CREWS. `5060917993067` and `5060917993081` are each
-  # claimed by a `403013012`/`403014015` tank crew AND by a `4899100xxCARDS` deck. Both families
-  # sit in the same barcode block, so the arithmetic does NOT discriminate -- what does is who
-  # says it: Warlord's own store, the frozen import and two retailers all put these values on the
-  # tank crews, while one retailer alone puts them on the card packs.
+  # These are the barcodes of the tank crews 403013012 and 403014015 in Warlord's own store, the old import and at two
+  # retailers. Goblin Gaming alone has them on the card packs (2026-09-01).
   'ret-goblingaming:achtung-panzer-vital-intelligence-british-cards': ['5060917993067']
   'ret-goblingaming:achtung-panzer-vital-intelligence-german-cards': ['5060917993081']
-  # PARACADUTISTI COMMANDERS vs THE ZiS-3. `5060917997539` is 17 from `403205803`, and `403414002`
-  # already has its own `5060917997171` (and its `K` twin `…997133`) 368 away.
+  # This barcode is near that of 403205803, so it is the Paracadutisti commanders'. The ZiS-3 (403414002) has its own
+  # 5060917997171 (2026-09-01).
   'ret-tistaminis:bolt-action-soviet-zis-3-divisional-gun-with-soviet-naval-brigade-crew': ['5060917997539']
-  # MARCH OF THE FAITHFUL vs GENYA NO YOKAI. Para Bellum numbers `PBYR401` `5213009018739`, so
-  # `PBYR402` is `…018746`. `PBW6114`'s own `PBW` neighbours are scattered across the range and
-  # form no block. Both claims come from the same frozen import, so only the arithmetic decides.
+  # Para Bellum's PBYR401 is 5213009018739, so ...018746 is that of PBYR402, Genya no Yokai, and not PBW6114's
+  # (2026-09-01).
   'legacy-catalog:para-bellum/conquest/hundred-kingdoms/march-of-the-faithful': ['5213009018746']
-  # EARTH FATE DECK vs ROYAL RIFLE CORPS. `0812152030060` falls between `WYR40102` (`…030053`) and
-  # `WYR40104` (`…030077`) -- the `WYR401xx` block, which is `WYR40103`. The wrong claim carries
-  # its own tell: Wyrd's store row for it is handle `copy-of-poker-fate-deck-earth`, a duplicated
-  # listing that kept the source product's barcode.
+  # This barcode is between those of WYR40102 (...030053) and WYR40104 (...030077), so it is that of WYR40103, Royal
+  # Rifle Corps. Wyrd's page of the deck is a copy of another page and kept its barcode (2026-09-01).
   'legacy-catalog:wyrd-games/the-other-side/abyssinia/earth-fate-deck': ['0812152030060']
   'mfr-wyrd-store:copy-of-poker-fate-deck-earth': ['0812152030060']
-  # ARMADA EXTRA DICE vs BASILEAN SLOOP SQUADRONS. `MGARM101`-`105` run `…666402, 419, 433, 440`,
-  # so `MGARM106` is `…666457`; the `MGARB` block starts at `…666464`. This one is pure arithmetic
-  # and the cleanest of the eight.
+  # MGARM101 to 105 run from ...666402 to ...666440, so ...666457 is MGARM106's, the Extra Dice. The run of MGARB, the
+  # squadrons, begins at ...666464 (2026-09-01).
   'arc-tistaminis:/products/armada-basilean-sloop-squadrons-new': ['5060469666457']
   'legacy-catalog:mantic-games/armada/general/basilean-sloop-squadrons': ['5060469666457']
-  #
-  # NO VALUE LEAVES THE CATALOG. Every one of the eight is rejected from ONE side only and stays
-  # published on the other, which is the whole point of splitting rather than deleting: the box a
-  # consumer scans still resolves, and it resolves to the right product. The losing code keeps its
-  # own record and, where nothing else asserts a barcode for it, keeps no barcode -- which is what
-  # OBJECTIVES 5 asks for over a value that is known to be somebody else's.
-# `{source_id: {entity id: [barcodes to disbelieve]}}` -- rejectEans keyed by the code a listing is
+
+# `{source_id: {entity id: [barcodes to disbelieve]}}`: `rejectEans`, keyed by the code a listing is
 # filed under, for a listing that the evidence on `main` does not hold yet, or holds under the
 # barcode's own code. docs/adjudication.md says when that key is the right one.
 rejectEansByCode:
-  # --- GOBLINGAMING RE-FILED FIVE GW LISTINGS UNDER THE NEW CODES AND KEPT THE OLD BARCODES ----
-  # (2026-09-30, found by that night's acquisition run, 36690070733.) Between the 2026-09-29 and
-  # 2026-09-30 harvests goblingaming rewrote five of its GW pages as the boxes GW sells now: new
-  # title, new sku, new price, and GW's own copy and image for the new box. The variant barcode is
-  # the one field it did not touch. `/products/<handle>.json`, read 2026-09-30 one request per
-  # handle, dates every page 2020-2024 (`created_at`), so none is a new page; three had been
-  # unpublished and came back on 2026-09-29 (`published_at`), which is why the ledger meets them
-  # for the first time. GW's trade sheet on each pair:
-  #
-  #   listing, as titled now                  filed under  barcode kept   GW gives it to
-  #   Seraphon Hunters of Huanchi             99120208049  5011921182060  99120208029 WARCRY: HUNTERS OF HUANCHI
-  #   Cities of Sigmar Wildercorps Hunters    99120202076  5011921203345  99120202051 WARCRY: WILDERCORPS HUNTERS
-  #   Disciples of Tzeentch Magister On Disc  99120201216  5011921135776  99129915057 MAGISTER ON DISC OF TZEENTCH
-  #   Skaven Plaguepack                       99120206062  5011921200238  60120706002 WHU: SKABBIKS PLAGUEPACK (ENG)
-  #   Slaves To Darkness Chaos Legionnaires   99120201251  5011921173785  99120201138 WARCRY: CHAOS LEGIONAIRES
-  #
-  # and each new code has a barcode of its own there (...261468, ...261536, ...253616, ...254408,
-  # ...261000), while every old code sits under Deletions.
-  #
-  # THE LISTING IS THE NEW BOX, SO THE BARCODE IS THE WRONG PART, not the sku. Title, sku and
-  # price moved together: the Wildercorps and Legionnaires pages read "Warcry ..." at 35.15 under
-  # the old codes on 2026-09-29 and now read the army names at 38.00 and 38.95, against GW's 38
-  # for the new boxes. The copy is GW's copy for the new box, and the "Stock Coming" a trade
-  # account orders today is the new box, because the old one is deleted. ret-tistaminis gives
-  # SKAVEN: PLAGUEPACK GW's own ...254408. The same store did the same to the Ogor Mawtribes dice
-  # (`rejectEans` above). Moving these rows to the old codes with `reassignCodes` instead would put
-  # a live price and a shop page on boxes GW no longer supplies.
-  #
-  # THE NAMES ALONE WOULD SUGGEST `reassignCodes` FOR THE MAGISTER, and that is a count of words
-  # rather than evidence: GW's trade sheet writes the new code "D/T: MAGISTER ON DISC OF TZEENTCH",
-  # so the store's spelled-out "Disciples of Tzeentch" is nearer the old name. GW's own page for
-  # the new code is `disciples-of-tzeentch-magister-on-disc-of-tzeentch-2026`.
-  #
-  # NO PAIR IS ONE PRODUCT, so none is a `supersessions` link. GW's copy for its Warcry warband
-  # boxes (legacy-catalog carries it for the Teratic Cohort, the Pyregheists and others) lists an
-  # abilities card and fighter cards, and its copy for the three new army boxes
-  # says the Warcry rules are a free download. 60120706002 is the Warhammer Underworlds warband,
-  # a different product and not a regional edition: its code differs past the leading two digits.
-  # The magister's two codes may be one kit reboxed, and whether that is a lineage is for GW's
-  # register to show; this entry does not depend on it.
-  #
-  # KEYED BY CODE, not by listing, because three of these listings are in that nightly's ledger and
-  # not yet in `main`'s, and `main`'s holds the other two under the OLD codes with the old codes'
-  # own barcodes, which are right there. Every old code keeps its record and its barcode, which
-  # GW's trade sheet still asserts (so does gamenerdz, for the Huanchi, Legionnaires and magister
-  # barcodes), so no value leaves the catalog.
+  # Goblin Gaming turned five of its pages into those of GW's new boxes, with a new title, code, price and picture,
+  # and kept the old barcodes (read 2026-09-30). GW's trade sheet has these on the deleted 99120208029, 99120202051,
+  # 99129915057, 60120706002 and 99120201138, in this order, and others on the new codes. The shop sells the new
+  # boxes, so not `reassignCodes`. Four old ones are Warcry and Underworlds warbands, other products, and GW does not
+  # say whether the two magisters are one kit, so not `supersessions`.
   ret-goblingaming:
     games-workshop/99120208049: ['5011921182060']
     games-workshop/99120202076: ['5011921203345']
     games-workshop/99120201216: ['5011921135776']
     games-workshop/99120206062: ['5011921200238']
     games-workshop/99120201251: ['5011921173785']
+
 # `{id a release published: the id that record has now}`. Looked up for the ids in `joins`, `supersessions`,
 # `bundles` and `codeAliases`, when a record gets its id, and for the ids in withdrawn-eans.yaml. `preferEans`
-# and retained-eans.yaml need the id of now, and `warhub check` says when they have another. An entry does NOT
+# and retained-eans.yaml need the id of now, and `warhub check` says when they have another. An entry does not
 # move anything: it records that a rename happened, so a pointer written against the old spelling still lands.
 aliases:
-  # TWO RECORDS THAT CHANGED MANUFACTURER, 2026-09-01, and nothing else about them changed. Warlord
-  # Games resells Micro Art Studio's pre-painted Normandy terrain and Wargames Illustrated's
-  # magazine; the frozen import filed both under the shop it scraped them from, and the store's own
-  # vendor field says who makes them. Both are here because `withdrawn-eans.yaml` names them under
-  # the id the last release carried.
+  # withdrawn-eans.yaml names these by the id of the last release before they moved. Warlord resells Micro Art Studio's
+  # terrain and Wargames Illustrated's magazine, and the old import had both under Warlord until 2026-09-01. The page of
+  # White Dwarf 518 had no code until 2026-12-29.
+  games-workshop/white-dwarf-518-nov-25: games-workshop/60249999660
   warlord-games/H00133: micro-art-studio/H00133
   warlord-games/wargames-illustrated-wi432-december-2023-edition: wargames-illustrated/WI432
-# `{retired entity id: current entity id}`. BOTH records are published: the retired one keeps its
+
+# `{retired entity id: current entity id}`. Both records are published: the retired one keeps its
 # own productCode, its own primary `ean`, its own name/firstSeen and gains `supersededBy`; the
 # current one gains `supersedes`.
 supersessions:
+  # A `supersession-stale-code` in data/review/rehomed.yaml needs no entry. A shop lists one code of a pair below with
+  # the barcode of the other. The row goes to the product for which the maker states that barcode, which can be the
+  # retired one, as with the Mortisan Boneshaper (99070207021).
+
   games-workshop/60050599022: games-workshop/60050599036
   # Stormcrow Archers: CMON's own shop sells SIF512, Game Nerdz CMNSIF1512 with a later barcode (2026-12-28).
   cmon/CMNSIF512: cmon/CMNSIF1512
-  # --- SECRET WEAPON'S BASES UNDER THEIR NEW OWNER (2026-12-25) ----------------------------------
-  # Elrik's Hobbies casts Secret Weapon's bases anew and numbers the packs in its own way. A pair here has the
-  # same theme, edge, size and number of bases, by the old shop's text and the new shop's title. The old shop's
-  # Beveled Edge is the new one's Round Bases (the addresses of some of those pages still say beveled-edge), its
-  # Round Lip is Round Edge, its 01 to 04 are A to D, and its 25x70 mm is 70x25 mm: both shops show the same
-  # photographs. The largest ovals are measured anew: 95x120 mm is 120x92 mm, 168x106 mm is 170x105 mm, and
-  # 90x150 mm is 150x90 or 150x92 mm. Those are paired one by one, where the two shops' pictures show the same
-  # sculpt. Not linked: the 55 mm bases, one to a pack then and two now; Urban Rubble of 95x120 mm, whose new one
-  # is another casting; and nine large ovals whose pictures are missing or do not settle it (BATKB01, BBF90150,
+
+  # Not linked: Secret Weapon's 55 mm bases that were one to a pack and are two now, its Urban Rubble of 95x120 mm
+  # (now another casting), and nine large ovals whose pictures are missing or do not settle it (BATKB01, BBF90150,
   # BBFFB01, BDM90150, BFSKB01, BHBFB01, BHBKB01, BTSKB01, BUSKB01).
-  # Flagstone's Round Edge has names for ids because its new numbers belong to another theme (`rejectCodes`).
+
+  # Elrik's Hobbies casts Secret Weapon's bases anew under numbers of its own (2026-12-25). A pair has the same theme,
+  # edge, size and number of bases, and both shops show the same photographs. Beveled Edge is now Round Bases (some
+  # addresses there still say beveled-edge), 01 to 04 are A to D, and 25x70 mm is 70x25 mm. The largest ovals are
+  # measured anew: 95x120 mm is 120x92, 168x106 mm is 170x105, and 90x150 mm is 150x90 or 150x92. Those are paired one
+  # by one, where the pictures show the same sculpt.
   secret-weapon-miniatures/BAG2501: secret-weapon-miniatures/R25MM-AG-10
   secret-weapon-miniatures/BAG3201: secret-weapon-miniatures/R32MM-AG-10
   secret-weapon-miniatures/BAG4001: secret-weapon-miniatures/R40MM-AG-5
@@ -1714,6 +1234,7 @@ supersessions:
   secret-weapon-miniatures/BWCBB01: secret-weapon-miniatures/OV-70X25MM-WC-3
   secret-weapon-miniatures/BWCFB01: secret-weapon-miniatures/OV-120X92MM-WC-1
   secret-weapon-miniatures/BWCKB01: secret-weapon-miniatures/OV-170X105MM-WC-1
+  # Round Lip of the old shop is Round Edge in the new one.
   secret-weapon-miniatures/RLAG1001: secret-weapon-miniatures/RE100MM-AG-1
   secret-weapon-miniatures/RLAG1201: secret-weapon-miniatures/RE120MM-AG-1
   secret-weapon-miniatures/RLAG3001: secret-weapon-miniatures/RE30MM-AG-10
@@ -1778,6 +1299,7 @@ supersessions:
   secret-weapon-miniatures/RLDM5003: secret-weapon-miniatures/RE50MM-DM-C-1
   secret-weapon-miniatures/RLDM5004: secret-weapon-miniatures/RE50MM-DM-D-1
   secret-weapon-miniatures/RLDM8001: secret-weapon-miniatures/RE80MM-DM-1
+  # The new numbers of Flagstone's Round Edge belong to another theme (`rejectCodes`), so the ids here are names.
   secret-weapon-miniatures/RLFS1201: secret-weapon-miniatures/flagstone-round-edge-120mm
   secret-weapon-miniatures/RLFS3001: secret-weapon-miniatures/flagstone-round-edge-30mm-qty-10
   secret-weapon-miniatures/RLFS4001: secret-weapon-miniatures/flagstone-round-edge-40mm-qty-5
@@ -1902,14 +1424,10 @@ supersessions:
   secret-weapon-miniatures/RLWC5003: secret-weapon-miniatures/RE50MM-WC-C-1
   secret-weapon-miniatures/RLWC5004: secret-weapon-miniatures/RE50MM-WC-D-1
   secret-weapon-miniatures/RLWC8001: secret-weapon-miniatures/RE80MM-WC-1
-  # --- end of Secret Weapon's bases
   # Old Umbrey battlegroup box, 2024 and 2026. See the barcode entry under `rejectEans`.
   steamforged-games/SFIK-KDR210: steamforged-games/SFIK-KDR386
-  # --- GW trade repackaging (verified same-product via evidence + adversarial check, 2026-07-23;
-  # see docs/research/2026-07-23-gw-ean-conflicts.md for the rationale per item). The retired code's
-  # trade row is archived, so each archival record resolves discontinued on the existing lifecycle
-  # rules; the retired barcode is its own primary `ean`, no longer an additionalEans entry on the
-  # survivor.
+  # Re-boxed by Games Workshop with a new code and barcode. Each pair was checked to be the same product (2026-07-23,
+  # docs/research/2026-07-23-gw-ean-conflicts.md).
   # Dryads: 5011921062164 -> 5011921179398.
   games-workshop/99120204012: games-workshop/99120204035
   # Kustom Boosta-blasta: 5011921107995 -> 5011921157068.
@@ -1924,36 +1442,26 @@ supersessions:
   games-workshop/99120112040: games-workshop/99120112050
   # Legions Imperialis: Lightning Fighter Squadron: 5011921132133 -> 5011921188772.
   games-workshop/99121808004: games-workshop/99122608005
-  # AOS S/E + PAINT SET ENG/SPA/PORT/LATV/RM: 5011921260157 -> 5011921219322. Both rows are still
-  # live in the trade sheet, so the retired record stays `current` -- the link is the lineage, the
-  # status is whatever the evidence says.
-  games-workshop/52170218004: games-workshop/52170218003
-  # --- GW re-codes where the current code is the one GW's own webstore lists today.
+  # AOS S/E + PAINT SET ENG/SPA/PORT/LATV/RM: 5011921219322 -> 5011921260157, by GW's register of 2026-04-13.
+  games-workshop/52170218003: games-workshop/52170218004
+  # The Ogor Mawtribes dice of 2019 and of 2026: 5011921165988 -> 5011921274062, one name and one SS Code, 65-32.
+  games-workshop/99220213003: games-workshop/99220213005
+  # In the next four, the second code is the one GW's own webstore lists today.
   # Gutrot Spume: 99070201008 (5011921063765) -> 99120201240 (5011921259090).
   games-workshop/99070201008: games-workshop/99120201240
-  # Legio Custodes Telemon Arachnus Storm Cannon: legacy 99853008187 -> webstore 99550108187.
-  # Neither side carries a barcode; this is pure code lineage.
+  # Legio Custodes Telemon Arachnus Storm Cannon: the first code is from the old import. Neither has a barcode.
   games-workshop/99853008187: games-workshop/99550108187
-  # T'au Empire Ethereal: clampack 99070113003 (5011921066735) -> plastic kit 99120113104. The
-  # retired code is the one carrying the barcode -- the trade sheet has not been re-cut yet, so a
-  # scan of 5011921066735 lands on the archival record and follows `supersededBy` forward.
+  # T'au Empire Ethereal: clampack 99070113003 (5011921066735) -> plastic kit 99120113104. Only the first has a
+  # barcode, because the trade sheet is not re-cut yet.
   games-workshop/99070113003: games-workshop/99120113104
-  # The Three Hunters: 99061499084 -> 99121499041. Retired code attested only by the legacy import
-  # and carries no barcode of its own.
+  # The Three Hunters: only the old import has the first code, and no barcode for it.
   games-workshop/99061499084: games-workshop/99121499041
-  # Basilean Army repackaged for KoW 3rd edition (same contents): MGKWB108 (5060469664330) ->
-  # MGKWB112 (5060924985581).
+  # Basilean Army, repackaged for Kings of War 3rd edition, same contents: 5060469664330 -> 5060924985581.
   mantic-games/MGKWB108: mantic-games/MGKWB112
-  # NOTE: the Italian/Spanish AoS intro sets (age-of-sigmar-set-di-presentazione-ita /
-  # -introductorio-esp) are also repackaging, but their surviving entity has no resolved product
-  # code (name-slug id), so there is no stable id to link -- documented in the conflicts review doc
-  # as needs-direction rather than declared here.
-  # --- Ten links the register writes backwards (corrected 2026-12-23). Its row says the first code
-  # here replaced the second, and three things say otherwise: GW's own store sells the second code
-  # and not the first, the second has the later barcode, and the change dates match the boxes the
-  # second code belongs to (for the five Blood Bowl teams and the Ogre, the edition of November
-  # 2020). data/review/supersession-proposals.yaml lists the register's rows as
-  # `contradicts-declared`.
+  # GW's register has these ten the wrong way round (2026-12-23). GW's own store sells the second code and not the
+  # first, the second has the later barcode, and the change dates match the boxes of the second (for the five Blood
+  # Bowl teams and the Ogre, the edition of November 2020). data/review/supersession-proposals.yaml calls the
+  # register's rows `contradicts-declared`.
   games-workshop/99070117009: games-workshop/99070117018
   games-workshop/99120199094: games-workshop/99120199098
   games-workshop/99120199095: games-workshop/99120199099
@@ -1964,18 +1472,17 @@ supersessions:
   games-workshop/99120906001: games-workshop/99120906002
   games-workshop/99120908001: games-workshop/99120908002
   games-workshop/99120999001: games-workshop/99120999011
-  # --- Same product and same SS Code across the change, and no register row for it.
-  # Assault Squad (48-09), 2018 box to 2020 box. This link pointed at the Primaris Intercessors
-  # until 2026-12-23. Karanak and the Loonboss on Giant Cave Squig are re-codes a shop's restocked
-  # listing ran into: radaddel's listings of both carry the old barcode and then the new one.
+  # Karanak and the Loonboss on Giant Cave Squig: the register has no row, but the SS Code (GW's short code, such as
+  # 91-07) is the same, and radaddel's listings of both carry the old barcode and then the new one (2026-12-23).
   games-workshop/99079915006: games-workshop/99129915081
   games-workshop/99120209103: games-workshop/99120209154
-  # NOT LINKED, though the register has a row for each: White Dwarf 480 to 479 (60249999622,
-  # 60249999621: two issues of a magazine) and the Malevolent Masks card deck to the Void War Bases
-  # (60050799011, 99120199133: the register reused a line).
-  # --- The product page is older than the code on it (2026-12-23). GW's store numbers its pages in
-  # order, so a page's number dates it. Each page below was made while the first code was on sale and
-  # carries the second one now: GW changed the code and kept the product.
+
+  # Not linked, though the register has a row for each: White Dwarf 480 to 479 (60249999622, 60249999621) are two
+  # issues of a magazine. For the Malevolent Masks cards and the Void War Bases (60050799011, 99120199133) the
+  # register reused a line.
+
+  # GW's store numbers its pages in order, so a page's number dates it. Each page here was made while the first code
+  # was on sale and carries the second one now, so GW changed the code and kept the product (2026-12-23).
   games-workshop/99121499047: games-workshop/99121499049
   games-workshop/99120599047: games-workshop/99120599051
   games-workshop/99120599048: games-workshop/99120599052
@@ -2034,8 +1541,8 @@ supersessions:
   games-workshop/99079915010: games-workshop/99129915084
   games-workshop/99079915011: games-workshop/99129915085
   games-workshop/99070201027: games-workshop/99120201220
-  # --- One kit, re-boxed. The SS Code is the same, the barcode is later, and no other kit has ever
-  # been sold under the name. An SS Code alone proves nothing: GW gives it to the new sculpt too.
+  # One kit in a new box: the SS Code is the same, the barcode is later, and no other kit has ever been sold under the
+  # name. An SS Code alone proves nothing, because GW gives it to the new sculpt too.
   games-workshop/99120105076: games-workshop/99120105107
   games-workshop/99120103017: games-workshop/99120103084
   games-workshop/99120103054: games-workshop/99120103093
@@ -2053,31 +1560,27 @@ supersessions:
   games-workshop/99120999005: games-workshop/99120999019
   games-workshop/99120999006: games-workshop/99120999018
   games-workshop/99120205017: games-workshop/99120205047
-  # Two rows of GW's register whose other side the catalog had not met when the block below was made.
+  # From GW's register of code changes, like the long list below.
   games-workshop/54170101001: games-workshop/54170101002
   games-workshop/99229999177: games-workshop/99229999193
-  # NOT LINKED, because the contents differ or could not be shown to be the same:
-  #   * The 19 Kill Team boxes re-coded together in 2024 (5011921228836 to ...229079, Kommandos
-  #     99120103108 to 99120103124 and so on). GW re-boxed them with a new token sheet for the new
-  #     edition.
-  #   * The Warcry boxes sold again for Age of Sigmar (Ogroid Myrmidon, Fomoroid Crusher, Mindstealer
-  #     Sphiranx, Khainite Shadowstalkers, Chaotic Beasts, Royal Beastflayers). A Warcry box held
-  #     fighter and ability cards.
-  #   * Wave Serpent (99120104081) and Wave Serpent/Falcon (99120104106): the new box also builds a
-  #     Falcon, which used to be a kit of its own. War Walker (99120104078) and War Walkers
-  #     (99120104107): one model, then two.
-  #   * New sculpts under the old SS Code: Terminator Assault Squad, Raptors 99120102259, Guardians,
-  #     Genestealers, Hormagaunts, Chaos Warriors, Ogor Gluttons, Ironguts, Leman Russ, Cadian Shock
-  #     Troops, Deadwalker Zombies 99120207051.
-  # --- Bulk-promoted from data/review/supersession-proposals.yaml (2026-07-30): the `ready`
-  # bucket of GW's own "Code Changes" register -- edges where BOTH sides already resolve to
-  # their own distinct entity, so declaring the link adds lineage without inventing a record.
-  # `warhub products` writes that file; the other buckets in it are NOT paste-ready and each has its
-  # own reason. Chains are expected and legal here (a code re-coded twice, or a discontinued region
-  # folding into another); cycles are not, and both directions of a self-contradicting pair are
-  # kept out of this block.
+
+  # Not linked, because the contents differ or could not be shown to be the same: the 19 Kill Team boxes re-coded
+  # together in 2024, which have a new token sheet (5011921228836 to ...229079, Kommandos 99120103108 to 99120103124
+  # and so on), and the Warcry boxes sold again for Age of Sigmar, which held cards before (Ogroid Myrmidon, Fomoroid
+  # Crusher, Mindstealer Sphiranx, Khainite Shadowstalkers, Chaotic Beasts, Royal Beastflayers).
+
+  # Not linked, because the models differ: Wave Serpent 99120104081 and Wave Serpent/Falcon 99120104106 (it also
+  # builds a Falcon), War Walker 99120104078 and War Walkers 99120104107 (one, then two), and new sculpts under the
+  # old SS Code: Terminator Assault Squad, Raptors 99120102259, Guardians, Genestealers, Hormagaunts, Chaos Warriors,
+  # Ogor Gluttons, Ironguts, Leman Russ, Cadian Shock Troops, Deadwalker Zombies 99120207051.
+
+  # From GW's register of code changes, by data/review/supersession-proposals.yaml: the rows where both codes have a
+  # record of their own (2026-07-30). Chains are right, because a code can change twice, or the box of a region can
+  # give way to another. A pair that the register states in both directions is left out.
   games-workshop/01040299086: games-workshop/01040299156
+  games-workshop/02010299046: games-workshop/02010299050
   games-workshop/02040299086: games-workshop/02040299156
+  games-workshop/03010299046: games-workshop/03010299050
   games-workshop/03040299086: games-workshop/03040299156
   games-workshop/04040299086: games-workshop/04040299156
   games-workshop/52170206001: games-workshop/52170206002
@@ -2751,13 +2254,7 @@ supersessions:
   games-workshop/99239999105: games-workshop/99239999120
   games-workshop/99239999106: games-workshop/99239999118
   games-workshop/99440199140: games-workshop/99440199081
-  # --- Bulk-promoted from data/review/supersession-proposals.yaml (2026-07-30): the `ready`
-  # bucket of GW's own "Code Changes" register -- edges where BOTH sides already resolve to
-  # their own distinct entity, so declaring the link adds lineage without inventing a record.
-  # `warhub products` writes that file; the other buckets in it are NOT paste-ready and each has its
-  # own reason. Chains are expected and legal here (a code re-coded twice, or a discontinued region
-  # folding into another); cycles are not, and both directions of a self-contradicting pair are
-  # kept out of this block.
+  # More rows of GW's register, by the same rule (2026-07-30).
   games-workshop/99070101015: games-workshop/99070101057
   games-workshop/99070101032: games-workshop/99070101053
   games-workshop/99070101040: games-workshop/99070101059
@@ -2842,43 +2339,34 @@ supersessions:
   games-workshop/99170199015: games-workshop/99170199014
   games-workshop/99170199019: games-workshop/99170199014
   games-workshop/99239999075: games-workshop/99239999129
-  # --- The `merged-with-survivor` bucket (2026-07-30). These retired codes ARE observed, but
-  # every observation of them resolved INTO the survivor, so declaring the pair is not
-  # a no-op paste: it splits the record back apart. Each is a clean 1:1 edge from GW's register
-  # with distinct barcodes on both sides and a change date -- the same shape as the eight
-  # hand-verified pairs above.
+  # Rows of GW's register whose retired code had no record, because all its rows had joined the later product. The
+  # link keeps the two apart. Each has a barcode on both sides and a change date (2026-07-30).
   games-workshop/99070117003: games-workshop/99070117012  # Biophagus, 2021-11-29
   games-workshop/99120108034: games-workshop/99120108058  # Canoness, 2021-09-06
   games-workshop/99120116009: games-workshop/99120116031  # Corpuscarii Electro-Priests, 2021-04-19
-  # The last two of that bucket. GW's China Order Form lists each retired code with its own retired
-  # barcode, so each has an observation of its own once it is split off.
+  # The same. GW's China Order Form lists each retired code with its own retired barcode.
   games-workshop/99070207021: games-workshop/99120207208  # Mortisan Boneshaper, 2026-03-09
   games-workshop/99120209100: games-workshop/99120209152  # Boingrot Bounderz, 2025-03-10
-  # --- Adjudicated out of the `conflicting` bucket (2026-07-31). Each of these retired codes was
-  # claimed by several survivors; the winner is the only claimant that keeps the retired code's own
-  # GW SS Code and is still listed in the current trade master. Full reasoning per pair, and the
-  # decision to leave the other 6 conflicting codes undeclared, in the review write-up.
-  # Rabble-Rowza: 5011921211593 -> 5011921254576. Four rival claimants are batch noise (different
-  # SS Codes). The retired code is still in every current order form, so its record stays `current`.
+  # GW's register names several successors for each of these. The one here is the only one that keeps the SS Code of
+  # the retired code and is still in the trade master (2026-07-31). Six more such codes were left without a link.
+  # Rabble-Rowza: 5011921211593 -> 5011921254576. The four others have different SS Codes. The retired code is still
+  # in every current order form, so it stays `current`.
   games-workshop/99070209011: games-workshop/99120209141
-  # Deadwalker Zombies: 5011921196043 -> 5011921257119. Both claimants share SS Code 91-07; only
-  # this one is still listed. Do NOT also declare -> 99120207092: that rival comes from a
-  # chronologically inverted row and is itself dead. Direction certain; only immediacy is not.
+  # Deadwalker Zombies: 5011921196043 -> 5011921257119, both SS Code 91-07. Do not link it to 99120207092 as well:
+  # that row of the register has the dates in the wrong order, and the code is no longer listed.
   games-workshop/99120207141: games-workshop/99120207234
-  # Kragnos: the register asserts BOTH directions (080->087 on 2021-08-30, 087->080 on 2021-09-13)
-  # and the LATER row is the wrong one -- 080 has a Deletions row and appears in no current sheet.
-  # "Latest row wins" would pick the dead direction; liveness is what decides it.
+  # Kragnos: the register has both directions, 2021-08-30 and 2021-09-13. The later row is the wrong one: 99120209080
+  # is among GW's deletions and is in no current sheet.
   games-workshop/99120209080: games-workshop/99120209087
-  # Aeldari Guardians: a genuine flip-flop, not a bad row -- 067 -> 091 -> 067 -> 091 across
-  # 2022-2024, every row true. A one-value map holds only the net result, and 091 is the terminal
-  # live state.
+  # Aeldari Guardians: by true rows of the register, 067 and 091 took turns from 2022 to 2024. 091 is still sold.
   games-workshop/99120104067: games-workshop/99120104091
-  # --- Old boxes of GW's archived webstore, and the box after each (2026-12-24). The register begins in
-  # 2020, so it does not know what became of a box of 2014. GW's own pages do, in three ways. Left out
-  # on purpose: eleven boxes that doubled their models under the same name (12 Hunter Orcs, then 24),
-  # Start Collecting! boxes that lost their rules sheet, paint and book bundles, and Warcry boxes.
-  # The page id: GW's store keeps one for a product while the code on it changes, today's store still
-  # has the ids of the archived pages, and it agrees with each of the 153 links the register gave us.
+
+  # Old boxes of GW's archived webstore and the box after each, which GW's own pages show in three ways (2026-12-24).
+  # The register begins in 2020. Left out: eleven boxes that doubled their models under one name (12 Hunter Orcs, then
+  # 24), Start Collecting! boxes that lost their rules sheet, paint and book bundles, and Warcry boxes.
+
+  # The page id: GW's store keeps one for a product while the code on it changes, today's store still has the ids of
+  # the archived pages, and it agrees with each of the 153 links the register gave us.
   games-workshop/99070104001: games-workshop/99070104004  # Farseer
   games-workshop/99070112003: games-workshop/99070112006  # Succubus
   games-workshop/99079915002: games-workshop/99129915082  # Poxbringer
@@ -3015,10 +2503,11 @@ supersessions:
   games-workshop/99810103008: games-workshop/99810103024  # Ghazghkull Thraka
   games-workshop/99810103013: games-workshop/99810103025  # Ork Kommandos
   games-workshop/99810201008: games-workshop/99810201040  # Scyla Anfingrimm
+
 # `{key of a row: the maker's code}`, for a row whose number is missing or is another product's. The row joins
 # the product with this code. The shop's own number is kept beside it, unless the code only completes it.
 reassignCodes:
-  # The other article numbers of this shop come from its software, so none is read. This one is the maker's (2026-12-27).
+  # This shop's other article numbers come from its software, so none is read. This one is the maker's (2026-12-27).
   'mfr-bear-cavalry:muck-mire-trench-crusade-basing-set-copy': BC050101
   # `ASM` is the distributor's prefix, and the box has Mantic's title (2026-12-25).
   'ret-gamenerdz:/hellboy-the-board-game-the-wild-hunt-expansion': MGHB102
@@ -3083,9 +2572,9 @@ reassignCodes:
   'mfr-elriks:weathering-pigment-dark-yellow': WP1023
   # Turbo Dork's shop prints the number on the listing it keeps for shops, and none on this one (2026-12-23).
   'mfr-turbodork:silicone-mixing-sticks': TDK055854
-  # --- VALLEJO BOXES A SHOP LISTS WITHOUT VALLEJO'S NUMBER (2026-12-23). radaddel uses numbers of
-  # its own. Six Game Color sets are told by their barcode (8429551, the code, a check digit), the
-  # others by the one box of that name in Vallejo's own shop. goblingaming cut 70.326 to VAL326.
+  # Vallejo's boxes that a shop lists without its number (2026-12-23). Radaddel uses numbers of its own. Six Game
+  # Color sets are told by their barcode (8429551, the code, a check digit), the others by the one box of that name in
+  # Vallejo's own shop. Goblin Gaming cut 70.326 to VAL326.
   'ret-radaddel:vallejo-airbrush-cleaning-pot-26005': '26005'
   'ret-goblingaming:panzer-aces-17ml-russian-tank-crew-ii': '70326'
   'ret-radaddel:game-color-set-skin-tone': '72187'
@@ -3116,9 +2605,8 @@ reassignCodes:
   'ret-radaddel:tmm-paint-set-aged-metal': '77258'
   'ret-radaddel:tmm-starter-set': '77272'
   'ret-radaddel:vallejo-metal-set-metallic-panel': '77601'
-  # --- WARLORD GAVE A DICE CODE TO NEW DICE (2026-12-23). goblingaming and tistaminis sell the Grey
-  # Rift Dice as 452600002, an early number for what Warlord sells as 452610002. Warlord's store now
-  # uses 452600002 for the Yellow and White gem dice (5061106610369, in one run with 452600001).
+  # Both shops sell the Grey Rift Dice as 452600002, an early number for what Warlord sells as 452610002. Warlord now
+  # uses 452600002 for the Yellow and White gem dice (5061106610369, 2026-12-23).
   'ret-goblingaming:grey-rift-dice-konflikt-47': '452610002'
   'ret-tistaminis:konflikt-47-rift-dice-grey': '452610002'
   # Wyrd's promotion filed three products a second time under `<code>-GIFT`, "(Promotional Gift)" in
@@ -3127,47 +2615,22 @@ reassignCodes:
   'mfr-wyrd-store:m4e-alternative-pale-rider-promotional-gift-sca_clone_freegift': 'WYR21538'
   'mfr-wyrd-store:m4e-miss-tique-promotional-gift-sca_clone_freegift': 'WYR21530'
   'mfr-wyrd-store:m4e-salty-seadevil-promotional-gift-sca_clone_freegift': 'WYR21513'
-  # --- FOUR STALE OR MISTYPED CATALOGUE NUMBERS (2026-09-02, from the `multi-code-entity` report)
-  # tistaminis' "Rotten Harvest It's Alive!" row has sku WYR21432 and It's Alive's barcode
-  # 812152034464 (the import, gamenerdz, goblingaming and Wyrd's store agree); WYR21432 is Wyrd's
-  # separate LGS-promo "Dr. Frank N. Steen -- Even Wilder" listing. goblingaming lists the Farseer
-  # and the Raider under their 2010 codes with the CURRENT barcodes GW's trade sheet assigns to
-  # 99070104011 and 99120112046 -- a shop's catalogue number gone stale across a re-code, and no
-  # source attests the old codes as products. tistaminis dropped the S of Mantic's Nightstalkers
-  # prefix (MGKWNS308 on Mantic's own store and the import; no MGKWN308 anywhere else).
+  # The sku says WYR21432, which is Wyrd's "Dr. Frank N. Steen -- Even Wilder". The barcode, 812152034464, is that of
+  # It's Alive in Wyrd's own store and three other sources (2026-09-02).
   'ret-tistaminis:malifaux-limited-edition-rotten-harvest-it-s-alive': 'WYR21431'
+  # Goblin Gaming has the codes of 2010 with the barcodes that GW's trade sheet gives to these codes (2026-09-02).
   'ret-goblingaming:eldar-farseer': '99070104011'
   'ret-goblingaming:dark-eldar-raider': '99120112046'
+  # Tistaminis dropped the S of the prefix. Mantic's own store has MGKWNS308 (2026-09-02).
   'ret-tistaminis:kings-of-war-scarecrows-doppelgangers-regiment': 'MGKWNS308'
-  # --- TWO GW PAINTS + TOOLS SETS, THREE YEARS APART (2026-08-27) ------------------------------
-  # `games-workshop/warhammer-40-000-paints-tools-set` was ONE record holding two products, because
-  # radaddel articles 126289 and 135801 both carry that exact title and neither had a product code
-  # to tell them apart by -- GW's own trade sheet carries neither barcode.
-  #
-  # They are two editions. 5011921196951 is the 2023 European multi-language set (JB-Spielwaren
-  # pairs that EAN with GW code 54170199001 and the title "WARHAMMER 40K PAINTS+TOOLS
-  # GER/FRE/ITA/DUT/CZ/SLV"; Ultrajeux lists its 2023 paint contents). 5011921260256 is the 2026
-  # set, released July 2026, with a completely different paint list. Coding the 2023 article splits
-  # them; the 2026 one keeps its barcode identity, since no trade listing exposes an 11-digit code
-  # for it yet -- retailers carry only `60-12`.
+  # Radaddel has one title for two editions (2026-08-27). These are the European set of 2023, 5011921196951, which
+  # JB-Spielwaren lists as 54170199001. The set of July 2026, 5011921260256, has other paints.
   'ret-radaddel:/warhammer-40.000-paints-tools-set': '54170199001'
   'ret-radaddel:warhammer-40-000-paints-tools-set': '54170199001'
-  # --- CORVUS BELLI'S SUFFIX IS PART OF THE IDENTITY ON NINE BASES (2026-08-27, 2026-12-25) -----
-  # `corvus-belli`'s codePattern names `(?P<code>\d{6})` as the identity and drops a trailing
-  # `-NNNN`, because Corvus writes the same product both ways and 338 of the 340 bases that appear
-  # in both forms carry the SAME barcode on both -- so the bare form is a truncation, not a
-  # different product. That is right for all but nine.
-  #
-  # ON NINE IT IS WRONG, and measured: those bases carry MORE THAN ONE distinct suffix, and in all
-  # nine the suffixes are different products -- `281131-1018` is the Kosmoflot Support Pack while
-  # `281131-1038` is the 1st Highlander S.A.S. Stripping fuses them.
-  #
-  # NOT STRIPPING IS NOT THE ANSWER, and that was measured too rather than assumed: keeping the
-  # suffix splits 49 pairs that ARE one product (a bare row with no barcode, plus its suffixed
-  # twin, e.g. `280058` and `280058-1135` both "Dire Foes Mission Pack 15: Barrenlands"). It fixes
-  # 6 and breaks 49. The rule stays, and the exceptions are corrected here by hand -- which is
-  # what a per-observation override is for. Only the MINORITY product on each base is moved, so the
-  # majority keeps the bare id and nothing else shifts.
+  # Corvus Belli writes most numbers with and without `-NNNN`, and 338 of 340 such bases have one barcode on both
+  # forms, so its rule drops the suffix. On the bases here the suffixes are different products: 281131-1018 is the
+  # Kosmoflot Support Pack, 281131-1038 the 1st Highlander S.A.S. The one with fewer rows gets its whole number, and
+  # the other keeps the base (2026-08-27, 2026-12-25).
   'ret-gamenerdz:/infinity-ariadna-1st-highlander-s-a-s-chain-rifle': '281131-1038'
   'ret-goblingaming:1st-highlander-s-a-s-chain-rifle': '281131-1038'
   'mfr-corvus-belli:infinity:1st-highlander-s-a-s-chain-rifle': '281131-1038'
@@ -3184,8 +2647,8 @@ reassignCodes:
   'ret-goblingaming:kestrel-expansion-pack-gamma': '281243-1131'
   'ret-gamenerdz:/infinity-panoceania-kestrel-expansion-pack-gamma': '281243-1131'
   'mfr-corvus-belli:infinity:kestrel-expansion-pack-gamma': '281243-1131'
-  # Three more in 2026: the box that had the base first keeps it (Thamyris the Aoidos, Dragoes, the
-  # Caledonian characters).
+  # Three more in 2026: the box that had the base first keeps it (Thamyris the Aoidos, Dragoes, the Caledonian
+  # characters).
   'mfr-corvus-belli:infinity:aleph-rebot-remotes-pack': '280892-1210'
   'ret-gamenerdz:/infinity-essentials-aleph-rebot-remotes-pack': '280892-1210'
   'ret-gamenerdz:/infinity-essentials-aleph-rebot-remotes-pack-preorder': '280892-1210'
@@ -3195,193 +2658,64 @@ reassignCodes:
   'mfr-corvus-belli:infinity:panoceania-kestrel-action-pack': '281256-1259'
   'ret-gamenerdz:/infinity-panoceania-kestrel-action-pack': '281256-1259'
   'ret-gamenerdz:/infinity-panoceania-kestrel-action-pack-preorder': '281256-1259'
-  # Operation Kaldstrom is the odd one on 280034; the Betrayal Characters Pack rows (three sources
-  # plus a bare gamenerdz row carrying the same barcode) keep the base.
+  # Operation Kaldstrom is the odd one on 280034. The Betrayal Characters Pack has more sources and keeps the base.
   'seed-curated:corvus-belli/operation-kaldstrom': '280034-0878'
-  # --- THE SHOP'S OWN NUMBER OF A BOOK WITH A CHOICE OF LANGUAGE (2026-12-25) -------------------
-  # `286100` stands for the deck in any language; `286101` is the Spanish one and `286103` the English,
-  # which is the one these rows describe.
+  # The shop has a number for a book in any language and one for each language: `286100` is the deck, `286101` the
+  # Spanish one and `286103` the English, which is the one these rows describe (2026-12-25).
   'legacy-catalog:corvus-belli/infinity/general/operations-deck': '286103'
   'legacy-catalog:corvus-belli/infinity/general/infinity-aftermath-limited-edition': '288003'
   'legacy-catalog:corvus-belli/infinity/general/infinity-endsong': '288303'
   'legacy-catalog:corvus-belli/infinity/general/outrage': '289303'
-  # --- THE LAST SIX FUSED RECORDS (2026-08-27) -------------------------------------------------
-  # Five are one shape: `legacy-catalog` carries ANOTHER code's barcode, and because a second
-  # source asserts that barcode under its real code, the wrong value wins its own code's vote and
-  # a count of the sources does not show it. Each name is identical on both codes -- these are
-  # re-codes and book/bundle pairs, not different products with different names -- so the name
-  # cannot discriminate and the standing rule applies unopposed: the barcode identifies the box,
-  # the SKU is a catalogue number. Moving the row splits the records without asserting lineage.
-  #
-  # Claws of Karanak: GW's trade sheet calls 99120201148 "WARCRY: CLAWS OF KARANAK" (5011921182114)
-  # and 99120201247 "BLADES OF KHORNE: CLAWS OF KARANAK" (5011921259533) -- two releases of one
-  # sculpt. legacy has the Warcry barcode on the Blades code.
+  # The next seven rows have the barcode of another code, and a second source states it under its real code. Both
+  # codes have the same name, so the barcode decides (2026-08-27).
+  # Claws of Karanak: GW's trade sheet has a Warcry box, 99120201148 (5011921182114), and one for Blades of Khorne,
+  # 99120201247 (5011921259533). The old import has the Warcry barcode on the second.
   'legacy-catalog:games-workshop/age-of-sigmar/grand-alliance-chaos/claws-of-karanak': '99120201148'
   # Volturnos / Akhelian King is one dual-build kit re-coded 99120219017 -> 99120219028; the trade
   # sheet gives each code its own barcode and three rows carry the retired code's.
   'legacy-catalog:games-workshop/age-of-sigmar/grand-alliance-order/akhelian-king': '99120219017'
   'legacy-catalog:games-workshop/age-of-sigmar/grand-alliance-order/volturnos-high-king-of-the-deep': '99120219017'
   'ret-goblingaming:volturnos-high-king-of-the-deep': '99120219017'
-  # Three Warlord books where the ISBN belongs to the plain book and legacy hung it on the
-  # code Warlord's own store gives a different barcode: Hail Caesar Army Lists (101010003 per
-  # ret-goblingaming), Glory Hallelujah! (WG-BP009 per ret-goblingaming), Iron Coffins
-  # (481010002 per ret-tistaminis -- the same book/bundle split as Armies of the United States).
+  # Three Warlord books. The ISBN belongs to the plain book, but the old import has it on a code with another barcode
+  # in Warlord's store. Goblin Gaming states it for the first two codes here, Tistaminis for the third.
   'legacy-catalog:warlord-games/hail-caesar/german/hail-caesar-army-lists-biblical-to-early-medieval-supplement': '101010003'
   'legacy-catalog:warlord-games/bolt-action/american/glory-hallelujah': 'WG-BP009'
   'legacy-catalog:warlord-games/achtung-panzer/british/iron-coffins-achtung-panzer-supplement-with-stanley-christopherson-special-miniature': '481010002'
-  # --- RE-CODE BRIDGES: RIGHT BARCODE, STALE CATALOGUE NUMBER (5 rows, 2026-08-27) -------------
-  # Each is a retailer listing the CURRENT product code while scanning the RETIRED code's barcode.
-  # Both codes carry the same product name -- it is the same product re-coded -- so the name cannot
-  # discriminate and the repo's standing rule applies unopposed: the barcode identifies the box in
-  # hand, the SKU is the lister's catalogue number and it goes stale across a re-code. Moving the
-  # row splits the two records WITHOUT asserting that one supersedes the other; that is a separate
-  # claim needing GW's own register, which does not make it.
+  # Goblin Gaming lists the current code with the barcode of the retired one. The product has the same name under
+  # both, so the barcode decides (2026-08-27).
   'ret-goblingaming:karanak-the-hound-of-vengeance': '99079915006'
   'ret-goblingaming:lord-of-blight': '99070201029'
   'ret-goblingaming:nurgle-rotbringers-lord-of-plagues': '99070201028'
   'ret-goblingaming:rotbringer-sorcerer-age-of-sigmar-2021': '99070201027'
   'ret-goblingaming:vagrantsong-seance-scenario-pack': 'WYR11604'
-  # --- WRONG CODE, RIGHT BARCODE (2 rows, 2026-08-27) ------------------------------------------
-  # The mirror of the block above: here the barcode is corroborated and the SKU is the typo, so the
-  # row moves rather than losing its barcode.
-  #
-  # Corvus Belli's in-house barcodes encode the code (820 of its observations start with their own
-  # 6 digits). This row's sku says 281118 while its barcode says 280760 AND its name says Varangian
-  # Guard, which `ret-gamenerdz` independently codes 280760. Two signals against the sku.
+  # The sku says 281118, but the barcode begins with 280760, as Corvus Belli's barcodes begin with the code, and
+  # gamenerdz has the Varangian Guard as 280760 (2026-08-27).
   'ret-goblingaming:varangian-guard-submachine-gun-infinity-the-game': '280760'
-  # A doubled letter: `WCAA06P03` appears exactly once against five `WCA…` Warcrow codes from the
-  # same store, same barcode and same product name as goblingaming's `WCA06P03`.
+  # A doubled letter, WCAA06P03. Goblin Gaming has the same barcode and name under WCA06P03 (2026-08-27).
   'ret-gamenerdz:/warcrow-frost-dice-set': 'WCA06P03'
-  #
-  # --- WARCRY WARBANDS SOLD UNDER TWO GW CODES (3 rows, 2026-08-27) ---------------------------
-  # Found by the same test. Here the NAME does discriminate and it points the other way: GW sells
-  # these warbands under both an army code and a WARCRY code, the rows say Warcry, and their
-  # barcodes are the Warcry code's. Placed by barcode, which the name independently agrees with.
-  #   'Rotmire Creed' listed as 99120201252 'MAGGOTKIN OF NURGLE: ROTMIRE CREED'
-  #   but scans 5011921179039, which the maker assigns to 99120201145 'WARCRY: ROTMIRE CREED'.
+  # GW sells Rotmire Creed for Maggotkin of Nurgle (99120201252) and as a Warcry box (99120201145). These rows have
+  # the first code, but the barcode that GW gives the Warcry box, 5011921179039 (2026-08-27).
   'legacy-catalog:games-workshop/other-games/grand-alliance-chaos/rotmire-creed': '99120201145'
-  #   'Rotmire Creed' listed as 99120201252 'MAGGOTKIN OF NURGLE: ROTMIRE CREED'
-  #   but scans 5011921179039, which the maker assigns to 99120201145 'WARCRY: ROTMIRE CREED'.
   'legacy-catalog:games-workshop/other-games/grand-alliance-chaos/rotmire-creed-2': '99120201145'
-  #   'Warcry: Rotmire Creed' listed as 99120201252 'MAGGOTKIN OF NURGLE: ROTMIRE CREED'
-  #   but scans 5011921179039, which the maker assigns to 99120201145 'WARCRY: ROTMIRE CREED'.
   'ret-goblingaming:age-of-sigmar-warcry-rotmire-creed-warband-games-workshop': '99120201145'
-  # --- THE OTHER HALF OF THE FUSED ENTITIES (6 rows, 2026-08-27) --------------------------------
-  #
-  # Same damage as the `rejectEans` block above -- two products in one record -- and the OPPOSITE
-  # answer, for a reason that is in the data rather than in a preference. There the maker's own
-  # product NAMES said the row's code was right and its barcode was a typo. In these five entities
-  # the two codes carry the SAME product name, so the name cannot discriminate at all
-  # (`Salamanders Primaris Upgrades and Transfers` sits on both 99070101051 and 99120101465;
-  # `Egyptian archers` on both WGH-CEM-06 and WGH-CEM-23). With the name silent, the repo's
-  # standing rule applies unopposed: the barcode identifies the box in hand, the SKU is the
-  # lister's catalogue number and it goes stale across a re-code -- the same rule
-  # `supersession-stale-code` re-homing already rests on.
-  #
-  # So each row is placed on the code its BARCODE belongs to, which is the code the manufacturer's
-  # own trade row assigns that barcode. The shop re-catalogued to the maker's newer number while
-  # still holding the older box.
-  #
-  # THIS ASSERTS NO LINEAGE, and that is deliberate. Four of the five look like GW re-codes and
-  # would be `supersessions` if the register said so -- it does not: neither trade row carries a
-  # `hints.supersedes` naming the other. `reassignCodes` splits the records without claiming one
-  # replaced the other, which is the smaller and checkable claim. If a later harvest brings the
-  # register rows in, these become supersession candidates with the split already correct.
-  # 'Salamanders Primaris Upgrades & Transfers'
-  #   listed as 99120101465 but scans 5011921140855, which the maker assigns to 99070101051.
+  # The next six have the code of one box and the barcode of another with the same name, so the barcode decides: each
+  # goes to the code for which the maker states it (2026-08-27). None is linked: for the four of Games Workshop, its
+  # register does not say that one replaced the other.
+  # Listed as 99120101465, but scans 5011921140855.
   'ret-goblingaming:salamanders-primaris-upgrades-transfers': '99070101051'
-  # 'Imperial Fists Primaris Upgrades & Transfers'
-  #   listed as 99120101479 but scans 5011921155170, which the maker assigns to 99070101075.
+  # Listed as 99120101479, but scans 5011921155170.
   'ret-goblingaming:imperial-fists-primaris-upgrades-transfers': '99070101075'
-  # 'Adepta Sororitas Ministorum Priest With Vindictor'
-  #   listed as 99120108138 but scans 5011921183616, which the maker assigns to 99070108012.
+  # Listed as 99120108138, but scans 5011921183616.
   'ret-goblingaming:warhammer-40k-adepta-sororitas-ministorum-priest-with-vindictor': '99070108012'
-  # 'Dark Angels Master Lazarus'
-  #   listed as 99120101484 but scans 5011921153022, which the maker assigns to 99120101362.
+  # Listed as 99120101484, but scans 5011921153022.
   'ret-goblingaming:dark-angels-master-lazarus': '99120101362'
-  # 'Egyptian Archers'
-  #   listed as WGH-CEM-06 but scans 5060200849385, which the maker assigns to WGH-CEM-23.
+  # Both listed as WGH-CEM-06, but scan 5060200849385.
   'legacy-catalog:warlord-games/bolt-action/general/egyptian-archers-2': 'WGH-CEM-23'
-  # 'Egyptian Archers - Hail Caesar'
-  #   listed as WGH-CEM-06 but scans 5060200849385, which the maker assigns to WGH-CEM-23.
   'ret-goblingaming:egyptian-archers': 'WGH-CEM-23'
-  # Goblin Gaming listed the single Zodgrod Wortsnagga miniature under the Beast Snagga Orks ARMY
-  # SET code 60010103001 (its EAN is Zodgrod's, 5011921128327). That mis-code bridged the whole
-  # army set into the Zodgrod entity. Correct this listing to Zodgrod's real code so the army set
-  # (60010103001, barcode 5011921138395) splits back out into its own product.
+  # Goblin Gaming lists the single miniature under 60010103001, the Beast Snagga Orks army set (5011921138395). Its
+  # barcode, 5011921128327, is Zodgrod's.
   'ret-goblingaming:new-games-workshop-zodgrod-wortsnagga-orks': '99120103074'
 
-# --- `ambiguous-join`, LEFT 2026-08-26, THEN SETTLED THE SAME DAY ------------------------------
-# Eight rows a human first chose to keep as conflicts, kept here as the record of why a NAME could
-# not decide them; the seven radaddel rows were then joined under `joins` above by the barcode each
-# listing scans, not by its name.
-# In each, the listing has no code and no barcode of its own, and nothing else about it picks a
-# side. Joining one anyway would put a live price, a stock level and a shop URL onto a box that is
-# not the one being sold, which is a worse published fact than an open conflict (OBJECTIVES 5).
-# Each clears itself the moment the source publishes a barcode for the listing -- for the six
-# radaddel rows that is when the nightly acquisition reads the listing's own page.
-#
-#   ret-radaddel:speedpaint-most-wanted-set-2-0        army-painter/WP8060 | /WP8060P
-#     The two candidates were one product: Army Painter's trailing `P` is the store's spelling of
-#     the code, unified in the manufacturer register on 2026-09-02, and the row joins WP8060.
-#   ret-radaddel:chaos-space-marines-raptors-1         .../99120102163 | /99120102259
-#   ret-radaddel:warriors-of-chaos-chaos-warriors      .../99122701003 | /99122701018
-#   ret-radaddel:ogor-mawtribes-ironguts               .../99120213027 | /99120213041
-#     Each names an older code that a radaddel article DOES resolve onto -- but that article is
-#     only in the store's PREVIOUS key generation and is absent from the current one, so the store
-#     may have re-numbered the same box rather than added a second one. That is exactly the
-#     distinction the sibling entries above turn on, and here it is unavailable.
-#   ret-radaddel:ogor-mawtribes-butcher                .../99120213047 | /99810213002
-#   ret-radaddel:legiones-astartes-mkiv-tactical-squad .../99123001024 | /99123001085
-#     No radaddel assertion on EITHER candidate, in either generation.
-#   arc-wargameportal:/products/chaos-warriors         four candidates
-#     Its sku `83-06` is GW's own SS Code and narrows four candidates to two (99120201047 and
-#     99120201131 both carry sscCode 83-06; 99122701003 is 08-07 and 99122701018 is 08-21). It
-#     does not separate the discontinued 047 from the current 131, and an archive capture asserts
-#     nothing about which was on the shelf.
-#   arc-wargameportal:/products/arcane-ruins           .../99122799001 | /99129999003
-#     No sku at all, no barcode, and neither candidate carries an SS Code.
-#
-# NOT USED AS EVIDENCE ANYWHERE ABOVE: the shop's own image filename. Several of these listings
-# embed a GW product code in the CDN asset name -- e.g. the radaddel 40k Starter Set row's image is
-# `...-starter-set-englisch-60010199082-1.webp`. That is the record under suspicion describing
-# itself, and this repo has been wrong that way before.
-
-# --- `ean-mismatch`, ADJUDICATED 2026-08-28, CORRECTED 2026-08-29 ------------------------------
-# `mantic-games/MGWD173`, The Walking Dead Events Deck (2024). This entry pointed at 5060924983624
-# for one day. THAT WAS WRONG, and the nightly of 2026-08-28 is what showed it.
-#
-# THE ARGUMENT IT RESTED ON HAS EVAPORATED. It ran: legacy's values form a contiguous allocation
-# run (MGWD174/173/172/162 = 983617/983624/983631/983648), and `ret-goblingaming` -- the source
-# asserting the RIVAL value -- corroborated that run one seat away at MGWD162 = 5060924983648.
-# The second half is no longer true. On fresh evidence goblingaming gives MGWD162
-# **5060924984386**, so the two sources now disagree at BOTH points they both state, 2 of 2, with
-# legacy always in 5060924983xxx and goblingaming always in 5060924984xxx. The claim that
-# 5060924984799 was the lone Walking Dead barcode in the 984xxx block is false as well.
-#
-# AND THE WEB BACKS THE 984 GENERATION, for the neighbour as well as for this product:
-#   MGWD162  5060924984386  philibertnet.com + thenile.com.au (FR, AU)   | 5060924983648: no hits
-#   MGWD173  5060924984799  philibertnet.com + gamedungeon.se (Blackfire | 5060924983624: one hit
-#                           sku `BFI-5060924984799-MGWD173`), goblingaming|  (legion-distribution)
-#
-# READ TOGETHER: two barcode generations for one wave. Legacy holds an earlier allocation -- real
-# enough to be contiguous, which is why the run looked so convincing -- and the live trade channel
-# holds the one the boxes actually ship with. That is the ordinary case this repo already has a
-# rule for: the live-corroborated barcode is the primary and the older stays in `additionalEans`.
-# The automatic ranking had it right on its own, and the override was the error.
-#
-# SO WHY KEEP AN ENTRY AT ALL, when it now names what the automatic ranking already picks? Because
-# the disagreement was adjudicated by a human and the reasoning should not have to be rediscovered.
-# It also pins the choice if the ranking's inputs shift again -- which is exactly what happened
-# here. 5060924983624 stays published in `additionalEans` and `eanConfidence` stays `conflicted`:
-# the sources do disagree, and neither value is shown to belong to something else.
-#
-# THE LESSON, since this is twice now on one record: a corroboration read off a SNAPSHOT is only as
-# current as the snapshot. Both wrong answers here leaned on one source agreeing with another
-# at a single point; the ledger moved and the argument went with it. Structure (a contiguous run)
-# is weaker evidence than breadth (independent sellers in different countries), because one source
-# can produce structure by itself.
-#
 # `{id of a product: barcode}`: which of the barcodes that its rows state comes first. The others stay in
 # `additionalEans`, and `eanConfidence` stays `conflicted`.
 preferEans:
@@ -3402,11 +2736,9 @@ preferEans:
   cmon/CMNSIF206: '0889696008121'
   cmon/CMNSIF405: '0889696016676'
   cmon/CMNSIF604: '0889696013262'
-  # --- WHAT THE MAKER PRINTS NOW (2026-12-23) ---------------------------------------------------
-  # The Army Painter's first cans had a number from the block every shop may use for itself, with the
-  # article number inside (`2530151111112` and `2540101130117` are CP3015 and CP3011); the cans that
-  # followed have one from its registered block, 5713799. Shops still list both. Its brushes had the
-  # barcode of a German brush maker before.
+  # The Army Painter's first cans had a number from the block every shop may use for itself, with the article number
+  # inside (`2540101130117` is CP3011). Later cans have one from its registered block, 5713799, and shops still list
+  # both. Its brushes had the barcode of a German brush maker before (2026-12-23).
   army-painter/CP3002: '5713799300217'
   army-painter/CP3004: '5713799300415'
   army-painter/CP3010: '5713799301016'
@@ -3439,54 +2771,19 @@ preferEans:
   ak-interactive/AK2039: '8436535520393'
   # A book, whose ISBN is also its article number. The other is on Warlord's listing alone.
   dave-taylor-miniatures/9781950423200: '9781950423200'
-  # --- THREE TWO-BARCODE PRODUCTS A HUMAN LOOKED AT (2026-09-02) ------------------------------
-  # Two discontinued Kings of War kits with a barcode per generation: gamenerdz's 2nd-edition
-  # listings carry the 2015 block (...660394 Dwarf Stone Priest, ...660400, ...660417 Elf War
-  # Chariots), the frozen import the later web-exclusive re-release block (...668406 MGWEB831,
-  # ...668413, ...668420 MGKWW201; ...668222 likewise). The later allocation is the last barcode
-  # each shipped under; the earlier stays in `additionalEans`.
+  # Two discontinued Kings of War kits with a barcode per generation. Gamenerdz' 2nd-edition listings have that of
+  # 2015, the old import that of the later web re-release, the last one shipped (2026-09-02).
   mantic-games/MGKWK301: '5060469668413'
   mantic-games/MGKWR204: '5060469668222'
+  # The Walking Dead Events Deck has two barcodes. This one is on philibertnet.com, on gamedungeon.se and at Goblin
+  # Gaming. Only the old import and legion-distribution have 5060924983624 (2026-08-29).
   mantic-games/MGWD173: '5060924984799'
 
-# --- `supersession-stale-code` IN data/review/rehomed.yaml IS NO PROBLEM TO SOLVE ---------------
-# Each row names a listing whose sku is one side of a supersession declared above
-# while its barcode belongs to the other side. The listing is placed by BARCODE and
-# the stale code is dropped. That is the behaviour the archival split depends on -- it is what puts
-# a retailer's live price and url on the record a shopper can actually buy and leaves the other
-# record attested by its own archived manufacturer evidence -- so the count moves with the number
-# of DECLARED pairs a bridging retailer still lists, not with anything being wrong.
-#
-# ONE THING WORTH KNOWING BEFORE READING THE LIST: `barcode_code` is NOT "the surviving side". It
-# is the side for which alone the MAKER states that barcode, and the declared direction never
-# enters. A listing can therefore move onto the declared RETIRED record: Mortisan Boneshaper
-# (99120207208 listed, 99070207021 owns the barcode; declared 99070207021 -> 99120207208) and the
-# two Boingrot Bounderz / Squig Hoppers rows (99120209152 listed, 99120209100 owns it; declared
-# 99120209100 -> 99120209152) did in August 2026. That is correct under the ownership rule -- a
-# barcode a MANUFACTURER asserts under code C is C's -- and both of those retired codes were still
-# live in GW's China Order Form.
-
-# =================================================================================================
-# `{bundle entity id: the entity id of the product whose barcode the bundle's listing carries}`.
-# The barcode stays with that product, and the bundle keeps a record of its own, without it, that
-# says `bundleOf`. THIRTY-TWO WEB BUNDLES, 2026-09-02, all Warlord Games: the store sells a
-# rulebook or supplement (the `XX10...` trade code, or an old `WG-BP...` alpha code) and a web-only
-# "with special miniature" listing of the same book (the `XX99...` web range, the
-# `includes-special-figure` tag), and puts the BOOK's ISBN on both pages. Retailers (goblingaming,
-# tistaminis, radaddel's tag) list the plain code; the store and the frozen import list the
-# bundle's. Undeclared, the two fuse on the ISBN and the catalog publishes the bundle alone --
-# `warlord-games/401011001`, Armies of Great Britain, did not exist; `409911028`, the bundle with
-# the Capt. Brunt figure, did.
-#
-# Evidence per pair is the same: both codes carry the one ISBN, the plain code is what every
-# retailer sells, the bundle page names the figure. Where a pair differs it says so. The three
-# starter-set bundles (Cruel Seas 789910004, Master & Commander 799910003, the Desert Rats bundle)
-# carry a GTIN rather than an ISBN, and the Desert Rats one is the one pair where the shared
-# barcode is attested for the component (the A Gentleman's War starter, 402610008) only by a
-# radaddel listing -- Warlord's own row for the starter gives 5060917995467 -- so the starter keeps
-# both. Iron Coffins' bundle (489910014) also has a barcode of its own (5060917994958) and keeps it.
-# Age of Bronze's ISBN (9781911281498) is asserted only under the bundle's code and therefore stays
-# there: the declaration moves a barcode only where both sides carry it.
+# `{id of a bundle: id of the product whose barcode the bundle's listing carries}`. The barcode stays with that
+# product, and the bundle keeps a record of its own, without it, that says `bundleOf`. All of these are Warlord Games'
+# (2026-09-02). Its store sells a book, and the same book "with special miniature" under a code of its web range
+# (mostly `XX99...`), and puts the book's ISBN on both pages. Other shops sell the plain code, and the page of the
+# bundle names the figure. A pair that differs says so.
 bundles:
   warlord-games/109914504: warlord-games/101014501
   warlord-games/409915506: warlord-games/401015501
@@ -3517,22 +2814,24 @@ bundles:
   warlord-games/409916006: warlord-games/401016001
   warlord-games/459910010: warlord-games/451010003
   warlord-games/459910001: warlord-games/451010004
+  # Iron Coffins: the bundle also has a barcode of its own, 5060917994958, and keeps it.
   warlord-games/489910014: warlord-games/481010002
   warlord-games/741010003: warlord-games/741010001
+  # Cruel Seas (789910004) and Master & Commander (799910003) are starter sets, and the shared number is no ISBN.
   warlord-games/789910004: warlord-games/781510001
   warlord-games/799910002: warlord-games/791010001
   warlord-games/799910003: warlord-games/791510001
+  # The Desert Rats bundle of the starter set A Gentleman's War. Only a listing of Radaddel has the shared barcode for
+  # the set itself. Warlord's own row for it says 5060917995467.
   warlord-games/BAGWDESERTRATS: warlord-games/402610008
 
-# =================================================================================================
-# Listings whose number is not theirs, or cannot be told to be. Each publishes
-# without a code, under its name.
+# Listings whose number is not theirs, or cannot be told to be. Each publishes without a code, under its name.
 rejectCodes:
-  # Reaper sold the RVE 2021 set of 12 HD paints under the number that its MSP Starter Set has today. What the one holds
-  # must not be said of the other (2026-12-27).
+  # Reaper sold the RVE 2021 set of 12 HD paints under the number that its MSP Starter Set has today. What the one
+  # holds must not be said of the other (2026-12-27).
   - arc-reaper:09984
-  # Warcolours' shop gives one number to two products in five cases. The names of the sets tell which of the two has the
-  # wrong one, but for the full set of all paints and that of the layer paints (2026-12-27).
+  # Warcolours' shop gives one number to two products in five cases. The names of the sets tell which of the two has
+  # the wrong one, but for the full set of all paints and that of the layer paints (2026-12-27).
   - mfr-warcolours:134
   - mfr-warcolours:71
   - mfr-warcolours:343  # a set of 12 with the number of the set of 5, MPAWK5
@@ -3557,42 +2856,9 @@ rejectCodes:
   - mfr-microart:2518
   - mfr-microart:2526
 
-# =================================================================================================
-# `{alias entity id: canonical entity id}` -- ONE PRODUCT, TWO OF THE MAKER'S OWN CODES, ONE
-# BARCODE. The canonical id is the code the maker's live store uses, except where noted; the alias
-# publishes in `additionalCodes`.
-#
-# Belgian Carabiniers 1815: tistaminis (an archive capture and a listing created 2024-08) says
-#   302412408, Warlord's live store, the import, goblingaming, radaddel's tag and Wayland say
-#   302412504, one barcode 5060917990387 -- which immediately precedes 302412409's (...990394), so
-#   408 is the code the box was allocated under and 504 the maker's renumbering.
-# Konflikt '47 Rift Dice, Green: goblingaming and tistaminis say 452600003, Warlord's store and the
-#   import 452610003, one barcode; the Red dice are 452610004 everywhere, so the 4526000xx numbers
-#   are an earlier allocation of the same dice. The Grey dice were here too until Warlord gave
-#   452600002 to other dice; they are under `reassignCodes`.
-# Black Powder Epic Battles: Revolution!: goblingaming's 311513401 is the 2024 set, tistaminis'
-#   311513402 the 250th Anniversary edition Warlord sells today (`311513402K`), one barcode
-#   5060917994699 and, by Warlord's own page, the same contents.
-# Warmachine, a Cygnar battlegroup: steamforged.com (now 404), the import, gamenerdz and every web
-#   retailer say SFIK-CGN209, warmachine.gg and Asmodee Canada say SFIK-CGN385, one barcode, one
-#   name; only 2 of 315 barcode-matched pairs across the two stores disagree, so this is not a range
-#   renumbering. The trade code printed on the box stays canonical.
-# Unicorn Vomit & Pixie Farts: Wyrd's store had it as `WYR21307 LNE` and has it as WYR21507, one
-#   name, one barcode (813856019436).
-# Captain Zipp, Dread Pirate: Wyrd's store and Flipside say WYR24507, gamenerdz WYR24602, and
-#   goblingaming, tistaminis and Wayland WYR24508. One box: the barcode is one where it is given, and
-#   Wayland lists the same contents.
-# Ten Gauge Ten Gallons: Wyrd's own store SKU has a doubled 3 (WYR233639, copied by the import and
-#   tistaminis); every distributor writes WYR23639, Wyrd's five-digit scheme. The maker's spelling
-#   is kept as the alias rather than corrected away.
-# Armada Extra Dice Set: one page of Mantic's shop, MGARM106 when it was first read and 8848120401
-#   since; the barcode, 5060469666457, came with the first.
-# The Colour Forge's brush pack: its shop lists the pack of three twice, once for hobbyists (52740) and
-#   once marked STORE ONLY for the shops that resell it (59476), with one text.
-# The Colour Forge's 10th edition objective markers: 54437 is an empty page in its shop, with no text and
-#   no picture; 54646 is the finished one, under the same name and price.
-# Osprey's titles: the code is the ISBN, and shops order a title by North Star's number for it, `BP` and four
-#   digits. Each pair is one title by its name, and by its barcode where a shop states both.
+# `{id with the other code: id it is published under}`: one product with two of the maker's own codes and one barcode.
+# The second is the code that the maker's live store uses, except where noted. The first is published in
+# `additionalCodes`.
 codeAliases:
   # The maker's own shop has the pack on two pages, with one name and price (2026-12-29).
   copplestone-castings/BC5: copplestone-castings/BC05
@@ -3614,6 +2880,8 @@ codeAliases:
   modiphius/BP1902: modiphius/MUH084V041
   modiphius/BP1910: modiphius/MUH098006
   modiphius/BP1929: modiphius/MUH084V044
+  # Osprey's code is the ISBN. Shops order a title by North Star's number for it. Each pair is one title by its name,
+  # and by its barcode where a shop states both.
   osprey-games/BP1529: osprey-games/9781472815743
   osprey-games/BP1550: osprey-games/9781472815774
   osprey-games/BP1562: osprey-games/9781472818508
@@ -3792,14 +3060,31 @@ codeAliases:
   # Radaddel's "AdeptiCon Spray Team - 6 Paints (6x22ml)" is the maker's "AdeptiCon Paint Set", the box
   # of S37-S42, by the number it has among the Signature Series sets.
   monument-hobbies/MPA-SET-S07: monument-hobbies/MPA-SET-ACON
+  # The Colour Forge's shop lists its pack of three brushes twice with one text: for hobbyists (52740), and marked
+  # STORE ONLY for the shops that resell it (59476).
   colour-forge/59476: colour-forge/52740
+  # 10th edition objective markers: 54437 is an empty page of the shop, 54646 the finished one, same name and price.
   colour-forge/54437: colour-forge/54646
+  # Armada Extra Dice Set: one page of Mantic's shop, MGARM106 when it was first read and 8848120401 since. The
+  # barcode, 5060469666457, came with the first.
   mantic-games/8848120401: mantic-games/MGARM106
+  # Belgian Carabiniers 1815, one barcode, 5060917990387. Only Tistaminis has 408, the older number: the barcode comes
+  # right before that of 302412409. Warlord's store and four others say 504.
   warlord-games/302412408: warlord-games/302412504
+  # Konflikt '47 Rift Dice, Green, one barcode: Goblin Gaming and Tistaminis have an earlier number of the same dice.
+  # The Grey ones are under `reassignCodes`.
   warlord-games/452600003: warlord-games/452610003
+  # Black Powder Epic Battles: Revolution!, the set of 2024 and the 250th Anniversary edition that Warlord sells
+  # today: one barcode, 5060917994699, and the same contents by Warlord's own page.
   warlord-games/311513401: warlord-games/311513402
+  # A Cygnar battlegroup, one barcode and one name. warmachine.gg and Asmodee Canada say CGN385. The old
+  # steamforged.com and every web retailer say CGN209, which is printed on the box and stays.
   steamforged-games/SFIK-CGN385: steamforged-games/SFIK-CGN209
+  # Ten Gauge Ten Gallons: Wyrd's own store doubles a 3. Distributors write WYR23639, five digits like Wyrd's others.
   wyrd-games/WYR233639: wyrd-games/WYR23639
+  # Unicorn Vomit & Pixie Farts: Wyrd's store had it as `WYR21307 LNE` before. One name, one barcode (813856019436).
   wyrd-games/WYR21307LNE: wyrd-games/WYR21507
+  # Captain Zipp, Dread Pirate: WYR24507 in Wyrd's store and at Flipside, 24602 at gamenerdz, 24508 at Goblin Gaming,
+  # Tistaminis and Wayland. One box: the barcode is one where it is given, and Wayland lists the same contents.
   wyrd-games/WYR24602: wyrd-games/WYR24507
   wyrd-games/WYR24508: wyrd-games/WYR24507

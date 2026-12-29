@@ -5,36 +5,11 @@ baseUrl: https://www.gamenerdz.com
 scope:
   sitemaps:
     - https://www.gamenerdz.com/xmlsitemap.php
-  # What the shop has of the makers we know. Until 2026-07-13 only GW was read
-  # (warhammer|citadel|forge-world), which left out Warlord, Mantic and the others -- exactly the two
-  # manufacturers holding 79% of the products without a barcode (3,979 Warlord + 1,983 Mantic of
-  # 7,547, docs/research/2026-07-13-coverage-arithmetic.md). The words are the games and makers of
-  # data/catalog/taxonomy/{game-systems,manufacturers}.yaml as they stand in addresses, tried on
-  # the whole sitemap (260,267 addresses in 32 files, 2026-07-13). These were taken out again, or made
-  # narrower, because they found other goods:
-  #   - "middle-earth" alone matched 2,872 URLs, ~all Magic: The Gathering "Tales of Middle-earth"
-  #     cards, not GW's Middle-earth SBG -- dropped (age-of-sigmar/horus-heresy/the-old-world/
-  #     warhammer/citadel/forge-world already cover GW).
-  #   - bare "warlord" matched 130 URLs on this site, ~98% MTG "Warlord" creature-type cards and an
-  #     unrelated CCG literally named "Warlord" (site category /warlord/ = "Card Games - Warlord",
-  #     confirmed by live browse) -- replaced with "warlord-games" + Warlord's specific game-system
-  #     slugs (bolt-action, black-powder, hail-caesar, ...). The shop has next to nothing of Warlord's
-  #     miniatures: 1 product in the whole sitemap and in the shop's own search,
-  #     "bolt-action-us-army-command".
-  #   - bare "mantic" matched 76 URLs, ~97% "manticore"/"necromantic" collisions -- replaced with
-  #     "mantic-games" + Mantic's specific game-system/product-line slugs (kings-of-war, deadzone,
-  #     dreadball, walking-dead-all-out-war, halo-flashpoint, dungeon-saga).
-  #   - bare "corvus" (100% junk here: GW "Corvus Blackstar"/Citadel "Corvus Black" paint/Star Wars
-  #     Destiny cards, 0 genuine Corvus Belli hits) and bare "firefight" (100% junk: Star Wars
-  #     Destiny "into the Firefight" cards, 0 genuine hits) were dropped entirely -- Corvus Belli is
-  #     already fully covered by "infinity"/"aristeia"/"warcrow".
-  #   - bare "armada" and bare "conquest" were dropped as generic-English-word junk generators
-  #     (Freebooter Miniatures "Imperiale Armada", "Master of Orion: Conquest", MTG cards, etc.);
-  #     Para Bellum's Conquest is instead matched by the specific "last-argument-of-kings" slug
-  #     token, Atomic Mass's Star Wars: Armada by "star-wars-armada".
-  # Result: 5,455 addresses pass instead of 3,171. Of 40 of the new ones, taken at random, all were
-  # wargaming miniatures. 30 of the 5,455 (0.55%) are pages of a category or a brand; no product is found on
-  # them, and the run counts them under `extraction_failed`.
+  # The games and makers of data/catalog/taxonomy/ as they stand in addresses, tried on the whole sitemap (260,267
+  # addresses, 2026-07-13). Some words alone find other goods and are left out or made longer: `middle-earth` and
+  # `warlord` (Magic cards), `mantic` ("manticore", "necromantic"), `corvus` ("Corvus Blackstar"), `firefight` (Star
+  # Wars Destiny cards), `armada` and `conquest` (other makers' games). About 0.5% of what passes are pages of a
+  # category or a brand, which the run counts under `extraction_failed`.
   urlInclude: '(?i)(warhammer|citadel|forge-world|age-of-sigmar|horus-heresy|the-old-world|warlord-games|bolt-action|black-powder|hail-caesar|cruel-seas|victory-at-sea|blood-red-skies|konflikt-47|warlords-of-erehwon|gates-of-antares|spqr|judge-dredd|achtung-panzer|black-seas|pike-and-shotte|epic-black-powder|epic-hail-caesar|epic-pike-and-shotte|stargrave|mantic-games|kings-of-war|deadzone|dreadball|walking-dead-all-out-war|halo-flashpoint|dungeon-saga|infinity|aristeia|warcrow|wyrd|malifaux|the-other-side|steamforged|warmachine|guild-ball|godtear|epic-encounters|atomic-mass|marvel-crisis-protocol|star-wars-legion|star-wars-armada|star-wars-shatterpoint|star-wars-x-wing|cmon|asoiaf|para-bellum|last-argument-of-kings|song-of-ice|zombicide|death-may-die|blood-rage|/rising-sun|ankh-gods-of-egypt|massive-darkness|marvel-united|dc-super-heroes-united|marvel-zombies|dceased|bloodborne-the|munchkin-dungeon|broken-compass|/bug-hunt|cthulhu-dark-providence|cyberpunk-2077-gangs|dune-war-for-arrakis|/ethnos-|/gizmos-2nd|god-of-war-the|kick-ass-the|tunes-mayhem|titans-go-mayhem|/modern-art$|/monolyth|/nova-era|/nyakuza|smog-on-her|peanuts-talent|scooby-doo-the-board|sheriff-of-nottingham|stranger-things-upside|/the-dead-keep|/the-grizzled|/the-others-7|trudvang|metal-gear-solid-the-board|starcadia|/classic-art$|/dream-on$|army-painter|starcraft-miniatures|masters-of-the-universe-battleground|heroes-of-might-and-magic-iii|prismacast|fallout-wasteland-warfare|elder-scrolls-call-to-arms|county-road-z|five-parsecs|five-leagues|one-page-rules|frostgrave|oathmark|evil-dead-2-the|star-saga|hellboy-the-board|labyrinth-the-board)'
 # The maker's name as a label: `The Army Painter: Warpaints Air - Matt Black (18ml)`.
 titleAdds: ['^(The Army Painter|One Page Rules): ']

@@ -7,13 +7,9 @@ reason: >-
   are from data/evidence/products/ret-goblingaming/observations.jsonl on 2026-08-25.
 
 
-  THREE VALUES ARE DELIBERATELY LEFT UNMAPPED. `Advent Calendars` (3) and `Expansions` (2) name a
-  sales format whose contents decide the answer, and `Model Cases` is storage the vocabulary has no
-  role for. Guessing would put a wrong value where an honest "undecided" is more useful; they stay
-  in the review file's worklist until something better decides them. `Aerosols` (38) WAS a fourth,
-  left out while categories.yaml made colour the test for `paint` and the shelf held colour sprays
-  beside colourless undercoats; since 2026-09-02 a spray is `paint` whatever it holds (the range is
-  the test) and the shelf is mapped, its primers and varnishes named by the role clauses.
+  Two values are left unmapped: `Advent Calendars` (3) and `Expansions` (2) name a sales format whose
+  contents decide the answer. `Aerosols` (38) are `paint` whatever they hold, because the range is the
+  test (2026-09-02); the role clauses name the primers and varnishes among them.
 
 
   `Paint Technical/Effects` (139) is `paint`, and it stopped being a close call the same day: GW's
@@ -34,9 +30,8 @@ clauses:
   - category: game-accessory
     nameMatches: '\bMISSION PACK\b.*\bSHATTERPOINT\b|^3D OBJECTIVE TOKENS\b'
     note: cards and markers for two Star Wars games, on the Miniatures shelf
-  # NARROW BEFORE BROAD, since 2026-09-02: a scan takes the first clause that answers the axis, so
-  # the name guards and the shelves a `Scenery` tag rides on come before `Miniatures`. Every
-  # number here is from the adjudication of that day's review rows.
+  # Narrow before broad: the first clause that answers decides, so the names, and the shelves on which things carry
+  # the `Scenery` tag, come before `Miniatures`. The numbers are from the review of 2026-09-02.
   - category: merch
     nameMatches: '^(?!.*\bDICE\b.*\bDICE\b)(?!.*\bD6\b).*\bDICE BAG\b'
     note: a bag without dice (categories.yaml `merch`)
@@ -70,15 +65,10 @@ clauses:
   - category: game-accessory
     hintEquals: {productType: Game Mats}
     note: a play surface, not modelled scenery -- categories.yaml `terrain` boundary
-  # A TEXTURE PASTE IN A POT IS PAINT (categories.yaml `texture`), whichever shelf it sits on:
-  # Vallejo's Diorama Effects range -- pumice, sand, earth, lava, water gels, foam -- is split by
-  # this store between `Basing Materials` (14) and the paint shelves (33), and the paint archive
-  # carries every one. Until 2026-09-02 this clause filed them `hobby-auxiliary` and was 47 of the
-  # 81 rows the archive argued with; it now runs AHEAD of the basing shelf, which keeps its loose
-  # materials.
-  # Three things in the Diorama Effects range are not pastes, and the archive's roles said so:
-  # ballast jars named by grain size (`Granite Grey 0.5-2mm`) are loose basing material, Terrain
-  # Fixer is a medium, and the range's washes are colours. Narrow first.
+  # A texture paste in a pot is paint (categories.yaml `texture`), whichever shelf it stands on: this store splits
+  # Vallejo's Diorama Effects between `Basing Materials` (14) and the paint shelves (33). Three things in that range
+  # are no pastes and come first: ballast jars named by grain size, Terrain Fixer, which is a medium, and a wash,
+  # which is a colour.
   - category: paint
     role: basing
     nameMatches: '\b\d+(\.\d+)?-\d+(\.\d+)?\s?MM\b.*\bDIORAMA EFFECTS\b'
@@ -132,14 +122,9 @@ clauses:
     packaging: set
     hintEquals: {productType: Starter Set}
 
-  # THE RANGE IS THE TEST (categories.yaml `paint`, since 2026-09-02): the paint shelves hold
-  # some 75 colourless agents by name -- thinners, cleaners, varnishes, mediums -- and every one is
-  # paint with a role. Until that day one clause here filed them all `hobby-auxiliary` ("colour is
-  # the test") and was 30 of the 81 rows the paint archive argued with. Four clauses now, because a
-  # clause names one role; the wet palette and its paper are the only things on the list that are
-  # not paint at all. The lookahead keeps the 25 `Medium <colour>` pots (Medium Sea Grey) out of
-  # `medium`; the 10 `Medium Mortar/Artillery/Walker` rows sit on the Miniatures shelf, which
-  # decides the category first and discards any role.
+  # The paint shelves also hold some 75 thinners, cleaners, varnishes and mediums without colour, and every one is
+  # paint with a role, because the range is the test (categories.yaml). A clause names one role. Only the wet palette
+  # and its paper are no paint.
   - category: paint
     role: varnish
     nameMatches: '\bVARNISH\b'
@@ -151,30 +136,29 @@ clauses:
     nameMatches: '(?<!PAINT BRUSH )(?<!GLUE )\b(CLEANER|RESTORER|STRIPPER)\b'
     note: >-
       4 archive controls, 4 agree
-  # QUALIFIER FIRST. `MEDIUM` alone is a size on this store's brushes and pipettes (`Dry Brush
-  # (Medium)`, `Pipettes Medium Size`) and a colour word on a dozen pots; a pattern that guards
-  # only the colours files nine brushes and a pipette pack as paint/medium (2026-09-03).
-  # A medium is named by the word before it or by Vallejo's `Medium - Glaze` form.
+  # `MEDIUM` alone is a size on this store's brushes and pipettes (`Dry Brush (Medium)`, `Pipettes Medium Size`) and
+  # part of a colour's name on a dozen pots. So a medium is known by the word before it or by Vallejo's form `Medium -
+  # Glaze` (2026-09-03).
   - category: paint
     role: medium
     nameMatches: '\b(THINNER|RETARDER|FLOW IMPROVER|FLOW AID|MASKING FLUID|LIQUID MASK|FIXER|DECAL (FIX|SOFTENER|SOLUTION))\b|\b(GLAZE|GLAZING|MIXING|WASH|CONTRAST|LAHMIAN|CHIPPING|SPEEDPAINT|XPRESS|AIRBRUSH|GLOSS|MATT|MATTE|SATIN|METAL|METALLIC|PEARL|GEL|TEXTILE|CRACKLE|FLUID|TRANSPARENT|CLEAR|POURING|WEATHERING|ACRYLIC|FLOW|DRYING|CELL|EFFECTS?|WET|PAINTING|STABILI[SZ]ER)\s+MEDIUMS?\b|\bMEDIUM\s*[-:]\s*[A-Z]|\bMEDIUM\s+(XPRESS|RETARDER|GLAZE)\b|\bMEDIUMS?\s+\d+\s?ML\b'
     note: >-
-      17 archive controls, 17 agree; the lookahead keeps the 25 `Medium <colour>` pots out
+      17 archive controls, 17 agree; the pattern asks for the word before or after MEDIUM, so the 25 `Medium <colour>` pots stay out
   - category: hobby-auxiliary
     role: tool
     nameMatches: '\b(WET PALETTE|PALETTE PAPER)\b'
     note: >-
       wet palettes and palette paper; no control, the archive lists no tools; names read
-  # A PRIMER IS PAINT WITH ROLE `primer`, coloured or not, and the name says so on every shelf it
-  # sits on (Aerosols, Paints, Airbrush Paints). Role only: the shelf decides the category.
+  # A primer is paint with the role `primer`, coloured or not, and the name says so on every shelf it stands on
+  # (Aerosols, Paints, Airbrush Paints). Role only: the shelf decides the category.
   - role: primer
     nameMatches: '\bPRIMER\b(?!\s+COLLECTION)'
     note: >-
       46 archive controls, 40 agree; the six misses are Vallejo Mecha Colour and Model Air
       `<Colour> Primer` pots the archive reads as colours, reported as role-disagreement --
       the name stands
-  # A SET IS A SET on any shelf: 32 Vallejo sets filed under Paints/Airbrush Paints, named with
-  # their count (`Face & Skin Tones Set 16x`); 43 Paint Sets rows agree, 0 hits elsewhere.
+  # A set is a set on any shelf: 32 Vallejo sets stand under Paints and Airbrush Paints, named with their count (`Face
+  # & Skin Tones Set 16x`).
   - category: paint-set
     packaging: set
     nameMatches: '\bPAINT SET\b|\bSET\s*\d+\s?X\b'
@@ -209,11 +193,8 @@ clauses:
   - category: terrain
     hintEquals: {productType: Scenery}
 
-  # BEFORE `Rules Supplements`, which is where Goblin Gaming files Kill Team's datacard decks
-  # alongside its actual supplements. A `mapped` decision outranks the name lexicon, so the
-  # lexicon's own datacards entry cannot correct this one -- the narrow clause has to live here.
-  # data/catalog/taxonomy/category-lexicon.yaml carries the canonical pattern and the reasoning;
-  # this is the same rule for the ~8 rows the shelf mislabels.
+  # This comes before `Rules Supplements`, where Goblin Gaming files Kill Team's datacard decks beside its actual
+  # supplements. category-lexicon.yaml has the pattern too, but a shelf read here outranks it.
   - category: game-accessory
     nameMatches: '\b(INDEX CARDS|DATACARDS?|DATASHEET CARDS|STAT CARDS)\b'
     note: reference cards are played with, not read -- categories.yaml `book` boundary

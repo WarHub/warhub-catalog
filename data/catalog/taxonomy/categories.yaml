@@ -1,45 +1,15 @@
-# WHAT A PRODUCT IS, on three independent axes.
-#
-# These are all the words there are: `warhub products` stops at a category or a packaging that is not
-# here, whoever gave it. Before there was one list, in August 2026, the same shelf of goods got three
-# different answers from five places that each made up their own: GW's varnish was `paint` (its source
-# said so), AK's thinner `hobby-auxiliary` (a clause of its source file said so), and Vallejo's varnish
-# `miniatures` (nothing said anything).
-#
-# THE AXES ARE INDEPENDENT AND THE FIRST TWO ARE ALWAYS ANSWERABLE. `category` is WHAT THE THING
-# IS; `packaging` is WHAT FORM IT COMES IN; `role` (axis 3, below) is WHAT A HOBBY SUPPLY IS FOR,
-# and is answerable only for the two categories that are hobby supplies. A boxed set of miniatures
-# is (miniatures, set); a 6-pot case of one paint is (paint, multipack, colour); a pot of varnish
-# is (paint, single, varnish); a PDF rulebook is (book, digital). Collapsing axes -- which is what
-# a single `category` carrying `paint-set` does -- forces a choice between saying what a thing is
-# and saying how many of it you get, and `paint-set` is the scar from having made that choice once
-# already. It stays published (see `paint-set` below); it is not repeated. `role` exists because
-# the same collapse had happened a second time, quietly: until 2026-09-02 `paint` meant "deposits
-# colour", so a varnish had to be `hobby-auxiliary` for no better reason than not being a colour.
-#
-# NOTHING IN THIS FILE RE-VALUES ANY RECORD ON ITS OWN. It declares the vocabulary and gives every
-# value a boundary a human can apply. `status: legacy` values are ones that the old import gave and
-# the catalog still has; they are here so that its records stay valid, each with the `mapsTo` that
-# says which value it stands for. Everything else may be written by anything. A change that gives
-# many records another value is made on its own, with its own measurement.
-#
-# Populations below are measured on 2026-08-21, over 30,747 products. "lexicon" figures are
-# first-match counts from a deliberately crude name regex and are ORDERS OF MAGNITUDE, not
-# classifications -- they exist to show a value has a real population behind it, not to classify
-# anything. Nothing reads them.
+# What a product is, in three independent fields: `category` says what the thing is, `packaging` in what form it
+# comes, `role` what a hobby supply is for. A boxed set of miniatures is (miniatures, set), a case of six pots of one
+# paint (paint, multipack, colour), a pot of varnish (paint, single, varnish), a PDF rulebook (book, digital).
+# These are all the words there are: `warhub products` stops at any other, whoever gave it. A word with `status:
+# legacy` came from the old import. It keeps those records valid, and `mapsTo` says which word it stands for.
+# Nothing reads the `measured` texts. Without another date they are from 2026-08-21, over 30,747 products, and
+# "lexicon hits" are matches of a crude name pattern, good for an order of magnitude only.
 
 schemaVersion: 1
 
-# ---------------------------------------------------------------------------------------------
-# AXIS 1 -- `category`: what the thing IS.
-#
-# One flat axis, closed vocabulary, exactly one value per product. Flat because the consumer-facing
-# question ("is this a model, a book, or a pot of paint?") is flat, and because game-systems and
-# factions -- the two taxonomies this repo already publishes -- are flat for the same reason.
-#
-# The six values already in the published catalog are FROZEN in spelling. A published field is a
-# consumer contract (docs/OBJECTIVES.md 3): renaming `paint-set` to fix the axis confusion above
-# would silently drop every consumer filtering on it. The vocabulary grows; it does not churn.
+# What the thing is: exactly one word for each product. The words that were published first keep their spelling,
+# `paint-set` too, because other projects filter by them.
 categories:
   - slug: miniatures
     label: Miniatures
@@ -197,19 +167,9 @@ categories:
       evidence is Mantic's own shelf for tournaments: 44 rows, every one with an `MGEV` number
       (category-rules/mfr-manticgames.yaml).
 
-# ---------------------------------------------------------------------------------------------
-# AXIS 2 -- `packaging`: what form it comes in.
-#
-# UNPUBLISHED, and that is why this axis can still be shaped. `packaging` is in the records under
-# data/catalog/products, but it is NOT among the fields of the published products.json -- so nothing
-# downstream has ever seen it and no consumer contract constrains it. On 2026-08-21 it was known of
-# 12,347 of 30,747 products, and EVERY ONE of those came from `legacy-catalog` (12,354 single / 336
-# box / 90 starter / 19 bundle observations); since then the rule tables fill it too.
-#
-# The question this axis answers is: HOW MANY THINGS, AND ARE THEY THE SAME THING? That is the
-# whole axis. Marketing distinctions that do not change the answer (is it a "starter"? a
-# "battleforce"? a "launch box"?) are not values here -- they are naming, and the name is already
-# published.
+# In what form it comes: how many things, and are they the same thing? "Starter", "battleforce" or "launch box" do not
+# change that answer and are no words here, because the name says them already. The field is in the records under
+# data/catalog/products, but not in the published products.json.
 packaging:
   - slug: single
     label: Single
@@ -263,9 +223,8 @@ packaging:
       (miniatures, digital). This is why there is no `digital` category.
     measured: 440 name-lexicon hits (eBook/PDF/STL/digital/download).
 
-  # Values the catalog already contains that this file does NOT endorse going forward: 426 records had
-  # them on 2026-08-21, all from the old import. They stay valid, a product with one of them counts as
-  # what `mapsTo` says, and no new clause should give them.
+  # Two words that only the old import gave, on 426 records on 2026-08-21. They stay valid, and a product with one of
+  # them counts as what `mapsTo` says. No new clause should give them.
   - slug: box
     label: Box (legacy)
     status: legacy
@@ -280,37 +239,13 @@ packaging:
     definition: legacy-catalog's word for an entry-point box.
     measured: 88 published.
 
-# ---------------------------------------------------------------------------------------------
-# AXIS 3 -- `role`: what a hobby supply is FOR.
-#
-# `category` says a thing is `paint` or `hobby-auxiliary`; it cannot say whether the pot is a
-# colour or the varnish that goes over it, or whether the auxiliary is a brush or a bag of tufts.
-# Before this axis existed the vocabulary answered that question by MIS-FILING: a varnish was
-# `hobby-auxiliary` because it was not a colour, which made `category` carry two facts at once
-# (what a chart lists, and what deposits colour) and disagree with every maker's own chart. The
-# facts are separated the way `packaging` was separated from `category`: `category` says which
-# shelf the thing belongs to, `role` says what it does there.
-#
-# ONE VALUE PER PRODUCT, closed vocabulary, answerable ONLY for `paint` and `hobby-auxiliary`. A
-# miniature, a book and a set carry none: a set (`paint-set`, or anything with `packaging: set`)
-# is a container whose members carry their own roles, reachable through the set-contents relation,
-# and a role on the box would be a tie rule nobody asked for (maintainer decision, 2026-09-02).
-#
-# THE PAINT ARCHIVE CARRIES THE SAME FIELD with the same slugs, decided by the range and name of
-# each record, and there it is held to an invariant that stops `warhub paints` when it is broken: a
-# `varnish`, `medium` or `cleaner` must be `colourless: true`, and a `colourless` record must not
-# be a `colour`. Through the barcode join that gives the product side a role for every joined pot;
-# the rest are decided by a source's shelf, a maker's range or the product's name, and `basis.role`
-# says which -- the same words `basis.category` uses, plus `paint-archive` for the join.
-#
-# THE FINER GRAIN OF A COLOUR -- wash, contrast, metallic, air -- IS NOT A ROLE. The paint archive
-# publishes it as `type` and `finish`, and stating it here too would give one fact two homes that
-# can disagree. If the product catalog ever carries it, it is a separate property derived from the
-# archive through the join (maintainer's direction, 2026-09-02), never more values on this axis.
-#
-# Populations are from the design measurement of 2026-09-02 (a crude name lexicon over the 5,517
-# `paint` and 1,390 `hobby-auxiliary` products, and over the 8,521 archive records), and are
-# orders of magnitude for the same reason the category figures are.
+# What a hobby supply is for: one word, and only for `paint` and `hobby-auxiliary`. A set has none, because each thing
+# in it has its own (decided 2026-09-02).
+# The paints under data/paints have the same field. `warhub paints` stops when a `varnish`, `medium` or `cleaner` is
+# not `colourless: true`, or when a `colourless` paint is a `colour`. A product with the barcode of a paint takes its
+# role from there, the others from a shop's shelf, a maker's range or the name, and `basis.role` says which.
+# Wash, contrast, metallic and air are no roles: the paints say them as `type` and `finish`. The `measured` texts are
+# from 2026-09-02, by a crude name pattern.
 roles:
   - slug: colour
     label: Colour

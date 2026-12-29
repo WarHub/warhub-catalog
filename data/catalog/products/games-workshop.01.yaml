@@ -146,7 +146,7 @@ products:
     gameSystems: [kill-team]
     category: miniatures
     status: discontinued
-    basis: {status: maker, category: code, gameSystems: override}
+    basis: {status: maker, category: code, gameSystems: code}
     firstListed: '2024-09-16'
     withdrawnDate: '2025-01-06'
     evidence: [mfr-gw-trade:01010199070]
@@ -1206,7 +1206,7 @@ products:
     gameSystems: [kill-team]
     category: book
     status: discontinued
-    basis: {status: maker, category: code, gameSystems: override}
+    basis: {status: maker, category: code, gameSystems: code}
     withdrawnDate: '2024-08-12'
     evidence: [mfr-gw-trade:01030199044]
   - id: games-workshop/01030201025
@@ -2153,7 +2153,7 @@ products:
     gameSystems: [kill-team]
     category: book
     status: discontinued
-    basis: {status: maker, category: code, gameSystems: override}
+    basis: {status: maker, category: code, gameSystems: code}
     withdrawnDate: '2024-08-12'
     evidence: [mfr-gw-trade:01040199164]
   - id: games-workshop/01040199167
@@ -2777,7 +2777,7 @@ products:
     faction: space-marines
     category: game-accessory
     status: current
-    basis: {status: edition, category: mapped, gameSystems: override}
+    basis: {status: edition, category: mapped, gameSystems: code}
     firstListed: '2024-10-21'
     evidence: [mfr-gw-trade:01050101023]
   - id: games-workshop/01050101024
@@ -2792,7 +2792,7 @@ products:
     faction: space-marines
     category: game-accessory
     status: current
-    basis: {status: edition, category: mapped, gameSystems: override}
+    basis: {status: edition, category: mapped, gameSystems: mapped}
     firstListed: '2024-09-16'
     evidence: [mfr-gw-trade:01050101024]
   - id: games-workshop/01050101025
@@ -2807,7 +2807,7 @@ products:
     faction: space-marines
     category: game-accessory
     status: current
-    basis: {status: edition, category: mapped, gameSystems: override}
+    basis: {status: edition, category: mapped, gameSystems: code}
     firstListed: '2024-12-02'
     evidence: [mfr-gw-trade:01050101025]
   - id: games-workshop/01050101026
@@ -2973,7 +2973,7 @@ products:
     faction: armies-of-chaos
     category: game-accessory
     status: current
-    basis: {status: edition, category: mapped, gameSystems: override}
+    basis: {status: edition, category: mapped, gameSystems: code}
     firstListed: '2025-06-09'
     evidence: [mfr-gw-trade:01050102018]
   - id: games-workshop/01050102019
@@ -2988,7 +2988,7 @@ products:
     faction: armies-of-chaos
     category: game-accessory
     status: discontinued
-    basis: {status: maker, category: mapped, gameSystems: override}
+    basis: {status: maker, category: mapped, gameSystems: code}
     firstListed: '2024-12-02'
     withdrawnDate: '2026-06-05'
     evidence: [mfr-gw-trade:01050102019]
@@ -3004,7 +3004,7 @@ products:
     faction: armies-of-chaos
     category: game-accessory
     status: current
-    basis: {status: edition, category: mapped, gameSystems: override}
+    basis: {status: edition, category: mapped, gameSystems: code}
     firstListed: '2024-10-21'
     evidence: [mfr-gw-trade:01050102020]
   - id: games-workshop/01050102021
@@ -3019,7 +3019,7 @@ products:
     faction: armies-of-chaos
     category: game-accessory
     status: suspected-discontinued
-    basis: {status: unverified, category: mapped, gameSystems: override}
+    basis: {status: unverified, category: mapped, gameSystems: code}
     firstListed: '2024-09-16'
     evidence: [mfr-gw-trade:01050102021]
   - id: games-workshop/01050102022
@@ -3034,7 +3034,7 @@ products:
     faction: armies-of-chaos
     category: game-accessory
     status: suspected-discontinued
-    basis: {status: unverified, category: mapped, gameSystems: override}
+    basis: {status: unverified, category: mapped, gameSystems: code}
     firstListed: '2024-12-02'
     evidence: [mfr-gw-trade:01050102022]
   - id: games-workshop/01050102023
@@ -3170,7 +3170,7 @@ products:
     faction: aeldari
     category: game-accessory
     status: suspected-discontinued
-    basis: {status: unverified, category: mapped, gameSystems: override}
+    basis: {status: unverified, category: mapped, gameSystems: code}
     firstListed: '2024-09-16'
     evidence: [mfr-gw-trade:01050104004]
   - id: games-workshop/01050104005
@@ -3506,7 +3506,7 @@ products:
     faction: necrons
     category: game-accessory
     status: discontinued
-    basis: {status: maker, category: mapped, gameSystems: override}
+    basis: {status: maker, category: mapped, gameSystems: code}
     firstListed: '2025-11-03'
     withdrawnDate: '2026-05-29'
     evidence: [mfr-gw-trade:01050110004]
@@ -3552,7 +3552,7 @@ products:
     faction: drukhari
     category: game-accessory
     status: current
-    basis: {status: edition, category: mapped, gameSystems: override}
+    basis: {status: edition, category: mapped, gameSystems: mapped}
     firstListed: '2024-09-16'
     evidence: [mfr-gw-trade:01050112006]
   - id: games-workshop/01050113004
@@ -3567,7 +3567,7 @@ products:
     faction: tau-empire
     category: game-accessory
     status: current
-    basis: {status: edition, category: mapped, gameSystems: override}
+    basis: {status: edition, category: mapped, gameSystems: mapped}
     firstListed: '2024-12-02'
     evidence: [mfr-gw-trade:01050113004]
   - id: games-workshop/01050113005
@@ -3582,7 +3582,7 @@ products:
     faction: tau-empire
     category: game-accessory
     status: suspected-discontinued
-    basis: {status: unverified, category: mapped, gameSystems: override}
+    basis: {status: unverified, category: mapped, gameSystems: code}
     firstListed: '2024-10-21'
     evidence: [mfr-gw-trade:01050113005]
   - id: games-workshop/01050113006
@@ -3597,7 +3597,7 @@ products:
     faction: tau-empire
     category: game-accessory
     status: suspected-discontinued
-    basis: {status: unverified, category: mapped, gameSystems: override}
+    basis: {status: unverified, category: mapped, gameSystems: code}
     firstListed: '2024-12-02'
     evidence: [mfr-gw-trade:01050113006]
   - id: games-workshop/01050113007
@@ -3627,7 +3627,7 @@ products:
     faction: adeptus-mechanicus
     category: game-accessory
     status: suspected-discontinued
-    basis: {status: unverified, category: mapped, gameSystems: override}
+    basis: {status: unverified, category: mapped, gameSystems: code}
     firstListed: '2025-08-25'
     evidence: [mfr-gw-trade:01050116004]
   - id: games-workshop/01050117001
@@ -3687,7 +3687,7 @@ products:
     faction: leagues-of-votann
     category: game-accessory
     status: suspected-discontinued
-    basis: {status: unverified, category: mapped, gameSystems: override}
+    basis: {status: unverified, category: mapped, gameSystems: mapped}
     firstListed: '2024-12-02'
     evidence: [mfr-gw-trade:01050118003]
   - id: games-workshop/01050118004
@@ -3702,7 +3702,7 @@ products:
     faction: leagues-of-votann
     category: game-accessory
     status: suspected-discontinued
-    basis: {status: unverified, category: mapped, gameSystems: override}
+    basis: {status: unverified, category: mapped, gameSystems: mapped}
     firstListed: '2024-09-16'
     evidence: [mfr-gw-trade:01050118004]
   - id: games-workshop/01050118005
@@ -3774,7 +3774,7 @@ products:
     gameSystems: [kill-team]
     category: game-accessory
     status: current
-    basis: {status: edition, category: code, gameSystems: override}
+    basis: {status: edition, category: code, gameSystems: code}
     firstListed: '2024-09-16'
     evidence: [mfr-gw-trade:01050199055]
   - id: games-workshop/01050199059
@@ -5531,7 +5531,7 @@ products:
     withdrawnDate: '2020-09-28'
     evidence: [mfr-gw-trade:01220699008]
   - id: games-workshop/01220799015
-    name: 'Blackstone Fortress: Ascension (Français)'
+    name: 'Warhammer Underworlds: Beastgrave Gift Pack (Français)'
     productCode: '01220799015'
     shortCode: 110-84
     ean: '5011921131334'

@@ -42,70 +42,23 @@ clauses:
     packaging: set
   - nameMatches: '\b(ruined temple|sandpit|(bell|a-frame) tents)\b'
     category: terrain
-  # THE MODEL TYPES. Eight values, one clause, because they behave identically and splitting them
-  # would invite eight arguments about the same evidence. Per-value controls, all 2026-09-01:
-  #
-  #     20  n=271  control 204, 95.6%  (195 miniatures, 7 terrain, 2 game-accessory)
-  #     22  n=258  control 120, 100%
-  #     24  n=304  control  94,  93.6% (88 miniatures, 4 game-accessory, 2 terrain)
-  #     26  n= 94  control  43, 100%
-  #     30  n=529  control  45,  93.3% (42 miniatures, 2 game-accessory, 1 terrain)
-  #     32  n=135  control  22, 100%
-  #     50  n= 92  control   1, 100%
-  #     51  n=343  control  16, 100%
-  #
-  # 545 graded products, 96.1% overall, and the disagreements are the same shape in each: a
-  # scenery pack or a token set that shares a type with the models it is sold beside. The name
-  # clauses in `category-lexicon.yaml` (`\bTERRAIN\b`, `\bDICE\b`, `\bOBJECTIVE MARKERS?\b`) run
-  # after this table rather than before it, so they do not take those back -- which is the honest
-  # cost, stated: about 4% of what this clause fills is not a model.
+  # The eight types of models, by the third and fourth digit. Of 545 products that another source files, 96.1% are
+  # miniatures (2026-09-01), and no type is below 93%. The others are scenery packs and token sets that share a type
+  # with the models beside them. The names in category-lexicon.yaml come after this table and do not take them back.
   - codeMatches: '^\d{2}(20|22|24|26|30|32|50|51)\d{5}$'
     category: miniatures
     note: 134 undecided; control 545, 96.1%
 
-  # THE RULEBOOK TYPE. 10 is where Warlord files a rules product on its own -- `Bolt Action Core
-  # Rule Book`, `Hail Caesar - Age of Bronze supplement`, `Black Powder II rulebook`. The type is
-  # small and completely clean, and it is distinct from 99, which is the same book sold WITH a
-  # miniature and splits accordingly.
+  # The type of the rulebooks: `10` is a rules product on its own (`Bolt Action Core Rule Book`, `Black Powder II
+  # rulebook`). `99` is the same book sold with a miniature and is left out.
   - codeMatches: '^\d{2}10\d{5}$'
     category: book
     note: 6 undecided; control 35, 100%
 
-  # =============================================================================================
-  # WHICH GAME. THE LEADING PAIR OF A NINE-DIGIT WARLORD CODE IS THE GAME LINE, and it grades
-  # like a manufacturer's own filing because it is one. Measured 2026-09-02 against every product
-  # whose game a SOURCE stated -- the frozen import where it was not the `bolt-action` fill, and
-  # the store's own game tags -- 2,387 controls over 2,710 coded products:
-  #
-  #     10 hail-caesar          199, 99.0%       50 gates-of-antares     127, 100%
-  #     11 epic-hail-caesar      29, 100%        64/65 judge-dredd        20, 100%
-  #     15 spqr                   7, 100%        69/72 warlords-of-erehwon 59, 100%
-  #     20 pike-and-shotte      116, 100%        74 victory-at-sea       156, 100%
-  #     21 epic-pike-and-shotte  31, 100%        77 blood-red-skies      127, 100%
-  #     30 black-powder         285, 100%        78 cruel-seas           101, 100%
-  #     45 konflikt-47          165, 99.4%       79 black-seas            85, 100%
-  #
-  # `40` IS BOLT ACTION AND THE NUMBER NEEDS READING: 634 of its 756 controls say `bolt-action`
-  # alone and another 115 say `achtung-panzer` AND `bolt-action`, so Bolt Action is IN the
-  # membership 99.1% of the time and the clause proposes only that. `48` is the Achtung Panzer!
-  # line and its own control says both games, 24 of 25, so it proposes both. `72` is Mythic
-  # Americas, which runs on the Warlords of Erehwon rules and grades as that game 43 of 43.
-  #
-  # NOT HERE: `31` splits Epic Black Powder 54 / Black Powder 37 (the same Epic boxes filed both
-  # ways) and decides nothing; `84` is Warlord-coded Italeri terrain. `60`, `61`, `62` and `75` have
-  # no control, and every name in them was read: Doctor Who, Sláine, ABC Warriors and Project Z.
-  # THE PRODUCT'S OWN NAME NAMES THE GAME, and it is a claim that counts together with the store's
-  # shelves rather than a fill behind them, as the codes above are. Graded 2026-09-02 against the
-  # store's own `productType` game on every product whose name carries one of these: Bolt Action
-  # 122/122, Victory at Sea 155/155, Blood Red Skies 59/59, Black Seas 52/52, Konflikt '47 41/41,
-  # Achtung Panzer! 25/25, Cruel Seas 20/20, Warlords of Erehwon 8/8, Judge Dredd 5/5, SPQR 2/2,
-  # Epic Hail Caesar 37/37, Epic Pike & Shotte 45/45, Black Powder 15/15, Hail Caesar 27/28,
-  # Pike & Shotte 53/55. The Epic lines come first and the plain names refuse an `Epic` on either
-  # side, because `Black Powder Epic Battles: ...` is the Epic product. Epic Black Powder itself
-  # grades 61/93 -- the remaining 32 are boxes the store types `Black Powder` while naming them
-  # `Black Powder Epic Battles`, the same split its `31` code segment shows below, and the name is
-  # the product line. Reach: 28 Bolt Action, 31 Epic Black Powder and 25 other products no source
-  # had placed.
+  # Which game, by the product's own name. It agrees with the store's product type 122 times of 122 for Bolt Action
+  # and 53 of 55 for Pike & Shotte (2026-09-02). The Epic lines come first and the plain names refuse an `Epic` on
+  # either side. The store types 32 of 93 boxes named `Black Powder Epic Battles` as `Black Powder`, but the name is
+  # the product line.
   - nameMatches: '\bBLACK POWDER EPIC BATTLES\b'
     gameSystems: [epic-black-powder]
   - nameMatches: '\bHAIL CAESAR EPIC BATTLES\b'
@@ -154,6 +107,10 @@ clauses:
   - nameMatches: '\bANTARES\b'
     gameSystems: [gates-of-antares]
 
+  # Which game, by the first two digits of a nine-digit code. At least 99% of the products of each line agree with the
+  # game a source states (2026-09-02). `48` is Achtung Panzer!, whose products state both games. `72` is Mythic
+  # Americas, which runs on the Warlords of Erehwon rules. `60`, `61`, `62` and `75` were read by name. `31` is left
+  # out, because Epic Black Powder (54) and Black Powder (37) share it.
   # No `$`: a sprue has ten digits, and a loyalty figure adds `-LOYALTY` to its model's code.
   - codeMatches: '^10\d{7}'
     gameSystems: [hail-caesar]
@@ -196,11 +153,10 @@ clauses:
   - codeMatches: '^79\d{7}'
     gameSystems: [black-seas]
 
-  # THE CODES BEFORE THE NINE DIGITS open with the range. Graded 2026-12-23 against the products of
-  # each whose game a source states or shelves: `WGB` Bolt Action 418 of 420, `WGP` Pike & Shotte 120
-  # of 121, `WGH` Hail Caesar 146 of 146, `WGA` Beyond the Gates of Antares 71 of 73, and Black
-  # Powder's four, `WG-BP`, `WGR` (the American War of Independence), `WG7` (the French Indian War)
-  # and `WGN` (Napoleon), without a miss. The dice stay out: Warlord sells one set for every game.
+  # The codes before the nine digits open with the range. `WGB` agrees with the game a source states for 418 of 420
+  # products, `WGP` for 120 of 121, `WGH` for 146 of 146, `WGA` for 71 of 73 (2026-12-23). `WGR` is the American War
+  # of Independence, `WG7` the French Indian War, `WGN` Napoleon. The dice stay out: Warlord sells one set for every
+  # game.
   - codeMatches: '^WGB-(?!DICE|LIV)'
     gameSystems: [bolt-action]
   - codeMatches: '^WGP-'
@@ -212,12 +168,10 @@ clauses:
   - codeMatches: '^(WG-BP|WGR-|WG7-|WGN-)'
     gameSystems: [black-powder]
 
-  # WHAT THE CODES ABOVE LEAVE, read name by name on 2026-12-23. The store shelves these under a word that
-  # says nothing of the kind (`Accessory`, `Bundle`, `Loyalty`, the game's own name), or no longer sells
-  # them. Other makers' goods stand here too, because the frozen import files whatever Warlord resold as
-  # Warlord's: Osprey's, Helion's and River Horse's books, Hornby's trees, The Army Painter's sets.
-  # Left undecided: the gift card, `Volleyfire Lights`, `The Artist Bundle` (paints and brushes) and
-  # `The Big One`, whose contents nobody states.
+  # What the codes above leave, read name by name on 2026-12-23. Other makers' goods stand here too, because the
+  # frozen import files whatever Warlord resold as Warlord's: Osprey's, Helion's and River Horse's books, Hornby's
+  # trees, The Army Painter's sets. Left undecided: the gift card, `Volleyfire Lights`, `The Artist Bundle` (paints
+  # and brushes) and `The Big One`, whose contents nobody states.
 
   # Paper: rulebooks, supplements, histories, novels and magazines.
   - nameMatches: '\bTails of Equestria: Starter Set\b'
@@ -298,8 +252,8 @@ clauses:
   - nameMatches: '\b(napoleonic wars: british line|leFH 18|destruction group|numidian skirmishers|chi-nu)\b'
     category: miniatures
 
-  # WHICH PERIOD, for the products that name a war and no game: Warlord's Anglo-Zulu barricades,
-  # Perry's and Helion's sets it resells, the laser-cut villages.
+  # Which period, for the products that name a war and no game: Warlord's Anglo-Zulu barricades, Perry's and Helion's
+  # sets it resells, the laser-cut villages.
   - nameMatches: '\b(american civil war|napoleonic|war of independence|french[ -]indian|FIW|waterloo|anglo[- ]zulu|zulu war|zulus?|rorke.?s drift|marlborough|comanche|seminole|crazy horse|american revolutionary war|chasseurs a cheval 1808|mahdist|afghan(istan)?\b.*(tribesmen|sudan))\b'
     settings: [horse-and-musket]
   - codeMatches: '^WG[IJ]-(?!ZED)'

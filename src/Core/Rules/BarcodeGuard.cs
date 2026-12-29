@@ -19,7 +19,7 @@ public static class BarcodeGuard
     {
         var byId = after.ToDictionary(product => product.Id, StringComparer.Ordinal);
         var holders = after.SelectMany(product => product.Barcodes.Select(barcode => (barcode, product.Id))).ToLookup(pair => pair.barcode, pair => pair.Id, StringComparer.Ordinal);
-        var codes = after.Select(product => product.ProductCode).ToHashSet(StringComparer.Ordinal);
+        var codes = after.SelectMany(product => product.AdditionalCodes.Append(product.ProductCode)).ToHashSet(StringComparer.Ordinal);
         foreach (var old in before)
         {
             var now = byId.GetValueOrDefault(old.Id);

@@ -24,12 +24,9 @@ reason: >-
   is currently unclassified, so no other signal in the corpus reaches them at all.
 
 clauses:
-  # --- WHAT THE THING IS, from the same code blocks -------------------------------------------
-  # Corvus Belli's numbering answers the category question in four places, and most shelves of its
-  # own shop do not: they mix miniatures with paint sets and scenery (mfr-corvus-belli.yaml reads the
-  # few that hold one kind). So these clauses reach products no source table can. Each is a full name-read
-  # of the block rather than a purity figure: nothing in the catalog independently states
-  # `terrain`, `hobby-auxiliary` or `game-accessory` for a Corvus Belli product.
+  # What a thing is, from its code. Most shelves of the maker's own shop mix miniatures with paint sets and scenery,
+  # so these clauses reach products no source table can. Nothing else states these categories for a Corvus Belli
+  # product, so every name of each block was read.
   - codeMatches: '^H00\d'
     category: terrain
     note: >-
@@ -48,29 +45,14 @@ clauses:
     category: game-accessory
     note: 3 card decks -- Classified Objectives, Operations
 
-  # THE 285xxx BLOCK IS NOT HERE, and the reason is a contradiction in the catalog rather than a
-  # gap in the code. It is entirely scenery and bases, but it splits across two categories --
-  # `2850(5[7-9]|6[0-2]|6[7-9]|8[6-7])` are Scenery Packs and `28505[1-4]` / `28506[4-6]` are
-  # bases -- and the catalog already disagrees with itself inside it: `285071-285090 <n>mm Scenery
-  # Bases, <Greek> Series` publish `terrain` while the identical `285091-285093 ... Zeta Series`
-  # publish `hobby-auxiliary`. The same split repeats in Warcrow's `WW2000x` block. That wants a
-  # human adjudication of the boundary, not a rule that picks a side quietly.
-  #
-  # `28[89]xxx` LOOKS like the book block (`Human Sphere N3`, `Third Offensive (Hardcover)`,
-  # `N4 Core Rules`) and is contaminated 6-to-4 by `288100 INFINITY AFTERMATH: Limited Edition`
-  # and `288303 Infinity: Endsong`. A name pattern would be the safer form if it is wanted.
+  # The 285xxx block is left out. It is all scenery and bases, but the catalog has `285071-285090 <n>mm Scenery Bases,
+  # <Greek> Series` as `terrain` and the same bases of the `Zeta Series` (`285091-285093`) as `hobby-auxiliary`.
+  # Warcrow's `WW2000x` is split in the same way. A person has to decide that boundary.
+  # `28[89]xxx` looks like the book block, but it also holds `288100 INFINITY AFTERMATH: Limited Edition`.
 
-  # THE BIG BLOCKS, which this file mapped around rather than through. `28[012]xxx` is the whole
-  # Infinity model range and `WW0[1-6]` the whole Warcrow one -- between them 376 of the 480
-  # undecided products, reached by nothing else: 456 of those are `ret-gamenerdz`-only and 280 of
-  # them carry no taxonomy hint whatsoever. `mfr-corvus-belli` emits `gameSystem` and `faction`
-  # and no category at all.
-  #
-  # THE NAME CLAUSES ABOVE MUST RUN FIRST, and the measurement says why: the `28[012]` block grades
-  # 396/403 against ret-goblingaming's productType, and ALL SEVEN exceptions are the six
-  # `... Paint Set w/ Exclusive Miniature` products and `280045 ITS Objectives Pack Alpha`. Taken
-  # after them it is 396 of 396. A full name read of the 337 fills flagged one: `280547 Nomads
-  # Reverend Custodiers (Hacker, Combi Rifle + Marker)`, where "Marker" is a weapon loadout.
+  # `28[012]xxx` is the whole Infinity model range and `WW0[1-6]` the whole Warcrow one. The names come first: 396 of
+  # 403 products of the `28[012]` block are models at ret-goblingaming, and the other seven are six `... Paint Set w/
+  # Exclusive Miniature` and `280045 ITS Objectives Pack Alpha`.
   - nameMatches: '\bPaint Set\b'
     category: paint-set
     packaging: set
@@ -98,7 +80,7 @@ clauses:
       `Team Zed: Shell Game`, `Death Song`. Their existing `infinity` gameSystem clause is right:
       each novel has one setting, and it is Infinity's.
 
-  # --- WHICH GAME ------------------------------------------------------------------------------
+  # Which game.
   - codeMatches: '^IHL\d'
     gameSystems: [hexadome]
   - codeMatches: '^(CB)?REM'
@@ -152,11 +134,9 @@ clauses:
     category: miniatures
     note: Radaddel's German shelf gives units by their name and weapon alone
 
-  # --- WHOSE ARMY ------------------------------------------------------------------------------
-  # The four digits a number starts with name the army. Measured 2026-12-25 over the 750 records whose
-  # title at a shop names one: 742 agree, and the seven that belong elsewhere come first. The maker's
-  # own filter by army is no better guide: it lists a mercenary under every army that may hire one.
-  # `2800` is boxes for two armies.
+  # The first four digits of a number name the army. Of 750 records whose title at a shop names one, 742 agree
+  # (2026-12-25), and the seven that belong elsewhere come first. The maker's own filter by army is no better guide:
+  # it lists a mercenary under every army that may hire one. `2800` is boxes for two armies.
   - codeMatches: '^280748$'
     faction: tohaa
   - codeMatches: '^(280784|281256|28155[12])$'

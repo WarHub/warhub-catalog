@@ -32,8 +32,11 @@ All of these are parts of [data/catalog/matches.yaml](../data/catalog/matches.ya
 `joins`: the key of a row, and the id of the product it belongs to.
 
 It is for an archived page, a listing without a code, or a second page for the same article. Merging the two
-must lose no code and no barcode; if it would, read the next heading. The same name alone is not enough. For
-an `ambiguous-join`, find the barcode of the listing itself.
+must lose no code and no barcode; if it would, read the next heading. For an `ambiguous-join`, find the barcode
+of the listing itself.
+
+A page without a code joins the product of its name by itself, when its maker has only one of that name. Where it
+is another box, `joins` keeps it apart: give the key of the page and the id it has without the join.
 
 ### An old box and its new edition do not know each other
 
@@ -50,7 +53,13 @@ Games Workshop shows, one of these says it, together with the same name: the num
 the shop of today uses, the picture is named after the old code, or the description is the same.
 
 `data/review/supersession-proposals.yaml` lists pairs that Games Workshop itself declares. Check a sample of
-`readyToPromote`, and copy it.
+`readyToPromote`, and copy it. Those under `other-edition` are one box in two languages: no entry, see the next heading.
+
+### A box in another language is not linked to the English one
+
+`variantOf` comes from the code or the name. Which first digits of a code are which language stands under `editions` of
+the maker in [data/catalog/taxonomy/manufacturers.yaml](../data/catalog/taxonomy/manufacturers.yaml), and the words for
+a language in [data/catalog/taxonomy/languages.yaml](../data/catalog/taxonomy/languages.yaml).
 
 ### One box has two codes of its maker and one barcode
 
@@ -139,9 +148,9 @@ the source cannot be mended.
 Mend the table instead of the products:
 
 - what a shop's shelf or type means: `data/catalog/taxonomy/category-rules/<source>.yaml` for categories and
-  roles, `data/catalog/mappings/<source>.yaml` for games and armies,
-  materials and scales
-- what a maker's codes and names mean: `data/catalog/taxonomy/category-rules/<maker>.yaml`
+  roles, `data/catalog/mappings/<source>.yaml` for games, armies, materials and scales
+- what a maker's codes and names mean: `data/catalog/taxonomy/category-rules/<maker>.yaml`. Where a code means one
+  game until a day and another after it, `goneBy` and `soldThrough` say so
 - the armies of Games Workshop:
   [data/catalog/taxonomy/armies/games-workshop.yaml](../data/catalog/taxonomy/armies/games-workshop.yaml)
 
@@ -151,7 +160,23 @@ agrees with what others state.
 
 ### A name carries words of the shop
 
-`titleAdds` in the file of the source, `data/catalog/sources/<id>.yaml`: a pattern of what the shop adds.
+`titleAdds` in the file of the source, `data/catalog/sources/<id>.yaml`: a pattern of what the shop adds. What it
+abbreviates is written out by `nameRewrite`: a pattern, and the words for it.
+
+### A maker's shop gives the wrong range, or none
+
+`range` in the file of the source: the hint that has the shop's shelves, which of them are no ranges (`not`), and the
+names of those that are called otherwise.
+
+### A release date is the day the shop was built
+
+`noLaunchDays` in the file of the source: the days on which its software put a date on everything at once. The pages of
+such a day then have no release date.
+
+### A product counts as sold, or as gone, and is not
+
+`basis.status` says who tells it. Mend that one: the link to the new edition, the source that lost a shelf, or a row on
+the wrong product. Only when a person knows better than all sources, write `status` in `overrides.yaml`.
 
 ### A record is no product at all
 
@@ -169,8 +194,13 @@ read again. If no shop lists it, a new source has to: see [the README](../README
 
 ## Boxed sets of paints
 
-All three are parts of [data/catalog/set-refs.yaml](../data/catalog/set-refs.yaml). They mend what stands under
-`unresolved` in the published `set-contents.json`. To see it after a change, run `warhub publish` and read
+### No source lists what is in the box, or its list is wrong
+
+Read the box or the maker's page, and write the paints into
+[data/catalog/set-contents.yaml](../data/catalog/set-contents.yaml), under the id of the set.
+
+The next three are parts of [data/catalog/set-refs.yaml](../data/catalog/set-refs.yaml). They mend what stands
+under `unresolved` in the published `set-contents.json`. To see it after a change, run `warhub publish` and read
 `dist/set-contents.json`.
 
 ### The maker misprinted a code or name in the list of the box

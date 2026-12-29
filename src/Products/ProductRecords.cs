@@ -3,7 +3,9 @@ using WarHub.Catalog.Core;
 namespace WarHub.Catalog.Products;
 
 /// <summary>What people decided about products, and the words that our files know.</summary>
-public sealed record Decisions(Matches Matches, ProductOverrides Overrides, RetainedEans Retained, IReadOnlyDictionary<string, Classification> Classifications, Taxonomy Taxonomy);
+/// <param name="Contents">By product, what is in the box.</param>
+public sealed record Decisions(
+    Matches Matches, ProductOverrides Overrides, IReadOnlyDictionary<string, IReadOnlyList<BoxItem>> Contents, RetainedEans Retained, IReadOnlyDictionary<string, Classification> Classifications, Taxonomy Taxonomy);
 
 /// <summary>Makes the record of each product: what its rows say, then what we published before, then what was decided.</summary>
 public static class ProductRecords
@@ -24,6 +26,8 @@ public static class ProductRecords
         // A decision about a product that is not there has no effect, most often because the product has another id by now.
         foreach (var id in decisions.Overrides.Products.Keys.Where(id => !ids.Contains(id)))
             review.Notices.Add(new($"data/{DataFolder.ProductOverridesFile}", null, $"products: there is no product {id}"));
+        foreach (var id in decisions.Contents.Keys.Where(id => !ids.Contains(id)))
+            review.Notices.Add(new($"data/{DataFolder.SetContentsFile}", null, $"there is no product {id}"));
 
         var stated = entities.AsParallel().AsOrdered().Select(entity => StatedRecord.Of(entity, matches.PreferEans.GetValueOrDefault(entity.Id), taxonomy)).ToList();
         review.Conflicts.AddRange(stated.Select(record => record.BarcodeDoubt).OfType<Remark>());
@@ -68,7 +72,11 @@ public static class ProductRecords
             return product with { GameSystems = [guess.GameSystem], GameSystemsBasis = Basis.Classified, Faction = product.Faction ?? taxonomy.KnownFaction(guess.Faction) };
         }
 
-        Product Overridden(Product product) => decisions.Overrides.Products.TryGetValue(product.Id, out var decided) ? decided.Apply(product) : product;
+        Product Overridden(Product product)
+        {
+            if (decisions.Contents.TryGetValue(product.Id, out var contents)) product = product with { Contents = contents, ContentsFrom = contents.Count > 0 ? ContentsFrom.Stated : null };
+            return decisions.Overrides.Products.TryGetValue(product.Id, out var decided) ? decided.Apply(product) : product;
+        }
     }
 
     /// <summary>Two products cannot have one barcode.</summary>

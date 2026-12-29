@@ -166,7 +166,7 @@ differs, `warhub check` says so and names the command.
 What follows from these files alone has no file: `warhub publish` finds the paints of each boxed set and those that
 look alike (`ReleaseInputs.cs`), and `check` runs the same code.
 
-Hand-authored files hold the decisions: `data/catalog/matches.yaml`, `overrides.yaml`,
+Hand-authored files hold the decisions: `data/catalog/matches.yaml`, `overrides.yaml`, `set-contents.yaml`,
 `set-refs.yaml`, `retained-eans.yaml` and `withdrawn-eans.yaml`; everything under
 `data/catalog/sources/`, `taxonomy/` and `mappings/`; and `data/paints/overrides.yaml`,
 `brand-order.yaml`, `swatch-sources.yaml`, `store-sources.yaml`, `makers/`, `charts/` and `lists/` (a maker's

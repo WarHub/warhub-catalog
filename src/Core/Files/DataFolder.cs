@@ -16,6 +16,7 @@ public sealed class DataFolder(string root)
     public const string GamesFile = "catalog/taxonomy/game-systems.yaml";
     public const string MatchesFile = "catalog/matches.yaml";
     public const string ProductOverridesFile = "catalog/overrides.yaml";
+    public const string SetContentsFile = "catalog/set-contents.yaml";
     public const string ProductsFolder = "catalog/products";
     public const string BrandsFolder = "paints/brands";
     public const string RostersFolder = "paints/rosters";
@@ -95,6 +96,9 @@ public sealed class DataFolder(string root)
     public Matches Matches => field ??= Read<Matches>(MatchesFile);
 
     public ProductOverrides ProductOverrides => field ??= Read<ProductOverrides>(ProductOverridesFile);
+
+    /// <summary>By the id of a boxed set, what a person read on it. Nothing in it: what the sources list is wrong.</summary>
+    public IReadOnlyDictionary<string, IReadOnlyList<BoxItem>> SetContents => field ??= Read<IReadOnlyDictionary<string, IReadOnlyList<BoxItem>>>(SetContentsFile);
 
     public SetRefs SetRefs => field ??= Read<SetRefs>("catalog/set-refs.yaml");
 

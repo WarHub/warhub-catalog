@@ -1043,7 +1043,7 @@ products:
     faction: space-marines
     category: game-accessory
     status: current
-    basis: {status: retailer, category: code, gameSystems: override}
+    basis: {status: retailer, category: code, gameSystems: code}
     firstListed: '2021-08-09'
     url: https://www.gamenerdz.com/warhammer-40k-kill-team-adeptus-astartes-dice-set
     evidence: [mfr-gw-trade:99220101025, ret-gamenerdz:/warhammer-40k-kill-team-adeptus-astartes-dice-set]
@@ -1683,7 +1683,7 @@ products:
     faction: aeldari
     category: game-accessory
     status: discontinued
-    basis: {status: maker, category: code, gameSystems: override}
+    basis: {status: maker, category: code, gameSystems: code}
     firstListed: '2022-03-07'
     withdrawnDate: '2022-12-12'
     url: https://www.gamenerdz.com/warhammer-40k-kill-team-corsair-voidscarred-dice-set
@@ -2284,7 +2284,7 @@ products:
     gameSystems: [kill-team]
     category: game-accessory
     status: discontinued
-    basis: {status: maker, category: code, gameSystems: override}
+    basis: {status: maker, category: code, gameSystems: code}
     firstListed: '2023-02-06'
     withdrawnDate: '2023-03-06'
     url: https://www.gamenerdz.com/warhammer-40k-kill-team-farstalker-kinband-dice-set
@@ -2767,7 +2767,7 @@ products:
     gameSystems: [kill-team]
     category: game-accessory
     status: discontinued
-    basis: {status: maker, category: code, gameSystems: override}
+    basis: {status: maker, category: code, gameSystems: code}
     firstListed: '2021-08-09'
     withdrawnDate: '2021-12-27'
     url: https://www.gamenerdz.com/warhammer-40k-kill-team-chaotica-dice-set
@@ -3981,6 +3981,7 @@ products:
     shortCode: 65-32
     ean: '5011921165988'
     eanConfidence: confirmed
+    supersededBy: games-workshop/99220213005
     gameSystems: [age-of-sigmar]
     faction: ogor-mawtribes
     category: game-accessory
@@ -3995,6 +3996,7 @@ products:
     shortCode: 65-32
     ean: '5011921274062'
     eanConfidence: confirmed
+    supersedes: [games-workshop/99220213003]
     gameSystems: [age-of-sigmar]
     faction: ogor-mawtribes
     category: game-accessory
