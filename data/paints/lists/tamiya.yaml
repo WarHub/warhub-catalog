@@ -2,11 +2,15 @@
 # are English words written in Japanese letters.
 #
 # The page of 2004 shows two polycarbonate paints that the one of 2005 lacks, PC-3 and PC-7. An item number of that range is
-# 82000 and the number of the paint, as the thirteen of 2005 show. PC-10, PC-13, PC-15, PC-16 and PC-18 to PC-20 are on
-# neither page.
+# 82000 and the number of the paint, as the thirteen of 2005 show. PC-10, PC-13, PC-15, PC-16 and PC-18 are on neither page:
+# TamiyaBase, a collectors' list of what Tamiya sold, has them. It has no PC-19, PC-20 and PC-22 to PC-25 either.
 #
 # The pages draw each paint as a hexagon of one flat colour (img/<item number>.gif beside the page), and the paint has that
 # colour here. Those of PC-3 and PC-7 are not in the archive.
+#
+# The sprays with an item number of 899xx were sold for a time only and have no colour number. Four of them are not here,
+# because a paint of the same name stands in the same range under a number of its own: 89922 Bright mica red (PS-60), 89925
+# Dark blue (69944), 89964 Metallic orange (TS-92), 89974 Cobalt green (TS-102).
 #
 # Read by `warhub paints`. All other paints are read from the maker's shop (the source mfr-tamiya).
 tamiya:
@@ -18,6 +22,9 @@ tamiya:
     - title: Tamiya Color for polycarbonate, 2005
       url: https://web.archive.org/web/20051125064801/http://tamiya.com:80/japan/products/list/polycarbonate_paint/kit82001.htm
       read: '2026-12-27'
+    - title: TamiyaBase, polycarbonate paints and sprays for a time only
+      url: https://tamiyabase.com/paint/82010-820xx
+      read: '2026-12-28'
   ranges:
     # "For brushing and for airbrushing."
     - set: Polycarbonate Paint
@@ -112,3 +119,32 @@ tamiya:
         85502: {name: Leaf green, number: TD-2, hex: '#45A828'}
         85503: {name: Sand yellow, number: TD-3, hex: '#CFBB46'}
         85504: {name: Dark gray, number: TD-4, hex: '#83969A'}
+    - set: Polycarbonate Paint
+      statedBy: community
+      status: discontinued
+      paints:
+        82010: {name: Purple, number: PC-10, page: 'https://tamiyabase.com/paint/82010-820xx'}
+        82013: {name: Gold, number: PC-13, metallic: true, page: 'https://tamiyabase.com/paint/82013-820xx'}
+        82015: {name: Metallic red, number: PC-15, metallic: true, page: 'https://tamiyabase.com/paint/82015-820xx'}
+        82016: {name: Metallic blue, number: PC-16, metallic: true, page: 'https://tamiyabase.com/paint/82016-820xx'}
+        82018: {name: Metallic purple, number: PC-18, metallic: true, page: 'https://tamiyabase.com/paint/82018-820xx'}
+    - set: Polycarbonate Spray
+      statedBy: community
+      status: discontinued
+      paints:
+        89912: {name: Iridescent blue/green, page: 'https://tamiyabase.com/paint/89912-899xx'}
+        89919: {name: Metallic wine red, metallic: true, page: 'https://tamiyabase.com/paint/89919-899xx'}
+    - set: Polycarbonate Spray
+      statedBy: community
+      paints:
+        89911: {name: Anodized green, page: 'https://tamiyabase.com/paint/89911-899xx'}
+        89920: {name: Pastel gray, page: 'https://tamiyabase.com/paint/89920-899xx'}
+    - set: Tamiya Spray
+      statedBy: community
+      status: discontinued
+      paints:
+        89907: {name: Lime green, finish: Gloss, page: 'https://tamiyabase.com/paint/89907-899xx'}
+    - set: Tamiya Spray
+      statedBy: community
+      paints:
+        89973: {name: Light sand metallic, metallic: true, page: 'https://tamiyabase.com/paint/89973-899xx'}
