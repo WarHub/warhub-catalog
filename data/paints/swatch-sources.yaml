@@ -7122,3 +7122,21 @@ amaco:
       region: { x0: 0.1, y0: 0.1, x1: 0.9, y1: 0.9 }
       maxSpread: 90
       showsSheen: true
+sneakers-er:
+  # The paint in the bottle, below the label. Some pictures are taken otherwise, and are read above it. Not read: the pens, whose
+  # frosted ends dull every colour, and the dyes, nearly black in the bottle.
+  rps: 0.5
+  charts:
+    - id: premium-sneaker-painter
+      type: item-image
+      set: Premium Sneaker Painter
+      region: { x0: 0.44, y0: 0.645, x1: 0.56, y1: 0.657 }
+      rejectBackdrop: false
+      showsSheen: true
+      skipCodes: ['Cream', 'Infrared', 'Kermit', 'Laser Blue', 'Light Blue', 'Off White', 'YZY Mint']
+    - id: premium-sneaker-painter-2
+      type: item-image
+      set: Premium Sneaker Painter
+      region: { x0: 0.45, y0: 0.485, x1: 0.55, y1: 0.5 }
+      rejectBackdrop: false
+      skipCodes: ['Acid Yellow', 'Black Americano', 'Black', 'Blue Slate', 'Blueberry', 'Blue', 'Brown', 'Burgundy', 'Burnt Orange', 'Cappuccino', 'Cement Grey', 'Chocolate', 'Coral', 'Dark Blue', 'Dark Green', 'Dark Grey', 'Dark Yellow', 'Duck Egg Blue', 'Emerald Green', 'Espresso', 'Forest Green', 'Green', 'Grey', 'Guacamole', 'Kiwi', 'Latte', 'Light Brown', 'Light Green', 'Lilac', 'Macchiato', 'Magenta', 'Menthol', 'Metallic Copper', 'Metallic Gold', 'Metallic Silver', 'Mint', 'Moonrock', 'Moss Green', 'Natural', 'Nude 1', 'Nude 2', 'Nude 3', 'Olive', 'Orange', 'Oxford Tan', 'Pastel Blue', 'Pastel Green', 'Pastel Pink', 'Pastel Yellow', 'Pea Green', 'Pearlescent Blue', 'Pearlescent Gold', 'Pearlescent Green', 'Pearlescent Red', 'Pearlescent Rose', 'Pearlescent Silver', 'Pink', 'Pirate Black', 'Plum', 'Purple', 'Raspberry', 'Red', 'Royal', 'Safety Green', 'Safety Orange', 'Safety Pink', 'Safety Yellow', 'Salmon Pink', 'Shamrock', 'Sky Blue', 'Snow White', 'Sunset', 'Tangerine', 'Tan', 'Teal', 'Tiffany', 'Turquoise', 'Turtledove', 'Ultramarine', 'Varsity Red', 'Violet', 'Volt', 'Warm Red', 'White', 'Yellow']
