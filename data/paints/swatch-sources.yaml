@@ -5278,3 +5278,50 @@ speedball:
       skipCodes: []
       maxSpread: 15
       rejectBackdrop: false
+tulip:
+  # The pictures of the shop on which the maker shows the colour as an even field: beside the bottle of a Puff Paint, behind the pouch of a
+  # Brush-On Fabric Paint. The bottles themselves, the strokes of paint and the glitter colours are not read.
+  charts:
+    - id: puff-paint
+      type: item-image
+      set: Puff Paint
+      urlTemplate: '{name}'
+      regions: [{ x0: 0.6, y0: 0.1, x1: 0.95, y1: 0.7 }]
+      maxSpread: 6
+      spellings:
+        Puffy Green: https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0039667_tulip-puff-paint-puffy-green-4-fl-oz.jpg
+        Puffy Red: https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040076_tulip-puff-paint-puffy-red-4-fl-oz.jpg
+        Puffy Yellow: https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0039396_tulip-puff-paint-puffy-yellow-4-fl-oz.jpg
+        'Shiny ''Lectric Lime': https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040128_tulip-puff-paint-shiny-lectric-lime-4-fl-oz.jpg
+        Shiny Black: https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0038630_tulip-puff-paint-shiny-black-4-fl-oz.jpg
+        'Shiny Blazin'' Blue': https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0039388_tulip-puff-paint-shiny-blazin-blue-4-fl-oz.jpg
+        Shiny Bright Teal: https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040164_tulip-puff-paint-shiny-bright-teal-4-fl-oz.jpg
+        Shiny Brown: https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0038192_tulip-puff-paint-shiny-brown-4-fl-oz.jpg
+        Shiny Deep Red: https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0039866_tulip-puff-paint-shiny-deep-red-4-fl-oz.jpg
+        Shiny Fluorescent Blue: https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0042238_tulip-puff-paint-shiny-fluorescent-blue-4-fl-oz.jpg
+        Shiny Fluorescent Green: https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0039819_tulip-puff-paint-shiny-fluorescent-green-4-fl-oz.jpg
+        Shiny Fluorescent Orange: https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0038208_tulip-puff-paint-shiny-fluorescent-orange-4-fl-oz.jpg
+        Shiny Freesia: https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0038517_tulip-puff-paint-shiny-freesia-4-fl-oz.jpg
+        Shiny Golden Yellow: https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040241_tulip-puff-paint-shiny-golden-yellow-4-fl-oz.jpg
+        Shiny Grape: https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040154_tulip-puff-paint-shiny-grape-4-fl-oz.jpg
+        Shiny Leaf Green: https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0038752_tulip-puff-paint-shiny-leaf-green-4-fl-oz.jpg
+        Shiny Navy Blue: https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040222_tulip-puff-paint-shiny-navy-blue-4-fl-oz.jpg
+        Shiny Orange: https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0039412_tulip-puff-paint-shiny-orange-4-fl-oz.jpg
+        Shiny Royal Blue: https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0042246_tulip-puff-paint-shiny-royal-blue-4-fl-oz.jpg
+        Shiny True Red: https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040198_tulip-puff-paint-shiny-true-red-4-fl-oz.jpg
+        Shiny Wine: https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0038525_tulip-puff-paint-shiny-wine-4-fl-oz.jpg
+        Shiny Yellow: https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0039834_tulip-puff-paint-shiny-yellow-4-fl-oz.jpg
+    - id: brush-on-fabric-paint
+      type: item-image
+      set: Brush-On Fabric Paint
+      urlTemplate: '{name}'
+      regions: [{ x0: 0.12, y0: 0.3, x1: 0.26, y1: 0.7 }]
+      maxSpread: 10
+      spellings:
+        Green: https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0044542_tulip-brush-on-fabric-paint-green-27-fl-oz.jpg
+        Orange: https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0044586_tulip-brush-on-fabric-paint-orange-27-fl-oz.jpg
+        Pink: https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0044558_tulip-brush-on-fabric-paint-pink-27-fl-oz.jpg
+        Purple: https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0044579_tulip-brush-on-fabric-paint-purple-27-fl-oz.jpg
+        Red: https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0044536_tulip-brush-on-fabric-paint-red-27-fl-oz.jpg
+        Royal Blue: https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0044565_tulip-brush-on-fabric-paint-royal-blue-27-fl-oz.jpg
+        Yellow: https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0044572_tulip-brush-on-fabric-paint-yellow-27-fl-oz.jpg
