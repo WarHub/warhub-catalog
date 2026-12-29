@@ -164,10 +164,10 @@ missing from that:
 | `effects: chrome` | a mirror; always with `metallic` | the same |
 | `effects: pearl` | a sheen of mica over a hue that stays (pearl, iridescent) | the same |
 | `effects: colour-shift` | the hue changes with the angle (chameleon, interference, holographic) | the `gradient` with `shows: shift`, its hues side by side; without one, the `hex` and, as a label, the maker's words in `shiftColours` ("tin", "cold blue": not to be looked up as colours) |
-| `effects: glitter` | flakes that one sees one by one | the `hex` with a label |
-| `effects: fluorescent` | brighter than a screen can show | the `hex` with a label |
+| `effects: glitter` | flakes that one sees one by one | the `hex` with a label, or with specks drawn on it |
+| `effects: fluorescent` | brighter than a screen can show | the `hex` with a label, or with a bright rim |
 | `effects: glow` | shines in the dark | the `hex`, its look by day, with a label |
-| `opacity` | `opaque`, `semi-opaque`, `semi-transparent` or `transparent` | where it is there and not `opaque`: the `hex`, partly see-through, over a card half white, half black. Where it is absent nobody stated it: draw the `hex` alone |
+| `opacity` | `opaque`, `semi-opaque`, `semi-transparent` or `transparent` | on a card half white, half black: the `hex` as it is on the white half, and mixed with the black on the other, a little for `semi-opaque`, by half for `semi-transparent`, nearly all for `transparent`. Where it is absent nobody stated it: draw the `hex` alone |
 | `gradient`, `shows: thickness` | a wash or contrast paint, from where it lies thin to where it pools | the stops along `axis` |
 
 A paint can have several effects. `effects` is absent when nothing says that there is one. It is the field to read:
@@ -176,8 +176,8 @@ say less.
 
 A sheen is read off the maker's chart or picture: its pixels in order from dark to bright, at 10, 30, 50, 70 and 90
 percent. So it says how far the paint goes from shadow to light, and nothing about where the light came from: its `axis`
-means nothing. Only charts with `showsSheen` in `swatch-sources.yaml` are read so: a person has seen that they show the
-metals themselves and no drawing of a shine. A chip in one even colour gives the `hex` alone. A gradient never changes a
+means nothing. Only charts with `showsSheen` in `swatch-sources.yaml` are read so. It is set after a look at the
+contact sheet: the chart shows the metals themselves and no drawing of a shine. A chip in one even colour gives the `hex` alone. A gradient never changes a
 `hex` that was there, so the `hex` need not be the middle stop.
 
 ## Equivalents
