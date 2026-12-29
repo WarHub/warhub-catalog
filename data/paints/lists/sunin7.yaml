@@ -1,6 +1,6 @@
 # Hand-made (with a script) from three sources of the paints of Sunin7 (星影模型漆), whose own site does not answer any more:
 # - its pages as the web archive holds them, which come first;
-# - USA Gundam Store, which lists the maker's codes, English names and barcodes (`statedBy: shop`);
+# - USA Gundam Store, which lists the maker's codes, English names and barcodes (`statedBy: shop`) and shows its pictures;
 # - Epoch Story Toy (Malaysia), which shows the maker's charts and labels (`statedBy: maker-print`).
 #
 # A paint that one of the shops sells today has no status. Every other one is suspected-discontinued: nothing says that it was
@@ -141,18 +141,18 @@ sunin7:
     - set: Waterbased Spray
       url: https://web.archive.org/web/20180816062330/http://sunin7.com/index.php?a=shows&catid=7&id=2
       paints:
-        W102: {name: Champagne Gold, nameZh: 香槟金, metallic: true, volumeMl: 20}
-        W105: {name: Starlight Gold, nameZh: 星光金, metallic: true, volumeMl: 20}
+        W102: {name: Champagne Gold, nameZh: 香槟金, metallic: true, volumeMl: 20, imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/w102-2.jpg?v=1762277831}
+        W105: {name: Starlight Gold, nameZh: 星光金, metallic: true, volumeMl: 20, imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/w105-2.jpg?v=1762277832}
         WT-031: {name: Airbrush Cleaner, nameZh: 洗笔液, volumeMl: 60}
         WT-041: {name: Flow Improver, nameZh: 流动改进液, volumeMl: 20}
     - set: Waterbased Spray
       url: https://web.archive.org/web/20180816062330/http://sunin7.com/index.php?a=shows&catid=7&id=2
       status: suspected-discontinued
       paints:
-        W101: {name: Metallic Silver, nameZh: 金属银, metallic: true, volumeMl: 20}
-        W103: {name: Gunmetal, nameZh: 枪铁色, metallic: true, volumeMl: 20}
-        W104: {name: Starlight Silver, nameZh: 星光银, metallic: true, volumeMl: 20}
-        W106: {name: Rich Gold, nameZh: 土豪金, metallic: true, volumeMl: 20}
+        W101: {name: Metallic Silver, nameZh: 金属银, metallic: true, volumeMl: 20, imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/w101-2.jpg?v=1762277829}
+        W103: {name: Gunmetal, nameZh: 枪铁色, metallic: true, volumeMl: 20, imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/w103-2.jpg?v=1759289899}
+        W104: {name: Starlight Silver, nameZh: 星光银, metallic: true, volumeMl: 20, imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/w104-2.jpg?v=1762277832}
+        W106: {name: Rich Gold, nameZh: 土豪金, metallic: true, volumeMl: 20, imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/w106-2.jpg?v=1759289903}
         WUG01: {name: MS White, nameZh: 联邦白}
         WUG02: {name: MS Blue, nameZh: 联邦蓝}
         WUG03: {name: MS Yellow, nameZh: 联邦黄}
@@ -198,17 +198,17 @@ sunin7:
     - set: Military
       url: https://web.archive.org/web/20180816062330/http://sunin7.com/index.php?a=shows&catid=7&id=2
       paints:
-        T001: {name: Desert Yellow, nameZh: 沙漠黄色, barcode: '6992311301607'}
-        T002: {name: Pine Needle Green, nameZh: 松叶绿色, barcode: '6992311301614'}
-        T003: {name: Blackish Green, nameZh: 墨绿色, barcode: '6992311301621'}
+        T001: {name: Desert Yellow, nameZh: 沙漠黄色, barcode: '6992311301607', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/t001.jpg?v=1759289608}
+        T002: {name: Pine Needle Green, nameZh: 松叶绿色, barcode: '6992311301614', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/t002.jpg?v=1762277691}
+        T003: {name: Blackish Green, nameZh: 墨绿色, barcode: '6992311301621', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/t003.jpg?v=1762277691}
         T004: {name: RAL 6031, barcode: '6992311301638'}
         T005: {name: RAL 8027, barcode: '6992311301645'}
-        T006: {name: RAL 9021, barcode: '6992311301652'}
+        T006: {name: RAL 9021, barcode: '6992311301652', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/t006.jpg?v=1762277693}
     - set: Special
       url: https://web.archive.org/web/20180816062330/http://sunin7.com/index.php?a=shows&catid=7&id=2
       status: suspected-discontinued
       paints:
-        S100: {name: Electroplated Purple Red, nameZh: 电镀紫红, type: Metallic, barcode: '6992311360284'}
+        S100: {name: Electroplated Purple Red, nameZh: 电镀紫红, type: Metallic, barcode: '6992311360284', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/s100.jpg?v=1762277668}
     # From here on the pages of March 2016. The names stand in the addresses of their pictures.
     - set: Clear
       url: https://web.archive.org/web/20160326222225/http://sunin7.com/list.asp?cid=17&tp=esun-div
@@ -238,8 +238,8 @@ sunin7:
       url: https://web.archive.org/web/20160326220623/http://sunin7.com/list.asp?cid=18&tp=esun-div
       status: suspected-discontinued
       paints:
-        P001: {name: White Pearl, nameZh: 白珍珠}
-        P002: {name: Black Pearl, nameZh: 黑珍珠}
+        P001: {name: White Pearl, nameZh: 白珍珠, imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/p001.jpg?v=1759289572}
+        P002: {name: Black Pearl, nameZh: 黑珍珠, imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/P002.jpg?v=1762277672}
         P003: {name: Blue Pearl, nameZh: 蓝珍珠}
     - set: Special
       url: https://web.archive.org/web/20160326221816/http://sunin7.com/list.asp?cid=15&tp=esun-div
@@ -259,17 +259,17 @@ sunin7:
     - set: Military
       url: https://web.archive.org/web/20160326215348/http://sunin7.com/list.asp?cid=4&tp=esun-div
       paints:
-        J-31: {name: Warship Dark Grey (US Navy), nameZh: 半光军舰暗灰（美海军舰色）, finish: Satin}
-        J-32: {name: Warship Dark Grey (Yokosuka Naval Arsenal), nameZh: 半光军舰暗灰（横须贺海军工厂色）, finish: Satin}
-        J-51: {name: Flesh, nameZh: 半光肌肤色, finish: Satin}
-        J-332: {name: Light Aircraft Grey, nameZh: 半光浅飞机灰（英空军迷彩色）, finish: Satin}
-        SC03: {name: Maizuru Naval Arsenal Colour, nameZh: 34 消光舞鹤海军工厂标准色, finish: Matte}
-        SC06: {name: Linoleum Deck Colour, nameZh: 34 消光防滑油毯色（重巡洋舰甲板色）, finish: Matte}
+        J-31: {name: Warship Dark Grey (US Navy), nameZh: 半光军舰暗灰（美海军舰色）, finish: Satin, imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/J31.jpg?v=1759289675}
+        J-32: {name: Warship Dark Grey (Yokosuka Naval Arsenal), nameZh: 半光军舰暗灰（横须贺海军工厂色）, finish: Satin, imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/J32.jpg?v=1759289676}
+        J-51: {name: Flesh, nameZh: 半光肌肤色, finish: Satin, imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/J51.jpg?v=1759289688}
+        J-332: {name: Light Aircraft Grey, nameZh: 半光浅飞机灰（英空军迷彩色）, finish: Satin, imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/J332.jpg?v=1762277745}
+        SC03: {name: Maizuru Naval Arsenal Colour, nameZh: 34 消光舞鹤海军工厂标准色, finish: Matte, imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/SC03.jpg?v=1759289726}
+        SC06: {name: Linoleum Deck Colour, nameZh: 34 消光防滑油毯色（重巡洋舰甲板色）, finish: Matte, imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/SC06.jpg?v=1762277748}
     - set: Military
       url: https://web.archive.org/web/20160326215348/http://sunin7.com/list.asp?cid=4&tp=esun-div
       status: suspected-discontinued
       paints:
-        J-73: {name: Aircraft Grey, nameZh: 光泽飞机灰（美海军机色）, finish: Gloss}
+        J-73: {name: Aircraft Grey, nameZh: 光泽飞机灰（美海军机色）, finish: Gloss, imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/J73.jpg?v=1762277735}
         J-305: {name: Grey FS36118, nameZh: 半光灰色FS36118（美空军迷彩色）, finish: Satin}
     - set: SP
       url: https://web.archive.org/web/20160326223835/http://sunin7.com/list.asp?cid=20&tp=esun-div
@@ -305,24 +305,24 @@ sunin7:
       url: https://www.usagundamstore.com/collections/sunin
       status: suspected-discontinued
       paints:
-        '009': {name: Silver, barcode: '6992311240098'}
+        '009': {name: Silver, barcode: '6992311240098', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/009_ea3dedc4-c4ea-4799-8a3b-4d4016683270.jpg?v=1762277619}
         '010': {name: Gold, barcode: '6992311240104'}
-        '020': {name: Gunmetal, barcode: '6992310793175'}
-        '121': {name: Star Light Silver, barcode: '6992311241217'}
-        '122': {name: Star Light Gold, barcode: '6992311241224'}
-        '123': {name: Star Light Aluminum, barcode: '6992311241231'}
-        '124': {name: Noble Gold, barcode: '6992311241248'}
-        '125': {name: Star Bright Iron, barcode: '6992311111299'}
-        '1000': {name: Stainless Silver, barcode: '6992311111282'}
-        '1001': {name: Light Stainless Silver, barcode: '6992311111305'}
-        '1002': {name: Deep Stainless Steel}
-        E1: {name: Highlight Silver, barcode: '6992310793106'}
-        E2: {name: Glint Silver, barcode: '6992310793120'}
-        E3: {name: Flash Silver, barcode: '6992310793144'}
-        E4: {name: Fine Silver}
-        K1: {name: Green Gold, barcode: '6992310793113'}
-        K2: {name: Gold, barcode: '6992310793137'}
-        K3: {name: Pure Gold}
+        '020': {name: Gunmetal, barcode: '6992310793175', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/020_c211dedc-bc8c-4d38-ae02-b7f24738a422.jpg?v=1762277621}
+        '121': {name: Star Light Silver, barcode: '6992311241217', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/121.jpg?v=1759289475}
+        '122': {name: Star Light Gold, barcode: '6992311241224', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/122.jpg?v=1762277622}
+        '123': {name: Star Light Aluminum, barcode: '6992311241231', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/123_ad76c390-ea65-4d16-84a7-c5396dfbd8b2.jpg?v=1762277624}
+        '124': {name: Noble Gold, barcode: '6992311241248', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/124_e5fe980b-358c-466b-9f9d-5f8eb057a465.jpg?v=1762277624}
+        '125': {name: Star Bright Iron, barcode: '6992311111299', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/125_4a8f357c-fbc2-4e05-8bec-b3ae1663caea.jpg?v=1762277624}
+        '1000': {name: Stainless Silver, barcode: '6992311111282', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/1000.jpg?v=1762277637}
+        '1001': {name: Light Stainless Silver, barcode: '6992311111305', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/1001.jpg?v=1762277638}
+        '1002': {name: Deep Stainless Steel, imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/1002.jpg?v=1759289508}
+        E1: {name: Highlight Silver, barcode: '6992310793106', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/E1.jpg?v=1762277627}
+        E2: {name: Glint Silver, barcode: '6992310793120', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/E2.jpg?v=1762277628}
+        E3: {name: Flash Silver, barcode: '6992310793144', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/E3.jpg?v=1762277628}
+        E4: {name: Fine Silver, imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/E4.jpg?v=1762277630}
+        K1: {name: Green Gold, barcode: '6992310793113', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/k1.jpg?v=1762277625}
+        K2: {name: Gold, barcode: '6992310793137', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/k2.jpg?v=1762277625}
+        K3: {name: Pure Gold, imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/K3.jpg?v=1762277627}
     # The shop writes only Flat for EX06.
     - set: EX Basic Color
       statedBy: shop
@@ -355,12 +355,12 @@ sunin7:
       url: https://www.usagundamstore.com/collections/sunin
       status: suspected-discontinued
       paints:
-        GL-01: {name: Highlight K Gold, barcode: '6992500478516'}
-        GL-02: {name: Highlight Champagne Gold, barcode: '6992500478523'}
-        GL-03: {name: Highlight Bronze Gold, barcode: '6992500478530'}
-        GL-04: {name: Highlight Rose Gold, barcode: '6992500478547'}
-        GL-05: {name: Highlight Local Tyrants Gold, barcode: '6992500478554'}
-        GL-06: {name: Highlight Green Gold, barcode: '6992500478561'}
+        GL-01: {name: Highlight K Gold, barcode: '6992500478516', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/GL01.jpg?v=1762277631}
+        GL-02: {name: Highlight Champagne Gold, barcode: '6992500478523', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/GL02.jpg?v=1762277631}
+        GL-03: {name: Highlight Bronze Gold, barcode: '6992500478530', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/GL03.jpg?v=1762277633}
+        GL-04: {name: Highlight Rose Gold, barcode: '6992500478547', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/GL04.jpg?v=1762277633}
+        GL-05: {name: Highlight Local Tyrants Gold, barcode: '6992500478554', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/GL05.jpg?v=1762277634}
+        GL-06: {name: Highlight Green Gold, barcode: '6992500478561', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/GL06.jpg?v=1762277634}
         GL-07: {name: Highlight Chrome Silver, barcode: '6992500478578'}
         GL-08: {name: Highlight Emerald Green, barcode: '6992500478585'}
         GL-09: {name: Highlight Treasure, barcode: '6992500478592'}
@@ -369,34 +369,34 @@ sunin7:
       url: https://www.usagundamstore.com/collections/sunin
       status: suspected-discontinued
       paints:
-        SEM01: {name: Shine Silver, barcode: '6992311202010'}
-        SEM02: {name: Shine Gold, barcode: '6992311202027'}
-        SEM03: {name: White Aluminum, barcode: '6992311202034'}
-        SEM04: {name: Green Gold, barcode: '6992311202041'}
-        SEM05: {name: Iron, barcode: '6992311202058'}
-        SEM06: {name: Steel, barcode: '6992311202065'}
-        SEM07: {name: Dark Steel, barcode: '6992311202072'}
-        SEM08: {name: Dark Iron, barcode: '6992311202089'}
-        SEM09: {name: Copper, barcode: '6992311202096'}
-        SEM10: {name: Super Stainless Steel, barcode: '6992311202102'}
-        SEM11: {name: Duralumin, barcode: '6992311202119'}
-        SEM12: {name: Champagne Gold, barcode: '6992311202126'}
-        SEM13: {name: Burnt Iron, barcode: '6992311202133'}
-        SEM14: {name: Red Gold, barcode: '6992311202140'}
-        SEM15: {name: Titanium Gold, barcode: '6992311202157'}
-        SEM16: {name: Burnt Gold, barcode: '6992311202164'}
-        SEM17: {name: Metallic Red, barcode: '6992311202171'}
-        SEM18: {name: Metallic Blue, barcode: '6992311202188'}
-        SEM19: {name: Metallic Green, barcode: '6992311202195'}
-        SEM20: {name: Metallic Purple, barcode: '6992311202201'}
-        SEM21: {name: Metallic Peach Red, barcode: '6992311202218'}
-        SEM22: {name: Metallic Ocean Blue, barcode: '6992311202225'}
-        SEM23: {name: Metallic Verdant, barcode: '6992311202232'}
-        SEM24: {name: Metallic Blood Red, barcode: '6992311202249'}
-        SEM25: {name: Metallic Starry Blue, barcode: '6992311202256'}
-        SEM26: {name: Metallic Amber Green, barcode: '6992311202263'}
-        SEM27: {name: Metallic Rose Purple, barcode: '6992311202270'}
-        SEM28: {name: Metallic Turquoise, barcode: '6992311202287'}
+        SEM01: {name: Shine Silver, barcode: '6992311202010', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/sem01.jpg?v=1762277600}
+        SEM02: {name: Shine Gold, barcode: '6992311202027', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/sem02.jpg?v=1762277600}
+        SEM03: {name: White Aluminum, barcode: '6992311202034', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/sem03.jpg?v=1762277602}
+        SEM04: {name: Green Gold, barcode: '6992311202041', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/sem04.jpg?v=1762277602}
+        SEM05: {name: Iron, barcode: '6992311202058', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/sem05.jpg?v=1759289421}
+        SEM06: {name: Steel, barcode: '6992311202065', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/sem06.jpg?v=1762277603}
+        SEM07: {name: Dark Steel, barcode: '6992311202072', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/SEM07.png?v=1762277605}
+        SEM08: {name: Dark Iron, barcode: '6992311202089', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/sem08.jpg?v=1762277605}
+        SEM09: {name: Copper, barcode: '6992311202096', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/sem09.jpg?v=1762277605}
+        SEM10: {name: Super Stainless Steel, barcode: '6992311202102', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/sem10.jpg?v=1762277606}
+        SEM11: {name: Duralumin, barcode: '6992311202119', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/sem11.jpg?v=1762277606}
+        SEM12: {name: Champagne Gold, barcode: '6992311202126', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/sem12.jpg?v=1762277608}
+        SEM13: {name: Burnt Iron, barcode: '6992311202133', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/sem13.jpg?v=1759289433}
+        SEM14: {name: Red Gold, barcode: '6992311202140', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/sem14.jpg?v=1762277609}
+        SEM15: {name: Titanium Gold, barcode: '6992311202157', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/sem15.jpg?v=1762277609}
+        SEM16: {name: Burnt Gold, barcode: '6992311202164', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/sem16.jpg?v=1762277611}
+        SEM17: {name: Metallic Red, barcode: '6992311202171', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/sem17.jpg?v=1759289439}
+        SEM18: {name: Metallic Blue, barcode: '6992311202188', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/sem18.jpg?v=1762277612}
+        SEM19: {name: Metallic Green, barcode: '6992311202195', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/sem19.jpg?v=1762277612}
+        SEM20: {name: Metallic Purple, barcode: '6992311202201', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/sem20.jpg?v=1762277613}
+        SEM21: {name: Metallic Peach Red, barcode: '6992311202218', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/sem21.jpg?v=1762277613}
+        SEM22: {name: Metallic Ocean Blue, barcode: '6992311202225', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/sem22.jpg?v=1762277615}
+        SEM23: {name: Metallic Verdant, barcode: '6992311202232', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/sem23.jpg?v=1762277615}
+        SEM24: {name: Metallic Blood Red, barcode: '6992311202249', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/sem24.jpg?v=1762277616}
+        SEM25: {name: Metallic Starry Blue, barcode: '6992311202256', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/sem25.jpg?v=1762277616}
+        SEM26: {name: Metallic Amber Green, barcode: '6992311202263', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/sem26.jpg?v=1762277618}
+        SEM27: {name: Metallic Rose Purple, barcode: '6992311202270', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/sem27.jpg?v=1762277618}
+        SEM28: {name: Metallic Turquoise, barcode: '6992311202287', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/sem28.jpg?v=1759289469}
     - set: Gundam Model Color
       statedBy: shop
       url: https://www.usagundamstore.com/collections/sunin
@@ -419,45 +419,45 @@ sunin7:
       statedBy: shop
       url: https://www.usagundamstore.com/collections/sunin
       paints:
-        T007G: {name: US Modern Desert Tan (Gloss), finish: Gloss}
-        T007S: {name: US Modern Desert Tan (Shade), barcode: '6992311220076'}
-        T008G: {name: German Black Grey (Gloss), finish: Gloss, barcode: '6992311230082'}
-        T008S: {name: German Black Grey (Shade), barcode: '6992311240081'}
+        T007G: {name: US Modern Desert Tan (Gloss), finish: Gloss, imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/t007g.jpg?v=1762277693}
+        T007S: {name: US Modern Desert Tan (Shade), barcode: '6992311220076', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/t007s.jpg?v=1762277695}
+        T008G: {name: German Black Grey (Gloss), finish: Gloss, barcode: '6992311230082', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/t008g.jpg?v=1762277696}
+        T008S: {name: German Black Grey (Shade), barcode: '6992311240081', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/t008s.jpg?v=1762277698}
         T009: {name: FS34102 Soviet Olive Green, barcode: '6992311260096'}
-        T009G: {name: Soviet Olive Green (Gloss), finish: Gloss, barcode: '6992311210091'}
-        T009S: {name: Soviet Olive Green (Shade), barcode: '6992311220090'}
-        T010: {name: Russian Olive Drab}
-        T011: {name: Russian Light Sand, barcode: '6992311260119'}
-        T013: {name: Russian Modern Dark Green, barcode: '6992311260133'}
-        T014: {name: Russian Modern Olive Green, barcode: '6992311260140'}
-        T015: {name: Russian Modern Sand Yellow, volumeMl: 30, barcode: '6992311260157'}
-        T016: {name: Russian Modern Sand, volumeMl: 30, barcode: '6992311260164'}
-        T017: {name: Russian Modern Black Green, volumeMl: 30, barcode: '6992311260171'}
+        T009G: {name: Soviet Olive Green (Gloss), finish: Gloss, barcode: '6992311210091', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/t009g.jpg?v=1762277698}
+        T009S: {name: Soviet Olive Green (Shade), barcode: '6992311220090', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/t0090s.jpg?v=1762277699}
+        T010: {name: Russian Olive Drab, imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/t010.jpg?v=1759289630}
+        T011: {name: Russian Light Sand, barcode: '6992311260119', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/t011.jpg?v=1759289632}
+        T013: {name: Russian Modern Dark Green, barcode: '6992311260133', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/t013.jpg?v=1762277702}
+        T014: {name: Russian Modern Olive Green, barcode: '6992311260140', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/t014.jpg?v=1759289636}
+        T015: {name: Russian Modern Sand Yellow, volumeMl: 30, barcode: '6992311260157', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/t015.jpg?v=1762277703}
+        T016: {name: Russian Modern Sand, volumeMl: 30, barcode: '6992311260164', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/t016.jpg?v=1762277705}
+        T017: {name: Russian Modern Black Green, volumeMl: 30, barcode: '6992311260171', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/t017.jpg?v=1762277705}
         T020: {name: RAL7028 German Dark Yellow, volumeMl: 30}
         T021: {name: RAL6003 German Olive Green, volumeMl: 30, barcode: '6992311260218'}
         T022: {name: RAL8017 Chocolate Brown, barcode: '6992311260225'}
         T023: {name: RAL7028 German Dark Yellow, barcode: '6992311260232'}
         T024: {name: RAL6013 German Olive Green, barcode: '6992311260249'}
-        T025: {name: YG1247 PLA Yellow Green, barcode: '6992311260256'}
-        T026: {name: DG0730 PLA Dark Green, barcode: '6992311260263'}
-        T027: {name: YE2344 PLA Yellow Earth, barcode: '6992311260270'}
-        T028: {name: YE3249 PLA Yellow Earth, barcode: '6992311260287'}
-        T029: {name: YG1560 PLA Yellow Green 2, barcode: '6992311260294'}
-        T030: {name: '4BO Green', barcode: '6992311260300'}
-        T031: {name: '7K Earth Yellow'}
-        T032: {name: '6K Earth Red', barcode: '6992311260324'}
-        J-19: {name: Sandy Brown}
+        T025: {name: YG1247 PLA Yellow Green, barcode: '6992311260256', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/t025.jpg?v=1762277711}
+        T026: {name: DG0730 PLA Dark Green, barcode: '6992311260263', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/t026.jpg?v=1762277712}
+        T027: {name: YE2344 PLA Yellow Earth, barcode: '6992311260270', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/t027.jpg?v=1762277713}
+        T028: {name: YE3249 PLA Yellow Earth, barcode: '6992311260287', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/t028.jpg?v=1762277714}
+        T029: {name: YG1560 PLA Yellow Green 2, barcode: '6992311260294', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/t029.jpg?v=1759289658}
+        T030: {name: '4BO Green', barcode: '6992311260300', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/t030.jpg?v=1759289659}
+        T031: {name: '7K Earth Yellow', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/t031.jpg?v=1762277715}
+        T032: {name: '6K Earth Red', barcode: '6992311260324', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/t032.jpg?v=1762277717}
+        J-19: {name: Sandy Brown, imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/J19.jpg?v=1759289668}
         J-25: {name: Dark Sea Gray}
-        J-39: {name: Dark Yellow, barcode: '6992311260393'}
-        J-40: {name: German Gray}
-        J-41: {name: Red Brown}
-        J-44: {name: Tan}
-        J-52: {name: Field Gray 2, barcode: '6992311260522'}
-        J-55: {name: Khaki, barcode: '6992311260553'}
-        J-70: {name: Dark Green}
-        J-135: {name: Russian Green 1, barcode: '6992311261352'}
-        J-136: {name: Russian Green 2, barcode: '6992311261369'}
-        J-137: {name: Tire Black, barcode: '6992311261376'}
+        J-39: {name: Dark Yellow, barcode: '6992311260393', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/J39.jpg?v=1762277725}
+        J-40: {name: German Gray, imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/J40.jpg?v=1759289682}
+        J-41: {name: Red Brown, imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/J41.jpg?v=1759289684}
+        J-44: {name: Tan, imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/J44_da205287-f88e-479c-96a8-6d62ebb42dc5.jpg?v=1762277728}
+        J-52: {name: Field Gray 2, barcode: '6992311260522', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/J52.jpg?v=1762277730}
+        J-55: {name: Khaki, barcode: '6992311260553', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/J55.jpg?v=1762277732}
+        J-70: {name: Dark Green, imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/J70.jpg?v=1762277735}
+        J-135: {name: Russian Green 1, barcode: '6992311261352', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/J135.jpg?v=1759289701}
+        J-136: {name: Russian Green 2, barcode: '6992311261369', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/J136.jpg?v=1762277737}
+        J-137: {name: Tire Black, barcode: '6992311261376', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/J137.jpg?v=1762277739}
         J-183: {name: Super Clear Gray Tone}
         J-301: {name: Gray FS36081, barcode: '6992311263011'}
         J-303: {name: Green FS34102}
@@ -481,37 +481,37 @@ sunin7:
         JXF-77: {name: IJN Gray (Sasebo Arsenal), barcode: '6992311230778'}
         JXF-79: {name: Linoleum Deck Brown, barcode: '6992311230792'}
         JXF-81: {name: Dark Green 2 (RAF), barcode: '6992311230815'}
-        Z-04: {name: Light Blue, barcode: '6992311220045'}
-        Z-06: {name: Dark Green, barcode: '6992311220069'}
-        SC01: {name: Kure Naval Arsenal Color}
-        SC02: {name: Sasebo Naval Arsenal Color}
+        Z-04: {name: Light Blue, barcode: '6992311220045', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/Z04.jpg?v=1762277749}
+        Z-06: {name: Dark Green, barcode: '6992311220069', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/Z-06.jpg?v=1759289732}
+        SC01: {name: Kure Naval Arsenal Color, imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/SC01.jpg?v=1762277746}
+        SC02: {name: Sasebo Naval Arsenal Color, imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/SC02.jpg?v=1762277748}
         '73614': {name: FS30372, barcode: '6992311736140'}
-        TWB001: {name: Grey White (Wash), barcode: '6992311260010'}
+        TWB001: {name: Grey White (Wash), barcode: '6992311260010', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/TWB001.jpg?v=1762277717}
     - set: Military
       statedBy: shop
       url: https://www.usagundamstore.com/collections/sunin
       status: suspected-discontinued
       paints:
-        T007: {name: US Modern Desert Tan, barcode: '6992311260072'}
-        T012: {name: Russian Dark Blue Grey, barcode: '6992311260126'}
-        T018: {name: Russian Modern Light Grey Blue, volumeMl: 30, barcode: '6992311260188'}
+        T007: {name: US Modern Desert Tan, barcode: '6992311260072', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/t007.jpg?v=1762277695}
+        T012: {name: Russian Dark Blue Grey, barcode: '6992311260126', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/t012.jpg?v=1762277702}
+        T018: {name: Russian Modern Light Grey Blue, volumeMl: 30, barcode: '6992311260188', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/t018.jpg?v=1762277707}
         T019: {name: RAL8012 German Red Brown, volumeMl: 30, barcode: '6992311260195'}
-        J-10: {name: Copper, metallic: true}
-        J-14: {name: Navy Blue}
-        J-20: {name: Light Blue}
-        J-28: {name: Steel, metallic: true, barcode: '6992311260492'}
-        J-29: {name: Hull Red, barcode: '6992311270552'}
-        J-33: {name: Flat Black, finish: Matte, barcode: '6992311260331'}
-        J-34: {name: Sky Blue, barcode: '6992311260348'}
-        J-57: {name: Metallic Blue Green, metallic: true, barcode: '6992311260577'}
-        J-58: {name: Orange Yellow, barcode: '6992311260584'}
-        J-61: {name: Burnt Iron, metallic: true, barcode: '6992311260614'}
-        J-74: {name: Air Superiority Blue, barcode: '6992311260744'}
-        J-75: {name: Metallic Red Primary, metallic: true, barcode: '6992311260751'}
-        J-76: {name: Metallic Blue Primary, metallic: true, barcode: '6992311260768'}
-        J-77: {name: Metallic Green Primary, metallic: true, barcode: '6992311260775'}
-        J-78: {name: Metallic Black Primary, metallic: true, barcode: '6992311260782'}
-        J-80: {name: Cobalt Blue}
+        J-10: {name: Copper, metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/J10.jpg?v=1762277718}
+        J-14: {name: Navy Blue, imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/J14.jpg?v=1762277718}
+        J-20: {name: Light Blue, imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/J20.jpg?v=1762277720}
+        J-28: {name: Steel, metallic: true, barcode: '6992311260492', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/J28.jpg?v=1762277721}
+        J-29: {name: Hull Red, barcode: '6992311270552', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/J29.jpg?v=1762277723}
+        J-33: {name: Flat Black, finish: Matte, barcode: '6992311260331', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/J33.jpg?v=1762277724}
+        J-34: {name: Sky Blue, barcode: '6992311260348', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/J34.jpg?v=1762277725}
+        J-57: {name: Metallic Blue Green, metallic: true, barcode: '6992311260577', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/j57.jpg?v=1762277920}
+        J-58: {name: Orange Yellow, barcode: '6992311260584', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/J58.jpg?v=1762277732}
+        J-61: {name: Burnt Iron, metallic: true, barcode: '6992311260614', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/J61.jpg?v=1762277733}
+        J-74: {name: Air Superiority Blue, barcode: '6992311260744', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/J74.jpg?v=1762277736}
+        J-75: {name: Metallic Red Primary, metallic: true, barcode: '6992311260751', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/j75.jpg?v=1759290209}
+        J-76: {name: Metallic Blue Primary, metallic: true, barcode: '6992311260768', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/j76.jpg?v=1759290210}
+        J-77: {name: Metallic Green Primary, metallic: true, barcode: '6992311260775', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/j77.jpg?v=1759290211}
+        J-78: {name: Metallic Black Primary, metallic: true, barcode: '6992311260782', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/j78.jpg?v=1759290213}
+        J-80: {name: Cobalt Blue, imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/J80.jpg?v=1762277736}
         J-182: {name: Flat Clear, finish: Matte}
         J-308: {name: Gray FS36375, barcode: '6992311263080'}
         J-337: {name: Grayish Blue FS35237, barcode: '6992311263370'}
@@ -529,9 +529,9 @@ sunin7:
         JXF-80: {name: Royal Light Gray, barcode: '6992311230808'}
         JXF-82: {name: Ocean Gray 2 (RAF), barcode: '6992311230822'}
         JXF-83: {name: Medium Sea Gray (RAF), barcode: '6992311230839'}
-        JXF-84: {name: Dark Iron, metallic: true, barcode: '6992311230846'}
+        JXF-84: {name: Dark Iron, metallic: true, barcode: '6992311230846', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/XF-84.jpg?v=1762277784}
         JXF-85: {name: Rubber Black, barcode: '6992311230853'}
-        Z-05: {name: Mid Blue, barcode: '6992311220052'}
+        Z-05: {name: Mid Blue, barcode: '6992311220052', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/Z05.jpg?v=1762277749}
     - set: Protect Coating
       statedBy: shop
       url: https://www.usagundamstore.com/collections/sunin
@@ -565,9 +565,9 @@ sunin7:
       url: https://www.usagundamstore.com/collections/sunin
       status: suspected-discontinued
       paints:
-        SP02: {name: Magic Red, barcode: '6992311250028'}
-        LB02: {name: Limited Blue}
-        LW01: {name: Limited White}
+        SP02: {name: Magic Red, barcode: '6992311250028', imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/SP02.jpg?v=1762277640}
+        LB02: {name: Limited Blue, imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/7ce555c1f60d8776e875422b5c9d9e10.jpg?v=1762277661}
+        LW01: {name: Limited White, imageUrl: https://cdn.shopify.com/s/files/1/0727/8355/products/9f49075aca14f137285bf9f5b9f31e70.jpg?v=1762277661}
     # Neither these nor the panel line colours have a code.
     - set: Surface Color
       statedBy: shop

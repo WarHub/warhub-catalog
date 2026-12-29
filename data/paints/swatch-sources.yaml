@@ -2369,6 +2369,7 @@ badger:
 sunin7:
   # The maker's site is gone, so both charts are read from the web archive. Each patch is one flat tone. 015, an orange, is
   # printed in the red of 003, and the clear ones have no colour: these cells are skipped, and their codes not listed.
+  rps: 0.5
   charts:
     - id: basic-color-2017
       type: grid-image
@@ -2398,6 +2399,223 @@ sunin7:
       sample: { x0: 0.6, y0: 0.33, x1: 0.82, y1: 0.5 }
     # The flat chips on the later charts, measured in the middle: data/paints/lists/sunin7.yaml.
     - {id: colour-list, type: stated, source: sunin7-lists}
+    # The maker's own pictures, as USA Gundam Store shows them: a ball that is painted with the paint. Not read: the clear and the
+    # fluorescent lacquers, whose ball is a metal under the paint; the pearls of the XC range, which have their hue over black alone; the
+    # painted cars; and what was photographed too dark (UG, JXF), where a light grey comes out nearly black. The balls of the
+    # Basic Color range do not agree with its chart.
+    # The ball on the right, over white.
+    - id: super-metal-balls
+      type: item-image
+      set: Super Metal Color
+      maxSpread: 150
+      rejectBackdrop: false
+      showsSheen: true
+      regions: [{ x0: 0.765, y0: 0.66, x1: 0.89, y1: 0.785 }]
+    - id: metal-balls
+      type: item-image
+      set: Metal Color
+      maxSpread: 150
+      rejectBackdrop: false
+      showsSheen: true
+      regions: [{ x0: 0.771, y0: 0.646, x1: 0.921, y1: 0.796 }]
+    - id: highlight-balls
+      type: item-image
+      set: Highlight Series
+      maxSpread: 150
+      rejectBackdrop: false
+      showsSheen: true
+      regions: [{ x0: 0.707, y0: 0.578, x1: 0.807, y1: 0.678 }]
+    - id: pearl-balls
+      type: item-image
+      set: Pearl
+      maxSpread: 150
+      rejectBackdrop: false
+      showsSheen: true
+      regions: [{ x0: 0.6, y0: 0.5, x1: 0.672, y1: 0.62 }]
+    - id: electroplated-ball
+      type: item-image
+      set: Special
+      maxSpread: 150
+      rejectBackdrop: false
+      regions: [{ x0: 0.722, y0: 0.539, x1: 0.828, y1: 0.645 }]
+    - id: limited-balls
+      type: item-image
+      set: SP
+      maxSpread: 150
+      rejectBackdrop: false
+      regions: [{ x0: 0.65, y0: 0.6, x1: 0.765, y1: 0.715 }]
+    - id: waterbased-metal-balls
+      type: item-image
+      set: Waterbased Spray
+      maxSpread: 150
+      rejectBackdrop: false
+      showsSheen: true
+      regions: [{ x0: 0.76, y0: 0.58, x1: 0.905, y1: 0.725 }]
+    # The military lacquers were photographed in several ways, and each has its own place for the ball.
+    - id: military-metal-balls-1
+      type: item-image
+      set: Military
+      onlyCodes: [J-57, J-75, J-76, J-77, J-78]
+      maxSpread: 150
+      rejectBackdrop: false
+      showsSheen: true
+      regions: [{ x0: 0.771, y0: 0.646, x1: 0.921, y1: 0.796 }]
+    - id: military-metal-balls-2
+      type: item-image
+      set: Military
+      onlyCodes: [J-28, J-61, JXF-84]
+      maxSpread: 150
+      rejectBackdrop: false
+      showsSheen: true
+      regions: [{ x0: 0.62, y0: 0.53, x1: 0.73, y1: 0.69 }]
+    - id: military-metal-balls-3
+      type: item-image
+      set: Military
+      onlyCodes: [J-10]
+      maxSpread: 150
+      rejectBackdrop: false
+      showsSheen: true
+      regions: [{ x0: 0.6, y0: 0.66, x1: 0.76, y1: 0.82 }]
+    - id: military-balls-1
+      type: item-image
+      set: Military
+      onlyCodes: [J-135, J-136, J-137, J-14, J-19, J-20, J-29, J-31, J-33, J-332, J-34, J-39, J-41, J-51, J-55, J-74, SC01, SC03, SC06,
+        Z-04, Z-05, Z-06]
+      maxSpread: 150
+      rejectBackdrop: false
+      regions: [{ x0: 0.626, y0: 0.562, x1: 0.669, y1: 0.631 }]
+    - id: military-balls-2
+      type: item-image
+      set: Military
+      onlyCodes: [T008G, T008S, T009S, T010, T012, T013, T014, T016, T018, T025, T026, T027, T028, T029, T030, T032, TWB001]
+      maxSpread: 150
+      rejectBackdrop: false
+      regions: [{ x0: 0.616, y0: 0.473, x1: 0.686, y1: 0.542 }]
+    - id: military-balls-3
+      type: item-image
+      set: Military
+      onlyCodes: [T007, T007G, T007S, T009G, T015, T017]
+      maxSpread: 150
+      rejectBackdrop: false
+      regions: [{ x0: 0.632, y0: 0.488, x1: 0.702, y1: 0.557 }]
+    - id: military-balls-4
+      type: item-image
+      set: Military
+      onlyCodes: [T001, T002, T003]
+      maxSpread: 150
+      rejectBackdrop: false
+      regions: [{ x0: 0.71, y0: 0.561, x1: 0.782, y1: 0.633 }]
+    - id: military-balls-5
+      type: item-image
+      set: Military
+      onlyCodes: [J-32, J-70, J-80]
+      maxSpread: 150
+      rejectBackdrop: false
+      regions: [{ x0: 0.582, y0: 0.555, x1: 0.634, y1: 0.642 }]
+    - id: military-balls-6
+      type: item-image
+      set: Military
+      onlyCodes: [J-73, SC02]
+      maxSpread: 150
+      rejectBackdrop: false
+      regions: [{ x0: 0.601, y0: 0.519, x1: 0.644, y1: 0.588 }]
+    - id: military-balls-7
+      type: item-image
+      set: Military
+      onlyCodes: [J-44, J-52]
+      maxSpread: 150
+      rejectBackdrop: false
+      regions: [{ x0: 0.602, y0: 0.611, x1: 0.647, y1: 0.683 }]
+    - id: military-balls-8
+      type: item-image
+      set: Military
+      onlyCodes: [T031]
+      maxSpread: 150
+      rejectBackdrop: false
+      regions: [{ x0: 0.594, y0: 0.476, x1: 0.664, y1: 0.545 }]
+    - id: military-balls-9
+      type: item-image
+      set: Military
+      onlyCodes: [J-40]
+      maxSpread: 150
+      rejectBackdrop: false
+      regions: [{ x0: 0.545, y0: 0.559, x1: 0.593, y1: 0.639 }]
+    - id: military-balls-10
+      type: item-image
+      set: Military
+      onlyCodes: [J-58]
+      maxSpread: 150
+      rejectBackdrop: false
+      regions: [{ x0: 0.646, y0: 0.599, x1: 0.707, y1: 0.692 }]
+    - id: military-balls-11
+      type: item-image
+      set: Military
+      onlyCodes: [T006]
+      maxSpread: 150
+      rejectBackdrop: false
+      regions: [{ x0: 0.743, y0: 0.561, x1: 0.815, y1: 0.633 }]
+    - id: military-balls-12
+      type: item-image
+      set: Military
+      onlyCodes: [T011]
+      maxSpread: 150
+      rejectBackdrop: false
+      regions: [{ x0: 0.656, y0: 0.49, x1: 0.728, y1: 0.562 }]
+    # The same kind of ball on one chart: for what has no picture of its own that is lit well. The number is printed at the left.
+    - id: waterbased-metal-chart
+      type: grid-image
+      url: https://cdn.store-assets.com/s/623130/i/79405651.png
+      set: Waterbased Spray
+      showsSheen: true
+      grid: { cellWidth: 110, cellHeight: 35 }
+      places:
+        { W101: { x: 23.5, y: 73.5 }, W102: { x: 168, y: 73.5 }, W103: { x: 309.5, y: 73.5 }, W104: { x: 453, y: 73.5 },
+          W105: { x: 23.5, y: 151 }, W106: { x: 168, y: 151 }, W107: { x: 309.5, y: 151 }, W108: { x: 453, y: 151 },
+          W109: { x: 23.5, y: 227.5 }, W110: { x: 168, y: 227.5 }, W111: { x: 309.5, y: 227.5 }, W112: { x: 453, y: 227.5 },
+          W113: { x: 23.5, y: 305 }, W114: { x: 168, y: 305 }, W115: { x: 309.5, y: 305 }, W116: { x: 453, y: 305 },
+          W117: { x: 23.5, y: 382.5 }, W118: { x: 168, y: 382.5 }, W119: { x: 309.5, y: 382.5 }, W120: { x: 453, y: 382.5 },
+          W121: { x: 23.5, y: 458.5 }, W122: { x: 168, y: 458.5 }, W123: { x: 309.5, y: 458.5 }, W124: { x: 453, y: 458.5 },
+          W125: { x: 23.5, y: 535 }, W126: { x: 168, y: 535 }, W127: { x: 309.5, y: 535 }, W128: { x: 453, y: 535 },
+          W129: { x: 24, y: 591 } }
+      sample: { x0: 0.38, y0: 0.1, x1: 0.86, y1: 0.9 }
+    # The bars over the bottles on the maker's charts, beside the text.
+    - id: brush-025
+      type: grid-image
+      url: https://cdn.store-assets.com/s/623130/i/94448114.jpeg
+      set: Waterbased Brush
+      grid: { cellWidth: 126, cellHeight: 60 }
+      places:
+        { X025: { x: 3, y: 4 }, X026: { x: 140.2, y: 4 }, X027: { x: 277.4, y: 4 }, X028: { x: 414.6, y: 4 },
+          X029: { x: 3, y: 379.4 }, X030: { x: 140.2, y: 379.4 }, X031: { x: 277.4, y: 379.4 }, X032: { x: 414.6, y: 379.4 } }
+      sample: { x0: 0.05, y0: 0.2, x1: 0.22, y1: 0.9 }
+    - id: brush-033
+      type: grid-image
+      url: https://cdn.store-assets.com/s/623130/i/94448115.jpeg
+      set: Waterbased Brush
+      grid: { cellWidth: 126, cellHeight: 60 }
+      places:
+        { X033: { x: 3, y: 4 }, X034: { x: 140.2, y: 4 }, X035: { x: 277.4, y: 4 }, X036: { x: 414.6, y: 4 },
+          X037: { x: 3, y: 379.4 }, X038: { x: 140.2, y: 379.4 }, X039: { x: 277.4, y: 379.4 }, X040: { x: 414.6, y: 379.4 } }
+      sample: { x0: 0.05, y0: 0.2, x1: 0.22, y1: 0.9 }
+    - id: brush-041
+      type: grid-image
+      url: https://cdn.store-assets.com/s/623130/i/94448113.jpeg
+      set: Waterbased Brush
+      grid: { cellWidth: 126, cellHeight: 60 }
+      places:
+        { X041: { x: 3, y: 4 }, X042: { x: 140.2, y: 4 }, X043: { x: 277.4, y: 4 }, X044: { x: 414.6, y: 4 },
+          X045: { x: 3, y: 379.4 }, X046: { x: 140.2, y: 379.4 }, X047: { x: 277.4, y: 379.4 }, X048: { x: 414.6, y: 379.4 } }
+      sample: { x0: 0.05, y0: 0.2, x1: 0.22, y1: 0.9 }
+    # Without PC04, Magenta: its bar is a bright red, which its bottle is not.
+    - id: pure-color
+      type: grid-image
+      url: https://cdn.store-assets.com/s/623130/i/94449620.jpeg
+      set: Pure Color
+      grid: { cellWidth: 110, cellHeight: 44 }
+      places:
+        { PC01: { x: 6, y: 3 }, PC02: { x: 129.3, y: 3 }, PC03: { x: 252.6, y: 3 }, PC05: { x: 129.3, y: 253.4 },
+          PC06: { x: 252.6, y: 253.4 }, PC07: { x: 6, y: 503.8 }, PC08: { x: 129.3, y: 503.8 } }
+      sample: { x0: 0.05, y0: 0.15, x1: 0.22, y1: 0.85 }
 darkstar:
   rps: 0.4
   charts:
