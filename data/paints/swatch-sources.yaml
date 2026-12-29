@@ -2848,8 +2848,9 @@ gaianotes:
     - { id: colour-chart, type: stated, source: mfr-gaianotes }
 dspiae:
   # The colour cards of the soft tip markers show a flat field of each, a photograph of the dried paint as they
-  # say. All other colour cards show a glossy figure, which has no even colour. Of the fluorescent markers
-  # the field in daylight is read, the first of three.
+  # say. All other cards show a glossy figure, painted with it. Of the fluorescent markers the field in daylight is
+  # read, the first of three.
+  rps: 0.5
   charts:
     - id: soft-tip-markers-basic
       type: grid-image
@@ -2888,7 +2889,186 @@ dspiae:
       sample: { x0: 0.44, y0: 0.40, x1: 0.56, y1: 0.60 }
     # The pens of Racing Miku 2026, measured in the middle of their chips: data/paints/lists/dspiae.yaml.
     - {id: colour-list, type: stated, source: dspiae-lists}
-
+    # The figures of the cards are cells here: the belly, between the back and the feet. Metals first, then the flat colours.
+    - id: acrylic-metallic
+      type: grid-image
+      url: https://img.website.xin/contents/sitefiles3609/18045401/images/11144710.jpg
+      grid: {cellWidth: 95, cellHeight: 94}
+      sample: {x0: 0.06, y0: 0.32, x1: 0.94, y1: 0.72}
+      showsSheen: true
+      places: {
+        ASM-01: {x: 126, y: 1791}, ASM-02: {x: 369, y: 1791}, ASM-03: {x: 619, y: 1791}, ASM-04: {x: 126, y: 2063},
+        ASM-05: {x: 369, y: 2063}, ASM-06: {x: 619, y: 2063}, ASM-07: {x: 126, y: 2337}, ASM-08: {x: 369, y: 2337},
+        ASM-09: {x: 619, y: 2337}, ASM-10: {x: 126, y: 2609}
+      }
+    - id: lacquer-metallic
+      type: grid-image
+      url: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822529.png
+      grid: {cellWidth: 95, cellHeight: 93}
+      sample: {x0: 0.06, y0: 0.32, x1: 0.94, y1: 0.72}
+      showsSheen: true
+      places: {
+        SM-1: {x: 126, y: 1825}, SM-2: {x: 368, y: 1823}, SM-3: {x: 617, y: 1818}, SM-4: {x: 131, y: 2114},
+        SM-5: {x: 372, y: 2111}, SM-6: {x: 619, y: 2111}, SM-7: {x: 132, y: 2414}, SM-8: {x: 373, y: 2413},
+        SM-9: {x: 618, y: 2415}, SM-10: {x: 132, y: 2701}, SPM-1: {x: 370, y: 2698}
+      }
+    - id: pre-mixed-metallic
+      type: grid-image
+      url: https://img.website.xin/contents/sitefiles3609/18045401/images/174638778.jpg
+      grid: {cellWidth: 132, cellHeight: 130}
+      sample: {x0: 0.06, y0: 0.32, x1: 0.94, y1: 0.72}
+      showsSheen: true
+      places: {
+        XSM-001: {x: 42, y: 1543}, XSM-002: {x: 223, y: 1543}, XSM-003: {x: 401, y: 1543}, XSM-004: {x: 581, y: 1543},
+        XSM-005: {x: 42, y: 1786}, XSM-006: {x: 223, y: 1786}, XSM-007: {x: 401, y: 1786}, XSM-008: {x: 581, y: 1786},
+        XSM-101: {x: 42, y: 2030}, XSM-102: {x: 223, y: 2030}, XSM-103: {x: 401, y: 2030}, XSM-104: {x: 581, y: 2030},
+        XSM-105: {x: 42, y: 2275}, XSM-106: {x: 223, y: 2275}, XSM-107: {x: 401, y: 2275}, XSM-108: {x: 581, y: 2275},
+        XSM-201: {x: 42, y: 2518}, XSM-202: {x: 223, y: 2518}, XSM-203: {x: 401, y: 2518}, XSM-204: {x: 581, y: 2518},
+        XSM-205: {x: 42, y: 2763}, XSM-206: {x: 223, y: 2763}
+      }
+    - id: metallic-markers
+      type: grid-image
+      url: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/8407323.jpg
+      grid: {cellWidth: 149, cellHeight: 143}
+      sample: {x0: 0.06, y0: 0.32, x1: 0.94, y1: 0.72}
+      showsSheen: true
+      places: {
+        MKA-01: {x: 75, y: 1782}, MKA-02: {x: 300, y: 1782}, MKA-03: {x: 528, y: 1782}, MKA-04: {x: 75, y: 2070},
+        MKA-05: {x: 300, y: 2070}, MKA-06: {x: 528, y: 2070}, MKA-07: {x: 75, y: 2359}, MKA-08: {x: 300, y: 2359},
+        MKA-09: {x: 528, y: 2359}, MKA-10: {x: 75, y: 2647}, MKA-11: {x: 300, y: 2647}, MKA-12: {x: 528, y: 2647}
+      }
+    - id: super-metallic-markers
+      type: grid-image
+      url: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/8278656.jpg
+      grid: {cellWidth: 170, cellHeight: 165}
+      sample: {x0: 0.06, y0: 0.32, x1: 0.94, y1: 0.72}
+      showsSheen: true
+      places: {
+        MKS-01: {x: 77, y: 1803}, MKS-02: {x: 79, y: 2212}, MKS-03: {x: 77, y: 2635}
+      }
+    - id: acrylic-basic
+      type: grid-image
+      url: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822382.png
+      grid: {cellWidth: 111, cellHeight: 105}
+      sample: {x0: 0.1, y0: 0.32, x1: 0.9, y1: 0.72}
+      places: {
+        AG-01: {x: 139, y: 1615}, AG-02: {x: 371, y: 1615}, AG-03: {x: 605, y: 1615}, AG-04: {x: 139, y: 1908},
+        AG-05: {x: 371, y: 1908}, AG-06: {x: 605, y: 1908}, AG-07: {x: 139, y: 2201}, AG-08: {x: 371, y: 2201},
+        AG-09: {x: 605, y: 2201}, AG-10: {x: 139, y: 2494}, AG-11: {x: 371, y: 2494}, AG-12: {x: 605, y: 2494},
+        AG-13: {x: 139, y: 2788}, AG-14: {x: 371, y: 2788}, AG-15: {x: 605, y: 2788}, AG-16: {x: 139, y: 3081},
+        AG-17: {x: 371, y: 3081}, AG-18: {x: 605, y: 3081}, AG-19: {x: 139, y: 3357}, AG-20: {x: 371, y: 3357},
+        AG-21: {x: 605, y: 3357}, AG-22: {x: 139, y: 3633}, AG-23: {x: 371, y: 3633}, AG-24: {x: 605, y: 3633}
+      }
+    - id: lacquer-basic
+      type: grid-image
+      url: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822496.png
+      grid: {cellWidth: 102, cellHeight: 88}
+      sample: {x0: 0.14, y0: 0.32, x1: 0.84, y1: 0.66}
+      places: {
+        G-1: {x: 124, y: 1654}, G-2: {x: 366, y: 1654}, G-3: {x: 618, y: 1654}, G-4: {x: 124, y: 1946},
+        G-5: {x: 366, y: 1946}, G-6: {x: 618, y: 1946}, G-7: {x: 124, y: 2239}, G-8: {x: 366, y: 2239},
+        G-9: {x: 618, y: 2239}, G-10: {x: 124, y: 2530}, G-11: {x: 366, y: 2530}, G-12: {x: 618, y: 2530},
+        G-13: {x: 124, y: 2823}, G-14: {x: 366, y: 2823}, G-15: {x: 618, y: 2823}, G-16: {x: 124, y: 3115},
+        G-17: {x: 366, y: 3115}, G-18: {x: 618, y: 3115}, G-19: {x: 124, y: 3409}, G-20: {x: 366, y: 3409},
+        G-21: {x: 618, y: 3409}, G-22: {x: 124, y: 3701}, G-23: {x: 366, y: 3701}, G-24: {x: 618, y: 3701},
+        SPM-2: {x: 122, y: 4286}
+      }
+    # Below the two panes that the figure mirrors.
+    - id: pre-mixed-basic
+      type: grid-image
+      url: https://img.website.xin/contents/sitefiles3609/18045401/images/11397536.jpg
+      grid: {cellWidth: 134, cellHeight: 130}
+      sample: {x0: 0.16, y0: 0.56, x1: 0.84, y1: 0.7}
+      places: {
+        XG-001: {x: 41, y: 1788}, XG-002: {x: 221, y: 1788}, XG-003: {x: 401, y: 1788}, XG-004: {x: 581, y: 1788},
+        XG-005: {x: 41, y: 2033}, XG-006: {x: 221, y: 2033}, XG-007: {x: 401, y: 2033}, XG-008: {x: 581, y: 2033},
+        XG-009: {x: 41, y: 2278}, XG-101: {x: 221, y: 2278}, XG-102: {x: 401, y: 2278}, XG-103: {x: 581, y: 2278},
+        XG-104: {x: 41, y: 2523}, XG-105: {x: 221, y: 2523}, XG-106: {x: 401, y: 2523}, XG-107: {x: 581, y: 2523},
+        XG-201: {x: 41, y: 2768}, XG-202: {x: 221, y: 2768}, XG-203: {x: 401, y: 2768}, XG-204: {x: 581, y: 2768},
+        XG-301: {x: 41, y: 3014}, XG-302: {x: 221, y: 3014}, XG-303: {x: 401, y: 3014}, XG-304: {x: 581, y: 3014},
+        XG-305: {x: 41, y: 3256}, XG-306: {x: 221, y: 3256}, XG-401: {x: 401, y: 3256}, XG-402: {x: 581, y: 3256},
+        XG-403: {x: 41, y: 3501}, XG-404: {x: 221, y: 3501}, XG-405: {x: 401, y: 3501}, XG-406: {x: 581, y: 3501},
+        XG-407: {x: 41, y: 3745}, XG-408: {x: 221, y: 3745}, XG-501: {x: 401, y: 3745}, XG-502: {x: 581, y: 3745},
+        XG-503: {x: 41, y: 3990}
+      }
+    - id: acrylic-fluorescent
+      type: grid-image
+      url: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822380.png
+      grid: {cellWidth: 121, cellHeight: 116}
+      sample: {x0: 0.1, y0: 0.32, x1: 0.9, y1: 0.72}
+      places: {
+        AF-01: {x: 144, y: 1898}, AF-02: {x: 373, y: 1898}, AF-03: {x: 603, y: 1898}, AF-04: {x: 144, y: 2200},
+        AF-05: {x: 373, y: 2200}, AF-06: {x: 603, y: 2200}, AF-07: {x: 144, y: 2502}
+      }
+    # The left one of two, in daylight.
+    - id: lacquer-fluorescent
+      type: grid-image
+      url: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822482.png
+      grid: {cellWidth: 163, cellHeight: 160}
+      sample: {x0: 0.1, y0: 0.32, x1: 0.9, y1: 0.72}
+      places: {
+        F-1: {x: 152, y: 1925}, F-2: {x: 154, y: 2208}, F-3: {x: 152, y: 2496}, F-4: {x: 152, y: 2773},
+        F-5: {x: 151, y: 3059}, F-6: {x: 152, y: 3355}, F-7: {x: 151, y: 3646}, F-8: {x: 151, y: 3938}
+      }
+    # The clear colours are on clear plastic. The bottle shows through its left half, white paper through the right one.
+    - id: acrylic-clear
+      type: grid-image
+      url: https://img.website.xin/contents/sitefiles3609/18045401/images/11144703.jpg
+      grid: {cellWidth: 114, cellHeight: 114}
+      sample: {x0: 0.54, y0: 0.32, x1: 0.92, y1: 0.72}
+      places: {
+        ASC-01: {x: 148, y: 1899}, ASC-02: {x: 380, y: 1899}, ASC-03: {x: 609, y: 1899}, ASC-04: {x: 148, y: 2201},
+        ASC-05: {x: 380, y: 2201}, ASC-06: {x: 609, y: 2201}, ASC-07: {x: 148, y: 2503}
+      }
+    - id: lacquer-clear
+      type: grid-image
+      url: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822527.png
+      grid: {cellWidth: 90, cellHeight: 91}
+      sample: {x0: 0.54, y0: 0.32, x1: 0.92, y1: 0.72}
+      places: {
+        SC-1: {x: 175, y: 2028}, SC-2: {x: 394, y: 2025}, SC-3: {x: 630, y: 2032}, SC-4: {x: 176, y: 2319},
+        SC-5: {x: 405, y: 2323}, SC-6: {x: 616, y: 2324}, SC-7: {x: 186, y: 2625}
+      }
+    # Of the two of each colour the one on white plastic. Left out: the clear pearl, which has the colour of what is below it.
+    - id: pre-mixed-clear
+      type: grid-image
+      url: https://img.website.xin/contents/sitefiles3609/18045401/images/177321197.jpg
+      grid: {cellWidth: 134, cellHeight: 130}
+      sample: {x0: 0.1, y0: 0.56, x1: 0.9, y1: 0.72}
+      places: {
+        XSC-001: {x: 222, y: 1789}, XSC-002: {x: 582, y: 1789}, XSC-101: {x: 222, y: 2031}, XSC-102: {x: 582, y: 2031},
+        XSC-103: {x: 222, y: 2275}, XSC-201: {x: 582, y: 2275}, XSC-202: {x: 222, y: 2523}, XSC-203: {x: 582, y: 2523},
+        XSC-204: {x: 222, y: 2768}, XSC-301: {x: 582, y: 2768}, XSC-401: {x: 222, y: 3015}, XSC-402: {x: 582, y: 3015},
+        XSC-403: {x: 222, y: 3256}, XSC-501: {x: 582, y: 3256}, XSC-601: {x: 222, y: 3502}, XSC-602: {x: 582, y: 3502},
+        XSC-603: {x: 222, y: 3745}
+      }
+    - id: acrylic-primer
+      type: grid-image
+      url: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822416.png
+      grid: {cellWidth: 232, cellHeight: 226}
+      sample: {x0: 0.1, y0: 0.3, x1: 0.9, y1: 0.72}
+      places: {
+        APS-01: {x: 338, y: 2151}, APS-02: {x: 335, y: 3651}, APS-03: {x: 335, y: 5151}
+      }
+    - id: lacquer-primer
+      type: grid-image
+      url: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822520.png
+      grid: {cellWidth: 138, cellHeight: 136}
+      sample: {x0: 0.1, y0: 0.3, x1: 0.9, y1: 0.72}
+      places: {
+        PS-01: {x: 182, y: 2167}, PS-02: {x: 542, y: 2167}, PS-03: {x: 183, y: 2680}
+      }
+    - id: pre-mixed-primer
+      type: grid-image
+      url: https://img.website.xin/contents/sitefiles3609/18045401/images/177680318.jpg
+      grid: {cellWidth: 210, cellHeight: 213}
+      sample: {x0: 0.1, y0: 0.3, x1: 0.9, y1: 0.66}
+      places: {
+        XPS-01: {x: 158, y: 1801}, XPS-02: {x: 158, y: 3301}, XPS-03: {x: 158, y: 4801}, XPS-04: {x: 158, y: 6301},
+        XPS-05: {x: 158, y: 7801}
+      }
+    # Not here: the Chameleon and Pearl lacquers, whose figures show several hues at once (images/8262131.jpg, 7822518.png), and the
+    # chrome lacquer EP-01, whose picture mirrors a room.
 hataka:
   # The archive, which has a few of the pictures, refuses a reader that asks for more than about fifteen a minute.
   rps: 0.2

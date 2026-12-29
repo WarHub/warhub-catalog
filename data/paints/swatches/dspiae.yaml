@@ -5,6 +5,24 @@
 # A tile of Games Workshop's shop has a `hex` only where data/review/swatches/<brand>-gw-tiles-calibration.yaml
 # says that such tiles can be trusted, and where no other colour is known.
 dspiae:
+  Amber Orange|Acrylic Paint Basic|AG-11:
+    hex: '#FFB300'
+    code: AG-11
+    method: grid-image
+    chart: acrylic-basic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822382.png
+    sourceSha256: c43f1278e0631558ba5d639b253d57fc76834962a8199ab94d627e8711da126e
+    page: 0
+    confidence: medium
+  Amber Orange|Lacquer Basic|G-11:
+    hex: '#F84009'
+    code: G-11
+    method: grid-image
+    chart: lacquer-basic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822496.png
+    sourceSha256: 22dd3f87b72a39f5afadc316505273cdaeb6bd619ba21d4fa3e81c7eb18e19b3
+    page: 0
+    confidence: medium
   Armour Green|Soft Tip Markers|MK-12:
     hex: '#228F5F'
     code: MK-12
@@ -14,6 +32,93 @@ dspiae:
     sourceSha256: be7d092c04f2405807a30c24e38170542a7ed00b71b52dc51487629224171f1d
     page: 0
     confidence: high
+  Black Iron|Acrylic Paint Metallic|ASM-09:
+    hex: '#868687'
+    code: ASM-09
+    method: grid-image
+    chart: acrylic-metallic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/11144710.jpg
+    sourceSha256: dfffa8a38b2a79c67413a2ce3d99c81c59599a7ebab688f4533da4cd03ff8a38
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#595757'
+        - pos: 0.3
+          hex: '#717171'
+        - pos: 0.5
+          hex: '#868687'
+        - pos: 0.7
+          hex: '#A0A0A2'
+        - pos: 0.9
+          hex: '#BEBEC1'
+  Black Iron|Lacquer Metallic|SM-9:
+    hex: '#3C352F'
+    code: SM-9
+    method: grid-image
+    chart: lacquer-metallic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822529.png
+    sourceSha256: 7285035913642366680b9743c020c1b44a47a77c1954925bcd57b4663b514c24
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#010101'
+        - pos: 0.3
+          hex: '#211E1A'
+        - pos: 0.5
+          hex: '#3C352F'
+        - pos: 0.7
+          hex: '#483F39'
+        - pos: 0.9
+          hex: '#5C524B'
+  Black Iron|Pre-Mixed Paint Metallic|XSM-204:
+    hex: '#626166'
+    code: XSM-204
+    method: grid-image
+    chart: pre-mixed-metallic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/174638778.jpg
+    sourceSha256: 58dff926220237100e8eba5a1685e477303bbac79960920565c172c6d9980b30
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#2B2B2F'
+        - pos: 0.3
+          hex: '#4E4D52'
+        - pos: 0.5
+          hex: '#626166'
+        - pos: 0.7
+          hex: '#8D8B95'
+        - pos: 0.9
+          hex: '#B0AFBA'
+  Black|Acrylic Paint Basic|AG-02:
+    hex: '#0F0F0F'
+    code: AG-02
+    method: grid-image
+    chart: acrylic-basic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822382.png
+    sourceSha256: c43f1278e0631558ba5d639b253d57fc76834962a8199ab94d627e8711da126e
+    page: 0
+    confidence: medium
+  Black|Lacquer Basic|G-2:
+    hex: '#101010'
+    code: G-2
+    method: grid-image
+    chart: lacquer-basic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822496.png
+    sourceSha256: 22dd3f87b72a39f5afadc316505273cdaeb6bd619ba21d4fa3e81c7eb18e19b3
+    page: 0
+    confidence: medium
   Black|Soft Tip Markers|MK-01:
     hex: '#212222'
     code: MK-01
@@ -23,6 +128,751 @@ dspiae:
     sourceSha256: be7d092c04f2405807a30c24e38170542a7ed00b71b52dc51487629224171f1d
     page: 0
     confidence: high
+  Blue Black|Pre-Mixed Paint Basic|XG-408:
+    hex: '#383C46'
+    code: XG-408
+    method: grid-image
+    chart: pre-mixed-basic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/11397536.jpg
+    sourceSha256: e8f67cd9ea02e263ed59f7c1ef8cc0c8902142d395ca287fc11bcc0f19ef0fa3
+    page: 0
+    confidence: high
+  Blue|Acrylic Paint Basic|AG-05:
+    hex: '#1A3E94'
+    code: AG-05
+    method: grid-image
+    chart: acrylic-basic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822382.png
+    sourceSha256: c43f1278e0631558ba5d639b253d57fc76834962a8199ab94d627e8711da126e
+    page: 0
+    confidence: medium
+  Blue|Lacquer Basic|G-5:
+    hex: '#1846BB'
+    code: G-5
+    method: grid-image
+    chart: lacquer-basic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822496.png
+    sourceSha256: 22dd3f87b72a39f5afadc316505273cdaeb6bd619ba21d4fa3e81c7eb18e19b3
+    page: 0
+    confidence: medium
+  Blue|Metallic Color Markers|MKA-07:
+    hex: '#4295DC'
+    code: MKA-07
+    method: grid-image
+    chart: metallic-markers
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/8407323.jpg
+    sourceSha256: da09393fc1c0fc7543eb48e717c725bca02a4c7c76df8839a760d4d7eb7b76c5
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#1B4F91'
+        - pos: 0.3
+          hex: '#2D6EB7'
+        - pos: 0.5
+          hex: '#4295DC'
+        - pos: 0.7
+          hex: '#57ADEF'
+        - pos: 0.9
+          hex: '#7DD7FC'
+  Bright Blue|Acrylic Paint Basic|AG-20:
+    hex: '#17286D'
+    code: AG-20
+    method: grid-image
+    chart: acrylic-basic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822382.png
+    sourceSha256: c43f1278e0631558ba5d639b253d57fc76834962a8199ab94d627e8711da126e
+    page: 0
+    confidence: medium
+  Bright Blue|Lacquer Basic|G-20:
+    hex: '#2E57CC'
+    code: G-20
+    method: grid-image
+    chart: lacquer-basic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822496.png
+    sourceSha256: 22dd3f87b72a39f5afadc316505273cdaeb6bd619ba21d4fa3e81c7eb18e19b3
+    page: 0
+    confidence: medium
+  Bright Red|Acrylic Paint Basic|AG-14:
+    hex: '#E60607'
+    code: AG-14
+    method: grid-image
+    chart: acrylic-basic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822382.png
+    sourceSha256: c43f1278e0631558ba5d639b253d57fc76834962a8199ab94d627e8711da126e
+    page: 0
+    confidence: medium
+  Bright Red|Lacquer Basic|G-14:
+    hex: '#D00D11'
+    code: G-14
+    method: grid-image
+    chart: lacquer-basic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822496.png
+    sourceSha256: 22dd3f87b72a39f5afadc316505273cdaeb6bd619ba21d4fa3e81c7eb18e19b3
+    page: 0
+    confidence: medium
+  Bronze|Acrylic Paint Metallic|ASM-07:
+    hex: '#CBAC59'
+    code: ASM-07
+    method: grid-image
+    chart: acrylic-metallic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/11144710.jpg
+    sourceSha256: dfffa8a38b2a79c67413a2ce3d99c81c59599a7ebab688f4533da4cd03ff8a38
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#987B35'
+        - pos: 0.3
+          hex: '#B99A49'
+        - pos: 0.5
+          hex: '#CBAC59'
+        - pos: 0.7
+          hex: '#DFC273'
+        - pos: 0.9
+          hex: '#F5DB8D'
+  Bronze|Lacquer Metallic|SM-7:
+    hex: '#B19E7B'
+    code: SM-7
+    method: grid-image
+    chart: lacquer-metallic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822529.png
+    sourceSha256: 7285035913642366680b9743c020c1b44a47a77c1954925bcd57b4663b514c24
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#58492E'
+        - pos: 0.3
+          hex: '#91805F'
+        - pos: 0.5
+          hex: '#B19E7B'
+        - pos: 0.7
+          hex: '#C6B088'
+        - pos: 0.9
+          hex: '#D5BE97'
+  Bronze|Metallic Color Markers|MKA-12:
+    hex: '#BB9474'
+    code: MKA-12
+    method: grid-image
+    chart: metallic-markers
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/8407323.jpg
+    sourceSha256: da09393fc1c0fc7543eb48e717c725bca02a4c7c76df8839a760d4d7eb7b76c5
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#775841'
+        - pos: 0.3
+          hex: '#9C765B'
+        - pos: 0.5
+          hex: '#BB9474'
+        - pos: 0.7
+          hex: '#D0A786'
+        - pos: 0.9
+          hex: '#E3C7A9'
+  Brownish Gold|Pre-Mixed Paint Metallic|XSM-106:
+    hex: '#AB857E'
+    code: XSM-106
+    method: grid-image
+    chart: pre-mixed-metallic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/174638778.jpg
+    sourceSha256: 58dff926220237100e8eba5a1685e477303bbac79960920565c172c6d9980b30
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#62443B'
+        - pos: 0.3
+          hex: '#8E6D64'
+        - pos: 0.5
+          hex: '#AB857E'
+        - pos: 0.7
+          hex: '#D0ABA7'
+        - pos: 0.9
+          hex: '#F3CECA'
+  Brown|Acrylic Paint Basic|AG-22:
+    hex: '#883E16'
+    code: AG-22
+    method: grid-image
+    chart: acrylic-basic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822382.png
+    sourceSha256: c43f1278e0631558ba5d639b253d57fc76834962a8199ab94d627e8711da126e
+    page: 0
+    confidence: medium
+  Brown|Lacquer Basic|G-22:
+    hex: '#7E220A'
+    code: G-22
+    method: grid-image
+    chart: lacquer-basic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822496.png
+    sourceSha256: 22dd3f87b72a39f5afadc316505273cdaeb6bd619ba21d4fa3e81c7eb18e19b3
+    page: 0
+    confidence: medium
+  Burnt Gold|Pre-Mixed Paint Metallic|XSM-107:
+    hex: '#B59D8D'
+    code: XSM-107
+    method: grid-image
+    chart: pre-mixed-metallic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/174638778.jpg
+    sourceSha256: 58dff926220237100e8eba5a1685e477303bbac79960920565c172c6d9980b30
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#6B5949'
+        - pos: 0.3
+          hex: '#9B8474'
+        - pos: 0.5
+          hex: '#B59D8D'
+        - pos: 0.7
+          hex: '#D8C0B2'
+        - pos: 0.9
+          hex: '#F7DDD0'
+  Burnt Iron|Pre-Mixed Paint Metallic|XSM-206:
+    hex: '#A096A6'
+    code: XSM-206
+    method: grid-image
+    chart: pre-mixed-metallic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/174638778.jpg
+    sourceSha256: 58dff926220237100e8eba5a1685e477303bbac79960920565c172c6d9980b30
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#564F5B'
+        - pos: 0.3
+          hex: '#837B88'
+        - pos: 0.5
+          hex: '#A096A6'
+        - pos: 0.7
+          hex: '#C4BACC'
+        - pos: 0.9
+          hex: '#E5D9ED'
+  Carmine Red III|Pre-Mixed Paint Basic|XG-107:
+    hex: '#D2354E'
+    code: XG-107
+    method: grid-image
+    chart: pre-mixed-basic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/11397536.jpg
+    sourceSha256: e8f67cd9ea02e263ed59f7c1ef8cc0c8902142d395ca287fc11bcc0f19ef0fa3
+    page: 0
+    confidence: high
+  Carmine Red II|Pre-Mixed Paint Basic|XG-106:
+    hex: '#FF5C62'
+    code: XG-106
+    method: grid-image
+    chart: pre-mixed-basic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/11397536.jpg
+    sourceSha256: e8f67cd9ea02e263ed59f7c1ef8cc0c8902142d395ca287fc11bcc0f19ef0fa3
+    page: 0
+    confidence: high
+  Carmine Red I|Pre-Mixed Paint Basic|XG-105:
+    hex: '#FF6A63'
+    code: XG-105
+    method: grid-image
+    chart: pre-mixed-basic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/11397536.jpg
+    sourceSha256: e8f67cd9ea02e263ed59f7c1ef8cc0c8902142d395ca287fc11bcc0f19ef0fa3
+    page: 0
+    confidence: high
+  Champagne Gold|Acrylic Paint Metallic|ASM-02:
+    hex: '#D8C48D'
+    code: ASM-02
+    method: grid-image
+    chart: acrylic-metallic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/11144710.jpg
+    sourceSha256: dfffa8a38b2a79c67413a2ce3d99c81c59599a7ebab688f4533da4cd03ff8a38
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#A18A51'
+        - pos: 0.3
+          hex: '#C6B076'
+        - pos: 0.5
+          hex: '#D8C48D'
+        - pos: 0.7
+          hex: '#ECDBAA'
+        - pos: 0.9
+          hex: '#FDF1BF'
+  Champagne Gold|Lacquer Metallic|SM-2:
+    hex: '#C0B6A6'
+    code: SM-2
+    method: grid-image
+    chart: lacquer-metallic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822529.png
+    sourceSha256: 7285035913642366680b9743c020c1b44a47a77c1954925bcd57b4663b514c24
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#655E52'
+        - pos: 0.3
+          hex: '#9E9788'
+        - pos: 0.5
+          hex: '#C0B6A6'
+        - pos: 0.7
+          hex: '#CFC6B5'
+        - pos: 0.9
+          hex: '#D9CFBD'
+  Champagne Gold|Pre-Mixed Paint Metallic|XSM-103:
+    hex: '#C7AD9D'
+    code: XSM-103
+    method: grid-image
+    chart: pre-mixed-metallic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/174638778.jpg
+    sourceSha256: 58dff926220237100e8eba5a1685e477303bbac79960920565c172c6d9980b30
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#766153'
+        - pos: 0.3
+          hex: '#AE9686'
+        - pos: 0.5
+          hex: '#C7AD9D'
+        - pos: 0.7
+          hex: '#EDD3C8'
+        - pos: 0.9
+          hex: '#FEEFE6'
+  Champagne Gold|Super Metallic Markers|MKS-03:
+    hex: '#DBB485'
+    code: MKS-03
+    method: grid-image
+    chart: super-metallic-markers
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/8278656.jpg
+    sourceSha256: 4a08b30ef1dd6694a247f22c2c9d448915484b6d1edc5fe63d90943eda6c6d2d
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#9F754C'
+        - pos: 0.3
+          hex: '#C09869'
+        - pos: 0.5
+          hex: '#DBB485'
+        - pos: 0.7
+          hex: '#F2CA99'
+        - pos: 0.9
+          hex: '#FFFAD1'
+  Champagne Silver|Acrylic Paint Metallic|ASM-03:
+    hex: '#DBDCD5'
+    code: ASM-03
+    method: grid-image
+    chart: acrylic-metallic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/11144710.jpg
+    sourceSha256: dfffa8a38b2a79c67413a2ce3d99c81c59599a7ebab688f4533da4cd03ff8a38
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#B6B6A9'
+        - pos: 0.3
+          hex: '#CDCEC1'
+        - pos: 0.5
+          hex: '#DBDCD5'
+        - pos: 0.7
+          hex: '#E9EDEB'
+        - pos: 0.9
+          hex: '#F9FCFD'
+  Champagne Silver|Lacquer Metallic|SM-3:
+    hex: '#BEBFB9'
+    code: SM-3
+    method: grid-image
+    chart: lacquer-metallic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822529.png
+    sourceSha256: 7285035913642366680b9743c020c1b44a47a77c1954925bcd57b4663b514c24
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#6B6E69'
+        - pos: 0.3
+          hex: '#A6A6A2'
+        - pos: 0.5
+          hex: '#BEBFB9'
+        - pos: 0.7
+          hex: '#D0D0C9'
+        - pos: 0.9
+          hex: '#E1DFD6'
+  China Red|Acrylic Paint Basic|AG-16:
+    hex: '#C1181B'
+    code: AG-16
+    method: grid-image
+    chart: acrylic-basic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822382.png
+    sourceSha256: c43f1278e0631558ba5d639b253d57fc76834962a8199ab94d627e8711da126e
+    page: 0
+    confidence: medium
+  China Red|Lacquer Basic|G-16:
+    hex: '#C70B0E'
+    code: G-16
+    method: grid-image
+    chart: lacquer-basic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822496.png
+    sourceSha256: 22dd3f87b72a39f5afadc316505273cdaeb6bd619ba21d4fa3e81c7eb18e19b3
+    page: 0
+    confidence: medium
+  Chrome Silver|Super Metallic Markers|MKS-01:
+    hex: '#DEDBD8'
+    code: MKS-01
+    method: grid-image
+    chart: super-metallic-markers
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/8278656.jpg
+    sourceSha256: 4a08b30ef1dd6694a247f22c2c9d448915484b6d1edc5fe63d90943eda6c6d2d
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#505057'
+        - pos: 0.3
+          hex: '#818187'
+        - pos: 0.5
+          hex: '#DEDBD8'
+        - pos: 0.7
+          hex: '#F3EEEA'
+        - pos: 0.9
+          hex: '#FFFFFF'
+  Chrome Yellow|Acrylic Paint Basic|AG-24:
+    hex: '#EBAF14'
+    code: AG-24
+    method: grid-image
+    chart: acrylic-basic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822382.png
+    sourceSha256: c43f1278e0631558ba5d639b253d57fc76834962a8199ab94d627e8711da126e
+    page: 0
+    confidence: medium
+  Chrome Yellow|Lacquer Basic|G-24:
+    hex: '#FF9900'
+    code: G-24
+    method: grid-image
+    chart: lacquer-basic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822496.png
+    sourceSha256: 22dd3f87b72a39f5afadc316505273cdaeb6bd619ba21d4fa3e81c7eb18e19b3
+    page: 0
+    confidence: high
+  Clear Amber|Pre-Mixed Paint Clear|XSC-601:
+    hex: '#9D5827'
+    code: XSC-601
+    method: grid-image
+    chart: pre-mixed-clear
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/177321197.jpg
+    sourceSha256: cd7404660a8ecbb3742476fb6dba380d870c2d698f174f595376520fc849393e
+    page: 0
+    confidence: high
+  Clear Black|Acrylic Paint Clear|ASC-07:
+    hex: '#7A7A7A'
+    code: ASC-07
+    method: grid-image
+    chart: acrylic-clear
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/11144703.jpg
+    sourceSha256: bab6cd8a884700def909e596a71ce4a0ee7a6018ba2b9b734656981e3522ac0a
+    page: 0
+    confidence: medium
+  Clear Black|Lacquer Clear|SC-7:
+    hex: '#313539'
+    code: SC-7
+    method: grid-image
+    chart: lacquer-clear
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822527.png
+    sourceSha256: fe9f2507066fad751fc17993fbba2b135ecc34f184d22d3dd54c51ce746d61cb
+    page: 0
+    confidence: medium
+  Clear Black|Pre-Mixed Paint Clear|XSC-002:
+    hex: '#1E2433'
+    code: XSC-002
+    method: grid-image
+    chart: pre-mixed-clear
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/177321197.jpg
+    sourceSha256: cd7404660a8ecbb3742476fb6dba380d870c2d698f174f595376520fc849393e
+    page: 0
+    confidence: high
+  Clear Blue|Acrylic Paint Clear|ASC-03:
+    hex: '#18B9FE'
+    code: ASC-03
+    method: grid-image
+    chart: acrylic-clear
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/11144703.jpg
+    sourceSha256: bab6cd8a884700def909e596a71ce4a0ee7a6018ba2b9b734656981e3522ac0a
+    page: 0
+    confidence: medium
+  Clear Blue|Lacquer Clear|SC-3:
+    hex: '#2F7ABF'
+    code: SC-3
+    method: grid-image
+    chart: lacquer-clear
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822527.png
+    sourceSha256: fe9f2507066fad751fc17993fbba2b135ecc34f184d22d3dd54c51ce746d61cb
+    page: 0
+    confidence: medium
+  Clear Blue|Pre-Mixed Paint Clear|XSC-402:
+    hex: '#1A4FC3'
+    code: XSC-402
+    method: grid-image
+    chart: pre-mixed-clear
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/177321197.jpg
+    sourceSha256: cd7404660a8ecbb3742476fb6dba380d870c2d698f174f595376520fc849393e
+    page: 0
+    confidence: high
+  Clear Caramel|Pre-Mixed Paint Clear|XSC-602:
+    hex: '#72332A'
+    code: XSC-602
+    method: grid-image
+    chart: pre-mixed-clear
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/177321197.jpg
+    sourceSha256: cd7404660a8ecbb3742476fb6dba380d870c2d698f174f595376520fc849393e
+    page: 0
+    confidence: high
+  Clear Crimson|Pre-Mixed Paint Clear|XSC-102:
+    hex: '#A31225'
+    code: XSC-102
+    method: grid-image
+    chart: pre-mixed-clear
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/177321197.jpg
+    sourceSha256: cd7404660a8ecbb3742476fb6dba380d870c2d698f174f595376520fc849393e
+    page: 0
+    confidence: high
+  Clear Electric Pink|Pre-Mixed Paint Clear|XSC-103:
+    hex: '#F340DA'
+    code: XSC-103
+    method: grid-image
+    chart: pre-mixed-clear
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/177321197.jpg
+    sourceSha256: cd7404660a8ecbb3742476fb6dba380d870c2d698f174f595376520fc849393e
+    page: 0
+    confidence: high
+  Clear Green|Acrylic Paint Clear|ASC-04:
+    hex: '#48EABC'
+    code: ASC-04
+    method: grid-image
+    chart: acrylic-clear
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/11144703.jpg
+    sourceSha256: bab6cd8a884700def909e596a71ce4a0ee7a6018ba2b9b734656981e3522ac0a
+    page: 0
+    confidence: high
+  Clear Green|Lacquer Clear|SC-4:
+    hex: '#63C1BC'
+    code: SC-4
+    method: grid-image
+    chart: lacquer-clear
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822527.png
+    sourceSha256: fe9f2507066fad751fc17993fbba2b135ecc34f184d22d3dd54c51ce746d61cb
+    page: 0
+    confidence: high
+  Clear Green|Pre-Mixed Paint Clear|XSC-301:
+    hex: '#2DB283'
+    code: XSC-301
+    method: grid-image
+    chart: pre-mixed-clear
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/177321197.jpg
+    sourceSha256: cd7404660a8ecbb3742476fb6dba380d870c2d698f174f595376520fc849393e
+    page: 0
+    confidence: high
+  Clear Ice Blue|Pre-Mixed Paint Clear|XSC-401:
+    hex: '#47D1FF'
+    code: XSC-401
+    method: grid-image
+    chart: pre-mixed-clear
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/177321197.jpg
+    sourceSha256: cd7404660a8ecbb3742476fb6dba380d870c2d698f174f595376520fc849393e
+    page: 0
+    confidence: high
+  Clear Lemon Yellow|Pre-Mixed Paint Clear|XSC-204:
+    hex: '#FBF06D'
+    code: XSC-204
+    method: grid-image
+    chart: pre-mixed-clear
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/177321197.jpg
+    sourceSha256: cd7404660a8ecbb3742476fb6dba380d870c2d698f174f595376520fc849393e
+    page: 0
+    confidence: high
+  Clear Mandarin|Pre-Mixed Paint Clear|XSC-202:
+    hex: '#FF6F0A'
+    code: XSC-202
+    method: grid-image
+    chart: pre-mixed-clear
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/177321197.jpg
+    sourceSha256: cd7404660a8ecbb3742476fb6dba380d870c2d698f174f595376520fc849393e
+    page: 0
+    confidence: high
+  Clear Orange|Acrylic Paint Clear|ASC-06:
+    hex: '#F28201'
+    code: ASC-06
+    method: grid-image
+    chart: acrylic-clear
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/11144703.jpg
+    sourceSha256: bab6cd8a884700def909e596a71ce4a0ee7a6018ba2b9b734656981e3522ac0a
+    page: 0
+    confidence: medium
+  Clear Orange|Lacquer Clear|SC-6:
+    hex: '#EBA236'
+    code: SC-6
+    method: grid-image
+    chart: lacquer-clear
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822527.png
+    sourceSha256: fe9f2507066fad751fc17993fbba2b135ecc34f184d22d3dd54c51ce746d61cb
+    page: 0
+    confidence: medium
+  Clear Orange|Pre-Mixed Paint Clear|XSC-201:
+    hex: '#FE4A1B'
+    code: XSC-201
+    method: grid-image
+    chart: pre-mixed-clear
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/177321197.jpg
+    sourceSha256: cd7404660a8ecbb3742476fb6dba380d870c2d698f174f595376520fc849393e
+    page: 0
+    confidence: high
+  Clear Purple|Acrylic Paint Clear|ASC-05:
+    hex: '#D26BF6'
+    code: ASC-05
+    method: grid-image
+    chart: acrylic-clear
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/11144703.jpg
+    sourceSha256: bab6cd8a884700def909e596a71ce4a0ee7a6018ba2b9b734656981e3522ac0a
+    page: 0
+    confidence: medium
+  Clear Purple|Lacquer Clear|SC-5:
+    hex: '#895DA4'
+    code: SC-5
+    method: grid-image
+    chart: lacquer-clear
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822527.png
+    sourceSha256: fe9f2507066fad751fc17993fbba2b135ecc34f184d22d3dd54c51ce746d61cb
+    page: 0
+    confidence: medium
+  Clear Purple|Pre-Mixed Paint Clear|XSC-501:
+    hex: '#A041BC'
+    code: XSC-501
+    method: grid-image
+    chart: pre-mixed-clear
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/177321197.jpg
+    sourceSha256: cd7404660a8ecbb3742476fb6dba380d870c2d698f174f595376520fc849393e
+    page: 0
+    confidence: high
+  Clear Red|Acrylic Paint Clear|ASC-01:
+    hex: '#D9211C'
+    code: ASC-01
+    method: grid-image
+    chart: acrylic-clear
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/11144703.jpg
+    sourceSha256: bab6cd8a884700def909e596a71ce4a0ee7a6018ba2b9b734656981e3522ac0a
+    page: 0
+    confidence: medium
+  Clear Red|Lacquer Clear|SC-1:
+    hex: '#D1304B'
+    code: SC-1
+    method: grid-image
+    chart: lacquer-clear
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822527.png
+    sourceSha256: fe9f2507066fad751fc17993fbba2b135ecc34f184d22d3dd54c51ce746d61cb
+    page: 0
+    confidence: medium
+  Clear Red|Pre-Mixed Paint Clear|XSC-101:
+    hex: '#BF1821'
+    code: XSC-101
+    method: grid-image
+    chart: pre-mixed-clear
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/177321197.jpg
+    sourceSha256: cd7404660a8ecbb3742476fb6dba380d870c2d698f174f595376520fc849393e
+    page: 0
+    confidence: high
+  Clear Smoke|Pre-Mixed Paint Clear|XSC-603:
+    hex: '#573B37'
+    code: XSC-603
+    method: grid-image
+    chart: pre-mixed-clear
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/177321197.jpg
+    sourceSha256: cd7404660a8ecbb3742476fb6dba380d870c2d698f174f595376520fc849393e
+    page: 0
+    confidence: high
+  Clear Turquoise|Pre-Mixed Paint Clear|XSC-403:
+    hex: '#2ECEF7'
+    code: XSC-403
+    method: grid-image
+    chart: pre-mixed-clear
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/177321197.jpg
+    sourceSha256: cd7404660a8ecbb3742476fb6dba380d870c2d698f174f595376520fc849393e
+    page: 0
+    confidence: high
+  Clear White|Pre-Mixed Paint Clear|XSC-001:
+    hex: '#E8ECF8'
+    code: XSC-001
+    method: grid-image
+    chart: pre-mixed-clear
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/177321197.jpg
+    sourceSha256: cd7404660a8ecbb3742476fb6dba380d870c2d698f174f595376520fc849393e
+    page: 0
+    confidence: high
+  Clear Yellow|Acrylic Paint Clear|ASC-02:
+    hex: '#E6D830'
+    code: ASC-02
+    method: grid-image
+    chart: acrylic-clear
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/11144703.jpg
+    sourceSha256: bab6cd8a884700def909e596a71ce4a0ee7a6018ba2b9b734656981e3522ac0a
+    page: 0
+    confidence: high
+  Clear Yellow|Lacquer Clear|SC-2:
+    hex: '#E0C94D'
+    code: SC-2
+    method: grid-image
+    chart: lacquer-clear
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822527.png
+    sourceSha256: fe9f2507066fad751fc17993fbba2b135ecc34f184d22d3dd54c51ce746d61cb
+    page: 0
+    confidence: medium
+  Clear Yellow|Pre-Mixed Paint Clear|XSC-203:
+    hex: '#FFD21C'
+    code: XSC-203
+    method: grid-image
+    chart: pre-mixed-clear
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/177321197.jpg
+    sourceSha256: cd7404660a8ecbb3742476fb6dba380d870c2d698f174f595376520fc849393e
+    page: 0
+    confidence: high
   Coral Orange|Soft Tip Markers|MK-14:
     hex: '#E08839'
     code: MK-14
@@ -30,6 +880,166 @@ dspiae:
     chart: colour-list
     source: https://www.mghobby.com.my/product/dspiae-soft-tip-acrylic-marker-racing-miku-2026-ver
     confidence: high
+  Cyan|Metallic Color Markers|MKA-06:
+    hex: '#5FB8D1'
+    code: MKA-06
+    method: grid-image
+    chart: metallic-markers
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/8407323.jpg
+    sourceSha256: da09393fc1c0fc7543eb48e717c725bca02a4c7c76df8839a760d4d7eb7b76c5
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#296884'
+        - pos: 0.3
+          hex: '#4191AD'
+        - pos: 0.5
+          hex: '#5FB8D1'
+        - pos: 0.7
+          hex: '#6FD0E7'
+        - pos: 0.9
+          hex: '#91E5F4'
+  Dark Steel|Acrylic Paint Metallic|ASM-08:
+    hex: '#999898'
+    code: ASM-08
+    method: grid-image
+    chart: acrylic-metallic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/11144710.jpg
+    sourceSha256: dfffa8a38b2a79c67413a2ce3d99c81c59599a7ebab688f4533da4cd03ff8a38
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#565554'
+        - pos: 0.3
+          hex: '#818080'
+        - pos: 0.5
+          hex: '#999898'
+        - pos: 0.7
+          hex: '#B6B6B7'
+        - pos: 0.9
+          hex: '#D3D4D5'
+  Dark Steel|Lacquer Metallic|SM-8:
+    hex: '#393432'
+    code: SM-8
+    method: grid-image
+    chart: lacquer-metallic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822529.png
+    sourceSha256: 7285035913642366680b9743c020c1b44a47a77c1954925bcd57b4663b514c24
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#030405'
+        - pos: 0.3
+          hex: '#201F1F'
+        - pos: 0.5
+          hex: '#393432'
+        - pos: 0.7
+          hex: '#423D3B'
+        - pos: 0.9
+          hex: '#544E4C'
+  Dark Steel|Pre-Mixed Paint Metallic|XSM-203:
+    hex: '#9D9BA6'
+    code: XSM-203
+    method: grid-image
+    chart: pre-mixed-metallic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/174638778.jpg
+    sourceSha256: 58dff926220237100e8eba5a1685e477303bbac79960920565c172c6d9980b30
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#56555D'
+        - pos: 0.3
+          hex: '#84828C'
+        - pos: 0.5
+          hex: '#9D9BA6'
+        - pos: 0.7
+          hex: '#BFBDCB'
+        - pos: 0.9
+          hex: '#DFDDEA'
+  Deep Blue II|Pre-Mixed Paint Basic|XG-407:
+    hex: '#4B5675'
+    code: XG-407
+    method: grid-image
+    chart: pre-mixed-basic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/11397536.jpg
+    sourceSha256: e8f67cd9ea02e263ed59f7c1ef8cc0c8902142d395ca287fc11bcc0f19ef0fa3
+    page: 0
+    confidence: high
+  Deep Blue I|Pre-Mixed Paint Basic|XG-406:
+    hex: '#3D4A69'
+    code: XG-406
+    method: grid-image
+    chart: pre-mixed-basic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/11397536.jpg
+    sourceSha256: e8f67cd9ea02e263ed59f7c1ef8cc0c8902142d395ca287fc11bcc0f19ef0fa3
+    page: 0
+    confidence: high
+  Designer's Blue III|Pre-Mixed Paint Basic|XG-403:
+    hex: '#6066CE'
+    code: XG-403
+    method: grid-image
+    chart: pre-mixed-basic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/11397536.jpg
+    sourceSha256: e8f67cd9ea02e263ed59f7c1ef8cc0c8902142d395ca287fc11bcc0f19ef0fa3
+    page: 0
+    confidence: high
+  Designer's Blue II|Pre-Mixed Paint Basic|XG-402:
+    hex: '#697BE4'
+    code: XG-402
+    method: grid-image
+    chart: pre-mixed-basic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/11397536.jpg
+    sourceSha256: e8f67cd9ea02e263ed59f7c1ef8cc0c8902142d395ca287fc11bcc0f19ef0fa3
+    page: 0
+    confidence: high
+  Designer's Blue I|Pre-Mixed Paint Basic|XG-401:
+    hex: '#93A9FE'
+    code: XG-401
+    method: grid-image
+    chart: pre-mixed-basic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/11397536.jpg
+    sourceSha256: e8f67cd9ea02e263ed59f7c1ef8cc0c8902142d395ca287fc11bcc0f19ef0fa3
+    page: 0
+    confidence: high
+  Elegant Gold|Pre-Mixed Paint Metallic|XSM-108:
+    hex: '#C2B6B5'
+    code: XSM-108
+    method: grid-image
+    chart: pre-mixed-metallic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/174638778.jpg
+    sourceSha256: 58dff926220237100e8eba5a1685e477303bbac79960920565c172c6d9980b30
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#6A6361'
+        - pos: 0.3
+          hex: '#A49A98'
+        - pos: 0.5
+          hex: '#C2B6B5'
+        - pos: 0.7
+          hex: '#E5D9D9'
+        - pos: 0.9
+          hex: '#FDF2F2'
   Elegant Gold|Soft Tip Markers|MKM-09:
     hex: '#E8AE68'
     code: MKM-09
@@ -37,6 +1047,96 @@ dspiae:
     chart: soft-tip-markers-emperor
     source: https://img.website.xin/contents/sitefiles3609/18045401/images/173553965.jpg
     sourceSha256: f9560c49ad8f7bc9022252cff7c12e3c6463f095d1c832514c88156751b229d5
+    page: 0
+    confidence: high
+  Flat Black|Acrylic Paint Basic|AG-12:
+    hex: '#252525'
+    code: AG-12
+    method: grid-image
+    chart: acrylic-basic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822382.png
+    sourceSha256: c43f1278e0631558ba5d639b253d57fc76834962a8199ab94d627e8711da126e
+    page: 0
+    confidence: high
+  Flat Black|Lacquer Basic|G-12:
+    hex: '#0F0F0F'
+    code: G-12
+    method: grid-image
+    chart: lacquer-basic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822496.png
+    sourceSha256: 22dd3f87b72a39f5afadc316505273cdaeb6bd619ba21d4fa3e81c7eb18e19b3
+    page: 0
+    confidence: medium
+  Flat White|Acrylic Paint Basic|AG-13:
+    hex: '#DEDFDF'
+    code: AG-13
+    method: grid-image
+    chart: acrylic-basic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822382.png
+    sourceSha256: c43f1278e0631558ba5d639b253d57fc76834962a8199ab94d627e8711da126e
+    page: 0
+    confidence: high
+  Flat White|Lacquer Basic|G-13:
+    hex: '#E4E4E4'
+    code: G-13
+    method: grid-image
+    chart: lacquer-basic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822496.png
+    sourceSha256: 22dd3f87b72a39f5afadc316505273cdaeb6bd619ba21d4fa3e81c7eb18e19b3
+    page: 0
+    confidence: high
+  Fluorescent Amber|Acrylic Paint Fluorescent|AF-07:
+    hex: '#FF912D'
+    code: AF-07
+    method: grid-image
+    chart: acrylic-fluorescent
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822380.png
+    sourceSha256: d7c07271af65d27812c7c2fd6a1de25d22b2c1ccface90b44aa4f1ed87849fb3
+    page: 0
+    confidence: high
+  Fluorescent Amber|Lacquer Fluorescent|F-7:
+    hex: '#FF8D0E'
+    code: F-7
+    method: grid-image
+    chart: lacquer-fluorescent
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822482.png
+    sourceSha256: 7400789e4baf293a9e7990f346ea9308ea71b9549ef8235e195eec78897aac2c
+    page: 0
+    confidence: high
+  Fluorescent Blue|Acrylic Paint Fluorescent|AF-05:
+    hex: '#2160B4'
+    code: AF-05
+    method: grid-image
+    chart: acrylic-fluorescent
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822380.png
+    sourceSha256: d7c07271af65d27812c7c2fd6a1de25d22b2c1ccface90b44aa4f1ed87849fb3
+    page: 0
+    confidence: high
+  Fluorescent Blue|Lacquer Fluorescent|F-5:
+    hex: '#12ABF0'
+    code: F-5
+    method: grid-image
+    chart: lacquer-fluorescent
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822482.png
+    sourceSha256: 7400789e4baf293a9e7990f346ea9308ea71b9549ef8235e195eec78897aac2c
+    page: 0
+    confidence: medium
+  Fluorescent Green|Acrylic Paint Fluorescent|AF-04:
+    hex: '#63F97D'
+    code: AF-04
+    method: grid-image
+    chart: acrylic-fluorescent
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822380.png
+    sourceSha256: d7c07271af65d27812c7c2fd6a1de25d22b2c1ccface90b44aa4f1ed87849fb3
+    page: 0
+    confidence: high
+  Fluorescent Green|Lacquer Fluorescent|F-4:
+    hex: '#92FF48'
+    code: F-4
+    method: grid-image
+    chart: lacquer-fluorescent
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822482.png
+    sourceSha256: 7400789e4baf293a9e7990f346ea9308ea71b9549ef8235e195eec78897aac2c
     page: 0
     confidence: high
   Fluorescent Green|Soft Tip Markers|MKF-01:
@@ -48,6 +1148,24 @@ dspiae:
     sourceSha256: be7d092c04f2405807a30c24e38170542a7ed00b71b52dc51487629224171f1d
     page: 0
     confidence: high
+  Fluorescent Orange|Acrylic Paint Fluorescent|AF-02:
+    hex: '#FF873B'
+    code: AF-02
+    method: grid-image
+    chart: acrylic-fluorescent
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822380.png
+    sourceSha256: d7c07271af65d27812c7c2fd6a1de25d22b2c1ccface90b44aa4f1ed87849fb3
+    page: 0
+    confidence: high
+  Fluorescent Orange|Lacquer Fluorescent|F-2:
+    hex: '#FF890E'
+    code: F-2
+    method: grid-image
+    chart: lacquer-fluorescent
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822482.png
+    sourceSha256: 7400789e4baf293a9e7990f346ea9308ea71b9549ef8235e195eec78897aac2c
+    page: 0
+    confidence: high
   Fluorescent Orange|Soft Tip Markers|MKF-06:
     hex: '#FE995E'
     code: MKF-06
@@ -55,6 +1173,24 @@ dspiae:
     chart: soft-tip-markers-fluorescent-2
     source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822500.png
     sourceSha256: be7d092c04f2405807a30c24e38170542a7ed00b71b52dc51487629224171f1d
+    page: 0
+    confidence: high
+  Fluorescent Pink|Acrylic Paint Fluorescent|AF-06:
+    hex: '#FF6BCB'
+    code: AF-06
+    method: grid-image
+    chart: acrylic-fluorescent
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822380.png
+    sourceSha256: d7c07271af65d27812c7c2fd6a1de25d22b2c1ccface90b44aa4f1ed87849fb3
+    page: 0
+    confidence: high
+  Fluorescent Pink|Lacquer Fluorescent|F-6:
+    hex: '#FF64AE'
+    code: F-6
+    method: grid-image
+    chart: lacquer-fluorescent
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822482.png
+    sourceSha256: 7400789e4baf293a9e7990f346ea9308ea71b9549ef8235e195eec78897aac2c
     page: 0
     confidence: high
   Fluorescent Pink|Soft Tip Markers|MKF-07:
@@ -66,6 +1202,24 @@ dspiae:
     sourceSha256: be7d092c04f2405807a30c24e38170542a7ed00b71b52dc51487629224171f1d
     page: 0
     confidence: high
+  Fluorescent Red|Acrylic Paint Fluorescent|AF-01:
+    hex: '#FF667E'
+    code: AF-01
+    method: grid-image
+    chart: acrylic-fluorescent
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822380.png
+    sourceSha256: d7c07271af65d27812c7c2fd6a1de25d22b2c1ccface90b44aa4f1ed87849fb3
+    page: 0
+    confidence: high
+  Fluorescent Red|Lacquer Fluorescent|F-1:
+    hex: '#FF544E'
+    code: F-1
+    method: grid-image
+    chart: lacquer-fluorescent
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822482.png
+    sourceSha256: 7400789e4baf293a9e7990f346ea9308ea71b9549ef8235e195eec78897aac2c
+    page: 0
+    confidence: high
   Fluorescent Red|Soft Tip Markers|MKF-02:
     hex: '#F8777C'
     code: MKF-02
@@ -73,6 +1227,33 @@ dspiae:
     chart: soft-tip-markers-fluorescent-1
     source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822500.png
     sourceSha256: be7d092c04f2405807a30c24e38170542a7ed00b71b52dc51487629224171f1d
+    page: 0
+    confidence: high
+  Fluorescent White|Lacquer Fluorescent|F-8:
+    hex: '#E5E5E5'
+    code: F-8
+    method: grid-image
+    chart: lacquer-fluorescent
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822482.png
+    sourceSha256: 7400789e4baf293a9e7990f346ea9308ea71b9549ef8235e195eec78897aac2c
+    page: 0
+    confidence: high
+  Fluorescent Yellow|Acrylic Paint Fluorescent|AF-03:
+    hex: '#E6EF7C'
+    code: AF-03
+    method: grid-image
+    chart: acrylic-fluorescent
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822380.png
+    sourceSha256: d7c07271af65d27812c7c2fd6a1de25d22b2c1ccface90b44aa4f1ed87849fb3
+    page: 0
+    confidence: high
+  Fluorescent Yellow|Lacquer Fluorescent|F-3:
+    hex: '#F5FE3A'
+    code: F-3
+    method: grid-image
+    chart: lacquer-fluorescent
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822482.png
+    sourceSha256: 7400789e4baf293a9e7990f346ea9308ea71b9549ef8235e195eec78897aac2c
     page: 0
     confidence: high
   Fluorescent Yellow|Soft Tip Markers|MKF-03:
@@ -84,6 +1265,29 @@ dspiae:
     sourceSha256: be7d092c04f2405807a30c24e38170542a7ed00b71b52dc51487629224171f1d
     page: 0
     confidence: high
+  Gilded Gold|Pre-Mixed Paint Metallic|XSM-102:
+    hex: '#C58E41'
+    code: XSM-102
+    method: grid-image
+    chart: pre-mixed-metallic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/174638778.jpg
+    sourceSha256: 58dff926220237100e8eba5a1685e477303bbac79960920565c172c6d9980b30
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#85591A'
+        - pos: 0.3
+          hex: '#AB7937'
+        - pos: 0.5
+          hex: '#C58E41'
+        - pos: 0.7
+          hex: '#E8B062'
+        - pos: 0.9
+          hex: '#FDD28A'
   Gilded Gold|Soft Tip Markers|MKM-10:
     hex: '#F59A41'
     code: MKM-10
@@ -93,6 +1297,83 @@ dspiae:
     sourceSha256: f9560c49ad8f7bc9022252cff7c12e3c6463f095d1c832514c88156751b229d5
     page: 0
     confidence: high
+  Gloss Black|Pre-Mixed Surface Primer|XPS-04:
+    hex: '#202226'
+    code: XPS-04
+    method: grid-image
+    chart: pre-mixed-primer
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/177680318.jpg
+    sourceSha256: 6361176f24ffc8e2a2ae1a2b9d5e9228c1a890ae1fab07c5be38e6109ebd3d7a
+    page: 0
+    confidence: medium
+  Gray|Pre-Mixed Surface Primer|XPS-02:
+    hex: '#8B93A3'
+    code: XPS-02
+    method: grid-image
+    chart: pre-mixed-primer
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/177680318.jpg
+    sourceSha256: 6361176f24ffc8e2a2ae1a2b9d5e9228c1a890ae1fab07c5be38e6109ebd3d7a
+    page: 0
+    confidence: high
+  Green|Acrylic Paint Basic|AG-06:
+    hex: '#22A00B'
+    code: AG-06
+    method: grid-image
+    chart: acrylic-basic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822382.png
+    sourceSha256: c43f1278e0631558ba5d639b253d57fc76834962a8199ab94d627e8711da126e
+    page: 0
+    confidence: medium
+  Green|Lacquer Basic|G-6:
+    hex: '#4EB70E'
+    code: G-6
+    method: grid-image
+    chart: lacquer-basic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822496.png
+    sourceSha256: 22dd3f87b72a39f5afadc316505273cdaeb6bd619ba21d4fa3e81c7eb18e19b3
+    page: 0
+    confidence: medium
+  Green|Metallic Color Markers|MKA-05:
+    hex: '#2E926E'
+    code: MKA-05
+    method: grid-image
+    chart: metallic-markers
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/8407323.jpg
+    sourceSha256: da09393fc1c0fc7543eb48e717c725bca02a4c7c76df8839a760d4d7eb7b76c5
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#104433'
+        - pos: 0.3
+          hex: '#19684D'
+        - pos: 0.5
+          hex: '#2E926E'
+        - pos: 0.7
+          hex: '#3CAB80'
+        - pos: 0.9
+          hex: '#64D0A5'
+  Grey|Acrylic Paint Basic|AG-17:
+    hex: '#ADADAD'
+    code: AG-17
+    method: grid-image
+    chart: acrylic-basic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822382.png
+    sourceSha256: c43f1278e0631558ba5d639b253d57fc76834962a8199ab94d627e8711da126e
+    page: 0
+    confidence: high
+  Grey|Lacquer Basic|G-17:
+    hex: '#867F7F'
+    code: G-17
+    method: grid-image
+    chart: lacquer-basic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822496.png
+    sourceSha256: 22dd3f87b72a39f5afadc316505273cdaeb6bd619ba21d4fa3e81c7eb18e19b3
+    page: 0
+    confidence: medium
   Grey|Soft Tip Markers|MK-03:
     hex: '#676862'
     code: MK-03
@@ -109,6 +1390,79 @@ dspiae:
     chart: soft-tip-markers-metallic
     source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822500.png
     sourceSha256: be7d092c04f2405807a30c24e38170542a7ed00b71b52dc51487629224171f1d
+    page: 0
+    confidence: high
+  Knight Gold|Metallic Color Markers|MKA-10:
+    hex: '#D8AC46'
+    code: MKA-10
+    method: grid-image
+    chart: metallic-markers
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/8407323.jpg
+    sourceSha256: da09393fc1c0fc7543eb48e717c725bca02a4c7c76df8839a760d4d7eb7b76c5
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#8F6A1E'
+        - pos: 0.3
+          hex: '#B88D31'
+        - pos: 0.5
+          hex: '#D8AC46'
+        - pos: 0.7
+          hex: '#EFC052'
+        - pos: 0.9
+          hex: '#FBDE7B'
+  Leaf Green|Acrylic Paint Basic|AG-21:
+    hex: '#82CF0C'
+    code: AG-21
+    method: grid-image
+    chart: acrylic-basic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822382.png
+    sourceSha256: c43f1278e0631558ba5d639b253d57fc76834962a8199ab94d627e8711da126e
+    page: 0
+    confidence: medium
+  Leaf Green|Lacquer Basic|G-21:
+    hex: '#51BA18'
+    code: G-21
+    method: grid-image
+    chart: lacquer-basic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822496.png
+    sourceSha256: 22dd3f87b72a39f5afadc316505273cdaeb6bd619ba21d4fa3e81c7eb18e19b3
+    page: 0
+    confidence: medium
+  Magenta|Metallic Color Markers|MKA-09:
+    hex: '#B865AA'
+    code: MKA-09
+    method: grid-image
+    chart: metallic-markers
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/8407323.jpg
+    sourceSha256: da09393fc1c0fc7543eb48e717c725bca02a4c7c76df8839a760d4d7eb7b76c5
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#742D66'
+        - pos: 0.3
+          hex: '#954486'
+        - pos: 0.5
+          hex: '#B865AA'
+        - pos: 0.7
+          hex: '#CD7BBE'
+        - pos: 0.9
+          hex: '#EDA4E1'
+  Matt Black|Pre-Mixed Surface Primer|XPS-03:
+    hex: '#303137'
+    code: XPS-03
+    method: grid-image
+    chart: pre-mixed-primer
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/177680318.jpg
+    sourceSha256: 6361176f24ffc8e2a2ae1a2b9d5e9228c1a890ae1fab07c5be38e6109ebd3d7a
     page: 0
     confidence: high
   Mecha Blue|Soft Tip Markers|MK-05:
@@ -138,6 +1492,42 @@ dspiae:
     sourceSha256: be7d092c04f2405807a30c24e38170542a7ed00b71b52dc51487629224171f1d
     page: 0
     confidence: high
+  Mecha Red III|Pre-Mixed Paint Basic|XG-103:
+    hex: '#82293B'
+    code: XG-103
+    method: grid-image
+    chart: pre-mixed-basic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/11397536.jpg
+    sourceSha256: e8f67cd9ea02e263ed59f7c1ef8cc0c8902142d395ca287fc11bcc0f19ef0fa3
+    page: 0
+    confidence: high
+  Mecha Red II|Pre-Mixed Paint Basic|XG-102:
+    hex: '#E52829'
+    code: XG-102
+    method: grid-image
+    chart: pre-mixed-basic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/11397536.jpg
+    sourceSha256: e8f67cd9ea02e263ed59f7c1ef8cc0c8902142d395ca287fc11bcc0f19ef0fa3
+    page: 0
+    confidence: high
+  Mecha Red IV|Pre-Mixed Paint Basic|XG-104:
+    hex: '#6B2C32'
+    code: XG-104
+    method: grid-image
+    chart: pre-mixed-basic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/11397536.jpg
+    sourceSha256: e8f67cd9ea02e263ed59f7c1ef8cc0c8902142d395ca287fc11bcc0f19ef0fa3
+    page: 0
+    confidence: high
+  Mecha Red I|Pre-Mixed Paint Basic|XG-101:
+    hex: '#A02326'
+    code: XG-101
+    method: grid-image
+    chart: pre-mixed-basic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/11397536.jpg
+    sourceSha256: e8f67cd9ea02e263ed59f7c1ef8cc0c8902142d395ca287fc11bcc0f19ef0fa3
+    page: 0
+    confidence: high
   Mecha Red|Soft Tip Markers|MK-04:
     hex: '#EC0000'
     code: MK-04
@@ -145,6 +1535,42 @@ dspiae:
     chart: soft-tip-markers-basic
     source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822500.png
     sourceSha256: be7d092c04f2405807a30c24e38170542a7ed00b71b52dc51487629224171f1d
+    page: 0
+    confidence: high
+  Mecha Violet III|Pre-Mixed Paint Basic|XG-503:
+    hex: '#4F5494'
+    code: XG-503
+    method: grid-image
+    chart: pre-mixed-basic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/11397536.jpg
+    sourceSha256: e8f67cd9ea02e263ed59f7c1ef8cc0c8902142d395ca287fc11bcc0f19ef0fa3
+    page: 0
+    confidence: high
+  Mecha Violet II|Pre-Mixed Paint Basic|XG-502:
+    hex: '#5446A0'
+    code: XG-502
+    method: grid-image
+    chart: pre-mixed-basic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/11397536.jpg
+    sourceSha256: e8f67cd9ea02e263ed59f7c1ef8cc0c8902142d395ca287fc11bcc0f19ef0fa3
+    page: 0
+    confidence: high
+  Mecha Violet I|Pre-Mixed Paint Basic|XG-501:
+    hex: '#C094E4'
+    code: XG-501
+    method: grid-image
+    chart: pre-mixed-basic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/11397536.jpg
+    sourceSha256: e8f67cd9ea02e263ed59f7c1ef8cc0c8902142d395ca287fc11bcc0f19ef0fa3
+    page: 0
+    confidence: high
+  Mecha Yellow|Pre-Mixed Paint Basic|XG-201:
+    hex: '#F8E57D'
+    code: XG-201
+    method: grid-image
+    chart: pre-mixed-basic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/11397536.jpg
+    sourceSha256: e8f67cd9ea02e263ed59f7c1ef8cc0c8902142d395ca287fc11bcc0f19ef0fa3
     page: 0
     confidence: high
   Mecha Yellow|Soft Tip Markers|MK-07:
@@ -156,6 +1582,42 @@ dspiae:
     sourceSha256: be7d092c04f2405807a30c24e38170542a7ed00b71b52dc51487629224171f1d
     page: 0
     confidence: high
+  Mechanical Dark Grey|Pre-Mixed Paint Basic|XG-007:
+    hex: '#494D57'
+    code: XG-007
+    method: grid-image
+    chart: pre-mixed-basic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/11397536.jpg
+    sourceSha256: e8f67cd9ea02e263ed59f7c1ef8cc0c8902142d395ca287fc11bcc0f19ef0fa3
+    page: 0
+    confidence: high
+  Mechanical Grey|Pre-Mixed Paint Basic|XG-006:
+    hex: '#656F7A'
+    code: XG-006
+    method: grid-image
+    chart: pre-mixed-basic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/11397536.jpg
+    sourceSha256: e8f67cd9ea02e263ed59f7c1ef8cc0c8902142d395ca287fc11bcc0f19ef0fa3
+    page: 0
+    confidence: high
+  Mechanical Light Grey II|Pre-Mixed Paint Basic|XG-009:
+    hex: '#9FA3AC'
+    code: XG-009
+    method: grid-image
+    chart: pre-mixed-basic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/11397536.jpg
+    sourceSha256: e8f67cd9ea02e263ed59f7c1ef8cc0c8902142d395ca287fc11bcc0f19ef0fa3
+    page: 0
+    confidence: high
+  Mechanical Light Grey I|Pre-Mixed Paint Basic|XG-008:
+    hex: '#ABB0BE'
+    code: XG-008
+    method: grid-image
+    chart: pre-mixed-basic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/11397536.jpg
+    sourceSha256: e8f67cd9ea02e263ed59f7c1ef8cc0c8902142d395ca287fc11bcc0f19ef0fa3
+    page: 0
+    confidence: high
   Metallic Black|Soft Tip Markers|MKM-01:
     hex: '#181611'
     code: MKM-01
@@ -165,6 +1627,29 @@ dspiae:
     sourceSha256: be7d092c04f2405807a30c24e38170542a7ed00b71b52dc51487629224171f1d
     page: 0
     confidence: high
+  Metallic Blue|Pre-Mixed Paint Metallic|XSM-006:
+    hex: '#4F9BDE'
+    code: XSM-006
+    method: grid-image
+    chart: pre-mixed-metallic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/174638778.jpg
+    sourceSha256: 58dff926220237100e8eba5a1685e477303bbac79960920565c172c6d9980b30
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#275BA0'
+        - pos: 0.3
+          hex: '#4082C5'
+        - pos: 0.5
+          hex: '#4F9BDE'
+        - pos: 0.7
+          hex: '#71C2FA'
+        - pos: 0.9
+          hex: '#9DE5FD'
   Metallic Blue|Soft Tip Markers|MKM-04:
     hex: '#027AB1'
     code: MKM-04
@@ -174,6 +1659,75 @@ dspiae:
     sourceSha256: be7d092c04f2405807a30c24e38170542a7ed00b71b52dc51487629224171f1d
     page: 0
     confidence: high
+  Metallic Crimson|Pre-Mixed Paint Metallic|XSM-002:
+    hex: '#A44C57'
+    code: XSM-002
+    method: grid-image
+    chart: pre-mixed-metallic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/174638778.jpg
+    sourceSha256: 58dff926220237100e8eba5a1685e477303bbac79960920565c172c6d9980b30
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#571B1E'
+        - pos: 0.3
+          hex: '#8B3942'
+        - pos: 0.5
+          hex: '#A44C57'
+        - pos: 0.7
+          hex: '#D67184'
+        - pos: 0.9
+          hex: '#F591A6'
+  Metallic Deep Space Blue|Pre-Mixed Paint Metallic|XSM-007:
+    hex: '#6E84CA'
+    code: XSM-007
+    method: grid-image
+    chart: pre-mixed-metallic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/174638778.jpg
+    sourceSha256: 58dff926220237100e8eba5a1685e477303bbac79960920565c172c6d9980b30
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#303B75'
+        - pos: 0.3
+          hex: '#5A6DAF'
+        - pos: 0.5
+          hex: '#6E84CA'
+        - pos: 0.7
+          hex: '#92ADF3'
+        - pos: 0.9
+          hex: '#B5D1FD'
+  Metallic Emerald|Pre-Mixed Paint Metallic|XSM-003:
+    hex: '#8FBFA2'
+    code: XSM-003
+    method: grid-image
+    chart: pre-mixed-metallic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/174638778.jpg
+    sourceSha256: 58dff926220237100e8eba5a1685e477303bbac79960920565c172c6d9980b30
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#406D58'
+        - pos: 0.3
+          hex: '#74A487'
+        - pos: 0.5
+          hex: '#8FBFA2'
+        - pos: 0.7
+          hex: '#B6E4CA'
+        - pos: 0.9
+          hex: '#D0FBE1'
   Metallic Green|Soft Tip Markers|MKM-05:
     hex: '#00745A'
     code: MKM-05
@@ -183,6 +1737,52 @@ dspiae:
     sourceSha256: be7d092c04f2405807a30c24e38170542a7ed00b71b52dc51487629224171f1d
     page: 0
     confidence: high
+  Metallic Ocean Blue|Pre-Mixed Paint Metallic|XSM-005:
+    hex: '#4A7DAD'
+    code: XSM-005
+    method: grid-image
+    chart: pre-mixed-metallic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/174638778.jpg
+    sourceSha256: 58dff926220237100e8eba5a1685e477303bbac79960920565c172c6d9980b30
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#264975'
+        - pos: 0.3
+          hex: '#3D6895'
+        - pos: 0.5
+          hex: '#4A7DAD'
+        - pos: 0.7
+          hex: '#6AA7D6'
+        - pos: 0.9
+          hex: '#8DCBF5'
+  Metallic Purple|Pre-Mixed Paint Metallic|XSM-008:
+    hex: '#714FA5'
+    code: XSM-008
+    method: grid-image
+    chart: pre-mixed-metallic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/174638778.jpg
+    sourceSha256: 58dff926220237100e8eba5a1685e477303bbac79960920565c172c6d9980b30
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#3C2460'
+        - pos: 0.3
+          hex: '#5E3E89'
+        - pos: 0.5
+          hex: '#714FA5'
+        - pos: 0.7
+          hex: '#9B72D5'
+        - pos: 0.9
+          hex: '#C395F8'
   Metallic Purple|Soft Tip Markers|MKM-08:
     hex: '#6C3F92'
     code: MKM-08
@@ -192,6 +1792,47 @@ dspiae:
     sourceSha256: be7d092c04f2405807a30c24e38170542a7ed00b71b52dc51487629224171f1d
     page: 0
     confidence: high
+  Metallic Red|Acrylic Paint Basic|AG-18:
+    hex: '#952211'
+    code: AG-18
+    method: grid-image
+    chart: acrylic-basic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822382.png
+    sourceSha256: c43f1278e0631558ba5d639b253d57fc76834962a8199ab94d627e8711da126e
+    page: 0
+    confidence: medium
+  Metallic Red|Lacquer Basic|G-18:
+    hex: '#720F0A'
+    code: G-18
+    method: grid-image
+    chart: lacquer-basic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822496.png
+    sourceSha256: 22dd3f87b72a39f5afadc316505273cdaeb6bd619ba21d4fa3e81c7eb18e19b3
+    page: 0
+    confidence: medium
+  Metallic Red|Pre-Mixed Paint Metallic|XSM-001:
+    hex: '#D76578'
+    code: XSM-001
+    method: grid-image
+    chart: pre-mixed-metallic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/174638778.jpg
+    sourceSha256: 58dff926220237100e8eba5a1685e477303bbac79960920565c172c6d9980b30
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#85262D'
+        - pos: 0.3
+          hex: '#BE5160'
+        - pos: 0.5
+          hex: '#D76578'
+        - pos: 0.7
+          hex: '#F88EA8'
+        - pos: 0.9
+          hex: '#FDABC7'
   Metallic Red|Soft Tip Markers|MKM-03:
     hex: '#A31D19'
     code: MKM-03
@@ -210,6 +1851,47 @@ dspiae:
     sourceSha256: be7d092c04f2405807a30c24e38170542a7ed00b71b52dc51487629224171f1d
     page: 0
     confidence: medium
+  Metallic Teal|Pre-Mixed Paint Metallic|XSM-004:
+    hex: '#3AB4AD'
+    code: XSM-004
+    method: grid-image
+    chart: pre-mixed-metallic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/174638778.jpg
+    sourceSha256: 58dff926220237100e8eba5a1685e477303bbac79960920565c172c6d9980b30
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#166E75'
+        - pos: 0.3
+          hex: '#339793'
+        - pos: 0.5
+          hex: '#3AB4AD'
+        - pos: 0.7
+          hex: '#58DDD4'
+        - pos: 0.9
+          hex: '#8AF8EF'
+  Metallic Yellow|Acrylic Paint Basic|AG-19:
+    hex: '#DD8E10'
+    code: AG-19
+    method: grid-image
+    chart: acrylic-basic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822382.png
+    sourceSha256: c43f1278e0631558ba5d639b253d57fc76834962a8199ab94d627e8711da126e
+    page: 0
+    confidence: medium
+  Metallic Yellow|Lacquer Basic|G-19:
+    hex: '#E68100'
+    code: G-19
+    method: grid-image
+    chart: lacquer-basic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822496.png
+    sourceSha256: 22dd3f87b72a39f5afadc316505273cdaeb6bd619ba21d4fa3e81c7eb18e19b3
+    page: 0
+    confidence: medium
   Metallic Yellow|Soft Tip Markers|MKM-06:
     hex: '#BEA013'
     code: MKM-06
@@ -219,12 +1901,130 @@ dspiae:
     sourceSha256: be7d092c04f2405807a30c24e38170542a7ed00b71b52dc51487629224171f1d
     page: 0
     confidence: high
+  Meteoric Iron|Pre-Mixed Paint Metallic|XSM-205:
+    hex: '#5C5859'
+    code: XSM-205
+    method: grid-image
+    chart: pre-mixed-metallic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/174638778.jpg
+    sourceSha256: 58dff926220237100e8eba5a1685e477303bbac79960920565c172c6d9980b30
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#201F1F'
+        - pos: 0.3
+          hex: '#434040'
+        - pos: 0.5
+          hex: '#5C5859'
+        - pos: 0.7
+          hex: '#827C80'
+        - pos: 0.9
+          hex: '#B0A7AC'
   Midnight Blue|Soft Tip Markers|MK-16:
     hex: '#304454'
     code: MK-16
     method: stated
     chart: colour-list
     source: https://www.mghobby.com.my/product/dspiae-soft-tip-acrylic-marker-racing-miku-2026-ver
+    confidence: high
+  Orange Yellow III|Pre-Mixed Paint Basic|XG-204:
+    hex: '#FF8F2C'
+    code: XG-204
+    method: grid-image
+    chart: pre-mixed-basic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/11397536.jpg
+    sourceSha256: e8f67cd9ea02e263ed59f7c1ef8cc0c8902142d395ca287fc11bcc0f19ef0fa3
+    page: 0
+    confidence: high
+  Orange Yellow II|Pre-Mixed Paint Basic|XG-203:
+    hex: '#FFA01D'
+    code: XG-203
+    method: grid-image
+    chart: pre-mixed-basic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/11397536.jpg
+    sourceSha256: e8f67cd9ea02e263ed59f7c1ef8cc0c8902142d395ca287fc11bcc0f19ef0fa3
+    page: 0
+    confidence: high
+  Orange Yellow I|Pre-Mixed Paint Basic|XG-202:
+    hex: '#FFC646'
+    code: XG-202
+    method: grid-image
+    chart: pre-mixed-basic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/11397536.jpg
+    sourceSha256: e8f67cd9ea02e263ed59f7c1ef8cc0c8902142d395ca287fc11bcc0f19ef0fa3
+    page: 0
+    confidence: high
+  Orange|Acrylic Paint Basic|AG-07:
+    hex: '#FF6A0E'
+    code: AG-07
+    method: grid-image
+    chart: acrylic-basic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822382.png
+    sourceSha256: c43f1278e0631558ba5d639b253d57fc76834962a8199ab94d627e8711da126e
+    page: 0
+    confidence: medium
+  Orange|Lacquer Basic|G-7:
+    hex: '#F1340B'
+    code: G-7
+    method: grid-image
+    chart: lacquer-basic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822496.png
+    sourceSha256: 22dd3f87b72a39f5afadc316505273cdaeb6bd619ba21d4fa3e81c7eb18e19b3
+    page: 0
+    confidence: medium
+  Orange|Metallic Color Markers|MKA-02:
+    hex: '#D96D2F'
+    code: MKA-02
+    method: grid-image
+    chart: metallic-markers
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/8407323.jpg
+    sourceSha256: da09393fc1c0fc7543eb48e717c725bca02a4c7c76df8839a760d4d7eb7b76c5
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#9B3A0D'
+        - pos: 0.3
+          hex: '#BB511B'
+        - pos: 0.5
+          hex: '#D96D2F'
+        - pos: 0.7
+          hex: '#ED7F3F'
+        - pos: 0.9
+          hex: '#FBA568'
+  Peach Red|Acrylic Paint Basic|AG-23:
+    hex: '#A90844'
+    code: AG-23
+    method: grid-image
+    chart: acrylic-basic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822382.png
+    sourceSha256: c43f1278e0631558ba5d639b253d57fc76834962a8199ab94d627e8711da126e
+    page: 0
+    confidence: medium
+  Peach Red|Lacquer Basic|G-23:
+    hex: '#E9293D'
+    code: G-23
+    method: grid-image
+    chart: lacquer-basic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822496.png
+    sourceSha256: 22dd3f87b72a39f5afadc316505273cdaeb6bd619ba21d4fa3e81c7eb18e19b3
+    page: 0
+    confidence: medium
+  Pink|Pre-Mixed Surface Primer|XPS-05:
+    hex: '#F5B9C1'
+    code: XPS-05
+    method: grid-image
+    chart: pre-mixed-primer
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/177680318.jpg
+    sourceSha256: 6361176f24ffc8e2a2ae1a2b9d5e9228c1a890ae1fab07c5be38e6109ebd3d7a
+    page: 0
     confidence: high
   Pink|Soft Tip Markers|MK-10:
     hex: '#E7A6B7'
@@ -235,6 +2035,47 @@ dspiae:
     sourceSha256: be7d092c04f2405807a30c24e38170542a7ed00b71b52dc51487629224171f1d
     page: 0
     confidence: high
+  Purple|Acrylic Paint Basic|AG-08:
+    hex: '#372670'
+    code: AG-08
+    method: grid-image
+    chart: acrylic-basic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822382.png
+    sourceSha256: c43f1278e0631558ba5d639b253d57fc76834962a8199ab94d627e8711da126e
+    page: 0
+    confidence: medium
+  Purple|Lacquer Basic|G-8:
+    hex: '#2A126C'
+    code: G-8
+    method: grid-image
+    chart: lacquer-basic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822496.png
+    sourceSha256: 22dd3f87b72a39f5afadc316505273cdaeb6bd619ba21d4fa3e81c7eb18e19b3
+    page: 0
+    confidence: medium
+  Purple|Metallic Color Markers|MKA-08:
+    hex: '#7C57BB'
+    code: MKA-08
+    method: grid-image
+    chart: metallic-markers
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/8407323.jpg
+    sourceSha256: da09393fc1c0fc7543eb48e717c725bca02a4c7c76df8839a760d4d7eb7b76c5
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#402674'
+        - pos: 0.3
+          hex: '#593994'
+        - pos: 0.5
+          hex: '#7C57BB'
+        - pos: 0.7
+          hex: '#956ED3'
+        - pos: 0.9
+          hex: '#BA96EC'
   Purple|Soft Tip Markers|MK-09:
     hex: '#57448C'
     code: MK-09
@@ -258,6 +2099,253 @@ dspiae:
     chart: colour-list
     source: https://www.mghobby.com.my/product/dspiae-soft-tip-acrylic-marker-racing-miku-2026-ver
     confidence: high
+  Red|Acrylic Paint Basic|AG-03:
+    hex: '#F62D22'
+    code: AG-03
+    method: grid-image
+    chart: acrylic-basic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822382.png
+    sourceSha256: c43f1278e0631558ba5d639b253d57fc76834962a8199ab94d627e8711da126e
+    page: 0
+    confidence: medium
+  Red|Lacquer Basic|G-3:
+    hex: '#CD1410'
+    code: G-3
+    method: grid-image
+    chart: lacquer-basic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822496.png
+    sourceSha256: 22dd3f87b72a39f5afadc316505273cdaeb6bd619ba21d4fa3e81c7eb18e19b3
+    page: 0
+    confidence: medium
+  Red|Metallic Color Markers|MKA-01:
+    hex: '#CB3036'
+    code: MKA-01
+    method: grid-image
+    chart: metallic-markers
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/8407323.jpg
+    sourceSha256: da09393fc1c0fc7543eb48e717c725bca02a4c7c76df8839a760d4d7eb7b76c5
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#900D12'
+        - pos: 0.3
+          hex: '#AD1C21'
+        - pos: 0.5
+          hex: '#CB3036'
+        - pos: 0.7
+          hex: '#DF4046'
+        - pos: 0.9
+          hex: '#F2676D'
+  Rose Gold|Acrylic Paint Metallic|ASM-05:
+    hex: '#E2AEBE'
+    code: ASM-05
+    method: grid-image
+    chart: acrylic-metallic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/11144710.jpg
+    sourceSha256: dfffa8a38b2a79c67413a2ce3d99c81c59599a7ebab688f4533da4cd03ff8a38
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#B87982'
+        - pos: 0.3
+          hex: '#D299A6'
+        - pos: 0.5
+          hex: '#E2AEBE'
+        - pos: 0.7
+          hex: '#F0C5D9'
+        - pos: 0.9
+          hex: '#FCDEF3'
+  Rose Gold|Lacquer Metallic|SM-5:
+    hex: '#D1C7C7'
+    code: SM-5
+    method: grid-image
+    chart: lacquer-metallic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822529.png
+    sourceSha256: 7285035913642366680b9743c020c1b44a47a77c1954925bcd57b4663b514c24
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#817678'
+        - pos: 0.3
+          hex: '#BBB0B1'
+        - pos: 0.5
+          hex: '#D1C7C7'
+        - pos: 0.7
+          hex: '#DED4D3'
+        - pos: 0.9
+          hex: '#E8DDDC'
+  Sci-Fi White III|Pre-Mixed Paint Basic|XG-005:
+    hex: '#F1EDE0'
+    code: XG-005
+    method: grid-image
+    chart: pre-mixed-basic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/11397536.jpg
+    sourceSha256: e8f67cd9ea02e263ed59f7c1ef8cc0c8902142d395ca287fc11bcc0f19ef0fa3
+    page: 0
+    confidence: high
+  Sci-Fi White II|Pre-Mixed Paint Basic|XG-004:
+    hex: '#EEEBEA'
+    code: XG-004
+    method: grid-image
+    chart: pre-mixed-basic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/11397536.jpg
+    sourceSha256: e8f67cd9ea02e263ed59f7c1ef8cc0c8902142d395ca287fc11bcc0f19ef0fa3
+    page: 0
+    confidence: high
+  Sci-Fi White I|Pre-Mixed Paint Basic|XG-003:
+    hex: '#EEEEEE'
+    code: XG-003
+    method: grid-image
+    chart: pre-mixed-basic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/11397536.jpg
+    sourceSha256: e8f67cd9ea02e263ed59f7c1ef8cc0c8902142d395ca287fc11bcc0f19ef0fa3
+    page: 0
+    confidence: high
+  Shimmering Champagne Silver|Pre-Mixed Paint Metallic|XSM-201:
+    hex: '#CBC7C6'
+    code: XSM-201
+    method: grid-image
+    chart: pre-mixed-metallic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/174638778.jpg
+    sourceSha256: 58dff926220237100e8eba5a1685e477303bbac79960920565c172c6d9980b30
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#858383'
+        - pos: 0.3
+          hex: '#B2AEAC'
+        - pos: 0.5
+          hex: '#CBC7C6'
+        - pos: 0.7
+          hex: '#E6E2E6'
+        - pos: 0.9
+          hex: '#FBF6FA'
+  Shimmering Copper|Pre-Mixed Paint Metallic|XSM-104:
+    hex: '#CA9E7F'
+    code: XSM-104
+    method: grid-image
+    chart: pre-mixed-metallic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/174638778.jpg
+    sourceSha256: 58dff926220237100e8eba5a1685e477303bbac79960920565c172c6d9980b30
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#6E533A'
+        - pos: 0.3
+          hex: '#B08767'
+        - pos: 0.5
+          hex: '#CA9E7F'
+        - pos: 0.7
+          hex: '#ECC1A7'
+        - pos: 0.9
+          hex: '#FEDEC3'
+  Shimmering Gold|Pre-Mixed Paint Metallic|XSM-101:
+    hex: '#C8A051'
+    code: XSM-101
+    method: grid-image
+    chart: pre-mixed-metallic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/174638778.jpg
+    sourceSha256: 58dff926220237100e8eba5a1685e477303bbac79960920565c172c6d9980b30
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#7B6023'
+        - pos: 0.3
+          hex: '#AB8742'
+        - pos: 0.5
+          hex: '#C8A051'
+        - pos: 0.7
+          hex: '#EDC271'
+        - pos: 0.9
+          hex: '#FEDD8C'
+  Silver|Metallic Color Markers|MKA-11:
+    hex: '#CFCFCF'
+    code: MKA-11
+    method: grid-image
+    chart: metallic-markers
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/8407323.jpg
+    sourceSha256: da09393fc1c0fc7543eb48e717c725bca02a4c7c76df8839a760d4d7eb7b76c5
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#8D8D8D'
+        - pos: 0.3
+          hex: '#B2B2B2'
+        - pos: 0.5
+          hex: '#CFCFCF'
+        - pos: 0.7
+          hex: '#E0E0E0'
+        - pos: 0.9
+          hex: '#F4F4F4'
+  Silver|Pre-Mixed Paint Metallic|XSM-202:
+    hex: '#B7B5BF'
+    code: XSM-202
+    method: grid-image
+    chart: pre-mixed-metallic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/174638778.jpg
+    sourceSha256: 58dff926220237100e8eba5a1685e477303bbac79960920565c172c6d9980b30
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#615F68'
+        - pos: 0.3
+          hex: '#9F9EA7'
+        - pos: 0.5
+          hex: '#B7B5BF'
+        - pos: 0.7
+          hex: '#D9D6E3'
+        - pos: 0.9
+          hex: '#F4F1FA'
+  Sky Blue|Acrylic Paint Basic|AG-09:
+    hex: '#8FD1FC'
+    code: AG-09
+    method: grid-image
+    chart: acrylic-basic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822382.png
+    sourceSha256: c43f1278e0631558ba5d639b253d57fc76834962a8199ab94d627e8711da126e
+    page: 0
+    confidence: high
+  Sky Blue|Lacquer Basic|G-9:
+    hex: '#A6B8E4'
+    code: G-9
+    method: grid-image
+    chart: lacquer-basic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822496.png
+    sourceSha256: 22dd3f87b72a39f5afadc316505273cdaeb6bd619ba21d4fa3e81c7eb18e19b3
+    page: 0
+    confidence: medium
   Sky Blue|Soft Tip Markers|MK-11:
     hex: '#3175CA'
     code: MK-11
@@ -265,6 +2353,457 @@ dspiae:
     chart: soft-tip-markers-basic
     source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822500.png
     sourceSha256: be7d092c04f2405807a30c24e38170542a7ed00b71b52dc51487629224171f1d
+    page: 0
+    confidence: high
+  Stainless Steel|Acrylic Paint Metallic|ASM-01:
+    hex: '#CBCCCE'
+    code: ASM-01
+    method: grid-image
+    chart: acrylic-metallic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/11144710.jpg
+    sourceSha256: dfffa8a38b2a79c67413a2ce3d99c81c59599a7ebab688f4533da4cd03ff8a38
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#9F9FA0'
+        - pos: 0.3
+          hex: '#B7B8B9'
+        - pos: 0.5
+          hex: '#CBCCCE'
+        - pos: 0.7
+          hex: '#DFE1E3'
+        - pos: 0.9
+          hex: '#F3F5F7'
+  Stainless Steel|Lacquer Metallic|SM-1:
+    hex: '#B1B0B2'
+    code: SM-1
+    method: grid-image
+    chart: lacquer-metallic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822529.png
+    sourceSha256: 7285035913642366680b9743c020c1b44a47a77c1954925bcd57b4663b514c24
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#515153'
+        - pos: 0.3
+          hex: '#8F8F91'
+        - pos: 0.5
+          hex: '#B1B0B2'
+        - pos: 0.7
+          hex: '#C3C2C3'
+        - pos: 0.9
+          hex: '#D4D3D3'
+  Super Black|Lacquer Basic|SPM-2:
+    hex: '#111111'
+    code: SPM-2
+    method: grid-image
+    chart: lacquer-basic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822496.png
+    sourceSha256: 22dd3f87b72a39f5afadc316505273cdaeb6bd619ba21d4fa3e81c7eb18e19b3
+    page: 0
+    confidence: medium
+  Super Silver|Lacquer Metallic|SPM-1:
+    hex: '#817E79'
+    code: SPM-1
+    method: grid-image
+    chart: lacquer-metallic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822529.png
+    sourceSha256: 7285035913642366680b9743c020c1b44a47a77c1954925bcd57b4663b514c24
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#323334'
+        - pos: 0.3
+          hex: '#4F4E4E'
+        - pos: 0.5
+          hex: '#817E79'
+        - pos: 0.7
+          hex: '#B8B3AF'
+        - pos: 0.9
+          hex: '#CAC6C1'
+  Surface Primer Black|Acrylic Surface Primer|APS-01:
+    hex: '#131313'
+    code: APS-01
+    method: grid-image
+    chart: acrylic-primer
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822416.png
+    sourceSha256: e41331c836dd38157583ee6b7118b84c71caf366d274ec957c2aa9933dd594d4
+    page: 0
+    confidence: medium
+  Surface Primer Black|Lacquer Surface Primer|PS-01:
+    hex: '#1B1B1B'
+    code: PS-01
+    method: grid-image
+    chart: lacquer-primer
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822520.png
+    sourceSha256: f8f46305979d59ed496cf069cde1259e716c8b3e948f1a3f1726b99d5ff9dfd8
+    page: 0
+    confidence: medium
+  Surface Primer Grey|Acrylic Surface Primer|APS-03:
+    hex: '#B5B5B5'
+    code: APS-03
+    method: grid-image
+    chart: acrylic-primer
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822416.png
+    sourceSha256: e41331c836dd38157583ee6b7118b84c71caf366d274ec957c2aa9933dd594d4
+    page: 0
+    confidence: high
+  Surface Primer Grey|Lacquer Surface Primer|PS-03:
+    hex: '#999999'
+    code: PS-03
+    method: grid-image
+    chart: lacquer-primer
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822520.png
+    sourceSha256: f8f46305979d59ed496cf069cde1259e716c8b3e948f1a3f1726b99d5ff9dfd8
+    page: 0
+    confidence: medium
+  Surface Primer White|Acrylic Surface Primer|APS-02:
+    hex: '#F4F4F4'
+    code: APS-02
+    method: grid-image
+    chart: acrylic-primer
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822416.png
+    sourceSha256: e41331c836dd38157583ee6b7118b84c71caf366d274ec957c2aa9933dd594d4
+    page: 0
+    confidence: high
+  Surface Primer White|Lacquer Surface Primer|PS-02:
+    hex: '#F1F1F1'
+    code: PS-02
+    method: grid-image
+    chart: lacquer-primer
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822520.png
+    sourceSha256: f8f46305979d59ed496cf069cde1259e716c8b3e948f1a3f1726b99d5ff9dfd8
+    page: 0
+    confidence: high
+  Tangerine Red|Acrylic Paint Basic|AG-15:
+    hex: '#FB3A16'
+    code: AG-15
+    method: grid-image
+    chart: acrylic-basic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822382.png
+    sourceSha256: c43f1278e0631558ba5d639b253d57fc76834962a8199ab94d627e8711da126e
+    page: 0
+    confidence: medium
+  Tangerine Red|Lacquer Basic|G-15:
+    hex: '#E53A07'
+    code: G-15
+    method: grid-image
+    chart: lacquer-basic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822496.png
+    sourceSha256: 22dd3f87b72a39f5afadc316505273cdaeb6bd619ba21d4fa3e81c7eb18e19b3
+    page: 0
+    confidence: medium
+  Teal II|Pre-Mixed Paint Basic|XG-306:
+    hex: '#388F8E'
+    code: XG-306
+    method: grid-image
+    chart: pre-mixed-basic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/11397536.jpg
+    sourceSha256: e8f67cd9ea02e263ed59f7c1ef8cc0c8902142d395ca287fc11bcc0f19ef0fa3
+    page: 0
+    confidence: high
+  Teal I|Pre-Mixed Paint Basic|XG-305:
+    hex: '#68EFF3'
+    code: XG-305
+    method: grid-image
+    chart: pre-mixed-basic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/11397536.jpg
+    sourceSha256: e8f67cd9ea02e263ed59f7c1ef8cc0c8902142d395ca287fc11bcc0f19ef0fa3
+    page: 0
+    confidence: high
+  Titanium Gold|Acrylic Paint Metallic|ASM-04:
+    hex: '#DDCE8A'
+    code: ASM-04
+    method: grid-image
+    chart: acrylic-metallic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/11144710.jpg
+    sourceSha256: dfffa8a38b2a79c67413a2ce3d99c81c59599a7ebab688f4533da4cd03ff8a38
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#B8A966'
+        - pos: 0.3
+          hex: '#CFBE77'
+        - pos: 0.5
+          hex: '#DDCE8A'
+        - pos: 0.7
+          hex: '#ECE1A5'
+        - pos: 0.9
+          hex: '#FCF3BA'
+  Titanium Gold|Lacquer Metallic|SM-4:
+    hex: '#999577'
+    code: SM-4
+    method: grid-image
+    chart: lacquer-metallic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822529.png
+    sourceSha256: 7285035913642366680b9743c020c1b44a47a77c1954925bcd57b4663b514c24
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#43422C'
+        - pos: 0.3
+          hex: '#7B795F'
+        - pos: 0.5
+          hex: '#999577'
+        - pos: 0.7
+          hex: '#AFA988'
+        - pos: 0.9
+          hex: '#C1BA98'
+  Titanium Gold|Pre-Mixed Paint Metallic|XSM-105:
+    hex: '#B7B2A6'
+    code: XSM-105
+    method: grid-image
+    chart: pre-mixed-metallic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/174638778.jpg
+    sourceSha256: 58dff926220237100e8eba5a1685e477303bbac79960920565c172c6d9980b30
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#6D6B5B'
+        - pos: 0.3
+          hex: '#9C9888'
+        - pos: 0.5
+          hex: '#B7B2A6'
+        - pos: 0.7
+          hex: '#D9D4CD'
+        - pos: 0.9
+          hex: '#F4EDEA'
+  Titanium Gold|Super Metallic Markers|MKS-02:
+    hex: '#D4BB7E'
+    code: MKS-02
+    method: grid-image
+    chart: super-metallic-markers
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/8278656.jpg
+    sourceSha256: 4a08b30ef1dd6694a247f22c2c9d448915484b6d1edc5fe63d90943eda6c6d2d
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#9F864C'
+        - pos: 0.3
+          hex: '#BFA769'
+        - pos: 0.5
+          hex: '#D4BB7E'
+        - pos: 0.7
+          hex: '#F0D895'
+        - pos: 0.9
+          hex: '#FEFAC2'
+  True Green III|Pre-Mixed Paint Basic|XG-303:
+    hex: '#7B856D'
+    code: XG-303
+    method: grid-image
+    chart: pre-mixed-basic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/11397536.jpg
+    sourceSha256: e8f67cd9ea02e263ed59f7c1ef8cc0c8902142d395ca287fc11bcc0f19ef0fa3
+    page: 0
+    confidence: high
+  True Green II|Pre-Mixed Paint Basic|XG-302:
+    hex: '#99AD8A'
+    code: XG-302
+    method: grid-image
+    chart: pre-mixed-basic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/11397536.jpg
+    sourceSha256: e8f67cd9ea02e263ed59f7c1ef8cc0c8902142d395ca287fc11bcc0f19ef0fa3
+    page: 0
+    confidence: high
+  True Green IV|Pre-Mixed Paint Basic|XG-304:
+    hex: '#626F68'
+    code: XG-304
+    method: grid-image
+    chart: pre-mixed-basic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/11397536.jpg
+    sourceSha256: e8f67cd9ea02e263ed59f7c1ef8cc0c8902142d395ca287fc11bcc0f19ef0fa3
+    page: 0
+    confidence: high
+  True Green I|Pre-Mixed Paint Basic|XG-301:
+    hex: '#A9C098'
+    code: XG-301
+    method: grid-image
+    chart: pre-mixed-basic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/11397536.jpg
+    sourceSha256: e8f67cd9ea02e263ed59f7c1ef8cc0c8902142d395ca287fc11bcc0f19ef0fa3
+    page: 0
+    confidence: high
+  Turquoise Gold|Acrylic Paint Metallic|ASM-06:
+    hex: '#E4C644'
+    code: ASM-06
+    method: grid-image
+    chart: acrylic-metallic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/11144710.jpg
+    sourceSha256: dfffa8a38b2a79c67413a2ce3d99c81c59599a7ebab688f4533da4cd03ff8a38
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#BAA234'
+        - pos: 0.3
+          hex: '#D5B635'
+        - pos: 0.5
+          hex: '#E4C644'
+        - pos: 0.7
+          hex: '#F3D95F'
+        - pos: 0.9
+          hex: '#FEEC7A'
+  Turquoise Gold|Lacquer Metallic|SM-6:
+    hex: '#B3AFA9'
+    code: SM-6
+    method: grid-image
+    chart: lacquer-metallic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822529.png
+    sourceSha256: 7285035913642366680b9743c020c1b44a47a77c1954925bcd57b4663b514c24
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#504F4B'
+        - pos: 0.3
+          hex: '#94918C'
+        - pos: 0.5
+          hex: '#B3AFA9'
+        - pos: 0.7
+          hex: '#C5C0B9'
+        - pos: 0.9
+          hex: '#D1CBC2'
+  Ultra Black|Pre-Mixed Paint Basic|XG-002:
+    hex: '#292929'
+    code: XG-002
+    method: grid-image
+    chart: pre-mixed-basic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/11397536.jpg
+    sourceSha256: e8f67cd9ea02e263ed59f7c1ef8cc0c8902142d395ca287fc11bcc0f19ef0fa3
+    page: 0
+    confidence: high
+  Ultra White|Pre-Mixed Paint Basic|XG-001:
+    hex: '#F4F4F4'
+    code: XG-001
+    method: grid-image
+    chart: pre-mixed-basic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/11397536.jpg
+    sourceSha256: e8f67cd9ea02e263ed59f7c1ef8cc0c8902142d395ca287fc11bcc0f19ef0fa3
+    page: 0
+    confidence: high
+  Universe Blue II|Pre-Mixed Paint Basic|XG-405:
+    hex: '#2E5DB2'
+    code: XG-405
+    method: grid-image
+    chart: pre-mixed-basic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/11397536.jpg
+    sourceSha256: e8f67cd9ea02e263ed59f7c1ef8cc0c8902142d395ca287fc11bcc0f19ef0fa3
+    page: 0
+    confidence: high
+  Universe Blue I|Pre-Mixed Paint Basic|XG-404:
+    hex: '#538AEF'
+    code: XG-404
+    method: grid-image
+    chart: pre-mixed-basic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/11397536.jpg
+    sourceSha256: e8f67cd9ea02e263ed59f7c1ef8cc0c8902142d395ca287fc11bcc0f19ef0fa3
+    page: 0
+    confidence: high
+  White Aluminum|Acrylic Paint Metallic|ASM-10:
+    hex: '#D4D6D8'
+    code: ASM-10
+    method: grid-image
+    chart: acrylic-metallic
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/11144710.jpg
+    sourceSha256: dfffa8a38b2a79c67413a2ce3d99c81c59599a7ebab688f4533da4cd03ff8a38
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#B8B9BB'
+        - pos: 0.3
+          hex: '#CACBCE'
+        - pos: 0.5
+          hex: '#D4D6D8'
+        - pos: 0.7
+          hex: '#E1E3E5'
+        - pos: 0.9
+          hex: '#F0F2F6'
+  White Aluminum|Lacquer Metallic|SM-10:
+    hex: '#C8C7C9'
+    code: SM-10
+    method: grid-image
+    chart: lacquer-metallic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822529.png
+    sourceSha256: 7285035913642366680b9743c020c1b44a47a77c1954925bcd57b4663b514c24
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#76777A'
+        - pos: 0.3
+          hex: '#ABAAAD'
+        - pos: 0.5
+          hex: '#C8C7C9'
+        - pos: 0.7
+          hex: '#D8D7D8'
+        - pos: 0.9
+          hex: '#E1DFE0'
+  White|Acrylic Paint Basic|AG-01:
+    hex: '#F0F0F0'
+    code: AG-01
+    method: grid-image
+    chart: acrylic-basic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822382.png
+    sourceSha256: c43f1278e0631558ba5d639b253d57fc76834962a8199ab94d627e8711da126e
+    page: 0
+    confidence: high
+  White|Lacquer Basic|G-1:
+    hex: '#E6E6E6'
+    code: G-1
+    method: grid-image
+    chart: lacquer-basic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822496.png
+    sourceSha256: 22dd3f87b72a39f5afadc316505273cdaeb6bd619ba21d4fa3e81c7eb18e19b3
+    page: 0
+    confidence: high
+  White|Pre-Mixed Surface Primer|XPS-01:
+    hex: '#F1F1F1'
+    code: XPS-01
+    method: grid-image
+    chart: pre-mixed-primer
+    source: https://img.website.xin/contents/sitefiles3609/18045401/images/177680318.jpg
+    sourceSha256: 6361176f24ffc8e2a2ae1a2b9d5e9228c1a890ae1fab07c5be38e6109ebd3d7a
     page: 0
     confidence: high
   White|Soft Tip Markers|MK-02:
@@ -276,3 +2815,85 @@ dspiae:
     sourceSha256: be7d092c04f2405807a30c24e38170542a7ed00b71b52dc51487629224171f1d
     page: 0
     confidence: high
+  Yellow Green|Metallic Color Markers|MKA-04:
+    hex: '#99A42C'
+    code: MKA-04
+    method: grid-image
+    chart: metallic-markers
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/8407323.jpg
+    sourceSha256: da09393fc1c0fc7543eb48e717c725bca02a4c7c76df8839a760d4d7eb7b76c5
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#556416'
+        - pos: 0.3
+          hex: '#76841D'
+        - pos: 0.5
+          hex: '#99A42C'
+        - pos: 0.7
+          hex: '#AEB432'
+        - pos: 0.9
+          hex: '#C7CF4F'
+  Yellow|Acrylic Paint Basic|AG-04:
+    hex: '#FEE20B'
+    code: AG-04
+    method: grid-image
+    chart: acrylic-basic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822382.png
+    sourceSha256: c43f1278e0631558ba5d639b253d57fc76834962a8199ab94d627e8711da126e
+    page: 0
+    confidence: medium
+  Yellow|Lacquer Basic|G-4:
+    hex: '#F1C606'
+    code: G-4
+    method: grid-image
+    chart: lacquer-basic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822496.png
+    sourceSha256: 22dd3f87b72a39f5afadc316505273cdaeb6bd619ba21d4fa3e81c7eb18e19b3
+    page: 0
+    confidence: medium
+  Yellow|Metallic Color Markers|MKA-03:
+    hex: '#D89E30'
+    code: MKA-03
+    method: grid-image
+    chart: metallic-markers
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/8407323.jpg
+    sourceSha256: da09393fc1c0fc7543eb48e717c725bca02a4c7c76df8839a760d4d7eb7b76c5
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#9A640D'
+        - pos: 0.3
+          hex: '#BA801C'
+        - pos: 0.5
+          hex: '#D89E30'
+        - pos: 0.7
+          hex: '#ECB33F'
+        - pos: 0.9
+          hex: '#FCD265'
+  Zest Yellow|Acrylic Paint Basic|AG-10:
+    hex: '#F2E421'
+    code: AG-10
+    method: grid-image
+    chart: acrylic-basic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822382.png
+    sourceSha256: c43f1278e0631558ba5d639b253d57fc76834962a8199ab94d627e8711da126e
+    page: 0
+    confidence: high
+  Zest Yellow|Lacquer Basic|G-10:
+    hex: '#ECD025'
+    code: G-10
+    method: grid-image
+    chart: lacquer-basic
+    source: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822496.png
+    sourceSha256: 22dd3f87b72a39f5afadc316505273cdaeb6bd619ba21d4fa3e81c7eb18e19b3
+    page: 0
+    confidence: medium
