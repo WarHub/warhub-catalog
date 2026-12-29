@@ -4947,6 +4947,17 @@ giardini:
       grid: { cellWidth: 60, cellHeight: 30 }
       places: { MXE3804IR-B125-BRONME: { x: 1350, y: 650 }, MXE3804IR-B125-GOLDME: { x: 1170, y: 676 }, MXE3804IR-B125-GREEME: { x: 1003, y: 710 }, MXE3804IR-B125-BLUEME: { x: 905, y: 768 }, MXE3804IR-B125-VIOLME: { x: 740, y: 880 }, MXE3804IR-B125-SILVME: { x: 520, y: 1101 } }
       sample: { x0: 0, y0: 0, x1: 1, y1: 1 }
+    # The same with the paints that shift, across the rounded edge. The first colour of a name is on the side that faces the light.
+    # The last edge, pink and orange, is none of the four that are sold.
+    - id: iridescent-gloss
+      type: grid-image
+      url: https://cdn.shopify.com/s/files/1/0691/6866/0795/files/iridescentgloss.jpg
+      set: Iridescent Gloss
+      grid: { cellWidth: 24, cellHeight: 28 }
+      places: { MXE3804CS-B125-PURGRE: { x: 600, y: 1068 }, MXE3804CS-B125-GREVIO: { x: 790, y: 898 },
+        MXE3804CS-B125-GREBLU: { x: 1010, y: 803 }, MXE3804CS-B125-GREBRO: { x: 1147, y: 695 } }
+      gradientStops: 5
+      sample: { x0: 0, y0: 0, x1: 1, y1: 1 }
 fiebings:
   # Leather that was dyed with each colour, on the charts of the site's Color Guide. The places are those of the names below them. The
   # chart calls Low VOC Show Brown "Show Tan" and English Bridle "Engish Brown". The antique finishes and stains show the leather below.
