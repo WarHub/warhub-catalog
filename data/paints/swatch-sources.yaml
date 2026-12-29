@@ -1434,8 +1434,9 @@ andrea-color:
 mr-paint:
   # The maker's own card of each paint: a field of the colour, over a strip with its number and name. On 288
   # flat cards the community list has the card's colour (median distance 0, 2026-12-24). A metal's field runs
-  # from dark to a highlight and back, and its middle value is taken. A clear colour's fades to white from the
-  # corner where it is strongest.
+  # from dark to a highlight and back, and its middle value is taken. That light is one drawing on every card, so it is no
+  # sheen. The three chameleons run from one hue to the other. A clear colour's fades to white from the corner where it is
+  # strongest.
   rps: 1
   charts:
     - id: card-clear
@@ -1472,6 +1473,8 @@ mr-paint:
         Blue Ink: https://mrpaint.sk/image/catalog/F%20fada/web_swatch_MRP_F098.jpg
         Cyan Ink: https://mrpaint.sk/image/catalog/F%20fada/web_swatch_MRP_F099.jpg
         Green Ink: https://mrpaint.sk/image/catalog/F%20fada/web_swatch_MRP_F100.jpg
+    - { id: card-cars-hues, type: item-image, set: Cars, gradientStops: 5, rejectBackdrop: false, maxSpread: 255,
+        region: { x0: 0.1, y0: 0.12, x1: 0.9, y1: 0.68 } }
     - { id: card-cars, type: item-image, set: Cars, rejectBackdrop: false, maxSpread: 255,
         region: { x0: 0.1, y0: 0.12, x1: 0.9, y1: 0.68 } }
     - { id: card-primer, type: item-image, set: Fine Surface Primer, rejectBackdrop: false, maxSpread: 255,
