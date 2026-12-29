@@ -277,7 +277,8 @@ A size in the name does not make another paint: `Black 60 ml` without a colour t
 colour to one of them.
 
 Where the published colour is a mistake, write that colour as `wrongHex`. The paint then takes the one that its chart or its
-list has now, or none where nobody shows it.
+list has now, or none where nobody shows it. Its other sizes follow, but for those of which a source or an entry says a
+colour: where that is the same mistake, each needs its own `wrongHex`.
 
 ### A paint is missing
 

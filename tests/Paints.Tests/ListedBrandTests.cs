@@ -685,6 +685,7 @@ public class ListedBrandTests
     [InlineData("Red|Base: {hex: '#0000FF'}", "Red|A1|Base|#FF0000", "#0000FF", "#0000FF")]
     [InlineData("Red|Base: {wrongHex: '#FF0000'}", "Red|A1|Base|#FF0000", "", "")]
     [InlineData("Red 60 ml|Base: {wrongHex: '#FF0000'}", "Red|A1|Base|#00FF00", "#00FF00", "#00FF00")]
+    [InlineData("Red 60 ml|Base: {wrongHex: '#FF0000'}", "Red|A1|Base|#FF0000", "#FF0000", "")] // the list still says it of the other
     [InlineData("Red 60 ml|Base: {hex: '#0000FF'}", "Red|A1|Base|#00FF00", "#00FF00", "#0000FF")] // each has its own
     [InlineData("", "Red|A1|Base|#FF0000", "#FF0000", "#FF0000")]
     public void Two_sizes_of_one_colour_are_corrected_together(string decided, string listed, string small, string large)
@@ -702,6 +703,13 @@ public class ListedBrandTests
     {
         var made = new Small { Upstream = ["Red|A1|Base|#00FF00"], Published = [Was("acme/red", "Red", code: "A1", hex: "#FF0000"), Was("acme/large", "Red 60 ml", code: "A2", hex: "#EE0000")] };
         Assert.Equal("#EE0000", made["acme/large"].Details.Hex);
+        // So does one of three when the list shows the old colour on the second and a new one on the first.
+        made = new Small
+        {
+            Upstream = ["Red|A1|Base|#00FF00", "Red 200 ml|A3|Base|#FF0000"],
+            Published = [Was("acme/red", "Red", code: "A1", hex: "#FF0000"), Was("acme/large", "Red 60 ml", code: "A2", hex: "#FF0000"), Was("acme/largest", "Red 200 ml", code: "A3", hex: "#FF0000")],
+        };
+        Assert.Equal("#FF0000", made["acme/large"].Details.Hex);
     }
 
     [Fact]
