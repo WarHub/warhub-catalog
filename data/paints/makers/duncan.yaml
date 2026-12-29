@@ -1,0 +1,62 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+#
+# Underglazes and glazes are fired in a kiln, and their colour is that of the fired tile. The acrylics, stains and sealers are not fired.
+name: Duncan
+maker: mayco
+madeFor: craft
+ranges:
+  E-Z Stroke Translucent Underglazes: {type: Ceramic Glaze, volumeMl: 30, container: bottle}
+  Concepts Underglazes for Bisque: {type: Ceramic Glaze, volumeMl: 59, container: bottle}
+  Cover-Coat Opaque Underglazes: {type: Ceramic Glaze, volumeMl: 59, container: bottle}
+  French Dimensions: {type: Ceramic Glaze, volumeMl: 37, container: bottle}
+  Envision Glazes: {type: Ceramic Glaze, volumeMl: 118, container: jar}
+  Shimmer Glazes: {type: Ceramic Glaze, volumeMl: 118, container: jar}
+  Crystals Glazes: {type: Ceramic Glaze, volumeMl: 118, container: jar}
+  Crackles Glazes: {type: Ceramic Glaze, volumeMl: 118, container: jar}
+  Satin Glazes: {type: Ceramic Glaze, volumeMl: 118, container: jar, finish: Satin}
+  True Matte Glazes: {type: Ceramic Glaze, volumeMl: 118, container: jar, finish: Matte}
+  Metallic Glazes: {type: Ceramic Glaze, volumeMl: 118, container: jar, finish: Metallic}
+  Designer Glazes: {type: Ceramic Glaze, volumeMl: 118, container: jar}
+  Courtyard Art Glazes: {type: Ceramic Glaze, volumeMl: 118, container: jar, finish: Matte}
+  Artisan Glazes: {type: Ceramic Glaze, volumeMl: 118, container: jar}
+  Renaissance Glazes: {type: Ceramic Glaze, volumeMl: 473, container: jar}
+  True Matte 5 Glazes: {type: Ceramic Glaze, volumeMl: 118, container: jar, finish: Matte}
+  Clear Glazes: {type: Ceramic Glaze, role: varnish, container: jar}
+  Bisq-Stain Opaque Acrylics: {type: Standard, volumeMl: 59, container: bottle}
+  Sparklers Brush-On Glitter: {type: Standard, volumeMl: 59, container: bottle}
+  Ultra Metallics: {type: Metallic, volumeMl: 59, container: bottle, finish: Metallic}
+  Granite Stone: {type: Technical, role: texture, volumeMl: 118, container: jar}
+  Accessory Products: {type: Technical, volumeMl: 59, container: bottle}
+  Natural Touch Drybrushing Acrylics: {type: Dry, volumeMl: 59, container: bottle}
+  Oil-Based Translucent Stains: {type: Transparent, volumeMl: 59, container: bottle}
+  Art Glazes: {type: Ceramic Glaze}
+  Gloss Glazes: {type: Ceramic Glaze, finish: Gloss}
+  Gallery Opaque Glazes: {type: Ceramic Glaze}
+  Crystaltone Glazes: {type: Ceramic Glaze}
+  Red-Coat Opaque Underglazes: {type: Ceramic Glaze}
+  River Rock Glazes: {type: Ceramic Glaze}
+  Sandstars Textured Glazes: {type: Ceramic Glaze}
+  Simply Suedes Textured Glazes: {type: Ceramic Glaze}
+  Stonewashed Glazes: {type: Ceramic Glaze}
+  High Fire Art Glazes: {type: Ceramic Glaze}
+  Antique Blue: {type: Ceramic Glaze}
+  Overglazes: {type: Ceramic Glaze}
+  Liquid Pearls: {type: Standard, container: bottle}
+  Water-Based Antiquing Gels: {type: Wash}
+  Spray Sealers: {type: Spray, role: varnish, container: spray}
+names:
+- {range: Crackles Glazes, name: '^Clear', role: varnish}
+- {range: Overglazes, name: 'Gold$', finish: Metallic}
+- {range: Accessory Products, name: '^Prep-Coat$', type: Primer, role: primer}
+- {range: Accessory Products, name: ' Dust$', finish: Metallic}
+- {range: Spray Sealers, name: 'Gloss$', finish: Gloss}
+- {range: Spray Sealers, name: 'Matte$', finish: Matte}
+- {range: Accessory Products, name: '^Glitzy', type: Varnish, role: varnish}
+- {range: Accessory Products, name: '^(Dipping Glaze Thickener|Quik-Crackle)$', role: medium}
+- {range: Accessory Products, name: 'Gloss Sealer$', type: Varnish, role: varnish, finish: Gloss}
+- {range: Accessory Products, name: '^Matte Sealer$', type: Varnish, role: varnish, finish: Matte}
+- {range: Accessory Products, name: '^Satin Sealer$', type: Varnish, role: varnish, finish: Satin}
+- {range: Accessory Products, name: '^Thin', role: medium}
+- {range: Accessory Products, name: 'Snow$', role: texture}
+harvest:
+  isOnlySource: true
