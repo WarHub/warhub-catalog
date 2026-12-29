@@ -24,6 +24,8 @@ public sealed record SmallHarvest
     /// <summary>By source.</summary>
     public IReadOnlyDictionary<string, IReadOnlyList<Row>> Rows { get; init; } = new Dictionary<string, IReadOnlyList<Row>>(StringComparer.Ordinal);
     public IReadOnlyList<Held> Archive { get; init; } = [];
+    /// <summary>The sets of the archive that miniature-paints has too: all of them, unless a test says it.</summary>
+    public IReadOnlyList<string>? Upstream { get; init; }
     /// <summary>By <c>Name|Set</c>, what people decided about a paint.</summary>
     public IReadOnlyDictionary<string, PaintOverride> Decided { get; init; } = new Dictionary<string, PaintOverride>(StringComparer.Ordinal);
     public MakerList? List { get; init; }
@@ -70,7 +72,7 @@ public sealed record SmallHarvest
     {
         return new()
         {
-            Makers = Of(new PaintMaker { Name = brand, Maker = brand, Harvest = Harvest, BarcodeBlock = BarcodeBlock }),
+            Makers = Of(new PaintMaker { Name = brand, Maker = brand, Harvest = Harvest, BarcodeBlock = BarcodeBlock, Arcturus = brand }),
             Sources = Rows.Keys.ToDictionary(source => source, _ => Shop with { SkuIsListingId = SkuIsListingId, HidesSoldOut = HidesSoldOut }, StringComparer.Ordinal),
             Codes = new(Codes is null ? new Dictionary<string, Maker>(StringComparer.Ordinal) : Of(Codes)),
             Evidence = source => [.. Rows[source].Select(row => Seen(source, row))],
@@ -80,6 +82,8 @@ public sealed record SmallHarvest
             Stores = Of(new StoreFile { Stores = new Dictionary<string, StoreSnapshot>(StringComparer.Ordinal), Items = Stores }),
             StoreSources = Of(new BrandStores([.. Stores.Select(item => item.Store).Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal).Select(shop => new Store { Id = shop, Platform = StorePlatform.Pages, BaseUrl = "", Rps = 1 })])),
             MakerLists = List is null ? new Dictionary<string, MakerList>(StringComparer.Ordinal) : Of(List),
+            Arcturus = Of("|Name|Code|Set|\n|---|\n" + string.Concat(Archive.Where(paint => Upstream?.Contains(paint.Set, StringComparer.Ordinal) != false)
+                .Select(paint => $"|{paint.Name}|{paint.Code}|{paint.Set}|0|0|0|![#000000](picture) `#000000`|\n"))),
             Harvests = Of(Last),
         };
 

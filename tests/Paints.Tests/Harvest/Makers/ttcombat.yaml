@@ -1,6 +1,6 @@
 # The shop sells paints among everything else.
+upstream: []
 harvest:
-  isOnlySource: true
   ranges:
   - {set: Paints, codes: 'TTP\d{3}'}
   - {set: Spray Primers, codes: 'TTAP-\d{3}'}

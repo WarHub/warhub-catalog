@@ -13,7 +13,6 @@ ranges:
   Technical Paints: {type: Technical, volumeMl: 20, container: dropper}
   Weathering: {type: Shade, typeIsFixed: true, volumeMl: 20, container: dropper}
 harvest:
-  isOnlySource: true
   shop:
     source: mfr-bear-cavalry
     titles: '(?:(?<range>Acrylic paint|Technical paints|Mud texture paint)[^:]*: )?(?<name>.+)'

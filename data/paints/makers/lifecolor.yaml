@@ -29,7 +29,6 @@ names:
 # The filters, which say it of two only, and the grease effects without a number are no part of that shop.
 - {finish: Matte, code: '^(?!TSC).'}
 harvest:
-  isOnlySource: true
   shop: {source: mfr-lifecolor, titles: '(?:Lifecolor )?(?P<name>.+?)(?: (?:22|100)ml)?'}
   ranges: # a number that ends in -100 is the large bottle of a paint that is here already
   - {set: Basic Color, codes: 'LC(?!27|73|77)[0-9]{2}'}

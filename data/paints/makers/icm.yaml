@@ -13,7 +13,6 @@ names:
 - {type: Metallic, finish: Metallic, code: '^10(1[7-9]|2[0-7])$'} # the "11 metallics" of its chart
 - {type: Transparent, code: '^101[1-6]$'} # "6 clear colors"
 harvest:
-  isOnlySource: true
   barcodes: {begin: '4823044', article: '([12][0-9]{3})'}
   shop: {source: mfr-icm}
   ranges:

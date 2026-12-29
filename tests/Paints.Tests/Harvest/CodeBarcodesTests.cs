@@ -78,9 +78,9 @@ public class CodeBarcodesTests
     {
         var harvest = SmallHarvest.Read("acme", $$"""
             harvest:
-              onlySourceOf: [Tins]
               ranges: [{set: Tins}]
               barcodes: {article: '(A.*)', begin: 506084}
+            upstream: [Sprays]
             list: {source: acme-list, lists: [{title: List, url: 'https://list', read: 2026-12-01}], ranges: [{set: Tins, paints: {AA0360: {name: Black, number: '33'} } }] }
             archive: [{name: Black, set: Tins, code: '33', items: [AA0360]}, {name: Matt Black, set: Sprays, code: '33', items: [AD0033]}]
             stores: [{{Item("AD0033", "5060843100102")}}, {{Item("AA0360", "5060843100119")}}]
@@ -216,7 +216,8 @@ public class CodeBarcodesTests
     public void An_addition_gets_the_barcode_of_the_product_or_of_a_shop_unless_it_has_one()
     {
         var harvest = SmallHarvest.Read("andrea-color", """
-            harvest: {isOnlySource: true, ranges: [{set: Colors}], barcodes: {ofProducts: true, article: '(A.*)', begin: 506084}}
+            upstream: []
+            harvest: {ranges: [{set: Colors}], barcodes: {ofProducts: true, article: '(A.*)', begin: 506084}}
             rows: {mfr-andrea: [{name: Black, sku: A1}, {name: White, sku: A2, ean: '5060843100119'}, {name: Red, sku: A3}]}
             archive: [{name: White, set: Colors, code: A2}, {name: Red, set: Colors, code: A3}]
             stores: [{sku: A3, ean: '5060843100133', name: Red, url: '', store: one}]

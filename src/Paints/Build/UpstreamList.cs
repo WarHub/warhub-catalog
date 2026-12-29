@@ -9,6 +9,11 @@ namespace WarHub.Catalog.Paints;
 /// </summary>
 internal static partial class UpstreamList
 {
+    /// <summary>The paints of a brand in our names for their sets.</summary>
+    public static IEnumerable<Paint> Of(PaintMaker maker, IReadOnlyDictionary<string, string> lists) =>
+        Read(maker.Arcturus is { } name ? lists.GetValueOrDefault(name, "") : "", _ => { })
+            .Select(row => row with { Details = row.Details with { Set = maker.ArcturusSets.GetValueOrDefault(row.Details.Set, row.Details.Set) } });
+
     /// <param name="note">Is told of each row that cannot be read. Its paint counts as not listed.</param>
     public static IEnumerable<Paint> Read(string list, Action<string> note)
     {

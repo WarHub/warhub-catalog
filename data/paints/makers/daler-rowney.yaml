@@ -27,7 +27,6 @@ ranges:
 names:
 - {range: Acrylic Mediums and Primers, name: '\bGesso\b', role: primer, type: Primer}
 harvest:
-  isOnlySource: true
   barcodes: {begin: '50[78]|5011386', article: '(D[0-9]{9})'}
   shop: {source: mfr-daler-rowney, titles: '(?<range>FW (?:Pearlescent )?Acrylic Ink): (?<name>.+)'}
   ranges:

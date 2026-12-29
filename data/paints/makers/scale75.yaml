@@ -32,7 +32,6 @@ names:
 - {role: texture, range: Soil Works, name: '^Water and Puddles$'}
 - {role: pigment, range: Soil Works, name: '(dust|sand|mud|moss|earth)$|^dust\b'}
 harvest:
-  onlySourceOf: [Drop & Paint, Scalecolor Floww, Scalecolor Games, Soil Works Pigments]
   ranges:
   # Their shelf holds the washes, the pigments and scenery together.
   - {set: Soil Works Pigments, codes: 'SPG-[0-9]{2}'}

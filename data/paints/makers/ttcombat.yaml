@@ -14,7 +14,6 @@ ranges:
   Candy Coats: {type: Transparent, volumeMl: 17, container: dropper}
   Washes: {type: Wash, volumeMl: 17, container: dropper}
 harvest:
-  isOnlySource: true
   ranges:
   - {set: Washes, codes: 'TTP0(0\d|1[0-2])'}
   - {set: Metallics, codes: 'TTP1(5[7-9]|[67]\d|80)'}

@@ -17,6 +17,8 @@ public sealed record HarvestInputs
     /// <summary>The shops of a brand, in the order in which people trust them.</summary>
     public required IReadOnlyDictionary<string, BrandStores> StoreSources { get; init; }
     public required IReadOnlyDictionary<string, MakerList> MakerLists { get; init; }
+    /// <summary>The lists of miniature-paints, by their name there.</summary>
+    public required IReadOnlyDictionary<string, string> Arcturus { get; init; }
     /// <summary>The files of the last harvest.</summary>
     public required IReadOnlyDictionary<string, HarvestFile> Harvests { get; init; }
 
@@ -33,6 +35,7 @@ public sealed record HarvestInputs
         StoreSources = data.StoreSources,
         // What is read by hand of a brand with a roster goes into the roster.
         MakerLists = data.MakerLists.Where(list => !data.Rosters.ContainsKey(list.Key)).ToDictionary(StringComparer.Ordinal),
+        Arcturus = data.Arcturus,
         Harvests = data.Harvests,
     };
 }
