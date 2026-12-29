@@ -1,0 +1,44 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+#
+# The paints, pens, pastes and waxes of Viva Decor, a German maker of craft paint. Its catalogue and its shop are the source
+# (data/paints/lists/viva-decor.yaml).
+name: Viva Decor
+maker: viva-decor
+boxesOf: [viva-decor]
+madeFor: craft
+ranges:
+  Inka-Gold: {type: Wax, volumeMl: 62, container: jar, finish: Metallic}
+  Inka-Gold Premium: {type: Wax, container: tube, finish: Metallic}
+  Maya Gold: {type: Metallic, volumeMl: 45, container: jar}
+  Acrylic Paint: {type: Standard, volumeMl: 82, container: bottle}
+  Metallic Acrylic Paint: {type: Metallic, volumeMl: 250, container: bottle}
+  Chalk Paint: {type: Standard, volumeMl: 250, container: jar, finish: Matte}
+  Blob Paint: {type: Standard, volumeMl: 90, container: bottle, finish: Gloss}
+  Blob Paint Metallic: {type: Metallic, volumeMl: 90, container: bottle}
+  Blob Paint Glitter: {type: Technical, volumeMl: 90, container: bottle}
+  Pouring All in One: {type: Standard, volumeMl: 90, container: bottle}
+  ZEN Pen: {type: Standard, volumeMl: 28, container: bottle}
+  Pearl-Pen: {type: Standard, volumeMl: 28, container: bottle}
+  German Glitter: {type: Technical, volumeMl: 28, container: bottle}
+  3D Stamp- and Paperpaint: {type: Standard, volumeMl: 50, container: jar, hasMetallics: true}
+  Crackling-Color: {type: Technical, volumeMl: 250, container: jar}
+  Window Color: {type: Transparent, volumeMl: 80, container: bottle}
+  Window Color Outline Paint: {type: Technical, volumeMl: 80, container: bottle}
+  Satiné Matt-Glass: {type: Transparent, volumeMl: 82, container: bottle, finish: Matte}
+  Modeling-Cream: {type: Technical, role: texture, volumeMl: 250, container: jar}
+  Candle Wax Pen: {type: Wax, volumeMl: 28, container: bottle}
+  Fabric Dye: {type: Dye, volumeMl: 80, container: bottle, madeFor: fabric}
+  ABS Sock-Stop: {type: Fabric, volumeMl: 82, container: bottle, madeFor: fabric}
+  Rusty: {type: Technical, role: texture, volumeMl: 150, container: jar}
+  Rusty Patina: {type: Technical, volumeMl: 50}
+  Effect Pastes: {type: Technical, role: texture, container: jar}
+  Effect Paints and Mediums: {type: Technical}
+  Primers and Varnishes: {type: Varnish, role: varnish}
+names:
+- {range: Chalk Paint, name: '^silver moon$', finish: Matte} # no metallic paint
+- {range: Effect Paints and Mediums, name: 'medium|gel', role: medium}
+- {range: Effect Paints and Mediums, name: 'blackboard', finish: Matte}
+- {range: Primers and Varnishes, name: 'primer', role: primer, type: Primer}
+- {range: Primers and Varnishes, name: 'sealer|matt', finish: Matte}
+harvest:
+  isOnlySource: true

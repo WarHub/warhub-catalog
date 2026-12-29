@@ -1,0 +1,91 @@
+# FolkArt, the craft acrylics of Plaid Enterprises. Its shop and its safety data sheets are read by hand:
+# ../lists/folkart.yaml.
+name: FolkArt
+maker: plaid
+madeFor: craft
+# Plaid's bottles have the item number in their barcode, with noughts before it: read on eleven bottles of four of its brands,
+# of 3, 4 and 5 digits (905 is 028995009051).
+barcodeBlock: '0028995'
+ranges:
+  Acrylic Colors: {type: Standard, volumeMl: 59, container: bottle, finish: Matte}
+  Metallics: {type: Metallic, volumeMl: 59, container: bottle}
+  # They glow under black light.
+  Neon Blacklight Colors: {type: Standard, volumeMl: 59, container: bottle, finish: Matte}
+  # They shine in the dark.
+  Glow-in-the-Dark: {type: Technical, typeIsFixed: true, volumeMl: 59, container: bottle, finish: Matte}
+  Glossy: {type: Standard, volumeMl: 59, container: bottle, finish: Gloss}
+  Shiny: {type: Standard, volumeMl: 59, container: bottle, finish: Gloss}
+  Flat Ultra Matte: {type: Standard, volumeMl: 59, container: bottle, finish: Matte}
+  Multi-Surface Satin: {type: Standard, volumeMl: 59, container: bottle, finish: Satin}
+  Multi-Surface Metallic: {type: Metallic, volumeMl: 59, container: bottle}
+  Multi-Surface Pearl: {type: Metallic, volumeMl: 59, container: bottle}
+  Multi-Surface Glitter: {type: Technical, typeIsFixed: true, volumeMl: 59, container: bottle}
+  Multi-Surface Neon Glow: {type: Standard, volumeMl: 59, container: bottle, finish: Satin}
+  Outdoor Acrylic Colors: {type: Standard, volumeMl: 59, container: bottle, finish: Gloss}
+  # Acrylics for glass and china that are baked.
+  Enamels: {type: Standard, volumeMl: 59, container: bottle, finish: Gloss}
+  Paint for Plastic: {type: Standard, volumeMl: 59, container: bottle, finish: Satin}
+  Murano Glass Paint: {type: Transparent, volumeMl: 59, container: bottle, finish: Gloss}
+  Home Decor Chalk: {type: Standard, volumeMl: 59, finish: Matte}
+  One Décor: {type: Standard, volumeMl: 236}
+  One Décor Gloss: {type: Standard, volumeMl: 236, finish: Gloss}
+  Color Shift: {type: Colorshift, volumeMl: 59, container: bottle}
+  Color Shift Blacklight: {type: Colorshift, volumeMl: 59, container: bottle}
+  # Clear with a shine that changes with the angle; it wants black under it.
+  Dragonfly Glaze: {type: Colorshift, volumeMl: 59, container: bottle}
+  Brushed Metal: {type: Metallic, volumeMl: 59, container: bottle}
+  Radiant Metallic: {type: Metallic, container: bottle}
+  Sugar Metallic: {type: Metallic, volumeMl: 59, container: bottle}
+  Perle: {type: Metallic, volumeMl: 59, container: bottle}
+  Treasure Gold: {type: Metallic, volumeMl: 59, container: bottle}
+  # Glitter in a clear medium.
+  Extreme Glitter: {type: Technical, typeIsFixed: true, volumeMl: 59, container: bottle}
+  Glitter Glitz: {type: Technical, typeIsFixed: true, container: bottle}
+  Glitterific: {type: Technical, typeIsFixed: true, volumeMl: 59, container: bottle}
+  Glitterific Fine: {type: Technical, typeIsFixed: true, volumeMl: 59, container: bottle}
+  Glitterific POP: {type: Technical, typeIsFixed: true, volumeMl: 59, container: bottle}
+  Glitterific Pastels: {type: Technical, typeIsFixed: true, volumeMl: 59, container: bottle}
+  Invisible Glow: {type: Technical, typeIsFixed: true, volumeMl: 59, container: bottle, finish: Matte}
+  Super Glow: {type: Technical, typeIsFixed: true, volumeMl: 59, container: bottle}
+  Dots: {type: Standard, volumeMl: 59, container: bottle, finish: Satin}
+  Drizzle: {type: Standard, container: bottle, finish: Gloss}
+  Pouring Paint: {type: Standard, container: bottle}
+  Super Thick: {type: Standard, volumeMl: 59, container: bottle, finish: Matte}
+  Milk Paint: {type: Standard, finish: Matte}
+  Texture Paint: {type: Technical, role: texture}
+  Stains: {type: Dye, volumeMl: 59, container: bottle}
+  Terra Cotta: {type: Standard, volumeMl: 59, container: bottle, finish: Matte}
+  # Chips of dry paint, to be strewn into a sealer.
+  Terrazzo Flakes: {type: Technical, role: texture, container: jar}
+  Painted Finishes: {type: Technical, role: texture, container: jar}
+  Watercolor Gelz: {type: Standard, volumeMl: 59, container: bottle, finish: Matte}
+  Brush Lettering Paint: {type: Standard, volumeMl: 30, container: bottle}
+  Chalkboard Paint: {type: Standard, volumeMl: 59, container: bottle, finish: Matte}
+  # A thick paint for stencils.
+  Design Creme: {type: Standard, container: jar}
+  Mediums: {type: Technical, role: medium, container: bottle}
+  Finishes: {type: Varnish, role: varnish, container: bottle}
+  Home Decor Wax: {type: Wax, volumeMl: 59, container: jar}
+  Home Decor Wood Tint: {type: Dye, container: bottle}
+  Fabric Paint: {type: Fabric, volumeMl: 59, container: bottle, madeFor: fabric}
+names:
+- {type: Colorshift, range: Drizzle, name: 'Color Shift Flash$'}
+- {type: Technical, range: Drizzle, name: 'Glitter$|^Glow Mama$'}
+- {type: Technical, range: Enamels, name: '^Glitter '}
+- {type: Standard, range: Murano Glass Paint, name: '^Opaque '}
+# Antiquing mediums that are named for a colour have it.
+- {role: colour, type: Glaze, range: Mediums, name: '^Antiquing Medium - '}
+- {role: texture, type: Technical, range: Mediums, name: '^Texture Medium|Snow Paint$'}
+- {role: primer, range: Mediums, name: '^Gesso$|Primer$'}
+- {role: varnish, range: Mediums, name: 'Seal(er)?\b'}
+- {role: medium, type: Technical, name: '^(Clear|Flow) Medium$'}
+- {role: varnish, type: Wax, range: Home Decor Wax, name: '^Clear$'}
+- {type: Metallic, range: Enamels, name: '^(Pure Gold|Sterling Silver|Pearl White)$'}
+- {type: Metallic, range: Outdoor Acrylic Colors, name: '^Metallic '}
+- {type: Metallic, range: Home Decor Chalk, name: '^Metallic '}
+- {type: Metallic, range: Drizzle, name: 'Metallic$|^(Gold Rush|Heart Of Gold|Silver Bank)$'}
+- {type: Metallic, range: Pouring Paint, name: '^(Gold|Silver)$'}
+- {type: Metallic, range: Design Creme, name: '^(Copper|Gold|Silver)$'}
+- {type: Varnish, role: varnish, range: Milk Paint, name: '^Finishing Oil$'}
+- {type: Standard, range: Acrylic Colors, name: '^Blue Ink$'}
+harvest: {isOnlySource: true}

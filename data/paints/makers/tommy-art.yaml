@@ -1,0 +1,43 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+#
+# The chalk paints, craft and fabric colours, inks and pastes of Tommy Art. Its catalogue and its site are the source
+# (data/paints/lists/tommy-art.yaml).
+name: Tommy Art
+maker: tommy-art
+boxesOf: [tommy-art]
+madeFor: craft
+ranges:
+  Chalk Color: {type: Standard, volumeMl: 80, container: jar, finish: Matte}
+  Metal Color: {type: Metallic, volumeMl: 80, container: jar}
+  Chalk Spray: {type: Spray, volumeMl: 300, container: spray, finish: Matte}
+  Country Colors: {type: Standard, volumeMl: 65, container: bottle}
+  Stoffa Soft: {type: Fabric, volumeMl: 65, container: bottle, madeFor: fabric, hasMetallics: true}
+  Stoffa Fix: {type: Technical, role: medium, volumeMl: 250, container: spray, madeFor: fabric}
+  Sfumotti: {type: Technical, role: pigment, volumeMl: 20, container: jar, madeFor: fabric} # powder, shaded onto cloth when dry
+  Perla Cream: {type: Metallic, volumeMl: 80, container: jar}
+  Brilli Gel: {type: Technical, volumeMl: 80, container: jar}
+  Re Mida: {type: Technical, role: pigment, volumeMl: 30, container: jar}
+  Ink Extreme: {type: Dye, volumeMl: 50, container: spray}
+  Sparkly Ink: {type: Dye, volumeMl: 50, container: spray}
+  Pigmenti: {type: Technical, role: pigment, volumeMl: 80, container: jar, madeFor: art}
+  Specialty Products: {type: Technical, role: medium, container: jar}
+names:
+- {range: Re Mida, name: '^adhesive', role: medium}
+- {range: Re Mida, name: 'paste$', role: texture}
+- {range: Chalk Spray, name: '^primer$', role: primer, type: Primer}
+- {range: Chalk Spray, name: 'varnish', role: varnish, type: Varnish, finish: Satin}
+- {range: Stoffa Soft, name: 'varnish', role: varnish, type: Varnish}
+- {range: Stoffa Soft, name: '^chalkboard$', finish: Matte}
+- {range: Specialty Products, name: 'primer|gesso', role: primer, type: Primer}
+- {range: Specialty Products, name: 'varnish|^transparent chalkboard$', role: varnish, type: Varnish}
+- {range: Specialty Products, name: 'matt varnish', finish: Matte}
+- {range: Specialty Products, name: 'glossy varnish', finish: Gloss}
+- {range: Specialty Products, name: 'glazed strong', finish: Satin}
+- {range: Specialty Products, name: ' paste', role: texture}
+- {range: Specialty Products, name: '^3d powder$', role: texture}
+- {range: Specialty Products, name: '^neutral wax$', role: varnish, type: Wax, isClear: true}
+- {range: Specialty Products, name: '^(pearl|gold|white|sepia|antiquing|amber) wax$', role: colour, type: Wax}
+- {range: Specialty Products, name: '^(white|antiquing|grey|dove-grey) coating$', role: colour, type: Wash}
+- {range: Specialty Products, name: '^black chalkboard$', role: colour, type: Standard, finish: Matte}
+harvest:
+  isOnlySource: true

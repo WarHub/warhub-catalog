@@ -1,0 +1,512 @@
+# Tommy Art, Italian maker of chalk paint and of colours for craft, cloth and scrapbooks (Abralux Colori Beghè, since 1938).
+#
+# The catalogue of 2020 prints the number, the name in Italian and English and a flat swatch of every colour. The site has
+# the colours that came since, with their numbers and their names, some in Italian only. Where the two give one number to two
+# colours the page of the colour counts: Pumpkin is IK320 and Blue-Green Light is BG680. What the catalogue has and the site
+# does not is discontinued.
+#
+# The size is the smallest that is sold alone. No colour for metals, pearls, glitters and inks with glitter, whose swatches
+# are pictures, and for the white ones, whose swatch is the paper. The catalogue shows Smoke twice in the colour of Rock Grey
+# and once in its own, which is the one taken.
+#
+# Left out: watercolours, inks for pens, oil and binders, loose glitter, glue, ink pads, sets.
+#
+# Read by `warhub paints`.
+tommy-art:
+  source: tommy-art-site
+  lists:
+    - title: Tommy Art catalogue 2020
+      url: https://www.tommyart.it/cataloghi/
+      read: '2026-12-28'
+    - title: The product pages of tommyart.it
+      url: https://www.tommyart.it/product-category/home-decor/
+      read: '2026-12-28'
+  ranges:
+    - set: Chalk Color
+      url: https://www.tommyart.it/product-category/home-decor/chalk-color/
+      volumeMl: 80
+      container: jar
+      paints:
+        SH01L: {name: Wisteria, hex: '#A777B2', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Glicine.jpg'}
+        SH02L: {name: Petroleum, hex: '#719CBF', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Petrolio.jpg'}
+        SH03L: {name: Navy Blue, hex: '#1F598B', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Blu-Navy.jpg'}
+        SH04L: {name: Avocado, hex: '#AABC92', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Avocado.jpg'}
+        SH05L: {name: Jade Green, hex: '#B4CEBD', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Verde-giada.jpg'}
+        SH110: {name: White, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Bianco.jpg'}
+        SH115: {name: Milk, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Latte.jpg', volumeMl: 200}
+        SH120: {name: Cream, hex: '#EFE3D8', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Panna.jpg'}
+        SH125: {name: Antique White, hex: '#F6F5ED', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Bianco-Antico.jpg'}
+        SH130: {name: Sand, hex: '#C4AE92', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Sabbia.jpg'}
+        SH135: {name: Rope, hex: '#C6BCAC', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Corda.jpg'}
+        SH140: {name: Cashmere, hex: '#E8DBD1', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Cashmere.jpg'}
+        SH150: {name: Dove-Grey, hex: '#BCA594', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Tortora.jpg'}
+        SH160: {name: Mud, hex: '#7D6963', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Fango.jpg'}
+        SH170: {name: Wheat, hex: '#E1BD6D', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Grano.jpg'}
+        SH200: {name: Sunflower, hex: '#F9B133', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Girasole.jpg'}
+        SH240: {name: Mustard, hex: '#EBCA7A', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Senape.jpg'}
+        SH300: {name: Indian Orange, hex: '#F08100', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Arancio-India.jpg'}
+        SH340: {name: Apricot, hex: '#FCC75F', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Albicocca.jpg'}
+        SH410: {name: Candy Pink, hex: '#DAC4D6', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Rosa-confetto.jpg'}
+        SH420: {name: Antique Pink, hex: '#E1B5BA', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Rosa-Antico.jpg'}
+        SH430: {name: Coral Red, hex: '#EB5F71', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Corallo.jpg'}
+        SH450: {name: Ruby, hex: '#C0444A', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Rubino.jpg'}
+        SH490: {name: Fuchsia, hex: '#E5007D', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Fucisa-1.jpg'}
+        SH520: {name: Mauve, hex: '#AD9EAA', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Malva.jpg'}
+        SH540: {name: Plum, hex: '#572238', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Prugna.jpg'}
+        SH560: {name: Lavender, hex: '#AA84A2', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Lavanda.jpg'}
+        SH610: {name: Pale Blue, hex: '#DCEEF1', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Celeste.jpg'}
+        SH630: {name: English Blue, hex: '#183860', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Blu-Inglese.jpg'}
+        SH700: {name: Turquoise, hex: '#0093B1', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Turchese.jpg'}
+        SH705: {name: Tiffany, hex: '#A5D5CB', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Tiffany.jpg'}
+        SH710: {name: Lime, hex: '#B4C959', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Lime.jpg'}
+        SH720: {name: Vintage Green, hex: '#B5DCD2', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Verde-Vintage.jpg'}
+        SH740: {name: Pistachio, hex: '#BFB78C', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Pistacchio.jpg'}
+        SH770: {name: Sage Green, hex: '#5E8050', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Verde-Salvia.jpg'}
+        SH780: {name: Green Pine, hex: '#99A375', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Verde-Pino.jpg'}
+        SH790: {name: Clay, hex: '#A8A393', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Argilla.jpg'}
+        SH820: {name: Honey, hex: '#C48E4E', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Miele.jpg'}
+        SH860: {name: Walnut, hex: '#7F5536', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Noce.jpg'}
+        SH880: {name: Dark Walnut, hex: '#5B3F27', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Noce-scuro.jpg', volumeMl: 200}
+        SH910: {name: Old Linen, hex: '#DFDED2', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Vecchio-Lino.jpg'}
+        SH920: {name: Light Blue Grey, hex: '#4D7886', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Grigio-Azzurro.jpg'}
+        SH930: {name: Powder, hex: '#C7C7C7', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Polvere.jpg'}
+        SH940: {name: Paris Grey, hex: '#D8D6D7', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Grigio-Parigi.jpg'}
+        SH950: {name: Rock Grey, hex: '#938B8E', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Grigio-Pietra.jpg'}
+        SH960: {name: Smoke, hex: '#A7A0A2', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Fumo.jpg'}
+        SH965: {name: Dark Grey, hex: '#9D9C9C', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Grigio-scuro.jpg'}
+        SH970: {name: Brown Black, hex: '#3C3537', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Nero-Bruno.jpg'}
+    - set: Metal Color
+      url: https://www.tommyart.it/product-category/home-decor/colori-metallici/
+      volumeMl: 80
+      container: jar
+      paints:
+        MT010: {name: Pearl, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Perla.jpg'}
+        MT020: {name: Silver, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Argento_2.jpg'}
+        MT030: {name: Gold, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Oro.jpg'}
+        MT040: {name: Bronze, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Bronzo.jpg'}
+        MT050: {name: Copper, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Rame.jpg'}
+        MT060: {name: Champagne, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Champagne.jpg'}
+        MT070: {name: Aluminium, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Alluminio.jpg'}
+        MT080: {name: Mink, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Visone.jpg'}
+        MT090: {name: Blush Pink, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Cipria.jpg'}
+        MT100: {name: Rose Gold, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Oro-Rosa.jpg'}
+        MT110: {name: Mint, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Menta.jpg'}
+        MT120: {name: Anthracite, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Antracite.jpg'}
+    # In the catalogue of 2020; the site does not have them any more.
+    - set: Chalk Spray
+      url: https://www.tommyart.it/cataloghi/
+      status: discontinued
+      volumeMl: 300
+      container: spray
+      paints:
+        CHS110: {name: White}
+        CHS125: {name: Antique White, hex: '#F6F5ED'}
+        CHS135: {name: Rope, hex: '#C6BCAC'}
+        CHS140: {name: Cashmere, hex: '#E8DBD1'}
+        CHS150: {name: Dove-Grey, hex: '#BCA594'}
+        CHS160: {name: Mud, hex: '#7D6963'}
+        CHS910: {name: Old Linen, hex: '#DFDED2'}
+        CHS950: {name: Rock Grey, hex: '#938B8E'}
+        CHS960: {name: Smoke}
+        CHS970: {name: Brown Black, hex: '#3C3537'}
+    - set: Country Colors
+      url: https://www.tommyart.it/product-category/craft/country-colors/
+      volumeMl: 65
+      container: bottle
+      paints:
+        CC110: {name: White, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/CC-Bianco.jpg'}
+        CC120: {name: Butter, hex: '#F5F1DB', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/CC-Burro.jpg'}
+        CC130: {name: Vanilla, hex: '#DCCE93', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/CC-Vaniglia.jpg'}
+        CC140: {name: White Sand, hex: '#F7F7F7', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/CC-Sabbia-Bianca.jpg'}
+        CC150: {name: River Rock, hex: '#C2B9AA', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/CC-Sasso-di-fiume.jpg'}
+        CC160: {name: Toffee, hex: '#CB9960', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/CC-Toffee.jpg'}
+        CC170: {name: Mole, hex: '#95685C', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/CC-Talpa.jpg'}
+        CC180: {name: Mud, hex: '#7C756C', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/CC-Fango.jpg'}
+        CC210: {name: Giallo Primavera, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/segnaposto.jpg'}
+        CC220: {name: Sun Yellow, hex: '#FFE192', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/CC-Giallo-Sole.jpg'}
+        CC240: {name: Gold Yellow, hex: '#E1AC00', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/CC-Giallo-Oro.jpg'}
+        CC260: {name: Apricot, hex: '#F9B133', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/CC-Albicocca.jpg'}
+        CC320: {name: Pumpkin, hex: '#AD3527', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/CC-Zucca.jpg'}
+        CC340: {name: Rust, hex: '#871309', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/CC-Ruggine.jpg'}
+        CC360: {name: Salmon, hex: '#AF7F72', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/CC-Salmone.jpg'}
+        CC370: {name: Light Pink, hex: '#FADFED', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/CC-Rosa-Chiaro.jpg'}
+        CC375: {name: Rosa Polvere, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/segnaposto.jpg'}
+        CC380: {name: Antique Pink, hex: '#E1B0B1', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/CC-Rosa-Antico.jpg'}
+        CC390: {name: Flesh Pink, hex: '#C2A68E', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/CC-Rosa-Carne.jpg'}
+        CC420: {name: Country Red, hex: '#AE2B12', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/CC-Rosso-Country.jpg'}
+        CC440: {name: Brick, hex: '#550F02', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/CC-Mattone.jpg'}
+        CC510: {name: Orchid, hex: '#865296', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/CC-Orchidea.jpg'}
+        CC520: {name: Violet, hex: '#270A42', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/CC-Viola.jpg'}
+        CC540: {name: Cyclamen, hex: '#7D334D', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/CC-Ciclamino.jpg'}
+        CC550: {name: Grapes, hex: '#4D3062', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/CC-Uva.jpg'}
+        CC560: {name: Fig, hex: '#271200', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/CC-Fico.jpg'}
+        CC600: {name: Sky, hex: '#AFDEF9', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/CC-Cielo.jpg'}
+        CC605: {name: Azzurro, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/segnaposto.jpg'}
+        CC610: {name: Winter Sky, hex: '#6CC1ED', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/CC-Cielo-dInverno.jpg'}
+        CC620: {name: Sugar Paper, hex: '#3C809D', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/CC-Carta-da-Zucchero.jpg'}
+        CC630: {name: Night Blue, hex: '#00253B', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/CC-Blu-Notte.jpg'}
+        CC700: {name: Turquoise, hex: '#4ABDD1', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/CC-Turchese.jpg'}
+        CC705: {name: Menta, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/segnaposto.jpg'}
+        CC710: {name: Jade Green, hex: '#8EA963', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/CC-Verde-Giada.jpg'}
+        CC720: {name: Avocado, hex: '#2E3F00', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/CC-Avocado.jpg'}
+        CC730: {name: Olive Green, hex: '#B1B600', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/CC-Verde-Oliva.jpg'}
+        CC740: {name: Grassland, hex: '#88A641', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/CC-Prato.jpg'}
+        CC750: {name: Leaf, hex: '#556D46', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/CC-Foglia.jpg'}
+        CC760: {name: Bush, hex: '#002F14', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/CC-Sottobosco.jpg'}
+        CC770: {name: Verde Salvia, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/segnaposto.jpg'}
+        CC800: {name: Lino Naturale, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/segnaposto.jpg'}
+        CC810: {name: Straw, hex: '#C89A68', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/CC-Paglia.jpg'}
+        CC820: {name: Honey, hex: '#996332', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/CC-Miele.jpg'}
+        CC830: {name: Milk Chocolate, hex: '#844528', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/CC-Cioccolato-al-Latte.jpg'}
+        CC840: {name: Burnt Sienna Earth, hex: '#603000', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/CC-Terra-di-Siena-Bruciata.jpg'}
+        CC850: {name: Mahogany, hex: '#4D2A00', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/CC-Mogano.jpg'}
+        CC860: {name: Burnt Umber Earth, hex: '#3A1C05', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/CC-Terra-dOmbra-Bruciata.jpg'}
+        CC910: {name: Cloud Grey, hex: '#BDCED8', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/CC-Grigio-Nuvola.jpg'}
+        CC920: {name: Light Blue Grey, hex: '#739FB6', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/CC-Grigio-Azzurro.jpg'}
+        CC930: {name: Blue Grey, hex: '#446B7D', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/CC-Grigio-Blu.jpg'}
+        CC940: {name: Rock Grey, hex: '#575656', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/CC-Grigio-Pietra.jpg'}
+        CC950: {name: Payne’s Grey, hex: '#211C0C', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/CC-Grigio-di-Payne.jpg'}
+        CC960: {name: Brown Black, hex: '#2E1400', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/CC-Nero-Bruno.jpg'}
+        CC990: {name: Black, hex: '#000000', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/CC-Nero.jpg'}
+    - set: Stoffa Soft
+      url: https://www.tommyart.it/product-category/craft/stoffa-soft/colori-craft/
+      volumeMl: 65
+      container: bottle
+      paints:
+        FC010: {name: Pearl, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/SSPerla.jpg'}
+        FC020: {name: Silver, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/SSArgento.jpg'}
+        FC030: {name: Gold, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/SSOro.jpg'}
+        FC040: {name: Copper, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/SSRame.jpg'}
+        FC100: {name: White, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/SSBianco.jpg'}
+        FC110: {name: Light Cream, hex: '#EFE3D8', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/SSPanna.jpg'}
+        FC120: {name: Cream, hex: '#E1BD6D', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/SSCrema.jpg'}
+        FC130: {name: Mou, hex: '#CB9960', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/SSMou.jpg'}
+        FC200: {name: Yellow, hex: '#EFC459', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/SSGiallo.jpg'}
+        FC205: {name: Mimosa, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/segnaposto.jpg'}
+        FC210: {name: Peach, hex: '#E2C7B2', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/SSPesca.jpg'}
+        FC220: {name: Mandarin, hex: '#E58E58', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/SSMandarino.jpg'}
+        FC230: {name: Pumpkin, hex: '#C9745B', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/SSZucca.jpg'}
+        FC240: {name: Brick, hex: '#824A4A', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/SSMattone.jpg'}
+        FC300: {name: Salmon, hex: '#AF7F72', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/SSSalmone.jpg'}
+        FC400: {name: Red, hex: '#C0444A', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/SSRosso.jpg'}
+        FC405: {name: Strawberry Red, hex: '#E73363', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/SSRossoFragola.jpg'}
+        FC410: {name: Pink, hex: '#DAC4D6', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/SSRosa.jpg'}
+        FC415: {name: Orchidea, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/segnaposto.jpg'}
+        FC420: {name: Mauve, hex: '#AD9EAA', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/SSMalva.jpg'}
+        FC430: {name: Lavender, hex: '#AA84A2', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/SSLavanda.jpg'}
+        FC440: {name: Grapes, hex: '#805C78', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/SSUva.jpg'}
+        FC450: {name: Blackberry, hex: '#5C4049', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/SSMora.jpg'}
+        FC460: {name: Bordeaux, hex: '#71414B', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/SSBordeaux.jpg'}
+        FC600: {name: Sky, hex: '#DCEEF1', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/SSCielo.jpg'}
+        FC605: {name: Azzurro Baby, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/segnaposto.jpg'}
+        FC610: {name: Light Blue, hex: '#608CB5', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/SSAzzurro.jpg'}
+        FC620: {name: Blue, hex: '#183860', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/SSBlu.jpg'}
+        FC630: {name: Light Blue Grey, hex: '#77828E', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/SSGrigioAzzurro.jpg'}
+        FC690: {name: Turquoise, hex: '#8EBCA7', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/SSTurchese.jpg'}
+        FC700: {name: Lime, hex: '#B4C959', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/SSLime.jpg'}
+        FC710: {name: Pistachio, hex: '#BFB78C', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/SSPistacchio.jpg'}
+        FC720: {name: Leaf, hex: '#59754A', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/SSFoglia.jpg'}
+        FC730: {name: Forest, hex: '#455942', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/SSForesta.jpg'}
+        FC740: {name: Aquamarine, hex: '#C2D5A2', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/SSVerde-Acqua.jpg'}
+        FC745: {name: Verde Menta, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/segnaposto.jpg'}
+        FC750: {name: Antique Green, hex: '#848E70', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/SSVerdeAntico-1.jpg'}
+        FC760: {name: Eucalipto, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/segnaposto.jpg'}
+        FC800: {name: Cashmere, hex: '#E8DBD1', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/SSCashmere.jpg'}
+        FC805: {name: Corda, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/segnaposto.jpg'}
+        FC810: {name: Dove-Grey, hex: '#BCA594', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/SSTortora.jpg'}
+        FC820: {name: Mud, hex: '#7D6963', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/SSFango.jpg'}
+        FC830: {name: Reindeer, hex: '#B4975E', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/SSRenna.jpg'}
+        FC840: {name: Hazelnut, hex: '#CA8D3E', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/SSNocciola.jpg'}
+        FC850: {name: Chocolate, hex: '#784F45', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/SSCioccolato.jpg'}
+        FC860: {name: Coffee, hex: '#5F4F4C', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/SSCaffè.jpg'}
+        FC890: {name: Brown Black, hex: '#3C3537', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/SSNeroBruno.jpg'}
+        FC900: {name: Clay, hex: '#A8A393', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/SSArgilla.jpg'}
+        FC910: {name: Powder, hex: '#C7C7C7', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/SSPolvere.jpg'}
+        FC920: {name: Rock Grey, hex: '#938B8E', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/SSGrigioPietra.jpg'}
+        FC990: {name: Black, hex: '#353337', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/SSNero.jpg'}
+    - set: Sfumotti
+      url: https://www.tommyart.it/product-category/craft/stoffa-soft/sfumotti/
+      volumeMl: 20
+      container: jar
+      paints:
+        SF202: {name: Yellow, hex: '#E8C172', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/SFGiallo.jpg'}
+        SF304: {name: Orange, hex: '#D57758', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/SFArancio.jpg'}
+        SF404: {name: Terracotta, hex: '#7D6963', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/SFTerracotta.jpg'}
+        SF408: {name: Bordeaux, hex: '#91515C', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/SFBordeaux.jpg'}
+        SF606: {name: Blue, hex: '#30699C', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/SFBlu.jpg'}
+        SF708: {name: Green, hex: '#54705A', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/SFVerde.jpg'}
+        SF802: {name: Hazelnut, hex: '#B9846B', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/SFNocciola.jpg'}
+        SF806: {name: Brown, hex: '#664A47', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/SFMarrone.jpg'}
+        SF908: {name: Black, hex: '#000000', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/SFNero.jpg'}
+    - set: Perla Cream
+      url: https://www.tommyart.it/product-category/scrapbooking/perla-cream/
+      volumeMl: 80
+      container: jar
+      paints:
+        PC010: {name: Platinum, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2021/12/Platino-1-scaled.jpg'}
+        PC020: {name: Ivory, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2021/12/Avorio-1-scaled.jpg'}
+        PC030: {name: Yellow Gold, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2021/12/Oro-Giallo-1-scaled.jpg'}
+        PC040: {name: Rose Steel, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2021/12/Acciaio-Rosa-1-scaled.jpg'}
+        PC050: {name: Zinc, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2021/12/Zinco-1-scaled.jpg'}
+        PC060: {name: Ducat, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2021/12/Ducato-1-scaled.jpg'}
+        PC090: {name: Lead, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2021/12/Piombo-1-scaled.jpg'}
+        PC100: {name: Cotton Candy, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Zucchero-Filato.jpg'}
+        PC200: {name: Buttercream, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Crema-di-Burro.jpg'}
+        PC300: {name: Peach Pie, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Cuor-di-Pesca.jpg'}
+        PC340: {name: Pink Sugar, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Zucchero-Rosa.jpg'}
+        PC500: {name: Pansy Icecream, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Gelato-alla-Viola.jpg'}
+        PC600: {name: Anise Popsicle, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Ghiacciolo-allAnice.jpg'}
+        PC700: {name: Sweet Mint, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Dolce-Menta.jpg'}
+    - set: Brilli Gel
+      url: https://www.tommyart.it/product-category/scrapbooking/brilli-gel/
+      volumeMl: 80
+      container: jar
+      paints:
+        BG100: {name: Light, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Brilli-gel-Luce.jpg'}
+        BG120: {name: Silver, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Brilli-gel-Argento.jpg'}
+        BG140: {name: Fairy Dust, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Brilli-gel-Polvere-di-Fata.jpg'}
+        BG160: {name: Diamond Stone, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Brilli-gel-Diamante-di-Pietra.jpg'}
+        BG200: {name: Gold, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Brilli-gel-Oro.jpg'}
+        BG210: {name: Shiny Gold, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Brilli-gel-Oro-Lucente.jpg'}
+        BG220: {name: Bronze, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Brilli-gel-Bronzo.jpg'}
+        BG300: {name: Pumpkin Bewitched, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Brilli-gel-Zucca-Stregata.jpg'}
+        BG320: {name: Shade of Copper, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Brilli-gel-Rifelssi-Ramati.jpg'}
+        BG400: {name: Briar Rose, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Brilli-gel-Rosaspina.jpg'}
+        BG410: {name: Rose Quartz, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Brilli-gel-Quarzo-Rosa.jpg'}
+        BG420: {name: Magic Strawberry, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Brilli-gel-Magia-di-Fragola.jpg'}
+        BG440: {name: Queen of Hearts, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Brilli-gel-Regina-di-Cuori.jpg'}
+        BG500: {name: Lilac Light, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Brilli-gel-Luce-di-Lillà.jpg'}
+        BG540: {name: Fashion Witch, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Brilli-gel-Strega-Fashion.jpg'}
+        BG600: {name: Winter Sky, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Brilli-gel-Cielo-Dinverno.jpg'}
+        BG620: {name: Sea Breeze, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Brilli-gel-Brezza-Marina.jpg'}
+        BG640: {name: Charmed Cascade, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Brilli-gel-Cascata-Incantata.jpg'}
+        BG660: {name: Heart of the Ocean, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Brilli-gel-Cuore-dellOceano.jpg'}
+        BG680: {name: Blue-Green Light, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Brilli-gel-Verzullo.jpg'}
+        BG700: {name: Lapis Lazuli, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Brilli-gel-Lapislazzuli.jpg'}
+        BG720: {name: Dragon Breath, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Brilli-gel-Soffio-di-Drago.jpg'}
+        BG740: {name: Emerald City, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Brilli-gel-Città-di-Smeraldo.jpg'}
+        BG760: {name: Holly, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Brilli-gel-Agrifoglio.jpg'}
+        BG780: {name: Scarab, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Brilli-gel-Scarabeo.jpg'}
+        BG800: {name: Chocolate Nuggets, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Brilli-gel-Pepite-di-Cioccolato.jpg'}
+        BG820: {name: Wizard Land, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Brilli-gel-Terra-dei-Maghi.jpg'}
+        BG900: {name: Coal Crystals, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Brilli-gel-Cristalli-di-Carbone-.jpg'}
+    - set: Re Mida
+      url: https://www.tommyart.it/product-category/scrapbooking/re-mida/
+      volumeMl: 30
+      container: jar
+      paints:
+        RM010: {name: Pearl, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Re-Mida-Perla.jpg'}
+        RM020: {name: Silver, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Re-Mida-Argento.jpg'}
+        RM030: {name: Gold, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Re-MIda-Oro.jpg'}
+        RM040: {name: Antique Gold, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Re-Mida-oro-Antico.jpg'}
+        RM050: {name: Pink Gold, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Oro-Rosa-Re-mida.jpg'}
+        RM060: {name: Copper, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Re-Mida-Rame.jpg'}
+        RM100: {name: Adhesive Water, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Acqua-Adesiva.jpg', volumeMl: 65, container: bottle}
+        RM120: {name: Adhesive Black Water, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Acqua-Adesiva-Nera-1.jpg', volumeMl: 65, container: bottle}
+        RM140: {name: Adhesive Gel, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Gel-Adesivo.jpg', volumeMl: 65, container: bottle}
+        RM200: {name: Grainy Paste, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Pasta-Granulosa.jpg', volumeMl: 65, container: bottle}
+    - set: Ink Extreme
+      url: https://www.tommyart.it/product-category/scrapbooking/ink-extreme/ink-extreme-2/
+      volumeMl: 50
+      container: spray
+      paints:
+        IK200: {name: Yellow, hex: '#FDC400', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/07/Giallo-ink-extreme.jpg'}
+        IK220: {name: Light Yellow, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/05/Giallo-chiaro-ink-extreme-scaled.jpg'}
+        IK240: {name: Warm Yellow, hex: '#FFE192', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/07/Giallo-caldo-ink-extreme.jpg'}
+        IK300: {name: Orange, hex: '#EC6607', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/07/Arancio-ink-extreme.jpg'}
+        IK310: {name: Light Orange, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/07/Atancio-chiaro-ink-extreme-scaled.jpg'}
+        IK320: {name: Pumpkin, hex: '#F0855A', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/07/Zucca-ink-extreme.jpg'}
+        IK340: {name: Mandarin, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/07/Mandarino-ink-extreme-scaled.jpg'}
+        IK360: {name: Flesh Pink, hex: '#F4A487', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/07/Rosa-carne-ink-extreme.jpg'}
+        IK380: {name: Pink, hex: '#F4B4D2', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/07/Rosa-ink-extreme.jpg'}
+        IK400: {name: Coral Pink, hex: '#F0848F', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/07/Corallo-rosa-ink-extreme.jpg'}
+        IK410: {name: Rust, hex: '#D93B2E', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/07/Ruggine-ink-extreme.jpg'}
+        IK420: {name: Red, hex: '#E53212', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/07/Rosso-ink-extreme.jpg'}
+        IK430: {name: Strawberry, hex: '#E52F5F', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/07/Fragola-ink-extreme.jpg'}
+        IK440: {name: Salmon, hex: '#F39B9B', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/07/Salmone-ink-extreme.jpg'}
+        IK450: {name: Fuchsia, hex: '#E5007D', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/07/Fucsia-chiaro-ink-extreme.jpg'}
+        IK460: {name: Brick, hex: '#C0444A', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/07/Mattone-ink-extreme.jpg'}
+        IK470: {name: Burgundy, hex: '#9F4C5A', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/07/Borgogna-ink-extreme.jpg'}
+        IK480: {name: Bordeaux, hex: '#71414B', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/07/Bordeaux-ink-extreme.jpg'}
+        IK505: {name: Light Wisteria, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/07/Glicine-chiaro-ink-extreme-scaled.jpg'}
+        IK510: {name: Wisteria, hex: '#A61580', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/07/Glicine-ink-extreme.jpg'}
+        IK520: {name: Violet, hex: '#3E3973', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/07/Viola-ink-extreme.jpg'}
+        IK530: {name: Plum, hex: '#61458E', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/07/Prugna-ink-extreme.jpg'}
+        IK540: {name: Mauve, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/07/Malva-ink-extreme-scaled.jpg'}
+        IK550: {name: Periwinkle, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/07/Pervinca-ink-extreme-scaled.jpg'}
+        IK580: {name: Abyss, hex: '#41405B', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/07/Abisso-ink-extreme.jpg'}
+        IK620: {name: Light Blue, hex: '#00A7E7', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/07/Azzurro-ink-extreme.jpg'}
+        IK630: {name: Sky, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/07/Cielo-ink-extreme-scaled.jpg'}
+        IK640: {name: Blue, hex: '#183860', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/07/Blu-ink-extreme.jpg'}
+        IK660: {name: Petroleum, hex: '#307186', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/07/Petrolio-ink-extreme.jpg'}
+        IK680: {name: Night, hex: '#002F3A', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/07/Notte-ink-extreme.jpg'}
+        IK700: {name: Tiffany, hex: '#A5D5CB', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/07/Tiffany-ink-extreme.jpg'}
+        IK705: {name: Aquamarine, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/07/Acqua-marina-ink-extreme-scaled.jpg'}
+        IK710: {name: Turquoise, hex: '#009781', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/07/Turchese-ink-extreme.jpg'}
+        IK715: {name: Light Turquoise, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/07/turchese-chiaro-ink-extreme-scaled.jpg'}
+        IK720: {name: Emerald, hex: '#4FA287', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/07/Smeraldo-ink-extreme.jpg'}
+        IK730: {name: Aloe, hex: '#8AA368', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/07/Aloe-ink-extreme.jpg'}
+        IK735: {name: Pistachio, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/07/Pistacchio-ink-extreme-scaled.jpg'}
+        IK740: {name: Lime, hex: '#B4C959', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/07/Lime-ink-extreme.jpg'}
+        IK745: {name: Mint, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/07/Menta-1-scaled.jpg'}
+        IK750: {name: Grassland, hex: '#679B26', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/07/Prato-ink-extreme.jpg'}
+        IK755: {name: Woodland, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/07/Bosco-ink-extreme-scaled.jpg'}
+        IK760: {name: Green, hex: '#3FA435', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/07/Verde-ink-extreme.jpg'}
+        IK770: {name: Jungle, hex: '#21594A', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/07/Giungla-ink-extreme.jpg'}
+        IK780: {name: Olive Green, hex: '#AFAA00', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/07/Verde-Oliva-ink-extreme.jpg'}
+        IK790: {name: Forest, hex: '#3B4D10', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/07/Foresta-ink-extreme.jpg'}
+        IK810: {name: Honey, hex: '#F7BE08', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/07/Miele-ink-extreme.jpg'}
+        IK820: {name: Mustard, hex: '#EABA33', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/07/Senape-ink-extreme.jpg'}
+        IK830: {name: Clay, hex: '#C3B9A9', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/07/Argilla-ink-extreme.jpg'}
+        IK840: {name: Hazelnut, hex: '#BA8650', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/07/Nocciola-ink-extreme.jpg'}
+        IK860: {name: Coffee, hex: '#5C4239', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/07/Caffe-ink-extreme.jpg'}
+        IK870: {name: Mahogany, hex: '#8A5640', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/07/Mogano-ink-extreme.jpg'}
+        IK880: {name: Brown, hex: '#C46949', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/07/Marrone-ink-extreme.jpg'}
+        IK910: {name: Grey, hex: '#9D9C9C', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/07/Grigio-ink-extreme.jpg'}
+        IK930: {name: Light Blue Grey, hex: '#73A0B6', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/07/Grigio-azzurro-ink-extreme.jpg'}
+        IK960: {name: Anthracite, hex: '#5C7471', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/07/Antracite-ink-extreme.jpg'}
+        IK990: {name: Black, hex: '#000000', imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2024/07/Nero-ink-extreme.jpg'}
+    - set: Sparkly Ink
+      url: https://www.tommyart.it/product-category/scrapbooking/sparkly-ink/
+      volumeMl: 50
+      container: spray
+      paints:
+        SK100: {name: Rain Blossom, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Sparkly-Gocce-di-Rugiada.jpg'}
+        SK200: {name: Golden Reflection, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Sparkly-Riflessi-Dorati.jpg'}
+        SK240: {name: Warm Yellow, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Sparkly-Giallo-Caldo.jpg'}
+        SK300: {name: Orange, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Sparkly-Arancio.jpg'}
+        SK380: {name: Pink, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Sparkly-Rosa.jpg'}
+        SK400: {name: Coral, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Sparkly-Corallo.jpg'}
+        SK530: {name: Plum, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Sparkly-Prugna.jpg'}
+        SK620: {name: Light Blue, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Sparkly-Azzurro.jpg'}
+        SK700: {name: Tiffany, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Sparkly-Tiffany.jpg'}
+        SK740: {name: Lime, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Sparkly-Lime.jpg'}
+        SK840: {name: Hazelnut, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/Sparkly-Nocciola.jpg'}
+    - set: Pigmenti
+      url: https://www.tommyart.it/product-category/pigments/pigmenti/
+      volumeMl: 80
+      container: jar
+      paints:
+        '1032': {name: Rutile Titanium, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/titanio-rutilio.jpg'}
+        '2008': {name: Burnt Sienna Earth, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/terra-siena-bruciata.jpg'}
+        '2010': {name: Natural Sienna Earth, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/terra-siena-naturale.jpg'}
+        '2014': {name: Medium Cadmium Yellow, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/giallo-cadmio-medio.jpg'}
+        '2020': {name: Lemon Chrome Yellow, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/giallo-cromo-limone.jpg'}
+        '2050': {name: Gold Ochre Yellow, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/giallo-ocra-oro.jpg'}
+        '2056': {name: Italian Warm Ochre, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/ocra-calda-italia.jpg'}
+        '2072': {name: African Ochre Yellow, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/ocra-gialla-africana.jpg'}
+        '3010': {name: Ercolano Orange, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/arancio-ercolano.jpg'}
+        '3012': {name: Sunset Orange, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/arancio-tramonto.jpg'}
+        '4002': {name: English Red, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/rosso-inglese.jpg'}
+        '4004': {name: Pompei Red, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/rosso-pompei.jpg'}
+        '4030': {name: Medium Cadmium Red, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/rosso-cadmio-medio.jpg'}
+        '4034': {name: Magenta Red, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/rosso-magenta.jpg'}
+        '4057': {name: Caput Mortum (English Brown), imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/caput-mortum.jpg'}
+        '4066': {name: Light Permanent Red, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/rosso-permanente-chiaro.jpg'}
+        '4068': {name: Red Ochre, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/ocra-rossa.jpg'}
+        '4086': {name: Cardinal Red, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/rosso-cardinale.jpg'}
+        '4098': {name: African Red Ochre, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/ocra-rossa-africana.jpg'}
+        '5006': {name: Manganese Violet, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/violetto-manganese.jpg'}
+        '5010': {name: Violet 2R, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/violetto-2R.jpg'}
+        '6008': {name: Pure Cobalt Blue, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/blu-cobalto-puro.jpg'}
+        '6009': {name: Cobalt Turquoise, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/turchese-di-cobalto.jpg'}
+        '6012': {name: Pure Prussian Blue, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/blu-di-prussia-puro.jpg'}
+        '6018': {name: Pure Ultramarine Blue M, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/blu-oltremare-puro-M.jpg'}
+        '6022': {name: Pigment Blue C (Indigo), imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/blu-pigmento-C.jpg'}
+        '6038': {name: Phthalo Blue, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/blu-ftalo.jpg'}
+        '6042': {name: Ercolano Blue, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/blu-ercolano.jpg'}
+        '7008': {name: Natural Dark Green Earth, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/terra-verde-naturale-scura.jpg'}
+        '7010': {name: Fresco Green Earth, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/terra-verde-per-affresco.jpg'}
+        '7012': {name: Pure Green Chrome Oxide, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/ossido-cromo-verde-puro.jpg'}
+        '7030': {name: Paolo Veronese Green, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/verde-paolo-veronese.jpg'}
+        '7038': {name: Emerald Green, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/verde-smeraldo.jpg'}
+        '7048': {name: Sap Green, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/verde-vescica.jpg'}
+        '8002': {name: Kassel Dark Brown, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/bruno-scuro-Kassel.jpg'}
+        '8004': {name: Burnt Umber Earth, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/terra-ombra-bruciata.jpg'}
+        '8008': {name: Natural Umber Earth, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/terra-ombra-naturale.jpg'}
+        '8010': {name: Natural Greenish Umber Earth, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/terra-ombra-naturale-verdastra.jpg'}
+        '8016': {name: Van Dyck Brown Oxide, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/ossido-bruno-van-dyck.jpg'}
+        '8028': {name: Umbria’s Earth (Brunum), imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/terra-umbria.jpg'}
+        '8034': {name: Cyprus Natural Umber Earth, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/terra-ombra-naturale-cipro.jpg'}
+        '9004': {name: Extra Vite Black, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/nero-vite-extra.jpg'}
+        '9010': {name: Silver Graphite, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/grafite-argentea.jpg'}
+        '9012': {name: Plumbago Graphite, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/grafite-piombaggine.jpg'}
+        '9020': {name: Carbon Black, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/nero-carbonio.jpg'}
+        '9022': {name: Bone’s Black, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/nero-dossa.jpg'}
+        '9024': {name: Mars Black, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/nero-marte.jpg'}
+        F002: {name: Neon Yellow, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/giallo-neon.jpg'}
+        F006: {name: Bright Orange, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/arancio-brillante.jpg'}
+        F008: {name: Neon Orange, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/arancio-neon.jpg'}
+        F010: {name: Bright Pink, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/rosa-brillante.jpg'}
+        F014: {name: Neon Red, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/rosso-neon.jpg'}
+        F016: {name: Sky Blue, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/azzuro-cielo-1.jpg'}
+        F018: {name: Neon Green, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/verde-neon.jpg'}
+        F019: {name: Bright Magenta, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/magenta-brillante.jpg'}
+        PR100: {name: Primary White, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/bianco-primario.jpg'}
+        PR200: {name: Primary Yellow, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/giallo-primario.jpg'}
+        PR400: {name: Primary Red Magenta, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/rosso-primario-magenta.jpg'}
+        PR600: {name: Primary Blue Cyan, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/blu-primario-ciano.jpg'}
+        PR900: {name: Primary Black, imageUrl: 'https://www.tommyart.it/2020/wp-content/uploads/2020/01/nero-primario.jpg'}
+    - set: Specialty Products
+      url: https://www.tommyart.it/product-category/home-decor/
+      container: jar
+      paints:
+        AS050: {name: Primer, volumeMl: 200}
+        AS060: {name: Dimensional Gesso, volumeMl: 100}
+        AS065: {name: Black Gesso, volumeMl: 100}
+        AS075: {name: Neutral Gesso, volumeMl: 100}
+        AS010: {name: Neutral Wax, volumeMl: 80}
+        AS012: {name: Pearl Wax, volumeMl: 200}
+        AS014: {name: Gold Wax, volumeMl: 200}
+        AS020: {name: White Wax, volumeMl: 80}
+        AS025: {name: Sepia Wax, volumeMl: 200}
+        AS030: {name: Antiquing Wax, volumeMl: 80}
+        AS035: {name: Amber Wax, volumeMl: 80}
+        AS040: {name: White Coating, volumeMl: 200}
+        AS042: {name: Neutral Coating, volumeMl: 80}
+        AS044: {name: Antiquing Coating, volumeMl: 200}
+        AS046: {name: Grey Coating, volumeMl: 200}
+        AS048: {name: Dove-Grey Coating, volumeMl: 200}
+        AS055: {name: Timbrillo, volumeMl: 200}
+        AS070: {name: Transparent Chalkboard, volumeMl: 80}
+        AS072: {name: Black Chalkboard, volumeMl: 200}
+        AS080: {name: Matt Varnish, volumeMl: 200}
+        AS090: {name: Glossy Varnish, volumeMl: 200}
+        AS095: {name: Glazed Strong Varnish, volumeMl: 200}
+        PT015: {name: Sand Paste, volumeMl: 200}
+        PT025: {name: Rock Paste, volumeMl: 200}
+        PT035: {name: Vulcano Paste, volumeMl: 200}
+        PT045: {name: Terracotta Paste, volumeMl: 200}
+        PT055: {name: Green Copper Paste, volumeMl: 200}
+        PT065: {name: Ochre Paste, volumeMl: 200}
+        RU055: {name: Rusty Paste 1, volumeMl: 80}
+        RU075: {name: Rusty Paste 2, volumeMl: 80}
+        GT200: {name: Transfer Gel, volumeMl: 200}
+        GE410: {name: Matt Gel, volumeMl: 100}
+        GE430: {name: Glossy Gel, volumeMl: 100}
+        PS020: {name: Stencil Light Paste, volumeMl: 100}
+        PW300: {name: '3D Powder', volumeMl: 100}
+        CQ100: {name: Sparkly Water, volumeMl: 100}
+        PN100: {name: Snow Paste, volumeMl: 80}
+    - set: Stoffa Soft
+      url: https://www.tommyart.it/product-category/craft/stoffa-soft/
+      volumeMl: 65
+      container: bottle
+      paints:
+        FV300: {name: Chalkboard}
+        FV500: {name: Fixing Varnish}
+        FV600: {name: Glittering Varnish}
+    - set: Stoffa Fix
+      url: https://www.tommyart.it/product-category/craft/stoffa-fix/
+      volumeMl: 250
+      container: spray
+      paints:
+        FX100: {name: Fixative Spray for Fabric}
+    - set: Chalk Spray
+      url: https://www.tommyart.it/cataloghi/
+      status: discontinued
+      volumeMl: 300
+      container: spray
+      paints:
+        CAS050: {name: Primer}
+        CAS095: {name: Glazed Strong Varnish}

@@ -1,0 +1,22 @@
+# Gallery Glass, the paint of Plaid Enterprises for windows that look like stained glass. Its shop and its safety data sheets are
+# read by hand: ../lists/gallery-glass.yaml.
+name: Gallery Glass
+maker: plaid
+madeFor: craft
+# As in folkart.yaml, and read on a bottle of this brand too.
+barcodeBlock: '0028995'
+ranges:
+  Stained Glass Effect Paint: {type: Transparent, volumeMl: 59, container: bottle, finish: Gloss}
+  Metallic Stained Glass Effect Paint: {type: Metallic, volumeMl: 59, container: bottle}
+  # Glitter in a clear medium.
+  Shimmer Stained Glass Effect Paint: {type: Technical, typeIsFixed: true, volumeMl: 59, container: bottle}
+  Confetti Stained Glass Effect Paint: {type: Technical, typeIsFixed: true, volumeMl: 59, container: bottle}
+  # The colour changes with the angle.
+  Iridescent Stained Glass Effect Paint: {type: Colorshift, volumeMl: 59, container: bottle}
+  # The thick lines between the panes.
+  Liquid Leading: {type: Technical, typeIsFixed: true, volumeMl: 59, container: bottle}
+  Mediums: {type: Technical, role: medium, container: bottle}
+names:
+- {type: Technical, range: Stained Glass Effect Paint, name: '^Glitter |^Glow In The Dark$'}
+- {role: texture, type: Technical, range: Mediums, name: 'Crackle Medium$'}
+harvest: {isOnlySource: true}

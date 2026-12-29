@@ -1,0 +1,27 @@
+# The craft paints of Martha Stewart, that Plaid Enterprises makes. Its shop and its safety data sheets are read by hand:
+# ../lists/martha-stewart.yaml.
+name: Martha Stewart
+maker: plaid
+madeFor: craft
+# Plaid's bottles have the item number in their barcode, as in folkart.yaml.
+barcodeBlock: '0028995'
+ranges:
+  Multi-Surface Satin: {type: Standard, volumeMl: 236, container: bottle, finish: Satin}
+  Multi-Surface Pearl: {type: Metallic, container: bottle}
+  Multi-Surface Metallic: {type: Metallic, container: bottle}
+  # Glitter in a clear medium.
+  Multi-Surface Glitter: {type: Technical, typeIsFixed: true, container: bottle}
+  Multi-Surface Gloss: {type: Standard, volumeMl: 59, container: bottle, finish: Gloss}
+  Pearl Opaque Glass Paint: {type: Metallic, volumeMl: 59, container: bottle}
+  Metallic Opaque Glass Paint: {type: Metallic, volumeMl: 59, container: bottle}
+  Liquid Gilding: {type: Metallic, container: bottle}
+  Chalkboard Paint: {type: Standard, finish: Matte}
+  Wood Stain: {type: Dye}
+  Vintage Decor Wax: {type: Wax, volumeMl: 236}
+  # A liquid gilding.
+  Specialty Metallics: {type: Metallic}
+  # A chalky paint for furniture.
+  Vintage Decor: {type: Standard, volumeMl: 236, finish: Matte}
+names:
+- {role: varnish, range: Vintage Decor Wax, name: '^Clear$'}
+harvest: {isOnlySource: true}

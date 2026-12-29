@@ -8,6 +8,14 @@ internal static class ChartColours
 {
     private const string Stated = "stated";
 
+    /// <summary>The file in the repository that is read in place of the chart's address.</summary>
+    public static string? CopyOf(Chart chart) => chart switch
+    {
+        PdfChart pdf => pdf.Copy,
+        GridImage grid => grid.Copy,
+        _ => null,
+    };
+
     public static async Task Read(BrandReading brand, Chart chart, CancellationToken stop)
     {
         var (url, set, method) = chart switch
@@ -22,7 +30,7 @@ internal static class ChartColours
         // Some charts print the maker's item number, where the code is the number on the label.
         Paint? Shown(string label) => printsNames ? Named(label) : brand.Paints.WithCode(label).FirstOrDefault() ?? brand.Paints.WithSku(label).FirstOrDefault();
 
-        var file = chart is PdfChart { Copy: { } copy } ? brand.Data.ChartCopy(copy) : await brand.Downloads.Chart(url, stop);
+        var file = CopyOf(chart) is { } copy ? brand.Data.ChartCopy(copy) : await brand.Downloads.Chart(url, stop);
         var readings = chart switch
         {
             PdfChart pdf => PdfChartReader.Read(file, pdf, label => Named(label)?.Name),

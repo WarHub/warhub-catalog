@@ -1,0 +1,283 @@
+# Modern Masters, an American maker of metallic paints and of paints that rust and grow a patina.
+#
+# The palettes of its site say what it sells today, with a code and a name for each colour. Its catalogue of 2015 has the
+# item and the barcode of every size; the smallest size is taken, and the code is the colour's number, without the two
+# digits that name the size (ME204 for ME20406). A colour of the catalogue that the palettes do not show is withdrawn.
+#
+# The site shows its metallics on a painted moulding and no even chip of them, so they have no colour here. The other
+# colours come from the even swatches of the site and of the catalogue.
+#
+# Left out: the front door and cabinet paints, which are for houses; plasters and tint bases; the Platinum colorants and
+# Colorfast EX, a two-part coating for industry; kits, tools and colour cards.
+#
+# Read by `warhub paints`.
+modern-masters:
+  source: modern-masters-site
+  lists:
+    - title: The palettes of the brand pages
+      url: https://www.modernmasters.com/landing/professionals/brands/mpc
+      read: '2026-12-28'
+    - title: Product Catalog 2015
+      url: https://www.modernmasters.com/-/media/ModernMasters/PDF/digital-catalog/MM-DigitalCatalog.pdf
+      pages: '2-16'
+      read: '2026-12-28'
+  ranges:
+    - set: Metallic Paint Collection
+      url: https://www.modernmasters.com/landing/professionals/brands/mpc
+      volumeMl: 177
+      container: jar
+      paints:
+        ME798: {name: Amethyst}
+        ME792: {name: Black Sapphire}
+        ME793: {name: Cool Mint}
+        ME796: {name: Emerald}
+        ME791: {name: Glacier Blue}
+        ME797: {name: Pink Topaz}
+        ME790: {name: Rose Gold}
+        ME794: {name: Rose Quartz}
+        ME795: {name: Ruby}
+        ME707: {name: Snowflake, barcode: '740774995804'}
+        ME705: {name: Oyster, barcode: '740774999703'}
+        ME221: {name: Warm Silver, barcode: '740774221064'}
+        ME150: {name: Silver, barcode: '740774999918'}
+        ME591: {name: Platinum, barcode: '740774920202'}
+        ME209: {name: Pewter, barcode: '740774209062'}
+        ME244: {name: Steel Gray, barcode: '740774998249'}
+        ME700: {name: Black Pearl, barcode: '740774995798'}
+        ME708: {name: Nickel, barcode: '740774995699'}
+        ME206: {name: Champagne, barcode: '740774999901'}
+        ME200: {name: Pale Gold, barcode: '740774999888'}
+        ME658: {name: Gold Rush, barcode: '740774920257'}
+        ME701: {name: Rich Gold, barcode: '740774995781'}
+        ME659: {name: Olympic Gold, barcode: '740774920264'}
+        ME660: {name: 'Pharaoh''s Gold', barcode: '740774920271'}
+        ME579: {name: Copper Penny, barcode: '740774579066'}
+        ME195: {name: Copper, barcode: '740774999871'}
+        ME204: {name: Antique Bronze, barcode: '740774204067'}
+        ME243: {name: Smoke, barcode: '740774998256'}
+        ME190: {name: Statuary Bronze, barcode: '740774999895'}
+        ME525: {name: Ground Coffee, barcode: '740774998508'}
+        ME704: {name: Black Cherry, barcode: '740774999680'}
+        ME289: {name: Brass, barcode: '740774998478'}
+        ME238: {name: Blackened Bronze, barcode: '740774998201'}
+        ME434: {name: Mystical Green, barcode: '740774998386'}
+        ME249: {name: Teal, barcode: '740774998218'}
+        ME514: {name: Shimmering Sky, barcode: '740774998416'}
+        ME655: {name: Sapphire, barcode: '740774920226'}
+        ME429: {name: Venetian Blue, barcode: '740774998355'}
+        ME246: {name: Rose, barcode: '740774998232'}
+        ME427: {name: Lilac, barcode: '740774998591'}
+        ME661: {name: Tequila Gold, barcode: '740774920288'}
+        ME706: {name: Green Apple, barcode: '740774995705'}
+        ME702: {name: Burnt Orange, barcode: '740774995859'}
+        ME513: {name: Sashay Red, barcode: '740774998324'}
+        ME196: {name: Pearl White, barcode: '740774998195'}
+        ME194: {name: Iridescent Gold, barcode: '740774194061'}
+        ME164: {name: Flash Gold, barcode: '740774999864'}
+        ME656: {name: Flash Copper, barcode: '740774920233'}
+        ME657: {name: Flash Blue, barcode: '740774920240'}
+    # Not on the palette of today.
+    - set: Metallic Paint Collection
+      status: discontinued
+      volumeMl: 177
+      container: jar
+      paints:
+        ME205: {name: Antique Copper, barcode: '740774205064'}
+        ME703: {name: Camel, barcode: '740774995842'}
+        ME230: {name: Green Gold, barcode: '740774230066'}
+        ME432: {name: Hunter Green, barcode: '740774998447'}
+        ME654: {name: Ivy, barcode: '740774920219'}
+        ME709: {name: Pink Pearl, barcode: '740774995682'}
+        ME247: {name: Sage, barcode: '740774998225'}
+    # The matte sheen of the collection. The site has no palette of it any more.
+    - set: Matte Metallic Paint Collection
+      status: discontinued
+      volumeMl: 177
+      container: jar
+      paints:
+        MM204: {name: Antique Bronze, barcode: '740774949500'}
+        MM205: {name: Antique Copper, barcode: '740774949531'}
+        MM238: {name: Blackened Bronze, barcode: '740774949821'}
+        MM289: {name: Brass, barcode: '740774949852'}
+        MM206: {name: Champagne, barcode: '740774949883'}
+        MM195: {name: Copper, barcode: '740774949913'}
+        MM579: {name: Copper Penny, barcode: '740774949562'}
+        MM658: {name: Gold Rush, barcode: '740774949586'}
+        MM659: {name: Olympic Gold, barcode: '740774949616'}
+        MM705: {name: Oyster, barcode: '740774949647'}
+        MM200: {name: Pale Gold, barcode: '740774949739'}
+        MM209: {name: Pewter, barcode: '740774949678'}
+        MM591: {name: Platinum/Silver, barcode: '740774949708'}
+        MM190: {name: Statuary Bronze, barcode: '740774949760'}
+        MM221: {name: Warm Silver, barcode: '740774949791'}
+    - set: Exterior Metallic Paint
+      url: https://www.modernmasters.com/landing/professionals/brands/mpc-exterior
+      volumeMl: 946
+      container: tin
+      paints:
+        '337158': {name: Excalibur}
+        '337159': {name: Stainless Steel}
+        '337160': {name: Restoration Nickel}
+        '337161': {name: Gray Velvet}
+        '337162': {name: Aged Nickel}
+        '337163': {name: Chocolate Shimmer}
+        '337164': {name: Dome Gold}
+        '337165': {name: Brass Monkey}
+        '337166': {name: Treasure Gold}
+        '337167': {name: Cinnamon Sparkle}
+        '337168': {name: Fawn Bronze}
+        '337169': {name: Café Bronze}
+    - set: Metallic Paint Primer
+      url: https://www.modernmasters.com/landing/professionals/brands/mpc-exterior
+      volumeMl: 946
+      container: tin
+      paints:
+        '337170': {name: Cool Tone Primer}
+        '337171': {name: Warm Tone Primer}
+    # Paints with real metal in them, and the liquids that make them rust or turn green and blue.
+    - set: Metal Effects
+      url: https://www.modernmasters.com/landing/professionals/brands/me
+      volumeMl: 177
+      container: jar
+      paints:
+        ME396: {name: Oxidizing Bronze Paint, barcode: '740774396069', metallic: true}
+        ME149: {name: Oxidizing Copper Paint, barcode: '740774999987', metallic: true}
+        ME208: {name: Oxidizing Iron Paint, barcode: '740774999963', metallic: true}
+        AM203: {name: Metal Effects Primer, barcode: '740774998089', volumeMl: 118}
+        PA902: {name: Blue Patina Aging Solution, barcode: '740774999789', volumeMl: 118, container: bottle}
+        PA901: {name: Green Patina Aging Solution, barcode: '740774999796', volumeMl: 118, container: bottle}
+        PA904: {name: Rust Activator, barcode: '740774999765', volumeMl: 118, container: bottle}
+        AM204: {name: Permacoat Xtreme, barcode: '740774947582', volumeMl: 118}
+    - set: Theme Paint
+      url: https://www.modernmasters.com/landing/professionals/brands/tp
+      volumeMl: 946
+      container: tin
+      paints:
+        TP10481: {name: Transparent Black Oxide, hex: '#5B4037'}
+        TP10482: {name: Transparent Yellow Oxide, hex: '#DF7C29'}
+        TP10483: {name: Transparent Red Oxide, hex: '#9B5A46'}
+        TP10495: {name: Transparent Carbon Black, hex: '#404042'}
+        TP10453: {name: Hi-Hide White, barcode: '740774925191', hex: '#FAFDFF'}
+        TP10426: {name: Carbon Black, barcode: '740774925269', hex: '#343335'}
+        TP10435: {name: Raw Umber, barcode: '740774925184', hex: '#393533'}
+        TP10425: {name: Burnt Umber, barcode: '740774925283', hex: '#41332C'}
+        TP10436: {name: Raw Sienna, barcode: '740774925177', hex: '#805B28'}
+        TP10424: {name: Burnt Sienna, barcode: '740774925290', hex: '#5B4036'}
+        TP10430: {name: Medium Green, barcode: '740774925238', hex: '#335941'}
+        TP10438: {name: Thalo Green, barcode: '740774925153', hex: '#143B36'}
+        TP10499: {name: Ultramarine Blue, barcode: '740774925276', hex: '#2B2B60'}
+        TP10437: {name: Thalo Blue, barcode: '740774925160', hex: '#2C2D3C'}
+        TP10440: {name: Violet, barcode: '740774925146', hex: '#332B4B'}
+        TP10429: {name: Magenta, barcode: '740774925245', hex: '#4E262F'}
+        TP10442: {name: Hansa Yellow, barcode: '740774925122', hex: '#E7D63B'}
+        TP10432: {name: Moss Yellow, hex: '#E4B91A'}
+        TP10431: {name: Medium Yellow, barcode: '740774925221', hex: '#D6693C'}
+        TP10428: {name: Fire Orange, barcode: '740774925252', hex: '#D34229'}
+        TP10433: {name: Permanent Red, barcode: '740774925207', hex: '#6E1D1A'}
+    # The site has no page for these two ranges any more. They glow under black light; the chips show them by day.
+    - set: Wildfire Visible Fluorescent Paint
+      status: discontinued
+      volumeMl: 177
+      container: jar
+      paints:
+        WF143: {name: Bright Green, barcode: '740774143069', hex: '#2CC920'}
+        WF140: {name: Bright Orange, barcode: '740774140068', hex: '#FD4120'}
+        WF141: {name: Bright Red, barcode: '740774141065', hex: '#FB2B2F'}
+        WF144: {name: Brilliant Yellow, barcode: '740774144066', hex: '#DFE23E'}
+        WF146: {name: Deep Blue, barcode: '740774146060', hex: '#2953DE'}
+        WF139: {name: Deep Violet, barcode: '740774139062', hex: '#523D74'}
+        WF145: {name: Deep Yellow, barcode: '740774145063', hex: '#F9AE39'}
+        WF142: {name: Hot Pink, barcode: '740774142062', hex: '#F9428B'}
+        WF147: {name: Magenta, barcode: '740774147067', hex: '#CA1254'}
+        WF191: {name: Optical White, barcode: '740774191060', hex: '#DEDED5'}
+    - set: Wildfire Invisible Fluorescent Paint
+      status: discontinued
+      volumeMl: 177
+      container: jar
+      paints:
+        WF192: {name: Invisible Blue, barcode: '740774192067'}
+        WF297: {name: Invisible Green, barcode: '740774297069'}
+        WF201: {name: Invisible Orange, barcode: '740774201066'}
+        WF287: {name: Invisible Red, barcode: '740774287060'}
+        WF203: {name: Invisible Yellow, barcode: '740774203060'}
+        WF202: {name: Glow Green, barcode: '740774202063'}
+    - set: Wildfire Invisible Clear Color
+      status: discontinued
+      volumeMl: 118
+      container: jar
+      paints:
+        WF306: {name: Black, barcode: '740774995439'}
+        WF304: {name: Blue, barcode: '740774995507'}
+        WF301: {name: Green, barcode: '740774995590'}
+        WF302: {name: Red, barcode: '740774995569'}
+        WF305: {name: White, barcode: '740774995477'}
+        WF303: {name: Yellow, barcode: '740774995538'}
+        WF307: {name: Sheen Leveler, barcode: '740774995385'}
+    # Sold by the gallon only. The palette of today has three of them. The table prints 1105, 1211 and 1188, one digit too many,
+    # and gives them the barcodes of 105, 211 and 188.
+    - set: 'JWR Artist''s Acrylics'
+      url: https://www.modernmasters.com/landing/professionals/brands/aa
+      volumeMl: 3785
+      container: tin
+      paints:
+        '101': {name: Titanium White, barcode: '740774101014', hex: '#F2F2EC'}
+        '127': {name: Thalo Green, barcode: '740774127014', hex: '#333D3E'}
+        '213': {name: Cadmium Orange Medium Hue, barcode: '740774213014', hex: '#F15E3A'}
+    - set: 'JWR Artist''s Acrylics'
+      status: discontinued
+      volumeMl: 3785
+      container: tin
+      paints:
+        '103': {name: Raw Umber, barcode: '740774103018', hex: '#3B3A2F'}
+        '104': {name: Burnt Umber, barcode: '740774104015', hex: '#43362B'}
+        '106': {name: Raw Sienna, barcode: '740774106019', hex: '#AC5233'}
+        '107': {name: Yellow Ochre, barcode: '740774107016', hex: '#D49432'}
+        '108': {name: Organic Yellow, barcode: '740774108013', hex: '#FAAB18'}
+        '109': {name: Azo Yellow Medium, barcode: '740774109010', hex: '#FDDB06'}
+        '110': {name: Hansa Yellow, barcode: '740774110016', hex: '#FAE318'}
+        '111': {name: Mineral Orange, barcode: '740774111013', hex: '#EE4A23'}
+        '112': {name: Organic Orange, barcode: '740774112010', hex: '#EE3F2A'}
+        '116': {name: Naphthol Red Light, barcode: '740774116018', hex: '#E02925'}
+        '118': {name: Organic Red, barcode: '740774118012', hex: '#D71E25'}
+        '119': {name: Quinacridone Magenta, barcode: '740774119019', hex: '#951F24'}
+        '121': {name: Calbizol Violet, barcode: '740774121012', hex: '#3A3049'}
+        '122': {name: Thalo Blue, barcode: '740774122019', hex: '#282946'}
+        '123': {name: Ultramarine Blue, barcode: '740774123016', hex: '#2B3494'}
+        '129': {name: Permanent Medium Green, barcode: '740774129018', hex: '#006A35'}
+        '138': {name: Olive Green, barcode: '740774138010', hex: '#4C5A34'}
+        '180': {name: Manganese Blue Hue, barcode: '740774180019', hex: '#235197'}
+        '105': {name: Burnt Sienna, barcode: '740774105012', hex: '#6C2C1B'}
+        '188': {name: Graphite Gray, barcode: '740774188015', hex: '#3D424E'}
+        '211': {name: Carbon Black, barcode: '740774211010', hex: '#11150E'}
+    # It has a chip in the catalogue and no line in the table.
+    - set: 'JWR Artist''s Acrylics'
+      status: discontinued
+      volumeMl: 3785
+      container: tin
+      paints:
+        - {name: Cobalt Blue Medium Hue, hex: '#34437C'}
+    # Clear coats, glazes and what else goes with the paints.
+    - set: MasterClear
+      url: https://www.modernmasters.com/landing/professionals/brands/mpc
+      volumeMl: 946
+      container: tin
+      paints:
+        ME664: {name: MasterClear Satin, barcode: '740774923029'}
+        ME662: {name: MasterClear Semi-Gloss, barcode: '740774662324'}
+        MCS901: {name: MasterClear Supreme Matte, barcode: '740774982620'}
+        MCS902: {name: MasterClear Supreme Satin, barcode: '740774982699'}
+        MCS903: {name: MasterClear Supreme Semi-Gloss, barcode: '740774982729'}
+        MCS904: {name: MasterClear Supreme Gloss, barcode: '740774982651'}
+    - set: 'Decorative Painter''s Products'
+      url: https://www.modernmasters.com/landing/professionals/brands/dp
+      volumeMl: 946
+      container: tin
+      paints:
+        DP608: {name: Tintable Glaze, barcode: '740774923142'}
+        DP601: {name: Crackle for Latex Paint, barcode: '740774923036'}
+        ME651: {name: Extender for Rolling, barcode: '740774984471', volumeMl: 118, container: bottle}
+        DP609: {name: Dead Flat Varnish, barcode: '740774923128'}
+        DP612: {name: Exterior Dead Flat Varnish, barcode: '740774997693'}
+        DP400: {name: Dead Flat Varnish Low VOC, barcode: '740774954146'}
+        DP401: {name: Exterior Dead Flat Varnish Low VOC, barcode: '740774954153'}
+        TP10454: {name: Theme Paint Exterior Dead Flat Varnish, barcode: '740774925504', volumeMl: 3785}

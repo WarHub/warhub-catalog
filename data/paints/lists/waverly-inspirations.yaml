@@ -1,0 +1,131 @@
+# The chalk paints of Waverly Inspirations, a brand of Plaid Enterprises. Plaid's site has a page for them, but its shop does
+# not list them, so they are read in its safety data sheets for chalk paints (December 2021) and waxes (January 2022), which
+# list the item numbers of several brands. Which of them are Waverly's, the names tell, and the E behind the number. Which
+# colours are sold now was not seen, so none is marked as withdrawn.
+#
+# A colour has up to three numbers, one for each size. No page that a program may read says which number is of which size, so
+# the lowest stands here and no size.
+#
+# The page of Plaid's shop that had the semi-gloss paints is gone, but a rock painter shows it in her post of January 2017,
+# with all 54 names and a flat field in the colour of each. The colours are measured in that picture. It has no numbers. No
+# later page has these paints, so they may be withdrawn. A metallic and a glitter paint of the brand exist too; no page that a
+# program may read names their colours, so they are not here.
+waverly-inspirations:
+  source: waverly-inspirations-lists
+  lists:
+    - title: 'Safety data sheet of Plaid for chalk paints, December 2021'
+      url: https://plaidonline.com/media/safety-data-sheets/ArtMinds/AM-CHALK-paints_DUKE-SDS_DECOR_12-9-21.pdf
+      read: '2026-12-28'
+    - title: 'Safety data sheet of Plaid for waxes, January 2022'
+      url: https://plaidonline.com/media/safety-data-sheets/ArtMinds/AM-WAX_DUKE-SDS_WB-WAX_1-12-22.pdf
+      read: '2026-12-28'
+    - title: Waverly Inspirations at Plaid
+      url: https://plaidonline.com/waverly
+      read: '2026-12-28'
+    - title: 'The semi-gloss paints on a page of Plaid, shown in a post of January 2017'
+      url: https://paintingrocks.blogspot.com/2017/01/how-waverly-semi-gloss-paints-performed.html
+      read: '2026-12-28'
+  ranges:
+    - set: Chalk Paint
+      paints:
+        '44630': {name: Merlot}
+        '44631': {name: Scallion}
+        '44632': {name: Malachite}
+        '44633': {name: Steel, metallic: false}
+        '44860': {name: Fawn}
+        '44861': {name: Nimbus}
+        '44863': {name: Plaster}
+        '44864': {name: Ivory}
+        '60680': {name: Crimson}
+        '60681': {name: Pumpkin}
+        '60682': {name: Maize}
+        '60683': {name: Moss}
+        '60684': {name: Pool}
+        '60685': {name: Agave}
+        '60686': {name: Ocean}
+        '60689': {name: Ink}
+        '60699': {name: White}
+        '60700': {name: Ballet Slipper}
+        '60701': {name: Lacquer}
+        '60704': {name: Fern}
+        '60705': {name: Peacock}
+        '60708': {name: Cashew}
+        '60709': {name: Hazelnut}
+        '60710': {name: Truffle}
+        '60711': {name: Elephant}
+        '60720': {name: Celery}
+        '60721': {name: Crystal}
+        '60722': {name: Lagoon}
+        '60726': {name: Mineral}
+        '60729': {name: Silver Lining, metallic: false}
+        '60748': {name: Rhubarb}
+        '60892': {name: Lavender}
+        '61000': {name: Night Sky}
+        '61010': {name: Sandstone}
+        '61163': {name: Pink Cloud}
+        '61164': {name: Pink Sky}
+        '61168': {name: Dusk}
+        '61180': {name: Sage}
+    - set: Chalk Paint Wax
+      paints:
+        '60678': {name: Clear}
+        '60727': {name: Antique}
+        '60728': {name: White}
+    - set: Super Premium Semi-Gloss
+      status: suspected-discontinued
+      url: https://paintingrocks.blogspot.com/2017/01/how-waverly-semi-gloss-paints-performed.html
+      paints:
+        - {name: Agave, hex: '#54AFB9'}
+        - {name: Capri, hex: '#0074BE'}
+        - {name: Coral, hex: '#F37977'}
+        - {name: Curry, hex: '#C18D2E'}
+        - {name: Ballet Slipper, hex: '#F7D1D4'}
+        - {name: Cashew, hex: '#F5E3BD'}
+        - {name: Cornflower, hex: '#A1C6E9'}
+        - {name: Elephant, hex: '#6D6E71'}
+        - {name: Bermuda, hex: '#009EE1'}
+        - {name: Celery, hex: '#BEC9A4'}
+        - {name: Crimson, hex: '#B6162F'}
+        - {name: Evergreen, hex: '#004335'}
+        - {name: Blossom, hex: '#FBD9E7'}
+        - {name: Chocolate, hex: '#67302B'}
+        - {name: Crocus, hex: '#A74596'}
+        - {name: Fern, hex: '#3E744B'}
+        - {name: Bubble Gum, hex: '#F190BD'}
+        - {name: Cobalt Hue, hex: '#2A4482'}
+        - {name: Crystal, hex: '#E5EEEF'}
+        - {name: Fuchsia, hex: '#CF118C'}
+        - {name: Grass, hex: '#97C93C'}
+        - {name: Jasper, hex: '#D3232A'}
+        - {name: Lemon Curd, hex: '#FCF8B6'}
+        - {name: Moss, hex: '#8A9879'}
+        - {name: Hazelnut, hex: '#B6834F'}
+        - {name: Kelly, hex: '#13A559'}
+        - {name: Lemon Lime, hex: '#C1D72E'}
+        - {name: Ocean, hex: '#18578D'}
+        - {name: Ink, hex: '#000000'}
+        - {name: Lacquer, hex: '#981D20'}
+        - {name: Lemon Peel, hex: '#F5EE31'}
+        - {name: Orchid, hex: '#DFB2D1'}
+        - {name: Iris, hex: '#40236B'}
+        - {name: Lagoon, hex: '#4AC4D5'}
+        - {name: Maize, hex: '#FFDB7E'}
+        - {name: Peacock, hex: '#008F93'}
+        - {name: Ivory, hex: '#FFF7E7'}
+        - {name: Lavender, hex: '#A5ABCA'}
+        - {name: Mineral, hex: '#BEB8AD'}
+        - {name: Persimmon, hex: '#E73D25'}
+        - {name: Plaster, hex: '#FAFAFA'}
+        - {name: Rhubarb, hex: '#E07877'}
+        - {name: Tangerine, hex: '#F5853F'}
+        - {name: Plum, hex: '#571C56'}
+        - {name: Silver Lining, hex: '#D0D0CD', metallic: false}
+        - {name: Truffle, hex: '#604C3B'}
+        - {name: Pool, hex: '#B3E2EC'}
+        - {name: Sky, hex: '#C6E8E9'}
+        - {name: Violet, hex: '#DACEE3'}
+        - {name: Poppy, hex: '#D3213E'}
+        - {name: Steel, hex: '#97999C', metallic: false}
+        - {name: White, hex: '#FFFFFF'}
+        - {name: Pumpkin, hex: '#F37321'}
+        - {name: Sunshine, hex: '#FFD503'}

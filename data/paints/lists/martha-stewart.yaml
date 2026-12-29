@@ -1,0 +1,190 @@
+# The craft paints of Martha Stewart: what the shop of their maker, Plaid Enterprises, sells, and the item numbers of the
+# Vintage Decor paints in its safety data sheet for chalk paints. These are not in the shop any more (2026-12-28), so they are
+# discontinued. The shop writes 68176 behind Antique Silk and has it under 68716, the number that fits its neighbours.
+#
+# The older bottles of 2 oz, with numbers from 32011 to 33564, were in Plaid's shop until 2015. The addresses of their pages
+# have number, name and size, and web.archive.org lists those whose name begins with A to F or S; the others are not here yet.
+# Three names that are misspelt there are put right (Anitique, Chamomille, Spearment). A colour that is sold now too is one
+# paint with it.
+#
+# The colours are measured in the shop's pictures of a flat field in the colour of the paint.
+martha-stewart:
+  source: martha-stewart-shop
+  lists:
+    - title: Martha Stewart in the shop of Plaid
+      url: https://plaidonline.com/brands/martha-stewart
+      read: '2026-12-28'
+    - title: 'Pages of single paints in the old shop of Plaid, by their addresses'
+      url: https://web.archive.org/web/*/plaidonline.com/*
+      read: '2026-12-28'
+    - title: 'Safety data sheet of Plaid for chalk paints, June 2021'
+      url: https://plaidonline.com/media/safety-data-sheets/Delta/DELTA_CERAMCOAT_CHALK/DLT-CMC-Chalk-26-skus_DUKE-SDS_DECOR_6-7-21.pdf
+      read: '2026-12-28'
+  ranges:
+    - set: Multi-Surface Satin
+      paints:
+        '68683': {name: Wedding Cake, hex: '#F2F4F2'}
+        '68684': {name: Beetle Black, hex: '#232323'}
+        '68685': {name: Tartan Red, hex: '#A61A24'}
+        '68686': {name: Beach Glass, hex: '#77D6C0'}
+        '68687': {name: Summer Linen, hex: '#EBE6DA'}
+        '68688': {name: Poodle Skirt, hex: '#F7BFD6'}
+        '68689': {name: Vanilla Bean, hex: '#5B4C43'}
+        '68690': {name: Habenero, hex: '#BF1637'}
+        '68691': {name: Chestnut Brown, hex: '#805332'}
+        '68692': {name: Chipotle, hex: '#79242B'}
+        '68693': {name: Slate Gray, hex: '#7498A2'}
+        '68694': {name: Camellia Pink, hex: '#F4809E'}
+        '68695': {name: Pea Shoot, hex: '#A4DBB0'}
+        '68696': {name: Hydrangea Purple, hex: '#C1A1D0'}
+        '68697': {name: Ballet Slipper, hex: '#F8E1E9'}
+        '68698': {name: Wild Blueberry, hex: '#21425D'}
+        '68699': {name: Arrowhead, hex: '#5F6062'}
+        '68700': {name: Rock Candy Blue, hex: '#0898CE'}
+        '68720': {name: Porcelain Doll, hex: '#F1D8C6'}
+        '68721': {name: Couscous, hex: '#F8EF9C'}
+        '68722': {name: Scallion, hex: '#BDD794'}
+        '68723': {name: Summer Haze, hex: '#A5D0D9'}
+        '68724': {name: Sweet Pea, hex: '#D6CFE4'}
+        '68725': {name: Wild Salmon, hex: '#FEA87E'}
+        '68726': {name: Scottish Highlands, hex: '#568C42'}
+        '68727': {name: Orange Floatie, hex: '#FD8423'}
+        '68728': {name: Yellow Jacket, hex: '#F8D03E'}
+        '68729': {name: Lake Fog, hex: '#C1BCB4'}
+    - set: Multi-Surface Satin
+      status: discontinued
+      paints:
+        '32011': {name: Artichoke, volumeMl: 59}
+        '32016': {name: Surf, volumeMl: 59}
+        '32020': {name: Blue Calico, volumeMl: 59}
+        '32021': {name: Blue Sky, volumeMl: 59}
+        '32022': {name: Cloud, volumeMl: 59}
+        '32024': {name: Sea Lavender, volumeMl: 59}
+        '32056': {name: Adobo, volumeMl: 59}
+        '32059': {name: Carrot, volumeMl: 59}
+        '32061': {name: Cantaloupe, volumeMl: 59}
+        '32071': {name: Sycamore Bark, volumeMl: 59}
+        '32072': {name: Acorn, volumeMl: 59}
+        '32081': {name: Deep Sea, volumeMl: 59}
+        '33485': {name: Date Night Pink, volumeMl: 59}
+        '33500': {name: Sweet Potato, volumeMl: 59}
+        '33504': {name: Caribbean Blue, volumeMl: 59}
+        '33507': {name: Diving Board, volumeMl: 59}
+        '33563': {name: Blue Velvet, volumeMl: 59}
+        '33564': {name: Emerald City, volumeMl: 59}
+        '33565': {name: Spearmint Green, volumeMl: 59}
+        '33571': {name: Sandcastle, volumeMl: 59}
+    - set: Multi-Surface Pearl
+      paints:
+        '68704': {name: Mother of Pearl, volumeMl: 236}
+        '68716': {name: Antique Silk}
+    - set: Multi-Surface Pearl
+      status: discontinued
+      paints:
+        '32118': {name: Eclipse, volumeMl: 59}
+        '32123': {name: Aquarium, volumeMl: 59}
+        '32968': {name: Cornflower, volumeMl: 59}
+        '32969': {name: Splash, volumeMl: 59}
+        '33516': {name: Scallion, volumeMl: 59}
+    - set: Multi-Surface Metallic
+      paints:
+        '68701': {name: Gold, volumeMl: 236}
+        '68702': {name: Rose Gold, volumeMl: 236}
+        '68703': {name: Sterling, volumeMl: 236}
+        '68705': {name: Brushed Bronze}
+    - set: Multi-Surface Metallic
+      status: discontinued
+      paints:
+        '32109': {name: Copper, volumeMl: 59}
+        '32989': {name: Black Nickel, volumeMl: 59}
+        '32991': {name: Brushed Pewter, volumeMl: 59}
+        '32998': {name: Citrine Gold, volumeMl: 59}
+        '33003': {name: Auburn Copper, volumeMl: 59}
+    - set: Multi-Surface Glitter
+      paints:
+        '68717': {name: Sugar Cube}
+        '68718': {name: Sterling Silver}
+        '68719': {name: Florentine Gold}
+    - set: Multi-Surface Glitter
+      status: discontinued
+      paints:
+        '32146': {name: Blueberry Slush, volumeMl: 59}
+        '32150': {name: Sugar Plum, volumeMl: 59}
+        '32151': {name: Bubble Gum, volumeMl: 59}
+        '32161': {name: Charoite, volumeMl: 59}
+        '32162': {name: Amethyst, volumeMl: 59}
+        '32175': {name: Smoky Quartz, volumeMl: 59}
+        '32177': {name: Copper, volumeMl: 59}
+        '32180': {name: Antique Silver, volumeMl: 59}
+        '32181': {name: Sterling, volumeMl: 59}
+    - set: Specialty Metallics
+      paints:
+        '68679': {name: Gilded Metallic}
+    - set: Vintage Decor
+      status: discontinued
+      paints:
+        '18070': {name: Clay}
+        '18071': {name: Admiral Blue}
+        '18072': {name: Patina}
+        '18073': {name: Teal}
+        '33519': {name: Wedding Cake}
+        '33520': {name: Beetle Black}
+        '33521': {name: Antique Sky}
+        '33522': {name: Ivory}
+        '33523': {name: Tilled Soil}
+        '33524': {name: Eucalyptus}
+        '33525': {name: River Rock}
+        '33526': {name: Sailor Blue}
+        '33527': {name: Charcoal}
+        '33528': {name: Purple Dusk}
+        '33529': {name: Red Wagon}
+        '33530': {name: Terra Cotta}
+        '33531': {name: Pear}
+        '33532': {name: Linen}
+        '33533': {name: Blue Agave}
+        '33534': {name: Parisian Blue}
+        '33535': {name: Brook}
+        '33536': {name: Smoke}
+        '33537': {name: Spring Lilac}
+        '33538': {name: Seashell}
+        '33539': {name: Cantaloupe}
+        '33540': {name: Tomatillo}
+    - set: Liquid Gilding
+      status: discontinued
+      paints:
+        '32213': {name: Silver, volumeMl: 22}
+    - set: Multi-Surface Gloss
+      status: discontinued
+      paints:
+        '32083': {name: Scottish Highlands, volumeMl: 59}
+        '32086': {name: Beach Glass, volumeMl: 59}
+        '32088': {name: Surf, volumeMl: 59}
+        '32090': {name: Blue Calico, volumeMl: 59}
+        '32095': {name: Amaranth, volumeMl: 59}
+        '32099': {name: Chamomile, volumeMl: 59}
+        '32102': {name: Beetle Black, volumeMl: 59}
+    - set: Chalkboard Paint
+      status: discontinued
+      paints:
+        '32216': {name: Blue, volumeMl: 177}
+        '32217': {name: Black, volumeMl: 177}
+        '33490': {name: Classroom Green, volumeMl: 59}
+        '33493': {name: Arrowhead, volumeMl: 59}
+    - set: Pearl Opaque Glass Paint
+      status: discontinued
+      paints:
+        '33133': {name: Aquarium, volumeMl: 59}
+    - set: Metallic Opaque Glass Paint
+      status: discontinued
+      paints:
+        '33141': {name: Black Nickel, volumeMl: 59}
+        '33145': {name: Champagne, volumeMl: 59}
+    - set: Wood Stain
+      status: discontinued
+      paints:
+        '33341': {name: Chipotle}
+    - set: Vintage Decor Wax
+      status: discontinued
+      paints:
+        '33559': {name: Antique, volumeMl: 236}
+        '33562': {name: Clear, volumeMl: 236}

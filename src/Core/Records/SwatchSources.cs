@@ -86,6 +86,8 @@ public sealed record ChipSize(double MinWidth, double MaxWidth, double MinHeight
 public sealed record GridImage : Chart
 {
     public required string Url { get; init; }
+    /// <summary>As in <see cref="PdfChart.Copy"/>.</summary>
+    public string? Copy { get; init; }
     /// <summary>The chart is this page of a PDF, and the grid is in points.</summary>
     public int? Page { get; init; }
     public required Grid Grid { get; init; }

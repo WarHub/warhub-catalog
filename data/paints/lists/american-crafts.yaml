@@ -1,0 +1,129 @@
+# American Crafts, American maker of supplies for paper craft: its pouring paints Color Pour and the paints of its designers
+# Vicki Boutin and Heidi Swapp.
+#
+# Its shop has the item number, the size and pictures of the pack. The barcode is read from the picture of the back, where the
+# pack shows it. That side also has the older number of the item, which is in the barcode: 348506 for the Gold of 099968.
+#
+# No colours: the shop shows bottles. Left out: glitter, flakes and powders to mix into resin that name no colours, the packs
+# of paint and dye that do not say what their colours are called, watercolour pans, markers, ink pads, resin.
+#
+# Read by `warhub paints`.
+american-crafts:
+  source: american-crafts-list
+  lists:
+    - title: The products of americancrafts.com
+      url: https://americancrafts.com/products.json?limit=250
+      read: '2026-12-28'
+    - title: Mixed media in the shop of Vicki Boutin
+      url: https://vickiboutin.com/collections/vicki-boutin-mixed-media-1
+      read: '2026-12-29'
+    - title: Color Pour at Craft Direct
+      url: https://craftdirect.com/collections/art-supplies-color-pour
+      read: '2026-12-29'
+  ranges:
+    # Paint that is ready to be poured. The packs of four colours do not say what the colours are called.
+    - set: Color Pour
+      url: https://americancrafts.com/
+      volumeMl: 237
+      paints:
+        '099968': {name: Gold, barcode: '718813485067', imageUrl: 'https://cdn.shopify.com/s/files/1/0551/3540/4096/files/099968PK.jpg'}
+        '099990': {name: Navy, barcode: '718813496421', imageUrl: 'https://cdn.shopify.com/s/files/1/0551/3540/4096/files/099990PK.jpg'}
+    # Sold only in packs of four: Galaxy Surge (622876) and Poppy Field (622869), whose page names the colours.
+    - set: Color Pour Magic
+      url: https://americancrafts.com/products/american-crafts-color-pour-magic-pre-mixed-paint-kit-4-pkg-galaxy-surge
+      volumeMl: 118
+      soldSeparately: false
+      paints:
+        - {name: Midnight}
+        - {name: Cobalt}
+        - {name: Galaxy}
+        - {name: Lilac}
+        - {name: Pansy}
+        - {name: Poppy}
+        - {name: Meadow}
+        - {name: Rain}
+    - set: Color Pour Foil Paint
+      url: https://americancrafts.com/
+      volumeMl: 22
+      paints:
+        '100806': {name: Gold, barcode: '718813484862', imageUrl: 'https://cdn.shopify.com/s/files/1/0551/3540/4096/files/100806PK.jpg'}
+        '100808': {name: Silver, barcode: '718813484886', imageUrl: 'https://cdn.shopify.com/s/files/1/0551/3540/4096/files/100808PK.jpg'}
+    - set: Color Pour Varnish
+      url: https://americancrafts.com/
+      volumeMl: 237
+      paints:
+        '100805': {name: Glossy, barcode: '718813484817', imageUrl: 'https://cdn.shopify.com/s/files/1/0551/3540/4096/files/100805PK.jpg'}
+        '100804': {name: Prism, barcode: '718813484800', imageUrl: 'https://cdn.shopify.com/s/files/1/0551/3540/4096/files/100804PK.jpg'}
+    - set: Color Pour Mediums
+      url: https://americancrafts.com/
+      paints:
+        '100792': {name: Pouring Medium, barcode: '718813496209', volumeMl: 237, imageUrl: 'https://cdn.shopify.com/s/files/1/0551/3540/4096/files/100792PK.jpg'}
+        '100795': {name: Cell Magic Silicone Oil, barcode: '718813484794', volumeMl: 118, imageUrl: 'https://cdn.shopify.com/s/files/1/0551/3540/4096/files/100795PK-IT_IM.jpg'}
+    - set: Color Pour Resin Dye
+      url: https://americancrafts.com/products/american-crafts-color-pour-resin-dyes-3oz
+      volumeMl: 9
+      paints:
+        '622306': {name: White, barcode: '718813596541', imageUrl: 'https://cdn.shopify.com/s/files/1/0551/3540/4096/files/622306PR.jpg'}
+        '622308': {name: Black, barcode: '718813566902', imageUrl: 'https://cdn.shopify.com/s/files/1/0551/3540/4096/files/622308PR.jpg'}
+    # Sold only in a pack of four with the white: Winter (637911).
+    - set: Color Pour Resin Dye
+      url: https://americancrafts.com/products/american-crafts-color-pour-resin-3oz-4-pkg-opaque-winter
+      volumeMl: 9
+      soldSeparately: false
+      paints:
+        - {name: Dark Blue}
+        - {name: Light Blue}
+        - {name: Silver}
+    # Powder for resin that changes its colour when it is warm, 0.12 oz. The maker's shop has it no more.
+    - set: Color Pour Thermal Powder
+      url: https://craftdirect.com/products/thermal-pigment-powder-blue-purple-color-pour-resin-american-crafts
+      statedBy: shop
+      paints:
+        - {name: Blue Purple, barcode: '718813535809'}
+        - {name: Orange Yellow, barcode: '718813535793'}
+    - set: Vicki Boutin Mixed Media Acrylic Paint
+      url: https://americancrafts.com/products/vicki-boutin-mixed-media-acrylic-paint-available-in-multiple-colors
+      volumeMl: 118
+      paints:
+        '704582': {name: White, barcode: '765468085685', imageUrl: 'https://cdn.shopify.com/s/files/1/0551/3540/4096/files/704582PK.jpg'}
+        '704583': {name: Black, barcode: '765468085692', imageUrl: 'https://cdn.shopify.com/s/files/1/0551/3540/4096/files/704583PK.jpg'}
+    - set: Vicki Boutin Creative FX Glaze
+      url: https://americancrafts.com/products/vicki-boutin-discover-create-creativefx-3-38oz-azure-blue
+      volumeMl: 100
+      paints:
+        '696986': {name: Azure Blue, imageUrl: 'https://cdn.shopify.com/s/files/1/0551/3540/4096/files/696986PK.jpg'}
+    # In the shop of the designer, which says no numbers. The maker's shop has them no more.
+    - set: Vicki Boutin Creative FX Glaze
+      url: https://vickiboutin.com/collections/vicki-boutin-mixed-media-1
+      volumeMl: 100
+      statedBy: shop
+      paints:
+        - {name: Gold}
+        - {name: Silver}
+        - {name: Iridescent}
+    - set: Vicki Boutin Creative FX Texture Paste
+      url: https://americancrafts.com/products/vicki-boutin-bold-and-bright-creative-fx-texture-paste-bubblegum-pink-glaze
+      volumeMl: 100
+      paints:
+        '709525': {name: Bubblegum Pink, barcode: '765468077888', imageUrl: 'https://cdn.shopify.com/s/files/1/0551/3540/4096/files/709525PK.jpg'}
+    - set: Vicki Boutin Mixed Media Mediums
+      url: https://americancrafts.com/products/vicki-boutin-mixed-media-acrylic-gel-8oz-matte
+      volumeMl: 237
+      paints:
+        '301567': {name: Acrylic Gel Matte, imageUrl: 'https://cdn.shopify.com/s/files/1/0551/3540/4096/products/301567PK.jpg'}
+    - set: Vicki Boutin Mixed Media Mediums
+      url: https://vickiboutin.com/collections/vicki-boutin-mixed-media-1
+      statedBy: shop
+      paints:
+        - {name: Gesso}
+    - set: Heidi Swapp Minc Texture Paste
+      url: https://americancrafts.com/products/heidi-swapp-minc-texture-paste-3oz-white
+      volumeMl: 89
+      paints:
+        '620850': {name: White, barcode: '718813152761', imageUrl: 'https://cdn.shopify.com/s/files/1/0551/3540/4096/files/315276_HS_Minc2020_PasteWhite_Front.jpg'}
+        '620852': {name: Clear, barcode: '718813152754', imageUrl: 'https://cdn.shopify.com/s/files/1/0551/3540/4096/files/315275_HS_Minc2020_PasteClear_Front.jpg'}
+    - set: Heidi Swapp Minc Mediums
+      url: https://americancrafts.com/
+      paints:
+        '286511': {name: Reactive Mist Medium, volumeMl: 59, imageUrl: 'https://cdn.shopify.com/s/files/1/0551/3540/4096/products/286511PK-IT_IM.jpg'}
+        '639563': {name: Foil Transfer Medium, volumeMl: 89, imageUrl: 'https://cdn.shopify.com/s/files/1/0551/3540/4096/files/315300_HS_Minc2020_FoilTransferMedium_Front.jpg'}

@@ -1,0 +1,675 @@
+# Krylon, American maker of spray paint: the cans for hobby, craft and home, and its paint pens and small bottles.
+#
+# Every page of its site has a table with the item number, the barcode, the weight, the sheen and the colour of each can,
+# and swatches whose colour is a number in the page. Glitters, metals and stones are shown as pictures, so they have none.
+# A can says its weight and not its volume, so sprays have no size here. The paint is the smaller can where there are two.
+# Where a colour comes in several sheens each is a paint, and the sheen stands before its name. A few colours stand among
+# the swatches and not in the table: they have no number.
+#
+# Left out: rust preventive, farm, marking, marine and other professional coatings, automotive paint, high heat, appliance
+# and safety colours, wood stain, and the cans of a quart and more that are for houses.
+#
+# Read by `warhub paints`.
+krylon:
+  source: krylon-site
+  lists:
+    - title: The product pages of krylon.com
+      url: https://www.krylon.com/en/products/craft
+      read: '2026-12-28'
+  ranges:
+    - set: COLORmaxx Paint + Primer
+      url: https://www.krylon.com/en/products/all-purpose-spray-paint/colormaxx-paint-primer
+      container: spray
+      paints:
+        K05503007: {name: Banner Red, barcode: '724504055037', hex: '#CA2128', finish: Gloss}
+        K05505007: {name: Gloss Black, barcode: '724504055051', hex: '#000000', finish: Gloss}
+        K05506007: {name: Blue Ocean Breeze, barcode: '724504055068', hex: '#9CCFD0', finish: Gloss}
+        K05507007: {name: Bright Idea, barcode: '724504055075', hex: '#F7E67E', finish: Gloss}
+        K05511007: {name: Cherry Red, barcode: '724504055112', hex: '#9C1A32', finish: Gloss}
+        K05513007: {name: Classic Gray, barcode: '724504055136', hex: '#7C7E79', finish: Gloss}
+        K05516007: {name: Dover White, barcode: '724504055167', hex: '#F8F0D9', finish: Gloss}
+        K05517007: {name: Emerald Green, barcode: '724504055174', hex: '#126F43', finish: Gloss}
+        K05521007: {name: Gum Drop, barcode: '724504055211', hex: '#AEA3CE', finish: Gloss}
+        K05523007: {name: Gloss Hunter Green, barcode: '724504055235', hex: '#13564C', finish: Gloss}
+        K05526007: {name: Khaki, barcode: '724504055266', hex: '#AEA28C', finish: Gloss}
+        K05527007: {name: Gloss Leather Brown, barcode: '724504055273', hex: '#524140', finish: Gloss}
+        K05528007: {name: Mambo Pink, barcode: '724504055280', hex: '#ED008C', finish: Gloss}
+        K05529007: {name: Navy Blue, barcode: '724504055297', hex: '#01274E', finish: Gloss}
+        K05531007: {name: Pewter Grey, barcode: '724504055310', hex: '#C7CFD2', finish: Gloss}
+        K05532007: {name: Pumpkin Orange, barcode: '724504055327', hex: '#E66A37', finish: Gloss}
+        K05533007: {name: Purple, barcode: '724504055334', hex: '#2D2648', finish: Gloss}
+        K05535007: {name: Regal Blue, barcode: '724504055358', hex: '#013765', finish: Gloss}
+        K05536007: {name: Rich Plum, barcode: '724504055365', hex: '#60276C', finish: Gloss}
+        K05541007: {name: Sun Yellow, barcode: '724504055419', hex: '#FEE253', finish: Gloss}
+        K05543007: {name: True Blue, barcode: '724504055433', hex: '#1E4D9D', finish: Gloss}
+        K05544007: {name: Watermelon, barcode: '724504055440', hex: '#EF4F6B', finish: Gloss}
+        K05545007: {name: Gloss White, barcode: '724504055457', hex: '#FFFFFF', finish: Gloss}
+        K05546007: {name: Flat Black, barcode: '724504055464', hex: '#000000', finish: Matte}
+        K05548007: {name: Flat White, barcode: '724504055488', hex: '#FFFFFF', finish: Matte}
+        K05554007: {name: Satin Almond, barcode: '724504055549', hex: '#D7D3C8', finish: Satin}
+        K05556007: {name: Pink Taffeta, barcode: '724504155560', hex: '#F1D2DA', finish: Satin}
+        K05557007: {name: Satin Black, barcode: '724504155577', hex: '#000000', finish: Satin}
+        K05559007: {name: Brown Boots, barcode: '724504055594', hex: '#8A6747', finish: Satin}
+        K05560007: {name: Burgundy, barcode: '724504055600', hex: '#7E1130', finish: Satin}
+        K05563007: {name: Satin Hunter Green, barcode: '724504055631', hex: '#13564C', finish: Satin}
+        K05566007: {name: Italian Olive, barcode: '724504055662', hex: '#4C5840', finish: Satin}
+        K05567007: {name: Satin Ivory, barcode: '724504055679', hex: '#EEECDD', finish: Satin}
+        K05569007: {name: Satin Leather Brown, barcode: '724504055693', hex: '#524140', finish: Satin}
+        K05570007: {name: Meringue, barcode: '724504055709', hex: '#FFF3A9', finish: Satin}
+        K05572007: {name: Pebble, barcode: '724504055723', hex: '#CEB8AB', finish: Satin}
+        K05576007: {name: Sea Glass, barcode: '724504055761', hex: '#2CB7B0', finish: Satin}
+        K05577007: {name: Satin White, barcode: '724504055778', hex: '#FFFFFF', finish: Satin}
+        K05599007: {name: Machinery Gray, barcode: '724504055990', hex: '#5D5852', finish: Gloss}
+        K05575007: {name: Pistachio, barcode: '724504055754', hex: '#96B78A', finish: Satin}
+        K05580007: {name: Semi-Gloss White, barcode: '724504055808', hex: '#FFFFFF', finish: Satin}
+        K05500007: {name: Gloss Almond, barcode: '724504055006', hex: '#D7D3C8', finish: Gloss}
+        K05524007: {name: Gloss Ivory, barcode: '724504055242', hex: '#EEECDD', finish: Gloss}
+        K05530007: {name: Peekaboo Blue, barcode: '724504055303', hex: '#A6C1DF', finish: Gloss}
+        K05539007: {name: Smoke Gray, barcode: '724504055396', hex: '#70737A', finish: Gloss}
+        K05579007: {name: Semi-Gloss Black, barcode: '724504055792', hex: '#000000', finish: Satin}
+    # On the page of the range, but not in its table of items.
+    - set: COLORmaxx Paint + Primer
+      url: https://www.krylon.com/en/products/all-purpose-spray-paint/colormaxx-paint-primer
+      container: spray
+      paints:
+        - {name: Bauhaus Gold, hex: '#DEA651'}
+        - {name: Citrus Green, hex: '#C7CF53'}
+        - {name: Equestrian, hex: '#54463B'}
+        - {name: Glacier, hex: '#CDE0FF'}
+        - {name: Catalina Mist, hex: '#CFE8D5'}
+        - {name: Iris, hex: '#3A5393'}
+        - {name: Island Splash, hex: '#4B9EBC'}
+        - {name: Jade, hex: '#82B4A8'}
+        - {name: Oxford Blue, hex: '#334259'}
+        - {name: Pimento, hex: '#C61C25'}
+        - {name: Summer Wheat, hex: '#E2B679'}
+        - {name: Sand Dollar, hex: '#B1A6A2'}
+        - {name: Coral Isle, hex: '#E57D70'}
+        - {name: Ivy Leaf, hex: '#A8B13C'}
+        - {name: Bright White, hex: '#FFFFFF'}
+    - set: COLORmaxx Metallic
+      url: https://www.krylon.com/en/products/all-purpose-spray-paint/colormaxx-metallic-paint
+      container: spray
+      paints:
+        K05587007: {name: Aluminum, barcode: '724504055877'}
+        K05588007: {name: Gold, barcode: '724504055884'}
+        K05590007: {name: Silver, barcode: '724504055907'}
+    - set: COLORmaxx Primer
+      url: https://www.krylon.com/en/products/all-purpose-spray-paint/colormaxx-primer
+      container: spray
+      paints:
+        K05582007: {name: Gray, barcode: '724504055822', hex: '#7E7B78', finish: Matte}
+        K05583007: {name: Red Oxide, barcode: '724504055839', hex: '#943E30', finish: Matte}
+        K05584007: {name: White, barcode: '724504055846', hex: '#F5F6F6', finish: Matte}
+        K05581007: {name: Black, barcode: '724504055815', hex: '#000000', finish: Matte}
+    - set: COLORmaxx Acrylic Crystal Clear
+      url: https://www.krylon.com/en/products/all-purpose-spray-paint/colormaxx-acrylic-crystal-clear
+      container: spray
+      paints:
+        K05515007: {name: Gloss Crystal Clear, barcode: '724504055150', finish: Gloss}
+        K05547007: {name: Flat Crystal Clear, barcode: '724504055471', finish: Matte}
+        K05562007: {name: Satin Crystal Clear, barcode: '724504055624', finish: Satin}
+    - set: Fusion All-In-One
+      url: https://www.krylon.com/en/products/all-purpose-spray-paint/fusion-all-in-one
+      container: spray
+      paints:
+        K02702007: {name: Gloss Black, barcode: '724504027027', hex: '#000000', finish: Gloss}
+        K02727007: {name: Gloss White, barcode: '724504027270', hex: '#FFFFFF', finish: Gloss}
+        K02714007: {name: Navy, barcode: '724504127147', hex: '#0D2C5B', finish: Gloss}
+        K02728007: {name: Flat Black, barcode: '724504127284', hex: '#000000', finish: Matte}
+        K02730007: {name: Flat White, barcode: '724504127307', hex: '#FFFFFF', finish: Matte}
+        K02754007: {name: Matte Black, barcode: '724504027546', hex: '#000000', finish: Matte}
+        K02764007: {name: Matte White, barcode: '724504027645', hex: '#FFFFFF', finish: Matte}
+        K02703007: {name: Blue Hyacinth, barcode: '724504127031', hex: '#405896', finish: Gloss}
+        K02713007: {name: Gloss Khaki, barcode: '724504027133', finish: Gloss}
+        K02716007: {name: Gloss Patriotic Blue, barcode: '724504027164', hex: '#1D4E9D', finish: Gloss}
+        K02717007: {name: Soft Pink, barcode: '724504127178', hex: '#E5CCD0', finish: Gloss}
+        K02718007: {name: Popsicle Orange, barcode: '724504127185', hex: '#F47234', finish: Gloss}
+        K02719007: {name: Purple, barcode: '724504027195', hex: '#2D2648', finish: Gloss}
+        K02720007: {name: Gloss Red Pepper, barcode: '724504127208', hex: '#CA2128', finish: Gloss}
+        K02721007: {name: Gloss River Rock, barcode: '724504127215', hex: '#ABAB9F', finish: Gloss}
+        K02704007: {name: Burgundy, barcode: '724504162704', hex: '#7E1130', finish: Gloss}
+        K02723007: {name: Smoke Gray, barcode: '724504027232', hex: '#70737A', finish: Gloss}
+        K02724007: {name: Gloss Spring Grass, barcode: '724504127246', hex: '#007042', finish: Gloss}
+        K02725007: {name: Sunbeam, barcode: '724504027256', hex: '#FFE200', finish: Gloss}
+        K02726007: {name: Gloss Vintage Gray, barcode: '724504027263', hex: '#81817F', finish: Gloss}
+        K02731007: {name: Satin Beach Glass, barcode: '724504127314', hex: '#12B7B1', finish: Satin}
+        K02732007: {name: Satin Black, barcode: '724504127321', hex: '#000000', finish: Satin}
+        K02733007: {name: Brick, barcode: '724504127338', hex: '#97300F', finish: Satin}
+        K02734007: {name: Bright White, barcode: '724504127345', hex: '#FFFFFF', finish: Satin}
+        K02737007: {name: Satin Dover White, barcode: '724504127376', hex: '#F8F0D9', finish: Satin}
+        K02738007: {name: Satin Espresso, barcode: '724504127383', hex: '#5D352B', finish: Satin}
+        K02739007: {name: Satin Ivory, barcode: '724504127390', hex: '#EEECDD', finish: Satin}
+        K02740007: {name: Satin Khaki, barcode: '724504127406', finish: Satin}
+        K02741007: {name: Lagoon Blue, barcode: '724504127413', hex: '#33ABC3', finish: Satin}
+        K02744007: {name: Pewter Grey, barcode: '724504027447', hex: '#A8A7A3', finish: Satin}
+        K02706007: {name: Gloss Dover White, barcode: '724504127062', hex: '#F8F0D9', finish: Gloss}
+        K02747007: {name: Rolling Surf, barcode: '724504027478', hex: '#2B7F81', finish: Satin}
+        K02751007: {name: Satin Spring Grass, barcode: '724504027515', hex: '#007042', finish: Satin}
+        K02752007: {name: Terracotta, barcode: '724504027522', hex: '#8E432E', finish: Satin}
+        K02753007: {name: Satin White, barcode: '724504027539', hex: '#FFFFFF', finish: Satin}
+        K02756007: {name: Fire Red, barcode: '724504027560', hex: '#C13B30', finish: Matte}
+        K02757007: {name: Glacier Gray, barcode: '724504027577', hex: '#C7CED6', finish: Matte}
+        K02707007: {name: Gloss Espresso, barcode: '724504127079', hex: '#5D352B', finish: Gloss}
+        K02758007: {name: Ink Blue, barcode: '724504027584', hex: '#394F62', finish: Matte}
+        K02761007: {name: Pale Sage, barcode: '724504027614', hex: '#76857E', finish: Matte}
+        K02762007: {name: Sea Green, barcode: '724504027621', hex: '#D7EBCF', finish: Matte}
+        K02708007: {name: Gloss Hot Pink, barcode: '724504127086', hex: '#ED008C', finish: Gloss}
+        K02709007: {name: Icy Grape, barcode: '724504127093', hex: '#7F5C7A', finish: Gloss}
+        K02789007: {name: Gloss Hunter Green, barcode: '724504027898', hex: '#13564C', finish: Gloss}
+        K02711007: {name: Gloss Ivory, barcode: '724504127116', hex: '#EEECDD', finish: Gloss}
+        K02792007: {name: Peacock Blue, barcode: '724504027928', hex: '#335561', finish: Satin}
+        K02794007: {name: Matte River Rock, barcode: '724504027942', hex: '#ABAB9F', finish: Matte}
+        K02795007: {name: Otter Brown, barcode: '724504027959', hex: '#5C5451', finish: Satin}
+        K02796007: {name: Spanish Moss, barcode: '724504027966', hex: '#485647', finish: Matte}
+        K02797007: {name: Vintage Blue, barcode: '724504027973', hex: '#C1D5D3', finish: Matte}
+        K02712007: {name: Jungle Green, barcode: '724504127123', hex: '#96BB47', finish: Gloss}
+        K02799007: {name: Clamshell, barcode: '724504027997', hex: '#EAE3D3', finish: Matte}
+        K02910007: {name: Matte Vintage Gray, barcode: '724504083146', hex: '#81817F', finish: Matte}
+        K02911007: {name: Matte Beach Glass, barcode: '724504083153', hex: '#12B7B1', finish: Matte}
+        K02913007: {name: Matte Red Pepper, barcode: '724504083177', hex: '#CA2128', finish: Matte}
+        K02915007: {name: Matte Hot Pink, barcode: '724504083191', hex: '#ED008C', finish: Matte}
+        K02916007: {name: Matte Patriotic Blue, barcode: '724504083207', hex: '#1D4E9D', finish: Matte}
+        K02914007: {name: Deep Gray, barcode: '724504083184', hex: '#7E7D82', finish: Matte}
+        K02900007: {name: Coffee Bean, barcode: '724504083139', finish: Matte}
+        K02937007: {name: Dark Pearl, barcode: '724504093428', hex: '#4E535B', finish: Matte}
+        K02938007: {name: Elderberry, barcode: '724504093435', hex: '#9F848E', finish: Satin}
+        K02939007: {name: Red Plum, barcode: '724504093442', hex: '#83304B', finish: Gloss}
+        K02942007: {name: Midnight Garden, barcode: '724504093497', hex: '#5E7278', finish: Satin}
+        K02943007: {name: Satin Hunter Green, barcode: '724504093763', hex: '#13564C', finish: Satin}
+        K02941007: {name: Bluebird, barcode: '724504093480', hex: '#4E9CCC', finish: Satin}
+        K02940007: {name: Harbor Blue, barcode: '724504093466', hex: '#2B658E', finish: Satin}
+        K02944007: {name: Lavender Haze, barcode: '724504095590', hex: '#C3BAC8', finish: Matte}
+        K02947007: {name: Vintage Rose, barcode: '724504095613', hex: '#D8B09D', finish: Matte}
+    # On the page of the range, but not in its table of items.
+    - set: Fusion All-In-One
+      url: https://www.krylon.com/en/products/all-purpose-spray-paint/fusion-all-in-one
+      container: spray
+      paints:
+        - {name: Spiced Amber, hex: '#C97944'}
+        - {name: Wild Honey, hex: '#FFC059'}
+        - {name: Baby Blue, hex: '#7BD9F3'}
+    - set: Fusion All-In-One Metallic
+      url: https://www.krylon.com/en/products/all-purpose-spray-paint/fusion-all-in-one-metallic
+      container: spray
+      paints:
+        K02766007: {name: Aluminum, barcode: '724504027669'}
+        K02767007: {name: Dark Copper, barcode: '724504027676'}
+        K02768007: {name: Copper, barcode: '724504027683'}
+        K02769007: {name: Dark Metal, barcode: '724504127697'}
+        K02770007: {name: Gold, barcode: '724504127703'}
+        K02771007: {name: Oil Rubbed Bronze, barcode: '724504127710'}
+        K02772007: {name: Nickel, barcode: '724504127727'}
+        K02773007: {name: Silver, barcode: '724504027737'}
+        K02790007: {name: Black Stainless Steel, barcode: '724504027904'}
+        K02700007: {name: Rose Gold, barcode: '724504027003'}
+    # On the page of the range, but not in its table of items.
+    - set: Fusion All-In-One Metallic
+      url: https://www.krylon.com/en/products/all-purpose-spray-paint/fusion-all-in-one-metallic
+      container: spray
+      paints:
+        - {name: Rust}
+    - set: Fusion All-In-One Hammered
+      url: https://www.krylon.com/en/products/all-purpose-spray-paint/fusion-all-in-one-hammered
+      container: spray
+      paints:
+        K02782007: {name: Black, barcode: '724504027829'}
+        K02783007: {name: Brown, barcode: '724504027836'}
+        K02785007: {name: Cocoa Brown, barcode: '724504027850'}
+        K02786007: {name: Copper, barcode: '724504027867'}
+        K02787007: {name: Dark Bronze, barcode: '724504027874'}
+        K02788007: {name: Silver, barcode: '724504027881'}
+        K02890007: {name: Cast Iron, barcode: '724504082064'}
+    # On the page of the range, but not in its table of items.
+    - set: Fusion All-In-One Hammered
+      url: https://www.krylon.com/en/products/all-purpose-spray-paint/fusion-all-in-one-hammered
+      container: spray
+      paints:
+        - {name: Gold}
+    - set: Fusion All-In-One Textured
+      url: https://www.krylon.com/en/products/all-purpose-spray-paint/fusion-all-in-one-textured
+      container: spray
+      paints:
+        K02776007: {name: Black, barcode: '724504027768'}
+        K02777007: {name: Burnt Sienna, barcode: '724504027775'}
+        K02778007: {name: Dark Bronze, barcode: '724504027782'}
+        K02780007: {name: Granite, barcode: '724504127802'}
+        K02781007: {name: Desert Sand, barcode: '724504127819'}
+        K02870007: {name: Soapstone, barcode: '724504081999'}
+    # On the page of the range, but not in its table of items.
+    - set: Fusion All-In-One Textured
+      url: https://www.krylon.com/en/products/all-purpose-spray-paint/fusion-all-in-one-textured
+      container: spray
+      paints:
+        - {name: Raw Clay}
+        - {name: Sandstone}
+    - set: Fusion All-In-One Clear
+      url: https://www.krylon.com/en/products/all-purpose-spray-paint/fusion-all-in-one-clear
+      container: spray
+      paints:
+        K02729007: {name: Flat Clear, barcode: '724504127291', finish: Matte}
+        K02735007: {name: Satin Clear, barcode: '724504127352', finish: Satin}
+        K02705007: {name: Gloss Clear, barcode: '724504027041', finish: Gloss}
+    - set: Classic
+      url: https://www.krylon.com/en/products/all-purpose-spray-paint/classic
+      container: spray
+      paints:
+        K11810047: {name: Pineapple Yellow, barcode: '724504097433', hex: '#FFE200', finish: Gloss}
+        K11506047: {name: Almond, barcode: '724504097549', hex: '#EEECDD', finish: Gloss}
+        K11601047: {name: Black, barcode: '724504097228', hex: '#000000', finish: Gloss}
+        K11901047: {name: Regal Blue, barcode: '724504097501', hex: '#013765', finish: Gloss}
+        K12012047: {name: Clover Green, barcode: '724504097457', hex: '#007042', finish: Gloss}
+        K11401047: {name: Bright Silver, barcode: '724504097594'}
+        K11924047: {name: Icy Grape, barcode: '724504097471', hex: '#7F5C7A', finish: Gloss}
+        K12116047: {name: Scarlet Red, barcode: '724504097389', hex: '#CA2128', finish: Gloss}
+        K12501047: {name: Leather Brown, barcode: '724504097532', hex: '#524140', finish: Gloss}
+        K11501047: {name: White, barcode: '724504097341', hex: '#FFFFFF', finish: Gloss}
+        K11701047: {name: Bright Gold, barcode: '724504097587'}
+        K12006047: {name: Surfside Green, barcode: '724504097556', hex: '#93D8BB', finish: Satin}
+        K12009047: {name: Avocado, barcode: '724504097495', hex: '#4C5840', finish: Satin}
+        K12401047: {name: Sunset Orange, barcode: '724504097419', hex: '#D44F01', finish: Gloss}
+        K12415047: {name: Honey Peach, barcode: '724504097426', hex: '#FDA86C', finish: Satin}
+        K11804047: {name: Pastel Yellow, barcode: '724504097488', hex: '#F2EAA9', finish: Satin}
+    - set: Harmony
+      url: https://www.krylon.com/en/products/all-purpose-spray-paint/harmony
+      container: spray
+      paints:
+        KW1003000: {name: Ruby Slippers, barcode: '724504096337', hex: '#971804', finish: Gloss}
+        KW1004000: {name: Tangerine, barcode: '724504096344', hex: '#E36122', finish: Gloss}
+        KW1006000: {name: Mossy Meadow, barcode: '724504096368', hex: '#056037', finish: Gloss}
+        KW1011000: {name: Black Raven, barcode: '724504096412', hex: '#000000', finish: Satin}
+        KW1012000: {name: Arctic White, barcode: '724504096429', hex: '#FFFFFF', finish: Satin}
+        KW1014000: {name: Ember, barcode: '724504096443', hex: '#9E3C2A', finish: Satin}
+        KW1015000: {name: Grove Green, barcode: '724504096450', hex: '#034033', finish: Satin}
+        KW1016000: {name: Soft Sage, barcode: '724504096467', hex: '#A79B50', finish: Satin}
+        KW1018000: {name: Wineberry, barcode: '724504096481', hex: '#4B2429', finish: Satin}
+        KW1022000: {name: Silver Fern, barcode: '724504096528', hex: '#B5BCAC', finish: Matte}
+        KW1024000: {name: Sandstone, barcode: '724504096542', hex: '#DDC2AE', finish: Matte}
+        KW1025000: {name: Umber, barcode: '724504096559', hex: '#3E3938', finish: Matte}
+        KW1026000: {name: Fossil Gray, barcode: '724504096566', hex: '#616264', finish: Matte}
+        KW1027000: {name: Cool Sand, barcode: '724504096573', hex: '#A48B79', finish: Matte}
+        KW1023000: {name: Great Lakes, barcode: '724504096535', hex: '#2D3D4B', finish: Matte}
+        KW1017000: {name: Icy Mist, barcode: '724504096474', hex: '#98B1B3', finish: Satin}
+    - set: Short Cuts
+      url: https://www.krylon.com/en/products/craft/short-cuts
+      container: spray
+      paints:
+        KSCS032: {name: Chrome, barcode: '724504000327'}
+        KSCS070: {name: Cotton Candy Blue, barcode: '724504000709', hex: '#77BCCF', finish: Gloss}
+        KSCS039: {name: Hot Pink, barcode: '724504000396', hex: '#DE2483', finish: Gloss}
+        KSCS054: {name: Gloss Black, barcode: '724504000549', hex: '#000000', finish: Gloss}
+        KSCS09900: {name: Antique Bronze, barcode: '724504002697', hex: '#AB6824'}
+        KSCS047: {name: Hunter Green, barcode: '724504000471', hex: '#13564C', finish: Gloss}
+        KSCS029: {name: Gold Leaf, barcode: '724504000297'}
+        KSCS053: {name: Gloss White, barcode: '724504000532', hex: '#FFFFFF', finish: Gloss}
+        KSCS055: {name: Flat White, barcode: '724504000556', hex: '#FFFFFF', finish: Matte}
+        KSCS079: {name: Clear, barcode: '724504000792', finish: Gloss}
+        KSCS033: {name: Red Pepper, barcode: '724504000334', hex: '#C91717', finish: Gloss}
+        KSCS036: {name: Sun Yellow, barcode: '724504000365', hex: '#F3C00D', finish: Gloss}
+        KSCS073: {name: Forever Blue, barcode: '724504000730', hex: '#0A558C', finish: Gloss}
+        KSCS035: {name: Espresso, barcode: '724504000358', hex: '#5B3824', finish: Gloss}
+        KSCS034: {name: Ocean Blue, barcode: '724504000341', hex: '#0A6594', finish: Gloss}
+        KSCS10100: {name: Turquoise, barcode: '724504002710', hex: '#14AEC8', finish: Gloss}
+        KSCS056: {name: Flat Black, barcode: '724504000563', hex: '#000000', finish: Matte}
+        KSCS074: {name: Iris, barcode: '724504000747', hex: '#3A4094', finish: Gloss}
+        KSCS072: {name: True Taupe, barcode: '724504100720', hex: '#BEA98E', finish: Gloss}
+        KSCS08100: {name: Tangerine, barcode: '724504067269', hex: '#FF7200', finish: Gloss}
+        KSCS08200: {name: Rain Drop, barcode: '724504067283', hex: '#9BEEE4', finish: Matte}
+        KSCS08300: {name: Ripe Peach, barcode: '724504067290', hex: '#F48572', finish: Matte}
+        KSCS08500: {name: Shadow Gray, barcode: '724504067313', hex: '#797A76', finish: Matte}
+        KSCS08600: {name: Cactus Green, barcode: '724504067320', hex: '#A6C3B1', finish: Satin}
+        KSCS08700: {name: Caribbean Green, barcode: '724504067337', hex: '#07BAA7', finish: Satin}
+        KSCS11000: {name: White Chiffon, barcode: '724504067368', hex: '#F4E3BD', finish: Satin}
+        KSCS11100: {name: Rose Petal, barcode: '724504067351', hex: '#FAD1C7', finish: Satin}
+        KSCS11200: {name: Deep Blue, barcode: '724504067344', hex: '#1B3A56', finish: Satin}
+        KSCS11300: {name: Clover Green, barcode: '724504067276', hex: '#32653E', finish: Gloss}
+        KSCS11400: {name: Rose Gold, barcode: '724504075813', finish: Gloss}
+        KSCS11500: {name: Oil Rubbed Bronze, barcode: '724504075875', finish: Gloss}
+    # On the page of the range, but not in its table of items.
+    - set: Short Cuts
+      url: https://www.krylon.com/en/products/craft/short-cuts
+      container: spray
+      paints:
+        - {name: Leaf Green, hex: '#00734A'}
+        - {name: Glow Orange, hex: '#E48322'}
+    - set: Short Cuts Brush-On Paint
+      url: https://www.krylon.com/en/products/brush-on/short-cuts-brush-on-paint
+      volumeMl: 30
+      container: jar
+      paints:
+        KSCB025: {name: White, barcode: '724504000259', hex: '#FFFFFF', finish: Gloss}
+        KSCB026: {name: Gloss Black, barcode: '724504000266', hex: '#000000', finish: Gloss}
+        KSCB004: {name: Chrome, barcode: '724504000044'}
+        KSCB005: {name: Red Pepper, barcode: '724504000051', hex: '#C91717', finish: Gloss}
+        KSCB028: {name: Flat Black, barcode: '724504000280', hex: '#000000', finish: Matte}
+    # On the page of the range, but not in its table of items.
+    - set: Short Cuts Brush-On Paint
+      url: https://www.krylon.com/en/products/brush-on/short-cuts-brush-on-paint
+      volumeMl: 30
+      container: jar
+      paints:
+        - {name: Gold Leaf}
+    - set: Short Cuts Paint Pens
+      url: https://www.krylon.com/en/products/craft/short-cuts-paint-pens
+      volumeMl: 10
+      container: marker
+      paints:
+        KSCP912: {name: Glow Orange, barcode: '724504109129', hex: '#F96B0B', finish: Gloss}
+        KSCP903: {name: Red Pepper, barcode: '724504109037', hex: '#C91617', finish: Gloss}
+        KSCP913: {name: White, barcode: '724504109136', hex: '#FFFFFF', finish: Gloss}
+        KSCP906: {name: Sun Yellow, barcode: '724504109068', hex: '#F3BF0C', finish: Gloss}
+        KSCP914: {name: Black, barcode: '724504109143', hex: '#000000', finish: Gloss}
+        KSCP901: {name: Gold Leaf, barcode: '724504109013'}
+        KSCP902: {name: Chrome, barcode: '724504109020'}
+        KSCP904: {name: Ocean Blue, barcode: '724504109044', hex: '#0A198C', finish: Gloss}
+        KSCP905: {name: Espresso, barcode: '724504109051', hex: '#462214', finish: Gloss}
+    - set: Leafing Pens
+      url: https://www.krylon.com/en/products/craft/leafing-pens
+      volumeMl: 10
+      container: marker
+      paints:
+        K09902A00: {name: Silver, barcode: '724504099024'}
+        K09901A00: {name: '18KT Gold', barcode: '724504099017'}
+        K09906A00: {name: Rose Gold, barcode: '724504077923'}
+    - set: Décor Selects Paint + Primer
+      url: https://www.krylon.com/en/products/craft/decor-selects-paint-primer
+      container: spray
+      paints:
+        K06503000: {name: Pewter Grey, barcode: '724504080589', hex: '#C7CFD2', finish: Gloss}
+        K06504000: {name: Cherry Red, barcode: '724504080596', hex: '#9C1A32', finish: Gloss}
+        K06505000: {name: Mambo Pink, barcode: '724504080602', hex: '#ED008C', finish: Gloss}
+        K06506000: {name: Bright Idea, barcode: '724504080619', hex: '#F7E67E', finish: Gloss}
+        K06507000: {name: Citrus Green, barcode: '724504080626', hex: '#C7D053', finish: Gloss}
+        K06511000: {name: Naval Blue, barcode: '724504080664', hex: '#01274E', finish: Gloss}
+        K06512000: {name: Peekaboo Blue, barcode: '724504080671', hex: '#A6C1DF', finish: Gloss}
+        K06515000: {name: Wild Rose, barcode: '724504080718', hex: '#BFA49D', finish: Matte}
+        K06517000: {name: Surf, barcode: '724504080732', hex: '#286987', finish: Matte}
+        K06518000: {name: Aqua, barcode: '724504080749', hex: '#BEDCDC', finish: Matte}
+        K06523000: {name: Pimento, barcode: '724504080794', hex: '#C61C25', finish: Satin}
+        K06530000: {name: Matcha Green, barcode: '724504080886', hex: '#85CE72', finish: Satin}
+        K06531000: {name: Pine Green, barcode: '724504080893', hex: '#01534D', finish: Satin}
+        K06532000: {name: Sea Glass, barcode: '724504080909', hex: '#2CB7B0', finish: Satin}
+        K06534000: {name: Iris, barcode: '724504080923', hex: '#3A5393', finish: Satin}
+        K06537000: {name: Matte Black, barcode: '724504080954', hex: '#000000', finish: Matte}
+        K06538000: {name: Matte White, barcode: '724504080961', hex: '#FFFFFF', finish: Matte}
+        K06539000: {name: Island Splash, barcode: '724504080985', hex: '#4B9EBC', finish: Satin}
+        K06540000: {name: Deep Gray, barcode: '724504080992', hex: '#7E7D82', finish: Matte}
+        K06542000: {name: Leather Brown, barcode: '724504081043', hex: '#513C37', finish: Satin}
+        K06547000: {name: Crystal Clear, barcode: '724504081098', finish: Gloss}
+        K06548000: {name: Gloss Black, barcode: '724504081142', hex: '#000000', finish: Gloss}
+        K06549000: {name: Gloss White, barcode: '724504081159', hex: '#FFFFFF', finish: Gloss}
+        K06536000: {name: Lavender, barcode: '724504080947', hex: '#CAA9C8', finish: Satin}
+    # On the page of the range, but not in its table of items.
+    - set: Décor Selects Paint + Primer
+      url: https://www.krylon.com/en/products/craft/decor-selects-paint-primer
+      container: spray
+      paints:
+        - {name: Olive Green, hex: '#969D40'}
+        - {name: Coffee Bean, hex: '#4A4037'}
+        - {name: Brown Boots, hex: '#8A6747'}
+        - {name: Ivory, hex: '#EEECDD'}
+        - {name: Burgundy, hex: '#7B1225'}
+        - {name: Buttered Hazelnut, hex: '#FFB85E'}
+        - {name: Oxford Blue, hex: '#334259'}
+        - {name: Deep Denim Blue, hex: '#314254'}
+        - {name: Meringue, hex: '#FFF3A9'}
+        - {name: Coral Isle, hex: '#E57D70'}
+    - set: Chalky Finish Paint
+      url: https://www.krylon.com/en/products/craft/chalky-finish-paint
+      container: spray
+      paints:
+        K04101007: {name: Classic White, barcode: '724504041016', hex: '#FFFFFF', finish: Matte}
+        K04102007: {name: Misty Gray, barcode: '724504041023', hex: '#B7B7B5', finish: Matte}
+        K04108007: {name: Antique Ivory, barcode: '724504041085', hex: '#F7E8C7', finish: Matte}
+        K04104007: {name: Anvil Gray, barcode: '724504041047', hex: '#3C464F', finish: Matte}
+        K04103007: {name: Slate, barcode: '724504041030', hex: '#717B7C', finish: Matte}
+        K04111007: {name: Tidal Blue, barcode: '724504041115', hex: '#01818A', finish: Matte}
+        K04116007: {name: Cotton Candy Pink, barcode: '724504041160', hex: '#E8B9C3', finish: Matte}
+        K04120007: {name: Black Peppercorn, barcode: '724504041009', hex: '#363938', finish: Matte}
+        K04123007: {name: Gray Seal, barcode: '724504090809', hex: '#8DA0A8', finish: Matte}
+        K04125007: {name: Cashew, barcode: '724504090854', hex: '#E5D7BD', finish: Matte}
+        K04127007: {name: Green Brook, barcode: '724504090892', hex: '#A1C3B1', finish: Matte}
+    # On the page of the range, but not in its table of items.
+    - set: Chalky Finish Paint
+      url: https://www.krylon.com/en/products/craft/chalky-finish-paint
+      container: spray
+      paints:
+        - {name: Mink, hex: '#6C6555'}
+    - set: Metallic
+      url: https://www.krylon.com/en/products/craft/metallic
+      container: spray
+      paints:
+        K02203007: {name: Copper, barcode: '724504022039'}
+        K01406: {name: Silver, barcode: '724504014065'}
+        K01706007: {name: Gold, barcode: '724504017066'}
+        K02204007: {name: Brass, barcode: '724504022046'}
+        K02201007: {name: Gold Leaf, barcode: '724504072522'}
+    - set: Premium Metallic
+      url: https://www.krylon.com/en/products/craft/premium-metallic
+      container: spray
+      paints:
+        K01085000: {name: '18KT Gold', barcode: '724504093794', finish: Gloss}
+        K01086000: {name: Original Chrome, barcode: '724504093800', finish: Gloss}
+        K01087000: {name: Rose Gold, barcode: '724504093817', finish: Gloss}
+    # On the page of the range, but not in its table of items.
+    - set: Premium Metallic
+      url: https://www.krylon.com/en/products/craft/premium-metallic
+      container: spray
+      paints:
+        - {name: Copper Brilliance}
+        - {name: Sterling Silver}
+    - set: Premium Foil Metallic
+      url: https://www.krylon.com/en/products/craft/premium-foil-metallic
+      container: spray
+      paints:
+        K01080000: {name: Red, barcode: '724504081319', finish: Gloss}
+        K01081000: {name: Green, barcode: '724504081326', finish: Gloss}
+        K01083000: {name: Purple, barcode: '724504081340', finish: Gloss}
+        K01084000: {name: Yellow, barcode: '724504081357', finish: Gloss}
+        K01082000: {name: Blue, barcode: '724504081333', finish: Gloss}
+    # On the page of the range, but not in its table of items.
+    - set: Premium Foil Metallic
+      url: https://www.krylon.com/en/products/craft/premium-foil-metallic
+      container: spray
+      paints:
+        - {name: Gold}
+        - {name: Silver}
+    - set: Shimmer Metallic
+      url: https://www.krylon.com/en/products/craft/shimmer-metallic
+      container: spray
+      paints:
+        K03925000: {name: Candy Blue Razz, barcode: '724504039259'}
+        K03928000: {name: Candy Grape, barcode: '724504039280'}
+    # On the page of the range, but not in its table of items.
+    - set: Shimmer Metallic
+      url: https://www.krylon.com/en/products/craft/shimmer-metallic
+      container: spray
+      paints:
+        - {name: Gold}
+    - set: Color Morph
+      url: https://www.krylon.com/en/products/craft/color-morph
+      container: spray
+      paints:
+        K01090000: {name: Purple/Green, barcode: '724504081388', finish: Gloss}
+        K01091000: {name: Blue/Purple, barcode: '724504081395', finish: Gloss}
+        K01092000: {name: Green/Gold, barcode: '724504081418', finish: Gloss}
+        K01093000: {name: Black, barcode: '724504081425', finish: Gloss}
+    - set: Glitter Blast
+      url: https://www.krylon.com/en/products/craft/glitter-blast
+      container: spray
+      paints:
+        K03805A00: {name: Starry Night, barcode: '724504038054'}
+        K03808A00: {name: Citrus Dream, barcode: '724504038085'}
+        K03804A00: {name: Diamond Dust, barcode: '724504038047'}
+        K03801A00: {name: Golden Glow, barcode: '724504038016'}
+        K03802A00: {name: Silver Flash, barcode: '724504038023'}
+        K03806A00: {name: Cherry Bomb, barcode: '724504038061'}
+        K03807A00: {name: Orange Burst, barcode: '724504038078'}
+        K03809A00: {name: Lucky Green, barcode: '724504038092'}
+        K03810A00: {name: Sparkling Waters, barcode: '724504038108'}
+        K03812A00: {name: Posh Pink, barcode: '724504038122'}
+        K03813A00: {name: Grape Glitz, barcode: '724504038139'}
+        K03814A00: {name: Sapphire Shimmer, barcode: '724504038146'}
+        K03815A00: {name: Fierce Fuchsia, barcode: '724504038153'}
+        K03818A00: {name: Rose Gold, barcode: '724504073802'}
+        K03819A00: {name: Mystical, barcode: '724504073840'}
+    - set: Glitter Shimmer Spray
+      url: https://www.krylon.com/en/products/craft/glitter-shimmer-spray
+      container: spray
+      paints:
+        I00401008: {name: Glistening Gold, barcode: '075577004010'}
+        I00402008: {name: Shimmering Silver, barcode: '075577004027'}
+        I00407008: {name: Opulent Opal, barcode: '724504024781'}
+    # On the page of the range, but not in its table of items.
+    - set: Glitter Shimmer Spray
+      url: https://www.krylon.com/en/products/craft/glitter-shimmer-spray
+      container: spray
+      paints:
+        - {name: Resplendent Red}
+    - set: Neon
+      url: https://www.krylon.com/en/products/craft/neon
+      container: spray
+      paints:
+        K09071007: {name: Neon Pink, barcode: '724504081906', finish: Matte}
+        K09072007: {name: Neon Orange, barcode: '724504081913', finish: Matte}
+        K09073007: {name: Neon Green, barcode: '724504081920', finish: Matte}
+        K09074007: {name: Neon Yellow, barcode: '724504081937', finish: Matte}
+    - set: Glowz
+      url: https://www.krylon.com/en/products/craft/glowz
+      container: spray
+      paints:
+        K03152007: {name: White, barcode: '724504031529', finish: Gloss}
+        K03150007: {name: Green, barcode: '724504031505'}
+    - set: Marbelizing Spray
+      url: https://www.krylon.com/en/products/craft/marbelizing-spray
+      container: spray
+      paints:
+        I00603008: {name: Gold Chiffon, barcode: '075577006038'}
+    # On the page of the range, but not in its table of items.
+    - set: Marbelizing Spray
+      url: https://www.krylon.com/en/products/craft/marbelizing-spray
+      container: spray
+      paints:
+        - {name: Black Lava}
+    - set: Coarse Stone Textured Finish
+      url: https://www.krylon.com/en/products/craft/coarse-stone-textured-finish
+      container: spray
+      paints:
+        K18213: {name: White Onyx, barcode: '724504182139'}
+        K18202: {name: Charcoal Sand, barcode: '724504182023'}
+        K18212: {name: Obsidian, barcode: '724504182122'}
+        K18201: {name: Black Granite, barcode: '724504182016'}
+        K18203: {name: Travertine Tan, barcode: '724504182030'}
+    # On the page of the range, but not in its table of items.
+    - set: Stained Glass Paint
+      url: https://www.krylon.com/en/products/craft/stained-glass-paint
+      container: spray
+      paints:
+        - {name: Cranberry Red}
+        - {name: Canary Yellow}
+    - set: Sea Glass Finish
+      url: https://www.krylon.com/en/products/craft/sea-glass-finish
+      container: spray
+      paints:
+        K09055007: {name: Sea Foam, barcode: '724504090557'}
+        K09057007: {name: Aqua, barcode: '724504090571'}
+    # On the page of the range, but not in its table of items.
+    - set: Sea Glass Finish
+      url: https://www.krylon.com/en/products/craft/sea-glass-finish
+      container: spray
+      paints:
+        - {name: Ice}
+    - set: Frosted Glass Finish
+      url: https://www.krylon.com/en/products/craft/frosted-glass-finish
+      container: spray
+      paints:
+        K09040: {name: White, barcode: '724504090403', finish: Satin}
+    - set: Looking Glass Paint
+      url: https://www.krylon.com/en/products/craft/looking-glass-paint
+      container: spray
+      paints:
+        K09033000: {name: Silver, barcode: '724504090335', finish: Gloss}
+    - set: Chalkboard Paint
+      url: https://www.krylon.com/en/products/craft/chalkboard-paint
+      container: spray
+      paints:
+        I00807007: {name: Black, barcode: '075577008070', hex: '#000000', finish: Matte}
+    - set: Dry Erase Paint
+      url: https://www.krylon.com/en/products/craft/dry-erase-paint
+      container: spray
+      paints:
+        K03942000: {name: White, barcode: '724504039426', hex: '#FFFFFF', finish: Gloss}
+    - set: Fluorescent Paint
+      url: https://www.krylon.com/en/products/specialty/fluorescent-paint
+      container: spray
+      paints:
+        K03106888: {name: Green, barcode: '724504077619', hex: '#34B11E'}
+        K03101777: {name: Red Orange, barcode: '724504068853', hex: '#DB1F00'}
+        K03104888: {name: Lemon Yellow, barcode: '724504077596', hex: '#E5EF2F'}
+        K03105777: {name: Cerise, barcode: '724504068891', hex: '#E13C82'}
+        K03102777: {name: Yellow Orange, barcode: '724504072881', hex: '#FF7F1E'}
+    - set: Camouflage Paint
+      url: https://www.krylon.com/en/products/specialty/camouflage-paint
+      container: spray
+      paints:
+        K04291777: {name: Khaki, barcode: '724504068945', hex: '#918576', finish: Matte}
+        K04292777: {name: Brown, barcode: '724504069904', hex: '#37302A', finish: Matte}
+        K04293777: {name: Olive, barcode: '724504068952', hex: '#45473E', finish: Matte}
+        K04290777: {name: Black, barcode: '724504072850', hex: '#1C1F1D', finish: Matte}
+        K04295777: {name: Sand, barcode: '724504072867', hex: '#B5A18E', finish: Matte}
+        K04296077: {name: Woodland Light Green, barcode: '724504072874', hex: '#50573F', finish: Matte}
+    - set: Metallic Paint
+      url: https://www.krylon.com/en/products/specialty/metallic-paint
+      container: spray
+      paints:
+        K01401777: {name: Bright Silver, barcode: '724504071952'}
+        K01403777: {name: Dull Aluminum, barcode: '724504071969'}
+        K01404777: {name: Chrome Aluminum, barcode: '724504071976'}
+        K01701A77: {name: Bright Gold, barcode: '724504072980'}
+        K01708A77: {name: Brass, barcode: '724504072997'}
+        K01709A77: {name: Copper, barcode: '724504073260'}
+    - set: Lacquer Spray
+      url: https://www.krylon.com/en/products/specialty/lacquer-spray
+      container: spray
+      paints:
+        K07030777: {name: Black, barcode: '724504069034', hex: '#000000', finish: Gloss}
+        K07031777: {name: White, barcode: '724504069027', hex: '#FFFFFF', finish: Gloss}
+        K07032777: {name: Clear, barcode: '724504069041', finish: Gloss}
+    - set: Primers
+      url: https://www.krylon.com/en/products/craft
+      container: spray
+      paints:
+        K05055007: {name: Craft Foam Primer, barcode: '724504064992', hex: '#B7BCBE'}
+        K02399007: {name: Bonding Primer with Fusion Technology, barcode: '724504083429', finish: Matte, hex: '#FFFFFF'}
+        K07015A07: {name: Gesso Spray, barcode: '724504070153', finish: Satin}
+    - set: Clear Coatings
+      url: https://www.krylon.com/en/products/clear-coatings
+      container: spray
+      paints:
+        K18200007: {name: Clear Sealer, barcode: '724504182009', finish: Gloss}
+        K04117007: {name: Chalky Finish Clear Sealer, barcode: '724504041177', finish: Matte}
+        K07800000: {name: Ultra UV Floral Protectant Spray, barcode: '724504078005'}
+        K01323007: {name: Satin Finish, barcode: '724504013235', finish: Satin}
+        K01303A07: {name: Crystal Clear Acrylic, barcode: '724504113034', finish: Gloss}
+        K01309007: {name: UV-Resistant Clear Matte, barcode: '724504013099', finish: Matte}
+        K01305007: {name: UV-Resistant Clear Gloss, barcode: '724504013051', finish: Gloss}
+        K01375000: {name: UV Archival Varnish Gloss, barcode: '724504013754', finish: Gloss}
+        K01377000: {name: UV Archival Varnish Satin, barcode: '724504013778', finish: Satin}
+        K01378000: {name: UV Archival Varnish Matte, barcode: '724504013785', finish: Matte}
+        I00500A07: {name: Triple-Thick Crystal Clear Glaze, barcode: '724504017028', finish: Gloss}
+        K01310007: {name: Dulling Spray, barcode: '724504131007', finish: Satin}
+        K01311007: {name: Matte Finish Spray, barcode: '724504013112', finish: Matte}
+        K01312: {name: Kamar Varnish, barcode: '724504013129', finish: Satin}
+        K07120: {name: Low Odor Clear Finish Matte, barcode: '724504071204', finish: Matte}
+        K07110: {name: Low Odor Clear Finish Gloss, barcode: '724504071105', finish: Gloss}
+        K01306: {name: Workable Fixatif Spray, barcode: '724504013068', finish: Satin}
+        K01374000: {name: Fine Art Fixatif, barcode: '724504013747', finish: Satin}
+        K07005777: {name: Clear Polyurethane Gloss, barcode: '724504073284', finish: Gloss}
+        K07006777: {name: Clear Polyurethane Satin, barcode: '724504073291', finish: Satin}
+        K03800000: {name: Glitter Blast Clear Sealer, barcode: '724504038009'}
+    # On the page of the range, but not in its table of items.
+    - set: Clear Coatings
+      url: https://www.krylon.com/en/products/clear-coatings
+      container: spray
+      paints:
+        - {name: Clear Varnish}

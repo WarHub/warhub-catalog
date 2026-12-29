@@ -25,8 +25,8 @@
 # - type: stated -- no picture: the rows of a source (`source`) state the colour as a number (`hints.hex`), or
 #   the paints of the maker's list with that `source` do (`hex`).
 # - type: gw-tiles -- the tiles of Games Workshop's shop; see over `citadel-colour:`.
-# A pdf-chart may name a `copy` in data/paints/charts/. It is read in place of `url`, for a chart that
-# its maker has taken from the site.
+# A pdf-chart or a grid-image may name a `copy` in data/paints/charts/. It is read in place of `url`,
+# for a chart that its maker has taken from the site.
 # A pdf-chart may set `anchorNames: true` instead of `codePattern` when the chart labels its
 # chips with paint NAMES (a name is several words, so no word regex can see it). It is then joined
 # through the catalog's own names inside `set`, which becomes REQUIRED, and of the repeats of a name
@@ -2844,3 +2844,164 @@ huge-miniatures:
         prefix: ''
         list: [AIR310, AIR311, AIR312, AIR313, AIR314, AIR315, AIR316, AIR317, AIR318, AIR319]
       sample: { x0: 0.1, y0: 0.08, x1: 0.9, y1: 0.7 }
+modern-masters:
+  # The even swatches of the maker's site and of its catalogue; data/paints/lists/modern-masters.yaml says which.
+  charts:
+    - { id: colour-list, type: stated, source: modern-masters-site }
+krylon:
+  # The numbers of the swatches on the maker's pages.
+  charts:
+    - { id: colour-list, type: stated, source: krylon-site }
+prima-marketing:
+  # The strokes of chalk paste on the maker's pictures, measured in the middle.
+  charts:
+    - { id: colour-list, type: stated, source: prima-site }
+tommy-art:
+  # The swatches of the maker's catalogue of 2020.
+  charts:
+    - { id: colour-list, type: stated, source: tommy-art-site }
+viva-decor:
+  # The swatches of the maker's catalogue. Hexes only where it shows flat colour.
+  charts:
+    - { id: colour-list, type: stated, source: viva-decor-site }
+decoart:
+  # The swatches of the maker's colour charts and catalogue. Only the flat ones: a picture of a metallic or a glitter gives no colour.
+  charts:
+    - { id: colour-list, type: stated, source: decoart-site }
+tsukineko:
+  # The pages of its inks state the number of each colour.
+  charts:
+    - { id: colour-list, type: stated, source: tsukineko-site }
+ranger-ink:
+  # The round swatches of the maker's catalogue of April 2026.
+  charts:
+    - { id: colour-list, type: stated, source: ranger-ink-site }
+# Plaid's own brands. Their lists hold what was measured in the maker's flat pictures of a paint.
+apple-barrel:
+  charts:
+    - {id: colour-list, type: stated, source: apple-barrel-shop}
+folkart:
+  charts:
+    - {id: colour-list, type: stated, source: folkart-shop}
+martha-stewart:
+  charts:
+    - {id: colour-list, type: stated, source: martha-stewart-shop}
+waverly-inspirations:
+  # Super Premium Semi-Gloss only: a page of Plaid's shop as a post of 2017 shows it.
+  charts:
+    - {id: colour-list, type: stated, source: waverly-inspirations-lists}
+fabric-creations:
+  charts:
+    - {id: colour-list, type: stated, source: fabric-creations-shop}
+delta-ceramcoat:
+  charts:
+    - {id: colour-list, type: stated, source: delta-ceramcoat-lists}
+    # Two charts of Delta, that its site no longer has. Their numbers are drawn, not written, so the place of a chip says whose it is.
+    # "NEW" is printed over the upper left of some chips, so the lower right is read.
+    # Mocha Brown (2050) is left out: its chip is that of Deep Sea Coral.
+    - id: chart-2010-1
+      type: grid-image
+      url: https://web.archive.org/web/20110904114718id_/http://www.deltacreative.com:80/uploads/media/documents/Ceramcoat_Color_Chart_0411.pdf
+      copy: Delta-Ceramcoat-Color-Chart_2010.pdf
+      page: 1
+      set: Acrylic Paint
+      grid: { originX: 36, originY: 311.8, cellWidth: 70.55, cellHeight: 57.4, cols: 8, rows: 8 }
+      skipCells: [4, 5, 6, 7, 47]
+      codes:
+        prefix: '0'
+        list: ['2506', '2505', '2492', '2541', '2487', '2539', '2401', '2523', '2001', '2036', '2681',
+               '2448', '2659', '2005', '2064', '2004', '2664', '2027', '2648', '2509', '2504',
+               '2459', '2102', '2078', '2412', '2002', '2553', '2092', '2062', '2581', '2063',
+               '2054', '2411', '2519', '2071', '2030', '2554', '2043', '2042', '2041', '2649',
+               '2652', '2516', '2097', '2019', '2472', '2466', '2126', '2127', '2044', '2046',
+               '2678', '2098', '2408', '2503', '2083', '2077', '2409', '2076']
+      sample: &delta { x0: 0.40, y0: 0.14, x1: 0.60, y1: 0.38 }
+    - id: chart-2010-2
+      type: grid-image
+      url: https://web.archive.org/web/20110904114718id_/http://www.deltacreative.com:80/uploads/media/documents/Ceramcoat_Color_Chart_0411.pdf
+      copy: Delta-Ceramcoat-Color-Chart_2010.pdf
+      page: 2
+      set: Acrylic Paint
+      grid: { originX: 36, originY: 124.6, cellWidth: 71.8, cellHeight: 66.35, cols: 8, rows: 9 }
+      skipCells: [71]
+      codes:
+        prefix: '0'
+        list: ['2075', '2484', '2406', '2107', '2661', '2671', '2481', '2646', '2469', '2674', '2538',
+               '2559', '2510', '2576', '2060', '2091', '2590', '2015', '2551', '2656', '2655',
+               '2574', '2478', '2588', '2133', '2457', '2514', '2069', '2414', '2676', '2513',
+               '2051', '2650', '2483', '2573', '2418', '2012', '2451', '2675', '2463', '2586',
+               '2662', '2517', '2445', '2070', '2584', '2569', '2442', '2536', '2537', '2067',
+               '2647', '2065', '2072', '2672', '2585', '2049', '2055', '2053', '2023', '2109',
+               '2425', '2424', '2022', '2402', '2090', '2440', '2057', '2452', '2543', '2436']
+      sample: *delta
+    - id: chart-2010-3
+      type: grid-image
+      url: https://web.archive.org/web/20110904114718id_/http://www.deltacreative.com:80/uploads/media/documents/Ceramcoat_Color_Chart_0411.pdf
+      copy: Delta-Ceramcoat-Color-Chart_2010.pdf
+      page: 3
+      set: Acrylic Paint
+      grid: { originX: 27, originY: 58, cellWidth: 71.8, cellHeight: 66.4, cols: 8, rows: 9 }
+      codes:
+        prefix: '0'
+        list: ['2507', '2578', '2552', '2020', '2123', '2407', '2686', '2490', '2668', '2088', '2658',
+               '2474', '2565', '2677', '2449', '2084', '2047', '2577', '2486', '2663', '2683',
+               '2660', '2654', '2591', '2038', '2502', '2562', '2508', '2089', '2114', '2131',
+               '2416', '2589', '2074', '2477', '2059', '2037', '2013', '2587', '2530', '2447',
+               '2535', '2471', '2008', '2068', '2052', '2421', '2489', '2570', '2010', '2526',
+               '2116', '2096', '2009', '2120', '2095', '2006', '2687', '2533', '2531', '2035',
+               '2085', '2582', '2086', '2657', '2435', '2025', '2583', '2024', '2527', '2021',
+               '2488']
+      sample: *delta
+    - id: chart-2007-1
+      type: grid-image
+      url: https://web.archive.org/web/20090319221619id_/http://deltacreative.com:80/uploads/media/documents/CMC_Color_Chart_0407.pdf
+      copy: Delta-Ceramcoat-Color-Chart_2007.pdf
+      page: 0
+      set: Acrylic Paint
+      grid: { originX: 35.4, originY: 307.9, cellWidth: 70.55, cellHeight: 57.4, cols: 8, rows: 8 }
+      skipCells: [4, 5, 6, 7]
+      codes:
+        prefix: '0'
+        list: ['2506', '2505', '2492', '2541', '2487', '2539', '2401', '2523', '2001', '2036', '2580',
+               '2448', '2659', '2005', '2064', '2004', '2664', '2027', '2648', '2509', '2504',
+               '2459', '2102', '2078', '2412', '2002', '2553', '2092', '2062', '2581', '2063',
+               '2054', '2411', '2519', '2071', '2030', '2554', '2043', '2042', '2041', '2649',
+               '2652', '2516', '2097', '2019', '2472', '2466', '2126', '2127', '2044', '2046',
+               '2098', '2408', '2503', '2083', '2077', '2409', '2076', '2507', '2578']
+      sample: *delta
+    - id: chart-2007-2
+      type: grid-image
+      url: https://web.archive.org/web/20090319221619id_/http://deltacreative.com:80/uploads/media/documents/CMC_Color_Chart_0407.pdf
+      copy: Delta-Ceramcoat-Color-Chart_2007.pdf
+      page: 1
+      set: Acrylic Paint
+      grid: { originX: 36, originY: 122, cellWidth: 71.9, cellHeight: 66.4, cols: 8, rows: 9 }
+      skipCells: [1, 2, 3, 4, 5, 6]
+      codes:
+        prefix: '0'
+        list: ['2406', '2107', '2565', '2579', '2449', '2084', '2469', '2485', '2538', '2560', '2663',
+               '2660', '2654', '2591', '2590', '2015', '2522', '2551', '2562', '2508', '2089',
+               '2114', '2131', '2416', '2133', '2457', '2074', '2477', '2059', '2037', '2013',
+               '2587', '2530', '2650', '2535', '2419', '2471', '2008', '2068', '2052', '2421',
+               '2489', '2570', '2010', '2526', '2116', '2096', '2009', '2120', '2095', '2533',
+               '2531', '2035', '2085', '2582', '2086', '2049', '2055', '2435', '2025', '2583',
+               '2024', '2527', '2021', '2488', '2402']
+      sample: *delta
+    - id: chart-2007-3
+      type: grid-image
+      url: https://web.archive.org/web/20090319221619id_/http://deltacreative.com:80/uploads/media/documents/CMC_Color_Chart_0407.pdf
+      copy: Delta-Ceramcoat-Color-Chart_2007.pdf
+      page: 2
+      set: Acrylic Paint
+      grid: { originX: 27, originY: 56, cellWidth: 71.9, cellHeight: 66.4, cols: 8, rows: 10 }
+      codes:
+        prefix: '0'
+        list: ['2552', '2020', '2123', '2407', '2495', '2490', '2075', '2484', '2056', '2661', '2481',
+               '2646', '2668', '2088', '2658', '2474', '2559', '2510', '2576', '2060', '2091',
+               '2047', '2577', '2486', '2656', '2655', '2574', '2478', '2528', '2588', '2038',
+               '2502', '2514', '2069', '2524', '2414', '2124', '2513', '2051', '2589', '2483',
+               '2573', '2418', '2012', '2451', '2463', '2447', '2100', '2586', '2662', '2517',
+               '2445', '2070', '2584', '2569', '2442', '2536', '2537', '2067', '2647', '2065',
+               '2072', '2585', '2006', '2053', '2023', '2109', '2425', '2424', '2022', '2453',
+               '2657', '2090', '2440', '2057', '2452', '2543', '2542', '2436', '2512']
+      sample: *delta

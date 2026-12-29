@@ -1,0 +1,191 @@
+# Tsukineko, Japanese maker of craft inks. The site of its American house, Imagine Crafts/Tsukineko, is the source: its pages
+# show each colour of an ink with its name, its number and the number of the colour.
+#
+# The barcodes of All-Purpose Ink are those that Dharma Trading states for the bottles of 15 ml, whose numbers and names are
+# the maker's. A second shop, Artistic Artifacts, states the same for four of them.
+#
+# The numbers begin anew with each kind of ink, and a paint is known by its number here; so only All-Purpose Ink and Fireworks!
+# have theirs, whose numbers are all different.
+#
+# Left out: ink pads, the refills of ink for stamps alone, pens, embossing powder.
+#
+# Read by `warhub paints`.
+tsukineko:
+  source: tsukineko-site
+  lists:
+    - title: The pages of the inks and mediums on imaginecrafts.com
+      url: https://www.imaginecrafts.com
+      read: '2026-12-29'
+    - title: 'All Purpose Inks at Dharma Trading, for the barcodes'
+      url: https://www.dharmatrading.com/products/all-purpose-inks
+      read: '2026-12-29'
+  ranges:
+    - set: All-Purpose Ink
+      url: https://www.imaginecrafts.com/all-purpose-ink
+      paints:
+        '062': {name: Midnight, barcode: '712353290624', hex: '#002B7F'}
+        '093': {name: Blue Bayou, barcode: '712353290938', hex: '#002D47'}
+        '018': {name: Ultramarine, barcode: '712353290181', hex: '#0038A8'}
+        '094': {name: Heritage Pine, barcode: '712353290945', hex: '#004438'}
+        '063': {name: Forest, barcode: '712353290631', hex: '#00563F'}
+        '019': {name: Cerulean Blue, barcode: '712353290198', hex: '#0084C9'}
+        '021': {name: Emerald, barcode: '712353290211', hex: '#00997C'}
+        '020': {name: Tropical Lagoon, barcode: '712353290204', hex: '#009EA0'}
+        '040': {name: Mint Green, barcode: '712353290402', hex: '#00C6B2'}
+        '022': {name: Spring Green, barcode: '712353290228', hex: '#1EB53A'}
+        '091': {name: Black Iris, barcode: '712353290914', hex: '#2B2147'}
+        '082': {name: Real Black, barcode: '712353290822', hex: '#332B24'}
+        '066': {name: Thyme, barcode: '712353290662', hex: '#3A7728'}
+        '055': {name: Truffle, barcode: '712353290556', hex: '#472311'}
+        '038': {name: Sky Blue, barcode: '712353290389', hex: '#60AFDD'}
+        '098': {name: Vintage Wine, barcode: '712353290983', hex: '#630046'}
+        '054': {name: Chocolate, barcode: '712353290549', hex: '#6D3321'}
+        '016': {name: Peony Purple, barcode: '712353290167', hex: '#70147A'}
+        '097': {name: Sedona Clay, barcode: '712353290976', hex: '#7C2D23'}
+        '061': {name: Burgundy, barcode: '712353290617', hex: '#8C004C'}
+        '058': {name: Sky Mist, hex: '#9BAFC4'}
+        '060': {name: Celadon, barcode: '712353290600', hex: '#A5BFAA'}
+        '036': {name: Wisteria, barcode: '712353290365', hex: '#AA72BF'}
+        '007': {name: Thistle, hex: '#AF23A5'}
+        '053': {name: Autumn Leaf, barcode: '712353290532', hex: '#B55400'}
+        '010': {name: Green Apple, barcode: '712353290105', hex: '#BAC405'}
+        '081': {name: Cool Gray, barcode: '712353290815', hex: '#C2BFB8'}
+        '092': {name: Red Delicious, barcode: '712353290921', hex: '#C41E3A'}
+        '014': {name: Poppy Red, barcode: '712353290143', hex: '#CE1126'}
+        '015': {name: Cherry Pink, barcode: '712353290150', hex: '#D60270'}
+        '096': {name: Orchid Odyssey, barcode: '712353290969', hex: '#E0CEE0'}
+        '057': {name: Ash Rose, barcode: '712353290570', hex: '#E8A5AF'}
+        '012': {name: Tangerine, barcode: '712353290129', hex: '#ED6E00'}
+        '052': {name: Sand, barcode: '712353290525', hex: '#EDD3B5'}
+        '095': {name: Tuscan Beige, barcode: '712353290952', hex: '#F7D3B5'}
+        '090': {name: Banana Cream, barcode: '712353290907', hex: '#F9E08C'}
+        '033': {name: Rose Pink, barcode: '712353290334', hex: '#FC758E'}
+        '011': {name: Lemon Yellow, barcode: '712353290112', hex: '#FCD116'}
+        '080': {name: White, barcode: '712353290808', hex: '#FFFFFF'}
+    - set: All-Purpose Ink Metallics
+      url: https://www.imaginecrafts.com/all-purpose-ink
+      paints:
+        '070': {name: Vegas Gold, barcode: '712353290709', hex: '#857040'}
+        '071': {name: Platinum, barcode: '712353290716', hex: '#8F8F8C'}
+        '074': {name: Champagne Mist, barcode: '712353290747', hex: '#93865D'}
+        '073': {name: Bright Copper, barcode: '712353290730', hex: '#996640'}
+        '076': {name: Rose Gold, hex: '#CC6666'}
+        '072': {name: Frost White, barcode: '712353290723', hex: '#F4F4EC'}
+    # The bottles that refill its ink pads. "Cool" (092) is a pad of three colours.
+    - set: Radiant Neon
+      url: https://www.imaginecrafts.com/radiant-neon
+      paints:
+        - {name: Electric Blue, hex: '#0098CE'}
+        - {name: Electric Green, hex: '#3AD531'}
+        - {name: Electric Purple, hex: '#8A6AD4'}
+        - {name: Electric Pink, hex: '#FF4BC4'}
+        - {name: Electric Coral, hex: '#FF5FA1'}
+        - {name: Electric Orange, hex: '#FFAC4E'}
+        - {name: Electric Yellow, hex: '#FFE900'}
+    - set: 'Fireworks!'
+      url: https://www.imaginecrafts.com/fireworks
+      paints:
+        '608': {name: Paris Dusk, hex: '#002868'}
+        '600': {name: Danube Blue, hex: '#0051BA'}
+        '601': {name: Bahama Blue, hex: '#008CCC'}
+        '701': {name: Cottage Ivy, hex: '#117300'}
+        '900': {name: Tuxedo Black, hex: '#332B24'}
+        '800': {name: Rich Cocoa, hex: '#51261C'}
+        '500': {name: Grape Jelly, hex: '#59118E'}
+        '707': {name: Bamboo Leaves, hex: '#5F9E00'}
+        '901': {name: London Fog, hex: '#919693'}
+        '506': {name: Sweet Plum, hex: '#936B7F'}
+        '703': {name: Pear Tart, hex: '#9E9E07'}
+        '301': {name: Rhubarb Stalk, hex: '#A32638'}
+        '501': {name: Lilac Posies, hex: '#A8007A'}
+        '604': {name: Summer Sky, hex: '#A8CEE2'}
+        '801': {name: 'Potter''s Clay', hex: '#BC4F07'}
+        '300': {name: Lady Bug, hex: '#CE1126'}
+        '504': {name: Lulu Lavender, hex: '#D1A0CC'}
+        '804': {name: Desert Sand, hex: '#D8B596'}
+        '400': {name: Rose Bud, hex: '#EA0F6B'}
+        '103': {name: Cantaloupe, hex: '#F2BF49'}
+        '200': {name: Tangelo, hex: '#F47C00'}
+        '404': {name: Angel Pink, hex: '#FCBFC9'}
+        '100': {name: Dandelion, hex: '#FCD116'}
+    # Sold as a spray of 2 oz and in a bottle with a fine tip of 1 oz; the page does not say which colour comes in which.
+    - set: irRESISTible
+      url: https://www.imaginecrafts.com/irresistible
+      paints:
+        - {name: Paris Dusk, hex: '#002868'}
+        - {name: Danube Blue, hex: '#0051BA'}
+        - {name: Teal Zeal, hex: '#006784'}
+        - {name: Bahama Blue, hex: '#008CCC'}
+        - {name: Electric Blue, hex: '#0098CE'}
+        - {name: Cottage Ivy, hex: '#117300'}
+        - {name: Tuxedo Black, hex: '#332B24'}
+        - {name: Electric Green, hex: '#3AD531'}
+        - {name: Grape Jelly, hex: '#59118E'}
+        - {name: Bamboo Leaves, hex: '#5F9E00'}
+        - {name: Gray Flannel, hex: '#6C6F70'}
+        - {name: Electric Purple, hex: '#8A6AD4'}
+        - {name: Bronze, hex: '#8B593B'}
+        - {name: Sweet Plum, hex: '#936B7F'}
+        - {name: Pear Tart, hex: '#9E9E07'}
+        - {name: Gold, hex: '#A29061'}
+        - {name: Silver, hex: '#A7A9AC'}
+        - {name: Lilac Posies, hex: '#A8007A'}
+        - {name: Summer Sky, hex: '#A8CEE2'}
+        - {name: Love Letter, hex: '#C9262D'}
+        - {name: Lady Bug, hex: '#CE1126'}
+        - {name: Lulu Lavender, hex: '#D1A0CC'}
+        - {name: New Sprout, hex: '#D1ED77'}
+        - {name: Desert Sand, hex: '#D8B596'}
+        - {name: Shimmer}
+        - {name: Rose Bud, hex: '#EA0F6B'}
+        - {name: Tangelo, hex: '#F47C00'}
+        - {name: Angel Pink, hex: '#FCBFC9'}
+        - {name: Dandelion, hex: '#FCD116'}
+        - {name: Clear}
+        - {name: Morocco, hex: '#FE471A'}
+        - {name: Electric Pink, hex: '#FF4BC4'}
+        - {name: Electric Coral, hex: '#FF5FA1'}
+        - {name: Electric Orange, hex: '#FFAC4E'}
+    # The page says eight colours and shows seven.
+    - set: Walnut Ink
+      url: https://www.imaginecrafts.com/walnut-ink
+      paints:
+        - {name: Walnut, hex: '#6B3021'}
+        - {name: Cornflower, hex: '#8DA9C9'}
+        - {name: Eucalyptus, hex: '#9E9959'}
+        - {name: Lilac, hex: '#CCAFB7'}
+        - {name: Willow, hex: '#D6CE49'}
+        - {name: Terra Cotta, hex: '#ED8A00'}
+        - {name: Cherry Blossom, hex: '#F4C9C9'}
+    - set: GlazOn
+      url: https://www.imaginecrafts.com/glazon
+      paints:
+        GZ-000-001: {name: Original}
+        GZ-000-003: {name: Matte}
+        GZ-000-007: {name: Vintage}
+    # The sprays. The same three come in a bottle with a dauber: TS-DAU-001, 003 and 005.
+    - set: GooseBumps
+      url: https://www.imaginecrafts.com/goosebumps
+      paints:
+        TS-000-001: {name: Original}
+        TS-000-003: {name: Matte}
+        TS-000-005: {name: Shimmer}
+    - set: Creative Medium
+      url: https://www.imaginecrafts.com/learn-creative-medium
+      paints:
+        - {name: Original}
+        - {name: Shimmer}
+        - {name: Vintage}
+        - {name: Metallic Gold}
+        - {name: Metallic Silver}
+        - {name: Iridescent Purple}
+        - {name: Iridescent Turquoise}
+    # The page tells of it and names these four of its fifteen colours; the shop has it no more.
+    - set: StazOn Studio Glaze
+      url: https://www.imaginecrafts.com/learn-stazon-studio-glaze-display-set
+      status: suspected-discontinued
+      paints:
+        - {name: Jet Black}
+        - {name: Metallic Gold}
+        - {name: Metallic Silver}
+        - {name: Cotton White}

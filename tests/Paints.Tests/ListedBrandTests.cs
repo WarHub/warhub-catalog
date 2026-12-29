@@ -484,6 +484,8 @@ public class ListedBrandTests
     [InlineData("10.001", "9900000100018")]
     [InlineData("10001", "9900000100018")]
     [InlineData("1001", "9900000010010")]
+    [InlineData("101", "9900000001018")]
+    [InlineData("X101", null)]
     [InlineData("AMIG1001", "9900000010010")]
     [InlineData("X-10001", "9900000100018")]
     [InlineData("X-1001", null)]
