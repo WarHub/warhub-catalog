@@ -40,7 +40,7 @@ internal sealed partial record StatedRecord(Product Product, Remark? BarcodeDoub
             Status = status, StatusBasis = statusBasis,
             Availability = rows.First("availability", row => Lifecycle.IsOnSale(row) && row.Stated.Availability is { Length: > 0 } and not "unknown" ? row.Stated.Availability : null),
             PriceGbp = Price(priced?.Stated.PriceGbp), PriceUsd = Price(priced?.Stated.PriceUsd), PriceEur = Price(priced?.Stated.PriceEur), PriceCad = Price(priced?.Stated.PriceCad),
-            PriceDate = priced is null ? null : priced.CopiedOn ?? priced.Stated.PriceSince ?? priced.Stated.FirstSeen,
+            PriceDate = priced?.Stated.PriceDate,
             Url = rows.First("url", UrlOf), ImageUrl = rows.First("imageUrl", PictureOf),
             Contents = contents, ContentsFrom = contentsFrom,
             Evidence = Join.Sorted(entity.Members.Select(row => row.Stated.Key)),

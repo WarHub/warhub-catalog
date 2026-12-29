@@ -30,6 +30,8 @@ public sealed record Enrichment
     public decimal? PriceGbp { get; init; }
     public decimal? PriceUsd { get; init; }
     public decimal? PriceEur { get; init; }
+    /// <summary>The first day on which the maker is known to have asked this price.</summary>
+    public DateOnly? PriceDate { get; init; }
     public string? Ean { get; init; }
     /// <summary>Who states the barcode, where that is not <see cref="Source"/>.</summary>
     public string? EanFrom { get; init; }
@@ -58,6 +60,7 @@ public sealed record Addition
     public decimal? PriceGbp { get; init; }
     public decimal? PriceUsd { get; init; }
     public decimal? PriceEur { get; init; }
+    public DateOnly? PriceDate { get; init; }
     public string? Ean { get; init; }
     public string? EanFrom { get; init; }
     public IReadOnlyList<string> AdditionalEans { get; init; } = [];

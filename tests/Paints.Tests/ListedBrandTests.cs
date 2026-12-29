@@ -1,3 +1,4 @@
+using System.Globalization;
 using WarHub.Catalog.Core;
 using static WarHub.Catalog.Paints.Tests.Small;
 
@@ -147,10 +148,10 @@ public class ListedBrandTests
     public void Facts_are_taken_from_the_maker_then_from_the_archive_and_people_have_the_last_word()
     {
         const string Stated = "source: mfr-acme, sourceUrl: https://a, ean: '9900000000028', imageUrl: https://a/new.png, priceEur: 3.5, itemNumber: I-1, additionalEans: ['9900000000042']";
-        var published = Was("acme/red", "Red", code: "A1", ean: "9900000000011") with { ImageUrl = "https://a/old.png", PriceUsd = 4m, PriceCad = 5m, Skus = [new() { Code = "I-0" }], SoldSeparately = false, SupersededBy = "acme/gone", AdditionalEans = ["9900000000042"] };
+        var published = Was("acme/red", "Red", code: "A1", ean: "9900000000011") with { ImageUrl = "https://a/old.png", Skus = [new() { Code = "I-0" }], SoldSeparately = false, SupersededBy = "acme/gone", AdditionalEans = ["9900000000042"] };
         var small = new Small { Upstream = ["Red|A1|Base|#FF0000"], Enrich = $"{{Red|Base: {{{Stated}}}}}", Published = [published] };
         var paint = small.Paint;
-        Assert.Equal(("9900000000028", "https://a/new.png", 3.5m, 4m, 5m, "I-1"), (paint.Ean, paint.ImageUrl, paint.PriceEur, paint.PriceUsd, paint.PriceCad, Assert.Single(paint.Skus).Code));
+        Assert.Equal(("9900000000028", "https://a/new.png", 3.5m, "I-1"), (paint.Ean, paint.ImageUrl, paint.PriceEur, Assert.Single(paint.Skus).Code));
         // People still scan the old pot. What people once decided goes when they take it back.
         Assert.Equal(["9900000000011", "9900000000042"], paint.AdditionalEans);
         Assert.Equal((null, null), (paint.SoldSeparately, paint.SupersededBy));
@@ -165,6 +166,35 @@ public class ListedBrandTests
 
         var silent = new Small { Upstream = small.Upstream, Published = small.Published }.Paint;
         Assert.Equal(("9900000000011", "https://a/old.png", "I-0"), (silent.Ean, silent.ImageUrl, Assert.Single(silent.Skus).Code));
+    }
+
+    [Theory]
+    [InlineData("Usd 4 2026-01-01", "Usd 5 2026-05-05", "Usd 5 2026-05-05")]
+    [InlineData("Usd 4 2026-01-01", "Usd 4 2026-05-05", "Usd 4 2026-05-05")] // it asked something else in between
+    [InlineData("Usd 4 2026-01-01", "Eur 4 2026-05-05", "Eur 4 2026-05-05")]
+    [InlineData("Usd 4 2026-01-01", "", "Usd 4 2026-01-01")]
+    [InlineData("Usd 4 ", "Usd 4 2026-05-05", "Usd 4 2026-05-05")]
+    [InlineData("Usd 4 ", "", "Usd 4 ")]
+    [InlineData("", "", "")]
+    public void A_price_and_its_day_stay_together(string published, string stated, string expected)
+    {
+        var fields = stated.Split(' ') is [var currency, var amount, var day] ? $"price{currency}: {amount}, priceDate: '{day}'" : "";
+        var small = new Small { Upstream = ["Red|A1|Base|#FF0000"], Enrich = $"{{Red|Base: {{source: mfr-acme, {fields}}}}}", Published = [Priced(Was("acme/red", "Red", code: "A1"), published)] };
+        Assert.Equal(Priced(small.Paint with { PriceUsd = null, PriceEur = null, PriceDate = null }, expected), small.Paint);
+
+        static Paint Priced(Paint paint, string price) => price.Split(' ') is not [var currency, var amount, var day] ? paint : paint with
+        {
+            PriceUsd = currency == "Usd" ? decimal.Parse(amount, CultureInfo.InvariantCulture) : null,
+            PriceEur = currency == "Eur" ? decimal.Parse(amount, CultureInfo.InvariantCulture) : null,
+            PriceDate = day.Length > 0 ? DateOnly.Parse(day, CultureInfo.InvariantCulture) : null,
+        };
+    }
+
+    [Fact]
+    public void A_paint_takes_no_price_from_a_second_page_when_the_first_has_one()
+    {
+        var paint = new Small { Additions = "[{name: Red, set: Base, source: mfr-acme, sourceUrl: a, priceEur: 3, priceDate: '2026-01-01'}]", Enrich = "{Red|Base: {source: mfr-acme, priceUsd: 4, priceDate: '2026-05-05'}}" }.Paint;
+        Assert.Equal((3m, null, new DateOnly(2026, 1, 1)), (paint.PriceEur, paint.PriceUsd, paint.PriceDate));
     }
 
     [Fact]

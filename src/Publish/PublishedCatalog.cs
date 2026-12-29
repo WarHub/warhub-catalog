@@ -146,6 +146,7 @@ public sealed record PublishedCatalog
         PriceUsd = paint.PriceUsd,
         PriceEur = paint.PriceEur,
         PriceCad = paint.PriceCad,
+        PriceDate = paint.PriceDate,
         Status = paint.Status,
         StatusBasis = paint.StatusBasis,
         StatusDate = paint.StatusDate,

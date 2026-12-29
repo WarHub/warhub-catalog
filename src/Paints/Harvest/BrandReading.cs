@@ -97,7 +97,8 @@ internal sealed class BrandReading
         var gone = paints.Where(row => row.MissStreak > 0).ToList();
         if (isNumbered) dropped.UnionWith(gone.Select(row => (row.Url, row.Sku?.TrimStart('0'))));
         else droppedPages.UnionWith(gone.Select(row => row.Url));
-        return paints;
+        // The first page of a paint counts most: one that is there, or else the one that was there last.
+        return [.. paints.OrderBy(row => row.MissStreak)];
     }
 
     /// <summary>

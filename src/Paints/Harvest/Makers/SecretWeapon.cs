@@ -15,7 +15,7 @@ internal static partial class SecretWeapon
         brand.Read(brand.Rows("arc-secret-weapon", IsPaint), (row, page) =>
         {
             var title = Title().Match(page.Name);
-            var paint = brand.Placed(row, page with { PriceUsd = null });
+            var paint = brand.Placed(row, page);
             if (!title.Success || paint.Set.Length == 0) return "a name or a shelf of no range of its paints";
             var said = title.Groups["finish"].Value;
             paint = paint with
@@ -26,7 +26,7 @@ internal static partial class SecretWeapon
             };
             if (!now.Remove(page.ProductCode!, out var sold)) return paint with { Status = Status.Discontinued, SourceUrl = $"https://web.archive.org/web/{row.Hints["archiveTimestamp"].Text}/{row.Url}" };
             var shop = sold.Page();
-            return paint with { SourceUrl = shop.SourceUrl, Source = shop.Source, PriceUsd = shop.PriceUsd, ImageUrl = paint.ImageUrl ?? shop.ImageUrl };
+            return paint.PricedAs(shop) with { SourceUrl = shop.SourceUrl, Source = shop.Source, ImageUrl = paint.ImageUrl ?? shop.ImageUrl };
         }, code: CodeOf);
         foreach (var row in now.Values) brand.Refuse(row, "a number that the maker's own shop did not have");
     }

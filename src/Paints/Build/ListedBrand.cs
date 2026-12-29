@@ -124,6 +124,8 @@ internal static class ListedBrand
         // A paint that is only sold in a box has no barcode, and one that got another label left its number to that.
         var hasOwn = paint.SoldSeparately != false && draft.Decision?.SupersededBy is null;
         var ean = (hasOwn ? brand.Maker.UnstatedBarcodeOf(paint.ProductCode) : null) ?? paint.Ean ?? entry?.Ean;
+        // One date is true of all prices, so they come from one place.
+        var priced = paint.PriceDate is null ? entry : null;
         // The maker's page says what is in the pot, then the list, then the range.
         var contents = new NetContents(entry?.VolumeMl, entry?.WeightG, entry?.Container)
             .Over(NetContents.Of(paint.Details).Over(new(range?.VolumeMl, null, range?.Container)));
@@ -135,9 +137,10 @@ internal static class ListedBrand
             AdditionalEans = Merge.Others(ean, [.. paint.AdditionalEans, .. entry?.AdditionalEans ?? []]),
             Skus = paint.Skus.Count > 0 ? paint.Skus : Skus(entry?.ItemNumber),
             ImageUrl = paint.ImageUrl ?? entry?.ImageUrl,
-            PriceGbp = paint.PriceGbp ?? entry?.PriceGbp,
-            PriceUsd = paint.PriceUsd ?? entry?.PriceUsd,
-            PriceEur = paint.PriceEur ?? entry?.PriceEur,
+            PriceGbp = paint.PriceGbp ?? priced?.PriceGbp,
+            PriceUsd = paint.PriceUsd ?? priced?.PriceUsd,
+            PriceEur = paint.PriceEur ?? priced?.PriceEur,
+            PriceDate = paint.PriceDate ?? priced?.PriceDate,
             SupersededBy = paint.SupersededBy ?? entry?.SupersededBy,
             Details = paint.Details.Holding(contents),
         });
@@ -167,6 +170,7 @@ internal static class ListedBrand
         PriceGbp = addition.PriceGbp,
         PriceUsd = addition.PriceUsd,
         PriceEur = addition.PriceEur,
+        PriceDate = addition.PriceDate,
         SupersededBy = addition.SupersededBy,
         StatedBy = addition.StatedBy,
     };

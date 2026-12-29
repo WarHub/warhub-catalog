@@ -9,7 +9,7 @@ internal static class Merge
     /// What the sources say today over what was published. A fact they no longer state is kept; what people decided is not,
     /// because a decision can be taken back.
     /// </summary>
-    public static Paint Onto(this Paint fresh, Paint published) => fresh with
+    public static Paint Onto(this Paint fresh, Paint published) => fresh.PricedAfter(published) with
     {
         Id = published.Id,
         FirstSeen = published.FirstSeen,
@@ -21,12 +21,12 @@ internal static class Merge
         AdditionalEans = Others(fresh.Ean ?? published.Ean, [published.Ean, .. fresh.AdditionalEans, .. published.AdditionalEans]),
         Skus = fresh.Skus.Count > 0 ? fresh.Skus : published.Skus,
         ImageUrl = fresh.ImageUrl ?? published.ImageUrl,
-        PriceGbp = fresh.PriceGbp ?? published.PriceGbp,
-        PriceUsd = fresh.PriceUsd ?? published.PriceUsd,
-        PriceEur = fresh.PriceEur ?? published.PriceEur,
-        PriceCad = fresh.PriceCad ?? published.PriceCad,
         Details = fresh.Details.ColouredBy(published.Details).Holding(NetContents.Of(fresh.Details).Over(NetContents.Of(published.Details))),
     };
+
+    /// <summary>The prices of one paint have one date, so they change together, and an old one in another currency goes.</summary>
+    private static Paint PricedAfter(this Paint fresh, Paint published) => (fresh.PriceGbp ?? fresh.PriceUsd ?? fresh.PriceEur ?? fresh.PriceCad) is not null ? fresh
+        : fresh with { PriceGbp = published.PriceGbp, PriceUsd = published.PriceUsd, PriceEur = published.PriceEur, PriceCad = published.PriceCad, PriceDate = published.PriceDate };
 
     /// <summary>A paint of the list with what its maker's shop, or people, say of it. The list has only its name, its colour and at times its code.</summary>
     public static Paint And(this Paint listed, Paint stated) => listed.Onto(stated) with

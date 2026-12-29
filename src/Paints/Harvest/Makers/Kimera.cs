@@ -37,7 +37,7 @@ internal static partial class Kimera
     /// <summary>A line is <c>PB16 – Turquoise Deep</c>. Only in the second expansion set a paint has a pigment of its own, which is its number.</summary>
     private static Addition InBox(BrandReading brand, Observation box, string line)
     {
-        var page = box.Page() with { Name = Pigments().Replace(line, ""), ProductCode = null, ImageUrl = null, PriceEur = null };
+        var page = box.Page().PricedAs(null) with { Name = Pigments().Replace(line, ""), ProductCode = null, ImageUrl = null };
         var paint = brand.Placed(box, page, box.Sku);
         return paint.Set == "Kimera Kolors Expansion Set 2" ? paint with { ProductCode = OnePigment().Match(line) is { Success: true } one ? one.Groups[1].Value : null } : paint;
     }
