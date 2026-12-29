@@ -122,6 +122,21 @@ public class TradeProductsTests
             JsonSerializer.Serialize(products[0].Hints["supersedes"].As<JsonElement[]>(), Json.Strict));
     }
 
+    [Fact]
+    public void An_old_code_stays_known_when_its_workbook_has_left_the_site()
+    {
+        Observation Stored(string code, params string[] old) => new()
+        {
+            Key = $"gw:{code}", Name = "OLD", FirstSeen = Day, Hints = new() { ["supersedes"] = Hint.Of(old.Select(was => new OldCode(was, Ssc: "10-01", ChangedOn: Day)).ToList()) },
+        };
+        var products = Products(Change(C, 3, B, 2), Row(UnitBarcodes, D) with { Barcode = Ean(4) }, Change("99100000005", 5, "99100000008", 8));
+        // The first keeps A beside B. The second had B, which is the first one's now, and the last is not in the files any more.
+        var rows = TradeProducts.WithFormerCodes(products, [Stored(C, A, B), Stored(D, B), Stored("99100000007", "99100000006")]);
+        var former = rows.Where(row => !row.Archived).Select(row => (row.Id, Old: row.Hints["supersedes"].As<List<OldCode>>() ?? [])).ToList();
+        Assert.Equal([$"{C}: {A} {B}", $"{D}: ", "99100000005: 99100000008"], former.Select(row => $"{row.Id}: {string.Join(' ', row.Old.Select(old => old.ProductCode))}").ToList());
+        Assert.Equal(Day, rows[0].Hints["supersedes"].As<List<OldCode>>()![0].ChangedOn);
+    }
+
     [Theory]
     [InlineData("979-10-90636-07-1", "9791090636071")] // a book
     [InlineData("036000291452", null)] // somebody's whole barcode of 12 digits

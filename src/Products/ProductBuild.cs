@@ -37,6 +37,16 @@ public static class ProductBuild
 {
     public static ProductResult Run(ProductInputs inputs)
     {
+        // The registers speak of codes, and which products have them is known only when the products are made.
+        var made = Make(inputs);
+        if (made.Proposals.Taken.Count == 0) return made;
+        var matches = inputs.Decisions.Matches;
+        var links = matches.Supersessions.Concat(made.Proposals.Taken).ToDictionary(StringComparer.Ordinal);
+        return Make(inputs with { Decisions = inputs.Decisions with { Matches = matches with { Supersessions = links } } }) with { Proposals = made.Proposals };
+    }
+
+    private static ProductResult Make(ProductInputs inputs)
+    {
         var decisions = inputs.Decisions;
         var review = new Review();
         var (listings, joined) = JoinRows(inputs, review);

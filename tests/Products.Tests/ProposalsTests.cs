@@ -43,8 +43,8 @@ public class ProposalsTests
         Add("1001");
         Add("1002", Old("1001"));
         var made = Made();
-        Assert.Equal(Link("1001", "1002"), made.ReadyToPromote);
-        Assert.Equal(1, made.Summary["ready"]);
+        Assert.Equal(Link("1001", "1002"), made.Taken);
+        Assert.Equal(1, made.Summary["taken"]);
         Assert.Equal(0, made.Summary["conflicting"]);
         var proposal = Assert.Single(made.Proposals);
         rows.Add(rows[1]); // said twice, it is one proposal
@@ -53,7 +53,7 @@ public class ProposalsTests
     }
 
     [Theory]
-    [InlineData("Magazine 7", "en", "Magazine 7 (English)", "en", "ready")]
+    [InlineData("Magazine 7", "en", "Magazine 7 (English)", "en", "taken")]
     [InlineData("Magazine 7", "en", "Magazine 19", "en", "other-edition")] // the magazine of the same month a year later
     [InlineData("Magazine 7", "en", "Magazine 7", "de", "other-edition")]
     public void Another_language_or_number_is_no_successor(string name, string language, string newName, string newLanguage, string bucket)
@@ -61,7 +61,7 @@ public class ProposalsTests
         Add("1001", name, language, Row("1001"));
         Add("1002", newName, newLanguage, Row("1002", Old("1001")));
         Assert.Equal([$"1001 > iron/1002: {bucket}"], Buckets());
-        Assert.Equal(bucket == "ready" ? 1 : 0, Made().ReadyToPromote.Count);
+        Assert.Equal(bucket == "taken" ? 1 : 0, Made().Taken.Count);
     }
 
     [Fact]
@@ -73,7 +73,7 @@ public class ProposalsTests
         Assert.Equal(["1001 > iron/1002: already-declared"], Buckets(Link("1001", "1002")));
         Assert.Equal(["1001 > iron/1002: retired-already-declared"], Buckets(Link("1001", "gone")));
         Assert.Equal(["1001 > iron/1002: contradicts-declared"], Buckets(Link("1002", "1001")));
-        Assert.Empty(Made(Link("1002", "1001")).ReadyToPromote);
+        Assert.Empty(Made(Link("1002", "1001")).Taken);
         products[0] = products[0] with { SupersededBy = "iron/1003" }; // as a shop shows
         Assert.Equal(["1001 > iron/1002: retired-already-declared"], Buckets());
         Assert.Equal(["1001 > iron/1002: already-declared"], Buckets(Link("1001", "1002")));
@@ -89,13 +89,13 @@ public class ProposalsTests
     }
 
     [Fact]
-    public void A_product_with_two_old_codes_is_ready_once()
+    public void A_product_with_two_old_codes_has_one_successor()
     {
         Add("1001", Row("1001"), Row("1005"));
         Add("1002", Old("1001"));
         Add("1003", Old("1005"));
-        Assert.Equal(["1001 > iron/1002: ready", "1005 > iron/1003: ready"], Buckets());
-        Assert.Equal(Link("1001", "1003"), Made().ReadyToPromote);
+        Assert.Equal(["1001 > iron/1002: taken", "1005 > iron/1003: taken"], Buckets());
+        Assert.Equal(Link("1001", "1003"), Made().Taken);
     }
 
     [Fact]
@@ -107,11 +107,11 @@ public class ProposalsTests
         Add("1003", Old("1001"));
         Assert.Equal(["1001 > iron/1003: conflicting", "1001 > iron/1004: conflicting", "1009 > : surviving-entity-unresolved", "1000 > : surviving-entity-unresolved"], Buckets());
 
-        // What a person copies stands by the ids of the old products, as in the file that it goes to.
+        // The links stand by the ids of the old products, as in the file that it goes to.
         Add("1008", Row("1008"), Row("1005"));
         Add("1006");
         Add("1007", Old("1005") + ", " + Old("1006"));
-        Assert.Equal(["iron/1006", "iron/1008"], Made().ReadyToPromote.Keys.ToList());
+        Assert.Equal(["iron/1006", "iron/1008"], Made().Taken.Keys.ToList());
     }
 
     [Fact]
@@ -129,7 +129,7 @@ public class ProposalsTests
 
         // And here in a third one.
         Add("1003", Row("1003"), Bench.Row("shop", id: "x") is var row ? row with { Stated = row.Stated with { Sku = "1001" } } : row);
-        Assert.Equal(["1001 > iron/1002: ready"], Buckets());
+        Assert.Equal(["1001 > iron/1002: taken"], Buckets());
         Assert.Equal("iron/1003", Made().Proposals[0].RetiredEntity);
         Add("1000", Bench.Row("shop", id: "y") is var other ? other with { Stated = other.Stated with { Sku = "1001" } } : other);
         Assert.Equal("iron/1000", Made().Proposals[0].RetiredEntity); // of several the first by id
@@ -149,7 +149,7 @@ public class ProposalsTests
     }
 
     [Theory]
-    [InlineData("A", "B", "A", "1001 > iron/9902: ready", "1001 > iron/6002: regional-variant")] // it kept the short code
+    [InlineData("A", "B", "A", "1001 > iron/9902: taken", "1001 > iron/6002: regional-variant")] // it kept the short code
     [InlineData("X", "B", "C", "1001 > iron/6002: stale-register-row", "1001 > iron/9902: stale-register-row")]
     [InlineData("A", "A", "A", "1001 > iron/6002: conflicting", "1001 > iron/9902: conflicting")]
     [InlineData(null, "B", "C", "1001 > iron/6002: conflicting", "1001 > iron/9902: conflicting")]
@@ -168,7 +168,7 @@ public class ProposalsTests
         Add("6001");
         Add("6002", Old("6001"));
         Add("9902", Old("6001"));
-        Assert.Equal(["6001 > iron/6002: ready", "6001 > iron/9902: regional-variant"], Buckets());
+        Assert.Equal(["6001 > iron/6002: taken", "6001 > iron/9902: regional-variant"], Buckets());
         Assert.Equal(["6001 > iron/9902: regional-variant", "6001 > iron/6002: already-declared"], Buckets(Link("6001", "6002")));
         Add("9903", Old("6001")); // it differs in more than the region
         Assert.All(Buckets(), bucket => Assert.EndsWith("conflicting", bucket, StringComparison.Ordinal));
@@ -191,8 +191,8 @@ public class ProposalsTests
         Add("1004", Old("1005")); // a line beside the circle
         Add("1005");
         Add("1006", Old("1004"));
-        Assert.Equal(["1004 > iron/1006: ready", "1005 > iron/1004: ready", "1001 > iron/1002: conflicting", "1002 > iron/1003: conflicting", "1003 > iron/1001: conflicting"], Buckets());
+        Assert.Equal(["1004 > iron/1006: taken", "1005 > iron/1004: taken", "1001 > iron/1002: conflicting", "1002 > iron/1003: conflicting", "1003 > iron/1001: conflicting"], Buckets());
         // One of its links may be declared already.
-        Assert.Equal(["1004 > iron/1006: ready", "1005 > iron/1004: ready", "1002 > iron/1003: conflicting", "1003 > iron/1001: conflicting", "1001 > iron/1002: already-declared"], Buckets(Link("1001", "1002")));
+        Assert.Equal(["1004 > iron/1006: taken", "1005 > iron/1004: taken", "1002 > iron/1003: conflicting", "1003 > iron/1001: conflicting", "1001 > iron/1002: already-declared"], Buckets(Link("1001", "1002")));
     }
 }

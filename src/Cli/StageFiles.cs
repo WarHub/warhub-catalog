@@ -12,7 +12,7 @@ public static class StageFiles
 {
     private const string RosterHeader = "Written by `warhub products` from what Games Workshop's files and shop, and other shops, say of its paints.\nCorrect a fact in data/paints/overrides.yaml, not here.";
     private const string RehomedHeader = "Written by `warhub products`: what stands elsewhere than its source has it. Nothing here waits for a decision.";
-    private const string ProposalsHeader = "Written by `warhub products`: which product took the place of which, by Games Workshop's registers of changed codes.\nLook at a sample of `readyToPromote`, then copy it into `supersessions` of data/catalog/matches.yaml.";
+    private const string ProposalsHeader = "Written by `warhub products`: what Games Workshop's registers say of changed codes.\nThe products have the links under `taken`. Where one is wrong, put the right one into `supersessions` of data/catalog/matches.yaml.";
     private const string HarvestHeader = "Written by `warhub paints`: what shops and printed lists say of these paints.\n"
         + "A paint of data/paints/lists/ stands here only where more is known of it. What `candidates` lists went nowhere.";
     private const string BrandHeader = "Written by `warhub paints`. Correct a fact in data/paints/overrides.yaml, not here.";
@@ -51,5 +51,5 @@ public static class StageFiles
 
     public static string Summary(ProductResult made) =>
         $"{made.Products.Count} products of {made.Products.DistinctBy(product => product.Manufacturer, StringComparer.Ordinal).Count()} makers, {made.Categories.Summary.Undecided} without a category; " +
-        $"for people: {made.Review.Conflicts.Count} conflicts, {made.Categories.Conflicts.Count} disagreements, {made.Proposals.ReadyToPromote.Count} supersessions";
+        $"for people: {made.Review.Conflicts.Count} conflicts, {made.Categories.Conflicts.Count} disagreements";
 }

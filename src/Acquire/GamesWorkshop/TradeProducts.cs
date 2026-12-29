@@ -62,6 +62,22 @@ public static class TradeProducts
         return [.. products.Values];
     }
 
+    /// <summary>
+    /// With the old codes that only the stored rows still name: a workbook leaves the site, and the change that it told of stays
+    /// true. A code that a file gives to another product now is not kept.
+    /// </summary>
+    public static IReadOnlyList<Row> WithFormerCodes(IReadOnlyList<Row> products, IReadOnlyList<Observation> stored)
+    {
+        var named = products.SelectMany(product => OldCodes(product.Hints)).Select(old => old.ProductCode).ToHashSet(StringComparer.Ordinal);
+        var known = stored.ToDictionary(row => row.ItemId, row => row.Hints, StringComparer.Ordinal);
+        foreach (var product in products)
+            if (known.TryGetValue(product.Id, out var hints) && OldCodes(hints).Where(old => !named.Contains(old.ProductCode)).ToList() is { Count: > 0 } former)
+                product.Hints["supersedes"] = Hint.Of(OldCodes(product.Hints).Concat(former).OrderBy(old => old.ProductCode, StringComparer.Ordinal).ToList());
+        return products;
+    }
+
+    private static List<OldCode> OldCodes(Hints hints) => hints["supersedes"].As<List<OldCode>>() ?? [];
+
     private static Line? ToLine(TradeRow row)
     {
         var code = row.Code!;
