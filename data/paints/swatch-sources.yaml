@@ -4217,3 +4217,52 @@ floquil:
         '330009': {x: 343.1, y: 304.4}
         '330010': {x: 343.1, y: 326.4}
       sample: {x0: 0.3, y0: 0.3, x1: 0.7, y1: 0.7}
+# The name stands in the middle of each chip, so its upper edge is read. The chips of the metallics and of the paints that change
+# colour show a shine. That of Alphanamel's Vermilion is dark red, though it says Pantone 166 C, an orange: it is left out.
+alpha-6:
+  charts:
+  - id: alphanamel-2021
+    type: grid-image
+    set: Alphanamel
+    url: https://alpha6corporation.com/wp-content/uploads/2021/07/DL_Alphanamel_rgb.png
+    grid: {originX: 153, originY: 386, cellWidth: 315, cellHeight: 102.35, cols: 3, rows: 18}
+    skipCells: [11]
+    names:
+      [ Alpha White, Alpha Red, Wine, Light Grey, Dark Pink, Dark Red, Alpha Grey, Hot Pink, Oxide, Dark Grey,
+        Raspberry Sherbet, McKeag's Black, Blackberry Sherbet, Burnt Orange, Dark Olive, Violet, Blood Orange,
+        Chocolate Brown, Alpha Purple, Alpha Orange, Medium Brown, Meyer's Dark Blue, Orange Sherbet, Army Green,
+        Alpha Blue, Blush, Chartreuse, Light Blue, Tan, Olive, Baby Blue, Dark Yellow, Alpha Green,
+        Blueberry Sherbet, Imitation Gold, Monster Green, Aqua, Alpha Yellow, DoRr's Green, Light Teal,
+        Liquid Sunshine, Mint, Dark Teal, Lemon Sherbet, Jadeite, Bright Teal, Ivory, Electroshock Pink,
+        Electroshock Red, Electroshock Orange, Electroshock Yellow, Electroshock Green, Electroshock Blue ]
+    sample: {x0: 0.05, y0: 0.05, x1: 0.92, y1: 0.12}
+  - id: alphakrylik-2024
+    type: grid-image
+    set: Alphakrylik
+    url: https://alpha6corporation.com/wp-content/uploads/2024/11/AlphanamelAlphakrylik_colorchart.jpg
+    grid: {originX: 1198, originY: 183, cellWidth: 149, cellHeight: 47.35, cols: 3, rows: 20}
+    skipCells: [55, 56, 57, 58, 59]
+    names:
+      [ Jet Black, Light Blue, Baby Blue, Dark Grey, Alpha Blue, Turquoise, Alpha Grey, Ultramarine, Peacock,
+        Light Grey, Dark Blue, Dark Green, Alpha White, Alpha Purple, Alpha Green, Ivory, Concord, Monster Green,
+        Lemon Sherbet, Burgundy, Slime Green, Alpha Yellow, Hot Pink, Mint, Dark Yellow, Fuchsia, Army Green,
+        Orange Sherbet, Violet, Dark Olive, Light Orange, Blackberry Sherbet, Chocolate, Alpha Orange,
+        Raspberry Sherbet, Medium Brown, Dark Orange, Dark Pink, Burnt Caramel, Vermilion, Coral, Caramel, Alpha Red,
+        Burnt Orange, Rustique, Brick Red, Oxide, Goldenrod, Electroshock Magenta, Electroshock Pink,
+        Electroshock Red, Electroshock Yellow, Electroshock Green, Electroshock Blue, Electroshock Orange ]
+    sample: {x0: 0.05, y0: 0.07, x1: 0.9, y1: 0.15}
+  - id: alphaflex-2022
+    type: grid-image
+    set: AlphaFlex
+    url: https://alpha6corporation.com/wp-content/uploads/2022/09/DL_AlphaFlex_rgb.jpg
+    grid: {originX: 160, originY: 364, cellWidth: 310.3, cellHeight: 98.8, cols: 3, rows: 21}
+    skipCells: [48, 49, 50, 51, 52, 60, 61, 62]
+    names:
+      [ Jet Black, Aqua, Sea Foam, Dark Grey, French Blue, Turquoise, Medium Grey, Light Blue, Peacock, Taupe,
+        Alpha Blue, Dark Green, Alpha White, Ultramarine, Alpha Green, Ivory, Dark Blue, Monster Green,
+        Lemon Sherbet, Concord, Slime Green, Alpha Yellow, Alpha Purple, Mint Green, Dark Yellow, Hot Pink, Sage,
+        Orange Sherbet, Fuchsia, Army Green, Peach, Violet, Dark Olive, Alpha Orange, Blackberry Sherbet,
+        Medium Brown, Dark Orange, Raspberry Sherbet, Burnt Caramel, Vermilion, Dark Pink, Caramel, Alpha Red, Coral,
+        Rustique, Brick Red, Burgundy, Goldenrod, Electroshock Orange, Electroshock Magenta, Electroshock Pink,
+        Electroshock Red, Electroshock Yellow, Electroshock Green, Electroshock Blue ]
+    sample: {x0: 0.05, y0: 0.05, x1: 0.92, y1: 0.12}
