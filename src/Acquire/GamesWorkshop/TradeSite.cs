@@ -35,7 +35,7 @@ public static partial class TradeSite
         var rows = TradeSheets.WithLostZeros([.. files.SelectMany(file => file.Rows)]);
         var events = Register.EventsIn(rows);
         sideFiles["register.jsonl"] = JsonLines.Write(Register.Fold([.. run.Data.GwRegister, .. events]));
-        var products = TradeProducts.Of(rows, events, maker);
+        var products = TradeProducts.WithFormerCodes(TradeProducts.Of(rows, events, maker), run.Data.Evidence(run.Source.Id));
         counts["rows"] = rows.Count;
         counts["archived"] = products.Count(product => product.Archived);
         return new(products, Full: false) { SideFiles = sideFiles, Counts = counts };

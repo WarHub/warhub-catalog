@@ -76,6 +76,11 @@ public class TradeSiteTests
 
             """;
         folder.Write("evidence/products/mfr-gw-trade/register.jsonl", Stored);
+        folder.Write("evidence/products/mfr-gw-trade/observations.jsonl", $$"""
+            {"source":"mfr-gw-trade","lastRead":"2026-09-01","extractor":"gw-trade-sheets"}
+            {"id":"{{A}}","name":"FIRST","hints":{"supersedes":[{"productCode":"{{B}}"}]},"firstSeen":"2026-09-01"}
+
+            """);
         var server = new TradeServer(["b/Two.xlsx", "a/Map.pdf", "a/One.XLSX"], ["b/Two.xlsx", "b/Copy.xlsx"]);
         server.Files["/a/One.XLSX"] = Workbook(A, "FIRST");
         server.Files["/b/Two.xlsx"] = server.Files["/b/Copy.xlsx"] = Workbook(A, "SECOND");
@@ -83,7 +88,8 @@ public class TradeSiteTests
 
         Assert.Equal(("FIRST", "acme", false), (sweep.Rows.Single().Name, sweep.Rows.Single().Manufacturer, sweep.Full));
         Assert.Equal("/a/One.XLSX /b/Copy.xlsx /b/Two.xlsx", string.Join(' ', server.Asked.Skip(4)));
-        // The register keeps what workbooks said that have left the site.
+        // The register and the rows keep what workbooks said that have left the site.
+        Assert.Equal(new OldCode(B), Assert.Single(sweep.Rows.Single().Hints["supersedes"].As<List<OldCode>>()!));
         Assert.Equal(Stored, sweep.SideFiles!["register.jsonl"], ignoreLineEndingDifferences: true);
         Assert.StartsWith("# ", sweep.SideFiles["inventory.yaml"], StringComparison.Ordinal);
         Assert.EndsWith("""

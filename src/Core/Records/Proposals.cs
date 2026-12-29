@@ -3,15 +3,15 @@ using System.Text.Json.Serialization;
 namespace WarHub.Catalog.Core;
 
 /// <summary>
-/// <c>review/supersession-proposals.yaml</c>: products that Games Workshop's registers say were replaced. A person copies
-/// what is ready into <c>matches.yaml</c>.
+/// <c>review/supersession-proposals.yaml</c>: what Games Workshop's registers say of changed codes, and what
+/// <c>warhub products</c> makes of it.
 /// </summary>
 public sealed record ProposalsFile
 {
     /// <summary>By bucket, how many.</summary>
     public required IReadOnlyDictionary<string, int> Summary { get; init; }
-    /// <summary>By the id of the retired product, that of the surviving one.</summary>
-    public required IReadOnlyDictionary<string, string> ReadyToPromote { get; init; }
+    /// <summary>The links that the products have from here: by the id of the retired one, that of the surviving one.</summary>
+    public required IReadOnlyDictionary<string, string> Taken { get; init; }
     public required IReadOnlyList<Proposal> Proposals { get; init; }
 }
 

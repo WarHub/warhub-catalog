@@ -186,10 +186,26 @@ public class ReportTests
         Assert.Null(Made("{}").SettingsBasis);
     }
 
+    private const string Register = "{supersedes: [{productCode: '1001', ean: null, ssc: null, changedOn: null}]}";
+
+    [Fact]
+    public void What_a_register_says_of_two_products_links_them_unless_people_say_otherwise()
+    {
+        string[] Links(string supersessions, out string bucket)
+        {
+            var made = Made(new Bench(), $"aliases: {{}}, supersessions: {supersessions}", ("1001", Row("shop")), ("1002", Row("maker", Register)));
+            bucket = Assert.Single(made.Proposals.Proposals).Bucket;
+            return [.. made.Products.Select(product => $"{product.ProductCode} > {product.SupersededBy ?? "none"} < {string.Join(' ', product.Supersedes)}")];
+        }
+        Assert.Equal(["1001 > iron/1002 < ", "1002 > none < iron/1001"], Links("{}", out var bucket));
+        Assert.Equal("taken", bucket);
+        Assert.Equal(["1001 > none < iron/1002", "1002 > iron/1001 < "], Links("{iron/1002: iron/1001}", out bucket)); // the register has it the wrong way round
+        Assert.Equal("contradicts-declared", bucket);
+    }
+
     [Fact]
     public void A_link_that_people_declared_under_an_old_id_counts()
     {
-        const string Register = "{supersedes: [{productCode: '1001', ean: null, ssc: null, changedOn: null}]}";
         var made = Made(new Bench(), "aliases: {iron/1000: iron/1001}, supersessions: {iron/1000: iron/gone}", ("1001", Row("shop")), ("1002", Row("maker", Register)));
         Assert.Equal("retired-already-declared", Assert.Single(made.Proposals.Proposals).Bucket);
     }

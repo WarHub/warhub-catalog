@@ -65,7 +65,7 @@ public static class Body
 
         {StageFiles.Summary(made)}
 
-        What waits for a person is in `data/review/conflicts.yaml`, `categorize.yaml` and `supersession-proposals.yaml`. None of it stops a merge.
+        What waits for a person is in `data/review/conflicts.yaml` and `categorize.yaml`. None of it stops a merge.
         """;
 
     private static string? Guard(GuardReport? guard) => guard switch
