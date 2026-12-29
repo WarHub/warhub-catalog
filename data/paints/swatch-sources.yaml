@@ -2603,6 +2603,8 @@ warcolours:
   # it is often just the colour of that name (orangered), so those come from the charts that the maker sells them by. The
   # metallic, transparent, gem and pearlescent paints have a gradient there and get no colour.
   charts:
+    # The jubilee paint is on no chart. The shop's picture is its bottle, whose lower end shows the paint.
+    - { id: jubilee-bottle, type: item-image, set: Limited editions, region: { x0: 0.3, y0: 0.85, x1: 0.7, y1: 0.9 } }
     - id: shop
       type: stated
       source: mfr-warcolours
