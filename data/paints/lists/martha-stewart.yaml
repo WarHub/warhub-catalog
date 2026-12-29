@@ -7,7 +7,8 @@
 # Three names that are misspelt there are put right (Anitique, Chamomille, Spearment). A colour that is sold now too is one
 # paint with it.
 #
-# The colours are measured in the shop's pictures of a flat field in the colour of the paint.
+# The colours are measured in the shop's pictures of a flat field in the colour of the paint. Those of the metallic, pearl and
+# glitter paints are read from its small round pictures (`imageUrl`, data/paints/swatch-sources.yaml).
 martha-stewart:
   source: martha-stewart-shop
   lists:
@@ -23,34 +24,34 @@ martha-stewart:
   ranges:
     - set: Multi-Surface Satin
       paints:
-        '68683': {name: Wedding Cake, hex: '#F2F4F2'}
-        '68684': {name: Beetle Black, hex: '#232323'}
-        '68685': {name: Tartan Red, hex: '#A61A24'}
-        '68686': {name: Beach Glass, hex: '#77D6C0'}
-        '68687': {name: Summer Linen, hex: '#EBE6DA'}
-        '68688': {name: Poodle Skirt, hex: '#F7BFD6'}
-        '68689': {name: Vanilla Bean, hex: '#5B4C43'}
-        '68690': {name: Habenero, hex: '#BF1637'}
-        '68691': {name: Chestnut Brown, hex: '#805332'}
-        '68692': {name: Chipotle, hex: '#79242B'}
-        '68693': {name: Slate Gray, hex: '#7498A2'}
-        '68694': {name: Camellia Pink, hex: '#F4809E'}
-        '68695': {name: Pea Shoot, hex: '#A4DBB0'}
-        '68696': {name: Hydrangea Purple, hex: '#C1A1D0'}
-        '68697': {name: Ballet Slipper, hex: '#F8E1E9'}
-        '68698': {name: Wild Blueberry, hex: '#21425D'}
-        '68699': {name: Arrowhead, hex: '#5F6062'}
-        '68700': {name: Rock Candy Blue, hex: '#0898CE'}
-        '68720': {name: Porcelain Doll, hex: '#F1D8C6'}
-        '68721': {name: Couscous, hex: '#F8EF9C'}
-        '68722': {name: Scallion, hex: '#BDD794'}
-        '68723': {name: Summer Haze, hex: '#A5D0D9'}
-        '68724': {name: Sweet Pea, hex: '#D6CFE4'}
-        '68725': {name: Wild Salmon, hex: '#FEA87E'}
-        '68726': {name: Scottish Highlands, hex: '#568C42'}
-        '68727': {name: Orange Floatie, hex: '#FD8423'}
-        '68728': {name: Yellow Jacket, hex: '#F8D03E'}
-        '68729': {name: Lake Fog, hex: '#C1BCB4'}
+        '68683': {name: Wedding Cake, hex: '#F2F4F2', imageUrl: https://plaidonline.com/media/catalog/product/m/s/ms_8oz_swatches_ms_wedding_cake.jpg}
+        '68684': {name: Beetle Black, hex: '#232323', imageUrl: https://plaidonline.com/media/catalog/product/m/s/ms_8oz_swatches_ms_beetle_black.jpg}
+        '68685': {name: Tartan Red, hex: '#A61A24', imageUrl: https://plaidonline.com/media/catalog/product/m/s/ms_8oz_swatches_ms_tartan_red.jpg}
+        '68686': {name: Beach Glass, hex: '#77D6C0', imageUrl: https://plaidonline.com/media/catalog/product/m/s/ms_8oz_swatches_ms_beach_glass.jpg}
+        '68687': {name: Summer Linen, hex: '#EBE6DA', imageUrl: https://plaidonline.com/media/catalog/product/m/s/ms_8oz_swatches_ms_summer_linen.jpg}
+        '68688': {name: Poodle Skirt, hex: '#F7BFD6', imageUrl: https://plaidonline.com/media/catalog/product/m/s/ms_8oz_swatches_ms_poodle_skirt.jpg}
+        '68689': {name: Vanilla Bean, hex: '#5B4C43', imageUrl: https://plaidonline.com/media/catalog/product/m/s/ms_8oz_swatches_ms_vanilla_bean.jpg}
+        '68690': {name: Habenero, hex: '#BF1637', imageUrl: https://plaidonline.com/media/catalog/product/m/s/ms_8oz_swatches_ms_habanero.jpg}
+        '68691': {name: Chestnut Brown, hex: '#805332', imageUrl: https://plaidonline.com/media/catalog/product/m/s/ms_8oz_swatches_ms_chestnut_brown.jpg}
+        '68692': {name: Chipotle, hex: '#79242B', imageUrl: https://plaidonline.com/media/catalog/product/m/s/ms_8oz_swatches_ms_chipotle.jpg}
+        '68693': {name: Slate Gray, hex: '#7498A2', imageUrl: https://plaidonline.com/media/catalog/product/m/s/ms_8oz_swatches_ms_slate_gray.jpg}
+        '68694': {name: Camellia Pink, hex: '#F4809E', imageUrl: https://plaidonline.com/media/catalog/product/m/s/ms_8oz_swatches_ms_camellia_pink.jpg}
+        '68695': {name: Pea Shoot, hex: '#A4DBB0', imageUrl: https://plaidonline.com/media/catalog/product/m/s/ms_8oz_swatches_ms_pea_shoot.jpg}
+        '68696': {name: Hydrangea Purple, hex: '#C1A1D0', imageUrl: https://plaidonline.com/media/catalog/product/m/s/ms_8oz_swatches_ms_hydrangea_purple.jpg}
+        '68697': {name: Ballet Slipper, hex: '#F8E1E9', imageUrl: https://plaidonline.com/media/catalog/product/m/s/ms_8oz_swatches_ms_ballet_slipper.jpg}
+        '68698': {name: Wild Blueberry, hex: '#21425D', imageUrl: https://plaidonline.com/media/catalog/product/m/s/ms_8oz_swatches_ms_wild_blueberry.jpg}
+        '68699': {name: Arrowhead, hex: '#5F6062', imageUrl: https://plaidonline.com/media/catalog/product/m/s/ms_8oz_swatches_ms_arrowhead.jpg}
+        '68700': {name: Rock Candy Blue, hex: '#0898CE', imageUrl: https://plaidonline.com/media/catalog/product/m/s/ms_8oz_swatches_ms_rock_candy_blue.jpg}
+        '68720': {name: Porcelain Doll, hex: '#F1D8C6', imageUrl: https://plaidonline.com/media/catalog/product/p/o/porcelain_doll.png}
+        '68721': {name: Couscous, hex: '#F8EF9C', imageUrl: https://plaidonline.com/media/catalog/product/c/o/couscous.png}
+        '68722': {name: Scallion, hex: '#BDD794', imageUrl: https://plaidonline.com/media/catalog/product/s/c/scallion.png}
+        '68723': {name: Summer Haze, hex: '#A5D0D9', imageUrl: https://plaidonline.com/media/catalog/product/s/u/summer_haze.png}
+        '68724': {name: Sweet Pea, hex: '#D6CFE4', imageUrl: https://plaidonline.com/media/catalog/product/s/w/sweet_pea.png}
+        '68725': {name: Wild Salmon, hex: '#FEA87E', imageUrl: https://plaidonline.com/media/catalog/product/w/i/wild_salmon.png}
+        '68726': {name: Scottish Highlands, hex: '#568C42', imageUrl: https://plaidonline.com/media/catalog/product/s/c/scottish_highlands.png}
+        '68727': {name: Orange Floatie, hex: '#FD8423', imageUrl: https://plaidonline.com/media/catalog/product/o/r/orange_floatie.png}
+        '68728': {name: Yellow Jacket, hex: '#F8D03E', imageUrl: https://plaidonline.com/media/catalog/product/y/e/yellow_jacket.png}
+        '68729': {name: Lake Fog, hex: '#C1BCB4', imageUrl: https://plaidonline.com/media/catalog/product/l/a/lake_fog.png}
     - set: Multi-Surface Satin
       status: discontinued
       paints:
@@ -76,8 +77,8 @@ martha-stewart:
         '33571': {name: Sandcastle, volumeMl: 59}
     - set: Multi-Surface Pearl
       paints:
-        '68704': {name: Mother of Pearl, volumeMl: 236}
-        '68716': {name: Antique Silk}
+        '68704': {name: Mother of Pearl, volumeMl: 236, imageUrl: https://plaidonline.com/media/catalog/product/m/s/ms_8oz_swatches_ms_mother_of_pearl.jpg}
+        '68716': {name: Antique Silk, imageUrl: https://plaidonline.com/media/catalog/product/a/n/antique_silk.png}
     - set: Multi-Surface Pearl
       status: discontinued
       paints:
@@ -88,10 +89,10 @@ martha-stewart:
         '33516': {name: Scallion, volumeMl: 59}
     - set: Multi-Surface Metallic
       paints:
-        '68701': {name: Gold, volumeMl: 236}
-        '68702': {name: Rose Gold, volumeMl: 236}
-        '68703': {name: Sterling, volumeMl: 236}
-        '68705': {name: Brushed Bronze}
+        '68701': {name: Gold, volumeMl: 236, imageUrl: https://plaidonline.com/media/catalog/product/m/s/ms_8oz_swatches_ms_metallic_gold.jpg}
+        '68702': {name: Rose Gold, volumeMl: 236, imageUrl: https://plaidonline.com/media/catalog/product/m/s/ms_8oz_swatches_ms_metallic_rose_gold.jpg}
+        '68703': {name: Sterling, volumeMl: 236, imageUrl: https://plaidonline.com/media/catalog/product/m/s/ms_8oz_swatches_ms_metallic_sterling.jpg}
+        '68705': {name: Brushed Bronze, imageUrl: https://plaidonline.com/media/catalog/product/b/r/brushed_bronze.png}
     - set: Multi-Surface Metallic
       status: discontinued
       paints:
@@ -102,9 +103,9 @@ martha-stewart:
         '33003': {name: Auburn Copper, volumeMl: 59}
     - set: Multi-Surface Glitter
       paints:
-        '68717': {name: Sugar Cube}
-        '68718': {name: Sterling Silver}
-        '68719': {name: Florentine Gold}
+        '68717': {name: Sugar Cube, imageUrl: https://plaidonline.com/media/catalog/product/s/u/sugar_cube.png}
+        '68718': {name: Sterling Silver, imageUrl: https://plaidonline.com/media/catalog/product/s/t/sterling_silver.png}
+        '68719': {name: Florentine Gold, imageUrl: https://plaidonline.com/media/catalog/product/f/l/florentine_gold.png}
     - set: Multi-Surface Glitter
       status: discontinued
       paints:

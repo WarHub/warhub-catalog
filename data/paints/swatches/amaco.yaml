@@ -1,0 +1,161 @@
+# Written by `warhub swatches`. To retire a colour, delete its entry.
+# Colours read from the makers' charts and pictures, by Name|Set|Code or release:<key>. The paint
+# build takes one only where a paint has none, and paints/overrides.yaml wins over it. The sheets in
+# data/review/swatches show each reading beside the colour that came out.
+# A tile of Games Workshop's shop has a `hex` only where data/review/swatches/<brand>-gw-tiles-calibration.yaml
+# says that such tiles can be trusted, and where no other colour is known.
+amaco:
+  Antique Gold|Rub 'n Buff|76362B:
+    hex: '#DAB378'
+    code: 76362B
+    method: item-image
+    chart: rub-n-buff
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#AE875C'
+        - pos: 0.3
+          hex: '#BE9764'
+        - pos: 0.5
+          hex: '#DAB378'
+        - pos: 0.7
+          hex: '#F1D095'
+        - pos: 0.9
+          hex: '#FAEAC6'
+  Autumn Gold|Rub 'n Buff|76372M:
+    hex: '#AE7C6D'
+    code: 76372M
+    method: item-image
+    chart: rub-n-buff
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#956659'
+        - pos: 0.3
+          hex: '#A17061'
+        - pos: 0.5
+          hex: '#AE7C6D'
+        - pos: 0.7
+          hex: '#C9957C'
+        - pos: 0.9
+          hex: '#EEC5B8'
+  Ebony|Rub 'n Buff|76369J:
+    hex: '#3D4650'
+    code: 76369J
+    method: item-image
+    chart: rub-n-buff
+    source: catalog imageUrl
+    confidence: medium
+  European Gold|Rub 'n Buff|76379X:
+    hex: '#B99B81'
+    code: 76379X
+    method: item-image
+    chart: rub-n-buff
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#9F836C'
+        - pos: 0.3
+          hex: '#A68B71'
+        - pos: 0.5
+          hex: '#B99B81'
+        - pos: 0.7
+          hex: '#D3B89A'
+        - pos: 0.9
+          hex: '#EDD6BF'
+  Grecian Gold|Rub 'n Buff|76371L:
+    hex: '#CBA271'
+    code: 76371L
+    method: item-image
+    chart: rub-n-buff
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#A17C55'
+        - pos: 0.3
+          hex: '#AF875D'
+        - pos: 0.5
+          hex: '#CBA271'
+        - pos: 0.7
+          hex: '#EAC48D'
+        - pos: 0.9
+          hex: '#F9E0B9'
+  Pewter|Rub 'n Buff|76380A:
+    hex: '#9299A6'
+    code: 76380A
+    method: item-image
+    chart: rub-n-buff
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#828793'
+        - pos: 0.3
+          hex: '#898F9C'
+        - pos: 0.5
+          hex: '#9299A6'
+        - pos: 0.7
+          hex: '#A4A7B5'
+        - pos: 0.9
+          hex: '#BDBECC'
+  Silver Leaf|Rub 'n Buff|76370K:
+    hex: '#909FB4'
+    code: 76370K
+    method: item-image
+    chart: rub-n-buff
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#718296'
+        - pos: 0.3
+          hex: '#7D8FA5'
+        - pos: 0.5
+          hex: '#909FB4'
+        - pos: 0.7
+          hex: '#BFC6D6'
+        - pos: 0.9
+          hex: '#F8F7F7'
+  Spanish Copper|Rub 'n Buff|76368H:
+    hex: '#745A54'
+    code: 76368H
+    method: item-image
+    chart: rub-n-buff
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#593E3D'
+        - pos: 0.3
+          hex: '#664A48'
+        - pos: 0.5
+          hex: '#745A54'
+        - pos: 0.7
+          hex: '#957D7A'
+        - pos: 0.9
+          hex: '#BBA8AD'

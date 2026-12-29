@@ -1,7 +1,8 @@
 # Hand-made with a script from what two shops state of the paints of Jumpwind (匠域), a Chinese maker of lacquers for models
 # without a site of its own that answers. Read by `warhub paints`.
 #
-# - TX REVO (Malaysia) shows the maker's own cards: a bottle, its code and name, and for Neo Color and Meka Color a flat chip.
+# - TX REVO (Malaysia) shows the maker's own cards: a bottle, its code and name, and for Neo Color and Meka Color a flat chip, for
+#   the others something that is painted with it (`imageUrl`, data/paints/swatch-sources.yaml).
 #   Its lists give the Chinese and English name, the code and the barcode of every paint but Core Color and the primer.
 # - AZ Toy Hobby (America) has the same codes and barcodes and the English names in full, which the first shop cuts off.
 #
@@ -135,81 +136,81 @@ jumpwind:
       url: https://www.txrevo.com/products/jumpwind-metallic-extra-metal-chroma-color-acrylic-lacquer-paint-jw-%E5%8C%A0%E5%9F%9F-%E9%87%91%E5%B1%9E%E8%89%B2-%E6%A8%A1%E5%9E%8B%E6%B2%B9%E6%BC%86-%E8%B6%85%E7%BA%A7%E9%87%91%E5%B1%9E%E8%89%B2
       volumeMl: 18
       paints:
-        EM01: {name: Shiny Silver, nameZh: 光银, barcode: '6921646711010'}
-        EM02: {name: Glitzy Gold, nameZh: 曜金, barcode: '6921646711027'}
-        EM03: {name: Aluminum, nameZh: 白铝, barcode: '6921646711034'}
-        EM04: {name: Brass Gold, nameZh: 青金, barcode: '6921646711041'}
-        EM05: {name: Iron, nameZh: 铁, barcode: '6921646711058'}
-        EM06: {name: Steel, nameZh: 钢, barcode: '6921646711065'}
-        EM07: {name: Dull Steel, nameZh: 暗钢, barcode: '6921646711072'}
-        EM08: {name: Dark Iron, nameZh: 黑铁, barcode: '6921646711089'}
-        EM09: {name: Copper, nameZh: 赤铜, barcode: '6921646711096'}
-        EM10: {name: Stainless Steel, nameZh: 超级不锈钢, barcode: '6921646711102'}
-        EM11: {name: Duralumin, nameZh: 杜拉铝, barcode: '6921646711119'}
-        EM12: {name: Champagne Gold, nameZh: 香槟金, barcode: '6921646711126'}
-        EM13: {name: Burnt Iron, nameZh: 烧铁, barcode: '6921646711133'}
-        EM14: {name: Solid Gold, nameZh: 赤金, barcode: '6921646711140'}
-        EM15: {name: Titanium Gold, nameZh: 钛金, barcode: '6921646711157'}
-        EM16: {name: Burnt Gold, nameZh: 灼烧金, barcode: '6921646711164'}
-        EM21: {name: Metallic Red, nameZh: 金属红, barcode: '6921646711218'}
-        EM22: {name: Metallic Blue, nameZh: 金属蓝, barcode: '6921646711225'}
-        EM23: {name: Metallic Green, nameZh: 金属绿, barcode: '6921646711232'}
-        EM24: {name: Metallic Purple, nameZh: 金属紫, barcode: '6921646711249'}
-        EM25: {name: Metallic Peach, nameZh: 金属桃红, barcode: '6921646711256'}
-        EM26: {name: Metallic Ocean Blue, nameZh: 金属海蓝, barcode: '6921646711263'}
-        EM27: {name: Metallic Verdant, nameZh: 金属翠绿, barcode: '6921646711270'}
-        EM28: {name: Metallic Blood Red, nameZh: 金属血红, barcode: '6921646711287'}
-        EM29: {name: Metallic Starry Blue, nameZh: 金属星辰蓝, barcode: '6921646711294'}
-        EM30: {name: Metallic Amber Green, nameZh: 金属琥珀绿, barcode: '6921646711300'}
-        EM31: {name: Metallic Rose Purple, nameZh: 金属玫瑰紫, barcode: '6921646711317'}
-        EM32: {name: Metallic Turquoise, nameZh: 金属松石绿, barcode: '6921646711324'}
+        EM01: {name: Shiny Silver, nameZh: 光银, barcode: '6921646711010', imageUrl: https://cdn.store-assets.com/s/1371834/i/81560523.jpg}
+        EM02: {name: Glitzy Gold, nameZh: 曜金, barcode: '6921646711027', imageUrl: https://cdn.store-assets.com/s/1371834/i/81560524.jpg}
+        EM03: {name: Aluminum, nameZh: 白铝, barcode: '6921646711034', imageUrl: https://cdn.store-assets.com/s/1371834/i/81560525.jpg}
+        EM04: {name: Brass Gold, nameZh: 青金, barcode: '6921646711041', imageUrl: https://cdn.store-assets.com/s/1371834/i/81560527.jpg}
+        EM05: {name: Iron, nameZh: 铁, barcode: '6921646711058', imageUrl: https://cdn.store-assets.com/s/1371834/i/81560528.jpg}
+        EM06: {name: Steel, nameZh: 钢, barcode: '6921646711065', imageUrl: https://cdn.store-assets.com/s/1371834/i/81560530.jpg}
+        EM07: {name: Dull Steel, nameZh: 暗钢, barcode: '6921646711072', imageUrl: https://cdn.store-assets.com/s/1371834/i/81560531.jpg}
+        EM08: {name: Dark Iron, nameZh: 黑铁, barcode: '6921646711089', imageUrl: https://cdn.store-assets.com/s/1371834/i/81560532.jpg}
+        EM09: {name: Copper, nameZh: 赤铜, barcode: '6921646711096', imageUrl: https://cdn.store-assets.com/s/1371834/i/81560533.jpg}
+        EM10: {name: Stainless Steel, nameZh: 超级不锈钢, barcode: '6921646711102', imageUrl: https://cdn.store-assets.com/s/1371834/i/81560534.jpg}
+        EM11: {name: Duralumin, nameZh: 杜拉铝, barcode: '6921646711119', imageUrl: https://cdn.store-assets.com/s/1371834/i/81560535.jpg}
+        EM12: {name: Champagne Gold, nameZh: 香槟金, barcode: '6921646711126', imageUrl: https://cdn.store-assets.com/s/1371834/i/81560536.jpg}
+        EM13: {name: Burnt Iron, nameZh: 烧铁, barcode: '6921646711133', imageUrl: https://cdn.store-assets.com/s/1371834/i/81560537.jpg}
+        EM14: {name: Solid Gold, nameZh: 赤金, barcode: '6921646711140', imageUrl: https://cdn.store-assets.com/s/1371834/i/81560538.jpg}
+        EM15: {name: Titanium Gold, nameZh: 钛金, barcode: '6921646711157', imageUrl: https://cdn.store-assets.com/s/1371834/i/81560539.jpg}
+        EM16: {name: Burnt Gold, nameZh: 灼烧金, barcode: '6921646711164', imageUrl: https://cdn.store-assets.com/s/1371834/i/81560540.jpg}
+        EM21: {name: Metallic Red, nameZh: 金属红, barcode: '6921646711218', imageUrl: https://cdn.store-assets.com/s/1371834/i/81560615.jpg}
+        EM22: {name: Metallic Blue, nameZh: 金属蓝, barcode: '6921646711225', imageUrl: https://cdn.store-assets.com/s/1371834/i/81560616.jpg}
+        EM23: {name: Metallic Green, nameZh: 金属绿, barcode: '6921646711232', imageUrl: https://cdn.store-assets.com/s/1371834/i/81560617.jpg}
+        EM24: {name: Metallic Purple, nameZh: 金属紫, barcode: '6921646711249', imageUrl: https://cdn.store-assets.com/s/1371834/i/81560618.jpg}
+        EM25: {name: Metallic Peach, nameZh: 金属桃红, barcode: '6921646711256', imageUrl: https://cdn.store-assets.com/s/1371834/i/81560619.jpg}
+        EM26: {name: Metallic Ocean Blue, nameZh: 金属海蓝, barcode: '6921646711263', imageUrl: https://cdn.store-assets.com/s/1371834/i/81560620.jpg}
+        EM27: {name: Metallic Verdant, nameZh: 金属翠绿, barcode: '6921646711270', imageUrl: https://cdn.store-assets.com/s/1371834/i/81560621.jpg}
+        EM28: {name: Metallic Blood Red, nameZh: 金属血红, barcode: '6921646711287', imageUrl: https://cdn.store-assets.com/s/1371834/i/81560622.jpg}
+        EM29: {name: Metallic Starry Blue, nameZh: 金属星辰蓝, barcode: '6921646711294', imageUrl: https://cdn.store-assets.com/s/1371834/i/81560623.jpg}
+        EM30: {name: Metallic Amber Green, nameZh: 金属琥珀绿, barcode: '6921646711300', imageUrl: https://cdn.store-assets.com/s/1371834/i/81560624.jpg}
+        EM31: {name: Metallic Rose Purple, nameZh: 金属玫瑰紫, barcode: '6921646711317', imageUrl: https://cdn.store-assets.com/s/1371834/i/81560625.jpg}
+        EM32: {name: Metallic Turquoise, nameZh: 金属松石绿, barcode: '6921646711324', imageUrl: https://cdn.store-assets.com/s/1371834/i/81560626.jpg}
     - set: Prime Metal
       statedBy: shop
       url: https://www.txrevo.com/products/jumpwind-extra-metal-prime-metal-acrylic-lacquer-color-paint-jw-%E7%89%B9%E7%BA%A7%E9%87%91%E5%B1%9E%E8%89%B2%E7%B3%BB-%E5%8C%A0%E5%9F%9F%E6%B2%B9%E6%BC%86-%E4%B8%93%E4%B8%9A%E7%BA%A7%E9%87%91%E5%B1%9E%E8%89%B2
       volumeMl: 18
       paints:
-        PM01: {name: Mithril, nameZh: 秘银, barcode: '6921646714011'}
-        PM02: {name: Brilliant Gold, nameZh: 绚金, barcode: '6921646714028'}
-        PM03: {name: Tungsten Steel, nameZh: 钨钢, barcode: '6921646714035'}
-        PM04: {name: Rose Gold, nameZh: 玫瑰金, barcode: '6921646714042'}
-        PM05: {name: Beige Gold, nameZh: 亚麻金, barcode: '6921646714059'}
-        PM06: {name: Titanium Alloy, nameZh: 合金钛, barcode: '6921646714066'}
-        PM07: {name: Meteoric Iron, nameZh: 陨铁, barcode: '6921646714073'}
-        PM08: {name: Scarlet Gold, nameZh: 绯金, barcode: '6921646714080'}
-        PM09: {name: Tawny Gold, nameZh: 茶金, barcode: '6921646714097'}
+        PM01: {name: Mithril, nameZh: 秘银, barcode: '6921646714011', imageUrl: https://cdn.store-assets.com/s/1371834/i/81560541.jpg}
+        PM02: {name: Brilliant Gold, nameZh: 绚金, barcode: '6921646714028', imageUrl: https://cdn.store-assets.com/s/1371834/i/81560542.jpg}
+        PM03: {name: Tungsten Steel, nameZh: 钨钢, barcode: '6921646714035', imageUrl: https://cdn.store-assets.com/s/1371834/i/81560543.jpg}
+        PM04: {name: Rose Gold, nameZh: 玫瑰金, barcode: '6921646714042', imageUrl: https://cdn.store-assets.com/s/1371834/i/81560544.jpg}
+        PM05: {name: Beige Gold, nameZh: 亚麻金, barcode: '6921646714059', imageUrl: https://cdn.store-assets.com/s/1371834/i/81560545.jpg}
+        PM06: {name: Titanium Alloy, nameZh: 合金钛, barcode: '6921646714066', imageUrl: https://cdn.store-assets.com/s/1371834/i/81560546.jpg}
+        PM07: {name: Meteoric Iron, nameZh: 陨铁, barcode: '6921646714073', imageUrl: https://cdn.store-assets.com/s/1371834/i/81560547.jpg}
+        PM08: {name: Scarlet Gold, nameZh: 绯金, barcode: '6921646714080', imageUrl: https://cdn.store-assets.com/s/1371834/i/81560548.jpg}
+        PM09: {name: Tawny Gold, nameZh: 茶金, barcode: '6921646714097', imageUrl: https://cdn.store-assets.com/s/1371834/i/81560549.jpg}
     - set: Glaze Color
       statedBy: shop
       url: https://www.txrevo.com/products/jumpwind-pearl-color-acrylic-lacquer-paint-gundam-pla-%E5%8C%A0%E5%9F%9F-%E6%A8%A1%E5%9E%8B%E6%B2%B9%E6%BC%86-%E7%8F%8D%E7%8F%A0%E8%89%B2-%E9%AB%98%E9%81%94%E6%A8%A1%E5%9E%8B%E8%BB%8D%E6%A8%A1%E4%B8%8A%E8%89%B2%E6%B2%B9%E6%80%A7%E6%BC%86%E7%8F%A0%E5%85%89%E7%8F%8D%E7%8F%A0%E8%89%B2%E7%B3%BB%E5%88%97-18ml
       volumeMl: 18
       paints:
-        GC01: {name: Pearl Red, nameZh: 珍珠红, barcode: '6921646712017'}
-        GC02: {name: Pearl Yellow, nameZh: 珍珠黄, barcode: '6921646712024'}
-        GC03: {name: Pearl Blue, nameZh: 珍珠蓝, barcode: '6921646712031'}
-        GC04: {name: Pearl Green, nameZh: 珍珠绿, barcode: '6921646712048'}
-        GC05: {name: Pearl Purple, nameZh: 珍珠紫, barcode: '6921646712055'}
-        GC06: {name: Pearl Magenta, nameZh: 珍珠品红, barcode: '6921646712062'}
-        GC07: {name: Pearl Turquoise, nameZh: 珍珠松石绿, barcode: '6921646712079'}
-        GC08: {name: Pearl White, nameZh: 珍珠白, barcode: '6921646712086'}
-        GC09: {name: Pearl Black, nameZh: 珍珠黑, barcode: '6921646712093'}
-        GC10: {name: Pearl Silver, nameZh: 珍珠银, barcode: '6921646712109'}
-        GC11: {name: Pearl Moon White, nameZh: 珍珠月白, barcode: '6921646712116'}
-        GC12: {name: Pearl Midnight Black, nameZh: 珍珠午夜黑, barcode: '6921646712123'}
+        GC01: {name: Pearl Red, nameZh: 珍珠红, barcode: '6921646712017', imageUrl: https://cdn.store-assets.com/s/1371834/i/81564212.jpg}
+        GC02: {name: Pearl Yellow, nameZh: 珍珠黄, barcode: '6921646712024', imageUrl: https://cdn.store-assets.com/s/1371834/i/81564213.jpg}
+        GC03: {name: Pearl Blue, nameZh: 珍珠蓝, barcode: '6921646712031', imageUrl: https://cdn.store-assets.com/s/1371834/i/81564214.jpg}
+        GC04: {name: Pearl Green, nameZh: 珍珠绿, barcode: '6921646712048', imageUrl: https://cdn.store-assets.com/s/1371834/i/81564215.jpg}
+        GC05: {name: Pearl Purple, nameZh: 珍珠紫, barcode: '6921646712055', imageUrl: https://cdn.store-assets.com/s/1371834/i/81564216.jpg}
+        GC06: {name: Pearl Magenta, nameZh: 珍珠品红, barcode: '6921646712062', imageUrl: https://cdn.store-assets.com/s/1371834/i/81564217.jpg}
+        GC07: {name: Pearl Turquoise, nameZh: 珍珠松石绿, barcode: '6921646712079', imageUrl: https://cdn.store-assets.com/s/1371834/i/81564218.jpg}
+        GC08: {name: Pearl White, nameZh: 珍珠白, barcode: '6921646712086', imageUrl: https://cdn.store-assets.com/s/1371834/i/81564219.jpg}
+        GC09: {name: Pearl Black, nameZh: 珍珠黑, barcode: '6921646712093', imageUrl: https://cdn.store-assets.com/s/1371834/i/81564220.jpg}
+        GC10: {name: Pearl Silver, nameZh: 珍珠银, barcode: '6921646712109', imageUrl: https://cdn.store-assets.com/s/1371834/i/81564221.jpg}
+        GC11: {name: Pearl Moon White, nameZh: 珍珠月白, barcode: '6921646712116', imageUrl: https://cdn.store-assets.com/s/1371834/i/81564222.jpg}
+        GC12: {name: Pearl Midnight Black, nameZh: 珍珠午夜黑, barcode: '6921646712123', imageUrl: https://cdn.store-assets.com/s/1371834/i/81564223.jpg}
     # The label prints the code PC01. One shop writes PURA01.
     - set: Pura Color
       statedBy: shop
       url: https://www.txrevo.com/products/jumpwind-clear-acrylic-lacquer-color-paint-%E5%8C%A0%E5%9F%9F-%E6%A8%A1%E5%9E%8B-%E6%B2%B9%E6%80%A7%E6%BC%86-%E9%80%8F%E6%98%8E%E8%89%B2-%E9%AB%98%E8%BE%BE%E6%89%8B%E5%8A%9E%E5%86%9B%E4%BA%8B%E4%B8%8A%E8%89%B2-%E7%A1%9D%E5%9F%BA%E6%BC%86
       volumeMl: 18
       paints:
-        PC01: {name: Clear Red, nameZh: 透明红, barcode: '6921646713014'}
-        PC02: {name: Clear Orange, nameZh: 透明橙, barcode: '6921646713021'}
-        PC03: {name: Clear Yellow, nameZh: 透明黄, barcode: '6921646713038'}
-        PC04: {name: Clear Green, nameZh: 透明绿, barcode: '6921646713045'}
-        PC05: {name: Clear Blue, nameZh: 透明蓝, barcode: '6921646713052'}
-        PC06: {name: Clear Purple, nameZh: 透明紫, barcode: '6921646713069'}
-        PC07: {name: Clear Pink, nameZh: 透明粉红, barcode: '6921646713076'}
-        PC08: {name: Clear Brown, nameZh: 透明棕, barcode: '6921646713083'}
-        PC09: {name: Clear Black, nameZh: 透明黑, barcode: '6921646713090'}
-        PC10: {name: Clear Amber, nameZh: 透明琥珀, barcode: '6921646713106'}
+        PC01: {name: Clear Red, nameZh: 透明红, barcode: '6921646713014', imageUrl: https://cdn.store-assets.com/s/1371834/i/81556318.jpg}
+        PC02: {name: Clear Orange, nameZh: 透明橙, barcode: '6921646713021', imageUrl: https://cdn.store-assets.com/s/1371834/i/81556319.jpg}
+        PC03: {name: Clear Yellow, nameZh: 透明黄, barcode: '6921646713038', imageUrl: https://cdn.store-assets.com/s/1371834/i/81556320.jpg}
+        PC04: {name: Clear Green, nameZh: 透明绿, barcode: '6921646713045', imageUrl: https://cdn.store-assets.com/s/1371834/i/81556321.jpg}
+        PC05: {name: Clear Blue, nameZh: 透明蓝, barcode: '6921646713052', imageUrl: https://cdn.store-assets.com/s/1371834/i/81556322.jpg}
+        PC06: {name: Clear Purple, nameZh: 透明紫, barcode: '6921646713069', imageUrl: https://cdn.store-assets.com/s/1371834/i/81556323.jpg}
+        PC07: {name: Clear Pink, nameZh: 透明粉红, barcode: '6921646713076', imageUrl: https://cdn.store-assets.com/s/1371834/i/81556324.jpg}
+        PC08: {name: Clear Brown, nameZh: 透明棕, barcode: '6921646713083', imageUrl: https://cdn.store-assets.com/s/1371834/i/81556325.jpg}
+        PC09: {name: Clear Black, nameZh: 透明黑, barcode: '6921646713090', imageUrl: https://cdn.store-assets.com/s/1371834/i/81556326.jpg}
+        PC10: {name: Clear Amber, nameZh: 透明琥珀, barcode: '6921646713106', imageUrl: https://cdn.store-assets.com/s/1371834/i/81556327.jpg}
         PC11: {name: Clear White, nameZh: 透明白, barcode: '6921646713113'}
     # The second shop shows the maker's chart of the range: codes, both names, and flat chips for white, black and the greys.
     - set: Core Color

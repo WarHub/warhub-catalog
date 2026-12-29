@@ -49,19 +49,8 @@ public static class GridImageReader
         if (cell.Spread < BlankSpread) return null;
 
         var sample = image.Crop(Part(chart.Sample.X0, chart.Sample.Y0, chart.Sample.X1, chart.Sample.Y1));
-        var stops = ReadStops(sample, chart.GradientStops ?? 0);
+        var stops = chart.GradientStops is { } count ? Gradients.Across(sample, count) : [];
         var confidence = stops.Count > 0 ? Confidence.High : Reading.ConfidenceOf(sample); // a run of tones is uneven on purpose
         return new Reading(label, chart.Page ?? 0, sample.Median, confidence, cell) { Stops = stops, Measured = sample };
-    }
-
-    private static List<GradientStop> ReadStops(RgbImage sample, int count)
-    {
-        var stops = new List<GradientStop>();
-        for (var i = 0; i < count; i++)
-        {
-            var slice = sample.Crop(PixelBox.Round((double)sample.Width * i / count, 0, (double)sample.Width * (i + 1) / count, sample.Height));
-            stops.Add(new GradientStop(Math.Round((i + 0.5m) / count, 3), slice.Median.Hex));
-        }
-        return stops;
     }
 }

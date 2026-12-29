@@ -8,6 +8,15 @@ public static class Gradients
     private const int StopCount = 5;
     private const double VisibleError = 0.5; // CIEDE2000; below it another stop shows nothing new
 
+    /// <summary>The tones of a picture cut into so many equal slices from left to right.</summary>
+    public static IReadOnlyList<GradientStop> Across(RgbImage picture, int count) => Along(picture, count, (across, _) => across);
+
+    /// <param name="place">How far along the run a pixel lies, from its places across and down the picture. All three go from 0 to 1.</param>
+    public static IReadOnlyList<GradientStop> Along(RgbImage picture, int count, Func<double, double, double> place) => [.. picture.Pixels
+        .Select((pixel, i) => (Pixel: pixel, Slice: (int)(count * place((i % picture.Width + 0.5) / picture.Width, (i / picture.Width + 0.5) / picture.Height))))
+        .GroupBy(pixel => pixel.Slice, pixel => pixel.Pixel).OrderBy(slice => slice.Key)
+        .Select(slice => new GradientStop(Math.Round((slice.Key + 0.5m) / count, 3), Rgb.Median([.. slice]).Hex))];
+
     /// <summary>
     /// The stops that represent a measured run best: both ends, then each time the point that the stops so far represent worst.
     /// So a stop lands where a flat stretch begins to fade, not halfway down.

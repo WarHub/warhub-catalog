@@ -8,8 +8,9 @@
 # - HRS 廣老師模型 (Taiwan): the same for the water-based paints, with their barcodes.
 # - AZ Toy Hobby and Robot Kai (America), Toys Cluster (Singapore), OE Shop (Britain): the barcodes of the lacquers and the markers.
 #
-# A name is the English of the label, else that of a shop. `hex` is the middle of a flat chip on the maker's chart. Metals, clear
-# paints and the two Premium Colors have a ball or a gradient there, and the fluorescent lacquers no chip at all.
+# A name is the English of the label, else that of a shop. `hex` is the middle of a flat chip on the maker's chart. The colours of
+# metals, clear paints and the Premium Colors are read from its pictures (`imageUrl`, data/paints/swatch-sources.yaml). The
+# fluorescent lacquers have no chip.
 #
 # Left out: the 250 ml of WT-01, the pen that wipes paint off, spare tips, the refill of the chrome pen, HMT-11 (a paint stripper).
 hobby-mio:
@@ -32,7 +33,7 @@ hobby-mio:
       read: '2026-12-28'
   ranges:
     # Lacquers, thinned for the airbrush. The shop shows the maker's pictures of each bottle, whose label has code and both names,
-    # and the maker's chart (产品色号) with a flat chip for these. 183 and 184 have a gradient there, which is no colour.
+    # and the maker's chart (产品色号) with a flat chip for these.
     - set: Basic Color
       statedBy: maker-print
       url: https://www.mghobby.com.my/product/hobby-mio-pre-thinned-lacquer-paint-001-073-basic-color-series-100ml-airbrush-use
@@ -110,38 +111,38 @@ hobby-mio:
       url: https://www.mghobby.com.my/product/hobby-mio-pre-thinned-lacquer-paint-50ml-metallic-color-series-airbrush-use
       volumeMl: 50
       paints:
-        '101': {name: Red Gold, nameZh: 赤金, finish: Metallic, barcode: '6972852115505'}
-        '102': {name: Green Gold, nameZh: 青金, finish: Metallic, barcode: '6972852110579'}
-        '103': {name: Deep Stainless Steel, nameZh: 深不锈钢, finish: Metallic, barcode: '6972852115529'}
-        '104': {name: Mirror Silver, nameZh: 镜面白银, finish: Metallic, barcode: '6972852115536'}
-        '105': {name: Detail Metal Color, nameZh: 细节金属色, finish: Metallic, barcode: '6972852115543'}
-        '106': {name: Knight Gold, nameZh: 骑士金, finish: Metallic}
-        '107': {name: Champagne Gold, nameZh: 香槟金, finish: Metallic, barcode: '6972852116106'}
-        '108': {name: Light Champagne Gold, nameZh: 浅香槟金, finish: Metallic, barcode: '6972852116113'}
-        '109': {name: Titanium Gold, nameZh: 钛金, finish: Metallic, barcode: '6972852116120'}
-        '110': {name: Rose Gold, nameZh: 玫瑰金, finish: Metallic, barcode: '6972852116137'}
-        '111': {name: Tungsten Steel, nameZh: 钨钢, finish: Metallic, barcode: '6972852116144'}
-        '112': {name: Duralumin, nameZh: 杜拉铝, finish: Metallic, barcode: '6972852116151'}
-        '113': {name: White Aluminum, nameZh: 白铝, finish: Metallic, barcode: '6972852116168'}
-        '114': {name: Dark Iron, nameZh: 黑铁, finish: Metallic, barcode: '6972852116175'}
-        '115': {name: Light Stainless Steel, nameZh: 浅不锈钢, finish: Metallic, barcode: '6972852116182'}
-        '301': {name: Metal Violet, nameZh: 合金紫, finish: Metallic, barcode: '6972852115567'}
-        '302': {name: Metal Black, nameZh: 合金黑, finish: Metallic, barcode: '6972852115574'}
-        '303': {name: Metal Yellow, nameZh: 合金黄, finish: Metallic, barcode: '6972852115581'}
+        '101': {name: Red Gold, nameZh: 赤金, finish: Metallic, barcode: '6972852115505', imageUrl: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5979282%2FAIh402nw67821e4c9fcf7_1736580684.jpg&w=3840&q=85}
+        '102': {name: Green Gold, nameZh: 青金, finish: Metallic, barcode: '6972852110579', imageUrl: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5979283%2F3tryAUn267821e4d1f088_1736580685.jpg&w=3840&q=85}
+        '103': {name: Deep Stainless Steel, nameZh: 深不锈钢, finish: Metallic, barcode: '6972852115529', imageUrl: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5979284%2F6cPOZxac67821e4d98d6c_1736580685.jpg&w=3840&q=85}
+        '104': {name: Mirror Silver, nameZh: 镜面白银, finish: Metallic, barcode: '6972852115536', imageUrl: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5979285%2FcVnMIqrp67821e4e1d743_1736580686.jpg&w=3840&q=85}
+        '105': {name: Detail Metal Color, nameZh: 细节金属色, finish: Metallic, barcode: '6972852115543', imageUrl: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5979286%2FzpA3BCbj67821e4e94729_1736580686.jpg&w=3840&q=85}
+        '106': {name: Knight Gold, nameZh: 骑士金, finish: Metallic, imageUrl: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5979287%2FvYZVOYP967821e4f15c57_1736580687.jpg&w=3840&q=85}
+        '107': {name: Champagne Gold, nameZh: 香槟金, finish: Metallic, barcode: '6972852116106', imageUrl: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5979288%2FPWomCebm67821e4f88ce0_1736580687.jpg&w=3840&q=85}
+        '108': {name: Light Champagne Gold, nameZh: 浅香槟金, finish: Metallic, barcode: '6972852116113', imageUrl: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5979289%2FJBNWceJ667821e5004199_1736580688.jpg&w=3840&q=85}
+        '109': {name: Titanium Gold, nameZh: 钛金, finish: Metallic, barcode: '6972852116120', imageUrl: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5979290%2FRNnA6AKT67821e50aea02_1736580688.jpg&w=3840&q=85}
+        '110': {name: Rose Gold, nameZh: 玫瑰金, finish: Metallic, barcode: '6972852116137', imageUrl: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5979291%2FqsXlnh9v67821e513ae15_1736580689.jpg&w=3840&q=85}
+        '111': {name: Tungsten Steel, nameZh: 钨钢, finish: Metallic, barcode: '6972852116144', imageUrl: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5979292%2FGmd4z71167821e51b5de1_1736580689.jpg&w=3840&q=85}
+        '112': {name: Duralumin, nameZh: 杜拉铝, finish: Metallic, barcode: '6972852116151', imageUrl: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5979293%2F9YT9XibY67821e5238e6c_1736580690.jpg&w=3840&q=85}
+        '113': {name: White Aluminum, nameZh: 白铝, finish: Metallic, barcode: '6972852116168', imageUrl: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5979294%2FL6uxSaZx67821e52af52d_1736580690.jpg&w=3840&q=85}
+        '114': {name: Dark Iron, nameZh: 黑铁, finish: Metallic, barcode: '6972852116175', imageUrl: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5979295%2FwZbGp6dc67821e5332f10_1736580691.jpg&w=3840&q=85}
+        '115': {name: Light Stainless Steel, nameZh: 浅不锈钢, finish: Metallic, barcode: '6972852116182', imageUrl: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5979296%2F3nfJ7BFK67821e53afe84_1736580691.jpg&w=3840&q=85}
+        '301': {name: Metal Violet, nameZh: 合金紫, finish: Metallic, barcode: '6972852115567', imageUrl: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5979297%2FiHUSlEXn67821e5430455_1736580692.jpg&w=3840&q=85}
+        '302': {name: Metal Black, nameZh: 合金黑, finish: Metallic, barcode: '6972852115574', imageUrl: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5979298%2FwYjQNzsF67821e54c8283_1736580692.jpg&w=3840&q=85}
+        '303': {name: Metal Yellow, nameZh: 合金黄, finish: Metallic, barcode: '6972852115581', imageUrl: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5979299%2Fv5KuXa3n67821e553ccf2_1736580693.jpg&w=3840&q=85}
     - set: Color Metal
       statedBy: maker-print
       url: https://www.mghobby.com.my/product/hobby-mio-pre-thinned-lacquer-paint-121-129-color-metal-series-50ml-airbrush-use
       volumeMl: 50
       paints:
-        '121': {name: Metal Red, nameZh: 金属红, finish: Metallic, barcode: '6972852110883'}
-        '122': {name: Metal Blue, nameZh: 金属蓝, finish: Metallic, barcode: '6972852110890'}
-        '123': {name: Metal Green, nameZh: 金属绿, finish: Metallic, barcode: '6972852110906'}
-        '124': {name: Metal Violet, nameZh: 金属紫, finish: Metallic, barcode: '6972852110913'}
-        '125': {name: Metal Pink, nameZh: 金属粉红, finish: Metallic, barcode: '6972852110920'}
-        '126': {name: Metallic Amber Green, nameZh: 金属琥珀绿, finish: Metallic, barcode: '6972852112221'}
-        '127': {name: Metal Turquoise, nameZh: 金属松石绿, finish: Metallic, barcode: '6972852110937'}
-        '128': {name: Metal Sapphire Blue, nameZh: 金属宝蓝, finish: Metallic, barcode: '6972852110944'}
-        '129': {name: Metallic Rose Red, nameZh: 金属玫红, finish: Metallic, barcode: '6972852112238'}
+        '121': {name: Metal Red, nameZh: 金属红, finish: Metallic, barcode: '6972852110883', imageUrl: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5419763%2FCmLiRhzI66f02496cafc2_1727014038.jpg&w=3840&q=85}
+        '122': {name: Metal Blue, nameZh: 金属蓝, finish: Metallic, barcode: '6972852110890', imageUrl: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5419764%2Ffp4k1dOB66f024973efc5_1727014039.jpg&w=3840&q=85}
+        '123': {name: Metal Green, nameZh: 金属绿, finish: Metallic, barcode: '6972852110906', imageUrl: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5419765%2FxG2rFaHY66f02497b24c0_1727014039.jpg&w=3840&q=85}
+        '124': {name: Metal Violet, nameZh: 金属紫, finish: Metallic, barcode: '6972852110913', imageUrl: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5419766%2FJY3bw4fl66f024983c9f1_1727014040.jpg&w=3840&q=85}
+        '125': {name: Metal Pink, nameZh: 金属粉红, finish: Metallic, barcode: '6972852110920', imageUrl: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5419767%2FNdI1yljh66f02498b7303_1727014040.jpg&w=3840&q=85}
+        '126': {name: Metallic Amber Green, nameZh: 金属琥珀绿, finish: Metallic, barcode: '6972852112221', imageUrl: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5419768%2FnctmGNlD66f0249929592_1727014041.jpg&w=3840&q=85}
+        '127': {name: Metal Turquoise, nameZh: 金属松石绿, finish: Metallic, barcode: '6972852110937', imageUrl: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5419769%2FGIx54vK666f0249992b4c_1727014041.jpg&w=3840&q=85}
+        '128': {name: Metal Sapphire Blue, nameZh: 金属宝蓝, finish: Metallic, barcode: '6972852110944', imageUrl: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5419770%2FIZCnFkin66f0249a1ff9a_1727014042.jpg&w=3840&q=85}
+        '129': {name: Metallic Rose Red, nameZh: 金属玫红, finish: Metallic, barcode: '6972852112238', imageUrl: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5419771%2FZZpLz0UV66f0249a9aa57_1727014042.jpg&w=3840&q=85}
     - set: Top Coat
       statedBy: maker-print
       url: https://www.mghobby.com.my/product/hobby-mio-pre-thinned-lacquer-paint-010-012-top-coat-50ml-airbrush-use
@@ -176,69 +177,69 @@ hobby-mio:
       url: https://www.hiroshisanmodel.com/products/-hrs-%E7%8F%BE%E8%B2%A8-%E5%96%B5%E5%8C%A0-hobby-mio-%E6%B0%B4%E6%80%A7%E6%BC%86%E5%9F%BA%E7%A4%8E%E8%89%B2-%E5%99%B4%E5%A1%97%E7%94%A8%E9%A0%90%E8%AA%BF%E6%BC%86-%E9%BB%91%E8%89%B2-%E7%81%B0%E8%89%B2-%E7%99%BD%E8%89%B2-%E7%B4%85%E8%89%B2-%E8%97%8D%E8%89%B2-50ml
       volumeMl: 50
       paints:
-        W001: {name: White, nameZh: 白色, hex: '#FFFDFC', finish: Satin, barcode: '6972852119503'}
-        W002: {name: Black, nameZh: 黑色, hex: '#050505', finish: Satin, barcode: '6972852119510'}
-        W003: {name: Red, nameZh: 红色, hex: '#CF010A', finish: Satin, barcode: '6972852119527'}
-        W004: {name: Orange, nameZh: 橙黄色, hex: '#EA6F1D', finish: Satin, barcode: '6972852119534'}
-        W005: {name: Blue, nameZh: 蓝色, hex: '#2459B3', finish: Satin, barcode: '6972852119541'}
-        W006: {name: Green, nameZh: 绿色, hex: '#0FA744', finish: Satin, barcode: '6972852119558'}
-        W007: {name: Yellow, nameZh: 黄色, hex: '#F8D551', finish: Satin, barcode: '6972852119565'}
-        W008: {name: Purple, nameZh: 紫色, hex: '#4718A4', finish: Satin, barcode: '6972852119572'}
-        W009: {name: Rose Red, nameZh: 玫红色, hex: '#DB1964', finish: Satin, barcode: '6972852119589'}
-        W010: {name: Pink, nameZh: 粉色, hex: '#F7A8C7', finish: Satin, barcode: '6972852119596'}
-        W011: {name: Sky Blue, nameZh: 天蓝色, hex: '#489FF0', finish: Satin, barcode: '6972852119602'}
-        W012: {name: Wine Red, nameZh: 酒红色, hex: '#A61272', finish: Satin, barcode: '6972852119619'}
-        W013: {name: Light Gray, nameZh: 浅灰色, hex: '#B5B5B5', finish: Satin, barcode: '6972852119626'}
-        W014: {name: Medium Gray, nameZh: 中灰色, hex: '#949494', finish: Satin, barcode: '6972852119633'}
-        W015: {name: Dark Gray, nameZh: 深灰色, hex: '#646464', finish: Satin, barcode: '6972852119640'}
+        W001: {name: White, nameZh: 白色, hex: '#FFFDFC', finish: Satin, barcode: '6972852119503', imageUrl: https://cdn.store-assets.com/s/1360660/i/105777301.jpg}
+        W002: {name: Black, nameZh: 黑色, hex: '#050505', finish: Satin, barcode: '6972852119510', imageUrl: https://cdn.store-assets.com/s/1360660/i/105777302.jpg}
+        W003: {name: Red, nameZh: 红色, hex: '#CF010A', finish: Satin, barcode: '6972852119527', imageUrl: https://cdn.store-assets.com/s/1360660/i/105777303.jpg}
+        W004: {name: Orange, nameZh: 橙黄色, hex: '#EA6F1D', finish: Satin, barcode: '6972852119534', imageUrl: https://cdn.store-assets.com/s/1360660/i/105777304.jpg}
+        W005: {name: Blue, nameZh: 蓝色, hex: '#2459B3', finish: Satin, barcode: '6972852119541', imageUrl: https://cdn.store-assets.com/s/1360660/i/105777305.jpg}
+        W006: {name: Green, nameZh: 绿色, hex: '#0FA744', finish: Satin, barcode: '6972852119558', imageUrl: https://cdn.store-assets.com/s/1360660/i/105777306.jpg}
+        W007: {name: Yellow, nameZh: 黄色, hex: '#F8D551', finish: Satin, barcode: '6972852119565', imageUrl: https://cdn.store-assets.com/s/1360660/i/105777307.jpg}
+        W008: {name: Purple, nameZh: 紫色, hex: '#4718A4', finish: Satin, barcode: '6972852119572', imageUrl: https://cdn.store-assets.com/s/1360660/i/105777308.jpg}
+        W009: {name: Rose Red, nameZh: 玫红色, hex: '#DB1964', finish: Satin, barcode: '6972852119589', imageUrl: https://cdn.store-assets.com/s/1360660/i/105777309.jpg}
+        W010: {name: Pink, nameZh: 粉色, hex: '#F7A8C7', finish: Satin, barcode: '6972852119596', imageUrl: https://cdn.store-assets.com/s/1360660/i/105777310.jpg}
+        W011: {name: Sky Blue, nameZh: 天蓝色, hex: '#489FF0', finish: Satin, barcode: '6972852119602', imageUrl: https://cdn.store-assets.com/s/1360660/i/105777311.jpg}
+        W012: {name: Wine Red, nameZh: 酒红色, hex: '#A61272', finish: Satin, barcode: '6972852119619', imageUrl: https://cdn.store-assets.com/s/1360660/i/105777312.jpg}
+        W013: {name: Light Gray, nameZh: 浅灰色, hex: '#B5B5B5', finish: Satin, barcode: '6972852119626', imageUrl: https://cdn.store-assets.com/s/1360660/i/105777313.jpg}
+        W014: {name: Medium Gray, nameZh: 中灰色, hex: '#949494', finish: Satin, barcode: '6972852119633', imageUrl: https://cdn.store-assets.com/s/1360660/i/105777314.jpg}
+        W015: {name: Dark Gray, nameZh: 深灰色, hex: '#646464', finish: Satin, barcode: '6972852119640', imageUrl: https://cdn.store-assets.com/s/1360660/i/105777315.jpg}
     - set: Acrylic Premium Color
       statedBy: maker-print
       url: https://www.hiroshisanmodel.com/products/-hrs-%E7%8F%BE%E8%B2%A8-%E5%96%B5%E5%8C%A0-hobby-mio-%E6%B0%B4%E6%80%A7%E6%BC%86-%E6%A9%9F%E7%94%B2%E9%99%90%E5%AE%9A%E8%89%B2-%E5%99%B4%E5%A1%97%E7%94%A8%E9%A0%90%E8%AA%BF%E6%BC%86-%E6%A9%9F%E7%94%B2%E7%99%BD-%E6%A9%9F%E7%94%B2%E9%BB%91-%E6%A9%9F%E7%94%B2%E7%84%B0%E7%B4%85-50ml
       volumeMl: 50
       paints:
-        W801: {name: Mecha White, nameZh: 机甲白色, hex: '#FFFDFC', finish: Satin, barcode: '6972852119886'}
-        W802: {name: Mecha Black, nameZh: 机甲黑色, hex: '#0B1224', finish: Satin, barcode: '6972852119893'}
-        W803: {name: Flaming Red, nameZh: 机甲焰红色, hex: '#F91916', finish: Satin, barcode: '6972852119909'}
-        W804: {name: Mecha Orange, nameZh: 机甲橙黄色, hex: '#FF9201', finish: Satin, barcode: '6972852119916'}
-        W805: {name: Cobalt Blue, nameZh: 机甲钴蓝色, hex: '#0C13CB', finish: Satin, barcode: '6972852119923'}
-        W806: {name: Mecha Light Green, nameZh: 机甲浅绿色, hex: '#B1C585', finish: Satin, barcode: '6972852119930'}
-        W807: {name: Mecha Dark Green, nameZh: 机甲深绿色, hex: '#3B4C31', finish: Satin, barcode: '6972852119947'}
-        W808: {name: Mecha Wine Red, nameZh: 机甲酒红色, hex: '#9A001D', finish: Satin, barcode: '6972852119954'}
-        W809: {name: Mecha Pink, nameZh: 机甲粉红色, hex: '#EC6A52', finish: Satin, barcode: '6972852119961'}
-        W810: {name: Mecha Blue, nameZh: 机甲蓝色, hex: '#0038D5', finish: Satin, barcode: '6972852119978'}
-        W811: {name: Gun Gray, nameZh: 机甲枪灰色, hex: '#515A61', finish: Satin, barcode: '6972852119985'}
-        W812: {name: Mecha Frame Gray, nameZh: 机甲骨架灰色, finish: Metallic, barcode: '6972852119992'}
-        W813: {name: Mecha Purple, nameZh: 机甲紫色, hex: '#8F67B9', finish: Satin, barcode: '6972852111019'}
+        W801: {name: Mecha White, nameZh: 机甲白色, hex: '#FFFDFC', finish: Satin, barcode: '6972852119886', imageUrl: https://cdn.store-assets.com/s/1360660/i/107002532.jpg}
+        W802: {name: Mecha Black, nameZh: 机甲黑色, hex: '#0B1224', finish: Satin, barcode: '6972852119893', imageUrl: https://cdn.store-assets.com/s/1360660/i/107002533.jpg}
+        W803: {name: Flaming Red, nameZh: 机甲焰红色, hex: '#F91916', finish: Satin, barcode: '6972852119909', imageUrl: https://cdn.store-assets.com/s/1360660/i/107002534.jpg}
+        W804: {name: Mecha Orange, nameZh: 机甲橙黄色, hex: '#FF9201', finish: Satin, barcode: '6972852119916', imageUrl: https://cdn.store-assets.com/s/1360660/i/107002535.jpg}
+        W805: {name: Cobalt Blue, nameZh: 机甲钴蓝色, hex: '#0C13CB', finish: Satin, barcode: '6972852119923', imageUrl: https://cdn.store-assets.com/s/1360660/i/107002536.jpg}
+        W806: {name: Mecha Light Green, nameZh: 机甲浅绿色, hex: '#B1C585', finish: Satin, barcode: '6972852119930', imageUrl: https://cdn.store-assets.com/s/1360660/i/107002537.jpg}
+        W807: {name: Mecha Dark Green, nameZh: 机甲深绿色, hex: '#3B4C31', finish: Satin, barcode: '6972852119947', imageUrl: https://cdn.store-assets.com/s/1360660/i/107002538.jpg}
+        W808: {name: Mecha Wine Red, nameZh: 机甲酒红色, hex: '#9A001D', finish: Satin, barcode: '6972852119954', imageUrl: https://cdn.store-assets.com/s/1360660/i/107002539.jpg}
+        W809: {name: Mecha Pink, nameZh: 机甲粉红色, hex: '#EC6A52', finish: Satin, barcode: '6972852119961', imageUrl: https://cdn.store-assets.com/s/1360660/i/107002540.jpg}
+        W810: {name: Mecha Blue, nameZh: 机甲蓝色, hex: '#0038D5', finish: Satin, barcode: '6972852119978', imageUrl: https://cdn.store-assets.com/s/1360660/i/107002541.jpg}
+        W811: {name: Gun Gray, nameZh: 机甲枪灰色, hex: '#515A61', finish: Satin, barcode: '6972852119985', imageUrl: https://cdn.store-assets.com/s/1360660/i/107002543.jpg}
+        W812: {name: Mecha Frame Gray, nameZh: 机甲骨架灰色, finish: Metallic, barcode: '6972852119992', imageUrl: https://cdn.store-assets.com/s/1360660/i/107002544.jpg}
+        W813: {name: Mecha Purple, nameZh: 机甲紫色, hex: '#8F67B9', finish: Satin, barcode: '6972852111019', imageUrl: https://cdn.store-assets.com/s/1360660/i/107002545.jpg}
     - set: Acrylic Metal Color
       statedBy: maker-print
       url: https://www.hiroshisanmodel.com/products/-hrs-%E7%8F%BE%E8%B2%A8-%E5%96%B5%E5%8C%A0-hobby-mio-%E6%B0%B4%E6%80%A7%E6%BC%86-%E6%B0%B4%E6%80%A7%E6%BC%86%E9%87%91%E5%B1%AC%E8%89%B2-%E5%99%B4%E5%A1%97%E7%94%A8%E9%A0%90%E8%AA%BF%E6%BC%86-50ml-%E8%B5%A4%E9%87%91%E8%89%B2-%E7%99%BD%E9%8A%80%E8%89%B2-%E9%A8%8E%E5%A3%AB%E9%87%91
       volumeMl: 50
       paints:
-        W101: {name: Red Gold, nameZh: 赤金色, finish: Metallic, barcode: '6972852119657'}
-        W102: {name: Green Gold, nameZh: 青金色, finish: Metallic, barcode: '6972852119664'}
-        W103: {name: Deep Stainless Steel, nameZh: 深不锈钢, finish: Metallic, barcode: '6972852119671'}
-        W104: {name: Silver, nameZh: 白银色, finish: Metallic, barcode: '6972852119688'}
-        W105: {name: Myth Silver, nameZh: 秘银色, finish: Metallic, barcode: '6972852119695'}
-        W106: {name: Knight Gold, nameZh: 骑士金色, finish: Metallic, barcode: '6972852119701'}
-        W107: {name: Champagne Gold, nameZh: 香槟金色, finish: Metallic, barcode: '6972852119718'}
-        W108: {name: Champagne Gold (Light), nameZh: 浅香槟金色, finish: Metallic, barcode: '6972852119725'}
-        W109: {name: Titanium Gold, nameZh: 钛金色, finish: Metallic, barcode: '6972852119732'}
-        W110: {name: Rose Gold, nameZh: 玫瑰金色, finish: Metallic, barcode: '6972852119749'}
-        W111: {name: Tungsten Steel, nameZh: 钨钢色, finish: Metallic, barcode: '6972852119756'}
-        W112: {name: Duralumin, nameZh: 杜拉铝色, finish: Metallic, barcode: '6972852119763'}
-        W113: {name: White Aluminum, nameZh: 白铝色, finish: Metallic, barcode: '6972852119770'}
-        W114: {name: Dark Iron, nameZh: 黑铁色, finish: Metallic, barcode: '6972852119787'}
-        W115: {name: Light Stainless Steel, nameZh: 浅不锈钢色, finish: Metallic, barcode: '6972852119794'}
+        W101: {name: Red Gold, nameZh: 赤金色, finish: Metallic, barcode: '6972852119657', imageUrl: https://cdn.store-assets.com/s/1360660/i/110802569.jpg}
+        W102: {name: Green Gold, nameZh: 青金色, finish: Metallic, barcode: '6972852119664', imageUrl: https://cdn.store-assets.com/s/1360660/i/110802571.jpg}
+        W103: {name: Deep Stainless Steel, nameZh: 深不锈钢, finish: Metallic, barcode: '6972852119671', imageUrl: https://cdn.store-assets.com/s/1360660/i/110802572.jpg}
+        W104: {name: Silver, nameZh: 白银色, finish: Metallic, barcode: '6972852119688', imageUrl: https://cdn.store-assets.com/s/1360660/i/110802573.jpg}
+        W105: {name: Myth Silver, nameZh: 秘银色, finish: Metallic, barcode: '6972852119695', imageUrl: https://cdn.store-assets.com/s/1360660/i/110802574.jpg}
+        W106: {name: Knight Gold, nameZh: 骑士金色, finish: Metallic, barcode: '6972852119701', imageUrl: https://cdn.store-assets.com/s/1360660/i/110802576.jpg}
+        W107: {name: Champagne Gold, nameZh: 香槟金色, finish: Metallic, barcode: '6972852119718', imageUrl: https://cdn.store-assets.com/s/1360660/i/110802577.jpg}
+        W108: {name: Champagne Gold (Light), nameZh: 浅香槟金色, finish: Metallic, barcode: '6972852119725', imageUrl: https://cdn.store-assets.com/s/1360660/i/110802578.jpg}
+        W109: {name: Titanium Gold, nameZh: 钛金色, finish: Metallic, barcode: '6972852119732', imageUrl: https://cdn.store-assets.com/s/1360660/i/110802579.jpg}
+        W110: {name: Rose Gold, nameZh: 玫瑰金色, finish: Metallic, barcode: '6972852119749', imageUrl: https://cdn.store-assets.com/s/1360660/i/110802580.jpg}
+        W111: {name: Tungsten Steel, nameZh: 钨钢色, finish: Metallic, barcode: '6972852119756', imageUrl: https://cdn.store-assets.com/s/1360660/i/110802581.jpg}
+        W112: {name: Duralumin, nameZh: 杜拉铝色, finish: Metallic, barcode: '6972852119763', imageUrl: https://cdn.store-assets.com/s/1360660/i/110802582.jpg}
+        W113: {name: White Aluminum, nameZh: 白铝色, finish: Metallic, barcode: '6972852119770', imageUrl: https://cdn.store-assets.com/s/1360660/i/110802583.jpg}
+        W114: {name: Dark Iron, nameZh: 黑铁色, finish: Metallic, barcode: '6972852119787', imageUrl: https://cdn.store-assets.com/s/1360660/i/110802584.jpg}
+        W115: {name: Light Stainless Steel, nameZh: 浅不锈钢色, finish: Metallic, barcode: '6972852119794', imageUrl: https://cdn.store-assets.com/s/1360660/i/110802585.jpg}
     - set: Acrylic Surfacer
       statedBy: maker-print
       url: https://www.hiroshisanmodel.com/products/-hrs-%E7%8F%BE%E8%B2%A8-%E5%96%B5%E5%8C%A0-hobby-mio-%E6%B0%B4%E6%80%A7%E6%BC%86%E6%B0%B4%E8%A3%9C%E5%9C%9F-%E5%99%B4%E5%A1%97%E7%94%A8%E9%A0%90%E8%AA%BF%E6%BC%86-%E9%BB%91%E8%89%B2-%E7%81%B0%E8%89%B2-%E7%99%BD%E8%89%B2-%E9%80%8F%E6%98%8E-%E4%BA%AE%E5%85%89%E9%BB%91-50ml
       volumeMl: 50
       paints:
-        W201: {name: Black Surfacer, nameZh: 黑色水补土, finish: Satin, barcode: '6972852119800'}
-        W202: {name: Gray Surfacer, nameZh: 灰色水补土, finish: Satin, barcode: '6972852119817'}
-        W203: {name: White Surfacer, nameZh: 白色水补土, finish: Satin, hex: '#FFFFFF', barcode: '6972852119824'}
+        W201: {name: Black Surfacer, nameZh: 黑色水补土, finish: Satin, barcode: '6972852119800', imageUrl: https://cdn.store-assets.com/s/1360660/i/105777275.jpg}
+        W202: {name: Gray Surfacer, nameZh: 灰色水补土, finish: Satin, barcode: '6972852119817', imageUrl: https://cdn.store-assets.com/s/1360660/i/105777276.jpg}
+        W203: {name: White Surfacer, nameZh: 白色水补土, finish: Satin, hex: '#FFFFFF', barcode: '6972852119824', imageUrl: https://cdn.store-assets.com/s/1360660/i/105777277.jpg}
         W204: {name: Clear Surfacer, nameZh: 透明水补土, finish: Satin, barcode: '6972852119831'}
-        W205: {name: Gloss Black Surfacer, nameZh: 亮光黑水补土, finish: Gloss, barcode: '6972852119848'}
+        W205: {name: Gloss Black Surfacer, nameZh: 亮光黑水补土, finish: Gloss, barcode: '6972852119848', imageUrl: https://cdn.store-assets.com/s/1360660/i/105777279.jpg}
     - set: Acrylic Clear Coat
       statedBy: maker-print
       url: https://www.hiroshisanmodel.com/products/-hrs-%E7%8F%BE%E8%B2%A8-%E5%96%B5%E5%8C%A0-hobby-mio-%E6%B0%B4%E6%80%A7%E6%BC%86-%E6%B0%B4%E6%80%A7%E6%BC%86%E4%BF%9D%E8%AD%B7%E6%BC%86-%E5%99%B4%E5%A1%97%E7%94%A8%E9%A0%90%E8%AA%BF%E6%BC%86-50ml-%E5%95%9E%E5%85%89-%E5%8D%8A%E5%85%89-%E4%BA%AE%E5%85%89
@@ -304,14 +305,14 @@ hobby-mio:
       statedBy: maker-print
       url: https://www.mghobby.com.my/product/hobby-mio-water-base-marker-matte-color-series-%E5%96%B5%E5%8C%A0%E6%B0%B4%E6%80%A7%E5%93%91%E5%85%89%E8%89%B2%E9%A9%AC%E5%85%8B%E7%AC%94
       paints:
-        MC01: {name: Armor Black, nameZh: 装甲黑, finish: Matte, barcode: '6972852112245'}
-        MC02: {name: Armor White, nameZh: 装甲白, finish: Matte, barcode: '6972852112252'}
-        MC03: {name: Flaming Red, nameZh: 烈焰红, finish: Matte, barcode: '6972852112269'}
-        MC04: {name: Mecha Orange, nameZh: 机甲橙, finish: Matte, barcode: '6972852112276'}
-        MC05: {name: Sapphire Blue, nameZh: 宝石蓝, finish: Matte, barcode: '6972852112283'}
-        MC06: {name: Mecha Light Green, nameZh: 机甲浅绿, finish: Matte, barcode: '6972852112290'}
-        MC07: {name: Mecha Dark Green, nameZh: 机甲深绿, finish: Matte, barcode: '6972852112306'}
-        MC08: {name: Mecha Pink, nameZh: 机甲粉红, finish: Matte, barcode: '6972852112313'}
+        MC01: {name: Armor Black, nameZh: 装甲黑, finish: Matte, barcode: '6972852112245', imageUrl: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5181825%2FeRztbWfi66c34fdcb287e_1724075996.jpg&w=3840&q=85}
+        MC02: {name: Armor White, nameZh: 装甲白, finish: Matte, barcode: '6972852112252', imageUrl: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5181826%2FAWodE4AW66c34fdd2773c_1724075997.jpg&w=3840&q=85}
+        MC03: {name: Flaming Red, nameZh: 烈焰红, finish: Matte, barcode: '6972852112269', imageUrl: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5181827%2Fn3FPz3sS66c34fdd9933a_1724075997.jpg&w=3840&q=85}
+        MC04: {name: Mecha Orange, nameZh: 机甲橙, finish: Matte, barcode: '6972852112276', imageUrl: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5181828%2FrFXcXoNG66c34fde0f3f3_1724075998.jpg&w=3840&q=85}
+        MC05: {name: Sapphire Blue, nameZh: 宝石蓝, finish: Matte, barcode: '6972852112283', imageUrl: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5181829%2Fdx6KO4Gf66c34fde90073_1724075998.jpg&w=3840&q=85}
+        MC06: {name: Mecha Light Green, nameZh: 机甲浅绿, finish: Matte, barcode: '6972852112290', imageUrl: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5181830%2FzRbZESJ566c34fdf129bd_1724075999.jpg&w=3840&q=85}
+        MC07: {name: Mecha Dark Green, nameZh: 机甲深绿, finish: Matte, barcode: '6972852112306', imageUrl: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5181831%2F99CGcIhi66c34fdfc2dfc_1724075999.jpg&w=3840&q=85}
+        MC08: {name: Mecha Pink, nameZh: 机甲粉红, finish: Matte, barcode: '6972852112313', imageUrl: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5181832%2FkXykO1Ec66c34fe036572_1724076000.jpg&w=3840&q=85}
     # The maker's chart has MF04 and MF05 the other way round; its pictures of the pens and both shops agree on this.
     - set: Fluorescent Marker
       statedBy: maker-print
@@ -346,11 +347,11 @@ hobby-mio:
       statedBy: maker-print
       url: https://www.mghobby.com.my/product/hobby-mio-holographic-marker-oil-based-%E9%95%AD%E5%B0%84%E7%8F%A0%E5%85%89%E9%A9%AC%E5%85%8B%E7%AC%94%E7%B3%BB%E5%88%97
       paints:
-        P-01: {name: Laser Silver, nameZh: 镭射银, finish: Metallic, barcode: '6972852116724'}
-        P-02: {name: Laser Gold, nameZh: 镭射金, finish: Metallic, barcode: '6972852116731'}
-        P-03: {name: Awakening Red, nameZh: 觉醒红, finish: Metallic, barcode: '6972852116748'}
-        P-04: {name: Stand Green, nameZh: 立场绿, finish: Metallic, barcode: '6972852116755'}
-        P-05: {name: Energy Blue, nameZh: 能量蓝, finish: Metallic, barcode: '6972852116762'}
+        P-01: {name: Laser Silver, nameZh: 镭射银, finish: Metallic, barcode: '6972852116724', imageUrl: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5181816%2Fl9nh2gQf66c34fcc75fcd_1724075980.jpg&w=3840&q=85}
+        P-02: {name: Laser Gold, nameZh: 镭射金, finish: Metallic, barcode: '6972852116731', imageUrl: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5181817%2FLzOnreNf66c34fcd15fdb_1724075981.jpg&w=3840&q=85}
+        P-03: {name: Awakening Red, nameZh: 觉醒红, finish: Metallic, barcode: '6972852116748', imageUrl: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5181818%2FKhR1KCKe66c34fcd8f231_1724075981.jpg&w=3840&q=85}
+        P-04: {name: Stand Green, nameZh: 立场绿, finish: Metallic, barcode: '6972852116755', imageUrl: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5181819%2FvRu26FYR66c34fce26342_1724075982.jpg&w=3840&q=85}
+        P-05: {name: Energy Blue, nameZh: 能量蓝, finish: Metallic, barcode: '6972852116762', imageUrl: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5181820%2FWn0geXjl66c34fceb1c27_1724075982.jpg&w=3840&q=85}
     # HMT-11 between them is a paint stripper.
     - set: Thinners
       statedBy: shop

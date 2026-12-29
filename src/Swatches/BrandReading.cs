@@ -42,6 +42,13 @@ public sealed class BrandReading(string slug, DataFolder data, Downloads downloa
     /// <summary>Of two charts that show one paint, the first wins.</summary>
     public void Add(PaintKey paint, SwatchEntry entry) => found.TryAdd(paint.ToString(), entry);
 
+    /// <summary>A source states a colour alone, so the run that a picture gave the paint in an earlier run stays.</summary>
+    public void AddStated(PaintKey paint, SwatchEntry entry)
+    {
+        var earlier = Committed.GetValueOrDefault(paint.ToString());
+        Add(paint, entry with { Gradient = earlier?.Gradient, HasSheen = earlier?.HasSheen });
+    }
+
     /// <summary>
     /// Gives a paint that has its colour the run from its shadow to its light, if the colour is in it, or notes that this chart
     /// has none. An entry that it has keeps all else.
@@ -50,9 +57,18 @@ public sealed class BrandReading(string slug, DataFolder data, Downloads downloa
     {
         if (!Sheen.IsOn(paint) || paint.Details.Gradient is not null) return;
         var key = PaintKey.Of(paint).ToString();
-        if (found.TryGetValue(key, out var earlier) && earlier.HasSheen != false) return;
-        var held = Committed.GetValueOrDefault(key) ?? entry with { Hex = null };
+        var earlier = found.GetValueOrDefault(key);
+        if (earlier?.Gradient is not null) return;
+        var held = earlier ?? Committed.GetValueOrDefault(key) ?? entry with { Hex = null };
         found[key] = Sheen.Fits(reading, paint) ? held with { Gradient = entry.Gradient, HasSheen = null } : held with { Gradient = null, HasSheen = false };
+    }
+
+    /// <summary>Gives a paint that has its colour the hues that it shifts through. They are many, so the colour need not be one of them.</summary>
+    public void AddShift(Paint paint, SwatchEntry entry)
+    {
+        if (entry.Gradient is null || paint.Details.Gradient is not null) return;
+        var key = PaintKey.Of(paint).ToString();
+        if (found.GetValueOrDefault(key)?.Gradient is null) found[key] = (Committed.GetValueOrDefault(key) ?? entry with { Hex = null }) with { Gradient = entry.Gradient };
     }
 
     /// <summary>The picture of this metal or pearl may still have a sheen to give.</summary>

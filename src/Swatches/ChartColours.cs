@@ -94,7 +94,7 @@ internal static class ChartColours
             var paint = row.Sku is null ? brand.OnPage(row.Url) : brand.Paints.WithCode(row.Sku).FirstOrDefault();
             if (paint is null) brand.Refuse(chart, $"{row.Sku ?? row.Name} is no paint of the catalog");
             else if (paint.Colourless != true && (chart.Sets.Count == 0 || chart.Sets.Contains(paint.Details.Set, StringComparer.Ordinal)))
-                brand.Add(PaintKey.Of(paint), new SwatchEntry
+                brand.AddStated(PaintKey.Of(paint), new SwatchEntry
                 {
                     Hex = Rgb.Parse(hex!).Hex,
                     Code = row.Sku,
@@ -116,7 +116,7 @@ internal static class ChartColours
             var key = new PaintKey(paint.Name, range.Set, paint.Number ?? paint.Code);
             if (brand.Paints.Meant(key) is not { } held) brand.Refuse(chart, $"{key} is no paint of the catalog");
             else if (method != Stated && !IsOneColour(held)) brand.Refuse(chart, $"{key} is a mirror, shifts or has flakes: only its maker can say how it looks");
-            else if (held.Colourless != true) brand.Add(PaintKey.Of(held), new SwatchEntry
+            else if (held.Colourless != true) brand.AddStated(PaintKey.Of(held), new SwatchEntry
             {
                 Hex = Rgb.Parse(paint.Hex!).Hex,
                 Code = paint.Code,

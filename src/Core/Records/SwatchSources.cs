@@ -24,7 +24,7 @@ public abstract record Chart
     /// <summary>Stands in the swatches read from it and in the names of the contact sheets.</summary>
     public required string Id { get; init; }
     public string? Type { get; init; }
-    /// <summary>What it shows of a metal or a pearl is the paint and no drawing, as a person has seen, so that its run from shadow to light is read too.</summary>
+    /// <summary>What it shows of a metal or a pearl is the paint and no drawing, as a look at its contact sheet showed, so that its run from shadow to light is read too.</summary>
     public bool ShowsSheen { get; init; }
 
     private sealed class Converter : JsonConverter<Chart>
@@ -121,11 +121,12 @@ public sealed record Region(double X0 = 0.1, double Y0 = 0.1, double X1 = 0.9, d
 /// <summary>One picture for each paint.</summary>
 public sealed record ItemImage : Chart
 {
-    /// <summary>Where the pictures are, with the paint's name for <c>{name}</c> or its number for <c>{code}</c>. Left out: at the address that the catalog has for each.</summary>
+    /// <summary>Where the pictures are, with the paint's name for <c>{name}</c>, the name with its capitals for <c>{Name}</c>, or its number for <c>{code}</c>.
+    /// Left out: at the address that the catalog has for each.</summary>
     public string? UrlTemplate { get; init; }
     /// <summary>What the address of a picture has to begin with, so that a site that does not want us is never asked.</summary>
     public string? UrlPrefix { get; init; }
-    /// <summary>By name, how the address spells it. With the template <c>{name}</c>, the address of each paint that is read.</summary>
+    /// <summary>By name, how the address spells it, or the whole address. With the template <c>{name}</c>, the address of each paint that is read.</summary>
     public IReadOnlyDictionary<string, string> Spellings { get; init; } = ReadOnlyDictionary<string, string>.Empty;
     /// <summary>Where on the picture the colour is.</summary>
     public Region? Region { get; init; }
@@ -140,6 +141,8 @@ public sealed record ItemImage : Chart
     public bool RejectBackdrop { get; init; } = true;
     /// <summary>How uneven the surface may be, as the standard deviation of a channel: 60 when left out.</summary>
     public int? MaxSpread { get; init; }
+    /// <summary>For the paints whose hue shifts, and no other: so many hues are read, which lie side by side in an order.</summary>
+    public int? GradientStops { get; init; }
 }
 
 /// <summary>No picture: the rows of a source state the colour as a number.</summary>

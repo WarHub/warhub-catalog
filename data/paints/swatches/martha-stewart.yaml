@@ -5,6 +5,13 @@
 # A tile of Games Workshop's shop has a `hex` only where data/review/swatches/<brand>-gw-tiles-calibration.yaml
 # says that such tiles can be trusted, and where no other colour is known.
 martha-stewart:
+  Antique Silk|Multi-Surface Pearl|68716:
+    hex: '#C6AFB6'
+    code: '68716'
+    method: item-image
+    chart: multi-surface-pearl
+    source: catalog imageUrl
+    confidence: high
   Arrowhead|Multi-Surface Satin|68699:
     hex: '#5F6062'
     code: '68699'
@@ -32,6 +39,13 @@ martha-stewart:
     method: stated
     chart: colour-list
     source: https://plaidonline.com/brands/martha-stewart
+    confidence: high
+  Brushed Bronze|Multi-Surface Metallic|68705:
+    hex: '#F6BA76'
+    code: '68705'
+    method: item-image
+    chart: multi-surface-metallic
+    source: catalog imageUrl
     confidence: high
   Camellia Pink|Multi-Surface Satin|68694:
     hex: '#F4809E'
@@ -61,6 +75,20 @@ martha-stewart:
     chart: colour-list
     source: https://plaidonline.com/brands/martha-stewart
     confidence: high
+  Florentine Gold|Multi-Surface Glitter|68719:
+    hex: '#D0B774'
+    code: '68719'
+    method: item-image
+    chart: multi-surface-glitter
+    source: catalog imageUrl
+    confidence: medium
+  Gold|Multi-Surface Metallic|68701:
+    hex: '#D1A257'
+    code: '68701'
+    method: item-image
+    chart: multi-surface-metallic
+    source: catalog imageUrl
+    confidence: high
   Habenero|Multi-Surface Satin|68690:
     hex: '#BF1637'
     code: '68690'
@@ -81,6 +109,13 @@ martha-stewart:
     method: stated
     chart: colour-list
     source: https://plaidonline.com/brands/martha-stewart
+    confidence: high
+  Mother of Pearl|Multi-Surface Pearl|68704:
+    hex: '#D4CBCB'
+    code: '68704'
+    method: item-image
+    chart: multi-surface-pearl
+    source: catalog imageUrl
     confidence: high
   Orange Floatie|Multi-Surface Satin|68727:
     hex: '#FD8423'
@@ -117,6 +152,13 @@ martha-stewart:
     chart: colour-list
     source: https://plaidonline.com/brands/martha-stewart
     confidence: high
+  Rose Gold|Multi-Surface Metallic|68702:
+    hex: '#D8B096'
+    code: '68702'
+    method: item-image
+    chart: multi-surface-metallic
+    source: catalog imageUrl
+    confidence: high
   Scallion|Multi-Surface Satin|68722:
     hex: '#BDD794'
     code: '68722'
@@ -137,6 +179,27 @@ martha-stewart:
     method: stated
     chart: colour-list
     source: https://plaidonline.com/brands/martha-stewart
+    confidence: high
+  Sterling Silver|Multi-Surface Glitter|68718:
+    hex: '#C2BDBE'
+    code: '68718'
+    method: item-image
+    chart: multi-surface-glitter
+    source: catalog imageUrl
+    confidence: medium
+  Sterling|Multi-Surface Metallic|68703:
+    hex: '#BDBAB6'
+    code: '68703'
+    method: item-image
+    chart: multi-surface-metallic
+    source: catalog imageUrl
+    confidence: high
+  Sugar Cube|Multi-Surface Glitter|68717:
+    hex: '#DFCFBE'
+    code: '68717'
+    method: item-image
+    chart: multi-surface-glitter
+    source: catalog imageUrl
     confidence: high
   Summer Haze|Multi-Surface Satin|68723:
     hex: '#A5D0D9'

@@ -246,6 +246,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: transparent
   - name: Anthraquinone Blue
     id: golden/anthraquinone-blue-fluid-acrylics
     category: paint
@@ -266,6 +267,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: semi-transparent
   - name: Azo Gold
     id: golden/azo-gold-fluid-acrylics
     category: paint
@@ -285,6 +287,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: transparent
   - name: Benzimidazolone Yellow Light
     id: golden/benzimidazolone-yellow-light-fluid-acrylics
     category: paint
@@ -305,6 +308,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: transparent
   - name: Benzimidazolone Yellow Medium
     id: golden/benzimidazolone-yellow-medium-fluid-acrylics
     category: paint
@@ -325,6 +329,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: semi-transparent
   - name: Bone Black
     id: golden/bone-black-fluid-acrylics
     category: paint
@@ -345,6 +350,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: semi-transparent
   - name: Burnt Sienna
     id: golden/burnt-sienna-fluid-acrylics
     category: paint
@@ -365,6 +371,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: semi-opaque
   - name: Burnt Umber Light
     id: golden/burnt-umber-light-fluid-acrylics
     category: paint
@@ -385,6 +392,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: semi-opaque
   - name: C.T. Interference Green-Blue
     id: golden/c-t-interference-green-blue
     category: paint
@@ -395,18 +403,21 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '2484'
     ean: '0738797248410'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/fluid-color/tint-glaze/2484-ct-interference-green-blue-tint-glaze.webp
     details:
       set: Fluid Acrylics
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 235
+      g: 243
+      b: 219
+      hex: '#EBF3DB'
+      hexBasis: chart
       volumeMl: 30
       container: bottle
       type: Colorshift
       finish: Metallic
       effects:
         - colour-shift
+      opacity: transparent
       shiftColours:
         - green
         - blue
@@ -420,18 +431,21 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '2485'
     ean: '0738797248519'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/fluid-color/tint-glaze/2485-ct-interference-green-orange-tint-glaze.webp
     details:
       set: Fluid Acrylics
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 232
+      g: 219
+      b: 220
+      hex: '#E8DBDC'
+      hexBasis: chart
       volumeMl: 30
       container: bottle
       type: Colorshift
       finish: Metallic
       effects:
         - colour-shift
+      opacity: transparent
       shiftColours:
         - green
         - orange
@@ -445,18 +459,21 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '2486'
     ean: '0738797248618'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/fluid-color/tint-glaze/2486-ct-interference-violet-green-tint-glaze.webp
     details:
       set: Fluid Acrylics
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 227
+      g: 238
+      b: 193
+      hex: '#E3EEC1'
+      hexBasis: chart
       volumeMl: 30
       container: bottle
       type: Colorshift
       finish: Metallic
       effects:
         - colour-shift
+      opacity: transparent
       shiftColours:
         - violet
         - green
@@ -480,6 +497,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: semi-transparent
   - name: Cadmium Yellow Medium Hue
     id: golden/cadmium-yellow-medium-hue-fluid-acrylics
     category: paint
@@ -500,6 +518,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: semi-opaque
   - name: Carbon Black
     id: golden/carbon-black-fluid-acrylics
     category: paint
@@ -520,6 +539,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: opaque
   - name: Cerulean Blue Deep
     id: golden/cerulean-blue-deep-fluid-acrylics
     category: paint
@@ -540,6 +560,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: semi-opaque
   - name: Cerulean Blue, Chromium
     id: golden/cerulean-blue-chromium-fluid-acrylics
     category: paint
@@ -560,6 +581,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: semi-opaque
   - name: Chromium Oxide Green
     id: golden/chromium-oxide-green-fluid-acrylics
     category: paint
@@ -580,6 +602,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: opaque
   - name: Cobalt Blue
     id: golden/cobalt-blue-fluid-acrylics
     category: paint
@@ -600,6 +623,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: semi-transparent
   - name: Cobalt Teal
     id: golden/cobalt-teal-fluid-acrylics
     category: paint
@@ -620,6 +644,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: semi-opaque
   - name: Cobalt Turquoise
     id: golden/cobalt-turquoise-fluid-acrylics
     category: paint
@@ -640,6 +665,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: semi-opaque
   - name: Diarylide Yellow
     id: golden/diarylide-yellow-fluid-acrylics
     category: paint
@@ -660,6 +686,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: semi-opaque
   - name: Dioxazine Purple
     id: golden/dioxazine-purple-fluid-acrylics
     category: paint
@@ -680,6 +707,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: transparent
   - name: Fluorescent Green
     id: golden/fluorescent-green-fluid-acrylics
     category: paint
@@ -702,6 +730,7 @@ paints:
       type: Standard
       effects:
         - fluorescent
+      opacity: transparent
   - name: Fluorescent Magenta
     id: golden/fluorescent-magenta-fluid-acrylics
     category: paint
@@ -724,6 +753,7 @@ paints:
       type: Standard
       effects:
         - fluorescent
+      opacity: transparent
   - name: Fluorescent Pink
     id: golden/fluorescent-pink-fluid-acrylics
     category: paint
@@ -746,6 +776,7 @@ paints:
       type: Standard
       effects:
         - fluorescent
+      opacity: transparent
   - name: Fluorescent Red
     id: golden/fluorescent-red-fluid-acrylics
     category: paint
@@ -768,6 +799,7 @@ paints:
       type: Standard
       effects:
         - fluorescent
+      opacity: transparent
   - name: Fluorescent Yellow
     id: golden/fluorescent-yellow-fluid-acrylics
     category: paint
@@ -790,6 +822,7 @@ paints:
       type: Standard
       effects:
         - fluorescent
+      opacity: transparent
   - name: Green Gold
     id: golden/green-gold-fluid-acrylics
     category: paint
@@ -810,6 +843,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: transparent
   - name: Hansa Yellow Light
     id: golden/hansa-yellow-light-fluid-acrylics
     category: paint
@@ -870,6 +904,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: semi-opaque
   - name: India Yellow Hue
     id: golden/india-yellow-hue-fluid-acrylics
     category: paint
@@ -890,6 +925,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: transparent
   - name: Interference Blue (Fine)
     id: golden/interference-blue-fine-fluid-acrylics
     category: paint
@@ -900,18 +936,21 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '2465'
     ean: '0738797246515'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/fluid-color/tint-glaze/2465-interference-blue-fine-tint-glaze.webp
     details:
       set: Fluid Acrylics
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 232
+      g: 228
+      b: 254
+      hex: '#E8E4FE'
+      hexBasis: chart
       volumeMl: 30
       container: bottle
       type: Colorshift
       finish: Metallic
       effects:
         - colour-shift
+      opacity: transparent
   - name: Interference Gold (Fine)
     id: golden/interference-gold-fine-fluid-acrylics
     category: paint
@@ -922,18 +961,21 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '2467'
     ean: '0738797246713'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/fluid-color/tint-glaze/2467-interference-gold-fine-tint-glaze.webp
     details:
       set: Fluid Acrylics
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 240
+      g: 220
+      b: 164
+      hex: '#F0DCA4'
+      hexBasis: chart
       volumeMl: 30
       container: bottle
       type: Colorshift
       finish: Metallic
       effects:
         - colour-shift
+      opacity: transparent
   - name: Interference Green (Fine)
     id: golden/interference-green-fine-fluid-acrylics
     category: paint
@@ -944,18 +986,21 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '2466'
     ean: '0738797246614'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/fluid-color/tint-glaze/2466-interference-green-fine-tint-glaze.webp
     details:
       set: Fluid Acrylics
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 227
+      g: 245
+      b: 201
+      hex: '#E3F5C9'
+      hexBasis: chart
       volumeMl: 30
       container: bottle
       type: Colorshift
       finish: Metallic
       effects:
         - colour-shift
+      opacity: transparent
   - name: Interference Red (Fine)
     id: golden/interference-red-fine-fluid-acrylics
     category: paint
@@ -966,18 +1011,21 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '2469'
     ean: '0738797246911'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/fluid-color/tint-glaze/2469-interference-red-fine-tint-glaze.webp
     details:
       set: Fluid Acrylics
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 254
+      g: 221
+      b: 200
+      hex: '#FEDDC8'
+      hexBasis: chart
       volumeMl: 30
       container: bottle
       type: Colorshift
       finish: Metallic
       effects:
         - colour-shift
+      opacity: transparent
   - name: Interference Violet (Fine)
     id: golden/interference-violet-fine-fluid-acrylics
     category: paint
@@ -988,18 +1036,21 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '2470'
     ean: '0738797247017'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/fluid-color/tint-glaze/2470-interference-violet-fine-tint-glaze.webp
     details:
       set: Fluid Acrylics
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 242
+      g: 222
+      b: 247
+      hex: '#F2DEF7'
+      hexBasis: chart
       volumeMl: 30
       container: bottle
       type: Colorshift
       finish: Metallic
       effects:
         - colour-shift
+      opacity: transparent
   - name: Iridescent Bright Gold (Fine)
     id: golden/iridescent-bright-gold-fine-fluid-acrylics
     category: paint
@@ -1010,12 +1061,14 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '2454'
     ean: '0738797245419'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/fluid-color/tint-glaze/2454-iridescent-bright-gold-fine-tint-glaze.webp
     details:
       set: Fluid Acrylics
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 204
+      g: 139
+      b: 41
+      hex: '#CC8B29'
+      hexBasis: chart
       volumeMl: 30
       container: bottle
       type: Standard
@@ -1023,6 +1076,7 @@ paints:
       effects:
         - metallic
         - pearl
+      opacity: semi-transparent
   - name: Iridescent Bronze (Fine)
     id: golden/iridescent-bronze-fine-fluid-acrylics
     category: paint
@@ -1033,12 +1087,14 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '2450'
     ean: '0738797245013'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/fluid-color/tint-glaze/2450-iridescent-bronze-fine-tint-glaze.webp
     details:
       set: Fluid Acrylics
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 158
+      g: 115
+      b: 36
+      hex: '#9E7324'
+      hexBasis: chart
       volumeMl: 30
       container: bottle
       type: Standard
@@ -1046,6 +1102,7 @@ paints:
       effects:
         - metallic
         - pearl
+      opacity: opaque
   - name: Iridescent Copper (Fine)
     id: golden/iridescent-copper-fine-fluid-acrylics
     category: paint
@@ -1056,12 +1113,14 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '2451'
     ean: '0738797245112'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/fluid-color/tint-glaze/2451-iridescent-copper-fine-tint-glaze.webp
     details:
       set: Fluid Acrylics
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 164
+      g: 77
+      b: 34
+      hex: '#A44D22'
+      hexBasis: chart
       volumeMl: 30
       container: bottle
       type: Standard
@@ -1069,6 +1128,7 @@ paints:
       effects:
         - metallic
         - pearl
+      opacity: opaque
   - name: Iridescent Copper Light (Fine)
     id: golden/iridescent-copper-light-fine-fluid-acrylics
     category: paint
@@ -1079,12 +1139,14 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '2452'
     ean: '0738797245211'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/fluid-color/tint-glaze/2452-iridescent-copper-light-fine-tint-glaze.webp
     details:
       set: Fluid Acrylics
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 199
+      g: 126
+      b: 51
+      hex: '#C77E33'
+      hexBasis: chart
       volumeMl: 30
       container: bottle
       type: Standard
@@ -1092,6 +1154,7 @@ paints:
       effects:
         - metallic
         - pearl
+      opacity: opaque
   - name: Iridescent Gold (Fine)
     id: golden/iridescent-gold-fine-fluid-acrylics
     category: paint
@@ -1102,12 +1165,14 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '2453'
     ean: '0738797245310'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/fluid-color/tint-glaze/2453-iridescent-gold-fine-tint-glaze.webp
     details:
       set: Fluid Acrylics
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 207
+      g: 152
+      b: 72
+      hex: '#CF9848'
+      hexBasis: chart
       volumeMl: 30
       container: bottle
       type: Standard
@@ -1115,6 +1180,7 @@ paints:
       effects:
         - metallic
         - pearl
+      opacity: semi-transparent
   - name: Iridescent Gold Deep (Fine)
     id: golden/iridescent-gold-deep-fine-fluid-acrylics
     category: paint
@@ -1125,12 +1191,14 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '2455'
     ean: '0738797245518'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/fluid-color/tint-glaze/2455-iridescent-gold-deep-fine-tint-glaze.webp
     details:
       set: Fluid Acrylics
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 183
+      g: 139
+      b: 65
+      hex: '#B78B41'
+      hexBasis: chart
       volumeMl: 30
       container: bottle
       type: Standard
@@ -1138,6 +1206,7 @@ paints:
       effects:
         - metallic
         - pearl
+      opacity: semi-opaque
   - name: Iridescent Pearl (Fine)
     id: golden/iridescent-pearl-fine-fluid-acrylics
     category: paint
@@ -1148,18 +1217,21 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '2456'
     ean: '0738797245617'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/fluid-color/tint-glaze/2456-iridescent-pearl-fine-tint-glaze.webp
     details:
       set: Fluid Acrylics
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 231
+      g: 227
+      b: 208
+      hex: '#E7E3D0'
+      hexBasis: chart
       volumeMl: 30
       container: bottle
       type: Standard
       finish: Metallic
       effects:
         - pearl
+      opacity: semi-transparent
   - name: Iridescent Silver (Fine)
     id: golden/iridescent-silver-fine-fluid-acrylics
     category: paint
@@ -1170,12 +1242,14 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '2457'
     ean: '0738797245716'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/fluid-color/tint-glaze/2457-iridescent-silver-fine-tint-glaze.webp
     details:
       set: Fluid Acrylics
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 180
+      g: 180
+      b: 182
+      hex: '#B4B4B6'
+      hexBasis: chart
       volumeMl: 30
       container: bottle
       type: Standard
@@ -1183,6 +1257,7 @@ paints:
       effects:
         - metallic
         - pearl
+      opacity: semi-opaque
   - name: Iridescent Stainless Steel (Coarse)
     id: golden/iridescent-stainless-steel-coarse-fluid-acrylics
     category: paint
@@ -1193,12 +1268,14 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '2458'
     ean: '0738797245815'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/fluid-color/tint-glaze/2458-iridescent-stainless-steel-coarse-tint-glaze.webp
     details:
       set: Fluid Acrylics
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 153
+      g: 149
+      b: 141
+      hex: '#99958D'
+      hexBasis: chart
       volumeMl: 30
       container: bottle
       type: Standard
@@ -1206,6 +1283,7 @@ paints:
       effects:
         - metallic
         - pearl
+      opacity: semi-transparent
   - name: Jenkins Green
     id: golden/jenkins-green-fluid-acrylics
     category: paint
@@ -1226,6 +1304,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: semi-transparent
   - name: Light Magenta
     id: golden/light-magenta-fluid-acrylics
     category: paint
@@ -1246,6 +1325,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: semi-opaque
   - name: Light Phthalo Blue
     id: golden/light-phthalo-blue-fluid-acrylics
     category: paint
@@ -1266,6 +1346,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: semi-opaque
   - name: Light Ultramarine Blue
     id: golden/light-ultramarine-blue-fluid-acrylics
     category: paint
@@ -1286,6 +1367,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: opaque
   - name: Manganese Blue Hue
     id: golden/manganese-blue-hue-fluid-acrylics
     category: paint
@@ -1306,6 +1388,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: semi-transparent
   - name: Micaceous Iron Oxide
     id: golden/micaceous-iron-oxide-fluid-acrylics
     category: paint
@@ -1316,18 +1399,21 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '2460'
     ean: '0738797246010'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/fluid-color/tint-glaze/2460-micaceous-iron-oxide-tint-glaze.webp
     details:
       set: Fluid Acrylics
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 72
+      g: 72
+      b: 74
+      hex: '#48484A'
+      hexBasis: chart
       volumeMl: 30
       container: bottle
       type: Standard
       finish: Metallic
       effects:
         - metallic
+      opacity: semi-opaque
   - name: Naphthol Red Light
     id: golden/naphthol-red-light-fluid-acrylics
     category: paint
@@ -1348,6 +1434,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: semi-transparent
   - name: Naphthol Red Medium
     id: golden/naphthol-red-medium-fluid-acrylics
     category: paint
@@ -1368,6 +1455,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: semi-opaque
   - name: Naples Yellow Hue
     id: golden/naples-yellow-hue-fluid-acrylics
     category: paint
@@ -1388,6 +1476,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: semi-opaque
   - name: Nickel Azo Yellow
     id: golden/nickel-azo-yellow-fluid-acrylics
     category: paint
@@ -1408,6 +1497,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: transparent
   - name: Payne's Gray
     id: golden/payne-s-gray-fluid-acrylics
     category: paint
@@ -1428,6 +1518,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: semi-transparent
   - name: Permanent Green Light
     id: golden/permanent-green-light-fluid-acrylics
     category: paint
@@ -1448,6 +1539,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: semi-opaque
   - name: Permanent Violet Dark
     id: golden/permanent-violet-dark-fluid-acrylics
     category: paint
@@ -1468,6 +1560,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: transparent
   - name: Phthalo Blue (Green Shade)
     id: golden/phthalo-blue-green-shade-fluid-acrylics
     category: paint
@@ -1488,6 +1581,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: transparent
   - name: Phthalo Blue (Red Shade)
     id: golden/phthalo-blue-red-shade-fluid-acrylics
     category: paint
@@ -1508,6 +1602,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: transparent
   - name: Phthalo Green (Blue Shade)
     id: golden/phthalo-green-blue-shade-fluid-acrylics
     category: paint
@@ -1528,6 +1623,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: transparent
   - name: Phthalo Green (Yellow Shade)
     id: golden/phthalo-green-yellow-shade-fluid-acrylics
     category: paint
@@ -1548,6 +1644,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: transparent
   - name: Primary Cyan
     id: golden/primary-cyan-fluid-acrylics
     category: paint
@@ -1568,6 +1665,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: semi-opaque
   - name: Primary Magenta
     id: golden/primary-magenta-fluid-acrylics
     category: paint
@@ -1588,6 +1686,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: semi-opaque
   - name: Primary Yellow
     id: golden/primary-yellow-fluid-acrylics
     category: paint
@@ -1608,6 +1707,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: semi-transparent
   - name: Prussian Blue Hue
     id: golden/prussian-blue-hue-fluid-acrylics
     category: paint
@@ -1628,6 +1728,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: semi-transparent
   - name: Pyrrole Orange
     id: golden/pyrrole-orange-fluid-acrylics
     category: paint
@@ -1648,6 +1749,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: semi-opaque
   - name: Pyrrole Red Light
     id: golden/pyrrole-red-light-fluid-acrylics
     category: paint
@@ -1668,6 +1770,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: semi-opaque
   - name: Pyrrole Red
     id: golden/pyrrole-red-fluid-acrylics
     category: paint
@@ -1688,6 +1791,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: semi-opaque
   - name: Quinacridone / Nickel Azo Gold
     id: golden/quinacridone-nickel-azo-gold-fluid-acrylics
     category: paint
@@ -1708,6 +1812,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: transparent
   - name: Quinacridone Burnt Orange
     id: golden/quinacridone-burnt-orange-fluid-acrylics
     category: paint
@@ -1728,6 +1833,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: transparent
   - name: Quinacridone Crimson
     id: golden/quinacridone-crimson-fluid-acrylics
     category: paint
@@ -1748,6 +1854,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: transparent
   - name: Quinacridone Magenta
     id: golden/quinacridone-magenta-fluid-acrylics
     category: paint
@@ -1768,6 +1875,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: transparent
   - name: Quinacridone Red
     id: golden/quinacridone-red-fluid-acrylics
     category: paint
@@ -1788,6 +1896,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: transparent
   - name: Quinacridone Violet
     id: golden/quinacridone-violet-fluid-acrylics
     category: paint
@@ -1808,6 +1917,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: transparent
   - name: Raw Sienna
     id: golden/raw-sienna-fluid-acrylics
     category: paint
@@ -1828,6 +1938,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: semi-transparent
   - name: Raw Umber
     id: golden/raw-umber-fluid-acrylics
     category: paint
@@ -1848,6 +1959,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: semi-opaque
   - name: Red Oxide
     id: golden/red-oxide-fluid-acrylics
     category: paint
@@ -1868,6 +1980,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: opaque
   - name: Sap Green Hue
     id: golden/sap-green-hue-fluid-acrylics
     category: paint
@@ -1888,6 +2001,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: transparent
   - name: Teal
     id: golden/teal-fluid-acrylics
     category: paint
@@ -1908,6 +2022,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: opaque
   - name: Titan Buff
     id: golden/titan-buff-fluid-acrylics
     category: paint
@@ -1928,6 +2043,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: semi-opaque
   - name: Titan Green Pale
     id: golden/titan-green-pale-fluid-acrylics
     category: paint
@@ -1948,6 +2064,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: opaque
   - name: Titan Mars Pale
     id: golden/titan-mars-pale-fluid-acrylics
     category: paint
@@ -1968,6 +2085,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: semi-opaque
   - name: Titanium White
     id: golden/titanium-white-fluid-acrylics
     category: paint
@@ -1988,6 +2106,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: semi-opaque
   - name: Transparent Pyrrole Orange
     id: golden/transparent-pyrrole-orange-fluid-acrylics
     category: paint
@@ -2071,6 +2190,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: transparent
   - name: Ultramarine Blue
     id: golden/ultramarine-blue-fluid-acrylics
     category: paint
@@ -2091,6 +2211,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: semi-transparent
   - name: Ultramarine Violet
     id: golden/ultramarine-violet-fluid-acrylics
     category: paint
@@ -2111,6 +2232,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: transparent
   - name: Van Dyke Brown Hue
     id: golden/van-dyke-brown-hue-fluid-acrylics
     category: paint
@@ -2131,6 +2253,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: semi-opaque
   - name: Vat Orange
     id: golden/vat-orange-fluid-acrylics
     category: paint
@@ -2151,6 +2274,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: semi-opaque
   - name: Violet Oxide
     id: golden/violet-oxide-fluid-acrylics
     category: paint
@@ -2171,6 +2295,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: opaque
   - name: Viridian Green Hue
     id: golden/viridian-green-hue-fluid-acrylics
     category: paint
@@ -2191,6 +2316,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: semi-transparent
   - name: Yellow Ochre
     id: golden/yellow-ochre-fluid-acrylics
     category: paint
@@ -2211,6 +2337,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: semi-opaque
   - name: Yellow Oxide
     id: golden/yellow-oxide-fluid-acrylics
     category: paint
@@ -2231,6 +2358,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: semi-opaque
   - name: Zinc White
     id: golden/zinc-white-fluid-acrylics
     category: paint
@@ -2251,6 +2379,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      opacity: transparent
   - name: Airbrush Medium
     id: golden/airbrush-medium
     category: paint
@@ -3380,6 +3509,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: transparent
   - name: Anthraquinone Blue
     id: golden/anthraquinone-blue-heavy-body-acrylics
     category: paint
@@ -3401,6 +3531,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: semi-transparent
   - name: Aureolin Hue
     id: golden/aureolin-hue-heavy-body-acrylics
     category: paint
@@ -3442,6 +3573,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: transparent
   - name: Azurite Hue
     id: golden/azurite-hue
     category: paint
@@ -3463,6 +3595,7 @@ paints:
       container: tube
       type: Standard
       finish: Satin
+      opacity: semi-transparent
   - name: Benzimidazolone Burnt Orange
     id: golden/benzimidazolone-burnt-orange
     category: paint
@@ -3484,6 +3617,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: semi-transparent
   - name: Benzimidazolone Yellow Light
     id: golden/benzimidazolone-yellow-light-heavy-body-acrylics
     category: paint
@@ -3505,6 +3639,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: transparent
   - name: Benzimidazolone Yellow Medium
     id: golden/benzimidazolone-yellow-medium-heavy-body-acrylics
     category: paint
@@ -3526,6 +3661,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: semi-transparent
   - name: Bismuth Vanadate Yellow
     id: golden/bismuth-vanadate-yellow-heavy-body-acrylics
     category: paint
@@ -3547,6 +3683,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: semi-opaque
   - name: Black Mica Flake (Small)
     id: golden/black-mica-flake-small
     category: paint
@@ -3557,12 +3694,14 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '4075'
     ean: '0738797407541'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4075-black-mica-flake-small-drawdown.webp
     details:
       set: Heavy Body Acrylics
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 53
+      g: 51
+      b: 48
+      hex: '#353330'
+      hexBasis: chart
       volumeMl: 118
       container: jar
       type: Standard
@@ -3591,6 +3730,7 @@ paints:
       container: tube
       type: Standard
       finish: Satin
+      opacity: semi-opaque
   - name: Burnt Sienna
     id: golden/burnt-sienna-heavy-body-acrylics
     category: paint
@@ -3612,6 +3752,7 @@ paints:
       container: tube
       type: Standard
       finish: Satin
+      opacity: opaque
   - name: Burnt Umber Light
     id: golden/burnt-umber-light-heavy-body-acrylics
     category: paint
@@ -3633,6 +3774,7 @@ paints:
       container: tube
       type: Standard
       finish: Satin
+      opacity: semi-opaque
   - name: Burnt Umber
     id: golden/burnt-umber-heavy-body-acrylics
     category: paint
@@ -3654,6 +3796,7 @@ paints:
       container: tube
       type: Standard
       finish: Matte
+      opacity: opaque
   - name: Cadmium Orange
     id: golden/cadmium-orange-heavy-body-acrylics
     category: paint
@@ -3675,6 +3818,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: opaque
   - name: Cadmium Red Dark
     id: golden/cadmium-red-dark-heavy-body-acrylics
     category: paint
@@ -3696,6 +3840,7 @@ paints:
       container: tube
       type: Standard
       finish: Satin
+      opacity: opaque
   - name: Cadmium Red Light
     id: golden/cadmium-red-light-heavy-body-acrylics
     category: paint
@@ -3717,6 +3862,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: opaque
   - name: Cadmium Red Medium Hue
     id: golden/cadmium-red-medium-hue-heavy-body-acrylics
     category: paint
@@ -3738,6 +3884,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: semi-transparent
   - name: Cadmium Red Medium
     id: golden/cadmium-red-medium-heavy-body-acrylics
     category: paint
@@ -3759,6 +3906,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: opaque
   - name: Cadmium Yellow Dark
     id: golden/cadmium-yellow-dark-heavy-body-acrylics
     category: paint
@@ -3780,6 +3928,7 @@ paints:
       container: tube
       type: Standard
       finish: Satin
+      opacity: opaque
   - name: Cadmium Yellow Light
     id: golden/cadmium-yellow-light-heavy-body-acrylics
     category: paint
@@ -3801,6 +3950,7 @@ paints:
       container: tube
       type: Standard
       finish: Satin
+      opacity: opaque
   - name: Cadmium Yellow Medium Hue
     id: golden/cadmium-yellow-medium-hue-heavy-body-acrylics
     category: paint
@@ -3822,6 +3972,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: semi-opaque
   - name: Cadmium Yellow Medium
     id: golden/cadmium-yellow-medium-heavy-body-acrylics
     category: paint
@@ -3843,6 +3994,7 @@ paints:
       container: tube
       type: Standard
       finish: Satin
+      opacity: opaque
   - name: Cadmium Yellow Primrose
     id: golden/cadmium-yellow-primrose-heavy-body-acrylics
     category: paint
@@ -3864,6 +4016,7 @@ paints:
       container: tube
       type: Standard
       finish: Satin
+      opacity: opaque
   - name: Carbon Black
     id: golden/carbon-black-heavy-body-acrylics
     category: paint
@@ -3885,6 +4038,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: opaque
   - name: Cerulean Blue Deep
     id: golden/cerulean-blue-deep-heavy-body-acrylics
     category: paint
@@ -3906,6 +4060,7 @@ paints:
       container: tube
       type: Standard
       finish: Satin
+      opacity: semi-opaque
   - name: Cerulean Blue, Chromium
     id: golden/cerulean-blue-chromium-heavy-body-acrylics
     category: paint
@@ -3927,6 +4082,7 @@ paints:
       container: tube
       type: Standard
       finish: Satin
+      opacity: semi-opaque
   - name: Chromium Oxide Green Dark
     id: golden/chromium-oxide-green-dark-heavy-body-acrylics
     category: paint
@@ -3948,6 +4104,7 @@ paints:
       container: tube
       type: Standard
       finish: Satin
+      opacity: opaque
   - name: Chromium Oxide Green
     id: golden/chromium-oxide-green-heavy-body-acrylics
     category: paint
@@ -3969,6 +4126,7 @@ paints:
       container: tube
       type: Standard
       finish: Satin
+      opacity: opaque
   - name: Coarse Alumina
     id: golden/coarse-alumina
     category: paint
@@ -3979,12 +4137,14 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '4082'
     ean: '0738797408241'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4082-coarse-alumina-drawdown.webp
     details:
       set: Heavy Body Acrylics
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 65
+      g: 55
+      b: 51
+      hex: '#413733'
+      hexBasis: chart
       volumeMl: 118
       container: jar
       type: Standard
@@ -4010,6 +4170,7 @@ paints:
       container: tube
       type: Standard
       finish: Satin
+      opacity: semi-opaque
   - name: Cobalt Blue
     id: golden/cobalt-blue-heavy-body-acrylics
     category: paint
@@ -4031,6 +4192,7 @@ paints:
       container: tube
       type: Standard
       finish: Satin
+      opacity: semi-transparent
   - name: Cobalt Green
     id: golden/cobalt-green-heavy-body-acrylics
     category: paint
@@ -4052,6 +4214,7 @@ paints:
       container: tube
       type: Standard
       finish: Satin
+      opacity: semi-opaque
   - name: Cobalt Teal
     id: golden/cobalt-teal-heavy-body-acrylics
     category: paint
@@ -4073,6 +4236,7 @@ paints:
       container: tube
       type: Standard
       finish: Satin
+      opacity: semi-opaque
   - name: Cobalt Turquoise
     id: golden/cobalt-turquoise-heavy-body-acrylics
     category: paint
@@ -4094,6 +4258,7 @@ paints:
       container: tube
       type: Standard
       finish: Satin
+      opacity: semi-opaque
   - name: Cobalt Violet Hue
     id: golden/cobalt-violet-hue
     category: paint
@@ -4115,6 +4280,7 @@ paints:
       container: tube
       type: Standard
       finish: Satin
+      opacity: semi-opaque
   - name: Diarylide Yellow
     id: golden/diarylide-yellow-heavy-body-acrylics
     category: paint
@@ -4136,6 +4302,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: semi-opaque
   - name: Dioxazine Purple
     id: golden/dioxazine-purple-heavy-body-acrylics
     category: paint
@@ -4157,6 +4324,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: transparent
   - name: Fluorescent Blue
     id: golden/fluorescent-blue-heavy-body-acrylics
     category: paint
@@ -4167,6 +4335,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '4605'
     ean: '0738797460522'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4605-fluorescent-blue-drawdown.webp
     details:
       set: Heavy Body Acrylics
       r: 0
@@ -4179,6 +4348,7 @@ paints:
       type: Standard
       effects:
         - fluorescent
+      opacity: transparent
   - name: Fluorescent Chartreuse
     id: golden/fluorescent-chartreuse-heavy-body-acrylics
     category: paint
@@ -4189,6 +4359,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '4615'
     ean: '0738797461529'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4615-fluorescent-chartreuse-drawdown.webp
     details:
       set: Heavy Body Acrylics
       r: 255
@@ -4201,6 +4372,7 @@ paints:
       type: Standard
       effects:
         - fluorescent
+      opacity: transparent
   - name: Fluorescent Green
     id: golden/fluorescent-green-heavy-body-acrylics
     category: paint
@@ -4211,6 +4383,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '4620'
     ean: '0738797462021'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4620-fluorescent-green-drawdown.webp
     details:
       set: Heavy Body Acrylics
       r: 0
@@ -4223,6 +4396,7 @@ paints:
       type: Standard
       effects:
         - fluorescent
+      opacity: transparent
   - name: Fluorescent Magenta
     id: golden/fluorescent-magenta-heavy-body-acrylics
     category: paint
@@ -4233,6 +4407,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '4625'
     ean: '0738797462526'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4625-fluorescent-magenta-drawdown.webp
     details:
       set: Heavy Body Acrylics
       r: 243
@@ -4245,6 +4420,7 @@ paints:
       type: Standard
       effects:
         - fluorescent
+      opacity: transparent
   - name: Fluorescent Orange-Yellow
     id: golden/fluorescent-orange-yellow-heavy-body-acrylics
     category: paint
@@ -4255,6 +4431,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '4640'
     ean: '0738797464025'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4640-fluorescent-orange-yellow-drawdown.webp
     details:
       set: Heavy Body Acrylics
       r: 255
@@ -4267,6 +4444,7 @@ paints:
       type: Standard
       effects:
         - fluorescent
+      opacity: transparent
   - name: Fluorescent Orange
     id: golden/fluorescent-orange-heavy-body-acrylics
     category: paint
@@ -4277,6 +4455,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '4630'
     ean: '0738797463028'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4630-fluorescent-orange-drawdown.webp
     details:
       set: Heavy Body Acrylics
       r: 255
@@ -4289,6 +4468,7 @@ paints:
       type: Standard
       effects:
         - fluorescent
+      opacity: transparent
   - name: Fluorescent Pink
     id: golden/fluorescent-pink-heavy-body-acrylics
     category: paint
@@ -4299,6 +4479,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '4645'
     ean: '0738797464520'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4645-fluorescent-pink-drawdown.webp
     details:
       set: Heavy Body Acrylics
       r: 255
@@ -4311,6 +4492,7 @@ paints:
       type: Standard
       effects:
         - fluorescent
+      opacity: transparent
   - name: Fluorescent Red
     id: golden/fluorescent-red-heavy-body-acrylics
     category: paint
@@ -4321,6 +4503,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '4650'
     ean: '0738797465022'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4650-fluorescent-red-drawdown.webp
     details:
       set: Heavy Body Acrylics
       r: 255
@@ -4333,6 +4516,7 @@ paints:
       type: Standard
       effects:
         - fluorescent
+      opacity: transparent
   - name: Gold Mica Flake (Large)
     id: golden/gold-mica-flake-large
     category: paint
@@ -4343,12 +4527,14 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '4078'
     ean: '0738797407848'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4078-gold-mica-flake-large-drawdown.webp
     details:
       set: Heavy Body Acrylics
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 160
+      g: 118
+      b: 74
+      hex: '#A0764A'
+      hexBasis: chart
       volumeMl: 118
       container: jar
       type: Standard
@@ -4367,12 +4553,14 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '4076'
     ean: '0738797407640'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4076-gold-mica-flake-small-drawdown.webp
     details:
       set: Heavy Body Acrylics
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 145
+      g: 103
+      b: 48
+      hex: '#916730'
+      hexBasis: chart
       volumeMl: 118
       container: jar
       type: Standard
@@ -4402,6 +4590,7 @@ paints:
       container: tube
       type: Standard
       finish: Satin
+      opacity: opaque
   - name: Green Gold
     id: golden/green-gold-heavy-body-acrylics
     category: paint
@@ -4423,6 +4612,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: transparent
   - name: Hansa Yellow Light
     id: golden/hansa-yellow-light-heavy-body-acrylics
     category: paint
@@ -4485,6 +4675,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: semi-opaque
   - name: Hooker's Green Hue
     id: golden/hooker-s-green-hue
     category: paint
@@ -4506,6 +4697,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: semi-transparent
   - name: India Yellow Hue
     id: golden/india-yellow-hue-heavy-body-acrylics
     category: paint
@@ -4527,6 +4719,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: transparent
   - name: Interference Blue (Fine)
     id: golden/interference-blue-fine-heavy-body-acrylics
     category: paint
@@ -4537,18 +4730,21 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '4030'
     ean: '0738797403024'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4030-interference-blue-fine-drawdown.webp
     details:
       set: Heavy Body Acrylics
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 232
+      g: 227
+      b: 254
+      hex: '#E8E3FE'
+      hexBasis: chart
       volumeMl: 59
       container: tube
       type: Colorshift
       finish: Metallic
       effects:
         - colour-shift
+      opacity: transparent
   - name: Interference Gold (Fine)
     id: golden/interference-gold-fine-heavy-body-acrylics
     category: paint
@@ -4559,18 +4755,21 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '4040'
     ean: '0738797404021'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4040-interference-gold-fine-drawdown.webp
     details:
       set: Heavy Body Acrylics
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 240
+      g: 219
+      b: 162
+      hex: '#F0DBA2'
+      hexBasis: chart
       volumeMl: 59
       container: tube
       type: Colorshift
       finish: Metallic
       effects:
         - colour-shift
+      opacity: transparent
   - name: Interference Green (Fine)
     id: golden/interference-green-fine-heavy-body-acrylics
     category: paint
@@ -4581,18 +4780,21 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '4050'
     ean: '0738797405028'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4050-interference-green-fine-drawdown.webp
     details:
       set: Heavy Body Acrylics
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 226
+      g: 244
+      b: 201
+      hex: '#E2F4C9'
+      hexBasis: chart
       volumeMl: 59
       container: tube
       type: Colorshift
       finish: Metallic
       effects:
         - colour-shift
+      opacity: transparent
   - name: Interference Orange (Fine)
     id: golden/interference-orange-fine
     category: paint
@@ -4603,18 +4805,21 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '4055'
     ean: '0738797405523'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4055-interference-orange-fine-drawdown.webp
     details:
       set: Heavy Body Acrylics
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 244
+      g: 215
+      b: 175
+      hex: '#F4D7AF'
+      hexBasis: chart
       volumeMl: 59
       container: tube
       type: Colorshift
       finish: Metallic
       effects:
         - colour-shift
+      opacity: transparent
   - name: Interference Red (Fine)
     id: golden/interference-red-fine-heavy-body-acrylics
     category: paint
@@ -4625,18 +4830,21 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '4060'
     ean: '0738797406025'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4060-interference-red-fine-drawdown.webp
     details:
       set: Heavy Body Acrylics
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 254
+      g: 221
+      b: 200
+      hex: '#FEDDC8'
+      hexBasis: chart
       volumeMl: 59
       container: tube
       type: Colorshift
       finish: Metallic
       effects:
         - colour-shift
+      opacity: transparent
   - name: Interference Violet (Fine)
     id: golden/interference-violet-fine-heavy-body-acrylics
     category: paint
@@ -4647,18 +4855,21 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '4070'
     ean: '0738797407022'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4070-interference-violet-fine-drawdown.webp
     details:
       set: Heavy Body Acrylics
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 241
+      g: 223
+      b: 246
+      hex: '#F1DFF6'
+      hexBasis: chart
       volumeMl: 59
       container: tube
       type: Colorshift
       finish: Metallic
       effects:
         - colour-shift
+      opacity: transparent
   - name: Iridescent Bright Gold (Fine)
     id: golden/iridescent-bright-gold-fine-heavy-body-acrylics
     category: paint
@@ -4669,12 +4880,14 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '4012'
     ean: '0738797401228'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4012-iridescent-bright-gold-fine-drawdown.webp
     details:
       set: Heavy Body Acrylics
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 203
+      g: 138
+      b: 40
+      hex: '#CB8A28'
+      hexBasis: chart
       volumeMl: 59
       container: tube
       type: Standard
@@ -4682,6 +4895,7 @@ paints:
       effects:
         - metallic
         - pearl
+      opacity: semi-transparent
   - name: Iridescent Bronze (Fine)
     id: golden/iridescent-bronze-fine-heavy-body-acrylics
     category: paint
@@ -4692,12 +4906,14 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '4003'
     ean: '0738797400320'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4003-iridescent-bronze-fine-drawdown.webp
     details:
       set: Heavy Body Acrylics
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 159
+      g: 116
+      b: 36
+      hex: '#9F7424'
+      hexBasis: chart
       volumeMl: 59
       container: tube
       type: Standard
@@ -4705,6 +4921,7 @@ paints:
       effects:
         - metallic
         - pearl
+      opacity: opaque
   - name: Iridescent Copper (Coarse)
     id: golden/iridescent-copper-coarse
     category: paint
@@ -4715,12 +4932,14 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '4105'
     ean: '0738797410527'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4105-iridescent-copper-coarse-drawdown.webp
     details:
       set: Heavy Body Acrylics
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 157
+      g: 66
+      b: 35
+      hex: '#9D4223'
+      hexBasis: chart
       volumeMl: 59
       container: tube
       type: Standard
@@ -4728,6 +4947,7 @@ paints:
       effects:
         - metallic
         - pearl
+      opacity: opaque
   - name: Iridescent Copper (Fine)
     id: golden/iridescent-copper-fine-heavy-body-acrylics
     category: paint
@@ -4738,12 +4958,14 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '4005'
     ean: '0738797400528'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4005-iridescent-copper-fine-drawdown.webp
     details:
       set: Heavy Body Acrylics
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 165
+      g: 78
+      b: 34
+      hex: '#A54E22'
+      hexBasis: chart
       volumeMl: 59
       container: tube
       type: Standard
@@ -4751,6 +4973,7 @@ paints:
       effects:
         - metallic
         - pearl
+      opacity: opaque
   - name: Iridescent Copper Light (Coarse)
     id: golden/iridescent-copper-light-coarse
     category: paint
@@ -4761,12 +4984,14 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '4106'
     ean: '0738797410626'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4106-iridescent-copper-light-coarse-drawdown.webp
     details:
       set: Heavy Body Acrylics
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 163
+      g: 98
+      b: 42
+      hex: '#A3622A'
+      hexBasis: chart
       volumeMl: 59
       container: tube
       type: Standard
@@ -4774,6 +4999,7 @@ paints:
       effects:
         - metallic
         - pearl
+      opacity: opaque
   - name: Iridescent Copper Light (Fine)
     id: golden/iridescent-copper-light-fine-heavy-body-acrylics
     category: paint
@@ -4784,12 +5010,14 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '4006'
     ean: '0738797400627'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4006-iridescent-copper-light-fine-drawdown.webp
     details:
       set: Heavy Body Acrylics
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 198
+      g: 126
+      b: 51
+      hex: '#C67E33'
+      hexBasis: chart
       volumeMl: 59
       container: tube
       type: Standard
@@ -4797,6 +5025,7 @@ paints:
       effects:
         - metallic
         - pearl
+      opacity: opaque
   - name: Iridescent Gold (Coarse)
     id: golden/iridescent-gold-coarse
     category: paint
@@ -4807,12 +5036,14 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '4110'
     ean: '0738797411029'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4110-iridescent-gold-coarse-drawdown.webp
     details:
       set: Heavy Body Acrylics
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 208
+      g: 152
+      b: 60
+      hex: '#D0983C'
+      hexBasis: chart
       volumeMl: 59
       container: tube
       type: Standard
@@ -4820,6 +5051,7 @@ paints:
       effects:
         - metallic
         - pearl
+      opacity: semi-transparent
   - name: Iridescent Gold (Fine)
     id: golden/iridescent-gold-fine-heavy-body-acrylics
     category: paint
@@ -4830,12 +5062,14 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '4010'
     ean: '0738797401020'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4010-iridescent-gold-fine-drawdown.webp
     details:
       set: Heavy Body Acrylics
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 207
+      g: 151
+      b: 72
+      hex: '#CF9748'
+      hexBasis: chart
       volumeMl: 59
       container: tube
       type: Standard
@@ -4843,6 +5077,7 @@ paints:
       effects:
         - metallic
         - pearl
+      opacity: semi-transparent
   - name: Iridescent Gold Deep (Fine)
     id: golden/iridescent-gold-deep-fine-heavy-body-acrylics
     category: paint
@@ -4853,12 +5088,14 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '4015'
     ean: '0738797401525'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4015-iridescent-gold-deep-fine-drawdown.webp
     details:
       set: Heavy Body Acrylics
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 184
+      g: 139
+      b: 65
+      hex: '#B88B41'
+      hexBasis: chart
       volumeMl: 59
       container: tube
       type: Standard
@@ -4866,6 +5103,7 @@ paints:
       effects:
         - metallic
         - pearl
+      opacity: semi-opaque
   - name: Iridescent Pearl (Coarse)
     id: golden/iridescent-pearl-coarse
     category: paint
@@ -4876,18 +5114,21 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '4120'
     ean: '0738797412026'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4120-iridescent-pearl-coarse-drawdown.webp
     details:
       set: Heavy Body Acrylics
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 210
+      g: 212
+      b: 193
+      hex: '#D2D4C1'
+      hexBasis: chart
       volumeMl: 59
       container: tube
       type: Standard
       finish: Metallic
       effects:
         - pearl
+      opacity: transparent
   - name: Iridescent Pearl (Fine)
     id: golden/iridescent-pearl-fine-heavy-body-acrylics
     category: paint
@@ -4898,18 +5139,21 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '4020'
     ean: '0738797402027'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4020-iridescent-pearl-fine-drawdown.webp
     details:
       set: Heavy Body Acrylics
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 231
+      g: 227
+      b: 208
+      hex: '#E7E3D0'
+      hexBasis: chart
       volumeMl: 59
       container: tube
       type: Standard
       finish: Metallic
       effects:
         - pearl
+      opacity: semi-transparent
   - name: Iridescent Silver (Fine)
     id: golden/iridescent-silver-fine-heavy-body-acrylics
     category: paint
@@ -4920,12 +5164,14 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '4025'
     ean: '0738797402522'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4025-iridescent-silver-fine-drawdown.webp
     details:
       set: Heavy Body Acrylics
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 180
+      g: 180
+      b: 182
+      hex: '#B4B4B6'
+      hexBasis: chart
       volumeMl: 59
       container: tube
       type: Standard
@@ -4933,6 +5179,7 @@ paints:
       effects:
         - metallic
         - pearl
+      opacity: semi-opaque
   - name: Iridescent Stainless Steel (Coarse)
     id: golden/iridescent-stainless-steel-coarse-heavy-body-acrylics
     category: paint
@@ -4943,12 +5190,14 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '4027'
     ean: '0738797402720'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4027-iridescent-stainless-steel-coarse-drawdown.webp
     details:
       set: Heavy Body Acrylics
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 154
+      g: 149
+      b: 141
+      hex: '#9A958D'
+      hexBasis: chart
       volumeMl: 59
       container: tube
       type: Standard
@@ -4956,6 +5205,7 @@ paints:
       effects:
         - metallic
         - pearl
+      opacity: semi-transparent
   - name: Iridescent Stainless Steel (Fine)
     id: golden/iridescent-stainless-steel-fine
     category: paint
@@ -4966,12 +5216,14 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '4028'
     ean: '0738797402829'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4028-iridescent-stainless-steel-fine-drawdown.webp
     details:
       set: Heavy Body Acrylics
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 124
+      g: 120
+      b: 114
+      hex: '#7C7872'
+      hexBasis: chart
       volumeMl: 59
       container: tube
       type: Standard
@@ -4979,6 +5231,7 @@ paints:
       effects:
         - metallic
         - pearl
+      opacity: semi-transparent
   - name: Isoindolinone Yellow
     id: golden/isoindolinone-yellow
     category: paint
@@ -5000,6 +5253,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: semi-transparent
   - name: Jenkins Green
     id: golden/jenkins-green-heavy-body-acrylics
     category: paint
@@ -5021,6 +5275,7 @@ paints:
       container: tube
       type: Standard
       finish: Satin
+      opacity: semi-transparent
   - name: Light Bismuth Yellow
     id: golden/light-bismuth-yellow
     category: paint
@@ -5042,6 +5297,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: semi-opaque
   - name: Light Green (Blue Shade)
     id: golden/light-green-blue-shade
     category: paint
@@ -5063,6 +5319,7 @@ paints:
       container: tube
       type: Standard
       finish: Satin
+      opacity: semi-transparent
   - name: Light Green (Yellow Shade)
     id: golden/light-green-yellow-shade-heavy-body-acrylics
     category: paint
@@ -5084,6 +5341,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: semi-opaque
   - name: Light Magenta
     id: golden/light-magenta-heavy-body-acrylics
     category: paint
@@ -5105,6 +5363,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: opaque
   - name: Light Orange
     id: golden/light-orange-heavy-body-acrylics
     category: paint
@@ -5126,6 +5385,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: opaque
   - name: Light Phthalo Blue
     id: golden/light-phthalo-blue-heavy-body-acrylics
     category: paint
@@ -5147,6 +5407,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: opaque
   - name: Light Phthalo Green
     id: golden/light-phthalo-green-heavy-body-acrylics
     category: paint
@@ -5168,6 +5429,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: opaque
   - name: Light Turquoise (Phthalo)
     id: golden/light-turquoise-phthalo
     category: paint
@@ -5189,6 +5451,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: opaque
   - name: Light Ultramarine Blue
     id: golden/light-ultramarine-blue-heavy-body-acrylics
     category: paint
@@ -5210,6 +5473,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: opaque
   - name: Light Violet
     id: golden/light-violet-heavy-body-acrylics
     category: paint
@@ -5231,6 +5495,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: opaque
   - name: Manganese Blue Hue
     id: golden/manganese-blue-hue-heavy-body-acrylics
     category: paint
@@ -5252,6 +5517,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: semi-transparent
   - name: Mars Black
     id: golden/mars-black-heavy-body-acrylics
     category: paint
@@ -5273,6 +5539,7 @@ paints:
       container: tube
       type: Standard
       finish: Satin
+      opacity: opaque
   - name: Mars Yellow
     id: golden/mars-yellow-heavy-body-acrylics
     category: paint
@@ -5294,6 +5561,7 @@ paints:
       container: tube
       type: Standard
       finish: Satin
+      opacity: opaque
   - name: Medium Magenta
     id: golden/medium-magenta-heavy-body-acrylics
     category: paint
@@ -5315,6 +5583,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: opaque
   - name: Medium Violet
     id: golden/medium-violet
     category: paint
@@ -5336,6 +5605,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: opaque
   - name: Micaceous Iron Oxide
     id: golden/micaceous-iron-oxide-heavy-body-acrylics
     category: paint
@@ -5346,18 +5616,21 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '4080'
     ean: '0738797408043'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4080-micaceous-iron-oxide-drawdown.webp
     details:
       set: Heavy Body Acrylics
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 72
+      g: 72
+      b: 74
+      hex: '#48484A'
+      hexBasis: chart
       volumeMl: 118
       container: jar
       type: Standard
       finish: Metallic
       effects:
         - metallic
+      opacity: semi-opaque
   - name: N2 Neutral Gray
     id: golden/n2-neutral-gray
     category: paint
@@ -5379,6 +5652,7 @@ paints:
       container: tube
       type: Standard
       finish: Satin
+      opacity: semi-opaque
   - name: N3 Neutral Gray
     id: golden/n3-neutral-gray
     category: paint
@@ -5400,6 +5674,7 @@ paints:
       container: tube
       type: Standard
       finish: Satin
+      opacity: semi-opaque
   - name: N4 Neutral Gray
     id: golden/n4-neutral-gray
     category: paint
@@ -5421,6 +5696,7 @@ paints:
       container: tube
       type: Standard
       finish: Satin
+      opacity: semi-opaque
   - name: N5 Neutral Gray
     id: golden/n5-neutral-gray-heavy-body-acrylics
     category: paint
@@ -5442,6 +5718,7 @@ paints:
       container: tube
       type: Standard
       finish: Satin
+      opacity: opaque
   - name: N6 Neutral Gray
     id: golden/n6-neutral-gray
     category: paint
@@ -5463,6 +5740,7 @@ paints:
       container: tube
       type: Standard
       finish: Satin
+      opacity: opaque
   - name: N7 Neutral Gray
     id: golden/n7-neutral-gray
     category: paint
@@ -5484,6 +5762,7 @@ paints:
       container: tube
       type: Standard
       finish: Satin
+      opacity: opaque
   - name: N8 Neutral Gray
     id: golden/n8-neutral-gray-heavy-body-acrylics
     category: paint
@@ -5505,6 +5784,7 @@ paints:
       container: tube
       type: Standard
       finish: Satin
+      opacity: opaque
   - name: Naphthol Pink
     id: golden/naphthol-pink-heavy-body-acrylics
     category: paint
@@ -5526,6 +5806,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: opaque
   - name: Naphthol Red Light
     id: golden/naphthol-red-light-heavy-body-acrylics
     category: paint
@@ -5547,6 +5828,7 @@ paints:
       container: tube
       type: Standard
       finish: Satin
+      opacity: semi-transparent
   - name: Naphthol Red Medium
     id: golden/naphthol-red-medium-heavy-body-acrylics
     category: paint
@@ -5568,6 +5850,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: semi-opaque
   - name: Naples Yellow Deep
     id: golden/naples-yellow-deep-heavy-body-acrylics
     category: paint
@@ -5589,6 +5872,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: opaque
   - name: Naples Yellow Hue
     id: golden/naples-yellow-hue-heavy-body-acrylics
     category: paint
@@ -5610,6 +5894,7 @@ paints:
       container: tube
       type: Standard
       finish: Satin
+      opacity: opaque
   - name: Nickel Azo Yellow
     id: golden/nickel-azo-yellow-heavy-body-acrylics
     category: paint
@@ -5631,6 +5916,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: transparent
   - name: Payne's Gray
     id: golden/payne-s-gray-heavy-body-acrylics
     category: paint
@@ -5652,6 +5938,7 @@ paints:
       container: tube
       type: Standard
       finish: Satin
+      opacity: semi-opaque
   - name: Pearl Mica Flake (Small)
     id: golden/pearl-mica-flake-small
     category: paint
@@ -5662,12 +5949,14 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '4077'
     ean: '0738797407749'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4077-pearl-mica-flake-small-drawdown.webp
     details:
       set: Heavy Body Acrylics
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 192
+      g: 190
+      b: 176
+      hex: '#C0BEB0'
+      hexBasis: chart
       volumeMl: 118
       container: jar
       type: Standard
@@ -5696,6 +5985,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: semi-opaque
   - name: Permanent Maroon
     id: golden/permanent-maroon-heavy-body-acrylics
     category: paint
@@ -5717,6 +6007,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: transparent
   - name: Permanent Violet Dark
     id: golden/permanent-violet-dark-heavy-body-acrylics
     category: paint
@@ -5738,6 +6029,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: transparent
   - name: Phosphorescent Green
     id: golden/phosphorescent-green
     category: paint
@@ -5760,6 +6052,7 @@ paints:
       type: Standard
       effects:
         - glow
+      opacity: transparent
   - name: Phthalo Blue (Green Shade)
     id: golden/phthalo-blue-green-shade-heavy-body-acrylics
     category: paint
@@ -5781,6 +6074,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: transparent
   - name: Phthalo Blue (Red Shade)
     id: golden/phthalo-blue-red-shade-heavy-body-acrylics
     category: paint
@@ -5802,6 +6096,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: transparent
   - name: Phthalo Green (Blue Shade)
     id: golden/phthalo-green-blue-shade-heavy-body-acrylics
     category: paint
@@ -5823,6 +6118,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: transparent
   - name: Phthalo Green (Yellow Shade)
     id: golden/phthalo-green-yellow-shade-heavy-body-acrylics
     category: paint
@@ -5844,6 +6140,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: transparent
   - name: Primary Cyan
     id: golden/primary-cyan-heavy-body-acrylics
     category: paint
@@ -5865,6 +6162,7 @@ paints:
       container: tube
       type: Standard
       finish: Satin
+      opacity: opaque
   - name: Primary Magenta
     id: golden/primary-magenta-heavy-body-acrylics
     category: paint
@@ -5886,6 +6184,7 @@ paints:
       container: tube
       type: Standard
       finish: Satin
+      opacity: semi-opaque
   - name: Primary Yellow
     id: golden/primary-yellow-heavy-body-acrylics
     category: paint
@@ -5907,6 +6206,7 @@ paints:
       container: tube
       type: Standard
       finish: Satin
+      opacity: semi-transparent
   - name: Prussian Blue Hue
     id: golden/prussian-blue-hue-heavy-body-acrylics
     category: paint
@@ -5928,6 +6228,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: semi-transparent
   - name: Pyrrole Orange
     id: golden/pyrrole-orange-heavy-body-acrylics
     category: paint
@@ -5949,6 +6250,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: semi-opaque
   - name: Pyrrole Red Dark
     id: golden/pyrrole-red-dark-heavy-body-acrylics
     category: paint
@@ -5970,6 +6272,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: semi-opaque
   - name: Pyrrole Red Light
     id: golden/pyrrole-red-light-heavy-body-acrylics
     category: paint
@@ -5991,6 +6294,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: semi-opaque
   - name: Pyrrole Red
     id: golden/pyrrole-red-heavy-body-acrylics
     category: paint
@@ -6012,6 +6316,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: semi-opaque
   - name: Quinacridone / Nickel Azo Gold
     id: golden/quinacridone-nickel-azo-gold-heavy-body-acrylics
     category: paint
@@ -6033,6 +6338,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: transparent
   - name: Quinacridone Burnt Orange
     id: golden/quinacridone-burnt-orange-heavy-body-acrylics
     category: paint
@@ -6054,6 +6360,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: transparent
   - name: Quinacridone Crimson
     id: golden/quinacridone-crimson-heavy-body-acrylics
     category: paint
@@ -6075,6 +6382,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: transparent
   - name: Quinacridone Magenta
     id: golden/quinacridone-magenta-heavy-body-acrylics
     category: paint
@@ -6096,6 +6404,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: transparent
   - name: Quinacridone Red Light
     id: golden/quinacridone-red-light
     category: paint
@@ -6117,6 +6426,7 @@ paints:
       container: tube
       type: Standard
       finish: Satin
+      opacity: transparent
   - name: Quinacridone Red
     id: golden/quinacridone-red-heavy-body-acrylics
     category: paint
@@ -6138,6 +6448,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: transparent
   - name: Quinacridone Violet
     id: golden/quinacridone-violet-heavy-body-acrylics
     category: paint
@@ -6159,6 +6470,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: transparent
   - name: Raw Sienna
     id: golden/raw-sienna-heavy-body-acrylics
     category: paint
@@ -6180,6 +6492,7 @@ paints:
       container: tube
       type: Standard
       finish: Satin
+      opacity: semi-opaque
   - name: Raw Umber
     id: golden/raw-umber-heavy-body-acrylics
     category: paint
@@ -6201,6 +6514,7 @@ paints:
       container: tube
       type: Standard
       finish: Satin
+      opacity: opaque
   - name: Red Oxide
     id: golden/red-oxide-heavy-body-acrylics
     category: paint
@@ -6222,6 +6536,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: opaque
   - name: Sap Green Hue
     id: golden/sap-green-hue-heavy-body-acrylics
     category: paint
@@ -6243,6 +6558,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: semi-transparent
   - name: Smalt Hue
     id: golden/smalt-hue
     category: paint
@@ -6264,6 +6580,7 @@ paints:
       container: tube
       type: Standard
       finish: Satin
+      opacity: transparent
   - name: Teal
     id: golden/teal-heavy-body-acrylics
     category: paint
@@ -6285,6 +6602,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: opaque
   - name: Terre Verte Hue
     id: golden/terre-verte-hue-heavy-body-acrylics
     category: paint
@@ -6306,6 +6624,7 @@ paints:
       container: tube
       type: Standard
       finish: Satin
+      opacity: transparent
   - name: Titan Buff
     id: golden/titan-buff-heavy-body-acrylics
     category: paint
@@ -6327,6 +6646,7 @@ paints:
       container: tube
       type: Standard
       finish: Satin
+      opacity: opaque
   - name: Titan Green Pale
     id: golden/titan-green-pale-heavy-body-acrylics
     category: paint
@@ -6348,6 +6668,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: opaque
   - name: Titan Mars Pale
     id: golden/titan-mars-pale-heavy-body-acrylics
     category: paint
@@ -6369,6 +6690,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: semi-opaque
   - name: Titan Violet Pale
     id: golden/titan-violet-pale-heavy-body-acrylics
     category: paint
@@ -6390,6 +6712,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: opaque
   - name: Titanate Yellow
     id: golden/titanate-yellow-heavy-body-acrylics
     category: paint
@@ -6411,6 +6734,7 @@ paints:
       container: tube
       type: Standard
       finish: Satin
+      opacity: semi-opaque
   - name: Titanium White
     id: golden/titanium-white-heavy-body-acrylics
     category: paint
@@ -6432,6 +6756,7 @@ paints:
       container: tube
       type: Standard
       finish: Satin
+      opacity: opaque
   - name: Transparent Brown Iron Oxide
     id: golden/transparent-brown-iron-oxide-heavy-body-acrylics
     category: paint
@@ -6540,6 +6865,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: transparent
   - name: Ultramarine Blue
     id: golden/ultramarine-blue-heavy-body-acrylics
     category: paint
@@ -6561,6 +6887,7 @@ paints:
       container: tube
       type: Standard
       finish: Satin
+      opacity: semi-transparent
   - name: Ultramarine Violet
     id: golden/ultramarine-violet-heavy-body-acrylics
     category: paint
@@ -6582,6 +6909,7 @@ paints:
       container: tube
       type: Standard
       finish: Satin
+      opacity: transparent
   - name: Van Dyke Brown Hue
     id: golden/van-dyke-brown-hue-heavy-body-acrylics
     category: paint
@@ -6603,6 +6931,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: semi-opaque
   - name: Vat Orange
     id: golden/vat-orange-heavy-body-acrylics
     category: paint
@@ -6624,6 +6953,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: semi-opaque
   - name: Violet Oxide
     id: golden/violet-oxide-heavy-body-acrylics
     category: paint
@@ -6645,6 +6975,7 @@ paints:
       container: tube
       type: Standard
       finish: Satin
+      opacity: opaque
   - name: Viridian Green Hue
     id: golden/viridian-green-hue-heavy-body-acrylics
     category: paint
@@ -6666,6 +6997,7 @@ paints:
       container: tube
       type: Standard
       finish: Satin
+      opacity: semi-transparent
   - name: Yellow Ochre
     id: golden/yellow-ochre-heavy-body-acrylics
     category: paint
@@ -6687,6 +7019,7 @@ paints:
       container: tube
       type: Standard
       finish: Satin
+      opacity: semi-opaque
   - name: Yellow Oxide
     id: golden/yellow-oxide-heavy-body-acrylics
     category: paint
@@ -6708,6 +7041,7 @@ paints:
       container: tube
       type: Standard
       finish: Gloss
+      opacity: semi-opaque
   - name: Zinc White
     id: golden/zinc-white-heavy-body-acrylics
     category: paint
@@ -6729,6 +7063,7 @@ paints:
       container: tube
       type: Standard
       finish: Satin
+      opacity: semi-transparent
   - name: Alizarin Crimson Hue
     id: golden/alizarin-crimson-hue-high-flow-acrylics
     category: paint
@@ -6749,6 +7084,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: transparent
   - name: Benzimidazolone Yellow Light
     id: golden/benzimidazolone-yellow-light-high-flow-acrylics
     category: paint
@@ -6769,6 +7105,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: semi-opaque
   - name: Benzimidazolone Yellow Medium
     id: golden/benzimidazolone-yellow-medium-high-flow-acrylics
     category: paint
@@ -6789,6 +7126,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: semi-opaque
   - name: Burnt Sienna
     id: golden/burnt-sienna-high-flow-acrylics
     category: paint
@@ -6809,6 +7147,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: semi-opaque
   - name: Burnt Umber
     id: golden/burnt-umber-high-flow-acrylics
     category: paint
@@ -6829,6 +7168,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: semi-opaque
   - name: Carbon Black
     id: golden/carbon-black-high-flow-acrylics
     category: paint
@@ -6849,6 +7189,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: opaque
   - name: Cerulean Blue Hue
     id: golden/cerulean-blue-hue-high-flow-acrylics
     category: paint
@@ -6869,6 +7210,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: opaque
   - name: Chromium Oxide Green
     id: golden/chromium-oxide-green-high-flow-acrylics
     category: paint
@@ -6889,6 +7231,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: semi-opaque
   - name: Cobalt Blue
     id: golden/cobalt-blue-high-flow-acrylics
     category: paint
@@ -6909,6 +7252,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: semi-transparent
   - name: Cobalt Turquoise
     id: golden/cobalt-turquoise-high-flow-acrylics
     category: paint
@@ -6929,6 +7273,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: semi-opaque
   - name: Diarylide Yellow
     id: golden/diarylide-yellow-high-flow-acrylics
     category: paint
@@ -6949,6 +7294,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: semi-opaque
   - name: Dioxazine Purple
     id: golden/dioxazine-purple-high-flow-acrylics
     category: paint
@@ -6969,6 +7315,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: transparent
   - name: Fluorescent Blue
     id: golden/fluorescent-blue-high-flow-acrylics
     category: paint
@@ -6991,6 +7338,7 @@ paints:
       type: Air
       effects:
         - fluorescent
+      opacity: transparent
   - name: Fluorescent Chartreuse
     id: golden/fluorescent-chartreuse-high-flow-acrylics
     category: paint
@@ -7013,6 +7361,7 @@ paints:
       type: Air
       effects:
         - fluorescent
+      opacity: transparent
   - name: Fluorescent Green
     id: golden/fluorescent-green-high-flow-acrylics
     category: paint
@@ -7035,6 +7384,7 @@ paints:
       type: Air
       effects:
         - fluorescent
+      opacity: transparent
   - name: Fluorescent Magenta
     id: golden/fluorescent-magenta-high-flow-acrylics
     category: paint
@@ -7057,6 +7407,7 @@ paints:
       type: Air
       effects:
         - fluorescent
+      opacity: transparent
   - name: Fluorescent Orange-Yellow
     id: golden/fluorescent-orange-yellow-high-flow-acrylics
     category: paint
@@ -7079,6 +7430,7 @@ paints:
       type: Air
       effects:
         - fluorescent
+      opacity: transparent
   - name: Fluorescent Orange
     id: golden/fluorescent-orange-high-flow-acrylics
     category: paint
@@ -7101,6 +7453,7 @@ paints:
       type: Air
       effects:
         - fluorescent
+      opacity: transparent
   - name: Fluorescent Pink
     id: golden/fluorescent-pink-high-flow-acrylics
     category: paint
@@ -7123,6 +7476,7 @@ paints:
       type: Air
       effects:
         - fluorescent
+      opacity: transparent
   - name: Fluorescent Violet
     id: golden/fluorescent-violet-high-flow-acrylics
     category: paint
@@ -7145,6 +7499,7 @@ paints:
       type: Air
       effects:
         - fluorescent
+      opacity: transparent
   - name: Green Gold
     id: golden/green-gold-high-flow-acrylics
     category: paint
@@ -7165,6 +7520,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: transparent
   - name: Hansa Yellow Light
     id: golden/hansa-yellow-light-high-flow-acrylics
     category: paint
@@ -7225,6 +7581,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: transparent
   - name: Indigo (Anthraquinone)
     id: golden/indigo-anthraquinone
     category: paint
@@ -7245,6 +7602,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: semi-transparent
   - name: Interference Blue (Fine)
     id: golden/interference-blue-fine-high-flow-acrylics
     category: paint
@@ -7267,6 +7625,7 @@ paints:
       finish: Metallic
       effects:
         - colour-shift
+      opacity: transparent
   - name: Interference Gold (Fine)
     id: golden/interference-gold-fine-high-flow-acrylics
     category: paint
@@ -7289,6 +7648,7 @@ paints:
       finish: Metallic
       effects:
         - colour-shift
+      opacity: transparent
   - name: Iridescent Bright Gold (Fine)
     id: golden/iridescent-bright-gold-fine-high-flow-acrylics
     category: paint
@@ -7312,6 +7672,7 @@ paints:
       effects:
         - metallic
         - pearl
+      opacity: transparent
   - name: Iridescent Bronze (Fine)
     id: golden/iridescent-bronze-fine-high-flow-acrylics
     category: paint
@@ -7335,6 +7696,7 @@ paints:
       effects:
         - metallic
         - pearl
+      opacity: semi-opaque
   - name: Iridescent Copper (Fine)
     id: golden/iridescent-copper-fine-high-flow-acrylics
     category: paint
@@ -7358,6 +7720,7 @@ paints:
       effects:
         - metallic
         - pearl
+      opacity: semi-opaque
   - name: Iridescent Gold (Fine)
     id: golden/iridescent-gold-fine-high-flow-acrylics
     category: paint
@@ -7381,6 +7744,7 @@ paints:
       effects:
         - metallic
         - pearl
+      opacity: semi-transparent
   - name: Iridescent Gold Deep (Fine)
     id: golden/iridescent-gold-deep-fine-high-flow-acrylics
     category: paint
@@ -7404,6 +7768,7 @@ paints:
       effects:
         - metallic
         - pearl
+      opacity: transparent
   - name: Iridescent Pearl (Fine)
     id: golden/iridescent-pearl-fine-high-flow-acrylics
     category: paint
@@ -7426,6 +7791,7 @@ paints:
       finish: Metallic
       effects:
         - pearl
+      opacity: semi-transparent
   - name: Iridescent Silver (Fine)
     id: golden/iridescent-silver-fine-high-flow-acrylics
     category: paint
@@ -7449,6 +7815,7 @@ paints:
       effects:
         - metallic
         - pearl
+      opacity: semi-transparent
   - name: Light Green (Yellow Shade)
     id: golden/light-green-yellow-shade-high-flow-acrylics
     category: paint
@@ -7469,6 +7836,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: semi-transparent
   - name: Light Magenta
     id: golden/light-magenta-high-flow-acrylics
     category: paint
@@ -7479,6 +7847,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '8514'
     ean: '0738797851412'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/high-flow-color/swatches-web-1000px/8514-light-magenta-swatch.webp
     details:
       set: High Flow Acrylics
       r: 243
@@ -7489,6 +7858,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: semi-opaque
   - name: Light Phthalo Blue
     id: golden/light-phthalo-blue-high-flow-acrylics
     category: paint
@@ -7509,6 +7879,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: semi-opaque
   - name: Light Phthalo Green
     id: golden/light-phthalo-green-high-flow-acrylics
     category: paint
@@ -7529,6 +7900,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: semi-opaque
   - name: Light Ultramarine Blue
     id: golden/light-ultramarine-blue-high-flow-acrylics
     category: paint
@@ -7539,15 +7911,18 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '8517'
     ean: '0738797851719'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/high-flow-color/swatches-web-1000px/8517-light-ultramarine-blue-swatch.webp
     details:
       set: High Flow Acrylics
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 126
+      g: 161
+      b: 254
+      hex: '#7EA1FE'
+      hexBasis: chart
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: semi-opaque
   - name: Mars Black
     id: golden/mars-black-high-flow-acrylics
     category: paint
@@ -7568,6 +7943,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: transparent
   - name: Medium Magenta
     id: golden/medium-magenta-high-flow-acrylics
     category: paint
@@ -7588,6 +7964,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: semi-opaque
   - name: N5 Neutral Gray
     id: golden/n5-neutral-gray-high-flow-acrylics
     category: paint
@@ -7608,6 +7985,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: opaque
   - name: N8 Neutral Gray
     id: golden/n8-neutral-gray-high-flow-acrylics
     category: paint
@@ -7628,6 +8006,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: semi-opaque
   - name: Naphthol Pink
     id: golden/naphthol-pink-high-flow-acrylics
     category: paint
@@ -7648,6 +8027,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: semi-opaque
   - name: Naphthol Red Light
     id: golden/naphthol-red-light-high-flow-acrylics
     category: paint
@@ -7668,6 +8048,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: semi-opaque
   - name: Naphthol Red Medium
     id: golden/naphthol-red-medium-high-flow-acrylics
     category: paint
@@ -7688,6 +8069,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: semi-transparent
   - name: Nickel Azo Yellow
     id: golden/nickel-azo-yellow-high-flow-acrylics
     category: paint
@@ -7708,6 +8090,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: transparent
   - name: Payne's Gray
     id: golden/payne-s-gray-high-flow-acrylics
     category: paint
@@ -7728,6 +8111,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: semi-transparent
   - name: Permanent Green Light
     id: golden/permanent-green-light-high-flow-acrylics
     category: paint
@@ -7748,6 +8132,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: semi-opaque
   - name: Permanent Violet Dark
     id: golden/permanent-violet-dark-high-flow-acrylics
     category: paint
@@ -7768,6 +8153,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: semi-transparent
   - name: Phthalo Blue (Green Shade)
     id: golden/phthalo-blue-green-shade-high-flow-acrylics
     category: paint
@@ -7788,6 +8174,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: semi-transparent
   - name: Phthalo Blue (Red Shade)
     id: golden/phthalo-blue-red-shade-high-flow-acrylics
     category: paint
@@ -7808,6 +8195,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: transparent
   - name: Phthalo Green (Blue Shade)
     id: golden/phthalo-green-blue-shade-high-flow-acrylics
     category: paint
@@ -7828,6 +8216,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: semi-transparent
   - name: Phthalo Green (Yellow Shade)
     id: golden/phthalo-green-yellow-shade-high-flow-acrylics
     category: paint
@@ -7848,6 +8237,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: transparent
   - name: Primary Cyan
     id: golden/primary-cyan-high-flow-acrylics
     category: paint
@@ -7868,6 +8258,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: transparent
   - name: Primary Magenta
     id: golden/primary-magenta-high-flow-acrylics
     category: paint
@@ -7888,6 +8279,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: semi-transparent
   - name: Primary Yellow
     id: golden/primary-yellow-high-flow-acrylics
     category: paint
@@ -7908,6 +8300,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: semi-transparent
   - name: Prussian Blue Hue
     id: golden/prussian-blue-hue-high-flow-acrylics
     category: paint
@@ -7928,6 +8321,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: transparent
   - name: Pyrrole Orange
     id: golden/pyrrole-orange-high-flow-acrylics
     category: paint
@@ -7948,6 +8342,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: semi-opaque
   - name: Pyrrole Red
     id: golden/pyrrole-red-high-flow-acrylics
     category: paint
@@ -7968,6 +8363,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: semi-opaque
   - name: Quinacridone / Nickel Azo Gold
     id: golden/quinacridone-nickel-azo-gold-high-flow-acrylics
     category: paint
@@ -7987,6 +8383,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: transparent
   - name: Quinacridone Magenta
     id: golden/quinacridone-magenta-high-flow-acrylics
     category: paint
@@ -8007,6 +8404,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: transparent
   - name: Quinacridone Red
     id: golden/quinacridone-red-high-flow-acrylics
     category: paint
@@ -8027,6 +8425,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: semi-transparent
   - name: Raw Sienna
     id: golden/raw-sienna-high-flow-acrylics
     category: paint
@@ -8047,6 +8446,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: semi-opaque
   - name: Raw Umber
     id: golden/raw-umber-high-flow-acrylics
     category: paint
@@ -8067,6 +8467,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: opaque
   - name: Sap Green Hue
     id: golden/sap-green-hue-high-flow-acrylics
     category: paint
@@ -8087,6 +8488,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: opaque
   - name: Sepia
     id: golden/sepia
     category: paint
@@ -8107,6 +8509,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: semi-transparent
   - name: Teal
     id: golden/teal-high-flow-acrylics
     category: paint
@@ -8127,6 +8530,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: opaque
   - name: Titan Buff
     id: golden/titan-buff-high-flow-acrylics
     category: paint
@@ -8147,6 +8551,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: semi-opaque
   - name: Titan Green Pale
     id: golden/titan-green-pale-high-flow-acrylics
     category: paint
@@ -8167,6 +8572,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: semi-opaque
   - name: Titan Mars Pale
     id: golden/titan-mars-pale-high-flow-acrylics
     category: paint
@@ -8177,6 +8583,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '8584'
     ean: '0738797858411'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/high-flow-color/swatches-web-1000px/8584-titan-mars-pale-swatch.webp
     details:
       set: High Flow Acrylics
       r: 238
@@ -8187,6 +8594,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: semi-opaque
   - name: Titan Violet Pale
     id: golden/titan-violet-pale-high-flow-acrylics
     category: paint
@@ -8207,6 +8615,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: semi-opaque
   - name: Titanium White
     id: golden/titanium-white-high-flow-acrylics
     category: paint
@@ -8227,6 +8636,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: semi-opaque
   - name: Transparent Benzimidazolone Yellow Medium
     id: golden/transparent-benzimidazolone-yellow-medium
     category: paint
@@ -8237,12 +8647,14 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '8555'
     ean: '0738797016149'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/high-flow-color/swatches-web-1000px/8555-transparent-benzimidazolone-yellow-medium-swatch.webp
     details:
       set: High Flow Acrylics
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 255
+      g: 236
+      b: 45
+      hex: '#FFEC2D'
+      hexBasis: chart
       volumeMl: 30
       container: bottle
       type: Air
@@ -8477,6 +8889,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: semi-transparent
   - name: Ultramarine Blue
     id: golden/ultramarine-blue-high-flow-acrylics
     category: paint
@@ -8497,6 +8910,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: semi-transparent
   - name: Viridian Green Hue
     id: golden/viridian-green-hue-high-flow-acrylics
     category: paint
@@ -8517,6 +8931,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: semi-transparent
   - name: Yellow Ochre
     id: golden/yellow-ochre-high-flow-acrylics
     category: paint
@@ -8537,6 +8952,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: semi-transparent
   - name: Yellow Oxide
     id: golden/yellow-oxide-high-flow-acrylics
     category: paint
@@ -8557,6 +8973,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: semi-opaque
   - name: Anthraquinone Blue
     id: golden/anthraquinone-blue-matte-acrylics
     category: paint
@@ -10050,12 +10467,14 @@ paints:
     role: colour
     madeFor: art
     firstSeen: '2026-12-29'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0005-msa-anthraquinone-blue-swatch.webp
     details:
       set: Mineral Spirit Acrylic Color
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 34
+      g: 29
+      b: 60
+      hex: '#221D3C'
+      hexBasis: chart
       type: Standard
   - name: Bone Black
     id: golden/bone-black-mineral-spirit-acrylic-color
@@ -10065,12 +10484,14 @@ paints:
     role: colour
     madeFor: art
     firstSeen: '2026-12-29'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0010-msa-bone-black-swatch.webp
     details:
       set: Mineral Spirit Acrylic Color
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 44
+      g: 44
+      b: 44
+      hex: '#2C2C2C'
+      hexBasis: chart
       type: Standard
   - name: Burnt Sienna
     id: golden/burnt-sienna-mineral-spirit-acrylic-color
@@ -10080,12 +10501,14 @@ paints:
     role: colour
     madeFor: art
     firstSeen: '2026-12-29'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0020-msa-burnt-sienna-swatch.webp
     details:
       set: Mineral Spirit Acrylic Color
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 122
+      g: 65
+      b: 41
+      hex: '#7A4129'
+      hexBasis: chart
       type: Standard
   - name: Burnt Umber Light
     id: golden/burnt-umber-light-mineral-spirit-acrylic-color
@@ -10095,12 +10518,14 @@ paints:
     role: colour
     madeFor: art
     firstSeen: '2026-12-29'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0035-msa-burnt-umber-light-swatch.webp
     details:
       set: Mineral Spirit Acrylic Color
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 99
+      g: 75
+      b: 67
+      hex: '#634B43'
+      hexBasis: chart
       type: Standard
   - name: Burnt Umber
     id: golden/burnt-umber-mineral-spirit-acrylic-color
@@ -10110,12 +10535,14 @@ paints:
     role: colour
     madeFor: art
     firstSeen: '2026-12-29'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0030-msa-burnt-umber-swatch.webp
     details:
       set: Mineral Spirit Acrylic Color
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 72
+      g: 57
+      b: 48
+      hex: '#483930'
+      hexBasis: chart
       type: Standard
   - name: Cadmium Orange
     id: golden/cadmium-orange-mineral-spirit-acrylic-color
@@ -10125,12 +10552,14 @@ paints:
     role: colour
     madeFor: art
     firstSeen: '2026-12-29'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0070-msa-cp-cadmium-orange-swatch.webp
     details:
       set: Mineral Spirit Acrylic Color
-      r: 0
-      g: 0
+      r: 237
+      g: 76
       b: 0
-      hex: ''
+      hex: '#ED4C00'
+      hexBasis: chart
       type: Standard
   - name: Cadmium Red Dark
     id: golden/cadmium-red-dark-mineral-spirit-acrylic-color
@@ -10140,12 +10569,14 @@ paints:
     role: colour
     madeFor: art
     firstSeen: '2026-12-29'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0080-msa-cp-cadmium-red-dark-swatch.webp
     details:
       set: Mineral Spirit Acrylic Color
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 158
+      g: 55
+      b: 60
+      hex: '#9E373C'
+      hexBasis: chart
       type: Standard
   - name: Cadmium Red Light
     id: golden/cadmium-red-light-mineral-spirit-acrylic-color
@@ -10155,12 +10586,14 @@ paints:
     role: colour
     madeFor: art
     firstSeen: '2026-12-29'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0090-msa-cp-cadmium-red-light-swatch.webp
     details:
       set: Mineral Spirit Acrylic Color
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 222
+      g: 67
+      b: 51
+      hex: '#DE4333'
+      hexBasis: chart
       type: Standard
   - name: Cadmium Red Medium
     id: golden/cadmium-red-medium-mineral-spirit-acrylic-color
@@ -10170,12 +10603,14 @@ paints:
     role: colour
     madeFor: art
     firstSeen: '2026-12-29'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0100-msa-cp-cadmium-red-medium-swatch.webp
     details:
       set: Mineral Spirit Acrylic Color
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 178
+      g: 55
+      b: 56
+      hex: '#B23738'
+      hexBasis: chart
       type: Standard
   - name: Cadmium Yellow Dark
     id: golden/cadmium-yellow-dark-mineral-spirit-acrylic-color
@@ -10185,12 +10620,14 @@ paints:
     role: colour
     madeFor: art
     firstSeen: '2026-12-29'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0110-msa-cp-cadmium-yellow-dark-swatch.webp
     details:
       set: Mineral Spirit Acrylic Color
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 247
+      g: 182
+      b: 36
+      hex: '#F7B624'
+      hexBasis: chart
       type: Standard
   - name: Cadmium Yellow Light
     id: golden/cadmium-yellow-light-mineral-spirit-acrylic-color
@@ -10200,12 +10637,14 @@ paints:
     role: colour
     madeFor: art
     firstSeen: '2026-12-29'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0120-msa-cp-cadmium-yellow-light-swatch.webp
     details:
       set: Mineral Spirit Acrylic Color
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 254
+      g: 227
+      b: 72
+      hex: '#FEE348'
+      hexBasis: chart
       type: Standard
   - name: Cadmium Yellow Medium
     id: golden/cadmium-yellow-medium-mineral-spirit-acrylic-color
@@ -10215,12 +10654,14 @@ paints:
     role: colour
     madeFor: art
     firstSeen: '2026-12-29'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0130-msa-cp-cadmium-yellow-medium-swatch.webp
     details:
       set: Mineral Spirit Acrylic Color
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 255
+      g: 198
+      b: 19
+      hex: '#FFC613'
+      hexBasis: chart
       type: Standard
   - name: Cadmium Yellow Primrose
     id: golden/cadmium-yellow-primrose-mineral-spirit-acrylic-color
@@ -10230,12 +10671,14 @@ paints:
     role: colour
     madeFor: art
     firstSeen: '2026-12-29'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0135-msa-cp-cadmium-yellow-primrose-swatch.webp
     details:
       set: Mineral Spirit Acrylic Color
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 253
+      g: 232
+      b: 41
+      hex: '#FDE829'
+      hexBasis: chart
       type: Standard
   - name: Carbon Black
     id: golden/carbon-black-mineral-spirit-acrylic-color
@@ -10245,12 +10688,14 @@ paints:
     role: colour
     madeFor: art
     firstSeen: '2026-12-29'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0040-msa-carbon-black-swatch.webp
     details:
       set: Mineral Spirit Acrylic Color
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 23
+      g: 21
+      b: 17
+      hex: '#171511'
+      hexBasis: chart
       type: Standard
   - name: Cerulean Blue
     id: golden/cerulean-blue
@@ -10260,12 +10705,14 @@ paints:
     role: colour
     madeFor: art
     firstSeen: '2026-12-29'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0050-msa-cerulean-blue-chromium-swatch.webp
     details:
       set: Mineral Spirit Acrylic Color
       r: 0
-      g: 0
-      b: 0
-      hex: ''
+      g: 88
+      b: 174
+      hex: '#0058AE'
+      hexBasis: chart
       type: Standard
   - name: Chromium Oxide Green
     id: golden/chromium-oxide-green-mineral-spirit-acrylic-color
@@ -10275,12 +10722,14 @@ paints:
     role: colour
     madeFor: art
     firstSeen: '2026-12-29'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0060-msa-chromium-oxide-green-swatch.webp
     details:
       set: Mineral Spirit Acrylic Color
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 60
+      g: 107
+      b: 59
+      hex: '#3C6B3B'
+      hexBasis: chart
       type: Standard
   - name: Cobalt Blue
     id: golden/cobalt-blue-mineral-spirit-acrylic-color
@@ -10290,12 +10739,14 @@ paints:
     role: colour
     madeFor: art
     firstSeen: '2026-12-29'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0140-msa-cobalt-blue-swatch.webp
     details:
       set: Mineral Spirit Acrylic Color
       r: 0
-      g: 0
-      b: 0
-      hex: ''
+      g: 82
+      b: 180
+      hex: '#0052B4'
+      hexBasis: chart
       type: Standard
   - name: Cobalt Green
     id: golden/cobalt-green-mineral-spirit-acrylic-color
@@ -10305,12 +10756,14 @@ paints:
     role: colour
     madeFor: art
     firstSeen: '2026-12-29'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0142-msa-cobalt-green-swatch.webp
     details:
       set: Mineral Spirit Acrylic Color
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 47
+      g: 90
+      b: 78
+      hex: '#2F5A4E'
+      hexBasis: chart
       type: Standard
   - name: Cobalt Turquoise
     id: golden/cobalt-turquoise-mineral-spirit-acrylic-color
@@ -10320,12 +10773,14 @@ paints:
     role: colour
     madeFor: art
     firstSeen: '2026-12-29'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0144-msa-cobalt-turquoise-swatch.webp
     details:
       set: Mineral Spirit Acrylic Color
       r: 0
-      g: 0
-      b: 0
-      hex: ''
+      g: 102
+      b: 120
+      hex: '#006678'
+      hexBasis: chart
       type: Standard
   - name: Diarylide Yellow
     id: golden/diarylide-yellow-mineral-spirit-acrylic-color
@@ -10335,12 +10790,14 @@ paints:
     role: colour
     madeFor: art
     firstSeen: '2026-12-29'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0147-msa-diarylide-yellow-swatch.webp
     details:
       set: Mineral Spirit Acrylic Color
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 255
+      g: 163
+      b: 1
+      hex: '#FFA301'
+      hexBasis: chart
       type: Standard
   - name: Dioxazine Purple
     id: golden/dioxazine-purple-mineral-spirit-acrylic-color
@@ -10350,12 +10807,14 @@ paints:
     role: colour
     madeFor: art
     firstSeen: '2026-12-29'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0150-msa-dioxazine-purple-swatch.webp
     details:
       set: Mineral Spirit Acrylic Color
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 38
+      g: 33
+      b: 67
+      hex: '#262143'
+      hexBasis: chart
       type: Standard
   - name: Graphite Gray
     id: golden/graphite-gray-mineral-spirit-acrylic-color
@@ -10365,12 +10824,14 @@ paints:
     role: colour
     madeFor: art
     firstSeen: '2026-12-29'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0160-msa-graphite-gray-swatch.webp
     details:
       set: Mineral Spirit Acrylic Color
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 94
+      g: 94
+      b: 94
+      hex: '#5E5E5E'
+      hexBasis: chart
       type: Standard
   - name: Green Gold
     id: golden/green-gold-mineral-spirit-acrylic-color
@@ -10380,12 +10841,14 @@ paints:
     role: colour
     madeFor: art
     firstSeen: '2026-12-29'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0170-msa-green-gold-swatch.webp
     details:
       set: Mineral Spirit Acrylic Color
-      r: 0
-      g: 0
+      r: 102
+      g: 117
       b: 0
-      hex: ''
+      hex: '#667500'
+      hexBasis: chart
       type: Standard
   - name: Hansa Yellow Light
     id: golden/hansa-yellow-light-mineral-spirit-acrylic-color
@@ -10395,12 +10858,14 @@ paints:
     role: colour
     madeFor: art
     firstSeen: '2026-12-29'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0180-msa-hansa-yellow-light-swatch.webp
     details:
       set: Mineral Spirit Acrylic Color
-      r: 0
-      g: 0
+      r: 254
+      g: 249
       b: 0
-      hex: ''
+      hex: '#FEF900'
+      hexBasis: chart
       type: Standard
   - name: Hansa Yellow Medium
     id: golden/hansa-yellow-medium-mineral-spirit-acrylic-color
@@ -10410,12 +10875,14 @@ paints:
     role: colour
     madeFor: art
     firstSeen: '2026-12-29'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0190-msa-hansa-yellow-medium-swatch.webp
     details:
       set: Mineral Spirit Acrylic Color
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 255
+      g: 205
+      b: 1
+      hex: '#FFCD01'
+      hexBasis: chart
       type: Standard
   - name: Jenkins Green
     id: golden/jenkins-green-mineral-spirit-acrylic-color
@@ -10425,12 +10892,14 @@ paints:
     role: colour
     madeFor: art
     firstSeen: '2026-12-29'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0195-msa-jenkins-green-swatch.webp
     details:
       set: Mineral Spirit Acrylic Color
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 14
+      g: 32
+      b: 1
+      hex: '#0E2001'
+      hexBasis: chart
       type: Standard
   - name: Mars Black
     id: golden/mars-black-mineral-spirit-acrylic-color
@@ -10440,12 +10909,14 @@ paints:
     role: colour
     madeFor: art
     firstSeen: '2026-12-29'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0200-msa-mars-black-swatch.webp
     details:
       set: Mineral Spirit Acrylic Color
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 45
+      g: 45
+      b: 45
+      hex: '#2D2D2D'
+      hexBasis: chart
       type: Standard
   - name: Mars Yellow
     id: golden/mars-yellow-mineral-spirit-acrylic-color
@@ -10455,12 +10926,14 @@ paints:
     role: colour
     madeFor: art
     firstSeen: '2026-12-29'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0202-msa-mars-yellow-swatch.webp
     details:
       set: Mineral Spirit Acrylic Color
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 158
+      g: 77
+      b: 27
+      hex: '#9E4D1B'
+      hexBasis: chart
       type: Standard
   - name: Naphthol Red Light
     id: golden/naphthol-red-light-mineral-spirit-acrylic-color
@@ -10470,12 +10943,14 @@ paints:
     role: colour
     madeFor: art
     firstSeen: '2026-12-29'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0210-msa-naphthol-red-light-swatch.webp
     details:
       set: Mineral Spirit Acrylic Color
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 200
+      g: 57
+      b: 53
+      hex: '#C83935'
+      hexBasis: chart
       type: Standard
   - name: Naphthol Red Medium
     id: golden/naphthol-red-medium-mineral-spirit-acrylic-color
@@ -10485,12 +10960,14 @@ paints:
     role: colour
     madeFor: art
     firstSeen: '2026-12-29'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0220-msa-naphthol-red-medium-swatch.webp
     details:
       set: Mineral Spirit Acrylic Color
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 164
+      g: 40
+      b: 50
+      hex: '#A42832'
+      hexBasis: chart
       type: Standard
   - name: Nickel Azo Yellow
     id: golden/nickel-azo-yellow-mineral-spirit-acrylic-color
@@ -10500,12 +10977,14 @@ paints:
     role: colour
     madeFor: art
     firstSeen: '2026-12-29'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0225-msa-nickel-azo-yellow-swatch.webp
     details:
       set: Mineral Spirit Acrylic Color
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 175
+      g: 122
+      b: 28
+      hex: '#AF7A1C'
+      hexBasis: chart
       type: Standard
   - name: Payne's Gray
     id: golden/payne-s-gray-mineral-spirit-acrylic-color
@@ -10515,12 +10994,14 @@ paints:
     role: colour
     madeFor: art
     firstSeen: '2026-12-29'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0240-msa-paynes-gray-swatch.webp
     details:
       set: Mineral Spirit Acrylic Color
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 44
+      g: 49
+      b: 72
+      hex: '#2C3148'
+      hexBasis: chart
       type: Standard
   - name: Permanent Green Light
     id: golden/permanent-green-light-mineral-spirit-acrylic-color
@@ -10530,12 +11011,14 @@ paints:
     role: colour
     madeFor: art
     firstSeen: '2026-12-29'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0250-msa-permanent-green-light-swatch.webp
     details:
       set: Mineral Spirit Acrylic Color
       r: 0
-      g: 0
-      b: 0
-      hex: ''
+      g: 119
+      b: 63
+      hex: '#00773F'
+      hexBasis: chart
       type: Standard
   - name: Phthalo Blue (Green Shade)
     id: golden/phthalo-blue-green-shade-mineral-spirit-acrylic-color
@@ -10545,12 +11028,14 @@ paints:
     role: colour
     madeFor: art
     firstSeen: '2026-12-29'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0255-msa-phthalo-blue-green-shade-swatch.webp
     details:
       set: Mineral Spirit Acrylic Color
       r: 0
       g: 0
-      b: 0
-      hex: ''
+      b: 80
+      hex: '#000050'
+      hexBasis: chart
       type: Standard
   - name: Phthalo Blue (Red Shade)
     id: golden/phthalo-blue-red-shade-mineral-spirit-acrylic-color
@@ -10560,12 +11045,14 @@ paints:
     role: colour
     madeFor: art
     firstSeen: '2026-12-29'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0260-msa-phthalo-blue-red-shade-swatch.webp
     details:
       set: Mineral Spirit Acrylic Color
       r: 0
-      g: 0
-      b: 0
-      hex: ''
+      g: 47
+      b: 125
+      hex: '#002F7D'
+      hexBasis: chart
       type: Standard
   - name: Phthalo Green (Blue Shade)
     id: golden/phthalo-green-blue-shade-mineral-spirit-acrylic-color
@@ -10575,12 +11062,14 @@ paints:
     role: colour
     madeFor: art
     firstSeen: '2026-12-29'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0270-msa-phthalo-green-blue-shade-swatch.webp
     details:
       set: Mineral Spirit Acrylic Color
       r: 0
-      g: 0
-      b: 0
-      hex: ''
+      g: 42
+      b: 50
+      hex: '#002A32'
+      hexBasis: chart
       type: Standard
   - name: Phthalo Green (Yellow Shade)
     id: golden/phthalo-green-yellow-shade-mineral-spirit-acrylic-color
@@ -10590,12 +11079,14 @@ paints:
     role: colour
     madeFor: art
     firstSeen: '2026-12-29'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0275-msa-phthalo-green-yellow-shade-swatch.webp
     details:
       set: Mineral Spirit Acrylic Color
       r: 0
-      g: 0
-      b: 0
-      hex: ''
+      g: 56
+      b: 46
+      hex: '#00382E'
+      hexBasis: chart
       type: Standard
   - name: Pyrrole Red
     id: golden/pyrrole-red-mineral-spirit-acrylic-color
@@ -10605,12 +11096,14 @@ paints:
     role: colour
     madeFor: art
     firstSeen: '2026-12-29'
+    imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0277-msa-pyrrole-red-swatch.webp
     details:
       set: Mineral Spirit Acrylic Color
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
+      r: 194
+      g: 55
+      b: 56
+      hex: '#C23738'
+      hexBasis: chart
       type: Standard
   - name: Alizarin Crimson Hue
     id: golden/alizarin-crimson-hue-open-slow-drying-acrylics
@@ -10632,6 +11125,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: transparent
   - name: Anthraquinone Blue
     id: golden/anthraquinone-blue-open-slow-drying-acrylics
     category: paint
@@ -10652,6 +11146,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: semi-transparent
   - name: Aureolin Hue
     id: golden/aureolin-hue-open-slow-drying-acrylics
     category: paint
@@ -10692,6 +11187,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: transparent
   - name: Benzimidazolone Yellow Light
     id: golden/benzimidazolone-yellow-light-open-slow-drying-acrylics
     category: paint
@@ -10712,6 +11208,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: transparent
   - name: Benzimidazolone Yellow Medium
     id: golden/benzimidazolone-yellow-medium-open-slow-drying-acrylics
     category: paint
@@ -10732,6 +11229,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: semi-transparent
   - name: Bismuth Vanadate Yellow
     id: golden/bismuth-vanadate-yellow-open-slow-drying-acrylics
     category: paint
@@ -10752,6 +11250,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: semi-opaque
   - name: Bone Black
     id: golden/bone-black-open-slow-drying-acrylics
     category: paint
@@ -10772,6 +11271,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: semi-transparent
   - name: Burnt Sienna
     id: golden/burnt-sienna-open-slow-drying-acrylics
     category: paint
@@ -10792,6 +11292,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: semi-opaque
   - name: Burnt Umber
     id: golden/burnt-umber-open-slow-drying-acrylics
     category: paint
@@ -10812,6 +11313,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: semi-opaque
   - name: Cadmium Orange
     id: golden/cadmium-orange-open-slow-drying-acrylics
     category: paint
@@ -10832,6 +11334,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: semi-opaque
   - name: Cadmium Red Dark
     id: golden/cadmium-red-dark-open-slow-drying-acrylics
     category: paint
@@ -10852,6 +11355,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: semi-opaque
   - name: Cadmium Red Light
     id: golden/cadmium-red-light-open-slow-drying-acrylics
     category: paint
@@ -10872,6 +11376,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: semi-opaque
   - name: Cadmium Red Medium
     id: golden/cadmium-red-medium-open-slow-drying-acrylics
     category: paint
@@ -10892,6 +11397,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: semi-opaque
   - name: Cadmium Yellow Dark
     id: golden/cadmium-yellow-dark-open-slow-drying-acrylics
     category: paint
@@ -10912,6 +11418,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: semi-opaque
   - name: Cadmium Yellow Medium
     id: golden/cadmium-yellow-medium-open-slow-drying-acrylics
     category: paint
@@ -10932,6 +11439,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: semi-opaque
   - name: Cadmium Yellow Primrose
     id: golden/cadmium-yellow-primrose-open-slow-drying-acrylics
     category: paint
@@ -10952,6 +11460,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: semi-opaque
   - name: Carbon Black
     id: golden/carbon-black-open-slow-drying-acrylics
     category: paint
@@ -10972,6 +11481,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: opaque
   - name: Cerulean Blue, Chromium
     id: golden/cerulean-blue-chromium-open-slow-drying-acrylics
     category: paint
@@ -10992,6 +11502,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: semi-transparent
   - name: Chromium Oxide Green Dark
     id: golden/chromium-oxide-green-dark-open-slow-drying-acrylics
     category: paint
@@ -11012,6 +11523,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: semi-opaque
   - name: Chromium Oxide Green
     id: golden/chromium-oxide-green-open-slow-drying-acrylics
     category: paint
@@ -11032,6 +11544,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: opaque
   - name: Cobalt Blue
     id: golden/cobalt-blue-open-slow-drying-acrylics
     category: paint
@@ -11052,6 +11565,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: semi-opaque
   - name: Cobalt Green
     id: golden/cobalt-green-open-slow-drying-acrylics
     category: paint
@@ -11072,6 +11586,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: semi-opaque
   - name: Cobalt Teal
     id: golden/cobalt-teal-open-slow-drying-acrylics
     category: paint
@@ -11092,6 +11607,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: semi-opaque
   - name: Cobalt Turquoise
     id: golden/cobalt-turquoise-open-slow-drying-acrylics
     category: paint
@@ -11112,6 +11628,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: opaque
   - name: Diarylide Yellow
     id: golden/diarylide-yellow-open-slow-drying-acrylics
     category: paint
@@ -11132,6 +11649,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: semi-opaque
   - name: Dioxazine Purple
     id: golden/dioxazine-purple-open-slow-drying-acrylics
     category: paint
@@ -11152,6 +11670,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: semi-transparent
   - name: Green Gold
     id: golden/green-gold-open-slow-drying-acrylics
     category: paint
@@ -11172,6 +11691,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: semi-transparent
   - name: Hansa Yellow Light
     id: golden/hansa-yellow-light-open-slow-drying-acrylics
     category: paint
@@ -11232,6 +11752,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: semi-opaque
   - name: India Yellow Hue
     id: golden/india-yellow-hue-open-slow-drying-acrylics
     category: paint
@@ -11252,6 +11773,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: transparent
   - name: Iridescent Bright Gold (Fine)
     id: golden/iridescent-bright-gold-fine-open-slow-drying-acrylics
     category: paint
@@ -11275,6 +11797,7 @@ paints:
       effects:
         - metallic
         - pearl
+      opacity: semi-transparent
   - name: Iridescent Bronze (Fine)
     id: golden/iridescent-bronze-fine-open-slow-drying-acrylics
     category: paint
@@ -11298,6 +11821,7 @@ paints:
       effects:
         - metallic
         - pearl
+      opacity: semi-opaque
   - name: Iridescent Copper (Fine)
     id: golden/iridescent-copper-fine-open-slow-drying-acrylics
     category: paint
@@ -11321,6 +11845,7 @@ paints:
       effects:
         - metallic
         - pearl
+      opacity: semi-opaque
   - name: Iridescent Gold (Fine)
     id: golden/iridescent-gold-fine-open-slow-drying-acrylics
     category: paint
@@ -11344,6 +11869,7 @@ paints:
       effects:
         - metallic
         - pearl
+      opacity: semi-transparent
   - name: Iridescent Pearl (Fine)
     id: golden/iridescent-pearl-fine-open-slow-drying-acrylics
     category: paint
@@ -11366,6 +11892,7 @@ paints:
       finish: Metallic
       effects:
         - pearl
+      opacity: semi-transparent
   - name: Iridescent Silver (Fine)
     id: golden/iridescent-silver-fine-open-slow-drying-acrylics
     category: paint
@@ -11389,6 +11916,7 @@ paints:
       effects:
         - metallic
         - pearl
+      opacity: semi-transparent
   - name: Jenkins Green
     id: golden/jenkins-green-open-slow-drying-acrylics
     category: paint
@@ -11409,6 +11937,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: semi-transparent
   - name: Light Phthalo Blue
     id: golden/light-phthalo-blue-open-slow-drying-acrylics
     category: paint
@@ -11429,6 +11958,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: opaque
   - name: Light Ultramarine Blue
     id: golden/light-ultramarine-blue-open-slow-drying-acrylics
     category: paint
@@ -11449,6 +11979,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: opaque
   - name: Manganese Blue Hue
     id: golden/manganese-blue-hue-open-slow-drying-acrylics
     category: paint
@@ -11469,6 +12000,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: transparent
   - name: Mars Yellow
     id: golden/mars-yellow-open-slow-drying-acrylics
     category: paint
@@ -11489,6 +12021,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: semi-opaque
   - name: N5 Neutral Gray
     id: golden/n5-neutral-gray-open-slow-drying-acrylics
     category: paint
@@ -11509,6 +12042,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: opaque
   - name: Naphthol Red Light
     id: golden/naphthol-red-light-open-slow-drying-acrylics
     category: paint
@@ -11529,6 +12063,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: semi-opaque
   - name: Naphthol Red Medium
     id: golden/naphthol-red-medium-open-slow-drying-acrylics
     category: paint
@@ -11549,6 +12084,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: semi-opaque
   - name: Naples Yellow Hue
     id: golden/naples-yellow-hue-open-slow-drying-acrylics
     category: paint
@@ -11569,6 +12105,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: semi-opaque
   - name: Nickel Azo Yellow
     id: golden/nickel-azo-yellow-open-slow-drying-acrylics
     category: paint
@@ -11589,6 +12126,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: transparent
   - name: Payne's Gray
     id: golden/payne-s-gray-open-slow-drying-acrylics
     category: paint
@@ -11609,6 +12147,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: semi-opaque
   - name: Permanent Green Light
     id: golden/permanent-green-light-open-slow-drying-acrylics
     category: paint
@@ -11629,6 +12168,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: opaque
   - name: Permanent Maroon
     id: golden/permanent-maroon-open-slow-drying-acrylics
     category: paint
@@ -11649,6 +12189,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: semi-transparent
   - name: Permanent Violet Dark
     id: golden/permanent-violet-dark-open-slow-drying-acrylics
     category: paint
@@ -11669,6 +12210,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: transparent
   - name: Phthalo Blue (Green Shade)
     id: golden/phthalo-blue-green-shade-open-slow-drying-acrylics
     category: paint
@@ -11689,6 +12231,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: transparent
   - name: Phthalo Blue (Red Shade)
     id: golden/phthalo-blue-red-shade-open-slow-drying-acrylics
     category: paint
@@ -11709,6 +12252,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: transparent
   - name: Phthalo Green (Blue Shade)
     id: golden/phthalo-green-blue-shade-open-slow-drying-acrylics
     category: paint
@@ -11729,6 +12273,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: transparent
   - name: Phthalo Green (Yellow Shade)
     id: golden/phthalo-green-yellow-shade-open-slow-drying-acrylics
     category: paint
@@ -11749,6 +12294,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: transparent
   - name: Prussian Blue Hue
     id: golden/prussian-blue-hue-open-slow-drying-acrylics
     category: paint
@@ -11769,6 +12315,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: semi-transparent
   - name: Pyrrole Orange
     id: golden/pyrrole-orange-open-slow-drying-acrylics
     category: paint
@@ -11789,6 +12336,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: semi-opaque
   - name: Pyrrole Red Dark
     id: golden/pyrrole-red-dark-open-slow-drying-acrylics
     category: paint
@@ -11809,6 +12357,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: semi-opaque
   - name: Pyrrole Red
     id: golden/pyrrole-red-open-slow-drying-acrylics
     category: paint
@@ -11829,6 +12378,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: semi-opaque
   - name: Quinacridone / Nickel Azo Gold
     id: golden/quinacridone-nickel-azo-gold-open-slow-drying-acrylics
     category: paint
@@ -11849,6 +12399,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: semi-transparent
   - name: Quinacridone Burnt Orange
     id: golden/quinacridone-burnt-orange-open-slow-drying-acrylics
     category: paint
@@ -11869,6 +12420,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: transparent
   - name: Quinacridone Crimson
     id: golden/quinacridone-crimson-open-slow-drying-acrylics
     category: paint
@@ -11889,6 +12441,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: transparent
   - name: Quinacridone Magenta
     id: golden/quinacridone-magenta-open-slow-drying-acrylics
     category: paint
@@ -11909,6 +12462,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: transparent
   - name: Quinacridone Red
     id: golden/quinacridone-red-open-slow-drying-acrylics
     category: paint
@@ -11929,6 +12483,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: transparent
   - name: Raw Sienna
     id: golden/raw-sienna-open-slow-drying-acrylics
     category: paint
@@ -11949,6 +12504,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: semi-opaque
   - name: Raw Umber
     id: golden/raw-umber-open-slow-drying-acrylics
     category: paint
@@ -11969,6 +12525,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: semi-opaque
   - name: Red Oxide
     id: golden/red-oxide-open-slow-drying-acrylics
     category: paint
@@ -11989,6 +12546,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: opaque
   - name: Sap Green Hue
     id: golden/sap-green-hue-open-slow-drying-acrylics
     category: paint
@@ -12009,6 +12567,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: semi-transparent
   - name: Teal
     id: golden/teal-open-slow-drying-acrylics
     category: paint
@@ -12029,6 +12588,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: opaque
   - name: Terre Verte Hue
     id: golden/terre-verte-hue-open-slow-drying-acrylics
     category: paint
@@ -12049,6 +12609,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: transparent
   - name: Titan Buff
     id: golden/titan-buff-open-slow-drying-acrylics
     category: paint
@@ -12069,6 +12630,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: semi-opaque
   - name: Titan Green Pale
     id: golden/titan-green-pale-open-slow-drying-acrylics
     category: paint
@@ -12089,6 +12651,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: opaque
   - name: Titan Mars Pale
     id: golden/titan-mars-pale-open-slow-drying-acrylics
     category: paint
@@ -12109,6 +12672,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: opaque
   - name: Titanium White
     id: golden/titanium-white-open-slow-drying-acrylics
     category: paint
@@ -12129,6 +12693,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: semi-opaque
   - name: Transparent Brown Iron Oxide
     id: golden/transparent-brown-iron-oxide-open-slow-drying-acrylics
     category: paint
@@ -12212,6 +12777,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: semi-transparent
   - name: Ultramarine Violet
     id: golden/ultramarine-violet-open-slow-drying-acrylics
     category: paint
@@ -12232,6 +12798,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: semi-transparent
   - name: Van Dyke Brown Hue
     id: golden/van-dyke-brown-hue-open-slow-drying-acrylics
     category: paint
@@ -12252,6 +12819,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: semi-opaque
   - name: Violet Oxide
     id: golden/violet-oxide-open-slow-drying-acrylics
     category: paint
@@ -12272,6 +12840,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: opaque
   - name: Viridian Green Hue
     id: golden/viridian-green-hue-open-slow-drying-acrylics
     category: paint
@@ -12292,6 +12861,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: semi-transparent
   - name: Yellow Ochre
     id: golden/yellow-ochre-open-slow-drying-acrylics
     category: paint
@@ -12312,6 +12882,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: semi-opaque
   - name: Yellow Oxide
     id: golden/yellow-oxide-open-slow-drying-acrylics
     category: paint
@@ -12332,6 +12903,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: semi-opaque
   - name: Zinc White
     id: golden/zinc-white-open-slow-drying-acrylics
     category: paint
@@ -12352,6 +12924,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      opacity: transparent
   - name: Bismuth Vanadate Yellow
     id: golden/bismuth-vanadate-yellow-soflat-matte-acrylics
     category: paint
@@ -12373,6 +12946,7 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      opacity: semi-opaque
   - name: Black
     id: golden/black
     category: paint
@@ -12394,6 +12968,7 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      opacity: opaque
   - name: Blue Violet
     id: golden/blue-violet
     category: paint
@@ -12415,6 +12990,7 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      opacity: opaque
   - name: Burnt Sienna
     id: golden/burnt-sienna-soflat-matte-acrylics
     category: paint
@@ -12436,6 +13012,7 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      opacity: semi-opaque
   - name: Burnt Umber
     id: golden/burnt-umber-soflat-matte-acrylics
     category: paint
@@ -12457,6 +13034,7 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      opacity: opaque
   - name: Cadmium Orange
     id: golden/cadmium-orange-soflat-matte-acrylics
     category: paint
@@ -12478,6 +13056,7 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      opacity: opaque
   - name: Cadmium Primrose
     id: golden/cadmium-primrose
     category: paint
@@ -12499,6 +13078,7 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      opacity: semi-opaque
   - name: Cadmium Red Dark
     id: golden/cadmium-red-dark-soflat-matte-acrylics
     category: paint
@@ -12520,6 +13100,7 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      opacity: opaque
   - name: Cadmium Red Light
     id: golden/cadmium-red-light-soflat-matte-acrylics
     category: paint
@@ -12541,6 +13122,7 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      opacity: opaque
   - name: Cadmium Yellow Medium
     id: golden/cadmium-yellow-medium-soflat-matte-acrylics
     category: paint
@@ -12562,6 +13144,7 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      opacity: semi-opaque
   - name: Cerulean Blue Hue
     id: golden/cerulean-blue-hue-soflat-matte-acrylics
     category: paint
@@ -12583,6 +13166,7 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      opacity: opaque
   - name: Cobalt Blue
     id: golden/cobalt-blue-soflat-matte-acrylics
     category: paint
@@ -12604,6 +13188,7 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      opacity: semi-transparent
   - name: Cobalt Teal
     id: golden/cobalt-teal-soflat-matte-acrylics
     category: paint
@@ -12625,6 +13210,7 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      opacity: opaque
   - name: Crimson
     id: golden/crimson
     category: paint
@@ -12646,6 +13232,7 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      opacity: semi-opaque
   - name: Dark Green
     id: golden/dark-green
     category: paint
@@ -12667,6 +13254,7 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      opacity: opaque
   - name: Dioxazine Violet Deep
     id: golden/dioxazine-violet-deep
     category: paint
@@ -12688,6 +13276,7 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      opacity: opaque
   - name: Fluorescent Green
     id: golden/fluorescent-green-soflat-matte-acrylics
     category: paint
@@ -12711,6 +13300,7 @@ paints:
       finish: Matte
       effects:
         - fluorescent
+      opacity: semi-transparent
   - name: Fluorescent Orange
     id: golden/fluorescent-orange-soflat-matte-acrylics
     category: paint
@@ -12734,6 +13324,7 @@ paints:
       finish: Matte
       effects:
         - fluorescent
+      opacity: semi-transparent
   - name: Fluorescent Pink
     id: golden/fluorescent-pink-soflat-matte-acrylics
     category: paint
@@ -12757,6 +13348,7 @@ paints:
       finish: Matte
       effects:
         - fluorescent
+      opacity: semi-transparent
   - name: Fluorescent Red
     id: golden/fluorescent-red-soflat-matte-acrylics
     category: paint
@@ -12780,6 +13372,7 @@ paints:
       finish: Matte
       effects:
         - fluorescent
+      opacity: semi-transparent
   - name: Fluorescent Violet
     id: golden/fluorescent-violet-soflat-matte-acrylics
     category: paint
@@ -12803,6 +13396,7 @@ paints:
       finish: Matte
       effects:
         - fluorescent
+      opacity: semi-transparent
   - name: Fluorescent Yellow
     id: golden/fluorescent-yellow-soflat-matte-acrylics
     category: paint
@@ -12826,6 +13420,7 @@ paints:
       finish: Matte
       effects:
         - fluorescent
+      opacity: semi-transparent
   - name: Light Green Yellow
     id: golden/light-green-yellow
     category: paint
@@ -12847,6 +13442,7 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      opacity: semi-opaque
   - name: Light Magenta
     id: golden/light-magenta-soflat-matte-acrylics
     category: paint
@@ -12868,6 +13464,7 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      opacity: semi-opaque
   - name: Light Orange
     id: golden/light-orange-soflat-matte-acrylics
     category: paint
@@ -12889,6 +13486,7 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      opacity: semi-opaque
   - name: Light Phthalo Blue
     id: golden/light-phthalo-blue-soflat-matte-acrylics
     category: paint
@@ -12910,6 +13508,7 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      opacity: semi-opaque
   - name: Light Phthalo Green
     id: golden/light-phthalo-green-soflat-matte-acrylics
     category: paint
@@ -12931,6 +13530,7 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      opacity: semi-opaque
   - name: Light Ultramarine Blue
     id: golden/light-ultramarine-blue-soflat-matte-acrylics
     category: paint
@@ -12952,6 +13552,7 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      opacity: opaque
   - name: Light Violet
     id: golden/light-violet-soflat-matte-acrylics
     category: paint
@@ -12973,6 +13574,7 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      opacity: opaque
   - name: Mars Yellow Deep
     id: golden/mars-yellow-deep
     category: paint
@@ -12994,6 +13596,7 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      opacity: opaque
   - name: Medium Orange
     id: golden/medium-orange
     category: paint
@@ -13015,6 +13618,7 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      opacity: semi-opaque
   - name: Medium Phthalo Blue
     id: golden/medium-phthalo-blue
     category: paint
@@ -13036,6 +13640,7 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      opacity: opaque
   - name: N5 Neutral Gray
     id: golden/n5-neutral-gray-soflat-matte-acrylics
     category: paint
@@ -13057,6 +13662,7 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      opacity: opaque
   - name: N8 Neutral Gray
     id: golden/n8-neutral-gray-soflat-matte-acrylics
     category: paint
@@ -13078,6 +13684,7 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      opacity: semi-opaque
   - name: Naphthol Pink
     id: golden/naphthol-pink-soflat-matte-acrylics
     category: paint
@@ -13099,6 +13706,7 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      opacity: opaque
   - name: Naphthol Red Light
     id: golden/naphthol-red-light-soflat-matte-acrylics
     category: paint
@@ -13120,6 +13728,7 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      opacity: semi-opaque
   - name: Naples Yellow Deep
     id: golden/naples-yellow-deep-soflat-matte-acrylics
     category: paint
@@ -13141,6 +13750,7 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      opacity: opaque
   - name: Olive
     id: golden/olive
     category: paint
@@ -13162,6 +13772,7 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      opacity: semi-opaque
   - name: Pale Yellow
     id: golden/pale-yellow
     category: paint
@@ -13183,6 +13794,7 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      opacity: semi-opaque
   - name: Payne's Gray
     id: golden/payne-s-gray-soflat-matte-acrylics
     category: paint
@@ -13204,6 +13816,7 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      opacity: opaque
   - name: Permanent Green
     id: golden/permanent-green
     category: paint
@@ -13225,6 +13838,7 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      opacity: opaque
   - name: Permanent Yellow Deep
     id: golden/permanent-yellow-deep
     category: paint
@@ -13246,6 +13860,7 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      opacity: semi-opaque
   - name: Permanent Yellow
     id: golden/permanent-yellow
     category: paint
@@ -13267,6 +13882,7 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      opacity: semi-opaque
   - name: Phthalo Blue (Green Shade)
     id: golden/phthalo-blue-green-shade-soflat-matte-acrylics
     category: paint
@@ -13288,6 +13904,7 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      opacity: semi-opaque
   - name: Phthalo Green (Blue Shade)
     id: golden/phthalo-green-blue-shade-soflat-matte-acrylics
     category: paint
@@ -13309,6 +13926,7 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      opacity: semi-opaque
   - name: Pyrrole Red
     id: golden/pyrrole-red-soflat-matte-acrylics
     category: paint
@@ -13330,6 +13948,7 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      opacity: opaque
   - name: Quinacridone Magenta
     id: golden/quinacridone-magenta-soflat-matte-acrylics
     category: paint
@@ -13351,6 +13970,7 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      opacity: semi-transparent
   - name: Quinacridone Red
     id: golden/quinacridone-red-soflat-matte-acrylics
     category: paint
@@ -13372,6 +13992,7 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      opacity: semi-transparent
   - name: Raw Umber
     id: golden/raw-umber-soflat-matte-acrylics
     category: paint
@@ -13393,6 +14014,7 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      opacity: opaque
   - name: Red Oxide
     id: golden/red-oxide-soflat-matte-acrylics
     category: paint
@@ -13414,6 +14036,7 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      opacity: opaque
   - name: Red Violet
     id: golden/red-violet
     category: paint
@@ -13435,6 +14058,7 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      opacity: semi-opaque
   - name: Titan Buff
     id: golden/titan-buff-soflat-matte-acrylics
     category: paint
@@ -13456,6 +14080,7 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      opacity: semi-opaque
   - name: Titan Green Pale
     id: golden/titan-green-pale-soflat-matte-acrylics
     category: paint
@@ -13477,6 +14102,7 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      opacity: opaque
   - name: Titan Mars Pale
     id: golden/titan-mars-pale-soflat-matte-acrylics
     category: paint
@@ -13498,6 +14124,7 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      opacity: semi-opaque
   - name: Titan Violet Pale
     id: golden/titan-violet-pale-soflat-matte-acrylics
     category: paint
@@ -13519,6 +14146,7 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      opacity: semi-opaque
   - name: Titanium White
     id: golden/titanium-white-soflat-matte-acrylics
     category: paint
@@ -13540,6 +14168,7 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      opacity: semi-opaque
   - name: Turquoise
     id: golden/turquoise
     category: paint
@@ -13561,6 +14190,7 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      opacity: opaque
   - name: Ultramarine Blue
     id: golden/ultramarine-blue-soflat-matte-acrylics
     category: paint
@@ -13582,6 +14212,7 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      opacity: semi-opaque
   - name: Yellow Green
     id: golden/yellow-green
     category: paint
@@ -13603,6 +14234,7 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      opacity: semi-opaque
   - name: Yellow Oxide
     id: golden/yellow-oxide-soflat-matte-acrylics
     category: paint
@@ -13624,6 +14256,7 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      opacity: semi-opaque
   - name: Archival Aerosol Varnish MSA Gloss
     id: golden/archival-aerosol-varnish-msa-gloss
     category: paint

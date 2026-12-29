@@ -176,6 +176,18 @@ public sealed class SwatchRunTests : IDisposable
     }
 
     [Fact]
+    public async Task A_picture_may_be_found_by_the_name_as_it_is_written()
+    {
+        shop.WriteBrand("acme", $"name: Citroën Cox’s Red/Rouge, productCode: A1, {Details("Base", "")}", $"name: Dark Green, productCode: A2, {Details("Base", "")}", $"name: Odd One, productCode: A3, {Details("Base", "")}");
+        AddPictures();
+        shop.Files["http://maker.test/A1-Citroen-Coxs-Red-Rouge.jpg"] = shop.Files["http://maker.test/red"];
+        shop.Files["http://maker.test/A2-Green.jpg"] = shop.Files["http://maker.test/green"];
+        Charts("{id: labels, type: item-image, urlTemplate: 'http://maker.test/{code}-{Name}.jpg', region: {}, spellings: {Dark Green: Green, Odd One: 'http://maker.test/red'}}");
+        await shop.Run();
+        Assert.Equal([("A1", Red.Hex), ("A2", Green.Hex), ("A3", Red.Hex)], shop.Swatches("acme").Values.Select(swatch => (swatch.Code!, swatch.Hex)).Order());
+    }
+
+    [Fact]
     public async Task A_picture_at_another_address_than_the_chart_allows_is_not_asked_for()
     {
         shop.WriteBrand("acme", $"name: Old, productCode: A1, imageUrl: 'http://maker.test/red', {Details("Base", "")}", $"name: New, productCode: A2, imageUrl: 'http://refuses.test/green', {Details("Base", "")}");

@@ -26,7 +26,7 @@ public static class Sheen
 
     /// <summary>What a gradient of this paint runs through.</summary>
     public static Gradient? GradientOf(Reading reading, Paint paint, Chart chart) => reading.Stops.Count == 0 ? null : new Gradient(Axis.Horizontal,
-        IsOn(paint) && chart.ShowsSheen ? Shows.Sheen : paint.Details.Effects.Contains(Effect.ColourShift) ? Shows.Shift : Shows.Thickness, reading.Stops);
+        IsOn(paint) && chart.ShowsSheen ? Shows.Sheen : Shift.IsOn(paint) ? Shows.Shift : Shows.Thickness, reading.Stops);
 
     /// <summary>Whether a paint that has its colour may take its run from here: the colour has to be in it.</summary>
     public static bool Fits(Reading reading, Paint paint) =>

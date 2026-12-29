@@ -1,0 +1,112 @@
+# Written by `warhub swatches`. To retire a colour, delete its entry.
+# Colours read from the makers' charts and pictures, by Name|Set|Code or release:<key>. The paint
+# build takes one only where a paint has none, and paints/overrides.yaml wins over it. The sheets in
+# data/review/swatches show each reading beside the colour that came out.
+# A tile of Games Workshop's shop has a `hex` only where data/review/swatches/<brand>-gw-tiles-calibration.yaml
+# says that such tiles can be trusted, and where no other colour is known.
+american-crafts:
+  Black|Color Pour Resin Dye|622308:
+    hex: '#373A41'
+    code: '622308'
+    method: item-image
+    chart: resin-dye
+    source: catalog imageUrl
+    confidence: medium
+  Black|Vicki Boutin Mixed Media Acrylic Paint|704583:
+    hex: '#111416'
+    code: '704583'
+    method: item-image
+    chart: mixed-media-acrylic-paint
+    source: catalog imageUrl
+    confidence: high
+  Bubblegum Pink|Vicki Boutin Creative FX Texture Paste|709525:
+    hex: '#D7867E'
+    code: '709525'
+    method: item-image
+    chart: creative-fx-texture-paste
+    source: catalog imageUrl
+    confidence: high
+  Gold|Color Pour Foil Paint|100806:
+    hex: '#CFB381'
+    code: '100806'
+    method: item-image
+    chart: foil-paint
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#B59767'
+        - pos: 0.3
+          hex: '#C4A56F'
+        - pos: 0.5
+          hex: '#CFB381'
+        - pos: 0.7
+          hex: '#E3D5B8'
+        - pos: 0.9
+          hex: '#F4EEE0'
+  Gold|Color Pour|099968:
+    hex: '#E1A866'
+    code: '099968'
+    method: item-image
+    chart: color-pour
+    source: catalog imageUrl
+    confidence: high
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#CF9B67'
+        - pos: 0.3
+          hex: '#DAA269'
+        - pos: 0.5
+          hex: '#E1A866'
+        - pos: 0.7
+          hex: '#E6AE6A'
+        - pos: 0.9
+          hex: '#E9B372'
+  Navy|Color Pour|099990:
+    hex: '#0968A4'
+    code: '099990'
+    method: item-image
+    chart: color-pour
+    source: catalog imageUrl
+    confidence: high
+  Silver|Color Pour Foil Paint|100808:
+    hex: '#B3B2B5'
+    code: '100808'
+    method: item-image
+    chart: foil-paint
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#898B90'
+        - pos: 0.3
+          hex: '#A2A2A3'
+        - pos: 0.5
+          hex: '#B3B2B5'
+        - pos: 0.7
+          hex: '#C1C1C5'
+        - pos: 0.9
+          hex: '#CBCBCF'
+  White|Color Pour Resin Dye|622306:
+    hex: '#F2F2EF'
+    code: '622306'
+    method: item-image
+    chart: resin-dye
+    source: catalog imageUrl
+    confidence: high
+  White|Vicki Boutin Mixed Media Acrylic Paint|704582:
+    hex: '#EFF0EB'
+    code: '704582'
+    method: item-image
+    chart: mixed-media-acrylic-paint
+    source: catalog imageUrl
+    confidence: high
