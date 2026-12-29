@@ -33,6 +33,17 @@ mr-paint:
       sitemaps: [/sitemap.xml]
       inAddress: '/products/(?!.*uszkodz|MRP-279-.*-37295312|MRP-012-Light-Khaki|MRP-029-Dark-Rust)(?<sku>MRP-(?:[AC]?[0-9]+|AP[A-Z]|LP[A-Z]|AT|LT|LTSD|DG))-'
 
+alclad-ii:
+  # The maker's site states no barcode.
+  stores:
+    - id: super-hobby
+      platform: pages
+      baseUrl: https://www.super-hobby.com
+      rps: 0.3
+      sitemaps: [/sitemap.xml]
+      inAddress: '/products/(?!.*uszkodz)(?<sku>ALC-[1-7][0-9]{2})-'
+      sizeOnPage: *super-hobby-size
+
 mr-hobby:
   # mr-hobby.com is series-level ("Mr.COLOR C1~C189" is ONE page) and carries no JAN/EAN, no
   # per-colour page and no hex chip anywhere, EN or JA (live-probed 2026-07-24; see
