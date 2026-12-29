@@ -21,6 +21,12 @@ army-painter:
     speedpaint-marker-cubes-of-seven:
       source: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/SM8004P_2.jpg?v=1783685539&width=1600
       sourceSha256: 457ce63c423a47139ff6b116f2bed412360322bc04227566914ca6d410b6370e
+    speedpaint-marker-metals:
+      source: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/SM8004P_2.jpg?v=1783685539&width=1600
+      sourceSha256: 457ce63c423a47139ff6b116f2bed412360322bc04227566914ca6d410b6370e
+    speedpaint-marker-metals-below:
+      source: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/SM8004P_2.jpg?v=1783685539&width=1600
+      sourceSha256: 457ce63c423a47139ff6b116f2bed412360322bc04227566914ca6d410b6370e
   colours:
     Absolution Green|Speedpaint Marker|SM1000: {hex: '#0A4821', method: grid-image, chart: speedpaint-marker-cubes-of-eight, page: 0}
     Aged Hide|Speedpaint Marker|SM1045: {hex: '#DE6D4F', method: grid-image, chart: speedpaint-marker-cubes-of-seven, page: 0}
@@ -30,6 +36,21 @@ army-painter:
     Ash Grey|Warpaints Primer|CP3029S: {hex: '#93938F', method: item-image, chart: primer-spray-caps}
     Ashroot|John Blanche Masterclass|WP4106P: {hex: '#462C25', method: item-image, chart: masterclass-bottles, confidence: medium}
     Avalon Gray|BattleTech Paint Set|: {hex: '#F5F7F9', method: stated, chart: colour-list}
+    Aztec Gold|Speedpaint Marker|SM1033:
+      hex: '#B2BC3A'
+      method: grid-image
+      chart: speedpaint-marker-metals-below
+      page: 0
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#91992E'}
+          - {pos: 0.3, hex: '#A2AB34'}
+          - {pos: 0.5, hex: '#B2BC3A'}
+          - {pos: 0.7, hex: '#C5CE41'}
+          - {pos: 0.9, hex: '#D5DD45'}
     Banner Red|Warpaints Historical|WP4131P: {hex: '#5E060D', method: item-image, chart: historical-bottles}
     Banshee Brown|John Blanche Masterclass|WP4005P: {hex: '#261A0C', method: item-image, chart: masterclass-bottles, confidence: medium}
     Battlefield Brown|BattleTech Paint Set|: {hex: '#91510B', method: stated, chart: colour-list}
@@ -46,8 +67,36 @@ army-painter:
     Bounty Hunter Green|BattleTech Paint Set|: {hex: '#5FD442', method: stated, chart: colour-list}
     Brainmatter Beige|Warpaints Primer|CP3031S: {hex: '#E7E5D8', method: item-image, chart: primer-spray-caps}
     Bramble Grove|John Blanche Masterclass|WP4108P: {hex: '#536F67', method: item-image, chart: masterclass-bottles, confidence: medium}
+    Brazen Copper|Speedpaint Marker|SM1031:
+      hex: '#9B594B'
+      method: grid-image
+      chart: speedpaint-marker-metals-below
+      page: 0
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#7C483E'}
+          - {pos: 0.3, hex: '#8B4F45'}
+          - {pos: 0.5, hex: '#9B594B'}
+          - {pos: 0.7, hex: '#A76153'}
+          - {pos: 0.9, hex: '#B6675B'}
     Brigandine Brown|Warpaints Fanatic|WP3073P: {hex: '#2B1F20', method: item-image, chart: fanatic-bottles}
     British Camo Green|Warpaints Historical|WP4060P: {hex: '#607439', method: item-image, chart: historical-bottles}
+    Broadsword Silver|Speedpaint Marker|SM1024:
+      hex: '#848685'
+      method: grid-image
+      chart: speedpaint-marker-metals
+      page: 0
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#6B6C6D'}
+          - {pos: 0.3, hex: '#787A79'}
+          - {pos: 0.5, hex: '#848685'}
+          - {pos: 0.7, hex: '#919392'}
+          - {pos: 0.9, hex: '#9D9F9E'}
     Brown Tone|Warpaints Historical|WP4036P: {hex: '#3A2B0D', method: item-image, chart: historical-bottles}
     Brownish Decay|Speedpaint Marker|SM1058: {hex: '#665521', method: grid-image, chart: speedpaint-marker-cubes-of-eight, page: 0}
     Brush-On Primer|Warpaints Fanatic|WP3175P: {hex: '#62615F', method: item-image, chart: fanatic-bottles}
@@ -70,6 +119,7 @@ army-painter:
     Dark Olive|Warpaints Historical|WP4023P: {hex: '#19160E', method: item-image, chart: historical-bottles}
     Dark Rust|Warpaints Fanatic|WP3166P: {hex: '#271717', method: item-image, chart: fanatic-bottles}
     Dark Soviet Khaki|Warpaints Historical|WP4123P: {hex: '#353213', method: item-image, chart: historical-bottles}
+    Dark Tone|Quickshade Dip|QS1003P: {hex: '#3D3028', method: item-image, chart: quickshade-tins}
     Dark Wood|Speedpaint Marker|SM1038: {hex: '#482A08', method: grid-image, chart: speedpaint-marker-cubes-of-eight, page: 0}
     Data System Glow|Warpaints Fanatic|WP3177P: {hex: '#74A755', method: item-image, chart: fanatic-bottles}
     Davion Green|BattleTech Paint Set|: {hex: '#4E7938', method: stated, chart: colour-list}
@@ -90,6 +140,20 @@ army-painter:
     Elven Green|GameMaster Paint Set|: {hex: '#247845', method: grid-image, chart: gamemaster-adventure-starter, page: 0}
     Emberveil|John Blanche Masterclass|WP4113P: {hex: '#C63416', method: item-image, chart: masterclass-bottles, confidence: medium}
     Emperor Gold|John Blanche Masterclass|WP4009P: {hex: '#835E21', method: item-image, chart: masterclass-bottles}
+    Enchanted Steel|Speedpaint Marker|SM1030:
+      hex: '#72858C'
+      method: grid-image
+      chart: speedpaint-marker-metals
+      page: 0
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#5C6C73'}
+          - {pos: 0.3, hex: '#66797F'}
+          - {pos: 0.5, hex: '#72858C'}
+          - {pos: 0.7, hex: '#7D919A'}
+          - {pos: 0.9, hex: '#879CA4'}
     Ensign Blue|Warpaints Historical|WP4028P: {hex: '#1E3456', method: item-image, chart: historical-bottles}
     Fair Skin|Warpaints Historical|WP4055P: {hex: '#BB9074', method: item-image, chart: historical-bottles}
     Familiar Pink|Speedpaint Marker|SM1008: {hex: '#E22889', method: grid-image, chart: speedpaint-marker-cubes-of-seven, page: 0}
@@ -106,7 +170,35 @@ army-painter:
     Ghillie Dew|Speedpaint Marker|SM1046: {hex: '#8CBD13', method: grid-image, chart: speedpaint-marker-cubes-of-eight, page: 0}
     Glacier Turquoise|GameMaster Paint Set|: {hex: '#008493', method: stated, chart: colour-list}
     Gladeshard|John Blanche Masterclass|WP4120P: {hex: '#97BD2C', method: item-image, chart: masterclass-bottles, confidence: medium}
+    Glittering Loot|Speedpaint Marker|SM1029:
+      hex: '#C19600'
+      method: grid-image
+      chart: speedpaint-marker-metals-below
+      page: 0
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#9E7A00'}
+          - {pos: 0.3, hex: '#AE8800'}
+          - {pos: 0.5, hex: '#C19600'}
+          - {pos: 0.7, hex: '#D3A400'}
+          - {pos: 0.9, hex: '#E6B100'}
     Gloss Varnish|Warpaints Fanatic|WP3173P: {hex: '#D8D6D0', method: item-image, chart: fanatic-bottles}
+    Golden Armour|Speedpaint Marker|SM1028:
+      hex: '#A76800'
+      method: grid-image
+      chart: speedpaint-marker-metals-below
+      page: 0
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#875400'}
+          - {pos: 0.3, hex: '#986000'}
+          - {pos: 0.5, hex: '#A76800'}
+          - {pos: 0.7, hex: '#B67300'}
+          - {pos: 0.9, hex: '#C47C01'}
     Gorgon Skin|GameMaster Paint Set|: {hex: '#98D7D2', method: grid-image, chart: gamemaster-wandering-monsters, page: 0}
     Gravelord Grey|Speedpaint Marker|SM1035: {hex: '#46474C', method: grid-image, chart: speedpaint-marker-cubes-of-eight, page: 0}
     Gray Death|BattleTech Paint Set|: {hex: '#8C8F97', method: stated, chart: colour-list}
@@ -120,8 +212,37 @@ army-painter:
     Hazard Yellow|BattleTech Paint Set|: {hex: '#FEE201', method: stated, chart: colour-list}
     Hearthborn|John Blanche Masterclass|WP4114P: {hex: '#DCAE7F', method: item-image, chart: masterclass-bottles}
     Heavy Metal|John Blanche Masterclass|WP4019P: {hex: '#4D4D47', method: item-image, chart: masterclass-bottles}
+    Hoard Bronze|Speedpaint Marker|SM1032:
+      hex: '#C6AA5C'
+      method: grid-image
+      chart: speedpaint-marker-metals-below
+      page: 0
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#A28A4B'}
+          - {pos: 0.3, hex: '#B49A53'}
+          - {pos: 0.5, hex: '#C6AA5C'}
+          - {pos: 0.7, hex: '#D8B967'}
+          - {pos: 0.9, hex: '#EBC86E'}
     Hobgoblin Yellow|GameMaster Paint Set|: {hex: '#FBECAB', method: grid-image, chart: gamemaster-wilderness-adventures, page: 0}
     Holy White|Speedpaint Marker|SM1036: {hex: '#ECECEC', method: grid-image, chart: speedpaint-marker-cubes-of-eight, page: 0}
+    Hoplite Gold|Speedpaint Marker|SM1026:
+      hex: '#D6AA00'
+      method: grid-image
+      chart: speedpaint-marker-metals-below
+      page: 0
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#B18B00'}
+          - {pos: 0.3, hex: '#C49B00'}
+          - {pos: 0.5, hex: '#D6AA00'}
+          - {pos: 0.7, hex: '#EBBA00'}
+          - {pos: 0.9, hex: '#FEC801'}
     Hydra Turquoise|Warpaints Primer|CP3033S: {hex: '#018F9B', method: item-image, chart: primer-spray-caps}
     Ice Wash|GameMaster Paint Set|: {hex: '#0F2A47', method: stated, chart: colour-list}
     Iceborn|John Blanche Masterclass|WP4104P: {hex: '#E3D6E2', method: item-image, chart: masterclass-bottles}
@@ -144,8 +265,11 @@ army-painter:
     Maize Yellow|Speedpaint Marker|SM1052: {hex: '#FFDC00', method: grid-image, chart: speedpaint-marker-cubes-of-seven, page: 0}
     Malignant Green|Speedpaint Marker|SM1041: {hex: '#CAD94A', method: grid-image, chart: speedpaint-marker-cubes-of-seven, page: 0}
     Marik Purple|BattleTech Paint Set|: {hex: '#D04175', method: stated, chart: colour-list}
+    Matt Black Primer, 100 ml|Warpaints Air|AW2011P: {hex: '#000000', method: item-image, chart: air-primers}
     Matt Black|Warpaints Historical|WP4020P: {hex: '#000000', method: item-image, chart: historical-bottles}
+    Matt Grey Primer, 100 ml|Warpaints Air|AW2010P: {hex: '#A6A6A0', method: item-image, chart: air-primers}
     Matt Varnish|Warpaints Fanatic|WP3174P: {hex: '#D7D6D1', method: item-image, chart: fanatic-bottles}
+    Matt White Primer, 100 ml|Warpaints Air|AW2012P: {hex: '#FFFEFC', method: item-image, chart: air-primers}
     Matt White|Warpaints Historical|WP4021P: {hex: '#D6D5CF', method: item-image, chart: historical-bottles}
     Medium Drab|Warpaints Historical|WP4022P: {hex: '#44421D', method: item-image, chart: historical-bottles}
     Metal Decay|GameMaster Paint Set|: {hex: '#B95D29', method: stated, chart: colour-list}
@@ -187,6 +311,21 @@ army-painter:
     Pine Hollow Shade|John Blanche Masterclass|WP4111P: {hex: '#3E6D6C', method: item-image, chart: masterclass-bottles, confidence: medium}
     Plasma Coil Glow|Warpaints Fanatic|WP3176P: {hex: '#2EA5C5', method: item-image, chart: fanatic-bottles}
     Plasmatic Bolt|Speedpaint Marker|SM1042: {hex: '#47B9AF', method: grid-image, chart: speedpaint-marker-cubes-of-eight, page: 0}
+    Polished Silver|Speedpaint Marker|SM1017:
+      hex: '#CBCDCC'
+      method: grid-image
+      chart: speedpaint-marker-metals
+      page: 0
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#A5A6A8'}
+          - {pos: 0.3, hex: '#B8B9BB'}
+          - {pos: 0.5, hex: '#CBCDCC'}
+          - {pos: 0.7, hex: '#DEE0DF'}
+          - {pos: 0.9, hex: '#EEF0EF'}
     Power Node Glow|Warpaints Fanatic|WP3180P: {hex: '#CC658E', method: item-image, chart: fanatic-bottles}
     Princess Pink|Speedpaint Marker|SM1063: {hex: '#E9A1B7', method: grid-image, chart: speedpaint-marker-cubes-of-eight, page: 0}
     Purple Swarm|Speedpaint Marker|SM1007: {hex: '#642F89', method: grid-image, chart: speedpaint-marker-cubes-of-seven, page: 0}
@@ -212,6 +351,7 @@ army-painter:
     Shamrock Green|Speedpaint Marker|SM1012: {hex: '#59B025', method: grid-image, chart: speedpaint-marker-cubes-of-eight, page: 0}
     Skyshard|John Blanche Masterclass|WP4110P: {hex: '#D9E6E5', method: item-image, chart: masterclass-bottles}
     Slaughter Red|Speedpaint Marker|SM1001: {hex: '#9E0E25', method: grid-image, chart: speedpaint-marker-cubes-of-eight, page: 0}
+    Soft Tone|Quickshade Dip|QS1001P: {hex: '#72471C', method: item-image, chart: quickshade-tins}
     Soft Tone|Warpaints Historical|WP4143P: {hex: '#6D5222', method: item-image, chart: historical-bottles}
     St. Ives Green|BattleTech Paint Set|: {hex: '#58784E', method: stated, chart: colour-list}
     Steel Helmet Green|Warpaints Historical|WP4127P: {hex: '#3D3D13', method: item-image, chart: historical-bottles}
@@ -219,10 +359,25 @@ army-painter:
     Steiner Blue|BattleTech Paint Set|: {hex: '#005B8C', method: stated, chart: colour-list}
     Stone Grey|Warpaints Historical|WP4138P: {hex: '#B4AC9A', method: item-image, chart: historical-bottles}
     Strap Grey|Warpaints Historical|WP4048P: {hex: '#131418', method: item-image, chart: historical-bottles}
+    Strong Tone|Quickshade Dip|QS1002P: {hex: '#3B1313', method: item-image, chart: quickshade-tins}
     Sunburst Ochre|John Blanche Masterclass|WP4011P: {hex: '#6C3D13', method: item-image, chart: masterclass-bottles, confidence: medium}
     Sunpetal|John Blanche Masterclass|WP4115P: {hex: '#E6D139', method: item-image, chart: masterclass-bottles, confidence: medium}
     Swamp Ooze|GameMaster Paint Set|: {hex: '#915D35', method: stated, chart: colour-list}
     Tainted Garden|John Blanche Masterclass|WP4013P: {hex: '#323311', method: item-image, chart: masterclass-bottles, confidence: medium}
+    Talos Bronze|Speedpaint Marker|SM1027:
+      hex: '#BA6746'
+      method: grid-image
+      chart: speedpaint-marker-metals-below
+      page: 0
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#995339'}
+          - {pos: 0.3, hex: '#A95D3F'}
+          - {pos: 0.5, hex: '#BA6746'}
+          - {pos: 0.7, hex: '#CB714E'}
+          - {pos: 0.9, hex: '#DC7B54'}
     Tanker Grey|Warpaints Historical|WP4047P: {hex: '#6A7783', method: item-image, chart: historical-bottles}
     Tanned Skin|Warpaints Historical|WP4142P: {hex: '#C0967A', method: item-image, chart: historical-bottles}
     Telogreika Ochre|Warpaints Historical|WP4129P: {hex: '#9C7B4A', method: item-image, chart: historical-bottles}

@@ -15065,7 +15065,7 @@ paints:
     imageUrl: https://ak-interactive.com/wp-content/uploads/2025/11/AK1059.jpg
     priceEur: 9.5
     priceDate: '2026-07-23'
-    details: {set: Spray, hex: '', volumeMl: 400, container: spray, type: Spray, finish: Matte}
+    details: {set: Spray, hex: '#044F67', hexBasis: chart, volumeMl: 400, container: spray, type: Spray, finish: Matte}
   - name: Cyborg Skin
     id: ak-interactive/cyborg-skin
     status: current
@@ -15077,7 +15077,7 @@ paints:
     imageUrl: https://ak-interactive.com/wp-content/uploads/2025/11/AK1056.jpg
     priceEur: 9.5
     priceDate: '2026-07-23'
-    details: {set: Spray, hex: '', volumeMl: 400, container: spray, type: Spray, finish: Matte}
+    details: {set: Spray, hex: '#C1C1C1', hexBasis: chart, volumeMl: 400, container: spray, type: Spray, finish: Matte}
   - name: Dunkelgelb
     id: ak-interactive/dunkelgelb
     status: current
@@ -15184,7 +15184,8 @@ paints:
     priceDate: '2026-07-23'
     details:
       set: Spray
-      hex: ''
+      hex: '#D8A24D'
+      hexBasis: chart
       volumeMl: 400
       container: spray
       type: Spray
@@ -15212,7 +15213,7 @@ paints:
     imageUrl: https://ak-interactive.com/wp-content/uploads/2025/11/AK1053.jpg
     priceEur: 9.5
     priceDate: '2026-07-23'
-    details: {set: Spray, hex: '', volumeMl: 400, container: spray, type: Spray, finish: Matte}
+    details: {set: Spray, hex: '#07473D', hexBasis: chart, volumeMl: 400, container: spray, type: Spray, finish: Matte}
   - name: Matt Varnish
     id: ak-interactive/matt-varnish
     status: current
@@ -15288,7 +15289,7 @@ paints:
     imageUrl: https://ak-interactive.com/wp-content/uploads/2025/11/AK1058.jpg
     priceEur: 9.5
     priceDate: '2026-07-23'
-    details: {set: Spray, hex: '', volumeMl: 400, container: spray, type: Spray, finish: Matte}
+    details: {set: Spray, hex: '#4A3A5C', hexBasis: chart, volumeMl: 400, container: spray, type: Spray, finish: Matte}
   - name: Russian Green
     id: ak-interactive/russian-green-spray
     status: current
@@ -15347,7 +15348,7 @@ paints:
     imageUrl: https://ak-interactive.com/wp-content/uploads/2025/11/AK1057.jpg
     priceEur: 9.5
     priceDate: '2026-07-23'
-    details: {set: Spray, hex: '', volumeMl: 400, container: spray, type: Spray, finish: Matte}
+    details: {set: Spray, hex: '#8A5621', hexBasis: chart, volumeMl: 400, container: spray, type: Spray, finish: Matte}
   - name: Vampire Red
     id: ak-interactive/vampire-red
     status: current
@@ -15358,7 +15359,7 @@ paints:
     imageUrl: https://ak-interactive.com/wp-content/uploads/2025/11/AK1054.jpg
     priceEur: 9.5
     priceDate: '2026-07-23'
-    details: {set: Spray, hex: '', volumeMl: 400, container: spray, type: Spray, finish: Matte}
+    details: {set: Spray, hex: '#BB2923', hexBasis: chart, volumeMl: 400, container: spray, type: Spray, finish: Matte}
   - name: Alga Green
     id: ak-interactive/alga-green
     status: current
@@ -18581,7 +18582,15 @@ paints:
     imageUrl: https://ak-interactive.com/wp-content/uploads/2014/09/AK066-2.jpg
     priceEur: 3.1
     priceDate: '2026-08-09'
-    details: {set: Weathering Effects, hex: '', volumeMl: 35, container: jar, type: Wash, finish: Matte, opacity: transparent}
+    details:
+      set: Weathering Effects
+      hex: '#615237'
+      hexBasis: chart
+      volumeMl: 35
+      container: jar
+      type: Wash
+      finish: Matte
+      opacity: transparent
   - name: Aircraft Engine Oil
     id: ak-interactive/aircraft-engine-oil
     status: current
@@ -18618,7 +18627,15 @@ paints:
     imageUrl: https://ak-interactive.com/wp-content/uploads/2023/09/AK326.jpg
     priceEur: 3.1
     priceDate: '2026-12-27'
-    details: {set: Weathering Effects, hex: '', volumeMl: 35, container: jar, type: Wash, finish: Matte, opacity: transparent}
+    details:
+      set: Weathering Effects
+      hex: '#212121'
+      hexBasis: chart
+      volumeMl: 35
+      container: jar
+      type: Wash
+      finish: Matte
+      opacity: transparent
   - name: Black Precision Panel Liner
     id: ak-interactive/black-precision-panel-liner
     status: current
@@ -18642,7 +18659,15 @@ paints:
     imageUrl: https://ak-interactive.com/wp-content/uploads/2014/09/AK071-3.jpg
     priceEur: 3.1
     priceDate: '2026-08-09'
-    details: {set: Weathering Effects, hex: '', volumeMl: 35, container: jar, type: Wash, finish: Matte, opacity: transparent}
+    details:
+      set: Weathering Effects
+      hex: '#283D44'
+      hexBasis: chart
+      volumeMl: 35
+      container: jar
+      type: Wash
+      finish: Matte
+      opacity: transparent
   - name: Blue Green For Green Camo Filter
     id: ak-interactive/blue-green-for-green-camo-filter
     status: current
@@ -18668,7 +18693,8 @@ paints:
     priceDate: '2026-08-09'
     details:
       set: Weathering Effects
-      hex: ''
+      hex: '#825438'
+      hexBasis: chart
       volumeMl: 35
       container: dropper
       type: Technical
@@ -18757,7 +18783,7 @@ paints:
     imageUrl: https://ak-interactive.com/wp-content/uploads/2015/02/AK4113-4.jpg
     priceEur: 3.1
     priceDate: '2026-08-09'
-    details: {set: Weathering Effects, hex: '', volumeMl: 35, container: jar, type: Technical, finish: Matte}
+    details: {set: Weathering Effects, hex: '#AB573A', hexBasis: chart, volumeMl: 35, container: jar, type: Technical, finish: Matte}
   - name: Dark Rust Precision Panel Liner
     id: ak-interactive/dark-rust-precision-panel-liner
     status: current
@@ -18781,7 +18807,15 @@ paints:
     imageUrl: https://ak-interactive.com/wp-content/uploads/2023/09/AK324.jpg
     priceEur: 3.1
     priceDate: '2026-12-27'
-    details: {set: Weathering Effects, hex: '', volumeMl: 35, container: jar, type: Wash, finish: Matte, opacity: transparent}
+    details:
+      set: Weathering Effects
+      hex: '#2B2D25'
+      hexBasis: chart
+      volumeMl: 35
+      container: jar
+      type: Wash
+      finish: Matte
+      opacity: transparent
   - name: Dark Streaking Grime
     id: ak-interactive/dark-streaking-grime
     status: current
@@ -18805,7 +18839,15 @@ paints:
     imageUrl: https://ak-interactive.com/wp-content/uploads/2023/09/AK325.jpg
     priceEur: 3.1
     priceDate: '2026-12-27'
-    details: {set: Weathering Effects, hex: '', volumeMl: 35, container: jar, type: Wash, finish: Matte, opacity: transparent}
+    details:
+      set: Weathering Effects
+      hex: '#3E2B2F'
+      hexBasis: chart
+      volumeMl: 35
+      container: jar
+      type: Wash
+      finish: Matte
+      opacity: transparent
   - name: Dark Wash For Wood Deck
     id: ak-interactive/dark-wash-for-wood-deck
     status: current
@@ -18861,7 +18903,7 @@ paints:
     imageUrl: https://ak-interactive.com/wp-content/uploads/2014/09/AK015-v1.jpg
     priceEur: 3.1
     priceDate: '2026-08-09'
-    details: {set: Weathering Effects, hex: '', volumeMl: 35, container: jar, type: Technical, finish: Matte}
+    details: {set: Weathering Effects, hex: '#DBD3C5', hexBasis: chart, volumeMl: 35, container: jar, type: Technical, finish: Matte}
   - name: Earth Effects
     id: ak-interactive/earth-effects
     status: current
@@ -18909,7 +18951,15 @@ paints:
     imageUrl: https://ak-interactive.com/wp-content/uploads/2014/09/AK076-3.jpg
     priceEur: 3.1
     priceDate: '2026-08-09'
-    details: {set: Weathering Effects, hex: '', volumeMl: 35, container: jar, type: Wash, finish: Matte, opacity: transparent}
+    details:
+      set: Weathering Effects
+      hex: '#674B31'
+      hexBasis: chart
+      volumeMl: 35
+      container: jar
+      type: Wash
+      finish: Matte
+      opacity: transparent
   - name: Fresh Engine Oil
     id: ak-interactive/fresh-engine-oil
     status: current
@@ -18921,7 +18971,7 @@ paints:
     imageUrl: https://ak-interactive.com/wp-content/uploads/2014/09/AK084-2.jpg
     priceEur: 3.1
     priceDate: '2026-08-09'
-    details: {set: Weathering Effects, hex: '', volumeMl: 35, container: jar, type: Technical, finish: Matte}
+    details: {set: Weathering Effects, hex: '#352C27', hexBasis: chart, volumeMl: 35, container: jar, type: Technical, finish: Matte}
   - name: Fresh Mud
     id: ak-interactive/fresh-mud
     status: current
@@ -18945,7 +18995,7 @@ paints:
     imageUrl: https://ak-interactive.com/wp-content/uploads/2025/07/AK12105-1-scaled.jpg
     priceEur: 4.09
     priceDate: '2026-08-09'
-    details: {set: Weathering Effects, hex: '', volumeMl: 30, container: jar, type: Technical, finish: Matte}
+    details: {set: Weathering Effects, hex: '#5E3C35', hexBasis: chart, volumeMl: 30, container: jar, type: Technical, finish: Matte}
   - name: Fuel Stains
     id: ak-interactive/fuel-stains
     status: current
@@ -18957,7 +19007,7 @@ paints:
     imageUrl: https://ak-interactive.com/wp-content/uploads/2014/09/AK025-v1.jpg
     priceEur: 3.1
     priceDate: '2026-08-09'
-    details: {set: Weathering Effects, hex: '', volumeMl: 35, container: jar, type: Technical, finish: Matte}
+    details: {set: Weathering Effects, hex: '#86352E', hexBasis: chart, volumeMl: 35, container: jar, type: Technical, finish: Matte}
   - name: Grey Wash For Kriegsmarine Ships
     id: ak-interactive/grey-wash-for-kriegsmarine-ships
     status: current
@@ -18995,7 +19045,8 @@ paints:
     priceDate: '2026-08-09'
     details:
       set: Weathering Effects
-      hex: ''
+      hex: '#656565'
+      hexBasis: chart
       volumeMl: 35
       container: dropper
       type: Technical
@@ -19063,7 +19114,15 @@ paints:
     imageUrl: https://ak-interactive.com/wp-content/uploads/2025/11/AK065.jpg
     priceEur: 3.1
     priceDate: '2026-08-09'
-    details: {set: Weathering Effects, hex: '', volumeMl: 35, container: jar, type: Wash, finish: Matte, opacity: transparent}
+    details:
+      set: Weathering Effects
+      hex: '#8A7B65'
+      hexBasis: chart
+      volumeMl: 35
+      container: jar
+      type: Wash
+      finish: Matte
+      opacity: transparent
   - name: Light Dust Deposit
     id: ak-interactive/light-dust-deposit
     status: current
@@ -19139,7 +19198,7 @@ paints:
     imageUrl: https://ak-interactive.com/wp-content/uploads/2015/02/AK4112-4.jpg
     priceEur: 3.1
     priceDate: '2026-08-09'
-    details: {set: Weathering Effects, hex: '', volumeMl: 35, container: jar, type: Technical, finish: Matte}
+    details: {set: Weathering Effects, hex: '#DF7828', hexBasis: chart, volumeMl: 35, container: jar, type: Technical, finish: Matte}
   - name: Moss Deposit
     id: ak-interactive/moss-deposit
     status: current
@@ -19244,7 +19303,7 @@ paints:
     imageUrl: https://ak-interactive.com/wp-content/uploads/2014/12/AK2075-4.jpg
     priceEur: 3.1
     priceDate: '2026-08-09'
-    details: {set: Weathering Effects, hex: '', volumeMl: 35, container: jar, type: Technical, finish: Matte}
+    details: {set: Weathering Effects, hex: '#B1B1B1', hexBasis: chart, volumeMl: 35, container: jar, type: Technical, finish: Matte}
   - name: Paneliner For Brown And Green Camouflage
     id: ak-interactive/paneliner-for-brown-and-green-camouflage
     status: current
@@ -19268,7 +19327,7 @@ paints:
     imageUrl: https://ak-interactive.com/wp-content/uploads/2014/12/AK2072-3.jpg
     priceEur: 3.1
     priceDate: '2026-08-09'
-    details: {set: Weathering Effects, hex: '', volumeMl: 35, container: jar, type: Technical, finish: Matte}
+    details: {set: Weathering Effects, hex: '#3E3E3E', hexBasis: chart, volumeMl: 35, container: jar, type: Technical, finish: Matte}
   - name: Paneliner For Sand And Desert Camouflage
     id: ak-interactive/paneliner-for-sand-and-desert-camouflage
     status: current
@@ -19356,7 +19415,7 @@ paints:
     imageUrl: https://ak-interactive.com/wp-content/uploads/2014/09/AK013-v1.jpg
     priceEur: 3.1
     priceDate: '2026-08-09'
-    details: {set: Weathering Effects, hex: '', volumeMl: 35, container: jar, type: Technical, finish: Matte}
+    details: {set: Weathering Effects, hex: '#593B32', hexBasis: chart, volumeMl: 35, container: jar, type: Technical, finish: Matte}
   - name: Rust Streaks
     id: ak-interactive/rust-streaks-weathering-effects
     status: current
@@ -19456,7 +19515,7 @@ paints:
     imageUrl: https://ak-interactive.com/wp-content/uploads/2023/02/AK638-1.jpg
     priceEur: 3.1
     priceDate: '2026-08-09'
-    details: {set: Weathering Effects, hex: '', volumeMl: 35, container: jar, type: Technical, finish: Matte}
+    details: {set: Weathering Effects, hex: '#47463A', hexBasis: chart, volumeMl: 35, container: jar, type: Technical, finish: Matte}
   - name: Starship Detail Wash
     id: ak-interactive/starship-detail-wash
     status: current
@@ -19467,7 +19526,15 @@ paints:
     imageUrl: https://ak-interactive.com/wp-content/uploads/2023/02/AK636.jpg
     priceEur: 3.1
     priceDate: '2026-08-09'
-    details: {set: Weathering Effects, hex: '', volumeMl: 35, container: jar, type: Wash, finish: Matte, opacity: transparent}
+    details:
+      set: Weathering Effects
+      hex: '#2B2B2B'
+      hexBasis: chart
+      volumeMl: 35
+      container: jar
+      type: Wash
+      finish: Matte
+      opacity: transparent
   - name: Starship Streaking Grime
     id: ak-interactive/starship-streaking-grime
     status: current
@@ -19478,7 +19545,7 @@ paints:
     imageUrl: https://ak-interactive.com/wp-content/uploads/2023/02/AK637-1.jpg
     priceEur: 3.1
     priceDate: '2026-08-09'
-    details: {set: Weathering Effects, hex: '', volumeMl: 35, container: jar, type: Technical, finish: Matte}
+    details: {set: Weathering Effects, hex: '#2F3126', hexBasis: chart, volumeMl: 35, container: jar, type: Technical, finish: Matte}
   - name: Streaking Grime For Dak Vehicles
     id: ak-interactive/streaking-grime-for-dak-vehicles
     status: current
@@ -19538,7 +19605,7 @@ paints:
     imageUrl: https://ak-interactive.com/wp-content/uploads/2014/09/AK012-v1.jpg
     priceEur: 3.1
     priceDate: '2026-08-09'
-    details: {set: Weathering Effects, hex: '', volumeMl: 35, container: jar, type: Technical, finish: Matte}
+    details: {set: Weathering Effects, hex: '#453C36', hexBasis: chart, volumeMl: 35, container: jar, type: Technical, finish: Matte}
   - name: Streaking Grime
     id: ak-interactive/streaking-grime-weathering-effects
     status: current
@@ -19558,7 +19625,15 @@ paints:
     imageUrl: https://ak-interactive.com/wp-content/uploads/2014/09/AK083-2.jpg
     priceEur: 3.1
     priceDate: '2026-08-09'
-    details: {set: Weathering Effects, hex: '', volumeMl: 35, container: jar, type: Wash, finish: Matte, opacity: transparent}
+    details:
+      set: Weathering Effects
+      hex: '#4C3C3A'
+      hexBasis: chart
+      volumeMl: 35
+      container: jar
+      type: Wash
+      finish: Matte
+      opacity: transparent
   - name: Uniform Definition Filter Brown Glaze
     id: ak-interactive/uniform-definition-filter-brown-glaze
     status: suspected-discontinued
@@ -19618,7 +19693,15 @@ paints:
     imageUrl: https://ak-interactive.com/wp-content/uploads/2014/09/AK070-2.jpg
     priceEur: 3.1
     priceDate: '2026-08-09'
-    details: {set: Weathering Effects, hex: '', volumeMl: 35, container: jar, type: Wash, finish: Matte, opacity: transparent}
+    details:
+      set: Weathering Effects
+      hex: '#293330'
+      hexBasis: chart
+      volumeMl: 35
+      container: jar
+      type: Wash
+      finish: Matte
+      opacity: transparent
   - name: Wash For Wood
     id: ak-interactive/wash-for-wood
     status: current

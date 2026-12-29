@@ -252,17 +252,99 @@ ak-interactive:
       pages: [9, 10]
       set: RC Markers
       sample: { dx: -100, dy: 3, width: 25, height: 22 }
+    # The catalogue shows the jars of the enamel ranges in groups. Of these it shows enough to read the paint through the glass
+    # under the label.
+    - id: jars-51-catalogue-2026
+      type: grid-image
+      url: https://ak-masters.com/app/pdf/AK_Catalogue2026.pdf
+      page: 50
+      set: Weathering Effects
+      grid: { cellWidth: 20, cellHeight: 16 }
+      places:
+        AK015: { x: 162.5, y: 202.8 }
+        AK4112: { x: 107.5, y: 381.5 }
+        AK4113: { x: 152.5, y: 393 }
+        AK012: { x: 110, y: 574.5 }
+        AK013: { x: 155, y: 585 }
+        AK084: { x: 105.5, y: 778 }
+        AK025: { x: 149, y: 790.5 }
+      sample: { x0: 0, y0: 0.5, x1: 1, y1: 0.75 }
+    - id: jars-52-catalogue-2026
+      type: grid-image
+      url: https://ak-masters.com/app/pdf/AK_Catalogue2026.pdf
+      page: 51
+      set: Weathering Effects
+      grid: { cellWidth: 20, cellHeight: 16 }
+      places:
+        AK636: { x: 309, y: 214 }
+        AK637: { x: 355, y: 224.5 }
+        AK638: { x: 402, y: 214.5 }
+        AK071: { x: 64, y: 659 }
+        AK065: { x: 112.5, y: 675.5 }
+        AK076: { x: 163.5, y: 658.5 }
+      sample: { x0: 0, y0: 0.5, x1: 1, y1: 0.75 }
+    - id: jars-53-catalogue-2026
+      type: grid-image
+      url: https://ak-masters.com/app/pdf/AK_Catalogue2026.pdf
+      page: 52
+      set: Weathering Effects
+      grid: { cellWidth: 20, cellHeight: 16 }
+      places:
+        AK070: { x: 55, y: 202.5 }
+        AK083: { x: 96.5, y: 214.5 }
+        AK066: { x: 143, y: 203 }
+        AK324: { x: 92, y: 512 }
+        AK325: { x: 268, y: 512 }
+        AK326: { x: 431, y: 512 }
+      sample: { x0: 0, y0: 0.5, x1: 1, y1: 0.75 }
+    - id: jars-54-catalogue-2026
+      type: grid-image
+      url: https://ak-masters.com/app/pdf/AK_Catalogue2026.pdf
+      page: 53
+      set: Weathering Effects
+      grid: { cellWidth: 20, cellHeight: 16 }
+      places:
+        AK2072: { x: 338.5, y: 206 }
+        AK2075: { x: 391.5, y: 222.5 }
+        AK12105: { x: 473, y: 683 }
+      sample: { x0: 0, y0: 0.5, x1: 1, y1: 0.75 }
+    - id: jars-55-catalogue-2026
+      type: grid-image
+      url: https://ak-masters.com/app/pdf/AK_Catalogue2026.pdf
+      page: 54
+      set: Weathering Effects
+      grid: { cellWidth: 20, cellHeight: 16 }
+      places:
+        AK11266: { x: 293.5, y: 743 }
+        AK11267: { x: 439, y: 743 }
+      sample: { x0: 0, y0: 0.5, x1: 1, y1: 0.75 }
+    # The band round each Wargame can, beside its name.
+    - id: wargame-sprays-catalogue-2026
+      type: grid-image
+      url: https://ak-masters.com/app/pdf/AK_Catalogue2026.pdf
+      page: 68
+      set: Spray
+      grid: { cellWidth: 14, cellHeight: 14 }
+      places:
+        AK1052: { x: 90.5, y: 683 }
+        AK1053: { x: 136, y: 683 }
+        AK1054: { x: 208.8, y: 683 }
+        AK1056: { x: 278.4, y: 683 }
+        AK1057: { x: 349.9, y: 683 }
+        AK1058: { x: 426.9, y: 683 }
+        AK1059: { x: 506.2, y: 683 }
+      sample: { x0: 0.1, y0: 0.1, x1: 0.35, y1: 0.9 }
 army-painter:
   # No TAP chart PDF is code-anchored (posters/naming charts are name-keyed or raster-text;
   # /pages/downloads inventoried 2026-07-24), so the product photos are the source. Warpaints Air's
   # 6 colour-less paints are deliberately ABSENT: old-label dropper chips miscalibrate (median d=56)
-  # and the varnish/primer bottles would false-fill near-black -- a missing colour beats a wrong
+  # and the varnish bottles would false-fill near-black -- a missing colour beats a wrong
   # one.
   charts:
     # The hexagons of the terrain kits and of the BattleTech boxes, measured once and written into the list.
     - { id: colour-list, type: stated, source: mfr-armypainter }
     # The picture of the Mega Set shows each marker as a cube with its name. The top face is read, above the name.
-    # Left out are the metallics, whose faces run from dark to light.
+    # The faces of the metallics run from dark to light, and the left one is read as that run, under the name.
     - id: speedpaint-marker-cubes-of-eight
       type: grid-image
       url: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/SM8004P_2.jpg?v=1783685539&width=1600
@@ -277,6 +359,22 @@ army-painter:
       grid: { originX: 132.9, originY: 415, cellWidth: 190.3, cellHeight: 315.3, cols: 7, rows: 3 }
       codes: { prefix: SM, list: ['1013', '1050', '1002', '1049', '1004', '1005', '1056', '1007', '1044', '1051', '1009', '1008', '1041', '1048', '1045', '1054', '1055', '1037', '1023', '1052', '1061'] }
       sample: { x0: 0.42, y0: 0.09, x1: 0.58, y1: 0.17 }
+    - id: speedpaint-marker-metals
+      type: grid-image
+      url: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/SM8004P_2.jpg?v=1783685539&width=1600
+      set: Speedpaint Marker
+      grid: { originX: 989.3, originY: 1202.9, cellWidth: 190.3, cellHeight: 315.3, cols: 3, rows: 1 }
+      names: [Enchanted Steel, Broadsword Silver, Polished Silver]
+      showsSheen: true
+      sample: { x0: 0.06, y0: 0.415, x1: 0.48, y1: 0.45 }
+    - id: speedpaint-marker-metals-below
+      type: grid-image
+      url: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/SM8004P_2.jpg?v=1783685539&width=1600
+      set: Speedpaint Marker
+      grid: { originX: 132.9, originY: 1360.9, cellWidth: 190.3, cellHeight: 200, cols: 7, rows: 1 }
+      names: [Hoard Bronze, Golden Armour, Brazen Copper, Talos Bronze, Hoplite Gold, Glittering Loot, Aztec Gold]
+      showsSheen: true
+      sample: { x0: 0.06, y0: 0.654, x1: 0.48, y1: 0.709 }
     # The picture of each box shows its bottles in two rows. Each acrylic paint of the front row is read on its label,
     # above the name. The labels of the back row stand in the shade: the primer is #514A47 there, and #737373 in front.
     # Two of these paints had a colour already, Carnelian Skin and Topaz Skin, and the labels are 7 and 17 off.
@@ -327,6 +425,10 @@ army-painter:
       set: Warpaints Historical
       regions:
         - { x0: 0.475, y0: 0.52, x1: 0.535, y1: 0.55 }
+    # The tin has a plate in the colour of the tone, read above its name.
+    - { id: quickshade-tins, type: item-image, set: Quickshade Dip, region: { x0: 0.44, y0: 0.365, x1: 0.56, y1: 0.38 } }
+    # The hexagon on the label, above the name. Of this range only the pictures of the primers show it flat.
+    - { id: air-primers, type: item-image, set: Warpaints Air, onlyCodes: [AW2010P, AW2011P, AW2012P], rejectBackdrop: false, region: { x0: 0.482, y0: 0.44, x1: 0.518, y1: 0.464 } }
     - id: primer-spray-caps
       type: item-image
       set: Warpaints Primer
@@ -644,8 +746,8 @@ tamiya:
   # The maker's lists draw every paint of a colour range as a flat hexagon, the same one for every size
   # the colour is sold in. They are where the archive's own Tamiya colours came from (2026-12-23: median
   # distance 0 for the lacquers, under 1 for the rest). The region is the corner of the hexagon that no
-  # printed code reaches, and a white one is a white paint. The primers, accents and decoration colours
-  # are photographs, so they fill nothing.
+  # printed code reaches, and a white one is a white paint. The rest are photographs, read where the glass
+  # shows the paint.
   rps: 1.0
   charts:
     # The same hexagons in the maker's catalogue of 2005, for what it has withdrawn.
@@ -697,6 +799,20 @@ tamiya:
       # Two colours that shift with the light and a clear coat full of flakes: no one colour is theirs.
       skipCodes: [PS-46, PS-47, PS-53]
       region: { x0: 0.22, y0: 0.72, x1: 0.42, y1: 0.82 }
+    - { id: tile-marker, type: item-image, set: Paint Markers, rejectBackdrop: false, region: { x0: 0.22, y0: 0.72, x1: 0.42, y1: 0.82 } }
+    # The lid is in the colour of the paint. The strip of glass under it is too narrow and too dark.
+    - { id: photo-decoration, type: item-image, set: Decoration Color, rejectBackdrop: false, region: { x0: 0.4, y0: 0.2, x1: 0.6, y1: 0.35 } }
+    # Glass between lid and label.
+    - { id: photo-texture, type: item-image, set: Diorama Texture Paint, region: { x0: 0.42, y0: 0.3, x1: 0.58, y1: 0.36 } }
+    - { id: photo-panel-line, type: item-image, set: Panel Line Accent Color, region: { x0: 0.48, y0: 0.45, x1: 0.62, y1: 0.475 } }
+    - { id: photo-accent, type: item-image, set: Accent Color, region: { x0: 0.48, y0: 0.445, x1: 0.62, y1: 0.465 } }
+    - { id: photo-figure-accent, type: item-image, set: Figure Accent Color, region: { x0: 0.48, y0: 0.45, x1: 0.62, y1: 0.475 } }
+    - { id: photo-brush, type: item-image, set: Polycarbonate Brush Paint, region: { x0: 0.4, y0: 0.435, x1: 0.6, y1: 0.45 } }
+    - { id: photo-mirror, type: item-image, set: Mirror Paint, region: { x0: 0.52, y0: 0.495, x1: 0.68, y1: 0.515 } }
+    # The metal primer (87204) is clear.
+    - { id: photo-primer, type: item-image, set: Primer, rejectBackdrop: false, skipCodes: ['87204'], region: { x0: 0.4, y0: 0.445, x1: 0.6, y1: 0.475 } }
+    # Three cans have a cap in the colour of the primer. The grey ones have the same pale cap, whatever their grey.
+    - { id: photo-primer-spray, type: item-image, set: Primer Spray, rejectBackdrop: false, onlyCodes: ['87044', '87146', '87160'], region: { x0: 0.45, y0: 0.1, x1: 0.55, y1: 0.2 } }
 turbo-dork:
   # The band on the label. Of a turboshift it runs through the hues from left to right, of a zenishift from top to bottom. The
   # light on it is the same on every metal, drawn with the bottle, so it says nothing of their sheen.
@@ -891,9 +1007,13 @@ green-stuff-world:
     gradientStops: 5
     maxSpread: 255
     region: { x0: 0.66, y0: 0.4, x1: 0.8, y1: 0.61 }
+  # A streak of light crosses the cloud of the glossy black, and those of the two whites are as white as the paper.
+  - {id: spray-black-gloss, type: item-image, set: Spray Primer, onlyCodes: ['2234'], region: {x0: 0.81, y0: 0.52, x1: 0.85, y1: 0.55}}
+  - {id: spray-white, type: item-image, set: Spray Primer, onlyCodes: ['2229', '5182'], rejectBackdrop: false, region: {x0: 0.66, y0: 0.42, x1: 0.8, y1: 0.5}}
   - id: spray-primer
     type: item-image
     set: Spray Primer
+    skipCodes: ['2229', '2234', '5182']
     regions:
     - x0: 0.66
       y0: 0.42
@@ -979,6 +1099,27 @@ green-stuff-world:
       y0: 0.265
       x1: 0.56
       y1: 0.3
+  # The two foam primers in their open tubs, where the lamp does not shine on them.
+  - {id: tub-primer, type: item-image, set: Primer, onlyCodes: ['5723', '5724'], region: {x0: 0.4, y0: 0.285, x1: 0.48, y1: 0.315}}
+  # Under the marker is a line drawn with it, at one of two heights.
+  - id: stroke-dipping-markers
+    type: item-image
+    set: Dipping Ink Markers
+    regions:
+    - {x0: 0.4, y0: 0.8485, x1: 0.465, y1: 0.8565}
+    - {x0: 0.4, y0: 0.858, x1: 0.465, y1: 0.866}
+  - {id: brush-panel-liner, type: item-image, set: Panel Liner, region: {x0: 0.786, y0: 0.315, x1: 0.796, y1: 0.36}}
+  - {id: chip-crackle, type: item-image, set: Crackle Paint, maxSpread: 80, region: {x0: 0.46, y0: 0.3, x1: 0.8, y1: 0.44}}
+  - {id: chip-patina, type: item-image, set: Water Soluble Patina, region: {x0: 0.46, y0: 0.3, x1: 0.8, y1: 0.44}}
+  # Rust with bare metal in it. Most of the chip is the paint.
+  - {id: chip-rust, type: item-image, set: Rust Textures, region: {x0: 0.56, y0: 0.31, x1: 0.83, y1: 0.43}}
+  # The chips of these show a splash on something else, so they are read from the bottle, under or over the label.
+  - {id: bottle-splash-mud, type: item-image, set: Splash Mud Textures, region: {x0: 0.16, y0: 0.885, x1: 0.4, y1: 0.915}}
+  - {id: bottle-splash-gel, type: item-image, set: Splash Gel, onlyCodes: ['3153', '3154', '3155', '3156', '3157'], region: {x0: 0.14, y0: 0.39, x1: 0.38, y1: 0.415}}
+  - {id: jar-splash-gel, type: item-image, set: Splash Gel, onlyCodes: ['3144', '3145', '3146', '3147', '3148'], maxSpread: 95, region: {x0: 0.45, y0: 0.82, x1: 0.62, y1: 0.835}}
+  - {id: bottle-flexible, type: item-image, set: Flexible, onlyCodes: ['5677', '5678', '5679', '5680', '6366'], region: {x0: 0.4, y0: 0.925, x1: 0.6, y1: 0.945}}
+  - {id: bottle-brown-ink, type: item-image, set: Acrylic Inks, onlyCodes: ['4292'], region: {x0: 0.12, y0: 0.88, x1: 0.36, y1: 0.92}}
+  - {id: cloud-full-dip, type: item-image, set: Full Dip, region: {x0: 0.62, y0: 0.4, x1: 0.76, y1: 0.55}}
 scale75:
   charts:
   # The maker's chart of the box Celestial Vault, from its campaign. It names no paint: its fields follow the numbers, but there is
@@ -1014,6 +1155,9 @@ scale75:
       y0: 0.69
       x1: 0.54
       y1: 0.715
+  # The inks fill the bottle over the label, and the middle is a drawn light. The other pictures of the range do not show the paint.
+  - {id: bottle-artist-inks, type: item-image, set: Artist Range, onlyCodes: [SART-73, SART-74, SART-75, SART-76, SART-77, SART-78], region: {x0: 0.575, y0: 0.395, x1: 0.605, y1: 0.435}}
+  - {id: dropper-pastel-grey, type: item-image, set: Drop & Paint, onlyCodes: [SDP-100], rejectBackdrop: false, region: {x0: 0.43, y0: 0.86, x1: 0.57, y1: 0.92}}
   - id: dropper-warfront
     type: item-image
     set: Warfront Range
@@ -2689,6 +2833,7 @@ ammo-mig:
   # colour of the ATOM paint, a little lighter at the upper left. The numbers printed over it cover less than half,
   # so the middle colour is that of the paint: measured beside the print it differs by 3 at most. The cells of the
   # whites (20000, 20001, 20177) are bare paper and give no colour.
+  rps: 0.5
   charts:
     - id: atom-conversion-chart
       url: https://www.promodelism.ro/wp-content/uploads/2024/10/ATOM-conversion-chart.pdf
@@ -2783,6 +2928,76 @@ ammo-mig:
       pages: [5]
       set: Rail Center
       sample: {dx: 12, dy: 113, width: 12, height: 10, inset: 0}
+    # The pictures of AMMO's own shop, 800 pixels square, all drawn alike within a range: at the left the paint, as a disc, a
+    # drop, a stroke or a heap, and at the right its bottle. The light on the metals is one drawing in the colour of each
+    # paint, but for the ovals of A-Stand and Cobra Motor, which differ from metal to metal.
+    - id: shop-ionic
+      type: item-image
+      setPrefix: Ionic Smart Colors
+      rejectBackdrop: false
+      region: &disc {x0: 0.155, y0: 0.457, x1: 0.395, y1: 0.697}
+    - {id: shop-ionic-metal, type: item-image, set: Ionic Real Heavy Metal, maxSpread: 100, region: *disc}
+    - {id: shop-atom, type: item-image, set: ATOM, rejectBackdrop: false, region: *disc}
+    - {id: shop-figures, type: item-image, set: Acrylic Colors for Figures, rejectBackdrop: false, region: *disc}
+    - {id: shop-rail-center, type: item-image, set: Rail Center, rejectBackdrop: false, region: *disc}
+    # Older discs, a little further right, and ovals for the metals.
+    - {id: shop-acrylics, type: item-image, set: Acrylics, rejectBackdrop: false, region: {x0: 0.21, y0: 0.54, x1: 0.4, y1: 0.68}}
+    - {id: shop-panel-line-washes, type: item-image, set: Panel Line Washes, region: {x0: 0.19, y0: 0.34, x1: 0.33, y1: 0.46}}
+    # Drops.
+    - {id: shop-matt-shaders, type: item-image, set: Matt Shaders, region: {x0: 0.24, y0: 0.52, x1: 0.37, y1: 0.65}}
+    - {id: shop-shaders, type: item-image, set: Shaders, region: {x0: 0.2, y0: 0.44, x1: 0.32, y1: 0.55}}
+    - {id: shop-rail-center-matt-shaders, type: item-image, set: Rail Center - Matt Shaders, region: {x0: 0.21, y0: 0.55, x1: 0.34, y1: 0.69}}
+    # Ovals. Beside the other Cobra colours is a car with light and shadow on it, so these are read from the bottle, under the label.
+    - id: shop-cobra-metals
+      type: item-image
+      set: Cobra Motor
+      # The picture of the chrome (AMIG0343) is a wheel.
+      showsSheen: true
+      maxSpread: 100
+      onlyCodes: [AMIG0344, AMIG0345, AMIG0346, AMIG0347, AMIG0348, AMIG0349, AMIG0350, AMIG0351, AMIG0352, AMIG0353, AMIG0354, AMIG0355, AMIG0356]
+      region: &oval {x0: 0.185, y0: 0.49, x1: 0.345, y1: 0.65}
+    - {id: shop-cobra, type: item-image, set: Cobra Motor, skipCodes: [AMIG0343], rejectBackdrop: false, region: {x0: 0.66, y0: 0.85, x1: 0.82, y1: 0.87}}
+    - {id: shop-a-stand, type: item-image, set: A-Stand, showsSheen: true, maxSpread: 100, region: *oval}
+    # Strokes of a brush. Those of DIO Drybrush are drawn at two heights, and where one is not, the picture is white.
+    - {id: shop-ionic-drybrush, type: item-image, set: Ionic Drybrush, rejectBackdrop: false, region: {x0: 0.19, y0: 0.36, x1: 0.29, y1: 0.5}}
+    - id: shop-dio-drybrush
+      type: item-image
+      set: DIO Drybrush
+      regions:
+        - {x0: 0.1, y0: 0.61, x1: 0.25, y1: 0.7}
+        - {x0: 0.05, y0: 0.46, x1: 0.2, y1: 0.54}
+    # Heaps of powder.
+    # That of the pigment Gun Metal (AMIG3009) is a photo of a gun.
+    - {id: shop-pigments, type: item-image, set: Pigments, skipCodes: [AMIG3009], region: &heap {x0: 0.19, y0: 0.52, x1: 0.36, y1: 0.7}}
+    - {id: shop-ionic-pigments, type: item-image, set: Ionic Smart Pigments, region: *heap}
+    # Beside "Polished Metal" is a photo of a rail.
+    - {id: shop-rail-center-pigments, type: item-image, set: Rail Center - Pigments, skipCodes: [R-2307], region: *heap}
+    # What washes, filters and inks show at the left is a model that they tint, so they are read from the clear bottle, over the label.
+    - {id: shop-ionic-inks, type: item-image, set: Ionic Smart Inks, region: {x0: 0.68, y0: 0.42, x1: 0.8, y1: 0.48}}
+    - {id: shop-ionic-washes, type: item-image, set: Ionic Smart Washes, region: {x0: 0.66, y0: 0.33, x1: 0.82, y1: 0.385}}
+    - {id: shop-acrylic-filters, type: item-image, set: Acrylic Filters, region: &neck {x0: 0.68, y0: 0.395, x1: 0.82, y1: 0.43}}
+    - {id: shop-acrylic-washes, type: item-image, set: Acrylic Washes, region: *neck}
+    - {id: shop-rail-center-acrylic-washes, type: item-image, set: Rail Center - Acrylic Washes, region: {x0: 0.43, y0: 0.4, x1: 0.57, y1: 0.43}}
+    - {id: shop-filters, type: item-image, set: Filters, region: &jar {x0: 0.64, y0: 0.425, x1: 0.84, y1: 0.465}}
+    - {id: shop-streaking-effects, type: item-image, set: Streaking Effects, region: *jar}
+    - {id: shop-nature-effects, type: item-image, set: Nature Effects, region: *jar}
+    - {id: shop-rail-center-washes, type: item-image, set: Rail Center - Washes, region: &rail-jar {x0: 0.64, y0: 0.435, x1: 0.84, y1: 0.475}}
+    - {id: shop-rail-center-streaking, type: item-image, set: Rail Center - Streaking Effects, region: *rail-jar}
+    - {id: shop-rail-center-nature, type: item-image, set: Rail Center - Nature Effects, region: *rail-jar}
+    # Triangles beside the brush.
+    - {id: shop-oilbrushers, type: item-image, set: Oilbrushers, rejectBackdrop: false, region: {x0: 0.79, y0: 0.75, x1: 0.87, y1: 0.86}}
+    - {id: shop-rail-center-oilbrushers, type: item-image, set: Rail Center - Oilbrushers, rejectBackdrop: false, region: {x0: 0.78, y0: 0.78, x1: 0.86, y1: 0.86}}
+    # The newest sprays have no disc, only a model in shadow.
+    - {id: shop-titans-hobby, type: item-image, set: Titans Hobby, skipCodes: [TTH122, TTH123, TTH124, TTH125], region: {x0: 0.785, y0: 0.575, x1: 0.825, y1: 0.605}}
+    # Round samples of what the texture looks like when it is dry.
+    - {id: shop-heavy-mud, type: item-image, set: Heavy Mud, region: &sample {x0: 0.18, y0: 0.45, x1: 0.37, y1: 0.64}}
+    - {id: shop-splashes, type: item-image, set: Splashes, region: *sample}
+    - {id: shop-acrylic-textures, type: item-image, set: Acrylic Textures, region: &vignette {x0: 0.17, y0: 0.44, x1: 0.35, y1: 0.6}}
+    - {id: shop-terraform, type: item-image, set: Terraform, region: *vignette}
+    - {id: shop-u-rust, type: item-image, set: U-Rust, region: *vignette}
+    - {id: shop-acrylic-water, type: item-image, set: Acrylic Water, skipCodes: [AMIG2245], region: *vignette} # one is clear
+    - {id: shop-quake-crackle, type: item-image, set: Quake Crackle, region: {x0: 0.17, y0: 0.5, x1: 0.37, y1: 0.7}}
+    - {id: shop-acrylic-pastes, type: item-image, set: Acrylic Pastes, region: {x0: 0.23, y0: 0.6, x1: 0.41, y1: 0.78}}
 reaper:
   # Reaper's old site showed each paint as a square in its colour with the name on it. The Internet Archive has the
   # squares of whole lines; of the colours withdrawn before 2011 it has only the chart of February 2009, where
