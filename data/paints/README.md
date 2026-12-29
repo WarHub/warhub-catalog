@@ -65,6 +65,9 @@ Commands write these. Do not edit them:
 - `madeFor` says what its maker sells it for where that is not models and miniatures: `art`, `craft`, `fabric`,
   `leather`, `body`, `print`. It comes from the maker's file. Such a paint stands in only for its like among the
   equivalents, so that a painter of miniatures is not sent to a tube of artists' colour.
+- `type: Ceramic Glaze` means that it is fired in a kiln. Its `hex` is the colour the maker shows, which the firing can
+  change, and it stands in for no other paint. Its range gives a paint this type, never the word "glaze" in
+  a name.
 - An empty `hex` means that nobody knows the colour. `colourless: true` means that there is none, as with a
   varnish.
 - `hexBasis` says how a colour was read: `chart`, `gw-tile` and `svg-fill` (Games Workshop's pictures), or

@@ -61,7 +61,11 @@
           "items": { "type": "string", "pattern": "^[a-z0-9-]+/[a-z0-9-]+$" },
           "minItems": 1
         },
-        "hex": { "type": "string", "pattern": "^#[0-9a-f]{6}$" },
+        "hex": {
+          "type": "string",
+          "pattern": "^#[0-9a-f]{6}$",
+          "description": "The one colour that stands for this paint. A paint of the type `Ceramic Glaze` gets its colour in the kiln: see `type`."
+        },
         "hexBasis": {
           "enum": ["gw-tile", "svg-fill", "chart", "override", "standard", "shop", "community"],
           "description": "Where `hex` came from, when the catalog recorded it: `gw-tile` (sampled from the manufacturer's storefront tile), `svg-fill` (the fill a vector storefront tile declares), `chart` (another swatch chart the catalog read, or a colour the manufacturer states as a number), `override` (set by hand after research), `standard` (the name of the paint states the number of a colour standard such as FS 595, RAL or BS 381C, and this is the colour of that standard), or `shop` or `community` (stated by a shop or a hobbyist, not by the manufacturer: an approximation, used only where nothing better is known). Absent when unknown -- a hex taken from the upstream paint list states no basis -- and whenever `hex` is absent."
@@ -85,7 +89,7 @@
         },
         "type": {
           "type": "string",
-          "description": "What kind of paint it is. An opaque colour is `Standard`, or the shelf Games Workshop files it on (`Base`, `Layer`, `Dry`, `Technical`); `Air` is thinned for an airbrush and `Spray` is an aerosol. `Metallic` and `Colorshift` are ranges of nothing else (a single metallic in a mixed range is told by `finish`). `Shade`, `Wash`, `Contrast`, `Glaze`, `Ink` and `Transparent` let what is under them show; `Contrast` covers every maker's one-coat paint (Speedpaint, Xpress Color, Quick Gen, Instant Colors, 1-Step). `Marker` is a pen filled with paint, see-through or not. `Primer` and `Varnish` are bottles; a can or a pen of either is a `Spray` or a `Marker`, told apart by `role`. Derived on every run, so it can be corrected: key on `id`, never on this."
+          "description": "What kind of paint it is. An opaque colour is `Standard`, or the shelf Games Workshop files it on (`Base`, `Layer`, `Dry`, `Technical`); `Air` is thinned for an airbrush and `Spray` is an aerosol. `Metallic` and `Colorshift` are ranges of nothing else (a single metallic in a mixed range is told by `finish`). `Shade`, `Wash`, `Contrast`, `Glaze`, `Ink` and `Transparent` let what is under them show; `Contrast` covers every maker's one-coat paint (Speedpaint, Xpress Color, Quick Gen, Instant Colors, 1-Step). `Marker` is a pen filled with paint, see-through or not. `Primer` and `Varnish` are bottles; a can or a pen of either is a `Spray` or a `Marker`, told apart by `role`. `Ceramic Glaze` is a glaze or underglaze that is fired in a kiln and gets its colour there; its `hex`, where it has one, is the colour its manufacturer shows, which the firing can change. It has no `equivalents`, and a clear one has the role `varnish`. It is not the type `Glaze`, a thin see-through paint; paint for porcelain or tile has an ordinary type. Derived on every run, so it can be corrected: key on `id`, never on this."
         },
         "finish": {
           "type": "string",
