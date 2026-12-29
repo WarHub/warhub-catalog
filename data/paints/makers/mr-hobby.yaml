@@ -39,6 +39,8 @@ ranges:
   Mr Color Lascivus Stocking Color: {type: Standard, volumeMl: 10, container: jar}
   Mr Color Modulation Set: {type: Standard, volumeMl: 10, container: jar}
   Mr Color Revival: {type: Standard, volumeMl: 10, container: jar}
+  Mr Color 40th Anniversary Edition: {type: Standard, volumeMl: 10, container: jar}
+  Aqueous GunBuster Color: {type: Standard, volumeMl: 18, container: jar}
   Ultraman Color: {type: Standard, volumeMl: 10, container: jar}
   Mr Color GX: {type: Standard, volumeMl: 18, container: jar}
   Mr Color Lascivus: {type: Standard, volumeMl: 18, container: jar}
@@ -91,7 +93,7 @@ names:
 - {isClear: true, range: Plannosaurus Marker}
 - {isClear: true, range: Mr Hobby Marker, code: '^CM10[1-3]$'}
 - {isClear: true, range: 30 Minutes Missions Marker, code: '^TM12$'}
-- {role: varnish, name: '^(GGX|Super) Clear (III )?UV Cut\b|^Smooth Pearl Coat$'}
+- {role: varnish, name: '^GGX Super Clear IV$|^(GGX|Super) Clear (III )?UV Cut\b|^Smooth Pearl Coat$'}
 - {role: medium, name: '^Gold Pearl Base$'}
 - {role: texture, range: Yakumo, name: ' Mud$'}
 - {role: pigment, range: Yakumo, name: '^(Europe Dust|Dry Earth|Light Dust|Earth & Grime)$'}
