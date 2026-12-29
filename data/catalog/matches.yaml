@@ -1308,6 +1308,8 @@ aliases:
 # own productCode, its own primary `ean`, its own name/firstSeen and gains `supersededBy`; the
 # current one gains `supersedes`.
 supersessions:
+  # Stormcrow Archers: CMON's own shop sells SIF512, Game Nerdz CMNSIF1512 with a later barcode (2026-12-28).
+  cmon/CMNSIF512: cmon/CMNSIF1512
   # --- SECRET WEAPON'S BASES UNDER THEIR NEW OWNER (2026-12-25) ----------------------------------
   # Elrik's Hobbies casts Secret Weapon's bases anew and numbers the packs in its own way. A pair here has the
   # same theme, edge, size and number of bases, by the old shop's text and the new shop's title. The old shop's
@@ -3627,12 +3629,9 @@ rejectCodes:
 # Osprey's titles: the code is the ISBN, and shops order a title by North Star's number for it, `BP` and four
 #   digits. Each pair is one title by its name, and by its barcode where a shop states both.
 codeAliases:
-  # A 1 before the number is a later printing of the same box. Asmodee's Canadian shop has Crossbowmen's barcode
-  # under SIF206, Martell's heroes have one barcode under both, and Archers' is the one after the second barcode
-  # of SIF511. CMN0056 is Radaddel's tag for Sworn Swords (2026-12-28).
-  cmon/CMN0056: cmon/CMNSIF101
+  # Game Nerdz writes a 1 before the number. Crossbowmen's barcode there is the one Asmodee's Canadian shop had under
+  # SIF206, and Martell's heroes have one barcode under both numbers (2026-12-28).
   cmon/CMNSIF1206: cmon/CMNSIF206
-  cmon/CMNSIF1512: cmon/CMNSIF512
   cmon/CMNSIF1709: cmon/CMNSIF709
   # North Star's number of a Modiphius book and Modiphius's own, by the title (2026-12-25).
   modiphius/BP1785: modiphius/MUH052345

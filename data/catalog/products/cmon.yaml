@@ -1,5 +1,18 @@
 manufacturer: cmon
 products:
+  - id: cmon/CMN0056
+    name: 'Stark: Sworn Swords'
+    productCode: CMN0056
+    gameSystems: [asoiaf]
+    category: miniatures
+    basis: {gameSystems: code, category: code}
+    status: current
+    availability: in_stock
+    firstSeen: '2026-07-13'
+    priceEur: 26.8
+    url: https://www.radaddel.de/stark-sworn-swords
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/127503-stark-sworn-swords-cmn0056-1.webp?v=1781209908
+    evidence: [ret-radaddel:/stark-sworn-swords, ret-radaddel:stark-sworn-swords]
   - id: cmon/CMN0058
     name: 'Lannister: Guardsmen'
     productCode: CMN0058
@@ -2445,7 +2458,6 @@ products:
     productCode: CMNSIF101
     ean: '0889696005564'
     eanConfidence: confirmed
-    additionalCodes: [CMN0056]
     gameSystems: [asoiaf]
     faction: stark
     category: miniatures
@@ -2454,15 +2466,9 @@ products:
     availability: in_stock
     firstSeen: '2026-07-07'
     priceUsd: 44.99
-    priceEur: 26.8
     url: https://www.cmon.com/products/stark-sworn-swords/
     imageUrl: https://cdn.shopify.com/s/files/1/0899/3895/2508/files/SIF101-StarkSwornSwords-LUPRIGHTBOX.png?v=1774904078
-    evidence:
-      - legacy-catalog:cmon/asoiaf/stark/stark-sworn-swords
-      - mfr-cmon-play:sif-stark-sworn-swords
-      - mfr-cmon:stark-sworn-swords
-      - ret-radaddel:/stark-sworn-swords
-      - ret-radaddel:stark-sworn-swords
+    evidence: [legacy-catalog:cmon/asoiaf/stark/stark-sworn-swords, mfr-cmon-play:sif-stark-sworn-swords, mfr-cmon:stark-sworn-swords]
   - id: cmon/CMNSIF102
     name: 'Stark: Outriders'
     productCode: CMNSIF102
@@ -2792,6 +2798,20 @@ products:
       - legacy-catalog:cmon/asoiaf/stark/stark-winterfell-guards
       - mfr-cmon-play:sif-winterfell-guards
       - mfr-cmon:stark-winterfell-guards
+  - id: cmon/CMNSIF1512
+    name: 'Neutral: Stormcrow Archers'
+    productCode: CMNSIF1512
+    ean: '0889696011404'
+    eanConfidence: provisional
+    supersedes: [cmon/CMNSIF512]
+    gameSystems: [asoiaf]
+    faction: neutral
+    category: miniatures
+    basis: {gameSystems: mapped, category: code}
+    status: current
+    firstSeen: '2026-12-25'
+    url: https://www.gamenerdz.com/a-song-of-ice-fire-miniatures-game-stormcrow-archers-unit-box
+    evidence: [ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-stormcrow-archers-unit-box]
   - id: cmon/CMNSIF201
     name: 'Lannister: Guardsmen'
     productCode: CMNSIF201
@@ -3944,9 +3964,8 @@ products:
     name: 'Neutral: Stormcrow Archers'
     productCode: CMNSIF512
     ean: '0889696009920'
-    eanConfidence: conflicted
-    additionalEans: ['0889696011404']
-    additionalCodes: [CMNSIF1512]
+    eanConfidence: confirmed
+    supersededBy: cmon/CMNSIF1512
     gameSystems: [asoiaf]
     faction: neutral
     category: miniatures
@@ -3961,7 +3980,6 @@ products:
       - legacy-catalog:cmon/asoiaf/neutral/neutral-stormcrow-archers
       - mfr-cmon-play:sif-stormcrow-archers
       - mfr-cmon:stormcrow-archers
-      - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-stormcrow-archers-unit-box
   - id: cmon/CMNSIF513
     name: 'Neutral: Stormcrow Dervishes'
     productCode: CMNSIF513
@@ -5229,6 +5247,22 @@ products:
       - legacy-catalog:cmon/asoiaf/neutral/neutral-faction-pack
       - mfr-cmon:neutral-faction-pack
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-neutral-card-update-pack-version-2021
+  - id: cmon/CMNSIFFP6
+    name: 'Targaryen: Faction Pack'
+    productCode: CMNSIFFP6
+    ean: '0889696012586'
+    eanConfidence: confirmed
+    gameSystems: [asoiaf]
+    faction: targaryen
+    category: miniatures
+    basis: {gameSystems: stated, category: mapped}
+    status: current
+    availability: in_stock
+    firstSeen: '2026-07-07'
+    priceUsd: 19.99
+    url: https://www.cmon.com/products/targaryen-faction-pack/
+    imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/thumb-74.jpg
+    evidence: [legacy-catalog:cmon/asoiaf/targaryen/targaryen-faction-pack, mfr-cmon:targaryen-faction-pack]
   - id: cmon/CMNSM001
     name: 'The World of SMOG: On Her Majesty''s Service'
     productCode: CMNSM001
@@ -6645,22 +6679,6 @@ products:
     url: https://www.cmon.com/products/tales-of-asgard/
     imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/thumb-1-4.jpg
     evidence: [mfr-cmon:tales-of-asgard]
-  - id: cmon/targaryen-faction-pack
-    name: 'Targaryen: Faction Pack'
-    sku: SIFFP6
-    ean: '0889696012586'
-    eanConfidence: confirmed
-    gameSystems: [asoiaf]
-    faction: targaryen
-    category: miniatures
-    basis: {gameSystems: stated, category: mapped}
-    status: current
-    availability: in_stock
-    firstSeen: '2026-07-07'
-    priceUsd: 19.99
-    url: https://www.cmon.com/products/targaryen-faction-pack/
-    imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/thumb-74.jpg
-    evidence: [legacy-catalog:cmon/asoiaf/targaryen/targaryen-faction-pack, mfr-cmon:targaryen-faction-pack]
   - id: cmon/targaryen-freedmen-befreite
     name: 'Targaryen: Freedmen (Befreite)'
     gameSystems: [asoiaf]
