@@ -8,9 +8,12 @@ baseUrl: https://www.migjimenez.com
 scope:
   manufacturer: AMMO by Mig Jimenez
   # The shop has no shelf of everything. These four hold all that has a paint in it and much else, such as the glues, the
-  # static grass and the paints of Mr Hobby, which it resells. A product that is sold out leaves its shelf for a while.
+  # static grass and the paints of Mr Hobby, which it resells.
   shelves: [/en/225-ammo-paints, /en/729-ionic-smart-colors, /en/229-dioramas-vignettes, /en/227-auxiliary-products-glues]
   currency: eur
+# How the shop calls the maker of its own ranges. What it resells is of others.
+makerByVendor: {AMMO: ammo-mig, IONIC Smart Colors: ammo-mig, Titans Hobby: ammo-mig}
+hidesSoldOut: true
 schedule: {group: B}
 politeness:
   # Its robots.txt keeps robots out of the cart, the accounts, the search and the sorted shelves, not out of a shelf's pages.

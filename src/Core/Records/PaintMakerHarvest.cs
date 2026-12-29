@@ -43,8 +43,6 @@ public sealed record MakerShop : IJsonOnDeserialized
     /// does not fit is no paint. Left out: the title is the name.
     /// </summary>
     public string? Titles { get; init; }
-    /// <summary>The shop takes away what is sold out until it has it again, so a page that is missing says nothing of the paint.</summary>
-    public bool HidesSoldOut { get; init; }
     /// <summary>The titles are written in capitals, and the names are not.</summary>
     public bool Capitals { get; init; }
     /// <summary>A pattern for something in the file name of the picture, where only that tells the code: its group <c>code</c>.</summary>

@@ -93,5 +93,5 @@ names:
 harvest:
   # Its shop says where each paint of the list is sold, what it costs and how it looks. Name and range are those of the list,
   # and so is the word that a paint is made no more.
-  shop: {source: mfr-ammo, hidesSoldOut: true}
+  shop: {source: mfr-ammo}
   barcodes: {article: '(?:\d{3}(?=\d{4}$)|(?:AMMO-)?A-?MIG-?|(?:AMMO-)?ATOM-)?(\d+)'}

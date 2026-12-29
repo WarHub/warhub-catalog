@@ -287,7 +287,8 @@ public class ReadingTests
     [InlineData("true", null)]
     public void A_shop_that_hides_what_is_sold_out_says_nothing_with_a_missing_page(string hidesSoldOut, Status? expected) =>
         Assert.Equal(expected, Assert.Single(SmallHarvest.Read("acme", $$"""
-            harvest: {shop: {source: mfr-acme, hidesSoldOut: {{hidesSoldOut}}}, ranges: [{set: Colors}]}
+            hidesSoldOut: {{hidesSoldOut}}
+            harvest: {shop: {source: mfr-acme}, ranges: [{set: Colors}]}
             rows: {mfr-acme: [{name: Black, sku: A1, missStreak: 1}]}
             """).Additions).Status);
 

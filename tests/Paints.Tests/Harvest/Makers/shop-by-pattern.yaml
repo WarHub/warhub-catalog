@@ -7,14 +7,16 @@ harvest:
   - {set: Pearls, shelves: [Pearl], type: Pearlescent, metallic: true}
   - {set: Washes, shelves: [Wash], volumeMl: 15}
   - {set: Lacquers, shelves: [Lacquer], codes: '[LP][0-9]+a?', volumeMl: 30, container: bottle}
-codes: {slug: acme, name: Acme, vendorNames: [], codePattern: '[A-Z][0-9]+[A-Z]?', codeStrip: [ACME.]}
+codes: {slug: acme, name: Acme, vendorNames: [], codePattern: '[A-Z][0-9]+[A-Z]?|EX-[0-9]+', codeStrip: [ACME.], codeRewrite: [{match: 'LAC-([0-9]+[A-Z]?)', replace: 'L\1', reason: the shop writes LAC- for L}]}
 rows:
   mfr-acme:
   - {name: Lacquer GRAU RLM 02 30ML, sku: Acme.L1, url: 'https://shop/L1'}
   - {name: Lacquer P77 DEEP RED, sku: '123456'}
   - {name: Lacquer SKY BLUE, sku: L3a}
-  - {name: Lacquer NIGHT BLUE, sku: Acme.L4a, url: 'https://shop/L4a', missStreak: 1}
+  - {name: Lacquer NIGHT BLUE, sku: Acme.L4a-EN, url: 'https://shop/L4a', missStreak: 1}
   - {name: Pearl WHITE - ending, sku: W1, ean: '4006381333931'}
+  - {name: Lacquer SEA BLUE, sku: LAC-5a}
+  - {name: Pearl GOLD, sku: Ex-03}
   - {name: Lacquer SEALER, sku: X1}
   - {name: Lacquer L2 THINNER 250ml, sku: L2-250}
   - {name: Lacquer L2 THINNER 60ml, sku: L2-60}
@@ -26,8 +28,10 @@ expected:
   - {name: Deep Red, set: Lacquers, productCode: P77, volumeMl: 30, container: bottle, sourceUrl: 'https://shop/123456', source: mfr-acme}
   - {name: Grau RLM 02, set: Lacquers, productCode: L1, volumeMl: 30, container: bottle, sourceUrl: 'https://shop/L1', source: mfr-acme}
   - {name: Night Blue, set: Lacquers, productCode: L4a, volumeMl: 30, container: bottle, status: suspected-discontinued, sourceUrl: 'https://shop/L4a', source: mfr-acme}
+  - {name: Sea Blue, set: Lacquers, productCode: L5a, volumeMl: 30, container: bottle, sourceUrl: 'https://shop/LAC-5a', source: mfr-acme}
   - {name: Sky Blue, set: Lacquers, productCode: L3a, volumeMl: 30, container: bottle, sourceUrl: 'https://shop/L3a', source: mfr-acme}
   - {name: Thinner, set: Lacquers, productCode: L2, volumeMl: 60, container: bottle, sourceUrl: 'https://shop/L2-60', source: mfr-acme}
+  - {name: Gold, set: Pearls, productCode: Ex-03, type: Pearlescent, metallic: true, sourceUrl: 'https://shop/Ex-03', source: mfr-acme}
   - {name: White, set: Pearls, productCode: W1, ean: '4006381333931', type: Pearlescent, metallic: true, status: discontinued, sourceUrl: 'https://shop/W1', source: mfr-acme}
   - {name: Wash, set: Washes, productCode: X2, volumeMl: 15, sourceUrl: 'https://shop/X2', source: mfr-acme}
   candidates:

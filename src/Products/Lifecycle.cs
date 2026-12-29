@@ -25,12 +25,14 @@ internal static class Lifecycle
             return (members.Any(row => row.Source.IsMakersOwn(row.Maker)) ? Status.Discontinued : Status.SuspectedDiscontinued, Witness.Archive);
 
         // Shops sell it, and the maker's own never had it or is not among our sources. If it once had it, they sell what is left.
-        var shops = members.Where(IsOfShop).ToList();
+        // A shop that hides what is sold out says nothing here: it does not have it, or the maker's would have decided above.
+        var shops = members.Where(row => IsOfShop(row) && !row.Source.HidesSoldOut).ToList();
         var wasAtMaker = shops.Exists(SpeaksAsMaker) || members.Any(row => row.Stated.Archived && row.Source.IsMakersOwn(row.Maker));
         if (listed.Count > 0 && !wasAtMaker) return (Status.Current, Witness.Retailer);
 
-        // A person saw it for sale on a site that no source reads, so none can tell when it is gone.
-        if (shops.Count == 0 && !wasAtMaker && members.Any(row => row.Speaker == SourceKind.Curated && row.ReadAt.Count == 0 && row.Stated.Url is not null && row.CopiedOn is null))
+        // It was for sale where none can tell when it is gone: a shop that hides had it, or a person saw it on a site that no other source reads.
+        if (shops.Count == 0 && !wasAtMaker && members.Any(row => row.Source.HidesSoldOut
+            || (row.Speaker == SourceKind.Curated && row.ReadAt.All(site => site.HidesSoldOut) && row.Stated.Url is not null && row.CopiedOn is null)))
             return (Status.Current, Witness.Unverified);
 
         // The maker has it no more, or nobody has. Or no shop was asked about it.

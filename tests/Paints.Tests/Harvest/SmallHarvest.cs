@@ -18,6 +18,7 @@ public sealed record SmallHarvest
     public PaintMakerHarvest Harvest { get; init; } = new();
     public string? BarcodeBlock { get; init; }
     public bool SkuIsListingId { get; init; }
+    public bool HidesSoldOut { get; init; }
     /// <summary>How the maker's codes are written.</summary>
     public Maker? Codes { get; init; }
     /// <summary>By source.</summary>
@@ -70,7 +71,7 @@ public sealed record SmallHarvest
         return new()
         {
             Makers = Of(new PaintMaker { Name = brand, Maker = brand, Harvest = Harvest, BarcodeBlock = BarcodeBlock }),
-            Sources = Rows.Keys.ToDictionary(source => source, _ => Shop with { SkuIsListingId = SkuIsListingId }, StringComparer.Ordinal),
+            Sources = Rows.Keys.ToDictionary(source => source, _ => Shop with { SkuIsListingId = SkuIsListingId, HidesSoldOut = HidesSoldOut }, StringComparer.Ordinal),
             Codes = new(Codes is null ? new Dictionary<string, Maker>(StringComparer.Ordinal) : Of(Codes)),
             Evidence = source => [.. Rows[source].Select(row => Seen(source, row))],
             Brands = [new() { Brand = brand, BrandSlug = brand, Source = "", License = "", Paints = [.. Archive.Select(paint => Paint(brand, paint))] }],

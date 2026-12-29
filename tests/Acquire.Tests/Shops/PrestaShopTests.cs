@@ -31,6 +31,19 @@ public class PrestaShopTests
     }
 
     [Fact]
+    public async Task A_product_is_of_the_maker_that_the_shop_names_and_else_of_its_own()
+    {
+        using var folder = new TestFolder();
+        var source = Yaml.Parse<Source>("{id: shop, kind: manufacturer, strategy: s, baseUrl: 'https://shop.test', makerByVendor: {Acme Colours: acme}, scope: {manufacturer: acme, shelves: [/all]}}", "f");
+        string[] makers = ["null", "\"\"", "\"Acme Colours\"", "\"Nobody We Know\""];
+        var products = makers.Select((maker, at) => $$$"""{"id_product":{{{at}}},"name":"a","url":"/a","manufacturer_name":{{{maker}}}}""");
+        var site = new Site(new Map<string> { ["/all?page=1"] = $$$"""{"products":[{{{string.Join(',', products)}}}],"pagination":{"pages_count":1}}""" });
+        var rows = (await PrestaShop.Read(new(source, site.Client(), folder.Data, default), Stop)).Rows;
+        (string?, string?)[] expected = [("acme", null), ("acme", null), ("acme", "Acme Colours"), (null, "Nobody We Know")];
+        Assert.Equal(expected, rows.Select(row => (row.Manufacturer, row.Hints["vendor"].Text)));
+    }
+
+    [Fact]
     public async Task Every_page_of_every_shelf_is_read_as_data_and_a_product_on_two_of_them_once()
     {
         using var folder = new TestFolder();

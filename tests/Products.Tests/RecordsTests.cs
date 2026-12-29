@@ -386,6 +386,12 @@ public class RecordsTests
     [InlineData("person:elsewhere old:archived", Status.SuspectedDiscontinued, Witness.Unverified, null)] // where they sell what is left
     [InlineData("person maker:gone", Status.SuspectedDiscontinued, Witness.Dropped, null)]
     [InlineData("numbers maker:gone", Status.SuspectedDiscontinued, Witness.Dropped, null)]
+    [InlineData("hides", Status.Current, Witness.Maker, "in_stock")]
+    [InlineData("hides:gone", Status.Current, Witness.Unverified, null)] // a maker's shop that hides what is sold out
+    [InlineData("hides:gone shop", Status.Current, Witness.Retailer, "in_stock")]
+    [InlineData("hides:gone shop:gone", Status.SuspectedDiscontinued, Witness.Dropped, null)]
+    [InlineData("hides:gone old:archived", Status.SuspectedDiscontinued, Witness.Unverified, null)]
+    [InlineData("person:hidden", Status.Current, Witness.Unverified, null)]
     [InlineData("shop:retired", Status.Current, Witness.Retailer, "in_stock")] // only a person's word is that
     [InlineData("person:retired maker", Status.Discontinued, Witness.Override, "in_stock")]
     [InlineData("person:discontinued", Status.Discontinued, Witness.Maker, null)]
@@ -397,10 +403,11 @@ public class RecordsTests
             [
                 .. rows.Split(' ').Select(row => row.Split(':')).Select(row => (Source: row[0], Says: row.Length > 1 ? row[1] : "")).Select(row =>
                     Row($"{row.Source}:1", row.Says == "discontinued" ? "Knight - discontinued" : "Knight (sold out)", "IW-001", Ean(1), hints: row.Says == "retired" ? "{status: discontinued}" : row.Says == "down" ? "{pageGone: true}" : row.Says == "register" ? "{registerOnly: true}" : "{}")
-                        with { Archived = row.Says == "archived", MissStreak = row.Says == "gone" ? 3 : 2, Availability = "in_stock", Url = row.Says == "elsewhere" ? "https://elsewhere.test/a" : null }),
+                        with { Archived = row.Says == "archived", MissStreak = row.Says == "gone" ? 3 : 2, Availability = "in_stock", Url = row.Says is "elsewhere" or "hidden" ? $"https://{row.Says}.test/a" : null }),
             ],
         };
         small.Sources["old"] = small.Sources["archive"] with { Id = "old", Makes = ["iron"] };
+        small.Sources["hides"] = small.Sources["maker"] with { Id = "hides", BaseUrl = "https://hidden.test", HidesSoldOut = true };
         Assert.Equal((status, basis, availability), (small.Product.Status, small.Product.StatusBasis, small.Product.Availability));
     }
 
