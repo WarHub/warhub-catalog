@@ -3,8 +3,8 @@
 # Its shop has the item number, the size, the barcode and a picture of each colour, its catalogue of 2026 a swatch and the
 # number, and its colour charts a swatch of each colour of a line. The number is the one before the size: DAO67 for
 # DAO67-3. Up to about number 100 the shop writes it with the letter O. The size and the barcode are those of the smallest
-# size that the shop has. Four colours that it does not sell have the barcode that the shop Artemiranda states for number and
-# size.
+# size that the shop has. Colours that it does not sell have the barcode that the shop Artemiranda states for number and size,
+# and three colours are known from that shop alone.
 #
 # The colour of an Americana Acrylic is the one printed on the chart by colour; where its swatch shows another, the one of the
 # chart by product counts. The other lines have the flat swatch of their chart or of the catalogue. Metallics, pearls and
@@ -44,7 +44,10 @@ decoart:
     - title: 'Americana Decor Satin Enamels, archived page'
       url: https://web.archive.org/web/20160705194405/http://decoart.com:80/americana-decor/satin-enamels/paint
       read: '2026-12-29'
-    - title: 'Barcodes of four colours, shop Artemiranda'
+    - title: 'Americana Acrylics and Writers, archived page'
+      url: https://web.archive.org/web/20141127010803/http://decoart.com:80/americana/acrylics
+      read: '2026-12-29'
+    - title: 'The DecoArt shelf of the shop Artemiranda'
       url: https://www.artemiranda.com/gb/decoart_206
       read: '2026-12-29'
   ranges:
@@ -438,6 +441,64 @@ decoart:
         DAO4: {name: Sand}
         DA192: {name: Pink Chiffon}
         DA358: {name: Light Sage, barcode: '766218109828'}
+    # On the maker's page of November 2014, which names the number in the picture of each swatch, and nowhere after.
+    - set: Americana Acrylics
+      url: https://web.archive.org/web/20141127010803/http://decoart.com:80/americana/acrylics
+      status: discontinued
+      volumeMl: 59
+      container: bottle
+      paints:
+        DAO8: {name: Yellow Ochre, barcode: '016455108307'}
+        DAO59: {name: Toffee}
+        DAO62: {name: Terra Cotta}
+        DAO88: {name: Charcoal Grey, barcode: '016455188309'}
+        DA140: {name: Red Violet, barcode: '016455240304'}
+        DA143: {name: True Ochre}
+        DA171: {name: Driftwood, barcode: '016455271308'}
+        DA175: {name: Plum, barcode: '016455275306'}
+        DA178: {name: Blue Mist}
+        DA186: {name: French Mauve}
+        DA193: {name: Blue Chiffon, barcode: '016455293300'}
+        DA286: {name: Terra Coral}
+        DA293: {name: Persimmon, barcode: '766218051523'}
+        DA303: {name: Pebble}
+    # Outlines out of a bottle with a tip, on the same page.
+    - set: Americana Writers
+      url: https://web.archive.org/web/20141127010803/http://decoart.com:80/americana/acrylics
+      status: discontinued
+      container: bottle
+      paints:
+        DAW01: {name: White}
+        DAW19: {name: Christmas Red}
+        DAW34: {name: Lavender}
+        DAW67: {name: Black}
+        DAW230: {name: Christmas Green}
+        DAW234: {name: Calypso Blue}
+    # At Artemiranda, a Spanish shop, with number and barcode, and on no page of the maker.
+    - set: Americana Acrylics
+      url: https://www.artemiranda.com/gb/decoart_206
+      statedBy: shop
+      status: suspected-discontinued
+      volumeMl: 59
+      container: bottle
+      paints:
+        DA335: {name: Frosted Plum, barcode: '766218090829'}
+    - set: Dazzling Metallics
+      url: https://www.artemiranda.com/gb/decoart_206
+      statedBy: shop
+      status: suspected-discontinued
+      volumeMl: 59
+      container: bottle
+      paints:
+        DA307: {name: Mink Pearl, barcode: '766218060365'}
+    - set: Americana Gloss Enamels
+      url: https://www.artemiranda.com/gb/decoart_206
+      statedBy: shop
+      status: suspected-discontinued
+      volumeMl: 59
+      container: bottle
+      paints:
+        DAG16: {name: Burnt Orange, barcode: '766218041104'}
     - set: Dazzling Metallics
       url: https://www.decoart.com/
       volumeMl: 59
