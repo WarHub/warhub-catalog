@@ -496,6 +496,24 @@ ak-interactive:
         AK8260: {name: Green Mossy Texture}
         AK8261: {name: Yellow Lichen}
         AK8262: {name: Red Brown Lichen}
+    # "Special color only for this set - not sold separately", says Warlord's page of the set AK17524.
+    - set: Quick Gen
+      url: https://store.warlordgames.com/products/winter-blue-soldiers
+      statedBy: shop
+      soldSeparately: false
+      paints:
+        AK17082: {name: Wolf Blue Grey}
+    # Two paints that the shop has no more and AK's own pages of sets still name: AK11253 in AK8252 to AK8255, AK11388 in AK11690
+    # and AK11691.
+    # No page states the range of AK11388. Its number follows the last one of AFV, and its two sets are of figures.
+    - set: Primer (3rd Gen)
+      url: https://ak-interactive.com/product/all-in-one-set-box-1-charvins-facade/
+      paints:
+        AK11253: {name: Grey Primer}
+    - set: Standard (3rd Gen)
+      url: https://ak-interactive.com/product/wwii-luftwaffe-pilot-uniform-colors/
+      paints:
+        AK11388: {name: Harness & Uniform Belts}
   absent:
     - AFV
     - Air

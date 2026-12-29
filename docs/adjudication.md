@@ -279,7 +279,9 @@ list has now, or none where nobody shows it.
 ### A paint is missing
 
 `data/paints/harvest/<brand>.yaml`, if there is one, lists under `candidates` what was seen and not taken, with the reason. A
-paint that somebody has researched and no source lists goes under `additions`.
+paint that no source of ours lists goes into `data/paints/lists/<brand>.yaml`, under a range with the page that states it as
+`url`. `statedBy` says who does, where it is not the maker, and `soldSeparately: false` that it comes in a box only. Where the
+maker has since given the number to a new paint, write `numbersReused: true`.
 
 ## Paints of Games Workshop
 

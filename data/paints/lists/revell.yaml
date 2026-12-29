@@ -1,0 +1,63 @@
+# Hand-authored: the paints that Revell sells in one box each, by the names on the box and in the list on its page. The pages
+# of the acrylics say that they are in no other product. src/Core/Records/MakerList.cs says what each key means.
+revell:
+  source: revell-boxes
+  lists:
+    - title: Model Color - Luftwaffe WWII (8x 17ml)
+      url: https://revell.com/products/362009090-model-color-german-aircraft-wwii-8x-18ml
+      read: '2026-12-27'
+    - title: Model Color - RAF WWII (8x 17ml)
+      url: https://revell.com/products/362019090-model-color-raf-wwii-8x-18ml
+      read: '2026-12-27'
+    - title: Model Color - Modern Airliner (8x 17ml)
+      url: https://revell.com/products/362039090-model-color-modern-airliner-8x-18ml
+      read: '2026-12-27'
+    - title: Revell "Weathering Set" (6 Coloured Pigments)
+      url: https://revell.com/products/390669090-weathering-set-6-pigments
+      read: '2026-12-27'
+  ranges:
+    - set: Model Color
+      url: https://revell.com/products/362009090-model-color-german-aircraft-wwii-8x-18ml
+      soldSeparately: false
+      paints:
+        - {name: RLM 65}
+        - {name: RLM 70}
+        - {name: RLM 71}
+        - {name: RLM 74}
+        - {name: RLM 75}
+        - {name: RLM 76}
+        - {name: RLM 81}
+        - {name: RLM 82}
+    - set: Model Color
+      url: https://revell.com/products/362019090-model-color-raf-wwii-8x-18ml
+      soldSeparately: false
+      paints:
+        - {name: FS 30118}
+        - {name: FS 34079}
+        - {name: FS 34504}
+        - {name: FS 30266}
+        - {name: FS 35450}
+        - {name: FS 36152}
+        - {name: FS 36270}
+        - {name: FS 34226}
+    - set: Model Color
+      url: https://revell.com/products/362039090-model-color-modern-airliner-8x-18ml
+      soldSeparately: false
+      paints:
+        - {name: Lufthansa Old Blue}
+        - {name: Lufthansa Yellow}
+        - {name: Lufthansa Blue New Livery}
+        - {name: British Airways Blue}
+        - {name: White}
+        - {name: Aluminium}
+        - {name: Condor Grey}
+    - set: Weathering Set
+      url: https://revell.com/products/390669090-weathering-set-6-pigments
+      soldSeparately: false
+      paints:
+        - {name: Mud Green}
+        - {name: Dark Brown}
+        - {name: Rust Red}
+        - {name: Sand Yellow}
+        - {name: Deep Black}
+        - {name: Snow White}

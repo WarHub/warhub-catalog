@@ -151,12 +151,12 @@ internal sealed class BrandReading
     }
 
     /// <summary>The page's paint in a range that we know by its name.</summary>
-    public Addition Placed(Addition page, string set) => page.In(Rules.Ranges.FirstOrDefault(range => range.Set == set && Fits(range, page.ProductCode))) with { Set = set };
+    public Addition Placed(Addition page, string set) => page.In(Rules.Ranges.FirstOrDefault(range => range.Set == set && range.Titles is null && Fits(range, page.ProductCode))) with { Set = set };
 
     /// <summary>The page's paint when its code alone gives its name and set: the maker's list prints them, or people wrote them down.</summary>
     public Addition? ByCode(Addition page)
     {
-        if (FromList(page.ProductCode) is { } listed) return page.Or(listed) with { Name = listed.Name, Set = listed.Set, ProductCode = listed.ProductCode };
+        if (FromList(page) is { } listed) return page.Or(listed) with { Name = listed.Name, Set = listed.Set, ProductCode = listed.ProductCode };
         return Rules.Paints.GetValueOrDefault(page.ProductCode ?? "") is { Name: not null, Set: { } set } ? Placed(page, set) : null;
     }
 
@@ -165,7 +165,7 @@ internal sealed class BrandReading
     /// maker's list: then this run must name it again.
     /// </summary>
     public Paint? HeldAs(Addition paint) =>
-        !Rules.IsOnlySource && !Rules.OnlySourceOf.Contains(paint.Set, StringComparer.Ordinal) && FromList(paint.ProductCode) is null
+        !Rules.IsOnlySource && !Rules.OnlySourceOf.Contains(paint.Set, StringComparer.Ordinal) && FromList(paint) is null
         && InArchive(paint) is { } held && Earlier(paint.ProductCode, held.Details.Set, paint.Name) is null ? held : null;
 
     /// <summary>Puts a paint where it belongs: with the paint of the archive that it is, or with the new ones.</summary>
@@ -286,8 +286,12 @@ internal sealed class BrandReading
     {
         // A page has the name that the maker gives, and the archive the one that people decided on.
         var decided = decisions.NameOf(new(paint.Name, paint.Set, paint.ProductCode));
-        return Find(paint with { Name = decided.Name, Set = decided.Set, ProductCode = decided.Code });
+        return Find(paint with { Name = decided.Name, Set = decided.Set, ProductCode = decided.Code }) is { } held && !LeftItsNumber(held, decided.Name) ? held : null;
     }
+
+    /// <summary>Whether a paint of the archive had the number before the maker gave it to the one of this name.</summary>
+    private bool LeftItsNumber(Paint held, string name) =>
+        Listed.Any(listed => listed.IsNumberReused && listed.ProductCode == held.ProductCode && listed.Name == held.Name) && NameKey.Identity(held.Name) != NameKey.Identity(name);
 
     /// <summary>
     /// Under the name that the archive has for its code and set. The files do not remember a name that was corrected in the
@@ -296,17 +300,18 @@ internal sealed class BrandReading
     public Addition AsPublished(Addition paint)
     {
         var decided = decisions.NameOf(new(paint.Name, paint.Set, paint.ProductCode));
-        return Archive.WithCode(decided.Code).Where(held => held.Details.Set == decided.Set).Take(2).ToList() is [var only] && only.Name != decided.Name ? paint with { Name = only.Name } : paint;
+        return Archive.WithCode(decided.Code).Where(held => held.Details.Set == decided.Set).Take(2).ToList() is [var only] && only.Name != decided.Name && !LeftItsNumber(only, decided.Name) ? paint with { Name = only.Name } : paint;
     }
 
     /// <summary>What the last harvest has of this code in this set, and of this name where it has several.</summary>
     private Addition? Earlier(string? code, string set, string name)
     {
-        var same = earlier[code].Where(paint => paint.Set == set).ToList();
+        var same = earlier[code].Where(paint => paint.Set == set && PrintedPaints.MayBe(name, paint)).ToList();
         return code is not null && same is [var only] ? only : same.Find(paint => NameKey.Identity(paint.Name) == NameKey.Identity(name));
     }
 
-    private Addition? FromList(string? code) => code is null ? null : Listed.FirstOrDefault(paint => (paint.ItemNumber ?? paint.ProductCode) == code);
+    private Addition? FromList(Addition page) => page.ProductCode is not { } code ? null
+        : Listed.FirstOrDefault(paint => (paint.ItemNumber ?? paint.ProductCode) == code && PrintedPaints.MayBe(page.Name, paint));
 
     /// <summary>Without the picture or barcode of another paint.</summary>
     private Addition WithoutFaults(Addition page) => Rules.Paints.TryGetValue(page.ProductCode!, out var known)

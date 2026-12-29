@@ -19,6 +19,8 @@ internal sealed class Small
     public string[] Upstream { get; init; } = [];
     public string Enrich { get; init; } = "{}";
     public string Additions { get; init; } = "[]";
+    /// <summary>Further additions, each <c>Name|Set</c> or <c>Name|Set|Code</c>.</summary>
+    public string[] Added { get; init; } = [];
     public string Swatches { get; init; } = "{}";
     public string Standards { get; init; } = "{}";
     /// <summary>The whole of <c>overrides.yaml</c>.</summary>
@@ -53,7 +55,7 @@ internal sealed class Small
         Arcturus = new Dictionary<string, string>(StringComparer.Ordinal) { ["Acme"] = $"# Acme\n\n|Name|Code|Set|R|G|B|Hex|\n|---|---|---|---|---|---|---|\n{string.Join('\n', Upstream.Select(Row))}\n" },
         Rosters = new[] { ("new", New), ("old", Old) }.Where(roster => roster.Item2 is not null)
             .ToDictionary(roster => roster.Item1, roster => new RosterFile { Brand = roster.Item1, BrandSlug = roster.Item1, Releases = roster.Item2! }, StringComparer.Ordinal),
-        Harvests = Yaml.Parse<Dictionary<string, HarvestFile>>($"acme:\n  enrich: {Indented(Enrich)}\n  additions: {Indented(Additions)}", "harvest"),
+        Harvests = Yaml.Parse<Dictionary<string, HarvestFile>>($"acme:\n  enrich: {Indented(Enrich)}\n  additions: {Indented(Additions)}", "harvest").ToDictionary(brand => brand.Key, brand => brand.Value with { Additions = [.. brand.Value.Additions, .. Added.Select(ToAddition)] }, StringComparer.Ordinal),
         Swatches = Yaml.Parse<Dictionary<string, SwatchFile>>($"acme:\n  colours: {Indented(Swatches)}", "swatches"),
         Standards = Yaml.Parse<Dictionary<string, ColourStandard>>(Standards, "standards.yaml"),
         Overrides = Yaml.Parse<PaintOverrides>(Overrides, "overrides.yaml"),
@@ -105,6 +107,8 @@ internal sealed class Small
         ReleaseKey = key, Lineage = key.Split('/')[0], Name = name, NameSource = NameSource.Storefront, Set = set, VolumeMl = 12, Status = Status.Current, StatusBasis = StatusBasis.GwStorefront,
         ProductCode = code, Ean = ean, Skus = [new() { Code = code, Ean = ean, Listed = true }],
     };
+
+    private static Addition ToAddition(string paint) => paint.Split('|') is [var name, var set, .. var code] ? new() { Name = name, Set = set, ProductCode = code.SingleOrDefault(), Source = "s", SourceUrl = "https://a" } : throw new ArgumentException(paint);
 
     private static string Row(string row) => row.Split('|') is [var name, var code, var set, var hex] ? $"|{name}|{code}|{set}|1|2|3|![{hex}](https://a/b.png) `{hex}`|" : row;
 

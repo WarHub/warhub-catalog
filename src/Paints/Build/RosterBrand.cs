@@ -10,7 +10,6 @@ internal static class RosterBrand
 {
     public static IReadOnlyList<Draft> Drafts(Brand brand, RosterFile roster)
     {
-        foreach (var addition in brand.Additions) brand.Note($"overrides.yaml adds '{addition.Name}|{addition.Set}', but only the roster adds paints to this brand");
         var fresh = roster.Releases.Select(release => new Draft(ToPaint(brand, release)) { IsSeen = true }).ToList();
         var pairs = Adoption.Pair(brand, fresh);
         var drafts = fresh.Zip(roster.Releases, (draft, release) => pairs.Of.TryGetValue(draft, out var published)

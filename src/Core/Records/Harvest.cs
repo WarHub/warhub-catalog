@@ -76,6 +76,9 @@ public sealed record Addition
     /// <summary>The maker's printed list says all of it, so the file leaves it out.</summary>
     [JsonIgnore]
     public bool IsAsListed { get; init; }
+    /// <summary>From the list too: <see cref="PrintedRange.NumbersReused"/>.</summary>
+    [JsonIgnore]
+    public bool IsNumberReused { get; init; }
 }
 
 /// <summary>A row that became no paint, and why, for a person to look at.</summary>

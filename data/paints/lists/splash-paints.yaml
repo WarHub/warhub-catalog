@@ -1,0 +1,212 @@
+# Hand-authored: the paints of Splash Paints that its shop (mfr-splash-paints) does not sell by themselves: those that it sells
+# only in a box, and those that it has taken away, by their own pages as the Internet Archive has them. `page` is the last part
+# of the address there. src/Core/Records/MakerList.cs says what each key means.
+#
+# The shop gives the number of a withdrawn paint to a new one: SP-009 was Azure Blue, then Ford Competition Blue, and is Titian
+# Red today.
+#
+# Left out: pages that state nothing but a title, and paints that may be one the shop still sells under another name or
+# number: Chevrolet Daytona Sunrise (SP-303), Chevrolet Nightfall Gray (SP-240), Mercedes-Benz EVA Purple (SP-131), Pearl
+# Yellow (SP-215), Rainbow PS (PRS-08, Hologram today), Clover Chameleon (SPU-007), the 1K Pink Primer Surfacer, the
+# Kandy Tints and the ten metal colours BR-014 to BR-024 whose names are in the range Metalizer.
+splash-paints:
+  source: splash-paints-pages
+  lists:
+    - title: The pages of the shop that are gone, as the Internet Archive has them
+      url: https://web.archive.org/web/2026/https://www.splash-paints.com/product-page/
+      read: '2026-12-27'
+    - title: The pages of three boxes, SP-142 Harlequin, the GTD AMG Package and UGN2026
+      url: https://www.splash-paints.com/product-page/harlequin
+      read: '2026-12-27'
+  ranges:
+    - set: Automotive
+      volumeMl: 30
+      soldSeparately: false
+      paints:
+        - {name: Tornado Red}
+        - {name: Ginster Yellow}
+        - {name: Pistachio Green}
+        - {name: Chagall Blue}
+    - set: Automotive
+      soldSeparately: false
+      paints:
+        - {name: GTD AMG Purple}
+        - {name: GTD AMG Magenta}
+        - {name: GTD AMG Orange}
+    - set: Mecha
+      status: discontinued
+      soldSeparately: false
+      paints:
+        - {name: Apricot}
+    - set: Automotive
+      status: discontinued
+      volumeMl: 30
+      numbersReused: true
+      paints:
+        - {name: Azure Blue, number: SP-009, page: azure-blue}
+        - {name: Ford Competition Blue, number: SP-009, page: ford-competition-blue}
+        - {name: Ford Competition Red, number: SP-010, page: ford-competition-red}
+        - {name: Ford Liquid Red, number: SP-012, page: ford-liquid-red}
+        - {name: Lotus Camel Yellow, number: SP-020, page: camel-yellow}
+        - {name: Lamborghini Grigio Titans, number: SP-027, page: grigio-titans}
+        - {name: Giallo Orion, number: SP-031, page: giallo-orion-1}
+        - {name: Chevrolet Atomic Orange, number: SP-079, page: chevrolet-atomic-orange}
+        - {name: Lamborghini Verde Themis, number: SP-088, page: lamborghini-verde-themis}
+        - {name: Lamborghini Grigio Reventon, number: SP-109, page: lamborghini-grigio-reventon}
+        - {name: Lamborghini Grigio Barra, number: SP-110, page: lamborghini-grigio-barra}
+        - {name: Lamborghini Bianco Isis, number: SP-111, page: lamborghini-bianco-isis}
+        - {name: Lamborghini Blu Hera, number: SP-112, page: lamborghini-blu-hera}
+        - {name: Ford Velocity Blue, number: SP-123, page: ford-velocity-blue}
+        - {name: Ford Need For Green, number: SP-124, page: ford-need-for-green}
+        - {name: Ford Ingot Silver, number: SP-125, page: ford-ingot-silver}
+        - {name: Ford Orange Fury, number: SP-127, page: ford-orange-fury}
+        - {name: BMW Inka Orange, number: SP-133, page: bmw-inka-orange}
+        - {name: Mclaren Gulf Blue Pearl, number: SP-1362, page: mclaren-gulf-blue-pearl}
+        - {name: Mclaren Mauvine Blue, number: SP-139, page: mclaren-mauvine-blue}
+        - {name: Honda Nord Grey, number: SP-146, page: honda-nord-grey}
+        - {name: Lexus Liquid Platinum, number: SP-147, page: lexus-liquid-platinum}
+        - {name: Lexus Structural Blue, number: SP-152, page: lexus-structural-blue}
+        - {name: Lexus Nightfall, number: SP-153, page: lexus-nightfall}
+        - {name: Mercedes Benz Alien Green, number: SP-158, page: mercedes-benz-alien-green}
+        - {name: BMW Protonic Blue, number: SP-184, page: bmw-protonic-blue}
+        - {name: Ford Tropical Turquoise, number: SP-192, page: ford-tropical-turquoise}
+        - {name: Lexus Super Red V, number: SP-206, page: lexus-super-red-v}
+        - {name: Jaguar Salsa Red, number: SP-207, page: jaguar-salsa-red}
+        - {name: Lexus Pearl Yellow, number: SP-215, page: lexus-pearl-yellow}
+        - {name: Chevrolet Blue Velvet Metallic, number: SP-238, page: chevrolet-blue-velvet-metallic}
+        - {name: Chevrolet Synergy Green Metallic, number: SP-239, page: chevrolet-synergy-green-metallic}
+        - {name: Mercedes-Benz Designo Diamond White, number: SP-242, page: mercedes-benz-designo-diamond-white}
+        - {name: BMW Alpine White Metallic, number: SP-246, page: bmw-alpine-white-metallic}
+        - {name: Lamborghini Bianco Canopus, number: SP-253, page: lamborghini-bianco-canopus}
+        - {name: Lamborghini Giallo Inti, number: SP-258, page: lamborghini-giallo-inti}
+        - {name: Mercedes Benz Designo Cardinal Red, number: SP-265, page: mercedes-benz-designo-cardinal-red}
+        - {name: Kawasaki Trickstar Pearl White, number: SP-266, page: kawasaki-trickstar-pearl-white}
+        - {name: BMW Daytona Violet, number: SP-269, page: bmw-daytona-violet}
+        - {name: Audi Kemora Grey Pearl, number: SP-270, page: audi-kemora-grey-pearl}
+        - {name: Ford Spinel Green, number: SP-274, page: ford-spinel-green}
+        - {name: Ferrari Verde Belnhein, number: SP-283, page: ferrari-verde-belnhein}
+        - {name: Chevrolet Light Briar Brown, number: SP-291, page: chevrolet-light-briar-brown}
+        - {name: Chevrolet Dark Briar Brown, number: SP-292, page: chevrolet-dark-briar-brown}
+        - {name: Ford Spirit Blue Pearl, number: SP-314, page: ford-spirit-blue-pearl}
+        - {name: Brabham Navy, number: SP-316, page: brabham-navy}
+        - {name: Absolute Zero, number: SP-324, page: absolute-zero}
+        - {name: Hockenheim Silber, number: SP-338, page: hockenheim-silber}
+        - {name: Sao Paulo Yellow, number: SP-017, page: sao-paulo-yellow}
+        - {name: Pure Metal Silver, number: SP-034, page: pure-metal-silver}
+        - {name: Nero Nemesis, number: SP-035, page: nero-nemesis}
+        - {name: Ferrari Avorio, number: SP-042, page: pre-order-avorio}
+        - {name: Yamaha Deep Blue Metallic, number: SP-066, page: pre-order-deep-blue-metallic}
+        - {name: Yamaha Anniversary Yellow, number: SP-067, page: pre-order-anniversary-yellow}
+        - {name: Yamaha Blue White Cocktail, number: SP-068, page: pre-order-blue-white-cocktail}
+        - {name: Yamaha Vivid Red Cocktail, number: SP-069, page: pre-order-vivid-red-cocktail}
+        - {name: Yamaha Silver, number: SP-070, page: pre-order-yamaha-silver}
+        - {name: Ducati Rosso, number: SP-081, page: pre-order-ducati-rosso-1}
+        - {name: Ducati Artic White Silk, number: SP-082, page: pre-order-artic-white-silk}
+        - {name: Porsche Leaf Green, number: SP-091, page: porsche-leaf-green}
+        - {name: Porsche Olive Green, number: SP-092, page: porsche-olive-green}
+        - {name: Porsche Auratium Green, number: SP-104, page: porsche-auratium-green}
+        - {name: Sonic Grey Pearl, number: SP-110, page: sonic-grey-pearl, metallic: true}
+        - {name: Porsche Royal Purple, number: SP-116, page: porsche-royal-purple}
+        - {name: Porsche Signal Green, number: SP-119, page: porsche-signal-green}
+        - {name: Nissan Pearl White, number: SP-154, page: nissan-pearl-white}
+        - {name: Mercedes Benz Tomato Red, number: SP-157, page: mercedes-benz-tomato-red}
+        - {name: Mercedes-Benz Galactic Beam, number: SP-159, page: mercedes-benz-galactic-beam}
+        - {name: Subaru Satin White Pearl, number: SP-200, page: subaru-satin-white-pearl}
+        - {name: Subaru Hyper Blue, number: SP-202, page: subaru-hyper-blue}
+        - {name: Yamaha Rossi Blue Metallic, number: SP-268, page: yamaha-rossi-blue-metallic}
+        - {name: Mercedes-Benz Iridium Silver, number: SP-273, page: mercedes-benz-iridium-silver}
+        - {name: Porsche Golden Yellow, number: SP-275, page: porsche-golden-yellow}
+        - {name: Porsche Newman Red, number: SP-288, page: porsche-newman-red}
+        - {name: Rosso F1 2007, number: SP-313, page: rosso-formula-1-2007}
+        - {name: Porsche Aquamarine Blue Metallic, number: SP-321, page: porsche-aquamarine-blue-metallic}
+        - {name: Porsche Lago Green Metallic, number: SP-322, page: porsche-lago-green-metallic}
+        - {name: Tungsten Silver, number: SP-332, page: tungsten-silver}
+    - set: Barbatos Rex
+      status: discontinued
+      paints:
+        - {name: Barbatos Electric Lime, number: BR-004, page: electric-lime}
+        - {name: Barbatos Icy Azure Blue, number: BR-005, page: icy-azure-blue}
+        - {name: Barbatos GS Green, number: BR-008, page: gs-green}
+        - {name: Barbatos Bronze, number: BR-011, page: bronze}
+        - {name: Barbatos Dualistic Gold, number: BR-012, page: dualistic-gold}
+        - {name: Blonde Brass, number: BR-019, page: blonde-brass}
+        - {name: Barbatos Burnt Bronze, number: BR-027, page: burnt-bronze}
+        - {name: Barbatos Blue Velvet, number: BR-030, page: blue-velvet}
+        - {name: Barbatos Electric Lava, number: BR-031, page: electric-lava}
+        - {name: Barbatos Fireball Red, number: BR-032, page: fireball-red}
+        - {name: Brunswick Green, number: BR-035, page: brunswick-green}
+        - {name: Cerulean Teal, number: BR-036, page: cerulean-teal}
+        - {name: Lemon Chiffon, number: BR-041, page: lemon-chiffon}
+        - {name: Lavender Chalk, number: BR-043, page: lavender-chalk}
+        - {name: Barbatos Nocturne Red, number: BR-001, page: nocturne-red}
+        - {name: Barbatos Nocturne Purple, number: BR-002, page: nocturne-purple}
+        - {name: Barbatos Misty Mauve, number: BR-003, page: misty-mauve}
+        - {name: Barbatos Orange Copper, number: BR-006, page: orange-copper}
+        - {name: Barbatos Shadow Green, number: BR-007, page: shadow-green}
+        - {name: Barbatos Nocturne Blue, number: BR-009, page: nocturne-blue}
+        - {name: Barbatos Turquoise Mist, number: BR-010, page: turquoise-mist}
+        - {name: Polished Silver, number: BR-013, page: polished-silver}
+        - {name: Barbatos Sunburst Orange, number: BR-025, page: sunburst-orange}
+        - {name: Barbatos Safron Steel, number: BR-026, page: safron-steel}
+        - {name: Barbatos Snow Steel, number: BR-028, page: snow-steel}
+        - {name: Purple Haze, number: BR-029, page: purple-haze}
+        - {name: Barbatos Solar Saffron, number: BR-033, page: solar-saffron}
+        - {name: Mystic Mint, number: BR-034, page: mystic-mint}
+        - {name: Pale Blue Dot, number: BR-037, page: pale-blue-dot}
+        - {name: Patronas Green, number: BR-038, page: patronas-green}
+        - {name: Pale Coral Pink, number: BR-039, page: pale-coral-pink}
+        - {name: Peach Puff, number: BR-040, page: peach-puff}
+        - {name: Pale Goldenrod, number: BR-042, page: pale-godenrod}
+        - {name: Pale Granny Apple, number: BR-044, page: pale-granny-apple}
+    - set: Clearcoat
+      status: discontinued
+      volumeMl: 30
+      paints:
+        - {name: 1K Gloss Clear, number: SP-UC4, page: 1k-gloss-clear}
+    - set: Colorshift
+      status: discontinued
+      volumeMl: 30
+      paints:
+        - {name: Flash Red PS, number: PRS-01, page: flash-red-ps}
+        - {name: Gold Glitter PS, number: PRS-02, page: gold-glitter-ps}
+        - {name: Blue Glitter PS, number: PRS-03, page: blue-glitter-ps}
+        - {name: Bronze Shatter PS, number: PRS-06, page: bronze-shatter-ps}
+        - {name: Diamond Shatter PS, number: PRS-09, page: diamond-shatter-ps}
+        - {name: Orange Crush PS, number: PRS-04, page: orange-crush-ps}
+        - {name: Violet Shimmer PS, number: PRS-05, page: violet-shimmer-ps}
+        - {name: Silk PS, number: PRS-07, page: silk-ps}
+        - {name: Sparkle Silk PS, number: PRS-10, page: sparkle-silk-ps}
+    - set: Mecha
+      status: discontinued
+      paints:
+        - {name: Maroon ES, number: ES-003, page: maroon-es}
+        - {name: Light Yellow ES, number: ES-006, page: light-yellow-es}
+        - {name: Bright Red ES, number: ES-011, page: bright-red-es}
+        - {name: Dark Red, number: ES-012, page: dark-red}
+        - {name: Magenta ES, number: ES-013, page: magenta-es}
+        - {name: Forest Green ES, number: ES-015, page: forest-green-es}
+        - {name: Bright Green ES, number: ES-016, page: bright-green-es}
+        - {name: Dark Blue ES, number: ES-020, page: dark-blue-es}
+        - {name: Blue ES, number: ES-021, page: blue-es}
+        - {name: Yellow Orange ES, number: ES-001, page: yellow-orange-es}
+        - {name: Yellow Green ES, number: ES-002, page: yellow-green}
+        - {name: Violet ES, number: ES-004, page: violet-es}
+        - {name: Red ES, number: ES-005, page: red-es}
+        - {name: Yellow ES, number: ES-007, page: yellow-es}
+        - {name: Orange ES, number: ES-008, page: orange-es}
+        - {name: Navy ES, number: ES-009, page: navy-es}
+        - {name: Oxide Yellow ES, number: ES-010, page: oxide-yellow-es}
+        - {name: Violet Red ES, number: ES-014, page: violet-red-es}
+        - {name: Oxide Red ES, number: ES-017, page: oxide-red-es}
+        - {name: Sky Blue ES, number: ES-022, page: sky-blue-es}
+        - {name: Pink ES, number: ES-023, page: pink-es}
+        - {name: Off White ES, number: ES-024, page: off-white-es}
+    - set: Metalizer
+      status: discontinued
+      paints:
+        - {name: Hyper Silver Metalizer, page: hyper-silver-metalizer}
+    - set: Primer
+      status: discontinued
+      volumeMl: 60
+      paints:
+        - {name: 1K Oxide Red Primer, number: SPP-009, page: 1k-oxide-red-primer}

@@ -82,7 +82,6 @@ public class ListedBrandTests
 
     [Theory]
     [InlineData("{acmee: {Red|Base: {volumeMl: 1}}}")]
-    [InlineData("{additions: {acmee: []}}")]
     [InlineData("{aliases: {acmee: {}}}")]
     [InlineData("{retract: {acmee: []}}")]
     [InlineData("{formerIds: {acmee: {}}}")]
@@ -273,16 +272,17 @@ public class ListedBrandTests
     }
 
     [Fact]
-    public void Makers_and_people_add_paints_that_are_not_there_yet()
+    public void The_harvest_adds_paints_that_are_not_there_yet()
     {
         var small = new Small
         {
             Upstream = ["Red|A1|Base|#FF0000"],
             Additions = """
                 [{name: Red, set: Base, productCode: a1, source: mfr-acme, sourceUrl: https://a, priceEur: 1},
-                {name: Gold, set: Metals, productCode: A2, source: mfr-acme, sourceUrl: https://a, itemNumber: I-1, additionalItemNumbers: [I-2], volumeMl: 12, soldSeparately: false, status: discontinued}]
+                {name: Gold, set: Metals, productCode: A2, source: mfr-acme, sourceUrl: https://a, itemNumber: I-1, additionalItemNumbers: [I-2], volumeMl: 12, soldSeparately: false, status: discontinued},
+                {name: Navy, set: Base, source: acme-list, sourceUrl: https://a, ean: '9900000000011', status: upcoming, soldSeparately: false, volumeMl: 8, container: jar}]
                 """,
-            Overrides = "{additions: {acme: [{name: Gold, set: Metals, productCode: A2, volumeMl: 99}, {name: Navy, set: Base, ean: '9900000000011', status: upcoming, soldSeparately: false, volumeMl: 8, packaging: jar}]}, acme: {Navy|Base: {hex: '#000080'}}}",
+            Overrides = "{acme: {Navy|Base: {hex: '#000080'}}}",
         };
         Assert.Equal(["acme/red", "acme/navy", "acme/gold"], small.Ids.OrderByDescending(id => id == "acme/red").ThenByDescending(id => id, StringComparer.Ordinal).ToList());
         Assert.Equal(1, small["acme/red"].PriceEur);
@@ -615,7 +615,7 @@ public class ListedBrandTests
         var small = new Small
         {
             Upstream = ["Red|A1|Base|#FF0000"], Published = [Was("acme/blue", "Blue", code: "A2"), Was("acme/green", "Green", code: "A3", hex: "#00FF00")],
-            Overrides = "{additions: {acme: [{name: Pink, set: Base}]}}",
+            Added = ["Pink|Base"],
             Additions = "[{name: Blue, set: Base, productCode: A2, source: mfr-acme, sourceUrl: https://a}, {name: Green, set: Base, productCode: A3, source: mfr-acme, sourceUrl: https://a}]",
             Swatches = $"{{Red|Base|A1: {{hex: '#EE0000', method: pdf-chart, {Rest}}}, Blue|Base|A2: {{hex: '#0000EE', method: svg-fill, {Rest}}}, Pink|Base: {{hex: '#EE00EE', method: pdf-chart, {Rest}}}}}",
         };
@@ -656,19 +656,17 @@ public class ListedBrandTests
     }
 
     [Theory]
-    [InlineData("#FF0000", "Red|A1|Base|#FF0000", "Red 60 ml|A2|Base|")]
-    [InlineData("#FF0000", "Red 17 ml|A1|Base|#FF0000", "Red (60ml)|A2|Base|")]
-    [InlineData("#FF0000", "Red|A1|Base|#FF0000", "Red 200 ml|A3|Base|#FF0000", "Red 60 ml|A2|Base|")]
-    [InlineData("#EE0000", "Red|A1|Base|#FF0000", "Red 60 ml|A2|Base|#EE0000")] // it has its own
-    [InlineData("", "Red|A1|Base|#FF0000", "Red 200 ml|A3|Base|#EE0000", "Red 60 ml|A2|Base|")] // which of the two?
-    [InlineData("", "Red|A1|Base Two|#FF0000", "Red 60 ml|A2|Base|")]
-    [InlineData("", "Dark Red|A1|Base|#FF0000", "Red 60 ml|A2|Base|")]
-    [InlineData("", "Red (60 ml)|A1|Base|#FF0000", "Red 60 ml|A2|Base|")] // no other size
-    public void A_bottle_of_another_size_has_the_same_colour(string hex, params string[] rows)
+    [InlineData("#FF0000", "Red 60 ml", "Red|A1|Base|#FF0000")]
+    [InlineData("#FF0000", "Red (60ml)", "Red 17 ml|A1|Base|#FF0000")]
+    [InlineData("#FF0000", "Red 60 ml", "Red|A1|Base|#FF0000", "Red 200 ml|A3|Base|#FF0000")]
+    [InlineData("#EE0000", "Red 60 ml", "Red|A1|Base|#FF0000", "Red 60 ml|A2|Base|#EE0000")] // it has its own
+    [InlineData("", "Red 60 ml", "Red|A1|Base|#FF0000", "Red 200 ml|A3|Base|#EE0000")] // which of the two?
+    [InlineData("", "Red 60 ml", "Red|A1|Base Two|#FF0000")]
+    [InlineData("", "Red 60 ml", "Dark Red|A1|Base|#FF0000")]
+    [InlineData("", "Red 60 ml", "Red (60 ml)|A1|Base|#FF0000")] // no other size
+    public void A_bottle_of_another_size_has_the_same_colour(string hex, string size, params string[] rows)
     {
-        // The list gives every paint a colour, so people added the one without.
-        var bare = rows.Where(row => row[^1] == '|').Select(row => row.Split('|')).Select(row => $"{{name: '{row[0]}', set: {row[2]}, productCode: {row[1]}}}");
-        var small = new Small { Upstream = [.. rows.Where(row => row[^1] != '|')], Overrides = $"{{additions: {{acme: [{string.Join(", ", bare)}]}}}}" };
+        var small = new Small { Upstream = rows, Added = [$"{size}|Base|A2"] };
         Assert.Equal(hex, small.Paints.Single(paint => paint.ProductCode == "A2").Details.Hex);
     }
 
@@ -685,7 +683,7 @@ public class ListedBrandTests
     [Fact]
     public void A_varnish_takes_no_colour_from_another_size()
     {
-        var small = new Small { Upstream = ["Varnish|A1|Base|#FF0000"], Overrides = "{additions: {acme: [{name: Varnish 60 ml, set: Base}]}, acme: {Varnish|Base: {role: colour}}}" };
+        var small = new Small { Upstream = ["Varnish|A1|Base|#FF0000"], Added = ["Varnish 60 ml|Base"], Overrides = "{acme: {Varnish|Base: {role: colour}}}" };
         Assert.Equal("", small.Paints.Single(paint => paint.Name == "Varnish 60 ml").Details.Hex);
     }
 

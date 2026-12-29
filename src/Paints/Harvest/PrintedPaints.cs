@@ -16,6 +16,7 @@ internal static class PrintedPaints
                 ProductCode = paint.Number ?? paint.Code,
                 ItemNumber = paint.Number is null ? null : paint.Code,
                 Ean = Barcode.Canonical(paint.Barcode),
+                AdditionalEans = [.. paint.OtherBarcodes.Select(Barcode.Canonical).OfType<string>()],
                 Status = range.Status,
                 SourceUrl = range.Url ?? PageOf(brand.List!),
                 Source = brand.List!.Source,
@@ -28,6 +29,7 @@ internal static class PrintedPaints
                 SoldSeparately = range.SoldSeparately,
                 ImageUrl = paint.ImageUrl,
                 StatedBy = paint.StatedBy ?? range.StatedBy,
+                IsNumberReused = range.NumbersReused,
             }, range.Set)];
 
     /// <summary>Where a reader finds the list: the list itself, or the page that shows it when it is a picture.</summary>
@@ -47,9 +49,16 @@ internal static class PrintedPaints
         }
     }
 
+    /// <summary>A name alone is a paint of its range only.</summary>
     private static bool IsSame(Addition added, Addition paint) =>
         paint.ItemNumber is { } item ? added.ItemNumber == item
-        : (paint.ProductCode is { } code ? added.ProductCode == code : NameKey.Identity(added.Name) == NameKey.Identity(paint.Name)) && (added.Source != paint.Source || added.Set == paint.Set);
+        : paint.ProductCode is { } code ? added.ProductCode == code && (added.Source != paint.Source || added.Set == paint.Set) && MayBe(added.Name, paint)
+        : added.Set == paint.Set && IsNamed(added.Name, paint);
+
+    /// <summary>Whether a page with the number of a listed paint can be of that paint.</summary>
+    public static bool MayBe(string name, Addition listed) => !listed.IsNumberReused || IsNamed(name, listed);
+
+    private static bool IsNamed(string name, Addition paint) => NameKey.Identity(name) == NameKey.Identity(paint.Name);
 
     /// <summary>
     /// Gives a status to the paints of the archive that the list calls gone and the maker's shop does not sell: replaced or

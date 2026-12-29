@@ -36,6 +36,14 @@ public class PrintedPaintsTests
     }
 
     [Fact]
+    public void A_paint_of_the_list_may_have_barcodes_of_other_issues()
+    {
+        var paint = Assert.Single(Read("ranges: [{set: Colors, paints: {A1: {name: Black, barcode: '5011921000005', otherBarcodes: ['036000291452', '5011921000006']}}}]").Additions);
+        // As in a shop, one of 12 digits gets its zero, and one with a wrong check digit counts for nothing.
+        Assert.Equal(("5011921000005", "0036000291452"), (paint.Ean, Assert.Single(paint.AdditionalEans)));
+    }
+
+    [Fact]
     public void A_paint_that_the_makers_site_shows_only_in_a_box_is_not_sold_on_its_own() =>
         Assert.False(Assert.Single(Read("ranges: [{set: Colors, paints: {A1: {name: Black}}}]", "rows: {mfr-andrea: [{name: SCHWARZ, sku: A1, hints: {onlyInBox: true}}]}").Additions).SoldSeparately);
 
@@ -50,9 +58,21 @@ public class PrintedPaintsTests
     [Fact]
     public void Where_the_maker_prints_no_codes_the_name_tells_whether_the_shop_has_it()
     {
-        var harvest = Read("ranges: [{set: Blends, url: 'https://maker/blends', paints: [{name: Black}, {name: Grey}]}]", "rows: {mfr-andrea: [{name: BLACK, sku: A1}]}");
-        Assert.Equal(["Grey", "BLACK"], harvest.Additions.Select(paint => paint.Name).ToList());
-        Assert.Equal("https://maker/blends", harvest.Additions[0].SourceUrl);
+        var harvest = Read("ranges: [{set: Colors, url: 'https://maker/colors', paints: [{name: Black}, {name: Grey}]}, {set: Blends, paints: [{name: Black}]}]", "rows: {mfr-andrea: [{name: BLACK, sku: A1}]}");
+        // The black of another range is another paint.
+        Assert.Equal([("Black", "Blends"), ("BLACK", "Colors"), ("Grey", "Colors")], harvest.Additions.Select(paint => (paint.Name, paint.Set)).ToList());
+        Assert.Equal("https://maker/colors", harvest.Additions[2].SourceUrl);
+    }
+
+    [Theory]
+    [InlineData("WHITE", "numbersReused: true, ", "Black of the-list, WHITE of mfr-andrea")]
+    [InlineData("WHITE", "numbersReused: true, ", "Black of the-list, WHITE of mfr-andrea", "archive: [{name: Black, set: Colors, code: A1}]")]
+    [InlineData("BLACK", "numbersReused: true, ", "Black of mfr-andrea")]
+    [InlineData("SCHWARZ", "", "Black of mfr-andrea")] // the shop just calls it otherwise
+    public void Where_a_maker_gave_the_numbers_to_new_paints_the_name_must_agree_too(string page, string says, string paints, string archive = "")
+    {
+        var harvest = Read($"ranges: [{{set: Colors, status: discontinued, {says}paints: {{A1: {{name: Black}}}}}}]", $"rows: {{mfr-andrea: [{{name: {page}, sku: A1}}]}}\n{archive}");
+        Assert.Equal(paints, string.Join(", ", harvest.Additions.Select(paint => $"{paint.Name} of {paint.Source}")));
     }
 
     [Fact]

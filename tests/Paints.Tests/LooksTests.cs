@@ -62,10 +62,7 @@ public class LooksTests
                   - {name: '^comet', finish: Metallic}
                   - {name: '^meteor', type: Colorshift}
                 """,
-            Overrides = """
-                additions:
-                  acme: [{name: Green, set: Lights}, {name: Neon Red, set: Lights}, {name: Chameleon Orange, set: Veils}, {name: Abyss, set: Veils}, {name: Lake, set: Veils}, {name: Comet, set: Veils}, {name: Meteor, set: Metals}]
-                """,
+            Added = ["Green|Lights", "Neon Red|Lights", "Chameleon Orange|Veils", "Abyss|Veils", "Lake|Veils", "Comet|Veils", "Meteor|Metals"],
         };
         Assert.Equal([Effect.Glow], small["acme/green"].Details.Effects);
         Assert.Equal([Effect.Fluorescent, Effect.Glow], small["acme/neon-red"].Details.Effects);
@@ -120,5 +117,5 @@ public class LooksTests
     [Fact]
     public void A_name_with_two_hues_shifts_only_where_the_paint_does() => Assert.Empty(Made("Blue/Violet", "Base").Details.ShiftColours);
 
-    private static Paint Made(string name, string set) => new Small { Overrides = $"{{additions: {{acme: [{{name: \"{name}\", set: \"{set}\"}}]}}}}" }.Paint;
+    private static Paint Made(string name, string set) => new Small { Added = [$"{name}|{set}"] }.Paint;
 }
