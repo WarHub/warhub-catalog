@@ -254,6 +254,13 @@ ammo-mig:
       nextPage: strana-{n}/
       productLink: '<a href="([^"]+)" class="name"'
       urlMatches: '^/(?!sada)(?:farb|lak|riedidl|zakladn|textur|transparat|spomal|.*surfacer|.*top-coat|.*\d-?ml\b)'
+    # Its number is `amig` and the maker's number.
+    - id: 1001hobbies
+      platform: pages
+      baseUrl: https://www.1001hobbies.fr
+      rps: 0.3
+      sitemaps: *1001hobbies
+      inAddress: '/\d+-ammo-mig-jimenez-(?:hb-ammo-|co-\d+-)?(?<sku>(?:a-?mig-?)?(?:[01]\d|2[0-4]|3[05])\d\d)-(?<name>.*)-(?<ean>\d{8,14})\.html$'
 
 ak-interactive:
   # The maker's own shop states the barcodes of what it still sells, and refuses this bot.
