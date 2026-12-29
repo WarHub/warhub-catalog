@@ -1,5 +1,219 @@
 manufacturer: cmon
 products:
+  - id: cmon/AMGBKN001
+    name: 'Broken Compass: Adventure Journal'
+    productCode: AMGBKN001
+    ean: '0889696015181'
+    eanConfidence: provisional
+    range: Broken Compass
+    category: book
+    status: current
+    basis: {status: maker, category: mapped, gameSystems: unknown}
+    url: https://www.cmon.com/products/broken-compass-adventure-journal/
+    imageUrl: https://www.cmon.com/wp-content/uploads/2023/10/broken-compass-adventure-journal_640x430.png
+    evidence: [mfr-cmon:broken-compass-adventure-journal, ret-gamenerdz:/broken-compass-adventure-journal]
+  - id: cmon/ANK003
+    name: 'Ankh: Gods of Egypt - Pharaoh Expansion'
+    productCode: ANK003
+    ean: '0889696012180'
+    eanConfidence: confirmed
+    category: board-game
+    status: current
+    availability: in_stock
+    basis: {status: retailer, category: mapped, gameSystems: unknown}
+    url: https://store.asmodee.com/products/ankh-gods-of-egypt-pharaoh-expansion
+    imageUrl: https://cdn.shopify.com/s/files/1/0694/1402/7563/products/ANK003-1.jpg?v=1690216629
+    evidence: [ret-asmodee:ankh-gods-of-egypt-pharaoh-expansion, ret-gamenerdz:/ankh-gods-of-egypt-pharaoh-expansion]
+  - id: cmon/ATD001
+    name: 'Army Of The Dead: A Zombicide Game'
+    productCode: ATD001
+    ean: '0889696013965'
+    eanConfidence: confirmed
+    range: Zombicide
+    category: board-game
+    status: current
+    availability: in_stock
+    basis: {status: maker, category: mapped, gameSystems: unknown}
+    url: https://www.cmon.com/products/army-of-the-dead-a-zombicide-game/
+    imageUrl: https://www.cmon.com/wp-content/uploads/2024/07/Army-Of-The-Dead-Page-Card-Grid.png
+    evidence:
+      - mfr-cmon:army-of-the-dead-a-zombicide-game
+      - ret-asmodee:army-of-the-dead-a-zombicide-game
+      - ret-gamenerdz:/army-of-the-dead-a-zombicide-game-on-sale
+  - id: cmon/BBE001
+    name: 'Bloodborne: The Board Game'
+    productCode: BBE001
+    ean: '0889696010773'
+    eanConfidence: confirmed
+    range: 'Bloodborne: The Board Game'
+    category: board-game
+    status: current
+    availability: in_stock
+    basis: {status: maker, category: mapped, gameSystems: unknown}
+    url: https://www.cmon.com/products/bloodborne-the-board-game/
+    imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/BloodBorne_ProductPage_Thumb_640x430-3.jpg
+    evidence: [mfr-cmon:bloodborne-the-board-game, ret-asmodee:bloodborne-the-board-game, ret-gamenerdz:/bloodborne-the-board-game]
+  - id: cmon/BBE002
+    name: 'Bloodborne: The Board Game - Chalice Dungeon'
+    productCode: BBE002
+    ean: '0889696010780'
+    eanConfidence: provisional
+    range: 'Bloodborne: The Board Game'
+    category: board-game
+    status: current
+    basis: {status: maker, category: mapped, gameSystems: unknown}
+    url: https://www.cmon.com/products/chalice-dungeon/
+    imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/thumb-20.jpg
+    evidence: [mfr-cmon:chalice-dungeon, ret-gamenerdz:/bloodborne-the-board-game-chalice-dungeon-expansion]
+  - id: cmon/BBE003
+    name: 'Bloodborne: The Board Game - Hunter''s Dream'
+    productCode: BBE003
+    ean: '0889696010797'
+    eanConfidence: provisional
+    range: 'Bloodborne: The Board Game'
+    category: board-game
+    status: current
+    basis: {status: maker, category: mapped, gameSystems: unknown}
+    url: https://www.cmon.com/products/hunters-dream/
+    imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/thumb-21.jpg
+    evidence: [mfr-cmon:hunters-dream, ret-gamenerdz:/bloodborne-the-board-game-hunters-dream-expansion]
+  - id: cmon/BBE004
+    name: 'Bloodborne: The Board Game - Forsaken Cainhurst Castle'
+    productCode: BBE004
+    ean: '0889696010803'
+    eanConfidence: provisional
+    range: 'Bloodborne: The Board Game'
+    category: board-game
+    status: current
+    basis: {status: maker, category: mapped, gameSystems: unknown}
+    url: https://www.cmon.com/products/forsaken-cainhurst-castle/
+    imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/thumb-19.jpg
+    evidence: [mfr-cmon:forsaken-cainhurst-castle, ret-gamenerdz:/bloodborne-the-board-game-forsaken-cainhurst-castle-expansion]
+  - id: cmon/BBE005
+    name: 'Bloodborne: The Board Game - Forbidden Woods'
+    productCode: BBE005
+    ean: '0889696010810'
+    eanConfidence: provisional
+    range: 'Bloodborne: The Board Game'
+    category: board-game
+    status: current
+    basis: {status: maker, category: mapped, gameSystems: unknown}
+    url: https://www.cmon.com/products/forbidden-woods/
+    imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/thumb-18.jpg
+    evidence: [mfr-cmon:forbidden-woods, ret-gamenerdz:/bloodborne-the-board-game-forbidden-woods-expansion]
+  - id: cmon/BBN001
+    name: 'Bloodborne: The Card Game'
+    productCode: BBN001
+    ean: '0889696002617'
+    eanConfidence: provisional
+    range: 'Bloodborne: The Card Game'
+    category: board-game
+    status: current
+    basis: {status: maker, category: mapped, gameSystems: unknown}
+    url: https://www.cmon.com/products/bloodborne-the-card-game/
+    imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/thumb2-3.jpg
+    evidence: [mfr-cmon:bloodborne-the-card-game, ret-gamenerdz:/bloodborne-the-card-game]
+  - id: cmon/BBN002
+    name: 'Bloodborne: The Card Game - The Hunter''s Nightmare'
+    productCode: BBN002
+    ean: '0889696008244'
+    eanConfidence: provisional
+    range: 'Bloodborne: The Card Game'
+    category: board-game
+    status: current
+    basis: {status: maker, category: mapped, gameSystems: unknown}
+    url: https://www.cmon.com/products/the-hunters-nightmare/
+    imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/BBN-Expansion-thumb.jpg
+    evidence: [mfr-cmon:the-hunters-nightmare, ret-gamenerdz:/bloodborne-the-card-game-the-hunters-nightmare-expansion]
+  - id: cmon/BGH001
+    name: Bug Hunt
+    productCode: BGH001
+    ean: '0889696008916'
+    eanConfidence: provisional
+    category: board-game
+    status: current
+    basis: {status: maker, category: mapped, gameSystems: unknown}
+    url: https://www.cmon.com/products/bug-hunt/
+    imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/thumb-4-1.jpg
+    evidence: [mfr-cmon:bug-hunt, ret-gamenerdz:/bug-hunt]
+  - id: cmon/BKN006
+    name: 'Broken Compass: Narrator Accessory Kit'
+    productCode: BKN006
+    ean: '0889696015235'
+    eanConfidence: provisional
+    range: Broken Compass
+    category: game-accessory
+    status: current
+    basis: {status: maker, category: mapped, gameSystems: unknown}
+    url: https://www.cmon.com/products/broken-compass-narrator-accessory-kit/
+    imageUrl: https://www.cmon.com/wp-content/uploads/2023/12/Broken-Compass_Narrator-Accessory-Kit_640x430.png
+    evidence: [mfr-cmon:broken-compass-narrator-accessory-kit, ret-gamenerdz:/broken-compass-narrator-accessory-kit]
+  - id: cmon/BLR001
+    name: 'Blood Rage: Core Box'
+    productCode: BLR001
+    ean: '0889696000033'
+    eanConfidence: provisional
+    category: board-game
+    status: current
+    basis: {status: retailer, category: mapped, gameSystems: unknown}
+    url: https://www.gamenerdz.com/blood-rage-core-box
+    evidence: [ret-gamenerdz:/blood-rage-core-box]
+  - id: cmon/BLR302
+    name: 'Blood Rage: 5th Player Expansion'
+    productCode: BLR302
+    ean: '0889696002808'
+    eanConfidence: provisional
+    category: board-game
+    status: current
+    basis: {status: retailer, category: mapped, gameSystems: unknown}
+    url: https://www.gamenerdz.com/blood-rage-5th-player-expansion
+    evidence: [ret-gamenerdz:/blood-rage-5th-player-expansion]
+  - id: cmon/BLR303
+    name: 'Blood Rage: Gods of Asgard Expansion'
+    productCode: BLR303
+    ean: '0889696002815'
+    eanConfidence: confirmed
+    category: board-game
+    status: current
+    availability: in_stock
+    basis: {status: retailer, category: mapped, gameSystems: unknown}
+    url: https://store.asmodee.com/products/blood-rage-gods-of-asgard-multilingual
+    imageUrl: https://cdn.shopify.com/s/files/1/0694/1402/7563/products/BLR303.jpg?v=1690217386
+    evidence: [ret-asmodee:blood-rage-gods-of-asgard-multilingual, ret-gamenerdz:/blood-rage-gods-of-asgard-expansion]
+  - id: cmon/BLR304
+    name: 'Blood Rage: Mystics of Midgard Expansion (Multilingual)'
+    productCode: BLR304
+    ean: '0889696002822'
+    eanConfidence: provisional
+    category: board-game
+    status: current
+    basis: {status: retailer, category: mapped, gameSystems: unknown}
+    url: https://www.gamenerdz.com/blood-rage-mystics-of-midgard-expansion-multilingual
+    evidence: [ret-gamenerdz:/blood-rage-mystics-of-midgard-expansion-multilingual]
+  - id: cmon/CLA001
+    name: Classic Art
+    productCode: CLA001
+    ean: '0889696015174'
+    eanConfidence: provisional
+    category: board-game
+    status: current
+    basis: {status: maker, category: mapped, gameSystems: unknown}
+    url: https://www.cmon.com/products/classic-art/
+    imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/thumbnail-4.png
+    evidence: [mfr-cmon:classic-art, ret-gamenerdz:/classic-art]
+  - id: cmon/CLT001
+    name: Collect!
+    productCode: CLT001
+    ean: '0889696020710'
+    eanConfidence: provisional
+    range: Collect!
+    category: board-game
+    status: current
+    availability: in_stock
+    basis: {status: maker, category: mapped, gameSystems: unknown}
+    url: https://www.cmon.com/products/collect/
+    imageUrl: https://www.cmon.com/wp-content/uploads/2025/05/Grid_640x430px-2.png
+    evidence: [mfr-cmon:collect, ret-asmodee:collect]
   - id: cmon/CMN0056
     name: 'Stark: Sworn Swords'
     productCode: CMN0056
@@ -87,261 +301,6 @@ products:
     url: https://www.radaddel.de/stark-vorreiter-von-haus-stark
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/127511-stark-vorreiter-von-haus-stark-cmn0081-1.webp?v=1781209918
     evidence: [ret-radaddel:/stark-vorreiter-von-haus-stark, ret-radaddel:stark-vorreiter-von-haus-stark]
-  - id: cmon/CMNAMGBKN001
-    name: 'Broken Compass: Adventure Journal'
-    productCode: CMNAMGBKN001
-    ean: '0889696015181'
-    eanConfidence: provisional
-    range: Broken Compass
-    category: book
-    status: current
-    basis: {status: maker, category: mapped, gameSystems: unknown}
-    url: https://www.cmon.com/products/broken-compass-adventure-journal/
-    imageUrl: https://www.cmon.com/wp-content/uploads/2023/10/broken-compass-adventure-journal_640x430.png
-    evidence: [mfr-cmon:broken-compass-adventure-journal, ret-gamenerdz:/broken-compass-adventure-journal]
-  - id: cmon/CMNANK003
-    name: 'Ankh: Gods of Egypt - Pharaoh Expansion'
-    productCode: CMNANK003
-    ean: '0889696012180'
-    eanConfidence: confirmed
-    category: board-game
-    status: current
-    availability: in_stock
-    basis: {status: retailer, category: mapped, gameSystems: unknown}
-    url: https://store.asmodee.com/products/ankh-gods-of-egypt-pharaoh-expansion
-    imageUrl: https://cdn.shopify.com/s/files/1/0694/1402/7563/products/ANK003-1.jpg?v=1690216629
-    evidence: [ret-asmodee:ankh-gods-of-egypt-pharaoh-expansion, ret-gamenerdz:/ankh-gods-of-egypt-pharaoh-expansion]
-  - id: cmon/CMNATD001
-    name: 'Army Of The Dead: A Zombicide Game'
-    productCode: CMNATD001
-    ean: '0889696013965'
-    eanConfidence: confirmed
-    range: Zombicide
-    category: board-game
-    status: current
-    availability: in_stock
-    basis: {status: maker, category: mapped, gameSystems: unknown}
-    url: https://www.cmon.com/products/army-of-the-dead-a-zombicide-game/
-    imageUrl: https://www.cmon.com/wp-content/uploads/2024/07/Army-Of-The-Dead-Page-Card-Grid.png
-    evidence:
-      - mfr-cmon:army-of-the-dead-a-zombicide-game
-      - ret-asmodee:army-of-the-dead-a-zombicide-game
-      - ret-gamenerdz:/army-of-the-dead-a-zombicide-game-on-sale
-  - id: cmon/CMNBBE001
-    name: 'Bloodborne: The Board Game'
-    productCode: CMNBBE001
-    ean: '0889696010773'
-    eanConfidence: confirmed
-    range: 'Bloodborne: The Board Game'
-    category: board-game
-    status: current
-    availability: in_stock
-    basis: {status: maker, category: mapped, gameSystems: unknown}
-    url: https://www.cmon.com/products/bloodborne-the-board-game/
-    imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/BloodBorne_ProductPage_Thumb_640x430-3.jpg
-    evidence: [mfr-cmon:bloodborne-the-board-game, ret-asmodee:bloodborne-the-board-game, ret-gamenerdz:/bloodborne-the-board-game]
-  - id: cmon/CMNBBE002
-    name: 'Bloodborne: The Board Game - Chalice Dungeon'
-    productCode: CMNBBE002
-    ean: '0889696010780'
-    eanConfidence: provisional
-    range: 'Bloodborne: The Board Game'
-    category: board-game
-    status: current
-    basis: {status: maker, category: mapped, gameSystems: unknown}
-    url: https://www.cmon.com/products/chalice-dungeon/
-    imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/thumb-20.jpg
-    evidence: [mfr-cmon:chalice-dungeon, ret-gamenerdz:/bloodborne-the-board-game-chalice-dungeon-expansion]
-  - id: cmon/CMNBBE003
-    name: 'Bloodborne: The Board Game - Hunter''s Dream'
-    productCode: CMNBBE003
-    ean: '0889696010797'
-    eanConfidence: provisional
-    range: 'Bloodborne: The Board Game'
-    category: board-game
-    status: current
-    basis: {status: maker, category: mapped, gameSystems: unknown}
-    url: https://www.cmon.com/products/hunters-dream/
-    imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/thumb-21.jpg
-    evidence: [mfr-cmon:hunters-dream, ret-gamenerdz:/bloodborne-the-board-game-hunters-dream-expansion]
-  - id: cmon/CMNBBE004
-    name: 'Bloodborne: The Board Game - Forsaken Cainhurst Castle'
-    productCode: CMNBBE004
-    ean: '0889696010803'
-    eanConfidence: provisional
-    range: 'Bloodborne: The Board Game'
-    category: board-game
-    status: current
-    basis: {status: maker, category: mapped, gameSystems: unknown}
-    url: https://www.cmon.com/products/forsaken-cainhurst-castle/
-    imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/thumb-19.jpg
-    evidence: [mfr-cmon:forsaken-cainhurst-castle, ret-gamenerdz:/bloodborne-the-board-game-forsaken-cainhurst-castle-expansion]
-  - id: cmon/CMNBBE005
-    name: 'Bloodborne: The Board Game - Forbidden Woods'
-    productCode: CMNBBE005
-    ean: '0889696010810'
-    eanConfidence: provisional
-    range: 'Bloodborne: The Board Game'
-    category: board-game
-    status: current
-    basis: {status: maker, category: mapped, gameSystems: unknown}
-    url: https://www.cmon.com/products/forbidden-woods/
-    imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/thumb-18.jpg
-    evidence: [mfr-cmon:forbidden-woods, ret-gamenerdz:/bloodborne-the-board-game-forbidden-woods-expansion]
-  - id: cmon/CMNBBN001
-    name: 'Bloodborne: The Card Game'
-    productCode: CMNBBN001
-    ean: '0889696002617'
-    eanConfidence: provisional
-    range: 'Bloodborne: The Card Game'
-    category: board-game
-    status: current
-    basis: {status: maker, category: mapped, gameSystems: unknown}
-    url: https://www.cmon.com/products/bloodborne-the-card-game/
-    imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/thumb2-3.jpg
-    evidence: [mfr-cmon:bloodborne-the-card-game, ret-gamenerdz:/bloodborne-the-card-game]
-  - id: cmon/CMNBBN002
-    name: 'Bloodborne: The Card Game - The Hunter''s Nightmare'
-    productCode: CMNBBN002
-    ean: '0889696008244'
-    eanConfidence: provisional
-    range: 'Bloodborne: The Card Game'
-    category: board-game
-    status: current
-    basis: {status: maker, category: mapped, gameSystems: unknown}
-    url: https://www.cmon.com/products/the-hunters-nightmare/
-    imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/BBN-Expansion-thumb.jpg
-    evidence: [mfr-cmon:the-hunters-nightmare, ret-gamenerdz:/bloodborne-the-card-game-the-hunters-nightmare-expansion]
-  - id: cmon/CMNBGH001
-    name: Bug Hunt
-    productCode: CMNBGH001
-    ean: '0889696008916'
-    eanConfidence: provisional
-    category: board-game
-    status: current
-    basis: {status: maker, category: mapped, gameSystems: unknown}
-    url: https://www.cmon.com/products/bug-hunt/
-    imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/thumb-4-1.jpg
-    evidence: [mfr-cmon:bug-hunt, ret-gamenerdz:/bug-hunt]
-  - id: cmon/CMNBKN006
-    name: 'Broken Compass: Narrator Accessory Kit'
-    productCode: CMNBKN006
-    ean: '0889696015235'
-    eanConfidence: provisional
-    range: Broken Compass
-    category: game-accessory
-    status: current
-    basis: {status: maker, category: mapped, gameSystems: unknown}
-    url: https://www.cmon.com/products/broken-compass-narrator-accessory-kit/
-    imageUrl: https://www.cmon.com/wp-content/uploads/2023/12/Broken-Compass_Narrator-Accessory-Kit_640x430.png
-    evidence: [mfr-cmon:broken-compass-narrator-accessory-kit, ret-gamenerdz:/broken-compass-narrator-accessory-kit]
-  - id: cmon/CMNBLR001
-    name: 'Blood Rage: Core Box'
-    productCode: CMNBLR001
-    ean: '0889696000033'
-    eanConfidence: provisional
-    category: board-game
-    status: current
-    basis: {status: retailer, category: mapped, gameSystems: unknown}
-    url: https://www.gamenerdz.com/blood-rage-core-box
-    evidence: [ret-gamenerdz:/blood-rage-core-box]
-  - id: cmon/CMNBLR302
-    name: 'Blood Rage: 5th Player Expansion'
-    productCode: CMNBLR302
-    ean: '0889696002808'
-    eanConfidence: provisional
-    category: board-game
-    status: current
-    basis: {status: retailer, category: mapped, gameSystems: unknown}
-    url: https://www.gamenerdz.com/blood-rage-5th-player-expansion
-    evidence: [ret-gamenerdz:/blood-rage-5th-player-expansion]
-  - id: cmon/CMNBLR303
-    name: 'Blood Rage: Gods of Asgard Expansion'
-    productCode: CMNBLR303
-    ean: '0889696002815'
-    eanConfidence: confirmed
-    category: board-game
-    status: current
-    availability: in_stock
-    basis: {status: retailer, category: mapped, gameSystems: unknown}
-    url: https://store.asmodee.com/products/blood-rage-gods-of-asgard-multilingual
-    imageUrl: https://cdn.shopify.com/s/files/1/0694/1402/7563/products/BLR303.jpg?v=1690217386
-    evidence: [ret-asmodee:blood-rage-gods-of-asgard-multilingual, ret-gamenerdz:/blood-rage-gods-of-asgard-expansion]
-  - id: cmon/CMNBLR304
-    name: 'Blood Rage: Mystics of Midgard Expansion (Multilingual)'
-    productCode: CMNBLR304
-    ean: '0889696002822'
-    eanConfidence: provisional
-    category: board-game
-    status: current
-    basis: {status: retailer, category: mapped, gameSystems: unknown}
-    url: https://www.gamenerdz.com/blood-rage-mystics-of-midgard-expansion-multilingual
-    evidence: [ret-gamenerdz:/blood-rage-mystics-of-midgard-expansion-multilingual]
-  - id: cmon/CMNCLA001
-    name: Classic Art
-    productCode: CMNCLA001
-    ean: '0889696015174'
-    eanConfidence: provisional
-    category: board-game
-    status: current
-    basis: {status: maker, category: mapped, gameSystems: unknown}
-    url: https://www.cmon.com/products/classic-art/
-    imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/thumbnail-4.png
-    evidence: [mfr-cmon:classic-art, ret-gamenerdz:/classic-art]
-  - id: cmon/CMNCLT001
-    name: Collect!
-    productCode: CMNCLT001
-    ean: '0889696020710'
-    eanConfidence: provisional
-    range: Collect!
-    category: board-game
-    status: current
-    availability: in_stock
-    basis: {status: maker, category: mapped, gameSystems: unknown}
-    url: https://www.cmon.com/products/collect/
-    imageUrl: https://www.cmon.com/wp-content/uploads/2025/05/Grid_640x430px-2.png
-    evidence: [mfr-cmon:collect, ret-asmodee:collect]
-  - id: cmon/CMNCPG001
-    name: 'Cyberpunk 2077: Gangs of Night City'
-    productCode: CMNCPG001
-    ean: '0889696015457'
-    eanConfidence: confirmed
-    range: 'Cyberpunk 2077: Gangs of Night City'
-    category: board-game
-    status: current
-    availability: out_of_stock
-    basis: {status: maker, category: mapped, gameSystems: unknown}
-    url: https://www.cmon.com/products/cyberpunk-2077-gangs-of-night-city/
-    imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/THUMB-5-scaled.jpg
-    evidence:
-      - mfr-cmon:cyberpunk-2077-gangs-of-night-city
-      - ret-asmodee:cyberpunk-2077-gangs-of-night-city
-      - ret-gamenerdz:/cyberpunk-2077-gangs-of-night-city-the-board-game-pphi
-  - id: cmon/CMNCPG002
-    name: 'Cyberpunk 2077: Gangs of Night City: Families and Outcasts Expansion'
-    productCode: CMNCPG002
-    ean: '0889696015464'
-    eanConfidence: provisional
-    range: 'Cyberpunk 2077: Gangs of Night City'
-    category: board-game
-    status: current
-    availability: out_of_stock
-    basis: {status: maker, category: mapped, gameSystems: unknown}
-    url: https://www.cmon.com/products/cyberpunk-2077-gangs-of-night-city-families-and-outcasts-expansion/
-    imageUrl: https://www.cmon.com/wp-content/uploads/2024/06/ImageCardGrid_640x430.png
-    evidence:
-      - mfr-cmon:cyberpunk-2077-gangs-of-night-city-families-and-outcasts-expansion
-      - ret-asmodee:cyberpunk-2077-families-and-outcasts-expansion
-  - id: cmon/CMNCPGKS01
-    name: 'Cyberpunk 2077: Gangs of Night City - The Board Game (Exclusive Edition)'
-    productCode: CMNCPGKS01
-    ean: '0889696015471'
-    eanConfidence: provisional
-    category: board-game
-    status: current
-    basis: {status: retailer, category: mapped, gameSystems: unknown}
-    url: https://www.gamenerdz.com/cyberpunk-2077-gangs-of-night-city-the-board-game
-    evidence: [ret-gamenerdz:/cyberpunk-2077-gangs-of-night-city-the-board-game]
   - id: cmon/CMND0090
     name: 'Lannister: The Mountain''s Men (Gefolgsmänner des Berges von Haus Clegane)'
     productCode: CMND0090
@@ -861,9 +820,50 @@ products:
     evidence:
       - ret-radaddel:/greyjoy-stony-shore-pillagers-pluenderer-der-steinigen-kueste
       - ret-radaddel:greyjoy-stony-shore-pillagers-plunderer-der-steinigen-kuste
-  - id: cmon/CMNDCS002
+  - id: cmon/CPG001
+    name: 'Cyberpunk 2077: Gangs of Night City'
+    productCode: CPG001
+    ean: '0889696015457'
+    eanConfidence: confirmed
+    range: 'Cyberpunk 2077: Gangs of Night City'
+    category: board-game
+    status: current
+    availability: out_of_stock
+    basis: {status: maker, category: mapped, gameSystems: unknown}
+    url: https://www.cmon.com/products/cyberpunk-2077-gangs-of-night-city/
+    imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/THUMB-5-scaled.jpg
+    evidence:
+      - mfr-cmon:cyberpunk-2077-gangs-of-night-city
+      - ret-asmodee:cyberpunk-2077-gangs-of-night-city
+      - ret-gamenerdz:/cyberpunk-2077-gangs-of-night-city-the-board-game-pphi
+  - id: cmon/CPG002
+    name: 'Cyberpunk 2077: Gangs of Night City: Families and Outcasts Expansion'
+    productCode: CPG002
+    ean: '0889696015464'
+    eanConfidence: provisional
+    range: 'Cyberpunk 2077: Gangs of Night City'
+    category: board-game
+    status: current
+    availability: out_of_stock
+    basis: {status: maker, category: mapped, gameSystems: unknown}
+    url: https://www.cmon.com/products/cyberpunk-2077-gangs-of-night-city-families-and-outcasts-expansion/
+    imageUrl: https://www.cmon.com/wp-content/uploads/2024/06/ImageCardGrid_640x430.png
+    evidence:
+      - mfr-cmon:cyberpunk-2077-gangs-of-night-city-families-and-outcasts-expansion
+      - ret-asmodee:cyberpunk-2077-families-and-outcasts-expansion
+  - id: cmon/CPGKS01
+    name: 'Cyberpunk 2077: Gangs of Night City - The Board Game (Exclusive Edition)'
+    productCode: CPGKS01
+    ean: '0889696015471'
+    eanConfidence: provisional
+    category: board-game
+    status: current
+    basis: {status: retailer, category: mapped, gameSystems: unknown}
+    url: https://www.gamenerdz.com/cyberpunk-2077-gangs-of-night-city-the-board-game
+    evidence: [ret-gamenerdz:/cyberpunk-2077-gangs-of-night-city-the-board-game]
+  - id: cmon/DCS002
     name: DCeased
-    productCode: CMNDCS002
+    productCode: DCS002
     ean: '0889696018601'
     eanConfidence: confirmed
     range: DCeased
@@ -874,9 +874,9 @@ products:
     url: https://www.cmon.com/products/dceased/
     imageUrl: https://www.cmon.com/wp-content/uploads/2023/12/dceased_640x430.png
     evidence: [mfr-cmon:dceased, ret-asmodee:dceased, ret-gamenerdz:/dceased-a-zombicide-game]
-  - id: cmon/CMNDCS003
+  - id: cmon/DCS003
     name: 'DCeased: Gotham Knights Expansion'
-    productCode: CMNDCS003
+    productCode: DCS003
     ean: '0889696018618'
     eanConfidence: confirmed
     category: board-game
@@ -886,9 +886,9 @@ products:
     url: https://store.asmodee.com/products/dceased-gotham-knights
     imageUrl: https://cdn.shopify.com/s/files/1/0694/1402/7563/files/DCS003-image0_2000.jpg?v=1786029501
     evidence: [ret-asmodee:dceased-gotham-knights, ret-gamenerdz:/dceased-gotham-knights-expansion]
-  - id: cmon/CMNDCS004
+  - id: cmon/DCS004
     name: 'DCeased: Arkham Asylum Expansion'
-    productCode: CMNDCS004
+    productCode: DCS004
     ean: '0889696018625'
     eanConfidence: confirmed
     category: board-game
@@ -898,9 +898,9 @@ products:
     url: https://store.asmodee.com/products/dceased-arkham-asylum
     imageUrl: https://cdn.shopify.com/s/files/1/0694/1402/7563/files/DCS004-image0_2000.jpg?v=1786029938
     evidence: [ret-asmodee:dceased-arkham-asylum, ret-gamenerdz:/dceased-arkham-asylum-expansion]
-  - id: cmon/CMNDCS005
+  - id: cmon/DCS005
     name: 'DCeased: Green Lantern Corpse Expansion'
-    productCode: CMNDCS005
+    productCode: DCS005
     ean: '0889696018632'
     eanConfidence: confirmed
     category: board-game
@@ -910,9 +910,9 @@ products:
     url: https://store.asmodee.com/products/dceased-green-lantern-corpse
     imageUrl: https://cdn.shopify.com/s/files/1/0694/1402/7563/files/DCS005-image0_2000.jpg?v=1786030390
     evidence: [ret-asmodee:dceased-green-lantern-corpse, ret-gamenerdz:/dceased-green-lantern-corpse-expansion]
-  - id: cmon/CMNDCU002
+  - id: cmon/DCU002
     name: DC Super Heroes United
-    productCode: CMNDCU002
+    productCode: DCU002
     ean: '0889696019929'
     eanConfidence: confirmed
     category: board-game
@@ -925,9 +925,9 @@ products:
       - mfr-cmon:dc-super-heroes-united
       - ret-asmodee:dc-super-heroes-united-core-box
       - ret-gamenerdz:/dc-super-heroes-united-core-box
-  - id: cmon/CMNDKP001
+  - id: cmon/DKP001
     name: 'Cthulhu: Dark Providence'
-    productCode: CMNDKP001
+    productCode: DKP001
     ean: '0889696018205'
     eanConfidence: confirmed
     category: board-game
@@ -937,9 +937,9 @@ products:
     url: https://www.cmon.com/products/cthulhu-dark-providence/
     imageUrl: https://www.cmon.com/wp-content/uploads/2025/05/Grid_640x430px-1.png
     evidence: [mfr-cmon:cthulhu-dark-providence, ret-asmodee:cthulhu-dark-providence, ret-gamenerdz:/cthulhu-dark-providence]
-  - id: cmon/CMNDMD001
+  - id: cmon/DMD001
     name: 'Cthulhu: Death May Die'
-    productCode: CMNDMD001
+    productCode: DMD001
     ean: '0889696009579'
     eanConfidence: provisional
     category: board-game
@@ -947,9 +947,9 @@ products:
     basis: {status: retailer, category: mapped, gameSystems: unknown}
     url: https://www.gamenerdz.com/cthulhu-death-may-die
     evidence: [ret-gamenerdz:/cthulhu-death-may-die]
-  - id: cmon/CMNDMD002
+  - id: cmon/DMD002
     name: 'Cthulhu: Death May Die - Season 2 Expansion'
-    productCode: CMNDMD002
+    productCode: DMD002
     ean: '0889696009593'
     eanConfidence: confirmed
     category: board-game
@@ -959,9 +959,9 @@ products:
     url: https://store.asmodee.com/products/cthulhu-death-may-die-season-2
     imageUrl: https://cdn.shopify.com/s/files/1/0694/1402/7563/products/DMD002-image0_2000.jpg?v=1691014921
     evidence: [ret-asmodee:cthulhu-death-may-die-season-2, ret-gamenerdz:/cthulhu-death-may-die-season-2-expansion]
-  - id: cmon/CMNDMD003
+  - id: cmon/DMD003
     name: 'Cthulhu: Death May Die - Black Goat of the Woods Expansion'
-    productCode: CMNDMD003
+    productCode: DMD003
     ean: '0889696009616'
     eanConfidence: provisional
     category: board-game
@@ -969,9 +969,9 @@ products:
     basis: {status: retailer, category: mapped, gameSystems: unknown}
     url: https://www.gamenerdz.com/cthulhu-death-may-die-black-goat-of-the-woods-expansion
     evidence: [ret-gamenerdz:/cthulhu-death-may-die-black-goat-of-the-woods-expansion]
-  - id: cmon/CMNDMD004
+  - id: cmon/DMD004
     name: 'Cthulhu: Death May Die - Yog Sothoth Expansion'
-    productCode: CMNDMD004
+    productCode: DMD004
     ean: '0889696009623'
     eanConfidence: confirmed
     category: board-game
@@ -981,9 +981,9 @@ products:
     url: https://store.asmodee.com/products/dmd-yog-sothoth
     imageUrl: https://cdn.shopify.com/s/files/1/0694/1402/7563/files/dmd004-0.png?v=1691014983
     evidence: [ret-asmodee:dmd-yog-sothoth, ret-gamenerdz:/cthulhu-death-may-die-yog-sothoth-expansion]
-  - id: cmon/CMNDMD005
+  - id: cmon/DMD005
     name: 'Cthulhu: Death May Die - Extra Dice'
-    productCode: CMNDMD005
+    productCode: DMD005
     ean: '0889696009647'
     eanConfidence: provisional
     category: game-accessory
@@ -991,9 +991,9 @@ products:
     basis: {status: retailer, category: mapped, gameSystems: unknown}
     url: https://www.gamenerdz.com/cthulhu-death-may-die-extra-dice
     evidence: [ret-gamenerdz:/cthulhu-death-may-die-extra-dice]
-  - id: cmon/CMNDMD006
+  - id: cmon/DMD006
     name: 'Cthulhu: Death May Die - Fear of the Unknown'
-    productCode: CMNDMD006
+    productCode: DMD006
     ean: '0889696016355'
     eanConfidence: confirmed
     category: board-game
@@ -1003,9 +1003,9 @@ products:
     url: https://store.asmodee.com/products/cthulhu-death-may-die-fear-of-the-unknown
     imageUrl: https://cdn.shopify.com/s/files/1/0694/1402/7563/files/DMD006-image0_2000.jpg?v=1722626000
     evidence: [ret-asmodee:cthulhu-death-may-die-fear-of-the-unknown, ret-gamenerdz:/cthulhu-death-may-die-fear-of-the-unknown]
-  - id: cmon/CMNDMD007
+  - id: cmon/DMD007
     name: 'Cthulhu: Death May Die - Season 4'
-    productCode: CMNDMD007
+    productCode: DMD007
     ean: '0889696016362'
     eanConfidence: provisional
     category: board-game
@@ -1013,9 +1013,9 @@ products:
     basis: {status: retailer, category: mapped, gameSystems: unknown}
     url: https://www.gamenerdz.com/cthulhu-death-may-die-season-4
     evidence: [ret-gamenerdz:/cthulhu-death-may-die-season-4]
-  - id: cmon/CMNDMD008
+  - id: cmon/DMD008
     name: 'Cthulhu: Death May Die - Ithaqua, The Wind-Walker'
-    productCode: CMNDMD008
+    productCode: DMD008
     ean: '0889696016379'
     eanConfidence: confirmed
     category: board-game
@@ -1025,9 +1025,9 @@ products:
     url: https://store.asmodee.com/products/cthulhu-death-may-die-elder-one-box-ithaqua
     imageUrl: https://cdn.shopify.com/s/files/1/0694/1402/7563/files/DMD008-image0_2000.jpg?v=1722625668
     evidence: [ret-asmodee:cthulhu-death-may-die-elder-one-box-ithaqua, ret-gamenerdz:/cthulhu-death-may-die-ithaqua-the-wind-walker]
-  - id: cmon/CMNDRM001
+  - id: cmon/DRM001
     name: Dream On
-    productCode: CMNDRM001
+    productCode: DRM001
     ean: '0889696006844'
     eanConfidence: provisional
     category: board-game
@@ -1036,9 +1036,9 @@ products:
     url: https://www.cmon.com/products/dream-on/
     imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/DreamOn-thumb.jpg
     evidence: [mfr-cmon:dream-on, ret-gamenerdz:/dream-on]
-  - id: cmon/CMNDUN001
+  - id: cmon/DUN001
     name: 'Dune: War for Arrakis'
-    productCode: CMNDUN001
+    productCode: DUN001
     ean: '0889696016911'
     eanConfidence: confirmed
     category: board-game
@@ -1052,9 +1052,9 @@ products:
       - mfr-cmon:dune-war-for-arrakis-desert-was-exp-cmon-play
       - ret-asmodee:dune-war-for-arrakis
       - ret-gamenerdz:/dune-war-for-arrakis
-  - id: cmon/CMNDUN002
+  - id: cmon/DUN002
     name: 'Dune: War for Arrakis - The Spacing Guild Expansion'
-    productCode: CMNDUN002
+    productCode: DUN002
     ean: '0889696016928'
     eanConfidence: confirmed
     category: board-game
@@ -1064,9 +1064,9 @@ products:
     url: https://store.asmodee.com/products/dune-war-for-arrakis-the-spacing-guild
     imageUrl: https://cdn.shopify.com/s/files/1/0694/1402/7563/files/DUN002-image0_2000.jpg?v=1706310085
     evidence: [ret-asmodee:dune-war-for-arrakis-the-spacing-guild, ret-gamenerdz:/dune-war-for-arrakis-the-spacing-guild-expansion]
-  - id: cmon/CMNDUN003
+  - id: cmon/DUN003
     name: 'Dune: War for Arrakis: Desert War'
-    productCode: CMNDUN003
+    productCode: DUN003
     ean: '0889696019868'
     eanConfidence: provisional
     category: board-game
@@ -1074,9 +1074,9 @@ products:
     basis: {status: retailer, category: mapped, gameSystems: unknown}
     url: https://www.gamenerdz.com/dune-war-for-arrakis-desert-war-expansion
     evidence: [ret-gamenerdz:/dune-war-for-arrakis-desert-war-expansion]
-  - id: cmon/CMNETN001
+  - id: cmon/ETN001
     name: Ethnos 2nd Edition
-    productCode: CMNETN001
+    productCode: ETN001
     ean: '0889696019387'
     eanConfidence: confirmed
     category: board-game
@@ -1086,9 +1086,9 @@ products:
     url: https://www.cmon.com/products/ethnos-2nd-edition/
     imageUrl: https://www.cmon.com/wp-content/uploads/2024/09/Grid2_640x430px.png
     evidence: [mfr-cmon:ethnos-2nd-edition, ret-asmodee:ethnos-2nd-edition, ret-gamenerdz:/ethnos-2nd-edition]
-  - id: cmon/CMNGBLR004
+  - id: cmon/GBLR004
     name: 'Blood Rage: Mystics of Midgard Expansion'
-    productCode: CMNGBLR004
+    productCode: GBLR004
     ean: '0889696000484'
     eanConfidence: provisional
     category: board-game
@@ -1096,9 +1096,9 @@ products:
     basis: {status: retailer, category: mapped, gameSystems: unknown}
     url: https://www.gamenerdz.com/blood-rage-mystics-of-midgard-expansion
     evidence: [ret-gamenerdz:/blood-rage-mystics-of-midgard-expansion]
-  - id: cmon/CMNGIZ002
+  - id: cmon/GIZ002
     name: 'Gizmos: 2nd Edition'
-    productCode: CMNGIZ002
+    productCode: GIZ002
     ean: '0889696009883'
     eanConfidence: confirmed
     range: Gizmos
@@ -1109,9 +1109,9 @@ products:
     url: https://www.cmon.com/products/gizmos-second-edition/
     imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/Gizmos2ndEdition_ProductPage_Thumb_640x430.jpg
     evidence: [mfr-cmon:gizmos-second-edition, ret-asmodee:gizmos-2nd-edition, ret-gamenerdz:/gizmos-2nd-edition]
-  - id: cmon/CMNGOW001
+  - id: cmon/GOW001
     name: 'God of War: The Card Game'
-    productCode: CMNGOW001
+    productCode: GOW001
     ean: '0889696010032'
     eanConfidence: provisional
     category: board-game
@@ -1120,9 +1120,9 @@ products:
     url: https://www.cmon.com/products/god-of-war-the-card-game/
     imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/GodOfWar_ProductPage_Thumb_640x430__1_.jpg
     evidence: [mfr-cmon:god-of-war-the-card-game, ret-gamenerdz:/god-of-war-the-card-game-clearance]
-  - id: cmon/CMNGRZ002
+  - id: cmon/GRZ002
     name: 'The Grizzled: At Your Orders'
-    productCode: CMNGRZ002
+    productCode: GRZ002
     ean: '0889696000576'
     eanConfidence: provisional
     range: The Grizzled
@@ -1132,9 +1132,19 @@ products:
     url: https://www.cmon.com/products/the-grizzled-at-your-orders/
     imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/TheGrizzled_AtYourOrders__Thumb_640x430.jpg
     evidence: [mfr-cmon:the-grizzled-at-your-orders, ret-gamenerdz:/the-grizzled-at-your-orders]
-  - id: cmon/CMNGUF044
+  - id: cmon/GUF-PR06
+    name: 'Zombicide: Black Plague - Thundercats Pack #1'
+    productCode: GUF-PR06
+    ean: '0889696011725'
+    eanConfidence: provisional
+    category: board-game
+    status: current
+    basis: {status: retailer, category: mapped, gameSystems: unknown}
+    url: https://www.gamenerdz.com/zombicide-black-plague-thundercats-pack-1
+    evidence: [ret-gamenerdz:/zombicide-black-plague-thundercats-pack-1]
+  - id: cmon/GUF044
     name: 'Zombicide: White Death - Teenage Mutant Ninja Turtles - Timecrash Expansion'
-    productCode: CMNGUF044
+    productCode: GUF044
     ean: '0889696016607'
     eanConfidence: confirmed
     category: board-game
@@ -1146,9 +1156,9 @@ products:
     evidence:
       - ret-asmodee:zombicide-white-death-tmnt-time-crash
       - ret-gamenerdz:/zombicide-white-death-teenage-mutant-ninja-turtles-timecrash-expansion
-  - id: cmon/CMNGUF045
+  - id: cmon/GUF045
     name: 'Zombicide: White Death - Divine Beasts Expansion'
-    productCode: CMNGUF045
+    productCode: GUF045
     ean: '0889696017086'
     eanConfidence: provisional
     category: board-game
@@ -1156,9 +1166,9 @@ products:
     basis: {status: retailer, category: mapped, gameSystems: unknown}
     url: https://www.gamenerdz.com/zombicide-white-death-divine-beasts-expansion
     evidence: [ret-gamenerdz:/zombicide-white-death-divine-beasts-expansion]
-  - id: cmon/CMNGUF046
+  - id: cmon/GUF046
     name: 'Zombicide: White Death Climbers & Terrorcotta Pack'
-    productCode: CMNGUF046
+    productCode: GUF046
     ean: '0889696017093'
     eanConfidence: provisional
     category: board-game
@@ -1168,9 +1178,9 @@ products:
     url: https://store.asmodee.com/products/zombicide-white-death-climbers-terrorcotta-pack
     imageUrl: https://cdn.shopify.com/s/files/1/0694/1402/7563/files/GUF046-image0_2000.jpg?v=1733241875
     evidence: [ret-asmodee:zombicide-white-death-climbers-terrorcotta-pack]
-  - id: cmon/CMNGUF047
+  - id: cmon/GUF047
     name: 'Zombicide: White Death - Crossfire Pack Expansion'
-    productCode: CMNGUF047
+    productCode: GUF047
     ean: '0889696017109'
     eanConfidence: confirmed
     category: board-game
@@ -1180,19 +1190,9 @@ products:
     url: https://store.asmodee.com/products/zombicide-white-death-crossfire-pack
     imageUrl: https://cdn.shopify.com/s/files/1/0694/1402/7563/files/GUF047-image0_2000.jpg?v=1733241930
     evidence: [ret-asmodee:zombicide-white-death-crossfire-pack, ret-gamenerdz:/zombicide-white-death-crossfire-pack-expansion]
-  - id: cmon/CMNGUFPR06
-    name: 'Zombicide: Black Plague - Thundercats Pack #1'
-    productCode: CMNGUFPR06
-    ean: '0889696011725'
-    eanConfidence: provisional
-    category: board-game
-    status: current
-    basis: {status: retailer, category: mapped, gameSystems: unknown}
-    url: https://www.gamenerdz.com/zombicide-black-plague-thundercats-pack-1
-    evidence: [ret-gamenerdz:/zombicide-black-plague-thundercats-pack-1]
-  - id: cmon/CMNGUG034
+  - id: cmon/GUG034
     name: 'Zombicide: Dice - Orange'
-    productCode: CMNGUG034
+    productCode: GUG034
     ean: '0817009015887'
     eanConfidence: provisional
     category: game-accessory
@@ -1200,9 +1200,9 @@ products:
     basis: {status: retailer, category: mapped, gameSystems: unknown}
     url: https://www.gamenerdz.com/zombicide-dice-orange
     evidence: [ret-gamenerdz:/zombicide-dice-orange]
-  - id: cmon/CMNGUG062
+  - id: cmon/GUG062
     name: 'Zombicide: Guest Artist Survivor Sets - Special Guest Box 7 (Edouard Guiton)'
-    productCode: CMNGUG062
+    productCode: GUG062
     ean: '0817009018383'
     eanConfidence: provisional
     category: board-game
@@ -1210,9 +1210,9 @@ products:
     basis: {status: retailer, category: mapped, gameSystems: unknown}
     url: https://www.gamenerdz.com/zombicide-guest-artist-survivor-sets-special-guest-box-7-edouard-guiton
     evidence: [ret-gamenerdz:/zombicide-guest-artist-survivor-sets-special-guest-box-7-edouard-guiton]
-  - id: cmon/CMNGUG086
+  - id: cmon/GUG086
     name: 'Zombicide: Dice - White'
-    productCode: CMNGUG086
+    productCode: GUG086
     ean: '0817009019038'
     eanConfidence: provisional
     category: game-accessory
@@ -1220,9 +1220,9 @@ products:
     basis: {status: retailer, category: mapped, gameSystems: unknown}
     url: https://www.gamenerdz.com/zombicide-dice-white
     evidence: [ret-gamenerdz:/zombicide-dice-white]
-  - id: cmon/CMNJPB0001
+  - id: cmon/JPB0001
     name: Yokai Carnival
-    productCode: CMNJPB0001
+    productCode: JPB0001
     ean: '0889696019561'
     eanConfidence: provisional
     category: board-game
@@ -1232,9 +1232,9 @@ products:
     url: https://store.asmodee.com/products/yokai-carnival
     imageUrl: https://cdn.shopify.com/s/files/1/0694/1402/7563/files/JPB0001-image0_2000_caae4c96-d9b7-462e-96fc-e0e626b19243.jpg?v=1774374752
     evidence: [ret-asmodee:yokai-carnival]
-  - id: cmon/CMNKKS001
+  - id: cmon/KKS001
     name: Kick-Ass
-    productCode: CMNKKS001
+    productCode: KKS001
     ean: '0889696008497'
     eanConfidence: provisional
     category: board-game
@@ -1243,9 +1243,9 @@ products:
     url: https://www.cmon.com/products/kick-ass/
     imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/Thumbnail_Kick-Ass.jpg
     evidence: [mfr-cmon:kick-ass, ret-gamenerdz:/kick-ass-the-board-game]
-  - id: cmon/CMNLTM001
+  - id: cmon/LTM001
     name: Looney Tunes Mayhem
-    productCode: CMNLTM001
+    productCode: LTM001
     ean: '0889696010087'
     eanConfidence: confirmed
     range: Mayhem System
@@ -1256,9 +1256,9 @@ products:
     url: https://www.cmon.com/products/looney-tunes-mayhem/
     imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/thumb-2-1.jpg
     evidence: [mfr-cmon:looney-tunes-mayhem, ret-asmodee:looney-tunes-mayhem, ret-gamenerdz:/looney-tunes-mayhem]
-  - id: cmon/CMNMD015
+  - id: cmon/MD015
     name: 'Massive Darkness 2: Hellscape'
-    productCode: CMNMD015
+    productCode: MD015
     ean: '0889696012623'
     eanConfidence: confirmed
     range: Massive Darkness
@@ -1272,9 +1272,9 @@ products:
       - mfr-cmon:massive-darkness-2-hellscape
       - ret-asmodee:massive-darkness-2-hellscape
       - ret-gamenerdz:/massive-darkness-2-hellscape
-  - id: cmon/CMNMD016
+  - id: cmon/MD016
     name: 'Massive Darkness 2: Heavenfall'
-    productCode: CMNMD016
+    productCode: MD016
     ean: '0889696012630'
     eanConfidence: confirmed
     range: Massive Darkness
@@ -1288,9 +1288,9 @@ products:
       - mfr-cmon:heavenfall
       - ret-asmodee:massive-darkness-2-heavenfall
       - ret-gamenerdz:/massive-darkness-2-heavenfall-campaign-mode-expansion
-  - id: cmon/CMNMD017
+  - id: cmon/MD017
     name: 'Massive Darkness 2: Feyfolk'
-    productCode: CMNMD017
+    productCode: MD017
     ean: '0889696012647'
     eanConfidence: provisional
     range: Massive Darkness
@@ -1300,9 +1300,9 @@ products:
     url: https://www.cmon.com/products/feyfolk/
     imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/thumb-24.jpg
     evidence: [mfr-cmon:feyfolk, ret-gamenerdz:/massive-darkness-2-feyfolk-enemy-box]
-  - id: cmon/CMNMD018
+  - id: cmon/MD018
     name: 'Massive Darkness 2: Bards & Tinkerers VS Metal Angel'
-    productCode: CMNMD018
+    productCode: MD018
     ean: '0889696012654'
     eanConfidence: confirmed
     range: Massive Darkness
@@ -1316,9 +1316,9 @@ products:
       - mfr-cmon:bards-tinkerers-vs-metal-angel
       - ret-asmodee:massive-darkness-2-bards-and-tinkerers-vs-metal-angel
       - ret-gamenerdz:/massive-darkness-2-bards-tinkerers-vs-metal-angel-heroes-monster-set
-  - id: cmon/CMNMD019
+  - id: cmon/MD019
     name: 'Massive Darkness 2: Monks & Necromancers VS Paragon'
-    productCode: CMNMD019
+    productCode: MD019
     ean: '0889696012661'
     eanConfidence: provisional
     range: Massive Darkness
@@ -1328,9 +1328,9 @@ products:
     url: https://www.cmon.com/products/necromancers-vs-paragon/
     imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/thumb-23.jpg
     evidence: [mfr-cmon:necromancers-vs-paragon, ret-gamenerdz:/massive-darkness-2-monks-necromancers-vs-paragon-heroes-monster-set]
-  - id: cmon/CMNMD020
+  - id: cmon/MD020
     name: 'Massive Darkness 2: Gates of Hell'
-    productCode: CMNMD020
+    productCode: MD020
     ean: '0889696012678'
     eanConfidence: confirmed
     range: Massive Darkness
@@ -1344,9 +1344,9 @@ products:
       - mfr-cmon:gates-of-hell
       - ret-asmodee:massive-darkness-2-gates-of-hell
       - ret-gamenerdz:/massive-darkness-2-gates-of-hell-enemy-box
-  - id: cmon/CMNMD021
+  - id: cmon/MD021
     name: 'Massive Darkness 2: Upgrade Pack'
-    productCode: CMNMD021
+    productCode: MD021
     ean: '0889696013446'
     eanConfidence: provisional
     range: Massive Darkness
@@ -1356,9 +1356,9 @@ products:
     url: https://www.cmon.com/products/upgrade-pack/
     imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/thumb-22.jpg
     evidence: [mfr-cmon:upgrade-pack, ret-gamenerdz:/massive-darkness-2-upgrade-pack]
-  - id: cmon/CMNMD111
+  - id: cmon/MD111
     name: 'Massive Darkness: Original Tiles Set'
-    productCode: CMNMD111
+    productCode: MD111
     range: Massive Darkness
     category: board-game
     status: current
@@ -1366,9 +1366,9 @@ products:
     url: https://www.cmon.com/products/original-tiles-pack/
     imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/thumb-2-6.jpg
     evidence: [mfr-cmon:original-tiles-pack, ret-gamenerdz:/massive-darkness-2-original-tiles-set]
-  - id: cmon/CMNMDA001
+  - id: cmon/MDA001
     name: Modern Art
-    productCode: CMNMDA001
+    productCode: MDA001
     ean: '0889696005793'
     eanConfidence: confirmed
     range: Modern Art
@@ -1379,9 +1379,9 @@ products:
     url: https://www.cmon.com/products/modern-art/
     imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/ModernArt-thumb-1.jpg
     evidence: [mfr-cmon:modern-art, ret-asmodee:modern-art, ret-gamenerdz:/modern-art]
-  - id: cmon/CMNMGS001
+  - id: cmon/MGS001
     name: 'Metal Gear Solid: The Board Game'
-    productCode: CMNMGS001
+    productCode: MGS001
     ean: '0889696015976'
     eanConfidence: confirmed
     category: board-game
@@ -1391,9 +1391,9 @@ products:
     url: https://www.cmon.com/products/metal-gear-solid-the-board-game/
     imageUrl: https://www.cmon.com/wp-content/uploads/2024/01/Thumb-1-2.png
     evidence: [mfr-cmon:metal-gear-solid-the-board-game, ret-asmodee:metal-gear-solid, ret-gamenerdz:/metal-gear-solid-the-board-game]
-  - id: cmon/CMNMKD002
+  - id: cmon/MKD002
     name: 'Munchkin Dungeon: Side Quest'
-    productCode: CMNMKD002
+    productCode: MKD002
     ean: '0889696010445'
     eanConfidence: confirmed
     range: Munchkin Dungeon
@@ -1404,9 +1404,9 @@ products:
     url: https://www.cmon.com/products/side-quest/
     imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/Side_Quest_-_Thumb.jpg
     evidence: [mfr-cmon:side-quest, ret-asmodee:munchkin-dungeon-side-quest, ret-gamenerdz:/munchkin-dungeon-side-quest-expansion]
-  - id: cmon/CMNMKD003
+  - id: cmon/MKD003
     name: 'Munchkin Dungeon: Cthulhu'
-    productCode: CMNMKD003
+    productCode: MKD003
     ean: '0889696010452'
     eanConfidence: provisional
     range: Munchkin Dungeon
@@ -1416,9 +1416,9 @@ products:
     url: https://www.cmon.com/products/cthulhu/
     imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/Munchkin_Dungeon_Cthulhu_-_Thumb.jpg
     evidence: [mfr-cmon:cthulhu, ret-gamenerdz:/munchkin-dungeon-cthulhu-expansion]
-  - id: cmon/CMNMKD004
+  - id: cmon/MKD004
     name: 'Munchkin Dungeon: Board Silly'
-    productCode: CMNMKD004
+    productCode: MKD004
     ean: '0889696010469'
     eanConfidence: provisional
     range: Munchkin Dungeon
@@ -1428,9 +1428,9 @@ products:
     url: https://www.cmon.com/products/board-silly/
     imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/Munchkin_Dungeon_Board_Silly_-_Thumb.jpg
     evidence: [mfr-cmon:board-silly, ret-gamenerdz:/munchkin-dungeon-board-silly-expansion]
-  - id: cmon/CMNMMV001
+  - id: cmon/MMV001
     name: 'Marvel Multiverse RPG: Heroic Dice Set'
-    productCode: CMNMMV001
+    productCode: MMV001
     ean: '0889696017338'
     eanConfidence: provisional
     category: game-accessory
@@ -1440,9 +1440,9 @@ products:
     url: https://store.asmodee.com/products/marvel-multiverse-heroic-dice-set
     imageUrl: https://cdn.shopify.com/s/files/1/0694/1402/7563/files/MMV001-image0_2000.jpg?v=1693597966
     evidence: [ret-asmodee:marvel-multiverse-heroic-dice-set]
-  - id: cmon/CMNMNL001
+  - id: cmon/MNL001
     name: Monolyth
-    productCode: CMNMNL001
+    productCode: MNL001
     ean: '0889696010070'
     eanConfidence: provisional
     category: board-game
@@ -1451,9 +1451,9 @@ products:
     url: https://www.cmon.com/products/monolyth/
     imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/Thumb_-1.png
     evidence: [mfr-cmon:monolyth, ret-gamenerdz:/monolyth]
-  - id: cmon/CMNMOR001
+  - id: cmon/MOR001
     name: Mordred
-    productCode: CMNMOR001
+    productCode: MOR001
     ean: '0889696016997'
     eanConfidence: provisional
     category: board-game
@@ -1463,9 +1463,9 @@ products:
     url: https://www.cmon.com/products/mordred/
     imageUrl: https://www.cmon.com/wp-content/uploads/2024/10/Thumb.png
     evidence: [mfr-cmon:mordred, ret-asmodee:mordred]
-  - id: cmon/CMNMOR002
+  - id: cmon/MOR002
     name: Mordred - Old Enemies
-    productCode: CMNMOR002
+    productCode: MOR002
     ean: '0889696017000'
     eanConfidence: provisional
     category: board-game
@@ -1475,9 +1475,9 @@ products:
     url: https://store.asmodee.com/products/mordred-old-enemies
     imageUrl: https://cdn.shopify.com/s/files/1/0694/1402/7563/files/MOR002-image0_2000.jpg?v=1796827549
     evidence: [ret-asmodee:mordred-old-enemies]
-  - id: cmon/CMNMUN002
+  - id: cmon/MUN002
     name: Rise of the Black Panther
-    productCode: CMNMUN002
+    productCode: MUN002
     ean: '0889696011732'
     eanConfidence: confirmed
     range: Marvel United
@@ -1491,9 +1491,9 @@ products:
       - mfr-cmon:rise-of-the-black-panther
       - ret-asmodee:marvel-united-rise-of-the-black-panther
       - ret-gamenerdz:/marvel-united-rise-of-the-black-panther-expansion
-  - id: cmon/CMNMUN003
+  - id: cmon/MUN003
     name: Enter the Spider-Verse
-    productCode: CMNMUN003
+    productCode: MUN003
     ean: '0889696011749'
     eanConfidence: provisional
     range: Marvel United
@@ -1504,9 +1504,9 @@ products:
     url: https://www.cmon.com/products/enter-the-spider-verse/
     imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/thumb-2-2.jpg
     evidence: [mfr-cmon:enter-the-spider-verse, ret-asmodee:marvel-united-enter-the-spider-verse]
-  - id: cmon/CMNMUN005
+  - id: cmon/MUN005
     name: Guardians of the Galaxy Remix
-    productCode: CMNMUN005
+    productCode: MUN005
     ean: '0889696011763'
     eanConfidence: confirmed
     range: Marvel United
@@ -1520,9 +1520,9 @@ products:
       - mfr-cmon:guardians-of-the-galaxy-remix
       - ret-asmodee:marvel-united-guardians-of-the-galaxy-remix
       - ret-gamenerdz:/marvel-united-guardians-of-the-galaxy-remix-expansion-retail-edition
-  - id: cmon/CMNMUN012
+  - id: cmon/MUN012
     name: Blue Team
-    productCode: CMNMUN012
+    productCode: MUN012
     ean: '0889696005335'
     eanConfidence: provisional
     range: Marvel United
@@ -1533,9 +1533,9 @@ products:
     url: https://www.cmon.com/products/blue-team/
     imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/thumb-10.jpg
     evidence: [mfr-cmon:blue-team, ret-asmodee:marvel-united-x-men-blue-team]
-  - id: cmon/CMNMUN013
+  - id: cmon/MUN013
     name: Gold Team
-    productCode: CMNMUN013
+    productCode: MUN013
     ean: '0889696005342'
     eanConfidence: confirmed
     range: Marvel United
@@ -1549,9 +1549,9 @@ products:
       - mfr-cmon:gold-team
       - ret-asmodee:marvel-united-x-men-gold-team
       - ret-gamenerdz:/marvel-united-x-men-gold-team-expansion-retail-edition
-  - id: cmon/CMNMUN014
+  - id: cmon/MUN014
     name: Deadpool
-    productCode: CMNMUN014
+    productCode: MUN014
     ean: '0889696005359'
     eanConfidence: provisional
     range: Marvel United
@@ -1561,9 +1561,9 @@ products:
     url: https://www.cmon.com/products/deadpool/
     imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/thumb-1-3.jpg
     evidence: [mfr-cmon:deadpool, ret-gamenerdz:/marvel-united-deadpool-expansion-retail-edition]
-  - id: cmon/CMNMUN016
+  - id: cmon/MUN016
     name: 'Marvel United: Multiverse'
-    productCode: CMNMUN016
+    productCode: MUN016
     ean: '0889696017253'
     eanConfidence: provisional
     range: Marvel United
@@ -1577,9 +1577,9 @@ products:
       - mfr-cmon:marvel-united-multiverse
       - ret-asmodee:marvel-united-multiverse-core-box
       - ret-gamenerdz:/marvel-united-multiverse-core-box
-  - id: cmon/CMNMUN017
+  - id: cmon/MUN017
     name: 'Marvel United: Civil War Expansion'
-    productCode: CMNMUN017
+    productCode: MUN017
     ean: '0889696017260'
     eanConfidence: confirmed
     category: board-game
@@ -1589,17 +1589,17 @@ products:
     url: https://store.asmodee.com/products/marvel-united-civil-war
     imageUrl: https://cdn.shopify.com/s/files/1/0694/1402/7563/files/MUN017-image1_2000.jpg?v=1717594057
     evidence: [ret-asmodee:marvel-united-civil-war, ret-gamenerdz:/marvel-united-civil-war-expansion]
-  - id: cmon/CMNMUN018
+  - id: cmon/MUN018
     name: 'Marvel United: Maximum Carnage Expansion'
-    productCode: CMNMUN018
+    productCode: MUN018
     category: board-game
     status: current
     basis: {status: retailer, category: mapped, gameSystems: unknown}
     url: https://www.gamenerdz.com/marvel-united-maximum-carnage-expansion
     evidence: [ret-gamenerdz:/marvel-united-maximum-carnage-expansion]
-  - id: cmon/CMNMUN019
+  - id: cmon/MUN019
     name: 'Marvel United: World War Hulk Expansion'
-    productCode: CMNMUN019
+    productCode: MUN019
     ean: '0889696017284'
     eanConfidence: provisional
     category: board-game
@@ -1607,9 +1607,9 @@ products:
     basis: {status: retailer, category: mapped, gameSystems: unknown}
     url: https://www.gamenerdz.com/marvel-united-world-war-hulk-expansion
     evidence: [ret-gamenerdz:/marvel-united-world-war-hulk-expansion]
-  - id: cmon/CMNMUN103
+  - id: cmon/MUN103
     name: 'Marvel United: Enter the Spider-Verse Expansion Kickstarter Exclusive'
-    productCode: CMNMUN103
+    productCode: MUN103
     ean: '0889696011848'
     eanConfidence: provisional
     category: board-game
@@ -1617,9 +1617,9 @@ products:
     basis: {status: retailer, category: mapped, gameSystems: unknown}
     url: https://www.gamenerdz.com/marvel-united-enter-the-spider-verse-expansion-kickstarter-exclusive
     evidence: [ret-gamenerdz:/marvel-united-enter-the-spider-verse-expansion-kickstarter-exclusive]
-  - id: cmon/CMNMUN104
+  - id: cmon/MUN104
     name: 'Marvel United: Tales of Asgard Expansion'
-    productCode: CMNMUN104
+    productCode: MUN104
     ean: '0889696011855'
     eanConfidence: provisional
     category: board-game
@@ -1627,9 +1627,9 @@ products:
     basis: {status: retailer, category: mapped, gameSystems: unknown}
     url: https://www.gamenerdz.com/marvel-united-tales-of-asgard-expansion
     evidence: [ret-gamenerdz:/marvel-united-tales-of-asgard-expansion]
-  - id: cmon/CMNMUN112
+  - id: cmon/MUN112
     name: 'Marvel United: X-Men - Blue Team Expansion Kickstarter Exclusive'
-    productCode: CMNMUN112
+    productCode: MUN112
     ean: '0889696005366'
     eanConfidence: provisional
     category: board-game
@@ -1637,9 +1637,9 @@ products:
     basis: {status: retailer, category: mapped, gameSystems: unknown}
     url: https://www.gamenerdz.com/marvel-united-x-men-blue-team-expansion-kickstarter-exclusive
     evidence: [ret-gamenerdz:/marvel-united-x-men-blue-team-expansion-kickstarter-exclusive]
-  - id: cmon/CMNMUN113
+  - id: cmon/MUN113
     name: 'Marvel United: X-Men - Gold Team Expansion'
-    productCode: CMNMUN113
+    productCode: MUN113
     ean: '0889696005373'
     eanConfidence: provisional
     category: board-game
@@ -1647,9 +1647,9 @@ products:
     basis: {status: retailer, category: mapped, gameSystems: unknown}
     url: https://www.gamenerdz.com/marvel-united-x-men-gold-team-expansion
     evidence: [ret-gamenerdz:/marvel-united-x-men-gold-team-expansion]
-  - id: cmon/CMNMUN114
+  - id: cmon/MUN114
     name: 'Marvel United: Deadpool Expansion Kickstarter Exclusive'
-    productCode: CMNMUN114
+    productCode: MUN114
     ean: '0889696005380'
     eanConfidence: provisional
     category: board-game
@@ -1657,9 +1657,9 @@ products:
     basis: {status: retailer, category: mapped, gameSystems: unknown}
     url: https://www.gamenerdz.com/marvel-united-deadpool-expansion-kickstarter-exclusive
     evidence: [ret-gamenerdz:/marvel-united-deadpool-expansion-kickstarter-exclusive]
-  - id: cmon/CMNMUNKS20
+  - id: cmon/MUNKS20
     name: 'Marvel United: X-Men - Cardboard Locations'
-    productCode: CMNMUNKS20
+    productCode: MUNKS20
     ean: '0889696013910'
     eanConfidence: provisional
     category: game-accessory
@@ -1667,9 +1667,9 @@ products:
     basis: {status: retailer, category: mapped, gameSystems: unknown}
     url: https://www.gamenerdz.com/marvel-united-x-men-cardboard-locations
     evidence: [ret-gamenerdz:/marvel-united-x-men-cardboard-locations]
-  - id: cmon/CMNMUNKS21
+  - id: cmon/MUNKS21
     name: 'Marvel United: X-Men - Cardboard Villain Dashboards'
-    productCode: CMNMUNKS21
+    productCode: MUNKS21
     ean: '0889696013927'
     eanConfidence: provisional
     category: game-accessory
@@ -1677,9 +1677,9 @@ products:
     basis: {status: retailer, category: mapped, gameSystems: unknown}
     url: https://www.gamenerdz.com/marvel-united-x-men-cardboard-villain-dashboards
     evidence: [ret-gamenerdz:/marvel-united-x-men-cardboard-villain-dashboards]
-  - id: cmon/CMNMUNKS22
+  - id: cmon/MUNKS22
     name: 'Marvel United: Classic Cardboard Villain Dashboards'
-    productCode: CMNMUNKS22
+    productCode: MUNKS22
     ean: '0889696013934'
     eanConfidence: provisional
     category: game-accessory
@@ -1687,9 +1687,9 @@ products:
     basis: {status: retailer, category: mapped, gameSystems: unknown}
     url: https://www.gamenerdz.com/marvel-united-classic-cardboard-villain-dashboards
     evidence: [ret-gamenerdz:/marvel-united-classic-cardboard-villain-dashboards]
-  - id: cmon/CMNMZB002
+  - id: cmon/MZB002
     name: Marvel Zombies - A Zombicide Game
-    productCode: CMNMZB002
+    productCode: MZB002
     ean: '0889696014665'
     eanConfidence: confirmed
     range: 'Marvel Zombies: A Zombicide Game'
@@ -1703,9 +1703,9 @@ products:
       - mfr-cmon:marvel-zombies-a-zombicide-game
       - ret-asmodee:marvel-zombies-core-box
       - ret-gamenerdz:/marvel-zombies-a-zombicide-game-core
-  - id: cmon/CMNMZB003
+  - id: cmon/MZB003
     name: 'Marvel Zombies: X-Men Resistance'
-    productCode: CMNMZB003
+    productCode: MZB003
     ean: '0889696014672'
     eanConfidence: confirmed
     range: 'Marvel Zombies: A Zombicide Game'
@@ -1719,9 +1719,9 @@ products:
       - mfr-cmon:x-men-resistance
       - ret-asmodee:marvel-zombies-x-men-resistance-core-box
       - ret-gamenerdz:/marvel-zombies-x-men-resistance-core-box
-  - id: cmon/CMNMZB004
+  - id: cmon/MZB004
     name: 'Marvel Zombies: Fantastic 4 : Under Siege'
-    productCode: CMNMZB004
+    productCode: MZB004
     ean: '0889696014689'
     eanConfidence: confirmed
     range: 'Marvel Zombies: A Zombicide Game'
@@ -1735,9 +1735,9 @@ products:
       - mfr-cmon:fantastic-4-under-siege
       - ret-asmodee:marvel-zombies-fantastic-4-under-siege
       - ret-gamenerdz:/marvel-zombies-fantastic-4-under-siege-expansion
-  - id: cmon/CMNMZB005
+  - id: cmon/MZB005
     name: 'Marvel Zombies: Hydra Resurrection'
-    productCode: CMNMZB005
+    productCode: MZB005
     ean: '0889696014696'
     eanConfidence: confirmed
     range: 'Marvel Zombies: A Zombicide Game'
@@ -1751,9 +1751,9 @@ products:
       - mfr-cmon:hydra-resurrection
       - ret-asmodee:marvel-zombies-hydra-resurrection
       - ret-gamenerdz:/marvel-zombies-hydra-resurrection-expansion
-  - id: cmon/CMNMZB006
+  - id: cmon/MZB006
     name: 'Marvel Zombies: Clash of the Sinister Six'
-    productCode: CMNMZB006
+    productCode: MZB006
     ean: '0889696014702'
     eanConfidence: confirmed
     range: 'Marvel Zombies: A Zombicide Game'
@@ -1767,9 +1767,9 @@ products:
       - mfr-cmon:clash-of-the-sinister-six
       - ret-asmodee:marvel-zombies-clash-of-the-sinister-six
       - ret-gamenerdz:/marvel-zombies-clash-of-the-sinister-six-expansion
-  - id: cmon/CMNMZB007
+  - id: cmon/MZB007
     name: 'Marvel Zombies: Guardians of the Galaxy Set'
-    productCode: CMNMZB007
+    productCode: MZB007
     ean: '0889696014719'
     eanConfidence: confirmed
     range: 'Marvel Zombies: A Zombicide Game'
@@ -1783,9 +1783,9 @@ products:
       - mfr-cmon:guardians-of-the-galaxy
       - ret-asmodee:marvel-zombies-guardians-of-the-galaxy-set
       - ret-gamenerdz:/marvel-zombies-guardians-of-the-galaxy-set-expansion
-  - id: cmon/CMNMZBKS03
+  - id: cmon/MZBKS03
     name: 'Marvel Zombies: Artist''s Special Edition Set (Kickstarter Edition)'
-    productCode: CMNMZBKS03
+    productCode: MZBKS03
     ean: '0889696014795'
     eanConfidence: provisional
     category: board-game
@@ -1793,9 +1793,9 @@ products:
     basis: {status: retailer, category: mapped, gameSystems: unknown}
     url: https://www.gamenerdz.com/marvel-zombies-artists-special-edition-set-kickstarter-edition
     evidence: [ret-gamenerdz:/marvel-zombies-artists-special-edition-set-kickstarter-edition]
-  - id: cmon/CMNMZBKS06
+  - id: cmon/MZBKS06
     name: 'Marvel Zombies: Sentinel Strike (Kickstarter Edition)'
-    productCode: CMNMZBKS06
+    productCode: MZBKS06
     ean: '0889696014825'
     eanConfidence: provisional
     category: board-game
@@ -1803,9 +1803,9 @@ products:
     basis: {status: retailer, category: mapped, gameSystems: unknown}
     url: https://www.gamenerdz.com/marvel-zombies-sentinel-strike-kickstarter-edition
     evidence: [ret-gamenerdz:/marvel-zombies-sentinel-strike-kickstarter-edition]
-  - id: cmon/CMNNVE001
+  - id: cmon/NVE001
     name: Nova Era
-    productCode: CMNNVE001
+    productCode: NVE001
     ean: '0889696016973'
     eanConfidence: provisional
     category: board-game
@@ -1814,9 +1814,9 @@ products:
     url: https://www.cmon.com/products/nova-era/
     imageUrl: https://www.cmon.com/wp-content/uploads/2024/09/NovaEra_Grid.png
     evidence: [mfr-cmon:nova-era, ret-gamenerdz:/nova-era]
-  - id: cmon/CMNNYA001
+  - id: cmon/NYA001
     name: Nyakuza
-    productCode: CMNNYA001
+    productCode: NYA001
     ean: '0889696019394'
     eanConfidence: provisional
     category: board-game
@@ -1825,9 +1825,9 @@ products:
     url: https://www.cmon.com/products/nyakuza/
     imageUrl: https://www.cmon.com/wp-content/uploads/2024/09/Grid2_640x430px-2.png
     evidence: [mfr-cmon:nyakuza, ret-gamenerdz:/nyakuza]
-  - id: cmon/CMNPEA001
+  - id: cmon/PEA001
     name: Peanuts Talent Show!
-    productCode: CMNPEA001
+    productCode: PEA001
     ean: '0889696020727'
     eanConfidence: confirmed
     category: board-game
@@ -1837,9 +1837,9 @@ products:
     url: https://www.cmon.com/products/peanuts-talent-show/
     imageUrl: https://www.cmon.com/wp-content/uploads/2025/09/Grid_640x430px-1.png
     evidence: [mfr-cmon:peanuts-talent-show, ret-asmodee:peanuts-talent-show, ret-gamenerdz:/peanuts-talent-show]
-  - id: cmon/CMNRPMMV003
+  - id: cmon/RP-MMV003
     name: Marvel Multiverse RPG Narrator Bundle
-    productCode: CMNRPMMV003
+    productCode: RP-MMV003
     ean: '0889696018502'
     eanConfidence: provisional
     status: current
@@ -1848,9 +1848,9 @@ products:
     url: https://store.asmodee.com/products/marvel-multiverse-rpg-narrator-bundle
     imageUrl: https://cdn.shopify.com/s/files/1/0694/1402/7563/files/RP-MMV003-image0_2000.jpg?v=1759351740
     evidence: [ret-asmodee:marvel-multiverse-rpg-narrator-bundle]
-  - id: cmon/CMNRPMMV004
+  - id: cmon/RP-MMV004
     name: 'Marvel Multiverse RPG Narrator Bundle: X-Men'
-    productCode: CMNRPMMV004
+    productCode: RP-MMV004
     ean: '0889696018519'
     eanConfidence: provisional
     status: current
@@ -1859,9 +1859,9 @@ products:
     url: https://store.asmodee.com/products/marvel-multiverse-rpg-narrator-bundle-x-men
     imageUrl: https://cdn.shopify.com/s/files/1/0694/1402/7563/files/RP-MMV004-image0_2000.jpg?v=1759435418
     evidence: [ret-asmodee:marvel-multiverse-rpg-narrator-bundle-x-men]
-  - id: cmon/CMNRPMMV005
+  - id: cmon/RP-MMV005
     name: 'Marvel Multiverse RPG: 2D Mini Pack 1'
-    productCode: CMNRPMMV005
+    productCode: RP-MMV005
     ean: '0889696018786'
     eanConfidence: provisional
     category: game-accessory
@@ -1871,9 +1871,9 @@ products:
     url: https://store.asmodee.com/products/marvel-multiverse-rpg-2d-mini-pack-1
     imageUrl: https://cdn.shopify.com/s/files/1/0694/1402/7563/files/RP-MMV005-image0_2000.jpg?v=1736435342
     evidence: [ret-asmodee:marvel-multiverse-rpg-2d-mini-pack-1]
-  - id: cmon/CMNRPMMV006
+  - id: cmon/RP-MMV006
     name: 'Marvel Multiverse RPG: 2D Mini Pack 2'
-    productCode: CMNRPMMV006
+    productCode: RP-MMV006
     ean: '0889696018793'
     eanConfidence: provisional
     category: game-accessory
@@ -1883,9 +1883,9 @@ products:
     url: https://store.asmodee.com/products/marvel-multiverse-rpg-2d-mini-pack-2
     imageUrl: https://cdn.shopify.com/s/files/1/0694/1402/7563/files/RP-MMV006-image0_2000.jpg?v=1736435405
     evidence: [ret-asmodee:marvel-multiverse-rpg-2d-mini-pack-2]
-  - id: cmon/CMNRPMMV007
+  - id: cmon/RP-MMV007
     name: 'Marvel Multiverse RPG: X-Men Dice Set'
-    productCode: CMNRPMMV007
+    productCode: RP-MMV007
     category: game-accessory
     status: current
     availability: in_stock
@@ -1893,9 +1893,9 @@ products:
     url: https://store.asmodee.com/products/marvel-multiverse-rpg-x-men-dice-set
     imageUrl: https://cdn.shopify.com/s/files/1/0694/1402/7563/files/RP-MMV007-image0_2000.jpg?v=1736435450
     evidence: [ret-asmodee:marvel-multiverse-rpg-x-men-dice-set]
-  - id: cmon/CMNRPZ001
+  - id: cmon/RPZ001
     name: 'Zombicide Chronicles RPG: Core Book'
-    productCode: CMNRPZ001
+    productCode: RPZ001
     ean: '0889696011688'
     eanConfidence: provisional
     category: book
@@ -1903,9 +1903,9 @@ products:
     basis: {status: retailer, category: code, gameSystems: unknown}
     url: https://www.gamenerdz.com/zombicide-chronicles-rpg-core-book
     evidence: [ret-gamenerdz:/zombicide-chronicles-rpg-core-book]
-  - id: cmon/CMNRPZ002
+  - id: cmon/RPZ002
     name: 'Zombicide Chronicles RPG: Gamemaster Starter Kit'
-    productCode: CMNRPZ002
+    productCode: RPZ002
     ean: '0889696011695'
     eanConfidence: provisional
     category: game-accessory
@@ -1913,9 +1913,9 @@ products:
     basis: {status: retailer, category: code, gameSystems: unknown}
     url: https://www.gamenerdz.com/zombicide-chronicles-rpg-gamemaster-starter-kit
     evidence: [ret-gamenerdz:/zombicide-chronicles-rpg-gamemaster-starter-kit]
-  - id: cmon/CMNRPZ003
+  - id: cmon/RPZ003
     name: 'Zombicide Chronicles RPG: Stories from the Outbreak - Mission Compendium'
-    productCode: CMNRPZ003
+    productCode: RPZ003
     ean: '0889696011701'
     eanConfidence: confirmed
     category: book
@@ -1927,9 +1927,9 @@ products:
     evidence:
       - ret-asmodee:zombicide-chronicles-rpg-mission-compendium
       - ret-gamenerdz:/zombicide-chronicles-rpg-stories-from-the-outbreak-mission-compendium
-  - id: cmon/CMNRPZ004
+  - id: cmon/RPZ004
     name: 'Zombicide Chronicles RPG: Field Guide'
-    productCode: CMNRPZ004
+    productCode: RPZ004
     ean: '0889696011718'
     eanConfidence: provisional
     category: book
@@ -1937,9 +1937,9 @@ products:
     basis: {status: retailer, category: code, gameSystems: unknown}
     url: https://www.gamenerdz.com/zombicide-chronicles-rpg-field-guide
     evidence: [ret-gamenerdz:/zombicide-chronicles-rpg-field-guide]
-  - id: cmon/CMNRSU001
+  - id: cmon/RSU001
     name: Rising Sun
-    productCode: CMNRSU001
+    productCode: RSU001
     ean: '0889696003799'
     eanConfidence: provisional
     category: board-game
@@ -1947,9 +1947,9 @@ products:
     basis: {status: retailer, category: mapped, gameSystems: unknown}
     url: https://www.gamenerdz.com/rising-sun
     evidence: [ret-gamenerdz:/rising-sun]
-  - id: cmon/CMNRSU003
+  - id: cmon/RSU003
     name: 'Rising Sun: Dynasty Invasion'
-    productCode: CMNRSU003
+    productCode: RSU003
     ean: '0889696007230'
     eanConfidence: provisional
     category: board-game
@@ -1957,9 +1957,9 @@ products:
     basis: {status: retailer, category: mapped, gameSystems: unknown}
     url: https://www.gamenerdz.com/rising-sun-dynasty-invasion
     evidence: [ret-gamenerdz:/rising-sun-dynasty-invasion]
-  - id: cmon/CMNRSU005
+  - id: cmon/RSU005
     name: 'Rising Sun: Art Book'
-    productCode: CMNRSU005
+    productCode: RSU005
     ean: '9781941427132'
     eanConfidence: provisional
     category: book
@@ -1969,9 +1969,9 @@ products:
     url: https://store.asmodee.com/products/rising-sun-art-book
     imageUrl: https://cdn.shopify.com/s/files/1/0694/1402/7563/files/RSU005-image1_2000.jpg?v=1697809097
     evidence: [ret-asmodee:rising-sun-art-book]
-  - id: cmon/CMNSAQ003
+  - id: cmon/SAQ003
     name: 'Starcadia Quest: Build-a-Robot Expansion'
-    productCode: CMNSAQ003
+    productCode: SAQ003
     ean: '0889696008756'
     eanConfidence: provisional
     category: board-game
@@ -1979,9 +1979,9 @@ products:
     basis: {status: retailer, category: mapped, gameSystems: unknown}
     url: https://www.gamenerdz.com/starcadia-quest-build-a-robot-expansion
     evidence: [ret-gamenerdz:/starcadia-quest-build-a-robot-expansion]
-  - id: cmon/CMNSBD001
+  - id: cmon/SBD001
     name: 'Scooby-Doo: the Board Game'
-    productCode: CMNSBD001
+    productCode: SBD001
     ean: '0889696010681'
     eanConfidence: provisional
     category: board-game
@@ -1990,9 +1990,9 @@ products:
     url: https://www.cmon.com/products/scooby-doo-the-board-game/
     imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/thumb-3-1.jpg
     evidence: [mfr-cmon:scooby-doo-the-board-game, ret-gamenerdz:/scooby-doo-the-board-game]
-  - id: cmon/CMNSHF004
+  - id: cmon/SHF004
     name: Sheriff of Nottingham 2nd Edition
-    productCode: CMNSHF004
+    productCode: SHF004
     ean: '0889696011367'
     eanConfidence: provisional
     category: board-game
@@ -2001,9 +2001,9 @@ products:
     url: https://www.cmon.com/products/sheriff-of-nottingham-2nd-edition/
     imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/Sheriff_2ed_THUMB.jpg
     evidence: [mfr-cmon:sheriff-of-nottingham-2nd-edition, ret-gamenerdz:/sheriff-of-nottingham-2nd-edition]
-  - id: cmon/CMNSIF001A
+  - id: cmon/SIF001A
     name: 'Stark: Starter Set'
-    productCode: CMNSIF001A
+    productCode: SIF001A
     ean: '0889696012364'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -2019,9 +2019,9 @@ products:
     url: https://www.cmon.com/products/stark-starter-set/
     imageUrl: https://cdn.shopify.com/s/files/1/0899/3895/2508/files/SIF001A-StarterSet-3DBOX-STANDINGL_ee790641-6ed2-4968-932f-e690cd95f2b1.png?v=1774893145
     evidence: [legacy-catalog:cmon/asoiaf/stark/stark-starter-set, mfr-cmon-play:sif-stark-starter-set, mfr-cmon:stark-starter-set]
-  - id: cmon/CMNSIF001B
+  - id: cmon/SIF001B
     name: 'Lannister: Starter Set'
-    productCode: CMNSIF001B
+    productCode: SIF001B
     ean: '0889696012371'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -2040,9 +2040,9 @@ products:
       - legacy-catalog:cmon/asoiaf/lannister/lannister-starter-set
       - mfr-cmon-play:sif-lannister-starter-set
       - mfr-cmon:lannister-starter-set
-  - id: cmon/CMNSIF002
+  - id: cmon/SIF002
     name: 'Night’s Watch: Starter Set'
-    productCode: CMNSIF002
+    productCode: SIF002
     ean: '0889696008183'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -2059,9 +2059,9 @@ products:
       - mfr-cmon-play:sif-nights-watch-starter-set
       - mfr-cmon:nights-watch-starter-set
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-starter-set-nights-watch
-  - id: cmon/CMNSIF003
+  - id: cmon/SIF003
     name: 'Free Folk: Starter Set'
-    productCode: CMNSIF003
+    productCode: SIF003
     ean: '0889696005557'
     eanConfidence: confirmed
     additionalEans: ['0008896960057']
@@ -2082,9 +2082,9 @@ products:
       - mfr-cmon-play:sif-free-folk-starter-set
       - mfr-cmon:free-folk-starter-set
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-starter-set-free-folk
-  - id: cmon/CMNSIF005
+  - id: cmon/SIF005
     name: 'Bolton: Starter Set'
-    productCode: CMNSIF005
+    productCode: SIF005
     ean: '0889696014320'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -2104,9 +2104,9 @@ products:
       - mfr-cmon-play:sif-bolton-starter-set
       - mfr-cmon:bolton-starter-set
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-bolton-starter-set
-  - id: cmon/CMNSIF006
+  - id: cmon/SIF006
     name: 'Targaryen: Starter Set'
-    productCode: CMNSIF006
+    productCode: SIF006
     ean: '0889696009524'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -2126,9 +2126,9 @@ products:
       - mfr-cmon-play:sif-targaryen-starter-set
       - mfr-cmon:targaryen-starter-set
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-targaryen-starter-set
-  - id: cmon/CMNSIF007
+  - id: cmon/SIF007
     name: 'Martell: Starter Set'
-    productCode: CMNSIF007
+    productCode: SIF007
     ean: '0889696010926'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -2148,9 +2148,9 @@ products:
       - mfr-cmon-play:sif-martell-starter-set
       - mfr-cmon:martell-starter-set
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-martell-starter-set
-  - id: cmon/CMNSIF008
+  - id: cmon/SIF008
     name: 'Baratheon: Starter Set'
-    productCode: CMNSIF008
+    productCode: SIF008
     ean: '0889696010094'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -2169,9 +2169,9 @@ products:
       - legacy-catalog:cmon/asoiaf/baratheon/baratheon-starter-set
       - mfr-cmon-play:sif-baratheon-starter-set
       - mfr-cmon:baratheon-starter-set
-  - id: cmon/CMNSIF009
+  - id: cmon/SIF009
     name: 'Greyjoy: Starter Set'
-    productCode: CMNSIF009
+    productCode: SIF009
     ean: '0889696010964'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -2191,9 +2191,9 @@ products:
       - mfr-cmon-play:sif-greyjoy-starter-set
       - mfr-cmon:greyjoy-starter-set
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-greyjoy-starter-set
-  - id: cmon/CMNSIF010
+  - id: cmon/SIF010
     name: 'Brotherhood Without Banners: Starter Set'
-    productCode: CMNSIF010
+    productCode: SIF010
     ean: '0889696018137'
     eanConfidence: confirmed
     language: en
@@ -2208,9 +2208,9 @@ products:
     url: https://cmon-play-us.com/products/sif-brotherhood-without-banners-starter-set
     imageUrl: https://cdn.shopify.com/s/files/1/0899/3895/2508/files/SIF010-StarterSet-3DBOX-STANDINGL.png?v=1774900520
     evidence: [mfr-cmon-play:sif-brotherhood-without-banners-starter-set, mfr-cmon:brotherhood-without-banners-starter-set]
-  - id: cmon/CMNSIF014
+  - id: cmon/SIF014
     name: 'Brotherhood Without Banners: Sworn Knights'
-    productCode: CMNSIF014
+    productCode: SIF014
     ean: '0889696018175'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -2227,9 +2227,9 @@ products:
       - mfr-cmon-play:sif-brotherhood-sworn-knights
       - mfr-cmon:brotherhood-without-banners-sworn-knights
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-brotherhood-without-banners-sworn-knights
-  - id: cmon/CMNSIF015
+  - id: cmon/SIF015
     name: Brotherhood Without Banners Heroes 1
-    productCode: CMNSIF015
+    productCode: SIF015
     ean: '0889696018182'
     eanConfidence: confirmed
     gameSystems: [asoiaf]
@@ -2242,9 +2242,9 @@ products:
     url: https://cmon-play-us.com/products/sif-brotherhood-without-banners-heroes-1
     imageUrl: https://cdn.shopify.com/s/files/1/0899/3895/2508/files/SIF015-BwBHeroes1-LUPRIGHTBOX.png?v=1774718696
     evidence: [mfr-cmon-play:sif-brotherhood-without-banners-heroes-1]
-  - id: cmon/CMNSIF101
+  - id: cmon/SIF101
     name: 'Stark: Sworn Swords'
-    productCode: CMNSIF101
+    productCode: SIF101
     ean: '0889696005564'
     eanConfidence: confirmed
     gameSystems: [asoiaf]
@@ -2258,9 +2258,9 @@ products:
     url: https://www.cmon.com/products/stark-sworn-swords/
     imageUrl: https://cdn.shopify.com/s/files/1/0899/3895/2508/files/SIF101-StarkSwornSwords-LUPRIGHTBOX.png?v=1774904078
     evidence: [legacy-catalog:cmon/asoiaf/stark/stark-sworn-swords, mfr-cmon-play:sif-stark-sworn-swords, mfr-cmon:stark-sworn-swords]
-  - id: cmon/CMNSIF102
+  - id: cmon/SIF102
     name: 'Stark: Outriders'
-    productCode: CMNSIF102
+    productCode: SIF102
     ean: '0889696005571'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -2279,9 +2279,9 @@ products:
       - mfr-cmon-play:stark-outriders
       - mfr-cmon:stark-outriders
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-stark-outriders-unit-box
-  - id: cmon/CMNSIF103
+  - id: cmon/SIF103
     name: 'Stark: Umber Berserkers'
-    productCode: CMNSIF103
+    productCode: SIF103
     ean: '0889696005588'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -2300,9 +2300,9 @@ products:
       - mfr-cmon-play:sif-umber-berserkers
       - mfr-cmon:umber-berserkers
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-stark-umber-berserkers-unit-box
-  - id: cmon/CMNSIF104
+  - id: cmon/SIF104
     name: 'Stark: Umber Greataxes'
-    productCode: CMNSIF104
+    productCode: SIF104
     ean: '0889696008190'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -2317,9 +2317,9 @@ products:
     url: https://www.cmon.com/products/umber-greataxes/
     imageUrl: https://cdn.shopify.com/s/files/1/0899/3895/2508/files/SIF104-UmberGreataxes-LUPRIGHTBOX.png?v=1774904881
     evidence: [legacy-catalog:cmon/asoiaf/stark/stark-umber-greataxes, mfr-cmon-play:sif-umber-greataxes, mfr-cmon:umber-greataxes]
-  - id: cmon/CMNSIF105
+  - id: cmon/SIF105
     name: 'Stark: Tully Sworn Shields'
-    productCode: CMNSIF105
+    productCode: SIF105
     ean: '0889696008039'
     eanConfidence: conflicted
     additionalEans: ['0889696005601']
@@ -2339,9 +2339,9 @@ products:
       - mfr-cmon-play:sif-tully-sworn-shields
       - mfr-cmon:tully-sworn-shields
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-tully-sworn-shields
-  - id: cmon/CMNSIF106
+  - id: cmon/SIF106
     name: 'Stark: Bowmen'
-    productCode: CMNSIF106
+    productCode: SIF106
     ean: '0889696005618'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -2356,9 +2356,9 @@ products:
     url: https://www.cmon.com/products/stark-bowmen/
     imageUrl: https://cdn.shopify.com/s/files/1/0899/3895/2508/files/SIF106-StarkLongbowmen-LUPRIGHTBOX.png?v=1774905262
     evidence: [legacy-catalog:cmon/asoiaf/stark/stark-bowmen, mfr-cmon-play:sif-stark-bowmen, mfr-cmon:stark-bowmen]
-  - id: cmon/CMNSIF107
+  - id: cmon/SIF107
     name: 'Stark: Crannogman Trackers'
-    productCode: CMNSIF107
+    productCode: SIF107
     ean: '0889696005625'
     eanConfidence: conflicted
     additionalEans: ['0889696013361']
@@ -2377,9 +2377,9 @@ products:
       - legacy-catalog:cmon/asoiaf/stark/stark-crannogman-trackers
       - mfr-cmon-play:sif-crannogman-trackers
       - mfr-cmon:crannogman-trackers
-  - id: cmon/CMNSIF108
+  - id: cmon/SIF108
     name: 'Stark: Tully Cavaliers'
-    productCode: CMNSIF108
+    productCode: SIF108
     ean: '0889696005632'
     eanConfidence: conflicted
     additionalEans: ['0889696013378']
@@ -2395,9 +2395,9 @@ products:
     url: https://www.cmon.com/products/tully-cavaliers/
     imageUrl: https://cdn.shopify.com/s/files/1/0899/3895/2508/files/SIF108-TullySwornShields-LUPRIGHTBOX.png?v=1774905629
     evidence: [legacy-catalog:cmon/asoiaf/stark/stark-tully-cavaliers, mfr-cmon-play:sif-tully-cavaliers, mfr-cmon:tully-cavaliers]
-  - id: cmon/CMNSIF109
+  - id: cmon/SIF109
     name: 'Stark: Heroes 1'
-    productCode: CMNSIF109
+    productCode: SIF109
     ean: '0889696005649'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -2412,9 +2412,9 @@ products:
     url: https://www.cmon.com/products/stark-heroes-1/
     imageUrl: https://cdn.shopify.com/s/files/1/0899/3895/2508/files/SIF109-StarkHeroes1-LUPRIGHTBOX.png?v=1774905511
     evidence: [legacy-catalog:cmon/asoiaf/stark/stark-heroes-1, mfr-cmon-play:sif-stark-heroes-1, mfr-cmon:stark-heroes-1]
-  - id: cmon/CMNSIF110
+  - id: cmon/SIF110
     name: 'Stark: Heroes 2'
-    productCode: CMNSIF110
+    productCode: SIF110
     ean: '0889696009074'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -2429,9 +2429,9 @@ products:
     url: https://www.cmon.com/products/stark-heroes-2/
     imageUrl: https://cdn.shopify.com/s/files/1/0899/3895/2508/files/SIF110-StarkHeroes2-LUPRIGHTBOX.png?v=1774905852
     evidence: [legacy-catalog:cmon/asoiaf/stark/stark-heroes-2, mfr-cmon-play:sif-stark-heroes-2, mfr-cmon:stark-heroes-2]
-  - id: cmon/CMNSIF111
+  - id: cmon/SIF111
     name: 'Stark: Mormont She-Bears'
-    productCode: CMNSIF111
+    productCode: SIF111
     ean: '0889696010933'
     eanConfidence: conflicted
     additionalEans: ['0889696013828']
@@ -2450,9 +2450,9 @@ products:
       - legacy-catalog:cmon/asoiaf/stark/stark-mormont-she-bears
       - mfr-cmon-play:sif-mormont-she-bears
       - mfr-cmon:mormont-she-bears
-  - id: cmon/CMNSIF112
+  - id: cmon/SIF112
     name: 'Stark: Mormont Bruisers'
-    productCode: CMNSIF112
+    productCode: SIF112
     ean: '0889696010971'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -2467,9 +2467,9 @@ products:
     url: https://www.cmon.com/products/mormont-bruisers/
     imageUrl: https://cdn.shopify.com/s/files/1/0899/3895/2508/files/SIF112-MormmontBruisers-LUPRIGHTBOX.png?v=1774906287
     evidence: [legacy-catalog:cmon/asoiaf/stark/stark-mormont-bruisers, mfr-cmon-play:sif-mormont-bruisers, mfr-cmon:mormont-bruisers]
-  - id: cmon/CMNSIF113
+  - id: cmon/SIF113
     name: 'Stark: Karstark Loyalists'
-    productCode: CMNSIF113
+    productCode: SIF113
     ean: '0889696011923'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -2487,9 +2487,9 @@ products:
       - legacy-catalog:cmon/asoiaf/stark/stark-karstark-loyalists
       - mfr-cmon-play:sif-karstark-loyalists
       - mfr-cmon:karstark-loyalists
-  - id: cmon/CMNSIF114
+  - id: cmon/SIF114
     name: 'Stark: Karstark Spearmen'
-    productCode: CMNSIF114
+    productCode: SIF114
     ean: '0889696011930'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -2508,9 +2508,9 @@ products:
       - mfr-cmon-play:sif-karstark-spearmen
       - mfr-cmon:karstark-spearmen
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-karstark-spearmen-house-karstark
-  - id: cmon/CMNSIF115
+  - id: cmon/SIF115
     name: 'Stark: Heroes 3'
-    productCode: CMNSIF115
+    productCode: SIF115
     ean: '0889696011916'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -2525,9 +2525,9 @@ products:
     url: https://www.cmon.com/products/stark-heroes-3/
     imageUrl: https://cdn.shopify.com/s/files/1/0899/3895/2508/files/SIF115-StarkHeroes3-LUPRIGHTBOXFLAT.png?v=1774906827
     evidence: [legacy-catalog:cmon/asoiaf/stark/stark-heroes-3, mfr-cmon-play:sif-stark-heroes-3, mfr-cmon:stark-heroes-3]
-  - id: cmon/CMNSIF116
+  - id: cmon/SIF116
     name: 'Stark: Attachments 1'
-    productCode: CMNSIF116
+    productCode: SIF116
     ean: '0889696010254'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -2545,9 +2545,9 @@ products:
       - legacy-catalog:cmon/asoiaf/stark/stark-attachments-1
       - mfr-cmon-play:sif-stark-attachments-1
       - mfr-cmon:stark-attachments-1
-  - id: cmon/CMNSIF117
+  - id: cmon/SIF117
     name: 'Stark: Crannogman Bog Devils'
-    productCode: CMNSIF117
+    productCode: SIF117
     ean: '0889696003416'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -2565,9 +2565,9 @@ products:
       - legacy-catalog:cmon/asoiaf/stark/stark-crannogman-bog-devils
       - mfr-cmon-play:sif-crannogman-bog-devils
       - mfr-cmon:stark-crannogman-bog-devils
-  - id: cmon/CMNSIF118
+  - id: cmon/SIF118
     name: 'Stark: Umber Ravagers'
-    productCode: CMNSIF118
+    productCode: SIF118
     ean: '0889696016201'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -2585,9 +2585,9 @@ products:
       - legacy-catalog:cmon/asoiaf/stark/stark-umber-ravagers
       - mfr-cmon-play:sif-house-umber-ravagers
       - mfr-cmon:stark-umber-ravagers
-  - id: cmon/CMNSIF119
+  - id: cmon/SIF119
     name: 'Stark: Winterfell Guards'
-    productCode: CMNSIF119
+    productCode: SIF119
     ean: '0889696016171'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -2605,12 +2605,12 @@ products:
       - legacy-catalog:cmon/asoiaf/stark/stark-winterfell-guards
       - mfr-cmon-play:sif-winterfell-guards
       - mfr-cmon:stark-winterfell-guards
-  - id: cmon/CMNSIF1512
+  - id: cmon/SIF1512
     name: 'Neutral: Stormcrow Archers'
-    productCode: CMNSIF1512
+    productCode: SIF1512
     ean: '0889696011404'
     eanConfidence: provisional
-    supersedes: [cmon/CMNSIF512]
+    supersedes: [cmon/SIF512]
     gameSystems: [asoiaf]
     faction: neutral
     category: miniatures
@@ -2618,9 +2618,9 @@ products:
     basis: {status: retailer, category: code, gameSystems: mapped}
     url: https://www.gamenerdz.com/a-song-of-ice-fire-miniatures-game-stormcrow-archers-unit-box
     evidence: [ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-stormcrow-archers-unit-box]
-  - id: cmon/CMNSIF201
+  - id: cmon/SIF201
     name: 'Lannister: Guardsmen'
-    productCode: CMNSIF201
+    productCode: SIF201
     ean: '0889696007780'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -2639,9 +2639,9 @@ products:
       - mfr-cmon-play:sif-lannister-guardsmen
       - mfr-cmon:lannister-guardsmen
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-lannister-guardsmen
-  - id: cmon/CMNSIF202
+  - id: cmon/SIF202
     name: 'Lannister: Halberdiers'
-    productCode: CMNSIF202
+    productCode: SIF202
     ean: '0889696007834'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -2660,9 +2660,9 @@ products:
       - mfr-cmon-play:sif-lannister-halberdiers
       - mfr-cmon:lannister-halberdiers
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-lannister-halberdiers-unit-box
-  - id: cmon/CMNSIF203
+  - id: cmon/SIF203
     name: 'Lannister: The Mountain’s Men'
-    productCode: CMNSIF203
+    productCode: SIF203
     ean: '0889696007858'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -2680,9 +2680,9 @@ products:
       - legacy-catalog:cmon/asoiaf/lannister/lannister-the-mountains-men
       - mfr-cmon-play:sif-the-mountains-men
       - mfr-cmon:the-mountains-men
-  - id: cmon/CMNSIF204
+  - id: cmon/SIF204
     name: 'Lannister: Pyromancers'
-    productCode: CMNSIF204
+    productCode: SIF204
     ean: '0889696008206'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -2701,9 +2701,9 @@ products:
       - mfr-cmon-play:sif-pyromancers
       - mfr-cmon:pyromancers
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-pyromancers
-  - id: cmon/CMNSIF205
+  - id: cmon/SIF205
     name: 'Lannister: Knights of Casterly Rock'
-    productCode: CMNSIF205
+    productCode: SIF205
     ean: '0889696007865'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -2721,13 +2721,13 @@ products:
       - legacy-catalog:cmon/asoiaf/lannister/lannister-knights-of-casterly-rock
       - mfr-cmon-play:sif-knights-of-casterly-rock
       - mfr-cmon:knights-of-casterly-rock
-  - id: cmon/CMNSIF206
+  - id: cmon/SIF206
     name: 'Lannister: Crossbowmen'
-    productCode: CMNSIF206
+    productCode: SIF206
     ean: '0889696008121'
     eanConfidence: conflicted
     additionalEans: ['0889696007797']
-    additionalCodes: [CMNSIF1206]
+    additionalCodes: [SIF1206]
     range: 'A Song of Ice & Fire: TMG'
     gameSystems: [asoiaf]
     faction: lannister
@@ -2744,9 +2744,9 @@ products:
       - mfr-cmon-play:sif-lannister-crossbowmen
       - mfr-cmon:lannister-crossbowmen
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-lannister-crossbowmen
-  - id: cmon/CMNSIF207
+  - id: cmon/SIF207
     name: 'Lannister: The Warrior’s Sons'
-    productCode: CMNSIF207
+    productCode: SIF207
     ean: '0889696008954'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -2764,9 +2764,9 @@ products:
       - legacy-catalog:cmon/asoiaf/lannister/lannister-the-warriors-sons
       - mfr-cmon-play:sif-warriors-sons
       - mfr-cmon:the-warriors-sons
-  - id: cmon/CMNSIF208
+  - id: cmon/SIF208
     name: 'Lannister: Poor Fellows'
-    productCode: CMNSIF208
+    productCode: SIF208
     ean: '0889696009388'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -2785,9 +2785,9 @@ products:
       - mfr-cmon-play:sif-poor-fellows
       - mfr-cmon:poor-fellows
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-lannister-poor-fellows
-  - id: cmon/CMNSIF209
+  - id: cmon/SIF209
     name: 'Lannister: Heroes 1'
-    productCode: CMNSIF209
+    productCode: SIF209
     ean: '0889696007872'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -2806,9 +2806,9 @@ products:
       - mfr-cmon-play:sif-lannister-heroes
       - mfr-cmon:lannister-heroes-1
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-lannister-heroes-i
-  - id: cmon/CMNSIF210
+  - id: cmon/SIF210
     name: 'Lannister: Heroes 2'
-    productCode: CMNSIF210
+    productCode: SIF210
     ean: '0889696009357'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -2827,9 +2827,9 @@ products:
       - mfr-cmon-play:sif-lannister-heroes-2
       - mfr-cmon:lannister-heroes-2
       - ret-gamenerdz:/song-of-ice-fire-miniatures-game-lannister-heroes-ii
-  - id: cmon/CMNSIF211
+  - id: cmon/SIF211
     name: 'Lannister: Red Cloaks'
-    productCode: CMNSIF211
+    productCode: SIF211
     ean: '0889696010940'
     eanConfidence: confirmed
     additionalEans: ['0889696013835']
@@ -2845,9 +2845,9 @@ products:
     url: https://www.cmon.com/products/red-cloaks/
     imageUrl: https://cdn.shopify.com/s/files/1/0899/3895/2508/files/SIF211-RedCloaks-LUPRIGHTBOX.png?v=1773941162
     evidence: [legacy-catalog:cmon/asoiaf/lannister/lannister-red-cloaks, mfr-cmon-play:sif-redcloaks, mfr-cmon:red-cloaks]
-  - id: cmon/CMNSIF212
+  - id: cmon/SIF212
     name: 'Lannister: Lannisport City Watch'
-    productCode: CMNSIF212
+    productCode: SIF212
     ean: '0889696010988'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -2865,9 +2865,9 @@ products:
       - legacy-catalog:cmon/asoiaf/lannister/lannister-lannisport-city-watch
       - mfr-cmon-play:sif-lannisport-city-watch
       - mfr-cmon:lannister-lannisport-city-watch
-  - id: cmon/CMNSIF213
+  - id: cmon/SIF213
     name: 'Lannister: Casterly Rock Honor Guards'
-    productCode: CMNSIF213
+    productCode: SIF213
     ean: '0889696011947'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -2885,9 +2885,9 @@ products:
       - legacy-catalog:cmon/asoiaf/lannister/lannister-casterly-rock-honor-guards
       - mfr-cmon-play:sif-casterly-rock-honor-guard
       - mfr-cmon:casterly-rock-honor-guards
-  - id: cmon/CMNSIF214
+  - id: cmon/SIF214
     name: 'Lannister: Clegane’s Brigands'
-    productCode: CMNSIF214
+    productCode: SIF214
     ean: '0889696011954'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -2906,9 +2906,9 @@ products:
       - mfr-cmon-play:sif-clegane-brigands
       - mfr-cmon:cleganes-brigands
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-clegane-brigands-house-clegane
-  - id: cmon/CMNSIF215
+  - id: cmon/SIF215
     name: 'Lannister: Heroes 3'
-    productCode: CMNSIF215
+    productCode: SIF215
     ean: '0889696011961'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -2926,9 +2926,9 @@ products:
       - legacy-catalog:cmon/asoiaf/lannister/lannister-heroes-3
       - mfr-cmon-play:sif-lannister-heroes-3
       - mfr-cmon:lannister-heroes-3
-  - id: cmon/CMNSIF216
+  - id: cmon/SIF216
     name: 'Lannister: Attachments 1'
-    productCode: CMNSIF216
+    productCode: SIF216
     ean: '0889696010261'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -2947,9 +2947,9 @@ products:
       - mfr-cmon-play:sif-lannister-attachments-1
       - mfr-cmon:lannister-attachments-1
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-lannister-attachments-1
-  - id: cmon/CMNSIF217
+  - id: cmon/SIF217
     name: 'Lannister: Gold Cloaks'
-    productCode: CMNSIF217
+    productCode: SIF217
     ean: '0889696015136'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -2968,9 +2968,9 @@ products:
       - mfr-cmon-play:sif-gold-cloaks
       - mfr-cmon:lannister-gold-cloaks
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-gold-cloaks
-  - id: cmon/CMNSIF301
+  - id: cmon/SIF301
     name: 'Night''s Watch: Sworn Brothers'
-    productCode: CMNSIF301
+    productCode: SIF301
     ean: '0889696008176'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -2987,9 +2987,9 @@ products:
       - mfr-cmon-play:sif-sworn-brothers
       - mfr-cmon:sworn-brothers
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-sworn-brothers
-  - id: cmon/CMNSIF302
+  - id: cmon/SIF302
     name: 'Night''s Watch: Ranger Trackers'
-    productCode: CMNSIF302
+    productCode: SIF302
     ean: '0889696009371'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -3003,9 +3003,9 @@ products:
     url: https://cmon-play-us.com/products/sif-ranger-trackers
     imageUrl: https://cdn.shopify.com/s/files/1/0899/3895/2508/files/SIF302-RangerTrackers-LUPRIGHTBOX.png?v=1773951705
     evidence: [mfr-cmon-play:sif-ranger-trackers, mfr-cmon:ranger-trackers]
-  - id: cmon/CMNSIF303
+  - id: cmon/SIF303
     name: 'Night''s Watch: Veterans of the Watch'
-    productCode: CMNSIF303
+    productCode: SIF303
     ean: '0889696009364'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -3019,9 +3019,9 @@ products:
     url: https://cmon-play-us.com/products/sif-veterans-of-the-watch
     imageUrl: https://cdn.shopify.com/s/files/1/0899/3895/2508/files/SIF303-VeteransWatch-LUPRIGHTBOX.png?v=1773952151
     evidence: [mfr-cmon-play:sif-veterans-of-the-watch, mfr-cmon:veterans-of-the-watch]
-  - id: cmon/CMNSIF304
+  - id: cmon/SIF304
     name: 'Night''s Watch: Builder Crossbowmen'
-    productCode: CMNSIF304
+    productCode: SIF304
     ean: '0889696009395'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -3038,9 +3038,9 @@ products:
       - mfr-cmon-play:sif-304-builder-crossbowmen
       - mfr-cmon:builder-crossbowmen
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-nights-watch-builder-crossbowmen
-  - id: cmon/CMNSIF305
+  - id: cmon/SIF305
     name: 'Night''s Watch: Ranger Hunters'
-    productCode: CMNSIF305
+    productCode: SIF305
     ean: '0889696008220'
     eanConfidence: confirmed
     additionalEans: ['0889696009319']
@@ -3058,9 +3058,9 @@ products:
       - mfr-cmon-play:sif-ranger-hunters
       - mfr-cmon:ranger-hunters
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-ranger-hunters
-  - id: cmon/CMNSIF306
+  - id: cmon/SIF306
     name: 'Night''s Watch: Builder Scorpion Crew'
-    productCode: CMNSIF306
+    productCode: SIF306
     ean: '0889696008237'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -3074,9 +3074,9 @@ products:
     url: https://cmon-play-us.com/products/sif-builder-scorpion-crew
     imageUrl: https://cdn.shopify.com/s/files/1/0899/3895/2508/files/SIF306-BuilderScorpionCrew-LUPRIGHTBOX.png?v=1773956435
     evidence: [mfr-cmon-play:sif-builder-scorpion-crew, mfr-cmon:builder-scorpion-crew]
-  - id: cmon/CMNSIF307
+  - id: cmon/SIF307
     name: 'Night''s Watch: Builder Stone Thrower'
-    productCode: CMNSIF307
+    productCode: SIF307
     ean: '0889696008978'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -3090,9 +3090,9 @@ products:
     url: https://cmon-play-us.com/products/sif-builder-stone-thrower
     imageUrl: https://cdn.shopify.com/s/files/1/0899/3895/2508/files/SIF307-BuilderStoneThrower-LUPRIGHTBOX.png?v=1773956794
     evidence: [mfr-cmon-play:sif-builder-stone-thrower, mfr-cmon:builder-stone-thrower]
-  - id: cmon/CMNSIF308
+  - id: cmon/SIF308
     name: 'Night''s Watch: Conscripts'
-    productCode: CMNSIF308
+    productCode: SIF308
     ean: '0889696008961'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -3106,9 +3106,9 @@ products:
     url: https://cmon-play-us.com/products/sif-conscripts
     imageUrl: https://cdn.shopify.com/s/files/1/0899/3895/2508/files/SIF308-Conscripts-LUPRIGHTBOX.png?v=1773957157
     evidence: [mfr-cmon-play:sif-conscripts, mfr-cmon:conscripts]
-  - id: cmon/CMNSIF309
+  - id: cmon/SIF309
     name: 'Night’s Watch: Heroes 1'
-    productCode: CMNSIF309
+    productCode: SIF309
     ean: '0889696009081'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -3122,9 +3122,9 @@ products:
     url: https://cmon-play-us.com/products/sif-nights-watch-heroes-1
     imageUrl: https://cdn.shopify.com/s/files/1/0899/3895/2508/files/SIF309-NightWatchHeroes1-LUPRIGHTBOX.png?v=1774021755
     evidence: [mfr-cmon-play:sif-nights-watch-heroes-1, mfr-cmon:nights-watch-heroes-box-1]
-  - id: cmon/CMNSIF310
+  - id: cmon/SIF310
     name: 'Night''s Watch: Heroes 2'
-    productCode: CMNSIF310
+    productCode: SIF310
     ean: '0889696009548'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -3138,9 +3138,9 @@ products:
     url: https://cmon-play-us.com/products/sif-nights-watch-heroes-2
     imageUrl: https://cdn.shopify.com/s/files/1/0899/3895/2508/files/SIF310-Night_sWatchHeroes2-LUPRIGHTBOX.png?v=1774022289
     evidence: [mfr-cmon-play:sif-nights-watch-heroes-2, mfr-cmon:nights-watch-heroes-2]
-  - id: cmon/CMNSIF312
+  - id: cmon/SIF312
     name: 'Night''s Watch: Ranger Vanguards'
-    productCode: CMNSIF312
+    productCode: SIF312
     ean: '0889696012067'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -3157,9 +3157,9 @@ products:
       - mfr-cmon-play:sif-ranger-vanguards
       - mfr-cmon:ranger-vanguards
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-ranger-vanguard-nights-watch
-  - id: cmon/CMNSIF313
+  - id: cmon/SIF313
     name: 'Night''s Watch: Shadow Tower Spearmen'
-    productCode: CMNSIF313
+    productCode: SIF313
     ean: '0889696012937'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -3173,9 +3173,9 @@ products:
     url: https://cmon-play-us.com/products/sif-shadow-tower-spearmen
     imageUrl: https://cdn.shopify.com/s/files/1/0899/3895/2508/files/SIF313-ShadowTower-LUPRIGHTBOX.png?v=1774023422
     evidence: [mfr-cmon-play:sif-shadow-tower-spearmen, mfr-cmon:shadow-tower-spearmen]
-  - id: cmon/CMNSIF315
+  - id: cmon/SIF315
     name: 'Night''s Watch: Heroes 3'
-    productCode: CMNSIF315
+    productCode: SIF315
     ean: '0889696013453'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -3189,9 +3189,9 @@ products:
     url: https://cmon-play-us.com/products/sif-nights-watch-heroes-3
     imageUrl: https://cdn.shopify.com/s/files/1/0899/3895/2508/files/SIF315-Night_sWatchHeroes3-UPRIGHTBOXFLAT.png?v=1774024280
     evidence: [mfr-cmon-play:sif-nights-watch-heroes-3, mfr-cmon:nights-watch-heroes-3]
-  - id: cmon/CMNSIF316
+  - id: cmon/SIF316
     name: Night's Watch Attachments 1
-    productCode: CMNSIF316
+    productCode: SIF316
     ean: '0889696010278'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -3205,9 +3205,9 @@ products:
     url: https://cmon-play-us.com/products/sif-nights-watch-attachments
     imageUrl: https://cdn.shopify.com/s/files/1/0899/3895/2508/files/SIF316-Attachments1-LUPRIGHTBOX.png?v=1774024687
     evidence: [mfr-cmon-play:sif-nights-watch-attachments, mfr-cmon:nights-watch-attachments-1]
-  - id: cmon/CMNSIF401
+  - id: cmon/SIF401
     name: 'Free Folk: Raiders'
-    productCode: CMNSIF401
+    productCode: SIF401
     ean: '0889696008565'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -3226,9 +3226,9 @@ products:
       - mfr-cmon-play:sif-free-folk-raiders
       - mfr-cmon:free-folk-raiders
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-free-folk-raiders
-  - id: cmon/CMNSIF402
+  - id: cmon/SIF402
     name: 'Free Folk: Skinchangers'
-    productCode: CMNSIF402
+    productCode: SIF402
     ean: '0889696009531'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -3243,9 +3243,9 @@ products:
     url: https://www.cmon.com/products/skinchangers/
     imageUrl: https://cdn.shopify.com/s/files/1/0899/3895/2508/files/SIF402-Skinchangers-LUPRIGHTBOX.png?v=1774030163
     evidence: [legacy-catalog:cmon/asoiaf/free-folk/free-folk-skinchangers, mfr-cmon-play:sif-skinchangers, mfr-cmon:skinchangers]
-  - id: cmon/CMNSIF403
+  - id: cmon/SIF403
     name: 'Free Folk: Trappers'
-    productCode: CMNSIF403
+    productCode: SIF403
     ean: '0889696009340'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -3264,9 +3264,9 @@ products:
       - mfr-cmon-play:sif-free-folk-trappers
       - mfr-cmon:free-folk-trappers
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-free-folk-trappers
-  - id: cmon/CMNSIF404
+  - id: cmon/SIF404
     name: 'Free Folk: Thenn Warriors'
-    productCode: CMNSIF404
+    productCode: SIF404
     ean: '0889696009517'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -3285,9 +3285,9 @@ products:
       - mfr-cmon-play:sif-thenn-warriors
       - mfr-cmon:thenn-warriors
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-thenn-warriors-unit-box
-  - id: cmon/CMNSIF405
+  - id: cmon/SIF405
     name: 'Free Folk: Spearwives'
-    productCode: CMNSIF405
+    productCode: SIF405
     ean: '0889696016676'
     eanConfidence: conflicted
     additionalEans: ['0889696008572']
@@ -3307,9 +3307,9 @@ products:
       - mfr-cmon-play:sif-spearwives
       - mfr-cmon:spearwives
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-spearwives-unit-box
-  - id: cmon/CMNSIF406
+  - id: cmon/SIF406
     name: 'Free Folk: Savage Giants'
-    productCode: CMNSIF406
+    productCode: SIF406
     ean: '0889696008589'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -3328,9 +3328,9 @@ products:
       - mfr-cmon-play:sif-savage-giants
       - mfr-cmon:savage-giants
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-savage-giants
-  - id: cmon/CMNSIF407
+  - id: cmon/SIF407
     name: 'Free Folk: Followers of Bone'
-    productCode: CMNSIF407
+    productCode: SIF407
     ean: '0889696009098'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -3348,9 +3348,9 @@ products:
       - legacy-catalog:cmon/asoiaf/free-folk/free-folk-followers-of-bone
       - mfr-cmon-play:sif-followers-of-bone
       - mfr-cmon:followers-of-bone
-  - id: cmon/CMNSIF408
+  - id: cmon/SIF408
     name: 'Free Folk: Cave Dweller Savages'
-    productCode: CMNSIF408
+    productCode: SIF408
     ean: '0889696008985'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -3369,9 +3369,9 @@ products:
       - mfr-cmon-play:sif-cave-dweller-savages
       - mfr-cmon:cave-dwellers-savages
       - ret-gamenerdz:/song-of-ice-fire-miniatures-game-free-folk-cave-dweller-savages
-  - id: cmon/CMNSIF409
+  - id: cmon/SIF409
     name: 'Free Folk: Heroes 1'
-    productCode: CMNSIF409
+    productCode: SIF409
     ean: '0889696009104'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -3390,9 +3390,9 @@ products:
       - mfr-cmon-play:sif-free-folk-heroes-1
       - mfr-cmon:free-folk-heroes-1
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-free-folk-heroes-i
-  - id: cmon/CMNSIF410
+  - id: cmon/SIF410
     name: 'Free Folk: Heroes 2'
-    productCode: CMNSIF410
+    productCode: SIF410
     ean: '0889696010179'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -3410,9 +3410,9 @@ products:
       - legacy-catalog:cmon/asoiaf/free-folk/free-folk-heroes-2
       - mfr-cmon-play:sif-free-folk-heroes-2
       - mfr-cmon:free-folks-heroes-2
-  - id: cmon/CMNSIF411
+  - id: cmon/SIF411
     name: 'Free Folk: Frozen Shore Chariots'
-    productCode: CMNSIF411
+    productCode: SIF411
     ean: '0889696012074'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -3430,9 +3430,9 @@ products:
       - legacy-catalog:cmon/asoiaf/free-folk/free-folk-frozen-shore-chariots
       - mfr-cmon-play:sif-frozen-shore-chariots
       - mfr-cmon:frozen-shore-chariots
-  - id: cmon/CMNSIF412
+  - id: cmon/SIF412
     name: 'Free Folk: War Mammoths'
-    productCode: CMNSIF412
+    productCode: SIF412
     ean: '0889696011213'
     eanConfidence: confirmed
     additionalEans: ['0889696006110']
@@ -3452,9 +3452,9 @@ products:
       - mfr-cmon-play:sif-war-mammoths
       - mfr-cmon:war-mammoths
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-free-folk-war-mammoths
-  - id: cmon/CMNSIF413
+  - id: cmon/SIF413
     name: 'Free Folk: Frozen Shore Hunters'
-    productCode: CMNSIF413
+    productCode: SIF413
     ean: '0889696014313'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -3473,9 +3473,9 @@ products:
       - mfr-cmon-play:sif-frozen-shore-hunters
       - mfr-cmon:free-folk-frozen-shore-hunters
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-frozen-shore-hunters
-  - id: cmon/CMNSIF414
+  - id: cmon/SIF414
     name: 'Free Folk: Frozen Shore Bear Riders'
-    productCode: CMNSIF414
+    productCode: SIF414
     ean: '0889696012944'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -3493,9 +3493,9 @@ products:
       - legacy-catalog:cmon/asoiaf/free-folk/free-folk-frozen-shore-bear-riders
       - mfr-cmon-play:sif-frozen-shore-bear-riders
       - mfr-cmon:frozen-shore-bear-riders
-  - id: cmon/CMNSIF415
+  - id: cmon/SIF415
     name: 'Free Folk: Heroes 3'
-    productCode: CMNSIF415
+    productCode: SIF415
     ean: '0889696013460'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -3513,9 +3513,9 @@ products:
       - legacy-catalog:cmon/asoiaf/free-folk/free-folk-heroes-3
       - mfr-cmon-play:sif-free-folk-heroes-3
       - mfr-cmon:free-folk-heroes-3
-  - id: cmon/CMNSIF416
+  - id: cmon/SIF416
     name: 'Free Folk: Attachments 1'
-    productCode: CMNSIF416
+    productCode: SIF416
     ean: '0889696010285'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -3534,9 +3534,9 @@ products:
       - mfr-cmon-play:sif-free-folk-attachments
       - mfr-cmon:free-folk-attachments-1
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-free-folk-attachments-1
-  - id: cmon/CMNSIF417
+  - id: cmon/SIF417
     name: 'Free Folk: Varamyr Sixskins'
-    productCode: CMNSIF417
+    productCode: SIF417
     ean: '0889696013712'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -3554,9 +3554,9 @@ products:
       - legacy-catalog:cmon/asoiaf/free-folk/free-folk-varamyr-sixskins
       - mfr-cmon-play:sif-varamyr-sixskins
       - mfr-cmon:varmyr-sixskins
-  - id: cmon/CMNSIF418
+  - id: cmon/SIF418
     name: 'Free Folk: Giant Spear Throwers'
-    productCode: CMNSIF418
+    productCode: SIF418
     ean: '0889696016188'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -3574,9 +3574,9 @@ products:
       - legacy-catalog:cmon/asoiaf/free-folk/free-folk-giant-spear-throwers
       - mfr-cmon-play:sif-giant-spear-throwers
       - mfr-cmon:free-folk-giant-spear-throwers
-  - id: cmon/CMNSIF419
+  - id: cmon/SIF419
     name: 'Free Folk: Harma’s Vanguard'
-    productCode: CMNSIF419
+    productCode: SIF419
     ean: '0889696016218'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -3594,9 +3594,9 @@ products:
       - legacy-catalog:cmon/asoiaf/free-folk/free-folk-harmas-vanguard
       - mfr-cmon-play:sif-harmas-vanguard
       - mfr-cmon:free-folk-harmas-vanguard
-  - id: cmon/CMNSIF501
+  - id: cmon/SIF501
     name: Bolton Cutthroats
-    productCode: CMNSIF501
+    productCode: SIF501
     ean: '0889696007803'
     eanConfidence: confirmed
     additionalEans: ['0889696008053']
@@ -3620,9 +3620,9 @@ products:
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-bolton-cutthroats
       - ret-radaddel:/bolton-cutthroats-halsabschneider-von-haus-bolton
       - ret-radaddel:bolton-cutthroats-halsabschneider-von-haus-bolton
-  - id: cmon/CMNSIF502
+  - id: cmon/SIF502
     name: Bolton Bastard’s Girls
-    productCode: CMNSIF502
+    productCode: SIF502
     ean: '0889696007889'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -3643,9 +3643,9 @@ products:
       - mfr-cmon:bolton-bastards-girls
       - mfr-cmon:bolton-bastards-girls-2
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-bolton-bastards-girls-unit-box
-  - id: cmon/CMNSIF503
+  - id: cmon/SIF503
     name: Bolton Flayed Men
-    productCode: CMNSIF503
+    productCode: SIF503
     ean: '0889696007896'
     eanConfidence: confirmed
     additionalEans: ['0889696008077']
@@ -3667,9 +3667,9 @@ products:
       - mfr-cmon:bolton-flayed-men
       - mfr-cmon:bolton-flayed-men-2
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-bolton-flayed-men-unit-box
-  - id: cmon/CMNSIF504
+  - id: cmon/SIF504
     name: Bolton Blackguards
-    productCode: CMNSIF504
+    productCode: SIF504
     ean: '0889696008787'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -3690,9 +3690,9 @@ products:
       - mfr-cmon:bolton-blackguards
       - mfr-cmon:bolton-blackguards-2
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-bolton-blackguards-unit-box
-  - id: cmon/CMNSIF505
+  - id: cmon/SIF505
     name: 'Neutral: Heroes 1'
-    productCode: CMNSIF505
+    productCode: SIF505
     ean: '0889696007919'
     eanConfidence: confirmed
     additionalEans: ['0889696008657']
@@ -3712,9 +3712,9 @@ products:
       - mfr-cmon-play:sif-neutral-heroes-1
       - mfr-cmon:neutral-heroes-1
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-neutral-heroes-i
-  - id: cmon/CMNSIF506
+  - id: cmon/SIF506
     name: 'Bolton: Heroes 1'
-    productCode: CMNSIF506
+    productCode: SIF506
     ean: '0889696014306'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -3729,9 +3729,9 @@ products:
     url: https://www.cmon.com/products/bolton-heroes-1/
     imageUrl: https://cdn.shopify.com/s/files/1/0899/3895/2508/files/SIF506-BoltonHeroes1-LUPRIGHTBOX.png?v=1774290202
     evidence: [legacy-catalog:cmon/asoiaf/bolton/bolton-heroes-1, mfr-cmon-play:sif-bolton-heroes, mfr-cmon:bolton-heroes-1]
-  - id: cmon/CMNSIF507
+  - id: cmon/SIF507
     name: 'Neutral: Hedge Knights'
-    productCode: CMNSIF507
+    productCode: SIF507
     ean: '0889696011268'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -3746,9 +3746,9 @@ products:
     url: https://www.cmon.com/products/hedge-knights/
     imageUrl: https://cdn.shopify.com/s/files/1/0899/3895/2508/files/SIF507-HedgeKnights-LUPRIGHTBOX.png?v=1774293128
     evidence: [legacy-catalog:cmon/asoiaf/neutral/neutral-hedge-knights, mfr-cmon-play:sif-hedge-knights, mfr-cmon:hedge-knights]
-  - id: cmon/CMNSIF508
+  - id: cmon/SIF508
     name: 'Neutral: Bloody Mummer Skirmishers'
-    productCode: CMNSIF508
+    productCode: SIF508
     ean: '0889696010148'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -3766,9 +3766,9 @@ products:
       - legacy-catalog:cmon/asoiaf/neutral/neutral-bloody-mummer-skirmishers
       - mfr-cmon-play:sif-bloody-mummer-skirmishers
       - mfr-cmon:bloody-mummer-skirmishers
-  - id: cmon/CMNSIF509
+  - id: cmon/SIF509
     name: 'Neutral: Bloody Mummer Zorse Riders'
-    productCode: CMNSIF509
+    productCode: SIF509
     ean: '0889696010155'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -3787,9 +3787,9 @@ products:
       - mfr-cmon-play:sif-bloody-mummer-zorse-riders
       - mfr-cmon:bloody-mummer-zorse-riders
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-bloody-mummer-zorse-riders-unit-box
-  - id: cmon/CMNSIF510
+  - id: cmon/SIF510
     name: 'Neutral: Heroes 2'
-    productCode: CMNSIF510
+    productCode: SIF510
     ean: '0889696009937'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -3804,9 +3804,9 @@ products:
     url: https://www.cmon.com/products/neutral-heroes-2/
     imageUrl: https://cdn.shopify.com/s/files/1/0899/3895/2508/files/SIF510-NeutralHeroes2-LUPRIGHTBOX.png?v=1774294384
     evidence: [legacy-catalog:cmon/asoiaf/neutral/neutral-heroes-2, mfr-cmon-play:sif-neutral-heroes-2, mfr-cmon:neutral-heroes-2]
-  - id: cmon/CMNSIF511
+  - id: cmon/SIF511
     name: 'Neutral: Stormcrow Mercenaries'
-    productCode: CMNSIF511
+    productCode: SIF511
     ean: '0889696009913'
     eanConfidence: confirmed
     additionalEans: ['0889696011398']
@@ -3826,12 +3826,12 @@ products:
       - mfr-cmon-play:sif-stormcrow-mercenaries
       - mfr-cmon:stormcrow-mercenaries
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-stormcrow-mercenaries-unit-box
-  - id: cmon/CMNSIF512
+  - id: cmon/SIF512
     name: 'Neutral: Stormcrow Archers'
-    productCode: CMNSIF512
+    productCode: SIF512
     ean: '0889696009920'
     eanConfidence: confirmed
-    supersededBy: cmon/CMNSIF1512
+    supersededBy: cmon/SIF1512
     range: 'A Song of Ice & Fire: TMG'
     gameSystems: [asoiaf]
     faction: neutral
@@ -3847,9 +3847,9 @@ products:
       - legacy-catalog:cmon/asoiaf/neutral/neutral-stormcrow-archers
       - mfr-cmon-play:sif-stormcrow-archers
       - mfr-cmon:stormcrow-archers
-  - id: cmon/CMNSIF513
+  - id: cmon/SIF513
     name: 'Neutral: Stormcrow Dervishes'
-    productCode: CMNSIF513
+    productCode: SIF513
     ean: '0889696010131'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -3868,9 +3868,9 @@ products:
       - mfr-cmon-play:sif-stormcrow-dervishes
       - mfr-cmon:stormcrow-dervishes
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-stormcrow-dervishes-unit-box
-  - id: cmon/CMNSIF515
+  - id: cmon/SIF515
     name: Neutral Heroes 3
-    productCode: CMNSIF515
+    productCode: SIF515
     ean: '0889696015129'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -3885,9 +3885,9 @@ products:
     url: https://www.cmon.com/products/neutral-heroes-3/
     imageUrl: https://cdn.shopify.com/s/files/1/0899/3895/2508/files/SIF515-Heroes3-LUPRIGHTBOX.png?v=1774295955
     evidence: [legacy-catalog:cmon/asoiaf/neutral/neutral-heroes-3, mfr-cmon-play:sif-neutral-heroes-3, mfr-cmon:neutral-heroes-3]
-  - id: cmon/CMNSIF516
+  - id: cmon/SIF516
     name: 'Neutral: Golden Company Swordsmen'
-    productCode: CMNSIF516
+    productCode: SIF516
     ean: '0889696013507'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -3905,9 +3905,9 @@ products:
       - legacy-catalog:cmon/asoiaf/neutral/neutral-golden-company-swordsmen
       - mfr-cmon-play:sif-golden-company-swordsmen
       - mfr-cmon:golden-company-swordsmen
-  - id: cmon/CMNSIF517
+  - id: cmon/SIF517
     name: 'Neutral: Golden Company Crossbowmen'
-    productCode: CMNSIF517
+    productCode: SIF517
     ean: '0889696013514'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -3926,9 +3926,9 @@ products:
       - mfr-cmon-play:sif-golden-company-crossbowmen
       - mfr-cmon:golden-company-crossbowmen
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-golden-company-crossbowmen
-  - id: cmon/CMNSIF518
+  - id: cmon/SIF518
     name: 'Neutral: Golden Company War Elephants'
-    productCode: CMNSIF518
+    productCode: SIF518
     ean: '0889696013521'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -3946,9 +3946,9 @@ products:
       - legacy-catalog:cmon/asoiaf/neutral/neutral-golden-company-war-elephants
       - mfr-cmon-play:sif-golden-company-elephants
       - mfr-cmon:golden-company-war-elephants
-  - id: cmon/CMNSIF519
+  - id: cmon/SIF519
     name: 'Neutral: Lysene Sellswords'
-    productCode: CMNSIF519
+    productCode: SIF519
     ean: '0889696014085'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -3967,9 +3967,9 @@ products:
       - mfr-cmon-play:sif-lysene-sellswords
       - mfr-cmon:lysene-sellswords
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-lysene-sellswords
-  - id: cmon/CMNSIF521
+  - id: cmon/SIF521
     name: 'Neutral: Stone Crows'
-    productCode: CMNSIF521
+    productCode: SIF521
     ean: '0889696016225'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -3988,9 +3988,9 @@ products:
       - mfr-cmon-play:sif-stone-crows
       - mfr-cmon:neutral-stone-crows
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-stone-crows
-  - id: cmon/CMNSIF522
+  - id: cmon/SIF522
     name: Dreadfort Spearmen
-    productCode: CMNSIF522
+    productCode: SIF522
     ean: '0889696014047'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -4007,9 +4007,9 @@ products:
       - mfr-cmon-play:sif-dreadfort-spearmen
       - mfr-cmon:dreadfort-spearmen
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-dreadfort-spearmen
-  - id: cmon/CMNSIF523
+  - id: cmon/SIF523
     name: Dreadfort Archers
-    productCode: CMNSIF523
+    productCode: SIF523
     ean: '0889696014054'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -4026,9 +4026,9 @@ products:
       - mfr-cmon-play:sif-dreadfort-archers
       - mfr-cmon:dreadfort-archers
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-dreadfort-archers
-  - id: cmon/CMNSIF601
+  - id: cmon/SIF601
     name: 'Targaryen: Dothraki Screamers'
-    productCode: CMNSIF601
+    productCode: SIF601
     ean: '0889696008855'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -4047,9 +4047,9 @@ products:
       - mfr-cmon-play:sif-dothraki-screamers
       - mfr-cmon:dothraki-screamers
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-dothraki-screamers-unit-box
-  - id: cmon/CMNSIF602
+  - id: cmon/SIF602
     name: 'Targaryen: Dothraki Veterans'
-    productCode: CMNSIF602
+    productCode: SIF602
     ean: '0889696008879'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -4067,9 +4067,9 @@ products:
       - legacy-catalog:cmon/asoiaf/targaryen/targaryen-dothraki-veterans
       - mfr-cmon-play:sif-dothraki-veterans
       - mfr-cmon:dothraki-veterans
-  - id: cmon/CMNSIF603
+  - id: cmon/SIF603
     name: 'Targaryen: Dothraki Outriders'
-    productCode: CMNSIF603
+    productCode: SIF603
     ean: '0889696008848'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -4088,9 +4088,9 @@ products:
       - mfr-cmon-play:sif-dothraki-outriders
       - mfr-cmon:dothraki-outriders
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-targaryen-dothraki-outriders
-  - id: cmon/CMNSIF604
+  - id: cmon/SIF604
     name: 'Targaryen: Dothraki Hrakkars'
-    productCode: CMNSIF604
+    productCode: SIF604
     ean: '0889696013262'
     eanConfidence: conflicted
     additionalEans: ['0889696010902']
@@ -4110,9 +4110,9 @@ products:
       - mfr-cmon-play:sif-dothraki-hrakkars
       - mfr-cmon:dothraki-hrakkars
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-targaryen-dothraki-hrakkers
-  - id: cmon/CMNSIF605
+  - id: cmon/SIF605
     name: 'Targaryen: Freedmen'
-    productCode: CMNSIF605
+    productCode: SIF605
     ean: '0889696011251'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -4131,9 +4131,9 @@ products:
       - mfr-cmon-play:sif-freedmen
       - mfr-cmon:freedmen
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-targaryen-freedmen
-  - id: cmon/CMNSIF606
+  - id: cmon/SIF606
     name: 'Targaryen: Unsullied Pikemen'
-    productCode: CMNSIF606
+    productCode: SIF606
     ean: '0889696010995'
     eanConfidence: conflicted
     additionalEans: ['0889696012395']
@@ -4152,9 +4152,9 @@ products:
       - legacy-catalog:cmon/asoiaf/targaryen/targaryen-unsullied-pikemen
       - mfr-cmon-play:sif-unsullied-pikemen
       - mfr-cmon:unsullied-pikemen
-  - id: cmon/CMNSIF607
+  - id: cmon/SIF607
     name: 'Targaryen: Unsullied Swordmasters'
-    productCode: CMNSIF607
+    productCode: SIF607
     ean: '0889696008886'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -4172,9 +4172,9 @@ products:
       - legacy-catalog:cmon/asoiaf/targaryen/targaryen-unsullied-swordmasters
       - mfr-cmon-play:sif-unsullied-swordmasters
       - mfr-cmon:unsullied-swordmasters
-  - id: cmon/CMNSIF608
+  - id: cmon/SIF608
     name: 'Targaryen: Mother of Dragons'
-    productCode: CMNSIF608
+    productCode: SIF608
     ean: '0889696011206'
     eanConfidence: conflicted
     additionalEans: ['0889696013279']
@@ -4193,9 +4193,9 @@ products:
       - legacy-catalog:cmon/asoiaf/targaryen/targaryen-mother-of-dragons
       - mfr-cmon-play:sif-mother-of-dragons
       - mfr-cmon:mother-of-dragons
-  - id: cmon/CMNSIF609
+  - id: cmon/SIF609
     name: 'Targaryen: Heroes 1'
-    productCode: CMNSIF609
+    productCode: SIF609
     ean: '0889696010513'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -4213,9 +4213,9 @@ products:
       - legacy-catalog:cmon/asoiaf/targaryen/targaryen-heroes-1
       - mfr-cmon-play:sif-targaryen-heroes-1
       - mfr-cmon:targaryen-heroes
-  - id: cmon/CMNSIF610
+  - id: cmon/SIF610
     name: 'Targaryen: Heroes 2'
-    productCode: CMNSIF610
+    productCode: SIF610
     ean: '0889696011282'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -4233,9 +4233,9 @@ products:
       - legacy-catalog:cmon/asoiaf/targaryen/targaryen-heroes-2
       - mfr-cmon-play:sif-targaryen-heroes-2
       - mfr-cmon:targaryen-heroes-2
-  - id: cmon/CMNSIF611
+  - id: cmon/SIF611
     name: 'Targaryen: Brazen Beasts'
-    productCode: CMNSIF611
+    productCode: SIF611
     ean: '0889696014290'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -4254,9 +4254,9 @@ products:
       - mfr-cmon-play:sif-brazen-beasts
       - mfr-cmon:brazen-beasts
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-brazen-beasts-targaryens
-  - id: cmon/CMNSIF612
+  - id: cmon/SIF612
     name: 'Targaryen: Pit Fighters'
-    productCode: CMNSIF612
+    productCode: SIF612
     ean: '0889696015112'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -4275,9 +4275,9 @@ products:
       - mfr-cmon-play:sif-pit-fighters
       - mfr-cmon:targaryen-pit-fighters
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-pit-fighters
-  - id: cmon/CMNSIF615
+  - id: cmon/SIF615
     name: 'Targaryen: Heroes 3'
-    productCode: CMNSIF615
+    productCode: SIF615
     ean: '0889696013477'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -4295,9 +4295,9 @@ products:
       - legacy-catalog:cmon/asoiaf/targaryen/targaryen-heroes-3
       - mfr-cmon-play:sif-targaryen-heroes-3
       - mfr-cmon:targaryen-heroes-box-3
-  - id: cmon/CMNSIF701
+  - id: cmon/SIF701
     name: 'Martell: Spearmen'
-    productCode: CMNSIF701
+    productCode: SIF701
     ean: '0889696011008'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -4316,9 +4316,9 @@ products:
       - mfr-cmon-play:sif-martell-spearmen
       - mfr-cmon:martell-spearmen
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-martell-spearmen
-  - id: cmon/CMNSIF702
+  - id: cmon/SIF702
     name: 'Martell: Sand Skirmishers'
-    productCode: CMNSIF702
+    productCode: SIF702
     ean: '0889696013729'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -4337,9 +4337,9 @@ products:
       - mfr-cmon-play:sif-sand-skirmishers
       - mfr-cmon:sand-skirmishers
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-martell-sand-skirmishers
-  - id: cmon/CMNSIF703
+  - id: cmon/SIF703
     name: 'Martell: Sunspear Dervishes'
-    productCode: CMNSIF703
+    productCode: SIF703
     ean: '0889696013736'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -4357,9 +4357,9 @@ products:
       - legacy-catalog:cmon/asoiaf/martell/martell-sunspear-dervishes
       - mfr-cmon-play:sif-sunspear-dervishes
       - mfr-cmon:sunspear-dervishes
-  - id: cmon/CMNSIF704
+  - id: cmon/SIF704
     name: 'Martell: Sunspear Royal Guard'
-    productCode: CMNSIF704
+    productCode: SIF704
     ean: '0889696010957'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -4377,9 +4377,9 @@ products:
       - legacy-catalog:cmon/asoiaf/martell/martell-sunspear-royal-guard
       - mfr-cmon-play:sif-sunspear-royal-guard
       - mfr-cmon:sunspear-royal-guard
-  - id: cmon/CMNSIF705
+  - id: cmon/SIF705
     name: 'Martell: Dune Vipers'
-    productCode: CMNSIF705
+    productCode: SIF705
     ean: '0889696014016'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -4394,9 +4394,9 @@ products:
     url: https://www.cmon.com/products/dune-vipers/
     imageUrl: https://cdn.shopify.com/s/files/1/0899/3895/2508/files/SIF705-DuneVipers-LUPRIGHTBOX.png?v=1774460582
     evidence: [legacy-catalog:cmon/asoiaf/martell/martell-dune-vipers, mfr-cmon-play:sif-dune-vipers, mfr-cmon:dune-vipers]
-  - id: cmon/CMNSIF706
+  - id: cmon/SIF706
     name: 'Martell: Starfall Outriders'
-    productCode: CMNSIF706
+    productCode: SIF706
     ean: '0889696014023'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -4414,9 +4414,9 @@ products:
       - legacy-catalog:cmon/asoiaf/martell/martell-starfall-outriders
       - mfr-cmon-play:sif-starfall-outriders
       - mfr-cmon:starfall-outriders
-  - id: cmon/CMNSIF707
+  - id: cmon/SIF707
     name: 'Martell: Starfall Knights'
-    productCode: CMNSIF707
+    productCode: SIF707
     ean: '0889696014030'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -4434,9 +4434,9 @@ products:
       - legacy-catalog:cmon/asoiaf/martell/martell-starfall-knights
       - mfr-cmon-play:sif-starfall-knights
       - mfr-cmon:starfall-knights
-  - id: cmon/CMNSIF708
+  - id: cmon/SIF708
     name: 'Martell: Darkstar Retinue'
-    productCode: CMNSIF708
+    productCode: SIF708
     ean: '0889696014078'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -4454,12 +4454,12 @@ products:
       - legacy-catalog:cmon/asoiaf/martell/martell-darkstar-retinue
       - mfr-cmon-play:sif-darkstar-retinue
       - mfr-cmon:martell-darkstar-retinue
-  - id: cmon/CMNSIF709
+  - id: cmon/SIF709
     name: 'Martell: Heroes 1'
-    productCode: CMNSIF709
+    productCode: SIF709
     ean: '0889696009555'
     eanConfidence: confirmed
-    additionalCodes: [CMNSIF1709]
+    additionalCodes: [SIF1709]
     range: 'A Song of Ice & Fire: TMG'
     gameSystems: [asoiaf]
     faction: martell
@@ -4476,9 +4476,9 @@ products:
       - mfr-cmon-play:sif-martell-heroes-1
       - mfr-cmon:martell-heroes-box-1
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-martell-heroes-1
-  - id: cmon/CMNSIF710
+  - id: cmon/SIF710
     name: 'Martell: Heroes 2'
-    productCode: CMNSIF710
+    productCode: SIF710
     ean: '0889696014061'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -4493,9 +4493,9 @@ products:
     url: https://www.cmon.com/products/martell-heroes-2/
     imageUrl: https://cdn.shopify.com/s/files/1/0899/3895/2508/files/SIF710-MartellHeroes2-LUPRIGHTBOX.png?v=1774464105
     evidence: [legacy-catalog:cmon/asoiaf/martell/martell-heroes-2, mfr-cmon-play:sif-martell-heroes-2, mfr-cmon:martell-heroes-2]
-  - id: cmon/CMNSIF711
+  - id: cmon/SIF711
     name: 'Martell: Skyreach Bowmen'
-    productCode: CMNSIF711
+    productCode: SIF711
     ean: '0889696016126'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -4513,9 +4513,9 @@ products:
       - legacy-catalog:cmon/asoiaf/martell/martell-skyreach-bowmen
       - mfr-cmon-play:sif-skyreach-bowmen
       - mfr-cmon:martell-skyreach-bowmen
-  - id: cmon/CMNSIF801
+  - id: cmon/SIF801
     name: 'Baratheon: Wardens'
-    productCode: CMNSIF801
+    productCode: SIF801
     ean: '0889696010223'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -4533,9 +4533,9 @@ products:
       - legacy-catalog:cmon/asoiaf/baratheon/baratheon-wardens
       - mfr-cmon-play:sif-baratheon-wardens
       - mfr-cmon:baratheon-wardens
-  - id: cmon/CMNSIF802
+  - id: cmon/SIF802
     name: 'Baratheon: Sentinels'
-    productCode: CMNSIF802
+    productCode: SIF802
     ean: '0889696010230'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -4554,9 +4554,9 @@ products:
       - mfr-cmon-play:sif-baratheon-sentinels
       - mfr-cmon:baratheon-sentinels
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-baratheon-sentinels
-  - id: cmon/CMNSIF803
+  - id: cmon/SIF803
     name: Stag Knights
-    productCode: CMNSIF803
+    productCode: SIF803
     ean: '0889696010117'
     eanConfidence: confirmed
     gameSystems: [asoiaf]
@@ -4572,9 +4572,9 @@ products:
       - mfr-cmon-play:sif-stag-knights
       - mfr-cmon:stag-knights
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-stag-knights-unit-box
-  - id: cmon/CMNSIF804
+  - id: cmon/SIF804
     name: 'Baratheon: Champions of the Stag'
-    productCode: CMNSIF804
+    productCode: SIF804
     ean: '0889696010100'
     eanConfidence: conflicted
     additionalEans: ['0889696013293']
@@ -4593,9 +4593,9 @@ products:
       - legacy-catalog:cmon/asoiaf/baratheon/baratheon-champions-of-the-stag
       - mfr-cmon-play:sif-champions-of-the-stag
       - mfr-cmon:champions-of-the-stag
-  - id: cmon/CMNSIF805
+  - id: cmon/SIF805
     name: 'Baratheon: King’s Men'
-    productCode: CMNSIF805
+    productCode: SIF805
     ean: '0889696010919'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -4610,9 +4610,9 @@ products:
     url: https://www.cmon.com/products/kings-men/
     imageUrl: https://cdn.shopify.com/s/files/1/0899/3895/2508/files/SIF805-KingsMen-LUPRIGHTBOX.png?v=1774468734
     evidence: [legacy-catalog:cmon/asoiaf/baratheon/baratheon-kings-men, mfr-cmon-play:sif-kings-men, mfr-cmon:kings-men]
-  - id: cmon/CMNSIF806
+  - id: cmon/SIF806
     name: 'Baratheon: Queen’s Men'
-    productCode: CMNSIF806
+    productCode: SIF806
     ean: '0889696011244'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -4627,9 +4627,9 @@ products:
     url: https://www.cmon.com/products/queens-men/
     imageUrl: https://cdn.shopify.com/s/files/1/0899/3895/2508/files/SIF806-QueensMen-LUPRIGHTBOX.png?v=1774473971
     evidence: [legacy-catalog:cmon/asoiaf/baratheon/baratheon-queens-men, mfr-cmon-play:sif-queens-men, mfr-cmon:queens-men]
-  - id: cmon/CMNSIF807
+  - id: cmon/SIF807
     name: 'Baratheon: R’hllor Lightbringers'
-    productCode: CMNSIF807
+    productCode: SIF807
     ean: '0889696011299'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -4647,9 +4647,9 @@ products:
       - legacy-catalog:cmon/asoiaf/baratheon/baratheon-rhllor-lightbringers
       - mfr-cmon-play:sif-rhllor-lightbringers
       - mfr-cmon:rhllor-lightbringers
-  - id: cmon/CMNSIF808
+  - id: cmon/SIF808
     name: 'Baratheon: R’hllor Faithful'
-    productCode: CMNSIF808
+    productCode: SIF808
     ean: '0889696010216'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -4667,9 +4667,9 @@ products:
       - legacy-catalog:cmon/asoiaf/baratheon/baratheon-rhllor-faithful
       - mfr-cmon-play:sif-rhllor-faithful
       - mfr-cmon:rhllor-faithful
-  - id: cmon/CMNSIF809
+  - id: cmon/SIF809
     name: 'Baratheon: Heroes 1'
-    productCode: CMNSIF809
+    productCode: SIF809
     ean: '0889696010186'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -4687,9 +4687,9 @@ products:
       - legacy-catalog:cmon/asoiaf/baratheon/baratheon-heroes-1
       - mfr-cmon-play:sif-baratheon-heroes-1
       - mfr-cmon:baratheon-heroes-1
-  - id: cmon/CMNSIF810
+  - id: cmon/SIF810
     name: 'Baratheon: Heroes 2'
-    productCode: CMNSIF810
+    productCode: SIF810
     ean: '0889696010193'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -4707,9 +4707,9 @@ products:
       - legacy-catalog:cmon/asoiaf/baratheon/baratheon-heroes-2
       - mfr-cmon-play:sif-baratheon-heroes-2
       - mfr-cmon:baratheon-heroes-2
-  - id: cmon/CMNSIF811
+  - id: cmon/SIF811
     name: 'Baratheon: Rose Knights'
-    productCode: CMNSIF811
+    productCode: SIF811
     ean: '0889696010247'
     eanConfidence: conflicted
     additionalEans: ['0889696012449']
@@ -4725,9 +4725,9 @@ products:
     url: https://www.cmon.com/products/rose-knights/
     imageUrl: https://cdn.shopify.com/s/files/1/0899/3895/2508/files/SIF811-RoseKnights-LUPRIGHTBOX.png?v=1774539445
     evidence: [legacy-catalog:cmon/asoiaf/baratheon/baratheon-rose-knights, mfr-cmon-play:sif-rose-knights, mfr-cmon:rose-knights]
-  - id: cmon/CMNSIF812
+  - id: cmon/SIF812
     name: 'Baratheon: Thorn Watch'
-    productCode: CMNSIF812
+    productCode: SIF812
     ean: '0889696012081'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -4742,9 +4742,9 @@ products:
     url: https://www.cmon.com/products/thorn-watch/
     imageUrl: https://cdn.shopify.com/s/files/1/0899/3895/2508/files/SIF812-ThornWatch-LUPRIGHTBOX.png?v=1774539978
     evidence: [legacy-catalog:cmon/asoiaf/baratheon/baratheon-thorn-watch, mfr-cmon-play:sif-thorn-watch, mfr-cmon:thorn-watch]
-  - id: cmon/CMNSIF813
+  - id: cmon/SIF813
     name: 'Baratheon: Riders of Highgarden'
-    productCode: CMNSIF813
+    productCode: SIF813
     ean: '0889696012951'
     eanConfidence: conflicted
     additionalEans: ['0889696014139']
@@ -4763,9 +4763,9 @@ products:
       - legacy-catalog:cmon/asoiaf/baratheon/baratheon-riders-of-highgarden
       - mfr-cmon-play:sif-riders-of-highgarden
       - mfr-cmon:riders-of-highgarden
-  - id: cmon/CMNSIF814
+  - id: cmon/SIF814
     name: 'Baratheon: Highgarden Pikemen'
-    productCode: CMNSIF814
+    productCode: SIF814
     ean: '0889696013699'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -4783,9 +4783,9 @@ products:
       - legacy-catalog:cmon/asoiaf/baratheon/baratheon-highgarden-pikemen
       - mfr-cmon-play:sif-highgarden-pikemen
       - mfr-cmon:higharden-pikemen
-  - id: cmon/CMNSIF815
+  - id: cmon/SIF815
     name: 'Baratheon: Heroes 3'
-    productCode: CMNSIF815
+    productCode: SIF815
     ean: '0889696013484'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -4803,9 +4803,9 @@ products:
       - legacy-catalog:cmon/asoiaf/baratheon/baratheon-heroes-3
       - mfr-cmon-play:sif-baratheon-heroes-3
       - mfr-cmon:baratheon-heroes-3
-  - id: cmon/CMNSIF816
+  - id: cmon/SIF816
     name: 'Baratheon: Attachments 1'
-    productCode: CMNSIF816
+    productCode: SIF816
     ean: '0889696010292'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -4823,9 +4823,9 @@ products:
       - legacy-catalog:cmon/asoiaf/baratheon/baratheon-attachments-1
       - mfr-cmon-play:sif-baratheon-attachments
       - mfr-cmon:baratheon-attachments-1
-  - id: cmon/CMNSIF817
+  - id: cmon/SIF817
     name: 'Baratheon: Halberdiers'
-    productCode: CMNSIF817
+    productCode: SIF817
     ean: '0889696014559'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -4844,9 +4844,9 @@ products:
       - mfr-cmon-play:sif-baratheon-halberdiers
       - mfr-cmon:baratheon-baratheon-halberdiers
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-baratheon-halberdiers
-  - id: cmon/CMNSIF818
+  - id: cmon/SIF818
     name: 'Baratheon: Crownland Scouts'
-    productCode: CMNSIF818
+    productCode: SIF818
     ean: '0889696016157'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -4864,9 +4864,9 @@ products:
       - legacy-catalog:cmon/asoiaf/baratheon/baratheon-crownland-scouts
       - mfr-cmon-play:sif-crownland-scouts
       - mfr-cmon:baratheon-crownland-scouts
-  - id: cmon/CMNSIF820
+  - id: cmon/SIF820
     name: 'Baratheon: Heroes 4'
-    productCode: CMNSIF820
+    productCode: SIF820
     ean: '0889696013491'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -4884,9 +4884,9 @@ products:
       - legacy-catalog:cmon/asoiaf/baratheon/baratheon-heroes-4
       - mfr-cmon-play:sif-baratheon-heroes-4
       - mfr-cmon:baratheon-heroes-4
-  - id: cmon/CMNSIF901
+  - id: cmon/SIF901
     name: 'Greyjoy: Ironborn Reavers'
-    productCode: CMNSIF901
+    productCode: SIF901
     ean: '0889696011015'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -4905,9 +4905,9 @@ products:
       - mfr-cmon-play:sif-ironborn-reavers
       - mfr-cmon:ironborn-reavers
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-ironborn-reavers
-  - id: cmon/CMNSIF902
+  - id: cmon/SIF902
     name: 'Greyjoy: Ironborn Bowmen'
-    productCode: CMNSIF902
+    productCode: SIF902
     ean: '0889696012968'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -4926,9 +4926,9 @@ products:
       - mfr-cmon-play:sif-ironborn-bowmen
       - mfr-cmon:ironborn-bowmen
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-ironborn-bowmen
-  - id: cmon/CMNSIF903
+  - id: cmon/SIF903
     name: 'Greyjoy: Ironmakers'
-    productCode: CMNSIF903
+    productCode: SIF903
     ean: '0889696011237'
     eanConfidence: conflicted
     additionalEans: ['0889696013798']
@@ -4944,9 +4944,9 @@ products:
     url: https://www.cmon.com/products/ironmakers/
     imageUrl: https://cdn.shopify.com/s/files/1/0899/3895/2508/files/SIF903-IronMakers-LUPRIGHTBOX.png?v=1774710349
     evidence: [legacy-catalog:cmon/asoiaf/greyjoy/greyjoy-ironmakers, mfr-cmon-play:sif-ironmakers, mfr-cmon:ironmakers]
-  - id: cmon/CMNSIF904
+  - id: cmon/SIF904
     name: 'Greyjoy: Ironborn Trappers'
-    productCode: CMNSIF904
+    productCode: SIF904
     ean: '0889696011022'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -4965,9 +4965,9 @@ products:
       - mfr-cmon-play:sif-ironborn-trappers
       - mfr-cmon:ironborn-trappers
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-greyjoy-ironborn-trappers
-  - id: cmon/CMNSIF905
+  - id: cmon/SIF905
     name: 'Greyjoy: House Harlaw Reapers'
-    productCode: CMNSIF905
+    productCode: SIF905
     ean: '0889696011312'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -4986,9 +4986,9 @@ products:
       - mfr-cmon-play:sif-house-harlaw-reapers
       - mfr-cmon:house-harlaw-reapers
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-house-harlaw-reapers
-  - id: cmon/CMNSIF906
+  - id: cmon/SIF906
     name: 'Greyjoy: Blacktyde Chosen'
-    productCode: CMNSIF906
+    productCode: SIF906
     ean: '0889696012098'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -5006,9 +5006,9 @@ products:
       - legacy-catalog:cmon/asoiaf/greyjoy/greyjoy-blacktyde-chosen
       - mfr-cmon-play:sif-blacktyde-chosen
       - mfr-cmon:blacktyde-chosen
-  - id: cmon/CMNSIF907
+  - id: cmon/SIF907
     name: 'Greyjoy: Drowned Men'
-    productCode: CMNSIF907
+    productCode: SIF907
     ean: '0889696012975'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -5027,9 +5027,9 @@ products:
       - mfr-cmon-play:sif-drowned-men
       - mfr-cmon:drowned-men
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-drowned-men
-  - id: cmon/CMNSIF908
+  - id: cmon/SIF908
     name: 'Greyjoy: Silenced Men'
-    productCode: CMNSIF908
+    productCode: SIF908
     ean: '0889696012104'
     eanConfidence: conflicted
     additionalEans: ['0889696013897']
@@ -5045,9 +5045,9 @@ products:
     url: https://www.cmon.com/products/silenced-men/
     imageUrl: https://cdn.shopify.com/s/files/1/0899/3895/2508/files/SIF908-SilencedMen-LUPRIGHTBOX.png?v=1774712528
     evidence: [legacy-catalog:cmon/asoiaf/greyjoy/greyjoy-silenced-men, mfr-cmon-play:sif-silenced-men, mfr-cmon:silenced-men]
-  - id: cmon/CMNSIF909
+  - id: cmon/SIF909
     name: 'Greyjoy: Heroes 1'
-    productCode: CMNSIF909
+    productCode: SIF909
     ean: '0889696011220'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -5066,9 +5066,9 @@ products:
       - mfr-cmon-play:sif-greyjoy-heroes-1
       - mfr-cmon:greyjoy-heroes-1
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-greyjoy-heroes-1
-  - id: cmon/CMNSIF910
+  - id: cmon/SIF910
     name: 'Greyjoy: Heroes 2'
-    productCode: CMNSIF910
+    productCode: SIF910
     ean: '0889696012982'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -5083,9 +5083,9 @@ products:
     url: https://www.cmon.com/products/greyjoy-heroes-2/
     imageUrl: https://cdn.shopify.com/s/files/1/0899/3895/2508/files/SIF910-GreyjoyHeroes2-LUPRIGHTBOX.png?v=1774713425
     evidence: [legacy-catalog:cmon/asoiaf/greyjoy/greyjoy-heroes-2, mfr-cmon-play:sif-greyjoy-heroes-2, mfr-cmon:greyjoy-heroes-2]
-  - id: cmon/CMNSIF911
+  - id: cmon/SIF911
     name: 'Greyjoy: Stony Shore Pillagers'
-    productCode: CMNSIF911
+    productCode: SIF911
     ean: '0889696014566'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -5104,9 +5104,9 @@ products:
       - mfr-cmon-play:sif-stony-shore-pillagers
       - mfr-cmon:greyjoy-stony-shore-pillagers
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-stony-shore-pillagers
-  - id: cmon/CMNSIF912
+  - id: cmon/SIF912
     name: 'Greyjoy: Iron Victory Crew'
-    productCode: CMNSIF912
+    productCode: SIF912
     ean: '0889696016140'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -5124,9 +5124,9 @@ products:
       - legacy-catalog:cmon/asoiaf/greyjoy/greyjoy-iron-victory-crew
       - mfr-cmon-play:sif-iron-victory-crew
       - mfr-cmon:greyjoy-iron-victory-crew
-  - id: cmon/CMNSIFFP3
+  - id: cmon/SIFFP3
     name: 'Night''s Watch: Faction Pack'
-    productCode: CMNSIFFP3
+    productCode: SIFFP3
     ean: '0889696012555'
     eanConfidence: provisional
     range: 'A Song of Ice & Fire: TMG'
@@ -5139,9 +5139,9 @@ products:
     evidence:
       - mfr-cmon:nights-watch-faction-pack
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-nights-watch-card-update-pack-version-2021
-  - id: cmon/CMNSIFFP4
+  - id: cmon/SIFFP4
     name: 'Free Folk: Faction Pack'
-    productCode: CMNSIFFP4
+    productCode: SIFFP4
     ean: '0889696012562'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -5158,9 +5158,9 @@ products:
       - legacy-catalog:cmon/asoiaf/free-folk/free-folk-faction-pack
       - mfr-cmon:free-folk-faction-pack
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-free-folk-card-update-pack-version-2021
-  - id: cmon/CMNSIFFP5
+  - id: cmon/SIFFP5
     name: 'Neutral: Faction Pack'
-    productCode: CMNSIFFP5
+    productCode: SIFFP5
     ean: '0889696012579'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -5177,9 +5177,9 @@ products:
       - legacy-catalog:cmon/asoiaf/neutral/neutral-faction-pack
       - mfr-cmon:neutral-faction-pack
       - ret-gamenerdz:/a-song-of-ice-fire-miniatures-game-neutral-card-update-pack-version-2021
-  - id: cmon/CMNSIFFP6
+  - id: cmon/SIFFP6
     name: 'Targaryen: Faction Pack'
-    productCode: CMNSIFFP6
+    productCode: SIFFP6
     ean: '0889696012586'
     eanConfidence: confirmed
     range: 'A Song of Ice & Fire: TMG'
@@ -5193,9 +5193,9 @@ products:
     url: https://www.cmon.com/products/targaryen-faction-pack/
     imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/thumb-74.jpg
     evidence: [legacy-catalog:cmon/asoiaf/targaryen/targaryen-faction-pack, mfr-cmon:targaryen-faction-pack]
-  - id: cmon/CMNSM001
+  - id: cmon/SM001
     name: 'The World of SMOG: On Her Majesty''s Service'
-    productCode: CMNSM001
+    productCode: SM001
     ean: '0817009019359'
     eanConfidence: provisional
     range: The World of SMOG
@@ -5205,9 +5205,9 @@ products:
     url: https://www.cmon.com/products/on-her-majestys-service/
     imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/5e937cbb-cf48-48be-a1e2-292b1c2aedee.jpg
     evidence: [mfr-cmon:on-her-majestys-service, ret-gamenerdz:/the-world-of-smog-on-her-majestys-service]
-  - id: cmon/CMNSSN014
+  - id: cmon/SSN014
     name: 'The Others: 7 Sins - Plastic Token Pack (88pcs)'
-    productCode: CMNSSN014
+    productCode: SSN014
     ean: '0889696002310'
     eanConfidence: provisional
     category: game-accessory
@@ -5215,9 +5215,9 @@ products:
     basis: {status: retailer, category: mapped, gameSystems: unknown}
     url: https://www.gamenerdz.com/the-others-7-sins-plastic-token-pack-88pcs
     evidence: [ret-gamenerdz:/the-others-7-sins-plastic-token-pack-88pcs]
-  - id: cmon/CMNSTG001
+  - id: cmon/STG001
     name: 'Stranger Things: Upside Down'
-    productCode: CMNSTG001
+    productCode: STG001
     ean: '0889696014597'
     eanConfidence: confirmed
     category: board-game
@@ -5227,9 +5227,9 @@ products:
     url: https://www.cmon.com/products/strangerthings/
     imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/Thumb-1.png
     evidence: [mfr-cmon:strangerthings, ret-asmodee:stranger-things-upside-down, ret-gamenerdz:/stranger-things-upside-down]
-  - id: cmon/CMNTRD001
+  - id: cmon/TRD001
     name: Trudvang Legends
-    productCode: CMNTRD001
+    productCode: TRD001
     ean: '0889696003737'
     eanConfidence: provisional
     range: Trudvang Legends
@@ -5239,9 +5239,9 @@ products:
     url: https://www.cmon.com/products/trudvang-legends/
     imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/Trudvang_product_page_640x430_4.jpg
     evidence: [mfr-cmon:trudvang-legends, ret-gamenerdz:/trudvang-legends]
-  - id: cmon/CMNTRD002
+  - id: cmon/TRD002
     name: 'Trudvang Legends: Westmark'
-    productCode: CMNTRD002
+    productCode: TRD002
     ean: '0889696010698'
     eanConfidence: provisional
     range: Trudvang Legends
@@ -5251,9 +5251,9 @@ products:
     url: https://www.cmon.com/products/trudvang-legends-westmark/
     imageUrl: https://www.cmon.com/wp-content/uploads/2024/10/Grid_640x430px.png
     evidence: [mfr-cmon:trudvang-legends-westmark, ret-gamenerdz:/trudvang-legends-westmark-expansion]
-  - id: cmon/CMNTRD003
+  - id: cmon/TRD003
     name: 'Trudvang Legends: Wildland'
-    productCode: CMNTRD003
+    productCode: TRD003
     ean: '0889696010704'
     eanConfidence: provisional
     range: Trudvang Legends
@@ -5263,9 +5263,9 @@ products:
     url: https://www.cmon.com/products/trudvang-legends-wildland/
     imageUrl: https://www.cmon.com/wp-content/uploads/2024/10/Grid_640x430px-1.png
     evidence: [mfr-cmon:trudvang-legends-wildland, ret-gamenerdz:/trudvang-legends-wildland-expansion]
-  - id: cmon/CMNTRD004
+  - id: cmon/TRD004
     name: 'Trudvang Legends: Darkwoods'
-    productCode: CMNTRD004
+    productCode: TRD004
     ean: '0889696010711'
     eanConfidence: provisional
     range: Trudvang Legends
@@ -5275,9 +5275,9 @@ products:
     url: https://www.cmon.com/products/trudvang-legends-darkwoods/
     imageUrl: https://www.cmon.com/wp-content/uploads/2024/10/Grid_640x430px-2.png
     evidence: [mfr-cmon:trudvang-legends-darkwoods, ret-gamenerdz:/trudvang-legends-darkwoods-expansion]
-  - id: cmon/CMNTTG001
+  - id: cmon/TTG001
     name: Teen Titans Go! Mayhem
-    productCode: CMNTTG001
+    productCode: TTG001
     ean: '0889696013040'
     eanConfidence: provisional
     range: Mayhem System
@@ -5287,101 +5287,9 @@ products:
     url: https://www.cmon.com/products/teen-titans-go-mayhem/
     imageUrl: https://www.cmon.com/wp-content/uploads/2023/06/thumb-1-1.jpg
     evidence: [mfr-cmon:teen-titans-go-mayhem, ret-gamenerdz:/teen-titans-go-mayhem]
-  - id: cmon/CMNZCD002
-    name: 'Zombicide 2nd Edition: Washington Z.C. Expansion'
-    productCode: CMNZCD002
-    ean: '0889696011411'
-    eanConfidence: provisional
-    category: board-game
-    status: current
-    basis: {status: retailer, category: mapped, gameSystems: unknown}
-    url: https://www.gamenerdz.com/zombicide-2nd-edition-washington-z-c-expansion
-    evidence: [ret-gamenerdz:/zombicide-2nd-edition-washington-z-c-expansion]
-  - id: cmon/CMNZCD004
-    name: 'Zombicide: Urban Legends - Abomination Pack'
-    productCode: CMNZCD004
-    ean: '0889696011435'
-    eanConfidence: provisional
-    category: board-game
-    status: current
-    basis: {status: retailer, category: code, gameSystems: unknown}
-    url: https://www.gamenerdz.com/zombicide-urban-legends-abomination-pack
-    evidence: [ret-gamenerdz:/zombicide-urban-legends-abomination-pack]
-  - id: cmon/CMNZCD005
-    name: 'Zombicide: Chronicles Survivor Set'
-    productCode: CMNZCD005
-    ean: '0889696011442'
-    eanConfidence: provisional
-    category: board-game
-    status: current
-    basis: {status: retailer, category: code, gameSystems: unknown}
-    url: https://www.gamenerdz.com/zombicide-chronicles-survivor-set
-    evidence: [ret-gamenerdz:/zombicide-chronicles-survivor-set]
-  - id: cmon/CMNZCD007
-    name: 'Zombicide 2nd Edition: Tile Set'
-    productCode: CMNZCD007
-    ean: '0889696011466'
-    eanConfidence: provisional
-    category: board-game
-    status: current
-    basis: {status: retailer, category: mapped, gameSystems: unknown}
-    url: https://www.gamenerdz.com/zombicide-2nd-edition-tile-set
-    evidence: [ret-gamenerdz:/zombicide-2nd-edition-tile-set]
-  - id: cmon/CMNZCD010
-    name: 'Zombicide 2nd Edition: Special Black & White Dice'
-    productCode: CMNZCD010
-    ean: '0889696011497'
-    eanConfidence: provisional
-    category: game-accessory
-    status: current
-    basis: {status: retailer, category: mapped, gameSystems: unknown}
-    url: https://www.gamenerdz.com/zombicide-2nd-edition-special-black-white-dice
-    evidence: [ret-gamenerdz:/zombicide-2nd-edition-special-black-white-dice]
-  - id: cmon/CMNZCD011
-    name: 'Zombicide 2nd Edition: All-Out Dice Pack'
-    productCode: CMNZCD011
-    ean: '0889696011503'
-    eanConfidence: confirmed
-    category: game-accessory
-    status: current
-    availability: in_stock
-    basis: {status: retailer, category: mapped, gameSystems: unknown}
-    url: https://store.asmodee.com/products/zombicide-all-out-dice
-    imageUrl: https://cdn.shopify.com/s/files/1/0694/1402/7563/products/ZCD011-0.jpg?v=1691096690
-    evidence: [ret-asmodee:zombicide-all-out-dice, ret-gamenerdz:/zombicide-2nd-edition-all-out-dice-pack]
-  - id: cmon/CMNZCD012
-    name: 'Zombicide 2nd Edition: Zombie Soldiers - Zombie Set'
-    productCode: CMNZCD012
-    ean: '0889696011510'
-    eanConfidence: provisional
-    category: board-game
-    status: current
-    basis: {status: retailer, category: mapped, gameSystems: unknown}
-    url: https://www.gamenerdz.com/zombicide-2nd-edition-zombie-soldiers-zombie-set
-    evidence: [ret-gamenerdz:/zombicide-2nd-edition-zombie-soldiers-zombie-set]
-  - id: cmon/CMNZCD014
-    name: 'Zombicide 2nd Edition: Complete Upgrade Kit'
-    productCode: CMNZCD014
-    ean: '0889696013682'
-    eanConfidence: provisional
-    category: board-game
-    status: current
-    basis: {status: retailer, category: mapped, gameSystems: unknown}
-    url: https://www.gamenerdz.com/zombicide-2nd-edition-complete-upgrade-kit
-    evidence: [ret-gamenerdz:/zombicide-2nd-edition-complete-upgrade-kit]
-  - id: cmon/CMNZCD016
-    name: 'Zombicide 2nd Edition: PariZ Expansion (CMON)'
-    productCode: CMNZCD016
-    ean: '0889696017826'
-    eanConfidence: provisional
-    category: board-game
-    status: current
-    basis: {status: retailer, category: mapped, gameSystems: unknown}
-    url: https://www.gamenerdz.com/zombicide-2nd-edition-pariz-expansion-cmon
-    evidence: [ret-gamenerdz:/zombicide-2nd-edition-pariz-expansion-cmon]
-  - id: cmon/CMNZCDPR02
+  - id: cmon/ZCD-PR02
     name: 'Zombicide 2nd Edition: Supernatural - Join the Hunt - Pack #1'
-    productCode: CMNZCDPR02
+    productCode: ZCD-PR02
     ean: '0889696013149'
     eanConfidence: provisional
     category: board-game
@@ -5389,9 +5297,9 @@ products:
     basis: {status: retailer, category: mapped, gameSystems: unknown}
     url: https://www.gamenerdz.com/zombicide-2nd-edition-supernatural-join-the-hunt-pack-1
     evidence: [ret-gamenerdz:/zombicide-2nd-edition-supernatural-join-the-hunt-pack-1]
-  - id: cmon/CMNZCDPR03
+  - id: cmon/ZCD-PR03
     name: 'Zombicide 2nd Edition: Supernatural - Join the Hunt - Pack #2'
-    productCode: CMNZCDPR03
+    productCode: ZCD-PR03
     ean: '0889696013156'
     eanConfidence: provisional
     category: board-game
@@ -5399,9 +5307,9 @@ products:
     basis: {status: retailer, category: mapped, gameSystems: unknown}
     url: https://www.gamenerdz.com/zombicide-2nd-edition-supernatural-join-the-hunt-pack-2
     evidence: [ret-gamenerdz:/zombicide-2nd-edition-supernatural-join-the-hunt-pack-2]
-  - id: cmon/CMNZCDPR05
+  - id: cmon/ZCD-PR05
     name: 'Zombicide 2nd Edition: Dark Nights Metal - Pack #1'
-    productCode: CMNZCDPR05
+    productCode: ZCD-PR05
     ean: '0889696013743'
     eanConfidence: confirmed
     category: board-game
@@ -5411,9 +5319,9 @@ products:
     url: https://store.asmodee.com/products/zombicide-dark-night-metal-pack-1
     imageUrl: https://cdn.shopify.com/s/files/1/0694/1402/7563/products/ZCD-PR05.jpg?v=1691096932
     evidence: [ret-asmodee:zombicide-dark-night-metal-pack-1, ret-gamenerdz:/zombicide-2nd-edition-dark-nights-metal-pack-1]
-  - id: cmon/CMNZCDPR06
+  - id: cmon/ZCD-PR06
     name: 'Zombicide 2nd Edition: Dark Nights Metal - Pack #2'
-    productCode: CMNZCDPR06
+    productCode: ZCD-PR06
     ean: '0889696013750'
     eanConfidence: provisional
     category: board-game
@@ -5421,9 +5329,9 @@ products:
     basis: {status: retailer, category: mapped, gameSystems: unknown}
     url: https://www.gamenerdz.com/zombicide-2nd-edition-dark-nights-metal-pack-2
     evidence: [ret-gamenerdz:/zombicide-2nd-edition-dark-nights-metal-pack-2]
-  - id: cmon/CMNZCDPR07
+  - id: cmon/ZCD-PR07
     name: 'Zombicide 2nd Edition: Dark Nights Metal - Pack #3'
-    productCode: CMNZCDPR07
+    productCode: ZCD-PR07
     ean: '0889696013767'
     eanConfidence: confirmed
     category: board-game
@@ -5433,9 +5341,9 @@ products:
     url: https://store.asmodee.com/products/zombicide-dark-night-metal-pack-3
     imageUrl: https://cdn.shopify.com/s/files/1/0694/1402/7563/products/ZCD-PR07.jpg?v=1691096952
     evidence: [ret-asmodee:zombicide-dark-night-metal-pack-3, ret-gamenerdz:/zombicide-2nd-edition-dark-nights-metal-pack-3]
-  - id: cmon/CMNZCDPR08
+  - id: cmon/ZCD-PR08
     name: 'Zombicide 2nd Edition: Dark Nights Metal - Pack #4'
-    productCode: CMNZCDPR08
+    productCode: ZCD-PR08
     ean: '0889696013774'
     eanConfidence: confirmed
     category: board-game
@@ -5445,9 +5353,9 @@ products:
     url: https://store.asmodee.com/products/zombicide-dark-night-metal-pack-4
     imageUrl: https://cdn.shopify.com/s/files/1/0694/1402/7563/products/ZCD-PR08.jpg?v=1691096964
     evidence: [ret-asmodee:zombicide-dark-night-metal-pack-4, ret-gamenerdz:/zombicide-2nd-edition-dark-nights-metal-pack-4]
-  - id: cmon/CMNZCDPR09
+  - id: cmon/ZCD-PR09
     name: 'Zombicide 2nd Edition: Dark Nights Metal - Pack #5'
-    productCode: CMNZCDPR09
+    productCode: ZCD-PR09
     ean: '0889696013781'
     eanConfidence: provisional
     category: board-game
@@ -5455,9 +5363,9 @@ products:
     basis: {status: retailer, category: mapped, gameSystems: unknown}
     url: https://www.gamenerdz.com/zombicide-2nd-edition-dark-nights-metal-pack-5
     evidence: [ret-gamenerdz:/zombicide-2nd-edition-dark-nights-metal-pack-5]
-  - id: cmon/CMNZCDPR10
+  - id: cmon/ZCD-PR10
     name: 'Zombicide 2nd Edition: The Boys - Pack #1 - The Seven'
-    productCode: CMNZCDPR10
+    productCode: ZCD-PR10
     ean: '0889696015143'
     eanConfidence: provisional
     category: board-game
@@ -5467,9 +5375,9 @@ products:
     url: https://store.asmodee.com/products/zombicide-the-boys-pack-1-the-seven
     imageUrl: https://cdn.shopify.com/s/files/1/0694/1402/7563/files/ZCD-PR10-image0_2000.jpg?v=1691097121
     evidence: [ret-asmodee:zombicide-the-boys-pack-1-the-seven, ret-gamenerdz:/zombicide-2nd-edition-the-boys-pack-1-the-seven]
-  - id: cmon/CMNZCDPR11
+  - id: cmon/ZCD-PR11
     name: 'Zombicide 2nd Edition: The Boys - Pack #2 - The Boys'
-    productCode: CMNZCDPR11
+    productCode: ZCD-PR11
     ean: '0889696015150'
     eanConfidence: provisional
     category: board-game
@@ -5477,9 +5385,9 @@ products:
     basis: {status: retailer, category: mapped, gameSystems: unknown}
     url: https://www.gamenerdz.com/zombicide-2nd-edition-the-boys-pack-2-the-boys
     evidence: [ret-gamenerdz:/zombicide-2nd-edition-the-boys-pack-2-the-boys]
-  - id: cmon/CMNZCDPR13
+  - id: cmon/ZCD-PR13
     name: 'Zombicide: Iron Maiden - Pack #1'
-    productCode: CMNZCDPR13
+    productCode: ZCD-PR13
     ean: '0889696015891'
     eanConfidence: provisional
     category: board-game
@@ -5487,9 +5395,9 @@ products:
     basis: {status: retailer, category: mapped, gameSystems: unknown}
     url: https://www.gamenerdz.com/zombicide-iron-maiden-pack-1
     evidence: [ret-gamenerdz:/zombicide-iron-maiden-pack-1]
-  - id: cmon/CMNZCDPR15
+  - id: cmon/ZCD-PR15
     name: 'Zombicide: Iron Maiden - Pack #3'
-    productCode: CMNZCDPR15
+    productCode: ZCD-PR15
     ean: '0889696015914'
     eanConfidence: provisional
     category: board-game
@@ -5497,9 +5405,9 @@ products:
     basis: {status: retailer, category: mapped, gameSystems: unknown}
     url: https://www.gamenerdz.com/zombicide-iron-maiden-pack-3
     evidence: [ret-gamenerdz:/zombicide-iron-maiden-pack-3]
-  - id: cmon/CMNZCDPR18
+  - id: cmon/ZCD-PR18
     name: 'Zombicide 2nd Edition: Monty Python''s Flying Circus Expansion'
-    productCode: CMNZCDPR18
+    productCode: ZCD-PR18
     ean: '0889696017789'
     eanConfidence: provisional
     category: board-game
@@ -5507,9 +5415,101 @@ products:
     basis: {status: retailer, category: mapped, gameSystems: unknown}
     url: https://www.gamenerdz.com/zombicide-2nd-edition-monty-pythons-flying-circus-expansion
     evidence: [ret-gamenerdz:/zombicide-2nd-edition-monty-pythons-flying-circus-expansion]
-  - id: cmon/CMNZCS001
+  - id: cmon/ZCD002
+    name: 'Zombicide 2nd Edition: Washington Z.C. Expansion'
+    productCode: ZCD002
+    ean: '0889696011411'
+    eanConfidence: provisional
+    category: board-game
+    status: current
+    basis: {status: retailer, category: mapped, gameSystems: unknown}
+    url: https://www.gamenerdz.com/zombicide-2nd-edition-washington-z-c-expansion
+    evidence: [ret-gamenerdz:/zombicide-2nd-edition-washington-z-c-expansion]
+  - id: cmon/ZCD004
+    name: 'Zombicide: Urban Legends - Abomination Pack'
+    productCode: ZCD004
+    ean: '0889696011435'
+    eanConfidence: provisional
+    category: board-game
+    status: current
+    basis: {status: retailer, category: code, gameSystems: unknown}
+    url: https://www.gamenerdz.com/zombicide-urban-legends-abomination-pack
+    evidence: [ret-gamenerdz:/zombicide-urban-legends-abomination-pack]
+  - id: cmon/ZCD005
+    name: 'Zombicide: Chronicles Survivor Set'
+    productCode: ZCD005
+    ean: '0889696011442'
+    eanConfidence: provisional
+    category: board-game
+    status: current
+    basis: {status: retailer, category: code, gameSystems: unknown}
+    url: https://www.gamenerdz.com/zombicide-chronicles-survivor-set
+    evidence: [ret-gamenerdz:/zombicide-chronicles-survivor-set]
+  - id: cmon/ZCD007
+    name: 'Zombicide 2nd Edition: Tile Set'
+    productCode: ZCD007
+    ean: '0889696011466'
+    eanConfidence: provisional
+    category: board-game
+    status: current
+    basis: {status: retailer, category: mapped, gameSystems: unknown}
+    url: https://www.gamenerdz.com/zombicide-2nd-edition-tile-set
+    evidence: [ret-gamenerdz:/zombicide-2nd-edition-tile-set]
+  - id: cmon/ZCD010
+    name: 'Zombicide 2nd Edition: Special Black & White Dice'
+    productCode: ZCD010
+    ean: '0889696011497'
+    eanConfidence: provisional
+    category: game-accessory
+    status: current
+    basis: {status: retailer, category: mapped, gameSystems: unknown}
+    url: https://www.gamenerdz.com/zombicide-2nd-edition-special-black-white-dice
+    evidence: [ret-gamenerdz:/zombicide-2nd-edition-special-black-white-dice]
+  - id: cmon/ZCD011
+    name: 'Zombicide 2nd Edition: All-Out Dice Pack'
+    productCode: ZCD011
+    ean: '0889696011503'
+    eanConfidence: confirmed
+    category: game-accessory
+    status: current
+    availability: in_stock
+    basis: {status: retailer, category: mapped, gameSystems: unknown}
+    url: https://store.asmodee.com/products/zombicide-all-out-dice
+    imageUrl: https://cdn.shopify.com/s/files/1/0694/1402/7563/products/ZCD011-0.jpg?v=1691096690
+    evidence: [ret-asmodee:zombicide-all-out-dice, ret-gamenerdz:/zombicide-2nd-edition-all-out-dice-pack]
+  - id: cmon/ZCD012
+    name: 'Zombicide 2nd Edition: Zombie Soldiers - Zombie Set'
+    productCode: ZCD012
+    ean: '0889696011510'
+    eanConfidence: provisional
+    category: board-game
+    status: current
+    basis: {status: retailer, category: mapped, gameSystems: unknown}
+    url: https://www.gamenerdz.com/zombicide-2nd-edition-zombie-soldiers-zombie-set
+    evidence: [ret-gamenerdz:/zombicide-2nd-edition-zombie-soldiers-zombie-set]
+  - id: cmon/ZCD014
+    name: 'Zombicide 2nd Edition: Complete Upgrade Kit'
+    productCode: ZCD014
+    ean: '0889696013682'
+    eanConfidence: provisional
+    category: board-game
+    status: current
+    basis: {status: retailer, category: mapped, gameSystems: unknown}
+    url: https://www.gamenerdz.com/zombicide-2nd-edition-complete-upgrade-kit
+    evidence: [ret-gamenerdz:/zombicide-2nd-edition-complete-upgrade-kit]
+  - id: cmon/ZCD016
+    name: 'Zombicide 2nd Edition: PariZ Expansion (CMON)'
+    productCode: ZCD016
+    ean: '0889696017826'
+    eanConfidence: provisional
+    category: board-game
+    status: current
+    basis: {status: retailer, category: mapped, gameSystems: unknown}
+    url: https://www.gamenerdz.com/zombicide-2nd-edition-pariz-expansion-cmon
+    evidence: [ret-gamenerdz:/zombicide-2nd-edition-pariz-expansion-cmon]
+  - id: cmon/ZCS001
     name: 'Zombicide: Invader'
-    productCode: CMNZCS001
+    productCode: ZCS001
     ean: '0889696009128'
     eanConfidence: provisional
     category: board-game
@@ -5517,9 +5517,9 @@ products:
     basis: {status: retailer, category: mapped, gameSystems: unknown}
     url: https://www.gamenerdz.com/zombicide-invader
     evidence: [ret-gamenerdz:/zombicide-invader]
-  - id: cmon/CMNZCS003
+  - id: cmon/ZCS003
     name: 'Zombicide: Dark Side'
-    productCode: CMNZCS003
+    productCode: ZCS003
     ean: '0889696009685'
     eanConfidence: provisional
     category: board-game
@@ -5527,9 +5527,9 @@ products:
     basis: {status: retailer, category: mapped, gameSystems: unknown}
     url: https://www.gamenerdz.com/zombicide-dark-side
     evidence: [ret-gamenerdz:/zombicide-dark-side]
-  - id: cmon/CMNZCS004
+  - id: cmon/ZCS004
     name: 'Zombicide: Invader - Survivors of the Galaxy'
-    productCode: CMNZCS004
+    productCode: ZCS004
     ean: '0889696009692'
     eanConfidence: provisional
     category: board-game
@@ -5537,9 +5537,9 @@ products:
     basis: {status: retailer, category: mapped, gameSystems: unknown}
     url: https://www.gamenerdz.com/zombicide-invader-survivors-of-the-galaxy
     evidence: [ret-gamenerdz:/zombicide-invader-survivors-of-the-galaxy]
-  - id: cmon/CMNZCS005
+  - id: cmon/ZCS005
     name: 'Zombicide: Invader - Tiles (12)'
-    productCode: CMNZCS005
+    productCode: ZCS005
     ean: '0889696009708'
     eanConfidence: provisional
     category: board-game
@@ -5547,9 +5547,9 @@ products:
     basis: {status: retailer, category: mapped, gameSystems: unknown}
     url: https://www.gamenerdz.com/zombicide-invader-tiles-12
     evidence: [ret-gamenerdz:/zombicide-invader-tiles-12]
-  - id: cmon/CMNZCS007
+  - id: cmon/ZCS007
     name: 'Zombicide: Invader - 3D Doors (11)'
-    productCode: CMNZCS007
+    productCode: ZCS007
     ean: '0889696009722'
     eanConfidence: provisional
     category: game-accessory
@@ -5557,9 +5557,9 @@ products:
     basis: {status: retailer, category: mapped, gameSystems: unknown}
     url: https://www.gamenerdz.com/zombicide-invader-3d-doors-11
     evidence: [ret-gamenerdz:/zombicide-invader-3d-doors-11]
-  - id: cmon/CMNZCS008
+  - id: cmon/ZCS008
     name: 'Zombicide: Invader - Deck Holder Set'
-    productCode: CMNZCS008
+    productCode: ZCS008
     ean: '0889696009739'
     eanConfidence: provisional
     category: game-accessory
@@ -5567,9 +5567,9 @@ products:
     basis: {status: retailer, category: mapped, gameSystems: unknown}
     url: https://www.gamenerdz.com/zombicide-invader-deck-holder-set
     evidence: [ret-gamenerdz:/zombicide-invader-deck-holder-set]
-  - id: cmon/CMNZCW001
+  - id: cmon/ZCW001
     name: 'Zombicide: Undead or Alive'
-    productCode: CMNZCW001
+    productCode: ZCW001
     ean: '0889696013538'
     eanConfidence: provisional
     category: board-game
@@ -5579,9 +5579,9 @@ products:
     url: https://store.asmodee.com/products/zombicide-undead-or-alive
     imageUrl: https://cdn.shopify.com/s/files/1/0694/1402/7563/products/ZCW001.jpg?v=1691097431
     evidence: [ret-asmodee:zombicide-undead-or-alive]
-  - id: cmon/CMNZCW002
+  - id: cmon/ZCW002
     name: 'Zombicide: Gears & Guns Expansion'
-    productCode: CMNZCW002
+    productCode: ZCW002
     ean: '0889696013545'
     eanConfidence: provisional
     category: board-game
@@ -5589,9 +5589,9 @@ products:
     basis: {status: retailer, category: mapped, gameSystems: unknown}
     url: https://www.gamenerdz.com/zombicide-gears-guns-expansion
     evidence: [ret-gamenerdz:/zombicide-gears-guns-expansion]
-  - id: cmon/CMNZCW003
+  - id: cmon/ZCW003
     name: 'Zombicide: Running Wild Expansion'
-    productCode: CMNZCW003
+    productCode: ZCW003
     ean: '0889696013552'
     eanConfidence: provisional
     category: board-game
@@ -5599,9 +5599,9 @@ products:
     basis: {status: retailer, category: mapped, gameSystems: unknown}
     url: https://www.gamenerdz.com/zombicide-running-wild-expansion
     evidence: [ret-gamenerdz:/zombicide-running-wild-expansion]
-  - id: cmon/CMNZGU001
+  - id: cmon/ZGU001
     name: 'Zombicide: Gear Up'
-    productCode: CMNZGU001
+    productCode: ZGU001
     ean: '0889696013194'
     eanConfidence: confirmed
     category: board-game
@@ -5813,7 +5813,7 @@ products:
     name: 'Brotherhood without Banners: Starterset (deutsch)'
     ean: '4015566605466'
     eanConfidence: provisional
-    variantOf: cmon/CMNSIF010
+    variantOf: cmon/SIF010
     language: de
     gameSystems: [asoiaf]
     category: miniatures
