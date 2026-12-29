@@ -99,6 +99,11 @@ public sealed class SiteClient(HttpMessageHandler web, TimeProvider time, string
     public Task<T> PostJson<T>(string url, object body, CancellationToken stop, IReadOnlyDictionary<string, string>? headers = null) =>
         SendForJson<T>(new Request(HttpMethod.Post, url, headers, JsonSerializer.SerializeToUtf8Bytes(body, Json.Site)), stop);
 
+    /// <summary>Sends the fields as a page's form does.</summary>
+    /// <param name="form">As in an address: <c>type=paint&amp;page=1</c>.</param>
+    public Task<string> PostForm(string url, string form, CancellationToken stop) =>
+        Send(new Request(HttpMethod.Post, url, null, Encoding.UTF8.GetBytes(form), "application/x-www-form-urlencoded"), answer => answer.Text(), stop);
+
     /// <summary>An answer that is no JSON at all is asked for again; JSON of another shape means that the site has changed.</summary>
     private async Task<T> SendForJson<T>(Request request, CancellationToken stop, Action<Answer>? look = null)
     {
@@ -222,7 +227,7 @@ public sealed class SiteClient(HttpMessageHandler web, TimeProvider time, string
         _ => FetchKind.Failed,
     }, answer?.Status, url, answer?.Header("Location"), fault);
 
-    private sealed record Request(HttpMethod Method, string Url, IReadOnlyDictionary<string, string>? Headers = null, byte[]? Json = null)
+    private sealed record Request(HttpMethod Method, string Url, IReadOnlyDictionary<string, string>? Headers = null, byte[]? Body = null, string BodyType = "application/json")
     {
         /// <summary>Exactly these headers: with others, or without one of them, shops behind Cloudflare answer with a challenge.</summary>
         public HttpRequestMessage Message(string address, string userAgent)
@@ -237,7 +242,7 @@ public sealed class SiteClient(HttpMessageHandler web, TimeProvider time, string
                 message.Headers.Remove(name);
                 message.Headers.TryAddWithoutValidation(name, value);
             }
-            if (Json is not null) message.Content = new ByteArrayContent(Json) { Headers = { ContentType = new MediaTypeHeaderValue("application/json") } };
+            if (Body is not null) message.Content = new ByteArrayContent(Body) { Headers = { ContentType = new MediaTypeHeaderValue(BodyType) } };
             return message;
         }
     }

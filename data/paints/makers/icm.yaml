@@ -1,0 +1,28 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+name: ICM
+maker: icm
+website: https://icm.com.ua
+hobbies: [scale-models]
+boxesOf: [icm]
+ranges:
+  Acrylic Paint: {type: Standard, volumeMl: 12, container: bottle, finish: Matte} # "a matt surface after drying"
+  Acrylic Varnish: {type: Varnish, role: varnish, volumeMl: 12, container: bottle}
+  Primer: {type: Primer, role: primer, volumeMl: 17, container: bottle}
+  Auxiliary: {type: Technical, role: medium, volumeMl: 50, container: dropper}
+names:
+- {type: Metallic, finish: Metallic, code: '^10(1[7-9]|2[0-7])$'} # the "11 metallics" of its chart
+- {type: Transparent, code: '^101[1-6]$'} # "6 clear colors"
+harvest:
+  isOnlySource: true
+  barcodes: {begin: '4823044', article: '([12][0-9]{3})'}
+  shop: {source: mfr-icm}
+  ranges:
+  - {set: Acrylic Paint, codes: '1[0-9]{3}'}
+  - {set: Acrylic Varnish, codes: '200[1-3]'}
+  - {set: Primer, codes: '200[4-9]'}
+  - {set: Auxiliary, codes: '2010'}
+  paints: # as the maker's chart writes them
+    '1027': {name: Gun Metal}
+    '1073': {name: Green 4BO} # Russian Green on the chart of 2022, which the shop calls so no more
+    '1077': {name: Dark Blue}
+    '2007': {name: Primer Green}

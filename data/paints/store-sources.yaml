@@ -146,6 +146,25 @@ italeri:
       sitemaps: *1001hobbies
       inAddress: '/\d+-italeri-(?:it(?:al)?|i)?(?<sku>\d{4}ap)-(?<name>.*)-(?<ean>\d{8,14})\.html$'
 
+icm:
+  # The maker's site states no barcode.
+  stores:
+    # Its number is `icm` and the maker's.
+    - id: 1001hobbies
+      platform: pages
+      baseUrl: https://www.1001hobbies.fr
+      rps: 0.3
+      sitemaps: *1001hobbies
+      inAddress: '/\d+-icm-icm(?<sku>[12]\d{3})-(?<name>.*)-(?<ean>\d{8,14})\.html$'
+    # Read for what the shop before it lacks only. Its number is the maker's alone, which paints of other makers have too, so
+    # the name is asked for as well.
+    - id: super-hobby
+      platform: pages
+      baseUrl: https://www.super-hobby.com
+      rps: 0.3
+      sitemaps: [/sitemap.xml]
+      inAddress: '/products/(?<sku>1004(?=-Intense-P)|1005(?=-Deep-P)|1007(?=-Deep-R)|1009(?=-Deep-G)|1010(?=-Deep-B)|1015(?=-Clear-Y)|1019(?=-Rusty)|1021(?=-Copper-M)|1031(?=-Warm)|1037(?=-Dark-G)|1046(?=-Blood)|1049(?=-Medium-R)|1053(?=-Leather-B)|1056(?=-Light-E)|1063(?=-Green-G)|1064(?=-Lime)|1066(?=-Grass)|1067(?=-Dark-G)|1069(?=-Extra-D)|2007(?=-Green-P))-[A-Za-z-]+\.html$'
+
 mr-hobby:
   # mr-hobby.com is series-level ("Mr.COLOR C1~C189" is ONE page) and carries no JAN/EAN, no
   # per-colour page and no hex chip anywhere, EN or JA (live-probed 2026-07-24; see
