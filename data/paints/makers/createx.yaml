@@ -45,6 +45,8 @@ harvest:
     # "Detail" and "Flair" are parts of the names, as its catalogue prints them.
     titles: >-
       (?:(?:Wicked Colors|Createx Airbrush Col?ors|Createx Illustration Colors|Createx Pure Pigments|Candy2o|AutoBorne Sealer)\s+[–-]\s*)?(?<code>W\d{3}|\d{4})\s+(?:Createx\s+)?(?:(?:Illustration|Lifeline|Bloodline|Sealer|Wicked|Pure Pigment)\s+)?(?<name>.+)
+  # The digit behind the maker's own ones is the size, and 2 is the bottle of 2 oz.
+  barcodes: {begin: '0?7178932', article: 'CRE (W?[0-9]{3,4})-2Z'}
   ranges:
   - {set: Wicked Fluorescent, codes: 'W0(19|2\d)|W11[89]|W21\d'}
   - {set: Wicked Detail, codes: 'W0([56]\d|7[0-6])'}
