@@ -118,6 +118,11 @@ public sealed record BarcodeRule : IJsonOnDeserialized
     public bool OfProducts { get; init; }
     /// <summary>A pattern for a shop's article, whole; its group is the maker's code. Another article is another brand's.</summary>
     public string? Article { get; init; }
+    /// <summary>
+    /// A pattern for a paint's name, whole; its group is what shops call it. A row without a code of the maker is of the paint
+    /// with its name, if that is sold and no other was ever called so.
+    /// </summary>
+    public string? Named { get; init; }
     /// <summary>A pattern for the first digits that the maker's barcodes have. Not needed beside <see cref="PaintMaker.BarcodeBlock"/>.</summary>
     public string? Begin { get; init; }
     /// <summary>The brand whose shops' file is read, where it is not the brand's own.</summary>
@@ -126,6 +131,7 @@ public sealed record BarcodeRule : IJsonOnDeserialized
     void IJsonOnDeserialized.OnDeserialized()
     {
         DataPattern.Check(Article);
+        DataPattern.Check(Named);
         DataPattern.Check(Begin);
     }
 }
