@@ -1727,16 +1727,16 @@ bear-cavalry:
 scale-modellers-supply:
   rps: 0.4
   # Beside each bottle the shop's picture has a flat tile of the colour, with its number and name across the
-  # lower half.
+  # lower half. That of a shifting paint runs through its hues from the lower left corner to the upper right one.
   charts:
+    - { id: tile-shift, type: item-image, setPrefix: Colour Shift, rejectBackdrop: false, gradientStops: 5, maxSpread: 255,
+        region: { x0: 0.585, y0: 0.535, x1: 0.905, y1: 0.845 } } # the last line of the name is below it
     - id: tile
       type: item-image
       region: { x0: 0.60, y0: 0.55, x1: 0.88, y1: 0.62 }
       rejectBackdrop: false
-      # The tile runs from one colour into another, shows glitter or the glow in the dark, or stands for a clear
-      # primer; SMSLTD has no tile.
-      skipCodes: [CN01, CN02, CN03, CN04, CN05, CN06, CN07, CN08, CN09, CN10, CN11, CN12, CN13, CN14, CN15,
-        CN16, CN17, CN18, CN19, HS01, HS02, CR01, CR02, CR03, CR04, CR05, PRL06, PRL08, PRL10, PRL18, PRL19,
+      # The tile shows glitter or the glow in the dark, or stands for a clear primer; SMSLTD has no tile.
+      skipCodes: [HS01, HS02, CR01, CR02, CR03, CR04, CR05, PRL06, PRL08, PRL10, PRL18, PRL19,
         PRL20, PRL23, EFF01, EFF02, EFF03, EFF04, EFF05, PLP04, SMSLTD01, SMSLTD02, SMSLTD03, SMSLTD04,
         SMSLTD05, SMSLTD06, SMSLTD07, SMSLTD08, SMSLTD09]
 createx:
