@@ -67,20 +67,23 @@ internal sealed class Groups(IReadOnlyList<Listing> rows, IReadOnlyDictionary<st
     }
 
     /// <summary>
-    /// The rows with neither code nor barcode, with the one product that has their name. Of several releases it is the only one
-    /// that was out when the row was last seen.
+    /// The rows without a code, with the one product that has their name. Of several releases it is the only one that was out
+    /// when the row was last seen. Rows with a barcode need more: that product has none, and no other rows would give it one.
     /// </summary>
-    public void JoinByName(Review review)
+    public void JoinByName(Titles titles, Review review)
     {
         // The groups from before the first of these joins, so that no join changes what follows.
         var all = All().ToList();
         var ofName = all.Where(group => group.CodeIds.Count > 0)
-            .SelectMany(group => group.Rows.Select(row => (group.Rows[0].Maker, Slug.Product(row.Name))).Distinct(), (group, name) => (Name: name, Group: group))
-            .ToLookup(named => named.Name, named => named.Group);
+            .SelectMany(group => group.Rows.Select(row => (group.Rows[0].Maker, Title: titles.Of(row))).Distinct(), (group, named) => (named.Maker, named.Title, Group: group))
+            .ToLookup(named => (named.Maker, named.Title.Name), named => (named.Title, named.Group));
         var placed = PlacedByHand().Where(entry => GroupOf(entry.Row).Id == entry.Id).Select(entry => GroupOf(entry.Row)).ToHashSet();
-        foreach (var group in all.Where(group => !placed.Contains(group) && group.Rows.All(row => row.Code is null && row.Barcode is null)))
+        var withoutCode = all.Where(group => !placed.Contains(group) && group.CodeIds.Count == 0).ToLookup(group => group.HasBarcode);
+        foreach (var claims in withoutCode[true].Select(group => (Group: group, Products: OfThatName(group))).Where(claim => claim.Products is [{ HasBarcode: false }]).ToLookup(claim => claim.Products[0], claim => claim.Group))
+            if (claims.Count() == 1) Merge(claims.Key.Rows[0], claims.Single().Rows[0]);
+        foreach (var group in withoutCode[false])
         {
-            var candidates = group.Rows.SelectMany(row => ofName[(row.Maker, Slug.Product(row.Name))]).Distinct().ToList();
+            var candidates = OfThatName(group);
             if (candidates.DistinctBy(candidate => LineOf(candidate.Id), StringComparer.Ordinal).Count() == 1)
             {
                 var until = group.Rows.Max(row => row.Stated.LastSeen);
@@ -90,6 +93,13 @@ internal sealed class Groups(IReadOnlyList<Listing> rows, IReadOnlyDictionary<st
             if (candidates.Count == 1) Merge(candidates[0].Rows[0], group.Rows[0]);
             else if (candidates.Count > 1)
                 review.Conflicts.Add(new() { Type = "ambiguous-join", Keys = Keys(group.Rows), Name = group.Rows[0].Name, Candidates = Join.Sorted(candidates.Select(candidate => candidate.Id)) });
+        }
+
+        // Those that write the name alike, or else those that differ in what stands before it.
+        List<Group> OfThatName(Group group)
+        {
+            var named = group.Rows.SelectMany(row => titles.Of(row) is var title ? ofName[(row.Maker, title.Name)].Where(other => title.IsOf(other.Title)).Select(other => (IsWhole: title.Whole == other.Title.Whole, other.Group)) : []).ToList();
+            return [.. named.Where(other => other.IsWhole || !named.Exists(another => another.IsWhole)).Select(other => other.Group).Distinct()];
         }
     }
 
@@ -164,6 +174,8 @@ internal sealed class Groups(IReadOnlyList<Listing> rows, IReadOnlyDictionary<st
 
         /// <summary>The codes in it, with the maker.</summary>
         public HashSet<string> CodeIds { get; } = rows.Select(row => row.CodeId).OfType<string>().ToHashSet(StringComparer.Ordinal);
+
+        public bool HasBarcode => Rows.Any(row => row.Barcode is not null);
 
         /// <summary>The maker with the first code there is, or else with the name of the first row.</summary>
         public string Id => field ??= matches.Current($"{Rows[0].Maker}/{Rows.Select(row => row.Code).FirstOrDefault(code => code is not null) ?? Slug.Product(Rows[0].Name)}");

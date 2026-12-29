@@ -14,10 +14,11 @@ internal sealed class Statements(IReadOnlyList<Listing> members)
 
     /// <summary>
     /// The rows in the order in which they may fill <paramref name="field"/>. A source that copied the field long ago comes
-    /// after all others; and a link should open, and its stock be today's, whoever says so.
+    /// after all others. A link should open, and its stock be today's, whoever says so; and what the maker called a product on
+    /// an old page is its name, and not what a shop calls it.
     /// </summary>
-    public IEnumerable<Listing> For(string field) =>
-        rows.OrderBy(row => row.Source.StaleFields.Contains(field, StringComparer.Ordinal)).ThenBy(row => field is "url" or "availability" && IsGone(row));
+    public IEnumerable<Listing> For(string field) => rows.OrderBy(row => row.Source.StaleFields.Contains(field, StringComparer.Ordinal))
+        .ThenBy(row => field switch { "url" or "availability" => IsGone(row), "name" => row.Speaker >= SourceKind.Retailer && !row.IsAtMaker, _ => false });
 
     public T? First<T>(string field, Func<Listing, T?> value) => For(field).Select(value).FirstOrDefault(said => said is not null);
 

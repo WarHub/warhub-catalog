@@ -35,7 +35,7 @@ public static class Join
         // Before the joins by hand: what a person put together needs no remark.
         groups.Report(review);
         groups.JoinByHand();
-        groups.JoinByName(review);
+        groups.JoinByName(new(taxonomy), review);
         var entities = groups.Entities();
         ReportWithoutEffect(matches, listings, entities, review);
         return new(entities, supersessions);

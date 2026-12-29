@@ -9,11 +9,11 @@ namespace WarHub.Catalog.Products;
 public static class Proposals
 {
     private const string Ready = "ready", Merged = "merged-with-survivor", Conflicting = "conflicting", Stale = "stale-register-row",
-        Contradicts = "contradicts-declared", RetiredElsewhere = "retired-already-declared", Unobserved = "unobserved-retired-code",
+        Contradicts = "contradicts-declared", OtherEdition = "other-edition", RetiredElsewhere = "retired-already-declared", Unobserved = "unobserved-retired-code",
         Regional = "regional-variant", SameCode = "same-code", Declared = "already-declared", NoSurvivor = "surviving-entity-unresolved";
 
     // In the order of the file.
-    private static readonly string[] Buckets = [Ready, Merged, Conflicting, Stale, Contradicts, RetiredElsewhere, Unobserved, Regional, SameCode, Declared, NoSurvivor];
+    private static readonly string[] Buckets = [Ready, Merged, Conflicting, Stale, Contradicts, OtherEdition, RetiredElsewhere, Unobserved, Regional, SameCode, Declared, NoSurvivor];
 
     /// <summary>An entry of the hint <c>supersedes</c>.</summary>
     private sealed record OldCode(string ProductCode, string? Ean = null, string? Ssc = null, string? ChangedOn = null);
@@ -41,6 +41,7 @@ public static class Proposals
         // By code, the products that publish it, and those that have a row with it, which may be old or a shop's mistake.
         var makers = claims.Select(claim => claim.Maker).ToHashSet(StringComparer.Ordinal);
         var withCode = products.ToLookup(product => (product.Manufacturer, product.ProductCode), product => product.Id);
+        var byId = products.ToDictionary(product => product.Id, StringComparer.Ordinal);
         var withRow = listings.Where(row => row.Maker is not null && makers.Contains(row.Maker) && productOf.ContainsKey(row.Stated.Key))
             .ToLookup(row => (row.Maker!, codes.Normalize(row.Maker!, row.Stated.Sku)), row => productOf[row.Stated.Key].Id);
 
@@ -50,6 +51,7 @@ public static class Proposals
             var code = (claim.Maker, (string?)claim.Code);
             var retired = withCode[code].FirstOrDefault() ?? withRow[code].Where(id => id != claim.Survivor?.Id).Order(StringComparer.Ordinal).FirstOrDefault();
             var bucket = Bucket(claim, retired, SuccessorOf(claim, [.. rivals[(claim.Maker, claim.Code)]]), declared, withRow[code]);
+            if (bucket == Ready && !IsOneEdition(byId[retired!], claim.Survivor!)) bucket = OtherEdition;
             proposals.Add(new()
             {
                 Bucket = bucket,
@@ -113,6 +115,15 @@ public static class Proposals
         if (retired is null || retired == survivor) return withRow.Contains(survivor, StringComparer.Ordinal) ? Merged : Unobserved;
         return declared.GetValueOrDefault(survivor) == retired ? Contradicts : Ready;
     }
+
+    /// <summary>
+    /// The register goes by the short code, which every language of a book shares and the White Dwarf of each August has again:
+    /// a product takes the place of one in its own language, and with the same numbers in its name.
+    /// </summary>
+    private static bool IsOneEdition(Product retired, Product survivor)
+        => retired.Language == survivor.Language && NumbersIn(retired).SetEquals(NumbersIn(survivor));
+
+    private static HashSet<string> NumbersIn(Product product) => Slug.Product(product.Name).Split('-').Where(word => word.All(char.IsAsciiDigit)).ToHashSet(StringComparer.Ordinal);
 
     /// <summary>A link that would close a circle is refused when it is declared, so it is not ready.</summary>
     private static List<Proposal> WithoutCircles(List<Proposal> proposals, IReadOnlyDictionary<string, string> declared)

@@ -12,9 +12,11 @@ public class ProposalsTests
     /// <summary>A product with this code, and a row about it with the codes that it replaced.</summary>
     private void Add(string code, string replaces = "", string? ssc = null) => Add(code, Row(code, replaces, ssc));
 
-    private void Add(string code, params Listing[] members)
+    private void Add(string code, params Listing[] members) => Add(code, "Box", null, members);
+
+    private void Add(string code, string name, string? language, params Listing[] members)
     {
-        products.Add(Bench.Found with { Id = $"iron/{code}", ProductCode = code, Name = $"Box {code}", Evidence = [.. members.Select(row => row.Stated.Key)] });
+        products.Add(Bench.Found with { Id = $"iron/{code}", ProductCode = code, Name = name, Language = language, Evidence = [.. members.Select(row => row.Stated.Key)] });
         rows.AddRange(members);
     }
 
@@ -47,7 +49,19 @@ public class ProposalsTests
         var proposal = Assert.Single(made.Proposals);
         rows.Add(rows[1]); // said twice, it is one proposal
         Assert.Single(Made().Proposals);
-        Assert.Equal(("iron/1001", "1002", "Box 1002", "2026-01-05", "maker:1002"), (proposal.RetiredEntity, proposal.SurvivingCode, proposal.SurvivingName, proposal.ChangedOn, proposal.AssertedBy));
+        Assert.Equal(("iron/1001", "1002", "Box", "2026-01-05", "maker:1002"), (proposal.RetiredEntity, proposal.SurvivingCode, proposal.SurvivingName, proposal.ChangedOn, proposal.AssertedBy));
+    }
+
+    [Theory]
+    [InlineData("Magazine 7", "en", "Magazine 7 (English)", "en", "ready")]
+    [InlineData("Magazine 7", "en", "Magazine 19", "en", "other-edition")] // the magazine of the same month a year later
+    [InlineData("Magazine 7", "en", "Magazine 7", "de", "other-edition")]
+    public void Another_language_or_number_is_no_successor(string name, string language, string newName, string newLanguage, string bucket)
+    {
+        Add("1001", name, language, Row("1001"));
+        Add("1002", newName, newLanguage, Row("1002", Old("1001")));
+        Assert.Equal([$"1001 > iron/1002: {bucket}"], Buckets());
+        Assert.Equal(bucket == "ready" ? 1 : 0, Made().ReadyToPromote.Count);
     }
 
     [Fact]
