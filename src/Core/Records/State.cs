@@ -1,5 +1,3 @@
-using System.Text.Json.Serialization;
-
 namespace WarHub.Catalog.Core;
 
 /// <summary><c>state/source-health.yaml</c>: how the last reading of each source ended.</summary>
@@ -37,13 +35,3 @@ public sealed record LivenessFile
 public sealed record BrandLiveness(DateOnly LastRun, DateOnly LastGoodRun, bool LastRunSucceeded, int ProductCount);
 
 public sealed record PaintLiveness(DateOnly LastSeen, int MissStreak);
-
-/// <summary>What the runner itself notes in a source's <c>cursor.yaml</c>, among what the reader notes.</summary>
-public sealed record RunNotes
-{
-    /// <summary>How many rows the last full reading brought; the next one is held against it.</summary>
-    [JsonPropertyName("last_good_count")]
-    public int? LastGoodCount { get; init; }
-    [JsonPropertyName("last_run_date")]
-    public DateOnly? LastRunDate { get; init; }
-}

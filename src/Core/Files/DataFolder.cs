@@ -37,9 +37,12 @@ public sealed class DataFolder(string root)
     /// <summary>One folder for each source that was ever read.</summary>
     public const string EvidenceFolder = "evidence/products";
 
+    /// <summary>In the folder of a source, its rows.</summary>
+    public const string Observations = "observations.jsonl";
+
     private const string BrandOrderFile = "paints/brand-order.yaml", GwTrade = "mfr-gw-trade";
 
-    private readonly ConcurrentDictionary<string, IReadOnlyList<Observation>> evidence = new(StringComparer.Ordinal);
+    private readonly ConcurrentDictionary<string, (EvidenceHead? Head, IReadOnlyList<Observation> Rows)> evidence = new(StringComparer.Ordinal);
     private static readonly UTF8Encoding Utf8 = new(encoderShouldEmitUTF8Identifier: false, throwOnInvalidBytes: true);
 
     public string Root { get; } = root;
@@ -50,15 +53,17 @@ public sealed class DataFolder(string root)
     public Taxonomy Taxonomy => field ??= LoadTaxonomy();
 
     /// <summary>The rows of one source, by key. None when it was never read.</summary>
-    public IReadOnlyList<Observation> Evidence(string source) =>
-        evidence.GetOrAdd(source, id => ReadOr(EvidenceFile(id, "observations.jsonl"), Lines<Observation>, []));
+    public IReadOnlyList<Observation> Evidence(string source) => EvidenceOf(source).Rows;
+
+    /// <summary>What the last reading of a source was. Null when it was never read.</summary>
+    public EvidenceHead? LastReading(string source) => EvidenceOf(source).Head;
 
     /// <summary>By source, for every source that has rows, its rows.</summary>
     public IReadOnlyDictionary<string, IReadOnlyList<Observation>> AllEvidence =>
         field ??= SideBySide(Directory.Exists(Full(EvidenceFolder)) ? Directory.GetDirectories(Full(EvidenceFolder)).Select(folder => Path.GetFileName(folder)) : [], Evidence);
 
     /// <summary>What the reader of a source noted for its next reading. Empty before the first.</summary>
-    public T Cursor<T>(string source) => Json.As<T>(CursorFile(source), Name(EvidenceFile(source, "cursor.yaml")), Json.Notes);
+    public T Cursor<T>(string source) => Json.As<T>(CursorFile(source), Name(EvidencePath(source, "cursor.yaml")), Json.Notes);
 
     /// <summary>In the order of the makers' files, and of the ids within a maker.</summary>
     public IReadOnlyList<Product> Products => field ??= LoadProducts();
@@ -116,10 +121,10 @@ public sealed class DataFolder(string root)
     /// <summary>By brand.</summary>
     public IReadOnlyDictionary<string, BrandStores> StoreSources => field ??= Read<IReadOnlyDictionary<string, BrandStores>>("paints/store-sources.yaml");
 
-    public IReadOnlyList<RegisterEvent> GwRegister => field ??= ReadOr(EvidenceFile(GwTrade, "register.jsonl"), Lines<RegisterEvent>, []);
+    public IReadOnlyList<RegisterEvent> GwRegister => field ??= ReadOr(EvidencePath(GwTrade, "register.jsonl"), Lines<RegisterEvent>, []);
 
     /// <summary>What became of each trade file in the last reading.</summary>
-    public IReadOnlyList<InventoryLine> GwInventory => field ??= ReadOr(EvidenceFile(GwTrade, "inventory.yaml"), Read<IReadOnlyList<InventoryLine>>, []);
+    public IReadOnlyList<InventoryLine> GwInventory => field ??= ReadOr(EvidencePath(GwTrade, "inventory.yaml"), Read<IReadOnlyList<InventoryLine>>, []);
 
     /// <summary>The committed rows of the trade files, for a reading without the network.</summary>
     public IReadOnlyList<ExtractLine> GwExtract => field ??= Lines<ExtractLine>($"snapshots/{GwTrade}/sheets.jsonl");
@@ -131,9 +136,12 @@ public sealed class DataFolder(string root)
     public static string SourceFile(string source) => $"catalog/sources/{source}.yaml";
 
     /// <summary>A file that the reading of a source leaves: <c>observations.jsonl</c>, <c>cursor.yaml</c>, and for Games Workshop's trade files <c>register.jsonl</c> and <c>inventory.yaml</c>.</summary>
-    public static string EvidenceFile(string source, string name) => $"{EvidenceFolder}/{source}/{name}";
+    public static string EvidencePath(string source, string name) => $"{EvidenceFolder}/{source}/{name}";
 
-    private JsonObject CursorFile(string source) => ReadOr(EvidenceFile(source, "cursor.yaml"), Read<JsonObject>, new());
+    private (EvidenceHead? Head, IReadOnlyList<Observation> Rows) EvidenceOf(string source) => evidence.GetOrAdd(source, id =>
+        ReadOr(EvidencePath(id, Observations), path => Named(path, () => EvidenceFile.Parse(File.ReadAllBytes(Full(path)), id, Name(path))), (null, [])));
+
+    private JsonObject CursorFile(string source) => ReadOr(EvidencePath(source, "cursor.yaml"), Read<JsonObject>, new());
 
     private IReadOnlyDictionary<string, Source> LoadSources()
     {

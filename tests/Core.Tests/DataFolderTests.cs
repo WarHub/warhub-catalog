@@ -110,16 +110,15 @@ public sealed class DataFolderTests : IDisposable
         var data = new DataFolder(root);
         Assert.Empty(data.Evidence("shop"));
         Assert.Null(data.Cursor<Seen>("shop").Pages);
-        Assert.Null(data.Cursor<RunNotes>("shop").LastGoodCount);
+        Assert.Null(data.LastReading("shop"));
     }
 
     [Fact]
-    public void The_reader_and_the_runner_share_the_cursor_and_pass_over_what_is_not_theirs()
+    public void A_reader_passes_over_the_notes_of_an_older_version()
     {
-        Write("evidence/products/shop/cursor.yaml", "pages:\n  - a\nof_an_older_version: []\nlast_good_count: 7\nlast_run_date: '2026-01-02'\n");
+        Write("evidence/products/shop/cursor.yaml", "pages:\n  - a\nof_an_older_version: []\n");
         var data = new DataFolder(root);
         Assert.Equal(["a"], data.Cursor<Seen>("shop").Pages!);
-        Assert.Equal(new RunNotes { LastGoodCount = 7, LastRunDate = new(2026, 1, 2) }, data.Cursor<RunNotes>("shop"));
         Write("evidence/products/shop/cursor.yaml", "pages: a\n");
         Assert.StartsWith("data/evidence/products/shop/cursor.yaml: pages: ", Assert.Throws<DataException>(() => data.Cursor<Seen>("shop")).Message, StringComparison.Ordinal);
     }

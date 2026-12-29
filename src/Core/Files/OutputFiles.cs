@@ -13,7 +13,7 @@ public sealed class OutputFiles(string root)
     private readonly Dictionary<string, byte[]> files = new(StringComparer.Ordinal);
     private readonly List<(string Folder, string Pattern)> own = [];
 
-    public void Yaml<T>(string path, T value, string? header = null) => Text(path, Core.Yaml.Write(value, header));
+    public void Yaml<T>(string path, T value, string? header = null, bool dense = false) => Text(path, Core.Yaml.Write(value, header, dense));
 
     /// <summary>The file <c>&lt;slug&gt;.yaml</c> of a folder where the content of each file stands under its slug.</summary>
     public void YamlUnderSlug<T>(string folder, string slug, T content, string header) =>

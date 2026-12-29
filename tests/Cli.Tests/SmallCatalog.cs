@@ -30,13 +30,13 @@ internal static class SmallCatalog
         ["catalog/withdrawn-eans.yaml"] = "withdrawn: {}\n",
         ["catalog/set-refs.yaml"] = "ranges: {}\nsetRefs: {}\n",
         ["catalog/classifications/products.yaml"] = "{}\n",
-        ["evidence/products/maker/observations.jsonl"] = Row("maker:1", "Void Rules", "1001", BookBarcode),
-        ["evidence/products/shop/observations.jsonl"] = Row("shop:1", "Void Rules", "1001", BookBarcode, """{"shelf":"Books","gameSystem":"void"}""") + Row("shop:2", "Red Pot", "1002", PaintBarcode)
-            + Row("shop:3", "Red Set", "1005", null, """{"contentSkus":["A1"]}"""),
-        ["evidence/products/mfr-gw-trade/observations.jsonl"] = Row("mfr-gw-trade:1", "B: ORANGE 12ML ROW X6", "99100000001", null, """{"sscCode":"21-01","volumeMl":12}""", "games-workshop"),
+        ["evidence/products/maker/observations.jsonl"] = Head("maker") + Row("1", "Void Rules", "1001", BookBarcode),
+        ["evidence/products/shop/observations.jsonl"] = Head("shop") + Row("1", "Void Rules", "1001", BookBarcode, """{"shelf":"Books","gameSystem":"void"}""") + Row("2", "Red Pot", "1002", PaintBarcode)
+            + Row("3", "Red Set", "1005", null, """{"contentSkus":["A1"]}"""),
+        ["evidence/products/mfr-gw-trade/observations.jsonl"] = Head("mfr-gw-trade") + Row("1", "B: ORANGE 12ML ROW X6", "99100000001", null, """{"sscCode":"21-01","volumeMl":12}""", "games-workshop"),
         ["evidence/products/mfr-gw-trade/inventory.yaml"] = "- {fileName: Racks.xlsx, fileUrl: 'https://gw.test/Racks.xlsx', date: '2026-01-01', status: unrecognised, sheets: {One: {kind: unrecognised, state: visible, header: [Shelf]}}}\n"
             + "- {fileName: Prices.xlsx, fileUrl: 'https://gw.test/Prices.xlsx', date: '2026-01-01', status: error, reason: 'download failed: 503'}\n", // no fault of ours
-        ["evidence/products/weekly/observations.jsonl"] = Row("weekly:1", "Void Rules", "1001", null),
+        ["evidence/products/weekly/observations.jsonl"] = Head("weekly") + Row("1", "Void Rules", "1001", null),
         ["state/source-health.yaml"] = "schemaVersion: 1\nsources: {}\n",
         ["state/paint-liveness.yaml"] = "schemaVersion: 1\nsources: {}\nrecords: {}\n",
         ["paints/brand-order.yaml"] = "- acme\n- warhammer-colour\n",
@@ -53,8 +53,10 @@ internal static class SmallCatalog
     /// <summary>By path in <c>data/</c>, the files by hand and those the commands make of them.</summary>
     public static IReadOnlyDictionary<string, string> Files => Built.Value;
 
-    public static string Row(string key, string name, string code, string? barcode, string hints = "{}", string maker = "iron") =>
-        $$"""{"archived":false{{(barcode is null ? "" : $",\"ean\":\"{barcode}\"")}},"extractor":"x","firstSeen":"2026-01-01","hints":{{hints}},"key":"{{key}}","lastSeen":"2026-01-01","manufacturer":"{{maker}}","missStreak":0,"name":"{{name}}","sku":"{{code}}"}""" + "\n";
+    public static string Head(string source) => $$"""{"source":"{{source}}","lastRead":"2026-01-01","extractor":"x"}""" + "\n";
+
+    public static string Row(string id, string name, string code, string? barcode, string hints = "{}", string maker = "iron") =>
+        $$"""{"id":"{{id}}","name":"{{name}}","manufacturer":"{{maker}}","sku":"{{code}}"{{(barcode is null ? "" : $",\"ean\":\"{barcode}\"")}},"hints":{{hints}},"firstSeen":"2026-01-01"}""" + "\n";
 
     private static IReadOnlyDictionary<string, string> Build()
     {
