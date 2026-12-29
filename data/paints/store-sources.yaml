@@ -6,6 +6,26 @@
 # the first store to state a barcode for an item code is its source, and another barcode that a later
 # store states for the same code is kept beside it.
 
+humbrol:
+  # The maker's shop states no barcode.
+  stores:
+    # Each address ends with the article number, the name and the barcode, so its sitemaps tell all and no page is read.
+    # robots.txt (read 2026-12-28) keeps bots out of its filters, its searches and its carts only. The number is `humb` and
+    # the maker's item number (`humbaa0360`).
+    - id: 1001hobbies
+      platform: pages
+      baseUrl: https://www.1001hobbies.fr
+      rps: 0.3
+      sitemaps: &1001hobbies [/sitemap_productFR.xml, /sitemap_productFR2.xml, /sitemap_productFR3.xml]
+      inAddress: '/\d+-humbrol-(?:hu(?:m(?:b|bag)?)?)?(?<sku>(?:a[abcdqv]|db)\d{4}(?:ep)?)-(?<name>.*)-(?<ean>\d{8,14})\.html$'
+    # Read for what the shop before it lacks only.
+    - id: super-hobby
+      platform: pages
+      baseUrl: https://www.super-hobby.com
+      rps: 0.3
+      sitemaps: [/sitemap.xml]
+      inAddress: '/products/(?!.*uszkodz)(?<sku>AB0166|AQ00[0-9]{2}|AV0210)-'
+
 hataka:
   # The maker's shop is closed.
   stores:
