@@ -598,59 +598,10 @@ retract:
   #
   # A record goes only when nothing is lost with it. Its barcode first needs a record of its own,
   # among the paints or the products; one that nobody holds stops the run.
-  #
-  # --- AK: one pot listed twice, retracted (2026-08-07) ------------------------------------------
-  # 194 records that are NOT products. Upstream's tables have one row per (paint, BROWSING CATEGORY)
-  # -- AK.md:440 and :442 are two `AK706 Light Rust` rows identical but for the third column, "AFV"
-  # and "General" -- and a paint is told from another by its set, too. So one pot filed under two
-  # headings becomes two paints. The duplication is upstream's, and its rows are read as they stand.
-  #
-  # Verified before deleting anything: all 194 groups are byte-identical apart from `set` and the
-  # `type` derived from it. No group is two genuinely different products. And AK itself does not
-  # multi-file paints -- of 390 live products carrying a Serie slug, exactly 9 carry two, and all 9
-  # are boxed sets or packs; ZERO single paints are multi-filed.
-  #
-  # WHICH ROW SURVIVES IS EVIDENCE, NOT PREFERENCE, and file order was rejected as the rule: it is
-  # arbitrary, and for 89 of these the surviving label also decides the published `details.type`.
-  #
-  # ak-real-color -> keep `Real Colors - Standard`, `- Air`, `- AFV`; drop `- WWII`, `- Modern`,
-  # `- Clear`. Two independent tests agree. (1) Containment: a set whose every coded member also
-  # appears under another set is a browsing theme, and WWII is 144/144 = 100% re-listed, Modern
-  # 31/31, Clear 6/6, while Air (65%) and AFV (66%) hold members of their own. (2) AK's own store
-  # API lists only FOUR Real Colors facets -- RC Civil, RC Military, RC Standard, RC Markers. There
-  # is no "Modern" and no "Clear" in AK's taxonomy at all, and `rc-standard-en` contains exactly
-  # this block renumbered (RC801-826) INCLUDING the six clears, 31 old codes onto 26 new with
-  # exactly five discontinued and no residue. `Modern` is byte-identical in membership to
-  # `Standard`: two labels on one thing.
-  #
-  # ak-interactive -> keep `General`; drop the `AFV` and `Naval` halves. Both ARE real AK series
-  # names, so this one is decided by what the colours are. All 12 shared codes are generic effects
-  # (rust x5, chipping, tracks x2, mud, middle grey, medium brown, burnt umber) while AFV's
-  # exclusive AK7xx members are nation/era camo (RAL Dunkelgelb, IDF Sinai Grey, 4BO Russian
-  # Green). AK's own present-day successors for these colours sit in AK11001-11251, which is the
-  # General Serie -- proved numerically: AK's product title says "236 references" and the live
-  # evidence holds exactly 236 SKUs in that block, against AK11301-11399 for AFV, whose contents
-  # are national (AK11383 "BRITISH LIGHT MUD - AFV"). AK730 Wooden Deck settles the shape: `Naval`
-  # is the contiguous AK5001-5046 line plus AK730 alone, so its Naval tag is a subject
-  # cross-listing, and Naval keeps its own Wooden Deck at AK5032.
-  #
-  # WEAKEST OF THE 13, recorded rather than hidden: AK721/AK722 (Rusty/Dark Tracks) have a fair AFV
-  # case, since tracks are armour-specific and AK's 3rd-gen "TRACKS & WHEELS" set is filed under
-  # afv-all. They go to General for consistency with their neighbours AK720 Rubber/Tires and AK723
-  # Dust, both General-only. The upstream `Set` column is demonstrably noisy in BOTH directions
-  # here -- AK738/739/740 are three consecutive "Acrylic Color" products split General/AFV/General,
-  # which no real range does.
-  #
-  # THE TYPE COMES WITH THE RANGE: 89 ak-real-color pots were published with `type: Standard` under
-  # `- WWII` and with `type: Air` under `- Air`. Keeping `- Air` took away 89 wrong types as well as
-  # 89 phantom records.
-  #
-  # DELIBERATELY EXCLUDED, with reasons:
-  #   * vallejo 72.483 Viking Grey. ALREADY ADJUDICATED as two real paints sharing a GTIN after a
-  #     formula correction.
-  #   * army-painter WP1405. A genuine MISCODE, not a duplicate -- Brainmatter Beige is WP1406
-  #     (our own mantic-games catalog lists it in sequence). It is corrected in its section below.
   ak-interactive:
+    # The list has these thirteen under two ranges, General and AFV or Naval, and AK sells each once. All but one are effects
+    # for any model (rust, mud, tracks), and what only AFV has are camouflage colours, so General stays. Naval has a Wooden
+    # Deck of its own, AK5032. AK721 and AK722, the tracks, could be AFV as well.
     - 'AFV|Burnt Umber|AK789|#3D362E'
     - 'AFV|Chipping Color|AK711|#362E2B'
     - 'AFV|Dark Rust|AK708|#73402B'
@@ -664,188 +615,6 @@ retract:
     - 'AFV|Rusty Tracks|AK721|#4D3B27'
     - 'AFV|Shadow Rust|AK710|#4B3D32'
     - 'Naval|Wooden Deck|AK730|#AD9557'
-  ak-real-color:
-    - 'Real Colors - Clear|Clear Blue|RC504|#1C69A1'
-    - 'Real Colors - Clear|Clear Green|RC505|#3A683A'
-    - 'Real Colors - Clear|Clear Orange|RC506|#DE7927'
-    - 'Real Colors - Clear|Clear Red|RC503|#BD0A0D'
-    - 'Real Colors - Clear|Clear Smoke|RC508|#4C4845'
-    - 'Real Colors - Clear|Clear Yellow|RC507|#ECC31B'
-    - 'Real Colors - Modern|Aluminium|RC020|#ADACA8'
-    - 'Real Colors - Modern|Blue, RAL 5001|RC011|#233D54'
-    - 'Real Colors - Modern|Buff|RC014|#9A8260'
-    - 'Real Colors - Modern|Clear Blue|RC504|#1C69A1'
-    - 'Real Colors - Modern|Clear Green|RC505|#3A683A'
-    - 'Real Colors - Modern|Clear Orange|RC506|#DE7927'
-    - 'Real Colors - Modern|Clear Red|RC503|#BD0A0D'
-    - 'Real Colors - Modern|Clear Smoke|RC508|#4C4845'
-    - 'Real Colors - Modern|Clear Yellow|RC507|#ECC31B'
-    - 'Real Colors - Modern|Cream White, RAL 9001|RC002|#FEEECC'
-    - 'Real Colors - Modern|Deck Tan|RC019|#99907F'
-    - 'Real Colors - Modern|Flat Black, RAL 9005|RC001|#000000'
-    - 'Real Colors - Modern|Flat Varnish|RC500|#F0F0F0'
-    - 'Real Colors - Modern|Flat White, RAL 9003|RC004|#FFFFFF'
-    - 'Real Colors - Modern|Gloss Varnish|RC502|#E5E5E5'
-    - 'Real Colors - Modern|Gun Metal|RC015|#221F18'
-    - 'Real Colors - Modern|Maize Yellow, RAL 1006|RC008|#FAB013'
-    - 'Real Colors - Modern|Ochre|RC016|#A87B20'
-    - 'Real Colors - Modern|Off White|RC013|#E1D6BA'
-    - 'Real Colors - Modern|Orange, RAL 2004|RC009|#E85213'
-    - 'Real Colors - Modern|Pale Blue|RC017|#698A91'
-    - 'Real Colors - Modern|Pale Grey|RC021|#879391'
-    - 'Real Colors - Modern|Pale Sand|RC018|#CBB590'
-    - 'Real Colors - Modern|Pure Blue, RAL 5005|RC010|#2C3D73'
-    - 'Real Colors - Modern|Pure Green, RAL 6037|RC012|#1C6E30'
-    - 'Real Colors - Modern|Red, RAL 3000|RC006|#A61B18'
-    - 'Real Colors - Modern|Rubber Black|RC022|#1D1D1B'
-    - 'Real Colors - Modern|Satin Varnish|RC501|#DCDCDC'
-    - 'Real Colors - Modern|Signal Red, RAL 3020|RC005|#C5170E'
-    - 'Real Colors - Modern|White Grey, RAL 9002|RC003|#F1EDE2'
-    - 'Real Colors - Modern|Yellow, RAL 1003|RC007|#FDC109'
-    - 'Real Colors - WWII|A-14 Interior Steel Grey 10ml|RC319|#647177'
-    - 'Real Colors - WWII|A-18f Light Grey-blue 10ml|RC311|#89A49D'
-    - 'Real Colors - WWII|A-19f Grass Green 10ml|RC312|#506336'
-    - 'Real Colors - WWII|A-21m Light Yellowish Brown 10ml|RC314|#898675'
-    - 'Real Colors - WWII|Ae-9 / Aii Light Grey 10ml|RC308|#E0DCB9'
-    - 'Real Colors - WWII|Aii Green 10ml|RC309|#343F21'
-    - 'Real Colors - WWII|Aii Light Blue 10ml|RC310|#7FA4AA'
-    - 'Real Colors - WWII|Amt-1 Light Brown 10ml|RC313|#8B806C'
-    - 'Real Colors - WWII|Amt-11 Blue Grey 10ml|RC317|#4E5F66'
-    - 'Real Colors - WWII|Amt-12 Dark Grey 10ml|RC318|#4E5F66'
-    - 'Real Colors - WWII|Amt-4 / A-24m Green 10ml|RC315|#4A471C'
-    - 'Real Colors - WWII|Amt-7 Light Blue 10ml|RC316|#678DA4'
-    - 'Real Colors - WWII|Black 6rp|RC071|#17120C'
-    - 'Real Colors - WWII|Blaugrau – Blue Gray RAL 7016|RC055|#303433'
-    - 'Real Colors - WWII|Braun – Brown RAL 8010|RC065|#604826'
-    - 'Real Colors - WWII|Braun – Brown RAL 8020|RC069|#AE8557'
-    - 'Real Colors - WWII|British Dark Olive Green Pfi|RC042|#4A442E'
-    - 'Real Colors - WWII|British Desert Pink Zi|RC043|#F19161'
-    - 'Real Colors - WWII|British Light Mud|RC044|#837D49'
-    - 'Real Colors - WWII|Bronze Green 10ml|RC264|#32402F'
-    - 'Real Colors - WWII|Brown Fs 30140 10ml|RC224|#7A6051'
-    - 'Real Colors - WWII|Bsc Nº28 Silver Grey|RC038|#9F9D6A'
-    - 'Real Colors - WWII|Bsc Nº34 Slate|RC039|#4F4A2C'
-    - 'Real Colors - WWII|Bsc Nº49 Light Purple Brown|RC045|#45241F'
-    - 'Real Colors - WWII|Bsc Nº61 Light Stone|RC040|#D2B25B'
-    - 'Real Colors - WWII|Bsc Nº64 Portland Stone|RC041|#F1DFA1'
-    - 'Real Colors - WWII|Common Protective – Zo|RC070|#3B301A'
-    - 'Real Colors - WWII|Dark Brown 6k|RC074|#452B1C'
-    - 'Real Colors - WWII|Dark Gull Grey Fs 36231 10ml|RC247|#7F8386'
-    - 'Real Colors - WWII|Dark Olive Drab 41 10ml|RC259|#564F3F'
-    - 'Real Colors - WWII|Dark Olive Drab Nº31|RC025|#414232'
-    - 'Real Colors - WWII|Dark Sea Blue 10ml|RC258|#36434C'
-    - 'Real Colors - WWII|Dark Tan Fs 30219 10ml|RC225|#8F7463'
-    - 'Real Colors - WWII|Desert Sand Fs 30279|RC032|#BB986E'
-    - 'Real Colors - WWII|Dull Dark Green Fs 34092 10ml|RC230|#485750'
-    - 'Real Colors - WWII|Dunkelbraun – Dark Brown RAL 7017|RC056|#4E3D2D'
-    - 'Real Colors - WWII|Dunkelgelb Ausgabe 44 – Dark Yellow RAL 7028 Ver. ’44|RC061|#B7A277'
-    - 'Real Colors - WWII|Dunkelgelb Nach Muster – Dark Yellow|RC059|#A98E47'
-    - 'Real Colors - WWII|Dunkelgelb – Dark Yellow (variant)|RC062|#A78A50'
-    - 'Real Colors - WWII|Dunkelgelb – Dark Yellow RAL 7028|RC060|#9C8853'
-    - 'Real Colors - WWII|Dunkelgrau – Dark Gray RAL 7021|RC057|#1F2120'
-    - 'Real Colors - WWII|Dunkelgrün – Dark Green RAL 6009|RC050|#2F311C'
-    - 'Real Colors - WWII|Elfenbein – Ivory RAL 1001 (interior Color)|RC046|#EBC691'
-    - 'Real Colors - WWII|Erdgelb – Earth Yellow RAL 8002|RC064|#9F7022'
-    - 'Real Colors - WWII|Feldgrau – Field Grey RAL 6006|RC048|#3D3F27'
-    - 'Real Colors - WWII|Forest Green Fs 34079|RC027|#42412C'
-    - 'Real Colors - WWII|Gelbbraun – Yellow Brown – RAL 8000|RC063|#836839'
-    - 'Real Colors - WWII|Grau – Gray RAL 7027|RC058|#6F6448'
-    - 'Real Colors - WWII|Grau – Grey RAL 7003 (RLM 02)|RC052|#777255'
-    - 'Real Colors - WWII|Graugrün – Gray Green RAL 7008|RC053|#837038'
-    - 'Real Colors - WWII|Green Fs 34258 10ml|RC233|#7F8159'
-    - 'Real Colors - WWII|Grün – Green RAL 6007|RC049|#2A2B19'
-    - 'Real Colors - WWII|Hellgrau – Light Grey RAL 7009 (interior Color)|RC054|#5D5A49'
-    - 'Real Colors - WWII|Ija 1 Hairyokushoku (grey-green) 10ml|RC328|#A4A788'
-    - 'Real Colors - WWII|Ija 21 Midori Iro (green) 10ml|RC331|#414E30'
-    - 'Real Colors - WWII|Ija 27 Ao Midori Iro (blue-green) 10ml|RC332|#1D3327'
-    - 'Real Colors - WWII|Ija 29 Ki Midori Iro (yellow-green) 10ml|RC333|#828B3C'
-    - 'Real Colors - WWII|Ija 3 Hairanshoku (grey Indigo) 10ml|RC329|#464C48'
-    - 'Real Colors - WWII|Ija 30 Karekusa Iro (dry Grass Colour) 10ml|RC334|#958247'
-    - 'Real Colors - WWII|Ija 31 Cha Kasshoku (tea Colour) 10ml|RC335|#694E39'
-    - 'Real Colors - WWII|Ija 7 Ohryuko Nana Go Shoku (olive Brown) 10ml|RC330|#56502E'
-    - 'Real Colors - WWII|Ijn D1 Deep Green Black 10ml|RC304|#133527'
-    - 'Real Colors - WWII|Ijn D2 Green Black 10ml|RC305|#1A4F3D'
-    - 'Real Colors - WWII|Ijn J3 Hai-iro (grey) 10ml|RC302|#BBBFB0'
-    - 'Real Colors - WWII|Ijn J3 Sp (amber Grey) 10ml|RC303|#B0B795'
-    - 'Real Colors - WWII|Ijn M3 (m) Mitsubishi Interior Green 10ml|RC306|#7F873C'
-    - 'Real Colors - WWII|Ijn M3 (n) Nakajima Interior Green 10ml|RC307|#6D7647'
-    - 'Real Colors - WWII|Interior Green Fs 34151|RC028|#6E6C2F'
-    - 'Real Colors - WWII|Intermediate Blue Fs 35164 10ml|RC235|#627282'
-    - 'Real Colors - WWII|Kenttävihrea-olive Green Fs 34096|RC340|#545648'
-    - 'Real Colors - WWII|Khaki Green Nº3|RC033|#4F4231'
-    - 'Real Colors - WWII|Light Gull Grey Fs 16440 10ml|RC220|#B6B6AE'
-    - 'Real Colors - WWII|Light Sea Grey Fs 36307 10ml|RC250|#96978F'
-    - 'Real Colors - WWII|M-485 Blue Grey 10ml|RC256|#70848B'
-    - 'Real Colors - WWII|M-485 Light Grey 10ml|RC255|#9E9A8E'
-    - 'Real Colors - WWII|Marinegrau – Navy Grey RAL 7002|RC051|#80774E'
-    - 'Real Colors - WWII|Medium Green 42 10ml|RC260|#495241'
-    - 'Real Colors - WWII|Medium Gunship Grey Fs 36118 10ml|RC244|#5D616A'
-    - 'Real Colors - WWII|Neutral Grey 43 10ml|RC261|#6F6F6F'
-    - 'Real Colors - WWII|Nº5 Earth Brown Fs 30099|RC029|#5A462D'
-    - 'Real Colors - WWII|Nº6 Earth Yellow Fs 30257|RC030|#BD8D4D'
-    - 'Real Colors - WWII|Nº8 Earth Red Fs 30117|RC031|#704729'
-    - 'Real Colors - WWII|Olive Drab Faded|RC024|#514217'
-    - 'Real Colors - WWII|Olive Drab Fs 34087|RC026|#39372A'
-    - 'Real Colors - WWII|Olive Drab Nº9 / Nº22|RC023|#423C1C'
-    - 'Real Colors - WWII|Olivgrün – Olive Green RAL 6003|RC047|#4E5220'
-    - 'Real Colors - WWII|Pale Green Fs 34227 10ml|RC232|#7A866E'
-    - 'Real Colors - WWII|Protective 4bo|RC073|#504C27'
-    - 'Real Colors - WWII|Protective Green 1920’s – 1930’s|RC076|#504A26'
-    - 'Real Colors - WWII|Protective K|RC072|#494923'
-    - 'Real Colors - WWII|RLM 02 RLM -grau (1938)|RC265|#979481'
-    - 'Real Colors - WWII|RLM 02 RLM -grau (1941)|RC266|#817C5E'
-    - 'Real Colors - WWII|RLM 04|RC267|#F1A502'
-    - 'Real Colors - WWII|RLM 61 / RAL 8019|RC268|#5A504E'
-    - 'Real Colors - WWII|RLM 62|RC269|#66694E'
-    - 'Real Colors - WWII|RLM 63|RC270|#7D7A67'
-    - 'Real Colors - WWII|RLM 65 (1938)|RC271|#87A0A4'
-    - 'Real Colors - WWII|RLM 65 (1941)|RC272|#91A197'
-    - 'Real Colors - WWII|RLM 66 (1938)|RC339|#353D3F'
-    - 'Real Colors - WWII|RLM 66 (1941)|RC273|#51524C'
-    - 'Real Colors - WWII|RLM 70|RC274|#464940'
-    - 'Real Colors - WWII|RLM 71|RC275|#504E42'
-    - 'Real Colors - WWII|RLM 72|RC276|#454641'
-    - 'Real Colors - WWII|RLM 73|RC277|#414840'
-    - 'Real Colors - WWII|RLM 74|RC278|#5A5954'
-    - 'Real Colors - WWII|RLM 75|RC279|#6E6E6E'
-    - 'Real Colors - WWII|RLM 76 Late War Variation 10ml|RC322|#C1C19D'
-    - 'Real Colors - WWII|RLM 76 Version 1 10ml|RC320|#A9B4A4'
-    - 'Real Colors - WWII|RLM 76 Version 2 10ml|RC321|#AEBEBE'
-    - 'Real Colors - WWII|RLM 78 (1941)|RC280|#80979F'
-    - 'Real Colors - WWII|RLM 78 (1942)|RC281|#889D98'
-    - 'Real Colors - WWII|RLM 79 (1941)|RC282|#E7A159'
-    - 'Real Colors - WWII|RLM 79 (1942)|RC283|#9C704D'
-    - 'Real Colors - WWII|RLM 80|RC284|#575644'
-    - 'Real Colors - WWII|RLM 81 Version 1 10ml|RC323|#575644'
-    - 'Real Colors - WWII|RLM 81 Version 2 10ml|RC324|#464C3E'
-    - 'Real Colors - WWII|RLM 81 Version 3 10ml|RC325|#5A5044'
-    - 'Real Colors - WWII|RLM 82 10ml|RC326|#4D5B4A'
-    - 'Real Colors - WWII|RLM 83 10ml|RC327|#384452'
-    - 'Real Colors - WWII|Radome Tan Fs 33613 10ml|RC227|#E7C7A1'
-    - 'Real Colors - WWII|Raf Azure Blue 10ml|RC291|#7D9FC4'
-    - 'Real Colors - WWII|Raf Cockpit Grey-green 10ml|RC293|#969F82'
-    - 'Real Colors - WWII|Raf Dark Earth – 10ml|RC287|#5D4A29'
-    - 'Real Colors - WWII|Raf Dark Green – 10ml|RC286|#4F5143'
-    - 'Real Colors - WWII|Raf Dark Sea Grey Bs381c/638 – 10ml|RC296|#646B75'
-    - 'Real Colors - WWII|Raf Dark Slate Grey 10ml|RC294|#5E5E52'
-    - 'Real Colors - WWII|Raf Extra Dark Sea Grey Bs381c/640 – 10ml|RC295|#4C565F'
-    - 'Real Colors - WWII|Raf Medium Sea Grey Bs381c/637 – 10ml|RC289|#808D93'
-    - 'Real Colors - WWII|Raf Middle Stone 10ml|RC292|#A37C3B'
-    - 'Real Colors - WWII|Raf Ocean Grey – 10ml|RC288|#666D75'
-    - 'Real Colors - WWII|Raf Sky / Fs 34424 – 10ml|RC290|#B1BA8D'
-    - 'Real Colors - WWII|Raf Sky Grey / Fs 26373 – 10ml|RC285|#A2A6A5'
-    - 'Real Colors - WWII|Rot (rotbraun) Red (red Brown) RAL 8012|RC067|#6D2114'
-    - 'Real Colors - WWII|Rot (rotbraun) – Red (red Brown) RAL 8013|RC066|#55160D'
-    - 'Real Colors - WWII|Rotbraun – Red Brown RAL 8017|RC068|#3C251D'
-    - 'Real Colors - WWII|S.c.c. 14 Blue Black|RC036|#1E2326'
-    - 'Real Colors - WWII|S.c.c. 15 Olive Drab|RC037|#43412A'
-    - 'Real Colors - WWII|S.c.c. 1a Brown|RC034|#3A1F18'
-    - 'Real Colors - WWII|S.c.c. 2 Brown|RC035|#855F2E'
-    - 'Real Colors - WWII|Sand 7k|RC075|#84632D'
-    - 'Real Colors - WWII|Sea Blue 10ml|RC257|#3D444C'
-    - 'Real Colors - WWII|Us Interior Yellow Green 10ml|RC262|#848158'
-    - 'Real Colors - WWII|Zb Au Basic Protector|RC077|#433E21'
-    - 'Real Colors - WWII|Zinc Chromate Yellow 10ml|RC263|#D1BB4E'
   army-painter:
     # --- FOUR PAINTS PUBLISHED TWICE, ONCE UNDER A MISSPELLING (2026-08-14) ---------------------
     #
@@ -1195,36 +964,6 @@ army-painter:
   Uniform Grey|Warpaints Primer:
     productCode: CP3010
 
-  # --- colourless utility products (2026-08-13) ---
-  Aegis Suit Satin Varnish|Warpaints Primer:
-    colourless: true   # cleared #F4F7F7
-  Anti-Shine Matt Varnish|Warpaints Primer:
-    colourless: true   # cleared #F0F0F0
-  Anti-Shine Matt Varnish|Warpaints Wash:
-    colourless: true   # cleared #F0F0F0
-  Gloss Varnish|Warpaints:
-    colourless: true   # cleared #F7F7F7
-  Gloss Varnish|Warpaints Fanatic:
-    colourless: true   # cleared #D8D6D0
-  Matt Varnish|Warpaints Fanatic:
-    colourless: true   # cleared #D7D6D1
-  Quickshade Wash Mixing Medium|Warpaints Wash:
-    colourless: true   # cleared #EEEFEF
-  Speedpaint Medium|Speedpaint Set:
-    colourless: true   # cleared #EFEFEF
-  Speedpaint Medium|Speedpaint Set 2.0:
-    colourless: true   # cleared #F3F0EB
-  Warpaints Mixing Medium|Skin Tones Paint Set:
-    colourless: true   # cleared #EFF1F0
-  Warpaints Mixing Medium|Warpaints:
-    colourless: true   # cleared #EFEFEF
-  Warpaints Retarder|Warpaints Fanatic:
-    colourless: true   # cleared #D6D3CC
-  Warpaints Stabilizer|Warpaints Fanatic:
-    colourless: true   # cleared #D8D6D1
-  Wash Medium|Warpaints Fanatic Wash:
-    colourless: true   # cleared #B1B3B4
-
   # --- names and colours, 2026-12-23: what the retracted twins knew, and one paint in two sizes ---
   'Brethil Blush|Warpaints Air':
     hex: '#C4915A'
@@ -1369,68 +1108,6 @@ green-stuff-world:
     name: Maxx Darth Paint 60 ml
     hex: '#191919'
   # The colours of the 17 ml pots.
-  Acid Green Dip 17 ml|Dipping Inks:
-    hex: '#455C0E'
-  Amberglow Dip 17 ml|Dipping Inks:
-    hex: '#642D0F'
-  Azure Dip 17 ml|Dipping Inks:
-    hex: '#094448'
-  Blue Glacier Dip 17 ml|Dipping Inks:
-    hex: '#53A7CB'
-  Burgundy Dip 17 ml|Dipping Inks:
-    hex: '#4F2330'
-  Cool Blue Dip 17 ml|Dipping Inks:
-    hex: '#387971'
-  Deep Black Dip 17 ml|Dipping Inks:
-    hex: '#252525'
-  Dusty Blue Dip 17 ml|Dipping Inks:
-    hex: '#2C4655'
-  Elfwood Brown Dip 17 ml|Dipping Inks:
-    hex: '#4C361F'
-  Garnet Purple Dip 17 ml|Dipping Inks:
-    hex: '#712F53'
-  Glorious Magenta Dip 17 ml|Dipping Inks:
-    hex: '#7A2E4A'
-  Goth Skin Dip 17 ml|Dipping Inks:
-    hex: '#632D2B'
-  Green Ghost Dip 17 ml|Dipping Inks:
-    hex: '#1D5113'
-  Green Shark Skin Dip 17 ml|Dipping Inks:
-    hex: '#004542'
-  Grey Mist Dip 17 ml|Dipping Inks:
-    hex: '#787878'
-  Hulky Green Dip 17 ml|Dipping Inks:
-    hex: '#094625'
-  Limelight Dip 17 ml|Dipping Inks:
-    hex: '#605A02'
-  Misted Yellow Dip 17 ml|Dipping Inks:
-    hex: '#8D611A'
-  Morrow Purple Dip 17 ml|Dipping Inks:
-    hex: '#786696'
-  Ork Flesh Dip 17 ml|Dipping Inks:
-    hex: '#13331B'
-  Papyrus Dip 17 ml|Dipping Inks:
-    hex: '#6E4E1B'
-  Purple Vanity Dip 17 ml|Dipping Inks:
-    hex: '#392E56'
-  Radiant Orange Dip 17 ml|Dipping Inks:
-    hex: '#844406'
-  Red Cloak Dip 17 ml|Dipping Inks:
-    hex: '#B2655D'
-  Red Opulence Dip 17 ml|Dipping Inks:
-    hex: '#BB2320'
-  Seraphim Flesh Dip 17 ml|Dipping Inks:
-    hex: '#BC6F51'
-  Skeleton Brown Dip 17 ml|Dipping Inks:
-    hex: '#4E3E25'
-  Turquoise Ghost Dip 17 ml|Dipping Inks:
-    hex: '#055145'
-  Violet Hint Dip 17 ml|Dipping Inks:
-    hex: '#9A82BC'
-  Yellow Submarine Dip 17 ml|Dipping Inks:
-    hex: '#BD9C0F'
-  Zombie Dip 17 ml|Dipping Inks:
-    hex: '#373B22'
   Gloss Black Primer 60ml|Primer:
     hex: '#202020'
   Matt Black Primer 60ml|Primer:
@@ -1441,13 +1118,8 @@ green-stuff-world:
     hex: '#882A1E'
   Matt White Primer 60ml|Primer:
     hex: '#FDFDFD'
-  Gloss Black Primer 240ml|Primer:
-    hex: '#202020'
   Matt Black Primer 240ml - Black|Primer:
     name: Matt Black Primer 240ml
-    hex: '#1A1A1A'
-  Matt White Primer 240ml|Primer:
-    hex: '#FDFDFD'
   # Sold by weight, which the shop prints in the title or on the label alone. A weight also clears
   # the range's volume and container.
   Foam Primer and Coat - Black 250gr|Primer:
@@ -1718,36 +1390,11 @@ ak-interactive:
     name: 'Black Grey / Black Uniform Shadow'
   'Intermediate Grey|Figures':
     name: 'Intermediate Green'
-  # --- colourless utility products (2026-08-13) ---
-  Crackle Medium|Auxiliary (3rd Gen):
-    colourless: true   # cleared #ACACAC
-  Glaze Medium -90-|Figures:
-    colourless: true   # cleared #B7B7B7
-  Glaze Medium|Auxiliary (3rd Gen):
-    colourless: true   # cleared #D5D5D5
-  Gloss Medium|Auxiliary (3rd Gen):
-    colourless: true   # cleared #D9D9D9
-  Matte Medium|Auxiliary (3rd Gen):
-    colourless: true   # cleared #AFAFAF
-  Metal Medium|Auxiliary (3rd Gen):
-    colourless: true   # cleared #E0E0E0
   # The upstream list has these four since 2026-12-25: two with words of the shop, and two with white for a colour.
   Space Yellow- Quick Gen Color|Quick Gen:
     name: Space Yellow
   Warm Yellow- Quick Gen Color|Quick Gen:
     name: Warm Yellow
-  Medium For Quick Gen Paints (18ml)|Quick Gen:
-    colourless: true   # cleared #FFFFFF
-  Medium For Quick Gen Paints (60ml)|Quick Gen:
-    colourless: true   # cleared #FFFFFF
-  Retarder|Auxiliary (3rd Gen):
-    colourless: true   # cleared #D5D5D5
-  Varnish Gloss|Primer (3rd Gen):
-    colourless: true   # cleared #FEFEFE
-  Varnish Matt|Primer (3rd Gen):
-    colourless: true   # cleared #DADBE1
-  Varnish Satin|Primer (3rd Gen):
-    colourless: true   # cleared #F5F6F8
 
   # The acrylic effects among the enamel jars come in droppers: 35 ml of the two metals, 18 ml of
   # their catalyst (below), as the shops that sell them print (read on 2026-12-23).
@@ -1772,13 +1419,6 @@ ak-interactive:
     packaging: dropper
 
 ak-real-color:
-  # --- colourless utility products (2026-08-13) ---
-  Flat Varnish|Real Colors - Standard:
-    colourless: true   # cleared #F0F0F0
-  Gloss Varnish|Real Colors - Standard:
-    colourless: true   # cleared #E5E5E5
-  Satin Varnish|Real Colors - Standard:
-    colourless: true   # cleared #DCDCDC
   # The catalogue draws both as a white square in a frame, which the sampler cannot tell from paper.
   Flat White RAL 9003|Real Colors - Standard (Dropper):
     hex: '#FFFFFF'
@@ -1811,10 +1451,6 @@ ammo-mig:
     volumeMl: 60
     packaging: bottle
 
-  # --- colourless utility products (2026-08-13) ---
-  Matt Varnish|Acrylics:
-    colourless: true   # cleared #FEFEFE
-
 colour-forge:
   # --- cans the maker no longer sells (2026-12-23) ---
   # Its shop lists the other 40, the ones out of stock included, and answers 404 for these. They are
@@ -1830,9 +1466,6 @@ colour-forge:
     isDiscontinued: true
 
 humbrol:
-  # --- colourless utility products (2026-08-13) ---
-  Gloss Varnish|Humbrol Acrylics - Gloss:
-    colourless: true   # cleared #FFFFFF
   # --- the maker's own shop (uk.humbrol.com, read 2026-12-23), article by article ---
   # A colour has another name on the bottle, or the finish was written into it.
   Red|Humbrol Acrylics - Gloss:
@@ -1876,7 +1509,6 @@ humbrol:
     set: Humbrol Acrylics - Satin
   Satin Varnish|Humbrol Acrylics - Gloss:
     set: Humbrol Acrylics - Satin
-    colourless: true   # cleared #FFFFFF
   Mediterranean Blue|Humbrol Acrylics - Gloss:
     set: Humbrol Acrylics - Matt
   Brunswick Green|Humbrol Acrylics - Matt:
@@ -1933,8 +1565,6 @@ mr-paint:
 mission-models:
   # --- colourless utility products (2026-08-13) ---
   Clear Primer (Transparent)|Mission Models Primer:
-    colourless: true   # cleared #FFFFFF
-  Transparent Medium|Mission Models:
     colourless: true   # cleared #FFFFFF
 
 monument-pro-acryl:
@@ -2001,53 +1631,11 @@ monument-pro-acryl:
     hex: '#61462B'   # was #8D5C25
   Flameon Orange Brown|Monument Pro Signature Series:
     hex: '#8E5C27'   # was #805F3E
-  # --- colourless utility products (2026-08-13) ---
-  Metallic Medium|Monument Pro Acrylic Paints:
-    colourless: true   # cleared #D3D4CC
 
 mr-hobby:
   # A clear paste (2026-12-23).
   Wet Clear|Mr Weathering Paste:
     colourless: true
-  # --- colourless utility products (2026-08-13) ---
-  Clear|Acrysion:
-    colourless: true   # cleared #FFFFFF
-  Clear|Aqueous Hobby Color:
-    colourless: true   # cleared #FFFFFF
-  Clear|Mr Color:
-    colourless: true   # cleared #FFFFFF
-  Clear|Mr Color Spray:
-    colourless: true   # cleared #FFFFFF
-  Flat Base Rough|Mr Color:
-    colourless: true   # cleared #FFFFFF
-  Flat Base Smooth|Mr Color:
-    colourless: true   # cleared #FFFFFF
-  Flat Base|Acrysion:
-    colourless: true   # cleared #FFFFFF
-  Flat Base|Aqueous Hobby Color:
-    colourless: true   # cleared #FFFFFF
-  Flat Base|Mr Color:
-    colourless: true   # cleared #FFFFFF
-  Flat Clear|Acrysion:
-    colourless: true   # cleared #FFFFFF
-  Flat Clear|Aqueous Hobby Color:
-    colourless: true   # cleared #FFFFFF
-  Flat Clear|Mr Color:
-    colourless: true   # cleared #FFFFFF
-  Flat Clear|Mr Color Spray:
-    colourless: true   # cleared #FFFFFF
-  Semi-gloss Super Clear|Mr Color:
-    colourless: true   # cleared #FFFFFF
-  Super Clear Gray Tone|Mr Color:
-    colourless: true   # cleared #F5F7F7
-  Super Clear III|Mr Color GX:
-    colourless: true   # cleared #FFFFFF
-
-  # --- a varnish must say that it has no colour (2026-09-02) -----------------------------------
-  # GX114 Super Smooth Clear (Flat) is the fluororesin flat clear that succeeded C182; the chart's
-  # #DCDDDD is the grey of a matt swatch, not a colour.
-  Super Smooth Clear|Mr Color GX:
-    colourless: true   # cleared #DCDDDD
 
   # --- the Gundam colours were one name out of step (2026-12-23) ------------------------------
   # Upstream's first row in each range has no name, and every name below it moved up into the row
@@ -2471,19 +2059,6 @@ mr-hobby:
     hex: "#1D1933"
 
 reaper:
-  # --- colourless utility products (2026-08-13) ---
-  Anti-Shine Additive|Master Series Paints Core Colors:
-    colourless: true   # cleared #FFFFFF
-  Brush-on Sealer|Master Series Paints Core Colors:
-    colourless: true   # cleared #FFFFFF
-  Drying Retarder|Master Series Paints Core Colors:
-    colourless: true   # cleared #FFFFFF
-  Flow Improver|Master Series Paints Core Colors:
-    colourless: true   # cleared #FFFFFF
-  Gloss Sealer|Master Series Paints Core Colors:
-    colourless: true   # cleared #FFFFFF
-  Wash Medium|Master Series Paints Core Colors:
-    colourless: true   # cleared #FFFFFF
   # Reaper sells 09444 as Tawny Flesh, and shops that stock it say that some bottles still read Scholar
   # Flesh (reapermini.com and twentysidedstore.com, read 2026-12-23). The archive's 9444b is the name
   # of the picture.
@@ -2495,10 +2070,7 @@ reaper:
 
 scale75:
   # --- colourless utility products (2026-08-13) ---
-  Medium Wet|Soil Works:
-    colourless: true   # cleared #FFFFFF
   Odorless Thinner|Soil Works:
-    colourless: true   # cleared #DFDFDF
     volumeMl: 60
 
   # The maker no longer lists its three primers. A shop that still had them on its shelf gives their
@@ -2590,43 +2162,10 @@ splash-paints:
 
 tamiya:
   # --- colourless utility products (2026-08-13) ---
-  Acrylic thinner|Acrylics Mini Gloss:
-    colourless: true   # cleared #FFFFFF
-  Clear|Acrylics Mini Gloss:
-    colourless: true   # cleared #FFFFFF
-  Clear|Lacquer Paint:
-    colourless: true   # cleared #FFFFFF
-  Clear|Tamiya Spray:
-    colourless: true   # cleared #FFFFFF
-  Flat base|Acrylics Mini Gloss:
-    colourless: true   # cleared #FFFFFF
-  Flat base|Lacquer Paint:
-    colourless: true   # cleared #FFFFFE
-  Flat clear|Acrylics Mini Flat:
-    colourless: true   # cleared #FFFFFF
-  Flat clear|Lacquer Paint:
-    colourless: true   # cleared #9DB3BF
-  Flat clear|Tamiya Spray:
-    colourless: true   # cleared #FFFFFF
-  Lacquer thinner|Lacquer Paint:
-    colourless: true   # cleared #FFFFFF
   Semi gloss clear|Lacquer Paint:
     name: Semi-gloss clear
-    colourless: true   # cleared #FFFFFE
   Semi gloss clear|Tamiya Spray:
     name: Semi-gloss clear
-    colourless: true   # cleared #FFFFFF
-  Semi-gloss clear|Acrylics Mini Gloss:
-    colourless: true   # cleared #FFFFFF
-
-  # --- a varnish must say that it has no colour (2026-09-02) -----------------------------------
-  # LP-49 and TS-65 Pearl Clear are clear coats carrying pearl flake, applied over a base colour
-  # for a pearlescent finish -- the same kind of product as Green Stuff World's Chrome Clear
-  # Coat, flagged the same way. The two chart hexes are the sheen of the flake, not a colour.
-  Pearl clear|Lacquer Paint:
-    colourless: true   # cleared #F7F9F8
-  Pearl clear|Tamiya Spray:
-    colourless: true   # cleared #E6E6CF
 
   # --- the maker's own lists, read 2026-12-23 --------------------------------------------------
   # Names. Upstream lost the brackets the maker prints, or kept a line break or a file ending, and
@@ -2752,127 +2291,41 @@ vallejo:
   Bone White|Game Air|76.034:
     hex: '#D4C9A9'
 
-  # The large bottles hold the paint of the small one, so they get its colour.
-  Black 200 ml|Premium Airbrush Color:
-    hex: '#010101'
-  White 200 ml|Premium Airbrush Color:
-    hex: '#FFFFFF'
+  # These hold the paint of the small bottle, and the picture of the large one shows it in another colour.
   Black 200 ml|Surface Primer:
-    hex: '#060606'
-  Black 60 ml|Surface Primer:
     hex: '#060606'
   Desert Tan 200 ml|Surface Primer:
     hex: '#D1BE9E'
-  Desert Tan 60 ml|Surface Primer:
-    hex: '#D1BE9E'
   Earth Green (Early) 200 ml|Surface Primer:
-    hex: '#615837'
-  Earth Green (Early) 60 ml|Surface Primer:
     hex: '#615837'
   German Dark Yellow 200 ml|Surface Primer:
     hex: '#897461'
-  German Dark Yellow 60 ml|Surface Primer:
-    hex: '#897461'
   German Green Brown 200 ml|Surface Primer:
-    hex: '#7C6448'
-  German Green Brown 60 ml|Surface Primer:
     hex: '#7C6448'
   German Panzer Grey 200 ml|Surface Primer:
     hex: '#404042'
-  German Panzer Grey 60 ml|Surface Primer:
-    hex: '#404042'
   German Red Brown 200 ml|Surface Primer:
-    hex: '#624341'
-  German Red Brown 60 ml|Surface Primer:
     hex: '#624341'
   Gloss Black 200 ml|Surface Primer:
     hex: '#060606'
-  Gloss Black 60 ml|Surface Primer:
-    hex: '#060606'
   Grey 200 ml|Surface Primer:
-    hex: '#C0C0C2'
-  Grey 60 ml|Surface Primer:
     hex: '#C0C0C2'
   IDF Israeli Sand Grey (61-73) 200 ml|Surface Primer:
     hex: '#796E68'
-  IDF Israeli Sand Grey (61-73) 60 ml|Surface Primer:
-    hex: '#796E68'
   NATO Green 200 ml|Surface Primer:
-    hex: '#4A5545'
-  NATO Green 60 ml|Surface Primer:
     hex: '#4A5545'
   Parched Grass (Late) 200 ml|Surface Primer:
     hex: '#716859'
-  Parched Grass (Late) 60 ml|Surface Primer:
-    hex: '#716859'
   Russian Green 4BO 200 ml|Surface Primer:
-    hex: '#4B4C44'
-  Russian Green 4BO 60 ml|Surface Primer:
     hex: '#4B4C44'
   UK Bronze Green 200 ml|Surface Primer:
     hex: '#3C3E3D'
-  UK Bronze Green 60 ml|Surface Primer:
-    hex: '#3C3E3D'
   USA Olive Drab 200 ml|Surface Primer:
-    hex: '#645D53'
-  USA Olive Drab 60 ml|Surface Primer:
     hex: '#645D53'
   USN Light Ghost Grey 200 ml|Surface Primer:
     hex: '#92999F'
-  USN Light Ghost Grey 60 ml|Surface Primer:
-    hex: '#92999F'
   White 200 ml|Surface Primer:
     hex: '#FFFFFF'
-  White 60 ml|Surface Primer:
-    hex: '#FFFFFF'
-
-  # --- colourless utility products (2026-08-13) ---
-  Cleaner|Premium Airbrush Color:
-    colourless: true   # cleared #FFFFFF
-  Clear Base|Premium Airbrush Color:
-    colourless: true   # cleared #FFFFFF
-  Crackle Medium|Arte Deco:
-    colourless: true   # cleared #F8F5E5
-  Gloss Metal Varnish|Metal Color:
-    colourless: true   # cleared #FFFFFF
-  Gloss Varnish|Arte Deco:
-    colourless: true   # cleared #E5E5E5
-  Gloss Varnish|Premium Airbrush Color:
-    colourless: true   # cleared #FFFFFF
-  Matt Varnish|Arte Deco:
-    colourless: true   # cleared #DCDCDC
-  Matt Varnish|Premium Airbrush Color:
-    colourless: true   # cleared #FFFFFF
-  Mecha Gloss Varnish|Mecha Color:
-    colourless: true   # cleared #FFFFFF
-  Mecha Matt Varnish|Mecha Color:
-    colourless: true   # cleared #FFFFFF
-  Mecha Satin Varnish|Mecha Color:
-    colourless: true   # cleared #FFFFFF
-  Metallic Medium|Premium Airbrush Color:
-    colourless: true   # cleared #FAF7F0
-  Pearl Medium|Arte Deco:
-    colourless: true   # cleared #C2C2C2
-  Reducer|Premium Airbrush Color:
-    colourless: true   # cleared #FFFFFF
-  Retarder|Premium Airbrush Color:
-    colourless: true   # cleared #FFFFFF
-  Satin Varnish|Arte Deco:
-    colourless: true   # cleared #FFFFFF
-  Satin Varnish|Premium Airbrush Color:
-    colourless: true   # cleared #FFFFFF
-  Textile Medium|Arte Deco:
-    colourless: true   # cleared #ECECEC
-
-  # --- a medium must say that it has no colour (2026-09-02) ------------------------------------
-  # 72.448 is the Xpress Medium, sold beside the Xpress Colors to thin them and to make new shades
-  # (Vallejo's own words), which the chart lists as "Medium Xpress" with a #FFFBF8 stand-in.
-  # 73.828 Wet Effects is the transparent gloss medium of the Weathering FX range; its #BDBAA7 is
-  # the grey of a chart swatch with nothing to show.
-  Medium Xpress|Xpress Color:
-    colourless: true   # cleared #FFFBF8
-  Wet Effects|Weathering FX:
-    colourless: true   # cleared #BDBAA7
 
   # Sizes and set-only bottles from the catalogue of 2026.
   Dead White|WizKids Premium Paints:

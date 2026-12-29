@@ -245,7 +245,8 @@ A name that is corrected in a maker's list (`data/paints/lists/`) needs the same
 the name it has, and the brand's file in `data/paints/harvest/` says so under `candidates`.
 
 If the list of miniature-paints calls a whole range otherwise, write its name and ours under `arcturusSets` in
-`data/paints/makers/<brand>.yaml`. The body of the pull request says which new paints have the name or code of
+`data/paints/makers/<brand>.yaml`. A set of the list that is no range of the maker and only repeats paints of the other
+sets goes under `arcturusRepeats` there. The body of the pull request says which new paints have the name or code of
 a published one. That alone does not make them the same: two ranges may each have a Blood Red.
 
 ### The list puts paints into a range that has ended
@@ -268,6 +269,9 @@ names, and those stay apart.
 Give the paint a `hex`. Mending the chart's entry in `data/paints/swatch-sources.yaml` helps only the paints
 that have no colour yet, because a chart never changes one that is there. The contact sheet in
 `data/review/swatches/` shows what was read for which paint.
+
+A size in the name does not make another paint: `Black 60 ml` without a colour takes that of `Black` in the same range. Give the
+colour to one of them.
 
 Where the published colour is a mistake, write that colour as `wrongHex`. The paint then takes the one that its chart or its
 list has now, or none where nobody shows it.
@@ -320,11 +324,12 @@ qualify.
 A paint that no release covers, such as one of a very old range, is `suspected-discontinued`. That is right,
 unless dated reports say that the range was withdrawn; then `isDiscontinued: true` settles it.
 
-### A varnish "has a colour", or a paint is `colourless`
+### A varnish or medium lost its colour, or a paint is `colourless`
 
-`warhub paints` refuses a varnish, medium or cleaner that is not `colourless`, and a `colourless` paint with
-the role `colour`. Write `colourless: true` for a product that leaves no colour, or the right `role`. The
-maker's own description must say what it is.
+A varnish, a medium and a cleaner have no colour, whatever a source shows for one. `warhub paints` says so once for
+each, before it is published that way. If it leaves the colour that the source shows, give it the `role` colour.
+`colourless: true` is for what leaves no colour and has another role, such as a clear primer. The maker's own
+description must say what it is.
 
 ### A barcode in `calculatedEans` is right, or wrong
 

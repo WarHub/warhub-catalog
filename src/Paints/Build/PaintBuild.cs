@@ -39,6 +39,7 @@ public static class PaintBuild
         if (drafts.Count == 0) return null;
         drafts = [.. drafts.Select(draft => draft with { Paint = Decisions.Apply(draft) })];
         drafts = WithKinds(brand, drafts.WithoutBarcodesOfOthers());
+        if (brand.Roster is null) drafts = SharedColours.BetweenSizes(drafts);
         if (brand.Roster is null && liveness is not null) drafts = liveness.Count(brand, drafts);
         var (paints, retired) = Ids.Assign(brand, [.. drafts.Select(draft => draft.Paint)], today);
         foreach (var fault in paints.Select(Kinds.Fault).OfType<string>()) brand.Fault(fault);
@@ -63,7 +64,17 @@ public static class PaintBuild
             brand.Note($"data/paints/makers/{brand.Slug}.yaml has no range '{set}', so its paints count as Standard and have no size");
         foreach (var chart in brand.Maker.ChartsBeforeList.Except(brand.Swatches.Values.Select(swatch => swatch.Chart), StringComparer.Ordinal))
             brand.Note($"data/paints/makers/{brand.Slug}.yaml: chartsBeforeList: no colour was read off the chart '{chart}'");
-        return [.. drafts.Select(draft => draft with { Paint = Swatches.ColourCovering(brand, Kinds.Decide(brand.Maker, draft.Paint, facts.KindOf(draft.Paint), draft.Decision?.Role)) })];
+        List<Draft> decided = [.. drafts.Select(draft => draft with { Paint = Swatches.ColourCovering(brand, Kinds.Decide(brand.Maker, draft.Paint, facts.KindOf(draft.Paint), draft.Decision?.Role)) })];
+        NoteLostColours(brand, drafts.Zip(decided, (before, after) => (before.Paint, after.Paint)));
+        return decided;
+    }
+
+    /// <summary>A tinted paint with "varnish" or "medium" in its name would lose its colour, so each is told once: before it is published so.</summary>
+    private static void NoteLostColours(Brand brand, IEnumerable<(Paint Before, Paint After)> paints)
+    {
+        var known = brand.Archive.Where(paint => paint.Colourless == true).Select(paint => paint.Id).ToHashSet(StringComparer.Ordinal);
+        foreach (var (before, after) in paints.Where(pair => pair is { Before: { Colourless: null, Details.Hex.Length: > 0 }, After.Colourless: true } && !known.Contains(pair.Before.Id)))
+            brand.Note($"'{after.Name}' is a {after.Role.ToString().ToLowerInvariant()}, so the colour {before.Details.Hex} that a source shows is left out. If it leaves that colour, give it the role colour in overrides.yaml");
     }
 
     private static BrandFile WithSuccessor(FormerBrand? former, BrandFile brand, IReadOnlyList<BrandFile> all) =>

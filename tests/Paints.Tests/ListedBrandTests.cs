@@ -340,6 +340,19 @@ public class ListedBrandTests
     }
 
     [Fact]
+    public void A_set_that_lists_paints_again_is_left_out_but_for_what_stands_only_there()
+    {
+        var small = new Small
+        {
+            Maker = "arcturusRepeats: [Wartime, Modern]",
+            Upstream = ["Red|A1|Base|#FF0000", "Blue||Base|#0000FF", "Red|A-1|Wartime|#FF0000", "BLUE||Wartime|#0000FF", "Red|A2|Wartime|#EE0000"],
+        };
+        Assert.Equal(["Blue  Base", "Red A1 Base", "Red A2 Wartime"], small.Paints.Select(paint => $"{paint.Name} {paint.ProductCode} {paint.Details.Set}").Order(StringComparer.Ordinal).ToList());
+        Assert.Contains("data/paints/makers/acme.yaml: arcturusRepeats: 'Wartime' has 1 that stand in no other set: Red", small.Notices, StringComparer.Ordinal);
+        Assert.Contains("data/paints/makers/acme.yaml: arcturusRepeats: the list has no set 'Modern'", small.Notices, StringComparer.Ordinal);
+    }
+
+    [Fact]
     public void New_paints_with_the_name_or_code_of_a_published_one_are_told()
     {
         var small = new Small
@@ -640,6 +653,40 @@ public class ListedBrandTests
         };
         var hexes = names.Select(name => small.Paints.Single(paint => paint.Name == name).Details).Select(details => $"{details.Hex} {details.HexBasis}").ToList();
         Assert.Equal(["#9BA3AA Standard", "#2E3234 Standard", " ", " ", " ", " ", "#70787F Chart", "#777F86 Standard"], hexes);
+    }
+
+    [Theory]
+    [InlineData("#FF0000", "Red|A1|Base|#FF0000", "Red 60 ml|A2|Base|")]
+    [InlineData("#FF0000", "Red 17 ml|A1|Base|#FF0000", "Red (60ml)|A2|Base|")]
+    [InlineData("#FF0000", "Red|A1|Base|#FF0000", "Red 200 ml|A3|Base|#FF0000", "Red 60 ml|A2|Base|")]
+    [InlineData("#EE0000", "Red|A1|Base|#FF0000", "Red 60 ml|A2|Base|#EE0000")] // it has its own
+    [InlineData("", "Red|A1|Base|#FF0000", "Red 200 ml|A3|Base|#EE0000", "Red 60 ml|A2|Base|")] // which of the two?
+    [InlineData("", "Red|A1|Base Two|#FF0000", "Red 60 ml|A2|Base|")]
+    [InlineData("", "Dark Red|A1|Base|#FF0000", "Red 60 ml|A2|Base|")]
+    [InlineData("", "Red (60 ml)|A1|Base|#FF0000", "Red 60 ml|A2|Base|")] // no other size
+    public void A_bottle_of_another_size_has_the_same_colour(string hex, params string[] rows)
+    {
+        // The list gives every paint a colour, so people added the one without.
+        var bare = rows.Where(row => row[^1] == '|').Select(row => row.Split('|')).Select(row => $"{{name: '{row[0]}', set: {row[2]}, productCode: {row[1]}}}");
+        var small = new Small { Upstream = [.. rows.Where(row => row[^1] != '|')], Overrides = $"{{additions: {{acme: [{string.Join(", ", bare)}]}}}}" };
+        Assert.Equal(hex, small.Paints.Single(paint => paint.ProductCode == "A2").Details.Hex);
+    }
+
+    [Theory]
+    [InlineData("{}", "#FF0000", null)]
+    [InlineData("{acme: {Red 60 ml|Base: {hex: '#AA0000'}}}", "#AA0000", HexBasis.Override)]
+    public void A_colour_that_a_person_gives_no_more_makes_room_for_that_of_another_size(string overrides, string hex, HexBasis? basis)
+    {
+        var was = Was("acme/large", "Red 60 ml", code: "A2", hex: "#AA0000");
+        var small = new Small { Upstream = ["Red|A1|Base|#FF0000"], Published = [was with { Details = was.Details with { HexBasis = HexBasis.Override } }], Overrides = overrides };
+        Assert.Equal((hex, basis), (small["acme/large"].Details.Hex, small["acme/large"].Details.HexBasis));
+    }
+
+    [Fact]
+    public void A_varnish_takes_no_colour_from_another_size()
+    {
+        var small = new Small { Upstream = ["Varnish|A1|Base|#FF0000"], Overrides = "{additions: {acme: [{name: Varnish 60 ml, set: Base}]}, acme: {Varnish|Base: {role: colour}}}" };
+        Assert.Equal("", small.Paints.Single(paint => paint.Name == "Varnish 60 ml").Details.Hex);
     }
 
     [Fact]
