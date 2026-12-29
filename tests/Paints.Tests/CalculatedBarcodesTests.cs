@@ -37,6 +37,7 @@ public class CalculatedBarcodesTests
         Assert.Equal(Second, Run(brands, shop: new("1001", First, "Red", "https://a", "shop")));
         Assert.Equal(First, Run(brands, page: Second));
         Assert.Equal(Second, Run(brands, decided: $"ruled: {{Red|Base: {{ean: '{First}'}}}}"));
+        Assert.Equal($"{First} {Second}", Run(brands, decided: $"ruled: {{Red|Base: {{additionalEans: ['{Second}']}}}}")); // kept, not read
         Assert.Equal(First, Run(brands, decided: $"additions: {{ruled: [{{name: Blue, set: Base, ean: '{Second}'}}]}}"));
     }
 

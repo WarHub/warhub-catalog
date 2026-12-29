@@ -27,8 +27,8 @@ public static class CalculatedBarcodes
         harvest.Enrich.Values.SelectMany(entry => entry.AdditionalEans.Append(entry.Ean))
             .Concat(harvest.Additions.SelectMany(addition => addition.AdditionalEans.Append(addition.Ean))).OfType<string>();
 
-    /// <summary>Who writes a barcode there has read it.</summary>
+    /// <summary>Who writes an <c>ean</c> there has read it. The <c>additionalEans</c> are kept because they were published, which confirms nothing.</summary>
     private static IEnumerable<string> OfPeople(PaintOverrides decided) =>
-        decided.Brands.Values.SelectMany(brand => brand.Values).SelectMany(paint => paint.AdditionalEans.Append(paint.Ean))
+        decided.Brands.Values.SelectMany(brand => brand.Values).Select(paint => paint.Ean)
             .Concat(decided.Additions.Values.SelectMany(paints => paints).Select(paint => paint.Ean)).OfType<string>();
 }
