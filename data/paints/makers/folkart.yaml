@@ -73,12 +73,13 @@ names:
 - {type: Technical, range: Drizzle, name: 'Glitter$|^Glow Mama$'}
 - {type: Technical, range: Enamels, name: '^Glitter '}
 - {type: Standard, range: Murano Glass Paint, name: '^Opaque '}
+- {type: Metallic, range: Murano Glass Paint, name: '^Metallic '}
 # Antiquing mediums that are named for a colour have it.
 - {role: colour, type: Glaze, range: Mediums, name: '^Antiquing Medium - '}
 - {role: texture, type: Technical, range: Mediums, name: '^Texture Medium|Snow Paint$'}
 - {role: primer, range: Mediums, name: '^Gesso$|Primer$'}
 - {role: varnish, range: Mediums, name: 'Seal(er)?\b'}
-- {role: medium, type: Technical, name: '^(Clear|Flow) Medium$'}
+- {role: medium, type: Technical, name: '^(Clear|Flow|Frost) Medium$'}
 - {role: varnish, type: Wax, range: Home Decor Wax, name: '^Clear$'}
 - {type: Metallic, range: Enamels, name: '^(Pure Gold|Sterling Silver|Pearl White)$'}
 - {type: Metallic, range: Outdoor Acrylic Colors, name: '^Metallic '}
