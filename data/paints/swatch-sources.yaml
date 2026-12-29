@@ -1907,6 +1907,48 @@ bear-cavalry:
         - { x0: 0.24, y0: 0.54, x1: 0.31, y1: 0.62 }
         - { x0: 0.26, y0: 0.68, x1: 0.34, y1: 0.76 }
 
+heller:
+  # The label of each pot has a flat disc in the colour of the paint. A metal and a clear colour have one too, flat like the others.
+  rps: 0.5
+  charts:
+    - { id: label-disc, type: item-image, rejectBackdrop: false, region: { x0: 0.465, y0: 0.605, x1: 0.535, y1: 0.66 } }
+splash-paints:
+  # The shop draws a colour into the picture of most paints: a hexagon of it, the letters of its name, or a ground of it behind a car,
+  # an engine or a bottle. The ground of many cars is lit in the middle and dark at the edges, and does not say how bright the paint is.
+  # So only the cars are read whose ground is one colour all over. The Kandy grounds are darkened in the same way, those of Metalizer are
+  # no colour of the paint (aluminium stands before brown), and the glass of a bottle runs from dark to light and is grey on a grey ground.
+  rps: 0.5
+  charts:
+    - { id: hexagon-military, type: item-image, set: Military, rejectBackdrop: false, region: { x0: 0.35, y0: 0.35, x1: 0.65, y1: 0.55 } }
+    - { id: hexagon-itsagunpla, type: item-image, set: Itsagunpla, rejectBackdrop: false, region: { x0: 0.35, y0: 0.35, x1: 0.65, y1: 0.55 } }
+    # The letters of the name, which are drawn in the paint's colour behind its bottle.
+    - { id: letters-mecha-yellow, type: item-image, onlyCodes: [MSO-031], region: { x0: 0.24, y0: 0.81, x1: 0.25, y1: 0.91 } }
+    - { id: letters-mecha-blue, type: item-image, onlyCodes: [MSO-032, MSO-033], region: { x0: 0.19, y0: 0.81, x1: 0.2, y1: 0.91 } }
+    - { id: letters-mecha-green-1, type: item-image, onlyCodes: [MSO-034], rejectBackdrop: false, region: { x0: 0.86, y0: 0.83, x1: 0.87, y1: 0.91 } }
+    - { id: letters-mecha-green-2, type: item-image, onlyCodes: [MSO-035], region: { x0: 0.08, y0: 0.82, x1: 0.095, y1: 0.91 } }
+    - { id: letters-mecha-purple, type: item-image, onlyCodes: [MSO-036, MSO-037], rejectBackdrop: false, region: { x0: 0.13, y0: 0.81, x1: 0.15, y1: 0.91 } }
+    # Without UNT Gray (MSO-010), which is drawn as a sheen from black to grey.
+    - { id: hexagon-mecha, type: item-image, set: Mecha, rejectBackdrop: false, region: { x0: 0.35, y0: 0.35, x1: 0.65, y1: 0.55 },
+        onlyCodes: [MSO-001, MSO-002, MSO-003, MSO-004, MSO-005, MSO-006, MSO-007, MSO-008, MSO-009, MSO-011, MSO-012, MSO-013,
+          MSO-014, MSO-015, MSO-016, MSO-017, MSO-018, MSO-019, MSO-020, MSO-021, MSO-022, MSO-023, MSO-024, MSO-025,
+          MSO-026, MSO-027, MSO-028, MSO-029, MSO-030] }
+    - id: ground-automotive
+      type: item-image
+      set: Automotive
+      rejectBackdrop: false
+      # The second place is for the cars whose name runs through the first.
+      regions:
+        - { x0: 0, y0: 0.7, x1: 0.045, y1: 0.86 }
+        - { x0: 0, y0: 0.88, x1: 0.045, y1: 0.97 }
+      onlyCodes: [
+        SP-002, SP-004, SP-008, SP-014, SP-016, SP-019, SP-021, SP-023, SP-030, SP-043, SP-045, SP-049,
+        SP-055, SP-059, SP-084, SP-085, SP-092, SP-093, SP-095, SP-097, SP-101, SP-102, SP-104, SP-106,
+        SP-114, SP-115, SP-118, SP-129, SP-130, SP-167, SP-180, SP-187, SP-189, SP-194, SP-196, SP-200,
+        SP-230, SP-240, SP-248, SP-254, SP-260, SP-272, SP-273, SP-275, SP-288, SP-291, SP-292, SP-303,
+        SP-330, SP-362, SP-365, SP-385, Gulf Blue
+      ]
+    - { id: ground-engine, type: item-image, set: Engine, region: { x0: 0.1, y0: 0.84, x1: 0.9, y1: 0.95 } }
+    - { id: ground-pastel, type: item-image, set: Pastel, rejectBackdrop: false, region: { x0: 0.03, y0: 0.3, x1: 0.2, y1: 0.8 } }
 scale-modellers-supply:
   rps: 0.4
   # Beside each bottle the shop's picture has a flat tile of the colour, with its number and name across the
@@ -3332,9 +3374,70 @@ lifecolor:
 gaianotes:
   # The maker's colour chart writes the colour of each plain range into the page. It has none for the colours of
   # the series after films and games, of which the site shows a bottle. Those pictures are not read: cap and glass
-  # are far darker than the colours that the chart states, half of 40 by more than 57 (tried 2026-12-28).
+  # are darker than the colours that the chart states, and at the best place of the glass, its neck, only half of the
+  # paints come within 40 of 255. For some paints it also shows a sample (塗装見本), a dome painted with it.
+  rps: 0.5
   charts:
     - { id: colour-chart, type: stated, source: mfr-gaianotes }
+    - id: sample-dome
+      type: item-image
+      region: { x0: 0.35, y0: 0.4, x1: 0.65, y1: 0.6 }
+      urlTemplate: '{name}'
+      spellings:
+        Steel White: https://www.gaianotes.com/products/img/modelers_produce/30716_mihon.jpg
+        Frost Mat Black: https://www.gaianotes.com/products/img/modelers_produce/30717_mihon.jpg
+        Flame Red: https://www.gaianotes.com/products/img/modelers_produce/30718_mihon.jpg
+        Million Blue: https://www.gaianotes.com/products/img/modelers_produce/30719_mihon.jpg
+        Light Gray: https://www.gaianotes.com/products/img/modelers_produce/30253_mihon.jpg
+        Star Bright Champagne Gold: https://www.gaianotes.com/products/img/gaia_color/126_mihon.png
+        Pastel Pink: https://www.gaianotes.com/products/img/g_surfacer/82007_b.png
+        Sky Blue: https://www.gaianotes.com/products/img/g_surfacer/82008_b.png
+        Lemon Yellow: https://www.gaianotes.com/products/img/g_surfacer/82009_b.png
+        Gunmetal: https://www.gaianotes.com/products/img/g_surfacer/82010_b.png
+      onlyCodes: [NC-001, NC-002, NC-003, NC-004, CC-01, '126', GS-07, GS-08, GS-09, GS-10]
+    - id: sample-beside-its-bottle
+      type: item-image
+      region: { x0: 0.2, y0: 0.26, x1: 0.42, y1: 0.5 }
+      urlTemplate: '{name}'
+      spellings:
+        Arcana Brown: https://www.gaianotes.com/products/img/gaia_color/arcanadea/sample_ad01.jpg
+        Arcana White: https://www.gaianotes.com/products/img/gaia_color/arcanadea/sample_ad02.jpg
+        Arcana Gold: https://www.gaianotes.com/products/img/gaia_color/arcanadea/sample_ad03.jpg
+        Arcana Dark Blue: https://www.gaianotes.com/products/img/gaia_color/arcanadea/sample_ad04.png
+        Arcana Silver: https://www.gaianotes.com/products/img/gaia_color/arcanadea/sample_ad05.png
+        Arcana Metallic Purple: https://www.gaianotes.com/products/img/gaia_color/arcanadea/sample_ad06.png
+        Arcana Metallic Blue: https://www.gaianotes.com/products/img/gaia_color/arcanadea/sample_ad07.png
+        Arcana Pink Gold: https://www.gaianotes.com/products/img/gaia_color/arcanadea/sample_ad08.png
+        Ao Gennai Brown: https://www.gaianotes.com/products/img/gaia_color/sousaishojoteien_fag/ssfg01.png
+        Wakaba Girls' High School Navy: https://www.gaianotes.com/products/img/gaia_color/sousaishojoteien_fag/ssfg02.png
+        Wakaba Girls' High School Light Purple: https://www.gaianotes.com/products/img/gaia_color/sousaishojoteien_fag/ssfg03.png
+        Wakaba Girls' High School Monochrome Beige: https://www.gaianotes.com/products/img/gaia_color/sousaishojoteien_fag/ssfg04.png
+        Mukiko Kotobuki Green: https://www.gaianotes.com/products/img/gaia_color/sousaishojoteien_fag/ssfg05.png
+    # The first of three: the other two have a clear colour over the surfacer.
+    - id: sample-first-of-three
+      type: item-image
+      set: Surfacer EVO
+      region: { x0: 0.13, y0: 0.44, x1: 0.22, y1: 0.62 }
+      urlTemplate: '{name}'
+      spellings:
+        Purple: https://www.gaianotes.com/products/img/g_surfacer/82011_b.jpg
+        Gold: https://www.gaianotes.com/products/img/g_surfacer/82012_b.jpg
+    # An older surfacer, the heavy and the light one side by side.
+    - id: sample-mechanical-surfacer-heavy
+      type: item-image
+      onlyCodes: [NP001]
+      region: { x0: 0.46, y0: 0.3, x1: 0.54, y1: 0.52 }
+      urlTemplate: https://www.gaianotes.com/products/img/modelers_produce/sp_npmihon.png
+    - id: sample-mechanical-surfacer-light
+      type: item-image
+      onlyCodes: [NP002]
+      region: { x0: 0.8, y0: 0.3, x1: 0.88, y1: 0.52 }
+      urlTemplate: https://www.gaianotes.com/products/img/modelers_produce/sp_npmihon.png
+    - id: sample-mechanical-surfacer-pink
+      type: item-image
+      onlyCodes: [NP004]
+      region: { x0: 0.35, y0: 0.28, x1: 0.65, y1: 0.52 }
+      urlTemplate: https://www.gaianotes.com/products/img/modelers_produce/sp_np4mihon.png
 dspiae:
   # The colour cards of the soft tip markers show a flat field of each, a photograph of the dried paint as they
   # say. All other cards show a glossy figure, painted with it. Of the fluorescent markers the field in daylight is
