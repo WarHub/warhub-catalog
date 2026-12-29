@@ -1,6 +1,6 @@
 ## Acquisition health
 
-5 of 59 sources were not read by their latest run:
+5 of 60 sources were not read by their latest run:
 
 | source | status | run | why | recent runs |
 |---|---|---|---|---|
@@ -37,6 +37,7 @@
 | mfr-gw-trade | 2026-12-26 | False | 7557 | 0 | ok 3 | discontinued=3393, ean_check_digit_rebuilt=1800, ean_rebuilt_agrees=1795, ean_rebuilt_differs=0, emitted=131946, lineage_links=1174, lineage_placeholder_barcodes=0, lineage_records=92, lineage_records_ambiguous=5, lineage_records_malformed=1, lineage_records_with_barcode=92, lineage_unmatched=0, lineage_with_barcode=569, pack_rows=10270, pack_rows_other_suffix=10, pack_rows_without_unit=0, parse_errors=0, price_unit_rows=3380, register_bad_code=0, register_barcode_rejected=1377, register_case_gtin_rejected=12, register_events=10000, register_events_delete=3963, register_events_insert=4958, register_events_recode=996, register_events_recode_from=29, register_events_recode_to=54, register_future_dropped=0, register_half_rows_paired=4, register_half_rows_unpaired=83, register_identity_dropped=73803, register_no_code=0, register_rows=110645, register_undated=0, rows=160288, sheets_unrecognised=7, sidecar_inventory_rows=41, sidecar_register_added=0, sidecar_register_total=10000, skipped_bad_prefix=18024, skipped_dated_after_run=0, skipped_no_ean=4, skipped_no_kind=0, skipped_unreleased=3, snapshot_rows=160285, spreadsheets_deferred=0, spreadsheets_duplicate=1, spreadsheets_error=0, spreadsheets_seen=41, spreadsheets_unrecognised=4, withdrawn_relisted=121, workbooks=40 |
 | mfr-gw-webstore-paints | 2026-12-26 | True | 479 | 2 | ok 2 | absent_details_kept=0, build_id_changed=0, build_id_discovery_failed=0, build_id_reprobes=0, colour_family_missing=7, detail_fetch_errors=0, detail_not_found=0, detail_parse_misses=0, details_fetched=120, duplicate_listings=0, enumeration_capped=0, facet_mismatches=0, fetched_pages=1, image_code_pairs=291, image_codes_differ_from_sku=53, image_missing=0, last_chance_to_buy=0, lines_missing=0, pim_key_disagreements=0, products_seen=479, refresh_given_up=0, refresh_misses=0, reported_nbhits=479, roster_malformed=0, skipped_no_product_code=0, skipped_unknown_vendor=0, stale_details=0, stale_details_withheld=0, tone_pro_names=150, volume_from_description=256, volume_from_features=119, volume_from_image=71, volume_missing=33, volume_sources_disagree=0 |
 | mfr-humbrol | 2026-12-23 | True | 515 | 0 | ok 1 | detail_fetch_errors=0, detail_not_found=0, detail_parse_misses=0, details_fetched=515, eans_found=0, fetched_sitemaps=1, ml_parsed=377, prices_found=515, products_enumerated=515, sitemap_urls_filtered=516, sitemap_urls_total=516, skipped_non_product=0, skipped_unknown_vendor=0 |
+| mfr-icm | 2026-12-29 | True | 191 | 0 | ok 1 | details_fetched=191 |
 | mfr-italeri | 2026-12-29 | True | 293 | 0 | ok 6 | excluded_keys=1 |
 | mfr-italeri-paints | 2026-12-24 | True | 101 | 0 | ok 1 | fetched_pages=1, products_seen=101, skipped_unknown_vendor=0 |
 | mfr-manticgames | 2026-12-29 | True | 2914 | 4 | ok 14 | details_fetched=36, excluded_keys=1, gtins_found=3, pages_gone=4, products_seen=2915 |

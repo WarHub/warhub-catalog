@@ -1707,6 +1707,24 @@ italeri:
       grid: { originX: 117, originY: 15, cellWidth: 110.6, cellHeight: 135, cols: 6, rows: 1 }
       codes: { prefix: '', list: [4951AP, 4952AP, 4953AP, 4954AP, 4955AP, 4956AP] }
       sample: { x0: 0.36, y0: 0.19, x1: 0.64, y1: 0.41 }
+icm:
+  # The maker's leaflet of 2022. It draws each metal as a run of tones that is the same for several of them, so no sheen is read.
+  charts:
+    - id: leaflet-colours
+      type: grid-image
+      url: &icm-leaflet https://icm.com.ua/wp-content/uploads/2022/05/acrylic-paints-icm.pdf
+      page: 0
+      grid: { originX: 22.2, originY: 43.9, cellWidth: 56.2, cellHeight: 45.1, cols: 7, rows: 11 }
+      codes: { prefix: '', start: 1001, pad: 4, maxCount: 77 }
+      # Between the number at the top and the name at the bottom, which can take two lines.
+      sample: { x0: 0.12, y0: 0.28, x1: 0.88, y1: 0.56 }
+    - id: leaflet-primers
+      type: grid-image
+      url: *icm-leaflet
+      page: 1
+      grid: { originX: 34, originY: 257.7, cellWidth: 62.6, cellHeight: 56.8, cols: 6, rows: 1 }
+      codes: { prefix: '', start: 2004, pad: 4, maxCount: 6 }
+      sample: { x0: 0.08, y0: 0.24, x1: 0.8, y1: 0.38 }
 secret-weapon-miniatures:
   # The shop is closed. The Internet Archive has the picture it showed of each paint, and refuses a reader
   # that asks for more than about fifteen files a minute.

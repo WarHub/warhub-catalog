@@ -465,6 +465,13 @@ manufacturers:
     # in AP, a glue's in P.
     codePattern: '\d{3,5}(?:AP|P)?'
     vendorNames: [Italeri]
+  - slug: icm
+    name: ICM
+    # Ukrainian maker of model kits, read for its paints. A paint's number begins with 1, a varnish's or a primer's with 2,
+    # and that of a box of paints with 3.
+    codePattern: '[0-9]{4,5}'
+    gs1Prefixes: ['4823044']
+    vendorNames: [ICM, ICM Holding]
   - slug: micro-art-studio
     name: Micro Art Studio
     # A letter for the kind and five digits: `B` resin bases, `D` Discworld miniatures, `H` cut and printed HDF, `P`

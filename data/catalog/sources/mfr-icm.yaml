@@ -1,0 +1,35 @@
+id: mfr-icm
+kind: manufacturer
+makes: [icm]
+# Feeds the PAINT catalog: `warhub paints` reads these rows, and `warhub products` the boxes picked below.
+catalog: paints
+strategy: icm
+baseUrl: https://icm.com.ua
+scope:
+  manufacturer: ICM
+  # The list "Acrylic paints" of the site: the paints, what goes with them, and the boxes of six.
+  type: paint
+# The glue.
+excludeKeys: [plastic-cement]
+nameRewrite:
+  # Misspelt, or with a Cyrillic first letter.
+  - {match: '^(?:Acrilyc|Аcrylic)\b', replace: Acrylic}
+  - {match: '^BASIC ACRYLIC COLORS$', replace: Basic Acrylic Colors}
+politeness:
+  # Its robots.txt keeps robots out of the site's administration only, and allows the address of the list.
+  rps: 0.5
+  timeoutSeconds: 60
+contract:
+  # 191 rows on 2026-12-29, 104 of them boxes.
+  minCount: 160
+  maxDropPct: 30
+  requiredFieldRates:
+    name: 1.0
+    sku: 1.0
+crossoverToProducts:
+  reason: >
+    Boxed sets are PRODUCTS, not paints (maintainer decision 2026-08-05). A paint's number begins with 1, that of a
+    varnish, a primer or the thinner with 2, and that of a box with 3. Measured 2026-12-29 on all rows.
+  category: paint-set
+  anyOf:
+    - codeMatches: '^3[0-9]{3}$'

@@ -37,6 +37,7 @@ public static class Readers
         new("gaianotes", "gaianotes@1", typeof(Gaianotes.Options), Gaianotes.Read),
         new("trans-atlantis", "trans-atlantis@1", typeof(TransAtlantis.Options), TransAtlantis.Read),
         new("set-pages", "set-pages@1", typeof(SetPages.Options), SetPages.Read),
+        new("icm", "icm@1", typeof(Icm.Options), Icm.Read, Queue: _ => true),
         new("warcolours", "warcolours@1", typeof(Warcolours.Options), Warcolours.Read),
     ];
 

@@ -192,12 +192,14 @@ public class SiteClientTests
         await using var wire = new Wire(
             "HTTP/1.1 200 OK\r\nSet-Cookie: basket=7; Path=/\r\nContent-Length: 2\r\n\r\nhi",
             "HTTP/1.1 302 Found\r\nLocation: /elsewhere\r\nContent-Length: 0\r\n\r\n",
-            "HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\n{}");
+            "HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\n{}",
+            "HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nhi");
         web.ConnectCallback = (_, _) => ValueTask.FromResult<Stream>(wire);
         using var client = new SiteClient(web, TimeProvider.System, "http://shop.test") { Waits = false };
         await client.GetText("/a?q=%7Ex", Stop);
         await Assert.ThrowsAsync<FetchException>(() => client.GetText("/moved", Stop));
         await client.PostJson<JsonElement>("/api", new { page = 2 }, Stop, new Dictionary<string, string>(StringComparer.Ordinal) { ["X-WP-Nonce"] = "1f" });
+        await client.PostForm("/list", "type=paint&page=1", Stop);
 
         const string Common = "Host: shop.test\r\nAccept: */*\r\nAccept-Encoding: gzip, deflate\r\nConnection: keep-alive\r\n"
             + "User-Agent: warhub-catalog-bot/1.0 (+https://github.com/WarHub/warhub-catalog)\r\n";
@@ -206,6 +208,7 @@ public class SiteClientTests
                 $"GET /a?q=~x HTTP/1.1\r\n{Common}\r\n",
                 $"GET /moved HTTP/1.1\r\n{Common}Cookie: basket=7\r\n\r\n",
                 $"POST /api HTTP/1.1\r\n{Common}X-WP-Nonce: 1f\r\nCookie: basket=7\r\nContent-Type: application/json\r\nContent-Length: 10\r\n\r\n{{\"page\":2}}",
+                $"POST /list HTTP/1.1\r\n{Common}Cookie: basket=7\r\nContent-Type: application/x-www-form-urlencoded\r\nContent-Length: 17\r\n\r\ntype=paint&page=1",
             ],
             wire.Sent);
     }
