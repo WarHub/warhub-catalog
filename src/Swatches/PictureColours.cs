@@ -14,9 +14,10 @@ internal static class PictureColours
         // One code may name a pot, a spray and a set of both. In the sets of the chart its first paint is meant.
         var paints = brand.Paints.Paints
             .Where(paint => (chart.Set is null || paint.Details.Set == chart.Set) && paint.Details.Set.StartsWith(chart.SetPrefix ?? "", StringComparison.Ordinal))
+            .Where(paint => chart.GradientStops is null || Shift.IsOn(paint))
             .DistinctBy(LabelOf, StringComparer.Ordinal)
             .Where(paint => paint.Colourless != true && AddressOf(paint, chart) is not null) // the picture of a clear coat shows what is behind it
-            .ToLookup(paint => paint.Details.WantsColour || (chart.ShowsSheen && brand.WantsSheen(paint)) || chart.SkipCodes.Contains(LabelOf(paint), StringComparer.Ordinal));
+            .ToLookup(paint => paint.Details.WantsColour || (chart.ShowsSheen && brand.WantsSheen(paint)) || (chart.GradientStops is not null && paint.Details.Gradient is null) || chart.SkipCodes.Contains(LabelOf(paint), StringComparer.Ordinal));
         var readings = new List<Reading>();
         var distances = new List<double>();
         var filled = 0;
@@ -25,7 +26,7 @@ internal static class PictureColours
         {
             var (code, url) = (LabelOf(paint), AddressOf(paint, chart)!);
             if (await TryRead(brand, chart, code, url, stop) is not { } picture) continue;
-            var reading = Sheen.Of(picture, paint, chart);
+            var reading = Shift.Of(Sheen.Of(picture, paint, chart), chart.GradientStops);
             readings.Add(reading);
             if (chart.SkipCodes.Contains(code, StringComparer.Ordinal))
             {
@@ -51,6 +52,7 @@ internal static class PictureColours
             else
             {
                 if (chart.ShowsSheen) brand.AddSheen(paint, reading, entry);
+                if (chart.GradientStops is not null) brand.AddShift(paint, entry);
                 distances.Add(reading.Colour.DistanceTo(Rgb.Parse(paint.Details.Hex)));
                 if (distances[^1] > Near) brand.Differ(chart, paint, reading.Colour);
             }

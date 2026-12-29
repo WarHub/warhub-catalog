@@ -55,6 +55,14 @@ public sealed class BrandReading(string slug, DataFolder data, Downloads downloa
         found[key] = Sheen.Fits(reading, paint) ? held with { Gradient = entry.Gradient, HasSheen = null } : held with { Gradient = null, HasSheen = false };
     }
 
+    /// <summary>Gives a paint that has its colour the hues that it shifts through. They are many, so the colour need not be one of them.</summary>
+    public void AddShift(Paint paint, SwatchEntry entry)
+    {
+        if (entry.Gradient is null || paint.Details.Gradient is not null) return;
+        var key = PaintKey.Of(paint).ToString();
+        if (found.GetValueOrDefault(key)?.Gradient is null) found[key] = (Committed.GetValueOrDefault(key) ?? entry with { Hex = null }) with { Gradient = entry.Gradient };
+    }
+
     /// <summary>The picture of this metal or pearl may still have a sheen to give.</summary>
     public bool WantsSheen(Paint paint) =>
         Sheen.IsOn(paint) && paint.Details.Gradient is null && Committed.GetValueOrDefault(PaintKey.Of(paint).ToString())?.HasSheen != false;

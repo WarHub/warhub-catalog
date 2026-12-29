@@ -9,12 +9,16 @@ public sealed class SheenTests : IDisposable
     private const string Picture = "http://maker.test/1.png";
     private const string Pictures = "{id: chips, type: item-image, showsSheen: true, urlTemplate: 'http://maker.test/{code}.png', region: {}}";
 
+    private const string Hues = "{id: chips, type: item-image, gradientStops: 3, maxSpread: 255, urlTemplate: 'http://maker.test/{code}.png', region: {}}";
+
     private readonly Shop shop = new();
 
     public void Dispose() => shop.Dispose();
 
     /// <summary>Ten bands of grey, 20 apart and out of order, as light falls on brushed metal.</summary>
     private static readonly RgbImage Brushed = Draw(100, 20, (x, _) => Grey(20 * (x / 10 * 7 % 10)));
+
+    private static readonly Rgb Blue = new(20, 60, 180);
 
     private static Rgb Grey(int tone) => new((byte)tone, (byte)tone, (byte)tone);
 
@@ -119,6 +123,36 @@ public sealed class SheenTests : IDisposable
         await shop.Run();
         var gradient = shop.Swatches("acme")["One|Base|A1"].Gradient!;
         Assert.Equal((Shows.Shift, Red.Hex, Green.Hex), (gradient.Shows, gradient.Stops[0].Hex, gradient.Stops[1].Hex));
+    }
+
+    [Theory]
+    [InlineData(1, 0, "")]
+    [InlineData(0, 1, "")] // the maker draws some ranges from top to bottom
+    [InlineData(1, 1, "")] // or from corner to corner
+    [InlineData(1, -1, "")]
+    [InlineData(1, 0, "#C81E28")] // it has its colour and keeps it
+    public async Task The_hues_that_lie_side_by_side_on_a_picture_are_those_of_a_shifting_paint(int across, int down, string hex)
+    {
+        shop.WriteBrand("acme", $"name: One, productCode: '1', {Details("Base", hex, ", effects: [colour-shift]")}", $"name: Two, productCode: '2', {Details("Base", "", ", effects: [metallic]")}");
+        shop.Files[Picture] = shop.Files[Picture.Replace('1', '2')] = Draw(90, 90, (x, y) => HueAt((double)(across * x + down * (down < 0 ? y - 89 : y)) / (89 * (across + Math.Abs(down))))).ToPng();
+        await Read(Hues);
+        var entry = shop.Swatches("acme")["One|Base|1"];
+        Assert.Equal((hex.Length > 0 ? null : Blue.Hex, Shows.Shift), (entry.Hex, entry.Gradient!.Shows));
+        Assert.Equal([Red.Hex, Blue.Hex, Green.Hex], entry.Gradient.Stops.Select(stop => stop.Hex), StringComparer.Ordinal);
+        Assert.DoesNotContain(Picture.Replace('1', '2'), shop.Asked, StringComparer.Ordinal); // it is for the paints that shift
+    }
+
+    private static Rgb HueAt(double place) => place < 1 / 3.0 ? Red : place < 2 / 3.0 ? Blue : Green;
+
+    [Fact]
+    public async Task The_shadow_at_the_side_of_a_bottle_is_no_hue()
+    {
+        shop.WriteBrand("acme", $"name: One, productCode: '1', {Details("Base", "", ", effects: [colour-shift]")}", $"name: Two, productCode: '2', {Details("Base", "", ", effects: [colour-shift]")}");
+        shop.Files[Picture] = Draw(90, 90, (x, _) => Grey(240 - 2 * x)).ToPng();
+        shop.Files[Picture.Replace('1', '2')] = Draw(90, 90, (x, y) => x > 60 ? Grey(10) : y < 45 ? new(200, 160, 170) : new(160, 200, 170)).ToPng();
+        await Read(Hues.Replace("gradientStops: 3", "gradientStops: 2", StringComparison.Ordinal));
+        Assert.Null(shop.Swatches("acme")["One|Base|1"].Gradient);
+        Assert.Equal(["#C8A0AA", "#A0C8AA"], shop.Swatches("acme")["Two|Base|2"].Gradient!.Stops.Select(stop => stop.Hex), StringComparer.Ordinal);
     }
 
     private Task<int> Read(string chart = Pictures)

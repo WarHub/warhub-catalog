@@ -140,6 +140,8 @@ public sealed record ItemImage : Chart
     public bool RejectBackdrop { get; init; } = true;
     /// <summary>How uneven the surface may be, as the standard deviation of a channel: 60 when left out.</summary>
     public int? MaxSpread { get; init; }
+    /// <summary>For the paints whose hue shifts, and no other: so many hues are read, which lie side by side in an order.</summary>
+    public int? GradientStops { get; init; }
 }
 
 /// <summary>No picture: the rows of a source state the colour as a number.</summary>

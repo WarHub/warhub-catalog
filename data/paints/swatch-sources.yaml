@@ -18,7 +18,9 @@
 #   gets them as its gradient.
 # - type: item-image -- one picture for each paint, at its imageUrl or where `urlTemplate` says with
 #   the paint's {name} or {code}, and the part of it that shows the colour. With `urlPrefix` only
-#   pictures at addresses that begin so are read.
+#   pictures at addresses that begin so are read. With `gradientStops` it is for the paints whose hue shifts, and
+#   stands before a chart that reads the others of the set: so many hues are read across, down or from corner to
+#   corner, whichever way they change most. Set it only where the part shows them side by side, in an order.
 # - type: pdf-cells -- a PDF drawn as a table of cells: the chip's size in points, and the label is
 #   what is printed to its left. `barePrefix` names the pages that print bare numbers,
 #   and `badge` the colour of the NEW badge that covers a corner of some chips.
