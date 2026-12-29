@@ -1,0 +1,30 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+#
+# Pouring paints, foil paints, glazes and pastes of American Crafts for paper craft and resin (data/paints/lists/american-crafts.yaml).
+name: American Crafts
+maker: american-crafts
+boxesOf: [american-crafts]
+madeFor: craft
+ranges:
+  Color Pour: {type: Standard, container: bottle, hasMetallics: true}
+  Color Pour Magic: {type: Standard, container: bottle}
+  Color Pour Foil Paint: {type: Metallic, finish: Metallic}
+  Color Pour Varnish: {type: Varnish, role: varnish, container: bottle}
+  Color Pour Mediums: {type: Technical, role: medium, container: bottle}
+  Color Pour Resin Dye: {type: Dye, container: bottle} # colours resin
+  Color Pour Thermal Powder: {type: Technical, role: pigment, container: jar}
+  Vicki Boutin Mixed Media Acrylic Paint: {type: Standard, container: tube}
+  Vicki Boutin Creative FX Glaze: {type: Glaze, container: jar}
+  Vicki Boutin Creative FX Texture Paste: {type: Technical, role: texture, container: jar}
+  Vicki Boutin Mixed Media Mediums: {type: Technical, role: medium}
+  Heidi Swapp Minc Texture Paste: {type: Technical, role: texture, container: tube}
+  Heidi Swapp Minc Mediums: {type: Technical, role: medium}
+names:
+- {range: Color Pour Varnish, name: '^glossy$', finish: Gloss}
+- {range: Color Pour, name: '^gold$', finish: Metallic}
+- {range: Vicki Boutin Creative FX Glaze, name: 'gold|silver|iridescent', finish: Metallic}
+- {range: Heidi Swapp Minc Texture Paste, name: '^clear$', role: texture, type: Technical}
+- {range: Vicki Boutin Mixed Media Mediums, name: 'gel', role: medium}
+- {range: Vicki Boutin Mixed Media Mediums, name: '^gesso$', role: primer, type: Primer}
+harvest:
+  isOnlySource: true
