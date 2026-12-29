@@ -135,6 +135,17 @@ gaianotes:
       onPage: >-
         \\"name\\":\\"Gaianotes [^"\\]*(?:(?<=[ -])(?<sku>(?:EX|EV|NC|NTC|EL|GP|PB|WM)-\d+|T-\d+[smL])|(?<=[^A-Z]-)(?<sku>\d{3})(?= )) ?(?<name>[^"\\]*)\\",(?:(?!\\"name\\":).)*?\\"sku\\":\\"(?<ean>\d{13})\\"
 
+lifecolor:
+  # The maker's shop states no barcode.
+  stores:
+    # As for Humbrol, but its number is the maker's of a few old pots only. Of the others it is a part of the barcode, so the name says which.
+    - id: 1001hobbies
+      platform: pages
+      baseUrl: https://www.1001hobbies.fr
+      rps: 0.3
+      sitemaps: *1001hobbies
+      inAddress: '/\d+-lifecolor-(?<sku>lc\d{2}|\d{10})-(?:pot-)?(?<name>.*?)-(?:22|100)-?ml-(?<ean>\d{8,14})\.html$'
+
 italeri:
   # The maker's shop states no barcode.
   stores:

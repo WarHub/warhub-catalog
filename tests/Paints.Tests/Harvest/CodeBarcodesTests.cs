@@ -106,6 +106,20 @@ public class CodeBarcodesTests
         Assert.Equal(("5060843100119", 0), (paint.Ean, paint.AdditionalEans.Count));
     }
 
+    [Theory]
+    [InlineData("{name: Sky (Early), set: Colors, code: A1}", true)]
+    [InlineData("{name: Sky Early FS 15102, set: Colors, code: A1}", true)]
+    [InlineData("{name: Sky Early FS 15102, set: Colors, code: A1}, {name: Sky Early, set: Old Colors, code: A9, status: discontinued}", false)]
+    [InlineData("{name: Sky Early, set: Colors, code: A1, status: discontinued}", false)]
+    [InlineData("{name: Sky Early, set: Colors, code: A1}, {name: Sky Early, set: Old Colors, code: A9, status: discontinued}", false)]
+    [InlineData("{name: Sky, set: Colors, code: A1}", false)]
+    public void A_name_says_which_paint_only_when_one_that_is_sold_has_it_alone(string archive, bool isFound)
+    {
+        var harvest = Read("named: '(.+?)(?: FS [0-9]+)?', begin: 506084", archive, "{sku: '6084310010', ean: '5060843100102', name: sky early, url: 'https://one/sky', store: one}");
+        Assert.Equal(isFound ? ["5060843100102"] : [], harvest.Enrich.Values.Select(paint => paint.Ean).ToList());
+        Assert.Equal(isFound ? [] : ["no paint that is sold has this name alone"], harvest.Candidates.Select(row => row.Reason).ToList());
+    }
+
     [Fact]
     public void An_article_of_another_brand_is_passed_over() =>
         Assert.Empty(Read(Begins, "{name: Black, set: Colors, code: A1}", Item("B1", "5060843100102")).Candidates);

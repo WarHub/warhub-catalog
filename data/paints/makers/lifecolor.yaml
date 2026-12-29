@@ -41,6 +41,7 @@ harvest:
   - {set: Primer, codes: 'BC09-100', volumeMl: 100}
   - {set: Auxiliary Products, codes: '(TH|RE)'}
   - {set: Auxiliary Products, codes: '(ATH|CL-100)', volumeMl: 100, container: bottle}
+  barcodes: {article: '(LC[0-9]{2})', named: '(.+?)(?: (?:FS|RAL) ?[*]?[0-9]+)?', begin: 8056598} # shops leave out the number of the standard
   paints:
     # Misspelt in the shop.
     UA629: {name: Flight Deck Blue 21}

@@ -13,7 +13,7 @@ internal static partial class CodeBarcodes
     {
         if (brand.Rules.Barcodes is not { } rule) return;
         if (rule.OfProducts) OfProducts(brand);
-        if (rule.Article is not null) OfShops(brand, rule);
+        if (rule.Article is not null || rule.Named is not null) OfShops(brand, rule);
     }
 
     /// <summary>
@@ -79,7 +79,7 @@ internal static partial class CodeBarcodes
             var isConfirmed = brand.Maker.BarcodeBlock is not null ? barcode == code
                 : (rule.Begin is { } begin && DataPattern.Find($"^(?:{begin})").IsMatch(barcode)) || shops[(code, barcode)].Skip(1).Any();
             if (!isConfirmed || Barcode.Canonical(barcode) is null) Refuse(item, $"rejected barcode {barcode}");
-            else if (byCode.GetValueOrDefault(article, byCode.GetValueOrDefault(code)!) is not { } paint) Refuse(item, "no paint of the catalog has this code");
+            else if (byCode.GetValueOrDefault(article, byCode.GetValueOrDefault(code)!) is not { } paint) Refuse(item, code.Length == 0 ? "no paint that is sold has this name alone" : "no paint of the catalog has this code");
             else if (item.VolumeMl is { } size && paint.Details.VolumeMl is { } own && size != own) Refuse(item, $"rejected barcode {barcode}: it is of {size} ml, and the paint has {own}");
             else stated.Add((paint, item));
         }
@@ -108,12 +108,19 @@ internal static partial class CodeBarcodes
     public static Paint? OtherWith(BrandReading brand, string barcode, Paint paint, IEnumerable<Paint> holders) => paint.Barcodes.Contains(barcode, StringComparer.Ordinal) ? null
         : holders.Concat(brand.Archive.WithBarcode(barcode)).FirstOrDefault(other => other.Id != paint.Id && other.SupersededBy != paint.Id);
 
-    /// <summary>The rows whose article number holds a code of the maker.</summary>
-    private static List<(StoreItem Item, string Article, string Code)> Rows(BrandReading brand, BarcodeRule rule) =>
-        [.. from item in brand.StoreItems
-            let article = DataPattern.Whole(rule.Article!).Match(item.Sku)
-            where article.Success
-            select (item, article.Groups[1].Value, Comparable(brand.Maker, article.Groups[1].Value))];
+    /// <summary>The rows whose article number holds a code of the maker, and where names count the others too: with no code if the name does not say which paint.</summary>
+    private static List<(StoreItem Item, string Article, string Code)> Rows(BrandReading brand, BarcodeRule rule)
+    {
+        var called = rule.Named is not { } name ? null : brand.Archive.Paints.ToLookup(paint => NameKey.Letters(DataPattern.Whole(name).Match(paint.Name).Groups[1].Value), StringComparer.Ordinal);
+        return [.. from item in brand.StoreItems
+            let article = rule.Article is { } pattern ? DataPattern.Whole(pattern).Match(item.Sku) : Match.Empty
+            where article.Success || called is not null
+            let code = article.Success ? article.Groups[1].Value : CodeOf(item.Name)
+            select (item, code, Comparable(brand.Maker, code))];
+
+        // An older paint of the same name may be what the shop still has.
+        string CodeOf(string name) => called![NameKey.Letters(name)].ToList() is [{ Status: Status.Current, ProductCode: { } code }] ? code : "";
+    }
 
     /// <summary>
     /// The barcode that is made of the code, or the code as shops write it: they leave out its dash or the zeros before the
