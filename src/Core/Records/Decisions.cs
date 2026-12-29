@@ -69,7 +69,7 @@ public sealed class ProductOverride
         {
             if (value is null) result.Remove(name);
             else result[name] = value.DeepClone();
-            if (value is not null && WithBasis.Contains(name, StringComparer.Ordinal)) result[$"{name}Basis"] = "override";
+            if (value is not null && WithBasis.Contains(name, StringComparer.Ordinal)) result["basis"]!.AsObject()[name] = "override";
         }
         return result.Deserialize<Product>(Json.Strict)!;
     }
@@ -162,10 +162,5 @@ public sealed record WithdrawnEans
 public sealed record Classification
 {
     public required string GameSystem { get; init; }
-    [JsonIgnore(Condition = JsonIgnoreCondition.Never)] public required string? Faction { get; init; }
-    public required string DecidedBy { get; init; }
-    public required string Model { get; init; }
-    /// <summary>Of what the model was shown. When it changes, the answer no longer holds.</summary>
-    public required string InputHash { get; init; }
-    public required DateOnly Date { get; init; }
+    public string? Faction { get; init; }
 }

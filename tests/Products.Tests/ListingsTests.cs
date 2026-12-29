@@ -70,7 +70,7 @@ public class ListingsTests
         };
         Assert.Equal(["iron/IW-001: shop:a shop:a-sca_clone_freegift", "iron/page: shop:b shop:b-sca_clone_freegift", "iron/squire: shop:alone-sca_clone_freegift"], small.Groups);
         var knight = small["iron/IW-001"];
-        Assert.Equal(("Knight", "IW-001", Ean(1), null, null, null, null), (knight.Name, knight.Sku, knight.Ean, knight.PriceGbp, knight.Url, knight.ImageUrl, knight.Availability));
+        Assert.Equal(("Knight", "IW-001", Ean(1), null, null, null, null), (knight.Name, knight.ProductCode, knight.Ean, knight.PriceGbp, knight.Url, knight.ImageUrl, knight.Availability));
         Assert.Empty(knight.AdditionalEans);
         Assert.Empty(small.Remarks); // the number of the copy is no second code
         Assert.Equal(("Squire", null), (small["iron/squire"].Name, small["iron/squire"].PriceGbp));

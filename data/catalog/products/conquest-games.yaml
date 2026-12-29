@@ -2,117 +2,72 @@ manufacturer: conquest-games
 products:
   - id: conquest-games/CGME001
     name: 'Dark Ages: Norman Knights plastic boxed set'
-    manufacturer: conquest-games
     productCode: CGME001
-    sku: CGMe001
-    additionalCodes:
-      - CONQUEST1
-    gameSystems:
-      - hail-caesar
-    gameSystemsBasis: stated
-    settings:
-      - ancient-and-medieval
-    settingsBasis: derived
+    additionalCodes: [CONQUEST1]
+    gameSystems: [hail-caesar]
     category: miniatures
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 20.0
     url: https://store.warlordgames.com/products/dark-ages-norman-knights-plastic-boxed-set
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/files/Conquest_Games_Norman_Knights_-_Wargames_Emporium_2048x_eefa66b7-fd70-4352-9f49-e6b59c5c118e.webp?v=1738777669
-    description: |-
-      Box set containing 15 plastic Norman Knights plus casualty figure.
-
-      Supplied unassembled and unpainted. Basic modelling skills required to assemble.
     evidence:
       - legacy-catalog:warlord-games/hail-caesar/general/dark-ages-norman-knights-plastic-boxed-set
       - mfr-northstar:2683
       - mfr-warlord-store:dark-ages-norman-knights-plastic-boxed-set
   - id: conquest-games/CGME002
     name: Norman Infantry
-    manufacturer: conquest-games
     productCode: CGME002
-    sku: CGMe002
-    gameSystemsBasis: setting
-    settings:
-      - ancient-and-medieval
-    settingsBasis: mapped
+    settings: [ancient-and-medieval]
     category: miniatures
-    categoryBasis: mapped
+    basis: {gameSystems: setting, settings: mapped, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-12-25'
     priceGbp: 20.0
     url: https://www.northstarfigures.com/prod.php?prod=4515
     imageUrl: https://www.northstarfigures.com/product-images/4515/lg/1.webp
-    evidence:
-      - mfr-northstar:4515
+    evidence: [mfr-northstar:4515]
   - id: conquest-games/CGME003
     name: Medieval Archers (28 Plastic Foot Soldiers)
-    manufacturer: conquest-games
     productCode: CGME003
-    sku: CGMe003
-    gameSystemsBasis: setting
-    settings:
-      - ancient-and-medieval
-    settingsBasis: mapped
+    settings: [ancient-and-medieval]
     category: miniatures
-    categoryBasis: mapped
+    basis: {gameSystems: setting, settings: mapped, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-12-25'
     priceGbp: 20.0
     url: https://www.northstarfigures.com/prod.php?prod=7873
     imageUrl: https://www.northstarfigures.com/product-images/7873/lg/1.webp
-    evidence:
-      - mfr-northstar:7873
+    evidence: [mfr-northstar:7873]
   - id: conquest-games/CGME004
     name: Medieval Knights (16 Plastic Mounted Figures)
-    manufacturer: conquest-games
     productCode: CGME004
-    sku: CGMe004
-    gameSystemsBasis: setting
-    settings:
-      - ancient-and-medieval
-    settingsBasis: mapped
+    settings: [ancient-and-medieval]
     category: miniatures
-    categoryBasis: mapped
+    basis: {gameSystems: setting, settings: mapped, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-12-25'
     priceGbp: 20.0
     url: https://www.northstarfigures.com/prod.php?prod=11541
     imageUrl: https://www.northstarfigures.com/product-images/11541/lg/1.webp
-    evidence:
-      - mfr-northstar:11541
+    evidence: [mfr-northstar:11541]
   - id: conquest-games/CONQUEST3
     name: Norman Infantry plastic boxed set
-    manufacturer: conquest-games
     productCode: CONQUEST3
-    sku: CONQUEST3
-    gameSystems:
-      - hail-caesar
-    gameSystemsBasis: mapped
-    settings:
-      - ancient-and-medieval
-    settingsBasis: derived
+    gameSystems: [hail-caesar]
     category: miniatures
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: mapped, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 20.0
     url: https://store.warlordgames.com/products/dark-ages-norman-infantry-plastic-boxed-set
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/normaninfantry360.jpg?v=1575565883
-    description: |-
-      The mounted knights of the *familia regis* may have dominated early medieval warfare, but they could not have done so without the support of the a steadfast foot contingent; men sorely under-represented in our sources. Hired on the hope of plunder and pay, the infantry were less well armed and armoured then their mounted compatriots, but never the less proved to be stalwart warriors.
-
-      Box of 44 multi-part, hard plastic Norman Infantry
-
-      Supplied unpainted
     evidence:
       - legacy-catalog:warlord-games/bolt-action/general/norman-infantry-plastic-boxed-set
       - mfr-warlord-store:dark-ages-norman-infantry-plastic-boxed-set

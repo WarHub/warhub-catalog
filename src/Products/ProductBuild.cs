@@ -43,7 +43,15 @@ public static class ProductBuild
         var records = ProductRecords.Fill(joined, decisions, review);
         var (products, categories) = Categorize.Apply(records, joined.Entities, decisions.Taxonomy, inputs.Paints, decisions.Overrides);
         var proposals = Proposals.Of(products, listings, decisions.Matches.Current(decisions.Matches.Supersessions), decisions.Taxonomy.Codes);
-        return new(products, review, categories, proposals);
+        return new([.. products.Select(product => WithoutWhatFollows(product, decisions.Taxonomy))], review, categories, proposals);
+    }
+
+    /// <summary>A file says nothing twice: the settings of a game are in the taxonomy, and what is no set or pack is a single thing.</summary>
+    private static Product WithoutWhatFollows(Product product, Taxonomy taxonomy)
+    {
+        if (product.SettingsBasis is Basis.Derived or Basis.NotApplicable or Basis.Unknown && product.Settings.SequenceEqual(taxonomy.SettingsOf(product.GameSystems), StringComparer.Ordinal))
+            product = product with { Settings = [], SettingsBasis = null };
+        return product.Packaging == "single" ? product with { Packaging = null } : product;
     }
 
     /// <summary>Which rows are about which product, without its record.</summary>

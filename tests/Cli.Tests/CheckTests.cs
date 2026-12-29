@@ -83,7 +83,7 @@ public sealed class CheckTests : IDisposable
         repository.Change("catalog/taxonomy/category-lexicon.yaml", "category: book", "category: kind5");
         repository.Change("catalog/taxonomy/categories.yaml", "packaging: []", "packaging: [{slug: tin, label: Tin, status: frozen, mapsTo: pack2, definition: x}]");
         repository.Change("catalog/taxonomy/categories.yaml", "{slug: book,", "{slug: book, mapsTo: kind6,");
-        repository.Write("catalog/classifications/products.yaml", "iron/1: {gameSystem: game3, faction: ~, decidedBy: x, model: x, inputHash: x, date: '2026-01-01'}\n");
+        repository.Write("catalog/classifications/products.yaml", "iron/1: {gameSystem: game3}\n");
         repository.Change(Matches, "reassignManufacturer: {}", "reassignManufacturer: {'shop:1': maker6}");
         repository.Change(Matches, "rejectEansByCode: {}", "rejectEansByCode: {source4: {}}");
         repository.Change("catalog/set-refs.yaml", "ranges: {}", "ranges: {maker7: []}");
@@ -221,7 +221,7 @@ public sealed class CheckTests : IDisposable
         repository.Change("paints/makers/acme.yaml", "type: Standard", "type: Standard, volumeMl: 17");
         repository.Change(PaintDecisions, "acme: {}", $"acme: {{Red|Base: {{ean: '{SmallCatalog.PaintBarcode}'}}}}");
         foreach (var command in (string[])["paints", "products"]) Assert.Equal(0, repository.Warhub(command).Code);
-        Assert.Contains("categoryBasis: paint-barcode", repository.Read(Products), StringComparison.Ordinal);
+        Assert.Contains("category: paint-barcode", repository.Read(Products), StringComparison.Ordinal);
         Assert.Contains("volumeMl: 17", repository.Read(Products), StringComparison.Ordinal);
 
         // As a pull request of the paints leaves it: the paint without the barcode, the product as it was.
@@ -237,8 +237,8 @@ public sealed class CheckTests : IDisposable
         repository.Write("catalog/taxonomy/category-rules/shop.yaml", "{source: shop, reason: x, clauses: [{nameMatches: Pot, category: paint}]}\n");
         repository.Change(PaintDecisions, "acme: {}", $"acme: {{Red|Base: {{ean: '{SmallCatalog.PaintBarcode}'}}}}");
         foreach (var command in (string[])["paints", "products"]) Assert.Equal(0, repository.Warhub(command).Code);
-        Assert.Contains("categoryBasis: mapped", repository.Read(Products), StringComparison.Ordinal);
-        Assert.Contains("roleBasis: paint-archive", repository.Read(Products), StringComparison.Ordinal);
+        Assert.Contains("category: mapped", repository.Read(Products), StringComparison.Ordinal);
+        Assert.Contains("role: paint-archive", repository.Read(Products), StringComparison.Ordinal);
         Assert.Empty(Report().Problems);
         repository.Change(Products, "category: paint\n", "category: hobby-auxiliary\n");
         Assert.Contains($"data/{Products}", Report().Problems.Select(found => found.File), StringComparer.Ordinal);
@@ -276,7 +276,7 @@ public sealed class CheckTests : IDisposable
     public void A_harvest_that_is_behind_stops_nobody()
     {
         repository.Change("paints/makers/acme.yaml", "ranges:", "harvest: {barcodes: {ofProducts: true}}, ranges:");
-        repository.Write("catalog/products/iron.yaml", "{manufacturer: iron, products: [{id: iron/a1, name: Red, manufacturer: iron, productCode: A1, ean: '9900000000028', status: current, firstSeen: '2026-01-01', evidence: ['shop:1']}]}\n");
+        repository.Write("catalog/products/iron.yaml", "{manufacturer: iron, products: [{id: iron/a1, name: Red, productCode: A1, ean: '9900000000028', status: current, firstSeen: '2026-01-01', evidence: ['shop:1']}]}\n");
         var report = Report();
         Assert.Contains("data/paints/harvest/acme.yaml", report.Notices.Select(found => found.File), StringComparer.Ordinal);
         Assert.DoesNotContain("data/paints/harvest/acme.yaml", report.Problems.Select(found => found.File), StringComparer.Ordinal);

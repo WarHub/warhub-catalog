@@ -2,7 +2,7 @@
 #
 # That includes the guesses a language model made about the games. They stand in
 # data/catalog/classifications/products.yaml, and `warhub products` takes one only where the evidence
-# says nothing, recording `gameSystemsBasis: classified`. While they stood here, until 2026-08-31,
+# says nothing, recording `basis: {gameSystems: classified}`. While they stood here, until 2026-08-31,
 # 1,819 of them decided published records over the sources that contradicted them.
 #
 # `retract` lists the ids of records that were never a product. `products` corrects single fields of a

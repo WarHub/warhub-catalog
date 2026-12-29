@@ -34,6 +34,11 @@ public sealed class Taxonomy(IReadOnlyDictionary<string, Maker> makers)
     /// <summary>The army, or null when we have none of that name. The first import wrote "general" where it knew none.</summary>
     public string? KnownFaction(string? slug) => slug is not null && Factions.ContainsKey(slug) ? slug : null;
 
+    public IReadOnlyList<string> SettingsOf(IEnumerable<string> games) =>
+        [.. games.Select(game => Games[game].Setting).OfType<string>().Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal)];
+
+    public IReadOnlyList<string> SettingsOf(Product product) => product.SettingsBasis is null ? SettingsOf(product.GameSystems) : product.Settings;
+
     public RuleTable? TableOf(string sourceOrMaker) => Tables.GetValueOrDefault(sourceOrMaker);
 
     /// <summary>Empty for a source without one.</summary>

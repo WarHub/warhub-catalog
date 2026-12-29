@@ -2,353 +2,209 @@ manufacturer: games-workshop
 products:
   - id: games-workshop/99012099068
     name: Ultimate Starter Set
-    manufacturer: games-workshop
     productCode: '99012099068'
-    sku: '99012099068'
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: stated
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: stated, category: code}
     status: current
     firstSeen: '2026-07-12'
     priceGbp: 120.0
     priceUsd: 155.0
-    evidence:
-      - seed-curated:games-workshop/ultimate-starter-set
+    evidence: [seed-curated:games-workshop/ultimate-starter-set]
   - id: games-workshop/99080101002
     name: Space Marine Jump Packs
-    manufacturer: games-workshop
     productCode: '99080101002'
-    sku: '99080101002'
-    gameSystems:
-      - warhammer-40k
+    gameSystems: [warhammer-40k]
     faction: space-marines
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-23'
     priceGbp: 5.0
     url: https://web.archive.org/web/20140612013300/http://www.games-workshop.com:80/en-GB/Space-Marine-Jump-Packs
-    evidence:
-      - arc-gw-webstore:/en-GB/Space-Marine-Jump-Packs
+    evidence: [arc-gw-webstore:/en-GB/Space-Marine-Jump-Packs]
   - id: games-workshop/99080101003
     name: Space Marine Land Raider Crusader Pack
-    manufacturer: games-workshop
     productCode: '99080101003'
-    sku: '99080101003'
-    gameSystems:
-      - warhammer-40k
+    gameSystems: [warhammer-40k]
     faction: space-marines
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-23'
     priceGbp: 12.3
     url: https://web.archive.org/web/20141110060704/http://www.games-workshop.com:80/en-GB/Space-Marine-Land-Raider-Crusader-Pack
-    evidence:
-      - arc-gw-webstore:/en-GB/Space-Marine-Land-Raider-Crusader-Pack
+    evidence: [arc-gw-webstore:/en-GB/Space-Marine-Land-Raider-Crusader-Pack]
   - id: games-workshop/99080101004
     name: Space Wolves Accessories Frame
-    manufacturer: games-workshop
     productCode: '99080101004'
-    sku: '99080101004'
-    gameSystems:
-      - warhammer-40k
+    gameSystems: [warhammer-40k]
     faction: space-wolves
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-23'
     priceGbp: 6.5
     url: https://web.archive.org/web/20140613054242/http://www.games-workshop.com:80/en-GB/Space-Wolves-Accessories-Frame
-    evidence:
-      - arc-gw-webstore:/en-GB/Space-Wolves-Accessories-Frame
+    evidence: [arc-gw-webstore:/en-GB/Space-Wolves-Accessories-Frame]
   - id: games-workshop/99080101005
     name: Ravenwing Accessory Pack
-    manufacturer: games-workshop
     productCode: '99080101005'
-    sku: '99080101005'
-    gameSystems:
-      - warhammer-40k
+    gameSystems: [warhammer-40k]
     faction: space-marines
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-05'
     priceGbp: 9.0
     url: https://web.archive.org/web/20140729165038/http://www.games-workshop.com:80/en-GB/Dark-Angels-Ravenwing-Accessory-Pack
-    evidence:
-      - arc-gw-webstore:/en-GB/Dark-Angels-Ravenwing-Accessory-Pack
+    evidence: [arc-gw-webstore:/en-GB/Dark-Angels-Ravenwing-Accessory-Pack]
   - id: games-workshop/99080101006
     name: Dark Angels Chapter Upgrade Frame
-    manufacturer: games-workshop
     productCode: '99080101006'
-    sku: '99080101006'
-    gameSystems:
-      - warhammer-40k
+    gameSystems: [warhammer-40k]
     faction: dark-angels
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-05'
     priceGbp: 12.0
     url: https://web.archive.org/web/20140724005442/http://www.games-workshop.com:80/en-GB/Dark-Angels-Chapter-Upgrade-Frame
-    evidence:
-      - arc-gw-webstore:/en-GB/Dark-Angels-Chapter-Upgrade-Frame
+    evidence: [arc-gw-webstore:/en-GB/Dark-Angels-Chapter-Upgrade-Frame]
   - id: games-workshop/99080102001
     name: Chaos Mutations
-    manufacturer: games-workshop
     productCode: '99080102001'
-    sku: '99080102001'
-    gameSystems:
-      - warhammer-40k
+    gameSystems: [warhammer-40k]
     faction: armies-of-chaos
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-11-21'
     priceGbp: 6.5
     url: https://web.archive.org/web/20140729150129/http://www.games-workshop.com:80/en-GB/Chaos-Mutations
-    evidence:
-      - arc-gw-webstore:/en-GB/Chaos-Mutations
+    evidence: [arc-gw-webstore:/en-GB/Chaos-Mutations]
   - id: games-workshop/99080102002
     name: Chaos Space Marines Back Packs
-    manufacturer: games-workshop
     productCode: '99080102002'
-    sku: '99080102002'
-    gameSystems:
-      - warhammer-40k
+    gameSystems: [warhammer-40k]
     faction: chaos-space-marines
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-11-21'
     priceGbp: 3.0
     url: https://web.archive.org/web/20150223084957/http://www.games-workshop.com:80/en-GB/Chaos-Space-Marines-Back-Packs
-    evidence:
-      - arc-gw-webstore:/en-GB/Chaos-Space-Marines-Back-Packs
+    evidence: [arc-gw-webstore:/en-GB/Chaos-Space-Marines-Back-Packs]
   - id: games-workshop/99080103001
     name: Battlewagon Upgrade Pack
-    manufacturer: games-workshop
     productCode: '99080103001'
-    sku: '99080103001'
-    gameSystems:
-      - warhammer-40k
+    gameSystems: [warhammer-40k]
     faction: orks
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-23'
     priceGbp: 9.0
     url: https://web.archive.org/web/20140714052516/http://www.games-workshop.com:80/en-GB/Ork-Battlewagon-Upgrade-Pack
-    evidence:
-      - arc-gw-webstore:/en-GB/Ork-Battlewagon-Upgrade-Pack
+    evidence: [arc-gw-webstore:/en-GB/Ork-Battlewagon-Upgrade-Pack]
   - id: games-workshop/99080105001
     name: Leman Russ Accessories Pack
-    manufacturer: games-workshop
     productCode: '99080105001'
-    sku: '99080105001'
-    gameSystems:
-      - warhammer-40k
+    gameSystems: [warhammer-40k]
     faction: astra-militarum
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-23'
     priceGbp: 9.0
     url: https://web.archive.org/web/20140608020232/http://www.games-workshop.com:80/en-GB/Imperial-Guard-Leman-Russ-Accessories-Pack
-    evidence:
-      - arc-gw-webstore:/en-GB/Imperial-Guard-Leman-Russ-Accessories-Pack
+    evidence: [arc-gw-webstore:/en-GB/Imperial-Guard-Leman-Russ-Accessories-Pack]
   - id: games-workshop/99080199001
     name: Planetary Empires Hive City Tile
-    manufacturer: games-workshop
     productCode: '99080199001'
-    sku: '99080199001'
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: game-accessory
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-23'
     priceGbp: 6.0
     url: https://web.archive.org/web/20150425081119/http://www.games-workshop.com:80/en-GB/Planetary-Empires-Hive-City-Tile
-    evidence:
-      - arc-gw-webstore:/en-GB/Planetary-Empires-Hive-City-Tile
+    evidence: [arc-gw-webstore:/en-GB/Planetary-Empires-Hive-City-Tile]
   - id: games-workshop/99080199003
     name: Cities of Death Floor Pack
-    manufacturer: games-workshop
     productCode: '99080199003'
-    sku: '99080199003'
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-11-21'
     priceGbp: 9.0
     url: https://web.archive.org/web/20140801084935/http://www.games-workshop.com:80/en-GB/Cities-of-Death-Floor-Pack
-    evidence:
-      - arc-gw-webstore:/en-GB/Cities-of-Death-Floor-Pack
+    evidence: [arc-gw-webstore:/en-GB/Cities-of-Death-Floor-Pack]
   - id: games-workshop/99080199004
     name: Bastion Upgrade Pack
-    manufacturer: games-workshop
     productCode: '99080199004'
-    sku: '99080199004'
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-11-14'
     priceGbp: 12.3
     url: https://web.archive.org/web/20140801102010/http://www.games-workshop.com:80/en-GB/Bastion-Upgrade-Pack
-    evidence:
-      - arc-gw-webstore:/en-GB/Bastion-Upgrade-Pack
+    evidence: [arc-gw-webstore:/en-GB/Bastion-Upgrade-Pack]
   - id: games-workshop/99080199005
     name: Squadron Command Frame
-    manufacturer: games-workshop
     productCode: '99080199005'
-    sku: '99080199005'
-    gameSystems:
-      - warhammer-40k
-    gameSystemsBasis: code
-    settings:
-      - warhammer-40k
-    settingsBasis: derived
+    gameSystems: [warhammer-40k]
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-23'
     priceGbp: 5.0
     url: https://web.archive.org/web/20140612013305/http://www.games-workshop.com:80/en-GB/Squadron-Command-Frame
-    evidence:
-      - arc-gw-webstore:/en-GB/Squadron-Command-Frame
+    evidence: [arc-gw-webstore:/en-GB/Squadron-Command-Frame]
   - id: games-workshop/99080203001
     name: Pegasus Wings
-    manufacturer: games-workshop
     productCode: '99080203001'
-    sku: '99080203001'
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: code
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-11-14'
     priceGbp: 5.0
     url: https://web.archive.org/web/20140623040918/http://www.games-workshop.com:80/en-GB/Bretonnian-Pegasus-Wings
-    evidence:
-      - arc-gw-webstore:/en-GB/Bretonnian-Pegasus-Wings
+    evidence: [arc-gw-webstore:/en-GB/Bretonnian-Pegasus-Wings]
   - id: games-workshop/99080210003
     name: Lothern Sea Guard
-    manufacturer: games-workshop
     productCode: '99080210003'
-    sku: '99080210003'
-    gameSystems:
-      - age-of-sigmar
+    gameSystems: [age-of-sigmar]
     faction: grand-alliance-order
-    gameSystemsBasis: code
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-23'
     priceGbp: 10.25
     url: https://web.archive.org/web/20140414110514/http://www.games-workshop.com:80/en-GB/High-Elf-Lothern-Sea-Guard
-    evidence:
-      - arc-gw-webstore:/en-GB/High-Elf-Lothern-Sea-Guard
+    evidence: [arc-gw-webstore:/en-GB/High-Elf-Lothern-Sea-Guard]
   - id: games-workshop/99080299001
     name: Mighty Empires Expansion Tiles Pack
-    manufacturer: games-workshop
     productCode: '99080299001'
-    sku: '99080299001'
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: code
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: game-accessory
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-23'
     priceGbp: 6.0
     url: https://web.archive.org/web/20141020182404/http://www.games-workshop.com:80/en-GB/Mighty-Empires-Expansion-Tiles-Pack
-    evidence:
-      - arc-gw-webstore:/en-GB/Mighty-Empires-Expansion-Tiles-Pack
+    evidence: [arc-gw-webstore:/en-GB/Mighty-Empires-Expansion-Tiles-Pack]
   - id: games-workshop/99081499001
     name: Mines of Moria™
-    manufacturer: games-workshop
     productCode: '99081499001'
-    sku: '99081499001'
     ean: '5011921145935'
     eanConfidence: confirmed
-    gameSystems:
-      - middle-earth
-    gameSystemsBasis: stated
-    settings:
-      - middle-earth
-    settingsBasis: derived
+    gameSystems: [middle-earth]
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
@@ -357,19 +213,6 @@ products:
     priceCad: 38.0
     url: https://www.warhammer.com/en-GB/shop/Mines-of-Moria-Terrain-2020
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99081499001_MinesMoriaTerLead.jpg
-    description: |-
-      Driven into the mines following their close encounter with the Watcher in the Water, the Fellowship now have but one choice – to venture forwards into the long dark of Moria. Putting their trust in Gandalf to lead them through the gloom, the Fellowship enter the Mines of Moria and on to the once great Dwarven city of Dwarrowdelf. As the Fellowship cross the city, Gimli notices light coming from a small room and races to it, in the hope of finding his kin. However, all that is discovered is the tomb of Balin and the remains of a battle held within the tomb long ago.
-
-      This product contains a set of plastic terrain for use in games of Middle-earth Strategy Battle Game, themed around the battle that took place in Balin's Tomb within Moria.
-
-      **This set includes the parts to build the following terrain elements:**
-
-      - 1x Balin's Tomb
-      - 1x Well
-      - 1x Doors set \(can be assembled without glue to enable the doors to swing open and closed\)
-      - 4x Pillars
-      - 2x Trap Doors
-      - 4x pieces of additional scatter terrain \(including one which features a treasure chest\)
     evidence:
       - legacy-catalog:games-workshop/middle-earth/middle-earth-scenery/mines-of-moriatm
       - mfr-gw-algolia:prod4530266-99081499001

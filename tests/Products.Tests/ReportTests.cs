@@ -94,7 +94,7 @@ public class ReportTests
         [
             Found with { Ean = Barcode, EanConfidence = EanConfidence.Confirmed, Category = "book", CategoryBasis = Basis.Mapped },
             Found with { Id = "iron/2", Ean = "96385074", EanConfidence = EanConfidence.Provisional, SupersededBy = "iron/1" }, Found with { Id = "iron/3" },
-            Found with { Id = "clay/1", Manufacturer = "clay", Category = "book", CategoryBasis = Basis.Stated }, Found with { Id = "clay/2", Manufacturer = "clay", Category = "accessory", CategoryBasis = Basis.Stated },
+            Found with { Id = "clay/1", Category = "book", CategoryBasis = Basis.Stated }, Found with { Id = "clay/2", Category = "accessory", CategoryBasis = Basis.Stated },
         ];
         var shared = Paint(Barcode, Role.Colour);
         BrandFile[] brands = [Brand("red", shared, Paint("96385074", Role.Colour) with { AdditionalEans = ["40170725"] }), Brand("blue", shared)];
@@ -174,6 +174,16 @@ public class ReportTests
         Assert.Equal(("iron/1001", Barcode, "book", Basis.Mapped), (product.Id, product.Ean, product.Category, product.CategoryBasis));
         Assert.Equal(1, made.Categories.Summary.Products);
         Assert.Empty(made.Proposals.Proposals);
+    }
+
+    [Fact]
+    public void A_product_does_not_say_what_follows_from_its_other_fields()
+    {
+        var bench = new Bench { Tables = ["source: shop\nclauses: [{hintEquals: {is: war}, gameSystems: [arena]}, {hintEquals: {is: space}, settings: [future]}]"] };
+        Product Made(string hints) => Assert.Single(ReportTests.Made(bench, "aliases: {}, supersessions: {}", ("1001", Row("shop", hints))).Products);
+        Assert.Equal((null, "arena", 0, null), (Made("{is: war, packaging: single}").Packaging, Made("{is: war}").GameSystems[0], Made("{is: war}").Settings.Count, Made("{is: war}").SettingsBasis));
+        Assert.Equal(("box", "future", Basis.Mapped), (Made("{is: space, packaging: box}").Packaging, Made("{is: space}").Settings[0], Made("{is: space}").SettingsBasis));
+        Assert.Null(Made("{}").SettingsBasis);
     }
 
     [Fact]

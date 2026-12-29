@@ -10,7 +10,7 @@ internal sealed class Bench
 {
     public static readonly Product Found = new()
     {
-        Id = "iron/1", Name = "Box", Manufacturer = "iron", Status = Status.Current, FirstSeen = new(2026, 1, 1), Evidence = [],
+        Id = "iron/1", Name = "Box", Status = Status.Current, FirstSeen = new(2026, 1, 1), Evidence = [],
         CategoryBasis = Basis.Unknown, GameSystemsBasis = Basis.Unknown, SettingsBasis = Basis.Unknown,
     };
 
@@ -32,7 +32,7 @@ internal sealed class Bench
               - {slug: other, label: Other Games, catchAll: true}
             """).GameSystems.ToDictionary(game => game.Slug, StringComparer.Ordinal),
         Factions = Labels.ToDictionary(StringComparer.Ordinal),
-        Words = new() { SchemaVersion = 1, Categories = [], Roles = [], Packaging = Read<Word[]>("[{slug: old-box, label: Box, status: frozen, mapsTo: set, definition: x}]") },
+        Words = new() { SchemaVersion = 1, Categories = [], Roles = [], Packaging = Read<Word[]>("[{slug: single, label: Single, status: frozen, definition: x}, {slug: old-box, label: Box, status: frozen, mapsTo: set, definition: x}, {slug: box, label: Box, status: frozen, definition: x}]") },
         Lexicon = new("", Read<LexiconEntry[]>(Lexicon)),
         Tables = Tables.Select(table => Read<RuleTable>($"reason: x\n{table}")).ToDictionary(table => table.About, StringComparer.Ordinal),
         Armies = Armies is null ? new Dictionary<string, ArmiesFile>(StringComparer.Ordinal) : new Dictionary<string, ArmiesFile>(StringComparer.Ordinal) { ["iron"] = Armies },

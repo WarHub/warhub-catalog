@@ -25,14 +25,14 @@ public static class StageFiles
 
     public static void AddProducts(this OutputFiles output, ProductResult made)
     {
-        foreach (var (name, text) in Shards.Of(made.Products).AsParallel().AsOrdered().Select(file => (file.Key, Yaml.Write(file.Value)))) output.Text($"{DataFolder.ProductsFolder}/{name}", text);
+        foreach (var (name, text) in Shards.Of(made.Products).AsParallel().AsOrdered().Select(file => (file.Key, Yaml.Write(file.Value, dense: true)))) output.Text($"{DataFolder.ProductsFolder}/{name}", text);
         output.OwnFolder(DataFolder.ProductsFolder, "*.yaml");
-        output.Yaml(DataFolder.ConflictsFile, new ConflictsFile(made.Review.Conflicts));
-        output.Yaml(DataFolder.RehomedFile, new RehomedFile(made.Review.Rehomed), RehomedHeader);
-        output.Yaml(DataFolder.ProposalsFile, made.Proposals, ProposalsHeader);
+        output.Yaml(DataFolder.ConflictsFile, new ConflictsFile(made.Review.Conflicts), dense: true);
+        output.Yaml(DataFolder.RehomedFile, new RehomedFile(made.Review.Rehomed), RehomedHeader, dense: true);
+        output.Yaml(DataFolder.ProposalsFile, made.Proposals, ProposalsHeader, dense: true);
     }
 
-    public static void AddCategorizeReport(this OutputFiles output, ProductResult made) => output.Yaml(DataFolder.CategorizeReportFile, made.Categories);
+    public static void AddCategorizeReport(this OutputFiles output, ProductResult made) => output.Yaml(DataFolder.CategorizeReportFile, made.Categories, dense: true);
 
     public static void AddHarvest(this OutputFiles output, IReadOnlyDictionary<string, HarvestFile> made)
     {

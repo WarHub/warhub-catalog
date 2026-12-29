@@ -21,7 +21,7 @@ public static partial class Json
         DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
         Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
         Converters = { new Money(), new Maps(), new Words() },
-        TypeInfoResolver = new DefaultJsonTypeInfoResolver { Modifiers = { LeaveOutEmpty } },
+        TypeInfoResolver = new DefaultJsonTypeInfoResolver { Modifiers = { ForgetIgnored, LeaveOutEmpty } },
     };
 
     /// <summary>The program's own notes: a key of an older or newer version of it is passed over, and the next writing leaves it out.</summary>
@@ -66,6 +66,13 @@ public static partial class Json
     };
 
     /// <summary>A list or map that a record need not have is left out when it is empty, as null is.</summary>
+    /// <summary>What is worked out from other properties is no key. Without this, one of its name would be passed over in silence.</summary>
+    private static void ForgetIgnored(JsonTypeInfo type)
+    {
+        foreach (var property in type.Properties.Where(property => property.AttributeProvider?.GetCustomAttributes(typeof(JsonIgnoreAttribute), inherit: true) is [JsonIgnoreAttribute { Condition: JsonIgnoreCondition.Always }]).ToList())
+            type.Properties.Remove(property);
+    }
+
     private static void LeaveOutEmpty(JsonTypeInfo type)
     {
         foreach (var property in type.Properties.Where(property => !property.IsRequired && property.AssociatedParameter is null or { HasDefaultValue: true }))

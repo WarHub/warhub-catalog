@@ -203,6 +203,8 @@ public sealed class DataFolder(string root)
         var files = Folder<ProductFile>(ProductsFolder);
         var faults = files.Where(file => file.Key.Split('.')[0] != file.Value.Manufacturer)
             .Select(file => Fault($"{ProductsFolder}/{file.Key}.yaml", $"the products are those of '{file.Value.Manufacturer}', not what the file's name says")).ToList();
+        faults.AddRange(from file in files from product in file.Value.Products where !product.Id.StartsWith($"{file.Value.Manufacturer}/", StringComparison.Ordinal)
+            select Fault($"{ProductsFolder}/{file.Key}.yaml", $"{product.Id} is no product of '{file.Value.Manufacturer}'"));
         var ids = new HashSet<string>(StringComparer.Ordinal);
         faults.AddRange(from file in files from product in file.Value.Products where !ids.Add(product.Id) select Fault($"{ProductsFolder}/{file.Key}.yaml", $"{product.Id} stands twice"));
         DataException.ThrowIfAny(faults);

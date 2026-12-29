@@ -100,15 +100,11 @@ public class TradeSiteTests
               date: '2026-09-01'
               status: parsed
               sheets:
-                Insertions:
-                  kind: register-insert
-                  state: visible
+                Insertions: {kind: register-insert, state: visible}
                 Notes:
                   kind: unrecognised
                   state: hidden
-                  header:
-                    - Rack 1
-                    - KNIGHTS
+                  header: [Rack 1, KNIGHTS]
 
             """, sweep.SideFiles["inventory.yaml"], StringComparison.Ordinal);
     }

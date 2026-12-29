@@ -329,7 +329,7 @@ clauses:
   #   `Mantic Tape Measure` came out as armada + deadzone + firefight + kings-of-war, because it
   #   sits on all four accessories shelves. Each of those is individually true -- it IS sold for
   #   Kings of War -- and their union is false: a tape measure belongs to no game, and the honest
-  #   value for it is an empty list with `gameSystemsBasis: not-applicable`. An accessories shelf
+  #   value for it is an empty list with `basis: {gameSystems: not-applicable}`. An accessories shelf
   #   says a thing is USED WITH a game, which is a different claim from membership, so
   #   `accessories-kings-of-war` (23 graded, 100%), `accessories-dreadball` (14/14),
   #   `armada-accessories` (5/5) and `accessories-firefight` are all out despite grading clean.
