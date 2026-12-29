@@ -3,6 +3,7 @@
 #
 # The barcodes of the shop are left out: they are made up (9780201379013 and the numbers after it, which belong to books).
 # The pictures show a bottle and a painted figure, no flat colour, save those of Mizu: `hex` is the middle of the flat chip on them.
+# Only the metals have a picture here, because on the figure a metal shows its sheen: data/paints/swatch-sources.yaml.
 #
 # Corrected after the other ranges: Sliver (KMP-01) is Silver, Maimstone Red (KWC-07) Malmstone Red.
 #
@@ -187,40 +188,40 @@ kaizo:
       url: https://robotkai.com/products/kmp-01-kaizo-sliver
       volumeMl: 50
       paints:
-        KMP-01: {name: Silver}
-        KMP-02: {name: Metallic Grey}
-        KMP-03: {name: Starlight Gold}
-        KMP-04: {name: Champagne Gold}
-        KMP-05: {name: Burnt Iron}
-        KMP-06: {name: Black Iron}
-        KMP-07: {name: Metallic Blue}
-        KMP-08: {name: Metallic Green}
-        KMP-09: {name: Metallic Pink}
-        KMP-10: {name: Metallic Rose Pink}
-        KMP-11: {name: Metallic Red}
-        KMP-12: {name: Metallic Purple}
+        KMP-01: {name: Silver, imageUrl: https://cdn.shopify.com/s/files/1/0442/7779/2920/files/m1.jpg?v=1748315548}
+        KMP-02: {name: Metallic Grey, imageUrl: https://cdn.shopify.com/s/files/1/0442/7779/2920/files/m2.jpg?v=1748315545}
+        KMP-03: {name: Starlight Gold, imageUrl: https://cdn.shopify.com/s/files/1/0442/7779/2920/files/m3.jpg?v=1748315543}
+        KMP-04: {name: Champagne Gold, imageUrl: https://cdn.shopify.com/s/files/1/0442/7779/2920/files/m4.jpg?v=1748315540}
+        KMP-05: {name: Burnt Iron, imageUrl: https://cdn.shopify.com/s/files/1/0442/7779/2920/files/m5.jpg?v=1748315537}
+        KMP-06: {name: Black Iron, imageUrl: https://cdn.shopify.com/s/files/1/0442/7779/2920/files/m6.jpg?v=1748315534}
+        KMP-07: {name: Metallic Blue, imageUrl: https://cdn.shopify.com/s/files/1/0442/7779/2920/files/m7.jpg?v=1748315531}
+        KMP-08: {name: Metallic Green, imageUrl: https://cdn.shopify.com/s/files/1/0442/7779/2920/files/m8.jpg?v=1748315528}
+        KMP-09: {name: Metallic Pink, imageUrl: https://cdn.shopify.com/s/files/1/0442/7779/2920/files/m9.jpg?v=1748315525}
+        KMP-10: {name: Metallic Rose Pink, imageUrl: https://cdn.shopify.com/s/files/1/0442/7779/2920/files/m10.jpg?v=1748315522}
+        KMP-11: {name: Metallic Red, imageUrl: https://cdn.shopify.com/s/files/1/0442/7779/2920/files/m11.jpg?v=1748315519}
+        KMP-12: {name: Metallic Purple, imageUrl: https://cdn.shopify.com/s/files/1/0442/7779/2920/files/m12.jpg?v=1748315515}
     - set: Real Metallic
       url: https://robotkai.com/collections/kaizo-paint
       volumeMl: 50
       paints:
-        KRM-01: {name: Star Bright Silver}
-        KRM-02: {name: Aluminium}
-        KRM-03: {name: Tungsten Steel}
-        KRM-04: {name: Titanium}
-        KRM-05: {name: Bright Silver}
-        KRM-06: {name: Star Bright Gold}
-        KRM-07: {name: Bright Gold}
-        KRM-08: {name: Light Gold}
-        KRM-09: {name: Champagne Gold}
-        KRM-10: {name: Green Gold}
-        KRM-11: {name: Titanium Gold}
-        KRM-12: {name: Rose Gold}
-        KRM-13: {name: Copper}
-        KRM-14: {name: Gold Copper}
-        KRM-15: {name: Red Copper}
-        KRM-16: {name: Brown Iron}
-        KRM-17: {name: Black Metal}
-        KRM-18: {name: Gunmetal}
+        KRM-01: {name: Star Bright Silver, imageUrl: https://cdn.shopify.com/s/files/1/0442/7779/2920/files/krm-01.jpg?v=1776395361}
+        KRM-02: {name: Aluminium, imageUrl: https://cdn.shopify.com/s/files/1/0442/7779/2920/files/krm-02.jpg?v=1776395387}
+        KRM-03: {name: Tungsten Steel, imageUrl: https://cdn.shopify.com/s/files/1/0442/7779/2920/files/krm-03.jpg?v=1776395401}
+        KRM-04: {name: Titanium, imageUrl: https://cdn.shopify.com/s/files/1/0442/7779/2920/files/krm-04.jpg?v=1776395442}
+        KRM-05: {name: Bright Silver, imageUrl: https://cdn.shopify.com/s/files/1/0442/7779/2920/files/krm-05.jpg?v=1776395455}
+        KRM-06: {name: Star Bright Gold, imageUrl: https://cdn.shopify.com/s/files/1/0442/7779/2920/files/krm-06.jpg?v=1776395470}
+        KRM-07: {name: Bright Gold, imageUrl: https://cdn.shopify.com/s/files/1/0442/7779/2920/files/krm-07.jpg?v=1776395482}
+        KRM-08: {name: Light Gold, imageUrl: https://cdn.shopify.com/s/files/1/0442/7779/2920/files/krm-08.jpg?v=1776395511}
+        KRM-09: {name: Champagne Gold, imageUrl: https://cdn.shopify.com/s/files/1/0442/7779/2920/files/krm-09.jpg?v=1776395526}
+        KRM-10: {name: Green Gold, imageUrl: https://cdn.shopify.com/s/files/1/0442/7779/2920/files/krm-10.jpg?v=1776395542}
+        KRM-11: {name: Titanium Gold, imageUrl: https://cdn.shopify.com/s/files/1/0442/7779/2920/files/krm-11.jpg?v=1776395559}
+        KRM-12: {name: Rose Gold, imageUrl: https://cdn.shopify.com/s/files/1/0442/7779/2920/files/krm-12.jpg?v=1776395569}
+        KRM-13: {name: Copper, imageUrl: https://cdn.shopify.com/s/files/1/0442/7779/2920/files/krm-13.jpg?v=1776395585}
+        KRM-14: {name: Gold Copper, imageUrl: https://cdn.shopify.com/s/files/1/0442/7779/2920/files/krm-14.jpg?v=1776395613}
+        KRM-15: {name: Red Copper, imageUrl: https://cdn.shopify.com/s/files/1/0442/7779/2920/files/krm-15.jpg?v=1776395628}
+        KRM-16: {name: Brown Iron, imageUrl: https://cdn.shopify.com/s/files/1/0442/7779/2920/files/krm-16.jpg?v=1776395642}
+        KRM-17: {name: Black Metal, imageUrl: https://cdn.shopify.com/s/files/1/0442/7779/2920/files/krm-17.jpg?v=1776395659}
+        KRM-18: {name: Gunmetal, imageUrl: https://cdn.shopify.com/s/files/1/0442/7779/2920/files/krm-18.jpg?v=1776395672}
     - set: Clear Fluorescent
       url: https://robotkai.com/collections/kaizo-paint
       volumeMl: 100

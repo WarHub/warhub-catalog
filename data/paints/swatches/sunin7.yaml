@@ -5,12 +5,86 @@
 # A tile of Games Workshop's shop has a `hex` only where data/review/swatches/<brand>-gw-tiles-calibration.yaml
 # says that such tiles can be trusted, and where no other colour is known.
 sunin7:
+  4BO Green|Military|T030:
+    hex: '#615A3F'
+    code: T030
+    method: item-image
+    chart: military-balls-2
+    source: catalog imageUrl
+    confidence: high
+  6K Earth Red|Military|T032:
+    hex: '#845042'
+    code: T032
+    method: item-image
+    chart: military-balls-2
+    source: catalog imageUrl
+    confidence: medium
+  7K Earth Yellow|Military|T031:
+    hex: '#C09C68'
+    code: T031
+    method: item-image
+    chart: military-balls-8
+    source: catalog imageUrl
+    confidence: high
+  Air Superiority Blue|Military|J-74:
+    hex: '#83979F'
+    code: J-74
+    method: item-image
+    chart: military-balls-1
+    source: catalog imageUrl
+    confidence: high
+  Aircraft Grey|Military|J-73:
+    hex: '#7B8B90'
+    code: J-73
+    method: item-image
+    chart: military-balls-6
+    source: catalog imageUrl
+    confidence: medium
+  Alumina|Waterbased Spray|W126:
+    hex: '#92929A'
+    code: W126
+    method: grid-image
+    chart: waterbased-metal-chart
+    source: https://cdn.store-assets.com/s/623130/i/79405651.png
+    sourceSha256: 69bd927e8def0d478dc0b82f3ccf086c38a288bd857cb9ae1b7804403d6082da
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#4D4A4D'
+        - pos: 0.3
+          hex: '#727175'
+        - pos: 0.5
+          hex: '#92929A'
+        - pos: 0.7
+          hex: '#AFB1BA'
+        - pos: 0.9
+          hex: '#E2E4EA'
+  Amethyst Purple|Pearl|XC-04:
+    hex: '#6E3CAA'
+    code: XC-04
+    method: item-image
+    chart: pearl-balls-over-black
+    source: catalog imageUrl
+    confidence: medium
   Basic Skintone|Waterbased Brush|X017:
     hex: '#F5D1A0'
     code: X017
     method: stated
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series-1
+    confidence: high
+  Beige Red|Waterbased Brush|X036:
+    hex: '#FBC3AA'
+    code: X036
+    method: grid-image
+    chart: brush-033
+    source: https://cdn.store-assets.com/s/623130/i/94448115.jpeg
+    sourceSha256: a06e7c395882ef03d5671ed05e6708acc62ea01564522818a1d78194ddca2522
+    page: 0
     confidence: high
   Beige|Waterbased Brush|X008:
     hex: '#EEDB89'
@@ -19,6 +93,50 @@ sunin7:
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series-1
     confidence: high
+  Black Iron|Waterbased Spray|W116:
+    hex: '#353434'
+    code: W116
+    method: grid-image
+    chart: waterbased-metal-chart
+    source: https://cdn.store-assets.com/s/623130/i/79405651.png
+    sourceSha256: 69bd927e8def0d478dc0b82f3ccf086c38a288bd857cb9ae1b7804403d6082da
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#1A1818'
+        - pos: 0.3
+          hex: '#292726'
+        - pos: 0.5
+          hex: '#353434'
+        - pos: 0.7
+          hex: '#4C4B4C'
+        - pos: 0.9
+          hex: '#909094'
+  Black Pearl|Pearl|P002:
+    hex: '#57524B'
+    code: P002
+    method: item-image
+    chart: pearl-balls
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#272A29'
+        - pos: 0.3
+          hex: '#3F4140'
+        - pos: 0.5
+          hex: '#57524B'
+        - pos: 0.7
+          hex: '#676159'
+        - pos: 0.9
+          hex: '#8A9397'
   Black Red|Waterbased Brush|X035:
     hex: '#45231F'
     code: X035
@@ -26,6 +144,13 @@ sunin7:
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series-1-2-1
     confidence: high
+  Blackish Green|Military|T003:
+    hex: '#111616'
+    code: T003
+    method: item-image
+    chart: military-balls-4
+    source: catalog imageUrl
+    confidence: medium
   Black|Pure Color|PC02:
     hex: '#000000'
     code: PC02
@@ -141,6 +266,29 @@ sunin7:
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series
     confidence: high
+  Bronze|Waterbased Spray|W113:
+    hex: '#767560'
+    code: W113
+    method: grid-image
+    chart: waterbased-metal-chart
+    source: https://cdn.store-assets.com/s/623130/i/79405651.png
+    sourceSha256: 69bd927e8def0d478dc0b82f3ccf086c38a288bd857cb9ae1b7804403d6082da
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#515135'
+        - pos: 0.3
+          hex: '#65644B'
+        - pos: 0.5
+          hex: '#767560'
+        - pos: 0.7
+          hex: '#929180'
+        - pos: 0.9
+          hex: '#C8C7BF'
   Brown Rose|Waterbased Brush|X038:
     hex: '#DB9A90'
     code: X038
@@ -155,12 +303,116 @@ sunin7:
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series-1-1
     confidence: high
+  Burning Iron|Waterbased Spray|W115:
+    hex: '#352D30'
+    code: W115
+    method: grid-image
+    chart: waterbased-metal-chart
+    source: https://cdn.store-assets.com/s/623130/i/79405651.png
+    sourceSha256: 69bd927e8def0d478dc0b82f3ccf086c38a288bd857cb9ae1b7804403d6082da
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#1E191B'
+        - pos: 0.3
+          hex: '#2C2729'
+        - pos: 0.5
+          hex: '#352D30'
+        - pos: 0.7
+          hex: '#474146'
+        - pos: 0.9
+          hex: '#918C91'
+  Burnt Cadmium Red|Waterbased Brush|X034:
+    hex: '#5C342A'
+    code: X034
+    method: grid-image
+    chart: brush-033
+    source: https://cdn.store-assets.com/s/623130/i/94448115.jpeg
+    sourceSha256: a06e7c395882ef03d5671ed05e6708acc62ea01564522818a1d78194ddca2522
+    page: 0
+    confidence: high
+  Burnt Gold|Super Metal Color|SEM16:
+    hex: '#CCB27B'
+    code: SEM16
+    method: item-image
+    chart: super-metal-balls
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#B59C68'
+        - pos: 0.3
+          hex: '#C6AC76'
+        - pos: 0.5
+          hex: '#CCB27B'
+        - pos: 0.7
+          hex: '#D0B67E'
+        - pos: 0.9
+          hex: '#D9C595'
+  Burnt Iron|Military|J-61:
+    hex: '#969491'
+    code: J-61
+    method: item-image
+    chart: military-metal-balls-2
+    source: catalog imageUrl
+    confidence: high
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#898581'
+        - pos: 0.3
+          hex: '#8F8E8B'
+        - pos: 0.5
+          hex: '#969491'
+        - pos: 0.7
+          hex: '#A4A09C'
+        - pos: 0.9
+          hex: '#B4B1AD'
+  Burnt Iron|Super Metal Color|SEM13:
+    hex: '#A6979E'
+    code: SEM13
+    method: item-image
+    chart: super-metal-balls
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#7A6C73'
+        - pos: 0.3
+          hex: '#9A8A90'
+        - pos: 0.5
+          hex: '#A6979E'
+        - pos: 0.7
+          hex: '#AE9FA6'
+        - pos: 0.9
+          hex: '#CABEC9'
   Cam. Olive/Russian Green|Waterbased Brush|X096:
     hex: '#495340'
     code: X096
     method: stated
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series-1-1
+    confidence: high
+  Carmine Red|Waterbased Brush|X030:
+    hex: '#A0211A'
+    code: X030
+    method: grid-image
+    chart: brush-025
+    source: https://cdn.store-assets.com/s/623130/i/94448114.jpeg
+    sourceSha256: 67b9d86e1158c0934e4334174f1a9579c2bf5d6474afa145d98113a2dbe1cf5c
+    page: 0
     confidence: high
   Champagne Gold|Super Metal Brush|SX08:
     hex: '#BE9B40'
@@ -169,12 +421,88 @@ sunin7:
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series
     confidence: high
+  Champagne Gold|Super Metal Color|SEM12:
+    hex: '#EDD1A3'
+    code: SEM12
+    method: item-image
+    chart: super-metal-balls
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#CCAE7E'
+        - pos: 0.3
+          hex: '#E1C495'
+        - pos: 0.5
+          hex: '#EDD1A3'
+        - pos: 0.7
+          hex: '#F3DAB0'
+        - pos: 0.9
+          hex: '#F9E8CA'
+  Champagne Gold|Waterbased Spray|W102:
+    hex: '#A2A077'
+    code: W102
+    method: grid-image
+    chart: waterbased-metal-chart
+    source: https://cdn.store-assets.com/s/623130/i/79405651.png
+    sourceSha256: 69bd927e8def0d478dc0b82f3ccf086c38a288bd857cb9ae1b7804403d6082da
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#6D683C'
+        - pos: 0.3
+          hex: '#8A865E'
+        - pos: 0.5
+          hex: '#A2A077'
+        - pos: 0.7
+          hex: '#C7C8A6'
+        - pos: 0.9
+          hex: '#ECECE0'
   Chestnut Red|Science Fiction Color|SF27:
     hex: '#8F2822'
     code: SF27
     method: stated
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series-1-1-1
+    confidence: high
+  Chromium Iron|Waterbased Spray|W117:
+    hex: '#161617'
+    code: W117
+    method: grid-image
+    chart: waterbased-metal-chart
+    source: https://cdn.store-assets.com/s/623130/i/79405651.png
+    sourceSha256: 69bd927e8def0d478dc0b82f3ccf086c38a288bd857cb9ae1b7804403d6082da
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#0C0C0C'
+        - pos: 0.3
+          hex: '#121212'
+        - pos: 0.5
+          hex: '#161617'
+        - pos: 0.7
+          hex: '#1F1E1F'
+        - pos: 0.9
+          hex: '#54555C'
+  Clear Orange|Waterbased Brush|X025:
+    hex: '#F67927'
+    code: X025
+    method: grid-image
+    chart: brush-025
+    source: https://cdn.store-assets.com/s/623130/i/94448114.jpeg
+    sourceSha256: 67b9d86e1158c0934e4334174f1a9579c2bf5d6474afa145d98113a2dbe1cf5c
+    page: 0
     confidence: high
   Clear Pink|Basic Color|BS001:
     hex: '#E4007B'
@@ -201,6 +529,13 @@ sunin7:
     sourceSha256: 656c229872d5c815ef9249cd03a4e968d37524fbea24a5725437b7631b3288e2
     page: 0
     confidence: high
+  Cobalt Blue|Military|J-80:
+    hex: '#1645D4'
+    code: J-80
+    method: item-image
+    chart: military-balls-5
+    source: catalog imageUrl
+    confidence: high
   Cobalt Blue|Waterbased Spray|W024:
     hex: '#5066AE'
     code: W024
@@ -208,6 +543,29 @@ sunin7:
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series-1-1-1-1
     confidence: high
+  Cool Silver|Waterbased Spray|W120:
+    hex: '#87888B'
+    code: W120
+    method: grid-image
+    chart: waterbased-metal-chart
+    source: https://cdn.store-assets.com/s/623130/i/79405651.png
+    sourceSha256: 69bd927e8def0d478dc0b82f3ccf086c38a288bd857cb9ae1b7804403d6082da
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#534F52'
+        - pos: 0.3
+          hex: '#737274'
+        - pos: 0.5
+          hex: '#87888B'
+        - pos: 0.7
+          hex: '#A8A8AF'
+        - pos: 0.9
+          hex: '#F5F6FA'
   Cool White|Science Fiction Color|SF01:
     hex: '#EBEEFD'
     code: SF01
@@ -215,6 +573,71 @@ sunin7:
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series-1-1-1
     confidence: high
+  Copper|Military|J-10:
+    hex: '#D8AF88'
+    code: J-10
+    method: item-image
+    chart: military-metal-balls-3
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#CB8C61'
+        - pos: 0.3
+          hex: '#CF9970'
+        - pos: 0.5
+          hex: '#D8AF88'
+        - pos: 0.7
+          hex: '#E5CDB6'
+        - pos: 0.9
+          hex: '#F0E5DE'
+  Copper|Super Metal Color|SEM09:
+    hex: '#F5C28E'
+    code: SEM09
+    method: item-image
+    chart: super-metal-balls
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#DEA874'
+        - pos: 0.3
+          hex: '#F0BD89'
+        - pos: 0.5
+          hex: '#F5C28E'
+        - pos: 0.7
+          hex: '#F5C798'
+        - pos: 0.9
+          hex: '#FED7A7'
+  Copper|Waterbased Spray|W111:
+    hex: '#8A7262'
+    code: W111
+    method: grid-image
+    chart: waterbased-metal-chart
+    source: https://cdn.store-assets.com/s/623130/i/79405651.png
+    sourceSha256: 69bd927e8def0d478dc0b82f3ccf086c38a288bd857cb9ae1b7804403d6082da
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#6F513E'
+        - pos: 0.3
+          hex: '#816453'
+        - pos: 0.5
+          hex: '#8A7262'
+        - pos: 0.7
+          hex: '#A7968E'
+        - pos: 0.9
+          hex: '#EFEAEC'
   Coral Orange|Science Fiction Color|SF19:
     hex: '#FF8D4D'
     code: SF19
@@ -229,6 +652,22 @@ sunin7:
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series-1-1-1
     confidence: high
+  Cyan|Pure Color|PC03:
+    hex: '#1743AE'
+    code: PC03
+    method: grid-image
+    chart: pure-color
+    source: https://cdn.store-assets.com/s/623130/i/94449620.jpeg
+    sourceSha256: ebe4ccea225c594ba021959cc05c7fb2ed8855f243a8bd8d473b2f7e601ab09e
+    page: 0
+    confidence: high
+  DG0730 PLA Dark Green|Military|T026:
+    hex: '#2B2C26'
+    code: T026
+    method: item-image
+    chart: military-balls-2
+    source: catalog imageUrl
+    confidence: high
   Dark Flesh|Waterbased Brush|X019:
     hex: '#F7BF47'
     code: X019
@@ -236,12 +675,77 @@ sunin7:
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series-1
     confidence: high
+  Dark Green|Military|J-70:
+    hex: '#424C2F'
+    code: J-70
+    method: item-image
+    chart: military-balls-5
+    source: catalog imageUrl
+    confidence: high
+  Dark Green|Military|Z-06:
+    hex: '#676953'
+    code: Z-06
+    method: item-image
+    chart: military-balls-1
+    source: catalog imageUrl
+    confidence: high
+  Dark Iron|Military|JXF-84:
+    hex: '#494544'
+    code: JXF-84
+    method: item-image
+    chart: military-metal-balls-2
+    source: catalog imageUrl
+    confidence: high
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#323133'
+        - pos: 0.3
+          hex: '#3D3B3A'
+        - pos: 0.5
+          hex: '#494544'
+        - pos: 0.7
+          hex: '#565250'
+        - pos: 0.9
+          hex: '#5F5C5E'
   Dark Iron|Super Metal Brush|SX03:
     hex: '#68665B'
     code: SX03
     method: stated
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series
+    confidence: high
+  Dark Iron|Super Metal Color|SEM08:
+    hex: '#54534F'
+    code: SEM08
+    method: item-image
+    chart: super-metal-balls
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#3E3D3B'
+        - pos: 0.3
+          hex: '#504F4C'
+        - pos: 0.5
+          hex: '#54534F'
+        - pos: 0.7
+          hex: '#575753'
+        - pos: 0.9
+          hex: '#636261'
+  Dark Red|Waterbased Brush|X032:
+    hex: '#9C5158'
+    code: X032
+    method: grid-image
+    chart: brush-025
+    source: https://cdn.store-assets.com/s/623130/i/94448114.jpeg
+    sourceSha256: 67b9d86e1158c0934e4334174f1a9579c2bf5d6474afa145d98113a2dbe1cf5c
+    page: 0
     confidence: high
   Dark Sea Blue|Waterbased Brush|X048:
     hex: '#2D3432'
@@ -250,6 +754,34 @@ sunin7:
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series-1-2-1
     confidence: high
+  Dark Steel|Super Metal Color|SEM07:
+    hex: '#C3C3C3'
+    code: SEM07
+    method: item-image
+    chart: super-metal-balls
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#A8A5A0'
+        - pos: 0.3
+          hex: '#B8B7B4'
+        - pos: 0.5
+          hex: '#C3C3C3'
+        - pos: 0.7
+          hex: '#D3D3D3'
+        - pos: 0.9
+          hex: '#F2F0F4'
+  Dark Yellow|Military|J-39:
+    hex: '#BDA842'
+    code: J-39
+    method: item-image
+    chart: military-balls-1
+    source: catalog imageUrl
+    confidence: high
   Deep Olive Green|Science Fiction Color|SF13:
     hex: '#717D6E'
     code: SF13
@@ -257,6 +789,50 @@ sunin7:
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series-1-1-1
     confidence: high
+  Deep Stainless Steel|Metal Color|1002:
+    hex: '#A19EA1'
+    code: '1002'
+    method: item-image
+    chart: metal-balls
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#635F62'
+        - pos: 0.3
+          hex: '#898689'
+        - pos: 0.5
+          hex: '#A19EA1'
+        - pos: 0.7
+          hex: '#BAB8BD'
+        - pos: 0.9
+          hex: '#ECEBF2'
+  Deep Stainless Steel|Waterbased Spray|W129:
+    hex: '#4D4949'
+    code: W129
+    method: grid-image
+    chart: waterbased-metal-chart
+    source: https://cdn.store-assets.com/s/623130/i/79405651.png
+    sourceSha256: 69bd927e8def0d478dc0b82f3ccf086c38a288bd857cb9ae1b7804403d6082da
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#282626'
+        - pos: 0.3
+          hex: '#413C3D'
+        - pos: 0.5
+          hex: '#4D4949'
+        - pos: 0.7
+          hex: '#6F6C70'
+        - pos: 0.9
+          hex: '#DADADE'
   Deep Yellow|Waterbased Brush|X014:
     hex: '#FCE637'
     code: X014
@@ -264,6 +840,71 @@ sunin7:
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series-1
     confidence: high
+  Desert Yellow|Military|T001:
+    hex: '#BCB17B'
+    code: T001
+    method: item-image
+    chart: military-balls-4
+    source: catalog imageUrl
+    confidence: high
+  Diamond Silver|Pearl|XC-01:
+    hex: '#8A93A5'
+    code: XC-01
+    method: item-image
+    chart: pearl-balls-over-black
+    source: catalog imageUrl
+    confidence: medium
+  Diamond Silver|Waterbased Spray|W121:
+    hex: '#7A7677'
+    code: W121
+    method: grid-image
+    chart: waterbased-metal-chart
+    source: https://cdn.store-assets.com/s/623130/i/79405651.png
+    sourceSha256: 69bd927e8def0d478dc0b82f3ccf086c38a288bd857cb9ae1b7804403d6082da
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#525050'
+        - pos: 0.3
+          hex: '#6D6B6A'
+        - pos: 0.5
+          hex: '#7A7677'
+        - pos: 0.7
+          hex: '#A1A0A3'
+        - pos: 0.9
+          hex: '#E8E9EE'
+  Duralumin|Super Metal Color|SEM11:
+    hex: '#E0DDD5'
+    code: SEM11
+    method: item-image
+    chart: super-metal-balls
+    source: catalog imageUrl
+    confidence: high
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#C3C3BC'
+        - pos: 0.3
+          hex: '#DBD9D1'
+        - pos: 0.5
+          hex: '#E0DDD5'
+        - pos: 0.7
+          hex: '#E3E2DA'
+        - pos: 0.9
+          hex: '#E9E9E4'
+  Electroplated Purple Red|Special|S100:
+    hex: '#B24DB2'
+    code: S100
+    method: item-image
+    chart: electroplated-ball
+    source: catalog imageUrl
+    confidence: medium
   Emerald Green|Science Fiction Color|SF18:
     hex: '#7CDAB8'
     code: SF18
@@ -280,6 +921,55 @@ sunin7:
     sourceSha256: 656c229872d5c815ef9249cd03a4e968d37524fbea24a5725437b7631b3288e2
     page: 0
     confidence: high
+  Field Gray 2|Military|J-52:
+    hex: '#6D6C5B'
+    code: J-52
+    method: item-image
+    chart: military-balls-7
+    source: catalog imageUrl
+    confidence: high
+  Fine Silver|Metal Color|E4:
+    hex: '#BBBBC1'
+    code: E4
+    method: item-image
+    chart: metal-balls
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#848389'
+        - pos: 0.3
+          hex: '#A9A9AE'
+        - pos: 0.5
+          hex: '#BBBBC1'
+        - pos: 0.7
+          hex: '#CBCBD3'
+        - pos: 0.9
+          hex: '#EFF1F9'
+  Flash Silver|Metal Color|E3:
+    hex: '#C1C1C7'
+    code: E3
+    method: item-image
+    chart: metal-balls
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#7E7D83'
+        - pos: 0.3
+          hex: '#ABABB1'
+        - pos: 0.5
+          hex: '#C1C1C7'
+        - pos: 0.7
+          hex: '#D1D2DA'
+        - pos: 0.9
+          hex: '#F4F5F9'
   Flat Black|Basic Color|012:
     hex: '#242424'
     code: '012'
@@ -288,6 +978,13 @@ sunin7:
     source: https://web.archive.org/web/20181003185334id_/http://sunin7.com/d/file/content/2017/11/59fd2032791ee.jpg
     sourceSha256: 656c229872d5c815ef9249cd03a4e968d37524fbea24a5725437b7631b3288e2
     page: 0
+    confidence: high
+  Flat Black|Military|J-33:
+    hex: '#050505'
+    code: J-33
+    method: item-image
+    chart: military-balls-1
+    source: catalog imageUrl
     confidence: high
   Flat Black|Waterbased Spray|W012:
     hex: '#232323'
@@ -374,6 +1071,13 @@ sunin7:
     sourceSha256: 656c229872d5c815ef9249cd03a4e968d37524fbea24a5725437b7631b3288e2
     page: 0
     confidence: high
+  Flesh|Military|J-51:
+    hex: '#D4C488'
+    code: J-51
+    method: item-image
+    chart: military-balls-1
+    source: catalog imageUrl
+    confidence: high
   Flesh|Waterbased Spray|W019:
     hex: '#FBDFC9'
     code: W019
@@ -389,6 +1093,20 @@ sunin7:
     method: stated
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series-1
+    confidence: high
+  German Black Grey (Gloss)|Military|T008G:
+    hex: '#4A4C4B'
+    code: T008G
+    method: item-image
+    chart: military-balls-2
+    source: catalog imageUrl
+    confidence: high
+  German Black Grey (Shade)|Military|T008S:
+    hex: '#4B4C4A'
+    code: T008S
+    method: item-image
+    chart: military-balls-2
+    source: catalog imageUrl
     confidence: high
   German Cam Bright Green|Waterbased Brush|X080:
     hex: '#4D612D'
@@ -406,6 +1124,13 @@ sunin7:
     sourceSha256: 656c229872d5c815ef9249cd03a4e968d37524fbea24a5725437b7631b3288e2
     page: 0
     confidence: high
+  German Gray|Military|J-40:
+    hex: '#292A2E'
+    code: J-40
+    method: item-image
+    chart: military-balls-9
+    source: catalog imageUrl
+    confidence: medium
   German Gray|Waterbased Spray|W047:
     hex: '#191B1D'
     code: W047
@@ -434,6 +1159,27 @@ sunin7:
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series-1
     confidence: high
+  Glint Silver|Metal Color|E2:
+    hex: '#B6B6BC'
+    code: E2
+    method: item-image
+    chart: metal-balls
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#69696F'
+        - pos: 0.3
+          hex: '#9A9AA0'
+        - pos: 0.5
+          hex: '#B6B6BC'
+        - pos: 0.7
+          hex: '#C9C9D0'
+        - pos: 0.9
+          hex: '#F1F0F6'
   Gloss White|Waterbased Brush|X003:
     hex: '#E4E3E8'
     code: X003
@@ -455,6 +1201,27 @@ sunin7:
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series-1
     confidence: high
+  Gold|Metal Color|K2:
+    hex: '#BAA545'
+    code: K2
+    method: item-image
+    chart: metal-balls
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#978925'
+        - pos: 0.3
+          hex: '#B09C3A'
+        - pos: 0.5
+          hex: '#BAA545'
+        - pos: 0.7
+          hex: '#CBB655'
+        - pos: 0.9
+          hex: '#EDD378'
   Gold|Super Metal Brush|SX05:
     hex: '#CCB239'
     code: SX05
@@ -469,6 +1236,50 @@ sunin7:
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series-1-2
     confidence: high
+  Gold|Waterbased Spray|W109:
+    hex: '#85762A'
+    code: W109
+    method: grid-image
+    chart: waterbased-metal-chart
+    source: https://cdn.store-assets.com/s/623130/i/79405651.png
+    sourceSha256: 69bd927e8def0d478dc0b82f3ccf086c38a288bd857cb9ae1b7804403d6082da
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#433411'
+        - pos: 0.3
+          hex: '#69581D'
+        - pos: 0.5
+          hex: '#85762A'
+        - pos: 0.7
+          hex: '#BCAD54'
+        - pos: 0.9
+          hex: '#FFFBD0'
+  Green Gold|Metal Color|K1:
+    hex: '#C1BEA4'
+    code: K1
+    method: item-image
+    chart: metal-balls
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#838069'
+        - pos: 0.3
+          hex: '#AEAB95'
+        - pos: 0.5
+          hex: '#C1BEA4'
+        - pos: 0.7
+          hex: '#D3D1BF'
+        - pos: 0.9
+          hex: '#F4F2EB'
   Green Gold|Super Metal Brush|SX06:
     hex: '#A4B139'
     code: SX06
@@ -476,6 +1287,50 @@ sunin7:
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series
     confidence: high
+  Green Gold|Super Metal Color|SEM04:
+    hex: '#EEDB59'
+    code: SEM04
+    method: item-image
+    chart: super-metal-balls
+    source: catalog imageUrl
+    confidence: high
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#D9C83F'
+        - pos: 0.3
+          hex: '#E8D659'
+        - pos: 0.5
+          hex: '#EEDB59'
+        - pos: 0.7
+          hex: '#F2DE5B'
+        - pos: 0.9
+          hex: '#F7E867'
+  Green Gold|Waterbased Spray|W108:
+    hex: '#746A29'
+    code: W108
+    method: grid-image
+    chart: waterbased-metal-chart
+    source: https://cdn.store-assets.com/s/623130/i/79405651.png
+    sourceSha256: 69bd927e8def0d478dc0b82f3ccf086c38a288bd857cb9ae1b7804403d6082da
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#382C10'
+        - pos: 0.3
+          hex: '#554619'
+        - pos: 0.5
+          hex: '#746A29'
+        - pos: 0.7
+          hex: '#B0A75A'
+        - pos: 0.9
+          hex: '#FDF8D0'
   Green Sky|Waterbased Brush|X076:
     hex: '#789474'
     code: X076
@@ -489,6 +1344,13 @@ sunin7:
     method: stated
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-waterbase-primary-color-seiries-pc01-pc08-20ml-
+    confidence: high
+  Grey White (Wash)|Military|TWB001:
+    hex: '#CBC8C3'
+    code: TWB001
+    method: item-image
+    chart: military-balls-2
+    source: catalog imageUrl
     confidence: high
   Gun Metal|Super Metal Brush|SX02:
     hex: '#B3AFAE'
@@ -511,6 +1373,50 @@ sunin7:
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series-1-2
     confidence: high
+  Gunmetal|Metal Color|020:
+    hex: '#736B67'
+    code: '020'
+    method: item-image
+    chart: metal-balls
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#4F4844'
+        - pos: 0.3
+          hex: '#68605D'
+        - pos: 0.5
+          hex: '#736B67'
+        - pos: 0.7
+          hex: '#88807D'
+        - pos: 0.9
+          hex: '#B9B2B4'
+  Gunmetal|Waterbased Spray|W103:
+    hex: '#585A56'
+    code: W103
+    method: grid-image
+    chart: waterbased-metal-chart
+    source: https://cdn.store-assets.com/s/623130/i/79405651.png
+    sourceSha256: 69bd927e8def0d478dc0b82f3ccf086c38a288bd857cb9ae1b7804403d6082da
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#30322E'
+        - pos: 0.3
+          hex: '#494B46'
+        - pos: 0.5
+          hex: '#585A56'
+        - pos: 0.7
+          hex: '#787D76'
+        - pos: 0.9
+          hex: '#B9BEB6'
   Gunship Green|Waterbased Brush|X088:
     hex: '#3F4C43'
     code: X088
@@ -525,6 +1431,160 @@ sunin7:
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series-1-1-1
     confidence: high
+  Highlight Bronze Gold|Highlight Series|GL-03:
+    hex: '#BDA451'
+    code: GL-03
+    method: item-image
+    chart: highlight-balls
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#88662C'
+        - pos: 0.3
+          hex: '#A68E42'
+        - pos: 0.5
+          hex: '#BDA451'
+        - pos: 0.7
+          hex: '#D9CB72'
+        - pos: 0.9
+          hex: '#EBE9C3'
+  Highlight Champagne Gold|Highlight Series|GL-02:
+    hex: '#C2C49E'
+    code: GL-02
+    method: item-image
+    chart: highlight-balls
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#978F65'
+        - pos: 0.3
+          hex: '#AAA77B'
+        - pos: 0.5
+          hex: '#C2C49E'
+        - pos: 0.7
+          hex: '#DADAB8'
+        - pos: 0.9
+          hex: '#EDF0E1'
+  Highlight Green Gold|Highlight Series|GL-06:
+    hex: '#C7C591'
+    code: GL-06
+    method: item-image
+    chart: highlight-balls
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#929760'
+        - pos: 0.3
+          hex: '#B1B07C'
+        - pos: 0.5
+          hex: '#C7C591'
+        - pos: 0.7
+          hex: '#DFDEAF'
+        - pos: 0.9
+          hex: '#F0F1DB'
+  Highlight K Gold|Highlight Series|GL-01:
+    hex: '#D0BC52'
+    code: GL-01
+    method: item-image
+    chart: highlight-balls
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#97802C'
+        - pos: 0.3
+          hex: '#BEA540'
+        - pos: 0.5
+          hex: '#D0BC52'
+        - pos: 0.7
+          hex: '#E4D971'
+        - pos: 0.9
+          hex: '#EFEAAA'
+  Highlight Local Tyrants Gold|Highlight Series|GL-05:
+    hex: '#A2A385'
+    code: GL-05
+    method: item-image
+    chart: highlight-balls
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#7E7754'
+        - pos: 0.3
+          hex: '#928F73'
+        - pos: 0.5
+          hex: '#A2A385'
+        - pos: 0.7
+          hex: '#BABC9F'
+        - pos: 0.9
+          hex: '#EEF0DF'
+  Highlight Rose Gold|Highlight Series|GL-04:
+    hex: '#DCB19B'
+    code: GL-04
+    method: item-image
+    chart: highlight-balls
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#A4726C'
+        - pos: 0.3
+          hex: '#BE897D'
+        - pos: 0.5
+          hex: '#DCB19B'
+        - pos: 0.7
+          hex: '#EEDBD4'
+        - pos: 0.9
+          hex: '#FAF1EE'
+  Highlight Silver|Metal Color|E1:
+    hex: '#B9B8BD'
+    code: E1
+    method: item-image
+    chart: metal-balls
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#7E7D83'
+        - pos: 0.3
+          hex: '#A6A6AB'
+        - pos: 0.5
+          hex: '#B9B8BD'
+        - pos: 0.7
+          hex: '#C9C9D0'
+        - pos: 0.9
+          hex: '#F3F4FA'
+  Hull Red|Military|J-29:
+    hex: '#3E1E1C'
+    code: J-29
+    method: item-image
+    chart: military-balls-1
+    source: catalog imageUrl
+    confidence: medium
   Ice Cobalt|Science Fiction Color|SF17:
     hex: '#6B9FFF'
     code: SF17
@@ -555,6 +1615,27 @@ sunin7:
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series-1-1
     confidence: high
+  Iron|Super Metal Color|SEM05:
+    hex: '#797A7C'
+    code: SEM05
+    method: item-image
+    chart: super-metal-balls
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#616164'
+        - pos: 0.3
+          hex: '#737476'
+        - pos: 0.5
+          hex: '#797A7C'
+        - pos: 0.7
+          hex: '#7E7F81'
+        - pos: 0.9
+          hex: '#919297'
   Ivory|Waterbased Brush|X005:
     hex: '#ECE8C9'
     code: X005
@@ -569,6 +1650,20 @@ sunin7:
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series-1-1-1
     confidence: high
+  Khaki|Military|J-55:
+    hex: '#836E2F'
+    code: J-55
+    method: item-image
+    chart: military-balls-1
+    source: catalog imageUrl
+    confidence: high
+  Kure Naval Arsenal Color|Military|SC01:
+    hex: '#5D6264'
+    code: SC01
+    method: item-image
+    chart: military-balls-1
+    source: catalog imageUrl
+    confidence: medium
   Lavender|Basic Color|019:
     hex: '#6766AA'
     code: '019'
@@ -593,6 +1688,27 @@ sunin7:
     method: stated
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series-1
+    confidence: high
+  Light Aircraft Grey|Military|J-332:
+    hex: '#A6AC9F'
+    code: J-332
+    method: item-image
+    chart: military-balls-1
+    source: catalog imageUrl
+    confidence: high
+  Light Blue|Military|J-20:
+    hex: '#ABCBC5'
+    code: J-20
+    method: item-image
+    chart: military-balls-1
+    source: catalog imageUrl
+    confidence: high
+  Light Blue|Military|Z-04:
+    hex: '#C4C2C3'
+    code: Z-04
+    method: item-image
+    chart: military-balls-1
+    source: catalog imageUrl
     confidence: high
   Light Flesh|Waterbased Brush|X006:
     hex: '#F1CCB0'
@@ -633,6 +1749,50 @@ sunin7:
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series-1
     confidence: high
+  Light Stainless Silver|Metal Color|1001:
+    hex: '#BEBFC4'
+    code: '1001'
+    method: item-image
+    chart: metal-balls
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#86858B'
+        - pos: 0.3
+          hex: '#ACACB2'
+        - pos: 0.5
+          hex: '#BEBFC4'
+        - pos: 0.7
+          hex: '#D2D2DA'
+        - pos: 0.9
+          hex: '#F0F2F9'
+  Light Stainless Silver|Waterbased Spray|W128:
+    hex: '#7C7A7B'
+    code: W128
+    method: grid-image
+    chart: waterbased-metal-chart
+    source: https://cdn.store-assets.com/s/623130/i/79405651.png
+    sourceSha256: 69bd927e8def0d478dc0b82f3ccf086c38a288bd857cb9ae1b7804403d6082da
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#494748'
+        - pos: 0.3
+          hex: '#6C6B6E'
+        - pos: 0.5
+          hex: '#7C7A7B'
+        - pos: 0.7
+          hex: '#A4A4A8'
+        - pos: 0.9
+          hex: '#F6F6FA'
   Light Ultramarine|Science Fiction Color|SF22:
     hex: '#A7B6FF'
     code: SF22
@@ -654,6 +1814,27 @@ sunin7:
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series-1-1
     confidence: high
+  Limited Blue|SP|LB02:
+    hex: '#0298F6'
+    code: LB02
+    method: item-image
+    chart: limited-balls
+    source: catalog imageUrl
+    confidence: medium
+  Limited White|SP|LW01:
+    hex: '#E2E2E1'
+    code: LW01
+    method: item-image
+    chart: limited-balls
+    source: catalog imageUrl
+    confidence: high
+  Linoleum Deck Colour|Military|SC06:
+    hex: '#642F16'
+    code: SC06
+    method: item-image
+    chart: military-balls-1
+    source: catalog imageUrl
+    confidence: medium
   Luftwaffe Cam Green|Waterbased Brush|X086:
     hex: '#444D31'
     code: X086
@@ -668,6 +1849,29 @@ sunin7:
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series-1-1-1
     confidence: high
+  Magenta|Waterbased Brush|X042:
+    hex: '#BC3987'
+    code: X042
+    method: grid-image
+    chart: brush-041
+    source: https://cdn.store-assets.com/s/623130/i/94448113.jpeg
+    sourceSha256: 185ba87cff4ed48069e25a4565e34939825e117f4cb4646e5cea5a477ada5a6e
+    page: 0
+    confidence: high
+  Magic Red|SP|SP02:
+    hex: '#FE040D'
+    code: SP02
+    method: item-image
+    chart: limited-balls
+    source: catalog imageUrl
+    confidence: medium
+  Maizuru Naval Arsenal Colour|Military|SC03:
+    hex: '#6D7379'
+    code: SC03
+    method: item-image
+    chart: military-balls-1
+    source: catalog imageUrl
+    confidence: medium
   Malmstone Red|Science Fiction Color|SF07:
     hex: '#E9918F'
     code: SF07
@@ -719,6 +1923,48 @@ sunin7:
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series
     confidence: high
+  Metallic Amber Green|Super Metal Color|SEM26:
+    hex: '#8CDBA5'
+    code: SEM26
+    method: item-image
+    chart: super-metal-balls
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#6EB985'
+        - pos: 0.3
+          hex: '#83D29C'
+        - pos: 0.5
+          hex: '#8CDBA5'
+        - pos: 0.7
+          hex: '#93E2AA'
+        - pos: 0.9
+          hex: '#B0F6C8'
+  Metallic Black Primary|Military|J-78:
+    hex: '#232225'
+    code: J-78
+    method: item-image
+    chart: military-metal-balls-1
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#151517'
+        - pos: 0.3
+          hex: '#1C1B1E'
+        - pos: 0.5
+          hex: '#232225'
+        - pos: 0.7
+          hex: '#2A292F'
+        - pos: 0.9
+          hex: '#4F4E56'
   Metallic Black|Super Metal Brush|SX04:
     hex: '#2E2B25'
     code: SX04
@@ -726,6 +1972,69 @@ sunin7:
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series
     confidence: high
+  Metallic Blood Red|Super Metal Color|SEM24:
+    hex: '#D28194'
+    code: SEM24
+    method: item-image
+    chart: super-metal-balls
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#B45F70'
+        - pos: 0.3
+          hex: '#CA788A'
+        - pos: 0.5
+          hex: '#D28194'
+        - pos: 0.7
+          hex: '#DA8CA0'
+        - pos: 0.9
+          hex: '#F0A9BE'
+  Metallic Blue Green|Military|J-57:
+    hex: '#046384'
+    code: J-57
+    method: item-image
+    chart: military-metal-balls-1
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#014A6E'
+        - pos: 0.3
+          hex: '#025A7C'
+        - pos: 0.5
+          hex: '#046384'
+        - pos: 0.7
+          hex: '#08749D'
+        - pos: 0.9
+          hex: '#449EC6'
+  Metallic Blue Primary|Military|J-76:
+    hex: '#0145B5'
+    code: J-76
+    method: item-image
+    chart: military-metal-balls-1
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#0028AC'
+        - pos: 0.3
+          hex: '#013AB1'
+        - pos: 0.5
+          hex: '#0145B5'
+        - pos: 0.7
+          hex: '#0051D6'
+        - pos: 0.9
+          hex: '#1084F7'
   Metallic Blue|Super Metal Brush|SX18:
     hex: '#4D8ECA'
     code: SX18
@@ -733,6 +2042,27 @@ sunin7:
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series
     confidence: high
+  Metallic Blue|Super Metal Color|SEM18:
+    hex: '#5792D0'
+    code: SEM18
+    method: item-image
+    chart: super-metal-balls
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#3E73B6'
+        - pos: 0.3
+          hex: '#5088C6'
+        - pos: 0.5
+          hex: '#5792D0'
+        - pos: 0.7
+          hex: '#609DDA'
+        - pos: 0.9
+          hex: '#7BBCF9'
   Metallic Cool Brown|Super Metal Brush|SX17:
     hex: '#826A67'
     code: SX17
@@ -747,6 +2077,27 @@ sunin7:
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series
     confidence: high
+  Metallic Green Primary|Military|J-77:
+    hex: '#017273'
+    code: J-77
+    method: item-image
+    chart: military-metal-balls-1
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#015E65'
+        - pos: 0.3
+          hex: '#016A6D'
+        - pos: 0.5
+          hex: '#017273'
+        - pos: 0.7
+          hex: '#008184'
+        - pos: 0.9
+          hex: '#0BA4A2'
   Metallic Green|Super Metal Brush|SX21:
     hex: '#4A7F6F'
     code: SX21
@@ -754,6 +2105,27 @@ sunin7:
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series
     confidence: high
+  Metallic Green|Super Metal Color|SEM19:
+    hex: '#65BAB1'
+    code: SEM19
+    method: item-image
+    chart: super-metal-balls
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#4A9B94'
+        - pos: 0.3
+          hex: '#5AAEA5'
+        - pos: 0.5
+          hex: '#65BAB1'
+        - pos: 0.7
+          hex: '#75CBC3'
+        - pos: 0.9
+          hex: '#99ECE5'
   Metallic Magenta|Super Metal Brush|SX11:
     hex: '#D469A1'
     code: SX11
@@ -768,6 +2140,27 @@ sunin7:
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series
     confidence: high
+  Metallic Ocean Blue|Super Metal Color|SEM22:
+    hex: '#405F8C'
+    code: SEM22
+    method: item-image
+    chart: super-metal-balls
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#26416C'
+        - pos: 0.3
+          hex: '#395783'
+        - pos: 0.5
+          hex: '#405F8C'
+        - pos: 0.7
+          hex: '#476899'
+        - pos: 0.9
+          hex: '#6A90C4'
   Metallic Orange|Super Metal Brush|SX14:
     hex: '#D07649'
     code: SX14
@@ -775,6 +2168,27 @@ sunin7:
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series
     confidence: high
+  Metallic Peach Red|Super Metal Color|SEM21:
+    hex: '#F9A6E0'
+    code: SEM21
+    method: item-image
+    chart: super-metal-balls
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#DA82BE'
+        - pos: 0.3
+          hex: '#F39CD7'
+        - pos: 0.5
+          hex: '#F9A6E0'
+        - pos: 0.7
+          hex: '#FDB1EC'
+        - pos: 0.9
+          hex: '#FECBFD'
   Metallic Pink|Super Metal Brush|SX10:
     hex: '#AE6AA1'
     code: SX10
@@ -789,6 +2203,69 @@ sunin7:
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series
     confidence: high
+  Metallic Purple|Super Metal Color|SEM20:
+    hex: '#7B55BF'
+    code: SEM20
+    method: item-image
+    chart: super-metal-balls
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#623BA6'
+        - pos: 0.3
+          hex: '#754EB8'
+        - pos: 0.5
+          hex: '#7B55BF'
+        - pos: 0.7
+          hex: '#865FCC'
+        - pos: 0.9
+          hex: '#AA82F1'
+  Metallic Red Primary|Military|J-75:
+    hex: '#AA1C22'
+    code: J-75
+    method: item-image
+    chart: military-metal-balls-1
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#A10D0D'
+        - pos: 0.3
+          hex: '#A3181B'
+        - pos: 0.5
+          hex: '#AA1C22'
+        - pos: 0.7
+          hex: '#B4252B'
+        - pos: 0.9
+          hex: '#C83E4B'
+  Metallic Red|Super Metal Color|SEM17:
+    hex: '#A03847'
+    code: SEM17
+    method: item-image
+    chart: super-metal-balls
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#7E212E'
+        - pos: 0.3
+          hex: '#953340'
+        - pos: 0.5
+          hex: '#A03847'
+        - pos: 0.7
+          hex: '#A83F4E'
+        - pos: 0.9
+          hex: '#C95E72'
   Metallic Rose Purple|Super Metal Brush|SX12:
     hex: '#88448D'
     code: SX12
@@ -796,6 +2273,50 @@ sunin7:
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series
     confidence: high
+  Metallic Rose Purple|Super Metal Color|SEM27:
+    hex: '#C37CE2'
+    code: SEM27
+    method: item-image
+    chart: super-metal-balls
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#A960C6'
+        - pos: 0.3
+          hex: '#BA74D8'
+        - pos: 0.5
+          hex: '#C37CE2'
+        - pos: 0.7
+          hex: '#CC84EB'
+        - pos: 0.9
+          hex: '#E9A3FD'
+  Metallic Silver|Waterbased Spray|W101:
+    hex: '#A5B1A9'
+    code: W101
+    method: grid-image
+    chart: waterbased-metal-chart
+    source: https://cdn.store-assets.com/s/623130/i/79405651.png
+    sourceSha256: 69bd927e8def0d478dc0b82f3ccf086c38a288bd857cb9ae1b7804403d6082da
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#646C64'
+        - pos: 0.3
+          hex: '#939E94'
+        - pos: 0.5
+          hex: '#A5B1A9'
+        - pos: 0.7
+          hex: '#BFCAC4'
+        - pos: 0.9
+          hex: '#DCE4E0'
   Metallic Starry Blue|Super Metal Brush|SX20:
     hex: '#484779'
     code: SX20
@@ -803,12 +2324,82 @@ sunin7:
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series
     confidence: high
+  Metallic Starry Blue|Super Metal Color|SEM25:
+    hex: '#5763C2'
+    code: SEM25
+    method: item-image
+    chart: super-metal-balls
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#394395'
+        - pos: 0.3
+          hex: '#4E5AB6'
+        - pos: 0.5
+          hex: '#5763C2'
+        - pos: 0.7
+          hex: '#616FD0'
+        - pos: 0.9
+          hex: '#8695F3'
   Metallic Turquoise|Super Metal Brush|SX23:
     hex: '#028B7B'
     code: SX23
     method: stated
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series
+    confidence: high
+  Metallic Turquoise|Super Metal Color|SEM28:
+    hex: '#6CB2B0'
+    code: SEM28
+    method: item-image
+    chart: super-metal-balls
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#418585'
+        - pos: 0.3
+          hex: '#5EA2A1'
+        - pos: 0.5
+          hex: '#6CB2B0'
+        - pos: 0.7
+          hex: '#77BFBE'
+        - pos: 0.9
+          hex: '#9DE4E3'
+  Metallic Verdant|Super Metal Color|SEM23:
+    hex: '#BBE7C6'
+    code: SEM23
+    method: item-image
+    chart: super-metal-balls
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#9BC7A6'
+        - pos: 0.3
+          hex: '#B2DEBE'
+        - pos: 0.5
+          hex: '#BBE7C6'
+        - pos: 0.7
+          hex: '#BFECC9'
+        - pos: 0.9
+          hex: '#D0FBDF'
+  Mid Blue|Military|Z-05:
+    hex: '#697BA9'
+    code: Z-05
+    method: item-image
+    chart: military-balls-1
+    source: catalog imageUrl
     confidence: high
   Midnight Blue Glossy Sea Blue|Basic Color|061:
     hex: '#363D59'
@@ -840,6 +2431,13 @@ sunin7:
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series-1-1-1
     confidence: high
+  Moonstone Pearl|Pearl|XC-08:
+    hex: '#606A82'
+    code: XC-08
+    method: item-image
+    chart: pearl-balls-over-black
+    source: catalog imageUrl
+    confidence: high
   Natural Brown|Basic Color|014:
     hex: '#80202B'
     code: '014'
@@ -863,6 +2461,13 @@ sunin7:
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series-1-2
     confidence: high
+  Navy Blue|Military|J-14:
+    hex: '#222C33'
+    code: J-14
+    method: item-image
+    chart: military-balls-1
+    source: catalog imageUrl
+    confidence: medium
   Neutral Grey III|Basic Color|073:
     hex: '#BEBBB2'
     code: '073'
@@ -952,6 +2557,50 @@ sunin7:
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series-1-1-1
     confidence: high
+  Noble Gold|Metal Color|124:
+    hex: '#BCA540'
+    code: '124'
+    method: item-image
+    chart: metal-balls
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#978515'
+        - pos: 0.3
+          hex: '#B09A32'
+        - pos: 0.5
+          hex: '#BCA540'
+        - pos: 0.7
+          hex: '#D0B953'
+        - pos: 0.9
+          hex: '#F1DB85'
+  Noble Gold|Waterbased Spray|W107:
+    hex: '#93843B'
+    code: W107
+    method: grid-image
+    chart: waterbased-metal-chart
+    source: https://cdn.store-assets.com/s/623130/i/79405651.png
+    sourceSha256: 69bd927e8def0d478dc0b82f3ccf086c38a288bd857cb9ae1b7804403d6082da
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#766A1C'
+        - pos: 0.3
+          hex: '#86792E'
+        - pos: 0.5
+          hex: '#93843B'
+        - pos: 0.7
+          hex: '#A89757'
+        - pos: 0.9
+          hex: '#D8C4A0'
   Notes Flesh Orange|Basic Color|054:
     hex: '#F8DFB3'
     code: '054'
@@ -1021,6 +2670,15 @@ sunin7:
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series-1-1
     confidence: high
+  Orange Red|Waterbased Brush|X027:
+    hex: '#DC5911'
+    code: X027
+    method: grid-image
+    chart: brush-025
+    source: https://cdn.store-assets.com/s/623130/i/94448114.jpeg
+    sourceSha256: 67b9d86e1158c0934e4334174f1a9579c2bf5d6474afa145d98113a2dbe1cf5c
+    page: 0
+    confidence: high
   Orange Yellow|Basic Color|025:
     hex: '#EC870F'
     code: '025'
@@ -1030,12 +2688,28 @@ sunin7:
     sourceSha256: 656c229872d5c815ef9249cd03a4e968d37524fbea24a5725437b7631b3288e2
     page: 0
     confidence: high
+  Orange Yellow|Military|J-58:
+    hex: '#DC8B01'
+    code: J-58
+    method: item-image
+    chart: military-balls-10
+    source: catalog imageUrl
+    confidence: high
   Orange Yellow|Waterbased Spray|W025:
     hex: '#EB890F'
     code: W025
     method: stated
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series-1-1-1-1
+    confidence: high
+  Orange|Pure Color|PC08:
+    hex: '#FF8E01'
+    code: PC08
+    method: grid-image
+    chart: pure-color
+    source: https://cdn.store-assets.com/s/623130/i/94449620.jpeg
+    sourceSha256: ebe4ccea225c594ba021959cc05c7fb2ed8855f243a8bd8d473b2f7e601ab09e
+    page: 0
     confidence: high
   Oxide Red|Basic Color|222:
     hex: '#8B2030'
@@ -1074,6 +2748,13 @@ sunin7:
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series-1-1-1
     confidence: high
+  Pine Needle Green|Military|T002:
+    hex: '#307D2A'
+    code: T002
+    method: item-image
+    chart: military-balls-4
+    source: catalog imageUrl
+    confidence: medium
   Pink|Basic Color|016:
     hex: '#EB5997'
     code: '016'
@@ -1081,6 +2762,15 @@ sunin7:
     chart: basic-color-2017
     source: https://web.archive.org/web/20181003185334id_/http://sunin7.com/d/file/content/2017/11/59fd2032791ee.jpg
     sourceSha256: 656c229872d5c815ef9249cd03a4e968d37524fbea24a5725437b7631b3288e2
+    page: 0
+    confidence: high
+  Pink|Waterbased Brush|X040:
+    hex: '#DA80BE'
+    code: X040
+    method: grid-image
+    chart: brush-033
+    source: https://cdn.store-assets.com/s/623130/i/94448115.jpeg
+    sourceSha256: a06e7c395882ef03d5671ed05e6708acc62ea01564522818a1d78194ddca2522
     page: 0
     confidence: high
   Pink|Waterbased Spray|W015:
@@ -1190,6 +2880,27 @@ sunin7:
     sourceSha256: 4bdfe7591e7b0ccddc27a027245f70c5939e1896b5791607d7e49f7254615ca1
     page: 0
     confidence: high
+  Pure Gold|Metal Color|K3:
+    hex: '#B68859'
+    code: K3
+    method: item-image
+    chart: metal-balls
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#7C4D24'
+        - pos: 0.3
+          hex: '#9F7042'
+        - pos: 0.5
+          hex: '#B68859'
+        - pos: 0.7
+          hex: '#CD9F71'
+        - pos: 0.9
+          hex: '#F8CB96'
   Pure White|Basic Color|001:
     hex: '#FFFFFF'
     code: '001'
@@ -1208,6 +2919,119 @@ sunin7:
     sourceSha256: 4bdfe7591e7b0ccddc27a027245f70c5939e1896b5791607d7e49f7254615ca1
     page: 0
     confidence: high
+  Purple Copper|Waterbased Spray|W114:
+    hex: '#A67040'
+    code: W114
+    method: grid-image
+    chart: waterbased-metal-chart
+    source: https://cdn.store-assets.com/s/623130/i/79405651.png
+    sourceSha256: 69bd927e8def0d478dc0b82f3ccf086c38a288bd857cb9ae1b7804403d6082da
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#663515'
+        - pos: 0.3
+          hex: '#89552A'
+        - pos: 0.5
+          hex: '#A67040'
+        - pos: 0.7
+          hex: '#C39260'
+        - pos: 0.9
+          hex: '#F0CAA1'
+  Purple|Waterbased Brush|X044:
+    hex: '#BA5E9D'
+    code: X044
+    method: grid-image
+    chart: brush-041
+    source: https://cdn.store-assets.com/s/623130/i/94448113.jpeg
+    sourceSha256: 185ba87cff4ed48069e25a4565e34939825e117f4cb4646e5cea5a477ada5a6e
+    page: 0
+    confidence: high
+  RAL 9021|Military|T006:
+    hex: '#22272B'
+    code: T006
+    method: item-image
+    chart: military-balls-11
+    source: catalog imageUrl
+    confidence: medium
+  Red Brown|Military|J-41:
+    hex: '#4C3830'
+    code: J-41
+    method: item-image
+    chart: military-balls-1
+    source: catalog imageUrl
+    confidence: high
+  Red Copper|Waterbased Spray|W112:
+    hex: '#965334'
+    code: W112
+    method: grid-image
+    chart: waterbased-metal-chart
+    source: https://cdn.store-assets.com/s/623130/i/79405651.png
+    sourceSha256: 69bd927e8def0d478dc0b82f3ccf086c38a288bd857cb9ae1b7804403d6082da
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#6C2C13'
+        - pos: 0.3
+          hex: '#854221'
+        - pos: 0.5
+          hex: '#965334'
+        - pos: 0.7
+          hex: '#A96A50'
+        - pos: 0.9
+          hex: '#CA9F8E'
+  Red Gold|Super Metal Color|SEM14:
+    hex: '#FED490'
+    code: SEM14
+    method: item-image
+    chart: super-metal-balls
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#E4AD6F'
+        - pos: 0.3
+          hex: '#FDCA89'
+        - pos: 0.5
+          hex: '#FED490'
+        - pos: 0.7
+          hex: '#FFD994'
+        - pos: 0.9
+          hex: '#FEEEAD'
+  Red Gold|Waterbased Spray|W110:
+    hex: '#88592A'
+    code: W110
+    method: grid-image
+    chart: waterbased-metal-chart
+    source: https://cdn.store-assets.com/s/623130/i/79405651.png
+    sourceSha256: 69bd927e8def0d478dc0b82f3ccf086c38a288bd857cb9ae1b7804403d6082da
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#51240C'
+        - pos: 0.3
+          hex: '#6F401B'
+        - pos: 0.5
+          hex: '#88592A'
+        - pos: 0.7
+          hex: '#B2874D'
+        - pos: 0.9
+          hex: '#FAE0B0'
   Red|Basic Color|003:
     hex: '#DF0623'
     code: '003'
@@ -1215,6 +3039,24 @@ sunin7:
     chart: basic-color-2017
     source: https://web.archive.org/web/20181003185334id_/http://sunin7.com/d/file/content/2017/11/59fd2032791ee.jpg
     sourceSha256: 656c229872d5c815ef9249cd03a4e968d37524fbea24a5725437b7631b3288e2
+    page: 0
+    confidence: high
+  Red|Waterbased Brush|X029:
+    hex: '#DE3731'
+    code: X029
+    method: grid-image
+    chart: brush-025
+    source: https://cdn.store-assets.com/s/623130/i/94448114.jpeg
+    sourceSha256: 67b9d86e1158c0934e4334174f1a9579c2bf5d6474afa145d98113a2dbe1cf5c
+    page: 0
+    confidence: high
+  Red|Waterbased Brush|X033:
+    hex: '#974247'
+    code: X033
+    method: grid-image
+    chart: brush-033
+    source: https://cdn.store-assets.com/s/623130/i/94448115.jpeg
+    sourceSha256: a06e7c395882ef03d5671ed05e6708acc62ea01564522818a1d78194ddca2522
     page: 0
     confidence: high
   Red|Waterbased Spray|W003:
@@ -1233,12 +3075,121 @@ sunin7:
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series-1-1
     confidence: high
+  Rich Gold|Waterbased Spray|W106:
+    hex: '#9C7B4D'
+    code: W106
+    method: grid-image
+    chart: waterbased-metal-chart
+    source: https://cdn.store-assets.com/s/623130/i/79405651.png
+    sourceSha256: 69bd927e8def0d478dc0b82f3ccf086c38a288bd857cb9ae1b7804403d6082da
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#785634'
+        - pos: 0.3
+          hex: '#8B6942'
+        - pos: 0.5
+          hex: '#9C7B4D'
+        - pos: 0.7
+          hex: '#BDA06B'
+        - pos: 0.9
+          hex: '#D9CCA6'
   Rose Gold|Super Metal Brush|SX09:
     hex: '#C27858'
     code: SX09
     method: stated
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series
+    confidence: high
+  Royal Purple|Waterbased Brush|X045:
+    hex: '#6B3D6C'
+    code: X045
+    method: grid-image
+    chart: brush-041
+    source: https://cdn.store-assets.com/s/623130/i/94448113.jpeg
+    sourceSha256: 185ba87cff4ed48069e25a4565e34939825e117f4cb4646e5cea5a477ada5a6e
+    page: 0
+    confidence: high
+  Russian Dark Blue Grey|Military|T012:
+    hex: '#35383B'
+    code: T012
+    method: item-image
+    chart: military-balls-2
+    source: catalog imageUrl
+    confidence: high
+  Russian Green 1|Military|J-135:
+    hex: '#425F25'
+    code: J-135
+    method: item-image
+    chart: military-balls-1
+    source: catalog imageUrl
+    confidence: high
+  Russian Green 2|Military|J-136:
+    hex: '#51583A'
+    code: J-136
+    method: item-image
+    chart: military-balls-1
+    source: catalog imageUrl
+    confidence: high
+  Russian Light Sand|Military|T011:
+    hex: '#AC997F'
+    code: T011
+    method: item-image
+    chart: military-balls-12
+    source: catalog imageUrl
+    confidence: high
+  Russian Modern Black Green|Military|T017:
+    hex: '#353634'
+    code: T017
+    method: item-image
+    chart: military-balls-3
+    source: catalog imageUrl
+    confidence: high
+  Russian Modern Dark Green|Military|T013:
+    hex: '#434236'
+    code: T013
+    method: item-image
+    chart: military-balls-2
+    source: catalog imageUrl
+    confidence: high
+  Russian Modern Light Grey Blue|Military|T018:
+    hex: '#A2A9B4'
+    code: T018
+    method: item-image
+    chart: military-balls-2
+    source: catalog imageUrl
+    confidence: high
+  Russian Modern Olive Green|Military|T014:
+    hex: '#313523'
+    code: T014
+    method: item-image
+    chart: military-balls-2
+    source: catalog imageUrl
+    confidence: high
+  Russian Modern Sand Yellow|Military|T015:
+    hex: '#A59068'
+    code: T015
+    method: item-image
+    chart: military-balls-3
+    source: catalog imageUrl
+    confidence: high
+  Russian Modern Sand|Military|T016:
+    hex: '#C2AC90'
+    code: T016
+    method: item-image
+    chart: military-balls-2
+    source: catalog imageUrl
+    confidence: high
+  Russian Olive Drab|Military|T010:
+    hex: '#6B5A3F'
+    code: T010
+    method: item-image
+    chart: military-balls-2
+    source: catalog imageUrl
     confidence: high
   Russian Uniform WWII|Waterbased Brush|X094:
     hex: '#474C2B'
@@ -1247,12 +3198,44 @@ sunin7:
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series-1-1
     confidence: high
+  Rusty Iron|Waterbased Spray|W118:
+    hex: '#8E4038'
+    code: W118
+    method: grid-image
+    chart: waterbased-metal-chart
+    source: https://cdn.store-assets.com/s/623130/i/79405651.png
+    sourceSha256: 69bd927e8def0d478dc0b82f3ccf086c38a288bd857cb9ae1b7804403d6082da
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#681E13'
+        - pos: 0.3
+          hex: '#803228'
+        - pos: 0.5
+          hex: '#8E4038'
+        - pos: 0.7
+          hex: '#A15958'
+        - pos: 0.9
+          hex: '#C798A1'
   Sakura Pink|Science Fiction Color|SF25:
     hex: '#F9B1B9'
     code: SF25
     method: stated
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series-1-1-1
+    confidence: high
+  Salmon Rose|Waterbased Brush|X037:
+    hex: '#F0BAA2'
+    code: X037
+    method: grid-image
+    chart: brush-033
+    source: https://cdn.store-assets.com/s/623130/i/94448115.jpeg
+    sourceSha256: a06e7c395882ef03d5671ed05e6708acc62ea01564522818a1d78194ddca2522
+    page: 0
     confidence: high
   Sand Yellow|Waterbased Brush|X009:
     hex: '#F6DA6F'
@@ -1261,6 +3244,13 @@ sunin7:
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series-1
     confidence: high
+  Sandy Brown|Military|J-19:
+    hex: '#D9B465'
+    code: J-19
+    method: item-image
+    chart: military-balls-1
+    source: catalog imageUrl
+    confidence: high
   Sandy White|Science Fiction Color|SF11:
     hex: '#F4EBE7'
     code: SF11
@@ -1268,6 +3258,43 @@ sunin7:
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series-1-1-1
     confidence: high
+  Sapphire Blue|Pearl|XC-05:
+    hex: '#14459C'
+    code: XC-05
+    method: item-image
+    chart: pearl-balls-over-black
+    source: catalog imageUrl
+    confidence: medium
+  Sasebo Naval Arsenal Color|Military|SC02:
+    hex: '#4A4B4F'
+    code: SC02
+    method: item-image
+    chart: military-balls-6
+    source: catalog imageUrl
+    confidence: medium
+  Satin Silver|Waterbased Spray|W122:
+    hex: '#999BA2'
+    code: W122
+    method: grid-image
+    chart: waterbased-metal-chart
+    source: https://cdn.store-assets.com/s/623130/i/79405651.png
+    sourceSha256: 69bd927e8def0d478dc0b82f3ccf086c38a288bd857cb9ae1b7804403d6082da
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#5D5C5E'
+        - pos: 0.3
+          hex: '#807F82'
+        - pos: 0.5
+          hex: '#999BA2'
+        - pos: 0.7
+          hex: '#BEBFC5'
+        - pos: 0.9
+          hex: '#F5F6FA'
   Scarlet Red|Science Fiction Color|SF21:
     hex: '#F5563C'
     code: SF21
@@ -1282,6 +3309,15 @@ sunin7:
     chart: basic-color-2017
     source: https://web.archive.org/web/20181003185334id_/http://sunin7.com/d/file/content/2017/11/59fd2032791ee.jpg
     sourceSha256: 656c229872d5c815ef9249cd03a4e968d37524fbea24a5725437b7631b3288e2
+    page: 0
+    confidence: high
+  Scarlet|Waterbased Brush|X026:
+    hex: '#E25D4E'
+    code: X026
+    method: grid-image
+    chart: brush-025
+    source: https://cdn.store-assets.com/s/623130/i/94448114.jpeg
+    sourceSha256: 67b9d86e1158c0934e4334174f1a9579c2bf5d6474afa145d98113a2dbe1cf5c
     page: 0
     confidence: high
   Scarlet|Waterbased Spray|W023:
@@ -1382,6 +3418,27 @@ sunin7:
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series
     confidence: high
+  Shine Gold|Super Metal Color|SEM02:
+    hex: '#F0D568'
+    code: SEM02
+    method: item-image
+    chart: super-metal-balls
+    source: catalog imageUrl
+    confidence: high
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#D6BC50'
+        - pos: 0.3
+          hex: '#E8CF63'
+        - pos: 0.5
+          hex: '#F0D568'
+        - pos: 0.7
+          hex: '#F6DA6C'
+        - pos: 0.9
+          hex: '#F8DF73'
   Shine Silver|Super Metal Brush|SX01:
     hex: '#D9D9D9'
     code: SX01
@@ -1389,6 +3446,48 @@ sunin7:
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series
     confidence: high
+  Shine Silver|Super Metal Color|SEM01:
+    hex: '#EEEFED'
+    code: SEM01
+    method: item-image
+    chart: super-metal-balls
+    source: catalog imageUrl
+    confidence: high
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#D4D5D3'
+        - pos: 0.3
+          hex: '#E6E7E6'
+        - pos: 0.5
+          hex: '#EEEFED'
+        - pos: 0.7
+          hex: '#F3F3F2'
+        - pos: 0.9
+          hex: '#F7F7F7'
+  Silver|Metal Color|009:
+    hex: '#BEBEC4'
+    code: '009'
+    method: item-image
+    chart: metal-balls
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#89888E'
+        - pos: 0.3
+          hex: '#ADADB3'
+        - pos: 0.5
+          hex: '#BEBEC4'
+        - pos: 0.7
+          hex: '#D3D3DC'
+        - pos: 0.9
+          hex: '#F1F2F9'
   Silver|Waterbased Brush|X171:
     hex: '#EDEDED'
     code: X171
@@ -1396,6 +3495,266 @@ sunin7:
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series-1-2
     confidence: high
+  Sky Blue|Military|J-34:
+    hex: '#017FC0'
+    code: J-34
+    method: item-image
+    chart: military-balls-1
+    source: catalog imageUrl
+    confidence: high
+  Soviet Olive Green (Gloss)|Military|T009G:
+    hex: '#5B5A39'
+    code: T009G
+    method: item-image
+    chart: military-balls-3
+    source: catalog imageUrl
+    confidence: high
+  Soviet Olive Green (Shade)|Military|T009S:
+    hex: '#525345'
+    code: T009S
+    method: item-image
+    chart: military-balls-2
+    source: catalog imageUrl
+    confidence: medium
+  Space Aluminum|Waterbased Spray|W124:
+    hex: '#9D9CA1'
+    code: W124
+    method: grid-image
+    chart: waterbased-metal-chart
+    source: https://cdn.store-assets.com/s/623130/i/79405651.png
+    sourceSha256: 69bd927e8def0d478dc0b82f3ccf086c38a288bd857cb9ae1b7804403d6082da
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#525252'
+        - pos: 0.3
+          hex: '#7C7A7D'
+        - pos: 0.5
+          hex: '#9D9CA1'
+        - pos: 0.7
+          hex: '#BCBEC3'
+        - pos: 0.9
+          hex: '#F6F6FA'
+  Stainless Silver|Metal Color|1000:
+    hex: '#BEBEC4'
+    code: '1000'
+    method: item-image
+    chart: metal-balls
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#85848A'
+        - pos: 0.3
+          hex: '#ACACB2'
+        - pos: 0.5
+          hex: '#BEBEC4'
+        - pos: 0.7
+          hex: '#D3D4DB'
+        - pos: 0.9
+          hex: '#F1F1F8'
+  Stainless Silver|Waterbased Spray|W127:
+    hex: '#6B6B72'
+    code: W127
+    method: grid-image
+    chart: waterbased-metal-chart
+    source: https://cdn.store-assets.com/s/623130/i/79405651.png
+    sourceSha256: 69bd927e8def0d478dc0b82f3ccf086c38a288bd857cb9ae1b7804403d6082da
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#444245'
+        - pos: 0.3
+          hex: '#606064'
+        - pos: 0.5
+          hex: '#6B6B72'
+        - pos: 0.7
+          hex: '#9C9EA8'
+        - pos: 0.9
+          hex: '#F5F4F9'
+  Star Bright Iron|Metal Color|125:
+    hex: '#4A484B'
+    code: '125'
+    method: item-image
+    chart: metal-balls
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#2D2B2E'
+        - pos: 0.3
+          hex: '#3F3E41'
+        - pos: 0.5
+          hex: '#4A484B'
+        - pos: 0.7
+          hex: '#5D5C61'
+        - pos: 0.9
+          hex: '#898890'
+  Star Light Aluminum|Metal Color|123:
+    hex: '#ACACB0'
+    code: '123'
+    method: item-image
+    chart: metal-balls
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#807E83'
+        - pos: 0.3
+          hex: '#A1A0A5'
+        - pos: 0.5
+          hex: '#ACACB0'
+        - pos: 0.7
+          hex: '#C1C1C7'
+        - pos: 0.9
+          hex: '#E6E7EF'
+  Star Light Gold|Metal Color|122:
+    hex: '#C29E4E'
+    code: '122'
+    method: item-image
+    chart: metal-balls
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#927421'
+        - pos: 0.3
+          hex: '#B2903E'
+        - pos: 0.5
+          hex: '#C29E4E'
+        - pos: 0.7
+          hex: '#D7B261'
+        - pos: 0.9
+          hex: '#F9D78E'
+  Star Light Silver|Metal Color|121:
+    hex: '#C0C0C6'
+    code: '121'
+    method: item-image
+    chart: metal-balls
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#7D7C82'
+        - pos: 0.3
+          hex: '#A8A8AF'
+        - pos: 0.5
+          hex: '#C0C0C6'
+        - pos: 0.7
+          hex: '#D3D4DC'
+        - pos: 0.9
+          hex: '#F4F5F9'
+  Starlight Gold|Waterbased Spray|W105:
+    hex: '#937D10'
+    code: W105
+    method: grid-image
+    chart: waterbased-metal-chart
+    source: https://cdn.store-assets.com/s/623130/i/79405651.png
+    sourceSha256: 69bd927e8def0d478dc0b82f3ccf086c38a288bd857cb9ae1b7804403d6082da
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#6D5A0A'
+        - pos: 0.3
+          hex: '#897310'
+        - pos: 0.5
+          hex: '#937D10'
+        - pos: 0.7
+          hex: '#B09814'
+        - pos: 0.9
+          hex: '#DFD257'
+  Starlight Silver|Waterbased Spray|W104:
+    hex: '#8F9C94'
+    code: W104
+    method: grid-image
+    chart: waterbased-metal-chart
+    source: https://cdn.store-assets.com/s/623130/i/79405651.png
+    sourceSha256: 69bd927e8def0d478dc0b82f3ccf086c38a288bd857cb9ae1b7804403d6082da
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#5D6561'
+        - pos: 0.3
+          hex: '#747E7A'
+        - pos: 0.5
+          hex: '#8F9C94'
+        - pos: 0.7
+          hex: '#BFC9C5'
+        - pos: 0.9
+          hex: '#E7EBEA'
+  Steel|Military|J-28:
+    hex: '#25262D'
+    code: J-28
+    method: item-image
+    chart: military-metal-balls-2
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#17171E'
+        - pos: 0.3
+          hex: '#1B1B22'
+        - pos: 0.5
+          hex: '#25262D'
+        - pos: 0.7
+          hex: '#37373F'
+        - pos: 0.9
+          hex: '#4A4A51'
+  Steel|Super Metal Color|SEM06:
+    hex: '#E2E1E7'
+    code: SEM06
+    method: item-image
+    chart: super-metal-balls
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#BEBEC3'
+        - pos: 0.3
+          hex: '#DBDBE1'
+        - pos: 0.5
+          hex: '#E2E1E7'
+        - pos: 0.7
+          hex: '#E4E3E9'
+        - pos: 0.9
+          hex: '#EDEEF2'
   Stone Green|Science Fiction Color|SF10:
     hex: '#6CAEBA'
     code: SF10
@@ -1431,12 +3790,121 @@ sunin7:
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series-1
     confidence: high
+  Sunset Red|Waterbased Brush|X041:
+    hex: '#CB4D72'
+    code: X041
+    method: grid-image
+    chart: brush-041
+    source: https://cdn.store-assets.com/s/623130/i/94448113.jpeg
+    sourceSha256: 185ba87cff4ed48069e25a4565e34939825e117f4cb4646e5cea5a477ada5a6e
+    page: 0
+    confidence: high
+  Super Stainless Steel|Super Metal Color|SEM10:
+    hex: '#EBEAEF'
+    code: SEM10
+    method: item-image
+    chart: super-metal-balls
+    source: catalog imageUrl
+    confidence: high
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#D0D0D6'
+        - pos: 0.3
+          hex: '#E7E6EB'
+        - pos: 0.5
+          hex: '#EBEAEF'
+        - pos: 0.7
+          hex: '#ECECF1'
+        - pos: 0.9
+          hex: '#F2F1F4'
+  Tan|Military|J-44:
+    hex: '#9D8C4F'
+    code: J-44
+    method: item-image
+    chart: military-balls-7
+    source: catalog imageUrl
+    confidence: high
+  Tire Black|Military|J-137:
+    hex: '#413F33'
+    code: J-137
+    method: item-image
+    chart: military-balls-1
+    source: catalog imageUrl
+    confidence: high
+  Titanium Gold|Super Metal Color|SEM15:
+    hex: '#E0DCAC'
+    code: SEM15
+    method: item-image
+    chart: super-metal-balls
+    source: catalog imageUrl
+    confidence: high
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#C9C791'
+        - pos: 0.3
+          hex: '#DAD7A7'
+        - pos: 0.5
+          hex: '#E0DCAC'
+        - pos: 0.7
+          hex: '#E2DFB0'
+        - pos: 0.9
+          hex: '#EBE9C2'
+  Titanium Silver|Waterbased Spray|W123:
+    hex: '#838182'
+    code: W123
+    method: grid-image
+    chart: waterbased-metal-chart
+    source: https://cdn.store-assets.com/s/623130/i/79405651.png
+    sourceSha256: 69bd927e8def0d478dc0b82f3ccf086c38a288bd857cb9ae1b7804403d6082da
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#4B4848'
+        - pos: 0.3
+          hex: '#6F6B6B'
+        - pos: 0.5
+          hex: '#838182'
+        - pos: 0.7
+          hex: '#B3B4B8'
+        - pos: 0.9
+          hex: '#FCFBFE'
+  Topaz Gold|Pearl|XC-02:
+    hex: '#766746'
+    code: XC-02
+    method: item-image
+    chart: pearl-balls-over-black
+    source: catalog imageUrl
+    confidence: medium
+  Tourmaline Green|Pearl|XC-06:
+    hex: '#1F6357'
+    code: XC-06
+    method: item-image
+    chart: pearl-balls-over-black
+    source: catalog imageUrl
+    confidence: medium
   Trick Green|Science Fiction Color|SF05:
     hex: '#11968E'
     code: SF05
     method: stated
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series-1-1-1
+    confidence: high
+  Turquoise Green|Pearl|XC-07:
+    hex: '#208697'
+    code: XC-07
+    method: item-image
+    chart: pearl-balls-over-black
+    source: catalog imageUrl
     confidence: high
   U.S. Dark Green|Waterbased Brush|X095:
     hex: '#5D5C43'
@@ -1451,6 +3919,27 @@ sunin7:
     method: stated
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series-1-1
+    confidence: high
+  US Modern Desert Tan (Gloss)|Military|T007G:
+    hex: '#A8917B'
+    code: T007G
+    method: item-image
+    chart: military-balls-3
+    source: catalog imageUrl
+    confidence: high
+  US Modern Desert Tan (Shade)|Military|T007S:
+    hex: '#8E6D4F'
+    code: T007S
+    method: item-image
+    chart: military-balls-3
+    source: catalog imageUrl
+    confidence: high
+  US Modern Desert Tan|Military|T007:
+    hex: '#C19E77'
+    code: T007
+    method: item-image
+    chart: military-balls-3
+    source: catalog imageUrl
     confidence: high
   Ultimate Black|Basic Color|032:
     hex: '#000000'
@@ -1491,6 +3980,15 @@ sunin7:
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series-1-1
     confidence: high
+  Vermillion|Waterbased Brush|X028:
+    hex: '#D03E3E'
+    code: X028
+    method: grid-image
+    chart: brush-025
+    source: https://cdn.store-assets.com/s/623130/i/94448114.jpeg
+    sourceSha256: 67b9d86e1158c0934e4334174f1a9579c2bf5d6474afa145d98113a2dbe1cf5c
+    page: 0
+    confidence: high
   Violet Red|Waterbased Brush|X043:
     hex: '#873359'
     code: X043
@@ -1505,6 +4003,15 @@ sunin7:
     chart: basic-color-2017
     source: https://web.archive.org/web/20181003185334id_/http://sunin7.com/d/file/content/2017/11/59fd2032791ee.jpg
     sourceSha256: 656c229872d5c815ef9249cd03a4e968d37524fbea24a5725437b7631b3288e2
+    page: 0
+    confidence: high
+  Violet|Pure Color|PC07:
+    hex: '#39197E'
+    code: PC07
+    method: grid-image
+    chart: pure-color
+    source: https://cdn.store-assets.com/s/623130/i/94449620.jpeg
+    sourceSha256: ebe4ccea225c594ba021959cc05c7fb2ed8855f243a8bd8d473b2f7e601ab09e
     page: 0
     confidence: high
   Violet|Waterbased Brush|X047:
@@ -1523,6 +4030,108 @@ sunin7:
     sourceSha256: 4bdfe7591e7b0ccddc27a027245f70c5939e1896b5791607d7e49f7254615ca1
     page: 0
     confidence: high
+  Warship Dark Grey (US Navy)|Military|J-31:
+    hex: '#536157'
+    code: J-31
+    method: item-image
+    chart: military-balls-1
+    source: catalog imageUrl
+    confidence: medium
+  Warship Dark Grey (Yokosuka Naval Arsenal)|Military|J-32:
+    hex: '#434D45'
+    code: J-32
+    method: item-image
+    chart: military-balls-5
+    source: catalog imageUrl
+    confidence: medium
+  White Aluminum|Super Metal Color|SEM03:
+    hex: '#E1E2EB'
+    code: SEM03
+    method: item-image
+    chart: super-metal-balls
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#A2A4AD'
+        - pos: 0.3
+          hex: '#D1D2DC'
+        - pos: 0.5
+          hex: '#E1E2EB'
+        - pos: 0.7
+          hex: '#E8E9F2'
+        - pos: 0.9
+          hex: '#F0F4FD'
+  White Aluminum|Waterbased Spray|W125:
+    hex: '#868993'
+    code: W125
+    method: grid-image
+    chart: waterbased-metal-chart
+    source: https://cdn.store-assets.com/s/623130/i/79405651.png
+    sourceSha256: 69bd927e8def0d478dc0b82f3ccf086c38a288bd857cb9ae1b7804403d6082da
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#545259'
+        - pos: 0.3
+          hex: '#76767E'
+        - pos: 0.5
+          hex: '#868993'
+        - pos: 0.7
+          hex: '#AAAEBB'
+        - pos: 0.9
+          hex: '#F2F6FC'
+  White Pearl|Pearl|P001:
+    hex: '#D5D6D0'
+    code: P001
+    method: item-image
+    chart: pearl-balls
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#B5B6AE'
+        - pos: 0.3
+          hex: '#C8C9C3'
+        - pos: 0.5
+          hex: '#D5D6D0'
+        - pos: 0.7
+          hex: '#E8E9E4'
+        - pos: 0.9
+          hex: '#FEFEFC'
+  White Steel|Waterbased Spray|W119:
+    hex: '#6B6B72'
+    code: W119
+    method: grid-image
+    chart: waterbased-metal-chart
+    source: https://cdn.store-assets.com/s/623130/i/79405651.png
+    sourceSha256: 69bd927e8def0d478dc0b82f3ccf086c38a288bd857cb9ae1b7804403d6082da
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#444244'
+        - pos: 0.3
+          hex: '#605E62'
+        - pos: 0.5
+          hex: '#6B6B72'
+        - pos: 0.7
+          hex: '#989DA7'
+        - pos: 0.9
+          hex: '#F8F8FE'
   White|Pure Color|PC01:
     hex: '#FFFFFF'
     code: PC01
@@ -1543,6 +4152,34 @@ sunin7:
     method: stated
     chart: colour-list
     source: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series-1-1-1
+    confidence: high
+  YE2344 PLA Yellow Earth|Military|T027:
+    hex: '#976245'
+    code: T027
+    method: item-image
+    chart: military-balls-2
+    source: catalog imageUrl
+    confidence: high
+  YE3249 PLA Yellow Earth|Military|T028:
+    hex: '#B98554'
+    code: T028
+    method: item-image
+    chart: military-balls-2
+    source: catalog imageUrl
+    confidence: medium
+  YG1247 PLA Yellow Green|Military|T025:
+    hex: '#5E5B3A'
+    code: T025
+    method: item-image
+    chart: military-balls-2
+    source: catalog imageUrl
+    confidence: high
+  YG1560 PLA Yellow Green 2|Military|T029:
+    hex: '#7D754D'
+    code: T029
+    method: item-image
+    chart: military-balls-2
+    source: catalog imageUrl
     confidence: high
   Yellow Green|Waterbased Brush|X078:
     hex: '#C7CF4D'
@@ -1565,6 +4202,15 @@ sunin7:
     chart: basic-color-2017
     source: https://web.archive.org/web/20181003185334id_/http://sunin7.com/d/file/content/2017/11/59fd2032791ee.jpg
     sourceSha256: 656c229872d5c815ef9249cd03a4e968d37524fbea24a5725437b7631b3288e2
+    page: 0
+    confidence: high
+  Yellow|Pure Color|PC05:
+    hex: '#FFF402'
+    code: PC05
+    method: grid-image
+    chart: pure-color
+    source: https://cdn.store-assets.com/s/623130/i/94449620.jpeg
+    sourceSha256: ebe4ccea225c594ba021959cc05c7fb2ed8855f243a8bd8d473b2f7e601ab09e
     page: 0
     confidence: high
   Yellow|Waterbased Spray|W005:

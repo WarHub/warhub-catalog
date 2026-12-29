@@ -104,7 +104,7 @@ public sealed record GridImage : Chart
     public IReadOnlyList<int> SkipCells { get; init; } = [];
     public string? Set { get; init; }
     public required Region Sample { get; init; }
-    /// <summary>Each cell runs through so many tones.</summary>
+    /// <summary>Each cell runs through so many tones, from left to right; of a paint whose hue shifts, the way that it changes most.</summary>
     public int? GradientStops { get; init; }
 }
 
@@ -135,6 +135,8 @@ public sealed record ItemImage : Chart
     public string? Set { get; init; }
     /// <summary>What the names of the sets begin with, for a chart of several.</summary>
     public string? SetPrefix { get; init; }
+    /// <summary>The paints, by name where they have no code, whose pictures have the region: for a range photographed in more ways than one. Left out: all.</summary>
+    public IReadOnlyList<string> OnlyCodes { get; init; } = [];
     /// <summary>Paints, by name where they have no code, whose picture shows another colour than theirs. It is on the sheet, but they do not get it.</summary>
     public IReadOnlyList<string> SkipCodes { get; init; } = [];
     /// <summary>Refuses a region that is as white as a studio's backdrop, because it missed the paint. Off where a paint may be that white.</summary>

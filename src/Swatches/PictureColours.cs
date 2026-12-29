@@ -18,6 +18,7 @@ internal static partial class PictureColours
             .Where(paint => (chart.Set is null || paint.Details.Set == chart.Set) && paint.Details.Set.StartsWith(chart.SetPrefix ?? "", StringComparison.Ordinal))
             .Where(paint => chart.GradientStops is null || Shift.IsOn(paint))
             .DistinctBy(LabelOf, StringComparer.Ordinal)
+            .Where(paint => chart.OnlyCodes.Count == 0 || chart.OnlyCodes.Contains(LabelOf(paint), StringComparer.Ordinal))
             .Where(paint => paint.Colourless != true && AddressOf(paint, chart) is not null) // the picture of a clear coat shows what is behind it
             .ToLookup(paint => paint.Details.WantsColour || (chart.ShowsSheen && brand.WantsSheen(paint)) || (chart.GradientStops is not null && paint.Details.Gradient is null) || chart.SkipCodes.Contains(LabelOf(paint), StringComparer.Ordinal));
         var readings = new List<Reading>();

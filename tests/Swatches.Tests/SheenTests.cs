@@ -138,15 +138,19 @@ public sealed class SheenTests : IDisposable
         Assert.Empty(shop.Swatches("acme"));
     }
 
-    [Fact]
-    public async Task The_tones_that_a_chart_draws_of_a_shifting_paint_are_its_hues()
+    [Theory]
+    [InlineData(1, 0, "")]
+    [InlineData(0, 1, "")] // a painted ball has the hue of the light on top
+    [InlineData(0, 1, "#C81E28")] // it has its colour and keeps it
+    public async Task The_tones_that_a_chart_draws_of_a_shifting_paint_are_its_hues(int across, int down, string hex)
     {
-        shop.WriteBrand("acme", $"name: One, productCode: A1, {Details("Base", "", ", effects: [colour-shift]")}");
-        shop.Files[Picture] = Draw(200, 100, (x, _) => x < 100 ? Red : Green).ToPng();
-        shop.Write("paints/swatch-sources.yaml", $"acme: {{charts: [{{id: cells, type: grid-image, url: '{Picture}', grid: {{cellWidth: 200, cellHeight: 100, cols: 1, rows: 1}}, sample: {{x0: 0, y0: 0, x1: 1, y1: 1}}, gradientStops: 2, codes: {{prefix: A, start: 1, maxCount: 1}}}}]}}\n");
+        shop.WriteBrand("acme", $"name: One, productCode: A1, {Details("Base", hex, ", effects: [colour-shift]")}");
+        shop.Files[Picture] = Draw(90, 90, (x, y) => HueAt((across * x + down * y) / 89.0)).ToPng();
+        shop.Write("paints/swatch-sources.yaml", $"acme: {{charts: [{{id: cells, type: grid-image, url: '{Picture}', grid: {{cellWidth: 90, cellHeight: 90, cols: 1, rows: 1}}, sample: {{x0: 0, y0: 0, x1: 1, y1: 1}}, gradientStops: 3, codes: {{prefix: A, start: 1, maxCount: 1}}}}]}}\n");
         await shop.Run();
-        var gradient = shop.Swatches("acme")["One|Base|A1"].Gradient!;
-        Assert.Equal((Shows.Shift, Red.Hex, Green.Hex), (gradient.Shows, gradient.Stops[0].Hex, gradient.Stops[1].Hex));
+        var entry = shop.Swatches("acme")["One|Base|A1"];
+        Assert.Equal((hex.Length > 0 ? null : Blue.Hex, Shows.Shift), (entry.Hex, entry.Gradient!.Shows));
+        Assert.Equal([Red.Hex, Blue.Hex, Green.Hex], entry.Gradient.Stops.Select(stop => stop.Hex), StringComparer.Ordinal);
     }
 
     [Theory]

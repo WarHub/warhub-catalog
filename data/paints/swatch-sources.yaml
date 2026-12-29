@@ -15,15 +15,14 @@
 #   codes lists them in `names` instead, in reading order, and needs `set`. Where the chips stand in no
 #   regular order, `places` says by code where the cell of each begins, and `grid` only how large it is. Where each cell is a run of
 #   tones instead of one colour, `gradientStops` says how many to read from left to right, and the paint
-#   gets them as its gradient.
+#   gets them as its gradient. The hues of a paint that shifts are read as on a picture of its own (below).
 # - type: item-image -- one picture for each paint, at its imageUrl or where `urlTemplate` says with
-#   the paint's {name} or {code}, and the part of it that shows the colour. With `urlPrefix` only
-#   pictures at addresses that begin so are read. With `gradientStops` it is for the paints whose hue shifts, and
-#   stands before a chart that reads the others of the set: so many hues are read across, down or from corner to
-#   corner, whichever way they change most. Set it only where the part shows them side by side, in an order.
 #   the paint's {name}, {Name} (its words with their capitals, joined by hyphens) or {code}, and the part of
 #   it that shows the colour. `spellings` has the names, or whole addresses, that the site writes otherwise.
-#   With `urlPrefix` only pictures at addresses that begin so are read.
+#   With `urlPrefix` only pictures at addresses that begin so are read, and with `onlyCodes` only those of the
+#   paints that it lists. With `gradientStops` it is for the paints whose hue shifts, and stands before a chart that
+#   reads the others of the set: so many hues are read across, down or from corner to corner, whichever way they
+#   change most. Set it only where the part shows them side by side, in an order.
 # - type: pdf-cells -- a PDF drawn as a table of cells: the chip's size in points, and the label is
 #   what is printed to its left. `barePrefix` names the pages that print bare numbers,
 #   and `badge` the colour of the NEW badge that covers a corner of some chips.
@@ -2369,6 +2368,7 @@ badger:
 sunin7:
   # The maker's site is gone, so both charts are read from the web archive. Each patch is one flat tone. 015, an orange, is
   # printed in the red of 003, and the clear ones have no colour: these cells are skipped, and their codes not listed.
+  rps: 0.5
   charts:
     - id: basic-color-2017
       type: grid-image
@@ -2398,6 +2398,231 @@ sunin7:
       sample: { x0: 0.6, y0: 0.33, x1: 0.82, y1: 0.5 }
     # The flat chips on the later charts, measured in the middle: data/paints/lists/sunin7.yaml.
     - {id: colour-list, type: stated, source: sunin7-lists}
+    # The maker's own pictures, as USA Gundam Store shows them: a ball that is painted with the paint. Not read: the clear and the
+    # fluorescent lacquers, whose ball is a metal under the paint; the painted cars; the chameleons, on a plate with a relief; and
+    # what was photographed too dark (UG, JXF), where a light grey comes out nearly black. The balls of the Basic Color range do not
+    # agree with its chart.
+    # The ball on the right, over white.
+    - id: super-metal-balls
+      type: item-image
+      set: Super Metal Color
+      maxSpread: 150
+      rejectBackdrop: false
+      showsSheen: true
+      regions: [{ x0: 0.765, y0: 0.66, x1: 0.89, y1: 0.785 }]
+    - id: metal-balls
+      type: item-image
+      set: Metal Color
+      maxSpread: 150
+      rejectBackdrop: false
+      showsSheen: true
+      regions: [{ x0: 0.771, y0: 0.646, x1: 0.921, y1: 0.796 }]
+    - id: highlight-balls
+      type: item-image
+      set: Highlight Series
+      maxSpread: 150
+      rejectBackdrop: false
+      showsSheen: true
+      regions: [{ x0: 0.707, y0: 0.578, x1: 0.807, y1: 0.678 }]
+    - id: pearl-balls
+      type: item-image
+      set: Pearl
+      maxSpread: 150
+      rejectBackdrop: false
+      showsSheen: true
+      regions: [{ x0: 0.6, y0: 0.5, x1: 0.672, y1: 0.62 }]
+    # The clear pearls have two balls, and nearly nothing to see on the white one: their hex is what they are over black. Without
+    # XC-03, Ruby Red, which is mauve there.
+    - id: pearl-balls-over-black
+      type: item-image
+      set: Pearl
+      onlyCodes: [XC-01, XC-02, XC-04, XC-05, XC-06, XC-07, XC-08]
+      rejectBackdrop: false
+      region: { x0: 0.13, y0: 0.6, x1: 0.2, y1: 0.74 }
+    - id: electroplated-ball
+      type: item-image
+      set: Special
+      maxSpread: 150
+      rejectBackdrop: false
+      regions: [{ x0: 0.722, y0: 0.539, x1: 0.828, y1: 0.645 }]
+    - id: limited-balls
+      type: item-image
+      set: SP
+      maxSpread: 150
+      rejectBackdrop: false
+      regions: [{ x0: 0.65, y0: 0.6, x1: 0.765, y1: 0.715 }]
+    - id: waterbased-metal-balls
+      type: item-image
+      set: Waterbased Spray
+      maxSpread: 150
+      rejectBackdrop: false
+      showsSheen: true
+      regions: [{ x0: 0.76, y0: 0.58, x1: 0.905, y1: 0.725 }]
+    # The military lacquers were photographed in several ways, and each has its own place for the ball.
+    - id: military-metal-balls-1
+      type: item-image
+      set: Military
+      onlyCodes: [J-57, J-75, J-76, J-77, J-78]
+      maxSpread: 150
+      rejectBackdrop: false
+      showsSheen: true
+      regions: [{ x0: 0.771, y0: 0.646, x1: 0.921, y1: 0.796 }]
+    - id: military-metal-balls-2
+      type: item-image
+      set: Military
+      onlyCodes: [J-28, J-61, JXF-84]
+      maxSpread: 150
+      rejectBackdrop: false
+      showsSheen: true
+      regions: [{ x0: 0.62, y0: 0.53, x1: 0.73, y1: 0.69 }]
+    - id: military-metal-balls-3
+      type: item-image
+      set: Military
+      onlyCodes: [J-10]
+      maxSpread: 150
+      rejectBackdrop: false
+      showsSheen: true
+      regions: [{ x0: 0.6, y0: 0.66, x1: 0.76, y1: 0.82 }]
+    - id: military-balls-1
+      type: item-image
+      set: Military
+      onlyCodes: [J-135, J-136, J-137, J-14, J-19, J-20, J-29, J-31, J-33, J-332, J-34, J-39, J-41, J-51, J-55, J-74, SC01, SC03, SC06,
+        Z-04, Z-05, Z-06]
+      maxSpread: 150
+      rejectBackdrop: false
+      regions: [{ x0: 0.626, y0: 0.562, x1: 0.669, y1: 0.631 }]
+    - id: military-balls-2
+      type: item-image
+      set: Military
+      onlyCodes: [T008G, T008S, T009S, T010, T012, T013, T014, T016, T018, T025, T026, T027, T028, T029, T030, T032, TWB001]
+      maxSpread: 150
+      rejectBackdrop: false
+      regions: [{ x0: 0.616, y0: 0.473, x1: 0.686, y1: 0.542 }]
+    - id: military-balls-3
+      type: item-image
+      set: Military
+      onlyCodes: [T007, T007G, T007S, T009G, T015, T017]
+      maxSpread: 150
+      rejectBackdrop: false
+      regions: [{ x0: 0.632, y0: 0.488, x1: 0.702, y1: 0.557 }]
+    - id: military-balls-4
+      type: item-image
+      set: Military
+      onlyCodes: [T001, T002, T003]
+      maxSpread: 150
+      rejectBackdrop: false
+      regions: [{ x0: 0.71, y0: 0.561, x1: 0.782, y1: 0.633 }]
+    - id: military-balls-5
+      type: item-image
+      set: Military
+      onlyCodes: [J-32, J-70, J-80]
+      maxSpread: 150
+      rejectBackdrop: false
+      regions: [{ x0: 0.582, y0: 0.555, x1: 0.634, y1: 0.642 }]
+    - id: military-balls-6
+      type: item-image
+      set: Military
+      onlyCodes: [J-73, SC02]
+      maxSpread: 150
+      rejectBackdrop: false
+      regions: [{ x0: 0.601, y0: 0.519, x1: 0.644, y1: 0.588 }]
+    - id: military-balls-7
+      type: item-image
+      set: Military
+      onlyCodes: [J-44, J-52]
+      maxSpread: 150
+      rejectBackdrop: false
+      regions: [{ x0: 0.602, y0: 0.611, x1: 0.647, y1: 0.683 }]
+    - id: military-balls-8
+      type: item-image
+      set: Military
+      onlyCodes: [T031]
+      maxSpread: 150
+      rejectBackdrop: false
+      regions: [{ x0: 0.594, y0: 0.476, x1: 0.664, y1: 0.545 }]
+    - id: military-balls-9
+      type: item-image
+      set: Military
+      onlyCodes: [J-40]
+      maxSpread: 150
+      rejectBackdrop: false
+      regions: [{ x0: 0.545, y0: 0.559, x1: 0.593, y1: 0.639 }]
+    - id: military-balls-10
+      type: item-image
+      set: Military
+      onlyCodes: [J-58]
+      maxSpread: 150
+      rejectBackdrop: false
+      regions: [{ x0: 0.646, y0: 0.599, x1: 0.707, y1: 0.692 }]
+    - id: military-balls-11
+      type: item-image
+      set: Military
+      onlyCodes: [T006]
+      maxSpread: 150
+      rejectBackdrop: false
+      regions: [{ x0: 0.743, y0: 0.561, x1: 0.815, y1: 0.633 }]
+    - id: military-balls-12
+      type: item-image
+      set: Military
+      onlyCodes: [T011]
+      maxSpread: 150
+      rejectBackdrop: false
+      regions: [{ x0: 0.656, y0: 0.49, x1: 0.728, y1: 0.562 }]
+    # The same kind of ball on one chart: for what has no picture of its own that is lit well. The number is printed at the left.
+    - id: waterbased-metal-chart
+      type: grid-image
+      url: https://cdn.store-assets.com/s/623130/i/79405651.png
+      set: Waterbased Spray
+      showsSheen: true
+      grid: { cellWidth: 110, cellHeight: 35 }
+      sample: { x0: 0.38, y0: 0.03, x1: 0.72, y1: 0.62 } # around the light: the room is mirrored below it
+      places:
+        { W101: { x: 23.5, y: 73.5 }, W102: { x: 168, y: 73.5 }, W103: { x: 309.5, y: 73.5 }, W104: { x: 453, y: 73.5 },
+          W105: { x: 23.5, y: 151 }, W106: { x: 168, y: 151 }, W107: { x: 309.5, y: 151 }, W108: { x: 453, y: 151 },
+          W109: { x: 23.5, y: 227.5 }, W110: { x: 168, y: 227.5 }, W111: { x: 309.5, y: 227.5 }, W112: { x: 453, y: 227.5 },
+          W113: { x: 23.5, y: 305 }, W114: { x: 168, y: 305 }, W115: { x: 309.5, y: 305 }, W116: { x: 453, y: 305 },
+          W117: { x: 23.5, y: 382.5 }, W118: { x: 168, y: 382.5 }, W119: { x: 309.5, y: 382.5 }, W120: { x: 453, y: 382.5 },
+          W121: { x: 23.5, y: 458.5 }, W122: { x: 168, y: 458.5 }, W123: { x: 309.5, y: 458.5 }, W124: { x: 453, y: 458.5 },
+          W125: { x: 23.5, y: 535 }, W126: { x: 168, y: 535 }, W127: { x: 309.5, y: 535 }, W128: { x: 453, y: 535 },
+          W129: { x: 24, y: 591 } }
+    # The bars over the bottles on the maker's charts, beside the text.
+    - id: brush-025
+      type: grid-image
+      url: https://cdn.store-assets.com/s/623130/i/94448114.jpeg
+      set: Waterbased Brush
+      grid: { cellWidth: 126, cellHeight: 60 }
+      places:
+        { X025: { x: 3, y: 4 }, X026: { x: 140.2, y: 4 }, X027: { x: 277.4, y: 4 }, X028: { x: 414.6, y: 4 },
+          X029: { x: 3, y: 379.4 }, X030: { x: 140.2, y: 379.4 }, X031: { x: 277.4, y: 379.4 }, X032: { x: 414.6, y: 379.4 } }
+      sample: { x0: 0.05, y0: 0.2, x1: 0.22, y1: 0.9 }
+    - id: brush-033
+      type: grid-image
+      url: https://cdn.store-assets.com/s/623130/i/94448115.jpeg
+      set: Waterbased Brush
+      grid: { cellWidth: 126, cellHeight: 60 }
+      places:
+        { X033: { x: 3, y: 4 }, X034: { x: 140.2, y: 4 }, X035: { x: 277.4, y: 4 }, X036: { x: 414.6, y: 4 },
+          X037: { x: 3, y: 379.4 }, X038: { x: 140.2, y: 379.4 }, X039: { x: 277.4, y: 379.4 }, X040: { x: 414.6, y: 379.4 } }
+      sample: { x0: 0.05, y0: 0.2, x1: 0.22, y1: 0.9 }
+    - id: brush-041
+      type: grid-image
+      url: https://cdn.store-assets.com/s/623130/i/94448113.jpeg
+      set: Waterbased Brush
+      grid: { cellWidth: 126, cellHeight: 60 }
+      places:
+        { X041: { x: 3, y: 4 }, X042: { x: 140.2, y: 4 }, X043: { x: 277.4, y: 4 }, X044: { x: 414.6, y: 4 },
+          X045: { x: 3, y: 379.4 }, X046: { x: 140.2, y: 379.4 }, X047: { x: 277.4, y: 379.4 }, X048: { x: 414.6, y: 379.4 } }
+      sample: { x0: 0.05, y0: 0.2, x1: 0.22, y1: 0.9 }
+    # Without PC04, Magenta: its bar is a bright red, which its bottle is not.
+    - id: pure-color
+      type: grid-image
+      url: https://cdn.store-assets.com/s/623130/i/94449620.jpeg
+      set: Pure Color
+      grid: { cellWidth: 110, cellHeight: 44 }
+      places:
+        { PC01: { x: 6, y: 3 }, PC02: { x: 129.3, y: 3 }, PC03: { x: 252.6, y: 3 }, PC05: { x: 129.3, y: 253.4 },
+          PC06: { x: 252.6, y: 253.4 }, PC07: { x: 6, y: 503.8 }, PC08: { x: 129.3, y: 503.8 } }
+      sample: { x0: 0.05, y0: 0.15, x1: 0.22, y1: 0.85 }
 darkstar:
   rps: 0.4
   charts:
@@ -3082,8 +3307,30 @@ dspiae:
         XPS-01: {x: 158, y: 1801}, XPS-02: {x: 158, y: 3301}, XPS-03: {x: 158, y: 4801}, XPS-04: {x: 158, y: 6301},
         XPS-05: {x: 158, y: 7801}
       }
-    # Not here: the Chameleon and Pearl lacquers, whose figures show several hues at once (images/8262131.jpg, 7822518.png), and the
-    # chrome lacquer EP-01, whose picture mirrors a room.
+    # The lacquers that shift, over black. A chameleon's figure has one hue on top and another below, and is read down the left of
+    # its middle; a pearl's pebble from its upper edge to its lower one. The pebbles over white beside them show almost nothing.
+    # Not here: the chrome lacquer EP-01, whose picture mirrors a room.
+    - id: lacquer-chameleon
+      type: grid-image
+      url: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/8262131.jpg
+      set: Lacquer Chameleon
+      grid: { cellWidth: 106, cellHeight: 80 }
+      places:
+        { CP-1: { x: 175, y: 1858 }, CP-2: { x: 565, y: 1858 }, CP-3: { x: 174, y: 2176 }, CP-4: { x: 563, y: 2176 },
+          CP-5: { x: 174, y: 2482 }, CP-6: { x: 566, y: 2482 }, CP-7: { x: 173, y: 2797 }, CP-8: { x: 565, y: 2797 },
+          CP-9: { x: 174, y: 3109 }, CP-10: { x: 567, y: 3109 }, CP-11: { x: 174, y: 3429 }, CP-12: { x: 564, y: 3429 },
+          CP-13: { x: 173, y: 3735 }, CP-14: { x: 564, y: 3735 }, CP-15: { x: 174, y: 4049 }, CP-16: { x: 564, y: 4049 } }
+      gradientStops: 5
+      sample: { x0: 0.22, y0: 0.14, x1: 0.38, y1: 0.76 }
+    - id: lacquer-pearl-shift
+      type: grid-image
+      url: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822518.png
+      set: Lacquer Pearl
+      grid: { cellWidth: 107, cellHeight: 80 }
+      places:
+        { PP-01: { x: 73, y: 3397 }, PP-02: { x: 418, y: 3400 }, PP-03: { x: 242, y: 3585 }, PP-04: { x: 71, y: 3772 }, PP-05: { x: 416, y: 3773 } }
+      gradientStops: 5
+      sample: { x0: 0.35, y0: 0.05, x1: 0.7, y1: 0.93 }
 hataka:
   # The archive, which has a few of the pictures, refuses a reader that asks for more than about fifteen a minute.
   rps: 0.2
@@ -3997,7 +4244,17 @@ folkart:
       maxSpread: 150
       rejectBackdrop: false
       regions: [{ x0: 0.2, y0: 0.2, x1: 0.8, y1: 0.8 }]
-    # The ball from the front. The hues at its edge are not told.
+    # The ball from the front. Of these paints the hue in the light is another than in the shade, so a strip is read from the light
+    # down. The other balls get only paler in the light.
+    - id: color-shift-hues
+      type: item-image
+      set: Color Shift
+      urlPrefix: https://plaidonline.com/
+      onlyCodes: ['5128', '5132', '5133', '12005', '12007', '12009']
+      gradientStops: 5
+      maxSpread: 255
+      rejectBackdrop: false
+      region: { x0: 0.36, y0: 0.4, x1: 0.5, y1: 0.93 }
     - id: color-shift
       type: item-image
       set: Color Shift
@@ -4011,6 +4268,17 @@ folkart:
       urlPrefix: https://plaidonline.com/
       rejectBackdrop: false
       regions: [{ x0: 0.15, y0: 0.35, x1: 0.45, y1: 0.75 }]
+    # A cut stone, whose rim has another hue than its face: from the rim to the middle. The stones of 44383 and 44385 do not have
+    # the hues of their names, and 44380 has all of them as specks.
+    - id: dragonfly-glaze-hues
+      type: item-image
+      set: Dragonfly Glaze
+      urlPrefix: https://plaidonline.com/
+      onlyCodes: ['44381', '44382', '44384']
+      gradientStops: 5
+      maxSpread: 255
+      rejectBackdrop: false
+      region: { x0: 0.4, y0: 0.07, x1: 0.6, y1: 0.5 }
     - id: dragonfly-glaze
       type: item-image
       set: Dragonfly Glaze
@@ -4539,7 +4807,37 @@ jacquard:
       urlPrefix: https://cdn.shopify.com/
       region: { x0: 0.04, y0: 0.1, x1: 0.45, y1: 0.62 }
       rejectBackdrop: false
-    # The fields of the page of the powders. The Duo and Interference ones have two colours each, and wait for a reading of both.
+    # The page of the powders. An Interference one is drawn as a pattern: pale over the light ground, and in its hue where the ground
+    # is dark. The two places are inside the dark part, of the violet and of the others. That is the ground, and no shift.
+    - id: pearl-ex-interference
+      type: item-image
+      set: Pearl Ex Powdered Pigments
+      urlTemplate: '{name}'
+      regions: [{ x0: 0.481, y0: 0.123, x1: 0.519, y1: 0.288 }, { x0: 0.433, y0: 0.658, x1: 0.461, y1: 0.712 }]
+      maxSpread: 15
+      rejectBackdrop: false
+      spellings:
+        Interference Blue: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1658266207583-JYHEQZXOICD8PWRJOGAV/JA_JPX671_interferblue_Light_Dark+copy.jpg
+        Interference Gold: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1658265644512-SY4C2YLQ0Q1FUCWFCNQ2/JA_JPX674_interfergold_Light_Dark+copy.jpg
+        Interference Green: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1658266066400-LM7OWPAS2U6BAULM2A7T/JA_JPX672_interfergreen_Light_Dark+copy.jpg
+        Interference Red: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1658266329327-0J94GUQH0NSDS61DOOY7/JA_JPX670_interferred_Light_Dark+copy.jpg
+        Interference Violet: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1658265777527-7RMAAOQ76E4UQXW3IG6M/JA_JPX673_interferviolet_Light_Dark+copy.jpg
+    # A Duo one over a light ground on the left and over a dark one on the right: the right half, as for the Interference ones.
+    - id: pearl-ex-duo
+      type: item-image
+      set: Pearl Ex Powdered Pigments
+      urlTemplate: '{name}'
+      region: { x0: 0.55, y0: 0.1, x1: 0.95, y1: 0.9 }
+      maxSpread: 90
+      rejectBackdrop: false
+      spellings:
+        Duo Aqua-Blue: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1591236730149-0361IDWN2X4BIYZJJOLZ/JA_JPX695_Duo-Aqua-Blue.jpg
+        Duo Blue-Green: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527029000562-5EZACXF8GH9ZCUIU4OCF/JA_JPX681_duobluegreen_light-drk.jpg
+        Duo Blue-Purple: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1591236731126-A3XATP6B3J71RQAIL4Z7/JA_JPX696_Duo-Blue-Purple.jpg
+        Duo Green-Yellow: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1591236730202-XFVC9UYJ71E33GSSTR5B/JA_JPX682_Duo-Green-Yellow.jpg
+        Duo Red-Blue: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527028999861-YT9384HS51459Z5NSXKW/JA_JPX680_duoredblue_light-drk.jpg
+        Duo Violet-Brass: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527029009151-CBS43OA5OQZ1JGRQGWGQ/JA_JPX693_duovioletbrass_light-drk.jpg
+    # The others are even fields.
     - id: pearl-ex
       type: item-image
       set: Pearl Ex Powdered Pigments
@@ -4686,6 +4984,17 @@ giardini:
       showsSheen: true
       grid: { cellWidth: 60, cellHeight: 30 }
       places: { MXE3804IR-B125-BRONME: { x: 1350, y: 650 }, MXE3804IR-B125-GOLDME: { x: 1170, y: 676 }, MXE3804IR-B125-GREEME: { x: 1003, y: 710 }, MXE3804IR-B125-BLUEME: { x: 905, y: 768 }, MXE3804IR-B125-VIOLME: { x: 740, y: 880 }, MXE3804IR-B125-SILVME: { x: 520, y: 1101 } }
+      sample: { x0: 0, y0: 0, x1: 1, y1: 1 }
+    # The same with the paints that shift, across the rounded edge. The first colour of a name is on the side that faces the light.
+    # The last edge, pink and orange, is none of the four that are sold.
+    - id: iridescent-gloss
+      type: grid-image
+      url: https://cdn.shopify.com/s/files/1/0691/6866/0795/files/iridescentgloss.jpg
+      set: Iridescent Gloss
+      grid: { cellWidth: 24, cellHeight: 28 }
+      places: { MXE3804CS-B125-PURGRE: { x: 600, y: 1068 }, MXE3804CS-B125-GREVIO: { x: 790, y: 898 },
+        MXE3804CS-B125-GREBLU: { x: 1010, y: 803 }, MXE3804CS-B125-GREBRO: { x: 1147, y: 695 } }
+      gradientStops: 5
       sample: { x0: 0, y0: 0, x1: 1, y1: 1 }
 fiebings:
   # Leather that was dyed with each colour, on the charts of the site's Color Guide. The places are those of the names below them. The
@@ -5031,8 +5340,15 @@ jumpwind:
       rejectBackdrop: false
       showsSheen: true
       regions: [{ x0: 0.725, y0: 0.46, x1: 0.8, y1: 0.64 }]
-    # Two balls for each pearl, over white and over black: the one over white. GC01 to GC07 are left out: they have their hue over
-    # black alone.
+    # Two balls for each pearl, over white and over black. GC01 to GC07 show nothing over white: their hex is what they are over
+    # black, between the two windows that the ball mirrors. That is no shift, because it takes another ground to see the other hue.
+    - id: glaze-color-over-black
+      type: item-image
+      set: Glaze Color
+      onlyCodes: [GC01, GC02, GC03, GC04, GC05, GC06, GC07]
+      rejectBackdrop: false
+      region: { x0: 0.785, y0: 0.8, x1: 0.815, y1: 0.85 }
+    # The others over white.
     - id: glaze-color
       type: item-image
       set: Glaze Color
@@ -5147,6 +5463,22 @@ kaizo:
   # The flat chip on the picture of each paint of Mizu, measured in the middle: data/paints/lists/kaizo.yaml.
   charts:
     - {id: colour-list, type: stated, source: kaizo-shop}
+    # The metals are painted on the same small figure, a paw, beside the bottle: its smooth front, from the shadow in the middle to the
+    # light at the sides and the foot. The first range stands in a slightly blue light.
+    - id: metallic-paws
+      type: item-image
+      set: Metallic Color
+      maxSpread: 150
+      rejectBackdrop: false
+      showsSheen: true
+      region: { x0: 0.577, y0: 0.68, x1: 0.689, y1: 0.728 }
+    - id: real-metallic-paws
+      type: item-image
+      set: Real Metallic
+      maxSpread: 150
+      rejectBackdrop: false
+      showsSheen: true
+      region: { x0: 0.54, y0: 0.715, x1: 0.645, y1: 0.762 }
 mindwork-games:
   charts:
     - { id: colour-list, type: stated, source: mindwork-games-shop }
@@ -7225,6 +7557,29 @@ gravity-colors:
         Mercedes Crystal Palladium: https://gravity-colors.com/wp-content/uploads/2026/02/gc209.jpg
         RB F1 Pearl Blue: https://gravity-colors.com/wp-content/uploads/2026/02/gc203.jpg
         Subaru WRX Blue: https://gravity-colors.com/wp-content/uploads/2026/02/GC-205-Subaru-WRX-Blue.jpg
+    # The band of a paint that shifts runs through its hues from top to bottom, those that the painted shape on the third picture has.
+    - id: chameleon-labels
+      type: item-image
+      set: Chameleon
+      urlTemplate: '{name}'
+      gradientStops: 5
+      region: { x0: 0.002, y0: 0.008, x1: 0.024, y1: 0.355 }
+      maxSpread: 255
+      rejectBackdrop: false
+      spellings:
+        Chameleon Anthracite to Pink: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2354-Chameleon-Pink-to-Anthracite.jpg
+        Chameleon Blue to Red: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2131-Chameleon-Blue-to-Red.jpg
+        Chameleon Blue to Violet: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2127-Chameleon-Blue-to-Violet.jpg
+        Chameleon Cobalt to Gold: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2490-Chameleon-Cobalt-to-Gold.jpg
+        Chameleon Cyan to Purple: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2129-Chameleon-Cyan-to-Purple.jpg
+        Chameleon Gold to Purple: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2355-Chameleon-Gold-to-Violet.jpg
+        Chameleon Green to Copper: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2128-Chameleon-Green-to-Copper.jpg
+        Chameleon Green to Purple: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2130-Chameleon-Green-to-Purple.jpg
+        Chameleon Green to Violet: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2125-Chameleon-Green-to-Violet.jpg
+        Chameleon Holographic Rainbow: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2196-Chameleon-Holographic-Rainbow.jpg
+        Chameleon Red to Orange: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2126-Chameleon-Red-to-Orange.jpg
+        Nissan LV4 Midnight Purple II: https://gravity-colors.com/wp-content/uploads/2026/02/GC-264-Nissan-LV4-Midnight-Purple-II.jpg
+        Nissan LX0 Midnight Purple III: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2313b-Nissan-LX0-Midnight-Purple-III.jpg
 amaco:
   # The shop shows a cloth of metal leaf rubbed with each colour.
   rps: 1
