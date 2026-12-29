@@ -23,7 +23,20 @@ green-stuff-world:
     Amberglow Dip|Dipping Ink Markers|6806: {hex: '#A17755', method: item-image, chart: stroke-dipping-markers}
     Anthracite Black|Natural Earth Pigments|1772: {hex: '#111318', method: item-image, chart: chip-earth-pigments}
     Antique Gold 17ml|Chrome|3692: {hex: '#FEDF8A', method: item-image, chart: chip-chrome, confidence: medium}
-    Antique Gold|Pure Metal Pigments|2436: {hex: '#E0C88E', method: item-image, chart: chip-metal-pigments, confidence: medium}
+    Antique Gold|Pure Metal Pigments|2436:
+      hex: '#E0C88E'
+      method: item-image
+      chart: chip-metal-pigments
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#9C7C30'}
+          - {pos: 0.3, hex: '#D1B562'}
+          - {pos: 0.5, hex: '#E4C975'}
+          - {pos: 0.7, hex: '#F1D987'}
+          - {pos: 0.9, hex: '#FBEBA1'}
     Aqua Oxide 30 ml|Dry Brush|4097: {hex: '#8DD3B1', method: item-image, chart: chip-dry-brush}
     Arachnid Green|Airbrush Paints|6477: {hex: '#124244', method: item-image, chart: chip-airbrush}
     Arctic Blue|Airbrush Paints|6467: {hex: '#14ADCC', method: item-image, chart: chip-airbrush}
@@ -85,7 +98,20 @@ green-stuff-world:
           - {pos: 0.7, hex: '#014956'}
           - {pos: 0.9, hex: '#21234A'}
     Bronze 17ml|Chrome|3690: {hex: '#FFDBA9', method: item-image, chart: chip-chrome, confidence: medium}
-    Bronze|Pure Metal Pigments|2434: {hex: '#D6A97C', method: item-image, chart: chip-metal-pigments, confidence: medium}
+    Bronze|Pure Metal Pigments|2434:
+      hex: '#D6A97C'
+      method: item-image
+      chart: chip-metal-pigments
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#623714'}
+          - {pos: 0.3, hex: '#A86B37'}
+          - {pos: 0.5, hex: '#D3A167'}
+          - {pos: 0.7, hex: '#E8BD7E'}
+          - {pos: 0.9, hex: '#F8DBA0'}
     Brown 240ml|Flexible|5672: {hex: '#BC7E58', method: item-image, chart: chip-flexible}
     Brown Skin|Airbrush Paints|6460: {hex: '#802709', method: item-image, chart: chip-airbrush}
     Brown|Panel Liner|6753: {hex: '#592F29', method: item-image, chart: brush-panel-liner}
@@ -147,7 +173,20 @@ green-stuff-world:
     Conductive Paint|Effects|2100: {hex: '#001345', method: item-image, chart: chip-effects}
     Cool Blue Dip|Dipping Ink Markers|6795: {hex: '#629C96', method: item-image, chart: stroke-dipping-markers}
     Copper 17ml|Chrome|3694: {hex: '#FFD5C5', method: item-image, chart: chip-chrome, confidence: medium}
-    Copper|Pure Metal Pigments|2437: {hex: '#D6A390', method: item-image, chart: chip-metal-pigments, confidence: medium}
+    Copper|Pure Metal Pigments|2437:
+      hex: '#D6A390'
+      method: item-image
+      chart: chip-metal-pigments
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#6F311A'}
+          - {pos: 0.3, hex: '#C26F4A'}
+          - {pos: 0.5, hex: '#DF8C61'}
+          - {pos: 0.7, hex: '#EB9D71'}
+          - {pos: 0.9, hex: '#F5B183'}
     Coral Touch 30 ml|Dry Brush|4089: {hex: '#E19271', method: item-image, chart: chip-dry-brush}
     Cosmic Silver|Metallic Colors|6283: {hex: '#A09BBA', method: item-image, chart: chip-metallic, confidence: medium}
     Courage Mauve 30 ml|Dry Brush|4090: {hex: '#D5A0CA', method: item-image, chart: chip-dry-brush}
@@ -276,7 +315,20 @@ green-stuff-world:
     Gold 17ml|Chrome|3691: {hex: '#FEE769', method: item-image, chart: chip-chrome, confidence: medium}
     Golden Brown|Opaque Colors|4121: {hex: '#CB8C1B', method: item-image, chart: chip-opaque}
     Golden Cream|Airbrush Paints|6452: {hex: '#FFCE53', method: item-image, chart: chip-airbrush}
-    Gold|Pure Metal Pigments|2435: {hex: '#E9D984', method: item-image, chart: chip-metal-pigments, confidence: medium}
+    Gold|Pure Metal Pigments|2435:
+      hex: '#E9D984'
+      method: item-image
+      chart: chip-metal-pigments
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#866D20'}
+          - {pos: 0.3, hex: '#CBB14F'}
+          - {pos: 0.5, hex: '#DDC35D'}
+          - {pos: 0.7, hex: '#E9D26E'}
+          - {pos: 0.9, hex: '#F6E382'}
     Goth Skin Dip|Dipping Ink Markers|6810: {hex: '#846768', method: item-image, chart: stroke-dipping-markers}
     Granite Grey|Opaque Colors|4111: {hex: '#726960', method: item-image, chart: chip-opaque}
     Gray 240ml|Flexible|5676: {hex: '#BABABA', method: item-image, chart: chip-flexible}
@@ -522,7 +574,20 @@ green-stuff-world:
     Scab Red|Opaque Colors|4116: {hex: '#A30F01', method: item-image, chart: chip-opaque}
     Scorched Wood|Airbrush Paints|6437: {hex: '#24110A', method: item-image, chart: chip-airbrush}
     Seraphim Flesh Dip|Dipping Ink Markers|6814: {hex: '#CDA193', method: item-image, chart: stroke-dipping-markers}
-    Silver|Pure Metal Pigments|6709: {hex: '#C8C8C8', method: item-image, chart: chip-metal-pigments, confidence: medium}
+    Silver|Pure Metal Pigments|6709:
+      hex: '#C8C8C8'
+      method: item-image
+      chart: chip-metal-pigments
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#8E8D8C'}
+          - {pos: 0.3, hex: '#C4C3C1'}
+          - {pos: 0.5, hex: '#D4D3D1'}
+          - {pos: 0.7, hex: '#E3E3E2'}
+          - {pos: 0.9, hex: '#F2F2F1'}
     Skeleton Brown Dip|Dipping Ink Markers|6799: {hex: '#8B775E', method: item-image, chart: stroke-dipping-markers}
     Skull Linen Dip|Dipping Ink Markers|6823: {hex: '#B4B7B7', method: item-image, chart: stroke-dipping-markers}
     Slate Grey|Airbrush Paints|6425: {hex: '#575757', method: item-image, chart: chip-airbrush}

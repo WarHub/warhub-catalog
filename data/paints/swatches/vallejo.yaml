@@ -9,6 +9,9 @@ vallejo:
     catalogue-2026-sets:
       source: https://old.acrylicosvallejo.com/wp-content/uploads/2025/10/Catalogo_2026-R02.pdf
       sourceSha256: 112c145a7d438131240e8791687da46ef6b575a883d10891c39c004ec666249a
+    catalogue-2026-shifters:
+      source: https://old.acrylicosvallejo.com/wp-content/uploads/2025/10/Catalogo_2026-R02.pdf
+      sourceSha256: 112c145a7d438131240e8791687da46ef6b575a883d10891c39c004ec666249a
     catalogue-2026-wizkids:
       source: https://old.acrylicosvallejo.com/wp-content/uploads/2025/10/Catalogo_2026-R02.pdf
       sourceSha256: 112c145a7d438131240e8791687da46ef6b575a883d10891c39c004ec666249a
@@ -116,6 +119,20 @@ vallejo:
     Bone White|WizKids Premium Paints|80.034: {hex: '#D3BF97', method: pdf-chart, chart: catalogue-2026-wizkids, page: 61}
     Bright Bronze|D&D Prismatic Paint|92.057: {hex: '#96684E', method: item-image, chart: prismatic-drop}
     Bright Bronze|WizKids Premium Paints|80.057: {hex: '#96684E', method: pdf-chart, chart: catalogue-2026-wizkids, page: 61}
+    Bright Gold/Brown|The Shifters|77.013:
+      hex: '#A2967C'
+      method: grid-image
+      chart: catalogue-2026-shifters
+      page: 85
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#7C9551'}
+          - {pos: 0.3, hex: '#9EA07C'}
+          - {pos: 0.5, hex: '#A2967C'}
+          - {pos: 0.7, hex: '#A48F7E'}
+          - {pos: 0.9, hex: '#A68C7F'}
     Bright Green|Model Color|70.758: {hex: '#6D8351', method: pdf-chart, chart: cc329-model-color, page: 0, confidence: medium}
     Bright Green|Textile Color|40.054: {hex: '#C1D341', method: item-image, chart: textile-color-corner}
     Bronze|Artist Acrylic|16.703:
@@ -236,6 +253,20 @@ vallejo:
     Dark Cadmium Red (Hue)|Studio Acrylic|22.045: {hex: '#902717', method: item-image, chart: studio-acrylic-label}
     Dark Fleshtone|D&D Prismatic Paint|92.044: {hex: '#63433C', method: item-image, chart: prismatic-drop}
     Dark Fleshtone|WizKids Premium Paints|80.044: {hex: '#63433C', method: pdf-chart, chart: catalogue-2026-wizkids, page: 61}
+    Dark Green/Tin|The Shifters|77.018:
+      hex: '#676C43'
+      method: grid-image
+      chart: catalogue-2026-shifters
+      page: 85
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#416C2D'}
+          - {pos: 0.3, hex: '#627444'}
+          - {pos: 0.5, hex: '#676C43'}
+          - {pos: 0.7, hex: '#59522A'}
+          - {pos: 0.9, hex: '#5A4C29'}
     Dark Grey 18 ml|Wash FX|74.517: {hex: '#323228', method: pdf-chart, chart: catalogue-2026-sets, page: 32}
     Dark Grey|Artist Acrylic|16.321: {hex: '#3F3D42', method: item-image, chart: artist-acrylic-label}
     Dark Grey|Liquid Watercolor|33.740: {hex: '#606066', method: item-image, chart: liquid-watercolor-corner}
@@ -271,11 +302,39 @@ vallejo:
     Dusken Green|True Metallic Metal|77.174: {hex: '#396748', method: pdf-chart, chart: cc339-true-metallic-metal, page: 0, confidence: medium}
     Dwarf Skin|WizKids Premium Paints|80.041: {hex: '#D8906B', method: pdf-chart, chart: catalogue-2026-wizkids, page: 61}
     Earth Green (Early) 200 ml|Surface Primer|74.611: {hex: '#6A5B32', method: item-image, chart: primer-corner}
+    Electric Blue/Intense Violet|The Shifters|77.004:
+      hex: '#6E68A8'
+      method: grid-image
+      chart: catalogue-2026-shifters
+      page: 85
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#0064A6'}
+          - {pos: 0.3, hex: '#5678B2'}
+          - {pos: 0.5, hex: '#6E68A8'}
+          - {pos: 0.7, hex: '#7465A7'}
+          - {pos: 0.9, hex: '#8D61A5'}
     Electric Blue|D&D Prismatic Paint|92.023: {hex: '#3495BA', method: item-image, chart: prismatic-drop}
     Electric Blue|WizKids Premium Paints|80.023: {hex: '#3595BB', method: pdf-chart, chart: catalogue-2026-wizkids, page: 61}
     Elf Skin Tone|D&D Prismatic Paint|92.004: {hex: '#DFA276', method: item-image, chart: prismatic-drop}
     Elfic Flesh|D&D Prismatic Paint|92.098: {hex: '#E9D7B8', method: item-image, chart: prismatic-drop}
     Emerald Green (Hue)|Artist Acrylic|16.415: {hex: '#174C31', method: item-image, chart: artist-acrylic-label}
+    Emerald Green/Mauve|The Shifters|77.010:
+      hex: '#6D6776'
+      method: grid-image
+      chart: catalogue-2026-shifters
+      page: 85
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#2C7078'}
+          - {pos: 0.3, hex: '#62727E'}
+          - {pos: 0.5, hex: '#6D6776'}
+          - {pos: 0.7, hex: '#604A5C'}
+          - {pos: 0.9, hex: '#604458'}
     Emerald Green|Textile Color|40.052: {hex: '#00874C', method: item-image, chart: textile-color-corner}
     Ettercap|D&D Prismatic Paint|92.414: {hex: '#5E639B', method: item-image, chart: prismatic-drop}
     European Earth|Pigment FX|73.119: {hex: '#73473C', method: pdf-chart, chart: cc336-pigment-fx, page: 1, confidence: medium}
@@ -347,8 +406,36 @@ vallejo:
     Gold Green|Textile Color|40.056: {hex: '#A59501', method: item-image, chart: textile-color-corner}
     Gold Ochre|Artist Acrylic|16.318: {hex: '#A05E27', method: item-image, chart: artist-acrylic-label}
     Gold Olive|Liquid Watercolor|33.580: {hex: '#80A055', method: item-image, chart: liquid-watercolor-corner}
+    Gold Yellow/Burnt Orange|The Shifters|77.015:
+      hex: '#AE9625'
+      method: grid-image
+      chart: catalogue-2026-shifters
+      page: 85
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#859916'}
+          - {pos: 0.3, hex: '#A79E38'}
+          - {pos: 0.5, hex: '#AE9625'}
+          - {pos: 0.7, hex: '#AE8226'}
+          - {pos: 0.9, hex: '#BB7325'}
     Gold Yellow|D&D Prismatic Paint|92.007: {hex: '#FDC300', method: item-image, chart: prismatic-drop}
     Gold Yellow|WizKids Premium Paints|80.007: {hex: '#FDC300', method: pdf-chart, chart: catalogue-2026-wizkids, page: 61}
+    Gold/Pale Blue|The Shifters|77.006:
+      hex: '#9A9E96'
+      method: grid-image
+      chart: catalogue-2026-shifters
+      page: 85
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#A89D1C'}
+          - {pos: 0.3, hex: '#AAA97E'}
+          - {pos: 0.5, hex: '#9A9E96'}
+          - {pos: 0.7, hex: '#7C96A6'}
+          - {pos: 0.9, hex: '#5A8DC2'}
     Goldcoin Yellow|Squidmar Color|74.210: {hex: '#F8AC01', method: item-image, chart: squidmar-corner}
     Golden Brown|Liquid Watercolor|33.610: {hex: '#F29010', method: item-image, chart: liquid-watercolor-corner}
     Golden Yellow|Liquid Watercolor|33.130: {hex: '#FFD010', method: item-image, chart: liquid-watercolor-corner}
@@ -398,8 +485,50 @@ vallejo:
     Gray Ooze|D&D Prismatic Paint|92.402: {hex: '#ABB3C8', method: item-image, chart: prismatic-drop}
     Green Earth|Artist Acrylic|16.420: {hex: '#504C3F', method: item-image, chart: artist-acrylic-label}
     Green Earth|Pigment FX|73.111: {hex: '#666C56', method: pdf-chart, chart: cc336-pigment-fx, page: 1, confidence: medium}
+    Green Gold/Cold Blue|The Shifters|77.008:
+      hex: '#95ACA0'
+      method: grid-image
+      chart: catalogue-2026-shifters
+      page: 85
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#66895E'}
+          - {pos: 0.3, hex: '#88A28A'}
+          - {pos: 0.5, hex: '#95ACA0'}
+          - {pos: 0.7, hex: '#97AEAD'}
+          - {pos: 0.9, hex: '#A3B6C2'}
     Green Ink|WizKids Premium Paints|80.089: {hex: '#34AD6C', method: pdf-chart, chart: catalogue-2026-wizkids, page: 61}
     Green Wash|WizKids Premium Paints|80.205: {hex: '#7BB664', method: pdf-chart, chart: catalogue-2026-wizkids, page: 61}
+    Green/Blue Violet|The Shifters|77.005:
+      hex: '#8E9FBA'
+      method: grid-image
+      chart: catalogue-2026-shifters
+      page: 85
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#0BAAAE'}
+          - {pos: 0.3, hex: '#7FA9C2'}
+          - {pos: 0.5, hex: '#8E9FBA'}
+          - {pos: 0.7, hex: '#928ABC'}
+          - {pos: 0.9, hex: '#9C80B9'}
+    Green/Silver Blue|The Shifters|77.017:
+      hex: '#8BA394'
+      method: grid-image
+      chart: catalogue-2026-shifters
+      page: 85
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#608657'}
+          - {pos: 0.3, hex: '#7F9B7E'}
+          - {pos: 0.5, hex: '#8BA394'}
+          - {pos: 0.7, hex: '#8CA2A0'}
+          - {pos: 0.9, hex: '#99ABBA'}
     Greenish Gold|True Metallic Metal|77.116: {hex: '#E9CF72', method: pdf-chart, chart: cc339-true-metallic-metal, page: 0}
     Greenish Gold|True Metallic Metal|77.136: {hex: '#82793F', method: pdf-chart, chart: cc339-true-metallic-metal, page: 0, confidence: medium}
     Greenish Gold|True Metallic Metal|77.156: {hex: '#1F300A', method: pdf-chart, chart: cc339-true-metallic-metal, page: 0}
@@ -532,6 +661,20 @@ vallejo:
     Light Sienna|Pigment FX|73.104: {hex: '#666056', method: pdf-chart, chart: cc336-pigment-fx, page: 1, confidence: medium}
     Light Slate Grey|Model Air|71.406: {hex: '#5C6657', method: pdf-chart, chart: catalogue-2026-sets, page: 38}
     Light Slate Grey|Pigment FX|73.113: {hex: '#6B6B6A', method: pdf-chart, chart: cc336-pigment-fx, page: 1, confidence: medium}
+    Light Violet/Green|The Shifters|77.002:
+      hex: '#948FBE'
+      method: grid-image
+      chart: catalogue-2026-shifters
+      page: 85
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#9374B2'}
+          - {pos: 0.3, hex: '#9B88BC'}
+          - {pos: 0.5, hex: '#948FBE'}
+          - {pos: 0.7, hex: '#788DB9'}
+          - {pos: 0.9, hex: '#6298B9'}
     Light Yellow Ochre|Pigment FX|73.102: {hex: '#988163', method: pdf-chart, chart: cc336-pigment-fx, page: 1, confidence: medium}
     Livery Green|D&D Prismatic Paint|92.033: {hex: '#9BC652', method: item-image, chart: prismatic-drop}
     Livery Green|WizKids Premium Paints|80.033: {hex: '#9CC653', method: pdf-chart, chart: catalogue-2026-wizkids, page: 61}
@@ -603,7 +746,35 @@ vallejo:
     Off-White|WizKids Premium Paints|80.101: {hex: '#FEF3DB', method: pdf-chart, chart: catalogue-2026-wizkids, page: 61}
     Oil Stains 18 ml|Weathering FX|76.813: {hex: '#795024', method: pdf-chart, chart: catalogue-2026-sets, page: 19}
     Oiled Earth 18 ml|Wash FX|74.521: {hex: '#6D5B4F', method: pdf-chart, chart: catalogue-2026-sets, page: 18}
+    Old Gold/Grey Violet|The Shifters|77.014:
+      hex: '#8E837A'
+      method: grid-image
+      chart: catalogue-2026-shifters
+      page: 85
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#888441'}
+          - {pos: 0.3, hex: '#9B8E78'}
+          - {pos: 0.5, hex: '#8E837A'}
+          - {pos: 0.7, hex: '#8B6F7C'}
+          - {pos: 0.9, hex: '#88667D'}
     Old Rust|Pigment FX|73.120: {hex: '#63453B', method: pdf-chart, chart: cc336-pigment-fx, page: 1, confidence: medium}
+    Old Silver/Violet|The Shifters|77.011:
+      hex: '#73687B'
+      method: grid-image
+      chart: catalogue-2026-shifters
+      page: 85
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#686454'}
+          - {pos: 0.3, hex: '#837B7C'}
+          - {pos: 0.5, hex: '#73687B'}
+          - {pos: 0.7, hex: '#74627C'}
+          - {pos: 0.9, hex: '#70517D'}
     Old Skull|Squidmar Color|74.202: {hex: '#FCF5D8', method: item-image, chart: squidmar-corner}
     Old Wood|Model Color|70.761: {hex: '#7B6C57', method: pdf-chart, chart: cc329-model-color, page: 0, confidence: medium}
     Olive Green|Artist Acrylic|16.423: {hex: '#63572F', method: item-image, chart: artist-acrylic-label}
@@ -614,6 +785,20 @@ vallejo:
     Orange Fire|WizKids Premium Paints|80.008: {hex: '#EA6218', method: pdf-chart, chart: catalogue-2026-wizkids, page: 61}
     Orange Iron Oxide|Studio Acrylic|22.009: {hex: '#AA521B', method: item-image, chart: studio-acrylic-label}
     Orange Red|Liquid Watercolor|33.210: {hex: '#F18554', method: item-image, chart: liquid-watercolor-corner}
+    Orange/Violet|The Shifters|77.003:
+      hex: '#AC7C7F'
+      method: grid-image
+      chart: catalogue-2026-shifters
+      page: 85
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#E8A268'}
+          - {pos: 0.3, hex: '#C8928A'}
+          - {pos: 0.5, hex: '#AC7C7F'}
+          - {pos: 0.7, hex: '#88567F'}
+          - {pos: 0.9, hex: '#623B7D'}
     Orange|Liquid Watercolor|33.150: {hex: '#F6A038', method: item-image, chart: liquid-watercolor-corner}
     Orange|Studio Acrylic|22.015: {hex: '#FF4C20', method: item-image, chart: studio-acrylic-label}
     Orange|Textile Color|40.021: {hex: '#D95B07', method: item-image, chart: textile-color-corner}
@@ -634,6 +819,20 @@ vallejo:
     Payne's Grey|Fluid Acrylic|68.412: {hex: '#034B59', method: item-image, chart: fluid-acrylic-corner}
     Payne's Grey|Studio Acrylic|22.050: {hex: '#1F2428', method: item-image, chart: studio-acrylic-label}
     Peach|Textile Color|40.014: {hex: '#F8CCD9', method: item-image, chart: textile-color-corner}
+    Pearl/Violet|The Shifters|77.007:
+      hex: '#A88D9B'
+      method: grid-image
+      chart: catalogue-2026-shifters
+      page: 85
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#C9B997'}
+          - {pos: 0.3, hex: '#BAA5A8'}
+          - {pos: 0.5, hex: '#A88D9B'}
+          - {pos: 0.7, hex: '#8E6898'}
+          - {pos: 0.9, hex: '#794690'}
     Permanent Green|Artist Acrylic|16.409: {hex: '#176B36', method: item-image, chart: artist-acrylic-label}
     Permanent Green|Fluid Acrylic|68.409: {hex: '#009D56', method: item-image, chart: fluid-acrylic-corner}
     Permanent Green|Studio Acrylic|22.007: {hex: '#0A5D33', method: item-image, chart: studio-acrylic-label}
@@ -692,6 +891,20 @@ vallejo:
     Red Ink|WizKids Premium Paints|80.086: {hex: '#E73446', method: pdf-chart, chart: catalogue-2026-wizkids, page: 61}
     Red Iron Oxide|Studio Acrylic|22.010: {hex: '#7E2F25', method: item-image, chart: studio-acrylic-label}
     Red Wash|WizKids Premium Paints|80.206: {hex: '#D76A8D', method: pdf-chart, chart: catalogue-2026-wizkids, page: 61}
+    Red/Gold|The Shifters|77.016:
+      hex: '#D4A58E'
+      method: grid-image
+      chart: catalogue-2026-shifters
+      page: 85
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#EA7E99'}
+          - {pos: 0.3, hex: '#DEA29A'}
+          - {pos: 0.5, hex: '#D4A58E'}
+          - {pos: 0.7, hex: '#C4A671'}
+          - {pos: 0.9, hex: '#B3A753'}
     Red|Textile Color|40.022: {hex: '#E73438', method: item-image, chart: textile-color-corner}
     Rich Brown|Squidmar Color|74.240: {hex: '#B86D45', method: item-image, chart: squidmar-corner}
     River Water|Diorama FX|26.224: {hex: '#534B30', method: pdf-chart, chart: cc331-diorama-fx, page: 1, confidence: medium}
@@ -737,6 +950,20 @@ vallejo:
     Sepia|Liquid Watercolor|33.660: {hex: '#605A32', method: item-image, chart: liquid-watercolor-corner}
     Sick Green|D&D Prismatic Paint|92.029: {hex: '#4D6F53', method: item-image, chart: prismatic-drop}
     Sienna|Textile Color|40.062: {hex: '#DF7B00', method: item-image, chart: textile-color-corner}
+    Silver/Pink|The Shifters|77.012:
+      hex: '#906A73'
+      method: grid-image
+      chart: catalogue-2026-shifters
+      page: 85
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#68623C'}
+          - {pos: 0.3, hex: '#8D7E6C'}
+          - {pos: 0.5, hex: '#906A73'}
+          - {pos: 0.7, hex: '#926875'}
+          - {pos: 0.9, hex: '#98597C'}
     Silver|Artist Acrylic|16.701:
       hex: '#88898E'
       method: item-image
@@ -820,6 +1047,20 @@ vallejo:
     Transparent Water|Diorama FX|26.201: {hex: '#E7ECF1', method: pdf-chart, chart: cc331-diorama-fx, page: 1}
     Tropical Blue|Diorama FX|26.223: {hex: '#036A60', method: pdf-chart, chart: cc331-diorama-fx, page: 1}
     Tulip Fever|Squidmar Color|74.219: {hex: '#A986BC', method: item-image, chart: squidmar-corner}
+    Turquoise/Violet|The Shifters|77.009:
+      hex: '#716D95'
+      method: grid-image
+      chart: catalogue-2026-shifters
+      page: 85
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#367784'}
+          - {pos: 0.3, hex: '#637996'}
+          - {pos: 0.5, hex: '#716D95'}
+          - {pos: 0.7, hex: '#6E4988'}
+          - {pos: 0.9, hex: '#783585'}
     Turquoise|Liquid Watercolor|33.450: {hex: '#10718A', method: item-image, chart: liquid-watercolor-corner}
     Turquoise|Textile Color|40.049: {hex: '#00886A', method: item-image, chart: textile-color-corner}
     Turquoise|WizKids Premium Paints|80.024: {hex: '#006E7D', method: pdf-chart, chart: catalogue-2026-wizkids, page: 61}
@@ -859,6 +1100,20 @@ vallejo:
     Violet Brown|Liquid Watercolor|33.630: {hex: '#8C3F3A', method: item-image, chart: liquid-watercolor-corner}
     Violet Ink|WizKids Premium Paints|80.087: {hex: '#6B2F88', method: pdf-chart, chart: catalogue-2026-wizkids, page: 61}
     Violet Red|Liquid Watercolor|33.260: {hex: '#B82A8B', method: item-image, chart: liquid-watercolor-corner}
+    Violet/Old Copper|The Shifters|77.001:
+      hex: '#8F4F6E'
+      method: grid-image
+      chart: catalogue-2026-shifters
+      page: 85
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#5B3376'}
+          - {pos: 0.3, hex: '#8A5979'}
+          - {pos: 0.5, hex: '#8F4F6E'}
+          - {pos: 0.7, hex: '#91514F'}
+          - {pos: 0.9, hex: '#925040'}
     Violet|Liquid Watercolor|33.310: {hex: '#60529E', method: item-image, chart: liquid-watercolor-corner}
     Violet|Textile Color|40.036: {hex: '#52257A', method: item-image, chart: textile-color-corner}
     Vomitous Green|Squidmar Color|74.233: {hex: '#A29340', method: item-image, chart: squidmar-corner}

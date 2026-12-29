@@ -14,7 +14,35 @@ scale75:
       sourceSha256: 5984a26dc981babdf51b2b31d4f409d7827e11089b8b34f82096ec0da8f51440
   colours:
     Aluminium|Drop & Paint|SDP-108: {hex: '#B6B7C1', method: item-image, chart: dropper-drop-and-paint}
+    Amber Alchemy|Metal N Alchemy Range|SC-93:
+      method: item-image
+      chart: stroke-metal-n-alchemy
+      source: https://cdn.shopify.com/s/files/1/0932/5975/9959/files/4561.jpg
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#C9965B'}
+          - {pos: 0.3, hex: '#CF9F67'}
+          - {pos: 0.5, hex: '#D8AF7F'}
+          - {pos: 0.7, hex: '#E1BF94'}
+          - {pos: 0.9, hex: '#E8CBA6'}
     Amber Metal|Drop & Paint|SDP-127: {hex: '#C19C6A', method: item-image, chart: dropper-drop-and-paint}
+    Amethyst Alchemy|Metal N Alchemy Range|SC-70:
+      method: item-image
+      chart: stroke-metal-n-alchemy
+      source: https://cdn.shopify.com/s/files/1/0932/5975/9959/files/4591.jpg
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#7C6E9D'}
+          - {pos: 0.3, hex: '#8A7BAE'}
+          - {pos: 0.5, hex: '#9B8BC2'}
+          - {pos: 0.7, hex: '#AE9DD7'}
+          - {pos: 0.9, hex: '#C0ADDC'}
     Amethyst Lillac|Scalecolor Games|SCG-11: {hex: '#7C8BCE', method: item-image, chart: dropper-scalecolor-games}
     Anger Crimson|Scalecolor Games|SCG-03: {hex: '#E43548', method: item-image, chart: dropper-scalecolor-games}
     Anthracite Grey|Scale Color Range|SC-04: {hex: '#373B44', method: item-image, chart: dropper-scale-color}
@@ -35,6 +63,20 @@ scale75:
     Black Hole|Mystic Colors|SMC-02: {hex: '#1D1D1B', method: grid-image, chart: celestial-vault, page: 0}
     Black Jungle Green|Drop & Paint|SDP-74: {hex: '#3E564E', method: item-image, chart: dropper-drop-and-paint}
     Black Metal|Drop & Paint|SDP-105: {hex: '#4C4F58', method: item-image, chart: dropper-drop-and-paint}
+    Black Metal|Metal N Alchemy Range|SC-63:
+      method: item-image
+      chart: stroke-metal-n-alchemy
+      source: https://cdn.shopify.com/s/files/1/0932/5975/9959/files/4605.jpg
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#3F3D3E'}
+          - {pos: 0.3, hex: '#494748'}
+          - {pos: 0.5, hex: '#535254'}
+          - {pos: 0.7, hex: '#818087'}
+          - {pos: 0.9, hex: '#A4A4AA'}
     Black|Drop & Paint|SDP-16: {hex: '#25272B', method: item-image, chart: dropper-drop-and-paint}
     Blood & Wine Red|Scalecolor Games|SCG-02: {hex: '#D32629', method: item-image, chart: dropper-scalecolor-games}
     Blood Red|Drop & Paint|SDP-36: {hex: '#EC3C3E', method: item-image, chart: dropper-drop-and-paint}
@@ -75,7 +117,38 @@ scale75:
     Ceres Olive|Mystic Colors|SMC-15: {hex: '#7B772E', method: grid-image, chart: celestial-vault, page: 0}
     Chalk Blue|Drop & Paint|SDP-26: {hex: '#C5E5FA', method: item-image, chart: dropper-drop-and-paint}
     Chocolate Brown|Drop & Paint|SDP-82: {hex: '#6C3B38', method: item-image, chart: dropper-drop-and-paint}
+    Citrine Alchemy|Metal N Alchemy Range|SC-75:
+      method: item-image
+      chart: stroke-metal-n-alchemy
+      source: https://cdn.shopify.com/s/files/1/0932/5975/9959/files/4581.jpg
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#E9D49B'}
+          - {pos: 0.3, hex: '#ECD7A0'}
+          - {pos: 0.5, hex: '#EFDDAC'}
+          - {pos: 0.7, hex: '#F1E2B6'}
+          - {pos: 0.9, hex: '#F4E6C2'}
     Cobalt Blue Light (hue)|Scalecolor Floww|SFL-04: {hex: '#322CBB', method: item-image, chart: tube-floww}
+    Cobalt Metal|Metal N Alchemy Range|SC-68:
+      method: item-image
+      chart: stroke-metal-n-alchemy
+      source: https://cdn.shopify.com/s/files/1/0932/5975/9959/files/4595.jpg
+      hasSheen: false
+    Cokum Copper|Fantasy & Games Range|SFG-38:
+      method: item-image
+      chart: stroke-fantasy-games
+      source: https://cdn.shopify.com/s/files/1/0932/5975/9959/files/4674.jpg
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#905515'}
+          - {pos: 0.3, hex: '#A45E0F'}
+          - {pos: 0.5, hex: '#AC640E'}
+          - {pos: 0.7, hex: '#B66C0B'}
+          - {pos: 0.9, hex: '#C67F00'}
     Cold Pink|Drop & Paint|SDP-51: {hex: '#C75089', method: item-image, chart: dropper-drop-and-paint}
     Cold Skin|Drop & Paint|SDP-06: {hex: '#F9DEEA', method: item-image, chart: dropper-drop-and-paint}
     Comet Graphite|Mystic Colors|SMC-17: {hex: '#56534D', method: grid-image, chart: celestial-vault-metallics-inks-fluor, page: 0}
@@ -94,6 +167,19 @@ scale75:
     Dark Peony Purple|Scalecolor Games|SCG-10: {hex: '#9A2A3A', method: item-image, chart: dropper-scalecolor-games}
     Dark Prussian Blue|Drop & Paint|SDP-21: {hex: '#2C3249', method: item-image, chart: dropper-drop-and-paint}
     Dark Violet|Drop & Paint|SDP-52: {hex: '#B33966', method: item-image, chart: dropper-drop-and-paint}
+    Decayed Metal|Metal N Alchemy Range|SC-87:
+      method: item-image
+      chart: stroke-metal-n-alchemy
+      source: https://cdn.shopify.com/s/files/1/0932/5975/9959/files/7491.jpg
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#664733'}
+          - {pos: 0.3, hex: '#735039'}
+          - {pos: 0.5, hex: '#825A41'}
+          - {pos: 0.7, hex: '#8F6347'}
+          - {pos: 0.9, hex: '#A16F50'}
     Deep Blue|Drop & Paint|SDP-23: {hex: '#2E49B7', method: item-image, chart: dropper-drop-and-paint}
     Diabolic Orange|Drop & Paint|SDP-61: {hex: '#EF9246', method: item-image, chart: dropper-drop-and-paint}
     Dried Lavender|Scalecolor Games|SCG-31: {hex: '#9CADCB', method: item-image, chart: dropper-scalecolor-games}
@@ -102,14 +188,68 @@ scale75:
     Dunkelbraun|Warfront Range|SW-05: {hex: '#51423E', method: item-image, chart: dropper-warfront}
     Dunkelgelb|Warfront Range|SW-00: {hex: '#D2BA2C', method: item-image, chart: dropper-warfront}
     Dunkelgrau|Warfront Range|SW-04: {hex: '#4A4E52', method: item-image, chart: dropper-warfront}
+    Dwarven Gold|Metal N Alchemy Range|SC-73:
+      method: item-image
+      chart: stroke-metal-n-alchemy
+      source: https://cdn.shopify.com/s/files/1/0932/5975/9959/files/4585.jpg
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#A3701C'}
+          - {pos: 0.3, hex: '#B27B27'}
+          - {pos: 0.5, hex: '#C48A2F'}
+          - {pos: 0.7, hex: '#D09936'}
+          - {pos: 0.9, hex: '#D8A745'}
     Ego Green|Scalecolor Games|SCG-43: {hex: '#1A3F4A', method: item-image, chart: dropper-scalecolor-games}
     Egoism Grey|Scalecolor Games|SCG-42: {hex: '#272B3C', method: item-image, chart: dropper-scalecolor-games}
+    Elven Gold|Metal N Alchemy Range|SC-74:
+      method: item-image
+      chart: stroke-metal-n-alchemy
+      source: https://cdn.shopify.com/s/files/1/0932/5975/9959/files/4583.jpg
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#94680C'}
+          - {pos: 0.3, hex: '#A07315'}
+          - {pos: 0.5, hex: '#AD7E16'}
+          - {pos: 0.7, hex: '#C18F10'}
+          - {pos: 0.9, hex: '#D5A114'}
+    Emerald Alchemy|Metal N Alchemy Range|SC-69:
+      method: item-image
+      chart: stroke-metal-n-alchemy
+      source: https://cdn.shopify.com/s/files/1/0932/5975/9959/files/4593.jpg
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#80A894'}
+          - {pos: 0.3, hex: '#88AF9C'}
+          - {pos: 0.5, hex: '#90B5A4'}
+          - {pos: 0.7, hex: '#99BBAC'}
+          - {pos: 0.9, hex: '#A7C5B8'}
     Emerald Green|Drop & Paint|SDP-77: {hex: '#30786F', method: item-image, chart: dropper-drop-and-paint}
     Eryn Green|Scalecolor Games|SCG-17: {hex: '#243A35', method: item-image, chart: dropper-scalecolor-games}
     Field Grey|Scale Color Range|SC-46: {hex: '#596558', method: item-image, chart: dropper-scale-color}
     Fiji Blue|Drop & Paint|SDP-27: {hex: '#6AE3F3', method: item-image, chart: dropper-drop-and-paint}
     Forest Blue|Drop & Paint|SDP-32: {hex: '#3363AB', method: item-image, chart: dropper-drop-and-paint}
     Fremen Blue|Scalecolor Games|SCG-29: {hex: '#1AA5DE', method: item-image, chart: dropper-scalecolor-games}
+    Garnet Alchemy|Metal N Alchemy Range|SC-89:
+      method: item-image
+      chart: stroke-metal-n-alchemy
+      source: https://cdn.shopify.com/s/files/1/0932/5975/9959/files/4569.jpg
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#973F49'}
+          - {pos: 0.3, hex: '#9E4952'}
+          - {pos: 0.5, hex: '#A4535E'}
+          - {pos: 0.7, hex: '#AC5E6A'}
+          - {pos: 0.9, hex: '#B86E7B'}
     Garnet Metal|Drop & Paint|SDP-123: {hex: '#AA5450', method: item-image, chart: dropper-drop-and-paint}
     Gelbbraun|Warfront Range|SW-06: {hex: '#B39759', method: item-image, chart: dropper-warfront}
     Gemini Blue|Mystic Colors|SMC-06: {hex: '#322783', method: grid-image, chart: celestial-vault, page: 0}
@@ -130,6 +270,19 @@ scale75:
     Grey Fox|Drop & Paint|SDP-95: {hex: '#D6D0D1', method: item-image, chart: dropper-drop-and-paint}
     Greyish Blue|Drop & Paint|SDP-28: {hex: '#D2EFFA', method: item-image, chart: dropper-drop-and-paint}
     Greyish Green|Drop & Paint|SDP-78: {hex: '#C7D1B6', method: item-image, chart: dropper-drop-and-paint}
+    Heavy Metal|Metal N Alchemy Range|SC-65:
+      method: item-image
+      chart: stroke-metal-n-alchemy
+      source: https://cdn.shopify.com/s/files/1/0932/5975/9959/files/4601.jpg
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#9C9D9C'}
+          - {pos: 0.3, hex: '#A6A7A6'}
+          - {pos: 0.5, hex: '#AEB0AF'}
+          - {pos: 0.7, hex: '#B8B9B8'}
+          - {pos: 0.9, hex: '#C5C6C5'}
     Honey|Scalecolor Games|SCG-38: {hex: '#D7A225', method: item-image, chart: dropper-scalecolor-games}
     Hubris Grey|Scalecolor Games|SCG-47: {hex: '#D0CFD0', method: item-image, chart: dropper-scalecolor-games}
     Imperial Red|Drop & Paint|SDP-35: {hex: '#F67657', method: item-image, chart: dropper-drop-and-paint}
@@ -151,6 +304,19 @@ scale75:
     Juno Green|Mystic Colors|SMC-04: {hex: '#63AD30', method: grid-image, chart: celestial-vault, page: 0}
     Jupiter Brown|Mystic Colors|SMC-12: {hex: '#C85A1B', method: grid-image, chart: celestial-vault, page: 0}
     King Purple|Scalecolor Games|SCG-01: {hex: '#5F1D2A', method: item-image, chart: dropper-scalecolor-games}
+    Kunzite Alchemy|Metal N Alchemy Range|SC-77:
+      method: item-image
+      chart: stroke-metal-n-alchemy
+      source: https://cdn.shopify.com/s/files/1/0932/5975/9959/files/4577.jpg
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#B76493'}
+          - {pos: 0.3, hex: '#C0729F'}
+          - {pos: 0.5, hex: '#C67EA8'}
+          - {pos: 0.7, hex: '#CB89B0'}
+          - {pos: 0.9, hex: '#D296BA'}
     Kunzite Gold|Drop & Paint|SDP-119: {hex: '#B2AF89', method: item-image, chart: dropper-drop-and-paint}
     Lavender|Drop & Paint|SDP-56: {hex: '#D0A3DD', method: item-image, chart: dropper-drop-and-paint}
     Lazy Blue|Scalecolor Games|SCG-32: {hex: '#1AC4D9', method: item-image, chart: dropper-scalecolor-games}
@@ -181,18 +347,58 @@ scale75:
     Modesty Black|Scalecolor Games|SCG-41: {hex: '#1A1B1C', method: item-image, chart: dropper-scalecolor-games}
     Moist Soil|Scalecolor Floww|SFL-15: {hex: '#533828', method: item-image, chart: tube-floww}
     Moon Metal|Drop & Paint|SDP-128: {hex: '#C1AF95', method: item-image, chart: dropper-drop-and-paint}
+    Moonstone Alchemy|Metal N Alchemy Range|SC-94:
+      method: item-image
+      chart: stroke-metal-n-alchemy
+      source: https://cdn.shopify.com/s/files/1/0932/5975/9959/files/4559.jpg
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#9D714E'}
+          - {pos: 0.3, hex: '#A57D5A'}
+          - {pos: 0.5, hex: '#AD8665'}
+          - {pos: 0.7, hex: '#B38F70'}
+          - {pos: 0.9, hex: '#BC9A7C'}
     Morcilla Brown|Scalecolor Games|SCG-33: {hex: '#492E2C', method: item-image, chart: dropper-scalecolor-games}
     Moss Green|Drop & Paint|SDP-72: {hex: '#54774A', method: item-image, chart: dropper-drop-and-paint}
     Mummy White|Drop & Paint|SDP-101: {hex: '#F2EECD', method: item-image, chart: dropper-drop-and-paint}
     Natural Purple|Drop & Paint|SDP-54: {hex: '#998BC3', method: item-image, chart: dropper-drop-and-paint}
     Natural Shade|Drop & Paint|SDP-87: {hex: '#A86C48', method: item-image, chart: dropper-drop-and-paint}
     Navy Blue|Drop & Paint|SDP-22: {hex: '#324D5E', method: item-image, chart: dropper-drop-and-paint}
+    Necro Gold|Metal N Alchemy Range|SC-71:
+      method: item-image
+      chart: stroke-metal-n-alchemy
+      source: https://cdn.shopify.com/s/files/1/0932/5975/9959/files/4589.jpg
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#48370A'}
+          - {pos: 0.3, hex: '#56420D'}
+          - {pos: 0.5, hex: '#644E10'}
+          - {pos: 0.7, hex: '#876B18'}
+          - {pos: 0.9, hex: '#9A7C24'}
     New Gold|Drop & Paint|SDP-116: {hex: '#D1C488', method: item-image, chart: dropper-drop-and-paint}
     Nightmare Violet|Scalecolor Games|SCG-26: {hex: '#48226F', method: item-image, chart: dropper-scalecolor-games}
     Nostalgia Ochre|Drop & Paint|SDP-64: {hex: '#E3CD48', method: item-image, chart: dropper-drop-and-paint}
     Nostalgia Yellow|Drop & Paint|SDP-48: {hex: '#F8F3A3', method: item-image, chart: dropper-drop-and-paint}
     Ocean Grey|Warfront Range|SW-49: {hex: '#596B83', method: item-image, chart: dropper-warfront}
     Old Copper|Drop & Paint|SDP-122: {hex: '#AD8549', method: item-image, chart: dropper-drop-and-paint}
+    Old Copper|Metal N Alchemy Range|SC-88:
+      method: item-image
+      chart: stroke-metal-n-alchemy
+      source: https://cdn.shopify.com/s/files/1/0932/5975/9959/files/4571.jpg
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#72492F'}
+          - {pos: 0.3, hex: '#7B5338'}
+          - {pos: 0.5, hex: '#845C41'}
+          - {pos: 0.7, hex: '#8E684D'}
+          - {pos: 0.9, hex: '#9A7559'}
     Old Metal|Drop & Paint|SDP-121: {hex: '#6A4F2A', method: item-image, chart: dropper-drop-and-paint}
     Olive Green|Drop & Paint|SDP-79: {hex: '#B9C359', method: item-image, chart: dropper-drop-and-paint}
     Olive Green|Scalecolor Floww|SFL-11: {hex: '#4E743A', method: item-image, chart: tube-floww}
@@ -210,6 +416,20 @@ scale75:
     Pastel Violet|Drop & Paint|SDP-103: {hex: '#E9D8F0', method: item-image, chart: dropper-drop-and-paint}
     Pastel Yellow|Drop & Paint|SDP-102: {hex: '#F3F4D6', method: item-image, chart: dropper-drop-and-paint}
     Pear Green|Drop & Paint|SDP-75: {hex: '#E6F0B3', method: item-image, chart: dropper-drop-and-paint}
+    Peridot Alchemy|Metal N Alchemy Range|SC-78:
+      method: item-image
+      chart: stroke-metal-n-alchemy
+      source: https://cdn.shopify.com/s/files/1/0932/5975/9959/files/4575.jpg
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#766B37'}
+          - {pos: 0.3, hex: '#817743'}
+          - {pos: 0.5, hex: '#8D8351'}
+          - {pos: 0.7, hex: '#988F5E'}
+          - {pos: 0.9, hex: '#A59C6C'}
     Persian Yellow|Scalecolor Floww|SFL-08: {hex: '#D67311', method: item-image, chart: tube-floww}
     Petroleum Grey|Scale Color Range|SC-57: {hex: '#403839', method: item-image, chart: dropper-scale-color}
     Pine Green|Drop & Paint|SDP-69: {hex: '#364642', method: item-image, chart: dropper-drop-and-paint}
@@ -222,6 +442,19 @@ scale75:
     Primary Yellow|Drop & Paint|SDP-09: {hex: '#FBF850', method: item-image, chart: dropper-drop-and-paint}
     Prussian Blue|Scalecolor Floww|SFL-09: {hex: '#144A73', method: item-image, chart: tube-floww}
     Pure Copper|Drop & Paint|SDP-125: {hex: '#C38856', method: item-image, chart: dropper-drop-and-paint}
+    Pure Copper|Metal N Alchemy Range|SC-91:
+      method: item-image
+      chart: stroke-metal-n-alchemy
+      source: https://cdn.shopify.com/s/files/1/0932/5975/9959/files/4565.jpg
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#B46F4D'}
+          - {pos: 0.3, hex: '#B97452'}
+          - {pos: 0.5, hex: '#BC7756'}
+          - {pos: 0.7, hex: '#C17C5A'}
+          - {pos: 0.9, hex: '#CA8563'}
     Purplish Metal|Drop & Paint|SDP-112: {hex: '#AEA6C4', method: item-image, chart: dropper-drop-and-paint}
     Rainy Grey|Scale Color Range|SC-60: {hex: '#757474', method: item-image, chart: dropper-scale-color}
     Raw Umber|Scalecolor Floww|SFL-20: {hex: '#67462F', method: item-image, chart: tube-floww}
@@ -234,6 +467,19 @@ scale75:
     Rogue Grey|Scalecolor Games|SCG-45: {hex: '#375359', method: item-image, chart: dropper-scalecolor-games}
     Rotbraun Primer|Warfront Range|SW-03: {hex: '#954847', method: item-image, chart: dropper-warfront}
     Rotbraun|Warfront Range|SW-02: {hex: '#705639', method: item-image, chart: dropper-warfront}
+    Ruby Alchemy|Metal N Alchemy Range|SC-90:
+      method: item-image
+      chart: stroke-metal-n-alchemy
+      source: https://cdn.shopify.com/s/files/1/0932/5975/9959/files/4567.jpg
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#D04B56'}
+          - {pos: 0.3, hex: '#D55660'}
+          - {pos: 0.5, hex: '#D9606A'}
+          - {pos: 0.7, hex: '#DE6E79'}
+          - {pos: 0.9, hex: '#E37B85'}
     Ruby Metal|Drop & Paint|SDP-124: {hex: '#C6879B', method: item-image, chart: dropper-drop-and-paint}
     Rusty Brown|Scalecolor Floww|SFL-19: {hex: '#995B35', method: item-image, chart: tube-floww}
     Sagittarius Fuchsia|Mystic Colors|SMC-11: {hex: '#C6067F', method: grid-image, chart: celestial-vault, page: 0}
@@ -261,8 +507,35 @@ scale75:
     Tanned Skin|Drop & Paint|SDP-03: {hex: '#F9BFA6', method: item-image, chart: dropper-drop-and-paint}
     Taurus Emerald|Mystic Colors|SMC-05: {hex: '#007548', method: grid-image, chart: celestial-vault, page: 0}
     Tengu Red|Scalecolor Games|SCG-04: {hex: '#E44D24', method: item-image, chart: dropper-scalecolor-games}
+    Thrash Metal|Metal N Alchemy Range|SC-64:
+      method: item-image
+      chart: stroke-metal-n-alchemy
+      source: https://cdn.shopify.com/s/files/1/0932/5975/9959/files/4603.jpg
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#61584A'}
+          - {pos: 0.3, hex: '#6B6253'}
+          - {pos: 0.5, hex: '#746B5C'}
+          - {pos: 0.7, hex: '#847968'}
+          - {pos: 0.9, hex: '#978B78'}
     Titanium White|Scalecolor Floww|SFL-01: {hex: '#F1F1F2', method: item-image, chart: tube-floww}
     Toad Green|Scalecolor Floww|SFL-13: {hex: '#165E2D', method: item-image, chart: tube-floww}
+    Tourmaline Alchemy|Metal N Alchemy Range|SC-76:
+      method: item-image
+      chart: stroke-metal-n-alchemy
+      source: https://cdn.shopify.com/s/files/1/0932/5975/9959/files/4579.jpg
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#DE726D'}
+          - {pos: 0.3, hex: '#E27B77'}
+          - {pos: 0.5, hex: '#E48380'}
+          - {pos: 0.7, hex: '#E68C8A'}
+          - {pos: 0.9, hex: '#EA9897'}
     Turquoise Blue|Scalecolor Floww|SFL-06: {hex: '#029784', method: item-image, chart: tube-floww}
     Turquoise|Drop & Paint|SDP-18: {hex: '#1DC9E2', method: item-image, chart: dropper-drop-and-paint}
     U.f.o. Grey|Drop & Paint|SDP-92: {hex: '#D0D1D3', method: item-image, chart: dropper-drop-and-paint}
@@ -273,8 +546,35 @@ scale75:
     Venus Blue|Drop & Paint|SDP-29: {hex: '#7391E0', method: item-image, chart: dropper-drop-and-paint}
     Vermilion|Scalecolor Floww|SFL-03: {hex: '#EB1B27', method: item-image, chart: tube-floww}
     Vesta Coral|Mystic Colors|SMC-24: {hex: '#E6005B', method: grid-image, chart: celestial-vault-metallics-inks-fluor, page: 0}
+    Victorian Brass|Metal N Alchemy Range|SC-92:
+      method: item-image
+      chart: stroke-metal-n-alchemy
+      source: https://cdn.shopify.com/s/files/1/0932/5975/9959/files/4563.jpg
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#7B4A1E'}
+          - {pos: 0.3, hex: '#865629'}
+          - {pos: 0.5, hex: '#916435'}
+          - {pos: 0.7, hex: '#9B6F3F'}
+          - {pos: 0.9, hex: '#A87D4E'}
     Victorian Flesh|Scalecolor Games|SCG-16: {hex: '#E4DCC5', method: item-image, chart: dropper-scalecolor-games}
     Viking Gold|Drop & Paint|SDP-114: {hex: '#BAA773', method: item-image, chart: dropper-drop-and-paint}
+    Viking Gold|Metal N Alchemy Range|SC-72:
+      method: item-image
+      chart: stroke-metal-n-alchemy
+      source: https://cdn.shopify.com/s/files/1/0932/5975/9959/files/4587.jpg
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#594525'}
+          - {pos: 0.3, hex: '#674F2C'}
+          - {pos: 0.5, hex: '#7A5F36'}
+          - {pos: 0.7, hex: '#A38148'}
+          - {pos: 0.9, hex: '#BD975B'}
     Violet Blue|Drop & Paint|SDP-31: {hex: '#4F498D', method: item-image, chart: dropper-drop-and-paint}
     Violet Grey|Drop & Paint|SDP-96: {hex: '#7D788F', method: item-image, chart: dropper-drop-and-paint}
     Violet Ink|Artist Range|SART-78: {hex: '#543C6F', method: item-image, chart: bottle-artist-inks}

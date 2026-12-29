@@ -6276,6 +6276,15 @@ paints:
       set: Mirror Paint
       hex: '#51524D'
       hexBasis: chart
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#393A42'}
+          - {pos: 0.3, hex: '#5B5A60'}
+          - {pos: 0.5, hex: '#8C8D8C'}
+          - {pos: 0.7, hex: '#B0B2AD'}
+          - {pos: 0.9, hex: '#DCDDD4'}
       volumeMl: 10
       container: bottle
       type: Metallic
