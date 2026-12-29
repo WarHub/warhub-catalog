@@ -74,3 +74,4 @@ expected:
   - {name: a code that the maker does not have, sku: C99, url: 'https://other/7', source: other, reason: 'store-only code (tool/finish, or a range the catalog lacks)'}
   - {name: a tool, sku: MT606, url: 'https://other/6', source: other, reason: 'store-only code (tool/finish, or a range the catalog lacks)'}
   - {name: an article with a barcode for its number, sku: '4973028001068', url: 'https://other/8', source: other, reason: 'store-only code (tool/finish, or a range the catalog lacks)'}
+  - {name: null, sku: '999', url: 'https://maker/chart.pdf', source: mr-hobby-chart, reason: 'the list says that it is Matte, and no paint has the code'}

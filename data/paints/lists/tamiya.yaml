@@ -12,6 +12,11 @@
 # because a paint of the same name stands in the same range under a number of its own: 89922 Bright mica red (PS-60), 89925
 # Dark blue (69944), 89964 Metallic orange (TS-92), 89974 Cobalt green (TS-102).
 #
+# `finishes` says how the lacquers and the sprays dry. The lacquers have it from a column of Tamiya's own list. A TS spray has it from
+# its page at tamiya.com where that says so, else, like the AS sprays, from its name in the shop of Tamiya's German distributor.
+# Metals are left out: they are metallic first. So are four on which the two disagree: TS-78, which its page calls glossy
+# and the shop flat, and AS-2, AS-21 and AS-29, flat in the shop, whose lacquers LP-31 to LP-33 Tamiya lists as semi-gloss.
+#
 # Read by `warhub paints`. All other paints are read from the maker's shop (the source mfr-tamiya).
 tamiya:
   source: tamiya-catalogue
@@ -25,6 +30,25 @@ tamiya:
     - title: TamiyaBase, polycarbonate paints and sprays for a time only
       url: https://tamiyabase.com/paint/82010-820xx
       read: '2026-12-28'
+    - title: Tamiya Color Lacquer Paint, the list of April 2024
+      url: https://www.tamiya.com/cms/img/usr/inst/paints/202404_lp.pdf
+      page: https://www.tamiya.com/japan/newstopics/2017/1116lacquer_paint/index.html
+      read: '2026-12-29'
+    - title: Tamiya sprays in the shop of the German distributor
+      url: https://www.tamiya.de/tamiya_en/categories/colours-paints-airbrushes/ts-spray-colours/
+      read: '2026-12-29'
+  finishes:
+    Gloss: [LP-1, LP-2, LP-6, LP-7, LP-8, LP-9, LP-21, LP-39, LP-45, LP-50, LP-51, LP-52, LP-53, LP-67, LP-68, LP-69, LP-81,
+            LP-82, LP-83, TS-7, TS-8, TS-9, TS-10, TS-11, TS-12, TS-13, TS-14, TS-15, TS-16, TS-22, TS-23, TS-24, TS-25,
+            TS-26, TS-31, TS-34, TS-35, TS-36, TS-37, TS-41, TS-43, TS-44, TS-47, TS-49, TS-55, TS-56, TS-57, TS-71, TS-72,
+            TS-73, TS-74, TS-93, TS-96, TS-98, TS-101, TS-102]
+    Satin: [LP-5, LP-24, LP-31, LP-32, LP-33]
+    Matte: [LP-3, LP-4, LP-12, LP-13, LP-14, LP-15, LP-16, LP-17, LP-18, LP-23, LP-25, LP-26, LP-27, LP-28, LP-29, LP-30,
+            LP-34, LP-35, LP-36, LP-37, LP-55, LP-56, LP-57, LP-58, LP-59, LP-60, LP-64, LP-65, LP-66, LP-73, LP-74, LP-75,
+            LP-76, LP-77, LP-78, LP-79, LP-80, LP-84, LP-85, AS-1, AS-3, AS-4, AS-5, AS-6, AS-7, AS-8, AS-9, AS-10, AS-11,
+            AS-13, AS-14, AS-15, AS-16, AS-17, AS-18, AS-19, AS-20, AS-22, AS-23, AS-24, AS-25, AS-26, AS-27, AS-28, AS-30,
+            AS-31, AS-32, TS-1, TS-2, TS-3, TS-4, TS-28, TS-32, TS-33, TS-46, TS-48, TS-61, TS-62, TS-63, TS-66, TS-67,
+            TS-69, TS-70, TS-82, TS-99]
   ranges:
     # "For brushing and for airbrushing."
     - set: Polycarbonate Paint

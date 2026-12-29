@@ -49,6 +49,16 @@ public class PrintedPaintsTests
     }
 
     [Fact]
+    public void A_finish_of_the_list_is_that_of_every_paint_with_the_code()
+    {
+        var harvest = Read("finishes: {Gloss: [A1, A2], Satin: [A9]}",
+            "rows: {mfr-andrea: [{name: WEISS, sku: A2}]}\narchive: [{name: Black, set: Colors, code: A1}, {name: Black, set: Large Pots, code: A1}, {name: Red, set: Colors, code: A3}]");
+        Assert.Equal([("Black|Colors", "Gloss", "the-list"), ("Black|Large Pots", "Gloss", "the-list")], harvest.Enrich.Select(entry => (entry.Key, entry.Value.Finish, entry.Value.Source)).ToList());
+        Assert.Equal(("Gloss", "mfr-andrea"), (Assert.Single(harvest.Additions).Finish, harvest.Additions[0].Source));
+        Assert.Equal(("A9", "the list says that it is Satin, and no paint has the code"), (Assert.Single(harvest.Candidates).Sku, harvest.Candidates[0].Reason));
+    }
+
+    [Fact]
     public void A_paint_that_the_makers_site_shows_only_in_a_box_is_not_sold_on_its_own() =>
         Assert.False(Assert.Single(Read("ranges: [{set: Colors, paints: {A1: {name: Black}}}]", "rows: {mfr-andrea: [{name: SCHWARZ, sku: A1, hints: {onlyInBox: true}}]}").Additions).SoldSeparately);
 

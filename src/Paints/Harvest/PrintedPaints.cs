@@ -23,7 +23,7 @@ internal static class PrintedPaints
                 VolumeMl = paint.VolumeMl ?? range.VolumeMl,
                 Container = paint.Container ?? range.Container,
                 Type = paint.Type ?? range.Type,
-                Finish = paint.Finish,
+                Finish = paint.Finish ?? brand.List!.Finishes.FirstOrDefault(given => given.Value.Contains(paint.Number ?? paint.Code, StringComparer.Ordinal)).Key,
                 Metallic = paint.Metallic,
                 Opacity = paint.Opacity,
                 SoldSeparately = range.SoldSeparately,
@@ -47,6 +47,20 @@ internal static class PrintedPaints
             if (brand.AsPublished(paint).Name is var name && name != paint.Name)
                 brand.Refuse(paint.Name, paint.ProductCode, paint.SourceUrl, paint.Source, $"the paint of this code is published as {name}. If this is its name now, say so under `aliases` in data/paints/overrides.yaml");
         }
+    }
+
+    /// <summary>The finish that the list gives for a code is that of every paint of the code: one paint is sold in jars of two sizes.</summary>
+    public static void GiveFinishes(BrandReading brand)
+    {
+        if (brand.List is not { } list) return;
+        foreach (var (finish, codes) in list.Finishes)
+            foreach (var code in codes)
+            {
+                var entries = brand.Added.Where(entry => entry.Paint.ProductCode == code).Concat(brand.Archive.WithCode(code).Select(brand.EntryOf)).Distinct().ToList();
+                if (entries.Count == 0) brand.Refuse(null, code, PageOf(list), list.Source, $"the list says that it is {finish}, and no paint has the code");
+                foreach (var entry in entries)
+                    entry.Paint = entry.Paint.Or(new() { Name = "", Set = "", ProductCode = code, SourceUrl = PageOf(list), Source = list.Source }) with { Finish = finish, Metallic = null };
+            }
     }
 
     /// <summary>A name alone is a paint of its range only.</summary>

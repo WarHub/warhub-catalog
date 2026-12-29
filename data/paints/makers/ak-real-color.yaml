@@ -6,15 +6,21 @@ hobbies: [scale-models]
 boxesOf: [ak-interactive]
 arcturus: AKRC
 arcturusRepeats: [Real Colors - WWII, Real Colors - Modern, Real Colors - Clear] # all of it stands in Standard, Air or AFV too
+# "Paint adheres and dries perfectly with a soft matt finish", says AK's leaflet on the jars
+# (https://cdn.shopify.com/s/files/1/0689/4354/4640/files/TRIPTICO_RC.pdf), and its catalogue says of the droppers that replace
+# them "New format, same formula". Neither speaks of the cars in Civil or of the clear colours.
 ranges:
-  Real Colors - AFV: {type: Standard, volumeMl: 10, container: jar}
+  Real Colors - AFV: {type: Standard, finish: Matte, volumeMl: 10, container: jar}
   Real Colors - Civil (Dropper): {type: Standard, volumeMl: 10, container: jar}
-  Real Colors - Military (Dropper): {type: Standard, volumeMl: 10, container: jar}
+  Real Colors - Military (Dropper): {type: Standard, finish: Matte, volumeMl: 10, container: jar}
   Real Colors - Standard: {type: Standard, volumeMl: 10, container: jar}
   Real Colors - Standard (Dropper): {type: Standard, volumeMl: 10, container: jar}
   Real Colors - Varnish: {type: Varnish, volumeMl: 10, container: jar}
-  Real Colors - Air: {type: Air, volumeMl: 10, container: jar}
+  Real Colors - Air: {type: Air, finish: Matte, volumeMl: 10, container: jar}
   Real Colors - Thinner: {type: Technical, role: medium, container: bottle}
+names:
+- {finish: Matte, range: Real Colors - Standard, name: '^(?!Clear |.* Varnish)'}
+- {finish: Matte, range: Real Colors - Standard (Dropper), name: '^(?!Clear |.* Varnish)'}
 harvest:
   shop:
     source: mfr-ak-real-color

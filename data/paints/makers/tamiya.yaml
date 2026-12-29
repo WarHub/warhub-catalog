@@ -35,6 +35,9 @@ ranges:
 names:
 - {role: medium, name: '^Chipping liquid$'}
 - {isClear: true, name: '^smoke(\s+(gr[ae]y|blue))?$'}
+# An X is a gloss paint and an XF a flat one, in the markers as in the jars.
+- {finish: Gloss, range: Paint Markers, code: '^X-'}
+- {finish: Matte, range: Paint Markers, code: '^XF-'}
 harvest:
   onlySourceOf: [Acrylics Gloss, Acrylics Flat, Enamels Gloss, Enamels Flat, Polycarbonate Spray, Decoration Color]
   ranges:
