@@ -37,6 +37,7 @@ public sealed record Enrichment
     public string? Type { get; init; }
     public string? Finish { get; init; }
     public bool? Metallic { get; init; }
+    public Opacity? Opacity { get; init; }
     public string? SupersededBy { get; init; }
 }
 
@@ -64,6 +65,7 @@ public sealed record Addition
     public string? Type { get; init; }
     public string? Finish { get; init; }
     public bool? Metallic { get; init; }
+    public Opacity? Opacity { get; init; }
     public bool? SoldSeparately { get; init; }
     public string? SupersededBy { get; init; }
     public StatedBy? StatedBy { get; init; }

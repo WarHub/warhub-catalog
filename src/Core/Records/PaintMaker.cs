@@ -89,6 +89,9 @@ public sealed record PaintRange
     public string? Finish { get; init; }
     /// <summary>Metallics stand among its see-through paints.</summary>
     public bool HasMetallics { get; init; }
+    /// <summary>What all of its paints do, where neither its own name nor theirs says it.</summary>
+    public IReadOnlyList<Effect> Effects { get; init; } = [];
+    public Opacity? Opacity { get; init; }
     /// <summary>The maker has ended it and we have all of it. A paint that the list puts there now belongs to another range and is left out.</summary>
     public bool IsClosed { get; init; }
 }
@@ -106,6 +109,9 @@ public sealed record PaintHint : IJsonOnDeserialized
     public string? Finish { get; init; }
     /// <summary>A clear colour, through which the one below shows.</summary>
     public bool IsClear { get; init; }
+    /// <summary>All that the paint does, whatever its name and range say. An empty list: it only sounds so.</summary>
+    public IReadOnlyList<Effect>? Effects { get; init; }
+    public Opacity? Opacity { get; init; }
 
     void IJsonOnDeserialized.OnDeserialized()
     {

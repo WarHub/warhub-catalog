@@ -43,6 +43,8 @@ published that does not pass them. A few things are worth knowing before you sta
   one. Both stay, each with its own code and barcode.
 - To go from a box of paints to its colours: barcode, `barcodes.json`, product id, `set-contents.json`,
   `paintId`, `paints.json`. Look at `contentSkusFrom` before you take the list for the whole box.
+- `hex` alone does not show a metal, a wash or a paint that shifts its colour. `effects`, `opacity` and `gradient`
+  do: [how to show a paint](data/paints/README.md#how-to-show-a-paint).
 - `equivalents` compare colours by CIEDE2000: the smaller `deltaE`, the closer. Only paints of one kind are
   compared, such as metallics with metallics. `type` and `finish` are worked out from range and name and get
   corrected, so do not use them to recognise a paint.

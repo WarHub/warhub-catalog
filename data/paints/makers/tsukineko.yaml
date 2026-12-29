@@ -10,7 +10,7 @@ ranges:
   All-Purpose Ink: {type: Dye, madeFor: fabric, volumeMl: 15, container: bottle}
   All-Purpose Ink Metallics: {type: Dye, madeFor: fabric, volumeMl: 15, container: bottle, finish: Metallic}
   Radiant Neon: {type: Dye, volumeMl: 15, container: bottle}
-  Fireworks!: {type: Dye, volumeMl: 15, container: spray, finish: Metallic} # shimmer in every colour
+  Fireworks!: {effects: [pearl], type: Dye, volumeMl: 15, container: spray, finish: Metallic} # shimmer in every colour
   irRESISTible: {type: Technical, hasMetallics: true} # raised colour
   Walnut Ink: {type: Dye, volumeMl: 8, container: spray}
   GlazOn: {type: Technical, role: varnish, volumeMl: 15, container: bottle}

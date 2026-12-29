@@ -257,20 +257,20 @@ public sealed class SwatchRunTests : IDisposable
     }
 
     [Fact]
-    public async Task A_colour_that_only_a_shop_states_says_so_and_a_metallic_paint_takes_none()
+    public async Task A_colour_that_only_a_shop_states_says_so_and_a_paint_that_shifts_takes_none()
     {
-        shop.WriteBrand("acme", $"name: One, productCode: '1', {Details("Tins", "")}", $"name: Two, productCode: '2', {Details("Tins", "")}", $"name: Gold, productCode: '3', {Details("Tins", "").Replace("type: x", "type: Metallic", StringComparison.Ordinal)}");
+        shop.WriteBrand("acme", $"name: One, productCode: '1', {Details("Tins", "")}", $"name: Two, productCode: '2', {Details("Tins", "")}", $"name: Shift, productCode: '3', {Details("Tins", "", ", effects: [colour-shift]")}", $"name: Gold, productCode: '4', {Details("Tins", "", ", effects: [metallic]")}");
         shop.Write("paints/lists/acme.yaml", """
             acme:
               source: acme-list
               lists: [{title: List, url: 'http://maker.test/list', read: 2026-01-01}]
-              ranges: [{set: Tins, hexStatedBy: shop, paints: {'1': {name: One, hex: '#aabbcc'}, '2': {name: Two, hex: '#aabbcc', hexStatedBy: community}, '3': {name: Gold, hex: '#aabbcc'}}}]
+              ranges: [{set: Tins, hexStatedBy: shop, paints: {'1': {name: One, hex: '#aabbcc'}, '2': {name: Two, hex: '#aabbcc', hexStatedBy: community}, '3': {name: Shift, hex: '#aabbcc'}, '4': {name: Gold, hex: '#aabbcc'}}}]
 
             """);
         Charts("{id: list, type: stated, source: acme-list}");
         Assert.Equal(0, await shop.Run(offline: true));
-        Assert.Equal([("One|Tins|1", "stated-by-shop"), ("Two|Tins|2", "stated-by-community")], shop.Swatches("acme").Select(entry => (entry.Key, entry.Value.Method)).ToList());
-        Assert.Contains("  list: Gold|Tins|3 is metallic or lets light through", shop.Log, StringComparison.Ordinal);
+        Assert.Equal([("Gold|Tins|4", "stated-by-shop"), ("One|Tins|1", "stated-by-shop"), ("Two|Tins|2", "stated-by-community")], shop.Swatches("acme").Select(entry => (entry.Key, entry.Value.Method)).ToList());
+        Assert.Contains("  list: Shift|Tins|3 is a mirror, shifts or has flakes", shop.Log, StringComparison.Ordinal);
     }
 
     [Fact]

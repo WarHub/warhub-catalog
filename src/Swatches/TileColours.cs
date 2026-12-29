@@ -90,7 +90,7 @@ internal static class TileColours
             SourceSha256 = tile.Sha256,
             Sample = judged.Sample?.Hex,
             Position = judged.Position,
-            Gradient = tile.Shown.Stops.Count == 0 ? null : new Gradient(tile.Shown.Layout == TileLayout.Vertical ? Axis.Vertical : Axis.Horizontal, tile.Shown.Stops),
+            Gradient = tile.Shown.Stops.Count == 0 ? null : new Gradient(tile.Shown.Layout == TileLayout.Vertical ? Axis.Vertical : Axis.Horizontal, Shows.Thickness, tile.Shown.Stops),
         };
     }
 

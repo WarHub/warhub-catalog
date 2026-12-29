@@ -13,7 +13,7 @@ public static class Equivalences
     /// <summary>The formula divides a difference in lightness by this at most, so where that is too far the colour is.</summary>
     private const double MostForLightness = 1.75;
 
-    private enum Kind { Opaque, SeeThrough, Metallic }
+    private enum Kind { Opaque, SeeThrough, Metallic, Pearl, Fluorescent }
 
     /// <param name="Place">Among the paints of its brand by name. Of two that are equally near the first one counts.</param>
     private sealed record Candidate(BrandFile Brand, Paint Paint, Kind Kind, Lab Colour, int Place);
@@ -65,5 +65,8 @@ public static class Equivalences
     }
 
     private static Kind KindOf(PaintMaker maker, Paint paint) =>
-        paint.Details.Finish == Kinds.Metallic ? Kind.Metallic : Kinds.IsSeeThrough(maker, paint) ? Kind.SeeThrough : Kind.Opaque;
+        paint.Details.Effects.Contains(Effect.Fluorescent) ? Kind.Fluorescent
+        : paint.Details.Effects.Contains(Effect.Metallic) ? Kind.Metallic
+        : paint.Details.Effects.Contains(Effect.Pearl) ? Kind.Pearl
+        : Kinds.IsSeeThrough(maker, paint) || paint.Details.Opacity == Opacity.Transparent ? Kind.SeeThrough : Kind.Opaque;
 }

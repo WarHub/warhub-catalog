@@ -25,7 +25,7 @@ ranges:
   Clearcoat: {type: Varnish, role: varnish, container: bottle}
   Accessories: {type: Technical, role: medium, container: bottle}
 names:
-- {type: Colorshift, finish: Metallic, code: '^SP-0(35|53)$'} # "Colorshift Basecoat Paint" says the page
+- {type: Colorshift, finish: Metallic, effects: [colour-shift], code: '^SP-0(35|53)$'} # "Colorshift Basecoat Paint" says the page
 - {range: Colorshift, name: ' PS$', type: Transparent} # "Transparent Pearl Midcoat"
 - {range: Clearcoat, name: '^2K Gloss Black', role: colour, type: Standard}
 - {range: Clearcoat, name: '^2K Gloss Clear (Red|Blue|Yellow)', role: colour, type: Transparent}

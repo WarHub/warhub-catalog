@@ -51,7 +51,7 @@ public static class GridImageReader
         var sample = image.Crop(Part(chart.Sample.X0, chart.Sample.Y0, chart.Sample.X1, chart.Sample.Y1));
         var stops = ReadStops(sample, chart.GradientStops ?? 0);
         var confidence = stops.Count > 0 ? Confidence.High : Reading.ConfidenceOf(sample); // a run of tones is uneven on purpose
-        return new Reading(label, chart.Page ?? 0, sample.Median, confidence, cell) { Stops = stops };
+        return new Reading(label, chart.Page ?? 0, sample.Median, confidence, cell) { Stops = stops, Measured = sample };
     }
 
     private static List<GradientStop> ReadStops(RgbImage sample, int count)

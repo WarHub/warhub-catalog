@@ -41,7 +41,7 @@ public class RefusalTests
         ["a SKU twice"] = (Sample.WithPaint("vale/moss", paint => paint with { Skus = [new() { Code = "V-1" }, new() { Code = "V-1", Region = "JUC" }] }), [$"{Vale}: vale/moss: the SKU V-1 stands twice"]),
         ["a barcode that only a SKU has"] = (Sample.WithPaint("vale/moss", paint => paint with { Skus = [new() { Code = "V-1", Ean = "2000000000060" }] }),
             [$"{Vale}: vale/moss: the barcode 2000000000060 of the SKU V-1 is neither ean nor in additionalEans, where people look for it"]),
-        ["a gradient that turns back"] = (Sample.WithPaint("vale/moss", paint => paint with { Details = paint.Details with { Gradient = new(Axis.Vertical, [new(0.5m, "#000000"), new(0.4m, "#FFFFFF")]) } }),
+        ["a gradient that turns back"] = (Sample.WithPaint("vale/moss", paint => paint with { Details = paint.Details with { Gradient = new(Axis.Vertical, Shows.Thickness, [new(0.5m, "#000000"), new(0.4m, "#FFFFFF")]) } }),
             [$"{Vale}: vale/moss: the stops of the gradient are out of order"]),
         ["a new paint that does not know its old one"] = (Sample.WithPaint("brightone/ash-grey", paint => paint with { Supersedes = [] }),
             [$"{OldTone}: oldtone/ash: no paint brightone/ash-grey lists it in supersedes"]),

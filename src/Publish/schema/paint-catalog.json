@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://warhub.github.io/warhub-catalog/schema/paint-catalog.json",
   "title": "WarHub Paint Catalog",
-  "description": "A consolidated or per-brand paint catalog document. Cross-brand Delta-E equivalents are embedded per paint, always between paints of one kind: metallic with metallic, see-through with see-through, opaque with opaque.",
+  "description": "A consolidated or per-brand paint catalog document. Cross-brand Delta-E equivalents are embedded per paint, always between paints of one kind: metallic with metallic, pearl with pearl, fluorescent with fluorescent, see-through with see-through, opaque with opaque. A paint that shifts, glitters or glows has none.",
   "type": "object",
   "required": ["schemaVersion", "kind", "version", "generatedAt", "counts", "source", "paints"],
   "properties": {
@@ -68,7 +68,7 @@
         },
         "gradient": {
           "$ref": "#/$defs/gradient",
-          "description": "The swatch as a gradient, when the manufacturer shows the colour as one (a Contrast or Shade tile). `hex`, when present, stays the single representative colour that equivalents are computed from."
+          "description": "How the paint looks where one colour does not say it, read off the manufacturer's swatch or picture. `shows` tells what the run means. `hex`, when present, stays the single representative colour that equivalents are computed from, and that a small dot can use."
         },
         "colourFamily": {
           "type": "string",
@@ -89,7 +89,24 @@
         },
         "finish": {
           "type": "string",
-          "description": "`Metallic`, or the sheen: `Gloss`, `Satin`, `Matte`. Metallic is the maker's own statement where it makes one, and read from the name elsewhere. Absent when nothing states the sheen of a maker that sells one colour in several (Humbrol, Mr Hobby, Tamiya)."
+          "description": "`Metallic`, or the sheen: `Gloss`, `Satin`, `Matte`. `Metallic` here also covers pearls and flakes and is kept for older readers; `effects` says which. Metallic is the maker's own statement where it makes one, and read from the name elsewhere. Absent when nothing states the sheen of a maker that sells one colour in several (Humbrol, Mr Hobby, Tamiya)."
+        },
+        "effects": {
+          "type": "array",
+          "items": { "enum": ["metallic", "chrome", "pearl", "colour-shift", "glitter", "fluorescent", "glow"] },
+          "minItems": 1,
+          "uniqueItems": true,
+          "description": "What the dried paint does besides having a colour; absent for a flat colour. `metallic`: it looks like metal. `chrome`: it is sold as a mirror, and always `metallic` too. `pearl`: mica gives a sheen over a colour that stays (pearlescent, iridescent). `colour-shift`: the hue depends on where one looks from (chameleon, interference, holographic). `glitter`: flakes that one sees. `fluorescent`: neon, brighter than a screen can show, so `hex` is a stand-in. `glow`: it shines in the dark. From the manufacturer's words: the name, the range, or what it says of them."
+        },
+        "opacity": {
+          "enum": ["opaque", "semi-opaque", "semi-transparent", "transparent"],
+          "description": "How much of what is under it the paint lets through. The manufacturer's statement where it makes one; else `transparent` for a wash, shade, contrast, ink, glaze or clear colour. Absent when nothing says it, which does not mean opaque. The `hex` of a paint that lets light through is its colour over white."
+        },
+        "shiftColours": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 2,
+          "description": "Of a `colour-shift` paint, the hues it goes through, as words of the manufacturer (`blue`, `violet`). No colours are made up from them."
         },
         "volumeMl": { "type": "integer" },
         "weightG": {
@@ -179,9 +196,13 @@
     },
     "gradient": {
       "type": "object",
-      "required": ["axis", "stops"],
+      "required": ["axis", "shows", "stops"],
       "properties": {
-        "axis": { "enum": ["horizontal", "vertical"] },
+        "axis": { "enum": ["horizontal", "vertical"], "description": "The direction in the manufacturer's picture. Of a `sheen` it means nothing." },
+        "shows": {
+          "enum": ["thickness", "sheen", "shift"],
+          "description": "`thickness`: from a thin coat to a thick one (a Contrast or Shade tile). `sheen`: a metal or pearl from its shadow to its light, the stops being the 10, 30, 50, 70 and 90 % brightest parts of the swatch. `shift`: the hues of a colour-shift paint, side by side."
+        },
         "stops": { "type": "array", "items": { "$ref": "#/$defs/gradientStop" }, "minItems": 2 }
       }
     },

@@ -28,6 +28,7 @@ ranges:
   Clears: {type: Varnish, role: varnish, volumeMl: 60, container: bottle}
   Reducers & Additives: {type: Technical, role: medium, volumeMl: 60, container: bottle}
 names:
+- {name: '^Transparent Glow in the Dark$', effects: [glow]}
 - {finish: Gloss, range: Wicked Opaque, name: '^High Gloss '}
 - {finish: Matte, range: Wicked Opaque, name: '^Opaque (Super )?Flat '}
 - {finish: Satin, range: Wicked Opaque}

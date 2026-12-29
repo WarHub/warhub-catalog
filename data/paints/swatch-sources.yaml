@@ -25,6 +25,8 @@
 # - type: stated -- no picture: the rows of a source (`source`) state the colour as a number (`hints.hex`), or
 #   the paints of the maker's list with that `source` do (`hex`).
 # - type: gw-tiles -- the tiles of Games Workshop's shop; see over `citadel-colour:`.
+# With `showsSheen: true` the run from shadow to light is read of its metals and pearls. Set it only after a look at the
+# contact sheet: the chart has to show the paints, and those whose colour is known have to come out right.
 # A pdf-chart or a grid-image may name a `copy` in data/paints/charts/. It is read in place of `url`,
 # for a chart that its maker has taken from the site.
 # A pdf-chart may set `anchorNames: true` instead of `codePattern` when the chart labels its

@@ -11,7 +11,7 @@ ranges:
   Dazzling Metallics: {type: Metallic, volumeMl: 59, container: bottle}
   Americana Neon Lights: {type: Standard, volumeMl: 59, container: bottle}
   Americana Neons: {type: Standard, volumeMl: 59, container: bottle}
-  Americana Glow: {type: Technical, volumeMl: 59, container: bottle}
+  Americana Glow: {effects: [glow], type: Technical, volumeMl: 59, container: bottle}
   Americana Multi-Surface Satin: {type: Standard, volumeMl: 59, container: bottle, finish: Satin, hasMetallics: true}
   Americana Pearls: {type: Metallic, volumeMl: 59, container: bottle}
   Americana Gloss Enamels: {type: Standard, volumeMl: 59, container: bottle, finish: Gloss, hasMetallics: true}
@@ -28,7 +28,7 @@ ranges:
   Extreme Sheen: {type: Metallic, volumeMl: 59, container: bottle}
   Galaxy Glitter: {type: Technical, volumeMl: 59, container: bottle}
   Glamour Dust Glitter Paint: {type: Technical, volumeMl: 59, container: bottle}
-  Craft Twinkles: {type: Technical, volumeMl: 59, container: bottle}
+  Craft Twinkles: {effects: [glitter], type: Technical, volumeMl: 59, container: bottle}
   Holographic Illusions: {type: Technical, volumeMl: 59, container: bottle}
   Americana Premium: {type: Standard, volumeMl: 74, container: tube, finish: Satin, madeFor: art, hasMetallics: true}
   Americana Premium Mediums: {type: Technical, role: medium, madeFor: art}
@@ -60,7 +60,7 @@ ranges:
   Patent Leather: {type: Standard, volumeMl: 59, container: bottle, finish: Gloss, madeFor: leather}
   Glass Paint: {type: Standard, volumeMl: 59, container: bottle, finish: Gloss, hasMetallics: true}
   Stained Glass Paint: {type: Transparent, volumeMl: 59, container: bottle, finish: Gloss, hasMetallics: true}
-  Transparent Glass Paint Markers: {type: Marker, container: marker, hasMetallics: true}
+  Transparent Glass Paint Markers: {opacity: transparent, type: Marker, container: marker, hasMetallics: true}
   Opaque Glass Paint Markers: {type: Marker, container: marker, hasMetallics: true}
   Thrift Flip Multi-Surface: {type: Standard, container: bottle, hasMetallics: true}
   Thrift Flip Textile: {type: Fabric, container: bottle, madeFor: fabric, hasMetallics: true}
@@ -87,6 +87,7 @@ ranges:
   Mediums: {type: Technical, role: medium}
   Specialty Paints: {type: Technical}
 names:
+- {name: '\bultimate glow$', effects: [glow]}
 - {range: Americana Premium Mediums, name: '^gesso$', role: primer, type: Primer}
 - {range: Americana Premium Mediums, name: '^texture', role: texture}
 - {range: Media Mediums, name: 'varnish', role: varnish, type: Varnish}

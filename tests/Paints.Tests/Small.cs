@@ -84,6 +84,8 @@ internal sealed class Small
             Covers: {type: Base}
             Grounds: {type: Technical}
             Shifts: {type: Colorshift}
+            Lights: {type: Standard, effects: [glow]}
+            Veils: {type: Standard, opacity: semi-opaque}
             Ended: {type: Standard, isClosed: true}
         new: {name: New, maker: big, ranges: {Base: {type: Base, typeIsFixed: true, container: pot}, Layer: {type: Layer}}}
         old: {name: Old, maker: big, former: {renamedOn: 2026-03-06, succeededBy: new}, ranges: {Base: {type: Base, typeIsFixed: true, container: pot}}}

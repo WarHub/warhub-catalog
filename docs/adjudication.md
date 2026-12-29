@@ -198,6 +198,12 @@ Under the brand, the name and range as the source has them, and the fields. The 
 its name, range or code changes. If a whole range has the wrong size, container, type or finish, mend
 `data/paints/makers/<brand>.yaml`.
 
+### A paint has the wrong effect, or lacks one
+
+In `data/paints/makers/<brand>.yaml`: `effects` on the range when it holds for all of its paints and no name says
+it. For one paint, a line under `names` with all of its effects, or `effects: []` when it only sounds so, as Vallejo's
+Chameleon Orange does. The same two places take `opacity`, where the maker states it.
+
 ### A source calls an old paint by a new name
 
 In the diff, a paint appears that is an old one under another name. Before that is merged, write under

@@ -13,7 +13,7 @@ ranges:
   Distress Ink: {type: Dye, volumeMl: 15, container: bottle}
   Distress Spray Stain: {type: Dye, volumeMl: 59, container: spray, hasMetallics: true}
   Distress Oxide Spray: {type: Dye, volumeMl: 59, container: spray, finish: Matte}
-  Distress Spritz: {type: Dye, volumeMl: 29, container: spray, finish: Metallic} # pearl pigment in a clear base
+  Distress Spritz: {effects: [pearl], type: Dye, volumeMl: 29, container: spray, finish: Metallic} # pearl pigment in a clear base
   Distress Mica Stain: {type: Dye, container: spray, finish: Metallic} # pearl pigment
   Distress Mica Spray: {type: Dye, container: spray, finish: Metallic} # pearl pigment
   Distress Stain: {type: Dye, container: bottle, hasMetallics: true}
@@ -23,9 +23,9 @@ ranges:
   Distress Grit-Paste: {type: Technical, role: texture, volumeMl: 89, container: jar}
   Distress Mediums: {type: Technical, role: medium}
   Dylusions Paint: {type: Standard, volumeMl: 29, container: bottle}
-  Dylusions Shimmer Paint: {type: Metallic, volumeMl: 29, container: bottle}
+  Dylusions Shimmer Paint: {effects: [pearl], type: Metallic, volumeMl: 29, container: bottle}
   Dylusions Ink Spray: {type: Dye, volumeMl: 59, container: spray}
-  Dylusions Shimmer Spray: {type: Dye, volumeMl: 29, container: spray, finish: Metallic}
+  Dylusions Shimmer Spray: {effects: [pearl], type: Dye, volumeMl: 29, container: spray, finish: Metallic}
   Dylusions Mica Spray: {type: Dye, container: spray, finish: Metallic} # pearl pigment
   Dina Wakley Media Acrylic Paint: {type: Standard, volumeMl: 29, container: bottle, madeFor: art, hasMetallics: true}
   Dina Wakley Media Gloss: {type: Standard, volumeMl: 59, container: dropper, finish: Gloss, madeFor: art}
@@ -51,6 +51,7 @@ ranges:
   ICE Resin Tint: {type: Dye, volumeMl: 15, container: bottle} # colours resin
   Ranger Mediums: {type: Technical, role: medium}
 names:
+- {range: Alcohol Ink Mixatives, name: '^snow cap$', effects: []} # an opaque white
 - {name: '^pumice stone$', role: colour} # a colour, no pumice
 - {range: Alcohol Ink Mixatives, name: '^snow cap$', finish: Matte} # white
 - {range: Distress Crackle Paint, name: '^translucent$', role: texture}

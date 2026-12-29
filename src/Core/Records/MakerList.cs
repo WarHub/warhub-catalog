@@ -100,6 +100,7 @@ public sealed record PrintedPaint
     public string? Type { get; init; }
     public bool? Metallic { get; init; }
     public string? Finish { get; init; }
+    public Opacity? Opacity { get; init; }
     /// <summary>The code of the paint it took the place of.</summary>
     public string? Previous { get; init; }
     /// <summary>The page of the maker's shop, where its name is another.</summary>

@@ -91,6 +91,7 @@ internal static partial class Kinds
         """, AnyCase)]
     private static partial Regex NotTheMetal();
 
+    [GeneratedRegex(@"(?<!non[-\ ])\bmetallics?\b", AnyCase)] private static partial Regex MetallicWord();
     [GeneratedRegex(@"\bsatin\b | \bstormshield\b | \bpurity\ seal\b | \bsemi[-\ ]?gloss\b", AnyCase)] private static partial Regex Satin();
     [GeneratedRegex(@"\bgloss(y)?\b | '?ardcoat\b", AnyCase)] private static partial Regex Gloss();
     [GeneratedRegex(@"\bmatte?\b | \bflat\b", AnyCase)] private static partial Regex Matte();

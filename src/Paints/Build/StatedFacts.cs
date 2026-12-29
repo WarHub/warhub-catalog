@@ -25,11 +25,11 @@ internal sealed class StatedFacts(Brand brand, IReadOnlyList<Draft> drafts)
         var (key, named) = (PaintKey.Of(paint), additions[PaintKey.NameAndSetOf(paint)].ToList());
         var addition = named.Find(added => added.Key == key).Addition ?? named.Find(added => added.Key.Code is null).Addition;
         var entry = EntryOf(paint);
-        return new(addition?.Type ?? entry?.Type, addition?.Finish ?? entry?.Finish, addition?.Metallic ?? entry?.Metallic);
+        return new(addition?.Type ?? entry?.Type, addition?.Finish ?? entry?.Finish, addition?.Metallic ?? entry?.Metallic, addition?.Opacity ?? entry?.Opacity);
     }
 }
 
-internal readonly record struct StatedKind(string? Type, string? Finish, bool? Metallic)
+internal readonly record struct StatedKind(string? Type, string? Finish, bool? Metallic, Opacity? Opacity)
 {
     public bool? IsMetallic => Metallic ?? (Finish is null ? null : Finish == Kinds.Metallic);
 }

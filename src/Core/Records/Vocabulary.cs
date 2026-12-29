@@ -60,6 +60,19 @@ public enum Container { Dropper, Jar, Pot, Bottle, Spray, Tube, Tin, Marker }
 
 public enum Axis { Horizontal, Vertical }
 
+/// <summary>What a gradient runs through: from a thin coat to a thick one, from the shadow of a sheen to its light, or through the hues that a paint shows from side to side.</summary>
+public enum Shows { Thickness, Sheen, Shift }
+
+/// <summary>
+/// What a dried paint does besides having a colour. <c>Pearl</c>: a sheen of mica over a colour that stays. <c>ColourShift</c>: the
+/// hue depends on where one looks from. <c>Chrome</c>: a mirror, always with <c>Metallic</c>. <c>Glitter</c>: flakes that one sees.
+/// <c>Fluorescent</c>: brighter than a screen can show. <c>Glow</c>: shines in the dark.
+/// </summary>
+public enum Effect { Metallic, Chrome, Pearl, ColourShift, Glitter, Fluorescent, Glow }
+
+/// <summary>How much of what is under it a paint lets through: the four steps that makers of artists' paint print.</summary>
+public enum Opacity { Opaque, SemiOpaque, SemiTransparent, Transparent }
+
 /// <summary>What changed when one release of a paint took the place of another.</summary>
 public enum Succession { Relabel, Resize, Range }
 

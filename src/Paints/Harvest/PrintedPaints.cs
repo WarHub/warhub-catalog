@@ -24,6 +24,7 @@ internal static class PrintedPaints
                 Type = paint.Type ?? range.Type,
                 Finish = paint.Finish,
                 Metallic = paint.Metallic,
+                Opacity = paint.Opacity,
                 SoldSeparately = range.SoldSeparately,
                 ImageUrl = paint.ImageUrl,
                 StatedBy = paint.StatedBy ?? range.StatedBy,

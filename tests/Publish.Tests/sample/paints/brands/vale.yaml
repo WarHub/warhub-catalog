@@ -20,6 +20,13 @@ paints:
       hex: '#F7C0A2'
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
+        - colour-shift
+      opacity: semi-opaque
+      shiftColours:
+        - grey
+        - green gold
   - name: Moss
     id: vale/moss
     category: paint
