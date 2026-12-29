@@ -4730,6 +4730,29 @@ angelus:
       urlPrefix: https://angelusbrand.com/cdn/shop/files/ab-sw-
       regions: [{ x0: 0.25, y0: 0.25, x1: 0.75, y1: 0.75 }]
       rejectBackdrop: false
+    # The paint in the bottle, between cap and label. Leather Dye, Suede Dye and the finishers do not show their colour there, and
+    # the flat paints come out far brighter than on the brand's own chart, so they wait for that.
+    - id: metallic
+      type: item-image
+      set: Metallic
+      region: { x0: 0.34, y0: 0.34, x1: 0.66, y1: 0.47 }
+      maxSpread: 90
+      rejectBackdrop: false
+      showsSheen: true
+    - id: pearlescent
+      type: item-image
+      set: Pearlescent
+      region: { x0: 0.34, y0: 0.34, x1: 0.66, y1: 0.47 }
+      maxSpread: 90
+      rejectBackdrop: false
+      showsSheen: true
+    # The jar, below its print.
+    - id: glitterlites
+      type: item-image
+      set: Glitterlites
+      region: { x0: 0.3, y0: 0.765, x1: 0.7, y1: 0.81 }
+      maxSpread: 90
+      rejectBackdrop: false
 golden:
   # Numbers of the maker's own site and of its booklet, as data/paints/lists/golden.yaml says.
   # The site states no number for metals, pearls, interference and mica, but shows each of them painted. A drawdown covers a white

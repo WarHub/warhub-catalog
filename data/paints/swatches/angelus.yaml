@@ -5,6 +5,27 @@
 # A tile of Games Workshop's shop has a `hex` only where data/review/swatches/<brand>-gw-tiles-calibration.yaml
 # says that such tiles can be trusted, and where no other colour is known.
 angelus:
+  18K Gold|Pearlescent|455:
+    hex: '#CFAC71'
+    code: '455'
+    method: item-image
+    chart: pearlescent
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#987435'
+        - pos: 0.3
+          hex: '#BA965A'
+        - pos: 0.5
+          hex: '#CFAC71'
+        - pos: 0.7
+          hex: '#E3C188'
+        - pos: 0.9
+          hex: '#F0D19C'
   Amazon Green|Neon|125:
     hex: '#02CB14'
     code: '125'
@@ -40,6 +61,13 @@ angelus:
     source: https://angelusbrand.com/cdn/shop/files/ab-sw-color-chart-clean-yellows-greens.jpg
     sourceSha256: a0635150c3fdb2776551992ce8a75b5639d1a1562cbf86d2e15330afdf977ee9
     page: 0
+    confidence: high
+  Baby Blues|Glitterlites|238:
+    hex: '#6583B5'
+    code: '238'
+    method: item-image
+    chart: glitterlites
+    source: catalog imageUrl
     confidence: high
   Bahama Blue|Neon|131:
     hex: '#024DAE'
@@ -150,6 +178,27 @@ angelus:
     sourceSha256: ddafbc33165bffba6572a515226c32e4339ba2809ff16910f42699b9fa55ca68
     page: 0
     confidence: high
+  Bronze|Metallic|142:
+    hex: '#5E472F'
+    code: '142'
+    method: item-image
+    chart: metallic
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#1D0D05'
+        - pos: 0.3
+          hex: '#422F19'
+        - pos: 0.5
+          hex: '#5E472F'
+        - pos: 0.7
+          hex: '#796149'
+        - pos: 0.9
+          hex: '#998673'
   Brown|Low VOC Leather Dye|014:
     hex: '#4F2C28'
     code: '014'
@@ -196,6 +245,13 @@ angelus:
     sourceSha256: 197fda5e9399d96d9a8ec80f9cc82c5b1b9565def53cd81d5bcd2674ac6f8946
     page: 0
     confidence: high
+  Candy Pink|Glitterlites|230:
+    hex: '#B197AC'
+    code: '230'
+    method: item-image
+    chart: glitterlites
+    source: catalog imageUrl
+    confidence: high
   Caramel|Acrylic Leather Paint|194:
     hex: '#FB992A'
     code: '194'
@@ -239,6 +295,27 @@ angelus:
     sourceSha256: ddafbc33165bffba6572a515226c32e4339ba2809ff16910f42699b9fa55ca68
     page: 0
     confidence: high
+  Copper|Metallic|141:
+    hex: '#C4673B'
+    code: '141'
+    method: item-image
+    chart: metallic
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#8B340A'
+        - pos: 0.3
+          hex: '#AC5224'
+        - pos: 0.5
+          hex: '#C4673B'
+        - pos: 0.7
+          hex: '#D67A51'
+        - pos: 0.9
+          hex: '#E19476'
   Coral|Acrylic Leather Paint|277:
     hex: '#F36E57'
     code: '277'
@@ -337,6 +414,13 @@ angelus:
     sourceSha256: fcc0cff6864880ab51fc2ceb3cc2e1aa8f7c166996f4c20bed88849f3e826030
     page: 0
     confidence: high
+  Desert Gold|Glitterlites|220:
+    hex: '#BAA898'
+    code: '220'
+    method: item-image
+    chart: glitterlites
+    source: catalog imageUrl
+    confidence: high
   Emerald 5|Collector Edition|317:
     hex: '#02A9A7'
     code: '317'
@@ -345,6 +429,34 @@ angelus:
     source: https://angelusbrand.com/cdn/shop/files/ab-sw-color-chart-clean-collector-2.jpg
     sourceSha256: bfd8a60ec1cec271306abacce0a3b872bbcd8832b143fb51796b61042bfd5714
     page: 0
+    confidence: high
+  Emerald Green|Pearlescent|457:
+    hex: '#37B55F'
+    code: '457'
+    method: item-image
+    chart: pearlescent
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#057B1E'
+        - pos: 0.3
+          hex: '#149943'
+        - pos: 0.5
+          hex: '#37B55F'
+        - pos: 0.7
+          hex: '#62C57C'
+        - pos: 0.9
+          hex: '#84D396'
+  Emerald|Glitterlites|224:
+    hex: '#388C86'
+    code: '224'
+    method: item-image
+    chart: glitterlites
+    source: catalog imageUrl
     confidence: high
   English Tan|Acrylic Leather Paint|019:
     hex: '#512615'
@@ -416,6 +528,27 @@ angelus:
     sourceSha256: aa166b9768f6879f76bd9c4b261e5f5eef62d23dc7643dc50b58799d4e344ee4
     page: 0
     confidence: high
+  Gold|Metallic|072:
+    hex: '#E2B271'
+    code: '072'
+    method: item-image
+    chart: metallic
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#B07F36'
+        - pos: 0.3
+          hex: '#D09F5C'
+        - pos: 0.5
+          hex: '#E2B271'
+        - pos: 0.7
+          hex: '#EDC183'
+        - pos: 0.9
+          hex: '#F5CF9C'
   Grape 5|Collector Edition|337:
     hex: '#271C57'
     code: '337'
@@ -473,6 +606,20 @@ angelus:
     sourceSha256: a0635150c3fdb2776551992ce8a75b5639d1a1562cbf86d2e15330afdf977ee9
     page: 0
     confidence: high
+  Gunmetal|Glitterlites|223:
+    hex: '#6D7690'
+    code: '223'
+    method: item-image
+    chart: glitterlites
+    source: catalog imageUrl
+    confidence: medium
+  Holographic Star|Glitterlites|239:
+    hex: '#A7B1BB'
+    code: '239'
+    method: item-image
+    chart: glitterlites
+    source: catalog imageUrl
+    confidence: medium
   Hot Pink|Acrylic Leather Paint|186:
     hex: '#F26AB4'
     code: '186'
@@ -480,6 +627,13 @@ angelus:
     chart: acrylic-leather-paint-swatches
     source: catalog imageUrl
     confidence: high
+  Ice Ice Blue|Glitterlites|237:
+    hex: '#6BACB7'
+    code: '237'
+    method: item-image
+    chart: glitterlites
+    source: catalog imageUrl
+    confidence: medium
   Infrared (2014)|Collector Edition|345:
     hex: '#FF4C47'
     code: '345'
@@ -530,6 +684,13 @@ angelus:
     sourceSha256: 37f070a33a6b05156f4bd7f4f0c4143450ebbc1d59485dd5ca3de33de4a43a33
     page: 0
     confidence: high
+  Kelly Green|Glitterlites|234:
+    hex: '#5B9E94'
+    code: '234'
+    method: item-image
+    chart: glitterlites
+    source: catalog imageUrl
+    confidence: high
   Kelly Green|Suede Dye|051:
     hex: '#4CA460'
     code: '051'
@@ -545,6 +706,13 @@ angelus:
     source: https://angelusbrand.com/cdn/shop/files/ab-sw-color-chart-clean-neons.jpg
     sourceSha256: 7cc23c4e13f9f376e46ce0367ce28eb7706f29dd060a0df6444082156e454c66
     page: 0
+    confidence: high
+  Lavender Lace|Glitterlites|228:
+    hex: '#9D92C6'
+    code: '228'
+    method: item-image
+    chart: glitterlites
+    source: catalog imageUrl
     confidence: high
   Light Blue|Acrylic Leather Paint|041:
     hex: '#037BE6'
@@ -631,6 +799,13 @@ angelus:
     code: '175'
     method: item-image
     chart: suede-dye-swatches
+    source: catalog imageUrl
+    confidence: medium
+  Limelite|Glitterlites|225:
+    hex: '#9EA885'
+    code: '225'
+    method: item-image
+    chart: glitterlites
     source: catalog imageUrl
     confidence: medium
   Magenta|Acrylic Leather Paint|187:
@@ -783,6 +958,13 @@ angelus:
     chart: suede-dye-swatches
     source: catalog imageUrl
     confidence: high
+  Orange Orange|Glitterlites|236:
+    hex: '#C0797A'
+    code: '236'
+    method: item-image
+    chart: glitterlites
+    source: catalog imageUrl
+    confidence: high
   Orange|Acrylic Leather Paint|024:
     hex: '#E25521'
     code: '024'
@@ -806,6 +988,27 @@ angelus:
     chart: low-voc-leather-dye-swatches
     source: catalog imageUrl
     confidence: high
+  Pacific Blue|Pearlescent|452:
+    hex: '#205EC6'
+    code: '452'
+    method: item-image
+    chart: pearlescent
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#052C95'
+        - pos: 0.3
+          hex: '#144BB3'
+        - pos: 0.5
+          hex: '#205EC6'
+        - pos: 0.7
+          hex: '#2C73D3'
+        - pos: 0.9
+          hex: '#478FDC'
   Pale Blue|Acrylic Leather Paint|176:
     hex: '#9CD3F4'
     code: '176'
@@ -842,6 +1045,13 @@ angelus:
     sourceSha256: 7cc23c4e13f9f376e46ce0367ce28eb7706f29dd060a0df6444082156e454c66
     page: 0
     confidence: high
+  Penny Copper|Glitterlites|221:
+    hex: '#B58F90'
+    code: '221'
+    method: item-image
+    chart: glitterlites
+    source: catalog imageUrl
+    confidence: high
   Petal Pink|Acrylic Leather Paint|189:
     hex: '#FCC7D0'
     code: '189'
@@ -849,6 +1059,27 @@ angelus:
     chart: acrylic-leather-paint-swatches
     source: catalog imageUrl
     confidence: high
+  Pewter|Metallic|143:
+    hex: '#6E747A'
+    code: '143'
+    method: item-image
+    chart: metallic
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#373A40'
+        - pos: 0.3
+          hex: '#55595F'
+        - pos: 0.5
+          hex: '#6E747A'
+        - pos: 0.7
+          hex: '#899096'
+        - pos: 0.9
+          hex: '#A6ABB0'
   Pink|Acrylic Leather Paint|188:
     hex: '#F3D5D5'
     code: '188'
@@ -880,6 +1111,34 @@ angelus:
     source: https://angelusbrand.com/cdn/shop/files/ab-sw-color-chart-clean-neons.jpg
     sourceSha256: 7cc23c4e13f9f376e46ce0367ce28eb7706f29dd060a0df6444082156e454c66
     page: 0
+    confidence: high
+  Prince Purple|Pearlescent|453:
+    hex: '#52335F'
+    code: '453'
+    method: item-image
+    chart: pearlescent
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#0D031D'
+        - pos: 0.3
+          hex: '#371B45'
+        - pos: 0.5
+          hex: '#52335F'
+        - pos: 0.7
+          hex: '#6B4D77'
+        - pos: 0.9
+          hex: '#8E7595'
+  Princess Purple|Glitterlites|229:
+    hex: '#7361AB'
+    code: '229'
+    method: item-image
+    chart: glitterlites
+    source: catalog imageUrl
     confidence: high
   Purple|Acrylic Leather Paint|047:
     hex: '#1F153F'
@@ -918,6 +1177,13 @@ angelus:
     code: '268'
     method: item-image
     chart: acrylic-leather-paint-swatches
+    source: catalog imageUrl
+    confidence: high
+  Razzberry|Glitterlites|233:
+    hex: '#914C78'
+    code: '233'
+    method: item-image
+    chart: glitterlites
     source: catalog imageUrl
     confidence: high
   Red|Acrylic Leather Paint|064:
@@ -961,6 +1227,48 @@ angelus:
     sourceSha256: 7cc23c4e13f9f376e46ce0367ce28eb7706f29dd060a0df6444082156e454c66
     page: 0
     confidence: high
+  Riot Red|Pearlescent|451:
+    hex: '#D23C32'
+    code: '451'
+    method: item-image
+    chart: pearlescent
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#8F0202'
+        - pos: 0.3
+          hex: '#BA1D18'
+        - pos: 0.5
+          hex: '#D23C32'
+        - pos: 0.7
+          hex: '#E2584E'
+        - pos: 0.9
+          hex: '#ED8176'
+  Rose Gold|Pearlescent|456:
+    hex: '#EC976C'
+    code: '456'
+    method: item-image
+    chart: pearlescent
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#BC5D33'
+        - pos: 0.3
+          hex: '#DF8357'
+        - pos: 0.5
+          hex: '#EC976C'
+        - pos: 0.7
+          hex: '#F4A47B'
+        - pos: 0.9
+          hex: '#F9BB9D'
   Rose|Low VOC Leather Dye|192:
     hex: '#CA465E'
     code: '192'
@@ -976,6 +1284,13 @@ angelus:
     source: https://angelusbrand.com/cdn/shop/files/ab-sw-color-chart-clean-collector-2.jpg
     sourceSha256: bfd8a60ec1cec271306abacce0a3b872bbcd8832b143fb51796b61042bfd5714
     page: 0
+    confidence: high
+  Ruby Red|Glitterlites|231:
+    hex: '#AE698A'
+    code: '231'
+    method: item-image
+    chart: glitterlites
+    source: catalog imageUrl
     confidence: high
   Rust|Suede Dye|026:
     hex: '#7D3728'
@@ -1070,6 +1385,41 @@ angelus:
     chart: acrylic-leather-paint-swatches
     source: catalog imageUrl
     confidence: high
+  Silver Spark|Glitterlites|222:
+    hex: '#ACB6C2'
+    code: '222'
+    method: item-image
+    chart: glitterlites
+    source: catalog imageUrl
+    confidence: high
+  Silver|Metallic|150:
+    hex: '#DDDCDA'
+    code: '150'
+    method: item-image
+    chart: metallic
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#B5B5B3'
+        - pos: 0.3
+          hex: '#CBCAC8'
+        - pos: 0.5
+          hex: '#DDDCDA'
+        - pos: 0.7
+          hex: '#E5E5E3'
+        - pos: 0.9
+          hex: '#EDEDEB'
+  Sky Blue|Glitterlites|226:
+    hex: '#57A6C8'
+    code: '226'
+    method: item-image
+    chart: glitterlites
+    source: catalog imageUrl
+    confidence: medium
   South Beach|Acrylic Leather Paint|261:
     hex: '#4CD1C2'
     code: '261'
@@ -1079,6 +1429,34 @@ angelus:
     sourceSha256: aa166b9768f6879f76bd9c4b261e5f5eef62d23dc7643dc50b58799d4e344ee4
     page: 0
     confidence: high
+  Starlite Blue|Glitterlites|227:
+    hex: '#265B9E'
+    code: '227'
+    method: item-image
+    chart: glitterlites
+    source: catalog imageUrl
+    confidence: high
+  Sterling Silver|Pearlescent|454:
+    hex: '#E2DFDE'
+    code: '454'
+    method: item-image
+    chart: pearlescent
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#BDBBB9'
+        - pos: 0.3
+          hex: '#D8D5D3'
+        - pos: 0.5
+          hex: '#E2DFDE'
+        - pos: 0.7
+          hex: '#E8E6E5'
+        - pos: 0.9
+          hex: '#EEEDEB'
   Sunset Yellow|Neon|128:
     hex: '#FFC901'
     code: '128'
@@ -1183,6 +1561,13 @@ angelus:
     chart: low-voc-leather-dye-swatches
     source: catalog imageUrl
     confidence: high
+  Tuxedo Black|Glitterlites|235:
+    hex: '#6A7D99'
+    code: '235'
+    method: item-image
+    chart: glitterlites
+    source: catalog imageUrl
+    confidence: medium
   Uni Blue|Collector Edition|347:
     hex: '#427AE7'
     code: '347'
@@ -1259,6 +1644,13 @@ angelus:
     source: https://angelusbrand.com/cdn/shop/files/ab-sw-color-chart-clean-collector-1.jpg
     sourceSha256: 37f070a33a6b05156f4bd7f4f0c4143450ebbc1d59485dd5ca3de33de4a43a33
     page: 0
+    confidence: high
+  White Sugar|Glitterlites|205:
+    hex: '#D3D8D9'
+    code: '205'
+    method: item-image
+    chart: glitterlites
+    source: catalog imageUrl
     confidence: high
   White|Acrylic Leather Paint|005:
     hex: '#F7F6FC'
