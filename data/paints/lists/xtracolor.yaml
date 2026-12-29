@@ -334,15 +334,24 @@ xtracolor:
         X618: {name: 'MiG-29 Dark Green, Czech'}
         XDBB: {name: Matt Base Coat Light Gull Grey, type: Primer, finish: Matte, volumeMl: 75, container: bottle}
         XDSS: {name: Satin Varnish, type: Varnish, finish: Satin, volumeMl: 75, container: bottle}
-    # Only the chart that the plastic modellers of Stockholm keep names these. No dealer that we read has them any more.
+    # Super-Hobby lists these in the map of its site (read 2026-12-28). Their names here are those of the chart below.
     - set: Xtracolor
-      statedBy: community
+      statedBy: shop
+      status: suspected-discontinued
+      url: https://www.super-hobby.com/catalog/Xtracolor.html
+      paints:
+        X041: {name: 'Deep Cream BS353, Llanbedr drones'}
+        X371: {name: KLM Pale Grey 2004}
+        XDFF: {name: Flat Varnish, type: Varnish, finish: Matte, volumeMl: 75, container: bottle}
+        XDTT: {name: Enamel Thinners, type: Technical, volumeMl: 70, container: bottle}
+    # Only the chart that the plastic modellers of Stockholm keep names these. No dealer that we read has them.
+    - set: Xtracolor
+      statedBy: unconfirmed
       status: suspected-discontinued
       url: https://www.ipmsstockholm.se/home/urbans-colour-reference-charts-part-ii/urbans-colour-reference-charts-xtracolor/
       paints:
         X033: {name: 'RAF Mixed Green, 31 Squadron'}
         X035: {name: RAF PRU Mauve}
-        X041: {name: 'Deep Cream BS353, Llanbedr drones'}
         X144: {name: FS14086 Dark Green}
         X155: {name: FS14091 Dark Green}
         X310: {name: VASP Blue}
@@ -350,7 +359,6 @@ xtracolor:
         X325: {name: DN9529 Light Grey Kuwait A-4KU}
         X327: {name: DN9531 Brown Kuwait A-4KU}
         X328: {name: Light Tan Abu Dhabi Hawk Mk.63}
-        X371: {name: KLM Pale Grey 2004}
         X376: {name: OTAN Gris Bleu Foncé}
         X380: {name: FAR Sable}
         X382: {name: WWII FAF Chocolat}
@@ -389,5 +397,3 @@ xtracolor:
         X775: {name: Swedish Air Force Olivgrön 328}
         X776: {name: Swedish Air Force Mörkblå 438}
         X777: {name: Swedish Air Force Blågrå 058}
-        XDFF: {name: Flat Varnish, type: Varnish, finish: Matte, volumeMl: 75, container: bottle}
-        XDTT: {name: Enamel Thinners, type: Technical, volumeMl: 70, container: bottle}

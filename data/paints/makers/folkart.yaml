@@ -4,8 +4,10 @@ name: FolkArt
 maker: plaid
 madeFor: craft
 # Plaid's bottles have the item number in their barcode, with noughts before it: read on eleven bottles of four of its brands,
-# of 3, 4 and 5 digits (905 is 028995009051).
+# of 3, 4 and 5 digits (905 is 028995009051). Three of the Outdoor Acrylic Colors, 1610, 1614 and 1640, are at a dealer, all with
+# another number there. So the rule leaves that range out. What it once made for the other 44 was published and stays. It may be wrong.
 barcodeBlock: '0028995'
+barcodeCodes: '(?!(16([0-5][0-9]|6[0-7])|1949|247[125]|6267|64(8[5-9]|90)|73(1[2-9]|2[12]|3[78]|89)|9924[02])\z).*'
 ranges:
   Acrylic Colors: {type: Standard, volumeMl: 59, container: bottle, finish: Matte}
   Metallics: {type: Metallic, volumeMl: 59, container: bottle}

@@ -981,6 +981,22 @@ green-stuff-world:
       y1: 0.3
 scale75:
   charts:
+  # The maker's chart of the box Celestial Vault, from its campaign. It names no paint: its fields follow the numbers, but there is
+  # none for 13, Ophiuchus. The inks run out to the right and are read where they are full.
+  - id: celestial-vault
+    type: grid-image
+    url: &vault https://d1wgd08o7gfznj.cloudfront.net/uploads/gallery_images/f92c89cf-751f-4e73-b88f-ed4e3a5fc8bb/SSMC-001%20CELESTIAL%20VAULT%20COLOR%20CHART.jpg
+    set: Mystic Colors
+    grid: { originX: 49, originY: 148, cellWidth: 301, cellHeight: 66.9, cols: 3, rows: 5 }
+    codes: { prefix: SMC-, list: ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '14', '15', '16'] }
+    sample: { x0: 0.1, y0: 0.15, x1: 0.4, y1: 0.6 }
+  - id: celestial-vault-metallics-inks-fluor
+    type: grid-image
+    url: *vault
+    set: Mystic Colors
+    grid: { originX: 49, originY: 544, cellWidth: 301, cellHeight: 130, cols: 3, rows: 3 }
+    codes: { prefix: SMC-, start: 17, maxCount: 9 }
+    sample: { x0: 0.05, y0: 0.08, x1: 0.3, y1: 0.3 }
   - id: dropper-scale-color
     type: item-image
     set: Scale Color Range

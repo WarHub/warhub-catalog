@@ -5,7 +5,7 @@
 # Arcturus5404/miniature-paints. THE ARCHIVE is what data/paints/brands/ holds already, and no run
 # takes a paint out of it unless `retract:` says so.
 #
-#   <brand-slug>:  "{Name}|{Set}" -> field overrides (name, set, productCode, hex, volumeMl,
+#   <brand-slug>:  "{Name}|{Set}" -> field overrides (name, set, productCode, hex, wrongHex, volumeMl,
 #                  weightG, packaging, ean, additionalEans, supersededBy, isDiscontinued,
 #                  colourless, role). Where two paints share a name and a set the key is
 #                  "{Name}|{Set}|{ProductCode}".
@@ -1074,6 +1074,32 @@ aliases:
     # Names corrected 2026-12-23 (see the brand section).
     'Metal N Alchemy Range|Thrash Metal|SC-64|#544943': 'Metal N Alchemy Range|Trash Metal|SC-64|'
   reaper:
+    # Until 2026-12-29 the names and numbers were those of hobbyists' lists. These are Reaper's own; see lists/reaper.yaml.
+    'MSP Remastered|Scorched Metal|26184|': 'MSP Remastered|Scorched Metal|26167|'
+    'MSP Remastered|Old Bronze|26167|': 'MSP Remastered|Old Bronze|26168|'
+    'MSP Remastered|Dragon Bronze|26168|': 'MSP Remastered|Dragon Bronze|26169|'
+    'MSP Remastered|Tarnished Brass|26169|': 'MSP Remastered|Tarnished Brass|26170|'
+    'MSP Remastered|Dragon Gold|26170|': 'MSP Remastered|Dragon Gold|26171|'
+    'MSP Remastered|New Gold|26171|': 'MSP Remastered|New Gold|26172|'
+    'MSP Remastered|Radiant Electrum|26172|': 'MSP Remastered|Radiant Electrum|26173|'
+    'MSP Remastered|Reliquary Gold|26173|': 'MSP Remastered|Reliquary Gold|26174|'
+    'MSP Remastered|Adamantium Black|26174|': 'MSP Remastered|Adamantium Black|26175|'
+    'MSP Remastered|Blackened Steel|26175|': 'MSP Remastered|Blackened Steel|26176|'
+    'MSP Remastered|Gunmetal Blue|26176|': 'MSP Remastered|Gunmetal Blue|26177|'
+    'MSP Remastered|Skeleton Key|26177|': 'MSP Remastered|Skeleton Key|26178|'
+    'MSP Remastered|Tarnished Steel|26178|': 'MSP Remastered|Tarnished Steel|26179|'
+    'MSP Remastered|Rivet Steel|26179|': 'MSP Remastered|Rivet Steel|26180|'
+    'MSP Remastered|Honed Steel|26180|': 'MSP Remastered|Honed Steel|26181|'
+    'MSP Remastered|True Silver|26181|': 'MSP Remastered|True Silver|26182|'
+    'MSP Remastered|Polished Silver|26182|': 'MSP Remastered|Polished Silver|26183|'
+    'MSP Remastered|Pearl White|26183|': 'MSP Remastered|Pearl White|26184|'
+    'MSP Remastered|Twilight Shadow|26084|': 'MSP Remastered|Twilight Shadows|26084|'
+    'MSP Remastered|Snow Shadow|26085|#7089BA': 'MSP Remastered|Snow Shadows|26085|#7089BA'
+    'MSP Remastered|Metallic Medium – Gold|26196|': 'MSP Remastered|Gold Metallic Medium|26196|'
+    'MSP Remastered|Metallic Medium – Silver|26197|': 'MSP Remastered|Silver Metallic Medium|26197|'
+    'MSP Remastered|Metallic Medium – White|26198|': 'MSP Remastered|White Metallic Medium|26198|'
+    'MSP Remastered|Metallic Medium – Red|26199|': 'MSP Remastered|Red Metallic Medium|26199|'
+    'MSP Remastered|Metallic Medium – Blue|26200|': 'MSP Remastered|Blue Metallic Medium|26200|'
     # The archive took the code off the name of the picture (see the brand section).
     'Master Series Paints Bones|Tawny Flesh|9444|#E4B895': 'Master Series Paints Bones|Tawny Flesh|9444b|#E4B895'
     # Marked `colourless: true` in this brand's section below, which takes the stand-in hex away.
@@ -1962,6 +1988,13 @@ retract:
   mission-models:
     # Upstream has MMP-096 twice, one of them with a double space in its name and a hex 2 units off.
     - 'Mission Models|Grey Blue Cockpit  / Camo Modern Russian Jets|MMP-096|#6299C4'
+  duncan:
+    # One glaze under the range names of 2001 and of 2018, with the same name and number but for the CR of the younger.
+    - 'Crystaltone Glazes|Dalmatian|20075|'  # -> CR20075
+    - 'Crystaltone Glazes|Blueberry Ice|20088|'  # -> CR20088
+    - 'Crystaltone Glazes|Raspberry Ice|20089|'  # -> CR20089
+    - 'Crystaltone Glazes|Harvest Time|20091|'  # -> CR20091
+    - 'Crystaltone Glazes|Blue Enamelware|20095|'  # -> CR20095
 
 formerIds:
   # The paints published twice, under `retract:` above: the id each second copy had, and the paint it was.
@@ -1992,6 +2025,12 @@ formerIds:
     coat-darmes/red: coat-darmes/blood-red
     coat-darmes/sun-yellow-military-range: coat-darmes/sun-yellow-fantasy-range
     coat-darmes/white-military-range: coat-darmes/white-fantasy-range
+  duncan:
+    duncan/blue-enamelware-crystaltone-glazes: duncan/blue-enamelware-crystals-glazes
+    duncan/blueberry-ice-crystaltone-glazes: duncan/blueberry-ice-crystals-glazes
+    duncan/dalmatian-crystaltone-glazes: duncan/dalmatian-crystals-glazes
+    duncan/harvest-time-crystaltone-glazes: duncan/harvest-time-crystals-glazes
+    duncan/raspberry-ice-crystaltone-glazes: duncan/raspberry-ice-crystals-glazes
   green-stuff-world:
     green-stuff-world/black-green-stone-dip: green-stuff-world/green-stone-dip-60-ml
     green-stuff-world/gunmetal-grey: green-stuff-world/metallic-gun-metal-grey-paint
@@ -3725,6 +3764,8 @@ secret-weapon-miniatures:
     colourless: true
 
 splash-paints:
+  'Midnight Purple Ii|Automotive': {name: Midnight Purple II}
+  'Midnight Purple Iii|Automotive': {name: Midnight Purple III}
   # The shop marks the box of these eight as discontinued, and lists each of them for nothing and out of stock (2026-12-27).
   'Feddy Off White 1|Itsagunpla': {isDiscontinued: true}
   'Feddy Off White 2|Itsagunpla': {isDiscontinued: true}
@@ -4429,3 +4470,24 @@ hobby-mio:
   Green|Soft Touch Marker: {additionalEans: ['6972852118933']}
   Purple|Soft Touch Marker: {additionalEans: ['6972852118964']}
   Light Skin Tone|Soft Touch Marker: {additionalEans: ['6972852118971']}
+
+apple-barrel:
+  # Until 2026-12-29 these thirteen had the colour behind the bottle on a picture that the shop shows for each paint. Now they
+  # have that of their own apple; see lists/apple-barrel.yaml.
+  'Dark Blue Gray|Colors|13427': {wrongHex: '#E72EBA'}
+  'Green Turquoise|Colors|13429': {wrongHex: '#E72EBA'}
+  'Mango|Colors|20218': {wrongHex: '#E72EBA'}
+  'Caribbean|Colors|20247': {wrongHex: '#E72EBA'}
+  'Pink Parfait|Colors|20251': {wrongHex: '#E72EBA'}
+  'Diva Pink|Colors|20254': {wrongHex: '#E72EBA'}
+  'Cool Blue|Colors|20255': {wrongHex: '#E72EBA'}
+  'Melted Chocolate|Colors|20258': {wrongHex: '#E72EBA'}
+  'Regency Blue|Colors|20751': {wrongHex: '#E62DB9'}
+  'Red Apple|Colors|20784': {wrongHex: '#E62DB9'}
+  'Flamingo Coral|Colors|99259': {wrongHex: '#E72EBA'}
+  'Aqua Sky|Colors|99262': {wrongHex: '#E72EBA'}
+  'Blue Kazoo|Colors|99263': {wrongHex: '#E72EBA'}
+
+gaianotes:
+  # Its page has white for this gold, as if nobody had filled it in (2026-12-27).
+  'Star Bright Champagne Gold|Metallic Color|126': {wrongHex: '#FFFFFF'}
