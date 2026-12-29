@@ -30,6 +30,8 @@ ranges:
   Glamour Dust Glitter Paint: {type: Technical, volumeMl: 59, container: bottle}
   Craft Twinkles: {type: Technical, volumeMl: 59, container: bottle}
   Holographic Illusions: {type: Technical, volumeMl: 59, container: bottle}
+  Americana Premium: {type: Standard, volumeMl: 74, container: tube, finish: Satin, madeFor: art, hasMetallics: true}
+  Americana Premium Mediums: {type: Technical, role: medium, madeFor: art}
   Media Fluid Acrylics: {type: Standard, volumeMl: 30, container: bottle, madeFor: art, hasMetallics: true}
   Media Antiquing Creams: {type: Wash, volumeMl: 30, container: bottle, madeFor: art}
   Media Mediums: {type: Technical, role: medium, madeFor: art}
@@ -42,6 +44,7 @@ ranges:
   Designer Series: {type: Standard, volumeMl: 532}
   Small Batch: {type: Standard, volumeMl: 118, hasMetallics: true}
   DecoEARTH: {type: Standard, volumeMl: 59, container: bottle}
+  Americana Decor Color Stain: {type: Dye, volumeMl: 237, container: jar} # stain and sealer in one
   Americana Decor Chalky Finish: {type: Standard, volumeMl: 59, container: bottle, finish: Matte}
   Americana Decor Outdoor Living: {type: Standard, volumeMl: 59, container: bottle, hasMetallics: true}
   Americana Decor Curb Appeal: {type: Standard}
@@ -84,6 +87,8 @@ ranges:
   Mediums: {type: Technical, role: medium}
   Specialty Paints: {type: Technical}
 names:
+- {range: Americana Premium Mediums, name: '^gesso$', role: primer, type: Primer}
+- {range: Americana Premium Mediums, name: '^texture', role: texture}
 - {range: Media Mediums, name: 'varnish', role: varnish, type: Varnish}
 - {range: Media Mediums, name: 'gesso', role: primer, type: Primer}
 - {range: Media Mediums, name: 'paste|crackle paint', role: texture}

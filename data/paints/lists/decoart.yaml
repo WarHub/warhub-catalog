@@ -10,7 +10,8 @@
 # glitters are shown as pictures, so they have none.
 #
 # Discontinued are the colours of the maker's chart of retired Americana colours, those that a chart has and neither the shop
-# nor the catalogue, and what only an old catalogue has.
+# nor the catalogue, and what only an old catalogue or an archived page of its site has: Americana Premium, Americana Decor
+# Color Stain, and colours of Chalky Finish and Satin Enamels. On those pages the number is in the name of the swatch's picture.
 #
 # Left out: sets and assortments, decoupage glue, loose glitter, brushes, canvas and stencils, and the cans for whole walls.
 #
@@ -30,6 +31,18 @@ decoart:
     - title: 'DecoArt product catalogue 2013, pages 86 to 91'
       url: https://web.archive.org/web/20130302003437/http://www.decoart.com/catalog/2013-DecoArt-Catalog.pdf
       read: '2026-12-28'
+    - title: 'Americana Premium, archived page of decoart.com'
+      url: https://web.archive.org/web/20170702025148/http://decoart.com/americana-premium/paint
+      read: '2026-12-29'
+    - title: 'Americana Decor Color Stain, archived page'
+      url: https://web.archive.org/web/20160725153601/http://decoart.com:80/americana-decor/color-stain/stain
+      read: '2026-12-29'
+    - title: 'Americana Decor Chalky Finish, archived page'
+      url: https://web.archive.org/web/20160524180852/http://decoart.com:80/americana-decor/chalky-finish/paint
+      read: '2026-12-29'
+    - title: 'Americana Decor Satin Enamels, archived page'
+      url: https://web.archive.org/web/20160705194405/http://decoart.com:80/americana-decor/satin-enamels/paint
+      read: '2026-12-29'
   ranges:
     - set: Americana Acrylics
       url: https://www.decoart.com/
@@ -700,7 +713,7 @@ decoart:
         DCA55: {name: Squash Blossom, barcode: '766218005588', hex: '#E9AD39', imageUrl: 'https://cdn.shopify.com/s/files/1/0734/5933/5401/files/decoart-white-dca01-2-oz-crafter-s-acrylic-45334723166441.png'}
         DCA56: {name: Poppy Orange, barcode: '766218005595', hex: '#D04234', imageUrl: 'https://cdn.shopify.com/s/files/1/0734/5933/5401/files/decoart-white-dca01-2-oz-crafter-s-acrylic-45334723297513.jpg'}
         DCA60: {name: Soft Suede, barcode: '766218005632', hex: '#A28454', imageUrl: 'https://cdn.shopify.com/s/files/1/0734/5933/5401/files/decoart-white-dca01-2-oz-crafter-s-acrylic-45334723133673.jpg'}
-        DCA63: {name: Redbird, barcode: '766218005663', hex: '#7A203E', imageUrl: 'https://cdn.shopify.com/s/files/1/0734/5933/5401/files/decoart-white-dca01-2-oz-crafter-s-acrylic-45334723395817.png'}
+        DCA63: {name: Redbird, barcode: '766218005663', hex: '#6A2441', imageUrl: 'https://cdn.shopify.com/s/files/1/0734/5933/5401/files/decoart-white-dca01-2-oz-crafter-s-acrylic-45334723395817.png'}
         DCA65: {name: Wild Watermelon, barcode: '766218005687', hex: '#AE274A', imageUrl: 'https://cdn.shopify.com/s/files/1/0734/5933/5401/files/decoart-white-dca01-2-oz-crafter-s-acrylic-45334723428585.jpg'}
         DCA67: {name: Thistle Blossom, barcode: '766218005700', hex: '#AC0B80', imageUrl: 'https://cdn.shopify.com/s/files/1/0734/5933/5401/files/decoart-white-dca01-2-oz-crafter-s-acrylic-45334723231977.jpg'}
         DCA69: {name: Wild Rose Pink, barcode: '766218005724', hex: '#DC8BA9', imageUrl: 'https://cdn.shopify.com/s/files/1/0734/5933/5401/files/decoart-white-dca01-2-oz-crafter-s-acrylic-45334724083945.png'}
@@ -791,7 +804,6 @@ decoart:
       volumeMl: 59
       container: bottle
       paints:
-        - {name: Red Bird, hex: '#6A2441'}
         - {name: Light Heather, hex: '#CFC5DD'}
         - {name: Oatmeal, hex: '#E7DECF'}
         - {name: Morning Fog, hex: '#C5C6C8'}
@@ -1448,14 +1460,6 @@ decoart:
         ADC41: {name: Honor, barcode: '766218090713', volumeMl: 237, hex: '#213B60', imageUrl: 'https://cdn.shopify.com/s/files/1/0734/5933/5401/files/decoart-everlasting-adc01-8-oz-americana-decor-chalky-finish-45334680338665.jpg'}
         ADC42: {name: Victorian, barcode: '766218090720', volumeMl: 237, hex: '#6F5560', imageUrl: 'https://cdn.shopify.com/s/files/1/0734/5933/5401/files/decoart-everlasting-adc01-8-oz-americana-decor-chalky-finish-45334680404201.jpg'}
         ADC43: {name: Artifact, barcode: '766218090744', volumeMl: 237, hex: '#9F9A9C', imageUrl: 'https://cdn.shopify.com/s/files/1/0734/5933/5401/files/decoart-everlasting-adc01-8-oz-americana-decor-chalky-finish-45334680502505.jpg'}
-    # On the maker's chart, and neither in its shop nor in its catalogue of 2026.
-    - set: Americana Decor Chalky Finish
-      url: https://www.decoart.com/pages/color-charts
-      status: discontinued
-      volumeMl: 59
-      container: bottle
-      paints:
-        - {name: Restore, hex: '#A28A73'}
     - set: Americana Decor Outdoor Living
       url: https://www.decoart.com/
       volumeMl: 59
@@ -1524,16 +1528,6 @@ decoart:
         ADSA12: {name: Seaside Blue, barcode: '766218091604', hex: '#89B0B6', imageUrl: 'https://cdn.shopify.com/s/files/1/0734/5933/5401/files/decoart-classic-black-adsa01-8-oz-americana-decor-satin-enamels-45334684238057.png'}
         ADSA14: {name: Dark Denim, barcode: '766218091628', hex: '#1D4A64', imageUrl: 'https://cdn.shopify.com/s/files/1/0734/5933/5401/files/decoart-classic-black-adsa01-8-oz-americana-decor-satin-enamels-45334684205289.png'}
         ADSA20: {name: Smoke Grey, barcode: '766218091970', hex: '#7B8485', imageUrl: 'https://cdn.shopify.com/s/files/1/0734/5933/5401/files/decoart-classic-black-adsa01-8-oz-americana-decor-satin-enamels-45334684172521.png'}
-    # On the maker's chart, and neither in its shop nor in its catalogue of 2026.
-    - set: Americana Decor Satin Enamels
-      url: https://www.decoart.com/pages/color-charts
-      status: discontinued
-      volumeMl: 237
-      container: bottle
-      paints:
-        - {name: Honey Gold, hex: '#FFC93D'}
-        - {name: Moss Green, hex: '#9CA785'}
-        - {name: Grey Taupe, hex: '#A49B91'}
     - set: Americana Decor Metallics
       url: https://www.decoart.com/
       volumeMl: 237
@@ -2232,3 +2226,136 @@ decoart:
       container: bottle
       paints:
         DAPK88: {name: Perfect Crackle}
+    # On the maker's site in 2017, and neither in its shop nor in its catalogue of 2026.
+    - set: Americana Premium
+      url: https://web.archive.org/web/20170702025148/http://decoart.com/americana-premium/paint
+      status: discontinued
+      volumeMl: 74
+      container: tube
+      paints:
+        DTA01: {name: Quinacridone Violet}
+        DTA02: {name: Quinacridone Magenta}
+        DTA03: {name: Primary Magenta}
+        DTA04: {name: Cadmium Red Hue}
+        DTA05: {name: Quinacridone Red}
+        DTA06: {name: Pyrrole Red}
+        DTA07: {name: Raw Umber}
+        DTA08: {name: Burnt Umber}
+        DTA09: {name: Burnt Sienna}
+        DTA10: {name: Raw Sienna}
+        DTA11: {name: Quinacridone Gold}
+        DTA12: {name: Cadmium Orange Hue}
+        DTA13: {name: Vermillion Hue}
+        DTA14: {name: Transparent Yellow Iron Oxide}
+        DTA15: {name: Yellow Oxide}
+        DTA16: {name: Diarylide Yellow}
+        DTA17: {name: Hansa Yellow Medium}
+        DTA18: {name: Hansa Yellow Light}
+        DTA19: {name: Primary Yellow}
+        DTA44: {name: Cadmium Yellow Hue}
+        DTA20: {name: Green Gold}
+        DTA21: {name: Yellow Green Light}
+        DTA22: {name: Sap Green}
+        DTA23: {name: Phthalo Green-Blue}
+        DTA24: {name: Phthalo Blue}
+        DTA25: {name: Viridian Green Hue}
+        DTA26: {name: Phthalo Green-Yellow}
+        DTA27: {name: Cobalt Turquoise Hue}
+        DTA28: {name: Phthalo Turquoise}
+        DTA29: {name: Cobalt Teal Hue}
+        DTA30: {name: 'Payne''s Grey'}
+        DTA31: {name: Cobalt Blue Hue}
+        DTA32: {name: Prussian Blue Hue}
+        DTA33: {name: Ultramarine Blue}
+        DTA34: {name: Primary Cyan}
+        DTA35: {name: Cerulean Blue}
+        DTA36: {name: Dioxazine Purple}
+        DTA37: {name: Carbon Black}
+        DTA38: {name: Dark Grey}
+        DTA45: {name: Warm Grey}
+        DTA39: {name: Translucent White}
+        DTA40: {name: Titanium White}
+        DTA41: {name: Titan Buff}
+        DTA42: {name: Silver}
+        DTA43: {name: Gold}
+        DTA46: {name: Pale Gold}
+        DTA47: {name: Copper}
+    # On the maker's site in 2016, and neither in its shop nor in its catalogue of 2026.
+    - set: Americana Decor Color Stain
+      url: https://web.archive.org/web/20160725153601/http://decoart.com:80/americana-decor/color-stain/stain
+      status: discontinued
+      volumeMl: 237
+      container: jar
+      paints:
+        ADCS02: {name: White}
+        ADCS03: {name: Rose}
+        ADCS04: {name: Fuchsia}
+        ADCS05: {name: Real Red}
+        ADCS06: {name: Garnet}
+        ADCS07: {name: Brick}
+        ADCS08: {name: Coral}
+        ADCS09: {name: Tangelo}
+        ADCS10: {name: Golden Honey}
+        ADCS11: {name: Kelly Green}
+        ADCS12: {name: Forest}
+        ADCS13: {name: Light Fern}
+        ADCS14: {name: Dark Jade}
+        ADCS15: {name: Turquoise}
+        ADCS16: {name: Chambray}
+        ADCS17: {name: Navy}
+        ADCS18: {name: Deep Berry}
+        ADCS19: {name: Chocolate}
+        ADCS20: {name: Ash Grey}
+        ADCS21: {name: Charcoal}
+        ADCS01: {name: Black}
+    # On the maker's site in 2016, and neither in its shop nor in its catalogue of 2026.
+    - set: Americana Decor Chalky Finish
+      url: https://web.archive.org/web/20160524180852/http://decoart.com:80/americana-decor/chalky-finish/paint
+      status: discontinued
+      volumeMl: 59
+      container: jar
+      paints:
+        ADC30: {name: Reminisce}
+        ADC36: {name: Estate}
+        ADC37: {name: Renaissance}
+        ADC08: {name: Smitten}
+        ADC09: {name: Heritage}
+        ADC10: {name: Cameo, volumeMl: 118}
+        ADC32: {name: Rejuvenate}
+        ADC38: {name: Bestow}
+        ADC12: {name: Inheritance}
+        ADC33: {name: Revive}
+        ADC40: {name: Preservation}
+        ADC22: {name: Promise, volumeMl: 118}
+        ADC23: {name: Remembrance}
+        ADC24: {name: Heirloom, volumeMl: 118}
+        ADC35: {name: Restore, hex: '#A28A73'}
+    # On the maker's site in 2016, and neither in its shop nor in its catalogue of 2026.
+    - set: Americana Decor Satin Enamels
+      url: https://web.archive.org/web/20160705194405/http://decoart.com:80/americana-decor/satin-enamels/paint
+      status: discontinued
+      paints:
+        ADSA04: {name: Soft Linen}
+        ADSA07: {name: Butter Yellow}
+        ADSA08: {name: Honey Gold, hex: '#FFC93D'}
+        ADSA09: {name: Moss Green, hex: '#9CA785'}
+        ADSA10: {name: Woodland Green}
+        ADSA11: {name: True Teal}
+        ADSA13: {name: Steel Blue}
+        ADSA15: {name: Aubergine}
+        ADSA16: {name: Dove Beige}
+        ADSA17: {name: Natural Sable}
+        ADSA18: {name: Rich Chestnut}
+        ADSA19: {name: Grey Taupe, hex: '#A49B91'}
+        ADSA21: {name: Charcoal Grey}
+    # On the maker's site in 2017, and neither in its shop nor in its catalogue of 2026.
+    - set: Americana Premium Mediums
+      url: https://web.archive.org/web/20170702022532/http://decoart.com/americana-premium/mediums
+      status: discontinued
+      paints:
+        - {name: Texture Medium}
+        - {name: Matte Medium}
+        - {name: Gloss Medium}
+        - {name: Heavy Gel Medium}
+        - {name: Extender Medium}
+        - {name: Gesso}
