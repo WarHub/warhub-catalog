@@ -24,6 +24,8 @@ public abstract record Chart
     /// <summary>Stands in the swatches read from it and in the names of the contact sheets.</summary>
     public required string Id { get; init; }
     public string? Type { get; init; }
+    /// <summary>What it shows of a metal or a pearl is the paint and no drawing, as a person has seen, so that its run from shadow to light is read too.</summary>
+    public bool ShowsSheen { get; init; }
 
     private sealed class Converter : JsonConverter<Chart>
     {

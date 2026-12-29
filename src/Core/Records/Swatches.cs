@@ -26,4 +26,6 @@ public sealed record SwatchEntry
     /// <summary>Where on a gradient it was measured.</summary>
     public decimal? Position { get; init; }
     public Gradient? Gradient { get; init; }
+    /// <summary>False: the picture of this metal or pearl was read, and shows no sheen, or none that has the paint's colour in it. It is not asked for again.</summary>
+    public bool? HasSheen { get; init; }
 }

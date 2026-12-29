@@ -35,18 +35,24 @@ internal static partial class Kinds
         // A medium has no colour. A varnish for which a source shows one is a question for a person, and a check asks it.
         var colourless = paint.Colourless ?? (IsColourless(role) && paint.Details.Hex.Length == 0 ? true : null);
         var details = colourless == true ? paint.Details.WithoutColour() : paint.Details;
-        return paint with
+        var finish = stated.Finish ?? (isMetallic ? Metallic : null) ?? range.Finish ?? hints.FirstOrDefault(hint => hint.Finish is not null)?.Finish
+            ?? FinishOfName(paint) ?? maker.Finish;
+        var type = stated.Type ?? hints.FirstOrDefault(hint => hint.Type is not null)?.Type ?? TypeOf(paint, range, role, isMetallic, hints);
+        var effects = Looks.EffectsOf(paint, range, hints, role, type, isMetallic || finish == Metallic);
+        var result = paint with
         {
             Role = role,
             MadeFor = range.MadeFor ?? maker.MadeFor,
             Colourless = colourless,
             Details = details with
             {
-                Type = stated.Type ?? hints.FirstOrDefault(hint => hint.Type is not null)?.Type ?? TypeOf(paint, range, role, isMetallic, hints),
-                Finish = stated.Finish ?? (isMetallic ? Metallic : null) ?? range.Finish ?? hints.FirstOrDefault(hint => hint.Finish is not null)?.Finish
-                    ?? FinishOfName(paint) ?? maker.Finish,
+                Effects = effects,
+                ShiftColours = effects.Contains(Effect.ColourShift) ? Looks.HuesIn(paint.Name) : [],
+                Type = type,
+                Finish = finish,
             },
         };
+        return result with { Details = result.Details with { Opacity = Looks.OpacityOf(result, range, hints, stated.Opacity, IsSeeThrough(maker, result)) } };
     }
 
     /// <summary>What is wrong with the role, or null.</summary>
@@ -61,8 +67,15 @@ internal static partial class Kinds
     public static bool IsSeeThrough(PaintMaker maker, Paint paint) =>
         SeeThrough.Contains(paint.Details.Type) || IsClear(paint, maker.Names.Where(hint => Fits(hint, paint)));
 
-    /// <summary>A colour that soaks in, is worn or is fired looks as what it is put on, so it stands in for no paint.</summary>
-    public static bool HasEquivalents(Paint paint) => paint.Details.Type is not ("Dye" or "Wax" or "Face Paint" or "Ceramic Glaze");
+    /// <summary>
+    /// A colour that soaks in, is worn or is fired looks as what it is put on, and one number does not say how flakes, a shift
+    /// or a glow look. None of these stands in for another paint.
+    /// </summary>
+    public static bool HasEquivalents(Paint paint) => paint.Details.Type is not ("Dye" or "Wax" or "Face Paint" or "Ceramic Glaze")
+        && !paint.Details.Effects.Any(effect => effect is Effect.ColourShift or Effect.Glitter or Effect.Glow);
+
+    /// <summary>The words name a metal, and do not only sound like one.</summary>
+    public static bool NamesMetal(string words) => (Metal().IsMatch(words) && !NotTheMetal().IsMatch(words)) || MetallicWord().IsMatch(words);
 
     private static string TypeOf(Paint paint, PaintRange range, Role role, bool isMetallic, IReadOnlyList<PaintHint> hints)
     {

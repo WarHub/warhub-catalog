@@ -7,7 +7,7 @@ ranges:
   Clear Color: {type: Transparent, volumeMl: 15, container: jar}
   Metallic Color: {type: Metallic, volumeMl: 15, container: jar}
   Pearl Color: {type: Metallic, volumeMl: 15, container: jar}
-  Prism Color: {type: Metallic, volumeMl: 15, container: jar}
+  Prism Color: {effects: [colour-shift], type: Metallic, volumeMl: 15, container: jar}
   Fluorescent Color: {type: Standard, volumeMl: 15, container: jar}
   Primary Color: {type: Standard, volumeMl: 15, container: jar}
   Flesh Color: {type: Standard, volumeMl: 15, container: jar}
@@ -25,7 +25,7 @@ ranges:
   Dougram Color: {type: Standard, volumeMl: 15, container: jar}
   Cyber Formula Color: {type: Standard, volumeMl: 15, container: jar}
   Crusher Joe Color: {type: Standard, volumeMl: 15, container: jar}
-  Arpeggio of Blue Steel Color: {type: Standard, volumeMl: 12, container: jar}
+  Arpeggio of Blue Steel Color: {effects: [glow], type: Standard, volumeMl: 12, container: jar}
   MechatroWeGo Color: {type: Standard, volumeMl: 15, container: jar}
   High School Fleet Color: {type: Standard, volumeMl: 15, container: jar}
   Evangelion Color: {type: Standard, volumeMl: 15, container: jar}
@@ -57,6 +57,7 @@ ranges:
   G-Color: {type: Technical, role: medium, volumeMl: 250, container: bottle}
   NAZCA Thinner: {type: Technical, role: medium, volumeMl: 250, container: bottle}
 names:
+- {range: Premium, name: '^Prism ', effects: [colour-shift]} # "a pearl that goes from black to navy"
 - {role: varnish, name: '^(Ex-)?((Semi Gloss|Flat) )?Clear( Premium| for Metallic)?$|^(Ex-)?Fluorescent Clear$'}
 - {type: Primer, role: primer, code: '^GS-13$'} # a clear one
 - {role: cleaner, range: G-Color, name: ' Wash$|^Brush Clean|Remover'}

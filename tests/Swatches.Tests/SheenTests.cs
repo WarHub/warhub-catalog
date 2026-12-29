@@ -1,0 +1,129 @@
+using WarHub.Catalog.Core;
+using static WarHub.Catalog.Swatches.Tests.Shop;
+using static WarHub.Catalog.Swatches.Tests.TestPictures;
+
+namespace WarHub.Catalog.Swatches.Tests;
+
+public sealed class SheenTests : IDisposable
+{
+    private const string Picture = "http://maker.test/1.png";
+    private const string Pictures = "{id: chips, type: item-image, showsSheen: true, urlTemplate: 'http://maker.test/{code}.png', region: {}}";
+
+    private readonly Shop shop = new();
+
+    public void Dispose() => shop.Dispose();
+
+    /// <summary>Ten bands of grey, 20 apart and out of order, as light falls on brushed metal.</summary>
+    private static readonly RgbImage Brushed = Draw(100, 20, (x, _) => Grey(20 * (x / 10 * 7 % 10)));
+
+    private static Rgb Grey(int tone) => new((byte)tone, (byte)tone, (byte)tone);
+
+    [Fact]
+    public void The_run_goes_from_dark_to_bright_wherever_the_light_came_from()
+    {
+        var stops = Sheen.StopsOf(Brushed);
+        Assert.Equal([0.1m, 0.3m, 0.5m, 0.7m, 0.9m], stops.Select(stop => stop.Pos));
+        var tones = stops.Select(stop => (int)Rgb.Parse(stop.Hex).Red).ToList();
+        Assert.Equal(tones.Order(), tones);
+        Assert.InRange(tones[0], 0, 40);
+        Assert.InRange(tones[2], 80, 100);
+        Assert.InRange(tones[4], 140, 180);
+    }
+
+    [Theory]
+    [InlineData("metallic", true)]
+    [InlineData("pearl", true)]
+    [InlineData("", false)]
+    [InlineData("glitter", false)]
+    public async Task Only_a_metal_or_a_pearl_gets_a_run_from_its_picture(string effects, bool hasRun)
+    {
+        shop.WriteBrand("acme", $"name: One, productCode: '1', {Details("Base", "", $", effects: [{effects}]")}");
+        shop.Files[Picture] = Brushed.ToPng();
+        await Read();
+        var entry = shop.Swatches("acme")["One|Base|1"];
+        Assert.Equal(hasRun ? Shows.Sheen : null, entry.Gradient?.Shows);
+        if (hasRun) Assert.Equal(entry.Gradient!.Stops[2].Hex, entry.Hex);
+    }
+
+    [Fact]
+    public async Task An_even_picture_gives_a_metal_its_colour_and_no_run()
+    {
+        shop.WriteBrand("acme", $"name: One, productCode: '1', {Details("Base", "", ", effects: [metallic]")}");
+        shop.Files[Picture] = Draw(100, 20, (_, _) => Red).ToPng();
+        await Read();
+        Assert.Equal((Red.Hex, null, false), (shop.Swatches("acme")["One|Base|1"].Hex, shop.Swatches("acme")["One|Base|1"].Gradient, shop.Swatches("acme")["One|Base|1"].HasSheen));
+    }
+
+    [Fact]
+    public async Task A_chart_that_nobody_has_judged_gives_a_metal_its_colour_alone()
+    {
+        shop.WriteBrand("acme", $"name: One, productCode: '1', {Details("Base", "", ", effects: [metallic]")}", $"name: Two, productCode: '2', {Details("Base", "#5A5A5A", ", effects: [metallic]")}");
+        shop.Files[Picture] = shop.Files[Picture.Replace('1', '2')] = Brushed.ToPng();
+        await Read(Pictures.Replace("showsSheen: true, ", "", StringComparison.Ordinal));
+        var (key, entry) = Assert.Single(shop.Swatches("acme"));
+        Assert.Equal(("One|Base|1", null, null), (key, entry.Gradient, entry.HasSheen));
+    }
+
+    [Theory]
+    [InlineData("#5A5A5A", true)] // a tone of the run
+    [InlineData("#C81E28", false)] // the picture shows another paint
+    public async Task A_metal_that_has_its_colour_keeps_it_and_takes_the_run_that_holds_it(string hex, bool hasRun)
+    {
+        shop.WriteBrand("acme", $"name: One, productCode: '1', {Details("Base", hex, ", effects: [metallic]")}");
+        shop.Files[Picture] = Brushed.ToPng();
+        await Read();
+        var entry = shop.Swatches("acme")["One|Base|1"];
+        Assert.Equal((null, hasRun ? Shows.Sheen : null, hasRun ? null : false), (entry.Hex, entry.Gradient?.Shows, entry.HasSheen));
+    }
+
+    [Fact]
+    public async Task A_picture_that_had_no_sheen_to_give_is_not_asked_for_again()
+    {
+        // The chart reads forty pictures of coloured paints to be compared. Those are the first ones by code.
+        shop.WriteBrand("acme", [.. Enumerable.Range(0, 40).Select(i => $"name: N{i}, productCode: '0{i:D2}', {Details("Base", "#FFFFFF")}"), $"name: One, productCode: '1', {Details("Base", "#C81E28", ", effects: [metallic]")}"]);
+        shop.Files[Picture] = Brushed.ToPng();
+        await Read();
+        Assert.Contains(Picture, shop.Asked, StringComparer.Ordinal);
+        shop.Asked.Clear();
+        await Read();
+        Assert.DoesNotContain(Picture, shop.Asked, StringComparer.Ordinal);
+        Assert.False(shop.Swatches("acme")["One|Base|1"].HasSheen);
+    }
+
+    [Fact]
+    public async Task A_run_added_later_leaves_the_rest_of_the_entry_as_it_was()
+    {
+        shop.WriteBrand("acme", $"name: One, productCode: '1', {Details("Base", "#5A5A5A", ", effects: [metallic]")}");
+        shop.Write("paints/swatches/acme.yaml", "acme:\n  'One|Base|1': {hex: '#5A5A5A', code: '1', method: stated, chart: list}\n");
+        shop.Files[Picture] = Brushed.ToPng();
+        await Read();
+        var entry = shop.Swatches("acme")["One|Base|1"];
+        Assert.Equal(("#5A5A5A", "stated", "list", 5), (entry.Hex, entry.Method, entry.Chart, entry.Gradient!.Stops.Count));
+    }
+
+    [Fact]
+    public async Task A_metal_that_has_its_run_keeps_it()
+    {
+        shop.WriteBrand("acme", $"name: One, productCode: '1', {Details("Base", "#5A5A5A", ", effects: [metallic], gradient: {axis: horizontal, shows: sheen, stops: [{pos: 0, hex: '#000000'}, {pos: 1, hex: '#FFFFFF'}]}")}");
+        shop.Files[Picture] = Brushed.ToPng();
+        await Read();
+        Assert.Empty(shop.Swatches("acme"));
+    }
+
+    [Fact]
+    public async Task The_tones_that_a_chart_draws_of_a_shifting_paint_are_its_hues()
+    {
+        shop.WriteBrand("acme", $"name: One, productCode: A1, {Details("Base", "", ", effects: [colour-shift]")}");
+        shop.Files[Picture] = Draw(200, 100, (x, _) => x < 100 ? Red : Green).ToPng();
+        shop.Write("paints/swatch-sources.yaml", $"acme: {{charts: [{{id: cells, type: grid-image, url: '{Picture}', grid: {{cellWidth: 200, cellHeight: 100, cols: 1, rows: 1}}, sample: {{x0: 0, y0: 0, x1: 1, y1: 1}}, gradientStops: 2, codes: {{prefix: A, start: 1, maxCount: 1}}}}]}}\n");
+        await shop.Run();
+        var gradient = shop.Swatches("acme")["One|Base|A1"].Gradient!;
+        Assert.Equal((Shows.Shift, Red.Hex, Green.Hex), (gradient.Shows, gradient.Stops[0].Hex, gradient.Stops[1].Hex));
+    }
+
+    private Task<int> Read(string chart = Pictures)
+    {
+        shop.Write("paints/swatch-sources.yaml", $"acme: {{charts: [{chart}]}}\n");
+        return shop.Run();
+    }
+}

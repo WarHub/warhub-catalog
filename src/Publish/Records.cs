@@ -58,6 +58,9 @@ public sealed record PublishedPaint
     public int? Tone { get; init; }
     public required string Type { get; init; }
     public string? Finish { get; init; }
+    public IReadOnlyList<Effect> Effects { get; init; } = [];
+    public Opacity? Opacity { get; init; }
+    public IReadOnlyList<string> ShiftColours { get; init; } = [];
     public int? VolumeMl { get; init; }
     public int? WeightG { get; init; }
     public Container? Container { get; init; }
@@ -85,7 +88,7 @@ public sealed record PublishedPaint
     public IReadOnlyList<string> ProductIds { get; init; } = [];
 }
 
-public sealed record PublishedGradient(Axis Axis, IReadOnlyList<PublishedStop> Stops);
+public sealed record PublishedGradient(Axis Axis, Shows Shows, IReadOnlyList<PublishedStop> Stops);
 
 public sealed record PublishedStop(double Pos, string Hex);
 

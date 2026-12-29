@@ -25,17 +25,17 @@ ranges:
   Décor Selects Paint + Primer: {type: Spray, container: spray}
   Chalky Finish Paint: {type: Spray, container: spray}
   Metallic: {type: Spray, container: spray, finish: Metallic}
-  Premium Metallic: {type: Spray, container: spray, finish: Metallic}
-  Premium Foil Metallic: {type: Spray, container: spray, finish: Metallic}
+  Premium Metallic: {effects: [metallic], type: Spray, container: spray, finish: Metallic}
+  Premium Foil Metallic: {effects: [metallic], type: Spray, container: spray, finish: Metallic}
   Shimmer Metallic: {type: Spray, container: spray, finish: Metallic}
   Color Morph: {type: Spray, container: spray}
   Glitter Blast: {type: Spray, container: spray}
   Glitter Shimmer Spray: {type: Spray, container: spray}
   Neon: {type: Spray, container: spray}
-  Glowz: {type: Spray, container: spray}
+  Glowz: {effects: [glow], type: Spray, container: spray}
   Marbelizing Spray: {type: Spray, container: spray}
   Coarse Stone Textured Finish: {type: Spray, container: spray}
-  Stained Glass Paint: {type: Spray, container: spray}
+  Stained Glass Paint: {opacity: transparent, type: Spray, container: spray}
   Sea Glass Finish: {type: Spray, container: spray}
   Frosted Glass Finish: {type: Spray, container: spray}
   Looking Glass Paint: {type: Spray, container: spray}

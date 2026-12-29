@@ -26,6 +26,7 @@ ranges:
   Chrome Silver Markers: {type: Marker, container: marker}
   Thinners: {type: Technical, role: medium, volumeMl: 200, container: bottle}
 names:
+- {name: '^Chrome Silver', effects: [metallic, chrome]} # its mirror paint
 - {role: varnish, code: '^(AG|G)-2[68]$|^XG-90[1-3]$'}
 - {type: Technical, role: medium, code: '^(AG|G)-25$'}
 - {role: cleaner, code: '^T-0[347]$'}

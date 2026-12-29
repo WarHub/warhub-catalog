@@ -18,7 +18,7 @@ internal static class Swatches
     /// </summary>
     public static Paint ColourCovering(Brand brand, Paint paint)
     {
-        if (paint.Role != Role.Colour || paint.Details.Finish == Kinds.Metallic || Kinds.IsSeeThrough(brand.Maker, paint)) return paint;
+        if (paint.Role != Role.Colour || paint.Details.Effects.Any(effect => effect != Effect.Fluorescent) || paint.Details.Finish == Kinds.Metallic || Kinds.IsSeeThrough(brand.Maker, paint)) return paint;
         return (OfMaker(brand, paint) ?? OfStandard(brand, paint)) is var (hex, basis) ? paint with { Details = paint.Details.Coloured(hex, basis) } : paint;
     }
 

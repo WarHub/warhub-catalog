@@ -96,6 +96,7 @@ internal static partial class MakerFacts
         Type = paint.Type ?? other.Type,
         Finish = paint.Finish ?? other.Finish,
         Metallic = paint.Metallic ?? other.Metallic,
+        Opacity = paint.Opacity ?? other.Opacity,
         SupersededBy = paint.SupersededBy ?? other.SupersededBy,
     };
 
@@ -120,6 +121,7 @@ internal static partial class MakerFacts
         Type = paint.Type,
         Finish = paint.Finish,
         Metallic = paint.Metallic,
+        Opacity = paint.Opacity,
         SupersededBy = paint.SupersededBy,
     };
 

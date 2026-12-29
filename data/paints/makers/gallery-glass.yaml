@@ -9,8 +9,8 @@ ranges:
   Stained Glass Effect Paint: {type: Transparent, volumeMl: 59, container: bottle, finish: Gloss}
   Metallic Stained Glass Effect Paint: {type: Metallic, volumeMl: 59, container: bottle}
   # Glitter in a clear medium.
-  Shimmer Stained Glass Effect Paint: {type: Technical, typeIsFixed: true, volumeMl: 59, container: bottle}
-  Confetti Stained Glass Effect Paint: {type: Technical, typeIsFixed: true, volumeMl: 59, container: bottle}
+  Shimmer Stained Glass Effect Paint: {opacity: transparent, type: Technical, typeIsFixed: true, volumeMl: 59, container: bottle}
+  Confetti Stained Glass Effect Paint: {effects: [glitter], type: Technical, typeIsFixed: true, volumeMl: 59, container: bottle}
   # The colour changes with the angle.
   Iridescent Stained Glass Effect Paint: {type: Colorshift, volumeMl: 59, container: bottle}
   # The thick lines between the panes.

@@ -42,6 +42,23 @@ public sealed class BrandReading(string slug, DataFolder data, Downloads downloa
     /// <summary>Of two charts that show one paint, the first wins.</summary>
     public void Add(PaintKey paint, SwatchEntry entry) => found.TryAdd(paint.ToString(), entry);
 
+    /// <summary>
+    /// Gives a paint that has its colour the run from its shadow to its light, if the colour is in it, or notes that this chart
+    /// has none. An entry that it has keeps all else.
+    /// </summary>
+    public void AddSheen(Paint paint, Reading reading, SwatchEntry entry)
+    {
+        if (!Sheen.IsOn(paint) || paint.Details.Gradient is not null) return;
+        var key = PaintKey.Of(paint).ToString();
+        if (found.TryGetValue(key, out var earlier) && earlier.HasSheen != false) return;
+        var held = Committed.GetValueOrDefault(key) ?? entry with { Hex = null };
+        found[key] = Sheen.Fits(reading, paint) ? held with { Gradient = entry.Gradient, HasSheen = null } : held with { Gradient = null, HasSheen = false };
+    }
+
+    /// <summary>The picture of this metal or pearl may still have a sheen to give.</summary>
+    public bool WantsSheen(Paint paint) =>
+        Sheen.IsOn(paint) && paint.Details.Gradient is null && Committed.GetValueOrDefault(PaintKey.Of(paint).ToString())?.HasSheen != false;
+
     /// <param name="part">For a chart with several sheets, which one this is.</param>
     public void AddSheet(Chart chart, byte[] sheet, string part = "") => files.Bytes($"{DataFolder.SwatchReviewFolder}/{slug}-{chart.Id}{part}.jpg", sheet);
 

@@ -70,9 +70,11 @@ Commands write these. Do not edit them:
 - `hexBasis` says how a colour was read: `chart`, `gw-tile` and `svg-fill` (Games Workshop's pictures), or
   `override` when a person set it. `standard` marks the colour of a standard whose number the paint's name states,
   where neither its maker nor the list shows one. `shop` and `community` mark a colour that only a shop or a hobbyist states: it
-  fills an empty one, never of a metallic or see-through paint, and any colour of the maker takes its place. It is
+  fills an empty one, never of a mirror, a shifting paint or one with flakes, and any colour of the maker takes its place. It is
   absent for a colour that a list states. The list counts before a chart, but for the charts
   that `chartsBeforeList` in the maker's file names.
+- `effects`, `opacity`, `gradient` and `shiftColours` say how a paint looks where one flat colour does not:
+  [How to show a paint](#how-to-show-a-paint).
 - `statedBy` marks a paint that neither its maker nor the upstream list names: `maker-print` (the maker's print in
   other hands, such as an importer's list), `shop` (a shop that states the maker's code or barcode, or two shops that
   agree on name and range) or `community` (two hobby lists that agree on code and name). It goes when the maker names it.
@@ -92,6 +94,8 @@ maker's own shop or printed list has are added. What is missing in one place is 
 | colour | the list or the maker; else a chart; else a shop or a hobbyist. What was published stays when no source states a colour any more |
 | size and container | the paint's own page; else its range in the maker's file |
 | type, finish, role | the maker; else the paint's name and its range in the maker's file |
+| effects | what the paint's name, its range and the maker's file say of it; `effects` under `names` in the maker's file replaces all of that |
+| opacity | the maker; else `transparent` for a wash, shade, ink, glaze, contrast or clear paint. Of others it is absent, because nobody stated it |
 | barcode | the paint's code, where the maker's file has a `barcodeBlock` (Vallejo, AMMO and Reaper make their barcodes of their codes); else the maker's shop; else other shops, by the maker's code; for some brands the product with the same code |
 | status | the maker's list or shop: `discontinued` when it says that the paint was withdrawn or replaced, `suspected-discontinued` when it no longer has it. A paint that its sources have not named in three runs of `warhub paints` is suspected too. All others are `current`, and a suspected one is again when it comes back |
 
@@ -148,9 +152,38 @@ well they do. They fill paints that have no colour, and never change one. A Cont
 light to dark, and gives a `gradient` too. A pot and its relabelled successor share a colour that one of them
 lacks.
 
+## How to show a paint
+
+`hex` is one flat colour: of a paint that covers, the colour itself; of one that lets the ground show, its colour
+over white; of a metal or a pearl, a tone somewhere between its shadow and its light. The other fields say what is
+missing from that:
+
+| field | says | show it as |
+|---|---|---|
+| `effects: metallic` | metal flakes: bright in the light, dark beside it | the `gradient` with `shows: sheen`, laid dark, bright, dark across the area like light on a tube; without one, the `hex` with a label |
+| `effects: chrome` | a mirror; always with `metallic` | the same |
+| `effects: pearl` | a sheen of mica over a hue that stays (pearl, iridescent) | the same |
+| `effects: colour-shift` | the hue changes with the angle (chameleon, interference, holographic) | the `gradient` with `shows: shift`, its hues side by side; without one, the `hex` and, as a label, the maker's words in `shiftColours` ("tin", "cold blue": not to be looked up as colours) |
+| `effects: glitter` | flakes that one sees one by one | the `hex` with a label |
+| `effects: fluorescent` | brighter than a screen can show | the `hex` with a label |
+| `effects: glow` | shines in the dark | the `hex`, its look by day, with a label |
+| `opacity` | `opaque`, `semi-opaque`, `semi-transparent` or `transparent` | where it is there and not `opaque`: the `hex`, partly see-through, over a card half white, half black. Where it is absent nobody stated it: draw the `hex` alone |
+| `gradient`, `shows: thickness` | a wash or contrast paint, from where it lies thin to where it pools | the stops along `axis` |
+
+A paint can have several effects. `effects` is absent when nothing says that there is one. It is the field to read:
+`finish: Metallic` and the types `Metallic` and `Colorshift` are older and coarser, stay for readers that know them, and may
+say less.
+
+A sheen is read off the maker's chart or picture: its pixels in order from dark to bright, at 10, 30, 50, 70 and 90
+percent. So it says how far the paint goes from shadow to light, and nothing about where the light came from: its `axis`
+means nothing. Only charts with `showsSheen` in `swatch-sources.yaml` are read so: a person has seen that they show the
+metals themselves and no drawing of a shine. A chip in one even colour gives the `hex` alone. A gradient never changes a
+`hex` that was there, so the `hex` need not be the middle stop.
+
 ## Equivalents
 
 Two paints are compared by CIEDE2000, across brands only. Up to 5 is `close`, up to 10 is `substitute`. A paint
 gets the nearest one of each brand, of the five nearest brands.
-Metallics are compared with metallics, paints that let the ground show with their like, and opaque paints with
-opaque ones. Paints that are no longer sold are compared too: somebody may want to replace one.
+Metallics are compared with metallics, pearls with pearls, fluorescent paints with fluorescent ones, paints that
+let the ground show with their like, and opaque paints with opaque ones. A paint that shifts, glitters or glows
+gets none: its colour does not say what it looks like. Paints that are no longer sold are compared too: somebody may want to replace one.

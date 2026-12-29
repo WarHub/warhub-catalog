@@ -356,6 +356,7 @@ paints:
       container: dropper
       type: Transparent
       finish: Matte
+      opacity: transparent
   - name: Dioxazine Violet
     id: ultracryl/dioxazine-violet
     category: paint
@@ -664,6 +665,7 @@ paints:
       container: dropper
       type: Transparent
       finish: Matte
+      opacity: transparent
   - name: Phthalo Blue Red Transparent
     id: ultracryl/phthalo-blue-red-transparent
     category: paint
@@ -686,6 +688,7 @@ paints:
       container: dropper
       type: Transparent
       finish: Matte
+      opacity: transparent
   - name: Phthalo Green Blue Transparent
     id: ultracryl/phthalo-green-blue-transparent
     category: paint
@@ -708,6 +711,7 @@ paints:
       container: dropper
       type: Transparent
       finish: Matte
+      opacity: transparent
   - name: Phthalo Green Blue
     id: ultracryl/phthalo-green-blue
     category: paint
@@ -752,6 +756,7 @@ paints:
       container: dropper
       type: Transparent
       finish: Matte
+      opacity: transparent
   - name: Phthalo Green Yellow
     id: ultracryl/phthalo-green-yellow
     category: paint
@@ -862,6 +867,7 @@ paints:
       container: dropper
       type: Transparent
       finish: Matte
+      opacity: transparent
   - name: Quinacridone Carmine Red
     id: ultracryl/quinacridone-carmine-red
     category: paint
@@ -906,6 +912,7 @@ paints:
       container: dropper
       type: Transparent
       finish: Matte
+      opacity: transparent
   - name: Quinacridone Magenta
     id: ultracryl/quinacridone-magenta
     category: paint
@@ -1258,6 +1265,8 @@ paints:
       container: dropper
       type: Standard
       finish: Matte
+      effects:
+        - fluorescent
   - name: Fluo Chartreuse
     id: ultracryl/fluo-chartreuse
     category: paint
@@ -1280,6 +1289,8 @@ paints:
       container: dropper
       type: Standard
       finish: Matte
+      effects:
+        - fluorescent
   - name: Fluo Green
     id: ultracryl/fluo-green
     category: paint
@@ -1302,6 +1313,8 @@ paints:
       container: dropper
       type: Standard
       finish: Matte
+      effects:
+        - fluorescent
   - name: Fluo Orange
     id: ultracryl/fluo-orange
     category: paint
@@ -1324,6 +1337,8 @@ paints:
       container: dropper
       type: Standard
       finish: Matte
+      effects:
+        - fluorescent
   - name: Fluo Pink
     id: ultracryl/fluo-pink
     category: paint
@@ -1346,6 +1361,8 @@ paints:
       container: dropper
       type: Standard
       finish: Matte
+      effects:
+        - fluorescent
   - name: Fluo Red
     id: ultracryl/fluo-red
     category: paint
@@ -1368,6 +1385,8 @@ paints:
       container: dropper
       type: Standard
       finish: Matte
+      effects:
+        - fluorescent
   - name: Fluo Violet
     id: ultracryl/fluo-violet
     category: paint
@@ -1390,6 +1409,8 @@ paints:
       container: dropper
       type: Standard
       finish: Matte
+      effects:
+        - fluorescent
   - name: Fluo Yellow
     id: ultracryl/fluo-yellow
     category: paint
@@ -1412,6 +1433,8 @@ paints:
       container: dropper
       type: Standard
       finish: Matte
+      effects:
+        - fluorescent
   - name: Bright Gold
     id: ultracryl/bright-gold
     category: paint
@@ -1434,6 +1457,8 @@ paints:
       container: dropper
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Burnt Metal
     id: ultracryl/burnt-metal
     category: paint
@@ -1456,6 +1481,8 @@ paints:
       container: dropper
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Chrome
     id: ultracryl/chrome
     category: paint
@@ -1478,6 +1505,9 @@ paints:
       container: dropper
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
+        - chrome
   - name: Copper
     id: ultracryl/copper
     category: paint
@@ -1500,6 +1530,8 @@ paints:
       container: dropper
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Gold
     id: ultracryl/gold
     category: paint
@@ -1522,6 +1554,8 @@ paints:
       container: dropper
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Gunmetal
     id: ultracryl/gunmetal
     category: paint
@@ -1544,6 +1578,8 @@ paints:
       container: dropper
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Platinum
     id: ultracryl/platinum
     category: paint
@@ -1566,6 +1602,8 @@ paints:
       container: dropper
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Steel
     id: ultracryl/steel
     category: paint
@@ -1588,6 +1626,8 @@ paints:
       container: dropper
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Airbrush Thinner
     id: ultracryl/airbrush-thinner
     category: paint

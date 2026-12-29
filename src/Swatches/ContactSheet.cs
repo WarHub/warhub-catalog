@@ -27,7 +27,7 @@ public static class ContactSheet
             var (reading, scale) = row;
             Write(canvas, text, [$"{reading.Label} p{reading.Page}", $"{reading.Colour.Hex} {Json.WordOf(reading.Confidence)}"], Gap, y);
             DrawPicture(canvas, reading.Crop, SKRect.Create(textWidth + 2 * Gap, y, reading.Crop.Width * scale, reading.Crop.Height * scale));
-            Fill(canvas, reading.Colour, textWidth + cropWidth + 3 * Gap, y, colourWidth, rowHeight);
+            FillRun(canvas, reading.Colour, reading.Stops, textWidth + cropWidth + 3 * Gap, y, colourWidth, rowHeight);
         });
     }
 
@@ -43,9 +43,7 @@ public static class ContactSheet
             var x = Gap;
             if (shown.Thumbnail is { } thumbnail) DrawPicture(canvas, thumbnail, SKRect.Create(x, y, picture, picture * thumbnail.Height / (float)thumbnail.Width));
             x += picture + Gap;
-            if (shown.Colour is { } flat) Fill(canvas, flat, x, y, gradient, rowHeight);
-            for (var i = 0; shown.Stops.Count > 0 && i < gradient; i++)
-                Fill(canvas, Gradients.ColourAt(shown.Stops, (decimal)i / gradient), x + i, y, 1, rowHeight);
+            FillRun(canvas, shown.Colour, shown.Stops, x, y, gradient, rowHeight);
             x += gradient + Gap;
             if (judged.Sample is { } sample) Fill(canvas, sample, x, y, colour, rowHeight);
             x += colour + Gap;
@@ -59,6 +57,13 @@ public static class ContactSheet
                 canvas.DrawRect(2, y - 2, width - 4, rowHeight + 4, frame);
             }
         });
+    }
+
+    /// <summary>The run where there is one, else the colour.</summary>
+    private static void FillRun(SKCanvas canvas, Rgb? colour, IReadOnlyList<GradientStop> stops, int x, int y, int width, int height)
+    {
+        if (stops.Count == 0 && colour is { } flat) Fill(canvas, flat, x, y, width, height);
+        for (var i = 0; stops.Count > 0 && i < width; i++) Fill(canvas, Gradients.ColourAt(stops, (decimal)i / width), x + i, y, 1, height);
     }
 
     private static byte[] Draw<T>(int width, int rowHeight, IReadOnlyList<T> rows, Action<SKCanvas, SKFont, T, int> drawRow)

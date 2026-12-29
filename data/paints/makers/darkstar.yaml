@@ -8,6 +8,8 @@ ranges:
   Precious Stones: {type: Metallic, volumeMl: 17, container: dropper} # "metallic paints in unique colours"
   Washes: {type: Wash, volumeMl: 17, container: dropper}
   Technical: {type: Technical, role: medium, volumeMl: 17, container: dropper}
+names:
+- {name: '^Metal Thinners$', effects: []}
 harvest:
   isOnlySource: true
   shop: {source: mfr-darkstar, titles: 'Darkstar: (?<name>.+?)(?: Wash)?'} # a label says MIDNIGHT SHROUD

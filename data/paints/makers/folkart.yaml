@@ -45,8 +45,8 @@ ranges:
   Glitterific Fine: {type: Technical, typeIsFixed: true, volumeMl: 59, container: bottle}
   Glitterific POP: {type: Technical, typeIsFixed: true, volumeMl: 59, container: bottle}
   Glitterific Pastels: {type: Technical, typeIsFixed: true, volumeMl: 59, container: bottle}
-  Invisible Glow: {type: Technical, typeIsFixed: true, volumeMl: 59, container: bottle, finish: Matte}
-  Super Glow: {type: Technical, typeIsFixed: true, volumeMl: 59, container: bottle}
+  Invisible Glow: {effects: [fluorescent], type: Technical, typeIsFixed: true, volumeMl: 59, container: bottle, finish: Matte}
+  Super Glow: {effects: [glow], type: Technical, typeIsFixed: true, volumeMl: 59, container: bottle}
   Dots: {type: Standard, volumeMl: 59, container: bottle, finish: Satin}
   Drizzle: {type: Standard, container: bottle, finish: Gloss}
   Pouring Paint: {type: Standard, container: bottle}

@@ -405,6 +405,11 @@ paints:
       container: bottle
       type: Colorshift
       finish: Metallic
+      effects:
+        - colour-shift
+      shiftColours:
+        - green
+        - blue
   - name: C.T. Interference Green-Orange
     id: golden/c-t-interference-green-orange
     category: paint
@@ -425,6 +430,11 @@ paints:
       container: bottle
       type: Colorshift
       finish: Metallic
+      effects:
+        - colour-shift
+      shiftColours:
+        - green
+        - orange
   - name: C.T. Interference Violet-Green
     id: golden/c-t-interference-violet-green
     category: paint
@@ -445,6 +455,11 @@ paints:
       container: bottle
       type: Colorshift
       finish: Metallic
+      effects:
+        - colour-shift
+      shiftColours:
+        - violet
+        - green
   - name: Cadmium Red Medium Hue
     id: golden/cadmium-red-medium-hue-fluid-acrylics
     category: paint
@@ -685,6 +700,8 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      effects:
+        - fluorescent
   - name: Fluorescent Magenta
     id: golden/fluorescent-magenta-fluid-acrylics
     category: paint
@@ -705,6 +722,8 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      effects:
+        - fluorescent
   - name: Fluorescent Pink
     id: golden/fluorescent-pink-fluid-acrylics
     category: paint
@@ -725,6 +744,8 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      effects:
+        - fluorescent
   - name: Fluorescent Red
     id: golden/fluorescent-red-fluid-acrylics
     category: paint
@@ -745,6 +766,8 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      effects:
+        - fluorescent
   - name: Fluorescent Yellow
     id: golden/fluorescent-yellow-fluid-acrylics
     category: paint
@@ -765,6 +788,8 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      effects:
+        - fluorescent
   - name: Green Gold
     id: golden/green-gold-fluid-acrylics
     category: paint
@@ -885,6 +910,8 @@ paints:
       container: bottle
       type: Colorshift
       finish: Metallic
+      effects:
+        - colour-shift
   - name: Interference Gold (Fine)
     id: golden/interference-gold-fine-fluid-acrylics
     category: paint
@@ -905,6 +932,8 @@ paints:
       container: bottle
       type: Colorshift
       finish: Metallic
+      effects:
+        - colour-shift
   - name: Interference Green (Fine)
     id: golden/interference-green-fine-fluid-acrylics
     category: paint
@@ -925,6 +954,8 @@ paints:
       container: bottle
       type: Colorshift
       finish: Metallic
+      effects:
+        - colour-shift
   - name: Interference Red (Fine)
     id: golden/interference-red-fine-fluid-acrylics
     category: paint
@@ -945,6 +976,8 @@ paints:
       container: bottle
       type: Colorshift
       finish: Metallic
+      effects:
+        - colour-shift
   - name: Interference Violet (Fine)
     id: golden/interference-violet-fine-fluid-acrylics
     category: paint
@@ -965,6 +998,8 @@ paints:
       container: bottle
       type: Colorshift
       finish: Metallic
+      effects:
+        - colour-shift
   - name: Iridescent Bright Gold (Fine)
     id: golden/iridescent-bright-gold-fine-fluid-acrylics
     category: paint
@@ -985,6 +1020,9 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
+        - pearl
   - name: Iridescent Bronze (Fine)
     id: golden/iridescent-bronze-fine-fluid-acrylics
     category: paint
@@ -1005,6 +1043,9 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
+        - pearl
   - name: Iridescent Copper (Fine)
     id: golden/iridescent-copper-fine-fluid-acrylics
     category: paint
@@ -1025,6 +1066,9 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
+        - pearl
   - name: Iridescent Copper Light (Fine)
     id: golden/iridescent-copper-light-fine-fluid-acrylics
     category: paint
@@ -1045,6 +1089,9 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
+        - pearl
   - name: Iridescent Gold (Fine)
     id: golden/iridescent-gold-fine-fluid-acrylics
     category: paint
@@ -1065,6 +1112,9 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
+        - pearl
   - name: Iridescent Gold Deep (Fine)
     id: golden/iridescent-gold-deep-fine-fluid-acrylics
     category: paint
@@ -1085,6 +1135,9 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
+        - pearl
   - name: Iridescent Pearl (Fine)
     id: golden/iridescent-pearl-fine-fluid-acrylics
     category: paint
@@ -1105,6 +1158,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - pearl
   - name: Iridescent Silver (Fine)
     id: golden/iridescent-silver-fine-fluid-acrylics
     category: paint
@@ -1125,6 +1180,9 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
+        - pearl
   - name: Iridescent Stainless Steel (Coarse)
     id: golden/iridescent-stainless-steel-coarse-fluid-acrylics
     category: paint
@@ -1145,6 +1203,9 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
+        - pearl
   - name: Jenkins Green
     id: golden/jenkins-green-fluid-acrylics
     category: paint
@@ -1265,6 +1326,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Naphthol Red Light
     id: golden/naphthol-red-light-fluid-acrylics
     category: paint
@@ -1945,6 +2008,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Transparent
+      opacity: transparent
   - name: Transparent Red Iron Oxide
     id: golden/transparent-red-iron-oxide-fluid-acrylics
     category: paint
@@ -1965,6 +2029,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Transparent
+      opacity: transparent
   - name: Transparent Yellow Iron Oxide
     id: golden/transparent-yellow-iron-oxide-fluid-acrylics
     category: paint
@@ -1985,6 +2050,7 @@ paints:
       volumeMl: 946
       container: bottle
       type: Transparent
+      opacity: transparent
   - name: Turquoise (Phthalo)
     id: golden/turquoise-phthalo-fluid-acrylics
     category: paint
@@ -3501,6 +3567,9 @@ paints:
       container: jar
       type: Standard
       finish: Metallic
+      effects:
+        - pearl
+        - glitter
   - name: Bone Black
     id: golden/bone-black-heavy-body-acrylics
     category: paint
@@ -4108,6 +4177,8 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      effects:
+        - fluorescent
   - name: Fluorescent Chartreuse
     id: golden/fluorescent-chartreuse-heavy-body-acrylics
     category: paint
@@ -4128,6 +4199,8 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      effects:
+        - fluorescent
   - name: Fluorescent Green
     id: golden/fluorescent-green-heavy-body-acrylics
     category: paint
@@ -4148,6 +4221,8 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      effects:
+        - fluorescent
   - name: Fluorescent Magenta
     id: golden/fluorescent-magenta-heavy-body-acrylics
     category: paint
@@ -4168,6 +4243,8 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      effects:
+        - fluorescent
   - name: Fluorescent Orange-Yellow
     id: golden/fluorescent-orange-yellow-heavy-body-acrylics
     category: paint
@@ -4188,6 +4265,8 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      effects:
+        - fluorescent
   - name: Fluorescent Orange
     id: golden/fluorescent-orange-heavy-body-acrylics
     category: paint
@@ -4208,6 +4287,8 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      effects:
+        - fluorescent
   - name: Fluorescent Pink
     id: golden/fluorescent-pink-heavy-body-acrylics
     category: paint
@@ -4228,6 +4309,8 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      effects:
+        - fluorescent
   - name: Fluorescent Red
     id: golden/fluorescent-red-heavy-body-acrylics
     category: paint
@@ -4248,6 +4331,8 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      effects:
+        - fluorescent
   - name: Gold Mica Flake (Large)
     id: golden/gold-mica-flake-large
     category: paint
@@ -4268,6 +4353,10 @@ paints:
       container: jar
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
+        - pearl
+        - glitter
   - name: Gold Mica Flake (Small)
     id: golden/gold-mica-flake-small
     category: paint
@@ -4288,6 +4377,10 @@ paints:
       container: jar
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
+        - pearl
+        - glitter
   - name: Graphite Gray
     id: golden/graphite-gray-heavy-body-acrylics
     category: paint
@@ -4454,6 +4547,8 @@ paints:
       container: tube
       type: Colorshift
       finish: Metallic
+      effects:
+        - colour-shift
   - name: Interference Gold (Fine)
     id: golden/interference-gold-fine-heavy-body-acrylics
     category: paint
@@ -4474,6 +4569,8 @@ paints:
       container: tube
       type: Colorshift
       finish: Metallic
+      effects:
+        - colour-shift
   - name: Interference Green (Fine)
     id: golden/interference-green-fine-heavy-body-acrylics
     category: paint
@@ -4494,6 +4591,8 @@ paints:
       container: tube
       type: Colorshift
       finish: Metallic
+      effects:
+        - colour-shift
   - name: Interference Orange (Fine)
     id: golden/interference-orange-fine
     category: paint
@@ -4514,6 +4613,8 @@ paints:
       container: tube
       type: Colorshift
       finish: Metallic
+      effects:
+        - colour-shift
   - name: Interference Red (Fine)
     id: golden/interference-red-fine-heavy-body-acrylics
     category: paint
@@ -4534,6 +4635,8 @@ paints:
       container: tube
       type: Colorshift
       finish: Metallic
+      effects:
+        - colour-shift
   - name: Interference Violet (Fine)
     id: golden/interference-violet-fine-heavy-body-acrylics
     category: paint
@@ -4554,6 +4657,8 @@ paints:
       container: tube
       type: Colorshift
       finish: Metallic
+      effects:
+        - colour-shift
   - name: Iridescent Bright Gold (Fine)
     id: golden/iridescent-bright-gold-fine-heavy-body-acrylics
     category: paint
@@ -4574,6 +4679,9 @@ paints:
       container: tube
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
+        - pearl
   - name: Iridescent Bronze (Fine)
     id: golden/iridescent-bronze-fine-heavy-body-acrylics
     category: paint
@@ -4594,6 +4702,9 @@ paints:
       container: tube
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
+        - pearl
   - name: Iridescent Copper (Coarse)
     id: golden/iridescent-copper-coarse
     category: paint
@@ -4614,6 +4725,9 @@ paints:
       container: tube
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
+        - pearl
   - name: Iridescent Copper (Fine)
     id: golden/iridescent-copper-fine-heavy-body-acrylics
     category: paint
@@ -4634,6 +4748,9 @@ paints:
       container: tube
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
+        - pearl
   - name: Iridescent Copper Light (Coarse)
     id: golden/iridescent-copper-light-coarse
     category: paint
@@ -4654,6 +4771,9 @@ paints:
       container: tube
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
+        - pearl
   - name: Iridescent Copper Light (Fine)
     id: golden/iridescent-copper-light-fine-heavy-body-acrylics
     category: paint
@@ -4674,6 +4794,9 @@ paints:
       container: tube
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
+        - pearl
   - name: Iridescent Gold (Coarse)
     id: golden/iridescent-gold-coarse
     category: paint
@@ -4694,6 +4817,9 @@ paints:
       container: tube
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
+        - pearl
   - name: Iridescent Gold (Fine)
     id: golden/iridescent-gold-fine-heavy-body-acrylics
     category: paint
@@ -4714,6 +4840,9 @@ paints:
       container: tube
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
+        - pearl
   - name: Iridescent Gold Deep (Fine)
     id: golden/iridescent-gold-deep-fine-heavy-body-acrylics
     category: paint
@@ -4734,6 +4863,9 @@ paints:
       container: tube
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
+        - pearl
   - name: Iridescent Pearl (Coarse)
     id: golden/iridescent-pearl-coarse
     category: paint
@@ -4754,6 +4886,8 @@ paints:
       container: tube
       type: Standard
       finish: Metallic
+      effects:
+        - pearl
   - name: Iridescent Pearl (Fine)
     id: golden/iridescent-pearl-fine-heavy-body-acrylics
     category: paint
@@ -4774,6 +4908,8 @@ paints:
       container: tube
       type: Standard
       finish: Metallic
+      effects:
+        - pearl
   - name: Iridescent Silver (Fine)
     id: golden/iridescent-silver-fine-heavy-body-acrylics
     category: paint
@@ -4794,6 +4930,9 @@ paints:
       container: tube
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
+        - pearl
   - name: Iridescent Stainless Steel (Coarse)
     id: golden/iridescent-stainless-steel-coarse-heavy-body-acrylics
     category: paint
@@ -4814,6 +4953,9 @@ paints:
       container: tube
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
+        - pearl
   - name: Iridescent Stainless Steel (Fine)
     id: golden/iridescent-stainless-steel-fine
     category: paint
@@ -4834,6 +4976,9 @@ paints:
       container: tube
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
+        - pearl
   - name: Isoindolinone Yellow
     id: golden/isoindolinone-yellow
     category: paint
@@ -5211,6 +5356,8 @@ paints:
       container: jar
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: N2 Neutral Gray
     id: golden/n2-neutral-gray
     category: paint
@@ -5525,6 +5672,9 @@ paints:
       container: jar
       type: Standard
       finish: Metallic
+      effects:
+        - pearl
+        - glitter
   - name: Permanent Green Light
     id: golden/permanent-green-light-heavy-body-acrylics
     category: paint
@@ -5608,6 +5758,8 @@ paints:
       volumeMl: 59
       container: tube
       type: Standard
+      effects:
+        - glow
   - name: Phthalo Blue (Green Shade)
     id: golden/phthalo-blue-green-shade-heavy-body-acrylics
     category: paint
@@ -6301,6 +6453,7 @@ paints:
       container: tube
       type: Transparent
       finish: Gloss
+      opacity: transparent
   - name: Transparent Pyrrole Orange
     id: golden/transparent-pyrrole-orange-heavy-body-acrylics
     category: paint
@@ -6321,6 +6474,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Transparent
+      opacity: transparent
   - name: Transparent Red Iron Oxide
     id: golden/transparent-red-iron-oxide-heavy-body-acrylics
     category: paint
@@ -6342,6 +6496,7 @@ paints:
       container: tube
       type: Transparent
       finish: Satin
+      opacity: transparent
   - name: Transparent Yellow Iron Oxide
     id: golden/transparent-yellow-iron-oxide-heavy-body-acrylics
     category: paint
@@ -6363,6 +6518,7 @@ paints:
       container: tube
       type: Transparent
       finish: Gloss
+      opacity: transparent
   - name: Turquoise (Phthalo)
     id: golden/turquoise-phthalo-heavy-body-acrylics
     category: paint
@@ -6833,6 +6989,8 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      effects:
+        - fluorescent
   - name: Fluorescent Chartreuse
     id: golden/fluorescent-chartreuse-high-flow-acrylics
     category: paint
@@ -6853,6 +7011,8 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      effects:
+        - fluorescent
   - name: Fluorescent Green
     id: golden/fluorescent-green-high-flow-acrylics
     category: paint
@@ -6873,6 +7033,8 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      effects:
+        - fluorescent
   - name: Fluorescent Magenta
     id: golden/fluorescent-magenta-high-flow-acrylics
     category: paint
@@ -6893,6 +7055,8 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      effects:
+        - fluorescent
   - name: Fluorescent Orange-Yellow
     id: golden/fluorescent-orange-yellow-high-flow-acrylics
     category: paint
@@ -6913,6 +7077,8 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      effects:
+        - fluorescent
   - name: Fluorescent Orange
     id: golden/fluorescent-orange-high-flow-acrylics
     category: paint
@@ -6933,6 +7099,8 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      effects:
+        - fluorescent
   - name: Fluorescent Pink
     id: golden/fluorescent-pink-high-flow-acrylics
     category: paint
@@ -6953,6 +7121,8 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      effects:
+        - fluorescent
   - name: Fluorescent Violet
     id: golden/fluorescent-violet-high-flow-acrylics
     category: paint
@@ -6973,6 +7143,8 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      effects:
+        - fluorescent
   - name: Green Gold
     id: golden/green-gold-high-flow-acrylics
     category: paint
@@ -7093,6 +7265,8 @@ paints:
       container: bottle
       type: Colorshift
       finish: Metallic
+      effects:
+        - colour-shift
   - name: Interference Gold (Fine)
     id: golden/interference-gold-fine-high-flow-acrylics
     category: paint
@@ -7113,6 +7287,8 @@ paints:
       container: bottle
       type: Colorshift
       finish: Metallic
+      effects:
+        - colour-shift
   - name: Iridescent Bright Gold (Fine)
     id: golden/iridescent-bright-gold-fine-high-flow-acrylics
     category: paint
@@ -7133,6 +7309,9 @@ paints:
       container: bottle
       type: Air
       finish: Metallic
+      effects:
+        - metallic
+        - pearl
   - name: Iridescent Bronze (Fine)
     id: golden/iridescent-bronze-fine-high-flow-acrylics
     category: paint
@@ -7153,6 +7332,9 @@ paints:
       container: bottle
       type: Air
       finish: Metallic
+      effects:
+        - metallic
+        - pearl
   - name: Iridescent Copper (Fine)
     id: golden/iridescent-copper-fine-high-flow-acrylics
     category: paint
@@ -7173,6 +7355,9 @@ paints:
       container: bottle
       type: Air
       finish: Metallic
+      effects:
+        - metallic
+        - pearl
   - name: Iridescent Gold (Fine)
     id: golden/iridescent-gold-fine-high-flow-acrylics
     category: paint
@@ -7193,6 +7378,9 @@ paints:
       container: bottle
       type: Air
       finish: Metallic
+      effects:
+        - metallic
+        - pearl
   - name: Iridescent Gold Deep (Fine)
     id: golden/iridescent-gold-deep-fine-high-flow-acrylics
     category: paint
@@ -7213,6 +7401,9 @@ paints:
       container: bottle
       type: Air
       finish: Metallic
+      effects:
+        - metallic
+        - pearl
   - name: Iridescent Pearl (Fine)
     id: golden/iridescent-pearl-fine-high-flow-acrylics
     category: paint
@@ -7233,6 +7424,8 @@ paints:
       container: bottle
       type: Air
       finish: Metallic
+      effects:
+        - pearl
   - name: Iridescent Silver (Fine)
     id: golden/iridescent-silver-fine-high-flow-acrylics
     category: paint
@@ -7253,6 +7446,9 @@ paints:
       container: bottle
       type: Air
       finish: Metallic
+      effects:
+        - metallic
+        - pearl
   - name: Light Green (Yellow Shade)
     id: golden/light-green-yellow-shade-high-flow-acrylics
     category: paint
@@ -8050,6 +8246,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: transparent
   - name: Transparent Brown Iron Oxide
     id: golden/transparent-brown-iron-oxide-high-flow-acrylics
     category: paint
@@ -8070,6 +8267,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: transparent
   - name: Transparent Dioxazine Purple
     id: golden/transparent-dioxazine-purple
     category: paint
@@ -8090,6 +8288,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: transparent
   - name: Transparent Hansa Yellow Medium
     id: golden/transparent-hansa-yellow-medium
     category: paint
@@ -8110,6 +8309,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: transparent
   - name: Transparent Naphthol Red Light
     id: golden/transparent-naphthol-red-light
     category: paint
@@ -8130,6 +8330,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: transparent
   - name: Transparent Phthalo Blue (Green Shade)
     id: golden/transparent-phthalo-blue-green-shade
     category: paint
@@ -8150,6 +8351,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: transparent
   - name: Transparent Phthalo Green (Blue Shade)
     id: golden/transparent-phthalo-green-blue-shade
     category: paint
@@ -8170,6 +8372,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: transparent
   - name: Transparent Quinacridone Red
     id: golden/transparent-quinacridone-red
     category: paint
@@ -8190,6 +8393,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: transparent
   - name: Transparent Red Iron Oxide
     id: golden/transparent-red-iron-oxide-high-flow-acrylics
     category: paint
@@ -8210,6 +8414,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: transparent
   - name: Transparent Shading Gray
     id: golden/transparent-shading-gray
     category: paint
@@ -8230,6 +8435,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: transparent
   - name: Transparent Yellow Iron Oxide
     id: golden/transparent-yellow-iron-oxide-high-flow-acrylics
     category: paint
@@ -8250,6 +8456,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Air
+      opacity: transparent
   - name: Turquoise (Phthalo)
     id: golden/turquoise-phthalo-high-flow-acrylics
     category: paint
@@ -11065,6 +11272,9 @@ paints:
       container: tube
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
+        - pearl
   - name: Iridescent Bronze (Fine)
     id: golden/iridescent-bronze-fine-open-slow-drying-acrylics
     category: paint
@@ -11085,6 +11295,9 @@ paints:
       container: tube
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
+        - pearl
   - name: Iridescent Copper (Fine)
     id: golden/iridescent-copper-fine-open-slow-drying-acrylics
     category: paint
@@ -11105,6 +11318,9 @@ paints:
       container: tube
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
+        - pearl
   - name: Iridescent Gold (Fine)
     id: golden/iridescent-gold-fine-open-slow-drying-acrylics
     category: paint
@@ -11125,6 +11341,9 @@ paints:
       container: tube
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
+        - pearl
   - name: Iridescent Pearl (Fine)
     id: golden/iridescent-pearl-fine-open-slow-drying-acrylics
     category: paint
@@ -11145,6 +11364,8 @@ paints:
       container: tube
       type: Standard
       finish: Metallic
+      effects:
+        - pearl
   - name: Iridescent Silver (Fine)
     id: golden/iridescent-silver-fine-open-slow-drying-acrylics
     category: paint
@@ -11165,6 +11386,9 @@ paints:
       container: tube
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
+        - pearl
   - name: Jenkins Green
     id: golden/jenkins-green-open-slow-drying-acrylics
     category: paint
@@ -11925,6 +12149,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Transparent
+      opacity: transparent
   - name: Transparent Red Iron Oxide
     id: golden/transparent-red-iron-oxide-open-slow-drying-acrylics
     category: paint
@@ -11945,6 +12170,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Transparent
+      opacity: transparent
   - name: Transparent Yellow Iron Oxide
     id: golden/transparent-yellow-iron-oxide-open-slow-drying-acrylics
     category: paint
@@ -11965,6 +12191,7 @@ paints:
       volumeMl: 59
       container: tube
       type: Transparent
+      opacity: transparent
   - name: Ultramarine Blue
     id: golden/ultramarine-blue-open-slow-drying-acrylics
     category: paint
@@ -12482,6 +12709,8 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      effects:
+        - fluorescent
   - name: Fluorescent Orange
     id: golden/fluorescent-orange-soflat-matte-acrylics
     category: paint
@@ -12503,6 +12732,8 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      effects:
+        - fluorescent
   - name: Fluorescent Pink
     id: golden/fluorescent-pink-soflat-matte-acrylics
     category: paint
@@ -12524,6 +12755,8 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      effects:
+        - fluorescent
   - name: Fluorescent Red
     id: golden/fluorescent-red-soflat-matte-acrylics
     category: paint
@@ -12545,6 +12778,8 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      effects:
+        - fluorescent
   - name: Fluorescent Violet
     id: golden/fluorescent-violet-soflat-matte-acrylics
     category: paint
@@ -12566,6 +12801,8 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      effects:
+        - fluorescent
   - name: Fluorescent Yellow
     id: golden/fluorescent-yellow-soflat-matte-acrylics
     category: paint
@@ -12587,6 +12824,8 @@ paints:
       container: jar
       type: Standard
       finish: Matte
+      effects:
+        - fluorescent
   - name: Light Green Yellow
     id: golden/light-green-yellow
     category: paint

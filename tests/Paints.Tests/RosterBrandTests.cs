@@ -332,7 +332,7 @@ public class RosterBrandTests
             _ => release,
         };
         var other = Release("n1/12ml-b", "Rouge", code: "99100000005") with { ColourFamily = "Red" };
-        var gradient = Yaml.Parse<Gradient>("{axis: horizontal, stops: [{pos: 0, hex: '#FF0000'}, {pos: 1, hex: '#FFFFFF'}]}", "gradient");
+        var gradient = Yaml.Parse<Gradient>("{axis: horizontal, shows: thickness, stops: [{pos: 0, hex: '#FF0000'}, {pos: 1, hex: '#FFFFFF'}]}", "gradient");
         var small = new Small
         {
             New = [release, .. known == "new" ? [other] : Array.Empty<Release>()],

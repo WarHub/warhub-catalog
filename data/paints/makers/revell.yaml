@@ -19,6 +19,7 @@ ranges:
   Model Color: {type: Standard, volumeMl: 18, container: dropper, finish: Matte}
   Weathering Set: {type: Technical, role: pigment, container: pot}
 names:
+- {name: '^Luminous ', effects: [fluorescent]} # RAL 2005, 3024 and 1026
 - {role: varnish, name: '^(Clear Gloss|Clear Matt|Spray Color Metallic Finisher)$'}
 - {role: primer, range: Auxiliaries, name: '^(Aqua Color Basic|Basic Color)$'}
 - {role: cleaner, range: Auxiliaries, name: '^(Airbrush Clean|Aqua Color Clean|Painta Clean)$'}

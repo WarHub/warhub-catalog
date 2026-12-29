@@ -67,12 +67,35 @@ public class EquivalencesTests
     {
         static BrandFile Kinds(string slug, params string[] glazes) => With(Of(slug, ("Cover", Grey), ("Brown Glaze", Grey), ("Clear Red", Grey), ("Metal", Grey)), paint => paint with
         {
-            Details = paint.Details with { Type = glazes.Contains(paint.Name, StringComparer.Ordinal) ? "Glaze" : "Standard", Finish = paint.Name == "Metal" ? "Metallic" : null },
+            Details = paint.Details with { Type = glazes.Contains(paint.Name, StringComparer.Ordinal) ? "Glaze" : "Standard", Effects = paint.Name == "Metal" ? [Effect.Metallic] : [] },
         });
         var found = Run(Kinds("a", "Brown Glaze"), Kinds("b", "Brown Glaze", "Metal"));
         Assert.Equal(["b/Cover 0 Close"], found["a/Cover"]);
         Assert.Equal(["b/Brown Glaze 0 Close"], found["a/Clear Red"]);
         Assert.Equal(["b/Metal 0 Close"], found["a/Metal"]);
+    }
+
+    [Fact]
+    public void A_neon_a_mirror_and_a_pearl_stand_in_for_their_like_and_what_shifts_glitters_or_glows_for_nothing()
+    {
+        static BrandFile Looks(string slug) => With(Of(slug, ("Neon", Grey), ("Mirror", Grey), ("Pearl", Grey), ("Shift", Grey), ("Flakes", Grey), ("Glow", Grey)), paint => paint with
+        {
+            Details = paint.Details with
+            {
+                Effects = paint.Name switch
+                {
+                    "Neon" => [Effect.Metallic, Effect.Fluorescent],
+                    "Mirror" => [Effect.Metallic, Effect.Chrome],
+                    "Pearl" => [Effect.Pearl],
+                    "Shift" => [Effect.ColourShift],
+                    "Flakes" => [Effect.Metallic, Effect.Glitter],
+                    _ => [Effect.Fluorescent, Effect.Glow],
+                },
+            },
+        });
+        var found = Run(Looks("a"), Looks("b"));
+        Assert.Equal(["a/Mirror", "a/Neon", "a/Pearl", "b/Mirror", "b/Neon", "b/Pearl"], found.Keys.Order(StringComparer.Ordinal), StringComparer.Ordinal);
+        foreach (var name in (string[])["Neon", "Mirror", "Pearl"]) Assert.Equal([$"b/{name} 0 Close"], found[$"a/{name}"]);
     }
 
     [Fact]

@@ -144,6 +144,7 @@ paints:
       container: pot
       type: Air
       finish: Matte
+      opacity: transparent
   - name: Averland Sunset
     id: warhammer-colour/averland-sunset-air
     category: paint
@@ -214,6 +215,8 @@ paints:
       container: pot
       type: Air
       finish: Metallic
+      effects:
+        - metallic
   - name: Baneblade Brown
     id: warhammer-colour/baneblade-brown-air
     category: paint
@@ -319,6 +322,7 @@ paints:
       container: pot
       type: Air
       finish: Matte
+      opacity: transparent
   - name: Castellan Green
     id: warhammer-colour/castellan-green-air
     category: paint
@@ -494,6 +498,7 @@ paints:
       container: pot
       type: Air
       finish: Matte
+      opacity: transparent
   - name: Elysian Green
     id: warhammer-colour/elysian-green-air
     category: paint
@@ -669,6 +674,8 @@ paints:
       container: pot
       type: Air
       finish: Metallic
+      effects:
+        - metallic
   - name: Kantor Blue
     id: warhammer-colour/kantor-blue-air
     category: paint
@@ -809,6 +816,8 @@ paints:
       container: pot
       type: Air
       finish: Metallic
+      effects:
+        - metallic
   - name: Lothern Blue
     id: warhammer-colour/lothern-blue-air
     category: paint
@@ -1019,6 +1028,7 @@ paints:
       container: pot
       type: Air
       finish: Matte
+      opacity: transparent
   - name: Mournfang Brown
     id: warhammer-colour/mournfang-brown-air
     category: paint
@@ -1229,6 +1239,8 @@ paints:
       container: pot
       type: Air
       finish: Metallic
+      effects:
+        - metallic
   - name: Russ Grey
     id: warhammer-colour/russ-grey-air
     category: paint
@@ -1334,6 +1346,8 @@ paints:
       container: pot
       type: Air
       finish: Metallic
+      effects:
+        - metallic
   - name: The Fang
     id: warhammer-colour/the-fang-air
     category: paint
@@ -1690,6 +1704,8 @@ paints:
       container: pot
       type: Base
       finish: Metallic
+      effects:
+        - metallic
   - name: Barak-Nar Burgundy
     id: warhammer-colour/barak-nar-burgundy
     category: paint
@@ -2280,6 +2296,8 @@ paints:
       container: pot
       type: Base
       finish: Metallic
+      effects:
+        - metallic
   - name: Grey Seer
     id: warhammer-colour/grey-seer
     category: paint
@@ -2463,6 +2481,8 @@ paints:
       container: pot
       type: Base
       finish: Metallic
+      effects:
+        - metallic
   - name: Iron Warriors
     id: warhammer-colour/iron-warriors
     category: paint
@@ -2500,6 +2520,8 @@ paints:
       container: pot
       type: Base
       finish: Metallic
+      effects:
+        - metallic
   - name: Jokaero Orange
     id: warhammer-colour/jokaero-orange
     category: paint
@@ -2648,6 +2670,8 @@ paints:
       container: pot
       type: Base
       finish: Metallic
+      effects:
+        - metallic
   - name: Lupercal Green
     id: warhammer-colour/lupercal-green
     category: paint
@@ -3158,6 +3182,8 @@ paints:
       container: pot
       type: Base
       finish: Metallic
+      effects:
+        - metallic
   - name: Rhinox Hide
     id: warhammer-colour/rhinox-hide
     category: paint
@@ -3232,6 +3258,8 @@ paints:
       container: pot
       type: Base
       finish: Metallic
+      effects:
+        - metallic
   - name: Screamer Pink
     id: warhammer-colour/screamer-pink
     category: paint
@@ -3306,6 +3334,8 @@ paints:
       container: pot
       type: Base
       finish: Metallic
+      effects:
+        - metallic
   - name: Steel Legion Drab
     id: warhammer-colour/steel-legion-drab
     category: paint
@@ -3563,6 +3593,8 @@ paints:
       container: pot
       type: Base
       finish: Metallic
+      effects:
+        - metallic
   - name: Wraithbone
     id: warhammer-colour/wraithbone
     category: paint
@@ -3706,6 +3738,7 @@ paints:
       hex: ''
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#227A6A'
@@ -3722,6 +3755,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Aethermatic Blue
     id: warhammer-colour/aethermatic-blue
     category: paint
@@ -3756,6 +3790,7 @@ paints:
       hex: '#1C7E92'
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#007C88'
@@ -3772,6 +3807,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Aggaros Dunes
     id: warhammer-colour/aggaros-dunes
     category: paint
@@ -3804,6 +3840,7 @@ paints:
       hex: '#706542'
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#D0B86E'
@@ -3820,6 +3857,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Akhelian Green
     id: warhammer-colour/akhelian-green
     category: paint
@@ -3852,6 +3890,7 @@ paints:
       hex: '#004F63'
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#0086A3'
@@ -3868,6 +3907,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Apothecary White
     id: warhammer-colour/apothecary-white
     category: paint
@@ -3903,6 +3943,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Asurmen Blue
     id: warhammer-colour/asurmen-blue
     category: paint
@@ -3935,6 +3976,7 @@ paints:
       hex: ''
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#1975A4'
@@ -3951,6 +3993,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Baal Red
     id: warhammer-colour/baal-red
     category: paint
@@ -3985,6 +4028,7 @@ paints:
       hex: ''
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#AD2E39'
@@ -4001,6 +4045,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Bad Moon Yellow
     id: warhammer-colour/bad-moon-yellow
     category: paint
@@ -4033,6 +4078,7 @@ paints:
       hex: ''
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#C3B21A'
@@ -4049,6 +4095,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Basilicanum Grey
     id: warhammer-colour/basilicanum-grey
     category: paint
@@ -4083,6 +4130,7 @@ paints:
       hex: '#212121'
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#919598'
@@ -4099,6 +4147,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Black Legion
     id: warhammer-colour/black-legion
     category: paint
@@ -4133,6 +4182,7 @@ paints:
       hex: '#232324'
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#2E2C2D'
@@ -4149,6 +4199,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Black Templar
     id: warhammer-colour/black-templar
     category: paint
@@ -4181,6 +4232,7 @@ paints:
       hex: '#171717'
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#919598'
@@ -4197,6 +4249,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Blood Angels Red
     id: warhammer-colour/blood-angels-red
     category: paint
@@ -4229,6 +4282,7 @@ paints:
       hex: '#860B0E'
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#9C0001'
@@ -4245,6 +4299,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Briar Queen Chill
     id: warhammer-colour/briar-queen-chill
     category: paint
@@ -4277,6 +4332,7 @@ paints:
       hex: ''
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#6F99A5'
@@ -4293,6 +4349,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Celestium Blue
     id: warhammer-colour/celestium-blue
     category: paint
@@ -4325,6 +4382,7 @@ paints:
       hex: ''
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#2E5986'
@@ -4341,6 +4399,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Creed Camo
     id: warhammer-colour/creed-camo
     category: paint
@@ -4373,6 +4432,7 @@ paints:
       hex: '#145D2E'
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#008364'
@@ -4389,6 +4449,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Cygor Brown
     id: warhammer-colour/cygor-brown
     category: paint
@@ -4423,6 +4484,7 @@ paints:
       hex: '#3E1A17'
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#6E4A4A'
@@ -4439,6 +4501,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Dark Angels Green
     id: warhammer-colour/dark-angels-green
     category: paint
@@ -4471,6 +4534,7 @@ paints:
       hex: '#00110F'
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#015949'
@@ -4487,6 +4551,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Darkoath Flesh
     id: warhammer-colour/darkoath-flesh
     category: paint
@@ -4519,6 +4584,7 @@ paints:
       hex: '#98615B'
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#D89383'
@@ -4535,6 +4601,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Doomfire Magenta
     id: warhammer-colour/doomfire-magenta
     category: paint
@@ -4569,6 +4636,7 @@ paints:
       hex: ''
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#B7197A'
@@ -4585,6 +4653,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Dreadful Visage
     id: warhammer-colour/dreadful-visage
     category: paint
@@ -4617,6 +4686,7 @@ paints:
       hex: ''
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#B0A2AF'
@@ -4633,6 +4703,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Flesh Tearers Red
     id: warhammer-colour/flesh-tearers-red
     category: paint
@@ -4667,6 +4738,7 @@ paints:
       hex: '#4B0402'
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#981817'
@@ -4683,6 +4755,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Frostheart
     id: warhammer-colour/frostheart
     category: paint
@@ -4717,6 +4790,7 @@ paints:
       hex: ''
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#244B5C'
@@ -4733,6 +4807,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Fyreslayer Flesh
     id: warhammer-colour/fyreslayer-flesh
     category: paint
@@ -4767,6 +4842,7 @@ paints:
       hex: '#724E3C'
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#896648'
@@ -4783,6 +4859,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Garaghak's Sewer
     id: warhammer-colour/garaghak-s-sewer
     category: paint
@@ -4815,6 +4892,7 @@ paints:
       hex: ''
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#7E5F29'
@@ -4831,6 +4909,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Gore-Grunta Fur
     id: warhammer-colour/gore-grunta-fur
     category: paint
@@ -4863,6 +4942,7 @@ paints:
       hex: '#613B1F'
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#923A08'
@@ -4879,6 +4959,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Gryph-Charger Grey
     id: warhammer-colour/gryph-charger-grey
     category: paint
@@ -4913,6 +4994,7 @@ paints:
       hex: '#25698A'
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#9CC5D9'
@@ -4929,6 +5011,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Gryph-Hound Orange
     id: warhammer-colour/gryph-hound-orange
     category: paint
@@ -4961,6 +5044,7 @@ paints:
       hex: '#94300E'
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#F26D42'
@@ -4977,6 +5061,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Guilliman Flesh
     id: warhammer-colour/guilliman-flesh
     category: paint
@@ -5009,6 +5094,7 @@ paints:
       hex: '#9F4639'
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#D09A8E'
@@ -5025,6 +5111,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Gutrippa Flesh
     id: warhammer-colour/gutrippa-flesh
     category: paint
@@ -5057,6 +5144,7 @@ paints:
       hex: ''
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#779571'
@@ -5073,6 +5161,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Hexwraith Flame
     id: warhammer-colour/hexwraith-flame
     category: paint
@@ -5105,6 +5194,7 @@ paints:
       hex: ''
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#26944D'
@@ -5121,6 +5211,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Imperial Fist
     id: warhammer-colour/imperial-fist
     category: paint
@@ -5155,6 +5246,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Ironjawz Yellow
     id: warhammer-colour/ironjawz-yellow
     category: paint
@@ -5187,6 +5279,7 @@ paints:
       hex: ''
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#C2A24F'
@@ -5203,6 +5296,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Iyanden Yellow
     id: warhammer-colour/iyanden-yellow
     category: paint
@@ -5235,6 +5329,7 @@ paints:
       hex: '#DB7F0C'
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#FFC73E'
@@ -5251,6 +5346,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Karandras Green
     id: warhammer-colour/karandras-green
     category: paint
@@ -5283,6 +5379,7 @@ paints:
       hex: ''
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#188E54'
@@ -5299,6 +5396,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Kroxigor Scales
     id: warhammer-colour/kroxigor-scales
     category: paint
@@ -5331,6 +5429,7 @@ paints:
       hex: ''
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#18828F'
@@ -5347,6 +5446,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Leviadon Blue
     id: warhammer-colour/leviadon-blue
     category: paint
@@ -5379,6 +5479,7 @@ paints:
       hex: '#000A13'
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#003463'
@@ -5395,6 +5496,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Leviathan Purple
     id: warhammer-colour/leviathan-purple
     category: paint
@@ -5427,6 +5529,7 @@ paints:
       hex: ''
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#1F1F5B'
@@ -5443,6 +5546,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Luxion Purple
     id: warhammer-colour/luxion-purple
     category: paint
@@ -5477,6 +5581,7 @@ paints:
       hex: ''
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#4B2C72'
@@ -5493,6 +5598,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Magmadroth Flame
     id: warhammer-colour/magmadroth-flame
     category: paint
@@ -5525,6 +5631,7 @@ paints:
       hex: ''
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#D94D29'
@@ -5541,6 +5648,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Magos Purple
     id: warhammer-colour/magos-purple
     category: paint
@@ -5573,6 +5681,7 @@ paints:
       hex: '#7A3F6E'
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#B79EBB'
@@ -5589,6 +5698,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Mantis Warriors Green
     id: warhammer-colour/mantis-warriors-green
     category: paint
@@ -5621,6 +5731,7 @@ paints:
       hex: ''
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#78934C'
@@ -5637,6 +5748,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Militarum Green
     id: warhammer-colour/militarum-green
     category: paint
@@ -5669,6 +5781,7 @@ paints:
       hex: '#6B7711'
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#929A51'
@@ -5685,6 +5798,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Nazdreg Yellow
     id: warhammer-colour/nazdreg-yellow
     category: paint
@@ -5719,6 +5833,7 @@ paints:
       hex: '#6C4C00'
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#DB9815'
@@ -5735,6 +5850,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Nighthaunt Gloom
     id: warhammer-colour/nighthaunt-gloom
     category: paint
@@ -5767,6 +5883,7 @@ paints:
       hex: ''
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#48777D'
@@ -5783,6 +5900,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Ork Flesh
     id: warhammer-colour/ork-flesh
     category: paint
@@ -5817,6 +5935,7 @@ paints:
       hex: '#00591E'
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#C0CBA0'
@@ -5833,6 +5952,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Plaguebearer Flesh
     id: warhammer-colour/plaguebearer-flesh
     category: paint
@@ -5865,6 +5985,7 @@ paints:
       hex: '#718025'
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#CBD2A8'
@@ -5881,6 +6002,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Pylar Glacier
     id: warhammer-colour/pylar-glacier
     category: paint
@@ -5915,6 +6037,7 @@ paints:
       hex: ''
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#5998B9'
@@ -5931,6 +6054,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Ratling Grime
     id: warhammer-colour/ratling-grime
     category: paint
@@ -5963,6 +6087,7 @@ paints:
       hex: ''
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#7F7573'
@@ -5979,6 +6104,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Shyish Purple
     id: warhammer-colour/shyish-purple
     category: paint
@@ -6011,6 +6137,7 @@ paints:
       hex: '#2B0E42'
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#533C72'
@@ -6027,6 +6154,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Sigvald Burgundy
     id: warhammer-colour/sigvald-burgundy
     category: paint
@@ -6059,6 +6187,7 @@ paints:
       hex: ''
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#771C59'
@@ -6075,6 +6204,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Skeleton Horde
     id: warhammer-colour/skeleton-horde
     category: paint
@@ -6109,6 +6239,7 @@ paints:
       hex: '#A4966F'
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#EBDDBA'
@@ -6125,6 +6256,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Snakebite Leather
     id: warhammer-colour/snakebite-leather
     category: paint
@@ -6157,6 +6289,7 @@ paints:
       hex: '#694C29'
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#B36920'
@@ -6173,6 +6306,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Space Wolves Grey
     id: warhammer-colour/space-wolves-grey
     category: paint
@@ -6205,6 +6339,7 @@ paints:
       hex: '#1F486B'
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#7398B2'
@@ -6221,6 +6356,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Stormfiend
     id: warhammer-colour/stormfiend
     category: paint
@@ -6253,6 +6389,7 @@ paints:
       hex: ''
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#1A617F'
@@ -6269,6 +6406,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Striking Scorpion Green
     id: warhammer-colour/striking-scorpion-green
     category: paint
@@ -6301,6 +6439,7 @@ paints:
       hex: ''
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#229659'
@@ -6317,6 +6456,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Talassar Blue
     id: warhammer-colour/talassar-blue
     category: paint
@@ -6351,6 +6491,7 @@ paints:
       hex: '#003B70'
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#0083CB'
@@ -6367,6 +6508,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Terradon Turquoise
     id: warhammer-colour/terradon-turquoise
     category: paint
@@ -6401,6 +6543,7 @@ paints:
       hex: '#005862'
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#0094AC'
@@ -6417,6 +6560,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Ultramarines Blue
     id: warhammer-colour/ultramarines-blue
     category: paint
@@ -6449,6 +6593,7 @@ paints:
       hex: '#091948'
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#255488'
@@ -6465,6 +6610,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Volupus Pink
     id: warhammer-colour/volupus-pink
     category: paint
@@ -6497,6 +6643,7 @@ paints:
       hex: '#60001C'
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#910045'
@@ -6513,6 +6660,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Warp Lightning
     id: warhammer-colour/warp-lightning
     category: paint
@@ -6547,6 +6695,7 @@ paints:
       hex: '#005E26'
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#01A25E'
@@ -6563,6 +6712,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Wyldwood
     id: warhammer-colour/wyldwood
     category: paint
@@ -6595,6 +6745,7 @@ paints:
       hex: '#432822'
       gradient:
         axis: horizontal
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#634E4B'
@@ -6611,6 +6762,7 @@ paints:
       container: pot
       type: Contrast
       finish: Matte
+      opacity: transparent
   - name: Administratum Grey
     id: warhammer-colour/administratum-grey-layer
     category: paint
@@ -6796,6 +6948,8 @@ paints:
       container: pot
       type: Layer
       finish: Metallic
+      effects:
+        - metallic
   - name: Baharroth Blue
     id: warhammer-colour/baharroth-blue
     category: paint
@@ -7055,6 +7209,8 @@ paints:
       container: pot
       type: Layer
       finish: Metallic
+      effects:
+        - metallic
   - name: Cadian Fleshtone
     id: warhammer-colour/cadian-fleshtone
     category: paint
@@ -7166,6 +7322,8 @@ paints:
       container: pot
       type: Layer
       finish: Metallic
+      effects:
+        - metallic
   - name: Castellax Bronze
     id: warhammer-colour/castellax-bronze
     category: paint
@@ -7201,6 +7359,8 @@ paints:
       container: pot
       type: Layer
       finish: Metallic
+      effects:
+        - metallic
   - name: Dark Reaper
     id: warhammer-colour/dark-reaper
     category: paint
@@ -7830,6 +7990,8 @@ paints:
       container: pot
       type: Layer
       finish: Metallic
+      effects:
+        - metallic
   - name: Gauss Blaster Green
     id: warhammer-colour/gauss-blaster-green
     category: paint
@@ -7904,6 +8066,8 @@ paints:
       container: pot
       type: Layer
       finish: Metallic
+      effects:
+        - metallic
   - name: Genestealer Purple
     id: warhammer-colour/genestealer-purple
     category: paint
@@ -8015,6 +8179,8 @@ paints:
       container: pot
       type: Layer
       finish: Metallic
+      effects:
+        - metallic
   - name: Hoeth Blue
     id: warhammer-colour/hoeth-blue
     category: paint
@@ -8089,6 +8255,8 @@ paints:
       container: pot
       type: Layer
       finish: Metallic
+      effects:
+        - metallic
   - name: Kabalite Green
     id: warhammer-colour/kabalite-green
     category: paint
@@ -8348,6 +8516,8 @@ paints:
       container: pot
       type: Layer
       finish: Metallic
+      effects:
+        - metallic
   - name: Loren Forest
     id: warhammer-colour/loren-forest
     category: paint
@@ -8718,6 +8888,8 @@ paints:
       container: pot
       type: Layer
       finish: Metallic
+      effects:
+        - metallic
   - name: Russ Grey
     id: warhammer-colour/russ-grey-layer
     category: paint
@@ -8940,6 +9112,8 @@ paints:
       container: pot
       type: Layer
       finish: Metallic
+      effects:
+        - metallic
   - name: Slaanesh Grey
     id: warhammer-colour/slaanesh-grey
     category: paint
@@ -9125,6 +9299,8 @@ paints:
       container: pot
       type: Layer
       finish: Metallic
+      effects:
+        - metallic
   - name: Stormvermin Fur
     id: warhammer-colour/stormvermin-fur
     category: paint
@@ -9273,6 +9449,8 @@ paints:
       container: pot
       type: Layer
       finish: Metallic
+      effects:
+        - metallic
   - name: Tallarn Sand
     id: warhammer-colour/tallarn-sand
     category: paint
@@ -10080,6 +10258,7 @@ paints:
       hex: '#A99D8D'
       gradient:
         axis: vertical
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#F5F5F3'
@@ -10096,6 +10275,7 @@ paints:
       container: pot
       type: Shade
       finish: Matte
+      opacity: transparent
   - name: Athonian Camoshade
     id: warhammer-colour/athonian-camoshade
     category: paint
@@ -10128,6 +10308,7 @@ paints:
       hex: '#B6B788'
       gradient:
         axis: vertical
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#F5F6F3'
@@ -10144,6 +10325,7 @@ paints:
       container: pot
       type: Shade
       finish: Matte
+      opacity: transparent
   - name: Berserker Bloodshade
     id: warhammer-colour/berserker-bloodshade
     category: paint
@@ -10178,6 +10360,7 @@ paints:
       hex: ''
       gradient:
         axis: vertical
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#FAF4F6'
@@ -10194,6 +10377,7 @@ paints:
       container: pot
       type: Shade
       finish: Matte
+      opacity: transparent
   - name: Biel-Tan Green
     id: warhammer-colour/biel-tan-green
     category: paint
@@ -10226,6 +10410,7 @@ paints:
       hex: '#7DA57A'
       gradient:
         axis: vertical
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#F3F7F6'
@@ -10242,6 +10427,7 @@ paints:
       container: pot
       type: Shade
       finish: Matte
+      opacity: transparent
   - name: Carroburg Crimson
     id: warhammer-colour/carroburg-crimson
     category: paint
@@ -10276,6 +10462,7 @@ paints:
       hex: '#BE80A4'
       gradient:
         axis: vertical
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#F9F4F8'
@@ -10292,6 +10479,7 @@ paints:
       container: pot
       type: Shade
       finish: Matte
+      opacity: transparent
   - name: Casandora Yellow
     id: warhammer-colour/casandora-yellow
     category: paint
@@ -10324,6 +10512,7 @@ paints:
       hex: '#F5CC92'
       gradient:
         axis: vertical
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#FAF9F4'
@@ -10340,6 +10529,7 @@ paints:
       container: pot
       type: Shade
       finish: Matte
+      opacity: transparent
   - name: Coelia Greenshade
     id: warhammer-colour/coelia-greenshade
     category: paint
@@ -10372,6 +10562,7 @@ paints:
       hex: '#1B8F85'
       gradient:
         axis: vertical
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#F3F7F8'
@@ -10388,6 +10579,7 @@ paints:
       container: pot
       type: Shade
       finish: Matte
+      opacity: transparent
   - name: Drakenhof Nightshade
     id: warhammer-colour/drakenhof-nightshade
     category: paint
@@ -10420,6 +10612,7 @@ paints:
       hex: '#A1A5AF'
       gradient:
         axis: vertical
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#F2F6F9'
@@ -10436,6 +10629,7 @@ paints:
       container: pot
       type: Shade
       finish: Matte
+      opacity: transparent
   - name: Druchii Violet
     id: warhammer-colour/druchii-violet
     category: paint
@@ -10470,6 +10664,7 @@ paints:
       hex: '#8F6592'
       gradient:
         axis: vertical
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#F7F4F8'
@@ -10486,6 +10681,7 @@ paints:
       container: pot
       type: Shade
       finish: Matte
+      opacity: transparent
   - name: Fuegan Orange
     id: warhammer-colour/fuegan-orange
     category: paint
@@ -10520,6 +10716,7 @@ paints:
       hex: '#BB7648'
       gradient:
         axis: vertical
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#FAF6F3'
@@ -10536,6 +10733,7 @@ paints:
       container: pot
       type: Shade
       finish: Matte
+      opacity: transparent
   - name: Kroak Green
     id: warhammer-colour/kroak-green
     category: paint
@@ -10568,6 +10766,7 @@ paints:
       hex: ''
       gradient:
         axis: vertical
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#F7F9F8'
@@ -10584,6 +10783,7 @@ paints:
       container: pot
       type: Shade
       finish: Matte
+      opacity: transparent
   - name: Mortarion Grime
     id: warhammer-colour/mortarion-grime
     category: paint
@@ -10616,6 +10816,7 @@ paints:
       hex: ''
       gradient:
         axis: vertical
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#F7F7F2'
@@ -10632,6 +10833,7 @@ paints:
       container: pot
       type: Shade
       finish: Matte
+      opacity: transparent
   - name: Nuln Oil
     id: warhammer-colour/nuln-oil
     category: paint
@@ -10666,6 +10868,7 @@ paints:
       hex: '#9E9A98'
       gradient:
         axis: vertical
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#F5F5F6'
@@ -10682,6 +10885,7 @@ paints:
       container: pot
       type: Shade
       finish: Matte
+      opacity: transparent
   - name: Poxwalker
     id: warhammer-colour/poxwalker
     category: paint
@@ -10714,6 +10918,7 @@ paints:
       hex: ''
       gradient:
         axis: vertical
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#F4F8F8'
@@ -10730,6 +10935,7 @@ paints:
       container: pot
       type: Shade
       finish: Matte
+      opacity: transparent
   - name: Reikland Fleshshade
     id: warhammer-colour/reikland-fleshshade
     category: paint
@@ -10764,6 +10970,7 @@ paints:
       hex: '#BE9A80'
       gradient:
         axis: vertical
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#F9F4F4'
@@ -10780,6 +10987,7 @@ paints:
       container: pot
       type: Shade
       finish: Matte
+      opacity: transparent
   - name: Seraphim Sepia
     id: warhammer-colour/seraphim-sepia
     category: paint
@@ -10812,6 +11020,7 @@ paints:
       hex: '#AE8158'
       gradient:
         axis: vertical
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#FAF6F3'
@@ -10828,6 +11037,7 @@ paints:
       container: pot
       type: Shade
       finish: Matte
+      opacity: transparent
   - name: Soulblight Grey
     id: warhammer-colour/soulblight-grey
     category: paint
@@ -10860,6 +11070,7 @@ paints:
       hex: ''
       gradient:
         axis: vertical
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#F9F7F9'
@@ -10876,6 +11087,7 @@ paints:
       container: pot
       type: Shade
       finish: Matte
+      opacity: transparent
   - name: Targor Rageshade
     id: warhammer-colour/targor-rageshade
     category: paint
@@ -10910,6 +11122,7 @@ paints:
       hex: ''
       gradient:
         axis: vertical
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#F7F5F8'
@@ -10926,6 +11139,7 @@ paints:
       container: pot
       type: Shade
       finish: Matte
+      opacity: transparent
   - name: Tyran Blue
     id: warhammer-colour/tyran-blue
     category: paint
@@ -10960,6 +11174,7 @@ paints:
       hex: ''
       gradient:
         axis: vertical
+        shows: thickness
         stops:
           - pos: 0.02
             hex: '#F3F7FA'
@@ -10976,6 +11191,7 @@ paints:
       container: pot
       type: Shade
       finish: Matte
+      opacity: transparent
   - name: Agrellan Badland
     id: warhammer-colour/agrellan-badland
     category: paint
@@ -11475,6 +11691,7 @@ paints:
       container: pot
       type: Technical
       finish: Gloss
+      opacity: transparent
   - name: Spiritstone Red
     id: warhammer-colour/spiritstone-red
     category: paint
@@ -11510,6 +11727,7 @@ paints:
       container: pot
       type: Technical
       finish: Gloss
+      opacity: transparent
   - name: Stirland Mud
     id: warhammer-colour/stirland-mud
     category: paint
@@ -11722,6 +11940,7 @@ paints:
       container: pot
       type: Technical
       finish: Gloss
+      opacity: transparent
   - name: Blackstone Void 1
     id: warhammer-colour/blackstone-void-1
     category: paint

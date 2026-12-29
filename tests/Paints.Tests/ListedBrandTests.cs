@@ -170,7 +170,7 @@ public class ListedBrandTests
     [Fact]
     public void A_gradient_that_was_published_stays_and_one_of_a_chart_takes_its_place()
     {
-        string Stop(string hex) => $"{{axis: horizontal, stops: [{{pos: 0, hex: '{hex}'}}, {{pos: 1, hex: '#FFFFFF'}}]}}";
+        string Stop(string hex) => $"{{axis: horizontal, shows: thickness, stops: [{{pos: 0, hex: '{hex}'}}, {{pos: 1, hex: '#FFFFFF'}}]}}";
         var published = Was("acme/red", "Red", code: "A1");
         published = published with { Details = published.Details with { Gradient = Yaml.Parse<Gradient>(Stop("#110000"), "gradient") } };
         var small = new Small { Upstream = ["Red|A1|Base|#FF0000"], Published = [published] };

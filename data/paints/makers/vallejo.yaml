@@ -33,7 +33,7 @@ ranges:
   Xpress Color Intense: {type: Contrast, volumeMl: 18, container: dropper}
   Liquid Gold: {type: Metallic, volumeMl: 35, container: jar}
   Metal Color: {type: Metallic, volumeMl: 32, container: dropper}
-  True Metallic Metal: {type: Metallic, volumeMl: 18, container: dropper, finish: Satin}
+  True Metallic Metal: {effects: [metallic], type: Metallic, volumeMl: 18, container: dropper, finish: Satin}
   Surface Primer: {type: Primer, role: primer, volumeMl: 18, container: dropper}
   Hobby Paint: {type: Spray, volumeMl: 400, container: spray}
   Diorama FX: {type: Technical, role: texture}
@@ -43,6 +43,8 @@ ranges:
   Game Color Wash: {type: Wash, volumeMl: 18, container: dropper}
   Wash FX: {type: Wash, volumeMl: 35, container: dropper}
 names:
+- {range: Premium Airbrush Color, name: '^Candy ', opacity: transparent}
+- {range: Xpress Color, name: '^Chameleon Orange$', effects: []}
 - {role: primer, range: Auxiliaries, name: '\bGesso$'}
 - {role: medium, name: '\b(Transfer|Silk Screen|Pouring) Medium$'}
 - {role: medium, range: Auxiliaries, name: '^Medium Extender$'}

@@ -80,6 +80,7 @@ paints:
       container: jar
       type: Transparent
       finish: Gloss
+      opacity: transparent
   - name: Clear
     id: sunin7/clear-basic-color
     category: paint
@@ -946,6 +947,7 @@ paints:
       b: 0
       hex: ''
       type: Transparent
+      opacity: transparent
   - name: Clear Blue
     id: sunin7/clear-blue
     category: paint
@@ -961,6 +963,7 @@ paints:
       b: 0
       hex: ''
       type: Transparent
+      opacity: transparent
   - name: Clear Bright Purple Red
     id: sunin7/clear-bright-purple-red
     category: paint
@@ -977,6 +980,7 @@ paints:
       b: 0
       hex: ''
       type: Transparent
+      opacity: transparent
   - name: Clear Brown
     id: sunin7/clear-brown
     category: paint
@@ -992,6 +996,7 @@ paints:
       b: 0
       hex: ''
       type: Transparent
+      opacity: transparent
   - name: Clear Dream Purple
     id: sunin7/clear-dream-purple
     category: paint
@@ -1008,6 +1013,7 @@ paints:
       b: 0
       hex: ''
       type: Transparent
+      opacity: transparent
   - name: Clear Green
     id: sunin7/clear-green
     category: paint
@@ -1023,6 +1029,7 @@ paints:
       b: 0
       hex: ''
       type: Transparent
+      opacity: transparent
   - name: Clear Orange
     id: sunin7/clear-orange
     category: paint
@@ -1039,6 +1046,7 @@ paints:
       b: 0
       hex: ''
       type: Transparent
+      opacity: transparent
   - name: Clear Pink
     id: sunin7/clear-pink-clear
     category: paint
@@ -1055,6 +1063,7 @@ paints:
       b: 0
       hex: ''
       type: Transparent
+      opacity: transparent
   - name: Clear Purple
     id: sunin7/clear-purple
     category: paint
@@ -1070,6 +1079,7 @@ paints:
       b: 0
       hex: ''
       type: Transparent
+      opacity: transparent
   - name: Clear Red
     id: sunin7/clear-red
     category: paint
@@ -1086,6 +1096,7 @@ paints:
       b: 0
       hex: ''
       type: Transparent
+      opacity: transparent
   - name: Clear Rich Gold
     id: sunin7/clear-rich-gold
     category: paint
@@ -1101,6 +1112,7 @@ paints:
       b: 0
       hex: ''
       type: Transparent
+      opacity: transparent
   - name: Clear Yellow Green
     id: sunin7/clear-yellow-green
     category: paint
@@ -1118,6 +1130,7 @@ paints:
       hex: ''
       type: Transparent
       finish: Gloss
+      opacity: transparent
   - name: Clear Yellow
     id: sunin7/clear-yellow
     category: paint
@@ -1133,6 +1146,7 @@ paints:
       b: 0
       hex: ''
       type: Transparent
+      opacity: transparent
   - name: Super Clear Red
     id: sunin7/super-clear-red
     category: paint
@@ -1148,6 +1162,7 @@ paints:
       b: 0
       hex: ''
       type: Transparent
+      opacity: transparent
   - name: Surfacer Less Flesh Orange
     id: sunin7/surfacer-less-flesh-orange
     category: paint
@@ -1164,6 +1179,7 @@ paints:
       b: 0
       hex: ''
       type: Transparent
+      opacity: transparent
   - name: Surfacer Less Flesh Pink
     id: sunin7/surfacer-less-flesh-pink
     category: paint
@@ -1180,6 +1196,7 @@ paints:
       b: 0
       hex: ''
       type: Transparent
+      opacity: transparent
   - name: Blue
     id: sunin7/blue-ex-basic-color
     category: paint
@@ -1384,6 +1401,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Star Light Gold
     id: sunin7/star-light-gold-ex-metal-color
     category: paint
@@ -1403,6 +1422,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Fluorescent Clear Blue Green
     id: sunin7/fluorescent-clear-blue-green
     category: paint
@@ -1419,6 +1440,8 @@ paints:
       b: 0
       hex: ''
       type: Standard
+      effects:
+        - fluorescent
   - name: Fluorescent Clear Blue
     id: sunin7/fluorescent-clear-blue
     category: paint
@@ -1434,6 +1457,8 @@ paints:
       b: 0
       hex: ''
       type: Standard
+      effects:
+        - fluorescent
   - name: Fluorescent Green
     id: sunin7/fluorescent-green
     category: paint
@@ -1449,6 +1474,8 @@ paints:
       b: 0
       hex: ''
       type: Standard
+      effects:
+        - fluorescent
   - name: Fluorescent Orange
     id: sunin7/fluorescent-orange
     category: paint
@@ -1464,6 +1491,8 @@ paints:
       b: 0
       hex: ''
       type: Standard
+      effects:
+        - fluorescent
   - name: Fluorescent Pink
     id: sunin7/fluorescent-pink
     category: paint
@@ -1479,6 +1508,8 @@ paints:
       b: 0
       hex: ''
       type: Standard
+      effects:
+        - fluorescent
   - name: Fluorescent Red
     id: sunin7/fluorescent-red
     category: paint
@@ -1494,6 +1525,8 @@ paints:
       b: 0
       hex: ''
       type: Standard
+      effects:
+        - fluorescent
   - name: Fluorescent Yellow Green
     id: sunin7/fluorescent-yellow-green
     category: paint
@@ -1509,6 +1542,8 @@ paints:
       b: 0
       hex: ''
       type: Standard
+      effects:
+        - fluorescent
   - name: Fluorescent Yellow
     id: sunin7/fluorescent-yellow
     category: paint
@@ -1524,6 +1559,8 @@ paints:
       b: 0
       hex: ''
       type: Standard
+      effects:
+        - fluorescent
   - name: AEUG MS Blue
     id: sunin7/aeug-ms-blue
     category: paint
@@ -1780,6 +1817,8 @@ paints:
       container: jar
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Zeon's MS Gray
     id: sunin7/zeon-s-ms-gray
     category: paint
@@ -1817,6 +1856,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Highlight Champagne Gold
     id: sunin7/highlight-champagne-gold
     category: paint
@@ -1836,6 +1877,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Highlight Chrome Silver
     id: sunin7/highlight-chrome-silver
     category: paint
@@ -1855,6 +1898,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Highlight Emerald Green
     id: sunin7/highlight-emerald-green
     category: paint
@@ -1874,6 +1919,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Highlight Green Gold
     id: sunin7/highlight-green-gold
     category: paint
@@ -1893,6 +1940,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Highlight K Gold
     id: sunin7/highlight-k-gold
     category: paint
@@ -1912,6 +1961,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Highlight Local Tyrants Gold
     id: sunin7/highlight-local-tyrants-gold
     category: paint
@@ -1931,6 +1982,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Highlight Rose Gold
     id: sunin7/highlight-rose-gold
     category: paint
@@ -1950,6 +2003,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Highlight Treasure
     id: sunin7/highlight-treasure
     category: paint
@@ -1969,6 +2024,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Night Blue Green
     id: sunin7/night-blue-green
     category: paint
@@ -1985,6 +2042,8 @@ paints:
       b: 0
       hex: ''
       type: Standard
+      effects:
+        - glow
   - name: Night Blue
     id: sunin7/night-blue
     category: paint
@@ -2001,6 +2060,8 @@ paints:
       b: 0
       hex: ''
       type: Standard
+      effects:
+        - glow
   - name: Night Yellow Green
     id: sunin7/night-yellow-green
     category: paint
@@ -2017,6 +2078,8 @@ paints:
       b: 0
       hex: ''
       type: Standard
+      effects:
+        - glow
   - name: Deep Stainless Steel
     id: sunin7/deep-stainless-steel-metal-color
     category: paint
@@ -2035,6 +2098,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Fine Silver
     id: sunin7/fine-silver
     category: paint
@@ -2053,6 +2118,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Flash Silver
     id: sunin7/flash-silver
     category: paint
@@ -2072,6 +2139,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Glint Silver
     id: sunin7/glint-silver
     category: paint
@@ -2091,6 +2160,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Gold
     id: sunin7/gold-metal-color-010
     category: paint
@@ -2110,6 +2181,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Gold
     id: sunin7/gold-metal-color-k2
     category: paint
@@ -2129,6 +2202,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Green Gold
     id: sunin7/green-gold-metal-color
     category: paint
@@ -2148,6 +2223,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Gunmetal
     id: sunin7/gunmetal-metal-color
     category: paint
@@ -2167,6 +2244,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Highlight Silver
     id: sunin7/highlight-silver-metal-color
     category: paint
@@ -2186,6 +2265,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Light Stainless Silver
     id: sunin7/light-stainless-silver-metal-color
     category: paint
@@ -2205,6 +2286,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Noble Gold
     id: sunin7/noble-gold-metal-color
     category: paint
@@ -2224,6 +2307,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Pure Gold
     id: sunin7/pure-gold
     category: paint
@@ -2242,6 +2327,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Silver
     id: sunin7/silver-metal-color
     category: paint
@@ -2261,6 +2348,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Stainless Silver
     id: sunin7/stainless-silver-metal-color
     category: paint
@@ -2280,6 +2369,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Star Bright Iron
     id: sunin7/star-bright-iron
     category: paint
@@ -2299,6 +2390,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Star Light Aluminum
     id: sunin7/star-light-aluminum
     category: paint
@@ -2318,6 +2411,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Star Light Gold
     id: sunin7/star-light-gold-metal-color
     category: paint
@@ -2337,6 +2432,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Star Light Silver
     id: sunin7/star-light-silver
     category: paint
@@ -2356,6 +2453,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: 4BO Green
     id: sunin7/4bo-green
     category: paint
@@ -2507,6 +2606,8 @@ paints:
       hex: ''
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Cobalt Blue
     id: sunin7/cobalt-blue-military
     category: paint
@@ -2557,6 +2658,8 @@ paints:
       hex: ''
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Dark Green (JGSDF)
     id: sunin7/dark-green-jgsdf
     category: paint
@@ -2676,6 +2779,8 @@ paints:
       hex: ''
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Dark Sea Gray
     id: sunin7/dark-sea-gray
     category: paint
@@ -3174,6 +3279,7 @@ paints:
       b: 0
       hex: ''
       type: Wash
+      opacity: transparent
   - name: Hull Red
     id: sunin7/hull-red
     category: paint
@@ -3408,6 +3514,8 @@ paints:
       hex: ''
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Metallic Blue Green
     id: sunin7/metallic-blue-green
     category: paint
@@ -3426,6 +3534,8 @@ paints:
       hex: ''
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Metallic Blue Primary
     id: sunin7/metallic-blue-primary
     category: paint
@@ -3444,6 +3554,8 @@ paints:
       hex: ''
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Metallic Green Primary
     id: sunin7/metallic-green-primary
     category: paint
@@ -3462,6 +3574,8 @@ paints:
       hex: ''
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Metallic Grey
     id: sunin7/metallic-grey
     category: paint
@@ -3480,6 +3594,8 @@ paints:
       hex: ''
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Metallic Red Primary
     id: sunin7/metallic-red-primary
     category: paint
@@ -3498,6 +3614,8 @@ paints:
       hex: ''
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Mid Blue
     id: sunin7/mid-blue
     category: paint
@@ -4200,6 +4318,8 @@ paints:
       hex: ''
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Super Clear Gray Tone
     id: sunin7/super-clear-gray-tone
     category: paint
@@ -4451,6 +4571,7 @@ paints:
       b: 0
       hex: ''
       type: Wash
+      opacity: transparent
   - name: Panel Line Brown
     id: sunin7/panel-line-brown
     category: paint
@@ -4467,6 +4588,7 @@ paints:
       b: 0
       hex: ''
       type: Wash
+      opacity: transparent
   - name: Panel Line Dark Brown
     id: sunin7/panel-line-dark-brown
     category: paint
@@ -4483,6 +4605,7 @@ paints:
       b: 0
       hex: ''
       type: Wash
+      opacity: transparent
   - name: Panel Line Gray
     id: sunin7/panel-line-gray
     category: paint
@@ -4499,6 +4622,7 @@ paints:
       b: 0
       hex: ''
       type: Wash
+      opacity: transparent
   - name: Amethyst Purple
     id: sunin7/amethyst-purple
     category: paint
@@ -4517,6 +4641,8 @@ paints:
       hex: ''
       type: Metallic
       finish: Metallic
+      effects:
+        - pearl
   - name: Black Pearl
     id: sunin7/black-pearl
     category: paint
@@ -4533,6 +4659,8 @@ paints:
       hex: ''
       type: Metallic
       finish: Metallic
+      effects:
+        - pearl
   - name: Blue Pearl
     id: sunin7/blue-pearl
     category: paint
@@ -4549,6 +4677,8 @@ paints:
       hex: ''
       type: Metallic
       finish: Metallic
+      effects:
+        - pearl
   - name: Diamond Silver
     id: sunin7/diamond-silver-pearl
     category: paint
@@ -4567,6 +4697,9 @@ paints:
       hex: ''
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
+        - pearl
   - name: Moonstone Pearl
     id: sunin7/moonstone-pearl
     category: paint
@@ -4584,6 +4717,8 @@ paints:
       hex: ''
       type: Metallic
       finish: Metallic
+      effects:
+        - pearl
   - name: Ruby Red
     id: sunin7/ruby-red
     category: paint
@@ -4602,6 +4737,8 @@ paints:
       hex: ''
       type: Metallic
       finish: Metallic
+      effects:
+        - pearl
   - name: Sapphire Blue
     id: sunin7/sapphire-blue
     category: paint
@@ -4620,6 +4757,8 @@ paints:
       hex: ''
       type: Metallic
       finish: Metallic
+      effects:
+        - pearl
   - name: Topaz Gold
     id: sunin7/topaz-gold
     category: paint
@@ -4638,6 +4777,9 @@ paints:
       hex: ''
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
+        - pearl
   - name: Tourmaline Green
     id: sunin7/tourmaline-green
     category: paint
@@ -4656,6 +4798,8 @@ paints:
       hex: ''
       type: Metallic
       finish: Metallic
+      effects:
+        - pearl
   - name: Turquoise Green
     id: sunin7/turquoise-green
     category: paint
@@ -4673,6 +4817,8 @@ paints:
       hex: ''
       type: Metallic
       finish: Metallic
+      effects:
+        - pearl
   - name: White Pearl
     id: sunin7/white-pearl
     category: paint
@@ -4689,6 +4835,8 @@ paints:
       hex: ''
       type: Metallic
       finish: Metallic
+      effects:
+        - pearl
   - name: Clear Flat
     id: sunin7/clear-flat
     category: paint
@@ -5509,6 +5657,8 @@ paints:
       b: 0
       hex: ''
       type: Colorshift
+      effects:
+        - colour-shift
   - name: Chameleon 3
     id: sunin7/chameleon-3
     category: paint
@@ -5526,6 +5676,8 @@ paints:
       b: 0
       hex: ''
       type: Colorshift
+      effects:
+        - colour-shift
   - name: Chameleon
     id: sunin7/chameleon
     category: paint
@@ -5542,6 +5694,8 @@ paints:
       b: 0
       hex: ''
       type: Colorshift
+      effects:
+        - colour-shift
   - name: Electroplated Purple Red
     id: sunin7/electroplated-purple-red
     category: paint
@@ -5575,6 +5729,8 @@ paints:
       hex: ''
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Scattered Rainbow
     id: sunin7/scattered-rainbow
     category: paint
@@ -5607,6 +5763,9 @@ paints:
       hex: ''
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
+        - chrome
   - name: Stainless Steel Mirror
     id: sunin7/stainless-steel-mirror-special-s60
     category: paint
@@ -5623,6 +5782,9 @@ paints:
       hex: ''
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
+        - chrome
   - name: Starry Sky Cold Gold
     id: sunin7/starry-sky-cold-gold
     category: paint
@@ -5639,6 +5801,8 @@ paints:
       hex: ''
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Starry Sky Deep Purple
     id: sunin7/starry-sky-deep-purple
     category: paint
@@ -5785,6 +5949,8 @@ paints:
       container: dropper
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Champagne Gold
     id: sunin7/champagne-gold-super-metal-brush
     category: paint
@@ -5805,6 +5971,8 @@ paints:
       container: dropper
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Dark Iron
     id: sunin7/dark-iron-super-metal-brush
     category: paint
@@ -5825,6 +5993,8 @@ paints:
       container: dropper
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Gold
     id: sunin7/gold-super-metal-brush
     category: paint
@@ -5845,6 +6015,8 @@ paints:
       container: dropper
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Green Gold
     id: sunin7/green-gold-super-metal-brush
     category: paint
@@ -5865,6 +6037,8 @@ paints:
       container: dropper
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Gun Metal
     id: sunin7/gun-metal
     category: paint
@@ -5885,6 +6059,8 @@ paints:
       container: dropper
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Metal Reddish Brown
     id: sunin7/metal-reddish-brown
     category: paint
@@ -5905,6 +6081,8 @@ paints:
       container: dropper
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Metallic Amber Green
     id: sunin7/metallic-amber-green-super-metal-brush
     category: paint
@@ -5925,6 +6103,8 @@ paints:
       container: dropper
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Metallic Black
     id: sunin7/metallic-black
     category: paint
@@ -5945,6 +6125,8 @@ paints:
       container: dropper
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Metallic Blue
     id: sunin7/metallic-blue-super-metal-brush
     category: paint
@@ -5965,6 +6147,8 @@ paints:
       container: dropper
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Metallic Cool Brown
     id: sunin7/metallic-cool-brown
     category: paint
@@ -5985,6 +6169,8 @@ paints:
       container: dropper
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Metallic Cypress Green
     id: sunin7/metallic-cypress-green
     category: paint
@@ -6005,6 +6191,8 @@ paints:
       container: dropper
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Metallic Green
     id: sunin7/metallic-green-super-metal-brush
     category: paint
@@ -6025,6 +6213,8 @@ paints:
       container: dropper
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Metallic Magenta
     id: sunin7/metallic-magenta
     category: paint
@@ -6045,6 +6235,8 @@ paints:
       container: dropper
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Metallic Mecha Blue
     id: sunin7/metallic-mecha-blue
     category: paint
@@ -6065,6 +6257,8 @@ paints:
       container: dropper
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Metallic Orange
     id: sunin7/metallic-orange
     category: paint
@@ -6085,6 +6279,8 @@ paints:
       container: dropper
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Metallic Pink
     id: sunin7/metallic-pink
     category: paint
@@ -6105,6 +6301,8 @@ paints:
       container: dropper
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Metallic Purple Red
     id: sunin7/metallic-purple-red
     category: paint
@@ -6124,6 +6322,8 @@ paints:
       container: dropper
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Metallic Purple
     id: sunin7/metallic-purple-super-metal-brush
     category: paint
@@ -6144,6 +6344,8 @@ paints:
       container: dropper
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Metallic Rose Purple
     id: sunin7/metallic-rose-purple-super-metal-brush
     category: paint
@@ -6164,6 +6366,8 @@ paints:
       container: dropper
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Metallic Starry Blue
     id: sunin7/metallic-starry-blue-super-metal-brush
     category: paint
@@ -6184,6 +6388,8 @@ paints:
       container: dropper
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Metallic Turquoise
     id: sunin7/metallic-turquoise-super-metal-brush
     category: paint
@@ -6204,6 +6410,8 @@ paints:
       container: dropper
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Rose Gold
     id: sunin7/rose-gold
     category: paint
@@ -6224,6 +6432,8 @@ paints:
       container: dropper
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Shine Gold
     id: sunin7/shine-gold-super-metal-brush
     category: paint
@@ -6244,6 +6454,8 @@ paints:
       container: dropper
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Shine Silver
     id: sunin7/shine-silver-super-metal-brush
     category: paint
@@ -6264,6 +6476,8 @@ paints:
       container: dropper
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Burnt Gold
     id: sunin7/burnt-gold
     category: paint
@@ -6283,6 +6497,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Burnt Iron
     id: sunin7/burnt-iron-super-metal-color
     category: paint
@@ -6302,6 +6518,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Champagne Gold
     id: sunin7/champagne-gold-super-metal-color
     category: paint
@@ -6321,6 +6539,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Copper
     id: sunin7/copper-super-metal-color
     category: paint
@@ -6340,6 +6560,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Dark Iron
     id: sunin7/dark-iron-super-metal-color
     category: paint
@@ -6359,6 +6581,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Dark Steel
     id: sunin7/dark-steel
     category: paint
@@ -6378,6 +6602,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Duralumin
     id: sunin7/duralumin
     category: paint
@@ -6397,6 +6623,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Green Gold
     id: sunin7/green-gold-super-metal-color
     category: paint
@@ -6416,6 +6644,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Iron
     id: sunin7/iron
     category: paint
@@ -6435,6 +6665,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Metallic Amber Green
     id: sunin7/metallic-amber-green-super-metal-color
     category: paint
@@ -6454,6 +6686,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Metallic Blood Red
     id: sunin7/metallic-blood-red
     category: paint
@@ -6473,6 +6707,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Metallic Blue
     id: sunin7/metallic-blue-super-metal-color
     category: paint
@@ -6492,6 +6728,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Metallic Green
     id: sunin7/metallic-green-super-metal-color
     category: paint
@@ -6511,6 +6749,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Metallic Ocean Blue
     id: sunin7/metallic-ocean-blue
     category: paint
@@ -6530,6 +6770,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Metallic Peach Red
     id: sunin7/metallic-peach-red
     category: paint
@@ -6549,6 +6791,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Metallic Purple
     id: sunin7/metallic-purple-super-metal-color
     category: paint
@@ -6568,6 +6812,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Metallic Red
     id: sunin7/metallic-red
     category: paint
@@ -6587,6 +6833,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Metallic Rose Purple
     id: sunin7/metallic-rose-purple-super-metal-color
     category: paint
@@ -6606,6 +6854,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Metallic Starry Blue
     id: sunin7/metallic-starry-blue-super-metal-color
     category: paint
@@ -6625,6 +6875,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Metallic Turquoise
     id: sunin7/metallic-turquoise-super-metal-color
     category: paint
@@ -6644,6 +6896,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Metallic Verdant
     id: sunin7/metallic-verdant
     category: paint
@@ -6663,6 +6917,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Red Gold
     id: sunin7/red-gold-super-metal-color
     category: paint
@@ -6682,6 +6938,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Shine Gold
     id: sunin7/shine-gold-super-metal-color
     category: paint
@@ -6701,6 +6959,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Shine Silver
     id: sunin7/shine-silver-super-metal-color
     category: paint
@@ -6720,6 +6980,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Steel
     id: sunin7/steel-super-metal-color
     category: paint
@@ -6739,6 +7001,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Super Stainless Steel
     id: sunin7/super-stainless-steel
     category: paint
@@ -6758,6 +7022,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Titanium Gold
     id: sunin7/titanium-gold
     category: paint
@@ -6777,6 +7043,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: White Aluminum
     id: sunin7/white-aluminum-super-metal-color
     category: paint
@@ -6796,6 +7064,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Metal Surfacer 1000 Gray
     id: sunin7/metal-surfacer-1000-gray
     category: paint
@@ -6813,6 +7083,8 @@ paints:
       hex: ''
       type: Primer
       finish: Metallic
+      effects:
+        - metallic
   - name: Surfacer 1000 Black
     id: sunin7/surfacer-1000-black
     category: paint
@@ -7159,6 +7431,8 @@ paints:
       container: dropper
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Bright Orange
     id: sunin7/bright-orange
     category: paint
@@ -7197,6 +7471,8 @@ paints:
       container: dropper
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Brown Rose
     id: sunin7/brown-rose
     category: paint
@@ -7308,6 +7584,7 @@ paints:
       volumeMl: 20
       container: dropper
       type: Transparent
+      opacity: transparent
   - name: Copper
     id: sunin7/copper-waterbased-brush
     category: paint
@@ -7327,6 +7604,8 @@ paints:
       container: dropper
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Dark Flesh
     id: sunin7/dark-flesh
     category: paint
@@ -7655,6 +7934,8 @@ paints:
       container: dropper
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Green Sky
     id: sunin7/green-sky
     category: paint
@@ -7694,6 +7975,8 @@ paints:
       container: dropper
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Gunmetal Grey
     id: sunin7/gunmetal-grey
     category: paint
@@ -7714,6 +7997,8 @@ paints:
       container: dropper
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Gunship Green
     id: sunin7/gunship-green
     category: paint
@@ -8037,6 +8322,8 @@ paints:
       container: dropper
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Off White
     id: sunin7/off-white
     category: paint
@@ -8076,6 +8363,8 @@ paints:
       container: dropper
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Old Gold
     id: sunin7/old-gold
     category: paint
@@ -8095,6 +8384,8 @@ paints:
       container: dropper
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Old Rose
     id: sunin7/old-rose
     category: paint
@@ -8412,6 +8703,8 @@ paints:
       container: dropper
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Sunny Skin Tone
     id: sunin7/sunny-skin-tone
     category: paint
@@ -8636,6 +8929,7 @@ paints:
       b: 0
       hex: ''
       type: Transparent
+      opacity: transparent
   - name: Clear Blue
     id: sunin7/clear-blue-waterbased-clear
     category: paint
@@ -8652,6 +8946,7 @@ paints:
       b: 0
       hex: ''
       type: Transparent
+      opacity: transparent
   - name: Clear Green
     id: sunin7/clear-green-waterbased-clear
     category: paint
@@ -8668,6 +8963,7 @@ paints:
       b: 0
       hex: ''
       type: Transparent
+      opacity: transparent
   - name: Clear Orange
     id: sunin7/clear-orange-waterbased-clear
     category: paint
@@ -8684,6 +8980,7 @@ paints:
       b: 0
       hex: ''
       type: Transparent
+      opacity: transparent
   - name: Clear Pink
     id: sunin7/clear-pink-waterbased-clear
     category: paint
@@ -8700,6 +8997,7 @@ paints:
       b: 0
       hex: ''
       type: Transparent
+      opacity: transparent
   - name: Clear Red
     id: sunin7/clear-red-waterbased-clear
     category: paint
@@ -8716,6 +9014,7 @@ paints:
       b: 0
       hex: ''
       type: Transparent
+      opacity: transparent
   - name: Clear Violet
     id: sunin7/clear-violet
     category: paint
@@ -8732,6 +9031,7 @@ paints:
       b: 0
       hex: ''
       type: Transparent
+      opacity: transparent
   - name: Clear Yellow
     id: sunin7/clear-yellow-waterbased-clear
     category: paint
@@ -8748,6 +9048,7 @@ paints:
       b: 0
       hex: ''
       type: Transparent
+      opacity: transparent
   - name: Less Flesh Pink
     id: sunin7/less-flesh-pink
     category: paint
@@ -8764,6 +9065,7 @@ paints:
       b: 0
       hex: ''
       type: Transparent
+      opacity: transparent
   - name: AEUG Blue
     id: sunin7/aeug-blue
     category: paint
@@ -8832,6 +9134,8 @@ paints:
       volumeMl: 20
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Black Iron
     id: sunin7/black-iron
     category: paint
@@ -8850,6 +9154,8 @@ paints:
       volumeMl: 20
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Black Primer
     id: sunin7/black-primer
     category: paint
@@ -8938,6 +9244,8 @@ paints:
       volumeMl: 20
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Burning Iron
     id: sunin7/burning-iron
     category: paint
@@ -8956,6 +9264,8 @@ paints:
       volumeMl: 20
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Champagne Gold
     id: sunin7/champagne-gold
     category: paint
@@ -8973,6 +9283,8 @@ paints:
       volumeMl: 20
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Char Dark Red
     id: sunin7/char-dark-red
     category: paint
@@ -9021,6 +9333,8 @@ paints:
       volumeMl: 20
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Clear Pink
     id: sunin7/clear-pink-waterbased-spray
     category: paint
@@ -9040,6 +9354,7 @@ paints:
       volumeMl: 20
       type: Transparent
       finish: Gloss
+      opacity: transparent
   - name: Clear
     id: sunin7/clear-waterbased-spray
     category: paint
@@ -9095,6 +9410,8 @@ paints:
       volumeMl: 20
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Copper
     id: sunin7/copper-waterbased-spray
     category: paint
@@ -9113,6 +9430,8 @@ paints:
       volumeMl: 20
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Deep Stainless Steel
     id: sunin7/deep-stainless-steel-waterbased-spray
     category: paint
@@ -9131,6 +9450,8 @@ paints:
       volumeMl: 20
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Diamond Silver
     id: sunin7/diamond-silver-waterbased-spray
     category: paint
@@ -9149,6 +9470,8 @@ paints:
       volumeMl: 20
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Dom Purple
     id: sunin7/dom-purple
     category: paint
@@ -9362,6 +9685,8 @@ paints:
       volumeMl: 20
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Green Gold
     id: sunin7/green-gold-waterbased-spray
     category: paint
@@ -9380,6 +9705,8 @@ paints:
       volumeMl: 20
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Grey Primer
     id: sunin7/grey-primer
     category: paint
@@ -9412,6 +9739,8 @@ paints:
       volumeMl: 20
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Hi-Nu Blue
     id: sunin7/hi-nu-blue
     category: paint
@@ -9481,6 +9810,8 @@ paints:
       volumeMl: 20
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Medium Blue
     id: sunin7/medium-blue
     category: paint
@@ -9517,6 +9848,8 @@ paints:
       volumeMl: 20
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Metal Blue Green
     id: sunin7/metal-blue-green
     category: paint
@@ -9535,6 +9868,8 @@ paints:
       volumeMl: 20
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Metal Blue
     id: sunin7/metal-blue
     category: paint
@@ -9553,6 +9888,8 @@ paints:
       volumeMl: 20
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Metal Green
     id: sunin7/metal-green
     category: paint
@@ -9571,6 +9908,8 @@ paints:
       volumeMl: 20
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Metal Red
     id: sunin7/metal-red
     category: paint
@@ -9589,6 +9928,8 @@ paints:
       volumeMl: 20
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Metallic Paint Thinner
     id: sunin7/metallic-paint-thinner
     category: paint
@@ -9622,6 +9963,8 @@ paints:
       volumeMl: 20
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Midnight Blue
     id: sunin7/midnight-blue
     category: paint
@@ -9829,6 +10172,8 @@ paints:
       volumeMl: 20
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Orange Yellow
     id: sunin7/orange-yellow-waterbased-spray
     category: paint
@@ -10066,6 +10411,8 @@ paints:
       volumeMl: 20
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Red Copper
     id: sunin7/red-copper
     category: paint
@@ -10084,6 +10431,8 @@ paints:
       volumeMl: 20
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Red Gold
     id: sunin7/red-gold-waterbased-spray
     category: paint
@@ -10102,6 +10451,8 @@ paints:
       volumeMl: 20
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Red
     id: sunin7/red-waterbased-spray
     category: paint
@@ -10137,6 +10488,8 @@ paints:
       volumeMl: 20
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Rusty Iron
     id: sunin7/rusty-iron
     category: paint
@@ -10155,6 +10508,8 @@ paints:
       volumeMl: 20
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Satin Silver
     id: sunin7/satin-silver
     category: paint
@@ -10173,6 +10528,8 @@ paints:
       volumeMl: 20
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Sazabi Red
     id: sunin7/sazabi-red
     category: paint
@@ -10317,6 +10674,8 @@ paints:
       volumeMl: 20
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Stainless Silver
     id: sunin7/stainless-silver-waterbased-spray
     category: paint
@@ -10335,6 +10694,8 @@ paints:
       volumeMl: 20
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Starlight Gold
     id: sunin7/starlight-gold
     category: paint
@@ -10352,6 +10713,8 @@ paints:
       volumeMl: 20
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Starlight Silver
     id: sunin7/starlight-silver
     category: paint
@@ -10369,6 +10732,8 @@ paints:
       volumeMl: 20
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Titanium Silver
     id: sunin7/titanium-silver
     category: paint
@@ -10387,6 +10752,8 @@ paints:
       volumeMl: 20
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Titans Blue 1
     id: sunin7/titans-blue-1
     category: paint
@@ -10433,6 +10800,8 @@ paints:
       hex: ''
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Ultimate Black
     id: sunin7/ultimate-black-waterbased-spray
     category: paint
@@ -10507,6 +10876,8 @@ paints:
       volumeMl: 20
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: White Primer
     id: sunin7/white-primer
     category: paint
@@ -10540,6 +10911,8 @@ paints:
       volumeMl: 20
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Yellow
     id: sunin7/yellow-waterbased-spray
     category: paint

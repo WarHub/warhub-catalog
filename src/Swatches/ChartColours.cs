@@ -40,31 +40,37 @@ internal static class ChartColours
 
         var sha256 = Convert.ToHexStringLower(SHA256.HashData(file));
         var (filled, compared) = (0, 0);
+        readings = [.. readings.Select(reading => Shown(reading.Label) is { } paint ? Sheen.Of(reading, paint, chart) : reading)];
         foreach (var reading in readings)
         {
             var paint = Shown(reading.Label);
-            if (paint is null || (set is not null && paint.Details.Set != set)) brand.Refuse(chart, $"{reading.Label} {reading.Colour.Hex} is no paint of this set");
-            else if (!paint.Details.WantsColour)
+            if (paint is null || (set is not null && paint.Details.Set != set))
             {
-                compared++;
-                if (Rgb.Parse(paint.Details.Hex) != reading.Colour) brand.Differ(chart, paint, reading.Colour);
+                brand.Refuse(chart, $"{reading.Label} {reading.Colour.Hex} is no paint of this set");
+                continue;
             }
-            else if (paint.Colourless != true) // the chip of a clear coat shows the paper under it
+            if (paint.Colourless == true) continue; // the chip of a clear coat shows the paper under it
+            var entry = new SwatchEntry
+            {
+                Hex = reading.Colour.Hex,
+                Code = paint.ProductCode,
+                Method = method,
+                Chart = chart.Id,
+                Source = url,
+                SourceSha256 = sha256,
+                Page = reading.Page,
+                Confidence = reading.Confidence,
+                Gradient = Sheen.GradientOf(reading, paint, chart),
+            };
+            if (paint.Details.WantsColour)
             {
                 filled++;
-                brand.Add(PaintKey.Of(paint), new SwatchEntry
-                {
-                    Hex = reading.Colour.Hex,
-                    Code = paint.ProductCode,
-                    Method = method,
-                    Chart = chart.Id,
-                    Source = url,
-                    SourceSha256 = sha256,
-                    Page = reading.Page,
-                    Confidence = reading.Confidence,
-                    Gradient = reading.Stops.Count == 0 ? null : new Gradient(Axis.Horizontal, reading.Stops),
-                });
+                brand.Add(PaintKey.Of(paint), entry);
+                continue;
             }
+            compared++;
+            if (Rgb.Parse(paint.Details.Hex) != reading.Colour) brand.Differ(chart, paint, reading.Colour);
+            if (chart.ShowsSheen) brand.AddSheen(paint, reading, entry);
         }
         // A maker's whole list repeats hundreds of paints that have their colour from elsewhere. They would hide the others.
         bool HasItsColourFromElsewhere(Reading reading) =>
@@ -109,7 +115,7 @@ internal static class ChartColours
             var method = MethodOf(paint.HexStatedBy ?? range.HexStatedBy ?? paint.StatedBy ?? range.StatedBy);
             var key = new PaintKey(paint.Name, range.Set, paint.Number ?? paint.Code);
             if (brand.Paints.Meant(key) is not { } held) brand.Refuse(chart, $"{key} is no paint of the catalog");
-            else if (method != Stated && !IsOneColour(held)) brand.Refuse(chart, $"{key} is metallic or lets light through: only its maker can say how it looks");
+            else if (method != Stated && !IsOneColour(held)) brand.Refuse(chart, $"{key} is a mirror, shifts or has flakes: only its maker can say how it looks");
             else if (held.Colourless != true) brand.Add(PaintKey.Of(held), new SwatchEntry
             {
                 Hex = Rgb.Parse(paint.Hex!).Hex,
@@ -130,6 +136,5 @@ internal static class ChartColours
         _ => Stated,
     };
 
-    private static bool IsOneColour(Paint paint) =>
-        paint.Details.Finish != "Metallic" && paint.Details.Type is not ("Metallic" or "Colorshift" or "Wash" or "Shade" or "Ink" or "Glaze" or "Contrast" or "Transparent");
+    private static bool IsOneColour(Paint paint) => !paint.Details.Effects.Any(effect => effect is Effect.Chrome or Effect.ColourShift or Effect.Glitter);
 }
