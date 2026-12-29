@@ -12,6 +12,27 @@ kaizo:
     chart: colour-list
     source: https://robotkai.com/collections/kaizo-paint
     confidence: high
+  Aluminium|Real Metallic|KRM-02:
+    hex: '#BDBDBD'
+    code: KRM-02
+    method: item-image
+    chart: real-metallic-paws
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#696868'
+        - pos: 0.3
+          hex: '#949393'
+        - pos: 0.5
+          hex: '#BDBDBD'
+        - pos: 0.7
+          hex: '#CDCDCC'
+        - pos: 0.9
+          hex: '#E1E1DF'
   Aqua Blue|Mizu|KWC-34:
     hex: '#8FBCDD'
     code: KWC-34
@@ -33,6 +54,48 @@ kaizo:
     chart: colour-list
     source: https://robotkai.com/collections/kaizo-paint
     confidence: high
+  Black Iron|Metallic Color|KMP-06:
+    hex: '#1A1A19'
+    code: KMP-06
+    method: item-image
+    chart: metallic-paws
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#070707'
+        - pos: 0.3
+          hex: '#0A0A0A'
+        - pos: 0.5
+          hex: '#1A1A19'
+        - pos: 0.7
+          hex: '#29292A'
+        - pos: 0.9
+          hex: '#585856'
+  Black Metal|Real Metallic|KRM-17:
+    hex: '#1A1A1A'
+    code: KRM-17
+    method: item-image
+    chart: real-metallic-paws
+    source: catalog imageUrl
+    confidence: high
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#090909'
+        - pos: 0.3
+          hex: '#111010'
+        - pos: 0.5
+          hex: '#1A1A1A'
+        - pos: 0.7
+          hex: '#1E1E1E'
+        - pos: 0.9
+          hex: '#222221'
   Bordeaux Red|Mizu|KWC-08:
     hex: '#802C43'
     code: KWC-08
@@ -47,6 +110,27 @@ kaizo:
     chart: colour-list
     source: https://robotkai.com/collections/kaizo-paint
     confidence: high
+  Bright Gold|Real Metallic|KRM-07:
+    hex: '#907418'
+    code: KRM-07
+    method: item-image
+    chart: real-metallic-paws
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#261F03'
+        - pos: 0.3
+          hex: '#4B3D07'
+        - pos: 0.5
+          hex: '#907418'
+        - pos: 0.7
+          hex: '#BC9B20'
+        - pos: 0.9
+          hex: '#E1C429'
   Bright Red|Mizu|KWC-02:
     hex: '#E71020'
     code: KWC-02
@@ -54,6 +138,27 @@ kaizo:
     chart: colour-list
     source: https://robotkai.com/collections/kaizo-paint
     confidence: high
+  Bright Silver|Real Metallic|KRM-05:
+    hex: '#5D5D5D'
+    code: KRM-05
+    method: item-image
+    chart: real-metallic-paws
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#141414'
+        - pos: 0.3
+          hex: '#303031'
+        - pos: 0.5
+          hex: '#5D5D5D'
+        - pos: 0.7
+          hex: '#7D7C7D'
+        - pos: 0.9
+          hex: '#A7A6A5'
   Bright Yellow|Mizu|KWC-03:
     hex: '#E5B93C'
     code: KWC-03
@@ -61,6 +166,90 @@ kaizo:
     chart: colour-list
     source: https://robotkai.com/collections/kaizo-paint
     confidence: high
+  Brown Iron|Real Metallic|KRM-16:
+    hex: '#49372E'
+    code: KRM-16
+    method: item-image
+    chart: real-metallic-paws
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#201714'
+        - pos: 0.3
+          hex: '#362820'
+        - pos: 0.5
+          hex: '#49372E'
+        - pos: 0.7
+          hex: '#523F34'
+        - pos: 0.9
+          hex: '#6A5042'
+  Burnt Iron|Metallic Color|KMP-05:
+    hex: '#363636'
+    code: KMP-05
+    method: item-image
+    chart: metallic-paws
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#0B0B0B'
+        - pos: 0.3
+          hex: '#161616'
+        - pos: 0.5
+          hex: '#363636'
+        - pos: 0.7
+          hex: '#444343'
+        - pos: 0.9
+          hex: '#6A6866'
+  Champagne Gold|Metallic Color|KMP-04:
+    hex: '#A2A27C'
+    code: KMP-04
+    method: item-image
+    chart: metallic-paws
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#433F23'
+        - pos: 0.3
+          hex: '#6D6C44'
+        - pos: 0.5
+          hex: '#A2A27C'
+        - pos: 0.7
+          hex: '#BDBD96'
+        - pos: 0.9
+          hex: '#E2E2CF'
+  Champagne Gold|Real Metallic|KRM-09:
+    hex: '#9B7942'
+    code: KRM-09
+    method: item-image
+    chart: real-metallic-paws
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#664B24'
+        - pos: 0.3
+          hex: '#7E6030'
+        - pos: 0.5
+          hex: '#9B7942'
+        - pos: 0.7
+          hex: '#B28B4C'
+        - pos: 0.9
+          hex: '#D5B36B'
   Chestnut Red|Mizu|KWC-27:
     hex: '#AF383C'
     code: KWC-27
@@ -75,6 +264,27 @@ kaizo:
     chart: colour-list
     source: https://robotkai.com/collections/kaizo-paint
     confidence: high
+  Copper|Real Metallic|KRM-13:
+    hex: '#AF6F49'
+    code: KRM-13
+    method: item-image
+    chart: real-metallic-paws
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#412216'
+        - pos: 0.3
+          hex: '#724229'
+        - pos: 0.5
+          hex: '#AF6F49'
+        - pos: 0.7
+          hex: '#C78A5A'
+        - pos: 0.9
+          hex: '#D8A26E'
   Coral Orange|Mizu|KWC-19:
     hex: '#F18C54'
     code: KWC-19
@@ -159,6 +369,69 @@ kaizo:
     chart: colour-list
     source: https://robotkai.com/collections/kaizo-paint
     confidence: high
+  Gold Copper|Real Metallic|KRM-14:
+    hex: '#A27524'
+    code: KRM-14
+    method: item-image
+    chart: real-metallic-paws
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#2E1F09'
+        - pos: 0.3
+          hex: '#634311'
+        - pos: 0.5
+          hex: '#A27524'
+        - pos: 0.7
+          hex: '#C9962E'
+        - pos: 0.9
+          hex: '#E1B237'
+  Green Gold|Real Metallic|KRM-10:
+    hex: '#74681D'
+    code: KRM-10
+    method: item-image
+    chart: real-metallic-paws
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#221D07'
+        - pos: 0.3
+          hex: '#3D360B'
+        - pos: 0.5
+          hex: '#74681D'
+        - pos: 0.7
+          hex: '#928426'
+        - pos: 0.9
+          hex: '#BCA92F'
+  Gunmetal|Real Metallic|KRM-18:
+    hex: '#2D2D2F'
+    code: KRM-18
+    method: item-image
+    chart: real-metallic-paws
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#121214'
+        - pos: 0.3
+          hex: '#201F21'
+        - pos: 0.5
+          hex: '#2D2D2F'
+        - pos: 0.7
+          hex: '#363637'
+        - pos: 0.9
+          hex: '#424243'
   Haze Blue|Mizu|KWC-48:
     hex: '#466E92'
     code: KWC-48
@@ -194,6 +467,27 @@ kaizo:
     chart: colour-list
     source: https://robotkai.com/collections/kaizo-paint
     confidence: high
+  Light Gold|Real Metallic|KRM-08:
+    hex: '#B5A467'
+    code: KRM-08
+    method: item-image
+    chart: real-metallic-paws
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#3C2F1B'
+        - pos: 0.3
+          hex: '#736235'
+        - pos: 0.5
+          hex: '#B5A467'
+        - pos: 0.7
+          hex: '#CABA81'
+        - pos: 0.9
+          hex: '#E0D19D'
   Light Orange|Mizu|KWC-33:
     hex: '#EB8F60'
     code: KWC-33
@@ -222,6 +516,153 @@ kaizo:
     chart: colour-list
     source: https://robotkai.com/collections/kaizo-paint
     confidence: high
+  Metallic Blue|Metallic Color|KMP-07:
+    hex: '#1245A9'
+    code: KMP-07
+    method: item-image
+    chart: metallic-paws
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#031552'
+        - pos: 0.3
+          hex: '#042883'
+        - pos: 0.5
+          hex: '#1245A9'
+        - pos: 0.7
+          hex: '#145CC2'
+        - pos: 0.9
+          hex: '#2C96E6'
+  Metallic Green|Metallic Color|KMP-08:
+    hex: '#046C61'
+    code: KMP-08
+    method: item-image
+    chart: metallic-paws
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#013330'
+        - pos: 0.3
+          hex: '#015049'
+        - pos: 0.5
+          hex: '#046C61'
+        - pos: 0.7
+          hex: '#07887B'
+        - pos: 0.9
+          hex: '#1BB8AB'
+  Metallic Grey|Metallic Color|KMP-02:
+    hex: '#474A50'
+    code: KMP-02
+    method: item-image
+    chart: metallic-paws
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#121213'
+        - pos: 0.3
+          hex: '#222327'
+        - pos: 0.5
+          hex: '#474A50'
+        - pos: 0.7
+          hex: '#6B7078'
+        - pos: 0.9
+          hex: '#AAADB3'
+  Metallic Pink|Metallic Color|KMP-09:
+    hex: '#A57E90'
+    code: KMP-09
+    method: item-image
+    chart: metallic-paws
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#44262B'
+        - pos: 0.3
+          hex: '#714553'
+        - pos: 0.5
+          hex: '#A57E90'
+        - pos: 0.7
+          hex: '#C5A1B1'
+        - pos: 0.9
+          hex: '#EADBE4'
+  Metallic Purple|Metallic Color|KMP-12:
+    hex: '#3D2F93'
+    code: KMP-12
+    method: item-image
+    chart: metallic-paws
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#180F52'
+        - pos: 0.3
+          hex: '#271C75'
+        - pos: 0.5
+          hex: '#3D2F93'
+        - pos: 0.7
+          hex: '#523FAF'
+        - pos: 0.9
+          hex: '#8D7ADB'
+  Metallic Red|Metallic Color|KMP-11:
+    hex: '#A04D54'
+    code: KMP-11
+    method: item-image
+    chart: metallic-paws
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#5E191A'
+        - pos: 0.3
+          hex: '#852E32'
+        - pos: 0.5
+          hex: '#A04D54'
+        - pos: 0.7
+          hex: '#BC656B'
+        - pos: 0.9
+          hex: '#DD9CA3'
+  Metallic Rose Pink|Metallic Color|KMP-10:
+    hex: '#8B3152'
+    code: KMP-10
+    method: item-image
+    chart: metallic-paws
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#430F1C'
+        - pos: 0.3
+          hex: '#661A32'
+        - pos: 0.5
+          hex: '#8B3152'
+        - pos: 0.7
+          hex: '#A54167'
+        - pos: 0.9
+          hex: '#D178A1'
   Midnight Blue|Mizu|KWC-50:
     hex: '#2E3841'
     code: KWC-50
@@ -264,6 +705,48 @@ kaizo:
     chart: colour-list
     source: https://robotkai.com/collections/kaizo-paint
     confidence: high
+  Red Copper|Real Metallic|KRM-15:
+    hex: '#6D3524'
+    code: KRM-15
+    method: item-image
+    chart: real-metallic-paws
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#2C140E'
+        - pos: 0.3
+          hex: '#492116'
+        - pos: 0.5
+          hex: '#6D3524'
+        - pos: 0.7
+          hex: '#84422D'
+        - pos: 0.9
+          hex: '#964E34'
+  Rose Gold|Real Metallic|KRM-12:
+    hex: '#B78D7C'
+    code: KRM-12
+    method: item-image
+    chart: real-metallic-paws
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#412E29'
+        - pos: 0.3
+          hex: '#76574C'
+        - pos: 0.5
+          hex: '#B78D7C'
+        - pos: 0.7
+          hex: '#CFAA9B'
+        - pos: 0.9
+          hex: '#E1BFB0'
   Sakura Pink|Mizu|KWC-25:
     hex: '#F1A5A9'
     code: KWC-25
@@ -292,6 +775,27 @@ kaizo:
     chart: colour-list
     source: https://robotkai.com/collections/kaizo-paint
     confidence: high
+  Silver|Metallic Color|KMP-01:
+    hex: '#949CA9'
+    code: KMP-01
+    method: item-image
+    chart: metallic-paws
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#2F2E34'
+        - pos: 0.3
+          hex: '#5B5F69'
+        - pos: 0.5
+          hex: '#949CA9'
+        - pos: 0.7
+          hex: '#AAB2BD'
+        - pos: 0.9
+          hex: '#D0D3D9'
   Space White|Mizu|KWC-46:
     hex: '#D4D4D4'
     code: KWC-46
@@ -299,6 +803,69 @@ kaizo:
     chart: colour-list
     source: https://robotkai.com/collections/kaizo-paint
     confidence: high
+  Star Bright Gold|Real Metallic|KRM-06:
+    hex: '#AB6809'
+    code: KRM-06
+    method: item-image
+    chart: real-metallic-paws
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#492601'
+        - pos: 0.3
+          hex: '#784402'
+        - pos: 0.5
+          hex: '#AB6809'
+        - pos: 0.7
+          hex: '#C77F0C'
+        - pos: 0.9
+          hex: '#E7A80E'
+  Star Bright Silver|Real Metallic|KRM-01:
+    hex: '#A9A9A8'
+    code: KRM-01
+    method: item-image
+    chart: real-metallic-paws
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#3C3C3C'
+        - pos: 0.3
+          hex: '#696867'
+        - pos: 0.5
+          hex: '#A9A9A8'
+        - pos: 0.7
+          hex: '#C9C8C7'
+        - pos: 0.9
+          hex: '#E8E7E6'
+  Starlight Gold|Metallic Color|KMP-03:
+    hex: '#947D13'
+    code: KMP-03
+    method: item-image
+    chart: metallic-paws
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#4F3801'
+        - pos: 0.3
+          hex: '#735801'
+        - pos: 0.5
+          hex: '#947D13'
+        - pos: 0.7
+          hex: '#B29B1C'
+        - pos: 0.9
+          hex: '#DACB42'
   Stone Green|Mizu|KWC-10:
     hex: '#51A0A7'
     code: KWC-10
@@ -334,6 +901,48 @@ kaizo:
     chart: colour-list
     source: https://robotkai.com/collections/kaizo-paint
     confidence: high
+  Titanium Gold|Real Metallic|KRM-11:
+    hex: '#C3A13D'
+    code: KRM-11
+    method: item-image
+    chart: real-metallic-paws
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#47340F'
+        - pos: 0.3
+          hex: '#876A23'
+        - pos: 0.5
+          hex: '#C3A13D'
+        - pos: 0.7
+          hex: '#D7B947'
+        - pos: 0.9
+          hex: '#E9CF5C'
+  Titanium|Real Metallic|KRM-04:
+    hex: '#777672'
+    code: KRM-04
+    method: item-image
+    chart: real-metallic-paws
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#272727'
+        - pos: 0.3
+          hex: '#494948'
+        - pos: 0.5
+          hex: '#777672'
+        - pos: 0.7
+          hex: '#8F8D89'
+        - pos: 0.9
+          hex: '#A8A5A0'
   Trick Green|Mizu|KWC-05:
     hex: '#1E7F85'
     code: KWC-05
@@ -341,6 +950,27 @@ kaizo:
     chart: colour-list
     source: https://robotkai.com/collections/kaizo-paint
     confidence: high
+  Tungsten Steel|Real Metallic|KRM-03:
+    hex: '#514E4A'
+    code: KRM-03
+    method: item-image
+    chart: real-metallic-paws
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#22211F'
+        - pos: 0.3
+          hex: '#373532'
+        - pos: 0.5
+          hex: '#514E4A'
+        - pos: 0.7
+          hex: '#615E58'
+        - pos: 0.9
+          hex: '#77726C'
   Volcanic Ash|Mizu|KWC-39:
     hex: '#B9B9B9'
     code: KWC-39

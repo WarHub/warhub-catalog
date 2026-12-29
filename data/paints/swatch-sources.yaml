@@ -5463,6 +5463,22 @@ kaizo:
   # The flat chip on the picture of each paint of Mizu, measured in the middle: data/paints/lists/kaizo.yaml.
   charts:
     - {id: colour-list, type: stated, source: kaizo-shop}
+    # The metals are painted on the same small figure, a paw, beside the bottle: its smooth front, from the shadow in the middle to the
+    # light at the sides and the foot. The first range stands in a slightly blue light.
+    - id: metallic-paws
+      type: item-image
+      set: Metallic Color
+      maxSpread: 150
+      rejectBackdrop: false
+      showsSheen: true
+      region: { x0: 0.577, y0: 0.68, x1: 0.689, y1: 0.728 }
+    - id: real-metallic-paws
+      type: item-image
+      set: Real Metallic
+      maxSpread: 150
+      rejectBackdrop: false
+      showsSheen: true
+      region: { x0: 0.54, y0: 0.715, x1: 0.645, y1: 0.762 }
 mindwork-games:
   charts:
     - { id: colour-list, type: stated, source: mindwork-games-shop }
