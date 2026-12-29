@@ -3299,8 +3299,30 @@ dspiae:
         XPS-01: {x: 158, y: 1801}, XPS-02: {x: 158, y: 3301}, XPS-03: {x: 158, y: 4801}, XPS-04: {x: 158, y: 6301},
         XPS-05: {x: 158, y: 7801}
       }
-    # Not here: the Chameleon and Pearl lacquers, whose figures show several hues at once (images/8262131.jpg, 7822518.png), and the
-    # chrome lacquer EP-01, whose picture mirrors a room.
+    # The lacquers that shift, over black. A chameleon's figure has one hue on top and another below, and is read down the left of
+    # its middle; a pearl's pebble from its upper edge to its lower one. The pebbles over white beside them show almost nothing.
+    # Not here: the chrome lacquer EP-01, whose picture mirrors a room.
+    - id: lacquer-chameleon
+      type: grid-image
+      url: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/8262131.jpg
+      set: Lacquer Chameleon
+      grid: { cellWidth: 106, cellHeight: 80 }
+      places:
+        { CP-1: { x: 175, y: 1858 }, CP-2: { x: 565, y: 1858 }, CP-3: { x: 174, y: 2176 }, CP-4: { x: 563, y: 2176 },
+          CP-5: { x: 174, y: 2482 }, CP-6: { x: 566, y: 2482 }, CP-7: { x: 173, y: 2797 }, CP-8: { x: 565, y: 2797 },
+          CP-9: { x: 174, y: 3109 }, CP-10: { x: 567, y: 3109 }, CP-11: { x: 174, y: 3429 }, CP-12: { x: 564, y: 3429 },
+          CP-13: { x: 173, y: 3735 }, CP-14: { x: 564, y: 3735 }, CP-15: { x: 174, y: 4049 }, CP-16: { x: 564, y: 4049 } }
+      gradientStops: 5
+      sample: { x0: 0.22, y0: 0.14, x1: 0.38, y1: 0.76 }
+    - id: lacquer-pearl-shift
+      type: grid-image
+      url: https://nwzimg.wezhan.net/contents/sitefiles3607/18037634/images/7822518.png
+      set: Lacquer Pearl
+      grid: { cellWidth: 107, cellHeight: 80 }
+      places:
+        { PP-01: { x: 73, y: 3397 }, PP-02: { x: 418, y: 3400 }, PP-03: { x: 242, y: 3585 }, PP-04: { x: 71, y: 3772 }, PP-05: { x: 416, y: 3773 } }
+      gradientStops: 5
+      sample: { x0: 0.35, y0: 0.05, x1: 0.7, y1: 0.93 }
 hataka:
   # The archive, which has a few of the pictures, refuses a reader that asks for more than about fifteen a minute.
   rps: 0.2
