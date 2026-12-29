@@ -1,0 +1,29 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+# Everything of this brand comes from data/paints/lists/winsor-newton.yaml.
+name: Winsor & Newton
+maker: winsor-newton
+boxesOf: [winsor-newton]
+madeFor: art
+ranges:
+  Galeria Acrylic: {type: Standard, volumeMl: 60, container: tube}
+  Professional Acrylic: {type: Standard, volumeMl: 60, container: tube}
+  Drawing Ink: {type: Ink, volumeMl: 14, container: bottle}
+  Calligraphy Ink: {type: Ink, volumeMl: 30, container: bottle}
+  # Alcohol-based markers with a dye.
+  Promarker: {type: Marker, container: marker}
+  Promarker Brush: {type: Marker, container: marker}
+  Promarker Neon: {type: Marker, container: marker}
+  Promarker Metallic: {type: Marker, container: marker, finish: Metallic}
+  Galeria Acrylic Mediums: {type: Technical, role: medium}
+  Professional Acrylic Mediums: {type: Technical, role: medium}
+  Varnish Sprays: {type: Varnish, role: varnish, volumeMl: 400, container: spray}
+names:
+- {range: Galeria Acrylic Mediums, name: Primer, role: primer, type: Primer}
+- {range: Professional Acrylic Mediums, name: Primer, role: primer, type: Primer}
+- {range: Promarker, name: '^Blender$', role: medium, type: Technical}
+- {range: Promarker Brush, name: '^Blender$', role: medium, type: Technical}
+# The name of a colour.
+- {range: Promarker, name: '^Putty$', role: colour}
+- {range: Promarker Brush, name: '^Putty$', role: colour}
+harvest:
+  isOnlySource: true

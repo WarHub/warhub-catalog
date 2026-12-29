@@ -1,0 +1,180 @@
+# Titan Arts, the Spanish artists' colours of Industrias Titan, which Royal Talens sells today. The maker's shop has colour,
+# size, article and barcode. An article is range, the colour's number and a number for the size: 195 0056 10 is Ultramarine
+# Deep, 60 ml. Fifteen of the extra fine colours have a tube of 20 ml, and stand here with it.
+# The colours of the extra fine range are the daubs of the maker's chart, without its three metals, which it paints as a
+# gradient. The study colours have no chart.
+# Corrected: "Napthol Red", "Titan Yellow Orage", "Payne'S Grey", "Pistacchio Green"; "Mat" is Matt here.
+# Left out: oils, watercolour, gouache, tempera; varnishes for pictures in general; the acrylic markers, which come as a set only.
+#
+# Read by `warhub paints`.
+titan-arts:
+  source: royal-talens-shop
+  lists:
+    - title: Products of the maker's shop, with the article and barcode of each in its .js
+      url: https://www.royaltalens.com/pages/titan-arts
+      read: '2026-12-28'
+    - title: Colour chart of the extra fine acrylics, 58 colours
+      url: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
+      read: '2026-12-28'
+    - title: Barcodes of colours that the shop states without one, shop Artemiranda, which agrees with the maker on all others
+      url: https://www.artemiranda.com/gb/titan-arts-extra-fine-acrylic/854
+      read: '2026-12-28'
+  ranges:
+    - set: Extra Fine Acrylic
+      url: https://www.royaltalens.com/products/titan-arts-acrylic-20-ml-titan-white
+      volumeMl: 60
+      container: tube
+      paints:
+        '195000406': {name: Titan White, number: '4', barcode: '8712079508029', volumeMl: 20}
+        '195000610': {name: Zinc White, number: '6', barcode: '8712079477813'}
+        '195000810': {name: Naples Yellow, number: '8', barcode: '8712079477820'}
+        '195000910': {name: Royal Yellow, number: '9', barcode: '8712079477837'}
+        '195001010': {name: Naples Yellow Reddish, number: '10', barcode: '8712079477387'}
+        '195001110': {name: Cadmium Yellow Lemon, number: '11', barcode: '8712079477394'}
+        '195001210': {name: Cadmium Yellow Light, number: '12', barcode: '8712079477400'}
+        '195001406': {name: Cadmium Yellow Medium, number: '14', barcode: '8712079508142', volumeMl: 20}
+        '195001510': {name: Cadmium Yellow Deep, number: '15', barcode: '8712079477424'}
+        '195001810': {name: Cadmium Yellow Orange, number: '18', barcode: '8712079477431'}
+        '195002010': {name: Cadmium Red Light, number: '20', barcode: '8712079477448'}
+        '195002210': {name: Cadmium Red Medium, number: '22', barcode: '8712079477455'}
+        '195002410': {name: Cadmium Red Deep, number: '24', barcode: '8712079477462'}
+        '195002510': {name: Indian Yellow, number: '25', barcode: '8712079477479'}
+        '195002606': {name: Titan Yellow Lemon, number: '26', barcode: '8712079508036', volumeMl: 20}
+        '195002806': {name: Titan Yellow Medium, number: '28', barcode: '8712079508135', volumeMl: 20}
+        '195003010': {name: Titan Yellow Orange, number: '30', barcode: '8712079477509'}
+        '195003206': {name: Titan Red Scarlet, number: '32', barcode: '8712079508159', volumeMl: 20}
+        '195003310': {name: Naphthol Red, number: '33', barcode: '8712079477783'}
+        '195003510': {name: Vermilion, number: '35', barcode: '8712079477844'}
+        '195003606': {name: Titan Red Deep, number: '36', barcode: '8712079508081', volumeMl: 20}
+        '195003710': {name: Carmine Red Permanent, number: '37', barcode: '8712079477790'}
+        '195003910': {name: Madder Carmine Solid Deep, number: '39', barcode: '8712079477530'}
+        '195004306': {name: Magenta, number: '43', barcode: '8712079508043', volumeMl: 20}
+        '195004410': {name: Titan Rose, number: '44', barcode: '8712079477554'}
+        '195004510': {name: Royal Blue, number: '45', barcode: '8712079477851'}
+        '195004610': {name: Titan Blue, number: '46', barcode: '8712079477561'}
+        '195004710': {name: Prussian Blue, number: '47', barcode: '8712079477578'}
+        '195004810': {name: Turquoise Blue, number: '48', barcode: '8712079477868'}
+        '195004910': {name: Sky-Blue, number: '49', barcode: '8712079477585'}
+        '195005210': {name: Cobalt Blue Deep, number: '52', barcode: '8712079477592'}
+        '195005410': {name: Ultramarine Light, number: '54', barcode: '8712079477608'}
+        '195005506': {name: Cyan Blue, number: '55', barcode: '8712079508050', volumeMl: 20}
+        '195005606': {name: Ultramarine Deep, number: '56', barcode: '8712079508098', volumeMl: 20}
+        '195006210': {name: Titan Violet, number: '62', barcode: '8712079477639'}
+        '195006606': {name: Titan Green Light, number: '66', barcode: '8712079508067', volumeMl: 20}
+        '195006706': {name: Cinnabar Green, number: '67', barcode: '8712079508166', volumeMl: 20}
+        '195006910': {name: Sap Green, number: '69', barcode: '8712079477660'}
+        '195007010': {name: Viridian, number: '70', barcode: '8712079477677'}
+        '195007106': {name: Titan Green Deep, number: '71', barcode: '8712079508104', volumeMl: 20}
+        '195007410': {name: Raw Umber, number: '74', barcode: '8712079477684'}
+        '195007510': {name: Oxide Brown, number: '75', barcode: '8712079477905'}
+        '195007810': {name: Burnt Umber, number: '78', barcode: '8712079477691'}
+        '195008110': {name: 'Payne''s Grey', number: '81', barcode: '8712079477707'}
+        '195008206': {name: Ivory Black, number: '82', barcode: '8712079508074', volumeMl: 20}
+        '195008310': {name: Oxide Black, number: '83', barcode: '8712079477912'}
+        '195008410': {name: Lamp Black, number: '84', barcode: '8712079477721'}
+        '195008710': {name: Mars Yellow, number: '87', barcode: '8712079477899'}
+        '195008806': {name: Yellow Ochre, number: '88', barcode: '8712079508111', volumeMl: 20}
+        '195008910': {name: Burnt Cinnabar Green, number: '89', barcode: '8712079477882'}
+        '195009010': {name: Raw Sienna, number: '90', barcode: '8712079477745'}
+        '195009410': {name: Gold Ochre Transparent, number: '94', barcode: '8712079477752', metallic: false}
+        '195009606': {name: Burnt Sienna, number: '96', barcode: '8712079508128', volumeMl: 20}
+        '195010210': {name: English Red Deep, number: '102', barcode: '8712079477776'}
+        '195017310': {name: Olive Green, number: '173', barcode: '8712079477875'}
+        '195030010': {name: Gold, number: '300', barcode: '8712079477929', finish: Metallic}
+        '195030110': {name: Silver, number: '301', barcode: '8712079477936', finish: Metallic}
+        '195030310': {name: Pearl White Medium, number: '303', barcode: '8712079477943', finish: Metallic}
+    - set: Study Acrylic
+      url: https://www.royaltalens.com/pages/titan-arts
+      volumeMl: 120
+      container: tube
+      paints:
+        '19M000115': {name: Titanium White, number: '1', barcode: '8712079540142'}
+        '19M000615': {name: Zinc White, number: '6', barcode: '8712079540197'}
+        '19M000815': {name: Naples Yellow, number: '8', barcode: '8712079540203'}
+        '19M000915': {name: Royal Yellow, number: '9', barcode: '8712079540210'}
+        '19M001015': {name: Naples Yellow Reddish, number: '10', barcode: '8712079540227'}
+        '19M002615': {name: Titan Yellow Lemon, number: '26', barcode: '8712079540180'}
+        '19M002815': {name: Titan Yellow Medium, number: '28', barcode: '8712079540234'}
+        '19M003015': {name: Titan Yellow Orange, number: '30', barcode: '8712079540241'}
+        '19M003615': {name: Titan Red Deep, number: '36', barcode: '8712079540258'}
+        '19M003715': {name: Permanent Carmine, number: '37', barcode: '8712079540265'}
+        '19M004115': {name: Cadmium Red Hue, number: '41', barcode: '8712079540272'}
+        '19M004315': {name: Magenta, number: '43', barcode: '8712079540166'}
+        '19M004615': {name: Titan Blue, number: '46', barcode: '8712079540319'}
+        '19M004715': {name: Prussian Blue, number: '47', barcode: '8712079540289'}
+        '19M004815': {name: Turquoise Blue, number: '48', barcode: '8712079540296'}
+        '19M005515': {name: Primary Cyan, number: '55', barcode: '8712079540173'}
+        '19M005615': {name: Ultramarine Deep, number: '56', barcode: '8712079540302'}
+        '19M006215': {name: Titan Violet, number: '62', barcode: '8712079540326'}
+        '19M006615': {name: Titan Green Light, number: '66', barcode: '8712079540333'}
+        '19M006915': {name: Sap Green, number: '69', barcode: '8712079540340'}
+        '19M007115': {name: Titan Green Deep, number: '71', barcode: '8712079540357'}
+        '19M007315': {name: Olive Green, number: '73', barcode: '8712079540432'}
+        '19M007415': {name: Raw Umber, number: '74', barcode: '8712079540364'}
+        '19M007815': {name: Burnt Umber, number: '78', barcode: '8712079540371'}
+        '19M008115': {name: 'Payne''s Grey', number: '81', barcode: '8712079540388'}
+        '19M008215': {name: Ivory Black, number: '82', barcode: '8712079540159'}
+        '19M008815': {name: Yellow Ochre, number: '88', barcode: '8712079540395'}
+        '19M009015': {name: Raw Sienna, number: '90', barcode: '8712079540401'}
+        '19M009615': {name: Burnt Sienna, number: '96', barcode: '8712079540418'}
+        '19M013315': {name: Pyrrole Red, number: '133', barcode: '8712079540425'}
+    - set: Aqua Arts
+      url: https://www.royaltalens.com/products/titan-artsaqua-arts-bottle-100-ml-white
+      volumeMl: 100
+      container: bottle
+      paints:
+        '192080010': {name: White, number: '800', barcode: '8712079515270'}
+        '192080110': {name: Primary Yellow, number: '801', barcode: '8712079515287'}
+        '192080210': {name: Banana Yellow, number: '802', barcode: '8712079515294'}
+        '192080310': {name: Orange, number: '803', barcode: '8712079515300'}
+        '192080410': {name: Ochre, number: '804', barcode: '8712079515317'}
+        '192080510': {name: Vermilion, number: '805', barcode: '8712079515324'}
+        '192080610': {name: English Red, number: '806', barcode: '8712079515331'}
+        '192080710': {name: Olive Green, number: '807', barcode: '8712079515348'}
+        '192080910': {name: Marine Blue, number: '809', barcode: '8712079515355'}
+        '192081110': {name: Black, number: '811', barcode: '8712079515362'}
+        '192081510': {name: Chocolate, number: '815', barcode: '8712079515379'}
+        '192082010': {name: Violet, number: '820', barcode: '8712079515386'}
+        '192082210': {name: Ivory, number: '822', barcode: '8712079515393'}
+        '192082510': {name: Magenta, number: '825', barcode: '8712079515409'}
+        '192083110': {name: Pale Pink, number: '831', barcode: '8712079515416'}
+        '192083410': {name: Fuchsia, number: '834', barcode: '8712079515423'}
+        '192083610': {name: Nude, number: '836', barcode: '8712079515430'}
+        '192083910': {name: Cyan Blue, number: '839', barcode: '8712079515447'}
+        '192084310': {name: Silver Grey, number: '843', barcode: '8712079515454'}
+        '192084710': {name: Ultramarine Blue, number: '847', barcode: '8712079515461'}
+        '192084810': {name: Turquoise Blue, number: '848', barcode: '8712079515478'}
+        '192084910': {name: Alba Blue, number: '849', barcode: '8712079515485'}
+        '192085310': {name: Pine Green, number: '853', barcode: '8712079515492'}
+        '192085610': {name: Brown, number: '856', barcode: '8712079515508'}
+        '192085710': {name: Grass Green, number: '857', barcode: '8712079515515'}
+        '192085910': {name: Yellow Gold, number: '859', barcode: '8712079515546', finish: Metallic}
+        '192086010': {name: Red Gold, number: '860', barcode: '8712079515560', finish: Metallic}
+        '192086110': {name: Silver, number: '861', barcode: '8712079515553', finish: Metallic}
+        '192086210': {name: Bronze, number: '862', barcode: '8712079515577', finish: Metallic}
+        '192086310': {name: Copper, number: '863', barcode: '8712079515584', finish: Metallic}
+        '192086410': {name: Pistachio Green, number: '864', barcode: '8712079515522'}
+        '192086510': {name: Tobacco Brown, number: '865', barcode: '8712079515539'}
+        '192087010': {name: Cotton White, number: '870', barcode: '8712079515591'}
+        '192087110': {name: Sweet Vanilla, number: '871', barcode: '8712079515607'}
+        '192087210': {name: Sand Beige, number: '872', barcode: '8712079515614'}
+        '192087310': {name: Pastel Pink, number: '873', barcode: '8712079515621'}
+        '192087410': {name: Dusty Pink, number: '874', barcode: '8712079515638'}
+        '192087510': {name: Dusty Blue, number: '875', barcode: '8712079515645'}
+        '192087610': {name: Dusty Green, number: '876', barcode: '8712079515652'}
+        '192087710': {name: Deep Taupe, number: '877', barcode: '8712079515669'}
+    - set: Auxiliaries
+      url: https://www.royaltalens.com/pages/titan-arts
+      paints:
+        '191003512': {name: Gesso Universal Primer, barcode: '8712079491086', volumeMl: 500, container: pot}
+        '191002501': {name: Study Universal Primer, barcode: '8712079491215', volumeMl: 1000, container: pot}
+        '191006010': {name: Gloss Acrylic Medium, barcode: '8712079490775', volumeMl: 100, container: bottle}
+        '191006610': {name: Matt Acrylic Medium, barcode: '8712079490843', volumeMl: 100, container: bottle}
+        '191005010': {name: Drying Retarder, barcode: '8712079490768', volumeMl: 100, container: bottle}
+        '091006223': {name: Gloss Acrylic Gel, barcode: '8414800177466', volumeMl: 230, container: tube}
+        '191006123': {name: Matt Acrylic Gel, barcode: '8712079490850', volumeMl: 230, container: tube}
+        '191006323': {name: Gloss Acrylic Heavy Gel, barcode: '8712079490874', volumeMl: 230, container: tube}
+        '191006423': {name: Matt Acrylic Heavy Gel, barcode: '8712079490881', volumeMl: 230, container: tube}
+        '191001610': {name: Study Gloss Acrylic Varnish, barcode: '8712079546717', volumeMl: 100, container: bottle}
+        '191001710': {name: Study Satin Acrylic Varnish, barcode: '8712079546694', volumeMl: 100, container: bottle}
+        '191001810': {name: Study Matt Acrylic Varnish, barcode: '8712079546700', volumeMl: 100, container: bottle}

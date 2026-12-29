@@ -1,0 +1,36 @@
+# What Royal Talens sells under its own name for acrylics and for printing: block printing ink and an acrylic varnish.
+# Left out: the colours that its page draws beside the inks, which are not theirs; the primers, which the shop shows without a
+# name; varnishes and mediums for oil, gouache, poster paint.
+#
+# Read by `warhub paints`.
+talens:
+  source: royal-talens-shop
+  lists:
+    - title: Page of the ink in the maker's shop
+      url: https://www.royaltalens.com/products/talens-blockprint-tube-20-ml
+      read: '2026-12-28'
+    - title: Page of the varnish in the maker's shop
+      url: https://www.royaltalens.com/products/talens-protection-acrylic-varnish
+      read: '2026-12-28'
+  ranges:
+    - set: Blockprint
+      url: https://www.royaltalens.com/products/talens-blockprint-tube-20-ml
+      volumeMl: 20
+      container: tube
+      paints:
+        '15041000': {name: White, number: '100', barcode: '8712079013691'}
+        '15042000': {name: Yellow, number: '200', barcode: '8712079013707'}
+        '15043110': {name: Vermilion, number: '311', barcode: '8712079013714'}
+        '15043180': {name: Carmine, number: '318', barcode: '8712079013721'}
+        '15044000': {name: Brown, number: '400', barcode: '8712079013738'}
+        '15045010': {name: Light Blue, number: '501', barcode: '8712079013745'}
+        '15045020': {name: Deep Blue, number: '502', barcode: '8712079013752'}
+        '15046020': {name: Deep Green, number: '602', barcode: '8712079013769'}
+        '15047000': {name: Black, number: '700', barcode: '8712079013776'}
+    - set: Auxiliaries
+      url: https://www.royaltalens.com/products/talens-protection-acrylic-varnish
+      paints:
+        '24285114': {name: Acrylic Varnish Gloss, barcode: '8712079410438', volumeMl: 75, container: bottle}
+        '24285115': {name: Acrylic Varnish Matt, barcode: '8712079410445', volumeMl: 75, container: bottle}
+        '95165114': {name: Acrylic Varnish Gloss Spray, barcode: '8712079410773', volumeMl: 400, container: spray}
+        '95165115': {name: Acrylic Varnish Matt Spray, barcode: '8712079410780', volumeMl: 400, container: spray}

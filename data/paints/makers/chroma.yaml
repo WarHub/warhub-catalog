@@ -1,0 +1,20 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+#
+# What the maker sells under its own name. Atelier, Jo Sonja and Chromacryl are brands of their own.
+name: Chroma
+maker: chroma
+boxesOf: [chroma]
+madeFor: craft
+ranges:
+  Craft Colors: {type: Standard, volumeMl: 60, container: bottle, hasMetallics: true}
+  # For walls, inside and outside.
+  Mural Paint: {type: Standard, volumeMl: 474, container: jar, hasMetallics: true}
+  Mural Paint Special FX: {type: Technical, role: medium, volumeMl: 474, container: jar}
+  # Bottles with a dabber of mohair.
+  Mural Paint Markers: {type: Marker, volumeMl: 120, container: marker, hasMetallics: true}
+  Molten Metals: {type: Metallic, volumeMl: 250, container: bottle, finish: Metallic}
+  Drawing Ink: {type: Ink, volumeMl: 60, container: dropper}
+  Mediums: {type: Technical, role: medium}
+names:
+- {range: Mediums, name: '^Gesso$', role: primer, type: Primer}
+harvest: {isOnlySource: true}

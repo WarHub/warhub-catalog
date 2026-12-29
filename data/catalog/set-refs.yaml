@@ -55,6 +55,11 @@ ranges:
     - nameMatches: '\bAirbrush\b'
       order: [Airbrush Paints, Airbrush Fluor]
     - order: [Acrylic Colors, Metallic Colors, Fluorescent, Liquid Pigments]
+  royal-talens:
+    # A colour has one name in the tubes, markers, cans and inks of all its brands, and only the boxes of ink print
+    # names (read 2026-12-29).
+    - nameMatches: '\bAcrylic ink\b'
+      order: [Acrylic Ink]
   hornby-hobbies:
     # A colour has one name in a pot, a dropper and a tin of enamel, and the boxes that print a name hold pots.
     - order: ['Humbrol Acrylics (Pot) - Matt', 'Humbrol Acrylics (Pot) - Gloss', 'Humbrol Acrylics (Pot) - Metallics']

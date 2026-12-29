@@ -1,0 +1,21 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+#
+# The matte acrylics of Chroma for decorative and folk painting, named after the painter Jo Sonja Jansen.
+name: Jo Sonja
+maker: chroma
+boxesOf: [chroma]
+madeFor: craft
+ranges:
+  Matte Flow: {type: Standard, volumeMl: 75, container: tube, hasMetallics: true}
+  Color Trends: {type: Standard, volumeMl: 120, container: tube}
+  # What Color Trends were called before.
+  Background Colours: {type: Standard}
+  Iridescent: {type: Metallic, volumeMl: 60, container: bottle, finish: Metallic}
+  Premium Metallic: {type: Metallic, volumeMl: 60, container: bottle, finish: Metallic}
+  Premium Pearlescent: {type: Metallic, volumeMl: 60, container: bottle, finish: Metallic}
+  Mediums: {type: Technical, role: medium}
+names:
+- {range: Mediums, name: '\b(Primer|Sealer)\b', role: primer, type: Primer}
+- {range: Mediums, name: '\bVarnish\b', role: varnish, type: Varnish}
+- {range: Mediums, name: '\b(Paste|Crackle|Dust|Kleister)\b', role: texture}
+harvest: {isOnlySource: true}

@@ -1,0 +1,17 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+#
+# The artists' colours of Industrias Titan of Spain, which Royal Talens sells. Its house and craft paints are not here.
+name: Titan Arts
+maker: royal-talens
+boxesOf: [royal-talens]
+madeFor: art
+ranges:
+  Extra Fine Acrylic: {type: Standard, volumeMl: 60, container: tube, hasMetallics: true}
+  Study Acrylic: {type: Standard, volumeMl: 120, container: tube}
+  # A paint for wood, stone and furniture.
+  Aqua Arts: {type: Standard, volumeMl: 100, container: bottle, hasMetallics: true, madeFor: craft}
+  Auxiliaries: {type: Technical, role: medium}
+names:
+- {range: Auxiliaries, name: '\bPrimer\b', role: primer, type: Primer}
+- {range: Auxiliaries, name: '\bVarnish\b', role: varnish, type: Varnish}
+harvest: {isOnlySource: true}

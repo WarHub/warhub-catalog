@@ -1,0 +1,408 @@
+# Talens Art Creation, the hobby and school brand of Royal Talens, as the maker's shop has it: colour, size, article and barcode.
+# An article is range and size, the colour's number and a last digit: 4234 3504 0; the acrylic tubes have 3511 224 M.
+#
+# Colours. The page of each range draws a colour beside each name, but one and the same for every range that has the name, and
+# often far from the maker's own chart: Royal Blue, Stunning Violet and Brilliant Green are other colours there. So only charts
+# count, which exist for two ranges: Indoor & Outdoor (all but its three metals), and the acrylic tubes, for which an older
+# leaflet has 36 flat chips and a newer one painted strokes. The colours of the tubes that have the number of an Amsterdam
+# colour, and no flat chip, have the page's colour. The charts of the other ranges are on a site of the maker that wants no
+# reader (mediabank).
+# "Dusty Voilet" of the shop is Dusty Violet in the leaflet.
+# Left out: a lacquer of 100 and 250 ml without a name (480590000), the gutta liner, which has no code or barcode, sets, oils,
+# gouache, watercolour.
+#
+# Read by `warhub paints`.
+talens-art-creation:
+  source: royal-talens-shop
+  lists:
+    - title: Pages of the ranges in the maker's shop, with the articles and barcodes of each in its .js
+      url: https://www.royaltalens.com/pages/talens-art-creation
+      read: '2026-12-28'
+    - title: Leaflet Indoor & Outdoor, 40 colours, the maker's print 88423004, kept by a shop
+      url: https://cdn.abicart.com/shop/ws68/73268/art29/167941729-8b8c2d-88423004_tac_leaflet_indooroutdoor-eng_zndrsnij.pdf
+      read: '2026-12-28'
+    - title: Colour chart Talens Art Creation acrylic, 38 colours, kept by a shop
+      url: https://www.tegne.no/content/uploads/synced_documents/Fargekart-Art-Creation-akrylmaling-01098xxx.pdf
+      read: '2026-12-28'
+    - title: Leaflet Acrylverf, 74 colours, the maker's print 8870101M, kept by a shop
+      url: https://www.schleiper.com/newsletter_generator/394/8870101M%20TAC%20Leaflet%20Acrylic%20NL.pdf
+      read: '2026-12-28'
+  ranges:
+    - set: Acrylic Colour
+      url: https://www.royaltalens.com/products/talens-art-creation-acrylic-colour-tube-75-ml
+      volumeMl: 75
+      container: tube
+      paints:
+        '3511105M': {name: Titanium White, number: '105', barcode: '8712079264451'}
+        '3511223M': {name: Naples Yellow Deep, number: '223', barcode: '8712079264468'}
+        '3511224M': {name: Naples Yellow Red, number: '224', barcode: '8712079509323', hex: '#FBAF85'}
+        '3511226M': {name: Pastel Yellow, number: '226', barcode: '8712079509330'}
+        '3511227M': {name: Yellow Ochre, number: '227', barcode: '8712079264475'}
+        '3511234M': {name: Raw Sienna, number: '234', barcode: '8712079298975'}
+        '3511243M': {name: Greenish Yellow, number: '243', barcode: '8712079298982', hex: '#ABC432'}
+        '3511256M': {name: Reflex Yellow, number: '256', barcode: '8712079367121', hex: '#FFFF01'}
+        '3511257M': {name: Reflex Orange, number: '257', barcode: '8712079367138', hex: '#FF6700'}
+        '3511267M': {name: Azo Yellow Lemon, number: '267', barcode: '8712079264482'}
+        '3511269M': {name: Azo Yellow Medium, number: '269', barcode: '8712079509347', hex: '#EEC109'}
+        '3511270M': {name: Azo Yellow Deep, number: '270', barcode: '8712079264499'}
+        '3511275M': {name: Primary Yellow, number: '275', barcode: '8712079264505'}
+        '3511276M': {name: Azo Orange, number: '276', barcode: '8712079264512'}
+        '3511290M': {name: Titanium Buff Deep, number: '290', barcode: '8712079298999'}
+        '3511292M': {name: Naples Yellow Red Light, number: '292', barcode: '8712079299002'}
+        '3511318M': {name: Carmine, number: '318', barcode: '8712079264529'}
+        '3511357M': {name: Rose, number: '357', barcode: '8712079509354'}
+        '3511361M': {name: Light Rose, number: '361', barcode: '8712079509361', hex: '#E3C4DD'}
+        '3511366M': {name: Quinacridone Rose, number: '366', barcode: '8712079509378', hex: '#A31A4C'}
+        '3511369M': {name: Primary Magenta, number: '369', barcode: '8712079264536'}
+        '3511382M': {name: Blossom, number: '382', barcode: '8712079509385'}
+        '3511384M': {name: Reflex Rose, number: '384', barcode: '8712079367169', hex: '#FE019A'}
+        '3511390M': {name: Pastel Rose, number: '390', barcode: '8712079509392'}
+        '3511396M': {name: Naphthol Red Medium, number: '396', barcode: '8712079264543'}
+        '3511398M': {name: Naphthol Red Light, number: '398', barcode: '8712079264550'}
+        '3511403M': {name: Vandyke Brown, number: '403', barcode: '8712079299019'}
+        '3511409M': {name: Burnt Umber, number: '409', barcode: '8712079264567'}
+        '3511410M': {name: Greenish Umber, number: '410', barcode: '8712079509408'}
+        '3511411M': {name: Burnt Sienna, number: '411', barcode: '8712079264574'}
+        '3511436M': {name: Red Earth, number: '436', barcode: '8712079509415'}
+        '3511504M': {name: Ultramarine, number: '504', barcode: '8712079264581'}
+        '3511512M': {name: Cobalt Blue (Ultramarine), number: '512', barcode: '8712079299026'}
+        '3511517M': {name: 'King''s Blue', number: '517', barcode: '8712079509422', hex: '#4E88A6'}
+        '3511519M': {name: Ultramarine Violet Light, number: '519', barcode: '8712079509439', hex: '#5966AA'}
+        '3511551M': {name: Sky Blue Light, number: '551', barcode: '8712079509446', hex: '#BDDDEF'}
+        '3511562M': {name: Greyish Blue, number: '562', barcode: '8712079299033'}
+        '3511563M': {name: Antique Blue, number: '563', barcode: '8712079509453'}
+        '3511564M': {name: Brilliant Blue, number: '564', barcode: '8712079264611'}
+        '3511567M': {name: Permanent Red Violet, number: '567', barcode: '8712079264604'}
+        '3511568M': {name: Permanent Blue Violet, number: '568', barcode: '8712079264628'}
+        '3511570M': {name: Phthalo Blue, number: '570', barcode: '8712079264635'}
+        '3511572M': {name: Primary Cyan, number: '572', barcode: '8712079264642'}
+        '3511577M': {name: Permanent Red Violet Light, number: '577', barcode: '8712079299040'}
+        '3511579M': {name: Pastel Violet, number: '579', barcode: '8712079509460'}
+        '3511580M': {name: Pastel Blue, number: '580', barcode: '8712079509477'}
+        '3511584M': {name: Pastel Lilac, number: '584', barcode: '8712079509484'}
+        '3511615M': {name: Emerald Green, number: '615', barcode: '8712079299057'}
+        '3511616M': {name: Viridian, number: '616', barcode: '8712079299064'}
+        '3511617M': {name: Yellowish Green, number: '617', barcode: '8712079264659'}
+        '3511618M': {name: Permanent Green Light, number: '618', barcode: '8712079264666'}
+        '3511619M': {name: Permanent Green Deep, number: '619', barcode: '8712079264673'}
+        '3511620M': {name: Olive Green, number: '620', barcode: '8712079509491', hex: '#4C5F39'}
+        '3511623M': {name: Sap Green, number: '623', barcode: '8712079299071'}
+        '3511648M': {name: French Green, number: '648', barcode: '8712079509507'}
+        '3511652M': {name: Leaf Green, number: '652', barcode: '8712079509514'}
+        '3511661M': {name: Turquoise Green, number: '661', barcode: '8712079264932'}
+        '3511666M': {name: Pastel Green, number: '666', barcode: '8712079509521'}
+        '3511672M': {name: Reflex Green, number: '672', barcode: '8712079367152', hex: '#39FF14'}
+        '3511673M': {name: Phthalo Green Light, number: '673', barcode: '8712079509538'}
+        '3511678M': {name: Mint Green, number: '678', barcode: '8712079393601'}
+        '3511701M': {name: Ivory Black, number: '701', barcode: '8712079299088'}
+        '3511708M': {name: 'Payne''s Grey', number: '708', barcode: '8712079509545', hex: '#2D292A'}
+        '3511710M': {name: Neutral Grey, number: '710', barcode: '8712079299095'}
+        '3511718M': {name: Warm Grey, number: '718', barcode: '8712079509552', hex: '#B2AB9C'}
+        '3511730M': {name: Sea Grey, number: '730', barcode: '8712079509569'}
+        '3511800M': {name: Silver, number: '800', barcode: '8712079299101', hex: '#8A8D80', finish: Metallic}
+        '3511801M': {name: Gold, number: '801', barcode: '8712079299118', finish: Metallic}
+        '3511805M': {name: Copper, number: '805', barcode: '8712079509576', hex: '#C05F4B', finish: Metallic}
+        '3511811M': {name: Bronze, number: '811', barcode: '8712079509583', hex: '#B1785B', finish: Metallic}
+        '3511833M': {name: Metallic Rose, number: '833', barcode: '8712079509590', finish: Metallic}
+        '3511834M': {name: Metallic Blue, number: '834', barcode: '8712079509606', hex: '#34657F', finish: Metallic}
+        '3511835M': {name: Metallic Violet, number: '835', barcode: '8712079509613', hex: '#8E7FAE', finish: Metallic}
+        '3511836M': {name: Metallic Green, number: '836', barcode: '8712079509620', hex: '#279989', finish: Metallic}
+    - set: Indoor & Outdoor
+      url: https://www.royaltalens.com/products/talens-art-creation-indoor-outdoor-bottle-50-ml
+      volumeMl: 50
+      container: bottle
+      paints:
+        '423410010': {name: Pure White, number: '1001', barcode: '8712079428051'}
+        '423410020': {name: Cotton White, number: '1002', barcode: '8712079428303'}
+        '423410090': {name: Antique White, number: '1009', barcode: '8712079428068'}
+        '423420040': {name: Sunny Yellow, number: '2004', barcode: '8712079428075'}
+        '423420260': {name: Pastel Yellow, number: '2026', barcode: '8712079428310'}
+        '423420270': {name: Sweet Vanilla, number: '2027', barcode: '8712079428327'}
+        '423420530': {name: Sand Beige, number: '2053', barcode: '8712079428389'}
+        '423425020': {name: Warm Orange, number: '2502', barcode: '8712079428082'}
+        '423430230': {name: Powerful Red, number: '3023', barcode: '8712079428099'}
+        '423430250': {name: Intense Carmine, number: '3025', barcode: '8712079428105'}
+        '423435030': {name: Soft Magenta, number: '3503', barcode: '8712079428112'}
+        '423435040': {name: Pastel Pink, number: '3504', barcode: '8712079428419'}
+        '423435050': {name: Dusty Pink, number: '3505', barcode: '8712079428426'}
+        '423440240': {name: Deep Taupe, number: '4024', barcode: '8712079428372'}
+        '423440260': {name: Earthly Brown, number: '4026', barcode: '8712079428259'}
+        '423440270': {name: Terracotta Red, number: '4027', barcode: '8712079428235'}
+        '423440280': {name: Creamy Caramel, number: '4028', barcode: '8712079428198'}
+        '423440300': {name: Warm Taupe, number: '4030', barcode: '8712079428211'}
+        '423440320': {name: Rusty Red, number: '4032', barcode: '8712079428242'}
+        '423450130': {name: Royal Blue, number: '5013', barcode: '8712079428150'}
+        '423450240': {name: Turquoise Blue, number: '5024', barcode: '8712079428297'}
+        '423450270': {name: Dusty Blue, number: '5027', barcode: '8712079428341'}
+        '423450280': {name: Pastel Blue, number: '5028', barcode: '8712079428334'}
+        '423450320': {name: Petrol Blue, number: '5032', barcode: '8712079428167'}
+        '423455150': {name: Dusty Violet, number: '5515', barcode: '8712079428440'}
+        '423455170': {name: Stunning Violet, number: '5517', barcode: '8712079428174'}
+        '423455180': {name: Misty Mauve, number: '5518', barcode: '8712079428433'}
+        '423460030': {name: Brilliant Green, number: '6003', barcode: '8712079428129'}
+        '423460180': {name: Moss Green, number: '6018', barcode: '8712079428136'}
+        '423460190': {name: Olive Green, number: '6019', barcode: '8712079428204'}
+        '423460220': {name: Sap Green, number: '6022', barcode: '8712079428143'}
+        '423460240': {name: Sea Green, number: '6024', barcode: '8712079428402'}
+        '423460250': {name: Dusty Green, number: '6025', barcode: '8712079428396'}
+        '423460330': {name: Sage Green, number: '6033', barcode: '8712079428358'}
+        '423470010': {name: Elegant Black, number: '7001', barcode: '8712079428228'}
+        '423475060': {name: Neutral Grey, number: '7506', barcode: '8712079428181'}
+        '423475090': {name: Dusty Grey, number: '7509', barcode: '8712079428365'}
+        '423480150': {name: Shiny Silver, number: '8015', barcode: '8712079428273', finish: Metallic}
+        '423480160': {name: Warm Copper, number: '8016', barcode: '8712079428280', finish: Metallic}
+        '423480200': {name: Classy Gold, number: '8020', barcode: '8712079428266', finish: Metallic}
+    - set: Glass & Porcelain Opaque
+      url: https://www.royaltalens.com/products/talens-art-creation-glass-porcelain-opaque-bottle-30-ml
+      volumeMl: 30
+      container: bottle
+      paints:
+        '410310010': {name: Pure White, number: '1001', barcode: '8712079429256'}
+        '410320020': {name: Bright Yellow, number: '2002', barcode: '8712079429263'}
+        '410320100': {name: Golden Yellow, number: '2010', barcode: '8712079429270'}
+        '410325020': {name: Warm Orange, number: '2502', barcode: '8712079429287'}
+        '410330250': {name: Intense Carmine, number: '3025', barcode: '8712079429294'}
+        '410335020': {name: Bright Fuchsia, number: '3502', barcode: '8712079429300'}
+        '410350130': {name: Royal Blue, number: '5013', barcode: '8712079429324'}
+        '410350310': {name: Midnight Blue, number: '5031', barcode: '8712079429362'}
+        '410355160': {name: Magical Purple, number: '5516', barcode: '8712079429317'}
+        '410360230': {name: Emerald Green, number: '6023', barcode: '8712079429348'}
+        '410360320': {name: Leaf Green, number: '6032', barcode: '8712079429331'}
+        '410360350': {name: Ocean Green, number: '6035', barcode: '8712079429379'}
+        '410370010': {name: Elegant Black, number: '7001', barcode: '8712079429355'}
+        '410380100': {name: Lemon Gold, number: '8010', barcode: '8712079429430', finish: Metallic}
+        '410380150': {name: Shiny Silver, number: '8015', barcode: '8712079429447', finish: Metallic}
+        '410380200': {name: Classy Gold, number: '8020', barcode: '8712079429423', finish: Metallic}
+        '410382000': {name: Metallic Blue, number: '8200', barcode: '8712079429393', finish: Metallic}
+        '410382010': {name: Metallic Green, number: '8201', barcode: '8712079429409', finish: Metallic}
+        '410382030': {name: Metallic Violet, number: '8203', barcode: '8712079429416', finish: Metallic}
+        '410382040': {name: Metallic Red, number: '8204', barcode: '8712079429386', finish: Metallic}
+    - set: Glass & Porcelain Transparent
+      url: https://www.royaltalens.com/products/talens-art-creation-glass-porcelain-transparant-bottle-30-ml
+      volumeMl: 30
+      container: bottle
+      paints:
+        '411310010': {name: Pure White, number: '1001', barcode: '8712079430955'}
+        '411310040': {name: Frost, number: '1004', barcode: '8712079431143'}
+        '411320020': {name: Bright Yellow, number: '2002', barcode: '8712079430962'}
+        '411320100': {name: Golden Yellow, number: '2010', barcode: '8712079430979'}
+        '411325020': {name: Warm Orange, number: '2502', barcode: '8712079430986'}
+        '411330230': {name: Powerful Red, number: '3023', barcode: '8712079430993'}
+        '411330250': {name: Intense Carmine, number: '3025', barcode: '8712079431006'}
+        '411335030': {name: Soft Magenta, number: '3503', barcode: '8712079431013'}
+        '411340260': {name: Earthly Brown, number: '4026', barcode: '8712079431075'}
+        '411350130': {name: Royal Blue, number: '5013', barcode: '8712079431037'}
+        '411350290': {name: Indigo Blue, number: '5029', barcode: '8712079431082'}
+        '411350310': {name: Midnight Blue, number: '5031', barcode: '8712079431105'}
+        '411350320': {name: Petrol Blue, number: '5032', barcode: '8712079431044'}
+        '411355160': {name: Magical Purple, number: '5516', barcode: '8712079431020'}
+        '411360230': {name: Emerald Green, number: '6023', barcode: '8712079431068'}
+        '411360320': {name: Leaf Green, number: '6032', barcode: '8712079431051'}
+        '411360350': {name: Ocean Green, number: '6035', barcode: '8712079431112'}
+        '411370010': {name: Elegant Black, number: '7001', barcode: '8712079431099'}
+        '411380150': {name: Shiny Silver, number: '8015', barcode: '8712079431136', finish: Metallic}
+        '411380200': {name: Classy Gold, number: '8020', barcode: '8712079431129', finish: Metallic}
+    - set: Glass Relief Liner
+      url: https://www.royaltalens.com/products/talens-art-creation-glass-relief-liner-28-ml
+      volumeMl: 28
+      container: bottle
+      paints:
+        '426270010': {name: Elegant Black, number: '7001', barcode: '8712079431358'}
+        '426280150': {name: Shiny Silver, number: '8015', barcode: '8712079431372', finish: Metallic}
+        '426280200': {name: Classy Gold, number: '8020', barcode: '8712079431365', finish: Metallic}
+    - set: Effect Liner
+      url: https://www.royaltalens.com/products/talens-art-creation-effect-liner-28-ml
+      volumeMl: 28
+      container: bottle
+      paints:
+        '427210010': {name: Pure White, number: '1001', barcode: '8712079431419'}
+        '427220020': {name: Bright Yellow, number: '2002', barcode: '8712079431426'}
+        '427225020': {name: Warm Orange, number: '2502', barcode: '8712079431433'}
+        '427235010': {name: Bold Pink, number: '3501', barcode: '8712079431440'}
+        '427250040': {name: Brilliant Blue, number: '5004', barcode: '8712079431464'}
+        '427250240': {name: Turquoise Blue, number: '5024', barcode: '8712079431495'}
+        '427260340': {name: Fresh Green, number: '6034', barcode: '8712079431457'}
+        '427270010': {name: Elegant Black, number: '7001', barcode: '8712079431488'}
+        '427285010': {name: Pearl White, number: '8501', barcode: '8712079431501', finish: Metallic}
+        '427285020': {name: Pearl Yellow, number: '8502', barcode: '8712079431518', finish: Metallic}
+        '427285040': {name: Pearl Orange, number: '8504', barcode: '8712079431525', finish: Metallic}
+        '427285050': {name: Pearl Red, number: '8505', barcode: '8712079431532', finish: Metallic}
+        '427285060': {name: Pearl Pink, number: '8506', barcode: '8712079431556', finish: Metallic}
+        '427285080': {name: Pearl Green, number: '8508', barcode: '8712079431617', finish: Metallic}
+        '427285100': {name: Pearl Gold, number: '8510', barcode: '8712079431679', finish: Metallic}
+        '427285110': {name: Pearl Silver, number: '8511', barcode: '8712079431686', finish: Metallic}
+        '427285120': {name: Pearl Copper, number: '8512', barcode: '8712079431716', finish: Metallic}
+        '427285130': {name: Pearl Bronze, number: '8513', barcode: '8712079431693', finish: Metallic}
+        '427285210': {name: Pearl Grey Blue, number: '8521', barcode: '8712079431594', finish: Metallic}
+        '427285220': {name: Pearl Turquoise, number: '8522', barcode: '8712079431587', finish: Metallic}
+        '427285230': {name: Pearl Lime, number: '8523', barcode: '8712079431600', finish: Metallic}
+        '427285250': {name: Pearl Dark Green, number: '8525', barcode: '8712079431631', finish: Metallic}
+        '427285260': {name: Pearl Olive, number: '8526', barcode: '8712079431624', finish: Metallic}
+        '427285270': {name: Pearl Grey, number: '8527', barcode: '8712079431648', finish: Metallic}
+        '427285280': {name: Pearl Dark Grey, number: '8528', barcode: '8712079431662', finish: Metallic}
+        '427285290': {name: Pearl Taupe, number: '8529', barcode: '8712079431655', finish: Metallic}
+        '427285310': {name: Pearl Ice Blue, number: '8531', barcode: '8712079431570', finish: Metallic}
+        '427287000': {name: Neon Green, number: '8700', barcode: '8712079431907'}
+        '427287010': {name: Neon Yellow, number: '8701', barcode: '8712079431860'}
+        '427287020': {name: Neon Orange, number: '8702', barcode: '8712079431877'}
+        '427287030': {name: Neon Pink, number: '8703', barcode: '8712079431884'}
+        '427287050': {name: Neon Violet, number: '8705', barcode: '8712079431891'}
+        '427289000': {name: Glitter Gold, number: '8900', barcode: '8712079431785', metallic: false}
+        '427289060': {name: Glitter Green, number: '8906', barcode: '8712079431808'}
+        '427289090': {name: Glitter Pink, number: '8909', barcode: '8712079431846'}
+        '427289110': {name: Glitter Blue, number: '8911', barcode: '8712079431815'}
+        '427289120': {name: Diamond Glitter, number: '8912', barcode: '8712079431778'}
+        '427289130': {name: Glitter Purple, number: '8913', barcode: '8712079431853'}
+        '427289500': {name: Shimmer Red, number: '8950', barcode: '8712079431723'}
+        '427289510': {name: Shimmer Pink, number: '8951', barcode: '8712079431761'}
+        '427289520': {name: Shimmer Purple, number: '8952', barcode: '8712079431730'}
+        '427289530': {name: Shimmer Blue, number: '8953', barcode: '8712079431747'}
+        '427289540': {name: Shimmer Turquoise, number: '8954', barcode: '8712079431754'}
+    - set: Metallic
+      url: https://www.royaltalens.com/products/talens-art-creation-metallic-bottle-30-ml
+      volumeMl: 30
+      container: bottle
+      paints:
+        '424320290': {name: Bubbly Champagne, number: '2029', barcode: '8712079426484', finish: Metallic}
+        '424380100': {name: Lemon Gold, number: '8010', barcode: '8712079426385', finish: Metallic}
+        '424380150': {name: Shiny Silver, number: '8015', barcode: '8712079426477', finish: Metallic}
+        '424380160': {name: Warm Copper, number: '8016', barcode: '8712079426460', finish: Metallic}
+        '424380170': {name: Greenish Pewter, number: '8017', barcode: '8712079426446', finish: Metallic}
+        '424380180': {name: Lead Grey, number: '8018', barcode: '8712079426422', finish: Metallic}
+        '424385000': {name: Mother-of-Pearl, number: '8500', barcode: '8712079426491', finish: Metallic}
+    - set: Vintage Chalk
+      url: https://www.royaltalens.com/products/talens-art-creation-vintage-chalk-jar-100-ml
+      volumeMl: 100
+      container: jar
+      paints:
+        '420510020': {name: Cotton White, number: '1002', barcode: '8712079427610'}
+        '420520270': {name: Sweet Vanilla, number: '2027', barcode: '8712079427627'}
+        '420520530': {name: Sand Beige, number: '2053', barcode: '8712079427726'}
+        '420535040': {name: Pastel Pink, number: '3504', barcode: '8712079427641'}
+        '420535050': {name: Dusty Pink, number: '3505', barcode: '8712079427634'}
+        '420540240': {name: Deep Taupe, number: '4024', barcode: '8712079427733'}
+        '420540310': {name: Warm Chocolate, number: '4031', barcode: '8712079427757'}
+        '420550270': {name: Dusty Blue, number: '5027', barcode: '8712079427689'}
+        '420550280': {name: Pastel Blue, number: '5028', barcode: '8712079427672'}
+        '420555150': {name: Dusty Violet, number: '5515', barcode: '8712079427658'}
+        '420555180': {name: Misty Mauve, number: '5518', barcode: '8712079427665'}
+        '420560240': {name: Sea Green, number: '6024', barcode: '8712079427696'}
+        '420560250': {name: Dusty Green, number: '6025', barcode: '8712079427702'}
+        '420560330': {name: Sage Green, number: '6033', barcode: '8712079427719'}
+        '420570010': {name: Elegant Black, number: '7001', barcode: '8712079427764'}
+        '420575090': {name: Dusty Grey, number: '7509', barcode: '8712079427740'}
+    - set: Blackboard
+      url: https://www.royaltalens.com/products/talens-art-creation-blackboard-jar-250-ml
+      volumeMl: 250
+      container: jar
+      paints:
+        '421670010': {name: Elegant Black, number: '7001', barcode: '8712079426804'}
+    - set: Beton Paste
+      url: https://www.royaltalens.com/products/talens-art-creation-beton-paste-jar-100-ml
+      volumeMl: 100
+      container: jar
+      paints:
+        '422540240': {name: Deep Taupe, number: '4024', barcode: '8712079426668'}
+        '422575070': {name: Light Grey, number: '7507', barcode: '8712079426637'}
+        '422575080': {name: Pebble Grey, number: '7508', barcode: '8712079426644'}
+        '422575100': {name: Dark Slate, number: '7510', barcode: '8712079426620'}
+        '422575110': {name: Light Slate, number: '7511', barcode: '8712079426651'}
+    - set: Textile
+      url: https://www.royaltalens.com/products/talens-art-creation-textile-bottle-50-ml
+      volumeMl: 50
+      container: bottle
+      paints:
+        '401410010': {name: Pure White, number: '1001', barcode: '8712079430153'}
+        '401420020': {name: Bright Yellow, number: '2002', barcode: '8712079430160'}
+        '401420040': {name: Sunny Yellow, number: '2004', barcode: '8712079430177'}
+        '401420280': {name: Perky Ochre, number: '2028', barcode: '8712079430313'}
+        '401425020': {name: Warm Orange, number: '2502', barcode: '8712079430184'}
+        '401425060': {name: Pastel Orange, number: '2506', barcode: '8712079430351'}
+        '401430230': {name: Powerful Red, number: '3023', barcode: '8712079430191'}
+        '401435010': {name: Bold Pink, number: '3501', barcode: '8712079430207'}
+        '401435030': {name: Soft Magenta, number: '3503', barcode: '8712079430214'}
+        '401435040': {name: Pastel Pink, number: '3504', barcode: '8712079430368'}
+        '401440230': {name: Rusty Brown, number: '4023', barcode: '8712079430320'}
+        '401450130': {name: Royal Blue, number: '5013', barcode: '8712079430238'}
+        '401450240': {name: Turquoise Blue, number: '5024', barcode: '8712079430245'}
+        '401450280': {name: Pastel Blue, number: '5028', barcode: '8712079430382'}
+        '401450290': {name: Indigo Blue, number: '5029', barcode: '8712079430269'}
+        '401450300': {name: Misty Blue, number: '5030', barcode: '8712079430290'}
+        '401455140': {name: Pastel Violet, number: '5514', barcode: '8712079430375'}
+        '401455160': {name: Magical Purple, number: '5516', barcode: '8712079430221'}
+        '401460060': {name: Grass Green, number: '6006', barcode: '8712079430252'}
+        '401460180': {name: Moss Green, number: '6018', barcode: '8712079430283'}
+        '401460230': {name: Emerald Green, number: '6023', barcode: '8712079430276'}
+        '401460300': {name: Dusty Mint, number: '6030', barcode: '8712079430306'}
+        '401460310': {name: Pastel Green, number: '6031', barcode: '8712079430399'}
+        '401470010': {name: Elegant Black, number: '7001', barcode: '8712079430344'}
+        '401475050': {name: Stormy Grey, number: '7505', barcode: '8712079430337'}
+        '401485020': {name: Pearl Yellow, number: '8502', barcode: '8712079430450', finish: Metallic}
+        '401485050': {name: Pearl Red, number: '8505', barcode: '8712079430467', finish: Metallic}
+        '401485080': {name: Pearl Green, number: '8508', barcode: '8712079430504', finish: Metallic}
+        '401485100': {name: Pearl Gold, number: '8510', barcode: '8712079430511', finish: Metallic}
+        '401485110': {name: Pearl Silver, number: '8511', barcode: '8712079430528', finish: Metallic}
+        '401485160': {name: Pearl Fuchsia, number: '8516', barcode: '8712079430474', finish: Metallic}
+        '401485170': {name: Pearl Purple, number: '8517', barcode: '8712079430481', finish: Metallic}
+        '401485190': {name: Pearl Blue, number: '8519', barcode: '8712079430498', finish: Metallic}
+        '401487000': {name: Neon Green, number: '8700', barcode: '8712079430436'}
+        '401487010': {name: Neon Yellow, number: '8701', barcode: '8712079430405'}
+        '401487020': {name: Neon Orange, number: '8702', barcode: '8712079430412'}
+        '401487030': {name: Neon Pink, number: '8703', barcode: '8712079430429'}
+        '401487510': {name: Nightlight, number: '8751', barcode: '8712079430542'}
+    - set: Textile Opaque
+      url: https://www.royaltalens.com/products/talens-art-creation-textile-opaque-bottle-50-ml
+      volumeMl: 50
+      container: bottle
+      paints:
+        '402410010': {name: Pure White, number: '1001', barcode: '8712079426910'}
+        '402420040': {name: Sunny Yellow, number: '2004', barcode: '8712079426927'}
+        '402425020': {name: Warm Orange, number: '2502', barcode: '8712079426934'}
+        '402430230': {name: Powerful Red, number: '3023', barcode: '8712079426941'}
+        '402435010': {name: Bold Pink, number: '3501', barcode: '8712079426958'}
+        '402450130': {name: Royal Blue, number: '5013', barcode: '8712079426965'}
+        '402450240': {name: Turquoise Blue, number: '5024', barcode: '8712079427009'}
+        '402455170': {name: Stunning Violet, number: '5517', barcode: '8712079426996'}
+        '402460320': {name: Leaf Green, number: '6032', barcode: '8712079426989'}
+        '402460340': {name: Fresh Green, number: '6034', barcode: '8712079426972'}
+    - set: Textile Silk
+      url: https://www.royaltalens.com/products/talens-art-creation-textile-silk-bottle-50-ml
+      volumeMl: 50
+      container: bottle
+      paints:
+        '403420040': {name: Sunny Yellow, number: '2004', barcode: '8712079427221'}
+        '403420100': {name: Golden Yellow, number: '2010', barcode: '8712079427214'}
+        '403425020': {name: Warm Orange, number: '2502', barcode: '8712079427238'}
+        '403430240': {name: Vivid Burgundy, number: '3024', barcode: '8712079427276'}
+        '403440250': {name: Creamy Mocha, number: '4025', barcode: '8712079427382'}
+        '403440270': {name: Terracotta Red, number: '4027', barcode: '8712079427368'}
+        '403440290': {name: Sweet Caramel, number: '4029', barcode: '8712079427375'}
+        '403450040': {name: Brilliant Blue, number: '5004', barcode: '8712079427306'}
+        '403450130': {name: Royal Blue, number: '5013', barcode: '8712079427313'}
+        '403450310': {name: Midnight Blue, number: '5031', barcode: '8712079427290'}
+        '403455160': {name: Magical Purple, number: '5516', barcode: '8712079427283'}
+        '403460030': {name: Brilliant Green, number: '6003', barcode: '8712079427344'}
+        '403460060': {name: Grass Green, number: '6006', barcode: '8712079427337'}
+        '403460260': {name: Turquoise Green, number: '6026', barcode: '8712079427320'}
+        '403475060': {name: Neutral Grey, number: '7506', barcode: '8712079427399'}
+    - set: Lino Colour
+      url: https://www.royaltalens.com/products/talens-art-creation-lino-colour-jar-250-ml
+      volumeMl: 250
+      container: jar
+      paints:
+        '443610000': {name: White, number: '1000', barcode: '8712079432584'}
+        '443620000': {name: Yellow, number: '2000', barcode: '8712079432591'}
+        '443620220': {name: Sun Yellow, number: '2022', barcode: '8712079432607'}
+        '443630180': {name: Red, number: '3018', barcode: '8712079432614'}
+        '443635000': {name: Pink, number: '3500', barcode: '8712079432621'}
+        '443640030': {name: Brown, number: '4003', barcode: '8712079432676'}
+        '443650010': {name: Blue, number: '5001', barcode: '8712079432645'}
+        '443650180': {name: Navy Blue, number: '5018', barcode: '8712079441203'}
+        '443660010': {name: Green, number: '6001', barcode: '8712079432669'}
+        '443660260': {name: Turquoise Green, number: '6026', barcode: '8712079432652'}
+        '443670000': {name: Black, number: '7000', barcode: '8712079432683'}
+    - set: Auxiliaries
+      url: https://www.royaltalens.com/products/talens-art-creation-gesso
+      paints:
+        '2470002M': {name: Gesso, barcode: '8712079393861', volumeMl: 200, container: pot, type: Primer}
+        '480590100': {name: Lacquer Gloss, barcode: '8712079564063', volumeMl: 100, container: bottle, type: Varnish}
