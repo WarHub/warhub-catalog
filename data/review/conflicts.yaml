@@ -44,10 +44,35 @@ conflicts:
     manufacturer: osprey-games
     codes: ['9781472869173', OSPSGV016]
     keys: [mfr-northstar:19120, mfr-osprey:9781472869173, ret-gamenerdz:/stargrave-rpg-death-vector]
+  - type: barcode-db-unjoined
+    key: bdb-1001hobbies:573263
+    name: ruban de masquage souple 10mm x 18m
+    ean: '8429551930451'
+  - {type: barcode-db-unjoined, key: bdb-1001hobbies:573271, name: pince inox courbe forte 175mm, ean: '8429551930536'}
+  - type: barcode-db-unjoined
+    key: bdb-1001hobbies:826191
+    name: ak interactive peinture acrylique medium 60 m
+    ean: '8435568349988'
   - {type: unresolved-forced-join, key: ret-radaddel:ogor-mawtribes-butcher, target: games-workshop/99120213044}
   - type: unresolved-forced-join
     key: ret-radaddel:the-lords-of-silence-hb-englisch
     target: games-workshop/the-lords-of-silence-hb
+  - type: ean-mismatch
+    entity: ak-interactive/AK9198
+    chosen: '8435568326903'
+    assertions:
+      - ean: '8435568326668'
+        sources: [bdb-1001hobbies]
+      - ean: '8435568326903'
+        sources: [ret-sceneryworkshop]
+  - type: ean-mismatch
+    entity: ak-interactive/AK9199
+    chosen: '8435568326910'
+    assertions:
+      - ean: '8435568326675'
+        sources: [bdb-1001hobbies]
+      - ean: '8435568326910'
+        sources: [ret-sceneryworkshop]
   - type: ean-mismatch
     entity: cmon/SIF107
     chosen: '0889696005625'

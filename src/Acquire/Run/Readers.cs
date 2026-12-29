@@ -23,6 +23,7 @@ public static class Readers
         new("osprey", "osprey@1", typeof(Osprey.Options), Osprey.Read),
         new("cdx-archive", "cdx-archive@1", typeof(Wayback.Options), Wayback.Read, Queue: _ => true),
         new("barcode-db", "barcode-db@1", typeof(BarcodeDatabases.Options), BarcodeDatabases.Read, Queue: _ => true),
+        new("sitemap-barcodes", "sitemap-barcodes@1", typeof(SitemapBarcodes.Options), SitemapBarcodes.Read),
         new("playwright-wp", "playwright-wp@1", typeof(Cmon.Options), Cmon.Read, Browser: true),
         new("gw-trade-sheets", "gw-trade-sheets", typeof(TradeSite.Options), TradeSite.Read),
         new("gw-webstore-paints", "gw-webstore-paints@1", typeof(StorefrontPaints.Options), StorefrontPaints.Read, Queue: _ => true),

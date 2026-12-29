@@ -1,0 +1,34 @@
+id: bdb-1001hobbies
+# A shop, but we read its list of addresses and not its shelves: it keeps the address of what it no longer sells. So it is
+# read as a database of barcodes, which founds no product and does not say that one is on sale.
+kind: barcode-db
+strategy: sitemap-barcodes
+baseUrl: https://www.1001hobbies.fr
+scope:
+  # An address ends with the maker's number, the name and the barcode. No page is read. robots.txt (read 2026-12-28) keeps
+  # bots out of its filters, its searches and its carts only.
+  sitemaps: [/sitemap_productFR.xml, /sitemap_productFR2.xml, /sitemap_productFR3.xml]
+  # Makers whose own sites leave the barcodes of their boxed sets, brushes or kits out. Those whose French editions have a
+  # barcode of their own, such as Corvus Belli's and Warlord's, are not read. Before a number stands what the shop adds:
+  # `ital7504`, `lifecs22`, `gunzhs30`, `icm3023` and `3303023`.
+  makers:
+    AK Interactive: '/(?<id>[0-9]+)-(?:ak-interactive|502-abteilung)-(?:(?:ak|hb)-)?(?<sku>(?:ak|abt|rcs?)-?[0-9]+[a-z]*)-(?<name>.*)-(?<ean>[0-9]{8,14})\.html$'
+    AMMO by Mig Jimenez: '/(?<id>[0-9]+)-ammo-mig-jimenez-(?<sku>(?:a-?mig-?|atom-)[0-9]+)-(?<name>.*)-(?<ean>[0-9]{8,14})\.html$'
+    Heller: '/(?<id>[0-9]+)-heller-hell(?<sku>[0-9]{4,5})-(?<name>.*)-(?<ean>[0-9]{8,14})\.html$'
+    Hornby: '/(?<id>[0-9]+)-(?:humbrol|airfix)-(?:hu(?:m(?:b|bag)?)?|airf)?(?<sku>(?:a[abcdgqv]?|db)[0-9]{4,5}[a-z]*)-(?<name>.*)-(?<ean>[0-9]{8,14})\.html$'
+    ICM: '/(?<id>[0-9]+)-icm-(?:icm|330)(?<sku>3[0-9]{3})-(?<name>.*)-(?<ean>[0-9]{8,14})\.html$'
+    Italeri: '/(?<id>[0-9]+)-italeri-(?:it(?:al)?|i)?(?<sku>[0-9]{3,5}(?:ap|p)?)-(?<name>.*)-(?<ean>[0-9]{8,14})\.html$'
+    Lifecolor: '/(?<id>[0-9]+)-lifecolor-(?:life?)?(?<sku>(?:c[seft]|es|lp|ms|smlp|spg|xs)[0-9]{2,3})-(?<name>.*)-(?<ean>[0-9]{8,14})\.html$'
+    Mr Hobby: '/(?<id>[0-9]+)-(?:mr-hobby-)?gunze-(?:gunz|hb-)(?<sku>[a-z]+-?[0-9]+[a-z]*)-(?<name>.*)-(?<ean>[0-9]{8,14})\.html$'
+    # 75069 is a pair of pliers there and a book of Vallejo's, and 73524 has the barcode of a pack.
+    Vallejo: '/(?<id>[0-9]+)-vallejo-(?:av|vlj-)?(?!75069-|73524-)(?<sku>[0-9]{2}[.-]?[0-9]{3})-(?<name>.*)-(?<ean>[0-9]{8,14})\.html$'
+politeness:
+  rps: 0.3
+  timeoutSeconds: 60
+contract:
+  # 1,103 rows on 2026-12-29, all of products that we have.
+  minCount: 900
+  maxDropPct: 30
+  requiredFieldRates:
+    ean: 1.0
+    sku: 1.0

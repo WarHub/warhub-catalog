@@ -151,6 +151,7 @@ public class ListingsTests
     [InlineData("KNIGHTS D'MCKNIGHT", "Knights d'McKnight")]
     [InlineData("KING’S QUEEN’S KNIGHTS", "King's Queen's Knights")]
     [InlineData("KNIGHTS SDKFZ251 ZB", "Knights SDKFZ251 ZB")]
+    [InlineData("KNIGHTS OF 3G", "Knights of 3G")] // names without any capital, as an address has them, do not count
     [InlineData("KV-1 LE", "KV-1 LE")] // too short to be a name in capitals
     [InlineData("HILL A-KNIGHT ON A-HILL-A-KNIGHT", "Hill A-Knight on A-Hill-a-Knight")]
     [InlineData("KNIGHTS (OF IRON) / OF IRON! OF IRON? OF IRON. OF IRON “OF IRON” – OF IRON — OF IRON - OF IRON \"OF IRON\"",
@@ -178,6 +179,7 @@ public class ListingsTests
                 Row("shop:15", "The ORKS of KHAN"), Row("shop:16", "New ORKS of KHAN"), Row("shop:17", "The Banner of KHAN"), Row("shop:18", "The Orks of Khan"), Row("shop:19", "Old Banner of Khan"), Row("shop:20", "New Iron of Khan"),
                 Row("shop:21", "Gore-gruntas under Banners Hills"), Row("shop:22", "Old King’s Hill"), Row("shop:23", "WYVERN BANNERS of iron"), Row("shop:24", "Knight Banners during"), Row("shop:25", "Axe or Bow"),
                 Row("shop:26", "The LCVP Banner"), Row("shop:27", "The Macgor"), Row("shop:28", "Old Macgor"), Row("shop:29", "Old MacGor"), Row("shop:30", "The Lefay"), Row("shop:31", "The LeFay"),
+                Row("shop:32", "The 3G Knight"), Row("shop:33", "knight 3g"), Row("shop:34", "old knight 3g"),
             ],
         };
         small.Sources["maker"] = small.Sources["maker"] with { NamesInCapitals = true };
