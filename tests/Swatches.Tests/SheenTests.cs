@@ -106,6 +106,30 @@ public sealed class SheenTests : IDisposable
     }
 
     [Fact]
+    public async Task A_metal_whose_colour_is_stated_takes_the_run_of_its_picture_and_keeps_it()
+    {
+        shop.WriteBrand("acme", $"name: One, productCode: '1', {Details("Base", "#5A5A5A", ", effects: [metallic]")}");
+        shop.Write("evidence/products/mfr-acme/observations.jsonl", """
+            {"source":"mfr-acme","lastRead":"2026-01-01","extractor":"x"}
+            {"id":"1","name":"One","sku":"1","hints":{"hex":"#5A5A5A"},"firstSeen":"2026-01-01"}
+
+            """);
+        shop.Files[Picture] = Brushed.ToPng();
+        var charts = $"acme: {{charts: [{{id: list, type: stated, source: mfr-acme}}, {Pictures}]}}\n";
+        shop.Write("paints/swatch-sources.yaml", charts);
+        await shop.Run();
+        var run = shop.Swatches("acme")["One|Base|1"].Gradient!;
+        Assert.Equal(5, run.Stops.Count);
+
+        // The build has given the catalog the run by now.
+        shop.WriteBrand("acme", $"name: One, productCode: '1', {Details("Base", "#5A5A5A", ", effects: [metallic], gradient: {axis: horizontal, shows: sheen, stops: [{pos: 0, hex: '#000000'}, {pos: 1, hex: '#FFFFFF'}]}")}");
+        await shop.Run();
+        var entry = shop.Swatches("acme")["One|Base|1"];
+        Assert.Equal(("#5A5A5A", "stated", "list"), (entry.Hex, entry.Method, entry.Chart));
+        Assert.Equal(run.Stops, entry.Gradient!.Stops);
+    }
+
+    [Fact]
     public async Task A_metal_that_has_its_run_keeps_it()
     {
         shop.WriteBrand("acme", $"name: One, productCode: '1', {Details("Base", "#5A5A5A", ", effects: [metallic], gradient: {axis: horizontal, shows: sheen, stops: [{pos: 0, hex: '#000000'}, {pos: 1, hex: '#FFFFFF'}]}")}");

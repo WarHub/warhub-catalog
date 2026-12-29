@@ -3850,6 +3850,36 @@ ranger-ink:
   charts:
     - { id: colour-list, type: stated, source: ranger-ink-site }
 # Plaid's own brands. Their lists hold what was measured in the maker's flat pictures of a paint.
+    # The shoulder of the see-through bottles, for the sheen: the maker's list has a flat colour for most. Not read, because the known
+    # colours come out wrong in them: Alcohol Pearls, the pastes in jars, Distress and Dylusions paints and all sprays.
+    - id: alcohol-ink-alloys
+      type: item-image
+      set: Alcohol Ink Alloys
+      region: { x0: 0.38, y0: 0.41, x1: 0.62, y1: 0.49 }
+      maxSpread: 90
+      rejectBackdrop: false
+      showsSheen: true
+    - id: alcohol-ink-mixatives
+      type: item-image
+      set: Alcohol Ink Mixatives
+      region: { x0: 0.38, y0: 0.41, x1: 0.62, y1: 0.49 }
+      maxSpread: 90
+      rejectBackdrop: false
+      showsSheen: true
+    - id: dina-wakley-paint
+      type: item-image
+      set: Dina Wakley Media Acrylic Paint
+      region: { x0: 0.4, y0: 0.4, x1: 0.6, y1: 0.46 }
+      maxSpread: 90
+      rejectBackdrop: false
+      showsSheen: true
+    - id: liquid-pearls
+      type: item-image
+      set: Liquid Pearls
+      region: { x0: 0.42, y0: 0.42, x1: 0.58, y1: 0.5 }
+      maxSpread: 90
+      rejectBackdrop: false
+      showsSheen: true
 apple-barrel:
   # A flat apple in the colour of each paint, and a drawn stroke for each pen. The gold and silver pens have a drawn shine, the same
   # on all of a kind: read where the drawing is even.
