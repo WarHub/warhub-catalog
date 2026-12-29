@@ -275,6 +275,26 @@ public class JoinTests
     }
 
     [Fact]
+    public void A_barcode_database_supports_the_product_of_its_code_or_barcode_and_joins_no_two()
+    {
+        var small = new Small
+        {
+            Rows =
+            [
+                Row("archive:1", "Knight", "IW-001"), Row("numbers:1", "chevalier", "IW-001", Ean(1)), Row("numbers:2", "roi", "IW-002", Ean(2)),
+                Row("shop:3", "Horse", "IW-003", Ean(3)), Row("numbers:3", "cheval", "IW-001", Ean(3)),
+                Row("shop:4", "Cart", ean: Ean(4)), Row("numbers:4", "chariot", "IW-004", Ean(4)), Row("numbers:5", "cheval", "IW-005", Ean(3)),
+            ],
+        };
+        Assert.Equal(["iron/IW-001: archive:1 numbers:1", "iron/IW-003: shop:3", "iron/cart: numbers:4 shop:4"], small.Groups);
+        var knight = small["iron/IW-001"];
+        Assert.Equal(("Knight", Ean(1), EanConfidence.Provisional, Status.SuspectedDiscontinued), (knight.Name, knight.Ean, knight.EanConfidence, knight.Status));
+        foreach (var key in (string[])["numbers:2", "numbers:3", "numbers:5"])
+            Assert.Contains(small.Remarks, remark => remark.StartsWith($"{{'type':'barcode-db-unjoined','key':'{key}'", StringComparison.Ordinal));
+        Assert.Equal(3, small.Remarks.Count);
+    }
+
+    [Fact]
     public void A_bundle_leaves_the_barcode_of_its_component_alone()
     {
         var small = new Small

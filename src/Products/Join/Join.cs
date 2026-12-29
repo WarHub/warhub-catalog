@@ -22,6 +22,9 @@ public static class Join
         rows = Codes.Stated(rows, matches, taxonomy.Codes);
         rows = Corrections.RejectedBarcodes(rows, matches);
         rows = InOrder(rows);
+        // A database that states codes comes in at the end, so that its mistakes join no two products. One without helps by its names.
+        var numbers = Corrections.SecondCodes([.. rows.Where(IsPairOfNumbers)], matches.Current(matches.CodeAliases));
+        rows = [.. rows.Where(row => !IsPairOfNumbers(row))];
         rows = Codes.ReadElsewhere(rows, bundles, taxonomy.Codes);
         rows = Corrections.SecondCodes(rows, matches.Current(matches.CodeAliases));
         rows = Corrections.Usable(rows, matches, review);
@@ -36,9 +39,33 @@ public static class Join
         groups.Report(review);
         groups.JoinByHand();
         groups.JoinByName(new(taxonomy), review);
-        var entities = groups.Entities();
+        var entities = Supported(groups.Entities(), numbers, review);
         ReportWithoutEffect(matches, listings, entities, review);
         return new(entities, supersessions);
+
+        bool IsPairOfNumbers(Listing row) => row is { Speaker: SourceKind.BarcodeDb, Code: not null } && !matches.Joins.ContainsKey(row.Stated.Key);
+    }
+
+    /// <summary>
+    /// With the codes and barcodes of the databases, which support a product and found none. Each row belongs to the product that has
+    /// its code or its barcode. Where these are two, or the product goes by another code, a person has to look.
+    /// </summary>
+    private static IReadOnlyList<Entity> Supported(IReadOnlyList<Entity> entities, IReadOnlyList<Listing> numbers, Review review)
+    {
+        var ofCode = entities.SelectMany(CodesOf, (entity, code) => (Code: code, Entity: entity)).ToLookup(pair => pair.Code, pair => pair.Entity, StringComparer.Ordinal);
+        var ofBarcode = entities.SelectMany(entity => entity.Members.Where(row => row.Barcode is not null).Select(row => (row.Maker, row.Barcode)).Distinct(), (entity, barcode) => (Barcode: barcode, Entity: entity))
+            .ToLookup(pair => pair.Barcode, pair => pair.Entity);
+        var found = numbers.ToLookup(row => ProductOf(row)?.Id, StringComparer.Ordinal);
+        foreach (var row in found[null]) review.Conflicts.Add(new() { Type = "barcode-db-unjoined", Key = row.Stated.Key, Name = row.Name, Ean = row.Stated.Ean });
+        return [.. entities.Select(entity => found.Contains(entity.Id) ? entity with { Members = InOrder([.. entity.Members, .. found[entity.Id]]) } : entity)];
+
+        static IEnumerable<string> CodesOf(Entity entity) => entity.Members.Select(row => row.CodeId).OfType<string>().Distinct(StringComparer.Ordinal);
+
+        Entity? ProductOf(Listing row)
+        {
+            var products = ofBarcode[(row.Maker, row.Barcode)].Concat(ofCode[row.CodeId!]).DistinctBy(entity => entity.Id, StringComparer.Ordinal).ToList();
+            return products is [var only] && CodesOf(only).All(code => code == row.CodeId) ? only : null;
+        }
     }
 
     /// <summary>The most believed first.</summary>

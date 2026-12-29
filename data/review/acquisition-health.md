@@ -1,6 +1,6 @@
 ## Acquisition health
 
-5 of 60 sources were not read by their latest run:
+5 of 61 sources were not read by their latest run:
 
 | source | status | run | why | recent runs |
 |---|---|---|---|---|
@@ -17,6 +17,7 @@
 | arc-secret-weapon | 2026-12-25 | False | 1203 | 0 | ok 1 | cdx_pages_fetched=9, codes_found=1051, eans_found=0, excluded_keys=1, excluded_retracted=0, extraction_failed=0, fetch_errors=0, moved=1, skipped_unknown_manufacturer=0, snapshots_fetched=1205, unread=1205, urls_indexed=1205 |
 | arc-tistaminis | 2026-07-13 |  | 499 |  | ok 1 |  |
 | arc-wargameportal | 2026-07-13 |  | 320 |  | ok 1 |  |
+| bdb-1001hobbies | 2026-12-29 | True | 1103 | 0 | ok 1 | skipped_unknown_code=3315 |
 | bdb-goupc | 2026-12-26 | False | 21 | 0 | ok 3 | corroborated=21, fetch_errors=20, mismatched_title=9, misses=0, queried=50, robots_crawl_delay_applied=10 |
 | bdb-upcitemdb | 2026-12-26 | False | 41 | 0 | ok 3 | corroborated=41, fetch_errors=0, mismatched_title=10, misses=29, queried=80 |
 | mfr-ak-interactive | 2026-08-09 |  | 1253 |  | ok 1 |  |

@@ -28,10 +28,10 @@ internal sealed partial class Spelling
     private readonly Dictionary<string, Vocabulary> ofMakers = new(StringComparer.Ordinal);
     private readonly Vocabulary ofAll = new();
 
-    /// <summary>Learns from the names of all rows, those of paints too.</summary>
+    /// <summary>Learns from the names of all rows, those of paints too. One without a single capital, as in an address, tells as little as one in capitals.</summary>
     private Spelling(IEnumerable<Observation> rows)
     {
-        foreach (var (maker, words) in rows.AsParallel().AsOrdered().Where(row => !IsInCapitals(row.Name)).Select(row => (row.Manufacturer ?? "", WordsOf(row.Name))))
+        foreach (var (maker, words) in rows.AsParallel().AsOrdered().Where(row => !IsInCapitals(row.Name) && row.Name.Any(char.IsUpper)).Select(row => (row.Manufacturer ?? "", WordsOf(row.Name))))
         {
             if (!ofMakers.TryGetValue(maker, out var ofMaker)) ofMakers.Add(maker, ofMaker = new());
             // A sentence does not say how a title writes its small words: "Union Infantry in sack coats".

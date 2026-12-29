@@ -1,7 +1,7 @@
 summary:
   products: 52351
   undecided: 780
-  byBasis: {code: 17916, lexicon: 315, mapped: 28520, override: 102, paint-barcode: 529, stated: 4189, unknown: 780}
+  byBasis: {code: 17916, lexicon: 314, mapped: 28520, override: 102, paint-barcode: 530, stated: 4189, unknown: 780}
   decidedThisRun: 47280
   gameSystemsByBasis:
     classified: 440
@@ -13,7 +13,7 @@ summary:
     stated: 9618
     unknown: 2255
   settingsByBasis: {code: 4686, derived: 25474, mapped: 3278, not-applicable: 16644, override: 3, unknown: 2266}
-  rolesByBasis: {code: 1735, lexicon: 53, mapped: 4054, none: 41037, override: 58, paint-archive: 3507, stated: 400, unknown: 1507}
+  rolesByBasis: {code: 1735, lexicon: 51, mapped: 4054, none: 41037, override: 58, paint-archive: 3558, stated: 400, unknown: 1458}
 conflicts:
   - entity: ak-interactive/AK011
     type: paint-barcode-vs-taxonomy
@@ -43,6 +43,9 @@ conflicts:
     type: paint-barcode-vs-taxonomy
     detail: the paint catalog publishes this barcode, but ret-radaddel tags~AK-Diorama Texturen,AK-DIORAMA SERIES*,AK-Diorama Vegetation,AK-Diorama Basing Bits,AK-DIORAMA BASING BITS*,AK-DIORAMA ZUBEHÖR* says hobby-auxiliary
   - entity: ak-interactive/AK8261
+    type: paint-barcode-vs-taxonomy
+    detail: the paint catalog publishes this barcode, but ret-radaddel tags~AK-Diorama Texturen,AK-DIORAMA SERIES*,AK-Diorama Vegetation,AK-Diorama Basing Bits,AK-DIORAMA BASING BITS*,AK-DIORAMA ZUBEHÖR* says hobby-auxiliary
+  - entity: ak-interactive/AK8262
     type: paint-barcode-vs-taxonomy
     detail: the paint catalog publishes this barcode, but ret-radaddel tags~AK-Diorama Texturen,AK-DIORAMA SERIES*,AK-Diorama Vegetation,AK-Diorama Basing Bits,AK-DIORAMA BASING BITS*,AK-DIORAMA ZUBEHÖR* says hobby-auxiliary
   - entity: ak-interactive/AK893
